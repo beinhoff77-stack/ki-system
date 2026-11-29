@@ -27,27 +27,27 @@
    "bauplan": "f",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird ein einzelner Fehler (Basis mal Hochzahl) benannt; hier wird eine allgemeine Aussage über Potenz und Produkt geprüft und die einzige Ausnahme gefunden.",
+   "abgrenzung": "Dort wird ein einzelner Fehler (Basis mal Exponent) benannt; hier wird eine allgemeine Aussage über Potenz und Produkt geprüft und die einzige Ausnahme gefunden.",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
+     "antwort": "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Exponent.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nicht geprüft, ob es eine Ausnahme gibt; bei 2² = 4 = 2 · 2 sind beide gleich"
     },
     {
      "index": 1,
-     "antwort": "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
+     "antwort": "Nie: Die Potenz und das Produkt aus Basis und Exponent sind gleich groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Potenz mit Basis mal Hochzahl gleichgesetzt; aber 2³ = 8 und 2 · 3 = 6"
+     "beschreibung": "Potenz mit Basis mal Exponent gleichgesetzt; aber 2³ = 8 und 2 · 3 = 6"
     },
     {
      "index": 2,
-     "antwort": "Umgekehrt: Das Produkt aus Basis und Hochzahl ist immer größer als die Potenz.",
+     "antwort": "Umgekehrt: Das Produkt aus Basis und Exponent ist immer größer als die Potenz.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Potenz und Produkt verwechselt; schon 2³ = 8 ist größer als 2 · 3 = 6"
@@ -62,18 +62,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Lea behauptet: „Eine Potenz ist immer größer als das Produkt aus ihrer Basis und ihrer Hochzahl.“ Basis und Hochzahl sind natürliche Zahlen, beide mindestens 2. Welche Antwort auf Leas Behauptung stimmt?"
+     "text": "Lea behauptet: „Eine Potenz ist immer größer als das Produkt aus ihrer Basis und ihrem Exponenten.“ Basis und Exponent sind beide eine der Zahlen 2, 3, 4, … Welche Antwort auf Leas Behauptung stimmt?"
     },
     "a": [
-     "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
-     "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
-     "Umgekehrt: Das Produkt aus Basis und Hochzahl ist immer größer als die Potenz.",
+     "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Exponent.",
+     "Nie: Die Potenz und das Produkt aus Basis und Exponent sind gleich groß.",
+     "Umgekehrt: Das Produkt aus Basis und Exponent ist immer größer als die Potenz.",
      "Fast immer: Bei 2² ist das Produkt gleich groß, sonst ist die Potenz größer."
     ],
     "o": {
      "index": 3
     },
-    "w": "Zuerst die Hochzahl 2: Für jede Basis b, mindestens 2, ist b² = b · b mindestens so groß wie 2 · b, gleich groß nur bei b = 2 (2² = 4 = 2 · 2; 3² = 9 > 6). Dann die Hochzahl erhöhen: Jeder weitere Faktor b (mindestens 2) verdoppelt die Potenz mindestens, das Produkt aus Basis und Hochzahl wächst nur um b. So wird die Potenz echt größer, schon 2³ = 8 > 6. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme."
+    "w": "Zuerst der Exponent 2: Für jede Basis b, mindestens 2, ist b² = b · b mindestens so groß wie 2 · b, gleich groß nur bei b = 2 (2² = 4 = 2 · 2; 3² = 9 > 6). Dann den Exponenten erhöhen: Jeder weitere Faktor b (mindestens 2) verdoppelt die Potenz mindestens, das Produkt aus Basis und Exponent wächst nur um b. So wird die Potenz echt größer, schon 2³ = 8 > 6. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme."
    }
   },
   {
@@ -91,16 +91,16 @@
    "bauplan": "f",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird gezählt oder eine Bedeutung gelesen; hier wird eine allgemeine Aussage über alle Potenzen mit ungerader Basis begründet (Produkt ungerader Faktoren). Warum kein Schema: Basis und Hochzahl sind beliebig, Beispiele widerlegen nur die Ablenker; die richtige Aussage braucht die Begründung über die Faktoren. Ersetzt 002 (B2).",
+   "abgrenzung": "Dort wird gezählt oder eine Bedeutung gelesen; hier wird eine allgemeine Aussage über alle Potenzen mit ungerader Basis begründet (Produkt ungerader Faktoren). Warum kein Schema: Basis und Exponent sind beliebig, Beispiele widerlegen nur die Ablenker; die richtige Aussage braucht die Begründung über die Faktoren. Ersetzt 002 (B2).",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Sie ist gerade, wenn die Hochzahl gerade ist.",
+     "antwort": "Sie ist gerade, wenn der Exponent gerade ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Hochzahl für entscheidend gehalten; aber 3² = 3 · 3 = 9 ist ungerade"
+     "beschreibung": "Den Exponenten für entscheidend gehalten; aber 3² = 3 · 3 = 9 ist ungerade"
     },
     {
      "index": 1,
@@ -111,7 +111,7 @@
     },
     {
      "index": 3,
-     "antwort": "Sie ist immer gerade, sobald die Hochzahl größer als 1 ist.",
+     "antwort": "Sie ist immer gerade, sobald der Exponent größer als 1 ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gedacht, mehrere Faktoren machen eine Zahl gerade; aber 5³ = 125 ist ungerade"
@@ -125,18 +125,18 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Eine Potenz hat eine ungerade Basis, zum Beispiel 3, 5 oder 7, und eine beliebige natürliche Hochzahl. Welche Aussage über den Wert der Potenz stimmt?"
+     "text": "Eine Potenz hat eine ungerade Basis, zum Beispiel 3, 5 oder 7, und als Exponenten eine beliebige der Zahlen 1, 2, 3, … Welche Aussage über den Wert der Potenz stimmt?"
     },
     "a": [
-     "Sie ist gerade, wenn die Hochzahl gerade ist.",
+     "Sie ist gerade, wenn der Exponent gerade ist.",
      "Sie ist mal gerade, mal ungerade.",
      "Sie ist immer ungerade.",
-     "Sie ist immer gerade, sobald die Hochzahl größer als 1 ist."
+     "Sie ist immer gerade, sobald der Exponent größer als 1 ist."
     ],
     "o": {
      "index": 2
     },
-    "w": "Eine Potenz ist ein Produkt aus lauter gleichen Faktoren. Bei einer ungeraden Basis sind alle Faktoren ungerade. Ungerade mal ungerade ergibt wieder eine ungerade Zahl (3 · 3 = 9, 9 · 3 = 27, …). Also bleibt der Wert immer ungerade, egal wie groß die Hochzahl ist."
+    "w": "Eine Potenz ist ein Produkt aus lauter gleichen Faktoren. Bei einer ungeraden Basis sind alle Faktoren ungerade. Ungerade mal ungerade ergibt wieder eine ungerade Zahl (3 · 3 = 9, 9 · 3 = 27, …). Also bleibt der Wert immer ungerade, egal wie groß der Exponent ist."
    }
   },
   {
@@ -154,16 +154,16 @@
    "bauplan": "e",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine Folge fortgesetzt (ausrechnen); hier wird die Wirkung von Änderungen an Basis und Hochzahl verglichen, ohne die Potenz (über 500 000) auszurechnen.",
+   "abgrenzung": "Dort wird eine Folge fortgesetzt (ausrechnen); hier wird die Wirkung von Änderungen an Basis und Exponent verglichen, ohne die Potenz (über 500 000) auszurechnen.",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die Hochzahl 12 durch 36 ersetzen",
+     "antwort": "Den Exponenten 12 durch 36 ersetzen",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht: eine dreimal so große Hochzahl gibt einen dreimal so großen Wert; es kämen aber 24 Faktoren 3 dazu"
+     "beschreibung": "Gedacht: ein dreimal so großer Exponent gibt einen dreimal so großen Wert; es kämen aber 24 Faktoren 3 dazu"
     },
     {
      "index": 1,
@@ -174,10 +174,10 @@
     },
     {
      "index": 3,
-     "antwort": "Die Hochzahl 12 durch 15 ersetzen",
+     "antwort": "Den Exponenten 12 durch 15 ersetzen",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht: verdreifachen heißt 3 zur Hochzahl addieren; das sind drei Faktoren 3 mehr, also 27-mal so viel"
+     "beschreibung": "Gedacht: verdreifachen heißt 3 zum Exponenten addieren; das sind drei Faktoren 3 mehr, also 27-mal so viel"
     }
    ],
    "aufgabe": {
@@ -191,15 +191,15 @@
      "text": "Der Wert der Potenz 3¹² soll genau verdreifacht werden. Welche Änderung an der Potenz bewirkt das?"
     },
     "a": [
-     "Die Hochzahl 12 durch 36 ersetzen",
+     "Den Exponenten 12 durch 36 ersetzen",
      "Die Basis 3 durch 9 ersetzen",
-     "Die Hochzahl 12 durch 13 ersetzen",
-     "Die Hochzahl 12 durch 15 ersetzen"
+     "Den Exponenten 12 durch 13 ersetzen",
+     "Den Exponenten 12 durch 15 ersetzen"
     ],
     "o": {
      "index": 2
     },
-    "w": "3¹² ist das Produkt aus zwölf Faktoren 3. Ein Faktor 3 mehr verdreifacht den Wert: 3¹³ = 3¹² · 3. Mit der Hochzahl 15 kämen drei Faktoren 3 dazu, das ist 27-mal so viel. Mit der Hochzahl 36 oder mit der Basis 9 (9¹² = 3²⁴) kämen sogar 24 Faktoren 3 dazu."
+    "w": "3¹² ist das Produkt aus zwölf Faktoren 3. Ein Faktor 3 mehr verdreifacht den Wert: 3¹³ = 3¹² · 3. Mit dem Exponenten 15 kämen drei Faktoren 3 dazu, das ist 27-mal so viel. Mit dem Exponenten 36 oder mit der Basis 9 (9¹² = 3²⁴) kämen sogar 24 Faktoren 3 dazu."
    }
   },
   {
@@ -226,14 +226,14 @@
      "antwort": "4¹⁰",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Für anders gehalten, weil die Hochzahl nur halb so groß ist; aber 4 = 2 · 2, also stehen in 4¹⁰ wieder zwanzig Zweier"
+     "beschreibung": "Für anders gehalten, weil der Exponent nur halb so groß ist; aber 4 = 2 · 2, also stehen in 4¹⁰ wieder zwanzig Zweier"
     },
     {
      "index": 1,
      "antwort": "32⁴",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Für anders gehalten, weil die Hochzahl viel kleiner ist; aber 32 = 2 · 2 · 2 · 2 · 2, also stehen in 32⁴ viermal fünf, also zwanzig Zweier"
+     "beschreibung": "Für anders gehalten, weil der Exponent viel kleiner ist; aber 32 = 2 · 2 · 2 · 2 · 2, also stehen in 32⁴ viermal fünf, also zwanzig Zweier"
     },
     {
      "index": 2,
@@ -296,14 +296,14 @@
      "rechnung": "2 * 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Verdopplung mit der Hochzahl 3 malgenommen: 2 · 3"
+     "beschreibung": "Die Verdopplung mit dem Exponenten 3 malgenommen: 2 · 3"
     },
     {
      "antwort": 9,
      "rechnung": "3 * 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Hochzahl 3 quadriert statt die 2 dreimal genommen: 3 · 3"
+     "beschreibung": "Den Exponenten 3 mit sich selbst malgenommen statt die 2 dreimal genommen: 3 · 3"
     }
    ],
    "loesung_rechnung": "2 * 2 * 2",
@@ -315,7 +315,7 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Bei einer Potenz mit der Hochzahl 3 wird die Basis verdoppelt, die Hochzahl bleibt 3. Die Basis ist eine beliebige natürliche Zahl, mindestens 1. Wievielmal so groß wird der Wert der Potenz?"
+     "text": "Bei einer Potenz mit dem Exponenten 3 wird die Basis verdoppelt, der Exponent bleibt 3. Welche Zahl die Basis ist, spielt keine Rolle. Wievielmal so groß wird der Wert der Potenz?"
     },
     "o": {
      "wert": 8
@@ -435,14 +435,14 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Ein Quadrat hat den Flächeninhalt 50 cm². Seine Seitenlänge wird verdreifacht. Wie viele cm² Flächeninhalt hat das neue Quadrat?"
+     "text": "Ein Quadrat bedeckt eine Fläche von 50 cm². Seine Seitenlänge wird verdreifacht. Wie viele cm² bedeckt das neue Quadrat?"
     },
     "o": {
      "wert": 450,
      "einheit": "cm²"
     },
     "c": "50 * 3 * 3",
-    "w": "Wird die Seite dreimal so lang, passen in jede Richtung dreimal so viele alte Quadrate hinein, also 3 · 3 = 9 alte Quadrate. Der neue Flächeninhalt ist 9 · 50 cm² = 450 cm². Die Seitenlänge selbst muss man dafür nicht kennen (sie ist keine natürliche Zahl)."
+    "w": "Wird die Seite dreimal so lang, passen in jede Richtung dreimal so viele alte Quadrate hinein, also 3 · 3 = 9 alte Quadrate. Das neue Quadrat bedeckt 9 · 50 cm² = 450 cm². Die Seitenlänge selbst muss man dafür nicht kennen (sie ist keine ganze Zahl von Zentimetern)."
    }
   },
   {
@@ -466,10 +466,10 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Das große Quadrat ist genauso groß, denn beim Quadrat einer Summe darf man jeden Teil einzeln quadrieren.",
+     "antwort": "Das große Quadrat ist genauso groß, denn man darf 30 cm und 7 cm einzeln mit sich selbst malnehmen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Wie das Kind gedacht, das Quadrat einer Summe sei die Summe der Quadrate"
+     "beschreibung": "Wie das Kind gedacht, (30 + 7)² sei dasselbe wie 30² + 7²"
     },
     {
      "index": 1,
@@ -497,7 +497,7 @@
      "text": "Ein Kind sagt: „Ein Quadrat mit der Seitenlänge 30 cm + 7 cm ist genauso groß wie ein Quadrat mit 30 cm Seitenlänge und ein Quadrat mit 7 cm Seitenlänge zusammen.“ Welche Aussage über diese Behauptung stimmt?"
     },
     "a": [
-     "Das große Quadrat ist genauso groß, denn beim Quadrat einer Summe darf man jeden Teil einzeln quadrieren.",
+     "Das große Quadrat ist genauso groß, denn man darf 30 cm und 7 cm einzeln mit sich selbst malnehmen.",
      "Das große Quadrat ist kleiner, denn zwei einzelne Quadrate bedecken immer mehr Fläche als ein einziges.",
      "Das große Quadrat ist größer: Es enthält außer den beiden kleinen Quadraten noch zwei Rechtecke 30 cm mal 7 cm.",
      "Welches größer ist, hängt davon ab, wie man die beiden kleinen Quadrate hinlegt."
@@ -546,7 +546,7 @@
      "antwort": "4 761",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, eine Quadratzahl müsse gerade Ziffern haben oder durch 4 teilbar sein; aber 4 761 = 69 · 69"
+     "beschreibung": "Gedacht, eine Quadratzahl müsse gerade Ziffern haben; aber 4 761 = 69 · 69"
     }
    ],
    "aufgabe": {
@@ -568,7 +568,7 @@
     "o": {
      "index": 3
     },
-    "w": "Die Endziffer einer Quadratzahl hängt nur von der Endziffer der Zahl ab, die quadriert wird: 0·0, 1·1, …, 9·9 enden auf 0, 1, 4, 9, 6, 5, 6, 9, 4, 1. Eine Quadratzahl endet also nie auf 2, 3, 7 oder 8. 6 727 endet auf 7 und ist keine Quadratzahl. Die anderen sind 86 · 86 = 7 396, 77 · 77 = 5 929 und 69 · 69 = 4 761."
+    "w": "Die letzte Ziffer einer Quadratzahl hängt nur von der letzten Ziffer der Zahl ab, die mit sich selbst malgenommen wird: 0·0, 1·1, …, 9·9 enden auf 0, 1, 4, 9, 6, 5, 6, 9, 4, 1. Eine Quadratzahl endet also nie auf 2, 3, 7 oder 8. 6 727 endet auf 7 und ist keine Quadratzahl. Die anderen sind 86 · 86 = 7 396, 77 · 77 = 5 929 und 69 · 69 = 4 761."
    }
   },
   {
@@ -655,7 +655,7 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
+     "antwort": "Immer: Der Exponent n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nicht nach einem Gegenbeispiel gesucht: Bei einer Zahl vorn, die auf 0 endet, kommen Nullen dazu"
@@ -669,10 +669,10 @@
     },
     {
      "index": 3,
-     "antwort": "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □.",
+     "antwort": "Lena hat nur recht, wenn der Exponent n größer ist als die Zahl □.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Eine erfundene Bedingung; die Größe von n spielt keine Rolle, nur die Endnullen von □"
+     "beschreibung": "Eine erfundene Bedingung; die Größe von n spielt keine Rolle, nur die Nullen am Ende von □"
     }
    ],
    "ersetzt_test": true,
@@ -684,18 +684,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine natürliche Zahl, mindestens 1, für n eine nichtnegative ganze Zahl. Welche Antwort auf Lenas Aussage stimmt?"
+     "text": "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine der Zahlen 1, 2, 3, …, für n eine der Zahlen 0, 1, 2, 3, … Welche Antwort auf Lenas Aussage stimmt?"
     },
     "a": [
-     "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
+     "Immer: Der Exponent n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
      "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
      "Das stimmt nicht immer: Endet □ selbst auf 0, endet die Zahl auf mehr als n Nullen.",
-     "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □."
+     "Lena hat nur recht, wenn der Exponent n größer ist als die Zahl □."
     ],
     "o": {
      "index": 2
     },
-    "w": "10ⁿ ist eine 1 mit n Nullen, also endet □ · 10ⁿ auf die Endnullen von □ und dahinter n weitere Nullen. Hat □ keine Endnull (zum Beispiel 3), stimmt Lenas Satz; endet □ selbst auf 0 (zum Beispiel 50), sind es mehr als n Nullen: 50 · 10³ = 50 000. Also stimmt der Satz nicht immer."
+    "w": "10ⁿ ist eine 1 mit n Nullen, also endet □ · 10ⁿ auf die Nullen am Ende von □ und dahinter n weitere Nullen. Hat □ am Ende keine Null (zum Beispiel 3), stimmt Lenas Satz; endet □ selbst auf 0 (zum Beispiel 50), sind es mehr als n Nullen: 50 · 10³ = 50 000. Also stimmt der Satz nicht immer."
    }
   },
   {
@@ -722,14 +722,14 @@
      "rechnung": "8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Stellenzahl als Hochzahl genommen; 10⁸ hat aber eine Stelle mehr als eine achtstellige Zahl"
+     "beschreibung": "Die Zahl der Stellen als Exponenten genommen; 10⁸ hat aber eine Stelle mehr als eine achtstellige Zahl"
     },
     {
      "antwort": 6,
      "rechnung": "8 - 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Eine Hochzahl zu klein genommen: 10⁶ ist kleiner als nötig"
+     "beschreibung": "Einen Exponenten zu klein genommen: 10⁶ ist kleiner als nötig"
     }
    ],
    "loesung_rechnung": "8 - 1",
@@ -741,7 +741,7 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Jede natürliche Zahl mit genau 8 Stellen ist mindestens so groß wie 10ⁿ. Welches ist die größte Hochzahl n, für die das bei allen achtstelligen Zahlen gilt?"
+     "text": "Jede Zahl mit genau 8 Stellen ist mindestens so groß wie 10ⁿ. Welches ist der größte Exponent n, für den das bei allen achtstelligen Zahlen gilt?"
     },
     "o": {
      "wert": 7
@@ -765,7 +765,7 @@
    "bauplan": "e",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine solche Summe ausgeschrieben; hier wird die Wirkung einer Änderung aller Hochzahlen auf die ganze Zahl beurteilt.",
+   "abgrenzung": "Dort wird eine solche Summe ausgeschrieben; hier wird die Wirkung einer Änderung aller Exponenten auf die ganze Zahl beurteilt.",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
@@ -781,7 +781,7 @@
      "antwort": "Sie wird um 3 größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die drei zusätzlichen Einsen der Hochzahlen zur Zahl addiert"
+     "beschreibung": "Die drei zusätzlichen Einsen der Exponenten zur Zahl addiert"
     },
     {
      "index": 3,
@@ -799,7 +799,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Die Zahl 7 · 10⁹ + 5 · 10⁶ + 3 · 10² wird verändert: In jedem der drei Teile wird die Hochzahl um 1 größer. Was geschieht mit der Zahl?"
+     "text": "Die Zahl 7 · 10⁹ + 5 · 10⁶ + 3 · 10² wird verändert: In jedem der drei Teile wird der Exponent um 1 größer. Was geschieht mit der Zahl?"
     },
     "a": [
      "Sie wird 10-mal so groß.",
@@ -810,7 +810,7 @@
     "o": {
      "index": 0
     },
-    "w": "Eine Hochzahl mehr heißt ein Faktor 10 mehr: 7 · 10¹⁰ ist das Zehnfache von 7 · 10⁹, ebenso bei den anderen Teilen. Wird jeder Teil einer Summe zehnmal so groß, wird die ganze Summe zehnmal so groß. Jede Ziffer rückt eine Stelle nach links: aus 7 005 000 300 wird 70 050 003 000."
+    "w": "Ein um 1 größerer Exponent heißt ein Faktor 10 mehr: 7 · 10¹⁰ ist zehnmal so groß wie 7 · 10⁹, ebenso bei den anderen Teilen. Wird jeder Teil einer Summe zehnmal so groß, wird die ganze Summe zehnmal so groß. Jede Ziffer rückt eine Stelle nach links: aus 7 005 000 300 wird 70 050 003 000."
    }
   },
   {
@@ -851,7 +851,7 @@
      "rechnung": "7 * 10 ** 2 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Den Unterschied der Hochzahlen um eins zu klein genommen: zwei statt drei Nullen"
+     "beschreibung": "Den Unterschied der Exponenten um eins zu klein genommen: zwei statt drei Nullen"
     }
    ],
    "loesung_rechnung": "7 * 10 ** 3 + 1",
@@ -863,7 +863,7 @@
     "g": "parameter",
     "y": "zahl",
     "f": {
-     "text": "Welche kleinste natürliche Zahl □ macht die Zahl □ · 10⁸ größer als 7 · 10¹¹ (also nicht nur gleich groß)?"
+     "text": "Welche kleinste Zahl □ macht die Zahl □ · 10⁸ größer als 7 · 10¹¹ (also nicht nur gleich groß)?"
     },
     "o": {
      "wert": 7001
@@ -922,7 +922,7 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Eine natürliche Zahl hat n Stellen und besteht nur aus Neunern, zum Beispiel 99 oder 9 999. Um wie viel ist sie kleiner als 10ⁿ – für jede solche Zahl?"
+     "text": "Eine Zahl hat n Stellen und besteht nur aus Neunern, zum Beispiel 99 oder 9 999. Um wie viel ist sie kleiner als 10ⁿ – für jede solche Zahl?"
     },
     "o": {
      "wert": 1
@@ -1045,7 +1045,7 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Die Zahl der Bakterien in einer Schale verdoppelt sich jede Stunde. Lea zählt 96 Bakterien. Sie weiß nicht, wie viele Stunden die Schale schon steht, aber es ist mindestens eine volle Stunde. Die Zahl verdoppelt sich immer genau zur vollen Stunde, und am Anfang war es eine natürliche Zahl von Bakterien. Wie viele verschiedene Anfangszahlen sind möglich?"
+     "text": "Die Zahl der Bakterien in einer Schale verdoppelt sich zu jeder vollen Stunde. Jetzt zählt Lea 96 Bakterien. Seit dem Anfang ist mindestens eine volle Stunde vergangen, wie viele genau, weiß Lea nicht. Wie viele verschiedene Anfangszahlen sind möglich?"
     },
     "o": {
      "wert": 5
@@ -1069,7 +1069,7 @@
    "bauplan": "d",
    "schema": "ja",
    "alt_kennung": "VT1A-025",
-   "abgrenzung": "Umgekehrte Richtung (Vorschlag B5): Zur Rechnung wird die Geschichte gewählt; die Ablenker vertauschen Startzahl und Faktor, deuten Verdoppeln als Dazulegen oder vertauschen Startzahl und Hochzahl (nicht mehr „6⁵“, das ist die Fehlvorstellung des Tests, B7). Im Kern das Format „Term ↔ Text“, darum als Schema gezählt.",
+   "abgrenzung": "Umgekehrte Richtung (Vorschlag B5): Zur Rechnung wird die Geschichte gewählt; die Ablenker vertauschen Startzahl und Faktor, deuten Verdoppeln als Dazulegen oder vertauschen Startzahl und Exponent (nicht mehr „6⁵“, das ist die Fehlvorstellung des Tests, B7). Im Kern das Format „Term ↔ Text“, darum als Schema gezählt.",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
@@ -1092,7 +1092,7 @@
      "antwort": "Ein Stapel hat am Anfang 5 Blätter. Er wird 3-mal hintereinander verdoppelt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Startzahl und Hochzahl vertauscht: 5 · 2³"
+     "beschreibung": "Startzahl und Exponent vertauscht: 5 · 2³"
     }
    ],
    "aufgabe": {
@@ -1132,7 +1132,7 @@
    "bauplan": "b",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird der Fehler benannt oder vorwärts gerechnet; hier wird die Folge der falschen Basis (Startzahl unter der Hochzahl) über die Zahl der Faktoren bestimmt. Nach B4 wird nach den überzähligen Faktoren gefragt, nicht mehr nach dem Verhältnis (46 656 : 1 458).",
+   "abgrenzung": "Dort wird der Fehler benannt oder vorwärts gerechnet; hier wird die Folge der falschen Basis (Startzahl unter dem Exponenten) über die Zahl der Faktoren bestimmt. Nach B4 wird nach den überzähligen Faktoren gefragt, nicht mehr nach dem Verhältnis (46 656 : 1 458).",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
@@ -1232,7 +1232,7 @@
      "wert": 2
     },
     "c": "10 // 5",
-    "w": "Nach 20 Tagen hat A genau 5 · 3²⁰ Mitglieder und B genau 10 · 3²⁰. Beide werden mit demselben Faktor 3²⁰ malgenommen. Deshalb bleibt das Verhältnis wie am Anfang: 10 : 5 = 2. Man muss 3²⁰ (fast 3,5 Milliarden) dafür nicht ausrechnen."
+    "w": "Nach 20 Tagen hat A genau 5 · 3²⁰ Mitglieder und B genau 10 · 3²⁰. Beide werden mit demselben Faktor 3²⁰ malgenommen. Deshalb hat B wie am Anfang 10 : 5 = 2-mal so viele Mitglieder wie A. Man muss 3²⁰ (fast 3,5 Milliarden) dafür nicht ausrechnen."
    }
   }
  ]

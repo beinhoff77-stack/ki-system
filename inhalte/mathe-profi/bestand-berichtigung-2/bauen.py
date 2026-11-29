@@ -8,6 +8,7 @@ Quellen der neuen Texte (vom mathe-profi vorgeschlagen, hier nur übernommen und
   BB2-1..3  inhalte/mathe-profi/berichtigung-einkleidung/berichtigung.json (terme.bruchterme / multiplizieren: Zug, Drucker, Becken)
   BB2-4     inhalte/mathe-profi/berichtigung-einkleidung/darstellung.json   (zahlen.rechengesetze / schriftlich, S3-V013 „Malgitter“, ohne Grafik)
   BB2-5     inhalte/mathe-profi/pruefung-aufgabentexte-welle1.md, Abschnitt 5 (geometrie.winkel / um_punkt, R5-V123 „Kreisdiagramm“ -> Torte/Stücke)
+  Nach Urteil 1250 sind die Texte gegenüber den Vorlagen geschärft (NEU_1250 unten; Torte: Kategorien aus der Tabelle der Aufgabe).
 Alte Aufgaben: BB2-1..3 aus inhalte/themen/terme.bruchterme.json (Index 273/275/278), BB2-4 aus rollend-11, BB2-5 aus rollend-12.
 Geprüft wird: Nachrechnung mit Brüchen (Lösung = alter Wert), tools/inhalt_pruefen.pruefe_antwort, Fehlbilder ≠ Lösung und paarweise verschieden,
 Typ g passt zur Stufe, alter Text genau einmal im Bestand, neuer Text nirgends, R1/R2 (inhalte/mathe-profi/pruefen-aufgabentexte.py) auf den neuen Texten,
@@ -29,12 +30,12 @@ STAND = '2026-11-29'
 TYP_STUFE = {1: ('direkt', 'erkennen'), 2: ('mehrschritt', 'einkleidung', 'umkehr', 'darstellung'),
              3: ('rueckwaerts', 'verknuepfen', 'begruenden', 'fehler', 'transfer', 'parameter', 'pruefung')}
 EK = WURZEL / 'inhalte/mathe-profi/berichtigung-einkleidung'
-# Kennnummern und Werte, die der Projektleiter an der echten Datenbank gelesen hat (zusätzliche Gegenprobe im Paket; BB2-5: unbekannt, ob live)
+# Kennnummern und Werte, die der Projektleiter an der echten Datenbank gelesen hat (zusätzliche Gegenprobe im Paket; alle fünf live, Urteil 1250)
 LIVE = {'BB2-1': {'id': 36862, 'einheit_id': 34, 'stufe': 2, 'pool': 'uebung', 'antworttyp': 'zahl'},
         'BB2-2': {'id': 36867, 'einheit_id': 34, 'stufe': 3, 'pool': 'uebung', 'antworttyp': 'zahl'},
         'BB2-3': {'id': 36851, 'einheit_id': 34, 'stufe': 3, 'pool': 'uebung', 'antworttyp': 'zahl'},
         'BB2-4': {'id': 48605, 'einheit_id': 44, 'stufe': 3, 'pool': 'uebung', 'antworttyp': 'zahl', 'teilfaehigkeit': 'verfahren'},
-        'BB2-5': {'einheit_id': 49, 'stufe': 2, 'pool': 'uebung', 'antworttyp': 'zahl'}}
+        'BB2-5': {'id': 49509, 'einheit_id': 49, 'stufe': 2, 'pool': 'uebung', 'antworttyp': 'zahl'}}
 VERBOTEN = ('malgitter', 'kreisdiagramm', 'sektor', 'spalte')
 
 
@@ -48,12 +49,41 @@ def fb(antwort, beschreibung, c=None):
     return d
 
 
+# Texte nach Urteil 1250: gleichbleibendes Tempo/Förderrate, ganze Fahrt 2x Minuten, Becken anfangs leer; Malgitter-Nachfolger lässt die Zerlegung erschließen
+NEU_1250 = {
+    'BB2-1': {'text': 'Ein Zug fährt mit gleichbleibendem Tempo. Für 90 km braucht er genau x Minuten. Seine ganze Fahrt dauert doppelt so lange, '
+                      'also 2x Minuten. Wie weit fährt er auf der ganzen Fahrt?',
+              'h': 'Rechne zuerst, wie weit er in einer Minute kommt.',
+              'w': 'Für 90 km braucht er x Minuten, pro Minute fährt er also 90/x km. Die ganze Fahrt dauert 2x Minuten: (90/x) · 2x = 180x/x = 180. '
+                   'Antwort: Er fährt 180 km.'},
+    'BB2-2': {'text': 'Ein Drucker druckt mit gleichbleibendem Tempo. Für 60 Seiten braucht er genau x Sekunden. Er läuft zweieinhalbmal so lange, '
+                      'also 5x/2 Sekunden. Das Papier wiegt 80 g pro m². Wie viele Seiten druckt er?',
+              'h': 'Welche Angabe brauchst du nicht?',
+              'w': 'Für 60 Seiten braucht er x Sekunden, pro Sekunde druckt er also 60/x Seiten. In 5x/2 Sekunden sind das (60/x) · (5x/2) = 300x/(2x) = 150. '
+                   'Das Papiergewicht wird nicht gebraucht. Antwort: Er druckt 150 Seiten.'},
+    'BB2-3': {'text': 'Ein Becken wird mit zwei Pumpen gefüllt. Das Becken ist anfangs leer. Die erste Pumpe pumpt in jeder Minute gleich viel Wasser hinein; '
+                      'für 300 Liter braucht sie genau x Minuten. Sie läuft zwei Drittel dieser Zeit, also 2x/3 Minuten. Danach pumpt die zweite Pumpe '
+                      '4 Minuten lang 50 Liter pro Minute hinein. Wie viele Liter sind dann im Becken?',
+              'h': 'Rechne die beiden Abschnitte getrennt.',
+              'w': 'Die erste Pumpe schafft pro Minute 300/x Liter. In 2x/3 Minuten sind das (300/x) · (2x/3) = 600x/(3x) = 200 Liter. '
+                   'Die zweite Pumpe bringt 4 · 50 = 200 Liter. Das Becken war leer, also sind es zusammen 200 + 200 = 400. Antwort: Es sind 400 Liter im Becken.'},
+    'BB2-4': {'text': 'Kim rechnet 46 · 38 schriftlich. Seine erste Zeile, das Teilprodukt 46 · 30, ergibt 1 380. Diese Zeile lässt sich in zwei kleinere '
+                      'Teilprodukte zerlegen. Eines davon ist 40 · 30 = 1 200. Wie groß ist das andere?',
+              'h': 'Zerlege 46 in Zehner und Einer. Welcher Teil von 46 fehlt neben der 40 noch?',
+              'w': '46 = 40 + 6. Darum besteht die Zeile 46 · 30 aus den Teilprodukten 40 · 30 = 1 200 und 6 · 30 = 180. '
+                   'Probe: 1 200 + 180 = 1 380. Antwort: Das andere Teilprodukt ist 180.'},
+}
+FB_MALGITTER = [fb(1380, 'die ganze erste Zeile 46 · 30 genannt statt des zweiten, kleineren Teilprodukts', '46 * 30'),
+                fb(1200, 'das schon genannte Teilprodukt 40 · 30 noch einmal genannt', '40 * 30'),
+                fb(48, '6 · 8 gerechnet: die Einerziffer 8 von 38 statt des Zehnerwerts 30 genommen', '6 * 8')]
+
+
 # Fehlbilder der drei Bruchterm-Aufgaben (die Themen-Aufgaben hatten keine); je mit Rechenausdruck c, nachgerechnet unten
 FB_BRUCH = {
-    'BB2-1': [fb(90, 'nur die 90 km genommen, die doppelte Fahrzeit vergessen', '90'),
-              fb(45, 'durch 2 geteilt statt mit 2x malgenommen', '90 / 2')],
+    'BB2-1': [fb(90, 'nur die 90 km genommen, nicht mit der doppelten Fahrzeit malgenommen', '90'),
+              fb(45, '90 : 2 gerechnet statt 90 · 2', '90 / 2')],
     'BB2-2': [fb(300, 'mit 5 malgenommen, das Teilen durch 2 vergessen', '60 * 5'),
-              fb(24, 'durch 5x/2 geteilt statt malgenommen', '60 / (5 / 2)')],
+              fb(24, '60 durch 2,5 geteilt, statt mit 2,5 malzunehmen', '60 / (5 / 2)')],
     'BB2-3': [fb(200, 'nur einen der beiden Abschnitte gerechnet', '300 * 2 / 3'),
               fb(800, 'mit 2x malgenommen, das Teilen durch 3 vergessen', '300 * 2 + 50 * 4'),
               fb(500, 'die ganzen 300 Liter genommen statt zwei Drittel davon', '300 + 50 * 4')],
@@ -81,12 +111,12 @@ def bauen():
         alt = d['aufgaben'][idx]
         assert alt['f']['text'] == b['alter_text'] and alt['l'] == b['lernkarte'] and alt['s'] == b['stufe'] and alt['g'] == b['art'], k
         neu = copy.deepcopy(alt)
-        neu['f']['text'], neu['h'], neu['w'] = b['neuer_text'], b['neuer_hinweis'], b['neuer_weg']
+        neu['f']['text'], neu['h'], neu['w'] = NEU_1250[k]['text'], NEU_1250[k]['h'], NEU_1250[k]['w']   # Vorlage b['neuer_text'] … nach Urteil 1250 geschärft
         assert 'f' in {f for f in neu if neu.get(f) != alt.get(f)} <= {'f', 'h', 'w'} and set(b['unveraendert']) <= {f for f in alt if alt[f] == neu[f]}, k
         out.append({'kennung': k, 'teil': 'einkleidung',
                     'ersetzt': {'kennung': None, 'datei': datei, 'index_in_datei': idx, 'thema': d['thema_schluessel'], 'einheit_id': 34,
                                 'lernkarte': alt['l'], 'pool': alt['p'], 'stufe': alt['s'], 'alter_fragetext': alt['f']['text'],
-                                'alte_frage_json': alt['f'], 'alte_antworten': alt.get('a'), 'live': LIVE[k], 'pflicht': True},
+                                'alte_frage_json': alt['f'], 'alte_antworten': alt.get('a'), 'live': LIVE[k]},
                     'grund': b['mangel'] + ' (Regel R1, inhalte/plan/aufgabentexte-regeln.md)',
                     'thema': d['thema_schluessel'], 'lernkarte': alt['l'], 'stufe': alt['s'], 'typ': None, 'form': None, 'antwortform': alt['y'],
                     'regel': None, 'regel_name': None, 'zaehlt': 'ja', 'fehlbilder': FB_BRUCH[k], 'aufgabe': neu})
@@ -98,29 +128,35 @@ def bauen():
     assert alt['f']['text'] == ds['alter_text'] and e['lernkarte'] == ds['lernkarte'] == alt['l'] and alt['t'] == 'verfahren' and alt['s'] == ds['stufe']
     assert alt['o']['wert'] == ds['loesung'] and alt['g'] == ds['art'] and ds['grafik_neu'] is None
     neu = copy.deepcopy(alt)
-    neu['f'] = {'text': ds['neuer_text']}                      # keine Grafik mehr
-    neu['h'], neu['w'] = ds['neuer_hinweis'], ds['neuer_weg']
+    neu['f'] = {'text': NEU_1250['BB2-4']['text']}             # keine Grafik mehr; Text nach Urteil 1250 (Zerlegung erschließen statt 6 · 30 ausrechnen)
+    neu['h'], neu['w'] = NEU_1250['BB2-4']['h'], NEU_1250['BB2-4']['w']
     assert {f for f in neu if neu.get(f) != alt.get(f)} == {'f', 'h', 'w'}
     out.append({'kennung': 'BB2-4', 'teil': 'darstellung',
                 'ersetzt': {'kennung': ds['kennung'], 'datei': datei, 'index_in_datei': None, 'thema': e['thema'], 'einheit_id': 44,
                             'lernkarte': alt['l'], 'pool': alt['p'], 'stufe': alt['s'], 'alter_fragetext': alt['f']['text'],
-                            'alte_frage_json': alt['f'], 'alte_antworten': alt.get('a'), 'live': LIVE['BB2-4'], 'pflicht': True},
+                            'alte_frage_json': alt['f'], 'alte_antworten': alt.get('a'), 'live': LIVE['BB2-4']},
                 'grund': ' '.join(ds['mangel']) + ' (Regel R2)',
                 'thema': e['thema'], 'lernkarte': e['lernkarte'], 'stufe': e['stufe'], 'typ': e['typ'], 'form': e['form'], 'antwortform': e['antwortform'],
                 'regel': e['regel'], 'regel_name': e['regel_name'], 'zaehlt': e['zaehlt'],
-                'fehlbilder': [fb(f['antwort'], f['beschreibung']) for f in ds['neue_fehlbilder']], 'aufgabe': neu})
+                'fehlbilder': FB_MALGITTER, 'aufgabe': neu})
+    assert [f['antwort'] for f in FB_MALGITTER] == [f['antwort'] for f in ds['neue_fehlbilder']]
     # ---- BB2-5: R5-V123 Kreisdiagramm -> Torte/Stücke (Text aus pruefung-aufgabentexte-welle1.md, Abschnitt 5)
     datei = 'inhalte/mathe-profi/rollend-12/geometrie.winkel.json'
     e = roll(datei, 'R5-V123')
     alt = e['aufgabe']
     md = (WURZEL / 'inhalte/mathe-profi/pruefung-aufgabentexte-welle1.md').read_text(encoding='utf-8').split('## 5.')[1]
     t_alt = 'Ein Kreisdiagramm zeigt, welches Obst eine Klasse am liebsten mag. Die Tabelle nennt die Winkel von drei Sektoren. Der übrige Teil des Kreises heißt „Sonstiges“. Wie groß ist der Winkel des Sektors „Sonstiges“?'
-    t_neu = ('Eine Klasse hat abgestimmt, welches Obst sie am liebsten mag. Jede Antwort bekommt ein Stück einer runden Torte. Die Stücke stoßen in der Mitte '
-             'zusammen und füllen die Torte lückenlos. Die Tabelle nennt die Winkel von drei Stücken an der Spitze in der Mitte. Das übrige Stück heißt „Sonstiges“. '
-             'Wie groß ist der Winkel des Stücks „Sonstiges“?')
+    t_vorlage = ('Eine Klasse hat abgestimmt, welches Obst sie am liebsten mag. Jede Antwort bekommt ein Stück einer runden Torte. Die Stücke stoßen in der Mitte '
+                 'zusammen und füllen die Torte lückenlos. Die Tabelle nennt die Winkel von drei Stücken an der Spitze in der Mitte. Das übrige Stück heißt „Sonstiges“. '
+                 'Wie groß ist der Winkel des Stücks „Sonstiges“?')
+    kat = [z[0] for z in alt['f']['grafik']['zeilen']] + ['Sonstiges']          # Kategorien aus der Tabelle der Aufgabe (Urteil 1250)
+    assert kat == ['Äpfel', 'Bananen', 'Trauben', 'Sonstiges']
+    t_neu = ('Eine Klasse hat abgestimmt, welches Obst sie am liebsten mag. Für jede Antwortkategorie gibt es ein Stück einer runden Torte: '
+             + ', '.join(kat[:-1]) + ' und ' + kat[-1] + '. Die Stücke stoßen in der Mitte zusammen und füllen die Torte lückenlos. '
+             'Die Tabelle nennt die Winkel von drei Stücken an der Spitze in der Mitte. Wie groß ist der Winkel des Stücks „Sonstiges“?')
     h_neu = 'Alle Stücke zusammen füllen den Vollwinkel, also 360°. Wie viel Grad sind schon vergeben?'
     w_neu = 'Die drei genannten Stücke sind zusammen 120° + 90° + 45° = 255° groß. Der Rest bis 360° ist 360° − 255° = 105°.'
-    for t in (t_alt, t_neu, h_neu, w_neu, '„Winkel in der Mitte“'): assert t in md, t[:40]
+    for t in (t_alt, t_vorlage, h_neu, w_neu, '„Winkel in der Mitte“'): assert t in md, t[:40]
     assert alt['f']['text'] == t_alt and alt['f']['grafik']['kopf'] == ['Obst', 'Winkel im Kreisdiagramm']
     neu = copy.deepcopy(alt)
     neu['f']['text'], neu['f']['grafik']['kopf'][1], neu['h'], neu['w'] = t_neu, 'Winkel in der Mitte', h_neu, w_neu
@@ -131,16 +167,14 @@ def bauen():
     out.append({'kennung': 'BB2-5', 'teil': 'darstellung',
                 'ersetzt': {'kennung': 'R5-V123', 'datei': datei, 'index_in_datei': None, 'thema': e['thema'], 'einheit_id': 49,
                             'lernkarte': alt['l'], 'pool': alt['p'], 'stufe': alt['s'], 'alter_fragetext': alt['f']['text'],
-                            'alte_frage_json': alt['f'], 'alte_antworten': alt.get('a'), 'live': LIVE['BB2-5'], 'pflicht': False},
+                            'alte_frage_json': alt['f'], 'alte_antworten': alt.get('a'), 'live': LIVE['BB2-5']},
                 'grund': 'Der Text nennt ein „Kreisdiagramm“ und „Sektoren“; beides führt die Erklärung der Lernkarte nicht ein (sie kennt die runde Torte, Stücke, '
-                         '„in der Mitte zusammenstoßen“, Vollwinkel, lückenlos). Der Kopf der beiliegenden Tabelle sagt ebenfalls „Winkel im Kreisdiagramm“. (Regel R2) '
-                         'Ob die Aufgabe live ist, ist nicht bekannt: fehlt sie, überspringt das Paket dieses Paar und meldet es.',
+                         '„in der Mitte zusammenstoßen“, Vollwinkel, lückenlos). Der Kopf der beiliegenden Tabelle sagt ebenfalls „Winkel im Kreisdiagramm“. (Regel R2)',
                 'thema': e['thema'], 'lernkarte': e['lernkarte'], 'stufe': e['stufe'], 'typ': e['typ'], 'form': e['form'], 'antwortform': e['antwortform'],
                 'regel': e['regel'], 'regel_name': e['regel_name'], 'zaehlt': e['zaehlt'], 'fehlbilder': fbs, 'aufgabe': neu})
     return {'stand': STAND, 'paket': 'bestand-berichtigung-2',
             'hinweis': 'VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-1/vorschlag.json; zusätzlich ersetzt.live '
-                       '(Werte, die der Projektleiter an der echten Datenbank gelesen hat: zusätzliche Gegenprobe) und ersetzt.pflicht (false = fehlt die alte '
-                       'Aufgabe ganz, wird das Paar übersprungen und gemeldet). Die Kennungen BB2-* sind Platzhalter; die endgültigen stehen in abbildung.json.',
+                       '(Werte, die der Projektleiter an der echten Datenbank gelesen hat: zusätzliche Gegenprobe; alle fünf Paare Pflicht). Texte nach Urteil 1250. Die Kennungen BB2-* sind Platzhalter; die endgültigen stehen in abbildung.json.',
             'anzahl': len(out), 'aufgaben': out}
 
 
@@ -183,7 +217,8 @@ def pruefen(vs):
     # Teil-Nachrechnungen in den neuen Lösungswegen (die genannten Zwischenergebnisse)
     F_ = Fraction
     assert F_(90) * 2 == 180 and F_(60) * F_(5, 2) == 150 and F_(300) * F_(2, 3) == 200 and 4 * 50 == 200 and 200 + 200 == 400
-    assert 46 * 30 == 1380 and 40 * 30 == 1200 and 6 * 30 == 180 and 1380 - 1200 == 180 and 1200 + 180 == 1380 and 6 * 8 == 48
+    assert 46 * 30 == 1380 and 40 * 30 == 1200 and 6 * 30 == 180 and 1380 - 1200 == 180 and 1200 + 180 == 1380 and 6 * 8 == 48 and 40 + 6 == 46
+    assert F_(60) / F_(5, 2) == 24 and 90 / 2 == 45 and 60 * 5 == 300 and 300 * 2 + 50 * 4 == 800 and 300 + 50 * 4 == 500
     assert 120 + 90 + 45 == 255 and 360 - 255 == 105 and 360 - 120 - 90 == 150 and 360 - 120 - 45 == 195
     return fehler
 

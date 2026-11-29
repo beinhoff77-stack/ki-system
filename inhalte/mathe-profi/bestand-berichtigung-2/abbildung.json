@@ -1,7 +1,7 @@
 {
  "stand": "2026-11-29",
  "paket": "bestand-berichtigung-2",
- "hinweis": "BB2-… (Arbeitskennung in vorschlag.json) -> endgültige Kennung im Schema der Runde; Platz = Spalte reihenfolge der neuen Aufgabe; Vorgänger = die zu sperrende Aufgabe (Kennung nur bei Runden-Aufgaben; Themen-Aufgaben haben keine Kennung). Kennung und Platz setzen die Vergabe von BB1 fort. vorgaenger_id_live = vom Projektleiter an der echten Datenbank gelesene Kennnummer (Gegenprobe; null = unbekannt). pflicht = false: fehlt die alte Aufgabe, wird das Paar übersprungen.",
+ "hinweis": "BB2-… (Arbeitskennung in vorschlag.json) -> endgültige Kennung im Schema der Runde; Platz = Spalte reihenfolge der neuen Aufgabe; Vorgänger = die zu sperrende Aufgabe (Kennung nur bei Runden-Aufgaben; Themen-Aufgaben haben keine Kennung). Kennung und Platz setzen die Vergabe von BB1 fort. vorgaenger_id_live = vom Projektleiter an der echten Datenbank gelesene Kennnummer (Gegenprobe; alle Paare Pflicht).",
  "aufgaben": [
   {
    "bb": "BB2-1",
@@ -17,7 +17,7 @@
    "regel": null,
    "fehlbilder": 2,
    "vorgaenger_id_live": 36862,
-   "pflicht": true
+   "fehlbilder_alt": 0
   },
   {
    "bb": "BB2-2",
@@ -33,7 +33,7 @@
    "regel": null,
    "fehlbilder": 2,
    "vorgaenger_id_live": 36867,
-   "pflicht": true
+   "fehlbilder_alt": 0
   },
   {
    "bb": "BB2-3",
@@ -49,7 +49,7 @@
    "regel": null,
    "fehlbilder": 3,
    "vorgaenger_id_live": 36851,
-   "pflicht": true
+   "fehlbilder_alt": 0
   },
   {
    "bb": "BB2-4",
@@ -65,7 +65,7 @@
    "regel": null,
    "fehlbilder": 3,
    "vorgaenger_id_live": 48605,
-   "pflicht": true
+   "fehlbilder_alt": 3
   },
   {
    "bb": "BB2-5",
@@ -80,8 +80,8 @@
    "vorgaenger_datei": "inhalte/mathe-profi/rollend-12/geometrie.winkel.json",
    "regel": null,
    "fehlbilder": 3,
-   "vorgaenger_id_live": null,
-   "pflicht": false
+   "vorgaenger_id_live": 49509,
+   "fehlbilder_alt": 3
   }
  ]
 }

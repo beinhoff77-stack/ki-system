@@ -4,6 +4,12 @@ Stand 29.11.2026 (nach Gegenprüfung, Urteil 1233, 1237, 1240 und 1243, 1248, Le
 
 **55 Aufgaben** in zwei Einheiten (11 von 21 Lernzielen: `zahlen.potenzen_basis` 4 von 7, `zahlen.rechengesetze` 7 von 14). Je Lernziel **1 Test-Aufgabe** (`ersetzt_test`), **2 Korrektur-** und **2 Sicherungs-Aufgaben** (Entscheidung des Nutzers; vorher 1/3/3). Kennungen `VT1A-001` bis `VT1A-055`.
 
+## Welle 2 (30.11.2026, Kind 1, Klasse 5)
+
+**85 weitere Aufgaben** `VT1A-056` bis `VT1A-140`, nicht eingespielt, noch ohne Gegenprüfung und ohne Blindlösung: `zahlen.ganz` (6 Lernziele, 30 Aufgaben), `geometrie.grundbegriffe` (4, 20), `geometrie.ortslinien` (3, 15), `zahlen.teilbarkeit` (4, 20). Je Thema `th_<einheit>.py`, `<einheit>.json` und `bericht-welle2-<einheit>.md` (Auswahl, Wortlisten, Tabelle je Aufgabe). `bestandsvergleich-welle2.md` schreibt `bauen.py`. Die Dateien der Welle 1 erzeugt `bauen.py` byte-gleich wie vorher (Welle 1 wird getrennt geprüft und hat eine eigene Lagenfolge in `kern.py`).
+
+Die Einheiten der Welle 2 stehen nicht in `inhalte/mathe-profi/vtest-1/auswahl.json`. `bauen.py` schreibt deshalb eine ergänzte Kopie nach `auswahl-welle2/auswahl.json` und prüft so: `python3 -I tools/vtest_pruefen.py --runde 1a --auswahl inhalte/mathe-profi/vtest-1a/auswahl-welle2/auswahl.json`. Ohne `--auswahl` meldet das Werkzeug, bis die Einträge in `vtest-1/auswahl.json` stehen, für jede Aufgabe der Welle 2 „gehört nicht zu Runde 1a“.
+
 ## Dateien
 
 | Datei | Inhalt |

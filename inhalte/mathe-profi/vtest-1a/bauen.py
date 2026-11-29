@@ -23,12 +23,27 @@ import kern                      # noqa: E402
 from kern import A, ip, WURZEL, POOLS   # noqa: E402
 
 KUERZEL = "VT1A"
-EINHEITEN = ["zahlen.potenzen_basis", "zahlen.rechengesetze"]
+WELLE1 = ["zahlen.potenzen_basis", "zahlen.rechengesetze"]
+# Welle 2 (30.11., Kind 1, Klasse 5): neue Einheiten; Kennungen ab VT1A-056. Auswahl der Lernziele: bericht-welle2-<einheit>.md.
+WELLE2 = ["zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien", "zahlen.teilbarkeit"]
+EINHEITEN = WELLE1 + WELLE2
 # gewählte Lernziele (Reihenfolge der Etappen); die Begründung steht in auswahl.md
 GEWAEHLT = {
     "zahlen.potenzen_basis": ["schreibweise", "quadrat", "zehner", "sach"],
     "zahlen.rechengesetze": ["klammern", "termaufbau", "vorteil", "verteilen", "umkehraufgabe_mal", "ueberschlag", "sach"],
+    "zahlen.ganz": ["zahlengerade", "betrag", "addieren", "subtrahieren", "ketten", "verstehen"],
+    "geometrie.grundbegriffe": ["strecken", "kreis_lage", "vierecke", "verstehen"],
+    "geometrie.ortslinien": ["parallelen", "verknuepfen", "verstehen"],
+    "zahlen.teilbarkeit": ["teiler", "endziffer", "neunerregel", "primzahl"],
 }
+AUSWAHL_GRUND = {   # Begründung der Auswahl (ausführlich in bericht-welle2-<einheit>.md)
+    "zahlen.ganz": "Gewählt nach Verstehensgehalt unter der Regel ⌈11/2⌉ = 6 ohne zwei R oder drei V nebeneinander: zahlengerade (Abschnittswert erschließen), betrag (Abstand, Gegenzahl, Fälle), addieren (weiter weg von 0 entscheidet), subtrahieren (Gegenzahl addieren, minus minus), ketten (Klammern auflösen, Zeichen wandern mit), verstehen (Gegenbeispiel, Grenzfall). deuten, ordnen, schriftlich_plus_minus, umkehraufgabe, sach bleiben Rechnen.",
+    "geometrie.grundbegriffe": "⌈7/2⌉ = 4, Muster RVRVRVV: strecken (über die 0 addieren, sonst abziehen; Fälle), kreis_lage (Abstand gegen Radius, auch umgekehrt), vierecke (Nachbar- gegen Gegenseiten, Quadrat als Raute und Rechteck), verstehen (Gegenbeispiel und Voraussetzung). koordinaten, lagebeziehungen, winkelarten bleiben Rechnen bzw. Einordnen.",
+    "geometrie.ortslinien": "⌈6/2⌉ = 3, Muster RVRVRV: parallelen (zwei Seiten, rückwärts über g, Streifen mit Rand), verknuepfen (beide Parallelen prüfen, Höchstzahl, alle Anzahlen), verstehen (Gegenbeispiel Kreis im Kreis, höchstens/genau/mindestens, unendlich viele). kreislinie, zwei_kreise, sachsituationen bleiben Rechnen bzw. Anwenden.",
+    "zahlen.teilbarkeit": "⌈7/2⌉ = 4 (rollend-einheiten zählt die Vertiefung neunerregel mit), Muster VRVRVVR (lz: teiler, vielfache, endziffer, quersumme, neunerregel, primzahl, primfaktoren): teiler (Teilerpaare, gleiches Paar zählt einmal, rückwärts), endziffer (nur die letzte Ziffer; 2 und 5 zusammen), neunerregel (durch 3 heißt nicht durch 9, fehlende Ziffer), primzahl (1 ist keine, ungerade ist nicht prim, Produkt zweier Primzahlen). vielfache, quersumme, primfaktoren bleiben Rechnen.",
+}
+NEGATIV_ERLAUBT = {"zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien"}        # Einheiten, deren Zahl-Antworten negativ oder 0 sein dürfen
+STAND = {s: "2026-11-28" for s in WELLE1} | {s: "2026-11-30" for s in WELLE2}
 # Abgrenzung je Aufgabe: Feld „unterschied“ in th_*.py (wird als „abgrenzung“ geschrieben und steht in bestandsvergleich.md).
 VERBOTEN_LZ = {"negativ", "mal_ganz", "geteilt_ganz"}      # Rechnen mit negativen Zahlen: nicht Klasse 5
 NAMEN_SUMMEN = {"8535e86c8118", "6a61eb7383e8", "ac818c81a10c", "96ae70b8d33e", "a26ac014d8b9", "4dd68e2ab3a3", "97bbc80c5a10", "68168224c472", "f7f376a1fcd0"}   # sha256-Anfänge; keine Namen im Klartext
@@ -39,6 +54,7 @@ REGELN = {e["kennung"]: e for e in KENN}
 
 # ═════════ Themen-Dateien laden ═════════
 for schl in EINHEITEN:
+    kern.WELLE = 1 if schl in WELLE1 else 2
     pfad = os.path.join(HIER, "th_" + schl.replace(".", "_") + ".py")
     exec(compile(open(pfad, encoding="utf-8").read(), pfad, "exec"), {"__name__": "th", "neu": kern.neu, "Z": kern.Z, "W": kern.W})
 
@@ -48,6 +64,11 @@ for p in sorted(glob.glob(os.path.join(WURZEL, "inhalte", "themen", "*.json"))):
     d = json.load(open(p, encoding="utf-8"))
     BESTAND[d["thema_schluessel"]] = d
 PFLICHT = {s: BESTAND[s]["inhalt"]["bewertung"]["lernziele_pflicht"] for s in EINHEITEN}
+# Welle 2: Zahl der Lernziele wie tools/vtest_pruefen.py aus inhalte/plan/rollend-einheiten.json („lz“); bei zahlen.teilbarkeit gehört dort
+# die Vertiefung neunerregel dazu (7 statt 6 Pflicht-Lernziele). Für alle anderen Einheiten sind beide Listen gleich.
+_PLAN_LZ = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"]
+for _s in WELLE2:
+    PFLICHT[_s] = _PLAN_LZ[_s]["lz"]
 
 ZAHL = re.compile(r"[−-]?\d+(?:[  ]\d{3})*(?:[,.]\d+)?")
 HOCH = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
@@ -99,7 +120,9 @@ for s in EINHEITEN:
             assert len(ip_) == len(set(ip_)), (s, lz, p_, "Denkfigur doppelt im selben Pool", ip_)
         assert sum(a["schema"] for a in xs) <= 1, (s, lz, "höchstens eine Schema-Aufgabe", [a["idee"] for a in xs if a["schema"]])
         assert not [a for a in xs if a["pool"] == "test"][0]["schema"], (s, lz, "Test ist keine Schema-Aufgabe")
-assert len(A) == 55, len(A)
+        if s in WELLE2:   # Vorgabe 16 (aufgaben-vorgaben.md): höchstens zwei von fünf Aufgaben derselben Bauart
+            assert max(Counter(a["bauplan"] for a in xs).values()) <= 2, (s, lz, "mehr als zwei Aufgaben derselben Bauart", dict(Counter(a["bauplan"] for a in xs)))
+assert len([a for a in A if a["thema"] in WELLE1]) == 55, len(A)
 assert all(a["thema"] in EINHEITEN and a["lz"] in GEWAEHLT[a["thema"]] for a in A)
 
 # ═════════ Bestand für die Doppelungsprüfung ═════════
@@ -180,12 +203,12 @@ for zaehler, a in enumerate(A, 1):
 
         if q["y"] == "zahl":
             soll = ip.rechne(q["c"])
-            assert soll == ip.zahlwert(q["o"]["wert"]) and soll.denominator == 1 and soll > 0, (kenn, "Rechnung 1", soll, q["o"]["wert"])
+            assert soll == ip.zahlwert(q["o"]["wert"]) and soll.denominator == 1 and (soll > 0 or a["thema"] in NEGATIV_ERLAUBT), (kenn, "Rechnung 1", soll, q["o"]["wert"])
             eintrag["loesung_rechnung"] = q["c"]
             if re.search(r"\brunde|gerundet", text, re.I):
                 eintrag["runden"] = 0
             assert auswerten(a["zweit"][0]) == soll, (kenn, "zweite Rechnung", auswerten(a["zweit"][0]), soll)
-            if soll >= 10:
+            if abs(soll) >= 10:
                 assert soll not in zahlen_im(text), (kenn, "Ergebnis steht schon im Text")
             assert a["fb"] and len(a["fb"]) >= 2, (kenn, "mindestens zwei Fehlbilder")
             werte = set()
@@ -255,162 +278,168 @@ for s in EINHEITEN:
 
 # ═════════ Bauart-Prüfungen der Auswahlaufgaben (Urteil 1222 und frühere Vorprüfungen) ═════════
 import re as _re
-AUSW = [e for l in aus.values() for e in l if e["antwortform"] == "auswahl"]
-PROBLEME = []
+# Welle 1 (55 Aufgaben) und Welle 2 werden getrennt geprüft, damit die Verteilung der Welle 1 unverändert bleibt.
+for WELLE_NR, WELLE_E in ((1, WELLE1), (2, WELLE2)):
+    aus_w = {s: aus[s] for s in WELLE_E}
+    if not any(e["antwortform"] == "auswahl" for l in aus_w.values() for e in l):
+        continue
+    print("── Welle %d ──" % WELLE_NR)
+    AUSW = [e for l in aus_w.values() for e in l if e["antwortform"] == "auswahl"]
+    PROBLEME = []
 
 
-def _opts(e):
-    a_ = e["aufgabe"]["a"]; r_ = e["aufgabe"]["o"]["index"]
-    return a_[r_], [o for i, o in enumerate(a_) if i != r_]
+    def _opts(e):
+        a_ = e["aufgabe"]["a"]; r_ = e["aufgabe"]["o"]["index"]
+        return a_[r_], [o for i, o in enumerate(a_) if i != r_]
 
 
-def _urteil(o):
-    """Urteil einer Option: Teil vor „: “ (wenn kurz und ohne Ziffer, z. B. „Immer: …“) oder vor „, denn/weil“; sonst die ganze Option."""
-    m = _re.match(r"([^:\d]{0,40}?[A-Za-zäöüÄÖÜß]): ", o)
-    if m and len(m.group(1).split()) <= 6:
-        return m.group(1).strip()
-    m = _re.match(r"(.+?), (denn|weil) ", o)
-    if m:
-        return m.group(1).strip()
-    return o.strip()
+    def _urteil(o):
+        """Urteil einer Option: Teil vor „: “ (wenn kurz und ohne Ziffer, z. B. „Immer: …“) oder vor „, denn/weil“; sonst die ganze Option."""
+        m = _re.match(r"([^:\d]{0,40}?[A-Za-zäöüÄÖÜß]): ", o)
+        if m and len(m.group(1).split()) <= 6:
+            return m.group(1).strip()
+        m = _re.match(r"(.+?), (denn|weil) ", o)
+        if m:
+            return m.group(1).strip()
+        return o.strip()
 
 
-def _zahlen(o):
-    return [z.replace(" ", "") for z in _re.findall(r"\d[\d ]*\d|\d", o)]
+    def _zahlen(o):
+        return [z.replace(" ", "") for z in _re.findall(r"\d[\d ]*\d|\d", o)]
 
 
-MERKMALE_EINZEL = {
-    "Gleichheitszeichen": r"=", "Malpunkt": r"·", "Regelwort darf/muss/man": r"\b(darf|dürfen|muss|müssen|man)\b", "denn/weil": r"\b(denn|weil)\b",
-    "Nebensatz": r"\b(dass|wenn|damit|sodass|obwohl|während|wobei|bevor|nachdem)\b", "Sammel": r"\b(Beide|beide|Genau|Alle|alle|Keine?r?|Weder|Nur|nur|allein)\b",
-    "Absolutwort": r"\b(immer|nie|niemals|stets|jede[rsmn]?|jedes)\b", "Verneinung": r"\b(nicht|kein|keine|keinen|ohne)\b", "kleiner/größer": r"\b(kleiner|größer|mehr|weniger)\b",
-}
-for e in AUSW:
-    k_ = e["kennung"]; ri, fa = _opts(e); a_ = e["aufgabe"]["a"]
-    # (1) genau eine Option mit „=“ ist verboten (sonst verrät sie die richtige Antwort)
-    mit_gleich = [o for o in a_ if "=" in o]
-    if len(mit_gleich) == 1:
-        PROBLEME.append((k_, "genau eine Option enthält „=“"))
-    # (2) kein Ablenker mit gleichem Urteil wie die richtige Option (richtige Folgerung, falsche Begründung)
-    for o in fa:
-        if _urteil(o) == _urteil(ri) and _urteil(ri) not in ("Fehler",):
-            PROBLEME.append((k_, "Ablenker mit gleichem Urteil wie die richtige Option", o[:50]))
-        if _urteil(o) == "Fehler" and _urteil(ri) == "Fehler":
-            zr = _zahlen(ri.split("Richtig wäre")[-1]); zo = _zahlen(o.split("Richtig wäre")[-1])
-            if zr and zo and zr[-1] == zo[-1]:
-                PROBLEME.append((k_, "Ablenker nennt dieselbe Berichtigung wie die richtige Option", o[:50]))
-    # (2b) jedes Urteil (erster Satzteil) höchstens einmal je Aufgabe (B2)
-    uu = Counter(_urteil(o) for o in a_)
-    if max(uu.values()) > 1:
-        PROBLEME.append((k_, "zwei Optionen mit gleichem Urteil", [u for u, n in uu.items() if n > 1]))
-    # (2c) kein Bauart-Merkmal nur in der richtigen Option (B1, Auftrag Punkt 5)
-    for name_, rx_ in MERKMALE_EINZEL.items():
-        mit_ = [o for o in a_ if _re.search(rx_, o, _re.I)]
-        if len(mit_) == 1 and mit_[0] == ri:
-            PROBLEME.append((k_, "Merkmal nur in der richtigen Option", name_))
-    # (2d) Zwillings-Ablenker (Vorprüfung W1-2, B2): Optionen mit gleichem Anfang (5 Wörter) oder mit genau einem
-    # abweichenden Wort bilden Gruppen. Eine Zweiergruppe mit der richtigen Option ist nur erlaubt, wenn es eine zweite Gruppe gibt.
-    tok = [o.split() for o in a_]
-    nachbar = {i: set() for i in range(len(a_))}
-    for i in range(len(a_)):
-        for j in range(i + 1, len(a_)):
-            gleich_anfang = len(tok[i]) >= 5 and len(tok[j]) >= 5 and tok[i][:5] == tok[j][:5]
-            ein_wort = len(tok[i]) == len(tok[j]) and sum(x != y for x, y in zip(tok[i], tok[j])) == 1
-            if gleich_anfang or ein_wort:
-                nachbar[i].add(j); nachbar[j].add(i)
-    gruppen, frei = [], set(range(len(a_)))
-    while frei:
-        st_ = frei.pop(); g_ = {st_}; rand_ = [st_]
-        while rand_:
-            for n_ in nachbar[rand_.pop()]:
-                if n_ not in g_:
-                    g_.add(n_); rand_.append(n_); frei.discard(n_)
-        if len(g_) > 1:
-            gruppen.append(g_)
-    ri_i = e["aufgabe"]["o"]["index"]
-    for g_ in gruppen:
-        if ri_i in g_ and len(g_) == 2 and len(gruppen) == 1:
-            PROBLEME.append((k_, "Zwillings-Ablenker: einziges gleich gebautes Paar enthält die richtige Option"))
-    # (3) die richtige Option ist nicht um 25 % oder mehr länger als die längste falsche
-    if len(ri) >= 1.25 * max(len(o) for o in fa) and len(ri) > 20:
-        PROBLEME.append((k_, "richtige Option mindestens 25 % länger als die längste falsche", len(ri), max(len(o) for o in fa)))
-laenger = [e["kennung"] for e in AUSW if len(_opts(e)[0]) > max(len(o) for o in _opts(e)[1])]
-kurz = [e["kennung"] for e in AUSW if len(_opts(e)[0]) < min(len(o) for o in _opts(e)[1])]
-if len(laenger) > .35 * len(AUSW):
-    PROBLEME.append(("richtige Option zu oft die längste", len(laenger), len(AUSW)))
-if len(kurz) > .35 * len(AUSW):
-    PROBLEME.append(("richtige Option zu oft die kürzeste", len(kurz), len(AUSW)))
-if os.environ.get("VT_TAB"):
+    MERKMALE_EINZEL = {
+        "Gleichheitszeichen": r"=", "Malpunkt": r"·", "Regelwort darf/muss/man": r"\b(darf|dürfen|muss|müssen|man)\b", "denn/weil": r"\b(denn|weil)\b",
+        "Nebensatz": r"\b(dass|wenn|damit|sodass|obwohl|während|wobei|bevor|nachdem)\b", "Sammel": r"\b(Beide|beide|Genau|Alle|alle|Keine?r?|Weder|Nur|nur|allein)\b",
+        "Absolutwort": r"\b(immer|nie|niemals|stets|jede[rsmn]?|jedes)\b", "Verneinung": r"\b(nicht|kein|keine|keinen|ohne)\b", "kleiner/größer": r"\b(kleiner|größer|mehr|weniger)\b",
+    }
     for e in AUSW:
-        print(e["kennung"], e["pool"][:4], "r=%d" % e["aufgabe"]["o"]["index"], [len(o) for o in e["aufgabe"]["a"]])
+        k_ = e["kennung"]; ri, fa = _opts(e); a_ = e["aufgabe"]["a"]
+        # (1) genau eine Option mit „=“ ist verboten (sonst verrät sie die richtige Antwort)
+        mit_gleich = [o for o in a_ if "=" in o]
+        if len(mit_gleich) == 1:
+            PROBLEME.append((k_, "genau eine Option enthält „=“"))
+        # (2) kein Ablenker mit gleichem Urteil wie die richtige Option (richtige Folgerung, falsche Begründung)
+        for o in fa:
+            if _urteil(o) == _urteil(ri) and _urteil(ri) not in ("Fehler",):
+                PROBLEME.append((k_, "Ablenker mit gleichem Urteil wie die richtige Option", o[:50]))
+            if _urteil(o) == "Fehler" and _urteil(ri) == "Fehler":
+                zr = _zahlen(ri.split("Richtig wäre")[-1]); zo = _zahlen(o.split("Richtig wäre")[-1])
+                if zr and zo and zr[-1] == zo[-1]:
+                    PROBLEME.append((k_, "Ablenker nennt dieselbe Berichtigung wie die richtige Option", o[:50]))
+        # (2b) jedes Urteil (erster Satzteil) höchstens einmal je Aufgabe (B2)
+        uu = Counter(_urteil(o) for o in a_)
+        if max(uu.values()) > 1:
+            PROBLEME.append((k_, "zwei Optionen mit gleichem Urteil", [u for u, n in uu.items() if n > 1]))
+        # (2c) kein Bauart-Merkmal nur in der richtigen Option (B1, Auftrag Punkt 5)
+        for name_, rx_ in MERKMALE_EINZEL.items():
+            mit_ = [o for o in a_ if _re.search(rx_, o, _re.I)]
+            if len(mit_) == 1 and mit_[0] == ri:
+                PROBLEME.append((k_, "Merkmal nur in der richtigen Option", name_))
+        # (2d) Zwillings-Ablenker (Vorprüfung W1-2, B2): Optionen mit gleichem Anfang (5 Wörter) oder mit genau einem
+        # abweichenden Wort bilden Gruppen. Eine Zweiergruppe mit der richtigen Option ist nur erlaubt, wenn es eine zweite Gruppe gibt.
+        tok = [o.split() for o in a_]
+        nachbar = {i: set() for i in range(len(a_))}
+        for i in range(len(a_)):
+            for j in range(i + 1, len(a_)):
+                gleich_anfang = len(tok[i]) >= 5 and len(tok[j]) >= 5 and tok[i][:5] == tok[j][:5]
+                ein_wort = len(tok[i]) == len(tok[j]) and sum(x != y for x, y in zip(tok[i], tok[j])) == 1
+                if gleich_anfang or ein_wort:
+                    nachbar[i].add(j); nachbar[j].add(i)
+        gruppen, frei = [], set(range(len(a_)))
+        while frei:
+            st_ = frei.pop(); g_ = {st_}; rand_ = [st_]
+            while rand_:
+                for n_ in nachbar[rand_.pop()]:
+                    if n_ not in g_:
+                        g_.add(n_); rand_.append(n_); frei.discard(n_)
+            if len(g_) > 1:
+                gruppen.append(g_)
+        ri_i = e["aufgabe"]["o"]["index"]
+        for g_ in gruppen:
+            if ri_i in g_ and len(g_) == 2 and len(gruppen) == 1:
+                PROBLEME.append((k_, "Zwillings-Ablenker: einziges gleich gebautes Paar enthält die richtige Option"))
+        # (3) die richtige Option ist nicht um 25 % oder mehr länger als die längste falsche
+        if len(ri) >= 1.25 * max(len(o) for o in fa) and len(ri) > 20:
+            PROBLEME.append((k_, "richtige Option mindestens 25 % länger als die längste falsche", len(ri), max(len(o) for o in fa)))
+    laenger = [e["kennung"] for e in AUSW if len(_opts(e)[0]) > max(len(o) for o in _opts(e)[1])]
+    kurz = [e["kennung"] for e in AUSW if len(_opts(e)[0]) < min(len(o) for o in _opts(e)[1])]
+    if len(laenger) > .35 * len(AUSW):
+        PROBLEME.append(("richtige Option zu oft die längste", len(laenger), len(AUSW)))
+    if len(kurz) > .35 * len(AUSW):
+        PROBLEME.append(("richtige Option zu oft die kürzeste", len(kurz), len(AUSW)))
+    if os.environ.get("VT_TAB"):
+        for e in AUSW:
+            print(e["kennung"], e["pool"][:4], "r=%d" % e["aufgabe"]["o"]["index"], [len(o) for o in e["aufgabe"]["a"]])
 
-# (4) Merkmale gleich verteilt zwischen richtiger und falschen Optionen (Anteil der richtigen mit Merkmal gegen Anteil der falschen)
-MERKMALE = {
-    "denn/weil": r"\b(denn|weil)\b",
-    "Nebensatz (dass/wenn/damit/sodass/obwohl/während/wobei)": r"\b(dass|wenn|damit|sodass|obwohl|während|wobei|bevor|nachdem)\b",
-    "Sammel (Beide/Genau/Alle/Keine/Weder/Nur/allein)": r"\b(Beide|Genau|Alle|Keine?r?|Weder|Nur|allein)\b",
-    "Absolut (immer/nie/jede/stets/niemals)": r"\b(immer|nie|niemals|stets|jede[rsmn]?|jedes)\b",
-    "höchstens/mindestens": r"\b(höchstens|mindestens)\b",
-    "Verneinung (nicht/kein/ohne)": r"\b(nicht|kein|keine|keinen|ohne)\b",
-    "kleiner/größer": r"\b(kleiner|größer|mehr|weniger)\b",
-    "Rechnung mit „=“": r"=",
-    "Malpunkt „·“": r"·",
-    "Regelwort darf/muss/man": r"\b(darf|dürfen|muss|müssen|man)\b",
-}
-MS = {}
-for name, rx in MERKMALE.items():
-    nr = sum(1 for e in AUSW if _re.search(rx, _opts(e)[0])); nf = sum(1 for e in AUSW for o in _opts(e)[1] if _re.search(rx, o))
-    nfall = sum(len(_opts(e)[1]) for e in AUSW)
-    pr, pf = nr / len(AUSW), nf / nfall
-    MS[name] = (nr, nf, round(pr, 2), round(pf, 2))
-    erw = pf * len(AUSW)
-    if (nr + nf >= 6 and abs(pr - pf) > .2) or (erw >= 2.5 and (nr < .4 * erw or nr > 2.5 * erw + 1)):
-        PROBLEME.append(("Merkmal „%s“ ungleich verteilt: richtige %.2f, falsche %.2f" % (name, pr, pf), nr, nf))
-# (5) Lage der richtigen Antwort: gleichmäßig und unregelmäßig
-lagen = defaultdict(list)
-for e in AUSW:
-    lagen[len(e["aufgabe"]["a"])].append(e["aufgabe"]["o"]["index"])
-for k, v in lagen.items():
-    c = Counter(v)
-    if max(c.values()) - min(c.get(i, 0) for i in range(k)) > 2:
-        PROBLEME.append(("Lage der richtigen Antwort nicht gleichmäßig", k, dict(c)))
-folge = [e["aufgabe"]["o"]["index"] for e in AUSW if len(e["aufgabe"]["a"]) == 4]
-for i in range(len(folge) - 2):
-    t_ = folge[i:i + 3]
-    if t_[0] == t_[1] == t_[2] or (t_[1] - t_[0] == t_[2] - t_[1] and abs(t_[1] - t_[0]) == 1):
-        PROBLEME.append(("Lage der richtigen Antwort folgt einem Muster (gleich oder Treppe)", i, t_))
-for p_ in (2, 3, 4, 5, 6, 8):
-    gl = sum(1 for i in range(len(folge) - p_) if folge[i] == folge[i + p_]); n_ = len(folge) - p_
-    if n_ >= 8 and gl / n_ > .5:
-        PROBLEME.append(("Lage der richtigen Antwort wiederholt sich mit Abstand %d" % p_, gl, n_))
-# (6) Anfangswörter
-MUSTER = {p: [0, 0] for p in ("Kein Fehler", "Nur ", "Keiner", "Beide")}
-for e in AUSW:
-    a_ = e["aufgabe"]["a"]; ri_ = e["aufgabe"]["o"]["index"]
-    for pre in MUSTER:
-        MUSTER[pre][0] += sum(1 for o in a_ if o.startswith(pre)); MUSTER[pre][1] += int(a_[ri_].startswith(pre))
-for pre, (n_alle, n_ri) in MUSTER.items():
-    if n_alle and n_ri / n_alle < .2:
-        PROBLEME.append(("Anfangswort „%s“ fast nie richtig" % pre, n_ri, n_alle))
-nz = [e for l in aus.values() for e in l if e["antwortform"] == "zahl"]
-tp = [e for l in aus.values() for e in l if e["pool"] == "test"]
-print("Statistik: Auswahl %d, Zahl %d, Lücken %d (gesamt %d); Test-Pool: Auswahl %d von %d" % (len(AUSW), len(nz), sum(1 for l in aus.values() for e in l if e["antwortform"] == "luecken"), len(AUSW) + len(nz), sum(1 for e in tp if e["antwortform"] == "auswahl"), len(tp)))
-print("Länge: richtige Option die längste in %d von %d (%.0f %%), die kürzeste in %d" % (len(laenger), len(AUSW), 100 * len(laenger) / len(AUSW), len(kurz)))
-print("Lage der richtigen Antwort:", {k: dict(sorted(Counter(v).items())) for k, v in lagen.items()}, "Folge:", "".join(map(str, folge)))
-print("Anfangswörter (alle, davon richtig):", {k: tuple(v) for k, v in MUSTER.items()})
-for name, (nr, nf, pr, pf) in MS.items():
-    print("  Merkmal %-58s richtige %2d (%.2f)  falsche %2d (%.2f)" % (name, nr, pr, nf, pf))
-assert not PROBLEME or os.environ.get("VT_NOCHECK"), PROBLEME
+    # (4) Merkmale gleich verteilt zwischen richtiger und falschen Optionen (Anteil der richtigen mit Merkmal gegen Anteil der falschen)
+    MERKMALE = {
+        "denn/weil": r"\b(denn|weil)\b",
+        "Nebensatz (dass/wenn/damit/sodass/obwohl/während/wobei)": r"\b(dass|wenn|damit|sodass|obwohl|während|wobei|bevor|nachdem)\b",
+        "Sammel (Beide/Genau/Alle/Keine/Weder/Nur/allein)": r"\b(Beide|Genau|Alle|Keine?r?|Weder|Nur|allein)\b",
+        "Absolut (immer/nie/jede/stets/niemals)": r"\b(immer|nie|niemals|stets|jede[rsmn]?|jedes)\b",
+        "höchstens/mindestens": r"\b(höchstens|mindestens)\b",
+        "Verneinung (nicht/kein/ohne)": r"\b(nicht|kein|keine|keinen|ohne)\b",
+        "kleiner/größer": r"\b(kleiner|größer|mehr|weniger)\b",
+        "Rechnung mit „=“": r"=",
+        "Malpunkt „·“": r"·",
+        "Regelwort darf/muss/man": r"\b(darf|dürfen|muss|müssen|man)\b",
+    }
+    MS = {}
+    for name, rx in MERKMALE.items():
+        nr = sum(1 for e in AUSW if _re.search(rx, _opts(e)[0])); nf = sum(1 for e in AUSW for o in _opts(e)[1] if _re.search(rx, o))
+        nfall = sum(len(_opts(e)[1]) for e in AUSW)
+        pr, pf = nr / len(AUSW), nf / nfall
+        MS[name] = (nr, nf, round(pr, 2), round(pf, 2))
+        erw = pf * len(AUSW)
+        if (nr + nf >= 6 and abs(pr - pf) > .2) or (erw >= 2.5 and (nr < .4 * erw or nr > 2.5 * erw + 1)):
+            PROBLEME.append(("Merkmal „%s“ ungleich verteilt: richtige %.2f, falsche %.2f" % (name, pr, pf), nr, nf))
+    # (5) Lage der richtigen Antwort: gleichmäßig und unregelmäßig
+    lagen = defaultdict(list)
+    for e in AUSW:
+        lagen[len(e["aufgabe"]["a"])].append(e["aufgabe"]["o"]["index"])
+    for k, v in lagen.items():
+        c = Counter(v)
+        if max(c.values()) - min(c.get(i, 0) for i in range(k)) > 2:
+            PROBLEME.append(("Lage der richtigen Antwort nicht gleichmäßig", k, dict(c)))
+    folge = [e["aufgabe"]["o"]["index"] for e in AUSW if len(e["aufgabe"]["a"]) == 4]
+    for i in range(len(folge) - 2):
+        t_ = folge[i:i + 3]
+        if t_[0] == t_[1] == t_[2] or (t_[1] - t_[0] == t_[2] - t_[1] and abs(t_[1] - t_[0]) == 1):
+            PROBLEME.append(("Lage der richtigen Antwort folgt einem Muster (gleich oder Treppe)", i, t_))
+    for p_ in (2, 3, 4, 5, 6, 8):
+        gl = sum(1 for i in range(len(folge) - p_) if folge[i] == folge[i + p_]); n_ = len(folge) - p_
+        if n_ >= 8 and gl / n_ > .5:
+            PROBLEME.append(("Lage der richtigen Antwort wiederholt sich mit Abstand %d" % p_, gl, n_))
+    # (6) Anfangswörter
+    MUSTER = {p: [0, 0] for p in ("Kein Fehler", "Nur ", "Keiner", "Beide")}
+    for e in AUSW:
+        a_ = e["aufgabe"]["a"]; ri_ = e["aufgabe"]["o"]["index"]
+        for pre in MUSTER:
+            MUSTER[pre][0] += sum(1 for o in a_ if o.startswith(pre)); MUSTER[pre][1] += int(a_[ri_].startswith(pre))
+    for pre, (n_alle, n_ri) in MUSTER.items():
+        if n_alle and n_ri / n_alle < .2:
+            PROBLEME.append(("Anfangswort „%s“ fast nie richtig" % pre, n_ri, n_alle))
+    nz = [e for l in aus_w.values() for e in l if e["antwortform"] == "zahl"]
+    tp = [e for l in aus_w.values() for e in l if e["pool"] == "test"]
+    print("Statistik: Auswahl %d, Zahl %d, Lücken %d (gesamt %d); Test-Pool: Auswahl %d von %d" % (len(AUSW), len(nz), sum(1 for l in aus_w.values() for e in l if e["antwortform"] == "luecken"), len(AUSW) + len(nz), sum(1 for e in tp if e["antwortform"] == "auswahl"), len(tp)))
+    print("Länge: richtige Option die längste in %d von %d (%.0f %%), die kürzeste in %d" % (len(laenger), len(AUSW), 100 * len(laenger) / len(AUSW), len(kurz)))
+    print("Lage der richtigen Antwort:", {k: dict(sorted(Counter(v).items())) for k, v in lagen.items()}, "Folge:", "".join(map(str, folge)))
+    print("Anfangswörter (alle, davon richtig):", {k: tuple(v) for k, v in MUSTER.items()})
+    for name, (nr, nf, pr, pf) in MS.items():
+        print("  Merkmal %-58s richtige %2d (%.2f)  falsche %2d (%.2f)" % (name, nr, pr, nf, pf))
+    assert not PROBLEME or os.environ.get("VT_NOCHECK"), PROBLEME
 
 # ═════════ Schreiben ═════════
 KURZ = {"zahlen.potenzen_basis": "Klasse 5, Potenzen als Schreibweise", "zahlen.rechengesetze": "Klasse 5, Grundrechenarten und Rechengesetze"}
 for s in EINHEITEN:
-    json.dump({"stand": "2026-11-28", "runde": "vtest-1a", "kuerzel": KUERZEL, "flug": "vt1a-" + s, "titel": s, "fuer": "Klasse 5", "klasse": 5, "themen": [s], "themen_datei_im_bestand": s,
+    json.dump({"stand": STAND[s], "runde": "vtest-1a", "kuerzel": KUERZEL, "flug": "vt1a-" + s, "titel": s, "fuer": "Klasse 5", "klasse": 5, "themen": [s], "themen_datei_im_bestand": s,
                "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), Auftrag „Verstehen in Tests“. Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, stufe, typ (Aufgabentyp g), form (optional), "
                           "zaehlt, lehrplan, ersetzt_test (nur Pool test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp).",
                "aufgaben": aus[s]}, open(os.path.join(HIER, f"{s}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 ZEILEN = []
-for s in EINHEITEN:
+for s in WELLE1:
     for e, a in zip(aus[s], [x for x in A if x["thema"] == s]):
         ZEILEN.append((e["kennung"], e["thema"], e["lernkarte"], e["regel"], a["zweifel"] or "", a["ohne"] or ""))
 with open(os.path.join(HIER, "regeln-zuordnung.md"), "w", encoding="utf-8") as f:
@@ -418,7 +447,7 @@ with open(os.path.join(HIER, "regeln-zuordnung.md"), "w", encoding="utf-8") as f
     f.write(f"**{sum(1 for z in ZEILEN if z[3])} Aufgaben mit Regel, {sum(1 for z in ZEILEN if not z[3])} ohne.**\n\n## Verteilung\n\n| Regel | Name | Aufgaben |\n|---|---|---|\n")
     for r_, n_ in sorted(Counter(z[3] for z in ZEILEN).items(), key=lambda x: (x[0] is None, -x[1], str(x[0]))):
         f.write(f"| {'`' + r_ + '`' if r_ else '– (ohne Regel)'} | {REGELN[r_]['name'] if r_ else ''} | {n_} |\n")
-    f.write("\n## Hinweis zur Themenliste des Katalogs\n\nDiese Regeln der Lernkarten stehen im Katalog nicht mit der Einheit in der Themenliste: " + "; ".join(f"`{r_}` ({t_}.{l_})" for t_, l_, r_ in sorted(REGEL_AUSSER_LISTE)) + ". Sie wurden trotzdem vergeben, weil die Lernkarte sie so führt (Vorgabe der Prüfung); die Themenliste des Katalogs könnte um `zahlen.rechengesetze` ergänzt werden.\n")
+    f.write("\n## Hinweis zur Themenliste des Katalogs\n\nDiese Regeln der Lernkarten stehen im Katalog nicht mit der Einheit in der Themenliste: " + "; ".join(f"`{r_}` ({t_}.{l_})" for t_, l_, r_ in sorted(x for x in REGEL_AUSSER_LISTE if x[0] in WELLE1)) + ". Sie wurden trotzdem vergeben, weil die Lernkarte sie so führt (Vorgabe der Prüfung); die Themenliste des Katalogs könnte um `zahlen.rechengesetze` ergänzt werden.\n")
     f.write("\n## Aufgaben ohne Regel (mit Begründung)\n\n| Aufgabe | Einheit.Lernziel | Begründung |\n|---|---|---|\n")
     for z in ZEILEN:
         if not z[3]:
@@ -441,13 +470,31 @@ with open(os.path.join(HIER, "bestandsvergleich.md"), "w", encoding="utf-8") as 
             "Zusätzlich gelesen, weil Inhalte überlappen: die R-Lernziele `vertauschen` und `berechnen` (Potenzen). "
             "Schema = durch Anwenden eines bekannten Verfahrens oder bloßes Ausrechnen lösbar, im Zweifel ja.\n\n"
             "Baupläne: " + "; ".join(f"{k} {v}" for k, v in BP.items()) + ".\n")
-    for s_ in EINHEITEN:
+    for s_ in WELLE1:
         for lz in GEWAEHLT[s_]:
             xs = [(e, a) for e, a in zip(aus[s_], [x for x in A if x["thema"] == s_]) if e["lernkarte"] == lz]
             f.write(f"\n## {s_} / {lz}\n\n| Kennung | Pool | Bauplan | Denkfigur | Schema | früher | nächstliegender Bestandskern | Unterschied |\n|---|---|---|---|---|---|---|---|\n")
             for e, a in xs:
                 f.write(f"| {e['kennung']} | {e['pool']} | {a['bauplan']} | {a['idee']} | {'ja' if a['schema'] else 'nein'} | {a['alt'] or 'neu'} | {a['bestand']} | {a['unterschied']} |\n")
             f.write(f"\nSchema: {sum(a['schema'] for _, a in xs)} von 5 · Denkfiguren: {len({a['idee'] for _, a in xs})} verschieden · Test: {xs[0][0]['kennung']}\n")
+
+# ═════════ Welle 2: Regel-Zuordnung und Bestandsvergleich in eigenen Dateien (die Dateien der Welle 1 bleiben unverändert) ═════════
+with open(os.path.join(HIER, "bestandsvergleich-welle2.md"), "w", encoding="utf-8") as f:
+    f.write("# Runde VT1A, Welle 2: Bestandsvergleich, Regel und Tabelle je Lernziel\n\n"
+            "Erzeugt von `bauen.py` aus den Feldern `bauplan`, `schema`, `idee`, `bestand`, `unterschied`, `regel` in `th_*.py` (Welle 2: "
+            + ", ".join(f"`{s_}`" for s_ in WELLE2) + "). Bestand gelesen je Lernziel: `inhalte/themen/<einheit>.json` (alle Pools) und alle "
+            "`inhalte/mathe-profi/rollend-*`. Schema = ruft ein geübtes Verfahren direkt ab, baut ein Bestandsformat nach, Text schreibt das Verfahren vor "
+            "oder Optionen sind nur ausgerechnete Werte (aufgaben-vorgaben.md, Punkt 17).\n\n"
+            "Baupläne: " + "; ".join(f"{k} {v}" for k, v in BP.items()) + ".\n\n"
+            "Regeln der Lernkarten, die im Katalog nicht mit der Einheit in der Themenliste stehen (trotzdem vergeben, weil die Lernkarte sie führt): "
+            + ("; ".join(f"`{r_}` ({t_}.{l_})" for t_, l_, r_ in sorted(x for x in REGEL_AUSSER_LISTE if x[0] in WELLE2)) or "keine") + ".\n")
+    for s_ in WELLE2:
+        for lz in GEWAEHLT[s_]:
+            xs = [(e, a) for e, a in zip(aus[s_], [x for x in A if x["thema"] == s_]) if e["lernkarte"] == lz]
+            f.write(f"\n## {s_} / {lz}\n\n| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |\n|---|---|---|---|---|---|---|---|---|---|\n")
+            for e, a in xs:
+                f.write(f"| {e['kennung']} | {e['pool']} | {e['stufe']} | {e['antwortform']} | {a['bauplan']} | {a['idee']} | {'ja' if a['schema'] else 'nein'} | {'`' + a['regel'] + '`' if a['regel'] else '–'} | {a['bestand']} | {a['unterschied']} |\n")
+            f.write(f"\nSchema: {sum(a['schema'] for _, a in xs)} von 5 · Denkfiguren: {len({a['idee'] for _, a in xs})} verschieden · Baupläne: {dict(Counter(a['bauplan'] for _, a in xs))} · Test: {xs[0][0]['kennung']}\n")
 
 # ═════════ Zählen ═════════
 alle = [e for s in EINHEITEN for e in aus[s]]
@@ -473,8 +520,19 @@ sys.exit(m.main())
 r = subprocess.run([sys.executable, "-I", "-c", VPSKRIPT, os.path.join(WURZEL, "tools", "vorrat_pruefen.py"), HIER], capture_output=True, text=True, cwd=WURZEL)
 print("tools/vorrat_pruefen.py über vtest-1a:")
 print(r.stdout[-2500:] + r.stderr[-800:])
-assert re.search(r"55 Aufgaben geprüft, 0 Meldungen", r.stdout), "tools/vorrat_pruefen.py meldet etwas"
-r2 = subprocess.run([sys.executable, "-I", os.path.join(WURZEL, "tools", "vtest_pruefen.py"), "--runde", "1a"], capture_output=True, text=True, cwd=WURZEL)
+assert re.search(r"%d Aufgaben geprüft, 0 Meldungen" % len(A), r.stdout), "tools/vorrat_pruefen.py meldet etwas"
+# Welle 2: Die neuen Einheiten stehen (noch) nicht in inhalte/mathe-profi/vtest-1/auswahl.json (liegt außerhalb dieses Ordners).
+# Darum schreibt bauen.py eine Kopie mit den Einträgen der Welle 2 nach auswahl-welle2/auswahl.json und prüft mit --auswahl gegen diese Kopie.
+AW_W2 = json.load(open(os.path.join(WURZEL, "inhalte", "mathe-profi", "vtest-1", "auswahl.json"), encoding="utf-8"))
+PLAN = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"]
+for s_ in WELLE2:
+    if s_ not in {e["schluessel"] for e in AW_W2["einheiten"]}:
+        AW_W2["einheiten"].append({"runde": "1a", "schluessel": s_, "id": PLAN[s_]["id"], "verstehen": GEWAEHLT[s_], "begruendung": AUSWAHL_GRUND[s_]})
+AW_W2["hinweis"] = "Kopie von inhalte/mathe-profi/vtest-1/auswahl.json, ergänzt um die Einheiten der Welle 2 (geschrieben von vtest-1a/bauen.py; nur für tools/vtest_pruefen.py --auswahl). " + AW_W2["hinweis"]
+os.makedirs(os.path.join(HIER, "auswahl-welle2"), exist_ok=True)
+AW_PFAD = os.path.join(HIER, "auswahl-welle2", "auswahl.json")
+json.dump(AW_W2, open(AW_PFAD, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+r2 = subprocess.run([sys.executable, "-I", os.path.join(WURZEL, "tools", "vtest_pruefen.py"), "--runde", "1a", "--auswahl", AW_PFAD], capture_output=True, text=True, cwd=WURZEL)
 print(r2.stdout[-6000:] + r2.stderr[-800:])
 # Erwartet (Entscheidung des Nutzers: 1 + 2 + 2 je Lernziel): nur die Pool-Meldung „2 sicherung-Aufgaben, Soll 3“ je Lernziel; jede andere Fehlermeldung bricht ab.
 zeilen_ = r2.stdout.splitlines()

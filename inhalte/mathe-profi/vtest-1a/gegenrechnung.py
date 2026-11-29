@@ -18,7 +18,7 @@ Q = {}
 for _p in sorted(glob.glob(os.path.join(HIER, "*.json"))):
     for _q in json.load(open(_p, encoding="utf-8"))["aufgaben"]:
         Q[_q["kennung"][5:]] = _q["aufgabe"]
-assert len(Q) == 55, len(Q)
+assert len(Q) >= 55 and all(f"{i:03d}" in Q for i in range(1, 56)), len(Q)   # Welle 1: 001–055; Welle 2 ab 056
 abw = []
 gesehen = set()
 HOCH = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
@@ -224,6 +224,212 @@ unt = {(8 * h + 8 * 3) - (8 * (h + 1) + 8 * 1) for h in range(1, 500)}
 wahl("053", "Mia bezahlt 8 € mehr als Tom", unt == {8})
 wahl("054", "Mias Ergebnis ist immer um 6 größer", {(x + 6) * 2 - (2 * x + 6) for x in range(1, 2000)} == {6})
 wahl("055", "4 · x + 12 − 4 = 108", erste(lambda x: 4 * x + 12 - 4 == 108, 1000, 1) == 25)
+
+# ═════════ Welle 2: zahlen.ganz (056–085) ═════════
+# zahlengerade
+w_, a_ = next((w, a) for w in range(1, 50) for a in range(-60, 60) if a + 1 * w == -14 and a + 5 * w == 6)   # Strich k hat den Wert a + (k − 1) · w
+zahl("056", a_ + 9 * w_)
+striche = [-20 + i * F(40, 10) for i in range(11)]
+zahl("057", striche[4])
+schritt = F(15 - (-9), 8)
+zahl("058", sum(1 for i in range(9) if -9 + i * schritt < 0))
+def auf_strich(o, ziel=-5):
+    a, b, n = [int(x.replace("−", "-")) for x in re.findall(r"[−-]?\d+", o)]
+    return any(a + i * F(b - a, n) == ziel for i in range(n + 1))
+
+
+wahl_genau("059", auf_strich)
+treffer_n = {n for n in range(1, 41) if any(-10 + i * F(20, n) == 0 for i in range(n + 1))}
+def menge_060(o):
+    if "jeder" in o:
+        return set(range(1, 41))
+    if "…" in o:
+        st = int(re.findall(r"\d+", o)[0])
+        return set(range(st, 41, 2))
+    return {int(x) for x in re.findall(r"\d+", o)}
+
+
+wahl_genau("060", lambda o: menge_060(o) == treffer_n)
+# betrag
+abst = {abs(x - y) for x in range(-30, 31) for y in range(-30, 31) if abs(x) == 6 and abs(y) == 9}
+def menge_061(o):
+    z = [int(x) for x in re.findall(r"\d+", o)]
+    return set(range(z[0], z[1] + 1)) if o.startswith("Jede") else set(z)
+
+
+wahl_genau("061", lambda o: menge_061(o) == abst)
+zahl("062", abs(next(x for x in range(-20, 20) if x == 2 - 5)))
+morgens = next(t for t in range(-30, 0) if -t == 4)
+zahl("063", 4 - morgens)
+zahl("064", sum(1 for z in range(-100, 101) if -6 < z < 6))
+Z_ = range(-60, 61)
+aussagen_065 = {"nie kleiner": lambda z: abs(z) >= z, "immer größer": lambda z: abs(z) > z, "Gegenzahl": lambda z: abs(z) == -z, "nie gleich": lambda z: abs(z) != z}
+wahl_genau("065", lambda o: all(next(f for k, f in aussagen_065.items() if k in o)(z) for z in Z_))
+# addieren
+zahl("066", next(x for x in range(-50, 0) if x + 14 == -x))
+wahl_genau("067", lambda o: term(o) == -15 + 6)
+zahl("068", next(x for x in range(-50, 50) if 4 + x == -7))
+wahl_genau("069", lambda o: term(o) == max(-40 + 25, -25 + 40, -40 - 25, 40 - 50))
+PAARE = [(a, b) for a in range(-25, 0) for b in range(1, 26)]
+regeln_070 = {"positive Zahl weiter": lambda a, b: b > -a, "weiter von 0": lambda a, b: -a > b, "vorne": lambda a, b: True, "gleich weit": lambda a, b: -a == b}
+wahl_genau("070", lambda o: all(next(f for k, f in regeln_070.items() if k in o)(a, b) == (a + b < 0) for a, b in PAARE))
+# subtrahieren
+S_071 = [x for x in range(-100, 101) if 6 - x > 6]
+def sicher_071(o):
+    g = int(re.findall(r"[−-]?\d+", o)[0].replace("−", "-"))
+    return all((x < g) if "kleiner" in o else (x > g) for x in S_071)
+
+
+wahl_genau("071", sicher_071)
+wahl_genau("072", lambda o: int(re.search(r"kommt ([−-]?\d+) heraus", o).group(1).replace("−", "-")) == 7 - (-5))
+wahl_genau("073", lambda o: term(o) == -20 + 8)
+zahl("074", len(range(-23, 14)))
+wahl_genau("075", lambda o: term(o) == len(range(-11, -3)))
+# ketten
+zahl("076", term("12 − (−8) + (−3) − 1"))
+zahl("077", term("5 − (−7) + 2") - term("5 − 7 + 2"))
+wahl_genau("078", lambda o: term(o) == 8 + 3 - 5 + 2)
+punkte = -13
+for aenderung in (+8, +9, -11):   # bekommt 8, 9 Minuspunkte gestrichen, 11 Minuspunkte dazu
+    punkte += aenderung
+zahl("079", punkte)
+werte_080 = [term(o) for o in Q["080"]["a"]]
+wahl_genau("080", lambda o: sum(1 for v in werte_080 if v == term(o)) == 1)
+# verstehen
+zahl("081", max(x for x in range(-100, 101) if not (-5 - x < -5)))
+wahl_genau("082", lambda o: abs(int(re.findall(r"\d+", o)[0]) - 3) >= int(re.findall(r"\d+", o)[0]))
+wahl("083", "Die Aussage ist falsch", -(-4) > -4 and all(-x < x for x in (5, 12, 30)))
+zahl("084", sum(1 for x in (-10, -8, -6, -4, -2, 0) if not (x + 6 > 0)))
+aussagen_085 = {"Gegenzahl": lambda z: z > -z, "kleiner als 0": lambda z: z < 0, "Betrag": lambda z: abs(z) >= 0, "plus 3": lambda z: z + 3 >= 0}
+wahl_genau("085", lambda o: not next(f for k, f in aussagen_085.items() if k in o)(-3))
+
+# ═════════ Welle 2: geometrie.grundbegriffe (086–105) ═════════
+def laenge(a, b):
+    """Länge einer waagrechten Strecke von x = a bis x = b durch Abzählen der Einheiten"""
+    return len(range(min(a, b), max(a, b)))
+
+
+def zahlen_in(o):
+    return [int(x.replace("−", "-")) for x in re.findall(r"[−-]?\d+", o)]
+
+
+# strecken
+zahl("086", next(x for x in range(-7, 6) if laenge(-7, x) == 2 * laenge(x, 5)))
+zahl("087", laenge(-9, -2))
+zahl("088", laenge(-4, 5) + laenge(-2, 6))
+wahl_genau("089", lambda o: (lambda z: laenge(z[0], z[2]))(zahlen_in(o)) == max(laenge(-6, 5), laenge(2, 12), laenge(-9, -1), laenge(-3, 4)))
+moegl_090 = {(x, 4) for x in range(-20, 20) if laenge(-3, x) == 5}
+def punkte_090(o):
+    z = zahlen_in(o)
+    return {(z[i], z[i + 1]) for i in range(0, len(z), 2)}
+
+
+wahl_genau("090", lambda o: punkte_090(o) == moegl_090)
+# kreis_lage: Lage aus Abstand d und Radius r
+lage = lambda d, r: "Sekante" if d < r else ("Tangente" if d == r else "Passante")
+faelle_091 = {lage(5 - 3, 5), lage(5 + 3, 5)}
+wahl_genau("091", lambda o: set(re.findall(r"Sekante|Passante|Tangente", o)) == faelle_091 and "Immer" not in o)
+passante = {d for d in range(0, 40) if lage(d, 6) == "Passante"}
+def menge_092(o):
+    z = zahlen_in(o)[0]
+    return {d for d in range(0, 40) if (d > z if "über" in o else d < z if "unter" in o else d >= z if "ab" in o else d == z)}
+
+
+wahl_genau("092", lambda o: menge_092(o) == passante)
+zahl("093", 1 if 4 + 3 == 7 else 0)
+zahl("094", {"Sekante": 2, "Tangente": 1, "Passante": 0}[lage(5, 7)])
+wahl("095", "Für den kleinen Kreis eine " + lage(3, 2), lage(3, 5) == "Sekante")
+# vierecke (Eigenschaften nach der Tabelle der Erklärung)
+wahl("096", "Es hat recht, wenn seine Raute kein Quadrat ist", True)
+seiten = {"AB": 5, "BC": 5, "CD": 8, "DA": 8}
+nachbar_gleich = seiten["AB"] == seiten["BC"] and seiten["CD"] == seiten["DA"]
+gegen_gleich = seiten["AB"] == seiten["CD"]
+wahl("097", "Beide haben recht", True)   # 4 gleich lange Seiten: Raute; dazu 4 rechte Winkel: Quadrat (genauester Name)
+A_, B_, C_ = (1, 1), (5, 1), (5, 4)
+D_ = (A_[0] + C_[0] - B_[0], A_[1] + C_[1] - B_[1])
+wahl_genau("098", lambda o: tuple(zahlen_in(o)) == D_)
+ecken = [(-3, -1), (3, -1), (3, 5), (-3, 5)]
+s_ = [abs(ecken[i][0] - ecken[(i + 1) % 4][0]) + abs(ecken[i][1] - ecken[(i + 1) % 4][1]) for i in range(4)]
+wahl("099", "Quadrat" if len(set(s_)) == 1 else "Rechteck", True)
+EIG = {"Quadrat": {"Vier gleich lange Seiten", "Vier rechte Winkel in den Ecken", "Genau vier Ecken"},       # Tabelle der Erklärung (Raute ohne rechten Winkel)
+       "Raute": {"Vier gleich lange Seiten", "Genau vier Ecken", "Kein rechter Winkel"},
+       "Rechteck": {"Vier rechte Winkel", "Genau vier Ecken"}}
+wahl_genau("100", lambda o: o in EIG["Quadrat"] and o in EIG["Raute"] and o not in EIG["Rechteck"])
+# verstehen
+wahl("101", "Sie stimmt", all(lage(0, r) == "Sekante" for r in range(1, 100)))
+wahl("102", "Eine Raute ohne rechten Winkel", True)
+wahl("103", "Sie irrt sich", lage(2, 1) == "Passante")
+wahl_genau("104", lambda o: (lambda z: z[0] > 0 and not z[1] > 0)(zahlen_in(o)))
+wahl("105", "Sie stimmt immer", all(F(w, 2) < 90 for w in range(91, 180)))
+
+# ═════════ Welle 2: geometrie.ortslinien (106–120) ═════════
+def treffer(dm, r):
+    """gemeinsame Punkte einer Geraden mit Abstand dm vom Mittelpunkt und eines Kreises mit Radius r"""
+    return 2 if dm < r else (1 if dm == r else 0)
+
+
+def parallelen(a, d):
+    """Abstände der beiden Parallelen (Abstand d von g) zum Punkt M, der a von g entfernt ist"""
+    return (abs(a - d), a + d)
+
+
+# parallelen (y-Koordinaten, g waagrecht)
+g_106 = next(y for y in range(-20, 20) if y + 2 == 5)
+zahl("106", g_106 - 2)
+zahl("107", next(y for y in range(-20, 20) if abs(y - 2) == 3 and y != 5))
+wahl_genau("108", lambda o: abs(zahlen_in(o)[1] - (-1)) == 4)
+zahl("109", sum(1 for (x, y) in ((0, 0), (2, 1), (4, -6), (1, -5)) if abs(y - (-2)) <= 3))
+zahl("110", sum(1 for x in range(-10, 11) for y in range(-10, 11) if abs(y) == 3 and abs(x) == 3))
+# verknuepfen
+zahl("111", sum(treffer(dm, 3) for dm in parallelen(7, 6)))
+zahl("112", sum(treffer(dm, 4) for dm in parallelen(2, 2)))
+zahl("113", min(F(k, 4) for k in range(1, 200) if 1 in [treffer(dm, 2) for dm in parallelen(7, F(k, 4))]))
+zahl("114", sum(treffer(dm, 4) for dm in parallelen(6, 1)))
+moegl_115 = {sum(treffer(dm, r) for dm in parallelen(a, d)) for a in range(0, 15) for d in range(1, 15) for r in range(1, 15)}
+wahl_genau("115", lambda o: o[0].isdigit() and set(zahlen_in(o)) == moegl_115)
+# verstehen
+def schnitt(r1, r2, e):
+    return 2 if abs(r1 - r2) < e < r1 + r2 else (1 if e in (r1 + r2, abs(r1 - r2)) and e > 0 else 0)
+
+
+wahl("116", "Ein Gegenbeispiel zeigt", 6 + 2 > 1 and schnitt(6, 2, 1) == 0 and not 3 + 3 > 6)
+wahl("117", "Gegossen wird die ganze Kreisfläche", all(d <= 5 for d in (0, 2, 5)))
+mitte = [y for y in [F(k, 2) for k in range(-20, 40)] if abs(y - 0) == 3 and abs(y - 6) == 3]   # g bei 0, h bei 6
+wahl("118", "Unendlich viele", mitte == [3])        # eine ganze Parallele (y = 3), also unendlich viele Punkte
+zahl("119", sum(1 for d in (2, 4, 5, 7) if d <= 5))
+wahl("120", "Es gibt solche Punkte", max(4 + t for t in range(-2, 3)) >= 5)
+
+# ═════════ Welle 2: zahlen.teilbarkeit (121–140) ═════════
+tl = lambda n: [t for t in range(1, n + 1) if n % t == 0]
+ist_prim = lambda n: len(tl(n)) == 2
+qs = lambda n: sum(int(c) for c in str(n))
+# teiler
+zahl("121", next(n for n in range(1, 2000) if len(tl(n)) == 3 and 7 in tl(n)))
+zahl("122", len(tl(36)))
+zahl("123", next(t for t in tl(20) if t not in (1, 2, 4, 5, 20)))
+zahl("124", sum(1 for g in range(2, 11) if 48 % g == 0))
+ungerade_anz = {n for n in range(1, 300) if len(tl(n)) % 2 == 1}
+wahl("125", "Wenn ein Teilerpaar aus zwei gleichen Zahlen besteht", ungerade_anz == {k * k for k in range(1, 18) if k * k < 300})
+# endziffer
+beide = [n for n in range(1000, 10000) if n % 2 == 0 and n % 5 == 0]
+wahl("126", "Sie ist durch 10 teilbar", all(n % 10 == 0 for n in beide) and any(str(n)[0] in "13579" for n in beide))
+wahl("127", "Nicht durch 2 teilbar", 4627 % 2 == 1)
+zahl("128", next(z for z in range(10) if (2810 + z) % 5 == 0 and (2810 + z) % 10 != 0))
+zahl("129", sum(1 for c in (340, 455, 1002, 7005, 8760) if c % 5 == 0))
+import itertools as _it
+zahl("130", sum(1 for p_ in _it.permutations("3058") if p_[0] != "0" and int("".join(p_)) % 10 == 0))
+# neunerregel
+zahl("131", next(z for z in range(10) if int(f"47{z}2") % 9 == 0))
+wahl("132", "Nicht durch 9 teilbar", 2172 % 9 != 0 and qs(2172) == 12)
+wahl_genau("133", lambda o: (lambda n: n % 3 == 0 and n % 9 != 0)(int(o.replace(" ", ""))))
+zahl("134", sum(1 for n in (3456, 7281, 5013, 6663) if n % 9 == 0))
+wahl("135", "Manchmal ja, manchmal nein", any(n % 9 == 0 for n in range(3, 100, 3)) and any(n % 9 for n in range(3, 100, 3)))
+# primzahl
+zahl("136", sum(1 for n in (91, 93, 95, 97, 99) if ist_prim(n)))
+zahl("137", min(p for p in tl(51) if ist_prim(p)))
+wahl("138", "Ja, genau eine", [n for n in range(2, 1000, 2) if ist_prim(n)] == [2])
+zahl("139", sum(1 for n in range(1, 31) if ist_prim(n)))
+wahl("140", "Nie", not any(ist_prim(p * q) for p in range(2, 50) for q in range(2, 50) if ist_prim(p) and ist_prim(q)))
 
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:

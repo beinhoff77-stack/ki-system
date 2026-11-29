@@ -28,6 +28,31 @@ def _lagenfolge(n_runden=9, k=4, saat=0):
 LAGEN_SAAT = 6
 POSITION = {4: itertools.chain(_lagenfolge(saat=LAGEN_SAAT), _lagenfolge(n_runden=3, saat=LAGEN_SAAT + 1)),   # Verlängerung für mehr Auswahl-Aufgaben (W1-3), ältere Lagen unverändert
             5: itertools.cycle([3, 1, 4, 0, 2, 0, 4, 2, 1, 3])}
+# Welle 2 (ab 30.11.): eigene Lagenfolge, damit die Lagen der Welle 1 unverändert bleiben (bauen.py setzt WELLE vor dem Laden der th_*.py).
+WELLE = 1
+
+
+def _lagen_welle2(k, saat):
+    """Unendliche, gleichmäßige Lagenfolge ohne Dreier, ohne Treppe (Schritt 1) und ohne kurze Wiederholung; fest gesät."""
+    import random
+    r = random.Random(saat)
+    f, n = [], [0] * k
+    while True:
+        kand = [i for i in range(k) if n[i] == min(n)] + [i for i in range(k) if n[i] == min(n) + 1]
+        r.shuffle(kand)
+        for c in kand:
+            g = f[-2:] + [c]
+            if len(g) == 3 and (g[0] == g[1] == g[2] or (g[1] - g[0] == g[2] - g[1] and abs(g[1] - g[0]) == 1)):
+                continue
+            if len(f) >= 2 and f[-2] == c:
+                continue
+            break
+        f.append(c)
+        n[c] += 1
+        yield c
+
+
+POSITION_W2 = {4: _lagen_welle2(4, 2026113004), 5: _lagen_welle2(5, 2026113005)}
 POOLS = ("test", "korrektur", "sicherung")
 TYPEN_ERLAUBT = ("mehrschritt", "einkleidung", "umkehr", "darstellung", "rueckwaerts", "verknuepfen", "begruenden", "fehler", "transfer", "parameter", "pruefung")
 FORMEN = ("anwenden", "umkehren", "verfahren_waehlen", "fehler_detektiv", "bruecke", "zwei_wege", "viele_antworten")
@@ -50,7 +75,7 @@ def W(text, richtig, falsch, w, probe, grafik=None, lage=None):
     und aus dem beschriebenen Fehler entsteht (oder None: nur von Hand gelesen). probe: bool, dass die richtige Antwort stimmt."""
     n = len(falsch) + 1
     assert n in (4, 5), text
-    p = next(POSITION[n]) if lage is None else lage   # lage: feste Lage, ohne die Folge der übrigen Aufgaben zu verschieben
+    p = (next(POSITION[n]) if WELLE == 1 else next(POSITION_W2[n])) if lage is None else lage   # lage: feste Lage, ohne die Folge der übrigen Aufgaben zu verschieben
     antworten = [f[0] for f in falsch]
     antworten.insert(p, richtig)
     fb = {}

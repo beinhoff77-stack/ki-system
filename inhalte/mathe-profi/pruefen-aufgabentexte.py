@@ -2,6 +2,14 @@
 
     python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py            # alle Runden
     python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py rollend-11 # eine Runde
+    python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py vtest-1a   # ein Prüfordner (alle JSON darin)
+    python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py vtest-1b/gleichungen.bruch.json  # eine Datei
+    python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py --welle1   # die 125 Aufgaben der Welle 1
+    python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py --alle     # rollend-* UND vtest-*
+
+Ohne Argument prüft das Skript wie bisher nur rollend-1 … rollend-15. Die vtest-Ordner haben dieselbe
+JSON-Struktur (Liste „aufgaben“, je Eintrag „aufgabe“ mit „f.text“ und optional „f.grafik“, dazu „thema“
+und „lernkarte“); es werden nur die JSON-Dateien direkt im Ordner gelesen, nicht „vorrat-folgerunde“.
 
 R1  Eine Rate („… pro Sekunde/Minute/Stunde/Stück/Person“) enthält eine Variable, die der Text nicht
     einführt. Beispiel des Mangels: „Ein Drucker druckt 60/x Seiten pro Sekunde.“
@@ -100,20 +108,51 @@ def pruefe(eintrag):
     return mangel
 
 
+WELLE1 = ["vtest-1a", "vtest-1b/gleichungen.bruch.json", "vtest-2/zahlen.natuerlich.json",
+          "vtest-2/terme.umformen.json"]
+
+
+def ziele(nur, alle, welle1):
+    """Liefert [(Name, [Dateipfade])]. Ohne Argument: nur rollend-* (bisheriges Verhalten)."""
+    ordner = sorted(d for d in os.listdir(HIER) if os.path.isdir(os.path.join(HIER, d)))
+    rollend = [d for d in ordner if d.startswith("rollend-")]
+    vtest = [d for d in ordner if d.startswith("vtest-")]
+
+    def jsons(d):
+        return [os.path.join(HIER, d, f) for f in sorted(os.listdir(os.path.join(HIER, d)))
+                if f.endswith(".json")]
+    if welle1:
+        wahl = list(WELLE1)
+    elif alle:
+        wahl = rollend + vtest
+    elif nur:
+        wahl = list(nur)
+    else:
+        wahl = rollend
+    out = []
+    for w in wahl:
+        w = w.rstrip("/")
+        pfad = os.path.join(HIER, w)
+        if os.path.isdir(pfad) and (w.startswith("rollend-") or w.startswith("vtest-")):
+            out.append((w, jsons(w)))
+        elif os.path.isfile(pfad):
+            out.append((w, [pfad]))
+        # unbekannte Namen werden wie bisher stillschweigend übergangen
+    return out
+
+
 def main():
-    nur = sys.argv[1:]
-    runden = sorted(d for d in os.listdir(HIER)
-                    if d.startswith("rollend-") and os.path.isdir(os.path.join(HIER, d))
-                    and (not nur or d in nur))
+    args = sys.argv[1:]
+    alle = "--alle" in args
+    welle1 = "--welle1" in args
+    nur = [a for a in args if not a.startswith("--")]
     gesamt = 0
     treffer = []
-    for runde in runden:
+    for runde, dateien in ziele(nur, alle, welle1):
         n = 0
-        for datei in sorted(os.listdir(os.path.join(HIER, runde))):
-            if not datei.endswith(".json"):
-                continue
+        for datei in dateien:
             try:
-                d = json.load(open(os.path.join(HIER, runde, datei), encoding="utf-8"))
+                d = json.load(open(datei, encoding="utf-8"))
             except Exception:
                 continue
             for e in d.get("aufgaben", []):
@@ -124,7 +163,7 @@ def main():
                     treffer.append((runde, e.get("kennung"), e.get("thema"), e.get("lernkarte"), regel,
                                     meldung, (e["aufgabe"]["f"].get("text") or "")[:70]))
         gesamt += n
-        print(f"{runde:12s} {n:4d} Aufgaben")
+        print(f"{runde:34s} {n:4d} Aufgaben")
     print(f"\n{gesamt} Aufgaben geprüft, {len(treffer)} auffällig\n")
     for r in treffer:
         print(f"  [{r[4]}] {r[0]:11s} {str(r[1]):10s} {r[2]}/{r[3]}")

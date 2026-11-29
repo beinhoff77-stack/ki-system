@@ -45,25 +45,25 @@ Zu jeder Aufgabe ein Satz: welcher Sonderfall geprüft wurde und wie er behandel
 
 ## terme.umformen / zusammenfassen
 
-- VT2-029 (test): „für jede positive Zahl x“; für x > 0 sind alle Seiten positiv (Quadratseite 2x + 4). Der Koeffizientenvergleich bleibt gültig, weil die Gleichheit für unendlich viele x gilt; Lösung a = 4 eindeutig.
+- VT2-029 (korrektur, nach Urteil 1237 aus dem Test hierher getauscht): „für jede positive Zahl x“; a = 4, alle Seiten positiv.
 - VT2-030 (korrektur): Zeilen 1 und 2 stimmen, erster Fehler eindeutig in Zeile 3; jede Möglichkeit nennt eine andere Zeile.
-- VT2-031 (korrektur): Jedes mögliche neue Glied ist zu einem vorhandenen gleichartig (a ≠ 0); für alle a von −20 bis 20 und alle drei Arten nachgezählt: 2 bis 3 Glieder.
-- VT2-032 (sicherung): Die x-Glieder heben sich für jedes x auf; die große Zahl 987 654 macht Einsetzen von Hand unbequem, ändert aber nichts am Wert 6.
+- VT2-031 (test, nach Urteil 1237): Jedes mögliche neue Glied ist zu einem vorhandenen gleichartig (a ≠ 0); für alle a von −20 bis 20 nachgezählt: 2 bis 3 Glieder.
+- VT2-032 (sicherung, neu nach Urteil 1237): Statt −2x steht +2x, der Wert ändert sich um 4x; für x = 25 nachgerechnet: 100.
 - VT2-033 (sicherung): Änderung −1 für jedes Ausgangspaar (a, b) nachgerechnet; gefragt ist „um wie viel kleiner“, die Antwort 1 ist positiv.
 
 ## terme.umformen / minusklammer
 
-- VT2-034 (test): a positiv vorgegeben; der Unterschied 2a gilt für jedes x, nur a = 9 passt. Tims Regel ist im Text an einem eigenen Beispiel (20 − (x − 5)) erklärt, das nicht die gefragte Zahl enthält.
+- VT2-034 (sicherung, nach Urteil 1237 aus dem Test hierher getauscht): a positiv vorgegeben; der Unterschied 2a gilt für jedes x, nur a = 9 passt.
 - VT2-035 (korrektur): Der Fehler liegt in der Minusklammer (Zeile 2: das Minus vor −3x nicht umgekehrt); Zeile 1 ist eine Plusklammer und stimmt. Richtig 5x + 7.
 - VT2-036 (korrektur): Das Pfand wird vom Preis abgezogen (steht im Text); für x < 3 bekäme Lisa Geld zurück, auch dann gilt 50 − (x − 3).
 - VT2-037 (sicherung): Bildungsregel der Terme ausdrücklich beschrieben; gerade Nummern ergeben 1, ungerade x − 1 (rekursiv nachgerechnet).
-- VT2-038 (sicherung): a und b verschiedene ganze Zahlen von 1 bis 20 (steht im Text); alle 380 Paare nachgerechnet: 38 Werte (1 bis 39 ohne 20), größter 39. Auflisten aller Paare ist zu lang.
+- VT2-038 (test, nach Urteil 1237): a ≠ b ganze Zahlen von 1 bis 20; alle 380 Paare nachgerechnet: 38 Werte, größter 39.
 
 ## terme.umformen / aequivalenz
 
 - VT2-039 (test): Beide Terme haben ausdrücklich die Form a · x + b; nur dann genügen zwei Einsetzungen. Kein Ablenker teilt das Urteil „gleichwertig“; „hängt noch von a ab“ und „nie beweisbar“ sind verschiedene falsche Urteile.
-- VT2-040 (korrektur): Alle vier Zählweisen zählen richtig (gleichwertige Terme, für n = 1 … 29 geprüft); eindeutig ist nur, welche zum Aufbau 4 + 3 · (n − 1) passt.
-- VT2-041 (korrektur): Das Ergebnis (2x + k) : 2 − x = k : 2 hängt nicht von x ab; k = 20 eindeutig, Brüche treten bei ungeraden x nicht auf, weil 2x + 20 gerade ist.
+- VT2-040 (korrektur): gefragt ist, wofür die 4 und das 3 · (n − 1) ohne Umformen stehen; nur die erste Deutung passt (Figur 2: 4 + 3 = 7).
+- VT2-041 (korrektur, neu nach Urteil 1237): an 2(x + 3)/2x + 6 und 3x − (x − 4)/2x + 4 nachgeprüft: nach Ersetzen von x durch 2x weiter gleichwertig.
 - VT2-042 (sicherung): Fallunterscheidung über (a − 2) · x + (9 − b) nachgeprüft; jede Möglichkeit hat ein anderes falsches bzw. das richtige Urteil (keine, genau eine, jede, keine bei anderer Bedingung).
 - VT2-043 (sicherung): sechs Terme, Paare ohne Reihenfolge gezählt (A–B, A–C, B–C, D–E); F ist zu keinem gleichwertig.
 
@@ -128,7 +128,7 @@ Zu jeder Aufgabe ein Satz: welcher Sonderfall geprüft wurde und wie er behandel
 ## zahlen.natuerlich / ziffern_zu_zahlwort
 
 - VT2-090 (sicherung, nach Urteil 1232 aus dem Test hierher getauscht): „natürliche Zahlen“ steht im Text; beide Ränder ausgeschlossen; 999.
-- VT2-091 (korrektur): Zahlwörter, die mit „zehn Millionen“ beginnen, gehören zu 10 000 000 … 10 999 999 (alle achtstellig); „elf Millionen“ beginnt anders.
+- VT2-091 (korrektur, neu nach Urteil 1237): mit dem Zahlwort-Erzeuger für alle sechs Stellen geprüft: „tausend“ genau bei Tausender-, Zehntausender- und Hunderttausenderstelle.
 - VT2-092 (korrektur): Zeilen 1 und 2 stimmen; Fehler eindeutig in Zeile 3.
 - VT2-093 (test, nach Urteil 1232): Einteilung von links und von rechts für 1 000 … 999 999 verglichen: gleich genau bei den sechsstelligen Zahlen (900 000).
 - VT2-094 (sicherung): „hundert“ höchstens einmal je Klasse (für 0 … 999 nachgezählt), drei Klassen unter einer Milliarde; kleinste Zahl 100 100 100.

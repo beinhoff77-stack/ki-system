@@ -535,6 +535,122 @@
     "gestrichen_in": "Welle 1, Runde 2, nach Vorprüfung W1-2 (korrektur-nach-vorpruefung-w1-2.md)",
     "vor_neuer_verwendung": "Schema nach Vorprüfung W1-2 (A7): Vereinfachen und Vergleichen; loesung_rechnung künstlich (C3)."
    }
+  },
+  {
+   "thema": "terme.umformen",
+   "lernkarte": "zusammenfassen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 1 (Terme)",
+   "regel": "rr.tauschen",
+   "abgrenzung": "Alle x-Glieder heben sich auf, der Wert hängt nicht von x ab; die Übungen haben immer ein x-Glied im Ergebnis.",
+   "antwortform": "zahl",
+   "loesung_rechnung": "−7 + 3 + 10",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "rechnung": "5 − 4 − 1",
+     "beschreibung": "nur die x-Glieder betrachtet und die Zahlen vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 20,
+     "rechnung": "7 + 3 + 10",
+     "beschreibung": "alle Zahlen ohne Vorzeichen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 987660,
+     "rechnung": "987654 + 6",
+     "beschreibung": "die x-Glieder zu x zusammengefasst und das −x vergessen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammenfassen",
+    "t": "zusammenfassen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Der Term 5x − 7 + 3 − 4x − x + 10 wird zusammengefasst. Welchen Wert hat er für x = 987 654?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "w": "5x − 4x − x = 0x: Die x-Glieder heben sich auf. Die Zahlen ergeben −7 + 3 + 10 = 6. Der Term hat für jede Zahl x den Wert 6, auch für x = 987 654; einsetzen und ausrechnen ist gar nicht nötig."
+   },
+   "idee": "Gegenläufige x-Glieder heben sich auf",
+   "alte_kennung": "VT2-032 (Stand 175d4231)",
+   "vorrat": {
+    "gestrichen_in": "nach Urteil 1237 (korrektur-nach-gegenpruefung-3.md)",
+    "vor_neuer_verwendung": "Nach Urteil 1237 ersetzt: verlangt direkt Zusammenfassen und wäre die zweite Schema-Aufgabe neben 030."
+   }
+  },
+  {
+   "thema": "terme.umformen",
+   "lernkarte": "aequivalenz",
+   "pool": "korrektur",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 1 (Terme)",
+   "regel": "id.algebra.term",
+   "abgrenzung": "Die Übungen vergleichen gegebene Terme; hier wird ein Zahlenrätsel als Term geschrieben, um zu sehen, warum das Ergebnis nicht von der gedachten Zahl abhängt, und rückwärts eine Zahl bestimmt.",
+   "antwortform": "zahl",
+   "loesung_rechnung": "2 · 10",
+   "fehlbilder": [
+    {
+     "antwort": 10,
+     "rechnung": "10",
+     "beschreibung": "k gleich dem gewünschten Ergebnis gesetzt; beim Halbieren wird aber auch k halbiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 5,
+     "rechnung": "10 : 2",
+     "beschreibung": "das gewünschte Ergebnis halbiert statt verdoppelt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 40,
+     "rechnung": "4 · 10",
+     "beschreibung": "zweimal verdoppelt, weil im Rätsel „verdoppeln“ und „halbieren“ vorkommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "aufgabe": {
+    "l": "aequivalenz",
+    "t": "aequivalenz",
+    "p": "korrektur",
+    "s": 2,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Mia stellt ein Zahlenrätsel: „Denke dir eine Zahl. Verdopple sie, addiere eine Zahl k, halbiere das Ergebnis und ziehe die gedachte Zahl ab.“ Mia will, dass für jede gedachte Zahl 10 herauskommt. Welche Zahl muss sie für k wählen?"
+    },
+    "o": {
+     "wert": 20
+    },
+    "w": "Als Term mit der gedachten Zahl x: (2x + k) : 2 − x = x + k : 2 − x = k : 2. Die gedachte Zahl fällt heraus; übrig bleibt die Hälfte von k. Damit immer 10 herauskommt, muss k : 2 = 10 sein, also k = 20. Probe mit 7: 14, 34, 17, 17 − 7 = 10."
+   },
+   "idee": "Zahlenrätsel rückwärts: Ergebnis hängt nicht von der Zahl ab",
+   "alte_kennung": "VT2-041 (Stand 175d4231)",
+   "vorrat": {
+    "gestrichen_in": "nach Urteil 1237 (korrektur-nach-gegenpruefung-3.md)",
+    "vor_neuer_verwendung": "Nach Urteil 1237 ersetzt: Zahlenrätsel ist ein Bestandsformat und wäre die zweite Schema-Aufgabe neben 043; als die eine Schema-Aufgabe eines Satzes verwendbar."
+   }
   }
  ]
 }

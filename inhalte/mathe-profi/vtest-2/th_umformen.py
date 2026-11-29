@@ -15,7 +15,7 @@ def bauen():
     LP = 'M7 1 (Terme)'
     # ---------------- zusammenfassen ----------------
     lz = 'zusammenfassen'
-    Z(lz, 'test', 'transfer', 'anwenden', 3, LP,
+    Z(lz, 'korrektur', 'transfer', 'anwenden', 2, LP,
       'Ein Rechteck hat die Seitenlängen (3x + 2) cm und (x + 6) cm. Ein Quadrat hat die Seitenlänge (2x + a) cm. Beide Figuren haben für jede positive Zahl x denselben Umfang. Welche Zahl ist a?',
       4, '16 : 4',
       [(16, '2 · (2 + 6)', 'den konstanten Teil 16 des Rechtecksumfangs als a eingetragen, ohne durch 4 zu teilen'),
@@ -26,16 +26,16 @@ def bauen():
       'Die Übungen fassen gegebene Terme zusammen; hier müssen zwei Umfänge als Terme aufgestellt, zusammengefasst und für jedes positive x gleichgesetzt werden.')
     A(lz, 'korrektur', 'fehler', 'fehler_detektiv', 2, LP,
       'Tim fasst 6x − 4y + 2x + 5y zusammen. Zeile 1: Gleichartig sind 6x und 2x sowie −4y und 5y. Zeile 2: Für die x-Glieder gilt 6x + 2x = 8x. Zeile 3: Für die y-Glieder gilt −4y + 5y = −9y. Zeile 4: Also ist 6x − 4y + 2x + 5y = 8x − 9y. In welcher Zeile steckt der erste Fehler, und warum?',
-      ['In Zeile 1, weil x-Glieder und y-Glieder zusammengehören, denn in beiden steht eine Variable.',
-       'In Zeile 2, weil 6x + 2x = 8x nicht gilt, wenn dazwischen y-Glieder stehen.',
+      ['In Zeile 1, weil man x-Glieder und y-Glieder ebenfalls immer miteinander zusammenfassen darf.',
+       'In Zeile 2, weil 6x + 2x = 8x nicht gilt, wenn im Term dazwischen noch y-Glieder stehen.',
        'In Zeile 3, weil −4y + 5y = 1y = y ist und Tim 4 und 5 addiert hat, statt sie zu verrechnen.',
-       'In Zeile 4, weil das Ergebnis nur ein x-Glied haben darf.'], 2,
+       'In Zeile 4, weil im Ergebnis außer dem x-Glied kein weiteres Glied mehr stehen darf.'], 2,
       {0: 'Glaubt, alle Variablen seien gleichartig; gleichartig sind nur Glieder mit derselben Variablen (und Hochzahl).',
        1: 'Meint, die Reihenfolge im Term verbiete das Zusammenfassen; die Glieder dürfen vertauscht werden.',
        3: 'Meint, ein Ergebnis dürfe nur eine Variable enthalten; 8x und y-Glieder bleiben getrennt stehen.'},
       'Zeile 1 und 2 stimmen. In Zeile 3 gilt −4y + 5y = (−4 + 5)y = y. Das richtige Ergebnis ist 8x + y.',
       'Fehler-Detektiv mit Begründung; die Übungen enthalten keine Rechnung zum Prüfen.')
-    L(lz, 'korrektur', 'darstellung', None, 2, LP,
+    L(lz, 'test', 'darstellung', None, 3, LP,
       'Zum Term 3x² + 5x − 2 wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?',
       'mindestens □ Glieder, höchstens □ Glieder', [2, 3], ['3 − 1', '3'],
       [(1, 3, '3', 'übersehen, dass sich ein Glied ganz aufheben kann, zum Beispiel mit −3x²'),
@@ -44,14 +44,15 @@ def bauen():
       'Jedes mögliche neue Glied ist gleichartig zu einem der drei vorhandenen (x²-Glied, x-Glied, Zahl) und wird mit ihm zusammengefasst; eine neue Art kommt nicht dazu. Also höchstens 3 Glieder. '
       'Ist das neue Glied genau das Gegenteil eines vorhandenen (−3x², −5x oder +2), hebt sich dieses Glied auf, zum Beispiel 3x² + 5x − 2 − 3x² = 5x − 2: 2 Glieder. Weniger geht nicht, weil nur ein Glied verändert wird.',
       'Die Übungen fassen gegebene Terme zusammen; hier wird über alle Möglichkeiten überlegt, was ein einziges gleichartiges Glied am Ergebnis ändern kann.')
-    Z(lz, 'sicherung', 'transfer', 'anwenden', 2, LP,
-      'Der Term 5x − 7 + 3 − 4x − x + 10 wird zusammengefasst. Welchen Wert hat er für x = 987 654?',
-      6, '−7 + 3 + 10',
-      [(0, '5 − 4 − 1', 'nur die x-Glieder betrachtet und die Zahlen vergessen'),
-       (20, '7 + 3 + 10', 'alle Zahlen ohne Vorzeichen addiert'),
-       (987660, '987654 + 6', 'die x-Glieder zu x zusammengefasst und das −x vergessen')],
-      '5x − 4x − x = 0x: Die x-Glieder heben sich auf. Die Zahlen ergeben −7 + 3 + 10 = 6. Der Term hat für jede Zahl x den Wert 6, auch für x = 987 654; einsetzen und ausrechnen ist gar nicht nötig.',
-      'Alle x-Glieder heben sich auf, der Wert hängt nicht von x ab; die Übungen haben immer ein x-Glied im Ergebnis.')
+    Z(lz, 'sicherung', 'parameter', None, 2, LP,
+      'Im Term 6x + 4 − 2x + 1 wird das Glied −2x durch das Glied +2x ersetzt; alles andere bleibt. Um wie viel ändert sich dadurch der Wert des Terms für x = 25?',
+      100, '4 · 25',
+      [(4, '2 + 2', 'nur die Zahlen vor x verglichen und x = 25 nicht berücksichtigt'),
+       (50, '2 · 25', 'nur das Wegfallen von −2x gezählt, nicht das Hinzukommen von +2x'),
+       (0, '0', 'gemeint, ein Glied in der Mitte des Terms verändere den Wert nicht')],
+      'Statt −2x steht jetzt +2x: Das Glied −2x fällt weg (der Wert wird um 2x größer), und +2x kommt dazu (noch einmal 2x). Zusammen wird der Wert um 4x größer, für x = 25 also um 4 · 25 = 100. '
+      'Probe: vorher 6x − 2x + 5 = 4x + 5 = 105, nachher 6x + 2x + 5 = 8x + 5 = 205.',
+      'Die Übungen fassen gegebene Terme zusammen; hier wird ohne ganzes Ausrechnen die Wirkung eines einzigen geänderten Glieds auf den Wert erschlossen.')
     Z(lz, 'sicherung', 'parameter', None, 2, LP,
       'Gegeben ist der Term 7a − 2b + 3 − 4a + 5b − a. Die Zahl a wird um 1 größer, gleichzeitig wird die Zahl b um 1 kleiner. Um wie viel wird der Wert des Terms dadurch kleiner?',
       1, '3 − 2',
@@ -63,7 +64,7 @@ def bauen():
 
     # ---------------- minusklammer ----------------
     lz = 'minusklammer'
-    Z(lz, 'test', 'rueckwaerts', None, 3, LP,
+    Z(lz, 'sicherung', 'rueckwaerts', None, 2, LP,
       'Tim löst Minusklammern falsch auf: Er kehrt nur das Vorzeichen des ersten Glieds in der Klammer um, beim zweiten Glied lässt er das Vorzeichen stehen. So wird bei ihm aus 20 − (x − 5) der Term 20 − x − 5. Beim Term 40 − (3x − a) ist Tims Ergebnis für jede Zahl x um 18 kleiner als das richtige; a ist eine positive Zahl. Welche Zahl ist a?',
       9, '18 : 2',
       [(18, '18', 'den Unterschied selbst als a genommen'),
@@ -87,7 +88,7 @@ def bauen():
       'Lisa hat 50 €. Ihr Einkauf kostet x €; an der Kasse werden davon 3 € Pfand für zurückgegebene Flaschen abgezogen. Ben schreibt für das Geld, das Lisa danach noch hat, den Term 50 − x − 3, Mia schreibt 50 − (x − 3). Welche Aussage stimmt?',
       ['Mia hat recht, denn Lisa zahlt x − 3 €, und durch das Pfand bleibt ihr mehr Geld übrig.',
        'Ben hat recht, denn das Pfand ist ebenfalls ein Betrag, der von Lisas 50 € abgeht.',
-       'Beide haben recht, denn beide Terme enthalten 50, x und 3 und dazu zweimal ein Minuszeichen.',
+       'Beide haben recht, denn es ist egal, ob man um x − 3 eine Klammer schreibt oder nicht.',
        'Keiner hat recht, denn Lisa hat nach dem Einkauf 50 − x €, und das Pfand ändert daran nichts.'], 0,
       {1: 'Das Pfand wird vom Preis abgezogen, Lisa zahlt also weniger; Bens Term zieht die 3 € zusätzlich ab.',
        2: 'Die Klammer ändert das Vorzeichen der 3: 50 − (x − 3) = 50 − x + 3, das ist nicht 50 − x − 3.',
@@ -104,7 +105,7 @@ def bauen():
        (2, 51, '50 + 1', 'beim Auflösen die 1 mit dem falschen Vorzeichen genommen: x + 1 statt x − 1')],
       'T2 = x − (x − 1) = x − x + 1 = 1. T3 = x − T2 = x − 1, also wieder T1. T4 = x − T3 = 1, und so weiter: Jede gerade Nummer ergibt 1, jede ungerade x − 1. Also T10 = 1 und T11 = x − 1 = 49 für x = 50.',
       'Die Übungen lösen höchstens doppelt geschachtelte Klammern auf; hier wird ein Muster aus immer neuen Minusklammern erkannt und fortgesetzt.')
-    L(lz, 'sicherung', 'transfer', None, 3, LP,
+    L(lz, 'test', 'transfer', None, 3, LP,
       'Für a und b werden zwei verschiedene ganze Zahlen von 1 bis 20 gewählt. Wie viele verschiedene Werte kann der Term 20 − (a − b) annehmen, und welches ist der größte?',
       'verschiedene Werte: □; größter Wert: □', [38, 39], ['19 + 19', '20 − (1 − 20)'],
       [(1, 380, '20 · 19', 'alle Paare (a, b) gezählt, auch wenn verschiedene Paare denselben Wert ergeben'),
@@ -120,35 +121,39 @@ def bauen():
     A(lz, 'test', 'begruenden', None, 3, LP,
       'Zwei Terme haben beide die Form a · x + b (a und b stehen jeweils für feste Zahlen, zum Beispiel 3x + 5 oder 2x − 1). Sie haben für x = 0 denselben Wert und auch für x = 1 denselben Wert. Welche Aussage stimmt?',
       ['Sie sind gleichwertig, denn x = 0 zeigt, dass die Zahlen b gleich sind, und x = 1 dann, dass auch die a gleich sind.',
-       'Das weiß man nicht, denn durch Einsetzen einzelner Zahlen kann man nie beweisen, dass zwei Terme gleichwertig sind.',
-       'Sie sind nicht gleichwertig, denn sie stimmen nur für die Zahlen 0 und 1 überein, für andere Zahlen meist nicht.',
-       'Das hängt noch von a ab, denn die Einsetzungen x = 0 und x = 1 legen zwar die Zahl b fest, die Zahl a dagegen noch nicht.'], 0,
+       'Das weiß man nicht, denn trotz der beiden Übereinstimmungen könnten die Zahlen a noch verschieden sein.',
+       'Sie sind nicht gleichwertig, denn gleichwertige Terme müssen auch genau gleich aussehen.',
+       'Sie haben für x = 2 sicher verschiedene Werte, denn nach zwei Übereinstimmungen müssen sich solche Terme unterscheiden.'], 0,
       {1: 'Bei Termen der Form a · x + b genügen zwei Zahlen: x = 0 liefert b, x = 1 liefert a + b und damit auch a.',
        2: 'Sind a und b bei beiden Termen gleich, stimmen die Werte für jede Zahl überein, nicht nur für 0 und 1.',
-       3: 'x = 1 liefert a + b; weil b schon feststeht, liegt damit auch a fest.'},
+       3: 'Gleichwertige Terme stimmen für jede Zahl überein, auch nach zwei Übereinstimmungen; hier sind die Terme gleichwertig.'},
       'Für x = 0 hat a · x + b den Wert b. Gleiche Werte bei x = 0 heißen also: Beide Terme haben dasselbe b. Für x = 1 hat der Term den Wert a + b; sind diese Werte gleich und ist b gleich, muss auch a gleich sein. '
       'Dann sind es dieselben Terme, also gleichwertig. Vorsicht: Das gilt nur, weil beide die Form a · x + b haben. x² und 3x − 2 haben zum Beispiel für x = 1 und x = 2 denselben Wert und sind trotzdem nicht gleichwertig.',
       'Die Übungen zeigen, dass ein einzelnes Beispiel keine Gleichwertigkeit beweist; hier wird begründet, warum bei Termen der Form a · x + b zwei Einsetzungen doch genügen.')
     A(lz, 'korrektur', 'darstellung', None, 2, LP,
-      'Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n mit dem Term 4 + 3 · (n − 1) gezählt. Welche Zählweise passt zum Aufbau ihres Terms?',
-      ['Sie hat das erste Quadrat mit 4 Hölzern gezählt und für jedes weitere Quadrat 3 Hölzer dazugenommen.',
-       'Sie hat für jedes Quadrat 3 Hölzer gezählt und am Ende noch ein einzelnes Holz für den Anfang dazugenommen.',
-       'Sie hat jedes Quadrat mit 4 Hölzern gezählt und danach die gemeinsamen Hölzer wieder abgezogen.',
-       'Sie hat die n Hölzer oben, die n Hölzer unten und die senkrechten Hölzer jeweils getrennt gezählt.'], 0,
-      {1: 'Diese Zählweise führt zu 3 · n + 1; das ist gleichwertig, aber nicht Mias Term.',
-       2: 'Diese Zählweise führt zu 4 · n − (n − 1); auch gleichwertig, aber anders gebaut als Mias Term.',
-       3: 'Diese Zählweise führt zu n + n + (n + 1); gleichwertig, aber nicht die Form 4 + 3 · (n − 1).'},
-      'In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann für jedes der n − 1 weiteren Quadrate 3 neue Hölzer. '
-      'Die anderen Zählweisen ergeben 3n + 1, 4n − (n − 1) und n + n + (n + 1). Alle vier Terme sind gleichwertig (jeweils 3n + 1), denn alle zählen dieselben Hölzer richtig; nur ihr Aufbau verrät den Zählweg.',
-      'Die Übungen prüfen, ob zwei Zählterme gleichwertig sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise erschlossen, während alle angebotenen Zählweisen richtig zählen.')
-    Z(lz, 'korrektur', 'rueckwaerts', None, 2, LP,
-      'Mia stellt ein Zahlenrätsel: „Denke dir eine Zahl. Verdopple sie, addiere eine Zahl k, halbiere das Ergebnis und ziehe die gedachte Zahl ab.“ Mia will, dass für jede gedachte Zahl 10 herauskommt. Welche Zahl muss sie für k wählen?',
-      20, '2 · 10',
-      [(10, '10', 'k gleich dem gewünschten Ergebnis gesetzt; beim Halbieren wird aber auch k halbiert'),
-       (5, '10 : 2', 'das gewünschte Ergebnis halbiert statt verdoppelt'),
-       (40, '4 · 10', 'zweimal verdoppelt, weil im Rätsel „verdoppeln“ und „halbieren“ vorkommen')],
-      'Als Term mit der gedachten Zahl x: (2x + k) : 2 − x = x + k : 2 − x = k : 2. Die gedachte Zahl fällt heraus; übrig bleibt die Hälfte von k. Damit immer 10 herauskommt, muss k : 2 = 10 sein, also k = 20. Probe mit 7: 14, 34, 17, 17 − 7 = 10.',
-      'Die Übungen vergleichen gegebene Terme; hier wird ein Zahlenrätsel als Term geschrieben, um zu sehen, warum das Ergebnis nicht von der gedachten Zahl abhängt, und rückwärts eine Zahl bestimmt.')
+      'Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n mit dem Term 4 + 3 · (n − 1) gezählt, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?',
+      ['Die 4 sind die Hölzer des ersten Quadrats, 3 · (n − 1) sind je 3 neue Hölzer für die übrigen n − 1 Quadrate.',
+       'Die 4 sind die Hölzer jedes Quadrats, 3 · (n − 1) sind die gemeinsamen Hölzer, die Mia danach wieder abzieht.',
+       'Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten.',
+       'Die 4 sind die Hölzer des letzten Quadrats, 3 · (n − 1) sind die Hölzer, die den anderen Quadraten fehlen.'], 0,
+      {1: 'Im Term wird 3 · (n − 1) addiert, nicht abgezogen, und gemeinsame Hölzer gibt es nur n − 1, nicht 3 · (n − 1).',
+       2: 'Ecken sind keine Hölzer; oben und unten liegen zusammen 2n Hölzer, nicht 3 · (n − 1).',
+       3: 'Den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern dazugezählt.'},
+      'In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann für jedes der n − 1 weiteren Quadrate 3 neue Hölzer (eines teilt es mit dem Nachbarn). '
+      'Probe: Figur 2 hat 4 + 3 = 7 Hölzer.',
+      'Die Übungen prüfen, ob zwei Zählterme gleichwertig sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise gedeutet.')
+    A(lz, 'korrektur', 'begruenden', None, 2, LP,
+      'Die Terme A und B sind gleichwertig. In beiden Termen wird jedes x durch 2x ersetzt (zum Beispiel wird aus 3x + 1 dann 3 · 2x + 1). Welche Aussage über die beiden neuen Terme stimmt?',
+      ['Sie sind wieder gleichwertig, denn A und B haben für jede Zahl denselben Wert, also auch für das Doppelte jeder Zahl.',
+       'Sie sind nicht mehr gleichwertig, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.',
+       'Sie sind nur gleichwertig, wenn A und B kein Zahlglied haben, denn sonst passt das Verdoppeln nicht zusammen.',
+       'Sie sind erst gleichwertig, wenn man auch die Zahlglieder verdoppelt, denn alle Teile müssen gleich behandelt werden.'], 0,
+      {1: 'Gleichwertige Terme haben für jede Zahl denselben Wert; setzt man in beide dieselbe Zahl 2x ein, kommt wieder in beiden dasselbe heraus.',
+       2: 'Auch mit Zahlglied bleibt es gleichwertig: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, beide 4x + 6.',
+       3: 'Die Zahlglieder bleiben, wie sie sind; trotzdem sind die neuen Terme gleichwertig, zum Beispiel 4x + 6 und 2(2x + 3).'},
+      'Gleichwertig heißt: Für jede Zahl, die man für x einsetzt, haben A und B denselben Wert. Ersetzt man x durch 2x, setzt man für jede Zahl t in Wahrheit 2t in A und B ein – und dort stimmen A und B ja überein. '
+      'Beispiel: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, und beide sind 4x + 6.',
+      'Die Übungen prüfen zwei feste Terme; hier wird aus der Bedeutung von „gleichwertig“ geschlossen, ohne die Terme zu kennen.')
     A(lz, 'sicherung', 'begruenden', None, 3, LP,
       'Gegeben sind die Terme a · x + 9 und 2x + b; a und b sind feste Zahlen. Welche Aussage stimmt?',
       ['Ist a = 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert.',

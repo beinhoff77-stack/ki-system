@@ -100,16 +100,16 @@ def bauen():
       'Von rechts in Dreiergruppen: 3 | 000 | 900. Die Tausendergruppe ist 000 und wird nicht gesprochen. Die 900 steht in der Einergruppe: neunhundert. Richtig: drei Millionen neunhundert.',
       'Fehler-Detektiv beim Lesen einer Zahl mit ausgefallener Tausendergruppe; die Übungen haben keine ganze Nullgruppe.')
     Z(lz, 'test', 'transfer', None, 3, LP,
-      'Tim teilt eine Zahl zum Lesen von links in Dreiergruppen ein statt von rechts und liest die Gruppen dann wie üblich mit „Millionen“ und „tausend“. Aus 45 000 120 macht er so 450 | 001 | 20. Wie viele der Zahlen von 1 000 bis 999 999 liest Tim trotzdem richtig?',
+      'Tim teilt eine Zahl zum Lesen von links in Dreiergruppen ein statt von rechts und liest die Gruppen dann wie üblich mit „Millionen“ und „tausend“. Aus 45 000 120 macht er so 450 | 001 | 20. Wie viele der natürlichen Zahlen von 1 000 bis 999 999 liest Tim trotzdem richtig?',
       900000, '999999 − 100000 + 1',
       [(999000, '999999 − 1000 + 1', 'alle Zahlen von 1 000 bis 999 999 gezählt, als ändere die Einteilung von links nichts'),
        (0, '0', 'gemeint, eine Einteilung von links führe immer zu einem falschen Zahlwort'),
        (990000, '999999 − 10000 + 1', 'die fünfstelligen Zahlen mitgezählt; bei ihnen bekommt die erste Gruppe von links aber drei statt zwei Ziffern')],
-      'Die Dreiergruppen (Einer, Tausender, Millionen) beginnen immer rechts bei den Einern. Teilt man von links ein, entstehen nur dann dieselben Dreiergruppen, wenn die Zahl 3, 6 oder 9 Stellen hat. '
+      'Die Dreiergruppen (Einer, Tausender, Millionen) beginnen immer rechts bei den Einern. Teilt man von links ein, entstehen nur dann dieselben Dreiergruppen, wenn die Stellenzahl ein Vielfaches von 3 ist (3, 6, 9, 12, …). Von den vier-, fünf- und sechsstelligen Zahlen der Aufgabe sind das nur die sechsstelligen. '
       'Von 1 000 bis 999 999 sind das die sechsstelligen Zahlen 100 000 bis 999 999, also 999 999 − 100 000 + 1 = 900 000 Zahlen. Bei vier- und fünfstelligen Zahlen geht es schief: 4 500 würde zu 450 | 0, also „vierhundertfünfzigtausend“.',
       'Die Übungen teilen von rechts in Dreiergruppen; hier wird untersucht, warum gerade von rechts und wann eine falsche Einteilung zufällig dasselbe ergibt.')
     L(lz, 'sicherung', 'transfer', None, 3, LP,
-      'Eine Zahl, die kleiner als eine Milliarde ist, wird laut gelesen. Wie oft kann das Wort „hundert“ im Zahlwort höchstens vorkommen (auch als Teil eines Wortes wie „dreihundert“ oder „hunderttausend“)? Wie heißt die kleinste Zahl, bei der es so oft vorkommt?',
+      'Eine natürliche Zahl, die kleiner als eine Milliarde ist, wird laut gelesen. Wie oft kann das Wort „hundert“ im Zahlwort höchstens vorkommen (auch als Teil eines Wortes wie „dreihundert“ oder „hunderttausend“)? Wie heißt die kleinste Zahl, bei der es so oft vorkommt?',
       'höchstens □-mal; kleinste Zahl □', [3, 100100100], ['3', '100000000 + 100000 + 100'],
       [(1, 9, '9', 'für jede der neun Stellen ein „hundert“ angenommen'),
        (1, 6, '3 · 2', 'gemeint, jede Dreiergruppe könne „hundert“ zweimal enthalten'),
@@ -237,7 +237,7 @@ def bauen():
        (1, 9, '27 : 3', 'als kleinste Länge 27 m angesetzt'),
        (2, 10, '30 : 3', 'mit der gerundeten Länge 30 m gerechnet'),
        (2, 12, '36 : 3', 'als größte Länge 36 m angesetzt')],
-      'Auf Zehner gerundet 30 m heißt: von 25 m bis 34 m. Bei 25 m gibt es 25 : 3 = 8 Stücke (Rest 1 m), bei 34 m gibt es 34 : 3 = 11 Stücke (Rest 1 m). Zwischen 8 und 11 Stücke sind möglich, nicht genau 10.',
+      'Auf Zehner gerundet 30 m heißt: von 25 m bis 34 m. Bei 25 m gibt es 25 : 3 = 8 Stücke (Rest 1 m), bei 34 m gibt es 34 : 3 = 11 Stücke (Rest 1 m). Zwischen 8 und 11 Stücke sind möglich; 10 Stücke sind möglich, aber nicht sicher.',
       'Ein Rundungsbereich wird durch eine Zahl geteilt, wobei der Rest wegfällt; die Übungen runden Summen und Produkte.')
     L(lz, 'korrektur', 'transfer', 'anwenden', 2, LP,
       'Beide Aufgaben beruhen auf derselben Rechnung 1 000 : 36 = 27 Rest 28. Aufgabe A: Ein Verein hat 1 000 € und kauft Trikots zu je 36 €. Wie viele Trikots kann er höchstens kaufen? Aufgabe B: 1 000 Kinder bekommen je eine Flasche, die es nur in Kisten zu je 36 Stück gibt. Wie viele Kisten muss man mindestens kaufen?',
@@ -254,7 +254,7 @@ def bauen():
        'Beide sind richtig gerundet, denn jede Angabe ist auf ihre Stelle gerundet, die erste ist nur genauer.',
        'Nur die erste ist richtig, denn auf Zehntausender gerundet ergäbe 22 817 nicht 20 000, sondern 30 000.',
        'Nur die zweite ist richtig, denn auf Tausender gerundet ergäbe 22 817 nicht 23 000, sondern 22 000.'], 1,
-      {0: 'Bei einer Läuferzahl kommt es nicht auf die genaue Zahl an; Runden ist sinnvoll.',
+      {0: 'Für einen Zeitungsbericht reicht eine ungefähre Angabe der Läuferzahl; dafür ist Runden sinnvoll.',
        2: 'Auf Zehntausender gerundet ergibt 22 817 die Zahl 20 000 (Tausenderstelle 2, also abrunden); auch die zweite Angabe ist richtig gerundet.',
        3: 'Auf Tausender gerundet ergibt 22 817 die Zahl 23 000 (Hunderterstelle 8, also aufrunden); auch die erste Angabe ist richtig gerundet.'},
       '22 817 auf Tausender: Hunderterstelle 8, also aufrunden: 23 000. Auf Zehntausender: Tausenderstelle 2, also abrunden: 20 000. Beide Angaben sind richtig gerundet, die erste weicht weniger ab.',
@@ -277,11 +277,11 @@ def bauen():
        'Klasse A hat sicher mehr gesammelt, denn eine auf Hunderter gerundete Zahl liegt nie unter einer auf Zehner gerundeten.',
        'Klasse B hat sicher mehr gesammelt, denn A kann in Wirklichkeit nicht mehr als 300 € gesammelt haben.',
        'Beide haben gleich viel gesammelt, denn beim Runden verschwinden die Unterschiede zwischen den Beträgen.'], 0,
-      {1: 'Gerundete Zahlen verschiedener Genauigkeit lassen sich so nicht vergleichen: A kann auch nur 260 € haben, B 282 €.',
+      {1: '300 ist zwar größer als 280, aber gesammelt haben die Klassen andere Beträge: A kann auch nur 260 € haben, B 282 €.',
        2: 'Auf Hunderter gerundet 300 € heißt 250 € bis 349 €; A kann also auch mehr als 300 € haben, zum Beispiel 340 €.',
        3: 'Beim Runden verschwinden die Unterschiede nicht: A kann 250 € bis 349 € haben, B 275 € bis 284 €.'},
       '„Rund 300 €“ auf Hunderter heißt 250 € bis 349 €, „rund 280 €“ auf Zehner heißt 275 € bis 284 €. Die beiden Bereiche überschneiden sich: A kann mehr haben (340 € gegen 280 €) oder weniger (260 € gegen 282 €). '
-      'Die Zahl 300 ist nur gröber gerundet, nicht größer. Welche Klasse mehr gesammelt hat, lässt sich nicht sagen.',
+      'Die gerundete Zahl 300 ist zwar größer als 280, aber sie ist gröber gerundet. Welche Klasse wirklich mehr gesammelt hat, lässt sich deshalb nicht sagen.',
       'Die Übungen bestimmen den Bereich einer einzelnen gerundeten Zahl; hier werden zwei verschieden genau gerundete Angaben verglichen, und die Entscheidung bleibt offen.')
     # ---------------- roemisch_schreiben ----------------
     lz = 'roemisch_schreiben'
@@ -370,7 +370,7 @@ def bauen():
       'Aus der Zahl der Einsen allein folgt also nichts über die Größe.',
       'Die Übungen vergleichen zwei gegebene Zweierzahlen durch Umrechnen; hier wird allgemein entschieden, ob die Zahl der Einsen etwas über die Größe sagt.')
     Z(lz, 'sicherung', 'transfer', None, 3, LP,
-      'Ein Zähler hat fünf Lampen für die Stellenwerte 16, 8, 4, 2 und 1; eine leuchtende Lampe bedeutet 1, eine dunkle 0. Die Lampe für den Stellenwert 4 ist kaputt und bleibt immer dunkel. Wie viele der Zahlen von 0 bis 31 kann der Zähler trotzdem richtig anzeigen?',
+      'Ein Zähler hat fünf Lampen für die Stellenwerte 16, 8, 4, 2 und 1; eine leuchtende Lampe bedeutet 1, eine dunkle 0. Die Lampe für den Stellenwert 4 ist kaputt und bleibt immer dunkel. Wie viele der natürlichen Zahlen von 0 bis 31 kann der Zähler trotzdem richtig anzeigen?',
       16, '2 · 2 · 2 · 2',
       [(31, '32 − 1', 'nur die Zahl 4 selbst für verloren gehalten'),
        (28, '32 − 4', 'nur die Zahlen 4, 5, 6 und 7 für verloren gehalten'),

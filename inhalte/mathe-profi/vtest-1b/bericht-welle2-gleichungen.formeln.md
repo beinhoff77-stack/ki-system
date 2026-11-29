@@ -13,7 +13,7 @@ Kennungen VT1B-140 bis VT1B-154 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 - **pruefen (3):** Umfang, Probe mit Zahlen, erfundene Zahlen („keine 0 und keine 1“), Umstellung.
 - **einsetzen (4):** Einheit, v = s : t, h.
 - **geometrie (5):** Flächenformel A = g · h : 2, Höhe, Grundseite.
-- Erklärsätze nach Vorgabe 1 (je höchstens einer, nie im Test): 152 „Zur Erinnerung: Für ein Parallelogramm gilt A = g · h.“, 153 „Zur Erinnerung: Für einen Quader … gilt V = a · b · c.“, 154 „Die Höhe auf einer Seite ist der senkrechte Abstand der gegenüberliegenden Ecke von dieser Seite.“ In 140–144 (Etappe 1) kommt kein Wort späterer Etappen vor; jede Formel wird im Text mit Bedeutung der Buchstaben eingeführt.
+- Erklärsätze nach Vorgabe 1 (je höchstens einer, nie im Test): 152 „Zur Erinnerung: Für ein Parallelogramm gilt A = g · h.“, 153 „Zur Erinnerung: Für einen Quader … gilt V = a · b · c.“, 154 „Die Höhe auf einer Seite ist der senkrechte Abstand der gegenüberliegenden Ecke von dieser Seite.“ Test 145 nach der Blindlösung neu: Idas Form K : 3 − 2 sieht aus wie der Kartenfehler K : p − G; der Text sagt ausdrücklich, dass Ida nicht die Grundgebühr abzieht. In 140–144 (Etappe 1) kommt kein Wort späterer Etappen vor; jede Formel wird im Text mit Bedeutung der Buchstaben eingeführt.
 
 ## Prüfläufe (Stand dieses Commits)
 
@@ -24,7 +24,7 @@ Kennungen VT1B-140 bis VT1B-154 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 ## Blindlösung (Vorgabe 20)
 
-**Nicht durchgeführt.** In meiner Umgebung gibt es kein Werkzeug, mit dem ich einen Unter-Helfer starten kann. Damit die Blindlösung ohne Vorarbeit gemacht werden kann, liegt `blind-welle2-<einheit>.md` bei: nur die Erklärungstexte der Lernkarte (alle Etappen) und je Aufgabe Text, Antwortform und Möglichkeiten – ohne Lösung, Lösungsweg, Fehlbilder und Rolle. Die Spalte „Blindlösung“ unten ist darum offen. Was ich selbst als Verfasser geprüft habe (keine Blindlösung!), steht in der Spalte „Eigenprüfung 1–17“.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Die geänderten Aufgaben gehen erneut in die Blindlösung; Eingabe dafür ist die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -36,21 +36,21 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 
 | Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|
-| VT1B-140 | ein_schritt | Test | parameter / – / zahl | nein | ✓ | offen (kein Unter-Helfer) | Antwort 2,5 (Komma-Eingabe). |
-| VT1B-141 | ein_schritt | Korrektur | einkleidung / – / zahl | ja | ✓ | offen (kein Unter-Helfer) | Schema (umstellen, einsetzen). |
-| VT1B-142 | ein_schritt | Korrektur | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-143 | ein_schritt | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | „pro Person“ – keine Variable in einer Rate (R1 geprüft). |
-| VT1B-144 | ein_schritt | Sicherung | mehrschritt / umkehren / luecken | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-145 | pruefen | Test | begruenden / zwei_wege / zahl | nein | ✓ | offen (kein Unter-Helfer) | Test als Zahl „wie viele richtig“: ein Rateanteil bleibt (0–4); Typ begruenden + zwei_wege. Gegenprüfung bitte bewerten. |
-| VT1B-146 | pruefen | Korrektur | einkleidung / bruecke / luecken | ja | ✓ | offen (kein Unter-Helfer) | Schema (Probe ist vorgeschrieben). |
-| VT1B-147 | pruefen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-148 | pruefen | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-149 | pruefen | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | ✓ | offen (kein Unter-Helfer) | Fehler ist ein Punkt-vor-Strich-Fehler in der Probe, nicht in der Umstellung – gewollt. |
-| VT1B-150 | geometrie | Test | parameter / – / luecken | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-151 | geometrie | Korrektur | einkleidung / – / zahl | ja | ✓ | offen (kein Unter-Helfer) | Schema (Höhe aus A und g); Antwort 4,5. |
-| VT1B-152 | geometrie | Korrektur | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | Erklärsatz Parallelogramm. |
-| VT1B-153 | geometrie | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | Erklärsatz Quader; Klammerregel beim Teilen ist Vorwissen. |
-| VT1B-154 | geometrie | Sicherung | darstellung / – / luecken | nein | ✓ | offen (kein Unter-Helfer) | Erklärsatz Höhe auf einer Seite; das Dreieck mit c = 10, h_c = 6, a = 12 existiert (nachgerechnet). |
+| VT1B-140 | ein_schritt | Test | parameter / – / zahl | nein | ✓ | bestanden | Antwort 2,5 (Komma-Eingabe). |
+| VT1B-141 | ein_schritt | Korrektur | einkleidung / – / zahl | ja | ✓ | bestanden | Schema (umstellen, einsetzen). |
+| VT1B-142 | ein_schritt | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | – |
+| VT1B-143 | ein_schritt | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | „pro Person“ – keine Variable in einer Rate (R1 geprüft). |
+| VT1B-144 | ein_schritt | Sicherung | mehrschritt / umkehren / luecken | nein | ✓ | bestanden | – |
+| VT1B-145 | pruefen | Test | transfer / zwei_wege / luecken | nein | ✓ | bestanden, danach geändert: neu gebaut: statt „Wie viele von vier?“ drei Lücken – K für s = 5 (21), Idas Umstellung K : 3 − 2 für dieses K (5), Übertrag auf 9 € Grundgebühr (3); der Text sagt, dass Ida nicht die Grundgebühr, sondern 2 abzieht, der Lösungsweg erklärt den Unterschied zum Kartenfehler K : p − G. Typ jetzt transfer. Offen: Lücke 2 ergibt die vorgegebene 5 (Probe-Ergebnis, so vom Koordinator vorgeschlagen) | Rateanteil entfällt; siehe Spalte davor. |
+| VT1B-146 | pruefen | Korrektur | einkleidung / bruecke / luecken | ja | ✓ | bestanden | Schema (Probe ist vorgeschrieben). |
+| VT1B-147 | pruefen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | – |
+| VT1B-148 | pruefen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | – |
+| VT1B-149 | pruefen | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | ✓ | bestanden | Fehler ist ein Punkt-vor-Strich-Fehler in der Probe, nicht in der Umstellung – gewollt. |
+| VT1B-150 | geometrie | Test | parameter / – / luecken | nein | ✓ | bestanden | – |
+| VT1B-151 | geometrie | Korrektur | einkleidung / – / zahl | ja | ✓ | bestanden | Schema (Höhe aus A und g); Antwort 4,5. |
+| VT1B-152 | geometrie | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | Erklärsatz Parallelogramm. |
+| VT1B-153 | geometrie | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden, danach geändert: „ohne Klammer“ in den Text; richtige Option sagt „V : a · b bedeutet dasselbe wie (V : a) · b“; Würfel-Ablenker ersetzt durch „Klammern darf man beim Umstellen immer weglassen“ | Erklärsatz Quader; Klammerregel beim Teilen ist Vorwissen. |
+| VT1B-154 | geometrie | Sicherung | darstellung / – / luecken | nein | ✓ | bestanden | Erklärsatz Höhe auf einer Seite; das Dreieck mit c = 10, h_c = 6, a = 12 existiert (nachgerechnet). |
 
 ## Was für das Prüfwerkzeug noch fehlt (außerhalb meines Ordners, nicht geändert)
 

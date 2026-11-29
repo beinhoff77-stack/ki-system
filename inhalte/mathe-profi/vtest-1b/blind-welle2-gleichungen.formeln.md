@@ -84,8 +84,8 @@ Für eine Kette aus gleichen Perlen gilt m = 4 · n: m ist die Masse der Kette i
 - Antwortform: Lücken (ganze Zahlen) – □ Perlen; □ Perlen mehr
 
 ### VT1B-145 (Etappe 3: pruefen; Wortschatz: Etappen 1–3)
-Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Vier Kinder stellen nach s um: (1) s = (K − 6) : 3, (2) s = K : 3 − 2, (3) s = K : 3 − 6, (4) s = (K − 3) : 6. Wie viele der vier Umstellungen sind richtig?
-- Antwortform: eine Zahl
+Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2; sie zieht also nicht die Grundgebühr 6 ab, sondern 2. Welche Kosten K gehören zu s = 5 km, und welchen Wert liefert Idas Umstellung für dieses K? Ein anderes Taxi kostet 9 € Grundgebühr und 3 € für jeden Kilometer. Welche Zahl muss dort in Idas Form s = K : 3 − □ stehen, damit die Umstellung richtig ist?
+- Antwortform: Lücken (ganze Zahlen) – K = □ €; Idas Umstellung liefert s = □; beim zweiten Taxi: s = K : 3 − □
 
 ### VT1B-146 (Etappe 3: pruefen; Wortschatz: Etappen 1–3)
 Für einen Fahrradverleih gilt K = 4 · t + 8: K sind die Kosten in €, t ist die Leihdauer in Stunden. Ein Kind stellt nach t um und erhält t = K : 4 − 8. Es macht die Probe mit t = 3. Welche Kosten K gehören zu t = 3, und welchen Wert liefert die Umstellung des Kindes für dieses K?
@@ -120,14 +120,13 @@ Zur Erinnerung: Für ein Parallelogramm gilt A = g · h. Ein Parallelogramm und 
 - Antwortform: eine Zahl in cm
 
 ### VT1B-153 (Etappe 5: geometrie; Wortschatz: Etappen 1–5)
-Zur Erinnerung: Für einen Quader mit der Länge a, der Breite b und der Höhe c gilt V = a · b · c. Nina stellt nach c um und schreibt c = V : a · b. Welche Aussage stimmt?
+Zur Erinnerung: Für einen Quader mit der Länge a, der Breite b und der Höhe c gilt V = a · b · c. Nina stellt nach c um und schreibt ohne Klammer c = V : a · b. Welche Aussage stimmt?
 - Antwortform: genau eine Möglichkeit wählen
-  A) Nina hat recht, denn sie teilt V durch die beiden anderen Maße, so wie es sein muss.
+  A) Nina hat recht, denn V : a · b bedeutet dasselbe wie V : (a · b).
   B) Nina hat recht, denn bei Mal und Geteilt kommt es auf die Reihenfolge nicht an.
-  C) Nina hat sich vertan, denn so wird erst V : a gerechnet und das Ergebnis mit b malgenommen.
-  D) Ninas Formel stimmt nur bei Würfeln, denn dort sind alle drei Kanten gleich lang.
+  C) Nina hat sich vertan, denn ohne Klammer bedeutet V : a · b dasselbe wie (V : a) · b.
+  D) Nina hat recht, denn beim Umstellen darf man Klammern immer weglassen.
 
 ### VT1B-154 (Etappe 5: geometrie; Wortschatz: Etappen 1–5)
 In einem Dreieck ist die Seite c 10 cm lang, und die Höhe auf c ist 6 cm lang. Die Seite a ist 12 cm lang. Die Höhe auf einer Seite ist der senkrechte Abstand der gegenüberliegenden Ecke von dieser Seite. Wie groß ist der Flächeninhalt des Dreiecks, und wie lang ist die Höhe auf der Seite a?
 - Antwortform: Lücken (ganze Zahlen) – Flächeninhalt: □ cm²; Höhe auf a: □ cm
-

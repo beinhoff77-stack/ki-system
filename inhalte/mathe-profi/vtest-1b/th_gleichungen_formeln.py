@@ -63,19 +63,23 @@ neu(T, "ein_schritt", "sicherung", "mehrschritt", L(
     form="umkehren", lp=LP, idee="aenderung_umstellen", schema=False)
 
 # ───────── pruefen ─────────
-# Test (Stufe 3): vier Umstellungen vergleichen; zwei sind richtig, eine passt zufällig bei s = 1
-_TAXI = [lambda K: (K - 6) / F(3), lambda K: K / F(3) - 2, lambda K: K / F(3) - 6, lambda K: (K - 3) / F(6)]
-neu(T, "pruefen", "test", "begruenden", Z(
-    "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Vier Kinder stellen nach s um: "
-    "(1) s = (K − 6) : 3, (2) s = K : 3 − 2, (3) s = K : 3 − 6, (4) s = (K − 3) : 6. Wie viele der vier Umstellungen sind richtig?",
-    2, "1 + 1", sum(1 for f in _TAXI if all(f(6 + 3 * s) == s for s in (F(-3), F(0), F(1), F(5, 2), F(7)))),
-    "Probe mit zwei erfundenen Zahlen, nicht 0 und nicht 1: s = 2 gibt K = 12, s = 4 gibt K = 18. (1): (12 − 6) : 3 = 2 und (18 − 6) : 3 = 4, richtig. "
-    "(2): 12 : 3 − 2 = 2 und 18 : 3 − 2 = 4, richtig. (3): 12 : 3 − 6 = −2, falsch. (4): (12 − 3) : 6 = 1,5, falsch. "
-    "Richtig sind (1) und (2); (2) ist dieselbe Rechnung in anderer Form, denn (K − 6) : 3 = K : 3 − 6 : 3. Vorsicht: Mit s = 1 (K = 9) passt auch (4) zufällig: (9 − 3) : 6 = 1.",
-    [B("1", "nur (1) als richtig erkannt; (2) sieht anders aus, gibt aber für jedes K dasselbe wie (1)"),
-     B("1 + 1 + 1", "(4) nur mit s = 1 geprüft; dort passt sie zufällig und wird für richtig gehalten"),
-     B("1 + 1 + 1 + 1", "alle vier für richtig gehalten, ohne sie mit Zahlen zu prüfen")]),
-    form="zwei_wege", lp=LP, idee="vier_umstellungen", schema=False)
+# Test (Stufe 3): eine ungewohnt aussehende Umstellung mit der Probe prüfen und übertragen
+neu(T, "pruefen", "test", "transfer", L(
+    "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. "
+    "Ida stellt nach s um und schreibt s = K : 3 − 2; sie zieht also nicht die Grundgebühr 6 ab, sondern 2. Welche Kosten K gehören zu s = 5 km, und welchen Wert liefert Idas Umstellung für dieses K? "
+    "Ein anderes Taxi kostet 9 € Grundgebühr und 3 € für jeden Kilometer. Welche Zahl muss dort in Idas Form s = K : 3 − □ stehen, damit die Umstellung richtig ist?",
+    "K = □ €; Idas Umstellung liefert s = □; beim zweiten Taxi: s = K : 3 − □", [21, 5, 3], ["6 + 3 * 5", "21 / 3 - 2", "9 / 3"],
+    [6 + 3 * 5, F(6 + 3 * 5, 3) - 2, next(z for z in range(0, 20) if all(F(9 + 3 * t, 3) - z == t for t in (2, 4, 7)))],
+    "K = 6 + 3 · 5 = 6 + 15 = 21 €. Idas Umstellung: 21 : 3 − 2 = 7 − 2 = 5. Das passt, und auch mit einer zweiten Zahl, z. B. s = 2 (K = 12, 12 : 3 − 2 = 2). "
+    "Idas Form ist richtig, weil (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2 ist: Wer erst teilt, muss auch die Grundgebühr teilen. Falsch wäre K : 3 − 6, dort würde die ganze Grundgebühr nach dem Teilen abgezogen. "
+    "Beim zweiten Taxi: (K − 9) : 3 = K : 3 − 3, also steht dort 3. Probe: s = 4 gibt K = 21, und 21 : 3 − 3 = 4.",
+    {0: [(45, "Punkt vor Strich nicht beachtet: (6 + 3) · 5", "(6 + 3) * 5"),
+         (14, "alles addiert: 6 + 3 + 5", "6 + 3 + 5")],
+     1: [(1, "statt Idas 2 die Grundgebühr 6 abgezogen: 21 : 3 − 6", "21 / 3 - 6"),
+         (19, "21 − 2 gerechnet und das Teilen durch 3 vergessen", "21 - 2")],
+     2: [(9, "die ganze Grundgebühr 9 genommen; nach dem Teilen durch 3 muss auch sie geteilt werden", "9"),
+         (2, "Idas Zahl 2 einfach übernommen", "2")]}),
+    form="zwei_wege", lp=LP, idee="ungewohnte_umstellung", schema=False)
 # Korrektur 1 (Stufe 2): Schema-Aufgabe des Lernziels – Probe mit vorgegebener Zahl durchführen
 neu(T, "pruefen", "korrektur", "einkleidung", L(
     "Für einen Fahrradverleih gilt K = 4 · t + 8: K sind die Kosten in €, t ist die Leihdauer in Stunden. Ein Kind stellt nach t um und erhält t = K : 4 − 8. "
@@ -157,14 +161,14 @@ neu(T, "geometrie", "korrektur", "umkehr", Z(
     form="umkehren", lp=LP, idee="dreieck_gegen_parallelogramm", schema=False)
 # Sicherung 1 (Stufe 3): eine Umstellung mit drei Faktoren beurteilen (Klammer)
 neu(T, "geometrie", "sicherung", "begruenden", W(
-    "Zur Erinnerung: Für einen Quader mit der Länge a, der Breite b und der Höhe c gilt V = a · b · c. Nina stellt nach c um und schreibt c = V : a · b. Welche Aussage stimmt?",
-    "Nina hat sich vertan, denn so wird erst V : a gerechnet und das Ergebnis mit b malgenommen.",
-    [("Nina hat recht, denn sie teilt V durch die beiden anderen Maße, so wie es sein muss.", "übersehen, dass ohne Klammer nur durch a geteilt und dann mit b malgenommen wird; richtig ist c = V : (a · b)"),
+    "Zur Erinnerung: Für einen Quader mit der Länge a, der Breite b und der Höhe c gilt V = a · b · c. Nina stellt nach c um und schreibt ohne Klammer c = V : a · b. Welche Aussage stimmt?",
+    "Nina hat sich vertan, denn ohne Klammer bedeutet V : a · b dasselbe wie (V : a) · b.",
+    [("Nina hat recht, denn V : a · b bedeutet dasselbe wie V : (a · b).", "übersehen, dass ohne Klammer von links nach rechts gerechnet wird: erst V : a, dann mal b; richtig ist c = V : (a · b)"),
      ("Nina hat recht, denn bei Mal und Geteilt kommt es auf die Reihenfolge nicht an.", "geglaubt, bei Mal und Geteilt sei die Reihenfolge egal; 12 : 2 · 3 = 18, aber 12 : (2 · 3) = 2"),
-     ("Ninas Formel stimmt nur bei Würfeln, denn dort sind alle drei Kanten gleich lang.", "geglaubt, bei gleich langen Kanten passe es; beim Würfel mit der Kante 2 ist V = 8 und 8 : 2 · 2 = 8 statt 2")],
+     ("Nina hat recht, denn beim Umstellen darf man Klammern immer weglassen.", "geglaubt, Klammern seien beim Umstellen unnötig; 12 : 2 · 3 = 18, aber 12 : (2 · 3) = 2")],
     "Richtig ist c = V : (a · b): Man teilt durch das Produkt a · b. Ohne Klammer rechnet man von links nach rechts, erst V : a und dann mal b. "
-    "Beispiel: a = 2, b = 3, c = 2 gibt V = 12; 12 : 2 · 3 = 18, aber 12 : (2 · 3) = 2. Auch beim Würfel mit der Kante 2 (V = 8) passt es nicht: 8 : 2 · 2 = 8.",
-    lambda: F(12, 2) * 3 == 18 and F(12, 2 * 3) == 2 and F(8, 2) * 2 == 8 and F(8, 2 * 2) == 2, pos=2),
+    "Beispiel: a = 2, b = 3, c = 2 gibt V = 12; (12 : 2) · 3 = 18, aber 12 : (2 · 3) = 2.",
+    lambda: F(12, 2) * 3 == 18 and F(12, 2 * 3) == 2, pos=2),
     lp=LP, idee="klammer_beim_teilen", schema=False)
 # Sicherung 2 (Stufe 2): Darstellungswechsel – dieselbe Fläche mit einer anderen Grundseite
 neu(T, "geometrie", "sicherung", "darstellung", L(

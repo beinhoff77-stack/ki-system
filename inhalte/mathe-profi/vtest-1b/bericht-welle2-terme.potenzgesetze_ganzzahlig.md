@@ -13,7 +13,7 @@ Kennungen VT1B-155 bis VT1B-169 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 - **exponent_und_potenz (3):** Potenz einer Potenz, gleicher Exponent.
 - **terme_vereinfachen (4):** Bruch (mit Variable im Nenner), Koeffizient.
 - **fehler_ganz (5):** Zahlenprobe.
-- Zusätzlich benutzt, als Vorwissen angenommen: Zehnerpotenz (Kl. 6), Würfel/Volumen (161), „sich verdreifachen“ (156), Klammer bei negativer Basis −2⁻² gegen (−2)⁻² (168, Kl. 7: −2² gegen (−2)²). Erklärsätze nach Vorgabe 1 waren nicht nötig.
+- Zusätzlich benutzt, als Vorwissen angenommen: Zehnerpotenz (Kl. 6), Würfel/Volumen (161), „sich verdreifachen“ (156), Klammer bei negativer Basis −2⁻² gegen (−2)⁻² (168, Kl. 7: −2² gegen (−2)²). Nach der Blindlösung: „Zehnerpotenz“ (nicht auf der Karte) durch „Potenz von 10“ ersetzt; die Regel a⁻ⁿ = 1/aⁿ steht erst in Etappe 4 – darum Erinnerungssatz in 157, 159, 161, 162 (nicht im Test 160, der jetzt ohne die Regel auskommt); 168 mit Klammern −(2⁻²) statt der Konvention −2⁻².
 
 ## Prüfläufe (Stand dieses Commits)
 
@@ -24,7 +24,7 @@ Kennungen VT1B-155 bis VT1B-169 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 ## Blindlösung (Vorgabe 20)
 
-**Nicht durchgeführt.** In meiner Umgebung gibt es kein Werkzeug, mit dem ich einen Unter-Helfer starten kann. Damit die Blindlösung ohne Vorarbeit gemacht werden kann, liegt `blind-welle2-<einheit>.md` bei: nur die Erklärungstexte der Lernkarte (alle Etappen) und je Aufgabe Text, Antwortform und Möglichkeiten – ohne Lösung, Lösungsweg, Fehlbilder und Rolle. Die Spalte „Blindlösung“ unten ist darum offen. Was ich selbst als Verfasser geprüft habe (keine Blindlösung!), steht in der Spalte „Eigenprüfung 1–17“.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Die geänderten Aufgaben gehen erneut in die Blindlösung; Eingabe dafür ist die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -36,21 +36,21 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 
 | Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|
-| VT1B-155 | warum_gilt | Test | rueckwaerts / – / luecken | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-156 | warum_gilt | Korrektur | darstellung / – / luecken | nein | ✓ | offen (kein Unter-Helfer) | Lösungsweg nennt auch das Teilungsgesetz (Etappe 2); lösbar ohne es (Tage zählen). |
-| VT1B-157 | warum_gilt | Korrektur | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-158 | warum_gilt | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-159 | warum_gilt | Sicherung | mehrschritt / – / luecken | ja | ✓ | offen (kein Unter-Helfer) | Schema (mit Werten nachrechnen); nah am Bestand „Berechne 3⁻¹ · 3³ mit Werten“. |
-| VT1B-160 | exponent_und_potenz | Test | rueckwaerts / – / luecken | nein | ✓ | offen (kein Unter-Helfer) | Lücke 2: 1/10000 – große Zahl, Eingabe prüfen. |
-| VT1B-161 | exponent_und_potenz | Korrektur | darstellung / – / luecken | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-162 | exponent_und_potenz | Korrektur | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | „positive ganze Zahl b“ nötig (sonst auch −7). |
-| VT1B-163 | exponent_und_potenz | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-164 | exponent_und_potenz | Sicherung | mehrschritt / – / luecken | ja | ✓ | offen (kein Unter-Helfer) | Schema; Schablone „10 hoch □“ statt hochgestellter Lücke. |
-| VT1B-165 | fehler_ganz | Test | fehler / fehler_detektiv / luecken | nein | ✓ | offen (kein Unter-Helfer) | Zeile 2 (4² = 2⁴) braucht Potenz einer Potenz (Etappe 3) – erlaubt, frühere Etappe. |
-| VT1B-166 | fehler_ganz | Korrektur | darstellung / – / luecken | ja | ✓ | offen (kein Unter-Helfer) | Schema (Zahlenprobe vorgeschrieben). |
-| VT1B-167 | fehler_ganz | Korrektur | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | zweistufig rückwärts; Blindlösung abwarten. |
-| VT1B-168 | fehler_ganz | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | Schreibweise −2⁻² muss das Kind kennen (Konvention); keine Erklärung im Text, weil sie die Antwort verriete. |
-| VT1B-169 | fehler_ganz | Sicherung | darstellung / bruecke / zahl | nein | ✓ | offen (kein Unter-Helfer) | Teilen durch x⁻¹ gehört zu Etappe 2 (gleiche Basis) – frühere Etappe, erlaubt. |
+| VT1B-155 | warum_gilt | Test | rueckwaerts / – / luecken | nein | ✓ | bestanden | – |
+| VT1B-156 | warum_gilt | Korrektur | darstellung / – / luecken | nein | ✓ | bestanden | Lösungsweg nennt auch das Teilungsgesetz (Etappe 2); lösbar ohne es (Tage zählen). |
+| VT1B-157 | warum_gilt | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden, danach geändert: Erinnerungssatz a⁻ⁿ = 1/aⁿ (Etappe 1, Regel steht erst in Etappe 4) | – |
+| VT1B-158 | warum_gilt | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | – |
+| VT1B-159 | warum_gilt | Sicherung | mehrschritt / – / luecken | ja | ✓ | bestanden, danach geändert: Erinnerungssatz a⁻ⁿ = 1/aⁿ | Schema (mit Werten nachrechnen); nah am Bestand „Berechne 3⁻¹ · 3³ mit Werten“. |
+| VT1B-160 | exponent_und_potenz | Test | rueckwaerts / – / luecken | nein | ✓ | bestanden, danach geändert: Test: Teil 2 ohne a⁻ⁿ = 1/aⁿ umgebaut – „welche Potenz von 10 ist 4ᵏ · 25ᵏ“, Lösung jetzt [−2; −4] statt [−2; 10000]; kein Erklärsatz im Test | – |
+| VT1B-161 | exponent_und_potenz | Korrektur | darstellung / – / luecken | nein | ✓ | bestanden, danach geändert: „Zehnerpotenz“ → „Potenz von 10“; Erinnerungssatz a⁻ⁿ = 1/aⁿ | – |
+| VT1B-162 | exponent_und_potenz | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden, danach geändert: Erinnerungssatz a⁻ⁿ = 1/aⁿ (Beispiel 3⁻² = 1/9) | „positive ganze Zahl b“ nötig (sonst auch −7). |
+| VT1B-163 | exponent_und_potenz | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | – |
+| VT1B-164 | exponent_und_potenz | Sicherung | mehrschritt / – / luecken | ja | ✓ | bestanden, danach geändert: „Zehnerpotenz“ → „Potenz von 10“ | Schema; Schablone „10 hoch □“ statt hochgestellter Lücke. |
+| VT1B-165 | fehler_ganz | Test | fehler / fehler_detektiv / luecken | nein | ✓ | bestanden | Zeile 2 (4² = 2⁴) braucht Potenz einer Potenz (Etappe 3) – erlaubt, frühere Etappe. |
+| VT1B-166 | fehler_ganz | Korrektur | darstellung / – / luecken | ja | ✓ | bestanden | Schema (Zahlenprobe vorgeschrieben). |
+| VT1B-167 | fehler_ganz | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | zweistufig rückwärts; Blindlösung abwarten. |
+| VT1B-168 | fehler_ganz | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden, danach geändert: −2⁻² durch −(2⁻²) ersetzt (Klammern statt Konvention), Optionen angepasst | – |
+| VT1B-169 | fehler_ganz | Sicherung | darstellung / bruecke / zahl | nein | ✓ | bestanden | Teilen durch x⁻¹ gehört zu Etappe 2 (gleiche Basis) – frühere Etappe, erlaubt. |
 
 ## Was für das Prüfwerkzeug noch fehlt (außerhalb meines Ordners, nicht geändert)
 

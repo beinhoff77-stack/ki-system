@@ -35,7 +35,7 @@ ABG[(T, "kuerzen")] = "Die Übungen kürzen einen gegebenen Term; hier wird ein 
 ABG[(T, "addieren")] = "Die Übungen fassen zwei Brüche zusammen; hier wird ein fehlender Zähler rückwärts bestimmt, die Wahl des gemeinsamen Nenners beurteilt und eine Sachlage mit verschiedenen Nennern gelöst."
 ABG[(T, "fehler_finden")] = "Die Übungen prüfen eine Umformung durch Einsetzen; hier wird gesucht, für welche Zahl eine falsche Umformung zufällig stimmt, ein falscher Schluss aus einem passenden Beispiel gefunden und eine Sachrechnung mit falsch gekürztem Term berichtigt."
 
-BZ = "x steht für eine Bruchzahl (auch negativ, ganz oder 0)"
+BZ = "x für eine Bruchzahl (auch negativ, ganz oder 0)"
 
 # ───────── definitionsmenge ─────────
 # Test (Stufe 3): D rückwärts, und D zählt Zahlen, nicht Nenner
@@ -80,7 +80,7 @@ neu(T, "definitionsmenge", "korrektur", "mehrschritt", W(
     lp=LP, idee="D_zwei_nenner", schema=True)
 # Sicherung 1 (Stufe 3): begründen, warum ein Nenner nie 0 wird
 neu(T, "definitionsmenge", "sicherung", "begruenden", W(
-    f"Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {{−1}}.“ Dabei steht {BZ}. Welche Aussage stimmt?",
+    f"Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {{−1}}.“ Dabei steht {BZ}. Zur Erinnerung: Ein Quadrat x² = x · x ist für jede Zahl x größer als 0 oder gleich 0. Welche Aussage stimmt?",
     "D = ℚ, denn x² ist nie negativ, also ist x² + 1 mindestens 1.",
     [("D = ℚ \\ {−1}, denn für x = −1 wird der Nenner x² + 1 null.", "x² + 1 wie x + 1 behandelt; für x = −1 ist x² + 1 = 1 + 1 = 2"),
      ("D = ℚ \\ {−1; 1}, denn x² + 1 wird für x = 1 und für x = −1 null.", "x² + 1 mit x² − 1 verwechselt; für x = 1 und für x = −1 ist x² + 1 = 2"),

@@ -217,7 +217,7 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Die Potenz 5³ wird mit einer Potenz 5ᵏ malgenommen; k ist eine ganze Zahl. Das Ergebnis ist 1/25. Welche Zahl ist k?"
+     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Die Potenz 5³ wird mit einer Potenz 5ᵏ malgenommen; k ist eine ganze Zahl. Das Ergebnis ist 1/25. Welche Zahl ist k?"
     },
     "o": {
      "wert": -5
@@ -341,7 +341,7 @@
     "g": "mehrschritt",
     "y": "luecken",
     "f": {
-     "text": "Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.",
+     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.",
      "schablone": "4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -375,7 +375,7 @@
    "antwortform": "luecken",
    "loesung_rechnung": [
     "-6 / 3",
-    "100 * 100"
+    "2 * (-2)"
    ],
    "fehlbilder": [
     {
@@ -396,19 +396,19 @@
     },
     {
      "luecke": 2,
-     "antwort": 100,
-     "rechnung": "5 * 20",
+     "antwort": -2,
+     "rechnung": "-2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "5 · 20 = 100 gerechnet und den Exponenten vergessen"
+     "beschreibung": "100⁻² für eine Potenz von 10 gehalten und 100 = 10² nicht beachtet"
     },
     {
      "luecke": 2,
-     "antwort": 625,
-     "rechnung": "25 * 25",
+     "antwort": 4,
+     "rechnung": "2 * 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Basen addiert statt malgenommen: 25²"
+     "beschreibung": "das Vorzeichen von k übersehen"
     }
    ],
    "regel": "rr.potenz",
@@ -422,21 +422,21 @@
     "g": "rueckwaerts",
     "y": "luecken",
     "f": {
-     "text": "Für welche ganze Zahl k gilt (2⁻³)ᵏ = 64? Und welchen Wert hat 5ᵏ · 20ᵏ für dieses k?",
-     "schablone": "k = □; 5ᵏ · 20ᵏ = 1/□",
+     "text": "Für welche ganze Zahl k gilt (2⁻³)ᵏ = 64? Und welche Potenz von 10 ist 4ᵏ · 25ᵏ für dieses k?",
+     "schablone": "k = □; 4ᵏ · 25ᵏ = 10 hoch □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
       -2,
-      10000
+      -4
      ]
     },
     "c": [
      "-6 / 3",
-     "100 * 100"
+     "2 * (-2)"
     ],
-    "w": "64 = 2⁶. Bei einer Potenz einer Potenz werden die Exponenten malgenommen: (2⁻³)ᵏ = 2⁻³ᵏ. Also −3 · k = 6 und k = −2. Probe: (2⁻³)⁻² = 2⁶ = 64. Gleicher Exponent: 5⁻² · 20⁻² = (5 · 20)⁻² = 100⁻² = 1/10000."
+    "w": "64 = 2⁶. Bei einer Potenz einer Potenz werden die Exponenten malgenommen: (2⁻³)ᵏ = 2⁻³ᵏ. Also −3 · k = 6 und k = −2. Probe: (2⁻³)⁻² = 2⁶ = 64. Gleicher Exponent: 4⁻² · 25⁻² = (4 · 25)⁻² = 100⁻². Und 100 = 10², also 100⁻² = (10²)⁻² = 10⁻⁴."
    }
   },
   {
@@ -500,7 +500,7 @@
     "g": "darstellung",
     "y": "luecken",
     "f": {
-     "text": "Ein Würfel hat die Kantenlänge 10⁻¹ m, sein Volumen ist (10⁻¹)³ m³. Schreibe das Volumen als Zehnerpotenz 10ᵏ m³. Wie viele solche Würfel nehmen zusammen genau so viel Raum ein wie ein Würfel mit 1 m Kantenlänge?",
+     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Ein Würfel hat die Kantenlänge 10⁻¹ m, sein Volumen ist (10⁻¹)³ m³. Schreibe das Volumen als Potenz von 10, also als 10ᵏ m³. Wie viele solche Würfel nehmen zusammen genau so viel Raum ein wie ein Würfel mit 1 m Kantenlänge?",
      "schablone": "Volumen 10ᵏ m³ mit k = □; Anzahl: □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -564,7 +564,7 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Für welche positive ganze Zahl b gilt 2⁻² · b⁻² = 1/196?"
+     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Für welche positive ganze Zahl b gilt 2⁻² · b⁻² = 1/196?"
     },
     "o": {
      "wert": 7
@@ -695,7 +695,7 @@
     "g": "mehrschritt",
     "y": "luecken",
     "f": {
-     "text": "Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³ jeweils als Zehnerpotenz.",
+     "text": "Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³ jeweils als Potenz von 10.",
      "schablone": "(10⁻²)⁴ = 10 hoch □; 2⁻³ · 5⁻³ = 10 hoch □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -944,14 +944,14 @@
      "antwort": "Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "übersehen, dass ohne Klammer das Minus nicht zur Basis gehört: −2⁻² = −(2⁻²) = −1/4"
+     "beschreibung": "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört, sondern erst nach dem Rechnen davorgesetzt wird"
     },
     {
      "index": 3,
-     "antwort": "(−2)⁻² ist −1/4 und −2⁻² ist 1/4, denn mit Klammer gehört das Minus zum Exponenten.",
+     "antwort": "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus zum Exponenten.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Klammer falsch gedeutet; mit Klammer ist −2 die Basis, und (−2)⁻² = 1/(−2)² = 1/4"
+     "beschreibung": "die Klammer falsch gedeutet; bei (−2)⁻² ist −2 die Basis, und (−2)⁻² = 1/(−2)² = 1/4"
     }
    ],
    "regel": "rr.potenz",
@@ -964,18 +964,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Welche Aussage über (−2)⁻² und −2⁻² stimmt?"
+     "text": "Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?"
     },
     "a": [
      "Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.",
-     "(−2)⁻² ist 1/4 und −2⁻² ist −1/4, denn ohne Klammer gehört der Exponent nur zur 2.",
+     "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) kommt das Minus erst nach dem Rechnen dazu.",
      "Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.",
-     "(−2)⁻² ist −1/4 und −2⁻² ist 1/4, denn mit Klammer gehört das Minus zum Exponenten."
+     "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus zum Exponenten."
     ],
     "o": {
      "index": 1
     },
-    "w": "Mit Klammer ist die Basis −2: (−2)⁻² = 1/(−2)² = 1/4. Ohne Klammer gehört der Exponent nur zur 2, das Minus steht davor: −2⁻² = −(2⁻²) = −1/4. Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch."
+    "w": "Bei (−2)⁻² ist die Basis −2: (−2)⁻² = 1/(−2)² = 1/4. Bei −(2⁻²) rechnet man erst 2⁻² = 1/4 und setzt dann das Minus davor: −1/4. Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch."
    }
   },
   {

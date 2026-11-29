@@ -15,7 +15,7 @@ Kennungen VT1B-120 bis VT1B-139 (20 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 - **addieren (5):** Hauptnenner (ein gemeinsamer Nenner für alle Brüche), Zähler addieren; Merksatz „gleichnamig machen“.
 - **multiplizieren (6):** Kehrbruch.
 - **fehler_finden (7):** Gegenbeispiel, ≠, Einsetzen, Behauptung, Umformung.
-- In den Aufgaben zusätzlich benutzt, als bekannt angenommen: Produkt, Quadrat x² (Kl. 7), „x² ist nie negativ“ (123), km/h (134), Punkt vor Strich. Erklärsätze nach Vorgabe 1 waren nicht nötig; „gemeinsamer Nenner“ (133) ist das Wort der Karte für Hauptnenner. „Bruchzahl (auch negativ, ganz oder 0)“ steht wie in gleichungen.bruch bei jedem x.
+- In den Aufgaben zusätzlich benutzt, als bekannt angenommen: Produkt, Quadrat x² (Kl. 7), „x² ist nie negativ“ (123), km/h (134), Punkt vor Strich. Erklärsatz nach Vorgabe 1 nach der Blindlösung in 123 („x² ist für jede Zahl größer als 0 oder gleich 0“); „gemeinsamer Nenner“ (133) ist das Wort der Karte für Hauptnenner. „Bruchzahl (auch negativ, ganz oder 0)“ steht wie in gleichungen.bruch bei jedem x.
 
 ## Prüfläufe (Stand dieses Commits)
 
@@ -26,7 +26,7 @@ Kennungen VT1B-120 bis VT1B-139 (20 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 ## Blindlösung (Vorgabe 20)
 
-**Nicht durchgeführt.** In meiner Umgebung gibt es kein Werkzeug, mit dem ich einen Unter-Helfer starten kann. Damit die Blindlösung ohne Vorarbeit gemacht werden kann, liegt `blind-welle2-<einheit>.md` bei: nur die Erklärungstexte der Lernkarte (alle Etappen) und je Aufgabe Text, Antwortform und Möglichkeiten – ohne Lösung, Lösungsweg, Fehlbilder und Rolle. Die Spalte „Blindlösung“ unten ist darum offen. Was ich selbst als Verfasser geprüft habe (keine Blindlösung!), steht in der Spalte „Eigenprüfung 1–17“.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Die geänderten Aufgaben gehen erneut in die Blindlösung; Eingabe dafür ist die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -38,26 +38,26 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 
 | Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|
-| VT1B-120 | definitionsmenge | Test | parameter / – / luecken | nein | ✓ | offen (kein Unter-Helfer) | „feste Bruchzahl a“: Parameter ist Stoff der Karte nicht; im Bestand von gleichungen.bruch gleichartig. Im Test kein Erklärsatz. |
-| VT1B-121 | definitionsmenge | Korrektur | einkleidung / bruecke / luecken | nein | ✓ | offen (kein Unter-Helfer) | Sachlage: bei x = 4 zahlt ein Kind allein 240 € – möglich, aber ungewohnt. „Mindestens ein Kind fährt mit“ steht im Text (sonst zweite Lesart x = 3). |
-| VT1B-122 | definitionsmenge | Korrektur | mehrschritt / – / auswahl | ja | ✓ | offen (kein Unter-Helfer) | Schema (D bestimmen). |
-| VT1B-123 | definitionsmenge | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | braucht „Quadrat nie negativ“ (Kl. 7), nicht auf der Karte. |
-| VT1B-124 | definitionsmenge | Sicherung | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-125 | kuerzen | Test | rueckwaerts / – / luecken | nein | ✓ | offen (kein Unter-Helfer) | Lücke 2: „nur 3/x ist definiert“ – Leser könnte 0 nennen (beide nicht definiert); Fehlbild dafür vorhanden. |
-| VT1B-126 | kuerzen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | „für alle diese x denselben Wert“ – ungewohnte Fragestellung, Blindlösung abwarten. |
-| VT1B-127 | kuerzen | Korrektur | darstellung / – / auswahl | ja | ✓ | offen (kein Unter-Helfer) | Schema (ausklammern und vergleichen). |
-| VT1B-128 | kuerzen | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | Ablenker 2 („nichts dazugezählt“) liegt nah am Merksatz „nie aus Summen“ – gewollt als echte Fehlvorstellung; Gegenprüfung bitte ansehen. |
-| VT1B-129 | kuerzen | Sicherung | mehrschritt / bruecke / luecken | nein | ✓ | offen (kein Unter-Helfer) | „Zahl(en)“ in der Schablone; Lücke 1 hat nur ein Fehlbild. |
-| VT1B-130 | addieren | Test | parameter / – / zahl | nein | ✓ | offen (kein Unter-Helfer) | Antwort 6 steht nicht im Text. |
-| VT1B-131 | addieren | Korrektur | umkehr / umkehren / zahl | nein | ✓ | offen (kein Unter-Helfer) | „dessen Zähler eine Zahl ist“ ergänzt. |
-| VT1B-132 | addieren | Korrektur | mehrschritt / – / luecken | ja | ✓ | offen (kein Unter-Helfer) | Schema (zusammenfassen). |
-| VT1B-133 | addieren | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | „gemeinsamer Nenner“ statt Hauptnenner (Karte: Hauptnenner = ein gemeinsamer Nenner). |
-| VT1B-134 | addieren | Sicherung | einkleidung / bruecke / zahl | nein | ✓ | offen (kein Unter-Helfer) | Lösen von 24/x = 2 ist Bruchgleichung light; durch „18 : ? = 2“-Denken lösbar. |
-| VT1B-135 | fehler_finden | Test | rueckwaerts / – / zahl | nein | ✓ | offen (kein Unter-Helfer) | Gleichung x² + 6 = x² + 6x aufstellen ist anspruchsvoll; durch Probieren auch findbar. |
-| VT1B-136 | fehler_finden | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | ✓ | offen (kein Unter-Helfer) | nah an der Karte (x = 0 passt zufällig), andere Zahlen. |
-| VT1B-137 | fehler_finden | Korrektur | einkleidung / bruecke / zahl | nein | ✓ | offen (kein Unter-Helfer) | nah am Bestand („Kosten (8x + 16) €“), andere Zahlen und Sachlage. |
-| VT1B-138 | fehler_finden | Sicherung | begruenden / – / auswahl | nein | ✓ | offen (kein Unter-Helfer) | – |
-| VT1B-139 | fehler_finden | Sicherung | umkehr / – / zahl | ja | ✓ | offen (kein Unter-Helfer) | Schema (Ausnahme beim Kürzen). |
+| VT1B-120 | definitionsmenge | Test | parameter / – / luecken | nein | ✓ | bestanden | „feste Bruchzahl a“: Parameter ist Stoff der Karte nicht; im Bestand von gleichungen.bruch gleichartig. Im Test kein Erklärsatz. |
+| VT1B-121 | definitionsmenge | Korrektur | einkleidung / bruecke / luecken | nein | ✓ | bestanden | Sachlage: bei x = 4 zahlt ein Kind allein 240 € – möglich, aber ungewohnt. „Mindestens ein Kind fährt mit“ steht im Text (sonst zweite Lesart x = 3). |
+| VT1B-122 | definitionsmenge | Korrektur | mehrschritt / – / auswahl | ja | ✓ | bestanden, danach geändert: doppeltes „x steht“ im Fragetext entfernt (Fehler in der Textbausteinkonstante) | Schema (D bestimmen). |
+| VT1B-123 | definitionsmenge | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden, danach geändert: doppeltes „x steht“ entfernt; Erinnerungssatz „x² ist für jede Zahl ≥ 0“ ergänzt | Erinnerungssatz und richtige Option nennen beide „x² nicht negativ“ – Gegenprüfung: verrät das zu viel? |
+| VT1B-124 | definitionsmenge | Sicherung | umkehr / umkehren / zahl | nein | ✓ | bestanden, danach geändert: doppeltes „x steht“ entfernt | – |
+| VT1B-125 | kuerzen | Test | rueckwaerts / – / luecken | nein | ✓ | bestanden, danach geändert: doppeltes „x steht“ entfernt | Lücke 2: „nur 3/x ist definiert“ – Leser könnte 0 nennen (beide nicht definiert); Fehlbild dafür vorhanden. |
+| VT1B-126 | kuerzen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | „für alle diese x denselben Wert“ – ungewohnte Fragestellung, Blindlösung abwarten. |
+| VT1B-127 | kuerzen | Korrektur | darstellung / – / auswahl | ja | ✓ | bestanden | Schema (ausklammern und vergleichen). |
+| VT1B-128 | kuerzen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | Ablenker 2 („nichts dazugezählt“) liegt nah am Merksatz „nie aus Summen“ – gewollt als echte Fehlvorstellung; Gegenprüfung bitte ansehen. |
+| VT1B-129 | kuerzen | Sicherung | mehrschritt / bruecke / luecken | nein | ✓ | bestanden, danach geändert: doppeltes „x steht“ entfernt | „Zahl(en)“ in der Schablone; Lücke 1 hat nur ein Fehlbild. |
+| VT1B-130 | addieren | Test | parameter / – / zahl | nein | ✓ | bestanden | Antwort 6 steht nicht im Text. |
+| VT1B-131 | addieren | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | „dessen Zähler eine Zahl ist“ ergänzt. |
+| VT1B-132 | addieren | Korrektur | mehrschritt / – / luecken | ja | ✓ | bestanden | Schema (zusammenfassen). |
+| VT1B-133 | addieren | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | „gemeinsamer Nenner“ statt Hauptnenner (Karte: Hauptnenner = ein gemeinsamer Nenner). |
+| VT1B-134 | addieren | Sicherung | einkleidung / bruecke / zahl | nein | ✓ | bestanden | Lösen von 24/x = 2 ist Bruchgleichung light; durch „18 : ? = 2“-Denken lösbar. |
+| VT1B-135 | fehler_finden | Test | rueckwaerts / – / zahl | nein | ✓ | bestanden | Gleichung x² + 6 = x² + 6x aufstellen ist anspruchsvoll; durch Probieren auch findbar. |
+| VT1B-136 | fehler_finden | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | ✓ | bestanden | nah an der Karte (x = 0 passt zufällig), andere Zahlen. |
+| VT1B-137 | fehler_finden | Korrektur | einkleidung / bruecke / zahl | nein | ✓ | bestanden | nah am Bestand („Kosten (8x + 16) €“), andere Zahlen und Sachlage. |
+| VT1B-138 | fehler_finden | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | – |
+| VT1B-139 | fehler_finden | Sicherung | umkehr / – / zahl | ja | ✓ | bestanden | Schema (Ausnahme beim Kürzen). |
 
 ## Was für das Prüfwerkzeug noch fehlt (außerhalb meines Ordners, nicht geändert)
 

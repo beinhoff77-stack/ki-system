@@ -86,7 +86,7 @@ Eine Gruppe mietet für einen Ausflug einen Kleinbus für 240 €. Mit dabei sin
 - Antwortform: Lücken (ganze Zahlen) – in der Definitionsmenge: □ Zahlen; in der Sachlage möglich: □ Zahlen
 
 ### VT1B-122 (Etappe 1: definitionsmenge; Wortschatz: Etappen 1–1)
-Im Term (x + 5)/(x − 5) + 3/(2x) steht x steht für eine Bruchzahl (auch negativ, ganz oder 0). Welche Menge ist die Definitionsmenge des Terms?
+Im Term (x + 5)/(x − 5) + 3/(2x) steht x für eine Bruchzahl (auch negativ, ganz oder 0). Welche Menge ist die Definitionsmenge des Terms?
 - Antwortform: genau eine Möglichkeit wählen
   A) D = ℚ \ {−5; 0; 5}
   B) D = ℚ \ {5}
@@ -94,7 +94,7 @@ Im Term (x + 5)/(x − 5) + 3/(2x) steht x steht für eine Bruchzahl (auch negat
   D) D = ℚ \ {2; 5}
 
 ### VT1B-123 (Etappe 1: definitionsmenge; Wortschatz: Etappen 1–1)
-Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \ {−1}.“ Dabei steht x steht für eine Bruchzahl (auch negativ, ganz oder 0). Welche Aussage stimmt?
+Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \ {−1}.“ Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0). Zur Erinnerung: Ein Quadrat x² = x · x ist für jede Zahl x größer als 0 oder gleich 0. Welche Aussage stimmt?
 - Antwortform: genau eine Möglichkeit wählen
   A) D = ℚ, denn x² ist nie negativ, also ist x² + 1 mindestens 1.
   B) D = ℚ \ {−1}, denn für x = −1 wird der Nenner x² + 1 null.
@@ -102,11 +102,11 @@ Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \ {−1}.“ Dabe
   D) D = ℚ \ {0}, denn für x = 0 ist x² null und damit auch der Nenner.
 
 ### VT1B-124 (Etappe 1: definitionsmenge; Wortschatz: Etappen 1–1)
-Im Term 5/(x + c) steht x steht für eine Bruchzahl (auch negativ, ganz oder 0), und c ist eine feste Bruchzahl. Für welche Zahl c hat dieser Term dieselbe Definitionsmenge wie der Term 3/(2x − 8)?
+Im Term 5/(x + c) steht x für eine Bruchzahl (auch negativ, ganz oder 0), und c ist eine feste Bruchzahl. Für welche Zahl c hat dieser Term dieselbe Definitionsmenge wie der Term 3/(2x − 8)?
 - Antwortform: eine Zahl
 
 ### VT1B-125 (Etappe 3: kuerzen; Wortschatz: Etappen 1–3)
-Im Term (3x + a)/(x² + 4x) steht x steht für eine Bruchzahl (auch negativ, ganz oder 0) und a für eine feste Bruchzahl. Für genau eine Zahl a lässt sich der Term für alle x, für die er definiert ist, vollständig zu 3/x kürzen. Welche Zahl ist a? Und für welche Zahl x ist 3/x definiert, der Term (3x + a)/(x² + 4x) aber nicht?
+Im Term (3x + a)/(x² + 4x) steht x für eine Bruchzahl (auch negativ, ganz oder 0) und a für eine feste Bruchzahl. Für genau eine Zahl a lässt sich der Term für alle x, für die er definiert ist, vollständig zu 3/x kürzen. Welche Zahl ist a? Und für welche Zahl x ist 3/x definiert, der Term (3x + a)/(x² + 4x) aber nicht?
 - Antwortform: Lücken (ganze Zahlen) – a = □; nur 3/x ist definiert für x = □
 
 ### VT1B-126 (Etappe 3: kuerzen; Wortschatz: Etappen 1–3)
@@ -130,7 +130,7 @@ Ole kürzt (x² + 2x)/(x² + 5x) zu (x + 2)/(x + 5). Dabei steht x für eine Bru
   D) Sie ist falsch, denn beim Kürzen muss man oben und unten dieselbe Zahl abziehen.
 
 ### VT1B-129 (Etappe 3: kuerzen; Wortschatz: Etappen 1–3)
-Im Term (2x² + 6x)/(4x + 12) steht x steht für eine Bruchzahl (auch negativ, ganz oder 0). Der Term wird für alle x, für die er definiert ist, vollständig gekürzt; das Ergebnis hat die Form x/□. Für wie viele Zahlen ist das gekürzte Ergebnis definiert, der Term (2x² + 6x)/(4x + 12) aber nicht?
+Im Term (2x² + 6x)/(4x + 12) steht x für eine Bruchzahl (auch negativ, ganz oder 0). Der Term wird für alle x, für die er definiert ist, vollständig gekürzt; das Ergebnis hat die Form x/□. Für wie viele Zahlen ist das gekürzte Ergebnis definiert, der Term (2x² + 6x)/(4x + 12) aber nicht?
 - Antwortform: Lücken (ganze Zahlen) – gekürzt: x/□; nur das Ergebnis ist definiert für □ Zahl(en)
 
 ### VT1B-130 (Etappe 5: addieren; Wortschatz: Etappen 1–5)
@@ -180,4 +180,3 @@ Mira prüft die Behauptung (x + 6)/(x + 3) = 2. Sie setzt x = 0 ein und erhält 
 ### VT1B-139 (Etappe 7: fehler_finden; Wortschatz: Etappen 1–7)
 Die Umformung (x² − 9x)/(3x − 27) = x/3 ist richtig, aber nicht für jede Bruchzahl x (auch negativ, ganz oder 0). Für welche Zahl x ist die rechte Seite definiert, die linke aber nicht?
 - Antwortform: eine Zahl
-

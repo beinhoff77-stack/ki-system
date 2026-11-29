@@ -67,7 +67,7 @@ Eine Algenfläche verdreifacht sich jeden Tag; heute ist sie 1 m² groß. Wie gr
 - Antwortform: Lücken (ganze Zahlen) – vor 2 Tagen: 1/□ m²; in 3 Tagen: □-mal so groß wie vor 2 Tagen
 
 ### VT1B-157 (Etappe 1: warum_gilt; Wortschatz: Etappen 1–1)
-Die Potenz 5³ wird mit einer Potenz 5ᵏ malgenommen; k ist eine ganze Zahl. Das Ergebnis ist 1/25. Welche Zahl ist k?
+Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Die Potenz 5³ wird mit einer Potenz 5ᵏ malgenommen; k ist eine ganze Zahl. Das Ergebnis ist 1/25. Welche Zahl ist k?
 - Antwortform: eine Zahl
 
 ### VT1B-158 (Etappe 1: warum_gilt; Wortschatz: Etappen 1–1)
@@ -79,19 +79,19 @@ Das Gesetz 7ᵐ · 7ⁿ = 7ᵐ⁺ⁿ soll auch für den Exponenten 0 gelten. Wel
   D) Aus 7² · 7⁰ = 7²⁺⁰ = 7² folgt, dass Malnehmen mit 7⁰ nichts ändert; also ist 7⁰ = 1.
 
 ### VT1B-159 (Etappe 1: warum_gilt; Wortschatz: Etappen 1–1)
-Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.
+Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.
 - Antwortform: Lücken (ganze Zahlen) – 4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □
 
 ### VT1B-160 (Etappe 3: exponent_und_potenz; Wortschatz: Etappen 1–3)
-Für welche ganze Zahl k gilt (2⁻³)ᵏ = 64? Und welchen Wert hat 5ᵏ · 20ᵏ für dieses k?
-- Antwortform: Lücken (ganze Zahlen) – k = □; 5ᵏ · 20ᵏ = 1/□
+Für welche ganze Zahl k gilt (2⁻³)ᵏ = 64? Und welche Potenz von 10 ist 4ᵏ · 25ᵏ für dieses k?
+- Antwortform: Lücken (ganze Zahlen) – k = □; 4ᵏ · 25ᵏ = 10 hoch □
 
 ### VT1B-161 (Etappe 3: exponent_und_potenz; Wortschatz: Etappen 1–3)
-Ein Würfel hat die Kantenlänge 10⁻¹ m, sein Volumen ist (10⁻¹)³ m³. Schreibe das Volumen als Zehnerpotenz 10ᵏ m³. Wie viele solche Würfel nehmen zusammen genau so viel Raum ein wie ein Würfel mit 1 m Kantenlänge?
+Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Ein Würfel hat die Kantenlänge 10⁻¹ m, sein Volumen ist (10⁻¹)³ m³. Schreibe das Volumen als Potenz von 10, also als 10ᵏ m³. Wie viele solche Würfel nehmen zusammen genau so viel Raum ein wie ein Würfel mit 1 m Kantenlänge?
 - Antwortform: Lücken (ganze Zahlen) – Volumen 10ᵏ m³ mit k = □; Anzahl: □
 
 ### VT1B-162 (Etappe 3: exponent_und_potenz; Wortschatz: Etappen 1–3)
-Für welche positive ganze Zahl b gilt 2⁻² · b⁻² = 1/196?
+Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Für welche positive ganze Zahl b gilt 2⁻² · b⁻² = 1/196?
 - Antwortform: eine Zahl
 
 ### VT1B-163 (Etappe 3: exponent_und_potenz; Wortschatz: Etappen 1–3)
@@ -103,7 +103,7 @@ Welche Aussage über (10⁴)⁻² und (10⁻²)⁴ stimmt?
   D) Sie sind verschieden, denn bei einer Potenz einer Potenz kommt es auf die Reihenfolge der Exponenten an.
 
 ### VT1B-164 (Etappe 3: exponent_und_potenz; Wortschatz: Etappen 1–3)
-Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³ jeweils als Zehnerpotenz.
+Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³ jeweils als Potenz von 10.
 - Antwortform: Lücken (ganze Zahlen) – (10⁻²)⁴ = 10 hoch □; 2⁻³ · 5⁻³ = 10 hoch □
 
 ### VT1B-165 (Etappe 5: fehler_ganz; Wortschatz: Etappen 1–5)
@@ -119,14 +119,13 @@ Ein Kind sollte 2⁻⁴ · 2ᵐ vereinfachen; m ist eine ganze Zahl. Es hat die 
 - Antwortform: eine Zahl
 
 ### VT1B-168 (Etappe 5: fehler_ganz; Wortschatz: Etappen 1–5)
-Welche Aussage über (−2)⁻² und −2⁻² stimmt?
+Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?
 - Antwortform: genau eine Möglichkeit wählen
   A) Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.
-  B) (−2)⁻² ist 1/4 und −2⁻² ist −1/4, denn ohne Klammer gehört der Exponent nur zur 2.
+  B) (−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) kommt das Minus erst nach dem Rechnen dazu.
   C) Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.
-  D) (−2)⁻² ist −1/4 und −2⁻² ist 1/4, denn mit Klammer gehört das Minus zum Exponenten.
+  D) (−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus zum Exponenten.
 
 ### VT1B-169 (Etappe 5: fehler_ganz; Wortschatz: Etappen 1–5)
 Ein Kind vereinfacht x⁻⁴ · x⁶ : x⁻¹ zu x¹; x steht für eine Zahl ungleich 0. Welchen Wert hat x⁻⁴ · x⁶ : x⁻¹ für x = 2 wirklich?
 - Antwortform: eine Zahl
-

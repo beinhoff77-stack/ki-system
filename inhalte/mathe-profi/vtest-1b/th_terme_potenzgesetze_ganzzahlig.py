@@ -34,7 +34,7 @@ neu(T, "warum_gilt", "korrektur", "darstellung", L(
     lp=LP, idee="algen_zurueck", schema=False)
 # Korrektur 2 (Stufe 2): umkehren – Exponent aus dem Wert eines Produkts
 neu(T, "warum_gilt", "korrektur", "umkehr", Z(
-    "Die Potenz 5³ wird mit einer Potenz 5ᵏ malgenommen; k ist eine ganze Zahl. Das Ergebnis ist 1/25. Welche Zahl ist k?",
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Die Potenz 5³ wird mit einer Potenz 5ᵏ malgenommen; k ist eine ganze Zahl. Das Ergebnis ist 1/25. Welche Zahl ist k?",
     -5, "-2 - 3", next(k for k in range(-20, 21) if F(5) ** k * 5 ** 3 == F(1, 25)),
     "1/25 = 1/5² = 5⁻². Nach dem Gesetz ist 5³ · 5ᵏ = 5³⁺ᵏ. Also 3 + k = −2 und k = −5. Probe mit Werten: 125 · 1/3125 = 1/25.",
     [B("-2", "nur den Exponenten des Ergebnisses genommen"),
@@ -54,7 +54,7 @@ neu(T, "warum_gilt", "sicherung", "begruenden", W(
     lp=LP, idee="hoch_null_begruenden", schema=False)
 # Sicherung 2 (Stufe 2): Schema-Aufgabe des Lernziels – Gesetz mit Werten nachrechnen
 neu(T, "warum_gilt", "sicherung", "mehrschritt", L(
-    "Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.",
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.",
     "4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □", [4, 64, 16], ["4", "4 * 4 * 4", "64 / 4"], [4, 4 ** 3, F(4) ** -1 * 4 ** 3],
     "4⁻¹ = 1/4 und 4³ = 64. Also 4⁻¹ · 4³ = 64/4 = 16. Rechts steht 4² = 16. Beides passt, das Gesetz gilt auch hier: −1 + 3 = 2.",
     {0: [(-4, "4⁻¹ für die negative Zahl −4 gehalten", "-4")],
@@ -65,18 +65,18 @@ neu(T, "warum_gilt", "sicherung", "mehrschritt", L(
 # ───────── exponent_und_potenz ─────────
 # Test (Stufe 3): Exponent rückwärts aus dem Wert, dann gleicher Exponent
 neu(T, "exponent_und_potenz", "test", "rueckwaerts", L(
-    "Für welche ganze Zahl k gilt (2⁻³)ᵏ = 64? Und welchen Wert hat 5ᵏ · 20ᵏ für dieses k?",
-    "k = □; 5ᵏ · 20ᵏ = 1/□", [-2, 10000], ["-6 / 3", "100 * 100"], [next(k for k in range(-10, 11) if F(2) ** (-3 * k) == 64), 1 / (F(5) ** -2 * F(20) ** -2)],
+    "Für welche ganze Zahl k gilt (2⁻³)ᵏ = 64? Und welche Potenz von 10 ist 4ᵏ · 25ᵏ für dieses k?",
+    "k = □; 4ᵏ · 25ᵏ = 10 hoch □", [-2, -4], ["-6 / 3", "2 * (-2)"], [next(k for k in range(-10, 11) if F(2) ** (-3 * k) == 64), next(j for j in range(-20, 21) if F(4) ** -2 * F(25) ** -2 == F(10) ** j)],
     "64 = 2⁶. Bei einer Potenz einer Potenz werden die Exponenten malgenommen: (2⁻³)ᵏ = 2⁻³ᵏ. Also −3 · k = 6 und k = −2. Probe: (2⁻³)⁻² = 2⁶ = 64. "
-    "Gleicher Exponent: 5⁻² · 20⁻² = (5 · 20)⁻² = 100⁻² = 1/10000.",
+    "Gleicher Exponent: 4⁻² · 25⁻² = (4 · 25)⁻² = 100⁻². Und 100 = 10², also 100⁻² = (10²)⁻² = 10⁻⁴.",
     {0: [(2, "das Vorzeichen übersehen; mit k = 2 ergäbe sich ein Bruch statt 64", "2"),
          (9, "die Exponenten addiert statt malgenommen: −3 + k = 6", "6 + 3")],
-     1: [(100, "5 · 20 = 100 gerechnet und den Exponenten vergessen", "5 * 20"),
-         (625, "die Basen addiert statt malgenommen: 25²", "25 * 25")]}),
+     1: [(-2, "100⁻² für eine Potenz von 10 gehalten und 100 = 10² nicht beachtet", "-2"),
+         (4, "das Vorzeichen von k übersehen", "2 * 2")]}),
     lp=LP, idee="exponent_rueckwaerts", schema=False)
 # Korrektur 1 (Stufe 2): Darstellungswechsel – Volumen eines kleinen Würfels als Zehnerpotenz
 neu(T, "exponent_und_potenz", "korrektur", "darstellung", L(
-    "Ein Würfel hat die Kantenlänge 10⁻¹ m, sein Volumen ist (10⁻¹)³ m³. Schreibe das Volumen als Zehnerpotenz 10ᵏ m³. "
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Ein Würfel hat die Kantenlänge 10⁻¹ m, sein Volumen ist (10⁻¹)³ m³. Schreibe das Volumen als Potenz von 10, also als 10ᵏ m³. "
     "Wie viele solche Würfel nehmen zusammen genau so viel Raum ein wie ein Würfel mit 1 m Kantenlänge?",
     "Volumen 10ᵏ m³ mit k = □; Anzahl: □", [-3, 1000], ["-1 * 3", "10 ** 3"], [-3, 1 / (F(10) ** -1) ** 3],
     "Potenz einer Potenz: Exponenten malnehmen, (10⁻¹)³ = 10⁻³ m³ = 1/1000 m³. Ein Würfel mit 1 m Kantenlänge hat 1 m³. "
@@ -88,7 +88,7 @@ neu(T, "exponent_und_potenz", "korrektur", "darstellung", L(
     lp=LP, idee="wuerfel_volumen", schema=False)
 # Korrektur 2 (Stufe 2): umkehren – Basis aus einem Produkt mit gleichem Exponenten
 neu(T, "exponent_und_potenz", "korrektur", "umkehr", Z(
-    "Für welche positive ganze Zahl b gilt 2⁻² · b⁻² = 1/196?",
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Für welche positive ganze Zahl b gilt 2⁻² · b⁻² = 1/196?",
     7, "14 / 2", next(b for b in range(1, 200) if F(2) ** -2 * F(b) ** -2 == F(1, 196)),
     "Gleicher Exponent: 2⁻² · b⁻² = (2 · b)⁻² = 1/(2b)². Also (2b)² = 196, und weil 2b positiv ist, 2b = 14. Dann b = 7. Probe: 1/4 · 1/49 = 1/196.",
     [B("196 / 2", "196 durch 2 geteilt und den Exponenten −2 übersehen"),
@@ -107,7 +107,7 @@ neu(T, "exponent_und_potenz", "sicherung", "begruenden", W(
     lp=LP, idee="reihenfolge_egal", schema=False)
 # Sicherung 2 (Stufe 2): Schema-Aufgabe des Lernziels – als Zehnerpotenz schreiben
 neu(T, "exponent_und_potenz", "sicherung", "mehrschritt", L(
-    "Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³ jeweils als Zehnerpotenz.",
+    "Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³ jeweils als Potenz von 10.",
     "(10⁻²)⁴ = 10 hoch □; 2⁻³ · 5⁻³ = 10 hoch □", [-8, -3], ["-2 * 4", "-3"], [next(k for k in range(-20, 21) if (F(10) ** -2) ** 4 == F(10) ** k), next(k for k in range(-20, 21) if F(2) ** -3 * F(5) ** -3 == F(10) ** k)],
     "Potenz einer Potenz: (10⁻²)⁴ = 10⁻²·⁴ = 10⁻⁸. Gleicher Exponent: 2⁻³ · 5⁻³ = (2 · 5)⁻³ = 10⁻³.",
     {0: [(2, "die Exponenten addiert: −2 + 4", "-2 + 4"),
@@ -150,12 +150,12 @@ neu(T, "fehler_ganz", "korrektur", "umkehr", Z(
     form="umkehren", lp=LP, idee="aufgabe_zurueck", schema=False)
 # Sicherung 1 (Stufe 3): Klammer bei negativer Basis
 neu(T, "fehler_ganz", "sicherung", "begruenden", W(
-    "Welche Aussage über (−2)⁻² und −2⁻² stimmt?",
-    "(−2)⁻² ist 1/4 und −2⁻² ist −1/4, denn ohne Klammer gehört der Exponent nur zur 2.",
+    "Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?",
+    "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) kommt das Minus erst nach dem Rechnen dazu.",
     [("Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.", "negativen Exponenten mit negativer Zahl verwechselt; 2⁻² = 1/4"),
-     ("Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.", "übersehen, dass ohne Klammer das Minus nicht zur Basis gehört: −2⁻² = −(2⁻²) = −1/4"),
-     ("(−2)⁻² ist −1/4 und −2⁻² ist 1/4, denn mit Klammer gehört das Minus zum Exponenten.", "die Klammer falsch gedeutet; mit Klammer ist −2 die Basis, und (−2)⁻² = 1/(−2)² = 1/4")],
-    "Mit Klammer ist die Basis −2: (−2)⁻² = 1/(−2)² = 1/4. Ohne Klammer gehört der Exponent nur zur 2, das Minus steht davor: −2⁻² = −(2⁻²) = −1/4. "
+     ("Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.", "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört, sondern erst nach dem Rechnen davorgesetzt wird"),
+     ("(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus zum Exponenten.", "die Klammer falsch gedeutet; bei (−2)⁻² ist −2 die Basis, und (−2)⁻² = 1/(−2)² = 1/4")],
+    "Bei (−2)⁻² ist die Basis −2: (−2)⁻² = 1/(−2)² = 1/4. Bei −(2⁻²) rechnet man erst 2⁻² = 1/4 und setzt dann das Minus davor: −1/4. "
     "Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch.",
     lambda: F(-2) ** -2 == F(1, 4) and -(F(2) ** -2) == F(-1, 4) and F(-2) ** -2 != -(F(2) ** -2), pos=1),
     lp=LP, idee="klammer_negative_basis", schema=False)

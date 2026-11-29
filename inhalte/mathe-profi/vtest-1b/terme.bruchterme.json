@@ -217,7 +217,7 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Im Term (x + 5)/(x − 5) + 3/(2x) steht x steht für eine Bruchzahl (auch negativ, ganz oder 0). Welche Menge ist die Definitionsmenge des Terms?"
+     "text": "Im Term (x + 5)/(x − 5) + 3/(2x) steht x für eine Bruchzahl (auch negativ, ganz oder 0). Welche Menge ist die Definitionsmenge des Terms?"
     },
     "a": [
      "D = ℚ \\ {−5; 0; 5}",
@@ -278,7 +278,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {−1}.“ Dabei steht x steht für eine Bruchzahl (auch negativ, ganz oder 0). Welche Aussage stimmt?"
+     "text": "Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {−1}.“ Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0). Zur Erinnerung: Ein Quadrat x² = x · x ist für jede Zahl x größer als 0 oder gleich 0. Welche Aussage stimmt?"
     },
     "a": [
      "D = ℚ, denn x² ist nie negativ, also ist x² + 1 mindestens 1.",
@@ -339,7 +339,7 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Im Term 5/(x + c) steht x steht für eine Bruchzahl (auch negativ, ganz oder 0), und c ist eine feste Bruchzahl. Für welche Zahl c hat dieser Term dieselbe Definitionsmenge wie der Term 3/(2x − 8)?"
+     "text": "Im Term 5/(x + c) steht x für eine Bruchzahl (auch negativ, ganz oder 0), und c ist eine feste Bruchzahl. Für welche Zahl c hat dieser Term dieselbe Definitionsmenge wie der Term 3/(2x − 8)?"
     },
     "o": {
      "wert": -4
@@ -410,7 +410,7 @@
     "g": "rueckwaerts",
     "y": "luecken",
     "f": {
-     "text": "Im Term (3x + a)/(x² + 4x) steht x steht für eine Bruchzahl (auch negativ, ganz oder 0) und a für eine feste Bruchzahl. Für genau eine Zahl a lässt sich der Term für alle x, für die er definiert ist, vollständig zu 3/x kürzen. Welche Zahl ist a? Und für welche Zahl x ist 3/x definiert, der Term (3x + a)/(x² + 4x) aber nicht?",
+     "text": "Im Term (3x + a)/(x² + 4x) steht x für eine Bruchzahl (auch negativ, ganz oder 0) und a für eine feste Bruchzahl. Für genau eine Zahl a lässt sich der Term für alle x, für die er definiert ist, vollständig zu 3/x kürzen. Welche Zahl ist a? Und für welche Zahl x ist 3/x definiert, der Term (3x + a)/(x² + 4x) aber nicht?",
      "schablone": "a = □; nur 3/x ist definiert für x = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -658,7 +658,7 @@
     "g": "mehrschritt",
     "y": "luecken",
     "f": {
-     "text": "Im Term (2x² + 6x)/(4x + 12) steht x steht für eine Bruchzahl (auch negativ, ganz oder 0). Der Term wird für alle x, für die er definiert ist, vollständig gekürzt; das Ergebnis hat die Form x/□. Für wie viele Zahlen ist das gekürzte Ergebnis definiert, der Term (2x² + 6x)/(4x + 12) aber nicht?",
+     "text": "Im Term (2x² + 6x)/(4x + 12) steht x für eine Bruchzahl (auch negativ, ganz oder 0). Der Term wird für alle x, für die er definiert ist, vollständig gekürzt; das Ergebnis hat die Form x/□. Für wie viele Zahlen ist das gekürzte Ergebnis definiert, der Term (2x² + 6x)/(4x + 12) aber nicht?",
      "schablone": "gekürzt: x/□; nur das Ergebnis ist definiert für □ Zahl(en)",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },

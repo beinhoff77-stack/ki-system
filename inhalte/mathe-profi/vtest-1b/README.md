@@ -44,12 +44,12 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `terme.bruchterme` | `addieren` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
 | `terme.bruchterme` | `fehler_finden` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 1, fehler_detektiv 1 |
 | `gleichungen.formeln` | `ein_schritt` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, umkehren 2 |
-| `gleichungen.formeln` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 2, einkleidung 1, mehrschritt 1, umkehr 1 | ohne 1, bruecke 1, fehler_detektiv 1, umkehren 1, zwei_wege 1 |
+| `gleichungen.formeln` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, einkleidung 1, mehrschritt 1, transfer 1, umkehr 1 | ohne 1, bruecke 1, fehler_detektiv 1, umkehren 1, zwei_wege 1 |
 | `gleichungen.formeln` | `geometrie` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 1, einkleidung 1, parameter 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `warum_gilt` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `exponent_und_potenz` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `fehler_ganz` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
-| Summe | 27 Lernziele | 27 | 67 | 67 | 94 / 67 | 59 / 48 / 54 | | |
+| Summe | 27 Lernziele | 27 | 67 | 67 | 94 / 67 | 58 / 48 / 55 | | |
 
 Typen insgesamt:
 
@@ -57,10 +57,10 @@ Typen insgesamt:
 |---|---|---|
 | umkehr | 36 | 22 % |
 | darstellung | 33 | 20 % |
-| begruenden | 23 | 14 % |
+| begruenden | 22 | 14 % |
+| transfer | 15 | 9 % |
 | fehler | 15 | 9 % |
 | mehrschritt | 15 | 9 % |
-| transfer | 14 | 9 % |
 | einkleidung | 10 | 6 % |
 | parameter | 8 | 5 % |
 | rueckwaerts | 7 | 4 % |
@@ -89,7 +89,7 @@ Formen insgesamt:
 | `gleichungen.formeln` | VT1B-140 bis VT1B-154 | 15 |
 | `terme.potenzgesetze_ganzzahlig` | VT1B-155 bis VT1B-169 | 15 |
 
-Fehlbilder: 563 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 566 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

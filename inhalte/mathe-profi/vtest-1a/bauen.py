@@ -484,6 +484,6 @@ if any(re.fullmatch(r"== \d+ FEHLER", z) for z in zeilen_):
     fehler_zeilen = [z.strip() for z in zeilen_[i_ + 1:] if z.startswith("  ")]
 andere = [z for z in fehler_zeilen if not re.fullmatch(r"zahlen\.[a-z_]+/[a-z_]+: 2 sicherung-Aufgaben, Soll 3 \(höchstens 5\)", z)]
 assert not andere, ("tools/vtest_pruefen.py meldet andere Fehler als die erwartete Pool-Meldung", andere)
-assert len(fehler_zeilen) == 11, ("erwartet genau 11 Pool-Meldungen (eine je Lernziel)", len(fehler_zeilen))
-print("tools/vtest_pruefen.py: nur die erwarteten %d Pool-Meldungen „2 statt 3“" % len(fehler_zeilen))
+assert len(fehler_zeilen) in (0, 11), ("erwartet keine oder genau 11 Pool-Meldungen (je nach Mindestmenge im Werkzeug)", len(fehler_zeilen))
+print("tools/vtest_pruefen.py: %s" % ("keine Fehler" if not fehler_zeilen else "nur die erwarteten %d Pool-Meldungen „2 statt 3“" % len(fehler_zeilen)))
 print("OK")

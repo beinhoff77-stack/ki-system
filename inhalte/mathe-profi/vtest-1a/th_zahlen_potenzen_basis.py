@@ -4,7 +4,7 @@ P = "rr.potenz"
 # Felder je Aufgabe: bauplan (a–h laut Auftrag), schema (ja/nein, im Zweifel ja), idee (Denkfigur), alt (frühere Kennung oder None),
 # bestand (nächstliegender Bestandskern), unterschied (was die Aufgabe anders macht). bauen.py schreibt daraus bestandsvergleich.md.
 # ═════════ schreibweise ═════════
-neu(T, "schreibweise", "test", "begruenden", W(
+neu(T, "schreibweise", "sicherung", "begruenden", W(
     "Drei der vier Potenzen haben denselben Wert wie 2²⁰. Welche Potenz hat einen anderen Wert?",
     "8⁵",
     [("4¹⁰", "Für anders gehalten, weil die Hochzahl nur halb so groß ist; aber 4 = 2 · 2, also stehen in 4¹⁰ wieder zwanzig Zweier", 4 ** 10 == 2 ** 20),
@@ -16,7 +16,7 @@ neu(T, "schreibweise", "test", "begruenden", W(
     bestand="themen schreibweise „Schreibe 6 · 6 · 6 · 2 · 2 · 2 als eine einzige Potenz“; rollend-5 berechnen „4³ als 2⁶ (Weg B)“",
     unterschied="Dort wird eine Darstellung gebildet oder ausgerechnet; hier werden vier Darstellungen über die Zahl der Faktoren verglichen, Ausrechnen (über eine Million) ist keine Hilfe.")
 neu(T, "schreibweise", "korrektur", "darstellung", W(
-    "Eine Potenz hat eine ungerade Basis, zum Beispiel 3, 5 oder 7, und eine beliebige Hochzahl. Welche Aussage über den Wert der Potenz stimmt?",
+    "Eine Potenz hat eine ungerade Basis, zum Beispiel 3, 5 oder 7, und eine beliebige natürliche Hochzahl. Welche Aussage über den Wert der Potenz stimmt?",
     "Sie ist immer ungerade.",
     [("Sie ist gerade, wenn die Hochzahl gerade ist.", "Die Hochzahl für entscheidend gehalten; aber 3² = 3 · 3 = 9 ist ungerade", 3 ** 2 % 2 == 1),
      ("Sie ist mal gerade, mal ungerade.", "Nicht gesehen, dass nur ungerade Faktoren malgenommen werden", all(b ** n % 2 == 1 for b in (3, 5, 7, 9) for n in range(1, 9))),
@@ -37,7 +37,7 @@ neu(T, "schreibweise", "korrektur", "umkehr", W(
     3 ** 13 == 3 * 3 ** 12), form="umkehren", regel=P, idee="wirkung_hochzahl", bauplan="e", schema=False, alt=None,
     bestand="themen schreibweise „Die Zahlenfolge 3, 9, 27, 81, … Welche Zahl steht an der 6. Stelle?“",
     unterschied="Dort wird eine Folge fortgesetzt (ausrechnen); hier wird die Wirkung von Änderungen an Basis und Hochzahl verglichen, ohne die Potenz (über 500 000) auszurechnen.")
-neu(T, "schreibweise", "sicherung", "begruenden", W(
+neu(T, "schreibweise", "test", "begruenden", W(
     "Lea behauptet: „Eine Potenz ist immer größer als das Produkt aus ihrer Basis und ihrer Hochzahl.“ Basis und Hochzahl sind natürliche Zahlen, beide mindestens 2. Welche Antwort auf Leas Behauptung stimmt?",
     "Fast immer: Bei 2² ist das Produkt gleich groß, sonst ist die Potenz größer.",
     [("Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.", "Nicht geprüft, ob es eine Ausnahme gibt; bei 2² = 4 = 2 · 2 sind beide gleich", 2 ** 2 == 2 * 2),
@@ -84,7 +84,7 @@ neu(T, "quadrat", "korrektur", "darstellung", W(
     "Ein Kind sagt: „Ein Quadrat mit der Seitenlänge 30 cm + 7 cm ist so groß wie ein Quadrat mit 30 cm Seitenlänge und eines mit 7 cm Seitenlänge zusammen.“ "
     "Zeichne das große Quadrat und lege die beiden kleinen Quadrate in zwei gegenüberliegende Ecken. Was bleibt im großen Quadrat noch frei?",
     "Zwei Rechtecke mit 30 cm Länge und 7 cm Breite",
-    [("Ein Rechteck mit 30 cm Länge und 7 cm Breite", "Nur eine der beiden freien Flächen gesehen", 2 * 30 * 7 != 30 * 7),
+    [("Zwei Quadrate mit je 7 cm Seitenlänge", "Gedacht, neben dem großen Teil bleibe zweimal das kleine Quadrat frei; frei sind aber zwei Rechtecke 30 cm mal 7 cm", 2 * 7 * 7 != 2 * 30 * 7),
      ("Ein Streifen mit 37 cm Länge und 7 cm Breite", "Einen durchgehenden Streifen angenommen; die freien Flächen sind aber zwei Rechtecke 30 cm mal 7 cm", 37 * 7 != 2 * 30 * 7),
      ("Nichts, die beiden Quadrate füllen es ganz aus", "Wie das Kind gedacht, das Quadrat einer Summe sei die Summe der Quadrate", 37 * 37 != 30 * 30 + 7 * 7)],
     "Das große Quadrat hat die Seite 37 cm. Das Quadrat mit 30 cm liegt in einer Ecke, das mit 7 cm in der gegenüberliegenden Ecke. Frei bleiben zwei Rechtecke, jedes 30 cm lang und 7 cm breit. "
@@ -125,15 +125,13 @@ neu(T, "zehner", "test", "parameter", Z(
      (701, "Den Unterschied der Hochzahlen um eins zu klein genommen: zwei statt drei Nullen", "7 * 10 ** 2 + 1")]), form="umkehren", regel=P, idee="faktor_hochzahl_verrechnen", bauplan="g", schema=False, alt=None,
     bestand="themen zehner „Für welchen Exponenten n gilt 25 · 10ⁿ = 2 500 000?“; „4 300 000 = 43 · 10 hoch … Welcher Exponent passt?“",
     unterschied="Dort ist eine ausgeschriebene Zahl gegeben und der Exponent gesucht; hier werden zwei Zehnerpotenz-Schreibweisen ohne Ausschreiben (12 Stellen) verglichen und eine Grenze (größer, nicht gleich) bestimmt.")
-neu(T, "zehner", "korrektur", "darstellung", W(
-    "Eine natürliche Zahl hat genau 8 Stellen. Welche Aussage über sie stimmt für jede solche Zahl?",
-    "Sie ist mindestens 10⁷ und kleiner als 10⁸.",
-    [("Sie ist kleiner als 9 · 10⁷ und mindestens 10⁷.", "Die obere Grenze zu klein gewählt, als beginne jede achtstellige Zahl mit höchstens 8; aber 95 000 000 hat auch 8 Stellen", len(str(95000000)) == 8 and 95000000 > 9 * 10 ** 7),
-     ("Sie ist mindestens 10⁸ und kleiner als 10⁹.", "Stellenzahl und Hochzahl gleichgesetzt; 10⁸ hat aber 9 Stellen", len(str(10 ** 8)) == 9),
-     ("Sie ist mindestens 10⁶ und kleiner als 10⁷.", "Die Hochzahl um zwei zu klein genommen; 10⁷ hat schon 8 Stellen", len(str(10 ** 7)) == 8)],
-    "10ⁿ ist eine 1 mit n Nullen und hat n + 1 Stellen. Die kleinste Zahl mit 8 Stellen ist 10 000 000 = 10⁷, die kleinste mit 9 Stellen ist 10⁸. "
-    "Also ist jede Zahl mit 8 Stellen mindestens 10⁷ und kleiner als 10⁸.",
-    all(10 ** 7 <= z < 10 ** 8 for z in (10 ** 7, 12345678, 99999999))), form="bruecke", regel=P, idee="stellenzahl_zu_zehnerpotenz", bauplan="c", schema=False, alt=None,
+neu(T, "zehner", "korrektur", "darstellung", Z(
+    "Jede natürliche Zahl mit genau 8 Stellen ist mindestens so groß wie 10ⁿ. Welches ist die größte Hochzahl n, für die das bei allen achtstelligen Zahlen gilt?",
+    7, "8 - 1", lambda: max(n for n in range(0, 20) if 10 ** n <= 10 ** 7),
+    "10ⁿ ist eine 1 mit n Nullen und hat n + 1 Stellen. Die kleinste Zahl mit 8 Stellen ist 10 000 000 = 10⁷. Jede achtstellige Zahl ist also mindestens 10⁷; "
+    "10⁸ = 100 000 000 hat schon 9 Stellen und ist größer als jede achtstellige Zahl. Also ist n = 7.",
+    [(8, "Die Stellenzahl als Hochzahl genommen; 10⁸ hat aber eine Stelle mehr als eine achtstellige Zahl", "8"),
+     (6, "Eine Hochzahl zu klein genommen: 10⁶ ist kleiner als nötig", "8 - 2")]), form="bruecke", regel=P, idee="stellenzahl_zu_zehnerpotenz", bauplan="c", schema=False, alt=None,
     bestand="themen zehner „Wie viele Nullen hat die Zahl 10⁸?“; „Ein Lichtjahr ist etwa 9 · 10¹² km. Wie viele Nullen …?“",
     unterschied="Dort wird eine Schreibweise gelesen; hier wird von der Stellenzahl auf die Lage zwischen Zehnerpotenzen geschlossen, einschließlich der Grenzen. Warum kein Schema: Die Zahl ist beliebig; ein Beispiel entscheidet nicht, ob 10⁷ und 10⁸ selbst dazugehören, dafür braucht man „10ⁿ hat n + 1 Stellen“. Ersetzt 012 (A1).")
 neu(T, "zehner", "korrektur", "darstellung", W(
@@ -158,18 +156,18 @@ neu(T, "zehner", "sicherung", "darstellung", W(
     bestand="themen zehner „Schreibe 6 · 10⁵ + 3 · 10² + 8 als Zahl und runde sie auf Tausender“",
     unterschied="Ähnliche Rechnung (Summe von Stufenzahlen ausschreiben), aber andere Frage: Vergleich mit der nächsten Zehnerpotenz und Fehlvorstellung „lauter Neuner = nächste Stufe“. Weil Ausrechnen genügt, zähle ich die Aufgabe als Schema.")
 neu(T, "zehner", "sicherung", "begruenden", W(
-    "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, hat sie genau n Nullen.“ Für □ steht eine natürliche Zahl. Welche Antwort auf Lenas Aussage stimmt?",
-    "Manchmal: 50 · 10³ ist 50 000 und hat 4 Nullen.",
-    [("Immer: 3 · 10² ist 300 und hat 2 Nullen.", "Aus einem Beispiel verallgemeinert, bei dem die Zahl vorn keine Null hat", 3 * 10 ** 2 == 300),
-     ("Nie: 3 · 10² ist 3 000 und hat 3 Nullen.", "Falsch ausgeschrieben (eine Null zu viel) und daraus „nie“ geschlossen", 3 * 10 ** 2 != 3000),
-     ("Wenn vorn die 1 steht, sonst nie: 1 · 10³ ist 1 000 und hat 3 Nullen.", "Übersehen, dass es auch mit anderen Zahlen ohne Null klappt, z. B. 3 · 10² = 300", 3 * 10 ** 2 == 300)],
-    "10ⁿ hat n Nullen. Hat die Zahl vorn selbst Nullen am Ende, kommen diese dazu: 50 · 10³ = 50 000 hat 1 + 3 = 4 Nullen. Ohne Null am Ende der Zahl vorn stimmt Lenas Satz, z. B. 3 · 10² = 300. "
-    "Also gilt er manchmal, aber nicht immer.",
-    str(50 * 10 ** 3).count("0") == 4 and str(3 * 10 ** 2).count("0") == 2), regel=P, idee="aussage_nullen_pruefen", bauplan="f", schema=False, alt=None,
+    "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine natürliche Zahl, mindestens 1. Welche Antwort auf Lenas Aussage stimmt?",
+    "Das stimmt nicht immer: Endet □ selbst auf 0, endet die Zahl auf mehr als n Nullen.",
+    [("Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.", "Nicht nach einem Gegenbeispiel gesucht: Bei einer Zahl vorn, die auf 0 endet, kommen Nullen dazu", str(50 * 10 ** 3).endswith("0000")),
+     ("Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.", "Die 1 vor den Nullen von 10ⁿ als weitere Null gezählt", str(3 * 10 ** 2) == "300"),
+     ("Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □.", "Eine erfundene Bedingung; die Größe von n spielt keine Rolle, nur die Endnullen von □", str(10 * 10 ** 11).endswith("0" * 12))],
+    "10ⁿ ist eine 1 mit n Nullen, also endet □ · 10ⁿ auf die Endnullen von □ und dahinter n weitere Nullen. Hat □ keine Endnull (zum Beispiel 3), stimmt Lenas Satz; endet □ selbst auf 0 (zum Beispiel 50), sind es mehr als n Nullen: 50 · 10³ = 50 000. "
+    "Also stimmt der Satz nicht immer.",
+    str(50 * 10 ** 3).endswith("0000") and str(3 * 10 ** 2) == "300"), regel=P, idee="aussage_nullen_pruefen", bauplan="f", schema=False, alt=None,
     bestand="themen zehner „Wie viele Nullen hat die Zahl 50 · 10⁴, wenn man sie ausschreibt?“",
     unterschied="Dieselbe Einsicht (die Nullen der Zahl vorn zählen mit), aber eine andere Leistung: Dort wird gezählt, hier wird eine allgemeine Aussage geprüft und mit einem Gegenbeispiel entschieden (immer – manchmal – nie).")
 # ═════════ sach ═════════
-neu(T, "sach", "test", "begruenden", Z(
+neu(T, "sach", "sicherung", "begruenden", Z(
     "Eine Pflanze hat am Anfang 2 Blätter und verdreifacht jeden Tag ihre Blätterzahl. Ein Kind will die Blätterzahl nach 6 Tagen ausrechnen und schreibt 6⁶, weil 2 · 3 = 6 ist. Wie viele Faktoren 2 stehen in der Rechnung des Kindes mehr als in der richtigen Rechnung 2 · 3 · 3 · 3 · 3 · 3 · 3?",
     5, "6 - 1", lambda: 6 - 1,
     "Richtig ist 2 · 3 · 3 · 3 · 3 · 3 · 3 = 2 · 3⁶: einmal die 2 (die Startzahl) und sechsmal die 3. Das Kind rechnet 6⁶ = (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3): sechsmal die 2 und sechsmal die 3. "
@@ -210,12 +208,12 @@ neu(T, "sach", "sicherung", "mehrschritt", Z(
      (3, "Den Faktor pro Tag genommen", "3")]), form="zwei_wege", regel=P, idee="verhaeltnis_bleibt", bauplan="e", schema=False, alt="VT1A-026",
     bestand="themen sach „In einer Schale sind 5 Bakterien. Alle 20 Minuten verdoppelt sich die Anzahl. Wie viele sind es nach 3 Stunden?“",
     unterschied="Dort wird ein Endwert ausgerechnet; hier ist Ausrechnen (3²⁰) nicht machbar, entscheidend ist, dass gleiches Wachstum das Verhältnis nicht ändert. Gegenüber der früheren Fassung (4 Tage, ausrechenbar) auf 20 Tage gesetzt.")
-neu(T, "sach", "sicherung", "begruenden", W(
+neu(T, "sach", "test", "begruenden", W(
     "In Schale A sind am Anfang 100 Bakterien, und jede Stunde kommen 100 dazu. In Schale B ist am Anfang 1 Bakterium, und ihre Zahl verdoppelt sich jede Stunde. Welche Aussage über die beiden Schalen stimmt?",
-    "B überholt A irgendwann und bleibt danach immer vorn.",
-    [("A bleibt immer vorn, weil A mit viel mehr Bakterien anfängt.", "Nur auf den Anfang geschaut; nach 11 Stunden hat B 2 048, A nur 1 200", 2 ** 11 > 100 + 100 * 11),
-     ("B überholt A, aber danach holt A wieder auf.", "Nicht gesehen, dass B danach jede Stunde um viel mehr als 100 wächst", all(2 ** n > 100 + 100 * n for n in range(11, 60))),
-     ("B holt A nie ganz ein, kommt aber immer näher heran.", "Verdoppeln wie gleichmäßiges Wachsen gedacht; B überholt A nach 11 Stunden", 2 ** 11 > 100 + 100 * 11)],
+    "B überholt A irgendwann, und A kann danach nicht mehr aufholen.",
+    [("A bleibt immer vorn, weil bei A jede Stunde mehr dazukommt als bei B.", "Nur auf die ersten Stunden geschaut; nach 7 Stunden bekommt B in jeder Stunde mehr als 100 dazu", 2 ** 11 > 100 + 100 * 11),
+     ("A und B wechseln sich immer wieder mit der Führung ab.", "Nicht gesehen, dass B danach jede Stunde um viel mehr als 100 wächst", all(2 ** n > 100 + 100 * n for n in range(11, 60))),
+     ("B kann A nicht einholen, kommt aber immer näher heran.", "Verdoppeln wie gleichmäßiges Wachsen gedacht; B überholt A nach 11 Stunden", 2 ** 11 > 100 + 100 * 11)],
     "Am Anfang ist A weit vorn. B wächst aber jede Stunde um so viel, wie es gerade hat. Sobald B mehr als 100 Bakterien hat (nach 7 Stunden sind es 128), wächst B in jeder Stunde mehr als A. "
     "Nach 10 Stunden hat A 1 100 und B 1 024, nach 11 Stunden hat A 1 200 und B 2 048: B ist vorn. Danach wächst B jede Stunde um mehr als 2 000, A nur um 100, also kann A nicht wieder aufholen.",
     next(n for n in range(60) if 2 ** n > 100 + 100 * n) == 11 and all(2 ** n > 100 + 100 * n for n in range(11, 60))), regel=P, idee="linear_gegen_verdoppeln", bauplan="f", schema=False, alt="VT1A-022",

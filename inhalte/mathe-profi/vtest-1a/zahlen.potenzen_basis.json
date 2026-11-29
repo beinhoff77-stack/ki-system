@@ -73,7 +73,7 @@
     "o": {
      "index": 3
     },
-    "w": "Probiere kleine Zahlen: 2² = 4 und 2 · 2 = 4, hier sind beide gleich. 2³ = 8 und 2 · 3 = 6, 3² = 9 und 3 · 2 = 6: Hier ist die Potenz größer. Wird Basis oder Hochzahl noch größer, wächst die Potenz viel schneller als das Produkt: Jeder weitere Faktor (mindestens 2) verdoppelt die Potenz mindestens, während das Produkt nur um die Basis wächst. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme."
+    "w": "Zuerst die Hochzahl 2: Für jede Basis b, mindestens 2, ist b² = b · b mindestens so groß wie 2 · b, gleich groß nur bei b = 2 (2² = 4 = 2 · 2; 3² = 9 > 6). Dann die Hochzahl erhöhen: Jeder weitere Faktor b (mindestens 2) verdoppelt die Potenz mindestens, das Produkt aus Basis und Hochzahl wächst nur um b. So wird die Potenz echt größer, schon 2³ = 8 > 6. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme."
    }
   },
   {
@@ -215,9 +215,9 @@
    "lehrplan": "M5 3",
    "idee": "faktoren_umgruppieren",
    "bauplan": "d",
-   "schema": "nein",
+   "schema": "ja",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine Darstellung gebildet oder ausgerechnet; hier werden vier Darstellungen über die Zahl der Faktoren verglichen, Ausrechnen (über eine Million) ist keine Hilfe.",
+   "abgrenzung": "Dort wird eine Darstellung gebildet oder ausgerechnet; hier werden vier Darstellungen über die Zahl der Faktoren verglichen, Ausrechnen (über eine Million) ist keine Hilfe. Nach Urteil 1240 als die eine Schema-Aufgabe des Lernziels gezählt (direkter Potenzvergleich).",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [

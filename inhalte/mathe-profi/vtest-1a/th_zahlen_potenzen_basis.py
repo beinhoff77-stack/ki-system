@@ -12,9 +12,9 @@ neu(T, "schreibweise", "sicherung", "begruenden", W(
      ("1 024²", "Für anders gehalten, weil nur zwei Faktoren dastehen; aber 1 024 = 2¹⁰, also stehen in 1 024² zweimal zehn, also zwanzig Zweier", 1024 ** 2 == 2 ** 20)],
     "Zähle die Zweier. 4 = 2 · 2, also hat 4¹⁰ zehnmal zwei Zweier, das sind 20 Zweier. 32 = 2 · 2 · 2 · 2 · 2, also hat 32⁴ viermal fünf Zweier, das sind 20. "
     "1 024 = 2¹⁰, also hat 1 024² zweimal zehn Zweier, das sind 20. 8 = 2 · 2 · 2, also hat 8⁵ nur fünfmal drei Zweier, das sind 15. 8⁵ = 2¹⁵ ist kleiner als 2²⁰.",
-    8 ** 5 == 2 ** 15 != 2 ** 20), regel=P, idee="faktoren_umgruppieren", bauplan="d", schema=False, alt=None,
+    8 ** 5 == 2 ** 15 != 2 ** 20), regel=P, idee="faktoren_umgruppieren", bauplan="d", schema=True, alt=None,
     bestand="themen schreibweise „Schreibe 6 · 6 · 6 · 2 · 2 · 2 als eine einzige Potenz“; rollend-5 berechnen „4³ als 2⁶ (Weg B)“",
-    unterschied="Dort wird eine Darstellung gebildet oder ausgerechnet; hier werden vier Darstellungen über die Zahl der Faktoren verglichen, Ausrechnen (über eine Million) ist keine Hilfe.")
+    unterschied="Dort wird eine Darstellung gebildet oder ausgerechnet; hier werden vier Darstellungen über die Zahl der Faktoren verglichen, Ausrechnen (über eine Million) ist keine Hilfe. Nach Urteil 1240 als die eine Schema-Aufgabe des Lernziels gezählt (direkter Potenzvergleich).")
 neu(T, "schreibweise", "korrektur", "darstellung", W(
     "Eine Potenz hat eine ungerade Basis, zum Beispiel 3, 5 oder 7, und eine beliebige natürliche Hochzahl. Welche Aussage über den Wert der Potenz stimmt?",
     "Sie ist immer ungerade.",
@@ -43,8 +43,8 @@ neu(T, "schreibweise", "test", "begruenden", W(
     [("Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.", "Nicht geprüft, ob es eine Ausnahme gibt; bei 2² = 4 = 2 · 2 sind beide gleich", 2 ** 2 == 2 * 2),
      ("Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.", "Potenz mit Basis mal Hochzahl gleichgesetzt; aber 2³ = 8 und 2 · 3 = 6", 2 ** 3 != 2 * 3),
      ("Umgekehrt: Das Produkt aus Basis und Hochzahl ist immer größer als die Potenz.", "Potenz und Produkt verwechselt; schon 2³ = 8 ist größer als 2 · 3 = 6", 2 ** 3 > 2 * 3)],
-    "Probiere kleine Zahlen: 2² = 4 und 2 · 2 = 4, hier sind beide gleich. 2³ = 8 und 2 · 3 = 6, 3² = 9 und 3 · 2 = 6: Hier ist die Potenz größer. "
-    "Wird Basis oder Hochzahl noch größer, wächst die Potenz viel schneller als das Produkt: Jeder weitere Faktor (mindestens 2) verdoppelt die Potenz mindestens, während das Produkt nur um die Basis wächst. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme.",
+    "Zuerst die Hochzahl 2: Für jede Basis b, mindestens 2, ist b² = b · b mindestens so groß wie 2 · b, gleich groß nur bei b = 2 (2² = 4 = 2 · 2; 3² = 9 > 6). "
+    "Dann die Hochzahl erhöhen: Jeder weitere Faktor b (mindestens 2) verdoppelt die Potenz mindestens, das Produkt aus Basis und Hochzahl wächst nur um b. So wird die Potenz echt größer, schon 2³ = 8 > 6. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme.",
     2 ** 2 == 2 * 2 and all(a ** b > a * b for a in range(2, 12) for b in range(2, 12) if (a, b) != (2, 2))), regel=P, idee="potenz_gegen_produkt", bauplan="f", schema=False, alt=None,
     bestand="themen berechnen „Jemand rechnet 7² = 14. Was ist falsch?“ (und 9² = 18, 5³ = 15)",
     unterschied="Dort wird ein einzelner Fehler (Basis mal Hochzahl) benannt; hier wird eine allgemeine Aussage über Potenz und Produkt geprüft und die einzige Ausnahme gefunden.")

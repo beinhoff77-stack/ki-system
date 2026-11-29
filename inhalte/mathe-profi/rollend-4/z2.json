@@ -28,11 +28,18 @@
      "beschreibung": "4 + 6 gerechnet"
     },
     {
-     "luecke": 3,
-     "antwort": 16,
+     "luecke": 2,
+     "antwort": 27,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "10 + 6 gerechnet"
+     "beschreibung": "nur 3 addiert"
+    },
+    {
+     "luecke": 3,
+     "antwort": 45,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur 3 addiert"
     }
    ],
    "aufgabe": {
@@ -43,7 +50,7 @@
     "g": "direkt",
     "y": "luecken",
     "f": {
-     "text": "Die ersten Vielfachen von 6 sind 6, 12 und 18. Das vierte Vielfache ist 4 · 6 = ①. Das siebte Vielfache ist 7 · 6 = ②. Das zehnte Vielfache ist 10 · 6 = ③.",
+     "text": "Die ersten Vielfachen von 6 sind 6, 12 und 18. Das vierte Vielfache ist 4 · 6 = ①. Drei Vielfache weiter ist es ① + 3 · 6 = ②. Weitere drei Vielfache weiter ist es ② + 3 · 6 = ③.",
      "schablone": "① = □; ② = □; ③ = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -55,12 +62,12 @@
      ]
     },
     "c": [
-     "4 * 6",
-     "7 * 6",
-     "10 * 6"
+     "4*6",
+     "4*6+3*6",
+     "4*6+6*6"
     ],
     "h": "Das n-te Vielfache von 6 ist n · 6.",
-    "w": "4 · 6 = 24, 7 · 6 = 42, 10 · 6 = 60."
+    "w": "4 · 6 = 24. 24 + 18 = 42 (das siebte). 42 + 18 = 60 (das zehnte)."
    }
   },
   {
@@ -75,11 +82,60 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "luecke": 2,
-     "antwort": 47,
+     "luecke": 1,
+     "antwort": 73,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "zwei Stellen abgestrichen"
+     "beschreibung": "eine Stelle zu wenig gestrichen"
+    },
+    {
+     "luecke": 1,
+     "antwort": 73600,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 10 malgenommen statt geteilt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die erste Ziffer von 736 genommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die mittlere Ziffer von 736 genommen"
+    },
+    {
+     "luecke": 3,
+     "antwort": 184,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch 4 geteilt"
+    },
+    {
+     "luecke": 3,
+     "antwort": 736,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht geteilt"
+    },
+    {
+     "luecke": 4,
+     "antwort": 6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Endziffer von ① statt von ③ genommen"
+    },
+    {
+     "luecke": 4,
+     "antwort": 3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die erste Ziffer von 368 genommen"
     }
    ],
    "aufgabe": {
@@ -90,24 +146,26 @@
     "g": "direkt",
     "y": "luecken",
     "f": {
-     "text": "Die Zahl 4 730 hat die Endziffer ①. Sie ist durch 10 teilbar: 4 730 : 10 = ②. Die Zahl 4 736 ist durch 2 teilbar, weil ihre Endziffer ③ gerade ist.",
-     "schablone": "① = □; ② = □; ③ = □",
+     "text": "Die Zahl 7 360 wird durch 10 geteilt: 7 360 : 10 = ①. Die Endziffer von ① ist ②. Weil ② gerade ist, ist ① durch 2 teilbar: ① : 2 = ③. Die Endziffer von ③ ist ④.",
+     "schablone": "① = □; ② = □; ③ = □; ④ = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      0,
-      473,
-      6
+      736,
+      6,
+      368,
+      8
      ]
     },
     "c": [
-     "4730 % 10",
-     "4730 // 10",
-     "4736 % 10"
+     "7360//10",
+     "(7360//10)%10",
+     "7360//10//2",
+     "(7360//10//2)%10"
     ],
-    "h": "Die Endziffer ist die letzte Ziffer der Zahl.",
-    "w": "Endziffer von 4 730: 0. 4 730 : 10 = 473. Endziffer von 4 736: 6."
+    "h": "Beim Teilen durch 10 fällt die letzte Null weg. Die Endziffer ist die letzte Ziffer einer Zahl.",
+    "w": "7 360 : 10 = 736. Die Endziffer von 736 ist 6, eine gerade Ziffer, also ist 736 durch 2 teilbar: 736 : 2 = 368. Die Endziffer von 368 ist 8."
    }
   },
   {
@@ -122,11 +180,46 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "luecke": 3,
-     "antwort": 69,
+     "luecke": 1,
+     "antwort": 17,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "bei 54 : 9 die Null vergessen"
+     "beschreibung": "die letzte Ziffer 1 nicht mitgezählt: 5 + 4 + 8"
+    },
+    {
+     "luecke": 2,
+     "antwort": 162,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "18 · 9 statt 18 : 9 gerechnet"
+    },
+    {
+     "luecke": 3,
+     "antwort": 5499,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Quersumme addiert statt abgezogen: 5 481 + 18"
+    },
+    {
+     "luecke": 3,
+     "antwort": 5481,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Quersumme nicht abgezogen"
+    },
+    {
+     "luecke": 4,
+     "antwort": 609,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "5 481 : 9 statt ③ : 9 gerechnet"
+    },
+    {
+     "luecke": 4,
+     "antwort": 5463,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht durch 9 geteilt"
     }
    ],
    "aufgabe": {
@@ -137,24 +230,26 @@
     "g": "direkt",
     "y": "luecken",
     "f": {
-     "text": "Prüfe 5 481 auf Teilbarkeit durch 9. Quersumme: 5 + 4 + 8 + 1 = ①. Dann ① : 9 = ② ohne Rest. Also ist 5 481 durch 9 teilbar, und 5 481 : 9 = ③.",
-     "schablone": "① = □; ② = □; ③ = □",
+     "text": "Prüfe 5 481 auf Teilbarkeit durch 9. Quersumme: 5 + 4 + 8 + 1 = ①. Dann ① : 9 = ② ohne Rest, also ist 5 481 durch 9 teilbar. Der Unterschied zwischen einer Zahl und ihrer Quersumme ist immer durch 9 teilbar. Hier: 5 481 − ① = ③. Diese Zahl geteilt durch 9 ergibt ③ : 9 = ④.",
+     "schablone": "① = □; ② = □; ③ = □; ④ = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
       18,
       2,
-      609
+      5463,
+      607
      ]
     },
     "c": [
      "5 + 4 + 8 + 1",
      "(5 + 4 + 8 + 1) // 9",
-     "5481 // 9"
+     "5481 - (5 + 4 + 8 + 1)",
+     "(5481 - (5 + 4 + 8 + 1)) // 9"
     ],
-    "h": "Zähle alle Ziffern zusammen und teile dann durch 9.",
-    "w": "5 + 4 + 8 + 1 = 18. 18 : 9 = 2. 5 481 : 9 = 609."
+    "h": "Zähle alle Ziffern zusammen und teile durch 9. Ziehe dann die Quersumme von der Zahl ab.",
+    "w": "5 + 4 + 8 + 1 = 18. 18 : 9 = 2. 5 481 − 18 = 5 463. 5 463 : 9 = 607. Probe: 607 · 9 = 5 463."
    }
   },
   {
@@ -181,6 +276,20 @@
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "einen Partner vergessen"
+    },
+    {
+     "luecke": 3,
+     "antwort": 4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Teilerzahl von 39 statt des Unterschieds genommen"
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "4 + 2 gerechnet"
     }
    ],
    "aufgabe": {
@@ -191,7 +300,7 @@
     "g": "direkt",
     "y": "luecken",
     "f": {
-     "text": "Prüfe, ob 39 eine Primzahl ist. 39 : 3 = ①. Neben 1, 3 und 39 ist auch ① ein Teiler. 39 hat also genau ② Teiler. Eine Primzahl hat nur ③ Teiler.",
+     "text": "Prüfe, ob 39 eine Primzahl ist. 39 : 3 = ①. Zu den Teilern 1, 3 und 39 kommt noch ① hinzu. Das sind genau ② Teiler. Eine Primzahl hat nur die Teiler 1 und sich selbst. Also hat 39 ③ Teiler mehr als eine Primzahl, und 39 ist keine Primzahl.",
      "schablone": "① = □; ② = □; ③ = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -205,7 +314,7 @@
     "c": [
      "39 // 3",
      "4",
-     "2"
+     "4 - 2"
     ],
     "h": "Zähle alle Teiler von 39 mit ihren Partnern.",
     "w": "39 : 3 = 13. Teiler: 1, 3, 13, 39. Das sind vier, also keine Primzahl. Eine Primzahl hat genau zwei Teiler."
@@ -573,7 +682,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Kim sucht die kleinste Zahl, die in der Viererreihe und in der Sechserreihe vorkommt. Zeile 1: Viererreihe: 4, 8, 12, 16, 20, 24. Zeile 2: Sechserreihe: 6, 12, 18, 24. Zeile 3: Die erste Zahl, die in beiden Reihen steht, ist 24. In welcher Zeile steckt der Fehler?"
+     "text": "Kim sucht die kleinste positive Zahl, die in der Viererreihe und in der Sechserreihe vorkommt. Zeile 1: Viererreihe: 4, 8, 12, 16, 20, 24. Zeile 2: Sechserreihe: 6, 12, 18, 24. Zeile 3: Die erste Zahl, die in beiden Reihen steht, ist 24. In welcher Zeile steckt der Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -729,6 +838,146 @@
     },
     "h": "Prüfe auch die Quersumme: Ist 5 + 1 durch 3 teilbar?",
     "w": "Die Quersumme 5 + 1 = 6 ist durch 3 teilbar. Also ist 51 = 3 · 17 und keine Primzahl."
+   }
+  },
+  {
+   "kennung": "Z2-V15",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "primzahl",
+   "stufe": 2,
+   "typ": "Brücke",
+   "antwortform": "auswahl",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "27",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "27 = 3 · 9"
+    },
+    {
+     "index": 1,
+     "antwort": "39",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "39 = 3 · 13"
+    },
+    {
+     "index": 3,
+     "antwort": "51",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "51 = 3 · 17"
+    }
+   ],
+   "aufgabe": {
+    "l": "primzahl",
+    "t": "primzahl",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "f": {
+     "text": "Eine dieser vier Zahlen lässt sich nicht als Produkt zweier natürlicher Zahlen schreiben, die beide größer als 1 und kleiner als die Zahl selbst sind. Welche?"
+    },
+    "y": "auswahl",
+    "a": [
+     "27",
+     "39",
+     "41",
+     "51"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Suche bei jeder Zahl nach einem Teiler außer 1 und der Zahl selbst. Die Quersumme hilft bei 3.",
+    "w": "27 = 3 · 9, 39 = 3 · 13 und 51 = 3 · 17 haben jeweils den Teiler 3 (die Quersumme ist durch 3 teilbar). 41 hat keinen Teiler außer 1 und 41, sie ist eine Primzahl."
+   }
+  },
+  {
+   "kennung": "Z2-V16",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "teiler",
+   "stufe": 2,
+   "typ": "Zwei Wege vergleichen",
+   "antwortform": "zahl",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Paare gezählt"
+    },
+    {
+     "antwort": 5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 1 oder die 18 vergessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "teiler",
+    "t": "teiler",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "f": {
+     "text": "Wie viele Teiler hat die Zahl 18? Weg A: alle Teilerpaare von 18 finden und die Teiler zählen. Weg B: 18 = 2 · 3 · 3 zerlegen und (1 + 1) · (2 + 1) rechnen."
+    },
+    "y": "zahl",
+    "o": {
+     "wert": 6
+    },
+    "c": "(1 + 1) * (2 + 1)",
+    "h": "Beide Wege müssen dieselbe Anzahl geben. Zähle bei Weg A alle Zahlen der Paare, nicht die Paare.",
+    "w": "Weg A: Die Paare sind 1 · 18, 2 · 9 und 3 · 6, das sind die sechs Zahlen 1, 2, 3, 6, 9, 18. Weg B: (1 + 1) · (2 + 1) = 2 · 3 = 6. Die Zahl 18 hat 6 Teiler."
+   }
+  },
+  {
+   "kennung": "Z2-V17",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "vielfache",
+   "stufe": 2,
+   "typ": "Umkehren",
+   "antwortform": "zahl",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 72,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "84 − 12 gerechnet"
+    },
+    {
+     "antwort": 1008,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "84 mal 12 gerechnet"
+    }
+   ],
+   "aufgabe": {
+    "l": "vielfache",
+    "t": "vielfache",
+    "p": "uebung",
+    "s": 2,
+    "g": "umkehr",
+    "f": {
+     "text": "Das 12-fache einer Zahl ist 84. Welche Zahl ist das?"
+    },
+    "y": "zahl",
+    "o": {
+     "wert": 7
+    },
+    "c": "84 // 12",
+    "h": "Das 12-fache bedeutet mal 12. Wie macht man das rückgängig?",
+    "w": "Gesucht ist die Zahl, die mal 12 genau 84 ergibt. Rückwärts geteilt: 84 : 12 = 7. Probe: 7 · 12 = 84."
    }
   }
  ]

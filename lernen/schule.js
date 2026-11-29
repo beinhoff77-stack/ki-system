@@ -4,7 +4,7 @@
    Stellt die Hilfen bereit, die lernen.js erwartet (el, store, route, render, setChrome …). */
 'use strict';
 
-const APP_VERSION = '0.93.8';
+const APP_VERSION = '0.96.0';
 // lernen.js leitet daraus die lernen-api ab; app-api selbst wird von dieser Seite nie aufgerufen.
 const API = 'https://sdgzwxiqcijxfpcjpydw.supabase.co/functions/v1/app-api';
 const mitRegion = (u) => u + (u.includes('?') ? '&' : '?') + 'forceFunctionRegion=eu-west-1';
@@ -47,7 +47,7 @@ function parseHash() {
 }
 window.addEventListener('hashchange', render);
 
-const KIND_ANSICHTEN = ['reise', 'weltkarte', 'reisepass', 'lerneinheit', 'weg', 'merkheft', 'wiederholen', 'expedition', 'stationen'];
+const KIND_ANSICHTEN = ['reise', 'weltkarte', 'reisepass', 'lerneinheit', 'weg', 'merkheft', 'wiederholen', 'expedition', 'stationen', 'regeln', 'route', 'advent', 'gutscheine']; // Advent: Kalender und „Meine Gutscheine“ des Kindes (die Eltern-Seite adventeltern nicht) // RU-App: regeln (Kinderansicht; viewRegeln setzt den Kindmodus selbst); LM-6: route („Meine Route“, nur das eigene Kind, nichts zum Ändern)
 function setChrome(title, { back = false } = {}) {
   document.body.dataset.area = 'lernen';
   document.body.toggleAttribute('data-kindmodus', KIND_ANSICHTEN.includes(current.view));
@@ -60,17 +60,14 @@ $('#btn-back').addEventListener('click', () => { if (history.length > 1) history
 $('#btn-abmelden').addEventListener('click', async () => {
   if (!window.confirm('Auf diesem Gerät abmelden?')) return;
   try { await fetch(mitRegion(lernApi() + '/abmelden'), { method: 'POST', headers: { Authorization: 'Bearer ' + store.token } }); } catch { /* egal */ }
-  store.token = null; lernIch = null; route('login');
+  store.token = null; lernIch = null; lernSitzungPruefen(); route('login'); // 1175: Speicher, Karten und letzte Ansichten des alten Zugangs leeren
 });
 
 function loading(text = 'Lade …') { main.replaceChildren(el('div', { class: 'spinner' }, text)); }
 function showError(e) {
-  // Lernbereich: verständlich für Kinder, mit „Nochmal versuchen“ statt stehendem „Lade …“.
+  // Lernbereich: verständlich für Kinder, mit „Nochmal versuchen“ statt stehendem „Lade …“; der technische Text nur hinter „Einzelheiten“ (lernFehlerSeite)
   if (document.body.hasAttribute('data-kindmodus') || document.body.dataset.area === 'lernen') {
-    main.replaceChildren(el('div', { class: 'card lern-fehlerseite' }, el('h2', {}, 'Das hat gerade nicht geklappt.'),
-      el('p', {}, 'Prüfe das Internet und versuch es nochmal.'),
-      el('button', { type: 'button', class: 'primary', onclick: () => render() }, 'Nochmal versuchen'),
-      el('p', { class: 'small muted' }, String(e?.message || e))));
+    main.replaceChildren(lernFehlerSeite(e, () => render()));
     return;
   }
   main.append(el('div', { class: 'card err-text' }, 'Fehler: ' + (e?.message || e)));
@@ -114,7 +111,7 @@ async function render() {
   // Kinder kommen nur in ihre eigene Lernreise.
   if (lernIch?.rolle === 'kind' && !KIND_ANSICHTEN.includes(current.view)) { route('reise', lernIch.lernender_id); return; }
   const views = { login: viewLogin, lernen: viewLernen, lerneinheit: viewLernEinheit, reise: viewReise, weltkarte: viewWeltkarte, reisepass: viewReisepass, route: viewRoute,
-    weg: viewWeg, merkheft: viewMerkheft, wiederholen: viewWiederholen, plan: lernUmleiten('plan'), kind: viewKind, rueckmeldungen: viewRueckmeldungen, lernauftraege: viewRueckmeldungen, zugaenge: viewZugaenge, lehrplan: viewLehrplan, inhalte: viewInhalte, lernstand: viewLernstand, wackelt: lernUmleiten('wackelt'), schulstand: viewSchulstand, expedition: viewExpedition, stationen: viewStationen, expeditionen: viewExpeditionen, info: viewInfo };
+    weg: viewWeg, merkheft: viewMerkheft, wiederholen: viewWiederholen, plan: lernUmleiten('plan'), kind: viewKind, rueckmeldungen: viewRueckmeldungen, lernauftraege: viewRueckmeldungen, zugaenge: viewZugaenge, lehrplan: viewLehrplan, inhalte: viewInhalte, lernstand: viewLernstand, wackelt: lernUmleiten('wackelt'), schulstand: viewSchulstand, expedition: viewExpedition, stationen: viewStationen, expeditionen: viewExpeditionen, info: viewInfo, regeln: viewRegeln, advent: viewAdvent, gutscheine: viewGutscheine, adventeltern: viewAdventEltern };
   const fn = views[current.view] || (() => route('lernen'));
   try { await fn(current.arg); } catch (e) { if (live()) showError(e); }
 }

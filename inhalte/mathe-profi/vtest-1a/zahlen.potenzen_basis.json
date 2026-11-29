@@ -1,0 +1,1239 @@
+{
+ "stand": "2026-11-28",
+ "runde": "vtest-1a",
+ "kuerzel": "VT1A",
+ "flug": "vt1a-zahlen.potenzen_basis",
+ "titel": "zahlen.potenzen_basis",
+ "fuer": "Klasse 5",
+ "klasse": 5,
+ "themen": [
+  "zahlen.potenzen_basis"
+ ],
+ "themen_datei_im_bestand": "zahlen.potenzen_basis",
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), Auftrag „Verstehen in Tests“. Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, stufe, typ (Aufgabentyp g), form (optional), zaehlt, lehrplan, ersetzt_test (nur Pool test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp).",
+ "aufgaben": [
+  {
+   "kennung": "VT1A-001",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "schreibweise",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "potenz_gegen_produkt",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ein einzelner Fehler (Basis mal Hochzahl) benannt; hier wird eine allgemeine Aussage über Potenz und Produkt geprüft und die einzige Ausnahme gefunden.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht geprüft, ob es eine Ausnahme gibt; bei 2² = 4 = 2 · 2 sind beide gleich"
+    },
+    {
+     "index": 1,
+     "antwort": "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Potenz mit Basis mal Hochzahl gleichgesetzt; aber 2³ = 8 und 2 · 3 = 6"
+    },
+    {
+     "index": 2,
+     "antwort": "Umgekehrt: Das Produkt aus Basis und Hochzahl ist immer größer als die Potenz.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Potenz und Produkt verwechselt; schon 2³ = 8 ist größer als 2 · 3 = 6"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "schreibweise",
+    "t": "begriff",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Lea behauptet: „Eine Potenz ist immer größer als das Produkt aus ihrer Basis und ihrer Hochzahl.“ Basis und Hochzahl sind natürliche Zahlen, beide mindestens 2. Welche Antwort auf Leas Behauptung stimmt?"
+    },
+    "a": [
+     "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
+     "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
+     "Umgekehrt: Das Produkt aus Basis und Hochzahl ist immer größer als die Potenz.",
+     "Fast immer: Bei 2² ist das Produkt gleich groß, sonst ist die Potenz größer."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Zuerst die Hochzahl 2: Für jede Basis b, mindestens 2, ist b² = b · b mindestens so groß wie 2 · b, gleich groß nur bei b = 2 (2² = 4 = 2 · 2; 3² = 9 > 6). Dann die Hochzahl erhöhen: Jeder weitere Faktor b (mindestens 2) verdoppelt die Potenz mindestens, das Produkt aus Basis und Hochzahl wächst nur um b. So wird die Potenz echt größer, schon 2³ = 8 > 6. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme."
+   }
+  },
+  {
+   "kennung": "VT1A-002",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "schreibweise",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "potenz_gerade_ungerade",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird gezählt oder eine Bedeutung gelesen; hier wird eine allgemeine Aussage über alle Potenzen mit ungerader Basis begründet (Produkt ungerader Faktoren). Warum kein Schema: Basis und Hochzahl sind beliebig, Beispiele widerlegen nur die Ablenker; die richtige Aussage braucht die Begründung über die Faktoren. Ersetzt 002 (B2).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie ist gerade, wenn die Hochzahl gerade ist.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Hochzahl für entscheidend gehalten; aber 3² = 3 · 3 = 9 ist ungerade"
+    },
+    {
+     "index": 1,
+     "antwort": "Sie ist mal gerade, mal ungerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht gesehen, dass nur ungerade Faktoren malgenommen werden"
+    },
+    {
+     "index": 3,
+     "antwort": "Sie ist immer gerade, sobald die Hochzahl größer als 1 ist.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, mehrere Faktoren machen eine Zahl gerade; aber 5³ = 125 ist ungerade"
+    }
+   ],
+   "aufgabe": {
+    "l": "schreibweise",
+    "t": "begriff",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Eine Potenz hat eine ungerade Basis, zum Beispiel 3, 5 oder 7, und eine beliebige natürliche Hochzahl. Welche Aussage über den Wert der Potenz stimmt?"
+    },
+    "a": [
+     "Sie ist gerade, wenn die Hochzahl gerade ist.",
+     "Sie ist mal gerade, mal ungerade.",
+     "Sie ist immer ungerade.",
+     "Sie ist immer gerade, sobald die Hochzahl größer als 1 ist."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Eine Potenz ist ein Produkt aus lauter gleichen Faktoren. Bei einer ungeraden Basis sind alle Faktoren ungerade. Ungerade mal ungerade ergibt wieder eine ungerade Zahl (3 · 3 = 9, 9 · 3 = 27, …). Also bleibt der Wert immer ungerade, egal wie groß die Hochzahl ist."
+   }
+  },
+  {
+   "kennung": "VT1A-003",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "schreibweise",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": "umkehren",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "wirkung_hochzahl",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Folge fortgesetzt (ausrechnen); hier wird die Wirkung von Änderungen an Basis und Hochzahl verglichen, ohne die Potenz (über 500 000) auszurechnen.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Hochzahl 12 durch 36 ersetzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht: eine dreimal so große Hochzahl gibt einen dreimal so großen Wert; es kämen aber 24 Faktoren 3 dazu"
+    },
+    {
+     "index": 1,
+     "antwort": "Die Basis 3 durch 9 ersetzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht: eine dreimal so große Basis gibt einen dreimal so großen Wert; 9¹² hat aber 24 Faktoren 3"
+    },
+    {
+     "index": 3,
+     "antwort": "Die Hochzahl 12 durch 15 ersetzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht: verdreifachen heißt 3 zur Hochzahl addieren; das sind drei Faktoren 3 mehr, also 27-mal so viel"
+    }
+   ],
+   "aufgabe": {
+    "l": "schreibweise",
+    "t": "begriff",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Der Wert der Potenz 3¹² soll genau verdreifacht werden. Welche Änderung an der Potenz bewirkt das?"
+    },
+    "a": [
+     "Die Hochzahl 12 durch 36 ersetzen",
+     "Die Basis 3 durch 9 ersetzen",
+     "Die Hochzahl 12 durch 13 ersetzen",
+     "Die Hochzahl 12 durch 15 ersetzen"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "3¹² ist das Produkt aus zwölf Faktoren 3. Ein Faktor 3 mehr verdreifacht den Wert: 3¹³ = 3¹² · 3. Mit der Hochzahl 15 kämen drei Faktoren 3 dazu, das ist 27-mal so viel. Mit der Hochzahl 36 oder mit der Basis 9 (9¹² = 3²⁴) kämen sogar 24 Faktoren 3 dazu."
+   }
+  },
+  {
+   "kennung": "VT1A-004",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "schreibweise",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "faktoren_umgruppieren",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Darstellung gebildet oder ausgerechnet; hier werden vier Darstellungen über die Zahl der Faktoren verglichen, Ausrechnen (über eine Million) ist keine Hilfe. Nach Urteil 1240 als die eine Schema-Aufgabe des Lernziels gezählt (direkter Potenzvergleich).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "4¹⁰",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für anders gehalten, weil die Hochzahl nur halb so groß ist; aber 4 = 2 · 2, also stehen in 4¹⁰ wieder zwanzig Zweier"
+    },
+    {
+     "index": 1,
+     "antwort": "32⁴",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für anders gehalten, weil die Hochzahl viel kleiner ist; aber 32 = 2 · 2 · 2 · 2 · 2, also stehen in 32⁴ viermal fünf, also zwanzig Zweier"
+    },
+    {
+     "index": 2,
+     "antwort": "1 024²",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für anders gehalten, weil nur zwei Faktoren dastehen; aber 1 024 = 2¹⁰, also stehen in 1 024² zweimal zehn, also zwanzig Zweier"
+    }
+   ],
+   "aufgabe": {
+    "l": "schreibweise",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Drei der vier Potenzen haben denselben Wert wie 2²⁰. Welche Potenz hat einen anderen Wert?"
+    },
+    "a": [
+     "4¹⁰",
+     "32⁴",
+     "1 024²",
+     "8⁵"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Zähle die Zweier. 4 = 2 · 2, also hat 4¹⁰ zehnmal zwei Zweier, das sind 20 Zweier. 32 = 2 · 2 · 2 · 2 · 2, also hat 32⁴ viermal fünf Zweier, das sind 20. 1 024 = 2¹⁰, also hat 1 024² zweimal zehn Zweier, das sind 20. 8 = 2 · 2 · 2, also hat 8⁵ nur fünfmal drei Zweier, das sind 15. 8⁵ = 2¹⁵ ist kleiner als 2²⁰."
+   }
+  },
+  {
+   "kennung": "VT1A-005",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "schreibweise",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "basis_verdoppeln",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Potenz gelesen oder ausgerechnet; hier wird für eine beliebige Basis die Wirkung einer Verdopplung bestimmt (jeder Faktor doppelt). Ersetzt die Geschichte zu 4³ (Bestandsformat, zweite Schema-Aufgabe nach Urteil 1237).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, eine doppelte Basis gebe einen doppelten Wert"
+    },
+    {
+     "antwort": 6,
+     "rechnung": "2 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Verdopplung mit der Hochzahl 3 malgenommen: 2 · 3"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "3 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Hochzahl 3 quadriert statt die 2 dreimal genommen: 3 · 3"
+    }
+   ],
+   "loesung_rechnung": "2 * 2 * 2",
+   "aufgabe": {
+    "l": "schreibweise",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Bei einer Potenz mit der Hochzahl 3 wird die Basis verdoppelt, die Hochzahl bleibt 3. Die Basis ist eine beliebige natürliche Zahl, mindestens 1. Wievielmal so groß wird der Wert der Potenz?"
+    },
+    "o": {
+     "wert": 8
+    },
+    "c": "2 * 2 * 2",
+    "w": "Die Potenz ist ein Produkt aus drei gleichen Faktoren: Basis · Basis · Basis. Wird die Basis verdoppelt, wird jeder der drei Faktoren doppelt so groß. Das macht 2 · 2 · 2 = 8-mal so viel, egal wie groß die Basis ist. Beispiel: 5³ = 125 und 10³ = 1 000 = 8 · 125."
+   }
+  },
+  {
+   "kennung": "VT1A-006",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "quadrat",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "zuwachs_rueckwaerts",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird der Rand eines bekannten Quadrats gezählt (vorwärts); hier ist nur der Zuwachs bekannt, und das alte Quadrat muss über ein selbst gebildetes Modell (4 · n + 4) erschlossen werden.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 121,
+     "rechnung": "(44 // 4) ** 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Ecken vergessen: 44 : 4 = 11 Plättchen je Seite, also 11 · 11"
+    },
+    {
+     "antwort": 144,
+     "rechnung": "((44 - 4) // 4 + 2) ** 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Zahl der Plättchen nach dem Anlegen des Randes genannt: 12 · 12"
+    },
+    {
+     "antwort": 81,
+     "rechnung": "((44 - 8) // 4) ** 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Ecken doppelt abgezogen: (44 − 8) : 4 = 9, also 9 · 9"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "((44 - 4) // 4) ** 2",
+   "aufgabe": {
+    "l": "quadrat",
+    "t": "berechnen",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Quadrat ist aus gleich großen quadratischen Plättchen gelegt. Rundherum wird ein Rand gelegt, ein Plättchen breit, sodass wieder ein Quadrat entsteht. Für den Rand braucht man genau 44 Plättchen. Aus wie vielen Plättchen bestand das Quadrat vorher?"
+    },
+    "o": {
+     "wert": 100,
+     "einheit": "Plättchen"
+    },
+    "c": "((44 - 4) // 4) ** 2",
+    "w": "Hat das alte Quadrat n Plättchen je Seite, so liegen am neuen Rand an jeder der vier Seiten n Plättchen und dazu 4 Eckplättchen. Also 4 · n + 4 = 44, das heißt 4 · n = 40 und n = 10. Das alte Quadrat hatte 10 · 10 = 100 Plättchen. Probe: Das neue Quadrat hat 12 · 12 = 144 Plättchen, 144 − 100 = 44."
+   }
+  },
+  {
+   "kennung": "VT1A-007",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "quadrat",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "flaeche_skalieren",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird aus der Seite die Fläche (oder umgekehrt) ausgerechnet; hier ist die Seite keine natürliche Zahl, die Wirkung der Verdreifachung muss am Bild der neun Teilquadrate erkannt werden.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 150,
+     "rechnung": "50 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Fläche nur verdreifacht wie die Seite: 50 · 3"
+    },
+    {
+     "antwort": 300,
+     "rechnung": "50 * 3 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Fläche versechsfacht: 50 · 3 · 2"
+    },
+    {
+     "antwort": 1350,
+     "rechnung": "50 * (3 * 3 * 3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit 27 malgenommen (wie beim Würfel): 50 · 3 · 3 · 3"
+    }
+   ],
+   "loesung_rechnung": "50 * 3 * 3",
+   "aufgabe": {
+    "l": "quadrat",
+    "t": "berechnen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Quadrat hat den Flächeninhalt 50 cm². Seine Seitenlänge wird verdreifacht. Wie viele cm² Flächeninhalt hat das neue Quadrat?"
+    },
+    "o": {
+     "wert": 450,
+     "einheit": "cm²"
+    },
+    "c": "50 * 3 * 3",
+    "w": "Wird die Seite dreimal so lang, passen in jede Richtung dreimal so viele alte Quadrate hinein, also 3 · 3 = 9 alte Quadrate. Der neue Flächeninhalt ist 9 · 50 cm² = 450 cm². Die Seitenlänge selbst muss man dafür nicht kennen (sie ist keine natürliche Zahl)."
+   }
+  },
+  {
+   "kennung": "VT1A-008",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "quadrat",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "quadrat_einer_summe_zerlegen",
+   "bauplan": "a",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird der Unterschied ausgerechnet; hier wird eine Behauptung über das Quadrat einer Summe beurteilt, ohne dass der Text ein Zeichnen oder Legen vorschreibt (Urteil 1237).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das große Quadrat ist genauso groß, denn beim Quadrat einer Summe darf man jeden Teil einzeln quadrieren.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind gedacht, das Quadrat einer Summe sei die Summe der Quadrate"
+    },
+    {
+     "index": 1,
+     "antwort": "Das große Quadrat ist kleiner, denn zwei einzelne Quadrate bedecken immer mehr Fläche als ein einziges.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, zwei Flächen zusammen seien immer mehr als eine"
+    },
+    {
+     "index": 3,
+     "antwort": "Welches größer ist, hängt davon ab, wie man die beiden kleinen Quadrate hinlegt.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht gesehen, dass Flächen beim Verschieben gleich bleiben"
+    }
+   ],
+   "aufgabe": {
+    "l": "quadrat",
+    "t": "berechnen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind sagt: „Ein Quadrat mit der Seitenlänge 30 cm + 7 cm ist genauso groß wie ein Quadrat mit 30 cm Seitenlänge und ein Quadrat mit 7 cm Seitenlänge zusammen.“ Welche Aussage über diese Behauptung stimmt?"
+    },
+    "a": [
+     "Das große Quadrat ist genauso groß, denn beim Quadrat einer Summe darf man jeden Teil einzeln quadrieren.",
+     "Das große Quadrat ist kleiner, denn zwei einzelne Quadrate bedecken immer mehr Fläche als ein einziges.",
+     "Das große Quadrat ist größer: Es enthält außer den beiden kleinen Quadraten noch zwei Rechtecke 30 cm mal 7 cm.",
+     "Welches größer ist, hängt davon ab, wie man die beiden kleinen Quadrate hinlegt."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Das große Quadrat hat die Seite 37 cm. Legt man das Quadrat mit 30 cm in eine Ecke und das mit 7 cm in die gegenüberliegende Ecke, bleiben zwei Rechtecke 30 cm mal 7 cm frei. Das große Quadrat ist also um 2 · 30 · 7 = 420 cm² größer: 37 · 37 = 1 369, 30 · 30 + 7 · 7 = 949."
+   }
+  },
+  {
+   "kennung": "VT1A-009",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "quadrat",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "endziffer_quadratzahl",
+   "bauplan": "g",
+   "schema": "ja",
+   "alt_kennung": "VT1A-009",
+   "abgrenzung": "Dieselbe Einsicht, aber eine andere Leistung: Dort wird die Regel bestätigt, hier wird sie auf vierstellige Zahlen angewendet, deren Wurzeln man nicht kennt. Weil eine bekannte Regel angewendet wird, zähle ich die Aufgabe als Schema.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "7 396",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, Quadratzahlen enden nicht auf 6; aber 6 · 6 = 36 endet auf 6 (7 396 = 86 · 86)"
+    },
+    {
+     "index": 1,
+     "antwort": "5 929",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, ungerade Zahlen seien keine Quadratzahlen; aber 7 · 7 = 49 ist ungerade (5 929 = 77 · 77)"
+    },
+    {
+     "index": 2,
+     "antwort": "4 761",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, eine Quadratzahl müsse gerade Ziffern haben oder durch 4 teilbar sein; aber 4 761 = 69 · 69"
+    }
+   ],
+   "aufgabe": {
+    "l": "quadrat",
+    "t": "berechnen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Genau eine der vier Zahlen ist keine Quadratzahl. Welche?"
+    },
+    "a": [
+     "7 396",
+     "5 929",
+     "4 761",
+     "6 727"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Die Endziffer einer Quadratzahl hängt nur von der Endziffer der Zahl ab, die quadriert wird: 0·0, 1·1, …, 9·9 enden auf 0, 1, 4, 9, 6, 5, 6, 9, 4, 1. Eine Quadratzahl endet also nie auf 2, 3, 7 oder 8. 6 727 endet auf 7 und ist keine Quadratzahl. Die anderen sind 86 · 86 = 7 396, 77 · 77 = 5 929 und 69 · 69 = 4 761."
+   }
+  },
+  {
+   "kennung": "VT1A-010",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "quadrat",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "muster_nachbarquadrate",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ein Unterschied ausgerechnet oder rückwärts gesucht; hier wird eine allgemeine Aussage über alle Nachbarquadrate geprüft (immer – manchmal – nie).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Die Anzahl ist immer ungerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit dem Unterschied der beiden Quadratzahlen verwechselt (16 − 9 = 7 ist ungerade, dazwischen liegen aber 6 Zahlen)"
+    },
+    {
+     "index": 2,
+     "antwort": "Die Anzahl ist mal gerade, mal ungerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht genug Beispiele geprüft: 2, 4, 6, 8, … sind alle gerade"
+    },
+    {
+     "index": 3,
+     "antwort": "Die Anzahl ist immer gleich.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur ein Beispiel angesehen; zwischen 1 und 4 liegen 2 Zahlen, zwischen 4 und 9 liegen 4"
+    }
+   ],
+   "aufgabe": {
+    "l": "quadrat",
+    "t": "berechnen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Zwischen zwei benachbarten Quadratzahlen liegen Zahlen, zum Beispiel zwischen 9 und 16 die Zahlen 10 bis 15. Welche Aussage über die Anzahl der Zahlen dazwischen (ohne die beiden Quadratzahlen) stimmt?"
+    },
+    "a": [
+     "Die Anzahl ist immer gerade.",
+     "Die Anzahl ist immer ungerade.",
+     "Die Anzahl ist mal gerade, mal ungerade.",
+     "Die Anzahl ist immer gleich."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Zwischen 1 und 4 liegen 2 Zahlen, zwischen 4 und 9 liegen 4, zwischen 9 und 16 liegen 6, zwischen 16 und 25 liegen 8. Allgemein: Von n · n bis (n + 1) · (n + 1) kommt eine Reihe mit n und eine Spalte mit n + 1 Plättchen dazu, das sind n + n + 1 Zahlen mehr. Ohne die obere Quadratzahl liegen dazwischen n + n Zahlen, also immer eine gerade Anzahl."
+   }
+  },
+  {
+   "kennung": "VT1A-011",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "zehner",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "aussage_nullen_pruefen",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dieselbe Einsicht (die Nullen der Zahl vorn zählen mit), aber eine andere Leistung: Dort wird gezählt, hier wird eine allgemeine Aussage geprüft und mit einem Gegenbeispiel entschieden (immer – manchmal – nie).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht nach einem Gegenbeispiel gesucht: Bei einer Zahl vorn, die auf 0 endet, kommen Nullen dazu"
+    },
+    {
+     "index": 1,
+     "antwort": "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 1 vor den Nullen von 10ⁿ als weitere Null gezählt"
+    },
+    {
+     "index": 3,
+     "antwort": "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eine erfundene Bedingung; die Größe von n spielt keine Rolle, nur die Endnullen von □"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "zehner",
+    "t": "zehner",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine natürliche Zahl, mindestens 1, für n eine nichtnegative ganze Zahl. Welche Antwort auf Lenas Aussage stimmt?"
+    },
+    "a": [
+     "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
+     "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
+     "Das stimmt nicht immer: Endet □ selbst auf 0, endet die Zahl auf mehr als n Nullen.",
+     "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "10ⁿ ist eine 1 mit n Nullen, also endet □ · 10ⁿ auf die Endnullen von □ und dahinter n weitere Nullen. Hat □ keine Endnull (zum Beispiel 3), stimmt Lenas Satz; endet □ selbst auf 0 (zum Beispiel 50), sind es mehr als n Nullen: 50 · 10³ = 50 000. Also stimmt der Satz nicht immer."
+   }
+  },
+  {
+   "kennung": "VT1A-012",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "zehner",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "stellenzahl_zu_zehnerpotenz",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Schreibweise gelesen; hier wird von der Stellenzahl auf die Lage zwischen Zehnerpotenzen geschlossen, einschließlich der Grenzen. Warum kein Schema: Die Zahl ist beliebig; ein Beispiel entscheidet nicht, ob 10⁷ und 10⁸ selbst dazugehören, dafür braucht man „10ⁿ hat n + 1 Stellen“. Ersetzt 012 (A1).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "rechnung": "8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Stellenzahl als Hochzahl genommen; 10⁸ hat aber eine Stelle mehr als eine achtstellige Zahl"
+    },
+    {
+     "antwort": 6,
+     "rechnung": "8 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eine Hochzahl zu klein genommen: 10⁶ ist kleiner als nötig"
+    }
+   ],
+   "loesung_rechnung": "8 - 1",
+   "aufgabe": {
+    "l": "zehner",
+    "t": "zehner",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Jede natürliche Zahl mit genau 8 Stellen ist mindestens so groß wie 10ⁿ. Welches ist die größte Hochzahl n, für die das bei allen achtstelligen Zahlen gilt?"
+    },
+    "o": {
+     "wert": 7
+    },
+    "c": "8 - 1",
+    "w": "10ⁿ ist eine 1 mit n Nullen und hat n + 1 Stellen. Die kleinste Zahl mit 8 Stellen ist 10 000 000 = 10⁷. Jede achtstellige Zahl ist also mindestens 10⁷; 10⁸ = 100 000 000 hat schon 9 Stellen und ist größer als jede achtstellige Zahl. Also ist n = 7."
+   }
+  },
+  {
+   "kennung": "VT1A-013",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "zehner",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "hochzahl_in_summe",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine solche Summe ausgeschrieben; hier wird die Wirkung einer Änderung aller Hochzahlen auf die ganze Zahl beurteilt.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Sie wird 1 000-mal so groß.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für jeden der drei Teile einen Faktor 10 gerechnet: 10 · 10 · 10"
+    },
+    {
+     "index": 2,
+     "antwort": "Sie wird um 3 größer.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die drei zusätzlichen Einsen der Hochzahlen zur Zahl addiert"
+    },
+    {
+     "index": 3,
+     "antwort": "Sie wird um 30 größer.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für jeden Teil 10 dazugezählt: 10 + 10 + 10"
+    }
+   ],
+   "aufgabe": {
+    "l": "zehner",
+    "t": "zehner",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Die Zahl 7 · 10⁹ + 5 · 10⁶ + 3 · 10² wird verändert: In jedem der drei Teile wird die Hochzahl um 1 größer. Was geschieht mit der Zahl?"
+    },
+    "a": [
+     "Sie wird 10-mal so groß.",
+     "Sie wird 1 000-mal so groß.",
+     "Sie wird um 3 größer.",
+     "Sie wird um 30 größer."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Eine Hochzahl mehr heißt ein Faktor 10 mehr: 7 · 10¹⁰ ist das Zehnfache von 7 · 10⁹, ebenso bei den anderen Teilen. Wird jeder Teil einer Summe zehnmal so groß, wird die ganze Summe zehnmal so groß. Jede Ziffer rückt eine Stelle nach links: aus 7 005 000 300 wird 70 050 003 000."
+   }
+  },
+  {
+   "kennung": "VT1A-014",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "zehner",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "parameter",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "faktor_hochzahl_verrechnen",
+   "bauplan": "g",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist eine ausgeschriebene Zahl gegeben und der Exponent gesucht; hier werden zwei Zehnerpotenz-Schreibweisen ohne Ausschreiben (12 Stellen) verglichen und eine Grenze (größer, nicht gleich) bestimmt.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "rechnung": "7 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die Ziffern verglichen: 8 ist größer als 7"
+    },
+    {
+     "antwort": 7000,
+     "rechnung": "7 * 10 ** 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gleich groß statt größer gewählt: Mit 7 000 vorn sind beide Zahlen gleich"
+    },
+    {
+     "antwort": 701,
+     "rechnung": "7 * 10 ** 2 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Unterschied der Hochzahlen um eins zu klein genommen: zwei statt drei Nullen"
+    }
+   ],
+   "loesung_rechnung": "7 * 10 ** 3 + 1",
+   "aufgabe": {
+    "l": "zehner",
+    "t": "zehner",
+    "p": "sicherung",
+    "s": 3,
+    "g": "parameter",
+    "y": "zahl",
+    "f": {
+     "text": "Welche kleinste natürliche Zahl □ macht die Zahl □ · 10⁸ größer als 7 · 10¹¹ (also nicht nur gleich groß)?"
+    },
+    "o": {
+     "wert": 7001
+    },
+    "c": "7 * 10 ** 3 + 1",
+    "w": "7 · 10¹¹ = 7 · 10³ · 10⁸ = 7 000 · 10⁸, denn drei Nullen der Zehnerpotenz kann man an die 7 hängen. □ · 10⁸ ist größer als 7 000 · 10⁸, wenn □ größer als 7 000 ist. Die kleinste solche Zahl ist 7 001. Mit □ = 7 000 sind beide Zahlen gleich groß."
+   }
+  },
+  {
+   "kennung": "VT1A-015",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "zehner",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "stellenwert_buendeln",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Summe von Stufenzahlen ausgeschrieben; hier gilt die Aussage für jede Zahl aus lauter Neunern (Übertrag bis zur nächsten Zehnerpotenz). Ersetzt 9 · 10⁵ + 9 · 10⁴ + 9 · 10³ gegen 10⁶ (zweite Schema-Aufgabe nach Urteil 1237).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 9,
+     "rechnung": "9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur auf die letzte Ziffer 9 geschaut"
+    },
+    {
+     "antwort": 10,
+     "rechnung": "10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eine Null zu viel: an 10 statt an 1 gedacht"
+    },
+    {
+     "antwort": 11,
+     "rechnung": "10 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eine Null zu viel und dazu noch die 1 gerechnet: 10 + 1"
+    }
+   ],
+   "loesung_rechnung": "1",
+   "aufgabe": {
+    "l": "zehner",
+    "t": "zehner",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine natürliche Zahl hat n Stellen und besteht nur aus Neunern, zum Beispiel 99 oder 9 999. Um wie viel ist sie kleiner als 10ⁿ – für jede solche Zahl?"
+    },
+    "o": {
+     "wert": 1
+    },
+    "c": "1",
+    "w": "Addiert man zu einer Zahl aus lauter Neunern 1, entsteht an jeder Stelle ein Übertrag: 99 + 1 = 100, 9 999 + 1 = 10 000. Das Ergebnis ist eine 1 mit n Nullen, also 10ⁿ. Die Zahl aus n Neunern ist darum immer um 1 kleiner als 10ⁿ."
+   }
+  },
+  {
+   "kennung": "VT1A-016",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "sach",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "linear_gegen_verdoppeln",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": "VT1A-022",
+   "abgrenzung": "Dort wird ein einzelnes Wachstum vorwärts gerechnet; hier werden zwei Wachstumsarten (gleichmäßiges Dazukommen, Verdoppeln) langfristig verglichen und begründet, warum B nach dem Überholen vorn bleibt. Frühere Fassung (VT1A-022, Zahlantwort 11) war durch eine Tabelle lösbar, darum umgebaut; „Kultur“ nach C3 durch „Schale“ ersetzt.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "A bleibt immer vorn, weil bei A jede Stunde mehr dazukommt als bei B.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur auf die ersten Stunden geschaut; nach 7 Stunden bekommt B in jeder Stunde mehr als 100 dazu"
+    },
+    {
+     "index": 2,
+     "antwort": "A und B wechseln sich immer wieder mit der Führung ab.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht gesehen, dass B danach jede Stunde um viel mehr als 100 wächst"
+    },
+    {
+     "index": 3,
+     "antwort": "B kann A nicht einholen, kommt aber immer näher heran.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Verdoppeln wie gleichmäßiges Wachsen gedacht; B überholt A nach 11 Stunden"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "In Schale A sind am Anfang 100 Bakterien, und jede Stunde kommen 100 dazu. In Schale B ist am Anfang 1 Bakterium, und ihre Zahl verdoppelt sich jede Stunde. Welche Aussage über die beiden Schalen stimmt?"
+    },
+    "a": [
+     "A bleibt immer vorn, weil bei A jede Stunde mehr dazukommt als bei B.",
+     "B überholt A irgendwann, und A kann danach nicht mehr aufholen.",
+     "A und B wechseln sich immer wieder mit der Führung ab.",
+     "B kann A nicht einholen, kommt aber immer näher heran."
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Am Anfang ist A weit vorn. B wächst aber jede Stunde um so viel, wie es gerade hat. Sobald B mehr als 100 Bakterien hat (nach 7 Stunden sind es 128), wächst B in jeder Stunde mehr als A. Nach 10 Stunden hat A 1 100 und B 1 024, nach 11 Stunden hat A 1 200 und B 2 048: B ist vorn. Danach wächst B jede Stunde um mehr als 2 000, A nur um 100, also kann A nicht wieder aufholen."
+   }
+  },
+  {
+   "kennung": "VT1A-017",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "sach",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "rueckwaerts_mit_wahl",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist die Zahl der Verdopplungen bekannt und es gibt genau eine Anfangszahl; hier ist sie unbekannt, und alle möglichen Anfangszahlen müssen über die Teilbarkeit durch 2 bestimmt werden.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "5 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 96 selbst mitgezählt, obwohl mindestens eine Stunde vergangen ist"
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur eine Anfangszahl gesucht, als wäre die Zahl der Stunden bekannt"
+    },
+    {
+     "antwort": 4,
+     "rechnung": "5 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die kleinste, ungerade Anfangszahl vergessen"
+    }
+   ],
+   "loesung_rechnung": "5",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Die Zahl der Bakterien in einer Schale verdoppelt sich jede Stunde. Lea zählt 96 Bakterien. Sie weiß nicht, wie viele Stunden die Schale schon steht, aber es ist mindestens eine volle Stunde. Die Zahl verdoppelt sich immer genau zur vollen Stunde, und am Anfang war es eine natürliche Zahl von Bakterien. Wie viele verschiedene Anfangszahlen sind möglich?"
+    },
+    "o": {
+     "wert": 5
+    },
+    "c": "5",
+    "w": "Rückwärts wird jede Stunde halbiert: 96 → 48 → 24 → 12 → 6 → 3. Die 3 lässt sich nicht mehr halbieren. Nach mindestens einer Stunde kommen als Anfangszahl 48, 24, 12, 6 und 3 in Frage, das sind 5 Anfangszahlen. Die 96 selbst zählt nicht, weil schon mindestens eine Stunde vergangen ist."
+   }
+  },
+  {
+   "kennung": "VT1A-018",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "sach",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "term_zu_geschichte",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": "VT1A-025",
+   "abgrenzung": "Umgekehrte Richtung (Vorschlag B5): Zur Rechnung wird die Geschichte gewählt; die Ablenker vertauschen Startzahl und Faktor, deuten Verdoppeln als Dazulegen oder vertauschen Startzahl und Hochzahl (nicht mehr „6⁵“, das ist die Fehlvorstellung des Tests, B7). Im Kern das Format „Term ↔ Text“, darum als Schema gezählt.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ein Stapel hat am Anfang 2 Blätter. Er wird 5-mal hintereinander verdreifacht.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Startzahl und Faktor vertauscht: 2 · 3⁵"
+    },
+    {
+     "index": 1,
+     "antwort": "Ein Stapel hat am Anfang 3 Blätter. Er bekommt 5-mal hintereinander 2 Blätter dazu.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Verdoppeln als Dazulegen gedeutet: 3 + 5 · 2"
+    },
+    {
+     "index": 2,
+     "antwort": "Ein Stapel hat am Anfang 5 Blätter. Er wird 3-mal hintereinander verdoppelt.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Startzahl und Hochzahl vertauscht: 5 · 2³"
+    }
+   ],
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Zu welcher Geschichte passt die Rechnung 3 · 2⁵?"
+    },
+    "a": [
+     "Ein Stapel hat am Anfang 2 Blätter. Er wird 5-mal hintereinander verdreifacht.",
+     "Ein Stapel hat am Anfang 3 Blätter. Er bekommt 5-mal hintereinander 2 Blätter dazu.",
+     "Ein Stapel hat am Anfang 5 Blätter. Er wird 3-mal hintereinander verdoppelt.",
+     "Ein Stapel hat am Anfang 3 Blätter. Er wird 5-mal hintereinander verdoppelt."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "In 3 · 2⁵ ist 3 die Startzahl und 2⁵ heißt: 5-mal hintereinander mal 2, also 5-mal verdoppeln. Das ergibt 3 · 32 = 96 Blätter. Die anderen Geschichten gehören zu 2 · 3⁵ = 486, zu 3 + 5 · 2 = 13 und zu 5 · 2³ = 40."
+   }
+  },
+  {
+   "kennung": "VT1A-019",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "sach",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "falsche_basis_folgen",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird der Fehler benannt oder vorwärts gerechnet; hier wird die Folge der falschen Basis (Startzahl unter der Hochzahl) über die Zahl der Faktoren bestimmt. Nach B4 wird nach den überzähligen Faktoren gefragt, nicht mehr nach dem Verhältnis (46 656 : 1 458).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Vergessen, dass auch in der richtigen Rechnung die Startzahl 2 einmal vorkommt"
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, das Kind habe nur eine 2 zu viel"
+    },
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, 6⁶ und die richtige Rechnung enthielten gleich viele Zweier"
+    }
+   ],
+   "loesung_rechnung": "6 - 1",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Pflanze hat am Anfang 2 Blätter und verdreifacht jeden Tag ihre Blätterzahl. Ein Kind will die Blätterzahl nach 6 Tagen ausrechnen und schreibt 6⁶, weil 2 · 3 = 6 ist. Wie viele Faktoren 2 stehen in der Rechnung des Kindes mehr als in der richtigen Rechnung 2 · 3 · 3 · 3 · 3 · 3 · 3?"
+    },
+    "o": {
+     "wert": 5
+    },
+    "c": "6 - 1",
+    "w": "Richtig ist 2 · 3 · 3 · 3 · 3 · 3 · 3 = 2 · 3⁶: einmal die 2 (die Startzahl) und sechsmal die 3. Das Kind rechnet 6⁶ = (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3): sechsmal die 2 und sechsmal die 3. Es hat also 6 − 1 = 5 Faktoren 2 zu viel; sein Ergebnis ist 2 · 2 · 2 · 2 · 2 = 32-mal zu groß."
+   }
+  },
+  {
+   "kennung": "VT1A-020",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "sach",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "form": "zwei_wege",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "verhaeltnis_bleibt",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": "VT1A-026",
+   "abgrenzung": "Dort wird ein Endwert ausgerechnet; hier ist Ausrechnen (3²⁰) nicht machbar, entscheidend ist, dass gleiches Wachstum das Verhältnis nicht ändert. Gegenüber der früheren Fassung (4 Tage, ausrechenbar) auf 20 Tage gesetzt.",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "rechnung": "10 - 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Unterschied am Anfang genommen: 10 − 5"
+    },
+    {
+     "antwort": 20,
+     "rechnung": "20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Zahl der Tage genommen"
+    },
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Faktor pro Tag genommen"
+    }
+   ],
+   "loesung_rechnung": "10 // 5",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Netzwerk A hat am Anfang 5 Mitglieder, Netzwerk B hat 10. Beide verdreifachen jeden Tag ihre Mitgliederzahl. Nach 20 Tagen hat Netzwerk B wievielmal so viele Mitglieder wie Netzwerk A?"
+    },
+    "o": {
+     "wert": 2
+    },
+    "c": "10 // 5",
+    "w": "Nach 20 Tagen hat A genau 5 · 3²⁰ Mitglieder und B genau 10 · 3²⁰. Beide werden mit demselben Faktor 3²⁰ malgenommen. Deshalb bleibt das Verhältnis wie am Anfang: 10 : 5 = 2. Man muss 3²⁰ (fast 3,5 Milliarden) dafür nicht ausrechnen."
+   }
+  }
+ ]
+}

@@ -22,19 +22,36 @@ const LERN_STILE = [['entdecker', 'Entdecker', 'verspielt, große Knöpfe'], ['s
 // LZ-App (0.91.1): Lese-Anfragen der Lehrer-Seiten je Sitzung merken (gleiche Anfrage = gleiche Antwort, auch während sie noch läuft);
 // eine gemerkte Antwort wird sofort geliefert und nach 10 s im Hintergrund aufgefrischt (Ereignis „lern-frisch“, wenn sie sich geändert hat).
 // Jede schreibende Aktion vergisst gezielt: alles zu diesem Kind und alle kindunabhängigen Antworten (Übersicht, Matrix-Gerüst); ohne Kind alles.
+// TEMPO (Entwurf): drei weitere Stufen für reine Lese-Aktionen, alle mit demselben Vergessen wie oben (vor und nach jeder schreibenden Aktion):
+//  1. LERN_KURZ: Antwort höchstens LERN_KURZ_MS ab Eingang gültig, danach wieder blockierend vom Server (kein „alt zeigen, später auffrischen“).
+//  2. Vorab (lernVorladen): gestartete Antwort bleibt für den ERSTEN Abruf derselben Anfrage liegen (einmal, höchstens LERN_KURZ_MS) – so kann eine Seite
+//     ihre Abrufe gleichzeitig starten, ohne dass eine Aktion doppelt läuft. Für Aktionen mit Zufall oder Ausgabe am Server (wiederholung, einheit_lesen).
+//  3. Alle übrigen Lese-Aktionen: gleichzeitige gleiche Anfragen teilen sich die laufende Antwort (kein Speicher danach).
+// Abmelden oder anderer Zugang (Token) und Wechsel des Kindes (bei LERN_KURZ) vergessen ebenfalls.
+// Entscheidung des Nutzers (28.11.): „Belohnungen aktuell ausblenden“ – Abschnitt „Belohnungen“ (Katalog, Formular) auf der Startseite „Was ist los?“
+// vorerst nicht zeigen. Nur ausgeblendet: Serververtrag, Daten und alle anderen Stellen bleiben. Wieder einschalten: Wert auf true setzen
+// (Tests schalten über window.lernBelohnungenAn = true ein).
+const LERN_BELOHNUNGEN_AN = (typeof window !== 'undefined' && window.lernBelohnungenAn === true) || false;
 const LERN_MERKEN = new Set(['schule_uebersicht', 'schule_lehrplan_matrix', 'schule_lehrplan_uebersicht', 'schule_lernstand', 'schule_plan_lesen', 'schule_wackelt_lesen']);
-const LERN_NUR_LESEN = /^schule_(ich|konto|eltern|zugaenge|merkheft|wiederholung|reise_karte|lehrplan_thema|einheit_lesen|inhalt_lesen|schulstand|lehrplan_lesen)$|_lesen$/;
-const lernSpeicher = new Map(); // Schlüssel → { p, wert, t, kind, frisch }
+const LERN_KURZ = new Set(['schule_merkheft', 'schule_konto', 'schule_eltern', 'schule_rueckmeldungen', 'schule_lehrplan_thema']);
+const LERN_KURZ_MS = 15000;
+// TEMPO: schule_rueckmeldungen liest nur (api.schule_rueckmeldungen ist „stable“); vorher galt sie als schreibend und vergaß bei jedem Öffnen der Startseite alles
+const LERN_NUR_LESEN = /^schule_(ich|konto|eltern|zugaenge|merkheft|wiederholung|reise_karte|lehrplan_thema|einheit_lesen|inhalt_lesen|schulstand|lehrplan_lesen|wackelt_analyse|rueckmeldungen|advent_stand|advent_gutscheine|advent_eltern|advent_protokoll)$|_lesen$/; // Advent: Stand, Gutscheine, Eltern-Übersicht und Protokoll lesen nur
+const lernSpeicher = new Map(); // Schlüssel → { p, wert, t, kind, frisch, art }  (art: undefined = LERN_MERKEN, 'kurz', 'vorab', 'lauf')
 const lernSpeicherSchl = (a, d) => a + '|' + JSON.stringify(d || {});
 const lernKopie = (w) => (w && typeof w === 'object' ? structuredClone(w) : w);
+let lernStand = 0; // TEMPO: zählt jedes Vergessen (Vorab-Antworten aus der Zeit davor gelten nicht mehr)
+let lernSpeicherToken, lernKurzKind = null; // Token: undefined = noch nicht gesehen
 function lernVergessen(kindId) {
+  lernStand++;
   if (typeof lernReiseKarteVergessen === 'function') lernReiseKarteVergessen(kindId); // RK: Karte gilt als alt (wird im Hintergrund neu geholt)
-  for (const [s, e] of lernSpeicher) if (kindId === undefined || kindId === null || e.kind === null || e.kind === Number(kindId)) lernSpeicher.delete(s);
+  for (const [s, e] of lernSpeicher) if (kindId === undefined || kindId === null || e.kind === null || e.kind === Number(kindId)) { e.vergessen = true; lernSpeicher.delete(s); }
 }
-function lernMerkeAuf(s, aktion, daten, p) {
-  const e = { p, t: Date.now(), kind: daten?.lernender_id !== undefined ? Number(daten.lernender_id) : null };
+function lernMerkeAuf(s, aktion, daten, p, art) {
+  const e = { p, t: Date.now(), kind: daten?.lernender_id !== undefined ? Number(daten.lernender_id) : null, art, stand: lernStand, token: lernSpeicherToken };
   lernSpeicher.set(s, e);
-  p.then((w) => { if (lernSpeicher.get(s) === e) e.wert = w; }, () => { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s); });
+  // 1175: Art beim Eingang lesen (sie kann sich während des Laufs ändern: lauf → vorab, vorab → lauf)
+  p.then((w) => { if (lernSpeicher.get(s) !== e) return; e.wert = w; e.fertig = Date.now(); if (e.art === 'lauf') lernSpeicher.delete(s); }, () => { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s); });
   return e;
 }
 function lernAuffrischen(s, aktion, daten, alt) {
@@ -46,27 +63,90 @@ function lernAuffrischen(s, aktion, daten, alt) {
     if (anders) dispatchEvent(new CustomEvent('lern-frisch', { detail: { aktion, daten } }));
   }, () => { alt.frisch = false; });
 }
-async function lernCall(aktion, daten = {}) {
+// TEMPO: anderer Zugang (Abmelden, neu angemeldet) → nichts aus der alten Sitzung weiterverwenden
+function lernSitzungPruefen() {
+  const tok = typeof store !== 'undefined' ? store.token || null : null;
+  if (lernSpeicherToken === undefined) { lernSpeicherToken = tok; return; }
+  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; lernKurzKind = null; lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
+}
+// 1175: Kindwechsel – kurz Gemerktes und Vorab-Antworten anderer Kinder vergessen (A → B → A holt für A frisch)
+// 1199: auch laufende Einträge anderer Kinder – eine neue Ansicht für A nach B holt frisch, statt sich an die Anfrage der alten A-Ansicht zu hängen
+let lernKindGen = 0;
+function lernKindWechsel(daten) {
+  if (daten?.lernender_id === undefined || daten.lernender_id === null) return;
+  const k = Number(daten.lernender_id); if (k === lernKurzKind) return;
+  for (const [s2, e2] of lernSpeicher) if (['kurz', 'vorab', 'lauf'].includes(e2.art) && e2.kind !== null && e2.kind !== k) lernSpeicher.delete(s2);
+  lernKurzKind = k; lernKindGen++;
+}
+// 1199: Schreibende Aktion mit identischen Daten läuft schon → dieselbe Antwort teilen (Doppelklick, doppelte Tastatur-Auslösung), kein zweiter POST
+const lernSchreibtGerade = new Map();
+const LERN_VERSUCHE = 3;
+const lernVeraltet = () => Object.assign(new Error('Der Stand hat sich gerade geändert. Bitte noch einmal laden.'), { veraltet: true });
+async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frischMs = null } = {}) {
+  lernSitzungPruefen();
+  const s = lernSpeicherSchl(aktion, daten);
+  // 1175/1199: Wurde dieser Eintrag vergessen (Schreiben zu diesem Kind, ohne Kind: alles) oder der Zugang gewechselt, während die Antwort lief, ist sie
+  // überholt: frisch holen. Reicht das Budget nicht, wird sie verworfen (Fehler „veraltet“) – nie ausgeliefert.
+  const ueberholt = (e) => !!e.vergessen || e.token !== lernSpeicherToken;
+  const alt = (e) => frischMs !== null && e && e.wert !== undefined && Date.now() - (e.fertig || e.t) > frischMs; // verbindliche Ziele: frischer Stand verlangt
   if (LERN_MERKEN.has(aktion)) {
-    const s = lernSpeicherSchl(aktion, daten); let e = lernSpeicher.get(s);
+    let e = lernSpeicher.get(s);
+    if (alt(e)) { lernSpeicher.delete(s); e = null; }
     if (e && e.wert !== undefined && Date.now() - e.t > 10000) lernAuffrischen(s, aktion, daten, e);
     if (!e) e = lernMerkeAuf(s, aktion, daten, lernCallNetz(aktion, daten));
-    return lernKopie(await e.p); // Kopie: Aufrufer dürfen die Antwort verändern
+    const w = await e.p;
+    if (ueberholt(e)) { if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { nochmal: nochmal + 1, frischMs }); throw lernVeraltet(); }
+    return lernKopie(w); // Kopie: Aufrufer dürfen die Antwort verändern
   }
   const schreibt = !LERN_NUR_LESEN.test(aktion);
-  if (schreibt) lernVergessen(daten?.lernender_id);
-  try { return await lernCallNetz(aktion, daten); } finally { if (schreibt) lernVergessen(daten?.lernender_id); }
+  if (!schreibt) {
+    lernKindWechsel(daten);
+    let e = lernSpeicher.get(s);
+    const kurz = LERN_KURZ.has(aktion);
+    if (e && e.fertig && (ueberholt(e) || alt(e) || Date.now() - e.fertig > LERN_KURZ_MS)) { lernSpeicher.delete(s); e = null; } // abgelaufen
+    if (e && e.art === 'vorab' && !vorab) { if (e.fertig) lernSpeicher.delete(s); else e.art = 'lauf'; } // Vorab: einmal abholen; läuft sie noch, teilen sich weitere Aufrufer die Antwort
+    if (!e) e = lernMerkeAuf(s, aktion, daten, lernCallNetz(aktion, daten), kurz ? 'kurz' : vorab ? 'vorab' : 'lauf');
+    else if (vorab && e.art === 'lauf') e.art = 'vorab'; // läuft schon: Antwort für den nächsten Abruf liegen lassen
+    const w = await e.p;
+    if (ueberholt(e)) { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s);
+      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs }); throw lernVeraltet(); }
+    return lernKopie(w);
+  }
+  const sz = `${lernSpeicherToken ?? ''}#${s}`; // Urteil 1220 B3: an den Zugang gebunden – ein anderer Zugang teilt nie die laufende Schreib-Antwort
+  const laeuft = lernSchreibtGerade.get(sz); if (laeuft) return lernKopie(await laeuft);
+  lernVergessen(daten?.lernender_id);
+  const p = lernCallNetz(aktion, daten); lernSchreibtGerade.set(sz, p);
+  try { return lernKopie(await p); } finally { if (lernSchreibtGerade.get(sz) === p) lernSchreibtGerade.delete(sz); lernVergessen(daten?.lernender_id); }
+}
+// TEMPO: fertige Antwort einer Ansicht für den nächsten gleichen Abruf hinterlegen (einmal) – z. B. beim Neuzeichnen derselben Seite
+function lernVorabSetzen(aktion, daten, p, { stand, token } = {}) {
+  lernSitzungPruefen(); if (!p || LERN_MERKEN.has(aktion) || !LERN_NUR_LESEN.test(aktion)) return;
+  // 1175/1199: Stand und Zugang beim ABRUF müssen angegeben sein und noch gelten – sonst nichts hinterlegen
+  if (stand === undefined || token === undefined || stand !== lernStand || token !== lernSpeicherToken) return;
+  // kein Kindwechsel hier: die Startseite hinterlegt für mehrere Kinder; gewechselt wird erst, wenn eine Ansicht für ein Kind liest
+  const s = lernSpeicherSchl(aktion, daten); if (!lernSpeicher.has(s)) lernMerkeAuf(s, aktion, daten, Promise.resolve(p), LERN_KURZ.has(aktion) ? 'kurz' : 'vorab');
 }
 // Hintergrund: Anfragen vorab starten (Ergebnis landet im Speicher); Fehler still
-const lernVorladen = (aktion, daten = {}) => { lernCall(aktion, daten).catch(() => { /* still */ }); };
+const lernVorladen = (aktion, daten = {}) => { lernCall(aktion, daten, { vorab: true }).catch(() => { /* still */ }); };
 async function lernCallNetz(aktion, daten = {}) {
   const headers = { 'Content-Type': 'application/json' };
-  if (store.token) headers.Authorization = 'Bearer ' + store.token;
+  const tok = store.token || null; // 1175: Antwort gehört zu diesem Zugang
+  if (tok) headers.Authorization = 'Bearer ' + tok;
   const r = await fetch(mitRegion(lernApi() + '/aktion'), { method: 'POST', headers, body: JSON.stringify({ aktion, daten }) });
   let j; try { j = await r.json(); } catch { j = { ok: false, fehler: 'Keine Antwort (' + r.status + ')' }; }
-  if (r.status === 401) { store.token = null; route('login'); throw new Error('Nicht angemeldet'); }
+  if ((store.token || null) !== tok) throw new Error('Zugang gewechselt'); // Antwort eines alten Zugangs: verwerfen; ein verspätetes 401 meldet den neuen nicht ab
+  if (r.status === 401) { store.token = null; lernSitzungPruefen(); route('login'); throw new Error('Nicht angemeldet'); }
   if (!j.ok) throw new Error(j.fehler || 'Fehler bei ' + aktion);
   return j.ergebnis;
+}
+// TEMPO: Knopf während einer Server-Prüfung (Prüfen, Abgeben): sichtbar „Prüfe …“ mit Lauf-Hinweis, aria-busy, gesperrt gegen ein zweites Absenden
+function lernBeschaeftigt(btn, an, text = 'Prüfe …') {
+  if (!btn) return;
+  if (an && !btn._lernSperre) { btn._lernSperre = true; // auch künstliche Klicks (dispatchEvent) während der Prüfung abfangen
+    btn.addEventListener('click', (ev) => { if (btn.getAttribute('aria-busy') === 'true') { ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); }
+  if (an) { if (btn.dataset.text === undefined) btn.dataset.text = btn.textContent; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = text; return; }
+  btn.disabled = false; btn.removeAttribute('aria-busy');
+  if (btn.dataset.text !== undefined) { btn.textContent = btn.dataset.text; delete btn.dataset.text; }
 }
 const lernCid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
 // DOM-Helfer: null/undefined/false überspringen (sonst schreibt der Browser das Wort „null“ in die Seite).
@@ -224,8 +304,12 @@ function lernRahmen(kind, aktiv, ...inhalt) {
     const zu = () => { if (blatt.open) blatt.close(); };
     blatt.addEventListener('click', (ev) => { if (ev.target === blatt) zu(); });
     lernAnhaengen(blatt, el('div', { class: 'lr-blatt-liste' },
-      ...[['reise', 'Abflugtafel'], ['weg', 'Mein Weg'], ['merkheft', 'Merkheft'], ['reisepass', 'Reisepass']].map(([v, t]) => // K2: Weltkarte ist jetzt in „Mein Weg“
-        el('a', { href: `#/${v}/${kind.id}`, class: v === aktiv ? 'on' : '', ...(v === aktiv ? { 'aria-current': 'page' } : {}), onclick: zu }, t)),
+      // Menü verkürzt (Wunsch des Nutzers): Startseite · Regel-Universum (mit Merkheft) · Mein Weg (mit Reisepass) · Ansicht. Alte Routen bleiben gültig.
+      ...[['reise', lernStartWort(kind.id)], ['regeln', 'Regel-Universum'], ['weg', 'Mein Weg']].map(([v, t]) => { const an = v === aktiv || (v === 'regeln' && aktiv === 'merkheft') || (v === 'weg' && aktiv === 'reisepass');
+        return el('a', { href: `#/${v}/${kind.id}`, class: an ? 'on' : '', ...(an ? { 'aria-current': 'page' } : {}), onclick: zu }, t); }),
+      lernAdventMenuePlatz(kind, aktiv, zu), // Advent: „Adventskalender“ und „Meine Gutscheine“ – nur im Fenster und wenn der Server sie meldet
+      // „Was kommt wann wieder?“ lag nur auf der (abgeschalteten) Abflugtafel: schlicht im Menü, unter „Mein Weg“ (Text wie bisher, Stand des neuen Servers mit Check-in)
+      (() => { const w = lernWdhErklaert(true); w.classList.remove('lr-mehr'); return w; })(), // eigene Optik im Menü (nicht wie die Aufklapper der Seite)
       el('button', { type: 'button', onclick: () => { try { localStorage.setItem('lern.gestaltung.' + kind.id, g === 'nacht' ? 'tag' : 'nacht'); } catch { /* egal */ } zu(); render(); } }, g === 'nacht' ? 'Helle Ansicht' : 'Dunkle Ansicht'),
       el('button', { type: 'button', class: 'lr-blatt-zu', onclick: zu }, 'Schließen')));
     // M8: Der Menüknopf schwebt nicht mehr über dem Inhalt (verdeckte Text und Knöpfe) – er steht oben rechts und am Seitenende im Fluss der Seite.
@@ -237,6 +321,16 @@ function lernRahmen(kind, aktiv, ...inhalt) {
     ...[['reise', 'Heute', LI.heute], ['weg', 'Mein Weg', LI.weg], ['merkheft', 'Merkheft', LI.heft], ['reisepass', 'Reisepass', LI.pass]].map(([v, t, i]) =>
       el('a', { href: `#/${v}/${kind.id}`, class: v === aktiv ? 'on' : '', ...(v === aktiv ? { 'aria-current': 'page' } : {}) }, lernIcon(i, 24), el('span', {}, t))));
   return el('div', { class: lernThema(kind) }, el('div', { class: 'lr-inhalt' }, ...inhalt), nav);
+}
+// Platz im Menüblatt für die Advent-Einträge: füllt sich, sobald Stand und Advent-Datei da sind (sonst bleibt er leer und unsichtbar)
+function lernAdventMenuePlatz(kind, aktiv, zu) {
+  if (!lernAdventAbfrage(kind.id)) return null; // Urteil 1219/6: sichtbar nach dem Server-Stand (menue.kalender / menue.gutscheine), nicht nach dem Gerätedatum
+  const platz = el('div', { class: 'lr-blatt-advent', hidden: true, style: 'display:contents' });
+  lernAdventStand(kind.id).then((st) => (st && (st.menue?.kalender || st.menue?.gutscheine) ? lernAdventLaden().then(() => st) : null)).then((st) => {
+    if (!st || !window.lernAdventMenue) return; const teile = window.lernAdventMenue(st, kind, aktiv, zu);
+    if (teile.length) { lernErsetze(platz, ...teile); platz.hidden = false; }
+  }).catch(() => { /* still */ });
+  return platz;
 }
 function lernKopf(gruss, titel) {
   return el('header', { class: 'lr-kopf' }, el('p', { class: 'lr-gruss' }, gruss), el('h1', { class: 'lr-titel' }, titel));
@@ -258,10 +352,10 @@ function lernStats(konto, ex = null) {
       el('p', {}, el('b', {}, 'Lerntage: '), 'Tage, an denen du geübt hast.'),
       konto?.knobel_sterne ? el('p', {}, el('b', {}, 'Knobel-Sterne: '), 'Knobel-Bordkarten sind richtig schwer – für Profis. Löst du eine beim ersten Versuch, gibt es 30 Sterne und einen Knobel-Stern.') : null));
 }
-async function lernLadeKind(arg, { still = false } = {}) {
+async function lernLadeKind(arg, { still = false, frischMs = null } = {}) {
   const kindId = Number(arg); lernJwLaden(); // JW: Wortliste früh holen (Sticker erscheinen dann ohne Verzögerung)
   if (!kindId) { if (!still) route('lernen'); return null; }
-  const [u, k] = await Promise.all([lernCall('schule_uebersicht'), lernCall('schule_konto', { lernender_id: kindId }).catch(() => null)]);
+  const [u, k] = await Promise.all([lernCall('schule_uebersicht', {}, { frischMs }), lernCall('schule_konto', { lernender_id: kindId }, { frischMs }).catch(() => null)]);
   lernEinheitThemenMerken(u); // WK F3: Einheit → Thema (für die Namen der Reisekarte)
   const d = lernReiseDaten(u, kindId);
   if (!d) { if (!still) route('lernen'); return null; }
@@ -316,10 +410,10 @@ function lernKnobel(ziel, a, ctx, { ortCode = '', zurueck, titel = 'KNOBEL-BORDK
   pruefen.addEventListener('click', async () => {
     const w = auf.antwort();
     if (!w) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, auf.fehlerText() || 'Bitte erst antworten.')); return; }
-    pruefen.disabled = true;
+    lernBeschaeftigt(pruefen, true);
     try {
       const r = await lernCall('schule_uebung_pruefen', { lernender_id: ctx.kind, aufgabe_id: a.id, antwort: w, client_id: cid });
-      if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis || 'Bitte prüfe die Eingabe.')); pruefen.disabled = false; return; }
+      if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis || 'Bitte prüfe die Eingabe.')); lernBeschaeftigt(pruefen, false); return; }
       a.versuche = (a.versuche || 0) + 1; if (r.richtig) a.geloest = true;
       auf.zeigeLoesung?.(r.loesung); pruefen.remove(); tipp?.remove(); nachPruefen?.(weiter);
       lernErsetze(meldung, r.richtig
@@ -328,7 +422,7 @@ function lernKnobel(ziel, a, ctx, { ortCode = '', zurueck, titel = 'KNOBEL-BORDK
           a.versuche === 1 ? lernJwPlatz(ctx.kind, 'knobel_richtig', 'box') : null) // JW: im ersten Versuch richtig → Staunen
         : el('div', { class: 'lr-rueck lr-knobel-falsch' }, el('b', {}, 'Diesmal nicht – das war eine harte Nuss.'), el('p', {}, 'Richtig ist: ', lernMathe(lernLoesungText({ ...a, loesung: r.loesung }))),
           r.loesungsweg ? el('p', {}, el('b', {}, 'So geht’s: '), lernMathe(r.loesungsweg)) : null, el('p', { class: 'lr-leise' }, 'Knobeln kostet nichts – dein Stand bleibt.')));
-    } catch (err) { if (lernGesperrt(err)) { if (zurueck) zurueck(); else render(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, err.message)); pruefen.disabled = false; }
+    } catch (err) { if (lernGesperrt(err)) { if (zurueck) zurueck(); else render(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, err.message)); lernBeschaeftigt(pruefen, false); }
   });
   lernErsetze(ziel, el('section', { class: 'lr-karte-box lr-aufgabe lr-bordkarte lr-knobel' },
       el('div', { class: 'lr-bord-kopf' }, el('span', {}, ortCode ? `${titel} · ${ortCode}` : titel), lernStufeZeichen({ ...a, bonus: true })),
@@ -338,6 +432,8 @@ function lernKnobel(ziel, a, ctx, { ortCode = '', zurueck, titel = 'KNOBEL-BORDK
   ziel.scrollIntoView?.({ block: 'start' });
 }
 // F: „Knobeln des Tages“ auf der Abflugtafel – höchstens einmal je Lerntag, aus einer sitzenden Etappe (schule_konto.knobel_tag)
+// Abgeschaltet auf Entscheidung des Nutzers (27.11.): wird nirgends mehr angeboten (das Feld knobel_tag wird nicht mehr angezeigt).
+// Die Knobel-Bordkarte nach einer gelandeten Etappe bleibt unverändert.
 function lernKnobelDesTages(d) {
   const a = d.knobelTag; if (!a) return null;
   const tag = lernHeuteTag(d.kind.id), schl = `lern.knobel.${d.kind.id}`; // Teil 6: Tag des Kindes (heute_bis), nicht UTC
@@ -352,29 +448,87 @@ function lernKnobelDesTages(d) {
   return box;
 }
 // Auswahl der nächsten Bordkarte (stellt sie an den Anfang von warte). Regel „sitzt“ (16.11.): Die Stufe steigt mit den Punkten.
-function lernWaehleBordkarte(warte, e, letzte, gesehenTyp = new Set()) {
-  // W176: Stufe nach eigenen Lösungen (anteilig), nach je 2 Fehlern in Folge eine Stufe leichter (stufe_senkung vom Server)
+// W176: Stufe nach eigenen Lösungen (anteilig), nach je 2 Fehlern in Folge eine Stufe leichter (stufe_senkung vom Server)
+const lernSollStufe = (e) => { const ziel = e.ziel || 6, p = e.neueRegel ? e.eigene : e.serie || 0;
+  return Math.max(1, (p >= ziel ? 3 : Math.min(3, 1 + Math.floor(p * 3 / ziel))) - (e.neueRegel ? e.stufeSenkung || 0 : 0)); };
+// F: Abwechslung – nie zweimal hintereinander derselbe Typ (ohne Typ: derselbe Fragetext ohne Zahlen)
+const lernAnders = (x, letzte) => !letzte || (x.typ && letzte.typ ? x.typ !== letzte.typ : lernBauplan(x) !== lernBauplan(letzte));
+// Kern der Auswahl (bis 0.93.8 die ganze Auswahl). v: nur Bordkarten aus diesem Vorrat (Form-Takt); teil: 'schwer' = nur der Schwer-Vorrang, 'rest' = ohne ihn.
+function lernWaehleKern(warte, e, letzte, gesehenTyp, v = null, teil = null) {
   const ziel = e.ziel || 6, p = e.neueRegel ? e.eigene : e.serie || 0;
-  const soll = Math.max(1, (p >= ziel ? 3 : Math.min(3, 1 + Math.floor(p * 3 / ziel))) - (e.neueRegel ? e.stufeSenkung || 0 : 0));
+  const soll = lernSollStufe(e);
   const vor = (j) => { if (j > 0) warte.unshift(...warte.splice(j, 1)); return j >= 0; };
+  const such = (f) => warte.findIndex((x) => (!v || v(x)) && f(x));
   // Punkte voll, aber die schwere Aufgabe fehlt noch: dann kommt auf jeden Fall eine schwere
-  // F: Abwechslung – nie zweimal hintereinander derselbe Typ (ohne Typ: derselbe Fragetext ohne Zahlen); Typen bevorzugen, die in dieser Etappe noch nicht dran waren
-  const anders = (x) => !letzte || (x.typ && letzte.typ ? x.typ !== letzte.typ : lernBauplan(x) !== lernBauplan(letzte));
+  // F: Typen bevorzugen, die in dieser Etappe noch nicht dran waren
+  const anders = (x) => lernAnders(x, letzte);
   const neuTyp = (x) => !x.typ || !gesehenTyp.has(x.typ);
-  for (const ex of [(x) => anders(x) && neuTyp(x), anders]) {
-    if (p >= ziel && e.schwerNoetig && !e.schwerOk && vor(warte.findIndex((x) => lernIstSchwer(x) && x !== letzte && !x.geloest && ex(x)))) return;
+  if (teil !== 'rest') {
+    // Form-Takt: eine Aufgabe mit zaehlt = nein erfüllt die Pflicht nicht und wird hier nie als „die schwere“ gewählt (ohne zaehlt: wie bis 0.93.8)
+    const schwer = (x) => lernIstSchwer(x) && x.zaehlt !== 'nein';
+    for (const ex of [(x) => anders(x) && neuTyp(x), anders]) {
+      if (p >= ziel && e.schwerNoetig && !e.schwerOk && vor(such((x) => schwer(x) && x !== letzte && !x.geloest && ex(x)))) return true;
+    }
+    if (p >= ziel && e.schwerNoetig && !e.schwerOk && vor(such((x) => schwer(x) && x !== letzte && !x.geloest))) return true;
+    if (p >= ziel && e.schwerNoetig && !e.schwerOk && vor(such((x) => schwer(x) && x !== letzte))) return true;
+    if (teil === 'schwer') return false;
   }
-  if (p >= ziel && e.schwerNoetig && !e.schwerOk && vor(warte.findIndex((x) => lernIstSchwer(x) && x !== letzte && !x.geloest))) return;
-  if (p >= ziel && e.schwerNoetig && !e.schwerOk && vor(warte.findIndex((x) => lernIstSchwer(x) && x !== letzte))) return;
   const reihe = soll === 3 ? [3, 2, 1] : soll === 2 ? [2, 3, 1] : [1, 2, 3];
   const neuZ = (x) => e.sitzt || !e.gezaehlt || !e.gezaehlt.has(Number(x.id)); // H3: solange es ungezählte gibt, keine schon gezählte
   for (const ok of [(x) => !x.geloest && !x.falschHeute && neuZ(x), (x) => !x.geloest && neuZ(x), (x) => !x.geloest && !x.falschHeute, (x) => !x.geloest, (x) => x !== letzte])
     for (const st of reihe)
       for (const ex of [(x) => anders(x) && neuTyp(x), anders])
-        if (vor(warte.findIndex((x) => (x.stufe || 2) === st && ok(x) && ex(x)))) return;
+        if (vor(such((x) => (x.stufe || 2) === st && ok(x) && ex(x)))) return true;
   for (const ok of [(x) => !x.geloest && !x.falschHeute, (x) => !x.geloest, (x) => x !== letzte])
     for (const st of reihe)
-      if (vor(warte.findIndex((x) => (x.stufe || 2) === st && ok(x)))) return;
+      if (vor(such((x) => (x.stufe || 2) === st && ok(x)))) return true;
+  return false;
+}
+// Form-Takt (inhalte/plan/form-takt.md, Regeln 2–4 und 6): Sachaufgabe = Typ einkleidung/transfer/pruefung, die zählt (zaehlt ≠ nein)
+const LERN_ANWENDEN = new Set(['einkleidung', 'transfer', 'pruefung']);
+const lernIstAnwenden = (x) => LERN_ANWENDEN.has(x.typ) && x.zaehlt !== 'nein';
+// Regel 6: Alles für die Landung ist beisammen – nur die Sachaufgabe fehlt noch (Felder anwenden_noetig/anwenden_ok vom Server; fehlen sie, nie)
+const lernAnwendenFehlt = (e) => !!(e.neueRegel && e.anwendenNoetig && !e.anwendenOk && !e.sitzt && e.eigene >= (e.ziel || 6)
+  && (e.typenNoetig || 0) <= (e.typenAnzahl || 0) && (!e.schwerNoetig || e.schwerOk) && (e.folge || 0) >= (e.folgeZiel || 3));
+// Ist der nächste Platz der Lernkarte ein Form-Platz? platz = bearbeitungen (Server) + in dieser Sitzung abgeschlossene + 1; jede = form_jede (Vorgabe 3; fehlt = kein Takt)
+const lernFormPlatz = (platz, jede) => Number(jede) > 0 && Number(platz) > 0 && Number(platz) % Number(jede) === 0;
+// Regel 4, zentral (Werkstatt 1039/1040): die zwei Verbote gelten für JEDE Kandidatenliste der Auswahl (Schwer-Vorrang, Lückenweg, Sachaufgabe, Form-Platz, Rückfälle):
+// nie zwei Gerüste (lueckenweg) hintereinander; kein Fehler-Detektiv direkt nach einem eigenen Fehler.
+const lernTaktErlaubt = (letzte, takt = {}) => (x) => !(letzte?.form === 'lueckenweg' && x.form === 'lueckenweg') && !(takt.letzteFalsch && x.form === 'fehler_detektiv');
+// takt: { platz, formJede, nachFehler (gerade 2 Fehler in Folge), letzteFalsch }. Gibt zurück, warum gewählt wurde (für Tests): schwer, lueckenweg, anwenden, form, normal, notfall.
+// Ohne Bordkarte mit `form` und ohne fehlende Sachaufgabe (alter Server) läuft genau die bisherige Auswahl.
+// „notfall“: es gibt keine erlaubte Bordkarte (außer höchstens der eben gelösten letzten) – dann kommt die gesperrte, sonst stünde gar keine neue Bordkarte da.
+function lernWaehleBordkarte(warte, e, letzte, gesehenTyp = new Set(), takt = {}) {
+  const anwFehlt = lernAnwendenFehlt(e);
+  if (!warte.some((x) => x.form) && !anwFehlt) { lernWaehleKern(warte, e, letzte, gesehenTyp); return 'normal'; }
+  const erlaubt = lernTaktErlaubt(letzte, takt);
+  const und = (a, b) => (x) => a(x) && b(x);
+  const k = (v, teil) => lernWaehleKern(warte, e, letzte, gesehenTyp, v ? und(v, erlaubt) : erlaubt, teil); // jede Liste läuft durch die Verbote
+  const gibt = (v) => warte.some(und(v, erlaubt));
+  if (k(null, 'schwer')) return 'schwer';
+  // Regel 4: nach zwei Fehlern in Folge einmal ein Lückenweg (nie zwei hintereinander: steckt in erlaubt)
+  if (takt.nachFehler) {
+    const lw = (x) => x.form === 'lueckenweg' && !x.geloest && x !== letzte;
+    if (gibt(lw) && k(lw, 'rest')) return 'lueckenweg';
+  }
+  // Regel 6: nur noch die Sachaufgabe fehlt – eine ungelöste, zählende Sachaufgabe (sonst eine noch nicht gezählte)
+  if (anwFehlt) {
+    const neuZ = (x) => !e.gezaehlt || !e.gezaehlt.has(Number(x.id));
+    for (const v of [(x) => lernIstAnwenden(x) && !x.geloest && x !== letzte, (x) => lernIstAnwenden(x) && neuZ(x) && x !== letzte])
+      if (gibt(v) && k(v, 'rest')) return 'anwenden';
+  }
+  // Regel 2/3: Form-Platz – eine ungelöste Bordkarte mit `form` in der Stufe, die dran ist (Abwechslung gilt weiter); sonst normal, nichts aufstauen
+  if (lernFormPlatz(takt.platz, takt.formJede)) {
+    const soll = lernSollStufe(e);
+    const fv = (x) => !!x.form && !x.geloest && x !== letzte && (x.stufe || 2) === soll && lernAnders(x, letzte);
+    if (gibt(fv) && k(fv, 'rest')) return 'form';
+  }
+  // sonst Bordkarten ohne `form`, solange es ungelöste gibt (der Vorrat der neuen Formen bleibt für die Form-Plätze)
+  if (gibt((x) => !x.form && !x.geloest && x !== letzte) && k((x) => !x.form, 'rest')) return 'normal';
+  if (k(null, 'rest')) return 'normal';
+  // Notfall: keine erlaubte Bordkarte außer der letzten → Auswahl ohne die Verbote (Schwer-Vorrang eingeschlossen)
+  lernWaehleKern(warte, e, letzte, gesehenTyp);
+  return 'notfall';
 }
 // W176 Teil 3: Ist jetzt eine Mischkarte dran? Start erst, wenn im Flug mindestens „ab“ Etappen gelandet sind; dann jede „jede“-te Bordkarte.
 // Bevorzugt gleicher Flug, dann gleicher Kontinent; jede 3. Mischkarte aus einem älteren Flug. Nimmt die Karte aus rest heraus (keine Wiederholung in der Sitzung).
@@ -523,7 +677,7 @@ function lernExVorKnopf(knopf, warten) {
     if (knopf.dataset.exWeiter) return;
     ev.preventDefault(); ev.stopImmediatePropagation();
     const d = await warten; const neu = d ? lernExNeuFrei(d) : [];
-    const weiter = () => { knopf.dataset.exWeiter = '1'; if (knopf.tagName === 'A') { location.hash = knopf.getAttribute('href'); } else knopf.click(); };
+    const weiter = () => { knopf.dataset.exWeiter = '1'; if (knopf._lernNachEx) { knopf._lernNachEx(); return; } if (knopf.tagName === 'A') { location.hash = knopf.getAttribute('href'); } else knopf.click(); }; // Advent: danach die Tür (lernAdventVorKnopf)
     if (!neu.length) { weiter(); return; }
     neu.forEach((x) => lernExGesehenSetzen(d.kind.id, x.id));
     lernExFreiZeigen(d, neu[0], { weitere: neu.length - 1, weiter });
@@ -594,7 +748,7 @@ async function viewExpedition(arg) {
   const x = d.expeditionen.find((e) => e.id === Number(xArg));
   const { kind } = d;
   if (!x) { lernErsetze(main, lernRahmen(kind, 'reise', el('section', { class: 'lr-karte-box' }, el('p', {}, 'Diese Expedition ist gerade nicht offen.'),
-    el('a', { class: 'lr-knopf-zweit', href: `#/reise/${kind.id}` }, 'Zur Abflugtafel')))); return; }
+    el('a', { class: 'lr-knopf-zweit', href: `#/reise/${kind.id}` }, 'Zur ' + lernStartWort(kind.id))))); return; }
   $('#title').textContent = 'Expedition ' + x.titel;
   const s = lernExStation(x);
   const flaeche = el('div', { class: 'lr-expedition-teile' });
@@ -633,11 +787,11 @@ async function viewExpedition(arg) {
     pruefen.addEventListener('click', async () => {
       const w = auf.antwort();
       if (!w) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, auf.fehlerText() || 'Bitte erst antworten.')); return; }
-      pruefen.disabled = true;
+      lernBeschaeftigt(pruefen, true);
       try {
         const r = await lernCall('schule_uebung_pruefen', { lernender_id: kind.id, aufgabe_id: t.id, antwort: w, client_id: cid + '-' + anlauf, hilfe, ...(zweiteChance ? { anlauf } : {}) });
-        if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis || 'Bitte prüfe die Eingabe.')); pruefen.disabled = false; return; }
-        if (r.nochmal) { anlauf = 2; lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, 'Noch nicht – schau noch einmal hin. Du hast einen zweiten Versuch.')); pruefen.disabled = false; return; }
+        if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis || 'Bitte prüfe die Eingabe.')); lernBeschaeftigt(pruefen, false); return; }
+        if (r.nochmal) { anlauf = 2; lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, 'Noch nicht – schau noch einmal hin. Du hast einen zweiten Versuch.')); lernBeschaeftigt(pruefen, false); return; }
         // Teil erledigt: Lösung zeigen; der nächste Teil nennt seine Werte selbst – ein Fehler hier blockiert nichts
         t.erledigt = true; t.loesung = r.loesung; t.loesungsweg = r.loesungsweg; t.richtig_erst = !!r.richtig && !hilfe && anlauf === 1;
         letzte = r;
@@ -649,7 +803,7 @@ async function viewExpedition(arg) {
           r.loesungsweg ? el('p', {}, lernMathe(r.loesungsweg)) : null,
           !r.richtig ? el('p', { class: 'lr-leise' }, 'Keine Abzüge – im nächsten Teil geht es mit den richtigen Zahlen weiter.') : null,
           el('button', { type: 'button', class: 'lr-knopf', onclick: () => { zeichne(); window.scrollTo?.(0, 0); if (!naechster) abschluss(); } }, naechster ? `Weiter mit Teil ${String(naechster.k || '').toUpperCase()} ›` : 'Zum Abschluss ›')));
-      } catch (err) { if (lernGesperrt(err)) { render(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, err.message)); pruefen.disabled = false; }
+      } catch (err) { if (lernGesperrt(err)) { render(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, err.message)); lernBeschaeftigt(pruefen, false); }
     });
     lernErsetze(flaeche, ...teile.slice(0, i).map(erledigtZeile),
       el('section', { class: 'lr-karte-box lr-aufgabe lr-bordkarte lr-exp-teil' },
@@ -664,7 +818,7 @@ async function viewExpedition(arg) {
     el('section', { class: 'lr-karte-box lr-exp-einleitung' }, el('p', {}, ...lernMarkiert(x.einleitung || '')), x.grafik ? lernBild(x.grafik) : null,
       schonGeschafft ? null : el('p', { class: 'lr-leise' }, 'Du kannst jederzeit aufhören – erledigte Teile bleiben gespeichert.')),
     flaeche,
-    el('a', { class: 'lr-textlink lr-ex-flug', href: nf ? (nf.laeuft ? `#/lerneinheit/${kind.id}-${nf.id}-test` : lernUebenZiel(kind.id, nf)) : `#/reise/${kind.id}` }, nf ? `Zum Flug: weiter in ${nf.stadt || nf.titel} ›` : 'Zur Abflugtafel ›')));
+    el('a', { class: 'lr-textlink lr-ex-flug', href: nf ? (nf.laeuft ? `#/lerneinheit/${kind.id}-${nf.id}-test` : lernUebenZiel(kind.id, nf)) : `#/reise/${kind.id}` }, nf ? `Zum Flug: weiter in ${nf.stadt || nf.titel} ›` : `Zur ${lernStartWort(kind.id)} ›`)));
 }
 // Ansicht 4 – Stempel-Sammlung (Reisepass · Expeditionen). Gesperrte Stationen zeigen, was fehlt (Stand je Etappe aus schule_reise_karte, wenn da).
 // RK: Karten-Antwort (~170 KB) je Kind einmal je Sitzung laden und merken. Nach einer Änderung für das Kind (Landung, Plan …) gilt sie als alt:
@@ -747,37 +901,82 @@ function lernSchrittZiel(d, karte, merk, ws) {
   return { art: d.schritt?.art || 'alt', ziel: st.ziel, text: st.text, klein: st.ansage || null };
 }
 // Frisch vom Server (nach einem Abschluss): Übersicht, Konto, Karte, Merkheft, Wiederholungen – alles gleichzeitig
+// 1175: Das Ziel gilt nur, wenn seit dem Start nichts geschrieben und der Zugang nicht gewechselt wurde (sonst noch einmal); die Reisekarte dafür
+// höchstens LERN_KURZ_MS alt (ein anderes Gerät kann inzwischen weiter sein). Mit Karte bestimmt die Karte Ziel und Text (lernSchritt) – das Merkheft
+// ändert sie dann nicht; nur ohne Schritt aus der Karte wird auf das Merkheft gewartet (Rückfall „alt“).
+// 1199: Der verbindliche Weiter-Schritt nur aus frischem Serverstand (Karte, Übersicht, Konto neu geholt; laufende Abrufe zählen). Ist der Stand der
+// Wiederholungen unbekannt (Fehler) oder bleibt alles überholt, gibt es kein Übungsziel, sondern neutral die Reisekarte (art 'neutral').
+const lernNeutral = (k) => ({ art: 'neutral', ziel: `#/reise/${k}`, text: 'Zur Reisekarte', klein: null });
+const LERN_FEHLT = Symbol('fehlt');
 async function lernSchrittLaden(kindId) {
   const k = Number(kindId); if (!k) return null;
-  const [d, karte, merk, wdh] = await Promise.all([lernLadeKind(k, { still: true }).catch(() => null), lernReiseKarte(k).catch(() => null),
-    lernCall('schule_merkheft', { lernender_id: k }).then((r) => r?.einheiten || []).catch(() => []), lernWdhLaden(k).catch(() => null)]);
-  if (!d) return null;
-  d.merk = merk; lernNamenSetzen(d);
-  return lernSchrittZiel(d, karte, merk, lernWdhStand(wdh, k));
+  for (let versuch = 0; versuch < 3; versuch++) {
+    const stand0 = lernStand, tok0 = lernSpeicherToken;
+    const merkP = lernCall('schule_merkheft', { lernender_id: k }).then((r) => r?.einheiten || []).catch(() => []);
+    const [d, karte, wdh] = await Promise.all([lernLadeKind(k, { still: true, frischMs: 1 }).catch(() => null), lernReiseKarte(k, { maxAlter: 1 }).catch(() => null),
+      lernWdhLaden(k).catch(() => LERN_FEHLT)]);
+    if (lernStand !== stand0 || lernSpeicherToken !== tok0) continue;
+    if (!d) return null;
+    if (wdh === LERN_FEHLT) return lernNeutral(k); // unbekannt ≠ „keine Pflicht-Bordkarten“
+    const ws = lernWdhStand(wdh, k);
+    let z = null;
+    if (Array.isArray(karte?.kontinente) && karte.kontinente.some((x) => (x.fluege || []).length)) {
+      d.merk = []; lernNamenSetzen(d); z = lernSchrittZiel(d, karte, [], ws);
+      if (['alt', 'nichts'].includes(z.art)) z = null; // kein Schritt aus der Karte: wie bisher mit Merkheft
+    }
+    if (!z) { const merk = await merkP; const d2 = await lernLadeKind(k, { still: true }).catch(() => null); if (!d2) return null;
+      d2.merk = merk; lernNamenSetzen(d2); z = lernSchrittZiel(d2, karte, merk, ws); }
+    if (lernStand === stand0 && lernSpeicherToken === tok0) return z;
+  }
+  return lernNeutral(k); // dauernd überholt: neutral zur Reisekarte (nicht das alte Ziel)
 }
 // Großer Knopf „nächster Schritt“: steht sofort da, aber gesperrt und ohne Stadtname (WT 0.93.5), bis Ziel und Text aus dem frischen Stand feststehen.
 // Vorher war er gleich mit dem Ziel des Servers (vorher) antippbar – ein Tippen in den ersten Millisekunden konnte am Schritt vorbeiführen.
 // Kommt kein brauchbarer Schritt (Fehler, ohne Stände der Karte, ausgeschlossen über ohne), gilt das Ziel vom Server bzw. „Weiter“ zur Reise.
+// TEMPO: Nebenweg unter einem Schritt-Knopf – erscheint erst, wenn der Knopf frei ist
+function lernNebenweg(knopf, inhalt) {
+  const p = el('p', { class: 'lr-nebenweg', hidden: true }, inhalt);
+  (knopf?.frei || Promise.resolve()).then(() => { p.hidden = false; });
+  return p;
+}
 function lernSchrittKnopf(kindId, { gross = true, klasse = '', ohne = null, vorher = null } = {}) {
   const v = vorher || { text: 'Weiter', klein: null, ziel: `#/reise/${kindId}` };
+  // TEMPO (Beobachtung des Nutzers): der wartende Knopf zeigt sichtbar, dass er lädt („lädt …“ mit kleinem Lauf-Hinweis), statt nur blass zu sein
+  const laedt = () => el('span', { class: 'lr-laedt' }, 'lädt …');
   const a = gross ? lernGrossKnopf('Weiter', null, { href: v.ziel, class: 'lr-schritt-knopf lr-schritt-wartet ' + klasse }) // als Link anlegen; href kommt erst mit dem Ziel
-    : el('a', { class: 'lr-knopf lr-schritt-knopf lr-schritt-wartet ' + klasse }, 'Weiter ›');
-  a.setAttribute('aria-busy', 'true'); a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href');
+    : el('a', { class: 'lr-knopf lr-schritt-knopf lr-schritt-wartet ' + klasse }, 'Weiter ', laedt(), ' ›');
+  if (gross) a.querySelector('.lr-ab-gross-text').after(el('small', { class: 'lr-laedt' }, 'lädt …'));
+  let frei; a.frei = new Promise((ok) => { frei = ok; }); // TEMPO: Nebenwege (z. B. Extra-Bordkarten) erst zeigen, wenn „Weiter“ frei ist
+  a.setAttribute('aria-busy', 'true'); a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.setAttribute('tabindex', '0'); a.setAttribute('role', 'link'); // 1199: per Tastatur erreichbar
+  lernAnsage('Weiter wird geladen …');
   const sperre = (ev) => { if (a.classList.contains('lr-schritt-wartet')) { ev.preventDefault(); ev.stopImmediatePropagation(); } };
   a.addEventListener('click', sperre, true);
   const setze = (z) => {
     a.setAttribute('href', z.ziel); if (z.art) a.dataset.schritt = z.art;
-    if (gross) { a.querySelector('.lr-ab-gross-text').textContent = z.text; const k0 = a.querySelector('small'); if (z.klein) { if (k0) k0.textContent = z.klein; else a.querySelector('.lr-ab-gross-text').after(el('small', {}, z.klein)); } else k0?.remove(); }
+    if (gross) { a.querySelector('.lr-ab-gross-text').textContent = z.text; a.querySelector('small.lr-laedt')?.remove(); const k0 = a.querySelector('small'); if (z.klein) { if (k0) k0.textContent = z.klein; else a.querySelector('.lr-ab-gross-text').after(el('small', {}, z.klein)); } else k0?.remove(); }
     else a.textContent = z.text + ' ›';
-    a.classList.remove('lr-schritt-wartet'); a.removeAttribute('aria-busy'); a.removeAttribute('aria-disabled');
+    a.classList.remove('lr-schritt-wartet'); a.removeAttribute('aria-busy'); a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex'); a.removeAttribute('role'); frei();
+    lernAnsage('Weiter ist bereit: ' + z.text);
   };
   lernSchrittLaden(kindId).then((s) => {
-    if (!s || (ohne && ohne(s))) return setze(v);
+    if (!s) return setze(lernNeutral(kindId)); // Urteil 1220 B2: Kind/Stand nicht ladbar = Frische unbekannt → neutral zur Reisekarte, nie vorher.ziel
+    if (ohne && ohne(s)) return setze(v);
     if (vorher && ['alt', 'nichts'].includes(s.art)) return setze(v); // ohne Stände der Karte: das Ziel vom Server (vorher) ist besser als der alte Rückfall
     setze(s);
-  }).catch(() => setze(v));
+  }).catch(() => setze(lernNeutral(kindId)));
   return a;
 }
+// Urteil 1230/4: Themen-Chips (Lehrplan, Meine Route) dürfen nie überlaufen – unabhängig von Schrift und Silbentrennung (Chromium Headless Shell
+// trennt z. B. nicht). Normal trennt der Browser mit hyphens: auto; ragt ein Chip trotzdem über, bekommt er „lr-eng“ = Umbruch auch mitten im Wort.
+let lernChipsT = 0;
+function lernChipsEinpassen() {
+  lernChipsT = 0;
+  for (const c of document.querySelectorAll('.mx-chip:not(.lr-eng)')) if (c.getClientRects().length && c.scrollWidth > c.clientWidth + 1) c.classList.add('lr-eng');
+}
+const lernChipsSpaeter = () => { if (!lernChipsT) lernChipsT = requestAnimationFrame(lernChipsEinpassen); };
+new MutationObserver(() => { if (document.querySelector('.mx-chip')) lernChipsSpaeter(); }).observe(document.documentElement, { childList: true, subtree: true });
+addEventListener('resize', () => { document.querySelectorAll('.mx-chip.lr-eng').forEach((c) => c.classList.remove('lr-eng')); lernChipsSpaeter(); });
+document.fonts?.addEventListener?.('loadingdone', () => { document.querySelectorAll('.mx-chip.lr-eng').forEach((c) => c.classList.remove('lr-eng')); lernChipsSpaeter(); });
 // Lehrer/Eltern (WK F3, Ergänzung): Name eines Flugs wie auf der Reisekarte des Kindes – Land, bei einer Etappe „Land · Stadt“;
 // alt (alter Ortsname) nur, wenn die Karte keinen Namen liefert. Einheit → Thema aus schule_uebersicht (gemerkt).
 const lernEinheitThema = new Map();
@@ -800,14 +999,21 @@ const lernEtappenStadt = (kindId, themaId, nr, alt = '') => { const f = lernRkFl
 // nach der neuen ankommen und Namen und Stände (lernRkFlugVon) auf den alten Stand zurücksetzen.
 const lernReiseKarteNr = new Map(); // Kind → { abruf, gemerkt, stand }
 const lernRkNr = (k) => { if (!lernReiseKarteNr.has(k)) lernReiseKarteNr.set(k, { abruf: 0, gemerkt: 0, stand: 0 }); return lernReiseKarteNr.get(k); };
-function lernReiseKarte(kindId) {
+const lernReiseKarteZeit = new Map(); // 1175: Kind → Zeitpunkt der gemerkten Antwort (Eingang)
+const lernReiseKarteAlter = (k) => (lernReiseKarteSpeicher.has(k) && lernReiseKarteZeit.has(k) ? Date.now() - lernReiseKarteZeit.get(k) : 0);
+function lernReiseKarte(kindId, { maxAlter = 0, versuch = 0 } = {}) {
+  lernSitzungPruefen(); // TEMPO: nach Abmelden/anderem Zugang keine Karte der alten Sitzung
+  if (maxAlter && lernReiseKarteAlter(kindId) > maxAlter) lernReiseKarteSpeicher.delete(kindId); // zu alt: frisch holen (die alte bleibt als lernReiseKarteAlt)
   if (!lernReiseKarteSpeicher.has(kindId)) {
     const t0 = performance.now(); const z = lernRkNr(kindId); const nr = ++z.abruf, stand = z.stand;
     const p = lernCallNetz('schule_reise_karte', { lernender_id: kindId }).then((r) => {
-      if (r) { r._ladezeit = Math.round(performance.now() - t0); if (stand === z.stand && nr > z.gemerkt) { z.gemerkt = nr; lernReiseKarteAlt.set(kindId, r); } }
+      // 1199: Während des Abrufs geändert (Landung, Plan …) → diese Antwort ist überholt: nicht ausliefern, frisch holen (Budget wie lernCall)
+      if (stand !== z.stand) { if (versuch + 1 < LERN_VERSUCHE) return lernReiseKarte(kindId, { versuch: versuch + 1 }); throw lernVeraltet(); }
+      if (r) { r._ladezeit = Math.round(performance.now() - t0); if (nr > z.gemerkt) { z.gemerkt = nr; lernReiseKarteAlt.set(kindId, r); } else return lernReiseKarteAlt.get(kindId) || r; } // eine neuere Antwort ist schon da: die neuere
+      if (lernReiseKarteSpeicher.get(kindId) === p) lernReiseKarteZeit.set(kindId, Date.now());
       return r; })
       .catch((e) => { if (lernReiseKarteSpeicher.get(kindId) === p) lernReiseKarteSpeicher.delete(kindId); throw e; });
-    lernReiseKarteSpeicher.set(kindId, p);
+    lernReiseKarteSpeicher.set(kindId, p); lernReiseKarteZeit.delete(kindId); // Alter zählt erst ab Eingang
   }
   return lernReiseKarteSpeicher.get(kindId);
 }
@@ -826,10 +1032,11 @@ async function viewStationen(arg) {
   setChrome('Expeditionen', { back: true, showTabs: false });
   const live = viewGuard();
   loading();
+  const karteP = Number(arg) ? lernReiseKarte(Number(arg)).catch(() => null) : null; // TEMPO: Karte gleichzeitig mit Übersicht/Konto
   const d = await lernLadeKind(arg);
   if (!d || !live()) return;
   const { kind } = d;
-  const karte = await lernReiseKarte(kind.id).catch(() => null);
+  const karte = await (karteP || lernReiseKarte(kind.id).catch(() => null));
   if (!live()) return;
   const gesamt = lernExGesamt(d); const k = lernExGeschafftZahl(d);
   const zuX = new Map((d.expeditionen || []).map((x) => [x.schluessel, x]));
@@ -1020,9 +1227,10 @@ async function viewLernen() {
   const meldung = el('p', { class: 'small muted', role: 'status' });
   const entscheide = async (id, status) => { try { await lernCall('schule_einloesung_entscheiden', { id, status }); render(); } catch (err) { meldung.textContent = err.message; } };
   // I-2: auf der Leitungs-Startseite stehen die Wünsche als blaue Einträge in „Zu tun“; der Kasten bleibt nur für die Seite ohne Leitung
+  // LS: Knöpfe mit eindeutigem Namen (mehrere Wünsche stehen untereinander)
   const wuensche = offeneWuensche.map((x) => ({ text: `${x.kind} möchte „${x.titel}“ einlösen (${lernZahl(x.sterne)} Sterne)`,
-    knoepfe: [el('button', { type: 'button', class: 'primary', onclick: () => entscheide(x.id, 'bestaetigt') }, 'Bestätigen'),
-      el('button', { type: 'button', class: 'secondary', onclick: () => entscheide(x.id, 'abgelehnt') }, 'Ablehnen')] }));
+    knoepfe: [el('button', { type: 'button', class: 'primary', 'aria-label': `Bestätigen: ${x.kind} – ${x.titel}`, onclick: () => entscheide(x.id, 'bestaetigt') }, 'Bestätigen'),
+      el('button', { type: 'button', class: 'secondary', 'aria-label': `Ablehnen: ${x.kind} – ${x.titel}`, onclick: () => entscheide(x.id, 'abgelehnt') }, 'Ablehnen')] }));
   const wartet = offeneWuensche.length ? el('section', { class: 'card lern-wartet' }, el('p', { class: 'eyebrow' }, 'WARTET AUF DICH'),
     ...offeneWuensche.map((x) => el('div', { class: 'lern-wunsch' }, el('span', {}, el('b', {}, x.kind), ` möchte „${x.titel}“ einlösen (${lernZahl(x.sterne)} Sterne)`),
       el('div', { class: 'row' }, el('button', { type: 'button', class: 'primary', onclick: () => entscheide(x.id, 'bestaetigt') }, 'Bestätigen'),
@@ -1038,32 +1246,79 @@ async function viewLernen() {
       eltern ? lernElternBereich(eltern, { ohneWuensche: true }) : null, weitere].filter(Boolean));
     return;
   }
-  // LA-1/LA-2: Startseite „Was ist los?“ – Zu tun · Kinder-Tabelle · Nachschlagen
+  // LS (Entwurf lehrer-start/entwurf1): Startseite „Was ist los?“ – Zu tun · Die Kinder (eine Kachel je Kind) · Nachschlagen · Verwalten
+  // Abrufe je Kind (gleichzeitig): schule_lernstand (gemerkt, LERN_MERKEN) und schule_wackelt_analyse (Zahl offener Fehler nach „Was wackelt“, WW-S3).
+  // Die Analyse-Antwort wird für die Seite „Was wackelt“ desselben Kindes einmal hinterlegt (lernVorabSetzen) – ein Tipp auf „n Fehler offen ›“ lädt sie nicht noch einmal.
   const echte = (u.lernende || []).filter((k) => !k.ist_test);
-  const lsAlle = await Promise.all(echte.map((k) => lernCall('schule_lernstand', { lernender_id: k.id }).catch(() => null)));
+  const wwTage = lernWwZeit;
+  const stand0 = lernStand, tok0 = lernSpeicherToken; // 1199: Stand beim Abruf (nicht beim Hinterlegen)
+  const [lsAlle, wwAlle] = await Promise.all([Promise.all(echte.map((k) => lernCall('schule_lernstand', { lernender_id: k.id }).catch(() => null))),
+    Promise.all(echte.map((k) => lernWwHolen(k.id, { tage: wwTage })))]);
   if (!live()) return;
-  const lagen = new Map(echte.map((k, i) => [k.id, lernKindLage(u, k, lsAlle[i])]));
-  const nachschlagen = el('nav', { class: 'lern-nachschlagen', 'aria-label': 'Nachschlagen' }, el('span', { class: 'eyebrow' }, 'NACHSCHLAGEN'),
-    el('a', { href: '#/lehrplan' }, 'Lehrplan'), el('a', { href: '#/expeditionen' }, 'Expeditionen'),
-    el('a', { href: '#/lernauftraege' }, 'Meine Aufträge' + (offen ? ` (${offen} offen)` : '')), el('a', { href: '#/info' }, 'So funktioniert’s'));
-  const verwalten = [...testkinder.map((k) => el('a', { href: `#/reise/${k.id}` }, `${k.name} (zum Ausprobieren)`)),
-    eltern ? el('a', { href: '#/zugaenge' }, 'Zugänge') : null,
-    !seite ? el('a', { href: 'lernen/', target: '_blank', rel: 'noopener' }, 'Eigene Lernen-Seite ↗') : null].filter(Boolean);
+  echte.forEach((k, i) => { if (wwAlle[i].art === 'ok') lernVorabSetzen('schule_wackelt_analyse', { lernender_id: k.id, tage: wwTage }, wwAlle[i].r, { stand: stand0, token: tok0 }); });
+  const lagen = new Map(echte.map((k, i) => [k.id, { ...lernKindLage(u, k, lsAlle[i]), ww: lernLsFehler(wwAlle[i]) }]));
+  const neueAntworten = (rm?.rueckmeldungen || []).filter((r) => r.antwort && r.status !== 'offen' && (!r.am || lernTageSeit(r.beantwortet_am || r.am) <= 7));
+  const nachschlagen = lernLsLinks('Nachschlagen', 'lern-nachschlagen lst-nach', [['#/lehrplan', 'Lehrplan', 'Themen Klasse 5–10, Fahrplan'],
+    ['#/regeln', 'Regeln', 'Regel-Universum, Blätter für Eltern'], ['#/expeditionen', 'Expeditionen', 'in mehreren Schritten lösen'], // RU-App: Regeln (lernen-regeln.js)
+    ['#/lernauftraege', 'Meine Aufträge', [offen ? `${offen} offen` : 'keiner offen', neueAntworten.length ? `${neueAntworten.length} ${neueAntworten.length === 1 ? 'neue Antwort' : 'neue Antworten'}` : ''].filter(Boolean).join(', ')],
+    ['#/info', 'So funktioniert’s', 'Erste Schritte, Begriffe']]);
+  const verwalten = [...testkinder.map((k) => [`#/reise/${k.id}`, k.name, 'zum Ausprobieren']),
+    eltern ? ['#/zugaenge', 'Zugänge', 'Codes der Kinder'] : null,
+    eltern && lernAdventFenster() ? ['#/adventeltern', 'Adventskalender', 'Türchen, Gutscheine, Krampus'] : null, // Advent: nur im Fenster verlinkt (Seite selbst geht immer)
+  ].filter(Boolean);
+  const eigeneSeite = !seite ? el('a', { class: 'lst-kopf-link', href: 'lernen/', target: '_blank', rel: 'noopener' }, 'Eigene Lernen-Seite ↗') : null;
   lernErsetze(main, ...[
-    // I-2: Kopf in einer Zeile (Überschrift links, „So funktioniert’s“ rechts) – damit die Kinder-Tabelle auch auf dem Rechner ohne Rollen sichtbar ist
-    el('section', { class: 'lern-neu lern-was-ist-los' }, el('h1', { class: 'lern-h-start' }, 'Was ist los?'), lernInfoLink()),
-    lernZuTun(echte, lagen, rm, wuensche, meldung),
-    echte.length ? lernKinderTabelle(u, echte, lagen) : el('p', { class: 'card muted' }, 'Kein Kind freigeschaltet.'),
-    nachschlagen,
-    verwalten.length ? el('nav', { class: 'lern-nachschlagen lern-verwalten', 'aria-label': 'Verwalten' }, el('span', { class: 'eyebrow' }, 'VERWALTEN'), ...verwalten) : null,
-    eltern ? lernElternBereich(eltern, { ohneWuensche: true }) : null,
+    el('div', { class: 'lst' },
+      // I-2: Kopf in einer Zeile (Überschrift links, „So funktioniert’s“ rechts)
+      el('section', { class: 'lern-neu lern-was-ist-los' }, el('h1', { class: 'lern-h-start' }, 'Was ist los?'), lernInfoLink()),
+      lernZuTun(echte, lagen, neueAntworten, wuensche, meldung),
+      echte.length ? lernKinderKacheln(u, echte, lagen) : el('p', { class: 'card muted' }, 'Kein Kind freigeschaltet.'),
+      el('div', { class: 'lst-unten' }, nachschlagen, verwalten.length || eigeneSeite ? lernLsLinks('Verwalten', 'lern-verwalten lst-verw', verwalten, eigeneSeite) : null)),
+    eltern && LERN_BELOHNUNGEN_AN ? lernElternBereich(eltern, { ohneWuensche: true }) : null, // Belohnungen vorerst ausgeblendet (Schalter oben)
     weitere].filter(Boolean));
+}
+// LS: Karte mit Links und kurzer Erklärung (Nachschlagen in drei Spalten, Verwalten schmal). Der Link trägt nur den Namen; die Erklärung ist seine Beschreibung,
+// die ganze Zeile ist Tippfläche (::after des Links).
+let lernLsNr = 0;
+function lernLsLinks(titel, klasse, eintraege, kopfLink = null) {
+  const id = 'lst-h-' + (++lernLsNr);
+  return el('nav', { class: 'card lst-karte ' + klasse, 'aria-labelledby': id }, el('div', { class: 'lst-karte-kopf' }, el('h2', { class: 'lst-karte-h', id }, titel), kopfLink),
+    el('ul', { class: 'lst-links' }, ...eintraege.map(([href, name, erkl, neu]) => { const eid = 'lst-e-' + (++lernLsNr);
+      return el('li', {}, el('a', { href, ...(neu ? { target: '_blank', rel: 'noopener' } : {}), ...(erkl ? { 'aria-describedby': eid } : {}) }, name),
+        erkl ? el('span', { class: 'lst-erkl', id: eid }, erkl) : null); })));
+}
+// LS: offene Fehler je Kind. Neue Zählung („Was wackelt“, schule_wackelt_analyse mit stand ≥ 3) – sonst null (dann die bisherige Quelle: wackelnde Etappen aus schule_lernstand).
+// „am meisten bei …“: das Thema mit den meisten offenen Fehlern aus derselben Antwort (auswertung.themen, nach offen sortiert) – kein Zusatzabruf.
+function lernLsFehler(ww) {
+  if (ww?.art !== 'ok') return null;
+  const r = ww.r; const n = Number(r.offen_zahl) || 0;
+  const top = n ? (r.auswertung?.themen || []).filter((t) => Number(t.offen) > 0).sort((a, b) => Number(b.offen) - Number(a.offen))[0] : null;
+  return { n, tage: r.tage, meist: top ? lernWwThName(top) : null };
 }
 
 // ---------- Bau-Auftrag LA (18.11.): Lehrer-Aufbau ----------
 // Rolle der Anmeldung: Lern-Seite kennt sie (schule_ich); die ganze App ist Eltern-Zugang des Nutzers.
 // „Lernen starten“ bleibt für Eltern (die Kinder kommen über den Eltern-Zugang auf ihre Abflugtafel), entfällt für Lehrer.
 const lernRolle = () => (typeof lernIch !== 'undefined' && lernIch?.rolle) || 'eltern';
+// Fehlerseite des Lernbereichs (app.js und lernen/schule.js): verständlicher Satz und „Nochmal versuchen“. Der technische Text (oft englisch, z. B.
+// „Cannot read properties of undefined …“) steht nur zugeklappt unter „Einzelheiten“ – und für die Rolle Kind gar nicht.
+// Rechte-Sperre (Server: „Nur Eltern“, „Nur Eltern/Lehrer“, „Kein Zugriff auf diesen Lernenden“) ist keine Netzstörung: eigene ruhige Meldung,
+// kein „Nochmal versuchen“ (es käme dieselbe Antwort), dafür ein Weg zurück. Gilt für jede Seite, deren Abruf so abgewiesen wird (zentrale Stelle).
+const LERN_RECHT = [[/^Nur Eltern$/, 'Diese Seite ist nur für Eltern.'], [/^Nur Eltern\/Lehrer$/, 'Diese Seite ist nur für Eltern und Lehrer.'],
+  [/^Kein Zugriff auf diese[nr]? /, 'Auf diese Seite hast du keinen Zugriff.']];
+const lernRechtText = (e) => { const m = String(e?.message || e || '').trim(); return (LERN_RECHT.find(([re]) => re.test(m)) || [])[1] || null; };
+function lernFehlerSeite(e, nochmal) {
+  const technik = String(e?.message || e || '').trim();
+  const recht = lernRechtText(e);
+  if (recht) { const kind = lernRolle() === 'kind' && typeof lernIch !== 'undefined' && lernIch?.lernender_id;
+    return el('div', { class: 'card lern-fehlerseite lern-rechtseite', role: 'status' }, el('h2', {}, recht),
+      el('p', {}, kind ? 'Hier geht es zurück zu deiner Lernreise.' : 'Die anderen Seiten von „Lernen Schule“ stehen dir offen.'),
+      el('a', { class: 'btn secondary', href: kind ? `#/reise/${lernIch.lernender_id}` : '#/lernen' }, kind ? 'Zur Lernreise' : 'Zur Startseite')); }
+  return el('div', { class: 'card lern-fehlerseite', role: 'alert' }, el('h2', {}, 'Das hat gerade nicht geklappt.'),
+    el('p', {}, 'Prüfe das Internet und versuch es nochmal.'),
+    el('button', { type: 'button', class: 'primary', onclick: nochmal }, 'Nochmal versuchen'),
+    technik && lernRolle() !== 'kind' ? el('details', { class: 'lern-fehler-einzelheiten' }, el('summary', {}, 'Einzelheiten'), el('p', { class: 'small muted' }, technik)) : null);
+}
 const lernTag = (t) => new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' });
 const lernTageSeit = (datum) => { if (!datum) return null; const h = new Date(); h.setHours(0, 0, 0, 0); const d = new Date(String(datum).slice(0, 10) + 'T00:00:00'); return Math.round((h - d) / 864e5); };
 // „wackelt“ (wie bisher auf „Was wackelt?“): mindestens 3 falsche, mehr falsche als richtige – oder wieder geöffnet (H1)
@@ -1104,58 +1359,113 @@ function lernStandZellen(u, k) {
     if (y.sa === 'ib_myp' && !kl) return { y, sa: y.sa, text: '– (ab Kl. 6)', lang: 'noch kein MYP-Jahr', pz: null }; // I-8: kurz in Tabelle und Karten
     return { y, sa: y.sa, text: y.sa === 'ib_myp' ? y.label(kl) : 'Kl. ' + kl, pz: c.n ? lernPz(c.f, c.n) : null, f: c.f, n: c.n, eigen: y.sa === (k.schulart || 'gym_by') }; });
 }
-// LA-2 „Zu tun“: rot (seit 3 Tagen kein Lerntag, Rückreise) → gelb (Etappe wackelt, noch nicht besprochen) → blau (neue Antwort auf einen Auftrag)
+// LA-2/LS „Zu tun“: rot (seit 3 Tagen kein Lerntag, Rückreise) → gelb (Fehler offen nach „Was wackelt“; ohne neue Zählung: Etappe wackelt, noch nicht besprochen)
+// → blau (Wunsch einlösen, neue Antwort auf einen Auftrag). Höchstens 4 Zeilen sichtbar, der Rest hinter „n weitere“. Rechts je Zeile das Ziel.
 // I-4: Reisewörter beim ersten Vorkommen klein erklären
 const LERN_WORT = { rueckreise: 'Wiederholung nach nicht bestandenem Nachtest', etappe: 'Lernschritt', flug: 'Thema', bordkarte: 'Aufgabe' };
 const lernErklaert = (wort, art) => el('span', { class: 'lern-wort' }, wort, el('small', { class: 'lern-wort-erkl' }, ` (${LERN_WORT[art]})`));
-function lernZuTun(kinder, lagen, rm, wuensche = [], meldung = null) {
-  const eintraege = [];
+const LERN_LS_ZEILEN = 4;
+function lernZuTun(kinder, lagen, neu = [], wuensche = [], meldung = null) {
+  const eintraege = []; // [Farbe, Text, Adresse, Ziel, Knöpfe]
   for (const k of kinder) { const l = lagen.get(k.id);
-    if (lernLerntAmpel(l) === 'rot') eintraege.push(['rot', `${k.name}: ${l.seit === null ? 'kein Lerntag in den letzten 4 Wochen' : `seit ${l.seit} Tagen kein Lerntag`}${l.seit !== null && lernSeitOhnePause(l) !== l.seit ? ` (ohne Pausentage: ${lernSeitOhnePause(l)})` : ''}`, `#/kind/${k.id}-ueberblick`]);
-    for (const o of l.rueck) eintraege.push(['rot', [`${k.name}: `, lernErklaert(`Rückreise ${o}`, 'rueckreise')], `#/kind/${k.id}-lehrplan`]); }
-  for (const k of kinder) for (const x of lagen.get(k.id).offen) eintraege.push(['gelb', `${k.name}: „${x.titel}“ wackelt (${x.falsch} falsch)`, `#/kind/${k.id}-wackelt-${x.einheit_id}.${x.lernziel}`]);
-  const neu = (rm?.rueckmeldungen || []).filter((r) => r.antwort && r.status !== 'offen' && (!r.am || lernTageSeit(r.beantwortet_am || r.am) <= 7));
-  for (const w of wuensche) eintraege.push(['blau', w.text, null, w.knoepfe]); // I-2: Belohnung einlösen
-  if (neu.length) eintraege.push(['blau', neu.length === 1 ? `Neue Antwort auf euren Auftrag: ${neu[0].flug || neu[0].ort || 'Allgemein'}` : `${neu.length} neue Antworten auf eure Aufträge`, '#/lernauftraege']);
+    if (lernLerntAmpel(l) === 'rot') eintraege.push(['rot', `${k.name}: ${l.seit === null ? 'kein Lerntag in den letzten 4 Wochen' : `seit ${l.seit} Tagen kein Lerntag`}${l.seit !== null && lernSeitOhnePause(l) !== l.seit ? ` (ohne Pausentage: ${lernSeitOhnePause(l)})` : ''}`, `#/kind/${k.id}-ueberblick`, 'Überblick']);
+    for (const o of l.rueck) eintraege.push(['rot', [`${k.name}: `, lernErklaert(`Rückreise ${o}`, 'rueckreise')], `#/kind/${k.id}-lehrplan`, 'Lehrplan']); }
+  for (const k of kinder) { const l = lagen.get(k.id);
+    if (l.ww) { if (l.ww.n) eintraege.push(['gelb', `${k.name}: ${l.ww.n} Fehler offen${l.ww.n >= 2 && l.ww.meist ? ` – am meisten bei ${l.ww.meist}` : ''}`, `#/kind/${k.id}-wackelt`, 'Was wackelt']); }
+    else for (const x of l.offen) eintraege.push(['gelb', `${k.name}: „${x.titel}“ wackelt (${x.falsch} falsch)`, `#/kind/${k.id}-wackelt-${x.einheit_id}.${x.lernziel}`, 'Was wackelt']); }
+  for (const w of wuensche) eintraege.push(['blau', w.text, null, null, w.knoepfe]); // I-2: Belohnung einlösen
+  if (neu.length) eintraege.push(['blau', neu.length === 1 ? `Neue Antwort auf euren Auftrag: ${neu[0].flug || neu[0].ort || 'Allgemein'}` : `${neu.length} neue Antworten auf eure Aufträge`, '#/lernauftraege', 'Aufträge']);
   const kannPause = kinder.some((k) => Array.isArray(lagen.get(k.id)?.ls?.pausen));
-  return el('section', { class: 'card lern-zutun', 'aria-label': 'Zu tun' },
-    el('div', { class: 'lern-zutun-kopf' }, el('h2', {}, 'Zu tun'),
-      kannPause ? el('button', { type: 'button', class: 'lern-einstellen lern-pause-knopf', onclick: () => lernPauseBlatt(kinder) }, '+ Reisetag eintragen') : null),
-    eintraege.length ? el('ul', { class: 'lern-zutun-liste' }, ...eintraege.map(([f, t, h, knoepfe]) => el('li', { class: 'zt-' + f + (knoepfe ? ' zt-wunsch' : '') },
-      knoepfe ? el('div', { class: 'zt-zeile' }, el('i', { class: 'zt-punkt', 'aria-hidden': 'true' }), el('span', {}, t), el('span', { class: 'zt-knoepfe' }, ...knoepfe))
-        : el('a', { href: h }, el('i', { class: 'zt-punkt', 'aria-hidden': 'true' }), el('span', {}, ...[t].flat()), el('span', { class: 'zt-pfeil', 'aria-hidden': 'true' }, '›')))))
-      : el('p', { class: 'lern-zutun-ruhig' }, 'Alles ruhig.'), meldung && wuensche.length ? meldung : null);
+  const mehr = eintraege.length - LERN_LS_ZEILEN;
+  const zeilen = eintraege.map(([f, t, h, ziel, knoepfe], i) => el('li', { class: 'zt-' + f + (knoepfe ? ' zt-wunsch' : ''), hidden: i >= LERN_LS_ZEILEN && mehr > 0 ? true : null },
+    knoepfe ? el('div', { class: 'lst-zt-z' }, el('i', { class: 'zt-punkt', 'aria-hidden': 'true' }), el('span', { class: 'lst-zt-text' }, ...[t].flat()), el('span', { class: 'zt-knoepfe' }, ...knoepfe))
+      : el('a', { class: 'lst-zt-z', href: h }, el('i', { class: 'zt-punkt', 'aria-hidden': 'true' }), el('span', { class: 'lst-zt-text' }, ...[t].flat()),
+        el('span', { class: 'lst-zt-ziel' }, ziel, el('span', { 'aria-hidden': 'true' }, ' ›')))));
+  const mehrKnopf = mehr > 0 ? el('button', { type: 'button', class: 'lst-zt-mehr', 'aria-expanded': 'false', 'aria-controls': 'lst-zt-liste', onclick: (ev) => { const auf = ev.currentTarget.getAttribute('aria-expanded') !== 'true';
+    zeilen.slice(LERN_LS_ZEILEN).forEach((z) => { z.hidden = !auf; }); ev.currentTarget.setAttribute('aria-expanded', String(auf)); ev.currentTarget.firstChild.textContent = auf ? 'weniger zeigen' : `${mehr} weitere`; } },
+    `${mehr} weitere`, el('span', { 'aria-hidden': 'true' }, ' ▾')) : null;
+  return el('section', { class: 'lern-zutun lst-teil', 'aria-labelledby': 'lst-h-zutun' },
+    el('div', { class: 'lst-teil-kopf lern-zutun-kopf' }, el('h2', { id: 'lst-h-zutun' }, 'Zu tun'), eintraege.length ? el('span', { class: 'lst-zahl' }, `${eintraege.length} ${eintraege.length === 1 ? 'Punkt' : 'Punkte'}`) : null,
+      mehrKnopf, // im Kopf statt einer eigenen Zeile unter der Karte (spart eine Zeile: 1440 × 900 ohne Rollen)
+      kannPause ? el('button', { type: 'button', class: 'lst-klein lern-pause-knopf', onclick: () => lernPauseBlatt(kinder) }, '+ Reisetag eintragen') : null),
+    el('div', { class: 'card lst-karte lst-zt-karte' },
+      eintraege.length ? el('ul', { class: 'lern-zutun-liste lst-zt', id: 'lst-zt-liste' }, ...zeilen) : el('p', { class: 'lern-zutun-ruhig' }, 'Alles ruhig – heute ist nichts zu tun.')),
+    meldung && wuensche.length ? meldung : null);
 }
-// LA-2 Kinder-Tabelle (ab 560 px) bzw. je Kind eine kompakte Karte (Handy) – dieselben Felder
-function lernKinderTabelle(u, kinder, lagen) {
+// LS „Die Kinder“: eine Kachel je Kind (zwei nebeneinander ab 900 px). Kopf: Name (→ Seite des Kindes), Schulart · Klasse, „Lernen starten“ (nur Eltern), „Einstellen“.
+// Fünf Zeilen: Diese Woche · Aufgaben · Gerade dran · Was wackelt · Schuljahr (Entwurf lehrer-start/entwurf1, umsetzung1.md Abschnitt 2 und 3).
+const LERN_WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+function lernLsWoche(l) {
+  const heute = new Date(); heute.setHours(12, 0, 0, 0);
+  const gelernt = new Set((l.ls?.lerntage || []).map((x) => String(x).slice(0, 10)));
+  const inPause = (tag) => (l.pausen || []).some((p) => String(p.von).slice(0, 10) <= tag && tag <= String(p.bis).slice(0, 10));
+  const tage = [6, 5, 4, 3, 2, 1, 0].map((n) => { const d = new Date(heute.getTime() - n * 864e5); const iso = lernIso(d);
+    return { n, iso, wt: LERN_WT[d.getDay()], datum: `${d.getDate()}.${d.getMonth() + 1}.`, art: gelernt.has(iso) ? 'voll' : inPause(iso) ? 'pause' : 'leer' }; });
+  const wort = { voll: 'Lerntag', pause: 'Reisetag oder Pause', leer: 'kein Lerntag' };
+  const alt = 'Letzte 7 Tage: ' + tage.map((t) => `${t.n === 0 ? 'heute, ' : ''}${t.wt} ${t.datum} ${t.n === 0 && t.art === 'leer' ? 'noch kein Lerntag' : wort[t.art]}`).join('; ');
+  const vorwoche = (l.ls?.lerntage || []).filter((x) => { const s = lernTageSeit(x); return s >= 7 && s < 14; }).length;
+  const zuletzt = l.seit === null ? null : l.seit === 0 ? 'heute' : l.seit === 1 ? 'gestern' : `vor ${l.seit} Tagen`;
+  return [el('span', { class: 'lst-punkte', role: 'img', 'aria-label': alt }, ...tage.map((t) => el('i', { class: 'lst-p-' + t.art + (t.n === 0 ? ' lst-p-heute' : '') }))),
+    el('span', { class: 'lst-wert' }, l.pause ? [lernLerntText(l), ' · '] : null,
+      l.seit === null ? 'kein Lerntag in 4 Wochen' : [el('b', {}, String(l.woche)), ` ${l.woche === 1 ? 'Lerntag' : 'Lerntage'} · zuletzt ${zuletzt}`], ` · Vorwoche ${vorwoche}`)];
+}
+function lernLsAufgaben(l) {
+  const w = l.w || {}; const a = Number(w.aufgaben) || 0;
+  if (!a) return el('span', { class: 'lst-leise' }, 'keine Bordkarten in den letzten 7 Tagen');
+  const pz = lernPz(Number(w.richtig) || 0, a); const tipp = Number(w.mit_tipp) || 0;
+  return [el('span', { class: 'lst-wert' }, el('b', {}, String(a)), ' gelöst · ', el('b', {}, `${pz} %`), ' richtig'),
+    el('span', { class: 'lst-balken lst-rf', 'aria-hidden': 'true' }, el('i', { class: 'r', style: `width:${pz}%` }), el('i', { class: 'f', style: `width:${100 - pz}%` })),
+    tipp ? el('span', { class: 'lst-leise' }, `${tipp}× mit Tipp`) : null];
+}
+// Gerade dran: Thema (nächster Flug der Lernreise) · Lernkarte (erste nicht gelandete aus schule_lernstand) · „Karte n/m“
+function lernLsDran(u, k, l) {
+  const n = lernReiseDaten(u, k.id)?.naechste;
+  if (!n) return el('span', { class: 'lst-leise' }, 'gerade nichts offen');
+  const ks = (l.ls?.einheiten || []).find((e) => e.einheit_id === n.id)?.karten || [];
+  const i = ks.findIndex((x) => !x.sitzt); const karte = i >= 0 ? ks[i] : null;
+  const text = karte ? `${n.titel} · ${karte.titel}` : n.titel;
+  const nr = karte ? `Karte ${i + 1}/${ks.length}` : n.n ? `Karte ${Math.min(n.fertig + 1, n.n)}/${n.n}` : '';
+  return [el('span', { class: 'lst-dran', title: text }, text), nr ? el('span', { class: 'lst-leise lst-nr' }, nr) : null];
+}
+function lernLsWackelt(k, l) {
+  const n = l.ww ? l.ww.n : l.offen.length;
+  const text = !n ? 'nichts offen ✓' : l.ww ? `${n} Fehler offen` : `${n} ${n === 1 ? 'Etappe wackelt' : 'Etappen wackeln'}`;
+  return [el('a', { class: 'lst-ww ' + (n ? 'lst-ww-offen' : 'lst-ww-ok'), href: `#/kind/${k.id}-wackelt`, 'aria-label': `Was wackelt bei ${k.name}: ${text.replace(' ✓', '')}`,
+    title: l.ww?.tage ? `in den letzten ${l.ww.tage} Tagen` : l.ww ? 'insgesamt' : null }, text, n ? el('span', { 'aria-hidden': 'true' }, '›') : null),
+    l.rueck.length ? el('span', { class: 'lst-rueck', title: LERN_WORT.rueckreise }, `· Rückreise ${l.rueck.join(', ')}`) : null]; // Erklärung steht schon in „Zu tun“
+}
+// Schuljahr: Prozent der eigenen Schulart (wie „Stand“ auf der Seite des Kindes: schuljahr_stand des Servers, sonst gelandete Flüge der Stufe), „andere Schularten“ aufklappbar
+function lernLsSchuljahr(u, k) {
+  if (!k.klasse) return el('span', { class: 'lst-leise' }, 'Klasse nicht gesetzt – „Einstellen“');
+  const sa = k.schulart || 'gym_by'; const y = LERN_SYS.find((s) => s.sa === sa) || LERN_SYS[0];
+  const zellen = lernStandZellen(u, k); const z = zellen.find((x) => x.sa === sa) || zellen[0];
+  const stufe = lernStufe(k, sa); const ring = stufe ? lernLwRingAusStand(k.schuljahr_stand, sa, sa === 'ib_myp' ? stufe + 5 : stufe) : null;
+  const pz = ring && ring.pz !== null && ring.pz !== undefined ? Math.round(Number(ring.pz)) : z.pz;
+  const wo = sa === 'ib_myp' ? (stufe ? y.label(stufe) : 'noch kein MYP-Jahr') : `Klasse ${stufe || k.klasse}`;
+  const andere = zellen.filter((x) => x.sa !== sa).map((x) => (x.lang ? 'IB MYP: ab Kl. 6' : `${x.y.sa === 'ib_myp' ? 'IB' : x.y.name} ${x.text}: ${x.pz === null ? '–' : x.pz + ' %'}`)).join(' · ');
+  return [el('span', { class: 'lst-wert' }, pz === null || pz === undefined ? `${wo}: noch keine Themen` : [el('b', {}, `${pz} %`), ` von ${wo} gelandet`]),
+    pz === null || pz === undefined ? null : el('span', { class: 'lst-balken lst-sj', 'aria-hidden': 'true' }, el('i', { style: `width:${pz}%` })),
+    el('details', { class: 'lst-schularten' }, el('summary', {}, 'andere Schularten'), el('p', {}, andere))];
+}
+function lernKinderKacheln(u, kinder, lagen) {
   const eltern = lernRolle() === 'eltern';
-  const jetzt = (k) => { const n = lernReiseDaten(u, k.id)?.naechste; return n ? `${lernFlugName(k.id, n, n.stadt || n.ort_titel)} · ${n.titel} (${n.fertig}/${n.n})` : 'gerade nichts offen'; };
-  const wack = (l) => [l.wackelt.length ? `${l.wackelt.length} ${l.wackelt.length === 1 ? 'Etappe' : 'Etappen'}` : null, l.rueck.length ? 'Rückreise' : null].filter(Boolean).join(' · ') || '–';
-  const wackAmpel = (l) => (l.rueck.length ? 'rot' : l.offen.length ? 'gelb' : 'gruen');
-  const klasse = (k) => k.klasse ? `${{ gym_by: 'Gym', rs_by: 'RS', ib_myp: 'IB' }[k.schulart || 'gym_by'] || 'Gym'} Kl. ${k.klasse}` : 'Klasse nicht gesetzt';
-  const zelle = (z) => el('span', { class: 'lern-st-zelle' + (z.eigen ? ' eigen' : '') }, el('b', {}, z.text),
-    z.lang ? null : z.pz === null ? el('small', {}, '–') : el('small', {}, `${z.pz} %`), z.pz === null ? null : el('i', { class: 'lern-st-balken', style: `--f:${z.y.farbe}` }, el('i', { style: `width:${z.pz}%` })));
-  const einstellen = (k) => el('button', { type: 'button', class: 'lern-einstellen', 'aria-label': `${k.name} einstellen`, onclick: (ev) => { ev.preventDefault(); ev.stopPropagation(); lernEinstellenBlatt(k.id); } }, '⚙ Einstellen');
-  const starten = (k) => eltern ? el('a', { class: 'btn lern-start', href: `#/reise/${k.id}`, 'aria-label': `Lernen starten: ${k.name}`, onclick: (ev) => ev.stopPropagation() }, 'Lernen starten ›') : null;
-  const oeffne = (k) => (ev) => { if (ev.target.closest('a,button')) return; route('kind', `${k.id}-ueberblick`); };
-  const tabelle = el('table', { class: 'lern-kinder-tabelle' },
-    el('thead', {}, el('tr', {}, el('th', {}, 'Kind'), el('th', {}, 'Lernt'), el('th', {}, 'Wackelt'), ...LERN_SYS.map((y) => el('th', {}, y.kurz)), el('th', {}, 'Jetzt'), el('th', { 'aria-label': 'Lernen starten und Einstellen' }))),
-    el('tbody', {}, ...kinder.map((k) => { const l = lagen.get(k.id);
-      return el('tr', { class: 'lern-kind-zeile', onclick: oeffne(k) },
-        el('th', { scope: 'row' }, el('a', { href: `#/kind/${k.id}-ueberblick` }, el('b', {}, k.name)), el('small', {}, klasse(k))),
-        el('td', { class: 'amp-' + lernLerntAmpel(l) }, lernLerntText(l)),
-        el('td', { class: 'amp-' + wackAmpel(l) }, wack(l)),
-        ...lernStandZellen(u, k).map((z) => el('td', {}, zelle(z))),
-        el('td', { class: 'small' }, jetzt(k)),
-        el('td', { class: 'lern-zeile-zelle' }, el('div', { class: 'lern-zeile-knoepfe' }, starten(k), einstellen(k)))); })));
-  const karten = el('div', { class: 'lern-kinder-karten' }, ...kinder.map((k) => { const l = lagen.get(k.id);
-    return el('section', { class: 'card lern-kind-karte', 'aria-label': k.name, onclick: oeffne(k) },
-      el('div', { class: 'lern-kind-karte-kopf' }, el('a', { href: `#/kind/${k.id}-ueberblick` }, el('b', {}, k.name)), el('small', {}, klasse(k)), einstellen(k)),
-      el('p', { class: 'amp-' + lernLerntAmpel(l) }, el('b', {}, 'Lernt: '), lernLerntText(l)),
-      el('p', { class: 'amp-' + wackAmpel(l) }, el('b', {}, 'Wackelt: '), wack(l)),
-      el('div', { class: 'lern-kind-karte-stand' }, ...lernStandZellen(u, k).map((z) => el('span', {}, el('small', {}, z.y.kurz), zelle(z)))),
-      el('p', { class: 'small' }, el('b', {}, 'Jetzt: '), jetzt(k)), starten(k)); }));
-  return el('section', { class: 'lern-kinder', 'aria-label': 'Die Kinder' }, el('h2', {}, 'Die Kinder'), el('div', { class: 'lern-tabelle-rollen lern-kinder-breit' }, tabelle), karten);
+  const zeile = (titel, art, ...wert) => el('div', { class: 'lst-z lst-z-' + art }, el('dt', {}, titel), el('dd', {}, ...wert.flat(2)));
+  return el('section', { class: 'lern-kinder lst-teil', 'aria-labelledby': 'lst-h-kinder' },
+    el('div', { class: 'lst-teil-kopf' }, el('h2', { id: 'lst-h-kinder' }, 'Die Kinder'), el('span', { class: 'lst-zahl' }, 'Punkte = Lerntage der letzten 7 Tage, rechts heute')),
+    el('div', { class: 'lst-kacheln' }, ...kinder.map((k) => { const l = lagen.get(k.id); const hid = 'lst-kind-' + k.id;
+      return el('article', { class: 'card lst-karte lst-kind', 'aria-labelledby': hid },
+        el('div', { class: 'lst-kind-kopf' },
+          el('h3', { id: hid }, el('a', { href: `#/kind/${k.id}-ueberblick` }, k.name)),
+          el('span', { class: 'lst-kind-info' }, k.klasse ? `${LERN_SCHULART[k.schulart || 'gym_by'] || 'Gymnasium'} · Klasse ${k.klasse}` : 'Klasse nicht gesetzt'),
+          el('span', { class: 'lst-kind-knoepfe' },
+            eltern ? el('a', { class: 'lst-klein lst-haupt lern-start', href: `#/reise/${k.id}`, 'aria-label': `Lernen starten: ${k.name}` }, 'Lernen starten') : null,
+            el('button', { type: 'button', class: 'lst-klein lern-einstellen', 'aria-label': `${k.name} einstellen`, onclick: () => lernEinstellenBlatt(k.id) }, 'Einstellen'))),
+        el('dl', { class: 'lst-zeilen' },
+          zeile('Diese Woche', 'woche', lernLsWoche(l)),
+          zeile('Bordkarten', 'aufgaben', lernLsAufgaben(l)), // Reisewort statt „Aufgaben“ (Entscheidung des Nutzers 21.11.: keine „Aufgabe“ auf Eltern-/Lehrerseiten)
+          zeile('Gerade dran', 'dran', lernLsDran(u, k, l)),
+          zeile('Was wackelt', 'wackelt', lernLsWackelt(k, l)),
+          zeile('Schuljahr', 'schuljahr', lernLsSchuljahr(u, k)))); })));
 }
 // LA-1 Kind-Seite #/kind/<id>-<reiter>[-…]: Kopf (Name, Schulart/Klasse, ⚙ Einstellen, Lernreise ansehen) und 4 Reiter
 // LW-1: drei Reiter – „Lehrplan“ ersetzt „Stand“ und „Plan“ (alte Adressen -stand/-plan führen dorthin)
@@ -1239,7 +1549,11 @@ const lernLaden = () => { if (!main.classList.contains('lw-wechsel') || !main.ch
 // LZ-App: alle Anfragen eines Reiters gleichzeitig starten (die Ansicht holt sie dann aus dem Speicher)
 function lernReiterVorladen(id, reiter) {
   lernVorladen('schule_uebersicht'); lernVorladen('schule_lernstand', { lernender_id: id }); lernVorladen('schule_wackelt_lesen', { lernender_id: id });
-  if (reiter !== 'wackelt') { lernVorladen('schule_plan_lesen', { lernender_id: id }); lernVorladen('schule_lehrplan_matrix'); lernVorladen('schule_lehrplan_uebersicht'); }
+  if (reiter !== 'wackelt') { lernVorladen('schule_plan_lesen', { lernender_id: id }); lernVorladen('schule_lehrplan_matrix'); lernVorladen('schule_lehrplan_uebersicht');
+    // TEMPO: Fehlt das Kind in der Matrix (Testkind), lädt die Ansicht die Matrix mit Testkind nach – dann gleich mitstarten, wenn das schon bekannt ist
+    const gem = (a, d0) => lernSpeicher.get(lernSpeicherSchl(a, d0))?.wert;
+    const u0 = gem('schule_uebersicht', {}), m0 = gem('schule_lehrplan_matrix', {});
+    if ((u0?.lernende || []).some((c) => c.id === id && c.ist_test) || (Array.isArray(m0?.themen) && !(m0.kinder || []).some((c) => c.id === id))) lernVorladen('schule_lehrplan_matrix', { mit_testkind: true }); }
 }
 async function viewKind(arg) {
   const [idRoh, reiterRoh, ...rest] = String(arg || '').split('-');
@@ -1562,14 +1876,39 @@ function lernBelohnungFormular(meldung) {
 // WT (0.93.5): Ist die Ansicht mit der gemerkten (alten) Karte gezeichnet, steht der Hauptknopf sichtbar, aber gesperrt und ohne Stadtname da,
 // bis die frische Karte kommt (dann neu zeichnen). Kommt keine, gilt die alte und der Knopf wird frei. Gilt für Startkarte, „Gerade dran“, Abflugtafel und Einsteigen.
 const LERN_ZIEL_KNOEPFE = '.rk-start, .rk-dran, .lr-flug-jetzt, .lr-einsteigen-knopf';
-function lernZielBisFrisch(wurzel, kartePromise, karteAlt, live) {
+// 1199: Ergebnis 'fehler' (bzw. alte Karte und keine frische) gibt den alten Link NICHT frei: einmal nach 2 s neu versuchen (nochmal), dann gesperrt
+// lassen und „Nochmal versuchen“ anbieten. Knöpfe bleiben per Tastatur erreichbar (aria-disabled, Klick abgefangen); Wartezeit als Statusmeldung.
+function lernZielBisFrisch(wurzel, kartePromise, karteAlt, live, vorNeu = null, nochmal = null) {
   if (!wurzel || !kartePromise) return;
   wurzel.classList.add('lr-ziel-offen');
-  const knoepfe = [...wurzel.querySelectorAll(LERN_ZIEL_KNOEPFE)]; knoepfe.forEach((k) => { k.setAttribute('aria-disabled', 'true'); k.setAttribute('tabindex', '-1'); });
+  const markiere = () => wurzel.querySelectorAll(LERN_ZIEL_KNOEPFE).forEach((k) => { if (wurzel.classList.contains('lr-ziel-offen')) k.setAttribute('aria-disabled', 'true'); });
+  markiere(); const beob = new MutationObserver(markiere); beob.observe(wurzel, { childList: true, subtree: true }); // neu gezeichnete Knöpfe (Seite, Blatt) ebenso
+  lernAnsage('Der nächste Schritt wird geladen …');
   const sperre = (ev) => { if (wurzel.classList.contains('lr-ziel-offen') && ev.target.closest?.(LERN_ZIEL_KNOEPFE)) { ev.preventDefault(); ev.stopImmediatePropagation(); } };
   wurzel.addEventListener('click', sperre, true);
-  const frei = () => { wurzel.classList.remove('lr-ziel-offen'); knoepfe.forEach((k) => { k.removeAttribute('aria-disabled'); k.removeAttribute('tabindex'); }); };
-  kartePromise.then((k2) => { if (!live()) return; if (k2 && k2 !== karteAlt) render(); else frei(); }, () => { if (live()) frei(); });
+  const frei = () => { beob.disconnect(); wurzel.classList.remove('lr-ziel-offen'); wurzel.querySelectorAll(LERN_ZIEL_KNOEPFE).forEach((k) => { k.removeAttribute('aria-disabled'); }); lernAnsage('Der nächste Schritt ist bereit.'); };
+  const haengt = () => { // alter Stand, Aktualisierung fehlgeschlagen: nicht freigeben
+    wurzel.querySelector('.lr-ziel-fehler')?.remove();
+    const m = el('div', { class: 'lr-ziel-fehler', role: 'status' }, el('p', {}, 'Der aktuelle Stand konnte nicht geladen werden.'),
+      el('button', { type: 'button', class: 'lr-knopf-zweit', onclick: () => render() }, 'Nochmal versuchen'));
+    (wurzel.querySelector('.rk-seite, .lr-abflugtafel, .lr-karte-box') || wurzel).prepend(m); lernAnsage('Der aktuelle Stand konnte nicht geladen werden.');
+  };
+  const pruefe = (k2, versuch) => {
+    if (!live()) return;
+    if (k2 && k2 !== 'fehler' && k2 !== karteAlt) { vorNeu?.(); render(); return; }
+    if (k2 === 'fehler' || (karteAlt && !k2) || (karteAlt && k2 === karteAlt)) {
+      if (nochmal && versuch === 0) { setTimeout(() => { if (live()) nochmal().then((x) => pruefe(x, 1), () => pruefe('fehler', 1)); }, 2000); return; }
+      haengt(); return;
+    }
+    frei();
+  };
+  kartePromise.then((k2) => pruefe(k2, 0), () => pruefe(karteAlt ? 'fehler' : null, 0));
+}
+// Höfliche Statusmeldung (Bildschirmleser) für Wartezeiten
+function lernAnsage(text) {
+  let z = document.getElementById('lern-ansage');
+  if (!z) { z = el('div', { id: 'lern-ansage', class: 'sr-only', role: 'status', 'aria-live': 'polite' }); document.body.append(z); }
+  z.textContent = text;
 }
 // ---------- Kind: Heute dran ----------
 // WK F5: letzte Reise-Ansicht je Kind – beim Rückweg sofort zeigen (gedimmt, nicht antippbar), bis der frische Stand da ist
@@ -1577,53 +1916,97 @@ const lernReiseLetzte = new Map();
 async function viewReise(arg) {
   setChrome('Lernreise', { back: true, showTabs: false });
   const live = viewGuard();
+  lernSitzungPruefen(); // 1175: anderer Zugang → keine alte Ansicht einsetzen (vor dem ersten Zugriff auf lernReiseLetzte)
   const letzte = lernReiseLetzte.get(Number(arg));
-  if (letzte) { letzte.classList.add('lr-veraltet'); letzte.setAttribute('aria-busy', 'true'); lernErsetze(main, letzte); } else loading();
+  if (letzte) { letzte.classList.add('lr-veraltet'); letzte.setAttribute('aria-busy', 'true'); letzte.inert = true; lernErsetze(main, letzte); lernAnsage('Die Reisekarte wird aktualisiert …'); } else loading(); // 1199: nur Anzeige – inert (auch Tastatur)
   // RK: Karten-Antwort gleichzeitig laden (je Sitzung einmal; nach einer Änderung sofort die alte zeigen, die neue im Hintergrund)
-  const kidNr = Number(arg); const karteFrisch = lernReiseKarteSpeicher.has(kidNr); const karteAlt = kidNr && !karteFrisch ? lernReiseKarteAlt.get(kidNr) || null : null;
+  const standStart = lernStand, tokStart = lernSpeicherToken; // TEMPO: Stand des Vergessens und Zugang beim Start dieser Ansicht
+  const datenNeu = () => lernStand !== standStart || lernSpeicherToken !== tokStart; // 1199: vor dem Zeichnen – inzwischen geschrieben/gewechselt → neu (kein Mischstand)
+  const kidNr = Number(arg);
+  if (kidNr && lernReiseKarteAlter(kidNr) > LERN_KURZ_MS) lernReiseKarteSpeicher.delete(kidNr); // 1175: Karte älter als LERN_KURZ_MS → wie eine alte Karte (Hauptknopf gesperrt, bis die frische da ist)
+  const karteFrisch = lernReiseKarteSpeicher.has(kidNr); const karteAlt = kidNr && !karteFrisch ? lernReiseKarteAlt.get(kidNr) || null : null;
   const kartePromise = kidNr ? lernReiseKarte(kidNr).catch(() => null) : null; // WK F3: auch die Abflugtafel nennt die Namen der Karte (je Sitzung einmal)
   // WK F5: Merkheft und Wiederholungen gleichzeitig mit Übersicht/Konto holen (vorher zwei Runden nacheinander)
   const merkP = kidNr ? lernCall('schule_merkheft', { lernender_id: kidNr }).then((r) => r?.einheiten || []).catch(() => null) : null;
-  const wdhP = kidNr ? lernWdhLaden(kidNr).catch(() => null) : null;
+  const wdhP = kidNr ? lernWdhLaden(kidNr).catch(() => LERN_FEHLT) : null;
   const d = await lernLadeKind(arg);
-  if (!d) { letzte?.classList.remove('lr-veraltet'); letzte?.removeAttribute('aria-busy'); }
+  if (!d) { lernReiseLetzte.delete(kidNr); if (letzte && main.contains(letzte)) letzte.remove(); } // 1175: kein Kind → alte Ansicht weg (nicht wieder hell schalten)
   if (!d || !live()) return;
-  const [merk, wdh] = await Promise.all([merkP ? merkP.then((x) => x ?? lernMerkDaten(d).catch(() => [])) : lernMerkDaten(d).catch(() => []), wdhP || lernWdhLaden(d.kind.id).catch(() => null)]);
+  // TEMPO: Die Reisekarte wartet nicht auf das Merkheft (größte und langsamste Antwort). Ist die Karte vor dem Merkheft da, wird sie sofort
+  // gezeichnet – Hauptknopf gesperrt und ohne Stadtname (wie bei der alten Karte, WT), bis das Merkheft da ist; dann einmal neu zeichnen
+  // (Merkheft, Wiederholung und Bordkarten der Stadt aus diesem Abruf, kein zweiter Abruf). Alle anderen Ansichten warten wie bisher.
+  // 1175: Fehler im Merkheft → höchstens EINE gezielte Wiederholung nach 2 s; scheitert auch sie, bleibt es beim Rückfall (kein Neuzeichnen, keine weiteren Abrufe)
+  let merkDa = false, merkOk = true;
+  const merkHolen = () => lernMerkDaten(d).catch(() => null);
+  const merkFertig = (merkP || merkHolen()).then((x) => x ?? new Promise((ok) => setTimeout(ok, 2000)).then(() => (live() ? merkHolen() : null)))
+    .then((m) => { merkDa = true; if (!m) merkOk = false; return m || []; });
+  // 1199: Fehler bei den Wiederholungen ≠ „keine Pflicht-Bordkarten“: einmal nach 2 s neu, sonst „unbekannt“ (Start führt in den Check-in, nicht ins Üben)
+  const wdhFertig = (wdhP || lernWdhLaden(d.kind.id).catch(() => LERN_FEHLT))
+    .then((w) => (w === LERN_FEHLT && live() ? new Promise((ok) => setTimeout(ok, 2000)).then(() => lernWdhLaden(d.kind.id).catch(() => LERN_FEHLT)) : w));
+  const wdh0 = await wdhFertig; const wdhUnbekannt = wdh0 === LERN_FEHLT; const wdh = wdhUnbekannt ? null : wdh0;
   if (!live()) return;
+  let merk = null, merkSpaet = false;
+  if (merkP && kartePromise && lernNeu(d.kind) && lernRkAnsicht(d.kind.id) === 'karte') {
+    const karteBereit = letzte || !karteAlt ? kartePromise : Promise.resolve(karteAlt);
+    const r = await Promise.race([merkFertig.then((m) => ({ m })), karteBereit.then(() => new Promise((ok) => setTimeout(ok, 0))).then(() => null)]);
+    if (r) merk = r.m; else if (!merkDa) merkSpaet = true;
+  }
+  if (!merkSpaet && merk === null) merk = await merkFertig;
+  if (!live()) return;
+  if (merkSpaet) merk = [];
   d.merk = merk; lernNamenSetzen(d); // WK F1/F3: nächste offene Etappe je Einheit, Namen der Reisekarte
   const { kind } = d; let n = d.naechste;
   $('#title').textContent = 'Lernreise ' + kind.name;
   const ortStand = (blockId) => (d.konto?.orte || []).find((o) => o.block_id === blockId);
   let et = n ? lernEtappenZahl(merk.find((m) => m.einheit_id === n.id)) : { n: 0, f: 0 };
   // Runde heute schon gemacht → Start führt ins Thema, der Rest wird nur angeboten (WD: Größe und „gemacht“ vom Server, sonst wie bisher)
-  const ws = lernWdhStand(wdh, kind.id); const wdhGemacht = ws.gemacht, nWdh = ws.pflicht, wdhRest = ws.rest;
+  const ws = lernWdhStand(wdh, kind.id); if (wdhUnbekannt) ws.unbekannt = true; const wdhGemacht = ws.gemacht, nWdh = ws.pflicht, wdhRest = ws.rest;
   // K1/U1: Den Stempel gibt es erst, wenn alle Flüge des Ortes geschafft sind – das Band zählt deshalb alle Etappen des Ortes.
   const ortVon = (n) => (n ? d.mit.filter((e) => e.block_id === n.block_id) : []).reduce((z, e) => { const m = merk.find((x) => x.einheit_id === e.id); const q = m ? lernEtappenZahl(m) : { n: e.n, f: e.fertig }; return { n: z.n + q.n, f: z.f + Math.min(q.f, q.n), fluege: z.fluege + 1 }; }, { n: 0, f: 0, fluege: 0 });
   let ort = ortVon(n);
+  // TEMPO: Neuzeichnen derselben Ansicht (frische Karte bzw. Merkheft kam nach) – Wiederholung und Bordkarten der Stadt aus diesem Abruf weiterverwenden
+  // (ohne Zwischen-Änderung; vorher lief beides ein zweites Mal, ebenso konto und merkheft – die kommen jetzt aus dem kurzen Speicher)
+  const vorNeu = () => {
+    if (lernStand !== standStart) return; // inzwischen geändert: alles frisch holen
+    if (!wdhUnbekannt) lernVorabSetzen('schule_wiederholung', { lernender_id: kidNr }, wdhFertig, { stand: standStart, token: tokStart });
+    const sl = lernRkStadtLesen; if (sl && sl.kind === kind.id) lernVorabSetzen('schule_einheit_lesen', sl.daten, sl.p, { stand: sl.stand, token: sl.token });
+  };
+  const merkNachholen = async () => { // TEMPO: doch keine Reisekarte → wie bisher mit Merkheft zeichnen
+    merk = await merkFertig; merkSpaet = false; d.merk = merk; lernNamenSetzen(d); n = d.naechste;
+    et = n ? lernEtappenZahl(merk.find((m) => m.einheit_id === n.id)) : { n: 0, f: 0 }; ort = ortVon(n);
+  };
   neuGest: if (lernNeu(kind) && (n || kartePromise)) {
-    // RK-App: Reisekarte statt Anzeigetafel (nur wenn der Server die Karte liefert; Schalter „Abflugtafel“ führt zurück)
+    // RK-App: Reisekarte statt Anzeigetafel (nur wenn der Server die Karte liefert; ohne Karte still die Abflugtafel)
     let karte = null;
     // WK F5: Steht die letzte Ansicht schon (gedimmt) da, auf die frische Karte warten (kommt gleichzeitig mit der Übersicht) – statt mit der alten zu zeichnen und danach alles ein zweites Mal zu laden
     if (kartePromise) { karte = (letzte ? null : karteAlt) || await kartePromise; if (!karte && karteAlt) karte = karteAlt; }
     if (!live()) return;
     lernNamenSetzen(d); // WK: jetzt mit den Namen der Karte
     const mitKarte = Array.isArray(karte?.kontinente) && karte.kontinente.some((k) => (k.fluege || []).length);
+    if (merkSpaet && !(mitKarte && lernRkAnsicht(kind.id) === 'karte')) { await merkNachholen(); if (!live()) return; }
     // WK 2 (A1): Hauptknopf aus den Ständen der Karte – auch ein Flug, dessen Etappen alle gelandet sind (Test fehlt), und der zweite Flug des Plan-Platzes
     const sch = mitKarte ? lernSchrittSetzen(d, karte, merk) : null;
     if (sch) { n = sch.n; et = sch.et; ort = ortVon(n); }
+    if (!n && merkSpaet) { await merkNachholen(); if (!live()) return; }
     if (!n) break neuGest; // nichts offen: wie bisher die schlichte Ansicht
     if (mitKarte && lernRkAnsicht(kind.id) === 'karte') {
-      lernErsetze(main, lernRahmen(kind, 'reise', lernReisekarte(d, karte, lernRkStart(d, { n, et, nWdh, ws, wdhFertig: wdhGemacht }))));
+      if (datenNeu()) { render(); return; } lernErsetze(main, lernRahmen(kind, 'reise', lernReisekarte(d, karte, lernRkStart(d, { n, et, nWdh, ws, wdhFertig: wdhGemacht }))));
       lernReiseLetzte.set(kind.id, main.firstElementChild);
+      if (merkSpaet) { // TEMPO: ohne Merkheft gezeichnet → Hauptknopf gesperrt; mit Merkheft (und ggf. frischer Karte) einmal neu zeichnen
+        // Neuzeichnen nur mit Merkheft (oder mit frischer Karte statt der alten); ohne beides: Knopf frei mit dem Rückfall
+        lernZielBisFrisch(main.firstElementChild, Promise.all([merkFertig, karte === karteAlt ? kartePromise : null]).then(([, k2]) => {
+          if (karte === karteAlt) return k2 && k2 !== karteAlt ? {} : 'fehler'; // alte Karte, keine frische: nicht freigeben
+          return merkOk ? {} : null; }), null, live, vorNeu, karte === karteAlt ? () => lernReiseKarte(kidNr).catch(() => null).then((k2) => (k2 && k2 !== karteAlt ? {} : 'fehler')) : null);
+        return; // Expedition/Zusatz-Hinweise erst nach dem Neuzeichnen (mit vollständigem Stand)
+      }
       lernExFreiBeimStart(d); if (!document.querySelector('.lr-abschluss')) lernZpGeschafftZeigen(d);
-      if (karte === karteAlt) lernZielBisFrisch(main.firstElementChild, kartePromise, karteAlt, live); // WT: alte Karte → Hauptknopf gesperrt, bis die neue da ist
+      if (karte === karteAlt) lernZielBisFrisch(main.firstElementChild, kartePromise, karteAlt, live, vorNeu, () => lernReiseKarte(kidNr).catch(() => null)); // WT: alte Karte → Hauptknopf gesperrt, bis die neue da ist
       return;
     }
-    lernErsetze(main, lernRahmen(kind, 'reise', ...lernAbflugtafel(d, { n, et, nWdh, wdhRest, wdhFertig: wdhGemacht, ort, ws }),
-      (mitKarte || lernRkAnsicht(kind.id) === 'tafel') ? el('button', { type: 'button', class: 'lr-textlink rk-zur-karte', onclick: () => { lernRkAnsicht(kind.id, 'karte'); render(); } }, 'Zur Reisekarte ›') : null));
+    if (datenNeu()) { render(); return; } lernErsetze(main, lernRahmen(kind, 'reise', ...lernAbflugtafel(d, { n, et, nWdh, wdhRest, wdhFertig: wdhGemacht, ort, ws }))); // Rückfall ohne Kartendaten
     lernDockErstNachTafel(main); // KJ 2 S6
     lernReiseLetzte.set(kind.id, main.firstElementChild);
-    if (karte && karte === karteAlt) lernZielBisFrisch(main.firstElementChild, kartePromise, karteAlt, live); // WT: auch die Abflugtafel zeichnet mit der neuen Karte neu (vorher blieb der Schritt der alten stehen)
+    if (karte && karte === karteAlt) lernZielBisFrisch(main.firstElementChild, kartePromise, karteAlt, live, vorNeu, () => lernReiseKarte(kidNr).catch(() => null)); // WT: auch die Abflugtafel zeichnet mit der neuen Karte neu (vorher blieb der Schritt der alten stehen)
     lernExFreiBeimStart(d); if (!document.querySelector('.lr-abschluss')) lernZpGeschafftZeigen(d); return;
   }
   const teile = [el('header', { class: 'lr-kopf lr-kopf-kurz' }, el('p', { class: 'lr-gruss' }, `Hallo ${kind.name}!`)), lernExKarte(d), lernNachbuchungHinweis(d)].filter(Boolean);
@@ -1632,7 +2015,7 @@ async function viewReise(arg) {
     const ortN = d.orte.find((o) => o.block_id === n.block_id) || {};
     // Ein einziger Startknopf: erst die fälligen Wiederholungen, dann direkt ins Üben des Themas.
     const testDran = lernTestDran(n, et); // alle Etappen sitzen → als Nächstes der Test, nicht wieder üben (LB-3: gesetzte Flüge ohne Test)
-    const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
+    const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh || ws.unbekannt ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
     teile.push(el('section', { class: 'lr-karte-box lr-haupt' },
       el('p', { class: 'lr-ueber' }, `JETZT DRAN · ${(n.stadt || '').toUpperCase()}`),
       el('h1', { class: 'lr-titel lr-titel-thema' }, n.titel),
@@ -1659,7 +2042,7 @@ async function viewReise(arg) {
   if (d.kann.length) teile.push(el('details', { class: 'lr-mehr' }, el('summary', {}, `Geschafft oder kann schon – zum Wiederholen (${d.kann.length})`), ...d.kann.map((e) => lernOrtZeile(kind, e))));
   if (d.frueher.length) teile.push(el('details', { class: 'lr-mehr' }, el('summary', {}, `Aus früheren Klassen – zum Auffrischen (${d.frueher.length})`), ...d.frueher.map((e) => lernOrtZeile(kind, e))));
   if (d.spaeter.length) teile.push(el('details', { class: 'lr-mehr' }, el('summary', {}, `Später – für höhere Klassen (${d.spaeter.length})`), ...d.spaeter.map((e) => lernOrtZeile(kind, e))));
-  lernErsetze(main, lernRahmen(kind, 'reise', ...teile));
+  if (datenNeu()) { render(); return; } lernErsetze(main, lernRahmen(kind, 'reise', ...teile));
   lernExFreiBeimStart(d);
 }
 
@@ -1734,7 +2117,9 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
     el('span', { class: 'lr-flug-ort' }, el('b', {}, code(e)), el('small', {}, e.titel)),
     el('span', { class: 'lr-flug-status' }, el('b', {}, status), kl(e) ? el('small', {}, `Klasse ${kl(e)}`) : null));
   const testDran = lernTestDran(n, et); // alle Etappen sitzen → als Nächstes der Test, nicht wieder üben (WK 2: aus dem Schritt der Karte)
-  const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
+  // Urteil 1220 B1: Stand der Wiederholungen unbekannt (Fehler/503) → wie lernRkStart kein Übungsstart, sondern der Check-in (er lädt selbst; beide Einstiege)
+  const unbekannt = !!ws?.unbekannt && !n.laeuft && !testDran;
+  const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh || unbekannt ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
   const weitere = d.jetzt.filter((e) => e !== n);
   const maxZ = kind.klasse && kind.klasse <= 6 ? 3 : 6;
   const offen = Math.max(0, et.n - et.f);
@@ -1742,7 +2127,7 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
   const jg = d.konto?.jahrgang;
   // M5: Ziel ist das nächste Zwischenziel – die Etappen des aktuellen Flugs bis „gelandet“. Der Stempel des Ortes (alle Flüge) steht klein darunter und im Reisepass.
   const bo = et.n ? et : { n: n.n || 0, f: Math.min(n.fertig || 0, n.n || 0) }; const rest = Math.max(0, bo.n - bo.f);
-  const bandText = rest ? `Noch ${rest} ${rest === 1 ? 'Etappe' : 'Etappen'} bis ›${n.titel}‹ gelandet` : `Alle Etappen sitzen – jetzt der Test für ›${n.titel}‹`;
+  const bandText = rest ? `Noch ${rest} ${rest === 1 ? 'Etappe' : 'Etappen'} bis „${n.titel}“ gelandet` : `Alle Etappen sitzen – jetzt der Test für „${n.titel}“`; // deutsche Anführungszeichen (›‹ sahen wie > < aus)
   const ortGel = ortFluegeGelandet(d, n.block_id);
   const stempelText = ort && ort.fluege > 1 ? `Stempel ${n.stadt}: ${ortGel} von ${ort.fluege} Flügen gelandet` : null;
   const band = !bo.n ? null : el('div', { class: 'lr-band-box' }, bo.n <= 14
@@ -1775,7 +2160,7 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
     (ersteKarte ? (x) => x : ecke)(el('section', { class: 'lr-abflugtafel', 'aria-label': 'Abflugtafel' },
       el('a', { class: 'lr-flug lr-flug-jetzt', href: ziel },
         el('span', { class: 'lr-flug-ort' }, el('span', { class: 'lr-klapp', role: 'img', 'aria-label': code(n) }, ...[...code(n).slice(0, 9)].map((c, i) => el('i', { style: `--i:${i}` }, c))), el('small', {}, n.titel)),
-        el('span', { class: 'lr-flug-status lr-einsteigen' }, el('b', {}, n.laeuft ? 'TEST LÄUFT' : testDran ? 'TEST BEREIT' : 'EINSTEIGEN'), et.n ? el('small', {}, testDran ? 'alle Etappen sitzen' : `${offen} von ${et.n} Etappen offen`) : null)),
+        el('span', { class: 'lr-flug-status lr-einsteigen' }, el('b', {}, n.laeuft ? 'TEST LÄUFT' : testDran ? 'TEST BEREIT' : unbekannt ? 'CHECK-IN' : 'EINSTEIGEN'), et.n ? el('small', {}, testDran ? 'alle Etappen sitzen' : unbekannt ? 'erst der Check-in' : `${offen} von ${et.n} Etappen offen`) : null)),
       ...weitere.slice(0, maxZ).map((e) => zeile(e, e.geschafft ? 'GELANDET' : e.fertig ? 'UNTERWEGS' : 'WARTET', e.geschafft ? ' lr-flug-gelandet' : '')),
       ...d.kann.slice(0, 1).map((e) => zeile(e, 'GELANDET', ' lr-flug-gelandet')),
       ...d.spaeter.slice(0, 1).map((e) => zeile(e, `AB KLASSE ${kl(e) ?? ''}`.trim(), ' lr-flug-spaeter')))),
@@ -1784,9 +2169,10 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
     band, // KJ 2 S2: Fortschrittslinie gehört zu „Gerade dran“ – vor der Zusatz-Karte
     lernZpKarte(d), // KJ §0.4: Zusatz · eingeplant unter „Gerade dran“
     lernSjKarte(d), // KJ §0.5: Mein Schuljahr
+    el('a', { class: 'lr-textlink lr-ru-link', href: `#/regeln/${kind.id}` }, 'Regel-Universum ›'), // auch im Rückfall ohne Karte erreichbar
     // KJ 2 M2: keine Mini-Linien GYM · RS · IB mehr auf der Abflugtafel (widersprachen „Mein Schuljahr“); sie bleiben unter „Meine Route 5–10“ bzw. im Linienplan
     el('div', { class: 'lr-tafelchips' }, el('a', { href: `#/reisepass/${kind.id}` }, `◎ ${d.konto?.stempel ?? 0} Stempel`), el('span', {}, 'Abflug, wann es dir passt')),
-    lernKnobelDesTages(d),
+    // „Knobeln des Tages“ abgeschaltet (Entscheidung des Nutzers 27.11.)
     wdhRest ? el('a', { class: 'lr-textlink', href: `#/wiederholen/${kind.id}` }, `Noch ${wdhRest} ${wdhRest === 1 ? 'Wiederholung' : 'Wiederholungen'} offen – wenn du magst`) : null,
     nWdh ? null : lernExtraLink(ws, kind.id),
     el('a', { class: 'lr-textlink', href: `#/lerneinheit/${kind.id}-${n.id}` }, 'Erst die Erklärungen ansehen'),
@@ -1807,6 +2193,7 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
       el('a', { class: 'lr-knopf lr-einsteigen-knopf', href: ziel },
       // N4: Die Wiederholung kann aus einem anderen Ort stammen – der Knopf nennt deshalb die Anzahl, nicht das Ziel.
       ...(n.laeuft || testDran ? [el('span', {}, n.laeuft ? 'Test weitermachen' : n.land ? `Flug-Test ${n.land}` : 'Zum Test'), el('span', { class: 'lr-mono' }, code(n).slice(0, 14) + ' ›')]
+        : unbekannt ? [el('span', {}, 'Weiter geht’s ›')] // Urteil 1220 B1: Check-in, kein Übungsstart
         : nWdh ? [el('span', {}, ws?.neu ? 'Weiter geht’s ›' : `Erst ${nWdh} ${nWdh === 1 ? 'Wiederholung' : 'Wiederholungen'} ›`)] // Vorgabe „abgelegt“ 1: Startknopf bleibt „Weiter geht’s“
         : wdhFertig ? [el('span', {}, `Weiter nach ${n.stadt || n.ort_titel || n.titel} ›`)]
         : [el('span', {}, 'Einsteigen'), el('span', { class: 'lr-mono' }, code(n).slice(0, 14) + ' ›')]))),
@@ -1960,7 +2347,12 @@ function lernKarteProj(q, lon, lat) {
   else { const f2 = f * f, f4 = f2 * f2; x = l * (0.8707 - 0.131979 * f2 + f4 * (-0.013791 + f4 * (0.003971 * f2 - 0.001529 * f4))); y = f * (1.007226 + f2 * (0.015085 + f4 * (-0.044475 + 0.028874 * f2 - 0.005916 * f4))); }
   return [q.tx + q.k * x, q.ty - q.k * y];
 }
-const lernRkAnsicht = (kindId, setzen) => { try { if (setzen) localStorage.setItem('lern.rk.' + kindId, setzen); return localStorage.getItem('lern.rk.' + kindId) === 'tafel' ? 'tafel' : 'karte'; } catch { return 'karte'; } };
+// Abflugtafel abgeschaltet (Entscheidung des Nutzers): die Reisekarte ist die Startseite, wann immer der Server sie liefert. Eine früher gemerkte
+// Wahl „tafel“ wird still entfernt; die Tafel bleibt nur als Rückfall ohne Kartendaten (alter Server, Netzproblem, Kind ohne Karte).
+const lernRkAnsicht = (kindId) => { try { localStorage.removeItem('lern.rk.' + kindId); } catch { /* egal */ } return 'karte'; };
+// Wortlaut der Startseite: „Reisekarte“ nur, wenn für das Kind schon eine Karte mit Flügen geladen ist (dort erscheint sie), sonst „Abflugtafel“
+const lernRkKarteDa = (kindId) => { const r = lernReiseKarteAlt.get(Number(kindId)); return Array.isArray(r?.kontinente) && r.kontinente.some((k) => (k.fluege || []).length); };
+const lernStartWort = (kindId) => (lernRkKarteDa(kindId) ? 'Reisekarte' : 'Abflugtafel');
 const lernRkSchl = (f) => (f.region ? `${f.iso}:${f.region}` : f.iso);
 const lernRkKurz = (t) => String(t || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+–\s+neu.*$/, '').trim();
 const lernRkFlagge = (iso) => (iso ? LERN_KARTE_BASIS + 'flaggen/' + String(iso).toLowerCase() + '.svg' : '');
@@ -1984,13 +2376,14 @@ const LERN_RK_STADT = { abgelegt: 'abgelegt ★', offen: 'kommt noch', begonnen:
 function lernRkStart(d, { n, et, nWdh, ws, wdhFertig }) {
   const kind = d.kind;
   const testDran = lernTestDran(n, et); // WK 2: aus dem Schritt (Karte), sonst aus dem Merkheft
-  const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
+  const unbekannt = !!ws?.unbekannt && !n.laeuft && !testDran; // 1199: Stand der Wiederholungen unbekannt → erst der Check-in (er lädt selbst)
+  const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh || unbekannt ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
   const stadt = n.stadt || n.ort_titel || n.titel; const land = n.land || d.schritt?.f?.land || null;
-  const text = n.laeuft ? 'Test weitermachen' : testDran ? (land ? `Flug-Test ${land}` : 'Zum Flug-Test') : nWdh ? (ws?.neu ? 'Weiter geht’s' : `Erst ${nWdh} ${nWdh === 1 ? 'Wiederholung' : 'Wiederholungen'}`) : wdhFertig ? `Weiter nach ${stadt}` : `Weiter in ${stadt}`;
+  const text = unbekannt ? 'Weiter geht’s' : n.laeuft ? 'Test weitermachen' : testDran ? (land ? `Flug-Test ${land}` : 'Zum Flug-Test') : nWdh ? (ws?.neu ? 'Weiter geht’s' : `Erst ${nWdh} ${nWdh === 1 ? 'Wiederholung' : 'Wiederholungen'}`) : wdhFertig ? `Weiter nach ${stadt}` : `Weiter in ${stadt}`;
   const ansage = nWdh && !n.laeuft && !testDran && ws?.neu && ws.offen ? `${ws.erledigt ? 'Noch' : 'Erst'} ${ws.offen} ${ws.offen === 1 ? 'Bordkarte' : 'Bordkarten'} Check-in · ca. ${Math.max(1, Math.ceil(ws.offen * 0.5))} Min.`
     : testDran && et.n ? `Alle ${et.n} ${et.n === 1 ? 'Stadt' : 'Städte'} gelandet – jetzt der Test` : null;
   const s = d.schritt && d.schritt.e === n ? d.schritt : null;
-  return { ziel, text, testDran, ansage, wdh: nWdh, einheit: n.id, flugThema: s?.f ? Number(s.f.thema_id) : null, nr: testDran ? null : s?.nr || n.etappeNr || null };
+  return { ziel, text, testDran, ansage, wdh: nWdh, ws, einheit: n.id, flugThema: s?.f ? Number(s.f.thema_id) : null, nr: testDran ? null : s?.nr || n.etappeNr || null };
 }
 
 function lernRkGrundText(f, laender) {
@@ -2001,6 +2394,119 @@ function lernRkGrundText(f, laender) {
   const liste = n.length === 1 ? n[0] : n.length === 2 ? `${n[0]} und ${n[1]}` : `${n[0]}, ${n[1]} und ${n.length - 2} ${n.length - 2 === 1 ? 'weiteres Land' : 'weitere Länder'}`;
   return `Erst ${liste} schaffen`;
 }
+
+let lernRkStadtLesen = null; // TEMPO: letzter Abruf „Bordkarten der Stadt“ (für das Neuzeichnen nach dem Merkheft)
+// ---------- Advent: Kalender mit Türchen und Weihnachts-Ebene der Reisekarte (inhalte/design/advent) ----------
+// EIN Schalter, EIN Datumsfenster: sichtbar vom 1.12. bis einschließlich 6.1. (Ortsdatum des Geräts, dieselben Grenzen wie der Kalender des Servers).
+// Außerhalb läuft kein Advent-Code und es gibt keinen zusätzlichen Abruf. Prüfen/Abschalten: localStorage „lern.advent“ = „an“ | „aus“.
+// Grafik, Motive, Ansichten und CSS liegen in lernen-advent.js / lernen-advent.css – nachgeladen nur im Fenster bzw. auf den Advent-Seiten.
+// Server (ADVENT-S, inhalte/design/advent/server.md): schule_advent_*; fehlt er („Unbekannte Aktion“) oder ist er aus („nicht_aktiv“), zeigt die App nichts.
+const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, qualitaet: 'auto' }; // qualitaet: Kartenebene 'auto' | 'voll' | 'still' (lernen-advent.js, festQualitaet); // tausch: Kind-Bedienung der Tauschkarte, nur wenn der Server sie meldet (tausch.aktiv)
+function lernAdventFenster(d = new Date()) {
+  let s = null; try { s = localStorage.getItem('lern.advent'); } catch { /* egal */ }
+  if (s === 'aus') return false; if (s === 'an') return true;
+  const m = d.getMonth() + 1, t = d.getDate(); const [vm, vt] = LERN_ADVENT.von, [bm, bt] = LERN_ADVENT.bis;
+  return vm > bm ? (m === vm && t >= vt) || m > vm || m < bm || (m === bm && t <= bt) : (m > vm || (m === vm && t >= vt)) && (m < bm || (m === bm && t <= bt));
+}
+const lernAdventTag = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+// Urteil 1219/6: Maßgeblich ist der Stand des SERVERS (Ortsdatum des Lernorts), nicht das Gerätedatum. Das Gerätedatum entscheidet nur noch,
+// WANN die App überhaupt fragt: einen Tag Puffer um das Fenster (30.11.–7.1.: Gerät noch 30.11., Server schon 1.12. → das Türchen erscheint) und
+// danach, solange der Server zuletzt offene Gutscheine gemeldet hat („Meine Gutscheine“ auch nach dem 6.1.). Die Dekoration der Karte folgt weiter
+// lernAdventFenster (Gerätedatum).
+const lernAdventGsSchl = (k) => `lern.advent.gs.${Number(k)}`;
+function lernAdventAbfrage(kindId, d = new Date()) {
+  let s = null; try { s = localStorage.getItem('lern.advent'); } catch { /* egal */ }
+  if (s === 'aus') return false; if (s === 'an') return true;
+  if (lernAdventFenster(d) || lernAdventFenster(new Date(d.getTime() + 864e5)) || lernAdventFenster(new Date(d.getTime() - 864e5))) return true;
+  try { if (!!kindId && localStorage.getItem(lernAdventGsSchl(kindId)) === '1') return true; } catch { return false; }
+  // Urteil 1230 (a): ohne Merker (z. B. neues Gerät nach der Saison) EIN autorisierter Erkundungs-Abruf je Kind und Sitzung – meldet der Server offene
+  // Gutscheine, entsteht der Merker; sonst (vorbei ohne Gutscheine, nicht_aktiv, „Unbekannte Aktion“) bleibt es für diese Sitzung still.
+  lernSitzungPruefen(); const e = lernAdventSt.get(`${lernSpeicherToken}|${Number(kindId)}`);
+  return !!kindId && (!e || !e.fertig); // noch nicht gefragt oder Abruf läuft (gleichzeitige Aufrufer teilen ihn)
+}
+function lernAdventGsMerken(kindId, r) { try { if (r?.menue?.gutscheine) localStorage.setItem(lernAdventGsSchl(kindId), '1'); else localStorage.removeItem(lernAdventGsSchl(kindId)); } catch { /* egal */ } }
+const LERN_ADVENT_QUELLE = (() => { try { const s = document.currentScript?.src || [...document.scripts].map((x) => x.src).find((x) => /lernen\.js/.test(x)); const u = new URL(s || location.href);
+  return { js: new URL('lernen-advent.js' + u.search, u).href, css: new URL('lernen-advent.css' + u.search, u).href }; } catch { return { js: 'lernen-advent.js', css: 'lernen-advent.css' }; } })();
+let lernAdventLadenP = null;
+function lernAdventLaden() {
+  if (window.LERN_ADVENT_DA) return Promise.resolve(true);
+  if (!lernAdventLadenP) lernAdventLadenP = new Promise((ok, nein) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = LERN_ADVENT_QUELLE.css;
+    const cssDa = new Promise((r) => { css.onload = r; css.onerror = r; }); document.head.append(css);
+    const s = document.createElement('script'); s.src = LERN_ADVENT_QUELLE.js;
+    s.onload = () => cssDa.then(() => ok(true)); s.onerror = () => { lernAdventLadenP = null; s.remove(); nein(new Error('Der Adventskalender lädt gerade nicht.')); };
+    document.head.append(s);
+  });
+  return lernAdventLadenP;
+}
+// Stand je Zugang und Kind: höchstens ein Abruf je Sitzung und Tag (neu nach einer schreibenden Advent-Aktion oder auf der Kalender-Seite).
+// „Unbekannte Aktion“ (Server nicht eingespielt) oder „nicht_aktiv“ → still, kein zweiter Versuch in dieser Sitzung (keine Schleife).
+// Urteil 1219/5: ein vorübergehender Fehler (Netz, 5xx) wird NICHT als „aus“ gemerkt – der nächste Anlass (nächster Aufbau der Reiseseite,
+// nächste Landung) fragt wieder; gleichzeitige Aufrufer desselben Aufbaus teilen sich weiter den einen laufenden Abruf.
+const lernAdventSt = new Map();
+function lernAdventStand(kindId, { frisch = false, immer = false } = {}) {
+  if (!immer && !lernAdventAbfrage(kindId)) return Promise.resolve(null);
+  lernSitzungPruefen(); const k = Number(kindId); if (!k) return Promise.resolve(null);
+  const schl = `${lernSpeicherToken}|${k}`; let e = lernAdventSt.get(schl);
+  if (e?.aus) return Promise.resolve(null);
+  if (e && e.tag === lernAdventTag() && (!frisch || !e.fertig || !e.wert?.aktiv)) return e.p;
+  const neu = { tag: lernAdventTag() }; lernAdventSt.set(schl, neu);
+  neu.p = lernCall('schule_advent_stand', { lernender_id: k }).then((r) => {
+    neu.fertig = true;
+    if (!r || typeof r !== 'object' || (r.aktiv === false && r.grund === 'nicht_aktiv')) { neu.aus = true; lernAdventGsMerken(k, null); return null; }
+    lernAdventGsMerken(k, r); neu.wert = r; return r;
+  }, (e) => { neu.fertig = true;
+    if (/Unbekannte Aktion/.test(String(e?.message || ''))) neu.aus = true; // Server ohne Advent: dauerhaft für diese Sitzung
+    else if (lernAdventSt.get(schl) === neu) lernAdventSt.delete(schl); // Netzfehler: beim nächsten Anlass erneut
+    return null; });
+  return neu.p;
+}
+const lernAdventStandJetzt = (kindId) => lernAdventSt.get(`${lernSpeicherToken}|${Number(kindId)}`)?.wert || null;
+function lernAdventVergessen(kindId) { for (const [s, e] of lernAdventSt) if (!e.aus && s.endsWith('|' + Number(kindId))) lernAdventSt.delete(s); }
+// Nach einer geschafften Etappe (Landung, „Sitzt wieder!“): frischer Stand parallel zur Ansicht – nur im Fenster, neue Gestaltung, Server an
+function lernAdventNachEtappe(ctx) {
+  if (!lernAdventAbfrage(ctx.kind) || !lernNeu(ctx.kindObj || { id: ctx.kind })) return null;
+  const p = lernAdventStand(ctx.kind, { frisch: true });
+  p.then((st) => { if (st?.aktiv && st.bereit) lernAdventLaden().catch(() => null); }); // Datei nur, wenn wirklich eine Tür kommt
+  return p;
+}
+// Großer Knopf der Abschluss-Ansicht: zuerst (falls da) die Expedition, dann die Tür, dann das ursprüngliche Ziel. „Pause …“ zeigt die Tür nicht.
+function lernAdventVorKnopf(knopf, warten, ctx) {
+  if (!knopf || !warten) return knopf;
+  const folgen = () => { knopf.dataset.adventWeiter = '1'; knopf.dataset.exWeiter = '1';
+    if (knopf.tagName === 'A') { const h = knopf.getAttribute('href'); if (h) { lernAbschlussZu(); location.hash = h; } } else knopf.click(); };
+  // Urteil 1219/1: Ansicht und Zugang beim Tippen festhalten; nach jedem await prüfen (verlassene Ansicht/anderer Zugang: nichts mehr tun).
+  // Eintrittssperre: ein zweiter Tipp während des Wartens startet keine zweite Fortsetzung.
+  let laeuft = false;
+  const vor = async () => {
+    if (laeuft) return; laeuft = true;
+    const live = typeof viewGuard === 'function' ? viewGuard() : () => true; const tok0 = typeof store !== 'undefined' ? store.token : null;
+    const da = () => live() && (typeof store === 'undefined' || store.token === tok0) && knopf.isConnected;
+    const weiter = () => { if (da()) folgen(); else laeuft = false; };
+    const st = await warten.catch(() => null);
+    if (!da()) { laeuft = false; return; }
+    if (!st?.aktiv || !st.bereit || !st.naechste_nr) { weiter(); return; }
+    try { await lernAdventLaden(); } catch { weiter(); return; }
+    if (!da()) { laeuft = false; return; }
+    const text = knopf.querySelector('.lr-ab-gross-text')?.textContent || knopf.textContent || 'Weiter';
+    window.lernAdventTuerZeigen({ kindObj: ctx.kindObj || { id: ctx.kind }, kindId: ctx.kind, stand: st, quelle: 'etappe', weiter: () => { if (live() && (typeof store === 'undefined' || store.token === tok0)) folgen(); }, weiterText: text.replace(/\s*›$/, '') });
+  };
+  knopf._lernNachEx = vor; // lernExVorKnopf ruft das nach „Expedition freigeschaltet“ auf
+  knopf.addEventListener('click', (ev) => { if (knopf.dataset.adventWeiter) return; ev.preventDefault(); ev.stopImmediatePropagation(); vor(); }, true);
+  return knopf;
+}
+// Ansichten (Routen in app.js und lernen/schule.js): Kalender, Meine Gutscheine, Eltern
+// Urteil 1219/1: Route, Zugang und Render-Generation VOR dem ersten await festhalten (viewGuard) – lädt das Modul länger und wechselt die Ansicht
+// inzwischen (z. B. #/info), startet die Modulseite nicht mehr (sie würde sonst über die neue Ansicht zeichnen).
+async function lernAdventSeite(name, arg) {
+  const live = viewGuard(); const tok0 = store.token;
+  try { await lernAdventLaden(); } catch (e) { if (live() && store.token === tok0) throw e; return; }
+  if (!live() || store.token !== tok0) return;
+  return window[name](arg);
+}
+async function viewAdvent(arg) { setChrome('Adventskalender', { back: true, showTabs: false }); loading(); return lernAdventSeite('lernAdventKalenderSeite', arg); }
+async function viewGutscheine(arg) { setChrome('Meine Gutscheine', { back: true, showTabs: false }); loading(); return lernAdventSeite('lernAdventGutscheinSeite', arg); }
+async function viewAdventEltern() { setChrome('Adventskalender', { back: true, tab: 'lernen' }); loading(); return lernAdventSeite('lernAdventElternSeite'); }
 
 function lernReisekarte(d, karte, start) {
   const kind = d.kind;
@@ -2049,11 +2555,16 @@ function lernReisekarte(d, karte, start) {
   if (z.kont === undefined || z.kont === null) z.ebene = 'welt';
   const ns = 'http://www.w3.org/2000/svg';
   const s = (tag, a = {}, ...kids) => { const e = document.createElementNS(ns, tag); for (const [k, v] of Object.entries(a)) if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v); for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) e.append(c); return e; };
-  const svg = s('svg', { class: 'rk-svg', role: 'img', 'aria-label': 'Reisekarte' });
+  // Barrierefreiheit: Gruppe statt Bild – die Pins darin sind einzeln bedienbare Knöpfe (role=img würde sie verschlucken)
+  const svg = s('svg', { class: 'rk-svg', role: 'group', 'aria-label': 'Reisekarte' });
   const ebenen = { meer: s('g'), land: s('g', { class: 'rk-laender' }), kette: s('g', { class: 'rk-kette' }), route: s('g', { class: 'rk-routen' }), oben: s('g', { class: 'rk-oben' }) };
+  // Advent: Weihnachts-Ebene „Winternacht“ (nur Grafik, fängt keine Tipps ab) – Tönung/Nordlicht UNTER Routen, Pins und Namen; Mützen, Stern, Stiefel, Feuerwerk
+  // darüber; Lichterkette, Schneehaube, Schnee und Schlitten als feste Ebene am Kartenrand. Gezeichnet in lernen-advent.js (lernFestZeichnen).
+  const fest = lernAdventFenster() && lernNeu(kind) ? { unter: s('g', { class: 'rk-fest-unter', 'pointer-events': 'none', 'aria-hidden': 'true' }), oben: s('svg', { class: 'rk-fest', 'aria-hidden': 'true', focusable: 'false' }),
+    rand: el('div', { class: 'rk-fest-rand', 'aria-hidden': 'true' }), nacht: lernGestaltung(kind) === 'nacht' } : null;
   svg.append(s('defs', {}, s('pattern', { id: 'rk-schraffur', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, s('rect', { width: 6, height: 6, class: 'rk-schr-g' }), s('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'rk-schr-l' })),
-    s('clipPath', { id: 'rk-kreis', clipPathUnits: 'objectBoundingBox' }, s('circle', { cx: 0.5, cy: 0.5, r: 0.5 }))), ebenen.meer, ebenen.land, ebenen.kette, ebenen.route, ebenen.oben);
-  const rahmen = el('div', { class: 'rk-rahmen' }, svg);
+    s('clipPath', { id: 'rk-kreis', clipPathUnits: 'objectBoundingBox' }, s('circle', { cx: 0.5, cy: 0.5, r: 0.5 }))), ebenen.meer, ebenen.land, fest?.unter, ebenen.kette, ebenen.route, ebenen.oben);
+  const rahmen = el('div', { class: 'rk-rahmen' }, svg, fest?.oben, fest?.rand); // Mützen & Co. als eigene Ebene über den Pins (beim Ziehen nur verschoben, nicht neu gezeichnet)
   const pfad = el('nav', { class: 'rk-pfad', 'aria-label': 'Ebene der Karte' });
   const blatt = el('section', { class: 'rk-blatt', 'aria-live': 'polite', hidden: true });
   const seite = el('aside', { class: 'rk-seite' });
@@ -2069,15 +2580,26 @@ function lernReisekarte(d, karte, start) {
   const legende = el('div', { class: 'rk-legende', hidden: true, role: 'note' }, el('b', {}, 'Was die Zeichen bedeuten'),
     ...[['✈', 'gerade dran', 'dran'], ['2', 'Platz im Plan', 'plan'], ['✓', 'geschafft', 'gesch'], ['★', 'golden', 'gold'], ['↻', 'wieder offen – nachbessern', 'wieder'], ['🔒', 'wartet', 'wartet'], ['+', 'Zusatz', 'zusatz']]
       .map(([z0, w, c]) => el('span', { class: 'rk-leg-zeile' }, el('i', { class: 'rk-leg-z rk-leg-' + c, 'aria-hidden': 'true' }, z0), ' ' + w)));
+  // Regel-Universum schwebt in der Karte (Wunsch des Nutzers): kleine Sonne mit zwei Bahnen, fest am Kartenrahmen (zoomt/schiebt nicht mit),
+  // auf allen Ebenen; die Ecke wird je Ebene so gewählt, dass weder Pins/Haltestellen der Route noch Bedienelemente verdeckt werden.
+  const ruZiel = `#/regeln/${kind.id}`;
+  const universum = el('a', { class: 'rk-universum' + (lernWenigBewegung() ? ' still' : ''), href: ruZiel, 'aria-label': 'Zum Regel-Universum', title: 'Regel-Universum' });
+  { const n0 = 'http://www.w3.org/2000/svg'; const q = (tag, a = {}, ...k) => { const e = document.createElementNS(n0, tag); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); e.append(...k); return e; };
+    universum.append(q('svg', { viewBox: '-30 -30 60 60', width: 54, height: 54, 'aria-hidden': 'true', class: 'rk-uni-bild' },
+      q('circle', { r: 17, class: 'rk-uni-bahn' }), q('circle', { r: 26, class: 'rk-uni-bahn' }),
+      q('circle', { r: 13.5, class: 'rk-uni-schein' }), q('circle', { r: 11, fill: '#FFE68C' }), q('circle', { r: 8.5, fill: '#FFD23F' }), q('circle', { r: 6, fill: '#FFB81F' }), q('circle', { r: 3.5, fill: '#F59E00' }),
+      q('g', { class: 'rk-uni-b1' }, q('circle', { cx: 17, cy: 0, r: 3.4, class: 'rk-uni-p1' })),
+      q('g', { class: 'rk-uni-b2' }, q('circle', { cx: -18.4, cy: -18.4, r: 2.8, class: 'rk-uni-p2' }))),
+    el('span', { class: 'rk-uni-wort' }, 'Regel-Universum')); }
   const zuMir = () => { const f = nbFlug || dranFlug; if (!f) return; z.kont = f.kontinent_id; geheLand(lernRkSchl(f)); }; // NB: „Zu mir“ springt zur offenen Stadt
   const quelle = el('p', { class: 'rk-quelle' }, 'Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)' + (z.ebene === 'welt' ? ' · Stationen: COMNAP' : ''));
-  const kartenTeil = el('div', { class: 'rk-karte' }, rahmen, zoomKnoepfe, legende, quelle);
-  // S1/S2: eine Kopfzeile im App-Kopf (wie LW-3b): ‹ · Meine Reise · Pfad · Abflugtafel · ★ · ≡ – die Karte füllt den Rest des Fensters
+  const kartenTeil = el('div', { class: 'rk-karte' }, rahmen, universum, zoomKnoepfe, legende, quelle);
+  // S1/S2: eine Kopfzeile im App-Kopf (wie LW-3b): ‹ · Meine Reise · Pfad · ★ · ≡ – die Karte füllt den Rest des Fensters
   const menue = () => { const dlg = wurzel.closest('.lr-mit-menue')?.querySelector('dialog.lr-blatt'); if (dlg && !dlg.open) dlg.showModal(); };
   const schmal = () => innerWidth <= 760;
   const kopf = el('div', { class: 'rk-kopf' }, el('b', { class: 'rk-titel' }, 'Meine Reise'), pfad,
     dranFlug ? el('button', { type: 'button', class: 'rk-zumir', 'aria-label': 'Zu mir', title: 'Zu mir', onclick: zuMir }, el('span', { class: 'rk-sym', 'aria-hidden': 'true' }, '📍'), el('span', { class: 'rk-wort' }, ' Zu mir')) : null,
-    el('button', { type: 'button', class: 'rk-tafel-knopf', 'aria-label': 'Abflugtafel', title: 'Abflugtafel', onclick: () => { lernRkAnsicht(kind.id, 'tafel'); render(); } }, el('span', { class: 'rk-sym', 'aria-hidden': 'true' }, '▤'), el('span', { class: 'rk-wort' }, ' Abflugtafel')),
+    // Abflugtafel abgeschaltet: kein Schalter mehr im Kartenkopf
     el('a', { class: 'lr-chip-stern rk-stern', href: `#/reisepass/${kind.id}`, 'aria-label': `${lernZahl(d.konto?.sterne ?? 0)} Sterne – zum Reisepass` }, '★ ' + lernZahl(d.konto?.sterne ?? 0)),
     el('button', { type: 'button', class: 'rk-menue', 'aria-label': 'Menü', 'aria-haspopup': 'dialog', onclick: menue }, '≡'));
   const wurzel = el('div', { class: 'rk' + (handy() ? ' rk-handy' : ' rk-rechner') }, el('div', { class: 'rk-koerper' }, kartenTeil, seite));
@@ -2089,7 +2611,7 @@ function lernReisekarte(d, karte, start) {
   // ---------- Startknopf schwebend in der Karte (§1), Expedition darüber (EX §3) ----------
   // S3: rechts die Bordkarten der aktuellen Stadt (x/6 aus etappen_stand der Einheit), der Städte-Stand nur im Text „Stadt 5 von 13“
   let stadtStand = null;
-  if (dranStadt && start.einheit) lernCall('schule_einheit_lesen', { lernender_id: kind.id, einheit_id: start.einheit }).then((x) => {
+  if (dranStadt && start.einheit) (lernRkStadtLesen = { kind: kind.id, daten: { lernender_id: kind.id, einheit_id: start.einheit }, stand: lernStand, token: lernSpeicherToken }, lernRkStadtLesen.p = lernCall('schule_einheit_lesen', lernRkStadtLesen.daten)).then((x) => {
     const es = x?.etappen_stand?.[dranStadt.lernziel]; if (!es) return;
     const y = Number(es.ziel) || 0; const v = Number(es.eigene_loesungen ?? es.serie ?? 0); if (!y) return;
     stadtStand = { x: Math.min(v, y), y }; if (document.body.contains(wurzel)) { lernErsetze(schwebe, ...(handy() ? geradeDran() : [])); zeichneSeite(); if (z.ebene === 'land') zeichneOben(); }
@@ -2108,6 +2630,13 @@ function lernReisekarte(d, karte, start) {
   const sjZeile = () => { const k = lernSjKurz(d); if (!k) return null;
     return el('button', { type: 'button', class: 'rk-sj-zeile', 'aria-haspopup': 'dialog', 'aria-label': `Mein Schuljahr: ${k}`, onclick: (ev) => lernSjBlatt(d, ev.currentTarget, wurzel) },
       el('span', { class: 'rk-sj-ring', 'aria-hidden': 'true' }), el('span', {}, k), el('i', { 'aria-hidden': 'true' }, ' ›')); };
+  // Advent: Hinweiszeile in „Gerade dran“ (Türchen bereit / warten / morgen) – Stand einmal je Sitzung, gleichzeitig mit den übrigen Abrufen; ohne Server nichts
+  // Urteil 1219/6: die Hinweiszeile hängt am Server-Stand (auch wenn das Gerät noch den 30.11. hat); nur die Dekoration (fest) am Gerätedatum
+  const advFrage = lernNeu(kind) && lernAdventAbfrage(kind.id);
+  let adventSt = advFrage ? lernAdventStandJetzt(kind.id) : null;
+  if (advFrage) lernAdventStand(kind.id).then((st) => (st?.aktiv ? lernAdventLaden().then(() => st) : null)).then((st) => { if (!st || !document.body.contains(wurzel)) return; adventSt = st;
+    lernErsetze(schwebe, ...(handy() ? geradeDran() : [])); zeichneSeite(); if (z.vb) { uniSchl = ''; zeichneOben(); } }).catch(() => { /* still */ });
+  const adventZeile = () => (adventSt && window.lernAdventZeile ? window.lernAdventZeile(kind.id, adventSt) : null);
   const geradeDran = () => {
     const kompakt = handy(); const nb = (d.nachbessern || []).length;
     const ex = nb ? lernExChip(d) : exZeile(); // KJ §0: Nachbessern zuerst, Expedition dann nur als Chip
@@ -2124,8 +2653,9 @@ function lernReisekarte(d, karte, start) {
     const text = st && !start.testDran && !start.wdh && !/Test/.test(start.text) ? `Weiter in ${st.name}` : start.text; // Name der Stadt aus der Karte (Reise-Aufbau)
     const knopf = !start.ziel ? el('p', { class: 'rk-start rk-start-zu' }, el('span', {}, el('b', {}, '🔒 ' + start.text), el('small', {}, 'Frag Mama oder Papa nach dem Plan'))) : el('a', { class: 'rk-start', href: start.ziel }, el('span', {}, el('b', {}, text + ' ›'), st && !start.testDran && !start.wdh ? el('small', {}, `Stadt ${st.nr} · ${st.titel || ''}`) : start.wdh ? el('small', {}, 'Zuerst ein paar Bordkarten von früher') : null));
     const anr = anredeHolen();
-    const karteEl = el('div', { class: 'rk-schwebe-karte' + (kompakt ? ' kompakt' : '') + (anr ? ' lr-jw-ecke-traeger' : '') }, zeile, start.ansage ? el('p', { class: 'lr-dock-ansage rk-ansage' }, start.ansage) : null, knopf, kompakt ? sjZeile() : null, anr);
-    return [nb ? lernNbKarte(d, { kompakt }) : null, ex, karteEl,
+    const karteEl = el('div', { class: 'rk-schwebe-karte' + (kompakt ? ' kompakt' : '') + (anr ? ' lr-jw-ecke-traeger' : '') }, zeile, start.ansage ? el('p', { class: 'lr-dock-ansage rk-ansage' }, start.ansage) : null, adventZeile(), knopf,
+      start.wdh ? null : lernExtraLink(start.ws, kind.id), kompakt ? el('div', { class: 'rk-sj-reihe' }, sjZeile(), el('a', { class: 'rk-ru-link', href: `#/regeln/${kind.id}` }, 'Regel-Universum ›')) : null, anr); // Bonus: „Noch 3 Extra-Bordkarten?“ wie auf der Tafel
+    return [lernNachbuchungHinweis(d), nb ? lernNbKarte(d, { kompakt }) : null, ex, karteEl, // Geschenk für die Landungen: auch auf der Karte (Abflugtafel abgeschaltet)
       lernZpKarte(d, { kompakt })]; // KJ §0.4: Zusatz · eingeplant unter „Gerade dran“
   };
 
@@ -2139,7 +2669,11 @@ function lernReisekarte(d, karte, start) {
   // ---------- Ansicht (viewBox) ----------
   const groesse = () => { const r = rahmen.getBoundingClientRect(); return [Math.max(200, r.width), Math.max(200, r.height)]; };
   const unten = () => (handy() ? (schwebe.getBoundingClientRect().height || 150) + 16 : 0);
-  function setzeVb(vb) { z.vb = vb; svg.setAttribute('viewBox', vb.map((v) => v.toFixed(1)).join(' ')); }
+  // Jugendwort-Schild auf der Ecke der Schwebekarte ragt oben heraus: liegt es unter der Quellenzeile, rückt die Zeile darüber (sie bleibt lesbar, 320 px)
+  const jwUeber = () => { const jw = schwebe.querySelector('.lr-jw-ecke'); if (!jw) return 0; const j = jw.getBoundingClientRect(), k0 = schwebe.getBoundingClientRect();
+    quelle.style.bottom = `${Math.round(unten())}px`; const q = quelle.getBoundingClientRect();
+    return j.width && j.left < q.right + 4 && j.top < q.bottom ? Math.ceil(Math.max(0, k0.top - j.top)) + 2 : 0; };
+  function setzeVb(vb) { z.vb = vb; svg.setAttribute('viewBox', vb.map((v) => v.toFixed(1)).join(' ')); fest?.vb?.(vb, groesse()[0]); } // Advent: Tönung bleibt am Kartenrand
   function passeAn(box, rand = 0.12) {
     const [W, H] = groesse(); const u = unten(); const hNutz = Math.max(120, H - u);
     let [x0, y0, x1, y1] = box; const bw = Math.max(20, x1 - x0) * (1 + 2 * rand), bh = Math.max(20, y1 - y0) * (1 + 2 * rand);
@@ -2147,6 +2681,7 @@ function lernReisekarte(d, karte, start) {
     setzeVb([cx - w / 2, cy - hNutz * k / 2, w, h]);
   }
   function passend() {
+    uniSchl = ''; // Regel-Universum: nach dem Einpassen die Ecke neu wählen
     const D = z.daten; if (!D) return;
     if (z.ebene === 'welt') {
       // S5: Handy startet als Ausschnitt um den aktuellen Kontinent
@@ -2190,7 +2725,7 @@ function lernReisekarte(d, karte, start) {
       if (z.ebene === 'land') cls.push(g.id === z.land ? 'rk-auf' : 'rk-gedaempft');
       if (z.sel === g.id) cls.push('rk-sel');
       const p = s('path', { d: g.d, class: cls.join(' '), 'data-id': g.id });
-      p.addEventListener('click', () => { if (gezogen) return; waehle(g.id); });
+      p.addEventListener('click', () => { if (gezogen) return; tippe(g.id); });
       ebenen.land.append(p);
     }
     if (z.ebene === 'land') { const g = D.gebiete.find((x) => x.id === z.land); if (g) ebenen.land.append(s('path', { d: g.d, class: 'rk-umriss' })); }
@@ -2232,7 +2767,7 @@ function lernReisekarte(d, karte, start) {
   // Pins, Beschriftungen, Städte – gleich groß beim Zoomen (gegen den Zoom skaliert); Überdeckung: wichtigere zuerst, Berührendes weglassen (§6)
   function zeichneOben() {
     lernErsetze(ebenen.oben); const D = z.daten; if (!D || !z.vb) return; const k = mass(); const [W, H] = groesse();
-    quelle.style.bottom = handy() ? `${Math.round(unten())}px` : ''; // K1: Quellen-Zeile unten links, auf dem Handy über der Schwebekarte
+    quelle.style.bottom = handy() ? `${Math.round(unten() + jwUeber())}px` : ''; // K1: Quellen-Zeile unten links, auf dem Handy über der Schwebekarte
     zeichneRouten();
     const belegt = []; const frei = (b) => !belegt.some((x) => !(b[2] < x[0] || b[0] > x[2] || b[3] < x[1] || b[1] > x[3]));
     const bild = (p) => [(p[0] - z.vb[0]) / k, (p[1] - z.vb[1]) / k]; // Bildschirm-Pixel
@@ -2260,7 +2795,7 @@ function lernReisekarte(d, karte, start) {
         pin.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(pin); }
       // hier bist du
       if (dranStadt) ebenen.oben.append(gr(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite), s('circle', { r: 10, class: 'rk-puls' }), s('circle', { r: 5, class: 'rk-hier' })));
-      return;
+      uniPlatz(); festZeichnen({ W, H, k, belegt, koepfe: [], pins: [], hier: dranStadt ? bild(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite)) : null, route: [] }); return;
     }
     // Kontinent und Land: Flaggen-Pins (Kopf = Flagge, Spitze = Hauptstadt bzw. Hauptort des Landesteils)
     // S2 (Prüfung RK-App 2, Abschnitt 2): Vorrang beim Beschriften, vier Lagen je Schild, kein Platz → Schild weglassen (Pin bleibt),
@@ -2273,18 +2808,22 @@ function lernReisekarte(d, karte, start) {
     const rang = (g, f) => { if (z.sel === g.id) return -1; if (!f) return 9; const zs = lernRkZustand(f, nst);
       if (zs === 'dran') return 0; if (naechste3.has(f.thema_id)) return 1; if (wiederOffenF(f)) return 2; if (['gesch', 'gold', 'kann'].includes(zs)) return 3;
       if (zs === 'plan' || zs === 'wartet') return 4; if (zs === 'zusatz') return 5; if (zs === 'offen') return 6; if (zs === 'gesperrt') return 7; return 8; };
-    const liste = D.gebiete.filter((g) => g.hs).map((g) => { const f = flugVon(z.kont, g.id); return { g, f, rang: rang(g, f) }; })
-      .sort((a, b) => a.rang - b.rang || (b.g.a || 0) - (a.g.a || 0));
+    // Doppeltippen: die Köpfe liegen nach dem ersten Tippen an derselben Stelle – die Reihenfolge der Köpfe hängt nicht an der Auswahl (rang0), nur die Schilder
+    const liste = D.gebiete.filter((g) => g.hs).map((g) => { const f = flugVon(z.kont, g.id); const rang0 = rang({ id: null }, f); return { g, f, rang: rang(g, f), rang0 }; })
+      .sort((a, b) => a.rang0 - b.rang0 || (b.g.a || 0) - (a.g.a || 0));
     const pins = []; const koepfe = [];
     const ueber = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
     // Reihenfolge: erst Köpfe und Schilder der Länder mit Flug (nach Vorrang), dann Länder ohne Flug – nur wo noch Platz ist
     const kopfSetzen = (x) => { const { g, f } = x;
-      if (z.ebene === 'land' && g.id !== z.land && !f) return null;
       const q = bild(g.hs.p); if (!imBild(q)) return null;
       const flaeche = (g.a || 0) / (k * k);
-      if (!f && flaeche < (z.ebene === 'land' ? 2200 : 60)) return null;
-      const r = f ? 13 : 9, h = f ? 30 : 22; const kb = (dx, dy) => [q[0] + dx - r - 1, q[1] - h + dy - r - 1, q[0] + dx + r + 1, q[1] - h + dy + r + 1];
+      // Karte: Länder ohne Thema zeigen Flagge und Hauptstadt – kleiner, ohne Abzeichen; in der Land-Ebene sind Nachbarn ohne Thema nur angedeutet (ohne Schild, nicht antippbar)
+      const angedeutet = !f && z.ebene === 'land' && g.id !== z.land;
+      const fremd = !f && !angedeutet && g.k !== z.kont; // Land eines anderen Kontinents am Rand: noch kleiner, auf dem Handy nur größere
+      if (!f && flaeche < (angedeutet ? 2200 : fremd && schmal() ? 500 : 60)) return null;
+      const r = f ? 13 : angedeutet || fremd ? 7 : 9, h = f ? 30 : angedeutet || fremd ? 17 : 22; const kb = (dx, dy) => [q[0] + dx - r - 1, q[1] - h + dy - r - 1, q[0] + dx + r + 1, q[1] - h + dy + r + 1];
       let off = [0, 0];
+      if (!f && !frei(kb(0, 0))) { const frei1 = [[-10, -10], [10, -10], [-14, 0], [14, 0], [0, -14]].find(([dx, dy]) => frei(kb(dx, dy))); if (frei1) off = frei1; } // Fächer: nur in eine freie Lage, Pins mit Thema behalten Vorrang
       if (f && !(z.ebene === 'land' && g.id === z.land)) { // Fächer: Kopf mit kleinerem Vorrang rückt bis 14 px schräg weg, wenn er mehr als ein Drittel überdeckt
         const zuViel = (b) => koepfe.some((o) => ueber(b, o) > (2 * r + 2) ** 2 / 3);
         if (zuViel(kb(0, 0))) { const kand = [[-10, -10], [10, -10], [-14, 0], [14, 0], [-10, 10], [10, 10], [0, -14]];
@@ -2293,22 +2832,25 @@ function lernReisekarte(d, karte, start) {
       const kopf = kb(off[0], off[1]);
       if (!f && !frei(kopf)) return null;
       koepfe.push(kopf); belegt.push(kopf);
-      const p0 = { g, f, q, off, r, h, rang: x.rang, schild: f || flaeche >= 2200 }; pins.push(p0); return p0; };
+      const p0 = { g, f, q, off, r, h, rang: x.rang, angedeutet, fremd, schild: !angedeutet && (f || flaeche >= 2200) }; pins.push(p0); return p0; };
     // Schilder: vier Lagen (rechts, links, oben, unten); frei = kein Schild, kein Kopf, kein Knopf darunter; kein Platz → weglassen
     const hsZeile = (x) => !!x.f && lernRkZustand(x.f, nst) !== 'gesperrt' && (!handy() || x.rang <= 1 || z.sel === x.g.id);
     const schildSetzen = (x) => { if (!x.schild || (z.ebene === 'land' && x.g.id === z.land)) return;
-      const name = String(x.g.n || '').toUpperCase(); const mitHs = hsZeile(x) && !!x.g.hs.n;
-      const w = Math.max(name.length * (x.f ? 8.2 : 7.2), mitHs ? String(x.g.hs.n).length * 6.4 : 0) + 6; const hh = mitHs ? 27 : 14;
+      if (!x.f && x.g.hs.n && schildLagen(x, true)) return; // Länder ohne Thema: Name und Hauptstadt, wo Platz ist – sonst nur der Name
+      schildLagen(x, false); };
+    const schildLagen = (x, hsOhne) => { const name = String(x.g.n || '').toUpperCase(); const mitHs = hsOhne || (hsZeile(x) && !!x.g.hs.n);
+      const w = Math.max(name.length * (x.f ? 8.2 : 7.2), mitHs ? String(x.g.hs.n).length * (x.f ? 6.4 : 5.6) : 0) + 6; const hh = mitHs ? (x.f ? 27 : 25) : 14;
       const cx = x.q[0] + x.off[0], cy = x.q[1] - x.h + x.off[1];
       const lagen = [{ a: 'start', x: x.r + 4, y: -1, b: [cx + x.r + 3, cy - 11, cx + x.r + 3 + w, cy - 11 + hh] },
         { a: 'end', x: -x.r - 4, y: -1, b: [cx - x.r - 3 - w, cy - 11, cx - x.r - 3, cy - 11 + hh] },
         { a: 'middle', x: 0, y: -x.r - 5 - (mitHs ? 13 : 0), b: [cx - w / 2, cy - x.r - 16 - (mitHs ? 13 : 0), cx + w / 2, cy - x.r - 2] },
         { a: 'middle', x: 0, y: x.h - x.off[1] + 13, b: [cx - w / 2, x.q[1] + 3, cx + w / 2, x.q[1] + 3 + hh] }];
       const l = lagen.find((y) => frei(y.b));
-      if (l) { belegt.push(l.b); x.label = { a: l.a, x: l.x, y: l.y, hs: mitHs }; }
-      else if (x.f && (x.rang <= 1 || z.sel === x.g.id)) { x.label = { ...lagen[0], hs: false }; } }; // gerade dran / nächste 3 / angetippt: immer beschriftet
+      if (l) { belegt.push(l.b); x.label = { a: l.a, x: l.x, y: l.y, hs: mitHs }; return true; }
+      if (hsOhne) return false;
+      if (x.f && (x.rang <= 1 || z.sel === x.g.id)) { x.label = { ...lagen[0], hs: false }; } return false; }; // gerade dran / nächste 3 / angetippt: immer beschriftet
     const mitF = liste.filter((x) => x.f).map(kopfSetzen).filter(Boolean);
-    for (const x of mitF) schildSetzen(x);
+    for (const x of mitF.slice().sort((a, b) => a.rang - b.rang || (b.g.a || 0) - (a.g.a || 0))) schildSetzen(x);
     for (const x of liste.filter((y) => !y.f)) { const p0 = kopfSetzen(x); if (p0) schildSetzen(p0); }
     for (const x of pins.slice().reverse()) {
       if (z.ebene === 'land' && x.g.id === z.land) { // K3: Hauptstadt in der Land-Ebene nur als ◉ (überdeckt die erste Haltestelle nicht)
@@ -2370,19 +2912,55 @@ function lernReisekarte(d, karte, start) {
       lernErsetze(hinweis, f?.gesperrt ? el('p', { class: 'rk-grund rk-grund-karte' }, '🔒 ' + grundVon(f)) : null,
         nx ? el('button', { type: 'button', class: 'rk-weiter-hinweis', onclick: () => { z.kont = nx.kontinent_id; geheLand(lernRkSchl(nx)); } }, `Teil ${nx.teil} geht weiter in ${nx.land} ›`) : null);
     } else lernErsetze(hinweis);
+    uniPlatz();
+    if (fest) { // Advent: Pins (Kopfmitte am Bildschirm), Route der Länder bzw. Städte, Belegung der Beschriftungen – für Mützen, Stern, Schlitten, Stiefel, Feuerwerk
+      const fp = pins.filter((x) => !(z.ebene === 'land' && x.g.id === z.land)).map((x) => { const zst = x.f ? lernRkZustand(x.f, nst) : null;
+        return { id: x.g.id, x: x.q[0] + x.off[0], y: x.q[1] - x.h + x.off[1], r: x.r, spitze: x.q, f: !!x.f, zst, dran: !!x.f && x.f === dranFlug,
+          abz: !!x.f && (['gold', 'gesch', 'kann', 'zusatz', 'dran'].includes(zst) || (['plan', 'wartet'].includes(zst) && !!x.f.plan_platz)), gelandet: ['gesch', 'gold'].includes(zst) }; });
+      const gs = new Map(D.gebiete.map((g0) => [g0.id, g0]));
+      const route = z.ebene === 'kontinent' ? reihe(z.kont).map((f) => gs.get(lernRkSchl(f))).filter((g0) => g0?.hs).map((g0) => bild(g0.hs.p)).map((q) => [q[0], q[1] - 30]) // Kopfhöhe der Pins
+        : z.ebene === 'land' ? (flugVon(z.kont, z.land)?.staedte || []).slice().sort((a, b) => Number(a.nr) - Number(b.nr)).map((c) => bild(lernKarteProj(D.proj, c.laenge, c.breite))) : [];
+      festZeichnen({ W, H, k, belegt, koepfe, pins: fp, hier: null, route }); }
   }
+  // Advent: zeichnen, sobald lernen-advent.js da ist (Fehler: ohne Ebene); Schlüssel der festen Ebenen (Größe, Ecken von Sonne/Knöpfen/Quelle, Höhe „Gerade dran“)
+  function festZeichnen(lage) {
+    if (!fest || !window.lernFestZeichnen) return;
+    const kb = rahmen.getBoundingClientRect(); const rel = (e0) => { if (!e0) return null; const r = e0.getBoundingClientRect(); return r.width ? [r.left - kb.left, r.top - kb.top, r.width, r.height] : null; };
+    window.lernFestZeichnen(fest, { ...lage, ebene: z.ebene, ort: `${z.kont}/${z.land}/${z.sel}`, vb: z.vb, uni: rel(universum), zoom: rel(zoomKnoepfe), quelle: rel(quelle), unten: Math.round(unten()), wurzel, tag: new Date() });
+  }
+  if (fest) { wurzel.classList.add('lr-fest'); lernAdventLaden().then(() => { if (document.body.contains(wurzel) && z.vb) zeichneOben(); }).catch(() => { fest.rand.remove(); }); }
   const hinweis = el('div', { class: 'rk-hinweis' }); kartenTeil.append(hinweis);
-  function lernRkPin({ g, f, label, off = [0, 0] }, k, gr) {
+  // Ecke für das Regel-Universum: oben links, unten rechts, unten links, rechts unter den Zoom-Knöpfen – die mit der kleinsten Überdeckung
+  // (Pins und Schilder der Route, Haltestellen, Kontinent-Namen, Zoom-Knöpfe, Quellenzeile, Legende, „Gerade dran“). Beim Verschieben bleibt sie stehen.
+  let uniSchl = '';
+  function uniPlatz() {
+    const kb = kartenTeil.getBoundingClientRect(); if (!kb.width) return;
+    const sw = handy() ? Math.round(unten()) : 0;
+    const schl = [z.ebene, z.kont, z.land, Math.round(kb.width), Math.round(kb.height), sw].join('|'); if (schl === uniSchl) return; uniSchl = schl;
+    const zr = zoomKnoepfe.getBoundingClientRect(); const zu = Math.round(zr.bottom - kb.top + 10);
+    const kand = [{ left: '10px', top: '10px' }, { right: '10px', bottom: `${sw + 10}px` }, { left: '10px', bottom: `${sw + 30}px` }, { right: '6px', top: `${zu}px` }];
+    const hind = [...ebenen.oben.querySelectorAll('.rk-pin-flug .rk-kopfring, .rk-pin-flug .rk-pland, .rk-pin-flug .rk-phs, .rk-pin-flug .rk-spitze, .rk-st-g, .rk-kname, .rk-kzahl, .rk-station, .rk-hier, .rk-hs-ring')]
+      .map((e) => e.getBoundingClientRect()).filter((r) => r.width || r.height);
+    for (const e0 of [zoomKnoepfe, quelle, legende.hidden ? null : legende, ...schwebe.children, hinweis, ...(blatt.hidden ? [] : [blatt])]) { if (!e0) continue; const r = e0.getBoundingClientRect(); if (r.width) hind.push(r); }
+    const ueber = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left) + 4) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) + 4);
+    let best = null, bestU = Infinity;
+    for (const k0 of kand) { Object.assign(universum.style, { left: 'auto', right: 'auto', top: 'auto', bottom: 'auto' }, k0); const r = universum.getBoundingClientRect();
+      const raus = r.top < kb.top || r.bottom > kb.bottom || r.left < kb.left || r.right > kb.right;
+      const u = raus ? 1e9 : hind.reduce((s0, h) => s0 + ueber(r, h), 0); if (u < bestU) { bestU = u; best = k0; } if (!u) break; }
+    Object.assign(universum.style, { left: 'auto', right: 'auto', top: 'auto', bottom: 'auto' }, best);
+    universum.dataset.ecke = kand.indexOf(best);
+  }
+  function lernRkPin({ g, f, label, off = [0, 0], angedeutet = false, fremd = false }, k, gr) {
     const zst = lernRkZustand(f, nst); const iso = g.iso;
     const marke = zst === 'gold' ? '★' : zst === 'gesch' ? '✓' : zst === 'kann' ? '◉' : (zst === 'plan' || zst === 'wartet') && f.plan_platz ? String(f.plan_platz) : zst === 'zusatz' ? '+' : zst === 'dran' ? '✈' : null;
-    const r = f ? 13 : 9; const h = f ? 30 : 22;
+    const r = f ? 13 : angedeutet || fremd ? 7 : 9; const h = f ? 30 : angedeutet || fremd ? 17 : 22;
     const wiederOffen = f && (f.staedte || []).some((c) => c.stand === 'wieder_offen');
     const teil = f && Number(f.teil_von) > 1;
     // Kopf (bei Fächer versetzt) – Schild, Abzeichen und Trefferfläche wandern mit, die Spitze bleibt an der Hauptstadt
     const kopfKids = [
-      s('circle', { cy: 4, r: 22, class: 'rk-treffer' }), // K1: feste Trefferfläche (≥ 44 px), unabhängig vom Puls
+      angedeutet ? null : s('circle', { cy: 4, r: 22, class: 'rk-treffer' }), // K1: feste Trefferfläche (≥ 44 px), unabhängig vom Puls
       s('path', { d: `M${-off[0]},${h - off[1]} L${-r * 0.42},${r * 0.6} A${r},${r} 0 1 1 ${r * 0.42},${r * 0.6} Z`, class: 'rk-nadel rk-n-' + (f ? zst : 'ohne') }),
-      iso ? s('image', { href: lernRkFlagge(iso), x: -r + 2, y: -r + 2, width: (r - 2) * 2, height: (r - 2) * 2, 'clip-path': 'url(#rk-kreis)', preserveAspectRatio: 'xMidYMid slice', class: f && zst !== 'gesperrt' ? '' : 'rk-blass' }) : null,
+      iso ? s('image', { href: lernRkFlagge(iso), x: -r + 2, y: -r + 2, width: (r - 2) * 2, height: (r - 2) * 2, 'clip-path': 'url(#rk-kreis)', preserveAspectRatio: 'xMidYMid slice', class: f && zst === 'gesperrt' ? 'rk-blass' : '' }) : null, // Karte: Länder ohne Thema in Farbe (kleiner Kopf statt grau)
       s('circle', { r: r - 2, class: 'rk-kopfring' }),
       marke ? s('g', { transform: `translate(${r * 0.8},${-r * 0.8})` }, s('circle', { r: 7.5, class: 'rk-marke rk-m-' + zst }), s('text', { class: 'rk-marke-t', y: 0.5 }, marke)) : null,
       // RK-D: im Plan und gesperrt → kleines 🔒 unten links am Kopf (gegenüber der Nummer; mit Teil-Abzeichen oben links)
@@ -2390,28 +2968,70 @@ function lernReisekarte(d, karte, start) {
       wiederOffen ? s('g', { transform: `translate(${r * 0.8},${r * 0.8})` }, s('circle', { r: 7, class: 'rk-marke rk-m-wieder' }), s('text', { class: 'rk-marke-t', y: 0.5 }, '↻')) : null,
       teil ? s('g', { transform: `translate(${-r * 0.9},${r * 0.75})` }, s('rect', { x: -10, y: -7, width: 20, height: 14, rx: 7, class: 'rk-teil' }), s('text', { class: 'rk-teil-t', y: 0.5 }, `${f.teil}/${f.teil_von}`)) : null,
       label ? s('text', { class: 'rk-pland' + (f ? '' : ' k') + (zst === 'gesperrt' ? ' grau' : ''), x: label.x, y: label.y, 'text-anchor': label.a }, String(g.n || '').toUpperCase()) : null,
-      label?.hs && g.hs.n ? s('text', { class: 'rk-phs', x: label.x, y: label.y + 12, 'text-anchor': label.a }, g.hs.n) : null];
+      label?.hs && g.hs.n ? s('text', { class: 'rk-phs' + (f ? '' : ' k'), x: label.x, y: label.y + (f ? 12 : 11), 'text-anchor': label.a }, g.hs.n) : null];
     const kopfG = s('g', { class: 'rk-kopf-g', transform: `translate(${off[0]},${-h + off[1]})` }, ...kopfKids);
     const pin = gr(g.hs.p, off[0] || off[1] ? s('line', { x1: 0, y1: 0, x2: off[0], y2: -h + off[1] + r, class: 'rk-faecher' }) : null, kopfG, s('circle', { r: 2.2, class: 'rk-spitze' }));
-    pin.classList.add('rk-pin'); if (f) pin.classList.add('rk-pin-flug'); if (zst === 'gesperrt') pin.classList.add('rk-pin-gesperrt'); if (zst === 'wartet') pin.classList.add('rk-pin-wartet');
+    pin.classList.add('rk-pin'); if (f) pin.classList.add('rk-pin-flug'); else pin.classList.add('rk-pin-ohne'); if (angedeutet) pin.classList.add('rk-pin-angedeutet'); if (fremd) pin.classList.add('rk-pin-fremd'); if (zst === 'gesperrt') pin.classList.add('rk-pin-gesperrt'); if (zst === 'wartet') pin.classList.add('rk-pin-wartet');
     // K1: der Puls liegt als eigene Ebene unter dem Pin (ohne Treffer) – der Pin selbst bewegt sich nicht, die Trefferfläche bleibt fest
     if (zst === 'dran') { const pu = gr(g.hs.p, s('circle', { r: 9, class: 'rk-puls', 'pointer-events': 'none' })); pu.classList.add('rk-puls-ebene'); ebenen.oben.append(pu); }
     const grund = f?.gesperrt ? grundVon(f) : null;
-    const wort = `${g.n}, ${g.region ? 'Hauptort' : 'Hauptstadt'} ${g.hs.n}${f ? ', ' + (zst === 'wartet' || zst === 'gesperrt' ? (f.gesperrt_grund === 'klasse' && f.ab_klasse ? `ab Klasse ${f.ab_klasse}` : `wartet – ${String(grund || '').replace(/^Erst/, 'erst')}`) + (zst === 'wartet' && f.plan_platz ? `, Platz ${f.plan_platz} im Plan` : '') : (LERN_RK_WORT[zst] || '')) : ''}${wiederOffen ? ', ↻ wieder offen – nachbessern' : ''}`;
-    pin.setAttribute('role', 'button'); pin.setAttribute('tabindex', '0'); pin.setAttribute('aria-label', wort); pin.setAttribute('data-id', g.id);
-    pin.addEventListener('click', (ev) => { ev.stopPropagation(); if (!gezogen) waehle(g.id); });
-    pin.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); waehle(g.id); } });
+    const woanders = f ? null : themaWoanders(g); // Land mit Thema auf einem anderen Kontinent (z. B. Algerien auf der Europa-Karte)
+    const wort = `${g.n}, ${g.region ? 'Hauptort' : 'Hauptstadt'} ${g.hs.n}${!f ? (woanders ? `, Thema auf dem Kontinent ${lernRkKurz(KONT.find((x) => x.id === woanders.kontinent_id)?.reise || '')}` : ', noch kein Thema') : ''}${f ? ', ' + (zst === 'wartet' || zst === 'gesperrt' ? (f.gesperrt_grund === 'klasse' && f.ab_klasse ? `ab Klasse ${f.ab_klasse}` : `wartet – ${String(grund || '').replace(/^Erst/, 'erst')}`) + (zst === 'wartet' && f.plan_platz ? `, Platz ${f.plan_platz} im Plan` : '') : (LERN_RK_WORT[zst] || '')) : ''}${wiederOffen ? ', ↻ wieder offen – nachbessern' : ''}`;
+    pin.setAttribute('data-id', g.id);
+    if (angedeutet) { pin.setAttribute('aria-hidden', 'true'); return pin; } // Land-Ebene: Nachbar ohne Thema nur angedeutet
+    pin.setAttribute('role', 'button'); pin.setAttribute('tabindex', '0'); pin.setAttribute('aria-label', wort);
+    if (kannHinein(g.id)) pin.setAttribute('aria-description', 'Zweimal antippen oder zweimal Enter: Städte ansehen');
+    pin.addEventListener('click', (ev) => { ev.stopPropagation(); if (!gezogen) tippe(g.id); });
+    // Tastatur: Enter öffnet das Infofeld, ein zweites Enter (Infofeld offen) führt hinein – wie der Knopf „Städte in … ansehen“
+    pin.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (ev.key === 'Enter' && z.sel === g.id && kannHinein(g.id)) { geheLand(g.id); return; } waehle(g.id, true); } });
     return pin;
   }
 
   // ---------- Blatt (§7) und Pfad-Zeile ----------
-  function waehle(id) {
+  function waehle(id, fokus = false) {
     z.sel = id; zeichneLaender(); zeichneOben(); zeigeBlatt();
+    if (fokus) ebenen.oben.querySelector(`.rk-pin[data-id="${CSS.escape(String(id))}"]`)?.focus(); // Tastatur: Fokus bleibt am (neu gezeichneten) Pin
   }
+  // Doppelklick/Doppeltipp auf ein Land mit Thema → direkt in die Land-Ebene (wie der Knopf „Städte in … ansehen“); der Einfachklick wartet nicht
+  // (erster Klick öffnet sofort das Infofeld, der zweite innerhalb von 450 ms auf dasselbe Land führt hinein). Gesperrte Länder: kein Durchgriff.
+  const kannHinein = (id) => { if (z.ebene !== 'kontinent') return false; const f = flugVon(z.kont, id); return !!f && lernRkZustand(f, nst) !== 'gesperrt'; };
+  let letzterTipp = null;
+  function tippe(id) {
+    const jetzt = performance.now(); const zweiter = letzterTipp && letzterTipp.id === id && jetzt - letzterTipp.t < 450 && z.sel === id;
+    letzterTipp = zweiter ? null : { id, t: jetzt };
+    if (zweiter) { if (kannHinein(id)) geheLand(id); return; }
+    waehle(id);
+  }
+  const themaWoanders = (g) => alleFluege.find((y) => lernRkSchl(y) === g.id && y.kontinent_id !== z.kont) || null;
   function springeZu(y) { const id = lernRkSchl(y); if (z.ebene === 'kontinent' && z.kont === y.kontinent_id) { waehle(id); return; } z.kont = y.kontinent_id; geheKontinent(y.kontinent_id, id); }
+  // Offene Flüge von der Kartenseite aus startbar (Karte selbst unverändert): dieselbe Route wie „Mein Weg › Kontinente“ (#/lerneinheit/<kind>-<einheit>).
+  // Offen = nach dem Zustand der Karte dran, im Plan, Zusatz oder offen (nie gesperrt/wartet, nie geschafft) und mit Einheit beim Kind – nichts wird neu freigeschaltet.
+  const RK_OFFEN = new Set(['dran', 'plan', 'zusatz', 'offen']);
+  const einheitVon = (f) => (d.mit || []).find((e) => e.thema_id && Number(e.thema_id) === Number(f.thema_id)) || null;
+  // Auflagen aus Werkstatt 1156 b: bereits gelandete bzw. zur Wiederholung oder als „kann er“ gesetzte Flüge bekommen keinen Startlink –
+  // weder nach dem Stand des Flugs (stufe wiederholung/komplett, gesetzt wiederholen/komplett) noch, wenn „Mein Weg › Kontinente“ die Einheit als gelandet führt.
+  // Der gerade dran befindliche Flug (Startknopf) bleibt davon unberührt.
+  const flugFertig = (f) => ['wiederholung', 'komplett'].includes(f.stufe) || ['wiederholen', 'komplett'].includes(f.gesetzt);
+  const flugZiel = (f) => { if (!f || f.gesperrt) return null; const zst = lernRkZustand(f, nst); if (!RK_OFFEN.has(zst) || (zst !== 'dran' && flugFertig(f))) return null;
+    const e = einheitVon(f); return e && (zst === 'dran' || !lernGelandet(e)) ? `#/lerneinheit/${kind.id}-${e.id}` : null; };
+  const flugPflicht = (f) => (f.staedte || []).filter((c) => c.pflicht !== false).sort((a, b) => Number(a.nr) - Number(b.nr));
+  const flugStand = (f) => { const ps = flugPflicht(f); return `${ps.filter(lernStadtGelandet).length}/${ps.length}`; };
+  // Flug des Startknopfs: „Weiter in …“ steht dort schon – kein zweiter Knopf im Blatt bzw. an der Stadt
+  const startThema = (() => { const e = start?.einheit ? (d.mit || []).find((x) => Number(x.id) === Number(start.einheit)) : null; return e?.thema_id ? Number(e.thema_id) : start?.flugThema || null; })();
+  const weiterStadt = (f) => flugPflicht(f).find((c) => !lernStadtGelandet(c)) || null;
+  const kontReihe = (f) => KONT.findIndex((k) => k.id === f.kontinent_id);
+  const auchOffen = (ohne) => alleFluege.filter((f) => !ohne.includes(f) && flugZiel(f))
+    .sort((a, b) => kontReihe(a) - kontReihe(b) || (a.zusatz ? 1 : 0) - (b.zusatz ? 1 : 0) || (Number(a.plan_platz) || 999) - (Number(b.plan_platz) || 999));
+  const offenZeile = (f) => el('a', { class: 'rk-lzeile rk-lzeile-los', href: flugZiel(f) },
+    el('img', { class: 'rk-mini-flagge', src: lernRkFlagge(f.iso), alt: '' }), el('span', {}, el('b', {}, f.land), ` · ${f.titel}${Number(f.teil_von) > 1 ? ` · Teil ${f.teil} von ${f.teil_von}` : ''}${f.zusatz ? ' · Zusatz' : ''}`),
+    el('span', { class: 'rk-l-los', 'aria-label': `${flugStand(f)} Städte – Flug öffnen` }, `${flugStand(f)} ›`));
+  const auchOffenTeil = (liste) => { if (!liste.length) return null; const zeilen = liste.map(offenZeile);
+    return liste.length > 3 ? el('details', { class: 'rk-auch-offen' }, el('summary', {}, el('h4', {}, `AUCH OFFEN (${liste.length})`)), ...zeilen)
+      : el('div', { class: 'rk-auch-offen' }, el('h4', {}, 'AUCH OFFEN'), ...zeilen); };
   function zeigeBlatt() {
     const D = z.daten; const g = D?.gebiete?.find((x) => x.id === z.sel); if (!g) { blatt.hidden = true; lernErsetze(blatt); zeichneSeite(); return; }
-    const f = flugVon(z.kont, g.id); const zst = lernRkZustand(f, nst); const kont = KONT.find((x) => x.id === z.kont);
+    const f = flugVon(z.kont, g.id); const zst = lernRkZustand(f, nst); const kont = KONT.find((x) => x.id === (f || g.k === z.kont ? z.kont : g.k));
+    const woanders = f ? null : themaWoanders(g);
     const teile = f && Number(f.teil_von) > 1 ? alleFluege.filter((y) => (y.teil_stamm || y.thema_id) === (f.teil_stamm || f.thema_id)).sort((a, b) => Number(a.teil) - Number(b.teil)) : [];
     const vorTeil = teile.find((y) => Number(y.teil) === Number(f?.teil) - 1);
     const inhalt = [
@@ -2419,7 +3039,10 @@ function lernReisekarte(d, karte, start) {
       el('p', { class: 'rk-cap' }, g.region ? 'LANDESTEIL' : 'LAND'),
       el('h3', { class: 'rk-bname' }, g.iso ? el('img', { class: 'rk-plakette', src: lernRkFlagge(g.iso), alt: '' }) : null, g.n),
       el('p', { class: 'rk-sub' }, `◉ ${g.region ? 'Hauptort' : 'Hauptstadt'}: ${g.hs?.n || '–'}${kont ? ` · Kontinent ${lernRkKurz(kont.reise)}` : ''}`),
-      f ? el('p', { class: 'rk-flug' }, el('b', {}, `✈ ${f.titel}${Number(f.teil_von) > 1 ? ` – Teil ${f.teil} von ${f.teil_von}` : ''}`), ` · ${(f.staedte || []).length} Städte`) : el('p', { class: 'rk-sub' }, 'Hier gibt es (noch) keinen Mathe-Flug.'),
+      f ? el('p', { class: 'rk-flug' }, el('b', {}, `✈ ${f.titel}${Number(f.teil_von) > 1 ? ` – Teil ${f.teil} von ${f.teil_von}` : ''}`), ` · ${(f.staedte || []).length} Städte`)
+        : woanders ? el('p', { class: 'rk-sub' }, `Das Thema hier gehört zum Kontinent ${lernRkKurz(KONT.find((x) => x.id === woanders.kontinent_id)?.reise || '')}.`)
+          : el('p', { class: 'rk-ohne-thema' }, 'Hier gibt es noch kein Thema.'),
+      woanders ? el('button', { type: 'button', class: 'rk-grund-knopf', onclick: () => springeZu(woanders) }, `Zu ${woanders.land} ›`) : null,
       f?.untertitel ? el('p', { class: 'rk-sub' }, f.untertitel) : null,
       f ? el('p', { class: 'rk-zustand rk-zw-' + zst }, (zst === 'plan' || zst === 'wartet') && f.plan_platz ? `Im Plan · Platz ${f.plan_platz}` : zst === 'gold' ? 'Alle Städte sind abgelegt. Hier musst du nichts mehr wiederholen.' : LERN_RK_WORT[zst]) : null,
       // RK-D: Grund der Sperre mit 🔒 vorne; bei fehlendem Visum ein Knopf zum (ersten) Land, das zuerst geschafft werden muss
@@ -2430,7 +3053,9 @@ function lernReisekarte(d, karte, start) {
       teile.length ? el('p', { class: 'rk-teile' }, ...teile.flatMap((y, i) => [i ? ' · ' : null, el('button', { type: 'button', class: 'rk-teil-link', onclick: () => { z.kont = y.kontinent_id; z.sel = lernRkSchl(y); if (z.ebene === 'land') geheLand(lernRkSchl(y)); else geheKontinent(y.kontinent_id, lernRkSchl(y)); } },
         `Teil ${y.teil}: `, el('img', { class: 'rk-mini-flagge', src: lernRkFlagge(y.iso), alt: '' }), ` ${y.land}${y === f ? ' (hier)' : ['gesch', 'gold', 'kann'].includes(lernRkZustand(y, nst)) ? ' ✓' : ''}`)])) : null,
       vorTeil && !['gesch', 'gold', 'kann'].includes(lernRkZustand(vorTeil, nst)) && zst !== 'dran' ? el('p', { class: 'rk-sub' }, `Erst Teil ${vorTeil.teil} in ${vorTeil.land}`) : null,
-      f && z.ebene !== 'land' && zst !== 'gesperrt' ? el('button', { type: 'button', class: 'rk-staedte-knopf', onclick: () => geheLand(g.id) }, `Städte in ${g.n} ansehen ›`) : null];
+      f && z.ebene !== 'land' && zst !== 'gesperrt' ? el('button', { type: 'button', class: 'rk-staedte-knopf', onclick: () => geheLand(g.id) }, `Städte in ${g.n} ansehen ›`) : null,
+      f && flugZiel(f) && Number(f.thema_id) !== startThema ? el('a', { class: 'rk-weiter-knopf', href: flugZiel(f) }, `Weiter in ${weiterStadt(f)?.name || f.land} ›`) : null,
+      handy() ? auchOffenTeil(auchOffen([f].filter(Boolean))) : null]; // Handy: die offenen Flüge (am Rechner in der rechten Spalte) im bestehenden Blatt
     if (rechner()) { blatt.hidden = true; lernErsetze(blatt); zeichneSeite(inhalt); }
     else { blatt.hidden = false; lernErsetze(blatt, ...inhalt); }
   }
@@ -2448,14 +3073,23 @@ function lernReisekarte(d, karte, start) {
   // Rechner: rechte Spalte – Gerade dran + Startknopf, angetipptes Land, „Meine Route · Länder“ bzw. „Städte in …“
   function zeichneSeite(blattInhalt = null) {
     if (!rechner()) { lernErsetze(seite); return; }
-    const teile = [el('section', { class: 'rk-seite-karte' }, ...geradeDran()), lernSjKarte(d)]; // KJ §0.5: Mein Schuljahr in der rechten Spalte
+    const teile = [el('section', { class: 'rk-seite-karte' }, ...geradeDran()), lernSjKarte(d), // KJ §0.5: Mein Schuljahr in der rechten Spalte
+      el('a', { class: 'lr-textlink rk-ru-link', href: ruZiel }, 'Regel-Universum ›')]; // auffindbar auch ohne das schwebende Objekt
     if (blattInhalt) teile.push(el('section', { class: 'rk-seite-karte rk-seite-blatt' }, ...blattInhalt));
     if (z.ebene === 'kontinent') { const r = reihe(z.kont);
-      if (r.length) teile.push(el('section', { class: 'rk-seite-karte' }, el('h4', {}, 'MEINE ROUTE · LÄNDER'), ...r.map((f, i) => el('button', { type: 'button', class: 'rk-lzeile', onclick: () => waehle(lernRkSchl(f)) },
-        el('span', { class: 'rk-nr rk-zn-' + lernRkZustand(f, nst) }, String(i + 1)), el('img', { class: 'rk-mini-flagge', src: lernRkFlagge(f.iso), alt: '' }), el('span', {}, el('b', {}, f.land), ` · ${f.titel}${Number(f.teil_von) > 1 ? ` · Teil ${f.teil} von ${f.teil_von}` : ''}`, f.gesperrt ? el('small', {}, ' 🔒 wartet') : null))))); }
+      // Zeile mit offenem Flug: führt in den Flug (wie „Mein Weg › Kontinente“), sonst wie bisher: Land auf der Karte zeigen
+      const zeile = (f, i) => { const ziel = flugZiel(f); const innen = [el('span', { class: 'rk-nr rk-zn-' + lernRkZustand(f, nst) }, String(i + 1)), el('img', { class: 'rk-mini-flagge', src: lernRkFlagge(f.iso), alt: '' }),
+        el('span', {}, el('b', {}, f.land), ` · ${f.titel}${Number(f.teil_von) > 1 ? ` · Teil ${f.teil} von ${f.teil_von}` : ''}`, f.gesperrt ? el('small', {}, ' 🔒 wartet') : null)];
+        return ziel ? el('a', { class: 'rk-lzeile rk-lzeile-los', href: ziel }, ...innen, el('span', { class: 'rk-l-los', 'aria-label': `${flugStand(f)} Städte – Flug öffnen` }, `${flugStand(f)} ›`))
+          : el('button', { type: 'button', class: 'rk-lzeile', onclick: () => waehle(lernRkSchl(f)) }, ...innen); };
+      const rest = auchOffenTeil(auchOffen(r));
+      if (r.length || rest) teile.push(el('section', { class: 'rk-seite-karte' }, r.length ? el('h4', {}, 'MEINE ROUTE · LÄNDER') : null, ...r.map(zeile), rest)); }
     if (z.ebene === 'land') { const f = flugVon(z.kont, z.land);
-      if (f) teile.push(el('section', { class: 'rk-seite-karte' }, el('h4', {}, `STÄDTE IN ${String(f.land).toUpperCase()}`), ...(f.staedte || []).slice().sort((a, b) => Number(a.nr) - Number(b.nr)).map((c) => el('div', { class: 'rk-lzeile' },
-        el('span', { class: 'rk-nr rk-zs-' + (c.abgelegt ? 'abgelegt' : f.gesperrt && (c.stand || 'offen') === 'offen' ? 'grau' : c.stand || 'offen') + (c.pflicht === false ? ' kuer' : '') }, c.abgelegt ? '★' : String(c.nr)), el('span', {}, el('b', {}, c.name), ` · ${c.titel || ''}${c.pflicht === false ? ' · Kür' : ''}`, el('small', {}, ` ${c.abgelegt ? LERN_RK_STADT.abgelegt : LERN_RK_STADT[c.stand] || ''}`)))))); }
+      // offener Flug (nicht der des Startknopfs): die nächste offene Stadt führt in den Flug
+      const weiter = flugZiel(f) && Number(f.thema_id) !== startThema ? weiterStadt(f) : null;
+      if (f) teile.push(el('section', { class: 'rk-seite-karte' }, el('h4', {}, `STÄDTE IN ${String(f.land).toUpperCase()}`), ...(f.staedte || []).slice().sort((a, b) => Number(a.nr) - Number(b.nr)).map((c) => el(c === weiter ? 'a' : 'div', { class: 'rk-lzeile' + (c === weiter ? ' rk-lzeile-los' : ''), ...(c === weiter ? { href: flugZiel(f) } : {}) },
+        el('span', { class: 'rk-nr rk-zs-' + (c.abgelegt ? 'abgelegt' : f.gesperrt && (c.stand || 'offen') === 'offen' ? 'grau' : c.stand || 'offen') + (c.pflicht === false ? ' kuer' : '') }, c.abgelegt ? '★' : String(c.nr)), el('span', {}, el('b', {}, c.name), ` · ${c.titel || ''}${c.pflicht === false ? ' · Kür' : ''}`, el('small', {}, ` ${c.abgelegt ? LERN_RK_STADT.abgelegt : LERN_RK_STADT[c.stand] || ''}`)),
+        c === weiter ? el('span', { class: 'rk-l-los' }, 'Weiter ›') : null)))); }
     lernErsetze(seite, ...teile);
   }
   // ---------- Ebenen wechseln (weich, ≤ 0,5 s) ----------
@@ -2472,7 +3106,7 @@ function lernReisekarte(d, karte, start) {
     const von = z.vb ? z.vb.slice() : null; passend(); const nach = z.vb.slice();
     if (!von || lernWenigBewegung()) { zeichneOben(); return; }
     const t0 = performance.now(); const lauf = (t) => { const p = Math.min(1, (t - t0) / 450); const e = 1 - Math.pow(1 - p, 3);
-      setzeVb(von.map((v, i) => v + (nach[i] - v) * e)); if (p < 1) requestAnimationFrame(lauf); else zeichneOben(); };
+      setzeVb(von.map((v, i) => v + (nach[i] - v) * e)); if (p < 1) requestAnimationFrame(lauf); else { uniSchl = ''; zeichneOben(); } };
     requestAnimationFrame(lauf);
   }
   // ---------- Verschieben (Finger/Maus), Zoomen (zwei Finger, Mausrad, + / −) ----------
@@ -2567,6 +3201,7 @@ async function viewReisepass(arg) {
   el('p', { class: 'lr-ueber' }, 'STIL'), el('div', { class: 'lr-chips' }, ...LERN_STILE.map(([s, t, h]) =>
     el('button', { type: 'button', class: kind.stil === s ? 'on' : '', 'aria-pressed': String(kind.stil === s), onclick: () => setze(s, kind.welt || 'Ozean') }, t, el('small', {}, ' · ' + h)))));
   lernErsetze(main, lernRahmen(kind, 'reisepass',
+    ...(lernNeu(kind) ? [el('header', { class: 'lr-kopf' }, el('p', { class: 'lr-ueber' }, `MATHE${kind.klasse ? ' · KLASSE ' + kind.klasse : ''}`), el('h1', { class: 'lr-titel' }, 'Mein Weg')), lernWegReiter(kind, 'reisepass')] : []), // Reisepass als Reiter von „Mein Weg“
     lernKopf('REISEPASS', kind.name), lernStats(konto, { d }),
     // AB-A: Abzeichen der Landungen (gleichwertig nebeneinander)
     konto?.abzeichen ? el('section', { class: 'lr-karte-box lr-abzeichen-zeile' }, el('h2', {}, 'Abzeichen'),
@@ -2750,12 +3385,16 @@ function lernAufgabe(a, vorher, opts = {}) {
   } else if (f.grafik) teile.push(f.grafik.typ && f.grafik.typ !== 'zahlenstrahl' ? lernBild(f.grafik) : lernZahlenstrahl(f.grafik, false));
   if (a.antworttyp === 'auswahl') {
     const name = 'a' + a.id + '-' + Math.random().toString(36).slice(2, 7);
-    teile.push(el('div', { class: 'lern-auswahl', role: 'radiogroup' }, (a.antworten || []).map((t, i) => {
+    // MI (Mischen im Test): opts.reihenfolge = Originalindizes in Anzeige-Reihenfolge. i bleibt überall der ORIGINALindex
+    // (Antwort an den Server, Vorbelegung, Lösungsanzeige); nur die Reihenfolge im DOM ändert sich.
+    const liste = a.antworten || [];
+    const folge = lernReihenfolgeGueltig(opts.reihenfolge, liste.length) ? opts.reihenfolge : liste.map((_, i) => i);
+    teile.push(el('div', { class: 'lern-auswahl', role: 'radiogroup', ...(folge.some((x, p) => x !== p) ? { 'data-gemischt': '1' } : {}) }, folge.map((i) => [liste[i], i]).map(([t, i]) => {
       const inp = el('input', { type: 'radio', name, value: String(i) });
       if (wert?.index === i) inp.checked = true;
       inp.addEventListener('change', () => { wert = { index: i }; });
       felder.push(inp);
-      const lab = el('label', { class: 'lern-option' }, inp, el('span', {}, lernMathe(t))); optionen.push(lab); return lab;
+      const lab = el('label', { class: 'lern-option' }, inp, el('span', {}, lernMathe(t))); lab.dataset.index = String(i); optionen.push(lab); return lab;
     })));
   } else if (a.antworttyp === 'zahl' || a.antworttyp === 'text') {
     const inp = el('input', { type: 'text', autocomplete: 'off', autocapitalize: a.antworttyp === 'text' ? 'characters' : 'off',
@@ -2857,7 +3496,7 @@ function lernAufgabe(a, vorher, opts = {}) {
   } : null;
   // Nach dem Prüfen (Auswahl): gewählte falsche Antwort rot mit ✗, richtige grün mit ✓ – nicht nur über Farbe.
   const zeigeLoesung = (loesung) => { if (a.antworttyp !== 'auswahl' || loesung?.index === undefined) return;
-    optionen.forEach((lab, i) => { const richtigHier = i === loesung.index, gewaehlt = wert?.index === i; if (!richtigHier && !gewaehlt) return;
+    optionen.forEach((lab) => { const i = Number(lab.dataset.index); const richtigHier = i === loesung.index, gewaehlt = wert?.index === i; if (!richtigHier && !gewaehlt) return;
       lab.classList.add(richtigHier ? 'ist-richtig' : 'ist-falsch'); lernAnhaengen(lab, el('span', { class: 'lern-option-zeichen', 'aria-label': richtigHier ? 'richtig' : 'falsch' }, richtigHier ? '✓' : '✗')); }); };
   return { node: el('div', { class: 'lern-aufgabe' }, ...teile), antwort: () => wert, fehlerText: () => fehler, tasten, zeigeLoesung,
     sperren: (an = true) => { felder.forEach((x) => { x.disabled = an; }); stellenNeu?.(); } };
@@ -2980,6 +3619,9 @@ const LERN_HOCH = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈ�
 const LERN_AUSWAHL = new Set(['w/m', 'm/w', 'm/w/d', 'j/n', 'ja/nein', 'u/o']); // Auswahl-Kürzel: Text (Groß-/Kleinschreibung egal)
 // Allgemeine Klasse: Modifikator-Buchstaben, Modifikator-Symbole (u. a. ^), hoch-/tiefgestellte Ziffern und Zeichen (ᴺ, ᴬ, ᵅ, ᵏ, ⁿ, ₂ …)
 const LERN_HOCH_ALLG = /[\p{Lm}\p{Sk}²³¹⁰-₟]/u;
+// 0.94.0: an den Grenzen ganze Codepoints prüfen (Zeichen außerhalb der BMP wie U+107A5 sind zwei UTF-16-Hälften)
+const lernZeichenAb = (s, i) => (i >= 0 && i < s.length ? String.fromCodePoint(s.codePointAt(i)) : '');
+const lernZeichenVor = (s, i) => (i <= 0 ? '' : i >= 2 && /[\udc00-\udfff]/.test(s[i - 1]) && /[\ud800-\udbff]/.test(s[i - 2]) ? s.slice(i - 2, i) : s[i - 1]);
 // Eng gefasst: „bis“ und „ab“ treffen echte Brüche im Bestand („von 1/3 bis 1/2“, „AB 2/4“), „den“ wäre zu riskant („den 3/4“).
 const LERN_DATUMSWORT = /(?:^|[^A-Za-zÄÖÜäöüß])(?:am|vom|zum|seit)\s+$/i; // „am 27/11“, „bis zum 3/12“: Datum, Text
 const LERN_LZ = '[ \\u00a0\\u202f]'; // Trenner von Tausendergruppen (Leerzeichen, geschützt, schmal geschützt)
@@ -2996,16 +3638,16 @@ function lernBruchTeile(text) {
     if (s[i - 1] === ')') {
       const p = s.lastIndexOf('(', i - 1); if (p < last) continue;
       z = s.slice(p + 1, i - 1); a0 = p;
-      if (!klammerOk(z) || (p > 0 && (new RegExp(`[\\d${LERN_BUCHST}α-ω√^${LERN_HOCH}]`).test(s[p - 1]) || LERN_HOCH_ALLG.test(s[p - 1])))) continue; // f(x)/2, √(…)/2, 2(x+1)/3
+      if (!klammerOk(z) || (p > 0 && (new RegExp(`[\\d${LERN_BUCHST}α-ω√^${LERN_HOCH}]`).test(s[p - 1]) || LERN_HOCH_ALLG.test(lernZeichenVor(s, p))))) continue; // f(x)/2, √(…)/2, 2(x+1)/3
     } else {
       const m = LERN_BRUCH_LINKS.exec(s.slice(Math.max(last, i - 14), i)); if (!m || !kern(m[1])) continue;
       z = m[1]; a0 = i - z.length;
-      if (a0 > 0 && (new RegExp(`[\\d/.,:^${LERN_BUCHST}α-ω√${LERN_HOCH}°]`).test(s[a0 - 1]) || LERN_HOCH_ALLG.test(s[a0 - 1]))) continue; // km/h, 3/4/2026, 1.5/2, 3^2/4
+      if (a0 > 0 && (new RegExp(`[\\d/.,:^${LERN_BUCHST}α-ω√${LERN_HOCH}°]`).test(s[a0 - 1]) || LERN_HOCH_ALLG.test(lernZeichenVor(s, a0)))) continue; // km/h, 3/4/2026, 1.5/2, 3^2/4
       if (/^\d{3}(?!\d)/.test(z) && new RegExp(`\\d${LERN_LZ}$`).test(s.slice(0, a0))) { // Tausendergruppe: 1 200/x, 11 880/…
         const g = new RegExp(`(?:^|[^\\d,.])(\\d{1,3}(?:${LERN_LZ}\\d{3})*${LERN_LZ})$`).exec(s.slice(last, a0)); if (!g) continue; // nicht eindeutig: Text
         if (/^\d{3}$/.test(z)) zweideutig = true; // 2 125/128: Tausendergruppe oder gemischte Zahl?
         z = g[1] + z; a0 -= g[1].length;
-        if (a0 > 0 && (new RegExp(`[\\d/.,:^${LERN_BUCHST}α-ω√${LERN_HOCH}°]`).test(s[a0 - 1]) || LERN_HOCH_ALLG.test(s[a0 - 1]))) continue;
+        if (a0 > 0 && (new RegExp(`[\\d/.,:^${LERN_BUCHST}α-ω√${LERN_HOCH}°]`).test(s[a0 - 1]) || LERN_HOCH_ALLG.test(lernZeichenVor(s, a0)))) continue;
       }
     }
     const davor = s.slice(Math.max(0, a0 - 3), a0);
@@ -3014,7 +3656,7 @@ function lernBruchTeile(text) {
     if (s[i + 1] === '(') {
       const q = s.indexOf(')', i + 2); if (q === -1) continue;
       n = s.slice(i + 2, q); b1 = q + 1;
-      if (!klammerOk(n) || LERN_HOCH_ALLG.test(s[b1] || '')) continue; // auch unbekannte Hochzeichen: Text
+      if (!klammerOk(n) || LERN_HOCH_ALLG.test(lernZeichenAb(s, b1))) continue; // auch unbekannte Hochzeichen: Text
     } else {
       const m = LERN_BRUCH_RECHTS.exec(s.slice(i + 1, i + 15)); if (!m || !kern(m[1])) continue;
       n = m[1]; b1 = i + 1 + n.length;
@@ -3022,7 +3664,7 @@ function lernBruchTeile(text) {
       if (tg) { if (!/^\d{1,3}$/.test(n)) continue; n += tg[0]; b1 += tg[0].length; } // Gruppe im Nenner hebt die Zweideutigkeit im Zähler NICHT auf
       if (/^\d.*[a-zA-Zα-ω]/.test(n)) continue; // 1/2x ist zweideutig (½ · x oder 1 durch 2x): bleibt Text; eindeutig ist 1/(2x)
       const nach = s.slice(b1, b1 + 2);
-      if (new RegExp(`^[\\d/(√α-ω^${LERN_HOCH}${LERN_BUCHST}]`).test(nach) || /^[.,:]\d/.test(nach) || LERN_HOCH_ALLG.test(nach[0] || '') || new RegExp(`^-[${LERN_BUCHST}]`).test(nach)) continue; // 3/4/2026, 1/2x, x/y-Ebene
+      if (new RegExp(`^[\\d/(√α-ω^${LERN_HOCH}${LERN_BUCHST}]`).test(nach) || /^[.,:]\d/.test(nach) || LERN_HOCH_ALLG.test(lernZeichenAb(s, b1)) || new RegExp(`^-[${LERN_BUCHST}]`).test(nach)) continue; // 3/4/2026, 1/2x, x/y-Ebene
     }
     if (zweideutig) continue; // 2 125/128, 1 200/x: ganz Text, nie zerreißen, nie raten
     if (LERN_EINHEIT.has(z) && LERN_EINHEIT.has(n)) continue; // m/s, g/l
@@ -3146,7 +3788,7 @@ function lernBild(b) {
   if (b.typ === 'figur') return el('div', { class: 'lr-bild' }, lernFigur(b));
   if (b.typ === 'saeulen') return el('div', { class: 'lr-bild' }, lernSaeulen(b));
   if (b.typ === 'kreisdiagramm') return el('div', { class: 'lr-bild' }, lernKreisdiagramm(b));
-  if (b.typ === 'tabelle') return el('div', { class: 'lr-bild lr-bild-tabelle' }, lernTabelle(b));
+  if (b.typ === 'tabelle') return lernTafelRoll(lernTabelle(b));
   if (b.typ === 'boxplot') return el('div', { class: 'lr-bild' }, lernBoxplot(b));
   if (b.typ === 'baum') return el('div', { class: 'lr-bild' }, lernBaum(b));
   if (b.typ === 'thermometer') return el('div', { class: 'lr-bild' }, lernThermometer(b));
@@ -3364,10 +4006,34 @@ function lernBaum(b) {
   zeichne(wurzel);
   return svg;
 }
+// Tabellen-Zellen: Zahlen und kurze Einträge brechen nie um (Klasse „kurz“), längere Texte nur an Wort-/Silbengrenzen (CSS)
+const lernTafelKurz = (c) => { const t = String(c ?? '').trim(); return t.length <= 14 || /^[\d\s.,:;−+\-–%€$°'·×()=<>≈/^²³]+$/.test(t); };
 function lernTabelle(b) {
-  return el('table', { class: 'lr-tafel' },
-    b.kopf ? el('thead', {}, el('tr', {}, ...b.kopf.map((k) => el('th', {}, lernMathe(k))))) : null,
-    el('tbody', {}, ...(b.zeilen || []).map((z, r) => el('tr', {}, ...z.map((c, i) => el(i === 0 && b.erste_spalte_kopf !== false ? 'th' : 'td', b._neu?.zellen?.has(`${r},${i}`) ? { class: 'neu' } : {}, lernMathe(c)))))));
+  const zelle = (tag, c, neu) => { const k = [neu ? 'neu' : null, lernTafelKurz(c) ? 'kurz' : null].filter(Boolean).join(' '); return el(tag, k ? { class: k } : {}, lernMathe(c)); };
+  const spalten = Math.max(b.kopf?.length || 0, ...(b.zeilen || []).map((z) => z.length));
+  return el('table', { class: 'lr-tafel', 'data-spalten': String(spalten) },
+    b.kopf ? el('thead', {}, el('tr', {}, ...b.kopf.map((k) => zelle('th', k, false)))) : null,
+    el('tbody', {}, ...(b.zeilen || []).map((z, r) => el('tr', {}, ...z.map((c, i) => zelle(i === 0 && b.erste_spalte_kopf !== false ? 'th' : 'td', c, b._neu?.zellen?.has(`${r},${i}`)))))));
+}
+// Breite Tabellen: erst Schrift/Polsterung maßvoll verkleinern („eng“), passt es dann noch nicht, rollt NUR die Tabelle seitlich – eigener Rollbereich
+// (per Tastatur fokussierbar, beschriftet), Schatten am Rand, auf dem gerollt werden kann, und ein kurzer Hinweis darunter. Kleine Tabellen bleiben wie bisher.
+function lernTafelRoll(tab) {
+  const roll = el('div', { class: 'lr-tafel-roll' }, tab);
+  const hinweis = el('p', { class: 'lr-tafel-hinweis', hidden: true, 'aria-hidden': 'true' }, '‹ Tabelle zur Seite wischen ›');
+  const kasten = el('div', { class: 'lr-bild lr-bild-tabelle' }, roll, hinweis);
+  const rand = () => { const rest = roll.scrollWidth - roll.clientWidth - roll.scrollLeft; kasten.classList.toggle('schatten-l', roll.scrollLeft > 2); kasten.classList.toggle('schatten-r', rest > 2); };
+  let breite = -1;
+  const messen = () => { if (!roll.isConnected) return; const w = roll.clientWidth; if (!w || w === breite) return; breite = w;
+    kasten.classList.remove('eng'); let zuBreit = roll.scrollWidth > w + 1;
+    if (zuBreit) { kasten.classList.add('eng'); zuBreit = roll.scrollWidth > w + 1; }
+    kasten.classList.toggle('rollt', zuBreit); hinweis.hidden = !zuBreit;
+    if (zuBreit) { roll.setAttribute('tabindex', '0'); roll.setAttribute('role', 'region'); roll.setAttribute('aria-label', 'Tabelle, seitlich rollbar'); }
+    else { roll.removeAttribute('tabindex'); roll.removeAttribute('role'); roll.removeAttribute('aria-label'); }
+    rand(); };
+  roll.addEventListener('scroll', rand, { passive: true });
+  if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(() => requestAnimationFrame(messen)); ro.observe(roll); }
+  requestAnimationFrame(messen);
+  return kasten;
 }
 // Erklärung einer Etappe: Regel, vorgerechnetes Beispiel Schritt für Schritt, Probe, typischer Fehler.
 function lernSchrittBild(zustand, b) {
@@ -3468,7 +4134,9 @@ function lernRegelFelder(k) {
   return { neueRegel: true, eigene: Number(k.eigene_loesungen || 0), folge: Number(k.folge || 0), folgeZiel: Number(k.folge_ziel || 3), typenAnzahl: Number(k.typen_anzahl || 0),
     typenNoetig: Number(k.typen_noetig || 0), fehlerFolge: Number(k.fehler_folge || 0), stufeSenkung: Number(k.stufe_senkung || 0), sicher: !!k.sicher,
     ...(Array.isArray(k.gezaehlt) ? { gezaehlt: new Set(k.gezaehlt.map(Number)) } : {}), // H3: diese Bordkarten haben schon als eigene Lösung gezählt
-    ...(k.flug_nachtest !== undefined ? { flugNachtest: !!k.flug_nachtest } : {}), ...(k.wieder_offen !== undefined ? { wiederOffen: !!k.wieder_offen } : {}) };
+    ...(k.flug_nachtest !== undefined ? { flugNachtest: !!k.flug_nachtest } : {}), ...(k.wieder_offen !== undefined ? { wiederOffen: !!k.wieder_offen } : {}),
+    // Form-Takt (FT-S): Sachaufgaben-Pflicht und Zahl der bisherigen Bearbeitungen – nur, wenn der Server sie liefert
+    ...(k.anwenden_noetig !== undefined ? { anwendenNoetig: !!k.anwenden_noetig, anwendenOk: !!k.anwenden_ok } : {}), ...(k.bearbeitungen !== undefined ? { bearbeitungen: Number(k.bearbeitungen) || 0 } : {}) };
 }
 // Checkliste je Etappe: „Eigene Lösungen 4/6 · 2 Aufgabentypen ✓ · schwere ✓ · 3 in Folge: 1/3“ – nichts fällt sichtbar zurück außer „in Folge“
 function lernCheckliste(e) {
@@ -3477,6 +4145,7 @@ function lernCheckliste(e) {
     [`Eigene Lösungen ${Math.min(e.eigene, z)}/${z}`, e.eigene >= z],
     e.typenNoetig > 1 ? [`${e.typenNoetig} Aufgabentypen`, e.typenAnzahl >= e.typenNoetig, `${Math.min(e.typenAnzahl, e.typenNoetig)}/${e.typenNoetig}`] : null,
     e.schwerNoetig ? ['schwere', e.schwerOk] : null,
+    lernAnwendenFehlt(e) ? ['Eine Sachaufgabe fehlt noch', false] : null, // Form-Takt Regel 6: erst, wenn sonst alles beisammen ist
     [`${e.folgeZiel} in Folge`, e.folge >= e.folgeZiel, `${Math.min(e.folge, e.folgeZiel)}/${e.folgeZiel}`],
   ].filter(Boolean);
   return el('ul', { class: 'lr-checkliste', 'aria-label': 'Bis „gelandet“' }, ...teile.map(([t, ok, stand]) =>
@@ -3741,7 +4410,7 @@ function lernAbschlussEtappe({ e, nr, von, landung, daten, sterne, knopf, knobel
     lernLandungsBonus(landung, art), // FP: unter der großen Zahl, über dem Knopf
     el('p', { class: 'lr-ab-leise' }, ...leise),
     knopf,
-    el('a', { class: 'lr-ab-pause', href: `#/reise/${kind}` }, 'Pause – zur Abflugtafel'));
+    el('a', { class: 'lr-ab-pause', href: `#/reise/${kind}` }, 'Pause – zur ' + lernStartWort(kind)));
   return el('div', { class: `lr-ab-app lr-ab-${art} lr-ab-anim lr-abschluss-etappe`, 'data-art': art }, szene, blatt);
 }
 // FP (Vorgabe „faire Punkte“ 1): Landungs-Bonus als Kachel im Blatt der Etappen-Einblendung – eigene Wörter, nicht „Direktflug“.
@@ -3892,7 +4561,7 @@ function lernAbschlussBordkarte({ ctx, r }) {
       el('div', { class: 'lr-ab-riss', 'aria-hidden': 'true' }), el('div', { class: 'lr-ab-pass-unten' }, el('div', { class: 'lr-ab-strich', 'aria-hidden': 'true' }), el('b', {}, 'GATE: ERKLÄRUNG'))),
     // WK 2 (A2): der Knopf führt in die erste offene Etappe des nächsten Flugs laut Ständen (auch der zweite Flug desselben Plan-Platzes)
     lernSchrittKnopf(ctx.kind, { vorher: { text: wechsel ? `Abflug nach ${nachName || n.ort}` : `Boarding: ${n.titel}`, klein: 'Zuerst kommt die Erklärung', ziel } }),
-    el('a', { class: 'lr-ab-pause', href: `#/reise/${ctx.kind}` }, 'Später – zur Abflugtafel'));
+    el('a', { class: 'lr-ab-pause', href: `#/reise/${ctx.kind}` }, 'Später – zur ' + lernStartWort(ctx.kind)));
 }
 // Ablauf nach bestandenem Flug-Test: Flug → (Ort) → Bordkarte
 async function lernAbschlussFlugStart(ctx, r) {
@@ -3930,7 +4599,7 @@ function lernTestAufforderung(ctx, tf) {
     el('a', { class: 'lr-knopf lr-jetzt-test', href: `${basis}-test` }, tf.art === 'nachtrag' ? 'Test zu den neuen Etappen ›' : tf.art === 'laeuft' ? 'Angefangenen Test weitermachen ›' : 'Jetzt zum Test ›'),
     el('p', { class: 'lr-leise' }, tf.art === 'nachtrag' ? `${tf.n} ${tf.n === 1 ? 'Bordkarte' : 'Bordkarten'}, ohne Tipps – eine je neuer Etappe.` : `${tf.n} ${tf.n === 1 ? 'Bordkarte' : 'Bordkarten'}, ohne Tipps. Bestehst du ihn, ist der Flug geschafft.`),
     lernStempelRest(ctx) ? el('p', { class: 'lr-leise lr-stempel-rest' }, lernStempelRest(ctx)) : null,
-    el('a', { class: 'lr-textlink lr-pause', href: `#/reise/${ctx.kind}` }, 'Pause – zur Abflugtafel'));
+    el('a', { class: 'lr-textlink lr-pause', href: `#/reise/${ctx.kind}` }, 'Pause – zur ' + lernStartWort(ctx.kind)));
 }
 function lernTestTeil(ctx, etappen) {
   const { daten } = ctx;
@@ -4097,13 +4766,16 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
         el('div', { class: 'lr-ab-blatt' },
           el('p', {}, `„${nbE.etappe || e.titel}“ in ${ctx.stadtVon?.(e) || nbE.stadt || ctx.ort.stadt || 'deiner Stadt'} ist wieder gelandet.`),
           el('p', { class: 'lr-ab-leise' }, 'In den nächsten Lerntagen fragen wir sie noch ein paar Mal ab.'),
-          knopf)), { label: 'Sitzt wieder' });
+          lernAdventVorKnopf(knopf, lernAdventNachEtappe(ctx), ctx))), { label: 'Sitzt wieder' }); // Advent: „Sitzt wieder!“ zählt als Etappe – dieselbe Tür
     };
     // Regel „gelandet“ (W176): Die Stufe steigt mit den eigenen Lösungen – erst leicht, dann mittel, dann schwer – und fällt erst nach 2 Fehlern in Folge um 1.
     let letzte = null;
     const mischZaehler = (lernMischZaehler[e.lernziel] ||= { n: 0 }); // W176: wie viele Mischkarten in dieser Etappe schon kamen (jede 3. aus einem älteren Flug)
     const gesehenTyp = (lernTypGesehen[e.lernziel] ||= new Set()); // F: Typen, die in dieser Etappe schon dran waren
-    const waehleStufe = () => { if (!stufe && !e.sitzt && !e.fertig) lernWaehleBordkarte(warte, e, letzte, gesehenTyp); };
+    // Form-Takt: Platz = bearbeitungen (Server) + in dieser Sitzung abgeschlossene Bearbeitungen dieser Lernkarte + 1 (Mischkarten zählen nicht; zwei Anläufe = eine)
+    let nachFehler = false; // Regel 4: gerade zwei Fehler in Folge – die nächste Auswahl darf einmal einen Lückenweg nehmen
+    const takt = () => ({ formJede: Number(ctx.daten.form_jede || 0), platz: Number(e.bearbeitungen || 0) + (e.taktSitzung || 0) + 1, nachFehler, letzteFalsch: fehlFolge > 0 });
+    const waehleStufe = () => { if (!stufe && !e.sitzt && !e.fertig) lernWaehleBordkarte(warte, e, letzte, gesehenTyp, takt()); };
     // W176 Teil 3: Mischkarten – jede n-te Bordkarte stammt aus einer anderen, schon gelandeten Etappe (Server: schule_einheit_lesen.mischkarten, misch_jede, misch_ab)
     // 0.86.2 (Fehler Mischkarten 22.11.): Eine gezeigte Mischkarte ist für die ganze Sitzung des Flugs verbraucht (ctx.mischGezeigt), nicht je Etappe neu.
     // Ist die Liste leer, holt die App sie einmal neu vom Server (im Hintergrund); danach geht es ohne Mischkarte weiter.
@@ -4118,7 +4790,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
     const zeigeAufgabe = (fest) => {
       if (fest !== true) waehleStufe();
       const misch = fest !== true ? mischDran() : null;
-      const a = misch || warte[0]; if (!misch) { letzte = a || null; if (a?.typ) gesehenTyp.add(a.typ); }
+      const a = misch || warte[0]; if (!misch) { letzte = a || null; if (a?.typ) gesehenTyp.add(a.typ); nachFehler = false; }
       if (!a) { lernErsetze(flaeche, el('p', { class: 'lr-leise' }, 'Für diese Auswahl gibt es keine Bordkarten.')); return; }
       nr++;
       const auf = lernAufgabe(a, null, { tasten: neu, stellen: neu && kind.klasse && kind.klasse <= 6 }); let hilfe = 0; const dock = el('div', { class: 'lr-dock' }); let cid = lernCid();
@@ -4143,13 +4815,13 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
       pruefen.addEventListener('click', async () => {
         const w = auf.antwort();
         if (!w) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, auf.fehlerText() || 'Bitte erst antworten.')); return; }
-        pruefen.disabled = true;
+        lernBeschaeftigt(pruefen, true);
         try {
           const r = await lernCall('schule_uebung_pruefen', { lernender_id: ctx.kind, aufgabe_id: a.id, antwort: w, client_id: cid, hilfe, ...(zweiteChance ? { anlauf } : {}), ...(a.misch ? { misch: true, aktuell_einheit: ctx.einheit, aktuell_lernziel: e.lernziel } : {}) }); // H10: Server prüft die Mischkarte
           if (!ctx.live()) return;
-          if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis)); pruefen.disabled = false; return; }
+          if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis)); lernBeschaeftigt(pruefen, false); return; }
           if (r.nochmal) { // 1. Fehler: keine Lösung, nur ein Hinweis – die Eingabe bleibt änderbar
-            anlauf = 2; cid = lernCid(); pruefen.disabled = false;
+            anlauf = 2; cid = lernCid(); lernBeschaeftigt(pruefen, false);
             lernErsetze(meldung, el('div', { class: 'lr-rueck lr-rueck-nochmal' }, el('b', {}, 'Noch nicht – du hast einen zweiten Versuch.'),
               r.verletzt ? [lernBedingungRueck(r), el('p', {}, 'Ändere deine Zahlen.')]
                 : el('p', {}, LERN_GRUND[r.grund] || (a.tipp ? ['Tipp: ', ...lernMathe(a.tipp)] : 'Lies die Bordkarte noch einmal genau und prüfe deine Rechnung.'))));
@@ -4174,6 +4846,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
             a.falschHeute = true;
           }
           auf.zeigeLoesung(r.loesung); fehlFolge = r.richtig ? 0 : fehlFolge + 1; richtFolge = r.richtig ? richtFolge + 1 : 0;
+          if (fehlFolge === 2) nachFehler = true; // Regel 4 (Form-Takt): einmal je Fehler-Folge
           // JW: Sticker in der Rückmeldung – Serie 5/10, Wiederholung bestanden (Mischkarte), Fehler nach der Fehler-Regel (1., 3., 5. … nie ab dem 2. in Folge)
           if (r.richtig) lernJwRichtig(ctx.kind);
           const jwAnlass = !r.richtig ? null : a.misch && r.wiederholung?.bestanden ? 'wiederholung' : richtFolge === 10 ? 'serie_10' : richtFolge === 5 ? 'serie_5' : null;
@@ -4184,6 +4857,9 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
           const dasWar = a.misch && mischGueltig ? el('p', { class: 'lr-misch-das-war' }, `Das war: ${r.misch?.etappe || a.etappe || 'eine frühere Etappe'}` + ((lernStadtName(ctx.kind, a) || r.misch?.stadt) ? ` – ${a.lernziel && lernRkFlugVon(ctx.kind, a.thema_id || lernEinheitThema.get(Number(a.einheit_id))) ? lernStadtName(ctx.kind, a) : r.misch?.stadt || a.stadt}` : '')) : null;
           const warFaellig = e.faellig; let wdhFertigBox = null;
           if (r.karte && !a.misch) { if (r.karte.eigene_loesungen !== undefined) Object.assign(e, lernRegelFelder(r.karte)); e.serie = r.karte.serie; e.ziel = r.karte.ziel; e.sitzt = r.karte.sitzt; e.schwerOk = !!r.karte.schwer_ok; e.schwerNoetig = !!r.karte.schwer_noetig; e.fertig = r.karte.fertig !== undefined ? !!r.karte.fertig : e.fertig || r.karte.sitzt; e.wiederOffen = !r.karte.sitzt && (e.wiederOffen || warSitzt); /* H1: der Server entscheidet */ if (warSitzt && r.karte.sitzt) e.faellig = false; }
+          // Form-Takt: Stand vom Server gilt (in karte oder daneben); fehlt er – z. B. fehlt karte nach der ersten nicht zählenden Bordkarte ganz –, ist der Platz trotzdem verbraucht: selbst weiterzählen
+          if (!a.misch) { const bs = typeof r.karte?.bearbeitungen === 'number' ? r.karte.bearbeitungen : typeof r.bearbeitungen === 'number' ? r.bearbeitungen : null;
+            if (bs !== null) { e.bearbeitungen = bs; e.taktSitzung = 0; } else e.taktSitzung = (e.taktSitzung || 0) + 1; }
           zeichnePunkte(); zeichneFortschritt();
           const jetztSitzt = !!r.karte?.neu_sitzt || (!warSitzt && e.sitzt);
           const weiter = el('button', { type: 'button', class: 'lr-knopf lr-weiter', onclick: () => { zeigeAufgabe(); window.scrollTo(0, 0); } }, neu ? 'Neue Bordkarte ›' : 'Nächste Bordkarte');
@@ -4250,11 +4926,12 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
                 : lernSchrittKnopf(ctx.kind);
             const knobel = (e.bonus || []).find((k) => !k.versuche);
             const exFrei = lernExNachLandung(ctx); // EX-App: hat diese Landung eine Expedition freigeschaltet? (Ansicht 1 vor dem nächsten Schritt)
+            const advent = lernAdventNachEtappe(ctx); // Advent: Stand parallel holen – ist ein Türchen bereit, kommt die Tür nach der Landung (vor dem nächsten Schritt)
             const zeigeLandung = () => {
               // Zurück-Taste nach der Landung: nicht zurück in die Bordkarten dieser Etappe, sondern zur Übersicht des Flugs (umsetzung.md 5)
               try { history.replaceState(history.state, '', `${ctx.basis}-erklaeren`); } catch { /* egal */ }
               lernErsetze(flaeche, el('p', { class: 'lr-leise lr-ab-dahinter' }, `Etappe „${e.titel}“ ist gelandet.`));
-              lernAbschlussZeigen(ctx.kindObj, lernAbschlussEtappe({ e, nr: pos + 1, von: mitAufg.length, landung, daten: ctx.daten, sterne, knopf: lernExVorKnopf(knopf(), exFrei), kind: ctx.kind,
+              lernAbschlussZeigen(ctx.kindObj, lernAbschlussEtappe({ e, nr: pos + 1, von: mitAufg.length, landung, daten: ctx.daten, sterne, knopf: lernAdventVorKnopf(lernExVorKnopf(knopf(), exFrei), advent, ctx), kind: ctx.kind,
                 // Sturmflug: die Knobel-Bordkarte kommt nicht von selbst, nur als kleiner Textlink
                 knobel: art === 'sturm' && knobel ? () => { lernAbschlussZu(); zeigeKnobel(); } : null }), { label: 'Etappe gelandet' });
             };
@@ -4282,15 +4959,16 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
             naechsteKarte ? el('button', { type: 'button', class: 'lr-knopf', onclick: () => { if (neuKarte(naechsteKarte)) { erstErklaeren(naechsteKarte); return; } aktKarte = naechsteKarte; stufe = 0; zeichneUeben(); window.scrollTo(0, 0); } }, `Nächste Etappe: ${naechsteKarte.titel}`)
               : el('button', { type: 'button', class: 'lr-knopf', onclick: () => zeige('erklaeren') }, 'Zur Übersicht der Etappen')));
           (jetztSitzt ? meldung : weiter).scrollIntoView?.({ block: 'center', behavior: 'smooth' });
-        } catch (err) { if (lernGesperrt(err)) { render(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, err.message)); pruefen.disabled = false; }
+        } catch (err) { if (lernGesperrt(err)) { render(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, err.message)); lernBeschaeftigt(pruefen, false); }
       });
       const fein = window.matchMedia?.('(pointer: fine)').matches;
+      const aufwaermen = a.zaehlt === 'nein' ? el('small', { class: 'lr-zaehlt-nicht' }, 'Zum Aufwärmen – zählt nicht für die Landung') : null; // Form-Takt: Gerüst
       auf.node.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target.tagName === 'INPUT') { ev.preventDefault(); if (pruefen.isConnected) pruefen.click(); } });
       if (neu) {
         lernErsetze(dock, auf.tasten ? lernTastenfeld(auf.tasten, pruefen) : pruefen);
         lernErsetze(flaeche, erkl, erklBox,
           el('section', { class: 'lr-karte-box lr-aufgabe lr-bordkarte' },
-            el('div', { class: 'lr-bord-kopf' }, el('span', {}, a.misch ? `BORDKARTE ${nr} · AUS DEINER REISE` : `BORDKARTE ${nr} · ${String(ctx.stadtVon?.(e) || ctx.ort.stadt || 'Thema').toUpperCase()}`), lernStufeZeichen(a)),
+            el('div', { class: 'lr-bord-kopf' }, el('span', {}, a.misch ? `BORDKARTE ${nr} · AUS DEINER REISE` : `BORDKARTE ${nr} · ${String(ctx.stadtVon?.(e) || ctx.ort.stadt || 'Thema').toUpperCase()}`, aufwaermen), lernStufeZeichen(a)),
             a.misch ? el('p', { class: 'lr-misch-hinweis' }, 'Aus deiner Reise – erkennst du, was gefragt ist?') : null,
             auf.node, el('div', { class: 'lr-perforation', 'aria-hidden': 'true' }),
             tipp ? el('div', { class: 'lr-knopfzeile' }, tipp) : null),
@@ -4299,7 +4977,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
       } else lernErsetze(flaeche,
         erkl, erklBox,
         el('section', { class: 'lr-karte-box lr-aufgabe' },
-          el('p', { class: 'lr-ueber' }, `AUFGABE ${nr} `, lernStufeZeichen(a)), a.misch ? el('p', { class: 'lr-misch-hinweis' }, 'Aus deiner Reise – erkennst du, was gefragt ist?') : null, auf.node,
+          el('p', { class: 'lr-ueber' }, `AUFGABE ${nr} `, lernStufeZeichen(a), aufwaermen), a.misch ? el('p', { class: 'lr-misch-hinweis' }, 'Aus deiner Reise – erkennst du, was gefragt ist?') : null, auf.node,
           pruefen, tipp ? el('div', { class: 'lr-knopfzeile' }, tipp) : null),
         hilfeBox, meldung,
         ctx.leitung ? lernAendern({ einheit_id: ctx.einheit, lernziel: e.lernziel, aufgabe_id: a.id, lernender_id: ctx.kind }, { bezug: 'bordkarte', wo: `Bordkarte „${String(a.frage?.text || '').slice(0, 60)}“` }) : null);
@@ -4323,7 +5001,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
   if (neu) rahmen.classList.add('lr-ohne-nav');
   if (neu) { // W150 Abflug: waagrecht wischen wechselt den Reiter (Erklären ↔ Üben ↔ Fehler)
     let sx = 0, sy = 0, ok = false;
-    flaeche.addEventListener('touchstart', (ev) => { const t = ev.touches[0]; ok = ev.touches.length === 1 && !ev.target.closest?.('input, textarea, select, .lern-zeichnung, .lr-tafel, .lr-tastenfeld, .lr-kurs, .lern-stellen'); sx = t.clientX; sy = t.clientY; }, { passive: true });
+    flaeche.addEventListener('touchstart', (ev) => { const t = ev.touches[0]; ok = ev.touches.length === 1 && !ev.target.closest?.('input, textarea, select, .lern-zeichnung, .lr-tafel, .lr-tafel-roll, .lr-tastenfeld, .lr-kurs, .lern-stellen'); sx = t.clientX; sy = t.clientY; }, { passive: true });
     flaeche.addEventListener('touchend', (ev) => {
       if (!ok) return; const t = ev.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy;
       if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
@@ -4369,26 +5047,41 @@ const lernEtappenZahl = (m) => { const n = (m?.etappen || []).length; const f = 
 
 // ---------- Kind: Mein Weg (K2) – Reiter Stand · Kontinente · Karte ----------
 // #/weg/<kind>[-stand|-kontinente|-karte]. Die Weltkarte (früher eigener Menüeintrag) ist der Reiter „Karte“.
-const LERN_WEG_REITER = [['stand', 'Stand'], ['kontinente', 'Kontinente'], ['karte', 'Karte']];
+// Mein Weg nimmt den Reisepass auf (Reiter „Reisepass“ = Route reisepass); der Reiter „Karte“ entfällt – die Reisekarte ist die Startseite.
+// Das alte Design (ohne Reisekarte, mit unterer Leiste) behält „Karte“.
+const LERN_WEG_REITER = [['stand', 'Stand'], ['kontinente', 'Kontinente'], ['reisepass', 'Reisepass']];
+const LERN_WEG_REITER_ALT = [['stand', 'Stand'], ['kontinente', 'Kontinente'], ['karte', 'Karte']];
+const lernWegReiterListe = (kind) => (lernNeu(kind) ? LERN_WEG_REITER : LERN_WEG_REITER_ALT);
+const lernWegReiter = (kind, reiter) => el('nav', { class: 'lr-tabs lr-tabs-3 lr-weg-reiter', 'aria-label': 'Mein Weg' },
+  ...lernWegReiterListe(kind).map(([k, t]) => el('a', { href: k === 'reisepass' ? `#/reisepass/${kind.id}` : `#/weg/${kind.id}-${k}`, class: k === reiter ? 'on' : '', ...(k === reiter ? { 'aria-current': 'page' } : {}) }, t)));
 // Ein Flug gilt als gelandet, wenn alle Pflicht-Etappen sitzen; auch „kann schon“ und geschaffte Orte zählen (Rechenregel „Stand“).
 const lernGelandet = (e) => e.geschafft || e.ortFertig || e.gruppe === 'kann';
 async function viewWeg(arg) {
   setChrome('Mein Weg', { back: true, showTabs: false });
   const live = viewGuard();
   const [kindArg, reiterArg, ...tiefer] = String(arg || '').split('-'); // K3: #/weg/<kind>-stand-<schulart>-<stufe>-<kontinent>
-  const reiter = LERN_WEG_REITER.some(([k]) => k === reiterArg) ? reiterArg : 'stand';
+  if (reiterArg === 'reisepass') { location.replace(`#/reisepass/${kindArg}`); return; }
   loading();
+  // TEMPO: Das Merkheft braucht nur der Reiter „Stand“ (Überblick: „Gerade dran“ Etappe x von n, Nachtest bei geschafften Orten). Es startet gleichzeitig mit
+  // Übersicht/Konto; ist es noch nicht da, steht die Seite schon (diese Angaben zeigen „…“) und wird mit dem Merkheft einmal neu gezeichnet.
+  const merkVorab = Number(kindArg) && !['kontinente', 'karte'].includes(reiterArg) ? lernCall('schule_merkheft', { lernender_id: Number(kindArg) }, { vorab: true }).catch(() => null) : null;
   const d = await lernLadeKind(kindArg);
   if (!d || !live()) return;
-  const merk = reiter === 'stand' ? await lernMerkDaten(d).catch(() => []) : [];
-  if (!live()) return;
+  if (reiterArg === 'karte' && lernNeu(d.kind)) { location.replace(`#/reise/${d.kind.id}`); return; } // alter Reiter „Karte“ → Startseite (Reisekarte)
+  const reiter = lernWegReiterListe(d.kind).some(([k]) => k === reiterArg) ? reiterArg : 'stand';
   const { kind } = d;
   $('#title').textContent = 'Mein Weg';
-  const tabs = el('nav', { class: 'lr-tabs lr-tabs-3 lr-weg-reiter', 'aria-label': 'Mein Weg' },
-    ...LERN_WEG_REITER.map(([k, t]) => el('a', { href: `#/weg/${kind.id}-${k}`, class: k === reiter ? 'on' : '', ...(k === reiter ? { 'aria-current': 'page' } : {}) }, t)));
+  const tabs = lernWegReiter(kind, reiter);
   const kopf = el('header', { class: 'lr-kopf' }, el('p', { class: 'lr-ueber' }, `MATHE${kind.klasse ? ' · KLASSE ' + kind.klasse : ''}`), el('h1', { class: 'lr-titel' }, 'Mein Weg'));
-  const teile = reiter === 'karte' ? lernWegKarte(d) : reiter === 'kontinente' ? lernWegKontinente(d) : lernWegStand(d, merk, tiefer);
-  lernErsetze(main, lernRahmen(kind, 'weg', kopf, tabs, ...teile));
+  const zeichne = (merk) => { const teile = reiter === 'karte' ? lernWegKarte(d) : reiter === 'kontinente' ? lernWegKontinente(d) : lernWegStand(d, merk, tiefer);
+    lernErsetze(main, lernRahmen(kind, 'weg', kopf, tabs, ...teile)); };
+  if (reiter !== 'stand') { zeichne([]); return; }
+  let merk = null; const merkP = (merkVorab ? merkVorab.then((r) => r?.einheiten ?? null) : Promise.resolve(null)).then((m) => m ?? lernMerkDaten(d).catch(() => [])).then((m) => { merk = m; return m; });
+  await Promise.race([merkP, new Promise((ok) => setTimeout(ok, 0))]);
+  if (!live()) return;
+  if (merk) { zeichne(merk); return; }
+  zeichne(null); // ohne Merkheft: Angaben daraus zeigen „…“
+  const m2 = await merkP; if (live()) zeichne(m2);
 }
 
 // K3: „Stand“ mit drei Ebenen – Überblick (Mini-Linien + Linienplan) → Haltestelle (Klasse mit Kontinenten, ‹ › blättert) → Kontinent (Flüge mit „zählt auch für …“)
@@ -4431,7 +5124,8 @@ function lernWegStand(d, merk, tiefer = []) {
     lernMiniLinien(m, (q, k2) => (k2 ? `${basis}-${q.sa}-${k2}` : basis)),
     el('section', { class: 'lr-karte-box lr-linienbox' }, lernLinienplan(m, (q, n2) => `${basis}-${q.sa}-${n2}`)),
     el('p', { class: 'lr-leise' }, 'Tippe auf eine Haltestelle – dann siehst du, wie weit du in jedem Kontinent bist.')] : [];
-  const mm = new Map(merk.map((m) => [m.einheit_id, m]));
+  const merkFehlt = merk === null; // TEMPO: Merkheft kommt noch
+  const mm = new Map((merk || []).map((m) => [m.einheit_id, m]));
   const kann = d.orte.filter((o) => o.zustand === 'fertig' || o.zustand === 'kann');
   const offen = d.orte.filter((o) => o.zustand === 'offen');
   // K1/U3: „Kommt noch“ wie die Abflugtafel einteilen (lernReiseDaten): eigene Klasse / frühere Klassen / später. Orte ohne Klasse nur unter „Später“.
@@ -4450,7 +5144,7 @@ function lernWegStand(d, merk, tiefer = []) {
   const restOrte = [...new Set(offenJetzt.map((e) => e.block_id))].filter((b) => b !== aktOrt);
   const dran = offenJetzt.filter((e) => e.block_id === aktOrt).map((e) => {
     const { n, f } = lernEtappenZahl(mm.get(e.id));
-    const info = e.laeuft ? 'Test läuft' : e.blocktest ? 'Test geschrieben' : n ? (f >= n ? 'Test offen' : `Etappe ${f + 1} von ${n}`) : `${e.fertig}/${e.n}`;
+    const info = e.laeuft ? 'Test läuft' : e.blocktest ? 'Test geschrieben' : merkFehlt ? '…' : n ? (f >= n ? 'Test offen' : `Etappe ${f + 1} von ${n}`) : `${e.fertig}/${e.n}`;
     return el('a', { class: 'lr-dran', href: `#/lerneinheit/${kind.id}-${e.id}` },
       el('div', { class: 'lr-dran-kopf' }, el('b', {}, e.titel), el('span', {}, info + ' ›')),
       el('small', {}, [e.stadt, e.kontinent, klE(e) ? 'Kl. ' + klE(e) : ''].filter(Boolean).join(' · ')),
@@ -4463,7 +5157,7 @@ function lernWegStand(d, merk, tiefer = []) {
   const kannZeilen = kann.map((o) => {
     const e = d.mit.find((x) => x.block_id === o.block_id); const m = e && mm.get(e.id);
     const nt = m?.nachtest;
-    const info = o.zustand === 'kann' ? 'konnte ich schon' : nt?.grund === 'faellig' ? 'Nachtest dran' : nt?.grund === 'noch_nicht_faellig' ? `Nachtest in ${nt.lerntage_noetig - nt.lerntage_seit} Lerntagen` : nt?.grund === 'gesichert' ? 'sicher' : 'Stempel';
+    const info = o.zustand === 'kann' ? 'konnte ich schon' : merkFehlt ? '…' : nt?.grund === 'faellig' ? 'Nachtest dran' : nt?.grund === 'noch_nicht_faellig' ? `Nachtest in ${nt.lerntage_noetig - nt.lerntage_seit} Lerntagen` : nt?.grund === 'gesichert' ? 'sicher' : 'Stempel';
     return ortZeile(o, info, 'haken', m ? `#/merkheft/${kind.id}` : null);
   });
   // Stand der eigenen Klasse (Rechenregel „Stand“): alle Flüge mit jahrgang[schulart] = Klasse. K3 ergänzt die anderen Schularten.
@@ -4596,10 +5290,14 @@ function lernPolarKarte(orte) {
 }
 
 // ---------- Kind: Merkheft (K2) – nur Geschafftes, Kontinent → Flug → Etappe, Suche oben ----------
+// Regel-Universum und Merkheft: zwei Reiter (Merkheft-Route bleibt gültig)
+const lernRuReiter = (kind, aktiv) => el('nav', { class: 'lr-tabs lr-ru-reiter', 'aria-label': 'Regel-Universum' },
+  ...[['regeln', 'Regel-Universum'], ['merkheft', 'Mein Merkheft']].map(([k, t]) => el('a', { href: `#/${k}/${kind.id}`, class: k === aktiv ? 'on' : '', ...(k === aktiv ? { 'aria-current': 'page' } : {}) }, t)));
 async function viewMerkheft(arg) {
   setChrome('Merkheft', { back: true, showTabs: false });
   const live = viewGuard();
   loading();
+  if (Number(arg)) lernVorladen('schule_merkheft', { lernender_id: Number(arg) }); // TEMPO: gleichzeitig mit Übersicht/Konto
   const d = await lernLadeKind(arg);
   if (!d || !live()) return;
   const merk = await lernMerkDaten(d).catch(() => []);
@@ -4638,11 +5336,92 @@ async function viewMerkheft(arg) {
   suche.addEventListener('input', zeichne);
   zeichne();
   lernErsetze(main, lernRahmen(kind, 'merkheft',
+    lernNeu(kind) ? lernRuReiter(kind, 'merkheft') : null, // Merkheft gehört zum Regel-Universum (Menü verkürzt)
     el('header', { class: 'lr-kopf' }, el('h1', { class: 'lr-titel' }, 'Merkheft'), el('p', { class: 'lr-leise' }, 'Was du geschafft hast – zum Nachlesen, jederzeit.')),
     eintraege.length ? suche : null, liste));
 }
 
 // ---------- Test ----------
+// MI (Entscheidung des Nutzers): Auswahl-Bordkarten im Test (Flug-Test, Verbessern, Nachtest – alles über die Test-Sitzung) zeigen die Optionen
+// gemischt, damit die Position nicht erratbar ist. Gemischt wird NUR in der Anzeige: an den Server geht weiter { index: <Originalindex> };
+// Auswertung, Fehlbilder (art 'index'), Ergebnis, Merkheft, Eltern-/Lehrer-Ansichten arbeiten unverändert mit dem Originalindex.
+// Reihenfolge fest aus Sitzungs-ID + Aufgaben-ID (gleich bei Neuladen, Zurück/Vor, zweitem Gerät; neue Sitzung = neue Reihenfolge).
+// Übungen, Wiederholung, Knobel und Expedition mischen nicht.
+const LERN_TEST_MISCHEN = true; // Schalter: false = Reihenfolge wie in der Datenbank (wie bis 0.96.0)
+const LERN_MISCHEN_ZAHLENFOLGE_BEHALTEN = false; // true = rein numerische, schon auf- oder absteigend sortierte Optionen nicht mischen (offene Frage an den Nutzer)
+// Nicht mischen, wenn eine Option auf andere Optionen oder auf ihre Position verweist (vorsichtig: lieber einmal zu oft ausnehmen).
+const LERN_MISCH_SAMMELWORT = /^(beide|beides|beiden|kein|keine|keiner|keines|keins|keinen|alle|alles|weder|sowohl|nichts|niemand|jede|jeder|jedes)$/;
+// Kurze Sammeloption: „beide“, „keine“, „alle“, „beide gleich“, „keins davon“, „keiner der beiden“, „alle richtig“ … – NICHT „keine Lösung“, „kein Zusammenhang“, „jede Zahl“ (eigene Inhalte)
+const LERN_MISCH_SAMMEL_ZWEIT = /^(gleich|gleichzeitig|gleich\p{L}*|richtig|falsch|stimmt|stimmen|davon|dieser|diese|sind|ist|haben|hat|beide|beiden|noch|zusammen|von|der|die|des|genannten|anderen|übrigen|möglich|zutreffend|treffen|passen|passt)$/u;
+const LERN_MISCH_MUSTER = [
+  ['bezug', /(^|[^\p{L}])(keine|keiner|keines|keins|kein|alle|allen|aller|beide|beiden|beides|nichts|jede|jeder|jedes)\s+(davon|dieser|diese|diesen|genannten|obigen|oben|vorigen|vorherigen)(?![\p{L}])/u],
+  ['bezug', /(^|[^\p{L}])(keine|keiner|keines|keins|alle|allen|aller|beide|beiden)\s+(?:(?:der|die|den)\s+)?(?:(?:anderen|übrigen|beiden)\s+)?(antwort\p{L}*|aussage\p{L}*|möglichkeit\p{L}*|option\p{L}*|angabe\p{L}*|auswahl\p{L}*|anderen|übrigen)\s*([.,;:!)]|$)/u],
+  ['beides', /(^|[^\p{L}])beides(?![\p{L}])/u],
+  ['weder_noch', /(^|[^\p{L}])(weder|sowohl)(?![\p{L}])/u],
+  ['lage', /(^|[^\p{L}])(obig\p{L}*|oben\s+genannt\p{L}*|unten\s+genannt\p{L}*|untenstehend\p{L}*|obenstehend\p{L}*|vorstehend\p{L}*|nachstehend\p{L}*|vorig\p{L}*|vorherig\p{L}*|nachfolgend\p{L}*)(?![\p{L}])/u],
+  ['position', /(^|[^\p{L}])(erste|zweite|dritte|vierte|fünfte|letzte|vorletzte|obere|untere|mittlere)[nrsm]?\s+(antwort|option|aussage|möglichkeit|auswahl|wahl|zeile)(?![\p{L}])/u],
+  ['kennung', /(^|[^\p{L}])(antwort|option|möglichkeit|auswahl|aussage|angabe)(en)?\s*\(?[a-e1-5]\)?(?![\p{L}\d])/u],
+  ['beschriftet', /^\(?[a-e1-5][).:]\s/u],
+  ['buchstaben', /^(nur\s+)?[a-e](\s*(,|und|oder|sowie|&|\+)\s*[a-e])+$/u],
+];
+const LERN_MISCH_FRAGE = LERN_MISCH_MUSTER.filter(([g]) => ['lage', 'position', 'kennung'].includes(g)); // Frage verweist auf Optionen („Antwort B“, „obige“, „die erste Antwort“)
+const lernMischText = (t) => String(t ?? '').replace(/[⟦⟧]/g, '').toLocaleLowerCase('de').replace(/\s+/g, ' ').trim();
+const lernMischZahl = (t) => { const m = String(t ?? '').trim().match(/^([−–-]?\d{1,3}(?:[\s  ]\d{3})*(?:,\d+)?|[−–-]?\d+(?:,\d+)?)\s*([^\d\s].*)?$/u);
+  return m ? { v: Number(m[1].replace(/[\s  ]/g, '').replace(/[−–]/, '-').replace(',', '.')), e: (m[2] || '').trim() } : null; };
+const LERN_MISCH_ZAHLWORT = /^(beiden|zwei|drei|vier|fünf)$/;
+// Ist die Option eine Sammeloption? kurze Form mit Sammelwort vorne: allein, mit Bezugswort/Verb (LERN_MISCH_SAMMEL_ZWEIT), „beide/alle <Nomen>“,
+// „keine(s)/beide/alle der|des|dieser|von [beiden|drei …] <Nomen>“
+function lernMischSammel(t) {
+  const w = t.replace(/[.,;:!?()„“”"'«»–-]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (!w.length || w.length > 6 || !LERN_MISCH_SAMMELWORT.test(w[0])) return false;
+  if (w.length === 1 || (w.length <= 3 && LERN_MISCH_SAMMEL_ZWEIT.test(w[1]))) return 'kurz'; // wie bisher: immer ausnehmen
+  if (w.length <= 4 && LERN_MISCH_SAMMEL_ZWEIT.test(w[1])) return 'satz'; // „beide sind gleich groß“
+  if (/^(beide|beiden|alle)$/.test(w[0]) && (w.length === 2 || LERN_MISCH_ZAHLWORT.test(w[1]))) return 'nomen'; // „beide Verfahren“, „alle drei Zahlen“
+  return /^(der|des|dieser|von)$/.test(w[1]) && w.length <= 5 ? 'nomen' : false; // „keines der beiden Verfahren“
+}
+// Nennt die Option etwas, das in der Frage steht? (ein kennzeichnendes Wort/Zeichen der Option kommt in der Frage vor; Füllwörter zählen nicht)
+const LERN_MISCH_FUELL = new Set('ist sind hat haben wird werden war nur die der das den dem des ein eine einen einer und oder nach von mit mehr weniger weil es er sie um zu nicht auch so als bei für in im an auf aus man immer noch schon dann wenn denn'.split(' '));
+const lernMischWoerter = (t) => lernMischText(t).split(/[^\p{L}\p{N}\u00b2\u00b3\u00b9\u2070-\u209f]+/u).filter((w) => w && !LERN_MISCH_FUELL.has(w));
+function lernMischGenannt(roh, frage) { const fw = new Set(lernMischWoerter(frage)); return lernMischWoerter(roh).some((w) => fw.has(w)); }
+// Grund, warum NICHT gemischt wird (null = mischen erlaubt). Auch für die Prüfung der Aufgabendateien (Bericht MI).
+function lernMischAusnahme(a) {
+  const liste = a?.antworten || [];
+  if (a?.antworttyp !== 'auswahl' || liste.length < 2) return 'keine_auswahl';
+  for (const roh of liste) { const t = lernMischText(roh); for (const [grund, re] of LERN_MISCH_MUSTER) if (re.test(t)) return grund; }
+  const f = lernMischText(a.frage?.text);
+  // Sammeloption („beide“, „keine“, „beide gleich“, „beide Verfahren“, „keines der beiden Verfahren“, „alle drei Zahlen“, „beide sind gleich groß“ …):
+  // gemischt wird nur, wenn die gemeinten Dinge in der Frage stehen (mindestens zwei der übrigen Optionen nennen etwas aus der Frage) – dann verweist die
+  // Sammeloption auf die Frage, nicht auf ihre Geschwister.
+  // Urteil 1230: „keines der beiden Verfahren | beide Verfahren | die Streifenmethode | die Monte-Carlo-Methode“ – die Frage nennt die Verfahren nicht → nicht mischen.
+  const sammel = liste.map((roh) => lernMischSammel(lernMischText(roh)));
+  if (sammel.includes('kurz')) return 'sammeloption';
+  if (sammel.some(Boolean)) { const andere = liste.filter((_, i) => !sammel[i]); const genannt = andere.filter((roh) => lernMischGenannt(roh, f)).length;
+    if (genannt < Math.min(2, andere.length) || !andere.length) return 'sammeloption'; } // mindestens zwei der gemeinten Dinge stehen in der Frage, sonst nicht mischen
+  for (const [grund, re] of LERN_MISCH_FRAGE) if (re.test(f)) return 'frage_' + grund;
+  if (LERN_MISCHEN_ZAHLENFOLGE_BEHALTEN) {
+    const z = liste.map(lernMischZahl);
+    if (z.every(Boolean) && new Set(z.map((x) => x.e)).size === 1) {
+      const auf = z.every((x, i) => !i || x.v > z[i - 1].v), ab = z.every((x, i) => !i || x.v < z[i - 1].v);
+      if (auf || ab) return 'zahlenfolge';
+    }
+  }
+  return null;
+}
+const lernReihenfolgeGueltig = (r, n) => Array.isArray(r) && r.length === n && r.every((x) => Number.isInteger(x) && x >= 0 && x < n) && new Set(r).size === n;
+// Fester Zufall: FNV-1a (32 Bit) über „Sitzung:Aufgabe“, daraus mulberry32; Fisher-Yates. Kein Math.random.
+function lernMischFolge(n, schluessel) {
+  let h = 0x811c9dc5; const s = 'mi1:' + schluessel;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  let z = h; const zufall = () => { z = (z + 0x6d2b79f5) >>> 0; let t = z; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const r = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(zufall() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+// Anzeige-Reihenfolge (Originalindizes) einer Auswahl-Bordkarte in einer Test-Sitzung; null = nicht mischen.
+function lernTestReihenfolge(a, sitzungId) {
+  if (!LERN_TEST_MISCHEN || sitzungId === undefined || sitzungId === null || sitzungId === '' || a?.id === undefined || lernMischAusnahme(a)) return null;
+  return lernMischFolge(a.antworten.length, `${sitzungId}:${a.id}`);
+}
 const lernNtTitel = (nt) => nt.art === 'wiederholung' ? 'Nachtest wiederholen' : nt.folgerunde ? 'Weiterer Nachtest (bis alles sicher ist)' : `Nachtest ${nt.runde} von 3`;
 
 // W177: Pflicht-Etappen, die nach dem Flugtest dazukamen und noch durch keinen Test gegangen sind
@@ -4694,14 +5473,32 @@ function lernTestStart(ctx, body) {
   return box;
 }
 
+const lernMerke = (liste, x) => { liste.push(x); return x; };
 function lernTestLauf(ctx, box, t) {
   const aufg = t.aufgaben || [];
   const antworten = new Map(); const gesendet = new Set(t.beantwortet || []);
+  // Urteil 1230 (Hinweis): Liefert der Server die gespeicherten Antworten mit (test_starten: „antworten“: [{aufgabe_id, antwort}]), ist die frühere Wahl
+  // auch nach Neuladen/Gerätewechsel markiert (Originalindex – unabhängig vom Mischen). Fehlt das Feld (heutiger Server), bleibt alles wie bisher.
+  for (const x of Array.isArray(t.antworten) ? t.antworten : []) { const id = Number(x?.aufgabe_id); if (id && x.antwort && typeof x.antwort === 'object' && aufg.some((a) => Number(a.id) === id)) { antworten.set(aufg.find((a) => Number(a.id) === id).id, x.antwort); gesendet.add(aufg.find((a) => Number(a.id) === id).id); } }
   let i = Math.max(0, aufg.findIndex((a) => !gesendet.has(a.id)));
   const art = { blocktest: 'Test', korrektur: 'Verbessern', nachtest: 'Nachtest' }[t.art] || 'Test';
+  // 1199: eine Sperre für die ganze Test-Sitzung – synchron VOR dem ersten await gesetzt; solange gespeichert oder abgegeben wird, gehen weder
+  // ein zweites Abgeben noch Weiter/Zurück/Punkte. Bei Hinweis (Formatfehler, leere Bordkarten) oder Fehler wird sie gezielt gelöst.
+  let belegt = false;
   const zeige = () => {
-    const a = aufg[i]; const auf = lernAufgabe(a, antworten.get(a.id));
+    const a = aufg[i]; const auf = lernAufgabe(a, antworten.get(a.id), { reihenfolge: lernTestReihenfolge(a, t.sitzung_id) }); // MI: gemischt, Antwort bleibt Originalindex
     const meldung = el('div', { role: 'status', 'aria-live': 'polite' });
+    const navKnoepfe = [];
+    const sperren = (knopf, text) => {
+      if (belegt) return false; belegt = true;
+      for (const b of navKnoepfe) if (b !== knopf) { b.dataset.vorher = b.disabled ? '1' : ''; b.disabled = true; }
+      if (knopf) lernBeschaeftigt(knopf, true, text); return true;
+    };
+    const loesen = (knopf) => {
+      belegt = false;
+      for (const b of navKnoepfe) if (b !== knopf && b.dataset.vorher !== undefined) { b.disabled = b.dataset.vorher === '1'; delete b.dataset.vorher; }
+      if (knopf) lernBeschaeftigt(knopf, false);
+    };
     const speichern = async () => {
       const w = auf.antwort();
       if (!w && auf.fehlerText()) { lernErsetze(meldung, el('p', { class: 'lern-hinweis' }, auf.fehlerText())); return null; }
@@ -4710,15 +5507,18 @@ function lernTestLauf(ctx, box, t) {
       if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lern-hinweis' }, r.hinweis)); return null; }
       antworten.set(a.id, w); gesendet.add(a.id); return true;
     };
-    const geh = async (d) => {
-      try { const ok = await speichern(); if (ok === null) return; i = Math.min(aufg.length - 1, Math.max(0, i + d)); zeige(); }
-      catch (e) { if (lernGesperrt(e)) { i = Math.min(aufg.length - 1, Math.max(0, i + d)); zeige(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, e.message)); }
+    const geh = async (d, knopf = null) => {
+      if (!sperren(knopf, 'Speichere …')) return;
+      try { const ok = await speichern(); if (ok === null) { loesen(knopf); return; } belegt = false; i = Math.min(aufg.length - 1, Math.max(0, i + d)); zeige(); }
+      catch (e) { if (lernGesperrt(e)) { belegt = false; i = Math.min(aufg.length - 1, Math.max(0, i + d)); zeige(); return; } loesen(knopf); lernErsetze(meldung, el('p', { class: 'err-text' }, e.message)); }
     };
     const abgeben = el('button', { type: 'button', class: 'primary', onclick: async () => {
+      if (!sperren(abgeben, 'Wird abgegeben …')) return;
       try {
-        const ok = await speichern(); if (ok === null) return;
+        const ok = await speichern(); if (ok === null) { loesen(abgeben); return; }
         const fehlt = aufg.filter((x) => !gesendet.has(x.id)).length;
         if (fehlt && !abgeben.dataset.sicher) {
+          loesen(abgeben);
           const erste = aufg.findIndex((x) => !gesendet.has(x.id));
           lernErsetze(meldung, el('div', { class: 'lr-rueck lr-rueck-falsch' }, el('b', {}, fehlt === 1 ? 'Eine Bordkarte ist noch leer.' : `${fehlt} Bordkarten sind noch leer.`),
             el('p', {}, 'Leere Bordkarten zählen als falsch.'),
@@ -4726,21 +5526,21 @@ function lernTestLauf(ctx, box, t) {
               el('button', { type: 'button', class: 'secondary', onclick: () => { abgeben.dataset.sicher = '1'; abgeben.click(); } }, 'Trotzdem abgeben'))));
           return;
         }
-        abgeben.disabled = true;
         const r = await lernCall('schule_test_abschliessen', { lernender_id: ctx.kind, sitzung_id: t.sitzung_id });
         // Teil 4 Punkt 5h: Stand des Flugs neu vom Server holen, bevor Knöpfe gezeichnet werden (sonst alter Stand → wieder „Verbessern“)
         try { const neu = await lernCall('schule_einheit_lesen', { lernender_id: ctx.kind, einheit_id: ctx.einheit }); if (neu && neu.ok !== false) ctx.daten = neu; } catch { /* Ergebnis trotzdem zeigen */ }
         if (ctx.live()) { lernTestErgebnis(ctx, box, r);
           if (lernNeu(ctx.kindObj) && lernFlugAbschlussFaellig(ctx, r)) lernAbschlussFlugStart(ctx, r); } // AB-A, 0.83.1: nach flug_geschafft
-      } catch (e) { abgeben.disabled = false; lernErsetze(meldung, el('p', { class: 'err-text' }, e.message)); }
+      } catch (e) { loesen(abgeben); lernErsetze(meldung, el('p', { class: 'err-text' }, e.message)); }
     } }, 'Abgeben');
     lernErsetze(box, el('div', { class: 'card' },
       el('p', { class: 'eyebrow' }, `${art} · Bordkarte ${i + 1} von ${aufg.length} · ${gesendet.size} beantwortet`),
-      el('div', { class: 'lern-punkte' }, aufg.map((x, j) => el('button', { type: 'button', class: (j === i ? 'on ' : '') + (gesendet.has(x.id) ? 'fertig' : ''), 'aria-label': `Bordkarte ${j + 1}`, onclick: () => { i = j; geh(0); } }, String(j + 1)))),
+      el('div', { class: 'lern-punkte' }, aufg.map((x, j) => lernMerke(navKnoepfe, el('button', { type: 'button', class: (j === i ? 'on ' : '') + (gesendet.has(x.id) ? 'fertig' : ''), 'aria-label': `Bordkarte ${j + 1}`,
+        onclick: (ev) => { if (belegt) return; i = j; geh(0, ev.currentTarget); } }, String(j + 1))))),
       auf.node, meldung,
       el('div', { class: 'row lern-knoepfe' },
-        el('button', { type: 'button', class: 'secondary', disabled: i === 0, onclick: () => geh(-1) }, '‹ Zurück'),
-        i < aufg.length - 1 ? el('button', { type: 'button', class: 'primary', onclick: () => geh(1) }, 'Weiter ›') : abgeben),
+        lernMerke(navKnoepfe, el('button', { type: 'button', class: 'secondary', disabled: i === 0, onclick: (ev) => geh(-1, ev.currentTarget) }, '‹ Zurück')),
+        i < aufg.length - 1 ? lernMerke(navKnoepfe, el('button', { type: 'button', class: 'primary', onclick: (ev) => geh(1, ev.currentTarget) }, 'Weiter ›')) : lernMerke(navKnoepfe, abgeben)),
       i < aufg.length - 1 ? el('p', { class: 'small muted' }, 'Abgeben kannst du bei der letzten Bordkarte. Bis dahin kannst du Antworten ändern.') : null));
   };
   zeige();
@@ -4779,7 +5579,7 @@ function lernTestErgebnis(ctx, box, r) {
           : lernZahlenstrahl(a.antworttyp === 'markierung' ? { ...x.frage.grafik, _richtig: x.loesung?.index, _gewaehlt: x.antwort?.index } : x.frage.grafik, false)) : null,
         el('p', { class: 'small' }, 'Deine Antwort: ', el('b', {}, lernMathe(lernAntwortText(a, x.antwort)))),
         x.richtig ? null : el('p', { class: 'small' }, 'Richtig: ', el('b', {}, lernMathe(lernLoesungText(a)))),
-        x.loesungsweg && !x.richtig ? el('p', { class: 'small muted' }, x.loesungsweg) : null);
+        x.loesungsweg && !x.richtig ? el('p', { class: 'small muted lern-rk-weg' }, lernMathe(x.loesungsweg)) : null); // wie an allen anderen Stellen: Brüche gestapelt
     }),
     lernTestKnoepfe(ctx, r, geschafft));
 }
@@ -4797,7 +5597,7 @@ function lernTestKnoepfe(ctx, r, geschafft = lernFlugGeschafft(ctx, r)) {
     el('a', { class: 'lr-knopf', href: nr ? `${basis}-ueben-${nr}` : `${basis}-ueben` }, `Erst üben: ${lernZielName(erste.lernziel)} ›`),
     verbessern,
     el('a', { class: 'lr-textlink', href: `${basis}-erklaeren` }, 'Zum Flug'),
-    el('a', { class: 'lr-textlink', href: `#/reise/${ctx.kind}` }, 'Zur Abflugtafel'));
+    el('a', { class: 'lr-textlink', href: `#/reise/${ctx.kind}` }, 'Zur ' + lernStartWort(ctx.kind)));
 }
 
 
@@ -4818,17 +5618,18 @@ const LERN_AUFTRAG_ARTEN = [
 const LERN_AUFTRAG_START = { erklaerung: 'erklaerung', etappe: 'bordkarten', bordkarte: 'fehler', flug: 'bordkarten', plan: 'sonst', allgemein: 'neu' };
 const LERN_BEZUG_TEXT = { erklaerung: 'Erklärung', etappe: 'Etappe', bordkarte: 'Bordkarte', flug: 'Flug', plan: 'Flugplan', allgemein: 'Allgemein' };
 // daten: Bezugsfelder für schule_rueckmeldung_geben (einheit_id, lernziel, aufgabe_id, block_id, lernender_id). bezug: wo der Knopf steht.
-function lernAuftragForm(daten, { bezug = 'allgemein', wo = '', art: artStart = null, text: textStart = '', onGesendet } = {}) {
+// RU-App: arten (eigene Auswahl, z. B. Fehler/Vorschlag/Frage) und vorsatz (Text oder Funktion der gewählten Art) für Rückmeldungen ohne Einheit (Regel-Universum)
+function lernAuftragForm(daten, { bezug = 'allgemein', wo = '', art: artStart = null, text: textStart = '', onGesendet, arten: ARTEN = LERN_AUFTRAG_ARTEN, vorsatz = '' } = {}) {
   let artKey = artStart || LERN_AUFTRAG_START[bezug] || 'neu', dbArt = null;
   const arten = el('div', { class: 'lern-rm-arten', role: 'group', 'aria-label': 'Was soll sich ändern?' });
   const chips = el('div', { class: 'lern-rm-arten lern-rm-vorlagen', role: 'group', 'aria-label': 'Vorlagen' });
-  const text = el('textarea', { rows: '3', maxlength: '4000', placeholder: 'Was soll anders sein?', 'aria-label': 'Was soll anders sein?' });
+  const text = el('textarea', { rows: '3', maxlength: vorsatz ? '3800' : '4000', placeholder: 'Was soll anders sein?', 'aria-label': 'Was soll anders sein?' });
   text.value = textStart;
   const zeichne = () => {
-    const a = LERN_AUFTRAG_ARTEN.find((x) => x[0] === artKey) || LERN_AUFTRAG_ARTEN[0];
-    lernErsetze(arten, ...LERN_AUFTRAG_ARTEN.map(([k, t]) => el('button', { type: 'button', class: 'lern-chip', 'aria-pressed': String(k === artKey), onclick: () => { artKey = k; dbArt = null; zeichne(); } }, t)));
+    const a = ARTEN.find((x) => x[0] === artKey) || ARTEN[0];
+    lernErsetze(arten, ...ARTEN.map(([k, t]) => el('button', { type: 'button', class: 'lern-chip', 'aria-pressed': String(k === artKey), onclick: () => { artKey = k; dbArt = null; zeichne(); } }, t)));
     lernErsetze(chips, ...a[3].map(([t, db]) => el('button', { type: 'button', class: 'lern-chip lern-chip-leise', 'aria-pressed': String(dbArt === db && text.value.startsWith(t)), onclick: () => {
-      dbArt = db; if (!text.value.trim() || LERN_AUFTRAG_ARTEN.some((x) => x[3].some(([v]) => text.value.trim() === v + ':'))) text.value = t + ': '; text.focus(); zeichne(); } }, t)));
+      dbArt = db; if (!text.value.trim() || ARTEN.some((x) => x[3].some(([v]) => text.value.trim() === v + ':'))) text.value = t + ': '; text.focus(); zeichne(); } }, t)));
   };
   zeichne();
   const status = el('p', { class: 'small muted', role: 'status' });
@@ -4842,8 +5643,8 @@ function lernAuftragForm(daten, { bezug = 'allgemein', wo = '', art: artStart = 
     if (!t || /^[^:]{1,40}:$/.test(t)) { status.textContent = 'Bitte in einem Satz sagen, was anders sein soll.'; return; }
     senden.disabled = true; status.textContent = 'Sende …';
     try {
-      const a = LERN_AUFTRAG_ARTEN.find((x) => x[0] === artKey) || LERN_AUFTRAG_ARTEN[0];
-      await lernCall('schule_rueckmeldung_geben', { ...daten, bezug, art: dbArt || a[2], text: t });
+      const a = ARTEN.find((x) => x[0] === artKey) || ARTEN[0];
+      await lernCall('schule_rueckmeldung_geben', { ...daten, bezug, art: dbArt || a[2], text: (typeof vorsatz === 'function' ? vorsatz(a[1]) : vorsatz) + t });
       text.value = ''; status.textContent = 'Danke – der Auftrag ist angekommen. Status und Antwort stehen unter „Meine Aufträge“.';
       if (onGesendet) onGesendet();
     } catch (err) { status.textContent = err.message; }
@@ -5159,7 +5960,7 @@ const LERN_INFO_FRAGEN = [
     ['Bordkarte', ' = eine Übungsaufgabe'],
     'Jede Etappe hat eine Erklärung (Alltagseinstieg, neue Wörter, Beispiel Schritt für Schritt, typischer Fehler, Merksatz) und im Schnitt etwa 20 Bordkarten in drei Stufen.',
     ['Drei Stufen = drei Arten zu denken:', ' ● leicht – wie im Beispiel oder etwas erkennen; ●● mittel – mehrere Schritte, eine Sachaufgabe, umgekehrt gefragt oder die Darstellung wechseln; ●●● schwer – rückwärts rechnen, mit früherem Stoff verknüpfen, begründen, einen Fehler finden, ein Modell selbst aufstellen oder mit einer Variablen statt einer Zahl. Schwer heißt also ein anderer Gedanke, nicht größere Zahlen. Das Zeichen steht im Kopf jeder Bordkarte; unter „Inhalte ansehen“ steht bei jeder Bordkarte auch ihre Art.'],
-    ['Knobel-Bordkarten:', ' freiwillige Zusatzaufgaben auf Wettbewerbsniveau. Nach jeder Landung kommt von selbst eine Knobel-Bordkarte der Etappe (überspringbar mit „Heute keine Knobel-Bordkarte“), außerdem höchstens einmal am Tag „Knobeln des Tages“. Ein Versuch; falsch kostet nichts und zeigt den Lösungsweg. Richtig beim ersten Versuch: 30 Sterne und ein Knobel-Stern im Reisepass. Sie zählen nicht für „sitzt“, Wiederholung oder Test.']]],
+    ['Knobel-Bordkarten:', ' freiwillige Zusatzaufgaben auf Wettbewerbsniveau. Nach jeder Landung kommt von selbst eine Knobel-Bordkarte der Etappe (überspringbar mit „Heute keine Knobel-Bordkarte“). Ein Versuch; falsch kostet nichts und zeigt den Lösungsweg. Richtig beim ersten Versuch: 30 Sterne und ein Knobel-Stern im Reisepass. Sie zählen nicht für „sitzt“, Wiederholung oder Test.']]],
   ['Wie wird gelernt?', [
     ['Neue Etappe:', ' Zuerst kommt die Erklärung, danach die Bordkarten.'],
     ['Zweiter Versuch:', ' Bei einem Fehler gibt es zuerst einen zweiten Versuch, ohne Lösung (nicht bei Auswahl-Bordkarten mit nur zwei Antworten). Erst wenn auch er falsch ist, zeigt die App Lösung und Lösungsweg.'],
@@ -5172,7 +5973,7 @@ const LERN_INFO_FRAGEN = [
     ['Mischkarten:', ' Sind im Flug mindestens 3 Etappen gelandet, ist beim Üben jede 4. Bordkarte (bis Klasse 6 jede 6.) eine aus einer anderen Etappe, die schon gelandet ist – meist aus demselben Flug oder Kontinent, manchmal aus einem älteren Flug. Sie ist gekennzeichnet („Aus deiner Reise – erkennst du, was gefragt ist?“), nach der Lösung steht, aus welcher Etappe sie kam. Das Kind soll selbst erkennen, welches Verfahren passt. Sie zählt nicht für die gerade geübte Etappe; richtig ist ein Beleg für „sicher“, falsch macht die Herkunfts-Etappe am nächsten Lerntag zur Wiederholung fällig – ohne Abzüge. Ist die Herkunfts-Etappe gerade fällig und die Mischkarte im ersten Versuch ohne Tipp richtig, zählt sie als bestandene Wiederholung dieser Etappe – Mischkarten bauen so fällige Wiederholungen mit ab. Der Server prüft jede Mischkarte (Etappe gelandet, Stufe 2–3, nicht die gerade geübte); sonst zählt sie wie eine normale Bordkarte.'],
     ['Wiederholung:', ' Ist eine Etappe gelandet, kommt sie nach 1, 3, 7, 14 und 30 Lerntagen wieder, jeweils mit einer Bordkarte. Ein Lerntag ist ein Tag, an dem das Kind Mathe übt; Reisetage ohne Mathe zählen nicht. Am Anfang eines Lerntags kommt eine Runde: sind höchstens 6 Etappen fällig, alle; sonst ein Fünftel der fälligen (aufgerundet), mindestens 6 und höchstens 12 (bis Klasse 6 höchstens 10) – zuerst Etappen mit einem Wiederholungs-Fehler, dann die am längsten fälligen. Weitere werden nur angeboten. Auf der Kinderseite heißt die Runde „Check-in“: Das Kind sieht, wie weit es ist („3 von 9“), nie die Zahl aller fälligen Etappen. Es kann unterbrechen und am selben Lerntag fortsetzen, auch auf einem anderen Gerät; erledigt ist die Runde, wenn alle ihre Bordkarten beantwortet sind (falsch zählt als bearbeitet). Ein Fehler: Die Etappe kommt am nächsten Lerntag wieder. Zwei Fehler hintereinander: Das Kind übt sie noch einmal – eigene Lösungen bleiben, es braucht wieder 3 richtige in Folge.'],
     ['Endgültig abgelegt:', ' Besteht eine Etappe auch die letzte Wiederholung (nach 30 Lerntagen), ist sie abgelegt: Sie fällt aus der regelmäßigen Wiederholung und wird nur noch bei Bedarf aufgefrischt, das Kind bekommt 30 Sterne und eine kurze Einblendung. Sind alle Etappen eines Flugs abgelegt: 100 Sterne, eine große Einblendung, und der Flug steht im Reisepass golden. Sind alle Flüge eines Orts abgelegt, wird auch der Stempel des Orts golden. Fällt eine abgelegte Etappe später im Nachtest oder beim Üben auf, kommt sie am nächsten Lerntag wieder zur Wiederholung; Gold und Sterne bleiben, ein zweites Ablegen bringt nichts.'],
-    ['Flug-Test:', ' Ist die letzte Pflicht-Etappe gelandet, führt der Landebildschirm nur noch zum Test („Weiter: Flug-Test“): eine Bordkarte je Etappe, ohne Tipps. Im Ergebnis ist jede Antwort deutlich als RICHTIG oder FALSCH markiert. Bei Fehlern zwei Wege: „Erst üben: ‹Etappe›“ oder „Gleich verbessern“. Alles richtig verbessert → Flug geschafft.'],
+    ['Flug-Test:', ' Ist die letzte Pflicht-Etappe gelandet, führt der Landebildschirm nur noch zum Test („Weiter: Flug-Test“): eine Bordkarte je Etappe, ohne Tipps. Im Ergebnis ist jede Antwort deutlich als RICHTIG oder FALSCH markiert. Bei Fehlern zwei Wege: „Erst üben: (Name der Etappe)“ oder „Gleich verbessern“. Alles richtig verbessert → Flug geschafft.'],
     ['Nachtests:', ' später, nach Lerntagen gezählt (nach 10, 25 und 60 Lerntagen); alle Etappen des Flugs, ohne Tipps. Ab 80 %: bestanden. 60–79 %: wiederholen. Unter 60 %: automatische Rückreise im Flugplan.'],
     ['Sterne:', ' Jede Übungsaufgabe bringt einmal Sterne: 10 ★, wenn sie im ersten Versuch ohne Tipp gelöst ist, sonst 5 ★. Bei jeder Landung einer Etappe gibt es einmal einen Landungs-Bonus: +80 ★ ohne Fehler, +40 ★ mit 1–2 Fehlern, sonst +10 ★. Tipps zählen nicht als Fehler. Tests, Wiederholungen und Mischkarten zählen hier nicht mit. Wiederholungen bringen 10 ★, wenn sie selbst gelöst sind (mit Tipp oder im zweiten Versuch: keine Sterne, die Etappe kommt am nächsten Lerntag wieder). Für Etappen, die vor dem 22.11. gelandet sind, wurde der Bonus einmal nachgetragen. Gebuchte Sterne werden nie abgezogen.'],
     ['Belohnungen:', ' 20 Sterne für jede richtige Bordkarte im Test, 30 Sterne für eine endgültig abgelegte Etappe, 100 Sterne für einen abgelegten Flug, 30 Sterne für eine Knobel-Bordkarte beim ersten Versuch, 100 Sterne und ein Stempel für jeden geschafften Ort. Welche Belohnungen es gibt, legen die Eltern fest, und sie bestätigen jede Einlösung.'],
@@ -6395,6 +7196,10 @@ async function viewWackelt(arg) {
   const kindId = Number(idRoh);
   if (!kindId) { route('lernen'); return; }
   lernLaden();
+  // 0.96.0 Teil 2: neue Seite (Entwurf 4, ohne Nachüben), sobald der Server schule_wackelt_analyse kennt – sonst wie bisher (Rückfall unten)
+  const ww = await lernWwHolen(kindId, { tage: lernWwZeit });
+  if (!live()) return;
+  if (ww.art === 'ok' || ww.art === 'fehler') { await lernWwSeite(kindId, ww, live); return; } // 'alt' (Aktion unbekannt) und 'form' (Antwort unvollständig): bisherige Ansicht
   const [d, wk] = await Promise.all([lernCall('schule_lernstand', { lernender_id: kindId }), lernWackeltLesen(kindId)]);
   if (!live()) return;
   lernWackeltZahl = wk ? { kind: kindId, n: Number(wk.zu_besprechen) || 0 } : null; if (lernWackeltZahl) lernZbSetzen(lernWackeltZahl.n);
@@ -6483,6 +7288,411 @@ async function viewWackelt(arg) {
     alleEtappen);
 }
 
+// ---------- 0.96.0 Teil 2: „Was wackelt“ für Eltern/Lehrer nach Entwurf 4 (inhalte/design/wackelt/entwurf4), ohne Nachüben (Entscheidung des Nutzers) ----------
+// Server WW-S3 (inhalte/plan/wackelt-server.md, Abschnitt WW-S3): schule_wackelt_analyse {lernender_id, tage, erledigt?} mit stand: 3;
+// schule_fehler_abhaken {lernender_id, versuch_ids} (Markieren) bzw. {lernender_id, zurueck: true, markierung_ids} (Zurückholen genau dieser Markierungen).
+// Nur EIN unterstützter Vertrag: Die Seite verlangt stand ≥ 3. Fehlt stand (Server noch WW-S2), ist er kleiner, oder kennt der Server die Aktion nicht
+// (lernen-api vor 0.9.5: „Unbekannte Aktion“), bleibt es ohne Fehlermeldung bei der bisherigen Ansicht.
+// Regeln (was offen ist, Zahlen der Auswertung, „besprochen“ je Thema) rechnet der Server; die Seite zeigt nur an (Sortierung, höchstens 6 Themen, 5 neueste Fehler, Fazit-Satz).
+// Zeitraum: die Werte, die der Server annimmt (7, 14, 0 = alles); Vorgabe 14 wie im Entwurf.
+const LERN_WW_ZEIT = [[7, '7 Tage'], [14, '14 Tage'], [0, 'Alles']];
+// Grenzen des Servers: höchstens 200 IDs je schule_fehler_abhaken, 300 offene und 200 besprochene Fehler je Analyse; Vertragsstand 3 (WW-S3)
+const LERN_WW_PAKET = 200, LERN_WW_OFFEN_MAX = 300, LERN_WW_ERL_MAX = 200, LERN_WW_STAND = 3;
+let lernWwZeit = 14;
+// Antwortform (Auflagen 1155/1156 c, Auflagen aus Werkstatt 1158 Punkt 7, Typen-Vertrag WW-S3): nur eine VOLLSTÄNDIGE Antwort zählt. Geprüft wird jedes Feld,
+// das die Seite beim Zeichnen liest – mit dem Typ des Vertrags (Listen, auf denen .map/.slice/.length/.every laufen; Texte, auf denen .match läuft; Zahlen).
+// Pflicht: ok ≠ false, stand (Zahl ≥ 3), tage (= angefragt), offen[], offen_zahl, auswertung mit themen[], lerntage[], wiederkehrend[], einmal; mit erledigt: true auch erledigt[].
+// Felder, die der Server bei leerem Wert weglässt (jsonb_strip_nulls), sind erlaubt, aber wenn sie da sind, müssen sie den Typ haben.
+// Streng nach WW-S3: mit_tipp Boolean (immer vorhanden), danach_richtig nur true oder fehlt, erledigt {id ganzzahlig, am Zeitpunkt, tag JJJJ-MM-TT},
+// themen[].besprochen fehlt oder – dann alle fünf Felder Pflicht – {zuletzt Zeitpunkt, zuletzt_tag JJJJ-MM-TT, tage ganzzahlig ≥ 1, fehler ganzzahlig ≥ 1, neu_seit ganzzahlig ≥ 0}.
+// thema_id fehlt bei Einheiten ohne Thema (strip_nulls in offen[]/erledigt[] und auswertung.themen[]); in wiederkehrend[].themen und
+// einmal.themen_danach_richtig steht dann null (Listenelemente entfernt strip_nulls nicht). Die Seite führt solche Fehler unter „Ohne Thema“.
+const lernWwObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+const lernWwZahl = (x) => typeof x === 'number' && Number.isFinite(x) && x >= 0;
+const lernWwGanz = (x) => Number.isInteger(x) && x >= 0;
+const lernWwText = (x) => typeof x === 'string';
+const lernWwZp = (x) => lernWwText(x) && !isNaN(Date.parse(x)); // Zeitpunkt als Text
+const lernWwTagOk = (x) => lernWwText(x) && /^\d{4}-\d{2}-\d{2}$/.test(x);
+const lernWwOpt = (x, f) => x === undefined || f(x);
+const lernWwId = (x) => x === null || Number.isInteger(x);
+const lernWwIds = (l) => Array.isArray(l) && l.every(lernWwId);
+const lernWwGanzListe = (l) => Array.isArray(l) && l.every(Number.isInteger);
+const lernWwAntw = (w) => lernWwObj(w) && lernWwOpt(w.werte, Array.isArray); // lernAntwortText: w.werte.map (bedingung)
+const lernWwAufgabe = (a) => lernWwObj(a) && lernWwOpt(a.antworttyp, lernWwText) && lernWwOpt(a.antworten, Array.isArray) && lernWwOpt(a.loesungsweg, lernWwText)
+  && lernWwOpt(a.loesung, (l) => lernWwObj(l) && lernWwOpt(l.werte, Array.isArray))
+  && lernWwOpt(a.frage, (f) => lernWwObj(f) && lernWwOpt(f.text, lernWwText) && lernWwOpt(f.schablone, lernWwText) && lernWwOpt(f.grafik, lernWwObj));
+const lernWwArtOk = (f) => lernWwObj(f) && ['quelle', 'schluessel', 'grund', 'text'].every((k) => lernWwOpt(f[k], lernWwText));
+const lernWwEintrag = (x) => lernWwObj(x) && Number.isInteger(x.versuch_id) && lernWwZp(x.am)
+  && lernWwOpt(x.tag, lernWwText) && lernWwOpt(x.thema_id, lernWwId) && lernWwOpt(x.thema, lernWwText) && lernWwOpt(x.einheit_id, Number.isInteger)
+  && lernWwOpt(x.lernziel, lernWwText) && lernWwOpt(x.lernkarte, lernWwText) && lernWwOpt(x.aufgabe, lernWwAufgabe)
+  && lernWwOpt(x.antwort, lernWwAntw) && lernWwOpt(x.erst_antwort, lernWwAntw) && lernWwOpt(x.anlauf, lernWwZahl) && lernWwOpt(x.fehlerart, lernWwArtOk)
+  && typeof x.mit_tipp === 'boolean' && lernWwOpt(x.danach_richtig, (v) => v === true)
+  && lernWwOpt(x.danach_richtig_am, (o) => lernWwObj(o) && lernWwOpt(o.aufgabe_am, lernWwZp) && lernWwOpt(o.lernkarte_am, lernWwZp));
+const lernWwErlOk = (e) => lernWwObj(e) && lernWwOpt(e.art, lernWwText) && Number.isInteger(e.id) && lernWwZp(e.am) && lernWwTagOk(e.tag);
+const lernWwBesprOk = (b) => lernWwObj(b) && lernWwZp(b.zuletzt) && lernWwTagOk(b.zuletzt_tag) && Number.isInteger(b.tage) && b.tage >= 1
+  && Number.isInteger(b.fehler) && b.fehler >= 1 && lernWwGanz(b.neu_seit);
+// stand fehlt oder ist kleiner als 3: Server noch WW-S2 (bzw. älter) → bisherige Ansicht. stand vorhanden, aber keine Zahl: verdorbene Antwort.
+const lernWwAltStand = (r) => lernWwObj(r) && r.ok !== false && (r.stand === undefined || (typeof r.stand === 'number' && r.stand < LERN_WW_STAND));
+function lernWwFormOk(r, { tage, erledigt }) {
+  if (!lernWwObj(r) || r.ok === false || typeof r.stand !== 'number' || !(r.stand >= LERN_WW_STAND) || r.tage !== tage) return false; // tage ist Pflicht und muss zur Anfrage passen
+  if (!Array.isArray(r.offen) || !Number.isInteger(r.offen_zahl) || r.offen_zahl < r.offen.length || !r.offen.every(lernWwEintrag)) return false;
+  const a = r.auswertung; if (!lernWwObj(a) || !lernWwOpt(a.antworten, lernWwZahl) || !lernWwOpt(a.richtig, lernWwZahl)) return false;
+  if (!Array.isArray(a.themen) || !a.themen.every((t) => lernWwObj(t) && lernWwOpt(t.thema_id, lernWwId) && lernWwOpt(t.thema, lernWwText) && lernWwZahl(t.offen) && lernWwZahl(t.gesamt) && lernWwOpt(t.besprochen, lernWwBesprOk))) return false;
+  if (!Array.isArray(a.lerntage) || !a.lerntage.every((t) => lernWwObj(t) && lernWwText(t.tag) && lernWwOpt(t.richtig, lernWwZahl) && lernWwOpt(t.falsch, lernWwZahl))) return false;
+  if (!Array.isArray(a.wiederkehrend) || !a.wiederkehrend.every((w) => lernWwObj(w) && lernWwZahl(w.anzahl) && lernWwOpt(w.text, lernWwText) && lernWwOpt(w.schluessel, lernWwText) && lernWwOpt(w.themen, lernWwIds))) return false;
+  const e = a.einmal; if (!lernWwObj(e) || !lernWwOpt(e.lernkarten, lernWwZahl) || !lernWwOpt(e.danach_richtig, lernWwZahl) || !lernWwOpt(e.themen_danach_richtig, lernWwIds)) return false;
+  if (erledigt && (!Array.isArray(r.erledigt) || !r.erledigt.every((x) => lernWwEintrag(x) && lernWwErlOk(x.erledigt)))) return false;
+  return true;
+}
+// Bestätigung eines Pakets von schule_fehler_abhaken (WW-S3): stand, geaendert (ganzzahlig ≥ 0), geaendert_ids (ganze Zahlen aus dem Paket, ohne Doppelte, Länge = geaendert),
+// uebersprungen (Liste von Objekten mit ID aus dem Paket, ohne Doppelte, nicht zugleich geändert, und grund); beim Markieren zusätzlich markierung_ids (Länge = geaendert).
+// Zurückholen (Gegenprüfung Werkstatt 1165): jede angefragte Markierungs-ID steht GENAU EINMAL in geaendert_ids oder uebersprungen – sonst nicht bestätigt.
+// Markieren: angefragt − geändert − übersprungen = schon markiert (Vertrag). Fehlt etwas oder passt etwas nicht: nicht bestätigt.
+function lernWwAbhakOk(r, p, zurueck = false) {
+  const s = new Set(p); const idFeld = zurueck ? 'markierung_id' : 'versuch_id';
+  if (!(lernWwObj(r) && r.ok !== false && typeof r.stand === 'number' && r.stand >= LERN_WW_STAND && lernWwGanz(r.geaendert))) return false;
+  if (!(lernWwGanzListe(r.geaendert_ids) && r.geaendert_ids.length === r.geaendert && new Set(r.geaendert_ids).size === r.geaendert && r.geaendert_ids.every((i) => s.has(i)))) return false;
+  if (!zurueck && !(lernWwGanzListe(r.markierung_ids) && r.markierung_ids.length === r.geaendert)) return false;
+  if (!(Array.isArray(r.uebersprungen) && r.uebersprungen.every((u) => lernWwObj(u) && Number.isInteger(u[idFeld]) && s.has(u[idFeld]) && lernWwText(u.grund) && !r.geaendert_ids.includes(u[idFeld])))) return false;
+  const ueber = r.uebersprungen.map((u) => u[idFeld]); if (new Set(ueber).size !== ueber.length) return false; // keine doppelten Einträge
+  return zurueck ? r.geaendert + ueber.length === s.size : r.geaendert + ueber.length <= s.size;
+}
+async function lernWwHolen(kindId, { tage = 14, erledigt = false } = {}) {
+  try {
+    const r = await lernCall('schule_wackelt_analyse', { lernender_id: kindId, tage, ...(erledigt ? { erledigt: true } : {}) });
+    if (lernWwAltStand(r)) return { art: 'alt' }; // Server noch WW-S2: bisherige Ansicht (kein zweiter Vertrag)
+    if (!lernWwFormOk(r, { tage, erledigt })) return { art: 'form' }; // keine (vollständige) Antwort in der Form des Plans
+    return { art: 'ok', r };
+  } catch (err) {
+    if (/Unbekannte Aktion|unknown action/i.test(err.message || '')) return { art: 'alt' };
+    return { art: 'fehler', fehler: err };
+  }
+}
+const LERN_WW_GRUND = { vorzeichen: 'Vorzeichen', komma: 'Komma verrutscht', vertauscht: 'vertauscht', gerundet: 'gerundet', falsche_einheit: 'Einheit' };
+const lernWwArt = (x) => (!x.fehlerart ? 'nicht erkannt' : x.fehlerart.quelle === 'grund' ? LERN_WW_GRUND[x.fehlerart.grund || String(x.fehlerart.schluessel || '').replace(/^g:/, '')] || x.fehlerart.text || 'nicht erkannt'
+  : x.fehlerart.text || 'nicht erkannt');
+const lernWwDatum = (x) => { const t = x.tag || String(x.am || '').slice(0, 10); const m = t.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${Number(m[3])}.${Number(m[2])}.` : ''; };
+const lernWwWochentag = (t) => { const d = new Date(t + 'T12:00:00'); return isNaN(d) ? '' : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()]; };
+// Schlüssel und Name eines Themas; ohne thema_id (Einheit ohne Thema) → „Ohne Thema“
+const lernWwTk = (id) => (id === undefined || id === null ? 'ohne' : String(id));
+const lernWwThName = (x) => x.thema || (lernWwTk(x.thema_id) === 'ohne' ? 'Ohne Thema' : `Thema ${x.thema_id}`);
+// Wunsch des Nutzers (Teil 1): „Besprochen“ je Thema. Ein Thema mit dem Kind besprechen → „Besprochen“ → alle gezeigten offenen Fehler des Themas sind markiert,
+// das Thema verschwindet aus der offenen Liste. Kommen später neue Fehler im Thema, steht dort ruhig „Schon besprochen am … – seitdem N neue Fehler“.
+// Datenquelle für „besprochen“ (WW-S3): der Aufruf schule_wackelt_analyse {tage: 0, erledigt: true}, den die Seite für den Abschnitt „Besprochen“ ohnehin macht.
+// Dessen auswertung.themen[].besprochen {zuletzt, tage, neu_seit} ist vollständig (ohne 200er-Grenze; mit tage 0 steht jedes besprochene Thema in themen[]) –
+// darum kommen „Schon besprochen am … – seitdem N neue Fehler“ und „an n Tagen besprochen“ immer aus diesem Aufruf, nie aus dem gewählten Zeitraum.
+// Nur die LISTE im Abschnitt „Besprochen“ (erledigt[]) bleibt bei den 200 zuletzt besprochenen Fehlern; gruppiert je Thema und erledigt.tag (Zeitzone des Kindes).
+// „Besprochen“ schreibt nur schule.fehler_erledigt (Server) – keine Wirkung auf Karte, Wiederholungs- oder Mischkarten.
+// Auflagen aus Werkstatt 1158: kein automatisches „Rückgängig“. Zurückholen nur bewusst im Abschnitt „Besprochen“, und zwar über die Markierungs-IDs
+// (erledigt.id) der geladenen Einträge: Was inzwischen zurückgeholt oder neu markiert wurde, bleibt, wie es ist (Server: „überholt“, „schon zurückgeholt“).
+// Während ein Schreibaufruf läuft, sind Zeitraum und alle Schreib-Knöpfe gesperrt; danach (auch nach einem Fehler) wird der gezeigte Zeitraum neu geladen –
+// der Stand wird nie aus dem Stand vor dem Klick abgeleitet. Ein nicht gesendeter Rest (Teilerfolg beim Markieren) überlebt keinen Zeitraumwechsel.
+async function lernWwSeite(kindId, ww, live) {
+  const u = await lernCall('schule_uebersicht').catch(() => null); if (!live()) return;
+  const name = (u?.lernende || []).find((x) => x.id === kindId)?.name || 'dem Kind';
+  $('#title').textContent = 'Was wackelt? · ' + name;
+  const S = { A: ww.art === 'ok' ? ww.r : null, fehler: ww.art === 'fehler' ? { tage: lernWwZeit, text: String(ww.fehler?.message || 'Fehler') } : null, laedt: false, aufRow: new Set(), themaAuf: new Map(),
+    zeit: lernWwZeit, wahl: lernWwZeit, nr: 0, B: null, Bfehler: null, Blaedt: false, bnr: 0, besprAuf: false, teil: null, schreibt: null };
+  const wurzel = el('div', { class: 'ww', 'aria-busy': 'false' });
+  const toast = el('div', { class: 'lw-toast ww-toast', role: 'status', hidden: true }); let uhr = null;
+  // Meldung unten; knoepfe: [[Text, Aktion]]; bleibt: ohne Ablaufzeit (z. B. „Speichere …“); rest: die Meldung trägt „Noch einmal versuchen“ für einen Markier-Rest
+  const meldung = (text, knoepfe = [], { bleibt = false, rest = false } = {}) => { clearTimeout(uhr); toast.hidden = false; toast._rest = rest;
+    const kn = knoepfe.map(([t, f]) => el('button', { type: 'button', onclick: () => { toast.hidden = true; f(); } }, t));
+    lernErsetze(toast, el('span', {}, text), ...kn);
+    if (kn[0] && (!document.activeElement || document.activeElement === document.body || !document.activeElement.isConnected)) kn[0].focus({ preventScroll: true }); // der angetippte Knopf ist beim Neuzeichnen verschwunden
+    if (!bleibt) uhr = setTimeout(() => { toast.hidden = true; }, kn.length ? 8000 : 6000); };
+  const da = () => document.body.contains(wurzel);
+  const zeitName = (v) => (LERN_WW_ZEIT.find(([x]) => x === v) || [v, String(v)])[1];
+  const sanft = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  // gesperrt: Schreib-Knöpfe während eines Schreibaufrufs und während der Hauptliste lädt (dann gehören die Knöpfe zu einem gerade abgelösten Stand)
+  const schreibGesperrt = () => !!S.schreibt || S.laedt;
+  // Auflage 5 (WW-S3-Einbindung): Ein nicht gesendeter Rest beim Markieren gehört zum Umfang des alten Zeitraums. Beim Zeitraumwechsel werden der Hinweis,
+  // beide „Noch einmal versuchen“ (Hinweis und Meldung) und der Rest verworfen – ausdrücklich gemeldet. Zurückholen hängt nicht am Zeitraum (Liste aus „Alles“).
+  const restVerwerfen = () => { const hatte = (S.teil && !S.teil.zurueck) || (!toast.hidden && toast._rest);
+    if (S.teil && !S.teil.zurueck) S.teil = null;
+    if (hatte) meldung('Nicht gesendeter Rest verworfen – bitte im neuen Zeitraum erneut markieren.'); };
+  // Auflagen aus Werkstatt 1155/1156 (d): Anfragezähler – nur die letzte Anfrage zählt; S.zeit ist der Zeitraum der angezeigten Daten, S.wahl der gerade angefragte.
+  // Schlägt ein Wechsel fehl, bleiben die alten Daten mit dem alten Zeitraum stehen, dazu ein Hinweis mit „Noch einmal versuchen“.
+  const laden = async ({ still = false, tage = S.wahl } = {}) => {
+    if (tage !== S.zeit) restVerwerfen();
+    const nr = ++S.nr; S.wahl = tage; S.laedt = true; wurzel.setAttribute('aria-busy', 'true'); if (!still) zeichne();
+    const x = await lernWwHolen(kindId, { tage });
+    if (nr !== S.nr || !da()) return x; // überholt (neuere Anfrage) oder Seite verlassen
+    S.laedt = false; wurzel.setAttribute('aria-busy', 'false');
+    if (x.art === 'alt') { render(); return x; } // Server kennt die Aktion bzw. WW-S3 nicht (mehr): bisherige Ansicht
+    if (x.art === 'ok') { S.A = x.r; S.zeit = tage; lernWwZeit = tage; S.fehler = null; }
+    else { S.fehler = { tage, text: x.art === 'form' ? 'Die Antwort des Servers war unvollständig.' : String(x.fehler?.message || 'Fehler') }; S.wahl = S.zeit; lernWwZeit = S.zeit; }
+    zeichne(); return x;
+  };
+  // Besprochenes (Aufruf mit tage 0): Liste (höchstens 200) für den Abschnitt „Besprochen“ und – vollständig – besprochen je Thema aus auswertung.themen.
+  // Ein Ladefehler lässt den bisherigen Stand stehen.
+  const besprLaden = async () => {
+    const nr = ++S.bnr; S.Blaedt = true; if (da()) zeichne();
+    const x = await lernWwHolen(kindId, { tage: 0, erledigt: true });
+    if (nr !== S.bnr || !da()) return null;
+    S.Blaedt = false;
+    if (x.art === 'ok') { S.B = { liste: x.r.erledigt, voll: x.r.erledigt.length >= LERN_WW_ERL_MAX, themen: x.r.auswertung.themen.filter((t) => t.besprochen) }; S.Bfehler = null; }
+    else S.Bfehler = x.art === 'fehler' ? String(x.fehler?.message || 'Fehler') : 'Die Antwort des Servers war unvollständig.';
+    zeichne(); return x.art === 'ok' ? S.B : null;
+  };
+  // je Thema vom Server (vollständig): zuletzt, zuletzt_tag (Zeitzone des Kindes – nie der Tag des Geräts), Zahl der Gesprächstage, Zahl der gültig
+  // markierten Fehler (fehler) und neue Fehler seitdem; aus der Liste die Termine (erledigt.tag, Zeitzone des Kindes) mit den Markierungs-IDs.
+  // Ein „Termin“ ist ein Tag – nicht ein einzelnes Gespräch.
+  const besprochenJe = () => { const m = new Map(); if (!S.B) return m;
+    const neu = (k, name) => { if (!m.has(k)) m.set(k, { k, name, zuletzt: 0, zTag: '', tage: 0, fehler: 0, neu: 0, server: false, termine: new Map(), n: 0 }); return m.get(k); };
+    for (const t of S.B.themen) { const k = lernWwTk(t.thema_id); const b = neu(k, t.thema || (k === 'ohne' ? 'Ohne Thema' : `Thema ${k}`));
+      Object.assign(b, { zuletzt: Date.parse(t.besprochen.zuletzt), zTag: t.besprochen.zuletzt_tag, tage: t.besprochen.tage, fehler: t.besprochen.fehler, neu: t.besprochen.neu_seit, server: true }); }
+    for (const x of S.B.liste) { const k = lernWwTk(x.thema_id); const am = Date.parse(x.erledigt.am); const t = neu(k, lernWwThName(x));
+      if (!t.termine.has(x.erledigt.tag)) t.termine.set(x.erledigt.tag, { tag: x.erledigt.tag, am, mids: [] });
+      const tt = t.termine.get(x.erledigt.tag); tt.mids.push(x.erledigt.id); tt.am = Math.max(tt.am, am); t.n++;
+      // nur in der Liste (dürfte es nach dem Vertrag nicht geben): Angaben aus der Liste – der Tag aus erledigt.tag (Server), nie aus dem Gerät
+      if (!t.server) { if (am >= t.zuletzt) { t.zuletzt = am; t.zTag = x.erledigt.tag; } t.tage = t.termine.size; t.fehler = t.n; } }
+    return m; };
+  // Auflagen (a): höchstens 200 IDs je Aufruf → Pakete; ein Paket zählt nur mit gültiger Bestätigung (lernWwAbhakOk). Bricht ein Paket ab, bleiben
+  // seine und alle folgenden IDs als Rest für „Noch einmal versuchen“. Gezählt wird nur, was der Server bestätigt hat – nie die angefragten IDs.
+  // Markieren: versuch_ids; Zurückholen: markierung_ids (erledigt.id). Übersprungenes mit grund vom Server.
+  const senden = async (idsRoh, zurueck) => { const ids = [...new Set(idsRoh)]; // eindeutig vor dem Senden (auf die Behandlung von Doppelten am Server nicht verlassen)
+    const e = { gesamt: ids.length, bestaetigt: 0, geaendert: 0, schon: 0, ab: new Map(), ueberholt: 0, fehler: null, rest: [] };
+    for (let i = 0; i < ids.length; i += LERN_WW_PAKET) { const p = ids.slice(i, i + LERN_WW_PAKET);
+      try { const r = await lernCall('schule_fehler_abhaken', zurueck ? { lernender_id: kindId, zurueck: true, markierung_ids: p } : { lernender_id: kindId, versuch_ids: p });
+        if (!lernWwAbhakOk(r, p, zurueck)) throw new Error('Der Server hat das Speichern nicht bestätigt.');
+        e.bestaetigt += p.length; e.geaendert += r.geaendert;
+        if (zurueck) e.ueberholt += r.uebersprungen.length;
+        else { for (const u of r.uebersprungen) e.ab.set(u.grund, (e.ab.get(u.grund) || 0) + 1); e.schon += new Set(p).size - r.geaendert - r.uebersprungen.length; } } // schon markiert: weder geändert noch übersprungen
+      catch (err) { e.fehler = err; e.rest = ids.slice(i); break; } }
+    return e; };
+  // Summen getrennt – Markieren: N neu markiert · M schon markiert · J nicht angenommen (Grund) · K nicht gesendet; Zurückholen: N zurückgeholt · M inzwischen geändert
+  const teile = (e, zurueck) => { const k = e.rest.length; const w = (n, a, b) => (n === 1 ? a : b);
+    const mitte = zurueck ? [e.ueberholt ? `${e.ueberholt} ${w(e.ueberholt, 'war', 'waren')} inzwischen geändert und ${w(e.ueberholt, 'bleibt, wie er ist', 'bleiben, wie sie sind')}` : '']
+      : [e.schon ? `${e.schon} ${w(e.schon, 'war', 'waren')} schon markiert` : '', ...[...e.ab].map(([g, n]) => `${n} nicht angenommen (${g})`)];
+    return { kopf: `${e.geaendert} ${zurueck ? 'zurückgeholt' : 'neu markiert'}`, mitte: mitte.filter(Boolean), rest: k ? `${k} noch nicht gesendet/fehlgeschlagen` : '' }; };
+  const summe = (e, zurueck) => { const t = teile(e, zurueck); return [t.kopf, ...t.mitte, t.rest].filter(Boolean).join(' · '); };
+  const zumBesprochen = () => { S.besprAuf = true; zeichne(); const d = wurzel.querySelector('.ww-erledigt'); if (!d) return;
+    d.scrollIntoView({ block: 'start', behavior: sanft() }); d.querySelector('summary')?.focus({ preventScroll: true }); };
+  // Ein Schreibaufruf (Besprochen bzw. Zurückholen). sperr: Schlüssel des Themas (zeigt „Speichere …“ am Knopf) bzw. 'bs' (Abschnitt „Besprochen“).
+  const schreiben = async (ids, { zurueck, was, sperr }) => {
+    if (schreibGesperrt() || !ids.length) return;
+    const zeitBeimKlick = S.zeit;
+    S.schreibt = sperr; S.teil = null; zeichne(); meldung('Speichere …', [], { bleibt: true });
+    const e = await senden(ids, zurueck); if (!da()) return;
+    // Auflage 9: nie auf den Stand vor dem Klick zurücksetzen – immer den gezeigten Zeitraum (während des Schreibens unveränderlich) und „Besprochen“ neu laden
+    await Promise.all([laden({ still: true, tage: S.zeit }), besprLaden()]); if (!da()) return;
+    S.schreibt = null;
+    // der Rest gilt nur für den Zeitraum, in dem markiert wurde (beim Wechsel verworfen; hier zusätzlich abgesichert)
+    const nochmal = () => { if (!zurueck && S.zeit !== zeitBeimKlick) return; schreiben(e.rest, { zurueck, was, sperr }); };
+    const rest = !zurueck;
+    if (e.fehler && !e.bestaetigt) { zeichne(); meldung('Nicht gespeichert: ' + (e.fehler.message || 'Fehler'), [['Noch einmal versuchen', nochmal]], { rest }); return; }
+    if (e.fehler) { // Teilerfolg: bleibt sichtbar, bis es erledigt ist (beim Markieren: bis zum nächsten Zeitraumwechsel)
+      S.teil = { text: `${was}: ${summe(e, zurueck)}`, fehler: e.fehler.message || 'Fehler', nochmal, zurueck }; zeichne();
+      meldung(`${was}: ${summe(e, zurueck)}`, [['Noch einmal versuchen', nochmal]], { rest }); return; }
+    zeichne();
+    if (zurueck) { meldung(`${was}: ${summe(e, true)}`); return; }
+    const t = teile(e, false);
+    if (!e.geaendert) { meldung(`${was}: nichts neu markiert – ${t.mitte.join(' · ') || 'nichts geändert'}.`); return; }
+    const zahlen = t.mitte.length || ids.length > LERN_WW_PAKET ? ` (${summe(e, false)})` : '';
+    meldung(`${was} als besprochen markiert${zahlen} ·`, [['zurückholen unter ‚Besprochen‘', zumBesprochen]]);
+  };
+  const besprechen = (k, t) => schreiben(t.alle.map((x) => Number(x.versuch_id)), { zurueck: false, was: t.name, sperr: k });
+  const zurueckholen = (mids, was) => schreiben(mids, { zurueck: true, was, sperr: 'bs' });
+  const gesperrtAttr = (g) => (g ? { 'aria-disabled': 'true', title: 'Bitte warten – es wird gerade gespeichert bzw. geladen' } : {});
+  // Zeitraum: gedrückt ist die gerade angefragte Wahl (beim Laden mit Ladezeichen); nach einem Fehler wieder der Zeitraum der gezeigten Daten. Gesperrt, solange geschrieben wird.
+  const segment = () => el('div', { class: 'ww-seg' + (S.schreibt ? ' ww-gesperrt' : ''), role: 'group', 'aria-label': 'Zeitraum' }, ...LERN_WW_ZEIT.map(([v, t]) => el('button', { type: 'button', 'aria-pressed': String(S.wahl === v),
+    ...(S.laedt && S.wahl === v ? { 'aria-busy': 'true' } : {}), ...gesperrtAttr(!!S.schreibt),
+    onclick: () => { if (S.schreibt) return; if (S.wahl === v && !S.fehler) return; laden({ tage: v }); } }, t, S.laedt && S.wahl === v ? el('span', { class: 'ww-lz', 'aria-hidden': 'true' }) : null)));
+  const zeitWort = () => (S.zeit ? `letzte ${S.zeit} Tage` : 'gesamt');
+  // Wiederkehrer: Thema mit offenen Fehlern, das schon besprochen wurde. Alle Angaben vom Server (besprochen je Thema, unabhängig vom Zeitraum) – genaue Zahlen.
+  const wiederInfo = (k, BJ) => { const b = BJ.get(k); if (!b) return null; const neu = b.neu; const mal = b.tage;
+    return { b, neu, mal, text: `Schon besprochen am ${lernWwDatum({ tag: b.zTag })}` + (neu ? ` – seitdem ${neu} ${neu === 1 ? 'neuer Fehler' : 'neue Fehler'}` : '')
+      + (mal > 1 ? ` · insgesamt an ${mal} Tagen besprochen` : '') }; };
+  // ---------- Auswertung (vier Kacheln + Fazit) ----------
+  function auswertung(A, wiederDa) {
+    const aw = A.auswertung || {}; const themen = (aw.themen || []).slice(0, 6); const tage = (aw.lerntage || []).slice(-7);
+    const max = Math.max(1, ...tage.map((t) => Number(t.richtig || 0) + Number(t.falsch || 0)));
+    const wieder = (aw.wiederkehrend || []).slice(0, 3); const einmal = aw.einmal || {};
+    const themaName = (id) => { const k = lernWwTk(id); if (k === 'ohne') return 'Ohne Thema';
+      return (aw.themen || []).find((t) => lernWwTk(t.thema_id) === k)?.thema || (A.offen || []).find((x) => lernWwTk(x.thema_id) === k)?.thema || ''; };
+    const tn = (t) => t.thema || themaName(t.thema_id);
+    const zuThema = (id) => { const k = lernWwTk(id); S.themaAuf.set(k, true); zeichne(); wurzel.querySelector(`[data-ww-thema="${CSS.escape(k)}"]`)?.scrollIntoView({ block: 'start', behavior: sanft() }); };
+    const kachel = (titel, ...inhalt) => el('div', { class: 'ww-karte ww-kachel' }, el('h3', {}, titel), ...inhalt);
+    const pz = (t) => (Number(t.gesamt) ? Math.round((100 * Number(t.offen || 0)) / Number(t.gesamt)) : 0);
+    const balken = themen.length ? el('div', { class: 'ww-balken' }, ...themen.map((t) => el('button', { type: 'button', disabled: !Number(t.offen), onclick: () => zuThema(t.thema_id),
+      'aria-label': `${tn(t)}: ${t.offen || 0} von ${t.gesamt || 0} offen falsch, ${pz(t)} Prozent` },
+      el('span', { class: 'ww-name' }, tn(t)), el('span', { class: 'ww-wert' }, `${t.offen || 0} von ${t.gesamt || 0} · `, el('b', {}, `${pz(t)} %`)),
+      el('span', { class: 'ww-spur', 'aria-hidden': 'true' }, el('i', { style: `width:${pz(t)}%` })))))
+      : el('p', { class: 'muted small' }, 'Keine Antworten im Zeitraum.');
+    const saeulen = tage.length ? el('div', { class: 'ww-tage' }, ...tage.map((t) => { const r = Number(t.richtig || 0), f = Number(t.falsch || 0);
+      return el('div', { class: 'ww-tag', title: `${lernWwWochentag(t.tag)} ${lernWwDatum(t)}: ${r} richtig, ${f} falsch`, role: 'img', 'aria-label': `${lernWwWochentag(t.tag)} ${lernWwDatum(t)}: ${r} richtig, ${f} falsch` },
+        el('div', { class: 'ww-saeule', style: `height:${Math.round(((r + f) / max) * 100)}%` }, el('i', { class: 'r', style: `flex:${r}` }), el('i', { class: 'f', style: `flex:${f}` })),
+        el('small', { 'aria-hidden': 'true' }, lernWwWochentag(t.tag), el('br'), lernWwDatum(t))); }))
+      : el('p', { class: 'muted small' }, 'Noch keine Lerntage.');
+    const wiederEl = wieder.length ? el('ul', { class: 'ww-wieder' }, ...wieder.map((w) => el('li', {}, el('button', { type: 'button', onclick: () => { if ((w.themen || []).length) zuThema(w.themen[0]); } },
+      el('b', {}, w.text || LERN_WW_GRUND[String(w.schluessel || '').replace(/^g:/, '')] || 'Fehlerart'), el('span', { class: 'ww-anz' }, `${w.anzahl}×`),
+      el('small', {}, (w.themen || []).map(themaName).filter(Boolean).join(', '))))))
+      : el('p', { class: 'muted small' }, 'Kein Fehler kommt wieder.');
+    // Teil 1: Themen, die nach dem Besprechen neue Fehler haben – in derselben Kachel
+    const nachEl = wiederDa.length ? el('div', { class: 'ww-nach' }, el('h4', {}, 'Wieder da nach dem Besprechen'),
+      el('ul', {}, ...wiederDa.map((w) => el('li', {}, el('button', { type: 'button', class: 'ww-link-zeile', onclick: () => zuThema(w.k === 'ohne' ? null : w.k) },
+        el('b', {}, w.name), el('small', {}, `${w.neu} neu seit ${lernWwDatum({ tag: w.b.zTag })}`)))))) : null;
+    // Fazit (wie im Entwurf): häufigste wiederkehrende Fehlerart, dann das Thema mit den meisten offenen Fehlern, dann Fehler, die danach richtig gelöst wurden
+    let fazit;
+    if (!Number(A.offen_zahl ?? (A.offen || []).length)) fazit = [`${S.zeit ? `In den letzten ${S.zeit} Tagen` : 'Bisher'} ${aw.antworten || 0} Bordkarten, davon `, el('b', {}, `${aw.richtig || 0} richtig`), '.'];
+    else { const top = wieder[0]; const topThemen = new Set((top?.themen || []).map(lernWwTk));
+      const themaTop = (aw.themen || []).find((t) => Number(t.offen) >= 2 && !topThemen.has(lernWwTk(t.thema_id)));
+      // Ein Thema steht höchstens in EINER Gruppe: Das als Schwerpunkt genannte Thema (themaTop) ist kein „Ausrutscher“, auch wenn der Server es in
+      // einmal.themen_danach_richtig führt (dort stehen Themen mit EINEM einmaligen, danach richtig gelösten Fehler – das Thema kann daneben viele offene haben).
+      const topK = themaTop ? lernWwTk(themaTop.thema_id) : null; const topName = themaTop ? tn(themaTop) : null;
+      const ausr = [...new Set((einmal.themen_danach_richtig || []).filter((id) => lernWwTk(id) !== topK).map(themaName).filter((n) => n && n !== topName))];
+      fazit = [top ? ['Am meisten hakt es bei ', el('b', {}, top.text || 'derselben Fehlerart'), ` (${top.anzahl}×)`] : null,
+        themaTop ? [top ? ', dann bei ' : 'Am meisten hakt es bei ', el('b', {}, tn(themaTop)), ` (${themaTop.offen} falsch)`] : null,
+        !top && !themaTop ? `${A.offen_zahl ?? (A.offen || []).length} offene Fehler, keiner kommt wieder` : null,
+        ausr.length ? `; ${ausr.join(' und ')} ${ausr.length === 1 ? 'war ein Ausrutscher' : 'waren Ausrutscher'}.` : '.'].flat(2).filter((x) => x !== null); }
+    return el('section', { class: 'ww-teil', 'aria-labelledby': 'ww-h-ausw' }, el('div', { class: 'ww-teil-kopf' }, el('h2', { id: 'ww-h-ausw' }, 'Auswertung'), el('span', {}, zeitWort())),
+      el('div', { class: 'ww-kacheln' },
+        kachel('Fehler je Thema', balken, el('div', { class: 'ww-legende' }, el('span', {}, el('i', { class: 'f' }), 'offen falsch'), el('span', {}, el('i', { class: 'r' }), 'richtig oder besprochen'))),
+        kachel('Letzte Lerntage', saeulen, el('div', { class: 'ww-legende' }, el('span', {}, el('i', { class: 'r' }), 'richtig'), el('span', {}, el('i', { class: 'f' }), 'falsch'))),
+        kachel('Kommt immer wieder', wiederEl, nachEl),
+        kachel('Nur einmal passiert', el('p', { class: 'ww-gross' }, String(einmal.lernkarten || 0)),
+          el('p', { class: 'muted small' }, Number(einmal.danach_richtig) ? `davon ${einmal.danach_richtig} danach richtig gelöst` : 'Fehler, die nur einmal vorkamen'))),
+      el('p', { class: 'ww-fazit' }, ...fazit));
+  }
+  // ---------- eine Fehler-Zeile (Tabelle) ----------
+  const aufgabeVon = (x) => ({ antworttyp: x.aufgabe?.antworttyp, antworten: x.aufgabe?.antworten, loesung: x.aufgabe?.loesung || {}, frage: x.aufgabe?.frage || {} });
+  const kurz = (t) => String(t || '').replace(/\s+/g, ' ').trim();
+  const zuThemaVon = (x) => { const k = lernWwTk(x.thema_id); S.themaAuf.set(k, true); zeichne(); wurzel.querySelector(`[data-ww-thema="${CSS.escape(k)}"]`)?.scrollIntoView({ block: 'start', behavior: sanft() }); };
+  function zeile(x, mitOrt, BJ) {
+    const a = aufgabeVon(x); const id = String(x.versuch_id); const auf = S.aufRow.has(id);
+    const frage = kurz(a.frage.text) || 'Bordkarte'; /* Reisewörter (21.11.) */ const ein = lernAntwortText(a, x.antwort) || '–'; const ok = lernLoesungText(a) || '–';
+    const art = lernWwArt(x); const danach = x.danach_richtig === true; // WW-S3: nur true oder fehlt (geprüft in lernWwFormOk)
+    const zusatz = [Number(x.anlauf) === 2 ? '2. Anlauf' : '', x.mit_tipp ? 'mit Tipp' : '', danach ? 'danach richtig gelöst' : ''].filter(Boolean).join(' · ');
+    const ort = `${lernWwThName(x)} › ${x.lernkarte || lernZielName(x.lernziel || '')}`;
+    const b = mitOrt ? BJ.get(lernWwTk(x.thema_id)) : null;
+    const z = el('div', { class: 'ww-z' + (mitOrt ? ' ww-mit-ort' : '') + (auf ? ' ww-auf' : ''), role: 'row', 'data-versuch': id },
+      el('span', { class: 'ww-dat', role: 'cell' }, lernWwDatum(x)),
+      mitOrt ? el('span', { class: 'ww-ort', role: 'cell', title: ort }, ort) : null,
+      el('span', { class: 'ww-aufg-zelle', role: 'cell' }, el('button', { type: 'button', class: 'ww-aufg', 'aria-expanded': String(auf), title: frage, onclick: () => { if (auf) S.aufRow.delete(id); else S.aufRow.add(id); zeichne(); } },
+        el('span', { class: 'ww-pf', 'aria-hidden': 'true' }, auf ? '▾' : '▸'), el('span', { class: 'ww-aufg-t' }, lernMathe(frage)))),
+      el('span', { class: 'ww-ein', role: 'cell', title: 'eingegeben: ' + ein }, lernMathe(ein)),
+      el('span', { class: 'ww-ok', role: 'cell', title: 'richtig: ' + ok }, lernMathe(ok)),
+      el('span', { class: 'ww-art', role: 'cell', title: (x.fehlerart?.text || art) + (zusatz ? ' · ' + zusatz : '') }, danach ? el('span', { class: 'ww-gut', title: 'danach richtig gelöst' }, '✓ ', el('span', { class: 'lw-vh' }, 'danach richtig gelöst, ')) : null, art),
+      el('span', { class: 'ww-akt', role: 'cell' }, b ? el('span', { class: 'ww-schon', title: `Thema schon besprochen am ${lernWwDatum({ tag: b.zTag })}`, role: 'img', 'aria-label': `Thema schon besprochen am ${lernWwDatum({ tag: b.zTag })}` }, '↺') : null));
+    if (!auf) return [z];
+    const auswahl = a.antworttyp === 'auswahl' && (a.antworten || []).length ? el('ol', { class: 'ww-zeilen' }, ...a.antworten.map((t, i) => el('li', { class: (i === Number(x.antwort?.index) ? 'ww-gewaehlt' : '') + (i === Number(a.loesung?.index) ? ' ww-richtig' : '') }, lernMathe(t)))) : null;
+    return [z, el('div', { class: 'ww-mehr', role: 'row' }, el('div', { role: 'cell' },
+      el('p', {}, lernMathe(a.frage.text || '')), auswahl, a.frage.grafik ? lernBild(a.frage.grafik) : null,
+      Number(x.anlauf) === 2 && x.erst_antwort ? el('p', { class: 'muted' }, 'Erster Anlauf: ', lernMathe(lernAntwortText(a, x.erst_antwort) || '–')) : null,
+      el('p', { class: 'muted' }, el('b', {}, 'Fehler: '), x.fehlerart?.text || 'nicht erkannt', zusatz ? ' · ' + zusatz : ''),
+      x.aufgabe?.loesungsweg ? el('p', {}, el('span', { class: 'muted' }, 'Lösungsweg: '), lernMathe(x.aufgabe.loesungsweg)) : null,
+      mitOrt ? el('p', { class: 'muted small ww-mehr-ort' }, el('span', {}, ort), b ? ` · Thema schon besprochen am ${lernWwDatum({ tag: b.zTag })}` : '', ' ',
+        el('button', { type: 'button', class: 'ww-link', onclick: () => zuThemaVon(x) }, '→ Thema')) : el('p', { class: 'muted small' }, ort)))];
+  }
+  const tabKopf = (mitOrt) => el('div', { class: 'ww-z ww-kopfz' + (mitOrt ? ' ww-mit-ort' : ''), role: 'row' }, el('span', { role: 'columnheader' }, 'Datum'),
+    mitOrt ? el('span', { role: 'columnheader' }, 'Thema › Etappe') : null, el('span', { role: 'columnheader' }, 'Bordkarte'), /* Reisewörter (21.11.): nicht „Lernkarte“/„Aufgabe“ */ el('span', { role: 'columnheader' }, 'Eingegeben'),
+    el('span', { role: 'columnheader' }, 'Richtig'), el('span', { role: 'columnheader' }, 'Fehlerart'), el('span', { role: 'columnheader', class: 'ww-akt' }, el('span', { class: 'lw-vh' }, mitOrt ? 'Thema schon besprochen' : '')));
+  // ---------- Besprochen (aufklappbar, je Thema und Tag erledigt.tag, „zurückholen“ holt genau die geladenen Markierungen des Themas an diesem Tag zurück) ----------
+  // Liste höchstens 200 (zuletzt besprochen zuerst). Ob einem Thema ältere Einträge fehlen, sagt der Server: weniger Einträge in der Liste als besprochen.fehler.
+  // Nur dann „n von m besprochenen Fehlern gezeigt“ und „alle hier gezeigten n zurückholen“; sonst die genaue Formulierung.
+  function besprochenTeil(BJ) {
+    const themen = [...BJ.values()].sort((a, b) => b.zuletzt - a.zuletzt); const g = !!S.schreibt; const voll = !!S.B?.voll;
+    const fehlt = (t) => t.n < t.fehler; // ältere Einträge des Themas stehen nicht in der Liste
+    const det = el('details', { class: 'ww-erledigt', ...(S.besprAuf ? { open: '' } : {}) }, el('summary', {}, 'Besprochen', S.B ? el('span', { class: 'ww-zaehler', 'aria-label': `${themen.length} Themen` }, String(themen.length)) : null));
+    det.addEventListener('toggle', () => { S.besprAuf = det.open; }); // merkt nur den Zustand – kein Laden, kein Neuzeichnen (Inhalt steht schon im Abschnitt)
+    const termin = (t, tt, mitName) => { const n = tt.mids.length; const tag = lernWwDatum(tt); const teilw = fehlt(t);
+      const zahl = mitName && teilw ? `${n} von ${t.fehler} besprochenen Fehlern gezeigt` : teilw ? `${n} gezeigt` : `${n} Fehler`;
+      return el('li', { class: 'ww-bs' + (mitName ? '' : ' ww-bs-termin') }, el('span', {}, mitName ? el('b', {}, t.name) : null, el('span', { class: 'muted' }, `${mitName ? ' · ' : ''}besprochen am ${tag} · ${zahl}`)),
+        el('button', { type: 'button', class: 'ww-link' + (g ? ' ww-gesperrt' : ''), ...gesperrtAttr(g),
+          'aria-label': `Zurückholen: ${t.name}, ${teilw ? (n === 1 ? 'der hier gezeigte am' : `die hier gezeigten ${n} am`) : n === 1 ? 'der am' : `alle ${n} am`} ${tag} besprochenen Fehler`,
+          onclick: () => { if (!g) zurueckholen(tt.mids, t.name); } },
+          S.schreibt === 'bs' ? 'Speichere …' : teilw ? (n === 1 ? 'den hier gezeigten zurückholen' : `alle hier gezeigten ${n} zurückholen`) : n === 1 ? 'zurückholen' : `alle ${n} zurückholen`)); };
+    const zeilen = themen.flatMap((t) => { const ts = [...t.termine.values()].sort((a, b) => b.am - a.am);
+      if (!ts.length) return [el('li', { class: 'ww-bs ww-bs-kopf ww-bs-alt' }, el('span', {}, el('b', {}, t.name), el('span', { class: 'muted' },
+        ` · zuletzt besprochen am ${lernWwDatum({ tag: t.zTag })}${t.tage > 1 ? ` · an ${t.tage} Tagen besprochen` : ''} · ${t.fehler} Fehler · älter als die hier gezeigten – nicht in der Liste`)))];
+      return ts.length === 1 && t.tage <= 1 ? [termin(t, ts[0], true)] : [el('li', { class: 'ww-bs ww-bs-kopf' }, el('span', {}, el('b', {}, t.name),
+        el('span', { class: 'muted' }, ` · an ${t.tage} Tagen besprochen · ${fehlt(t) ? `${t.n} von ${t.fehler} besprochenen Fehlern gezeigt` : `${t.fehler} Fehler`}`))), ...ts.map((tt) => termin(t, tt, false))]; });
+    const teilweise = themen.some((t) => t.termine.size && fehlt(t));
+    const bg = !!S.schreibt; // Auflage 8: das Neuladen der Liste ist während eines Schreibaufrufs gesperrt wie die übrigen Knöpfe
+    lernAnhaengen(det,
+      S.Bfehler ? el('p', { class: 'err-text small', role: 'alert' }, 'Besprochenes lädt gerade nicht: ' + S.Bfehler + ' ',
+        el('button', { type: 'button', class: 'ww-link' + (bg ? ' ww-gesperrt' : ''), ...gesperrtAttr(bg), onclick: () => { if (!S.schreibt) besprLaden(); } }, 'Noch einmal versuchen')) : null,
+      zeilen.length ? el('p', { class: 'muted small ww-bs-erkl' }, teilweise
+        ? '„zurückholen“ holt die hier gezeigten Fehler des Themas zurück, die an diesem Tag als besprochen markiert wurden – auch von anderen Erwachsenen. Ältere Markierungen, die nicht in der Liste stehen, bleiben. Was inzwischen jemand anderes geändert hat, bleibt, wie es ist.'
+        : '„zurückholen“ holt die Fehler des Themas zurück, die an diesem Tag als besprochen markiert wurden – auch von anderen Erwachsenen. Was inzwischen jemand anderes geändert hat, bleibt, wie es ist.') : null,
+      !S.B ? el('p', { class: 'muted small', role: 'status' }, S.Blaedt ? 'Lädt …' : '–')
+        : zeilen.length ? el('ul', {}, ...zeilen) : el('p', { class: 'muted small' }, 'Noch nichts besprochen.'),
+      voll ? el('p', { class: 'muted small ww-grenze' }, `Gezeigt: die ${LERN_WW_ERL_MAX} zuletzt besprochenen Fehler – ältere Gespräche können fehlen.`) : null);
+    return det;
+  }
+  // Auflage 7: Zeichnen nie abbrechen lassen – bei einem Fehler ein sauberer Fehlerzustand mit „Neu laden“ (Aufgeklapptes zurückgesetzt)
+  function zeichne() {
+    try { zeichneSeite(); }
+    catch (err) { console.error('Was wackelt: Zeichnen fehlgeschlagen', err); wurzel.classList.remove('ww-laedt');
+      lernErsetze(wurzel, el('div', { class: 'ww-titel' }, el('h2', {}, `Was wackelt bei ${name}`)), el('section', { class: 'card ww-fehler ww-zeichenfehler', role: 'alert' },
+        el('h3', {}, '„Was wackelt“ lässt sich gerade nicht anzeigen.'), el('p', { class: 'muted small' }, 'Die Antwort des Servers passt nicht zur Anzeige.'),
+        el('button', { type: 'button', class: 'secondary', onclick: () => { S.aufRow.clear(); S.themaAuf.clear(); S.A = null; S.fehler = null; S.teil = null; laden({ tage: S.zeit }); } }, 'Neu laden')), toast); }
+  }
+  function zeichneSeite() {
+    const kopf = el('div', { class: 'ww-titel' }, el('h2', {}, `Was wackelt bei ${name}`), segment());
+    if (!S.A) { // Fehlerzustand (Server erreichbar, aber Fehler) bzw. noch nichts geladen
+      lernErsetze(wurzel, kopf, S.laedt ? el('p', { class: 'muted', role: 'status' }, 'Lädt …') : el('section', { class: 'card ww-fehler', role: 'alert' }, el('h3', {}, '„Was wackelt“ lädt gerade nicht.'),
+        el('p', { class: 'muted small' }, S.fehler?.text || 'Unbekannter Fehler'), el('button', { type: 'button', class: 'secondary', onclick: () => laden({ tage: S.fehler?.tage ?? S.wahl }) }, 'Noch einmal versuchen')), toast);
+      wurzel.classList.toggle('ww-laedt', S.laedt); return; }
+    const A = S.A; const offen = A.offen || []; const n = Number(A.offen_zahl ?? offen.length); const BJ = besprochenJe();
+    const letzte = offen.slice(0, 5); const begrenzt = offen.length < n;
+    // Nach Themen: Thema → Lernkarte → Aufgaben (neueste zuerst); Themen nach Zahl offener Fehler; offen nur das größte (oder angetippte)
+    const th = new Map(); for (const x of offen) { const k = lernWwTk(x.thema_id); if (!th.has(k)) th.set(k, { name: lernWwThName(x), lk: new Map(), alle: [] }); const t = th.get(k);
+      const lk = `${x.einheit_id}:${x.lernziel}`; if (!t.lk.has(lk)) t.lk.set(lk, { name: x.lernkarte || lernZielName(x.lernziel || ''), l: [] }); t.lk.get(lk).l.push(x); t.alle.push(x); }
+    const thSort = [...th.entries()].sort((a, b) => b[1].alle.length - a[1].alle.length);
+    const themaOffen = (k, i) => (S.themaAuf.has(k) ? S.themaAuf.get(k) : i === 0);
+    // Auflagen (a) und 1158 Punkt 4: Zahlen je Thema aus auswertung.themen (der Server zählt alle offenen, mit WW-S3 auch „Ohne Thema“ richtig – kein eigener
+    // Ausgleich mehr); die Liste zeigt höchstens die 300 neuesten. Fehlt ein geladenes Thema in themen[] (dürfte nicht vorkommen), zählt die geladene Zahl.
+    // Themen mit offenen Fehlern, von denen keiner geladen ist, stehen als Zeile ohne Einzelfehler und OHNE „Besprochen“ (es gäbe nichts Gezeigtes zu markieren).
+    const alleTh = new Map((A.auswertung?.themen || []).map((t) => [lernWwTk(t.thema_id), t]));
+    const aus = new Map([...alleTh].filter(([, t]) => Number(t.offen) > 0));
+    const thZahl = (k, t) => (alleTh.has(k) ? Number(alleTh.get(k).offen) : t.alle.length);
+    const nichtGeladen = [...aus.entries()].filter(([k]) => !th.has(k)).sort((a, b) => b[1].offen - a[1].offen);
+    const wi = new Map([...thSort.map(([k]) => k), ...nichtGeladen.map(([k]) => k)].map((k) => [k, wiederInfo(k, BJ)]));
+    const wiederDa = [...thSort.map(([k, t]) => [k, t.name]), ...nichtGeladen.map(([k, t]) => [k, t.thema || (k === 'ohne' ? 'Ohne Thema' : `Thema ${k}`)])]
+      .filter(([k]) => wi.get(k)?.neu).map(([k, name]) => ({ k, name, ...wi.get(k) }));
+    const themenZahl = thSort.length + nichtGeladen.length; const wort = (z) => (z === 1 ? 'Thema' : 'Themen');
+    const g = schreibGesperrt();
+    lernErsetze(wurzel, kopf,
+      S.fehler ? el('p', { class: 'ww-hinweis ww-ladefehler', role: 'alert' }, el('span', {}, S.fehler.tage === S.zeit ? 'Neu laden ging nicht' : `„${zeitName(S.fehler.tage)}“ lädt gerade nicht`, ` (${S.fehler.text})`,
+        el('span', { class: 'muted' }, ` · angezeigt: ${zeitName(S.zeit)}`)), el('button', { type: 'button', class: 'ww-link' + (S.schreibt ? ' ww-gesperrt' : ''), ...gesperrtAttr(!!S.schreibt), onclick: () => { if (!S.schreibt) laden({ tage: S.fehler.tage }); } }, 'Noch einmal versuchen')) : null,
+      S.teil ? el('p', { class: 'ww-hinweis ww-teilerfolg', role: 'alert' }, el('span', {}, S.teil.text, el('span', { class: 'muted' }, ` (${S.teil.fehler})`)),
+        el('button', { type: 'button', class: 'ww-link' + (g ? ' ww-gesperrt' : ''), ...gesperrtAttr(g), onclick: () => S.teil?.nochmal() }, 'Noch einmal versuchen')) : null,
+      n ? null : el('section', { class: 'ww-teil' }, el('p', { class: 'ww-karte ww-leer' }, el('b', {}, '✓ Nichts offen'), ` – ${name} hat ${S.zeit ? `in den letzten ${S.zeit} Tagen` : ''} keine offenen Fehler.`.replace('  ', ' '))),
+      auswertung(A, wiederDa),
+      letzte.length ? el('section', { class: 'ww-teil', 'aria-labelledby': 'ww-h-letzte' }, el('div', { class: 'ww-teil-kopf' }, el('h2', { id: 'ww-h-letzte' }, 'Letzte Fehler'), el('span', {}, `die ${letzte.length} neuesten von ${n} offenen`)),
+        el('div', { class: 'ww-karte ww-tabelle', role: 'table', 'aria-label': 'Letzte Fehler' }, tabKopf(true), ...letzte.flatMap((x) => zeile(x, true, BJ)))) : null,
+      themenZahl ? el('section', { class: 'ww-teil', 'aria-labelledby': 'ww-h-themen' }, el('div', { class: 'ww-teil-kopf' }, el('h2', { id: 'ww-h-themen' }, 'Nach Themen'), el('span', { class: 'ww-th-summe' }, `${n} offene Fehler in ${themenZahl} ${wort(themenZahl)}`),
+          begrenzt ? el('span', { class: 'ww-grenze-kopf' }, `· gezeigt: die ${offen.length} neuesten aus ${thSort.length} ${wort(thSort.length)}`) : null,
+          null),
+        el('div', { class: 'ww-karte ww-tabelle ww-themen' }, ...thSort.map(([k, t], i) => { const auf = themaOffen(k, i); const arten = [...new Set(t.alle.map(lernWwArt))].filter((a) => a !== 'nicht erkannt'); const w = wi.get(k);
+          return el('section', { class: 'ww-thema' + (auf ? ' ww-auf' : '') + (w ? ' ww-wiederda' : ''), 'data-ww-thema': k, 'aria-label': t.name },
+            el('div', { class: 'ww-th-kopf' },
+              el('button', { type: 'button', class: 'ww-th-titel', 'aria-expanded': String(auf), onclick: () => { S.themaAuf.set(k, !auf); zeichne(); } },
+                el('span', { class: 'ww-pf', 'aria-hidden': 'true' }, auf ? '▾' : '▸'), el('b', {}, t.name), el('span', { class: 'ww-zaehler', 'aria-label': `${thZahl(k, t)} offen` }, String(thZahl(k, t))),
+                auf ? null : el('span', { class: 'ww-th-arten' }, arten.join(' · '))),
+              el('button', { type: 'button', class: 'ww-knopf-klein ww-bespr' + (g ? ' ww-gesperrt' : ''), ...gesperrtAttr(g), ...(g ? {} : { title: 'Mit dem Kind besprochen: alle gezeigten offenen Fehler des Themas als besprochen markieren' }),
+                'aria-label': `Besprochen: ${t.name} (${t.alle.length} ${t.alle.length === 1 ? 'Fehler' : 'Fehler'})`, onclick: () => besprechen(k, t) },
+                S.schreibt === k ? [el('span', { class: 'ww-lz', 'aria-hidden': 'true' }), 'Speichere …'] : [el('span', { class: 'ww-bespr-h', 'aria-hidden': 'true' }, '✓'), 'Besprochen'])),
+            w ? el('p', { class: 'ww-th-wieder' }, el('span', { 'aria-hidden': 'true' }, '↺ '), w.text) : null,
+            thZahl(k, t) > t.alle.length ? el('p', { class: 'ww-th-grenze muted small' }, `Gezeigt: die ${t.alle.length} neuesten von ${thZahl(k, t)} – „Besprochen“ markiert die gezeigten, ältere erscheinen danach.`) : null,
+            auf ? el('div', { role: 'table', 'aria-label': t.name }, tabKopf(false), ...[...t.lk.values()].flatMap((lk) => [el('div', { class: 'ww-lk', role: 'row' }, el('span', { role: 'cell' }, lk.name, ' ', el('span', { class: 'ww-zaehler' }, String(lk.l.length)))), ...lk.l.flatMap((x) => zeile(x, false, BJ))])) : null); }),
+          ...nichtGeladen.map(([k, t]) => { const nm = t.thema || (k === 'ohne' ? 'Ohne Thema' : `Thema ${k}`); const z = Number(t.offen);
+            return el('section', { class: 'ww-thema ww-th-nicht', 'data-ww-thema': k, 'aria-label': nm },
+              el('div', { class: 'ww-th-kopf' }, el('div', { class: 'ww-th-titel' }, el('span', { class: 'ww-pf', 'aria-hidden': 'true' }), el('b', {}, nm), el('span', { class: 'ww-zaehler', 'aria-label': `${z} offen` }, String(z)),
+                el('span', { class: 'ww-th-arten ww-th-nicht-t' }, `${z} ${z === 1 ? 'offener Fehler' : 'offene Fehler'} – nicht geladen`))),
+              el('p', { class: 'ww-th-grenze muted small' }, `Nicht geladen – keiner dieser Fehler ist unter den ${offen.length} neuesten offenen, darum hier kein „Besprochen“. Die Fehler erscheinen, sobald neuere besprochen sind.`)); }))) : null,
+      el('section', { class: 'ww-teil ww-teil-erl' }, besprochenTeil(BJ),
+        el('p', { class: 'muted small ww-fuss' }, '„Besprochen“ nimmt die Fehler nur von dieser Seite. Wiederholungs- und Mischkarten des Kindes bleiben, wie sie sind.')),
+      toast);
+    wurzel.classList.toggle('ww-laedt', S.laedt);
+  }
+  zeichne();
+  lernErsetze(main, wurzel);
+  besprLaden();
+}
+
 // ---------- LM-6 (0.86.0): Kinderseite „Meine Route 5–10“ – die Lehrplan-Matrix für das eigene Kind, in Reisewörtern ----------
 // Nur dieses Kind, Lernstand immer an, Schulart fest; keine Schulart-Kennzeichen, keine Pflicht-Zählung, kein Lehrplan-Wortlaut, nichts zum Ändern.
 // Daten: schule_lehrplan_matrix (Lern-Zugang: Kindsicht mit zeile/reihenfolge_kind; Eltern sehen die Seite des Kindes mit der Lehrer-Sicht – dann rechnet die App
@@ -6494,6 +7704,7 @@ async function viewRoute(arg) {
   setChrome('Meine Route', { back: true, showTabs: false });
   const live = viewGuard();
   loading();
+  if (Number(arg)) lernVorladen('schule_lehrplan_matrix', { lernender_id: Number(arg), mit_testkind: true }); // TEMPO: gleichzeitig mit Übersicht/Konto
   const d = await lernLadeKind(arg);
   if (!d || !live()) return;
   const { kind } = d;
@@ -6502,7 +7713,7 @@ async function viewRoute(arg) {
   if (!live()) return;
   if (!Array.isArray(m?.themen)) {
     lernErsetze(main, lernRahmen(kind, 'reise', lernKopf('MEINE ROUTE 5–10', 'Deine Route durch die Mathe-Welt'),
-      el('section', { class: 'lr-karte-box' }, el('p', { class: 'lr-leise' }, 'Die Route ist bald da.'), el('a', { class: 'lr-knopf', href: `#/reise/${kind.id}` }, 'Zur Abflugtafel'))));
+      el('section', { class: 'lr-karte-box' }, el('p', { class: 'lr-leise' }, 'Die Route ist bald da.'), el('a', { class: 'lr-knopf', href: `#/reise/${kind.id}` }, 'Zur ' + lernStartWort(kind.id)))));
     return;
   }
   const ich = (m.kinder || []).find((c) => c.id === kind.id) || {};
@@ -6617,6 +7828,7 @@ async function viewWiederholen(arg) {
   const live = viewGuard();
   loading();
   const [kArg, modus] = String(arg || '').split('-'); // „<kind>-extra“: freiwillige Extra-Bordkarten (je Klick höchstens 3)
+  if (Number(kArg)) lernVorladen('schule_wiederholung', { lernender_id: Number(kArg) }); // TEMPO: gleichzeitig mit Übersicht/Konto (Antwort einmal, für lernWdhLaden)
   const d = await lernLadeKind(kArg);
   if (!d || !live()) return;
   const r = await lernWdhLaden(d.kind.id);
@@ -6644,14 +7856,16 @@ async function viewWiederholen(arg) {
       if (ws.neu) {
         const nochExtra = checkin ? ws.extra : Number(r.faellig || 0) > liste.length && (ws.alle || []).length > liste.length;
         const keineFrische = checkin ? ws.keineFrische : Number(r.faellig || 0) > liste.length && (ws.alle || []).length <= liste.length;
+        const knopf = lernSchrittKnopf(kind.id, { gross: false, ohne: (s) => /^#\/wiederholen\//.test(s.ziel), vorher: n ? { text: `Weiter nach ${nach}`, ziel: lernUebenZiel(kind.id, n) } : { text: 'Weiter', ziel: `#/reise/${kind.id}` } });
         lernErsetze(flaeche, kopfZeile(checkin ? 'CHECK-IN' : 'EXTRA'),
           el('section', { class: 'lr-karte-box lr-geschafft lr-checkin-fertig' }, el('div', { class: 'lr-checkin-symbol', 'aria-hidden': 'true' }, '🧳'),
             el('h1', { class: 'lr-titel' }, checkin ? 'Eingecheckt!' : 'Geschafft!'), lernKoffer(zustand.length, zustand),
             el('p', { class: 'lr-checkin-ergebnis' }, el('b', {}, `${richtig} von ${liste.length} richtig`), sterne ? [' · ', el('b', { class: 'lr-gold-text' }, `+${lernZahl(sterne)} ★`)] : null),
             el('p', { class: 'lr-leise' }, falsch ? `${falsch === 1 ? 'Eine Bordkarte kommt' : `${falsch} Bordkarten kommen`} beim nächsten Mal wieder.` : checkin ? 'Alles richtig – super eingecheckt!' : 'Alles richtig!'),
             // WK 2 (A2): direkt in den nächsten Schritt (Schritt 1–5), nie zurück in den Check-in
-            lernSchrittKnopf(kind.id, { gross: false, ohne: (s) => /^#\/wiederholen\//.test(s.ziel), vorher: n ? { text: `Weiter nach ${nach}`, ziel: lernUebenZiel(kind.id, n) } : { text: 'Weiter', ziel: `#/reise/${kind.id}` } }),
-            nochExtra ? el('a', { class: 'lr-textlink lr-extra-link', href: `#/wiederholen/${kind.id}-extra`, onclick: () => setTimeout(render, 0) }, `Noch 3 Extra-Bordkarten?${ws.sterne ? ` Je richtig ★ ${ws.sterne}` : ''}`)
+            knopf,
+            // TEMPO: Extra-Bordkarten als Nebenweg UNTER „Weiter“ und erst, wenn „Weiter“ frei ist (vorher hielt das Kind den wartenden Knopf für gesperrt)
+            nochExtra ? lernNebenweg(knopf, el('a', { class: 'lr-textlink lr-extra-link', href: `#/wiederholen/${kind.id}-extra`, onclick: () => setTimeout(render, 0) }, `Noch 3 Extra-Bordkarten?${ws.sterne ? ` Je richtig ★ ${ws.sterne}` : ''}`))
               : keineFrische ? el('p', { class: 'lr-leise lr-keine-frische' }, LERN_KEINE_FRISCHE) : null),
           lernWdhErklaert(true));
         return;
@@ -6671,10 +7885,10 @@ async function viewWiederholen(arg) {
     pruefen.addEventListener('click', async () => {
       const w = auf.antwort();
       if (!w) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, auf.fehlerText() || 'Bitte erst antworten.')); return; }
-      pruefen.disabled = true;
+      lernBeschaeftigt(pruefen, true);
       try {
         const x = await lernCall('schule_uebung_pruefen', { lernender_id: kind.id, aufgabe_id: a.id, antwort: w, client_id: cid, hilfe: 0 });
-        if (!x.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, x.hinweis)); pruefen.disabled = false; return; }
+        if (!x.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, x.hinweis)); lernBeschaeftigt(pruefen, false); return; }
         auf.sperren(); a.loesung = x.loesung; if (x.richtig) richtig++; auf.zeigeLoesung(x.loesung);
         const plus = typeof x.wiederholung?.sterne === 'number' ? x.wiederholung.sterne : typeof x.sterne === 'number' ? x.sterne : 0; // Sterne nur aus der Antwort des Servers
         const ab = Number(x.abgelegt?.etappe?.sterne || 0) + Number(x.abgelegt?.flug?.sterne || 0);
@@ -6695,7 +7909,7 @@ async function viewWiederholen(arg) {
         const naechste = el('button', { type: 'button', class: 'lr-knopf', onclick: zeige }, ws.neu ? (i < liste.length ? 'Nächste Bordkarte ›' : 'Fertig ›') : i < liste.length ? 'Nächste' : 'Fertig');
         pruefen.replaceWith(naechste);
         if (x.abgelegt) lernAbgelegtZeigen(kind, x.abgelegt, { checkin, nachbarn: (d.mit || []).map((e) => e.titel) }).then(() => naechste.focus({ preventScroll: true })); // WD-6
-      } catch (err) { if (lernGesperrt(err)) { render(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, err.message)); pruefen.disabled = false; }
+      } catch (err) { if (lernGesperrt(err)) { render(); return; } lernErsetze(meldung, el('p', { class: 'err-text' }, err.message)); lernBeschaeftigt(pruefen, false); }
     });
     lernErsetze(flaeche, ws.neu ? kopf : null, ws.neu ? koffer : null,
       el('header', { class: 'lr-etappe-oben' }, ws.neu ? null : el('p', { class: 'lr-ueber' }, `WIEDERHOLEN ${i + 1} VON ${liste.length} · ${lernStadtName(kind.id, a).toUpperCase()}`),

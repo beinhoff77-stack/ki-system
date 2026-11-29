@@ -6,10 +6,12 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 let browser, server, origin;
+let ruDatenStatus = 0; const ruDatenAbrufe = []; // RU-SW-Test (Werkstatt 1093): 0 = normal
 const root = path.resolve(__dirname, '..');
 before(async () => {
   server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
+    if (ruDatenStatus && name === '/daten/regeln-universum.json') { ruDatenAbrufe.push(ruDatenStatus); if (ruDatenStatus !== 200) { res.writeHead(ruDatenStatus); res.end(); return; } } // RU-SW-Test: Server liefert die Regel-Daten nach Vorgabe
     const file = path.join(root, name.endsWith('/') ? name + 'index.html' : name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -37,6 +39,12 @@ const AUFG = {
   501: { id: 501, lernziel: 'stellenwert', stufe: 3, typ: 'knobel', bonus: true, antworttyp: 'zahl', frage: { text: 'Knobel: Welche Zahl ist um 4 kleiner, wenn man sie erst um 20 % erhöht und dann um 20 % senkt?' }, loesung: { wert: 100 } },
   14: { id: 14, lernziel: 'lesen', antworttyp: 'auswahl', frage: { text: 'Wie liest man 11 490 051?' }, antworten: ['elf Millionen vierhundertneuntausend…', 'elf Millionen vierhundertneunzigtausendeinundfünfzig'], loesung: { index: 1 } },
 };
+// MI: Auswahl-Bordkarten mit vier Optionen für das Mischen im Test (31, 32 werden gemischt, 33 nicht – „Beide gleich“ ist eine Sammeloption)
+Object.assign(AUFG, {
+  31: { id: 31, lernziel: 'lesen', antworttyp: 'auswahl', frage: { text: 'Welche Zahl ist am größten?' }, antworten: ['Neun Zehntel', 'Drei Halbe', 'Sieben Viertel', 'Zwei Drittel'], loesung: { index: 2 } },
+  32: { id: 32, lernziel: 'strahl', antworttyp: 'auswahl', frage: { text: 'Welche Form hat vier gleich lange Seiten?' }, antworten: ['Dreieck', 'Raute', 'Trapez', 'Fünfeck'], loesung: { index: 1 } },
+  33: { id: 33, lernziel: 'binomisch', antworttyp: 'auswahl', frage: { text: 'Welcher Datensatz hat die größere Spannweite?' }, antworten: ['Datensatz A', 'Datensatz B', 'Beide gleich'], loesung: { index: 2 } },
+});
 const ETAPPEN = [
   { lernziel: 'stellenwert', titel: 'Welchen Wert hat eine Ziffer?', regel: 'Jeder Platz ist ⟦10-mal⟧ so viel wert wie der rechts daneben.', schritte: ['In 4 052 steht die ⟦4⟧ bei den Tausendern.', 'Also ist sie 4 000 wert.'],
     fehler: 'Die 0 hält einen Platz frei.', bild: { typ: 'stellentafel', stellen: ['T', 'H', 'Z', 'E'], ziffern: ['4', '0', '5', '2'], markiert: 0 } },
@@ -51,11 +59,13 @@ function bewerte(a, w) {
 }
 
 async function setup(t, opt = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', ...(opt.touch ? { hasTouch: true, isMobile: true } : {}) });
   t.after(() => context.close());
   if (!opt.lernSeite) await context.addInitScript(() => { localStorage.setItem('ks_token', 'synthetic-test-session'); });
   // Die bisherigen Tests prüfen das bisherige Design; das neue („Abflug“) hat eigene Tests (opt.gestaltung).
   await context.addInitScript((g) => { localStorage.setItem('lern.gestaltung', g); }, opt.gestaltung || 'alt');
+  // Advent: bestehende Tests laufen unabhängig vom Datum ohne Advent-Ebene (opt.advent: 'an' | 'aus' | null = Datum entscheidet)
+  await context.addInitScript((a) => { if (a) localStorage.setItem('lern.advent', a); }, opt.advent === undefined ? 'aus' : opt.advent);
   const appCalls = [];
   const page = await context.newPage();
   // 0.91.2: Lauf unter Last – LERN_CPU=4 drosselt die CPU des Browsers (Chrome DevTools); Wartezeiten wachsen mit, die Tests warten auf Zustände
@@ -187,6 +197,8 @@ async function setup(t, opt = {}) {
     }
     if (opt.anpassen && e) e = opt.anpassen(b.aktion, e, d) || e; // Schritt D: Antwort nach einer Migration nachbilden
     else if (opt.anpassen?.neueAktionen) e = opt.anpassen(b.aktion, null, d) || e; // Aktionen, die der Standard-Mock nicht kennt (LM-S)
+    // Abflugtafel abgeschaltet: die Tafel erscheint nur noch ohne Kartendaten – page._ohneKarte (true oder Funktion) lässt den Server keine Karte liefern
+    if (b.aktion === 'schule_reise_karte' && (page._ohneKarte === true || (typeof page._ohneKarte === 'function' && page._ohneKarte(d)))) e = null;
     if (opt.verzoegerung) await new Promise((r) => setTimeout(r, opt.verzoegerung)); // WK F5: Serverzeit nachstellen
     { const ms = opt.verzoegerungJe?.(b.aktion, d); if (ms) await new Promise((r) => setTimeout(r, ms)); } // WT: einzelne Antworten gezielt verzögern (Wettläufe nachstellen)
     await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: e }) });
@@ -196,13 +208,16 @@ async function setup(t, opt = {}) {
 
 test('Lernen: Eltern sehen Kinder, Belohnungen und offene Wünsche', async (t) => {
   const { page, calls } = await setup(t);
+  await page.addInitScript(() => { window.lernBelohnungenAn = true; }); // Belohnungen sind ausgeblendet (Schalter LERN_BELOHNUNGEN_AN) – mit Schalter an gilt der Test unverändert
   await page.goto(origin + '/#/lernen');
   // Was auf eine Antwort wartet, steht als blauer Eintrag in „Zu tun“ (I-2); das alte Lernblatt ist eingeklappt am Ende.
+  await page.locator('.lern-zutun .zt-blau.zt-wunsch').waitFor({ state: 'attached' });
+  if (await page.locator('.lst-zt-mehr').count()) await page.locator('.lst-zt-mehr').click(); // LS: mehr als 4 Einträge – der Wunsch steht hinter „n weitere“
   await page.locator('.lern-zutun .zt-blau.zt-wunsch').waitFor();
   assert.equal(await page.getByText('WARTET AUF DICH').count(), 0, 'kein eigener Kasten mehr');
   assert.equal(await page.getByRole('heading', { name: 'Mathe Klasse 7/8' }).count(), 0);
   assert.equal(await page.locator('details.lern-weitere').count(), 1);
-  await page.getByText('Jetzt: Rom · Natürliche Zahlen (2/4)').waitFor();
+  await page.locator('.lst-kind', { hasText: 'Kind A' }).locator('.lst-z-dran').getByText('Natürliche Zahlen · Runden').waitFor(); // LS: „Gerade dran“ statt „Jetzt: Ort · Flug“
   await page.getByText('möchte „Eis“').waitFor();
   await page.getByRole('button', { name: 'Bestätigen' }).click();
   // Nach dem Bestätigen zeichnet die Ansicht neu – erst danach das Formular ausfüllen (sonst geht die Eingabe im Neuzeichnen verloren).
@@ -261,11 +276,11 @@ test('Lernreise: Kind B (Studio, Nacht) – Rom geschafft als Stempel, Zinsen je
   await page.goto(origin + '/#/reise/2');
   await page.getByRole('heading', { name: 'Einfache Zinsen', exact: true }).waitFor();
   assert.equal(await page.locator('.lr.lr-nacht.lr-studio').count(), 1);
-  await page.screenshot({ path: path.join(root, 'test-results/lernreise-leo-390.png'), fullPage: true });
+  await page.screenshot({ path: path.join(root, 'test-results/lernreise-kind-390.png'), fullPage: true });
   await page.getByText('1 von 2 Etappen sitzen').waitFor();
   await page.getByRole('link', { name: 'Mein Weg' }).click();
   await page.locator('.lr-wegzeile', { hasText: 'Natürliche und ganze Zahlen' }).waitFor();
-  await page.screenshot({ path: path.join(root, 'test-results/lernreise-leo-weg-390.png'), fullPage: true });
+  await page.screenshot({ path: path.join(root, 'test-results/lernreise-kind-weg-390.png'), fullPage: true });
   await page.goto(origin + '/#/reisepass/2');
   await page.locator('.lr-stempel', { hasText: 'Rom' }).waitFor();
   await page.goto(origin + '/#/reise/3');
@@ -413,6 +428,156 @@ test('Lernen: Test ohne Lösungen bis zur Abgabe, danach Auswertung', async (t) 
   await page.getByText('Richtig: ', { exact: false }).first().waitFor();
   assert.deepEqual(calls.filter((c) => c.aktion === 'schule_test_antwort').map((c) => c.daten.antwort), [{ index: 1 }, { index: 2 }]);
   assert.equal(calls.filter((c) => c.aktion === 'schule_test_abschliessen').length, 1);
+});
+
+// MI: Mischen der Auswahl-Optionen im Test – Server simuliert mit wechselnder Sitzungs-ID
+async function miSetup(t) {
+  const st = { sitzung: 501, antworten: {}, mitAntworten: false, echt: false }; // echt: beantwortet-IDs wie der Server // mitAntworten: Server liefert die gespeicherten Antworten mit (Vorschlag Urteil 1230)
+  const ohneLoesung = (a) => { const { loesung, ...r } = a; return r; };
+  const r = await setup(t, { anpassen: (aktion, e, d) => {
+    if (aktion === 'schule_test_starten') { const ids = Object.keys(st.antworten).map(Number);
+      return { ok: true, sitzung_id: st.sitzung, art: d.art, aufgaben: [AUFG[31], AUFG[32], AUFG[33]].map(ohneLoesung), beantwortet: st.echt ? ids : [],
+        ...(st.mitAntworten ? { antworten: ids.map((id) => ({ aufgabe_id: id, antwort: st.antworten[id] })) } : {}) }; }
+    if (aktion === 'schule_test_antwort') { st.antworten[d.aufgabe_id] = d.antwort; return e; }
+    if (aktion === 'schule_test_abschliessen') {
+      const erg = [AUFG[31], AUFG[32], AUFG[33]].map((a) => ({ aufgabe_id: a.id, lernziel: a.lernziel, frage: a.frage, antworten: a.antworten, antwort: st.antworten[a.id] ?? null,
+        richtig: st.antworten[a.id]?.index === a.loesung.index, loesung: a.loesung, loesungsweg: 'Weg.' }));
+      return { ok: true, sitzung_id: st.sitzung, richtig: erg.filter((x) => x.richtig).length, gesamt: 3, ergebnisse: erg, lernziele: [], einheit_abgeschlossen: false, ort: { abgeschlossen: false } };
+    }
+    return e;
+  } });
+  return { ...r, st };
+}
+const miOptionen = (page) => page.locator('.lern-test .lern-option').allInnerTexts().then((l) => l.map((x) => x.trim()));
+const miErwartet = (page, id, sitzung) => page.evaluate(([a, s]) => { const r = lernTestReihenfolge(a, s); return r ? r.map((i) => a.antworten[i]) : a.antworten.slice(); }, [AUFG[id], sitzung]);
+
+test('MI: Auswahl im Test gemischt – fest je Sitzung und Aufgabe, Antwort an den Server = Originalindex, Tastatur, Neuladen, neue Sitzung', async (t) => {
+  const { page, calls, st } = await miSetup(t);
+  await page.goto(origin + '/#/lerneinheit/1-1-test');
+  await page.getByRole('button', { name: 'Test starten' }).click();
+  await page.locator('.lern-test .lern-option').first().waitFor();
+  const e31 = await miErwartet(page, 31, 501), e32 = await miErwartet(page, 32, 501);
+  assert.notDeepEqual(e31, AUFG[31].antworten, 'Sitzung 501 mischt Bordkarte 31 (fester Zufall)');
+  assert.deepEqual(await miOptionen(page), e31, 'Anzeige = Reihenfolge aus Sitzung + Aufgabe');
+  assert.equal(await page.locator('.lern-test .lern-auswahl[data-gemischt="1"]').count(), 1);
+  // „Drei Halbe“ (Original 1) steht in Sitzung 501 an Stelle 0: gesendet wird Index 1
+  assert.equal(e31.indexOf('Drei Halbe'), 0, 'Anzeigestelle ≠ Originalindex (sonst prüft der Test nichts)');
+  await page.locator('.lern-test .lern-option', { hasText: 'Drei Halbe' }).click();
+  await page.getByRole('button', { name: 'Weiter ›' }).click();
+  await page.getByText('Bordkarte 2 von 3').waitFor();
+  assert.deepEqual(await miOptionen(page), e32);
+  // Tastatur: erste angezeigte Option fokussieren, zweimal Pfeil runter = dritte ANGEZEIGTE Option; gesendet wird deren Originalindex
+  await page.locator('.lern-test .lern-option input').first().focus();
+  await page.keyboard.press('Space'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown');
+  const zweite = AUFG[32].antworten.indexOf(e32[2]);
+  assert.notEqual(zweite, 2, 'Anzeigestelle ≠ Originalindex');
+  assert.equal((await page.locator('.lern-test .lern-option:has(input:checked)').innerText()).trim(), e32[2]);
+  await page.getByRole('button', { name: 'Weiter ›' }).click();
+  await page.getByText('Bordkarte 3 von 3').waitFor();
+  assert.deepEqual(await miOptionen(page), AUFG[33].antworten, 'Sammeloption „Beide gleich“: nicht gemischt');
+  assert.equal(await page.locator('.lern-test .lern-auswahl[data-gemischt]').count(), 0);
+  // Zurück: dieselbe Reihenfolge, gewählte Option bleibt markiert
+  await page.getByRole('button', { name: '‹ Zurück' }).click(); await page.getByText('Bordkarte 2 von 3').waitFor();
+  await page.getByRole('button', { name: '‹ Zurück' }).click(); await page.getByText('Bordkarte 1 von 3').waitFor();
+  assert.deepEqual(await miOptionen(page), e31);
+  assert.equal((await page.locator('.lern-test .lern-option:has(input:checked)').innerText()).trim(), 'Drei Halbe');
+  const gesendet = calls.filter((c) => c.aktion === 'schule_test_antwort').map((c) => [c.daten.aufgabe_id, c.daten.antwort]);
+  assert.deepEqual(gesendet.slice(0, 2), [[31, { index: 1 }], [32, { index: zweite }]], 'Antwort im bisherigen Format mit Originalindex');
+  // Neuladen (oder zweites Gerät): gleiche Sitzung → gleiche Reihenfolge
+  await page.reload();
+  await page.getByRole('button', { name: 'Test starten' }).click();
+  await page.locator('.lern-test .lern-option').first().waitFor();
+  assert.deepEqual(await miOptionen(page), e31, 'nach Neuladen gleich');
+  // neue Sitzung → andere Reihenfolge (fester Zufall: für 502 bei Bordkarte 31 oder 32 verschieden)
+  st.sitzung = 502; await page.reload();
+  await page.getByRole('button', { name: 'Test starten' }).click();
+  await page.locator('.lern-test .lern-option').first().waitFor();
+  const n31 = await miErwartet(page, 31, 502), n32 = await miErwartet(page, 32, 502);
+  assert.deepEqual(await miOptionen(page), n31);
+  assert.ok(JSON.stringify([n31, n32]) !== JSON.stringify([e31, e32]), 'neue Sitzung, neue Reihenfolge');
+  // Abgeben: Auswertung nennt die richtige Option (Text über den Originalindex)
+  assert.notEqual(n31.indexOf('Neun Zehntel'), 0); assert.notEqual(n32.indexOf('Raute'), 1);
+  await page.locator('.lern-test .lern-option', { hasText: 'Neun Zehntel' }).click(); // falsch (Original 0)
+  await page.getByRole('button', { name: 'Weiter ›' }).click(); await page.getByText('Bordkarte 2 von 3').waitFor();
+  await page.locator('.lern-test .lern-option', { hasText: 'Raute' }).click(); // richtig (Original 1)
+  await page.getByRole('button', { name: 'Weiter ›' }).click(); await page.getByText('Bordkarte 3 von 3').waitFor();
+  await page.locator('.lern-test .lern-option', { hasText: 'Beide gleich' }).click();
+  await page.getByRole('button', { name: 'Abgeben' }).click();
+  await page.getByText('2 von 3 richtig').waitFor();
+  const karte = page.locator('.lern-rueck-karte').first();
+  assert.match(await karte.innerText(), /Deine Antwort: Neun Zehntel[\s\S]*Richtig: Sieben Viertel/);
+  assert.deepEqual(calls.filter((c) => c.aktion === 'schule_test_antwort').slice(-3).map((c) => c.daten.antwort), [{ index: 0 }, { index: 1 }, { index: 2 }]);
+});
+
+test('MI 3: frühere Wahl nach Neuladen – heute (nur beantwortet-IDs) nicht markiert, aber kein Fehler; liefert der Server „antworten“ mit, ist sie markiert (Originalindex, gemischt)', async (t) => {
+  const { page, st } = await miSetup(t); st.echt = true;
+  await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.getByRole('button', { name: 'Test starten' }).click();
+  await page.locator('.lern-test .lern-option', { hasText: 'Drei Halbe' }).click(); await page.getByRole('button', { name: 'Weiter ›' }).click(); await page.getByText('Bordkarte 2 von 3').waitFor();
+  assert.deepEqual(st.antworten[31], { index: 1 });
+  await page.reload(); await page.getByRole('button', { name: 'Test starten' }).click(); await page.getByText('Bordkarte 2 von 3').waitFor(); // erste offene
+  await page.getByRole('button', { name: '‹ Zurück' }).click(); await page.getByText('Bordkarte 1 von 3').waitFor();
+  assert.equal(await page.locator('.lern-test .lern-option input:checked').count(), 0, 'heutiger Server: keine Markierung (Feld fehlt)');
+  st.mitAntworten = true; await page.reload(); await page.getByRole('button', { name: 'Test starten' }).click(); await page.getByText('Bordkarte 2 von 3').waitFor();
+  await page.getByRole('button', { name: '‹ Zurück' }).click(); await page.getByText('Bordkarte 1 von 3').waitFor();
+  assert.equal((await page.locator('.lern-test .lern-option:has(input:checked)').innerText()).trim(), 'Drei Halbe', 'Server mit „antworten“: frühere Wahl markiert');
+  assert.match(await page.locator('.lern-test .eyebrow').innerText(), /1 beantwortet/i);
+});
+
+test('MI 4 (Urteil 1230): Sammeloption, deren Dinge nur als Geschwister-Optionen stehen – freigegebene Sicherungs-Aufgabe (Streifenmethode/Monte-Carlo) wird nicht gemischt; Gegenbeispiele bleiben gemischt', async (t) => {
+  const roh = JSON.parse(fs.readFileSync(path.join(root, 'inhalte/themen/stochastik.mehrstufig.json'), 'utf8')).aufgaben
+    .find((x) => x.p === 'sicherung' && x.y === 'auswahl' && (x.a || []).includes('die Monte-Carlo-Methode') && (x.a || []).includes('beide Verfahren'));
+  assert.ok(roh, 'Datensatz im Repo gefunden');
+  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernMischAusnahme === 'function');
+  const r = await page.evaluate(([a, f]) => ({
+    datensatz: lernMischAusnahme({ id: 1, antworttyp: 'auswahl', antworten: a, frage: { text: f } }), reihenfolge: lernTestReihenfolge({ id: 1, antworttyp: 'auswahl', antworten: a, frage: { text: f } }, 7),
+    nennt: lernMischAusnahme({ antworttyp: 'auswahl', antworten: a, frage: { text: 'Die Streifenmethode und die Monte-Carlo-Methode nähern π. Welches Verfahren liefert jedes Mal denselben Wert?' } }),
+    gleich: lernMischAusnahme({ antworttyp: 'auswahl', antworten: ['3⁷ ist größer', 'Beide sind gleich groß', '7³ ist größer'], frage: { text: 'Vergleiche 7³ und 3⁷. Was stimmt?' } }),
+    gleichOhne: lernMischAusnahme({ antworttyp: 'auswahl', antworten: ['die erste Zahl', 'Beide sind gleich groß', 'die zweite Zahl ist kleiner'], frage: { text: 'Was stimmt?' } }),
+    alleDrei: lernMischAusnahme({ antworttyp: 'auswahl', antworten: ['alle drei Zahlen', 'nur 4', 'nur 9', 'nur 16'], frage: { text: 'Welche Zahlen sind Quadratzahlen?' } }) }), [roh.a, roh.f.text]);
+  assert.equal(r.datensatz, 'sammeloption'); assert.equal(r.reihenfolge, null);
+  assert.equal(r.nennt, null, 'Frage nennt die Verfahren → mischen'); assert.equal(r.gleich, null, '„Beide sind gleich groß“, Frage nennt beide Zahlen → mischen');
+  assert.equal(r.gleichOhne, 'sammeloption'); assert.equal(r.alleDrei, 'sammeloption');
+});
+
+test('MI: Lösungsanzeige auf gemischter Bordkarte, Ausnahmen der Erkennung, Übung unverändert, Schalter', async (t) => {
+  const { page } = await setup(t);
+  await page.goto(origin + '/#/lerneinheit/1-1-test');
+  await page.getByRole('button', { name: 'Test starten' }).waitFor();
+  const r = await page.evaluate((a) => {
+    const auf = lernAufgabe(a, { index: 1 }, { reihenfolge: [2, 0, 3, 1] }); document.body.append(auf.node);
+    auf.zeigeLoesung({ index: 2 });
+    const texte = [...auf.node.querySelectorAll('.lern-option')].map((x) => x.querySelector('span').textContent);
+    const ue = lernAufgabe(a); // Übung: ohne Reihenfolge
+    return { texte, richtig: auf.node.querySelector('.ist-richtig span').textContent, falsch: auf.node.querySelector('.ist-falsch span').textContent,
+      gewaehlt: auf.node.querySelector('input:checked').closest('label').querySelector('span').textContent, antwort: auf.antwort(),
+      uebung: [...ue.node.querySelectorAll('.lern-option span')].map((x) => x.textContent), ungueltig: [...lernAufgabe(a, null, { reihenfolge: [0, 0, 1, 2] }).node.querySelectorAll('.lern-option span')].map((x) => x.textContent),
+      zweimal: JSON.stringify(lernTestReihenfolge(a, 9)) === JSON.stringify(lernTestReihenfolge(a, 9)), ohneSitzung: lernTestReihenfolge(a, null) };
+  }, AUFG[31]);
+  assert.deepEqual(r.texte, ['Sieben Viertel', 'Neun Zehntel', 'Zwei Drittel', 'Drei Halbe']);
+  assert.equal(r.richtig, 'Sieben Viertel', 'grün = Originalindex der Lösung'); assert.equal(r.falsch, 'Drei Halbe', 'rot = gewählte Option');
+  assert.equal(r.gewaehlt, 'Drei Halbe'); assert.deepEqual(r.antwort, { index: 1 });
+  assert.deepEqual(r.uebung, AUFG[31].antworten, 'Übung: Reihenfolge wie geliefert'); assert.deepEqual(r.ungueltig, AUFG[31].antworten, 'kaputte Reihenfolge: unverändert');
+  assert.ok(r.zweimal); assert.equal(r.ohneSitzung, null);
+  // Erkennung: nicht mischen (Grund) bzw. mischen (null) – Beispiele aus den Aufgabendateien und Muster
+  const faelle = await page.evaluate((liste) => liste.map(([antworten, frage]) => lernMischAusnahme({ antworttyp: 'auswahl', antworten, frage: { text: frage || 'Frage?' } })), [
+    [['Datensatz A', 'Datensatz B', 'Beide gleich']], [['geometrisch', 'arithmetisch', 'weder noch']], [['x', 'y', 'beides']],
+    [['keine dieser Symmetrien', 'achsensymmetrisch zur y-Achse', 'punktsymmetrisch zum Ursprung']], [['keine davon', 'h', 'k', 'g']],
+    [['durch 3 und durch 9', 'weder durch 3 noch durch 9', 'nur durch 9']], [['A und B', 'B und C', 'nur A']], [['alle oben genannten', '1', '2']],
+    [['a) 12', 'b) 13', 'c) 14']], [['3', '4', 'keine der anderen Antworten']], [['5', '6', '7']], [['wie die erste Antwort', '1', '2']],
+    [['1', '2', '3'], 'Ist Antwort B richtig?'], [['1', '2', '3'], 'Welche der obigen Zahlen ist gerade?'],
+    // mischen: eigene Inhalte, auch mit „kein“, „beide“, „erste“
+    [['keine Lösung', 'zwei Lösungen: x = −2 und x = 12', 'unendlich viele']], [['kein Zusammenhang', 'positiv', 'negativ']],
+    [['Beide Angaben sind falsch, denn man darf nie runden.', 'Nur die erste ist richtig, denn man rundet auf Tausender.', 'Nur die zweite ist richtig.']],
+    [['Punkt B', 'Punkt D', 'Punkt A']], [['233,1°', '306,9°', '53,1°'], 'cos x = −0,6 hat x₁ ≈ 126,9°. Welche ist die zweite Lösung?'],
+    [['Ja, keine der Zahlen 2, 3, 5, 7 geht auf.', 'Nein, durch 3.', 'Nein, durch 7.']], [['0,025 %', '0,25 %', '2,5 %', '25 %']],
+  ]);
+  assert.deepEqual(faelle, ['sammeloption', 'weder_noch', 'beides', 'bezug', 'bezug', 'weder_noch', 'buchstaben', 'bezug', 'beschriftet', 'bezug', null, 'position',
+    'frage_kennung', 'frage_lage', null, null, null, null, null, null, null]);
+  // Schalter an einer Stelle; nur die Test-Sitzung reicht eine Reihenfolge weiter (Übung, Wiederholung, Knobel, Expedition nicht)
+  const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+  assert.match(quelle, /^const LERN_TEST_MISCHEN = true;/m);
+  assert.equal((quelle.match(/reihenfolge: lernTestReihenfolge\(/g) || []).length, 1);
+  assert.ok(quelle.indexOf('reihenfolge: lernTestReihenfolge(') > quelle.indexOf('function lernTestLauf('), 'nur in lernTestLauf');
 });
 
 test('Lehrplan (LM, früher LA-7): Inhaltsstand, Aufträge, Lernstand je Kind, Inhalte ansehen und Bauen lassen im Detail der Matrix', async (t) => {
@@ -619,7 +784,7 @@ test('Gestaltung Abflug: Abflugtafel, Bordkarte mit Tastenfeld, Kurskorrektur, L
   // Menüblatt statt Leiste
   assert.equal(await page.locator('.lr-nav').count(), 0);
   await page.getByRole('button', { name: 'Menü', exact: true }).first().click();
-  assert.deepEqual(await page.locator('.lr-blatt-liste a').allInnerTexts(), ['Abflugtafel', 'Mein Weg', 'Merkheft', 'Reisepass']); // K2: 4 Einträge
+  assert.deepEqual(await page.locator('.lr-blatt-liste a').allInnerTexts(), ['Abflugtafel', 'Regel-Universum', 'Mein Weg']); // Menü verkürzt: Merkheft im Universum, Reisepass in „Mein Weg“ (+ Ansicht, Schließen)
   await page.screenshot({ path: path.join(root, 'test-results/abflug-menue-390.png') });
   await page.getByRole('button', { name: 'Schließen' }).click();
   await page.locator('.lr-flug-jetzt').click(); // KJ 2 S6: solange die Tafel zu sehen ist, startet man über ihre Zeile (die schwebende Leiste ist aus)
@@ -657,7 +822,7 @@ test('Gestaltung Abflug: Abflugtafel, Bordkarte mit Tastenfeld, Kurskorrektur, L
     await page.getByRole('group', { name: 'Tastenfeld' }).getByRole('button', { name: 'Prüfen' }).click();
     if (i === 0) { await page.getByText(/An Bord/).waitFor(); await page.getByRole('button', { name: 'Neue Bordkarte ›' }).click(); }
   }
-  await page.getByText('GELANDET').waitFor();
+  await page.locator('.lr-ab-dahinter', { hasText: /gelandet/i }).waitFor(); // nicht getByText: der Zufalls-Sticker „Nice gelandet!“ passt sonst auch
   await page.getByRole('link', { name: 'Zur Abflugtafel' }).waitFor();
   await page.screenshot({ path: path.join(root, 'test-results/abflug-gelandet-390.png') });
   // Andere Aufgabenarten auf der Bordkarte: Zahlenstrahl (ohne Tastenfeld) und Lücken (mit Tastenfeld)
@@ -759,6 +924,18 @@ test('Reisewörter auf allen Eltern-/Lehrerseiten', async (t) => {
     const treffer = text.match(new RegExp(verboten.source, 'g'));
     assert.equal(treffer, null, `${pfad}: ${treffer && text.slice(Math.max(0, text.search(verboten) - 60), text.search(verboten) + 60)}`);
   }
+});
+// TEMPO/g: Der Test oben öffnet „wackelt/1“ ohne nachgestellten WW-S3-Server – dort steht nur die Rückfall-Ansicht. Die Seite „Was wackelt“ (WW-S3,
+// Spalten, Fazit, Themen) hier mit dem WW-Server prüfen; Fragetexte, Eingaben und Lösungen sind Inhalte aus der Datenbank und bleiben außen vor.
+test('Reisewörter auch auf „Was wackelt“ (WW-S3): kein „Aufgabe“, „Lernkarte“, „Lernziel“, „Gebiet“ in festen Texten', async (t) => {
+  const { page, ww } = await wwOeffnen(t, 1280);
+  await page.evaluate(() => document.querySelectorAll('#main details').forEach((d) => { d.open = true; }));
+  for (const b of await ww.locator('[aria-expanded="false"]').all()) await b.click().catch(() => {});
+  const text = await page.evaluate(() => { const c = document.querySelector('#main').cloneNode(true);
+    c.querySelectorAll('.ww-frage, .ww-ein, .ww-ok, .ww-weg, .ww-voll, .lern-wort-erkl, [data-inhalt]').forEach((x) => x.remove());
+    return c.innerText + ' ' + [...c.querySelectorAll('[placeholder],[aria-label],[title]')].map((x) => [x.getAttribute('placeholder'), x.getAttribute('aria-label'), x.getAttribute('title')].join(' ')).join(' '); });
+  const verboten = /Lernkarte|Aufgabe|Themenplan|Lernziel|\bGebiet/;
+  const i = text.search(verboten); assert.equal(i, -1, text.slice(Math.max(0, i - 80), i + 80));
 });
 
 // ---------- Bau-Auftrag Phase 2, Schritt A: Befunde N1–N8 der Nachprüfung vom 16.11. ----------
@@ -916,12 +1093,12 @@ test('N5–N7: Detektiv nur ohne Fehlermuster; Test-Kopf „Ort · Flug“; Test
   await page.screenshot({ path: path.join(root, 'test-results/n7-testergebnis-390.png'), fullPage: true });
 });
 
-test('K2: Mein Weg – Reiter Stand · Kontinente · Karte; Antarktis von oben; alte Weltkarte führt in den Reiter Karte', async (t) => {
+test('K2: Mein Weg – Reiter Stand · Kontinente · Reisepass (Menü verkürzt; „Karte“ ist die Startseite); Antarktis von oben; alte Weltkarte führt zur Startseite', async (t) => {
   const { page } = await setup(t, { gestaltung: 'nacht' });
   await page.goto(origin + '/#/weg/1');
   const reiter = page.locator('.lr-weg-reiter a');
   await reiter.first().waitFor();
-  assert.deepEqual(await reiter.allInnerTexts(), ['Stand', 'Kontinente', 'Karte']);
+  assert.deepEqual(await reiter.allInnerTexts(), ['Stand', 'Kontinente', 'Reisepass']);
   assert.equal(await page.locator('.lr-weg-reiter a.on').innerText(), 'Stand');
   await page.locator('.lr-linienplan').waitFor(); // K3: Linienplan ersetzt die alte Box „Mein Stand · Gymnasium Klasse 5“
   assert.equal(await page.locator('.lr-mini3 .lr-mini').count(), 3);
@@ -932,10 +1109,9 @@ test('K2: Mein Weg – Reiter Stand · Kontinente · Karte; Antarktis von oben; 
   assert.deepEqual(await page.locator('.lr-kontinent-kopf b').allInnerTexts(), ['Zahlen', 'Geld und Verhältnisse']);
   await page.screenshot({ path: path.join(root, 'test-results/k2-kontinente-390.png'), fullPage: true });
   await page.goto(origin + '/#/weltkarte/1');
-  await page.waitForURL(/#\/weg\/1-karte$/);
-  await page.locator('.lr-weg-reiter a.on', { hasText: 'Karte' }).waitFor();
+  await page.waitForURL(/#\/reise\/1$/); await page.locator('.lr-abflugtafel, .rk').first().waitFor(); // alte Weltkarte/„Karte“ → Startseite
   // Antarktis von oben (Testdaten): eigene Karte mit dem Südpol in der Mitte
-  await page.evaluate(() => { const box = document.querySelector('.lr-karte-box'); box.replaceChildren(lernPolarKarte([
+  await page.evaluate(() => { const box = document.createElement('div'); document.querySelector('.lr-inhalt').prepend(box); box.replaceChildren(lernPolarKarte([
     { stadt: 'Neumayer-Station III', lat: -70.67, lon: -8.27, zustand: 'jetzt' }, { stadt: 'McMurdo', lat: -77.85, lon: 166.67, zustand: 'offen' }])); });
   const polar = page.locator('svg.lr-karte-polar');
   await polar.waitFor();
@@ -984,15 +1160,20 @@ const vieleOrte = () => STAEDTE.map((s, i) => ({ block_id: 100 + i, titel: 'Flug
   themen: [{ thema_id: 500 + 2 * i, titel: 'Flug A ' + s, jahrgang: { gym_by: 5 }, stand: 'offen', einheit: { id: 900 + i, status: 'geprueft', karten: 6, aufgaben: 40, neu: 0 } },
     { thema_id: 501 + 2 * i, titel: 'Flug B ' + s, jahrgang: { gym_by: 6 }, stand: 'offen', einheit: null }] }));
 
-test('E-2/LA-2: Stand je Schulart in der Kinder-Tabelle (GYM · RS · IB, IB Klasse 5: „– (ab Kl. 6)“)', async (t) => {
+test('E-2/LA-2/LS: Stand je Schulart in der Kachel – eigene Schulart mit Balken, „andere Schularten“ aufklappbar (IB Klasse 5: „ab Kl. 6“)', async (t) => {
   const { page } = await setup(t);
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.goto(origin + '/#/lernen');
-  const a = page.locator('.lern-kinder-tabelle tr', { hasText: 'Kind A' });
+  const a = page.locator('.lst-kind', { hasText: 'Kind A' });
   await a.waitFor();
-  assert.deepEqual((await a.locator('.lern-st-zelle b').allInnerTexts()), ['Kl. 5', 'Kl. 5', '– (ab Kl. 6)']); // I-8: kurz
-  await a.getByText('Rom · Natürliche Zahlen (2/4)').waitFor();
-  assert.equal(await page.locator('.lern-kinder-tabelle tbody tr').count(), 2, 'je Kind eine Zeile (Testkind nicht)');
+  const sj = a.locator('.lst-z-schuljahr');
+  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+ % von Klasse 5 gelandet$/);
+  assert.equal(await sj.locator('.lst-schularten p').isVisible(), false, 'andere Schularten zugeklappt');
+  await sj.getByText('andere Schularten').click();
+  assert.equal(await sj.locator('.lst-schularten p').innerText(), 'Realschule Kl. 5: – · IB MYP: ab Kl. 6'); // I-8: kurz, IB unter Klasse 6 ohne MYP-Jahr
+  await a.locator('.lst-z-dran').getByText('Natürliche Zahlen · Runden').waitFor();
+  assert.equal(await a.locator('.lst-z-dran .lst-nr').innerText(), 'Karte 2/3');
+  assert.equal(await page.locator('.lst-kind').count(), 2, 'je Kind eine Kachel (Testkind nicht)');
   for (const t2 of ['Lehrplan', 'Expeditionen', 'Meine Aufträge', 'So funktioniert’s']) await page.locator('.lern-nachschlagen').getByRole('link', { name: t2, exact: true }).first().waitFor();
 });
 
@@ -1043,7 +1224,7 @@ const standAnpassen = ({ mitThemen = true, bisSitzt } = {}) => (aktion, e) => {
 
 test('K3: Mini-Linien GYM · RS · IB unter „Mein Weg · Stand“ (KJ 2 M2: nicht mehr auf der Abflugtafel); Stand in drei Ebenen (Linienplan → Klasse → Kontinent)', async (t) => {
   const { page } = await setup(t, { gestaltung: 'nacht', anpassen: standAnpassen() });
-  await page.addInitScript(() => localStorage.setItem('lern.rk.1', 'tafel'));
+  page._ohneKarte = true; // Tafel nur noch ohne Kartendaten
   await page.goto(origin + '/#/reise/1'); await page.locator('.lr-abflugtafel').waitFor();
   assert.equal(await page.locator('.lr-mini3').count(), 0, 'M2: keine Mini-Linien auf der Abflugtafel');
   await page.goto(origin + '/#/weg/1-stand');
@@ -1145,7 +1326,7 @@ test('M5: Abflugtafel zeigt das nächste Zwischenziel (Etappen bis der Flug gela
   await page.goto(origin + '/#/reise/1');
   const band = page.locator('.lr-band small');
   await band.waitFor();
-  assert.match(await band.innerText(), /^Noch \d+ Etappen? bis ›Natürliche Zahlen‹ gelandet$/);
+  assert.match(await band.innerText(), /^Noch \d+ Etappen? bis „Natürliche Zahlen“ gelandet$/);
   assert.equal(await page.getByText(/bis zum Stempel/).count(), 0);
 });
 
@@ -1186,7 +1367,7 @@ test('M8: Menüknopf schwebt nicht über dem Inhalt (Handy und Tablet, beim Roll
 test('P2: Mein Weg · Karte wählt die Orte nach derselben Regel wie „Stand“ (Schulart des Kindes)', async (t) => {
   // RS-Kind Klasse 6: Athen (Teilbarkeit rs_by 6) gehört dazu, Rom (rs_by 5) nicht – obwohl block.ziel_klasse 5 ist
   const rs = (aktion, e) => { const u = standAnpassen()(aktion, e); if (!u || aktion !== 'schule_uebersicht') return u; Object.assign(u.lernende[0], { schulart: 'rs_by', klasse: 6, stufen: {} }); return u; };
-  const { page } = await setup(t, { gestaltung: 'nacht', anpassen: rs });
+  const { page } = await setup(t, { anpassen: rs }); // altes Design: dort gibt es den Reiter „Karte“ noch (neues Design: Startseite)
   await page.goto(origin + '/#/weg/1-karte');
   await page.locator('.lr-ortliste li').first().waitFor();
   const orte = await page.locator('.lr-ortliste').innerText();
@@ -1274,17 +1455,13 @@ test('F: Knobel falsch kostet nichts und zeigt den Weg; ohne Bonus-Aufgaben kein
   assert.deepEqual(r.slice(1), [null, null]);
 });
 
-test('F: Knobeln des Tages auf der Abflugtafel (einmal je Tag), Knobel-Sterne im Reisepass, Eltern sehen Stufe, Typ und Knobel x von y', async (t) => {
+test('F: Knobeln des Tages abgeschaltet (Entscheidung des Nutzers), Knobel-Sterne im Reisepass, Eltern sehen Stufe, Typ und Knobel x von y', async (t) => {
   const tag = (aktion, e) => { const x = mitBonus(aktion, e); if (aktion !== 'schule_konto') return x;
     x.knobel_tag = { ...zeig(AUFG[501]), einheit_id: 1, stadt: 'Rom', etappe: 'Welchen Wert hat eine Ziffer?' }; return x; };
   const { page } = await setup(t, { gestaltung: 'nacht', anpassen: tag });
   await page.goto(origin + '/#/reise/1');
-  const box = page.locator('.lr-knobel-tag'); await box.waitFor();
-  assert.match(await box.innerText(), /KNOBELN DES TAGES[\s\S]*Welchen Wert hat eine Ziffer\?/);
-  await box.getByRole('button', { name: 'Knobeln für Profis' }).click();
-  await box.locator('.lr-knobel input').waitFor();
-  await page.reload(); await page.getByRole('heading', { name: /Abflüge/ }).waitFor();
-  assert.equal(await page.locator('.lr-knobel-tag').count(), 0, 'heute nur einmal');
+  // „Knobeln des Tages“ abgeschaltet (Entscheidung des Nutzers 27.11.): trotz knobel_tag vom Server nirgends angeboten
+  await page.locator('.lr-abflugtafel, .rk .rk-pin').first().waitFor(); assert.equal(await page.locator('.lr-knobel-tag').count(), 0, 'kein Knobeln des Tages');
   await page.goto(origin + '/#/reisepass/1'); await page.getByText('★ Knobel-Sterne: 2').waitFor();
   // Eltern: Lernstand und Inhalte
   await page.goto(origin + '/#/wackelt/1'); await page.locator('.ls-alle summary').click(); await page.locator('.ls-knobel').first().waitFor();
@@ -1436,6 +1613,9 @@ test('LA-2: Lehrer – kein „Lernen starten“, auf der Seite des Kindes klein
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.goto(origin + '/lernen/#/lernen'); await page.locator('.lern-zutun').waitFor();
   assert.equal(await page.getByText('Lernen starten').count(), 0);
+  // LS: Kachel des Lehrers – „Einstellen“ ja, „Lernen starten“ nein; Verwalten ohne „Zugänge“ und ohne „Eigene Lernen-Seite“ (er ist schon dort)
+  assert.deepEqual(await page.locator('.lst-kind').first().locator('.lst-kind-knoepfe > *').allInnerTexts(), ['Einstellen']);
+  assert.equal(await page.locator('.lst-verw').getByRole('link', { name: /Zugänge|Eigene Lernen-Seite/ }).count(), 0);
   await page.goto(origin + '/lernen/#/kind/1-ueberblick');
   await kopfMehr(page); await page.locator('.lern-kind-kopf').getByRole('link', { name: 'Lernreise ansehen ›' }).waitFor();
   assert.equal(await page.getByText('Lernen starten').count(), 0);
@@ -1664,7 +1844,7 @@ async function laLage(page, extra = {}) {
 const laUebersicht = (aktion, e) => { if (aktion !== 'schule_uebersicht') return null; const x = structuredClone(e);
   x.lernende[1].route.push({ block_id: 47, position: 1, art: 'rueckreise', status: 'offen', kann_schon: false }); return x; };
 
-test('LA-2: Startseite „Was ist los?“ – Zu tun rot → gelb → blau, Kinder-Tabelle; Tablet ohne Rollen; Zeile öffnet das Kind', async (t) => {
+test('LA-2/LS: Startseite „Was ist los?“ – Zu tun rot → gelb → blau mit Ziel rechts, höchstens 4 Zeilen; Kacheln; Tablet ohne Rollen; Name öffnet das Kind', async (t) => {
   const { page } = await setup(t, { anpassen: laUebersicht });
   await laLage(page);
   await page.setViewportSize({ width: 820, height: 1180 });
@@ -1672,41 +1852,52 @@ test('LA-2: Startseite „Was ist los?“ – Zu tun rot → gelb → blau, Kind
   const zt = page.locator('.lern-zutun li:not(.zt-wunsch)'); // der Wunsch (I-2) wird in „I-2: Eltern-Startseite“ geprüft
   await zt.first().waitFor();
   assert.deepEqual(await zt.evaluateAll((ls) => ls.map((l) => l.className)), ['zt-rot', 'zt-rot', 'zt-gelb', 'zt-blau']);
-  assert.deepEqual((await zt.allInnerTexts()).map((x) => x.replace('›', '').trim()), ['Kind B: kein Lerntag in den letzten 4 Wochen', 'Kind B: Rückreise Pisa (Wiederholung nach nicht bestandenem Nachtest)',
+  // ohne neue Zählung (Server ohne schule_wackelt_analyse): wie bisher je wackelnde Etappe ein gelber Eintrag
+  assert.deepEqual(await zt.locator('.lst-zt-text').evaluateAll((xs) => xs.map((x) => x.textContent)), ['Kind B: kein Lerntag in den letzten 4 Wochen', 'Kind B: Rückreise Pisa (Wiederholung nach nicht bestandenem Nachtest)',
     'Kind A: „Runden“ wackelt (5 falsch)', 'Neue Antwort auf euren Auftrag: Rom – Natürliche Zahlen']);
+  assert.deepEqual(await zt.locator('.lst-zt-ziel').evaluateAll((xs) => xs.map((x) => x.textContent)), ['Überblick ›', 'Lehrplan ›', 'Was wackelt ›', 'Aufträge ›']);
   assert.deepEqual(await zt.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href'))), ['#/kind/2-ueberblick', '#/kind/2-lehrplan', '#/kind/1-wackelt-1.runden', '#/lernauftraege']);
-  // Tabelle: Kind B rot (0 Lerntage), Kind A grün
-  const b = page.locator('.lern-kinder-tabelle tbody tr', { hasText: 'Kind B' });
-  assert.match(await b.locator('td').nth(0).getAttribute('class'), /amp-rot/);
-  assert.match(await page.locator('.lern-kinder-tabelle tbody tr', { hasText: 'Kind A' }).locator('td').nth(0).innerText(), /2 Lerntage diese Woche · zuletzt heute/);
-  assert.equal(await b.locator('td').nth(1).innerText(), 'Rückreise');
-  assert.deepEqual(await page.locator('.lern-kinder-tabelle thead th').allInnerTexts().then((x) => x.slice(0, 7)), ['KIND', 'LERNT', 'WACKELT', 'GYM', 'RS', 'IB', 'JETZT']);
-  // ohne Rollen: Zu tun und Tabelle auf dem Tablet sichtbar
-  const unten = await page.locator('.lern-kinder-tabelle').boundingBox();
-  assert.ok(unten.y + unten.height <= 1180, 'Tabelle ohne Rollen sichtbar: ' + Math.round(unten.y + unten.height));
+  // 5 Einträge (mit Wunsch): 4 sichtbar, der fünfte hinter „1 weitere“
+  assert.equal(await page.locator('.lern-zutun li:visible').count(), 4);
+  assert.equal(await page.locator('.lern-zutun .lst-zahl').innerText(), '5 Punkte');
+  const mehr = page.getByRole('button', { name: '1 weitere' }); assert.equal(await mehr.getAttribute('aria-expanded'), 'false');
+  await mehr.click(); assert.equal(await page.locator('.lern-zutun li:visible').count(), 5);
+  assert.equal(await page.locator('.lst-zt-mehr').getAttribute('aria-expanded'), 'true');
+  // Kacheln: Kind B ohne Lerntag, Rückreise in „Was wackelt“; Kind A mit 2 Lerntagen
+  const b = page.locator('.lst-kind', { hasText: 'Kind B' });
+  assert.equal(await b.locator('.lst-z-woche .lst-wert').innerText(), 'kein Lerntag in 4 Wochen · Vorwoche 0');
+  assert.match(await page.locator('.lst-kind', { hasText: 'Kind A' }).locator('.lst-z-woche .lst-wert').innerText(), /^2 Lerntage · zuletzt heute · Vorwoche 0$/);
+  assert.match(await b.locator('.lst-z-wackelt dd').innerText(), /^nichts offen ✓\s*· Rückreise Pisa$/);
+  assert.equal(await page.locator('.lst-kind', { hasText: 'Kind A' }).locator('.lst-z-wackelt a').textContent(), '1 Etappe wackelt›');
+  // Weg fällt: Tabelle mit GYM/RS/IB, Ampel-Zellen, Versal-Etiketten
+  assert.equal(await page.locator('table, .amp-rot, .amp-gelb, .amp-gruen, #main .lst .eyebrow').count(), 0);
+  // ohne Rollen: Zu tun und Kacheln auf dem Tablet sichtbar
+  await page.getByRole('button', { name: 'weniger zeigen' }).click(); assert.equal(await page.locator('.lern-zutun li:visible').count(), 4);
+  const unten = await page.locator('.lern-kinder').boundingBox();
+  assert.ok(unten.y + unten.height <= 1180, 'Kacheln ohne Rollen sichtbar: ' + Math.round(unten.y + unten.height));
   fs.mkdirSync(path.join(root, 'test-results'), { recursive: true });
   await page.screenshot({ path: path.join(root, 'test-results/la2-start-820.png') });
   await page.setViewportSize({ width: 1280, height: 800 }); await page.screenshot({ path: path.join(root, 'test-results/la2-start-1280.png'), fullPage: true });
   await page.setViewportSize({ width: 400, height: 860 });
-  await page.locator('.lern-kind-karte', { hasText: 'Kind B' }).waitFor();
-  assert.equal(await page.locator('.lern-kinder-tabelle').isVisible(), false, 'Handy: Karten statt Tabelle');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Handy: kein Querrollen');
   await page.screenshot({ path: path.join(root, 'test-results/la2-start-400.png'), fullPage: true });
-  // Zeile antippen → Überblick des Kindes
+  // Name antippen → Überblick des Kindes (die Tabellenzeile als Ganzes gibt es nicht mehr)
   await page.setViewportSize({ width: 820, height: 1180 });
-  await b.locator('td').nth(2).click();
+  await b.getByRole('link', { name: 'Kind B', exact: true }).click();
   await page.waitForURL(/#\/kind\/2-ueberblick$/);
   await page.locator('.lw-ue-woche.amp-rot').waitFor(); // LZ-App S2: Färbung aus „Lernt es?“ in „Diese Woche“
   await page.screenshot({ path: path.join(root, 'test-results/la1-ueberblick-820.png'), fullPage: true });
   await page.setViewportSize({ width: 400, height: 860 }); await page.screenshot({ path: path.join(root, 'test-results/la1-ueberblick-400.png'), fullPage: true });
 });
 
-test('LA-2: „Alles ruhig.“, wenn nichts zu tun ist', async (t) => {
+test('LA-2/LS: „Alles ruhig – heute ist nichts zu tun.“, wenn nichts zu tun ist', async (t) => {
   const { page } = await setup(t, { anpassen: (aktion, e) => aktion === 'schule_eltern' ? { ...e, einloesungen: [] } : null }); // ohne offenen Wunsch (I-2)
   await laLage(page, { a: { einheiten: [] }, b: { lerntage: [tagVor(1)] } });
   await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
     if (b.aktion === 'schule_rueckmeldungen') return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { ok: true, rueckmeldungen: [] } }) }); return route.fallback(); });
   await page.goto(origin + '/#/lernen');
-  await page.locator('.lern-zutun').getByText('Alles ruhig.').waitFor();
+  await page.locator('.lern-zutun').getByText('Alles ruhig – heute ist nichts zu tun.').waitFor();
+  assert.equal(await page.locator('.lern-zutun .lst-zahl').count(), 0, 'keine Zahl im Kopf');
 });
 
 test('LA-6: ⚙ Einstellen – Blatt aus der Zeile und vom Kopf; Schule, Stand messen gegen …, Notizen, Vorlage; Esc schließt', async (t) => {
@@ -1715,10 +1906,10 @@ test('LA-6: ⚙ Einstellen – Blatt aus der Zeile und vom Kopf; Schule, Stand m
   const { page, calls } = await setup(t, { anpassen: mitStufen });
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.goto(origin + '/#/lernen');
-  await page.locator('.lern-kinder-tabelle tr', { hasText: 'Kind A' }).getByRole('button', { name: 'Kind A einstellen' }).click();
+  await page.locator('.lst-kind', { hasText: 'Kind A' }).getByRole('button', { name: 'Kind A einstellen' }).click();
   const blatt = page.getByRole('dialog', { name: 'Kind A einstellen' });
   await blatt.getByRole('heading', { name: 'Schule' }).waitFor();
-  assert.equal(await page.locator('.lern-einstellen').first().innerText(), '⚙ Einstellen', 'Zahnrad mit Text');
+  assert.equal(await page.locator('.lst-kind .lern-einstellen').first().innerText(), 'Einstellen', 'LS: Text wie im Entwurf (ohne Zahnrad)');
   assert.deepEqual(await blatt.locator('h3, summary b').allInnerTexts(), ['Schule', 'Stand messen gegen …', 'Reisetage und Pausen', 'Notizen und Verlauf (1)', 'Neuer Plan aus Lehrplan-Vorlage']);
   await blatt.getByText('Bestimmt seine Klasse in Lernreise und Plan.').waitFor();
   await blatt.getByText('Nur für die Anzeige „Wo steht es?“ – ändert nichts an der Lernreise.', { exact: false }).waitFor();
@@ -1820,18 +2011,22 @@ test('I-1: „Was wackelt“ auf dem Handy (400 px) – je Etappe eine Karte, ni
   await page.screenshot({ path: path.join(root, 'test-results/i1-wackelt-400.png'), fullPage: true });
 });
 
-test('I-2: Eltern-Startseite – Wunsch als blauer Eintrag in „Zu tun“; Kinder-Tabelle auf dem Rechner (1280 × 800) ohne Rollen', async (t) => {
+test('I-2/LS: Eltern-Startseite – Wunsch als blauer Eintrag in „Zu tun“ (Bestätigen | Ablehnen in der Zeile); am Rechner (1440 × 900) alles bis „Nachschlagen“ ohne Rollen', async (t) => {
   const { page, calls } = await setup(t, { anpassen: laUebersicht });
   await laLage(page);
-  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setViewportSize({ width: 1440, height: 900 }); // LS: Ziel des Entwurfs (vorher Tabelle bei 1280 × 800)
   await page.goto(origin + '/#/lernen');
   const w = page.locator('.lern-zutun li.zt-blau.zt-wunsch');
+  await page.locator('.lst-zt-mehr').click(); // 5 Einträge: der Wunsch ist der fünfte
   await w.getByText('Kind A möchte „Eis“ einlösen (300 Sterne)').waitFor();
   assert.equal(await page.getByText('WARTET AUF DICH').count(), 0);
   assert.deepEqual(await page.locator('.lern-zutun li').evaluateAll((ls) => ls.map((l) => l.className.split(' ')[0])), ['zt-rot', 'zt-rot', 'zt-gelb', 'zt-blau', 'zt-blau']);
-  const b = await page.locator('.lern-kinder-tabelle').boundingBox();
-  await page.screenshot({ path: path.join(root, 'test-results/i2-eltern-1280.png') });
-  assert.ok(b.y + b.height <= 800, 'Tabelle ohne Rollen: Unterkante ' + Math.round(b.y + b.height));
+  assert.deepEqual(await w.getByRole('button').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label'))), ['Bestätigen: Kind A – Eis', 'Ablehnen: Kind A – Eis'], 'eindeutige Namen');
+  await page.locator('.lst-zt-mehr').click(); // wieder 4 Zeilen
+  const b = await page.locator('.lst-unten').boundingBox();
+  await page.screenshot({ path: path.join(root, 'test-results/i2-eltern-1440.png') });
+  assert.ok(b.y + b.height <= 900, 'Zu tun, Kacheln, Nachschlagen ohne Rollen: Unterkante ' + Math.round(b.y + b.height));
+  await page.locator('.lst-zt-mehr').click();
   await w.getByRole('button', { name: 'Bestätigen' }).click();
   for (let i = 0; i < 40 && !calls.some((c) => c.aktion === 'schule_einloesung_entscheiden'); i++) await page.waitForTimeout(50);
   assert.deepEqual(calls.find((c) => c.aktion === 'schule_einloesung_entscheiden').daten, { id: 9, status: 'bestaetigt' });
@@ -1851,7 +2046,7 @@ test('I-4/I-6: Reisewörter beim ersten Vorkommen erklärt; Überblick „Keine 
   await page.locator('.ls-tabelle thead').getByText('(Lernschritt)').waitFor();
 });
 
-test('I-7/I-8/I-9: Geschafft „noch kein Inhalt“; Tabelle ohne Kopf „Aktionen“, ⚙-Zelle mit Zeilenlinie; Hinweis „über der Klasse“ ganz; kein „Datenbank“', async (t) => {
+test('I-7/I-8/I-9/LS: kein „Datenbank“ in Texten; Kachel-Zeilen mit gemeinsamer Kante (Bezeichnung | Wert) und 1-px-Linie', async (t) => {
   const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
   const texte = [...quelle.matchAll(/'[^'\n]*Datenbank[^'\n]*'|`[^`\n]*Datenbank[^`\n]*`/g)].map((m) => m[0]);
   assert.deepEqual(texte, [], 'Hinweise mit „Datenbank“');
@@ -1859,10 +2054,11 @@ test('I-7/I-8/I-9: Geschafft „noch kein Inhalt“; Tabelle ohne Kopf „Aktion
   await laLage(page);
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.goto(origin + '/#/lernen');
-  const tab = page.locator('.lern-kinder-tabelle'); await tab.waitFor();
-  assert.equal((await tab.locator('thead th').last().innerText()).trim(), '');
-  const linie = await tab.locator('tbody tr').first().evaluate((tr) => [...tr.children].map((c) => Math.round(c.getBoundingClientRect().bottom)));
-  assert.equal(new Set(linie).size, 1, 'alle Zellen enden auf derselben Zeilenlinie: ' + linie);
+  const k = page.locator('.lst-kind').first(); await k.waitFor();
+  // statt der Tabelle (entfallen): je Kachel beginnen alle Werte an derselben Kante, jede Zeile hat oben eine 1-px-Linie
+  const kanten = await k.locator('.lst-z dd').evaluateAll((ds) => ds.map((d) => Math.round(d.getBoundingClientRect().left)));
+  assert.equal(kanten.length, 5); assert.equal(new Set(kanten).size, 1, 'gemeinsame Kante: ' + kanten);
+  assert.deepEqual(await k.locator('.lst-z').evaluateAll((zs) => zs.map((z) => getComputedStyle(z).borderTopWidth)), Array(5).fill('1px'));
   await page.screenshot({ path: path.join(root, 'test-results/i8-start-820.png') });
 });
 
@@ -1873,10 +2069,11 @@ test('I-10: Startseite – „Pause bis …“ statt rot, kein „kein Lerntag�
   await laLage(page, { a: { pausen: [] }, b: { pausen: [{ id: 5, von: tagVor(1), bis: tagVor(-3), grund: 'Reisetag', wer: 'lehrer:Herr Lehrer', am: new Date().toISOString() }] } });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(origin + '/#/lernen');
-  const zeileB = page.locator('.lern-kinder-tabelle tr', { hasText: 'Kind B' }); await zeileB.waitFor();
-  const lernt = zeileB.locator('td.amp-pause');
-  assert.equal(await lernt.innerText(), `Pause bis ${tagAls(tagVor(-3))} (Reisetag)`);
-  assert.equal(await zeileB.locator('td').first().getAttribute('class'), 'amp-pause', 'Lernt: Pause statt rot');
+  const zeileB = page.locator('.lst-kind', { hasText: 'Kind B' }); await zeileB.waitFor();
+  assert.match(await zeileB.locator('.lst-z-woche .lst-wert').innerText(), new RegExp(`^Pause bis ${tagAls(tagVor(-3)).replace(/\./g, '\\.')} \\(Reisetag\\) · kein Lerntag`));
+  // Punkte: gestern und heute Pause (gestrichelt), heute mit Ring
+  assert.deepEqual(await zeileB.locator('.lst-punkte i').evaluateAll((is) => is.map((i) => i.className)), ['lst-p-leer', 'lst-p-leer', 'lst-p-leer', 'lst-p-leer', 'lst-p-leer', 'lst-p-pause', 'lst-p-pause lst-p-heute']);
+  assert.match(await zeileB.locator('.lst-punkte').getAttribute('aria-label'), /^Letzte 7 Tage: .*; heute, \S+ \d+\.\d+\. Reisetag oder Pause$/);
   const zuTun = await page.locator('.lern-zutun li').allInnerTexts();
   assert.ok(!zuTun.some((x) => /Kind B.*Lerntag/.test(x)), 'kein „kein Lerntag“ für Kind B: ' + zuTun);
   assert.ok(zuTun.some((x) => /Kind B.*Pisa/.test(x)), 'Rückreise bleibt');
@@ -1898,8 +2095,8 @@ test('I-10: vergangene Pause zählt nicht für „seit … kein Lerntag“ – g
   await laLage(page, { a: { lerntage: [tagVor(5)], pausen: [{ id: 6, von: tagVor(4), bis: tagVor(1), grund: null, wer: 'eltern:App' }] } });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(origin + '/#/lernen');
-  const zeileA = page.locator('.lern-kinder-tabelle tr', { hasText: 'Kind A' }); await zeileA.waitFor();
-  assert.equal(await zeileA.locator('td.amp-gruen', { hasText: 'zuletzt' }).count(), 1, 'nur 1 Tag ohne Pause → grün');
+  const zeileA = page.locator('.lst-kind', { hasText: 'Kind A' }); await zeileA.waitFor();
+  assert.match(await zeileA.locator('.lst-z-woche .lst-wert').innerText(), /zuletzt vor 5 Tagen/); // LS: keine Ampel-Färbung mehr; nur 1 Tag ohne Pause → nicht in „Zu tun“
   assert.ok(!(await page.locator('.lern-zutun li').allInnerTexts()).some((x) => /Kind A.*Lerntag/.test(x)));
 });
 
@@ -2483,7 +2680,8 @@ test('AB-A 2: Flug geschafft → Bordkarte zum nächsten Thema; Boarding öffnet
 test('AB-A 3: Ort geschafft → Reisepass-Stempel → Bordkarte VON → NACH; Überspringen; ohne nächsten Flug „Alles geschafft“', async (t) => {
   const { page } = await abTest(t, { ortGeschafft: true, naechster: 'anders' });
   await page.locator('.lr-abschluss-flug').getByRole('button', { name: 'Überspringen ›' }).click();
-  const o = page.locator('.lr-abschluss-ort'); await o.waitFor();
+  const o = page.locator('.lr-abschluss-ort'); await o.waitFor(); await o.locator('.lr-ab-titel', { hasText: 'ROM IST GESCHAFFT' }).waitFor(); // Urteil 1230/5: erst fertig gezeichnet, dann lesen
+  await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(100);
   assert.match(await o.locator('.lr-ab-passstempel').innerText(), /GESCHAFFT\s*ROM\s*Zahlen · \d\d\.\d\d\./);
   assert.equal(await o.locator('.lr-ab-titel').innerText(), 'ROM IST GESCHAFFT');
   assert.equal(await o.locator('.lr-ab-unter').innerText(), 'Alle 2 Flüge · ★ +100 Ort-Sterne');
@@ -2503,7 +2701,8 @@ test('AB-A 3: Ort geschafft → Reisepass-Stempel → Bordkarte VON → NACH; Ü
   await leer.page.screenshot({ path: path.join(root, 'test-results/ab-flug-tag-820.png') });
   await leer.page.locator('.lr-abschluss-flug .lr-ab-gross').click();
   const kl = leer.page.locator('.lr-abschluss-bordkarte'); await kl.getByText('Alles geschafft, was im Plan steht. Deine Eltern legen fest, wie es weitergeht.').waitFor();
-  assert.equal(await kl.locator('.lr-ab-gross').getAttribute('href'), '#/reise/1');
+  // Der Hauptknopf bekommt sein Ziel erst, wenn es feststeht (WT, lernSchrittKnopf) – auf das Ziel warten, dann genau prüfen (Wettlauf unter Last)
+  await kl.locator('.lr-ab-gross[href]').waitFor(); assert.equal(await kl.locator('.lr-ab-gross').getAttribute('href'), '#/reise/1');
 });
 
 // ---------- LB Teil 6 (Nachprüfung 4 des Gestalters) ----------
@@ -2573,7 +2772,7 @@ test('LB Teil 7: Info-Seite – neue Texte, alte doppelte Einträge entfernt, Ei
   for (const s of ['Reiter „Lehrplan“ auf der Seite des Kindes – das ist dein Arbeitsplatz', 'Viele auf einmal: „Auswählen“.',
     '„Auswählen“: Karten antippen setzt Häkchen; oben dann die Knöpfe für alle ausgewählten auf einmal (ein Schritt, ein „Rückgängig“)',
     'Für so gesetzte Flüge gibt es keinen Flug-Test und keine Nachtests.', 'die Wiederholungen beginnen dann wieder nach 1 Lerntag.',
-    'Im Ergebnis ist jede Antwort deutlich als RICHTIG oder FALSCH markiert.', '„Erst üben: ‹Etappe›“ oder „Gleich verbessern“',
+    'Im Ergebnis ist jede Antwort deutlich als RICHTIG oder FALSCH markiert.', '„Erst üben: (Name der Etappe)“ oder „Gleich verbessern“',
     'Nach jeder Landung kommt von selbst eine Knobel-Bordkarte der Etappe (überspringbar mit „Heute keine Knobel-Bordkarte“)',
     'Der Filter „Inhalt“ zeigt, was fertig ist (●), was in Prüfung ist (◐) und was noch fehlt (○).', 'Gymnasium und Realschule nach LehrplanPLUS Bayern, IB nach dem MYP-Rahmenplan',
     'Abschluss einer Etappe:', '⚡ Direkt, ✓ Sauber oder ⚡ Ausdauer', 'Landungen vor dieser Version haben kein Abzeichen.'])
@@ -2825,9 +3024,17 @@ test('LM-5/LW-1: unter Nachschlagen → Lehrplan keine Stufen-Knöpfe mehr; „F
   assert.equal(await page.getByRole('group', { name: 'Klassen' }).getByRole('button', { name: /^Klasse 6/ }).getAttribute('aria-pressed'), 'true');
 });
 
+// Layout-Abnahmen (LM, LM-6): gemessen mit den Schriften der Prüfumgebung. Lehrer-Seiten nutzen die System-Schrift (--font-ui → sans-serif), die
+// Kinderseiten Space Grotesk (vendor/, font-display: swap). Voraussetzung: sans-serif = Inter (wie in der Bau-Umgebung; fc-match sans-serif).
+// Mit einer anderen, breiteren Systemschrift (z. B. DejaVu Sans) brechen Kennzeichen anders um – dann werden die Abnahmen übersprungen statt falsch rot.
+// Vor jeder Messung wird auf document.fonts.ready gewartet (sonst misst der Test manchmal noch mit der Ersatzschrift).
+const LAYOUT_SCHRIFT = (() => { try { return require('node:child_process').execFileSync('fc-match', ['sans-serif'], { encoding: 'utf8' }).trim(); } catch { return ''; } })();
+const layoutVoraussetzung = (t) => { if (!/Inter/.test(LAYOUT_SCHRIFT)) { t.skip(`Layout-Abnahme an Inter kalibriert; hier sans-serif = ${LAYOUT_SCHRIFT || 'unbekannt'}`); return false; } return true; };
+const schriftenBereit = (page) => page.evaluate(() => document.fonts.ready.then(() => true));
 test('LM Abnahme: 400, 820, 1280 px – kein Wort ohne Trennstrich umbrochen, nichts läuft über, kein Querrollen, Handy als Liste ohne Linien', async (t) => {
+  if (!layoutVoraussetzung(t)) return;
   for (const breite of [400, 820, 1280]) {
-    const { page } = await mxOeffnen(t, breite);
+    const { page } = await mxOeffnen(t, breite); await schriftenBereit(page);
     for (const modus of ['Aus', 'Kind A', 'Beide vergleichen']) {
       await page.getByRole('group', { name: 'Lernstand' }).getByRole('button', { name: modus }).click();
       for (const aufbau of breite < 760 ? ['z'] : ['Klassen als Zeilen', 'Klassen als Spalten']) {
@@ -3006,6 +3213,7 @@ test('WD/Vorgabe 2–3 + WD-S 2: Check-in „3 von 9“, Koffer gold/rötlich, +
   await page.getByRole('button', { name: 'Nächste Bordkarte ›' }).click(); await page.getByText('CHECK-IN · 3 VON 3').waitFor();
   await wdhRichtig(page); await page.getByRole('button', { name: 'Fertig ›' }).click();
   await page.getByRole('heading', { name: 'Eingecheckt!' }).waitFor();
+  await page.locator('.lr-checkin-fertig .lr-extra-link').waitFor(); // TEMPO: Nebenweg erst, wenn „Weiter“ frei ist
   assert.match(await page.locator('.lr-checkin-fertig').innerText(), /1 von 2 richtig · \+10 ★[\s\S]*Eine Bordkarte kommt beim nächsten Mal wieder\.[\s\S]*Weiter nach Rom ›[\s\S]*Noch 3 Extra-Bordkarten\?/);
   assert.equal(srv.fertig, 1, 'runde_fertig nur zum Bestätigen'); assert.equal(srv.gemacht, true, 'der Server hat selbst gesetzt');
   assert.equal(await page.evaluate(() => localStorage.getItem('lern.wdhrunde.1')), null, 'kein Merker auf dem Gerät');
@@ -3197,10 +3405,11 @@ test('LM-6: Detail eines Flugs – was du lernst, muss sitzen, brauchst du vorhe
 });
 
 test('LM-6 Abnahme: 400, 820, 1280 – Liste auf Handy und Tablet (Detail unter dem Flug, keine Linien), Matrix mit Linien ab 1000 px, nichts läuft über, kein Querrollen; hell und Nacht', async (t) => {
+  if (!layoutVoraussetzung(t)) return;
   for (const g of ['nacht', 'tag']) for (const breite of [400, 820, 1280]) {
     const { page } = await setup(t, { gestaltung: g }); await page.setViewportSize({ width: breite, height: breite < 760 ? 860 : 900 });
     await page.route('**/functions/v1/lernen-api/**', rtMock());
-    await page.goto(origin + '/#/route/1'); await page.locator('.rt-chip').first().waitFor();
+    await page.goto(origin + '/#/route/1'); await page.locator('.rt-chip').first().waitFor(); await schriftenBereit(page);
     assert.deepEqual(await ueberlaeuft(page.locator('.rt-chip, .rt-chip > span, .mx-geb, .mx-kl, .mx-liste-kopf, .rt-legende span')), [], `${g} ${breite}: überläuft`);
     assert.deepEqual(await gebrocheneWoerter(page.locator('.mx-stand, .rt-kann, .rt-legende span, .rt-ort')), [], `${g} ${breite}: gebrochene Wörter`);
     assert.ok(await ohneQuerrollen(page), `${g} ${breite}: Querrollen`);
@@ -3210,6 +3419,27 @@ test('LM-6 Abnahme: 400, 820, 1280 – Liste auf Handy und Tablet (Detail unter 
     assert.deepEqual(await gebrocheneWoerter(page.locator('.rt-detail h3, .rt-stand, .rt-weiter')), [], `${g} ${breite}: Detail`);
     assert.ok(await ohneQuerrollen(page), `${g} ${breite}: Querrollen mit Detail`);
     if (g === 'nacht' || breite === 400) await page.screenshot({ path: path.join(root, `test-results/lm6-route-${g}-${breite}.png`) });
+  }
+});
+
+// Urteil 1230/4: unabhängig von der installierten Schrift – künstlich breitere Schrift und keine Silbentrennung (wie Chromium Headless Shell)
+const schriftBreiter = (page) => page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style');
+  st.textContent = '.mx-chip, .mx-chip * { letter-spacing: .07em !important; hyphens: manual !important; -webkit-hyphens: manual !important; }'; document.head.append(st); }));
+test('LM/LM-6 Abnahme (Urteil 1230/4): breitere Schrift ohne Silbentrennung – kein mx-chip läuft über (scrollWidth ≤ clientWidth), Text nie abgeschnitten', async (t) => {
+  for (const breite of [820, 1280]) {
+    const { page } = await setup(t, { anpassen: mxAnpassen({}) }); await schriftBreiter(page); await page.setViewportSize({ width: breite, height: 900 });
+    await page.goto(origin + '/#/lehrplan'); await page.getByRole('heading', { name: 'Mathe Klasse 5–10: was gelernt wird' }).waitFor(); await schriftenBereit(page);
+    for (const modus of ['Aus', 'Kind A', 'Beide vergleichen']) { await page.getByRole('group', { name: 'Lernstand' }).getByRole('button', { name: modus }).click();
+      for (const aufbau of ['Klassen als Zeilen', 'Klassen als Spalten']) { await page.getByRole('button', { name: aufbau }).click(); await page.locator('.mx-chip').first().waitFor(); await page.waitForTimeout(120);
+        assert.deepEqual(await ueberlaeuft(page.locator('.mx-chip, .mx-chip *')), [], `LM ${breite} ${modus} ${aufbau}`); } }
+    await page.close();
+  }
+  for (const g of ['nacht', 'tag']) for (const breite of [820, 1280]) {
+    const { page } = await setup(t, { gestaltung: g }); await schriftBreiter(page); await page.setViewportSize({ width: breite, height: 900 });
+    await page.route('**/functions/v1/lernen-api/**', rtMock());
+    await page.goto(origin + '/#/route/1'); await page.locator('.rt-chip').first().waitFor(); await schriftenBereit(page); await page.waitForTimeout(120);
+    assert.deepEqual(await ueberlaeuft(page.locator('.mx-chip, .mx-chip *')), [], `LM-6 ${g} ${breite}`);
+    await page.close();
   }
 });
 
@@ -4200,7 +4430,7 @@ test('EX-App: offene Expedition ist die oberste, größte Karte der Abflugtafel 
   for (const [w, h] of [[400, 780], [820, 1180]]) {
     const ex = exServer();
     const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
-    await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); localStorage.setItem('lern.rk.1', 'tafel'); }); // Ansicht 1 schon gesehen; Abflugtafel (Reisekarte: eigener Test)
+    await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true; // Ansicht 1 schon gesehen; Abflugtafel = Rückfall ohne Karte (Reisekarte: eigener Test)
     await page.setViewportSize({ width: w, height: h });
     await page.goto(origin + '/#/reise/1');
     const karte = page.locator('.lr-ex-karte'); await karte.waitFor();
@@ -4229,7 +4459,7 @@ test('EX-App: Ansicht 1 „Expedition freigeschaltet“ beim Öffnen der Startse
   for (const [w, h] of [[400, 780], [820, 1180]]) {
     const ex = exServer();
     const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
-    await page.addInitScript(() => localStorage.setItem('lern.rk.1', 'tafel')); // Abflugtafel (auf der Reisekarte ist die Expedition einzeilig, eigener Test)
+    page._ohneKarte = true; // Abflugtafel = Rückfall ohne Karte (auf der Reisekarte ist die Expedition einzeilig, eigener Test)
     await page.setViewportSize({ width: w, height: h });
     await page.goto(origin + '/#/reise/1');
     const a = page.locator('.lr-abschluss .lr-ex-frei'); await a.waitFor();
@@ -4272,7 +4502,7 @@ test('EX-Nachprüfung (0.92.2): 360 × 640 höchstens 2 Chips + „+n weitere“
     await page.screenshot({ path: path.join(root, 'test-results/ex-s1-360.png') }); }
   // K1 + K2: Expedition begonnen (Teil a erledigt), Abflugtafel
   const ex = exServer({ erledigt: [601] }); const { page } = await setup(t, { gestaltung: 'tag', anpassen: ex.anpassen });
-  await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); localStorage.setItem('lern.rk.1', 'tafel'); });
+  await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
   await page.setViewportSize({ width: 400, height: 860 }); await page.goto(origin + '/#/reise/1');
   const karte = page.locator('.lr-ex-karte'); await karte.waitFor();
   assert.equal((await karte.locator('.lr-ex-ueber').innerText()).replace(/\s+/g, ' ').trim(), '⛯ EXPEDITION · TEIL B VON 3');
@@ -4535,9 +4765,9 @@ function rkLage(daten, lage) {
     if (f.iso === 'IT') { const rom = f.staedte.find((c) => c.nr === 1); rom.abgelegt = true; rom.abgelegt_am = '2026-11-20'; } }
   return daten;
 }
-function rkServer({ karte = true, basis = null, lage = null, startGesperrt = false } = {}) {
+function rkServer({ karte = true, basis = null, lage = null, startGesperrt = false, stand = {} } = {}) {
   const daten = rkLage(rkKarte({ zustand: { ...RK_STAND, ...Object.fromEntries(RK_AUFBAU.kontinente[0].fluege.filter((f) => f.land === 'Griechenland').map((f) => [f.flug_id, { golden: true, stempel: true, alle: 'sicher' }])),
-    ...Object.fromEntries(RK_AUFBAU.kontinente[0].fluege.filter((f) => f.land === 'Deutschland').map((f) => [f.flug_id, { stufe: 'kommt', im_plan: true, plan_platz: 4 }])) } }), lage);
+    ...Object.fromEntries(RK_AUFBAU.kontinente[0].fluege.filter((f) => f.land === 'Deutschland').map((f) => [f.flug_id, { stufe: 'kommt', im_plan: true, plan_platz: 4 }])), ...stand } }), lage);
   const f = (aktion, e, d) => { if (aktion === 'schule_reise_karte') return karte ? structuredClone(daten) : null; const r = basis ? basis(aktion, e, d) : e;
     // Orte → Flüge: der Ort des fehlenden Visums gehört zum Flug der Schweiz (Thema 18)
     if (aktion === 'schule_uebersicht' && lage && r) return { ...r, einheiten: startGesperrt ? r.einheiten.map((e0) => (e0.id === 1 ? { ...e0, thema_id: 67 } : e0.id === 2 ? { ...e0, thema_id: 15 } : e0)) : r.einheiten, themen: [...(r.themen || []), { thema_id: 18, titel: 'Grundrechenarten', gebiet: 'Zahlen', ort: 'Bern', block_id: RK_VISUM.block_id, jahrgang: { gym_by: 5 }, einheit: null, stand: {}, geplant: [], rueckmeldungen: 0 }] };
@@ -4546,7 +4776,7 @@ function rkServer({ karte = true, basis = null, lage = null, startGesperrt = fal
     return r; };
   f.neueAktionen = true; return { anpassen: f, daten };
 }
-const rkOeffnen = async (t, b, h, opt = {}) => { const srv = rkServer(opt); const { page, calls } = await setup(t, { gestaltung: opt.gestaltung || 'tag', anpassen: srv.anpassen });
+const rkOeffnen = async (t, b, h, opt = {}) => { const srv = rkServer(opt); const { page, calls } = await setup(t, { gestaltung: opt.gestaltung || 'tag', anpassen: srv.anpassen, touch: opt.touch });
   const flaggen = []; page.on('request', (r) => { if (/\/karte\/flaggen\//.test(r.url())) flaggen.push(r.url()); });
   await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(200); return { page, calls, flaggen, srv }; };
 
@@ -4632,15 +4862,16 @@ test('RK-App: Land antippen → Blatt → „Städte in Italien ansehen“ → S
 });
 
 test('RK-App 2 (0.92.2): Kopf einzeilig, Karte füllt das Fenster (S1/S2); Pin-Treffer ≥ 44 px, echter Klick trotz Puls (K1); Welt auf dem Handy als Ausschnitt, „Länder“ erst beim Hineinzoomen (S5)', async (t) => {
-  for (const [b, h, g] of [[400, 860, 'nacht'], [1280, 800, 'tag']]) {
+  for (const [b, h, g] of [[400, 860, 'nacht'], [400, 860, 'tag'], [1280, 800, 'tag']]) {
     const { page } = await rkOeffnen(t, b, h, { gestaltung: g });
     // S1/S2: eine Zeile in der oberen Leiste
     const kopf = page.locator('header.top .rk-kopf'); await kopf.waitFor();
-    const ys = await page.locator('header.top #btn-back, header.top .rk-pfad-teil.an, header.top .rk-stern, header.top .rk-menue, header.top .rk-tafel-knopf, header.top .rk-zumir').evaluateAll((xs) => xs.filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }));
-    assert.ok(ys.length >= (b <= 760 ? 5 : 6) && Math.max(...ys) - Math.min(...ys) < 6, `eine Zeile ${ys}`);
+    const ys = await page.locator('header.top #btn-back, header.top .rk-pfad-teil.an, header.top .rk-stern, header.top .rk-menue, header.top .rk-zumir').evaluateAll((xs) => xs.filter((e) => e.offsetParent).map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2; }));
+    assert.ok(ys.length >= (b <= 760 ? 4 : 5) && Math.max(...ys) - Math.min(...ys) < 6, `eine Zeile ${ys}`);
     assert.ok((await page.locator('header.top').boundingBox()).height <= 72, 'Kopf flach');
-    if (b < 760) { assert.equal(await page.locator('.rk-tafel-knopf .rk-wort').isVisible(), false, 'Handy: nur Symbole'); assert.equal(await page.locator('header.top .rk-zumir').isVisible(), false, 'M1: „Zu mir“ in den Kartenknöpfen'); }
-    for (const s2 of ['.rk-menue', '.rk-tafel-knopf', '#btn-back', ...(b > 760 ? ['.rk-zumir'] : [])]) { const r = await page.locator('header.top ' + s2).boundingBox(); assert.ok(r.height >= 40, `${s2} ${r.height}`); }
+    assert.equal(await page.locator('.rk-tafel-knopf').count(), 0, 'Abflugtafel abgeschaltet: kein Tafel-Knopf im Kartenkopf');
+    if (b < 760) { assert.equal(await page.locator('header.top .rk-zumir').isVisible(), false, 'M1: „Zu mir“ in den Kartenknöpfen'); }
+    for (const s2 of ['.rk-menue', '#btn-back', ...(b > 760 ? ['.rk-zumir'] : [])]) { const r = await page.locator('header.top ' + s2).boundingBox(); assert.ok(r.height >= 40, `${s2} ${r.height}`); }
     const kb = await page.locator('.rk-karte').boundingBox(); const fensterB = await page.evaluate(() => innerWidth);
     assert.ok(kb.y + kb.height >= h - 24, `Karte bis unten (${kb.y + kb.height} / ${h})`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1), 'S1: Seite rollt nicht – Kopf bleibt sichtbar');
@@ -4692,11 +4923,11 @@ test('RK-App 3 M1: Handy-Kopf bei 360 und 400 px ohne Überdeckung – rechts fe
   for (const b of [360, 400]) for (const g of ['tag', 'nacht']) {
     const { page } = await rkOeffnen(t, b, 800, { gestaltung: g });
     const kopfPruefen = async (ebene) => {
-      const k = await rkKasten(page.locator('header.top #btn-back, header.top .rk-pfad, header.top .rk-tafel-knopf, header.top .rk-stern, header.top .rk-menue'));
-      assert.equal(k.length, 5, `${b} ${ebene}: fünf Kopf-Elemente`); rkOhneUeberdeckung(k, `${b} ${ebene} Kopf`);
-      const [tafel, stern, menue] = k.slice(2); for (const x of [tafel, stern, menue]) assert.ok(x.b - x.t >= 43.5, `${x.n} hoch`);
-      assert.ok(tafel.r - tafel.l >= 43.5 && menue.r - menue.l >= 43.5, 'Knöpfe ≥ 44 px breit');
-      assert.ok(stern.l - tafel.r >= 3.5 && menue.l - stern.r >= 3.5, `4 px Abstand (${stern.l - tafel.r}, ${menue.l - stern.r})`); assert.ok(menue.r <= b, 'im Bild');
+      const k = await rkKasten(page.locator('header.top #btn-back, header.top .rk-pfad, header.top .rk-stern, header.top .rk-menue')); // Abflugtafel abgeschaltet: ohne ▤
+      assert.equal(k.length, 4, `${b} ${ebene}: vier Kopf-Elemente`); rkOhneUeberdeckung(k, `${b} ${ebene} Kopf`);
+      const [stern, menue] = k.slice(2); for (const x of [stern, menue]) assert.ok(x.b - x.t >= 43.5, `${x.n} hoch`);
+      assert.ok(menue.r - menue.l >= 43.5, 'Knopf ≥ 44 px breit');
+      assert.ok(menue.l - stern.r >= 3.5, `4 px Abstand (${menue.l - stern.r})`); assert.ok(menue.r <= b, 'im Bild');
       // die aktuelle Stufe steht ganz im Pfad (nicht abgeschnitten, nicht unter einem Knopf)
       const an = await page.locator('header.top .rk-pfad-teil.an').evaluate((e) => { const r = e.getBoundingClientRect(), p = e.closest('.rk-pfad').getBoundingClientRect(); const s0 = e.querySelector('.rk-pt-text');
         return { l: r.left, r: r.right, pl: p.left, pr: p.right, voll: s0.scrollWidth <= s0.clientWidth + 1, text: e.querySelector(':scope > span').textContent.trim() }; });
@@ -4722,7 +4953,7 @@ test('RK-App 3 Sperre (RK-D): ohne Plan nur gedämpft, kein Schloss (Kl.-5-Lage 
     await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click(); await page.locator('.rk-kname', { hasText: 'AFRIKA' }).dispatchEvent('click'); await page.locator('.rk-pfad-teil.an', { hasText: 'Afrika' }).waitFor(); await page.waitForTimeout(300);
     assert.equal(await page.locator('.rk-schloss').count(), 0, 'Afrika ohne Plan: 0 Schlösser');
     const n = await page.locator('.rk-pin-gesperrt').count(); assert.ok(n >= 10, `gedämpft ${n}`);
-    assert.equal(await page.locator('.rk-pin-gesperrt').first().evaluate((e) => getComputedStyle(e).opacity), '0.4');
+    assert.equal(await page.locator('.rk-pin-gesperrt').first().evaluate((e) => getComputedStyle(e).opacity), '0.6'); // Karte: gedämpft, Flagge in Farbe mit gestricheltem Ring
     assert.equal(await page.locator('.rk-pin-gesperrt .rk-phs').count(), 0, 'ohne Hauptstadt-Zeile');
     await page.screenshot({ path: path.join(root, 'test-results/rk3-kl5-afrika-400.png') });
     // Grund beim Antippen: Klasse
@@ -4881,11 +5112,12 @@ test('RK-App: Schalter „Abflugtafel“ (bis zur Freigabe) und zurück; Start, 
   // Antarktis: Stationen, die freigeschaltete pulsiert (grün)
   await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click(); await page.locator('.rk-station-frei').waitFor();
   assert.ok((await page.locator('.rk-kzahl').allTextContents()).includes('⛯ 1 Expedition freigeschaltet'));
-  // Schalter: Abflugtafel → gleiche Ziele
-  await page.getByRole('button', { name: 'Abflugtafel' }).click(); await page.locator('.lr-abflugtafel').waitFor();
-  assert.equal(await page.locator('.lr-einsteigen-knopf').getAttribute('href'), zielKarte, 'Startknopf führt wie die Tafel');
-  await page.reload(); await page.locator('.lr-abflugtafel').waitFor(); assert.equal(await page.locator('.rk').count(), 0, 'Wahl gemerkt');
-  await page.getByRole('button', { name: 'Zur Reisekarte ›' }).click(); await page.locator('.rk .rk-pin').first().waitFor();
+  // Abflugtafel abgeschaltet: kein Schalter; eine früher gemerkte Wahl „tafel“ führt trotzdem zur Karte und wird still entfernt; Menü heißt „Reisekarte“
+  assert.equal(await page.getByRole('button', { name: 'Abflugtafel' }).count(), 0, 'kein Tafel-Knopf');
+  await page.evaluate(() => localStorage.setItem('lern.rk.1', 'tafel')); await page.reload(); await page.locator('.rk .rk-pin').first().waitFor();
+  assert.equal(await page.locator('.lr-abflugtafel').count(), 0, 'gemerkte Wahl ignoriert'); assert.equal(await page.evaluate(() => localStorage.getItem('lern.rk.1')), null, 'alter Eintrag entfernt');
+  assert.equal(await page.locator('.rk-schwebe .rk-start').getAttribute('href'), zielKarte);
+  assert.deepEqual(await page.locator('.lr-blatt-liste a').allTextContents(), ['Reisekarte', 'Regel-Universum', 'Mein Weg'], 'Menü: Reisekarte');
   // einmal je Sitzung: Seite wechseln und zurück
   const vorher = calls.filter((c) => c.aktion === 'schule_reise_karte').length;
   await page.evaluate(() => { location.hash = '#/reisepass/1'; }); await page.locator('.lr-stats-box').waitFor();
@@ -4902,10 +5134,7 @@ test('RK-App: Startknopf zeigt Check-in und Flug-Test wie die Tafel; nach einer 
   const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen }); await page.setViewportSize({ width: 820, height: 1180 });
   await page.goto(origin + '/#/reise/1'); const st = page.locator('.rk-schwebe .rk-start'); await st.waitFor();
   const txt = await st.innerText(); const href = await st.getAttribute('href');
-  await page.getByRole('button', { name: 'Abflugtafel' }).click(); await page.locator('.lr-abflugtafel').waitFor();
-  assert.equal(await page.locator('.lr-einsteigen-knopf').getAttribute('href'), href);
-  if (/test$/.test(href)) assert.match(txt, /Flug-Test/);
-  await page.getByRole('button', { name: 'Zur Reisekarte ›' }).click(); await page.locator('.rk-schwebe .rk-start').waitFor();
+  if (/test$/.test(href)) assert.match(txt, /Flug-Test/); // Abflugtafel abgeschaltet: kein Vergleich mit der Tafel über den Schalter mehr
   // Änderung (Antwort) → Karte gilt als alt → beim nächsten Öffnen sofort die alte, dann die neue
   const n0 = (await page.evaluate(() => lernReiseKarteSpeicher.size));
   await page.evaluate(() => lernVergessen(1)); assert.equal(await page.evaluate(() => lernReiseKarteSpeicher.has(1)), false); assert.ok(n0 >= 1);
@@ -5017,7 +5246,7 @@ test('KJ §0: Kinderseite – Nachbessern zuerst (Expedition als Chip), Gerade d
   for (const [b, h, g] of [[400, 860, 'tag'], [820, 1180, 'nacht']]) {
     const ex = exServer();
     const { page } = await setup(t, { gestaltung: g, anpassen: kjServer({ basis: ex.anpassen }) });
-    await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); localStorage.setItem('lern.rk.1', 'tafel'); });
+    await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
     await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-nb-karte').waitFor(); await page.waitForTimeout(400);
     const folge = await page.evaluate(() => [...document.querySelector('.lr-inhalt').querySelectorAll('.lr-nb-karte, .lr-ex-wartet, .lr-ex-karte, .lr-abflugtafel, .lr-zp-karte, .lr-sj-karte')].map((e) => e.className.split(' ')[0]));
     assert.deepEqual(folge, ['lr-nb-karte', 'lr-ex-wartet', 'lr-abflugtafel', 'lr-zp-karte', 'lr-karte-box'], 'Reihenfolge §0');
@@ -5043,7 +5272,7 @@ test('KJ §0: Kinderseite – Nachbessern zuerst (Expedition als Chip), Gerade d
     await page.screenshot({ path: path.join(root, `test-results/kj-start-${b}-${g}.png`), fullPage: true });
   }
   // Ziel-Feld bei 9 % = 1 Etappe (Kl. 8: 9 von 97)
-  const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ sj: KJ_SJ(8), nb: [], zp: [] }) }); await page.addInitScript(() => localStorage.setItem('lern.rk.1', 'tafel'));
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ sj: KJ_SJ(8), nb: [], zp: [] }) }); page._ohneKarte = true;
   await page.setViewportSize({ width: 400, height: 860 }); await page.goto(origin + '/#/reise/1'); const sj = page.locator('.lr-sj-karte'); await sj.waitFor();
   assert.match(await sj.innerText(), /Klasse 7: noch 7 Flüge · 38 Etappen[\s\S]*38 %[\s\S]*9 %[\s\S]*Nächstes Ziel: 10 % – nur noch 1 Etappe![\s\S]*Danach Klasse 9: 14 Flüge · 87 Etappen/);
   assert.equal(await page.locator('.lr-nb-karte, .lr-zp-karte').count(), 0, 'ohne Daten keine Karten');
@@ -5141,11 +5370,10 @@ test('KJ 2 (0.93.1): M1 „Zur Reisekarte ›“ nachts lesbar (Kontrast ≥ 4,5
     const fg = rgb(getComputedStyle(e).color).slice(0, 3); const [a, b] = [lum(fg), lum(bg || [255, 255, 255])]; return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); });
   for (const [b, h] of [[360, 740], [400, 860], [820, 1180]]) for (const g of ['tag', 'nacht']) {
     const ex = exServer(); const { page } = await setup(t, { gestaltung: g, anpassen: kjServer({ basis: ex.anpassen }) });
-    await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); localStorage.setItem('lern.rk.1', 'tafel'); });
+    await page.addInitScript(() => { localStorage.setItem('lern.exfrei.1.7', '1'); }); page._ohneKarte = true;
     await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-abflugtafel').waitFor(); await page.waitForTimeout(600);
-    // M1
-    const k = await kontrast(page); assert.ok(k >= 4.5, `${b} ${g}: Kontrast „Zur Reisekarte“ ${k.toFixed(2)}`);
-    assert.equal(await page.locator('.rk-zur-karte').evaluate((e) => getComputedStyle(e).textDecorationLine), 'underline');
+    // M1 entfällt: Abflugtafel abgeschaltet – die Tafel ist nur noch Rückfall ohne Karte, ohne „Zur Reisekarte ›“
+    void kontrast; assert.equal(await page.locator('.rk-zur-karte').count(), 0);
     // M2
     assert.equal(await page.locator('.lr-mini3').count(), 0);
     // S1: Titel einzeilig; Anrede unter 600 px auf der Ecke der ersten Karte (Nachbessern), ab 600 px im Kopf
@@ -5167,6 +5395,8 @@ test('KJ 2 (0.93.1): M1 „Zur Reisekarte ›“ nachts lesbar (Kontrast ≥ 4,5
     const tafelImBild = await page.locator('.lr-flug-jetzt').evaluate((e) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
     if (tafelImBild) { const z0 = await zustand(); assert.ok(z0[0], `${b} ${g}: Leiste aus, solange die Tafel zu sehen ist`); }
     await page.screenshot({ path: path.join(root, `test-results/kj2-tafel-${b}-${g}.png`) });
+    // Abflugtafel abgeschaltet: ohne den Link „Zur Reisekarte ›“ ist die Rückfall-Tafel bei 820 px so kurz, dass sie nicht aus dem Bild rollt – dann braucht es die Leiste nicht
+    if (!(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight >= document.querySelector('.lr-flug-jetzt').getBoundingClientRect().bottom + 10))) { assert.ok(tafelImBild && (await zustand())[0], `${b} ${g}: Tafel bleibt im Bild, Leiste aus`); continue; }
     await page.evaluate(() => { const r = document.querySelector('.lr-flug-jetzt').getBoundingClientRect(); window.scrollBy(0, r.bottom + 10); });
     await page.waitForFunction(() => !document.querySelector('.lr-dock-start').classList.contains('lr-dock-weg')).catch(async () => { throw new Error(`${b} ${g}: ` + JSON.stringify(await page.evaluate(() => [scrollY, document.documentElement.scrollHeight, innerHeight, document.querySelector('.lr-abflugtafel').getBoundingClientRect().toJSON()]))); });
     await page.waitForTimeout(300);
@@ -5287,7 +5517,7 @@ test('WK F5: Rückweg von der Aufgabe – letzte Ansicht sofort (gedimmt), frisc
 // ---------- RS (0.93.3): Anrede auf der Reisekarte, „Mein Schuljahr“ auf Handy/Tablet ----------
 const rsOeffnen = async (t, b, h, g, { tafel = false } = {}) => {
   const srv = rkServer({ basis: kjServer({ nb: [] }) }); const { page } = await setup(t, { gestaltung: g, anpassen: srv.anpassen });
-  if (tafel) await page.addInitScript(() => { if (!sessionStorage.getItem('rs.einmal')) { sessionStorage.setItem('rs.einmal', '1'); localStorage.setItem('lern.rk.1', 'tafel'); } });
+  if (tafel) { let einmal = true; page._ohneKarte = () => { const x = einmal; einmal = false; return x; }; } // Abflugtafel nur als Rückfall: erster Abruf ohne Karte
   await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); return page;
 };
 // Startkarte steht fest: Bordkarten der Stadt (x/6) und Wortliste geladen – danach wird sie nicht mehr neu gezeichnet
@@ -5315,9 +5545,9 @@ test('RS 1: Anrede auf der Ecke der Startkarte der Reisekarte – danach keine a
     assert.ok(sichtbar, `${b} ${g}: Sticker nicht abgeschnitten/verdeckt`);
     if (b === 400 || b === 1280) await page.screenshot({ path: path.join(root, `test-results/rs-anrede-reisekarte-${b}-${g}.png`) });
     await st.click(); await page.locator('.lr-jw-blatt').waitFor(); await page.locator('.lr-jw-blatt .lr-jw-zu').click();
-    // danach die Abflugtafel: keine zweite Anrede an diesem Lerntag
-    await page.locator('.rk-tafel-knopf').click(); await page.locator('.lr-abflugtafel').waitFor(); await page.waitForTimeout(300);
-    assert.equal(await page.locator('.lr-jw-anrede').count(), 0, `${b} ${g}: Tafel ohne zweite Anrede`);
+    // danach (Seite neu): keine zweite Anrede an diesem Lerntag (Abflugtafel abgeschaltet – vorher über den Tafel-Knopf geprüft)
+    await page.reload(); await page.locator('.rk-start').first().waitFor(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.lr-jw-anrede').count(), 0, `${b} ${g}: keine zweite Anrede`);
   }
 });
 
@@ -5325,7 +5555,8 @@ test('RS 1: Abflugtafel zuerst – Anrede dort, danach auf der Reisekarte keine 
   for (const [b, h] of rsGroessen) for (const g of ['tag', 'nacht']) {
     const page = await rsOeffnen(t, b, h, g, { tafel: true });
     await page.locator('.lr-abflugtafel').waitFor(); await page.locator('.lr-jw-anrede').first().waitFor();
-    await page.locator('.rk-zur-karte').click(); await page.locator('.rk-start').first().waitFor(); await page.waitForTimeout(300);
+    await page.evaluate(() => { lernReiseKarteVergessen(1); location.hash = '#/reisepass/1'; }); await page.locator('.lr-stats-box').waitFor(); await page.evaluate(() => { location.hash = '#/reise/1'; });
+    await page.locator('.rk-start').first().waitFor(); await page.waitForTimeout(300);
     assert.equal(await page.locator('.lr-jw-anrede').count(), 0, `${b} ${g}: Reisekarte ohne zweite Anrede`);
   }
 });
@@ -5382,10 +5613,7 @@ test('WK 2 A1: echter Fall – alle Städte gelandet, Test fehlt → „Flug-Tes
     assert.doesNotMatch(await page.locator('body').innerText(), /Stadt \d+ von \d+/, 'keine gelandete Stadt als „Gerade dran“');
     assert.equal(await page.locator('.rk-auch, .lr-auch-dran').count(), 0, 'kein „Auch dran“');
     await page.waitForTimeout(300); await page.screenshot({ path: path.join(root, `test-results/wk2-reisekarte-flugtest-${b}.png`) });
-    // Abflugtafel: derselbe Schritt
-    await page.locator('.rk-tafel-knopf').click(); const k = page.locator('.lr-einsteigen-knopf'); await k.waitFor({ state: 'attached' });
-    assert.equal(await k.getAttribute('href'), '#/lerneinheit/1-1-test'); assert.match(await k.textContent(), /Flug-Test Italien/);
-    assert.equal(await page.locator('.lr-flug-jetzt').getAttribute('href'), '#/lerneinheit/1-1-test');
+    // (Abflugtafel abgeschaltet: der Vergleich mit der Tafel über den Tafel-Knopf entfällt)
     await page.close();
   }
 });
@@ -5455,8 +5683,10 @@ function wtPruefen(w, { ziel, kind = 1, fall }) {
 
 test('WT: Hauptknopf erst antippbar, wenn sein Ziel feststeht – verzögerte Karte, verzögerte Übersicht (Knopf nach dem Test, Reisekarte), Wechsel des Kindes während des Laden', async (t) => {
   for (const [fall, langsam] of [['Karte 800 ms', 'schule_reise_karte'], ['Übersicht 800 ms', 'schule_uebersicht']]) {
-    const verz = { an: false }; const srv = wk2Server('bestanden', abFlug({}));
-    const { page } = await setup(t, { gestaltung: 'nacht', anpassen: srv.anpassen, verzoegerungJe: (a) => (verz.an && a === langsam ? 800 : 0) });
+    // Urteil 1230/5: unter Last (Gesamtlauf) konnten 800 ms vergehen, bevor der Test den wartenden Knopf las → Knopf schon frei, Test rot. Jetzt längeres
+    // Warten (mit LERN_CPU mitwachsend) und „wartet zuerst“ aus den Proben des Beobachters (alle 15 ms), nicht aus einem einzelnen späten Blick.
+    const verz = { an: false }; const srv = wk2Server('bestanden', abFlug({})); const lang = 1500 * (Number(process.env.LERN_CPU) || 1);
+    const { page } = await setup(t, { gestaltung: 'nacht', anpassen: srv.anpassen, verzoegerungJe: (a) => (verz.an && a === langsam ? lang : 0) });
     await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: 400, height: 780 });
     await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.getByRole('button', { name: 'Test starten' }).click();
     await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click(); await page.getByRole('button', { name: 'Weiter ›' }).click();
@@ -5465,8 +5695,8 @@ test('WT: Hauptknopf erst antippbar, wenn sein Ziel feststeht – verzögerte Ka
     verz.an = true; await wtBeobachten(page);
     await page.locator('.lr-abschluss-flug').getByRole('button', { name: /Weiter zum nächsten Thema/ }).click();
     const b = page.locator('.lr-abschluss-bordkarte .lr-ab-gross'); await b.waitFor();
-    assert.equal(await b.getAttribute('aria-disabled'), 'true', `${fall}: Knopf wartet zuerst`);
-    await page.waitForFunction(() => !document.querySelector('.lr-schritt-knopf[aria-busy]'), null, { timeout: 8000 });
+    await page.waitForFunction(() => !document.querySelector('.lr-schritt-knopf[aria-busy]'), null, { timeout: 8000 + lang });
+    assert.ok((await wtProben(page)).proben.find((p) => p.kl === 'lr-ab-gross')?.dis === 'true', `${fall}: Knopf wartet zuerst (erste Probe gesperrt)`);
     assert.equal(await b.getAttribute('href'), ziel); assert.equal(await b.getAttribute('aria-disabled'), null);
     let w = await wtProben(page); wtPruefen(w, { ziel, fall: `${fall} · Bordkarte` }); assert.ok(w.getippt, `${fall}: wartender Knopf gesehen und angetippt`);
     assert.ok(w.proben.some((p) => p.wartet) && w.proben.some((p) => !p.wartet && p.href === ziel), `${fall}: erst gesperrt, dann Ziel`);
@@ -5481,7 +5711,7 @@ test('WT: Hauptknopf erst antippbar, wenn sein Ziel feststeht – verzögerte Ka
   for (const ansicht of ['karte', 'tafel']) {
     const srv = wk2Server('test');
     const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: (a, d) => (Number(d.lernender_id) === 1 && ['schule_reise_karte', 'schule_konto'].includes(a) ? 900 : 0) });
-    if (ansicht === 'tafel') await page.addInitScript(() => { localStorage.setItem('lern.rk.1', 'tafel'); localStorage.setItem('lern.rk.2', 'tafel'); });
+    if (ansicht === 'tafel') page._ohneKarte = true; // Tafel = Rückfall ohne Karte
     await page.setViewportSize({ width: 400, height: 860 }); await page.goto(origin + '/#/lernen'); await page.waitForTimeout(300);
     await page.evaluate(() => { location.hash = '#/reise/1'; }); await page.waitForTimeout(150); await wtBeobachten(page);
     await page.evaluate(() => { location.hash = '#/reise/2'; });
@@ -5489,6 +5719,2736 @@ test('WT: Hauptknopf erst antippbar, wenn sein Ziel feststeht – verzögerte Ka
     assert.match(await page.locator('#title').textContent(), /Kind B/, `Wechsel (${ansicht}): Kopf von Kind 2`);
     for (const h of await page.locator(WT_KNOEPFE).evaluateAll((xs) => xs.map((x) => x.getAttribute('href')).filter(Boolean))) assert.match(h, /^#\/(lerneinheit|wiederholen|reise)\/2\b/, `Wechsel (${ansicht}): ${h}`);
     wtPruefen(await wtProben(page), { kind: 2, fall: `Wechsel (${ansicht})` });
+    await page.close();
+  }
+});
+
+// ---------- Form-Takt (App 0.94.0, inhalte/plan/form-takt.md): neue Felder form, zaehlt, form_jede, bearbeitungen, anwenden_noetig/anwenden_ok ----------
+// Der Fall „alter Server“ (keines der Felder) ist durch alle bisherigen Ablauftests belegt (z. B. „F: Auswahl der nächsten Bordkarte …“, „H3 …“) und
+// zusätzlich ohne Browser in tests/lernen-takt.test.cjs (4000 Zufallsfälle gegen die Auswahl von 0.93.8).
+const FT = {};
+for (const [id, typ, mehr] of [[701, 'direkt'], [702, 'erkennen'], [703, 'direkt'], [704, 'erkennen'], [705, 'direkt'], [706, 'erkennen'],
+  [721, 'erkennen', { form: 'zwei_wege' }], [722, 'direkt', { form: 'umkehren' }], [723, 'erkennen', { form: 'bruecke' }],
+  [741, 'mehrschritt', { stufe: 2, form: 'lueckenweg', zaehlt: 'nein' }], [742, 'mehrschritt', { stufe: 2, form: 'lueckenweg', zaehlt: 'nein' }],
+  [761, 'einkleidung', { stufe: 2 }], [762, 'einkleidung', { stufe: 2, zaehlt: 'nein' }]])
+  FT[id] = { id, lernziel: 'stellenwert', stufe: 1, typ, antworttyp: 'zahl', frage: { text: `Bordkarte ${id}: Wie viel ist ${id} − ${id - 7}?` }, loesung: { wert: 7 }, ...(mehr || {}) };
+Object.assign(AUFG, FT);
+// Server nach FT-S: einheit_lesen mit den Form-Takt-Bordkarten der Etappe „stellenwert“; Antworten halten die Etappe offen (sie soll hier nicht landen)
+// ohneKarte: Antwort ohne `karte` (so nach der ersten nicht zählenden Bordkarte); daneben: `bearbeitungen` neben statt in `karte`
+const ftServer = ({ felder = {}, ids, extra = {}, bearbeitungen = null, ohneKarte = false, daneben = false } = {}) => { let n = 0; return (aktion, e) => {
+  if (aktion === 'schule_uebung_pruefen' && e.karte) { n++;
+    const b = bearbeitungen !== null ? { bearbeitungen: bearbeitungen + n } : {};
+    if (ohneKarte) { const { karte: _k, ...rest } = e; return { ...rest, ...(daneben ? b : {}) }; }
+    return { ...e, karte: { ...e.karte, sitzt: false, neu_sitzt: false, fertig: false, eigene_loesungen: 0, folge: 0, folge_ziel: 3, typen_anzahl: 0, typen_noetig: 1, ...(daneben ? {} : b) }, ...(daneben ? b : {}) }; }
+  if (aktion !== 'schule_einheit_lesen') return null;
+  const x = neueRegel({ stellenwert: felder })(aktion, e);
+  x.uebungen = [...x.uebungen.filter((a) => a.lernziel !== 'stellenwert'), ...ids.map((id) => zeig(AUFG[id]))]; Object.assign(x, extra); return x; }; };
+const ftGezeigt = (calls) => calls.filter((c) => c.aktion === 'schule_uebung_pruefen').map((c) => c.daten.aufgabe_id);
+async function ftBeantworte(page, nr, richtig) {
+  await page.getByText(new RegExp(`BORDKARTE ${nr} · ROM`)).waitFor();
+  if (richtig) { await tippe(page, ['7']); await page.locator('.lr-rueck-ok').waitFor(); }
+  else { await tippe(page, ['5']); await page.getByText('Noch nicht – du hast einen zweiten Versuch.').waitFor(); await tippe(page, ['5']); await page.locator('.lr-rueck-falsch').waitFor(); }
+  await page.getByRole('button', { name: 'Neue Bordkarte ›' }).click();
+}
+
+test('Form-Takt: mit form_jede 3 kommt auf Platz 3 und 6 eine Bordkarte mit form, auf 1, 2, 4, 5 keine', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 705, 706, 721, 722, 723], extra: { form_jede: 3 }, felder: { bearbeitungen: 0 } }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  for (let i = 1; i <= 6; i++) await ftBeantworte(page, i, true);
+  assert.deepEqual(ftGezeigt(calls).map((id) => !!FT[id].form), [false, false, true, false, false, true], String(ftGezeigt(calls)));
+  assert.equal(await page.locator('.lr-zaehlt-nicht').count(), 0, 'keine sichtbare Kennzeichnung der Formen');
+});
+
+test('Form-Takt: bearbeitungen vom Server verschieben den Platz (2 → erste Bordkarte mit form); Stand aus der Antwort wird nicht doppelt gezählt', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 705, 721, 722, 723], extra: { form_jede: 3 }, felder: { bearbeitungen: 2 }, bearbeitungen: 2 }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  for (let i = 1; i <= 4; i++) await ftBeantworte(page, i, true);
+  assert.deepEqual(ftGezeigt(calls).map((id) => !!FT[id].form), [true, false, false, true], String(ftGezeigt(calls)));
+  // form_jede 2, bearbeitungen 1: Plätze 2, 3, 4, 5 – würde die App den Stand aus der Antwort und den eigenen Zähler addieren, wären es 2, 4, 6, 8
+  const s2 = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 705, 721, 722, 723], extra: { form_jede: 2 }, felder: { bearbeitungen: 1 }, bearbeitungen: 1 }) });
+  await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  for (let i = 1; i <= 4; i++) await ftBeantworte(s2.page, i, true);
+  assert.deepEqual(ftGezeigt(s2.calls).map((id) => !!FT[id].form), [true, false, true, false], String(ftGezeigt(s2.calls)));
+});
+
+test('Form-Takt: keine Bordkarte mit form in der Stufe, die dran ist → normale Bordkarte', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 741], extra: { form_jede: 3 }, felder: { bearbeitungen: 0 } }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  for (let i = 1; i <= 3; i++) await ftBeantworte(page, i, true);
+  assert.deepEqual(ftGezeigt(calls), [701, 702, 703], 'Stufe 1 ist dran; der Lückenweg (Stufe 2) wird nicht vorgezogen');
+});
+
+test('Form-Takt: nach zwei Fehlern in Folge ein Lückenweg mit „Zum Aufwärmen – zählt nicht für die Landung“, danach nicht noch einer', async (t) => {
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 741, 742] }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  await ftBeantworte(page, 1, false); await ftBeantworte(page, 2, false);
+  await page.getByText(/BORDKARTE 3 · ROM/).waitFor();
+  const kopf = page.locator('.lr-bord-kopf');
+  assert.match(await kopf.innerText(), /Zum Aufwärmen – zählt nicht für die Landung/);
+  await ftBeantworte(page, 3, false);
+  await page.getByText(/BORDKARTE 4 · ROM/).waitFor();
+  const ids = ftGezeigt(calls).filter((x, i, l) => l.indexOf(x) === i);
+  assert.equal(FT[ids[2]].form, 'lueckenweg', String(ids));
+  assert.equal(await page.locator('.lr-zaehlt-nicht').count(), 0, 'Bordkarte 4 ist kein zweiter Lückenweg');
+  await tippe(page, ['7']); await page.locator('.lr-rueck-ok').waitFor();
+  assert.notEqual(FT[ftGezeigt(calls).at(-1)].form, 'lueckenweg');
+});
+
+test('Form-Takt: nur noch die Sachaufgabe fehlt – Hinweis in der Checkliste, nächste Bordkarte ist eine zählende Sachaufgabe', async (t) => {
+  const felder = { eigene_loesungen: 2, folge: 2, folge_ziel: 2, typen_anzahl: 1, typen_noetig: 1, anwenden_noetig: true, anwenden_ok: false, bearbeitungen: 5 };
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 762, 761], felder }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  assert.match(await page.locator('.lr-checkliste').innerText(), /○ Eine Sachaufgabe fehlt noch/);
+  await tippe(page, ['7']); await page.locator('.lr-rueck-ok').waitFor();
+  assert.equal(ftGezeigt(calls)[0], 761, 'zählende Sachaufgabe, nicht die mit zaehlt = nein');
+  // ohne die Felder (alter Server) kein Hinweis
+  const { page: p2 } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 761], felder: { eigene_loesungen: 2, folge: 2, folge_ziel: 2, typen_anzahl: 1, typen_noetig: 1 } }) });
+  await p2.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await p2.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  assert.doesNotMatch(await p2.locator('.lr-checkliste').innerText(), /Sachaufgabe/);
+});
+
+test('Form-Takt: Bordkarte mit zaehlt = nein zeigt im Kopf „Zum Aufwärmen – zählt nicht für die Landung“ (auch im alten Design)', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [762] }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor();
+  assert.equal((await page.locator('.lr-bord-kopf .lr-zaehlt-nicht').innerText()).trim(), 'Zum Aufwärmen – zählt nicht für die Landung');
+  const farbe = await page.locator('.lr-bord-kopf .lr-zaehlt-nicht').evaluate((n) => [getComputedStyle(n).color, getComputedStyle(n.closest('.lr-bord-kopf')).color]);
+  assert.equal(farbe[0], farbe[1], 'ruhig: Farbe der Kopfzeile');
+  const { page: p2 } = await setup(t, { anpassen: ftServer({ ids: [762] }) });
+  await p2.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await p2.getByText(/AUFGABE 1/).waitFor();
+  await p2.getByText('Zum Aufwärmen – zählt nicht für die Landung').waitFor();
+});
+
+test('Form-Takt Nachtrag: Antwort ohne karte verbraucht den Platz trotzdem; bearbeitungen neben karte wird übernommen (nicht doppelt gezählt)', async (t) => {
+  // Antworten ganz ohne karte (erste nicht zählende Bordkarte): die App zählt selbst weiter → Platz 3 hat form
+  const s1 = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 721, 722], extra: { form_jede: 3 }, felder: { bearbeitungen: 0 }, ohneKarte: true }) });
+  await s1.page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  for (let i = 1; i <= 3; i++) await ftBeantworte(s1.page, i, true);
+  assert.deepEqual(ftGezeigt(s1.calls).map((id) => !!FT[id].form), [false, false, true], String(ftGezeigt(s1.calls)));
+  // bearbeitungen außerhalb von karte (mit und ohne karte): Stand vom Server gilt; doppelt gezählt wären es die Plätze 2, 4, 6, 8
+  for (const ohneKarte of [true, false]) {
+    const s2 = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 704, 705, 721, 722, 723], extra: { form_jede: 2 }, felder: { bearbeitungen: 1 }, bearbeitungen: 1, daneben: true, ohneKarte }) });
+    await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    for (let i = 1; i <= 4; i++) await ftBeantworte(s2.page, i, true);
+    assert.deepEqual(ftGezeigt(s2.calls).map((id) => !!FT[id].form), [true, false, true, false], `ohneKarte ${ohneKarte}: ${ftGezeigt(s2.calls)}`);
+  }
+});
+
+test('Form-Takt Nachtrag: kein Takt in der Wiederholung; nach dem Wiederöffnen läuft der Takt am nächsten Gesamtplatz weiter', async (t) => {
+  // fällige (gelandete) Etappe, Platz 3 wäre ein Form-Platz: in der Wiederholung bleibt die bisherige Reihenfolge (keine Auswahl nach Takt)
+  const wdh = { sitzt: true, fertig: true, faellig: true, eigene_loesungen: 2, folge: 2, typen_anzahl: 1, bearbeitungen: 2 };
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 721, 702, 703, 704, 722], extra: { form_jede: 3 }, felder: wdh }) });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText('Gelandet – heute wiederholen').waitFor();
+  // die Antwort öffnet die Etappe wieder (ftServer: sitzt/fertig false) – Bordkarte 1 war Platz 3 (Wiederholung, ohne Takt), Bordkarte 2 ist Platz 4, Bordkarte 3 Platz 5, 4 = Platz 6
+  for (let i = 1; i <= 4; i++) await ftBeantworte(page, i, true);
+  const g = ftGezeigt(calls);
+  assert.equal(g[0], 701, 'Wiederholung: Reihenfolge des Servers, keine Form-Bordkarte vorgezogen');
+  assert.deepEqual(g.slice(1).map((id) => !!FT[id].form), [false, false, true], `nach dem Wiederöffnen weiter am Gesamtplatz: ${g}`);
+  // vom Server wieder geöffnet geliefert (wieder_offen, bearbeitungen 5): die erste Bordkarte ist Platz 6, nicht Platz 1
+  const s2 = await setup(t, { gestaltung: 'nacht', anpassen: ftServer({ ids: [701, 702, 703, 721, 722], extra: { form_jede: 3 }, felder: { wieder_offen: true, eigene_loesungen: 0, bearbeitungen: 5 } }) });
+  await s2.page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  await ftBeantworte(s2.page, 1, true);
+  assert.equal(!!FT[ftGezeigt(s2.calls)[0]].form, true);
+});
+
+test('Form-Takt Nachtrag: Mischkarte belegt keinen Takt-Platz und wird nicht nach dem Takt gewählt', async (t) => {
+  const misch = (aktion, e) => { const x = ftServer({ ids: [701, 702, 703, 721, 722], extra: { form_jede: 3 }, felder: { bearbeitungen: 2 } })(aktion, e); if (aktion !== 'schule_einheit_lesen') return x;
+    x.etappen_stand.strahl.sitzt = true;
+    x.mischkarten = [{ ...zeig(AUFG[14]), stufe: 2, einheit_id: 2, quelle: 'aelter', stadt: 'New York', etappe: 'Große Zahlen lesen' }]; x.misch_jede = 1; x.misch_ab = 1; return x; };
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: misch });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+  await page.getByText('BORDKARTE 1 · AUS DEINER REISE').waitFor();
+  await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click();
+  await page.getByRole('button', { name: 'Prüfen' }).click();
+  await page.getByText('Das war: Große Zahlen lesen – New York').waitFor();
+  await page.getByRole('button', { name: /Neue Bordkarte/ }).click();
+  await ftBeantworte(page, 2, true);
+  const g = ftGezeigt(calls);
+  assert.equal(g[0], 14, 'zuerst die Mischkarte');
+  assert.equal(!!FT[g[1]].form, true, 'Platz 3 (bearbeitungen 2 + 1) ist nach der Mischkarte noch frei: Form-Bordkarte');
+});
+
+// ---------- RU-App (0.95.0): Regel-Universum, Stufe 1 (lernen-regeln.js, daten/regeln-universum.json) ----------
+// Prüft je Seite: kein Querscrollen, alle sichtbaren Tippflächen im Universum mindestens 44 px hoch (Links, Knöpfe, Klappzeilen, Suchfeld).
+async function ruPruefen(page, wo) {
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); // neue Seite steht, Übergang hat begonnen
+  await page.waitForFunction(() => !(document.querySelector('.ru-seite')?.getAnimations() || []).length); // nachgemessen nach dem Übergang (220 ms)
+  const r = await page.evaluate(() => {
+    const quer = document.documentElement.scrollWidth > window.innerWidth + 1;
+    const klein = [...document.querySelectorAll('.ru a, .ru button, .ru summary, .ru input, .ru [role="button"]')].filter((x) => x.checkVisibility() && !x.closest('.lern-rm-arten'))
+      .map((x) => { const q = x.getBoundingClientRect(); return { t: (x.textContent || x.getAttribute('aria-label') || x.tagName).trim().slice(0, 30), h: Math.round(q.height) }; }).filter((x) => x.h < 44);
+    return { quer, klein };
+  });
+  assert.equal(r.quer, false, wo + ': Querscrollen');
+  assert.deepEqual(r.klein, [], wo + ': Tippflächen unter 44 px');
+}
+const ruBild = async (page, name) => { if (!process.env.RU_BILDER) return; await page.waitForFunction(() => !(document.querySelector('.ru-seite')?.getAnimations() || []).length); const d = path.join(root, 'inhalte/pruefung/regeln/bilder'); fs.mkdirSync(d, { recursive: true }); await page.screenshot({ path: path.join(d, name + '.jpg'), quality: 80, fullPage: !!name.match(/ganz$/) }); };
+
+test('RU: Kind öffnet das Regel-Universum über das Menü – Sonne → Regel → alle Stufen, Gebiet → Idee → Einzelregel → zurück, Umschalter, Suche (400 und 1280 px)', async (t) => {
+  for (const [b, h, g] of [[400, 860, 'nacht'], [400, 860, 'tag'], [1280, 800, 'tag']]) {
+    const { page } = await setup(t, { gestaltung: g });
+    await page.setViewportSize({ width: b, height: h });
+    const daten = []; page.on('request', (r) => { if (r.url().includes('regeln-universum.json')) daten.push(r.url()); });
+    await page.goto(origin + '/#/reise/1');
+    await page.getByRole('button', { name: 'Menü', exact: true }).first().click();
+    assert.equal(daten.length, 0, 'Daten erst beim Öffnen laden');
+    await page.locator('.lr-blatt-liste a', { hasText: 'Regel-Universum' }).click();
+    await page.locator('.ru-universum').waitFor();
+    assert.match(page.url(), /#\/regeln\/1$/); assert.equal(daten.length, 1); assert.match(daten[0], /v=\d+\.\d+\.\d+/);
+    assert.equal(await page.locator('.ru').getAttribute('data-ru-g'), g === 'tag' ? 'hell' : 'nacht');
+    assert.equal(await page.evaluate(() => document.body.hasAttribute('data-kindmodus')), true);
+    await ruBild(page, `ebene0-universum-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    await ruPruefen(page, `${b} Universum`);
+    const s = (sel) => page.locator(sel).filter({ visible: true }).first();
+    // Ebene 0 → Sonne (Handy: gestapelte Sonne, Rechner: Sonnensystem-Bild)
+    if (b < 900) { assert.equal(await page.locator('.ru-system').isVisible(), false); await s('.ru-sonne0').click(); }
+    else { assert.equal(await page.locator('.ru-sonne0').isVisible(), false); assert.equal(await page.locator('.ru-system a.ru-sp').count(), 9); await s('.ru-sp-sonne').click(); }
+    await page.locator('.ru-schichten').waitFor();
+    assert.equal(await page.locator('.ru-schicht').count(), 4); assert.equal(await page.locator('.ru-zeile').count(), 14);
+    assert.match(await page.locator('.ru-zeile', { hasText: 'Rechnen mit Brüchen' }).locator('.ru-z-merk').innerText(), /^Plus\/Minus: erst gleiche Nenner\. Mal: oben mal oben, unten mal unten\. Geteilt: mal Kehrwert\.$/);
+    await ruPruefen(page, `${b} Sonne`);
+    await ruBild(page, `ebene1-sonne-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    await page.locator('.ru-sc-ziel[data-schicht="3"] text').click(); // Schnitt durch die Sonne: Tipp springt zur Schicht
+    await page.waitForFunction(() => Math.abs(document.querySelector('#ru-schicht-3').getBoundingClientRect().top) < 220); // scroll-padding der App (110 px) + scroll-margin (70 px)
+    await page.locator('.ru-zeile', { hasText: 'Ausmultiplizieren' }).click();
+    await page.locator('.ru-regelseite .ru-merksatz').waitFor();
+    assert.match(page.url(), /#\/regeln\/1-r6$/);
+    assert.equal(await page.locator('.ru-merksatz').innerText(), 'Ein Faktor vor einer Summe multipliziert jeden Summanden.');
+    assert.equal(await page.locator('.ru-stufe[open]').count(), 0, 'Stufen 4–7 zu');
+    await ruBild(page, `ebene2-regel6-zu-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    for (const z of await page.locator('.ru-stufe > summary').all()) await z.click();
+    assert.equal(await page.locator('.ru-stufe[open]').count(), 4);
+    assert.equal(await page.locator('.ru-leiter.ru-gl li').count(), 6);
+    assert.ok(await page.locator('.ru-stufe[data-stufe="genau"] .ru-z-teil svg').count() >= 1, 'weitere Bilder');
+    await ruBild(page, `ebene2-regel6-offen-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    await ruPruefen(page, `${b} Regel 6 offen`);
+    await page.locator('.ru-pfad a', { hasText: 'Universum' }).click();
+    await page.locator('.ru-universum').waitFor();
+    // Gebiet → Idee → Einzelregel → zurück
+    if (b < 900) await s('.ru-planet0:has-text("Fläche und Raum")').click(); else await page.locator('.ru-system a.ru-sp', { hasText: 'Fläche und Raum' }).click();
+    await page.locator('.ru-ideen1').waitFor(); assert.match(page.url(), /1-gebiet-fur$/);
+    assert.equal(await page.locator('.ru-idee1').count(), 4);
+    await ruBild(page, `ebene1-gebiet-fur-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    await ruPruefen(page, `${b} Gebiet`);
+    await page.locator('.ru-idee1').nth(1).click(); await page.locator('.ru-regelseite').waitFor(); assert.match(page.url(), /1-idee-fur-2$/);
+    await page.locator('.ru-stufe[data-stufe="folge"] > summary').click();
+    await page.locator('.ru-folge .ru-karte').first().click(); await page.waitForURL(/1-regel-f\d+$/); await page.locator('.ru-r-kopf .ru-ueber', { hasText: /^Regel F\d+/ }).waitFor(); // Ebene 3 steht (nicht mehr die Idee)
+    await ruBild(page, `ebene3-einzelregel-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    await ruPruefen(page, `${b} Einzelregel`);
+    await page.goBack(); await page.waitForURL(/1-idee-fur-2$/); await page.locator('.ru-stufe[data-stufe="folge"]').waitFor();
+    await page.goBack(); await page.waitForURL(/1-gebiet-fur$/); await page.locator('.ru-ideen1').waitFor();
+    // Arbeitsweisen: Kurzbeschreibung, Beispiel, Erklärung (kein „Noch offen“)
+    await page.goto(origin + '/#/regeln/1-weise-1'); await page.locator('.ru-regelseite').waitFor();
+    assert.match(await page.locator('.ru-r-kopf .ru-kurz').innerText(), /Probe zeigt/); assert.equal(await page.locator('.ru-z-folgt').count(), 0);
+    // Umschalter „Durch die Klassen“
+    await page.goto(origin + '/#/regeln/1-universum'); await page.locator('.ru-umschalter a', { hasText: 'Durch die Klassen' }).click();
+    await page.locator('.ru-klassen-ansicht').waitFor();
+    if (b < 900) {
+      await page.locator('.ru-klassenwahl a', { hasText: '7' }).click(); await page.waitForURL(/1-klassen-7$/);
+      await page.locator('.ru-klassenwahl a[aria-current]', { hasText: '7' }).waitFor(); // Seite neu gezeichnet
+      assert.match(await page.locator('.ru-handy-teil .ru-g-name').innerText(), /Klasse 7/);
+      assert.equal(await page.locator('.ru-kzeile').filter({ visible: true }).count() >= 14, true);
+    } else assert.equal(await page.locator('.ru-tafel tbody tr').count(), 18);
+    await ruBild(page, `klassen-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    await ruPruefen(page, `${b} Klassen`);
+    await page.locator('.ru-umschalter a', { hasText: 'Aufbau' }).click(); await page.locator('.ru-universum').waitFor();
+    // Suche im Kopf: ab drei Buchstaben, Feld behält den Fokus
+    await page.locator('.ru-suche input').fill('Kegelmantel');
+    await page.locator('.ru-treffer .ru-karte').first().waitFor();
+    assert.match(page.url(), /1-suche$/); assert.equal(await page.evaluate(() => document.activeElement?.closest('.ru-suche') !== null), true);
+    assert.match(await page.locator('.ru-treffer .ru-karte').first().innerText(), /Kegel/);
+    await page.locator('.ru-treffer .ru-karte:not([href*="-tafel-"])').first().click(); await page.locator('.ru-regelseite').waitFor(); // erster Regel-Treffer (Tafeln stehen davor)
+    await ruPruefen(page, `${b} Treffer`);
+    // Zurück-Knopf der App
+    await page.locator('#btn-back').click(); await page.waitForURL(/1-suche$/);
+    await page.goto(origin + '/#/regeln/1-idee-fur-2'); await page.locator('.ru-regelseite').waitFor(); await ruBild(page, `ebene2-idee-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    await page.goto(origin + '/#/regeln/1-weisen'); await page.locator('.ru-ideen1').waitFor(); await ruBild(page, `ebene1-weisen-${b}-${g === 'tag' ? 'hell' : 'dunkel'}`);
+  }
+});
+
+test('RU: Eltern/Lehrer öffnen „Regeln“ → Blatt Regel 6 (alle Abschnitte offen, Rückmeldung ohne Einheit) → „So sieht es das Kind“', async (t) => {
+  for (const [b, h] of [[400, 860], [1280, 800]]) {
+    const { page, calls } = await setup(t);
+    await page.setViewportSize({ width: b, height: h });
+    await page.goto(origin + '/#/lernen');
+    await page.locator('.lern-nachschlagen').getByRole('link', { name: 'Regeln', exact: true }).click();
+    await page.locator('.ru-lz').first().waitFor();
+    assert.match(page.url(), /#\/regeln$/);
+    assert.equal(await page.locator('.ru-lz').count(), 14 + 28 + 8 + 9); // + Tafeln zum Nachschlagen (Gesamtübersicht Formeln und 8 Tafeln)
+    assert.equal(await page.evaluate(() => document.body.hasAttribute('data-kindmodus')), false);
+    await ruPruefen(page, `${b} Liste`);
+    await page.locator('.ru-lz', { hasText: 'Ausmultiplizieren' }).click();
+    await page.locator('.ru-l-kopf h2').first().waitFor(); assert.match(page.url(), /#\/regeln\/lehrer-r6$/); // Blatt steht (die Liste hat auch ru-l-abschnitt)
+    assert.deepEqual(await page.locator('.ru-l-kopf h2').allInnerTexts(), ['1 Merksatz', '2 Was das Kind sieht', '3 Fachliche Erklärung', '4 Verweise und Zuordnung', '5 Stand je Kind']);
+    assert.equal(await page.locator('.ru-lehrer details').count(), 0, 'alles offen');
+    assert.equal(await page.locator('.ru-l-kopf .ru-ae').count(), 4);
+    assert.equal(await page.locator('.ru-aufgaben li').count(), 3);
+    assert.match(await page.locator('.ru-lehrer').innerText(), /Nicht geprüft:/);
+    await ruPruefen(page, `${b} Blatt`);
+    await ruBild(page, `lehrer-regel6-${b}-hell`);
+    const merk = page.locator('.ru-l-kopf', { hasText: '1 Merksatz' }).locator('.ru-ae');
+    await merk.click(); assert.equal(await merk.getAttribute('aria-expanded'), 'true');
+    const form = page.locator('.ru-rueck-form form');
+    assert.match(await form.locator('.lern-auftrag-bezug').innerText(), /Regel-Universum · Rechenregel R6 \(rr\.ausmultiplizieren\) · Ausmultiplizieren und Ausklammern · Feld Abschnitt Merksatz/);
+    await form.getByRole('button', { name: 'Frage', exact: true }).click();
+    await form.locator('textarea').fill('Ist „jeden“ für Klasse 5 klar genug?');
+    const y0 = await page.evaluate(() => scrollY);
+    await form.getByRole('button', { name: 'Auftrag senden' }).click();
+    await form.getByText('Danke – der Auftrag ist angekommen.', { exact: false }).waitFor();
+    const rm = calls.find((c) => c.aktion === 'schule_rueckmeldung_geben');
+    assert.deepEqual(rm.daten, { bezug: 'allgemein', art: 'sonstiges', text: 'Regel-Universum · Rechenregel R6 (rr.ausmultiplizieren) · Ausmultiplizieren und Ausklammern · Feld Abschnitt Merksatz · Frage: Ist „jeden“ für Klasse 5 klar genug?' });
+    // danach: Formular zu, kurze Bestätigung am Knopf, kein Seitensprung
+    await page.locator('.ru-rueck-form').waitFor({ state: 'detached' }); await merk.filter({ hasText: 'Gesendet' }).waitFor();
+    assert.equal(await merk.getAttribute('aria-expanded'), 'false'); assert.match(page.url(), /#\/regeln\/lehrer-r6$/); assert.ok(Math.abs((await page.evaluate(() => scrollY)) - y0) < 2, 'kein Seitensprung');
+    await page.locator('.ru-lehrer-band a', { hasText: 'So sieht es das Kind' }).click();
+    await page.locator('.ru-band-kind').waitFor(); await page.locator('.ru-regelseite .ru-merksatz').waitFor(); assert.match(page.url(), /#\/regeln\/kind-r6$/);   // erst auf das Band der Kinderansicht warten: der Merksatz steht auch schon auf dem Lehrer-Blatt
+    assert.equal(await page.locator('.ru-band-kind').count(), 1); assert.ok(await page.locator('.ru-ae').count() >= 10, 'Schüleransicht für Erwachsene: „Ändern lassen“ an den Feldern');
+    await ruPruefen(page, `${b} Kinderansicht`);
+    await page.locator('.ru-band-kind a').click(); await page.locator('.ru-l-kopf h2').first().waitFor();
+  }
+});
+
+test('RU „Ändern lassen“: Erwachsene an jedem Feld (Idee, Einzelregel, Suche), Formular unter dem Feld, Bestätigung; das Kind sieht keinen Knopf', async (t) => {
+  for (const [b, h] of [[390, 844], [1280, 800]]) {
+    const { page, calls } = await setup(t);
+    await page.setViewportSize({ width: b, height: h });
+    // Idee in der Schüleransicht für Erwachsene: Feld „warum“
+    await page.goto(origin + '/#/regeln/kind-idee-fur-2'); await page.locator('.ru-regelseite').waitFor();
+    assert.ok(await page.locator('.ru-ae').filter({ visible: true }).count() >= 3, 'Knöpfe ohne Aufklappen: kurz, satz, Bild');
+    await page.locator('.ru-stufe[data-stufe="genau"] > summary').click();
+    const knopf = page.locator('.ru-ae[data-wo$="Idee I-fur-2 · Aus dem Rechteck · Feld warum"]');
+    await knopf.click();
+    const box = page.locator('.ru-ae-kopf:has(.ru-ae[aria-expanded="true"]) + .ru-rueck-form'); await box.waitFor(); // direkt unter dem Feldkopf
+    assert.equal(await page.locator('.ru-rueck-form').count(), 1);
+    await ruPruefen(page, `${b} Idee mit offenem Formular`);
+    await box.locator('textarea').fill('Bitte ein Bild zur Begründung.');
+    await box.getByRole('button', { name: 'Auftrag senden' }).click();
+    await page.locator('.ru-rueck-form').waitFor({ state: 'detached' }); await knopf.filter({ hasText: 'Gesendet' }).waitFor();
+    const rm = calls.filter((c) => c.aktion === 'schule_rueckmeldung_geben').pop();
+    assert.deepEqual(rm.daten, { bezug: 'allgemein', art: 'sonstiges', text: 'Regel-Universum · Idee I-fur-2 · Aus dem Rechteck · Feld warum · Vorschlag: Bitte ein Bild zur Begründung.' });
+    assert.match(page.url(), /#\/regeln\/kind-idee-fur-2$/);
+    // Zweimal tippen schließt wieder; Klassenbeispiel (Leiter) öffnet das Formular in der Zeile
+    await page.locator('.ru-stufe[data-stufe="klassen"] > summary').click();
+    const lk = page.locator('.ru-leiter .ru-ae').first(); await lk.click(); await page.locator('.ru-leiter .ru-rueck-form').waitFor();
+    await lk.click(); assert.equal(await page.locator('.ru-rueck-form').count(), 0);
+    // Suche nach „cm“: Treffer mit Knopf
+    await page.locator('.ru-suche input').fill('cm'); await page.locator('.ru-suche input').press('Enter');
+    await page.locator('.ru-treffer .ru-karte').first().waitFor();
+    assert.match(await page.locator('.ru-treffer .ru-karte').first().innerText(), /Tafel[\s\S]*Länge/); // Tafeln zuerst (Nachschlagen)
+    assert.ok(await page.locator('.ru-treffer .ru-karte', { hasText: 'Größe und Einheit' }).count() >= 1);
+    assert.equal(await page.locator('.ru-treffer li').count(), await page.locator('.ru-treffer .ru-ae').count());
+    await ruPruefen(page, `${b} Suche cm (Erwachsene)`);
+  }
+  // Erwachsener in der Eltern-App öffnet die Universum-Ansicht eines Kindes: Knopf da (Entscheidung des Nutzers 27.11., wie auf den Flugseiten); Kinder-Zugang: nie
+  { const { page } = await setup(t, { gestaltung: 'nacht' });
+    for (const a of ['1-r6', '1-idee-fur-2', '1-regel-f17', '1-sonne']) { await page.goto(origin + '/#/regeln/' + a); await page.locator('.ru-seite > *').first().waitFor();
+      for (const z of await page.locator('.ru-stufe > summary').all()) await z.click();
+      assert.ok(await page.locator('.ru-ae').count() > 0, a);
+      assert.equal(await page.locator('.ru-lehrer-band').count(), 0, a + ': kein Band „So sieht es das Kind“ in der Ansicht des Kindes'); } }
+  { const { page } = await setup(t, { lernSeite: true, rolle: 'kind' });
+    await page.goto(origin + '/lernen/'); await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/);
+    await page.goto(origin + '/lernen/#/regeln/1-r6'); await page.locator('.ru-regelseite').waitFor();
+    for (const z of await page.locator('.ru-stufe > summary').all()) await z.click();
+    assert.equal(await page.locator('.ru-ae, .ru-erw').count(), 0, 'Kinder-Zugang');
+    await page.goto(origin + '/lernen/#/regeln/kind-r6'); await page.waitForURL(/#\/regeln\/1$/); await page.locator('.ru-universum').waitFor();
+    assert.equal(await page.locator('.ru-ae').count(), 0, 'Kind auf der Adresse der Erwachsenen'); }
+});
+
+test('RU Nachbesserung: Kopf am Handy ohne Doppel – Ebene 0 zeigt bei 400 × 860 mindestens sechs Gebiete, Menü und Suche in einer Zeile', async (t) => {
+  for (const g of ['nacht', 'tag']) {
+    const { page } = await setup(t, { gestaltung: g });
+    await page.setViewportSize({ width: 400, height: 860 });
+    await page.goto(origin + '/#/regeln/1'); await page.locator('.ru-universum').waitFor();
+    await page.waitForFunction(() => !(document.querySelector('.ru-seite')?.getAnimations() || []).length);
+    const m = await page.evaluate(() => {
+      const r = (x) => x.getBoundingClientRect(), su = r(document.querySelector('.ru-suche input')), me = r(document.querySelector('.lr-menue'));
+      return { gebiete: [...document.querySelectorAll('.ru-planet0')].filter((x) => r(x).bottom <= innerHeight).length,
+        marke: document.querySelector('.ru-kopf-marke').checkVisibility(), titel: document.querySelector('.ru-universum > .ru-titel').checkVisibility() && r(document.querySelector('.ru-universum > .ru-titel')).height > 2,
+        eineZeile: Math.abs((su.top + su.bottom) / 2 - (me.top + me.bottom) / 2) < 8, frei: su.right <= me.left, h: me.height };
+    });
+    assert.ok(m.gebiete >= 6, `${g}: ${m.gebiete} Gebiete im ersten Bildschirm`);
+    assert.equal(m.marke, false); assert.equal(m.titel, false); assert.equal(m.eineZeile, true); assert.equal(m.frei, true); assert.ok(m.h >= 44);
+    await ruPruefen(page, `${g} Universum ohne Doppelkopf`);
+    await ruBild(page, `ebene0-universum-400-${g === 'tag' ? 'hell' : 'dunkel'}`);
+    await page.locator('.lr-menue').first().click(); await page.locator('.lr-blatt-liste a', { hasText: 'Regel-Universum' }).waitFor(); // Menü funktioniert weiter
+  }
+});
+
+// ---------- Tafeln zum Nachschlagen (lernen-regeln.js, daten/regeln-universum.json → tafeln) ----------
+// Bildschirmfotos nur auf Wunsch: TAFEL_BILDER=<Ordner außerhalb des Repos> (ganze Seite, 390/1280 hell, 390 dunkel)
+const TAFEL_IDS = ['formeln', 'einheiten', 'formeln-flaechen', 'formeln-koerper', 'zahlen', 'stellenwert', 'bruch-dezimal-prozent', 'figuren', 'zeichen-woerter'];
+const tafelBild = async (page, name) => { if (!process.env.TAFEL_BILDER) return; await page.waitForFunction(() => !(document.querySelector('.ru-seite')?.getAnimations() || []).length);
+  fs.mkdirSync(process.env.TAFEL_BILDER, { recursive: true }); await page.screenshot({ path: path.join(process.env.TAFEL_BILDER, name + '.jpg'), quality: 80, fullPage: true }); };
+test('RU Tafeln: Einstieg im Universum, alle Tafeln erreichbar (Kind und Erwachsene), Matrix klappt auf, Suche springt an die Stelle, kein Querscrollen (390 und 1280 px)', async (t) => {
+  for (const [b, h, g] of [[390, 844, 'tag'], [1280, 800, 'tag'], [390, 844, 'nacht']]) {
+    const hd = g === 'tag' ? 'hell' : 'dunkel';
+    // als Kind angemeldet (Kinder-Zugang /lernen/): so sieht es das Kind, ohne „Ändern lassen“
+    const { page } = await setup(t, { gestaltung: g, lernSeite: true, rolle: 'kind' });
+    await page.setViewportSize({ width: b, height: h });
+    await page.goto(origin + '/lernen/'); await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/);
+    await page.goto(origin + '/lernen/#/regeln/1'); await page.locator('.ru-universum').waitFor();
+    // Teil 1b (28.11.): kein Reiter „Tafeln“ und keine große Karte mehr – die Tafeln stehen ganz oben in ihren Gebieten („Auf einen Blick“)
+    assert.equal(await page.locator('.ru-umsch-tafeln, .ru-tafel-station').count(), 0, 'kein Reiter, keine Karte');
+    assert.deepEqual((await page.locator('.ru-umschalter a').allInnerTexts()).map((x) => x.trim()), ['Aufbau', 'Durch die Klassen']);
+    // Hinweis je Gebiet auf der Startseite (klein, in der Zeile des Gebiets)
+    assert.match((await page.locator('.ru-planet0', { hasText: 'Zahlen' }).innerText()).replace(/\s+/g, ' '), /3 Übersichten/);
+    assert.match((await page.locator('.ru-planet0', { hasText: 'Fläche und Raum' }).innerText()).replace(/\s+/g, ' '), /2 Übersichten/);
+    assert.match((await page.locator('.ru-sonne0').innerText()).replace(/\s+/g, ' '), /1 Übersicht/);
+    await tafelBild(page, `universum-${b}-${hd}`);
+    // jede der neun Tafeln: vom Gebiet (bzw. der Sonne) aus mit einem Tipp; Brotkrumen Universum › Gebiet › Tafel
+    const erreicht = new Set();
+    for (const [von, name] of [['sonne', 'Sonne'], ['gebiet-zahlen', 'Zahlen'], ['gebiet-geld', 'Geld und Verhältnisse'], ['gebiet-geo', 'Geometrie'], ['gebiet-fur', 'Fläche und Raum'], ['gebiet-algebra', 'Algebra'], ['gebiet-funktionen', 'Funktionen'], ['gebiet-daten', 'Daten und Zufall']]) {
+      await page.goto(origin + '/lernen/#/regeln/1-' + von); const blick = page.locator('.ru-blick'); await blick.waitFor();
+      // ganz oben: vor den tragenden Ideen bzw. vor dem Schnitt der Sonne
+      assert.ok(await page.evaluate(() => { const b0 = document.querySelector('.ru-blick'), n = document.querySelector('.ru-ideen1, .ru-schnitt'); return !!(b0.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING); }), von + ': vor den Ideen');
+      assert.ok((await blick.boundingBox()).y < h * 0.6, von + ': im ersten Bildschirm');
+      if (von === 'gebiet-fur' || von === 'gebiet-zahlen') await tafelBild(page, `gebiet-${von.slice(7)}-${b}-${hd}`);
+      const ziele = await blick.locator('a').evaluateAll((xs) => xs.map((x) => x.getAttribute('href')));
+      for (const z of ziele) { const m = z.match(/1-tafel-([a-z-]+?)(?:\.[a-z0-9-]+)?$/); assert.ok(m, z); erreicht.add(m[1]); }
+      const erstes = blick.locator('a').first(); const ziel = await erstes.getAttribute('href'); await erstes.click();
+      await page.locator('.ru-tafel-seite').waitFor();
+      const krumen = (await page.locator('.ru-pfad').innerText()).replace(/\s+/g, ' ');
+      assert.ok(krumen.includes(name) && krumen.startsWith('‹ Universum'), `${von} → ${ziel}: ${krumen}`);
+    }
+    assert.deepEqual([...erreicht].sort(), [...TAFEL_IDS].sort(), 'alle neun Tafeln mit einem Tipp aus einem Gebiet');
+    // Maßeinheiten an zwei Gebieten: die Brotkrumen nennen das Gebiet, aus dem man kam; von der Suche aus das erste
+    await page.goto(origin + '/lernen/#/regeln/1-gebiet-fur'); await page.locator('.ru-blick a', { hasText: 'Maßeinheiten' }).click(); await page.locator('.ru-tafel-seite[data-tafel="einheiten"]').waitFor();
+    assert.match(await page.locator('.ru-pfad').innerText(), /Fläche und Raum[\s\S]*Maßeinheiten/);
+    // alte Route der Übersicht → Startseite (kein toter Link)
+    await page.goto(origin + '/lernen/#/regeln/1-tafeln'); await page.locator('.ru-universum').waitFor(); await page.waitForURL(/#\/regeln\/1-universum$/);
+    for (const id of TAFEL_IDS) {
+      await page.goto(origin + '/lernen/#/regeln/1-tafel-' + id); await page.locator(`.ru-tafel-seite[data-tafel="${id}"]`).waitFor();
+      assert.equal(await page.locator('.ru-ae').count(), 0, id + ': Kind sieht keinen Knopf „Ändern lassen“');
+      assert.ok(await page.locator('.ru-tafel-karte, .ru-tafel-figur').count() >= 1, id);
+      await ruPruefen(page, `${b} Tafel ${id}`);
+      await tafelBild(page, `tafel-${id}-${b}-${hd}`);
+      if (id === 'einheiten' || id === 'formeln') { // alles aufgeklappt: Kreuztabellen und Zeilen passen ohne Querscrollen der Seite
+        await page.evaluate(() => { document.querySelectorAll('.ru-tafel-seite details').forEach((d) => { d.open = true; }); document.querySelectorAll('.ru-tafel-auf[aria-expanded="false"]').forEach((k) => k.click()); });
+        assert.equal(await page.locator('.ru-ae, .ru-tafel-erw').count(), 0, id + ' aufgeklappt: nichts für Erwachsene');
+        await ruPruefen(page, `${b} Tafel ${id} aufgeklappt`); await tafelBild(page, `tafel-${id}-offen-${b}-${hd}`);
+      }
+    }
+    // Matrix: Zeile antippen klappt die Einzelheiten auf, die Seite rollt dabei nicht waagrecht
+    await page.goto(origin + '/lernen/#/regeln/1-tafel-formeln'); await page.locator('#ru-tf-kreis').waitFor();
+    await page.locator('#ru-tf-kreis .ru-tafel-auf').click();
+    assert.equal(await page.locator('#ru-tf-kreis .ru-tafel-detail').isVisible(), true);
+    assert.match(await page.locator('#ru-tf-kreis').innerText(), /A = π · r²/);
+    await ruPruefen(page, `${b} Formeln, Kreis offen`);
+    // Klassenfilter: bis Klasse 5 blendet Kreis (ab Kl. 8) aus
+    await page.locator('.ru-tafel-kf button[data-bis="5"]').click();
+    assert.equal(await page.locator('#ru-tf-kreis').isVisible(), false); assert.equal(await page.locator('#ru-tf-rechteck').isVisible(), true);
+    await page.locator('.ru-tafel-kf button[data-bis="alle"]').click();
+    // Suche: Tafel zuerst, Sprung an die Stelle
+    for (const [q, ziel, sel] of [['cm', /1-tafel-einheiten\.laenge$/, '#ru-tf-laenge'], ['Kreis', /1-tafel-formeln\.kreis$/, '#ru-tf-kreis .ru-tafel-detail'], ['Volumen', /1-tafel-formeln\.koerper$/, '#ru-tf-koerper']]) {
+      await page.locator('.ru-suche input').fill(q); await page.locator('.ru-suche input').press('Enter');
+      await page.locator('.ru-treffer .ru-karte').first().waitFor();
+      assert.match(await page.locator('.ru-treffer .ru-karte').first().innerText(), /Tafel/, q);
+      if (q !== 'Volumen') { await ruPruefen(page, `${b} Suche ${q}`); await tafelBild(page, `suche-${q.toLowerCase()}-${b}-${hd}`); }
+      await page.locator('.ru-treffer .ru-karte').first().click(); await page.waitForURL(ziel);
+      await page.locator(sel).waitFor();
+      assert.equal(await page.locator(sel).isVisible(), true, q + ': Stelle aufgeklappt');
+      await page.waitForFunction((s) => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight - 40; }, sel.split(' ')[0]);
+    }
+    // Verweis von der Idee auf die Tafel
+    await page.goto(origin + '/lernen/#/regeln/1-idee-fur-1'); await page.locator('.ru-regelseite').waitFor();
+    assert.ok(await page.locator('.ru-tafel-v').count() >= 1, 'Idee „Fläche“ verweist auf eine Tafel');
+  }
+  // Erwachsener in der Eltern-App öffnet die Ansicht des Kindes (#/regeln/1-…): Knopf „Ändern lassen“ an jeder Tafel (Entscheidung des Nutzers 27.11.)
+  { const { page } = await setup(t);
+    for (const id of TAFEL_IDS) { await page.goto(origin + '/#/regeln/1-tafel-' + id); await page.locator(`.ru-tafel-seite[data-tafel="${id}"]`).waitFor();
+      assert.ok(await page.locator('.ru-ae').count() > 0, id); } }
+  // Erwachsene: „Ändern lassen“ an Tafel, Abschnitten und Zeilen; Liste nennt die Tafeln
+  const { page, calls } = await setup(t);
+  await page.goto(origin + '/#/regeln/kind-tafel-einheiten'); await page.locator('.ru-tafel-seite').waitFor();
+  assert.ok(await page.locator('.ru-ae').count() >= 8);
+  await page.locator('.ru-tafel-kopf .ru-ae').click(); const box = page.locator('.ru-rueck-form'); await box.waitFor();
+  await box.locator('textarea').fill('Bitte Kubikmillimeter ergänzen.'); await box.getByRole('button', { name: 'Auftrag senden' }).click();
+  await page.locator('.ru-rueck-form').waitFor({ state: 'detached' });
+  assert.match(calls.filter((c) => c.aktion === 'schule_rueckmeldung_geben').pop().daten.text, /^Regel-Universum · Tafel einheiten · Maßeinheiten · Feld ganze Tafel · Vorschlag: /);
+  await page.goto(origin + '/#/regeln'); await page.locator('.ru-lehrer').waitFor();
+  assert.equal(await page.locator('.ru-l-abschnitt', { hasText: 'Tafeln zum Nachschlagen' }).locator('.ru-lz').count(), 9);
+});
+
+test('RU Nachbesserung: Daten laden nicht – kindgerechte Meldung mit „Noch einmal versuchen“, danach das Universum', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' });
+  await page.setViewportSize({ width: 400, height: 860 });
+  let n = 0;
+  await page.route('**/daten/regeln-universum.json*', (r) => (++n === 1 ? r.fulfill({ status: 503, body: 'weg' }) : r.continue()));
+  await page.goto(origin + '/#/regeln/1');
+  await page.locator('.ru-fehler').getByText('Das Regel-Universum lädt gerade nicht.').waitFor();
+  assert.equal(await page.locator('.lr-menue').count() > 0, true, 'Menü der Kinderseite bleibt');
+  await ruBild(page, 'fehler-laden-400-dunkel');
+  await page.getByRole('button', { name: 'Noch einmal versuchen' }).click();
+  await page.locator('.ru-universum').waitFor(); assert.equal(n, 2);
+});
+
+// Werkstatt 1093: Service Worker im Node-vm – Matrix Pfadart × Antwort × Cache. Erwartung: Ersatz aus dem Cache bei HTTP-Fehler nur für daten/ und nur bei 5xx;
+// 404/410 löschen den Eintrag (nur daten/); Hülle und karte/ wie vor 0.95.0 (HTTP-Fehler durchreichen, Cache unberührt); Netzabbruch → Cache; API außerhalb unberührt.
+function ruSwLaden() {
+  const vm = require('node:vm');
+  const quelle = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+  const hoerer = {}, gespeichert = new Map(); let netz = null;
+  const schl = (rq) => (typeof rq === 'string' ? rq : rq.url);
+  const cache = { put: async (rq, r) => { gespeichert.set(schl(rq), r); }, match: async (rq) => gespeichert.get(schl(rq)), delete: async (rq) => gespeichert.delete(schl(rq)), addAll: async () => {} };
+  const ctx = { self: { registration: { scope: 'https://x.test/app/' }, addEventListener: (n, f) => { hoerer[n] = f; } }, caches: { open: async () => cache, keys: async () => [] }, URL,
+    Request: class { constructor(u) { this.url = String(u); } }, Response: { error: () => ({ name: 'Response.error' }) }, fetch: (...a) => netz(...a) };
+  vm.runInNewContext(quelle + ';self.__HUELLE = HUELLE;', ctx);
+  const abruf = async (url, antwort) => {
+    netz = async () => { if (antwort === 'abbruch') throw new TypeError('Failed to fetch'); return { ok: antwort === 200, status: antwort, name: 'netz-' + antwort, clone() { return { name: 'gespeichert' }; } }; };
+    let p = null; const w = []; hoerer.fetch({ request: { url, method: 'GET', mode: 'cors' }, respondWith: (x) => { p = x; }, waitUntil: (x) => w.push(x) });
+    if (!p) return 'nicht bearbeitet'; const r = await p; await Promise.all(w); return r.name;
+  };
+  return { quelle, huelle: ctx.self.__HUELLE, gespeichert, abruf };
+}
+
+test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/404/410/Netzabbruch × mit/ohne Cache', async () => {
+  const { quelle, huelle } = ruSwLaden();
+  assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.96.0') && huelle.includes('./lernen-regeln.css?v=0.96.0'));
+  assert.match(quelle, /'v\d+'/);
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.96.0', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
+  const soll = (art, antwort, mitCache) => {
+    if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
+    if (antwort === 200) return ['netz-200', true];
+    if (antwort === 'abbruch') return [mitCache ? 'gespeichert' : 'Response.error', mitCache];
+    if (art === 'daten' && antwort === 503) return [mitCache ? 'gespeichert' : 'netz-503', mitCache];
+    if (art === 'daten') return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg
+    return ['netz-' + antwort, mitCache]; // Hülle, karte/: wie vor 0.95.0
+  };
+  let faelle = 0;
+  for (const [art, url] of Object.entries(PFADE)) for (const antwort of [200, 503, 404, 410, 'abbruch']) for (const mitCache of [true, false]) {
+    const sw = ruSwLaden(); if (mitCache) sw.gespeichert.set(url, { name: 'gespeichert' });
+    const [antwortSoll, drin] = soll(art, antwort, mitCache);
+    assert.equal(await sw.abruf(url, antwort), antwortSoll, `${art} ${antwort} ${mitCache ? 'mit' : 'ohne'} Cache`);
+    assert.equal(sw.gespeichert.has(url), drin, `${art} ${antwort} ${mitCache ? 'mit' : 'ohne'} Cache: Eintrag`);
+    faelle++;
+  }
+  assert.equal(faelle, 40);
+  // Entfernte Datei (404) → Eintrag weg; wiederhergestellt (200) → wieder gefüllt; danach 503 → gespeicherte Fassung
+  const sw = ruSwLaden();
+  assert.equal(await sw.abruf(PFADE.daten, 200), 'netz-200'); assert.ok(sw.gespeichert.has(PFADE.daten));
+  assert.equal(await sw.abruf(PFADE.daten, 410), 'netz-410'); assert.ok(!sw.gespeichert.has(PFADE.daten));
+  assert.equal(await sw.abruf(PFADE.daten, 503), 'netz-503');
+  assert.equal(await sw.abruf(PFADE.daten, 200), 'netz-200'); assert.ok(sw.gespeichert.has(PFADE.daten));
+  assert.equal(await sw.abruf(PFADE.daten, 503), 'gespeichert');
+});
+
+test('RU Nachbesserung: echter Service Worker im Browser – Regel-Daten 200 gespeichert, 503 aus dem Cache, 404 Eintrag weg und Fehlermeldung, wieder 200', async (t) => {
+  const context = await browser.newContext({ viewport: { width: 400, height: 860 } }); // ohne serviceWorkers: 'block'
+  t.after(async () => { ruDatenStatus = 0; await context.close(); });
+  await context.addInitScript(() => { localStorage.setItem('ks_token', 'synthetic-test-session'); localStorage.setItem('lern.gestaltung', 'nacht'); });
+  await context.route('https://cdnjs.cloudflare.com/**', (r) => r.abort());
+  await context.route('**/functions/v1/**', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: {} }) }));
+  const page = await context.newPage(); const fehler = []; page.on('pageerror', (e) => fehler.push(e.message));
+  ruDatenAbrufe.length = 0; ruDatenStatus = 200;
+  await page.goto(origin + '/#/regeln');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  const imCache = () => page.evaluate(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); if ((await c.keys()).some((r) => r.url.includes('regeln-universum.json'))) return true; } return false; });
+  const oeffnen = async () => { await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller); await page.goto(origin + '/#/regeln/kind'); };
+  await oeffnen(); await page.locator('.ru-universum').waitFor();
+  assert.equal(await imCache(), true, '200: beim ersten Öffnen gespeichert');
+  ruDatenStatus = 503; await oeffnen(); await page.locator('.ru-universum').waitFor();
+  assert.equal(ruDatenAbrufe.at(-1), 503, 'Server lieferte 503'); assert.equal(await imCache(), true);
+  ruDatenStatus = 404; await oeffnen(); await page.locator('.ru-fehler').waitFor();
+  assert.equal(ruDatenAbrufe.at(-1), 404); assert.equal(await imCache(), false, '404: Eintrag gelöscht');
+  ruDatenStatus = 200; await page.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.locator('.ru-universum').waitFor();
+  assert.equal(await imCache(), true, 'wiederhergestellt: wieder gespeichert');
+  assert.deepEqual(fehler, []);
+});
+
+// ---------- Karte: Länder ohne Thema zeigen Flagge (in Farbe) und Hauptstadt; Doppelklick/Doppeltipp auf ein Land mit Thema führt in die Land-Ebene ----------
+test('Karte: Land ohne Thema – farbige Flagge, Hauptstadt, „noch kein Thema“ (Beschriftung und Infofeld), kleiner, ohne Abzeichen, überdeckt keine Pins mit Thema', async (t) => {
+  for (const [b, h] of [[1280, 800], [400, 860]]) {
+    const { page } = await rkOeffnen(t, b, h);
+    const pt = page.locator('.rk-pin[data-id="PT"]'); await pt.waitFor();
+    assert.equal(await pt.getAttribute('aria-label'), 'Portugal, Hauptstadt Lissabon, noch kein Thema');
+    assert.ok(await pt.evaluate((e) => e.classList.contains('rk-pin-ohne') && !e.classList.contains('rk-pin-flug')));
+    assert.equal(await pt.locator('.rk-marke').count(), 0, 'ohne Abzeichen');
+    assert.equal(await pt.locator('image').evaluate((e) => getComputedStyle(e).filter), 'none', 'Flagge in Farbe');
+    const [ro, rm] = [await pt.locator('.rk-kopfring').boundingBox(), await page.locator('.rk-pin[data-id="ES"] .rk-kopfring').boundingBox()]; assert.ok(ro.width < rm.width - 4, `kleiner (${ro.width} / ${rm.width})`);
+    if (b >= 1100) assert.equal(await pt.locator('.rk-phs').textContent(), 'Lissabon', 'Hauptstadt als Text, wo Platz ist');
+    assert.ok(await page.locator('.rk-pin-ohne .rk-phs').count() >= (b >= 1100 ? 10 : 3), 'viele Hauptstädte ohne Thema beschriftet');
+    // Pins mit Thema haben Vorrang: kein Kopf ohne Thema liegt auf einem Kopf mit Thema
+    const mit = await rkKasten(page.locator('.rk-pin-flug .rk-kopfring')); const ohne = await rkKasten(page.locator('.rk-pin-ohne .rk-kopfring'));
+    for (const o of ohne) for (const m of mit) assert.ok(!rkUeber(o, m, 1), `${b}: ${o.n} auf ${m.n}`);
+    // Algerien (Thema in Afrika) auf der Europa-Karte: nicht „noch kein Thema“, sondern Hinweis auf den Kontinent
+    assert.match(await page.locator('.rk-pin[data-id="DZ"]').getAttribute('aria-label'), /^Algerien, Hauptstadt Algier, Thema auf dem Kontinent Afrika$/);
+    await pt.dispatchEvent('click'); const bl = page.locator(b >= 1100 ? '.rk-seite-blatt' : '.rk-blatt:not([hidden])'); await bl.waitFor();
+    assert.match(await bl.innerText(), /LAND[\s\S]*Portugal[\s\S]*Hauptstadt: Lissabon[\s\S]*Hier gibt es noch kein Thema\./);
+    assert.equal(await bl.locator('.rk-plakette').count(), 1, 'Flagge im Infofeld'); assert.equal(await bl.getByRole('button', { name: /Städte in/ }).count(), 0);
+    await page.locator('.rk-pin[data-id="PT"]').dispatchEvent('click'); await page.locator('.rk-pin[data-id="PT"]').dispatchEvent('click'); await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => document.querySelector('.rk')._z.ebene), 'kontinent', 'Doppelklick ohne Thema bleibt auf dem Kontinent');
+    await page.locator('.rk-pin[data-id="DZ"]').dispatchEvent('click'); await bl.getByRole('button', { name: 'Zu Algerien ›' }).click(); await page.locator('.rk-pfad-teil.an', { hasText: 'Afrika' }).waitFor();
+    // Land-Ebene: Nachbarn ohne Thema nur angedeutet (nicht antippbar, ohne Schild)
+    await page.locator('.rk-pfad-teil').first().click(); await page.locator('.rk-kname', { hasText: 'EUROPA' }).dispatchEvent('click'); await page.locator('.rk-pin[data-id="IT"]').waitFor();
+    await page.locator('.rk-pin[data-id="IT"]').dblclick(); await page.locator('.rk-st-hier').waitFor(); await page.waitForTimeout(600);
+    assert.equal(await page.locator('.rk-pin-angedeutet .rk-pland').count(), 0); assert.equal(await page.locator('.rk-pin-angedeutet[role="button"]').count(), 0);
+  }
+});
+
+test('Karte: Doppelklick auf ein Land mit Thema führt in die Land-Ebene, Einfachklick öffnet das Infofeld, gesperrt kein Durchgriff, Tastatur zweimal Enter', async (t) => {
+  const ebene = (page) => page.evaluate(() => document.querySelector('.rk')._z.ebene);
+  for (const [b, h] of [[1280, 800], [400, 860]]) {
+    const { page } = await rkOeffnen(t, b, h); const bl = page.locator(b >= 1100 ? '.rk-seite-blatt' : '.rk-blatt:not([hidden])');
+    // Einfachklick: Infofeld, bleibt auf dem Kontinent
+    await page.locator('.rk-pin[data-id="CH"]').click(); await bl.waitFor(); await page.waitForTimeout(600);
+    assert.equal(await ebene(page), 'kontinent'); assert.match(await bl.innerText(), /Schweiz/);
+    assert.equal(await page.locator('.rk-pin[data-id="CH"]').getAttribute('aria-description'), 'Zweimal antippen oder zweimal Enter: Städte ansehen');
+    // Doppelklick: Land-Ebene mit Route
+    await page.locator('.rk-pin[data-id="IT"]').dblclick(); await page.locator('.rk-st-hier').waitFor();
+    assert.equal(await ebene(page), 'land'); assert.equal(await page.evaluate(() => document.querySelector('.rk')._z.land), 'IT');
+    assert.equal(await page.locator('.rk-stadt').count(), 13);
+    // Doppelklick auf die Landfläche (Deutschland, zwei Klicks kurz nacheinander) ebenso
+    const zurueck = async () => { await page.locator(b <= 760 ? '.rk-pfad-kurz' : '.rk-pfad-teil:has-text("Europa")').click(); await page.locator('.rk-pin[data-id="IT"]').waitFor(); await page.waitForTimeout(500); };
+    await zurueck(); await page.locator('.rk-land[data-id="DE"]').dispatchEvent('click'); await page.locator('.rk-land[data-id="DE"]').dispatchEvent('click');
+    await page.locator('.rk-stadt').first().waitFor(); assert.equal(await page.evaluate(() => document.querySelector('.rk')._z.land), 'DE', 'Landfläche');
+    // Tastatur: Enter → Infofeld (Fokus bleibt am Pin), zweites Enter → hinein
+    await zurueck();
+    await page.locator('.rk-pin[data-id="CH"]').waitFor(); await page.waitForTimeout(500);
+    await page.locator('.rk-pin[data-id="CH"]').focus(); await page.keyboard.press('Enter'); await bl.waitFor(); await page.waitForTimeout(600);
+    assert.equal(await ebene(page), 'kontinent', 'erstes Enter: Infofeld');
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-id')), 'CH', 'Fokus bleibt am Pin');
+    await page.keyboard.press('Enter'); await page.locator('.rk-stadt').first().waitFor(); assert.equal(await ebene(page), 'land', 'zweites Enter: hinein');
+    assert.equal(await page.evaluate(() => document.querySelector('.rk')._z.land), 'CH');
+  }
+  // gesperrt (ohne Plan, Klasse): Doppelklick öffnet nur das Infofeld
+  const { page } = await rkOeffnen(t, 1280, 800, { lage: 'kl5' });
+  await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click(); await page.locator('.rk-kname', { hasText: 'AFRIKA' }).dispatchEvent('click'); await page.locator('.rk-pfad-teil.an', { hasText: 'Afrika' }).waitFor(); await page.waitForTimeout(300);
+  const kb = await page.locator('.rk-karte').boundingBox();
+  const id = await page.locator('.rk-pin-gesperrt').evaluateAll((ps, k0) => ps.map((p) => [p.getAttribute('data-id'), p.querySelector('.rk-kopfring').getBoundingClientRect()])
+    .find(([, r]) => r.left > k0.x + 80 && r.right < k0.x + k0.width - 80 && r.top > k0.y + 40 && r.bottom < k0.y + k0.height - 40)[0], kb);
+  assert.equal(await page.locator(`.rk-pin[data-id="${id}"]`).getAttribute('aria-description'), null);
+  const r0 = await page.locator(`.rk-pin[data-id="${id}"] .rk-kopfring`).boundingBox(); await page.mouse.dblclick(r0.x + r0.width / 2, r0.y + r0.height / 2); await page.locator('.rk-seite-blatt').waitFor(); await page.waitForTimeout(600);
+  assert.equal(await ebene(page), 'kontinent', 'gesperrt: kein Durchgriff'); assert.match(await page.locator('.rk-seite-blatt').innerText(), /🔒/);
+  await page.locator(`.rk-pin[data-id="${id}"]`).focus(); await page.keyboard.press('Enter'); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
+  assert.equal(await ebene(page), 'kontinent', 'gesperrt: auch zweimal Enter nicht');
+});
+
+test('Karte: Doppeltipp (Touch) auf ein Land mit Thema führt in die Land-Ebene, einfacher Tipp öffnet das Infofeld, kein Seitenzoom', async (t) => {
+  const { page } = await rkOeffnen(t, 400, 860, { touch: true });
+  const ebene = () => page.evaluate(() => document.querySelector('.rk')._z.ebene);
+  assert.equal(await page.locator('.rk-rahmen').evaluate((e) => getComputedStyle(e).touchAction), 'none', 'Karte fängt Doppeltipp-Zoom ab');
+  const mitte = async (id) => { const r = await page.locator(`.rk-pin[data-id="${id}"] .rk-kopfring`).boundingBox(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; };
+  let p = await mitte('CH'); await page.touchscreen.tap(p.x, p.y); await page.locator('.rk-blatt:not([hidden])').waitFor(); await page.waitForTimeout(600);
+  assert.equal(await ebene(), 'kontinent', 'ein Tipp: Infofeld');
+  p = await mitte('IT'); await page.touchscreen.tap(p.x, p.y); await page.waitForTimeout(80); await page.touchscreen.tap(p.x, p.y);
+  await page.locator('.rk-st-hier').waitFor(); assert.equal(await ebene(), 'land'); assert.equal(await page.evaluate(() => document.querySelector('.rk')._z.land), 'IT');
+  assert.equal(await page.evaluate(() => (window.visualViewport ? visualViewport.scale : 1)), 1, 'Seite nicht gezoomt');
+});
+
+// ---------- Karte: themenlose Länder und Doppelklick – Bilder vorher/nachher (nur mit KARTE_BILDER=vorher|nachher) ----------
+test('Karte-Bilder: Kontinent und Land bei 400 px hell/dunkel und 1280 px hell', { skip: !process.env.KARTE_BILDER }, async (t) => {
+  const ziel = path.join(root, 'inhalte/pruefung/karte/bilder'); fs.mkdirSync(ziel, { recursive: true }); const art = process.env.KARTE_BILDER;
+  for (const [b, h, g] of [[400, 860, 'tag'], [400, 860, 'nacht'], [1280, 800, 'tag']]) {
+    const { page } = await rkOeffnen(t, b, h, { gestaltung: g }); await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(ziel, `${art}-kontinent-${b}-${g === 'tag' ? 'hell' : 'dunkel'}.jpg`), type: 'jpeg', quality: 80 });
+    await page.locator('.rk-pin[data-id="IT"]').click(); await page.locator(b >= 1100 ? '.rk-seite-blatt' : '.rk-blatt:not([hidden])').getByRole('button', { name: 'Städte in Italien ansehen ›' }).click();
+    await page.locator('.rk-st-hier').waitFor(); await page.waitForTimeout(700);
+    await page.screenshot({ path: path.join(ziel, `${art}-land-${b}-${g === 'tag' ? 'hell' : 'dunkel'}.jpg`), type: 'jpeg', quality: 80 });
+  }
+  // Regel-Universum in der Karte: Welt-Ebene je Ansicht
+  for (const [b, h, g] of [[400, 860, 'tag'], [400, 860, 'nacht'], [1280, 800, 'tag'], [1280, 800, 'nacht']]) {
+    const { page } = await rkOeffnen(t, b, h, { gestaltung: g }); await page.waitForTimeout(400);
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click(); await page.locator('.rk-kname').first().waitFor(); await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(ziel, `${art}-welt-${b}-${g === 'tag' ? 'hell' : 'dunkel'}.jpg`), type: 'jpeg', quality: 80 });
+    if (b === 1280) { await page.locator('.rk-kname', { hasText: 'EUROPA' }).dispatchEvent('click'); await page.locator('.rk-pin[data-id="IT"]').waitFor(); await page.waitForTimeout(400);
+      await page.screenshot({ path: path.join(ziel, `${art}-kontinent-${b}-${g === 'tag' ? 'hell' : 'dunkel'}.jpg`), type: 'jpeg', quality: 80 }); }
+  }
+  // Vorschlag gesperrt/wartend mit Thema: Klasse-8-Lage (Europa, Deutschland wartet) und Klasse-5-Lage (Afrika, alles gesperrt)
+  for (const [lage, kont] of [['kl8', null], ['kl5', 'AFRIKA']]) for (const [b, h] of [[400, 860], [1280, 800]]) {
+    const { page } = await rkOeffnen(t, b, h, { lage }); await page.waitForTimeout(300);
+    if (kont) { await page.locator('.rk-pfad-teil').first().click(); await page.locator('.rk-kname', { hasText: kont }).dispatchEvent('click'); await page.locator('.rk-pfad-teil.an', { hasText: 'Afrika' }).waitFor(); await page.waitForTimeout(400); }
+    await page.screenshot({ path: path.join(ziel, `${art}-gesperrt-${lage}-${b}-hell.jpg`), type: 'jpeg', quality: 80 });
+  }
+});
+
+// ---------- Tabellen am Handy: keine Buchstaben-/Ziffern-Umbrüche, breite Tabellen rollen nur in sich (eigener Rollbereich) ----------
+const TAB_BREIT = { typ: 'tabelle', kopf: ['Ziffer', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'], zeilen: [['Treffer', 'ja', 'ja', 'ja', 'nein', 'nein', 'nein', 'nein', 'ja', 'nein', 'nein'], ['Anzahl', '12', '120', '1 200', '12 000', '3', '45', '678', '9', '10', '11']] };
+const TAB_SCHMAL = { typ: 'tabelle', kopf: ['x', 'y'], zeilen: [['1', '2'], ['3', '?']] };
+const tabSeite = async (t, grafik, gestaltung = 'tag') => {
+  const { page } = await setup(t, { gestaltung, rolle: 'kind', anpassen: (a, e) => (a === 'schule_einheit_lesen' && e ? { ...e, inhalt: { ...e.inhalt, etappen: [ETAPPEN[0]] },
+    uebungen: [{ id: 11, lernziel: 'stellenwert', antworttyp: 'zahl', frage: { text: 'Lies die Tabelle.', grafik }, tipp: 'Tipp.' }], stand: [{ lernziel: 'stellenwert', pflicht: true, status: 'offen' }] } : e) });
+  await page.setViewportSize({ width: 400, height: 860 }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.locator('.lr-bordkarte .lr-tafel').waitFor(); await page.waitForTimeout(250);
+  return page; };
+const tabZeilen = (page) => page.locator('.lr-bordkarte .lr-tafel').evaluate((tb) => [...tb.querySelectorAll('th,td')].map((c) => { const rg = document.createRange(); rg.selectNodeContents(c); const tops = new Set();
+  for (const q of rg.getClientRects()) if (q.width) tops.add(Math.round(q.top / 4)); return [c.textContent.trim(), tops.size]; }));
+
+test('Tabelle 400 px: breite Tabelle – Seite rollt nicht, eigener Rollbereich (Tastatur, aria), Zahlen einzeilig, letzte Spalte erreichbar; schmale Tabelle unverändert', async (t) => {
+  for (const g of ['tag', 'nacht']) {
+    const page = await tabSeite(t, TAB_BREIT, g);
+    assert.ok(await ohneQuerrollen(page), `${g}: Seite rollt nicht seitlich`);
+    const roll = page.locator('.lr-bordkarte .lr-tafel-roll');
+    assert.equal(await roll.getAttribute('role'), 'region'); assert.equal(await roll.getAttribute('tabindex'), '0'); assert.equal(await roll.getAttribute('aria-label'), 'Tabelle, seitlich rollbar');
+    assert.ok(await roll.evaluate((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'auto'), 'Tabelle rollt in sich');
+    assert.ok(await page.locator('.lr-bild-tabelle.eng.rollt.schatten-r').count() === 1, 'erst enger, dann rollen; Schatten rechts');
+    assert.ok(await page.locator('.lr-tafel-hinweis:not([hidden])').isVisible(), 'Hinweis sichtbar');
+    for (const [txt, n] of await tabZeilen(page)) if (/\d/.test(txt) || txt.length <= 14) assert.equal(n, 1, `${g}: „${txt}“ in ${n} Zeilen`);
+    // Tastatur: fokussieren und rollen, bis die letzte Spalte im Bild ist
+    await roll.focus(); for (let i = 0; i < 12; i++) await page.keyboard.press('ArrowRight'); await page.waitForTimeout(200);
+    const [r, z] = [await roll.boundingBox(), await page.locator('.lr-bordkarte .lr-tafel tr').first().locator('th,td').last().boundingBox()];
+    assert.ok(z.x + z.width <= r.x + r.width + 1 && z.x >= r.x - 1, `${g}: letzte Spalte erreichbar (${z.x}+${z.width} / ${r.x}+${r.width})`);
+    assert.equal(await page.locator('.lr-bild-tabelle.schatten-l').count(), 1, 'Schatten links nach dem Rollen');
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.screenshot({ path: path.join(root, `test-results/tabelle-breit-400-${g}.png`) });
+  }
+  const page = await tabSeite(t, TAB_SCHMAL);
+  const st = await page.locator('.lr-bordkarte .lr-tafel').evaluate((tb) => ({ fs: getComputedStyle(tb).fontSize, pad: getComputedStyle(tb.querySelector('td')).padding, kasten: tb.closest('.lr-bild-tabelle').className, tab: tb.parentElement.getAttribute('tabindex') }));
+  assert.deepEqual(st, { fs: '15.2px', pad: '6px 12px', kasten: 'lr-bild lr-bild-tabelle', tab: null }, 'schmale Tabelle wie bisher');
+  assert.ok(await page.locator('.lr-tafel-hinweis').isHidden());
+});
+
+// ---------- Abflugtafel abgeschaltet: was nur auf der Tafel stand und sichtbar bleiben muss (Geschenk), steht auf der Karte ----------
+test('Abflugtafel aus: Geschenk-Hinweis („Geschenk für deine Landungen“) auf der Reisekarte, „Super ›“ schließt ihn; ohne Karte Rückfall Tafel mit Menü „Abflugtafel“', async (t) => {
+  for (const [b, h] of [[400, 860], [1280, 800]]) {
+    const { page } = await rkOeffnen(t, b, h, { basis: (aktion, e) => (aktion === 'schule_konto' && e ? { ...structuredClone(e), landung_nachbuchung: { etappen: 25, sterne: 1620, am: '2026-11-22T12:00:00Z' } } : e) });
+    const k = page.locator(`${b >= 1100 ? '.rk-seite' : '.rk-schwebe'} .lr-fp-geschenk`); await k.waitFor();
+    assert.match(await k.innerText(), /★ Geschenk für deine Landungen[\s\S]*\+1.620 ★ Landungs-Bonus/);
+    assert.ok(await ohneQuerrollen(page));
+    await page.screenshot({ path: path.join(root, `test-results/tafel-aus-geschenk-${b}.png`) });
+    await k.getByRole('button', { name: 'Super ›' }).click(); await page.waitForTimeout(200); assert.equal(await page.locator('.lr-fp-geschenk').count(), 0);
+  }
+  const alt = rkServer({ karte: false }); const { page: p2 } = await setup(t, { gestaltung: 'tag', anpassen: alt.anpassen }); await p2.goto(origin + '/#/reise/1'); await p2.locator('.lr-abflugtafel').waitFor();
+  assert.equal(await p2.locator('.lr-blatt-liste a').first().textContent(), 'Abflugtafel', 'ohne Karte heißt die Startseite weiter Abflugtafel');
+});
+
+// ---------- Regel-Universum schwebt in der Reisekarte (Welt, Kontinent, Land), Textlink daneben; Tafel-Rückfall mit Link ----------
+test('Karte: Regel-Universum schwebt auf allen Ebenen, verdeckt keine Pins/Haltestellen der Route und keine Bedienelemente, führt zu #/regeln; reduzierte Bewegung ohne Kreisen', async (t) => {
+  for (const [b, h] of [[400, 860], [1280, 800]]) {
+    const { page } = await rkOeffnen(t, b, h); const u = page.locator('.rk-karte .rk-universum');
+    const pruefen = async (ebene, sel) => {
+      await page.waitForTimeout(500); await u.waitFor();
+      assert.equal(await u.getAttribute('href'), '#/regeln/1'); assert.equal(await u.getAttribute('aria-label'), 'Zum Regel-Universum');
+      const ub = await u.boundingBox(); assert.ok(ub.width >= 44 && ub.height >= 44, `${b} ${ebene}: Trefferfläche ${ub.width}×${ub.height}`);
+      const kb = await page.locator('.rk-karte').boundingBox(); assert.ok(ub.x >= kb.x && ub.y >= kb.y && ub.x + ub.width <= kb.x + kb.width && ub.y + ub.height <= kb.y + kb.height, `${b} ${ebene}: in der Karte`);
+      const [uk] = await rkKasten(u); const andere = await rkKasten(page.locator(`${sel}, .rk-zoom button, .rk-quelle, .rk-schwebe > *, .rk-legende:not([hidden])`));
+      for (const x of andere) { if (rkUeber(uk, x, 1)) await page.screenshot({ path: path.join(root, `test-results/uni-fehler-${b}-${ebene}.png`) }); assert.ok(!rkUeber(uk, x, 1), `${b} ${ebene}: Universum überdeckt ${x.n} ${JSON.stringify([uk, x])} Ecke ${await u.getAttribute('data-ecke')}`); }
+      return ub; };
+    const k0 = await pruefen('Kontinent', '.rk-pin-flug .rk-kopfring, .rk-pin-flug .rk-pland');
+    // fest am Rahmen: Verschieben der Karte bewegt das Universum nicht
+    const kb = await page.locator('.rk-rahmen').boundingBox(); await page.mouse.move(kb.x + kb.width / 2, kb.y + kb.height / 3); await page.mouse.down(); await page.mouse.move(kb.x + kb.width / 2 + 60, kb.y + kb.height / 3 + 40, { steps: 5 }); await page.mouse.up();
+    await page.waitForTimeout(300); const k1 = await u.boundingBox(); assert.ok(Math.abs(k1.x - k0.x) < 1 && Math.abs(k1.y - k0.y) < 1, 'nicht mitgeschoben');
+    await page.locator('.rk-pin[data-id="IT"]').dblclick(); await page.locator('.rk-st-hier').waitFor();
+    await pruefen('Land', '.rk-st-g .rk-stadt, .rk-st-name, .rk-pin-flug .rk-kopfring');
+    if (b <= 760) { await page.locator('.rk-pfad-kurz').click(); await page.locator('.rk-pfad-teil.an', { hasText: 'Europa' }).waitFor(); }
+    await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click(); await page.locator('.rk-kname').first().waitFor();
+    await pruefen('Welt', '.rk-kname, .rk-kzahl');
+    // Textlink: Rechner rechte Spalte, Handy in der Startkarte bei „Mein Schuljahr“
+    assert.equal(await page.locator(`${b >= 1100 ? '.rk-seite' : '.rk-schwebe'} .rk-ru-link`).getAttribute('href'), '#/regeln/1');
+    await u.click(); await page.waitForURL(/#\/regeln\/1$/);
+  }
+  // reduzierte Bewegung: kein Kreisen
+  const { page } = await rkOeffnen(t, 400, 860); await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await page.locator('.rk-uni-b1').evaluate((e) => getComputedStyle(e).animationName), 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' }); assert.equal(await page.locator('.rk-uni-b1').evaluate((e) => getComputedStyle(e).animationName), 'rk-uni-dreh');
+  // Rückfall Tafel (ohne Karte): Link zum Regel-Universum
+  const alt = rkServer({ karte: false }); const { page: p2 } = await setup(t, { gestaltung: 'tag', anpassen: alt.anpassen }); await p2.goto(origin + '/#/reise/1'); await p2.locator('.lr-abflugtafel').waitFor();
+  assert.equal(await p2.locator('.lr-ru-link').getAttribute('href'), '#/regeln/1');
+});
+
+// ---------- Menü verkürzt: Reisekarte · Regel-Universum (mit Merkheft) · Mein Weg (mit Reisepass) · Ansicht ----------
+test('Menü verkürzt: vier Einträge; Merkheft als Reiter im Regel-Universum, Reisepass als Reiter in „Mein Weg“; alte Routen landen richtig; Reiter per Tastatur (400 hell)', async (t) => {
+  const bilder = path.join(root, 'inhalte/pruefung/menue/bilder'); fs.mkdirSync(bilder, { recursive: true });
+  const { page } = await rkOeffnen(t, 400, 860);
+  await page.getByRole('button', { name: 'Menü', exact: true }).first().click(); const liste = page.locator('dialog.lr-blatt[open] .lr-blatt-liste'); await liste.waitFor();
+  assert.deepEqual((await liste.locator('a, button:not(.lr-blatt-zu)').allInnerTexts()).map((x) => x.trim()), ['Reisekarte', 'Regel-Universum', 'Mein Weg', 'Dunkle Ansicht']);
+  await page.screenshot({ path: path.join(bilder, 'menue-400-hell.jpg'), type: 'jpeg', quality: 80 });
+  await liste.getByRole('button', { name: 'Schließen' }).click();
+  // Merkheft: alte Route gilt, Reiter „Mein Merkheft“ im Regel-Universum, Menü markiert „Regel-Universum“
+  await page.goto(origin + '/#/merkheft/1'); const ruR = page.locator('.lr-ru-reiter'); await ruR.waitFor(); await page.locator('.lr-merkliste').waitFor();
+  assert.deepEqual(await ruR.locator('a').allInnerTexts(), ['Regel-Universum', 'Mein Merkheft']); assert.equal(await ruR.locator('a.on').innerText(), 'Mein Merkheft');
+  assert.equal(await page.locator('.lr-blatt-liste a.on').textContent(), 'Regel-Universum');
+  await page.screenshot({ path: path.join(bilder, 'merkheft-im-universum-400-hell.jpg'), type: 'jpeg', quality: 80 });
+  await ruR.getByRole('link', { name: 'Regel-Universum' }).focus(); await page.keyboard.press('Enter'); await page.waitForURL(/#\/regeln\/1$/);
+  const ein = page.locator('.ru-kopf .ru-merkheft-link'); await ein.waitFor(); assert.equal(await ein.getAttribute('href'), '#/merkheft/1');
+  await page.waitForTimeout(300); await page.screenshot({ path: path.join(bilder, 'universum-mit-merkheft-einstieg-400-hell.jpg'), type: 'jpeg', quality: 80 });
+  await ein.focus(); await page.keyboard.press('Enter'); await page.waitForURL(/#\/merkheft\/1$/); await page.locator('.lr-merkliste').waitFor();
+  // Reisepass: alte Route gilt, als Reiter von „Mein Weg“; Menü markiert „Mein Weg“
+  await page.goto(origin + '/#/reisepass/1'); const wr = page.locator('.lr-weg-reiter'); await wr.waitFor(); await page.locator('.lr-stats-box').waitFor();
+  assert.deepEqual(await wr.locator('a').allInnerTexts(), ['Stand', 'Kontinente', 'Reisepass']); assert.equal(await wr.locator('a.on').innerText(), 'Reisepass');
+  assert.equal(await page.locator('.lr-blatt-liste a.on').textContent(), 'Mein Weg');
+  await page.screenshot({ path: path.join(bilder, 'reisepass-in-mein-weg-400-hell.jpg'), type: 'jpeg', quality: 80 });
+  await wr.getByRole('link', { name: 'Stand' }).focus(); await page.keyboard.press('Enter'); await page.waitForURL(/#\/weg\/1-stand$/);
+  await page.locator('.lr-weg-reiter a.on', { hasText: 'Stand' }).waitFor();
+  await page.locator('.lr-weg-reiter').getByRole('link', { name: 'Reisepass' }).focus(); await page.keyboard.press('Enter'); await page.waitForURL(/#\/reisepass\/1$/); await page.locator('.lr-stats-box').waitFor();
+  // ★-Chip der Karte führt weiter zum Reisepass; alter Reiter „Karte“ → Startseite
+  await page.goto(origin + '/#/weg/1-karte'); await page.waitForURL(/#\/reise\/1$/); await page.locator('.rk .rk-pin').first().waitFor();
+  assert.equal(await page.locator('.rk-stern').getAttribute('href'), '#/reisepass/1');
+});
+
+// Teil 1 (0.96.0): Die Karte bleibt, wie sie war (Entscheidung des Nutzers) – nur die Rolle des SVG ist berichtigt; „Was kommt wann wieder?“ im Menü; „Knobeln des Tages“ abgeschaltet
+test('Teil 1: Reisekarte ohne zusätzliche Leiste; Karte als Gruppe mit einzeln bedienbaren Pins; „Was kommt wann wieder?“ im Menü; kein „Knobeln des Tages“; alte Routen leiten weiter', async (t) => {
+  const knobelTag = (aktion, e) => { if (aktion !== 'schule_konto' || !e) return e; const x = structuredClone(e); x.knobel_tag = { ...zeig(AUFG[501]), einheit_id: 1, stadt: 'Rom', etappe: 'Welchen Wert hat eine Ziffer?' }; return x; };
+  for (const [b, h, g] of [[390, 844, 'tag'], [1280, 800, 'tag'], [390, 844, 'nacht']]) {
+    const { page } = await rkOeffnen(t, b, h, { basis: knobelTag, gestaltung: g });
+    assert.equal(await page.locator('.lr-abflugtafel, .rk-leiste, .rk-chip').count(), 0, 'keine Tafel, keine Leiste');
+    assert.equal(await page.getByText('Knobeln des Tages', { exact: false }).count(), 0, 'Knobeln des Tages abgeschaltet');
+    assert.equal(await page.locator('.rk-svg').getAttribute('role'), 'group'); assert.equal(await page.locator('.rk-svg').getAttribute('aria-label'), 'Reisekarte');
+    assert.match(await page.getByRole('group', { name: 'Reisekarte' }).ariaSnapshot(), /button "Italien, Hauptstadt Rom, gerade dran[^"]*"/);
+    const pin = page.locator('.rk-pin[data-id="IT"]'); await pin.focus(); assert.equal(await pin.evaluate((e) => e === document.activeElement), true, 'Pin per Tastatur erreichbar');
+    if (process.env.APP3_BILDER) await page.screenshot({ path: path.join(process.env.APP3_BILDER, `karte-${b}-${g === 'nacht' ? 'dunkel' : 'hell'}.png`), fullPage: true });
+    // Menü ≡ → „Was kommt wann wieder?“ (derselbe Text wie unter der Tafel)
+    await page.locator('header.top .rk-menue').click(); const blatt = page.locator('dialog.lr-blatt[open]'); await blatt.waitFor();
+    const wdh = blatt.locator('summary', { hasText: 'Was kommt wann wieder?' }); await wdh.focus(); await page.keyboard.press('Enter');
+    await blatt.getByText('nach 1, 3, 7, 14 und 30 Lerntagen', { exact: false }).waitFor();
+    if (process.env.APP3_BILDER) await page.waitForTimeout(300), await page.screenshot({ path: path.join(process.env.APP3_BILDER, `karte-${b}-${g === 'nacht' ? 'dunkel' : 'hell'}-menue.png`), fullPage: true });
+  }
+  const { page } = await rkOeffnen(t, 390, 844);
+  for (const alt of ['#/weltkarte/1', '#/weg/1-karte']) { await page.goto(origin + '/' + alt); await page.waitForURL(/#\/reise\/1$/); await page.locator('.rk .rk-pin').first().waitFor(); }
+  // Rückfall ohne Kartendaten: Tafel wie bisher, aber ohne Knobeln des Tages
+  const tag = (aktion, e) => { if (aktion !== 'schule_konto' || !e) return e; const x = structuredClone(e); x.knobel_tag = { ...zeig(AUFG[501]), einheit_id: 1, stadt: 'Rom', etappe: 'Welchen Wert hat eine Ziffer?' }; return x; };
+  const { page: p2 } = await setup(t, { gestaltung: 'nacht', anpassen: tag }); p2._ohneKarte = true;
+  await p2.goto(origin + '/#/reise/1'); await p2.locator('.lr-abflugtafel').waitFor();
+  assert.equal(await p2.locator('.lr-knobel-tag').count(), 0, 'auch auf der Rückfall-Tafel kein Knobeln des Tages');
+});
+
+// ---------- Teil 2 (0.96.0) / Teil 1 „Besprochen“: „Was wackelt“ für Eltern/Lehrer – nachgebildete Server-Antworten in der Form von inhalte/plan/wackelt-server.md ----------
+// Der Nachbau folgt dem Server WW-S3 (supabase/migrations/20261206_ww_s3_wackelt.sql): stand 3; offen höchstens 300 (neueste zuerst); Zeitraum nach dem Zeitpunkt
+// des Fehlers (am > jetzt − tage); „erledigt“ nur im Zeitraum und höchstens 200 (zuletzt besprochen zuerst) mit erledigt {art, id (Markierungs-ID), am, tag};
+// auswertung.themen[] nullsicher (Einheit ohne Thema: kein thema_id, offen richtig gezählt) mit besprochen {zuletzt, zuletzt_tag, tage, fehler, neu_seit} aus allen gültigen
+// Markierungen (ohne Zeitraum, ohne 200er-Grenze); mit_tipp immer Boolean; danach_richtig true oder fehlt (Zeitpunkte in danach_richtig_am).
+// schule_fehler_abhaken: Markieren {versuch_ids} → geaendert, geaendert_ids, markierung_ids, uebersprungen [{versuch_id, grund}]; Zurückholen {zurueck: true,
+// markierung_ids} → genau diese noch gültigen Markierungen, sonst übersprungen mit grund „überholt“ / „schon zurückgeholt“ / „nicht gefunden“;
+// {zurueck: true} ohne markierung_ids → Fehler „Zurückholen nur mit markierung_ids“ (alter Weg über versuch_ids entfernt).
+// Zeitzone des Kindes = Zeitzone des Testrechners (der Tag einer Markierung ist ihr Kalendertag dort).
+// vorher: schon besprochene Fehler (Testdaten): Thema 29 zweimal (vor 10 und vor 3 Tagen), Thema 30 einmal vor 9 Tagen (Fehler vor 10 Tagen – außerhalb von 7/14 Tagen).
+// vieleAm(i): Zeitpunkt des i-ten zusätzlichen Fehlers (sonst heute, je eine Minute älter); ohneThema: zwei offene Fehler einer Einheit ohne Thema (thema_id fehlt wie nach jsonb_strip_nulls).
+// st.verderben(r, d): Analyse-Antwort gezielt verderben; st.vorAbhaken/st.nachAbhaken(d): andere Erwachsene nachstellen (vor/nach dem Schreiben auf dem Server).
+// st.abgehakt: has/get/set/delete je Versuch auf den Markierungen (set legt eine neue gültige Markierung an, delete holt die gültige zurück); st.marks: alle Markierungen.
+function wwServer({ leer = false, viele = 0, vorher = true, vieleAm = null, ohneThema = false } = {}) {
+  const heute = new Date(); const zwei = (n) => String(n).padStart(2, '0');
+  const lokTag = (iso) => { const d = new Date(iso); return `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`; };
+  // Urteil 1230/5: „heute 17 Uhr“ lag vor 17 Uhr in der Zukunft und ab etwa 22 Uhr hinter den 300 „vielen“ Fehlern der letzten Stunden – die Tests
+  // hingen an der Uhrzeit (Gegenprüfung lief abends: „1 Thema“). Zeiten von heute liegen jetzt immer kurz vor jetzt (Reihenfolge nach h bleibt), nie in der Zukunft.
+  const zeit = (n, h = 12) => { const d = new Date(heute); d.setDate(d.getDate() - n); d.setHours(h, 0, 0, 0);
+    if (n === 0) { const anf = new Date(heute); anf.setHours(0, 0, 0, 0); return new Date(Math.max(anf.getTime() + h * 1000, heute.getTime() - (24 - h) * 60000)).toISOString(); } // h=17 → vor 7 min
+    return d.toISOString(); };
+  const A = (id, text, wert, extra = {}) => ({ id, antworttyp: 'zahl', frage: { text }, loesung: { wert }, loesungsweg: 'Schritt für Schritt gerechnet.', ...extra });
+  const fb = (kennung, text) => ({ quelle: 'fehlbild', schluessel: 'fb:' + kennung, kennung, text });
+  const basis = [
+    [9001, 0, 29, 'Terme umformen', 31, 'minusklammer', 'Minus vor der Klammer', A(5001, 'Löse: 20 − (x + 4) = 9', 7), { wert: '15' }, fb('fb.minusklammer.nur_erstes_zeichen', 'nur das erste Zeichen in der Klammer gedreht'), { anlauf: 2, erst_antwort: { wert: '13' }, danach_richtig_am: { lernkarte_am: zeit(0, 18) } }],
+    [9002, 1, 29, 'Terme umformen', 31, 'minusklammer', 'Minus vor der Klammer', A(5002, 'Vereinfache: 12 − (4 − a) + 2a', 8), { wert: '9' }, fb('fb.minusklammer.nur_erstes_zeichen', 'nur das erste Zeichen in der Klammer gedreht'), {}],
+    [9003, 1, 30, 'Lineare Gleichungen', 32, 'klammern', 'Gleichungen mit Klammern', A(5003, 'Löse: 3 − (2x − 5) = 0', 4), { wert: '−1' }, fb('fb.minusklammer.nur_erstes_zeichen', 'nur das erste Zeichen in der Klammer gedreht'), { mit_tipp: true }],
+    [9004, 2, 33, 'Satz des Pythagoras', 34, 'seite', 'Fehlende Seite berechnen', A(5004, 'Eine 5 m lange Leiter lehnt an einer Wand. Ihr Fuß steht 1,4 m von der Wand entfernt. Wie hoch reicht sie?', 4.8), { wert: '23,04' }, null, {}],
+    [9005, 3, 33, 'Satz des Pythagoras', 34, 'seite', 'Fehlende Seite berechnen', A(5005, 'Berechne die Länge der Seite b.', 12), { wert: '13,9' }, { quelle: 'grund', schluessel: 'g:komma', grund: 'komma' }, {}],
+    [9006, 4, 24, 'Prozentrechnung', 35, 'grundwert', 'Grundwert berechnen', A(5006, '20 % sind 30 €. Wie viel sind 100 %?', 150), { wert: '6' }, null, { danach_richtig_am: { lernkarte_am: zeit(1, 18) } }],
+    [9007, 5, 30, 'Lineare Gleichungen', 32, 'klammern', 'Gleichungen mit Klammern', A(5007, 'Welche Zeile ist falsch?', null, { antworttyp: 'auswahl', antworten: ['Zeile 1', 'Zeile 2', 'Zeile 3'], loesung: { index: 0 } }), { index: 2 }, null, {}],
+    // früher schon besprochen (vorher)
+    [9010, 4, 29, 'Terme umformen', 31, 'minusklammer', 'Minus vor der Klammer', A(5010, 'Löse: 9 − (x − 1) = 4', 6), { wert: '4' }, null, {}],
+    [9011, 10, 30, 'Lineare Gleichungen', 32, 'klammern', 'Gleichungen mit Klammern', A(5011, 'Löse: 2 − (x + 1) = 0', 1), { wert: '3' }, null, {}],
+    [9012, 12, 29, 'Terme umformen', 31, 'minusklammer', 'Minus vor der Klammer', A(5012, 'Vereinfache: 5 − (a − 2)', 7), { wert: '3' }, null, {}],
+  ].map(([versuch_id, vor, thema_id, thema, einheit_id, lernziel, lernkarte, aufgabe, antwort, fehlerart, extra]) => ({ versuch_id, am: zeit(vor, 17), thema_id, thema, einheit_id, lernziel, lernkarte, aufgabe, antwort, anlauf: 1, mit_tipp: false, ...(fehlerart ? { fehlerart } : {}), ...extra }));
+  // viele: so viele weitere offene Fehler im Thema „Bruchrechnen“ (heute, älteste zuerst nummeriert) – für die Grenzen 200/300
+  for (let i = 0; i < viele; i++) basis.push({ versuch_id: 20000 + i, am: vieleAm ? vieleAm(i) : new Date(heute.getTime() - (i + 1) * 60000).toISOString(), thema_id: 40, thema: 'Bruchrechnen', einheit_id: 41, lernziel: 'kuerzen', lernkarte: 'Kürzen',
+    aufgabe: A(30000 + i, `Kürze ${i + 2}/${2 * i + 4}`, 0.5), antwort: { wert: '1' }, anlauf: 1, mit_tipp: false });
+  if (ohneThema) for (const [versuch_id, vor] of [[9101, 2], [9102, 3]]) basis.push({ versuch_id, am: zeit(vor, 9), einheit_id: 50, lernziel: 'freie_uebung', lernkarte: 'Freie Übung',
+    aufgabe: A(5100 + versuch_id - 9100, `Rechne: ${versuch_id - 9090} + 5`, versuch_id - 9085), antwort: { wert: '0' }, anlauf: 1, mit_tipp: false });
+  for (const x of basis) { x.tag = lokTag(x.am); if (x.danach_richtig_am) x.danach_richtig = true; } // Tag in der Zeitzone des Kindes; danach_richtig nur true oder fehlt
+  // Markierungen (schule.fehler_erledigt): id, versuch_id, am, zurueck_am; höchstens eine gültige je Versuch
+  const st = { marks: [], naechste: 401, calls: [] };
+  const gueltig = (vid) => st.marks.find((m) => m.versuch_id === vid && !m.zurueck_am);
+  const markieren = (vid, am = new Date().toISOString()) => { const m = { id: st.naechste++, versuch_id: vid, am, zurueck_am: null }; st.marks.push(m); return m; };
+  st.abgehakt = { has: (vid) => !!gueltig(vid), get: (vid) => gueltig(vid)?.am,
+    set: (vid, am) => { const m = gueltig(vid); if (m) m.am = am; else markieren(vid, am); return st.abgehakt; },
+    delete: (vid) => { const m = gueltig(vid); if (!m) return false; m.zurueck_am = new Date().toISOString(); return true; } };
+  if (vorher && !leer) for (const [vid, n] of [[9012, 10], [9011, 9], [9010, 3]]) markieren(vid, zeit(n, 20));
+  const vonVersuch = (vid) => basis.find((x) => x.versuch_id === vid);
+  const gleich = (a, b) => (a ?? null) === (b ?? null); // is not distinct from
+  const analyse = (d) => {
+    const tage = d.tage ?? 14; const seit = tage ? heute.getTime() - tage * 864e5 : null;
+    const imZeitraum = (x) => seit === null || Date.parse(x.am) > seit;
+    const alle = leer ? [] : basis.filter(imZeitraum);
+    const eintrag = (x) => { const m = gueltig(x.versuch_id); return m ? { ...x, erledigt: { art: 'abgehakt', id: m.id, am: m.am, tag: lokTag(m.am) } } : { ...x }; };
+    const offenAlle = alle.filter((x) => !gueltig(x.versuch_id)).sort((a, b) => b.am.localeCompare(a.am) || b.versuch_id - a.versuch_id);
+    // besprochen je Thema: alle gültigen Markierungen (ohne Zeitraum, ohne 200er-Grenze); neu_seit: offene Fehler des Themas nach der letzten Markierung
+    const besprochen = (tid) => { const ms = st.marks.filter((m) => !m.zurueck_am && vonVersuch(m.versuch_id) && gleich(vonVersuch(m.versuch_id).thema_id, tid)); if (!ms.length) return undefined;
+      const zuletzt = ms.map((m) => m.am).sort().at(-1);
+      return { zuletzt, zuletzt_tag: lokTag(zuletzt), tage: new Set(ms.map((m) => lokTag(m.am))).size, fehler: ms.length, neu_seit: basis.filter((x) => gleich(x.thema_id, tid) && x.am > zuletzt && !gueltig(x.versuch_id)).length }; };
+    // Themen mit Antworten im Zeitraum (je Thema zwei richtige Antworten heute – darum stehen alle Themen da), offen nullsicher
+    const themen = [...new Set(basis.map((x) => x.thema_id ?? null))].map((id) => { const b = basis.filter((x) => gleich(x.thema_id, id));
+      const t = { ...(id === null ? {} : { thema_id: id, thema: b[0].thema }), offen: offenAlle.filter((x) => gleich(x.thema_id, id)).length, gesamt: alle.filter((x) => gleich(x.thema_id, id)).length + 2 };
+      const bs = besprochen(id); if (bs) t.besprochen = bs; return t; })
+      .sort((a, b) => b.offen - a.offen || b.gesamt - a.gesamt || (a.thema_id ?? Infinity) - (b.thema_id ?? Infinity));
+    const r = { ok: true, stand: 3, lernender_id: d.lernender_id, tage, heute: lokTag(heute.toISOString()), mit_fehlbild: true, offen_zahl: offenAlle.length, offen: offenAlle.slice(0, 300).map(eintrag),
+      auswertung: { antworten: 40, richtig: 33, themen, lerntage: [6, 5, 4, 3, 2, 1, 0].map((n) => ({ tag: lokTag(zeit(n)), richtig: 3 + n % 3, falsch: n % 2 + (n === 1 ? 2 : 0) })),
+        wiederkehrend: leer ? [] : [{ schluessel: 'fb:fb.minusklammer.nur_erstes_zeichen', kennung: 'fb.minusklammer.nur_erstes_zeichen', text: 'Minus vor der Klammer: nur das erste Zeichen gedreht', anzahl: 3, offen: 3, themen: ohneThema ? [29, 30, null] : [29, 30] }],
+        einmal: { lernkarten: leer ? 0 : 2, danach_richtig: leer ? 0 : 1, themen_danach_richtig: leer ? [] : ohneThema ? [24, null] : [24] } } };
+    if (tage) r.seit = new Date(seit).toISOString();
+    if (d.erledigt) r.erledigt = alle.filter((x) => gueltig(x.versuch_id)).map(eintrag)
+      .sort((a, b) => b.erledigt.am.localeCompare(a.erledigt.am) || b.versuch_id - a.versuch_id).slice(0, 200);
+    return st.verderben ? st.verderben(JSON.parse(JSON.stringify(r)), d) : r;
+  };
+  const liste = (l, name) => { if (!Array.isArray(l) || !l.length || l.length > 200) throw new Error(`${name}: Liste mit 1 bis 200 Einträgen`);
+    if (l.some((x) => !/^\d{1,18}$/.test(String(x)) || (typeof x !== 'number' && typeof x !== 'string'))) throw new Error(`${name}: nur Zahlen`);
+    return [...new Set(l.map(Number))].sort((a, b) => a - b); };
+  const anpassen = (aktion, e, d) => {
+    if (aktion === 'schule_wackelt_analyse') { st.calls.push({ aktion, ...d }); return analyse(d); }
+    if (aktion === 'schule_fehler_abhaken') { st.calls.push({ aktion, ...d });
+      if (d.markierung_ids !== undefined && d.markierung_ids !== null) { // Zurückholen über Markierungs-IDs (schule.fehler_zurueckholen)
+        if (!d.zurueck) throw new Error('markierung_ids nur mit zurueck: true');
+        if (d.versuch_ids !== undefined && d.versuch_ids !== null) throw new Error('entweder versuch_ids oder markierung_ids');
+        const ids = liste(d.markierung_ids, 'markierung_ids'); st.vorAbhaken?.(d);
+        const neu = []; const jetzt = new Date().toISOString();
+        for (const id of ids) { const m = st.marks.find((x) => x.id === id && !x.zurueck_am); if (m) { m.zurueck_am = jetzt; neu.push(id); } }
+        const ueber = ids.filter((id) => !neu.includes(id)).map((id) => { const m = st.marks.find((x) => x.id === id);
+          return !m ? { markierung_id: id, grund: 'nicht gefunden' } : { markierung_id: id, versuch_id: m.versuch_id, grund: gueltig(m.versuch_id) ? 'überholt' : 'schon zurückgeholt' }; });
+        st.nachAbhaken?.(d);
+        return { ok: true, stand: 3, geaendert: neu.length, geaendert_ids: neu, uebersprungen: ueber }; }
+      if (d.zurueck) throw new Error('Zurückholen nur mit markierung_ids'); // alter Weg {zurueck, versuch_ids} ist am Server entfernt
+      const ids = liste(d.versuch_ids, 'versuch_ids'); st.vorAbhaken?.(d);
+      const neu = [], mids = [], ueber = [];
+      for (const id of ids) { if (!vonVersuch(id)) { ueber.push({ versuch_id: id, grund: 'nicht gefunden' }); continue; }
+        if (st.abweisen?.has(id)) { ueber.push({ versuch_id: id, grund: 'nicht endgültig falsch' }); continue; }
+        if (!gueltig(id)) { const m = markieren(id); neu.push(id); mids.push(m.id); } }
+      st.nachAbhaken?.(d);
+      return { ok: true, stand: 3, geaendert: neu.length, geaendert_ids: neu, uebersprungen: ueber, markierung_ids: mids }; }
+    return e;
+  };
+  anpassen.neueAktionen = true; return { anpassen, st, basis };
+}
+const wwBild = async (page, name) => { if (!process.env.APP3_BILDER) return; await page.waitForTimeout(250); await page.screenshot({ path: path.join(process.env.APP3_BILDER, `wackelt-${name}.png`), fullPage: true }); };
+const wwRuhig = (page) => page.waitForFunction(() => document.querySelector('.ww')?.getAttribute('aria-busy') === 'false' && !document.querySelector('.ww-erledigt [role="status"]'));
+
+test('Teil 2: „Was wackelt“ (Entwurf 4, ohne Nachüben) – Auswertung, Letzte Fehler, Nach Themen, „Besprochen“ je Thema (ohne Rückgängig), Abschnitt „Besprochen“, Wiederkehrer, Zeitraum (390/1280, hell/dunkel)', async (t) => {
+  for (const [b, h, dunkel] of [[1280, 900, false], [390, 844, false], [390, 844, true]]) {
+    const srv = wwServer(); const { page } = await setup(t, { anpassen: srv.anpassen });
+    if (dunkel) await page.emulateMedia({ colorScheme: 'dark' });
+    await page.setViewportSize({ width: b, height: h }); const hd = `${b}-${dunkel ? 'dunkel' : 'hell'}`;
+    await page.goto(origin + '/#/kind/1-wackelt'); const ww = page.locator('.ww'); await ww.locator('.ww-kachel').first().waitFor(); await ww.locator('.ww-th-wieder').first().waitFor();
+    assert.match(await ww.locator('.ww-titel h2').innerText(), /Was wackelt bei Kind A/);
+    assert.deepEqual(await ww.locator('.ww-kachel h3').allInnerTexts(), ['Fehler je Thema', 'Letzte Lerntage', 'Kommt immer wieder', 'Nur einmal passiert'], 'keine fünfte Kachel');
+    assert.match(await ww.locator('.ww-fazit').innerText(), /Am meisten hakt es bei Minus vor der Klammer: nur das erste Zeichen gedreht \(3×\), dann bei Satz des Pythagoras \(2 falsch\); Prozentrechnung war ein Ausrutscher\./);
+    assert.equal(await ww.getByRole('table', { name: 'Letzte Fehler' }).locator('.ww-z:not(.ww-kopfz)').count(), 5, '5 neueste');
+    assert.equal(await page.getByText(/nachüb|liegt bereit|abhaken/i).count(), 0, 'nichts zu Nachüben, kein „Abhaken“ mehr');
+    assert.deepEqual(await ww.getByRole('group', { name: 'Zeitraum' }).locator('button').allInnerTexts(), ['7 Tage', '14 Tage', 'Alles']);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, 'kein Querrollen');
+    // „Besprochen“ nur je Thema: keine Haken an den Fehlerzeilen, kein Knopf je Lernkarte
+    assert.equal(await ww.locator('.ww-sym').count(), 0, 'kein Haken je Fehlerzeile'); assert.equal(await ww.locator('.ww-lk button').count(), 0, 'kein Knopf je Lernkarte');
+    const themen = ww.locator('.ww-thema'); assert.equal(await themen.count(), 4);
+    assert.equal(await ww.locator('.ww-bespr').count(), 4, 'je Thema ein Knopf „Besprochen“');
+    assert.equal(await themen.first().locator('.ww-th-titel').getAttribute('aria-expanded'), 'true'); assert.equal(await themen.nth(1).locator('.ww-th-titel').getAttribute('aria-expanded'), 'false');
+    for (const k of await ww.locator('.ww-bespr, .ww-seg button').all()) { const r = await k.boundingBox(); assert.ok(r.height >= 40, 'Tippfläche'); }
+    // Wiederkehrer: Terme umformen (besprochen vor 10 und vor 3 Tagen, seitdem 2 neue), Lineare Gleichungen (vor 9 Tagen, Fehler damals außerhalb des Zeitraums)
+    const datum = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getDate()}.${d.getMonth() + 1}.`; };
+    const terme = ww.locator('.ww-thema[aria-label="Terme umformen"]');
+    assert.equal(await terme.locator('.ww-th-wieder').innerText(), `↺ Schon besprochen am ${datum(3)} – seitdem 2 neue Fehler · insgesamt an 2 Tagen besprochen`);
+    assert.equal(await ww.locator('.ww-thema[aria-label="Lineare Gleichungen"] .ww-th-wieder').innerText(), `↺ Schon besprochen am ${datum(9)} – seitdem 2 neue Fehler`);
+    assert.equal(await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"] .ww-th-wieder').count(), 0);
+    assert.match(await ww.locator('.ww-nach').innerText(), /Wieder da nach dem Besprechen[\s\S]*Terme umformen[\s\S]*2 neu seit/);
+    // Letzte Fehler: kleines Zeichen bei Themen, die schon besprochen wurden
+    const letzte = ww.getByRole('table', { name: 'Letzte Fehler' });
+    assert.equal(await letzte.locator('.ww-z[data-versuch="9001"] .ww-schon').getAttribute('aria-label'), `Thema schon besprochen am ${datum(3)}`);
+    assert.equal(await letzte.locator('.ww-z[data-versuch="9004"] .ww-schon').count(), 0);
+    await wwBild(page, `${hd}-gefuellt`);
+    // Zeile aufklappen: voller Text, Fehler, erster Anlauf, Lösungsweg, Thema › Lernkarte mit „→ Thema“ (auch auf dem Handy)
+    await letzte.locator('.ww-aufg').first().click();
+    const mehr = ww.locator('.ww-mehr').first(); await mehr.waitFor();
+    assert.match(await mehr.innerText(), /Löse: 20 − \(x \+ 4\) = 9[\s\S]*Erster Anlauf: 13[\s\S]*Fehler: nur das erste Zeichen in der Klammer gedreht · 2\. Anlauf · danach richtig gelöst[\s\S]*Lösungsweg[\s\S]*Terme umformen › Minus vor der Klammer/);
+    assert.ok(await mehr.locator('.ww-mehr-ort').isVisible(), 'Thema/Lernkarte im Detail sichtbar');
+    if (b === 1280) await wwBild(page, `${hd}-zeile-auf`);
+    // „Besprochen“ (Thema): alle offenen Fehler des Themas, Thema verschwindet, Meldung mit Verweis auf „Besprochen“ (kein Rückgängig, Werkstatt 1158)
+    const ids = (await terme.locator('.ww-z[data-versuch]').evaluateAll((xs) => xs.map((x) => Number(x.dataset.versuch)))).sort();
+    await terme.getByRole('button', { name: /^Besprochen: Terme umformen/ }).click();
+    await ww.locator('.ww-thema[aria-label="Terme umformen"]').waitFor({ state: 'detached' });
+    const toast = page.locator('.ww-toast'); await toast.getByRole('button', { name: 'zurückholen unter ‚Besprochen‘' }).waitFor();
+    assert.match(await toast.innerText(), /^Terme umformen als besprochen markiert ·/); assert.equal(await toast.getByRole('button', { name: 'Rückgängig' }).count(), 0);
+    assert.deepEqual(srv.st.calls.filter((c) => c.aktion === 'schule_fehler_abhaken').pop().versuch_ids.sort(), ids);
+    await wwRuhig(page); await wwBild(page, `${hd}-nach-besprochen`);
+    // Abschnitt „Besprochen“: je Thema mit Datum und Zahl, Thema mit mehreren Terminen je Termin
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    const bs = await page.locator('.ww-erledigt li').allInnerTexts();
+    assert.match(bs[0], new RegExp(`^Terme umformen · an 3 Tagen besprochen · 4 Fehler`));
+    assert.match(bs[1], new RegExp(`besprochen am ${datum(0).replace(/\./g, '\\.')} · 2 Fehler`));
+    assert.ok(bs.some((x) => new RegExp(`Lineare Gleichungen · besprochen am ${datum(9).replace(/\./g, '\\.')} · 1 Fehler`).test(x)), 'Gespräch vor 9 Tagen (Fehler außerhalb des Zeitraums) steht da');
+    assert.ok(srv.st.calls.some((c) => c.aktion === 'schule_wackelt_analyse' && c.erledigt && c.tage === 0), 'Besprochenes über alle Zeiträume');
+    if (b === 1280) await wwBild(page, `${hd}-besprochen`);
+    // „zurückholen“ je Tag (alle an dem Tag besprochenen Fehler des Themas)
+    assert.match(await page.locator('.ww-erledigt .ww-bs-erkl').innerText(), /holt die Fehler des Themas zurück, die an diesem Tag als besprochen markiert wurden/);
+    assert.equal(await page.locator('.ww-erledigt li').nth(1).getByRole('button').innerText(), 'alle 2 zurückholen');
+    assert.equal(await page.locator('.ww-erledigt li').nth(1).getByRole('button').getAttribute('aria-label'), `Zurückholen: Terme umformen, alle 2 am ${datum(0)} besprochenen Fehler`);
+    await page.locator('.ww-erledigt li').nth(1).getByRole('button', { name: /^Zurückholen: Terme umformen/ }).click();
+    await ww.locator('.ww-thema[aria-label="Terme umformen"]').waitFor();
+    { const c = srv.st.calls.filter((c) => c.aktion === 'schule_fehler_abhaken').pop(); assert.equal(c.zurueck, true); assert.equal(c.versuch_ids, undefined, 'nicht über versuch_ids');
+      assert.equal(c.markierung_ids.length, 2, 'über die Markierungs-IDs der geladenen Einträge'); }
+    // Zeitraum: 7 Tage → Server mit tage: 7
+    await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: '7 Tage' }).click();
+    await page.waitForFunction(() => document.querySelector('.ww-seg button[aria-pressed="true"]')?.textContent === '7 Tage' && document.querySelector('.ww').getAttribute('aria-busy') === 'false');
+    assert.equal(srv.st.calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && !c.erledigt).pop().tage, 7);
+    assert.match(await page.locator('.ww-teil-kopf span').first().innerText(), /letzte 7 Tage/);
+    assert.match(await ww.locator('.ww-thema[aria-label="Lineare Gleichungen"] .ww-th-wieder').innerText(), /Schon besprochen am/, '7 Tage: älteres Gespräch bleibt sichtbar');
+  }
+});
+
+test('Teil 2: „Was wackelt“ leer, Ladefehler mit „Noch einmal versuchen“, Rückfall auf die bisherige Ansicht (Server ohne neue Aktion), Kind kommt nicht hin', async (t) => {
+  // leer
+  { const srv = wwServer({ leer: true }); const { page } = await setup(t, { anpassen: srv.anpassen });
+    for (const [b, dunkel] of [[1280, false], [390, false], [390, true]]) { if (dunkel) await page.emulateMedia({ colorScheme: 'dark' }); await page.setViewportSize({ width: b, height: 844 });
+      await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ww-leer').waitFor();
+      assert.match(await page.locator('.ww-leer').innerText(), /Nichts offen/); assert.equal(await page.locator('.ww-thema, .ww-tabelle').count(), 0);
+      assert.match(await page.locator('.ww-fazit').innerText(), /In den letzten 14 Tagen 40 Bordkarten, davon 33 richtig\./);
+      await wwBild(page, `${b}-${dunkel ? 'dunkel' : 'hell'}-leer`); await page.goto(origin + '/#/lernen'); } }
+  // Fehler (Server erreichbar, Antwort Fehler) → Meldung, „Noch einmal versuchen“ lädt neu
+  { const srv = wwServer(); const { page } = await setup(t, { anpassen: srv.anpassen }); let fehler = true;
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_wackelt_analyse' && fehler) { await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Zeitüberschreitung der Datenbank' }) }); return; }
+      await route.fallback(); });
+    await page.goto(origin + '/#/kind/1-wackelt'); const f = page.locator('.ww-fehler'); await f.waitFor();
+    assert.match(await f.innerText(), /„Was wackelt“ lädt gerade nicht\.[\s\S]*Zeitüberschreitung/);
+    fehler = false; await f.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.locator('.ww-kachel').first().waitFor(); }
+  // Rückfall: Edge-Funktion kennt die Aktion nicht (vor 0.9.5) → bisherige Ansicht ohne Fehlermeldung
+  { const { page } = await setup(t);
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_wackelt_analyse') { await route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Unbekannte Aktion "schule_wackelt_analyse"' }) }); return; }
+      await route.fallback(); });
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ls-wackelt, .wk-karte').first().waitFor();
+    assert.equal(await page.locator('.ww, .ww-fehler, .err-text').count(), 0, 'bisherige Ansicht, kein Fehler'); }
+  // Rückfall: Antwort ohne die Form des Plans (z. B. leer) → bisherige Ansicht
+  { const { page } = await setup(t); await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ls-wackelt, .wk-karte').first().waitFor(); assert.equal(await page.locator('.ww').count(), 0); }
+  // Kind: die Seite der Eltern/Lehrer ist nicht erreichbar (bestehende Rollenprüfung)
+  { const srv = wwServer(); const { page, calls } = await setup(t, { lernSeite: true, rolle: 'kind', anpassen: srv.anpassen });
+    await page.goto(origin + '/lernen/'); await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/);
+    await page.goto(origin + '/lernen/#/kind/1-wackelt'); await page.waitForURL(/#\/reise\/1$/);
+    assert.equal(await page.locator('.ww').count(), 0); assert.equal(calls.filter((c) => c.aktion === 'schule_wackelt_analyse').length, 0); }
+});
+
+// ---------- Auflagen aus Werkstatt 1155/1156 zu „Was wackelt“ (a–f): Grenzen 200/300, Teilerfolg, Rückgängig nur für Eigenes, Antwortform, Zeitraum, Handy ----------
+const ww2Bild = async (page, name) => { if (!process.env.APP4_BILDER) return; await page.waitForTimeout(300); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(100); await page.screenshot({ path: path.join(process.env.APP4_BILDER, `ww3-${name}.png`), fullPage: true }); };
+// Antworten gezielt umbiegen (Fehler, falsche Form); f(b) → { status, body } oder null (dann normal)
+const wwRoute = (page, f) => page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); const r = f(b);
+  if (r) { await route.fulfill({ status: r.status || 200, contentType: 'application/json', body: JSON.stringify(r.body) }); return; } await route.fallback(); });
+const wwOeffnen = async (t, b, opt = {}) => { const srv = wwServer(opt.srv || {}); const { page } = await setup(t, { anpassen: srv.anpassen, verzoegerungJe: opt.verzoegerungJe });
+  await page.setViewportSize({ width: b, height: b > 1000 ? 900 : 844 }); if (opt.route) await wwRoute(page, opt.route);
+  await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ww .ww-kachel').first().waitFor(); await wwRuhig(page); return { page, srv, ww: page.locator('.ww'), toast: page.locator('.ww-toast') }; };
+const abhakCalls = (srv) => srv.st.calls.filter((c) => c.aktion === 'schule_fehler_abhaken');
+
+test('Auflagen 1155/1156 a/b: „Besprochen“ in Paketen ≤ 200, Grenze 300 kenntlich, Teilerfolg mit „Noch einmal versuchen“, ehrliche Summen, Bestätigung nur mit geaendert und uebersprungen', async (t) => {
+  for (const b of [1280, 390]) {
+    // 300 offene werden gezeigt (327 offen): Hinweis; Zahl des Themas aus auswertung.themen; „Besprochen“ schickt Pakete ≤ 200
+    { const { page, srv, ww, toast } = await wwOeffnen(t, b, { srv: { viele: 320 } });
+      assert.match(await ww.locator('#ww-h-themen').locator('..').innerText(), /327 offene Fehler in 5 Themen\s*· gezeigt: die 300 neuesten aus \d Themen?/);
+      const bruch = ww.locator('.ww-thema[aria-label="Bruchrechnen"]'); assert.equal(await bruch.locator('.ww-th-titel .ww-zaehler').innerText(), '320', 'Zahl aus auswertung.themen');
+      assert.match(await bruch.locator('.ww-th-grenze').innerText(), /Gezeigt: die \d+ neuesten von 320/);
+      const n = Number((await bruch.locator('.ww-th-grenze').innerText()).match(/die (\d+) neuesten/)[1]);
+      await bruch.getByRole('button', { name: /^Besprochen: Bruchrechnen/ }).click(); await toast.getByText(/Bruchrechnen als besprochen markiert/).waitFor(); await wwRuhig(page);
+      assert.match(await toast.innerText(), new RegExp(`^Bruchrechnen als besprochen markiert \\(${n} neu markiert\\) ·`), 'mehrere Pakete: Summe aus der Bestätigung');
+      const pk = abhakCalls(srv).map((c) => c.versuch_ids.length); assert.deepEqual(pk, [200, n - 200], 'Pakete ≤ 200');
+      assert.equal(new Set(abhakCalls(srv).flatMap((c) => c.versuch_ids)).size, n, 'jede ID genau einmal');
+      assert.equal(await toast.getByRole('button', { name: 'Rückgängig' }).count(), 0, 'kein Rückgängig');
+      assert.match(await toast.innerText(), /zurückholen unter ‚Besprochen‘/);
+      assert.match(await ww.locator('.ww-thema[aria-label="Bruchrechnen"] .ww-th-titel .ww-zaehler').innerText(), new RegExp(`^${320 - n}$`), 'ältere des Themas erscheinen danach');
+      await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt .ww-grenze').waitFor();
+      assert.match(await page.locator('.ww-erledigt .ww-grenze').innerText(), /die 200 zuletzt besprochenen Fehler – ältere Gespräche können fehlen/); }
+    // Teilerfolg: 230 Fehler, das zweite Paket scheitert → getrennte Summen aus der Bestätigung, „Noch einmal versuchen“ sendet nur den Rest
+    { let kaputt = true; const { page, srv, ww, toast } = await wwOeffnen(t, b, { srv: { viele: 230 }, route: (q) => (q.aktion === 'schule_fehler_abhaken' && kaputt && q.daten.versuch_ids.length < 200 ? { status: 500, body: { ok: false, fehler: 'Zeitüberschreitung der Datenbank' } } : null) });
+      const bruch = ww.locator('.ww-thema[aria-label="Bruchrechnen"]'); await bruch.getByRole('button', { name: /^Besprochen: Bruchrechnen \(230/ }).click();
+      const hinweis = ww.locator('.ww-teilerfolg'); await hinweis.waitFor(); await wwRuhig(page);
+      assert.match(await hinweis.innerText(), /Bruchrechnen: 200 neu markiert · 30 noch nicht gesendet\/fehlgeschlagen \(Zeitüberschreitung der Datenbank\)[\s\S]*Noch einmal versuchen/);
+      assert.match(await toast.innerText(), /Bruchrechnen: 200 neu markiert · 30 noch nicht gesendet\/fehlgeschlagen[\s\S]*Noch einmal versuchen/); assert.equal(await toast.getByRole('button', { name: 'Rückgängig' }).count(), 0);
+      assert.equal(await ww.locator('.ww-thema[aria-label="Bruchrechnen"] .ww-th-titel .ww-zaehler').innerText(), '30', 'der Rest bleibt offen sichtbar');
+      await ww2Bild(page, `${b}-hell-teilerfolg`);
+      kaputt = false; await hinweis.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await ww.locator('.ww-thema[aria-label="Bruchrechnen"]').waitFor({ state: 'detached' }); await wwRuhig(page);
+      assert.equal(abhakCalls(srv).length, 2, 'erfolgreich gespeichert: 1. Paket + Wiederholung'); assert.equal(abhakCalls(srv).at(-1).versuch_ids.length, 30, 'nur der Rest');
+      assert.equal(await ww.locator('.ww-teilerfolg').count(), 0, 'Hinweis weg'); }
+    // geaendert: 0 – das Thema war schon markiert (wer, sagt der Server nicht) → keine Erfolgsmeldung, Erklärung
+    { const { page, srv, ww, toast } = await wwOeffnen(t, b);
+      const frueher = new Date(Date.now() - 60000).toISOString(); srv.st.abgehakt.set(9004, frueher); srv.st.abgehakt.set(9005, frueher);
+      await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/nichts neu markiert/).waitFor(); await wwRuhig(page);
+      assert.equal(await toast.innerText(), 'Satz des Pythagoras: nichts neu markiert – 2 waren schon markiert.');
+      assert.equal(await toast.getByRole('button').count(), 0, 'kein Knopf');
+      // einer von zwei schon markiert, der andere vom Server abgewiesen (nicht endgültig falsch): beides erklärt, nichts geändert
+      srv.st.abgehakt.set(9003, frueher); srv.st.abweisen = new Set([9007]);
+      await ww.locator('.ww-thema[aria-label="Lineare Gleichungen"]').getByRole('button', { name: /^Besprochen:/ }).click();
+      await page.waitForFunction(() => /Lineare Gleichungen: nichts neu markiert/.test(document.querySelector('.ww-toast')?.textContent || '')); await wwRuhig(page);
+      assert.equal(await toast.innerText(), 'Lineare Gleichungen: nichts neu markiert – 1 war schon markiert · 1 nicht angenommen (nicht endgültig falsch).'); }
+    // Teil geändert: Thema mit zwei Fehlern, einer davon war schon markiert → Summen getrennt, kein Rückgängig
+    { const { page, srv, ww, toast } = await wwOeffnen(t, b);
+      srv.st.abgehakt.set(9004, new Date(Date.now() - 60000).toISOString());
+      await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+      assert.match(await toast.innerText(), /^Satz des Pythagoras als besprochen markiert \(1 neu markiert · 1 war schon markiert\) ·\s*zurückholen unter ‚Besprochen‘$/);
+      assert.deepEqual(await toast.getByRole('button').allInnerTexts(), ['zurückholen unter ‚Besprochen‘']); }
+    // Bestätigung unvollständig (ohne geaendert; nur geaendert ohne uebersprungen; Antwort wie WW-S2 ohne stand/geaendert_ids; geaendert_ids passt nicht) → nicht „gespeichert“, Thema bleibt (neu geladen)
+    for (const halb of [{ ok: true }, { geaendert: 1 }, { geaendert: 1, uebersprungen: 'keine' }, { geaendert: 1, uebersprungen: [] },
+      { stand: 3, geaendert: 1, geaendert_ids: [], markierung_ids: [500], uebersprungen: [] }, { stand: 3, geaendert: 1, geaendert_ids: ['9006'], markierung_ids: [500], uebersprungen: [] },
+      { stand: 3, geaendert: 1, geaendert_ids: [12345], markierung_ids: [500], uebersprungen: [] }, { stand: 3, geaendert: 1, geaendert_ids: [9006], uebersprungen: [] }]) {
+      const { page, srv, ww, toast } = await wwOeffnen(t, b, { route: (q) => (q.aktion === 'schule_fehler_abhaken' ? { body: { ok: true, ergebnis: halb } } : null) });
+      const n0 = srv.st.calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && !c.erledigt).length;
+      await ww.locator('.ww-thema[aria-label="Prozentrechnung"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/Nicht gespeichert/).waitFor(); await wwRuhig(page);
+      assert.match(await toast.innerText(), /^Nicht gespeichert: Der Server hat das Speichern nicht bestätigt\.\s*Noch einmal versuchen$/, JSON.stringify(halb));
+      assert.equal(await toast.getByText(/als besprochen markiert|neu markiert/).count(), 0, 'keine Erfolgsmeldung');
+      await ww.locator('.ww-thema[aria-label="Prozentrechnung"]').waitFor();
+      assert.equal(srv.st.calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && !c.erledigt).length, n0 + 1, 'neu geladen'); }
+  }
+});
+
+test('Auflagen 1155/1156 c/d: nur vollständige Antworten, letzte Anfrage gewinnt, Fehler nach Zeitraumwechsel, „Besprochen“-Ladefehler ohne Verlust; Bilder (1280/390 hell)', async (t) => {
+  // c) falsche Formen beim ersten Laden → bisherige Ansicht; echte Fehler weiterhin angezeigt
+  for (const falsch of [{ offen_zahl: 0 }, { offen: {}, auswertung: {} }, { ok: true, offen: [], offen_zahl: 0, auswertung: { themen: [], lerntage: [] } }]) {
+    const { page } = await setup(t); await wwRoute(page, (q) => (q.aktion === 'schule_wackelt_analyse' ? { body: { ok: true, ergebnis: falsch } } : null));
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ls-wackelt, .wk-karte').first().waitFor();
+    assert.equal(await page.locator('.ww').count(), 0, JSON.stringify(falsch) + ': bisherige Ansicht'); }
+  { const { page } = await setup(t); await wwRoute(page, (q) => (q.aktion === 'schule_wackelt_analyse' ? { status: 403, body: { ok: false, fehler: 'Kein Zugriff auf diesen Lernenden' } } : null));
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ww-fehler').waitFor(); assert.match(await page.locator('.ww-fehler').innerText(), /Kein Zugriff auf diesen Lernenden/); }
+  for (const b of [1280, 390]) {
+    // Bilder: gefüllt mit Thema „schon besprochen am …“, nach „Besprochen“, Abschnitt „Besprochen“ offen
+    { const { page, ww } = await wwOeffnen(t, b); await ww2Bild(page, `${b}-hell-gefuellt`);
+      await ww.locator('.ww-thema[aria-label="Terme umformen"]').getByRole('button', { name: /^Besprochen:/ }).click(); await page.locator('.ww-toast').getByRole('button', { name: 'zurückholen unter ‚Besprochen‘' }).waitFor(); await wwRuhig(page);
+      await ww2Bild(page, `${b}-hell-nach-besprochen`);
+      await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor(); await page.locator('.ww-erledigt').scrollIntoViewIfNeeded(); await ww2Bild(page, `${b}-hell-besprochen-offen`); }
+    // d) überholende Antworten: „7 Tage“ antwortet spät, „Alles“ früh – es bleibt „Alles“
+    { const { page, srv, ww } = await wwOeffnen(t, b, { verzoegerungJe: (a, d) => (a === 'schule_wackelt_analyse' && d.tage === 7 && !d.erledigt ? 1200 : 0) });
+      const seg = ww.getByRole('group', { name: 'Zeitraum' }); await seg.getByRole('button', { name: '7 Tage' }).click(); await seg.getByRole('button', { name: 'Alles' }).click();
+      await page.waitForTimeout(1600); await wwRuhig(page);
+      assert.equal(await page.locator('.ww-seg button[aria-pressed="true"]').innerText(), 'Alles'); assert.match(await page.locator('.ww-teil-kopf span').first().innerText(), /^gesamt$/, 'Etikett passt zu den Daten');
+      assert.deepEqual(srv.st.calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && !c.erledigt).map((c) => c.tage), [14, 7, 0]);
+      assert.equal(await ww.locator('.ww-thema').count(), 4); }
+    // d) Serverfehler nach Zeitraumwechsel: alte Daten mit altem Etikett, klarer Hinweis, „Noch einmal versuchen“
+    { let kaputt = true; const { page, ww } = await wwOeffnen(t, b, { route: (q) => (q.aktion === 'schule_wackelt_analyse' && q.daten.tage === 7 && !q.daten.erledigt && kaputt ? { status: 500, body: { ok: false, fehler: 'Zeitüberschreitung der Datenbank' } } : null) });
+      await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: '7 Tage' }).click(); const h = ww.locator('.ww-ladefehler'); await h.waitFor();
+      assert.match(await h.innerText(), /„7 Tage“ lädt gerade nicht \(Zeitüberschreitung der Datenbank\) · angezeigt: 14 Tage[\s\S]*Noch einmal versuchen/);
+      assert.equal(await page.locator('.ww-seg button[aria-pressed="true"]').innerText(), '14 Tage', 'Umschalter zeigt den Zeitraum der Daten');
+      assert.match(await page.locator('.ww-teil-kopf span').first().innerText(), /letzte 14 Tage/); assert.equal(await ww.locator('.ww-thema').count(), 4, 'alte Daten bleiben');
+      await ww2Bild(page, `${b}-hell-fehler-zeitraum`);
+      kaputt = false; await h.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await h.waitFor({ state: 'detached' }); await wwRuhig(page);
+      assert.equal(await page.locator('.ww-seg button[aria-pressed="true"]').innerText(), '7 Tage'); assert.match(await page.locator('.ww-teil-kopf span').first().innerText(), /letzte 7 Tage/); }
+    // c) unvollständige Antwort beim Neuladen: alte Daten bleiben, Hinweis
+    { let kaputt = false; const { page, ww } = await wwOeffnen(t, b, { route: (q) => (q.aktion === 'schule_wackelt_analyse' && !q.daten.erledigt && kaputt ? { body: { ok: true, ergebnis: { stand: 3, tage: 0, offen: {}, auswertung: {} } } } : null) });
+      kaputt = true; await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: 'Alles' }).click(); await ww.locator('.ww-ladefehler').waitFor();
+      assert.match(await ww.locator('.ww-ladefehler').innerText(), /„Alles“ lädt gerade nicht \(Die Antwort des Servers war unvollständig\.\) · angezeigt: 14 Tage/); assert.equal(await ww.locator('.ww-thema').count(), 4); }
+    // d) „Besprochen“: Ladefehler lässt die Liste stehen, ausdrücklicher Wiederholen-Knopf, Aufklappen lädt nicht neu
+    { let kaputt = false; const { page, srv, ww } = await wwOeffnen(t, b, { route: (q) => (q.aktion === 'schule_wackelt_analyse' && q.daten.erledigt && kaputt ? { status: 500, body: { ok: false, fehler: 'Netz weg' } } : null) });
+      await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor(); const vorher = await page.locator('.ww-erledigt li').count();
+      const nErl = () => srv.st.calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && c.erledigt).length; const n0 = nErl();
+      await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt summary').click(); await page.waitForTimeout(300); assert.equal(nErl(), n0, 'Auf- und Zuklappen lädt nicht');
+      kaputt = true; await ww.locator('.ww-thema[aria-label="Prozentrechnung"]').getByRole('button', { name: /^Besprochen:/ }).click(); await page.locator('.ww-erledigt .err-text').waitFor(); await wwRuhig(page);
+      assert.match(await page.locator('.ww-erledigt .err-text').innerText(), /Besprochenes lädt gerade nicht: Netz weg/);
+      assert.equal(await page.locator('.ww-erledigt li').count(), vorher, 'bisherige Liste bleibt stehen');
+      assert.match(await page.locator('.ww-toast').innerText(), /zurückholen unter ‚Besprochen‘/); assert.equal(await page.locator('.ww-toast').getByRole('button', { name: 'Rückgängig' }).count(), 0);
+      kaputt = false; await page.locator('.ww-erledigt .err-text').getByRole('button', { name: 'Noch einmal versuchen' }).click(); await page.locator('.ww-erledigt .err-text').waitFor({ state: 'detached' });
+      assert.equal(await page.locator('.ww-erledigt li').count(), vorher + 1, 'neu geladen: Prozentrechnung dazu'); }
+  }
+});
+
+test('Auflagen 1155/1156 e: Handy (390 px) – im aufgeklappten Eintrag von „Letzte Fehler“ stehen Thema › Lernkarte und „→ Thema“', async (t) => {
+  const { page, ww } = await wwOeffnen(t, 390);
+  assert.equal(await ww.locator('.ww-ort').first().isVisible(), false, 'Spalte Thema › Lernkarte ist auf dem Handy ausgeblendet');
+  const letzte = ww.getByRole('table', { name: 'Letzte Fehler' }); await letzte.locator('.ww-z[data-versuch="9004"] .ww-aufg').click();
+  const ort = ww.locator('.ww-mehr .ww-mehr-ort'); await ort.waitFor(); assert.ok(await ort.isVisible());
+  assert.match(await ort.innerText(), /^Satz des Pythagoras › Fehlende Seite berechnen → Thema$/);
+  await ort.getByRole('button', { name: '→ Thema' }).click(); await page.waitForTimeout(400);
+  assert.equal(await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"] .ww-th-titel').getAttribute('aria-expanded'), 'true');
+  assert.ok(await page.evaluate(() => { const r = document.querySelector('.ww-thema[aria-label="Satz des Pythagoras"]').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'Thema ist im Bild');
+  await letzte.locator('.ww-z[data-versuch="9001"] .ww-aufg').click(); assert.match(await ww.locator('.ww-mehr .ww-mehr-ort').first().innerText(), /Terme umformen › Minus vor der Klammer · Thema schon besprochen am/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, 'kein Querrollen');
+});
+
+// ---------- Auflagen aus Werkstatt 1158 zu „Was wackelt“: kein automatisches Rückgängig, ehrliche Summen, Themenzahl, Gesprächstage, Bezugsrahmen, Antwortform, Ohne Thema, Schreibfehler ----------
+const wwSeg = (page) => page.locator('.ww-seg button[aria-pressed="true"]');
+const wwAnalysen = (srv) => srv.st.calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && !c.erledigt);
+// Antwort eines Aufrufs verzögern und dann scheitern lassen (Schreibaufruf läuft noch, während der Test klickt)
+const wwLangsamKaputt = (page, wann, ms, fehler = 'Zeitüberschreitung der Datenbank', vorher = null) => page.route('**/functions/v1/lernen-api/**', async (route) => {
+  const b = JSON.parse(route.request().postData() || '{}'); if (!wann(b)) { await route.fallback(); return; }
+  await new Promise((r) => setTimeout(r, ms)); vorher?.(); await route.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler }) }); });
+
+test('Auflagen 1158 (1): kein automatisches Rückgängig – Parallelfall (B markiert X, A markiert Y, Y wird vor dem Nachladen zurückgeholt): kein Weg, mit einem Klick fremde Markierungen zu entfernen', async (t) => {
+  for (const b of [1280, 390]) {
+    const { page, srv, ww, toast } = await wwOeffnen(t, b);
+    // Thema „Satz des Pythagoras“: X = 9004, Y = 9005. Erwachsener B markiert X, nachdem A geklickt hat; A markiert Y; B holt Y vor A's Nachladen zurück.
+    srv.st.vorAbhaken = (d) => { if (!d.zurueck) srv.st.abgehakt.set(9004, new Date().toISOString()); };
+    srv.st.nachAbhaken = (d) => { if (!d.zurueck) srv.st.abgehakt.delete(9005); srv.st.vorAbhaken = srv.st.nachAbhaken = null; };
+    await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"]').getByRole('button', { name: /^Besprochen:/ }).click();
+    await toast.getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+    assert.match(await toast.innerText(), /^Satz des Pythagoras als besprochen markiert \(1 neu markiert · 1 war schon markiert\) ·\s*zurückholen unter ‚Besprochen‘$/);
+    assert.deepEqual(await toast.getByRole('button').allInnerTexts(), ['zurückholen unter ‚Besprochen‘'], 'kein „Rückgängig“ – nur der Verweis');
+    assert.equal(await page.getByRole('button', { name: /Rückgängig/ }).count(), 0, 'nirgends ein Rückgängig');
+    const vorher = abhakCalls(srv).length;
+    // der Verweis schreibt nichts: er klappt nur den Abschnitt „Besprochen“ auf und springt hin
+    await toast.getByRole('button', { name: 'zurückholen unter ‚Besprochen‘' }).click();
+    await page.waitForFunction(() => document.querySelector('.ww-erledigt')?.open === true); await page.waitForTimeout(400);
+    assert.equal(abhakCalls(srv).length, vorher, 'der Verweis sendet nichts'); assert.ok(srv.st.abgehakt.has(9004), 'Markierung von B bleibt');
+    assert.ok(await page.evaluate(() => { const r = document.querySelector('.ww-erledigt').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'Abschnitt „Besprochen“ ist im Bild');
+    assert.equal(await page.evaluate(() => document.activeElement?.tagName), 'SUMMARY', 'Fokus auf dem Abschnitt');
+    // Auch sonst sendet kein Knopf außerhalb des Abschnitts „Besprochen“ ein Zurückholen; dort steht ausdrücklich, dass alle des Tages zurückkommen (auch von anderen Erwachsenen)
+    const zurueckKnoepfe = await ww.locator('button').evaluateAll((xs) => xs.filter((x) => /zurück/i.test(x.textContent + (x.getAttribute('aria-label') || ''))).map((x) => [x.closest('.ww-erledigt, .ww-toast') ? (x.closest('.ww-toast') ? 'meldung' : 'besprochen') : 'sonst', x.getAttribute('aria-label') || x.textContent]));
+    assert.ok(zurueckKnoepfe.every(([wo, was]) => wo === 'besprochen' ? /^Zurückholen: .+, (alle \d+|der) am .+ besprochenen Fehler$/.test(was) : wo === 'meldung' && was === 'zurückholen unter ‚Besprochen‘'), JSON.stringify(zurueckKnoepfe));
+    assert.match(await page.locator('.ww-erledigt .ww-bs-erkl').innerText(), /auch von anderen Erwachsenen/);
+    if (b === 1280) await ww2Bild(page, `${b}-hell-parallel-besprochen`);
+  }
+});
+
+test('Auflagen 1158 (3): Teilerfolg ehrlich – 1. Paket 200 IDs mit geaendert 0, 2. Paket scheitert: nie „200 von 299 gespeichert“; Zurückholen mit getrennten Summen', async (t) => {
+  for (const b of [1280, 390]) {
+    // 299 Fehler „Bruchrechnen“ neuer als alle anderen → alle 299 geladen, „Besprochen“ schickt 200 + 99
+    const spaet = (i) => { const d = new Date(); d.setHours(23, 0, 0, 0); return new Date(d.getTime() - i * 1000).toISOString(); };
+    let kaputt = true; const { page, srv, ww, toast } = await wwOeffnen(t, b, { srv: { viele: 299, vieleAm: spaet }, route: (q) => (q.aktion === 'schule_fehler_abhaken' && kaputt && q.daten.versuch_ids.length < 200 ? { status: 500, body: { ok: false, fehler: 'Zeitüberschreitung der Datenbank' } } : null) });
+    srv.st.vorAbhaken = (d) => { for (const id of d.versuch_ids) srv.st.abgehakt.set(id, new Date().toISOString()); srv.st.vorAbhaken = null; }; // jemand anderes hat die 200 schon markiert
+    const bruch = ww.locator('.ww-thema[aria-label="Bruchrechnen"]'); await bruch.getByRole('button', { name: /^Besprochen: Bruchrechnen \(299/ }).click();
+    const hinweis = ww.locator('.ww-teilerfolg'); await hinweis.waitFor(); await wwRuhig(page);
+    assert.match(await hinweis.innerText(), /^Bruchrechnen: 0 neu markiert · 200 waren schon markiert · 99 noch nicht gesendet\/fehlgeschlagen \(Zeitüberschreitung der Datenbank\)\s*Noch einmal versuchen$/);
+    for (const x of [hinweis, toast]) { const s = await x.innerText(); assert.doesNotMatch(s, /gespeichert|\d+ von \d+/, s); }
+    assert.equal(await bruch.locator('.ww-th-titel .ww-zaehler').innerText(), '99', 'neu geladen: 99 offen');
+    kaputt = false; await hinweis.getByRole('button', { name: 'Noch einmal versuchen' }).click(); await toast.getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+    assert.equal(abhakCalls(srv).at(-1).versuch_ids.length, 99, 'nur der Rest'); assert.match(await toast.innerText(), /^Bruchrechnen als besprochen markiert ·/);
+  }
+  // Zurückholen (über markierung_ids): ein Tag mit 2 Fehlern, einer ist schon wieder offen → „1 zurückgeholt · 1 war inzwischen geändert …“
+  { const { page, srv, toast } = await wwOeffnen(t, 1280);
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    srv.st.abgehakt.delete(9012); // vor 10 Tagen besprochen – inzwischen von jemand anderem zurückgeholt; die Liste der Seite kennt das noch nicht
+    await page.locator('.ww-erledigt').getByRole('button', { name: /^Zurückholen: Terme umformen, der am/ }).last().click(); await toast.getByText(/0 zurückgeholt/).waitFor(); await wwRuhig(page);
+    assert.equal(await toast.innerText(), 'Terme umformen: 0 zurückgeholt · 1 war inzwischen geändert und bleibt, wie er ist');
+    // Tag mit zwei Fehlern („Lineare Gleichungen“ heute besprochen: 9003, 9007), einer davon inzwischen schon wieder offen → getrennte Summen
+    await page.locator('.ww-thema[aria-label="Lineare Gleichungen"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+    srv.st.abgehakt.delete(9007);
+    const mids = srv.st.marks.filter((m) => [9003, 9007].includes(m.versuch_id)).map((m) => m.id).sort((a, b) => a - b);
+    await page.locator('.ww-erledigt').getByRole('button', { name: /^Zurückholen: Lineare Gleichungen, alle 2 am/ }).click(); await toast.getByText(/1 zurückgeholt/).waitFor(); await wwRuhig(page);
+    assert.equal(await toast.innerText(), 'Lineare Gleichungen: 1 zurückgeholt · 1 war inzwischen geändert und bleibt, wie er ist');
+    assert.deepEqual(abhakCalls(srv).at(-1).markierung_ids.sort((a, b) => a - b), mids); assert.equal(abhakCalls(srv).at(-1).zurueck, true); assert.equal(abhakCalls(srv).at(-1).versuch_ids, undefined); }
+});
+
+test('Auflagen 1158 (4): Kopf „Nach Themen“ – 337 offene Fehler in 5 Themen, geladen die 300 neuesten aus 2 Themen; nicht geladene Themen als Zeile ohne „Besprochen“', async (t) => {
+  for (const b of [1280, 390]) {
+    // 330 Fehler „Bruchrechnen“: 299 neuer als alles andere, 31 vor fünf Tagen → geladen: 299 Bruchrechnen + der neueste aus „Terme umformen“ (9001)
+    const am = (i) => { const d = new Date(); if (i < 299) { d.setHours(23, 0, 0, 0); return new Date(d.getTime() - i * 1000).toISOString(); } d.setDate(d.getDate() - 5); d.setHours(10, 0, 0, 0); return new Date(d.getTime() - i * 1000).toISOString(); };
+    const { page, ww } = await wwOeffnen(t, b, { srv: { viele: 330, vieleAm: am } });
+    const kopf = ww.locator('#ww-h-themen').locator('..');
+    assert.match(await kopf.innerText(), /^Nach Themen\s*337 offene Fehler in 5 Themen\s*· gezeigt: die 300 neuesten aus 2 Themen$/);
+    assert.equal(await ww.locator('.ww-thema').count(), 5, 'alle 5 Themen stehen da');
+    assert.equal(await ww.locator('.ww-thema:not(.ww-th-nicht)').count(), 2); assert.equal(await ww.locator('.ww-bespr').count(), 2, '„Besprochen“ nur an geladenen Themen');
+    const nicht = ww.locator('.ww-th-nicht');
+    assert.deepEqual(await nicht.evaluateAll((xs) => xs.map((x) => x.getAttribute('aria-label'))), ['Lineare Gleichungen', 'Satz des Pythagoras', 'Prozentrechnung']);
+    for (const x of await nicht.all()) { assert.equal(await x.locator('button').count(), 0, 'kein Knopf'); assert.match(await x.innerText(), /Nicht geladen/); }
+    if (b === 1280) assert.match(await nicht.first().locator('.ww-th-titel').innerText(), /Lineare Gleichungen\s*2\s*2 offene Fehler – nicht geladen/);
+    assert.match(await ww.locator('.ww-th-nicht[aria-label="Prozentrechnung"] .ww-zaehler').innerText(), /^1$/);
+    // Balken „Fehler je Thema“ springt auch zu einem nicht geladenen Thema
+    await ww.locator('.ww-balken button', { hasText: 'Satz des Pythagoras' }).click(); // weicher Bildlauf über die lange Liste: auf das Ziel warten
+    await page.waitForFunction(() => { const r = document.querySelector('.ww-thema[aria-label="Satz des Pythagoras"]').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }, null, { timeout: 5000 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, 'kein Querrollen');
+    await page.evaluate(() => document.querySelector('#ww-h-themen').scrollIntoView()); await ww2Bild(page, `${b}-hell-kopf-337`);
+  }
+});
+
+test('Auflagen 1158 (5/6), WW-S3: Gesprächstage und „seitdem N neue Fehler“ aus auswertung.themen[].besprochen – genau in jedem Zeitraum, auch mit 300er-Grenze', async (t) => {
+  const { page, srv, ww } = await wwOeffnen(t, 1280); const datum = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getDate()}.${d.getMonth() + 1}.`; };
+  const terme = () => ww.locator('.ww-thema[aria-label="Terme umformen"] .ww-th-wieder');
+  const genau = `↺ Schon besprochen am ${datum(3)} – seitdem 2 neue Fehler · insgesamt an 2 Tagen besprochen`;
+  assert.equal(await terme().innerText(), genau, '14 Tage: genaue Zahl vom Server');
+  assert.match(await ww.locator('.ww-nach').innerText(), /Terme umformen\s*2 neu seit/); assert.equal(await page.getByText(/mindestens|mind\./).count(), 0, 'keine Untergrenze');
+  for (const z of ['Alles', '7 Tage']) {
+    await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: z }).click(); await page.waitForFunction((z) => document.querySelector('.ww-seg button[aria-pressed="true"]')?.textContent === z && document.querySelector('.ww').getAttribute('aria-busy') === 'false', z); await wwRuhig(page);
+    assert.equal(await terme().innerText(), genau, z); }
+  assert.ok(srv.st.calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && c.erledigt).every((c) => c.tage === 0), 'Besprochen-Angaben immer aus dem Aufruf mit tage 0');
+  await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+  assert.match((await page.locator('.ww-erledigt li').allInnerTexts())[0], /^Terme umformen · an 2 Tagen besprochen · 2 Fehler/);
+  assert.equal(await page.getByText(/-mal besprochen/).count(), 0);
+  // Die Zahlen kommen vom Server (nicht aus den geladenen Zeilen und nicht aus der 200er-Liste): meldet er 5 neue an 4 Tagen, steht genau das da
+  srv.st.verderben = (r, d) => { if (d.erledigt) { const t = r.auswertung.themen.find((x) => x.thema_id === 29); t.besprochen.neu_seit = 5; t.besprochen.tage = 4; } return r; };
+  await page.locator('.ww-thema[aria-label="Prozentrechnung"]').getByRole('button', { name: /^Besprochen:/ }).click(); await page.locator('.ww-toast').getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+  assert.equal(await terme().innerText(), `↺ Schon besprochen am ${datum(3)} – seitdem 5 neue Fehler · insgesamt an 4 Tagen besprochen`);
+  assert.ok((await page.locator('.ww-erledigt li').allInnerTexts()).some((x) => /^Terme umformen · an 4 Tagen besprochen · 2 Fehler$/.test(x)), 'Liste nicht voll: genaue Zahl der gezeigten Fehler');
+  // „Alles“ mit 300er-Grenze: weiterhin genau (der Server zählt ohne Grenze)
+  { const { page: p2, ww: w2 } = await wwOeffnen(t, 1280, { srv: { viele: 320 } });
+    await w2.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: 'Alles' }).click(); await p2.waitForFunction(() => /^gesamt$/.test(document.querySelector('.ww-teil-kopf span')?.textContent || '')); await wwRuhig(p2);
+    assert.equal(await w2.locator('.ww-thema[aria-label="Terme umformen"] .ww-th-wieder').innerText(), genau);
+    assert.equal(await w2.locator('.ww-th-wieder').filter({ hasText: /mindestens/ }).count(), 0); }
+});
+
+test('Auflagen 1158 (7): Antwortform vollständig – falsche Typen beim ersten Laden → bisherige Ansicht, beim Nachladen alte Daten + Hinweis; Zeichnen bricht nie ab', async (t) => {
+  const verdorben = {
+    'tage fehlt': (r) => { delete r.tage; },
+    'tage passt nicht': (r) => { r.tage = r.tage === 7 ? 14 : 7; },
+    'wiederkehrend[].themen keine Liste': (r) => { r.auswertung.wiederkehrend[0].themen = 29; },
+    'einmal.themen_danach_richtig keine Liste': (r) => { r.auswertung.einmal.themen_danach_richtig = 24; },
+    'einmal fehlt': (r) => { delete r.auswertung.einmal; },
+    'aufgabe.antworten keine Liste': (r) => { r.offen.find((x) => x.versuch_id === 9007).aufgabe.antworten = 'Zeile 1'; },
+    'tag keine Zeichenkette': (r) => { r.offen[0].tag = 20261128; },
+    'antwort.werte keine Liste': (r) => { r.offen[0].antwort = { werte: '1;2' }; },
+    'fehlerart keine Tabelle': (r) => { r.offen[0].fehlerart = 'komma'; },
+    'lerntage[].tag fehlt': (r) => { delete r.auswertung.lerntage[0].tag; },
+    'themen[].offen als Text': (r) => { r.auswertung.themen[0].offen = '3'; },
+    'thema_id als Text': (r) => { r.offen[0].thema_id = '29'; },
+    'frage.grafik keine Tabelle': (r) => { r.offen[0].aufgabe.frage.grafik = 'bild'; },
+    // WW-S3: strenge Typen
+    'mit_tipp als Text': (r) => { r.offen.find((x) => x.versuch_id === 9002).mit_tipp = 'false'; },
+    'danach_richtig als Text': (r) => { r.offen.find((x) => x.versuch_id === 9002).danach_richtig = 'nein'; },
+    'danach_richtig als Objekt (wie WW-S2)': (r) => { r.offen[0].danach_richtig = { lernkarte_am: r.offen[0].am }; },
+    'mit_tipp fehlt': (r) => { delete r.offen[0].mit_tipp; },
+    'stand als Text': (r) => { r.stand = '3'; },
+    'besprochen.tage als Text': (r) => { r.auswertung.themen.find((x) => x.besprochen).besprochen.tage = '2'; },
+    'besprochen.neu_seit negativ': (r) => { r.auswertung.themen.find((x) => x.besprochen).besprochen.neu_seit = -1; },
+    'besprochen.zuletzt kein Zeitpunkt': (r) => { r.auswertung.themen.find((x) => x.besprochen).besprochen.zuletzt = 'gestern'; },
+    'besprochen.zuletzt_tag fehlt': (r) => { delete r.auswertung.themen.find((x) => x.besprochen).besprochen.zuletzt_tag; },
+    'besprochen.zuletzt_tag falsche Form': (r) => { r.auswertung.themen.find((x) => x.besprochen).besprochen.zuletzt_tag = '25.11.2026'; },
+    'besprochen.fehler fehlt': (r) => { delete r.auswertung.themen.find((x) => x.besprochen).besprochen.fehler; },
+    'besprochen.fehler 0': (r) => { r.auswertung.themen.find((x) => x.besprochen).besprochen.fehler = 0; },
+    'besprochen.fehler als Text': (r) => { r.auswertung.themen.find((x) => x.besprochen).besprochen.fehler = '2'; },
+    'besprochen.tage 0': (r) => { r.auswertung.themen.find((x) => x.besprochen).besprochen.tage = 0; },
+  };
+  for (const [wie, f] of Object.entries(verdorben)) {
+    const srv = wwServer(); srv.st.verderben = (r, d) => { if (!d.erledigt) f(r); return r; };
+    const { page } = await setup(t, { anpassen: srv.anpassen }); await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ls-wackelt, .wk-karte').first().waitFor();
+    assert.equal(await page.locator('.ww').count(), 0, wie + ': bisherige Ansicht'); }
+  // Nachladen: alte Daten + Hinweis, „Besprochen“ mit verdorbener Liste → Hinweis im Abschnitt
+  for (const wie of ['wiederkehrend[].themen keine Liste', 'tage passt nicht', 'mit_tipp als Text', 'danach_richtig als Text']) {
+    const { page, srv, ww } = await wwOeffnen(t, 1280); srv.st.verderben = (r, d) => { if (!d.erledigt) verdorben[wie](r); return r; };
+    await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: '7 Tage' }).click(); await ww.locator('.ww-ladefehler').waitFor(); await wwRuhig(page);
+    assert.match(await ww.locator('.ww-ladefehler').innerText(), /„7 Tage“ lädt gerade nicht \(Die Antwort des Servers war unvollständig\.\) · angezeigt: 14 Tage/, wie);
+    assert.equal(await ww.locator('.ww-thema').count(), 4, wie + ': alte Daten'); assert.equal(await wwSeg(page).innerText(), '14 Tage');
+    // 9002 bleibt wie geladen: ohne Tipp, nicht „danach richtig gelöst“ (verdorbene Werte werden nicht angezeigt)
+    await ww.locator('.ww-thema[aria-label="Terme umformen"] .ww-z[data-versuch="9002"] .ww-aufg').click();
+    assert.match(await ww.locator('.ww-thema[aria-label="Terme umformen"] .ww-mehr').innerText(), /Fehler: nur das erste Zeichen in der Klammer gedreht\n/, wie);
+    assert.equal(await ww.locator('.ww-thema[aria-label="Terme umformen"] .ww-z[data-versuch="9002"] .ww-gut').count(), 0, wie); }
+  for (const [wie, f] of [['erledigt.id fehlt', (x) => { delete x.erledigt.id; }], ['erledigt.id als Text', (x) => { x.erledigt.id = String(x.erledigt.id); }], ['erledigt.tag kein Tag', (x) => { x.erledigt.tag = '28.11.2026'; }]]) {
+    const { page, srv } = await wwOeffnen(t, 1280); srv.st.verderben = (r, d) => { if (d.erledigt) f(r.erledigt[0]); return r; }; await page.locator('.ww-erledigt summary').click();
+    await page.locator('.ww-thema[aria-label="Prozentrechnung"]').getByRole('button', { name: /^Besprochen:/ }).click(); await page.locator('.ww-erledigt .err-text').waitFor(); await wwRuhig(page);
+    assert.match(await page.locator('.ww-erledigt .err-text').innerText(), /unvollständig/, wie); }
+  { const { page, srv } = await wwOeffnen(t, 1280); srv.st.verderben = (r, d) => { if (d.erledigt) r.erledigt[0].erledigt = {}; return r; };
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor(); const n = await page.locator('.ww-erledigt li').count();
+    await page.locator('.ww-thema[aria-label="Prozentrechnung"]').getByRole('button', { name: /^Besprochen:/ }).click(); await page.locator('.ww-erledigt .err-text').waitFor(); await wwRuhig(page);
+    assert.match(await page.locator('.ww-erledigt .err-text').innerText(), /unvollständig/); assert.equal(await page.locator('.ww-erledigt li').count(), n, 'bisherige Liste bleibt'); }
+  // Zeichnen bricht nie ab: wirft eine Hilfsfunktion beim Zeichnen, erscheint ein sauberer Fehlerzustand mit „Neu laden“
+  { const { page, ww } = await wwOeffnen(t, 1280);
+    await page.evaluate(() => { window.__aat = window.lernAntwortText; window.lernAntwortText = () => { throw new Error('Testfehler beim Zeichnen'); }; });
+    await ww.locator('.ww-thema[aria-label="Prozentrechnung"] .ww-th-titel').click(); const f = ww.locator('.ww-zeichenfehler'); await f.waitFor();
+    assert.match(await f.innerText(), /„Was wackelt“ lässt sich gerade nicht anzeigen\.[\s\S]*Neu laden/);
+    await page.evaluate(() => { window.lernAntwortText = window.__aat; }); await f.getByRole('button', { name: 'Neu laden' }).click();
+    await ww.locator('.ww-kachel').first().waitFor(); await wwRuhig(page); assert.equal(await ww.locator('.ww-thema').count(), 4); }
+});
+
+test('Auflagen 1158 (8): thema_id fehlt (Einheit ohne Thema, jsonb_strip_nulls) – „Ohne Thema“ in Liste, Auswertung und beim Besprechen', async (t) => {
+  for (const b of [1280, 390]) {
+    const { page, srv, ww, toast } = await wwOeffnen(t, b, { srv: { ohneThema: true } });
+    const ohne = ww.locator('.ww-thema[aria-label="Ohne Thema"]'); await ohne.waitFor();
+    assert.equal(await ohne.getAttribute('data-ww-thema'), 'ohne'); assert.equal(await ohne.locator('.ww-th-titel .ww-zaehler').innerText(), '2', 'Zahl vom Server (WW-S3 zählt nullsicher)');
+    assert.match(await ww.locator('#ww-h-themen').locator('..').innerText(), /9 offene Fehler in 5 Themen/);
+    assert.match(await ww.locator('.ww-wieder').innerText(), /Terme umformen, Lineare Gleichungen, Ohne Thema/);
+    assert.match(await ww.locator('.ww-fazit').innerText(), /Prozentrechnung und Ohne Thema waren Ausrutscher\./);
+    if (b === 1280) assert.match(await ww.getByRole('table', { name: 'Letzte Fehler' }).locator('.ww-ort').allInnerTexts().then((x) => x.join('|')), /Ohne Thema › Freie Übung/);
+    await ohne.locator('.ww-th-titel').click(); await ohne.locator('.ww-z[data-versuch="9101"]').waitFor();
+    await ohne.getByRole('button', { name: /^Besprochen: Ohne Thema \(2/ }).click(); await toast.getByText(/^Ohne Thema als besprochen markiert/).waitFor(); await wwRuhig(page);
+    assert.deepEqual(abhakCalls(srv).at(-1).versuch_ids.sort(), [9101, 9102]); assert.equal(await ww.locator('.ww-thema[aria-label="Ohne Thema"]').count(), 0);
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    assert.match((await page.locator('.ww-erledigt li').allInnerTexts())[0], /^Ohne Thema · besprochen am .+ · 2 Fehler/);
+    await page.locator('.ww-erledigt').getByRole('button', { name: /^Zurückholen: Ohne Thema/ }).click(); await ww.locator('.ww-thema[aria-label="Ohne Thema"]').waitFor();
+    assert.equal(abhakCalls(srv).at(-1).zurueck, true); assert.equal(abhakCalls(srv).at(-1).markierung_ids.length, 2);
+    // der Client verlässt sich auf die Zahl des Servers (kein eigener Ausgleich): meldet er 7, steht 7 da – mit Hinweis, dass nur die geladenen gezeigt sind
+    srv.st.verderben = (r) => { const t = r.auswertung.themen.find((x) => x.thema_id === undefined); if (t) t.offen = 7; return r; };
+    await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: 'Alles' }).click(); await page.waitForFunction(() => /^gesamt$/.test(document.querySelector('.ww-teil-kopf span')?.textContent || '')); await wwRuhig(page);
+    assert.equal(await ww.locator('.ww-thema[aria-label="Ohne Thema"] .ww-th-titel .ww-zaehler').innerText(), '7');
+    assert.match(await ww.locator('.ww-thema[aria-label="Ohne Thema"] .ww-th-grenze').innerText(), /Gezeigt: die 2 neuesten von 7/);
+  }
+});
+
+test('Auflagen 1158 (9/10): Schreibfehler – gesperrter Zeitraum während des Schreibens, danach Neuladen des gezeigten Zeitraums statt Rücksetzen; Segment zeigt beim Laden die neue Wahl, nach Fehler den Zeitraum der Daten', async (t) => {
+  for (const b of [1280, 390]) {
+    const srv = wwServer(); const { page } = await setup(t, { anpassen: srv.anpassen }); await page.setViewportSize({ width: b, height: b > 1000 ? 900 : 844 });
+    // Testfall der Gegenprüfung: Start 14 Tage (vier Themen) → „Besprochen“ (Schreibaufruf langsam, scheitert) → Wechsel auf 7 Tage versucht → früherer Schreibaufruf scheitert
+    // Währenddessen markiert jemand anderes „Satz des Pythagoras“: nach dem Fehler zeigt die Seite den frischen Stand (drei Themen), nicht den Stand vor dem Klick.
+    let phase = 1; // 1: Schreibaufruf langsam und kaputt; 2: Zeitraum „7 Tage“ langsam und kaputt
+    await wwLangsamKaputt(page, (q) => (phase === 1 ? q.aktion === 'schule_fehler_abhaken' : q.aktion === 'schule_wackelt_analyse' && q.daten.tage === 7 && !q.daten.erledigt), 900, 'Zeitüberschreitung der Datenbank',
+      () => { if (phase === 1) { srv.st.abgehakt.set(9004, new Date().toISOString()); srv.st.abgehakt.set(9005, new Date().toISOString()); } });
+    await page.goto(origin + '/#/kind/1-wackelt'); const ww = page.locator('.ww'); await ww.locator('.ww-kachel').first().waitFor(); await wwRuhig(page);
+    assert.equal(await ww.locator('.ww-thema').count(), 4);
+    await ww.locator('.ww-thema[aria-label="Terme umformen"]').getByRole('button', { name: /^Besprochen:/ }).click();
+    await ww.locator('.ww-thema[aria-label="Terme umformen"] .ww-bespr', { hasText: 'Speichere …' }).waitFor();
+    const seg = ww.getByRole('group', { name: 'Zeitraum' });
+    assert.deepEqual(await seg.locator('button').evaluateAll((xs) => xs.map((x) => x.getAttribute('aria-disabled'))), ['true', 'true', 'true'], 'Zeitraum gesperrt');
+    assert.deepEqual([...new Set(await ww.locator('.ww-bespr').evaluateAll((xs) => xs.map((x) => x.getAttribute('aria-disabled'))))], ['true'], 'alle „Besprochen“ gesperrt');
+    assert.match(await page.locator('.ww-toast').innerText(), /Speichere …/);
+    // force: Playwright wartet sonst, bis aria-disabled weg ist – hier soll der Klick gerade während der Sperre kommen
+    const n0 = wwAnalysen(srv).length; await seg.getByRole('button', { name: '7 Tage' }).click({ force: true }); await ww.locator('.ww-thema .ww-bespr').nth(1).click({ force: true }); await page.waitForTimeout(150);
+    assert.equal(wwAnalysen(srv).length, n0, 'kein Zeitraumwechsel während des Schreibens'); assert.equal(srv.st.calls.filter((c) => c.aktion === 'schule_fehler_abhaken').length, 0); assert.equal(await wwSeg(page).innerText(), '14 Tage');
+    await page.locator('.ww-toast').getByText(/Nicht gespeichert/).waitFor(); await wwRuhig(page);
+    assert.match(await page.locator('.ww-toast').innerText(), /^Nicht gespeichert: Zeitüberschreitung der Datenbank\s*Noch einmal versuchen$/);
+    assert.deepEqual(wwAnalysen(srv).slice(n0).map((c) => c.tage), [14], 'gezeigter Zeitraum neu geladen');
+    assert.equal(await wwSeg(page).innerText(), '14 Tage'); assert.match(await page.locator('.ww-teil-kopf span').first().innerText(), /^letzte 14 Tage$/);
+    assert.deepEqual(await ww.locator('.ww-thema').evaluateAll((xs) => xs.map((x) => x.getAttribute('aria-label')).sort()), ['Lineare Gleichungen', 'Prozentrechnung', 'Terme umformen'], 'frischer Stand, nicht der Stand vor dem Klick');
+    assert.equal(await seg.locator('button[aria-disabled="true"]').count(), 0, 'wieder frei');
+    await ww2Bild(page, `${b}-hell-schreibfehler`);
+    // 10: Segment beim Laden – neue Wahl gedrückt mit Ladezeichen; nach Fehler wieder der Zeitraum der gezeigten Daten
+    phase = 2;
+    await seg.getByRole('button', { name: '7 Tage' }).click();
+    await page.waitForFunction(() => document.querySelector('.ww-seg button[aria-pressed="true"]')?.textContent === '7 Tage');
+    assert.equal(await seg.getByRole('button', { name: '7 Tage' }).locator('.ww-lz').count(), 1, 'Ladezeichen'); assert.equal(await seg.getByRole('button', { name: '7 Tage' }).getAttribute('aria-busy'), 'true');
+    assert.deepEqual([...new Set(await ww.locator('.ww-bespr').evaluateAll((xs) => xs.map((x) => x.getAttribute('aria-disabled'))))], ['true'], 'während des Ladens kein „Besprochen“ am abgelösten Stand');
+    await ww.locator('.ww-ladefehler').waitFor(); await wwRuhig(page);
+    assert.equal(await wwSeg(page).innerText(), '14 Tage'); assert.equal(await ww.locator('.ww-seg .ww-lz').count(), 0);
+  }
+});
+
+// ---------- WW-S3 (Folgemigration, inhalte/plan/wackelt-server.md Abschnitt WW-S3): ein Vertrag, Zurückholen über Markierungs-IDs, besprochen je Thema vom Server ----------
+const ww4Bild = async (page, name, { oben = true } = {}) => { if (!process.env.APP4_BILDER) return; await page.waitForTimeout(300); if (oben) await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(100);
+  await page.screenshot({ path: path.join(process.env.APP4_BILDER, `ww4-${name}.png`), fullPage: true }); };
+const ww5Bild = async (page, name, { oben = true } = {}) => { if (!process.env.APP4_BILDER) return; await page.waitForTimeout(300); if (oben) await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(100);
+  await page.screenshot({ path: path.join(process.env.APP4_BILDER, `ww5-${name}.png`), fullPage: true }); };
+const wwDatum = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getDate()}.${d.getMonth() + 1}.`; };
+const wwTagIso = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const wwRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+test('WW-S3 (1): nur ein Vertrag – Server ohne stand (WW-S2) oder mit stand < 3 → bisherige Ansicht ohne Fehlermeldung, auch beim Nachladen; Bilder (1280/390 hell)', async (t) => {
+  for (const [wie, f] of [['ohne stand', (r) => { delete r.stand; }], ['stand 2', (r) => { r.stand = 2; }], ['stand 2.5', (r) => { r.stand = 2.5; }]]) {
+    const srv = wwServer(); srv.st.verderben = (r) => { f(r); return r; };
+    const { page } = await setup(t, { anpassen: srv.anpassen }); await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ls-wackelt, .wk-karte').first().waitFor();
+    assert.equal(await page.locator('.ww, .ww-fehler, .err-text').count(), 0, wie + ': bisherige Ansicht, kein Fehler');
+    assert.equal(srv.st.calls.filter((c) => c.aktion === 'schule_fehler_abhaken').length, 0); }
+  // Nachladen: der Server antwortet plötzlich ohne stand (WW-S2) → bisherige Ansicht, keine Mischung der Verträge
+  { const { page, srv, ww } = await wwOeffnen(t, 1280); srv.st.verderben = (r) => { delete r.stand; return r; };
+    await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: '7 Tage' }).click(); await page.locator('.ls-wackelt, .wk-karte').first().waitFor();
+    assert.equal(await page.locator('.ww, .err-text').count(), 0); }
+  for (const b of [1280, 390]) {
+    const srv = wwServer(); srv.st.verderben = (r) => { r.stand = 2; return r; };
+    const { page } = await setup(t, { anpassen: srv.anpassen }); await page.setViewportSize({ width: b, height: b > 1000 ? 900 : 844 });
+    await page.goto(origin + '/#/kind/1-wackelt'); await page.locator('.ls-wackelt, .wk-karte').first().waitFor(); await ww4Bild(page, `${b}-hell-rueckfall-stand2`); }
+});
+
+test('WW-S3 (2): Zurückholen nur über markierung_ids – Gegenprüfung: Tagesknopf von vor 10 Tagen geladen, Versuch inzwischen zurückgeholt und heute neu markiert → die heutige Markierung bleibt; Bilder', async (t) => {
+  for (const b of [1280, 390]) {
+    const { page, srv, ww, toast } = await wwOeffnen(t, b);
+    assert.equal(await ww.locator('.ww-thema[aria-label="Terme umformen"] .ww-th-wieder').innerText(), `↺ Schon besprochen am ${wwDatum(3)} – seitdem 2 neue Fehler · insgesamt an 2 Tagen besprochen`);
+    await ww4Bild(page, `${b}-hell-gefuellt`);
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    await page.locator('.ww-erledigt').scrollIntoViewIfNeeded(); await ww4Bild(page, `${b}-hell-besprochen-offen`, { oben: false });
+    const alt = srv.st.marks.find((m) => m.versuch_id === 9012 && !m.zurueck_am).id;
+    // anderes Gerät: der Fehler 9012 (Tagesknopf vor 10 Tagen) wurde zurückgeholt und heute neu markiert – die Seite kennt das noch nicht
+    srv.st.abgehakt.delete(9012); srv.st.abgehakt.set(9012, new Date().toISOString());
+    const neu = srv.st.marks.find((m) => m.versuch_id === 9012 && !m.zurueck_am).id; assert.notEqual(neu, alt);
+    await page.locator('.ww-erledigt').getByRole('button', { name: new RegExp(`^Zurückholen: Terme umformen, der am ${wwRe(wwDatum(10))} besprochenen Fehler$`) }).click();
+    await toast.getByText(/zurückgeholt/).waitFor(); await wwRuhig(page);
+    assert.equal(await toast.innerText(), 'Terme umformen: 0 zurückgeholt · 1 war inzwischen geändert und bleibt, wie er ist');
+    const c = abhakCalls(srv).at(-1); assert.deepEqual(c.markierung_ids, [alt], 'genau die geladene Markierung'); assert.equal(c.zurueck, true); assert.equal(c.versuch_ids, undefined);
+    assert.equal(srv.st.marks.find((m) => m.versuch_id === 9012 && !m.zurueck_am)?.id, neu, 'die heutige Markierung bleibt');
+    // neu geladen: 9012 steht jetzt unter dem heutigen Tag; der Tag vor 10 Tagen ist weg
+    const zeilen = await page.locator('.ww-erledigt li').allInnerTexts();
+    assert.ok(zeilen.some((x) => new RegExp(`besprochen am ${wwRe(wwDatum(0))} · 1 Fehler`).test(x)), zeilen.join(' | ')); assert.ok(!zeilen.some((x) => x.includes(`am ${wwDatum(10)}`)), zeilen.join(' | '));
+    await page.locator('.ww-erledigt').scrollIntoViewIfNeeded(); await ww4Bild(page, `${b}-hell-zurueckholen-ueberholt`, { oben: false });
+    // zwei Markierungen an einem Tag, eine davon inzwischen zurückgeholt und neu markiert → getrennt gemeldet
+    await ww.locator('.ww-thema[aria-label="Lineare Gleichungen"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+    srv.st.abgehakt.delete(9007); srv.st.abgehakt.set(9007, new Date().toISOString());
+    await page.locator('.ww-erledigt').getByRole('button', { name: /^Zurückholen: Lineare Gleichungen, alle 2 am/ }).click(); await toast.getByText(/1 zurückgeholt/).waitFor(); await wwRuhig(page);
+    assert.equal(await toast.innerText(), 'Lineare Gleichungen: 1 zurückgeholt · 1 war inzwischen geändert und bleibt, wie er ist');
+    assert.ok(srv.st.abgehakt.has(9007) && !srv.st.abgehakt.has(9003));
+    assert.ok(abhakCalls(srv).filter((x) => x.zurueck).every((x) => Array.isArray(x.markierung_ids) && x.versuch_ids === undefined), 'nie über versuch_ids');
+  }
+});
+
+test('WW-S3 (3): Rest nach Teilerfolg überlebt keinen Zeitraumwechsel – Rest aus 14 Tagen, Wechsel auf 7 Tage: Rest verworfen, nichts mehr aus dem alten Umfang markiert', async (t) => {
+  for (const b of [1280, 390]) {
+    let kaputt = true; const { page, srv, ww, toast } = await wwOeffnen(t, b, { srv: { viele: 230 }, route: (q) => (q.aktion === 'schule_fehler_abhaken' && kaputt && (q.daten.versuch_ids || []).length < 200 ? { status: 500, body: { ok: false, fehler: 'Zeitüberschreitung der Datenbank' } } : null) });
+    await ww.locator('.ww-thema[aria-label="Bruchrechnen"]').getByRole('button', { name: /^Besprochen: Bruchrechnen \(230/ }).click();
+    const hinweis = ww.locator('.ww-teilerfolg'); await hinweis.waitFor(); await wwRuhig(page);
+    assert.match(await hinweis.innerText(), /30 noch nicht gesendet\/fehlgeschlagen/); assert.equal(await toast.getByRole('button', { name: 'Noch einmal versuchen' }).count(), 1);
+    kaputt = false; const n0 = abhakCalls(srv).length;
+    await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: '7 Tage' }).click();
+    await page.waitForFunction(() => document.querySelector('.ww-seg button[aria-pressed="true"]')?.textContent === '7 Tage' && document.querySelector('.ww').getAttribute('aria-busy') === 'false'); await wwRuhig(page);
+    assert.equal(await ww.locator('.ww-teilerfolg').count(), 0, 'Hinweis weg');
+    assert.equal(await toast.innerText(), 'Nicht gesendeter Rest verworfen – bitte im neuen Zeitraum erneut markieren.');
+    assert.equal(await page.getByRole('button', { name: 'Noch einmal versuchen' }).count(), 0, 'kein Wiederholen mehr – weder im Hinweis noch in der Meldung');
+    await page.waitForTimeout(300); assert.equal(abhakCalls(srv).length, n0, 'nichts aus dem alten Umfang gesendet');
+    assert.equal(await ww.locator('.ww-thema[aria-label="Bruchrechnen"] .ww-th-titel .ww-zaehler').innerText(), '30', 'der Rest bleibt offen und kann im neuen Zeitraum markiert werden');
+  }
+  // ganz gescheitert („Nicht gespeichert … Noch einmal versuchen“ in der Meldung): auch dieser Rest wird beim Wechsel verworfen
+  { let kaputt = true; const { page, srv, ww, toast } = await wwOeffnen(t, 1280, { route: (q) => (q.aktion === 'schule_fehler_abhaken' && kaputt ? { status: 500, body: { ok: false, fehler: 'Netz weg' } } : null) });
+    await ww.locator('.ww-thema[aria-label="Prozentrechnung"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/Nicht gespeichert/).waitFor(); await wwRuhig(page);
+    kaputt = false; const n0 = abhakCalls(srv).length;
+    await ww.getByRole('group', { name: 'Zeitraum' }).getByRole('button', { name: 'Alles' }).click(); await page.waitForFunction(() => /^gesamt$/.test(document.querySelector('.ww-teil-kopf span')?.textContent || '')); await wwRuhig(page);
+    assert.equal(await toast.innerText(), 'Nicht gesendeter Rest verworfen – bitte im neuen Zeitraum erneut markieren.'); assert.equal(await page.getByRole('button', { name: 'Noch einmal versuchen' }).count(), 0);
+    await page.waitForTimeout(200); assert.equal(abhakCalls(srv).length, n0); }
+});
+
+test('WW-S3 (4): Abschnitt „Besprochen“ – Tage aus erledigt.tag (Zeitzone des Kindes), volle Liste: „alle hier gezeigten n zurückholen“, Untergrenzen nur, wo etwas fehlen kann', async (t) => {
+  // Tage nur vom Server (Zeitzone des Kindes), nie vom Gerät: Liste nach erledigt.tag (9010 hier auf den Tag davor gelegt), Themenzeile aus zuletzt_tag
+  { const srv = wwServer(); srv.st.verderben = (r) => { for (const x of r.erledigt || []) if (x.versuch_id === 9010) x.erledigt.tag = wwTagIso(4); return r; };
+    const { page } = await setup(t, { anpassen: srv.anpassen }); await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(origin + '/#/kind/1-wackelt');
+    const ww = page.locator('.ww'); await ww.locator('.ww-th-wieder').first().waitFor(); await wwRuhig(page);
+    assert.match(await ww.locator('.ww-thema[aria-label="Terme umformen"] .ww-th-wieder').innerText(), new RegExp(`^↺ Schon besprochen am ${wwRe(wwDatum(3))} – `), 'Themenzeile aus zuletzt_tag (nicht aus der Liste)');
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    const z = await page.locator('.ww-erledigt li').allInnerTexts();
+    assert.ok(z.some((x) => new RegExp(`besprochen am ${wwRe(wwDatum(4))} · 1 Fehler`).test(x)) && !z.some((x) => x.includes(`am ${wwDatum(3)}`)), z.join(' | ')); }
+  for (const b of [1280, 390]) {
+    const { page, srv, ww, toast } = await wwOeffnen(t, b, { srv: { viele: 320 } });
+    await ww.locator('.ww-thema[aria-label="Bruchrechnen"]').getByRole('button', { name: /^Besprochen: Bruchrechnen/ }).click(); await toast.getByText(/Bruchrechnen als besprochen markiert/).waitFor(); await wwRuhig(page);
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    assert.equal(await page.locator('.ww-erledigt summary .ww-zaehler').innerText(), '3', 'Themen laut Server (auch die nicht in der Liste)');
+    const knoepfe = await page.locator('.ww-erledigt li button').allInnerTexts();
+    assert.ok(knoepfe.length && knoepfe.every((x) => /^(alle hier gezeigten \d+|den hier gezeigten) zurückholen$/.test(x)), knoepfe.join(' | ')); // nur Bruchrechnen hat Einträge in der Liste
+    assert.match(await page.locator('.ww-erledigt .ww-bs-erkl').innerText(), /holt die hier gezeigten Fehler des Themas zurück[\s\S]*Ältere Markierungen, die nicht in der Liste stehen, bleiben/);
+    assert.match(await page.locator('.ww-erledigt .ww-grenze').innerText(), /die 200 zuletzt besprochenen Fehler – ältere Gespräche können fehlen/);
+    const z = await page.locator('.ww-erledigt li').allInnerTexts();
+    const nBr = srv.st.marks.filter((m) => m.versuch_id >= 20000 && !m.zurueck_am).length; assert.ok(nBr > 200);
+    assert.match(z[0], new RegExp(`^Bruchrechnen · besprochen am ${wwRe(wwDatum(0))} · 200 von ${nBr} besprochenen Fehlern gezeigt`), 'weniger in der Liste als besprochen.fehler');
+    assert.ok(z.some((x) => new RegExp(`^Terme umformen · zuletzt besprochen am ${wwRe(wwDatum(3))} · an 2 Tagen besprochen · 2 Fehler · älter als die hier gezeigten – nicht in der Liste$`).test(x)), z.join(' | '));
+    assert.equal(await page.locator('.ww-erledigt li', { hasText: 'Terme umformen' }).locator('button').count(), 0, 'nicht geladen: kein Zurückholen');
+    if (b === 1280) { await ww4Bild(page, '1280-hell-besprochen-voll', { oben: false }); await ww5Bild(page, '1280-hell-besprochen-voll', { oben: false }); }
+    await page.locator('.ww-erledigt').getByRole('button', { name: /^Zurückholen: Bruchrechnen, die hier gezeigten 200 am/ }).click(); await toast.getByText(/200 zurückgeholt/).waitFor(); await wwRuhig(page);
+    assert.equal(await toast.innerText(), 'Bruchrechnen: 200 zurückgeholt'); assert.equal(abhakCalls(srv).at(-1).markierung_ids.length, 200);
+  }
+});
+
+test('WW-S3 (6): zuletzt_tag und fehler je Thema – Kind in anderer Zeitzone (Markierung kurz nach Mitternacht beim Kind): „Schon besprochen am …“ ist der Tag des Kindes, auch ohne Eintrag in der Liste; volle Liste genau nur, wo nichts fehlt', async (t) => {
+  // Markierung um 00:05 beim Kind (UTC+13) – auf dem Gerät ist es dann noch der Vortag (sofern das Gerät nicht selbst so weit östlich liegt)
+  const zuletzt = `${wwTagIso(2)}T00:05:00+13:00`; const geraetTag = (() => { const d = new Date(zuletzt); return `${d.getDate()}.${d.getMonth() + 1}.`; })();
+  if (geraetTag === wwDatum(2)) { t.skip('Zeitzone des Testrechners liegt beim Kind'); return; }
+  for (const b of [1280, 390]) {
+    const srv = wwServer(); srv.st.verderben = (r, d) => { const th = r.auswertung.themen.find((x) => x.thema_id === 29); th.besprochen.zuletzt = zuletzt; th.besprochen.zuletzt_tag = wwTagIso(2);
+      if (d.erledigt) r.erledigt = r.erledigt.filter((x) => x.thema_id !== 29); return r; }; // passender Eintrag fehlt in der Liste
+    const { page } = await setup(t, { anpassen: srv.anpassen }); await page.setViewportSize({ width: b, height: b > 1000 ? 900 : 844 }); await page.goto(origin + '/#/kind/1-wackelt');
+    const ww = page.locator('.ww'); await ww.locator('.ww-th-wieder').first().waitFor(); await wwRuhig(page);
+    assert.match(await ww.locator('.ww-thema[aria-label="Terme umformen"] .ww-th-wieder').innerText(), new RegExp(`^↺ Schon besprochen am ${wwRe(wwDatum(2))} – seitdem `), 'Tag des Kindes');
+    assert.equal(await ww.getByRole('table', { name: 'Letzte Fehler' }).locator('.ww-z[data-versuch="9001"] .ww-schon').getAttribute('aria-label'), `Thema schon besprochen am ${wwDatum(2)}`);
+    assert.equal(await page.getByText(`besprochen am ${geraetTag}`).count(), 0, 'nirgends der Tag des Geräts');
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    const z = await page.locator('.ww-erledigt li').allInnerTexts();
+    assert.ok(z.some((x) => new RegExp(`^Terme umformen · zuletzt besprochen am ${wwRe(wwDatum(2))} · an 2 Tagen besprochen · 2 Fehler · älter als die hier gezeigten – nicht in der Liste$`).test(x)), z.join(' | '));
+    // Liste nicht voll, alle Einträge da: genaue Formulierung
+    assert.ok(z.some((x) => new RegExp(`^Lineare Gleichungen · besprochen am ${wwRe(wwDatum(9))} · 1 Fehler`).test(x)), z.join(' | '));
+    assert.equal(await page.locator('.ww-erledigt li button', { hasText: /hier gezeigten/ }).count(), 0);
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt summary').click();
+    if (b === 390) await ww5Bild(page, '390-hell-gefuellt');
+  }
+  // volle Liste, aber ein Thema vollständig darin: dort genau („alle n zurückholen“), nur beim Thema mit fehlenden Einträgen „hier gezeigten“
+  { const { page, srv, ww, toast } = await wwOeffnen(t, 1280, { srv: { viele: 320 } });
+    await ww.locator('.ww-thema[aria-label="Bruchrechnen"]').getByRole('button', { name: /^Besprochen: Bruchrechnen/ }).click(); await toast.getByText(/Bruchrechnen als besprochen markiert/).waitFor(); await wwRuhig(page);
+    await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/Satz des Pythagoras als besprochen markiert/).waitFor(); await wwRuhig(page);
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    assert.match(await page.locator('.ww-erledigt .ww-grenze').innerText(), /ältere Gespräche können fehlen/);
+    const z = await page.locator('.ww-erledigt li').allInnerTexts();
+    assert.match(z[0], new RegExp(`^Satz des Pythagoras · besprochen am ${wwRe(wwDatum(0))} · 2 Fehler`), 'vollständig in der Liste: genau');
+    assert.equal(await page.locator('.ww-erledigt li', { hasText: 'Satz des Pythagoras' }).getByRole('button').innerText(), 'alle 2 zurückholen');
+    assert.match(z[1], /^Bruchrechnen · besprochen am .+ · 198 von \d+ besprochenen Fehlern gezeigt/);
+    assert.equal(await page.locator('.ww-erledigt li', { hasText: 'Bruchrechnen' }).getByRole('button').innerText(), 'alle hier gezeigten 198 zurückholen'); }
+});
+
+test('WW-S3 (7), Werkstatt 1165: Bestätigung vollständig – beim Zurückholen jede Markierungs-ID genau einmal (geändert oder übersprungen), beim Markieren keine doppelten oder fremden IDs; eindeutige IDs beim Senden', async (t) => {
+  // Zurückholen: Tag „Lineare Gleichungen“ mit zwei Markierungen (9003, 9007 heute besprochen); Schadformen der Gegenprüfung → nicht bestätigt, keine Abschlussmeldung, neu geladen
+  const schad = (mids) => ({
+    'nichts gemeldet': { stand: 3, geaendert: 0, geaendert_ids: [], uebersprungen: [] },
+    'zweimal dieselbe übersprungen, die andere fehlt': { stand: 3, geaendert: 0, geaendert_ids: [], uebersprungen: [{ markierung_id: mids[0], grund: 'überholt' }, { markierung_id: mids[0], grund: 'schon zurückgeholt' }] },
+    'fremde ID': { stand: 3, geaendert: 1, geaendert_ids: [mids[0]], uebersprungen: [{ markierung_id: 99999, grund: 'nicht gefunden' }] },
+    'geändert und übersprungen zugleich': { stand: 3, geaendert: 2, geaendert_ids: mids, uebersprungen: [{ markierung_id: mids[0], grund: 'überholt' }] },
+  });
+  for (const wie of Object.keys(schad([1, 2]))) {
+    let kaputt = false; let mids = [];
+    const { page, srv, ww, toast } = await wwOeffnen(t, 1280, { route: (q) => (q.aktion === 'schule_fehler_abhaken' && q.daten.zurueck && kaputt ? { body: { ok: true, ergebnis: schad(mids)[wie] } } : null) });
+    await ww.locator('.ww-thema[aria-label="Lineare Gleichungen"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+    mids = srv.st.marks.filter((m) => [9003, 9007].includes(m.versuch_id) && !m.zurueck_am).map((m) => m.id).sort((a, b) => a - b); kaputt = true;
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    const n0 = wwAnalysen(srv).length;
+    await page.locator('.ww-erledigt').getByRole('button', { name: /^Zurückholen: Lineare Gleichungen, alle 2 am/ }).click(); await toast.getByText(/Nicht gespeichert/).waitFor(); await wwRuhig(page);
+    assert.match(await toast.innerText(), /^Nicht gespeichert: Der Server hat das Speichern nicht bestätigt\.\s*Noch einmal versuchen$/, wie);
+    assert.equal(await toast.getByText(/zurückgeholt/).count(), 0, wie + ': keine Abschlussmeldung'); assert.ok(wwAnalysen(srv).length > n0, wie + ': neu geladen'); }
+  // Markieren: doppelte Einträge in uebersprungen und IDs außerhalb des Pakets → nicht bestätigt; die Differenz allein bleibt „schon markiert“
+  for (const [wie, f] of [['doppelt übersprungen', (p) => ({ stand: 3, geaendert: 0, geaendert_ids: [], markierung_ids: [], uebersprungen: [{ versuch_id: p[0], grund: 'nicht endgültig falsch' }, { versuch_id: p[0], grund: 'nicht endgültig falsch' }] })],
+    ['übersprungen außerhalb des Pakets', (p) => ({ stand: 3, geaendert: 1, geaendert_ids: [p[0]], markierung_ids: [700], uebersprungen: [{ versuch_id: 12345, grund: 'nicht gefunden' }] })],
+    ['übersprungen ohne grund', (p) => ({ stand: 3, geaendert: 1, geaendert_ids: [p[0]], markierung_ids: [700], uebersprungen: [{ versuch_id: p[1] }] })]]) {
+    const { page, ww, toast } = await wwOeffnen(t, 1280, { route: (q) => (q.aktion === 'schule_fehler_abhaken' ? { body: { ok: true, ergebnis: f([...q.daten.versuch_ids].sort((a, b) => a - b)) } } : null) });
+    await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/Nicht gespeichert/).waitFor(); await wwRuhig(page);
+    assert.match(await toast.innerText(), /^Nicht gespeichert: Der Server hat das Speichern nicht bestätigt\./, wie); }
+  { const { page, srv, ww, toast } = await wwOeffnen(t, 1280); srv.st.abgehakt.set(9004, new Date(Date.now() - 60000).toISOString());
+    await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+    assert.match(await toast.innerText(), /\(1 neu markiert · 1 war schon markiert\)/, 'Differenz = schon markiert'); }
+  // eindeutig senden: zeigt die Liste dieselbe Markierung doppelt, geht sie nur einmal hinaus
+  { const { page, srv, toast } = await wwOeffnen(t, 1280);
+    srv.st.verderben = (r, d) => { if (d.erledigt) { const x = r.erledigt.find((e) => e.versuch_id === 9011); if (x) r.erledigt.push(JSON.parse(JSON.stringify(x))); } return r; };
+    await page.locator('.ww-thema[aria-label="Prozentrechnung"]').getByRole('button', { name: /^Besprochen:/ }).click(); await toast.getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+    await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+    await page.locator('.ww-erledigt').getByRole('button', { name: /^Zurückholen: Lineare Gleichungen, alle 2 am/ }).click(); await toast.getByText(/zurückgeholt/).waitFor(); await wwRuhig(page);
+    const c = abhakCalls(srv).at(-1); assert.equal(c.markierung_ids.length, 1, 'doppelte ID nur einmal gesendet'); assert.equal(new Set(c.markierung_ids).size, c.markierung_ids.length);
+    assert.equal(await toast.innerText(), 'Lineare Gleichungen: 1 zurückgeholt'); }
+  // alter Weg: der Client sendet nie {zurueck, versuch_ids}; der Nachbau weist ihn ab wie der Server
+  { const srv = wwServer(); assert.throws(() => srv.anpassen('schule_fehler_abhaken', null, { lernender_id: 1, zurueck: true, versuch_ids: [9001] }), /Zurückholen nur mit markierung_ids/); }
+});
+
+test('WW-S3 (5): „Noch einmal versuchen“ im Abschnitt „Besprochen“ (Lesefehler) ist während eines Schreibaufrufs gesperrt', async (t) => {
+  let kaputt = false, langsam = false;
+  const { page, srv, ww } = await wwOeffnen(t, 1280, { route: (q) => (q.aktion === 'schule_wackelt_analyse' && q.daten.erledigt && kaputt ? { status: 500, body: { ok: false, fehler: 'Netz weg' } } : null),
+    verzoegerungJe: (a) => (a === 'schule_fehler_abhaken' && langsam ? 1500 : 0) });
+  const nErl = () => srv.st.calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && c.erledigt).length;
+  await page.locator('.ww-erledigt summary').click(); await page.locator('.ww-erledigt li').first().waitFor();
+  kaputt = true; await ww.locator('.ww-thema[aria-label="Prozentrechnung"]').getByRole('button', { name: /^Besprochen:/ }).click(); await page.locator('.ww-erledigt .err-text').waitFor(); await wwRuhig(page);
+  langsam = true; await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"]').getByRole('button', { name: /^Besprochen:/ }).click();
+  await ww.locator('.ww-thema[aria-label="Satz des Pythagoras"] .ww-bespr', { hasText: 'Speichere …' }).waitFor();
+  const knopf = page.locator('.ww-erledigt .err-text').getByRole('button', { name: 'Noch einmal versuchen' });
+  assert.equal(await knopf.getAttribute('aria-disabled'), 'true', 'gesperrt wie die übrigen Schaltflächen');
+  const n0 = nErl(); await knopf.click({ force: true }); await page.waitForTimeout(150); assert.equal(nErl(), n0, 'kein Laden während des Schreibens');
+  await page.locator('.ww-toast').getByText(/als besprochen markiert/).waitFor(); await wwRuhig(page);
+  kaputt = false; langsam = false; assert.equal(await knopf.getAttribute('aria-disabled'), null, 'danach wieder frei');
+  await knopf.click(); await page.locator('.ww-erledigt .err-text').waitFor({ state: 'detached' });
+});
+
+// ---------- Teil A (0.96.x): offene Flüge von der Kartenseite aus startbar – die Karte selbst bleibt unverändert ----------
+// Testfall: neben dem aktuellen Schritt in Italien (Einheit 1, Thema 15) ein zweiter offener Flug: „Einfache Zinsen“ (Einheit 2) in den USA (anderer Kontinent).
+const rkThemen = (zuord) => (aktion, e) => (aktion === 'schule_uebersicht' && e ? { ...e, einheiten: (e.einheiten || []).map((x) => (zuord[x.id] ? { ...x, thema_id: zuord[x.id] } : x)) } : e);
+test('Teil A: offene Flüge in der Routen-Spalte bzw. im Blatt antippbar (höchstens 2 Tipps), gesperrte nicht, Karte ohne neue Knöpfe (1280 / 390 hell / 390 dunkel)', async (t) => {
+  const bild = async (page, name) => { if (process.env.APP4_BILDER) { await page.waitForTimeout(300); await page.screenshot({ path: path.join(process.env.APP4_BILDER, `route-${name}-${process.env.APP4_PHASE || 'nachher'}.png`) }); } };
+  const karteKnoepfe = (page) => page.locator('.rk-karte').evaluate((k) => [...k.querySelectorAll('a, button')].filter((x) => !x.closest('.rk-blatt') && !x.closest('svg')).map((x) => x.className.baseVal ?? x.className).sort().join('|'));
+  // Rechner 1280: Spalte „Meine Route · Länder“ + „Auch offen“
+  { const { page } = await rkOeffnen(t, 1280, 800, { basis: rkThemen({ 1: 15, 2: 71 }) }); await page.locator('.rk-seite .rk-start').waitFor();
+    await bild(page, '1280-hell');
+    assert.equal(await page.locator('.lr-abflugtafel, .rk-leiste, .rk-chip').count(), 0, 'keine Tafel, keine Leiste');
+    assert.equal(await page.locator('.rk-karte .rk-auch-offen, .rk-karte .rk-lzeile-los, .rk-karte .rk-weiter-knopf').count(), 0, 'nichts Neues auf der Karte');
+    const spalte = page.locator('.rk-seite');
+    assert.equal(await spalte.locator('a.rk-lzeile-los', { hasText: 'Italien' }).getAttribute('href'), '#/lerneinheit/1-1', 'Zeile mit offenem Flug führt hinein');
+    assert.equal(await spalte.locator('button.rk-lzeile', { hasText: 'Schweiz' }).count(), 1, 'Zeile ohne Einheit bleibt, wie sie war');
+    const auch = spalte.locator('.rk-auch-offen'); assert.match(await auch.innerText(), /AUCH OFFEN[\s\S]*USA · Zinsen[\s\S]*0\/\d+ ›/);
+    await auch.scrollIntoViewIfNeeded(); await bild(page, '1280-hell-auch-offen');
+    await auch.getByRole('link', { name: /USA/ }).click(); // 1 Tipp
+    await page.waitForURL(/#\/lerneinheit\/1-2$/); await page.getByRole('heading', { name: 'Einfache Zinsen', exact: true }).waitFor(); }
+  // Handy 390 (hell und dunkel): die Spalte gibt es dort nicht – die offenen Flüge stehen im bestehenden Blatt (Land antippen), keine neuen Knöpfe auf der Karte
+  for (const g of ['tag', 'nacht']) {
+    const { page } = await rkOeffnen(t, 390, 844, { basis: rkThemen({ 1: 15, 2: 71 }), gestaltung: g });
+    const vorher = await karteKnoepfe(page);
+    assert.equal(await page.locator('.rk-seite').evaluate((x) => getComputedStyle(x).display), 'none', 'Handy: keine Spalte');
+    await page.locator('.rk-pin[data-id="IT"]').click(); const bl = page.locator('.rk-blatt:not([hidden])'); await bl.waitFor(); // Tipp 1
+    await bild(page, `390-${g === 'nacht' ? 'dunkel' : 'hell'}`);
+    assert.equal(await karteKnoepfe(page), vorher, 'Karte: dieselben Knöpfe wie vorher');
+    assert.equal(await bl.locator('.rk-weiter-knopf').count(), 0, 'Flug des Startknopfs: kein zweiter „Weiter in …“');
+    await bl.locator('.rk-auch-offen').getByRole('link', { name: /USA · Zinsen/ }).click(); // Tipp 2
+    await page.waitForURL(/#\/lerneinheit\/1-2(-erklaeren)?$/); await page.getByRole('heading', { name: 'Einfache Zinsen', exact: true }).waitFor(); // TEMPO: Seite steht schneller – die Adresse kann schon „-erklaeren“ tragen (replaceState wie bisher)
+  }
+  // Offener Flug auf dem eigenen Kontinent (Einheit 2 → Schweiz, Platz 2): Routen-Zeile, „Weiter in …“ im Blatt, nächste Stadt in „Städte in …“
+  { const { page } = await rkOeffnen(t, 1280, 800, { basis: rkThemen({ 1: 15, 2: 18 }) }); const spalte = page.locator('.rk-seite'); await spalte.locator('.rk-start').waitFor();
+    assert.equal(await spalte.locator('a.rk-lzeile-los', { hasText: 'Schweiz' }).getAttribute('href'), '#/lerneinheit/1-2');
+    assert.equal(await spalte.locator('.rk-auch-offen').count(), 0, 'nichts außerhalb der Route offen');
+    await page.locator('.rk-pin[data-id="CH"]').click(); const bl = page.locator('.rk-seite-blatt'); await bl.waitFor();
+    await bild(page, '1280-hell-weiter-knopf'); const w = bl.locator('a.rk-weiter-knopf'); assert.match(await w.innerText(), /^Weiter in .+ ›$/); assert.equal(await w.getAttribute('href'), '#/lerneinheit/1-2');
+    await bl.getByRole('button', { name: 'Städte in Schweiz ansehen ›' }).click(); await page.locator('.rk-seite h4', { hasText: 'STÄDTE IN SCHWEIZ' }).waitFor();
+    assert.equal(await spalte.locator('a.rk-lzeile-los').count(), 1, 'genau die nächste Stadt'); assert.equal(await spalte.locator('a.rk-lzeile-los').getAttribute('href'), '#/lerneinheit/1-2');
+    await page.locator('.rk-seite a.rk-lzeile-los').click(); await page.waitForURL(/#\/lerneinheit\/1-2$/); }
+  // Gesperrt bleibt gesperrt: Einheit 2 → Slowenien (wartet auf das Visum) – keine Verknüpfung, weder in der Spalte noch im Blatt
+  for (const b of [1280, 390]) {
+    const { page } = await rkOeffnen(t, b, b > 1000 ? 800 : 844, { basis: rkThemen({ 1: 15, 2: 67 }), lage: 'eu3' });
+    assert.equal(await page.locator('a[href="#/lerneinheit/1-2"]').count(), 0, `${b}: gesperrter Flug nirgends startbar`);
+    if (b > 1000) assert.equal(await page.locator('.rk-seite button.rk-lzeile', { hasText: 'Slowenien' }).count(), 1);
+    await page.locator('.rk-pin[data-id="SI"] .rk-treffer').click(); await page.locator(b > 1000 ? '.rk-seite-blatt' : '.rk-blatt:not([hidden])').waitFor();
+    assert.equal(await page.locator('a[href="#/lerneinheit/1-2"], .rk-weiter-knopf').count(), 0, `${b}: auch im Blatt nicht`);
+  }
+});
+
+// ---------- Auflagen aus Werkstatt 1156 b: bereits gelandete / zur Wiederholung gesetzte Flüge bekommen keinen Startlink ----------
+test('Teil 3: Flug „Kann er – aber wiederholen“ (stufe wiederholung, gesetzt wiederholen, im Plan, ohne Stempel) nirgends startbar – wie in „Mein Weg › Kontinente“ (1280 / 390)', async (t) => {
+  const WDH = { 18: { stufe: 'wiederholung', gesetzt: 'wiederholen', im_plan: true, plan_platz: 2 } };
+  // Mein Weg führt denselben Flug als gelandet: Ort des Flugs hat kann_wdh_themen mit dem Thema
+  const mitWdh = (aktion, e) => { const r = rkThemen({ 1: 15, 2: 18 })(aktion, e); if (aktion !== 'schule_uebersicht' || !r) return r;
+    const b = (r.einheiten || []).find((x) => x.id === 2)?.block_id;
+    return { ...r, lernende: r.lernende.map((k) => (k.id !== 1 ? k : { ...k, route: [...(k.route || []).filter((q) => q.block_id !== b), { block_id: b, position: 150, art: 'normal', status: 'offen', kann_schon: false, kann_wdh_themen: [18] }] })) }; };
+  for (const [b, h] of [[1280, 800], [390, 844]]) {
+    // a) nur der Stand des Flugs (Karte) sagt „wiederholen“
+    { const { page } = await rkOeffnen(t, b, h, { basis: rkThemen({ 1: 15, 2: 18 }), stand: WDH });
+      if (b > 1000) { const spalte = page.locator('.rk-seite'); await spalte.locator('.rk-start').waitFor();
+        assert.equal(await spalte.locator('a.rk-lzeile-los', { hasText: 'Schweiz' }).count(), 0, '1280: Routen-Zeile ohne Startlink');
+        assert.equal(await spalte.locator('.rk-auch-offen a[href="#/lerneinheit/1-2"]').count(), 0, '1280: nicht unter „Auch offen“');
+        assert.equal(await spalte.locator('a.rk-lzeile-los', { hasText: 'Italien' }).getAttribute('href'), '#/lerneinheit/1-1', 'der Flug, der dran ist, bleibt startbar'); }
+      await page.locator('.rk-pin[data-id="CH"]').click(); await page.locator(b > 1000 ? '.rk-seite-blatt' : '.rk-blatt:not([hidden])').waitFor();
+      assert.equal(await page.locator('a[href="#/lerneinheit/1-2"], .rk-weiter-knopf').count(), 0, `${b}: Länder-Blatt ohne Link`);
+      const stadt = page.getByRole('button', { name: 'Städte in Schweiz ansehen ›' });
+      if (await stadt.count()) { await stadt.click(); await page.waitForTimeout(300); assert.equal(await page.locator('a[href="#/lerneinheit/1-2"]').count(), 0, `${b}: Stadtzeile ohne Link`); }
+      // Maßstab: Mein Weg › Kontinente führt den Flug (ohne kann_wdh_themen) als offen – die Karte ist hier strenger (Stand des Flugs)
+      await page.goto(origin + '/#/weg/1-kontinente'); await page.locator('.lr-kontinente').waitFor(); }
+    // b) Mein Weg führt ihn als gelandet (kann_wdh_themen), die Karte nennt nur „im Plan“: ebenfalls kein Link
+    { const { page } = await rkOeffnen(t, b, h, { basis: mitWdh });
+      await page.goto(origin + '/#/weg/1-kontinente'); const z = page.locator('a.lr-wegzeile[href="#/lerneinheit/1-2"]'); await z.first().waitFor({ state: 'attached' });
+      assert.match(await z.first().locator('.lr-zeile-zustand').textContent(), /gelandet/, 'Mein Weg: gelandet');
+      await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(200);
+      assert.equal(await page.locator('a[href="#/lerneinheit/1-2"]').count(), 0, `${b}: kein Startlink für einen in Mein Weg gelandeten Flug`);
+      await page.locator('.rk-pin[data-id="CH"]').click(); await page.locator(b > 1000 ? '.rk-seite-blatt' : '.rk-blatt:not([hidden])').waitFor();
+      assert.equal(await page.locator('a[href="#/lerneinheit/1-2"], .rk-weiter-knopf').count(), 0, `${b}: auch im Blatt nicht`); }
+  }
+});
+
+// ---------- TEMPO (Ladezeiten, Entwurf): Reisekarte ohne Warten auf das Merkheft, „Mein Weg“ früher, Abrufe gleichzeitig ----------
+// Zeitmessung mit nachgestelltem Server: Merkheft langsam (wie live die größte Antwort), alles andere schnell.
+const tempoLog = (page) => { const log = []; const t0 = Date.now();
+  page.on('request', (r) => { if (/lernen-api/.test(r.url())) { const x = { a: JSON.parse(r.postData() || '{}').aktion, von: Date.now() - t0, bis: null }; log.push(x); r.response().then(() => { x.bis = Date.now() - t0; }).catch(() => {}); } });
+  return { log, t0, jetzt: () => Date.now() - t0, zahl: (a) => log.filter((x) => x.a === a).length }; };
+const rkEndstand = async (page) => { await page.waitForFunction(() => document.querySelector('.rk-seite .rk-start') && !document.querySelector('.lr-ziel-offen') && !document.querySelector('.lr-veraltet'));
+  await page.waitForTimeout(400); return page.locator('.rk-seite .rk-start').evaluate((a) => ({ text: a.innerText.replace(/\s+/g, ' ').trim(), href: a.getAttribute('href') })); };
+test('TEMPO: Reisekarte steht, bevor das Merkheft da ist (Hauptknopf gesperrt); danach derselbe Hauptknopf wie mit schnellem Merkheft, jede Aktion einmal', async (t) => {
+  const srv = rkServer();
+  const schnell = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen });
+  await schnell.page.setViewportSize({ width: 1280, height: 800 }); await schnell.page.goto(origin + '/#/reise/1');
+  const soll = await rkEndstand(schnell.page);
+  const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: (a) => (a === 'schule_merkheft' ? 2500 : 200) });
+  await page.setViewportSize({ width: 1280, height: 800 }); const m = tempoLog(page);
+  await page.goto(origin + '/#/reise/1');
+  await page.locator('.rk .rk-pin').first().waitFor(); const karteDa = m.jetzt();
+  const merk = m.log.find((x) => x.a === 'schule_merkheft');
+  assert.ok(merk && merk.bis === null, `Karte nach ${karteDa} ms, vor dem Merkheft`);
+  assert.equal(await page.locator('.lr-ziel-offen .rk-start').count(), 1, 'Hauptknopf gesperrt, solange das Merkheft fehlt');
+  const ist = await rkEndstand(page);
+  assert.deepEqual(ist, soll, 'gleicher Hauptknopf');
+  for (const a of ['schule_merkheft', 'schule_wiederholung', 'schule_konto', 'schule_uebersicht', 'schule_reise_karte', 'schule_einheit_lesen'])
+    assert.equal(calls.filter((c) => c.aktion === a).length, 1, `${a} genau einmal`);
+});
+test('TEMPO: „Mein Weg“ – Merkheft gleichzeitig mit Übersicht/Konto; Seite steht vorher („…“), danach wie mit schnellem Merkheft', async (t) => {
+  const text = (p) => p.locator('#main').innerText();
+  const a = await setup(t, { gestaltung: 'nacht', anpassen: planKindA([49, 52]) });
+  await a.page.goto(origin + '/#/weg/1'); await a.page.locator('.lr-dran').first().waitFor(); await a.page.waitForTimeout(300); const soll = await text(a.page);
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: planKindA([49, 52]), verzoegerungJe: (x) => (x === 'schule_merkheft' ? 2000 : x === 'schule_konto' ? 600 : 100) });
+  const m = tempoLog(page);
+  await page.goto(origin + '/#/weg/1'); await page.locator('.lr-dran').first().waitFor();
+  const kontoBis = m.log.find((x) => x.a === 'schule_konto')?.bis, merk = m.log.find((x) => x.a === 'schule_merkheft');
+  assert.ok(merk.von < kontoBis, `Merkheft startet (${merk.von} ms) vor dem Ende von konto (${kontoBis} ms)`);
+  assert.equal(merk.bis, null, 'Seite steht vor dem Merkheft');
+  await page.waitForFunction(() => !/…/.test(document.querySelector('#main').innerText)); await page.waitForTimeout(2300); // Merkheft da, Seite neu gezeichnet
+  assert.equal(await text(page), soll);
+  assert.equal(calls.filter((c) => c.aktion === 'schule_merkheft').length, 1);
+});
+test('TEMPO: Route, Wiederholen, Merkheft, Expeditionen starten ihren Abruf gleichzeitig mit konto (nicht danach), je einmal', async (t) => {
+  for (const [ziel, aktion] of [['/#/route/1', 'schule_lehrplan_matrix'], ['/#/wiederholen/1', 'schule_wiederholung'], ['/#/merkheft/1', 'schule_merkheft'], ['/#/stationen/1', 'schule_reise_karte']]) {
+    const srv = rkServer();
+    const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: (a) => (a === 'schule_konto' ? 700 : 50) });
+    const m = tempoLog(page);
+    await page.goto(origin + ziel); await page.waitForFunction(() => !document.querySelector('#main .spinner') && document.querySelector('#main').children.length > 0); await page.waitForTimeout(200);
+    const k = m.log.find((x) => x.a === 'schule_konto'), x = m.log.find((y) => y.a === aktion);
+    assert.ok(k && x && x.von < k.bis, `${ziel}: ${aktion} ab ${x?.von} ms, konto fertig ${k?.bis} ms`);
+    assert.equal(calls.filter((c) => c.aktion === aktion).length, 1, `${ziel}: ${aktion} einmal`);
+    await page.close();
+  }
+});
+test('TEMPO: Reisekarte mit alter Karte gezeichnet (WT) und mit der frischen neu – konto, merkheft, wiederholung, einheit_lesen trotzdem je einmal', async (t) => {
+  const srv = rkServer(); const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: (a) => (a === 'schule_reise_karte' ? 900 : 100) });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(origin + '/#/stationen/1'); await page.waitForFunction(() => !document.querySelector('#main .spinner') && document.querySelector('#main').children.length > 0);
+  await page.waitForTimeout(1200); // Karte gemerkt
+  await page.evaluate(() => lernCall('schule_landung_nachbuchung_gesehen', { lernender_id: 1 })); // eine Änderung: Karte gilt als alt
+  calls.length = 0;
+  await page.evaluate(() => { location.hash = '#/reise/1'; });
+  await page.locator('.lr-ziel-offen .rk-start').waitFor(); // erst mit der alten Karte (Hauptknopf gesperrt)
+  await rkEndstand(page);
+  for (const a of ['schule_merkheft', 'schule_wiederholung', 'schule_konto', 'schule_reise_karte', 'schule_einheit_lesen'])
+    assert.equal(calls.filter((c) => c.aktion === a).length, 1, `${a} genau einmal`);
+});
+
+// ---------- LS (28.11.): Lehrer-Startseite „Was ist los?“ nach Entwurf lehrer-start/entwurf1; dazu die kleinen Fehler a–f ----------
+// Startseite mit neuer Zählung „Was wackelt“ (WW-S3, stand 3): Kind A 7 offene Fehler (meiste bei „Runden“), Kind B keine
+const lsAnalyse = ({ stand = 3 } = {}) => { const f = (aktion, e, d) => {
+  if (aktion === 'schule_wackelt_analyse') return { ok: true, stand, lernender_id: d.lernender_id, tage: d.tage, offen_zahl: d.lernender_id === 1 ? 7 : 0, offen: [],
+    auswertung: { antworten: 30, richtig: 22, themen: d.lernender_id === 1 ? [{ thema_id: 6, thema: 'Stellenwert', offen: 2, gesamt: 4 }, { thema_id: 5, thema: 'Runden', offen: 5, gesamt: 8 }] : [], lerntage: [], wiederkehrend: [], einmal: {} } };
+  return laUebersicht(aktion, e, d); }; f.neueAktionen = true; return f; };
+const lsZaehle = (calls) => calls.reduce((m, c) => { if (c.aktion) { const k = c.aktion + (c.daten?.lernender_id ? ':' + c.daten.lernender_id : '') + (c.daten?.erledigt ? ':erledigt' : ''); m[k] = (m[k] || 0) + 1; } return m; }, {});
+
+test('LS: Zu tun – jede Zeilenart mit Ziel rechts, „n Fehler offen – am meisten bei …“ aus „Was wackelt“ (stand 3), mehr als 4 hinter „n weitere“; Abrufe nicht doppelt; „Was wackelt“ ohne zweiten Abruf', async (t) => {
+  const { page } = await setup(t, { anpassen: lsAnalyse() });
+  const calls = []; page.on('request', (q) => { if (/lernen-api\/aktion/.test(q.url())) calls.push(JSON.parse(q.postData() || '{}')); }); // alle Abrufe (auch die von laLage beantworteten)
+  await laLage(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(origin + '/#/lernen');
+  const li = page.locator('.lern-zutun li'); await li.first().waitFor();
+  assert.deepEqual(await li.evaluateAll((ls) => ls.map((l) => l.className)), ['zt-rot', 'zt-rot', 'zt-gelb', 'zt-blau zt-wunsch', 'zt-blau']);
+  assert.deepEqual(await li.locator('.lst-zt-text').evaluateAll((xs) => xs.map((x) => x.textContent)), ['Kind B: kein Lerntag in den letzten 4 Wochen',
+    'Kind B: Rückreise Pisa (Wiederholung nach nicht bestandenem Nachtest)', 'Kind A: 7 Fehler offen – am meisten bei Runden', 'Kind A möchte „Eis“ einlösen (300 Sterne)', 'Neue Antwort auf euren Auftrag: Rom – Natürliche Zahlen']);
+  assert.equal(await li.nth(2).locator('a').getAttribute('href'), '#/kind/1-wackelt');
+  assert.deepEqual(await li.nth(3).getByRole('button').allInnerTexts(), ['Bestätigen', 'Ablehnen'], 'Wunsch: Knöpfe in der Zeile');
+  assert.deepEqual(await li.evaluateAll((ls) => ls.map((l) => l.hidden)), [false, false, false, false, true], 'höchstens 4 Zeilen');
+  await page.getByRole('button', { name: '1 weitere' }).click(); await li.nth(4).waitFor();
+  // Kacheln: neue Zählung
+  const a = page.locator('.lst-kind', { hasText: 'Kind A' });
+  assert.equal(await a.locator('.lst-z-wackelt a').textContent(), '7 Fehler offen›');
+  assert.equal(await a.locator('.lst-z-wackelt a').getAttribute('aria-label'), 'Was wackelt bei Kind A: 7 Fehler offen');
+  assert.equal(await page.locator('.lst-kind', { hasText: 'Kind B' }).locator('.lst-z-wackelt a').textContent(), 'nichts offen ✓');
+  // Abrufe: jede Aktion genau einmal, je echtem Kind einmal Lernstand und Analyse (Testkind nicht), kein schule_wackelt_lesen
+  await page.waitForTimeout(300);
+  const n = lsZaehle(calls);
+  for (const k of ['schule_uebersicht', 'schule_eltern', 'schule_rueckmeldungen', 'schule_lernstand:1', 'schule_lernstand:2', 'schule_wackelt_analyse:1', 'schule_wackelt_analyse:2']) assert.equal(n[k], 1, k + ': ' + JSON.stringify(n));
+  assert.equal(n['schule_lernstand:3'] || 0, 0); assert.equal(n['schule_wackelt_analyse:3'] || 0, 0); assert.equal(n.schule_wackelt_lesen || 0, 0);
+  assert.deepEqual(calls.filter((c) => c.aktion === 'schule_wackelt_analyse').map((c) => c.daten.tage), [14, 14]);
+  // „7 Fehler offen ›“ → Was wackelt des Kindes; die Analyse (14 Tage) kommt aus der Startseite, kein zweiter Abruf
+  await a.locator('.lst-z-wackelt a').click();
+  await page.waitForURL(/#\/kind\/1-wackelt$/); await page.locator('.ww').waitFor();
+  assert.equal(calls.filter((c) => c.aktion === 'schule_wackelt_analyse' && c.daten.lernender_id === 1 && c.daten.tage === 14 && !c.daten.erledigt).length, 1, 'kein zweiter Abruf');
+});
+
+test('LS: ohne neue Zählung (Analyse mit stand < 3) bleibt die bisherige Quelle – je wackelnde Etappe ein gelber Eintrag', async (t) => {
+  const { page } = await setup(t, { anpassen: lsAnalyse({ stand: 2 }) });
+  await laLage(page);
+  await page.goto(origin + '/#/lernen');
+  await page.locator('.lern-zutun .zt-gelb').waitFor();
+  assert.deepEqual(await page.locator('.lern-zutun .zt-gelb .lst-zt-text').allTextContents(), ['Kind A: „Runden“ wackelt (5 falsch)']);
+  assert.equal(await page.locator('.lst-kind', { hasText: 'Kind A' }).locator('.lst-z-wackelt a').textContent(), '1 Etappe wackelt›');
+});
+
+test('LS: Kachel je Kind – fünf Zeilen (Woche mit Textalternative, Aufgaben, Gerade dran, Was wackelt, Schuljahr mit Aufklapper); Überschriften; Tippflächen ≥ 44 px, Schrift ≥ 13 px; 390/820/1280 ohne Querrollen', async (t) => {
+  const { page } = await setup(t, { anpassen: lsAnalyse() });
+  await laLage(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(origin + '/#/lernen');
+  const a = page.locator('.lst-kind', { hasText: 'Kind A' }); await a.waitFor();
+  assert.deepEqual(await a.locator('dt').allInnerTexts(), ['Diese Woche', 'Bordkarten', 'Gerade dran', 'Was wackelt', 'Schuljahr']); // Entwurf: „Aufgaben“ – Reisewort nach der Entscheidung vom 21.11.
+  assert.equal(await a.locator('.lst-kind-info').innerText(), 'Gymnasium · Klasse 5');
+  assert.equal(await a.getByRole('link', { name: 'Kind A', exact: true }).getAttribute('href'), '#/kind/1-ueberblick');
+  assert.equal(await a.getByRole('link', { name: 'Lernen starten: Kind A' }).getAttribute('href'), '#/reise/1');
+  // Woche: 7 Punkte, heute rechts mit Ring (heute und vor 2 Tagen gelernt)
+  assert.deepEqual(await a.locator('.lst-punkte i').evaluateAll((is) => is.map((i) => i.className)), ['lst-p-leer', 'lst-p-leer', 'lst-p-leer', 'lst-p-leer', 'lst-p-voll', 'lst-p-leer', 'lst-p-voll lst-p-heute']);
+  const alt = await a.locator('.lst-punkte').getAttribute('aria-label');
+  assert.equal(await a.locator('.lst-punkte').getAttribute('role'), 'img');
+  assert.equal((alt.match(/Lerntag/g) || []).length, 7); assert.match(alt, /heute, \S+ \d+\.\d+\. Lerntag$/);
+  assert.equal(await a.locator('.lst-z-aufgaben .lst-wert').innerText(), '30 gelöst · 73 % richtig');
+  await a.locator('.lst-z-aufgaben').getByText('4× mit Tipp').waitFor();
+  assert.equal(await a.locator('.lst-z-aufgaben .lst-rf').getAttribute('aria-hidden'), 'true', 'Balken neben dem Textwert');
+  assert.equal(await a.locator('.lst-z-dran .lst-dran').innerText(), 'Natürliche Zahlen · Runden');
+  assert.equal(await a.locator('.lst-z-dran .lst-nr').innerText(), 'Karte 2/2');
+  // Schuljahr: zu → auf
+  const sj = a.locator('.lst-z-schuljahr');
+  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+ % von Klasse 5 gelandet$/);
+  await page.setViewportSize({ width: 1440, height: 900 }); // Breite des Entwurfs (bei 1280 darf der Aufklapper in eine zweite Zeile rutschen)
+  const hoch = (await sj.boundingBox()).height; assert.ok(hoch <= 46, 'Schuljahr-Zeile zugeklappt so hoch wie die anderen: ' + hoch);
+  assert.equal(await sj.locator('.lst-schularten').evaluate((d) => d.open), false);
+  await sj.getByText('andere Schularten').click();
+  await sj.getByText('Realschule Kl. 5: – · IB MYP: ab Kl. 6').waitFor();
+  await page.screenshot({ path: path.join(root, 'test-results/ls-schularten-1280.png') });
+  // Überschriften
+  assert.deepEqual(await page.locator('#main .lst').locator('h1, h2, h3').evaluateAll((hs) => hs.map((h) => h.tagName + ' ' + h.textContent.trim())),
+    ['H1 Was ist los?', 'H2 Zu tun', 'H2 Die Kinder', 'H3 Kind A', 'H3 Kind B', 'H2 Nachschlagen', 'H2 Verwalten']);
+  // Nachschlagen/Verwalten: Name als Link, Erklärung als Beschreibung
+  const nach = page.locator('.lst-nach');
+  assert.deepEqual(await nach.getByRole('link').allInnerTexts(), ['Lehrplan', 'Regeln', 'Expeditionen', 'Meine Aufträge', 'So funktioniert’s']);
+  assert.deepEqual(await nach.getByRole('link').evaluateAll((as) => as.map((x) => x.getAttribute('href'))), ['#/lehrplan', '#/regeln', '#/expeditionen', '#/lernauftraege', '#/info']);
+  assert.equal(await page.locator('#' + await nach.getByRole('link', { name: 'Meine Aufträge' }).getAttribute('aria-describedby')).innerText(), 'keiner offen, 1 neue Antwort');
+  assert.deepEqual(await page.locator('.lst-verw').getByRole('link').evaluateAll((as) => as.map((x) => x.textContent + ' ' + x.getAttribute('href'))), ['Eigene Lernen-Seite ↗ lernen/', 'Testkind #/reise/3', 'Zugänge #/zugaenge']);
+  for (const [b, h] of [[1280, 900], [820, 1180], [390, 844]]) {
+    await page.setViewportSize({ width: b, height: h }); await page.waitForTimeout(100);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${b}: Querrollen`);
+    const klein = await page.locator('.lst button, .lst summary, .lst-zt-z, .lst-ww, .lst-kind-kopf h3 a, .lst-links li, .lst .lern-info-link, .lst-kopf-link').evaluateAll((xs) =>
+      xs.filter((x) => x.offsetParent && x.getBoundingClientRect().height < 43.5).map((x) => x.textContent.trim() + ' ' + Math.round(x.getBoundingClientRect().height)));
+    assert.deepEqual(klein, [], `${b}: Tippflächen unter 44 px`);
+    const schrift = await page.locator('.lst *').evaluateAll((xs) => xs.filter((x) => x.offsetParent && [...x.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(x).fontSize) < 13)
+      .map((x) => x.textContent.trim() + ' ' + getComputedStyle(x).fontSize));
+    assert.deepEqual(schrift, [], `${b}: Schrift unter 13 px`);
+    // zwei Kacheln nebeneinander ab 900 px, darunter untereinander
+    const ys = await page.locator('.lst-kind').evaluateAll((ks) => ks.map((k) => Math.round(k.getBoundingClientRect().top)));
+    assert.equal(ys[0] === ys[1], b >= 900, `${b}: Kacheln ${ys}`);
+  }
+});
+
+test('LS: am Rechner schmaler Kopf nur auf der Startseite (kein Leerraum über „Was ist los?“), andere Lehrer-Seiten unverändert', async (t) => {
+  const { page } = await setup(t, { anpassen: lsAnalyse() });
+  await laLage(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(origin + '/#/info'); await page.locator('#main h2, #main h1').first().waitFor();
+  const kopfInfo = (await page.locator('header.top').boundingBox()).height;
+  await page.goto(origin + '/#/lernen'); await page.locator('.lst-kind').first().waitFor();
+  const kopfStart = (await page.locator('header.top').boundingBox()).height;
+  assert.ok(kopfStart <= 64 && kopfInfo >= kopfStart + 20, `Kopf Start ${kopfStart}, Info ${kopfInfo}`);
+  const titel = await page.locator('.lern-was-ist-los').boundingBox(); const kopfUnten = (await page.locator('header.top').boundingBox()); 
+  assert.ok(titel.y - (kopfUnten.y + kopfUnten.height) <= 12, 'kein Leerraum: ' + Math.round(titel.y - kopfUnten.y - kopfUnten.height));
+});
+
+// a) Kind mit eigenem Kinder-Code: „Meine Route“ bleibt offen (vorher zurück auf die Reisekarte); nichts, was nur Eltern dürfen
+test('Fehler a: Kinder-Code – „Meine Route“ öffnet (route in KIND_ANSICHTEN), Kindmodus, keine Eltern-Wege', async (t) => {
+  const { page, calls } = await setup(t, { lernSeite: true, rolle: 'kind', gestaltung: 'nacht' });
+  await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
+  await page.route('**/functions/v1/lernen-api/**', rtMock());
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto(origin + '/lernen/#/route/1');
+  await page.locator('.rt-chip').first().waitFor();
+  assert.match(page.url(), /#\/route\/1$/, 'nicht auf die Reisekarte umgeleitet');
+  assert.equal(await page.evaluate(() => document.body.hasAttribute('data-kindmodus')), true);
+  const ziele = await page.locator('#main a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  assert.deepEqual(ziele.filter((h) => /^#\/(lernen|kind|lehrplan|zugaenge|lernauftraege|plan|expeditionen|inhalte)\b/.test(h || '')), [], 'keine Eltern-Wege: ' + ziele);
+  assert.equal(await page.getByText(/Einstellen|Zugänge|Fahrplan ändern/).count(), 0);
+  assert.ok(!calls.some((c) => ['schule_zugaenge', 'schule_eltern', 'schule_plan_lesen', 'schule_lernstand'].includes(c.aktion)), 'keine Eltern-Abrufe');
+  // weiterhin gesperrt: Eltern-Seiten führen das Kind zur Reisekarte
+  await page.goto(origin + '/lernen/#/zugaenge'); await page.waitForURL(/#\/reise\/1$/);
+});
+
+// b) Fazit von „Was wackelt“: dasselbe Thema nie zugleich Schwerpunkt und „Ausrutscher“
+test('Fehler b: Was wackelt – Fazit nennt ein Thema höchstens einmal (Schwerpunkt nicht zugleich „Ausrutscher“)', async (t) => {
+  for (const [liste, erwartet] of [[[33, 24], /dann bei Satz des Pythagoras \(2 falsch\); Prozentrechnung war ein Ausrutscher\.$/], [[33], /dann bei Satz des Pythagoras \(2 falsch\)\.$/]]) {
+    const srv = wwServer(); srv.st.verderben = (r) => { r.auswertung.einmal.themen_danach_richtig = liste; return r; };
+    const { page } = await setup(t, { anpassen: srv.anpassen });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(origin + '/#/kind/1-wackelt'); const f = page.locator('.ww-fazit'); await f.waitFor();
+    const text = await f.innerText();
+    assert.match(text, erwartet);
+    assert.equal((text.match(/Satz des Pythagoras/g) || []).length, 1, text);
+  }
+});
+
+// c) Fehlerseite: kein englischer Programmtext sichtbar – nur zugeklappt unter „Einzelheiten“, für Kinder gar nicht
+const lsFehlerServer = (aktion, fehler) => async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+  if (b.aktion !== aktion) return route.fallback();
+  return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler }) }); };
+test('Fehler c: Fehlerseite – technischer Text hinter „Einzelheiten“ (Eltern), für die Rolle Kind gar nicht', async (t) => {
+  const technik = "Cannot read properties of undefined (reading 'lernende')";
+  { const { page } = await setup(t);
+    await page.route('**/functions/v1/lernen-api/**', lsFehlerServer('schule_uebersicht', technik));
+    await page.goto(origin + '/#/lernen');
+    const s = page.locator('.lern-fehlerseite'); await s.getByRole('heading', { name: 'Das hat gerade nicht geklappt.' }).waitFor();
+    await s.getByRole('button', { name: 'Nochmal versuchen' }).waitFor();
+    assert.equal(await s.getByText(technik).isVisible(), false, 'zugeklappt');
+    await s.getByText('Einzelheiten').click(); await s.getByText(technik).waitFor(); }
+  { const { page } = await setup(t, { lernSeite: true, rolle: 'kind' });
+    await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
+    await page.route('**/functions/v1/lernen-api/**', lsFehlerServer('schule_uebersicht', technik));
+    await page.goto(origin + '/lernen/#/reise/1');
+    const s = page.locator('.lern-fehlerseite'); await s.getByRole('heading', { name: 'Das hat gerade nicht geklappt.' }).waitFor();
+    assert.equal(await s.getByText('Einzelheiten').count(), 0);
+    assert.equal(await page.locator('#main').getByText(/Cannot|undefined/).count(), 0, 'kein Programmtext für Kinder'); }
+});
+
+// d) Flug-Test-Ergebnis: Lösungsweg mit gestapelten Brüchen (lernMathe wie an allen anderen Stellen)
+test('Fehler d: Flug-Test-Ergebnis – Lösungsweg mit gestapelten Brüchen', async (t) => {
+  const { page } = await setup(t, { anpassen: (aktion, e) => (aktion === 'schule_test_abschliessen' ? { ...e, ergebnisse: e.ergebnisse.map((x) => ({ ...x, loesungsweg: 'Ein Abschnitt ist 1/4 der Strecke.' })) } : null) });
+  await page.goto(origin + '/#/lerneinheit/1-1-test');
+  await page.getByRole('button', { name: 'Test starten' }).click();
+  await page.getByText('elf Millionen vierhundertneuntausend…', { exact: true }).click();
+  await page.getByRole('button', { name: 'Weiter ›' }).click();
+  await page.getByRole('button', { name: 'Markierung 2' }).click();
+  await page.getByRole('button', { name: 'Abgeben' }).click();
+  const weg = page.locator('.lern-rk-weg').first(); await weg.waitFor();
+  assert.equal(await weg.locator('.lern-bruch-text').getAttribute('aria-label'), '1 durch 4');
+  assert.equal(await weg.getByText('1/4').count(), 0);
+});
+
+// f) Rechte-Sperre ist keine Netzstörung: „Zugänge“ für Lehrer – ruhige Meldung, kein „Nochmal versuchen“, Weg zurück; zentral für jede Seite
+test('Fehler f: „Nur Eltern“ – eigene Meldung mit Weg zurück statt Netzfehler (Zugänge als Lehrer; zentrale Stelle)', async (t) => {
+  const { page } = await setup(t, { lernSeite: true, rolle: 'lehrer' });
+  await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
+  await page.route('**/functions/v1/lernen-api/**', lsFehlerServer('schule_zugaenge', 'Nur Eltern'));
+  await page.goto(origin + '/lernen/#/zugaenge');
+  const s = page.locator('.lern-rechtseite'); await s.getByRole('heading', { name: 'Diese Seite ist nur für Eltern.' }).waitFor();
+  assert.equal(await page.getByText('Das hat gerade nicht geklappt.').count(), 0);
+  assert.equal(await page.getByRole('button', { name: 'Nochmal versuchen' }).count(), 0);
+  assert.equal(await page.getByText(/Prüfe das Internet/).count(), 0);
+  await s.getByRole('link', { name: 'Zur Startseite' }).click(); await page.waitForURL(/#\/lernen$/);
+  await page.locator('.lst-kind').first().waitFor();
+  assert.equal(await page.getByRole('link', { name: 'Zugänge' }).count(), 0, 'kein Link „Zugänge“ für Lehrer');
+  // dieselbe Stelle für „Nur Eltern/Lehrer“ (z. B. Lehrplan mit einem Kinder-Zugang auf einer Leitungs-Seite)
+  const { page: p2 } = await setup(t);
+  await p2.route('**/functions/v1/lernen-api/**', lsFehlerServer('schule_uebersicht', 'Nur Eltern/Lehrer'));
+  await p2.goto(origin + '/#/lernen');
+  await p2.locator('.lern-rechtseite').getByRole('heading', { name: 'Diese Seite ist nur für Eltern und Lehrer.' }).waitFor();
+});
+
+test('Belohnungen ausgeblendet (Entscheidung 28.11.): Startseite „Was ist los?“ ohne Abschnitt Belohnungen; „Weitere Lernhilfen“ bleibt', async (t) => {
+  const { page, calls } = await setup(t);
+  await page.goto(origin + '/#/lernen'); await page.locator('.lern-was-ist-los').waitFor(); await page.locator('details.lern-weitere').waitFor();
+  assert.equal(await page.getByRole('heading', { name: 'Belohnungen' }).count(), 0);
+  assert.equal(await page.locator('#bl-titel').count(), 0); assert.equal(await page.getByRole('button', { name: 'Hinzufügen' }).count(), 0);
+  assert.ok(calls.some((c) => c.aktion === 'schule_eltern'), 'Daten unverändert geladen');
+});
+
+// ---------- 1175 (Gegenprüfung TEMPO) und Zusätze c–e: Client ----------
+test('1175/1: Merkheft dauerhaft 503 – höchstens eine gezielte Wiederholung, kein endloses Neuzeichnen, Hauptknopf wird frei', async (t) => {
+  const srv = rkServer(); const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen });
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_merkheft') { calls.push({ aktion: 'schule_merkheft_503' }); return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst nicht verfügbar' }) }); }
+    return route.fallback(); });
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(origin + '/#/reise/1');
+  await page.locator('.rk .rk-pin').first().waitFor();
+  await page.waitForFunction(() => document.querySelector('.rk-seite .rk-start') && !document.querySelector('.lr-ziel-offen'), null, { timeout: 8000 });
+  const n = calls.filter((c) => c.aktion === 'schule_merkheft_503').length; await page.waitForTimeout(4000);
+  const m = calls.filter((c) => c.aktion === 'schule_merkheft_503').length;
+  assert.ok(m <= 2 && m === n, `Merkheft-Abrufe ${n} → ${m} (höchstens 2, danach keine mehr)`);
+  assert.ok(await page.locator('.rk-seite .rk-start').getAttribute('href'), 'Hauptknopf frei mit Ziel');
+});
+test('1175/2: Startziel bei zwei Geräten – Reisekarte älter als 15 s wird vor der Freigabe frisch geholt (anderes Gerät war weiter)', async (t) => {
+  const srv = wk93Server(); const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen });
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(origin + '/#/reise/1'); await rkEndstand(page);
+  const z1 = await page.evaluate(() => lernSchrittLaden(1).then((z) => z.ziel));
+  assert.match(z1, /-ueben-3-start$/);
+  // Gerät B: Stadt 3 gelandet. Auf Gerät A ist die gemerkte Karte jetzt 20 s alt.
+  srv.daten.kontinente.flatMap((k) => k.fluege).filter((f) => f.thema_id === 15).forEach((f) => f.staedte.forEach((c) => { if (c.nr === 3) c.stand = 'gelandet'; }));
+  await page.evaluate(() => lernReiseKarteZeit.set(1, Date.now() - 20000));
+  const z2 = await page.evaluate(() => lernSchrittLaden(1).then((z) => z.ziel));
+  assert.match(z2, /-ueben-4-start$/, 'frischer Stand vom Server');
+});
+test('1175/4: anderer Zugang – keine alte Reise-Ansicht im DOM vor der Sitzungsprüfung', async (t) => {
+  const srv = rkServer(); const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: () => 400 });
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(origin + '/#/reise/1'); await rkEndstand(page);
+  await page.evaluate(() => { location.hash = '#/info'; }); await page.waitForTimeout(300);
+  await page.evaluate(() => { store.token = 'synthetic-andere-sitzung'; location.hash = '#/reise/1'; });
+  await page.waitForFunction(() => location.hash === '#/reise/1'); await page.waitForTimeout(50);
+  assert.equal(await page.locator('.lr-veraltet').count(), 0, 'alte Ansicht des früheren Zugangs nicht eingesetzt');
+});
+test('Zusatz c: wartender „Weiter“-Knopf zeigt „lädt …“; Nebenweg erst, wenn er frei ist; mit Karte frei ohne auf das Merkheft zu warten', async (t) => {
+  const srv = wk93Server(); const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: (a) => (a === 'schule_merkheft' ? 3000 : 150) });
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(origin + '/#/info'); await page.waitForTimeout(300);
+  const m = tempoLog(page);
+  await page.evaluate(() => { const k = lernSchrittKnopf(1, { gross: false }); k.id = 'tk'; const g = lernSchrittKnopf(1); g.id = 'tg';
+    const neben = lernNebenweg(k, el('a', { class: 'lr-extra-link', href: '#/wiederholen/1-extra' }, 'Noch 3 Extra-Bordkarten?')); neben.id = 'tn';
+    document.querySelector('#main').append(k, neben, g); });
+  assert.match(await page.locator('#tk').innerText(), /lädt …/); assert.match(await page.locator('#tg').innerText(), /lädt …/);
+  assert.equal(await page.locator('#tk').getAttribute('aria-busy'), 'true'); assert.equal(await page.locator('#tn').isVisible(), false, 'Nebenweg noch verborgen');
+  await page.waitForFunction(() => !document.querySelector('#tk').classList.contains('lr-schritt-wartet'), null, { timeout: 2500 });
+  const merk = m.log.find((x) => x.a === 'schule_merkheft');
+  assert.ok(!merk || merk.bis === null, 'frei, bevor das Merkheft da ist (Ziel aus der Karte)');
+  assert.doesNotMatch(await page.locator('#tk').innerText(), /lädt/); assert.equal(await page.locator('#tn').isVisible(), true, 'Nebenweg jetzt sichtbar');
+  assert.match(await page.locator('#tk').getAttribute('href'), /#\/(lerneinheit|wiederholen)\//);
+  // gleiches Ziel wie mit Merkheft
+  await page.waitForTimeout(3200); const mitMerk = await page.evaluate(() => lernSchrittLaden(1).then((z) => z.ziel));
+  assert.equal(await page.locator('#tk').getAttribute('href'), mitMerk);
+});
+test('Zusatz d: Prüfen zeigt „Prüfe …“ (aria-busy), ein zweites Absenden (Klick, Enter) geht nicht ab', async (t) => {
+  const srv = wk93Server(); const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: (a) => (a === 'schule_uebung_pruefen' ? 900 : 0) });
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-2');
+  await page.getByRole('button', { name: 'Markierung 4' }).click();
+  const p = page.getByRole('button', { name: 'Prüfen' }); const knopf = await p.elementHandle();
+  await p.click();
+  assert.equal(await knopf.evaluate((b) => [b.textContent, b.getAttribute('aria-busy'), b.disabled].join('|')), 'Prüfe …|true|true');
+  await knopf.evaluate((b) => { b.click(); b.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+  await page.keyboard.press('Enter');
+  await page.locator('.lr-rueck').first().waitFor(); await page.waitForTimeout(300);
+  assert.equal(calls.filter((c) => c.aktion === 'schule_uebung_pruefen').length, 1, 'genau eine Prüfung ' + JSON.stringify(calls.filter((c) => c.aktion === 'schule_uebung_pruefen').map((c) => c.daten)));
+});
+test('Zusatz e: „Meine Route“ läuft in der Haupt-App im Bereich Lernen und im Kindmodus', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' });
+  await page.goto(origin + '/#/route/1'); await page.waitForFunction(() => !document.querySelector('#main .spinner'));
+  assert.equal(await page.evaluate(() => document.body.dataset.area), 'lernen');
+  assert.equal(await page.evaluate(() => document.body.hasAttribute('data-kindmodus')), true);
+});
+
+// ---------- 1199 (Gegenprüfung Client): Doppelte Abgabe, Frische, Startziel, Kind/Zugang, Bedienung ----------
+test('1199/1: Test – Abgeben doppelt und Weiter/Zurück während des Speicherns: ein Speichern, ein Abschluss, keine Navigation dazwischen', async (t) => {
+  const { page, calls } = await setup(t, { verzoegerungJe: (a) => (['schule_test_antwort', 'schule_test_abschliessen'].includes(a) ? 700 : 0) });
+  await page.goto(origin + '/#/lerneinheit/1-1-test');
+  await page.getByRole('button', { name: 'Test starten' }).click();
+  await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click();
+  // Weiter doppelt, dazwischen Zurück und ein Punkt: nur ein Speichern, danach genau Bordkarte 2
+  const weiter = page.getByRole('button', { name: 'Weiter ›' });
+  await weiter.evaluate((b) => { b.click(); b.click(); document.querySelector('.lern-punkte button')?.click(); document.querySelector('.lern-knoepfe .secondary')?.click(); });
+  await page.getByRole('button', { name: 'Markierung 2' }).waitFor();
+  assert.equal(calls.filter((c) => c.aktion === 'schule_test_antwort').length, 1, 'ein Speichern');
+  await page.getByRole('button', { name: 'Markierung 2' }).click();
+  const ab = page.getByRole('button', { name: 'Abgeben' });
+  await ab.evaluate((b) => { b.click(); b.click(); b.dispatchEvent(new MouseEvent('click', { bubbles: true })); document.querySelector('.lern-knoepfe .secondary')?.click(); });
+  await page.getByText('1 von 2 richtig').waitFor(); await page.waitForTimeout(300);
+  assert.equal(calls.filter((c) => c.aktion === 'schule_test_antwort').length, 2, 'letzte Antwort genau einmal gespeichert');
+  assert.equal(calls.filter((c) => c.aktion === 'schule_test_abschliessen').length, 1, 'genau ein Abschluss');
+});
+test('1199/3: verbindlicher Weiter-Schritt nur mit frischem Serverstand (zwei Geräte, innerhalb von 15 s); Wiederholungen unbekannt → kein Übungsziel', async (t) => {
+  const srv = wk93Server(); const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen });
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(origin + '/#/reise/1'); await rkEndstand(page);
+  assert.match(await page.evaluate(() => lernSchrittLaden(1).then((z) => z.ziel)), /-ueben-3-start$/);
+  srv.daten.kontinente.flatMap((k) => k.fluege).filter((f) => f.thema_id === 15).forEach((f) => f.staedte.forEach((c) => { if (c.nr === 3) c.stand = 'gelandet'; }));
+  assert.match(await page.evaluate(() => lernSchrittLaden(1).then((z) => z.ziel)), /-ueben-4-start$/, 'Gerät B war weiter – sofort, nicht erst nach 15 s');
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_wiederholung') return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'weg' }) }); return route.fallback(); });
+  const z = await page.evaluate(() => lernSchrittLaden(1));
+  assert.equal(z.art, 'neutral'); assert.equal(z.ziel, '#/reise/1');
+});
+test('1199/3: alte Karte und fehlgeschlagene Aktualisierung – der alte Link wird nicht wieder frei', async (t) => {
+  const srv = rkServer(); const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(origin + '/#/stationen/1'); await page.waitForFunction(() => !document.querySelector('#main .spinner') && document.querySelector('#main').children.length > 0); await page.waitForTimeout(600);
+  await page.evaluate(() => lernCall('schule_landung_nachbuchung_gesehen', { lernender_id: 1 }));
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_reise_karte') return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'weg' }) }); return route.fallback(); });
+  await page.evaluate(() => { location.hash = '#/reise/1'; });
+  await page.locator('.lr-ziel-offen .rk-start').waitFor();
+  await page.locator('.lr-ziel-fehler').waitFor({ timeout: 8000 });
+  assert.equal(await page.locator('.lr-ziel-offen .rk-start').count(), 1, 'Hauptknopf bleibt gesperrt');
+  assert.equal(await page.locator('.lr-ziel-offen .rk-start').first().getAttribute('aria-disabled'), 'true');
+  await page.locator('.lr-ziel-offen .rk-start').first().evaluate((b) => b.click()); await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => location.hash), '#/reise/1', 'Tippen auf den gesperrten Knopf tut nichts');
+});
+test('1199/2: Buchung zwischen Teilantworten der Reiseseite – kein Zeichnen mit gemischtem Stand, frischer Neuaufbau', async (t) => {
+  const srv = rkServer(); const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: (a) => (a === 'schule_reise_karte' ? 600 : a === 'schule_uebung_pruefen' ? 0 : 100) });
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(origin + '/#/info'); await page.waitForTimeout(300); calls.length = 0;
+  await page.evaluate(() => { location.hash = '#/reise/1'; setTimeout(() => lernCall('schule_landung_nachbuchung_gesehen', { lernender_id: 1 }), 250); });
+  await rkEndstand(page);
+  const k = calls.filter((c) => c.aktion === 'schule_konto').length;
+  assert.ok(k >= 2, `konto nach der Buchung neu geholt (${k})`);
+});
+test('1199/5: wartender Weiter-Knopf per Tastatur erreichbar, Statusmeldung; alte Ansicht inert', async (t) => {
+  const srv = wk93Server(); const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, verzoegerungJe: (a) => (a === 'schule_reise_karte' ? 1500 : 100) });
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(origin + '/#/reise/1'); await rkEndstand(page);
+  await page.evaluate(() => { const k = lernSchrittKnopf(1, { gross: false }); k.id = 'tk'; document.querySelector('#main').append(k); });
+  assert.equal(await page.locator('#tk').getAttribute('tabindex'), '0'); assert.equal(await page.locator('#tk').getAttribute('aria-disabled'), 'true');
+  assert.match(await page.locator('#lern-ansage').textContent(), /wird geladen/);
+  await page.locator('#tk').focus(); await page.keyboard.press('Enter'); assert.equal(await page.evaluate(() => location.hash), '#/reise/1', 'Enter am wartenden Knopf tut nichts');
+  await page.waitForFunction(() => !document.querySelector('#tk').classList.contains('lr-schritt-wartet'), null, { timeout: 6000 });
+  assert.match(await page.locator('#lern-ansage').textContent(), /bereit/);
+  // alte Ansicht beim Rückweg: inert
+  await page.evaluate(() => { location.hash = '#/info'; }); await page.waitForTimeout(200);
+  await page.evaluate(() => lernCall('schule_landung_nachbuchung_gesehen', { lernender_id: 1 }));
+  await page.evaluate(() => { location.hash = '#/reise/1'; }); await page.locator('.lr-veraltet').waitFor();
+  assert.equal(await page.locator('.lr-veraltet').evaluate((x) => x.inert), true);
+});
+
+// ---------- Advent (App-Teil): Tür nach der Etappe, Kalender, Meine Gutscheine, Eltern-Seite, Weihnachts-Ebene der Reisekarte ----------
+// Nachgestellter Server nach inhalte/design/advent/server.md (ADVENT-S): Stand, Öffnen (client_id, max. 2 am Tag, älteste zuerst, je Etappe eins), Tür lesen,
+// Gutscheine, Einlösen, Tauschen, Eltern-Übersicht, Belegung lesen/setzen, Gutschein-Eltern. Neutrale Beispieltexte, keine echten Daten.
+const ADV_BELEG = () => new Map([
+  [1, { art: 'bild', motiv: 'koala', text: 'Ein Satz von Mama und Papa.', sterne: 50 }], [2, { art: 'gutschein', variante: 'normal', titel: 'Gutschein 2', text: 'Einlösbar bei Mama oder Papa.', sterne: 0 }],
+  [3, { art: 'sterne', variante: 'jackpot', sterne: 1111 }], [4, { art: 'sterne', variante: 'niete', sterne: 1 }], [5, { art: 'krampus', titel: 'Aufgabe 5', text: 'Heute noch.' }],
+  [6, { art: 'karte', motiv: 'nikolaus', text: 'Ein Satz zum 6.' }], [7, { art: 'sterne', variante: 'normal', sterne: 500 }], [8, { art: 'leer' }], [9, { art: 'gutschein', variante: 'tausch', titel: 'Tauschkarte' }],
+  [24, { art: 'karte', motiv: 'heiligabend', text: 'Ein Satz zum 24.', sterne: 2000 }]]);
+// aus: 'vor_start' | 'vorbei' – Kalender nicht da (server.md 3.1: aktiv false mit grund, gutscheine, menue); netzfehler: Anzahl Stand-Abrufe, die mit 503 scheitern
+function advServer({ aktiv = 1, heute = '2026-12-07', etappen = 0, offen = [], basis = null, tausch = 0, unbekannt = false, belegung = null, aus = null, netzfehler = 0 } = {}) {
+  const tag = (iso) => Number(iso.slice(8, 10)) + (iso.slice(5, 7) === '01' ? 31 : 0);
+  const st = { aktiv, heute, tausch, etappen: { 1: etappen, 2: 0 }, verbraucht: { 1: 0, 2: 0 }, beleg: { 1: belegung ? belegung() : ADV_BELEG(), 2: ADV_BELEG() }, offen: { 1: new Map(), 2: new Map() },
+    cids: new Map(), gs: [], gsNr: 0, aufrufe: [], prot: [], aus, netzfehler };
+  const neuGs = (k, nr, b) => { const g = { id: ++st.gsNr, nr, lernender_id: k, art: b.art === 'krampus' ? 'krampus' : b.variante === 'tausch' ? 'tausch' : 'gutschein', titel: b.titel || null, text: b.text || null, zustand: 'offen', getauscht: false }; st.gs.push(g); return g; };
+  const tuer = (k, nr) => { const o = st.offen[k].get(nr); if (!o) return null; return { nr, tag: o.tag, geoeffnet_am: o.am, nachgeholt: o.nachgeholt, ...o.inhalt, sterne_gutgeschrieben: !!o.inhalt.sterne, gutschein: o.gs ? { id: o.gs.id, art: o.gs.art, zustand: o.gs.zustand } : null }; };
+  for (const nr of offen) { const b = st.beleg[1].get(nr) || { art: 'leer' }; st.offen[1].set(nr, { tag: '2026-12-0' + Math.min(nr, 6), am: '2026-12-01T08:00:00Z', nachgeholt: false, inhalt: { art: b.art, variante: b.variante || null, titel: b.titel || null, text: b.text || null, motiv: b.motiv || null, sterne: b.sterne || 0 }, gs: ['gutschein', 'krampus'].includes(b.art) ? neuGs(1, nr, b) : null }); }
+  const zaehler = (k) => { const g = st.gs.filter((x) => x.lernender_id === k); return { offen: g.filter((x) => x.art === 'gutschein' && x.zustand === 'offen').length, tauschkarten: g.filter((x) => x.art === 'tausch' && x.zustand === 'offen').length,
+    eingeloest: g.filter((x) => x.zustand === 'eingeloest').length, krampus_offen: g.filter((x) => x.art === 'krampus' && x.zustand === 'offen').length, krampus_erledigt: g.filter((x) => x.zustand === 'erledigt').length }; };
+  const lage = (k) => { const tn = tag(st.heute); const heuteOffen = [...st.offen[k].values()].filter((o) => o.tag === st.heute).length; const faellig = Array.from({ length: Math.min(24, tn) }, (_, i) => i + 1).filter((n) => !st.offen[k].has(n));
+    const moeglich = tn > 37 ? 0 : Math.max(0, Math.min(2 - heuteOffen, faellig.length)); const frei = Math.max(0, Math.min(moeglich, st.etappen[k] - st.verbraucht[k]));
+    return { tn, heuteOffen, faellig, moeglich, frei, naechste: faellig[0] || null, phase: tn <= 24 ? 'laeuft' : tn <= 37 ? 'nachholen' : 'nur_ansehen' }; };
+  const stand = (k) => { if (!st.aktiv) return { ok: true, aktiv: false, grund: 'nicht_aktiv' };
+    if (st.aus) { const z = zaehler(k); return { ok: true, aktiv: false, grund: st.aus, heute: st.heute, start: '2026-12-01', sichtbar_bis: '2027-01-06', gutscheine: z, menue: { kalender: false, gutscheine: z.offen + z.tauschkarten + z.krampus_offen > 0 } }; }
+    const l = lage(k);
+    const tueren = Array.from({ length: 24 }, (_, i) => { const nr = i + 1; const o = st.offen[k].get(nr);
+      if (o) return { nr, zustand: 'offen', art: o.inhalt.art, variante: o.inhalt.variante, titel: o.inhalt.titel, motiv: o.inhalt.motiv, sterne: o.inhalt.sterne, nachgeholt: o.nachgeholt, tag: o.tag };
+      return { nr, zustand: nr === l.naechste && l.frei > 0 ? 'bereit' : nr === l.tn ? 'heute' : nr < l.tn ? 'nachholen' : nr === l.tn + 1 && l.phase === 'laeuft' ? 'morgen' : 'zu' }; });
+    return { ok: true, aktiv: true, jahr: 2026, heute: st.heute, start: '2026-12-01', nachholen_bis: '2027-01-06', sichtbar_bis: '2027-01-06', phase: l.phase, tag_nr: l.tn, max_pro_tag: 2, offen_heute: l.heuteOffen,
+      etappen_heute: st.etappen[k], moeglich_heute: l.moeglich, frei_heute: l.frei, naechste_nr: l.naechste, bereit: l.frei > 0, braucht_etappe: l.moeglich > 0 && l.frei === 0, tausch: !!st.tausch, tueren,
+      gutscheine: zaehler(k), menue: { kalender: true, gutscheine: true } }; };
+  const fehler = (t) => { throw Object.assign(new Error(t), { advFehler: t }); };
+  const f = (aktion, e, d) => {
+    if (aktion === 'schule_uebung_pruefen' && e?.karte?.neu_sitzt) st.etappen[d.lernender_id || 1]++; // eine geschaffte Etappe (Landung oder „Sitzt wieder!“)
+    if (!aktion.startsWith('schule_advent_')) return basis ? basis(aktion, e, d) : e;
+    st.aufrufe.push({ aktion, d });
+    if (unbekannt) fehler('Unbekannte Aktion');
+    const k = Number(d.lernender_id || 0);
+    if (aktion === 'schule_advent_stand') { if (st.netzfehler > 0) { st.netzfehler--; throw Object.assign(new Error('503'), { advFehler: 'Server gerade nicht erreichbar (503)' }); } return stand(k); }
+    if (!st.aktiv && !/eltern|belegung|protokoll/.test(aktion)) return { ok: true, aktiv: false, grund: 'nicht_aktiv' };
+    if (aktion === 'schule_advent_oeffnen') { if (!d.client_id) fehler('client_id fehlt (1 bis 200 Zeichen)');
+      if (st.cids.has(k + '|' + d.client_id)) return { ...st.cids.get(k + '|' + d.client_id), wiederholt: true };
+      const l = lage(k);
+      // erwartet_nr (Urteil 1219/3, mit server.md advent-s2 abzugleichen): passt die Tür nicht mehr (zweites Gerät war schneller), öffnet der Server nichts
+      // Reihenfolge wie server.md (helfer-advent-s2) Abschnitt 0: erwartete Tür schon offen → schon_offen; andere Tür dran → andere_tuer (jeweils mit stand)
+      if (d.erwartet_nr !== undefined && d.erwartet_nr !== null && st.offen[k].has(Number(d.erwartet_nr))) return { ok: true, aktiv: true, geoeffnet: true, wiederholt: true, schon_offen: true, tuer: tuer(k, Number(d.erwartet_nr)), stand: stand(k) };
+      if (d.erwartet_nr !== undefined && d.erwartet_nr !== null && l.frei > 0 && Number(d.erwartet_nr) !== l.naechste) return { ok: true, aktiv: true, geoeffnet: false, grund: 'andere_tuer', erwartet_nr: Number(d.erwartet_nr), naechste_nr: l.naechste, frei_heute: l.frei, moeglich_heute: l.moeglich, stand: stand(k) };
+      if (l.frei <= 0) return { ok: true, aktiv: true, geoeffnet: false, grund: l.moeglich === 0 && l.faellig.length ? 'limit' : !l.faellig.length ? 'alles_offen' : 'keine_etappe', letzte_nr: [...st.offen[k].entries()].filter(([, o]) => o.tag === st.heute).map(([n]) => n).pop() || null };
+      const nr = l.naechste; const b = st.beleg[k].get(nr) || { art: 'leer' }; st.verbraucht[k]++;
+      st.offen[k].set(nr, { tag: st.heute, am: '2026-12-07T06:30:00+00:00', nachgeholt: nr < l.tn, inhalt: { art: b.art, variante: b.variante || null, titel: b.titel || null, text: b.text || null, motiv: b.motiv || null, sterne: b.sterne || 0 }, gs: ['gutschein', 'krampus'].includes(b.art) ? neuGs(k, nr, b) : null });
+      const l2 = lage(k); const r = { ok: true, aktiv: true, geoeffnet: true, wiederholt: false, schon_offen: false, tuer: tuer(k, nr), frei_heute: l2.frei, moeglich_heute: l2.moeglich, naechste_nr: l2.naechste, gutscheine: zaehler(k) };
+      st.cids.set(k + '|' + d.client_id, r); st.prot.push({ id: st.prot.length + 1, am: '2026-12-07T06:30:00Z', lernender_id: k, aktion: 'oeffnen', nr }); return r; }
+    if (aktion === 'schule_advent_tuer_lesen') { const t0 = tuer(k, Number(d.nr)); if (!t0) fehler(`Türchen ${d.nr} ist noch zu`); return { ok: true, aktiv: true, tuer: t0 }; }
+    if (aktion === 'schule_advent_gutscheine') { const g = st.gs.filter((x) => x.lernender_id === k); const hatTausch = st.tausch && g.some((x) => x.art === 'tausch' && x.zustand === 'offen');
+      return { ok: true, aktiv: true, zaehler: zaehler(k), gutscheine: g.filter((x) => x.art !== 'krampus'), krampus: g.filter((x) => x.art === 'krampus'),
+        tausch: { aktiv: !!st.tausch, tauschkarten: zaehler(k).tauschkarten, geschwister: hatTausch ? [{ lernender_id: 2, name: 'Kind 2', gutscheine: st.gs.filter((x) => x.lernender_id === 2 && x.art === 'gutschein' && x.zustand === 'offen') }] : [] }, menue: { gutscheine: true } }; }
+    if (aktion === 'schule_advent_einloesen') { const g = st.gs.find((x) => x.id === d.gutschein_id && x.lernender_id === k); if (!g) fehler('Gutschein nicht gefunden');
+      if (g.art === 'krampus') fehler('Krampus-Aufgaben haken nur Mama oder Papa ab'); if (g.art === 'tausch') fehler('Die Tauschkarte wird beim Tauschen verbraucht');
+      if (g.zustand === 'eingeloest') return { ok: true, aktiv: true, wiederholt: true, gutschein: g, zaehler: zaehler(k) };
+      Object.assign(g, { zustand: 'eingeloest', eingeloest_am: '2026-12-07T18:30:00+01:00', eingeloest_von: 'kind' }); return { ok: true, aktiv: true, wiederholt: false, gutschein: g, zaehler: zaehler(k) }; }
+    if (aktion === 'schule_advent_tauschen') { if (!st.tausch) return { ok: true, aktiv: true, getauscht: false, grund: 'tausch_aus' };
+      const tk = st.gs.find((x) => x.id === d.tauschkarte_id), mein = st.gs.find((x) => x.id === d.mein_gutschein_id), fr = st.gs.find((x) => x.id === d.fremder_gutschein_id);
+      Object.assign(tk, { zustand: 'verbraucht' }); mein.lernender_id = 2; mein.getauscht = true; fr.lernender_id = k; fr.getauscht = true; return { ok: true, aktiv: true, getauscht: true, wiederholt: false }; }
+    if (aktion === 'schule_advent_eltern') return { ok: true, einstellung: { aktiv: st.aktiv, start: '2026-12-01', nachholen_bis: '2027-01-06', sichtbar_bis: '2027-01-06', max_pro_tag: 2, tausch: st.tausch, jahr: 2026 },
+      kinder: [1, 2].map((k0) => { const l = lage(k0); return { lernender_id: k0, name: 'Kind ' + k0, ist_test: false, familie: 'familie', offen: st.offen[k0].size, belegt: 24,
+        lage: { phase: l.phase, heute: st.heute, offen_heute: l.heuteOffen, etappen_heute: st.etappen[k0], frei_heute: l.frei, moeglich_heute: l.moeglich, naechste_nr: l.naechste, grund: null },
+        zaehler: zaehler(k0), gutscheine: st.gs.filter((x) => x.lernender_id === k0).map((x) => ({ ...x, eingeloest_von: x.eingeloest_von === 'kind' ? 'kind:Kind ' + k0 : x.eingeloest_von })) }; }),
+      ohne_teilnahme: [{ lernender_id: 3, name: 'Testkind', ist_test: true }], protokoll: st.prot.slice(-10) };
+    if (aktion === 'schule_advent_belegung_lesen') return { ok: true, jahr: 2026, kinder: [1, 2].map((k0) => ({ lernender_id: k0, name: 'Kind ' + k0, ist_test: false,
+      tueren: Array.from({ length: 24 }, (_, i) => { const nr = i + 1; const o = st.offen[k0].get(nr); const b = st.beleg[k0].get(nr) || null;
+        return { nr, belegung: b ? { art: b.art, variante: b.variante || null, titel: b.titel || null, text: b.text || null, sterne: b.sterne || 0, motiv: b.motiv || null } : null, offen: !!o, geoeffnet_am: o?.am || null, tag: o?.tag || null,
+          inhalt_beim_oeffnen: o ? o.inhalt : null, gutschein: o?.gs || null }; }) })) };
+    if (aktion === 'schule_advent_belegung_setzen') { const ks = d.lernender_ids || [d.lernender_id];
+      for (const k0 of ks) for (const t0 of d.tueren) if (st.offen[k0].has(t0.nr) && !d.nur_geschlossene) fehler(`Belegung: schon offene Türchen bleiben, wie sie sind (Kind ${k0}: ${t0.nr}) – nichts geändert; nur_geschlossene: true überspringt sie`);
+      const kinder = ks.map((k0) => { const ueber = []; let n = 0; for (const t0 of d.tueren) { if (st.offen[k0].has(t0.nr)) { ueber.push(t0.nr); continue; } const { nr, ...rest } = t0; st.beleg[k0].set(nr, rest); n++; } return { lernender_id: k0, gesetzt: n, unveraendert: 0, uebersprungen_offen: ueber }; });
+      return { ok: true, jahr: 2026, kinder }; }
+    if (aktion === 'schule_advent_gutschein_eltern') { const g = st.gs.find((x) => x.id === d.gutschein_id); if (!g) fehler('Gutschein nicht gefunden');
+      const vor = g.zustand;
+      if (d.aktion === 'zurueckholen') Object.assign(g, { zustand: 'offen', zurueckgeholt_am: '2026-12-07T19:00:00+01:00', zurueckgeholt_von: 'eltern:Mama' });
+      else if (d.aktion === 'erledigt') Object.assign(g, { zustand: 'erledigt', erledigt_am: '2026-12-07T19:00:00+01:00' });
+      else if (d.aktion === 'noch_nicht') Object.assign(g, { zustand: 'offen' });
+      else if (d.aktion === 'einloesen') Object.assign(g, { zustand: 'eingeloest', eingeloest_am: '2026-12-07T19:00:00+01:00', eingeloest_von: 'eltern:Mama' });
+      st.prot.push({ id: st.prot.length + 1, am: '2026-12-07T19:00:00Z', lernender_id: g.lernender_id, aktion: 'eltern_' + d.aktion.replace('einloesen', 'einloesen'), nr: g.nr, gutschein_id: g.id });
+      return { ok: true, unveraendert: vor === g.zustand, gutschein: g }; }
+    if (aktion === 'schule_advent_protokoll') return { ok: true, eintraege: st.prot };
+    return null;
+  };
+  f.neueAktionen = true; f.st = st; return f;
+}
+// lernen-api mit Fehler-Antworten (ok: false) für Advent – der Standard-Mock kennt nur ok: true
+async function advFehlerRoute(page, srv) {
+  await page.route('**/functions/v1/lernen-api/**', async (route) => {
+    const b = JSON.parse(route.request().postData() || '{}');
+    if (String(b.aktion || '').startsWith('schule_advent_')) { try { const e = srv(b.aktion, null, b.daten || {}); await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: e }) }); }
+      catch (err) { await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: err.advFehler || err.message }) }); } return; }
+    await route.fallback();
+  });
+}
+const advAktionen = (calls, a) => calls.filter((c) => c.aktion === a);
+async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, qualitaet = 'voll' } = {}) {
+  const adv = advServer({ ...srv, basis }); const anpassen = karte ? rkServer({ basis: adv }).anpassen : adv;
+  const { page, calls } = await setup(t, { gestaltung, anpassen, advent, lernSeite, rolle });
+  // Qualitätsstufe der Kartenebene: Testrechner hat wenige Kerne (auto wäre „still“) – Tests der Bewegung laufen mit „voll“, ADV 22 prüft „auto“
+  if (qualitaet) await page.addInitScript((q) => localStorage.setItem('lern.advent.qualitaet', q), qualitaet);
+  if (datum) await page.clock.setFixedTime(new Date(datum));
+  const dateien = []; page.on('request', (r) => { if (/lernen-advent\.(js|css)/.test(r.url())) dateien.push(r.url()); });
+  await advFehlerRoute(page, adv); await page.emulateMedia({ reducedMotion: bewegung }); await page.setViewportSize({ width: breite, height: hoehe });
+  return { page, calls, adv, dateien, aufrufe: (a) => adv.st.aufrufe.filter((x) => !a || x.aktion === a) };
+}
+const advReise = async (page) => { await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(400); };
+
+test('ADV 1: Sichtbarkeit nach dem Server-Stand (Urteil 1219/6) – Gerätedatum steuert nur die Ebene der Karte und wann gefragt wird; 30.11. mit Server 1.12.: Türchen; nach dem 6.1. „Meine Gutscheine“', async (t) => {
+  // [Gerätedatum, Server, Merker „Gutscheine offen“, erwartet]
+  const faelle = [
+    ['2026-11-20T12:00:00', { aus: 'vor_start' }, false, { ebene: 0, abrufe: 1, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // weit vor dem Fenster: ein Erkundungs-Abruf je Sitzung (Urteil 1230 a), nichts sichtbar, keine Datei
+    ['2026-11-30T23:30:00', { aus: 'vor_start' }, false, { ebene: 0, abrufe: 1, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // Puffertag: fragt; Server noch vor dem Start → nichts, keine Datei
+    ['2026-11-30T23:30:00', {}, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }], // Gerät noch 30.11., Server schon im Advent → Türchen/Menü/Hinweiszeile, aber keine Dekoration
+    ['2026-12-01T00:10:00', {}, false, { ebene: 1, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }],
+    ['2027-01-06T22:00:00', {}, false, { ebene: 1, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }],
+    ['2027-01-07T00:05:00', { aus: 'vorbei', offen: [2] }, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // vorbei, Gutschein offen → nur „Meine Gutscheine“
+    ['2027-02-10T10:00:00', { aus: 'vorbei', offen: [2] }, true, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // Wochen später: weiter, solange der Server offene meldet
+    ['2027-02-10T10:00:00', { aus: 'vorbei', offen: [2] }, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // neues Gerät ohne Merker: Erkundungs-Abruf findet den Gutschein (Urteil 1230 a)
+    ['2027-02-10T10:00:00', { aus: 'vorbei' }, false, { ebene: 0, abrufe: 1, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // vorbei ohne Gutscheine: ein Abruf, still
+  ];
+  for (const [datum, srv, merker, erw] of faelle) {
+    const { page, aufrufe, dateien } = await advSeite(t, { karte: true, advent: null, datum, gestaltung: 'tag', srv });
+    if (merker) await page.addInitScript(() => localStorage.setItem('lern.advent.gs.1', '1'));
+    await advReise(page); await page.waitForTimeout(600);
+    await page.locator('.rk-menue').first().click(); await page.locator('dialog.lr-blatt[open]').waitFor(); await page.waitForTimeout(200);
+    const ist = { ebene: await page.locator('.rk-fest-rand').count(), abrufe: aufrufe().length, dateien: dateien.length,
+      kal: await page.locator('dialog.lr-blatt[open] a[href^="#/advent/"]').count(), gs: await page.locator('dialog.lr-blatt[open] a[href^="#/gutscheine/"]').count(), zeile: await page.locator('.rk-adv-zeile').count() };
+    assert.deepEqual(ist, erw, `${datum} ${JSON.stringify(srv)} Merker ${merker}`);
+    // zweiter Aufbau derselben Sitzung (anderer Reiter, zurück): kein weiterer Advent-Abruf
+    await page.keyboard.press('Escape'); await page.goto(origin + '/#/weg/1'); await page.waitForTimeout(300); await advReise(page); await page.waitForTimeout(400);
+    assert.equal(aufrufe().length, erw.abrufe, `${datum}: höchstens ein Abruf je Sitzung`);
+    await page.close();
+  }
+});
+
+test('ADV 2: Schalter aus (nicht_aktiv) bzw. Server ohne Advent („Unbekannte Aktion“) – nichts sichtbar, ein Abruf je Sitzung, keine Schleife; die Ebene der Karte bleibt (braucht keinen Server)', async (t) => {
+  for (const srv of [{ aktiv: 0 }, { unbekannt: true }]) {
+    const { page, aufrufe } = await advSeite(t, { karte: true, srv, gestaltung: 'tag' });
+    const fehler = []; page.on('pageerror', (e) => fehler.push(e.message));
+    await advReise(page); await page.waitForTimeout(800);
+    await page.goto(origin + '/#/weg/1'); await page.waitForTimeout(500); await advReise(page); await page.waitForTimeout(800);
+    await page.locator('.rk-menue').first().click(); await page.locator('dialog.lr-blatt[open]').waitFor();
+    assert.equal(await page.locator('dialog.lr-blatt[open] a[href^="#/advent/"], dialog.lr-blatt[open] a[href^="#/gutscheine/"]').count(), 0);
+    assert.equal(await page.locator('.rk-adv-zeile').count(), 0, 'keine Hinweiszeile');
+    assert.equal(await page.locator('.rk-fest-rand').count(), 1, 'Weihnachts-Ebene ohne Server');
+    assert.equal(aufrufe('schule_advent_stand').length, 1, JSON.stringify(srv)); assert.deepEqual(fehler, []);
+    // Landung ohne Server: kein Türchen, es geht direkt weiter
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor(); await landeEtappe1(page);
+    if (await page.getByRole('button', { name: 'Heute keine Knobel-Bordkarte' }).count()) await page.getByRole('button', { name: 'Heute keine Knobel-Bordkarte' }).click();
+    await page.locator('.lr-abschluss-etappe .lr-ab-gross').click(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.lr-advent').count(), 0); assert.equal(aufrufe('schule_advent_oeffnen').length, 0);
+    assert.equal(aufrufe('schule_advent_stand').length, 1, 'auch nach der Landung kein zweiter Stand');
+    await page.close();
+  }
+});
+
+async function advLanden(page) {
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor(); await landeEtappe1(page);
+  if (await page.getByRole('button', { name: 'Heute keine Knobel-Bordkarte' }).count()) await page.getByRole('button', { name: 'Heute keine Knobel-Bordkarte' }).click();
+  await page.locator('.lr-abschluss-etappe').waitFor();
+}
+test('ADV 3: Tür nach der Landung – tippen öffnet die älteste (Sterne, Konto neu), Weiter führt zum ursprünglichen Ziel; „Später öffnen“ überspringt; Tastatur und aria-live', async (t) => {
+  const { page, aufrufe, calls } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6] } });
+  await advLanden(page); const ziel = await page.locator('.lr-abschluss-etappe .lr-ab-gross').innerText();
+  await page.locator('.lr-abschluss-etappe .lr-ab-gross').click(); const tuer = page.locator('.lr-advent'); await tuer.waitFor();
+  assert.match(await tuer.locator('.lr-ab-titel').innerText(), /Türchen 7/i); assert.match(await tuer.locator('.lr-ab-oben').innerText(), /ADVENTSKALENDER · MO, 7\. DEZEMBER/);
+  const klappe = page.getByRole('button', { name: 'Türchen 7 öffnen' }); assert.equal(await klappe.count(), 2, 'Klappe und großer Knopf');
+  assert.match(await tuer.locator('.adv-spaeter').innerText(), /Später öffnen – weiter zu: Zahlenstrahl/);
+  const konto0 = calls.filter((c) => c.aktion === 'schule_konto').length;
+  await page.locator('.adv-tuer-knopf').focus(); await page.keyboard.press('Enter');
+  await tuer.locator('.sterne2').waitFor(); assert.equal(aufrufe('schule_advent_oeffnen').length, 1);
+  assert.match(await tuer.locator('[role=status]').innerText(), /Türchen 7 ist offen: plus 500 Sterne\./);
+  assert.match(await tuer.locator('.lr-ab-blatt').innerText(), /TÜRCHEN 7 IST OFFEN[\s\S]*500 Sterne sind schon auf deinem Konto\.[\s\S]*Weiter: Zahlenstrahl/);
+  const k = tuer.locator('.lr-ab-blatt .lr-ab-gross'); assert.equal(await k.innerText().then((x) => x.split('\n')[0]), ziel.split('\n')[0], 'Knopf mit dem ursprünglichen Text');
+  await k.click(); await page.waitForTimeout(400); assert.equal(await page.locator('.lr-abschluss').count(), 0); assert.match(await page.evaluate(() => location.hash), /#\/lerneinheit\/1-1-erklaeren-2/);
+  const cid = aufrufe('schule_advent_oeffnen')[0].d.client_id; assert.ok(cid && cid.length <= 200, 'client_id');
+  // nächste Landung (Etappe 2): Später öffnen → kein Öffnen, weiter zum Ziel
+  await page.evaluate(() => { lernAbschlussZu(); }); const { page: p2, aufrufe: a2 } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6] } });
+  await advLanden(p2); await p2.locator('.lr-abschluss-etappe .lr-ab-gross').click(); await p2.locator('.lr-advent').waitFor();
+  await p2.locator('.adv-spaeter').click(); await p2.waitForTimeout(400);
+  assert.equal(a2('schule_advent_oeffnen').length, 0); assert.equal(await p2.locator('.lr-abschluss').count(), 0); assert.match(await p2.evaluate(() => location.hash), /erklaeren-2/);
+  // Türchen bleibt bereit: Hinweiszeile auf der Karte gold
+  await p2.goto(origin + '/#/advent/1'); await p2.locator('.td2.bereit').waitFor(); assert.equal(await p2.locator('.td2.bereit').getAttribute('data-nr'), '7');
+  assert.ok(calls.filter((c) => c.aktion === 'schule_konto').length >= konto0);
+});
+
+test('ADV 4: „Sitzt wieder!“ (Nachbessern) zählt als Etappe – dieselbe Tür vor dem nächsten Schritt', async (t) => {
+  const nb = (aktion, e) => { if (aktion !== 'schule_uebung_pruefen' || !e) return e; return { ok: true, format_ok: true, richtig: true, loesung: { wert: 2000 }, loesungsweg: 'So.', karte: { ...(e.karte || {}), folge: 3, neu_sitzt: true, sitzt: true }, sterne: 10 }; };
+  const adv = advServer({ offen: [1, 2, 3, 4, 5, 6] }); const kombi = (a, e, d) => adv(a, nb(a, e, d), d); kombi.neueAktionen = false;
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ basis: kombi }), advent: 'an' }); await advFehlerRoute(page, adv);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.locator('.lr-nb-leiste').waitFor();
+  await page.locator('.lr-bordkarte input').first().fill('7'); await page.getByRole('button', { name: 'Prüfen' }).click();
+  const ab = page.locator('.lr-nb-fertig'); await ab.waitFor(); const knopf = ab.locator('.lr-ab-gross'); assert.match(await knopf.innerText(), /Weiter nachbessern: Zahlenstrahl/);
+  await knopf.click(); const tuer = page.locator('.lr-advent'); await tuer.waitFor(); assert.match(await tuer.locator('.lr-ab-blatt').innerText(), /Etappe gelandet ✓[\s\S]*Türchen 7 öffnen/i);
+  await tuer.locator('.adv-tuer-knopf').click(); await tuer.locator('.sterne2').waitFor();
+  await tuer.locator('.lr-ab-blatt .lr-ab-gross').click(); await page.waitForTimeout(400);
+  assert.match(await page.evaluate(() => location.hash), /lerneinheit\/1-1-ueben-2|nachbessern|lerneinheit/); assert.equal(adv.st.aufrufe.filter((x) => x.aktion === 'schule_advent_oeffnen').length, 1);
+});
+
+test('ADV 5: zweites Türchen am selben Tag nach der zweiten Etappe, ein drittes nicht (Limit 2); doppelter Tipp öffnet einmal; zweites Gerät zeigt das schon offene', async (t) => {
+  const { page, aufrufe, adv } = await advSeite(t, { srv: { offen: [1, 2, 3], heute: '2026-12-07' } });
+  const st = adv.st; st.etappen[1] = 1;
+  await page.goto(origin + '/#/advent/1-oeffnen'); const tuer = page.locator('.lr-advent'); await tuer.waitFor();
+  assert.match(await tuer.locator('.lr-ab-titel').innerText(), /Türchen 4/i); assert.match(await tuer.locator('.adv-badge').innerText(), /NACHGEHOLT/);
+  await page.evaluate(() => { const k = document.querySelector('.adv-tuer-knopf'); const kl = document.querySelector('.adv-klappe'); k.click(); k.click(); kl.click(); k.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+  await tuer.locator('.niete2').waitFor(); await page.waitForTimeout(300);
+  assert.equal(aufrufe('schule_advent_oeffnen').length, 1, 'doppelter Tipp: ein Öffnen');
+  await tuer.locator('.lr-ab-blatt .lr-ab-gross').click(); await page.locator('.tafel').waitFor();
+  // zweite Etappe → zweites Türchen (5, Krampus)
+  st.etappen[1] = 2; await page.evaluate(() => render()); await page.locator('.td2.bereit').waitFor(); assert.equal(await page.locator('.td2.bereit').getAttribute('data-nr'), '5');
+  assert.match(await page.locator('.kal-held').innerText(), /Türchen 5 ist bereit/);
+  await page.locator('.td2.bereit').click(); await tuer.waitFor(); assert.match(await tuer.locator('.lr-ab-oben').innerText(), /2\. TÜRCHEN HEUTE/);
+  await tuer.locator('.adv-tuer-knopf').click(); await tuer.locator('.kr-karte').waitFor(); await tuer.locator('.lr-ab-blatt .lr-ab-gross').click(); await page.locator('.tafel').waitFor();
+  // dritte Etappe: Limit – kein drittes Türchen, Kalender „Für heute: alles raus.“, Hinweiszeile „morgen“
+  st.etappen[1] = 3; await page.evaluate(() => render()); await page.locator('.kal-held h2').filter({ hasText: 'Für heute: alles raus.' }).waitFor();
+  assert.equal(await page.locator('.td2.bereit').count(), 0); assert.match(await page.locator('.kal-banner').innerText(), /Morgen geht’s weiter/);
+  await page.locator('.td2[data-nr="6"]').click(); assert.match(await page.locator('.adv-ansage').innerText(), /Heute sind schon 2 Türchen offen – Türchen 6 geht morgen auf\./);
+  const z = await page.evaluate(async () => { const st = await lernAdventStand(1, { frisch: true }); return lernAdventZeile(1, st)?.textContent; });
+  assert.match(z, /2 Türchen heute offen – morgen geht’s weiter/);
+  // zweites Gerät: Server meldet limit mit letzte_nr → zeigt die schon offene Tür, kein Fehler
+  const n0 = aufrufe('schule_advent_oeffnen').length;
+  await page.evaluate(() => lernAdventTuerZeigen({ kindObj: { id: 1 }, kindId: 1, stand: { aktiv: true, bereit: true, naechste_nr: 6, heute: '2026-12-07', tag_nr: 7, phase: 'laeuft', offen_heute: 1 }, quelle: 'kalender', weiter: () => lernAbschlussZu() }));
+  await page.locator('.adv-tuer-knopf').click(); await page.locator('.lr-advent .kr-karte').waitFor();
+  assert.match(await page.locator('.lr-advent .adv-zeile').innerText(), /Schon offen – auf einem anderen Gerät\./); assert.equal(aufrufe('schule_advent_oeffnen').length, n0 + 1);
+});
+
+test('ADV 6: jede Art – Bild, Gutschein, Tauschkarte (Tausch aus), Jackpot, Niete, Krampus, Karte 6, Sterne, leer, Tür 24 Karte + Jackpot; Sticker; Bewegung reduzieren ohne Drehung', async (t) => {
+  const erwartet = { 1: ['.motiv-gross2', /Bild: Koala/, /Bleibt im Adventskalender[\s\S]*50 Sterne sind schon/], 2: ['.ticket', /Gutschein: Gutschein 2/, /Einlösen, wann du willst/], 3: ['.jackpot2', /Jackpot: plus 1111 Sterne/, /1 111 Sterne sind schon/],
+    4: ['.niete2', /Niete mit Trostpreis: plus 1 Stern/, /Nicht jedes Türchen ist ein Jackpot/], 5: ['.kr-karte', /Krampus-Karte: Aufgabe 5/, /Mama oder Papa haken ab/], 6: ['.karte-gross2.nikolaus', /Karte: Nikolaus-Stiefel/, /das Geschenk gibt’s von Mama und Papa/],
+    7: ['.sterne2', /Plus 500 Sterne/, /500 Sterne sind schon/], 8: ['.leer-licht2', /Nur Licht/, /Bleibt im Adventskalender/], 9: ['.ticket', /Gutschein: Tauschkarte/, /Zeig ihn Mama oder Papa/], 24: ['.karte-gross2.heiligabend', /Karte: Heiligabend am Strand/, /unterm Baum[\s\S]*2 000 Sterne sind schon/] };
+  const { page, adv } = await advSeite(t, { srv: { heute: '2026-12-24', offen: [] }, gestaltung: 'tag' });
+  for (const nr of Object.keys(erwartet).map(Number)) {
+    adv.st.offen[1] = new Map(Array.from({ length: nr - 1 }, (_, i) => [i + 1, { tag: '2026-12-01', am: 'x', nachgeholt: false, inhalt: { art: 'leer', sterne: 0 }, gs: null }])); adv.st.etappen[1] = 99; adv.st.verbraucht[1] = 0;
+    await page.goto(origin + `/#/advent/1-oeffnen`); const tuer = page.locator('.lr-advent'); await tuer.waitFor();
+    assert.match(await tuer.locator('.lr-ab-titel').innerText(), new RegExp(`Türchen ${nr}`, 'i'));
+    if (nr === 24) assert.equal(await tuer.locator('.adv-rahmen.tuer-t24').count(), 1, 'Festtür 24'); if (nr === 6) assert.equal(await tuer.locator('.adv-rahmen.tuer-t6').count(), 1, 'Tür 6 mit Stiefel');
+    await tuer.locator('.adv-tuer-knopf').click(); const [sel, aria, txt] = erwartet[nr]; await tuer.locator(sel).waitFor();
+    assert.equal(await tuer.locator('.adv-rahmen').count(), 0, 'reduziert: Inhalt sofort, keine Drehung');
+    const labels = await tuer.locator('[role=img]').evaluateAll((xs) => xs.map((x) => x.getAttribute('aria-label')).join(' | ')); assert.match(labels, aria, `${nr}: ${labels}`);
+    assert.match(await tuer.locator('.lr-ab-blatt').innerText(), txt, `${nr}`);
+    if (nr === 24) { assert.match(labels, /Dazu plus 2000 Sterne/); assert.match(await tuer.locator('.adv-dazu').innerText(), /\+2 000 ★[\s\S]*JACKPOT/); assert.match(await tuer.locator('.adv-zeile').innerText(), /Frohe Weihnachten!/); }
+    if (nr === 5) { assert.match(await tuer.locator('.lr-ab-oben').innerText(), /KRAMPUS WAR DA/); assert.equal(await tuer.getByRole('button', { name: /Eingelöst|Erledigt/ }).count(), 0, 'Krampus: kein Einlösen'); }
+    const st = tuer.locator('.lr-jw-sticker'); await st.waitFor(); const s0 = await st.innerText(); const anl = nr === 4 ? 'advent_niete' : nr === 5 ? 'advent_krampus' : 'advent';
+    assert.ok(JW.sprueche.filter((x) => x.anlass === anl).some((x) => s0.startsWith(x.sticker)), `${nr}: Sticker ${s0}`);
+    assert.doesNotMatch(await tuer.innerText(), /null|undefined/);
+  }
+});
+
+test('ADV 7: Kalender – 24 Türen als Buttons, Zustände offen/bereit/heute/nachholen/morgen/zu, offene Tür als Blatt (Inhalt nur über tuer_lesen); Hinweiszeile in „Gerade dran“; Kalender ohne Inhalte geschlossener Türen', async (t) => {
+  const { page, aufrufe } = await advSeite(t, { karte: true, srv: { offen: [1, 2, 5], etappen: 0, heute: '2026-12-07' }, gestaltung: 'tag' });
+  await advReise(page); const z = page.locator('.rk-schwebe .rk-adv-zeile'); await z.waitFor();
+  assert.match(await z.innerText(), /Türchen 3, 4 \+ 6 warten – je Etappe eins/); assert.equal(await z.getAttribute('href'), '#/advent/1');
+  await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor();
+  assert.equal(await page.locator('.tueren2 button.td2').count(), 24);
+  const zust = await page.locator('.td2').evaluateAll((xs) => Object.fromEntries(xs.map((x) => [x.dataset.nr, x.className.replace('td2 ', '').split(' ')[0]])));
+  assert.deepEqual([zust[1], zust[2], zust[5], zust[3], zust[6], zust[7], zust[8], zust[9]], ['offen', 'offen', 'offen', 'nachholen', 'nachholen', 'heute', 'morgen', 'zu']);
+  assert.equal(await page.locator('.td2[data-nr="7"]').getAttribute('aria-label'), 'Türchen 7, heute dran, nach deiner nächsten Etappe');
+  assert.equal(await page.locator('.td2[data-nr="5"]').getAttribute('aria-label'), 'Türchen 5, offen: Krampus – Aufgabe 5');
+  assert.match(await page.locator('.kal-held').innerText(), /Türchen 3, 4, 6 und 7 warten\./);
+  // keine Inhalte geschlossener Türen im Netz (Stand) – der Server schickt sie nicht, die App fragt sie nicht ab
+  assert.equal(aufrufe('schule_advent_tuer_lesen').length, 0);
+  await page.locator('.td2[data-nr="2"]').click(); const bl = page.locator('dialog.adv-blatt[open]'); await bl.waitFor();
+  assert.match(await bl.innerText(), /TÜRCHEN 2[\s\S]*Gutschein 2/); assert.deepEqual(aufrufe('schule_advent_tuer_lesen').map((x) => x.d), [{ lernender_id: 1, nr: 2 }]);
+  await bl.getByRole('button', { name: 'Schließen' }).click(); await page.locator('.td2[data-nr="8"]').click(); assert.match(await page.locator('.adv-ansage').innerText(), /Türchen 8 ist morgen dran\./);
+});
+
+test('ADV 8: Meine Gutscheine – „Eingelöst“ mit Rückfrage in der Seite (kein confirm), danach grau, durchgestrichen, unten; Krampus ohne Knopf; Tauschkarte bei Tausch aus wie ein Gutschein; Tausch an: Kind tauscht', async (t) => {
+  const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, gestaltung: 'tag' });
+  adv.st.gs.push({ id: 50, nr: 12, lernender_id: 1, art: 'gutschein', titel: 'Gutschein 12', text: 'Ein Beispiel.', zustand: 'offen', getauscht: false });
+  let dialoge = 0; page.on('dialog', (d) => { dialoge++; d.dismiss(); });
+  await page.goto(origin + '/#/gutscheine/1'); const liste = page.locator('.gs-liste').first(); await liste.waitFor();
+  const titel = () => liste.locator('.gs2 h3').allInnerTexts(); assert.deepEqual(await titel(), ['Gutschein 2', 'Tauschkarte', 'Gutschein 12']);
+  assert.equal(await liste.locator('.gs2').filter({ hasText: 'Tauschkarte' }).getByRole('button').count(), 0, 'Tausch aus: kein Knopf');
+  assert.match(await liste.locator('.gs2').filter({ hasText: 'Tauschkarte' }).innerText(), /Zeig ihn Mama oder Papa\./);
+  const kr = page.locator('.gs-liste').nth(1); assert.match(await kr.innerText(), /KRAMPUS WAR DA[\s\S]*Aufgabe 5[\s\S]*Erledigt\? Mama oder Papa haken ab\./); assert.equal(await kr.locator('button').count(), 0, 'Krampus: Kind hakt nicht ab');
+  await page.getByRole('button', { name: 'Eingelöst: Gutschein 2' }).click();
+  assert.match(await liste.locator('.gs-frage').innerText(), /„Gutschein 2“ schon bei Mama oder Papa eingelöst\?/); assert.equal(aufrufe('schule_advent_einloesen').length, 0, 'erst nach der Rückfrage');
+  await page.getByRole('button', { name: 'Doch nicht' }).click(); assert.equal(await liste.locator('.gs-frage').count(), 0);
+  await page.getByRole('button', { name: 'Eingelöst: Gutschein 2' }).click(); const ja = page.getByRole('button', { name: 'Ja, eingelöst' });
+  await page.evaluate(() => { const b = [...document.querySelectorAll('.gs-ein')].find((x) => x.textContent === 'Ja, eingelöst'); b.click(); b.click(); });
+  await page.locator('.gs2.eingeloest').waitFor(); await page.waitForTimeout(300);
+  assert.equal(aufrufe('schule_advent_einloesen').length, 1, 'doppelt: einmal'); assert.equal(dialoge, 0, 'kein confirm()');
+  assert.deepEqual(await titel(), ['Tauschkarte', 'Gutschein 12', 'Gutschein 2'], 'eingelöst unten'); assert.equal(await ja.count(), 0);
+  const ein = liste.locator('.gs2.eingeloest'); assert.match(await ein.innerText(), /✓ Eingelöst am 7\.12\.[\s\S]*EINGELÖST/);
+  assert.equal(await ein.locator('h3').evaluate((e) => getComputedStyle(e).textDecorationLine), 'line-through'); assert.ok(Number(await ein.evaluate((e) => getComputedStyle(e).opacity)) < 1);
+  assert.match(await page.locator('[role=status]').filter({ hasText: 'ist eingelöst' }).first().innerText(), /„Gutschein 2“ ist eingelöst\./);
+  // Tausch an (Server-Schalter): Kind tauscht die Tauschkarte – mit client_id
+  adv.st.tausch = 1; adv.st.gs.push({ id: 60, nr: 3, lernender_id: 2, art: 'gutschein', titel: 'Gutschein von Kind 2', zustand: 'offen', getauscht: false });
+  await page.evaluate(() => render()); await page.getByRole('button', { name: 'Tauschen' }).click(); await page.locator('.gs-tausch').waitFor();
+  assert.match(await page.locator('.gs-tausch').innerText(), /Du gibst ab:[\s\S]*Gutschein 12[\s\S]*Du bekommst:[\s\S]*Gutschein von Kind 2 \(Kind 2\)/);
+  await page.getByRole('button', { name: 'Jetzt tauschen' }).click(); await page.waitForTimeout(500);
+  const tausch = aufrufe('schule_advent_tauschen'); assert.equal(tausch.length, 1); assert.deepEqual({ ...tausch[0].d, client_id: !!tausch[0].d.client_id }, { lernender_id: 1, tauschkarte_id: 3, mein_gutschein_id: 50, fremder_gutschein_id: 60, client_id: true });
+  assert.ok((await titel()).includes('Gutschein von Kind 2'));
+});
+
+test('ADV 9: Eltern – Übersicht beider Kinder, wer was wann eingelöst hat, Zurückholen, Krampus Erledigt/Noch nicht, Tür ändern nur geschlossen (Regeln Tür 6/24, Krampus), beide am selben Tag; keine Zeile in „Zu tun“', async (t) => {
+  const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5] }, gestaltung: 'tag', breite: 1280, hoehe: 900 });
+  adv.st.gs.find((x) => x.nr === 2).zustand = 'eingeloest'; Object.assign(adv.st.gs.find((x) => x.nr === 2), { eingeloest_am: '2026-12-07T18:30:00+01:00', eingeloest_von: 'kind' });
+  await page.goto(origin + '/#/lernen'); await page.locator('.lern-zutun').waitFor(); assert.doesNotMatch(await page.locator('.lern-zutun').innerText(), /Advent|Krampus|Gutschein|Türchen/, 'keine Zeile in „Zu tun“');
+  assert.equal(await page.locator('a[href="#/adventeltern"]').count(), 1, 'Verwalten: Adventskalender');
+  await page.goto(origin + '/#/adventeltern'); const s0 = page.locator('.lr-adv-el'); await s0.waitFor();
+  assert.match(await s0.locator('.heute-z').first().innerText(), /Kind 1[\s\S]*5 von 24 offen/);
+  const gz = s0.locator('.ab-z').filter({ hasText: 'Gutschein 2' }); assert.match(await gz.innerText(), /Kind 1 · Tür 2[\s\S]*Kind 1 hat eingelöst am \d{1,2}\.12\. um \d\d:\d\d Uhr/);
+  await gz.getByRole('button', { name: 'Zurückholen: Kind 1 – Gutschein 2' }).click(); await page.waitForTimeout(400);
+  assert.deepEqual(aufrufe('schule_advent_gutschein_eltern').map((x) => x.d), [{ gutschein_id: 1, aktion: 'zurueckholen' }]); assert.equal(adv.st.gs.find((x) => x.nr === 2).zustand, 'offen');
+  await s0.getByRole('button', { name: 'Erledigt: Kind 1 – Aufgabe 5' }).click(); await page.waitForTimeout(400); assert.equal(adv.st.gs.find((x) => x.nr === 5).zustand, 'erledigt');
+  await s0.getByRole('button', { name: 'Noch nicht: Kind 1 – Aufgabe 5' }).click(); await page.waitForTimeout(400); assert.equal(adv.st.gs.find((x) => x.nr === 5).zustand, 'offen');
+  // Raster: offene Tür nicht änderbar, geschlossene Tür 12 → Gutschein für beide
+  await s0.getByRole('button', { name: /^Tür 3: Sterne – Jackpot \+1 111, schon offen$/ }).click(); assert.match(await s0.locator('.meldung').first().innerText(), /Tür 3 ist schon offen/);
+  assert.equal(await page.locator('dialog.adv-el-blatt').count(), 0);
+  await s0.getByRole('button', { name: /^Tür 12: leer.*ändern$/ }).click(); const bl = page.locator('dialog.adv-el-blatt[open]'); await bl.waitFor();
+  assert.equal(await bl.getByRole('radio', { name: 'Karte' }).isDisabled(), true, 'Karten nur auf 6 und 24');
+  await bl.getByRole('radio', { name: 'Gutschein', exact: true }).check(); await bl.getByRole('button', { name: 'Speichern' }).click(); assert.match(await bl.locator('.fehler').innerText(), /Bitte einen Titel eingeben\./);
+  await bl.getByLabel(/^Titel/).fill('Beispiel-Gutschein'); await bl.getByRole('textbox', { name: 'Text' }).fill('Neutraler Beispieltext.'); await bl.getByRole('switch', { name: 'Beide am selben Tag' }).click();
+  await bl.getByRole('button', { name: 'Speichern' }).click(); await page.waitForTimeout(500);
+  assert.deepEqual(aufrufe('schule_advent_belegung_setzen').map((x) => x.d), [{ lernender_ids: [1, 2], tueren: [{ nr: 12, art: 'gutschein', variante: 'normal', titel: 'Beispiel-Gutschein', text: 'Neutraler Beispieltext.', sterne: 0 }], nur_geschlossene: true }]);
+  // Tür 6: nur Karte; Krampus nicht neben Tür 5 (Krampus) und nicht auf 1/24
+  await page.locator('.lr-adv-el').getByRole('button', { name: /^Tür 6:/ }).click(); const b6 = page.locator('dialog.adv-el-blatt[open]'); await b6.waitFor();
+  assert.equal(await b6.getByRole('radio', { name: 'Gutschein', exact: true }).isDisabled(), true); assert.equal(await b6.getByRole('radio', { name: 'Karte' }).isChecked(), true);
+  await b6.getByRole('button', { name: 'Abbrechen' }).click();
+  await page.locator('.lr-adv-el').getByRole('button', { name: /^Tür 7:/ }).click(); const b7 = page.locator('dialog.adv-el-blatt[open]'); await b7.waitFor();
+  assert.equal(await b7.getByRole('radio', { name: 'Krampus' }).isDisabled(), true, 'nicht zwei Krampus hintereinander (über Tür 6)'); await b7.getByRole('button', { name: 'Abbrechen' }).click();
+  // Kind 2 im Umschalter
+  await page.locator('.seg').getByRole('button', { name: 'Kind 2' }).click(); assert.match(await page.locator('.raster-kopf h3').innerText(), /Kind 2/);
+});
+
+test('ADV 10: Kindwechsel – Antworten gehören zu Kind und Zugang; eine späte Antwort von Kind 1 erscheint nie bei Kind 2', async (t) => {
+  const adv = advServer({ offen: [1, 2] }); adv.st.offen[2].set(1, { tag: '2026-12-01', am: 'x', nachgeholt: false, inhalt: { art: 'bild', motiv: 'pinguin', text: 'Satz für Kind 2', sterne: 0 }, gs: null });
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: adv, advent: 'an' });
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (String(b.aktion).startsWith('schule_advent_')) { if (b.aktion === 'schule_advent_stand' && b.daten.lernender_id === 1) await new Promise((r) => setTimeout(r, 900));
+      await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: adv(b.aktion, null, b.daten) }) }); return; } await route.fallback(); });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#/advent/1'); await page.waitForTimeout(200); await page.goto(origin + '/#/advent/2'); await page.locator('.tafel').waitFor(); await page.waitForTimeout(1200);
+  assert.equal(await page.locator('.td2.offen').count(), 1, 'nur die offene Tür von Kind 2'); assert.match(await page.locator('.td2.offen').getAttribute('aria-label'), /Pinguin/);
+  assert.match(await page.evaluate(() => location.hash), /#\/advent\/2/);
+  // Gutscheine von Kind 2 zeigen keine von Kind 1
+  await page.goto(origin + '/#/gutscheine/2'); await page.locator('.gs-unter').first().waitFor(); await page.waitForTimeout(300);
+  assert.doesNotMatch(await page.locator('main').innerText(), /Gutschein 2/);
+});
+
+test('ADV 11: Reisekarte Winternacht – Ebene nur im Fenster, fängt keine Tipps ab (Pin, Zoom-Knopf, Sonne, Startknopf), Tönung unter den Pins, Mützen-Regel, Stern am aktuellen Pin, still bei „Bewegung reduzieren“, ≤ 7 bewegte Knoten, Hintergrund-Tab ohne Zeichnen', async (t) => {
+  const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', bewegung: 'no-preference' }); await advReise(page); await page.waitForTimeout(600);
+  const lage = await page.evaluate(() => { const svg = document.querySelector('.rk-svg'); const kids = [...svg.children].map((x) => x.getAttribute('class') || x.tagName);
+    return { unter: kids.indexOf('rk-fest-unter'), route: kids.indexOf('rk-routen'), oben: kids.indexOf('rk-oben'), muetzen: document.querySelectorAll('.rk-fest use[href="#rkf-mu"]').length, haeubchen: document.querySelectorAll('.rk-fest use[href="#rkf-hb"]').length,
+      bewegt: document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.target?.closest?.('.rk-fest, .rk-fest-rand, .rk-fest-unter')).length }; });
+  assert.ok(lage.unter > 0 && lage.unter < lage.route && lage.route < lage.oben, `Tönung unter Routen und Pins: ${JSON.stringify(lage)}`);
+  assert.ok(lage.muetzen >= 3 && lage.haeubchen >= 3, JSON.stringify(lage)); assert.ok(lage.bewegt <= 7 && lage.bewegt >= 1, `bewegte Knoten ${lage.bewegt}`);
+  // Stern statt Mütze am Pin „gerade dran“ (Italien)
+  const mueIt = await page.evaluate(() => { const rb = document.querySelector('.rk-rahmen').getBoundingClientRect(); const k = document.querySelector('.rk-pin[data-id="IT"] .rk-kopfring').getBoundingClientRect();
+    const x = k.left + k.width / 2 - rb.left, y = k.top + k.height / 2 - rb.top;
+    return [...document.querySelectorAll('.rk-fest use[href="#rkf-mu"]')].some((u) => { const m = (u.getAttribute('transform') || '').match(/translate\(([-\d.]+) ([-\d.]+)\)/); return m && Math.hypot(Number(m[1]) - x, Number(m[2]) - y) < 4; }); });
+  const sternDa = await page.evaluate(() => !!document.querySelector('.rk-fest .halo'));
+  assert.ok(sternDa, 'Stern über dem Ziel');
+  assert.equal(mueIt, false, 'keine Mütze am aktuellen Pin');
+  // Tipps gehen durch: an Mützen, Haube, Schnee liegt nie ein Ziel der Ebene
+  const durch = await page.evaluate(() => { const r = [...document.querySelectorAll('.rk-fest use')].map((u) => u.getBoundingClientRect()).concat([document.querySelector('.rk-zoom button').getBoundingClientRect(), document.querySelector('.rk-universum').getBoundingClientRect(), document.querySelector('.rk-start').getBoundingClientRect()]);
+    return r.map((b) => document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)).filter((e) => e && e.closest('.rk-fest, .rk-fest-rand, .rk-fest-unter')).length; });
+  assert.equal(durch, 0, 'kein Element der Ebene unter dem Finger');
+  // Tipp auf einen Pin mit Mütze (Mitte des Kopfs, unter der Krempe) öffnet sein Blatt
+  const ziel = await page.evaluate(() => { const rb = document.querySelector('.rk-rahmen').getBoundingClientRect();
+    for (const u of document.querySelectorAll('.rk-fest use[href="#rkf-mu"]')) { const m = (u.getAttribute('transform') || '').match(/translate\(([-\d.]+) ([-\d.]+)\)/); if (!m) continue;
+      const x = rb.left + Number(m[1]), y = rb.top + Number(m[2]) - 3; const e = document.elementFromPoint(x, y); const pin = e?.closest('.rk-pin');
+      if (pin) return { x, y, id: pin.dataset.id, name: pin.getAttribute('aria-label').split(',')[0] }; } return null; });
+  assert.ok(ziel, 'Pin mit Mütze erreichbar'); await page.mouse.click(ziel.x, ziel.y); await page.locator('.rk-blatt:not([hidden])').waitFor();
+  assert.match(await page.locator('.rk-blatt').innerText(), new RegExp(ziel.name)); await page.locator('.rk-blatt .rk-x').click();
+  const vb0 = await page.locator('.rk-svg').getAttribute('viewBox'); await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(300);
+  assert.notEqual(await page.locator('.rk-svg').getAttribute('viewBox'), vb0, 'Zoom-Knopf unter der Lichterkette geht');
+  // Hintergrund-Tab: Schnee steht
+  const bild = () => page.evaluate(() => document.querySelector('canvas.rkf-schnee').toDataURL().length + ':' + document.querySelector('canvas.rkf-schnee').toDataURL().slice(-60));
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+  const a = await bild(); await page.waitForTimeout(400); assert.equal(await bild(), a, 'versteckt: kein Zeichnen');
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); }); await page.waitForTimeout(300); assert.notEqual(await bild(), a, 'wieder sichtbar: läuft');
+  // Bewegung reduzieren: alles still (keine CSS-Animation der Ebene, kein Schnee, kein Schlitten)
+  const { page: p2 } = await advSeite(t, { karte: true, gestaltung: 'nacht', bewegung: 'reduce' }); await advReise(p2); await p2.waitForTimeout(600);
+  const still = await p2.evaluate(() => ({ anim: document.getAnimations().filter((a) => a.effect?.target?.closest?.('.rk-fest, .rk-fest-rand, .rk-fest-unter')).length,
+    schnee: (() => { const c = document.querySelector('canvas.rkf-schnee'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; return s; })(),
+    schlitten: getComputedStyle(document.querySelector('.rkf-schlitten')).display, klasse: document.querySelector('.rk').classList.contains('lr-adv-bewegt') }));
+  assert.deepEqual(still, { anim: 0, schnee: 0, schlitten: 'none', klasse: false });
+});
+
+test('ADV 12: Karte – Sonderfälle 6.12. Stiefel, 24.12. Schlitten quer über die Karte (einmal am Tag), 31.12. Feuerwerk neben dem Ziel; sonst keiner', async (t) => {
+  for (const [tag, sonder] of [[6, 'stiefel'], [24, ''], [31, 'feuerwerk'], [12, '']]) {
+    const { page } = await advSeite(t, { karte: true, advent: null, datum: `2026-12-${String(tag).padStart(2, '0')}T10:00:00`, gestaltung: 'nacht', bewegung: 'no-preference' });
+    await advReise(page); await page.waitForTimeout(500);
+    assert.equal(await page.locator('.rk').getAttribute('data-fest-sonder'), sonder, `${tag}.12.`);
+    assert.equal(await page.locator('#rkf-weltbahn').count(), tag === 24 ? 1 : 0, `${tag}.12. Weltbahn`);
+    assert.equal(await page.locator('.rk-fest .feuerwerk').count(), tag === 31 ? 3 : 0);
+    if (tag === 24) {
+      // Früher fest 1,5 s gewartet und einmal geprüft: unter Last kam das erste Bild der Schleife später, und ein zweiter Aufbau der Rand-Ebene (z. B. Schild lädt nach,
+      // „Gerade dran“ wird höher) beendete den Flug („heute schon geflogen“). Jetzt: warten, bis er fliegt (Flug dauert 7 s), dann Neuaufbau mitten im Flug – er fliegt weiter.
+      const fliegt = () => page.locator('.rkf-schlitten').evaluate((e) => getComputedStyle(e).display !== 'none' && /translate/.test(e.style.transform));
+      await page.waitForFunction(() => { const e = document.querySelector('.rkf-schlitten'); return e && getComputedStyle(e).display !== 'none' && /translate/.test(e.style.transform); }, null, { timeout: 6000 });
+      const lage1 = await page.locator('.rkf-schlitten').evaluate((e) => e.style.transform);
+      await page.setViewportSize({ width: 440, height: 844 }); await page.waitForTimeout(400); // Rand-Ebene wird neu aufgebaut (Urteil 1219/7: 390 → 440 px)
+      assert.ok(await fliegt(), 'Schlitten fliegt nach Neuaufbau weiter');
+      assert.notEqual(await page.locator('.rkf-schlitten').evaluate((e) => e.style.transform), lage1, 'und bewegt sich');
+      // einmal am Tag: neu laden (gleiches Gerät, gleicher Tag) – kein zweiter Flug
+      await page.reload(); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(1500);
+      assert.equal(await page.locator('.rkf-schlitten').evaluate((e) => getComputedStyle(e).display), 'none', 'am selben Tag nur einmal');
+    }
+    await page.close();
+  }
+});
+
+test('ADV 13: beide Einstiege – Schul-Seite (lernen/) mit Kind-Code: Menü „Adventskalender“/„Meine Gutscheine“, Kalender und Gutscheine; Eltern-Seite dort für Kinder gesperrt; Hülle enthält die Advent-Dateien', async (t) => {
+  const { page } = await advSeite(t, { srv: { offen: [1, 2] }, lernSeite: true, rolle: 'kind', gestaltung: 'tag', karte: true });
+  await page.goto(origin + '/lernen/'); await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/);
+  await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(500);
+  await page.locator('.rk-menue').first().click(); const m = page.locator('dialog.lr-blatt[open]'); await m.waitFor();
+  await m.locator('a[href="#/advent/1"]').waitFor(); assert.match(await m.innerText(), /Adventskalender[\s\S]*Meine Gutscheine/);
+  await m.locator('a[href="#/advent/1"]').click(); await page.locator('.tafel').waitFor(); assert.equal(await page.locator('.td2').count(), 24);
+  await page.goto(origin + '/lernen/#/gutscheine/1'); await page.locator('.gs-liste').first().waitFor();
+  await page.goto(origin + '/lernen/#/adventeltern'); await page.waitForURL(/#\/reise\/1$/);
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'); const v = fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/lernen\.js\?v=([\w.-]+)/)[1];
+  for (const f of ['lernen-advent.js', 'lernen-advent.css']) assert.ok(sw.includes(`'./${f}?v=${v}'`), `${f} in HUELLE`);
+  const geladen = await page.evaluate(() => [...document.querySelectorAll('script[src*="lernen-advent"], link[href*="lernen-advent"]')].map((x) => x.src || x.href));
+  assert.ok(geladen.every((u) => u.endsWith('?v=' + v)) && geladen.length === 2, JSON.stringify(geladen));
+});
+
+test('ADV 14: Ladezeit – Reiseseite im Fenster: höchstens ein Advent-Abruf je Sitzung (zweimal öffnen = ein Stand), sonst gleiche Abrufe wie ohne Advent; Bildrate beim Ziehen gemessen (CPU 4× gedrosselt)', async (t) => {
+  const abrufe = {};
+  for (const modus of ['aus', 'an']) {
+    const { page, calls, aufrufe } = await advSeite(t, { karte: true, advent: modus, gestaltung: 'tag' });
+    await advReise(page); await page.waitForTimeout(800); await page.goto(origin + '/#/weg/1'); await page.waitForTimeout(400); await advReise(page); await page.waitForTimeout(800);
+    abrufe[modus] = { api: calls.length + aufrufe().length, advent: aufrufe().length, liste: [...new Set(calls.map((c) => c.aktion))].sort().join(',') };
+    await page.close();
+  }
+  console.log('# ADV Abrufe', JSON.stringify(abrufe));
+  assert.equal(abrufe.an.advent, 1); assert.ok(abrufe.an.api <= abrufe.aus.api + 1, 'höchstens ein Abruf mehr'); assert.equal(abrufe.an.liste, abrufe.aus.liste);
+  const fps = {};
+  for (let w = 0; w < 3; w++) for (const modus of ['aus', 'an', 'auto']) { // an = Qualität voll; auto = automatische Stufe (Urteil 1230 c; hier 2 Kerne → still)
+    const { page } = await advSeite(t, { karte: true, advent: modus === 'aus' ? 'aus' : 'an', gestaltung: 'tag', bewegung: 'no-preference', qualitaet: modus === 'auto' ? 'auto' : 'voll' }); await advReise(page); await page.waitForTimeout(1200);
+    const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const r = await page.evaluate(() => new Promise((ok) => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
+      const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
+      ev('pointerdown', x0, y0); const f = []; const t0 = performance.now(); let i = 0;
+      const l = (tt) => { f.push(tt); i++; ev('pointermove', x0 + Math.sin(i / 8) * 90 + 20, y0 + Math.cos(i / 11) * 60); if (tt - t0 < 3000) requestAnimationFrame(l); else { ev('pointerup', x0, y0); const d = f.slice(1).map((x, j) => x - f[j]); ok({ fps: d.length / ((f.at(-1) - f[0]) / 1000), max: Math.max(...d) }); } };
+      requestAnimationFrame(l); }));
+    (fps[modus] ||= []).push(r); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await page.close();
+  }
+  const med = (xs) => xs.map((x) => x.fps).sort((a, b) => a - b)[1];
+  const lang = (m) => Math.round(Math.max(...fps[m].map((x) => x.max)));
+  console.log(`# ADV Bildrate beim Ziehen (390 px, CPU 4×): ohne Ebene ${med(fps.aus).toFixed(1)} fps, Ebene voll ${med(fps.an).toFixed(1)} fps, Ebene auto ${med(fps.auto).toFixed(1)} fps; längstes Bild ${lang('aus')} / ${lang('an')} / ${lang('auto')} ms`);
+  assert.ok(med(fps.an) > 5, 'Karte bleibt bedienbar');
+  assert.ok(med(fps.auto) >= med(fps.aus) * 0.7, `Stufe auto nicht spürbar langsamer als ohne Ebene (${med(fps.auto).toFixed(1)} / ${med(fps.aus).toFixed(1)})`);
+});
+
+// ---------- Advent-Feinschliff: Bilder vorher/nachher (nur mit ADV_BILDER=vorher|nachher) ----------
+// Kalender (Tür „nachholen“) bei 390 und 320 px, Karte unten (Quellenzeile, Jugendwort-Schild) bei 390 und 320 px
+// Beschriftungen der Türen, deren Text über das Feld hinausragt (Text als Range gemessen, nicht nur scrollWidth)
+const advAngeschnitten = (page) => page.evaluate(() => [...document.querySelectorAll('.td2 .s')].filter((s) => s.textContent.trim()).flatMap((s) => {
+  const b = s.getBoundingClientRect(); const k = s.closest('.td2').getBoundingClientRect(); const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); const t = [];
+  for (let n = w.nextNode(); n; n = w.nextNode()) { const r = document.createRange(); r.selectNodeContents(n); t.push(...r.getClientRects()); }
+  return t.some((x) => x.width && (x.right > Math.min(b.right, k.right - 2) + .5 || x.left < Math.max(b.left, k.left) - .5)) ? [`${s.closest('.td2').dataset.nr}:${s.textContent.trim()}`] : []; }));
+const advUeberlapp = (page) => page.evaluate(() => { // Mützen/Häubchen, die in die Quellenzeile oder das Jugendwort-Schild ragen (Bildschirm-Rechtecke)
+  const r = (e) => e && e.getBoundingClientRect(); const ziele = [['quelle', r(document.querySelector('.rk-quelle'))], ['jw', r(document.querySelector('.rk-schwebe-karte .lr-jw-ecke'))], ['schwebe', r(document.querySelector('.rk-schwebe-karte'))]].filter(([, b]) => b && b.width);
+  const schnitt = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  return [...document.querySelectorAll('.rk-fest use')].flatMap((u) => { const b = u.getBoundingClientRect(); return ziele.filter(([, z]) => schnitt(b, z) > 1).map(([n]) => `${u.getAttribute('href')}→${n}`); }); });
+test('ADV 15: Feinschliff – Tür „nachholen“ bei 390 und 320 px nicht angeschnitten; Mützen, Häubchen und die Mütze am Jugendwort-Schild lassen die Quellenzeile frei', async (t) => {
+  for (const breite of [390, 320]) {
+    const { page } = await advSeite(t, { karte: true, srv: { offen: [1, 2, 5], etappen: 0, heute: '2026-12-07' }, gestaltung: 'nacht', breite });
+    await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor();
+    assert.equal(await page.locator('.td2.nachholen').count(), 3);
+    assert.deepEqual(await advAngeschnitten(page), [], `${breite} px: keine Beschriftung über den Rand`);
+    await advReise(page); await page.locator('.rk-schwebe-karte .lr-jw-ecke').waitFor(); await page.waitForTimeout(300);
+    assert.deepEqual(await advUeberlapp(page), [], `${breite} px: keine Mütze/kein Häubchen in Quellenzeile oder Schild`);
+    const jw = await page.evaluate(() => { const m = document.querySelector('.rk-schwebe-karte .lr-jw-ecke > .lr-fest-jw-muetze'); const q = document.querySelector('.rk-quelle').getBoundingClientRect();
+      const b = m.getBoundingClientRect(); return { seite: m.dataset.seite, frei: b.width === 0 || b.right < q.left || b.left > q.right || b.bottom < q.top || b.top > q.bottom, hidden: m.getAttribute('aria-hidden') }; });
+    assert.ok(jw.frei && jw.hidden === 'true', `${breite} px: Mütze am Schild ${JSON.stringify(jw)}`);
+    const quelleFrei = await page.evaluate(() => { const q = document.querySelector('.rk-quelle').getBoundingClientRect(); const j = document.querySelector('.rk-schwebe-karte .lr-jw-ecke').getBoundingClientRect();
+      return j.right < q.left || j.left > q.right || j.bottom < q.top || j.top > q.bottom; });
+    assert.ok(quelleFrei, `${breite} px: Jugendwort-Schild verdeckt die Quellenzeile nicht`);
+    const haube = await page.evaluate(() => { const k = document.querySelector('.rk-schwebe-karte').getBoundingClientRect(); const q = document.querySelector('.rk-quelle').getBoundingClientRect(); return k.top - 3 >= q.bottom - .5; });
+    assert.ok(haube, `${breite} px: Schneehaube unter der Quellenzeile`);
+    await page.close();
+  }
+});
+
+test('ADV Bilder: Kalender „nachholen“ 390/320 px und Karte unten (Mützen und Quellenzeile) – Bilder vorher/nachher', { skip: !process.env.ADV_BILDER }, async (t) => {
+  const ziel = path.join(root, 'inhalte/design/advent/umsetzung-bilder'); fs.mkdirSync(ziel, { recursive: true }); const art = process.env.ADV_BILDER;
+  for (const breite of [390, 320]) for (const gestaltung of ['tag', 'nacht']) {
+    const { page } = await advSeite(t, { karte: true, srv: { offen: [1, 2, 5], etappen: 0, heute: '2026-12-07' }, gestaltung, breite });
+    await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor(); await page.waitForTimeout(300);
+    console.log(`# ADV Bilder ${art} Kalender ${breite} ${gestaltung}: angeschnitten ${JSON.stringify(await advAngeschnitten(page))}`);
+    await page.locator('.tafel').screenshot({ path: path.join(ziel, `${art}-a-kalender-nachholen-${breite}-${gestaltung}.png`) });
+    await advReise(page); await page.waitForTimeout(800);
+    console.log(`# ADV Bilder ${art} Karte ${breite} ${gestaltung}: ${JSON.stringify(await advUeberlapp(page))}`);
+    const rb = await page.locator('.rk-rahmen').boundingBox();
+    await page.screenshot({ path: path.join(ziel, `${art}-b-karte-unten-${breite}-${gestaltung}.png`), clip: { x: rb.x, y: Math.max(rb.y, rb.y + rb.height - 300), width: rb.width, height: Math.min(300, rb.height) } });
+    await page.close();
+  }
+});
+
+// ---------- Urteil 1219: Advent-App – Regressionstests ----------
+// Advent-Abrufe gezielt verzögern (über advFehlerRoute gelegt; zuletzt registrierte Route gewinnt)
+async function advVerzoegern(page, aktionen, ms) {
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); if (aktionen.includes(b.aktion)) await new Promise((r) => setTimeout(r, ms)); await route.fallback(); });
+}
+test('ADV 16: verspätetes Modul + Routenwechsel (Eltern, Kalender, Gutscheine) – die Modulseite startet nicht über der neuen Ansicht; Tür nach der Etappe: Mehrfachtipp = eine Fortsetzung, verlassene Ansicht = keine Tür', async (t) => {
+  for (const [ziel, wohin, rolle] of [['#/adventeltern', '#/info', 'eltern'], ['#/advent/1', '#/lernen', undefined], ['#/gutscheine/1', '#/lernen', undefined]]) {
+    const { page, aufrufe } = await advSeite(t, { srv: { offen: [2] }, rolle });
+    await page.route('**/lernen-advent.js*', async (r) => { await new Promise((ok) => setTimeout(ok, 1200)); await r.continue(); });
+    await page.goto(origin + '/' + wohin); await page.waitForTimeout(300);
+    await page.evaluate((h) => { location.hash = h; }, ziel); await page.waitForTimeout(150);
+    await page.evaluate((h) => { location.hash = h; }, wohin); await page.waitForTimeout(2000);
+    assert.equal(await page.evaluate(() => location.hash), wohin);
+    assert.equal(await page.locator('.lr-adv-el, .tafel, .gs-seite').count(), 0, `${ziel} → ${wohin}: nichts über der neuen Ansicht`);
+    assert.equal(aufrufe('schule_advent_eltern').length + aufrufe('schule_advent_gutscheine').length, 0, `${ziel}: keine Abrufe der verlassenen Seite`);
+    await page.close();
+  }
+  // Tür nach der Etappe: Stand kommt spät; dreimal tippen → genau eine Tür, „Später öffnen“ → genau ein Weiter
+  { const { page, aufrufe } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6] } });
+    await advLanden(page); await advVerzoegern(page, ['schule_advent_stand'], 900);
+    await page.evaluate(() => { window.__tueren = 0; new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.querySelector?.('.lr-advent')) window.__tueren++; }))).observe(document.body, { childList: true }); });
+    const gross = page.locator('.lr-abschluss-etappe .lr-ab-gross'); for (let i = 0; i < 3; i++) await gross.click({ timeout: 2000 }).catch(() => null);
+    await page.locator('.lr-advent').waitFor(); await page.waitForTimeout(600);
+    assert.equal(await page.evaluate(() => window.__tueren), 1, 'eine Tür');
+    await page.locator('.adv-spaeter').click(); await page.waitForTimeout(500);
+    assert.match(await page.evaluate(() => location.hash), /erklaeren-2$/, 'weiter zum ursprünglichen Ziel'); assert.equal(await page.locator('.lr-abschluss').count(), 0);
+    assert.equal(await page.evaluate(() => window.__tueren), 1, 'auch danach keine zweite Tür'); assert.equal(aufrufe('schule_advent_oeffnen').length, 0);
+    await page.close(); }
+  // Ansicht verlassen, bevor der Stand da ist → keine Tür auf der neuen Seite
+  { const { page } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6] } });
+    await advLanden(page); await advVerzoegern(page, ['schule_advent_stand'], 1200);
+    await page.locator('.lr-abschluss-etappe .lr-ab-gross').click(); await page.evaluate(() => { lernAbschlussZu(); location.hash = '#/merkheft/1'; });
+    await page.waitForTimeout(1800); assert.equal(await page.locator('.lr-advent').count(), 0, 'keine Tür nach Ansichtswechsel'); assert.equal(await page.evaluate(() => location.hash), '#/merkheft/1');
+    await page.close(); }
+});
+
+test('ADV 17: Gutschein einlösen – Schalter 1→0 zwischen Rückfrage und Bestätigung: kein „eingelöst“; Erfolg nur aus bestätigtem Gutschein; Fokus danach auf der Karte', async (t) => {
+  const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [2] }, gestaltung: 'tag' });
+  await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-liste').first().waitFor();
+  await page.getByRole('button', { name: 'Eingelöst: Gutschein 2' }).click();
+  adv.st.aktiv = 0; // Eltern schalten den Kalender aus, während die Rückfrage offen ist
+  await page.getByRole('button', { name: 'Ja, eingelöst' }).click(); await page.getByText('Der Adventskalender ist gerade aus.').waitFor();
+  assert.equal(await page.locator('.gs-stempel').count(), 0, 'kein Stempel EINGELÖST'); assert.equal(adv.st.gs.find((x) => x.nr === 2).zustand, 'offen');
+  assert.equal(aufrufe('schule_advent_einloesen').length, 1);
+  adv.st.aktiv = 1; await page.reload(); await page.locator('.gs-liste').first().waitFor();
+  await page.getByRole('button', { name: 'Eingelöst: Gutschein 2' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
+  await page.locator('.gs2.eingeloest .gs-stempel').waitFor(); assert.equal(adv.st.gs.find((x) => x.nr === 2).zustand, 'eingeloest');
+  await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => document.activeElement?.closest('[data-id]')?.querySelector('h3')?.textContent), 'Gutschein 2', 'Fokus auf der eingelösten Karte (kein offener mehr)');
+  // Antwort ohne bestätigten Gutschein (z. B. andere ID) → nichts behaupten, Liste neu
+  adv.st.gs.push({ id: 60, nr: 12, lernender_id: 1, art: 'gutschein', titel: 'Gutschein 12', zustand: 'offen', getauscht: false });
+  await page.reload(); await page.locator('.gs-liste').first().waitFor();
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_advent_einloesen') { await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { ok: true, aktiv: true, gutschein: { id: 999, zustand: 'eingeloest' } } }) }); return; } await route.fallback(); });
+  await page.getByRole('button', { name: 'Eingelöst: Gutschein 12' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
+  await page.getByText('Das ließ sich nicht bestätigen.').waitFor({ state: 'attached' });
+  assert.equal(await page.locator('.gs2[data-id="60"] .gs-stempel').count(), 0, 'nicht als eingelöst gezeigt');
+});
+
+test('ADV 18: zwei Geräte, zwei bereite Türen (server.md advent-s2) – Öffnen sendet erwartet_nr; „schon_offen“: Tür zeigen ohne Buchung; „andere_tuer“: nichts öffnen, mit stand die jetzt richtige Tür', async (t) => {
+  const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [1, 2], etappen: 2 }, gestaltung: 'tag' });
+  await page.goto(origin + '/#/advent/1-oeffnen'); const tuer = page.locator('.lr-advent'); await tuer.waitFor();
+  assert.match(await tuer.locator('.lr-ab-titel').innerText(), /Türchen 3/i);
+  adv('schule_advent_oeffnen', null, { lernender_id: 1, client_id: 'anderes-geraet', erwartet_nr: 3 }); // das zweite Gerät öffnet Tür 3
+  await page.locator('.adv-tuer-knopf').click(); await tuer.locator('.lr-ab-blatt').getByText('Türchen 3 ist offen').waitFor();
+  assert.match(await tuer.locator('.adv-zeile').innerText(), /Schon offen – auf einem anderen Gerät/);
+  assert.deepEqual([...adv.st.offen[1].keys()].sort((a, b) => a - b), [1, 2, 3], 'nichts doppelt gebucht');
+  // veraltete Anzeige: Tür 4 steht da, aber Tür 1 ist wieder fällig (z. B. von den Eltern zurückgesetzt) → andere_tuer, mit stand Tür 1
+  await page.evaluate(() => lernAbschlussZu()); await page.goto(origin + '/#/advent/1-oeffnen'); await tuer.waitFor();
+  assert.match(await tuer.locator('.lr-ab-titel').innerText(), /Türchen 4/i);
+  adv.st.offen[1].delete(1);
+  await page.locator('.adv-tuer-knopf').click();
+  await page.waitForFunction(() => /Türchen 1/i.test(document.querySelector('.lr-advent .lr-ab-titel')?.textContent || ''), null, { timeout: 4000 });
+  assert.equal(adv.st.offen[1].has(4), false, 'Tür 4 nicht geöffnet');
+  await page.locator('.adv-tuer-knopf').click(); await tuer.locator('.lr-ab-blatt').getByText('Türchen 1 ist offen').waitFor();
+  assert.deepEqual(aufrufe('schule_advent_oeffnen').filter((x) => x.d.client_id !== 'anderes-geraet').map((x) => x.d.erwartet_nr), [3, 4, 1]);
+});
+
+test('ADV 19: Netzfehler beim Stand wird nicht als „aus“ gemerkt (nächster Aufbau fragt wieder); Zugangswechsel leert den Advent-Stand', async (t) => {
+  const { page, aufrufe } = await advSeite(t, { karte: true, srv: { netzfehler: 1 }, gestaltung: 'tag' });
+  await advReise(page); await page.waitForTimeout(600);
+  assert.equal(await page.locator('.rk-adv-zeile').count(), 0, 'erster Abruf scheitert: keine Zeile');
+  await page.goto(origin + '/#/weg/1'); await page.waitForTimeout(400); await advReise(page);
+  await page.locator('.rk-adv-zeile').waitFor(); assert.equal(aufrufe('schule_advent_stand').length, 2, 'genau ein neuer Versuch beim nächsten Aufbau');
+  await page.goto(origin + '/#/weg/1'); await page.waitForTimeout(400); await advReise(page); await page.waitForTimeout(400);
+  assert.equal(aufrufe('schule_advent_stand').length, 2, 'danach gemerkt (ein Abruf je Sitzung und Tag)');
+  const n = await page.evaluate(() => { const vor = lernAdventSt.size; store.token = 'anderer-zugang'; lernSitzungPruefen(); return [vor, lernAdventSt.size]; });
+  assert.ok(n[0] >= 1 && n[1] === 0, `Zugangswechsel: ${n}`);
+});
+
+test('ADV 20: vollständiger Weg mit den Antwortformen aus server.md – Gerät 30.11., Server 7.12.: Landung → Tür → Öffnen (Sterne in tuer.sterne_gutgeschrieben → Konto neu) → Weiter → Kalender → Gutschein einlösen', async (t) => {
+  const beleg = () => { const m = ADV_BELEG(); m.set(1, { art: 'gutschein', variante: 'normal', titel: 'Kinoabend', text: 'Du suchst den Film aus.', sterne: 20 }); return m; };
+  const { page, adv, aufrufe, calls } = await advSeite(t, { advent: null, datum: '2026-11-30T18:00:00', srv: { belegung: beleg } });
+  await advLanden(page); await page.locator('.lr-abschluss-etappe .lr-ab-gross').click();
+  const tuer = page.locator('.lr-advent'); await tuer.waitFor(); assert.match(await tuer.locator('.lr-ab-titel').innerText(), /Türchen 1/i);
+  const konto0 = calls.filter((c) => c.aktion === 'schule_konto').length;
+  await page.locator('.adv-tuer-knopf').click(); await tuer.locator('.lr-ab-blatt').getByText('Türchen 1 ist offen').waitFor();
+  const r = adv.st.cids.values().next().value; assert.equal(r.tuer.sterne_gutgeschrieben, true); assert.equal('sterne_gutgeschrieben' in r, false, 'Form wie server.md: nur in tuer');
+  await tuer.locator('.lr-ab-blatt .lr-ab-gross').click(); await page.waitForTimeout(500); assert.match(await page.evaluate(() => location.hash), /erklaeren-2/);
+  await page.goto(origin + '/#/reise/1'); await page.waitForTimeout(800);
+  assert.ok(calls.filter((c) => c.aktion === 'schule_konto').length > konto0, 'Konto nach gutgeschriebenen Sternen neu geholt');
+  await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor(); assert.equal(await page.locator('.td2[data-nr="1"]').getAttribute('class'), 'td2 offen geschenk');
+  await page.goto(origin + '/#/gutscheine/1'); await page.getByRole('button', { name: 'Eingelöst: Kinoabend' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
+  await page.locator('.gs2.eingeloest').waitFor(); assert.equal(adv.st.gs[0].zustand, 'eingeloest'); assert.equal(aufrufe('schule_advent_einloesen').length, 1);
+});
+
+test('ADV 21: Ziehen der Karte – die Schnee-Schleife plant kein rAF je Bild, sondern pausiert und wacht nach der Ruhezeit wieder auf', async (t) => {
+  const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', bewegung: 'no-preference' });
+  await page.addInitScript(() => { const r0 = window.requestAnimationFrame.bind(window); window.__lauf = 0; window.requestAnimationFrame = (cb) => { if (cb.name === 'lauf') window.__lauf++; return r0(cb); }; });
+  await advReise(page); await page.waitForTimeout(800);
+  const n = await page.evaluate(() => new Promise((ok) => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
+    const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
+    ev('pointerdown', x0, y0); const t0 = performance.now(); const vor = window.__lauf; let i = 0;
+    const l = (tt) => { i++; ev('pointermove', x0 + Math.sin(i / 8) * 90, y0 + Math.cos(i / 11) * 60); if (tt - t0 < 1500) requestAnimationFrame(l); else { ev('pointerup', x0, y0); ok({ lauf: window.__lauf - vor, bilder: i }); } };
+    requestAnimationFrame(l); }));
+  // vorher: ein rAF der Schleife je Bild (lauf ≈ bilder); jetzt höchstens ein Aufwachen je Ruhezeit (180 ms) – in 1,5 s also ≤ 10
+  assert.ok(n.bilder >= 10, JSON.stringify(n)); assert.ok(n.lauf <= 10 && n.lauf < n.bilder * 0.6, `beim Ziehen pausiert: ${JSON.stringify(n)}`);
+  const nach = await page.evaluate(() => new Promise((ok) => { const v = window.__lauf; setTimeout(() => ok(window.__lauf - v), 700); }));
+  assert.ok(nach > 10, `nach dem Ziehen läuft der Schnee wieder (${nach})`);
+});
+
+// ---------- Urteil 1220 B1/B2: unbekannter Pflichtstand gibt keinen Übungsstart frei ----------
+test('Urteil 1220 B1: Rückfall ohne Kartendaten (Abflugtafel) – Wiederholung UND Reisekarte 503: beide Einstiege führen zum Check-in, keiner zur Übung', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' });
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (['schule_wiederholung', 'schule_reise_karte'].includes(b.aktion)) return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst nicht verfügbar' }) });
+    return route.fallback(); });
+  await page.goto(origin + '/#/reise/1'); await page.locator('.lr-abflugtafel').waitFor({ timeout: 8000 });
+  const links = await page.evaluate(() => [...document.querySelectorAll('.lr-flug-jetzt, .lr-einsteigen-knopf')].map((a) => [a.className, a.getAttribute('href'), a.textContent.trim()]));
+  assert.equal(links.length, 2, JSON.stringify(links));
+  for (const [k, h, txt] of links) { assert.equal(h, '#/wiederholen/1', `${k}: ${txt}`); assert.doesNotMatch(txt, /EINSTEIGEN|Einsteigen/, k); }
+  assert.equal(await page.locator('a[href*="-ueben-"][href$="-start"]').count(), 0, 'kein Übungsstart auf der Seite');
+});
+test('Urteil 1220 B2: Schritt-Knopf – Kind nicht ladbar (Frische unbekannt) → neutral zur Reisekarte, nie das Ziel „vorher“', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' });
+  await page.goto(origin + '/#/info'); await page.waitForTimeout(300);
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (['schule_uebersicht', 'schule_konto'].includes(b.aktion)) return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'weg' }) });
+    return route.fallback(); });
+  const r = await page.evaluate(async () => { lernVergessen(); const z = await lernSchrittLaden(1);
+    const a = lernSchrittKnopf(1, { vorher: { text: 'Weiter in Rom', klein: null, ziel: '#/lerneinheit/1-1-ueben-1-start' } }); document.body.append(a); await a.frei;
+    return { z, href: a.getAttribute('href'), art: a.dataset.schritt, text: a.textContent }; });
+  assert.equal(r.z, null); assert.equal(r.href, '#/reise/1'); assert.equal(r.art, 'neutral'); assert.match(r.text, /Zur Reisekarte/);
+});
+
+test('ADV 22 (Urteil 1230 c): Qualitätsstufe der Kartenebene – auto: wenig Kerne → still (Mützen, Tönung, Lichterkette stehend; kein Schnee, kein Schlitten); gemessen unter 20 fps beim Ziehen → still; voll bleibt voll', async (t) => {
+  const schnee = (page) => page.evaluate(() => { const c = document.querySelector('canvas.rkf-schnee'); if (!c) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; return s; });
+  // 1) wenige Kerne (Testrechner: hardwareConcurrency fest 2)
+  { const { page } = await advSeite(t, { karte: true, gestaltung: 'nacht', bewegung: 'no-preference', qualitaet: 'auto', datum: '2026-12-24T10:00:00', advent: null });
+    await page.addInitScript(() => Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 2 }));
+    await advReise(page); await page.waitForTimeout(1500);
+    assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'still');
+    assert.equal(await schnee(page), 0, 'kein Schnee'); assert.equal(await page.locator('canvas.rkf-schnee, .rkf-schlitten, .rkf-glanz').count(), 0, 'keine Leinwand, kein Schlitten (24.12.), keine Leucht-Ebenen');
+    assert.equal(await page.locator('.rk-fest-rand svg.rkf-statisch g.fk-glanz').count() >= 1 || await page.locator('.rk-fest-rand svg.rkf-statisch').count() === 1, true, 'Lichterkette steht');
+    assert.ok(Number(await page.locator('.rk').getAttribute('data-fest-muetzen')) >= 1, 'Mützen bleiben'); assert.equal(await page.locator('.rk-fest-unter').count(), 1, 'Tönung bleibt');
+    assert.equal(await page.evaluate(() => document.getAnimations().filter((a) => a.effect?.target?.closest?.('.rk-fest, .rk-fest-rand, .rk-fest-unter')).length), 0, 'Lichterkette stehend');
+    await page.close(); }
+  // 2) viele Kerne, aber langsames Gerät (CPU 10×): beim Ziehen gemessen → still
+  { const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', bewegung: 'no-preference', qualitaet: 'auto' });
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 }); Object.defineProperty(navigator, 'deviceMemory', { get: () => 8 }); });
+    await advReise(page); await page.waitForTimeout(800); assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'voll');
+    const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 10 });
+    await page.evaluate(() => new Promise((ok) => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
+      const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
+      ev('pointerdown', x0, y0); const t0 = performance.now(); let i = 0;
+      const l = (tt) => { i++; ev('pointermove', x0 + Math.sin(i / 6) * 90, y0 + Math.cos(i / 9) * 60); if (tt - t0 < 9000 && document.querySelector('.rk').dataset.festQualitaet !== 'still') requestAnimationFrame(l); else { ev('pointerup', x0, y0); ok(); } };
+      requestAnimationFrame(l); }));
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await page.waitForTimeout(600);
+    assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'still', 'nach Messung still');
+    assert.equal(await page.evaluate(() => localStorage.getItem('lern.advent.langsam') === lernAdventTag()), true, 'für heute gemerkt');
+    await page.close(); }
+  // 3) Schalter voll: bleibt voll (auch mit wenig Kernen)
+  { const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', bewegung: 'no-preference', qualitaet: 'voll' }); await advReise(page); await page.waitForTimeout(800);
+    assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'voll'); assert.ok(await schnee(page) > 0, 'Schnee'); }
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*qualitaet: 'auto'/);
+});
+
+test('ADV 23 (Urteil 1230 a): Abrufzahlen außerhalb der Saison im normalen Lernweg – höchstens ein Advent-Abruf je Sitzung (Reise, Menü, Landung, zurück); keine Advent-Datei ohne Gutscheine', async (t) => {
+  for (const [srv, erw] of [[{ aus: 'vor_start' }, { stand: 1, dateien: 0 }], [{ aktiv: 0 }, { stand: 1, dateien: 0 }], [{ unbekannt: true }, { stand: 1, dateien: 0 }], [{ aus: 'vorbei', offen: [2] }, { stand: 1, dateien: 2 }]]) {
+    const { page, aufrufe, dateien } = await advSeite(t, { karte: true, advent: null, datum: '2026-11-20T12:00:00', gestaltung: 'tag', srv });
+    await advReise(page); await page.waitForTimeout(400);
+    await page.locator('.rk-menue').first().click(); await page.locator('dialog.lr-blatt[open]').waitFor(); await page.keyboard.press('Escape');
+    await advLanden(page); await page.locator('.lr-abschluss-etappe .lr-ab-gross').click(); await page.waitForTimeout(500);
+    await advReise(page); await page.waitForTimeout(400);
+    const ist = { stand: aufrufe('schule_advent_stand').length, dateien: dateien.length };
+    console.log(`# ADV Abrufe außerhalb der Saison ${JSON.stringify(srv)}: ${JSON.stringify({ ...ist, alle: aufrufe().length })}`);
+    assert.deepEqual(ist, erw, JSON.stringify(srv)); assert.equal(aufrufe().length, ist.stand, 'keine anderen Advent-Aktionen');
     await page.close();
   }
 });

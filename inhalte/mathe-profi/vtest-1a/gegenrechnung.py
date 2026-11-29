@@ -1,0 +1,233 @@
+"""Gegenrechnung Runde VT1A (Verstehen in Tests, Klasse 5), Stand nach Vorprüfung W1 (55 Aufgaben).
+
+Rechnet alle 55 Sollantworten NEU und UNABHÄNGIG von `bauen.py`, `kern.py` und den Quelltexten `th_*.py`:
+- Zahlaufgaben: Sollwert aus den Angaben des Fragetextes mit Zählschleifen, Probieren oder Nachbauen der beschriebenen (auch falschen) Regel;
+  der gespeicherte Wert muss GENAU gleich sein (keine Toleranz).
+- Auswahlaufgaben: Wo die Optionen Terme, Zahlen oder Gleichungen sind, wird JEDE Option aus ihrem Text ausgewertet und geprüft, dass genau
+  die gespeicherte richtige Option die Bedingung der Frage erfüllt. Sonst: erwarteter Anfang der richtigen Option und eine eigene Probe.
+Aufruf: python3 -I inhalte/mathe-profi/vtest-1a/gegenrechnung.py   (Ausgabe endet mit „0 Abweichungen“)
+"""
+import glob
+import json
+import os
+import re
+from fractions import Fraction as F
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+Q = {}
+for _p in sorted(glob.glob(os.path.join(HIER, "*.json"))):
+    for _q in json.load(open(_p, encoding="utf-8"))["aufgaben"]:
+        Q[_q["kennung"][5:]] = _q["aufgabe"]
+assert len(Q) == 55, len(Q)
+abw = []
+gesehen = set()
+HOCH = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+
+
+def term(t):
+    """Wert eines Terms aus dem Optionstext (·, :, −, Hochzahlen, Tausenderleerzeichen), exakt als Bruch."""
+    t = t.replace("·", "*").replace(":", "/").replace("−", "-").replace(" ", "").strip()
+    t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", t)
+    t = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+", lambda m: "**" + m.group(0).translate(HOCH), t)
+    t = re.sub(r"(\d+)", r"F(\1)", t)
+    return eval(t, {"__builtins__": {}, "F": F})
+
+
+def zahl(k, soll):
+    a = Q[k]
+    gesehen.add(k)
+    assert a["y"] == "zahl", k
+    if "toleranz" in a["o"]:
+        abw.append((k, "Toleranz vorhanden"))
+    if F(str(a["o"]["wert"])) != F(soll):
+        abw.append((k, "Zahl", a["o"]["wert"], soll))
+
+
+def wahl(k, anfang, probe=True):
+    a = Q[k]
+    gesehen.add(k)
+    assert a["y"] == "auswahl", k
+    if not a["a"][a["o"]["index"]].startswith(anfang):
+        abw.append((k, "Antwort", a["a"][a["o"]["index"]][:60], anfang))
+    if probe is not True:
+        abw.append((k, "Probe", probe))
+    if len(set(a["a"])) != len(a["a"]) or len(a["a"]) < 4:
+        abw.append((k, "Möglichkeiten"))
+
+
+def wahl_genau(k, bedingung):
+    """Genau eine Option erfüllt die Bedingung, und es ist die gespeicherte."""
+    a = Q[k]
+    gesehen.add(k)
+    treffer = [i for i, o in enumerate(a["a"]) if bedingung(o)]
+    if treffer != [a["o"]["index"]]:
+        abw.append((k, "Optionen", treffer, a["o"]["index"]))
+
+
+def erste(f, bis=100000, ab=0):
+    return next(n for n in range(ab, bis) if f(n))
+
+
+# ═════════ zahlen.potenzen_basis ═════════
+# schreibweise
+wahl_genau("004", lambda o: term(o) != 2 ** 20)
+wahl("002", "Sie ist immer ungerade", all(b ** n % 2 == 1 for b in range(1, 50, 2) for n in range(1, 15)) and 3 ** 2 % 2 == 1)
+def wert_003(o):
+    z = [int(x) for x in re.findall(r"\d+", o)]
+    return z[1] ** 12 if o.startswith("Die Basis") else 3 ** z[1]
+
+
+wahl_genau("003", lambda o: wert_003(o) == 3 * 3 ** 12)
+gleich_oder_kleiner = [(a, b) for a in range(2, 30) for b in range(2, 30) if a ** b <= a * b]
+wahl("001", "Fast immer: Bei 2²", gleich_oder_kleiner == [(2, 2)])
+zahl("005", F((2 * 7) ** 3, 7 ** 3))
+# quadrat
+zahl("006", next(n * n for n in range(1, 200) if (n + 2) * (n + 2) - n * n == 44))
+zahl("007", 50 * sum(1 for _ in range(3) for _ in range(3)))
+wahl("008", "Das große Quadrat ist größer", 37 * 37 - 30 * 30 - 7 * 7 == 2 * 30 * 7 > 0)
+quadrate = {n * n for n in range(1, 200)}
+wahl_genau("009", lambda o: term(o) not in quadrate)
+anzahlen = [(n + 1) ** 2 - n ** 2 - 1 for n in range(1, 500)]
+wahl("010", "Die Anzahl ist immer gerade", all(x % 2 == 0 for x in anzahlen) and len(set(anzahlen)) > 1)
+# zehner
+zahl("014", erste(lambda x: x * 10 ** 8 > 7 * 10 ** 11, 10 ** 6, 1))
+acht = [z for z in (10 ** 7, 10 ** 7 + 1, 54321098, 10 ** 8 - 1, 10 ** 8) if len(str(z)) == 8]
+zahl("012", max(n for n in range(0, 20) if all(z >= 10 ** n for z in (10 ** 7, 54321098, 10 ** 8 - 1))))
+vorher = 7 * 10 ** 9 + 5 * 10 ** 6 + 3 * 10 ** 2
+nachher = 7 * 10 ** 10 + 5 * 10 ** 7 + 3 * 10 ** 3
+wahl("013", "Sie wird 10-mal so groß", nachher == 10 * vorher)
+zahl("015", {10 ** n - int("9" * n) for n in range(1, 15)}.pop() if len({10 ** n - int("9" * n) for n in range(1, 15)}) == 1 else None)
+nullen = lambda z: len(str(z)) - len(str(z).rstrip("0"))
+wahl("011", "Das stimmt nicht immer: Endet □ selbst auf 0", nullen(50 * 10 ** 3) == 4 != 3 and nullen(3 * 10 ** 2) == 2 and nullen(105 * 10 ** 2) == 2)
+# sach
+zweier = lambda z: next(k for k in range(60) if z % 2 ** (k + 1))      # Zahl der Faktoren 2
+zahl("019", zweier(6 ** 6) - zweier(2 * 3 ** 6))
+zahl("017", len({96 // 2 ** n for n in range(1, 10) if 96 % 2 ** n == 0}))
+wahl("018", "Ein Stapel hat am Anfang 3 Blätter. Er wird 5-mal hintereinander verdoppelt", 3 * 2 ** 5 == 96 and 5 * 2 ** 3 != 96)
+a_, b_ = 5, 10
+for _ in range(20):
+    a_, b_ = 3 * a_, 3 * b_
+zahl("020", F(b_, a_))
+A_, B_, vorn = 100, 1, []
+for _ in range(80):
+    A_, B_ = A_ + 100, B_ * 2
+    vorn.append(B_ > A_)
+erst = vorn.index(True)
+wahl("016", "B überholt A irgendwann, und A kann danach nicht mehr aufholen", all(vorn[erst:]) and not any(vorn[:erst]))
+
+# ═════════ zahlen.rechengesetze ═════════
+# klammern
+unterschiede = {(z - 4800 + 650) - (z - (4800 + 650)) for z in range(10001, 30000, 97)}
+assert len(unterschiede) == 1
+zahl("021", unterschiede.pop())
+ohne_klammern = lambda t: term(t.replace("(", "").replace(")", ""))   # Regel des Kindes: Klammern weglassen
+assert [ohne_klammern(t) for t in ("3 · (4 + 5)", "(8 − 2) · 3", "(2 + 3) · (4 + 1)")] == [17, 2, 15]
+nur_erste = lambda t: term(t.replace("(", "", 1).replace(")", "", 1))   # andere Regel: nur das erste Klammerpaar weglassen
+assert nur_erste("(2 + 3) · (4 + 1)") != 15                            # durch das Beispiel mit zwei Klammerpaaren ausgeschlossen
+wahl_genau("022", lambda o: all(ohne_klammern(o.replace("□", str(z))) == term(o.replace("□", str(z))) for z in range(10, 40)))
+wahl_genau("023", lambda o: term(o) == 50 - 3 * (9 - 2))
+ketten_gleich = {"Plus": all((a + b) + c == a + (b + c) for a in range(1, 20) for b in range(1, 20) for c in range(1, 20)),
+                 "Minus": all((a - b) - c == a - (b - c) for a in range(1, 20) for b in range(1, 20) for c in range(1, 20)),
+                 "Mal": all((a * b) * c == a * (b * c) for a in range(1, 9) for b in range(1, 9) for c in range(1, 9)),
+                 "Geteilt": all(F(F(a, b), c) == F(a, F(b, c)) for a in range(1, 9) for b in range(1, 9) for c in range(1, 9))}
+wahl("024", "Bei einer Kette nur mit Plus ändert", ketten_gleich == {"Plus": True, "Minus": False, "Mal": True, "Geteilt": False})
+zuwachs = {((z + 5) + 7) * 3 - (z + 7) * 3 for z in range(0, 500)}
+assert len(zuwachs) == 1
+zahl("025", zuwachs.pop())
+# termaufbau
+alt_, neu_ = F(136 * 89 + 64 * 112 - 20, 4), F(136 * 89 + 64 * 112 - 36, 4)
+zahl("029", alt_ - neu_)
+zahl("027", sum(1 for w in (30 - 6 - 4, 30 - (6 + 4), 30 - 6 + 4, 30 - (6 - 4)) if w == 30 - 6 - 4))
+
+
+def letzter_schritt(t):
+    """Rechenart des letzten Schritts eines Terms ohne Klammern um das Ganze: das am weitesten rechts stehende Zeichen
+    mit niedrigster Bindung außerhalb von Klammern (Strich vor Punkt beim Suchen, gleichrangig von rechts)."""
+    tiefe, kand = 0, []
+    for i, z in enumerate(t):
+        tiefe += z == "("
+        tiefe -= z == ")"
+        if tiefe == 0 and z in "+−·:":
+            kand.append((0 if z in "+−" else 1, i, z))
+    return max(kand, key=lambda k: (-k[0], k[1]))[2]
+
+
+ersetzt = {}
+for o in Q["028"]["a"]:
+    alt_z, neu_z = re.findall(r"Das (.) durch (.)", o)[0]
+    ersetzt[o] = letzter_schritt("(6 + 4) · 5 − 2".replace(alt_z, neu_z, 1))
+wahl_genau("028", lambda o: ersetzt[o] == "·")
+namen = {"+": "Summe", "−": "Differenz", "·": "Produkt", ":": "Quotient"}
+beispiele = {"4 + 6 · 2": "Produkt", "12 : 3 − 1": "Differenz", "20 − (5 + 3)": "Summe"}
+rechts = lambda t: namen[[z for z in t if z in namen][-1]]
+links = lambda t: namen[[z for z in t if z in namen][0]]
+zuletzt = lambda t: namen[letzter_schritt(t)]
+wahl("030", "Es benennt den Term nach dem Rechenzeichen, das ganz rechts",
+     all(rechts(t) == n for t, n in beispiele.items()) and not all(links(t) == n for t, n in beispiele.items()) and not all(zuletzt(t) == n for t, n in beispiele.items()))
+wahl("026", "Setzt man den ganzen Term in eine Klammer", all(namen[letzter_schritt("(" + t + ") · 2")] == "Produkt" for t in ("20 − 5 + 3", "7 + 3 · 5", "8 : 2", "4 · 6 − 1"))
+     and namen[letzter_schritt("2 · 3 + 4")] == "Summe" and namen[letzter_schritt("7 + 3 · 5")] == "Summe")
+# vorteil
+paare = [(a, 200 // a) for a in range(6, 201) if 200 % a == 0 and a < 200 // a and 200 // a > 5 and a % 10 and (200 // a) % 10]
+assert len(paare) == 1 and 4600 // 23 == 200
+zahl("031", paare[0][1])
+wahl("032", "Die Produkte sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
+zahl("033", (748362 - 199997) - (748362 - 200000 - 3))
+wahl("034", "Die Zahlen nehmen ihre Rechenzeichen mit", 845 - 367 + 155 == 845 + 155 - 367 != 845 - 155 + 367)
+zahl("035", F(4368 * 75, 1456 * 25))
+# verteilen
+wahl("036", "Es ist zu klein, weil die Produkte aus 300 und 7 sowie aus 68 und 40 fehlen", 300 * 40 + 68 * 7 + 300 * 7 + 68 * 40 == 368 * 47 and 300 * 40 + 68 * 7 < 368 * 47)
+zahl("037", 2347 * 89 - 2347 * 86)
+wahl("038", "4 · 2 + 4 · 3", 4 * 2 + 4 * 3 == 4 * (2 + 3))
+verteilt_produkt = lambda a, b, c: a * b * a * c                     # Regel des Kindes: a · (b · c) = a · b · a · c
+assert (verteilt_produkt(2, 3, 5), verteilt_produkt(3, 2, 4)) == (60, 72)
+wahl("039", "Es ist □-mal so groß", all(F(verteilt_produkt(a, 2, 7), a * 2 * 7) == a for a in range(1, 100)))
+wahl("040", "Er wird dreimal so groß", all(3 * h * b1 + 3 * h * b2 == 3 * (h * b1 + h * b2) for h in range(1, 9) for b1 in range(1, 9) for b2 in range(1, 9)))
+# umkehraufgabe_mal
+zahl("044", sum(1 for a in range(1, 13) if any(a * x == 36 for x in range(1, 37))))
+def gilt_042(o, x, q):
+    l, rr = o.replace("□", str(q)).replace("x", str(x)).split("=")
+    return term(l) == term(rr)
+
+
+wahl("042", "2 · □", all((6 * q) // 3 == 2 * q for q in range(1, 200)))
+wahl("043", "48 Murmeln werden gleichmäßig verteilt", 48 // 8 == 6 and 48 % 8 == 0)
+loes = {a: 360 // a for a in range(1, 361) if 360 % a == 0}
+wahl("045", "Sie wird zu einem Drittel", all(loes[a] == 3 * loes[3 * a] for a in loes if 3 * a in loes))
+
+
+mal_immer = all(b % a == 0 for a in range(1, 20) for b in range(1, 20))
+geteilt_immer = all((a * b) % a == 0 and (a * b) // a == b for a in range(1, 20) for b in range(1, 20))
+ausnahmen = {a for a in range(1, 40) for b in range(1, 300) if b % a == 0 and not b // a < b}
+wahl("041", "Bei a = 1 ist x so groß wie b, bei jedem größeren a ist x kleiner", ausnahmen == {1})
+# ueberschlag
+fragen = {"Reichen 500 € für 26 Karten zu je 19 €?": (26, 19, 500), "Reichen 100 € für 4 Spiele zu je 19 €?": (4, 19, 100),
+          "Passen 6 Kisten zu je 38 kg auf einen Wagen für 300 kg?": (6, 38, 300), "Reichen 400 Plätze für 9 Klassen mit je 27 Kindern?": (9, 27, 400)}
+auf = lambda z: z if z < 10 else -(-z // 10) * 10                       # zweistellige Zahlen auf Zehner aufrunden, einstellige genau lassen
+sicher = {f: auf(a) * auf(b) <= g for f, (a, b, g) in fragen.items()}     # aufgerundeter Überschlag unter der Grenze = sicher
+wahl("049", "Liegt er unter dem Geldbetrag, reicht das Geld sicher", all(auf(a) * auf(b) >= a * b for (a, b, g) in fragen.values()) and not sicher["Reichen 500 € für 26 Karten zu je 19 €?"] and 26 * 19 <= 500)
+abschneiden = lambda z: z // 1000 * 1000
+runden = lambda z: (z + 500) // 1000 * 1000
+assert (abschneiden(6812) + abschneiden(3487),) == (9000,)
+zahl("047", max(runden(a) + runden(b) - abschneiden(a) - abschneiden(b) for a in range(1000, 10000) for b in (1000, 1499, 1500, 9999)))
+wahl("048", "B ist genauer als A", abs(4800 + 3500 - 8299) < abs(5000 + 3000 - 8299) and 4812 + 3487 == 8299)
+wahl("046", "Es sind 8 Stellen", len(str(3000 * 3000)) == 7 and len(str(3400 * 3400)) == len(str(3412 * 3438)) == len(str(3500 * 3500)) == 8)
+wahl("050", "Größer", F(7236, 9) > 700 and F(7000, 10) < F(7236, 10) < F(7236, 9))
+# sach
+zahl("051", erste(lambda g: 4 + 4 * g > 12 + 2 * g, 100))
+busse = 0
+rest = 189
+while rest > 0:
+    busse += 1
+    rest -= 52
+wahl("052", "Der Betrag halbiert sich", all(F(480, k) == 2 * F(480, 2 * k) for k in range(1, 40)))
+unt = {(8 * h + 8 * 3) - (8 * (h + 1) + 8 * 1) for h in range(1, 500)}
+wahl("053", "Mia bezahlt 8 € mehr als Tom", unt == {8})
+wahl("054", "Mias Ergebnis ist immer um 6 größer", {(x + 6) * 2 - (2 * x + 6) for x in range(1, 2000)} == {6})
+wahl("055", "4 · x + 12 − 4 = 108", erste(lambda x: 4 * x + 12 - 4 == 108, 1000, 1) == 25)
+
+fehlt = sorted(set(Q) - gesehen)
+if fehlt:
+    abw.append(("nicht geprüft", fehlt))
+for x in abw:
+    print("ABWEICHUNG", x)
+print(f"{len(gesehen)} Sollantworten neu gerechnet, {len(abw)} Abweichungen")

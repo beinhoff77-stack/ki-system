@@ -1,6 +1,6 @@
 # Release 0.97 – Auslieferungsliste (vorbereitet, NICHT ausgeführt)
 
-Stand: Zweig `helfer-app-fix3`. Grundlage: Release-Regel in `inhalte/plan/ladezeiten.md` und Urteil 1230 (gemeinsames Release mit Versionssprung).
+Stand: Zweig `helfer-app-fix4`. Grundlage: Release-Regel in `inhalte/plan/ladezeiten.md`, Urteil 1230 (gemeinsames Release mit Versionssprung) und Urteil 1241.
 Live geht nur, was der Nutzer mit „Live“ freigibt; Merge auf `main` erst danach.
 
 ## 1. Gemeinsam in EINEM Release umstellen (0.96.0 → 0.97.0)
@@ -25,8 +25,24 @@ Hinweise:
 |---|---|---|---|
 | `LERN_TEST_MISCHEN` | `lernen.js` | `true` | laut Urteil 1230 erst nach „Mischen“ live; sonst auf `false` |
 | `LERN_MISCHEN_ZAHLENFOLGE_BEHALTEN` | `lernen.js` | `false` | offene Frage an den Nutzer |
-| `LERN_ADVENT.qualitaet` | `lernen.js` | `'auto'` | automatische Stufe der Kartenebene |
+| `LERN_ADVENT.qualitaet` | `lernen.js` | `'auto'` | Stufe der Kartenebene: `auto` (voll → still → aus nach Messung, je Gerät und Tag), fest `voll` / `still` / `aus` |
+| `LERN_ADVENT.karte` | `lernen.js` | `true` | `false` = Weihnachts-Ebene der Reisekarte gar nicht ausliefern – **unabhängig vom Server-Schalter** (Kalender, Türchen und Gutscheine bleiben; Urteil 1241) |
 | Server-Schalter Advent | Datenbank | – | ADVENT-S (helfer-advent-s2) muss vor oder mit der App eingespielt sein (`erwartet_nr`, `schon_offen`, `andere_tuer`) |
+
+### Kartenebene getrennt vom Server-Schalter
+- Die Dekoration der Reisekarte hängt nur am Gerätedatum (1.12.–6.1.) und an `LERN_ADVENT.karte` – **nicht** am Server-Schalter `advent_aktiv`. Auch Kinder mit `advent_aktiv = 0` sehen sie.
+- Soll die Dekoration nicht live gehen (z. B. Leistung auf dem Gerät eines Kindes zu schwach), vor dem Release `LERN_ADVENT.karte = false` setzen. Einzelgerät: localStorage `lern.advent.qualitaet = aus`.
+
+### Pilot mit dem Testkind (Server-Schalter `advent_aktiv = 2`)
+- Eltern-Seite „Adventskalender“ (`#/adventeltern`) → Testkind → Probe-Türen belegen (nur geschlossene Türen; `schule_advent_belegung_setzen`, `lernender_id` = Testkind):
+  - Tür 1 Gutschein „Probe-Gutschein“ (zum Einlösen),
+  - Tür 2 Krampus „Probe-Aufgabe“ (Eltern haken ab),
+  - Tür 3 Sterne 50,
+  - Tür 4 Bild (Motiv beliebig, ein Satz),
+  - Tür 5 Gutschein Variante Tauschkarte (nur wenn Tausch an),
+  - Tür 6 Karte (fest), Tür 24 Karte mit Sterne-Jackpot (fest).
+- Ablauf am Testkind: eine Etappe schaffen → Tür nach der Etappe → Kalender (eine Seite mit „Meine Gutscheine“) → Gutschein einlösen → Eltern: Krampus „Erledigt“.
+- **Nach dem Umschalten `advent_aktiv` 0 → 2 (oder 2 → 1) die Pilotseite vollständig neu laden** (App schließen bzw. Seite neu laden): Die App merkt sich „nicht aktiv“ für die laufende Sitzung und fragt sonst nicht erneut.
 
 ## 3. Prüfung (automatisch)
 

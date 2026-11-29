@@ -121,7 +121,7 @@ neu(T, "definitionsmenge", "korrektur", "umkehr", Z(
 # Korrektur 2: Sachsituation selbst aufstellen; algebraischer Ausschluss gegen sachlich sinnvollen Bereich
 neu(T, "definitionsmenge", "korrektur", "einkleidung", L(
     "Zwei Rechtecke sind gleich lang. Das erste hat den Flächeninhalt 36 cm² und ist x cm breit. Das zweite hat den Flächeninhalt 24 cm² und ist 3 cm schmaler als das erste. "
-    "Stelle eine Bruchgleichung für x auf. Wie viele Zahlen schließt ihre Definitionsmenge aus, wie groß muss x für die Sachaufgabe mindestens sein (x größer als welche Zahl), und wie breit ist das erste Rechteck?",
+    "Für x gilt dann die Gleichung 36/x = 24/(x − 3). Wie viele Zahlen schließt die Definitionsmenge dieser Gleichung aus, wie groß muss x für die Sachaufgabe mindestens sein (x größer als welche Zahl), und wie breit ist das erste Rechteck?",
     "ausgeschlossen: □ Zahlen; sinnvoll nur für x > □; Breite x = □ cm", [2, 3, 9], ["1 + 1", "3", "108 / 12"],
     [len(nullstellen_q("x", "x-3")), min(x for x in range(-10, 10) if x > 0 and x - 3 >= 0), next(x for x in loesungen("F(36)/x", "F(24)/(x-3)") if x > 3)],
     "Das erste Rechteck ist x cm breit und 36/x cm lang, das zweite ist (x − 3) cm breit und 24/(x − 3) cm lang. Gleich lang heißt: 36/x = 24/(x − 3). "
@@ -159,18 +159,19 @@ def _b_ganz():
     return r
 
 
-neu(T, "definitionsmenge", "sicherung", "darstellung", L(
-    "Ein Term wird so beschrieben: 5 geteilt durch die Summe aus dem Doppelten einer Zahl und 3, vermehrt um 1 geteilt durch das Produkt aus der Zahl und der um 6 verminderten Zahl. "
-    "Für wie viele Zahlen ist dieser Term nicht definiert, wenn die Grundmenge ℤ (die ganzen Zahlen) ist, und für wie viele, wenn die Grundmenge ℚ ist?",
-    "Grundmenge ℤ: □ Zahlen; Grundmenge ℚ: □ Zahlen", [2, 3], ["3 - 1", "2 + 1"],
-    [len([z for z in nullstellen_q("2*x+3", "x*(x-6)") if z.denominator == 1]), len(nullstellen_q("2*x+3", "x*(x-6)"))],
-    "Der Term ist 5/(2x + 3) + 1/(x² − 6x). Die Nenner werden 0 für 2x + 3 = 0, also x = −1,5, und für x(x − 6) = 0, also x = 0 oder x = 6. "
-    "In der Grundmenge ℚ fallen diese 3 Zahlen weg. In der Grundmenge ℤ kommt −1,5 gar nicht vor; ausgeschlossen werden nur 0 und 6, also 2 Zahlen. "
-    "Die Definitionsmenge ist immer die Grundmenge ohne die Zahlen, für die ein Nenner 0 wird.",
-    {0: [(3, "die Zahl −1,5 auch in der Grundmenge ℤ mitgezählt", "2 + 1"),
-         (1, "beim Produkt aus der Zahl und der um 6 verminderten Zahl nur die 6 gefunden und die 0 vergessen", "2 - 1")],
-     1: [(2, "beim Produkt aus der Zahl und der um 6 verminderten Zahl nur die 6 gefunden und die 0 vergessen", "3 - 1")]}),
-    form="bruecke", lp=LP, idee="grundmenge_Z_text")
+neu(T, "definitionsmenge", "sicherung", "umkehr", L(
+    "Die Gleichung 5/(x + 4) = 2/(x − 1) hat die Definitionsmenge ℚ \\ {−4; 1}. Ben multipliziert beide Seiten mit einem Term der Form (x + p) und kürzt; "
+    "danach schließt die Definitionsmenge seiner neuen Gleichung nur noch die Zahl 1 aus. Welche Zahl ist p? Und wie viele Zahlen schließt die Definitionsmenge aus, "
+    "wenn Ben stattdessen beide Seiten mit (x − 1) multipliziert und kürzt?",
+    "p = □; mit (x − 1): □ ausgeschlossene Zahlen", [4, 1], ["4", "2 - 1"], [next(q for q in range(-10, 11) if -q == -4), len(nullstellen_q("x+4"))],
+    "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da: Der Nenner x + 4 ist verschwunden, nur noch x − 1 schränkt ein. Also ist p = 4. "
+    "Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; dann schließt die Definitionsmenge nur noch −4 aus, also 1 Zahl. Wer mit einem Nenner multipliziert, hebt dessen Einschränkung auf; "
+    "darum wird D an der Ausgangsgleichung bestimmt und am Ende jeder Kandidat dagegen geprüft.",
+    {0: [(-4, "die ausgeschlossene Zahl −4 statt der Zahl p im Term genommen", "-4"),
+         (-1, "den anderen Nenner x − 1 genommen", "-1")],
+     1: [(2, "geglaubt, das Malnehmen ändere die Definitionsmenge nicht", "1 + 1"),
+         (0, "geglaubt, nach dem Malnehmen stehe gar kein Nenner mehr da", "1 - 1")]}),
+    lp=LP, idee="umformung_rueckwaerts")
 # ───────── ueber_kreuz ─────────
 def _ohne_loesung_a():
     """Alle ganzen a ≠ 0 von −50 bis 50, für die a/(x + 5) = 7/(x − 2) in ℚ keine Lösung hat."""
@@ -214,7 +215,7 @@ neu(T, "ueber_kreuz", "sicherung", "parameter", Z(
 neu(T, "ueber_kreuz", "korrektur", "mehrschritt", W(
     "Ali und Bea lösen 3/(x − 2) = 5/(x + 4). Ali multipliziert über Kreuz. Bea nimmt auf beiden Seiten den Kehrwert, erhält (x − 2)/3 = (x + 4)/5 und multipliziert dann beide Seiten mit 15. Welche Aussage über die beiden Wege stimmt?",
     "Beide Wege sind hier erlaubt und führen auf dieselbe Gleichung ohne Brüche, denn kein Zähler ist 0.",
-    [("Beide Wege führen auf verschiedene Lösungen, denn Bea rechnet mit den Kehrwerten weiter.",
+    [("Beide Wege führen auf verschiedene Lösungen, denn eine Gleichung und ihre Kehrwert-Gleichung haben nie dieselben Lösungen.",
       "geglaubt, mit Kehrwerten ändere sich die Lösung; Bea erhält 5(x − 2) = 3(x + 4), genau wie Ali"),
      ("Nur Alis Weg ist hier erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
       "das Kehrwertbilden für verboten gehalten; sind beide Seiten nicht 0, haben auch die Kehrwerte gleiche Werte"),
@@ -284,14 +285,20 @@ neu(T, "scheinloesung", "korrektur", "umkehr", Z(
      B("9 * 4 + 8", "das Minuszeichen bei (x − 4) übersehen: 9 · 4 + 8")]),
     form="umkehren", lp=LP, idee="scheinloesung_konstruieren")
 # Korrektur 2: Zahlenrätsel mit Scheinlösung (Schema-Aufgabe des Lernziels: D, Malnehmen, Kandidat prüfen)
-neu(T, "scheinloesung", "korrektur", "einkleidung", Z(
-    "Ali denkt sich eine Zahl. Er teilt 2 durch die um 2 verminderte Zahl und 3 durch die um 3 vergrößerte Zahl und addiert die beiden Ergebnisse. "
-    "Heraus kommt dasselbe, wie wenn er 10 durch das Produkt aus der um 2 verminderten und der um 3 vergrößerten Zahl teilt. Wie viele Zahlen kann Ali sich gedacht haben?",
-    0, "1 - 1", len(loesungen_q("F(2)/(x-2) + F(3)/(x+3)", "F(10)/((x-2)*(x+3))")),
-    "Mit der gedachten Zahl x gilt 2/(x − 2) + 3/(x + 3) = 10/(x² + x − 6) (denn (x − 2)(x + 3) = x² + x − 6); verboten sind 2 und −3. Malnehmen mit (x − 2)(x + 3) gibt 2(x + 3) + 3(x − 2) = 10, also 5x = 10 und x = 2. "
-    "Der einzige Kandidat ist ausgerechnet eine verbotene Zahl, eine Scheinlösung. Ali kann sich also keine Zahl gedacht haben.",
-    [B("1", "den Kandidaten 2 als gedachte Zahl gezählt, ohne ihn zu prüfen"),
-     B("2", "die Zahl 2 aus der Rechnung statt der Anzahl angegeben")], einheit="Zahlen"), form="bruecke", lp=LP, idee="raetsel_scheinloesung")
+neu(T, "scheinloesung", "korrektur", "mehrschritt", W(
+    "Beim Lösen einer Bruchgleichung (Grundmenge ℚ) kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?",
+    "Beim Addieren derselben Zahl auf beiden Seiten, denn dabei bleiben alle Nenner und damit alle Einschränkungen unverändert.",
+    [("Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
+      "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; danach sind die Zahlen, die vorher verboten waren, plötzlich erlaubt"),
+     ("Beim Kürzen eines Bruchs durch einen Term mit x, denn beim Kürzen geht keine Einschränkung verloren.",
+      "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; bei (x² + x)/(x² − x) fällt so die Einschränkung x ≠ 0 weg"),
+     ("Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als Kandidat herauskommen.",
+      "geglaubt, eine einzelne verbotene Zahl könne nicht herauskommen; gerade sie kann der einzige Kandidat sein")],
+    "Eine Scheinlösung entsteht, wenn ein Schritt eine Einschränkung aus der Definitionsmenge wegnimmt: beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x. "
+    "Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen.",
+    lambda: (loesungen_q("(x+1)/(x-2)", "F(3)/(x-2)") == [] and all(F(x + 1) == 3 for x in [2])
+             and all((lambda v: v is None or (v[0] == v[1]) == (bruch_gl("F(6)/(x-2) + 5", "F(3)/(x+1) + 5", x)[0] == bruch_gl("F(6)/(x-2) + 5", "F(3)/(x+1) + 5", x)[1]))(bruch_gl("F(6)/(x-2)", "F(3)/(x+1)", x)) for x in range(-6, 7) if x not in (2, -1))), pos=2),
+    form="verfahren_waehlen", lp=LP, idee="schritt_ohne_scheinloesung")
 # Sicherung 1 (Stufe 3): welche Regel über Scheinlösungen ist durch die Beispiele gedeckt?
 neu(T, "scheinloesung", "sicherung", "fehler", L(
     "Lena löst 5/(x + 3) + 2/x = (x − 12)/(x² + 3x) so: Zeile 1: Mal x(x + 3): 5x + 2(x + 3) = x − 12. Zeile 2: Also 7x + 6 = x − 12, 6x = −18 und x = −3. "
@@ -306,13 +313,14 @@ neu(T, "scheinloesung", "sicherung", "fehler", L(
     form="fehler_detektiv", lp=LP, idee="probe_am_falschen_ort")
 # Sicherung 2 (Stufe 2): Darstellungswechsel – die beiden Seiten als Graphen; Differenz konstant, kein Schnittpunkt
 neu(T, "scheinloesung", "sicherung", "darstellung", W(
-    "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Welche Aussage ohne Brüche hat für jede Zahl c genau dieselbe Lösungsmenge wie diese Gleichung?",
-    "5x + 2 = c, wobei x ≠ −2 und x ≠ 0 gelten muss",
-    [("5x + 2 = c, wobei x = −2 und x = 0 zusätzlich als Lösungen gelten",
+    "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. "
+    "Welche Ergänzung macht daraus eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?",
+    "Zu 5x + 2 = c kommt die Bedingung x ≠ −2 und x ≠ 0 hinzu.",
+    [("Zu den Lösungen von 5x + 2 = c kommen die Zahlen −2 und 0 noch dazu.",
       "die verbotenen Zahlen für zusätzliche Lösungen gehalten; sie sind gerade die Zahlen, die nie Lösung sein können"),
-     ("5x + 2 = c, wobei x ≠ −2 und x ≠ 0 nur bei positivem c gelten muss",
+     ("Die Bedingung x ≠ −2 und x ≠ 0 kommt nur bei positivem c hinzu.",
       "geglaubt, die Bedingungen hingen von c ab; für c = −8 ergäbe sich −2, das aber verboten bleibt"),
-     ("5x + 2 = c, wobei x ≠ −2 und x ≠ 0 nur für die Probe gelten und die Lösungsmenge nie ändern",
+     ("Es kommt nichts hinzu, die Zahlen −2 und 0 braucht man nur für die Probe.",
       "die Bedingungen für bloße Probe-Hinweise gehalten; für c = 2 ergäbe sich sonst die verbotene Zahl 0")],
     "Der Hauptnenner ist x² + 2x = x(x + 2); verboten sind −2 und 0. Malnehmen gibt 4x + (x + 2) = c, also 5x + 2 = c. Diese Gleichung allein ist nicht gleichwertig: "
     "Für c = 2 liefert sie x = 0, für c = −8 liefert sie x = −2, beides verbotene Zahlen. Gleichwertig für jedes c ist nur „5x + 2 = c, wobei x ≠ −2 und x ≠ 0“: Die Bedingungen aus D gehören zur umgeformten Gleichung dazu.",
@@ -351,18 +359,18 @@ neu(T, "verhaeltnis", "korrektur", "darstellung", L(
     form="bruecke", lp=LP, idee="anteil_halbieren")
 # Sicherung 1 (Stufe 3): umgekehrtes Verhältnis bei gleicher Strecke
 neu(T, "verhaeltnis", "sicherung", "begruenden", W(
-    "Ina und Tom fahren dieselbe Strecke, jeder mit gleichbleibender Geschwindigkeit. Ihre Fahrzeiten stehen im Verhältnis 3 : 4 (Ina : Tom). Welche Aussage über ihre Geschwindigkeiten (Ina : Tom) stimmt?",
-    "Sie stehen im Verhältnis 4 : 3, denn bei gleicher Strecke gehört zur kürzeren Zeit die größere Geschwindigkeit.",
-    [("Sie stehen im Verhältnis 3 : 4, denn Zeit und Geschwindigkeit stehen bei gleicher Strecke im selben Verhältnis.",
-      "das Verhältnis der Zeiten unverändert übertragen; wer weniger Zeit braucht, fährt schneller"),
-     ("Ina ist genau 1 km/h schneller als Tom, denn die Verhältniszahlen 3 und 4 unterscheiden sich um 1.",
-      "das Verhältnis als Unterschied gelesen; 3 : 4 sagt nichts über Kilometer pro Stunde"),
-     ("Man kann kein Verhältnis angeben, denn dazu müsste man die Länge der Strecke kennen.",
-      "geglaubt, ohne die Strecke gehe es nicht; bei jeder Streckenlänge kommt dasselbe Verhältnis heraus")],
-    "Für dieselbe Strecke s gilt: Geschwindigkeit = s : Zeit. Braucht Ina 3 Zeiteinheiten und Tom 4, ist Inas Geschwindigkeit s/3, Toms s/4. "
-    "(s/3) : (s/4) = 4 : 3, für jede Streckenlänge s. Das Verhältnis der Geschwindigkeiten ist das umgekehrte Verhältnis der Zeiten. Beispiel: 12 km in 3 h und in 4 h gibt 4 km/h und 3 km/h.",
-    lambda: all((F(s) / 3) / (F(s) / 4) == F(4, 3) for s in (1, 12, 50)) and F(12, 3) - F(12, 4) == 1 and F(24, 3) - F(24, 4) != 1, pos=0),
-    lp=LP, idee="umgekehrtes_verhaeltnis")
+    "Für zwei positive Zahlen a und b gilt a : b = 3 : 5. Zu beiden Zahlen wird 10 addiert. Welche Aussage über den Wert des neuen Verhältnisses, also den Bruch (a + 10)/(b + 10), stimmt?",
+    "Er ist größer als 3/5, denn die 10 ist bei der kleineren Zahl a ein größerer Teil als bei b.",
+    [("Er ist gleich 3/5, denn wenn man zu Zähler und Nenner dasselbe addiert, bleibt ein Bruch gleich.",
+      "geglaubt, Addieren verändere ein Verhältnis nicht; gleich bleibt es beim Malnehmen beider Zahlen mit derselben Zahl"),
+     ("Er ist kleiner als 3/5, denn b wächst durch die 10 stärker als a.",
+      "übersehen, dass beide Zahlen um genau gleich viel wachsen; für a ist das aber ein größerer Teil"),
+     ("Ob er größer oder kleiner als 3/5 ist, hängt von den Zahlen a und b ab, denn bei großen Zahlen wird der Bruch kleiner und bei kleinen größer.",
+      "geglaubt, man brauche die Zahlen selbst; für jede Wahl mit a : b = 3 : 5 wird der Bruch größer")],
+    "Bei a : b = 3 : 5 ist a die kleinere Zahl. Addiert man 10, wächst a um einen größeren Teil seiner selbst als b; das Verhältnis rückt näher an 1. Rechnung: (a + 10)/(b + 10) > a/b, "
+    "weil b(a + 10) > a(b + 10) gleichwertig zu 10b > 10a ist, und das gilt wegen b > a. Beispiel: a = 3, b = 5 gibt 13/15 > 9/15; a = 30, b = 50 gibt 40/60 = 2/3 > 3/5.",
+    lambda: all(F(3 * t + 10, 5 * t + 10) > F(3, 5) for t in (F(1, 4), 1, 2, 10, 100)), pos=0),
+    lp=LP, idee="zuwachs_verhaeltnis")
 # Sicherung 2: unverändert aus der vorigen Fassung (Schema-Aufgabe des Lernziels, siehe korrektur-nach-vorpruefung-w1.md)
 neu(T, "verhaeltnis", "sicherung", "darstellung", Z(
     "Für zwei positive Zahlen a und b gilt a : b = 4 : 5. Um wie viel Prozent ist b größer als a?",

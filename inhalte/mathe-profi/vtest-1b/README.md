@@ -23,9 +23,9 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `bruch.prozent` | `prozentwert` | 1 | 3 | 3 | 4 / 3 | 2 / 3 / 2 | darstellung 1, einkleidung 1, fehler 1, mehrschritt 1, transfer 2, umkehr 1 | ohne 4, bruecke 1, fehler_detektiv 1, zwei_wege 1 |
 | `bruch.prozent` | `grundwert` | 1 | 3 | 3 | 4 / 3 | 3 / 2 / 2 | begruenden 1, darstellung 2, fehler 1, transfer 1, umkehr 2 | ohne 6, fehler_detektiv 1 |
 | `bruch.prozent` | `verstehen` | 1 | 3 | 3 | 4 / 3 | 3 / 2 / 2 | begruenden 1, darstellung 1, einkleidung 1, fehler 1, transfer 1, umkehr 2 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
-| `gleichungen.bruch` | `definitionsmenge` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, einkleidung 1, transfer 1, umkehr 1 | ohne 2, bruecke 2, umkehren 1 |
+| `gleichungen.bruch` | `definitionsmenge` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, einkleidung 1, transfer 1, umkehr 2 | ohne 3, bruecke 1, umkehren 1 |
 | `gleichungen.bruch` | `ueber_kreuz` | 1 | 2 | 2 | 3 / 2 | 1 / 3 / 1 | begruenden 1, mehrschritt 2, parameter 1, umkehr 1 | ohne 2, umkehren 1, verfahren_waehlen 1, zwei_wege 1 |
-| `gleichungen.bruch` | `scheinloesung` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | darstellung 1, einkleidung 1, fehler 1, parameter 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
+| `gleichungen.bruch` | `scheinloesung` | 1 | 2 | 2 | 3 / 2 | 1 / 2 / 2 | darstellung 1, fehler 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 2, fehler_detektiv 1, umkehren 1, verfahren_waehlen 1 |
 | `gleichungen.bruch` | `verhaeltnis` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 2, einkleidung 1, transfer 1 | ohne 2, bruecke 3 |
 | `terme.potenzgesetze` | `negativer_exponent` | 1 | 3 | 3 | 4 / 3 | 3 / 2 / 2 | begruenden 1, darstellung 2, parameter 1, transfer 1, umkehr 2 | ohne 6, bruecke 1 |
 | `terme.potenzgesetze` | `fehler_finden` | 1 | 3 | 3 | 4 / 3 | 1 / 4 / 2 | begruenden 1, darstellung 1, fehler 2, mehrschritt 1, umkehr 2 | ohne 3, fehler_detektiv 3, zwei_wege 1 |
@@ -37,19 +37,19 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `messen.flaechen_vielecke` | `rueckwaerts` | 1 | 3 | 3 | 4 / 3 | 4 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 2, fehler_detektiv 1, umkehren 1 |
 | `messen.flaechen_vielecke` | `zusammengesetzt` | 1 | 3 | 3 | 4 / 3 | 2 / 2 / 3 | darstellung 3, fehler 1, rueckwaerts 1, transfer 1, umkehr 1 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `messen.flaechen_vielecke` | `verstehen` | 1 | 3 | 3 | 4 / 3 | 4 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, transfer 1, umkehr 2 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
-| Summe | 17 Lernziele | 17 | 47 | 47 | 64 / 47 | 41 / 35 / 35 | | |
+| Summe | 17 Lernziele | 17 | 47 | 47 | 64 / 47 | 40 / 36 / 35 | | |
 
 Typen insgesamt:
 
 | Typ | Aufgaben | Anteil |
 |---|---|---|
-| darstellung | 28 | 25 % |
-| umkehr | 25 | 23 % |
+| darstellung | 27 | 24 % |
+| umkehr | 26 | 23 % |
 | transfer | 14 | 13 % |
 | fehler | 14 | 13 % |
 | begruenden | 12 | 11 % |
-| mehrschritt | 6 | 5 % |
-| einkleidung | 5 | 5 % |
+| mehrschritt | 7 | 6 % |
+| einkleidung | 4 | 4 % |
 | parameter | 4 | 4 % |
 | rueckwaerts | 3 | 3 % |
 
@@ -57,12 +57,12 @@ Formen insgesamt:
 
 | Form | Aufgaben | Anteil |
 |---|---|---|
-| (ohne Form) | 61 | 55 % |
-| bruecke | 19 | 17 % |
+| (ohne Form) | 62 | 56 % |
+| bruecke | 17 | 15 % |
 | fehler_detektiv | 15 | 14 % |
 | umkehren | 11 | 10 % |
 | zwei_wege | 4 | 4 % |
-| verfahren_waehlen | 1 | 1 % |
+| verfahren_waehlen | 2 | 2 % |
 
 ## Kennungen
 
@@ -74,7 +74,7 @@ Formen insgesamt:
 | `zahlen.potenzen_zehner` | VT1B-056 bis VT1B-083 | 28 |
 | `messen.flaechen_vielecke` | VT1B-084 bis VT1B-111 | 28 |
 
-Fehlbilder: 399 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 401 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

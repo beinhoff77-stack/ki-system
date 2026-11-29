@@ -54,7 +54,7 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Ein Rechteck hat die Seitenlängen (3x + 2) cm und (x + 6) cm. Ein Quadrat hat die Seitenlänge (2x + a) cm. Beide Figuren haben für jede positive Zahl x denselben Umfang. Welche Zahl ist a?"
+     "text": "Ein Rechteck hat die Seitenlängen (3x + 2) cm und (x + 6) cm. Ein Quadrat hat die Seitenlänge (2x + a) cm. Für den Umfang zählt man alle vier Seitenlängen zusammen. Beide Figuren haben für jede positive Zahl x denselben Umfang. Welche Zahl ist a?"
     },
     "o": {
      "wert": 4
@@ -174,7 +174,7 @@
     "g": "darstellung",
     "y": "luecken",
     "f": {
-     "text": "Im Term 3x² + 5x − 2 ist x² eine eigene Sorte: x²-Glieder sind nur zueinander gleichartig, nicht zu x-Gliedern. Zum Term wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?",
+     "text": "Im Term 3x² + 5x − 2 bedeutet x² dasselbe wie x · x und ist eine eigene Sorte: x²-Glieder sind nur zueinander gleichartig, nicht zu x-Gliedern. Zum Term wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?",
      "schablone": "mindestens □ Glieder, höchstens □ Glieder",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -745,7 +745,7 @@
     {
      "index": 3,
      "antwort": "Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten.",
-     "beschreibung": "Ecken sind keine Hölzer; oben und unten liegen zusammen 2n Hölzer, nicht 3 · (n − 1).",
+     "beschreibung": "Ecken sind keine Hölzer. Oben und unten liegen je n Hölzer, zusammen 2n; das ist nicht 3 · (n − 1), bei Figur 4 zum Beispiel 8 gegen 9.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -769,7 +769,7 @@
     "o": {
      "index": 2
     },
-    "w": "In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann für jedes der n − 1 weiteren Quadrate 3 neue Hölzer (eines teilt es mit dem Nachbarn). Probe: Figur 2 hat 4 + 3 = 7 Hölzer."
+    "w": "In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann kommen zu jedem der n − 1 weiteren Quadrate drei neue Hölzer (oben, unten und rechts; das linke teilt es mit dem Nachbarn). Probe: Figur 2 hat 4 + 3 = 7 Hölzer."
    },
    "idee": "Aus dem Aufbau eines Terms die Zählweise erschließen"
   },

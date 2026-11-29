@@ -34,6 +34,8 @@ Was geprüft wird (FEHLER = W1 baut kein Paket):
     V13 Lehrplan: Feld „lehrplan“ beginnt mit dem LehrplanPLUS-Lernbereich der Einheit (inhalte/themenliste.json gym_by, z. B. „M5 3“ oder „M5 3.2“)
     V14 Lösungsweg (w) nicht leer (Abgrenzung zu den Übungen: Feld „abgrenzung“ empfohlen, fehlend = HINWEIS)
     V17 ersetzt_test = true genau bei der Test-Aufgabe; stufe = aufgabe.s
+    V18 schema (freiwillig, ja/nein): höchstens eine Schema-Aufgabe je Lernziel, nie die Test-Aufgabe; sie zählt nicht als Verstehen (kein V-Etikett nötig)
+    typ transfer: Stufe 2 und 3 erlaubt (V3 verlangt nur 2 oder 3, keine Bindung an den Typ – Urteil 1231/5)
     V15 nicht ähnlich (siehe aehnlich()): weder einer Aufgabe derselben Etappe im Bestand (inhalte/themen: alle Vorräte; inhalte/mathe-profi/rollend-*:
        Übungen) noch einer anderen neuen Aufgabe derselben Etappe
     V16 Teilfähigkeit t aus „tf“ der Einheit oder die der alten Test-Aufgabe; l = Lernkarte; p = pool
@@ -240,7 +242,11 @@ def aufgabe_pruefen(x, s, l, k, alt):
     if not g: f.append(f'{kn}: V4 typ fehlt – Pflicht')
     elif g not in TYPEN: f.append(f'{kn}: V4 typ „{g}“ unbekannt oder im Test verboten (erlaubt: {", ".join(TYPEN)}; nicht knobel)')
     elif g in ('direkt', 'erkennen'): f.append(f'{kn}: V4 typ {g} = Reproduktion, im Test verboten')
-    if g and not (g in V_TYPEN or form in V_FORMEN or (form == 'anwenden' and g == 'transfer')):
+    sch = x.get('schema')
+    if sch is not None and sch not in ('ja', 'nein'): f.append(f'{kn}: V18 schema „{sch}“ (erlaubt ja/nein)')
+    if sch == 'ja' and pool == 'test': f.append(f'{kn}: V18 die Test-Aufgabe darf nicht die Schema-Aufgabe sein')
+    # V5 (typ transfer ist auf Stufe 2 und 3 erlaubt – Urteil 1231/5); die eine Schema-Aufgabe je Lernziel (schema ja) zählt nicht als Verstehen und braucht kein V-Etikett
+    if g and sch != 'ja' and not (g in V_TYPEN or form in V_FORMEN or (form == 'anwenden' and g == 'transfer')):
         f.append(f'{kn}: V5 keine Verstehens-Aufgabe (typ {g}, form {form}); nötig: typ in {"/".join(V_TYPEN)} oder form in {"/".join(V_FORMEN)}')
     y = a.get('y')
     o = a.get('o') or {}
@@ -391,6 +397,8 @@ def runde_pruefen(k):
             for p in ('korrektur', 'sicherung'):
                 if not m[p] <= c[p] <= m[p] + 2: fehler.append(f'{s}/{l}: {c[p]} {p}-Aufgaben, Soll {m[p]} (höchstens {m[p] + 2})')
             alt = k['alt_test'].get((s, l))
+            n_sch = sum(1 for x in xs if x.get('schema') == 'ja')
+            if n_sch > 1: fehler.append(f'{s}/{l}: V18 {n_sch} Schema-Aufgaben (höchstens eine je Lernziel)')
             for x in xs:
                 ff, hh = aufgabe_pruefen(x, s, l, k, alt)
                 fehler += ff; hinweise += hh

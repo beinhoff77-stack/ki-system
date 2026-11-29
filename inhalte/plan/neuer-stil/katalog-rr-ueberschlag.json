@@ -1,0 +1,27 @@
+{
+ "stand": "2026-11-29",
+ "hinweis": "Katalogeintrag für rr.ueberschlag – Titel und Kurztext wörtlich aus inhalte/mathe-profi/vtest-1a/korrektur-nach-gegenpruefung-3.md (Inhalts-Commit 31488db71803). Erzeugt mit tools/vtest_sql.py --welle 1 --pakete. Die Datenbank hat keinen Regel-Katalog (schule.aufgabe_regel prüft nur die Schreibweise); eingetragen wird er in inhalte/mathe-profi/regeln-uebersicht/kennungen.json (Mathe-Profi) und daraus für die App gebaut (tools/regeln_bauen.cjs). Felder ohne Vorlage (merksatz, genau, klassen, fehlbilder) sind offen – nicht erfunden.",
+ "eintrag": {
+  "kennung": "rr.ueberschlag",
+  "art": "rechenregel",
+  "name": "Überschlag (runden, dann rechnen)",
+  "kurztext": "Man rundet die Zahlen auf eine passende Stelle und rechnet mit den gerundeten Zahlen weiter. Bei Summen und Produkten nichtnegativer Zahlen gilt: Wer alle Zahlen aufrundet, bekommt eine obere Schranke für das Ergebnis, wer alle abrundet, eine untere. Wird gemischt gerundet, kann der Überschlag zu groß, zu klein oder sogar genau richtig sein. Bei einer Differenz mit gleichem Minuenden macht ein größerer Subtrahend das Ergebnis kleiner; bei gleichem positivem Dividenden und positivem Teiler macht ein größerer Teiler den Quotienten kleiner. Beim Einkauf: Liegt eine obere Schranke der Kosten höchstens beim Budget, reicht das Geld sicher; liegt eine untere Schranke darüber, reicht es sicher nicht; sonst enger schätzen oder genau rechnen.",
+  "merksatz": null,
+  "genau": null,
+  "klassen": null,
+  "themen": [
+   "zahlen.rechengesetze"
+  ],
+  "fehlbilder": []
+ },
+ "zuordnung": {
+  "paket": "tools/tests/aus/vtest_w1_ueberschlag_einspielen.sql",
+  "aufgaben": [
+   "VT1A-046",
+   "VT1A-047",
+   "VT1A-048",
+   "VT1A-049",
+   "VT1A-050"
+  ]
+ }
+}

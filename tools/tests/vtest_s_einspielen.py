@@ -54,6 +54,7 @@ def rep(b, alt, neu, n=1):
 TSI_ALT = ('7abcd2918f5042142d8720ae044b36c1', 6775)           # test_starten_intern nach NF-S
 ES_ALT = ('3f49198f8dbf5c822a0be4650a5ebce5', None)            # etappen_stand nach TEMPO-S1
 ES_VOR_TEMPO = 'bf3152e9a378a1d4e41c98965acf738e'
+NA_ALT, NS_ALT = 'ca0c30a1913c27b5de0a5505a76a53e5', '971ea734cc6cf986e438a29995cb66cf'   # nach NF-S
 TSI_VOR_NF = NF.TSI_ALT_MD5
 FB_W_NEU, FB_M_NEU = '79812f106f135beece303734f68fe351', 'b5674cbb53d0636617275c3b833596d9'
 
@@ -61,6 +62,20 @@ FB_W_NEU, FB_M_NEU = '79812f106f135beece303734f68fe351', 'b5674cbb53d0636617275c
 def tsi_alt():
     b = NF.tsi_neu()
     assert md5(b) == TSI_ALT[0] and len(b) == TSI_ALT[1]
+    return b
+
+
+def na_alt():
+    """nachtest_auswahl nach NF-S."""
+    b = NF.auswahl_neu()
+    assert md5(b) == NA_ALT
+    return b
+
+
+def ns_alt():
+    """nachtest_stand nach NF-S."""
+    b = NF.stand_neu()
+    assert md5(b) == NS_ALT
     return b
 
 
@@ -92,39 +107,47 @@ def bezug():
 # (Anker im alten Text, Einfügung, 'vor' | 'nach')
 UNGESEHEN = """not exists (select 1 from schule.versuch v where v.lernender_id = p_lernender and v.aufgabe_id = a.id)
                        and not exists (select 1 from schule.testsitzung x where x.lernender_id = p_lernender and a.id = any(x.aufgaben))"""
+# Bisheriger Modus (Schalter aus bzw. 2 für Nicht-Testkinder): die mit VTEST-S gekennzeichneten neuen Aufgaben (schule.aufgabe_vtest) sind unsichtbar –
+# das Ergebnis ist genau das von vor dem Einspielen der neuen Aufgaben. Eingefügt in die drei alten Auswahl-Befehle (sonst unverändert).
+OHNE_VT = " and not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id) /* VTEST-S: bisheriger Modus ohne die neuen Aufgaben */"
 TSI_EIN = [
+    ("a.pool = 'test' and a.freigegeben", OHNE_VT, 'nach'),
+    ("a.pool in ('test', 'korrektur') and a.freigegeben", OHNE_VT.replace('*/', '(Nachtragstest) */'), 'nach'),
+    ("a.pool = 'korrektur' and a.freigegeben", OHNE_VT.replace('*/', '(Korrektur) */'), 'nach'),
     ("v_je int; /* NT-S */", " v_vt boolean; v_ev boolean; v_g boolean; /* VTEST-S */", 'nach'),
     ("perform pg_advisory_xact_lock(hashtext('schule_test'), p_lernender::int);",
      "\n  v_vt := schule.verstehen_an(p_lernender, 'verstehen_test_an'); -- VTEST-S: Schalter verstehen_test_an (0 aus, 1 alle, 2 nur Testkind); aus = alles wie bisher", 'nach'),
-    # Nachtragstest: in einer Verstehens-Etappe zuerst eine ungesehene Verstehens-Aufgabe (test, dann korrektur), sonst wie bisher (nie „Vorrat erschöpft“ wegen der Art)
+    # Nachtragstest: Verstehens-Etappe (hat eine freigegebene Test-Aufgabe mit ersetzt_test) – die ersetzte(n) Rechen-Testaufgabe(n) entfallen, Verstehen zuerst
     ("          select a.id into v_aid from schule.aufgabe a\n            where a.einheit_id = v_einheit and a.variante_gruppe = r.lernziel and a.pool in ('test', 'korrektur')",
-     """          if v_vt then -- VTEST-S (a): Verstehens-Etappe = hat eine freigegebene Verstehens-Testaufgabe
-            v_ev := exists (select 1 from schule.aufgabe a where a.einheit_id = v_einheit and a.variante_gruppe = r.lernziel and a.pool = 'test' and a.freigegeben
-                              and schule.aufgabe_verstehen(a));
+     """          if v_vt then -- VTEST-S (a): Verstehens-Etappe = hat eine freigegebene Test-Aufgabe, die eine alte ersetzt (aufgabe_vtest.ersetzt_test)
+            v_ev := exists (select 1 from schule.aufgabe a join schule.aufgabe_vtest k on k.aufgabe_id = a.id where a.einheit_id = v_einheit and a.variante_gruppe = r.lernziel
+                              and a.pool = 'test' and a.freigegeben and k.ersetzt_test is not null);
             select a.id into v_aid from schule.aufgabe a
               where a.einheit_id = v_einheit and a.variante_gruppe = r.lernziel and a.pool in ('test', 'korrektur') and a.freigegeben
                 and not exists (select 1 from schule.versuch v where v.lernender_id = p_lernender and v.aufgabe_id = a.id)
                 and not exists (select 1 from schule.testsitzung x where x.lernender_id = p_lernender and a.id = any(x.aufgaben))
+                and not (v_ev and a.pool = 'test' and not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id and k.ersetzt_test is not null))
               order by (v_ev and schule.aufgabe_verstehen(a)) desc, (a.pool = 'test') desc, a.reihenfolge, a.id limit 1;
           else
 """, 'vor'),
     ("order by (a.pool = 'test') desc, a.reihenfolge limit 1;", "\n          end if; -- VTEST-S (a) Nachtragstest", 'nach'),
-    # erster Flugtest: je Etappe mit freigegebener Verstehens-Testaufgabe genau EINE (die erste) statt der Rechen-Testaufgabe(n); andere Etappen wie bisher;
-    # Reihenfolge nach Etappen (so wechseln Rechnen und Verstehen wie die Etappen), in der Etappe nach reihenfolge
-    ("        select coalesce(array_agg(a.id order by a.reihenfolge), '{}') into v_ids from schule.aufgabe a where a.einheit_id = v_einheit and a.pool = 'test' and a.freigegeben;",
-     """        if v_vt then -- VTEST-S (a): Verstehens-Etappe -> nur ihre erste Verstehens-Testaufgabe; sonst alle Test-Aufgaben der Etappe wie bisher
+    # erster Flugtest: je Verstehens-Etappe genau EINE (die erste) ersetzende Test-Aufgabe statt der Rechen-Testaufgabe(n); andere Etappen wie bisher (ohne die
+    # neuen Aufgaben); Reihenfolge nach Etappen (so wechseln Rechnen und Verstehen wie die Etappen), in der Etappe nach reihenfolge
+    ("        select coalesce(array_agg(a.id order by a.reihenfolge), '{}') into v_ids from schule.aufgabe a where a.einheit_id = v_einheit and a.pool = 'test' and a.freigegeben" + OHNE_VT + ";",
+     """        if v_vt then -- VTEST-S (a): Verstehens-Etappe -> nur ihre erste ersetzende Test-Aufgabe; sonst alle bisherigen Test-Aufgaben der Etappe
           select coalesce(array_agg(q.id order by q.nr, q.reihenfolge, q.id), '{}') into v_ids from (
-            select a.id, a.reihenfolge, coalesce(et.nr, 2147483647) nr, schule.aufgabe_verstehen(a) ist_v,
-                   bool_or(schule.aufgabe_verstehen(a)) over (partition by a.variante_gruppe) ev,
-                   row_number() over (partition by a.variante_gruppe, schule.aufgabe_verstehen(a) order by a.reihenfolge, a.id) rn
+            select a.id, a.reihenfolge, coalesce(et.nr, 2147483647) nr, k.ersetzt_test is not null ist_v, k.aufgabe_id is not null ist_neu,
+                   bool_or(k.ersetzt_test is not null) over (partition by a.variante_gruppe) ev,
+                   row_number() over (partition by a.variante_gruppe, k.ersetzt_test is not null order by a.reihenfolge, a.id) rn
               from schule.aufgabe a
+              left join schule.aufgabe_vtest k on k.aufgabe_id = a.id
               left join (select o.x->>'lernziel' lz, min(o.nr) nr from jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) with ordinality o(x, nr) group by 1) et
                 on et.lz = a.variante_gruppe
              where a.einheit_id = v_einheit and a.pool = 'test' and a.freigegeben) q
-           where not q.ev or (q.ist_v and q.rn = 1);
+           where case when q.ev then q.ist_v and q.rn = 1 else not q.ist_neu end;
         else
 """, 'vor'),
-    ("        select coalesce(array_agg(a.id order by a.reihenfolge), '{}') into v_ids from schule.aufgabe a where a.einheit_id = v_einheit and a.pool = 'test' and a.freigegeben;",
+    ("        select coalesce(array_agg(a.id order by a.reihenfolge), '{}') into v_ids from schule.aufgabe a where a.einheit_id = v_einheit and a.pool = 'test' and a.freigegeben" + OHNE_VT + ";",
      "\n        end if; -- VTEST-S (a) Flugtest", 'nach'),
     # Korrektur: gleiche Art wie die falsche Aufgabe der letzten Testsitzung dieser Etappe (verstehen_korrektur_art); Rückfall siehe server-schritt.md
     ("        select a.id into v_aid from schule.aufgabe a\n          where a.einheit_id = v_einheit and a.variante_gruppe = r.lernziel and a.pool = 'korrektur'",
@@ -143,6 +166,10 @@ TSI_EIN = [
 """, 'vor'),
     ("          order by a.reihenfolge limit 1;", "\n        end if; -- VTEST-S (b) Korrektur", 'nach'),
 ]
+NA_EIN = [("a.pool = 'sicherung' and a.freigegeben",
+           " and (schule.verstehen_an(p_l, 'verstehen_test_an') or not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id)) /* VTEST-S */", 'nach')]
+NS_EIN = [("a.pool = 'sicherung' and a.freigegeben",
+           " and (schule.verstehen_an(p_lernender, 'verstehen_test_an') or not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id)) /* VTEST-S */", 'nach')]
 ES_EIN = [
     ("'gezaehlt', coalesce((select jsonb_agg(x::bigint) from jsonb_object_keys(k.gezaehlt) x), '[]'::jsonb))",
      "\n           || case when vs.an then jsonb_build_object('verstehen_noetig', schule.karte_verstehen_pflicht(k, p_lernender, p_einheit, z.lz),"
@@ -152,7 +179,7 @@ ES_EIN = [
 ]
 KL_EIN = [
     ("(schule.karte_anwenden_ok(k) or not schule.karte_anwenden_pflicht(k, k.einheit_id, k.lernziel))",
-     "\n     and (schule.karte_verstehen_ok(k) or not schule.karte_verstehen_pflicht(k, k.lernender_id, k.einheit_id, k.lernziel)) /* VTEST-S */", 'nach'),
+     "\n     and case when schule.karte_verstehen_pflicht(k, k.lernender_id, k.einheit_id, k.lernziel) then schule.karte_verstehen_ok(k) else true end /* VTEST-S: ok erst nach der Pflicht */", 'nach'),
 ]
 
 
@@ -170,6 +197,14 @@ def tsi_neu():
 
 def es_neu():
     return einfuegen(es_alt(), ES_EIN)
+
+
+def na_neu():
+    return einfuegen(na_alt(), NA_EIN)
+
+
+def ns_neu():
+    return einfuegen(ns_alt(), NS_EIN)
 
 
 def kl_neu():
@@ -192,20 +227,23 @@ HILFEN = [
            when 2 then coalesce((select l.ist_test from schule.lernender l where l.id = p_l), false)
            else false end;
 """, 'VTEST-S: Schalter verstehen_test_an / verstehen_landung_an für dieses Kind (0 aus, 1 alle, 2 nur Testkinder)'),
-    ('schule.aufgabe_verstehen(schule.aufgabe)', 'schule.aufgabe_verstehen(a schule.aufgabe)', "\n returns boolean language sql immutable set search_path to ''\n", f"""
-  select (coalesce((a.typ collate "C") in ({', '.join(f"'{t}'" for t in V_TYPEN)}), false)
-       or coalesce((a.form collate "C") in ({', '.join(f"'{t}'" for t in V_FORMEN)}), false))
-     and a.form is distinct from 'lueckenweg';
-""", 'VTEST-S: Verstehens-Aufgabe (Klasse V aus inhalte/plan/neuer-stil/didaktik.md Abschnitt 2 = tools/vtest_pruefen.py); Lückenweg nie; ohne typ/form = Rechnen'),
+    ('schule.aufgabe_verstehen(schule.aufgabe)', 'schule.aufgabe_verstehen(a schule.aufgabe)', "\n returns boolean language sql stable set search_path to ''\n", f"""
+  select case when (coalesce((a.typ collate "C") in ({', '.join(f"'{t}'" for t in V_TYPEN)}), false)
+                    or coalesce((a.form collate "C") in ({', '.join(f"'{t}'" for t in V_FORMEN)}), false))
+                   and a.form is distinct from 'lueckenweg'
+              then not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id and k.schema)
+              else false end;
+""", 'VTEST-S: Verstehens-Aufgabe (Klasse V aus inhalte/plan/neuer-stil/didaktik.md Abschnitt 2 = tools/vtest_pruefen.py); Lückenweg nie; ohne typ/form = Rechnen; Schema-Aufgabe (aufgabe_vtest.schema) nie'),
     ('schule.karte_verstehen_noetig(bigint, text)', 'schule.karte_verstehen_noetig(p_einheit bigint, p_lz text)', "\n returns boolean language sql stable set search_path to ''\n", """
   select exists (select 1 from schule.aufgabe a
    where a.einheit_id = p_einheit and a.pool = 'uebung' and a.variante_gruppe = p_lz and a.freigegeben and schule.aufgabe_zaehlt(a) and schule.aufgabe_verstehen(a));
 """, 'VTEST-S: die Lernkarte hat eine freigegebene, zählende Verstehens-Übung'),
     ('schule.karte_verstehen_pflicht(schule.karte_stand, bigint, bigint, text)',
      'schule.karte_verstehen_pflicht(k schule.karte_stand, p_l bigint, p_einheit bigint, p_lz text)', "\n returns boolean language sql stable set search_path to ''\n", """
-  select schule.verstehen_an(p_l, 'verstehen_landung_an')
-     and k.sitzt_am is null and not coalesce(k.sitzt, false) and schule.karte_verstehen_noetig(p_einheit, p_lz);
-""", 'VTEST-S: Verstehens-Aufgabe zum Landen nötig – nur bei Schalter verstehen_landung_an, nur nie gelandete Karten, nur mit freigegebener zählender Verstehens-Übung'),
+  select case when not schule.verstehen_an(p_l, 'verstehen_landung_an') then false
+              when k.sitzt_am is not null or coalesce(k.sitzt, false) then false
+              else schule.karte_verstehen_noetig(p_einheit, p_lz) end;
+""", 'VTEST-S: Verstehens-Aufgabe zum Landen nötig – nur bei Schalter verstehen_landung_an, nur nie gelandete Karten, nur mit freigegebener zählender Verstehens-Übung (Reihenfolge der Prüfung fest: bei Schalter aus kein Zugriff auf Aufgaben)'),
     ('schule.karte_verstehen_ok(schule.karte_stand)', 'schule.karte_verstehen_ok(k schule.karte_stand)', "\n returns boolean language sql stable set search_path to ''\n", """
   select exists (select 1 from jsonb_object_keys(coalesce(k.gezaehlt, '{}'::jsonb)) x join schule.aufgabe a on a.id = x::bigint
                   where schule.aufgabe_verstehen(a) and schule.aufgabe_zaehlt(a));
@@ -225,9 +263,11 @@ SOLL = {
     'schule.test_starten_intern(bigint, jsonb)': f'p_lernender bigint, p_daten jsonb|jsonb|plpgsql|v|f|f|f|u|100|0|f|{SP}',
     'schule.etappen_stand(bigint, bigint)': f'p_lernender bigint, p_einheit bigint|jsonb|sql|s|f|f|f|u|100|0|f|{SP}',
     'schule.karte_landet(schule.karte_stand)': f'k schule.karte_stand|boolean|sql|s|f|f|f|u|100|0|f|{SP}',
+    'schule.nachtest_auswahl(bigint, bigint, text, integer)': f'p_l bigint, p_e bigint, p_lz text, p_anzahl integer|bigint[]|sql|s|f|f|f|u|100|0|f|{SP}',
+    'schule.nachtest_stand(bigint, bigint)': f'p_lernender bigint, p_einheit bigint|jsonb|plpgsql|s|f|f|f|u|100|0|f|{SP}',
     'schule.verstehen_regel(text, integer)': f'p text, p_std integer|integer|sql|s|f|f|f|u|100|0|f|{SP}',
     'schule.verstehen_an(bigint, text)': f'p_l bigint, p_schalter text|boolean|sql|s|f|f|f|u|100|0|f|{SP}',
-    'schule.aufgabe_verstehen(schule.aufgabe)': f'a schule.aufgabe|boolean|sql|i|f|f|f|u|100|0|f|{SP}',
+    'schule.aufgabe_verstehen(schule.aufgabe)': f'a schule.aufgabe|boolean|sql|s|f|f|f|u|100|0|f|{SP}',
     'schule.karte_verstehen_noetig(bigint, text)': f'p_einheit bigint, p_lz text|boolean|sql|s|f|f|f|u|100|0|f|{SP}',
     'schule.karte_verstehen_pflicht(schule.karte_stand, bigint, bigint, text)': f'k schule.karte_stand, p_l bigint, p_einheit bigint, p_lz text|boolean|sql|s|f|f|f|u|100|0|f|{SP}',
     'schule.karte_verstehen_ok(schule.karte_stand)': f'k schule.karte_stand|boolean|sql|s|f|f|f|u|100|0|f|{SP}',
@@ -238,7 +278,32 @@ GEAENDERT = [('schule.test_starten_intern(bigint, jsonb)', 'schule.test_starten_
              ('schule.etappen_stand(bigint, bigint)', 'schule.etappen_stand(p_lernender bigint, p_einheit bigint)',
               "\n returns jsonb language sql stable set search_path to ''\n", es_alt, es_neu),
              ('schule.karte_landet(schule.karte_stand)', 'schule.karte_landet(k schule.karte_stand)',
-              "\n returns boolean language sql stable set search_path to ''\n", kl_alt, kl_neu)]
+              "\n returns boolean language sql stable set search_path to ''\n", kl_alt, kl_neu),
+             ('schule.nachtest_auswahl(bigint, bigint, text, integer)', 'schule.nachtest_auswahl(p_l bigint, p_e bigint, p_lz text, p_anzahl integer)',
+              "\n returns bigint[] language sql stable set search_path to ''\n", na_alt, na_neu),
+             ('schule.nachtest_stand(bigint, bigint)', 'schule.nachtest_stand(p_lernender bigint, p_einheit bigint)',
+              "\n returns jsonb language plpgsql stable set search_path to ''\n", ns_alt, ns_neu)]
+# Kennzeichen der neuen Aufgaben (Tabelle, neu): gefüllt von den Aufgaben-Paketen (tools/vtest_sql.py)
+TABELLE = """create table schule.aufgabe_vtest (
+  aufgabe_id bigint primary key references schule.aufgabe(id),
+  kennung text not null,
+  ersetzt_test bigint references schule.aufgabe(id),
+  schema boolean not null default false,
+  am timestamptz not null default now(),
+  constraint aufgabe_vtest_kennung_key unique (kennung),
+  constraint aufgabe_vtest_kennung_check check (kennung ~ '^VT[0-9A-Z]{1,4}-[0-9]{3,4}$'),
+  constraint aufgabe_vtest_ersetzt_check check (ersetzt_test is distinct from aufgabe_id))"""
+# Gestalt (Spalten, Bedingungen, RLS) – so, wie PostgreSQL 16/17 sie schreibt; jede andere = Abbruch
+TABELLE_SIG = ('aufgabe_id:bigint:t:|kennung:text:t:|ersetzt_test:bigint:f:|schema:boolean:t:false|am:timestamp with time zone:t:now()'
+               '#aufgabe_vtest_aufgabe_id_fkey:FOREIGN KEY (aufgabe_id) REFERENCES schule.aufgabe(id)'
+               '|aufgabe_vtest_ersetzt_check:CHECK ((ersetzt_test IS DISTINCT FROM aufgabe_id))'
+               '|aufgabe_vtest_ersetzt_test_fkey:FOREIGN KEY (ersetzt_test) REFERENCES schule.aufgabe(id)'
+               "|aufgabe_vtest_kennung_check:CHECK ((kennung ~ '^VT[0-9A-Z]{1,4}-[0-9]{3,4}$'::text))"
+               '|aufgabe_vtest_kennung_key:UNIQUE (kennung)|aufgabe_vtest_pkey:PRIMARY KEY (aufgabe_id)#rls:t')
+TABELLE_SIG_SQL = """(select string_agg(a.attname || ':' || format_type(a.atttypid, a.atttypmod) || ':' || case when a.attnotnull then 't' else 'f' end || ':' || coalesce(pg_get_expr(d.adbin, d.adrelid), ''), '|' order by a.attnum)
+     from pg_attribute a left join pg_attrdef d on d.adrelid = a.attrelid and d.adnum = a.attnum where a.attrelid = 'schule.aufgabe_vtest'::regclass and a.attnum > 0 and not a.attisdropped)
+  || '#' || (select string_agg(c.conname || ':' || pg_get_constraintdef(c.oid), '|' order by c.conname collate "C") from pg_constraint c where c.conrelid = 'schule.aufgabe_vtest'::regclass)
+  || '#rls:' || (select case when c.relrowsecurity then 't' else 'f' end from pg_class c where c.oid = 'schule.aufgabe_vtest'::regclass)"""
 # Voraussetzungen anderer Schritte: Funktion -> (md5 Voraussetzung erfüllt, md5 „noch nicht eingespielt“, Name des Schritts)
 VORAUS = [('schule.wdh_aufgabe_waehlen(bigint, bigint, text, boolean)', FB_W_NEU, FB.WAEHLEN_ALT[0], 'FB-S'),
           ('schule.mischkarten(bigint, bigint, integer)', FB_M_NEU, FB.MISCH_ALT[0], 'FB-S')]
@@ -279,31 +344,42 @@ def paket(probe, varianten=None):
     for s, kopf, rueck, _, _ in GEAENDERT:
         anlegen.append(f"    execute $vsx${create(kopf, rueck, neu[s])}$vsx$;")
     anlegen = '\n'.join(anlegen)
-    kopien = (f"  execute $vsx${create('pg_temp.vs_es_alt(p_lernender bigint, p_einheit bigint)', GEAENDERT[1][2], alt['schule.etappen_stand(bigint, bigint)'])}$vsx$;\n"
+    kopien = (f"  execute $vsx${create('pg_temp.vs_na_alt(p_l bigint, p_e bigint, p_lz text, p_anzahl integer)', GEAENDERT[3][2], alt['schule.nachtest_auswahl(bigint, bigint, text, integer)'])}$vsx$;\n"
+              f"  execute $vsx${create('pg_temp.vs_ns_alt(p_lernender bigint, p_einheit bigint)', GEAENDERT[4][2], alt['schule.nachtest_stand(bigint, bigint)'])}$vsx$;\n"
+              f"  execute $vsx${create('pg_temp.vs_es_alt(p_lernender bigint, p_einheit bigint)', GEAENDERT[1][2], alt['schule.etappen_stand(bigint, bigint)'])}$vsx$;\n"
               f"  execute $vsx${create('pg_temp.vs_kl_alt(k schule.karte_stand)', GEAENDERT[2][2], alt['schule.karte_landet(schule.karte_stand)'])}$vsx$;")
     if probe:
         ende = ("  raise exception 'VTEST-S KURZ % PROBELAUF bestanden, ALLES zurückgerollt (nichts eingespielt). VOLL %', v_kurz::text, v_bericht::text;\n")
     else:
         ende = ("  drop function pg_temp.vs_es_alt(bigint, bigint);\n  drop function pg_temp.vs_kl_alt(schule.karte_stand);\n"
+                "  drop function pg_temp.vs_na_alt(bigint, bigint, text, integer);\n  drop function pg_temp.vs_ns_alt(bigint, bigint);\n"
                 "  raise notice 'VTEST-S eingespielt KURZ % VOLL %', v_kurz::text, v_bericht::text;\n")
     return f"""-- VTEST-S Verstehen in Tests, Server ({titel}). Erzeugt von tools/tests/vtest_s_einspielen.py – nicht von Hand ändern.
 -- Plan, Fundstellen, Ablauf: inhalte/plan/neuer-stil/server-schritt.md. Einspielen NACH NF-S, TEMPO-S1 und FB-S (deren neue Funktionstexte werden per md5 verlangt).
--- Was (nur bei eingeschaltetem Schalter; Schalter 0 = beim Einspielen = genau das bisherige Verhalten):
---   verstehen_test_an:    erster Flugtest – je Etappe mit freigegebener Verstehens-Testaufgabe genau diese eine statt der Rechen-Testaufgabe(n), Reihenfolge nach Etappen;
---                         Nachtragstest – Verstehens-Etappe zuerst Verstehen; Korrektur – gleiche Art wie die falsche Aufgabe der letzten Testsitzung der Etappe
---                         (Rückfall bei leerem Verstehens-Vorrat: schon gestellte Verstehens-Korrektur, am längsten her; dann wie bisher).
+-- Was (nur bei eingeschaltetem Schalter; Schalter 0 = beim Einspielen = genau das bisherige Verhalten, auch nachdem die neuen Aufgaben eingespielt sind):
+--   neue Tabelle schule.aufgabe_vtest: Kennzeichen der Aufgaben aus „Verstehen in Tests“ (Kennung, ersetzt_test = alte Rechen-Testaufgabe, schema). Sie wird von den
+--                         Aufgaben-Paketen (tools/vtest_sql.py) gefüllt. Im bisherigen Modus sind gekennzeichnete Aufgaben in test_starten_intern, nachtest_auswahl und
+--                         nachtest_stand unsichtbar; keine Bestandsaufgabe wird gesperrt oder geändert.
+--   verstehen_test_an:    erster Flugtest – je Etappe mit freigegebener ersetzender Test-Aufgabe genau diese eine statt der Rechen-Testaufgabe(n), Reihenfolge nach Etappen;
+--                         Nachtragstest – Verstehens-Etappe ohne die ersetzte Aufgabe, Verstehen zuerst; Korrektur – gleiche Art wie die falsche Aufgabe der letzten
+--                         Testsitzung der Etappe (Rückfall: schon gestellte Verstehens-Korrektur, am längsten her; dann wie bisher); Nachtest mit den neuen Aufgaben.
 --   verstehen_landung_an: eine nie gelandete Etappe mit freigegebener zählender Verstehens-Übung landet erst, wenn eine Verstehens-Übung selbst gelöst (gezählt) ist;
 --                         etappen_stand liefert dann je Etappe verstehen_noetig und verstehen_ok. Gelandete, wieder geöffnete, gesetzte Etappen: unverändert.
--- Geändert: test_starten_intern, etappen_stand, karte_landet (neuer Text = alter Text + Einfügungen). Neu: 7 Hilfsfunktionen, 2 Regeln (Wert 0; ein vorhandener Wert bleibt).
--- Schutz: je Funktion genau zwei Zustände (alt -> ersetzen, neu -> nichts; Hilfen fehlt -> anlegen), jeder Mischstand = Abbruch; Eigenschaften gegen festes Soll;
--- Rechte der ersetzten Funktionen unverändert. Vergleich mit Schalter AUS in je EINER Anweisung: etappen_stand (alle Kinder × Einheiten) und karte_landet (alle Karten,
--- dazu jede Karte als „nie gelandet“) alt gegen neu – jede Abweichung = Abbruch. Danach Schalter AN nur in dieser Transaktion: nur Zahlen, Schalter zurück.
--- Ein Aufruf, eine Transaktion, kein BEGIN/COMMIT, keine Untertransaktion. Keine Tabellen-DDL (nur Funktionen und zwei Regel-Zeilen) – keine Lernpause nötig.
+--                         Bei Schalter aus wird karte_verstehen_ok nie aufgerufen (CASE: erst die Pflicht, Urteil 1231).
+--   Schema-Aufgaben (aufgabe_vtest.schema) zählen nie als Verstehen (aufgabe_verstehen).
+-- Geändert: test_starten_intern, etappen_stand, karte_landet, nachtest_auswahl, nachtest_stand (neuer Text = alter Text + Einfügungen). Neu: Tabelle aufgabe_vtest,
+-- 7 Hilfsfunktionen, 2 Regeln (Wert 0; ein vorhandener Wert bleibt).
+-- Schutz: je Objekt genau zwei Zustände (alt/fehlt -> anlegen/ersetzen, neu -> nichts), jeder Mischstand = Abbruch; Eigenschaften gegen festes Soll;
+-- Rechte der ersetzten Funktionen unverändert. Vergleich mit Schalter AUS in je EINER Anweisung: etappen_stand (alle Kinder × Einheiten), karte_landet (alle Karten,
+-- dazu jede Karte als „nie gelandet“), beim ersten Lauf nachtest_auswahl (alle Kinder × Lernziele × 1/2/3/5) und nachtest_stand (alle Kinder × Einheiten) alt gegen neu –
+-- jede Abweichung = Abbruch. Danach Schalter AN nur in dieser Transaktion: nur Zahlen, Schalter zurück.
+-- Ein Aufruf, eine Transaktion, kein BEGIN/COMMIT, keine Untertransaktion. DDL nur an der NEUEN Tabelle (ihr Fremdschlüssel hält bis zum Ende eine SHARE-ROW-EXCLUSIVE-
+-- Sperre auf schule.aufgabe: Lesen geht, Schreiben in aufgabe wartet – Kinder schreiben dort nie). Keine Lernpause nötig.
 select set_config('lock_timeout', '3s', true), set_config('statement_timeout', '300s', true);
 do $vs$
 declare
   fehler text[] := '{{}}'; r record; d text; v_kurz text; st jsonb := '{{}}'; acl_vor jsonb := '{{}}'; n_alt int := 0; n_neu int := 0;
-  v_t_vor jsonb; v_l_vor jsonb; n_e int; n_k int; n_abw_es int; n_abw_kl int; n_abw_kl_offen int; n_kinder int; n_einh int; zz jsonb; v_bericht jsonb; t0 timestamptz; ms_aus numeric; ms_an numeric;
+  v_t_vor jsonb; v_l_vor jsonb; n_na int := 0; n_abw_na int := 0; n_ns int := 0; n_abw_ns int := 0; n_e int; n_k int; n_abw_es int; n_abw_kl int; n_abw_kl_offen int; n_kinder int; n_einh int; zz jsonb; v_bericht jsonb; t0 timestamptz; ms_aus numeric; ms_an numeric;
 begin
   if to_regclass('schule.aufgabe') is null or to_regclass('schule.versuch') is null or to_regclass('schule.karte_stand') is null or to_regclass('schule.lernender') is null
      or to_regclass('schule.testsitzung') is null or to_regclass('schule.regel') is null or to_regclass('schule.einheit') is null or to_regclass('schule.lernziel_stand') is null then
@@ -311,7 +387,7 @@ begin
   for r in select * from (values ('aufgabe', 'typ'), ('aufgabe', 'form'), ('aufgabe', 'zaehlt'), ('aufgabe', 'pool'), ('aufgabe', 'freigegeben'), ('aufgabe', 'variante_gruppe'),
                                  ('aufgabe', 'reihenfolge'), ('versuch', 'testsitzung_id'), ('versuch', 'richtig'), ('versuch', 'am'), ('testsitzung', 'aufgaben'),
                                  ('testsitzung', 'status'), ('testsitzung', 'abgeschlossen_am'), ('testsitzung', 'gestartet_am'), ('karte_stand', 'gezaehlt'),
-                                 ('karte_stand', 'sitzt_am'), ('lernender', 'ist_test'), ('einheit', 'inhalt'), ('regel', 'wert'), ('regel', 'hinweis')) x(t, s) loop
+                                 ('karte_stand', 'sitzt_am'), ('lernender', 'ist_test'), ('testsitzung', 'lernender_id'), ('testsitzung', 'einheit_id'), ('einheit', 'inhalt'), ('regel', 'wert'), ('regel', 'hinweis')) x(t, s) loop
     if not exists (select 1 from information_schema.columns c where c.table_schema = 'schule' and c.table_name = r.t and c.column_name = r.s) then
       fehler := fehler || format('Spalte fehlt: schule.%s.%s', r.t, r.s); end if;
   end loop;
@@ -349,6 +425,11 @@ begin
     elsif md5(d) = (select m from vs_hilfe where f = r.f) then st := st || jsonb_build_object(r.f, 'neu'); n_neu := n_neu + 1;
     else fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', r.f, md5(d)); end if;
   end loop;
+  -- Tabelle der Kennzeichen: fehlt -> anlegen, genau diese Gestalt -> nichts, sonst Abbruch
+  if to_regclass('schule.aufgabe_vtest') is null then st := st || jsonb_build_object('schule.aufgabe_vtest', 'fehlt'); n_alt := n_alt + 1;
+  elsif {TABELLE_SIG_SQL} is distinct from {sq(TABELLE_SIG)} then
+    fehler := fehler || format('Tabelle schule.aufgabe_vtest hat eine andere Gestalt: %s', {TABELLE_SIG_SQL});
+  else st := st || jsonb_build_object('schule.aufgabe_vtest', 'neu'); n_neu := n_neu + 1; end if;
   if n_alt > 0 and n_neu > 0 then fehler := fehler || format('Mischstand (%s Funktionen alt/fehlend, %s neu) – kein Wiederanlauf auf einem Mischstand: %s', n_alt, n_neu, st::text); end if;
   -- Bezugsfunktionen (unverändert; die Regel stützt sich auf genau diese Fassung)
   for r in select * from (values
@@ -391,6 +472,14 @@ begin
 
   -- 3. Anlegen / ersetzen (nur im Zustand alt)
   if n_alt > 0 then
+    execute $vsx${TABELLE}$vsx$;
+    execute $vsx$alter table schule.aufgabe_vtest enable row level security$vsx$;
+    execute $vsx$revoke all on table schule.aufgabe_vtest from public$vsx$;
+    if exists (select 1 from pg_roles where rolname = 'anon') then execute $vsx$revoke all on table schule.aufgabe_vtest from anon$vsx$; end if;
+    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute $vsx$revoke all on table schule.aufgabe_vtest from authenticated$vsx$; end if;
+    execute $vsx$comment on table schule.aufgabe_vtest is 'VTEST-S: Kennzeichen der Aufgaben aus „Verstehen in Tests“ (tools/vtest_sql.py): nur im Verstehens-Modus sichtbar; ersetzt_test = alte Rechen-Testaufgabe, die diese Test-Aufgabe im Verstehens-Modus ersetzt; schema = die eine Schema-Aufgabe des Lernziels (zählt nicht als Verstehen)'$vsx$;
+    if {TABELLE_SIG_SQL} is distinct from {sq(TABELLE_SIG)} then
+      raise exception '{P}, alles zurückgerollt: angelegte Tabelle schule.aufgabe_vtest hat nicht die erwartete Gestalt: %', {TABELLE_SIG_SQL}; end if;
 {anlegen}
   end if;
   -- 4. Nachher: Zustand, Eigenschaften, Besitzer/Rechte
@@ -417,6 +506,14 @@ begin
   select count(*), count(*) filter (where pg_temp.vs_kl_alt(k) is distinct from schule.karte_landet(k)),
          count(*) filter (where pg_temp.vs_kl_alt(jsonb_populate_record(k, '{{"sitzt": false, "sitzt_am": null}}')) is distinct from schule.karte_landet(jsonb_populate_record(k, '{{"sitzt": false, "sitzt_am": null}}')))
     into n_k, n_abw_kl, n_abw_kl_offen from schule.karte_stand k;
+  if st->>'schule.aufgabe_vtest' = 'fehlt' then   -- erster Lauf: Tabelle neu und leer -> nachtest_* mit Schalter AUS gleich alt (später filtern sie die neuen Aufgaben)
+    select count(*), count(*) filter (where pg_temp.vs_na_alt(l.id, g.e, g.lz, m.n) is distinct from schule.nachtest_auswahl(l.id, g.e, g.lz, m.n)) into n_na, n_abw_na
+      from schule.lernender l cross join (select distinct a.einheit_id e, a.variante_gruppe lz from schule.aufgabe a where a.pool = 'sicherung') g cross join (values (1), (2), (3), (5)) m(n);
+    select count(*), count(*) filter (where pg_temp.vs_ns_alt(l.id, e.id) is distinct from schule.nachtest_stand(l.id, e.id)) into n_ns, n_abw_ns
+      from schule.lernender l cross join schule.einheit e;
+    if n_abw_na > 0 or n_abw_ns > 0 then
+      raise exception '{P}, alles zurückgerollt: mit Schalter AUS weicht ab – nachtest_auswahl % von %, nachtest_stand % von %', n_abw_na, n_na, n_abw_ns, n_ns; end if;
+  end if;
   if n_abw_es > 0 or n_abw_kl > 0 or n_abw_kl_offen > 0 then
     raise exception '{P}, alles zurückgerollt: mit Schalter AUS weicht ab – etappen_stand % von % (z. B. %), karte_landet % von %, karte_landet als nie gelandet % von %',
       n_abw_es, n_e, (select string_agg(format('Kind %s Einheit %s', q.l, q.e), '; ') from (select l.id l, e.id e from schule.lernender l cross join schule.einheit e
@@ -448,8 +545,8 @@ begin
   zz := zz || (select jsonb_build_object(
       'test_etappen', count(*), 'test_etappen_verstehen', count(*) filter (where q.nv > 0), 'test_etappen_verstehen_und_rechnen', count(*) filter (where q.nv > 0 and q.nr > 0),
       'flugtest_aufgaben_bisher', coalesce(sum(q.nv + q.nr), 0), 'flugtest_aufgaben_neu', coalesce(sum(case when q.nv > 0 then 1 else q.nr end), 0))
-    from (select a.einheit_id, a.variante_gruppe, count(*) filter (where schule.aufgabe_verstehen(a)) nv, count(*) filter (where not schule.aufgabe_verstehen(a)) nr
-            from schule.aufgabe a where a.pool = 'test' and a.freigegeben group by 1, 2) q);
+    from (select a.einheit_id, a.variante_gruppe, count(*) filter (where k.ersetzt_test is not null) nv, count(*) filter (where k.aufgabe_id is null) nr
+            from schule.aufgabe a left join schule.aufgabe_vtest k on k.aufgabe_id = a.id where a.pool = 'test' and a.freigegeben group by 1, 2) q);
   zz := zz || (with f as (select s.lernender_id l, s.einheit_id e, s.lernziel lz, schule.verstehen_korrektur_art(s.lernender_id, s.einheit_id, s.lernziel) g
                             from schule.lernziel_stand s where s.status = 'fehler'),
     v as (select f.*, (select count(*) filter (where schule.aufgabe_verstehen(a)) from schule.aufgabe a where a.einheit_id = f.e and a.variante_gruppe = f.lz and a.pool = 'korrektur' and a.freigegeben
@@ -471,7 +568,7 @@ begin
      or (select x.wert from schule.regel x where x.schluessel = 'verstehen_landung_an') is distinct from v_l_vor then raise exception '{P}: Schalter nicht zurückgesetzt'; end if;
 
   v_kurz := jsonb_build_object('zustand', case when n_alt > 0 then 'alt -> neu' else 'neu -> neu (schon eingespielt, nichts geändert)' end,
-    'kinder', n_kinder, 'einheiten', n_einh, 'etappen_stand_verglichen', n_e, 'karten_verglichen', n_k, 'abweichungen_aus', n_abw_es + n_abw_kl + n_abw_kl_offen,
+    'kinder', n_kinder, 'einheiten', n_einh, 'etappen_stand_verglichen', n_e, 'karten_verglichen', n_k, 'nachtest_verglichen', n_na + n_ns, 'abweichungen_aus', n_abw_es + n_abw_kl + n_abw_kl_offen + n_abw_na + n_abw_ns,
     'schalter', jsonb_build_object('verstehen_test_an', v_t_vor, 'verstehen_landung_an', v_l_vor),
     'flugtest_aufgaben_bisher_neu', jsonb_build_array(zz->'flugtest_aufgaben_bisher', zz->'flugtest_aufgaben_neu'), 'test_etappen_verstehen', zz->'test_etappen_verstehen',
     'korrektur_offen_v_r_unbekannt', jsonb_build_array(zz->'korrektur_offen', zz->'korrektur_art_verstehen', zz->'korrektur_art_rechnen', zz->'korrektur_art_unbekannt'),
@@ -482,6 +579,19 @@ begin
     raise exception '{P}, alles zurückgerollt: mit Schalter AN fehlen Felder (%) oder eine gelandete Karte ändert ihre Landeregel (%)', zz->>'etappen_ohne_felder', zz->>'gelandete_geaendert'; end if;
 {ende}end $vs$;
 """
+
+
+def kern_sql():
+    """Nur für lokale Tests (Nachbau ohne alle Vorgänger): Endzustand von VTEST-S – Tabelle, Hilfen und die fünf neuen Funktionstexte – ohne Prüfungen."""
+    teile = ['set check_function_bodies = off;', TABELLE + ';', 'alter table schule.aufgabe_vtest enable row level security;']
+    for _, kopf, rueck, t, _ in HILFEN:
+        teile.append(create(kopf, rueck, t) + ';')
+    for _, kopf, rueck, _, neu in GEAENDERT:
+        teile.append(create(kopf, rueck, neu()) + ';')
+    teile.append('reset check_function_bodies;')
+    for k, h in REGELN:
+        teile.append(f"insert into schule.regel (schluessel, wert, hinweis) values ({sq(k)}, '0'::jsonb, {sq(h)}) on conflict (schluessel) do nothing;")
+    return '\n'.join(teile) + '\n'
 
 
 def dateien():

@@ -22,7 +22,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36394,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "korrektur",
@@ -105,7 +105,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36393,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "sicherung",
@@ -188,7 +188,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36371,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "sicherung",
@@ -271,7 +271,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36395,
      "einheit_id": 20,
      "stufe": 1,
      "pool": "uebung",
@@ -351,7 +351,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36397,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "uebung",
@@ -431,7 +431,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36353,
      "einheit_id": 20,
      "stufe": 3,
      "pool": "uebung",
@@ -525,7 +525,7 @@
      "Falsch: Nur der Nenner zählt – D = ℚ \\ {0}."
     ],
     "live": {
-     "id": null,
+     "id": 36385,
      "einheit_id": 20,
      "stufe": 3,
      "pool": "uebung",
@@ -621,7 +621,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36399,
      "einheit_id": 20,
      "stufe": 3,
      "pool": "uebung",
@@ -705,7 +705,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36370,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "korrektur",
@@ -789,7 +789,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36377,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "sicherung",
@@ -878,7 +878,7 @@
      "Falsch: 24 + (v + 2) = 36 + (v − 2)."
     ],
     "live": {
-     "id": null,
+     "id": 36369,
      "einheit_id": 20,
      "stufe": 3,
      "pool": "uebung",
@@ -978,7 +978,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36366,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "korrektur",
@@ -1057,7 +1057,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36389,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "sicherung",
@@ -1141,7 +1141,7 @@
      "x = 0, gültig."
     ],
     "live": {
-     "id": null,
+     "id": 36356,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "sicherung",
@@ -1241,7 +1241,7 @@
      "Ja, nur v = 4 ist ausgeschlossen."
     ],
     "live": {
-     "id": null,
+     "id": 36360,
      "einheit_id": 20,
      "stufe": 1,
      "pool": "uebung",
@@ -1330,7 +1330,7 @@
      "für t = 60"
     ],
     "live": {
-     "id": null,
+     "id": 37198,
      "einheit_id": 20,
      "stufe": 3,
      "pool": "uebung",
@@ -1422,7 +1422,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36387,
      "einheit_id": 20,
      "stufe": 1,
      "pool": "uebung",
@@ -1502,7 +1502,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36402,
      "einheit_id": 20,
      "stufe": 2,
      "pool": "uebung",
@@ -1588,7 +1588,7 @@
      "Richtig."
     ],
     "live": {
-     "id": null,
+     "id": 36375,
      "einheit_id": 20,
      "stufe": 3,
      "pool": "uebung",
@@ -1688,7 +1688,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36865,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "korrektur",
@@ -1767,7 +1767,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36836,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "sicherung",
@@ -1846,7 +1846,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36847,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "sicherung",
@@ -1923,7 +1923,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36844,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -2008,7 +2008,7 @@
      "Richtig."
     ],
     "live": {
-     "id": null,
+     "id": 36845,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -2105,7 +2105,7 @@
      "Falsch: (36 + 12) : 6 = 8 €."
     ],
     "live": {
-     "id": null,
+     "id": 36877,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -2208,7 +2208,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 26233,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -2304,7 +2304,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 26260,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -2390,7 +2390,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36856,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "korrektur",
@@ -2476,7 +2476,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36840,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "sicherung",
@@ -2562,7 +2562,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36875,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "sicherung",
@@ -2648,7 +2648,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36828,
      "einheit_id": 34,
      "stufe": 1,
      "pool": "uebung",
@@ -2730,7 +2730,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36858,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "uebung",
@@ -2815,7 +2815,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36821,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "uebung",
@@ -2907,7 +2907,7 @@
      "24x²"
     ],
     "live": {
-     "id": null,
+     "id": 36825,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -3010,7 +3010,7 @@
      "Falsch: 15/(20x) ist derselbe Anteil; nur die Darstellung ändert sich."
     ],
     "live": {
-     "id": null,
+     "id": 36861,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -3111,7 +3111,7 @@
      "3/(2x)"
     ],
     "live": {
-     "id": null,
+     "id": 36831,
      "einheit_id": 34,
      "stufe": 1,
      "pool": "uebung",
@@ -3208,7 +3208,7 @@
      "1/(3x)"
     ],
     "live": {
-     "id": null,
+     "id": 36820,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "uebung",
@@ -3305,7 +3305,7 @@
      "Falsch: 2/(2x)."
     ],
     "live": {
-     "id": null,
+     "id": 36868,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -3402,7 +3402,7 @@
      "2/x + 3/x = 5/x"
     ],
     "live": {
-     "id": null,
+     "id": 36834,
      "einheit_id": 34,
      "stufe": 1,
      "pool": "uebung",
@@ -3498,7 +3498,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36837,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "korrektur",
@@ -3578,7 +3578,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36860,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "sicherung",
@@ -3658,7 +3658,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36852,
      "einheit_id": 34,
      "stufe": 1,
      "pool": "uebung",
@@ -3744,7 +3744,7 @@
      "Falsch: 2x €."
     ],
     "live": {
-     "id": null,
+     "id": 36870,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -3845,7 +3845,7 @@
      "Richtig: Je größer x, desto weiter."
     ],
     "live": {
-     "id": null,
+     "id": 36857,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -3941,7 +3941,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36879,
      "einheit_id": 34,
      "stufe": 2,
      "pool": "sicherung",
@@ -4027,7 +4027,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 34872,
      "einheit_id": 44,
      "stufe": 3,
      "pool": "uebung",
@@ -4130,7 +4130,7 @@
      "4 · x = −28"
     ],
     "live": {
-     "id": null,
+     "id": 34795,
      "einheit_id": 44,
      "stufe": 2,
      "pool": "uebung",
@@ -4236,7 +4236,7 @@
      "2x − 8"
     ],
     "live": {
-     "id": null,
+     "id": 26369,
      "einheit_id": 3,
      "stufe": 1,
      "pool": "uebung",
@@ -4328,7 +4328,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 12933,
      "einheit_id": 8,
      "stufe": 2,
      "pool": "uebung",
@@ -4413,7 +4413,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 12905,
      "einheit_id": 8,
      "stufe": 2,
      "pool": "uebung",
@@ -4498,7 +4498,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 24054,
      "einheit_id": 8,
      "stufe": 3,
      "pool": "uebung",
@@ -4592,7 +4592,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 25076,
      "einheit_id": 58,
      "stufe": 3,
      "pool": "uebung",
@@ -4690,7 +4690,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36542,
      "einheit_id": 27,
      "stufe": 3,
      "pool": "uebung",
@@ -4780,7 +4780,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 36655,
      "einheit_id": 28,
      "stufe": 3,
      "pool": "uebung",
@@ -4874,7 +4874,7 @@
      "A ∩ B̄"
     ],
     "live": {
-     "id": null,
+     "id": 13789,
      "einheit_id": 33,
      "stufe": 2,
      "pool": "uebung",
@@ -4967,7 +4967,7 @@
      "Nur die Zahlen kürzen: 10 : 5 = 2. Den Faktor (x + 2) aus dem Nenner mit dem aus dem Zähler malnehmen. Ergebnis: 2(x + 2)²."
     ],
     "live": {
-     "id": null,
+     "id": 46617,
      "einheit_id": 34,
      "stufe": 1,
      "pool": "uebung",
@@ -5063,7 +5063,7 @@
      "In Zeile 3"
     ],
     "live": {
-     "id": null,
+     "id": 46620,
      "einheit_id": 34,
      "stufe": 3,
      "pool": "uebung",
@@ -5157,7 +5157,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 47618,
      "einheit_id": 68,
      "stufe": 1,
      "pool": "uebung",
@@ -5259,7 +5259,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 47576,
      "einheit_id": 56,
      "stufe": 2,
      "pool": "uebung",
@@ -5345,7 +5345,7 @@
     },
     "alte_antworten": null,
     "live": {
-     "id": null,
+     "id": 48497,
      "einheit_id": 29,
      "stufe": 1,
      "pool": "uebung",

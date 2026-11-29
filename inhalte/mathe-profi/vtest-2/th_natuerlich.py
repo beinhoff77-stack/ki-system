@@ -52,7 +52,7 @@ def bauen():
       {0: 'Die Nullen sind selbst nichts wert, bestimmen aber, an welchen Stellen die 7 und die 9 stehen; 79 ist viel kleiner als 7 090.',
        2: 'Auch die Null am Ende hält eine Stelle frei: Ohne sie rücken 7, 0 und 9 eine Stelle nach rechts, 709 ist zehnmal kleiner als 7 090.',
        3: 'Was man nicht spricht, kann trotzdem nötig sein: Ohne die mittlere Null stünde die 7 an der Hunderterstelle, 790 ist viel kleiner.'},
-      '7 090 = 7 Tausender + 0 Hunderter + 9 Zehner + 0 Einer. Beide Nullen sind Platzhalter: Lässt man eine von ihnen weg, rücken die Ziffern davor nach rechts (709 oder 790), ohne beide wird die Zahl 79.',
+      '7 090 = 7 Tausender + 0 Hunderter + 9 Zehner + 0 Einer. Beide Nullen halten Stellen frei: Lässt man eine von ihnen weg, rücken die Ziffern davor nach rechts (709 oder 790), ohne beide wird die Zahl 79.',
       'Die Rolle beider Nullen als Platzhalter wird begründet, auch der nicht gesprochenen; die Übungen lesen Ziffern ab oder schreiben eine Zahl aus einer Stellenwerttafel.')
     L(lz, 'sicherung', 'transfer', None, 3, LP,
       'In eine Stellenwerttafel mit den Spalten T (Tausender), H, Z und E werden genau 12 gleiche Plättchen gelegt. In einer Spalte dürfen höchstens 9 Plättchen liegen, eine Spalte darf auch leer bleiben. Die Zahl der Plättchen in einer Spalte ist die Ziffer an dieser Stelle. Welches ist die kleinste und welches die größte Zahl, die man so legen kann?',
@@ -70,64 +70,64 @@ def bauen():
     # ---------------- ziffern_zu_zahlwort ----------------
     lz = 'ziffern_zu_zahlwort'
     Z(lz, 'sicherung', 'transfer', None, 2, LP,
-      'Betrachtet werden alle natürlichen Zahlen, die größer als eine Million und kleiner als zwei Millionen sind. Bei wie vielen dieser Zahlen kommt im Zahlwort das Wort „tausend“ nicht vor (auch nicht als Teil eines Wortes wie „dreitausend“ oder „hunderttausend“)?',
+      'Betrachtet werden alle natürlichen Zahlen, die größer als eine Million und kleiner als zwei Millionen sind. Bei wie vielen dieser Zahlen fehlt im Zahlwort das Wort „tausend“? Dabei zählt auch „tausend“ als Teil eines Wortes, etwa in „dreitausend“ oder „hunderttausend“.',
       999, '1000999 − 1000001 + 1',
       [(1000, '999 + 1', 'die Zahl 1 000 000 mitgezählt, obwohl sie nicht größer als eine Million ist'),
        (0, '0', 'gemeint, in jeder siebenstelligen Zahl komme das Wort „tausend“ vor'),
        (999000, '999999 − 999', 'die Zahlen gezählt, in denen „tausend“ vorkommt, statt die ohne')],
-      'Alle diese Zahlen haben sieben Stellen: Millionenklasse 1, dann Tausenderklasse und Einerklasse. Das Wort „tausend“ fällt genau dann weg, wenn die Tausenderklasse 000 ist; '
-      'eine leere Klasse wird nicht gesprochen. Das sind die Zahlen 1 000 001 („eine Million eins“) bis 1 000 999 („eine Million neunhundertneunundneunzig“), also 1 000 999 − 1 000 001 + 1 = 999 Zahlen. '
+      'Alle diese Zahlen haben sieben Stellen: Millionengruppe 1, dann Tausendergruppe und Einergruppe. Das Wort „tausend“ fällt genau dann weg, wenn die Tausendergruppe 000 ist; '
+      'eine leere Dreiergruppe wird nicht gesprochen. Das sind die Zahlen 1 000 001 („eine Million eins“) bis 1 000 999 („eine Million neunhundertneunundneunzig“), also 1 000 999 − 1 000 001 + 1 = 999 Zahlen. '
       'Schon 1 001 000 heißt „eine Million eintausend“.',
-      'Die Übungen lesen einzelne Zahlen; hier muss man aus dem Aufbau des Zahlworts nach Klassen erschließen, wann ein Wort wegfällt, und alle passenden Zahlen eines Bereichs zählen.')
+      'Die Übungen lesen einzelne Zahlen; hier muss man aus dem Aufbau des Zahlworts nach Dreiergruppen erschließen, wann ein Wort wegfällt, und alle passenden Zahlen eines Bereichs zählen.')
     Z(lz, 'korrektur', 'transfer', None, 2, LP,
       'In der Zahl 7 000 000 wird genau eine der sechs Nullen durch eine 5 ersetzt. Bei wie vielen der sechs möglichen Stellen kommt danach im Zahlwort das Wort „tausend“ vor (auch als Teil eines Wortes)?',
       3, '6 − 3',
       [(6, '6', 'gemeint, bei jeder Stelle komme „tausend“ vor, weil die Zahl größer als tausend ist'),
        (1, '1', 'nur die Tausenderstelle selbst gezählt, nicht Zehntausender- und Hunderttausenderstelle'),
        (4, '3 + 1', 'auch die Hunderterstelle mitgezählt, weil dort „fünfhundert“ entsteht')],
-      'Das Wort „tausend“ wird nur gesprochen, wenn die Tausenderklasse nicht leer ist. Zu ihr gehören die Tausender-, die Zehntausender- und die Hunderttausenderstelle: 7 005 000 („sieben Millionen fünftausend“), 7 050 000, 7 500 000. '
-      'Steht die 5 in der Einerklasse (7 000 005, 7 000 050, 7 000 500), heißt die Zahl „sieben Millionen fünf“, „… fünfzig“, „… fünfhundert“. Also 3 Stellen.',
-      'Die Übungen lesen eine fertige Zahl; hier wird überlegt, an welchen Stellen eine einzige Ziffer ein Klassenwort hervorruft.')
+      'Das Wort „tausend“ wird nur gesprochen, wenn die Tausendergruppe nicht leer ist. Zu ihr gehören die Tausender-, die Zehntausender- und die Hunderttausenderstelle: 7 005 000 („sieben Millionen fünftausend“), 7 050 000, 7 500 000. '
+      'Steht die 5 in der Einergruppe (7 000 005, 7 000 050, 7 000 500), heißt die Zahl „sieben Millionen fünf“, „… fünfzig“, „… fünfhundert“. Also 3 Stellen.',
+      'Die Übungen lesen eine fertige Zahl; hier wird überlegt, an welchen Stellen eine einzige Ziffer ein Gruppenwort hervorruft.')
     A(lz, 'korrektur', 'fehler', 'fehler_detektiv', 2, LP,
-      'Nina liest die Zahl 3 000 900. Zeile 1: Die Zahl hat sieben Stellen: Millionenklasse, Tausenderklasse und Einerklasse. Zeile 2: Die Millionenklasse ist 3, die Tausenderklasse besteht nur aus Nullen. Zeile 3: Die 9 steht deshalb an der Hunderttausenderstelle: neunhunderttausend. Zeile 4: Nina liest also „drei Millionen neunhunderttausend“. In welcher Zeile steckt der erste Fehler, und warum?',
-      ['In Zeile 1, weil eine siebenstellige Zahl keine Millionenklasse hat, sondern nur eine Tausenderklasse.',
-       'In Zeile 2, weil eine Klasse nicht nur aus Nullen bestehen darf; man müsste dort eine Ziffer ergänzen.',
-       'In Zeile 3, weil die 9 in der Einerklasse steht und nur die Tausenderklasse aus Nullen besteht.',
+      'Nina liest die Zahl 3 000 900. Zeile 1: Die Zahl hat sieben Stellen, also drei Dreiergruppen: Millionengruppe, Tausendergruppe und Einergruppe. Zeile 2: Die Millionengruppe ist 3, die Tausendergruppe besteht nur aus Nullen. Zeile 3: Die 9 steht deshalb an der Hunderttausenderstelle: neunhunderttausend. Zeile 4: Nina liest also „drei Millionen neunhunderttausend“. In welcher Zeile steckt der erste Fehler, und warum?',
+      ['In Zeile 1, weil eine siebenstellige Zahl keine Millionengruppe hat, sondern nur eine Tausendergruppe.',
+       'In Zeile 2, weil eine Dreiergruppe nicht nur aus Nullen bestehen darf; man müsste dort eine Ziffer ergänzen.',
+       'In Zeile 3, weil die 9 in der Einergruppe steht und nur die Tausendergruppe aus Nullen besteht.',
        'In Zeile 4, weil man das Wort „Millionen“ nie mit dem Wort „hundert“ verbinden darf.'], 2,
-      {0: 'Eine siebenstellige Zahl hat sehr wohl eine Millionenklasse (7 Stellen = 1 + 3 + 3).',
-       1: 'Eine Klasse kann aus Nullen bestehen; man spricht sie dann nicht aus.',
+      {0: 'Eine siebenstellige Zahl hat sehr wohl eine Millionengruppe (7 Stellen = 1 + 3 + 3).',
+       1: 'Eine Dreiergruppe kann aus Nullen bestehen; man spricht sie dann nicht aus.',
        3: 'Das Wort „Millionen“ kann mit jedem anderen Zahlwort verbunden werden; der Fehler liegt schon bei der Stelle der 9.'},
-      'Von rechts in Dreiergruppen: 3 | 000 | 900. Die Tausenderklasse ist 000 und wird nicht gesprochen. Die 900 steht in der Einerklasse: neunhundert. Richtig: drei Millionen neunhundert.',
-      'Fehler-Detektiv beim Lesen einer Zahl mit ausgefallener Tausenderklasse; die Übungen haben keine ganze Nullklasse.')
+      'Von rechts in Dreiergruppen: 3 | 000 | 900. Die Tausendergruppe ist 000 und wird nicht gesprochen. Die 900 steht in der Einergruppe: neunhundert. Richtig: drei Millionen neunhundert.',
+      'Fehler-Detektiv beim Lesen einer Zahl mit ausgefallener Tausendergruppe; die Übungen haben keine ganze Nullgruppe.')
     Z(lz, 'test', 'transfer', None, 3, LP,
       'Tim teilt eine Zahl zum Lesen von links in Dreiergruppen ein statt von rechts und liest die Gruppen dann wie üblich mit „Millionen“ und „tausend“. Aus 45 000 120 macht er so 450 | 001 | 20. Wie viele der Zahlen von 1 000 bis 999 999 liest Tim trotzdem richtig?',
       900000, '999999 − 100000 + 1',
       [(999000, '999999 − 1000 + 1', 'alle Zahlen von 1 000 bis 999 999 gezählt, als ändere die Einteilung von links nichts'),
        (0, '0', 'gemeint, eine Einteilung von links führe immer zu einem falschen Zahlwort'),
        (990000, '999999 − 10000 + 1', 'die fünfstelligen Zahlen mitgezählt; bei ihnen bekommt die erste Gruppe von links aber drei statt zwei Ziffern')],
-      'Die Klassen (Einer, Tausender, Millionen) beginnen immer rechts bei den Einern. Teilt man von links ein, stimmen die Gruppen nur dann mit den Klassen überein, wenn die Stellenzahl durch 3 teilbar ist. '
+      'Die Dreiergruppen (Einer, Tausender, Millionen) beginnen immer rechts bei den Einern. Teilt man von links ein, entstehen nur dann dieselben Dreiergruppen, wenn die Zahl 3, 6 oder 9 Stellen hat. '
       'Von 1 000 bis 999 999 sind das die sechsstelligen Zahlen 100 000 bis 999 999, also 999 999 − 100 000 + 1 = 900 000 Zahlen. Bei vier- und fünfstelligen Zahlen geht es schief: 4 500 würde zu 450 | 0, also „vierhundertfünfzigtausend“.',
       'Die Übungen teilen von rechts in Dreiergruppen; hier wird untersucht, warum gerade von rechts und wann eine falsche Einteilung zufällig dasselbe ergibt.')
     L(lz, 'sicherung', 'transfer', None, 3, LP,
       'Eine Zahl, die kleiner als eine Milliarde ist, wird laut gelesen. Wie oft kann das Wort „hundert“ im Zahlwort höchstens vorkommen (auch als Teil eines Wortes wie „dreihundert“ oder „hunderttausend“)? Wie heißt die kleinste Zahl, bei der es so oft vorkommt?',
       'höchstens □-mal; kleinste Zahl □', [3, 100100100], ['3', '100000000 + 100000 + 100'],
       [(1, 9, '9', 'für jede der neun Stellen ein „hundert“ angenommen'),
-       (1, 6, '3 · 2', 'gemeint, jede Klasse könne „hundert“ zweimal enthalten'),
+       (1, 6, '3 · 2', 'gemeint, jede Dreiergruppe könne „hundert“ zweimal enthalten'),
        (2, 111111111, '111111111', 'an jeder Stelle eine 1 gesetzt; Zehner- und Einerziffern dürfen aber 0 sein'),
-       (2, 100100, '100000 + 100', 'nur Tausender- und Einerklasse beachtet, die Millionenklasse vergessen')],
-      'Jede Klasse (Millionen, Tausender, Einer) wird wie eine dreistellige Zahl gelesen. „hundert“ kommt in einer Klasse genau einmal vor, wenn ihre Hunderterziffer nicht 0 ist, sonst gar nicht. '
-      'Eine Zahl unter einer Milliarde hat höchstens drei Klassen, also kommt „hundert“ höchstens dreimal vor. Dafür muss in jeder Klasse die Hunderterziffer mindestens 1 sein; am kleinsten wird die Zahl, '
+       (2, 100100, '100000 + 100', 'nur Tausender- und Einergruppe beachtet, die Millionengruppe vergessen')],
+      'Jede Dreiergruppe (Millionen, Tausender, Einer) wird wie eine dreistellige Zahl gelesen. „hundert“ kommt in einer Dreiergruppe genau einmal vor, wenn ihre Hunderterziffer nicht 0 ist, sonst gar nicht. '
+      'Eine Zahl unter einer Milliarde hat höchstens drei Dreiergruppen, also kommt „hundert“ höchstens dreimal vor. Dafür muss in jeder Dreiergruppe die Hunderterziffer mindestens 1 sein; am kleinsten wird die Zahl, '
       'wenn alle anderen Ziffern 0 sind: 100 100 100 („einhundert Millionen einhunderttausendeinhundert“).',
       'Die Übungen zählen, wie oft ein Wort in einer gegebenen Zahl vorkommt; hier wird über alle Zahlen hinweg die Höchstzahl begründet und die kleinste passende Zahl gebaut.')
 
     # ---------------- strahl_eintragen ----------------
     lz = 'strahl_eintragen'
     Z(lz, 'sicherung', 'umkehr', None, 2, LP,
-      'Dieselben zwei Zahlen sind auf zwei Zahlenstrahlen A und B mit gleichmäßiger Skala eingetragen. Auf A liegen ihre Marken 6 cm auseinander, auf B nur 4 cm. Auf A steht 1 cm für 50. Für welche Zahl steht 1 cm auf B?',
+      'Dieselben zwei Zahlen sind auf zwei Zahlenstrahlen A und B eingetragen; beide Strahlen haben gleich große Abschnitte. Auf A liegen die beiden eingetragenen Zahlen 6 cm auseinander, auf B nur 4 cm. Auf A steht 1 cm für 50. Für welche Zahl steht 1 cm auf B?',
       75, '6 · 50 : 4',
       [(50, '50', 'gemeint, 1 cm stehe auf beiden Strahlen für dieselbe Zahl'),
        (300, '6 · 50', 'den Unterschied der beiden Zahlen statt des Werts je cm angegeben'),
-       (200, '4 · 50', 'die 4 cm von B mit dem Maßstab von A malgenommen'),
+       (200, '4 · 50', 'die 4 cm von B mit dem Wert von 1 cm auf A malgenommen'),
        (100, '50 · (6 − 4)', 'mit dem Unterschied der beiden cm-Angaben malgenommen')],
       'Die beiden Zahlen sind auf beiden Strahlen dieselben, also auch ihr Unterschied. Auf A sind es 6 cm zu je 50, der Unterschied ist 6 · 50 = 300. Auf B verteilen sich dieselben 300 auf nur 4 cm: 300 : 4 = 75. '
       'Weniger cm für denselben Unterschied heißt: Jeder cm steht für mehr.',
@@ -138,31 +138,31 @@ def bauen():
        'Das stimmt immer, denn verdoppelt man eine Zahl, die auf einem Strich liegt, kommt man jedes Mal wieder genau auf einen Strich.',
        'Das stimmt manchmal, denn runde Zahlen wie Tausender liegen auf jedem Zahlenstrahl auf einem Strich.',
        'Das lässt sich nicht entscheiden, denn dafür bräuchte man die Länge eines Abstands in Zentimetern.'], 0,
-      {1: 'Gegenbeispiel aus der Aufgabe: 300 liegt auf einem Strich, das Doppelte 600 liegt aber zwischen den Strichen 500 und 700.',
+      {1: 'Aus der Aufgabe: 300 liegt auf einem Strich, das Doppelte 600 liegt aber zwischen den Strichen 500 und 700.',
        2: '1 000 liegt zwischen den Strichen 900 und 1 100; eine runde Zahl muss nicht auf einem Strich liegen.',
        3: 'Ob eine Zahl auf einem Strich liegt, hängt nur von den Zahlen an den Strichen ab, nicht von der Länge in cm.'},
       'Die Striche gehören zu 300, 500, 700, 900, 1 100, …: jedes Mal eine ungerade Anzahl von Hundertern (3, 5, 7, 9, 11, …). Verdoppelt man eine solche Zahl, entsteht eine gerade Anzahl von Hundertern: '
       '600, 1 000, 1 400, 1 800, … Diese Zahlen liegen genau in der Mitte zwischen zwei Strichen. Tims Satz stimmt also für keine einzige Strichzahl.',
       'Die Übungen tragen einzelne Zahlen ein; hier wird für alle Strichzahlen entschieden, ob eine Eigenschaft gilt, wenn der Strahl nicht bei 0 beginnt.')
     A(lz, 'korrektur', 'begruenden', None, 2, LP,
-      'Ein Zahlenstrahl beginnt bei 0, seine Striche haben den Abstand 10. Lena trägt eine Zahl, die auf einem Strich liegt (nicht die 0), so ein: Sie teilt die Zahl durch 10 und zählt so viele Striche ab, wobei sie den Strich bei 0 als ersten Strich mitzählt. Welche Aussage über Lenas Marken stimmt?',
-      ['Jede ihrer Marken liegt genau 10 zu weit links, denn Lena zählt immer einen Abstand zu wenig.',
-       'Ihre Marken liegen richtig, denn der Strich bei 0 gehört beim Zählen zur Zahl dazu.',
-       'Je größer die Zahl ist, desto weiter liegt ihre Marke daneben, denn der Fehler wächst mit jedem Strich.',
-       'Nur bei großen Zahlen liegt ihre Marke daneben, denn bei kleinen Zahlen fällt ein Strich nicht ins Gewicht.'], 0,
+      'Ein Zahlenstrahl beginnt bei 0, seine Striche haben den Abstand 10. Lena trägt eine Zahl, die auf einem Strich liegt (nicht die 0), so ein: Sie teilt die Zahl durch 10 und zählt so viele Striche ab, wobei sie den Strich bei 0 als ersten Strich mitzählt. Welche Aussage über die Stellen, an denen Lena einträgt, stimmt?',
+      ['Jeder ihrer Einträge liegt genau 10 zu weit links, denn Lena zählt immer einen Abstand zu wenig.',
+       'Ihre Einträge liegen richtig, denn der Strich bei 0 gehört beim Zählen zur Zahl dazu.',
+       'Je größer die Zahl ist, desto weiter liegt ihr Eintrag daneben, denn der Fehler wächst mit jedem Strich.',
+       'Nur bei großen Zahlen liegt ihr Eintrag daneben, denn bei kleinen Zahlen fällt ein Strich nicht ins Gewicht.'], 0,
       {1: 'Gezählt werden müssen die Abstände, nicht die Striche: Für 30 zählt Lena die Striche bei 0, 10 und 20 und landet bei 20.',
        2: 'Lena zählt bei jeder Zahl genau einen Abstand zu wenig; der Fehler ist immer derselbe, nämlich 10.',
        3: 'Auch bei kleinen Zahlen fehlt ein Abstand: Für 10 zählt Lena nur den Strich bei 0 und landet bei 0.'},
       'Zur Zahl 30 gehören 3 Abstände von 0 aus, also der Strich bei 30. Lena zählt Striche und beginnt beim Strich 0: 0, 10, 20 – sie landet bei 20. '
-      'Weil sie bei jeder Zahl den Strich bei 0 mitzählt, fehlt ihr immer genau ein Abstand: Jede Marke liegt 10 zu weit links.',
+      'Weil sie bei jeder Zahl den Strich bei 0 mitzählt, fehlt ihr immer genau ein Abstand: Jeder Eintrag liegt 10 zu weit links.',
       'Die Übungen zählen Abschnitte bei einer einzelnen Zahl; hier wird die Folge einer falschen Zählregel für alle Zahlen beurteilt.')
     Z(lz, 'test', 'transfer', None, 3, LP,
-      'Anna teilt den Zahlenstrahl von 0 bis 12 000 in 60 gleich große Abschnitte, Ben teilt ihn in 80 gleich große Abschnitte. Wie viele Zahlen zwischen 0 und 12 000 (ohne 0 und 12 000) liegen bei beiden auf einem Teilstrich?',
+      'Anna teilt den Zahlenstrahl von 0 bis 12 000 in 60 gleich große Abschnitte, Ben teilt ihn in 80 gleich große Abschnitte. Wie viele Zahlen zwischen 0 und 12 000 (ohne 0 und 12 000) liegen bei beiden auf einem Strich?',
       19, '12000 : 600 − 1',
       [(1, '1', 'nur die erste gemeinsame Zahl 600 gezählt'),
        (20, '12000 : 600', 'die 12 000 mitgezählt, obwohl sie ausgeschlossen ist'),
-       (138, '59 + 79', 'die Teilstriche beider Strahlen addiert'),
-       (59, '60 − 1', 'nur die Teilstriche auf Annas Strahl gezählt')],
+       (138, '59 + 79', 'die Striche beider Strahlen addiert'),
+       (59, '60 − 1', 'nur die Striche auf Annas Strahl gezählt')],
       'Annas Abschnitte sind 12 000 : 60 = 200 lang, Bens 12 000 : 80 = 150. Zum ersten Mal treffen sich die Striche bei 600 (3 · 200 = 4 · 150), danach immer wieder nach 600: 600, 1 200, …, 11 400. '
       'Das sind 12 000 : 600 − 1 = 19 Zahlen (die 12 000 selbst zählt nicht).',
       'Die Übungen tragen Zahlen auf einer Skala ein; hier werden zwei Teilungen desselben Strahls verglichen, und man muss den Abstand der gemeinsamen Striche erkennen, weil Auflisten zu lang wäre.')
@@ -260,16 +260,16 @@ def bauen():
       '22 817 auf Tausender: Hunderterstelle 8, also aufrunden: 23 000. Auf Zehntausender: Tausenderstelle 2, also abrunden: 20 000. Beide Angaben sind richtig gerundet, die erste weicht weniger ab.',
       'Zwei Rundungsstellen werden mit der Genauigkeit begründet verglichen; die Übungen runden nach Vorgabe.')
     A(lz, 'sicherung', 'begruenden', None, 3, LP,
-      'Lea und Tom schätzen jeweils ein Produkt aus zwei anderen positiven natürlichen Faktoren; keiner der vier Faktoren ist eine Zehnerzahl. Beide runden ihre zwei Faktoren nach der Rundungsregel auf Zehner. Bei Leas Zahlen werden beide Faktoren aufgerundet, Leas Schätzung ist also sicher zu groß. Bei Toms Zahlen wird ein Faktor aufgerundet und der andere abgerundet. Was lässt sich über Toms Schätzung sagen, ohne seine Zahlen zu kennen?',
+      'Tom schätzt das Ergebnis einer Malaufgabe mit zwei natürlichen Zahlen; keine der beiden Zahlen endet auf 0. Er rundet beide Zahlen nach der Rundungsregel auf Zehner. Dabei wird eine Zahl aufgerundet und die andere abgerundet. Was lässt sich über Toms Schätzung sagen, ohne seine Zahlen zu kennen?',
       ['Das lässt sich nicht sagen, denn je nach Zahlen wiegt das Aufrunden oder das Abrunden mehr.',
-       'Sie ist zu groß, denn wie bei Lea wird beim Runden insgesamt etwas dazugerechnet und nicht weggenommen.',
+       'Sie ist zu groß, denn beim Runden wird insgesamt etwas dazugerechnet und nicht weggenommen.',
        'Sie ist zu klein, denn beim Malnehmen wiegt das Abrunden schwerer als das Aufrunden.',
-       'Sie ist genau richtig, denn Aufrunden und Abrunden gleichen sich im Produkt aus.'], 0,
+       'Sie ist genau richtig, denn Aufrunden und Abrunden gleichen sich beim Malnehmen aus.'], 0,
       {1: 'Toms Schätzung kann auch zu klein sein: 12 · 19 = 228, geschätzt 10 · 20 = 200.',
        2: 'Toms Schätzung kann auch zu groß sein: 18 · 11 = 198, geschätzt 20 · 10 = 200.',
-       3: 'Auf- und Abrunden gleichen sich im Produkt nicht immer aus: 12 · 19 = 228, aber 10 · 20 = 200.'},
-      'Bei Tom wird ein Faktor größer und der andere kleiner. Je nach Zahlen überwiegt das eine oder das andere: 12 · 19 = 228 wird zu 10 · 20 = 200 (zu klein), 18 · 11 = 198 wird zu 20 · 10 = 200 (zu groß), und 12 · 25 = 300 wird zu 10 · 30 = 300 (genau gleich). '
-      'Ohne Toms Zahlen lässt sich also nicht sagen, ob seine Schätzung zu groß, zu klein oder genau richtig ist. Bei Lea ist es anders: Beide Faktoren werden größer, also auch das Produkt.',
+       3: 'Auf- und Abrunden gleichen sich beim Malnehmen nicht immer aus: 12 · 19 = 228, aber 10 · 20 = 200.'},
+      'Eine Zahl wird größer, die andere kleiner. Je nach Zahlen überwiegt das eine oder das andere, oder es gleicht sich genau aus: 12 · 19 = 228 wird zu 10 · 20 = 200 (zu klein), '
+      '18 · 11 = 198 wird zu 20 · 10 = 200 (zu groß), und 12 · 25 = 300 wird zu 10 · 30 = 300 (genau gleich). Ohne Toms Zahlen lässt sich also nicht sagen, ob seine Schätzung zu groß, zu klein oder genau richtig ist.',
       'Die Übungen rechnen eine Schätzung aus; hier wird ohne Zahlen über die Richtung des Schätzfehlers entschieden, auch dass sie bei gemischtem Runden offen bleibt.')
     A(lz, 'sicherung', 'begruenden', None, 3, LP,
       'Klasse A meldet „rund 300 € gesammelt“ (auf Hunderter gerundet), Klasse B meldet „rund 280 € gesammelt“ (auf Zehner gerundet). Beide Beträge sind ganze Euro. Welche Aussage über die Beträge, die die Klassen wirklich gesammelt haben, stimmt?',
@@ -286,7 +286,7 @@ def bauen():
     # ---------------- roemisch_schreiben ----------------
     lz = 'roemisch_schreiben'
     L(lz, 'test', 'rueckwaerts', None, 3, LP,
-      'Lea schreibt eine Zahl römisch zuerst nur durch Addieren (jedes Zeichen darf dann beliebig oft hintereinander stehen, sie nimmt aber möglichst wenige Zeichen) und danach nach den üblichen Regeln mit Abziehen (I vor V oder X, X vor L oder C). Bei genau zwei Zahlen von 10 bis 99 spart sie dadurch genau 5 Zeichen. Welche Zahlen sind es?',
+      'Lea schreibt eine Zahl zweimal römisch. Beim ersten Mal benutzt sie keine Paare zum Abziehen. Ein Zeichen darf dann beliebig oft hintereinander stehen, aber sie nimmt möglichst wenige Zeichen. Beim zweiten Mal schreibt sie nach den üblichen Regeln mit den Paaren zum Abziehen. Bei genau zwei Zahlen von 10 bis 99 braucht sie beim zweiten Mal genau 5 Zeichen weniger. Welche Zahlen sind es?',
       'kleinere Zahl □, größere Zahl □', [49, 94], ['49', '94'],
       [(1, 44, '44', 'nur auf die Vieren geachtet; 44 spart 4 Zeichen (XXXXIIII gegen XLIV)'),
        (1, 19, '19', 'nur die Ersparnis bei der 9 gesehen; 19 spart 3 Zeichen (XVIIII gegen XIX)'),
@@ -296,11 +296,11 @@ def bauen():
       'Genau 5 Zeichen = 2 + 3: Eine Ziffer muss 4, die andere 9 sein. Das sind 49 (XXXXVIIII → XLIX) und 94 (LXXXXIIII → XCIV).',
       'Die Übungen schreiben Zahlen nach den üblichen Regeln; hier wird rückwärts aus der Ersparnis der Subtraktionsregel auf die Ziffern geschlossen.')
     A(lz, 'korrektur', 'darstellung', None, 2, LP,
-      'Es gelten die Regeln: Ein Zeichen steht höchstens dreimal hintereinander. Ein kleineres Zeichen links von einem größeren wird abgezogen, aber nur I vor V oder X, X vor L oder C und C vor D oder M. Welche der vier römischen Zahlen ist nicht regelgerecht geschrieben?',
+      'Es gelten die Regeln: Ein Zeichen steht höchstens dreimal hintereinander. Ein kleineres Zeichen links von einem größeren wird abgezogen, aber nur I vor V oder X, X vor L oder C und C vor D oder M. Welche der vier römischen Zahlen ist nach diesen Regeln falsch geschrieben?',
       ['XLIV', 'CDXC', 'VC', 'MCMXC'], 2,
-      {0: 'XLIV = 40 + 4 = 44 ist regelgerecht (XL und IV).',
-       1: 'CDXC = 400 + 90 = 490 ist regelgerecht (CD und XC).',
-       3: 'MCMXC = 1 000 + 900 + 90 = 1 990 ist regelgerecht (M, CM, XC).'},
+      {0: 'XLIV = 40 + 4 = 44 ist richtig geschrieben (XL und IV).',
+       1: 'CDXC = 400 + 90 = 490 ist richtig geschrieben (CD und XC).',
+       3: 'MCMXC = 1 000 + 900 + 90 = 1 990 ist richtig geschrieben (M, CM, XC).'},
       'V darf nicht vor C stehen, denn vor einem größeren Zeichen darf nur I, X oder C stehen, und V gehört nicht dazu. 95 schreibt man XCV. Die anderen drei Zahlen halten die Regeln ein.',
       'Regelgerechtheit statt Umwandlung; die Übungen schreiben eine Zahl um.')
     A(lz, 'korrektur', 'begruenden', None, 2, LP,
@@ -313,10 +313,10 @@ def bauen():
        2: 'VIII hat vier Zeichen, IX nur zwei: Die Schreibweise wird kürzer, nicht länger.',
        3: 'IX hat zwei Zeichen, X nur eines: Obwohl 10 eine Ziffer mehr hat als 9, wird die römische Schreibweise kürzer.'},
       'Beim Addieren von 1 wird die Schreibweise oft länger (XI → XII), aber nicht immer: Kommt ein Paar wie IV oder ein neues Zeichen wie V oder X ins Spiel, kann sie kürzer werden. '
-      'Gegenbeispiel: III hat drei Zeichen, IV nur zwei; ebenso IV → V und XIV → XV. Ben irrt sich.',
+      'Zum Beispiel: III hat drei Zeichen, IV nur zwei; ebenso IV → V und XIV → XV. Ben irrt sich.',
       'Die Übungen schreiben einzelne Zahlen; hier wird eine allgemeine Behauptung über das Schreiben nach den Regeln geprüft; jede Möglichkeit führt ein Beispiel an, nur das der richtigen stimmt.')
     Z(lz, 'sicherung', 'transfer', None, 2, LP,
-      'Für römische Zahlen gelten die üblichen Regeln: Es gibt die Zeichen I, V, X, L, C, D und M (M = 1 000 ist das größte). Die Zeichen stehen der Größe nach; ein kleineres Zeichen vor einem größeren wird abgezogen, aber nur I vor V oder X, X vor L oder C und C vor D oder M. I, X, C und M stehen höchstens dreimal hintereinander, V, L und D höchstens einmal. Welches ist die größte Zahl, die man so schreiben kann?',
+      'Es gelten die üblichen Regeln für römische Zahlen. Es gibt die Zeichen I, V, X, L, C, D und M. M = 1 000 ist das größte Zeichen. Die Zeichen stehen der Größe nach. Nur bei den Paaren zum Abziehen (IV, IX, XL, XC, CD, CM) steht ein kleineres Zeichen vorn. I, X, C und M stehen höchstens dreimal hintereinander. V, L und D stehen höchstens einmal. Welches ist die größte Zahl, die man so schreiben kann?',
       3999, '3000 + 900 + 90 + 9',
       [(3000, '1000 + 1000 + 1000', 'nur die drei M gezählt und die Hunderter, Zehner und Einer vergessen'),
        (3888, '3000 + 800 + 80 + 8', 'die längste Schreibweise MMMDCCCLXXXVIII mit der größten Zahl verwechselt'),
@@ -337,7 +337,7 @@ def bauen():
     # ---------------- dualsystem ----------------
     lz = 'dualsystem'
     L(lz, 'test', 'rueckwaerts', None, 3, LP,
-      'Lisa schreibt eine Zweierzahl mit genau fünf Ziffern auf (vorn darf auch eine 0 stehen). Darunter schreibt sie die Zweierzahl, die entsteht, wenn man jede 0 durch eine 1 und jede 1 durch eine 0 ersetzt. Im Zehnersystem unterscheiden sich die Werte der beiden Zahlen um 7. Welche Werte haben die beiden Zahlen?',
+      'Lisa schreibt eine Zweierzahl mit genau fünf Ziffern auf (vorn darf auch eine 0 stehen). Darunter schreibt sie die Zweierzahl, die entsteht, wenn man jede 0 durch eine 1 und jede 1 durch eine 0 ersetzt. Als gewöhnliche Zahlen unterscheiden sich die Werte der beiden Zweierzahlen um 7. Welche Werte haben die beiden Zahlen?',
       'größere Zahl □, kleinere Zahl □', [19, 12], ['(31 + 7) : 2', '(31 − 7) : 2'],
       [(1, 31, '31', 'die Summe beider Zahlen für die größere Zahl gehalten'),
        (1, 35, '(63 + 7) : 2', 'mit sechs statt fünf Stellen gerechnet (Summe 63)'),
@@ -353,12 +353,12 @@ def bauen():
        '0111 ist kleiner, denn eine Null vorn macht die Zahl nicht gleich groß, sondern kleiner.',
        'Man kann 0111 gar nicht bewerten, denn eine Zweierzahl darf nicht mit einer 0 beginnen.'], 1,
       {0: 'Eine Null vorn trägt 0 · 8 = 0 bei und verdoppelt nichts; 0111 hat den Wert 7.',
-       2: 'Die Null vorn steht an der Achterstelle und zählt 0 · 8 = 0; sie ändert nichts.',
+       2: 'Die Null vorn steht an der Stelle mit dem Wert 8 und zählt 0 · 8 = 0; sie ändert nichts.',
        3: 'Eine Null vorn ist erlaubt und liefert 0 · 8 = 0; 0111 hat wie 111 den Wert 7.'},
-      '0111 = 0 · 8 + 1 · 4 + 1 · 2 + 1 · 1 = 7 und 111 = 4 + 2 + 1 = 7. Eine führende Null liefert 0 und ändert den Wert nicht, wie im Zehnersystem 007 = 7.',
+      '0111 = 0 · 8 + 1 · 4 + 1 · 2 + 1 · 1 = 7 und 111 = 4 + 2 + 1 = 7. Eine führende Null liefert 0 und ändert den Wert nicht, wie bei gewöhnlichen Zahlen 007 = 7.',
       'Führende Nullen bei Zweierzahlen; die Übungen wandeln Zahl für Zahl um.')
     A(lz, 'korrektur', 'begruenden', None, 2, LP,
-      'Die Zweierzahl A enthält mehr Einsen als die Zweierzahl B (beide beginnen mit 1). Was folgt daraus für ihre Werte im Zehnersystem?',
+      'Die Zweierzahl A enthält mehr Einsen als die Zweierzahl B (beide beginnen mit 1). Was folgt daraus für ihre Werte?',
       ['Nichts Sicheres, denn aus der Anzahl der Einsen allein folgt nicht, welche der beiden Zahlen größer ist.',
        'A ist größer, denn jede Eins ist gleich viel wert, ganz egal, an welcher Stelle sie steht.',
        'A ist nur dann größer, wenn A auch mehr Stellen hat als B, denn bei gleich vielen Stellen zählen die Einsen nicht.',
@@ -380,12 +380,12 @@ def bauen():
       'Das ist genau die Hälfte: Zu jeder Zahl ohne die 4 gehört eine Zahl, die 4 mehr ist und die Lampe braucht (0 und 4, 1 und 5, …, 27 und 31).',
       'Die Übungen lesen eine Lampenreihe ab; hier wird überlegt, welche Zahlen eine bestimmte Stelle brauchen, und dass das genau die Hälfte ist.')
     L(lz, 'sicherung', 'darstellung', None, 2, LP,
-      'Eine natürliche Zahl hat im Zweiersystem genau zehn Ziffern (die erste ist eine 1). Wie viele Ziffern kann sie im Zehnersystem mindestens und wie viele höchstens haben?',
+      'Eine natürliche Zahl hat im Zweiersystem genau zehn Ziffern (die erste ist eine 1). Wie viele Ziffern kann sie als gewöhnliche Zahl geschrieben mindestens und wie viele höchstens haben?',
       'mindestens □ Ziffern, höchstens □ Ziffern', [3, 4], ['3', '4'],
       [(1, 4, '4', 'nur an die größte zehnstellige Zweierzahl 1111111111 = 1 023 gedacht'),
        (1, 512, '512', 'die kleinste Zahl selbst statt ihrer Ziffernzahl angegeben'),
        (2, 3, '3', 'nur an die kleinste zehnstellige Zweierzahl 1000000000 = 512 gedacht'),
-       (2, 10, '10', 'gemeint, die Zahl habe in beiden Systemen gleich viele Ziffern')],
+       (2, 10, '10', 'gemeint, die Zahl habe als Zweierzahl und als gewöhnliche Zahl gleich viele Ziffern')],
       'Die kleinste Zweierzahl mit zehn Ziffern ist 1000000000; ihre 1 steht an der Stelle mit dem Wert 512 (1, 2, 4, …, 256, 512). Die größte ist 1111111111 = 1 023, eins weniger als 1 024. '
-      'Alle Zahlen von 512 bis 1 023 haben im Zweiersystem zehn Ziffern. Im Zehnersystem haben sie 3 Ziffern (512 bis 999) oder 4 Ziffern (1 000 bis 1 023).',
+      'Alle Zahlen von 512 bis 1 023 haben im Zweiersystem zehn Ziffern. Als gewöhnliche Zahlen haben sie 3 Ziffern (512 bis 999) oder 4 Ziffern (1 000 bis 1 023).',
       'Die Übungen bestimmen die Stellenzahl einer einzelnen Zahl; hier wird eine Stellenzahl im Zweiersystem über den Wertebereich in eine Stellenzahl im Zehnersystem übersetzt.')

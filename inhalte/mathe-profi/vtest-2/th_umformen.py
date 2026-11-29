@@ -18,9 +18,9 @@ def bauen():
     Z(lz, 'korrektur', 'transfer', 'anwenden', 2, LP,
       'Ein Rechteck hat die Seitenlängen (3x + 2) cm und (x + 6) cm. Ein Quadrat hat die Seitenlänge (2x + a) cm. Beide Figuren haben für jede positive Zahl x denselben Umfang. Welche Zahl ist a?',
       4, '16 : 4',
-      [(16, '2 · (2 + 6)', 'den konstanten Teil 16 des Rechtecksumfangs als a eingetragen, ohne durch 4 zu teilen'),
+      [(16, '2 · (2 + 6)', 'den Teil ohne x (16) des Rechtecksumfangs als a eingetragen, ohne durch 4 zu teilen'),
        (8, '2 + 6', 'nur die Zahlen der beiden Rechteckseiten addiert'),
-       (2, '8 : 4', 'den Faktor 8 vor x durch 4 geteilt statt den konstanten Teil')],
+       (2, '8 : 4', 'die Zahl 8 vor x durch 4 geteilt statt den Teil ohne x')],
       'Umfang des Rechtecks: 2 · ((3x + 2) + (x + 6)) = 2 · (4x + 8) = 8x + 16. Umfang des Quadrats: 4 · (2x + a) = 8x + 4a. Die x-Glieder stimmen schon überein; beide Umfänge sind für jedes positive x gleich, wenn auch 4a = 16 gilt, also a = 4. '
       'Für positive x sind dann alle Seitenlängen positiv (das Quadrat hat die Seite 2x + 4).',
       'Die Übungen fassen gegebene Terme zusammen; hier müssen zwei Umfänge als Terme aufgestellt, zusammengefasst und für jedes positive x gleichgesetzt werden.')
@@ -30,13 +30,13 @@ def bauen():
        'In Zeile 2, weil 6x + 2x = 8x nicht gilt, wenn im Term dazwischen noch y-Glieder stehen.',
        'In Zeile 3, weil −4y + 5y = 1y = y ist und Tim 4 und 5 addiert hat, statt sie zu verrechnen.',
        'In Zeile 4, weil im Ergebnis außer dem x-Glied kein weiteres Glied mehr stehen darf.'], 2,
-      {0: 'Glaubt, alle Variablen seien gleichartig; gleichartig sind nur Glieder mit derselben Variablen (und Hochzahl).',
+      {0: 'Glaubt, alle Variablen seien gleichartig; gleichartig sind nur Glieder mit demselben Buchstabenteil.',
        1: 'Meint, die Reihenfolge im Term verbiete das Zusammenfassen; die Glieder dürfen vertauscht werden.',
        3: 'Meint, ein Ergebnis dürfe nur eine Variable enthalten; 8x und y-Glieder bleiben getrennt stehen.'},
       'Zeile 1 und 2 stimmen. In Zeile 3 gilt −4y + 5y = (−4 + 5)y = y. Das richtige Ergebnis ist 8x + y.',
       'Fehler-Detektiv mit Begründung; die Übungen enthalten keine Rechnung zum Prüfen.')
     L(lz, 'test', 'darstellung', None, 3, LP,
-      'Zum Term 3x² + 5x − 2 wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?',
+      'Im Term 3x² + 5x − 2 ist x² eine eigene Sorte: x²-Glieder sind nur zueinander gleichartig, nicht zu x-Gliedern. Zum Term wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?',
       'mindestens □ Glieder, höchstens □ Glieder', [2, 3], ['3 − 1', '3'],
       [(1, 3, '3', 'übersehen, dass sich ein Glied ganz aufheben kann, zum Beispiel mit −3x²'),
        (1, 1, '3 − 2', 'gemeint, das neue Glied könne zwei Glieder auf einmal aufheben'),
@@ -79,9 +79,9 @@ def bauen():
       'Fehler in Zeile □, richtig: □x + □', [2, 5, 7], ['2', '2 + 3', '12 − 1 − 4'],
       [(2, -1, '2 − 3', 'wie Mia das Minus vor −3x nicht umgekehrt: 2x − 3x = −x'),
        (1, 3, '3', 'den Folgefehler in Zeile 3 für den ersten Fehler gehalten'),
-       (1, 1, '1', 'Zeile 1 für falsch gehalten, obwohl bei einer Plusklammer die Vorzeichen bleiben'),
+       (1, 1, '1', 'Zeile 1 für falsch gehalten, obwohl bei einem Plus vor der Klammer die Vorzeichen bleiben'),
        (3, 15, '12 − 1 + 4', 'auch die 4 aus der Minusklammer mit Plus gerechnet, statt ihr Vorzeichen umzukehren')],
-      'Zeile 1 stimmt: Bei einer Plusklammer bleiben die Vorzeichen. In Zeile 2 kehrt das Minus vor der Klammer jedes Vorzeichen in der Klammer um, auch das Minus vor 3x: − (−3x + 4) = + 3x − 4. '
+      'Zeile 1 stimmt: Steht ein Plus vor der Klammer, bleiben die Vorzeichen. In Zeile 2 kehrt das Minus vor der Klammer jedes Vorzeichen in der Klammer um, auch das Minus vor 3x: − (−3x + 4) = + 3x − 4. '
       'Dann ist 12 + 2x − 1 + 3x − 4 = 5x + 7.',
       'Fehler-Detektiv in einer Minusklammer, deren erstes Glied schon ein Minus trägt; die Übungen haben in der Minusklammer vorn ein positives Glied.')
     A(lz, 'korrektur', 'darstellung', None, 2, LP,
@@ -121,18 +121,18 @@ def bauen():
     lz = 'aequivalenz'
     A(lz, 'test', 'begruenden', None, 3, LP,
       'Zwei Terme haben beide die Form a · x + b (a und b stehen jeweils für feste Zahlen, zum Beispiel 3x + 5 oder 2x − 1). Sie haben für x = 0 denselben Wert und auch für x = 1 denselben Wert. Welche Aussage stimmt?',
-      ['Sie sind gleichwertig, denn x = 0 zeigt, dass die Zahlen b gleich sind, und x = 1 dann, dass auch die a gleich sind.',
+      ['Sie sind äquivalent, denn x = 0 zeigt, dass die Zahlen b gleich sind, und x = 1 dann, dass auch die a gleich sind.',
        'Das weiß man nicht, denn trotz der beiden Übereinstimmungen könnten die Zahlen a noch verschieden sein.',
-       'Sie sind nicht gleichwertig, denn gleichwertige Terme müssen auch genau gleich aussehen.',
+       'Sie sind nicht äquivalent, denn äquivalente Terme müssen auch genau gleich aussehen.',
        'Sie haben für x = 2 sicher verschiedene Werte, denn nach zwei Übereinstimmungen müssen sich solche Terme unterscheiden.'], 0,
       {1: 'Bei Termen der Form a · x + b genügen zwei Zahlen: x = 0 liefert b, x = 1 liefert a + b und damit auch a.',
        2: 'Sind a und b bei beiden Termen gleich, stimmen die Werte für jede Zahl überein, nicht nur für 0 und 1.',
-       3: 'Gleichwertige Terme stimmen für jede Zahl überein, auch nach zwei Übereinstimmungen; hier sind die Terme gleichwertig.'},
+       3: 'Äquivalente Terme stimmen für jede Zahl überein, auch nach zwei Übereinstimmungen; hier sind die Terme äquivalent.'},
       'Für x = 0 hat a · x + b den Wert b. Gleiche Werte bei x = 0 heißen also: Beide Terme haben dasselbe b. Für x = 1 hat der Term den Wert a + b; sind diese Werte gleich und ist b gleich, muss auch a gleich sein. '
-      'Dann sind es dieselben Terme, also gleichwertig. Vorsicht: Das gilt nur, weil beide die Form a · x + b haben. x² und 3x − 2 haben zum Beispiel für x = 1 und x = 2 denselben Wert und sind trotzdem nicht gleichwertig.',
-      'Die Übungen zeigen, dass ein einzelnes Beispiel keine Gleichwertigkeit beweist; hier wird begründet, warum bei Termen der Form a · x + b zwei Einsetzungen doch genügen.')
+      'Dann sind es dieselben Terme, also äquivalent. Vorsicht: Das gilt nur, weil beide die Form a · x + b haben. x² und 3x − 2 haben zum Beispiel für x = 1 und x = 2 denselben Wert und sind trotzdem nicht äquivalent.',
+      'Die Übungen zeigen, dass ein einzelnes Beispiel keine Äquivalenz beweist; hier wird begründet, warum bei Termen der Form a · x + b zwei Einsetzungen doch genügen.')
     A(lz, 'korrektur', 'darstellung', None, 2, LP,
-      'Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n von links nach rechts gezählt und dafür den Term 4 + 3 · (n − 1) aufgeschrieben, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?',
+      'Aus Streichhölzern werden Quadrate gelegt; jede Seite eines Quadrats ist ein Holz. Bei Figur n liegen n Quadrate nebeneinander in einer Reihe. Zwei Nachbarquadrate teilen sich die Seite zwischen ihnen, dort liegt nur ein Holz. So hat Figur 1 vier Hölzer und Figur 2 sieben Hölzer. Mia hat die Hölzer von Figur n von links nach rechts gezählt und dafür den Term 4 + 3 · (n − 1) aufgeschrieben, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?',
       ['Die 4 sind die Hölzer des ersten Quadrats, 3 · (n − 1) sind je 3 neue Hölzer für die übrigen n − 1 Quadrate.',
        'Die 4 sind die Hölzer jedes Quadrats, 3 · (n − 1) sind die gemeinsamen Hölzer, die Mia danach wieder abzieht.',
        'Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten.',
@@ -142,40 +142,40 @@ def bauen():
        3: 'An den Enden stehen nur 2 senkrechte Hölzer, und den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern des ersten Quadrats dazugezählt.'},
       'In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann für jedes der n − 1 weiteren Quadrate 3 neue Hölzer (eines teilt es mit dem Nachbarn). '
       'Probe: Figur 2 hat 4 + 3 = 7 Hölzer.',
-      'Die Übungen prüfen, ob zwei Zählterme gleichwertig sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise gedeutet.')
+      'Die Übungen prüfen, ob zwei Zählterme äquivalent sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise gedeutet.')
     A(lz, 'korrektur', 'begruenden', None, 2, LP,
-      'Die Terme A und B sind gleichwertig. In beiden Termen wird jedes x durch 2x ersetzt (zum Beispiel wird aus 3x + 1 dann 3 · 2x + 1). Welche Aussage über die beiden neuen Terme stimmt?',
-      ['Sie sind wieder gleichwertig, denn A und B haben für jede Zahl denselben Wert, also auch für das Doppelte jeder Zahl.',
-       'Sie sind nicht mehr gleichwertig, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.',
-       'Sie sind nur gleichwertig, wenn A und B kein Zahlglied haben, denn sonst passt das Verdoppeln nicht zusammen.',
-       'Sie sind erst gleichwertig, wenn man auch die Zahlglieder verdoppelt, denn alle Teile müssen gleich behandelt werden.'], 0,
-      {1: 'Gleichwertige Terme haben für jede Zahl denselben Wert; setzt man in beide dieselbe Zahl 2x ein, kommt wieder in beiden dasselbe heraus.',
-       2: 'Auch mit Zahlglied bleibt es gleichwertig: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, beide 4x + 6.',
-       3: 'Die Zahlglieder bleiben, wie sie sind; trotzdem sind die neuen Terme gleichwertig, zum Beispiel 4x + 6 und 2(2x + 3).'},
-      'Gleichwertig heißt: Für jede Zahl, die man für x einsetzt, haben A und B denselben Wert. Ersetzt man x durch 2x, setzt man für jede Zahl t in Wahrheit 2t in A und B ein – und dort stimmen A und B ja überein. '
+      'Die Terme A und B sind äquivalent. In beiden Termen wird jedes x durch 2x ersetzt (zum Beispiel wird aus 3x + 1 dann 3 · 2x + 1). Welche Aussage über die beiden neuen Terme stimmt?',
+      ['Sie sind wieder äquivalent, denn A und B haben für jede Zahl denselben Wert, also auch für das Doppelte jeder Zahl.',
+       'Sie sind nicht mehr äquivalent, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.',
+       'Sie sind nur äquivalent, wenn A und B kein Glied ohne x haben, denn sonst passt das Verdoppeln nicht zusammen.',
+       'Sie sind erst äquivalent, wenn man auch die Glieder ohne x verdoppelt, denn alle Teile müssen gleich behandelt werden.'], 0,
+      {1: 'Äquivalente Terme haben für jede Zahl denselben Wert; setzt man in beide dieselbe Zahl 2x ein, kommt wieder in beiden dasselbe heraus.',
+       2: 'Auch mit einem Glied ohne x bleibt es äquivalent: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, beide 4x + 6.',
+       3: 'Die Glieder ohne x bleiben, wie sie sind; trotzdem sind die neuen Terme äquivalent, zum Beispiel 4x + 6 und 2(2x + 3).'},
+      'Äquivalent heißt: Für jede Zahl, die man für x einsetzt, haben A und B denselben Wert. Ersetzt man x durch 2x, setzt man für jede Zahl t in Wahrheit 2t in A und B ein – und dort stimmen A und B ja überein. '
       'Beispiel: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, und beide sind 4x + 6.',
-      'Die Übungen prüfen zwei feste Terme; hier wird aus der Bedeutung von „gleichwertig“ geschlossen, ohne die Terme zu kennen.')
+      'Die Übungen prüfen zwei feste Terme; hier wird aus der Bedeutung von „äquivalent“ geschlossen, ohne die Terme zu kennen.')
     A(lz, 'sicherung', 'begruenden', None, 3, LP,
       'Gegeben sind die Terme a · x + 9 und 2x + b; a und b sind feste Zahlen. Welche Aussage stimmt?',
       ['Ist a = 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert.',
        'Ist a nicht 2 und b = 9, so haben die beiden Terme für jede Zahl x denselben Wert.',
        'Ist a = 2 und b = 9, so haben die beiden Terme für genau eine Zahl x denselben Wert.',
        'Ist a nicht 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert.'], 0,
-      {1: 'Gleiche Zahlglieder genügen nicht: Für x = 0 haben beide den Wert 9, für jede andere Zahl unterscheiden sie sich, wenn a nicht 2 ist.',
+      {1: 'Gleiche Glieder ohne x genügen nicht: Für x = 0 haben beide den Wert 9, für jede andere Zahl unterscheiden sie sich, wenn a nicht 2 ist.',
        2: 'Bei a = 2 und b = 9 sind es dieselben Terme; sie stimmen für jede Zahl x überein, nicht nur für eine.',
        3: 'Bei verschiedenen Zahlen vor x gibt es genau eine Stelle, an der beide Werte gleich sind, zum Beispiel a = 3, b = 4: 3x + 9 = 2x + 4 für x = −5.'},
-      'Der Unterschied der Terme ist (a · x + 9) − (2x + b) = (a − 2) · x + (9 − b). Ist a = 2, fällt das x weg, und der Unterschied ist immer 9 − b: für b = 9 immer 0 (gleichwertig), für b nicht 9 nie 0 (keine Übereinstimmung). '
+      'Der Unterschied der Terme ist (a · x + 9) − (2x + b) = (a − 2) · x + (9 − b). Ist a = 2, fällt das x weg, und der Unterschied ist immer 9 − b: für b = 9 immer 0 (äquivalent), für b nicht 9 nie 0 (keine Übereinstimmung). '
       'Ist a nicht 2, ändert sich der Unterschied mit x und ist an genau einer Stelle 0.',
       'Die Übungen suchen eine einzelne Übereinstimmung oder prüfen zwei feste Terme; hier werden alle Fälle (keine, genau eine, jede Zahl) nach den Zahlen vor x und den Zahlgliedern unterschieden.')
     Z(lz, 'sicherung', 'darstellung', None, 2, LP,
-      'Anna schreibt sechs Terme auf: A = 2(x + 3), B = 2x + 6, C = 3(x + 2) − x, D = 5x − 2(x + 1), E = 3x − 2, F = 3x + 2. Zwei Terme bilden ein gleichwertiges Paar, wenn sie für jede Zahl x denselben Wert haben (zum Beispiel A und B). Wie viele solche Paare gibt es insgesamt? Jedes Paar wird nur einmal gezählt.',
+      'Anna schreibt sechs Terme auf: A = 2(x + 3), B = 2x + 6, C = 3(x + 2) − x, D = 5x − 2(x + 1), E = 3x − 2, F = 3x + 2. Zwei Terme bilden ein äquivalentes Paar, wenn sie für jede Zahl x denselben Wert haben (zum Beispiel A und B). Wie viele solche Paare gibt es insgesamt? Jedes Paar wird nur einmal gezählt.',
       4, '3 + 1',
       [(3, '3', 'nur die Gruppe A, B, C gezählt, das Paar D und E vergessen'),
        (15, '6 · 5 : 2', 'alle Paare aus sechs Termen gezählt'),
        (2, '1 + 1', 'nur die Paare A–B und D–E gezählt, C übersehen'),
        (5, '3 + 1 + 1', 'F mit E als Paar mitgezählt, weil 3x + 2 und 3x − 2 „fast gleich“ aussehen')],
-      'Zusammengefasst: A = 2x + 6, B = 2x + 6, C = 3x + 6 − x = 2x + 6, D = 5x − 2x − 2 = 3x − 2, E = 3x − 2, F = 3x + 2. A, B und C sind gleichwertig (3 Paare), D und E sind gleichwertig (1 Paar), F ist zu keinem gleichwertig. Zusammen 3 + 1 = 4 Paare.',
-      'Die Übungen prüfen zwei Terme gegeneinander; hier werden sechs Terme vereinfacht, in Gruppen gleichwertiger Terme eingeordnet und die Paare gezählt.')
+      'Zusammengefasst: A = 2x + 6, B = 2x + 6, C = 3x + 6 − x = 2x + 6, D = 5x − 2x − 2 = 3x − 2, E = 3x − 2, F = 3x + 2. A, B und C sind äquivalent (3 Paare), D und E sind äquivalent (1 Paar), F ist zu keinem äquivalent. Zusammen 3 + 1 = 4 Paare.',
+      'Die Übungen prüfen zwei Terme gegeneinander; hier werden sechs Terme vereinfacht, in Gruppen äquivalenter Terme eingeordnet und die Paare gezählt.')
 
     # Zähler auf den alten Stand setzen (die folgenden Einheiten bleiben unverändert)
     gemischt = kern._AUSW[0] - start_auswahl

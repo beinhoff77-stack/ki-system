@@ -27,7 +27,7 @@
     {
      "antwort": 16,
      "rechnung": "2 · (2 + 6)",
-     "beschreibung": "den konstanten Teil 16 des Rechtecksumfangs als a eingetragen, ohne durch 4 zu teilen",
+     "beschreibung": "den Teil ohne x (16) des Rechtecksumfangs als a eingetragen, ohne durch 4 zu teilen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -41,7 +41,7 @@
     {
      "antwort": 2,
      "rechnung": "8 : 4",
-     "beschreibung": "den Faktor 8 vor x durch 4 geteilt statt den konstanten Teil",
+     "beschreibung": "die Zahl 8 vor x durch 4 geteilt statt den Teil ohne x",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -80,7 +80,7 @@
     {
      "index": 0,
      "antwort": "In Zeile 1, weil man x-Glieder und y-Glieder ebenfalls immer miteinander zusammenfassen darf.",
-     "beschreibung": "Glaubt, alle Variablen seien gleichartig; gleichartig sind nur Glieder mit derselben Variablen (und Hochzahl).",
+     "beschreibung": "Glaubt, alle Variablen seien gleichartig; gleichartig sind nur Glieder mit demselben Buchstabenteil.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -174,7 +174,7 @@
     "g": "darstellung",
     "y": "luecken",
     "f": {
-     "text": "Zum Term 3x² + 5x − 2 wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?",
+     "text": "Im Term 3x² + 5x − 2 ist x² eine eigene Sorte: x²-Glieder sind nur zueinander gleichartig, nicht zu x-Gliedern. Zum Term wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?",
      "schablone": "mindestens □ Glieder, höchstens □ Glieder",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -396,7 +396,7 @@
      "luecke": 1,
      "antwort": 1,
      "rechnung": "1",
-     "beschreibung": "Zeile 1 für falsch gehalten, obwohl bei einer Plusklammer die Vorzeichen bleiben",
+     "beschreibung": "Zeile 1 für falsch gehalten, obwohl bei einem Plus vor der Klammer die Vorzeichen bleiben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -428,7 +428,7 @@
       7
      ]
     },
-    "w": "Zeile 1 stimmt: Bei einer Plusklammer bleiben die Vorzeichen. In Zeile 2 kehrt das Minus vor der Klammer jedes Vorzeichen in der Klammer um, auch das Minus vor 3x: − (−3x + 4) = + 3x − 4. Dann ist 12 + 2x − 1 + 3x − 4 = 5x + 7."
+    "w": "Zeile 1 stimmt: Steht ein Plus vor der Klammer, bleiben die Vorzeichen. In Zeile 2 kehrt das Minus vor der Klammer jedes Vorzeichen in der Klammer um, auch das Minus vor 3x: − (−3x + 4) = + 3x − 4. Dann ist 12 + 2x − 1 + 3x − 4 = 5x + 7."
    },
    "idee": "Fehlersuche bei Plus- und Minusklammer"
   },
@@ -666,19 +666,19 @@
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "id.algebra.term",
-   "abgrenzung": "Die Übungen zeigen, dass ein einzelnes Beispiel keine Gleichwertigkeit beweist; hier wird begründet, warum bei Termen der Form a · x + b zwei Einsetzungen doch genügen.",
+   "abgrenzung": "Die Übungen zeigen, dass ein einzelnes Beispiel keine Äquivalenz beweist; hier wird begründet, warum bei Termen der Form a · x + b zwei Einsetzungen doch genügen.",
    "antwortform": "auswahl",
    "fehlbilder": [
     {
      "index": 0,
      "antwort": "Sie haben für x = 2 sicher verschiedene Werte, denn nach zwei Übereinstimmungen müssen sich solche Terme unterscheiden.",
-     "beschreibung": "Gleichwertige Terme stimmen für jede Zahl überein, auch nach zwei Übereinstimmungen; hier sind die Terme gleichwertig.",
+     "beschreibung": "Äquivalente Terme stimmen für jede Zahl überein, auch nach zwei Übereinstimmungen; hier sind die Terme äquivalent.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Sie sind nicht gleichwertig, denn gleichwertige Terme müssen auch genau gleich aussehen.",
+     "antwort": "Sie sind nicht äquivalent, denn äquivalente Terme müssen auch genau gleich aussehen.",
      "beschreibung": "Sind a und b bei beiden Termen gleich, stimmen die Werte für jede Zahl überein, nicht nur für 0 und 1.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -703,14 +703,14 @@
     },
     "a": [
      "Sie haben für x = 2 sicher verschiedene Werte, denn nach zwei Übereinstimmungen müssen sich solche Terme unterscheiden.",
-     "Sie sind gleichwertig, denn x = 0 zeigt, dass die Zahlen b gleich sind, und x = 1 dann, dass auch die a gleich sind.",
-     "Sie sind nicht gleichwertig, denn gleichwertige Terme müssen auch genau gleich aussehen.",
+     "Sie sind äquivalent, denn x = 0 zeigt, dass die Zahlen b gleich sind, und x = 1 dann, dass auch die a gleich sind.",
+     "Sie sind nicht äquivalent, denn äquivalente Terme müssen auch genau gleich aussehen.",
      "Das weiß man nicht, denn trotz der beiden Übereinstimmungen könnten die Zahlen a noch verschieden sein."
     ],
     "o": {
      "index": 1
     },
-    "w": "Für x = 0 hat a · x + b den Wert b. Gleiche Werte bei x = 0 heißen also: Beide Terme haben dasselbe b. Für x = 1 hat der Term den Wert a + b; sind diese Werte gleich und ist b gleich, muss auch a gleich sein. Dann sind es dieselben Terme, also gleichwertig. Vorsicht: Das gilt nur, weil beide die Form a · x + b haben. x² und 3x − 2 haben zum Beispiel für x = 1 und x = 2 denselben Wert und sind trotzdem nicht gleichwertig."
+    "w": "Für x = 0 hat a · x + b den Wert b. Gleiche Werte bei x = 0 heißen also: Beide Terme haben dasselbe b. Für x = 1 hat der Term den Wert a + b; sind diese Werte gleich und ist b gleich, muss auch a gleich sein. Dann sind es dieselben Terme, also äquivalent. Vorsicht: Das gilt nur, weil beide die Form a · x + b haben. x² und 3x − 2 haben zum Beispiel für x = 1 und x = 2 denselben Wert und sind trotzdem nicht äquivalent."
    },
    "idee": "Zwei Stellen legen einen Term a · x + b fest"
   },
@@ -725,7 +725,7 @@
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "id.algebra.term",
-   "abgrenzung": "Die Übungen prüfen, ob zwei Zählterme gleichwertig sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise gedeutet.",
+   "abgrenzung": "Die Übungen prüfen, ob zwei Zählterme äquivalent sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise gedeutet.",
    "antwortform": "auswahl",
    "fehlbilder": [
     {
@@ -758,7 +758,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n von links nach rechts gezählt und dafür den Term 4 + 3 · (n − 1) aufgeschrieben, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?"
+     "text": "Aus Streichhölzern werden Quadrate gelegt; jede Seite eines Quadrats ist ein Holz. Bei Figur n liegen n Quadrate nebeneinander in einer Reihe. Zwei Nachbarquadrate teilen sich die Seite zwischen ihnen, dort liegt nur ein Holz. So hat Figur 1 vier Hölzer und Figur 2 sieben Hölzer. Mia hat die Hölzer von Figur n von links nach rechts gezählt und dafür den Term 4 + 3 · (n − 1) aufgeschrieben, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?"
     },
     "a": [
      "Die 4 sind die Hölzer an den beiden Enden der Reihe, 3 · (n − 1) sind die Hölzer, die den Quadraten dazwischen fehlen.",
@@ -784,27 +784,27 @@
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "id.algebra.term",
-   "abgrenzung": "Die Übungen prüfen zwei feste Terme; hier wird aus der Bedeutung von „gleichwertig“ geschlossen, ohne die Terme zu kennen.",
+   "abgrenzung": "Die Übungen prüfen zwei feste Terme; hier wird aus der Bedeutung von „äquivalent“ geschlossen, ohne die Terme zu kennen.",
    "antwortform": "auswahl",
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Sie sind nicht mehr gleichwertig, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.",
-     "beschreibung": "Gleichwertige Terme haben für jede Zahl denselben Wert; setzt man in beide dieselbe Zahl 2x ein, kommt wieder in beiden dasselbe heraus.",
+     "antwort": "Sie sind nicht mehr äquivalent, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.",
+     "beschreibung": "Äquivalente Terme haben für jede Zahl denselben Wert; setzt man in beide dieselbe Zahl 2x ein, kommt wieder in beiden dasselbe heraus.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Sie sind erst gleichwertig, wenn man auch die Zahlglieder verdoppelt, denn alle Teile müssen gleich behandelt werden.",
-     "beschreibung": "Die Zahlglieder bleiben, wie sie sind; trotzdem sind die neuen Terme gleichwertig, zum Beispiel 4x + 6 und 2(2x + 3).",
+     "antwort": "Sie sind erst äquivalent, wenn man auch die Glieder ohne x verdoppelt, denn alle Teile müssen gleich behandelt werden.",
+     "beschreibung": "Die Glieder ohne x bleiben, wie sie sind; trotzdem sind die neuen Terme äquivalent, zum Beispiel 4x + 6 und 2(2x + 3).",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Sie sind nur gleichwertig, wenn A und B kein Zahlglied haben, denn sonst passt das Verdoppeln nicht zusammen.",
-     "beschreibung": "Auch mit Zahlglied bleibt es gleichwertig: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, beide 4x + 6.",
+     "antwort": "Sie sind nur äquivalent, wenn A und B kein Glied ohne x haben, denn sonst passt das Verdoppeln nicht zusammen.",
+     "beschreibung": "Auch mit einem Glied ohne x bleibt es äquivalent: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, beide 4x + 6.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -817,18 +817,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Die Terme A und B sind gleichwertig. In beiden Termen wird jedes x durch 2x ersetzt (zum Beispiel wird aus 3x + 1 dann 3 · 2x + 1). Welche Aussage über die beiden neuen Terme stimmt?"
+     "text": "Die Terme A und B sind äquivalent. In beiden Termen wird jedes x durch 2x ersetzt (zum Beispiel wird aus 3x + 1 dann 3 · 2x + 1). Welche Aussage über die beiden neuen Terme stimmt?"
     },
     "a": [
-     "Sie sind wieder gleichwertig, denn A und B haben für jede Zahl denselben Wert, also auch für das Doppelte jeder Zahl.",
-     "Sie sind nicht mehr gleichwertig, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.",
-     "Sie sind erst gleichwertig, wenn man auch die Zahlglieder verdoppelt, denn alle Teile müssen gleich behandelt werden.",
-     "Sie sind nur gleichwertig, wenn A und B kein Zahlglied haben, denn sonst passt das Verdoppeln nicht zusammen."
+     "Sie sind wieder äquivalent, denn A und B haben für jede Zahl denselben Wert, also auch für das Doppelte jeder Zahl.",
+     "Sie sind nicht mehr äquivalent, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.",
+     "Sie sind erst äquivalent, wenn man auch die Glieder ohne x verdoppelt, denn alle Teile müssen gleich behandelt werden.",
+     "Sie sind nur äquivalent, wenn A und B kein Glied ohne x haben, denn sonst passt das Verdoppeln nicht zusammen."
     ],
     "o": {
      "index": 0
     },
-    "w": "Gleichwertig heißt: Für jede Zahl, die man für x einsetzt, haben A und B denselben Wert. Ersetzt man x durch 2x, setzt man für jede Zahl t in Wahrheit 2t in A und B ein – und dort stimmen A und B ja überein. Beispiel: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, und beide sind 4x + 6."
+    "w": "Äquivalent heißt: Für jede Zahl, die man für x einsetzt, haben A und B denselben Wert. Ersetzt man x durch 2x, setzt man für jede Zahl t in Wahrheit 2t in A und B ein – und dort stimmen A und B ja überein. Beispiel: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, und beide sind 4x + 6."
    },
    "idee": "Zahlenrätsel rückwärts: Ergebnis hängt nicht von der Zahl ab"
   },
@@ -856,7 +856,7 @@
     {
      "index": 2,
      "antwort": "Ist a nicht 2 und b = 9, so haben die beiden Terme für jede Zahl x denselben Wert.",
-     "beschreibung": "Gleiche Zahlglieder genügen nicht: Für x = 0 haben beide den Wert 9, für jede andere Zahl unterscheiden sie sich, wenn a nicht 2 ist.",
+     "beschreibung": "Gleiche Glieder ohne x genügen nicht: Für x = 0 haben beide den Wert 9, für jede andere Zahl unterscheiden sie sich, wenn a nicht 2 ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -887,7 +887,7 @@
     "o": {
      "index": 1
     },
-    "w": "Der Unterschied der Terme ist (a · x + 9) − (2x + b) = (a − 2) · x + (9 − b). Ist a = 2, fällt das x weg, und der Unterschied ist immer 9 − b: für b = 9 immer 0 (gleichwertig), für b nicht 9 nie 0 (keine Übereinstimmung). Ist a nicht 2, ändert sich der Unterschied mit x und ist an genau einer Stelle 0."
+    "w": "Der Unterschied der Terme ist (a · x + 9) − (2x + b) = (a − 2) · x + (9 − b). Ist a = 2, fällt das x weg, und der Unterschied ist immer 9 − b: für b = 9 immer 0 (äquivalent), für b nicht 9 nie 0 (keine Übereinstimmung). Ist a nicht 2, ändert sich der Unterschied mit x und ist an genau einer Stelle 0."
    },
    "idee": "Keine, eine oder jede Übereinstimmung nach den Zahlen unterscheiden"
   },
@@ -902,7 +902,7 @@
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "id.algebra.term",
-   "abgrenzung": "Die Übungen prüfen zwei Terme gegeneinander; hier werden sechs Terme vereinfacht, in Gruppen gleichwertiger Terme eingeordnet und die Paare gezählt.",
+   "abgrenzung": "Die Übungen prüfen zwei Terme gegeneinander; hier werden sechs Terme vereinfacht, in Gruppen äquivalenter Terme eingeordnet und die Paare gezählt.",
    "antwortform": "zahl",
    "loesung_rechnung": "3 + 1",
    "fehlbilder": [
@@ -943,12 +943,12 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Anna schreibt sechs Terme auf: A = 2(x + 3), B = 2x + 6, C = 3(x + 2) − x, D = 5x − 2(x + 1), E = 3x − 2, F = 3x + 2. Zwei Terme bilden ein gleichwertiges Paar, wenn sie für jede Zahl x denselben Wert haben (zum Beispiel A und B). Wie viele solche Paare gibt es insgesamt? Jedes Paar wird nur einmal gezählt."
+     "text": "Anna schreibt sechs Terme auf: A = 2(x + 3), B = 2x + 6, C = 3(x + 2) − x, D = 5x − 2(x + 1), E = 3x − 2, F = 3x + 2. Zwei Terme bilden ein äquivalentes Paar, wenn sie für jede Zahl x denselben Wert haben (zum Beispiel A und B). Wie viele solche Paare gibt es insgesamt? Jedes Paar wird nur einmal gezählt."
     },
     "o": {
      "wert": 4
     },
-    "w": "Zusammengefasst: A = 2x + 6, B = 2x + 6, C = 3x + 6 − x = 2x + 6, D = 5x − 2x − 2 = 3x − 2, E = 3x − 2, F = 3x + 2. A, B und C sind gleichwertig (3 Paare), D und E sind gleichwertig (1 Paar), F ist zu keinem gleichwertig. Zusammen 3 + 1 = 4 Paare."
+    "w": "Zusammengefasst: A = 2x + 6, B = 2x + 6, C = 3x + 6 − x = 2x + 6, D = 5x − 2x − 2 = 3x − 2, E = 3x − 2, F = 3x + 2. A, B und C sind äquivalent (3 Paare), D und E sind äquivalent (1 Paar), F ist zu keinem äquivalent. Zusammen 3 + 1 = 4 Paare."
    },
    "idee": "Sechs Terme in gleichwertige Gruppen sortieren"
   }

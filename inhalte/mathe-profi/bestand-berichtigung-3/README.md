@@ -19,14 +19,22 @@ Jeder Fund ist an Aufgabe und Erklärung der Lernkarte nachgelesen.
 3. Probelauf `tools/tests/aus/bestand_berichtigung3_probe.sql` → nur `PROBELAUF bestanden, ALLES zurückgerollt …` zählt; dann
    `tools/tests/aus/bestand_berichtigung3_einspielen.sql`; dann Nachkontrolle (zweiter Lauf).
 
-**Jetziger Stand der Pakete: OHNE Kennnummern gebaut** (`--ohne-kennnummern`). Der Probelauf darf so schon an der echten Datenbank laufen
-(rollt zurück) und meldet unter `alte_ids` die über den Inhalt erkannten Vorgänger – eine zweite Quelle neben `kennnummern_lesen.sql`.
-Das Einspiel-Paket in diesem Stand bricht sofort ab („Paket OHNE Kennnummern gebaut“), außer `bb3.ohne_kennnummern = 'ja'` ist in
-derselben Transaktion gesetzt (nur für den Test am Nachbau).
+**Jetziger Stand der Pakete: MIT den 60 eingetragenen Kennnummern gebaut** (Kennnummer-Probe aktiv). Der Schalter `--ohne-kennnummern` bleibt nur
+für Tests (Einspiel-Paket dann gesperrt außer mit `bb3.ohne_kennnummern = 'ja'`).
 
 ## Betrieb
 - **Einspielen in einer Lernpause**, ein Transaktionsaufruf (die ganze Datei, kein BEGIN/COMMIT darin), keine parallelen Inhaltsimporte.
-- Voraussetzungen wie BB1/BB2: RB-S, FT-S, NF-S eingespielt (sonst Abbruch).
+- Voraussetzungen: RB-S, FT-S, NF-S **und VTEST-S** eingespielt. Verlangt wird der Stand NACH VTEST-S: `test_starten_intern`, `nachtest_auswahl`,
+  `nachtest_stand` mit md5(prosrc) `fd87f0545441a31dd83d309d8dc73867`, `fe77413f22a7575844100f0ff0b38d29`, `a0c9666e3ce1bb5bc8426a38c3192155`
+  (abgeleitet aus `tools/tests/vtest_s_einspielen.py` = Migration `20261212_vtest_s.sql`, gleich den live gelesenen Werten) und die Tabelle
+  `schule.aufgabe_vtest`. Der reine NF-S-Stand wird nicht mehr angenommen (Abbruch „erst VTEST-S einspielen“).
+- Freigabefilter nach VTEST-S (am Text geprüft, `tools/bestand_berichtigung3_sql.py` vtest_s_soll): Jede der drei Fassungen ist genau der NF-S-Text
+  plus Einfügungen; alle NF-S-Filter `a.freigegeben` bleiben. Jede Auswahl aus `schule.aufgabe` in Test (auch im Verstehens-Modus: Flugtest,
+  Nachtragstest, Korrektur), Nachtest-Auswahl und Nachtest-Stand verlangt `a.freigegeben`; einzige Stelle ohne Filter ist die Anzeige einer schon
+  laufenden Testsitzung (`a.id = any(t.aufgaben)`) – die deckt die Verweisprüfung (laufende Testsitzung → Paar zurückgestellt). Gesperrte Vorgänger
+  werden also in keinem Modus gezogen.
+- Keiner der 60 Vorgänger darf in `schule.aufgabe_vtest` stehen (`aufgabe_id` oder `ersetzt_test`), sonst Abbruch; `aufgabe_vtest` ist im Fingerabdruck
+  (unverändert) und in der Schreibprüfung (0 Zeilen).
 - **Erwarteter Bericht am Live-Stand:** `neu_eingefuegt` 60, `alte_gesperrt` 60, `regeln_neu` 5 (die fünf Runden-Aufgaben behalten ihre Regel),
   `fehlbilder_neu` 148, `einheiten_geaendert` 12, `zurueckgestellt` [], `sollantworten_richtig` 60, `fehlantworten_gueltig_und_falsch` 148,
   `kennnummern_geprueft` true. Zweiter Lauf: `schon_berichtigt` 60, schreibt nichts.

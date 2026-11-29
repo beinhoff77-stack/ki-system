@@ -34,6 +34,9 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / 'tools'))
 import bestand_berichtigung1_sql as B1  # noqa: E402
+sys.path.insert(0, str(WURZEL / 'tools/tests'))
+import nf_einspielen as NF  # noqa: E402
+import vtest_s_einspielen as VS  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
 
 BB = WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-3'
@@ -49,6 +52,22 @@ N_PAARE = 60
 
 def md5(s):
     return hashlib.md5(s.encode('utf-8')).hexdigest()
+
+
+def vtest_s_soll():
+    """Soll-md5 (prosrc) der drei Freigabe-Funktionen im Stand NACH VTEST-S (supabase/migrations/20261212_vtest_s.sql) und die Prüfung,
+    dass VTEST-S den NF-S-Text nur ergänzt (neuer Text = NF-S-Text + Einfügungen; jeder Freigabefilter „a.freigegeben“ von NF-S bleibt)."""
+    paare = (('schule.test_starten_intern(bigint, jsonb)', NF.tsi_neu, VS.tsi_neu, VS.TSI_EIN),
+             ('schule.nachtest_auswahl(bigint, bigint, text, integer)', NF.auswahl_neu, VS.na_neu, VS.NA_EIN),
+             ('schule.nachtest_stand(bigint, bigint)', NF.stand_neu, VS.ns_neu, VS.NS_EIN))
+    soll = {}
+    for sig, nf, neu, ein in paare:
+        alt_t, neu_t = nf(), neu()
+        assert VS.einfuegen(alt_t, ein) == neu_t and neu_t.count('a.freigegeben') >= alt_t.count('a.freigegeben') >= 1, sig
+        soll[sig] = (md5(alt_t), md5(neu_t))
+    gs = {g[0]: md5(g[4]()) for g in VS.GEAENDERT}
+    assert all(gs[sig] == n for sig, (_, n) in soll.items()), 'VTEST-S-Fassung weicht von vtest_s_einspielen.GEAENDERT ab'
+    return soll
 
 
 def fremde_kennungen():
@@ -184,6 +203,24 @@ def paket(paare, probe=False):
              '-- VORAUSSETZUNG:')
     t = ersetze(t, '-- VORAUSSETZUNG:', kopf)
     t = ersetze(t, 'declare z record;', "declare n_soll_regel int; n_soll_fb int; zw record; ka schule.aufgabe; z record;")
+    for sig, (alt_m, neu_m) in vtest_s_soll().items():
+        t = ersetze(t, f"to_regprocedure('{sig}'))) <> '{alt_m}'", f"to_regprocedure('{sig}'))) is distinct from '{neu_m}'")
+    t = ersetze(t, "    raise exception 'BB3 ABBRUCH: erst NF-S einspielen (nachtest_auswahl, nachtest_stand und test_starten_intern müssen exakt die neue Fassung mit Freigabefilter haben)'; end if;\n",
+                "    raise exception 'BB3 ABBRUCH: erst VTEST-S einspielen (nachtest_auswahl, nachtest_stand und test_starten_intern müssen exakt die Fassung NACH NF-S und VTEST-S haben, "
+                "mit Freigabefilter; der reine NF-S-Stand gilt nicht mehr)'; end if;\n"
+                "  if to_regclass('schule.aufgabe_vtest') is null then raise exception 'BB3 ABBRUCH: Tabelle schule.aufgabe_vtest fehlt (erst VTEST-S einspielen)'; end if;\n")
+    t = ersetze(t, "-- VORAUSSETZUNG: NF-S (nachtest_auswahl/nachtest_stand/test_starten_intern nur mit freigegebenen Aufgaben, tools/tests/aus/nf_s_einspielen.sql) ist eingespielt – sonst Abbruch.",
+                "-- VORAUSSETZUNG: NF-S UND VTEST-S (supabase/migrations/20261212_vtest_s.sql) eingespielt: test_starten_intern, nachtest_auswahl, nachtest_stand exakt in der VTEST-S-Fassung\n"
+                "-- (nur freigegebene Aufgaben, auch im Verstehens-Modus), Tabelle schule.aufgabe_vtest vorhanden – sonst Abbruch. Der reine NF-S-Stand wird nicht mehr angenommen.\n"
+                "-- Keiner der Vorgänger darf in schule.aufgabe_vtest stehen (aufgabe_id oder ersetzt_test); aufgabe_vtest ist im Fingerabdruck (unverändert) und in der Schreibprüfung.")
+    t = ersetze(t, "(select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x)];",
+                "(select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x),\n"
+                "                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x)];")
+    t = ersetze(t, "from schule.aufgabe_fehlbild x where x.aufgabe_id not in (select neu_id from bb3_p where zustand = 'neu'))];",
+                "from schule.aufgabe_fehlbild x where x.aufgabe_id not in (select neu_id from bb3_p where zustand = 'neu')),\n"
+                "                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x)];")
+    t = ersetze(t, "Fingerabdruck der unberührten Zeilen (aufgabe, einheit, aufgabe_regel, aufgabe_fehlbild) hat sich geändert",
+                "Fingerabdruck der unberührten Zeilen (aufgabe, einheit, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest) hat sich geändert")
     if not mk and not probe:
         t = ersetze(t, "begin\n  -- Voraussetzungen (RB-S, FT-S, NF-S, Karten-Funktionen, Tabellen)\n",
                     "begin\n  if coalesce(current_setting('bb3.ohne_kennnummern', true), '') <> 'ja' then\n"
@@ -229,6 +266,8 @@ def paket(paare, probe=False):
                 "                 is not distinct from (y->>'art', (y->>'luecke')::smallint, y->>'wert', y->>'text', y->>'fehlbild', y->>'regel'))) then 'alte Fehlbilder' end,\n"
                 "        case when exists (select 1 from schule.aufgabe x where x.einheit_id = alt.einheit_id and x.reihenfolge = alt.reihenfolge and x.id <> alt.id) then 'alter Platz doppelt belegt' end);\n"
                 "      if d <> '' then fehler := fehler || format('%s: alte Aufgabe %s (%s) über den Inhalt erkannt, aber abweichend: %s', z.bb, alt.id, zw.vorgaenger, d); continue; end if;\n"
+                "      if exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = alt.id or k.ersetzt_test = alt.id) then\n"
+                "        fehler := fehler || format('%s: alte Aufgabe %s (%s) steht in schule.aufgabe_vtest (als neue Verstehens-Aufgabe oder als ersetzte Test-Aufgabe) – nicht sperren, erst klären', z.bb, alt.id, zw.vorgaenger); continue; end if;\n"
                 "      if exists (select 1 from jsonb_each_text(zw.live) g where (to_jsonb(alt)->>g.key) is distinct from g.value) then\n"
                 "        fehler := fehler || format('%s: alte Aufgabe %s über den Inhalt erkannt, weicht aber von der Gegenprobe ab (erwartet %s, gefunden %s)', z.bb, alt.id,\n"
                 "          zw.live::text, (select jsonb_object_agg(g.key, to_jsonb(alt)->g.key)::text from jsonb_each(zw.live) g)); continue; end if;\n"

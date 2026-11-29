@@ -6,7 +6,9 @@
 -- Zählprüfungen am Ende: neu = gesperrt, Regeln/Fehlbilder = Soll, neu + fertig + zurückgestellt = alle Paare.
 -- BETRIEB: in einer Lernpause, EIN Transaktionsaufruf (die ganze Datei), keine parallelen Inhaltsimporte. Erwarteter Bericht am Live-Stand:
 -- neu_eingefuegt 60, alte_gesperrt 60, regeln_neu 5, fehlbilder_neu 148, einheiten_geaendert 12, zurueckgestellt [] (zweiter Lauf: schon_berichtigt 60).
--- VORAUSSETZUNG: NF-S (nachtest_auswahl/nachtest_stand/test_starten_intern nur mit freigegebenen Aufgaben, tools/tests/aus/nf_s_einspielen.sql) ist eingespielt – sonst Abbruch.
+-- VORAUSSETZUNG: NF-S UND VTEST-S (supabase/migrations/20261212_vtest_s.sql) eingespielt: test_starten_intern, nachtest_auswahl, nachtest_stand exakt in der VTEST-S-Fassung
+-- (nur freigegebene Aufgaben, auch im Verstehens-Modus), Tabelle schule.aufgabe_vtest vorhanden – sonst Abbruch. Der reine NF-S-Stand wird nicht mehr angenommen.
+-- Keiner der Vorgänger darf in schule.aufgabe_vtest stehen (aufgabe_id oder ersetzt_test); aufgabe_vtest ist im Fingerabdruck (unverändert) und in der Schreibprüfung.
 -- LERNPAUSE: von VOR der Verweisprüfung bis zum Ende dieses Aufrufs (Mischkarten-Fenster, siehe inhalte/mathe-profi/bestand-berichtigung-3/README.md).
 -- Ein Aufruf, eine Transaktion, kein BEGIN/COMMIT. Jede Abweichung = Abbruch, ALLES zurück. Wiederholbar: ein zweiter Lauf erkennt „schon berichtigt“ (voller Sollvergleich) und schreibt nichts.
 -- Je Paar: Zustand neu (alte freigegeben, neue fehlt) | fertig (alte gesperrt, neue da und gleich dem Soll in ALLEN Feldern, Regel und Fehlbildern) | zurueckgestellt (offener Verweis:
@@ -43,10 +45,11 @@ begin
   end loop;
   if to_regprocedure('schule.nachtest_auswahl(bigint, bigint, text, integer)') is null or to_regprocedure('schule.nachtest_stand(bigint, bigint)') is null
      or to_regprocedure('schule.test_starten_intern(bigint, jsonb)') is null
-     or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.test_starten_intern(bigint, jsonb)'))) <> '7abcd2918f5042142d8720ae044b36c1'
-     or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.nachtest_auswahl(bigint, bigint, text, integer)'))) <> 'ca0c30a1913c27b5de0a5505a76a53e5'
-     or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.nachtest_stand(bigint, bigint)'))) <> '971ea734cc6cf986e438a29995cb66cf' then
-    raise exception 'BB3 ABBRUCH: erst NF-S einspielen (nachtest_auswahl, nachtest_stand und test_starten_intern müssen exakt die neue Fassung mit Freigabefilter haben)'; end if;
+     or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.test_starten_intern(bigint, jsonb)'))) is distinct from 'fd87f0545441a31dd83d309d8dc73867'
+     or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.nachtest_auswahl(bigint, bigint, text, integer)'))) is distinct from 'fe77413f22a7575844100f0ff0b38d29'
+     or md5((select prosrc from pg_proc where oid = to_regprocedure('schule.nachtest_stand(bigint, bigint)'))) is distinct from 'a0c9666e3ce1bb5bc8426a38c3192155' then
+    raise exception 'BB3 ABBRUCH: erst VTEST-S einspielen (nachtest_auswahl, nachtest_stand und test_starten_intern müssen exakt die Fassung NACH NF-S und VTEST-S haben, mit Freigabefilter; der reine NF-S-Stand gilt nicht mehr)'; end if;
+  if to_regclass('schule.aufgabe_vtest') is null then raise exception 'BB3 ABBRUCH: Tabelle schule.aufgabe_vtest fehlt (erst VTEST-S einspielen)'; end if;
   create temp table bb3_p on commit drop as
     select x.*, null::bigint alt_id, null::bigint neu_id, null::text zustand, null::text grund_zurueck from (values
     ('BB3-01', 'K8-V187', 20, 'korrektur', 'definitionsmenge', 'zahl', $bbj${"text": "Für eine Fahrzeit gilt 80/(v − 5) = 4. Welche Zahl ist ausgeschlossen?"}$bbj$::jsonb, null::jsonb, $bbj${"wert": 5}$bbj$::jsonb, null, $bbj${"l": "definitionsmenge", "t": "definitionsmenge", "p": "korrektur", "s": 2, "y": "zahl", "f": {"text": "Ein Radfahrer fährt ohne Wind v km/h. Gegen den Wind ist er 5 km/h langsamer, also (v − 5) km/h. Für 80 km gegen den Wind braucht er 4 Stunden: 80/(v − 5) = 4. Welche Zahl ist für v ausgeschlossen?"}, "o": {"wert": 5}, "h": "Für welches v wird der Nenner 0?", "w": "Gegeben: Nenner v − 5. Gesucht: ausgeschlossene Zahl. Ansatz: v − 5 = 0. Rechnung: v = 5. Antwort: D = ℚ \\ {5}.", "r": 90661, "form": null, "zaehlt": null}$bbj$::jsonb, 90661, $bbj${"text": "Ein Radfahrer fährt ohne Wind v km/h. Gegen den Wind ist er 5 km/h langsamer, also (v − 5) km/h. Für 80 km gegen den Wind braucht er 4 Stunden: 80/(v − 5) = 4. Welche Zahl ist für v ausgeschlossen?"}$bbj$::jsonb, null::jsonb, null, $bbj$[{"nr": 1, "art": "zahl", "luecke": null, "wert": "-5", "text": "v + 5 = 0 gerechnet: das Vorzeichen der 5 umgedreht", "fehlbild": null, "regel": null}, {"nr": 2, "art": "zahl", "luecke": null, "wert": "25", "text": "die Gleichung gelöst, statt den Nenner gleich 0 zu setzen: 80 : 4 + 5", "fehlbild": null, "regel": null}]$bbj$::jsonb),
@@ -211,6 +214,8 @@ begin
                  is not distinct from (y->>'art', (y->>'luecke')::smallint, y->>'wert', y->>'text', y->>'fehlbild', y->>'regel'))) then 'alte Fehlbilder' end,
         case when exists (select 1 from schule.aufgabe x where x.einheit_id = alt.einheit_id and x.reihenfolge = alt.reihenfolge and x.id <> alt.id) then 'alter Platz doppelt belegt' end);
       if d <> '' then fehler := fehler || format('%s: alte Aufgabe %s (%s) über den Inhalt erkannt, aber abweichend: %s', z.bb, alt.id, zw.vorgaenger, d); continue; end if;
+      if exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = alt.id or k.ersetzt_test = alt.id) then
+        fehler := fehler || format('%s: alte Aufgabe %s (%s) steht in schule.aufgabe_vtest (als neue Verstehens-Aufgabe oder als ersetzte Test-Aufgabe) – nicht sperren, erst klären', z.bb, alt.id, zw.vorgaenger); continue; end if;
       if exists (select 1 from jsonb_each_text(zw.live) g where (to_jsonb(alt)->>g.key) is distinct from g.value) then
         fehler := fehler || format('%s: alte Aufgabe %s über den Inhalt erkannt, weicht aber von der Gegenprobe ab (erwartet %s, gefunden %s)', z.bb, alt.id,
           zw.live::text, (select jsonb_object_agg(g.key, to_jsonb(alt)->g.key)::text from jsonb_each(zw.live) g)); continue; end if;
@@ -295,7 +300,8 @@ begin
   fp_vor := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x where x.id not in (select alt_id from bb3_p where zustand = 'neu')),
                   (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x where x.id not in (select id from bb3_e)),
                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
-                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x)];
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x)];
   -- 4. Neue Aufgaben einfügen, Regel und Fehlbilder schreiben
   for z in select * from bb3_p where zustand = 'neu' order by bb collate "C" loop
     select * into alt from schule.aufgabe where id = z.alt_id;
@@ -392,8 +398,9 @@ begin
                       and x.id not in (select neu_id from bb3_p where zustand = 'neu')),
                    (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x where x.id not in (select id from bb3_e)),
                    (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x where x.aufgabe_id not in (select neu_id from bb3_p where zustand = 'neu')),
-                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x where x.aufgabe_id not in (select neu_id from bb3_p where zustand = 'neu'))];
-  if fp_vor is distinct from fp_nach then fehler := fehler || 'Fingerabdruck der unberührten Zeilen (aufgabe, einheit, aufgabe_regel, aufgabe_fehlbild) hat sich geändert (fremde Änderung oder Nebenwirkung)'::text; end if;
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x where x.aufgabe_id not in (select neu_id from bb3_p where zustand = 'neu')),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x)];
+  if fp_vor is distinct from fp_nach then fehler := fehler || 'Fingerabdruck der unberührten Zeilen (aufgabe, einheit, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest) hat sich geändert (fremde Änderung oder Nebenwirkung)'::text; end if;
   erw := jsonb_build_object('aufgabe', n_neu_ges * 2, 'aufgabe_regel', n_regel_neu, 'aufgabe_fehlbild', n_fb_neu, 'einheit', (select count(*) from bb3_e));
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop
     execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using xid_;

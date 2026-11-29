@@ -35,7 +35,14 @@ AUSWAHL = {
     "terme.potenzgesetze": ["negativer_exponent", "fehler_finden"],
     "zahlen.potenzen_zehner": ["gross_wissenschaftlich", "negativer_exponent", "vorsilben_klein", "vergleichen_pruefen"],
     "messen.flaechen_vielecke": ["dreieck", "rueckwaerts", "zusammengesetzt", "verstehen"],
+    # Welle 2, Kind 2 (Klasse 8): je Einheit die Lernziele an den ungeraden Plätzen (⌈n/2⌉, Muster VRVR…V), siehe bericht-welle2-<einheit>.md
+    "terme.bruchterme": ["definitionsmenge", "kuerzen", "addieren", "fehler_finden"],
+    "gleichungen.formeln": ["ein_schritt", "pruefen", "geometrie"],
+    "terme.potenzgesetze_ganzzahlig": ["warum_gilt", "exponent_und_potenz", "fehler_ganz"],
 }
+# Welle 2: feste Kennungsbereiche (unabhängig davon, ob ältere Entwürfe später gekürzt werden; VT1B-001 … 119 waren für die Runde 1b vergeben)
+KENN_START = {"terme.bruchterme": 120, "gleichungen.formeln": 140, "terme.potenzgesetze_ganzzahlig": 155}
+WELLE2 = set(KENN_START)
 from vorrat_liste import VORRAT   # noqa: E402
 POOLFOLGE = {"test": 0, "korrektur": 1, "sicherung": 2}
 SOLL_ANZAHL = {"test": 1, "korrektur": 3, "sicherung": 3}
@@ -57,7 +64,9 @@ for _p in sorted(glob.glob(os.path.join(WURZEL, "inhalte", "themen", "*.json")))
 KARTE = {}
 for schl in AUSWAHL:
     d = ALLE_THEMEN[schl]
-    alle_lz = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"][schl]["lz"]
+    _plan = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"]
+    # gleichungen.formeln steht (noch) nicht in rollend-einheiten.json: dann gelten die Etappen der Lernkarte in ihrer Reihenfolge
+    alle_lz = _plan[schl]["lz"] if schl in _plan else [e["lernziel"] for e in d["inhalt"]["etappen"]]
     for lz in AUSWAHL[schl]:
         assert lz in alle_lz, (schl, lz, "gewähltes Lernziel gibt es in der Einheit nicht")
     assert len(AUSWAHL[schl]) == (len(alle_lz) + 1) // 2, (schl, "⌈n/2⌉ Lernziele, n = alle Lernziele der Einheit")
@@ -127,6 +136,12 @@ for a in A:
         eintrag["regel"] = a["regel"]
     if a["pool"] == "test":
         eintrag["ersetzt_test"] = True
+    if schl in WELLE2:
+        assert a.get("schema") in (True, False), (kenn, "Welle 2: Feld schema (True/False) fehlt")
+        assert not (a["schema"] and a["pool"] == "test"), (kenn, "die Test-Aufgabe darf nicht die Schema-Aufgabe sein")
+        eintrag["schema"] = "ja" if a["schema"] else "nein"
+    else:
+        assert a.get("schema") is None, (kenn, "Feld schema nur in Welle 2")
 
     def fb_eintrag(ort, antwort, beschr, rech=None):
         global n_fb
@@ -212,6 +227,8 @@ VOR = defaultdict(list)
 _i = 0
 for _s in geladen:
     _keep = []
+    if _s in KENN_START:
+        _i = KENN_START[_s] - 1
     for _e in aus[_s]:
         if (_s, _e["idee"]) in VORRAT:
             _e["kennung"] = f"{KUERZEL}-VR{sum(len(v) for v in VOR.values()) + 1:02d}"
@@ -253,6 +270,8 @@ for schl in geladen:
         assert {e["stufe"] for e in xs if e["pool"] == "sicherung"} == {2, 3}, (schl, lk, "Sicherung gemischt 2 und 3")
         assert len({e["typ"] for e in xs}) >= min(5, len(xs) - 1), (schl, lk, "zu wenige verschiedene Typen", Counter(e["typ"] for e in xs))
         assert len({(e["typ"], e["form"], e["antwortform"]) for e in xs}) == len(xs), (schl, lk, "verschiedene Bauarten (Typ, Form, Antwortform)")
+        if schl in WELLE2:
+            assert len(xs) == 5 and sum(1 for e in xs if e.get("schema") == "ja") <= 1, (schl, lk, "Welle 2: 5 Aufgaben, höchstens eine Schema-Aufgabe")
         zs = Counter(e["antwortform"] for e in xs)
         assert zs["auswahl"] <= 5, (schl, lk, "nicht fast nur Auswahl", dict(zs))
 if not TEIL:

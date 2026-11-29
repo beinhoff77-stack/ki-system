@@ -1,0 +1,1286 @@
+{
+ "stand": "2026-11-28",
+ "runde": "vtest-1b",
+ "kuerzel": "VT1B",
+ "titel": "terme.bruchterme",
+ "klasse": {
+  "gym_by": 8,
+  "rs_by": 8,
+  "ib_myp": 4
+ },
+ "themen": [
+  "terme.bruchterme"
+ ],
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), je Lernziel 1 Test + 2 Korrektur + 2 Sicherung (Einheiten, die noch nicht gekürzt sind: 1 + 3 + 3). Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, typ (Aufgabentyp g), form, stufe, zaehlt, lehrplan, ersetzt_test (nur test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp h, ohne Toleranz).",
+ "aufgaben": [
+  {
+   "kennung": "VT1B-120",
+   "thema": "terme.bruchterme",
+   "lernkarte": "definitionsmenge",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen bestimmen D eines einzelnen Nenners; hier wird D rückwärts zu einem Term gebaut, mit den in der Sachlage möglichen Zahlen verglichen und begründet, warum ein Nenner nie 0 wird.",
+   "idee": "D_rueckwaerts_und_zaehlen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "4 * 2",
+    "-4 * 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -8,
+     "rechnung": "-4 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "aus 4 · (−2) + a = 0 die Zahl a = −8 gemacht; richtig ist a = 8"
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die verbotene Zahl −2 mit umgedrehtem Vorzeichen als a genommen und den Faktor 4 übersehen"
+    },
+    {
+     "luecke": 2,
+     "antwort": -3,
+     "rechnung": "-3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "a so gewählt, dass der zweite Nenner wie der erste aussieht: 4x − 3; der wird aber nicht bei x = 3 null"
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "4 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "aus 4 · 3 + a = 0 die Zahl a = 12 gemacht"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "test",
+    "s": 3,
+    "g": "parameter",
+    "y": "luecken",
+    "f": {
+     "text": "Im Term 5/(x − 3) + 2/(4x + a) steht x für eine Bruchzahl (auch negativ, ganz oder 0) und a für eine feste Bruchzahl. Für welche Zahl a ist die Definitionsmenge des Terms D = ℚ \\ {−2; 3}? Und für welche Zahl a fehlt in der Definitionsmenge nur eine einzige Zahl?",
+     "schablone": "D = ℚ \\ {−2; 3} für a = □; nur eine Zahl fehlt für a = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      8,
+      -12
+     ]
+    },
+    "c": [
+     "4 * 2",
+     "-4 * 3"
+    ],
+    "w": "Der Nenner x − 3 wird für x = 3 null. Die −2 muss also vom Nenner 4x + a kommen: 4 · (−2) + a = 0, also a = 8. Probe: 4x + 8 ist für x = −2 null. Nur eine Zahl fehlt in D, wenn beide Nenner bei derselben Zahl null werden. Der erste Nenner wird nur bei 3 null, also muss 4 · 3 + a = 0 sein: a = −12. Dann ist auch 4x − 12 für x = 3 null, und D = ℚ \\ {3}. Für jedes andere a fehlen in D genau zwei Zahlen."
+   }
+  },
+  {
+   "kennung": "VT1B-121",
+   "thema": "terme.bruchterme",
+   "lernkarte": "definitionsmenge",
+   "pool": "korrektur",
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen bestimmen D eines einzelnen Nenners; hier wird D rückwärts zu einem Term gebaut, mit den in der Sachlage möglichen Zahlen verglichen und begründet, warum ein Nenner nie 0 wird.",
+   "idee": "D_gegen_sachlage",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "6 - 1",
+    "2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht beachtet, dass der Nenner für x = 3 null wird, und alle sechs Zahlen gezählt"
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "6 - 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zahlen 0, 1 und 2 aus der Definitionsmenge gestrichen, weil sie in der Sachlage nicht möglich sind; die Definitionsmenge hängt aber nur vom Nenner ab"
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auch x = 3 als möglich gezählt; dann führe kein Kind mit"
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "6 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "jede Zahl aus der Definitionsmenge für möglich gehalten"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "korrektur",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "luecken",
+    "f": {
+     "text": "Eine Gruppe mietet für einen Ausflug einen Kleinbus für 240 €. Mit dabei sind 3 Betreuer, die nichts zahlen. x ist die Zahl aller Mitfahrenden, die Betreuer mitgezählt. Mindestens ein Kind fährt mit. Die Kinder teilen sich die Miete gleichmäßig; jedes Kind zahlt 240/(x − 3) Euro. Wie viele der Zahlen 0, 1, 2, 3, 4, 5 liegen in der Definitionsmenge dieses Terms? Und wie viele davon sind in dieser Sachlage als Zahl der Mitfahrenden möglich?",
+     "schablone": "in der Definitionsmenge: □ Zahlen; in der Sachlage möglich: □ Zahlen",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      5,
+      2
+     ]
+    },
+    "c": [
+     "6 - 1",
+     "2"
+    ],
+    "w": "Der Nenner x − 3 wird nur für x = 3 null. Von 0, 1, 2, 3, 4, 5 fehlt in der Definitionsmenge also nur die 3; 5 Zahlen liegen darin. Die Sachlage verlangt mehr: Die 3 Betreuer und mindestens ein Kind fahren mit, also ist x mindestens 4. Möglich sind also nur 4 und 5, das sind 2 Zahlen. Die Definitionsmenge hängt nur vom Nenner ab; was in der Sachlage möglich ist, muss man zusätzlich überlegen."
+   }
+  },
+  {
+   "kennung": "VT1B-122",
+   "thema": "terme.bruchterme",
+   "lernkarte": "definitionsmenge",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen bestimmen D eines einzelnen Nenners; hier wird D rückwärts zu einem Term gebaut, mit den in der Sachlage möglichen Zahlen verglichen und begründet, warum ein Nenner nie 0 wird.",
+   "idee": "D_zwei_nenner",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "D = ℚ \\ {−5; 0; 5}",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auch −5 ausgeschlossen, weil dort der Zähler x + 5 null wird; eine 0 im Zähler ist erlaubt"
+    },
+    {
+     "index": 1,
+     "antwort": "D = ℚ \\ {5}",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Nenner 2x übersehen; für x = 0 ist auch 2x null"
+    },
+    {
+     "index": 3,
+     "antwort": "D = ℚ \\ {2; 5}",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "aus dem Nenner 2x die Zahl 2 abgelesen; 2x wird aber für x = 0 null, nicht für x = 2"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Im Term (x + 5)/(x − 5) + 3/(2x) steht x für eine Bruchzahl (auch negativ, ganz oder 0). Welche Menge ist die Definitionsmenge des Terms?"
+    },
+    "a": [
+     "D = ℚ \\ {−5; 0; 5}",
+     "D = ℚ \\ {5}",
+     "D = ℚ \\ {0; 5}",
+     "D = ℚ \\ {2; 5}"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Jeden Nenner gleich 0 setzen: x − 5 = 0 bei x = 5, 2x = 0 bei x = 0. Der Zähler x + 5 darf 0 werden, er schließt nichts aus. Also D = ℚ \\ {0; 5}."
+   }
+  },
+  {
+   "kennung": "VT1B-123",
+   "thema": "terme.bruchterme",
+   "lernkarte": "definitionsmenge",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen bestimmen D eines einzelnen Nenners; hier wird D rückwärts zu einem Term gebaut, mit den in der Sachlage möglichen Zahlen verglichen und begründet, warum ein Nenner nie 0 wird.",
+   "idee": "nenner_nie_null",
+   "antwortform": "zahl",
+   "loesung_rechnung": "1 - 1",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "wie Tim x² + 1 wie x + 1 behandelt und −1 ausgeschlossen; für x = −1 ist der Nenner aber 2"
+    },
+    {
+     "antwort": 2,
+     "rechnung": "1 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "x² + 1 mit x² − 1 verwechselt und 1 und −1 ausgeschlossen; dort ist der Nenner 2"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Zur Erinnerung: x · x ist nie kleiner als 0. Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {−1}.“ Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0). Für wie viele Zahlen x ist der Term 3/(x² + 1) nicht definiert?"
+    },
+    "o": {
+     "wert": 0
+    },
+    "c": "1 - 1",
+    "w": "Der Term ist nur dort nicht definiert, wo der Nenner x² + 1 null wird. x² = x · x ist nie kleiner als 0, also ist x² + 1 mindestens 1 und nie 0. Darum ist der Term für keine Zahl nicht definiert: 0 Zahlen, D = ℚ. Tim irrt: Für x = −1 ist der Nenner (−1) · (−1) + 1 = 2."
+   }
+  },
+  {
+   "kennung": "VT1B-124",
+   "thema": "terme.bruchterme",
+   "lernkarte": "definitionsmenge",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen bestimmen D eines einzelnen Nenners; hier wird D rückwärts zu einem Term gebaut, mit den in der Sachlage möglichen Zahlen verglichen und begründet, warum ein Nenner nie 0 wird.",
+   "idee": "gleiche_D_rueckwaerts",
+   "antwortform": "zahl",
+   "loesung_rechnung": "-8 / 2",
+   "fehlbilder": [
+    {
+     "antwort": -8,
+     "rechnung": "-8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die −8 aus dem Nenner 2x − 8 übernommen, ohne durch 2 zu teilen"
+    },
+    {
+     "antwort": 4,
+     "rechnung": "8 / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die verbotene Zahl 4 als c genommen; x + 4 wird aber bei x = −4 null"
+    },
+    {
+     "antwort": 8,
+     "rechnung": "8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 8 ohne Vorzeichen und ohne Teilen übernommen"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "sicherung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Im Term 5/(x + c) steht x für eine Bruchzahl (auch negativ, ganz oder 0), und c ist eine feste Bruchzahl. Für welche Zahl c hat dieser Term dieselbe Definitionsmenge wie der Term 3/(2x − 8)?"
+    },
+    "o": {
+     "wert": -4
+    },
+    "c": "-8 / 2",
+    "w": "Der Nenner 2x − 8 wird null, wenn 2x = 8 ist, also bei x = 4. Der Term 3/(2x − 8) hat D = ℚ \\ {4}. Damit auch x + c genau bei x = 4 null wird, muss 4 + c = 0 sein: c = −4. Probe: 5/(x − 4) ist nur für x = 4 nicht definiert."
+   }
+  },
+  {
+   "kennung": "VT1B-125",
+   "thema": "terme.bruchterme",
+   "lernkarte": "kuerzen",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen kürzen einen gegebenen Term; hier wird ein Term rückwärts so gebaut, dass er sich kürzen lässt, Kürzen beurteilt und untersucht, wie sich die erlaubten Zahlen beim Kürzen ändern.",
+   "idee": "kuerzbar_bauen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "3 * 4",
+    "-4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 4 aus x(x + 4) übernommen, ohne mit 3 malzunehmen"
+    },
+    {
+     "luecke": 1,
+     "antwort": 7,
+     "rechnung": "3 + 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "3 und 4 addiert statt malgenommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 0 genannt; für x = 0 sind aber beide Terme nicht definiert"
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Vorzeichen vertauscht: x + 4 wird bei x = −4 null, nicht bei 4"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "luecken",
+    "f": {
+     "text": "Im Term (3x + a)/(x² + 4x) steht x für eine Bruchzahl (auch negativ, ganz oder 0) und a für eine feste Bruchzahl. Für genau eine Zahl a lässt sich der Term für alle x, für die er definiert ist, vollständig zu 3/x kürzen. Welche Zahl ist a? Und für welche Zahl x ist 3/x definiert, der Term (3x + a)/(x² + 4x) aber nicht?",
+     "schablone": "a = □; nur 3/x ist definiert für x = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      12,
+      -4
+     ]
+    },
+    "c": [
+     "3 * 4",
+     "-4"
+    ],
+    "w": "Unten ausklammern: x² + 4x = x(x + 4). Damit nach dem Kürzen 3/x übrig bleibt, muss oben 3(x + 4) = 3x + 12 stehen, also a = 12. Dann steht oben 3(x + 4) und unten x(x + 4); der Faktor (x + 4) fällt weg, übrig bleibt 3/x. Der ursprüngliche Term ist für x = 0 und x = −4 nicht definiert, 3/x nur für x = 0 nicht. Bei x = −4 ist also nur 3/x definiert; das gekürzte Ergebnis gilt für alle x außer 0 und −4."
+   }
+  },
+  {
+   "kennung": "VT1B-126",
+   "thema": "terme.bruchterme",
+   "lernkarte": "kuerzen",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen kürzen einen gegebenen Term; hier wird ein Term rückwärts so gebaut, dass er sich kürzen lässt, Kürzen beurteilt und untersucht, wie sich die erlaubten Zahlen beim Kürzen ändern.",
+   "idee": "konstanter_term",
+   "antwortform": "zahl",
+   "loesung_rechnung": "20 / 5",
+   "fehlbilder": [
+    {
+     "antwort": 20,
+     "rechnung": "20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 20 aus dem Zähler als k übernommen"
+    },
+    {
+     "antwort": 15,
+     "rechnung": "20 - 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "20 und 5 voneinander abgezogen"
+    },
+    {
+     "antwort": 100,
+     "rechnung": "20 * 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "20 und 5 malgenommen statt geteilt"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Im Term (kx + 20)/(x + 5) steht x für eine Bruchzahl (auch negativ, ganz oder 0) außer −5, und k für eine feste Bruchzahl. Für genau ein k hat der Term für alle diese x denselben Wert. Welche Zahl ist k?"
+    },
+    "o": {
+     "wert": 4
+    },
+    "c": "20 / 5",
+    "w": "Der Term hat überall denselben Wert, wenn er sich vollständig zu einer Zahl kürzen lässt. Dafür muss der Zähler ein Vielfaches von x + 5 sein: 4(x + 5) = 4x + 20. Also k = 4, und (4x + 20)/(x + 5) = 4(x + 5)/(x + 5) = 4 für alle x außer −5. Probe: x = 0 gibt 20/5 = 4, x = 5 gibt 40/10 = 4."
+   }
+  },
+  {
+   "kennung": "VT1B-127",
+   "thema": "terme.bruchterme",
+   "lernkarte": "kuerzen",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen kürzen einen gegebenen Term; hier wird ein Term rückwärts so gebaut, dass er sich kürzen lässt, Kürzen beurteilt und untersucht, wie sich die erlaubten Zahlen beim Kürzen ändern.",
+   "idee": "welcher_kuerzbar",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(x + 2)/(x + 3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die x weggestrichen und 2/3 behalten; x ist hier kein Faktor, sondern ein Teil der Summe"
+    },
+    {
+     "index": 1,
+     "antwort": "(2x + 6)/(3x + 6)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur 2 und 3 vor dem x verglichen; 2x + 6 = 2(x + 3) und 3x + 6 = 3(x + 2) haben keinen gemeinsamen Faktor mit x"
+    },
+    {
+     "index": 2,
+     "antwort": "(2x + 4)/(3x + 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Zahlen vor dem x betrachtet; 3x + 4 hat keinen Faktor (x + 2), wie ihn 2x + 4 = 2(x + 2) hat"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Welcher der vier Bruchterme lässt sich für alle x, für die er definiert ist, vollständig zu 2/3 kürzen?"
+    },
+    "a": [
+     "(x + 2)/(x + 3)",
+     "(2x + 6)/(3x + 6)",
+     "(2x + 4)/(3x + 4)",
+     "(4x − 6)/(6x − 9)"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Ausklammern: 4x − 6 = 2(2x − 3) und 6x − 9 = 3(2x − 3). Der Faktor (2x − 3) steht oben und unten, übrig bleibt 2/3. Bei den anderen gibt es keinen gemeinsamen Faktor; z. B. ist für x = 0: 2/3, 6/6 = 1 und 4/4 = 1 – nicht immer 2/3."
+   }
+  },
+  {
+   "kennung": "VT1B-128",
+   "thema": "terme.bruchterme",
+   "lernkarte": "kuerzen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen kürzen einen gegebenen Term; hier wird ein Term rückwärts so gebaut, dass er sich kürzen lässt, Kürzen beurteilt und untersucht, wie sich die erlaubten Zahlen beim Kürzen ändern.",
+   "idee": "kuerzung_beurteilen",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie ist falsch, denn man muss x² gegen x² kürzen; dann bleibt 2x/(5x) = 2/5.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Teile einer Summe gekürzt; x² ist kein Faktor des ganzen Zählers"
+    },
+    {
+     "index": 2,
+     "antwort": "Sie ist falsch, denn x darf man nur kürzen, wenn oben und unten nichts dazugezählt wird.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, aus einer Summe könne man nie kürzen; nach dem Ausklammern ist x ein Faktor von Zähler und Nenner"
+    },
+    {
+     "index": 3,
+     "antwort": "Sie ist falsch, denn beim Kürzen muss man oben und unten dieselbe Zahl abziehen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Kürzen mit Abziehen verwechselt; kürzen heißt oben und unten durch denselben Faktor teilen"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Ole kürzt (x² + 2x)/(x² + 5x) zu (x + 2)/(x + 5). Dabei steht x für eine Bruchzahl (auch negativ oder ganz) außer 0 und −5. Welche Aussage über Oles Rechnung stimmt?"
+    },
+    "a": [
+     "Sie ist falsch, denn man muss x² gegen x² kürzen; dann bleibt 2x/(5x) = 2/5.",
+     "Sie ist richtig, denn oben und unten steht derselbe Faktor x: x(x + 2) und x(x + 5).",
+     "Sie ist falsch, denn x darf man nur kürzen, wenn oben und unten nichts dazugezählt wird.",
+     "Sie ist falsch, denn beim Kürzen muss man oben und unten dieselbe Zahl abziehen."
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Ausklammern: x² + 2x = x(x + 2) und x² + 5x = x(x + 5). Der Faktor x steht oben und unten und fällt weg: (x + 2)/(x + 5), für alle x außer 0 und −5. Probe mit x = 1: 3/6 = 1/2 und 3/6 = 1/2. Mit 2/5 stimmt es nicht: Für x = 1 ist das Ergebnis 1/2, nicht 2/5."
+   }
+  },
+  {
+   "kennung": "VT1B-129",
+   "thema": "terme.bruchterme",
+   "lernkarte": "kuerzen",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen kürzen einen gegebenen Term; hier wird ein Term rückwärts so gebaut, dass er sich kürzen lässt, Kürzen beurteilt und untersucht, wie sich die erlaubten Zahlen beim Kürzen ändern.",
+   "idee": "kuerzen_und_D",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "4 / 2",
+    "1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Faktor (x + 3) gekürzt und die 2 im Zähler vergessen: aus 2x/4 wurde x/4"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, beim Kürzen ändere sich nichts an den Zahlen, für die der Term definiert ist"
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auch die 0 gezählt; der ursprüngliche Nenner 4x + 12 ist für x = 0 aber 12"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "kuerzen",
+    "t": "kuerzen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Im Term (2x² + 6x)/(4x + 12) steht x für eine Bruchzahl (auch negativ, ganz oder 0). Der Term wird für alle x, für die er definiert ist, vollständig gekürzt; das Ergebnis hat die Form x/□. Für wie viele Zahlen ist das gekürzte Ergebnis definiert, der Term (2x² + 6x)/(4x + 12) aber nicht?",
+     "schablone": "gekürzt: x/□; nur das Ergebnis ist definiert für □ Zahl(en)",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      2,
+      1
+     ]
+    },
+    "c": [
+     "4 / 2",
+     "1"
+    ],
+    "w": "Oben ausklammern: 2x² + 6x = 2x(x + 3). Unten: 4x + 12 = 4(x + 3). Kürzen mit (x + 3) gibt 2x/4, kürzen mit 2 gibt x/2. Der ursprüngliche Term ist nur für x = −3 nicht definiert, denn 4 · (−3) + 12 = 0. Das Ergebnis x/2 ist für jede Zahl definiert, auch für −3. Also ist das Ergebnis für genau 1 Zahl definiert, der ursprüngliche Term aber nicht; die Kürzung gilt nur für x ≠ −3."
+   }
+  },
+  {
+   "kennung": "VT1B-130",
+   "thema": "terme.bruchterme",
+   "lernkarte": "addieren",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen fassen zwei Brüche zusammen; hier wird ein fehlender Zähler rückwärts bestimmt, die Wahl des gemeinsamen Nenners beurteilt und eine Sachlage mit verschiedenen Nennern gelöst.",
+   "idee": "zaehler_aus_gleichheit",
+   "antwortform": "zahl",
+   "loesung_rechnung": "4 * 3 - 2 * 3",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "4 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zähler addiert, ohne 2/x auf den Nenner 3x zu erweitern"
+    },
+    {
+     "antwort": 14,
+     "rechnung": "4 * 4 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Nenner 3x und x zu 4x addiert: (a + 2)/(4x) = 4/x"
+    },
+    {
+     "antwort": 10,
+     "rechnung": "4 * 3 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "bei 2/x nur den Nenner auf 3x geändert, den Zähler 2 aber nicht mit 3 malgenommen"
+    },
+    {
+     "antwort": -2,
+     "rechnung": "4 - 2 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "links richtig auf 3x erweitert, rechts 4/x aber nicht: a + 6 = 4"
+    }
+   ],
+   "regel": "rr.bruchrechnen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "test",
+    "s": 3,
+    "g": "parameter",
+    "y": "zahl",
+    "f": {
+     "text": "Für welche Zahl a gilt a/(3x) + 2/x = 4/x für jede Bruchzahl x (auch negativ oder ganz) außer 0?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "c": "4 * 3 - 2 * 3",
+    "w": "Der Hauptnenner ist 3x. Erweitern: 2/x = 6/(3x) und 4/x = 12/(3x). Links steht (a + 6)/(3x), rechts 12/(3x). Bei gleichen Nennern müssen die Zähler gleich sein: a + 6 = 12, also a = 6. Probe mit x = 1: 6/3 + 2/1 = 2 + 2 = 4 = 4/1."
+   }
+  },
+  {
+   "kennung": "VT1B-131",
+   "thema": "terme.bruchterme",
+   "lernkarte": "addieren",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen fassen zwei Brüche zusammen; hier wird ein fehlender Zähler rückwärts bestimmt, die Wahl des gemeinsamen Nenners beurteilt und eine Sachlage mit verschiedenen Nennern gelöst.",
+   "idee": "fehlender_summand",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(13 - 2 * 4) / 5",
+   "fehlbilder": [
+    {
+     "antwort": 9,
+     "rechnung": "13 - 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "4 von 13 abgezogen, ohne 4/(5x) auf den Nenner 10x zu erweitern"
+    },
+    {
+     "antwort": 5,
+     "rechnung": "13 - 2 * 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "richtig 13 − 8 = 5 gerechnet, aber 5/(10x) nicht auf den Nenner 2x umgerechnet"
+    }
+   ],
+   "regel": "rr.bruchrechnen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Bruch mit dem Nenner 2x, dessen Zähler eine Zahl ist, und der Bruch 4/(5x) ergeben zusammen 13/(10x); x steht für eine Bruchzahl (auch negativ oder ganz) außer 0. Welchen Zähler hat der Bruch mit dem Nenner 2x?"
+    },
+    "o": {
+     "wert": 1
+    },
+    "c": "(13 - 2 * 4) / 5",
+    "w": "Hauptnenner 10x. Der Bruch 4/(5x) ist mit 2 erweitert 8/(10x). Es fehlen 13/(10x) − 8/(10x) = 5/(10x). Auf den Nenner 2x gekürzt (durch 5): 5/(10x) = 1/(2x). Der Zähler ist 1. Probe: 1/(2x) + 4/(5x) = 5/(10x) + 8/(10x) = 13/(10x)."
+   }
+  },
+  {
+   "kennung": "VT1B-132",
+   "thema": "terme.bruchterme",
+   "lernkarte": "addieren",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen fassen zwei Brüche zusammen; hier wird ein fehlender Zähler rückwärts bestimmt, die Wahl des gemeinsamen Nenners beurteilt und eine Sachlage mit verschiedenen Nennern gelöst.",
+   "idee": "zusammenfassen_kuerzen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "(3 * 3 + 5) / 2",
+    "6 / 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "(3 + 5) / 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Zähler und Nenner addiert: 8/(8x) = 1/x"
+    },
+    {
+     "luecke": 1,
+     "antwort": 14,
+     "rechnung": "9 + 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "richtig 14/(6x) erhalten, aber nicht gekürzt"
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "(3 + 5) / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zähler ohne Erweitern addiert: 8/(6x) = 4/(3x)"
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "8 / 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Nenner addiert: 8/(8x) = 1/x"
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht gekürzt: 14/(6x)"
+    }
+   ],
+   "regel": "rr.bruchrechnen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Fasse 3/(2x) + 5/(6x) zu einem Bruch zusammen und kürze vollständig; x steht für eine Bruchzahl (auch negativ oder ganz) außer 0.",
+     "schablone": "□/(□x)",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      7,
+      3
+     ]
+    },
+    "c": [
+     "(3 * 3 + 5) / 2",
+     "6 / 2"
+    ],
+    "w": "Hauptnenner 6x. Den ersten Bruch mit 3 erweitern: 3/(2x) = 9/(6x). Zähler addieren: 9/(6x) + 5/(6x) = 14/(6x). Kürzen mit 2: 7/(3x)."
+   }
+  },
+  {
+   "kennung": "VT1B-133",
+   "thema": "terme.bruchterme",
+   "lernkarte": "addieren",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen fassen zwei Brüche zusammen; hier wird ein fehlender Zähler rückwärts bestimmt, die Wahl des gemeinsamen Nenners beurteilt und eine Sachlage mit verschiedenen Nennern gelöst.",
+   "idee": "gemeinsamer_nenner_waehlen",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Nur 24x² geht, denn der gemeinsame Nenner ist immer das Produkt der Nenner.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, man müsse die Nenner malnehmen; jeder Nenner, den man durch 4x und durch 6x teilen kann, geht"
+    },
+    {
+     "index": 2,
+     "antwort": "Nur 12x geht, denn in einem gemeinsamen Nenner darf kein x² stehen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, x² sei im Nenner verboten; auch mit 24x² kommt nach dem Kürzen 5/(12x) heraus"
+    },
+    {
+     "index": 3,
+     "antwort": "Keiner geht, denn der gemeinsame Nenner muss 4x + 6x = 10x sein.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Nenner addiert; 10x : (4x) ergibt keinen Term ohne Bruch"
+    }
+   ],
+   "regel": "rr.bruchrechnen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Lina will 1/(4x) + 1/(6x) zusammenfassen und nimmt den gemeinsamen Nenner 24x². Max nimmt den gemeinsamen Nenner 12x. Dabei steht x für eine Bruchzahl (auch negativ oder ganz) außer 0. Welche Aussage stimmt?"
+    },
+    "a": [
+     "Beide gehen, denn 24x² und 12x lassen sich durch 4x und durch 6x ohne Rest teilen.",
+     "Nur 24x² geht, denn der gemeinsame Nenner ist immer das Produkt der Nenner.",
+     "Nur 12x geht, denn in einem gemeinsamen Nenner darf kein x² stehen.",
+     "Keiner geht, denn der gemeinsame Nenner muss 4x + 6x = 10x sein."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Ein gemeinsamer Nenner muss sich durch beide Nenner teilen lassen: 24x² : (4x) = 6x, 24x² : (6x) = 4x; 12x : (4x) = 3, 12x : (6x) = 2. Beide gehen. Lina: 6x/(24x²) + 4x/(24x²) = 10x/(24x²) = 5/(12x). Max: 3/(12x) + 2/(12x) = 5/(12x). Mit 12x bleiben die Zahlen kleiner."
+   }
+  },
+  {
+   "kennung": "VT1B-134",
+   "thema": "terme.bruchterme",
+   "lernkarte": "addieren",
+   "pool": "sicherung",
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen fassen zwei Brüche zusammen; hier wird ein fehlender Zähler rückwärts bestimmt, die Wahl des gemeinsamen Nenners beurteilt und eine Sachlage mit verschiedenen Nennern gelöst.",
+   "idee": "sachlage_zwei_nenner",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(32 + 16) / 2 / 2",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "rechnung": "32 / 2 / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zähler addiert und den Nenner 2x behalten: 32/(2x) = 2"
+    },
+    {
+     "antwort": 24,
+     "rechnung": "(16 + 32) / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "„doppelt so schnell“ als doppelt so lange Zeit gelesen: 16/x + 32/x = 2"
+    }
+   ],
+   "regel": "rr.bruchrechnen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Radweg zwischen zwei Orten ist 16 km lang. Lia fährt hin mit gleichbleibender Geschwindigkeit x km/h und zurück mit Rückenwind doppelt so schnell, also mit 2x km/h. Für Hin- und Rückweg zusammen braucht sie 16/x + 16/(2x) Stunden. Mit welcher Geschwindigkeit x muss sie hinfahren, damit sie für beide Wege zusammen genau 2 Stunden braucht?"
+    },
+    "o": {
+     "wert": 12,
+     "einheit": "km/h"
+    },
+    "c": "(32 + 16) / 2 / 2",
+    "w": "Hauptnenner 2x: 16/x = 32/(2x). Zusammen 32/(2x) + 16/(2x) = 48/(2x) = 24/x Stunden. 24/x = 2 gilt für x = 12, denn 24 : 12 = 2. Probe: hin 16 : 12 = 4/3 h, zurück 16 : 24 = 2/3 h, zusammen 2 h."
+   }
+  },
+  {
+   "kennung": "VT1B-135",
+   "thema": "terme.bruchterme",
+   "lernkarte": "fehler_finden",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen prüfen eine Umformung durch Einsetzen; hier wird gesucht, für welche Zahl eine falsche Umformung zufällig stimmt, ein falscher Schluss aus einem passenden Beispiel gefunden und eine Sachrechnung mit falsch gekürztem Term berichtigt.",
+   "idee": "zufaellig_richtig",
+   "antwortform": "zahl",
+   "loesung_rechnung": "6 / 6",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "x = 0 geraten; dort ist links aber 1 und rechts 0"
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 6 aus Janas Kürzen genommen; für x = 6 ist die linke Seite aber nicht 6"
+    },
+    {
+     "antwort": -6,
+     "rechnung": "-6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die verbotene Zahl −6 genommen"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "fehler_finden",
+    "t": "fehler_finden",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Jana kürzt (x² + 6)/(x + 6) zu x, indem sie x² gegen x und 6 gegen 6 kürzt. Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0) außer −6. Für genau eine Zahl x stimmt ihr Ergebnis trotzdem. Welche Zahl ist das?"
+    },
+    "o": {
+     "wert": 1
+    },
+    "c": "6 / 6",
+    "w": "Janas Kürzen ist falsch: x² + 6 und x + 6 sind Summen, x ist kein Faktor. Gleich sind beide Seiten nur, wenn (x² + 6)/(x + 6) = x ist, also x² + 6 = x · (x + 6) = x² + 6x. Das gibt 6 = 6x, also x = 1. Probe: 7/7 = 1. Für jede andere Zahl ist es ein Gegenbeispiel, z. B. x = 0: 6/6 = 1, aber Jana erhält 0; x = 6: 42/12 = 3,5, aber Jana erhält 6. Ein passendes Beispiel beweist also nichts."
+   }
+  },
+  {
+   "kennung": "VT1B-136",
+   "thema": "terme.bruchterme",
+   "lernkarte": "fehler_finden",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen prüfen eine Umformung durch Einsetzen; hier wird gesucht, für welche Zahl eine falsche Umformung zufällig stimmt, ein falscher Schluss aus einem passenden Beispiel gefunden und eine Sachrechnung mit falsch gekürztem Term berichtigt.",
+   "idee": "beispiel_beweist_nichts",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "3",
+    "(3 + 9) / 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, x = 0 dürfe man nicht einsetzen; die 0 ist erlaubt, beweist aber nichts"
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "einen Rechenfehler in Zeile 2 vermutet; dort ist richtig gerechnet"
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "3 + 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die rechte Seite 3 + 3 berechnet"
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "3 + 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Teilen durch 3 vergessen"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "fehler_finden",
+    "t": "fehler_finden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Lisa prüft die Behauptung (x + 9)/3 = x + 3. Zeile 1: Ich setze x = 0 ein. Zeile 2: Links (0 + 9)/3 = 3, rechts 0 + 3 = 3. Zeile 3: Beide Seiten sind gleich, also stimmt die Behauptung für jede Zahl x. In welcher Zeile steckt der Fehler, und welchen Wert hat die linke Seite für x = 3?",
+     "schablone": "Fehler in Zeile □; linke Seite für x = 3: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      3,
+      4
+     ]
+    },
+    "c": [
+     "3",
+     "(3 + 9) / 3"
+    ],
+    "w": "Zeile 1 und 2 sind richtig: Einsetzen ist erlaubt, und für x = 0 sind beide Seiten 3. Falsch ist der Schluss in Zeile 3: Ein passendes Beispiel beweist nichts. Für x = 3 ist links (3 + 9)/3 = 4, rechts 3 + 3 = 6. Das ist ein Gegenbeispiel; die Behauptung ist falsch. Richtig wäre (x + 9)/3 = x/3 + 3."
+   }
+  },
+  {
+   "kennung": "VT1B-137",
+   "thema": "terme.bruchterme",
+   "lernkarte": "fehler_finden",
+   "pool": "korrektur",
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen prüfen eine Umformung durch Einsetzen; hier wird gesucht, für welche Zahl eine falsche Umformung zufällig stimmt, ein falscher Schluss aus einem passenden Beispiel gefunden und eine Sachrechnung mit falsch gekürztem Term berichtigt.",
+   "idee": "sachrechnung_falsch_gekuerzt",
+   "antwortform": "zahl",
+   "loesung_rechnung": "240 / 24 + 6",
+   "fehlbilder": [
+    {
+     "antwort": 246,
+     "rechnung": "240 + 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "wie Tom gekürzt; x ist nur ein Faktor von 6x, nicht vom ganzen Zähler"
+    },
+    {
+     "antwort": 10,
+     "rechnung": "240 / 24",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Eintritt vergessen"
+    },
+    {
+     "antwort": 10.25,
+     "rechnung": "(240 + 6) / 24",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "(240 + 6) : 24 gerechnet, also den Eintritt mit auf alle verteilt"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "fehler_finden",
+    "t": "fehler_finden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Klasse mit x Kindern macht einen Ausflug. Der Bus kostet 240 €; diese Kosten werden gleichmäßig auf alle Kinder verteilt. Dazu zahlt jedes Kind 6 € Eintritt. Jedes Kind zahlt also (240 + 6x)/x Euro. Tom kürzt den Term zu 240 + 6. Wie viel Euro zahlt jedes Kind bei 24 Kindern wirklich?"
+    },
+    "o": {
+     "wert": 16,
+     "einheit": "€"
+    },
+    "c": "240 / 24 + 6",
+    "w": "Tom hat x gegen das x in 6x gekürzt. x ist aber kein Faktor des ganzen Zählers, denn 240 ist nur dazugezählt. Richtig: (240 + 6x)/x = 240/x + 6. Für x = 24: 240 : 24 + 6 = 10 + 6 = 16 €. Probe: 24 Kinder zahlen zusammen 384 €, das sind 240 € Bus und 24 · 6 = 144 € Eintritt."
+   }
+  },
+  {
+   "kennung": "VT1B-138",
+   "thema": "terme.bruchterme",
+   "lernkarte": "fehler_finden",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen prüfen eine Umformung durch Einsetzen; hier wird gesucht, für welche Zahl eine falsche Umformung zufällig stimmt, ein falscher Schluss aus einem passenden Beispiel gefunden und eine Sachrechnung mit falsch gekürztem Term berichtigt.",
+   "idee": "gegenbeispiel_genuegt",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Behauptung ist richtig, denn Miras Beispiel zeigt, dass beide Seiten gleich sind.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, ein passendes Beispiel beweise die Behauptung; ein Gegenbeispiel wie x = 3 widerlegt sie"
+    },
+    {
+     "index": 1,
+     "antwort": "Die Behauptung ist richtig, denn man darf x gegen x und 6 gegen 3 kürzen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Teile einer Summe gekürzt; x ist hier kein Faktor"
+    },
+    {
+     "index": 3,
+     "antwort": "Ob sie stimmt, kann man nicht entscheiden, denn dazu müsste man alle Zahlen einsetzen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "übersehen, dass ein einziges Gegenbeispiel genügt, um eine Behauptung zu widerlegen"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "fehler_finden",
+    "t": "fehler_finden",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Mira prüft die Behauptung (x + 6)/(x + 3) = 2. Sie setzt x = 0 ein und erhält 6/3 = 2. Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0) außer −3. Welche Aussage stimmt?"
+    },
+    "a": [
+     "Die Behauptung ist richtig, denn Miras Beispiel zeigt, dass beide Seiten gleich sind.",
+     "Die Behauptung ist richtig, denn man darf x gegen x und 6 gegen 3 kürzen.",
+     "Die Behauptung ist falsch, denn für x = 3 ergibt die linke Seite 9/6 = 1,5.",
+     "Ob sie stimmt, kann man nicht entscheiden, denn dazu müsste man alle Zahlen einsetzen."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Für x = 0 passt die Behauptung zufällig: 6/3 = 2. Das beweist nichts. Für x = 3 ist links 9/6 = 1,5, rechts 2: ein Gegenbeispiel. Ein einziges Gegenbeispiel genügt, die Behauptung ist falsch. Kürzen darf man hier nicht, denn x + 6 und x + 3 sind Summen."
+   }
+  },
+  {
+   "kennung": "VT1B-139",
+   "thema": "terme.bruchterme",
+   "lernkarte": "fehler_finden",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
+   "abgrenzung": "Die Übungen prüfen eine Umformung durch Einsetzen; hier wird gesucht, für welche Zahl eine falsche Umformung zufällig stimmt, ein falscher Schluss aus einem passenden Beispiel gefunden und eine Sachrechnung mit falsch gekürztem Term berichtigt.",
+   "idee": "umformung_ausnahme",
+   "antwortform": "zahl",
+   "loesung_rechnung": "27 / 3",
+   "fehlbilder": [
+    {
+     "antwort": -9,
+     "rechnung": "-27 / 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Vorzeichen vertauscht; 3x − 27 wird bei x = 9 null"
+    },
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "an das x im Zähler gedacht; für x = 0 ist der Nenner 3x − 27 aber −27"
+    },
+    {
+     "antwort": 27,
+     "rechnung": "27",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 27 aus dem Nenner genommen, ohne durch 3 zu teilen"
+    }
+   ],
+   "regel": "rr.kuerzen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "fehler_finden",
+    "t": "fehler_finden",
+    "p": "sicherung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Die Umformung (x² − 9x)/(3x − 27) = x/3 ist richtig, aber nicht für jede Bruchzahl x (auch negativ, ganz oder 0). Für welche Zahl x ist die rechte Seite definiert, die linke aber nicht?"
+    },
+    "o": {
+     "wert": 9
+    },
+    "c": "27 / 3",
+    "w": "Ausklammern: x² − 9x = x(x − 9) und 3x − 27 = 3(x − 9). Kürzen mit (x − 9) gibt x/3. Das gilt aber nur, wenn x − 9 nicht 0 ist. Für x = 9 ist links der Nenner 3 · 9 − 27 = 0, der Term ist nicht definiert; rechts steht 9/3 = 3. Darum gilt die Umformung für alle x außer 9."
+   }
+  }
+ ]
+}

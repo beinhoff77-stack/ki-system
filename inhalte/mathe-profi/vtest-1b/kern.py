@@ -51,8 +51,9 @@ def W(text, richtig, falsch, w, probe, pos=None):
     return {"y": "auswahl", "f": {"text": text}, "a": antworten, "o": {"index": p}, "w": w}, probe, fb
 
 
-def neu(thema, lk, pool, g, bau, form=None, lp=None, idee=None, regel=None):
-    """pool: test | korrektur | sicherung. g: Aufgabentyp (Stufe folgt daraus). form: optional (anwenden, umkehren, verfahren_waehlen, fehler_detektiv, bruecke, zwei_wege, viele_antworten)."""
+def neu(thema, lk, pool, g, bau, form=None, lp=None, idee=None, regel=None, schema=None):
+    """pool: test | korrektur | sicherung. g: Aufgabentyp (Stufe folgt daraus). form: optional (anwenden, umkehren, verfahren_waehlen, fehler_detektiv, bruecke, zwei_wege, viele_antworten).
+    schema: None (Feld wird nicht geschrieben, ältere Einheiten) oder True/False (Welle 2: Feld „schema“ ja/nein, höchstens eine Schema-Aufgabe je Lernziel, nie der Test)."""
     assert pool in POOLS and (g in G2 or g in G3) and (form is None or form in FORMEN), (thema, lk, pool, g, form)
     assert lp, (thema, lk, "Lehrplan-Bezug fehlt")
     aufgabe, zweit, fb = bau
@@ -60,7 +61,7 @@ def neu(thema, lk, pool, g, bau, form=None, lp=None, idee=None, regel=None):
         assert IDEEN.get((thema, lk)), (thema, lk, 'Idee fehlt')
         idee = IDEEN[(thema, lk)].pop(0)
     regel = regel if regel is not None else REGEL.get((thema, lk))
-    A.append(dict(regel=regel, thema=thema, lk=lk, pool=pool, g=g, form=form, s=ip.STUFE_VON[g], lp=lp, idee=idee, aufgabe=aufgabe, zweit=zweit, fb=fb, nr=len(A)))
+    A.append(dict(regel=regel, thema=thema, lk=lk, pool=pool, g=g, form=form, s=ip.STUFE_VON[g], lp=lp, idee=idee, aufgabe=aufgabe, zweit=zweit, fb=fb, nr=len(A), schema=schema))
 
 
 def B(ausdruck, beschr):

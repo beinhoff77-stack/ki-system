@@ -1,6 +1,8 @@
 # vtest-1b – Verstehens-Aufgaben für die Tests (Runde 1b)
 
 Kennungen `VT1B-001` bis `VT1B-119`. Auftrag: `auftrag.md` (Kopie des Auftrags), Auswahl und Begründung: `auswahl.md`. Alles in diesem Ordner ist neu; nichts ist eingespielt, kein App-Code, keine Migration, nichts unter `tools/` geändert.
+
+**Welle 2 (Kind 2, Klasse 8):** `terme.bruchterme` (VT1B-120 … 139), `gleichungen.formeln` (VT1B-140 … 154), `terme.potenzgesetze_ganzzahlig` (VT1B-155 … 169), je Lernziel 5 Aufgaben mit Feld `schema` (ja/nein). Feste Kennungsbereiche in `bauen.py` (`KENN_START`). Berichte: `bericht-welle2-<einheit>.md`, Eingabe für die Blindlösung: `blind-welle2-<einheit>.md`.
 Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruchsvollste des Lernziels), 3 **korrektur** (Stufe 2) und 3 **sicherung** (gemischt Stufe 2 und 3). Je Lernziel sind die 7 Aufgaben mit 7 verschiedenen `idee`-Einträgen beschriftet; **die Beschriftung ist nicht die Denkfigur.** Von Hand nach Denkfiguren gruppiert (Tabelle unten) kommen je Lernziel 5 bis 7 verschiedene Denkfiguren vor, keine öfter als zweimal. 7 verschiedene Bauarten (Typ, Form, Antwortform) je Lernziel.
 
 ## Dateien
@@ -37,32 +39,42 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `messen.flaechen_vielecke` | `rueckwaerts` | 1 | 3 | 3 | 4 / 3 | 4 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 2, fehler_detektiv 1, umkehren 1 |
 | `messen.flaechen_vielecke` | `zusammengesetzt` | 1 | 3 | 3 | 4 / 3 | 2 / 2 / 3 | darstellung 3, fehler 1, rueckwaerts 1, transfer 1, umkehr 1 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `messen.flaechen_vielecke` | `verstehen` | 1 | 3 | 3 | 4 / 3 | 4 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, transfer 1, umkehr 2 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
-| Summe | 17 Lernziele | 17 | 47 | 47 | 64 / 47 | 40 / 36 / 35 | | |
+| `terme.bruchterme` | `definitionsmenge` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
+| `terme.bruchterme` | `kuerzen` | 1 | 2 | 2 | 3 / 2 | 1 / 2 / 2 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
+| `terme.bruchterme` | `addieren` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
+| `terme.bruchterme` | `fehler_finden` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 1, fehler_detektiv 1 |
+| `gleichungen.formeln` | `ein_schritt` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, umkehren 2 |
+| `gleichungen.formeln` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, einkleidung 1, mehrschritt 1, transfer 1, umkehr 1 | ohne 1, bruecke 1, fehler_detektiv 1, umkehren 1, zwei_wege 1 |
+| `gleichungen.formeln` | `geometrie` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 1, einkleidung 1, parameter 1, umkehr 1 | ohne 4, umkehren 1 |
+| `terme.potenzgesetze_ganzzahlig` | `warum_gilt` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
+| `terme.potenzgesetze_ganzzahlig` | `exponent_und_potenz` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
+| `terme.potenzgesetze_ganzzahlig` | `fehler_ganz` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
+| Summe | 27 Lernziele | 27 | 67 | 67 | 94 / 67 | 59 / 47 / 55 | | |
 
 Typen insgesamt:
 
 | Typ | Aufgaben | Anteil |
 |---|---|---|
-| darstellung | 27 | 24 % |
-| umkehr | 26 | 23 % |
-| transfer | 14 | 13 % |
-| fehler | 14 | 13 % |
-| begruenden | 12 | 11 % |
-| mehrschritt | 7 | 6 % |
-| einkleidung | 4 | 4 % |
-| parameter | 4 | 4 % |
-| rueckwaerts | 3 | 3 % |
+| umkehr | 36 | 22 % |
+| darstellung | 33 | 20 % |
+| begruenden | 22 | 14 % |
+| transfer | 15 | 9 % |
+| fehler | 15 | 9 % |
+| mehrschritt | 15 | 9 % |
+| einkleidung | 10 | 6 % |
+| parameter | 8 | 5 % |
+| rueckwaerts | 7 | 4 % |
 
 Formen insgesamt:
 
 | Form | Aufgaben | Anteil |
 |---|---|---|
-| (ohne Form) | 62 | 56 % |
-| bruecke | 17 | 15 % |
-| fehler_detektiv | 15 | 14 % |
-| umkehren | 11 | 10 % |
-| zwei_wege | 4 | 4 % |
-| verfahren_waehlen | 2 | 2 % |
+| (ohne Form) | 92 | 57 % |
+| bruecke | 23 | 14 % |
+| umkehren | 21 | 13 % |
+| fehler_detektiv | 18 | 11 % |
+| zwei_wege | 5 | 3 % |
+| verfahren_waehlen | 2 | 1 % |
 
 ## Kennungen
 
@@ -73,8 +85,11 @@ Formen insgesamt:
 | `terme.potenzgesetze` | VT1B-042 bis VT1B-055 | 14 |
 | `zahlen.potenzen_zehner` | VT1B-056 bis VT1B-083 | 28 |
 | `messen.flaechen_vielecke` | VT1B-084 bis VT1B-111 | 28 |
+| `terme.bruchterme` | VT1B-120 bis VT1B-139 | 20 |
+| `gleichungen.formeln` | VT1B-140 bis VT1B-154 | 15 |
+| `terme.potenzgesetze_ganzzahlig` | VT1B-155 bis VT1B-169 | 15 |
 
-Fehlbilder: 401 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 567 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

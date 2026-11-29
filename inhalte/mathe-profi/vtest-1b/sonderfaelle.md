@@ -40,3 +40,14 @@ Kurzvermerk je Aufgabe mit Antwortform auswahl: Platz der richtigen Möglichkeit
 | VT1B-101 | messen.flaechen_vielecke / zusammengesetzt | korrektur | 1 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
 | VT1B-103 | messen.flaechen_vielecke / zusammengesetzt | sicherung | 4 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
 | VT1B-110 | messen.flaechen_vielecke / verstehen | sicherung | 2 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-122 | terme.bruchterme / definitionsmenge | korrektur | 3 | Möglichkeiten sind Mengen; sie unterscheiden sich in mindestens einer Zahl. |
+| VT1B-127 | terme.bruchterme / kuerzen | korrektur | 4 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-128 | terme.bruchterme / kuerzen | sicherung | 2 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-133 | terme.bruchterme / addieren | sicherung | 1 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-138 | terme.bruchterme / fehler_finden | sicherung | 3 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-143 | gleichungen.formeln / ein_schritt | sicherung | 4 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-148 | gleichungen.formeln / pruefen | sicherung | 2 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-153 | gleichungen.formeln / geometrie | sicherung | 3 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-158 | terme.potenzgesetze_ganzzahlig / warum_gilt | sicherung | 4 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-163 | terme.potenzgesetze_ganzzahlig / exponent_und_potenz | sicherung | 1 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
+| VT1B-168 | terme.potenzgesetze_ganzzahlig / fehler_ganz | sicherung | 2 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |

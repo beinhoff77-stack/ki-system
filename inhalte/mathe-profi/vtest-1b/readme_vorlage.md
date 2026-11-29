@@ -1,6 +1,8 @@
 # vtest-1b – Verstehens-Aufgaben für die Tests (Runde 1b)
 
 Kennungen `VT1B-001` bis `VT1B-119`. Auftrag: `auftrag.md` (Kopie des Auftrags), Auswahl und Begründung: `auswahl.md`. Alles in diesem Ordner ist neu; nichts ist eingespielt, kein App-Code, keine Migration, nichts unter `tools/` geändert.
+
+**Welle 2 (Kind 2, Klasse 8):** `terme.bruchterme` (VT1B-120 … 139), `gleichungen.formeln` (VT1B-140 … 154), `terme.potenzgesetze_ganzzahlig` (VT1B-155 … 169), je Lernziel 5 Aufgaben mit Feld `schema` (ja/nein). Feste Kennungsbereiche in `bauen.py` (`KENN_START`). Berichte: `bericht-welle2-<einheit>.md`, Eingabe für die Blindlösung: `blind-welle2-<einheit>.md`.
 Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruchsvollste des Lernziels), 3 **korrektur** (Stufe 2) und 3 **sicherung** (gemischt Stufe 2 und 3). Je Lernziel sind die 7 Aufgaben mit 7 verschiedenen `idee`-Einträgen beschriftet; **die Beschriftung ist nicht die Denkfigur.** Von Hand nach Denkfiguren gruppiert (Tabelle unten) kommen je Lernziel 5 bis 7 verschiedene Denkfiguren vor, keine öfter als zweimal. 7 verschiedene Bauarten (Typ, Form, Antwortform) je Lernziel.
 
 ## Dateien

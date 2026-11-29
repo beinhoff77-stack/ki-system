@@ -196,12 +196,21 @@ def paket(paare, probe=False):
         kopf += ('-- OHNE KENNNUMMERN GEBAUT: keine Kennnummer-Probe. '
                  + ('Dieser Probelauf darf an der echten Datenbank laufen (rollt zurück) und meldet unter alte_ids die erkannten Vorgänger.\n' if probe else
                     'Dieses Einspiel-Paket bricht ab, solange bb3.ohne_kennnummern nicht \'ja\' ist (nur Test am Nachbau) – NICHT live verwenden.\n'))
+    kopf += ('-- ALLE ODER KEINS (Urteil 1264): ein offener Verweis (Mischkarte, laufende Testsitzung, falscher 1. Anlauf ohne Folgeversuch) auf eine alte Aufgabe\n'
+             '-- bricht den GANZEN Lauf ab (Meldung nennt Paar und Verweis); „zurueckgestellt“ im Bericht ist darum immer []. statement_timeout 170 s (12 Einheiten,\n'
+             '-- 60 Paare, Fingerabdruck über die ganzen Tabellen; der Live-Probelauf lief unter 120 s, 170 s lässt Reserve), lock_timeout 3 s.\n')
     kopf += ('-- Zählprüfungen am Ende: neu = gesperrt, Regeln/Fehlbilder = Soll, neu + fertig + zurückgestellt = alle Paare.\n'
              '-- BETRIEB: in einer Lernpause, EIN Transaktionsaufruf (die ganze Datei), keine parallelen Inhaltsimporte. Erwarteter Bericht am Live-Stand:\n'
              f'-- neu_eingefuegt {len(paare)}, alte_gesperrt {len(paare)}, regeln_neu {sum(1 for p in paare if p["regel"])}, fehlbilder_neu {n_fb}, '
              f'einheiten_geaendert {len({p["e"] for p in paare})}, zurueckgestellt [] (zweiter Lauf: schon_berichtigt {len(paare)}).\n'
              '-- VORAUSSETZUNG:')
     t = ersetze(t, '-- VORAUSSETZUNG:', kopf)
+    t = ersetze(t, "set_config('statement_timeout', '120s', true)", "set_config('statement_timeout', '170s', true)")
+    t = ersetze(t, "  select count(*) into n_neu_ges from bb3_p where zustand = 'neu';\n",
+                "  -- ALLE ODER KEINS (Urteil 1264): ein offener Verweis auf eine alte Aufgabe bricht den ganzen Lauf ab, kein Teillauf\n"
+                "  if array_length(zurueck, 1) > 0 then raise exception 'BB3 ABBRUCH, alles zurückgerollt: offener Verweis – es werden alle % Paare oder keins berichtigt. "
+                "Lernpause abwarten und nochmals ausführen. Betroffen: %', (select count(*) from bb3_p), array_to_string(zurueck, ' | '); end if;\n"
+                "  select count(*) into n_neu_ges from bb3_p where zustand = 'neu';\n")
     t = ersetze(t, 'declare z record;', "declare n_soll_regel int; n_soll_fb int; zw record; ka schule.aufgabe; z record;")
     for sig, (alt_m, neu_m) in vtest_s_soll().items():
         t = ersetze(t, f"to_regprocedure('{sig}'))) <> '{alt_m}'", f"to_regprocedure('{sig}'))) is distinct from '{neu_m}'")

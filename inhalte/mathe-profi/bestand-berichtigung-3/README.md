@@ -38,6 +38,9 @@ für Tests (Einspiel-Paket dann gesperrt außer mit `bb3.ohne_kennnummern = 'ja'
 - **Erwarteter Bericht am Live-Stand:** `neu_eingefuegt` 60, `alte_gesperrt` 60, `regeln_neu` 5 (die fünf Runden-Aufgaben behalten ihre Regel),
   `fehlbilder_neu` 148, `einheiten_geaendert` 12, `zurueckgestellt` [], `sollantworten_richtig` 60, `fehlantworten_gueltig_und_falsch` 148,
   `kennnummern_geprueft` true. Zweiter Lauf: `schon_berichtigt` 60, schreibt nichts.
+- **Alle oder keins (Urteil 1264):** Ein offener Verweis auf eine alte Aufgabe (Mischkarte, laufende Testsitzung, falscher 1. Anlauf ohne Folgeversuch)
+  bricht den ganzen Lauf ab; die Meldung nennt Paar und Verweis. Es gibt keinen Teillauf mehr, `zurueckgestellt` ist immer [].
+- `statement_timeout` 170 s (vorher 120 s), `lock_timeout` 3 s; der Test misst die Dauer des Einspielens am Nachbau.
 
 ## Was das Paket prüft (zusätzlich zu BB1)
 - **Inhaltsprobe je Paar (immer):** Erkennung über Einheit, Vorrat, Lernkarte, Antworttyp, Frage-JSON, Antworten, Lösung (Runden-Aufgaben: Platz);
@@ -55,7 +58,7 @@ für Tests (Einspiel-Paket dann gesperrt außer mit `bb3.ohne_kennnummern = 'ja'
 - `bauen.py` – baut `vorschlag.json` und prüft: Lösung/Stufe/Typ/Antworttyp/Vorrat/Lernkarte wie beim Vorgänger, Nachrechnung mit Brüchen,
   Fehlbilder (≠ Lösung, verschieden, Optionstext = Index, übernehmbar), `pruefen-aufgabentexte.py` (R1, R2, Hinweis H) ohne Treffer,
   verbotene Wörter je Paar (`weg`), alter Text genau einmal im Bestand, neue Frage nirgends. `--woerter` listet neue Wörter je Paar (Lesehilfe).
-- `kennnummern.json` – die 60 Kennnummern (jetzt alle `null`).
+- `kennnummern.json` – die 60 live gelesenen Kennnummern (eingetragen).
 - `vorschlag.json`, `abbildung.json` (BB3-… → endgültige Kennung, Platz, Vorgänger, Gruppe), `kennnummern_lesen.sql`.
 - Paket: `tools/bestand_berichtigung3_sql.py` (importiert `tools/bestand_berichtigung1_sql.py`, ändert sie nicht),
   `tools/tests/aus/bestand_berichtigung3_probe.sql` und `…_einspielen.sql`, Test `tools/tests/bestand_berichtigung3_test.py`.
@@ -144,7 +147,28 @@ Alle in den Auftrag aufgenommenen echten Mängel der Gruppe A und B ließen sich
 Nicht aufgenommen, weil der Einspielstand unklar ist: **R15-V189** („Tiefenwinkel“, Befund bestätigt) – Runde 15 ist laut
 `rollend-15/einspielen.md` vielleicht noch nicht eingespielt; erst klären.
 
+## Nachbesserung nach Urteil 1264
+Lösung, Stufe, Typ, Vorrat, Antworttyp, Kennung und Platz sind bei allen Paaren unverändert.
+- BB3-01…07, 20…24: Die Frage fragt jetzt, für welche Zahl der Nenner (bzw. einer der Nenner) 0 wird, statt was „ausgeschlossen“ ist. Bei 07 geht es
+  um die Definitionsmenge der Gleichung, bei 24 darum, was man in den Term nicht einsetzen darf (Optionen angepasst). Bei 23 ist das Fehlbild −2
+  „die Tiefe 2 mit Minus als vermeintliche Nullstelle“. Bei 12, 13 und 15 nennt der Lösungsweg die Definitionsmenge der Gleichung.
+- 29, 35: „Anteil aller Kapitel“. 30–32, 34, 36–39, 06, 23: gleichmäßiges Pumpen bzw. Zufließen genannt. 36–38 fragen nach dem gemeinsamen
+  Anteil pro Stunde (als Rate), 39 nennt gleich große Becken.
+- 26, 34: „kleinste positive ganze Zahl, die durch 4 und durch 6 teilbar ist“ (in Hinweis, Lösungsweg und Fehlbild). 27: „Gib den Nenner ausmultipliziert an.“
+- 44: Fehlbild 36x = „Nenner x weggelassen“; die richtige Option sagt „für jedes positive x“.
+- 49, 50: Statt „Armlänge“ heißt es „Abstand des Daumens von der Linie zwischen den Augen“; gefragt ist die Entfernung vom Daumen.
+- 53: „Bis zu welcher Zeit liegt der Läufer vorne? Die Lösung hat die Form 0 < x < □.“ Der Lösungsweg behandelt beide Abschnitte (vor und nach
+  dem Start des Radfahrers). Der Antworttyp ist Zahl, eine Schablone gibt es nicht; die Ungleichung bleibt der Gegenstand der Karte grafisch.
+- 58: Die Reihenfolge der Produkte ist erklärt; Fehlbild 8 = „2 · 4 statt 2 · 3“.
+- Feinschliff:
+  - 47: Option 4 ist jetzt „4 · x = 28“, so haben die drei falschen Optionen drei verschiedene Lösungen (32, −112, 7).
+  - 57: Der Merksatz gilt nur für diesen Schritt.
+  - 54: Das Fehlbild 8 sagt, dass die Kante nach hinten verkürzt wird.
+  - 19: neutraler Hinweis.
+  - 40–42, 45: „ein Sechstel/die Hälfte/ein Drittel/ein Viertel“ gestrichen, damit die Rechnung mit Bruchtermen nötig ist.
+
 ## Teil 2 (nicht in diesem Paket)
+- **Grafik ergänzen:** BB3-17, 18, 19 und 53 gehören zu grafischen Etappen und sind ohne Grafik rein algebraisch lösbar.
 - **A, „Betrag“ nur in Hinweis/Lösungsweg:** zahlen.rechengesetze [236] und 36 weitere (Liste in `lesepruefung-bestand-1.md`, Abschnitt 3).
 - **A, alle Grenzfälle** aus `lesepruefung-bestand-1.md` (u. a. gleichungen.bruch [45] + 20, [58], [48] + 11, terme.bruchterme [38] + 12,
   [101] + 10, [267] „Kehrwert“ + 5, zahlen.potenzen_basis „Betrag“ im Lösungsweg [195] + 9, zahlen.natuerlich „Quersumme“ [23] + 7).

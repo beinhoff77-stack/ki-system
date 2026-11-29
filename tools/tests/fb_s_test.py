@@ -22,6 +22,7 @@ import fb_nachbau as NB  # noqa: E402
 import regelbezug_sql_test as T  # noqa: E402
 
 AUS = WURZEL / 'tools/tests/aus'
+IN_ARBEIT = ('vtest_s_', 'vtest_w1_')   # Pakete von Schritten in Arbeit (nicht eingespielt): eigene Tests vtest_s_test.py, vtest_w1_test.py
 W = 'schule.wdh_aufgabe_waehlen(bigint, bigint, text, boolean)'
 M = 'schule.mischkarten(bigint, bigint, integer)'
 
@@ -53,10 +54,13 @@ def teil1():
     namen = subprocess.run(['git', 'ls-tree', '--name-only', 'origin/lernen-app', 'tools/tests/aus/'], capture_output=True, text=True, cwd=str(WURZEL), check=True).stdout.split()
     assert len(namen) >= 40
     for n in namen:
+        if Path(n).name.startswith(IN_ARBEIT): continue
         alt = subprocess.run(['git', 'show', f'origin/lernen-app:{n}'], capture_output=True, cwd=str(WURZEL), check=True).stdout
         assert hashlib.md5((WURZEL / n).read_bytes()).hexdigest() == hashlib.md5(alt).hexdigest(), n
     neu = sorted(p.name for p in AUS.iterdir())
-    assert sorted(set(neu) - {Path(n).name for n in namen}) == ['fb_s_einspielen.sql', 'fb_s_probe.sql'], neu
+    # FB-S ist inzwischen im Arbeitsstand: seine Pakete liegen dort; neue Dateien gibt es nur von Schritten in Arbeit (eigene Tests)
+    assert {'fb_s_einspielen.sql', 'fb_s_probe.sql'} <= {Path(n).name for n in namen}, 'FB-S-Pakete im Arbeitsstand'
+    assert all(x.startswith(IN_ARBEIT) for x in set(neu) - {Path(n).name for n in namen}), sorted(set(neu) - {Path(n).name for n in namen})
     # öffentliches Repo: keine Namen, keine Schlüssel
     alles = einsp + probe + (WURZEL / 'tools/tests/fb_einspielen.py').read_text(encoding='utf-8') + (WURZEL / 'tools/tests/fb_nachbau.py').read_text(encoding='utf-8')
     assert not re.search(r'(?i)(eyJ[a-z0-9]{20}|sk-[a-z0-9]{20}|service_role)', alles)

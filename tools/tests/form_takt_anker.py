@@ -263,7 +263,9 @@ def finde(stand, sig):
 
 def main():
     import sys
-    stand = rekonstruieren(None)
+    # Stand VOR FT-S (die Anker gelten für die Fassung, auf die FT-S eingespielt wurde; spätere Schritte wie TEMPO-S1, FB-S, VTEST-S ändern
+    # etappen_stand/wdh_aufgabe_waehlen danach mit eigenen md5-Zuständen – sonst meldete der Test sie fälschlich als „nicht im alten Zustand“)
+    stand = rekonstruieren(None, bis=FT.name)
     plan = plan_lesen()
     if '--json' in sys.argv:
         import json

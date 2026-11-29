@@ -82,6 +82,7 @@ begin
   return new;
 end $$;
 create trigger versuch_karte after insert on schule.versuch for each row execute function schule.versuch_karte();
-revoke all on function schule.test_starten_intern(bigint, jsonb), schule.etappen_stand(bigint, bigint), schule.karte_landet(schule.karte_stand) from public;
+revoke all on function schule.test_starten_intern(bigint, jsonb), schule.etappen_stand(bigint, bigint), schule.karte_landet(schule.karte_stand),
+  schule.nachtest_auswahl(bigint, bigint, text, integer), schule.nachtest_stand(bigint, bigint) from public;
 grant execute on function schule.etappen_stand(bigint, bigint) to authenticated;
 """

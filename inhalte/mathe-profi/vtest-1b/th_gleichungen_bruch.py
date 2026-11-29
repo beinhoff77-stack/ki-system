@@ -255,7 +255,7 @@ neu(T, "ueber_kreuz", "sicherung", "mehrschritt", W(
 # ───────── scheinloesung ─────────
 # Test (Stufe 3): die gekürzte Gleichung verbietet 0 nicht mehr, 0 kann als Kandidat herauskommen
 neu(T, "scheinloesung", "test", "parameter", L(
-    "In der Gleichung (x² + 4x)/(x² − 4x) = k stehen x und k für Bruchzahlen. Für fast alle Zahlen k hat die Gleichung genau eine Lösung. "
+    "In der Gleichung (x² + 4x)/(x² − 4x) = k stehen x und k für Bruchzahlen (auch negativ, ganz oder 0). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. "
     "Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
     "keine Lösung für k = □ und k = □", [-1, 1], ["-1", "1"],
     (lambda ks: ks if len(ks) == 2 else [None, None])([k for k in range(-6, 7) if loesungen_q("(x*x+4*x)/(x*x-4*x)", f"F({k})", nenner=range(1, 8)) == []]),
@@ -314,7 +314,7 @@ neu(T, "scheinloesung", "sicherung", "fehler", L(
     form="fehler_detektiv", lp=LP, idee="probe_am_falschen_ort")
 # Sicherung 2 (Stufe 2): Darstellungswechsel – die beiden Seiten als Graphen; Differenz konstant, kein Schnittpunkt
 neu(T, "scheinloesung", "sicherung", "darstellung", W(
-    "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) stehen x und c für Bruchzahlen; c kann jede Bruchzahl sein. Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. "
+    "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) stehen x und c für Bruchzahlen (auch negativ, ganz oder 0); c kann jede Bruchzahl sein. Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. "
     "Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?",
     "die Bedingung x ≠ −2 und x ≠ 0",
     [("die Zahlen −2 und 0 als zusätzliche Lösungen",

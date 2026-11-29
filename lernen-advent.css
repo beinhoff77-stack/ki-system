@@ -1,4 +1,4 @@
-/* Adventskalender und Weihnachts-Ebene der Reisekarte (Entwurf 2, inhalte/design/advent/entwurf2).
+/* Adventskalender und Rahmenschmuck der Reisekarte (Entwurf 2, inhalte/design/advent/entwurf2).
    Wird nur im Advent-Fenster (1.12.–6.1.) bzw. auf den Advent-Seiten nachgeladen (lernAdventLaden in lernen.js).
    Grafik-Ebenen: pointer-events none, aria-hidden. Bewegung nur mit .lr-adv-bewegt und ohne „Bewegung reduzieren“. */
 
@@ -410,22 +410,12 @@ a.karte2.gs-link { display: block; text-decoration: none; }
 .adv-el-fuss .primary { flex: 1; }
 .adv-prot { font-size: 13.5px; } .adv-prot li { margin: 4px 0; } .adv-prot summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; padding: 0 16px; }
 
-/* ================= Reisekarte: Weihnachts-Ebene „Winternacht“ ================= */
-.rk-fest-unter, .rk-fest-unter *, .rk-fest, .rk-fest *, .rk-fest-rand, .rk-fest-rand * { pointer-events: none !important; }
-.rk-fest { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; z-index: 1; transform-origin: 0 0; will-change: transform; }
-.rk-fest-rand { position: absolute; inset: 0; overflow: hidden; z-index: 1; will-change: transform; } /* eigene Ebene: beim Ziehen der Karte nicht neu gezeichnet */
-.rk-fest-rand > svg, .rk-fest-rand > canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
-.rk-fest-rand > svg.rkf-bahn-svg { width: 1px; height: 1px; visibility: hidden; }
-.rk-fest-rand > svg.rkf-schlitten { width: auto; height: auto; will-change: transform; transform-origin: center; }
-@media (prefers-reduced-motion: no-preference) {
-  .lr-adv-bewegt .rk-fest-rand .rkf-glanz { animation: advFkGlanz 2.8s ease-in-out infinite; will-change: opacity; }
-  .lr-adv-bewegt .rk-fest-rand .rkf-glanz.fk1 { animation-delay: -.93s; } .lr-adv-bewegt .rk-fest-rand .rkf-glanz.fk2 { animation-delay: -1.87s; }
-  /* Nordlicht und Stern-Halo liegen in der Karten-SVG: still (eine Animation dort zeichnete die ganze Karte in jedem Bild neu) */
-  .lr-adv-bewegt .rk-fest .feuerwerk { animation: advKnall 2.4s ease-out 3 both; transform-box: fill-box; transform-origin: center; }
-  .lr-adv-bewegt .rk-fest .feuerwerk.f1 { animation-delay: .6s; } .lr-adv-bewegt .rk-fest .feuerwerk.f2 { animation-delay: 1.2s; }
-}
-@keyframes advFkGlanz { 50% { opacity: .35; } }
-@keyframes advKnall { 0% { opacity: 0; transform: scale(.2); } 20% { opacity: 1; } 70% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
+/* ================= Reisekarte: Rahmenschmuck (fest am Kartenrahmen) ================= */
+/* EIN stehendes Bild über dem Kartenbild, außerhalb des gezoomten SVG: zieht und zoomt nicht mit, fängt keine Tipps ab, ohne Animation.
+   Eigene Ebene (will-change), damit es beim Ziehen der Karte nicht neu gemalt wird. */
+.rk-fest-rand, .rk-fest-rand * { pointer-events: none !important; }
+.rk-fest-rand { position: absolute; left: 0; right: 0; top: 0; height: 48px; overflow: hidden; z-index: 1; will-change: transform; } /* nur ein Streifen oben (Höhe aus lernen-advent.js) */
+.rk-fest-rand > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
 /* Schneehaube auf „Gerade dran“, Mütze am Jugendwort-Schild – reine Grafik */
 .lr-fest .rk-schwebe-karte { position: relative; }
 /* Feinschliff: Haube nur 3 px über der Kante – die Quellenzeile endet 4 px über der Karte („Karte: Natural Earth …“ bleibt frei) */

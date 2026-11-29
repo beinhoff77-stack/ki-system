@@ -2397,13 +2397,13 @@ function lernRkGrundText(f, laender) {
 }
 
 let lernRkStadtLesen = null; // TEMPO: letzter Abruf „Bordkarten der Stadt“ (für das Neuzeichnen nach dem Merkheft)
-// ---------- Advent: Kalender mit Türchen und Weihnachts-Ebene der Reisekarte (inhalte/design/advent) ----------
+// ---------- Advent: Kalender mit Türchen und Rahmenschmuck der Reisekarte (inhalte/design/advent) ----------
 // EIN Schalter, EIN Datumsfenster: sichtbar vom 1.12. bis einschließlich 6.1. (Ortsdatum des Geräts, dieselben Grenzen wie der Kalender des Servers).
 // Außerhalb läuft kein Advent-Code und es gibt keinen zusätzlichen Abruf. Prüfen/Abschalten: localStorage „lern.advent“ = „an“ | „aus“.
 // Grafik, Motive, Ansichten und CSS liegen in lernen-advent.js / lernen-advent.css – nachgeladen nur im Fenster bzw. auf den Advent-Seiten.
 // Server (ADVENT-S, inhalte/design/advent/server.md): schule_advent_*; fehlt er („Unbekannte Aktion“) oder ist er aus („nicht_aktiv“), zeigt die App nichts.
-const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, qualitaet: 'auto', karte: 'test' }; // tausch: Kind-Bedienung der Tauschkarte (nur wenn der Server tausch.aktiv meldet); qualitaet: Kartenebene 'auto' | 'voll' | 'still' | 'aus' (lernen-advent.js, festQualitaet)
-// karte: Weihnachts-Ebene der Reisekarte (Dekoration) – true für alle, false gar nicht, 'test' nur für Testkinder (Auslieferung vorerst, Urteil 1246/4);
+const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, karte: 'test' }; // tausch: Kind-Bedienung der Tauschkarte (nur wenn der Server tausch.aktiv meldet)
+// karte: Rahmenschmuck der Reisekarte (Dekoration, fest am Kartenrahmen; Zusatz „Rahmenschmuck“ – ersetzt die mitlaufende Ebene und ihre Qualitätsstufen) – true für alle, false gar nicht, 'test' nur für Testkinder (Auslieferung vorerst, Urteil 1246/4);
 // unabhängig vom Server-Schalter (Kalender/Türchen/Gutscheine bleiben; Urteil 1241/3)
 // Urteil 1246/4, 1261/1: karte true | false | 'test'. Der AUSGELIEFERTE Wert ist die Obergrenze: true = alle, 'test' = nur Kinder mit ist_test === true,
 // false = niemand. Das Gerät kann nur einschränken (localStorage „lern.advent.karte“ = „aus“), nie erweitern; andere Werte werden ignoriert.
@@ -2413,8 +2413,6 @@ function lernFestKarte(kind) {
   try { if (localStorage.getItem('lern.advent.karte') === 'aus') return false; } catch { /* egal */ }
   return true;
 }
-// Stufe „aus“ der Qualität (Schalter oder heute auf diesem Gerät gemessen): die Ebene wird gar nicht erst angelegt
-function lernFestAus() { try { const q = localStorage.getItem('lern.advent.qualitaet') || LERN_ADVENT.qualitaet; return q === 'aus' || (q === 'auto' && localStorage.getItem('lern.advent.aus') === lernAdventTag()); } catch { return false; } }
 function lernAdventFenster(d = new Date()) {
   let s = null; try { s = localStorage.getItem('lern.advent'); } catch { /* egal */ }
   if (s === 'aus') return false; if (s === 'an') return true;
@@ -2574,13 +2572,12 @@ function lernReisekarte(d, karte, start) {
   // Barrierefreiheit: Gruppe statt Bild – die Pins darin sind einzeln bedienbare Knöpfe (role=img würde sie verschlucken)
   const svg = s('svg', { class: 'rk-svg', role: 'group', 'aria-label': 'Reisekarte' });
   const ebenen = { meer: s('g'), land: s('g', { class: 'rk-laender' }), kette: s('g', { class: 'rk-kette' }), route: s('g', { class: 'rk-routen' }), oben: s('g', { class: 'rk-oben' }) };
-  // Advent: Weihnachts-Ebene „Winternacht“ (nur Grafik, fängt keine Tipps ab) – Tönung/Nordlicht UNTER Routen, Pins und Namen; Mützen, Stern, Stiefel, Feuerwerk
-  // darüber; Lichterkette, Schneehaube, Schnee und Schlitten als feste Ebene am Kartenrand. Gezeichnet in lernen-advent.js (lernFestZeichnen).
-  const fest = lernFestKarte(kind) && lernAdventFenster() && lernNeu(kind) && !lernFestAus() ? { unter: s('g', { class: 'rk-fest-unter', 'pointer-events': 'none', 'aria-hidden': 'true' }), oben: s('svg', { class: 'rk-fest', 'aria-hidden': 'true', focusable: 'false' }),
-    rand: el('div', { class: 'rk-fest-rand', 'aria-hidden': 'true' }), nacht: lernGestaltung(kind) === 'nacht' } : null;
+  // Advent: Rahmenschmuck (nur Grafik, fängt keine Tipps ab) – EIN stehendes Bild fest am Kartenrahmen, außerhalb des gezoomten Inhalts:
+  // bewegt sich beim Ziehen und Zoomen nicht mit. Gezeichnet in lernen-advent.js (lernFestZeichnen), nur bei neuer Lage (festZeichnen).
+  const fest = lernFestKarte(kind) && lernAdventFenster() && lernNeu(kind) ? { rand: el('div', { class: 'rk-fest-rand', 'aria-hidden': 'true' }), nacht: lernGestaltung(kind) === 'nacht' } : null;
   svg.append(s('defs', {}, s('pattern', { id: 'rk-schraffur', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, s('rect', { width: 6, height: 6, class: 'rk-schr-g' }), s('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'rk-schr-l' })),
-    s('clipPath', { id: 'rk-kreis', clipPathUnits: 'objectBoundingBox' }, s('circle', { cx: 0.5, cy: 0.5, r: 0.5 }))), ebenen.meer, ebenen.land, fest?.unter, ebenen.kette, ebenen.route, ebenen.oben);
-  const rahmen = el('div', { class: 'rk-rahmen' }, svg, fest?.oben, fest?.rand); // Mützen & Co. als eigene Ebene über den Pins (beim Ziehen nur verschoben, nicht neu gezeichnet)
+    s('clipPath', { id: 'rk-kreis', clipPathUnits: 'objectBoundingBox' }, s('circle', { cx: 0.5, cy: 0.5, r: 0.5 }))), ebenen.meer, ebenen.land, ebenen.kette, ebenen.route, ebenen.oben);
+  const rahmen = el('div', { class: 'rk-rahmen' }, svg, fest?.rand); // Rahmenschmuck über dem Kartenbild, nicht im gezoomten SVG
   const pfad = el('nav', { class: 'rk-pfad', 'aria-label': 'Ebene der Karte' });
   const blatt = el('section', { class: 'rk-blatt', 'aria-live': 'polite', hidden: true });
   const seite = el('aside', { class: 'rk-seite' });
@@ -2689,7 +2686,7 @@ function lernReisekarte(d, karte, start) {
   const jwUeber = () => { const jw = schwebe.querySelector('.lr-jw-ecke'); if (!jw) return 0; const j = jw.getBoundingClientRect(), k0 = schwebe.getBoundingClientRect();
     quelle.style.bottom = `${Math.round(unten())}px`; const q = quelle.getBoundingClientRect();
     return j.width && j.left < q.right + 4 && j.top < q.bottom ? Math.ceil(Math.max(0, k0.top - j.top)) + 2 : 0; };
-  function setzeVb(vb) { z.vb = vb; svg.setAttribute('viewBox', vb.map((v) => v.toFixed(1)).join(' ')); fest?.vb?.(vb, groesse()[0]); } // Advent: Tönung bleibt am Kartenrand
+  function setzeVb(vb) { z.vb = vb; svg.setAttribute('viewBox', vb.map((v) => v.toFixed(1)).join(' ')); }
   function passeAn(box, rand = 0.12) {
     const [W, H] = groesse(); const u = unten(); const hNutz = Math.max(120, H - u);
     let [x0, y0, x1, y1] = box; const bw = Math.max(20, x1 - x0) * (1 + 2 * rand), bh = Math.max(20, y1 - y0) * (1 + 2 * rand);
@@ -2811,7 +2808,7 @@ function lernReisekarte(d, karte, start) {
         pin.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(pin); }
       // hier bist du
       if (dranStadt) ebenen.oben.append(gr(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite), s('circle', { r: 10, class: 'rk-puls' }), s('circle', { r: 5, class: 'rk-hier' })));
-      uniPlatz(); if (festAn()) festZeichnen({ W, H, k, belegt, koepfe: [], pins: [], hier: dranStadt ? bild(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite)) : null, route: [] }); return;
+      uniPlatz(); festZeichnen(W, H); return;
     }
     // Kontinent und Land: Flaggen-Pins (Kopf = Flagge, Spitze = Hauptstadt bzw. Hauptort des Landesteils)
     // S2 (Prüfung RK-App 2, Abschnitt 2): Vorrang beim Beschriften, vier Lagen je Schild, kein Platz → Schild weglassen (Pin bleibt),
@@ -2929,21 +2926,19 @@ function lernReisekarte(d, karte, start) {
         nx ? el('button', { type: 'button', class: 'rk-weiter-hinweis', onclick: () => { z.kont = nx.kontinent_id; geheLand(lernRkSchl(nx)); } }, `Teil ${nx.teil} geht weiter in ${nx.land} ›`) : null);
     } else lernErsetze(hinweis);
     uniPlatz();
-    if (festAn()) { // Advent: Pins (Kopfmitte am Bildschirm), Route der Länder bzw. Städte, Belegung der Beschriftungen – für Mützen, Stern, Schlitten, Stiefel, Feuerwerk
-      const fp = pins.filter((x) => !(z.ebene === 'land' && x.g.id === z.land)).map((x) => { const zst = x.f ? lernRkZustand(x.f, nst) : null;
-        return { id: x.g.id, x: x.q[0] + x.off[0], y: x.q[1] - x.h + x.off[1], r: x.r, spitze: x.q, f: !!x.f, zst, dran: !!x.f && x.f === dranFlug,
-          abz: !!x.f && (['gold', 'gesch', 'kann', 'zusatz', 'dran'].includes(zst) || (['plan', 'wartet'].includes(zst) && !!x.f.plan_platz)), gelandet: ['gesch', 'gold'].includes(zst) }; });
-      const gs = new Map(D.gebiete.map((g0) => [g0.id, g0]));
-      const route = z.ebene === 'kontinent' ? reihe(z.kont).map((f) => gs.get(lernRkSchl(f))).filter((g0) => g0?.hs).map((g0) => bild(g0.hs.p)).map((q) => [q[0], q[1] - 30]) // Kopfhöhe der Pins
-        : z.ebene === 'land' ? (flugVon(z.kont, z.land)?.staedte || []).slice().sort((a, b) => Number(a.nr) - Number(b.nr)).map((c) => bild(lernKarteProj(D.proj, c.laenge, c.breite))) : [];
-      festZeichnen({ W, H, k, belegt, koepfe, pins: fp, hier: null, route }); }
+    festZeichnen(W, H);
   }
-  // Advent: zeichnen, sobald lernen-advent.js da ist (Fehler: ohne Ebene); Schlüssel der festen Ebenen (Größe, Ecken von Sonne/Knöpfen/Quelle, Höhe „Gerade dran“)
-  function festAn() { return !!fest && !fest.aus && !!window.lernFestZeichnen; } // Urteil 1246/5: nach „aus“ keine Geometrie mehr für die Ebene
-  function festZeichnen(lage) {
-    if (!festAn()) return;
+  // Advent: Rahmenschmuck zeichnen, sobald lernen-advent.js da ist (Fehler: ohne Schmuck). Beim Ziehen/Zoomen ändert sich der Schlüssel nicht –
+  // dann kostet der Schmuck nichts (kein Messen, kein Neuzeichnen). Neu nur bei neuer Größe, Ecke des Regel-Universums, Quellenzeile, Höhe „Gerade dran“, Tag.
+  function festZeichnen(W, H) {
+    if (!fest || !window.lernFestZeichnen) return;
+    // Schlüssel nur aus Werten, die zeichneOben schon hat (kein Messen je Bild: uniSchl enthält Größe und Höhe „Gerade dran“, quelle.style.bottom die Lage der Quellenzeile)
+    // Jugendwort-Schild: neu aufgebaute Karte „Gerade dran“ (neues Element) → Mütze neu setzen (querySelector misst nichts)
+    const jw = wurzel.querySelector('.rk-schwebe-karte .lr-jw-ecke'); if (fest.jwE !== jw) { fest.jwE = jw; fest.schl = null; }
+    const schl = [Math.round(W), Math.round(H), uniSchl, universum.dataset.ecke, quelle.style.bottom, lernAdventTag()].join('|');
+    if (fest.schl === schl) return; fest.schl = schl;
     const kb = rahmen.getBoundingClientRect(); const rel = (e0) => { if (!e0) return null; const r = e0.getBoundingClientRect(); return r.width ? [r.left - kb.left, r.top - kb.top, r.width, r.height] : null; };
-    window.lernFestZeichnen(fest, { ...lage, ebene: z.ebene, ort: `${z.kont}/${z.land}/${z.sel}`, vb: z.vb, uni: rel(universum), zoom: rel(zoomKnoepfe), quelle: rel(quelle), unten: Math.round(unten()), wurzel, tag: new Date() });
+    window.lernFestZeichnen(fest, { W, H, uni: rel(universum), zoom: rel(zoomKnoepfe), quelle: rel(quelle), wurzel, tag: new Date() });
   }
   if (fest) { wurzel.classList.add('lr-fest'); lernAdventLaden().then(() => { if (document.body.contains(wurzel) && z.vb) zeichneOben(); }).catch(() => { fest.rand.remove(); }); }
   const hinweis = el('div', { class: 'rk-hinweis' }); kartenTeil.append(hinweis);

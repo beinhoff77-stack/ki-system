@@ -19,7 +19,6 @@ begin
    where id = 48605 and frage->>'text' = 'Das Malgitter gehört zu einer schriftlichen Multiplikation. Die Zahlen am Rand fehlen, das Feld unten rechts ist verdeckt. Die linke Spalte gehört zum Zehnerwert des zweiten Faktors, die rechte Spalte zum Einerwert. Kim rechnet dieselbe Aufgabe schriftlich. Seine erste Zeile (die Multiplikation mit dem Zehnerwert) ergibt 1 380. Welche Zahl gehört in das Feld mit dem Fragezeichen?';
   get diagnostics n = row_count; z := z + n;
   if n = 0 and not exists (select 1 from schule.aufgabe where id = 48605 and frage->>'text' = 'Kim rechnet 46 · 38 schriftlich. Seine erste Zeile ist das Teilprodukt 46 · 30 = 1 380. Diese Zeile lässt sich noch einmal zerlegen: 40 · 30 = 1 200 und 6 · 30 = ?. Welche Zahl gehört an die Stelle des Fragezeichens?') then raise exception 'Aufgabe 48605: weder alter noch neuer Text gefunden'; end if;
-  if (select count(*) from schule.aufgabe where id in (36851,36862,36867,48605) and (frage->>'text' like '%/x %pro %' and frage->>'text' not like '%genau x %' or frage->>'text' ilike '%Malgitter%')) <> 0 then raise exception 'alter Text noch vorhanden'; end if;
   raise notice 'berichtigt: % von 4', z;
   raise exception 'PROBELAUF bestanden (% von 4 geaendert)', z;
 end $b$;

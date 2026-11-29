@@ -69,19 +69,23 @@ def _hoechstens_eine():
 
 def _aequivalent_fuer_alle_c():
     """Richtige Möglichkeit von „aequivalent_mit_bedingung“: für jedes c gleiche Lösungsmenge; jede falsche scheitert an mindestens einem c."""
-    def aussage(c, verboten):
-        x = F(c - 2, 5)
-        return [] if x in verboten else [x]
-    ok_r = ok_f = True
-    falsch = {(): False, (0,): False, "dazu": False}
+    def kand(c):
+        return F(c - 2, 5)
+    moegl = {
+        "richtig": lambda c: [] if kand(c) in (-2, 0) else [kand(c)],
+        "dazu": lambda c: sorted({kand(c), F(-2), F(0)}),
+        "nur_positiv": lambda c: ([] if kand(c) in (-2, 0) else [kand(c)]) if c > 0 else [kand(c)],
+        "nur_probe": lambda c: [kand(c)],
+    }
+    falsch_scheitert = {k: False for k in moegl if k != "richtig"}
+    ok = True
     for c in range(-12, 13):
         L = loesungen_q("F(4)/(x+2) + F(1)/x", f"F({c})/(x*x+2*x)")
-        ok_r = ok_r and aussage(c, (-2, 0)) == L
-        for v in falsch:
-            erg = sorted(set(aussage(c, ())) | {F(-2), F(0)}) if v == "dazu" else aussage(c, v)
-            if erg != L:
-                falsch[v] = True
-    return ok_r and all(falsch.values())
+        ok = ok and moegl["richtig"](c) == L
+        for k in falsch_scheitert:
+            if moegl[k](c) != L:
+                falsch_scheitert[k] = True
+    return ok and all(falsch_scheitert.values())
 
 
 REGEL[(T, "definitionsmenge")] = REGEL[(T, "scheinloesung")] = "id.algebra.erlaubte_zahlen"
@@ -132,8 +136,8 @@ neu(T, "definitionsmenge", "korrektur", "einkleidung", L(
 neu(T, "definitionsmenge", "sicherung", "begruenden", W(
     "Zwei Bruchgleichungen haben in der Grundmenge ℚ dieselbe Lösungsmenge. Welche Aussage über ihre Definitionsmengen ist richtig?",
     "Sie können verschieden sein, denn 2/x = 2 und 3/(x + 2) = 1 haben beide L = {1}, aber verschiedene Definitionsmengen.",
-    [("Sie sind immer gleich, denn 2/x = 2 und 4/x = 4 haben beide L = {1} und auch dieselbe Definitionsmenge.",
-      "aus einem einzigen passenden Beispiel auf „immer“ geschlossen; 2/x = 2 und 3/(x + 2) = 1 widerlegen das"),
+    [("Sie sind immer gleich, denn die Definitionsmenge ergibt sich aus der Lösungsmenge.",
+      "geglaubt, D folge aus L; D hängt nur von den Nennern ab, 2/x = 2 und 3/(x + 2) = 1 haben dieselbe Lösung und verschiedene D"),
      ("Sie sind nie gleich, denn zu zwei verschiedenen Gleichungen gehören immer verschiedene Nenner.",
       "geglaubt, verschiedene Gleichungen hätten verschiedene Nenner; 2/x = 2 und 4/x = 4 haben dieselbe Definitionsmenge"),
      ("Sie können nur dann verschieden sein, wenn beide Lösungsmengen leer sind, denn sonst legt die Lösung die Nenner fest.",
@@ -197,7 +201,7 @@ neu(T, "ueber_kreuz", "korrektur", "umkehr", L(
          (1, "die Zahlen 35 und 28 voneinander abgezogen statt addiert, also 7x = 7", "7 / 7")]}),
     lp=LP, idee="parameter_keine_loesung")
 # Korrektur 1: rückwärts – nur das Verhältnis der Zähler zählt
-neu(T, "ueber_kreuz", "test", "parameter", Z(
+neu(T, "ueber_kreuz", "sicherung", "parameter", Z(
     "p und q sind beliebige Zahlen mit p ≠ −q. Für welche Zahl a haben die Gleichungen 10/(x − p) = a/(x + q) und 15/(x − p) = 9/(x + q) für jede Wahl von p und q dieselbe Lösung?",
     6, "10 * 9 / 15", _a_fuer_alle_pq(),
     "Über Kreuz wird aus 15/(x − p) = 9/(x + q) die Gleichung 15(x + q) = 9(x − p), geteilt durch 3: 5(x + q) = 3(x − p). Es kommt nur auf das Verhältnis 15 : 9 = 5 : 3 der Zähler an, nicht auf p und q. "
@@ -210,9 +214,9 @@ neu(T, "ueber_kreuz", "test", "parameter", Z(
 neu(T, "ueber_kreuz", "korrektur", "mehrschritt", W(
     "Ali und Bea lösen 3/(x − 2) = 5/(x + 4). Ali multipliziert über Kreuz. Bea nimmt auf beiden Seiten den Kehrwert, erhält (x − 2)/3 = (x + 4)/5 und multipliziert dann beide Seiten mit 15. Welche Aussage über die beiden Wege stimmt?",
     "Beide Wege sind hier erlaubt und führen auf dieselbe Gleichung ohne Brüche, denn kein Zähler ist 0.",
-    [("Beide Wege sind hier erlaubt, führen aber auf verschiedene Lösungen, denn Bea rechnet mit den Kehrwerten weiter.",
+    [("Beide Wege führen auf verschiedene Lösungen, denn Bea rechnet mit den Kehrwerten weiter.",
       "geglaubt, mit Kehrwerten ändere sich die Lösung; Bea erhält 5(x − 2) = 3(x + 4), genau wie Ali"),
-     ("Nur Alis Weg ist erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
+     ("Nur Alis Weg ist hier erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
       "das Kehrwertbilden für verboten gehalten; sind beide Seiten nicht 0, haben auch die Kehrwerte gleiche Werte"),
      ("Nur Beas Weg ist erlaubt, denn über Kreuz darf man nur multiplizieren, wenn beide Nenner gleich sind.",
       "geglaubt, über Kreuz gehe nur bei gleichen Nennern; es geht immer, wenn auf jeder Seite genau ein Bruch steht")],
@@ -222,15 +226,15 @@ neu(T, "ueber_kreuz", "korrektur", "mehrschritt", W(
              and loesungen("F(3)/(x-2)", "F(5)/(x+4)") == [11] == loesungen("(x-2)/F(3)", "(x+4)/F(5)")), pos=3),
     form="zwei_wege", lp=LP, idee="kehrwert_zwei_wege")
 # Sicherung 1 (Stufe 3): immer – manchmal – nie bei (x + a)/(x + b) = (x + c)/(x + d)
-neu(T, "ueber_kreuz", "sicherung", "begruenden", W(
+neu(T, "ueber_kreuz", "test", "begruenden", W(
     "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz (Grundmenge ℚ). Welche Aussage über solche Gleichungen stimmt?",
     "Sie haben nie mehr als eine Lösung, denn über Kreuz fällt x² weg, und die Bedingungen schließen aus, dass 0 = 0 übrig bleibt.",
-    [("Sie haben immer genau eine Lösung, denn bei (x + 1)/(x + 2) = (x + 4)/(x + 3) fällt x² weg, und es bleibt x = −2,5.",
-      "aus einem Beispiel mit genau einer Lösung auf „immer“ geschlossen; bei (x + 1)/(x + 2) = (x + 3)/(x + 4) bleibt 4 = 6, also keine Lösung"),
-     ("Sie haben nie eine Lösung, denn bei (x + 1)/(x + 2) = (x + 3)/(x + 4) bleibt über Kreuz nur 4 = 6 übrig.",
-      "aus einem Beispiel ohne Lösung auf „nie“ geschlossen; (x + 1)/(x + 2) = (x + 4)/(x + 3) hat die Lösung −2,5"),
-     ("Sie können zwei Lösungen haben, denn vor dem Zusammenfassen steht auf beiden Seiten ein x².",
-      "übersehen, dass x² auf beiden Seiten wegfällt; übrig bleibt eine Gleichung ohne x², die höchstens eine Lösung hat")],
+    [("Sie haben immer genau eine Lösung, denn jede Gleichung, in der kein x² mehr steht, hat genau eine Lösung.",
+      "geglaubt, eine Gleichung ohne x² habe stets genau eine Lösung; es kann auch eine falsche Aussage wie 4 = 6 übrig bleiben"),
+     ("Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Glieder mit x immer ganz auf.",
+      "geglaubt, auch die Glieder mit x fielen immer weg; bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5"),
+     ("Sie können zwei Lösungen haben, denn beim Über-Kreuz-Multiplizieren bleibt x² auf einer Seite stehen.",
+      "übersehen, dass x² auf beiden Seiten entsteht und wegfällt; übrig bleibt eine Gleichung ohne x²")],
     "Über Kreuz: (x + a)(x + d) = (x + c)(x + b). Auf beiden Seiten steht x², es fällt weg; übrig bleibt (a + d − b − c) · x = bc − ad, eine Gleichung ohne x². "
     "Sie hat eine Lösung oder keine; unendlich viele Lösungen gäbe es nur, wenn beide Seiten gleich wären, und das schließen a ≠ b, c ≠ d und b ≠ d aus. "
     "Bei (x + 1)/(x + 2) = (x + 3)/(x + 4) wird daraus 4 = 6: keine Lösung. Bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5, also x = −2,5. Damit sind „immer genau eine“ und „nie eine“ widerlegt.",
@@ -249,17 +253,18 @@ neu(T, "ueber_kreuz", "sicherung", "mehrschritt", W(
     form="verfahren_waehlen", lp=LP, idee="wann_direkt_ueber_kreuz")
 # ───────── scheinloesung ─────────
 # Test (Stufe 3): zwei Wege – beim Kürzen fällt die Einschränkung x ≠ 0 weg, 0 wird zur Scheinlösung
-neu(T, "scheinloesung", "test", "transfer", L(
-    "Tim löst die Gleichung (x² + 4x)/(x² − 4x) = −1 (Grundmenge ℚ), indem er zuerst Zähler und Nenner durch x teilt; er erhält (x + 4)/(x − 4) = −1. "
-    "Wie viele Lösungen hat Tims neue Gleichung, wie viele hat die Ausgangsgleichung, und wie viele Zahlen schließt die Definitionsmenge der Ausgangsgleichung aus?",
-    "Tims Gleichung: □ Lösungen; Ausgangsgleichung: □ Lösungen; ausgeschlossen: □ Zahlen", [1, 0, 2], ["1", "1 - 1", "1 + 1"],
-    [len(loesungen_q("(x+4)/(x-4)", "F(-1)")), len(loesungen_q("(x*x+4*x)/(x*x-4*x)", "F(-1)")), len(nullstellen_q("x*x-4*x"))],
-    "Die Ausgangsgleichung hat den Nenner x² − 4x = x(x − 4); er ist für x = 0 und x = 4 null, also schließt D zwei Zahlen aus. Tims Gleichung hat nur noch den Nenner x − 4 und verbietet nur die 4. "
-    "Sie hat eine Lösung: x + 4 = −(x − 4) gibt 2x = 0, also x = 0; Probe 4/(−4) = −1. In der Ausgangsgleichung ist 0 aber verboten, dort stünde 0/0. "
-    "0 ist eine Scheinlösung, entstanden durch das Kürzen, das die Einschränkung x ≠ 0 entfernt. Die Ausgangsgleichung hat keine Lösung.",
-    {0: [(0, "auch in Tims gekürzter Gleichung die 0 für verboten gehalten", "0")],
-     1: [(1, "geglaubt, Kürzen ändere die Lösungsmenge nie, und Tims Lösung 0 übernommen", "1")],
-     2: [(1, "die Definitionsmenge erst nach dem Kürzen bestimmt und nur die 4 ausgeschlossen", "2 - 1")]}),
+neu(T, "scheinloesung", "test", "parameter", L(
+    "In der Gleichung (x² + 4x)/(x² − 4x) = k steht k für eine Zahl (Grundmenge ℚ). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. "
+    "Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
+    "keine Lösung für k = □ und k = □", [-1, 1], ["-1", "1"],
+    (lambda ks: ks if len(ks) == 2 else [None, None])([k for k in range(-6, 7) if loesungen_q("(x*x+4*x)/(x*x-4*x)", f"F({k})", nenner=range(1, 8)) == []]),
+    "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. "
+    "Für k = 1 steht 0 · x = −8 da: kein Kandidat, keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. "
+    "Die 0 ist in der Ausgangsgleichung verboten (dort stünde 0/0) – eine Scheinlösung, die erst durch das Kürzen erlaubt aussieht. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine.",
+    {0: [(0, "k = 0 für unlösbar gehalten; für k = 0 ist aber x = −4 eine Lösung", "0"),
+         (-4, "die Zahl −4 aus dem Zähler x + 4 als Wert für k genommen", "-4")],
+     1: [(4, "die verbotene Zahl 4 als Wert für k genommen", "4"),
+         (0, "weil x = 0 verboten ist, auch k = 0 für unlösbar gehalten", "0")]}),
     lp=LP, idee="kuerzen_scheinloesung")
 # Korrektur 1: rückwärts – Zahl c so wählen, dass eine vorgegebene Zahl Scheinlösung wird
 def _c_fuer(schein):
@@ -303,12 +308,12 @@ neu(T, "scheinloesung", "sicherung", "fehler", L(
 neu(T, "scheinloesung", "sicherung", "darstellung", W(
     "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Welche Aussage ohne Brüche hat für jede Zahl c genau dieselbe Lösungsmenge wie diese Gleichung?",
     "5x + 2 = c, wobei x ≠ −2 und x ≠ 0 gelten muss",
-    [("5x + 2 = c, wobei keine weitere Bedingung gelten muss",
-      "die Bedingungen weggelassen; für c = 2 hätte 5x + 2 = c die Lösung 0, die Bruchgleichung aber keine"),
-     ("5x + 2 = c, wobei nur x ≠ 0 gelten muss",
-      "nur den Nenner x beachtet; für c = −8 hätte die Aussage die Lösung −2, die Bruchgleichung aber keine"),
-     ("5x + 2 = c, wobei auch x = −2 und x = 0 als Lösungen gelten",
-      "die verbotenen Zahlen für zusätzliche Lösungen gehalten; sie sind gerade die Zahlen, die nie Lösung sein können")],
+    [("5x + 2 = c, wobei x = −2 und x = 0 zusätzlich als Lösungen gelten",
+      "die verbotenen Zahlen für zusätzliche Lösungen gehalten; sie sind gerade die Zahlen, die nie Lösung sein können"),
+     ("5x + 2 = c, wobei x ≠ −2 und x ≠ 0 nur bei positivem c gelten muss",
+      "geglaubt, die Bedingungen hingen von c ab; für c = −8 ergäbe sich −2, das aber verboten bleibt"),
+     ("5x + 2 = c, wobei x ≠ −2 und x ≠ 0 nur für die Probe gelten und die Lösungsmenge nie ändern",
+      "die Bedingungen für bloße Probe-Hinweise gehalten; für c = 2 ergäbe sich sonst die verbotene Zahl 0")],
     "Der Hauptnenner ist x² + 2x = x(x + 2); verboten sind −2 und 0. Malnehmen gibt 4x + (x + 2) = c, also 5x + 2 = c. Diese Gleichung allein ist nicht gleichwertig: "
     "Für c = 2 liefert sie x = 0, für c = −8 liefert sie x = −2, beides verbotene Zahlen. Gleichwertig für jedes c ist nur „5x + 2 = c, wobei x ≠ −2 und x ≠ 0“: Die Bedingungen aus D gehören zur umgeformten Gleichung dazu.",
     lambda: _aequivalent_fuer_alle_c(), pos=1),
@@ -327,7 +332,7 @@ neu(T, "verhaeltnis", "test", "transfer", Z(
     lp=LP, idee="mischung_aus_mischungen")
 # Korrektur 1: Modellwahl – additiv (Alter) oder multiplikativ (Rezept)
 neu(T, "verhaeltnis", "korrektur", "einkleidung", L(
-    "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker. In beiden Fällen stehen die Zahlen im Verhältnis 2 : 3. "
+    "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. In beiden Fällen stehen die Zahlen im Verhältnis 2 : 3. "
     "Wie alt ist der Bruder, wenn Mia 10 Jahre alt ist, und wie viele Esslöffel Zucker braucht man für einen solchen Kuchen für 10 Personen?",
     "Bruder: □ Jahre; Zucker: □ Esslöffel", [13, 15], ["10 + 3", "10 * 9 / 6"], ["9 + 4", "9 * 10 / 6"],
     "Beim Alter kommt bei beiden in derselben Zeit gleich viel dazu: Mia wird 4 Jahre älter, ihr Bruder auch; er ist dann 13. Der Unterschied von 3 Jahren bleibt, das Verhältnis ändert sich (10 : 13 statt 2 : 3). "

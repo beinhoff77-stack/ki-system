@@ -25,7 +25,7 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `bruch.prozent` | `verstehen` | 1 | 3 | 3 | 4 / 3 | 3 / 2 / 2 | begruenden 1, darstellung 1, einkleidung 1, fehler 1, transfer 1, umkehr 2 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `gleichungen.bruch` | `definitionsmenge` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, einkleidung 1, transfer 1, umkehr 1 | ohne 2, bruecke 2, umkehren 1 |
 | `gleichungen.bruch` | `ueber_kreuz` | 1 | 2 | 2 | 3 / 2 | 1 / 3 / 1 | begruenden 1, mehrschritt 2, parameter 1, umkehr 1 | ohne 2, umkehren 1, verfahren_waehlen 1, zwei_wege 1 |
-| `gleichungen.bruch` | `scheinloesung` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | darstellung 1, einkleidung 1, fehler 1, transfer 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
+| `gleichungen.bruch` | `scheinloesung` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | darstellung 1, einkleidung 1, fehler 1, parameter 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `gleichungen.bruch` | `verhaeltnis` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 2, einkleidung 1, transfer 1 | ohne 2, bruecke 3 |
 | `terme.potenzgesetze` | `negativer_exponent` | 1 | 3 | 3 | 4 / 3 | 3 / 2 / 2 | begruenden 1, darstellung 2, parameter 1, transfer 1, umkehr 2 | ohne 6, bruecke 1 |
 | `terme.potenzgesetze` | `fehler_finden` | 1 | 3 | 3 | 4 / 3 | 1 / 4 / 2 | begruenden 1, darstellung 1, fehler 2, mehrschritt 1, umkehr 2 | ohne 3, fehler_detektiv 3, zwei_wege 1 |
@@ -45,12 +45,12 @@ Typen insgesamt:
 |---|---|---|
 | darstellung | 28 | 25 % |
 | umkehr | 25 | 23 % |
-| transfer | 15 | 14 % |
+| transfer | 14 | 13 % |
 | fehler | 14 | 13 % |
 | begruenden | 12 | 11 % |
 | mehrschritt | 6 | 5 % |
 | einkleidung | 5 | 5 % |
-| parameter | 3 | 3 % |
+| parameter | 4 | 4 % |
 | rueckwaerts | 3 | 3 % |
 
 Formen insgesamt:
@@ -74,7 +74,7 @@ Formen insgesamt:
 | `zahlen.potenzen_zehner` | VT1B-056 bis VT1B-083 | 28 |
 | `messen.flaechen_vielecke` | VT1B-084 bis VT1B-111 | 28 |
 
-Fehlbilder: 398 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 399 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

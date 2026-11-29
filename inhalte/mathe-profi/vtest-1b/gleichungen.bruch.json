@@ -235,10 +235,10 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Sie sind immer gleich, denn 2/x = 2 und 4/x = 4 haben beide L = {1} und auch dieselbe Definitionsmenge.",
+     "antwort": "Sie sind immer gleich, denn die Definitionsmenge ergibt sich aus der Lösungsmenge.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "aus einem einzigen passenden Beispiel auf „immer“ geschlossen; 2/x = 2 und 3/(x + 2) = 1 widerlegen das"
+     "beschreibung": "geglaubt, D folge aus L; D hängt nur von den Nennern ab, 2/x = 2 und 3/(x + 2) = 1 haben dieselbe Lösung und verschiedene D"
     },
     {
      "index": 2,
@@ -267,7 +267,7 @@
      "text": "Zwei Bruchgleichungen haben in der Grundmenge ℚ dieselbe Lösungsmenge. Welche Aussage über ihre Definitionsmengen ist richtig?"
     },
     "a": [
-     "Sie sind immer gleich, denn 2/x = 2 und 4/x = 4 haben beide L = {1} und auch dieselbe Definitionsmenge.",
+     "Sie sind immer gleich, denn die Definitionsmenge ergibt sich aus der Lösungsmenge.",
      "Sie können verschieden sein, denn 2/x = 2 und 3/(x + 2) = 1 haben beide L = {1}, aber verschiedene Definitionsmengen.",
      "Sie sind nie gleich, denn zu zwei verschiedenen Gleichungen gehören immer verschiedene Nenner.",
      "Sie können nur dann verschieden sein, wenn beide Lösungsmengen leer sind, denn sonst legt die Lösung die Nenner fest."
@@ -352,36 +352,36 @@
    "thema": "gleichungen.bruch",
    "lernkarte": "ueber_kreuz",
    "pool": "test",
-   "typ": "parameter",
-   "form": "umkehren",
+   "typ": "begruenden",
+   "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
-   "idee": "zaehlerverhaeltnis_rueckwaerts",
-   "antwortform": "zahl",
-   "loesung_rechnung": "10 * 9 / 15",
+   "idee": "x_quadrat_faellt_weg",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
    "fehlbilder": [
     {
-     "antwort": 4,
-     "rechnung": "9 - 5",
+     "index": 1,
+     "antwort": "Sie haben immer genau eine Lösung, denn jede Gleichung, in der kein x² mehr steht, hat genau eine Lösung.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "additiv gedacht: von 15 auf 10 sind es 5 weniger, also auch 9 − 5"
+     "beschreibung": "geglaubt, eine Gleichung ohne x² habe stets genau eine Lösung; es kann auch eine falsche Aussage wie 4 = 6 übrig bleiben"
     },
     {
-     "antwort": 9,
-     "rechnung": "9",
+     "index": 2,
+     "antwort": "Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Glieder mit x immer ganz auf.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahl 9 einfach übernommen"
+     "beschreibung": "geglaubt, auch die Glieder mit x fielen immer weg; bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5"
     },
     {
-     "antwort": 13.5,
-     "rechnung": "9 * 15 / 10",
+     "index": 3,
+     "antwort": "Sie können zwei Lösungen haben, denn beim Über-Kreuz-Multiplizieren bleibt x² auf einer Seite stehen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Verhältnis falsch herum angesetzt: 9 · 15 : 10"
+     "beschreibung": "übersehen, dass x² auf beiden Seiten entsteht und wegfällt; übrig bleibt eine Gleichung ohne x²"
     }
    ],
    "regel": "rr.waage",
@@ -391,16 +391,21 @@
     "t": "ueber_kreuz",
     "p": "test",
     "s": 3,
-    "g": "parameter",
-    "y": "zahl",
+    "g": "begruenden",
+    "y": "auswahl",
     "f": {
-     "text": "p und q sind beliebige Zahlen mit p ≠ −q. Für welche Zahl a haben die Gleichungen 10/(x − p) = a/(x + q) und 15/(x − p) = 9/(x + q) für jede Wahl von p und q dieselbe Lösung?"
+     "text": "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz (Grundmenge ℚ). Welche Aussage über solche Gleichungen stimmt?"
     },
+    "a": [
+     "Sie haben nie mehr als eine Lösung, denn über Kreuz fällt x² weg, und die Bedingungen schließen aus, dass 0 = 0 übrig bleibt.",
+     "Sie haben immer genau eine Lösung, denn jede Gleichung, in der kein x² mehr steht, hat genau eine Lösung.",
+     "Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Glieder mit x immer ganz auf.",
+     "Sie können zwei Lösungen haben, denn beim Über-Kreuz-Multiplizieren bleibt x² auf einer Seite stehen."
+    ],
     "o": {
-     "wert": 6
+     "index": 0
     },
-    "c": "10 * 9 / 15",
-    "w": "Über Kreuz wird aus 15/(x − p) = 9/(x + q) die Gleichung 15(x + q) = 9(x − p), geteilt durch 3: 5(x + q) = 3(x − p). Es kommt nur auf das Verhältnis 15 : 9 = 5 : 3 der Zähler an, nicht auf p und q. Dieselbe Gleichung entsteht aus 10/(x − p) = a/(x + q) genau dann, wenn 10 : a = 5 : 3 ist, also a = 6. Ausrechnen geht hier nicht, weil p und q nicht bekannt sind. Probe mit p = 3, q = 2: Beide Gleichungen haben die Lösung x = −9,5."
+    "w": "Über Kreuz: (x + a)(x + d) = (x + c)(x + b). Auf beiden Seiten steht x², es fällt weg; übrig bleibt (a + d − b − c) · x = bc − ad, eine Gleichung ohne x². Sie hat eine Lösung oder keine; unendlich viele Lösungen gäbe es nur, wenn beide Seiten gleich wären, und das schließen a ≠ b, c ≠ d und b ≠ d aus. Bei (x + 1)/(x + 2) = (x + 3)/(x + 4) wird daraus 4 = 6: keine Lösung. Bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5, also x = −2,5. Damit sind „immer genau eine“ und „nie eine“ widerlegt."
    }
   },
   {
@@ -497,14 +502,14 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Beide Wege sind hier erlaubt, führen aber auf verschiedene Lösungen, denn Bea rechnet mit den Kehrwerten weiter.",
+     "antwort": "Beide Wege führen auf verschiedene Lösungen, denn Bea rechnet mit den Kehrwerten weiter.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "geglaubt, mit Kehrwerten ändere sich die Lösung; Bea erhält 5(x − 2) = 3(x + 4), genau wie Ali"
     },
     {
      "index": 1,
-     "antwort": "Nur Alis Weg ist erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
+     "antwort": "Nur Alis Weg ist hier erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "das Kehrwertbilden für verboten gehalten; sind beide Seiten nicht 0, haben auch die Kehrwerte gleiche Werte"
@@ -529,8 +534,8 @@
      "text": "Ali und Bea lösen 3/(x − 2) = 5/(x + 4). Ali multipliziert über Kreuz. Bea nimmt auf beiden Seiten den Kehrwert, erhält (x − 2)/3 = (x + 4)/5 und multipliziert dann beide Seiten mit 15. Welche Aussage über die beiden Wege stimmt?"
     },
     "a": [
-     "Beide Wege sind hier erlaubt, führen aber auf verschiedene Lösungen, denn Bea rechnet mit den Kehrwerten weiter.",
-     "Nur Alis Weg ist erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
+     "Beide Wege führen auf verschiedene Lösungen, denn Bea rechnet mit den Kehrwerten weiter.",
+     "Nur Alis Weg ist hier erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
      "Nur Beas Weg ist erlaubt, denn über Kreuz darf man nur multiplizieren, wenn beide Nenner gleich sind.",
      "Beide Wege sind hier erlaubt und führen auf dieselbe Gleichung ohne Brüche, denn kein Zähler ist 0."
     ],
@@ -545,36 +550,36 @@
    "thema": "gleichungen.bruch",
    "lernkarte": "ueber_kreuz",
    "pool": "sicherung",
-   "typ": "begruenden",
-   "form": null,
+   "typ": "parameter",
+   "form": "umkehren",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
-   "idee": "x_quadrat_faellt_weg",
-   "antwortform": "auswahl",
-   "loesung_rechnung": null,
+   "idee": "zaehlerverhaeltnis_rueckwaerts",
+   "antwortform": "zahl",
+   "loesung_rechnung": "10 * 9 / 15",
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "Sie haben immer genau eine Lösung, denn bei (x + 1)/(x + 2) = (x + 4)/(x + 3) fällt x² weg, und es bleibt x = −2,5.",
+     "antwort": 4,
+     "rechnung": "9 - 5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "aus einem Beispiel mit genau einer Lösung auf „immer“ geschlossen; bei (x + 1)/(x + 2) = (x + 3)/(x + 4) bleibt 4 = 6, also keine Lösung"
+     "beschreibung": "additiv gedacht: von 15 auf 10 sind es 5 weniger, also auch 9 − 5"
     },
     {
-     "index": 2,
-     "antwort": "Sie haben nie eine Lösung, denn bei (x + 1)/(x + 2) = (x + 3)/(x + 4) bleibt über Kreuz nur 4 = 6 übrig.",
+     "antwort": 9,
+     "rechnung": "9",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "aus einem Beispiel ohne Lösung auf „nie“ geschlossen; (x + 1)/(x + 2) = (x + 4)/(x + 3) hat die Lösung −2,5"
+     "beschreibung": "die Zahl 9 einfach übernommen"
     },
     {
-     "index": 3,
-     "antwort": "Sie können zwei Lösungen haben, denn vor dem Zusammenfassen steht auf beiden Seiten ein x².",
+     "antwort": 13.5,
+     "rechnung": "9 * 15 / 10",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "übersehen, dass x² auf beiden Seiten wegfällt; übrig bleibt eine Gleichung ohne x², die höchstens eine Lösung hat"
+     "beschreibung": "das Verhältnis falsch herum angesetzt: 9 · 15 : 10"
     }
    ],
    "regel": "rr.waage",
@@ -583,21 +588,16 @@
     "t": "ueber_kreuz",
     "p": "sicherung",
     "s": 3,
-    "g": "begruenden",
-    "y": "auswahl",
+    "g": "parameter",
+    "y": "zahl",
     "f": {
-     "text": "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz (Grundmenge ℚ). Welche Aussage über solche Gleichungen stimmt?"
+     "text": "p und q sind beliebige Zahlen mit p ≠ −q. Für welche Zahl a haben die Gleichungen 10/(x − p) = a/(x + q) und 15/(x − p) = 9/(x + q) für jede Wahl von p und q dieselbe Lösung?"
     },
-    "a": [
-     "Sie haben nie mehr als eine Lösung, denn über Kreuz fällt x² weg, und die Bedingungen schließen aus, dass 0 = 0 übrig bleibt.",
-     "Sie haben immer genau eine Lösung, denn bei (x + 1)/(x + 2) = (x + 4)/(x + 3) fällt x² weg, und es bleibt x = −2,5.",
-     "Sie haben nie eine Lösung, denn bei (x + 1)/(x + 2) = (x + 3)/(x + 4) bleibt über Kreuz nur 4 = 6 übrig.",
-     "Sie können zwei Lösungen haben, denn vor dem Zusammenfassen steht auf beiden Seiten ein x²."
-    ],
     "o": {
-     "index": 0
+     "wert": 6
     },
-    "w": "Über Kreuz: (x + a)(x + d) = (x + c)(x + b). Auf beiden Seiten steht x², es fällt weg; übrig bleibt (a + d − b − c) · x = bc − ad, eine Gleichung ohne x². Sie hat eine Lösung oder keine; unendlich viele Lösungen gäbe es nur, wenn beide Seiten gleich wären, und das schließen a ≠ b, c ≠ d und b ≠ d aus. Bei (x + 1)/(x + 2) = (x + 3)/(x + 4) wird daraus 4 = 6: keine Lösung. Bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5, also x = −2,5. Damit sind „immer genau eine“ und „nie eine“ widerlegt."
+    "c": "10 * 9 / 15",
+    "w": "Über Kreuz wird aus 15/(x − p) = 9/(x + q) die Gleichung 15(x + q) = 9(x − p), geteilt durch 3: 5(x + q) = 3(x − p). Es kommt nur auf das Verhältnis 15 : 9 = 5 : 3 der Zähler an, nicht auf p und q. Dieselbe Gleichung entsteht aus 10/(x − p) = a/(x + q) genau dann, wenn 10 : a = 5 : 3 ist, also a = 6. Ausrechnen geht hier nicht, weil p und q nicht bekannt sind. Probe mit p = 3, q = 2: Beide Gleichungen haben die Lösung x = −9,5."
    }
   },
   {
@@ -665,7 +665,7 @@
    "thema": "gleichungen.bruch",
    "lernkarte": "scheinloesung",
    "pool": "test",
-   "typ": "transfer",
+   "typ": "parameter",
    "form": null,
    "stufe": 3,
    "zaehlt": "ja",
@@ -674,9 +674,8 @@
    "idee": "kuerzen_scheinloesung",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "1",
-    "1 - 1",
-    "1 + 1"
+    "-1",
+    "1"
    ],
    "fehlbilder": [
     {
@@ -685,23 +684,31 @@
      "rechnung": "0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "auch in Tims gekürzter Gleichung die 0 für verboten gehalten"
+     "beschreibung": "k = 0 für unlösbar gehalten; für k = 0 ist aber x = −4 eine Lösung"
+    },
+    {
+     "luecke": 1,
+     "antwort": -4,
+     "rechnung": "-4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zahl −4 aus dem Zähler x + 4 als Wert für k genommen"
     },
     {
      "luecke": 2,
-     "antwort": 1,
-     "rechnung": "1",
+     "antwort": 4,
+     "rechnung": "4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, Kürzen ändere die Lösungsmenge nie, und Tims Lösung 0 übernommen"
+     "beschreibung": "die verbotene Zahl 4 als Wert für k genommen"
     },
     {
-     "luecke": 3,
-     "antwort": 1,
-     "rechnung": "2 - 1",
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Definitionsmenge erst nach dem Kürzen bestimmt und nur die 4 ausgeschlossen"
+     "beschreibung": "weil x = 0 verboten ist, auch k = 0 für unlösbar gehalten"
     }
    ],
    "regel": "id.algebra.erlaubte_zahlen",
@@ -711,26 +718,24 @@
     "t": "scheinloesung",
     "p": "test",
     "s": 3,
-    "g": "transfer",
+    "g": "parameter",
     "y": "luecken",
     "f": {
-     "text": "Tim löst die Gleichung (x² + 4x)/(x² − 4x) = −1 (Grundmenge ℚ), indem er zuerst Zähler und Nenner durch x teilt; er erhält (x + 4)/(x − 4) = −1. Wie viele Lösungen hat Tims neue Gleichung, wie viele hat die Ausgangsgleichung, und wie viele Zahlen schließt die Definitionsmenge der Ausgangsgleichung aus?",
-     "schablone": "Tims Gleichung: □ Lösungen; Ausgangsgleichung: □ Lösungen; ausgeschlossen: □ Zahlen",
+     "text": "In der Gleichung (x² + 4x)/(x² − 4x) = k steht k für eine Zahl (Grundmenge ℚ). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
+     "schablone": "keine Lösung für k = □ und k = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      1,
-      0,
-      2
+      -1,
+      1
      ]
     },
     "c": [
-     "1",
-     "1 - 1",
-     "1 + 1"
+     "-1",
+     "1"
     ],
-    "w": "Die Ausgangsgleichung hat den Nenner x² − 4x = x(x − 4); er ist für x = 0 und x = 4 null, also schließt D zwei Zahlen aus. Tims Gleichung hat nur noch den Nenner x − 4 und verbietet nur die 4. Sie hat eine Lösung: x + 4 = −(x − 4) gibt 2x = 0, also x = 0; Probe 4/(−4) = −1. In der Ausgangsgleichung ist 0 aber verboten, dort stünde 0/0. 0 ist eine Scheinlösung, entstanden durch das Kürzen, das die Einschränkung x ≠ 0 entfernt. Die Ausgangsgleichung hat keine Lösung."
+    "w": "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. Für k = 1 steht 0 · x = −8 da: kein Kandidat, keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. Die 0 ist in der Ausgangsgleichung verboten (dort stünde 0/0) – eine Scheinlösung, die erst durch das Kürzen erlaubt aussieht. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine."
    }
   },
   {
@@ -916,24 +921,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "5x + 2 = c, wobei keine weitere Bedingung gelten muss",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Bedingungen weggelassen; für c = 2 hätte 5x + 2 = c die Lösung 0, die Bruchgleichung aber keine"
-    },
-    {
-     "index": 2,
-     "antwort": "5x + 2 = c, wobei nur x ≠ 0 gelten muss",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur den Nenner x beachtet; für c = −8 hätte die Aussage die Lösung −2, die Bruchgleichung aber keine"
-    },
-    {
-     "index": 3,
-     "antwort": "5x + 2 = c, wobei auch x = −2 und x = 0 als Lösungen gelten",
+     "antwort": "5x + 2 = c, wobei x = −2 und x = 0 zusätzlich als Lösungen gelten",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "die verbotenen Zahlen für zusätzliche Lösungen gehalten; sie sind gerade die Zahlen, die nie Lösung sein können"
+    },
+    {
+     "index": 2,
+     "antwort": "5x + 2 = c, wobei x ≠ −2 und x ≠ 0 nur bei positivem c gelten muss",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, die Bedingungen hingen von c ab; für c = −8 ergäbe sich −2, das aber verboten bleibt"
+    },
+    {
+     "index": 3,
+     "antwort": "5x + 2 = c, wobei x ≠ −2 und x ≠ 0 nur für die Probe gelten und die Lösungsmenge nie ändern",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Bedingungen für bloße Probe-Hinweise gehalten; für c = 2 ergäbe sich sonst die verbotene Zahl 0"
     }
    ],
    "regel": "id.algebra.erlaubte_zahlen",
@@ -948,10 +953,10 @@
      "text": "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Welche Aussage ohne Brüche hat für jede Zahl c genau dieselbe Lösungsmenge wie diese Gleichung?"
     },
     "a": [
-     "5x + 2 = c, wobei keine weitere Bedingung gelten muss",
+     "5x + 2 = c, wobei x = −2 und x = 0 zusätzlich als Lösungen gelten",
      "5x + 2 = c, wobei x ≠ −2 und x ≠ 0 gelten muss",
-     "5x + 2 = c, wobei nur x ≠ 0 gelten muss",
-     "5x + 2 = c, wobei auch x = −2 und x = 0 als Lösungen gelten"
+     "5x + 2 = c, wobei x ≠ −2 und x ≠ 0 nur bei positivem c gelten muss",
+     "5x + 2 = c, wobei x ≠ −2 und x ≠ 0 nur für die Probe gelten und die Lösungsmenge nie ändern"
     ],
     "o": {
      "index": 1
@@ -1053,7 +1058,7 @@
     "g": "einkleidung",
     "y": "luecken",
     "f": {
-     "text": "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker. In beiden Fällen stehen die Zahlen im Verhältnis 2 : 3. Wie alt ist der Bruder, wenn Mia 10 Jahre alt ist, und wie viele Esslöffel Zucker braucht man für einen solchen Kuchen für 10 Personen?",
+     "text": "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. In beiden Fällen stehen die Zahlen im Verhältnis 2 : 3. Wie alt ist der Bruder, wenn Mia 10 Jahre alt ist, und wie viele Esslöffel Zucker braucht man für einen solchen Kuchen für 10 Personen?",
      "schablone": "Bruder: □ Jahre; Zucker: □ Esslöffel",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },

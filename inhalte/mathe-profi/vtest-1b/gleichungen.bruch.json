@@ -80,7 +80,7 @@
      "1 - 1",
      "2 + 1"
     ],
-    "w": "Die Ausgangsgleichung hat D = ℚ \\ {1; 2}, und 0 ist ihre einzige Lösung: 6(x − 1) = 3(x − 2) gibt 3x = 0. Lea addiert 1/x. Dadurch steht der Nenner x in der Gleichung, und ihre Definitionsmenge schließt 0, 1 und 2 aus, also 3 Zahlen. Für jede andere Zahl sagt Leas Gleichung dasselbe wie die Ausgangsgleichung, deren einzige Lösung aber gerade 0 war. Leas Gleichung hat also keine Lösung: Durch das Addieren ist die Lösung verloren gegangen. Darum bestimmt man D an der Ausgangsgleichung, und eine Umformung, die einen neuen Nenner bringt, ist keine Äquivalenzumformung."
+    "w": "Die Ausgangsgleichung hat D = ℚ \\ {1; 2}, und 0 ist ihre einzige Lösung: 6(x − 1) = 3(x − 2) gibt 3x = 0. Lea addiert 1/x. Dadurch steht der Nenner x in der Gleichung, und ihre Definitionsmenge schließt 0, 1 und 2 aus, also 3 Zahlen. Für jede andere Zahl sagt Leas Gleichung dasselbe wie die Ausgangsgleichung, deren einzige Lösung aber gerade 0 war. Leas Gleichung hat also keine Lösung: Durch das Addieren ist die Lösung verloren gegangen. Darum bestimmt man D an der Ausgangsgleichung; eine Umformung, die einen neuen Nenner bringt, kann die Lösungsmenge verändern."
    }
   },
   {
@@ -318,7 +318,7 @@
      "rechnung": "1 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, das Malnehmen ändere die Definitionsmenge nicht"
+     "beschreibung": "geglaubt, die neu hingeschriebene Gleichung habe dieselbe Definitionsmenge wie die Ausgangsgleichung"
     },
     {
      "luecke": 2,
@@ -352,7 +352,7 @@
      "4",
      "2 - 1"
     ],
-    "w": "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da: Der Nenner x + 4 ist verschwunden, nur noch x − 1 schränkt ein. Also ist p = 4. Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; dann schließt die Definitionsmenge nur noch −4 aus, also 1 Zahl. Wer mit einem Nenner multipliziert, hebt dessen Einschränkung auf; darum wird D an der Ausgangsgleichung bestimmt und am Ende jeder Kandidat dagegen geprüft."
+    "w": "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da. In dieser neu hingeschriebenen Gleichung kommt der Nenner x + 4 nicht mehr vor; ihre Definitionsmenge schließt nur noch 1 aus. Also ist p = 4. Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; die Definitionsmenge dieser neuen Gleichung schließt nur noch −4 aus, also 1 Zahl. Für die ursprüngliche Gleichung bleiben −4 und 1 trotzdem verboten; die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt und am Ende jeder Kandidat dagegen geprüft."
    }
   },
   {
@@ -743,7 +743,7 @@
      "-1",
      "1"
     ],
-    "w": "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. Für k = 1 steht 0 · x = −8 da: kein Kandidat, keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. Die 0 ist in der Ausgangsgleichung verboten (dort stünde 0/0) – eine Scheinlösung, die erst durch das Kürzen erlaubt aussieht. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine."
+    "w": "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. Für k = 1 steht 0 · x = −8 da: kein Kandidat, keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. Die gekürzte Gleichung verbietet die 0 nicht mehr, darum kann 0 dort als Kandidat herauskommen; in der Ausgangsgleichung ist 0 aber verboten (dort stünde 0/0), also ist sie eine Scheinlösung. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine."
    }
   },
   {
@@ -814,14 +814,14 @@
      "antwort": "Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; danach sind die Zahlen, die vorher verboten waren, plötzlich erlaubt"
+     "beschreibung": "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; die neue Gleichung verbietet die Nennernullstellen nicht mehr, und eine davon kann als Kandidat herauskommen"
     },
     {
      "index": 1,
      "antwort": "Beim Kürzen eines Bruchs durch einen Term mit x, denn beim Kürzen geht keine Einschränkung verloren.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; bei (x² + x)/(x² − x) fällt so die Einschränkung x ≠ 0 weg"
+     "beschreibung": "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; nach dem Kürzen von (x² + x)/(x² − x) verbietet die gekürzte Gleichung die 0 nicht mehr, und 0 kann als Kandidat herauskommen"
     },
     {
      "index": 3,
@@ -851,7 +851,7 @@
     "o": {
      "index": 2
     },
-    "w": "Eine Scheinlösung entsteht, wenn ein Schritt eine Einschränkung aus der Definitionsmenge wegnimmt: beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x. Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen."
+    "w": "Eine Scheinlösung kann nur entstehen, wenn die umgeformte Gleichung eine Zahl nicht mehr verbietet, die in der Ausgangsgleichung verboten ist: beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x. Eine solche Zahl wird dadurch aber nicht von selbst zur Scheinlösung, sie kann nur als zusätzlicher Kandidat herauskommen: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Darum prüft man jeden Kandidaten gegen D der Ausgangsgleichung. Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen."
    }
   },
   {
@@ -940,21 +940,21 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Zu den Lösungen von 5x + 2 = c kommen die Zahlen −2 und 0 noch dazu.",
+     "antwort": "die Zahlen −2 und 0 als zusätzliche Lösungen",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "die verbotenen Zahlen für zusätzliche Lösungen gehalten; sie sind gerade die Zahlen, die nie Lösung sein können"
     },
     {
      "index": 2,
-     "antwort": "Die Bedingung x ≠ −2 und x ≠ 0 kommt nur bei positivem c hinzu.",
+     "antwort": "die Bedingung, dass c positiv ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, die Bedingungen hingen von c ab; für c = −8 ergäbe sich −2, das aber verboten bleibt"
+     "beschreibung": "die Bedingung auf c statt auf x bezogen; x = −1 ist für ein negatives c eine Lösung der Bruchgleichung, die Aussage schließt sie aber aus"
     },
     {
      "index": 3,
-     "antwort": "Es kommt nichts hinzu, die Zahlen −2 und 0 braucht man nur für die Probe.",
+     "antwort": "gar keine; die Zahlen −2 und 0 braucht man nur für die Probe",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "die Bedingungen für bloße Probe-Hinweise gehalten; für c = 2 ergäbe sich sonst die verbotene Zahl 0"
@@ -969,13 +969,13 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. Welche Ergänzung macht daraus eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?"
+     "text": "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?"
     },
     "a": [
-     "Zu den Lösungen von 5x + 2 = c kommen die Zahlen −2 und 0 noch dazu.",
-     "Zu 5x + 2 = c kommt die Bedingung x ≠ −2 und x ≠ 0 hinzu.",
-     "Die Bedingung x ≠ −2 und x ≠ 0 kommt nur bei positivem c hinzu.",
-     "Es kommt nichts hinzu, die Zahlen −2 und 0 braucht man nur für die Probe."
+     "die Zahlen −2 und 0 als zusätzliche Lösungen",
+     "die Bedingung x ≠ −2 und x ≠ 0",
+     "die Bedingung, dass c positiv ist",
+     "gar keine; die Zahlen −2 und 0 braucht man nur für die Probe"
     ],
     "o": {
      "index": 1

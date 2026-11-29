@@ -74,7 +74,7 @@ def _aequivalent_fuer_alle_c():
     moegl = {
         "richtig": lambda c: [] if kand(c) in (-2, 0) else [kand(c)],
         "dazu": lambda c: sorted({kand(c), F(-2), F(0)}),
-        "nur_positiv": lambda c: ([] if kand(c) in (-2, 0) else [kand(c)]) if c > 0 else [kand(c)],
+        "nur_positiv": lambda c: [kand(c)] if c > 0 else [],
         "nur_probe": lambda c: [kand(c)],
     }
     falsch_scheitert = {k: False for k in moegl if k != "richtig"}
@@ -96,7 +96,7 @@ ABG[(T, "ueber_kreuz")] = "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hi
 ABG[(T, "scheinloesung")] = "Die Übungen prüfen einen Kandidaten gegen D; hier wird gesucht, an welchem Schritt eine Scheinlösung entsteht (nahe Bestand: T 180, T 198, T 224, K8-V081 – dort wird nur gelöst bzw. ein Parameter bestimmt), eine Gleichung mit vorgegebener Scheinlösung gebaut und eine Regel über Scheinlösungen an Beispielen geprüft."
 ABG[(T, "verhaeltnis")] = "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert."
 # ───────── definitionsmenge ─────────
-# Test: Umformungen verändern D (Lösung geht beim Addieren eines Bruchs verloren, beim Malnehmen fällt eine Einschränkung weg)
+# Test: Umformungen verändern D (Lösung geht beim Addieren eines Bruchs verloren)
 _L_LEA = ("F(6)/(x-2) + F(1)/x", "F(3)/(x-1) + F(1)/x")
 neu(T, "definitionsmenge", "test", "transfer", L(
     "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1) mit der Grundmenge ℚ. Lea addiert auf beiden Seiten den Bruch 1/x und erhält die Gleichung "
@@ -105,7 +105,7 @@ neu(T, "definitionsmenge", "test", "transfer", L(
     [len(loesungen_q(*_L_LEA)), len(nullstellen_q("x-2", "x", "x-1"))],
     "Die Ausgangsgleichung hat D = ℚ \\ {1; 2}, und 0 ist ihre einzige Lösung: 6(x − 1) = 3(x − 2) gibt 3x = 0. Lea addiert 1/x. Dadurch steht der Nenner x in der Gleichung, "
     "und ihre Definitionsmenge schließt 0, 1 und 2 aus, also 3 Zahlen. Für jede andere Zahl sagt Leas Gleichung dasselbe wie die Ausgangsgleichung, deren einzige Lösung aber gerade 0 war. "
-    "Leas Gleichung hat also keine Lösung: Durch das Addieren ist die Lösung verloren gegangen. Darum bestimmt man D an der Ausgangsgleichung, und eine Umformung, die einen neuen Nenner bringt, ist keine Äquivalenzumformung.",
+    "Leas Gleichung hat also keine Lösung: Durch das Addieren ist die Lösung verloren gegangen. Darum bestimmt man D an der Ausgangsgleichung; eine Umformung, die einen neuen Nenner bringt, kann die Lösungsmenge verändern.",
     {0: [(1, "geglaubt, das Addieren desselben Bruchs auf beiden Seiten ändere die Lösungsmenge nie; die Lösung 0 ist in Leas Gleichung aber verboten", "1")],
      1: [(2, "nur die Nenner der Ausgangsgleichung beachtet; der neue Nenner x verbietet auch die 0", "3 - 1"),
          (1, "geglaubt, die beiden Brüche 1/x höben sich auf und es bleibe nur der Nenner x", "3 - 2")]}),
@@ -164,12 +164,12 @@ neu(T, "definitionsmenge", "sicherung", "umkehr", L(
     "danach schließt die Definitionsmenge seiner neuen Gleichung nur noch die Zahl 1 aus. Welche Zahl ist p? Und wie viele Zahlen schließt die Definitionsmenge aus, "
     "wenn Ben stattdessen beide Seiten mit (x − 1) multipliziert und kürzt?",
     "p = □; mit (x − 1): □ ausgeschlossene Zahlen", [4, 1], ["4", "2 - 1"], [next(q for q in range(-10, 11) if -q == -4), len(nullstellen_q("x+4"))],
-    "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da: Der Nenner x + 4 ist verschwunden, nur noch x − 1 schränkt ein. Also ist p = 4. "
-    "Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; dann schließt die Definitionsmenge nur noch −4 aus, also 1 Zahl. Wer mit einem Nenner multipliziert, hebt dessen Einschränkung auf; "
-    "darum wird D an der Ausgangsgleichung bestimmt und am Ende jeder Kandidat dagegen geprüft.",
+    "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da. In dieser neu hingeschriebenen Gleichung kommt der Nenner x + 4 nicht mehr vor; ihre Definitionsmenge schließt nur noch 1 aus. Also ist p = 4. "
+    "Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; die Definitionsmenge dieser neuen Gleichung schließt nur noch −4 aus, also 1 Zahl. Für die ursprüngliche Gleichung bleiben −4 und 1 trotzdem verboten; "
+    "die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt und am Ende jeder Kandidat dagegen geprüft.",
     {0: [(-4, "die ausgeschlossene Zahl −4 statt der Zahl p im Term genommen", "-4"),
          (-1, "den anderen Nenner x − 1 genommen", "-1")],
-     1: [(2, "geglaubt, das Malnehmen ändere die Definitionsmenge nicht", "1 + 1"),
+     1: [(2, "geglaubt, die neu hingeschriebene Gleichung habe dieselbe Definitionsmenge wie die Ausgangsgleichung", "1 + 1"),
          (0, "geglaubt, nach dem Malnehmen stehe gar kein Nenner mehr da", "1 - 1")]}),
     lp=LP, idee="umformung_rueckwaerts")
 # ───────── ueber_kreuz ─────────
@@ -253,7 +253,7 @@ neu(T, "ueber_kreuz", "sicherung", "mehrschritt", W(
     lambda: [(1, 1), (2, 1), (1, 2), (2, 1)].count((1, 1)) == 1, pos=2),
     form="verfahren_waehlen", lp=LP, idee="wann_direkt_ueber_kreuz")
 # ───────── scheinloesung ─────────
-# Test (Stufe 3): zwei Wege – beim Kürzen fällt die Einschränkung x ≠ 0 weg, 0 wird zur Scheinlösung
+# Test (Stufe 3): die gekürzte Gleichung verbietet 0 nicht mehr, 0 kann als Kandidat herauskommen
 neu(T, "scheinloesung", "test", "parameter", L(
     "In der Gleichung (x² + 4x)/(x² − 4x) = k steht k für eine Zahl (Grundmenge ℚ). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. "
     "Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
@@ -261,7 +261,7 @@ neu(T, "scheinloesung", "test", "parameter", L(
     (lambda ks: ks if len(ks) == 2 else [None, None])([k for k in range(-6, 7) if loesungen_q("(x*x+4*x)/(x*x-4*x)", f"F({k})", nenner=range(1, 8)) == []]),
     "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. "
     "Für k = 1 steht 0 · x = −8 da: kein Kandidat, keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. "
-    "Die 0 ist in der Ausgangsgleichung verboten (dort stünde 0/0) – eine Scheinlösung, die erst durch das Kürzen erlaubt aussieht. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine.",
+    "Die gekürzte Gleichung verbietet die 0 nicht mehr, darum kann 0 dort als Kandidat herauskommen; in der Ausgangsgleichung ist 0 aber verboten (dort stünde 0/0), also ist sie eine Scheinlösung. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine.",
     {0: [(0, "k = 0 für unlösbar gehalten; für k = 0 ist aber x = −4 eine Lösung", "0"),
          (-4, "die Zahl −4 aus dem Zähler x + 4 als Wert für k genommen", "-4")],
      1: [(4, "die verbotene Zahl 4 als Wert für k genommen", "4"),
@@ -289,12 +289,13 @@ neu(T, "scheinloesung", "korrektur", "mehrschritt", W(
     "Beim Lösen einer Bruchgleichung (Grundmenge ℚ) kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?",
     "Beim Addieren derselben Zahl auf beiden Seiten, denn dabei bleiben alle Nenner und damit alle Einschränkungen unverändert.",
     [("Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
-      "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; danach sind die Zahlen, die vorher verboten waren, plötzlich erlaubt"),
+      "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; die neue Gleichung verbietet die Nennernullstellen nicht mehr, und eine davon kann als Kandidat herauskommen"),
      ("Beim Kürzen eines Bruchs durch einen Term mit x, denn beim Kürzen geht keine Einschränkung verloren.",
-      "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; bei (x² + x)/(x² − x) fällt so die Einschränkung x ≠ 0 weg"),
+      "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; nach dem Kürzen von (x² + x)/(x² − x) verbietet die gekürzte Gleichung die 0 nicht mehr, und 0 kann als Kandidat herauskommen"),
      ("Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als Kandidat herauskommen.",
       "geglaubt, eine einzelne verbotene Zahl könne nicht herauskommen; gerade sie kann der einzige Kandidat sein")],
-    "Eine Scheinlösung entsteht, wenn ein Schritt eine Einschränkung aus der Definitionsmenge wegnimmt: beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x. "
+    "Eine Scheinlösung kann nur entstehen, wenn die umgeformte Gleichung eine Zahl nicht mehr verbietet, die in der Ausgangsgleichung verboten ist: beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x. "
+    "Eine solche Zahl wird dadurch aber nicht von selbst zur Scheinlösung, sie kann nur als zusätzlicher Kandidat herauskommen: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Darum prüft man jeden Kandidaten gegen D der Ausgangsgleichung. "
     "Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen.",
     lambda: (loesungen_q("(x+1)/(x-2)", "F(3)/(x-2)") == [] and all(F(x + 1) == 3 for x in [2])
              and all((lambda v: v is None or (v[0] == v[1]) == (bruch_gl("F(6)/(x-2) + 5", "F(3)/(x+1) + 5", x)[0] == bruch_gl("F(6)/(x-2) + 5", "F(3)/(x+1) + 5", x)[1]))(bruch_gl("F(6)/(x-2)", "F(3)/(x+1)", x)) for x in range(-6, 7) if x not in (2, -1))), pos=2),
@@ -314,13 +315,13 @@ neu(T, "scheinloesung", "sicherung", "fehler", L(
 # Sicherung 2 (Stufe 2): Darstellungswechsel – die beiden Seiten als Graphen; Differenz konstant, kein Schnittpunkt
 neu(T, "scheinloesung", "sicherung", "darstellung", W(
     "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. "
-    "Welche Ergänzung macht daraus eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?",
-    "Zu 5x + 2 = c kommt die Bedingung x ≠ −2 und x ≠ 0 hinzu.",
-    [("Zu den Lösungen von 5x + 2 = c kommen die Zahlen −2 und 0 noch dazu.",
+    "Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?",
+    "die Bedingung x ≠ −2 und x ≠ 0",
+    [("die Zahlen −2 und 0 als zusätzliche Lösungen",
       "die verbotenen Zahlen für zusätzliche Lösungen gehalten; sie sind gerade die Zahlen, die nie Lösung sein können"),
-     ("Die Bedingung x ≠ −2 und x ≠ 0 kommt nur bei positivem c hinzu.",
-      "geglaubt, die Bedingungen hingen von c ab; für c = −8 ergäbe sich −2, das aber verboten bleibt"),
-     ("Es kommt nichts hinzu, die Zahlen −2 und 0 braucht man nur für die Probe.",
+     ("die Bedingung, dass c positiv ist",
+      "die Bedingung auf c statt auf x bezogen; x = −1 ist für ein negatives c eine Lösung der Bruchgleichung, die Aussage schließt sie aber aus"),
+     ("gar keine; die Zahlen −2 und 0 braucht man nur für die Probe",
       "die Bedingungen für bloße Probe-Hinweise gehalten; für c = 2 ergäbe sich sonst die verbotene Zahl 0")],
     "Der Hauptnenner ist x² + 2x = x(x + 2); verboten sind −2 und 0. Malnehmen gibt 4x + (x + 2) = c, also 5x + 2 = c. Diese Gleichung allein ist nicht gleichwertig: "
     "Für c = 2 liefert sie x = 0, für c = −8 liefert sie x = −2, beides verbotene Zahlen. Gleichwertig für jedes c ist nur „5x + 2 = c, wobei x ≠ −2 und x ≠ 0“: Die Bedingungen aus D gehören zur umgeformten Gleichung dazu.",

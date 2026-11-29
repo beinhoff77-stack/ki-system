@@ -149,7 +149,7 @@ neu(T, "vorteil", "sicherung", "begruenden", W(
      ("Kommt ein Minus vor, darf man gar nicht umstellen, auch nicht mit dem Rechenzeichen.", "Das Verbot 69 − 8 ≠ 8 − 69 auf Ketten mit mitgenommenem Zeichen übertragen: 845 + 155 − 367 = 633", 845 + 155 - 367 == 845 - 367 + 155),
      ("Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Mal und Geteilt umstellen.", "Die Zeichen nicht mitgenommen: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90", 60 // 3 * 2 != 60 // 2 * 3)],
     "Jede Zahl gehört zu dem Rechenzeichen davor. Nimmt sie es beim Umstellen mit, bleibt der Wert gleich: 845 − 367 + 155 = 845 + 155 − 367 = 1 000 − 367 = 633. "
-    "Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Auch bei Mal und Geteilt geht das nicht: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90.",
+    "Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Auch bei Mal und Geteilt dürfen die Zeichen nicht an ihrem Platz bleiben: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90.",
     845 - 367 + 155 == 845 + 155 - 367 == 633), regel=RT, idee="umstellen_mit_zeichen", bauplan="f", schema=True, alt=None,
     bestand="themen vorteil „Welche Gleichung ist falsch? … 69 − 8 = 8 − 69 …“; „Jemand rechnet 80 : 8 : 2 = 80 : 4 = 20. Was ist falsch?“",
     unterschied="Dort wird eine einzelne falsche Gleichung gefunden; hier werden Regeln für das Umstellen in Ketten (mit oder ohne Rechenzeichen) geprüft, die Ablenker sind verallgemeinerte Fehlvorstellungen.")
@@ -167,7 +167,7 @@ neu(T, "vorteil", "sicherung", "mehrschritt", Z(
 neu(T, "verteilen", "test", "begruenden", W(
     "Ein Kind soll 368 · 47 rechnen. Es zerlegt beide Zahlen in 300 + 68 und 40 + 7 und rechnet nur 300 · 40 + 68 · 7. Welche Aussage über sein Ergebnis stimmt?",
     "Es ist zu klein, weil die Produkte aus 300 und 7 sowie aus 68 und 40 fehlen.",
-    [("Es ist richtig, weil jede der vier Teilzahlen genau einmal vorkommt.", "Gedacht, beim Zerlegen beider Faktoren nehme man nur Teil mit Teil mal", 300 * 40 + 68 * 7 != 368 * 47),
+    [("Es ist richtig, weil zwei Teilprodukte für zwei zerlegte Zahlen genügen.", "Gedacht, beim Zerlegen beider Faktoren nehme man nur Teil mit Teil mal", 300 * 40 + 68 * 7 != 368 * 47),
      ("Es ist zu groß, weil beim Zerlegen beider Zahlen Teile doppelt gezählt werden.", "Gedacht, beim Zerlegen überlappten sich die Teile", 300 * 40 + 68 * 7 < 368 * 47),
      ("Ob es stimmt, lässt sich ohne vollständiges Ausrechnen nicht sagen.", "Nicht gesehen, dass beim Verteilen jeder Teil mit jedem Teil malgenommen werden muss", 300 * 7 + 68 * 40 > 0)],
     "Zerlegt man beide Faktoren, muss jeder Teil des einen mit jedem Teil des anderen malgenommen werden: 368 · 47 = 300 · 40 + 300 · 7 + 68 · 40 + 68 · 7 (am Rechteck: vier Teilflächen). "
@@ -301,7 +301,7 @@ neu(T, "ueberschlag", "korrektur", "mehrschritt", W(
      ("A und B sind gleich genau.", "Gedacht, es sei egal, auf welche Stelle man rundet", abs(8000 - 8299) != abs(8300 - 8299)),
      ("B ist falsch, man darf nur auf Tausender runden.", "Eine falsche Rundungsregel erfunden", 4800 + 3500 == 8300)],
     "A ergibt 5 000 + 3 000 = 8 000, B ergibt 4 800 + 3 500 = 8 300. Das genaue Ergebnis ist 8 299. B liegt nur um 1 daneben, A um 299. "
-    "Je feiner man rundet, desto genauer wird der Überschlag, aber desto mehr muss man rechnen.",
+    "Bei diesen beiden Zahlen ist der Überschlag auf Hunderter also genauer. Das ist nicht bei allen Zahlen so; welcher Überschlag näher liegt, zeigt erst der Vergleich mit dem genauen Ergebnis.",
     4812 + 3487 == 8299 and abs(8300 - 8299) < abs(8000 - 8299)), form="zwei_wege", regel=None, ohne=OU, idee="genauigkeit_der_rundung", bauplan="a", schema=True, alt="VT1A-067",
     bestand="rollend-5 ueberschlag „Überschlage 612 + 349 + 98. Weg A rundet auf Hunderter, Weg B auf Zehner. Um wie viel ist B größer?“",
     unterschied="Dort wird der Unterschied zweier Überschläge berechnet; hier wird die Genauigkeit beurteilt. Weil das genaue Ergebnis genannt ist, genügt Ausrechnen und Vergleichen; ich zähle die Aufgabe als Schema.")

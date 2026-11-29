@@ -14,7 +14,7 @@ Bekannte Hinweise des Werkzeugs (keine Fehler): Regel fehlt bei 050 (Überschlag
 | Kennung | Befund | geschlossen wie |
 |---|---|---|
 | 001 | Ablenker und Grundfall | Ablenker neu, ohne wahre Begründung; Basis und Hochzahl sind beide mindestens 2, der Grenzfall 2² steht in der richtigen Antwort |
-| 005 | zweites Schema in schreibweise | neu gebaut als Frage nach der Wirkung (Basis verdoppeln bei Hochzahl 3); schreibweise hat jetzt kein Schema |
+| 005 | zweites Schema in schreibweise | neu gebaut als Frage nach der Wirkung (Basis verdoppeln bei Hochzahl 3); Schema des Lernziels ist 004 (berichtigt nach Urteil 1240) |
 | 008 | Vorgehen vorgeschrieben | Zeichnen/Legen nicht mehr verlangt; Schema des Lernziels ist 009 |
 | 011/014/015 | Test, Schema und Doppel in zehner | Test 011 = Aussage über die Nullen (n nichtnegative ganze Zahl); 014 = kleinstes □ mit □ · 10⁸ > 7 · 10¹¹ (das eine Schema); 015 = Zahl aus lauter Neunern |
 | 022 | Regel versteckt | die Regel des Kindes steht im Text, gefragt ist ihre Wirkung, Terme mit beliebigem □ |
@@ -44,10 +44,22 @@ Geprüft: keine falsche Option mit für sich wahrer Begründung, wahrer Teilbeob
 
 ## Schema je Lernziel (höchstens eines)
 
-009 (quadrat), 014 (zehner), 018 (sach Potenzen), 023, 027 (termaufbau), 034 (vorteil), 038 (verteilen), 043 (umkehr), 048, 055. schreibweise hat keines. Kein Test ist Schema.
+004 (schreibweise, direkter Potenzvergleich; berichtigt nach Urteil 1240), 009 (quadrat), 014 (zehner), 018 (sach Potenzen), 023 (klammern), 027 (termaufbau), 034 (vorteil), 038 (verteilen), 043 (umkehr), 048 (überschlag), 055 (sach). Kein Test ist Schema.
+
+## Nachtrag Urteil 1240
+
+| Kennung | Befund | geschlossen wie |
+|---|---|---|
+| 048 (Muss) | Erklärung schloss mit einem allgemeinen Satz „feiner runden gibt immer einen genaueren Überschlag“, der nicht stimmt | Schlusssatz auf das Beispiel begrenzt: Bei diesen Zahlen ist der Hunderter-Überschlag genauer; das gilt nicht für alle Zahlen, entscheiden kann erst der Vergleich mit dem genauen Ergebnis |
+| 001 | Lösungsweg begann mit Probieren | beginnt jetzt mit b² ≥ 2 · b für jede Basis b ab 2, gleich nur bei b = 2; danach wird die Hochzahl erhöht (jeder weitere Faktor verdoppelt die Potenz mindestens, das Produkt wächst nur um b) |
+| 004 | Schema-Zählung | 004 (direkter Potenzvergleich) ist die Schema-Aufgabe von schreibweise; Feld `schema` und Tabelle berichtigt |
+| 036 | erster Ablenker mit wahrer Teilbeobachtung (jede Teilzahl kommt einmal vor) | Begründung jetzt falsch für sich: zwei Teilprodukte genügten für zwei zerlegte Zahlen |
+| 034 | Durchsicht der Erklärtexte | „Auch bei Mal und Geteilt geht das nicht“ las sich wie ein allgemeines Verbot; jetzt: Auch bei Mal und Geteilt dürfen die Zeichen nicht an ihrem Platz bleiben |
+
+Alle anderen Erklär- und Rückmeldetexte der Einheit habe ich auf zu allgemeine Merksätze geprüft (immer, nie, jede, je … desto, muss, darf). Die übrigen Sätze gelten so, wie sie dastehen, oder sind auf das Beispiel bezogen. Weiter umgebaut habe ich nichts.
 
 ## Vorschlag für den Katalog (nicht eingetragen)
 
 - Kennung: `rr.ueberschlag`
 - Titel: Überschlag (runden, dann rechnen)
-- Kurztext: Man rundet die Zahlen auf eine passende Stelle und rechnet mit den gerundeten Zahlen, um die Größe eines Ergebnisses abzuschätzen. Richtung: Werden bei Plus oder Mal alle Zahlen aufgerundet, ist der Überschlag zu groß, werden alle abgerundet, zu klein; bei gemischtem Runden ist die Richtung offen. Beim Minus und beim Geteilt kehrt sich die Wirkung für die zweite Zahl um: Aufrunden des Subtrahenden oder des Teilers macht das Ergebnis kleiner. Grenzen: Ein Überschlag ist eine Schätzung. Eine Frage wie „reicht das Geld?“ entscheidet er nur, wenn er in der sicheren Richtung liegt und die Grenze nicht überschreitet; sonst muss man feiner runden oder genau rechnen.
+- Kurztext: Man rundet die Zahlen auf eine passende Stelle und rechnet mit den gerundeten Zahlen weiter. Bei Summen und Produkten nichtnegativer Zahlen gilt: Wer alle Zahlen aufrundet, bekommt eine obere Schranke für das Ergebnis, wer alle abrundet, eine untere. Wird gemischt gerundet, kann der Überschlag zu groß, zu klein oder sogar genau richtig sein. Bei einer Differenz macht ein größerer Subtrahend das Ergebnis kleiner; bei positivem Dividenden und Teiler macht ein größerer Teiler den Quotienten kleiner. Beim Einkauf: Liegt eine obere Schranke der Kosten höchstens beim Budget, reicht das Geld sicher; liegt eine untere Schranke darüber, reicht es sicher nicht; sonst enger schätzen oder genau rechnen.

@@ -43,32 +43,35 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `terme.bruchterme` | `kuerzen` | 1 | 2 | 2 | 3 / 2 | 1 / 2 / 2 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
 | `terme.bruchterme` | `addieren` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
 | `terme.bruchterme` | `fehler_finden` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 1, fehler_detektiv 1 |
-| Summe | 27 Lernziele | 21 | 55 | 55 | 76 / 55 | 48 / 42 / 41 | | |
+| `gleichungen.formeln` | `ein_schritt` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, umkehren 2 |
+| `gleichungen.formeln` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 2, einkleidung 1, mehrschritt 1, umkehr 1 | ohne 1, bruecke 1, fehler_detektiv 1, umkehren 1, zwei_wege 1 |
+| `gleichungen.formeln` | `geometrie` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 1, einkleidung 1, parameter 1, umkehr 1 | ohne 4, umkehren 1 |
+| Summe | 27 Lernziele | 24 | 61 | 61 | 85 / 61 | 55 / 45 / 46 | | |
 
 Typen insgesamt:
 
 | Typ | Aufgaben | Anteil |
 |---|---|---|
-| umkehr | 30 | 23 % |
-| darstellung | 28 | 21 % |
-| begruenden | 16 | 12 % |
-| transfer | 14 | 11 % |
-| fehler | 14 | 11 % |
-| mehrschritt | 11 | 8 % |
-| einkleidung | 7 | 5 % |
-| parameter | 6 | 5 % |
-| rueckwaerts | 5 | 4 % |
+| umkehr | 33 | 23 % |
+| darstellung | 29 | 20 % |
+| begruenden | 20 | 14 % |
+| transfer | 14 | 10 % |
+| fehler | 14 | 10 % |
+| mehrschritt | 13 | 9 % |
+| einkleidung | 10 | 7 % |
+| parameter | 8 | 5 % |
+| rueckwaerts | 5 | 3 % |
 
 Formen insgesamt:
 
 | Form | Aufgaben | Anteil |
 |---|---|---|
-| (ohne Form) | 74 | 56 % |
-| bruecke | 21 | 16 % |
-| fehler_detektiv | 16 | 12 % |
-| umkehren | 14 | 11 % |
-| zwei_wege | 4 | 3 % |
-| verfahren_waehlen | 2 | 2 % |
+| (ohne Form) | 82 | 56 % |
+| bruecke | 22 | 15 % |
+| umkehren | 18 | 12 % |
+| fehler_detektiv | 17 | 12 % |
+| zwei_wege | 5 | 3 % |
+| verfahren_waehlen | 2 | 1 % |
 
 ## Kennungen
 
@@ -80,8 +83,9 @@ Formen insgesamt:
 | `zahlen.potenzen_zehner` | VT1B-056 bis VT1B-083 | 28 |
 | `messen.flaechen_vielecke` | VT1B-084 bis VT1B-111 | 28 |
 | `terme.bruchterme` | VT1B-120 bis VT1B-139 | 20 |
+| `gleichungen.formeln` | VT1B-140 bis VT1B-154 | 15 |
 
-Fehlbilder: 466 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 513 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

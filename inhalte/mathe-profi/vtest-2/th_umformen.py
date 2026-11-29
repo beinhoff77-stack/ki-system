@@ -16,7 +16,7 @@ def bauen():
     # ---------------- zusammenfassen ----------------
     lz = 'zusammenfassen'
     Z(lz, 'korrektur', 'transfer', 'anwenden', 2, LP,
-      'Ein Rechteck hat die Seitenlängen (3x + 2) cm und (x + 6) cm. Ein Quadrat hat die Seitenlänge (2x + a) cm. Beide Figuren haben für jede positive Zahl x denselben Umfang. Welche Zahl ist a?',
+      'Ein Rechteck hat die Seitenlängen (3x + 2) cm und (x + 6) cm. Ein Quadrat hat die Seitenlänge (2x + a) cm. Für den Umfang zählt man alle vier Seitenlängen zusammen. Beide Figuren haben für jede positive Zahl x denselben Umfang. Welche Zahl ist a?',
       4, '16 : 4',
       [(16, '2 · (2 + 6)', 'den Teil ohne x (16) des Rechtecksumfangs als a eingetragen, ohne durch 4 zu teilen'),
        (8, '2 + 6', 'nur die Zahlen der beiden Rechteckseiten addiert'),
@@ -36,7 +36,7 @@ def bauen():
       'Zeile 1 und 2 stimmen. In Zeile 3 gilt −4y + 5y = (−4 + 5)y = y. Das richtige Ergebnis ist 8x + y.',
       'Fehler-Detektiv mit Begründung; die Übungen enthalten keine Rechnung zum Prüfen.')
     L(lz, 'test', 'darstellung', None, 3, LP,
-      'Im Term 3x² + 5x − 2 ist x² eine eigene Sorte: x²-Glieder sind nur zueinander gleichartig, nicht zu x-Gliedern. Zum Term wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?',
+      'Im Term 3x² + 5x − 2 bedeutet x² dasselbe wie x · x und ist eine eigene Sorte: x²-Glieder sind nur zueinander gleichartig, nicht zu x-Gliedern. Zum Term wird genau ein weiteres Glied addiert: entweder a · x² oder a · x oder eine Zahl a (a ist eine ganze Zahl, aber nicht 0). Danach wird zusammengefasst. Wie viele Glieder kann das Ergebnis mindestens haben, und wie viele höchstens?',
       'mindestens □ Glieder, höchstens □ Glieder', [2, 3], ['3 − 1', '3'],
       [(1, 3, '3', 'übersehen, dass sich ein Glied ganz aufheben kann, zum Beispiel mit −3x²'),
        (1, 1, '3 − 2', 'gemeint, das neue Glied könne zwei Glieder auf einmal aufheben'),
@@ -138,9 +138,9 @@ def bauen():
        'Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten.',
        'Die 4 sind die Hölzer an den beiden Enden der Reihe, 3 · (n − 1) sind die Hölzer, die den Quadraten dazwischen fehlen.'], 0,
       {1: 'Im Term wird 3 · (n − 1) addiert, nicht abgezogen, und gemeinsame Hölzer gibt es nur n − 1, nicht 3 · (n − 1).',
-       2: 'Ecken sind keine Hölzer; oben und unten liegen zusammen 2n Hölzer, nicht 3 · (n − 1).',
+       2: 'Ecken sind keine Hölzer. Oben und unten liegen je n Hölzer, zusammen 2n; das ist nicht 3 · (n − 1), bei Figur 4 zum Beispiel 8 gegen 9.',
        3: 'An den Enden stehen nur 2 senkrechte Hölzer, und den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern des ersten Quadrats dazugezählt.'},
-      'In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann für jedes der n − 1 weiteren Quadrate 3 neue Hölzer (eines teilt es mit dem Nachbarn). '
+      'In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann kommen zu jedem der n − 1 weiteren Quadrate drei neue Hölzer (oben, unten und rechts; das linke teilt es mit dem Nachbarn). '
       'Probe: Figur 2 hat 4 + 3 = 7 Hölzer.',
       'Die Übungen prüfen, ob zwei Zählterme äquivalent sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise gedeutet.')
     A(lz, 'korrektur', 'begruenden', None, 2, LP,

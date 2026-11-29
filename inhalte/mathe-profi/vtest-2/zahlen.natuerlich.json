@@ -564,12 +564,12 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Tim teilt eine Zahl zum Lesen von links in Dreiergruppen ein statt von rechts und liest die Gruppen dann wie üblich mit „Millionen“ und „tausend“. Aus 45 000 120 macht er so 450 | 001 | 20. Wie viele der Zahlen von 1 000 bis 999 999 liest Tim trotzdem richtig?"
+     "text": "Tim teilt eine Zahl zum Lesen von links in Dreiergruppen ein statt von rechts und liest die Gruppen dann wie üblich mit „Millionen“ und „tausend“. Aus 45 000 120 macht er so 450 | 001 | 20. Wie viele der natürlichen Zahlen von 1 000 bis 999 999 liest Tim trotzdem richtig?"
     },
     "o": {
      "wert": 900000
     },
-    "w": "Die Dreiergruppen (Einer, Tausender, Millionen) beginnen immer rechts bei den Einern. Teilt man von links ein, entstehen nur dann dieselben Dreiergruppen, wenn die Zahl 3, 6 oder 9 Stellen hat. Von 1 000 bis 999 999 sind das die sechsstelligen Zahlen 100 000 bis 999 999, also 999 999 − 100 000 + 1 = 900 000 Zahlen. Bei vier- und fünfstelligen Zahlen geht es schief: 4 500 würde zu 450 | 0, also „vierhundertfünfzigtausend“."
+    "w": "Die Dreiergruppen (Einer, Tausender, Millionen) beginnen immer rechts bei den Einern. Teilt man von links ein, entstehen nur dann dieselben Dreiergruppen, wenn die Stellenzahl ein Vielfaches von 3 ist (3, 6, 9, 12, …). Von den vier-, fünf- und sechsstelligen Zahlen der Aufgabe sind das nur die sechsstelligen. Von 1 000 bis 999 999 sind das die sechsstelligen Zahlen 100 000 bis 999 999, also 999 999 − 100 000 + 1 = 900 000 Zahlen. Bei vier- und fünfstelligen Zahlen geht es schief: 4 500 würde zu 450 | 0, also „vierhundertfünfzigtausend“."
    },
    "idee": "Warum von rechts in Dreiergruppen geteilt wird"
   },
@@ -632,7 +632,7 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Eine Zahl, die kleiner als eine Milliarde ist, wird laut gelesen. Wie oft kann das Wort „hundert“ im Zahlwort höchstens vorkommen (auch als Teil eines Wortes wie „dreihundert“ oder „hunderttausend“)? Wie heißt die kleinste Zahl, bei der es so oft vorkommt?",
+     "text": "Eine natürliche Zahl, die kleiner als eine Milliarde ist, wird laut gelesen. Wie oft kann das Wort „hundert“ im Zahlwort höchstens vorkommen (auch als Teil eines Wortes wie „dreihundert“ oder „hunderttausend“)? Wie heißt die kleinste Zahl, bei der es so oft vorkommt?",
      "schablone": "höchstens □-mal; kleinste Zahl □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1316,7 +1316,7 @@
       11
      ]
     },
-    "w": "Auf Zehner gerundet 30 m heißt: von 25 m bis 34 m. Bei 25 m gibt es 25 : 3 = 8 Stücke (Rest 1 m), bei 34 m gibt es 34 : 3 = 11 Stücke (Rest 1 m). Zwischen 8 und 11 Stücke sind möglich, nicht genau 10."
+    "w": "Auf Zehner gerundet 30 m heißt: von 25 m bis 34 m. Bei 25 m gibt es 25 : 3 = 8 Stücke (Rest 1 m), bei 34 m gibt es 34 : 3 = 11 Stücke (Rest 1 m). Zwischen 8 und 11 Stücke sind möglich; 10 Stücke sind möglich, aber nicht sicher."
    },
    "idee": "Rundungsbereich durch eine Zahl geteilt"
   },
@@ -1424,7 +1424,7 @@
     {
      "index": 2,
      "antwort": "Beide Angaben sind falsch, denn eine Läuferzahl wie 22 817 darf man nie runden.",
-     "beschreibung": "Bei einer Läuferzahl kommt es nicht auf die genaue Zahl an; Runden ist sinnvoll.",
+     "beschreibung": "Für einen Zeitungsbericht reicht eine ungefähre Angabe der Läuferzahl; dafür ist Runden sinnvoll.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1535,7 +1535,7 @@
     {
      "index": 2,
      "antwort": "Klasse A hat sicher mehr gesammelt, denn eine auf Hunderter gerundete Zahl liegt nie unter einer auf Zehner gerundeten.",
-     "beschreibung": "Gerundete Zahlen verschiedener Genauigkeit lassen sich so nicht vergleichen: A kann auch nur 260 € haben, B 282 €.",
+     "beschreibung": "300 ist zwar größer als 280, aber gesammelt haben die Klassen andere Beträge: A kann auch nur 260 € haben, B 282 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -1566,7 +1566,7 @@
     "o": {
      "index": 0
     },
-    "w": "„Rund 300 €“ auf Hunderter heißt 250 € bis 349 €, „rund 280 €“ auf Zehner heißt 275 € bis 284 €. Die beiden Bereiche überschneiden sich: A kann mehr haben (340 € gegen 280 €) oder weniger (260 € gegen 282 €). Die Zahl 300 ist nur gröber gerundet, nicht größer. Welche Klasse mehr gesammelt hat, lässt sich nicht sagen."
+    "w": "„Rund 300 €“ auf Hunderter heißt 250 € bis 349 €, „rund 280 €“ auf Zehner heißt 275 € bis 284 €. Die beiden Bereiche überschneiden sich: A kann mehr haben (340 € gegen 280 €) oder weniger (260 € gegen 282 €). Die gerundete Zahl 300 ist zwar größer als 280, aber sie ist gröber gerundet. Welche Klasse wirklich mehr gesammelt hat, lässt sich deshalb nicht sagen."
    },
    "idee": "Gleichgerichtete Rundungsfehler addieren sich"
   },
@@ -2121,7 +2121,7 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Ein Zähler hat fünf Lampen für die Stellenwerte 16, 8, 4, 2 und 1; eine leuchtende Lampe bedeutet 1, eine dunkle 0. Die Lampe für den Stellenwert 4 ist kaputt und bleibt immer dunkel. Wie viele der Zahlen von 0 bis 31 kann der Zähler trotzdem richtig anzeigen?"
+     "text": "Ein Zähler hat fünf Lampen für die Stellenwerte 16, 8, 4, 2 und 1; eine leuchtende Lampe bedeutet 1, eine dunkle 0. Die Lampe für den Stellenwert 4 ist kaputt und bleibt immer dunkel. Wie viele der natürlichen Zahlen von 0 bis 31 kann der Zähler trotzdem richtig anzeigen?"
     },
     "o": {
      "wert": 16

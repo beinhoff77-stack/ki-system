@@ -9,9 +9,9 @@ Position = Index in der Liste `aufgaben` der Datei (ab 0). Kategorien a–g wie 
 - Geprüfter Bestand: `inhalte/themen/*.json` ohne die sechs Themen, die ein anderer Helfer liest
   (zahlen.rechengesetze, zahlen.potenzen_basis, zahlen.natuerlich, gleichungen.bruch, terme.umformen, terme.bruchterme).
 - Aufgaben mit Text ab 200 Zeichen: **362**; nach Zusammenfassen der reinen Zahlenvarianten (Ziffern → #) **288 Vorlagen**
-  in 58 Themen. Gelesen wurde je Vorlage eine Aufgabe, dazu die Erklärung der Lernkarte und die Wörter früherer Karten
+  in 57 Themen. Gelesen wurde je Vorlage eine Aufgabe, dazu die Erklärung der Lernkarte und die Wörter früherer Karten
   desselben Themas.
-- Stand: **alle 58 Themen vollständig durchgesehen**, bis zum letzten (zahlen.schranken).
+- Stand: **alle 57 Themen vollständig durchgesehen**, bis zum letzten (zahlen.schranken).
 - Ergebnis: **45 Tabellenzeilen**, davon **6 echte Mängel** und **39 Grenzfälle**. Eine Zeile kann mehrere Zahlenvarianten
   oder Geschwister-Aufgaben derselben Vorlage umfassen (die Spalte „Pos“ nennt sie). Die große Mehrheit der 288 Vorlagen
   (also über 240) ist ohne Beanstandung gelesen worden und steht nicht in der Tabelle.

@@ -192,7 +192,7 @@ waehle('VT2-030', lambda m: m.startswith('In Zeile 3') and -4 + 5 == 1)
 _g31 = [(2, 3, 5, -2)]  # Koeffizienten x², x, Zahl
 _n31 = [sum(1 for c in (c2 + (a if k == 0 else 0), c1 + (a if k == 1 else 0), c0 + (a if k == 2 else 0)) if c) for c2, c1, c0 in [(3, 5, -2)] for k in range(3) for a in range(-20, 21) if a]
 pruefe('VT2-031', [min(_n31), max(_n31)])
-pruefe('VT2-032', (lambda x: 5*x - 7 + 3 - 4*x - x + 10)(987654))
+pruefe('VT2-032', (lambda x: 6*x + 4 + 2*x + 1)(25) - (lambda x: 6*x + 4 - 2*x + 1)(25))
 _t33 = lambda a, b: 7*a - 2*b + 3 - 4*a + 5*b - a
 _d33 = {_t33(a, b) - _t33(a + 1, b - 1) for a in range(-6, 7) for b in range(-6, 7)}
 assert len(_d33) == 1
@@ -211,8 +211,9 @@ _z39 = all((a == c and b == d) for a in range(-5, 6) for b in range(-5, 6) for c
 waehle('VT2-039', lambda m: m.startswith('Sie sind gleichwertig') and _z39 and [x for x in (1, 2) if x*x == 3*x - 2] == [1, 2])
 _t40 = {'erst': lambda n: 4 + 3 * (n - 1), 'je3': lambda n: 3 * n + 1, 'ab': lambda n: 4 * n - (n - 1), 'getrennt': lambda n: n + n + (n + 1)}
 assert len({tuple(t(n) for n in range(1, 30)) for t in _t40.values()}) == 1
-waehle('VT2-040', lambda m: m.startswith('Sie hat das erste Quadrat mit 4 Hölzern'))
-pruefe('VT2-041', [k for k in range(-50, 51) if all(F(2*x + k, 2) - x == 10 for x in range(-5, 6))][0])
+waehle('VT2-040', lambda m: m.startswith('Die 4 sind die Hölzer des ersten Quadrats'))
+_g41 = [(lambda x: 2*(x + 3), lambda x: 2*x + 6), (lambda x: 3*x - (x - 4), lambda x: 2*x + 4)]
+waehle('VT2-041', lambda m: m.startswith('Sie sind wieder gleichwertig') and all(ev(lambda x: A(2*x)) == ev(lambda x: B(2*x)) for A, B in _g41))
 def _f42(a, b): return sum(1 for x in range(-60, 61) if a * x + 9 == 2 * x + b)
 assert all(_f42(2, b) == 0 for b in range(-9, 20) if b != 9) and _f42(2, 9) == 121 and all(_f42(a, b) <= 1 for a in range(-5, 6) if a != 2 for b in range(-9, 20))
 assert _f42(3, 9) == 1 and _f42(3, 4) == 1
@@ -250,8 +251,7 @@ _l89 = [t*1000 + h*100 + z*10 + e for t in range(10) for h in range(10) for z in
 pruefe('VT2-089', [min(_l89), max(_l89)])
 # ziffern_zu_zahlwort
 pruefe('VT2-090', sum(1 for n in range(10**6 + 1, 2 * 10**6) if 'tausend' not in wort(n)))
-waehle('VT2-091', lambda m: m.startswith('Immer acht') and wort(10**7).startswith('zehn Millionen') and wort(10999999).startswith('zehn Millionen')
-       and not wort(11 * 10**6).startswith('zehn Millionen') and len(str(10**7)) == len(str(10999999)) == 8)
+pruefe('VT2-091', sum(1 for k in range(6) if 'tausend' in wort(7 * 10**6 + 5 * 10**k)))
 waehle('VT2-092', lambda m: m.startswith('In Zeile 3'))
 def _gr(s, links):
     if links: return [s[i:i + 3] for i in range(0, len(s), 3)]

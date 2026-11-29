@@ -13,11 +13,10 @@
    "kennung": "VT2-029",
    "thema": "terme.umformen",
    "lernkarte": "zusammenfassen",
-   "pool": "test",
-   "ersetzt_test": true,
+   "pool": "korrektur",
    "typ": "transfer",
    "form": "anwenden",
-   "stufe": 3,
+   "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "rr.tauschen",
@@ -50,8 +49,8 @@
    "aufgabe": {
     "l": "zusammenfassen",
     "t": "zusammenfassen",
-    "p": "test",
-    "s": 3,
+    "p": "korrektur",
+    "s": 2,
     "g": "transfer",
     "y": "zahl",
     "f": {
@@ -80,21 +79,21 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "In Zeile 1, weil x-Glieder und y-Glieder zusammengehören, denn in beiden steht eine Variable.",
+     "antwort": "In Zeile 1, weil man x-Glieder und y-Glieder ebenfalls immer miteinander zusammenfassen darf.",
      "beschreibung": "Glaubt, alle Variablen seien gleichartig; gleichartig sind nur Glieder mit derselben Variablen (und Hochzahl).",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "In Zeile 2, weil 6x + 2x = 8x nicht gilt, wenn dazwischen y-Glieder stehen.",
+     "antwort": "In Zeile 2, weil 6x + 2x = 8x nicht gilt, wenn im Term dazwischen noch y-Glieder stehen.",
      "beschreibung": "Meint, die Reihenfolge im Term verbiete das Zusammenfassen; die Glieder dürfen vertauscht werden.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "In Zeile 4, weil das Ergebnis nur ein x-Glied haben darf.",
+     "antwort": "In Zeile 4, weil im Ergebnis außer dem x-Glied kein weiteres Glied mehr stehen darf.",
      "beschreibung": "Meint, ein Ergebnis dürfe nur eine Variable enthalten; 8x und y-Glieder bleiben getrennt stehen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -111,10 +110,10 @@
      "text": "Tim fasst 6x − 4y + 2x + 5y zusammen. Zeile 1: Gleichartig sind 6x und 2x sowie −4y und 5y. Zeile 2: Für die x-Glieder gilt 6x + 2x = 8x. Zeile 3: Für die y-Glieder gilt −4y + 5y = −9y. Zeile 4: Also ist 6x − 4y + 2x + 5y = 8x − 9y. In welcher Zeile steckt der erste Fehler, und warum?"
     },
     "a": [
-     "In Zeile 1, weil x-Glieder und y-Glieder zusammengehören, denn in beiden steht eine Variable.",
-     "In Zeile 2, weil 6x + 2x = 8x nicht gilt, wenn dazwischen y-Glieder stehen.",
+     "In Zeile 1, weil man x-Glieder und y-Glieder ebenfalls immer miteinander zusammenfassen darf.",
+     "In Zeile 2, weil 6x + 2x = 8x nicht gilt, wenn im Term dazwischen noch y-Glieder stehen.",
      "In Zeile 3, weil −4y + 5y = 1y = y ist und Tim 4 und 5 addiert hat, statt sie zu verrechnen.",
-     "In Zeile 4, weil das Ergebnis nur ein x-Glied haben darf."
+     "In Zeile 4, weil im Ergebnis außer dem x-Glied kein weiteres Glied mehr stehen darf."
     ],
     "o": {
      "index": 2
@@ -127,10 +126,11 @@
    "kennung": "VT2-031",
    "thema": "terme.umformen",
    "lernkarte": "zusammenfassen",
-   "pool": "korrektur",
+   "pool": "test",
+   "ersetzt_test": true,
    "typ": "darstellung",
    "form": null,
-   "stufe": 2,
+   "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "rr.tauschen",
@@ -169,8 +169,8 @@
    "aufgabe": {
     "l": "zusammenfassen",
     "t": "zusammenfassen",
-    "p": "korrektur",
-    "s": 2,
+    "p": "test",
+    "s": 3,
     "g": "darstellung",
     "y": "luecken",
     "f": {
@@ -193,34 +193,34 @@
    "thema": "terme.umformen",
    "lernkarte": "zusammenfassen",
    "pool": "sicherung",
-   "typ": "transfer",
-   "form": "anwenden",
+   "typ": "parameter",
+   "form": null,
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "rr.tauschen",
-   "abgrenzung": "Alle x-Glieder heben sich auf, der Wert hängt nicht von x ab; die Übungen haben immer ein x-Glied im Ergebnis.",
+   "abgrenzung": "Die Übungen fassen gegebene Terme zusammen; hier wird ohne ganzes Ausrechnen die Wirkung eines einzigen geänderten Glieds auf den Wert erschlossen.",
    "antwortform": "zahl",
-   "loesung_rechnung": "−7 + 3 + 10",
+   "loesung_rechnung": "4 · 25",
    "fehlbilder": [
     {
+     "antwort": 4,
+     "rechnung": "2 + 2",
+     "beschreibung": "nur die Zahlen vor x verglichen und x = 25 nicht berücksichtigt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 50,
+     "rechnung": "2 · 25",
+     "beschreibung": "nur das Wegfallen von −2x gezählt, nicht das Hinzukommen von +2x",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
      "antwort": 0,
-     "rechnung": "5 − 4 − 1",
-     "beschreibung": "nur die x-Glieder betrachtet und die Zahlen vergessen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 20,
-     "rechnung": "7 + 3 + 10",
-     "beschreibung": "alle Zahlen ohne Vorzeichen addiert",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 987660,
-     "rechnung": "987654 + 6",
-     "beschreibung": "die x-Glieder zu x zusammengefasst und das −x vergessen",
+     "rechnung": "0",
+     "beschreibung": "gemeint, ein Glied in der Mitte des Terms verändere den Wert nicht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -230,15 +230,15 @@
     "t": "zusammenfassen",
     "p": "sicherung",
     "s": 2,
-    "g": "transfer",
+    "g": "parameter",
     "y": "zahl",
     "f": {
-     "text": "Der Term 5x − 7 + 3 − 4x − x + 10 wird zusammengefasst. Welchen Wert hat er für x = 987 654?"
+     "text": "Im Term 6x + 4 − 2x + 1 wird das Glied −2x durch das Glied +2x ersetzt; alles andere bleibt. Um wie viel ändert sich dadurch der Wert des Terms für x = 25?"
     },
     "o": {
-     "wert": 6
+     "wert": 100
     },
-    "w": "5x − 4x − x = 0x: Die x-Glieder heben sich auf. Die Zahlen ergeben −7 + 3 + 10 = 6. Der Term hat für jede Zahl x den Wert 6, auch für x = 987 654; einsetzen und ausrechnen ist gar nicht nötig."
+    "w": "Statt −2x steht jetzt +2x: Das Glied −2x fällt weg (der Wert wird um 2x größer), und +2x kommt dazu (noch einmal 2x). Zusammen wird der Wert um 4x größer, für x = 25 also um 4 · 25 = 100. Probe: vorher 6x − 2x + 5 = 4x + 5 = 105, nachher 6x + 2x + 5 = 8x + 5 = 205."
    },
    "idee": "Gegenläufige x-Glieder heben sich auf"
   },
@@ -300,11 +300,10 @@
    "kennung": "VT2-034",
    "thema": "terme.umformen",
    "lernkarte": "minusklammer",
-   "pool": "test",
-   "ersetzt_test": true,
+   "pool": "sicherung",
    "typ": "rueckwaerts",
    "form": null,
-   "stufe": 3,
+   "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "rr.minusklammer",
@@ -344,8 +343,8 @@
    "aufgabe": {
     "l": "minusklammer",
     "t": "minusklammer",
-    "p": "test",
-    "s": 3,
+    "p": "sicherung",
+    "s": 2,
     "g": "rueckwaerts",
     "y": "zahl",
     "f": {
@@ -463,7 +462,7 @@
     },
     {
      "index": 3,
-     "antwort": "Beide haben recht, denn beide Terme enthalten 50, x und 3 und dazu zweimal ein Minuszeichen.",
+     "antwort": "Beide haben recht, denn es ist egal, ob man um x − 3 eine Klammer schreibt oder nicht.",
      "beschreibung": "Die Klammer ändert das Vorzeichen der 3: 50 − (x − 3) = 50 − x + 3, das ist nicht 50 − x − 3.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -483,7 +482,7 @@
      "Mia hat recht, denn Lisa zahlt x − 3 €, und durch das Pfand bleibt ihr mehr Geld übrig.",
      "Keiner hat recht, denn Lisa hat nach dem Einkauf 50 − x €, und das Pfand ändert daran nichts.",
      "Ben hat recht, denn das Pfand ist ebenfalls ein Betrag, der von Lisas 50 € abgeht.",
-     "Beide haben recht, denn beide Terme enthalten 50, x und 3 und dazu zweimal ein Minuszeichen."
+     "Beide haben recht, denn es ist egal, ob man um x − 3 eine Klammer schreibt oder nicht."
     ],
     "o": {
      "index": 0
@@ -569,7 +568,8 @@
    "kennung": "VT2-038",
    "thema": "terme.umformen",
    "lernkarte": "minusklammer",
-   "pool": "sicherung",
+   "pool": "test",
+   "ersetzt_test": true,
    "typ": "transfer",
    "form": null,
    "stufe": 3,
@@ -627,7 +627,7 @@
    "aufgabe": {
     "l": "minusklammer",
     "t": "minusklammer",
-    "p": "sicherung",
+    "p": "test",
     "s": 3,
     "g": "transfer",
     "y": "luecken",
@@ -663,21 +663,21 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Das hängt noch von a ab, denn die Einsetzungen x = 0 und x = 1 legen zwar die Zahl b fest, die Zahl a dagegen noch nicht.",
-     "beschreibung": "x = 1 liefert a + b; weil b schon feststeht, liegt damit auch a fest.",
+     "antwort": "Sie haben für x = 2 sicher verschiedene Werte, denn nach zwei Übereinstimmungen müssen sich solche Terme unterscheiden.",
+     "beschreibung": "Gleichwertige Terme stimmen für jede Zahl überein, auch nach zwei Übereinstimmungen; hier sind die Terme gleichwertig.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Sie sind nicht gleichwertig, denn sie stimmen nur für die Zahlen 0 und 1 überein, für andere Zahlen meist nicht.",
+     "antwort": "Sie sind nicht gleichwertig, denn gleichwertige Terme müssen auch genau gleich aussehen.",
      "beschreibung": "Sind a und b bei beiden Termen gleich, stimmen die Werte für jede Zahl überein, nicht nur für 0 und 1.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Das weiß man nicht, denn durch Einsetzen einzelner Zahlen kann man nie beweisen, dass zwei Terme gleichwertig sind.",
+     "antwort": "Das weiß man nicht, denn trotz der beiden Übereinstimmungen könnten die Zahlen a noch verschieden sein.",
      "beschreibung": "Bei Termen der Form a · x + b genügen zwei Zahlen: x = 0 liefert b, x = 1 liefert a + b und damit auch a.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -694,10 +694,10 @@
      "text": "Zwei Terme haben beide die Form a · x + b (a und b stehen jeweils für feste Zahlen, zum Beispiel 3x + 5 oder 2x − 1). Sie haben für x = 0 denselben Wert und auch für x = 1 denselben Wert. Welche Aussage stimmt?"
     },
     "a": [
-     "Das hängt noch von a ab, denn die Einsetzungen x = 0 und x = 1 legen zwar die Zahl b fest, die Zahl a dagegen noch nicht.",
+     "Sie haben für x = 2 sicher verschiedene Werte, denn nach zwei Übereinstimmungen müssen sich solche Terme unterscheiden.",
      "Sie sind gleichwertig, denn x = 0 zeigt, dass die Zahlen b gleich sind, und x = 1 dann, dass auch die a gleich sind.",
-     "Sie sind nicht gleichwertig, denn sie stimmen nur für die Zahlen 0 und 1 überein, für andere Zahlen meist nicht.",
-     "Das weiß man nicht, denn durch Einsetzen einzelner Zahlen kann man nie beweisen, dass zwei Terme gleichwertig sind."
+     "Sie sind nicht gleichwertig, denn gleichwertige Terme müssen auch genau gleich aussehen.",
+     "Das weiß man nicht, denn trotz der beiden Übereinstimmungen könnten die Zahlen a noch verschieden sein."
     ],
     "o": {
      "index": 1
@@ -717,27 +717,27 @@
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "id.algebra.term",
-   "abgrenzung": "Die Übungen prüfen, ob zwei Zählterme gleichwertig sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise erschlossen, während alle angebotenen Zählweisen richtig zählen.",
+   "abgrenzung": "Die Übungen prüfen, ob zwei Zählterme gleichwertig sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise gedeutet.",
    "antwortform": "auswahl",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Sie hat die n Hölzer oben, die n Hölzer unten und die senkrechten Hölzer jeweils getrennt gezählt.",
-     "beschreibung": "Diese Zählweise führt zu n + n + (n + 1); gleichwertig, aber nicht die Form 4 + 3 · (n − 1).",
+     "antwort": "Die 4 sind die Hölzer des letzten Quadrats, 3 · (n − 1) sind die Hölzer, die den anderen Quadraten fehlen.",
+     "beschreibung": "Den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern dazugezählt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Sie hat für jedes Quadrat 3 Hölzer gezählt und am Ende noch ein einzelnes Holz für den Anfang dazugenommen.",
-     "beschreibung": "Diese Zählweise führt zu 3 · n + 1; das ist gleichwertig, aber nicht Mias Term.",
+     "antwort": "Die 4 sind die Hölzer jedes Quadrats, 3 · (n − 1) sind die gemeinsamen Hölzer, die Mia danach wieder abzieht.",
+     "beschreibung": "Im Term wird 3 · (n − 1) addiert, nicht abgezogen, und gemeinsame Hölzer gibt es nur n − 1, nicht 3 · (n − 1).",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Sie hat jedes Quadrat mit 4 Hölzern gezählt und danach die gemeinsamen Hölzer wieder abgezogen.",
-     "beschreibung": "Diese Zählweise führt zu 4 · n − (n − 1); auch gleichwertig, aber anders gebaut als Mias Term.",
+     "antwort": "Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten.",
+     "beschreibung": "Ecken sind keine Hölzer; oben und unten liegen zusammen 2n Hölzer, nicht 3 · (n − 1).",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -750,18 +750,18 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n mit dem Term 4 + 3 · (n − 1) gezählt. Welche Zählweise passt zum Aufbau ihres Terms?"
+     "text": "Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n mit dem Term 4 + 3 · (n − 1) gezählt, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?"
     },
     "a": [
-     "Sie hat die n Hölzer oben, die n Hölzer unten und die senkrechten Hölzer jeweils getrennt gezählt.",
-     "Sie hat für jedes Quadrat 3 Hölzer gezählt und am Ende noch ein einzelnes Holz für den Anfang dazugenommen.",
-     "Sie hat das erste Quadrat mit 4 Hölzern gezählt und für jedes weitere Quadrat 3 Hölzer dazugenommen.",
-     "Sie hat jedes Quadrat mit 4 Hölzern gezählt und danach die gemeinsamen Hölzer wieder abgezogen."
+     "Die 4 sind die Hölzer des letzten Quadrats, 3 · (n − 1) sind die Hölzer, die den anderen Quadraten fehlen.",
+     "Die 4 sind die Hölzer jedes Quadrats, 3 · (n − 1) sind die gemeinsamen Hölzer, die Mia danach wieder abzieht.",
+     "Die 4 sind die Hölzer des ersten Quadrats, 3 · (n − 1) sind je 3 neue Hölzer für die übrigen n − 1 Quadrate.",
+     "Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten."
     ],
     "o": {
      "index": 2
     },
-    "w": "In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann für jedes der n − 1 weiteren Quadrate 3 neue Hölzer. Die anderen Zählweisen ergeben 3n + 1, 4n − (n − 1) und n + n + (n + 1). Alle vier Terme sind gleichwertig (jeweils 3n + 1), denn alle zählen dieselben Hölzer richtig; nur ihr Aufbau verrät den Zählweg."
+    "w": "In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann für jedes der n − 1 weiteren Quadrate 3 neue Hölzer (eines teilt es mit dem Nachbarn). Probe: Figur 2 hat 4 + 3 = 7 Hölzer."
    },
    "idee": "Aus dem Aufbau eines Terms die Zählweise erschließen"
   },
@@ -770,34 +770,33 @@
    "thema": "terme.umformen",
    "lernkarte": "aequivalenz",
    "pool": "korrektur",
-   "typ": "rueckwaerts",
+   "typ": "begruenden",
    "form": null,
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "id.algebra.term",
-   "abgrenzung": "Die Übungen vergleichen gegebene Terme; hier wird ein Zahlenrätsel als Term geschrieben, um zu sehen, warum das Ergebnis nicht von der gedachten Zahl abhängt, und rückwärts eine Zahl bestimmt.",
-   "antwortform": "zahl",
-   "loesung_rechnung": "2 · 10",
+   "abgrenzung": "Die Übungen prüfen zwei feste Terme; hier wird aus der Bedeutung von „gleichwertig“ geschlossen, ohne die Terme zu kennen.",
+   "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "antwort": 10,
-     "rechnung": "10",
-     "beschreibung": "k gleich dem gewünschten Ergebnis gesetzt; beim Halbieren wird aber auch k halbiert",
+     "index": 1,
+     "antwort": "Sie sind nicht mehr gleichwertig, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.",
+     "beschreibung": "Gleichwertige Terme haben für jede Zahl denselben Wert; setzt man in beide dieselbe Zahl 2x ein, kommt wieder in beiden dasselbe heraus.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 5,
-     "rechnung": "10 : 2",
-     "beschreibung": "das gewünschte Ergebnis halbiert statt verdoppelt",
+     "index": 2,
+     "antwort": "Sie sind erst gleichwertig, wenn man auch die Zahlglieder verdoppelt, denn alle Teile müssen gleich behandelt werden.",
+     "beschreibung": "Die Zahlglieder bleiben, wie sie sind; trotzdem sind die neuen Terme gleichwertig, zum Beispiel 4x + 6 und 2(2x + 3).",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 40,
-     "rechnung": "4 · 10",
-     "beschreibung": "zweimal verdoppelt, weil im Rätsel „verdoppeln“ und „halbieren“ vorkommen",
+     "index": 3,
+     "antwort": "Sie sind nur gleichwertig, wenn A und B kein Zahlglied haben, denn sonst passt das Verdoppeln nicht zusammen.",
+     "beschreibung": "Auch mit Zahlglied bleibt es gleichwertig: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, beide 4x + 6.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -807,15 +806,21 @@
     "t": "aequivalenz",
     "p": "korrektur",
     "s": 2,
-    "g": "rueckwaerts",
-    "y": "zahl",
+    "g": "begruenden",
+    "y": "auswahl",
     "f": {
-     "text": "Mia stellt ein Zahlenrätsel: „Denke dir eine Zahl. Verdopple sie, addiere eine Zahl k, halbiere das Ergebnis und ziehe die gedachte Zahl ab.“ Mia will, dass für jede gedachte Zahl 10 herauskommt. Welche Zahl muss sie für k wählen?"
+     "text": "Die Terme A und B sind gleichwertig. In beiden Termen wird jedes x durch 2x ersetzt (zum Beispiel wird aus 3x + 1 dann 3 · 2x + 1). Welche Aussage über die beiden neuen Terme stimmt?"
     },
+    "a": [
+     "Sie sind wieder gleichwertig, denn A und B haben für jede Zahl denselben Wert, also auch für das Doppelte jeder Zahl.",
+     "Sie sind nicht mehr gleichwertig, denn das Ersetzen wirkt in zwei verschiedenen Termen verschieden stark.",
+     "Sie sind erst gleichwertig, wenn man auch die Zahlglieder verdoppelt, denn alle Teile müssen gleich behandelt werden.",
+     "Sie sind nur gleichwertig, wenn A und B kein Zahlglied haben, denn sonst passt das Verdoppeln nicht zusammen."
+    ],
     "o": {
-     "wert": 20
+     "index": 0
     },
-    "w": "Als Term mit der gedachten Zahl x: (2x + k) : 2 − x = x + k : 2 − x = k : 2. Die gedachte Zahl fällt heraus; übrig bleibt die Hälfte von k. Damit immer 10 herauskommt, muss k : 2 = 10 sein, also k = 20. Probe mit 7: 14, 34, 17, 17 − 7 = 10."
+    "w": "Gleichwertig heißt: Für jede Zahl, die man für x einsetzt, haben A und B denselben Wert. Ersetzt man x durch 2x, setzt man für jede Zahl t in Wahrheit 2t in A und B ein – und dort stimmen A und B ja überein. Beispiel: 2(x + 3) und 2x + 6 werden zu 2(2x + 3) und 4x + 6, und beide sind 4x + 6."
    },
    "idee": "Zahlenrätsel rückwärts: Ergebnis hängt nicht von der Zahl ab"
   },
@@ -834,7 +839,7 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Ist a = 2 und b = 9, so haben die beiden Terme für genau eine Zahl x denselben Wert.",
      "beschreibung": "Bei a = 2 und b = 9 sind es dieselben Terme; sie stimmen für jede Zahl x überein, nicht nur für eine.",
      "fehlbild": null,
@@ -866,13 +871,13 @@
      "text": "Gegeben sind die Terme a · x + 9 und 2x + b; a und b sind feste Zahlen. Welche Aussage stimmt?"
     },
     "a": [
-     "Ist a = 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert.",
      "Ist a = 2 und b = 9, so haben die beiden Terme für genau eine Zahl x denselben Wert.",
+     "Ist a = 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert.",
      "Ist a nicht 2 und b = 9, so haben die beiden Terme für jede Zahl x denselben Wert.",
      "Ist a nicht 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert."
     ],
     "o": {
-     "index": 0
+     "index": 1
     },
     "w": "Der Unterschied der Terme ist (a · x + 9) − (2x + b) = (a − 2) · x + (9 − b). Ist a = 2, fällt das x weg, und der Unterschied ist immer 9 − b: für b = 9 immer 0 (gleichwertig), für b nicht 9 nie 0 (keine Übereinstimmung). Ist a nicht 2, ändert sich der Unterschied mit x und ist an genau einer Stelle 0."
    },

@@ -94,7 +94,7 @@
     },
     {
      "index": 2,
-     "antwort": "Die Zehntausenderziffer war um 4 größer als die Tausenderziffer, denn sie steht weiter links und zählt deshalb mehr.",
+     "antwort": "Die Zehntausenderziffer war um 4 größer als die Tausenderziffer, denn beim Tausch wächst eine Zahl nur, wenn die größere Ziffer nach hinten rückt.",
      "beschreibung": "Verwechselt die Richtung: Rückt die größere Ziffer von der Zehntausender- an die Tausenderstelle, wird die Zahl kleiner, nicht größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -120,7 +120,7 @@
     "a": [
      "Über die beiden Ziffern lässt sich nichts sagen, denn der Zuwachs hängt auch von den übrigen Ziffern ab.",
      "Die Tausenderziffer war um 4 größer als die Zehntausenderziffer, denn jeder Unterschied von 1 bringt hier 9 000.",
-     "Die Zehntausenderziffer war um 4 größer als die Tausenderziffer, denn sie steht weiter links und zählt deshalb mehr.",
+     "Die Zehntausenderziffer war um 4 größer als die Tausenderziffer, denn beim Tausch wächst eine Zahl nur, wenn die größere Ziffer nach hinten rückt.",
      "Die beiden Ziffern waren 0 und 4, denn nur dann wird die Zahl durch den Tausch um genau 36 000 größer."
     ],
     "o": {
@@ -219,14 +219,14 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Nur die Null am Ende wird gebraucht, denn die mittlere Null spricht man nicht mit: 7 090 ist wie 790.",
+     "antwort": "Nur die Null am Ende wird gebraucht, denn eine Null in der Mitte verschiebt keine Ziffer: 7 090 ist wie 790.",
      "beschreibung": "Was man nicht spricht, kann trotzdem nötig sein: Ohne die mittlere Null stünde die 7 an der Hunderterstelle, 790 ist viel kleiner.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Die Nullen sind nichts wert und dürfen weggelassen werden: 7 090 ist dasselbe wie 79.",
+     "antwort": "Die Nullen dürfen weggelassen werden, denn ohne sie ändert sich die Zahl nicht: 7 090 ist wie 79.",
      "beschreibung": "Die Nullen sind selbst nichts wert, bestimmen aber, an welchen Stellen die 7 und die 9 stehen; 79 ist viel kleiner als 7 090.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -250,10 +250,10 @@
      "text": "Welche Aussage über die beiden Nullen in der Zahl 7 090 stimmt?"
     },
     "a": [
-     "Nur die Null am Ende wird gebraucht, denn die mittlere Null spricht man nicht mit: 7 090 ist wie 790.",
-     "Die Nullen sind nichts wert und dürfen weggelassen werden: 7 090 ist dasselbe wie 79.",
+     "Nur die Null am Ende wird gebraucht, denn eine Null in der Mitte verschiebt keine Ziffer: 7 090 ist wie 790.",
+     "Die Nullen dürfen weggelassen werden, denn ohne sie ändert sich die Zahl nicht: 7 090 ist wie 79.",
      "Nur die mittlere Null wird gebraucht, die Null am Ende darf wegfallen, denn 709 ist so viel wie 7 090.",
-     "Die Nullen halten Hunderter- und Einerstelle frei, ohne sie wäre die Zahl 79."
+     "Die Nullen halten Hunderter- und Einerstelle frei, denn ohne sie wäre die Zahl nur 79."
     ],
     "o": {
      "index": 3
@@ -410,33 +410,34 @@
    "thema": "zahlen.natuerlich",
    "lernkarte": "ziffern_zu_zahlwort",
    "pool": "korrektur",
-   "typ": "begruenden",
+   "typ": "transfer",
    "form": null,
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M5 1 (Natürliche Zahlen)",
    "regel": "id.zahlen.schreibweisen",
-   "abgrenzung": "Die Übungen lesen einzelne Zahlen; hier wird allgemein begründet, dass nicht gesprochene Klassen trotzdem ihre Stellen behalten.",
-   "antwortform": "auswahl",
+   "abgrenzung": "Die Übungen lesen eine fertige Zahl; hier wird überlegt, an welchen Stellen eine einzige Ziffer ein Klassenwort hervorruft.",
+   "antwortform": "zahl",
+   "loesung_rechnung": "6 − 3",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Immer sieben, denn eine Million hat sieben Stellen, und zehn Millionen gehören ebenfalls zu den Millionen.",
-     "beschreibung": "Zehn Millionen sind schon 10 000 000 mit acht Stellen; die Millionenklasse ist hier zweistellig.",
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "gemeint, bei jeder Stelle komme „tausend“ vor, weil die Zahl größer als tausend ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "Mehr als acht, sobald noch etwas folgt, denn jedes weitere Wort wie „tausend“ oder „hundert“ hängt Stellen an.",
-     "beschreibung": "Weitere Wörter füllen nur die Nullen der Tausender- und Einerklasse; auch „zehn Millionen neunhundertneunundneunzigtausend…“ hat acht Stellen.",
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur die Tausenderstelle selbst gezählt, nicht Zehntausender- und Hunderttausenderstelle",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "Das hängt vom Rest ab, denn nur wenn danach noch Tausender und Einer genannt werden, braucht man alle Stellen.",
-     "beschreibung": "Auch Klassen, die man nicht spricht, schreibt man mit Nullen: „zehn Millionen fünf“ ist 10 000 005 mit acht Stellen.",
+     "antwort": 4,
+     "rechnung": "3 + 1",
+     "beschreibung": "auch die Hunderterstelle mitgezählt, weil dort „fünfhundert“ entsteht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -446,21 +447,15 @@
     "t": "ziffern_zu_zahlwort",
     "p": "korrektur",
     "s": 2,
-    "g": "begruenden",
-    "y": "auswahl",
+    "g": "transfer",
+    "y": "zahl",
     "f": {
-     "text": "Das Zahlwort einer Zahl beginnt mit „zehn Millionen“; danach kann noch etwas folgen oder auch nichts. Wie viele Stellen hat die Zahl, wenn man sie mit Ziffern schreibt?"
+     "text": "In der Zahl 7 000 000 wird genau eine der sechs Nullen durch eine 5 ersetzt. Bei wie vielen der sechs möglichen Stellen kommt danach im Zahlwort das Wort „tausend“ vor (auch als Teil eines Wortes)?"
     },
-    "a": [
-     "Immer sieben, denn eine Million hat sieben Stellen, und zehn Millionen gehören ebenfalls zu den Millionen.",
-     "Mehr als acht, sobald noch etwas folgt, denn jedes weitere Wort wie „tausend“ oder „hundert“ hängt Stellen an.",
-     "Immer acht, denn hinter der Millionenklasse 10 stehen stets zwei volle Dreiergruppen, notfalls aus Nullen.",
-     "Das hängt vom Rest ab, denn nur wenn danach noch Tausender und Einer genannt werden, braucht man alle Stellen."
-    ],
     "o": {
-     "index": 2
+     "wert": 3
     },
-    "w": "„zehn Millionen“ heißt: Die Millionenklasse ist 10. Dahinter kommen immer die Tausenderklasse und die Einerklasse mit je drei Stellen, auch wenn sie nur Nullen enthalten und man sie nicht spricht. Also 2 + 3 + 3 = 8 Stellen, von 10 000 000 („zehn Millionen“) bis 10 999 999."
+    "w": "Das Wort „tausend“ wird nur gesprochen, wenn die Tausenderklasse nicht leer ist. Zu ihr gehören die Tausender-, die Zehntausender- und die Hunderttausenderstelle: 7 005 000 („sieben Millionen fünftausend“), 7 050 000, 7 500 000. Steht die 5 in der Einerklasse (7 000 005, 7 000 050, 7 000 500), heißt die Zahl „sieben Millionen fünf“, „… fünfzig“, „… fünfhundert“. Also 3 Stellen."
    },
    "idee": "Nicht gesprochene Klassen behalten ihre Stellen"
   },
@@ -479,14 +474,14 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "In Zeile 1, weil eine siebenstellige Zahl keine Millionenklasse hat, sondern nur eine Tausenderklasse.",
      "beschreibung": "Eine siebenstellige Zahl hat sehr wohl eine Millionenklasse (7 Stellen = 1 + 3 + 3).",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "In Zeile 4, weil man das Wort „Millionen“ nie mit dem Wort „hundert“ verbinden darf.",
      "beschreibung": "Das Wort „Millionen“ kann mit jedem anderen Zahlwort verbunden werden; der Fehler liegt schon bei der Stelle der 9.",
      "fehlbild": null,
@@ -511,13 +506,13 @@
      "text": "Nina liest die Zahl 3 000 900. Zeile 1: Die Zahl hat sieben Stellen: Millionenklasse, Tausenderklasse und Einerklasse. Zeile 2: Die Millionenklasse ist 3, die Tausenderklasse besteht nur aus Nullen. Zeile 3: Die 9 steht deshalb an der Hunderttausenderstelle: neunhunderttausend. Zeile 4: Nina liest also „drei Millionen neunhunderttausend“. In welcher Zeile steckt der erste Fehler, und warum?"
     },
     "a": [
-     "In Zeile 3, weil die 9 in der Einerklasse steht und nur die Tausenderklasse aus Nullen besteht.",
      "In Zeile 1, weil eine siebenstellige Zahl keine Millionenklasse hat, sondern nur eine Tausenderklasse.",
      "In Zeile 4, weil man das Wort „Millionen“ nie mit dem Wort „hundert“ verbinden darf.",
+     "In Zeile 3, weil die 9 in der Einerklasse steht und nur die Tausenderklasse aus Nullen besteht.",
      "In Zeile 2, weil eine Klasse nicht nur aus Nullen bestehen darf; man müsste dort eine Ziffer ergänzen."
     ],
     "o": {
-     "index": 0
+     "index": 2
     },
     "w": "Von rechts in Dreiergruppen: 3 | 000 | 900. Die Tausenderklasse ist 000 und wird nicht gesprochen. Die 900 steht in der Einerklasse: neunhundert. Richtig: drei Millionen neunhundert."
    },
@@ -727,22 +722,22 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Das stimmt immer, denn verdoppelt man eine Zahl, die auf einem Strich liegt, kommt man wieder genau auf einen Strich.",
+     "index": 1,
+     "antwort": "Das stimmt immer, denn verdoppelt man eine Zahl, die auf einem Strich liegt, kommt man jedes Mal wieder genau auf einen Strich.",
      "beschreibung": "Das gilt nur, wenn der Strahl bei 0 beginnt; hier beginnt er bei 300, und schon 300 · 2 = 600 liegt zwischen 500 und 700.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Das lässt sich nicht entscheiden, denn man weiß nicht, wie viele Zentimeter ein Abstand zwischen zwei Strichen lang ist.",
+     "antwort": "Das lässt sich nicht entscheiden, denn dafür bräuchte man die Länge eines Abstands in Zentimetern.",
      "beschreibung": "Ob eine Zahl auf einem Strich liegt, hängt nur von den Zahlen an den Strichen ab, nicht von der Länge in cm.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Das stimmt manchmal, zum Beispiel bei 500, denn das Doppelte 1 000 ist eine runde Zahl und liegt deshalb sicher auf einem Strich.",
+     "antwort": "Das stimmt manchmal, denn runde Zahlen wie Tausender liegen auf jedem Zahlenstrahl auf einem Strich.",
      "beschreibung": "1 000 liegt zwischen den Strichen 900 und 1 100; eine runde Zahl muss nicht auf einem Strich liegen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -759,13 +754,13 @@
      "text": "Ein Zahlenstrahl beginnt bei 300; die Striche haben gleiche Abstände und sind der Reihe nach mit 300, 500, 700, 900, … beschriftet. Tim behauptet: „Wenn eine Zahl auf einem Strich liegt, dann liegt auch das Doppelte dieser Zahl auf einem Strich.“ Welche Aussage stimmt?"
     },
     "a": [
-     "Das stimmt immer, denn verdoppelt man eine Zahl, die auf einem Strich liegt, kommt man wieder genau auf einen Strich.",
      "Das stimmt nie, denn Striche tragen 3, 5, 7, … Hunderter, die Doppelten 600, 1 000, 1 400, … liegen zwischen zwei Strichen.",
-     "Das lässt sich nicht entscheiden, denn man weiß nicht, wie viele Zentimeter ein Abstand zwischen zwei Strichen lang ist.",
-     "Das stimmt manchmal, zum Beispiel bei 500, denn das Doppelte 1 000 ist eine runde Zahl und liegt deshalb sicher auf einem Strich."
+     "Das stimmt immer, denn verdoppelt man eine Zahl, die auf einem Strich liegt, kommt man jedes Mal wieder genau auf einen Strich.",
+     "Das lässt sich nicht entscheiden, denn dafür bräuchte man die Länge eines Abstands in Zentimetern.",
+     "Das stimmt manchmal, denn runde Zahlen wie Tausender liegen auf jedem Zahlenstrahl auf einem Strich."
     ],
     "o": {
-     "index": 1
+     "index": 0
     },
     "w": "Die Striche gehören zu 300, 500, 700, 900, 1 100, …: jedes Mal eine ungerade Anzahl von Hundertern (3, 5, 7, 9, 11, …). Verdoppelt man eine solche Zahl, entsteht eine gerade Anzahl von Hundertern: 600, 1 000, 1 400, 1 800, … Diese Zahlen liegen genau in der Mitte zwischen zwei Strichen. Tims Satz stimmt also für keine einzige Strichzahl."
    },
@@ -793,7 +788,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Je größer die Zahl ist, desto weiter liegt ihre Marke daneben, denn der Fehler wächst mit jedem Strich.",
      "beschreibung": "Lena zählt bei jeder Zahl genau einen Abstand zu wenig; der Fehler ist immer derselbe, nämlich 10.",
      "fehlbild": null,
@@ -801,7 +796,7 @@
     },
     {
      "index": 3,
-     "antwort": "Ihre Marken liegen richtig, denn sie zählt genau so viele Striche, wie die Zahl Zehner hat.",
+     "antwort": "Ihre Marken liegen richtig, denn der Strich bei 0 gehört beim Zählen zur Zahl dazu.",
      "beschreibung": "Gezählt werden müssen die Abstände, nicht die Striche: Für 30 zählt Lena die Striche bei 0, 10 und 20 und landet bei 20.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -819,12 +814,12 @@
     },
     "a": [
      "Nur bei großen Zahlen liegt ihre Marke daneben, denn bei kleinen Zahlen fällt ein Strich nicht ins Gewicht.",
-     "Je größer die Zahl ist, desto weiter liegt ihre Marke daneben, denn der Fehler wächst mit jedem Strich.",
      "Jede ihrer Marken liegt genau 10 zu weit links, denn Lena zählt immer einen Abstand zu wenig.",
-     "Ihre Marken liegen richtig, denn sie zählt genau so viele Striche, wie die Zahl Zehner hat."
+     "Je größer die Zahl ist, desto weiter liegt ihre Marke daneben, denn der Fehler wächst mit jedem Strich.",
+     "Ihre Marken liegen richtig, denn der Strich bei 0 gehört beim Zählen zur Zahl dazu."
     ],
     "o": {
-     "index": 2
+     "index": 1
     },
     "w": "Zur Zahl 30 gehören 3 Abstände von 0 aus, also der Strich bei 30. Lena zählt Striche und beginnt beim Strich 0: 0, 10, 20 – sie landet bei 20. Weil sie bei jeder Zahl den Strich bei 0 mitzählt, fehlt ihr immer genau ein Abstand: Jede Marke liegt 10 zu weit links."
    },
@@ -907,14 +902,14 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "Er ist richtig beschriftet, denn von Strich zu Strich wird die Zahl jedes Mal zehnmal so groß, und das ist doch ganz gleichmäßig.",
+     "index": 0,
+     "antwort": "Er ist richtig beschriftet, denn auf einem Zahlenstrahl dürfen gleich lange Abschnitte durchaus ganz verschiedene Unterschiede haben.",
      "beschreibung": "Auf einem Zahlenstrahl gehören gleich lange Strecken zu gleichen Unterschieden, nicht zu gleichen Vervielfachungen: 0 bis 10 ist ein Unterschied von 10, 100 bis 1 000 einer von 900.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Das lässt sich nicht entscheiden, denn dafür müsste man wissen, wie viele Zentimeter ein Abschnitt lang ist.",
      "beschreibung": "Die Länge in cm spielt keine Rolle; schon die Zahlen zeigen, dass gleich lange Abschnitte hier verschiedene Unterschiede hätten.",
      "fehlbild": null,
@@ -939,13 +934,13 @@
      "text": "Mia zeichnet einen Strahl mit gleich großen Abständen zwischen den Strichen und beschriftet die Striche der Reihe nach mit 0, 10, 100 und 1 000. Welche Aussage über Mias Zahlenstrahl stimmt?"
     },
     "a": [
-     "Er ist falsch beschriftet, denn gleich lange Abschnitte müssen gleich große Unterschiede haben, hier sind es 10, 90 und 900.",
-     "Er ist richtig beschriftet, denn von Strich zu Strich wird die Zahl jedes Mal zehnmal so groß, und das ist doch ganz gleichmäßig.",
+     "Er ist richtig beschriftet, denn auf einem Zahlenstrahl dürfen gleich lange Abschnitte durchaus ganz verschiedene Unterschiede haben.",
      "Das lässt sich nicht entscheiden, denn dafür müsste man wissen, wie viele Zentimeter ein Abschnitt lang ist.",
+     "Er ist falsch beschriftet, denn gleich lange Abschnitte müssen gleich große Unterschiede haben, hier sind es 10, 90 und 900.",
      "Nur der erste Abschnitt passt nicht, denn 10, 100 und 1 000 haben untereinander gleiche Abstände, nur die 0 stört."
     ],
     "o": {
-     "index": 0
+     "index": 2
     },
     "w": "Auf einem Zahlenstrahl entspricht jeder gleich lange Abschnitt demselben Unterschied. Bei Mia sind die Unterschiede 10 − 0 = 10, 100 − 10 = 90 und 1 000 − 100 = 900, obwohl die Abschnitte gleich lang sind. Richtig wäre zum Beispiel 0, 10, 20, 30; für 0, 10, 100 und 1 000 müssten die Abschnitte 1-, 9- und 90-mal so lang sein wie der erste."
    },
@@ -1148,7 +1143,7 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Sie ist immer größer, denn gerundete Zahlen sind „voller“ als die ursprüngliche Zahl.",
      "beschreibung": "Wird abgerundet, ist die gerundete Zahl kleiner: 64 000 wird zu 60 000.",
      "fehlbild": null,
@@ -1180,13 +1175,13 @@
      "text": "Eine natürliche Zahl wird auf Zehntausender gerundet. Kann die gerundete Zahl größer als die ursprüngliche Zahl sein, kleiner als sie oder gleich groß? Welche Aussage stimmt?"
     },
     "a": [
-     "Sie ist immer größer, denn gerundete Zahlen sind „voller“ als die ursprüngliche Zahl.",
      "Jeder der drei Fälle kommt vor, denn entscheidend sind die Stellen hinter der Zehntausenderstelle.",
+     "Sie ist immer größer, denn gerundete Zahlen sind „voller“ als die ursprüngliche Zahl.",
      "Sie ist nie größer, denn beim Runden werden hinten Stellen einfach weggeschnitten.",
      "Sie ist nie gleich, denn eine gerundete Zahl ist stets eine andere Zahl als die ursprüngliche Zahl vor dem Runden."
     ],
     "o": {
-     "index": 1
+     "index": 0
     },
     "w": "Beispiele: 64 000 wird zu 60 000 (kleiner), 66 000 wird zu 70 000 (größer), 60 000 bleibt 60 000 (gleich); ebenso bei kleinen Zahlen: 3 000 → 0, 6 000 → 10 000, 10 000 → 10 000. Ob auf- oder abgerundet wird, entscheidet die erste Stelle hinter der Zehntausenderstelle; gleich bleibt die Zahl nur, wenn alle Stellen dahinter 0 sind."
    },
@@ -1208,20 +1203,20 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die gerundete Zahl von a kann größer sein als die von b, denn beim Aufrunden springt a nach oben und b nicht.",
+     "antwort": "Die gerundete Zahl von a kann größer sein als die von b, denn eine kleinere Zahl kann beim Runden eine größere überholen.",
      "beschreibung": "a kann b nicht überholen (aus 4 849 → 4 800 und 4 850 → 4 900 sieht man, dass die kleinere Zahl höchstens denselben Wert bekommt), und gleich ist möglich: 4 760 und 4 770 ergeben beide 4 800.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Die gerundeten Zahlen sind immer gleich, wenn a und b weniger als 100 auseinanderliegen, denn sie liegen dann im selben Bereich.",
      "beschreibung": "Auch nah beieinander können sie verschieden gerundet werden: 4 849 ergibt 4 800, 4 850 schon 4 900.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Die gerundete Zahl von a ist stets kleiner als die von b, denn aus a < b folgt auch gerundet a < b.",
      "beschreibung": "Nahe beieinander liegende Zahlen werden oft gleich gerundet: 4 760 und 4 770 ergeben beide 4 800.",
      "fehlbild": null,
@@ -1239,13 +1234,13 @@
      "text": "Zwei natürliche Zahlen a und b mit a < b werden beide auf Hunderter gerundet. Welche Aussage über die gerundeten Zahlen stimmt?"
     },
     "a": [
-     "Die gerundete Zahl von a kann größer sein als die von b, denn beim Aufrunden springt a nach oben und b nicht.",
+     "Die gerundete Zahl von a kann größer sein als die von b, denn eine kleinere Zahl kann beim Runden eine größere überholen.",
+     "Die gerundete Zahl von a ist nie größer als die von b und manchmal gleich, denn die Bereiche liegen in derselben Reihenfolge.",
      "Die gerundeten Zahlen sind immer gleich, wenn a und b weniger als 100 auseinanderliegen, denn sie liegen dann im selben Bereich.",
-     "Die gerundete Zahl von a ist stets kleiner als die von b, denn aus a < b folgt auch gerundet a < b.",
-     "Die gerundete Zahl von a ist nie größer als die von b und manchmal gleich, denn die Bereiche liegen in derselben Reihenfolge."
+     "Die gerundete Zahl von a ist stets kleiner als die von b, denn aus a < b folgt auch gerundet a < b."
     ],
     "o": {
-     "index": 3
+     "index": 1
     },
     "w": "Beim Runden auf Hunderter gehört jede Zahl zu einem Bereich, zum Beispiel 4 750 bis 4 849 zu 4 800. Die Bereiche liegen in derselben Reihenfolge wie die Zahlen. Ist a < b, liegt a im selben oder in einem früheren Bereich als b, also ist gerundet a höchstens so groß wie gerundet b. Beispiel: 4 760 und 4 770 ergeben beide 4 800."
    },
@@ -1414,20 +1409,20 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Nur die zweite ist richtig, denn 20 000 ist eine rundere Zahl und deshalb besser zu merken.",
-     "beschreibung": "20 000 ist nicht richtiger, sondern gröber gerundet und weicht um fast 3 000 vom genauen Wert ab.",
+     "antwort": "Nur die zweite ist richtig, denn auf Tausender gerundet ergäbe 22 817 nicht 23 000, sondern 22 000.",
+     "beschreibung": "Auf Tausender gerundet ergibt 22 817 die Zahl 23 000 (Hunderterstelle 8, also aufrunden); auch die erste Angabe ist richtig gerundet.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Nur die erste ist richtig, denn man muss immer auf Tausender runden, auch bei kleineren Zahlen.",
-     "beschreibung": "Es gibt keine feste Rundungsstelle; sie hängt von der gewünschten Genauigkeit ab.",
+     "antwort": "Nur die erste ist richtig, denn auf Zehntausender gerundet ergäbe 22 817 nicht 20 000, sondern 30 000.",
+     "beschreibung": "Auf Zehntausender gerundet ergibt 22 817 die Zahl 20 000 (Tausenderstelle 2, also abrunden); auch die zweite Angabe ist richtig gerundet.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Beide Angaben sind falsch, denn eine Läuferzahl wie 22 817 darf man nie runden.",
      "beschreibung": "Bei einer Läuferzahl kommt es nicht auf die genaue Zahl an; Runden ist sinnvoll.",
      "fehlbild": null,
@@ -1445,13 +1440,13 @@
      "text": "Ein Marathon hatte 22 817 Läufer. Eine Zeitung schreibt „rund 23 000 Läufer“, eine andere „rund 20 000 Läufer“. Welche Aussage stimmt?"
     },
     "a": [
-     "Nur die zweite ist richtig, denn 20 000 ist eine rundere Zahl und deshalb besser zu merken.",
-     "Nur die erste ist richtig, denn man muss immer auf Tausender runden, auch bei kleineren Zahlen.",
-     "Beide sind richtig gerundet, denn jede Angabe ist auf ihre Stelle gerundet, die erste ist nur genauer.",
-     "Beide Angaben sind falsch, denn eine Läuferzahl wie 22 817 darf man nie runden."
+     "Nur die zweite ist richtig, denn auf Tausender gerundet ergäbe 22 817 nicht 23 000, sondern 22 000.",
+     "Nur die erste ist richtig, denn auf Zehntausender gerundet ergäbe 22 817 nicht 20 000, sondern 30 000.",
+     "Beide Angaben sind falsch, denn eine Läuferzahl wie 22 817 darf man nie runden.",
+     "Beide sind richtig gerundet, denn jede Angabe ist auf ihre Stelle gerundet, die erste ist nur genauer."
     ],
     "o": {
-     "index": 2
+     "index": 3
     },
     "w": "22 817 auf Tausender: Hunderterstelle 8, also aufrunden: 23 000. Auf Zehntausender: Tausenderstelle 2, also abrunden: 20 000. Beide Angaben sind richtig gerundet, die erste weicht weniger ab."
    },
@@ -1472,14 +1467,14 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Sie ist zu klein, denn beim Malnehmen wiegt das Abrunden schwerer als das Aufrunden.",
      "beschreibung": "Toms Schätzung kann auch zu groß sein: 18 · 11 = 198, geschätzt 20 · 10 = 200.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Sie ist genau richtig, denn Aufrunden und Abrunden gleichen sich im Produkt aus.",
      "beschreibung": "Auf- und Abrunden gleichen sich im Produkt nicht aus: 12 · 19 = 228, aber 10 · 20 = 200.",
      "fehlbild": null,
@@ -1501,16 +1496,16 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Lea und Tom schätzen jeweils ein Produkt aus zwei anderen Zahlen; keine der vier Zahlen ist eine Zehnerzahl. Beide runden ihre zwei Faktoren nach der Rundungsregel auf Zehner. Bei Leas Zahlen werden beide Faktoren aufgerundet, Leas Schätzung ist also sicher zu groß. Bei Toms Zahlen wird ein Faktor aufgerundet und der andere abgerundet. Was lässt sich über Toms Schätzung sagen, ohne seine Zahlen zu kennen?"
+     "text": "Lea und Tom schätzen jeweils ein Produkt aus zwei anderen positiven natürlichen Faktoren; keiner der vier Faktoren ist eine Zehnerzahl. Beide runden ihre zwei Faktoren nach der Rundungsregel auf Zehner. Bei Leas Zahlen werden beide Faktoren aufgerundet, Leas Schätzung ist also sicher zu groß. Bei Toms Zahlen wird ein Faktor aufgerundet und der andere abgerundet. Was lässt sich über Toms Schätzung sagen, ohne seine Zahlen zu kennen?"
     },
     "a": [
-     "Das lässt sich nicht sagen, denn je nach Zahlen wiegt das Aufrunden oder das Abrunden mehr.",
      "Sie ist zu klein, denn beim Malnehmen wiegt das Abrunden schwerer als das Aufrunden.",
      "Sie ist genau richtig, denn Aufrunden und Abrunden gleichen sich im Produkt aus.",
+     "Das lässt sich nicht sagen, denn je nach Zahlen wiegt das Aufrunden oder das Abrunden mehr.",
      "Sie ist zu groß, denn wie bei Lea wird beim Runden insgesamt etwas dazugerechnet und nicht weggenommen."
     ],
     "o": {
-     "index": 0
+     "index": 2
     },
     "w": "Bei Tom wird ein Faktor größer und der andere kleiner. Je nach Zahlen überwiegt das eine oder das andere: 12 · 19 = 228 wird zu 10 · 20 = 200 (zu klein), 18 · 11 = 198 wird zu 20 · 10 = 200 (zu groß). Ohne Toms Zahlen lässt sich also nicht sagen, ob seine Schätzung zu groß oder zu klein ist. Bei Lea ist es anders: Beide Faktoren werden größer, also auch das Produkt."
    },
@@ -1531,22 +1526,22 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Beide haben gleich viel gesammelt, denn 280 € ergeben auf Hunderter gerundet ebenfalls 300 €.",
-     "beschreibung": "Dass 280 auf Hunderter 300 ergibt, heißt nicht, dass beide gleich viel haben: A kann 250 € bis 349 € haben, B 275 € bis 284 €.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
      "index": 1,
-     "antwort": "Klasse A hat sicher mehr gesammelt, denn 300 € sind mehr als 280 €, und daran ändert das Runden nichts.",
-     "beschreibung": "Gerundete Zahlen verschiedener Genauigkeit lassen sich so nicht vergleichen: A kann auch nur 260 € haben, B 282 €.",
+     "antwort": "Beide haben gleich viel gesammelt, denn beim Runden verschwinden die Unterschiede zwischen den Beträgen.",
+     "beschreibung": "Beim Runden verschwinden die Unterschiede nicht: A kann 250 € bis 349 € haben, B 275 € bis 284 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Klasse B hat sicher mehr gesammelt, denn A kann nach dem Runden auf Hunderter höchstens 300 € haben.",
+     "antwort": "Klasse A hat sicher mehr gesammelt, denn eine auf Hunderter gerundete Zahl liegt nie unter einer auf Zehner gerundeten.",
+     "beschreibung": "Gerundete Zahlen verschiedener Genauigkeit lassen sich so nicht vergleichen: A kann auch nur 260 € haben, B 282 €.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Klasse B hat sicher mehr gesammelt, denn A kann nach dem Runden auf Hunderter nicht mehr als 300 € haben.",
      "beschreibung": "Auf Hunderter gerundet 300 € heißt 250 € bis 349 €; A kann also auch mehr als 300 € haben, zum Beispiel 340 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -1563,13 +1558,13 @@
      "text": "Klasse A meldet „rund 300 € gesammelt“ (auf Hunderter gerundet), Klasse B meldet „rund 280 € gesammelt“ (auf Zehner gerundet). Beide Beträge sind ganze Euro. Welche Aussage stimmt?"
     },
     "a": [
-     "Beide haben gleich viel gesammelt, denn 280 € ergeben auf Hunderter gerundet ebenfalls 300 €.",
-     "Klasse A hat sicher mehr gesammelt, denn 300 € sind mehr als 280 €, und daran ändert das Runden nichts.",
-     "Klasse B hat sicher mehr gesammelt, denn A kann nach dem Runden auf Hunderter höchstens 300 € haben.",
-     "Das lässt sich nicht sagen, denn A kann 250 € bis 349 € gesammelt haben, B 275 € bis 284 €."
+     "Das lässt sich nicht sagen, denn A kann 250 € bis 349 € gesammelt haben, B 275 € bis 284 €.",
+     "Beide haben gleich viel gesammelt, denn beim Runden verschwinden die Unterschiede zwischen den Beträgen.",
+     "Klasse A hat sicher mehr gesammelt, denn eine auf Hunderter gerundete Zahl liegt nie unter einer auf Zehner gerundeten.",
+     "Klasse B hat sicher mehr gesammelt, denn A kann nach dem Runden auf Hunderter nicht mehr als 300 € haben."
     ],
     "o": {
-     "index": 3
+     "index": 0
     },
     "w": "„Rund 300 €“ auf Hunderter heißt 250 € bis 349 €, „rund 280 €“ auf Zehner heißt 275 € bis 284 €. Die beiden Bereiche überschneiden sich: A kann mehr haben (340 € gegen 280 €) oder weniger (260 € gegen 282 €). Die Zahl 300 ist nur gröber gerundet, nicht größer. Welche Klasse mehr gesammelt hat, lässt sich nicht sagen."
    },
@@ -1671,14 +1666,14 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "CDXC",
      "beschreibung": "CDXC = 400 + 90 = 490 ist regelgerecht (CD und XC).",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "XLIV",
      "beschreibung": "XLIV = 40 + 4 = 44 ist regelgerecht (XL und IV).",
      "fehlbild": null,
@@ -1697,12 +1692,12 @@
     },
     "a": [
      "MCMXC",
-     "VC",
      "CDXC",
-     "XLIV"
+     "XLIV",
+     "VC"
     ],
     "o": {
-     "index": 1
+     "index": 3
     },
     "w": "V darf nicht vor C stehen, denn vor einem größeren Zeichen darf nur I, X oder C stehen, und V gehört nicht dazu. 95 schreibt man XCV. Die anderen drei Zahlen halten die Regeln ein."
    },
@@ -1723,7 +1718,7 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Ben hat recht, denn auch beim Schritt von IV zu V kommt ein Zeichen dazu.",
      "beschreibung": "Beim Schritt von IV (zwei Zeichen) zu V (ein Zeichen) wird die Schreibweise kürzer, es kommt kein Zeichen dazu.",
      "fehlbild": null,
@@ -1755,13 +1750,13 @@
      "text": "Ben behauptet: „Addiert man zu einer Zahl 1, so wird ihre römische Schreibweise (nach den üblichen Regeln) nie kürzer.“ Welche Aussage stimmt?"
     },
     "a": [
-     "Ben irrt sich, denn III hat drei Zeichen, IV dagegen nur zwei.",
      "Ben hat recht, denn auch beim Schritt von IV zu V kommt ein Zeichen dazu.",
+     "Ben irrt sich, denn III hat drei Zeichen, IV dagegen nur zwei.",
      "Sie wird länger, wenn die Zahl eine Ziffer mehr bekommt, denn beim Schritt von IX zu X kommt ein Zeichen dazu.",
      "Die Schreibweise wird sogar jedes Mal länger, denn beim Schritt von VIII zu IX kommt ein Zeichen dazu."
     ],
     "o": {
-     "index": 0
+     "index": 1
     },
     "w": "Beim Addieren von 1 wird die Schreibweise oft länger (XI → XII), aber nicht immer: Kommt ein Paar wie IV oder ein neues Zeichen wie V oder X ins Spiel, kann sie kürzer werden. Gegenbeispiel: III hat drei Zeichen, IV nur zwei; ebenso IV → V und XIV → XV. Ben irrt sich."
    },
@@ -1971,9 +1966,9 @@
    "antwortform": "auswahl",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "0111 ist größer, denn sie hat vier Stellen und 111 nur drei.",
-     "beschreibung": "Eine Zweierzahl ist nicht größer, nur weil sie mehr Ziffern hat; führende Nullen tragen nichts bei.",
+     "index": 1,
+     "antwort": "0111 ist größer, denn eine Null vorn verdoppelt den Wert der Zahl.",
+     "beschreibung": "Eine Null vorn trägt 0 · 8 = 0 bei und verdoppelt nichts; 0111 hat den Wert 7.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -2003,13 +1998,13 @@
      "text": "Welche Aussage über die Zweierzahlen 0111 und 111 stimmt?"
     },
     "a": [
-     "0111 ist größer, denn sie hat vier Stellen und 111 nur drei.",
      "0111 und 111 haben denselben Wert, denn eine Null vorn ändert nichts.",
+     "0111 ist größer, denn eine Null vorn verdoppelt den Wert der Zahl.",
      "0111 ist kleiner, denn eine Null vorn macht die Zahl nicht gleich groß, sondern kleiner.",
      "Man kann 0111 gar nicht bewerten, denn eine Zweierzahl darf nicht mit einer 0 beginnen."
     ],
     "o": {
-     "index": 1
+     "index": 0
     },
     "w": "0111 = 0 · 8 + 1 · 4 + 1 · 2 + 1 · 1 = 7 und 111 = 4 + 2 + 1 = 7. Eine führende Null liefert 0 und ändert den Wert nicht, wie im Zehnersystem 007 = 7."
    },
@@ -2037,15 +2032,15 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "B ist größer, denn wer mit weniger Einsen auskommt, braucht dafür mehr Stellen und ist deshalb größer.",
      "beschreibung": "Weniger Einsen bedeuten nicht mehr Stellen: 10 hat weniger Einsen als 11 und ist kleiner.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "A ist größer, denn jede Eins bringt einen Wert dazu, eine Null an derselben Stelle dagegen nicht.",
+     "index": 3,
+     "antwort": "A ist größer, denn jede Eins ist gleich viel wert, ganz egal, an welcher Stelle sie steht.",
      "beschreibung": "Es kommt darauf an, wo die Einsen stehen: 111 = 7 hat drei Einsen, 1000 = 8 nur eine und ist trotzdem größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -2063,12 +2058,12 @@
     },
     "a": [
      "A ist nur dann größer, wenn A auch mehr Stellen hat als B, denn bei gleich vielen Stellen zählen die Einsen nicht.",
+     "Nichts Sicheres, denn für den Wert zählt, an welchen Stellen die Einsen stehen, und nicht, wie viele es sind.",
      "B ist größer, denn wer mit weniger Einsen auskommt, braucht dafür mehr Stellen und ist deshalb größer.",
-     "A ist größer, denn jede Eins bringt einen Wert dazu, eine Null an derselben Stelle dagegen nicht.",
-     "Nichts Sicheres, denn für den Wert zählt, an welchen Stellen die Einsen stehen, und nicht, wie viele es sind."
+     "A ist größer, denn jede Eins ist gleich viel wert, ganz egal, an welcher Stelle sie steht."
     ],
     "o": {
-     "index": 3
+     "index": 1
     },
     "w": "Der Wert hängt davon ab, an welchen Stellen die Einsen stehen, nicht wie viele es sind. 111 = 4 + 2 + 1 = 7 hat drei Einsen, 1000 = 8 nur eine; trotzdem ist 1000 größer. 11 = 3 hat mehr Einsen als 10 = 2 und ist größer. Aus der Zahl der Einsen allein folgt also nichts über die Größe."
    },

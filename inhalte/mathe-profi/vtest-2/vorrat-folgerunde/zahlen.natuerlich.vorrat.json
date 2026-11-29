@@ -1533,6 +1533,69 @@
     "gestrichen_in": "Welle 1, Runde 2, nach Vorprüfung W1-2 (korrektur-nach-vorpruefung-w1-2.md)",
     "vor_neuer_verwendung": "Gleiche Denkfigur wie der Ziffertausch im Zehnersystem (B8), nicht zusammen mit VT2-086; Fehlbild 999 999 wenig plausibel (C5)."
    }
+  },
+  {
+   "thema": "zahlen.natuerlich",
+   "lernkarte": "ziffern_zu_zahlwort",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 1 (Natürliche Zahlen)",
+   "regel": "id.zahlen.schreibweisen",
+   "abgrenzung": "Die Übungen lesen einzelne Zahlen; hier wird allgemein begründet, dass nicht gesprochene Klassen trotzdem ihre Stellen behalten.",
+   "antwortform": "auswahl",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Immer sieben, denn eine Million hat sieben Stellen, und zehn Millionen gehören ebenfalls zu den Millionen.",
+     "beschreibung": "Zehn Millionen sind schon 10 000 000 mit acht Stellen; die Millionenklasse ist hier zweistellig.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Mehr als acht, sobald noch etwas folgt, denn jedes weitere Wort wie „tausend“ oder „hundert“ hängt Stellen an.",
+     "beschreibung": "Weitere Wörter füllen nur die Nullen der Tausender- und Einerklasse; auch „zehn Millionen neunhundertneunundneunzigtausend…“ hat acht Stellen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das hängt vom Rest ab, denn nur wenn danach noch Tausender und Einer genannt werden, braucht man alle Stellen.",
+     "beschreibung": "Auch Klassen, die man nicht spricht, schreibt man mit Nullen: „zehn Millionen fünf“ ist 10 000 005 mit acht Stellen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "aufgabe": {
+    "l": "ziffern_zu_zahlwort",
+    "t": "ziffern_zu_zahlwort",
+    "p": "korrektur",
+    "s": 2,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Das Zahlwort einer Zahl beginnt mit „zehn Millionen“; danach kann noch etwas folgen oder auch nichts. Wie viele Stellen hat die Zahl, wenn man sie mit Ziffern schreibt?"
+    },
+    "a": [
+     "Immer sieben, denn eine Million hat sieben Stellen, und zehn Millionen gehören ebenfalls zu den Millionen.",
+     "Mehr als acht, sobald noch etwas folgt, denn jedes weitere Wort wie „tausend“ oder „hundert“ hängt Stellen an.",
+     "Immer acht, denn hinter der Millionenklasse 10 stehen stets zwei volle Dreiergruppen, notfalls aus Nullen.",
+     "Das hängt vom Rest ab, denn nur wenn danach noch Tausender und Einer genannt werden, braucht man alle Stellen."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "„zehn Millionen“ heißt: Die Millionenklasse ist 10. Dahinter kommen immer die Tausenderklasse und die Einerklasse mit je drei Stellen, auch wenn sie nur Nullen enthalten und man sie nicht spricht. Also 2 + 3 + 3 = 8 Stellen, von 10 000 000 („zehn Millionen“) bis 10 999 999."
+   },
+   "idee": "Nicht gesprochene Klassen behalten ihre Stellen",
+   "alte_kennung": "VT2-091 (Stand 175d4231)",
+   "vorrat": {
+    "gestrichen_in": "nach Urteil 1237 (korrektur-nach-gegenpruefung-3.md)",
+    "vor_neuer_verwendung": "Nach Urteil 1237 ersetzt: Stellenzahl aus dem Zahlwort ist ein Bestandsformat und wäre die zweite Schema-Aufgabe neben 092; Ablenker „eine Million hat sieben Stellen“ trug eine wahre Teilbegründung."
+   }
   }
  ]
 }

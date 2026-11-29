@@ -591,13 +591,17 @@ async function lernAdventKalenderSeite(arg) {
   const st = await lernAdventStand(kid, { frisch: true, immer: true });
   if (!live() || store.token !== tok0) return;
   const kalender = !!(st?.aktiv && st.tueren);
-  const gsZeigen = kalender || !!st?.menue?.gutscheine; // Server-Stand entscheidet (menue.gutscheine: Saison oder offene Gutscheine/Krampus)
+  // Urteil 1261/2: Stand-FEHLER (Netz, 5xx) ist nicht dasselbe wie ein bestätigtes „aus“ – dann trotzdem die Gutschein-Liste zeigen, wenn sie Inhalt hat,
+  // und den Stand mit Hinweis und „Erneut versuchen“ wiederholbar machen
+  const standFehler = !st && typeof lernAdventStandFehler === 'function' && lernAdventStandFehler(kid);
+  const gsZeigen = kalender || !!st?.menue?.gutscheine || standFehler; // bestätigter Stand entscheidet; bei Stand-Fehler entscheidet der Inhalt der Liste
   const neu = () => { springGs = true; render(); };
-  const titel = kalender || !gsZeigen ? 'Adventskalender' : 'Meine Gutscheine';
+  const titel = kalender || standFehler || !gsZeigen ? 'Adventskalender' : 'Meine Gutscheine';
   $('#title').textContent = titel;
   const ansage = el('p', { class: 'adv-ansage', role: 'status', 'aria-live': 'polite' });
-  // Urteil 1246/8: keine zwei gleichlautenden Überschriften – mit Kalender eine (unsichtbare) H1, ohne Kalender ist „Meine Gutscheine“ selbst die H1
-  const kopf = kalender || !gsZeigen ? el('h1', { class: 'sr-only' }, titel) : null; kopfOben(d, titel);
+  // Urteil 1246/8: keine zwei gleichlautenden Überschriften – mit Kalender (oder unbekanntem Stand) eine unsichtbare H1, sonst ist „Meine Gutscheine“ die H1
+  const mitH1 = kalender || standFehler || !gsZeigen;
+  const kopf = mitH1 ? el('h1', { class: 'sr-only' }, titel) : null; kopfOben(d, titel);
   // Zähler: Menü = offen (enthält die offenen Tauschkarten), Sprunglink = offen + offene Krampus-Aufgaben (Urteil 1246/1); neu gezeichnet aus jedem bestätigten Stand
   let zaehler = st?.gutscheine || {};
   const gsZahl = () => (Number(zaehler.offen) || 0) + (Number(zaehler.krampus_offen) || 0);
@@ -606,27 +610,30 @@ async function lernAdventKalenderSeite(arg) {
   const zaehlerNeu = (z) => { if (!z || typeof z !== 'object') return; zaehler = z; sprungZeichnen();
     const s0 = lernAdventStandJetzt(kid) || st; if (s0) { s0.gutscheine = z; document.querySelectorAll('.lr-blatt-advent').forEach((pl) => pl._advMenue?.(s0)); } };
   sprungZeichnen();
-  // Gutschein-Bereich: Platzhalter sofort, Inhalt sobald die Liste da ist; bei Fehler Hinweis + „Erneut versuchen“ (Bereich bleibt)
-  let bereich = null;
-  const kopfLevel = kalender ? 'h2' : 'h1';
-  const gsKopf = () => el(kopfLevel, { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
-  const setzeBereich = (neuEl) => { if (bereich?.isConnected) bereich.replaceWith(neuEl); bereich = neuEl; };
+  // Gutschein-Bereich: feste Überschrift, darunter Inhalt (lädt … / Liste / Fehlerhinweis mit „Erneut versuchen“) – Urteil 1246/3, 1261/3
+  const gsKopf = el(mitH1 ? 'h2' : 'h1', { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
+  const gsInhalt = el('div', { class: 'gs-inhalt' });
+  const bereich = gsZeigen ? el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' }, gsKopf, gsInhalt) : null;
   const laden = (p) => {
-    if (!gsZeigen) return;
-    setzeBereich(el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine', 'aria-busy': 'true' }, gsKopf(), el('p', { class: 'gs-unter gs-laedt' }, 'Gutscheine werden geladen …')));
+    if (!bereich) return;
+    bereich.setAttribute('aria-busy', 'true'); lernErsetze(gsInhalt, el('p', { class: 'gs-unter gs-laedt' }, 'Gutscheine werden geladen …'));
     p.then((gl) => { if (!live() || store.token !== tok0) return;
       if (!gl || typeof gl !== 'object' || gl.aktiv === false) throw new Error('aus');
-      zaehlerNeu(gl.zaehler); setzeBereich(gutscheinBereich({ kid, g: gl, live, tok0, neu, mitKalender: kalender, kopf: gsKopf(), zaehlerNeu }));
-    }).catch(() => { if (!live() || store.token !== tok0) return;
-      const nochmal = el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => laden(lernCall('schule_advent_gutscheine', { lernender_id: kid })) }, 'Erneut versuchen');
-      setzeBereich(el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' }, gsKopf(),
-        el('div', { class: 'gs-ladefehler' }, el('p', { class: 'gs-fehler', role: 'alert' }, 'Die Gutscheine lassen sich gerade nicht laden. Sie sind nicht weg.'), nochmal))); });
+      bereich.removeAttribute('aria-busy');
+      if (standFehler && !((gl.gutscheine || []).length + (gl.krampus || []).length)) { bereich.hidden = true; return; } // Stand unbekannt, Liste leer: nichts zu zeigen
+      zaehlerNeu(gl.zaehler); lernErsetze(gsInhalt, gutscheinBereich({ kid, g: gl, live, tok0, neu, zaehlerNeu }));
+    }).catch(() => { if (!live() || store.token !== tok0) return; bereich.removeAttribute('aria-busy');
+      const nochmal = el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => { const f = document.activeElement === nochmal; laden(lernCall('schule_advent_gutscheine', { lernender_id: kid })); if (f) gsKopf.focus({ preventScroll: true }); } }, 'Erneut versuchen');
+      lernErsetze(gsInhalt, el('div', { class: 'gs-ladefehler' }, el('p', { class: 'gs-fehler', role: 'alert' }, 'Die Gutscheine lassen sich gerade nicht laden. Sie sind nicht weg.'), nochmal)); });
   };
   laden(glP);
-  const hin = () => { if (!bereich) return; requestAnimationFrame(() => { bereich.scrollIntoView({ block: 'start' }); bereich.querySelector('.gs-bereich-h')?.focus({ preventScroll: true }); }); };
+  const hin = () => { if (!bereich) return; requestAnimationFrame(() => { bereich.scrollIntoView({ block: 'start' }); gsKopf.focus({ preventScroll: true }); }); };
   const frist = (iso, alt) => (iso ? datumKurz(iso) : alt); const nachholenBis = frist(st?.nachholen_bis, '6.1.'), sichtbarBis = frist(st?.sichtbar_bis, '6.1.'); // Urteil 1246/6
   if (!kalender) {
-    if (bereich) { lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv gs-seite' }, kopf, bereich))); if (zuGs) hin(); return; } // außerhalb der Saison: nur Gutscheine
+    // Stand nicht ladbar: Hinweis + „Erneut versuchen“ (lädt die Seite neu), darunter die Gutscheine, falls die Liste Inhalt hat
+    const standHinweis = standFehler ? el('div', { class: 'gs-ladefehler adv-stand-fehler' }, el('p', { class: 'gs-fehler', role: 'alert' }, 'Der Adventskalender lässt sich gerade nicht laden.'),
+      el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => { if (zuGs) springGs = true; render(); } }, 'Erneut versuchen')) : null;
+    if (bereich) { lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv gs-seite' }, kopf, standHinweis, bereich))); if (zuGs) hin(); return; } // außerhalb der Saison: nur Gutscheine
     const t = st?.grund === 'vor_start' ? `Ab ${datumKurz(st.start)} geht nach jeder geschafften Etappe ein Türchen auf.` : st?.grund === 'vorbei' ? 'Der Adventskalender ist vorbei. Deine Gutscheine bleiben.' : 'Der Adventskalender ist gerade nicht da.';
     lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv' }, kopf, el('div', { class: 'kal-held lr-adv-leer' }, el('p', { class: 'kal-h' }, 'Adventskalender'), el('p', {}, t))))); return;
   }
@@ -669,12 +676,12 @@ async function lernAdventKalenderSeite(arg) {
 
 // ================= Meine Gutscheine (Kind) – Bereich auf der Seite „Adventskalender“ (App-4) =================
 // g: Antwort von schule_advent_gutscheine; neu(): ganze Seite neu aufbauen und zum Bereich springen (Tausch, „nicht gefunden“)
-function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender, kopf = null, zaehlerNeu = () => {} }) {
+// Urteil 1261/3: rendert nur den INHALT unter der Überschrift (die Überschrift bleibt stehen – ein Fokus darauf geht beim Nachladen nicht verloren)
+function gutscheinBereich({ kid, g, live, tok0, neu, zaehlerNeu = () => {} }) {
   const ansage = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const liste = el('ul', { class: 'gs-liste' }); const kListe = el('ul', { class: 'gs-liste' }); const kTeil = el('div', {}, el('h2', { class: 'gs-h' }, 'VOM KRAMPUS'), kListe);
   const tauschAn = !!(LERN_ADVENT.tausch && g?.tausch?.aktiv);
-  const kopfH = kopf || el('h2', { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
-  const bereich = el('section', { class: 'gs-bereich' + (mitKalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' });
+  const bereich = el('div', { class: 'gs-inhalt' });
   const sperren = new Set();
   const zeichne = () => {
     const alle = (g.gutscheine || []).slice().sort((a, b) => (a.zustand === 'offen' ? 0 : 1) - (b.zustand === 'offen' ? 0 : 1) || Number(a.nr) - Number(b.nr));
@@ -723,7 +730,7 @@ function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender, kopf = null, z
       // Urteil 1219/2: Erfolg nur aus einem bestätigten Gutschein (gleiche ID, Zustand „eingeloest“) – sonst nichts behaupten
       const ok = r && r.aktiv !== false && r.gutschein && Number(r.gutschein.id) === Number(x.id) && r.gutschein.zustand === 'eingeloest';
       if (!ok) {
-        if (r?.aktiv === false) { lernErsetze(bereich, kopfH, el('p', { class: 'gs-unter', role: 'alert' }, 'Der Adventskalender ist gerade aus. Dein Gutschein ist nicht als eingelöst vermerkt.')); return; }
+        if (r?.aktiv === false) { lernErsetze(bereich, el('p', { class: 'gs-unter', role: 'alert' }, 'Der Adventskalender ist gerade aus. Dein Gutschein ist nicht als eingelöst vermerkt.')); return; }
         ansage.textContent = 'Das ließ sich nicht bestätigen. Die Liste wird neu geladen.';
         try { const n = await lernCall('schule_advent_gutscheine', { lernender_id: kid }); if (!live() || store.token !== tok0) return; if (n && n.aktiv !== false) { g = n; zaehlerNeu(n.zaehler); } } catch { /* alte Liste */ }
         zeichne(); liste.querySelector(`[data-id="${x.id}"] .gs-ein`)?.focus(); return;
@@ -761,7 +768,7 @@ function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender, kopf = null, z
     li.append(panel);
   }
   zeichne();
-  lernErsetze(bereich, kopfH, el('p', { class: 'gs-unter' }, 'Aus deinem Adventskalender. Sie gelten, bis du sie einlöst – auch nach Weihnachten.'), ansage, liste, kTeil,
+  lernErsetze(bereich, el('p', { class: 'gs-unter' }, 'Aus deinem Adventskalender. Sie gelten, bis du sie einlöst – auch nach Weihnachten.'), ansage, liste, kTeil,
     el('p', { class: 'gs-unter klein' }, 'Hast du einen bei Mama oder Papa eingelöst, tipp auf „Einlösen“.'));
   return bereich;
 }

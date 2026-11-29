@@ -67,7 +67,7 @@ function lernAuffrischen(s, aktion, daten, alt) {
 function lernSitzungPruefen() {
   const tok = typeof store !== 'undefined' ? store.token || null : null;
   if (lernSpeicherToken === undefined) { lernSpeicherToken = tok; return; }
-  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; lernKurzKind = null; lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
+  if (tok !== lernSpeicherToken) { lernSpeicherToken = tok; lernKurzKind = null; lernVergessen(); lernReiseKarteAlt.clear(); lernReiseLetzte.clear(); lernAdventSt.clear(); lernAdventFehler.clear(); } // Urteil 1219/4: Advent-Stand des alten Zugangs weg
 }
 // 1175: Kindwechsel – kurz Gemerktes und Vorab-Antworten anderer Kinder vergessen (A → B → A holt für A frisch)
 // 1199: auch laufende Einträge anderer Kinder – eine neue Ansicht für A nach B holt frisch, statt sich an die Anfrage der alten A-Ansicht zu hängen
@@ -2405,10 +2405,13 @@ let lernRkStadtLesen = null; // TEMPO: letzter Abruf „Bordkarten der Stadt“ 
 const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, qualitaet: 'auto', karte: 'test' }; // tausch: Kind-Bedienung der Tauschkarte (nur wenn der Server tausch.aktiv meldet); qualitaet: Kartenebene 'auto' | 'voll' | 'still' | 'aus' (lernen-advent.js, festQualitaet)
 // karte: Weihnachts-Ebene der Reisekarte (Dekoration) – true für alle, false gar nicht, 'test' nur für Testkinder (Auslieferung vorerst, Urteil 1246/4);
 // unabhängig vom Server-Schalter (Kalender/Türchen/Gutscheine bleiben; Urteil 1241/3)
-// Urteil 1246/4: karte true | false | 'test' (nur Testkinder: ist_test des Kindes laut Server). Prüfen: localStorage „lern.advent.karte“ = an | aus | test.
+// Urteil 1246/4, 1261/1: karte true | false | 'test'. Der AUSGELIEFERTE Wert ist die Obergrenze: true = alle, 'test' = nur Kinder mit ist_test === true,
+// false = niemand. Das Gerät kann nur einschränken (localStorage „lern.advent.karte“ = „aus“), nie erweitern; andere Werte werden ignoriert.
 function lernFestKarte(kind) {
-  let k = LERN_ADVENT.karte; try { const l = localStorage.getItem('lern.advent.karte'); if (l) k = l === 'an' ? true : l === 'aus' ? false : l; } catch { /* egal */ }
-  return k === 'test' ? !!kind?.ist_test : k !== false;
+  const k = LERN_ADVENT.karte;
+  if (!(k === true || (k === 'test' && kind?.ist_test === true))) return false;
+  try { if (localStorage.getItem('lern.advent.karte') === 'aus') return false; } catch { /* egal */ }
+  return true;
 }
 // Stufe „aus“ der Qualität (Schalter oder heute auf diesem Gerät gemessen): die Ebene wird gar nicht erst angelegt
 function lernFestAus() { try { const q = localStorage.getItem('lern.advent.qualitaet') || LERN_ADVENT.qualitaet; return q === 'aus' || (q === 'auto' && localStorage.getItem('lern.advent.aus') === lernAdventTag()); } catch { return false; } }
@@ -2454,6 +2457,9 @@ function lernAdventLaden() {
 // Urteil 1219/5: ein vorübergehender Fehler (Netz, 5xx) wird NICHT als „aus“ gemerkt – der nächste Anlass (nächster Aufbau der Reiseseite,
 // nächste Landung) fragt wieder; gleichzeitige Aufrufer desselben Aufbaus teilen sich weiter den einen laufenden Abruf.
 const lernAdventSt = new Map();
+// Urteil 1261/2: letzter Stand-Abruf je Zugang und Kind scheiterte am Netz/Server (nicht: bestätigt „aus“) – die Advent-Seite zeigt dann Hinweis + Wiederholen
+const lernAdventFehler = new Map();
+const lernAdventStandFehler = (kindId) => lernAdventFehler.get(`${lernSpeicherToken}|${Number(kindId)}`) === true;
 function lernAdventStand(kindId, { frisch = false, immer = false } = {}) {
   if (!immer && !lernAdventAbfrage(kindId)) return Promise.resolve(null);
   lernSitzungPruefen(); const k = Number(kindId); if (!k) return Promise.resolve(null);
@@ -2463,11 +2469,11 @@ function lernAdventStand(kindId, { frisch = false, immer = false } = {}) {
   const neu = { tag: lernAdventTag() }; lernAdventSt.set(schl, neu);
   neu.p = lernCall('schule_advent_stand', { lernender_id: k }).then((r) => {
     neu.fertig = true;
-    if (!r || typeof r !== 'object' || (r.aktiv === false && r.grund === 'nicht_aktiv')) { neu.aus = true; lernAdventGsMerken(k, null); return null; }
-    lernAdventGsMerken(k, r); neu.wert = r; return r;
+    if (!r || typeof r !== 'object' || (r.aktiv === false && r.grund === 'nicht_aktiv')) { neu.aus = true; lernAdventFehler.delete(schl); lernAdventGsMerken(k, null); return null; }
+    lernAdventGsMerken(k, r); neu.wert = r; lernAdventFehler.delete(schl); return r;
   }, (e) => { neu.fertig = true;
     if (/Unbekannte Aktion/.test(String(e?.message || ''))) neu.aus = true; // Server ohne Advent: dauerhaft für diese Sitzung
-    else if (lernAdventSt.get(schl) === neu) lernAdventSt.delete(schl); // Netzfehler: beim nächsten Anlass erneut
+    else { if (lernAdventSt.get(schl) === neu) lernAdventSt.delete(schl); lernAdventFehler.set(schl, true); } // Netzfehler: beim nächsten Anlass erneut; Fehler gemerkt (Urteil 1261/2)
     return null; });
   return neu.p;
 }

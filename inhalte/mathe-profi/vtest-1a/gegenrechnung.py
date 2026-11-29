@@ -18,7 +18,7 @@ Q = {}
 for _p in sorted(glob.glob(os.path.join(HIER, "*.json"))):
     for _q in json.load(open(_p, encoding="utf-8"))["aufgaben"]:
         Q[_q["kennung"][5:]] = _q["aufgabe"]
-assert len(Q) == 55, len(Q)
+assert len(Q) >= 55 and all(f"{i:03d}" in Q for i in range(1, 56)), len(Q)   # Welle 1: 001–055; Welle 2 ab 056
 abw = []
 gesehen = set()
 HOCH = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
@@ -224,6 +224,84 @@ unt = {(8 * h + 8 * 3) - (8 * (h + 1) + 8 * 1) for h in range(1, 500)}
 wahl("053", "Mia bezahlt 8 € mehr als Tom", unt == {8})
 wahl("054", "Mias Ergebnis ist immer um 6 größer", {(x + 6) * 2 - (2 * x + 6) for x in range(1, 2000)} == {6})
 wahl("055", "4 · x + 12 − 4 = 108", erste(lambda x: 4 * x + 12 - 4 == 108, 1000, 1) == 25)
+
+# ═════════ Welle 2: zahlen.ganz (056–085) ═════════
+# zahlengerade
+w_, a_ = next((w, a) for w in range(1, 50) for a in range(-60, 60) if a + 1 * w == -14 and a + 5 * w == 6)   # Strich k hat den Wert a + (k − 1) · w
+zahl("056", a_ + 9 * w_)
+striche = [-20 + i * F(40, 10) for i in range(11)]
+zahl("057", striche[4])
+schritt = F(15 - (-9), 8)
+zahl("058", sum(1 for i in range(9) if -9 + i * schritt < 0))
+def auf_strich(o, ziel=-5):
+    a, b, n = [int(x.replace("−", "-")) for x in re.findall(r"[−-]?\d+", o)]
+    return any(a + i * F(b - a, n) == ziel for i in range(n + 1))
+
+
+wahl_genau("059", auf_strich)
+treffer_n = {n for n in range(1, 41) if any(-10 + i * F(20, n) == 0 for i in range(n + 1))}
+def menge_060(o):
+    if "jeder" in o:
+        return set(range(1, 41))
+    if "…" in o:
+        st = int(re.findall(r"\d+", o)[0])
+        return set(range(st, 41, 2))
+    return {int(x) for x in re.findall(r"\d+", o)}
+
+
+wahl_genau("060", lambda o: menge_060(o) == treffer_n)
+# betrag
+abst = {abs(x - y) for x in range(-30, 31) for y in range(-30, 31) if abs(x) == 6 and abs(y) == 9}
+def menge_061(o):
+    z = [int(x) for x in re.findall(r"\d+", o)]
+    return set(range(z[0], z[1] + 1)) if o.startswith("Jede") else set(z)
+
+
+wahl_genau("061", lambda o: menge_061(o) == abst)
+zahl("062", abs(next(x for x in range(-20, 20) if x == 2 - 5)))
+morgens = next(t for t in range(-30, 0) if -t == 4)
+zahl("063", 4 - morgens)
+zahl("064", sum(1 for z in range(-100, 101) if -6 < z < 6))
+Z_ = range(-60, 61)
+aussagen_065 = {"nie kleiner": lambda z: abs(z) >= z, "immer größer": lambda z: abs(z) > z, "Gegenzahl": lambda z: abs(z) == -z, "nie gleich": lambda z: abs(z) != z}
+wahl_genau("065", lambda o: all(next(f for k, f in aussagen_065.items() if k in o)(z) for z in Z_))
+# addieren
+zahl("066", next(x for x in range(-50, 0) if x + 14 == -x))
+wahl_genau("067", lambda o: term(o) == -15 + 6)
+zahl("068", next(x for x in range(-50, 50) if 4 + x == -7))
+wahl_genau("069", lambda o: term(o) == max(-40 + 25, -25 + 40, -40 - 25, 40 - 50))
+PAARE = [(a, b) for a in range(-25, 0) for b in range(1, 26)]
+regeln_070 = {"weiter von 0": lambda a, b: -a > b, "vorne": lambda a, b: True, "kleiner ist als die positive": lambda a, b: a < b, "gleich weit": lambda a, b: -a == b}
+wahl_genau("070", lambda o: all(next(f for k, f in regeln_070.items() if k in o)(a, b) == (a + b < 0) for a, b in PAARE))
+# subtrahieren
+S_071 = [x for x in range(-100, 101) if 6 - x > 6]
+def sicher_071(o):
+    g = int(re.findall(r"[−-]?\d+", o)[0].replace("−", "-"))
+    return all((x < g) if "kleiner" in o else (x > g) for x in S_071)
+
+
+wahl_genau("071", sicher_071)
+wahl_genau("072", lambda o: int(re.search(r"kommt ([−-]?\d+) heraus", o).group(1).replace("−", "-")) == 7 - (-5))
+wahl_genau("073", lambda o: term(o) == -20 + 8)
+zahl("074", len(range(-23, 14)))
+wahl_genau("075", lambda o: term(o) == len(range(-11, -3)))
+# ketten
+zahl("076", term("12 − (−8) + (−3) − 1"))
+zahl("077", term("5 − (−7) + 2") - term("5 − 7 + 2"))
+wahl_genau("078", lambda o: term(o) == 8 + 3 - 5 + 2)
+punkte = -13
+for aenderung in (+8, +9, -11):   # bekommt 8, 9 Minuspunkte gestrichen, 11 Minuspunkte dazu
+    punkte += aenderung
+zahl("079", punkte)
+werte_080 = [term(o) for o in Q["080"]["a"]]
+wahl_genau("080", lambda o: sum(1 for v in werte_080 if v == term(o)) == 1)
+# verstehen
+zahl("081", max(x for x in range(-100, 101) if not (-5 - x < -5)))
+wahl_genau("082", lambda o: abs(int(re.findall(r"\d+", o)[0]) - 3) >= int(re.findall(r"\d+", o)[0]))
+wahl("083", "Die Aussage ist falsch", -(-4) > -4 and all(-x < x for x in (5, 12, 30)))
+zahl("084", sum(1 for x in (-10, -8, -6, -4, -2, 0) if not (x + 6 > 0)))
+aussagen_085 = {"Gegenzahl": lambda z: z > -z, "kleiner als 0": lambda z: z < 0, "Betrag": lambda z: abs(z) >= 0, "plus 3": lambda z: z + 3 >= 0}
+wahl_genau("085", lambda o: not next(f for k, f in aussagen_085.items() if k in o)(-3))
 
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:

@@ -1,0 +1,1775 @@
+{
+ "stand": "2026-11-30",
+ "runde": "vtest-1a",
+ "kuerzel": "VT1A",
+ "flug": "vt1a-zahlen.ganz",
+ "titel": "zahlen.ganz",
+ "fuer": "Klasse 5",
+ "klasse": 5,
+ "themen": [
+  "zahlen.ganz"
+ ],
+ "themen_datei_im_bestand": "zahlen.ganz",
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), Auftrag „Verstehen in Tests“. Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, stufe, typ (Aufgabentyp g), form (optional), zaehlt, lehrplan, ersetzt_test (nur Pool test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp).",
+ "aufgaben": [
+  {
+   "kennung": "VT1A-056",
+   "thema": "zahlen.ganz",
+   "lernkarte": "zahlengerade",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "abschnittswert_aus_zwei_strichen",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort sind Anfang und Ende (oder zwei Marken mit gegebener Abschnittszahl) bekannt; hier stehen zwei Zahlen an Strichen mitten auf der Geraden, die Zahl der Abschnitte muss man aus den Strich-Nummern erschließen und über die 0 hinweg rechnen. Warum kein Schema: Kein Bestandsformat, der Text gibt den Weg nicht vor.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "antwort": 14,
+     "rechnung": "6 + 4 * ((14 - 6) // 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Weg von −14 bis 6 als 14 − 6 = 8 gerechnet, also 2 je Abschnitt: 6 + 4 · 2"
+    },
+    {
+     "antwort": 10,
+     "rechnung": "6 + 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Jeden Abschnitt als 1 gezählt: 6 + 4"
+    },
+    {
+     "antwort": 46,
+     "rechnung": "6 + 8 * 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Vom 6. Strich aus gleich 10 − 2 = 8 Abschnitte weitergezählt (vom 2. Strich aus gerechnet): 6 + 8 · 5"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "6 + (10 - 6) * ((6 - (-14)) // (6 - 2))",
+   "aufgabe": {
+    "l": "zahlengerade",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Auf einer Zahlengeraden sind alle Abschnitte gleich lang. Die Striche werden von links gezählt. Am 2. Strich steht −14, am 6. Strich steht 6. Welche Zahl gehört zum 10. Strich?"
+    },
+    "o": {
+     "wert": 26
+    },
+    "c": "6 + (10 - 6) * ((6 - (-14)) // (6 - 2))",
+    "w": "Vom 2. bis zum 6. Strich sind es 4 Abschnitte. Von −14 bis 6 sind es 14 + 6 = 20, also ist ein Abschnitt 20 : 4 = 5 wert. Vom 6. bis zum 10. Strich sind es wieder 4 Abschnitte, also 4 · 5 = 20 weiter nach rechts: 6 + 20 = 26."
+   }
+  },
+  {
+   "kennung": "VT1A-057",
+   "thema": "zahlen.ganz",
+   "lernkarte": "zahlengerade",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "jeder_abschnitt_eins",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Zahl gesucht und eingetragen; hier wird der Fehlweg eines Kindes zu Ende gedacht: Wo landet man, wenn man die Abschnitte falsch bewertet? Warum kein Schema: Gefragt ist die Folge eines Fehlers, kein geübter Rechenweg.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "antwort": -16,
+     "rechnung": "-20 + 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Geglaubt, das Kind lande wirklich bei −16, weil jeder Abschnitt 1 wert sei: −20 + 4"
+    },
+    {
+     "antwort": -12,
+     "rechnung": "-20 + 4 * (20 // 10)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die halbe Zahlengerade geteilt: 20 : 10 = 2 je Abschnitt, also −20 + 4 · 2"
+    }
+   ],
+   "loesung_rechnung": "-20 + 4 * ((20 - (-20)) // 10)",
+   "aufgabe": {
+    "l": "zahlengerade",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Zahlengerade beginnt bei −20 und endet bei 20. Sie hat 10 gleich lange Abschnitte. Ein Kind soll −16 eintragen. Es geht vom linken Ende aus 4 Abschnitte nach rechts, weil es jeden Abschnitt als 1 zählt. Bei welcher Zahl landet es wirklich?"
+    },
+    "o": {
+     "wert": -4
+    },
+    "c": "-20 + 4 * ((20 - (-20)) // 10)",
+    "w": "Von −20 bis 20 sind es 40, verteilt auf 10 Abschnitte: Ein Abschnitt ist 4 wert. 4 Abschnitte nach rechts sind 4 · 4 = 16. Das Kind landet bei −20 + 16 = −4. Für −16 hätte es nur 1 Abschnitt gehen dürfen."
+   }
+  },
+  {
+   "kennung": "VT1A-058",
+   "thema": "zahlen.ganz",
+   "lernkarte": "zahlengerade",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "null_nicht_in_der_mitte",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist ein Abschnittswert oder eine Mitte gesucht; hier wird von der Zahl der Abschnitte zurück auf die Lage der 0 geschlossen (rückwärts), ohne Bild. Warum kein Schema: Zwei Schritte in umgekehrter Richtung, der Text nennt keinen davon.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "antwort": 9,
+     "rechnung": "0 - (-9)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Jeden Abschnitt als 1 gezählt: von −9 bis 0 sind es 9"
+    },
+    {
+     "antwort": 4,
+     "rechnung": "8 // 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die 0 liege in der Mitte der Strecke: 8 : 2"
+    }
+   ],
+   "loesung_rechnung": "(0 - (-9)) // ((15 - (-9)) // 8)",
+   "aufgabe": {
+    "l": "zahlengerade",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Auf einer Zahlengeraden sind alle Abschnitte gleich lang. Von −9 bis 15 sind es genau 8 Abschnitte. Wie viele Abschnitte sind es von −9 bis 0?"
+    },
+    "o": {
+     "wert": 3
+    },
+    "c": "(0 - (-9)) // ((15 - (-9)) // 8)",
+    "w": "Von −9 bis 15 sind es 9 + 15 = 24. Auf 8 Abschnitte verteilt ist ein Abschnitt 24 : 8 = 3 wert. Von −9 bis 0 sind es 9, das sind 9 : 3 = 3 Abschnitte. Die 0 liegt also nicht in der Mitte."
+   }
+  },
+  {
+   "kennung": "VT1A-059",
+   "thema": "zahlen.ganz",
+   "lernkarte": "zahlengerade",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "strich_treffen",
+   "bauplan": "g",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Gerade ausgewertet; hier werden vier Geraden verglichen. Weil der direkte Weg das geübte Ausrechnen des Abschnittswerts ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Von −20 bis 20 mit 10 Abschnitten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, bei 40 und 10 Abschnitten gehe es in Fünferschritten; ein Abschnitt ist aber 40 : 10 = 4 wert (−20, −16, …, −8, −4)"
+    },
+    {
+     "index": 2,
+     "antwort": "Von −10 bis 20 mit 10 Abschnitten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, −5 liege als Mitte von −10 und 0 auf einem Strich; ein Abschnitt ist aber 3 wert (−10, −7, −4)"
+    },
+    {
+     "index": 3,
+     "antwort": "Von −12 bis 12 mit 8 Abschnitten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur auf die 8 Abschnitte geachtet wie bei der richtigen Geraden; hier ist ein Abschnitt 3 wert (−12, −9, −6, −3)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zahlengerade",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Vier Zahlengeraden haben jeweils gleich lange Abschnitte. Auf welcher von ihnen liegt die Zahl −5 genau auf einem Strich?"
+    },
+    "a": [
+     "Von −20 bis 20 mit 8 Abschnitten",
+     "Von −20 bis 20 mit 10 Abschnitten",
+     "Von −10 bis 20 mit 10 Abschnitten",
+     "Von −12 bis 12 mit 8 Abschnitten"
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Erst ausrechnen, wie viel ein Abschnitt wert ist. Von −20 bis 20 sind es 40; bei 8 Abschnitten ist einer 5 wert: −20, −15, −10, −5. Bei 10 Abschnitten ist einer 4 wert, die Striche sind −20, −16, …, −4. Von −10 bis 20 mit 10 Abschnitten: je 3, also −10, −7, −4. Von −12 bis 12 mit 8 Abschnitten: je 3, also −12, −9, −6, −3."
+   }
+  },
+  {
+   "kennung": "VT1A-060",
+   "thema": "zahlen.ganz",
+   "lernkarte": "zahlengerade",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "null_auf_einem_strich",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Aussage über ganze Zahlen geprüft; hier wird für alle möglichen Einteilungen derselben Geraden entschieden, wann die 0 ein Strich ist (immer – manchmal – nie). Warum kein Schema: Die Zahl der Abschnitte ist offen, man muss den Zusammenhang Mitte – Hälfte der Abschnitte sehen.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Bei jeder Anzahl von Abschnitten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, in der Mitte sei immer ein Strich; bei 5 Abschnitten sind die Striche −10, −6, −2, 2, 6, 10"
+    },
+    {
+     "index": 2,
+     "antwort": "Bei 1, 3, 5, 7, … Abschnitten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gerade und ungerade verwechselt; bei 3 Abschnitten liegt kein Strich in der Mitte"
+    },
+    {
+     "index": 3,
+     "antwort": "Bei 10 oder 20 Abschnitten, sonst nicht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, ein Abschnitt müsse 1 oder 2 wert sein; auch bei 4 Abschnitten (je 5) ist die 0 ein Strich"
+    }
+   ],
+   "aufgabe": {
+    "l": "zahlengerade",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Eine Zahlengerade beginnt bei −10 und endet bei 10. Alle Abschnitte sind gleich lang, wie viele es sind, ist nicht bekannt. Bei welcher Anzahl von Abschnitten liegt die 0 genau auf einem Strich?"
+    },
+    "a": [
+     "Bei 2, 4, 6, 8, … Abschnitten",
+     "Bei jeder Anzahl von Abschnitten",
+     "Bei 1, 3, 5, 7, … Abschnitten",
+     "Bei 10 oder 20 Abschnitten, sonst nicht"
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Die 0 liegt genau in der Mitte zwischen −10 und 10. Ein Strich ist dort nur, wenn die Mitte nach einer ganzen Zahl von Abschnitten erreicht wird, also nach der Hälfte der Abschnitte. Das geht bei 2, 4, 6, … Abschnitten. Bei 3 oder 5 Abschnitten liegt die Mitte zwischen zwei Strichen, zum Beispiel bei 5: −10, −6, −2, 2, 6, 10."
+   }
+  },
+  {
+   "kennung": "VT1A-061",
+   "thema": "zahlen.ganz",
+   "lernkarte": "betrag",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "form": "viele_antworten",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "zwei_betraege_lage",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Summe (Bonus, andere Etappe des Rechnens) oder die Zahl zu einem Betrag gesucht; hier wird der Abstand zweier Zahlen mit bekannten Beträgen für alle Lagen bestimmt (zwei Fälle). Warum kein Schema: Man muss die Fälle selbst bilden; kein Bestandsformat.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Immer 3 Schritte",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur an Zahlen auf derselben Seite der 0 gedacht: 9 − 6; liegen sie auf verschiedenen Seiten, sind es 6 + 9"
+    },
+    {
+     "index": 1,
+     "antwort": "Immer 15 Schritte",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Beträge immer addiert; liegen beide auf derselben Seite, sind es nur 9 − 6"
+    },
+    {
+     "index": 2,
+     "antwort": "Jede Anzahl von 3 bis 15 Schritten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Zahlen könnten irgendwo liegen; mit Betrag 6 gibt es aber nur 6 und −6, mit Betrag 9 nur 9 und −9"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "betrag",
+    "t": "ordnen",
+    "p": "test",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "auswahl",
+    "f": {
+     "text": "Auf der Zahlengeraden liegen zwei Zahlen. Die eine hat den Betrag 6, die andere den Betrag 9. Wie viele Schritte sind es von der einen Zahl zur anderen, wenn jeder Schritt 1 lang ist?"
+    },
+    "a": [
+     "Immer 3 Schritte",
+     "Immer 15 Schritte",
+     "Jede Anzahl von 3 bis 15 Schritten",
+     "3 oder 15 Schritte"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Betrag 6 haben die Zahlen 6 und −6, Betrag 9 haben 9 und −9. Liegen beide auf derselben Seite der 0 (6 und 9 oder −6 und −9), sind es 9 − 6 = 3 Schritte. Liegen sie auf verschiedenen Seiten (6 und −9 oder −6 und 9), sind es 6 + 9 = 15 Schritte. Andere Möglichkeiten gibt es nicht."
+   }
+  },
+  {
+   "kennung": "VT1A-062",
+   "thema": "zahlen.ganz",
+   "lernkarte": "betrag",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "erst_lage_dann_betrag",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist die Zahl gegeben oder nur die Lage gesucht; hier muss erst die Lage über die 0 hinweg gefunden und dann der Betrag als Abstand zur 0 gedeutet werden. Warum kein Schema: Zwei Vorstellungen (Schritte, Abstand) werden verbunden, kein geübter Rechenweg.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "rechnung": "abs(2 + 5)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "In die falsche Richtung gegangen: 2 + 5 = 7"
+    },
+    {
+     "antwort": -3,
+     "rechnung": "2 - 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Zahl selbst genannt statt ihres Betrags; ein Betrag ist nie kleiner als null"
+    }
+   ],
+   "loesung_rechnung": "abs(2 - 5)",
+   "aufgabe": {
+    "l": "betrag",
+    "t": "ordnen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Zahl liegt auf der Zahlengeraden 5 Schritte links von 2. Wie groß ist ihr Betrag?"
+    },
+    "o": {
+     "wert": 3
+    },
+    "c": "abs(2 - 5)",
+    "w": "5 Schritte links von 2: 2, 1, 0, −1, −2, −3. Die Zahl ist −3. Sie liegt 3 Schritte von der 0 weg, also ist ihr Betrag 3."
+   }
+  },
+  {
+   "kennung": "VT1A-063",
+   "thema": "zahlen.ganz",
+   "lernkarte": "betrag",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "gegenzahl_am_thermometer",
+   "bauplan": "h",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ein einzelner Abstand zur 0 gelesen; hier muss man aus „genauso weit unter wie über null“ die Gegenzahl erschließen und beide Abstände zusammensetzen. Warum kein Schema: Die Temperatur am Morgen steht nicht im Text.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "rechnung": "4 - 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Morgens und mittags für gleich warm gehalten, weil beide 4 Grad von der 0 entfernt sind: 4 − 4"
+    },
+    {
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur von 0 bis 4 gezählt und den Weg von −4 bis 0 vergessen"
+    }
+   ],
+   "loesung_rechnung": "4 - (-4)",
+   "aufgabe": {
+    "l": "betrag",
+    "t": "ordnen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Am Morgen war es genauso viele Grad unter null, wie es am Mittag über null war. Am Mittag zeigte das Thermometer 4 °C. Um wie viel Grad ist es vom Morgen bis zum Mittag wärmer geworden?"
+    },
+    "o": {
+     "wert": 8,
+     "einheit": "Grad"
+    },
+    "c": "4 - (-4)",
+    "w": "Am Morgen waren es 4 Grad unter null, also −4 °C. Die −4 ist die Gegenzahl von 4: gleich weit von der 0 weg, aber auf der anderen Seite. Von −4 bis 0 sind es 4 Grad, von 0 bis 4 noch einmal 4 Grad. Zusammen ist es 8 Grad wärmer geworden."
+   }
+  },
+  {
+   "kennung": "VT1A-064",
+   "thema": "zahlen.ganz",
+   "lernkarte": "betrag",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "zahlen_zwischen_gegenzahlen",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird über den Betrag gezählt oder aus dem Abstand zurückgerechnet; hier werden die Zahlen zwischen einer Zahl und ihrer Gegenzahl gezählt (Schritte gegen Zahlen, die 0 in der Mitte). Warum kein Schema: Der Unterschied zwischen Schritten und Zahlen muss erkannt werden.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "antwort": 12,
+     "rechnung": "6 + 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Schritte von −6 bis 6 gezählt statt der Zahlen dazwischen: 6 + 6"
+    },
+    {
+     "antwort": 10,
+     "rechnung": "5 + 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 0 vergessen: 5 + 5"
+    },
+    {
+     "antwort": 5,
+     "rechnung": "6 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die Zahlen links von 0 gezählt: 6 − 1"
+    }
+   ],
+   "loesung_rechnung": "(6 - 1) + 1 + (6 - 1)",
+   "aufgabe": {
+    "l": "betrag",
+    "t": "ordnen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Wie viele ganze Zahlen liegen auf der Zahlengeraden zwischen −6 und der Gegenzahl von −6? Die beiden Zahlen selbst zählen nicht mit."
+    },
+    "o": {
+     "wert": 11
+    },
+    "c": "(6 - 1) + 1 + (6 - 1)",
+    "w": "Die Gegenzahl von −6 ist 6. Dazwischen liegen −5, −4, −3, −2, −1, dann die 0, dann 1, 2, 3, 4, 5. Das sind 5 Zahlen links von 0, die 0 selbst und 5 Zahlen rechts von 0, zusammen 11."
+   }
+  },
+  {
+   "kennung": "VT1A-065",
+   "thema": "zahlen.ganz",
+   "lernkarte": "betrag",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "betrag_nie_kleiner",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort geht es um eine einzelne Zahl oder um Buchstaben (Bonus einer anderen Etappe); hier wird ohne Buchstaben eine Aussage für alle ganzen Zahlen gesucht, die Fälle negativ, 0 und positiv müssen getrennt bedacht werden. Warum kein Schema: Kein Ausrechnen, nur Abwägen der Fälle.",
+   "regel": "id.zahlen.zahlengerade",
+   "regel_name": "Zahlengerade",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Der Betrag ist immer größer als die Zahl selbst.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur an negative Zahlen gedacht; bei 5 ist der Betrag 5, also gleich groß"
+    },
+    {
+     "index": 1,
+     "antwort": "Der Betrag ist immer die Gegenzahl der Zahl.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Betrag und Gegenzahl verwechselt; bei 5 ist der Betrag 5, die Gegenzahl −5"
+    },
+    {
+     "index": 3,
+     "antwort": "Der Betrag ist nie gleich der Zahl selbst.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur an negative Zahlen gedacht; bei 5 und bei 0 ist der Betrag gleich der Zahl"
+    }
+   ],
+   "aufgabe": {
+    "l": "betrag",
+    "t": "ordnen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Aussage über den Betrag stimmt für jede Zahl auf der Zahlengeraden?"
+    },
+    "a": [
+     "Der Betrag ist immer größer als die Zahl selbst.",
+     "Der Betrag ist immer die Gegenzahl der Zahl.",
+     "Der Betrag ist nie kleiner als die Zahl selbst.",
+     "Der Betrag ist nie gleich der Zahl selbst."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Bei einer negativen Zahl ist der Betrag größer als die Zahl, zum Beispiel |−7| = 7. Bei 0 und bei Zahlen rechts von 0 ist der Betrag gleich der Zahl, zum Beispiel |5| = 5. Kleiner als die Zahl ist der Betrag also nie. „Immer größer“ und „nie gleich“ scheitern an 5, „immer die Gegenzahl“ scheitert auch an 5."
+   }
+  },
+  {
+   "kennung": "VT1A-066",
+   "thema": "zahlen.ganz",
+   "lernkarte": "addieren",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "gegenzahl_rueckwaerts",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist das Ergebnis als Zahl gegeben; hier ist nur eine Beziehung gegeben (Ergebnis ist die Gegenzahl der Zahl), die man auf der Zahlengeraden in zwei gleiche Teile zerlegen muss. Warum kein Schema: Weder Ergebnis noch Rechenweg stehen im Text.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": -14,
+     "rechnung": "-14",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, man müsse mit den 14 Schritten genau bei 0 ankommen: Die Zahl sei −14"
+    },
+    {
+     "antwort": 7,
+     "rechnung": "14 // 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Hälfte richtig gefunden, aber das Ergebnis statt der Zahl genannt: 14 : 2"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "-(14 // 2)",
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Zahl liegt links von 0. Addiert man zu ihr 14, landet man genauso weit rechts von 0, wie die Zahl vorher links von 0 lag. Welche Zahl ist es?"
+    },
+    "o": {
+     "wert": -7
+    },
+    "c": "-(14 // 2)",
+    "w": "Plus 14 heißt 14 Schritte nach rechts. Die Zahl und das Ergebnis sind gleich weit von der 0 weg, auf verschiedenen Seiten. Die 14 Schritte teilen sich also in zwei gleiche Teile: 7 Schritte bis zur 0 und 7 Schritte danach. Die Zahl ist −7. Probe: (−7) + 14 = 7."
+   }
+  },
+  {
+   "kennung": "VT1A-067",
+   "thema": "zahlen.ganz",
+   "lernkarte": "addieren",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "rechnung_zur_geschichte",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ausgerechnet oder ein Sprungbild übersetzt; hier wird eine Geschichte in eine Rechnung übersetzt, ohne zu rechnen; jede falsche Rechnung steht für eine andere Verwechslung. Warum kein Schema: Die Optionen sind Rechnungen, keine Werte; gefragt ist die Übersetzung.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "15 + (−6)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Schulden und Geschenk vertauscht: Toms Geld am Anfang ist −15, das Geschenk ist +6"
+    },
+    {
+     "index": 1,
+     "antwort": "(−15) + (−6)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Auch das Geschenk als Schulden geschrieben; Tom hätte dann mehr Schulden statt weniger"
+    },
+    {
+     "index": 3,
+     "antwort": "15 + 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das Minus für die Schulden vergessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Schulden schreibt man mit Minus. Tom hat 15 € Schulden. Er bekommt 6 € geschenkt und zahlt sie sofort zurück. Welche Rechnung passt dazu, wenn sie mit Toms Geld am Anfang beginnt?"
+    },
+    "a": [
+     "15 + (−6)",
+     "(−15) + (−6)",
+     "(−15) + 6",
+     "15 + 6"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Die 15 € Schulden sind −15 €, dort startet die Rechnung. Das Geschenk kommt dazu, also plus 6. Die Rechnung ist (−15) + 6 = −9: Tom hat danach noch 9 € Schulden."
+   }
+  },
+  {
+   "kennung": "VT1A-068",
+   "thema": "zahlen.ganz",
+   "lernkarte": "addieren",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "summand_aus_start_und_ziel",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist ein Summand oder das Ziel gesucht, als Lücke geschrieben; hier wird aus Start und Ziel auf der Zahlengeraden auf die Richtung und damit auf das Minus geschlossen. Warum kein Schema: Keine Lückengleichung vorgegeben, die Richtung muss gedeutet werden.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "4 + 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Schritte richtig gezählt, aber die Richtung nach links vergessen"
+    },
+    {
+     "antwort": -3,
+     "rechnung": "-7 + 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Start und Ziel zusammengezählt: (−7) + 4"
+    }
+   ],
+   "loesung_rechnung": "-7 - 4",
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Auf der Zahlengeraden startet man bei 4 und addiert eine Zahl. Man landet bei −7. Welche Zahl wurde addiert?"
+    },
+    "o": {
+     "wert": -11
+    },
+    "c": "-7 - 4",
+    "w": "Von 4 bis −7 geht es nach links: 4 Schritte bis zur 0 und noch 7 Schritte. Das sind 11 Schritte nach links. Nach links heißt plus eine negative Zahl. Addiert wurde −11. Probe: 4 + (−11) = −7."
+   }
+  },
+  {
+   "kennung": "VT1A-069",
+   "thema": "zahlen.ganz",
+   "lernkarte": "addieren",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "summen_vergleichen",
+   "bauplan": "g",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Ähnlich zum Bestand (größte statt kleinste Summe, andere Zahlen). Weil Ausrechnen der direkte Weg ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(−40) + 25",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit (−25) + 40 verwechselt: dieselben Zahlen, aber hier ist die negative Zahl weiter von 0 weg, das Ergebnis −15"
+    },
+    {
+     "index": 2,
+     "antwort": "(−40) + (−25)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "40 und 25 zusammengezählt und das Minus übersehen; beide sind negativ, es kommt −65 heraus"
+    },
+    {
+     "index": 3,
+     "antwort": "40 + (−50)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wegen der großen Zahlen 40 und 50 für groß gehalten; es kommt −10 heraus"
+    }
+   ],
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Summe ist am größten?"
+    },
+    "a": [
+     "(−40) + 25",
+     "(−25) + 40",
+     "(−40) + (−25)",
+     "40 + (−50)"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "(−25) + 40: 40 ist weiter von 0 weg als −25, das Ergebnis ist positiv, 15. (−40) + 25 = −15, (−40) + (−25) = −65 und 40 + (−50) = −10 sind alle negativ. Am größten ist also (−25) + 40."
+   }
+  },
+  {
+   "kennung": "VT1A-070",
+   "thema": "zahlen.ganz",
+   "lernkarte": "addieren",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "wann_negativ_begruenden",
+   "bauplan": "a",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird für eine bestimmte Rechnung entschieden; hier wird die Regel selbst begründet, für alle Paare, mit den Verwechslungen Reihenfolge und Kleiner-als. Warum kein Schema: Keine Rechnung gegeben, nur die Regel ist gefragt.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Wenn die negative Zahl in der Rechnung vorne steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Reihenfolge entscheide; (−3) + 8 = 5 ist positiv, obwohl die negative Zahl vorne steht"
+    },
+    {
+     "index": 2,
+     "antwort": "Wenn die negative Zahl kleiner ist als die positive",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das gilt immer, sagt also nichts; (−3) + 8 = 5 ist positiv, obwohl −3 kleiner ist als 8"
+    },
+    {
+     "index": 3,
+     "antwort": "Wenn beide Zahlen gleich weit von 0 weg sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Dann heben sie sich auf: (−6) + 6 = 0, das ist nicht negativ"
+    }
+   ],
+   "aufgabe": {
+    "l": "addieren",
+    "t": "addieren",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Eine negative Zahl und eine positive Zahl werden addiert. Wann ist das Ergebnis negativ?"
+    },
+    "a": [
+     "Wenn die negative Zahl in der Rechnung vorne steht",
+     "Wenn die negative Zahl weiter von 0 weg ist als die positive",
+     "Wenn die negative Zahl kleiner ist als die positive",
+     "Wenn beide Zahlen gleich weit von 0 weg sind"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Plus eine positive Zahl führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die positive Zahl näher an der 0 liegt. Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die positive Zahl weiter weg, ist das Ergebnis positiv: (−3) + 8 = 5. Sind beide gleich weit weg, kommt 0 heraus."
+   }
+  },
+  {
+   "kennung": "VT1A-071",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "was_sicher_bei_minus",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist eine bestimmte Zahl gesucht oder eine Aussage über zwei negative Zahlen zu prüfen; hier wird aus „Ergebnis größer“ rückwärts geschlossen, was sicher gilt (notwendig gegen nur möglich). Warum kein Schema: Kein Wert gesucht, man muss zwischen sicher und möglich unterscheiden.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie ist größer als 0.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, wer mehr herausbekommen will, müsse eine positive Zahl nehmen; 6 − 2 = 4 ist aber kleiner als 6"
+    },
+    {
+     "index": 1,
+     "antwort": "Sie ist größer als 6.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, eine große Zahl mache das Ergebnis groß; 6 − 10 = −4 ist aber kleiner als 6"
+    },
+    {
+     "index": 3,
+     "antwort": "Sie ist kleiner als −6.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das kann sein, ist aber nicht sicher; auch 6 − (−1) = 7 ist größer als 6"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "subtrahieren",
+    "t": "subtrahieren",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Von 6 wird eine ganze Zahl subtrahiert. Das Ergebnis ist größer als 6. Was weißt du sicher über die Zahl, die subtrahiert wurde?"
+    },
+    "a": [
+     "Sie ist größer als 0.",
+     "Sie ist größer als 6.",
+     "Sie ist kleiner als 0.",
+     "Sie ist kleiner als −6."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Minus eine Zahl heißt plus die Gegenzahl. Damit das Ergebnis größer als 6 wird, muss die Gegenzahl positiv sein. Das ist genau dann so, wenn die subtrahierte Zahl negativ ist, also kleiner als 0. Beispiel: 6 − (−1) = 6 + 1 = 7. Bei 0 bleibt es 6, bei einer positiven Zahl wird es weniger."
+   }
+  },
+  {
+   "kennung": "VT1A-072",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "minus_minus_fehlvorstellung",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist ein falsch ausgerechnetes Ergebnis gegeben; hier eine falsche Begründung („abziehen macht kleiner“), die drei falschen Antworten stehen für drei verschiedene Fehlvorstellungen über das doppelte Minus. Warum kein Schema: Gefragt ist die Deutung, das Ausrechnen allein entscheidet nicht zwischen den Begründungen.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Abziehen macht eine Zahl immer kleiner. Es kommt 2 heraus.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind gedacht und −5 wie 5 abgezogen: 7 − 5"
+    },
+    {
+     "index": 2,
+     "antwort": "Die beiden Minus heben sich auf. Es kommt 7 heraus.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, Minus minus ergebe gar keine Änderung"
+    },
+    {
+     "index": 3,
+     "antwort": "Das doppelte Minus wirkt wie minus 10. Es kommt −3 heraus.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die beiden Minus zusammengezählt: 7 − 5 − 5"
+    }
+   ],
+   "aufgabe": {
+    "l": "subtrahieren",
+    "t": "subtrahieren",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind sagt: „7 − (−5) ist kleiner als 7, weil man etwas abzieht.“ Welche Antwort stimmt?"
+    },
+    "a": [
+     "Abgezogen wird −5, das wirkt wie plus 5. Es kommt 12 heraus.",
+     "Abziehen macht eine Zahl immer kleiner. Es kommt 2 heraus.",
+     "Die beiden Minus heben sich auf. Es kommt 7 heraus.",
+     "Das doppelte Minus wirkt wie minus 10. Es kommt −3 heraus."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Minus eine Zahl heißt plus die Gegenzahl. Die Gegenzahl von −5 ist 5, also ist 7 − (−5) = 7 + 5 = 12. Werden dir 5 € Schulden erlassen, hast du 5 € mehr. Das Kind hat −5 wie 5 abgezogen."
+   }
+  },
+  {
+   "kennung": "VT1A-073",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "erlassen_als_rechnung",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ein Kontostand ausgerechnet; hier wird „Schulden erlassen“ in eine Minus-Rechnung mit negativer Zahl übersetzt; jede falsche Rechnung führt auf einen anderen Wert. Warum kein Schema: Gefragt ist die Übersetzung, nicht der Wert.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(−20) − 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Erlassen mit Abziehen von Geld verwechselt; dann hätte Tim 28 € Schulden statt weniger"
+    },
+    {
+     "index": 1,
+     "antwort": "(−8) − (−20)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Zahlen vertauscht: Man startet bei den 20 € Schulden, nicht bei den 8 €"
+    },
+    {
+     "index": 2,
+     "antwort": "8 − (−20)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Bei den 8 € gestartet und das Minus der 8 € vergessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "subtrahieren",
+    "t": "subtrahieren",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Tim hat 20 € Schulden, also −20 €. Seine Schwester erlässt ihm 8 € davon. Mit welcher Rechnung erhält man, wie viel Geld Tim jetzt hat?"
+    },
+    "a": [
+     "(−20) − 8",
+     "(−8) − (−20)",
+     "8 − (−20)",
+     "(−20) − (−8)"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Tim startet bei −20 €. Erlassen heißt: Schulden werden abgezogen, also minus (−8). (−20) − (−8) = (−20) + 8 = −12. Tim hat jetzt noch 12 € Schulden."
+   }
+  },
+  {
+   "kennung": "VT1A-074",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "hoehenunterschied",
+   "bauplan": "h",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie die Abstands-Aufgaben des Bestands, nur eingekleidet. Weil das geübte Verfahren (oben minus unten) direkt zum Ziel führt, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": 9,
+     "rechnung": "23 - 14",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Zahlen ohne Minus voneinander abgezogen: 23 − 14"
+    },
+    {
+     "antwort": -37,
+     "rechnung": "-23 - 14",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Untere minus obere Höhe gerechnet: (−23) − 14"
+    }
+   ],
+   "loesung_rechnung": "14 - (-23)",
+   "aufgabe": {
+    "l": "subtrahieren",
+    "t": "subtrahieren",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Die Höhe 0 m ist die Wasseroberfläche eines Sees. Ein Taucher ist bei −23 m, ein Vogel fliegt bei 14 m. Wie viele Meter liegen der Höhe nach zwischen den beiden?"
+    },
+    "o": {
+     "wert": 37,
+     "einheit": "m"
+    },
+    "c": "14 - (-23)",
+    "w": "Der Unterschied ist die obere Höhe minus die untere Höhe: 14 − (−23) = 14 + 23 = 37. Auf der Zahlengeraden: von −23 bis 0 sind es 23 m, von 0 bis 14 noch 14 m, zusammen 37 m."
+   }
+  },
+  {
+   "kennung": "VT1A-075",
+   "thema": "zahlen.ganz",
+   "lernkarte": "subtrahieren",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "temperaturunterschied_modell",
+   "bauplan": "h",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ausgerechnet (rollend-5 gibt den Weg vor); hier wird die passende Rechnung mit zwei negativen Zahlen gewählt, die falschen Rechnungen führen auf drei verschiedene Werte. Warum kein Schema: Der Text nennt den Weg nicht, die Optionen sind Rechnungen.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(−11) − (−3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Reihenfolge vertauscht; das ergibt −8, also wie viel es in B wärmer wäre"
+    },
+    {
+     "index": 1,
+     "antwort": "(−3) + (−11)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die beiden Temperaturen zusammengezählt statt den Unterschied gebildet; das ergibt −14"
+    },
+    {
+     "index": 3,
+     "antwort": "11 − (−3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das Minus vor der 11 vergessen; das ergibt 14"
+    }
+   ],
+   "aufgabe": {
+    "l": "subtrahieren",
+    "t": "subtrahieren",
+    "p": "sicherung",
+    "s": 3,
+    "g": "transfer",
+    "y": "auswahl",
+    "f": {
+     "text": "In Ort A sind es −3 °C, in Ort B sind es −11 °C. Mit welcher Rechnung findet man heraus, um wie viel Grad es in A wärmer ist als in B?"
+    },
+    "a": [
+     "(−11) − (−3)",
+     "(−3) + (−11)",
+     "(−3) − (−11)",
+     "11 − (−3)"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Um wie viel A wärmer ist, rechnet man mit Temperatur in A minus Temperatur in B: (−3) − (−11) = (−3) + 11 = 8. Probe auf dem Thermometer: Von −11 °C bis −3 °C steigt es um 8 Grad."
+   }
+  },
+  {
+   "kennung": "VT1A-076",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ketten",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "vertauschen_ohne_zeichen",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird das Umstellen mit Rechenzeichen bestätigt oder zweimal gerechnet; hier werden nur die Zahlen getauscht, die Zeichen bleiben stehen, und man muss sehen, dass sich das Ergebnis ändert. Warum kein Schema: Wer nur die bekannte Regel „Umstellen ist erlaubt“ anwendet, landet bei 6.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "12 - (-3) + (-8) - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, Vertauschen ändere nichts; hier wandern die Rechenzeichen aber nicht mit"
+    },
+    {
+     "antwort": 0,
+     "rechnung": "12 - 8 - 3 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Klammern falsch aufgelöst: aus − (−8) wurde − 8"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "12 - (-8) + (-3) - 1",
+   "aufgabe": {
+    "l": "ketten",
+    "t": "verbinden",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Die Rechenkette 12 − (−3) + (−8) − 1 ergibt 6. Nun werden nur die Zahlen 3 und 8 vertauscht, die Rechenzeichen und Klammern bleiben stehen: 12 − (−8) + (−3) − 1. Was ergibt diese Rechenkette?"
+    },
+    "o": {
+     "wert": 16
+    },
+    "c": "12 - (-8) + (-3) - 1",
+    "w": "Erst jede Klammer auflösen: Aus − (−8) wird + 8, aus + (−3) wird − 3. Also 12 + 8 − 3 − 1. Plus-Zahlen: 12 + 8 = 20. Minus-Zahlen: 3 + 1 = 4. 20 − 4 = 16. Vorher kam die 3 dazu und die 8 weg, jetzt kommt die 8 dazu und die 3 weg."
+   }
+  },
+  {
+   "kennung": "VT1A-077",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ketten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "klammer_vergessen_wirkung",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird der Fehler gesucht; hier ist er bekannt, und es wird seine Wirkung bestimmt (doppelter Unterschied). Warum kein Schema: Man kann beide Ketten ausrechnen, die Einsicht ist aber der doppelte Schritt in die falsche Richtung.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "rechnung": "7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur einmal die 7 gezählt; das Kind zieht 7 ab statt 7 dazuzuzählen, das sind 7 und noch einmal 7"
+    },
+    {
+     "antwort": 0,
+     "rechnung": "5 - 7 + 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das Ergebnis des Kindes genannt statt des Unterschieds"
+    }
+   ],
+   "loesung_rechnung": "(5 - (-7) + 2) - (5 - 7 + 2)",
+   "aufgabe": {
+    "l": "ketten",
+    "t": "verbinden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "In der Rechenkette 5 − (−7) + 2 vergisst ein Kind die Klammer. Es rechnet 5 − 7 + 2. Um wie viel ist sein Ergebnis zu klein?"
+    },
+    "o": {
+     "wert": 14
+    },
+    "c": "(5 - (-7) + 2) - (5 - 7 + 2)",
+    "w": "Richtig ist 5 − (−7) + 2 = 5 + 7 + 2 = 14. Das Kind rechnet 5 − 7 + 2 = 0. Es zieht 7 ab, statt 7 dazuzuzählen. Das macht 7 + 7 = 14 weniger."
+   }
+  },
+  {
+   "kennung": "VT1A-078",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ketten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "kette_zur_geschichte",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort werden Schritte auf der Zahlengeraden oder ein Kontostand gerechnet; hier wird eine Geschichte mit „erlassen“ in eine Kette mit Klammern übersetzt; die falschen Ketten führen auf verschiedene Werte. Warum kein Schema: Die Optionen sind Ketten, keine Werte; gefragt ist die Übersetzung.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "8 + (−3) − 5 + 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Erlassen mit neuen Schulden verwechselt: aus − (−3) wurde + (−3)"
+    },
+    {
+     "index": 2,
+     "antwort": "8 + (−3) + 5 + 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Erlassen als neue Schulden und Ausgeben als Bekommen geschrieben"
+    },
+    {
+     "index": 3,
+     "antwort": "8 + (−3) + (−5) − 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Bei jeder Änderung nach der ersten das Rechenzeichen umgedreht"
+    }
+   ],
+   "aufgabe": {
+    "l": "ketten",
+    "t": "verbinden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "In einer Woche passiert mit Mias Geld Folgendes: Sie bekommt 8 €. Ihr werden 3 € Schulden erlassen. Sie gibt 5 € aus. Sie bekommt noch 2 €. Welche Rechenkette beschreibt, wie viel Geld Mia am Ende der Woche mehr hat als am Anfang?"
+    },
+    "a": [
+     "8 − (−3) − 5 + 2",
+     "8 + (−3) − 5 + 2",
+     "8 + (−3) + 5 + 2",
+     "8 + (−3) + (−5) − 2"
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Bekommen ist plus: + 8 und + 2. Ausgeben ist minus: − 5. Erlassene Schulden werden abgezogen: − (−3), das wirkt wie + 3. Die Kette ist 8 − (−3) − 5 + 2 = 8 + 3 − 5 + 2 = 8. Mia hat am Ende 8 € mehr."
+   }
+  },
+  {
+   "kennung": "VT1A-079",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ketten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": "verfahren_waehlen",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "kette_sammeln",
+   "bauplan": "h",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie die Rechenketten des Bestands, in eine Punkte-Geschichte mit „gestrichen“ gekleidet. Ich zähle sie als die eine Schema-Aufgabe des Lernziels (geübtes Verfahren: Kette aufschreiben, Klammern auflösen, sammeln).",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": -25,
+     "rechnung": "-13 + 8 - 9 - 11",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die gestrichenen Minuspunkte auch abgezogen: aus − (−9) wurde − 9"
+    },
+    {
+     "antwort": 15,
+     "rechnung": "-13 + 8 + 9 + 11",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die neuen Minuspunkte dazugezählt: aus + (−11) wurde + 11"
+    }
+   ],
+   "loesung_rechnung": "-13 + 8 - (-9) + (-11)",
+   "aufgabe": {
+    "l": "ketten",
+    "t": "verbinden",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Bei einem Spiel steht Ben bei −13 Punkten. Er bekommt 8 Punkte. Dann werden ihm 9 Minuspunkte gestrichen. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?"
+    },
+    "o": {
+     "wert": -7,
+     "einheit": "Punkte"
+    },
+    "c": "-13 + 8 - (-9) + (-11)",
+    "w": "Als Rechenkette: −13 + 8 − (−9) + (−11). Gestrichene Minuspunkte werden abgezogen, das wirkt wie plus 9. Neue Minuspunkte sind plus (−11), also minus 11. Plus-Zahlen: 8 + 9 = 17. Minus-Zahlen: 13 + 11 = 24. 17 − 24 = −7. Ben hat jetzt −7 Punkte."
+   }
+  },
+  {
+   "kennung": "VT1A-080",
+   "thema": "zahlen.ganz",
+   "lernkarte": "ketten",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "umstellen_mit_zeichen",
+   "bauplan": "g",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird die Regel bestätigt oder zum geschickten Rechnen benutzt; hier wird sie auf vier Ketten mit dreistelligen Zahlen angewendet, wo Ausrechnen mühsam ist und das Erkennen der mitgewanderten Zeichen schneller. Warum kein Schema: Kein geübtes Format; die Einsicht ist der kurze Weg.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "347 − 128 + (−59)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für anders gehalten, weil sie vorne steht; sie ist die Ausgangskette, die anderen sind aus ihr umgestellt"
+    },
+    {
+     "index": 2,
+     "antwort": "347 + (−59) − 128",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für anders gehalten, weil die Klammerzahl jetzt in der Mitte steht; jede Zahl ist aber mit ihrem Rechenzeichen umgezogen"
+    },
+    {
+     "index": 3,
+     "antwort": "(−59) − 128 + 347",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für anders gehalten, weil die Kette mit einer negativen Zahl beginnt; auch hier hat jede Zahl ihr Rechenzeichen behalten"
+    }
+   ],
+   "aufgabe": {
+    "l": "ketten",
+    "t": "verbinden",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Drei der vier Rechenketten haben dasselbe Ergebnis. Welche Rechenkette hat ein anderes Ergebnis?"
+    },
+    "a": [
+     "347 − 128 + (−59)",
+     "128 − 347 + (−59)",
+     "347 + (−59) − 128",
+     "(−59) − 128 + 347"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "In einer Kette mit Plus und Minus darf man jede Zahl mit ihrem Rechenzeichen an eine andere Stelle setzen. In drei Ketten heißt es jedes Mal + 347, − 128 und + (−59). Nur in 128 − 347 + (−59) haben 347 und 128 ihre Rechenzeichen getauscht: + 128 und − 347. Diese Kette ergibt −278, die anderen 160."
+   }
+  },
+  {
+   "kennung": "VT1A-081",
+   "thema": "zahlen.ganz",
+   "lernkarte": "verstehen",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "parameter",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "groesstes_gegenbeispiel",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird mit Buchstaben gearbeitet oder die Grenze bei einer Aussage über das Vorzeichen gesucht; hier ohne Buchstaben die Grenze der Gegenbeispiele, einschließlich des Grenzfalls „gleich ist nicht kleiner“. Warum kein Schema: Man muss die Gegenbeispiele als Bereich sehen und den Grenzfall prüfen.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": -1,
+     "rechnung": "-1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 0 nicht als Gegenbeispiel gezählt; zieht man 0 ab, bleibt aber −5 stehen, und das ist nicht kleiner als −5"
+    },
+    {
+     "antwort": -5,
+     "rechnung": "-5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur Zahlen als Gegenbeispiel gezählt, bei denen das Ergebnis mindestens 0 ist; die größte davon ist −5"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "0",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "begruenden",
+    "p": "test",
+    "s": 3,
+    "g": "parameter",
+    "y": "zahl",
+    "f": {
+     "text": "Aussage: „Zieht man von −5 eine ganze Zahl ab, ist das Ergebnis kleiner als −5.“ Für manche Zahlen stimmt die Aussage nicht. Welches ist die größte Zahl, die ein Gegenbeispiel ist?"
+    },
+    "o": {
+     "wert": 0
+    },
+    "c": "0",
+    "w": "Für 1, 2, 3, … stimmt die Aussage: −5 − 1 = −6 ist kleiner als −5. Für 0 kommt −5 − 0 = −5 heraus, das ist nicht kleiner als −5, sondern gleich. Also ist 0 ein Gegenbeispiel. Negative Zahlen sind auch Gegenbeispiele, zum Beispiel −5 − (−1) = −4, aber sie sind kleiner als 0. Das größte Gegenbeispiel ist 0."
+   }
+  },
+  {
+   "kennung": "VT1A-082",
+   "thema": "zahlen.ganz",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "gegenbeispiel_mit_betrag",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort werden Zahlenpaare für Buchstaben geprüft; hier wird eine einzelne Zahl gesucht, und nur die kleinste Zahl widerlegt die Aussage; das Ablenk-Paar 2 (negatives Ergebnis, aber kleinerer Betrag) prüft, ob Betrag und Lage getrennt werden. Warum kein Schema: Jede Option muss gedeutet werden; kein Bestandsformat mit einzelnen Zahlen.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Zahl 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, ein negatives Ergebnis sei schon ein Gegenbeispiel; 2 − 3 = −1, der Betrag 1 ist aber kleiner als 2"
+    },
+    {
+     "index": 2,
+     "antwort": "Die Zahl 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, ab 4 werde der Betrag größer; 4 − 3 = 1 hat den Betrag 1, kleiner als 4"
+    },
+    {
+     "index": 3,
+     "antwort": "Die Zahl 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eine große Zahl gewählt, weil man viel abzieht; 9 − 3 = 6 hat den Betrag 6, kleiner als 9"
+    }
+   ],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "begruenden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Aussage: „Zieht man von einer der Zahlen 1, 2, 3, … die Zahl 3 ab, hat das Ergebnis einen kleineren Betrag als die Zahl vorher.“ Welche Zahl ist ein Gegenbeispiel?"
+    },
+    "a": [
+     "Die Zahl 2",
+     "Die Zahl 1",
+     "Die Zahl 4",
+     "Die Zahl 9"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Prüfe jede Zahl. 1 − 3 = −2, der Betrag ist 2, und 2 ist größer als 1: Hier wird der Betrag größer. Also ist 1 ein Gegenbeispiel. Bei 2 ist der Betrag von −1 gleich 1, kleiner als 2. Bei 4 und 9 ist das Ergebnis positiv und kleiner als die Zahl."
+   }
+  },
+  {
+   "kennung": "VT1A-083",
+   "thema": "zahlen.ganz",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "beispiele_beweisen_nicht",
+   "bauplan": "a",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort prüft jemand mit einem Zahlenpaar für Buchstaben; hier mit drei einzelnen Zahlen ohne Buchstaben, und gefragt ist, was daraus folgt (richtig, unentschieden, falsch, nur teilweise). Warum kein Schema: Gefragt ist das Urteil über den Beweis, nicht eine Rechnung.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Aussage stimmt immer: Bei 5, 12 und 30 ist die Gegenzahl kleiner.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, passende Beispiele beweisen eine „immer“-Aussage"
+    },
+    {
+     "index": 1,
+     "antwort": "Man weiß es nicht: Man müsste noch viel mehr Zahlen prüfen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht gesehen, dass ein einziges Gegenbeispiel genügt"
+    },
+    {
+     "index": 2,
+     "antwort": "Die Aussage stimmt bis 30: Danach hat Lina nicht geprüft.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Aussage hänge von der Größe der Zahl ab; sie scheitert aber an negativen Zahlen"
+    }
+   ],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "begruenden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Lina prüft die Aussage: „Die Gegenzahl einer Zahl ist immer kleiner als die Zahl selbst.“ Sie findet drei Beispiele, bei denen es stimmt: 5, 12 und 30. Welche Antwort stimmt?"
+    },
+    "a": [
+     "Die Aussage stimmt immer: Bei 5, 12 und 30 ist die Gegenzahl kleiner.",
+     "Man weiß es nicht: Man müsste noch viel mehr Zahlen prüfen.",
+     "Die Aussage stimmt bis 30: Danach hat Lina nicht geprüft.",
+     "Die Aussage ist falsch: Bei −4 ist die Gegenzahl 4 größer."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Ein Gegenbeispiel genügt, um eine Aussage zu widerlegen. Bei −4 ist die Gegenzahl 4, und 4 ist größer als −4. Also stimmt die Aussage nicht immer. Linas drei Beispiele sind richtig, beweisen aber nichts für alle Zahlen."
+   }
+  },
+  {
+   "kennung": "VT1A-084",
+   "thema": "zahlen.ganz",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "form": "viele_antworten",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "gegenbeispiele_zaehlen",
+   "bauplan": "f",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ein Gegenbeispiel gewählt; hier werden alle Gegenbeispiele unter sechs Zahlen gezählt, mit dem Grenzfall 0. Weil man jede Zahl der Reihe nach einsetzt, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "3 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die −6 nicht gezählt; mit ihr landet man genau auf der 0, und die liegt nicht rechts von 0"
+    },
+    {
+     "antwort": 4,
+     "rechnung": "3 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Auch −4 gezählt, weil −4 noch weiter links ist als −2"
+    }
+   ],
+   "loesung_rechnung": "3",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "begruenden",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Aussage: „Addiert man 6 zu einer Zahl, liegt das Ergebnis rechts von 0.“ Wie viele der Zahlen −10, −8, −6, −4, −2 und 0 sind Gegenbeispiele?"
+    },
+    "o": {
+     "wert": 3
+    },
+    "c": "3",
+    "w": "Prüfe jede Zahl. −10 + 6 = −4 und −8 + 6 = −2 liegen links von 0: Gegenbeispiele. −6 + 6 = 0 liegt nicht rechts von 0: auch ein Gegenbeispiel. −4 + 6 = 2, −2 + 6 = 4 und 0 + 6 = 6 liegen rechts von 0. Es sind 3 Gegenbeispiele."
+   }
+  },
+  {
+   "kennung": "VT1A-085",
+   "thema": "zahlen.ganz",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 1",
+   "idee": "aussage_zum_gegenbeispiel",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist ein Zahlenpaar für Buchstaben gegeben; hier eine einzelne Zahl, und unter den Ablenkern ist eine falsche Aussage, die bei −3 trotzdem stimmt (falsch ist nicht dasselbe wie widerlegt) sowie ein Grenzfall. Warum kein Schema: Man muss zwischen „Aussage falsch“ und „durch −3 widerlegt“ unterscheiden.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Jede Zahl ist kleiner als 0.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eine falsche Aussage gewählt; bei −3 stimmt sie aber, −3 ist kleiner als 0. Ein Gegenbeispiel wäre 2"
+    },
+    {
+     "index": 2,
+     "antwort": "Der Betrag jeder Zahl ist mindestens 0.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Diese Aussage stimmt für jede Zahl, auch für −3 (Betrag 3)"
+    },
+    {
+     "index": 3,
+     "antwort": "Jede Zahl plus 3 ergibt mindestens 0.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Grenzfall übersehen: (−3) + 3 = 0 ist mindestens 0, bei −3 stimmt die Aussage; erst −4 widerlegt sie"
+    }
+   ],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "begruenden",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Für welche Aussage ist die Zahl −3 ein Gegenbeispiel?"
+    },
+    "a": [
+     "Jede Zahl ist größer als ihre Gegenzahl.",
+     "Jede Zahl ist kleiner als 0.",
+     "Der Betrag jeder Zahl ist mindestens 0.",
+     "Jede Zahl plus 3 ergibt mindestens 0."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Ein Gegenbeispiel ist ein Fall, in dem die Aussage nicht stimmt. Die Gegenzahl von −3 ist 3, und −3 ist nicht größer als 3. Also ist −3 ein Gegenbeispiel zu „Jede Zahl ist größer als ihre Gegenzahl“. Bei den anderen Aussagen stimmt es für −3: −3 ist kleiner als 0, der Betrag 3 ist mindestens 0, und (−3) + 3 = 0."
+   }
+  }
+ ]
+}

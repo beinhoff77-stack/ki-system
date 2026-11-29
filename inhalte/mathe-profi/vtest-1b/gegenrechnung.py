@@ -204,7 +204,7 @@ def _e20_pq():
 
 
 NEU.update({
-    "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1) mit der Grundmenge": _e20_def_test,
+    "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1); x steht": _e20_def_test,
     "Die Gleichung 6/(2x − a) + 4/(x + 3) = 2 hat die Definitionsmenge": lambda: next(a for a in range(-50, 51) if {F(a, 2), F(-3)} == {F(7), F(-3)}),
     "Zwei Rechtecke sind gleich lang": lambda: [len({F(0), F(3)}), 3, next(x for x in range(4, 100) if F(36, x) == F(24, x - 3))],
     "Ein Term wird so beschrieben: 5 geteilt durch": lambda: (lambda nst: [sum(1 for z in nst if z.denominator == 1), len(nst)])({F(-3, 2), F(0), F(6)}),

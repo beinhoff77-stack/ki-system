@@ -99,7 +99,7 @@ ABG[(T, "verhaeltnis")] = "Die Übungen lösen eine Verhältnisgleichung; hier w
 # Test: Umformungen verändern D (Lösung geht beim Addieren eines Bruchs verloren)
 _L_LEA = ("F(6)/(x-2) + F(1)/x", "F(3)/(x-1) + F(1)/x")
 neu(T, "definitionsmenge", "test", "transfer", L(
-    "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1) mit der Grundmenge ℚ. Lea addiert auf beiden Seiten den Bruch 1/x und erhält die Gleichung "
+    "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1); x steht für eine Bruchzahl. Lea addiert auf beiden Seiten den Bruch 1/x und erhält die Gleichung "
     "6/(x − 2) + 1/x = 3/(x − 1) + 1/x. Wie viele Lösungen hat Leas Gleichung, und wie viele Zahlen schließt ihre Definitionsmenge aus?",
     "Leas Gleichung: □ Lösungen; ausgeschlossen: □ Zahlen", [0, 3], ["1 - 1", "2 + 1"],
     [len(loesungen_q(*_L_LEA)), len(nullstellen_q("x-2", "x", "x-1"))],
@@ -134,7 +134,7 @@ neu(T, "definitionsmenge", "korrektur", "einkleidung", L(
     form="bruecke", lp=LP, idee="sach_D_gegen_sinnvoll")
 # Sicherung 1 (Stufe 3): immer – manchmal – nie: gleiche Lösungsmenge, gleiche Definitionsmenge?
 neu(T, "definitionsmenge", "sicherung", "begruenden", W(
-    "Zwei Bruchgleichungen haben in der Grundmenge ℚ dieselbe Lösungsmenge. Welche Aussage über ihre Definitionsmengen ist richtig?",
+    "Zwei Bruchgleichungen, in denen x jeweils für eine Bruchzahl steht, haben dieselbe Lösungsmenge. Welche Aussage über ihre Definitionsmengen ist richtig?",
     "Sie können verschieden sein, denn 2/x = 2 und 3/(x + 2) = 1 haben beide L = {1}, aber verschiedene Definitionsmengen.",
     [("Sie sind immer gleich, denn die Definitionsmenge ergibt sich aus der Lösungsmenge.",
       "geglaubt, D folge aus L; D hängt nur von den Nennern ab, 2/x = 2 und 3/(x + 2) = 1 haben dieselbe Lösung und verschiedene D"),
@@ -166,7 +166,7 @@ neu(T, "definitionsmenge", "sicherung", "umkehr", L(
     "p = □; mit (x − 1): □ ausgeschlossene Zahlen", [4, 1], ["4", "2 - 1"], [next(q for q in range(-10, 11) if -q == -4), len(nullstellen_q("x+4"))],
     "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da. In dieser neu hingeschriebenen Gleichung kommt der Nenner x + 4 nicht mehr vor; ihre Definitionsmenge schließt nur noch 1 aus. Also ist p = 4. "
     "Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; die Definitionsmenge dieser neuen Gleichung schließt nur noch −4 aus, also 1 Zahl. Für die ursprüngliche Gleichung bleiben −4 und 1 trotzdem verboten; "
-    "die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt, und am Ende wird jeder Kandidat an der Ausgangsgleichung geprüft.",
+    "die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt, und am Ende wird jeder Kandidat (eine errechnete Zahl, die man noch prüfen muss) an der Ausgangsgleichung geprüft.",
     {0: [(-4, "die ausgeschlossene Zahl −4 statt der Zahl p im Term genommen", "-4"),
          (-1, "den anderen Nenner x − 1 genommen", "-1")],
      1: [(2, "geglaubt, die neu hingeschriebene Gleichung habe dieselbe Definitionsmenge wie die Ausgangsgleichung", "1 + 1"),
@@ -190,7 +190,7 @@ def _ohne_loesung_a():
 
 _A_OHNE = _ohne_loesung_a()
 neu(T, "ueber_kreuz", "korrektur", "umkehr", L(
-    "In der Gleichung a/(x + 5) = 7/(x − 2) steht a für eine Zahl ungleich 0 (Grundmenge ℚ). Für welche dieser Zahlen a hat die Gleichung keine Lösung? "
+    "In der Gleichung a/(x + 5) = 7/(x − 2) steht x für eine Bruchzahl und a für eine Bruchzahl ungleich 0. Für welche Zahl a ≠ 0 hat die Gleichung keine Lösung? "
     "Und welche Lösung hat die Gleichung für a = 14?",
     "keine Lösung für a = □; für a = 14 ist x = □", [7, 9], ["7", "63 / 7"], [_A_OHNE[0] if len(_A_OHNE) == 1 else None, loesungen_q("F(14)/(x+5)", "F(7)/(x-2)")[0]],
     "Über Kreuz: a(x − 2) = 7(x + 5), also ax − 2a = 7x + 35 und (a − 7)x = 2a + 35. Für a = 7 steht 0 · x = 49 da: keine Lösung, denn zwei Brüche mit gleichem Zähler und verschiedenen Nennern sind nie gleich. "
@@ -228,11 +228,11 @@ neu(T, "ueber_kreuz", "korrektur", "mehrschritt", W(
     form="zwei_wege", lp=LP, idee="kehrwert_zwei_wege")
 # Sicherung 1 (Stufe 3): immer – manchmal – nie bei (x + a)/(x + b) = (x + c)/(x + d)
 neu(T, "ueber_kreuz", "test", "begruenden", W(
-    "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz (Grundmenge ℚ). Welche Aussage über solche Gleichungen stimmt?",
+    "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz; x steht für eine Bruchzahl. Welche Aussage über solche Gleichungen stimmt?",
     "Sie haben nie mehr als eine Lösung, denn über Kreuz fällt x² weg, und die Bedingungen schließen aus, dass 0 = 0 übrig bleibt.",
     [("Sie haben immer genau eine Lösung, denn jede Gleichung, in der kein x² mehr steht, hat genau eine Lösung.",
       "geglaubt, eine Gleichung ohne x² habe stets genau eine Lösung; es kann auch eine falsche Aussage wie 4 = 6 übrig bleiben"),
-     ("Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Glieder mit x immer ganz auf.",
+     ("Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Teile mit x immer ganz auf.",
       "geglaubt, auch die Glieder mit x fielen immer weg; bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5"),
      ("Sie können zwei Lösungen haben, denn beim Über-Kreuz-Multiplizieren bleibt x² auf einer Seite stehen.",
       "übersehen, dass x² auf beiden Seiten entsteht und wegfällt; übrig bleibt eine Gleichung ohne x²")],
@@ -255,12 +255,12 @@ neu(T, "ueber_kreuz", "sicherung", "mehrschritt", W(
 # ───────── scheinloesung ─────────
 # Test (Stufe 3): die gekürzte Gleichung verbietet 0 nicht mehr, 0 kann als Kandidat herauskommen
 neu(T, "scheinloesung", "test", "parameter", L(
-    "In der Gleichung (x² + 4x)/(x² − 4x) = k steht k für eine Zahl (Grundmenge ℚ). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. "
+    "In der Gleichung (x² + 4x)/(x² − 4x) = k stehen x und k für Bruchzahlen. Für fast alle Zahlen k hat die Gleichung genau eine Lösung. "
     "Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
     "keine Lösung für k = □ und k = □", [-1, 1], ["-1", "1"],
     (lambda ks: ks if len(ks) == 2 else [None, None])([k for k in range(-6, 7) if loesungen_q("(x*x+4*x)/(x*x-4*x)", f"F({k})", nenner=range(1, 8)) == []]),
     "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. "
-    "Für k = 1 steht 0 · x = −8 da: kein Kandidat, keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. "
+    "Für k = 1 steht 0 · x = −8 da: kein Kandidat (eine errechnete Zahl, die man noch prüfen muss), keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. "
     "Die gekürzte Gleichung verbietet die 0 nicht mehr, darum kann 0 dort als Kandidat herauskommen; in der Ausgangsgleichung ist 0 aber verboten (dort stünde 0/0), also ist sie eine Scheinlösung. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine.",
     {0: [(0, "k = 0 für unlösbar gehalten; für k = 0 ist aber x = −4 eine Lösung", "0"),
          (-4, "die Zahl −4 aus dem Zähler x + 4 als Wert für k genommen", "-4")],
@@ -277,25 +277,25 @@ def _c_fuer(schein):
 
 
 neu(T, "scheinloesung", "korrektur", "umkehr", Z(
-    "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) steht c für eine Zahl (Grundmenge ℚ). Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?",
+    "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) stehen x und c für Bruchzahlen. Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?",
     28, "9 * 4 - 8", _c_fuer(4),
-    "Der Hauptnenner ist x² − 4x = x(x − 4); verboten sind 0 und 4. Malnehmen mit x(x − 4) gibt 7x + 2(x − 4) = c, also 9x − 8 = c. Soll der Kandidat 4 sein, muss c = 9 · 4 − 8 = 28 sein. "
+    "Der Hauptnenner ist x² − 4x = x(x − 4); verboten sind 0 und 4. Malnehmen mit x(x − 4) gibt 7x + 2(x − 4) = c, also 9x − 8 = c. Soll der Kandidat (eine errechnete Zahl, die man noch prüfen muss) 4 sein, muss c = 9 · 4 − 8 = 28 sein. "
     "Für c = 28 liefert die Rechnung x = 4, und für x = 4 ist der Nenner x − 4 null: Die Gleichung hat keine Lösung, 4 ist eine Scheinlösung.",
     [B("7 * 4 + 2", "beim Malnehmen den Bruch 2/x nur mit x statt mit x(x − 4) malgenommen: 7 · 4 + 2"),
      B("9 * 4 + 8", "das Minuszeichen bei (x − 4) übersehen: 9 · 4 + 8")]),
     form="umkehren", lp=LP, idee="scheinloesung_konstruieren")
 # Korrektur 2: Zahlenrätsel mit Scheinlösung (Schema-Aufgabe des Lernziels: D, Malnehmen, Kandidat prüfen)
 neu(T, "scheinloesung", "korrektur", "mehrschritt", W(
-    "Beim Lösen einer Bruchgleichung (Grundmenge ℚ) kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?",
+    "Beim Lösen einer Bruchgleichung, in der x für eine Bruchzahl steht, kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?",
     "Beim Addieren derselben Zahl auf beiden Seiten, denn dabei bleiben alle Nenner und damit alle Einschränkungen unverändert.",
     [("Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
-      "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; die neue Gleichung verbietet die Nennernullstellen nicht mehr, und eine davon kann als Kandidat herauskommen"),
+      "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; die neue Gleichung verbietet die Nennernullstellen nicht mehr, und eine davon kann als errechnete Zahl herauskommen"),
      ("Beim Kürzen eines Bruchs durch einen Term mit x, denn beim Kürzen geht keine Einschränkung verloren.",
-      "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; nach dem Kürzen von (x² + x)/(x² − x) verbietet die gekürzte Gleichung die 0 nicht mehr, und 0 kann als Kandidat herauskommen"),
-     ("Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als Kandidat herauskommen.",
-      "geglaubt, eine einzelne verbotene Zahl könne nicht herauskommen; gerade sie kann der einzige Kandidat sein")],
+      "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; nach dem Kürzen von (x² + x)/(x² − x) verbietet die gekürzte Gleichung die 0 nicht mehr, und 0 kann als errechnete Zahl herauskommen"),
+     ("Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als errechnete Zahl herauskommen.",
+      "geglaubt, eine einzelne verbotene Zahl könne nicht herauskommen; gerade sie kann die einzige errechnete Zahl sein")],
     "Beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x verbietet die umgeformte Gleichung eine Zahl nicht mehr, die in der Ausgangsgleichung ausgeschlossen ist. "
-    "Diese Zahl kann dann als zusätzlicher Kandidat auftreten, muss es aber nicht: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Ob ein Kandidat wirklich eine Lösung ist, prüft man an der Ausgangsgleichung. "
+    "Diese Zahl kann dann als zusätzlicher Kandidat (eine errechnete Zahl, die man noch prüfen muss) auftreten, muss es aber nicht: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Ob ein Kandidat wirklich eine Lösung ist, prüft man an der Ausgangsgleichung. "
     "Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen.",
     lambda: (loesungen_q("(x+1)/(x-2)", "F(3)/(x-2)") == [] and all(F(x + 1) == 3 for x in [2])
              and all((lambda v: v is None or (v[0] == v[1]) == (bruch_gl("F(6)/(x-2) + 5", "F(3)/(x+1) + 5", x)[0] == bruch_gl("F(6)/(x-2) + 5", "F(3)/(x+1) + 5", x)[1]))(bruch_gl("F(6)/(x-2)", "F(3)/(x+1)", x)) for x in range(-6, 7) if x not in (2, -1))), pos=2),
@@ -314,7 +314,7 @@ neu(T, "scheinloesung", "sicherung", "fehler", L(
     form="fehler_detektiv", lp=LP, idee="probe_am_falschen_ort")
 # Sicherung 2 (Stufe 2): Darstellungswechsel – die beiden Seiten als Graphen; Differenz konstant, kein Schnittpunkt
 neu(T, "scheinloesung", "sicherung", "darstellung", W(
-    "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. "
+    "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) stehen x und c für Bruchzahlen; c kann jede Bruchzahl sein. Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. "
     "Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?",
     "die Bedingung x ≠ −2 und x ≠ 0",
     [("die Zahlen −2 und 0 als zusätzliche Lösungen",
@@ -341,7 +341,7 @@ neu(T, "verhaeltnis", "test", "transfer", Z(
     lp=LP, idee="mischung_aus_mischungen")
 # Korrektur 1: Modellwahl – additiv (Alter) oder multiplikativ (Rezept)
 neu(T, "verhaeltnis", "korrektur", "einkleidung", L(
-    "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. In beiden Fällen stehen die Zahlen im Verhältnis 2 : 3. "
+    "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. Im Moment stehen also bei beiden Angaben die Zahlen im Verhältnis 2 : 3. "
     "Wie alt ist der Bruder, wenn Mia 10 Jahre alt ist, und wie viele Esslöffel Zucker braucht man für einen solchen Kuchen für 10 Personen?",
     "Bruder: □ Jahre; Zucker: □ Esslöffel", [13, 15], ["10 + 3", "10 * 9 / 6"], ["9 + 4", "9 * 10 / 6"],
     "Beim Alter kommt bei beiden in derselben Zeit gleich viel dazu: Mia wird 4 Jahre älter, ihr Bruder auch; er ist dann 13. Der Unterschied von 3 Jahren bleibt, das Verhältnis ändert sich (10 : 13 statt 2 : 3). "

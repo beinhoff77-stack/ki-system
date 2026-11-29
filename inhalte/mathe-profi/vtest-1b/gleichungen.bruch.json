@@ -66,7 +66,7 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1) mit der Grundmenge ℚ. Lea addiert auf beiden Seiten den Bruch 1/x und erhält die Gleichung 6/(x − 2) + 1/x = 3/(x − 1) + 1/x. Wie viele Lösungen hat Leas Gleichung, und wie viele Zahlen schließt ihre Definitionsmenge aus?",
+     "text": "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1); x steht für eine Bruchzahl. Lea addiert auf beiden Seiten den Bruch 1/x und erhält die Gleichung 6/(x − 2) + 1/x = 3/(x − 1) + 1/x. Wie viele Lösungen hat Leas Gleichung, und wie viele Zahlen schließt ihre Definitionsmenge aus?",
      "schablone": "Leas Gleichung: □ Lösungen; ausgeschlossen: □ Zahlen",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -264,7 +264,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Zwei Bruchgleichungen haben in der Grundmenge ℚ dieselbe Lösungsmenge. Welche Aussage über ihre Definitionsmengen ist richtig?"
+     "text": "Zwei Bruchgleichungen, in denen x jeweils für eine Bruchzahl steht, haben dieselbe Lösungsmenge. Welche Aussage über ihre Definitionsmengen ist richtig?"
     },
     "a": [
      "Sie sind immer gleich, denn die Definitionsmenge ergibt sich aus der Lösungsmenge.",
@@ -352,7 +352,7 @@
      "4",
      "2 - 1"
     ],
-    "w": "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da. In dieser neu hingeschriebenen Gleichung kommt der Nenner x + 4 nicht mehr vor; ihre Definitionsmenge schließt nur noch 1 aus. Also ist p = 4. Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; die Definitionsmenge dieser neuen Gleichung schließt nur noch −4 aus, also 1 Zahl. Für die ursprüngliche Gleichung bleiben −4 und 1 trotzdem verboten; die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt, und am Ende wird jeder Kandidat an der Ausgangsgleichung geprüft."
+    "w": "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da. In dieser neu hingeschriebenen Gleichung kommt der Nenner x + 4 nicht mehr vor; ihre Definitionsmenge schließt nur noch 1 aus. Also ist p = 4. Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; die Definitionsmenge dieser neuen Gleichung schließt nur noch −4 aus, also 1 Zahl. Für die ursprüngliche Gleichung bleiben −4 und 1 trotzdem verboten; die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt, und am Ende wird jeder Kandidat (eine errechnete Zahl, die man noch prüfen muss) an der Ausgangsgleichung geprüft."
    }
   },
   {
@@ -379,7 +379,7 @@
     },
     {
      "index": 2,
-     "antwort": "Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Glieder mit x immer ganz auf.",
+     "antwort": "Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Teile mit x immer ganz auf.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "geglaubt, auch die Glieder mit x fielen immer weg; bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5"
@@ -402,12 +402,12 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz (Grundmenge ℚ). Welche Aussage über solche Gleichungen stimmt?"
+     "text": "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz; x steht für eine Bruchzahl. Welche Aussage über solche Gleichungen stimmt?"
     },
     "a": [
      "Sie haben nie mehr als eine Lösung, denn über Kreuz fällt x² weg, und die Bedingungen schließen aus, dass 0 = 0 übrig bleibt.",
      "Sie haben immer genau eine Lösung, denn jede Gleichung, in der kein x² mehr steht, hat genau eine Lösung.",
-     "Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Glieder mit x immer ganz auf.",
+     "Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Teile mit x immer ganz auf.",
      "Sie können zwei Lösungen haben, denn beim Über-Kreuz-Multiplizieren bleibt x² auf einer Seite stehen."
     ],
     "o": {
@@ -476,7 +476,7 @@
     "g": "umkehr",
     "y": "luecken",
     "f": {
-     "text": "In der Gleichung a/(x + 5) = 7/(x − 2) steht a für eine Zahl ungleich 0 (Grundmenge ℚ). Für welche dieser Zahlen a hat die Gleichung keine Lösung? Und welche Lösung hat die Gleichung für a = 14?",
+     "text": "In der Gleichung a/(x + 5) = 7/(x − 2) steht x für eine Bruchzahl und a für eine Bruchzahl ungleich 0. Für welche Zahl a ≠ 0 hat die Gleichung keine Lösung? Und welche Lösung hat die Gleichung für a = 14?",
      "schablone": "keine Lösung für a = □; für a = 14 ist x = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -729,7 +729,7 @@
     "g": "parameter",
     "y": "luecken",
     "f": {
-     "text": "In der Gleichung (x² + 4x)/(x² − 4x) = k steht k für eine Zahl (Grundmenge ℚ). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
+     "text": "In der Gleichung (x² + 4x)/(x² − 4x) = k stehen x und k für Bruchzahlen. Für fast alle Zahlen k hat die Gleichung genau eine Lösung. Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
      "schablone": "keine Lösung für k = □ und k = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -743,7 +743,7 @@
      "-1",
      "1"
     ],
-    "w": "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. Für k = 1 steht 0 · x = −8 da: kein Kandidat, keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. Die gekürzte Gleichung verbietet die 0 nicht mehr, darum kann 0 dort als Kandidat herauskommen; in der Ausgangsgleichung ist 0 aber verboten (dort stünde 0/0), also ist sie eine Scheinlösung. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine."
+    "w": "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. Für k = 1 steht 0 · x = −8 da: kein Kandidat (eine errechnete Zahl, die man noch prüfen muss), keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. Die gekürzte Gleichung verbietet die 0 nicht mehr, darum kann 0 dort als Kandidat herauskommen; in der Ausgangsgleichung ist 0 aber verboten (dort stünde 0/0), also ist sie eine Scheinlösung. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine."
    }
   },
   {
@@ -785,13 +785,13 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) steht c für eine Zahl (Grundmenge ℚ). Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?"
+     "text": "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) stehen x und c für Bruchzahlen. Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?"
     },
     "o": {
      "wert": 28
     },
     "c": "9 * 4 - 8",
-    "w": "Der Hauptnenner ist x² − 4x = x(x − 4); verboten sind 0 und 4. Malnehmen mit x(x − 4) gibt 7x + 2(x − 4) = c, also 9x − 8 = c. Soll der Kandidat 4 sein, muss c = 9 · 4 − 8 = 28 sein. Für c = 28 liefert die Rechnung x = 4, und für x = 4 ist der Nenner x − 4 null: Die Gleichung hat keine Lösung, 4 ist eine Scheinlösung."
+    "w": "Der Hauptnenner ist x² − 4x = x(x − 4); verboten sind 0 und 4. Malnehmen mit x(x − 4) gibt 7x + 2(x − 4) = c, also 9x − 8 = c. Soll der Kandidat (eine errechnete Zahl, die man noch prüfen muss) 4 sein, muss c = 9 · 4 − 8 = 28 sein. Für c = 28 liefert die Rechnung x = 4, und für x = 4 ist der Nenner x − 4 null: Die Gleichung hat keine Lösung, 4 ist eine Scheinlösung."
    }
   },
   {
@@ -814,21 +814,21 @@
      "antwort": "Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; die neue Gleichung verbietet die Nennernullstellen nicht mehr, und eine davon kann als Kandidat herauskommen"
+     "beschreibung": "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; die neue Gleichung verbietet die Nennernullstellen nicht mehr, und eine davon kann als errechnete Zahl herauskommen"
     },
     {
      "index": 1,
      "antwort": "Beim Kürzen eines Bruchs durch einen Term mit x, denn beim Kürzen geht keine Einschränkung verloren.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; nach dem Kürzen von (x² + x)/(x² − x) verbietet die gekürzte Gleichung die 0 nicht mehr, und 0 kann als Kandidat herauskommen"
+     "beschreibung": "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; nach dem Kürzen von (x² + x)/(x² − x) verbietet die gekürzte Gleichung die 0 nicht mehr, und 0 kann als errechnete Zahl herauskommen"
     },
     {
      "index": 3,
-     "antwort": "Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als Kandidat herauskommen.",
+     "antwort": "Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als errechnete Zahl herauskommen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, eine einzelne verbotene Zahl könne nicht herauskommen; gerade sie kann der einzige Kandidat sein"
+     "beschreibung": "geglaubt, eine einzelne verbotene Zahl könne nicht herauskommen; gerade sie kann die einzige errechnete Zahl sein"
     }
    ],
    "regel": "id.algebra.erlaubte_zahlen",
@@ -840,18 +840,18 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Beim Lösen einer Bruchgleichung (Grundmenge ℚ) kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?"
+     "text": "Beim Lösen einer Bruchgleichung, in der x für eine Bruchzahl steht, kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?"
     },
     "a": [
      "Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
      "Beim Kürzen eines Bruchs durch einen Term mit x, denn beim Kürzen geht keine Einschränkung verloren.",
      "Beim Addieren derselben Zahl auf beiden Seiten, denn dabei bleiben alle Nenner und damit alle Einschränkungen unverändert.",
-     "Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als Kandidat herauskommen."
+     "Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als errechnete Zahl herauskommen."
     ],
     "o": {
      "index": 2
     },
-    "w": "Beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x verbietet die umgeformte Gleichung eine Zahl nicht mehr, die in der Ausgangsgleichung ausgeschlossen ist. Diese Zahl kann dann als zusätzlicher Kandidat auftreten, muss es aber nicht: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Ob ein Kandidat wirklich eine Lösung ist, prüft man an der Ausgangsgleichung. Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen."
+    "w": "Beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x verbietet die umgeformte Gleichung eine Zahl nicht mehr, die in der Ausgangsgleichung ausgeschlossen ist. Diese Zahl kann dann als zusätzlicher Kandidat (eine errechnete Zahl, die man noch prüfen muss) auftreten, muss es aber nicht: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Ob ein Kandidat wirklich eine Lösung ist, prüft man an der Ausgangsgleichung. Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen."
    }
   },
   {
@@ -969,7 +969,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) steht c für irgendeine Zahl (Grundmenge ℚ). Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?"
+     "text": "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) stehen x und c für Bruchzahlen; c kann jede Bruchzahl sein. Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?"
     },
     "a": [
      "die Zahlen −2 und 0 als zusätzliche Lösungen",
@@ -1077,7 +1077,7 @@
     "g": "einkleidung",
     "y": "luecken",
     "f": {
-     "text": "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. In beiden Fällen stehen die Zahlen im Verhältnis 2 : 3. Wie alt ist der Bruder, wenn Mia 10 Jahre alt ist, und wie viele Esslöffel Zucker braucht man für einen solchen Kuchen für 10 Personen?",
+     "text": "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. Im Moment stehen also bei beiden Angaben die Zahlen im Verhältnis 2 : 3. Wie alt ist der Bruder, wenn Mia 10 Jahre alt ist, und wie viele Esslöffel Zucker braucht man für einen solchen Kuchen für 10 Personen?",
      "schablone": "Bruder: □ Jahre; Zucker: □ Esslöffel",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },

@@ -175,6 +175,12 @@ test('1175/5 Release-Regel: beide HTML-Einstiege, sw.js-Hülle und App-Version n
     const p = path.posix.normalize('lernen/' + m[1]); assert.ok(huelle.includes('./' + p), `lernen/index.html: ${p} fehlt in HUELLE`); }
   for (const p of ['./', './index.html', './lernen/', './lernen/index.html']) assert.ok(huelle.includes(p), `${p} fehlt in HUELLE`);
   for (const f of ['app.js', 'lernen/schule.js']) { const a = lies(f).match(/APP_VERSION\s*=\s*'([^']+)'/); assert.ok(a, `${f}: APP_VERSION fehlt`); assert.equal(a[1], ver, `${f}: APP_VERSION = ?v=`); }
+  // Release 0.97 (inhalte/plan/release-0.97.md): nachgeladene Advent-Dateien in der Hülle mit derselben Version; lernen.js nimmt ihr eigenes ?v=
+  for (const f of ['lernen-advent.js', 'lernen-advent.css']) assert.ok(huelle.includes(`./${f}?v=${ver}`), `${f}?v=${ver} fehlt in HUELLE`);
+  assert.match(lies('lernen.js'), /new URL\('lernen-advent\.js' \+ u\.search, u\)/, 'Advent-Adresse aus dem ?v= von lernen.js');
+  // Cache-Name muss sich je Release ändern: im Release-Lauf RELEASE_CACHE_VORHER=<alter Name> setzen
+  const cache = (sw.match(/const CACHE = CACHE_PREFIX \+ '(v\d+)'/) || [])[1]; assert.ok(cache, 'Cache-Name in sw.js');
+  if (process.env.RELEASE_CACHE_VORHER) assert.notEqual(cache, process.env.RELEASE_CACHE_VORHER, 'Cache-Name nicht erhöht');
 });
 function swLaden(cacheInhalt, netz) {
   const events = {}; const self = { registration: { scope: 'https://example.com/ki/' }, addEventListener: (n, cb) => { events[n] = cb; }, skipWaiting: () => {}, clients: { claim: () => {} } };

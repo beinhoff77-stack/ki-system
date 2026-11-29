@@ -432,10 +432,12 @@ test('Lernen: Test ohne Lösungen bis zur Abgabe, danach Auswertung', async (t) 
 
 // MI: Mischen der Auswahl-Optionen im Test – Server simuliert mit wechselnder Sitzungs-ID
 async function miSetup(t) {
-  const st = { sitzung: 501, antworten: {} };
+  const st = { sitzung: 501, antworten: {}, mitAntworten: false, echt: false }; // echt: beantwortet-IDs wie der Server // mitAntworten: Server liefert die gespeicherten Antworten mit (Vorschlag Urteil 1230)
   const ohneLoesung = (a) => { const { loesung, ...r } = a; return r; };
   const r = await setup(t, { anpassen: (aktion, e, d) => {
-    if (aktion === 'schule_test_starten') return { ok: true, sitzung_id: st.sitzung, art: d.art, aufgaben: [AUFG[31], AUFG[32], AUFG[33]].map(ohneLoesung), beantwortet: [] };
+    if (aktion === 'schule_test_starten') { const ids = Object.keys(st.antworten).map(Number);
+      return { ok: true, sitzung_id: st.sitzung, art: d.art, aufgaben: [AUFG[31], AUFG[32], AUFG[33]].map(ohneLoesung), beantwortet: st.echt ? ids : [],
+        ...(st.mitAntworten ? { antworten: ids.map((id) => ({ aufgabe_id: id, antwort: st.antworten[id] })) } : {}) }; }
     if (aktion === 'schule_test_antwort') { st.antworten[d.aufgabe_id] = d.antwort; return e; }
     if (aktion === 'schule_test_abschliessen') {
       const erg = [AUFG[31], AUFG[32], AUFG[33]].map((a) => ({ aufgabe_id: a.id, lernziel: a.lernziel, frage: a.frage, antworten: a.antworten, antwort: st.antworten[a.id] ?? null,
@@ -507,6 +509,36 @@ test('MI: Auswahl im Test gemischt – fest je Sitzung und Aufgabe, Antwort an d
   assert.deepEqual(calls.filter((c) => c.aktion === 'schule_test_antwort').slice(-3).map((c) => c.daten.antwort), [{ index: 0 }, { index: 1 }, { index: 2 }]);
 });
 
+test('MI 3: frühere Wahl nach Neuladen – heute (nur beantwortet-IDs) nicht markiert, aber kein Fehler; liefert der Server „antworten“ mit, ist sie markiert (Originalindex, gemischt)', async (t) => {
+  const { page, st } = await miSetup(t); st.echt = true;
+  await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.getByRole('button', { name: 'Test starten' }).click();
+  await page.locator('.lern-test .lern-option', { hasText: 'Drei Halbe' }).click(); await page.getByRole('button', { name: 'Weiter ›' }).click(); await page.getByText('Bordkarte 2 von 3').waitFor();
+  assert.deepEqual(st.antworten[31], { index: 1 });
+  await page.reload(); await page.getByRole('button', { name: 'Test starten' }).click(); await page.getByText('Bordkarte 2 von 3').waitFor(); // erste offene
+  await page.getByRole('button', { name: '‹ Zurück' }).click(); await page.getByText('Bordkarte 1 von 3').waitFor();
+  assert.equal(await page.locator('.lern-test .lern-option input:checked').count(), 0, 'heutiger Server: keine Markierung (Feld fehlt)');
+  st.mitAntworten = true; await page.reload(); await page.getByRole('button', { name: 'Test starten' }).click(); await page.getByText('Bordkarte 2 von 3').waitFor();
+  await page.getByRole('button', { name: '‹ Zurück' }).click(); await page.getByText('Bordkarte 1 von 3').waitFor();
+  assert.equal((await page.locator('.lern-test .lern-option:has(input:checked)').innerText()).trim(), 'Drei Halbe', 'Server mit „antworten“: frühere Wahl markiert');
+  assert.match(await page.locator('.lern-test .eyebrow').innerText(), /1 beantwortet/i);
+});
+
+test('MI 4 (Urteil 1230): Sammeloption, deren Dinge nur als Geschwister-Optionen stehen – freigegebene Sicherungs-Aufgabe (Streifenmethode/Monte-Carlo) wird nicht gemischt; Gegenbeispiele bleiben gemischt', async (t) => {
+  const roh = JSON.parse(fs.readFileSync(path.join(root, 'inhalte/themen/stochastik.mehrstufig.json'), 'utf8')).aufgaben
+    .find((x) => x.p === 'sicherung' && x.y === 'auswahl' && (x.a || []).includes('die Monte-Carlo-Methode') && (x.a || []).includes('beide Verfahren'));
+  assert.ok(roh, 'Datensatz im Repo gefunden');
+  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernMischAusnahme === 'function');
+  const r = await page.evaluate(([a, f]) => ({
+    datensatz: lernMischAusnahme({ id: 1, antworttyp: 'auswahl', antworten: a, frage: { text: f } }), reihenfolge: lernTestReihenfolge({ id: 1, antworttyp: 'auswahl', antworten: a, frage: { text: f } }, 7),
+    nennt: lernMischAusnahme({ antworttyp: 'auswahl', antworten: a, frage: { text: 'Die Streifenmethode und die Monte-Carlo-Methode nähern π. Welches Verfahren liefert jedes Mal denselben Wert?' } }),
+    gleich: lernMischAusnahme({ antworttyp: 'auswahl', antworten: ['3⁷ ist größer', 'Beide sind gleich groß', '7³ ist größer'], frage: { text: 'Vergleiche 7³ und 3⁷. Was stimmt?' } }),
+    gleichOhne: lernMischAusnahme({ antworttyp: 'auswahl', antworten: ['die erste Zahl', 'Beide sind gleich groß', 'die zweite Zahl ist kleiner'], frage: { text: 'Was stimmt?' } }),
+    alleDrei: lernMischAusnahme({ antworttyp: 'auswahl', antworten: ['alle drei Zahlen', 'nur 4', 'nur 9', 'nur 16'], frage: { text: 'Welche Zahlen sind Quadratzahlen?' } }) }), [roh.a, roh.f.text]);
+  assert.equal(r.datensatz, 'sammeloption'); assert.equal(r.reihenfolge, null);
+  assert.equal(r.nennt, null, 'Frage nennt die Verfahren → mischen'); assert.equal(r.gleich, null, '„Beide sind gleich groß“, Frage nennt beide Zahlen → mischen');
+  assert.equal(r.gleichOhne, 'sammeloption'); assert.equal(r.alleDrei, 'sammeloption');
+});
+
 test('MI: Lösungsanzeige auf gemischter Bordkarte, Ausnahmen der Erkennung, Übung unverändert, Schalter', async (t) => {
   const { page } = await setup(t);
   await page.goto(origin + '/#/lerneinheit/1-1-test');
@@ -539,7 +571,7 @@ test('MI: Lösungsanzeige auf gemischter Bordkarte, Ausnahmen der Erkennung, Üb
     [['Punkt B', 'Punkt D', 'Punkt A']], [['233,1°', '306,9°', '53,1°'], 'cos x = −0,6 hat x₁ ≈ 126,9°. Welche ist die zweite Lösung?'],
     [['Ja, keine der Zahlen 2, 3, 5, 7 geht auf.', 'Nein, durch 3.', 'Nein, durch 7.']], [['0,025 %', '0,25 %', '2,5 %', '25 %']],
   ]);
-  assert.deepEqual(faelle, ['sammeloption', 'sammeloption', 'sammeloption', 'sammeloption', 'sammeloption', 'weder_noch', 'buchstaben', 'bezug', 'beschriftet', 'bezug', null, 'position',
+  assert.deepEqual(faelle, ['sammeloption', 'weder_noch', 'beides', 'bezug', 'bezug', 'weder_noch', 'buchstaben', 'bezug', 'beschriftet', 'bezug', null, 'position',
     'frage_kennung', 'frage_lage', null, null, null, null, null, null, null]);
   // Schalter an einer Stelle; nur die Test-Sitzung reicht eine Reihenfolge weiter (Übung, Wiederholung, Knobel, Expedition nicht)
   const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
@@ -2648,7 +2680,8 @@ test('AB-A 2: Flug geschafft → Bordkarte zum nächsten Thema; Boarding öffnet
 test('AB-A 3: Ort geschafft → Reisepass-Stempel → Bordkarte VON → NACH; Überspringen; ohne nächsten Flug „Alles geschafft“', async (t) => {
   const { page } = await abTest(t, { ortGeschafft: true, naechster: 'anders' });
   await page.locator('.lr-abschluss-flug').getByRole('button', { name: 'Überspringen ›' }).click();
-  const o = page.locator('.lr-abschluss-ort'); await o.waitFor();
+  const o = page.locator('.lr-abschluss-ort'); await o.waitFor(); await o.locator('.lr-ab-titel', { hasText: 'ROM IST GESCHAFFT' }).waitFor(); // Urteil 1230/5: erst fertig gezeichnet, dann lesen
+  await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(100);
   assert.match(await o.locator('.lr-ab-passstempel').innerText(), /GESCHAFFT\s*ROM\s*Zahlen · \d\d\.\d\d\./);
   assert.equal(await o.locator('.lr-ab-titel').innerText(), 'ROM IST GESCHAFFT');
   assert.equal(await o.locator('.lr-ab-unter').innerText(), 'Alle 2 Flüge · ★ +100 Ort-Sterne');
@@ -3386,6 +3419,27 @@ test('LM-6 Abnahme: 400, 820, 1280 – Liste auf Handy und Tablet (Detail unter 
     assert.deepEqual(await gebrocheneWoerter(page.locator('.rt-detail h3, .rt-stand, .rt-weiter')), [], `${g} ${breite}: Detail`);
     assert.ok(await ohneQuerrollen(page), `${g} ${breite}: Querrollen mit Detail`);
     if (g === 'nacht' || breite === 400) await page.screenshot({ path: path.join(root, `test-results/lm6-route-${g}-${breite}.png`) });
+  }
+});
+
+// Urteil 1230/4: unabhängig von der installierten Schrift – künstlich breitere Schrift und keine Silbentrennung (wie Chromium Headless Shell)
+const schriftBreiter = (page) => page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { const st = document.createElement('style');
+  st.textContent = '.mx-chip, .mx-chip * { letter-spacing: .07em !important; hyphens: manual !important; -webkit-hyphens: manual !important; }'; document.head.append(st); }));
+test('LM/LM-6 Abnahme (Urteil 1230/4): breitere Schrift ohne Silbentrennung – kein mx-chip läuft über (scrollWidth ≤ clientWidth), Text nie abgeschnitten', async (t) => {
+  for (const breite of [820, 1280]) {
+    const { page } = await setup(t, { anpassen: mxAnpassen({}) }); await schriftBreiter(page); await page.setViewportSize({ width: breite, height: 900 });
+    await page.goto(origin + '/#/lehrplan'); await page.getByRole('heading', { name: 'Mathe Klasse 5–10: was gelernt wird' }).waitFor(); await schriftenBereit(page);
+    for (const modus of ['Aus', 'Kind A', 'Beide vergleichen']) { await page.getByRole('group', { name: 'Lernstand' }).getByRole('button', { name: modus }).click();
+      for (const aufbau of ['Klassen als Zeilen', 'Klassen als Spalten']) { await page.getByRole('button', { name: aufbau }).click(); await page.locator('.mx-chip').first().waitFor(); await page.waitForTimeout(120);
+        assert.deepEqual(await ueberlaeuft(page.locator('.mx-chip, .mx-chip *')), [], `LM ${breite} ${modus} ${aufbau}`); } }
+    await page.close();
+  }
+  for (const g of ['nacht', 'tag']) for (const breite of [820, 1280]) {
+    const { page } = await setup(t, { gestaltung: g }); await schriftBreiter(page); await page.setViewportSize({ width: breite, height: 900 });
+    await page.route('**/functions/v1/lernen-api/**', rtMock());
+    await page.goto(origin + '/#/route/1'); await page.locator('.rt-chip').first().waitFor(); await schriftenBereit(page); await page.waitForTimeout(120);
+    assert.deepEqual(await ueberlaeuft(page.locator('.mx-chip, .mx-chip *')), [], `LM-6 ${g} ${breite}`);
+    await page.close();
   }
 });
 
@@ -5629,8 +5683,10 @@ function wtPruefen(w, { ziel, kind = 1, fall }) {
 
 test('WT: Hauptknopf erst antippbar, wenn sein Ziel feststeht – verzögerte Karte, verzögerte Übersicht (Knopf nach dem Test, Reisekarte), Wechsel des Kindes während des Laden', async (t) => {
   for (const [fall, langsam] of [['Karte 800 ms', 'schule_reise_karte'], ['Übersicht 800 ms', 'schule_uebersicht']]) {
-    const verz = { an: false }; const srv = wk2Server('bestanden', abFlug({}));
-    const { page } = await setup(t, { gestaltung: 'nacht', anpassen: srv.anpassen, verzoegerungJe: (a) => (verz.an && a === langsam ? 800 : 0) });
+    // Urteil 1230/5: unter Last (Gesamtlauf) konnten 800 ms vergehen, bevor der Test den wartenden Knopf las → Knopf schon frei, Test rot. Jetzt längeres
+    // Warten (mit LERN_CPU mitwachsend) und „wartet zuerst“ aus den Proben des Beobachters (alle 15 ms), nicht aus einem einzelnen späten Blick.
+    const verz = { an: false }; const srv = wk2Server('bestanden', abFlug({})); const lang = 1500 * (Number(process.env.LERN_CPU) || 1);
+    const { page } = await setup(t, { gestaltung: 'nacht', anpassen: srv.anpassen, verzoegerungJe: (a) => (verz.an && a === langsam ? lang : 0) });
     await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: 400, height: 780 });
     await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.getByRole('button', { name: 'Test starten' }).click();
     await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click(); await page.getByRole('button', { name: 'Weiter ›' }).click();
@@ -5639,8 +5695,8 @@ test('WT: Hauptknopf erst antippbar, wenn sein Ziel feststeht – verzögerte Ka
     verz.an = true; await wtBeobachten(page);
     await page.locator('.lr-abschluss-flug').getByRole('button', { name: /Weiter zum nächsten Thema/ }).click();
     const b = page.locator('.lr-abschluss-bordkarte .lr-ab-gross'); await b.waitFor();
-    assert.equal(await b.getAttribute('aria-disabled'), 'true', `${fall}: Knopf wartet zuerst`);
-    await page.waitForFunction(() => !document.querySelector('.lr-schritt-knopf[aria-busy]'), null, { timeout: 8000 });
+    await page.waitForFunction(() => !document.querySelector('.lr-schritt-knopf[aria-busy]'), null, { timeout: 8000 + lang });
+    assert.ok((await wtProben(page)).proben.find((p) => p.kl === 'lr-ab-gross')?.dis === 'true', `${fall}: Knopf wartet zuerst (erste Probe gesperrt)`);
     assert.equal(await b.getAttribute('href'), ziel); assert.equal(await b.getAttribute('aria-disabled'), null);
     let w = await wtProben(page); wtPruefen(w, { ziel, fall: `${fall} · Bordkarte` }); assert.ok(w.getippt, `${fall}: wartender Knopf gesehen und angetippt`);
     assert.ok(w.proben.some((p) => p.wartet) && w.proben.some((p) => !p.wartet && p.href === ziel), `${fall}: erst gesperrt, dann Ziel`);
@@ -6462,7 +6518,11 @@ test('Teil 1: Reisekarte ohne zusätzliche Leiste; Karte als Gruppe mit einzeln 
 function wwServer({ leer = false, viele = 0, vorher = true, vieleAm = null, ohneThema = false } = {}) {
   const heute = new Date(); const zwei = (n) => String(n).padStart(2, '0');
   const lokTag = (iso) => { const d = new Date(iso); return `${d.getFullYear()}-${zwei(d.getMonth() + 1)}-${zwei(d.getDate())}`; };
-  const zeit = (n, h = 12) => { const d = new Date(heute); d.setDate(d.getDate() - n); d.setHours(h, 0, 0, 0); return d.toISOString(); };
+  // Urteil 1230/5: „heute 17 Uhr“ lag vor 17 Uhr in der Zukunft und ab etwa 22 Uhr hinter den 300 „vielen“ Fehlern der letzten Stunden – die Tests
+  // hingen an der Uhrzeit (Gegenprüfung lief abends: „1 Thema“). Zeiten von heute liegen jetzt immer kurz vor jetzt (Reihenfolge nach h bleibt), nie in der Zukunft.
+  const zeit = (n, h = 12) => { const d = new Date(heute); d.setDate(d.getDate() - n); d.setHours(h, 0, 0, 0);
+    if (n === 0) { const anf = new Date(heute); anf.setHours(0, 0, 0, 0); return new Date(Math.max(anf.getTime() + h * 1000, heute.getTime() - (24 - h) * 60000)).toISOString(); } // h=17 → vor 7 min
+    return d.toISOString(); };
   const A = (id, text, wert, extra = {}) => ({ id, antworttyp: 'zahl', frage: { text }, loesung: { wert }, loesungsweg: 'Schritt für Schritt gerechnet.', ...extra });
   const fb = (kennung, text) => ({ quelle: 'fehlbild', schluessel: 'fb:' + kennung, kennung, text });
   const basis = [
@@ -7802,9 +7862,11 @@ async function advFehlerRoute(page, srv) {
   });
 }
 const advAktionen = (calls, a) => calls.filter((c) => c.aktion === a);
-async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null } = {}) {
+async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, qualitaet = 'voll' } = {}) {
   const adv = advServer({ ...srv, basis }); const anpassen = karte ? rkServer({ basis: adv }).anpassen : adv;
   const { page, calls } = await setup(t, { gestaltung, anpassen, advent, lernSeite, rolle });
+  // Qualitätsstufe der Kartenebene: Testrechner hat wenige Kerne (auto wäre „still“) – Tests der Bewegung laufen mit „voll“, ADV 22 prüft „auto“
+  if (qualitaet) await page.addInitScript((q) => localStorage.setItem('lern.advent.qualitaet', q), qualitaet);
   if (datum) await page.clock.setFixedTime(new Date(datum));
   const dateien = []; page.on('request', (r) => { if (/lernen-advent\.(js|css)/.test(r.url())) dateien.push(r.url()); });
   await advFehlerRoute(page, adv); await page.emulateMedia({ reducedMotion: bewegung }); await page.setViewportSize({ width: breite, height: hoehe });
@@ -7815,14 +7877,15 @@ const advReise = async (page) => { await page.goto(origin + '/#/reise/1'); await
 test('ADV 1: Sichtbarkeit nach dem Server-Stand (Urteil 1219/6) – Gerätedatum steuert nur die Ebene der Karte und wann gefragt wird; 30.11. mit Server 1.12.: Türchen; nach dem 6.1. „Meine Gutscheine“', async (t) => {
   // [Gerätedatum, Server, Merker „Gutscheine offen“, erwartet]
   const faelle = [
-    ['2026-11-20T12:00:00', {}, false, { ebene: 0, abrufe: 0, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // weit vor dem Fenster: kein Abruf, keine Datei
+    ['2026-11-20T12:00:00', { aus: 'vor_start' }, false, { ebene: 0, abrufe: 1, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // weit vor dem Fenster: ein Erkundungs-Abruf je Sitzung (Urteil 1230 a), nichts sichtbar, keine Datei
     ['2026-11-30T23:30:00', { aus: 'vor_start' }, false, { ebene: 0, abrufe: 1, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // Puffertag: fragt; Server noch vor dem Start → nichts, keine Datei
     ['2026-11-30T23:30:00', {}, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }], // Gerät noch 30.11., Server schon im Advent → Türchen/Menü/Hinweiszeile, aber keine Dekoration
     ['2026-12-01T00:10:00', {}, false, { ebene: 1, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }],
     ['2027-01-06T22:00:00', {}, false, { ebene: 1, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }],
     ['2027-01-07T00:05:00', { aus: 'vorbei', offen: [2] }, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // vorbei, Gutschein offen → nur „Meine Gutscheine“
     ['2027-02-10T10:00:00', { aus: 'vorbei', offen: [2] }, true, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // Wochen später: weiter, solange der Server offene meldet
-    ['2027-02-10T10:00:00', { aus: 'vorbei', offen: [2] }, false, { ebene: 0, abrufe: 0, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // ohne Merker (nie offene gemeldet): kein Abruf
+    ['2027-02-10T10:00:00', { aus: 'vorbei', offen: [2] }, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // neues Gerät ohne Merker: Erkundungs-Abruf findet den Gutschein (Urteil 1230 a)
+    ['2027-02-10T10:00:00', { aus: 'vorbei' }, false, { ebene: 0, abrufe: 1, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // vorbei ohne Gutscheine: ein Abruf, still
   ];
   for (const [datum, srv, merker, erw] of faelle) {
     const { page, aufrufe, dateien } = await advSeite(t, { karte: true, advent: null, datum, gestaltung: 'tag', srv });
@@ -7832,6 +7895,9 @@ test('ADV 1: Sichtbarkeit nach dem Server-Stand (Urteil 1219/6) – Gerätedatum
     const ist = { ebene: await page.locator('.rk-fest-rand').count(), abrufe: aufrufe().length, dateien: dateien.length,
       kal: await page.locator('dialog.lr-blatt[open] a[href^="#/advent/"]').count(), gs: await page.locator('dialog.lr-blatt[open] a[href^="#/gutscheine/"]').count(), zeile: await page.locator('.rk-adv-zeile').count() };
     assert.deepEqual(ist, erw, `${datum} ${JSON.stringify(srv)} Merker ${merker}`);
+    // zweiter Aufbau derselben Sitzung (anderer Reiter, zurück): kein weiterer Advent-Abruf
+    await page.keyboard.press('Escape'); await page.goto(origin + '/#/weg/1'); await page.waitForTimeout(300); await advReise(page); await page.waitForTimeout(400);
+    assert.equal(aufrufe().length, erw.abrufe, `${datum}: höchstens ein Abruf je Sitzung`);
     await page.close();
   }
 });
@@ -8133,8 +8199,8 @@ test('ADV 14: Ladezeit – Reiseseite im Fenster: höchstens ein Advent-Abruf je
   console.log('# ADV Abrufe', JSON.stringify(abrufe));
   assert.equal(abrufe.an.advent, 1); assert.ok(abrufe.an.api <= abrufe.aus.api + 1, 'höchstens ein Abruf mehr'); assert.equal(abrufe.an.liste, abrufe.aus.liste);
   const fps = {};
-  for (let w = 0; w < 3; w++) for (const modus of ['aus', 'an']) {
-    const { page } = await advSeite(t, { karte: true, advent: modus, gestaltung: 'tag', bewegung: 'no-preference' }); await advReise(page); await page.waitForTimeout(1200);
+  for (let w = 0; w < 3; w++) for (const modus of ['aus', 'an', 'auto']) { // an = Qualität voll; auto = automatische Stufe (Urteil 1230 c; hier 2 Kerne → still)
+    const { page } = await advSeite(t, { karte: true, advent: modus === 'aus' ? 'aus' : 'an', gestaltung: 'tag', bewegung: 'no-preference', qualitaet: modus === 'auto' ? 'auto' : 'voll' }); await advReise(page); await page.waitForTimeout(1200);
     const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const r = await page.evaluate(() => new Promise((ok) => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
       const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
@@ -8144,8 +8210,10 @@ test('ADV 14: Ladezeit – Reiseseite im Fenster: höchstens ein Advent-Abruf je
     (fps[modus] ||= []).push(r); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await page.close();
   }
   const med = (xs) => xs.map((x) => x.fps).sort((a, b) => a - b)[1];
-  console.log(`# ADV Bildrate beim Ziehen (390 px, CPU 4×): ohne Ebene ${med(fps.aus).toFixed(1)} fps, mit Ebene ${med(fps.an).toFixed(1)} fps; längstes Bild ${Math.round(Math.max(...fps.aus.map((x) => x.max)))} / ${Math.round(Math.max(...fps.an.map((x) => x.max)))} ms`);
+  const lang = (m) => Math.round(Math.max(...fps[m].map((x) => x.max)));
+  console.log(`# ADV Bildrate beim Ziehen (390 px, CPU 4×): ohne Ebene ${med(fps.aus).toFixed(1)} fps, Ebene voll ${med(fps.an).toFixed(1)} fps, Ebene auto ${med(fps.auto).toFixed(1)} fps; längstes Bild ${lang('aus')} / ${lang('an')} / ${lang('auto')} ms`);
   assert.ok(med(fps.an) > 5, 'Karte bleibt bedienbar');
+  assert.ok(med(fps.auto) >= med(fps.aus) * 0.7, `Stufe auto nicht spürbar langsamer als ohne Ebene (${med(fps.auto).toFixed(1)} / ${med(fps.aus).toFixed(1)})`);
 });
 
 // ---------- Advent-Feinschliff: Bilder vorher/nachher (nur mit ADV_BILDER=vorher|nachher) ----------
@@ -8337,4 +8405,50 @@ test('Urteil 1220 B2: Schritt-Knopf – Kind nicht ladbar (Frische unbekannt) �
     const a = lernSchrittKnopf(1, { vorher: { text: 'Weiter in Rom', klein: null, ziel: '#/lerneinheit/1-1-ueben-1-start' } }); document.body.append(a); await a.frei;
     return { z, href: a.getAttribute('href'), art: a.dataset.schritt, text: a.textContent }; });
   assert.equal(r.z, null); assert.equal(r.href, '#/reise/1'); assert.equal(r.art, 'neutral'); assert.match(r.text, /Zur Reisekarte/);
+});
+
+test('ADV 22 (Urteil 1230 c): Qualitätsstufe der Kartenebene – auto: wenig Kerne → still (Mützen, Tönung, Lichterkette stehend; kein Schnee, kein Schlitten); gemessen unter 20 fps beim Ziehen → still; voll bleibt voll', async (t) => {
+  const schnee = (page) => page.evaluate(() => { const c = document.querySelector('canvas.rkf-schnee'); if (!c) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; return s; });
+  // 1) wenige Kerne (Testrechner: hardwareConcurrency fest 2)
+  { const { page } = await advSeite(t, { karte: true, gestaltung: 'nacht', bewegung: 'no-preference', qualitaet: 'auto', datum: '2026-12-24T10:00:00', advent: null });
+    await page.addInitScript(() => Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 2 }));
+    await advReise(page); await page.waitForTimeout(1500);
+    assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'still');
+    assert.equal(await schnee(page), 0, 'kein Schnee'); assert.equal(await page.locator('canvas.rkf-schnee, .rkf-schlitten, .rkf-glanz').count(), 0, 'keine Leinwand, kein Schlitten (24.12.), keine Leucht-Ebenen');
+    assert.equal(await page.locator('.rk-fest-rand svg.rkf-statisch g.fk-glanz').count() >= 1 || await page.locator('.rk-fest-rand svg.rkf-statisch').count() === 1, true, 'Lichterkette steht');
+    assert.ok(Number(await page.locator('.rk').getAttribute('data-fest-muetzen')) >= 1, 'Mützen bleiben'); assert.equal(await page.locator('.rk-fest-unter').count(), 1, 'Tönung bleibt');
+    assert.equal(await page.evaluate(() => document.getAnimations().filter((a) => a.effect?.target?.closest?.('.rk-fest, .rk-fest-rand, .rk-fest-unter')).length), 0, 'Lichterkette stehend');
+    await page.close(); }
+  // 2) viele Kerne, aber langsames Gerät (CPU 10×): beim Ziehen gemessen → still
+  { const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', bewegung: 'no-preference', qualitaet: 'auto' });
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 }); Object.defineProperty(navigator, 'deviceMemory', { get: () => 8 }); });
+    await advReise(page); await page.waitForTimeout(800); assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'voll');
+    const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 10 });
+    await page.evaluate(() => new Promise((ok) => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
+      const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
+      ev('pointerdown', x0, y0); const t0 = performance.now(); let i = 0;
+      const l = (tt) => { i++; ev('pointermove', x0 + Math.sin(i / 6) * 90, y0 + Math.cos(i / 9) * 60); if (tt - t0 < 9000 && document.querySelector('.rk').dataset.festQualitaet !== 'still') requestAnimationFrame(l); else { ev('pointerup', x0, y0); ok(); } };
+      requestAnimationFrame(l); }));
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await page.waitForTimeout(600);
+    assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'still', 'nach Messung still');
+    assert.equal(await page.evaluate(() => localStorage.getItem('lern.advent.langsam') === lernAdventTag()), true, 'für heute gemerkt');
+    await page.close(); }
+  // 3) Schalter voll: bleibt voll (auch mit wenig Kernen)
+  { const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', bewegung: 'no-preference', qualitaet: 'voll' }); await advReise(page); await page.waitForTimeout(800);
+    assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'voll'); assert.ok(await schnee(page) > 0, 'Schnee'); }
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*qualitaet: 'auto'/);
+});
+
+test('ADV 23 (Urteil 1230 a): Abrufzahlen außerhalb der Saison im normalen Lernweg – höchstens ein Advent-Abruf je Sitzung (Reise, Menü, Landung, zurück); keine Advent-Datei ohne Gutscheine', async (t) => {
+  for (const [srv, erw] of [[{ aus: 'vor_start' }, { stand: 1, dateien: 0 }], [{ aktiv: 0 }, { stand: 1, dateien: 0 }], [{ unbekannt: true }, { stand: 1, dateien: 0 }], [{ aus: 'vorbei', offen: [2] }, { stand: 1, dateien: 2 }]]) {
+    const { page, aufrufe, dateien } = await advSeite(t, { karte: true, advent: null, datum: '2026-11-20T12:00:00', gestaltung: 'tag', srv });
+    await advReise(page); await page.waitForTimeout(400);
+    await page.locator('.rk-menue').first().click(); await page.locator('dialog.lr-blatt[open]').waitFor(); await page.keyboard.press('Escape');
+    await advLanden(page); await page.locator('.lr-abschluss-etappe .lr-ab-gross').click(); await page.waitForTimeout(500);
+    await advReise(page); await page.waitForTimeout(400);
+    const ist = { stand: aufrufe('schule_advent_stand').length, dateien: dateien.length };
+    console.log(`# ADV Abrufe außerhalb der Saison ${JSON.stringify(srv)}: ${JSON.stringify({ ...ist, alle: aufrufe().length })}`);
+    assert.deepEqual(ist, erw, JSON.stringify(srv)); assert.equal(aufrufe().length, ist.stand, 'keine anderen Advent-Aktionen');
+    await page.close();
+  }
 });

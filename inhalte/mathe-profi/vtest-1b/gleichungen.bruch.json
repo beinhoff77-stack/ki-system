@@ -66,7 +66,7 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1); x steht für eine Bruchzahl. Lea addiert auf beiden Seiten den Bruch 1/x und erhält die Gleichung 6/(x − 2) + 1/x = 3/(x − 1) + 1/x. Wie viele Lösungen hat Leas Gleichung, und wie viele Zahlen schließt ihre Definitionsmenge aus?",
+     "text": "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1); x steht für eine Bruchzahl (auch negativ, ganz oder 0), für die kein Nenner 0 wird. Lea addiert auf beiden Seiten den Bruch 1/x und erhält die Gleichung 6/(x − 2) + 1/x = 3/(x − 1) + 1/x. Wie viele Lösungen hat Leas Gleichung, und wie viele Zahlen schließt ihre Definitionsmenge aus?",
      "schablone": "Leas Gleichung: □ Lösungen; ausgeschlossen: □ Zahlen",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -199,7 +199,7 @@
     "g": "einkleidung",
     "y": "luecken",
     "f": {
-     "text": "Zwei Rechtecke sind gleich lang. Das erste hat den Flächeninhalt 36 cm² und ist x cm breit. Das zweite hat den Flächeninhalt 24 cm² und ist 3 cm schmaler als das erste. Für x gilt dann die Gleichung 36/x = 24/(x − 3). Wie viele Zahlen schließt die Definitionsmenge dieser Gleichung aus, wie groß muss x für die Sachaufgabe mindestens sein (x größer als welche Zahl), und wie breit ist das erste Rechteck?",
+     "text": "Zwei Rechtecke sind gleich lang. Das erste hat den Flächeninhalt 36 cm² und ist x cm breit. Das zweite hat den Flächeninhalt 24 cm² und ist 3 cm schmaler als das erste. Für x gilt dann die Gleichung 36/x = 24/(x − 3). Wie viele Zahlen schließt die Definitionsmenge dieser Gleichung aus, größer als welche Zahl muss x für die Sachaufgabe sein, und wie breit ist das erste Rechteck?",
      "schablone": "ausgeschlossen: □ Zahlen; sinnvoll nur für x > □; Breite x = □ cm",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -215,7 +215,7 @@
      "3",
      "108 / 12"
     ],
-    "w": "Das erste Rechteck ist x cm breit und 36/x cm lang, das zweite ist (x − 3) cm breit und 24/(x − 3) cm lang. Gleich lang heißt: 36/x = 24/(x − 3). Die Nenner verbieten 0 und 3, also schließt die Definitionsmenge 2 Zahlen aus. Für die Sachaufgabe reicht das nicht: Beide Breiten müssen positiv sein, x > 0 und x − 3 > 0, also x > 3. Die Zahlen zwischen 0 und 3 liegen in D, sind als Breite aber sinnlos. Über Kreuz: 36(x − 3) = 24x, also 12x = 108 und x = 9. Probe: 36/9 = 4 und 24/6 = 4."
+    "w": "Das erste Rechteck ist x cm breit und 36/x cm lang, das zweite ist (x − 3) cm breit und 24/(x − 3) cm lang. Gleich lang heißt: 36/x = 24/(x − 3). Die Nenner verbieten 0 und 3, also schließt die Definitionsmenge 2 Zahlen aus. Für die Sachaufgabe reicht das nicht: Beide Breiten müssen positiv sein, x > 0 und x − 3 > 0, also x > 3. Die Zahlen zwischen 0 und 3 liegen in D, sind als Breite aber sinnlos. Beide Seiten mit x(x − 3) malnehmen: 36(x − 3) = 24x, also 12x = 108 und x = 9. Probe: 36/9 = 4 und 24/6 = 4."
    }
   },
   {
@@ -264,7 +264,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Zwei Bruchgleichungen, in denen x jeweils für eine Bruchzahl steht, haben dieselbe Lösungsmenge. Welche Aussage über ihre Definitionsmengen ist richtig?"
+     "text": "Zwei Bruchgleichungen, in denen x jeweils für eine Bruchzahl (auch negativ, ganz oder 0) steht, für die kein Nenner 0 wird, haben dieselbe Lösungsmenge (die Menge aller Zahlen, die die Gleichung erfüllen). Welche Aussage über ihre Definitionsmengen ist richtig?"
     },
     "a": [
      "Sie sind immer gleich, denn die Definitionsmenge ergibt sich aus der Lösungsmenge.",
@@ -402,7 +402,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz; x steht für eine Bruchzahl. Welche Aussage über solche Gleichungen stimmt?"
+     "text": "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz; x steht für eine Bruchzahl (auch negativ, ganz oder 0), für die kein Nenner 0 wird. Welche Aussage über solche Gleichungen stimmt?"
     },
     "a": [
      "Sie haben nie mehr als eine Lösung, denn über Kreuz fällt x² weg, und die Bedingungen schließen aus, dass 0 = 0 übrig bleibt.",
@@ -476,7 +476,7 @@
     "g": "umkehr",
     "y": "luecken",
     "f": {
-     "text": "In der Gleichung a/(x + 5) = 7/(x − 2) steht x für eine Bruchzahl und a für eine Bruchzahl ungleich 0. Für welche Zahl a ≠ 0 hat die Gleichung keine Lösung? Und welche Lösung hat die Gleichung für a = 14?",
+     "text": "In der Gleichung a/(x + 5) = 7/(x − 2) steht x für eine Bruchzahl, für die kein Nenner 0 wird, und a für eine Bruchzahl ungleich 0 (Bruchzahlen können auch negativ oder ganz sein). Für welche Zahl a ≠ 0 hat die Gleichung keine Lösung? Und welche Lösung hat die Gleichung für a = 14?",
      "schablone": "keine Lösung für a = □; für a = 14 ist x = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -490,7 +490,7 @@
      "7",
      "63 / 7"
     ],
-    "w": "Über Kreuz: a(x − 2) = 7(x + 5), also ax − 2a = 7x + 35 und (a − 7)x = 2a + 35. Für a = 7 steht 0 · x = 49 da: keine Lösung, denn zwei Brüche mit gleichem Zähler und verschiedenen Nennern sind nie gleich. Für jedes andere a ≠ 0 ist x = (2a + 35)/(a − 7) die Lösung; sie ist nie 2 (sonst wäre 2a + 35 = 2a − 14) und für a ≠ 0 auch nie −5. Für a = 14: 14(x − 2) = 7(x + 5), also 14x − 28 = 7x + 35, 7x = 63 und x = 9. Probe: 14/14 = 1 = 7/7. (Für a = 0 gäbe es übrigens auch keine Lösung: links stünde immer 0, rechts nie.)"
+    "w": "Über Kreuz: a(x − 2) = 7(x + 5), also ax − 2a = 7x + 35 und (a − 7)x = 2a + 35. Für a = 7 steht 0 · x = 49 da: keine Lösung, denn zwei Brüche mit demselben Zähler ungleich 0 und verschiedenen Nennern sind nie gleich. Für jedes andere a ≠ 0 ist x = (2a + 35)/(a − 7) die Lösung; sie ist nie 2 (sonst wäre 2a + 35 = 2a − 14) und für a ≠ 0 auch nie −5. Für a = 14: 14(x − 2) = 7(x + 5), also 14x − 28 = 7x + 35, 7x = 63 und x = 9. Probe: 14/14 = 1 = 7/7. (Für a = 0 gäbe es übrigens auch keine Lösung: links stünde immer 0, rechts nie.)"
    }
   },
   {
@@ -539,7 +539,7 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Ali und Bea lösen 3/(x − 2) = 5/(x + 4). Ali multipliziert über Kreuz. Bea nimmt auf beiden Seiten den Kehrwert, erhält (x − 2)/3 = (x + 4)/5 und multipliziert dann beide Seiten mit 15. Welche Aussage über die beiden Wege stimmt?"
+     "text": "Ali und Bea lösen 3/(x − 2) = 5/(x + 4). Ali multipliziert über Kreuz. Bea nimmt auf beiden Seiten den Kehrwert (sie vertauscht Zähler und Nenner), erhält (x − 2)/3 = (x + 4)/5 und multipliziert dann beide Seiten mit 15. Welche Aussage über die beiden Wege stimmt?"
     },
     "a": [
      "Beide Wege führen auf verschiedene Lösungen, denn eine Gleichung und ihre Kehrwert-Gleichung haben nie dieselben Lösungen.",
@@ -550,7 +550,7 @@
     "o": {
      "index": 3
     },
-    "w": "Ali: 3(x + 4) = 5(x − 2). Bea: 15 · (x − 2)/3 = 5(x − 2) und 15 · (x + 4)/5 = 3(x + 4), also 5(x − 2) = 3(x + 4). Das ist dieselbe Gleichung, nur mit vertauschten Seiten; beide erhalten x = 11. Den Kehrwert darf man nehmen, weil beide Seiten nicht 0 sein können: Die Zähler 3 und 5 sind nie 0. Bei einem Zähler, der 0 werden kann, ginge so eine Lösung verloren. Probe: 3/9 = 1/3 = 5/15."
+    "w": "Ali: 3(x + 4) = 5(x − 2). Bea: 15 · (x − 2)/3 = 5(x − 2) und 15 · (x + 4)/5 = 3(x + 4), also 5(x − 2) = 3(x + 4). Das ist dieselbe Gleichung, nur mit vertauschten Seiten; beide erhalten x = 11. Den Kehrwert darf man hier nehmen, weil keine Seite 0 werden kann: Die Zähler 3 und 5 sind nie 0. Eine Lösung ginge beim Kehrwertbilden nur dann verloren, wenn an einer erlaubten Lösung beide Seiten 0 wären. Probe: 3/9 = 1/3 = 5/15."
    }
   },
   {
@@ -785,7 +785,7 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) stehen x und c für Bruchzahlen. Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?"
+     "text": "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) stehen x und c für Bruchzahlen (auch negativ, ganz oder 0); für x sind nur Zahlen erlaubt, bei denen kein Nenner 0 wird. Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?"
     },
     "o": {
      "wert": 28
@@ -814,7 +814,7 @@
      "antwort": "Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; die neue Gleichung verbietet die Nennernullstellen nicht mehr, und eine davon kann als errechnete Zahl herauskommen"
+     "beschreibung": "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; in der neuen Gleichung können Zahlen erlaubt sein, bei denen ein Nenner der Ausgangsgleichung 0 wird, und eine davon kann als errechnete Zahl herauskommen"
     },
     {
      "index": 1,
@@ -840,7 +840,7 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Beim Lösen einer Bruchgleichung, in der x für eine Bruchzahl steht, kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?"
+     "text": "Beim Lösen einer Bruchgleichung, in der x für eine Bruchzahl (auch negativ, ganz oder 0) steht, bei der kein Nenner 0 wird, kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?"
     },
     "a": [
      "Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
@@ -851,7 +851,7 @@
     "o": {
      "index": 2
     },
-    "w": "Beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x verbietet die umgeformte Gleichung eine Zahl nicht mehr, die in der Ausgangsgleichung ausgeschlossen ist. Diese Zahl kann dann als zusätzlicher Kandidat (eine errechnete Zahl, die man noch prüfen muss) auftreten, muss es aber nicht: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Ob ein Kandidat wirklich eine Lösung ist, prüft man an der Ausgangsgleichung. Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen."
+    "w": "Beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x kann eine Zahl, die in der Ausgangsgleichung ausgeschlossen ist, in der umgeformten Gleichung erlaubt sein. Diese Zahl kann dann als zusätzlicher Kandidat (eine errechnete Zahl, die man noch prüfen muss) auftreten, muss es aber nicht: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Darum prüft man jede errechnete Zahl an der Ausgangsgleichung. Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen."
    }
   },
   {
@@ -1091,7 +1091,7 @@
      "10 + 3",
      "10 * 9 / 6"
     ],
-    "w": "Beim Alter kommt bei beiden in derselben Zeit gleich viel dazu: Mia wird 4 Jahre älter, ihr Bruder auch; er ist dann 13. Der Unterschied von 3 Jahren bleibt, das Verhältnis ändert sich (10 : 13 statt 2 : 3). Beim Rezept bleibt das Verhältnis: Für 10 statt 6 Personen nimmt man alles 10/6-mal, also 9 · 10 : 6 = 15 Esslöffel. Dieselbe Zahlenangabe „2 : 3“ führt je nach Sache auf ein additives oder ein multiplikatives Modell."
+    "w": "Beim Alter kommt bei beiden in derselben Zeit gleich viel dazu: Mia wird 4 Jahre älter, ihr Bruder auch; er ist dann 13. Der Unterschied von 3 Jahren bleibt, das Verhältnis ändert sich (10 : 13 statt 2 : 3). Beim Rezept bleibt das Verhältnis: Für 10 statt 6 Personen nimmt man alles 10/6-mal, also 9 · 10 : 6 = 15 Esslöffel. Dieselbe Angabe „2 : 3“ verhält sich also je nach Sache verschieden: Beim Alter bleibt der Unterschied gleich, beim Rezept das Verhältnis."
    }
   },
   {

@@ -17,3 +17,9 @@ Alle Aufgaben mit umschriebener oder weggelassener Zahlenart geprüft (bei Brüc
 - ergänzt „natürliche Zahlen“: 093 (Zahlen 1 000 bis 999 999), 094 (Zahl unter einer Milliarde), 118 (Zahlen 0 bis 31).
 - 108: „zwei natürliche Zahlen; keine endet auf 0“ schließt 0 und Zehnerzahlen aus, Brüche und negative Zahlen sind durch „natürlich“ ausgeschlossen – eindeutig.
 - schon eindeutig: 029 (positive x), 031 (a ganze Zahl, nicht 0), 034 (a positiv), 038 (ganze Zahlen 1 bis 20), 090, 100, 101, 103, 104, 114, 119 (natürliche Zahlen), 109 (ganze Euro), 110 (Zahlen 10 bis 99 als römische Zahlen), 096–098 (Zahlen an Strichen), 032, 033, 037, 039, 041, 042 (Aussagen gelten für jede Zahl x, auch Brüche und negative Zahlen).
+
+## Nachtrag nach Urteil 1255
+
+- VT2-040, Rückmeldung zur dritten Option: Statt „das ist nicht 3 · (n − 1)“ steht jetzt, dass 2n und 3 · (n − 1) unterschiedliche Hölzer zählen; bei Figur 4 ergeben sie 8 und 9 (bei Figur 3 wären beide 6).
+- VT2-109, Rückmeldung „A sicher mehr“: Statt „gesammelt haben die Klassen andere Beträge“ steht jetzt, dass die tatsächlichen Beträge von den gerundeten Angaben abweichen können (genau 300 und 280 bleiben möglich).
+- Sonst nichts geändert.

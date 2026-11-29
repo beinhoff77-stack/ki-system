@@ -25,7 +25,7 @@ from kern import A, ip, WURZEL, POOLS   # noqa: E402
 KUERZEL = "VT1A"
 WELLE1 = ["zahlen.potenzen_basis", "zahlen.rechengesetze"]
 # Welle 2 (30.11., Kind 1, Klasse 5): neue Einheiten; Kennungen ab VT1A-056. Auswahl der Lernziele: bericht-welle2-<einheit>.md.
-WELLE2 = ["zahlen.ganz", "geometrie.grundbegriffe"]
+WELLE2 = ["zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien"]
 EINHEITEN = WELLE1 + WELLE2
 # gewählte Lernziele (Reihenfolge der Etappen); die Begründung steht in auswahl.md
 GEWAEHLT = {
@@ -33,12 +33,14 @@ GEWAEHLT = {
     "zahlen.rechengesetze": ["klammern", "termaufbau", "vorteil", "verteilen", "umkehraufgabe_mal", "ueberschlag", "sach"],
     "zahlen.ganz": ["zahlengerade", "betrag", "addieren", "subtrahieren", "ketten", "verstehen"],
     "geometrie.grundbegriffe": ["strecken", "kreis_lage", "vierecke", "verstehen"],
+    "geometrie.ortslinien": ["parallelen", "verknuepfen", "verstehen"],
 }
 AUSWAHL_GRUND = {   # Begründung der Auswahl (ausführlich in bericht-welle2-<einheit>.md)
     "zahlen.ganz": "Gewählt nach Verstehensgehalt unter der Regel ⌈11/2⌉ = 6 ohne zwei R oder drei V nebeneinander: zahlengerade (Abschnittswert erschließen), betrag (Abstand, Gegenzahl, Fälle), addieren (weiter weg von 0 entscheidet), subtrahieren (Gegenzahl addieren, minus minus), ketten (Klammern auflösen, Zeichen wandern mit), verstehen (Gegenbeispiel, Grenzfall). deuten, ordnen, schriftlich_plus_minus, umkehraufgabe, sach bleiben Rechnen.",
     "geometrie.grundbegriffe": "⌈7/2⌉ = 4, Muster RVRVRVV: strecken (über die 0 addieren, sonst abziehen; Fälle), kreis_lage (Abstand gegen Radius, auch umgekehrt), vierecke (Nachbar- gegen Gegenseiten, Quadrat als Raute und Rechteck), verstehen (Gegenbeispiel und Voraussetzung). koordinaten, lagebeziehungen, winkelarten bleiben Rechnen bzw. Einordnen.",
+    "geometrie.ortslinien": "⌈6/2⌉ = 3, Muster RVRVRV: parallelen (zwei Seiten, rückwärts über g, Streifen mit Rand), verknuepfen (beide Parallelen prüfen, Höchstzahl, alle Anzahlen), verstehen (Gegenbeispiel Kreis im Kreis, höchstens/genau/mindestens, unendlich viele). kreislinie, zwei_kreise, sachsituationen bleiben Rechnen bzw. Anwenden.",
 }
-NEGATIV_ERLAUBT = {"zahlen.ganz", "geometrie.grundbegriffe"}        # Einheiten, deren Zahl-Antworten negativ oder 0 sein dürfen
+NEGATIV_ERLAUBT = {"zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien"}        # Einheiten, deren Zahl-Antworten negativ oder 0 sein dürfen
 STAND = {s: "2026-11-28" for s in WELLE1} | {s: "2026-11-30" for s in WELLE2}
 # Abgrenzung je Aufgabe: Feld „unterschied“ in th_*.py (wird als „abgrenzung“ geschrieben und steht in bestandsvergleich.md).
 VERBOTEN_LZ = {"negativ", "mal_ganz", "geteilt_ganz"}      # Rechnen mit negativen Zahlen: nicht Klasse 5

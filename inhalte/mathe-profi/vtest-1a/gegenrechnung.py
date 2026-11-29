@@ -362,6 +362,43 @@ wahl("103", "Sie irrt sich", lage(2, 1) == "Passante")
 wahl_genau("104", lambda o: (lambda z: z[0] > 0 and not z[1] > 0)(zahlen_in(o)))
 wahl("105", "Sie stimmt immer", all(F(w, 2) < 90 for w in range(91, 180)))
 
+# ═════════ Welle 2: geometrie.ortslinien (106–120) ═════════
+def treffer(dm, r):
+    """gemeinsame Punkte einer Geraden mit Abstand dm vom Mittelpunkt und eines Kreises mit Radius r"""
+    return 2 if dm < r else (1 if dm == r else 0)
+
+
+def parallelen(a, d):
+    """Abstände der beiden Parallelen (Abstand d von g) zum Punkt M, der a von g entfernt ist"""
+    return (abs(a - d), a + d)
+
+
+# parallelen (y-Koordinaten, g waagrecht)
+g_106 = next(y for y in range(-20, 20) if y + 2 == 5)
+zahl("106", g_106 - 2)
+zahl("107", next(y for y in range(-20, 20) if abs(y - 2) == 3 and y != 5))
+wahl_genau("108", lambda o: abs(zahlen_in(o)[1] - (-1)) == 4)
+zahl("109", sum(1 for (x, y) in ((0, 0), (2, 1), (4, -6), (1, -5)) if abs(y - (-2)) <= 3))
+zahl("110", sum(1 for x in range(-10, 11) for y in range(-10, 11) if abs(y) == 3 and abs(x) == 3))
+# verknuepfen
+zahl("111", max(sum(treffer(dm, 3) for dm in parallelen(7, F(k, 4))) for k in range(1, 200)))
+zahl("112", sum(treffer(dm, 4) for dm in parallelen(2, 2)))
+zahl("113", min(F(k, 4) for k in range(1, 200) if 1 in [treffer(dm, 2) for dm in parallelen(7, F(k, 4))]))
+zahl("114", sum(treffer(dm, 4) for dm in parallelen(6, 1)))
+moegl_115 = {sum(treffer(dm, r) for dm in parallelen(a, d)) for a in range(0, 15) for d in range(1, 15) for r in range(1, 15)}
+wahl_genau("115", lambda o: o[0].isdigit() and set(zahlen_in(o)) == moegl_115)
+# verstehen
+def schnitt(r1, r2, e):
+    return 2 if abs(r1 - r2) < e < r1 + r2 else (1 if e in (r1 + r2, abs(r1 - r2)) and e > 0 else 0)
+
+
+wahl("116", "Ein Gegenbeispiel zeigt", 6 + 2 > 1 and schnitt(6, 2, 1) == 0 and not 3 + 3 > 6)
+wahl("117", "Gegossen wird die ganze Kreisfläche", all(d <= 5 for d in (0, 2, 5)))
+mitte = [y for y in [F(k, 2) for k in range(-20, 40)] if abs(y - 0) == 3 and abs(y - 6) == 3]   # g bei 0, h bei 6
+wahl("118", "Unendlich viele", mitte == [3])        # eine ganze Parallele (y = 3), also unendlich viele Punkte
+zahl("119", sum(1 for d in (2, 4, 5, 7) if d <= 5))
+wahl("120", "Es gibt solche Punkte", max(4 + t for t in range(-2, 3)) >= 5)
+
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:
     abw.append(("nicht geprüft", fehlt))

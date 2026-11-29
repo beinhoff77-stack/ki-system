@@ -256,6 +256,17 @@
     "verstehen"
    ],
    "begruendung": "⌈7/2⌉ = 4, Muster RVRVRVV: strecken (über die 0 addieren, sonst abziehen; Fälle), kreis_lage (Abstand gegen Radius, auch umgekehrt), vierecke (Nachbar- gegen Gegenseiten, Quadrat als Raute und Rechteck), verstehen (Gegenbeispiel und Voraussetzung). koordinaten, lagebeziehungen, winkelarten bleiben Rechnen bzw. Einordnen."
+  },
+  {
+   "runde": "1a",
+   "schluessel": "geometrie.ortslinien",
+   "id": 48,
+   "verstehen": [
+    "parallelen",
+    "verknuepfen",
+    "verstehen"
+   ],
+   "begruendung": "⌈6/2⌉ = 3, Muster RVRVRV: parallelen (zwei Seiten, rückwärts über g, Streifen mit Rand), verknuepfen (beide Parallelen prüfen, Höchstzahl, alle Anzahlen), verstehen (Gegenbeispiel Kreis im Kreis, höchstens/genau/mindestens, unendlich viele). kreislinie, zwei_kreise, sachsituationen bleiben Rechnen bzw. Anwenden."
   }
  ],
  "mengen_hinweis": "Mindestmengen je Verstehens-Lernziel (höchstens zwei mehr). Empfehlung des Werkzeug-Helfers: Korrektur 3 statt 2 (plan.md, Abschnitt Mengen) – nachschreiben, sobald möglich; das Werkzeug nimmt 2 bis 4 an. Entscheidung des Nutzers vom 29.11.: je Verstehens-Lernziel 5 Aufgaben = 1 Test + 2 Korrektur + 2 Sicherung; Mindestmenge Sicherung deshalb 2 (noch nicht gekürzte Einheiten mit 3 bleiben zulässig)."

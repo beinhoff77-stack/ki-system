@@ -1,4 +1,4 @@
-/* Adventskalender (Kind und Eltern) und Weihnachts-Ebene „Winternacht“ der Reisekarte.
+/* Adventskalender (Kind und Eltern) und Rahmenschmuck der Reisekarte (fest am Kartenrahmen).
    Nachgeladen von lernen.js (lernAdventLaden) – nur im Advent-Fenster (1.12.–6.1.) bzw. auf den Advent-Seiten. Kein Netz außer lernen-api.
    Vorgaben: inhalte/design/advent/server.md (Schnittstelle), entwurf2 (Grafik, abgenommen), entwurf1/umsetzung1.md (Einhänge-Stellen).
    Grafik (Motive, Tür, Karten, Karten-Ebene) übernommen aus inhalte/design/advent/entwurf2/teile/*.js – gleiche Formen und Farben.
@@ -591,13 +591,17 @@ async function lernAdventKalenderSeite(arg) {
   const st = await lernAdventStand(kid, { frisch: true, immer: true });
   if (!live() || store.token !== tok0) return;
   const kalender = !!(st?.aktiv && st.tueren);
-  const gsZeigen = kalender || !!st?.menue?.gutscheine; // Server-Stand entscheidet (menue.gutscheine: Saison oder offene Gutscheine/Krampus)
+  // Urteil 1261/2: Stand-FEHLER (Netz, 5xx) ist nicht dasselbe wie ein bestätigtes „aus“ – dann trotzdem die Gutschein-Liste zeigen, wenn sie Inhalt hat,
+  // und den Stand mit Hinweis und „Erneut versuchen“ wiederholbar machen
+  const standFehler = !st && typeof lernAdventStandFehler === 'function' && lernAdventStandFehler(kid);
+  const gsZeigen = kalender || !!st?.menue?.gutscheine || standFehler; // bestätigter Stand entscheidet; bei Stand-Fehler entscheidet der Inhalt der Liste
   const neu = () => { springGs = true; render(); };
-  const titel = kalender || !gsZeigen ? 'Adventskalender' : 'Meine Gutscheine';
+  const titel = kalender || standFehler || !gsZeigen ? 'Adventskalender' : 'Meine Gutscheine';
   $('#title').textContent = titel;
   const ansage = el('p', { class: 'adv-ansage', role: 'status', 'aria-live': 'polite' });
-  // Urteil 1246/8: keine zwei gleichlautenden Überschriften – mit Kalender eine (unsichtbare) H1, ohne Kalender ist „Meine Gutscheine“ selbst die H1
-  const kopf = kalender || !gsZeigen ? el('h1', { class: 'sr-only' }, titel) : null; kopfOben(d, titel);
+  // Urteil 1246/8: keine zwei gleichlautenden Überschriften – mit Kalender (oder unbekanntem Stand) eine unsichtbare H1, sonst ist „Meine Gutscheine“ die H1
+  const mitH1 = kalender || standFehler || !gsZeigen;
+  const kopf = mitH1 ? el('h1', { class: 'sr-only' }, titel) : null; kopfOben(d, titel);
   // Zähler: Menü = offen (enthält die offenen Tauschkarten), Sprunglink = offen + offene Krampus-Aufgaben (Urteil 1246/1); neu gezeichnet aus jedem bestätigten Stand
   let zaehler = st?.gutscheine || {};
   const gsZahl = () => (Number(zaehler.offen) || 0) + (Number(zaehler.krampus_offen) || 0);
@@ -606,27 +610,30 @@ async function lernAdventKalenderSeite(arg) {
   const zaehlerNeu = (z) => { if (!z || typeof z !== 'object') return; zaehler = z; sprungZeichnen();
     const s0 = lernAdventStandJetzt(kid) || st; if (s0) { s0.gutscheine = z; document.querySelectorAll('.lr-blatt-advent').forEach((pl) => pl._advMenue?.(s0)); } };
   sprungZeichnen();
-  // Gutschein-Bereich: Platzhalter sofort, Inhalt sobald die Liste da ist; bei Fehler Hinweis + „Erneut versuchen“ (Bereich bleibt)
-  let bereich = null;
-  const kopfLevel = kalender ? 'h2' : 'h1';
-  const gsKopf = () => el(kopfLevel, { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
-  const setzeBereich = (neuEl) => { if (bereich?.isConnected) bereich.replaceWith(neuEl); bereich = neuEl; };
+  // Gutschein-Bereich: feste Überschrift, darunter Inhalt (lädt … / Liste / Fehlerhinweis mit „Erneut versuchen“) – Urteil 1246/3, 1261/3
+  const gsKopf = el(mitH1 ? 'h2' : 'h1', { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
+  const gsInhalt = el('div', { class: 'gs-inhalt' });
+  const bereich = gsZeigen ? el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' }, gsKopf, gsInhalt) : null;
   const laden = (p) => {
-    if (!gsZeigen) return;
-    setzeBereich(el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine', 'aria-busy': 'true' }, gsKopf(), el('p', { class: 'gs-unter gs-laedt' }, 'Gutscheine werden geladen …')));
+    if (!bereich) return;
+    bereich.setAttribute('aria-busy', 'true'); lernErsetze(gsInhalt, el('p', { class: 'gs-unter gs-laedt' }, 'Gutscheine werden geladen …'));
     p.then((gl) => { if (!live() || store.token !== tok0) return;
       if (!gl || typeof gl !== 'object' || gl.aktiv === false) throw new Error('aus');
-      zaehlerNeu(gl.zaehler); setzeBereich(gutscheinBereich({ kid, g: gl, live, tok0, neu, mitKalender: kalender, kopf: gsKopf(), zaehlerNeu }));
-    }).catch(() => { if (!live() || store.token !== tok0) return;
-      const nochmal = el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => laden(lernCall('schule_advent_gutscheine', { lernender_id: kid })) }, 'Erneut versuchen');
-      setzeBereich(el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' }, gsKopf(),
-        el('div', { class: 'gs-ladefehler' }, el('p', { class: 'gs-fehler', role: 'alert' }, 'Die Gutscheine lassen sich gerade nicht laden. Sie sind nicht weg.'), nochmal))); });
+      bereich.removeAttribute('aria-busy');
+      if (standFehler && !((gl.gutscheine || []).length + (gl.krampus || []).length)) { bereich.hidden = true; return; } // Stand unbekannt, Liste leer: nichts zu zeigen
+      zaehlerNeu(gl.zaehler); lernErsetze(gsInhalt, gutscheinBereich({ kid, g: gl, live, tok0, neu, zaehlerNeu }));
+    }).catch(() => { if (!live() || store.token !== tok0) return; bereich.removeAttribute('aria-busy');
+      const nochmal = el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => { const f = document.activeElement === nochmal; laden(lernCall('schule_advent_gutscheine', { lernender_id: kid })); if (f) gsKopf.focus({ preventScroll: true }); } }, 'Erneut versuchen');
+      lernErsetze(gsInhalt, el('div', { class: 'gs-ladefehler' }, el('p', { class: 'gs-fehler', role: 'alert' }, 'Die Gutscheine lassen sich gerade nicht laden. Sie sind nicht weg.'), nochmal)); });
   };
   laden(glP);
-  const hin = () => { if (!bereich) return; requestAnimationFrame(() => { bereich.scrollIntoView({ block: 'start' }); bereich.querySelector('.gs-bereich-h')?.focus({ preventScroll: true }); }); };
+  const hin = () => { if (!bereich) return; requestAnimationFrame(() => { bereich.scrollIntoView({ block: 'start' }); gsKopf.focus({ preventScroll: true }); }); };
   const frist = (iso, alt) => (iso ? datumKurz(iso) : alt); const nachholenBis = frist(st?.nachholen_bis, '6.1.'), sichtbarBis = frist(st?.sichtbar_bis, '6.1.'); // Urteil 1246/6
   if (!kalender) {
-    if (bereich) { lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv gs-seite' }, kopf, bereich))); if (zuGs) hin(); return; } // außerhalb der Saison: nur Gutscheine
+    // Stand nicht ladbar: Hinweis + „Erneut versuchen“ (lädt die Seite neu), darunter die Gutscheine, falls die Liste Inhalt hat
+    const standHinweis = standFehler ? el('div', { class: 'gs-ladefehler adv-stand-fehler' }, el('p', { class: 'gs-fehler', role: 'alert' }, 'Der Adventskalender lässt sich gerade nicht laden.'),
+      el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => { if (zuGs) springGs = true; render(); } }, 'Erneut versuchen')) : null;
+    if (bereich) { lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv gs-seite' }, kopf, standHinweis, bereich))); if (zuGs) hin(); return; } // außerhalb der Saison: nur Gutscheine
     const t = st?.grund === 'vor_start' ? `Ab ${datumKurz(st.start)} geht nach jeder geschafften Etappe ein Türchen auf.` : st?.grund === 'vorbei' ? 'Der Adventskalender ist vorbei. Deine Gutscheine bleiben.' : 'Der Adventskalender ist gerade nicht da.';
     lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv' }, kopf, el('div', { class: 'kal-held lr-adv-leer' }, el('p', { class: 'kal-h' }, 'Adventskalender'), el('p', {}, t))))); return;
   }
@@ -669,12 +676,12 @@ async function lernAdventKalenderSeite(arg) {
 
 // ================= Meine Gutscheine (Kind) – Bereich auf der Seite „Adventskalender“ (App-4) =================
 // g: Antwort von schule_advent_gutscheine; neu(): ganze Seite neu aufbauen und zum Bereich springen (Tausch, „nicht gefunden“)
-function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender, kopf = null, zaehlerNeu = () => {} }) {
+// Urteil 1261/3: rendert nur den INHALT unter der Überschrift (die Überschrift bleibt stehen – ein Fokus darauf geht beim Nachladen nicht verloren)
+function gutscheinBereich({ kid, g, live, tok0, neu, zaehlerNeu = () => {} }) {
   const ansage = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const liste = el('ul', { class: 'gs-liste' }); const kListe = el('ul', { class: 'gs-liste' }); const kTeil = el('div', {}, el('h2', { class: 'gs-h' }, 'VOM KRAMPUS'), kListe);
   const tauschAn = !!(LERN_ADVENT.tausch && g?.tausch?.aktiv);
-  const kopfH = kopf || el('h2', { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
-  const bereich = el('section', { class: 'gs-bereich' + (mitKalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' });
+  const bereich = el('div', { class: 'gs-inhalt' });
   const sperren = new Set();
   const zeichne = () => {
     const alle = (g.gutscheine || []).slice().sort((a, b) => (a.zustand === 'offen' ? 0 : 1) - (b.zustand === 'offen' ? 0 : 1) || Number(a.nr) - Number(b.nr));
@@ -723,7 +730,7 @@ function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender, kopf = null, z
       // Urteil 1219/2: Erfolg nur aus einem bestätigten Gutschein (gleiche ID, Zustand „eingeloest“) – sonst nichts behaupten
       const ok = r && r.aktiv !== false && r.gutschein && Number(r.gutschein.id) === Number(x.id) && r.gutschein.zustand === 'eingeloest';
       if (!ok) {
-        if (r?.aktiv === false) { lernErsetze(bereich, kopfH, el('p', { class: 'gs-unter', role: 'alert' }, 'Der Adventskalender ist gerade aus. Dein Gutschein ist nicht als eingelöst vermerkt.')); return; }
+        if (r?.aktiv === false) { lernErsetze(bereich, el('p', { class: 'gs-unter', role: 'alert' }, 'Der Adventskalender ist gerade aus. Dein Gutschein ist nicht als eingelöst vermerkt.')); return; }
         ansage.textContent = 'Das ließ sich nicht bestätigen. Die Liste wird neu geladen.';
         try { const n = await lernCall('schule_advent_gutscheine', { lernender_id: kid }); if (!live() || store.token !== tok0) return; if (n && n.aktiv !== false) { g = n; zaehlerNeu(n.zaehler); } } catch { /* alte Liste */ }
         zeichne(); liste.querySelector(`[data-id="${x.id}"] .gs-ein`)?.focus(); return;
@@ -761,7 +768,7 @@ function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender, kopf = null, z
     li.append(panel);
   }
   zeichne();
-  lernErsetze(bereich, kopfH, el('p', { class: 'gs-unter' }, 'Aus deinem Adventskalender. Sie gelten, bis du sie einlöst – auch nach Weihnachten.'), ansage, liste, kTeil,
+  lernErsetze(bereich, el('p', { class: 'gs-unter' }, 'Aus deinem Adventskalender. Sie gelten, bis du sie einlöst – auch nach Weihnachten.'), ansage, liste, kTeil,
     el('p', { class: 'gs-unter klein' }, 'Hast du einen bei Mama oder Papa eingelöst, tipp auf „Einlösen“.'));
   return bereich;
 }
@@ -953,73 +960,6 @@ function festMuetze(u, x, y, r, rot, k = 1, nacht = false) {
     ${[-128, -108, -88, -68, -50].map((a) => `<circle cx="${f1(Math.cos(a * Math.PI / 180) * 11.7)}" cy="${f1(Math.sin(a * Math.PI / 180) * 11.7)}" r=".95" fill="#fff"/>`).join('')}
     <circle cx="-14.6" cy="-18.3" r="3.5" fill="url(#${u}bommel)"/><circle cx="-13.4" cy="-16.5" r="1.4" fill="${nacht ? '#B8C7DD' : '#C7D3E3'}" opacity=".6"/></g>`;
 }
-// Schneehäubchen für kleine Pins (statt Mütze): weißer Bogen mit zwei Tropfen, Schattenkante unten
-function festHaeubchen(x, y, r, nacht) {
-  const s = r / 10;
-  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(s * 100) / 100})"><path d="${bogen(10.4, -152, -28)}" stroke="${nacht ? '#8FA6C2' : '#A9C3D6'}" stroke-width="3.6" fill="none" stroke-linecap="round" transform="translate(0 .9)"/>
-    <path d="${bogen(10.4, -152, -28)}" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-4.6 -9 q.7 3.2 1.6 0Z M3.2 -9.6 q.8 4.2 1.7 0Z" fill="#fff"/></g>`;
-}
-// Tanne (Einheit: Höhe ~22, Fuß bei 0)
-function festTanne(x, y, k) {
-  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(k * 100) / 100})"><ellipse cx="0" cy=".6" rx="7" ry="1.6" fill="#0B2A1A" opacity=".18"/><rect x="-1.4" y="-2.4" width="2.8" height="3" rx=".6" fill="#7A4A26"/>
-    <path d="M0 -21 L5.4 -13.4 Q2.6 -12.6 0 -13 Q-2.6 -12.6 -5.4 -13.4 Z M0 -16 L7.2 -7.6 Q3.4 -6.6 0 -7 Q-3.4 -6.6 -7.2 -7.6 Z M0 -10.4 L9 -1.8 Q4.4 -.6 0 -1 Q-4.4 -.6 -9 -1.8 Z" fill="#1F7A4C"/>
-    <path d="M0 -21 L5.4 -13.4 Q2.6 -12.6 0 -13 Z M0 -16 L7.2 -7.6 Q3.4 -6.6 0 -7 Z M0 -10.4 L9 -1.8 Q4.4 -.6 0 -1 Z" fill="#11532F"/>
-    <path d="M-5.4 -13.4 Q-2.6 -12.6 0 -13 M-7.2 -7.6 Q-3.4 -6.6 0 -7 M-9 -1.8 Q-4.4 -.6 0 -1" stroke="#E9F6EF" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-    <circle cx="-2.6" cy="-9.2" r="1.1" fill="#FF5A5F"/><circle cx="3" cy="-4" r="1.1" fill="#FFC94A"/><circle cx="-3.6" cy="-3.2" r="1" fill="#FFF3D1"/>
-    <path d="M0 -24.6 l1.1 2.3 2.5 .3 -1.9 1.7 .6 2.5 -2.3 -1.3 -2.3 1.3 .6 -2.5 -1.9 -1.7 2.5 -.3z" fill="#FFC94A"/><path d="M0 -24.6 l1.1 2.3 2.5 .3 -1.9 1.7 .6 2.5 -2.3 -1.3z" fill="#E09E16"/></g>`;
-}
-// Geschenk in 2,5D: Vorderseite, Seite im Schatten, Deckel, Band, Schleife
-function festPaket(x, y, farbe, band, k) {
-  const d = dunkler(farbe, .3);
-  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(k * 100) / 100})"><ellipse cx="1.4" cy=".4" rx="7.4" ry="1.4" fill="#000" opacity=".14"/>
-    <path d="M-5 -8 H5 V0 H-5Z" fill="${farbe}"/><path d="M5 -8 L7.6 -9.6 V-1.6 L5 0Z" fill="${d}"/><path d="M-5.6 -10.4 H5.6 L8.2 -12 H-3Z" fill="${dunkler(farbe, -.25 > 0 ? 0 : .08)}"/><path d="M-5.6 -10.4 H5.6 V-8 H-5.6Z" fill="${farbe}"/><path d="M5.6 -10.4 L8.2 -12 V-9.6 L5.6 -8Z" fill="${d}"/>
-    <path d="M-1 -10.4 H1 V0 H-1Z" fill="${band}"/><path d="M1 -10.4 L3.4 -12 H5.2 L2.4 -10.4Z" fill="${band}" opacity=".85"/>
-    <path d="M.2 -12.2 C-3.6 -16.4 -6.6 -12.6 -1.2 -11.6 Z M.2 -12.2 C3.8 -16.6 7 -13 1.6 -11.6 Z" fill="${band}"/><circle cx=".2" cy="-11.9" r="1.1" fill="${dunkler(band, .2)}"/></g>`;
-}
-// Schlitten mit zwei Rentieren als klare Scherenschnitt-Illustration (Blick nach rechts, Ursprung Mitte)
-function festSchlitten(nacht, k) {
-  const fell = nacht ? '#E2C9A0' : '#4A2E1F', fellS = nacht ? '#B8996E' : '#2E1B12', geweih = nacht ? '#F6E7C8' : '#8A5A33', gold = '#F2C14E';
-  const tier = (x, y, phase) => `<g transform="translate(${x} ${y})">
-    <path d="M-9 1.2 C-12 2.6 -15 3 -18 ${phase ? 1.8 : 2.6} M-8 2.4 C-10 4.8 -12.6 6 -15.4 ${phase ? 6.8 : 6}" stroke="${fellS}" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-    <path d="M7 2.4 C9.6 3.4 12.6 3.4 15.6 ${phase ? 1.6 : 2.4} M6.4 3.4 C8.4 5.6 11 6.8 13.4 ${phase ? 8 : 7.2}" stroke="${fellS}" stroke-width="1.7" fill="none" stroke-linecap="round"/>
-    <path d="M-10.4 -.4 C-10.4 -4.6 -5 -6 1 -6 C6 -6 9 -4.8 10.8 -2.2 C12.4 -5 14 -8.4 15.4 -11.6 C16.2 -13.6 18.6 -14.4 20.6 -13 C22 -12 23.4 -11.6 24.6 -10.6 C25.6 -9.8 25 -8.6 23.8 -8.6 C22 -8.6 20.6 -8.6 19.4 -9 C18 -6.6 16 -2.4 13.2 .8 C11.2 3.2 7.4 4 2 4 C-5 4 -10.4 3.4 -10.4 -.4 Z" fill="${fell}"/>
-    <path d="M-10.4 -.4 C-10.4 1.8 -6 3.6 2 3.6 C6.6 3.6 10 3 12.2 1.4 C10 2 6 2.2 2 2.2 C-4 2.2 -8.6 1.6 -10.4 -.4Z" fill="${fellS}" opacity=".7"/>
-    <path d="M-10.2 -1.6 l-3.4 -2.6 1.2 3.8z" fill="${fell}"/><path d="M18.4 -13.2 l-2.4 -2.6 3.4 1.2z" fill="${fellS}"/>
-    <path d="M19.4 -14 C18.8 -17.6 17 -19.6 14.8 -21 M17.8 -16.8 l-3 .4 M16.4 -19 l-1.4 -2.4 M20.6 -14 C21.6 -17.4 23.4 -19.2 25.4 -20.2 M22.4 -17.4 l2.6 -.6" stroke="${geweih}" stroke-width="1.15" fill="none" stroke-linecap="round"/>
-    <circle cx="21.4" cy="-11.4" r=".75" fill="${nacht ? '#3A2418' : '#F6E7C8'}"/>
-    <path d="M9.6 -4.4 C11 -3.4 12.4 -3 13.8 -3.6" stroke="${gold}" stroke-width="1.3" fill="none"/><circle cx="12.2" cy="-2.4" r="1.2" fill="${gold}"/></g>`;
-  return `<g transform="scale(${k}) translate(-34 2)">
-    <g fill="#FFE27A">${[[-30, 2, 1.2, .9], [-38, 5, .9, .7], [-46, 3, .7, .5], [-54, 7, .6, .35], [-25, 8, .7, .6], [-60, 2, .5, .25]].map(([x, y, r, o]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity="${o}"/>`).join('')}<path d="M-34 -2 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" opacity=".9"/></g>
-    <path d="M14 -1 C22 -3 30 -4 38 -3 M38 -3 C46 -4 54 -7 62 -8" stroke="${gold}" stroke-width=".9" fill="none" opacity=".95"/>
-    ${tier(44, 0, 0)}${tier(70, -6, 1)}
-    <path d="M-9 -3 C-11 -10 -6 -14.6 -1.6 -12.6 C1 -14.8 5 -12.4 4 -3 Z" fill="${nacht ? '#C08A55' : '#8A5A33'}"/><path d="M-1.6 -12.6 C1 -14.8 5 -12.4 4 -3 L1.4 -3 C2.4 -8 1 -11.4 -1.6 -12.6Z" fill="#000" opacity=".2"/>
-    <rect x="-6.6" y="-17.4" width="6" height="5.6" rx=".8" fill="#3DDC84" transform="rotate(-10 -3.6 -14.6)"/><rect x="-4.4" y="-17.6" width="1.4" height="5.8" fill="#FFF3D1" transform="rotate(-10 -3.6 -14.6)"/>
-    <rect x=".4" y="-16.4" width="5" height="4.6" rx=".8" fill="#FFC94A" transform="rotate(8 2.9 -14.1)"/><rect x="2.3" y="-16.6" width="1.2" height="4.8" fill="#E5243B" transform="rotate(8 2.9 -14.1)"/>
-    <path d="M-15 -11 C-17.6 -12.6 -19.4 -9.6 -17 -8.2 C-15.4 -7.4 -14 -8.6 -14.2 -10 L-14 2.6 C-14 5 -12.6 6.4 -10 6.4 H8.4 C11.8 6.4 13.4 3.8 13.4 0 V-3 H-6 C-9.4 -3 -10.6 -5.4 -10.8 -8.6 C-11 -11.6 -12.8 -12.6 -15 -11 Z" fill="#E5243B"/>
-    <path d="M-14 2.6 C-14 5 -12.6 6.4 -10 6.4 H8.4 C11.8 6.4 13.4 3.8 13.4 0 V1 C12 3.6 10.4 4.4 8 4.4 H-10 C-12 4.4 -13.4 3.6 -14 2.6Z" fill="#9E0F27"/>
-    <path d="M-12.6 -8.6 C-12.4 -10.4 -11.6 -11 -10.8 -9.6" stroke="#FF9AA5" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M-6 -3 H13.4" stroke="${gold}" stroke-width="1.2"/>
-    <path d="M-10 6.4 V10 M6 6.4 V10" stroke="${gold}" stroke-width="1.2"/><path d="M-17 10 H14 C18.6 10 20.4 7.6 20 5.2 C19.6 3.4 17.6 3.6 17.8 5.2" stroke="${gold}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
-}
-// Lichterkette: echtes Kabel (Kettenlinie), Fassungen, Glühbirnen, weiches Leuchten in 3 Gruppen (3 animierte Knoten)
-function festLichterkette(u, anf, ende, y0, s, nacht) {
-  const n = Math.max(2, Math.round((ende - anf) / (92 * s))); const w = (ende - anf) / n; const kabel = [], birnen = [], glanz = [[], [], []];
-  let d = `M${f1(anf)} ${f1(y0)}`; let idx = 0;
-  for (let i = 0; i < n; i++) {
-    const a = anf + i * w, b = a + w, sag = (17 + (i % 2) * 3) * s;
-    const c1 = [a + w * .28, y0 + sag * 1.33], c2 = [b - w * .28, y0 + sag * 1.33];
-    d += ` C${f1(c1[0])} ${f1(c1[1])} ${f1(c2[0])} ${f1(c2[1])} ${f1(b)} ${f1(y0)}`;
-    const P = (t) => { const m = 1 - t; return [m * m * m * a + 3 * m * m * t * c1[0] + 3 * m * t * t * c2[0] + t * t * t * b, m * m * m * y0 + 3 * m * m * t * c1[1] + 3 * m * t * t * c2[1] + t * t * t * y0]; };
-    for (const t of [.22, .41, .59, .78]) {
-      const [x, y] = P(t), [x2, y2] = P(t + .01); const tang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI; const c = idx % 4; const g = idx % 3; idx++;
-      const kipp = f1(tang * .55 + (zz(idx) - .5) * 14);
-      glanz[g].push(`<circle cx="${f1(x)}" cy="${f1(y + 8.5 * s)}" r="${f1((nacht ? 13 : 9) * s)}" fill="url(#${u}gl${c})"/>`);
-      birnen.push(`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${kipp}) scale(${f1(s * 1.22 * 100) / 100})"><rect x="-1.7" y="-.6" width="3.4" height="3.6" rx=".7" fill="${nacht ? '#4B6B57' : '#24402F'}"/><path d="M-1.7 .6 H1.7 M-1.7 1.8 H1.7" stroke="${nacht ? '#6F927C' : '#3E6450'}" stroke-width=".5"/>
-        <path d="M-2.3 3 C-3.4 5 -3.6 8.6 0 11.2 C3.6 8.6 3.4 5 2.3 3 Z" fill="url(#${u}bi${c})"/><ellipse cx="-1" cy="6" rx=".7" ry="1.6" fill="#fff" opacity=".8" transform="rotate(14 -1 6)"/></g>`);
-    }
-  }
-  kabel.push(`<path d="${d}" stroke="${nacht ? '#5E7D68' : '#24402F'}" stroke-width="${f1(1.7 * s)}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${nacht ? '#9FC0AA' : '#4E7A62'}" stroke-width="${f1(.5 * s)}" fill="none" transform="translate(0 ${f1(-.5 * s)})" opacity=".8"/>`);
-  return `<g class="fk">${glanz.map((g, i) => `<g class="fk-glanz fk${i}">${g.join('')}</g>`).join('')}${kabel.join('')}${birnen.join('')}</g>`;
-}
 // Schneehaube mit Volumen: Körper, Schattenkante, Glanz oben, Eiszapfen an den tiefsten Stellen
 function festHaube(u, x0, x1, y0, tiefe, s, nacht, seed, frei = [], topAmp = 0) {
   const pkte = []; let x = x0; let i = 0;
@@ -1038,290 +978,92 @@ function festHaube(u, x0, x1, y0, tiefe, s, nacht, seed, frei = [], topAmp = 0) 
   return `<path d="${d}" fill="#0B2A44" opacity="${nacht ? .35 : .12}" transform="translate(0 ${f1(2.4 * s)})"/><path d="${d}" fill="${kante}" transform="translate(0 ${f1(1.3 * s)})"/>${z}<path d="${d}" fill="url(#${u}schnee)"/>
     ${topAmp ? '' : `<path d="M${f1(x0)} ${f1(y0 - 1.2 * s)} H${f1(x1)}" stroke="#fff" stroke-width="${f1(1 * s)}" opacity=".9"/>`}`;
 }
-// Schneewehe (Ecke unten rechts): zwei Hügel, Schatten rechts unten, Glanz oben links, ein Funkeln
-function festWehe(W, H, s, nacht) {
-  const kante = nacht ? '#7F9BB8' : '#B5CFE2';
-  const a = `M${f1(W - 128 * s)} ${H} C${f1(W - 112 * s)} ${f1(H - 13 * s)} ${f1(W - 88 * s)} ${f1(H - 19 * s)} ${f1(W - 66 * s)} ${f1(H - 15 * s)} C${f1(W - 52 * s)} ${f1(H - 28 * s)} ${f1(W - 22 * s)} ${f1(H - 34 * s)} ${W} ${f1(H - 30 * s)} V${H} Z`;
-  return `<path d="${a}" fill="#0B2A44" opacity="${nacht ? .3 : .1}" transform="translate(${f1(-2 * s)} ${f1(-1 * s)})"/><path d="${a}" fill="${kante}"/><path d="${a}" fill="#fff" transform="translate(${f1(2 * s)} ${f1(2.6 * s)})"/>
-    <path d="M${f1(W - 112 * s)} ${f1(H - 8 * s)} C${f1(W - 96 * s)} ${f1(H - 15 * s)} ${f1(W - 82 * s)} ${f1(H - 16 * s)} ${f1(W - 70 * s)} ${f1(H - 13 * s)} M${f1(W - 58 * s)} ${f1(H - 22 * s)} C${f1(W - 44 * s)} ${f1(H - 30 * s)} ${f1(W - 26 * s)} ${f1(H - 31 * s)} ${f1(W - 12 * s)} ${f1(H - 28.5 * s)}" stroke="#fff" stroke-width="${f1(1.4 * s)}" fill="none" stroke-linecap="round" opacity=".95"/>
-    <path d="M${f1(W - 36 * s)} ${f1(H - 22 * s)} l${f1(.9 * s)} ${f1(2.2 * s)} ${f1(2.2 * s)} ${f1(.9 * s)} ${f1(-2.2 * s)} ${f1(.9 * s)} ${f1(-.9 * s)} ${f1(2.2 * s)} ${f1(-.9 * s)} ${f1(-2.2 * s)} ${f1(-2.2 * s)} ${f1(-.9 * s)} ${f1(2.2 * s)} ${f1(-.9 * s)}z" fill="${nacht ? '#FFE27A' : '#8FC3E6'}"/>`;
-}
-// Stern mit Strahlen (v5, über dem Ziel)
-function festStern(u, x, y, R, nacht) {
-  const strahl = (a, l, b) => `<path d="M0 ${-b} L${l} 0 L0 ${b} Z" transform="rotate(${a})" fill="url(#${u}strahl2)"/>`;
-  return `<g transform="translate(${f1(x)} ${f1(y)})"><circle class="halo" r="${f1(R * 2.3)}" fill="url(#${u}halo2)"/>
-    ${[0, 90, 180, 270].map((a) => strahl(a, R * 2.6, R * .13)).join('')}${[45, 135, 225, 315].map((a) => strahl(a, R * 1.5, R * .09)).join('')}
-    <path d="M0 ${-R} C${R * .14} ${-R * .3} ${R * .3} ${-R * .14} ${R} 0 C${R * .3} ${R * .14} ${R * .14} ${R * .3} 0 ${R} C${-R * .14} ${R * .3} ${-R * .3} ${R * .14} ${-R} 0 C${-R * .3} ${-R * .14} ${-R * .14} ${-R * .3} 0 ${-R} Z" fill="#FFE27A" stroke="${nacht ? '#FFF6CC' : '#9A6A08'}" stroke-width="${nacht ? .6 : 1}" stroke-linejoin="round"/>
-    <path d="M0 ${-R} C${R * .14} ${-R * .3} ${R * .3} ${-R * .14} ${R} 0 L0 0 Z M0 ${R} C${-R * .14} ${R * .3} ${-R * .3} ${R * .14} ${-R} 0 L0 0Z" fill="#F2B417"/>
-    <circle r="${f1(R * .28)}" fill="#FFFDF0"/></g>`;
-}
-// Nordlicht: weiche, mehrfarbige Bänder + feine Vorhang-Strahlen (ein Unschärfe-Filter, einmal gerechnet)
-function festNordlicht(u, W, H, s, nacht) {
-  const op = nacht ? 1 : .8; const c = nacht ? ['#3DFFB0', '#2DD4E6', '#A78BFA', '#F472B6'] : ['#10B981', '#0EA5C6', '#8B5CF6', '#EC4899'];
-  const band = (y, a, f, o) => `<path d="M${-20} ${f1(y * H)} C${f1(W * .2)} ${f1((y + a) * H)} ${f1(W * .38)} ${f1((y - a * .6) * H)} ${f1(W * .58)} ${f1((y + a * .4) * H)} S${f1(W * .9)} ${f1((y - a) * H)} ${W + 20} ${f1((y + a * .2) * H)} L${W + 20} ${f1((y + a * .2) * H - 26 * s)} C${f1(W * .85)} ${f1((y - a) * H - 30 * s)} ${f1(W * .6)} ${f1((y + a * .4) * H - 34 * s)} ${f1(W * .4)} ${f1((y - a * .6) * H - 24 * s)} S${f1(W * .1)} ${f1((y + a) * H - 30 * s)} -20 ${f1(y * H - 22 * s)} Z" fill="${f}" opacity="${o}"/>`;
-  const strahlen = Array.from({ length: Math.round(W / (9 * s)) }, (_, i) => { const x = i * 9 * s + zz(i) * 4 * s; const l = (20 + zz(i + 40) * 26) * s; return `<rect x="${f1(x)}" y="${f1(.03 * H)}" width="${f1(1.6 * s)}" height="${f1(l)}" fill="${c[i % 2]}" opacity="${f1(.25 + zz(i + 80) * .35)}"/>`; }).join('');
-  return `<g mask="url(#${u}nlm)" opacity="${op}"><g class="nordlicht" filter="url(#${u}nlb)">${band(.1, .04, c[0], .85)}${band(.075, .05, c[1], .55)}${band(.05, .03, c[2], .6)}${band(.035, .025, c[3], .3)}</g><g filter="url(#${u}nlb2)" opacity=".8">${strahlen}</g></g>`;
-}
-
-// 6.12.: Nikolaus-Stiefel mit Goldtalern und Zuckerstange
-function festStiefel(x, y, s) {
-  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})"><ellipse cx="6" cy="1" rx="12" ry="2" fill="#000" opacity=".15"/>
-    <path d="M2.2 -14 C1 -20 2 -24 3.4 -27 L4.6 -26 C3.6 -23 3 -20 4 -14Z" fill="#fff"/><path d="M2.2 -27 C2 -30 5.6 -31 6 -28" stroke="#E5243B" stroke-width="2" fill="none" stroke-linecap="round"/>
-    ${[[5, -19, '#FFC94A'], [9.6, -18, '#FFD86B'], [7.4, -21.6, '#F2B417']].map(([cx, cy, f]) => `<ellipse cx="${cx}" cy="${cy}" rx="3" ry="2.6" fill="${f}"/><ellipse cx="${cx}" cy="${cy}" rx="1.8" ry="1.5" fill="none" stroke="#C98A0A" stroke-width=".5"/><path d="M${cx - 1.6} ${cy - 1.2} q1 -1 2 -.6" stroke="#FFF6CC" stroke-width=".6" fill="none"/>`).join('')}
-    <path d="M0 -14 H13 V-4 L19.6 -2.6 C23 -1.8 23.4 1.6 20 1.6 H0Z" fill="#E5243B"/><path d="M13 -14 V-4 L19.6 -2.6 C23 -1.8 23.4 1.6 20 1.6 H11 C14 1 15 -1 10 -4 V-14Z" fill="#B3122B"/>
-    <path d="M1 -12.5 V-2" stroke="#FF8A95" stroke-width="1" stroke-linecap="round" opacity=".8"/>
-    <rect x="-1.4" y="-17.2" width="16" height="4.6" rx="2.3" fill="#fff"/><path d="M0 -13.4 H13.4" stroke="#C7D3E3" stroke-width="1" stroke-linecap="round"/></g>`;
-}
-// 31.12.: drei Feuerwerks-Bouquets neben dem Ziel (verjüngte Strahlen, heller Kern, fallende Funken)
-function festFeuerwerk(orte) {
-  const farben = [['#FFC94A', '#FFF3D1'], ['#FF5A5F', '#FFD0D2'], ['#3DDC84', '#D7FBE7']];
-  return orte.map(([bx, by, r], i) => [bx, by, farben[i % 3], r]).map(([bx, by, [f, h], r], i) => `<path d="M${f1(bx + 6)} ${f1(by + r * 2.6)} Q${f1(bx + 3)} ${f1(by + r * 1.4)} ${f1(bx)} ${f1(by + r * .3)}" stroke="${h}" stroke-width="1" fill="none" stroke-dasharray="1 2.4" opacity=".7"/><g transform="translate(${f1(bx)} ${f1(by)})"><g class="feuerwerk f${i}"><circle r="${r * .5}" fill="${h}" opacity=".35"/>
-    ${Array.from({ length: 14 }, (_, j) => { const a = j / 14 * 360 + i * 9; const l = r * (j % 2 ? .78 : 1); return `<path d="M0 -.7 L${l} 0 L0 .7Z" transform="rotate(${a}) translate(${r * .22} 0)" fill="${f}"/><circle cx="${f1(Math.cos(a * Math.PI / 180) * (l + r * .38))}" cy="${f1(Math.sin(a * Math.PI / 180) * (l + r * .38))}" r=".9" fill="${h}"/>`; }).join('')}
-    <circle r="2" fill="#fff"/>${[[-3, r + 4], [4, r + 7], [-6, r + 10]].map(([fx2, fy2], q) => `<circle cx="${fx2}" cy="${fy2}" r="${.8 - q * .15}" fill="${f}" opacity="${.8 - q * .2}"/>`).join('')}</g></g>`).join(''); // App: Verschiebung außen, Animation (transform) innen
-}
-// ================= Reisekarte: Weihnachts-Ebene „Winternacht“ (Entwurf 2, Variante v5) =================
-// Drei Ebenen, alle pointer-events none und aria-hidden (fangen keine Tipps ab):
-//  unter – Tönung, Frost-Rand, Nordlicht: in der Karten-SVG zwischen Ländern und Routen, fest am Kartenrand (Transformation folgt dem Ausschnitt, setzeVb)
-//  oben  – Mützen/Schneehäubchen, Stern über „gerade dran“, Tannen/Pakete, Stiefel (6.12.), Feuerwerk (31.12.): nach den Pins, bewegt sich mit der Karte
-//  rand  – Lichterkette (zwischen Sonne und Zoom-Knöpfen), Schneehaube mit Eiszapfen, Schneewehe, Schnee (Canvas) und Schlitten: fest über dem Kartenbild
-// Bewegung: 3 Lampen-Gruppen + Nordlicht + Stern-Halo (CSS) und EINE rAF-Schleife (Schnee + Schlitten); „Bewegung reduzieren“ → alles still; Hintergrund-Tab → keine Zeichenarbeit.
+// ================= Reisekarte: Rahmenschmuck (Zusatz „Rahmenschmuck“, nach Urteil 1261) =================
+// Die Weihnachts-Dekoration hängt FEST am Rahmen der Karte (.rk-rahmen) und bewegt sich beim Ziehen und Zoomen NICHT mit: EIN stehendes SVG in
+// .rk-fest-rand (pointer-events none, aria-hidden, außerhalb des gezoomten Karteninhalts). Oben ein Tannenzweig-Gehänge im Stil der Kalender-Tafel
+// (Tannengrün, Gold, Lichter in fester Folge Gold · Rot · Warmweiß · Grün) mit leichter Schneekante und Eiszapfen, an den Enden Zweigbüschel mit
+// Goldstern, oben ein ruhiger Lichtschein statt Nordlicht, alles in einem Streifen oben (die Karte „Gerade dran“ trägt ihre Schneehaube). Keine Animation, keine Schleife, keine Messung:
+// neu gezeichnet wird nur, wenn sich Größe oder Lage von Regel-Universum, Zoom-Knöpfen, Quellenzeile oder „Gerade dran“ ändern (Schlüssel in lernen.js).
+// Gespart werden die Flächen der Zoom-Knöpfe, des Regel-Universums und der Quellenzeile (Maske), Pins und Knöpfe bleiben frei bedienbar.
+// Mützen auf den Flaggen-Pins gibt es nicht mehr (sie bräuchten eine eigene, mitlaufende Ebene); die Schneehaube auf „Gerade dran“ und die Mütze am
+// Jugendwort-Schild bleiben (CSS am Kartenrahmen, nur bei neuer Lage gemessen).
 const FEST_SVG = 'http://www.w3.org/2000/svg';
-const hashZahl = (t) => { let h = 7; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 100003; return h; };
 const datenUrl = (svg) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-function festUnterZeichnen(fest, W, H, s, nacht) {
-  // Tönung, Frost-Rand und Nordlicht als EIN gerastertes Bild (Unschärfe-Filter und Verläufe nur einmal gerechnet; beim Ziehen nur ein Bild je Frame)
-  const u = 'rkfu';
-  const svg = `<svg xmlns="${FEST_SVG}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><filter id="${u}nlb" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="${f1(7 * s)}"/></filter><filter id="${u}nlb2" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="${f1(1.6 * s)}"/></filter>
-    <radialGradient id="${u}frost" cx=".5" cy=".55" r=".75"><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${nacht ? '#9CC8FF' : '#FFFFFF'}" stop-opacity="${nacht ? .3 : .8}"/></radialGradient>
-    <linearGradient id="${u}nlmaske" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".2" stop-color="#fff" stop-opacity=".15"/><stop offset=".42" stop-color="#fff" stop-opacity="1"/><stop offset=".9" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
-    <mask id="${u}nlm"><rect width="${W}" height="${H * .36}" fill="url(#${u}nlmaske)"/></mask></defs>
-    <rect width="${W}" height="${H}" fill="${nacht ? '#3D6FD6' : '#8DB8E6'}" opacity="${nacht ? .18 : .26}"/><rect width="${W}" height="${H}" fill="url(#${u}frost)"/>
-    <g opacity="${nacht ? 1 : .8}">${festNordlicht(u, W, H, s, nacht)}</g></svg>`;
-  fest.unter.innerHTML = `<rect x="-60" y="-60" width="${W + 120}" height="${H + 120}" fill="${nacht ? '#3D6FD6' : '#8DB8E6'}" opacity="${nacht ? .18 : .26}"/><image class="rkf-unter-bild" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`;
-  const bild = new Image(); const nr = (fest.nlNr = (fest.nlNr || 0) + 1);
-  bild.onload = () => { if (fest.nlNr !== nr) return; try { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(bild, 0, 0);
-    const img = fest.unter.querySelector('image.rkf-unter-bild'); img?.setAttribute('href', c.toDataURL('image/png')); fest.unter.querySelector('rect')?.remove(); } catch { /* nur Tönung */ } };
-  bild.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+// Tannenzweig-Bogen von a nach b (durchhängend um sag): dunkler Ast, Nadeln in zwei Grüntönen, ein Hauch Schnee obenauf
+function festZweigBogen(a, b, y0, sag, s, nacht, i) {
+  const m = (a + b) / 2; const d = `M${f1(a)} ${f1(y0)} Q${f1(m)} ${f1(y0 + sag * 2)} ${f1(b)} ${f1(y0)}`;
+  const P = (t) => [(1 - t) * (1 - t) * a + 2 * (1 - t) * t * m + t * t * b, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * y0];
+  const nadeln = []; const n = Math.max(6, Math.round((b - a) / (7 * s)));
+  for (let k = 0; k <= n; k++) { const t = k / n; const [x, y] = P(t); const [x2, y2] = P(Math.min(1, t + .02)); const w = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI;
+    const l = (8 + zz(i * 31 + k) * 3) * s; const f = k % 2 ? (nacht ? '#2F7A55' : '#2E7A55') : (nacht ? '#3E9466' : '#3A8C61');
+    nadeln.push(`<path d="M0 0 L${f1(-l * .55)} ${f1(-l)} M0 0 L${f1(l * .55)} ${f1(-l)} M0 0 L${f1(-l * .7)} ${f1(l * .55)} M0 0 L${f1(l * .7)} ${f1(l * .55)}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(w)})" stroke="${f}" stroke-width="${f1(1.7 * s)}" stroke-linecap="round"/>`); }
+  return `<path d="${d}" stroke="${nacht ? '#174A33' : '#1D5A3F'}" stroke-width="${f1(9 * s)}" fill="none" stroke-linecap="round"/>${nadeln.join('')}
+    <path d="${d}" stroke="#fff" stroke-width="${f1(2 * s)}" fill="none" stroke-linecap="round" stroke-dasharray="${f1(5 * s)} ${f1(9 * s)}" opacity="${nacht ? .55 : .75}" transform="translate(0 ${f1(-3.2 * s)})"/>`;
 }
-function festRandZeichnen(fest, L, s, nacht) {
-  const { W, H } = L; const u = 'rkfr'; const g = [];
-  const uni = L.uni && L.uni[1] < 60 ? L.uni : null; const zoom = L.zoom;
-  const zapfFrei = [uni ? [uni[0] - 6, uni[0] + uni[2] + 6] : null, zoom ? [zoom[0] - 6, zoom[0] + zoom[2] + 6] : null].filter(Boolean);
-  const anf = uni ? uni[0] + uni[2] + 4 * s : 12, ende = zoom ? zoom[0] - 8 * s : W - 12;
-  if (ende - anf > 70 * s) g.push(festLichterkette(u, anf, ende, 5 * s, s, nacht)); // Lichterkette nur zwischen Sonne und Zoom-Knöpfen
-  g.push(festHaube(u, -4, W + 4, 7 * s, 8, s, nacht, 3, zapfFrei));
-  g.push(`<g transform="translate(0 ${-Math.max(0, L.unten)})">${festWehe(W, H, s, nacht)}</g>`); // Wehe unten rechts, über der Schwebekarte
-  const tag24 = L.tag.getMonth() === 11 && L.tag.getDate() === 24;
-  if (tag24) { const d = `M${f1(-70 * s)} ${f1(H * .64)} C${f1(W * .25)} ${f1(H * .2)} ${f1(W * .7)} ${f1(H * .12)} ${f1(W + 80 * s)} ${f1(H * .36)}`;
-    g.push(`<path id="rkf-weltbahn" d="${d}" fill="none" stroke="none"/><path d="${d}" fill="none" stroke="#FFD23F" stroke-width="${f1(2.2 * s)}" stroke-dasharray="${f1(.1 * s)} ${f1(9 * s)}" stroke-linecap="round" opacity=".95"/><path d="${d}" fill="none" stroke="#FFF3D1" stroke-width="${f1(1.2 * s)}" stroke-dasharray="${f1(.1 * s)} ${f1(23 * s)}" stroke-dashoffset="${f1(5 * s)}" stroke-linecap="round"/>`); }
-
-  const sk = (tag24 ? 1.9 : 1.15) * s; const sb = Math.round(110 * sk), sh = Math.round(46 * sk); // Schlitten als eigenes kleines SVG (per CSS-transform bewegt – kein Neuzeichnen der Ebene)
-  const mask = `<mask id="${u}frei" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="#fff"/>${zoom ? `<rect x="${zoom[0]}" y="${zoom[1]}" width="${zoom[2]}" height="${zoom[3]}" rx="12" fill="#000"/>` : ''}${uni ? `<circle cx="${uni[0] + uni[2] / 2}" cy="${uni[1] + 29}" r="30" fill="#000"/>` : ''}</mask>`;
-  const dpr = Math.min(2, window.devicePixelRatio || 1); fest.dpr = dpr;
-  // Qualitätsstufe „still“ (Urteil 1230 c): nur EINE stehende Ebene – keine Schnee-Leinwand, keine Leucht-Ebenen, kein Schlitten (weniger Ebenen zum Zusammensetzen beim Ziehen)
-  const sparsam = festQualitaet() === 'still' && !lernWenigBewegung();
-  fest.rand.innerHTML = (sparsam ? '' : `<canvas class="rkf-schnee" width="${Math.round(W * dpr)}" height="${Math.round(H * dpr)}"></canvas>`) + `<svg class="rkf-statisch" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${festDefs(u, nacht)}${mask}</defs><g mask="url(#${u}frei)">${g.join('')}</g></svg>`
-    + '<svg class="rkf-bahn-svg" width="1" height="1" aria-hidden="true"><path id="rkf-bahn" d="" fill="none" stroke="none"/></svg>' // Bahn unsichtbar: Ändern zeichnet nichts neu
-    + (sparsam ? '' : `<svg class="rkf-schlitten" viewBox="${-sb} ${-sh} ${2 * sb} ${2 * sh}" width="${2 * sb}" height="${2 * sh}" style="display:none">${festSchlitten(nacht, sk)}</svg>`);
-  fest.schlittenMass = [sb, sh];
-  // Lampen-Leuchten: drei eigene SVG-Ebenen (nur Deckkraft animiert – der Rest der Ebene wird nicht neu gezeichnet)
-  const st = fest.rand.querySelector('svg.rkf-statisch');
-  if (!sparsam) st.querySelectorAll('g.fk-glanz').forEach((gl) => { const w = document.createElementNS(FEST_SVG, 'svg'); w.setAttribute('viewBox', `0 0 ${W} ${H}`); w.setAttribute('width', W); w.setAttribute('height', H);
-    w.setAttribute('class', gl.getAttribute('class') + ' rkf-glanz'); gl.removeAttribute('class'); w.append(gl); fest.rand.append(w); });
-  fest.bahnTag24 = tag24;
+// Lichter am Bogen (fest, ohne Animation): weicher Schein + Birne mit Glanzpunkt, Farbe aus der festen Folge
+function festLampen(a, b, y0, sag, s, nacht, start) {
+  const m = (a + b) / 2; const P = (t) => [(1 - t) * (1 - t) * a + 2 * (1 - t) * t * m + t * t * b, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * y0];
+  return [.25, .5, .75].map((t, j) => { const [x, y] = P(t); const c = FEST_LICHT[(start + j) % 4];
+    return `<circle cx="${f1(x)}" cy="${f1(y + 4 * s)}" r="${f1((nacht ? 10 : 7.5) * s)}" fill="${c}" opacity="${nacht ? .3 : .2}"/><circle cx="${f1(x)}" cy="${f1(y + 5 * s)}" r="${f1(3.6 * s)}" fill="${c}" stroke="${dunkler(c, .35)}" stroke-width="${f1(.6 * s)}"/><circle cx="${f1(x - 1 * s)}" cy="${f1(y + 3 * s)}" r="${f1(.9 * s)}" fill="#fff" opacity=".85"/>`; }).join('');
 }
-// Mützen-Regel (grafik-bericht.md): nur große Pins (Kopfradius ≥ 12) bekommen eine Mütze; kleine und bedrängte Pins ein Schneehäubchen; die Mütze weicht
-// Beschriftungen und Kartenknöpfen aus (kleiner bis 80 %, dann nur Häubchen); am Pin „gerade dran“ sitzt der Stern statt der Mütze.
-function festObenZeichnen(fest, L, s, nacht) {
-  const { pins, belegt = [], koepfe = [] } = L; const o = []; const k = L.k;
-  const namen = belegt.filter((b) => !koepfe.includes(b)); const zoom = L.zoom;
-  const trifft = (pts) => pts.some(([px, py]) => namen.some(([x0, y0, x1, y1]) => px > x0 && px < x1 && py > y0 && py < y1) || (zoom && px > zoom[0] - 2 && px < zoom[0] + zoom[2] + 2 && py > zoom[1] - 2 && py < zoom[1] + zoom[3] + 2));
-  const huelle = (x, y, r, rot, kk) => [[-14.6, -19.4], [-.6, -24.6], [7.4, -9.6], [-8, -8], [-18, -19.4], [-14.6, -23]].map(([a, b]) => { const c = Math.cos(rot * Math.PI / 180), sn = Math.sin(rot * Math.PI / 180); const q = (r / 10) * kk; return [x + (a * c - b * sn) * q, y + (a * sn + b * c) * q]; });
-  const frei = (b) => !belegt.some((x) => !(b[2] < x[0] || b[0] > x[2] || b[3] < x[1] || b[1] > x[3])) && b[0] > 0 && b[1] > 0 && b[2] < L.W && b[3] < L.H - (L.unten || 0);
-  // Feinschliff: Mützen und Häubchen weichen der Quellenzeile, dem Jugendwort-Schild und der Karte „Gerade dran“ aus (Rechtecke, nicht nur Eckpunkte)
-  const sperr = [L.quelle, L.jw].filter(Boolean).map(([x, y, w, h]) => [x - 2, y - 2, x + w + 2, y + h + 2]).concat(L.unten > 0 ? [[-1e4, L.H - L.unten, 1e4, 1e4]] : []);
-  const stoesst = (b) => sperr.some((x) => !(b[2] < x[0] || b[0] > x[2] || b[3] < x[1] || b[1] > x[3]));
-  const kasten = (pts) => [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))];
-  const hbKasten = (p) => { const q = p.r / 10; return [p.x - 11.5 * q, p.y - 12.5 * q, p.x + 11.5 * q, p.y - 3 * q]; };
-  const use = (id, x, y, rot, sk) => `<use href="#${id}" transform="translate(${f1(x)} ${f1(y)})${rot ? ` rotate(${f1(rot)})` : ''} scale(${f1(sk * 100) / 100})"/>`;
-  let mz = 0, hb = 0; const dranPin = pins.find((p) => p.dran);
-  const haeubchen = (p) => { if (stoesst(hbKasten(p))) return; o.push(use('rkf-hb', p.x, p.y, 0, p.r / 10)); hb++; };
-  for (const p of pins) {
-    if (p.r < 12) { haeubchen(p); continue; }
-    if (p === dranPin) continue; // Stern statt Mütze
-    const bedraengt = pins.some((q) => q !== p && Math.abs(q.x - p.x) < p.r * 1.7 && p.y - q.y > 0 && p.y - q.y < p.r * 2.9);
-    if (bedraengt) { haeubchen(p); continue; }
-    const seed = hashZahl(p.id || `${p.spitze?.[0]}`) / 997;
-    let rot = p.abz ? -24 - zz(seed) * 8 : -6 - zz(seed + 3) * 18; let kk = 1.04, ok = false;
-    const geht = (r0, k0) => { const h = huelle(p.x, p.y, p.r, r0, k0); return !trifft(h) && !stoesst(kasten(h)); };
-    for (const k0 of [1.04, .92, .8]) { if (geht(rot, k0)) { kk = k0; ok = true; break; } if (geht(rot - 10, k0)) { kk = k0; rot -= 10; ok = true; break; } }
-    if (!ok) { haeubchen(p); continue; }
-    o.push(use('rkf-mu', p.x, p.y, rot, (p.r / 10) * kk)); mz++;
-    belegt.push(kasten(huelle(p.x, p.y, p.r, rot, kk)));
-  }
-  fest.zahl = { muetzen: mz, haeubchen: hb };
-  // Tannen und Pakete an gelandeten Ländern, nur auf freien Plätzen (höchstens 6)
-  let deko = 0; const paketF = [['#E5243B', '#FFC94A'], ['#7B1E6E', '#FFF3D1'], ['#0E9F6E', '#FFC94A']];
-  for (const p of pins.filter((x) => x.gelandet)) { if (deko >= 6) break;
-    for (const [dx, dy] of [[p.r + 8, 2], [-p.r - 8, 2], [p.r + 10, 16]]) { const x = p.spitze[0] + dx, y = p.spitze[1] + dy; const b = [x - 9, y - 22, x + 9, y + 2];
-      if (frei(b)) { belegt.push(b); o.push(deko % 2 ? festPaket(x, y, ...paketF[deko % 3], s * .78) : festTanne(x, y, s * .82)); deko++; break; } } }
-  // Stern über dem Ziel (v5), weicher Lichtkegel zum Pin
-  const ziel = dranPin ? [dranPin.x, dranPin.y, dranPin.r] : L.hier ? [L.hier[0], L.hier[1], 6] : null;
-  if (ziel) { const [x0, y0, r0] = ziel; const R = 13 * s; const sy = y0 - r0 - 26 * s;
-    o.push(`<path d="M${f1(x0 - 5 * s)} ${f1(sy + 6 * s)} L${f1(x0 - r0 * .7)} ${f1(y0 - r0 * .4)} L${f1(x0 + r0 * .7)} ${f1(y0 - r0 * .4)} L${f1(x0 + 5 * s)} ${f1(sy + 6 * s)} Z" fill="url(#rkfkegelL)"/>`, festStern('rkf', x0, sy, R, nacht));
-    belegt.push([x0 - R * 1.5, sy - R * 1.5, x0 + R * 1.5, sy + R * 1.5]); }
-  // Tages-Sonderfälle: 6.12. Stiefel, 31.12. Feuerwerk – nur auf freien Flächen neben dem Ziel
-  const m = L.tag.getMonth(), d = L.tag.getDate();
-  if (ziel && m === 11 && d === 6) { const [x0, y0] = ziel;
-    for (const [dx, dy] of [[34, 26], [-58, 26], [40, -10], [-64, -8], [20, 52], [-40, 54]]) { const x = x0 + dx * s, y = y0 + dy * s; const b = [x - 4, y - 36 * s, x + 30 * s, y + 4];
-      if (frei(b)) { belegt.push(b); o.push(festStiefel(x, y, s * 1.25)); fest.sonder = 'stiefel'; break; } } }
-  if (ziel && m === 11 && d === 31) { const [x0, y0] = ziel; const dicht = (cx, cy) => pins.filter((p) => Math.hypot(p.x - cx, p.y - cy) < 80).length;
-    const kand = [[-110, 40], [110, 40], [-100, -70], [100, -70], [0, 110], [-150, 0], [150, 0]].map(([dx, dy]) => [x0 + dx * s, y0 + dy * s]).filter(([cx, cy]) => cx > 30 && cy > 40 && cx < L.W - 30 && cy < L.H - (L.unten || 0) - 30)
-      .sort((a, b) => dicht(...a) - dicht(...b));
-    const ort = kand.find(([cx, cy]) => frei([cx - 22 * s, cy - 22 * s, cx + 22 * s, cy + 22 * s])) || kand[0];
-    if (ort) { const [cx, cy] = ort; const seite = cx < x0 ? -1 : 1; o.push(festFeuerwerk([[cx, cy, 18 * s], [cx + seite * 50 * s, cy + 16 * s, 14 * s], [cx + seite * 86 * s, cy + 42 * s, 11 * s]])); fest.sonder = 'feuerwerk'; } }
-  return o.join('');
+// Goldene Schleife an den Aufhängepunkten
+const festSchleife = (x, y, s) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(s * 100) / 100})"><path d="M0 0 C-5 -6 -11 -4 -10 1 C-9 5 -4 4 0 1 Z M0 0 C5 -6 11 -4 10 1 C9 5 4 4 0 1 Z" fill="#E7B53C" stroke="#9A6B12" stroke-width=".7"/>
+  <path d="M-1 1 L-4 9 M1 1 L4 9" stroke="#E7B53C" stroke-width="2.2" stroke-linecap="round"/><circle r="2.2" fill="#FFD86B" stroke="#9A6B12" stroke-width=".6"/></g>`;
+// Zweigbüschel mit kleinem Goldstern (an den Enden des Gehänges; in einer freien Ecke liegt es in der Ecke)
+function festBuesche(x, y, s, nacht, rechts) {
+  const sp = rechts ? -1 : 1; const z = [];
+  // kurze Zweige im Fächer, jeder mit Nadelpaaren (wie das Gehänge), dunkler Ast darunter
+  for (const [w, l] of [[-34, 22], [-12, 28], [10, 24], [32, 17], [54, 12]]) { const a = (w * sp) * Math.PI / 180; const dx = Math.cos(a) * sp, dy = Math.sin(a) * .75;
+    const x1 = x + dx * l * s, y1 = y + dy * l * s + 4 * s; const nd = [];
+    for (let k = 1; k * 3.6 < l; k++) { const px = x + dx * k * 3.6 * s, py = y + dy * k * 3.6 * s + 4 * s * (k * 3.6 / l); const nl = (5.5 - k * .15) * s; const wn = Math.atan2(dy, dx);
+      for (const o of [-.95, .95]) nd.push(`M${f1(px)} ${f1(py)} l${f1(Math.cos(wn + o) * nl)} ${f1(Math.sin(wn + o) * nl)}`); }
+    z.push(`<path d="M${f1(x)} ${f1(y)} L${f1(x1)} ${f1(y1)}" stroke="${nacht ? '#174A33' : '#1D5A3F'}" stroke-width="${f1(3 * s)}" stroke-linecap="round"/><path d="${nd.join(' ')}" stroke="${(w / 2) % 2 ? (nacht ? '#3E9466' : '#3A8C61') : (nacht ? '#2F7A55' : '#2E7A55')}" stroke-width="${f1(1.6 * s)}" stroke-linecap="round"/>`); }
+  const R = 7.5 * s; const st = (cx, cy) => { let d = ''; for (let i = 0; i < 10; i++) { const a = (i * 36 - 90) * Math.PI / 180; const r = i % 2 ? R * .45 : R; d += (i ? 'L' : 'M') + f1(cx + Math.cos(a) * r) + ' ' + f1(cy + Math.sin(a) * r); } return d + 'Z'; };
+  const sx = x + 10 * s * sp, sy = y + 13 * s;
+  return `<g>${z.join('')}<circle cx="${f1(x + 2 * s * sp)}" cy="${f1(y + 8 * s)}" r="${f1(3.2 * s)}" fill="#E5243B" stroke="#8E1022" stroke-width="${f1(.6 * s)}"/><circle cx="${f1(x - 3 * s * sp)}" cy="${f1(y + 11 * s)}" r="${f1(2.6 * s)}" fill="#E5243B" stroke="#8E1022" stroke-width="${f1(.6 * s)}"/>
+    <path d="${st(sx, sy)}" fill="#FFD23F" stroke="#B8860B" stroke-width="${f1(.8 * s)}" stroke-linejoin="round"/><circle cx="${f1(sx)}" cy="${f1(sy)}" r="${f1(1.4 * s)}" fill="#FFF6C8"/></g>`;
 }
-function festDefsOben(nacht) {
-  return `<defs>${festDefs('rkf', nacht)}<radialGradient id="rkfhalo2"><stop offset="0" stop-color="#FFE27A" stop-opacity="${nacht ? .75 : .6}"/><stop offset=".4" stop-color="#FFD23F" stop-opacity="${nacht ? .25 : .18}"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient>
-    <linearGradient id="rkfstrahl2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6CC"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></linearGradient>
-    <linearGradient id="rkfkegelL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A" stop-opacity=".55"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></linearGradient>
-    <g id="rkf-mu">${festMuetze('rkf', 0, 0, 10, 0, 1, nacht)}</g><g id="rkf-hb">${festHaeubchen(0, 0, 10, nacht)}</g></defs>`;
-}
-// Eine gemeinsame Schleife für Schnee (Canvas, 3 Tiefen) und Schlitten. Läuft nur, solange die Karte im Dokument und die Seite sichtbar ist.
-function festLaufStarten(fest, L, s, nacht) {
-  festLaufStop(fest);
-  const c = fest.rand.querySelector('canvas.rkf-schnee'); const ctx = c?.getContext('2d'); if (!ctx) return;
-  if (festStill()) { ctx.clearRect(0, 0, c.width, c.height); return; } // Bewegung reduzieren bzw. Qualitätsstufe „still“: kein Schnee, kein Schlitten
-  const W2 = c.width, H2 = c.height; const dp = fest.dpr || 1; const s2 = s * dp; let sd = 11; const zf = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const sprite = (r, weich) => { const q = document.createElement('canvas'); const d = Math.ceil(r * 2 + 6); q.width = q.height = d; const x = q.getContext('2d'); const m = d / 2;
-    const gr = x.createRadialGradient(m, m, 0, m, m, r + (weich ? 2 : .6)); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(weich ? .25 : .7, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    if (!nacht) { x.beginPath(); x.arc(m, m + .6, r + .3, 0, 7); x.fillStyle = weich ? 'rgba(70,110,150,.18)' : 'rgba(70,110,150,.42)'; x.fill(); }
-    x.fillStyle = gr; x.beginPath(); x.arc(m, m, r + (weich ? 2 : .6), 0, 7); x.fill(); return q; };
-  const breit = L.W >= 700;
-  const T = [{ n: breit ? 70 : 34, r: [.9, 1.5], v: [.22, .38], a: nacht ? .7 : .85, weich: false }, { n: breit ? 30 : 15, r: [1.9, 2.6], v: [.5, .7], a: .95, weich: false }, { n: breit ? 9 : 5, r: [4.2, 6], v: [1, 1.3], a: nacht ? .6 : .75, weich: true }];
-  const fl = []; T.forEach((l, li) => { for (let i = 0; i < l.n; i++) { const r = (l.r[0] + zf() * (l.r[1] - l.r[0])) * s2; fl.push({ x: zf() * W2, y: zf() * H2, r, v: (l.v[0] + zf() * (l.v[1] - l.v[0])) * s2 * .5, p: zf() * 6, a: l.a, sp: sprite(r, l.weich), li }); } });
-  const fz = [L.uni, L.zoom, L.quelle].filter(Boolean).map(([x, y, w, h]) => [x * dp, y * dp, w * dp, h * dp]);
-  const male = () => { ctx.clearRect(0, 0, W2, H2); for (const p of fl) { if (fz.some(([x, y, w, h]) => p.x > x - 6 && p.x < x + w + 6 && p.y > y - 6 && p.y < y + h + 6)) continue; ctx.globalAlpha = p.a; ctx.drawImage(p.sp, p.x - p.sp.width / 2, p.y - p.sp.height / 2); } ctx.globalAlpha = 1; };
-  const g = fest.rand.querySelector('.rkf-schlitten');
-  const pfad = () => fest.rand.querySelector(fest.bahnTag24 ? '#rkf-weltbahn' : '#rkf-bahn');
-  const setze = (t) => { const pf = pfad(); const PL = pf?.getTotalLength?.() || 0; if (!PL) { g.style.display = 'none'; return; }
-    const p = pf.getPointAtLength(PL * t), q = pf.getPointAtLength(Math.min(PL, PL * t + 2)); let r = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI; const flip = q.x < p.x; if (flip) r += 180; if (r > 180) r -= 360; r = Math.max(-16, Math.min(16, r));
-    const [sb, sh] = fest.schlittenMass || [110, 46]; g.style.display = ''; g.style.transform = `translate(${f1(p.x - sb)}px, ${f1(p.y - 8 - sh)}px) rotate(${f1(r)}deg)${flip ? ' scaleX(-1)' : ''}`; };
-  // 24.12.: einmal am Tag (localStorage). Wird die Ebene während des Flugs neu aufgebaut (Größe, Quellenzeile, Höhe „Gerade dran“ ändern sich, z. B. wenn das
-  // Jugendwort-Schild nachlädt), fliegt der Schlitten weiter – früher galt der Neuaufbau als „heute schon geflogen“ und der Schlitten verschwand mitten im Flug.
-  let einmal24 = false, start24 = null;
-  if (fest.bahnTag24) { const schl = 'lern.fest.24'; const heute = lernAdventTag(L.tag);
-    if (fest.flug24?.tag === heute) { einmal24 = true; start24 = fest.flug24.start; }
-    else { try { einmal24 = localStorage.getItem(schl) !== heute; localStorage.setItem(schl, heute); } catch { einmal24 = true; } if (einmal24) { start24 = performance.now(); fest.flug24 = { tag: heute, start: start24 }; } } }
-  const dauer = fest.bahnTag24 ? 7000 : 6000, pause = fest.bahnTag24 ? 1e9 : 8000; const t0 = start24 ?? (performance.now() - (fest.bahnTag24 ? 0 : dauer + pause - 1500));
-  const lauf = (t) => {
-    if (!document.body.contains(fest.rand)) { festLaufStop(fest); return; }
-    // Karte wird gezogen/gezoomt: Schnee und Schlitten pausieren – Urteil 1219/8: KEIN weiteres rAF je Bild, sondern ein Wecker nach der Ruhezeit
-    if (t < (fest.ruheBis || 0)) { fest.lauf = 0; clearTimeout(fest.ruheT); fest.ruheT = setTimeout(() => { fest.ruheT = 0; if (!fest.lauf && !document.hidden && document.body.contains(fest.rand)) fest.lauf = requestAnimationFrame(lauf); }, Math.max(16, fest.ruheBis - performance.now() + 4)); return; }
-    festMessen(fest);
-    for (const p of fl) { p.y += p.v; p.x += Math.sin((p.y / s2 + p.p * 40) / 40) * .18 * (p.li + 1); if (p.y > H2 + 12) { p.y = -12; p.x = zf() * W2; } } male();
-    if (g) { const x = (t - t0) % (dauer + pause); if ((fest.bahnTag24 && (!einmal24 || t - t0 > dauer)) || x > dauer) g.style.display = 'none'; else setze(x / dauer); }
-    fest.lauf = requestAnimationFrame(lauf);
-  };
-  fest.sicht = () => { if (document.hidden) { cancelAnimationFrame(fest.lauf); fest.lauf = 0; } else if (!fest.lauf && document.body.contains(fest.rand)) fest.lauf = requestAnimationFrame(lauf); };
-  document.addEventListener('visibilitychange', fest.sicht);
-  if (!document.hidden) fest.lauf = requestAnimationFrame(lauf); // Hintergrund-Tab: keine Zeichenarbeit
-}
-function festLaufStop(fest) { if (fest.lauf) cancelAnimationFrame(fest.lauf); fest.lauf = 0; clearTimeout(fest.ruheT); fest.ruheT = 0; if (fest.sicht) document.removeEventListener('visibilitychange', fest.sicht); fest.sicht = null; }
 // Mütze am Jugendwort-Schild der Karte „Gerade dran“: erst links (wie bisher), dann rechts, dann klein und tief – die erste Lage, die die Quellenzeile
-// nicht berührt; berührt jede, gibt es keine Mütze. Liefert die Lage des Schilds (für die Pin-Mützen), relativ zum Kartenrahmen.
-function festJwMuetze(fest, L) {
-  const ecke = L.wurzel?.querySelector('.rk-schwebe-karte .lr-jw-ecke'); if (!ecke) return null;
-  let m = ecke.querySelector(':scope > .lr-fest-jw-muetze'); const neu = !m;
-  if (neu) { m = document.createElement('span'); m.className = 'lr-fest-jw-muetze'; m.setAttribute('aria-hidden', 'true'); ecke.append(m); }
-  const q = L.wurzel.querySelector('.rk-quelle')?.getBoundingClientRect(); const rb = L.wurzel.querySelector('.rk-rahmen')?.getBoundingClientRect(); const e = ecke.getBoundingClientRect();
-  const schl = [q, e].map((b) => (b ? [b.left, b.top, b.width, b.height].map(Math.round).join(',') : '-')).join('|');
-  if (neu || fest.jwSchl !== schl) { fest.jwSchl = schl; // nur bei neuer Lage messen (beim Ziehen der Karte nichts neu setzen)
-    const stoesst = () => { if (!q || !q.width) return false; const b = m.getBoundingClientRect(); return !(b.right < q.left - 2 || b.left > q.right + 2 || b.bottom < q.top - 2 || b.top > q.bottom + 2); };
-    let seite = 'ohne'; for (const s0 of ['links', 'rechts', 'tief']) { m.dataset.seite = s0; if (!stoesst()) { seite = s0; break; } }
-    m.dataset.seite = seite; }
-  return rb && e.width ? [e.left - rb.left, e.top - rb.top, e.width, e.height] : null;
+// nicht berührt; berührt jede, gibt es keine Mütze. Gemessen nur bei neuer Lage (lernen.js ruft lernFestZeichnen nur dann).
+function festJwMuetze(L) {
+  const ecke = L.wurzel?.querySelector('.rk-schwebe-karte .lr-jw-ecke'); if (!ecke) return;
+  let m = ecke.querySelector(':scope > .lr-fest-jw-muetze');
+  if (!m) { m = document.createElement('span'); m.className = 'lr-fest-jw-muetze'; m.setAttribute('aria-hidden', 'true'); ecke.append(m); }
+  const q = L.wurzel.querySelector('.rk-quelle')?.getBoundingClientRect();
+  const stoesst = () => { if (!q || !q.width) return false; const b = m.getBoundingClientRect(); return !(b.right < q.left - 2 || b.left > q.right + 2 || b.bottom < q.top - 2 || b.top > q.bottom + 2); };
+  let seite = 'ohne'; for (const s0 of ['links', 'rechts', 'tief']) { m.dataset.seite = s0; if (!stoesst()) { seite = s0; break; } }
+  m.dataset.seite = seite;
 }
-// Urteil 1230 (c): automatische Qualitätsstufe der Kartenebene. „still“ = nur stehende Dekoration (Mützen, Lichterkette ohne Leuchten, Tönung, Stern),
-// kein Schnee, kein Schlitten – wie „Bewegung reduzieren“. Schalter LERN_ADVENT.qualitaet: 'auto' | 'voll' | 'still' (Prüfen: localStorage „lern.advent.qualitaet“).
-// auto: still bei wenig Kernen (< 4) oder Speicher (< 4 GB) oder Datensparmodus, sonst voll. Gemessen wird beim Ziehen/Animieren je tatsächlichem Bild
-// (Abstand zweier rAF-Zeitstempel, je Bild höchstens einmal – Urteil 1241/2, 1246/5): liegt die Bildrate zweimal hintereinander (je 30 Bilder) unter etwa 20 je Sekunde, geht es eine
-// Stufe herunter (voll → still → aus) und bleibt für den Rest des Tages auf diesem Gerät so. „aus“ = gar keine Kartenebene (Urteil 1241/3).
-const FEST_LANGSAM = 'lern.advent.langsam', FEST_AUS = 'lern.advent.aus';
-let festGemessen = null; // { stufe: 'still' | 'aus', tag } – gilt wie der Geräte-Merker nur für diesen Tag (Urteil 1246/5)
-const festSchalter = () => { let q = null; try { q = localStorage.getItem('lern.advent.qualitaet'); } catch { /* egal */ } return q || LERN_ADVENT.qualitaet || 'auto'; };
-function festQualitaet() {
-  const q = festSchalter(); if (q === 'voll' || q === 'still' || q === 'aus') return q;
-  if (festGemessen?.tag === lernAdventTag()) return festGemessen.stufe;
-  try { if (localStorage.getItem(FEST_AUS) === lernAdventTag()) return 'aus'; if (localStorage.getItem(FEST_LANGSAM) === lernAdventTag()) return 'still'; } catch { /* egal */ }
-  const n = navigator; if ((n.hardwareConcurrency && n.hardwareConcurrency < 4) || (n.deviceMemory && n.deviceMemory < 4) || n.connection?.saveData) return 'still';
-  return 'voll';
-}
-const festStill = () => lernWenigBewegung() || festQualitaet() !== 'voll';
-function festMessen(fest) {
-  if (fest.aus || festSchalter() !== 'auto') return;
-  // Urteil 1246/5: eine Kette von rAF-Zeitstempeln läuft nur, solange zwischen zwei Bildern ein Anlass kam (Ziehen, Zoomen, Schnee). Gezählt wird der
-  // Abstand zweier Bilder nur, wenn dazwischen ein Anlass war – je Bild genau einmal; eine Pause beendet die Kette und zählt nie als Bildabstand.
-  fest.messAnlass = true; if (fest.messKette) return; fest.messKette = true; fest.messT = 0;
-  const schritt = (t) => {
-    if (fest.aus) { fest.messKette = false; return; }
-    if (fest.messT && fest.messAnlass) festMessWert(fest, t - fest.messT);
-    const weiter = fest.messAnlass; fest.messAnlass = false; fest.messT = t;
-    if (weiter) requestAnimationFrame(schritt); else fest.messKette = false;
-  };
-  requestAnimationFrame(schritt);
-}
-function festMessWert(fest, d) {
-  if (d <= 0 || d > 1000) return;
-  (fest.mess ||= []).push(d); if (fest.mess.length < 30) return;
-  const fps = 1000 / (fest.mess.reduce((a, b) => a + b, 0) / fest.mess.length); fest.mess = [];
-  fest.langsam = fps < 20 ? (fest.langsam || 0) + 1 : 0; fest.fps = Math.round(fps * 10) / 10;
-  if (fest.langsam < 2) return;
-  fest.langsam = 0; const jetzt = festQualitaet(); const neu = jetzt === 'voll' ? 'still' : 'aus'; festGemessen = { stufe: neu, tag: lernAdventTag() };
-  try { localStorage.setItem(neu === 'aus' ? FEST_AUS : FEST_LANGSAM, lernAdventTag()); } catch { /* egal */ }
-  if (fest.L) setTimeout(() => lernFestZeichnen(fest, fest.L), 0); // neu zeichnen: eine Stufe einfacher
-}
-// Stufe „aus“: alle Ebenen weg, keine Schleife, nichts mehr messen
-function festAusschalten(fest, L) {
-  fest.aus = true; festLaufStop(fest); fest.rand.remove(); fest.oben.remove(); fest.unter.remove();
-  if (L?.wurzel) { L.wurzel.dataset.festQualitaet = 'aus'; L.wurzel.classList.remove('lr-adv-bewegt', 'lr-adv-still', 'lr-fest'); }
-}
+// L: { W, H, uni, zoom, quelle (je [x, y, b, h] relativ zum Rahmen oder null), wurzel, tag }
 function lernFestZeichnen(fest, L) {
-  if (fest.aus) return; if (festQualitaet() === 'aus') { festAusschalten(fest, L); return; }
-  fest.ruheBis = performance.now() + 180; fest.L = L; festMessen(fest);
-  L = { ...L, jw: festJwMuetze(fest, L) }; // jedes Neuzeichnen der Karte (Ziehen, Zoomen) hält Schnee/Schlitten kurz an
-  const nacht = !!fest.nacht; const s = L.W >= 700 ? 1.2 : 1; const wenig = festStill();
-  L.wurzel?.classList.toggle('lr-adv-still', wenig && !lernWenigBewegung()); if (L.wurzel) L.wurzel.dataset.festQualitaet = wenig ? 'still' : 'voll';
-  L.wurzel?.classList.toggle('lr-adv-bewegt', !wenig);
+  const { W, H } = L; if (!W || !H) return; const nacht = !!fest.nacht; const s = W >= 700 ? 1.15 : 1; const u = 'rkfr';
   if (!fest.css && L.wurzel) { fest.css = true; // Schneehaube auf „Gerade dran“, Mütze am Jugendwort-Schild (CSS, pointer-events none)
     L.wurzel.style.setProperty('--rk-fest-haube', datenUrl(`<svg xmlns="${FEST_SVG}" viewBox="0 0 120 22" width="120" height="22" preserveAspectRatio="none"><defs>${festDefs('h', nacht)}</defs>${festHaube('h', -2, 122, 9, 4, .8, nacht, 17, [], 5)}</svg>`));
     L.wurzel.style.setProperty('--rk-fest-muetze', datenUrl(`<svg xmlns="${FEST_SVG}" viewBox="-21 -29 32 32"><defs>${festDefs('m', nacht)}</defs>${festMuetze('m', 0, 0, 10, 0, 1, nacht)}</svg>`)); }
-  // unter: nur bei neuer Größe neu; Transformation hält sie am Kartenrand
-  const schlU = [Math.round(L.W), Math.round(L.H), nacht].join('|');
-  if (fest.schlUnter !== schlU) { fest.schlUnter = schlU; festUnterZeichnen(fest, L.W, L.H, s, nacht); }
-  fest.vb = (vb, W0) => { if (fest.aus) return; festMessen(fest); // jedes Bild beim Ziehen/Zoomen zählt für die Qualitätsstufe
-    fest.unter.setAttribute('transform', `translate(${f1(vb[0])} ${f1(vb[1])}) scale(${(vb[2] / W0).toFixed(5)})`); // Urteil 1241/1: Tönung bleibt am Kartenrand
-    const v0 = fest.vb0; if (!v0) return; const k = vb[2] / W0, k0 = v0[2] / W0; // Ebene „oben“ folgt dem Ausschnitt per CSS (Compositor), bis sie neu gezeichnet ist
-    fest.oben.style.transform = `translate(${((v0[0] - vb[0]) / k).toFixed(2)}px, ${((v0[1] - vb[1]) / k).toFixed(2)}px) scale(${(k0 / k).toFixed(5)})`; };
-  if (L.vb) fest.vb(L.vb, L.W);
-  // rand: neu bei Größe, Lage von Sonne/Knöpfen/Quelle, Höhe „Gerade dran“, Tag
-  const schlR = [schlU, JSON.stringify([L.uni, L.zoom, L.quelle].map((r) => r && r.map(Math.round))), Math.round(L.unten || 0), lernAdventTag(L.tag), wenig].join('|');
-  if (fest.schlRand !== schlR) { fest.schlRand = schlR; festRandZeichnen(fest, L, s, nacht); festLaufStarten(fest, L, s, nacht); }
-  // Bahn des Schlittens: die letzten drei Stationen der Route (Bildschirm)
-  const r = L.route || []; const bahn = fest.rand.querySelector('#rkf-bahn');
-  if (bahn) { const n = r.length; const a = r[Math.max(0, n - 3)], b = r[Math.max(0, n - 2)], c = r[n - 1]; const d = n >= 2 ? `M${f1(a[0])} ${f1(a[1])} Q${f1(b[0])} ${f1(b[1])} ${f1(c[0])} ${f1(c[1])}` : ''; if (bahn.getAttribute('d') !== d) bahn.setAttribute('d', d); }
-  // oben: bewegt sich mit der Karte (Inhalt in Bildschirm-Pixeln, Transformation = Ausschnitt beim Zeichnen)
-  if (fest.defsNacht !== nacht || !fest.oben.querySelector('#rkf-mu')) { fest.defsNacht = nacht; fest.oben.innerHTML = festDefsOben(nacht) + '<g class="rkf-inhalt"></g>'; }
-  // Ziehen/Zoomen: Mützen & Co. liegen in Kartenkoordinaten und wandern ohne Neuzeichnen mit; neu gezeichnet wird erst nach 140 ms Ruhe
-  // (sofort beim ersten Bild und beim Wechsel der Ebene) – so kostet die Ebene beim Ziehen kein Neuaufbauen je Bild.
-  const schlO = [L.ebene, L.ort, Math.round(L.W), Math.round(L.H), nacht].join('|');
-  const zeichne = () => { fest.obenT = 0; const inhalt = fest.oben.querySelector('.rkf-inhalt'); if (!inhalt) return; fest.sonder = null;
-    inhalt.innerHTML = festObenZeichnen(fest, L, s, nacht);
-    if (L.wurzel) { L.wurzel.dataset.festSonder = fest.sonder || ''; L.wurzel.dataset.festMuetzen = String(fest.zahl?.muetzen ?? 0); } // für Tests/Prüfung
-    fest.vb0 = L.vb ? L.vb.slice() : null; fest.oben.style.transform = ''; fest.oben.setAttribute('viewBox', `0 0 ${f1(L.W)} ${f1(L.H)}`); };
-  clearTimeout(fest.obenT);
-  if (fest.schlOben !== schlO) { fest.schlOben = schlO; zeichne(); } else fest.obenT = setTimeout(zeichne, 140);
+  festJwMuetze(L);
+  // Freie Strecke oben: zwischen dem, was links oben liegt (Regel-Universum, Quellenzeile), und den Zoom-Knöpfen rechts
+  const oben = (r) => r && r[1] < 70 * s;
+  const links = [L.uni, L.quelle].filter((r) => oben(r) && r[0] < W / 2); const rechts = [L.zoom, L.uni, L.quelle].filter((r) => oben(r) && r[0] >= W / 2);
+  const anf = links.length ? Math.max(...links.map((r) => r[0] + r[2])) + 6 * s : 6 * s;
+  const ende = rechts.length ? Math.min(...rechts.map((r) => r[0])) - 8 * s : W - 6 * s;
+  const g = [];
+  // ruhiger Lichtschein oben (statt Nordlicht): fester Verlauf, keine Unschärfe, keine Bewegung
+  // Schneekante mit wenigen Eiszapfen über die ganze Breite (leicht; die Zapfen sparen Universum und Knöpfe aus)
+  const zapfFrei = [L.uni, L.zoom, L.quelle].filter(oben).map((r) => [r[0] - 6, r[0] + r[2] + 6]);
+  g.push(festHaube(u, -4, W + 4, 3 * s, 5, s * .85, nacht, 3, zapfFrei));
+  // Gehänge: Bögen gleicher Länge (90–130 px), Schleife an jedem Aufhängepunkt, drei Lichter je Bogen
+  const lang = ende - anf;
+  if (lang > 80 * s) { const n = Math.max(1, Math.round(lang / (100 * s))); const w = lang / n; const y0 = 7 * s; let licht = 0;
+    for (let i = 0; i < n; i++) { const a = anf + i * w, b = a + w; const sag = (10 + (i % 2) * 2.5) * s; g.push(festZweigBogen(a, b, y0, sag, s, nacht, i)); g.push(festLampen(a, b, y0, sag, s, nacht, licht)); licht += 3; }
+    for (let i = 0; i <= n; i++) g.push(festSchleife(anf + i * w, y0 + 1 * s, s * 1.05));
+    g.push(festBuesche(anf + 2 * s, y0, s * 1.05, nacht, false), festBuesche(ende - 2 * s, y0, s * 1.05, nacht, true)); }
+  const frei = [L.zoom && [L.zoom[0] - 4, L.zoom[1] - 4, L.zoom[2] + 8, L.zoom[3] + 8, 12], L.uni && [L.uni[0] - 4, L.uni[1] - 4, L.uni[2] + 8, L.uni[3] + 8, 18], L.quelle && [L.quelle[0] - 2, L.quelle[1] - 2, L.quelle[2] + 4, L.quelle[3] + 4, 6]].filter(Boolean);
+  const mask = `<mask id="${u}frei" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="#fff"/>${frei.map(([x, y, w, h, r]) => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="${r}" fill="#000"/>`).join('')}</mask>`;
+  const schein = `<linearGradient id="${u}schein" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${nacht ? '#8FE3FF' : '#FFFFFF'}" stop-opacity="${nacht ? .2 : .45}"/><stop offset=".55" stop-color="${nacht ? '#A78BFA' : '#FFF3D1'}" stop-opacity="${nacht ? .08 : .14}"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>`;
+  // nur ein Streifen oben (gemessen, Zusatz „Rahmenschmuck“: eine Ebene über die ganze Karte kostete beim Ziehen spürbar Bildrate; je kleiner die Fläche, desto weniger)
+  const HB = Math.round(48 * s); fest.rand.style.height = HB + 'px';
+  fest.rand.innerHTML = `<svg class="rkf-statisch" viewBox="0 0 ${W} ${HB}" width="${W}" height="${HB}"><defs>${festDefs(u, nacht)}${schein}${mask}</defs><rect x="0" y="0" width="${W}" height="${HB}" fill="url(#${u}schein)"/><g mask="url(#${u}frei)">${g.join('')}</g></svg>`;
+  fest.gezeichnet = (fest.gezeichnet || 0) + 1; if (L.wurzel) L.wurzel.dataset.festRahmen = String(fest.gezeichnet); // für Tests: wie oft der Schmuck neu gezeichnet wurde
 }
 
 

@@ -1,6 +1,6 @@
 {
  "stand": "2026-11-29",
- "hinweis": "Katalogeintrag für rr.ueberschlag – Titel und Kurztext wörtlich aus inhalte/mathe-profi/vtest-1a/korrektur-nach-gegenpruefung-3.md (Inhalts-Commit 31488db71803). Erzeugt mit tools/vtest_sql.py --welle 1 --pakete. Die Datenbank hat keinen Regel-Katalog (schule.aufgabe_regel prüft nur die Schreibweise); eingetragen wird er in inhalte/mathe-profi/regeln-uebersicht/kennungen.json (Mathe-Profi) und daraus für die App gebaut (tools/regeln_bauen.cjs). Felder ohne Vorlage (merksatz, genau, klassen, fehlbilder) sind offen – nicht erfunden.",
+ "hinweis": "Katalogeintrag für rr.ueberschlag – Titel und Kurztext wörtlich aus inhalte/mathe-profi/vtest-1a/korrektur-nach-gegenpruefung-3.md (Inhalts-Commit 2b6ffef57796). Erzeugt mit tools/vtest_sql.py --welle 1 --pakete. Die Datenbank hat keinen Regel-Katalog (schule.aufgabe_regel prüft nur die Schreibweise); eingetragen wird er in inhalte/mathe-profi/regeln-uebersicht/kennungen.json (Mathe-Profi) und daraus für die App gebaut (tools/regeln_bauen.cjs). Felder ohne Vorlage (merksatz, genau, klassen, fehlbilder) sind offen – nicht erfunden.",
  "eintrag": {
   "kennung": "rr.ueberschlag",
   "art": "rechenregel",

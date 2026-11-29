@@ -1,4 +1,4 @@
--- VTW1-RR Regel rr.ueberschlag für 5 Aufgaben (Einspielen). Erzeugt mit tools/vtest_sql.py (Inhalts-Commit 31488db71803). NICHT ohne den Satz des Nutzers ausführen.
+-- VTW1-RR Regel rr.ueberschlag für 5 Aufgaben (Einspielen). Erzeugt mit tools/vtest_sql.py (Inhalts-Commit 2b6ffef57796). NICHT ohne den Satz des Nutzers ausführen.
 -- Ordnet den Aufgaben VT1A-046, VT1A-047, VT1A-048, VT1A-049, VT1A-050 (Lernziel ueberschlag, Einheit 44) die Regel rr.ueberschlag zu (schule.aufgabe_regel, nur INSERT).
 -- Text der Regel (Katalog): inhalte/plan/neuer-stil/katalog-rr-ueberschlag.json – in der Datenbank gibt es keinen Regel-Katalog (aufgabe_regel prüft nur die Schreibweise).
 -- VORAUSSETZUNG: Aufgaben-Paket vtest_w1_einspielen.sql eingespielt (die Aufgaben werden über schule.aufgabe_vtest.kennung gefunden). Zustände: alle ohne Regel -> zuordnen;

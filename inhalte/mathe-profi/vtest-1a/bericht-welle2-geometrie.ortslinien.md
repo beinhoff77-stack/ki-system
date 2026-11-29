@@ -35,27 +35,27 @@ Keine Grafik. Lagen stehen in Worten („M ist 5 cm von g entfernt“) oder mit 
 
 | Kennung | Lernziel | Rolle | Schema | 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|
-| VT1A-106 | parallelen | Test (St. 3) | nein | ok | nicht durchgeführt | Das Fehlbild −1 („von der x-Achse aus“) ist schwach; die beiden anderen tragen. |
-| VT1A-107 | parallelen | Korrektur (St. 2) | nein | ok | nicht durchgeführt | Nah an rollend-1 (gleiche Bauart, Vorgabe 15 erlaubt das); hier mit dem Fehler „nur eine Parallele“. |
-| VT1A-108 | parallelen | Korrektur (St. 2) | nein | 10: Option (3 \| 4) in (2 \| 4) geändert (Zwillings-Paar mit der richtigen Option, `bauen.py`) | nicht durchgeführt | – |
-| VT1A-109 | parallelen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | nicht durchgeführt | – |
-| VT1A-110 | parallelen | Sicherung (St. 3) | nein | 1: „Abstand von der y-Achse“ ist eine senkrechte Gerade; die Etappe zeigt nur waagrechte. Das Lot kennt das Kind aus grundbegriffe. | nicht durchgeführt | Ob „Parallele zur y-Achse“ ohne Bild vorstellbar ist, sollte der Blindleser zeigen. |
-| VT1A-111 | verknuepfen | Test (St. 3) | nein | 3: d eingeführt; Zahlen zweimal geändert (Bestand hatte gleiche Zahlen mit gleichem Ergebnis) | nicht durchgeführt | Anspruchsvoll für Klasse 5: Man muss einsehen, dass die ferne Parallele nie trifft. Das ist gewollt. |
-| VT1A-112 | verknuepfen | Korrektur (St. 2) | nein | 6: Baum, Zaun, Schatz wie in der Erklärung | nicht durchgeführt | – |
-| VT1A-113 | verknuepfen | Korrektur (St. 2) | nein | 9: „kleinstes d“, weil auch d = 9 eine Tangente gibt; Zahlen geändert (Bestand) | nicht durchgeführt | – |
-| VT1A-114 | verknuepfen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; Antwort 0 | nicht durchgeführt | – |
-| VT1A-115 | verknuepfen | Sicherung (St. 3) | nein | ok | nicht durchgeführt | – |
-| VT1A-116 | verstehen | Test (St. 3) | nein | 10: Zwei Optionen urteilen „falsch“, aber nur eine mit einem gültigen Gegenbeispiel; die Begründung entscheidet | nicht durchgeführt | „Kreis im Kreis“ steht in der Etappe zwei_kreise, nicht in verstehen; das Kind kennt es aus der Karte. |
-| VT1A-117 | verstehen | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-118 | verstehen | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-119 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | nicht durchgeführt | – |
-| VT1A-120 | verstehen | Sicherung (St. 3) | nein | 5: drei Angaben | nicht durchgeführt | – |
+| VT1A-106 | parallelen | Test (St. 3) | nein | ok | bestanden | Das Fehlbild −1 („von der x-Achse aus“) ist schwach; die beiden anderen tragen. |
+| VT1A-107 | parallelen | Korrektur (St. 2) | nein | ok | bestanden | Nah an rollend-1 (gleiche Bauart, Vorgabe 15 erlaubt das); hier mit dem Fehler „nur eine Parallele“. |
+| VT1A-108 | parallelen | Korrektur (St. 2) | nein | 10: Option (3 \| 4) in (2 \| 4) geändert (Zwillings-Paar mit der richtigen Option, `bauen.py`) | bestanden | – |
+| VT1A-109 | parallelen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-110 | parallelen | Sicherung (St. 3) | nein | 1: „Abstand von der y-Achse“ ist eine senkrechte Gerade; die Etappe zeigt nur waagrechte. Das Lot kennt das Kind aus grundbegriffe. | bestanden, danach geändert: Satz zur x- und y-Achse ergänzt (ohne „Koordinatensystem“, R2) | Ob „Parallele zur y-Achse“ ohne Bild vorstellbar ist, sollte der Blindleser zeigen. |
+| VT1A-111 | verknuepfen | Test (St. 3) | nein | 3: d eingeführt; Zahlen zweimal geändert (Bestand hatte gleiche Zahlen mit gleichem Ergebnis) | bestanden, danach geändert: entschärft: festes d = 6 cm mit falscher Begründung eines Kindes statt frei wählbarem d | Anspruchsvoll für Klasse 5: Man muss einsehen, dass die ferne Parallele nie trifft. Das ist gewollt. |
+| VT1A-112 | verknuepfen | Korrektur (St. 2) | nein | 6: Baum, Zaun, Schatz wie in der Erklärung | bestanden | – |
+| VT1A-113 | verknuepfen | Korrektur (St. 2) | nein | 9: „kleinstes d“, weil auch d = 9 eine Tangente gibt; Zahlen geändert (Bestand) | bestanden | – |
+| VT1A-114 | verknuepfen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; Antwort 0 | bestanden | – |
+| VT1A-115 | verknuepfen | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-116 | verstehen | Test (St. 3) | nein | 10: Zwei Optionen urteilen „falsch“, aber nur eine mit einem gültigen Gegenbeispiel; die Begründung entscheidet | bestanden | „Kreis im Kreis“ steht in der Etappe zwei_kreise, nicht in verstehen; das Kind kennt es aus der Karte. |
+| VT1A-117 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-118 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-119 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-120 | verstehen | Sicherung (St. 3) | nein | 5: drei Angaben | bestanden | – |
 
 Regel aller Aufgaben: `id.geometrie.abstand` (wie alle Lernkarten des Themas).
 
 ## Blindlösung (Vorgabe 20)
 
-**Nicht durchgeführt**: kein Agent-Werkzeug in dieser Sitzung. Beim eigenen, nicht blinden Durchlesen habe ich keine zweite Lesart gefunden, die eine Änderung nötig machte; die Änderungen oben kamen von den Werkzeugen.
+Durchgeführt vom Auftraggeber (zweiter Leser, nur Text, Optionen und Erklärung der Lernkarte). Alle Antworten stimmen mit dem Soll überein. Gemeldete Wörter und Lesarten habe ich nachgebessert (Spalte „Blindlösung“). Geänderte Aufgaben der ganzen Welle 2, die erneut blind gelöst werden sollen: VT1A-061, 064, 070, 079, 081, 088, 091, 092, 096, 097, 099, 100, 102, 110, 111, 124. Geprüft und unverändert gelassen: VT1A-078 und VT1A-084 (eindeutig; bei 078 legt „wie viel Geld Mia am Ende mehr hat“ die Rechnung fest, bei 084 ist der Grenzfall −6 + 6 = 0 im Text als „rechts von 0“ entschieden).
 
 ## Prüfläufe
 

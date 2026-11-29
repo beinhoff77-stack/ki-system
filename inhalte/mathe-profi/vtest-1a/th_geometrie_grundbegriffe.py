@@ -28,7 +28,7 @@ neu(T, "strecken", "korrektur", "umkehr", Z(
     bestand="themen strecken „Jemand berechnet die Länge von [AB] mit A(−3 | 2) und B(4 | 2) als 4 − 3 = 1. Was ist falsch?“",
     unterschied="Dort ist der umgekehrte Fehler gezeigt (abziehen statt addieren, die 0 liegt dazwischen); hier wird zu oft addiert, beide Punkte liegen auf derselben Seite. Warum kein Schema: Man muss die Regel der Karte in ihrer anderen Hälfte anwenden und den Fehler erkennen.")
 neu(T, "strecken", "korrektur", "darstellung", Z(
-    "Im Koordinatensystem liegen A(−4 | −2), B(5 | −2) und C(5 | 6). Wie lang ist der Weg von A geradeaus nach B und dann geradeaus nach C (in Einheiten)?",
+    "Im Koordinatensystem liegen A(−4 | −2), B(5 | −2) und C(5 | 6). Bei einer Strecke von unten nach oben rechnest du genauso wie bei gleicher Höhe, nur mit der zweiten Zahl (y). Wie lang ist der Weg von A geradeaus nach B und dann geradeaus nach C (in Einheiten)?",
     17, "(5 - (-4)) + (6 - (-2))", lambda: len(range(-4, 5)) + len(range(-2, 6)),
     "Von A nach B bleibt die Höhe −2; die 0 liegt zwischen −4 und 5, also 4 + 5 = 9. Von B nach C bleibt die erste Zahl 5; die 0 liegt zwischen −2 und 6, also 2 + 6 = 8. "
     "Zusammen sind es 9 + 8 = 17 Einheiten.",
@@ -64,8 +64,8 @@ neu(T, "strecken", "sicherung", "transfer", W(
 neu(T, "kreis_lage", "test", "verknuepfen", W(
     "Ein Kreis um M hat den Radius 5 cm. Die Gerade g ist eine Tangente an den Kreis. Die Gerade h ist parallel zu g und 3 cm von g entfernt. Was kann h für den Kreis sein?",
     "Eine Sekante oder eine Passante, je nach Seite",
-    [("Immer eine Sekante, weil h näher ist", "Nur an die Seite von M gedacht: Dort ist h 5 − 3 = 2 cm von M entfernt; auf der anderen Seite sind es 5 + 3 = 8 cm", 5 + 3 > 5),
-     ("Immer eine Passante, weil h weiter weg ist", "Nur an die Seite weg von M gedacht: Dort ist h 5 + 3 = 8 cm von M entfernt; auf der Seite von M nur 5 − 3 = 2 cm", 5 - 3 < 5),
+    [("Eine Sekante, auf welcher Seite h auch liegt", "Nur an die Seite von M gedacht: Dort ist h 5 − 3 = 2 cm von M entfernt; auf der anderen Seite sind es 5 + 3 = 8 cm", 5 + 3 > 5),
+     ("Eine Passante, auf welcher Seite h auch liegt", "Nur an die Seite weg von M gedacht: Dort ist h 5 + 3 = 8 cm von M entfernt; auf der Seite von M nur 5 − 3 = 2 cm", 5 - 3 < 5),
      ("Wieder eine Tangente, weil h parallel zu g ist", "Gedacht, parallel verschoben bleibe eine Tangente; h hat aber einen anderen Abstand zu M als g", 5 - 3 != 5 and 5 + 3 != 5)],
     "g ist eine Tangente, also ist g genau 5 cm von M entfernt. h ist 3 cm von g entfernt, entweder auf der Seite von M oder auf der anderen Seite. "
     "Auf der Seite von M ist h 5 − 3 = 2 cm von M entfernt, weniger als der Radius: eine Sekante. Auf der anderen Seite ist h 5 + 3 = 8 cm entfernt, mehr als der Radius: eine Passante.",
@@ -73,11 +73,11 @@ neu(T, "kreis_lage", "test", "verknuepfen", W(
     bestand="themen kreis_lage „Ein Kreis hat den Radius 4 cm. Eine Gerade hat vom Mittelpunkt den Abstand 1 cm. Was ist die Gerade?“; (Test) „Kreis um M(−4 | 1) mit r = 4. Die Gerade g ist waagrecht mit y = 7 …“",
     unterschied="Dort ist der Abstand zu M direkt gegeben oder ablesbar; hier muss er aus einer Tangente und einer Parallele erst gebildet werden, und es gibt zwei Fälle. Warum kein Schema: Abstand zu M steht nicht im Text, die Fallunterscheidung muss man selbst sehen.")
 neu(T, "kreis_lage", "korrektur", "umkehr", W(
-    "Ein Kreis um M hat den Radius 6 cm. Die Gerade g ist eine Passante. Welche Abstände von M zu g sind möglich?",
-    "Jeder Abstand über 6 cm",
+    "Ein Kreis um M hat den Radius 6 cm. Die Gerade g ist eine Passante. Welche Aussage beschreibt alle Abstände von M zu g, die möglich sind?",
+    "Alle Abstände über 6 cm",
     [("Jeder Abstand unter 6 cm", "Passante und Sekante verwechselt; eine Gerade näher als 6 cm schneidet den Kreis", 5 < 6),
      ("Genau 6 cm", "Passante und Tangente verwechselt; bei genau 6 cm berührt g den Kreis", 6 == 6),
-     ("Genau 12 cm", "Gedacht, eine Passante müsse doppelt so weit weg sein wie der Radius; schon 7 cm reichen", 7 > 6)],
+     ("Abstände ab 12 cm, kleinere nicht", "Gedacht, eine Passante müsse mehr als doppelt so weit weg sein wie der Radius; schon 7 cm reichen", 7 > 6)],
     "Eine Passante verfehlt den Kreis. Das ist so, wenn ihr Abstand zu M größer ist als der Radius. "
     "Also ist jeder Abstand über 6 cm möglich, zum Beispiel 7 cm oder 12 cm. Bei genau 6 cm wäre g eine Tangente, darunter eine Sekante.",
     all((d > 6) for d in range(7, 30))), regel=AB, lehrplan=LP, idee="vom_namen_zum_abstand", bauplan="c", schema=False, alt=None,
@@ -116,7 +116,7 @@ neu(T, "kreis_lage", "sicherung", "begruenden", W(
     unterschied="Dort ein Kreis und eine Gerade; hier eine Gerade für zwei Kreise mit verschiedenen Radien, mit den Verwechslungen Richtung der Regel und Unterschied der Radien. Warum kein Schema: Kein Bestandsformat mit zwei Kreisen um denselben Mittelpunkt.")
 # ═════════ vierecke ═════════
 neu(T, "vierecke", "test", "begruenden", W(
-    "Ein Kind sagt: „Mein Viereck ist eine Raute. Also ist es kein Rechteck.“ Wann hat das Kind recht?",
+    "Zur Erinnerung: Ein Rechteck ist ein Viereck mit 4 rechten Winkeln. Ein Kind sagt: „Mein Viereck ist eine Raute. Also ist es kein Rechteck.“ Wann hat das Kind recht?",
     "Es hat recht, wenn seine Raute kein Quadrat ist.",
     [("Es hat immer recht: Eine Raute ist kein Rechteck.", "Übersehen, dass ein Quadrat eine Raute und zugleich ein Rechteck ist", None),
      ("Es hat nie recht: Jede Raute ist auch ein Rechteck.", "Gedacht, vier gleich lange Seiten genügten für ein Rechteck; ein Rechteck braucht 4 rechte Winkel", None),
@@ -127,16 +127,16 @@ neu(T, "vierecke", "test", "begruenden", W(
     bestand="themen vierecke „Stimmt die Aussage? Jede Raute ist ein Quadrat.“; „Stimmt die Aussage? Jedes Quadrat ist eine Raute.“",
     unterschied="Dort wird eine einzelne „jede“-Aussage geprüft; hier muss man die Bedingung finden, unter der ein Schluss gilt (Quadrat als gemeinsamer Fall von Raute und Rechteck). Warum kein Schema: Kein Bestandsformat; man muss zwei Namen zugleich bedenken.")
 neu(T, "vierecke", "korrektur", "darstellung", W(
-    "Im Viereck ABCD sind die Seiten [AB] und [BC] je 5 cm lang, die Seiten [CD] und [DA] je 8 cm. Das Viereck hat keinen rechten Winkel. Welcher Name passt am genauesten?",
-    "Drachen",
-    [("Parallelogramm", "Gleich lange Seiten für Gegenseiten gehalten; hier sind die gleich langen Seiten Nachbarn: [AB] und [BC] treffen sich in B", None),
-     ("Raute", "Gedacht, zwei Paare gleich langer Seiten genügten; eine Raute braucht 4 gleich lange Seiten", 5 != 8),
-     ("Rechteck", "Gegenseiten und Nachbarseiten verwechselt und die rechten Winkel nicht geprüft; das Viereck hat keinen", None)],
-    "[AB] und [BC] haben die Ecke B gemeinsam, sie sind Nachbarseiten. Ebenso [CD] und [DA] mit der Ecke D. "
-    "Zwei Paare gleich langer Nachbarseiten hat ein Drachen. Gegenseiten wären [AB] und [CD]; die sind 5 cm und 8 cm lang, also verschieden.",
-    5 != 8), regel=DG, lehrplan=LP, idee="nachbarseiten_gegen_gegenseiten", bauplan="d", schema=False, alt=None,
-    bestand="themen vierecke „Die Seiten sind 3 cm, 5 cm, 3 cm und 5 cm lang, alle Winkel sind 90°. Welches Viereck ist das?“",
-    unterschied="Dort stehen die gleichen Seiten als Gegenseiten in der Reihenfolge; hier sind die gleichen Seiten benannt, und man muss aus den Ecken erschließen, dass sie Nachbarn sind. Warum kein Schema: Die Zuordnung Nachbar/Gegenseite ist der Prüfpunkt.")
+    "Ein Viereck hat 4 gleich lange Seiten und 4 rechte Winkel. Ein Kind nennt es Raute, ein anderes Kind nennt es Quadrat. Welche Antwort stimmt?",
+    "Beide haben recht, Quadrat ist aber der genaueste Name.",
+    [("Recht hat allein das Kind mit Quadrat: Eine Raute hat keine rechten Winkel.", "Gedacht, eine Raute dürfe keinen rechten Winkel haben; die Raute braucht nur 4 gleich lange Seiten", None),
+     ("Recht hat allein das Kind mit Raute: Gleiche Seiten machen eine Raute.", "Die rechten Winkel übersehen; mit ihnen ist der genaueste Name Quadrat", None),
+     ("Keines hat recht: Mit 4 rechten Winkeln ist es ein Rechteck.", "Die gleich langen Seiten übersehen; ein Rechteck ist es auch, aber Quadrat ist genauer", None)],
+    "Eine Raute hat 4 gleich lange Seiten, das trifft zu. Ein Quadrat hat 4 gleich lange Seiten und 4 rechte Winkel, das trifft auch zu. "
+    "Also ist das Viereck eine Raute und ein Quadrat. Der genaueste Name ist Quadrat, weil er mehr über das Viereck sagt.",
+    True), regel=DG, lehrplan=LP, idee="quadrat_ist_auch_raute", bauplan="b", schema=False, alt=None,
+    bestand="themen vierecke (Fehlerbild) „Ein Quadrat ist keine Raute ist falsch“; „Stimmt die Aussage? Jedes Quadrat ist eine Raute.“",
+    unterschied="Dort als Merksatz oder als Aussage zum Prüfen; hier streiten zwei Kinder über den Namen, und die Antwort muss „beide richtig“ mit „genauester Name“ verbinden. Warum kein Schema: Gefragt ist das Urteil über zwei Namen, kein Bestimmen. Ersetzt die erste Fassung (Drachen; Wort nicht in der Erklärung, zu schwer).")
 neu(T, "vierecke", "korrektur", "umkehr", W(
     "Im Koordinatensystem liegen A(1 | 1), B(5 | 1) und C(5 | 4). Wo muss D liegen, damit ABCD ein Rechteck wird?",
     "Bei (1 | 4)",
@@ -153,20 +153,20 @@ neu(T, "vierecke", "sicherung", "darstellung", W(
     "Quadrat",
     [("Rechteck", "Nur die rechten Winkel gesehen und nicht nachgemessen: [AB] und [BC] sind beide 6 lang", 3 - (-3) == 5 - (-1)),
      ("Raute", "Die gleich langen Seiten gesehen, aber die 4 rechten Winkel übersehen; der genaueste Name ist Quadrat", None),
-     ("Parallelogramm", "Nur die parallelen Gegenseiten gesehen", None)],
+     ("Ein Viereck ohne besonderen Namen", "Nicht nachgemessen; das Viereck hat 4 gleich lange Seiten und 4 rechte Winkel", None)],
     "[AB] ist waagrecht, die 0 liegt zwischen −3 und 3: 3 + 3 = 6. [BC] geht senkrecht von −1 bis 5: 1 + 5 = 6. Ebenso sind [CD] und [DA] 6 lang. "
     "Die Seiten laufen waagrecht und senkrecht, also hat das Viereck 4 rechte Winkel. 4 gleich lange Seiten und 4 rechte Winkel: ein Quadrat.",
     3 - (-3) == 5 - (-1) == 6), regel=DG, lehrplan=LP, idee="name_aus_koordinaten", bauplan="d", schema=True, alt=None,
     bestand="themen vierecke „Das Viereck ABCD hat die Ecken A(2 | 0), B(6 | 0), C(6 | 5), D(2 | 5). Wie heißt es (genauester Name)?“",
     unterschied="Bestandsformat (genauester Name aus Koordinaten), hier mit Seiten über die Achsen hinweg. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "vierecke", "sicherung", "begruenden", W(
-    "Welche Eigenschaft haben ein Quadrat und eine Raute immer, ein Rechteck mit verschieden langen Nachbarseiten aber nicht?",
-    "4 gleich lange Seiten",
-    [("4 rechte Winkel", "Nur ans Quadrat gedacht; eine Raute hat keinen rechten Winkel, das Rechteck dagegen schon", None),
-     ("Gegenseiten gleich lang", "Diese Eigenschaft hat das Rechteck auch", None),
+    "Welche Eigenschaft haben ein Quadrat und eine Raute immer, ein Rechteck, das kein Quadrat ist, aber nicht?",
+    "Vier gleich lange Seiten",
+    [("Vier rechte Winkel in den Ecken", "Nur ans Quadrat gedacht; eine Raute hat keinen rechten Winkel, das Rechteck dagegen schon", None),
+     ("Genau vier Ecken", "Diese Eigenschaft hat jedes Viereck, auch das Rechteck", None),
      ("Kein rechter Winkel", "Nur an die Raute gedacht; das Quadrat hat 4 rechte Winkel", None)],
-    "Quadrat und Raute haben beide 4 gleich lange Seiten. Ein Rechteck mit verschieden langen Nachbarseiten hat das nicht. "
-    "4 rechte Winkel hat die Raute nicht immer. Gleich lange Gegenseiten hat auch das Rechteck. Keinen rechten Winkel hat nur die Raute, das Quadrat nicht.",
+    "Quadrat und Raute haben beide 4 gleich lange Seiten. Ein Rechteck, das kein Quadrat ist, hat das nicht. "
+    "4 rechte Winkel hat die Raute nicht immer. 4 Ecken hat jedes Viereck. Keinen rechten Winkel hat nur die Raute, das Quadrat nicht.",
     True), regel=DG, lehrplan=LP, idee="gemeinsame_eigenschaft", bauplan="g", schema=False, alt=None,
     bestand="themen vierecke „Welche Aussage stimmt?“; Erklärung vierecke (Tabelle der Eigenschaften)",
     unterschied="Dort wird ein Name bestimmt oder eine Aussage geprüft; hier werden drei Vierecke über ihre Eigenschaften verglichen (gemeinsam bei zweien, fehlt beim dritten). Warum kein Schema: Die Tabelle der Karte muss quer gelesen werden.")
@@ -183,16 +183,16 @@ neu(T, "verstehen", "test", "begruenden", W(
     bestand="themen verstehen „Stimmt die Aussage? Eine Tangente schneidet den Kreis in zwei Punkten.“; „Stimmt die Aussage? Eine Gerade mit Abstand 2 cm vom Mittelpunkt eines Kreises mit r = 2 cm ist eine Sekante.“",
     unterschied="Dort wird mit bestimmten Zahlen geprüft; hier gilt die Aussage für alle Kreise, und man muss den Abstand 0 selbst erkennen und begründen, warum kein Gegenbeispiel möglich ist. Warum kein Schema: Kein Maß gegeben, die Begründung ist der Kern.")
 neu(T, "verstehen", "korrektur", "umkehr", W(
-    "Aussage: „Jedes Viereck mit zwei Paaren paralleler Seiten ist ein Rechteck.“ Welches Viereck ist ein Gegenbeispiel?",
-    "Ein Parallelogramm ohne rechten Winkel",
-    [("Ein Quadrat", "Ein Quadrat hat zwei Paare paralleler Seiten und ist ein Rechteck; bei ihm stimmt die Aussage", None),
-     ("Ein Rechteck mit 8 cm und 2 cm langen Seiten", "Bei einem Rechteck stimmt die Aussage", None),
-     ("Ein Drachen ohne parallele Seiten", "Für ein Viereck ohne parallele Seiten sagt die Aussage nichts; es ist kein Gegenbeispiel", None)],
-    "Ein Gegenbeispiel muss zwei Paare paralleler Seiten haben und trotzdem kein Rechteck sein. "
-    "Ein Parallelogramm hat parallele Gegenseiten; ohne rechten Winkel ist es kein Rechteck. Quadrat und Rechteck erfüllen die Aussage, der Drachen hat gar keine parallelen Seiten.",
+    "Aussage: „Jedes Viereck mit 4 gleich langen Seiten hat einen rechten Winkel.“ Welches Viereck ist ein Gegenbeispiel?",
+    "Eine Raute ohne rechten Winkel",
+    [("Ein Quadrat", "Ein Quadrat hat 4 gleich lange Seiten und rechte Winkel; bei ihm stimmt die Aussage", None),
+     ("Ein Rechteck mit 8 cm und 2 cm langen Seiten", "Seine Seiten sind nicht alle gleich lang; für dieses Viereck sagt die Aussage nichts", None),
+     ("Ein Viereck ohne gleich lange Seiten", "Für ein Viereck ohne gleich lange Seiten sagt die Aussage nichts; es ist kein Gegenbeispiel", None)],
+    "Ein Gegenbeispiel muss 4 gleich lange Seiten haben und trotzdem keinen rechten Winkel. "
+    "Das ist eine Raute ohne rechten Winkel. Das Quadrat erfüllt die Aussage; Rechteck und Viereck ohne gleich lange Seiten haben die 4 gleich langen Seiten gar nicht.",
     True), regel=DG, lehrplan=LP, idee="gegenbeispiel_muss_voraussetzung_haben", bauplan="c", schema=False, alt=None,
-    bestand="themen verstehen „Jemand behauptet: Ein Viereck mit zwei rechten Winkeln ist immer ein Rechteck. Welches Gegenbeispiel widerlegt das?“",
-    unterschied="Dort ist die Voraussetzung „zwei rechte Winkel“; hier „zwei Paare paralleler Seiten“, und ein Ablenker erfüllt die Voraussetzung gar nicht (kein Gegenbeispiel, obwohl kein Rechteck). Warum kein Schema: Man muss Voraussetzung und Folgerung getrennt prüfen.")
+    bestand="themen verstehen „Jemand behauptet: Ein Viereck mit zwei rechten Winkeln ist immer ein Rechteck. Welches Gegenbeispiel widerlegt das?“; rollend-12 „Tom behauptet: Jedes Viereck mit vier gleich langen Seiten ist ein Quadrat …“",
+    unterschied="Dort andere Aussagen; hier „4 gleich lange Seiten ⇒ rechter Winkel“, und zwei Ablenker erfüllen die Voraussetzung gar nicht (kein Gegenbeispiel). Warum kein Schema: Man muss Voraussetzung und Folgerung getrennt prüfen. Ersetzt die erste Fassung mit „Parallelogramm“ (Wort nicht in der Erklärung).")
 neu(T, "verstehen", "korrektur", "umkehr", W(
     "Lea zeichnet drei Kreise mit verschiedenen Radien und zu jedem eine Gerade mit 2 cm Abstand vom Mittelpunkt. Jedes Mal ist es eine Sekante. Lea sagt: „Eine Gerade mit 2 cm Abstand vom Mittelpunkt ist immer eine Sekante.“ Welche Antwort stimmt?",
     "Sie irrt sich: Bei einem Radius von 1 cm ist die Gerade eine Passante.",

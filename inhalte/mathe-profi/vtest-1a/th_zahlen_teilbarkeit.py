@@ -47,7 +47,7 @@ neu(T, "teiler", "korrektur", "darstellung", Z(
     bestand="themen teiler „Wie viele Teiler hat …?“ (Liste aufschreiben)",
     unterschied="Dort wird die Liste selbst erstellt; hier ist sie fast vollständig, und man muss erst die Zahl (der größte Teiler) erkennen und dann den fehlenden Partner finden. Warum kein Schema: Die Zahl selbst ist nicht genannt.")
 neu(T, "teiler", "sicherung", "einkleidung", Z(
-    "Beim Sportfest werden 48 Kinder auf Mannschaften verteilt. Alle Mannschaften sind gleich groß und haben mindestens 2, aber höchstens 10 Kinder. Welche Anzahl an Mannschaftsgrößen kommt dafür in Frage?",
+    "Beim Sportfest werden 48 Kinder auf Mannschaften verteilt. Alle Mannschaften sind gleich groß und haben mindestens 2, aber höchstens 10 Kinder. Wie viele verschiedene Mannschaftsgrößen sind möglich?",
     5, "5", lambda: sum(1 for t in teiler(48) if 2 <= t <= 10),
     "Möglich sind die Teiler von 48 von 2 bis 10. Teilerpaare: 1 · 48, 2 · 24, 3 · 16, 4 · 12, 6 · 8. "
     "Zwischen 2 und 10 liegen 2, 3, 4, 6 und 8. Das sind 5 Mannschaftsgrößen.",

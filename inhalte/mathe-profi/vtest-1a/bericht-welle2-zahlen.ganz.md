@@ -45,42 +45,42 @@ Keine Aufgabe benutzt Buchstaben für Zahlen (der Bestand von `verstehen` arbeit
 
 | Kennung | Lernziel | Rolle | Schema | 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|
-| VT1A-056 | zahlengerade | Test (St. 3) | nein | ok | nicht durchgeführt, siehe unten | „Die Striche werden von links gezählt“: Dass der linke Endstrich der 1. Strich ist, steht nicht da; es geht aber ohne ihn, weil nur Abstände zwischen Strich-Nummern zählen. |
-| VT1A-057 | zahlengerade | Korrektur (St. 2) | nein | 13: Das Ergebnis −4 kommt nicht im Text vor | nicht durchgeführt | – |
-| VT1A-058 | zahlengerade | Korrektur (St. 2) | nein | ok | nicht durchgeführt | Kleines Ergebnis (3); das Fehlbild 4 („0 in der Mitte“) ist der eigentliche Prüfpunkt. |
-| VT1A-059 | zahlengerade | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | nicht durchgeführt | – |
-| VT1A-060 | zahlengerade | Sicherung (St. 3) | nein | ok | nicht durchgeführt | Die Option „Bei 10 oder 20 Abschnitten, sonst nicht“ stimmt für 10 und 20, ist aber als Ganzes falsch (Punkt 10: kein wahres Teilurteil?). Ich halte sie für zulässig, weil „sonst nicht“ zum Urteil gehört. |
-| VT1A-061 | betrag | Test (St. 3) | nein | 1: „ganze Zahl“ gestrichen (Karte führt es erst später), Schrittlänge erklärt | nicht durchgeführt | – |
-| VT1A-062 | betrag | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-063 | betrag | Korrektur (St. 2) | nein | 6: vorstellbar (−4 °C morgens, 4 °C mittags) | nicht durchgeführt | – |
-| VT1A-064 | betrag | Sicherung (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-065 | betrag | Sicherung (St. 3) | nein | 7: „jede Zahl auf der Zahlengeraden“ (auch Brüche); die richtige Aussage gilt auch dort | nicht durchgeführt | – |
-| VT1A-066 | addieren | Test (St. 3) | nein | ok | nicht durchgeführt | – |
-| VT1A-067 | addieren | Korrektur (St. 2) | nein | 9: Lesart „15 + (−6) = 9 € Schulden“ gefunden, darum „wenn sie mit Toms Geld am Anfang beginnt“ ergänzt | nicht durchgeführt | – |
-| VT1A-068 | addieren | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-069 | addieren | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (Ausrechnen ist der direkte Weg) | nicht durchgeführt | – |
-| VT1A-070 | addieren | Sicherung (St. 3) | nein | ok | nicht durchgeführt | – |
-| VT1A-071 | subtrahieren | Test (St. 3) | nein | 10: „kleiner als −6“ ist möglich, aber nicht sicher; Frage „sicher“ trägt das | nicht durchgeführt | Ob Kinder „sicher“ von „kann sein“ trennen, ist genau der Prüfpunkt. |
-| VT1A-072 | subtrahieren | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-073 | subtrahieren | Korrektur (St. 2) | nein | 10: (−20) + 8 wäre auch richtig, steht aber nicht zur Wahl | nicht durchgeführt | – |
-| VT1A-074 | subtrahieren | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | nicht durchgeführt | – |
-| VT1A-075 | subtrahieren | Sicherung (St. 3) | nein | 10: (−3) + 11 wäre auch richtig, steht nicht zur Wahl | nicht durchgeführt | – |
-| VT1A-076 | ketten | Test (St. 3) | nein | 13: Die 6 im Text ist das Ergebnis der ersten Kette, nicht die Antwort (16) | nicht durchgeführt | – |
-| VT1A-077 | ketten | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-078 | ketten | Korrektur (St. 2) | nein | 5: vier Ereignisse, je Satz eines; 10: 8 + 3 − 5 + 2 wäre auch richtig, steht nicht zur Wahl | nicht durchgeführt | – |
-| VT1A-079 | ketten | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; ersetzt eine reine „Berechne …“-Kette, die `bauen.py` als zu nah am Bestand abgelehnt hat | nicht durchgeführt | – |
-| VT1A-080 | ketten | Sicherung (St. 3) | nein | ok | nicht durchgeführt | – |
-| VT1A-081 | verstehen | Test (St. 3) | nein | 11: Lösungsweg begrenzt auf „ganze Zahl“ | nicht durchgeführt | Der Grenzfall 0 (gleich ist nicht kleiner) ist streng; ein Kind mit richtigem Verständnis könnte −1 nennen. Genau das soll der Test trennen. |
-| VT1A-082 | verstehen | Korrektur (St. 2) | nein | 9: Lesart „der Betrag (wovon?)“ gefunden, darum „hat das Ergebnis einen kleineren Betrag als die Zahl vorher“ | nicht durchgeführt | – |
-| VT1A-083 | verstehen | Korrektur (St. 2) | nein | ok | nicht durchgeführt | Auch 0 ist ein Gegenbeispiel; die richtige Option nennt −4, das stimmt. |
-| VT1A-084 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (jede Zahl einsetzen) | nicht durchgeführt | – |
-| VT1A-085 | verstehen | Sicherung (St. 3) | nein | ok | nicht durchgeführt | – |
+| VT1A-056 | zahlengerade | Test (St. 3) | nein | ok | bestanden | „Die Striche werden von links gezählt“: Dass der linke Endstrich der 1. Strich ist, steht nicht da; es geht aber ohne ihn, weil nur Abstände zwischen Strich-Nummern zählen. |
+| VT1A-057 | zahlengerade | Korrektur (St. 2) | nein | 13: Das Ergebnis −4 kommt nicht im Text vor | bestanden | – |
+| VT1A-058 | zahlengerade | Korrektur (St. 2) | nein | ok | bestanden | Kleines Ergebnis (3); das Fehlbild 4 („0 in der Mitte“) ist der eigentliche Prüfpunkt. |
+| VT1A-059 | zahlengerade | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-060 | zahlengerade | Sicherung (St. 3) | nein | ok | bestanden | Die Option „Bei 10 oder 20 Abschnitten, sonst nicht“ stimmt für 10 und 20, ist aber als Ganzes falsch (Punkt 10: kein wahres Teilurteil?). Ich halte sie für zulässig, weil „sonst nicht“ zum Urteil gehört. |
+| VT1A-061 | betrag | Test (St. 3) | nein | 1: „ganze Zahl“ gestrichen (Karte führt es erst später), Schrittlänge erklärt | bestanden, danach geändert: „Immer …“-Ablenker umformuliert zu „3 Schritte, egal wo die Zahlen liegen“ / „15 Schritte, …“ | – |
+| VT1A-062 | betrag | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-063 | betrag | Korrektur (St. 2) | nein | 6: vorstellbar (−4 °C morgens, 4 °C mittags) | bestanden | – |
+| VT1A-064 | betrag | Sicherung (St. 2) | nein | ok | bestanden, danach geändert: „ganze Zahlen“ ersetzt: Striche bei Zahlen ohne Komma im Abstand 1 | – |
+| VT1A-065 | betrag | Sicherung (St. 3) | nein | 7: „jede Zahl auf der Zahlengeraden“ (auch Brüche); die richtige Aussage gilt auch dort | bestanden | – |
+| VT1A-066 | addieren | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-067 | addieren | Korrektur (St. 2) | nein | 9: Lesart „15 + (−6) = 9 € Schulden“ gefunden, darum „wenn sie mit Toms Geld am Anfang beginnt“ ergänzt | bestanden | – |
+| VT1A-068 | addieren | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-069 | addieren | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (Ausrechnen ist der direkte Weg) | bestanden | – |
+| VT1A-070 | addieren | Sicherung (St. 3) | nein | ok | bestanden, danach geändert: Ablenker „negative Zahl kleiner als die positive“ (immer wahr) ersetzt durch „positive Zahl weiter von 0 weg“ | – |
+| VT1A-071 | subtrahieren | Test (St. 3) | nein | 10: „kleiner als −6“ ist möglich, aber nicht sicher; Frage „sicher“ trägt das | bestanden | Ob Kinder „sicher“ von „kann sein“ trennen, ist genau der Prüfpunkt. |
+| VT1A-072 | subtrahieren | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-073 | subtrahieren | Korrektur (St. 2) | nein | 10: (−20) + 8 wäre auch richtig, steht aber nicht zur Wahl | bestanden | – |
+| VT1A-074 | subtrahieren | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-075 | subtrahieren | Sicherung (St. 3) | nein | 10: (−3) + 11 wäre auch richtig, steht nicht zur Wahl | bestanden | – |
+| VT1A-076 | ketten | Test (St. 3) | nein | 13: Die 6 im Text ist das Ergebnis der ersten Kette, nicht die Antwort (16) | bestanden | – |
+| VT1A-077 | ketten | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-078 | ketten | Korrektur (St. 2) | nein | 5: vier Ereignisse, je Satz eines; 10: 8 + 3 − 5 + 2 wäre auch richtig, steht nicht zur Wahl | bestanden | – |
+| VT1A-079 | ketten | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; ersetzt eine reine „Berechne …“-Kette, die `bauen.py` als zu nah am Bestand abgelehnt hat | bestanden, danach geändert: Satz „Minuspunkte zählen wie negative Zahlen.“ ergänzt, „gestrichen“ im Text erläutert | – |
+| VT1A-080 | ketten | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-081 | verstehen | Test (St. 3) | nein | 11: Lösungsweg begrenzt auf „ganze Zahl“ | bestanden, danach geändert: Satz ergänzt: erlaubt sind alle ganzen Zahlen, auch 0 und negative | Der Grenzfall 0 (gleich ist nicht kleiner) ist streng; ein Kind mit richtigem Verständnis könnte −1 nennen. Genau das soll der Test trennen. |
+| VT1A-082 | verstehen | Korrektur (St. 2) | nein | 9: Lesart „der Betrag (wovon?)“ gefunden, darum „hat das Ergebnis einen kleineren Betrag als die Zahl vorher“ | bestanden | – |
+| VT1A-083 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | Auch 0 ist ein Gegenbeispiel; die richtige Option nennt −4, das stimmt. |
+| VT1A-084 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (jede Zahl einsetzen) | bestanden | – |
+| VT1A-085 | verstehen | Sicherung (St. 3) | nein | ok | bestanden | – |
 
 Bauart je Lernziel (Punkt 16, höchstens zwei gleiche Baupläne): Den Nachweis schreibt `bauen.py` in `bestandsvergleich-welle2.md`.
 
 ## Blindlösung (Vorgabe 20)
 
-**Nicht durchgeführt.** In dieser Sitzung hatte ich kein Agent-Werkzeug, also keinen Unter-Helfer, den ich hätte starten können. Statt dessen habe ich alle 30 Aufgaben selbst nach zweiten Lesarten durchgelesen; das ist nicht blind. Geändert habe ich dabei 067, 082 (zweite Lesart), 061, 065 (Wort, das die Karte noch nicht einführt). Die Blindlösung muss der Auftraggeber machen lassen. Für den Blindleser sind nur `aufgabe.f.text` und `aufgabe.a` (bei Auswahl) weiterzugeben, dazu die Erklärungen der Lernkarte aus `inhalte/themen/zahlen.ganz.json` – nicht `w`, nicht `fehlbilder`, nicht `o`.
+Durchgeführt vom Auftraggeber (zweiter Leser, nur Text, Optionen und Erklärung der Lernkarte). Alle Antworten stimmen mit dem Soll überein. Gemeldete Wörter und Lesarten habe ich nachgebessert (Spalte „Blindlösung“). Geänderte Aufgaben der ganzen Welle 2, die erneut blind gelöst werden sollen: VT1A-061, 064, 070, 079, 081, 088, 091, 092, 096, 097, 099, 100, 102, 110, 111, 124. Geprüft und unverändert gelassen: VT1A-078 und VT1A-084 (eindeutig; bei 078 legt „wie viel Geld Mia am Ende mehr hat“ die Rechnung fest, bei 084 ist der Grenzfall −6 + 6 = 0 im Text als „rechts von 0“ entschieden).
 
 ## Prüfläufe
 

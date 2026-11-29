@@ -226,7 +226,7 @@
     "g": "einkleidung",
     "y": "zahl",
     "f": {
-     "text": "Beim Sportfest werden 48 Kinder auf Mannschaften verteilt. Alle Mannschaften sind gleich groß und haben mindestens 2, aber höchstens 10 Kinder. Welche Anzahl an Mannschaftsgrößen kommt dafür in Frage?"
+     "text": "Beim Sportfest werden 48 Kinder auf Mannschaften verteilt. Alle Mannschaften sind gleich groß und haben mindestens 2, aber höchstens 10 Kinder. Wie viele verschiedene Mannschaftsgrößen sind möglich?"
     },
     "o": {
      "wert": 5

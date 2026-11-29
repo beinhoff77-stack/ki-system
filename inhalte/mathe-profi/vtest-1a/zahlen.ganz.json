@@ -323,14 +323,14 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Immer 3 Schritte",
+     "antwort": "3 Schritte, egal wo die Zahlen liegen",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nur an Zahlen auf derselben Seite der 0 gedacht: 9 − 6; liegen sie auf verschiedenen Seiten, sind es 6 + 9"
     },
     {
      "index": 1,
-     "antwort": "Immer 15 Schritte",
+     "antwort": "15 Schritte, egal wo die Zahlen liegen",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die Beträge immer addiert; liegen beide auf derselben Seite, sind es nur 9 − 6"
@@ -355,8 +355,8 @@
      "text": "Auf der Zahlengeraden liegen zwei Zahlen. Die eine hat den Betrag 6, die andere den Betrag 9. Wie viele Schritte sind es von der einen Zahl zur anderen, wenn jeder Schritt 1 lang ist?"
     },
     "a": [
-     "Immer 3 Schritte",
-     "Immer 15 Schritte",
+     "3 Schritte, egal wo die Zahlen liegen",
+     "15 Schritte, egal wo die Zahlen liegen",
      "Jede Anzahl von 3 bis 15 Schritten",
      "3 oder 15 Schritte"
     ],
@@ -521,13 +521,13 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Wie viele ganze Zahlen liegen auf der Zahlengeraden zwischen −6 und der Gegenzahl von −6? Die beiden Zahlen selbst zählen nicht mit."
+     "text": "Auf einer Zahlengeraden steht bei jeder Zahl ohne Komma ein Strich, die Striche haben den Abstand 1. Wie viele Striche liegen zwischen −6 und der Gegenzahl von −6? Die Striche bei den beiden Zahlen selbst zählen nicht mit."
     },
     "o": {
      "wert": 11
     },
     "c": "(6 - 1) + 1 + (6 - 1)",
-    "w": "Die Gegenzahl von −6 ist 6. Dazwischen liegen −5, −4, −3, −2, −1, dann die 0, dann 1, 2, 3, 4, 5. Das sind 5 Zahlen links von 0, die 0 selbst und 5 Zahlen rechts von 0, zusammen 11."
+    "w": "Die Gegenzahl von −6 ist 6. Dazwischen liegen die Striche bei −5, −4, −3, −2, −1, dann die 0, dann 1, 2, 3, 4, 5. Das sind 5 Zahlen links von 0, die 0 selbst und 5 Zahlen rechts von 0, zusammen 11."
    }
   },
   {
@@ -852,10 +852,10 @@
     },
     {
      "index": 2,
-     "antwort": "Wenn die negative Zahl kleiner ist als die positive",
+     "antwort": "Wenn die positive Zahl weiter von 0 weg ist als die negative",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das gilt immer, sagt also nichts; (−3) + 8 = 5 ist positiv, obwohl −3 kleiner ist als 8"
+     "beschreibung": "Die beiden Zahlen vertauscht; dann führt der Schritt nach rechts über die 0 hinaus: (−3) + 8 = 5"
     },
     {
      "index": 3,
@@ -878,7 +878,7 @@
     "a": [
      "Wenn die negative Zahl in der Rechnung vorne steht",
      "Wenn die negative Zahl weiter von 0 weg ist als die positive",
-     "Wenn die negative Zahl kleiner ist als die positive",
+     "Wenn die positive Zahl weiter von 0 weg ist als die negative",
      "Wenn beide Zahlen gleich weit von 0 weg sind"
     ],
     "o": {
@@ -1404,7 +1404,7 @@
     "g": "einkleidung",
     "y": "zahl",
     "f": {
-     "text": "Bei einem Spiel steht Ben bei −13 Punkten. Er bekommt 8 Punkte. Dann werden ihm 9 Minuspunkte gestrichen. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?"
+     "text": "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. Ben bekommt 8 Punkte. Dann werden 9 seiner Minuspunkte gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?"
     },
     "o": {
      "wert": -7,
@@ -1521,7 +1521,7 @@
     "g": "parameter",
     "y": "zahl",
     "f": {
-     "text": "Aussage: „Zieht man von −5 eine ganze Zahl ab, ist das Ergebnis kleiner als −5.“ Für manche Zahlen stimmt die Aussage nicht. Welches ist die größte Zahl, die ein Gegenbeispiel ist?"
+     "text": "Aussage: „Zieht man von −5 eine ganze Zahl ab, ist das Ergebnis kleiner als −5.“ Für manche Zahlen stimmt die Aussage nicht. Welches ist die größte Zahl, die ein Gegenbeispiel ist? Erlaubt sind alle ganzen Zahlen, also auch 0 und negative Zahlen."
     },
     "o": {
      "wert": 0

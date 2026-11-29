@@ -49,7 +49,7 @@ neu(T, "parallelen", "sicherung", "einkleidung", Z(
     bestand="themen parallelen „g ist die waagrechte Gerade durch den Punkt (0 | −3). Der Streifen enthält alle Punkte mit höchstens 3 Abstand von g …“ (Auswahl eines Punkts)",
     unterschied="Gleiche Leistung wie der Bestand (Lage zum Streifen), hier für vier Punkte mit zwei Randpunkten gezählt. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "parallelen", "sicherung", "transfer", Z(
-    "Gesucht sind alle Punkte, die von der x-Achse den Abstand 3 haben und zugleich von der y-Achse den Abstand 3. Wie viele solche Punkte gibt es?",
+    "Zur Erinnerung: Die x-Achse ist die waagrechte Gerade durch (0 | 0), die y-Achse die senkrechte Gerade durch (0 | 0). Gesucht sind alle Punkte, die von der x-Achse den Abstand 3 haben und zugleich von der y-Achse den Abstand 3. Wie viele solche Punkte gibt es?",
     4, "2 * 2", lambda: sum(1 for x in range(-9, 10) for y in range(-9, 10) if abs(y) == 3 and abs(x) == 3),
     "Abstand 3 von der x-Achse: zwei waagrechte Parallelen, y = 3 und y = −3. Abstand 3 von der y-Achse: zwei senkrechte Parallelen, x = 3 und x = −3. "
     "Jede waagrechte schneidet jede senkrechte einmal: 2 · 2 = 4 Punkte, nämlich (3 | 3), (−3 | 3), (3 | −3) und (−3 | −3).",
@@ -59,16 +59,16 @@ neu(T, "parallelen", "sicherung", "transfer", Z(
     bestand="themen parallelen (Bonus) „Ein Streifen um die Gerade g ist 6 cm breit, ein zweiter Streifen um eine zu g senkrechte Gerade h …“",
     unterschied="Dort (Bonus) Streifen und Flächen; hier zwei Paare von Parallelen zu den Achsen und ihre Schnittpunkte. Warum kein Schema: Man muss bei beiden Achsen an beide Seiten denken.")
 # ═════════ verknuepfen ═════════
-neu(T, "verknuepfen", "test", "parameter", Z(
-    "M ist 7 cm von der Geraden g entfernt. Gesucht sind Punkte, die von M genau 3 cm und von g genau d cm entfernt sind. Die Zahl d darfst du frei wählen. Wie viele solche Punkte kann es höchstens geben?",
-    2, "2", lambda: max((2 if abs(7 - d) < 3 else (1 if abs(7 - d) == 3 else 0)) + (2 if 7 + d < 3 else (1 if 7 + d == 3 else 0)) for d in [F(k, 4) for k in range(1, 80)]),
-    "Die Punkte mit Abstand d von g liegen auf zwei Parallelen. Die Parallele auf der anderen Seite von g ist 7 + d cm von M entfernt, also mehr als 3 cm: Sie trifft den Kreis nie. "
-    "Die Parallele auf der Seite von M kann den Kreis höchstens zweimal schneiden, zum Beispiel bei d = 6 (sie ist dann 1 cm von M entfernt). Mehr als 2 Punkte gibt es also nie.",
-    [(4, "Gedacht, beide Parallelen könnten den Kreis zweimal schneiden: 2 · 2", "2 * 2"),
-     (3, "Gedacht, die zweite Parallele könne den Kreis wenigstens berühren: 2 + 1", "2 + 1")]),
-    regel=AB, lehrplan=LP, idee="hoechstzahl_bei_freiem_abstand", bauplan="f", schema=False, alt=None,
+neu(T, "verknuepfen", "test", "transfer", Z(
+    "M ist 7 cm von der Geraden g entfernt. Gesucht sind Punkte, die von M genau 3 cm und von g genau 6 cm entfernt sind. Ein Kind sagt: „Die gibt es nicht. 3 cm reichen von M aus nicht bis in die Nähe von g.“ Wie viele solche Punkte gibt es wirklich?",
+    2, "2", lambda: sum((2 if dm < 3 else (1 if dm == 3 else 0)) for dm in (abs(7 - 6), 7 + 6)),
+    "Abstand 6 cm von g: zwei Parallelen. Die auf der Seite von M liegt 6 cm vor g, also nur 7 − 6 = 1 cm von M entfernt. Sie schneidet den Kreis mit 3 cm zweimal. "
+    "Die Parallele auf der anderen Seite von g ist 7 + 6 = 13 cm von M entfernt und trifft den Kreis nicht. Es gibt 2 Punkte.",
+    [(0, "Wie das Kind gedacht, die Punkte müssten nahe bei g liegen", "0"),
+     (4, "Bei beiden Parallelen zwei Schnittpunkte angenommen: 2 + 2", "2 + 2")]),
+    regel=AB, lehrplan=LP, idee="parallele_nahe_bei_m", bauplan="b", schema=False, alt=None,
     bestand="themen verknuepfen (Test) „M hat von g den Abstand 1 cm. Wie viele Punkte haben von M den Abstand 3 cm und von g den Abstand 2 cm?“",
-    unterschied="Dort sind alle Abstände fest und es wird gezählt; hier ist ein Abstand frei, und man muss für alle Werte begründen, warum die ferne Parallele nie trifft (Höchstzahl). Warum kein Schema: Kein Zählen eines festen Falls, sondern ein Urteil über alle Fälle.")
+    unterschied="Dort ist der Abstand zu g kleiner als der zu M; hier liegt die nahe Parallele dicht bei M, obwohl 6 cm nach „weit weg“ klingt, und ein Kind begründet falsch. Warum kein Schema: Die Fehlbegründung lenkt ab, man muss die Lage der Parallele zu M selbst bestimmen. Ersetzt die erste Fassung mit frei wählbarem d (zu schwer).")
 neu(T, "verknuepfen", "korrektur", "umkehr", Z(
     "Ein Baum M steht 2 m von einem geraden Zaun g entfernt. Ein Schatz liegt 4 m vom Baum und 2 m vom Zaun entfernt. Ein Kind prüft nur die Parallele auf der Seite des Baums und findet 2 Stellen. Wie viele Stellen gibt es insgesamt?",
     3, "2 + 1", lambda: sum((2 if dm < 4 else (1 if dm == 4 else 0)) for dm in (abs(2 - 2), 2 + 2)),

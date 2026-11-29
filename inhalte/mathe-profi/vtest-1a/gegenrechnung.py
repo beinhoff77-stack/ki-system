@@ -271,7 +271,7 @@ wahl_genau("067", lambda o: term(o) == -15 + 6)
 zahl("068", next(x for x in range(-50, 50) if 4 + x == -7))
 wahl_genau("069", lambda o: term(o) == max(-40 + 25, -25 + 40, -40 - 25, 40 - 50))
 PAARE = [(a, b) for a in range(-25, 0) for b in range(1, 26)]
-regeln_070 = {"weiter von 0": lambda a, b: -a > b, "vorne": lambda a, b: True, "kleiner ist als die positive": lambda a, b: a < b, "gleich weit": lambda a, b: -a == b}
+regeln_070 = {"positive Zahl weiter": lambda a, b: b > -a, "weiter von 0": lambda a, b: -a > b, "vorne": lambda a, b: True, "gleich weit": lambda a, b: -a == b}
 wahl_genau("070", lambda o: all(next(f for k, f in regeln_070.items() if k in o)(a, b) == (a + b < 0) for a, b in PAARE))
 # subtrahieren
 S_071 = [x for x in range(-100, 101) if 6 - x > 6]
@@ -332,7 +332,7 @@ wahl_genau("091", lambda o: set(re.findall(r"Sekante|Passante|Tangente", o)) == 
 passante = {d for d in range(0, 40) if lage(d, 6) == "Passante"}
 def menge_092(o):
     z = zahlen_in(o)[0]
-    return {d for d in range(0, 40) if (d > z if "über" in o else d < z if "unter" in o else d == z)}
+    return {d for d in range(0, 40) if (d > z if "über" in o else d < z if "unter" in o else d >= z if "ab" in o else d == z)}
 
 
 wahl_genau("092", lambda o: menge_092(o) == passante)
@@ -344,20 +344,20 @@ wahl("096", "Es hat recht, wenn seine Raute kein Quadrat ist", True)
 seiten = {"AB": 5, "BC": 5, "CD": 8, "DA": 8}
 nachbar_gleich = seiten["AB"] == seiten["BC"] and seiten["CD"] == seiten["DA"]
 gegen_gleich = seiten["AB"] == seiten["CD"]
-wahl("097", "Drachen" if nachbar_gleich and not gegen_gleich else "?", True)
+wahl("097", "Beide haben recht", True)   # 4 gleich lange Seiten: Raute; dazu 4 rechte Winkel: Quadrat (genauester Name)
 A_, B_, C_ = (1, 1), (5, 1), (5, 4)
 D_ = (A_[0] + C_[0] - B_[0], A_[1] + C_[1] - B_[1])
 wahl_genau("098", lambda o: tuple(zahlen_in(o)) == D_)
 ecken = [(-3, -1), (3, -1), (3, 5), (-3, 5)]
 s_ = [abs(ecken[i][0] - ecken[(i + 1) % 4][0]) + abs(ecken[i][1] - ecken[(i + 1) % 4][1]) for i in range(4)]
 wahl("099", "Quadrat" if len(set(s_)) == 1 else "Rechteck", True)
-EIG = {"Quadrat": {"4 gleich lange Seiten", "4 rechte Winkel", "Gegenseiten gleich lang"},       # Tabelle der Erklärung (Raute ohne rechten Winkel)
-       "Raute": {"4 gleich lange Seiten", "Gegenseiten gleich lang", "Kein rechter Winkel"},
-       "Rechteck": {"4 rechte Winkel", "Gegenseiten gleich lang"}}
+EIG = {"Quadrat": {"Vier gleich lange Seiten", "Vier rechte Winkel in den Ecken", "Genau vier Ecken"},       # Tabelle der Erklärung (Raute ohne rechten Winkel)
+       "Raute": {"Vier gleich lange Seiten", "Genau vier Ecken", "Kein rechter Winkel"},
+       "Rechteck": {"Vier rechte Winkel", "Genau vier Ecken"}}
 wahl_genau("100", lambda o: o in EIG["Quadrat"] and o in EIG["Raute"] and o not in EIG["Rechteck"])
 # verstehen
 wahl("101", "Sie stimmt", all(lage(0, r) == "Sekante" for r in range(1, 100)))
-wahl("102", "Ein Parallelogramm ohne rechten Winkel", True)
+wahl("102", "Eine Raute ohne rechten Winkel", True)
 wahl("103", "Sie irrt sich", lage(2, 1) == "Passante")
 wahl_genau("104", lambda o: (lambda z: z[0] > 0 and not z[1] > 0)(zahlen_in(o)))
 wahl("105", "Sie stimmt immer", all(F(w, 2) < 90 for w in range(91, 180)))
@@ -381,7 +381,7 @@ wahl_genau("108", lambda o: abs(zahlen_in(o)[1] - (-1)) == 4)
 zahl("109", sum(1 for (x, y) in ((0, 0), (2, 1), (4, -6), (1, -5)) if abs(y - (-2)) <= 3))
 zahl("110", sum(1 for x in range(-10, 11) for y in range(-10, 11) if abs(y) == 3 and abs(x) == 3))
 # verknuepfen
-zahl("111", max(sum(treffer(dm, 3) for dm in parallelen(7, F(k, 4))) for k in range(1, 200)))
+zahl("111", sum(treffer(dm, 3) for dm in parallelen(7, 6)))
 zahl("112", sum(treffer(dm, 4) for dm in parallelen(2, 2)))
 zahl("113", min(F(k, 4) for k in range(1, 200) if 1 in [treffer(dm, 2) for dm in parallelen(7, F(k, 4))]))
 zahl("114", sum(treffer(dm, 4) for dm in parallelen(6, 1)))

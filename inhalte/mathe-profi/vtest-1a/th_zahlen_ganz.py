@@ -65,8 +65,8 @@ neu(T, "zahlengerade", "sicherung", "begruenden", W(
 neu(T, "betrag", "test", "verknuepfen", W(
     "Auf der Zahlengeraden liegen zwei Zahlen. Die eine hat den Betrag 6, die andere den Betrag 9. Wie viele Schritte sind es von der einen Zahl zur anderen, wenn jeder Schritt 1 lang ist?",
     "3 oder 15 Schritte",
-    [("Immer 3 Schritte", "Nur an Zahlen auf derselben Seite der 0 gedacht: 9 − 6; liegen sie auf verschiedenen Seiten, sind es 6 + 9", abs(6 - (-9)) == 15),
-     ("Immer 15 Schritte", "Die Beträge immer addiert; liegen beide auf derselben Seite, sind es nur 9 − 6", abs(6 - 9) == 3),
+    [("3 Schritte, egal wo die Zahlen liegen", "Nur an Zahlen auf derselben Seite der 0 gedacht: 9 − 6; liegen sie auf verschiedenen Seiten, sind es 6 + 9", abs(6 - (-9)) == 15),
+     ("15 Schritte, egal wo die Zahlen liegen", "Die Beträge immer addiert; liegen beide auf derselben Seite, sind es nur 9 − 6", abs(6 - 9) == 3),
      ("Jede Anzahl von 3 bis 15 Schritten", "Gedacht, die Zahlen könnten irgendwo liegen; mit Betrag 6 gibt es aber nur 6 und −6, mit Betrag 9 nur 9 und −9", {abs(a - b) for a in (6, -6) for b in (9, -9)} == {3, 15})],
     "Betrag 6 haben die Zahlen 6 und −6, Betrag 9 haben 9 und −9. Liegen beide auf derselben Seite der 0 (6 und 9 oder −6 und −9), sind es 9 − 6 = 3 Schritte. "
     "Liegen sie auf verschiedenen Seiten (6 und −9 oder −6 und 9), sind es 6 + 9 = 15 Schritte. Andere Möglichkeiten gibt es nicht.",
@@ -92,9 +92,9 @@ neu(T, "betrag", "korrektur", "einkleidung", Z(
     bestand="themen betrag „Ein Taucher ist auf −14 m. Wie viele Meter ist er von der Wasseroberfläche entfernt?“; Erklärung betrag (Taucher −7 m, Vogel 7 m)",
     unterschied="Dort wird ein einzelner Abstand zur 0 gelesen; hier muss man aus „genauso weit unter wie über null“ die Gegenzahl erschließen und beide Abstände zusammensetzen. Warum kein Schema: Die Temperatur am Morgen steht nicht im Text.")
 neu(T, "betrag", "sicherung", "darstellung", Z(
-    "Wie viele ganze Zahlen liegen auf der Zahlengeraden zwischen −6 und der Gegenzahl von −6? Die beiden Zahlen selbst zählen nicht mit.",
+    "Auf einer Zahlengeraden steht bei jeder Zahl ohne Komma ein Strich, die Striche haben den Abstand 1. Wie viele Striche liegen zwischen −6 und der Gegenzahl von −6? Die Striche bei den beiden Zahlen selbst zählen nicht mit.",
     11, "(6 - 1) + 1 + (6 - 1)", lambda: len(range(-5, 6)),
-    "Die Gegenzahl von −6 ist 6. Dazwischen liegen −5, −4, −3, −2, −1, dann die 0, dann 1, 2, 3, 4, 5. "
+    "Die Gegenzahl von −6 ist 6. Dazwischen liegen die Striche bei −5, −4, −3, −2, −1, dann die 0, dann 1, 2, 3, 4, 5. "
     "Das sind 5 Zahlen links von 0, die 0 selbst und 5 Zahlen rechts von 0, zusammen 11.",
     [(12, "Die Schritte von −6 bis 6 gezählt statt der Zahlen dazwischen: 6 + 6", "6 + 6"),
      (10, "Die 0 vergessen: 5 + 5", "5 + 5"),
@@ -160,7 +160,7 @@ neu(T, "addieren", "sicherung", "begruenden", W(
     "Eine negative Zahl und eine positive Zahl werden addiert. Wann ist das Ergebnis negativ?",
     "Wenn die negative Zahl weiter von 0 weg ist als die positive",
     [("Wenn die negative Zahl in der Rechnung vorne steht", "Gedacht, die Reihenfolge entscheide; (−3) + 8 = 5 ist positiv, obwohl die negative Zahl vorne steht", -3 + 8 > 0),
-     ("Wenn die negative Zahl kleiner ist als die positive", "Das gilt immer, sagt also nichts; (−3) + 8 = 5 ist positiv, obwohl −3 kleiner ist als 8", -3 < 8 and -3 + 8 > 0),
+     ("Wenn die positive Zahl weiter von 0 weg ist als die negative", "Die beiden Zahlen vertauscht; dann führt der Schritt nach rechts über die 0 hinaus: (−3) + 8 = 5", -3 + 8 > 0),
      ("Wenn beide Zahlen gleich weit von 0 weg sind", "Dann heben sie sich auf: (−6) + 6 = 0, das ist nicht negativ", -6 + 6 == 0)],
     "Plus eine positive Zahl führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die positive Zahl näher an der 0 liegt. "
     "Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die positive Zahl weiter weg, ist das Ergebnis positiv: (−3) + 8 = 5. Sind beide gleich weit weg, kommt 0 heraus.",
@@ -254,7 +254,7 @@ neu(T, "ketten", "korrektur", "darstellung", W(
     bestand="themen ketten „Welche Rechnung gehört zu: Starte bei −4, gehe 6 nach rechts und dann 9 nach links?“; rollend-5 „Dein Kontostand ist −20 €. Dann kommen 85 € …“",
     unterschied="Dort werden Schritte auf der Zahlengeraden oder ein Kontostand gerechnet; hier wird eine Geschichte mit „erlassen“ in eine Kette mit Klammern übersetzt; die falschen Ketten führen auf verschiedene Werte. Warum kein Schema: Die Optionen sind Ketten, keine Werte; gefragt ist die Übersetzung.")
 neu(T, "ketten", "sicherung", "einkleidung", Z(
-    "Bei einem Spiel steht Ben bei −13 Punkten. Er bekommt 8 Punkte. Dann werden ihm 9 Minuspunkte gestrichen. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?",
+    "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. Ben bekommt 8 Punkte. Dann werden 9 seiner Minuspunkte gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?",
     -7, "-13 + 8 - (-9) + (-11)", lambda: (8 + 9) - (13 + 11),
     "Als Rechenkette: −13 + 8 − (−9) + (−11). Gestrichene Minuspunkte werden abgezogen, das wirkt wie plus 9. Neue Minuspunkte sind plus (−11), also minus 11. "
     "Plus-Zahlen: 8 + 9 = 17. Minus-Zahlen: 13 + 11 = 24. 17 − 24 = −7. Ben hat jetzt −7 Punkte.",
@@ -276,7 +276,7 @@ neu(T, "ketten", "sicherung", "begruenden", W(
     unterschied="Dort wird die Regel bestätigt oder zum geschickten Rechnen benutzt; hier wird sie auf vier Ketten mit dreistelligen Zahlen angewendet, wo Ausrechnen mühsam ist und das Erkennen der mitgewanderten Zeichen schneller. Warum kein Schema: Kein geübtes Format; die Einsicht ist der kurze Weg.")
 # ═════════ verstehen ═════════
 neu(T, "verstehen", "test", "parameter", Z(
-    "Aussage: „Zieht man von −5 eine ganze Zahl ab, ist das Ergebnis kleiner als −5.“ Für manche Zahlen stimmt die Aussage nicht. Welches ist die größte Zahl, die ein Gegenbeispiel ist?",
+    "Aussage: „Zieht man von −5 eine ganze Zahl ab, ist das Ergebnis kleiner als −5.“ Für manche Zahlen stimmt die Aussage nicht. Welches ist die größte Zahl, die ein Gegenbeispiel ist? Erlaubt sind alle ganzen Zahlen, also auch 0 und negative Zahlen.",
     0, "0", lambda: max(x for x in range(-100, 101) if not (-5 - x < -5)),
     "Für 1, 2, 3, … stimmt die Aussage: −5 − 1 = −6 ist kleiner als −5. Für 0 kommt −5 − 0 = −5 heraus, das ist nicht kleiner als −5, sondern gleich. "
     "Also ist 0 ein Gegenbeispiel. Negative Zahlen sind auch Gegenbeispiele, zum Beispiel −5 − (−1) = −4, aber sie sind kleiner als 0. Das größte Gegenbeispiel ist 0.",

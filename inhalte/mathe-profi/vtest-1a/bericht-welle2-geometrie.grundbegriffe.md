@@ -28,39 +28,39 @@ Keine Grafik. Jede Figur ist in Worten beschrieben (Radien, Abstände, Seitenlä
 |---|---|---|---|
 | strecken | Strecke [AB], Einheit (Kästchen), „auf gleicher Höhe“, 0 dazwischen → addieren, sonst abziehen | Koordinatensystem, x-Achse, y-Achse, Ursprung, P(3 \| −2), erste Zahl x (rechts/links), zweite Zahl y (oben/unten), verschieben | 086: „erste Zahl (x)“ statt „x-Koordinate“ (das Wort steht nur im Merke) |
 | kreis_lage | Radius r, Mittelpunkt M, Abstand d, Tangente, Sekante, Passante, zwei Kreise „berühren sich“ / „getrennt“ | + parallel, senkrecht, Lot, Abstand = Länge des Lots | keine nötig („Durchmesser“, im Bestand benutzt, kommt nicht vor) |
-| vierecke | Raute, Quadrat, rechter Winkel, genauester Name; Tabelle: Rechteck, Parallelogramm, Trapez, Drachen („2 Paare gleicher Nachbarseiten“), Gegenseiten | + Winkel, Schenkel, °, spitz, recht, stumpf, gestreckt, überstumpf | keine nötig. „Trapez“ habe ich gemieden: Die Tabelle sagt „2 Seiten parallel“, das lässt offen, ob genau oder mindestens. |
+| vierecke | Raute, Quadrat, rechter Winkel, genauester Name (Tabelle im Bild: Rechteck, Parallelogramm, Trapez, Drachen; laut Blindleser nicht als Erklärung lesbar, darum nicht mehr benutzt) | + Winkel, Schenkel, °, spitz, recht, stumpf, gestreckt, überstumpf | 096: „Zur Erinnerung: Ein Rechteck ist ein Viereck mit 4 rechten Winkeln.“ (nur das Wort). Drachen, Parallelogramm, Trapez, Gegenseiten kommen nicht mehr vor. |
 | verstehen | Aussage, Gegenbeispiel, Skizze | alle oben | keine nötig („halbieren“ ist Alltagswort) |
 
 ## Tabelle je Aufgabe (Vorgabe 19)
 
 | Kennung | Lernziel | Rolle | Schema | 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|
-| VT1A-086 | strecken | Test (St. 3) | nein | ok | nicht durchgeführt | – |
-| VT1A-087 | strecken | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-088 | strecken | Korrektur (St. 2) | nein | 1: „geradeaus“ statt „senkrecht“ (kommt erst in `lagebeziehungen`) | nicht durchgeführt | – |
-| VT1A-089 | strecken | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | nicht durchgeführt | – |
-| VT1A-090 | strecken | Sicherung (St. 3) | nein | 10: Den Ablenker „Bei (2 \| 4), weil man nach rechts zählt“ (richtiges Teilurteil) beim eigenen Durchlesen ersetzt durch „Bei (5 \| 4) oder bei (−5 \| 4)“ | nicht durchgeführt | – |
-| VT1A-091 | kreis_lage | Test (St. 3) | nein | 10: „Immer eine Sekante“ trifft einen der beiden Fälle; das „immer“ macht die Option falsch | nicht durchgeführt | Wie bei VT1A-061: Ablenker, die einen Fall nennen; für eine Aufgabe mit mehreren Antworten halte ich das für zulässig. |
-| VT1A-092 | kreis_lage | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-093 | kreis_lage | Korrektur (St. 2) | nein | ok | nicht durchgeführt | Fehlbild 2 („überlappen“) nennt einen Fall, den die Karte in dieser Etappe nicht benennt (nur „berühren“ und „getrennt“). |
-| VT1A-094 | kreis_lage | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; Zahlen zweimal geändert, weil `bauen.py`/`vtest_pruefen.py` „dieselben Zahlen“ wie im Bestand meldeten | nicht durchgeführt | – |
-| VT1A-095 | kreis_lage | Sicherung (St. 3) | nein | ok | nicht durchgeführt | – |
-| VT1A-096 | vierecke | Test (St. 3) | nein | 1: „Quadrat ist auch Rechteck“ folgt aus der Tabelle (4 rechte Winkel, Gegenseiten gleich), steht aber nicht wörtlich da | nicht durchgeführt | – |
-| VT1A-097 | vierecke | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-098 | vierecke | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-099 | vierecke | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (Bestandsformat, umformuliert) | nicht durchgeführt | – |
-| VT1A-100 | vierecke | Sicherung (St. 3) | nein | 1/2: Ablenker „Gegenseiten parallel“ ersetzt durch „Kein rechter Winkel“, weil die Tabelle der Karte „parallel“ bei Raute und Rechteck nicht nennt | nicht durchgeführt | – |
-| VT1A-101 | verstehen | Test (St. 3) | nein | ok | nicht durchgeführt | – |
-| VT1A-102 | verstehen | Korrektur (St. 2) | nein | 1: „Quadrat hat zwei Paare paralleler Seiten“ steht nicht in der Tabelle; es ist anschaulich klar | nicht durchgeführt | – |
-| VT1A-103 | verstehen | Korrektur (St. 2) | nein | ok | nicht durchgeführt | – |
-| VT1A-104 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | nicht durchgeführt | – |
-| VT1A-105 | verstehen | Sicherung (St. 3) | nein | ok | nicht durchgeführt | – |
+| VT1A-086 | strecken | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-087 | strecken | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-088 | strecken | Korrektur (St. 2) | nein | 1: „geradeaus“ statt „senkrecht“ (kommt erst in `lagebeziehungen`) | bestanden, danach geändert: Erklärsatz zur senkrechten Strecke (zweite Zahl y) ergänzt | – |
+| VT1A-089 | strecken | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-090 | strecken | Sicherung (St. 3) | nein | 10: Den Ablenker „Bei (2 \| 4), weil man nach rechts zählt“ (richtiges Teilurteil) beim eigenen Durchlesen ersetzt durch „Bei (5 \| 4) oder bei (−5 \| 4)“ | bestanden | – |
+| VT1A-091 | kreis_lage | Test (St. 3) | nein | 10: „Immer eine Sekante“ trifft einen der beiden Fälle; das „immer“ macht die Option falsch | bestanden, danach geändert: „Immer …“-Ablenker umformuliert zu „Eine Sekante/Passante, auf welcher Seite h auch liegt“ | Wie bei VT1A-061: Ablenker, die einen Fall nennen; für eine Aufgabe mit mehreren Antworten halte ich das für zulässig. |
+| VT1A-092 | kreis_lage | Korrektur (St. 2) | nein | ok | bestanden, danach geändert: Frage auf „alle möglichen Abstände“ gestellt; teilrichtiger Ablenker „Genau 12 cm“ ersetzt | – |
+| VT1A-093 | kreis_lage | Korrektur (St. 2) | nein | ok | bestanden | Fehlbild 2 („überlappen“) nennt einen Fall, den die Karte in dieser Etappe nicht benennt (nur „berühren“ und „getrennt“). |
+| VT1A-094 | kreis_lage | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; Zahlen zweimal geändert, weil `bauen.py`/`vtest_pruefen.py` „dieselben Zahlen“ wie im Bestand meldeten | bestanden | – |
+| VT1A-095 | kreis_lage | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-096 | vierecke | Test (St. 3) | nein | 1: „Quadrat ist auch Rechteck“ folgt aus der Tabelle (4 rechte Winkel, Gegenseiten gleich), steht aber nicht wörtlich da | bestanden, danach geändert: Satz „Zur Erinnerung: Ein Rechteck ist ein Viereck mit 4 rechten Winkeln.“ ergänzt (nur das Wort) | – |
+| VT1A-097 | vierecke | Korrektur (St. 2) | nein | ok | bestanden, danach geändert: ersetzt (Drachen nicht in der Erklärung, zu schwer): jetzt Raute oder Quadrat, genauester Name | – |
+| VT1A-098 | vierecke | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-099 | vierecke | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (Bestandsformat, umformuliert) | bestanden, danach geändert: Ablenker „Parallelogramm“ ersetzt durch „Ein Viereck ohne besonderen Namen“ | – |
+| VT1A-100 | vierecke | Sicherung (St. 3) | nein | 1/2: Ablenker „Gegenseiten parallel“ ersetzt durch „Kein rechter Winkel“, weil die Tabelle der Karte „parallel“ bei Raute und Rechteck nicht nennt | bestanden, danach geändert: „Gegenseiten“ und „Nachbarseiten“ entfernt; Optionen nur mit Wörtern der Karte | – |
+| VT1A-101 | verstehen | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-102 | verstehen | Korrektur (St. 2) | nein | 1: „Quadrat hat zwei Paare paralleler Seiten“ steht nicht in der Tabelle; es ist anschaulich klar | bestanden, danach geändert: ersetzt (Parallelogramm nicht in der Erklärung): Aussage „4 gleich lange Seiten ⇒ rechter Winkel“, Gegenbeispiel Raute | – |
+| VT1A-103 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-104 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-105 | verstehen | Sicherung (St. 3) | nein | ok | bestanden | – |
 
 Regel-Kennungen wie die Lernkarten (`regelbezug-lernkarten.json`): strecken `rr.plusminus` (steht im Katalog nicht bei dieser Einheit, Hinweis in `bestandsvergleich-welle2.md`), kreis_lage `id.geometrie.abstand`, vierecke und verstehen `id.geometrie.deckungsgleich`. Bei `verstehen` passt die Regel inhaltlich nur zu den Vierecks-Aufgaben. Ich habe sie trotzdem überall vergeben, wie in Welle 1: Jede Aufgabe trägt die Regel ihrer Lernkarte.
 
 ## Blindlösung (Vorgabe 20)
 
-**Nicht durchgeführt**, aus demselben Grund wie bei `zahlen.ganz`: kein Agent-Werkzeug in dieser Sitzung. Beim eigenen, nicht blinden Durchlesen habe ich 090 und 100 geändert.
+Durchgeführt vom Auftraggeber (zweiter Leser, nur Text, Optionen und Erklärung der Lernkarte). Alle Antworten stimmen mit dem Soll überein. Gemeldete Wörter und Lesarten habe ich nachgebessert (Spalte „Blindlösung“). Geänderte Aufgaben der ganzen Welle 2, die erneut blind gelöst werden sollen: VT1A-061, 064, 070, 079, 081, 088, 091, 092, 096, 097, 099, 100, 102, 110, 111, 124. Geprüft und unverändert gelassen: VT1A-078 und VT1A-084 (eindeutig; bei 078 legt „wie viel Geld Mia am Ende mehr hat“ die Rechnung fest, bei 084 ist der Grenzfall −6 + 6 = 0 im Text als „rechts von 0“ entschieden).
 
 ## Prüfläufe
 

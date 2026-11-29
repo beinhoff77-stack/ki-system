@@ -282,7 +282,7 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Gesucht sind alle Punkte, die von der x-Achse den Abstand 3 haben und zugleich von der y-Achse den Abstand 3. Wie viele solche Punkte gibt es?"
+     "text": "Zur Erinnerung: Die x-Achse ist die waagrechte Gerade durch (0 | 0), die y-Achse die senkrechte Gerade durch (0 | 0). Gesucht sind alle Punkte, die von der x-Achse den Abstand 3 haben und zugleich von der y-Achse den Abstand 3. Wie viele solche Punkte gibt es?"
     },
     "o": {
      "wert": 4
@@ -297,32 +297,32 @@
    "lernkarte": "verknuepfen",
    "pool": "test",
    "stufe": 3,
-   "typ": "parameter",
+   "typ": "transfer",
    "form": null,
    "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 2",
-   "idee": "hoechstzahl_bei_freiem_abstand",
-   "bauplan": "f",
+   "idee": "parallele_nahe_bei_m",
+   "bauplan": "b",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort sind alle Abstände fest und es wird gezählt; hier ist ein Abstand frei, und man muss für alle Werte begründen, warum die ferne Parallele nie trifft (Höchstzahl). Warum kein Schema: Kein Zählen eines festen Falls, sondern ein Urteil über alle Fälle.",
+   "abgrenzung": "Dort ist der Abstand zu g kleiner als der zu M; hier liegt die nahe Parallele dicht bei M, obwohl 6 cm nach „weit weg“ klingt, und ein Kind begründet falsch. Warum kein Schema: Die Fehlbegründung lenkt ab, man muss die Lage der Parallele zu M selbst bestimmen. Ersetzt die erste Fassung mit frei wählbarem d (zu schwer).",
    "regel": "id.geometrie.abstand",
    "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
-     "antwort": 4,
-     "rechnung": "2 * 2",
+     "antwort": 0,
+     "rechnung": "0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, beide Parallelen könnten den Kreis zweimal schneiden: 2 · 2"
+     "beschreibung": "Wie das Kind gedacht, die Punkte müssten nahe bei g liegen"
     },
     {
-     "antwort": 3,
-     "rechnung": "2 + 1",
+     "antwort": 4,
+     "rechnung": "2 + 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, die zweite Parallele könne den Kreis wenigstens berühren: 2 + 1"
+     "beschreibung": "Bei beiden Parallelen zwei Schnittpunkte angenommen: 2 + 2"
     }
    ],
    "ersetzt_test": true,
@@ -332,16 +332,16 @@
     "t": "verknuepfen",
     "p": "test",
     "s": 3,
-    "g": "parameter",
+    "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "M ist 7 cm von der Geraden g entfernt. Gesucht sind Punkte, die von M genau 3 cm und von g genau d cm entfernt sind. Die Zahl d darfst du frei wählen. Wie viele solche Punkte kann es höchstens geben?"
+     "text": "M ist 7 cm von der Geraden g entfernt. Gesucht sind Punkte, die von M genau 3 cm und von g genau 6 cm entfernt sind. Ein Kind sagt: „Die gibt es nicht. 3 cm reichen von M aus nicht bis in die Nähe von g.“ Wie viele solche Punkte gibt es wirklich?"
     },
     "o": {
      "wert": 2
     },
     "c": "2",
-    "w": "Die Punkte mit Abstand d von g liegen auf zwei Parallelen. Die Parallele auf der anderen Seite von g ist 7 + d cm von M entfernt, also mehr als 3 cm: Sie trifft den Kreis nie. Die Parallele auf der Seite von M kann den Kreis höchstens zweimal schneiden, zum Beispiel bei d = 6 (sie ist dann 1 cm von M entfernt). Mehr als 2 Punkte gibt es also nie."
+    "w": "Abstand 6 cm von g: zwei Parallelen. Die auf der Seite von M liegt 6 cm vor g, also nur 7 − 6 = 1 cm von M entfernt. Sie schneidet den Kreis mit 3 cm zweimal. Die Parallele auf der anderen Seite von g ist 7 + 6 = 13 cm von M entfernt und trifft den Kreis nicht. Es gibt 2 Punkte."
    }
   },
   {

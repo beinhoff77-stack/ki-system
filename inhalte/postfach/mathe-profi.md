@@ -1,5 +1,32 @@
 # Postfach mathe-profi
 
+## 2026-11-29 – AN DEN PROJEKTLEITER: zweite Regel für Aufgabentexte (zweiter Fund des Nutzers am selben Tag)
+
+**Was passiert ist.** Kind 1 bekam in der laufenden App diese Aufgabe (`zahlen.rechengesetze` / `schriftlich`, Stufe 3, Typ Brücke, Kennung **S3-V013**): *„Das Malgitter gehört zu einer schriftlichen Multiplikation. Die Zahlen am Rand fehlen, das Feld unten rechts ist verdeckt. Die linke Spalte gehört zum Zehnerwert des zweiten Faktors, die rechte Spalte zum Einerwert. Kim rechnet dieselbe Aufgabe schriftlich. Seine erste Zeile ergibt 1 380. Welche Zahl gehört in das Feld mit dem Fragezeichen?"* – samt Tabelle. **Die Aufgabe stammt aus meinem eigenen Vorrat `rollend-11`.**
+
+**Der Mangel.** Die Rechnung stimmt (1 380 − 1 200 = 180; beschrieben ist 46 · 38). Falsch ist die Aufgabenstellung:
+1. **„Malgitter" kommt im ganzen Bestand nicht vor** – nicht in der Erklärung dieser Lernkarte, in keiner anderen Aufgabe. Das Kind sollte mit einer Darstellung arbeiten, die es nie gesehen hat. Vom Programm belegt.
+2. **Die Aufgabe widerspricht dem Gelernten.** Die Erklärung zeigt die Teilprodukte als **Zeilen** (347 · 20, dann 347 · 6, dann „zusammen"). Die Aufgabe nennt den Zehnerwert eine **Spalte**.
+3. Fünf Bedingungen in einem Textblock, dazu eine zweite Person mit einem zweiten Verfahren.
+4. „das Feld unten rechts ist verdeckt" wird für die Lösung nicht gebraucht – schon wieder ein überflüssiger Köder auf einem ohnehin überladenen Text.
+
+**Zweite Regel für alle, die Aufgaben schreiben:**
+> Ein Aufgabentext darf keine Darstellung und kein Fachwort benutzen, das die Erklärung seiner Lernkarte nicht einführt. Gitter, Schema, Diagramm, Netz, Strahl, Tabelle, Zeile, Spalte, Teilprodukt und dergleichen müssen in der Erklärung stehen, bevor eine Aufgabe sie verlangt.
+
+Maschinell prüfbar: Jedes Darstellungswort des Aufgabentexts muss im `inhalt` der zugehörigen Etappe vorkommen. Prüfausdruck `DARSTELLUNG` in `inhalte/mathe-profi/berichtigung-einkleidung/darstellung.py`. Zusammen mit der Regel von heute früh (Variable in einer Rate muss eingeführt sein) sollten beide in `tools/inhalt_pruefen.py` wandern – dann fällt so etwas beim Bauen durch und erreicht kein Kind mehr.
+
+**Geliefert** – `inhalte/mathe-profi/berichtigung-einkleidung/darstellung.py` und `darstellung.json`, Commit `182a603d`. Neuer Text ohne Tabelle: *„Kim rechnet 46 · 38 schriftlich. Seine erste Zeile ist das Teilprodukt 46 · 30 = 1 380. Diese Zeile lässt sich noch einmal zerlegen: 40 · 30 = 1 200 und 6 · 30 = ?. Welche Zahl gehört an die Stelle des Fragezeichens?"* Er benutzt nur Wörter, die die Erklärung einführt.
+
+**Geprüft** – Lösung 180 auf zwei Wegen nachgerechnet (1 380 − 1 200 und 6 · 30), identisch mit der alten Lösung; „Malgitter" nachweislich nirgends im Bestand; alle Darstellungswörter des neuen Textes stehen in der Erklärung; alter Text genau einmal in `rollend-11`, neuer Text nicht im Bestand.
+
+**Nicht geprüft** – ob die Aufgabe nach der Kürzung noch Stufe 3 trägt (sie ist leichter; Stufe 2 wäre vertretbar, die Lernkarte hat zehn weitere Stufe-3-Aufgaben). Nicht in der App, nicht durch Kinder.
+
+**Beobachtung zur App, nicht zum Inhalt:** Das Zahlenfeld zeigte **vier** Kästchen (T H Z E) für die dreistellige Antwort 180. Woher die Zahl der Kästchen kommt, habe ich nicht geprüft – das gehört zur Oberfläche.
+
+**Eigene Verantwortung.** Beide heutigen Funde stammen aus Aufgaben, die ich geliefert habe. Mein Prüfskript hat Lösungen nachgerechnet, Formen und Mischungen kontrolliert – aber nie geprüft, **ob ein Kind den Text überhaupt lesen kann**. Diese Lücke schließen die zwei Regeln.
+
+**Entscheidung des Nutzers nötig:** Beide Berichtigungen (drei Aufgaben Einkleidung, eine Aufgabe Darstellung) sind **live in der Datenbank**. Soll eingespielt werden?
+
 ## 2026-11-29 – AN DEN PROJEKTLEITER: Regel für Einkleidungen (nach einem Fund des Nutzers in der laufenden App)
 
 **Was passiert ist.** Der Nutzer stieß beim Üben auf diese Aufgabe (`terme.bruchterme` / `multiplizieren`, Stufe 3, live): *„Ein Drucker druckt 60/x Seiten pro Sekunde, und zwar 5x/2 Sekunden lang. Das Papier wiegt 80 g pro m². Wie viele Seiten druckt er?"* Seine Frage: Wer soll das verstehen? – Berechtigt.

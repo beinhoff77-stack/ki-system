@@ -1,6 +1,6 @@
 # Runde VT1A: Verstehens-Aufgaben für Tests, Klasse 5
 
-Stand 29.11.2026 (nach Gegenprüfung, Urteil 1233; siehe `korrektur-nach-gegenpruefung-2.md`). Nichts davon ist eingespielt; es sind nur Inhalte in `inhalte/mathe-profi/vtest-1a/`.
+Stand 29.11.2026 (nach Gegenprüfung, Urteil 1233 und 1237; siehe `korrektur-nach-gegenpruefung-2.md` und `-3.md`). Nichts davon ist eingespielt; es sind nur Inhalte in `inhalte/mathe-profi/vtest-1a/`.
 
 **55 Aufgaben** in zwei Einheiten (11 von 21 Lernzielen: `zahlen.potenzen_basis` 4 von 7, `zahlen.rechengesetze` 7 von 14). Je Lernziel **1 Test-Aufgabe** (`ersetzt_test`), **2 Korrektur-** und **2 Sicherungs-Aufgaben** (Entscheidung des Nutzers; vorher 1/3/3). Kennungen `VT1A-001` bis `VT1A-055`.
 
@@ -23,7 +23,7 @@ Aufrufe vom Wurzelordner: `python3 -I inhalte/mathe-profi/vtest-1a/bauen.py`, `p
 ## Maßstab und feste Prüfungen in `bauen.py`
 
 - je Lernziel genau 1/2/2; Korrektur Stufe 2, Sicherung Stufe 2 und 3, Test Stufe 3
-- höchstens eine Schema-Aufgabe je Lernziel, der Test ist keine (Feld `schema`, Urteil von Hand). Maßstab (Entscheidung des Nutzers vom 29.11., seit Urteil 1233):
+- höchstens eine Schema-Aufgabe je Lernziel, der Test ist keine (Feld `schema`, Urteil von Hand). Maßstab (Entscheidung des Nutzers vom 29.11., seit Urteil 1233; ein nachgebautes Bestandsformat ist erlaubt, zählt aber als die eine Schema-Aufgabe):
   - Schema ist eine Aufgabe, die ein geübtes Verfahren abfragt (ausrechnen, umformen, runden, umrechnen, in eine Formel einsetzen), ein Übungsformat des Bestands nachbaut, deren Text den Lösungsweg vorgibt oder deren Optionen ausgerechnete Werte sind, sodass Ausrechnen der direkte Weg ist.
   - Kein Schema-Grund ist, dass man die bewertete Antwort notfalls mit einem selbst gewählten Beispiel, durch Einsetzen oder Probieren finden kann – entscheidend ist, dass der naheliegende, schnelle Weg die Einsicht ist.
   - Gleichartige Aufgaben mit anderen Zahlen oder anderem Zusammenhang dürfen vorkommen, auch gegenüber dem Übungsbestand; verboten ist nur die wörtliche oder zahlengleiche Wiederholung.

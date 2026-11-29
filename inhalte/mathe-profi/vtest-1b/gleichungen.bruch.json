@@ -729,7 +729,7 @@
     "g": "parameter",
     "y": "luecken",
     "f": {
-     "text": "In der Gleichung (x² + 4x)/(x² − 4x) = k stehen x und k für Bruchzahlen. Für fast alle Zahlen k hat die Gleichung genau eine Lösung. Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
+     "text": "In der Gleichung (x² + 4x)/(x² − 4x) = k stehen x und k für Bruchzahlen (auch negativ, ganz oder 0). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
      "schablone": "keine Lösung für k = □ und k = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -969,7 +969,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) stehen x und c für Bruchzahlen; c kann jede Bruchzahl sein. Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?"
+     "text": "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) stehen x und c für Bruchzahlen (auch negativ, ganz oder 0); c kann jede Bruchzahl sein. Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?"
     },
     "a": [
      "die Zahlen −2 und 0 als zusätzliche Lösungen",

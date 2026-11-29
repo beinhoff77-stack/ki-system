@@ -1,0 +1,438 @@
+{
+ "stand": "2026-11-29",
+ "paket": "bestand-berichtigung-2",
+ "hinweis": "VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-1/vorschlag.json; zusätzlich ersetzt.live (Werte, die der Projektleiter an der echten Datenbank gelesen hat: zusätzliche Gegenprobe) und ersetzt.pflicht (false = fehlt die alte Aufgabe ganz, wird das Paar übersprungen und gemeldet). Die Kennungen BB2-* sind Platzhalter; die endgültigen stehen in abbildung.json.",
+ "anzahl": 5,
+ "aufgaben": [
+  {
+   "kennung": "BB2-1",
+   "teil": "einkleidung",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/terme.bruchterme.json",
+    "index_in_datei": 273,
+    "thema": "terme.bruchterme",
+    "einheit_id": 34,
+    "lernkarte": "multiplizieren",
+    "pool": "uebung",
+    "stufe": 2,
+    "alter_fragetext": "Ein Zug fährt 90/x km pro Minute, und zwar 2x Minuten lang. Wie weit fährt er?",
+    "alte_frage_json": {
+     "text": "Ein Zug fährt 90/x km pro Minute, und zwar 2x Minuten lang. Wie weit fährt er?"
+    },
+    "alte_antworten": null,
+    "live": {
+     "id": 36862,
+     "einheit_id": 34,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "zahl"
+    },
+    "pflicht": true
+   },
+   "grund": "„90/x km pro Minute“ ist eine Geschwindigkeit, die von einem x abhängt, das der Text nie einführt. Die Angabe ist für ein Kind nicht vorstellbar. (Regel R1, inhalte/plan/aufgabentexte-regeln.md)",
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stufe": 2,
+   "typ": null,
+   "form": null,
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 90,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die 90 km genommen, die doppelte Fahrzeit vergessen",
+     "c": "90"
+    },
+    {
+     "antwort": 45,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch 2 geteilt statt mit 2x malgenommen",
+     "c": "90 / 2"
+    }
+   ],
+   "aufgabe": {
+    "l": "multiplizieren",
+    "t": "multiplizieren",
+    "p": "uebung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Zug braucht für 90 km genau x Minuten. Er fährt doppelt so lange, also 2x Minuten. Wie weit fährt er insgesamt?"
+    },
+    "o": {
+     "wert": 180,
+     "einheit": "km"
+    },
+    "c": "90 * 2",
+    "w": "Für 90 km braucht er x Minuten, pro Minute also 90/x km. In 2x Minuten sind das (90/x) · 2x = 180x/x = 180. Antwort: Er fährt 180 km.",
+    "h": "Rechne zuerst, wie weit er in einer Minute kommt."
+   }
+  },
+  {
+   "kennung": "BB2-2",
+   "teil": "einkleidung",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/terme.bruchterme.json",
+    "index_in_datei": 275,
+    "thema": "terme.bruchterme",
+    "einheit_id": 34,
+    "lernkarte": "multiplizieren",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Ein Drucker druckt 60/x Seiten pro Sekunde, und zwar 5x/2 Sekunden lang. Das Papier wiegt 80 g pro m². Wie viele Seiten druckt er?",
+    "alte_frage_json": {
+     "text": "Ein Drucker druckt 60/x Seiten pro Sekunde, und zwar 5x/2 Sekunden lang. Das Papier wiegt 80 g pro m². Wie viele Seiten druckt er?"
+    },
+    "alte_antworten": null,
+    "live": {
+     "id": 36867,
+     "einheit_id": 34,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl"
+    },
+    "pflicht": true
+   },
+   "grund": "Dieselbe Stelle wie beim Zug: „60/x Seiten pro Sekunde“ ohne eingeführtes x. Die überflüssige Angabe (Papiergewicht) bleibt, sie gehört zum Aufgabentyp. (Regel R1, inhalte/plan/aufgabentexte-regeln.md)",
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stufe": 3,
+   "typ": null,
+   "form": null,
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 300,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 5 malgenommen, das Teilen durch 2 vergessen",
+     "c": "60 * 5"
+    },
+    {
+     "antwort": 24,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch 5x/2 geteilt statt malgenommen",
+     "c": "60 / (5 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "multiplizieren",
+    "t": "multiplizieren",
+    "p": "uebung",
+    "s": 3,
+    "g": "pruefung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Drucker braucht für 60 Seiten genau x Sekunden. Er läuft zweieinhalbmal so lange, also 5x/2 Sekunden. Das Papier wiegt 80 g pro m². Wie viele Seiten druckt er?"
+    },
+    "o": {
+     "wert": 150
+    },
+    "c": "60 * 5 / 2",
+    "w": "Für 60 Seiten braucht er x Sekunden, pro Sekunde also 60/x Seiten. In 5x/2 Sekunden sind das (60/x) · (5x/2) = 300x/(2x) = 150. Das Papiergewicht wird nicht gebraucht. Antwort: Er druckt 150 Seiten.",
+    "h": "Welche Angabe brauchst du nicht?"
+   }
+  },
+  {
+   "kennung": "BB2-3",
+   "teil": "einkleidung",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/terme.bruchterme.json",
+    "index_in_datei": 278,
+    "thema": "terme.bruchterme",
+    "einheit_id": 34,
+    "lernkarte": "multiplizieren",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Ein Becken wird erst 2x/3 Minuten lang mit 300/x Litern pro Minute gefüllt, danach 4 Minuten mit 50 Litern pro Minute. Wie viele Liter sind dann darin?",
+    "alte_frage_json": {
+     "text": "Ein Becken wird erst 2x/3 Minuten lang mit 300/x Litern pro Minute gefüllt, danach 4 Minuten mit 50 Litern pro Minute. Wie viele Liter sind dann darin?"
+    },
+    "alte_antworten": null,
+    "live": {
+     "id": 36851,
+     "einheit_id": 34,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl"
+    },
+    "pflicht": true
+   },
+   "grund": "„300/x Liter pro Minute“ ohne eingeführtes x; zusätzlich war unklar, dass die zweite Angabe eine andere Pumpe ist. (Regel R1, inhalte/plan/aufgabentexte-regeln.md)",
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stufe": 3,
+   "typ": null,
+   "form": null,
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 200,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur einen der beiden Abschnitte gerechnet",
+     "c": "300 * 2 / 3"
+    },
+    {
+     "antwort": 800,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 2x malgenommen, das Teilen durch 3 vergessen",
+     "c": "300 * 2 + 50 * 4"
+    },
+    {
+     "antwort": 500,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die ganzen 300 Liter genommen statt zwei Drittel davon",
+     "c": "300 + 50 * 4"
+    }
+   ],
+   "aufgabe": {
+    "l": "multiplizieren",
+    "t": "multiplizieren",
+    "p": "uebung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Pumpe braucht für 300 Liter genau x Minuten. Sie läuft zwei Drittel dieser Zeit, also 2x/3 Minuten. Danach füllt eine zweite Pumpe 4 Minuten lang mit 50 Litern pro Minute. Wie viele Liter sind dann im Becken?"
+    },
+    "o": {
+     "wert": 400,
+     "einheit": "l"
+    },
+    "c": "300 * 2 / 3 + 50 * 4",
+    "w": "Für 300 Liter braucht die erste Pumpe x Minuten, pro Minute also 300/x Liter. In 2x/3 Minuten sind das (300/x) · (2x/3) = 600x/(3x) = 200 Liter. Die zweite Pumpe bringt 4 · 50 = 200 Liter. Zusammen 400. Antwort: Es sind 400 Liter darin.",
+    "h": "Rechne die beiden Abschnitte getrennt."
+   }
+  },
+  {
+   "kennung": "BB2-4",
+   "teil": "darstellung",
+   "ersetzt": {
+    "kennung": "S3-V013",
+    "datei": "inhalte/mathe-profi/rollend-11/zahlen.rechengesetze.json",
+    "index_in_datei": null,
+    "thema": "zahlen.rechengesetze",
+    "einheit_id": 44,
+    "lernkarte": "schriftlich",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Das Malgitter gehört zu einer schriftlichen Multiplikation. Die Zahlen am Rand fehlen, das Feld unten rechts ist verdeckt. Die linke Spalte gehört zum Zehnerwert des zweiten Faktors, die rechte Spalte zum Einerwert. Kim rechnet dieselbe Aufgabe schriftlich. Seine erste Zeile (die Multiplikation mit dem Zehnerwert) ergibt 1 380. Welche Zahl gehört in das Feld mit dem Fragezeichen?",
+    "alte_frage_json": {
+     "text": "Das Malgitter gehört zu einer schriftlichen Multiplikation. Die Zahlen am Rand fehlen, das Feld unten rechts ist verdeckt. Die linke Spalte gehört zum Zehnerwert des zweiten Faktors, die rechte Spalte zum Einerwert. Kim rechnet dieselbe Aufgabe schriftlich. Seine erste Zeile (die Multiplikation mit dem Zehnerwert) ergibt 1 380. Welche Zahl gehört in das Feld mit dem Fragezeichen?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Feld",
+       "linke Spalte",
+       "rechte Spalte"
+      ],
+      "zeilen": [
+       [
+        "oben",
+        "1 200",
+        "320"
+       ],
+       [
+        "unten",
+        "?",
+        "verdeckt"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": null,
+    "live": {
+     "id": 48605,
+     "einheit_id": 44,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "verfahren"
+    },
+    "pflicht": true
+   },
+   "grund": "Das Wort „Malgitter“ kommt in der Erklärung der Lernkarte nicht vor und im ganzen Bestand nicht – die Aufgabe verlangt eine Darstellung, die das Kind nie gesehen hat. Die Erklärung zeigt die Teilprodukte als ZEILEN (347 · 20, dann 347 · 6). Die Aufgabe nennt den Zehnerwert eine SPALTE und widerspricht damit dem Gelernten. Fünf Bedingungen in einem Textblock, dazu eine zweite Person mit einem zweiten Verfahren. „das Feld unten rechts ist verdeckt“ wird für die Lösung nicht gebraucht. (Regel R2)",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "schriftlich",
+   "stufe": 3,
+   "typ": "Brücke",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 1380,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die ganze erste Zeile genannt statt des fehlenden Teilprodukts"
+    },
+    {
+     "antwort": 1200,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das schon bekannte Teilprodukt genannt"
+    },
+    {
+     "antwort": 48,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "6 · 8 gerechnet statt 6 · 30 – der Einerwert statt des Zehnerwerts"
+    }
+   ],
+   "aufgabe": {
+    "l": "schriftlich",
+    "t": "verfahren",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Kim rechnet 46 · 38 schriftlich. Seine erste Zeile ist das Teilprodukt 46 · 30 = 1 380. Diese Zeile lässt sich noch einmal zerlegen: 40 · 30 = 1 200 und 6 · 30 = ?. Welche Zahl gehört an die Stelle des Fragezeichens?"
+    },
+    "o": {
+     "wert": 180
+    },
+    "c": "1380 - 1200",
+    "h": "Die erste Zeile ist die Summe von zwei kleineren Teilprodukten.",
+    "w": "Die erste Zeile 46 · 30 besteht aus 40 · 30 = 1 200 und 6 · 30. Also ist 6 · 30 = 1 380 − 1 200 = 180. Probe: 6 · 30 = 180 und 1 200 + 180 = 1 380."
+   }
+  },
+  {
+   "kennung": "BB2-5",
+   "teil": "darstellung",
+   "ersetzt": {
+    "kennung": "R5-V123",
+    "datei": "inhalte/mathe-profi/rollend-12/geometrie.winkel.json",
+    "index_in_datei": null,
+    "thema": "geometrie.winkel",
+    "einheit_id": 49,
+    "lernkarte": "um_punkt",
+    "pool": "uebung",
+    "stufe": 2,
+    "alter_fragetext": "Ein Kreisdiagramm zeigt, welches Obst eine Klasse am liebsten mag. Die Tabelle nennt die Winkel von drei Sektoren. Der übrige Teil des Kreises heißt „Sonstiges“. Wie groß ist der Winkel des Sektors „Sonstiges“?",
+    "alte_frage_json": {
+     "text": "Ein Kreisdiagramm zeigt, welches Obst eine Klasse am liebsten mag. Die Tabelle nennt die Winkel von drei Sektoren. Der übrige Teil des Kreises heißt „Sonstiges“. Wie groß ist der Winkel des Sektors „Sonstiges“?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Obst",
+       "Winkel im Kreisdiagramm"
+      ],
+      "zeilen": [
+       [
+        "Äpfel",
+        "120°"
+       ],
+       [
+        "Bananen",
+        "90°"
+       ],
+       [
+        "Trauben",
+        "45°"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": null,
+    "live": {
+     "einheit_id": 49,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "zahl"
+    },
+    "pflicht": false
+   },
+   "grund": "Der Text nennt ein „Kreisdiagramm“ und „Sektoren“; beides führt die Erklärung der Lernkarte nicht ein (sie kennt die runde Torte, Stücke, „in der Mitte zusammenstoßen“, Vollwinkel, lückenlos). Der Kopf der beiliegenden Tabelle sagt ebenfalls „Winkel im Kreisdiagramm“. (Regel R2) Ob die Aufgabe live ist, ist nicht bekannt: fehlt sie, überspringt das Paket dieses Paar und meldet es.",
+   "thema": "geometrie.winkel",
+   "lernkarte": "um_punkt",
+   "stufe": 2,
+   "typ": "Brücke",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 255,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Summe der drei Winkel genannt"
+    },
+    {
+     "antwort": 150,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Stück der Trauben vergessen: 360° − 120° − 90°"
+    },
+    {
+     "antwort": 195,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Stück der Bananen vergessen: 360° − 120° − 45°"
+    }
+   ],
+   "aufgabe": {
+    "l": "um_punkt",
+    "t": "um_punkt",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Klasse hat abgestimmt, welches Obst sie am liebsten mag. Jede Antwort bekommt ein Stück einer runden Torte. Die Stücke stoßen in der Mitte zusammen und füllen die Torte lückenlos. Die Tabelle nennt die Winkel von drei Stücken an der Spitze in der Mitte. Das übrige Stück heißt „Sonstiges“. Wie groß ist der Winkel des Stücks „Sonstiges“?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Obst",
+       "Winkel in der Mitte"
+      ],
+      "zeilen": [
+       [
+        "Äpfel",
+        "120°"
+       ],
+       [
+        "Bananen",
+        "90°"
+       ],
+       [
+        "Trauben",
+        "45°"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 105,
+     "einheit": "°"
+    },
+    "c": "360 - (120 + 90 + 45)",
+    "h": "Alle Stücke zusammen füllen den Vollwinkel, also 360°. Wie viel Grad sind schon vergeben?",
+    "w": "Die drei genannten Stücke sind zusammen 120° + 90° + 45° = 255° groß. Der Rest bis 360° ist 360° − 255° = 105°."
+   }
+  }
+ ]
+}

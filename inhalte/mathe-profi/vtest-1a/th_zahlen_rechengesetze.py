@@ -149,7 +149,7 @@ neu(T, "vorteil", "sicherung", "begruenden", W(
      ("Kommt ein Minus vor, darf man gar nicht umstellen, auch nicht mit dem Rechenzeichen.", "Das Verbot 69 − 8 ≠ 8 − 69 auf Ketten mit mitgenommenem Zeichen übertragen: 845 + 155 − 367 = 633", 845 + 155 - 367 == 845 - 367 + 155),
      ("Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Mal und Geteilt umstellen.", "Die Zeichen nicht mitgenommen: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90", 60 // 3 * 2 != 60 // 2 * 3)],
     "Jede Zahl gehört zu dem Rechenzeichen davor. Nimmt sie es beim Umstellen mit, bleibt der Wert gleich: 845 − 367 + 155 = 845 + 155 − 367 = 1 000 − 367 = 633. "
-    "Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Auch bei Mal und Geteilt dürfen die Zeichen nicht an ihrem Platz bleiben: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90.",
+    "Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Bei Mal und Geteilt gilt dasselbe: Vertauscht man einen Faktor mit einem Divisor, ohne die Zeichen mitzunehmen, kann sich der Wert ändern: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90.",
     845 - 367 + 155 == 845 + 155 - 367 == 633), regel=RT, idee="umstellen_mit_zeichen", bauplan="f", schema=True, alt=None,
     bestand="themen vorteil „Welche Gleichung ist falsch? … 69 − 8 = 8 − 69 …“; „Jemand rechnet 80 : 8 : 2 = 80 : 4 = 20. Was ist falsch?“",
     unterschied="Dort wird eine einzelne falsche Gleichung gefunden; hier werden Regeln für das Umstellen in Ketten (mit oder ohne Rechenzeichen) geprüft, die Ablenker sind verallgemeinerte Fehlvorstellungen.")
@@ -301,7 +301,7 @@ neu(T, "ueberschlag", "korrektur", "mehrschritt", W(
      ("A und B sind gleich genau.", "Gedacht, es sei egal, auf welche Stelle man rundet", abs(8000 - 8299) != abs(8300 - 8299)),
      ("B ist falsch, man darf nur auf Tausender runden.", "Eine falsche Rundungsregel erfunden", 4800 + 3500 == 8300)],
     "A ergibt 5 000 + 3 000 = 8 000, B ergibt 4 800 + 3 500 = 8 300. Das genaue Ergebnis ist 8 299. B liegt nur um 1 daneben, A um 299. "
-    "Bei diesen beiden Zahlen ist der Überschlag auf Hunderter also genauer. Das ist nicht bei allen Zahlen so; welcher Überschlag näher liegt, zeigt erst der Vergleich mit dem genauen Ergebnis.",
+    "Bei diesen beiden Zahlen ist der Überschlag auf Hunderter also genauer. Das ist nicht bei allen Zahlen so.",
     4812 + 3487 == 8299 and abs(8300 - 8299) < abs(8000 - 8299)), form="zwei_wege", regel=None, ohne=OU, idee="genauigkeit_der_rundung", bauplan="a", schema=True, alt="VT1A-067",
     bestand="rollend-5 ueberschlag „Überschlage 612 + 349 + 98. Weg A rundet auf Hunderter, Weg B auf Zehner. Um wie viel ist B größer?“",
     unterschied="Dort wird der Unterschied zweier Überschläge berechnet; hier wird die Genauigkeit beurteilt. Weil das genaue Ergebnis genannt ist, genügt Ausrechnen und Vergleichen; ich zähle die Aufgabe als Schema.")

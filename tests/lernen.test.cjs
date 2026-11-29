@@ -1429,8 +1429,8 @@ test('F: Knobel-Bordkarte nach der Landung – freiwillig, ein Versuch, 30 Stern
     await page.getByRole('group', { name: 'Tastenfeld' }).getByRole('button', { name: 'Prüfen' }).click();
     if (i === 0) { await page.getByText(/An Bord/).waitFor(); await page.getByRole('button', { name: 'Neue Bordkarte ›' }).click(); }
   }
-  const vorher = calls.filter((c) => c.aktion === 'schule_uebung_pruefen').length;
   await page.locator('.lr-knobel .lr-stufe-bonus').waitFor(); // Teil 4 Punkt 5d: kommt nach der Landung von selbst
+  const vorher = calls.filter((c) => c.aktion === 'schule_uebung_pruefen').length; // erst nach der Antwort der 2. Prüfung zählen (unter Last kam sie sonst danach dazu)
   assert.match(await page.locator('.lr-knobel').innerText(), /zählt nicht für „sitzt“/);
   await page.locator('.lr-knobel input').fill('100');
   await page.locator('.lr-knobel').getByRole('button', { name: 'Prüfen' }).click();
@@ -7783,7 +7783,7 @@ function advServer({ aktiv = 1, heute = '2026-12-07', etappen = 0, offen = [], b
   const neuGs = (k, nr, b) => { const g = { id: ++st.gsNr, nr, lernender_id: k, art: b.art === 'krampus' ? 'krampus' : b.variante === 'tausch' ? 'tausch' : 'gutschein', titel: b.titel || null, text: b.text || null, zustand: 'offen', getauscht: false }; st.gs.push(g); return g; };
   const tuer = (k, nr) => { const o = st.offen[k].get(nr); if (!o) return null; return { nr, tag: o.tag, geoeffnet_am: o.am, nachgeholt: o.nachgeholt, ...o.inhalt, sterne_gutgeschrieben: !!o.inhalt.sterne, gutschein: o.gs ? { id: o.gs.id, art: o.gs.art, zustand: o.gs.zustand } : null }; };
   for (const nr of offen) { const b = st.beleg[1].get(nr) || { art: 'leer' }; st.offen[1].set(nr, { tag: '2026-12-0' + Math.min(nr, 6), am: '2026-12-01T08:00:00Z', nachgeholt: false, inhalt: { art: b.art, variante: b.variante || null, titel: b.titel || null, text: b.text || null, motiv: b.motiv || null, sterne: b.sterne || 0 }, gs: ['gutschein', 'krampus'].includes(b.art) ? neuGs(1, nr, b) : null }); }
-  const zaehler = (k) => { const g = st.gs.filter((x) => x.lernender_id === k); return { offen: g.filter((x) => x.art === 'gutschein' && x.zustand === 'offen').length, tauschkarten: g.filter((x) => x.art === 'tausch' && x.zustand === 'offen').length,
+  const zaehler = (k) => { const g = st.gs.filter((x) => x.lernender_id === k); return { offen: g.filter((x) => ['gutschein', 'tausch'].includes(x.art) && x.zustand === 'offen').length, /* wie advent_zaehler: offen enthält offene Tauschkarten (Urteil 1246/1) */ tauschkarten: g.filter((x) => x.art === 'tausch' && x.zustand === 'offen').length,
     eingeloest: g.filter((x) => x.zustand === 'eingeloest').length, krampus_offen: g.filter((x) => x.art === 'krampus' && x.zustand === 'offen').length, krampus_erledigt: g.filter((x) => x.zustand === 'erledigt').length }; };
   const lage = (k) => { const tn = tag(st.heute); const heuteOffen = [...st.offen[k].values()].filter((o) => o.tag === st.heute).length; const faellig = Array.from({ length: Math.min(24, tn) }, (_, i) => i + 1).filter((n) => !st.offen[k].has(n));
     const moeglich = tn > 37 ? 0 : Math.max(0, Math.min(2 - heuteOffen, faellig.length)); const frei = Math.max(0, Math.min(moeglich, st.etappen[k] - st.verbraucht[k]));
@@ -7865,11 +7865,13 @@ async function advFehlerRoute(page, srv) {
   });
 }
 const advAktionen = (calls, a) => calls.filter((c) => c.aktion === a);
-async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, qualitaet = 'voll' } = {}) {
+async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, qualitaet = 'voll', kartenSchalter = 'an' } = {}) {
   const adv = advServer({ ...srv, basis }); const anpassen = karte ? rkServer({ basis: adv }).anpassen : adv;
   const { page, calls } = await setup(t, { gestaltung, anpassen, advent, lernSeite, rolle });
   // Qualitätsstufe der Kartenebene: Testrechner hat wenige Kerne (auto wäre „still“) – Tests der Bewegung laufen mit „voll“, ADV 22 prüft „auto“
   if (qualitaet) await page.addInitScript((q) => localStorage.setItem('lern.advent.qualitaet', q), qualitaet);
+  // Kartenschalter (Urteil 1246/4): Auslieferung 'test' – die Advent-Tests der Karte laufen mit Kind 1 (kein Testkind) und schalten sie hier an; ADV 26 prüft alle Werte
+  if (kartenSchalter) await page.addInitScript((k) => localStorage.setItem('lern.advent.karte', k), kartenSchalter);
   if (datum) await page.clock.setFixedTime(new Date(datum));
   const dateien = []; page.on('request', (r) => { if (/lernen-advent\.(js|css)/.test(r.url())) dateien.push(r.url()); });
   await advFehlerRoute(page, adv); await page.emulateMedia({ reducedMotion: bewegung }); await page.setViewportSize({ width: breite, height: hoehe });
@@ -8046,10 +8048,10 @@ test('ADV 8: Meine Gutscheine – „Eingelöst“ mit Rückfrage in der Seite (
   assert.equal(await liste.locator('.gs2').filter({ hasText: 'Tauschkarte' }).getByRole('button').count(), 0, 'Tausch aus: kein Knopf');
   assert.match(await liste.locator('.gs2').filter({ hasText: 'Tauschkarte' }).innerText(), /Zeig ihn Mama oder Papa\./);
   const kr = page.locator('.gs-liste').nth(1); assert.match(await kr.innerText(), /KRAMPUS WAR DA[\s\S]*Aufgabe 5[\s\S]*Erledigt\? Mama oder Papa haken ab\./); assert.equal(await kr.locator('button').count(), 0, 'Krampus: Kind hakt nicht ab');
-  await page.getByRole('button', { name: 'Eingelöst: Gutschein 2' }).click();
+  await page.getByRole('button', { name: 'Einlösen: Gutschein 2' }).click();
   assert.match(await liste.locator('.gs-frage').innerText(), /„Gutschein 2“ schon bei Mama oder Papa eingelöst\?/); assert.equal(aufrufe('schule_advent_einloesen').length, 0, 'erst nach der Rückfrage');
   await page.getByRole('button', { name: 'Doch nicht' }).click(); assert.equal(await liste.locator('.gs-frage').count(), 0);
-  await page.getByRole('button', { name: 'Eingelöst: Gutschein 2' }).click(); const ja = page.getByRole('button', { name: 'Ja, eingelöst' });
+  await page.getByRole('button', { name: 'Einlösen: Gutschein 2' }).click(); const ja = page.getByRole('button', { name: 'Ja, eingelöst' });
   await page.evaluate(() => { const b = [...document.querySelectorAll('.gs-ein')].find((x) => x.textContent === 'Ja, eingelöst'); b.click(); b.click(); });
   await page.locator('.gs2.eingeloest').waitFor(); await page.waitForTimeout(300);
   assert.equal(aufrufe('schule_advent_einloesen').length, 1, 'doppelt: einmal'); assert.equal(dialoge, 0, 'kein confirm()');
@@ -8309,13 +8311,13 @@ test('ADV 16: verspätetes Modul + Routenwechsel (Eltern, Kalender, Gutscheine) 
 test('ADV 17: Gutschein einlösen – Schalter 1→0 zwischen Rückfrage und Bestätigung: kein „eingelöst“; Erfolg nur aus bestätigtem Gutschein; Fokus danach auf der Karte', async (t) => {
   const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [2] }, gestaltung: 'tag' });
   await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-liste').first().waitFor();
-  await page.getByRole('button', { name: 'Eingelöst: Gutschein 2' }).click();
+  await page.getByRole('button', { name: 'Einlösen: Gutschein 2' }).click();
   adv.st.aktiv = 0; // Eltern schalten den Kalender aus, während die Rückfrage offen ist
   await page.getByRole('button', { name: 'Ja, eingelöst' }).click(); await page.getByText('Der Adventskalender ist gerade aus.').waitFor();
   assert.equal(await page.locator('.gs-stempel').count(), 0, 'kein Stempel EINGELÖST'); assert.equal(adv.st.gs.find((x) => x.nr === 2).zustand, 'offen');
   assert.equal(aufrufe('schule_advent_einloesen').length, 1);
   adv.st.aktiv = 1; await page.reload(); await page.locator('.gs-liste').first().waitFor();
-  await page.getByRole('button', { name: 'Eingelöst: Gutschein 2' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
+  await page.getByRole('button', { name: 'Einlösen: Gutschein 2' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
   await page.locator('.gs2.eingeloest .gs-stempel').waitFor(); assert.equal(adv.st.gs.find((x) => x.nr === 2).zustand, 'eingeloest');
   await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => document.activeElement?.closest('[data-id]')?.querySelector('h3')?.textContent), 'Gutschein 2', 'Fokus auf der eingelösten Karte (kein offener mehr)');
@@ -8324,7 +8326,7 @@ test('ADV 17: Gutschein einlösen – Schalter 1→0 zwischen Rückfrage und Bes
   await page.reload(); await page.locator('.gs-liste').first().waitFor();
   await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
     if (b.aktion === 'schule_advent_einloesen') { await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { ok: true, aktiv: true, gutschein: { id: 999, zustand: 'eingeloest' } } }) }); return; } await route.fallback(); });
-  await page.getByRole('button', { name: 'Eingelöst: Gutschein 12' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
+  await page.getByRole('button', { name: 'Einlösen: Gutschein 12' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
   await page.getByText('Das ließ sich nicht bestätigen.').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.gs2[data-id="60"] .gs-stempel').count(), 0, 'nicht als eingelöst gezeigt');
 });
@@ -8372,7 +8374,7 @@ test('ADV 20: vollständiger Weg mit den Antwortformen aus server.md – Gerät 
   await page.goto(origin + '/#/reise/1'); await page.waitForTimeout(800);
   assert.ok(calls.filter((c) => c.aktion === 'schule_konto').length > konto0, 'Konto nach gutgeschriebenen Sternen neu geholt');
   await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor(); assert.equal(await page.locator('.td2[data-nr="1"]').getAttribute('class'), 'td2 offen geschenk');
-  await page.goto(origin + '/#/gutscheine/1'); await page.getByRole('button', { name: 'Eingelöst: Kinoabend' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
+  await page.goto(origin + '/#/gutscheine/1'); await page.getByRole('button', { name: 'Einlösen: Kinoabend' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click();
   await page.locator('.gs2.eingeloest').waitFor(); assert.equal(adv.st.gs[0].zustand, 'eingeloest'); assert.equal(aufrufe('schule_advent_einloesen').length, 1);
 });
 
@@ -8509,7 +8511,7 @@ test('ADV 24 (App-4): eine Seite – Kalender oben, „Meine Gutscheine“ darun
     await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-bereich').waitFor(); await page.locator('.tafel').waitFor(); await page.waitForTimeout(300);
     assert.ok((await page.locator('.gs-bereich-h').boundingBox()).y < 200, '#/gutscheine/ springt zum Bereich');
     // Einlösen auf der gemeinsamen Seite
-    await page.getByRole('button', { name: 'Eingelöst: Kinoabend' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click(); await page.locator('.gs2[data-id="50"] .gs-stempel').waitFor();
+    await page.getByRole('button', { name: 'Einlösen: Kinoabend' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click(); await page.locator('.gs2[data-id="50"] .gs-stempel').waitFor();
     assert.equal(aufrufe('schule_advent_einloesen').length, 1);
     assert.deepEqual(await advAngeschnitten(page), [], `${breite}: Kalender-Beschriftungen nicht angeschnitten`);
     await page.close();
@@ -8536,7 +8538,7 @@ test('ADV 25 (Urteil 1241/1/3): Tönung folgt dem Ausschnitt – nach Zoomen und
   let d = await deckt(); assert.ok(d.transform && /scale/.test(d.transform), JSON.stringify(d)); assert.ok(d.deckt, 'nach Zoom: deckt den Ausschnitt ' + JSON.stringify(d));
   const b = await page.locator('.rk-rahmen').boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + 250); await page.mouse.down(); await page.mouse.move(b.x + b.width / 2 + 80, b.y + 300, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(300);
   d = await deckt(); assert.ok(d.deckt, 'nach Ziehen: deckt den Ausschnitt ' + JSON.stringify(d));
-  await page.evaluate(() => { LERN_ADVENT.karte = false; location.hash = '#/weg/1'; }); await page.waitForTimeout(300); await page.evaluate(() => { location.hash = '#/reise/1'; }); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(400);
+  await page.evaluate(() => { LERN_ADVENT.karte = false; localStorage.setItem('lern.advent.karte', 'aus'); location.hash = '#/weg/1'; }); await page.waitForTimeout(300); await page.evaluate(() => { location.hash = '#/reise/1'; }); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(400);
   assert.equal(await page.locator('.rk-fest-rand, svg.rk-fest, .rk-fest-unter').count(), 0, 'karte=false: keine Ebene');
 });
 
@@ -8557,4 +8559,82 @@ test('App-4 Zusatz 3: kompakte Karten auf der Reiseseite (Handy) – langer Etap
     if (process.env.ADV_ZEIGEN && b === 390 && g === 'nacht') { const [ziel] = process.env.ADV_ZEIGEN.split(':'); await page.screenshot({ path: path.join(ziel, 'reise-karten-390-nacht.png') }); }
     await page.close();
   }
+});
+
+// ---------- Urteil 1246 ----------
+test('ADV 26 (Urteil 1246/1/2/4): Zähler wie advent_zaehler (offen enthält Tauschkarten) – eine Tauschkarte zählt einmal; nach dem Einlösen zeigen Sprunglink und Menü den neuen Stand; Kartenschalter true | false | test', async (t) => {
+  // genau eine offene Tauschkarte (Tür 9) und sonst nichts offen
+  { const { page, adv } = await advSeite(t, { karte: true, srv: { offen: [1, 9] }, gestaltung: 'tag' });
+    assert.deepEqual([adv.st.gs.length, adv.st.gs[0].art], [1, 'tausch']);
+    await advReise(page); await page.locator('.rk-menue').first().click(); const m = page.locator('dialog.lr-blatt[open]'); await m.locator('a.lr-adv-menue').waitFor();
+    assert.equal(await m.locator('a.lr-adv-menue .lr-adv-zahl.g').innerText(), '1', 'Menü: eine Tauschkarte = 1');
+    await page.keyboard.press('Escape'); await page.goto(origin + '/#/advent/1'); await page.locator('.kal-gs-sprung').waitFor();
+    assert.match(await page.locator('.kal-gs-sprung').innerText(), /Gutscheine \(1\)/, 'Sprunglink: 1, nicht 2'); await page.close(); }
+  // Einlösen: Sprunglink und Menü aus dem bestätigten Stand
+  { const { page } = await advSeite(t, { srv: { offen: [2] }, gestaltung: 'tag' });
+    await page.goto(origin + '/#/advent/1'); await page.locator('.gs-bereich .gs2').first().waitFor();
+    assert.match(await page.locator('.kal-gs-sprung').innerText(), /Gutscheine \(1\)/);
+    await page.locator('.lr-menue').first().click().catch(() => null); await page.keyboard.press('Escape').catch(() => null);
+    await page.getByRole('button', { name: 'Einlösen: Gutschein 2' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click(); await page.locator('.gs2.eingeloest .gs-stempel').waitFor();
+    assert.match(await page.locator('.kal-gs-sprung').innerText(), /^\s*Gutscheine\s*↓?\s*$/, 'Sprunglink ohne Zahl nach dem Einlösen');
+    const zahl = await page.evaluate(() => [...document.querySelectorAll('.lr-blatt-advent a.lr-adv-menue')].map((a) => a.querySelector('.lr-adv-zahl.g')?.textContent || ''));
+    assert.ok(zahl.every((z) => z === ''), `Menü ohne Gutschein-Zahl: ${JSON.stringify(zahl)}`); await page.close(); }
+  // Kartenschalter: an → Ebene, aus → keine, test → nur Testkind
+  for (const [k, kind, erw] of [['an', 1, 1], ['aus', 1, 0], ['test', 1, 0], ['test', 3, 1]]) {
+    const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', kartenSchalter: k, rolle: kind === 3 ? 'eltern' : undefined });
+    await page.goto(origin + `/#/reise/${kind}`); await page.locator('.rk .rk-pin').first().waitFor().catch(() => null); await page.waitForTimeout(500);
+    assert.equal(await page.locator('.rk-fest-rand').count(), erw, `karte=${k}, Kind ${kind}`); await page.close();
+  }
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: 'test'/, 'Auslieferung: test');
+});
+
+test('ADV 27 (Urteil 1246/3): Gutscheine laden nach – Kalender steht sofort (langsamer Gutschein-Abruf hält ihn nicht auf); 503 → Bereich bleibt mit Hinweis und „Erneut versuchen“; auch außerhalb der Saison über den alten Direktlink', async (t) => {
+  { const { page, aufrufe } = await advSeite(t, { srv: { offen: [2] }, gestaltung: 'tag' }); await advVerzoegern(page, ['schule_advent_gutscheine'], 2500);
+    const t0 = Date.now(); await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor(); const ms = Date.now() - t0;
+    assert.ok(ms < 2300, `Kalender nach ${ms} ms, vor den Gutscheinen`); assert.equal(await page.locator('.gs-bereich .gs-laedt').count(), 1, 'Bereich lädt');
+    await page.locator('.gs-bereich .gs2').first().waitFor({ timeout: 6000 }); assert.equal(aufrufe('schule_advent_gutscheine').length, 1); await page.close(); }
+  for (const [datum, ziel] of [[null, '#/advent/1'], ['2027-02-10T10:00:00', '#/gutscheine/1']]) {
+    const { page, aufrufe } = await advSeite(t, { advent: datum ? null : 'an', datum, srv: datum ? { aus: 'vorbei', offen: [2] } : { offen: [2] }, gestaltung: 'nacht' });
+    let fehl = 1; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_advent_gutscheine' && fehl-- > 0) return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst nicht verfügbar' }) }); return route.fallback(); });
+    await page.goto(origin + '/' + ziel); const fb = page.locator('.gs-bereich .gs-ladefehler'); await fb.waitFor();
+    assert.match(await fb.innerText(), /lassen sich gerade nicht laden/); assert.equal(await page.locator('.gs-bereich-h').count(), 1, 'Bereich bleibt');
+    if (!datum) assert.equal(await page.locator('.tafel').count(), 1, 'Kalender trotzdem da');
+    const knopf = page.getByRole('button', { name: 'Erneut versuchen' }); assert.ok((await knopf.boundingBox()).height >= 44); await knopf.click();
+    await page.locator('.gs-bereich .gs2').first().waitFor(); assert.equal(aufrufe('schule_advent_gutscheine').length, 1, 'der zweite Versuch kam an'); await page.close();
+  }
+});
+
+test('ADV 28 (Urteil 1246/6/8): Fristen aus nachholen_bis/sichtbar_bis; keine doppelte Überschrift; Knopf heißt „Einlösen“', async (t) => {
+  const { page, adv } = await advSeite(t, { srv: { offen: [1, 2], heute: '2026-12-28' }, gestaltung: 'tag' });
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}'); if (b.aktion !== 'schule_advent_stand') return route.fallback();
+    const e = adv(b.aktion, null, b.daten || {}); if (e?.aktiv) Object.assign(e, { nachholen_bis: '2027-01-05', sichtbar_bis: '2027-01-10' }); await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: e }) }); });
+  await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor();
+  const txt = await page.locator('.lr-adv').innerText(); assert.match(txt, /Nachholen geht bis 5\.1\./); assert.doesNotMatch(txt, /6\. Januar/);
+  const h = await page.evaluate(() => [...document.querySelectorAll('main h1, main h2')].map((x) => x.textContent.trim())); assert.equal(new Set(h).size, h.length, JSON.stringify(h));
+  await page.locator('.gs-bereich .gs2').first().waitFor(); assert.equal(await page.locator('.gs-bereich .gs-ein').first().innerText(), 'Einlösen');
+});
+
+test('ADV 29 (Urteil 1246/5): Pausen beim Ziehen zählen nicht als Bildabstand – kurze Zugbewegungen mit Pausen von 0,7 s messen keine Stufe herunter', async (t) => {
+  const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', bewegung: 'reduce', qualitaet: 'auto' }); // reduce: keine Schnee-Schleife, nur das Ziehen misst
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 }); Object.defineProperty(navigator, 'deviceMemory', { get: () => 8 }); });
+  await advReise(page); await page.waitForTimeout(500);
+  await page.evaluate(async () => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
+    const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
+    const bild = () => new Promise((ok) => requestAnimationFrame(ok));
+    for (let z = 0; z < 14; z++) { ev('pointerdown', x0, y0); for (let i = 0; i < 6; i++) { await bild(); ev('pointermove', x0 + i * 6, y0 + (z % 2) * 4); } ev('pointerup', x0, y0); await new Promise((ok) => setTimeout(ok, 700)); } });
+  assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'still', 'Bewegung reduziert: Anzeige still (ohne Schnee)');
+  assert.equal(await page.evaluate(() => [localStorage.getItem('lern.advent.langsam'), localStorage.getItem('lern.advent.aus')].filter(Boolean).length), 0, 'keine Stufe herunter gemessen');
+});
+
+test('Zusatz Urteil 1246: Lücken-Aufgabe – Hinweis „Tippe den ganzen Term ein …“ erscheint nicht unter Zahlenkästchen; andere Hinweise bleiben', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernAufgabe === 'function');
+  const r = await page.evaluate(() => { const zeig = (schablone, hinweis) => { const n = lernAufgabe({ id: 9, antworttyp: 'luecken', frage: { text: 'Fasse zusammen.', schablone, hinweis } }, null, { tasten: true }).node;
+    return { text: n.innerText, felder: n.querySelectorAll('input.lern-luecke').length, term: n.querySelectorAll('input.lern-term').length }; };
+    return { datensatz: zeig('□x + □', 'Tippe den ganzen Term ein, z. B. 3x − 2.'), kaesten: zeig('y = □x + □', 'Tippe den ganzen Term ein, z. B. 3x − 2.'),
+      klammer: zeig('y = □x(□x + □)', 'Tippe den ganzen Term mit Klammer ein, z. B. 4x(3x + 1).'), anders: zeig('x = □; y = □', 'Runde auf ganze Zahlen.') }; });
+  assert.doesNotMatch(r.datensatz.text, /Tippe den ganzen Term/); assert.equal(r.datensatz.term, 1, '□x + □: freie Term-Eingabe');
+  assert.equal(r.kaesten.felder, 2); assert.doesNotMatch(r.kaesten.text, /Tippe den ganzen Term/, 'Kästchen: kein Term-Hinweis');
+  assert.equal(r.klammer.felder, 3); assert.doesNotMatch(r.klammer.text, /Tippe den ganzen Term/);
+  assert.match(r.anders.text, /Runde auf ganze Zahlen\./, 'anderer Hinweis bleibt sichtbar');
 });

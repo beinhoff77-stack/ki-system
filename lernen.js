@@ -327,8 +327,9 @@ function lernAdventMenuePlatz(kind, aktiv, zu) {
   if (!lernAdventAbfrage(kind.id)) return null; // Urteil 1219/6: sichtbar nach dem Server-Stand (menue.kalender / menue.gutscheine), nicht nach dem Gerätedatum
   const platz = el('div', { class: 'lr-blatt-advent', hidden: true, style: 'display:contents' });
   lernAdventStand(kind.id).then((st) => (st && (st.menue?.kalender || st.menue?.gutscheine) ? lernAdventLaden().then(() => st) : null)).then((st) => {
-    if (!st || !window.lernAdventMenue) return; const teile = window.lernAdventMenue(st, kind, aktiv, zu);
-    if (teile.length) { lernErsetze(platz, ...teile); platz.hidden = false; }
+    if (!st || !window.lernAdventMenue) return;
+    platz._advMenue = (s1) => { const teile = window.lernAdventMenue(s1, kind, aktiv, zu); lernErsetze(platz, ...teile); platz.hidden = !teile.length; }; // Urteil 1246/2: neu zeichnen aus bestätigtem Stand
+    platz._advMenue(st);
   }).catch(() => { /* still */ });
   return platz;
 }
@@ -2401,8 +2402,14 @@ let lernRkStadtLesen = null; // TEMPO: letzter Abruf „Bordkarten der Stadt“ 
 // Außerhalb läuft kein Advent-Code und es gibt keinen zusätzlichen Abruf. Prüfen/Abschalten: localStorage „lern.advent“ = „an“ | „aus“.
 // Grafik, Motive, Ansichten und CSS liegen in lernen-advent.js / lernen-advent.css – nachgeladen nur im Fenster bzw. auf den Advent-Seiten.
 // Server (ADVENT-S, inhalte/design/advent/server.md): schule_advent_*; fehlt er („Unbekannte Aktion“) oder ist er aus („nicht_aktiv“), zeigt die App nichts.
-const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, qualitaet: 'auto', karte: true }; // tausch: Kind-Bedienung der Tauschkarte (nur wenn der Server tausch.aktiv meldet); qualitaet: Kartenebene 'auto' | 'voll' | 'still' | 'aus' (lernen-advent.js, festQualitaet)
-// karte: Weihnachts-Ebene der Reisekarte (Dekoration) – false = gar nicht ausliefern, unabhängig vom Server-Schalter (Kalender/Türchen/Gutscheine bleiben; Urteil 1241/3)
+const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, qualitaet: 'auto', karte: 'test' }; // tausch: Kind-Bedienung der Tauschkarte (nur wenn der Server tausch.aktiv meldet); qualitaet: Kartenebene 'auto' | 'voll' | 'still' | 'aus' (lernen-advent.js, festQualitaet)
+// karte: Weihnachts-Ebene der Reisekarte (Dekoration) – true für alle, false gar nicht, 'test' nur für Testkinder (Auslieferung vorerst, Urteil 1246/4);
+// unabhängig vom Server-Schalter (Kalender/Türchen/Gutscheine bleiben; Urteil 1241/3)
+// Urteil 1246/4: karte true | false | 'test' (nur Testkinder: ist_test des Kindes laut Server). Prüfen: localStorage „lern.advent.karte“ = an | aus | test.
+function lernFestKarte(kind) {
+  let k = LERN_ADVENT.karte; try { const l = localStorage.getItem('lern.advent.karte'); if (l) k = l === 'an' ? true : l === 'aus' ? false : l; } catch { /* egal */ }
+  return k === 'test' ? !!kind?.ist_test : k !== false;
+}
 // Stufe „aus“ der Qualität (Schalter oder heute auf diesem Gerät gemessen): die Ebene wird gar nicht erst angelegt
 function lernFestAus() { try { const q = localStorage.getItem('lern.advent.qualitaet') || LERN_ADVENT.qualitaet; return q === 'aus' || (q === 'auto' && localStorage.getItem('lern.advent.aus') === lernAdventTag()); } catch { return false; } }
 function lernAdventFenster(d = new Date()) {
@@ -2563,7 +2570,7 @@ function lernReisekarte(d, karte, start) {
   const ebenen = { meer: s('g'), land: s('g', { class: 'rk-laender' }), kette: s('g', { class: 'rk-kette' }), route: s('g', { class: 'rk-routen' }), oben: s('g', { class: 'rk-oben' }) };
   // Advent: Weihnachts-Ebene „Winternacht“ (nur Grafik, fängt keine Tipps ab) – Tönung/Nordlicht UNTER Routen, Pins und Namen; Mützen, Stern, Stiefel, Feuerwerk
   // darüber; Lichterkette, Schneehaube, Schnee und Schlitten als feste Ebene am Kartenrand. Gezeichnet in lernen-advent.js (lernFestZeichnen).
-  const fest = LERN_ADVENT.karte !== false && lernAdventFenster() && lernNeu(kind) && !lernFestAus() ? { unter: s('g', { class: 'rk-fest-unter', 'pointer-events': 'none', 'aria-hidden': 'true' }), oben: s('svg', { class: 'rk-fest', 'aria-hidden': 'true', focusable: 'false' }),
+  const fest = lernFestKarte(kind) && lernAdventFenster() && lernNeu(kind) && !lernFestAus() ? { unter: s('g', { class: 'rk-fest-unter', 'pointer-events': 'none', 'aria-hidden': 'true' }), oben: s('svg', { class: 'rk-fest', 'aria-hidden': 'true', focusable: 'false' }),
     rand: el('div', { class: 'rk-fest-rand', 'aria-hidden': 'true' }), nacht: lernGestaltung(kind) === 'nacht' } : null;
   svg.append(s('defs', {}, s('pattern', { id: 'rk-schraffur', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, s('rect', { width: 6, height: 6, class: 'rk-schr-g' }), s('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'rk-schr-l' })),
     s('clipPath', { id: 'rk-kreis', clipPathUnits: 'objectBoundingBox' }, s('circle', { cx: 0.5, cy: 0.5, r: 0.5 }))), ebenen.meer, ebenen.land, fest?.unter, ebenen.kette, ebenen.route, ebenen.oben);
@@ -2798,7 +2805,7 @@ function lernReisekarte(d, karte, start) {
         pin.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(pin); }
       // hier bist du
       if (dranStadt) ebenen.oben.append(gr(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite), s('circle', { r: 10, class: 'rk-puls' }), s('circle', { r: 5, class: 'rk-hier' })));
-      uniPlatz(); festZeichnen({ W, H, k, belegt, koepfe: [], pins: [], hier: dranStadt ? bild(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite)) : null, route: [] }); return;
+      uniPlatz(); if (festAn()) festZeichnen({ W, H, k, belegt, koepfe: [], pins: [], hier: dranStadt ? bild(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite)) : null, route: [] }); return;
     }
     // Kontinent und Land: Flaggen-Pins (Kopf = Flagge, Spitze = Hauptstadt bzw. Hauptort des Landesteils)
     // S2 (Prüfung RK-App 2, Abschnitt 2): Vorrang beim Beschriften, vier Lagen je Schild, kein Platz → Schild weglassen (Pin bleibt),
@@ -2916,7 +2923,7 @@ function lernReisekarte(d, karte, start) {
         nx ? el('button', { type: 'button', class: 'rk-weiter-hinweis', onclick: () => { z.kont = nx.kontinent_id; geheLand(lernRkSchl(nx)); } }, `Teil ${nx.teil} geht weiter in ${nx.land} ›`) : null);
     } else lernErsetze(hinweis);
     uniPlatz();
-    if (fest) { // Advent: Pins (Kopfmitte am Bildschirm), Route der Länder bzw. Städte, Belegung der Beschriftungen – für Mützen, Stern, Schlitten, Stiefel, Feuerwerk
+    if (festAn()) { // Advent: Pins (Kopfmitte am Bildschirm), Route der Länder bzw. Städte, Belegung der Beschriftungen – für Mützen, Stern, Schlitten, Stiefel, Feuerwerk
       const fp = pins.filter((x) => !(z.ebene === 'land' && x.g.id === z.land)).map((x) => { const zst = x.f ? lernRkZustand(x.f, nst) : null;
         return { id: x.g.id, x: x.q[0] + x.off[0], y: x.q[1] - x.h + x.off[1], r: x.r, spitze: x.q, f: !!x.f, zst, dran: !!x.f && x.f === dranFlug,
           abz: !!x.f && (['gold', 'gesch', 'kann', 'zusatz', 'dran'].includes(zst) || (['plan', 'wartet'].includes(zst) && !!x.f.plan_platz)), gelandet: ['gesch', 'gold'].includes(zst) }; });
@@ -2926,8 +2933,9 @@ function lernReisekarte(d, karte, start) {
       festZeichnen({ W, H, k, belegt, koepfe, pins: fp, hier: null, route }); }
   }
   // Advent: zeichnen, sobald lernen-advent.js da ist (Fehler: ohne Ebene); Schlüssel der festen Ebenen (Größe, Ecken von Sonne/Knöpfen/Quelle, Höhe „Gerade dran“)
+  function festAn() { return !!fest && !fest.aus && !!window.lernFestZeichnen; } // Urteil 1246/5: nach „aus“ keine Geometrie mehr für die Ebene
   function festZeichnen(lage) {
-    if (!fest || !window.lernFestZeichnen) return;
+    if (!festAn()) return;
     const kb = rahmen.getBoundingClientRect(); const rel = (e0) => { if (!e0) return null; const r = e0.getBoundingClientRect(); return r.width ? [r.left - kb.left, r.top - kb.top, r.width, r.height] : null; };
     window.lernFestZeichnen(fest, { ...lage, ebene: z.ebene, ort: `${z.kont}/${z.land}/${z.sel}`, vb: z.vb, uni: rel(universum), zoom: rel(zoomKnoepfe), quelle: rel(quelle), unten: Math.round(unten()), wurzel, tag: new Date() });
   }
@@ -3374,6 +3382,7 @@ function lernVorlageFuellen(schablone, werte) {
   return st.map((t, i) => t + (i < st.length - 1 ? String(werte[i] ?? '') : '')).join('').replace(/\+ ?[−-]/g, '− ');
 }
 
+const LERN_HINWEIS_GANZER_TERM = /^\s*tipp(e|t)?\s+(den|die|das)\s+ganzen?\s+(term|ausdruck|gleichung)/i;
 // Liefert { node, antwort(), sperren() }; antwort() ist null, solange nichts eingegeben ist.
 function lernAufgabe(a, vorher, opts = {}) {
   const f = a.frage || {};
@@ -3457,7 +3466,9 @@ function lernAufgabe(a, vorher, opts = {}) {
       fehler = wert ? null : (n > 1 ? 'Bitte fülle alle Felder aus.' : 'Bitte erst antworten.');
     };
     eingaben.forEach((x) => { x.addEventListener('input', lies); felder.push(x); });
-    if (f.hinweis) teile.push(el('p', { class: 'small muted' }, f.hinweis));
+    // Zusatz Urteil 1246: Hinweise „Tippe den ganzen Term ein …“ gehören zur freien Term-Eingabe – hier tippt das Kind nur Zahlen in Kästchen, also nicht zeigen
+    // (kein Ersatzsatz: die Kästchen mit der Vorlage sprechen für sich, leere Felder meldet „Bitte fülle alle Felder aus.“). Andere Hinweise bleiben.
+    if (f.hinweis && !LERN_HINWEIS_GANZER_TERM.test(f.hinweis)) teile.push(el('p', { class: 'small muted' }, f.hinweis));
     teile.push(bruch
       ? el('div', { class: 'lern-bruch', role: 'group', 'aria-label': 'Bruch' }, eingaben[0], el('span', { class: 'lern-bruchstrich', 'aria-hidden': 'true' }), eingaben[1])
       : el('div', { class: 'lern-lueckenzeile' }, ...st.flatMap((t, i) => [t ? el('span', {}, t) : null, i < n ? eingaben[i] : null]).filter(Boolean)));

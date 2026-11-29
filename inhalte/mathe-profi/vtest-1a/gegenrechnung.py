@@ -172,7 +172,7 @@ assert len(paare) == 1 and 4600 // 23 == 200
 zahl("031", paare[0][1])
 wahl("032", "Die Produkte sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
 zahl("033", (748362 - 199997) - (748362 - 200000 - 3))
-wahl("034", "Die Zahlen nehmen ihre Rechenzeichen mit", 845 - 367 + 155 == 845 + 155 - 367 != 845 - 155 + 367)
+wahl_genau("034", lambda o: term(o.split(" = ")[0]) == term(o.split(" = ")[1]))
 zahl("035", F(4368 * 75, 1456 * 25))
 # verteilen
 wahl("036", "Es ist zu klein, weil die Produkte aus 300 und 7 sowie aus 68 und 40 fehlen", 300 * 40 + 68 * 7 + 300 * 7 + 68 * 40 == 368 * 47 and 300 * 40 + 68 * 7 < 368 * 47)
@@ -192,7 +192,7 @@ def gilt_042(o, x, q):
 wahl("042", "2 · □", all((6 * q) // 3 == 2 * q for q in range(1, 200)))
 wahl("043", "48 Murmeln werden gleichmäßig verteilt", 48 // 8 == 6 and 48 % 8 == 0)
 loes = {a: 360 // a for a in range(1, 361) if 360 % a == 0}
-wahl("045", "Sie wird zu einem Drittel", all(loes[a] == 3 * loes[3 * a] for a in loes if 3 * a in loes))
+wahl("045", "Sie wird durch 3 geteilt", all(loes[a] == 3 * loes[3 * a] for a in loes if 3 * a in loes))
 
 
 mal_immer = all(b % a == 0 for a in range(1, 20) for b in range(1, 20))

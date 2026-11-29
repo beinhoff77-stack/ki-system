@@ -121,7 +121,7 @@
     "g": "umkehr",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind lässt beim Rechnen alle Klammern weg und rechnet dann Punkt vor Strich. Bei welchem Term bekommt es trotzdem das richtige Ergebnis, egal welche natürliche Zahl □ ist?"
+     "text": "Ein Kind lässt beim Rechnen alle Klammern weg und rechnet dann Punkt vor Strich. Bei welchem Term bekommt es trotzdem das richtige Ergebnis, egal welche Zahl □ ist?"
     },
     "a": [
      "□ · (4 + 5)",
@@ -222,14 +222,14 @@
      "antwort": "Bei einer Kette nur mit Minus ändert die Klammer den Wert nie.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das Verbinden beim Plus auf Minus übertragen; 20 − (8 − 3) = 15, aber 20 − 8 − 3 = 9"
+     "beschreibung": "Was bei Plus gilt, auf Minus übertragen; 20 − (8 − 3) = 15, aber 20 − 8 − 3 = 9"
     },
     {
      "index": 2,
      "antwort": "Bei einer Kette nur mit Geteilt ändert die Klammer den Wert nie.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das Verbinden beim Mal auf Geteilt übertragen; 48 : (8 : 2) = 12, aber 48 : 8 : 2 = 3"
+     "beschreibung": "Was bei Mal gilt, auf Geteilt übertragen; 48 : (8 : 2) = 12, aber 48 : 8 : 2 = 3"
     },
     {
      "index": 3,
@@ -258,7 +258,7 @@
     "o": {
      "index": 0
     },
-    "w": "Bei Plus darf man beliebig verbinden: (5 + 7) + 3 = 5 + (7 + 3). Bei Mal ebenso: (2 · 3) · 4 = 2 · (3 · 4), dort ändert die Klammer also nicht jedes Mal etwas. Bei Minus und Geteilt kann sie den Wert ändern: 20 − (8 − 3) = 15, aber 20 − 8 − 3 = 9; 48 : (8 : 2) = 12, aber 48 : 8 : 2 = 3."
+    "w": "Bei Plus ist es egal, welche zwei Zahlen man zuerst rechnet: (5 + 7) + 3 = 5 + (7 + 3). Bei Mal ebenso: (2 · 3) · 4 = 2 · (3 · 4), dort ändert die Klammer also nicht jedes Mal etwas. Bei Minus und Geteilt kann sie den Wert ändern: 20 − (8 − 3) = 15, aber 20 − 8 − 3 = 9; 48 : (8 : 2) = 12, aber 48 : 8 : 2 = 3."
    }
   },
   {
@@ -311,7 +311,7 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Im Term (□ + 7) · 3 steht □ für eine natürliche Zahl. Die Zahl □ wird um 5 vergrößert. Um wie viel wird der Wert des Terms größer?"
+     "text": "Im Term (□ + 7) · 3 steht □ für eine beliebige Zahl. Die Zahl □ wird um 5 vergrößert. Um wie viel wird der Wert des Terms größer?"
     },
     "o": {
      "wert": 15
@@ -348,7 +348,7 @@
     },
     {
      "index": 1,
-     "antwort": "Setzt man irgendwo eine Klammer in einen Term, ändert sich seine Art nie.",
+     "antwort": "Setzt man irgendwo eine Klammer in einen Term, ändert sich sein Name nie.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nicht nach einem Gegenbeispiel gesucht: 20 − 5 + 3 ist eine Summe, 20 − (5 + 3) eine Differenz"
@@ -358,7 +358,7 @@
      "antwort": "Kommt in einem Term ein Malzeichen vor, ist er immer ein Produkt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nach dem Malzeichen statt nach dem letzten Rechenschritt benannt: 7 + 3 · 5 ist eine Summe"
+     "beschreibung": "Nach dem Malzeichen statt nach der letzten Rechnung benannt: 7 + 3 · 5 ist eine Summe"
     }
    ],
    "ersetzt_test": true,
@@ -374,14 +374,14 @@
     },
     "a": [
      "Schreibt man „2 ·“ ohne Klammer vor den ganzen Term, ist er danach immer ein Produkt.",
-     "Setzt man irgendwo eine Klammer in einen Term, ändert sich seine Art nie.",
+     "Setzt man irgendwo eine Klammer in einen Term, ändert sich sein Name nie.",
      "Setzt man den ganzen Term in eine Klammer und schreibt „· 2“ dahinter, ist er danach immer ein Produkt.",
      "Kommt in einem Term ein Malzeichen vor, ist er immer ein Produkt."
     ],
     "o": {
      "index": 2
     },
-    "w": "Die Art eines Terms richtet sich nach dem letzten Rechenschritt. Steht der ganze Term in einer Klammer und dahinter „· 2“, wird zuerst die Klammer ausgerechnet und zuletzt mit 2 malgenommen, also ist es immer ein Produkt. Für die anderen Aussagen gibt es Gegenbeispiele: 2 · 3 + 4 ist eine Summe, 20 − (5 + 3) ist eine Differenz, 20 − 5 + 3 eine Summe, und 7 + 3 · 5 ist eine Summe."
+    "w": "Der Name eines Terms richtet sich nach der letzten Rechnung. Steht der ganze Term in einer Klammer und dahinter „· 2“, wird zuerst die Klammer ausgerechnet und zuletzt mit 2 malgenommen, also ist es immer ein Produkt. Für die anderen Aussagen gibt es Gegenbeispiele: 2 · 3 + 4 ist eine Summe, 20 − (5 + 3) ist eine Differenz, 20 − 5 + 3 eine Summe, und 7 + 3 · 5 ist eine Summe."
    }
   },
   {
@@ -492,7 +492,7 @@
     "g": "umkehr",
     "y": "auswahl",
     "f": {
-     "text": "Im Term (6 + 4) · 5 − 2 soll genau ein Rechenzeichen durch ein anderes ersetzt werden, sodass der Term ein Produkt ist, also der letzte Rechenschritt ein Malnehmen. Welche Änderung erreicht das?"
+     "text": "Im Term (6 + 4) · 5 − 2 soll genau ein Rechenzeichen durch ein anderes ersetzt werden, sodass der Term ein Produkt ist, also die letzte Rechnung ein Mal. Welche Änderung erreicht das?"
     },
     "a": [
      "Das + durch · ersetzen",
@@ -503,7 +503,7 @@
     "o": {
      "index": 2
     },
-    "w": "Gerechnet wird zuerst die Klammer, dann Punkt vor Strich, Gleichrangiges von links nach rechts. Bei (6 + 4) · 5 · 2 ist der letzte Schritt das Malnehmen mit 2, der Term ist ein Produkt. Bei (6 · 4) · 5 − 2 und (6 + 4) + 5 − 2 ist der letzte Schritt das Minus (Differenz), bei (6 + 4) · 5 : 2 ist es das Teilen (Quotient)."
+    "w": "Gerechnet wird zuerst die Klammer, dann Punkt vor Strich, sonst von links nach rechts. Bei (6 + 4) · 5 · 2 ist der letzte Schritt das Malnehmen mit 2, der Term ist ein Produkt. Bei (6 · 4) · 5 − 2 und (6 + 4) + 5 − 2 ist der letzte Schritt das Minus (Differenz), bei (6 + 4) · 5 : 2 ist es das Teilen (Quotient)."
    }
   },
   {
@@ -556,7 +556,7 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Im Term (136 · 89 + 64 · 112 − 20) : 4 steht die 20 für einen Rabatt in Euro. Der Rabatt wird auf 36 € erhöht, sonst bleibt alles gleich. Dadurch wird der Wert des Terms kleiner. Um wie viel wird er kleiner?"
+     "text": "Im Term (136 · 89 + 64 · 112 − 20) : 4 steht die 20 für einen Rabatt in Euro. Der Rabatt wird auf 36 € erhöht, sonst bleibt alles gleich. Dadurch wird der Wert des Terms kleiner. Um wie viel wird er kleiner? Überlege, ohne den Term auszurechnen."
     },
     "o": {
      "wert": 4
@@ -625,7 +625,7 @@
     "o": {
      "index": 0
     },
-    "w": "Prüfe jede Regel an allen drei Beispielen. Ganz rechts steht bei 4 + 6 · 2 das Malzeichen, bei 12 : 3 − 1 das Minus, bei 20 − (5 + 3) das Plus: Das passt zu Produkt, Differenz, Summe. Die anderen Regeln passen nicht zu allen drei. Richtig benannt (nach dem letzten Rechenschritt) ist 4 + 6 · 2 eine Summe und 20 − (5 + 3) eine Differenz."
+    "w": "Prüfe jede Regel an allen drei Beispielen. Ganz rechts steht bei 4 + 6 · 2 das Malzeichen, bei 12 : 3 − 1 das Minus, bei 20 − (5 + 3) das Plus: Das passt zu Produkt, Differenz, Summe. Die anderen Regeln passen nicht zu allen drei. Richtig benannt (nach der letzten Rechnung) ist 4 + 6 · 2 eine Summe und 20 − (5 + 3) eine Differenz."
    }
   },
   {
@@ -679,13 +679,13 @@
     "g": "parameter",
     "y": "zahl",
     "f": {
-     "text": "In der Rechnung □ · 23 · △ = 4 600 stehen für □ und △ natürliche Zahlen. Beide sind größer als 5, keine von beiden endet auf 0, und △ ist größer als □. Welche Zahl ist △?"
+     "text": "In der Rechnung □ · 23 · △ = 4 600 stehen □ und △ für zwei Zahlen über 5. Keine der beiden endet auf 0. △ ist die größere. Welche Zahl ist △?"
     },
     "o": {
      "wert": 25
     },
     "c": "25",
-    "w": "Man darf die Faktoren vertauschen: □ · 23 · △ = 23 · (□ · △). Also muss □ · △ = 4 600 : 23 = 200 sein. Zerlegungen von 200 mit beiden Zahlen größer als 5 sind 8 · 25 und 10 · 20. Weil keine Zahl auf 0 enden darf, bleibt nur 8 · 25, also △ = 25."
+    "w": "Bei mal darf man tauschen und zusammenfassen: □ · 23 · △ = 23 · (□ · △). Also muss □ · △ = 4 600 : 23 = 200 sein. 200 als Produkt aus zwei Zahlen über 5: 8 · 25 oder 10 · 20. Weil keine Zahl auf 0 enden darf, bleibt nur 8 · 25, also △ = 25."
    }
   },
   {
@@ -818,30 +818,30 @@
    "bauplan": "f",
    "schema": "ja",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine einzelne falsche Gleichung gefunden; hier werden Regeln für das Umstellen in Ketten (mit oder ohne Rechenzeichen) geprüft, die Ablenker sind verallgemeinerte Fehlvorstellungen.",
+   "abgrenzung": "Nachgebautes Bestandsformat (eine Gleichung unter vier beurteilen), darum Schema. Andere Zahlen; geprüft wird Tauschen und Zusammenfassen bei allen vier Rechenarten. Nach der Lese-Prüfung neu gebaut, weil die frühere Fassung das Mitwandern des Minus voraussetzte, das erst die Folgekarte lehrt.",
    "regel": "rr.tauschen",
    "regel_name": "Tauschen, Klammern, Zusammenfassen",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Plus und Minus umstellen.",
+     "antwort": "50 − 20 − 10 = 50 − (20 − 10)",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Zeichen nicht mitgenommen: 845 − 155 + 367 = 1 057, richtig ist 633"
+     "beschreibung": "Bei minus zusammengefasst: links 20, rechts 40"
     },
     {
      "index": 2,
-     "antwort": "Kommt ein Minus vor, darf man gar nicht umstellen, auch nicht mit dem Rechenzeichen.",
+     "antwort": "72 : 12 · 2 = 72 : (12 · 2)",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das Verbot 69 − 8 ≠ 8 − 69 auf Ketten mit mitgenommenem Zeichen übertragen: 845 + 155 − 367 = 633"
+     "beschreibung": "Zusammengefasst, obwohl vorn geteilt wird: links 12, rechts 3"
     },
     {
      "index": 3,
-     "antwort": "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Mal und Geteilt umstellen.",
+     "antwort": "90 − 30 + 10 = 90 − 10 + 30",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Zeichen nicht mitgenommen: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90"
+     "beschreibung": "Bei minus getauscht: links 70, rechts 110"
     }
    ],
    "aufgabe": {
@@ -852,18 +852,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Vor dem Rechnen möchte ein Kind die Reihenfolge der Zahlen ändern, damit es leichter wird, etwa bei 845 − 367 + 155. Welche Aussage über dieses Umstellen ist richtig?"
+     "text": "Ein Kind will geschickt rechnen. Dafür tauscht es Zahlen oder fasst zwei Zahlen zusammen und schreibt jedes Mal auf: vorher = nachher. Welche Zeile stimmt?"
     },
     "a": [
-     "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Plus und Minus umstellen.",
-     "Die Zahlen nehmen ihre Rechenzeichen mit, dann darf man bei Plus und Minus umstellen.",
-     "Kommt ein Minus vor, darf man gar nicht umstellen, auch nicht mit dem Rechenzeichen.",
-     "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Mal und Geteilt umstellen."
+     "50 − 20 − 10 = 50 − (20 − 10)",
+     "4 · 19 · 25 = 4 · 25 · 19",
+     "72 : 12 · 2 = 72 : (12 · 2)",
+     "90 − 30 + 10 = 90 − 10 + 30"
     ],
     "o": {
      "index": 1
     },
-    "w": "Jede Zahl gehört zu dem Rechenzeichen davor. Nimmt sie es beim Umstellen mit, bleibt der Wert gleich: 845 − 367 + 155 = 845 + 155 − 367 = 1 000 − 367 = 633. Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Bei Mal und Geteilt gilt dasselbe: Vertauscht man einen Faktor mit einem Divisor, ohne die Zeichen mitzunehmen, kann sich der Wert ändern: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90."
+    "w": "Tauschen und zusammenfassen darfst du nur bei plus und mal. In 4 · 19 · 25 wird nur bei mal getauscht, der Wert bleibt gleich: 4 · 25 · 19 = 100 · 19 = 1 900. In den anderen Zeilen wird bei minus oder geteilt getauscht oder zusammengefasst: 50 − 20 − 10 = 20, aber 50 − (20 − 10) = 40; 72 : 12 · 2 = 12, aber 72 : (12 · 2) = 3; 90 − 30 + 10 = 70, aber 90 − 10 + 30 = 110."
    }
   },
   {
@@ -940,13 +940,13 @@
    "bauplan": "a",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird ein Faktor zerlegt; hier werden beide zerlegt, und das Kind muss selbst erkennen, welche Teilprodukte fehlen. Nach Urteil 1237 schreibt der Text keine Zeichnung mehr vor.",
+   "abgrenzung": "Dort wird ein Faktor zerlegt; hier werden beide zerlegt, und das Kind muss selbst erkennen, welche Teilprodukte fehlen. Nach Urteil 1237 schreibt der Text keine Zeichnung mehr vor. Nach der Lese-Prüfung macht der Text das erste Verteilen vor, weil die Lernkarte nur Zahl · Klammer zeigt.",
    "regel": "rr.ausmultiplizieren",
    "regel_name": "Ausmultiplizieren und Ausklammern",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Es ist richtig, weil zwei Teilprodukte für zwei zerlegte Zahlen genügen.",
+     "antwort": "Es ist richtig, weil zwei Produkte für zwei zerlegte Zahlen genügen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gedacht, beim Zerlegen beider Faktoren nehme man nur Teil mit Teil mal"
@@ -975,10 +975,10 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind soll 368 · 47 rechnen. Es zerlegt beide Zahlen in 300 + 68 und 40 + 7 und rechnet nur 300 · 40 + 68 · 7. Welche Aussage über sein Ergebnis stimmt?"
+     "text": "Nach dem Verteilungsgesetz ist 368 · 47 = 368 · (40 + 7) = 368 · 40 + 368 · 7. Ein Kind zerlegt dazu noch 368 in 300 + 68, rechnet dann aber nur 300 · 40 + 68 · 7. Welche Aussage über sein Ergebnis stimmt?"
     },
     "a": [
-     "Es ist richtig, weil zwei Teilprodukte für zwei zerlegte Zahlen genügen.",
+     "Es ist richtig, weil zwei Produkte für zwei zerlegte Zahlen genügen.",
      "Es ist zu groß, weil beim Zerlegen beider Zahlen Teile doppelt gezählt werden.",
      "Es ist zu klein, weil die Produkte aus 300 und 7 sowie aus 68 und 40 fehlen.",
      "Ob es stimmt, lässt sich ohne vollständiges Ausrechnen nicht sagen."
@@ -986,7 +986,7 @@
     "o": {
      "index": 2
     },
-    "w": "Zerlegt man beide Faktoren, muss jeder Teil des einen mit jedem Teil des anderen malgenommen werden: 368 · 47 = 300 · 40 + 300 · 7 + 68 · 40 + 68 · 7 (am Rechteck: vier Teilflächen). Dem Kind fehlen 300 · 7 = 2 100 und 68 · 40 = 2 720. Sein Ergebnis 12 476 ist darum zu klein, richtig ist 17 296."
+    "w": "Verteilt man noch einmal, ist 368 · 40 = 300 · 40 + 68 · 40 und 368 · 7 = 300 · 7 + 68 · 7. Zusammen sind das vier Produkte: 368 · 47 = 300 · 40 + 68 · 40 + 300 · 7 + 68 · 7. Dem Kind fehlen 300 · 7 = 2 100 und 68 · 40 = 2 720. Sein Ergebnis 12 476 ist darum zu klein, richtig ist 17 296."
    }
   },
   {
@@ -1045,7 +1045,7 @@
      "wert": 7041
     },
     "c": "3 * 2347",
-    "w": "2 347 · 89 = 2 347 · (86 + 3) = 2 347 · 86 + 2 347 · 3. Das Produkt wird also um 3 · 2 347 = 7 041 größer. Am Rechteck gesehen: Es wird um einen Streifen länger, der 3 breit und 2 347 lang ist."
+    "w": "2 347 · 89 = 2 347 · (86 + 3) = 2 347 · 86 + 2 347 · 3. Das Produkt wird also um 3 · 2 347 = 7 041 größer. "
    }
   },
   {
@@ -1149,7 +1149,7 @@
      "antwort": "Es ist um □ größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Den zusätzlichen Faktor □ als Summanden gedeutet"
+     "beschreibung": "Den zusätzlichen Faktor □ als Zahl zum Dazuzählen gedeutet"
     }
    ],
    "aufgabe": {
@@ -1160,7 +1160,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind wendet das Verteilungsgesetz auch an, wenn in der Klammer ein Produkt steht: Es rechnet 2 · (3 · 5) = 2 · 3 · 2 · 5 und 3 · (2 · 4) = 3 · 2 · 3 · 4. Mit dieser Regel rechnet es □ · (2 · 7) für eine beliebige natürliche Zahl □ (mindestens 1). Wievielmal so groß ist sein Ergebnis wie das richtige?"
+     "text": "Ein Kind wendet das Verteilungsgesetz auch an, wenn in der Klammer ein Produkt steht: Es rechnet 2 · (3 · 5) = 2 · 3 · 2 · 5 und 3 · (2 · 4) = 3 · 2 · 3 · 4. Mit dieser Regel rechnet es □ · (2 · 7) für eine beliebige der Zahlen □ = 1, 2, 3, … Wievielmal so groß ist sein Ergebnis wie das richtige?"
     },
     "a": [
      "Es ist □-mal so groß.",
@@ -1189,7 +1189,7 @@
    "bauplan": "e",
    "schema": "nein",
    "alt_kennung": "VT1A-054",
-   "abgrenzung": "Dort wird ein Term zur Fläche gewählt; hier wird ohne Zahlen die Wirkung einer Änderung des gemeinsamen Faktors auf die ganze Summe beurteilt. Gegenüber der früheren Fassung ohne Zahlen, damit Ausrechnen nicht genügt.",
+   "abgrenzung": "Dort wird ein Term zur Fläche gewählt; hier wird ohne Zahlen die Wirkung einer Änderung des gemeinsamen Faktors auf die ganze Summe beurteilt. Gegenüber der früheren Fassung ohne Zahlen, damit Ausrechnen nicht genügt. Nach der Lese-Prüfung mit Preisen statt Rechteck erzählt, weil die Lernkarte die Rechteck-Darstellung nicht zeigt.",
    "regel": "rr.ausmultiplizieren",
    "regel_name": "Ausmultiplizieren und Ausklammern",
    "fehlbilder": [
@@ -1198,21 +1198,21 @@
      "antwort": "Er wird neunmal so groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, bei zwei Teilen wirke die Verdreifachung zweimal (3 · 3)"
+     "beschreibung": "Gedacht, bei zwei Sachen wirke die Verdreifachung zweimal (3 · 3)"
     },
     {
      "index": 1,
      "antwort": "Er bleibt gleich.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, die Fläche hänge nur von den Breiten ab, die gleich bleiben"
+     "beschreibung": "Gedacht, der Gesamtpreis hänge nur von den Preisen ab, die gleich bleiben"
     },
     {
      "index": 3,
      "antwort": "Er wird sechsmal so groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Für jeden der beiden Teile den Faktor 3 gerechnet und die Faktoren addiert (3 + 3)"
+     "beschreibung": "Für jede der beiden Sachen den Faktor 3 gerechnet und die Faktoren addiert (3 + 3)"
     }
    ],
    "aufgabe": {
@@ -1223,7 +1223,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Ein Rechteck besteht aus zwei Teilrechtecken, die nebeneinander liegen und gleich hoch sind. Die Höhe wird verdreifacht, die beiden Breiten bleiben gleich. Wie verändert sich der Flächeninhalt des ganzen Rechtecks?"
+     "text": "Ein Verein kauft für jedes mitfahrende Kind eine Tasche und eine Mütze. Nun fahren dreimal so viele Kinder mit, die Preise für Tasche und Mütze bleiben gleich. Wie verändert sich der Gesamtpreis?"
     },
     "a": [
      "Er wird neunmal so groß.",
@@ -1234,7 +1234,7 @@
     "o": {
      "index": 2
     },
-    "w": "Jede Teilfläche ist Höhe mal Breite. Wird die Höhe verdreifacht, wird jede Teilfläche dreimal so groß, also auch ihre Summe. Beispiel mit Höhe 8 und Breiten 30 und 2: vorher 8 · 30 + 8 · 2 = 256, nachher 24 · 30 + 24 · 2 = 768 = 3 · 256."
+    "w": "Gesamtpreis = Zahl der Kinder · Taschenpreis + Zahl der Kinder · Mützenpreis. Wird die Zahl der Kinder verdreifacht, wird jeder Teil dreimal so groß, also auch die Summe. Beispiel mit 8 Kindern, Tasche 30 €, Mütze 2 €: vorher 8 · 30 + 8 · 2 = 256 €, nachher 24 · 30 + 24 · 2 = 768 € = 3 · 256 €."
    }
   },
   {
@@ -1261,14 +1261,14 @@
      "antwort": "Bei a = 1 ist x kleiner als b, bei jedem größeren a ist x größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gleichung und Lösung verwechselt: x ist ein Faktor von b, nicht das Produkt; bei 1 · x = 5 ist x = 5, bei 3 · x = 12 ist x = 4"
+     "beschreibung": "x und b verwechselt: x ist ein Faktor von b, nicht das Produkt; bei 1 · x = 5 ist x = 5, bei 3 · x = 12 ist x = 4"
     },
     {
      "index": 2,
      "antwort": "x ist bei jedem a größer als b.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, eine Mal-Gleichung habe immer eine größere Lösung; bei 3 · x = 12 ist x = 4"
+     "beschreibung": "Gedacht, bei einer Mal-Gleichung sei x immer größer; bei 3 · x = 12 ist x = 4"
     },
     {
      "index": 3,
@@ -1287,7 +1287,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Die Gleichung a · x = b hat eine Lösung x in den natürlichen Zahlen; a und b sind natürliche Zahlen, mindestens 1. Ein Kind behauptet: „Die Lösung x ist immer kleiner als b.“ Wie verhält sich x wirklich zu b?"
+     "text": "In der Gleichung a · x = b sind a, b und die gesuchte Zahl x jeweils eine der Zahlen 1, 2, 3, … Ein Kind behauptet: „x ist immer kleiner als b.“ Wie verhält sich x wirklich zu b?"
     },
     "a": [
      "Bei a = 1 ist x so groß wie b, bei jedem größeren a ist x kleiner.",
@@ -1325,21 +1325,21 @@
      "antwort": "□ : 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, ein halb so großer Teiler gebe ein halb so großes Ergebnis"
+     "beschreibung": "Gedacht, durch eine halb so große Zahl geteilt gebe ein halb so großes Ergebnis"
     },
     {
      "index": 1,
      "antwort": "□ + 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Den Unterschied der Teiler zum Ergebnis addiert"
+     "beschreibung": "Den Unterschied von 6 und 3 zum Ergebnis addiert"
     },
     {
      "index": 3,
      "antwort": "□ · 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Mit dem neuen Teiler malgenommen statt verdoppelt"
+     "beschreibung": "Mit 3 malgenommen statt verdoppelt"
     }
    ],
    "aufgabe": {
@@ -1350,7 +1350,7 @@
     "g": "umkehr",
     "y": "auswahl",
     "f": {
-     "text": "Für eine positive ganze Zahl x gilt x : 6 = □, und □ ist ebenfalls eine positive ganze Zahl. Welchen Wert hat dann x : 3?"
+     "text": "Die Zahl x lässt sich ohne Rest durch 6 teilen: x : 6 = □. Welchen Wert hat dann x : 3?"
     },
     "a": [
      "□ : 2",
@@ -1402,7 +1402,7 @@
      "antwort": "Jedes von 6 Kindern bekommt 8 Murmeln. Wie viele Murmeln sind es?",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Lösung 8 schon in die Geschichte genommen: 6 · 8 = x"
+     "beschreibung": "Das gesuchte x = 8 schon in die Geschichte genommen: 6 · 8 = x"
     }
    ],
    "aufgabe": {
@@ -1451,7 +1451,7 @@
      "rechnung": "7 - 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Den Teiler 12 nicht mitgezählt (die Grenze gilt einschließlich): 7 − 1"
+     "beschreibung": "Die 12 nicht mitgezählt, obwohl sie mitzählt: 7 − 1"
     },
     {
      "antwort": 12,
@@ -1465,7 +1465,7 @@
      "rechnung": "9",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Alle Teiler von 36 gezählt, auch die, die über der Grenze liegen"
+     "beschreibung": "Auch Zahlen über 12 gezählt, in deren Malreihe 36 steht"
     }
    ],
    "loesung_rechnung": "7",
@@ -1477,13 +1477,13 @@
     "g": "parameter",
     "y": "zahl",
     "f": {
-     "text": "Für wie viele natürliche Zahlen a von 1 bis 12 (beide Grenzen eingeschlossen) hat die Gleichung a · x = 36 eine Lösung in den natürlichen Zahlen?"
+     "text": "Für wie viele Zahlen a von 1 bis 12 (1 und 12 mitgezählt) gibt es in der Gleichung a · x = 36 eine passende Zahl x aus 1, 2, 3, …?"
     },
     "o": {
      "wert": 7
     },
     "c": "7",
-    "w": "Die Gleichung hat genau dann eine Lösung, wenn 36 in der Reihe von a steht, also wenn a ein Teiler von 36 ist. Die Teiler von 36 bis 12 sind 1, 2, 3, 4, 6, 9 und 12. Das sind 7 Zahlen."
+    "w": "Ein passendes x gibt es genau dann, wenn 36 in der Malreihe von a steht. Das ist bei a = 1, 2, 3, 4, 6, 9 und 12 so. Das sind 7 Zahlen."
    }
   },
   {
@@ -1510,14 +1510,14 @@
      "antwort": "Sie wird dreimal so groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, die Lösung verändere sich wie a"
+     "beschreibung": "Gedacht, x verändere sich wie a"
     },
     {
      "index": 2,
      "antwort": "Sie bleibt gleich.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, nur die 360 bestimme die Lösung"
+     "beschreibung": "Gedacht, nur die 360 bestimme x"
     },
     {
      "index": 3,
@@ -1535,18 +1535,18 @@
     "g": "umkehr",
     "y": "auswahl",
     "f": {
-     "text": "Die Gleichung a · x = 360 hat eine Lösung x in den natürlichen Zahlen. Nun wird die Zahl a verdreifacht, die 360 bleibt gleich, und die neue Gleichung hat wieder eine natürliche Lösung. Was geschieht mit der Lösung?"
+     "text": "In der Gleichung a · x = 360 ist die gesuchte Zahl x eine der Zahlen 1, 2, 3, … Nun wird a verdreifacht, die 360 bleibt gleich, und auch das neue x ist wieder eine dieser Zahlen. Was geschieht mit der gesuchten Zahl x?"
     },
     "a": [
      "Sie wird dreimal so groß.",
-     "Sie wird zu einem Drittel.",
+     "Sie wird durch 3 geteilt.",
      "Sie bleibt gleich.",
      "Sie wird um 3 kleiner."
     ],
     "o": {
      "index": 1
     },
-    "w": "Das Produkt a · x soll 360 bleiben. Wird a dreimal so groß, muss x dreimal so klein werden, damit das Produkt gleich bleibt. Beispiel: 4 · 90 = 360, und mit 12 statt 4 ist 12 · 30 = 360; aus 90 wird 30."
+    "w": "Das Produkt a · x soll 360 bleiben. Wird a dreimal so groß, muss x durch 3 geteilt werden, damit das Produkt gleich bleibt. Beispiel: 4 · 90 = 360, und mit 12 statt 4 ist 12 · 30 = 360; aus 90 wird 30."
    }
   },
   {
@@ -1820,7 +1820,7 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Kleiner: Das Aufrunden des Teilers von 9 auf 10 macht den Überschlag zu groß.",
+     "antwort": "Kleiner: Das Aufrunden von 9 auf 10 macht den Überschlag zu groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gedacht, Aufrunden mache immer ein zu großes Ergebnis; beim Teilen durch eine größere Zahl wird es aber kleiner"
@@ -1851,7 +1851,7 @@
      "text": "Ein Kind überschlägt 7 236 : 9 mit 7 000 : 10 = 700. Ist das genaue Ergebnis größer oder kleiner als 700?"
     },
     "a": [
-     "Kleiner: Das Aufrunden des Teilers von 9 auf 10 macht den Überschlag zu groß.",
+     "Kleiner: Das Aufrunden von 9 auf 10 macht den Überschlag zu groß.",
      "Größer: Beide Rundungen machen das Ergebnis des Überschlags kleiner.",
      "Genau gleich: Die beiden Rundungen gleichen sich aus.",
      "Das lässt sich ohne genaue Rechnung nicht sagen: Beim Teilen verrät ein Überschlag nie die Richtung."
@@ -2035,7 +2035,7 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Ein Heft kostet bei Mia □ €. Mia kauft 8 Hefte zu je □ € und 8 Stifte zu je 3 €. Tom kauft 8 Hefte zu je (□ + 1) € und 8 Stifte zu je 1 €. Für □ steht eine beliebige natürliche Zahl. Welche Aussage stimmt?"
+     "text": "Ein Heft kostet bei Mia □ €. Mia kauft 8 Hefte zu je □ € und 8 Stifte zu je 3 €. Tom kauft 8 Hefte zu je (□ + 1) € und 8 Stifte zu je 1 €. Für □ steht eine beliebige der Zahlen 1, 2, 3, … Welche Aussage stimmt?"
     },
     "a": [
      "Mia bezahlt 8 € mehr als Tom.",
@@ -2098,7 +2098,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Mia und Tom starten mit derselben natürlichen Zahl. Mia addiert zuerst 6 und verdoppelt dann. Tom verdoppelt zuerst und addiert dann 6. Welche Aussage über die beiden Ergebnisse stimmt?"
+     "text": "Mia und Tom starten mit derselben Zahl. Mia addiert zuerst 6 und verdoppelt dann. Tom verdoppelt zuerst und addiert dann 6. Welche Aussage über die beiden Ergebnisse stimmt?"
     },
     "a": [
      "Die Ergebnisse sind immer gleich groß.",

@@ -132,7 +132,7 @@
     "o": {
      "index": 1
     },
-    "w": "Ohne Klammern rechnet das Kind Punkt vor Strich. Bei (□ · 4) + 5 wird ohnehin zuerst □ · 4 gerechnet, die Klammer ändert also nichts. Bei den anderen Termen ändert das Weglassen das Ergebnis: □ · 4 + 5 statt □ · 9, □ + 20 statt (□ + 4) · 5, □ − 4 + 5 statt □ − 9."
+    "w": "Ohne Klammern rechnet das Kind Punkt vor Strich. Bei (□ · 4) + 5 wird ohnehin zuerst □ · 4 gerechnet, die Klammer ändert also nichts. Bei den anderen Termen ändert das Weglassen das Ergebnis für mindestens eine eingesetzte Zahl (beim ersten bleibt es bei □ = 1 sogar gleich): □ · 4 + 5 statt □ · 9, □ + 20 statt (□ + 4) · 5, □ − 4 + 5 statt □ − 9."
    }
   },
   {
@@ -679,13 +679,13 @@
     "g": "parameter",
     "y": "zahl",
     "f": {
-     "text": "In der Rechnung □ · 23 · △ = 4 600 stehen □ und △ für zwei Zahlen über 5. Keine der beiden endet auf 0. △ ist die größere. Welche Zahl ist △?"
+     "text": "In der Rechnung □ · 23 · △ = 4 600 stehen □ und △ für zwei Zahlen aus 6, 7, 8, … Keine der beiden endet auf 0. △ ist die größere. Welche Zahl ist △?"
     },
     "o": {
      "wert": 25
     },
     "c": "25",
-    "w": "Bei mal darf man tauschen und zusammenfassen: □ · 23 · △ = 23 · (□ · △). Also muss □ · △ = 4 600 : 23 = 200 sein. 200 als Produkt aus zwei Zahlen über 5: 8 · 25 oder 10 · 20. Weil keine Zahl auf 0 enden darf, bleibt nur 8 · 25, also △ = 25."
+    "w": "Bei mal darf man tauschen und zusammenfassen: □ · 23 · △ = 23 · (□ · △). Also muss □ · △ = 4 600 : 23 = 200 sein. 200 als Produkt aus zwei Zahlen aus 6, 7, 8, …: 8 · 25 oder 10 · 20. Weil keine Zahl auf 0 enden darf, bleibt nur 8 · 25, also △ = 25."
    }
   },
   {
@@ -1350,7 +1350,7 @@
     "g": "umkehr",
     "y": "auswahl",
     "f": {
-     "text": "Die Zahl x lässt sich ohne Rest durch 6 teilen: x : 6 = □. Welchen Wert hat dann x : 3?"
+     "text": "Die Zahl x ist eine der Zahlen 1, 2, 3, … und lässt sich ohne Rest durch 6 teilen: x : 6 = □. Welchen Wert hat dann x : 3?"
     },
     "a": [
      "□ : 2",
@@ -1477,7 +1477,7 @@
     "g": "parameter",
     "y": "zahl",
     "f": {
-     "text": "Für wie viele Zahlen a von 1 bis 12 (1 und 12 mitgezählt) gibt es in der Gleichung a · x = 36 eine passende Zahl x aus 1, 2, 3, …?"
+     "text": "Für wie viele der Zahlen a = 1, 2, …, 12 gibt es in der Gleichung a · x = 36 eine passende Zahl x aus 1, 2, 3, …?"
     },
     "o": {
      "wert": 7

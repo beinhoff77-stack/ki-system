@@ -6,10 +6,14 @@ Bestands-Berichtigungen 2 und 3 (nur Nummern: Urteile 1232–1266).
 
 ## A. Verständlichkeit (das Kind muss den Text lesen können)
 
-1. **Wortschatz der Lernkarte.** Vor dem Schreiben die Erklärung der Etappe und der früheren Etappen
-   desselben Themas lesen und eine Wortliste anlegen. Ein Fachwort oder eine benannte Darstellung,
-   die dort nicht eingeführt ist, wird ersetzt oder beim ersten Vorkommen in einem Halbsatz erklärt.
-   Grundschul-Wortschatz (Summe, Produkt, Faktor, addieren) gilt als bekannt.
+1. **Das Kind bekommt, was es braucht.** Vor dem Schreiben die Erklärung der Etappe und der früheren
+   Etappen desselben Themas lesen und eine Wortliste anlegen. Braucht eine Aufgabe ein Fachwort, eine
+   Regel, eine Formel oder eine benannte Darstellung, die dort nicht eingeführt ist, dann steht sie
+   **in der Aufgabe selbst**: ein kurzer Satz vor der Frage („Zur Erinnerung: …“ / „Der Betrag einer
+   Zahl ist ihr Abstand zur 0.“). Erklären geht vor Vermeiden – ein passendes Wort wird nicht
+   gestrichen, nur weil die Karte es nicht nennt. Grenzen: höchstens eine solche Erklärung je
+   Aufgabe; sie darf die Antwort nicht verraten; in der Test-Aufgabe nur Wörter erklären, nie die
+   Regel, die geprüft wird. Grundschul-Wortschatz (Summe, Produkt, Faktor, addieren) gilt als bekannt.
 2. **Kein Widerspruch zur Lernkarte** (Zeile/Spalte, erlaubte Umformung, Bezeichnung desselben Dings).
 3. **Variable zuerst einführen**, bevor sie in einer Größe, Rate oder Gleichung vorkommt (R1).
 4. **Darstellung nur nennen, wenn sie beiliegt** oder in der Erklärung steht (R2).

@@ -222,6 +222,78 @@ NEU.update({
     "Für zwei positive Zahlen a und b gilt a : b = 4 : 5": lambda: (F(50) - 40) / 40 * 100,
 })
 
+
+# ── Welle 2, Kind 2 (terme.bruchterme, gleichungen.formeln, terme.potenzgesetze_ganzzahlig): eigene Neuberechnung je Zahl- und Lückenaufgabe ──
+def _w2_q(bis=20, nenner=8):
+    return sorted({F(p, q) for q in range(1, nenner + 1) for p in range(-bis * q, bis * q + 1)})
+
+
+def _w2_null(*nenner_funktionen):
+    """Zahlen der Auswahl _w2_q, für die eine der Nenner-Funktionen 0 wird."""
+    return {x for x in _w2_q() for f in nenner_funktionen if f(x) == 0}
+
+
+def _w2_gleich(f, g):
+    """f und g stimmen für alle Zahlen der Auswahl überein, für die beide definiert sind (ZeroDivisionError = nicht definiert)."""
+    for x in _w2_q(8, 4):
+        try:
+            a = f(x)
+            b = g(x)
+        except ZeroDivisionError:
+            continue
+        if a != b:
+            return False
+    return True
+
+
+NEU.update({
+    # terme.bruchterme
+    "Im Term 5/(x − 3) + 2/(4x + a)": lambda: [next(a for a in range(-60, 61) if _w2_null(lambda x: x - 3, lambda x: 4 * x + a) == {F(-2), F(3)}),
+                                               next(a for a in range(-60, 61) if len(_w2_null(lambda x: x - 3, lambda x: 4 * x + a)) == 1)],
+    "Eine Gruppe mietet für einen Ausflug einen Kleinbus": lambda: [sum(1 for x in range(6) if x != 3), sum(1 for x in range(6) if x - 3 >= 1)],
+    "Im Term 5/(x + c)": lambda: next(c for c in range(-30, 31) if _w2_null(lambda x: x + c) == _w2_null(lambda x: 2 * x - 8)),
+    "Im Term (3x + a)/(x² + 4x)": lambda: [next(a for a in range(-60, 61) if _w2_gleich(lambda x: (3 * x + a) / (x * x + 4 * x), lambda x: 3 / x)),
+                                          next(x for x in range(-30, 31) if x != 0 and x * x + 4 * x == 0)],
+    "Im Term (kx + 20)/(x + 5)": lambda: next(k for k in range(-60, 61) if len({(k * x + 20) / (x + 5) for x in _w2_q(5, 2) if x != -5}) == 1),
+    "Im Term (2x² + 6x)/(4x + 12)": lambda: [next(n for n in range(1, 30) if _w2_gleich(lambda x: (2 * x * x + 6 * x) / (4 * x + 12), lambda x: x / n)),
+                                             len(_w2_null(lambda x: 4 * x + 12))],
+    "Für welche Zahl a gilt a/(3x) + 2/x = 4/x": lambda: next(a for a in range(-60, 61) if _w2_gleich(lambda x: a / (3 * x) + 2 / x, lambda x: 4 / x)),
+    "Ein Bruch mit dem Nenner 2x, dessen Zähler": lambda: next(z for z in range(-60, 61) if _w2_gleich(lambda x: z / (2 * x) + 4 / (5 * x), lambda x: F(13) / (10 * x))),
+    "Fasse 3/(2x) + 5/(6x)": lambda: [7, 3] if _w2_gleich(lambda x: F(3) / (2 * x) + F(5) / (6 * x), lambda x: F(7) / (3 * x)) else None,
+    "Ein Radweg zwischen zwei Orten ist 16 km lang": lambda: next(x for x in range(1, 200) if F(16, x) + F(16, 2 * x) == 2),
+    "Jana kürzt (x² + 6)/(x + 6)": lambda: next(x for x in _w2_q() if x != -6 and (x * x + 6) / (x + 6) == x),
+    "Lisa prüft die Behauptung (x + 9)/3": lambda: [3, (F(3) + 9) / 3],
+    "Eine Klasse mit x Kindern macht einen Ausflug": lambda: F(240 + 6 * 24, 24),
+    "Die Umformung (x² − 9x)/(3x − 27)": lambda: next(x for x in range(-40, 41) if 3 * x - 27 == 0),
+    # gleichungen.formeln
+    "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Für 15 €": lambda: F(15) / (F(15, 3) + 1),
+    "Beim Tanken gilt K = p · V": lambda: F(54) / F("1.8"),
+    "Für einen Verkaufsstand gilt G = E − K": lambda: next(k for k in range(0, 500) if 140 - k == 85),
+    "Für eine Kette aus gleichen Perlen": lambda: [F(96, 4), F(96 + 20, 4) - F(96, 4)],
+    "Ein Taxi kostet 6 € Grundgebühr": lambda: sum(1 for f in (lambda K: (K - 6) / F(3), lambda K: K / F(3) - 2, lambda K: K / F(3) - 6, lambda K: (K - 3) / F(6))
+                                               if all(f(6 + 3 * s) == s for s in _w2_q(6, 2))),
+    "Für einen Fahrradverleih gilt K = 4 · t + 8": lambda: [4 * 3 + 8, F(4 * 3 + 8, 4) - 8],
+    "Für ein gleichseitiges Dreieck mit der Seitenlänge a in cm": lambda: next(a for a in _w2_q(30, 2) if a > 0 and 3 * a - 10 == a),
+    "Jonas prüft die Umstellung s = (K − 6) : 2": lambda: [2, 6 + 2 * 4],
+    "Ein Dreieck hat den Flächeninhalt 30 cm²": lambda: [next(h for h in _w2_q(40, 2) if h > 0 and 6 * h / 2 == 30), next(h for h in _w2_q(40, 2) if h > 0 and 12 * h / 2 == 30)],
+    "Für ein dreieckiges Sonnensegel": lambda: next(h for h in _w2_q(40, 4) if h > 0 and 4 * h / 2 == 9),
+    "Zur Erinnerung: Für ein Parallelogramm gilt A = g · h. Ein Parallelogramm und ein Dreieck": lambda: next(h for h in _w2_q(40, 2) if h > 0 and 6 * h / 2 == 36) - next(h for h in _w2_q(40, 2) if h > 0 and 6 * h == 36),
+    "In einem Dreieck ist die Seite c 10 cm lang": lambda: [F(10 * 6, 2), next(h for h in _w2_q(40, 2) if h > 0 and 12 * h / 2 == F(10 * 6, 2))],
+    # terme.potenzgesetze_ganzzahlig
+    "Das Potenzgesetz 2ᵐ · 2ⁿ = 2ᵐ⁺ⁿ soll auch für die Exponenten 0 und −3": lambda: [next(z for z in _w2_q(5, 4) if 8 * z == 8), 1 / next(z for z in _w2_q(2, 16) if 8 * z == 1)],
+    "Eine Algenfläche verdreifacht sich jeden Tag": lambda: [1 / (F(1, 3) * F(1, 3)), F(3 * 3 * 3) / (F(1, 3) * F(1, 3))],
+    "Die Potenz 5³ wird mit einer Potenz 5ᵏ malgenommen": lambda: next(k for k in range(-30, 31) if F(125) * F(5) ** k == F(1, 25)),
+    "Prüfe das Gesetz an 4⁻¹ · 4³ = 4²": lambda: [4, 64, F(64, 4)],
+    "Für welche ganze Zahl k gilt (2⁻³)ᵏ = 64": lambda: (lambda k: [k, 1 / (F(5) ** k * F(20) ** k)])(next(k for k in range(-12, 13) if (F(1, 8)) ** k == 64)),
+    "Ein Würfel hat die Kantenlänge 10⁻¹ m": lambda: [next(k for k in range(-12, 13) if F(1, 10) ** 3 == F(10) ** k), 1 / F(1, 10) ** 3],
+    "Für welche positive ganze Zahl b gilt 2⁻² · b⁻² = 1/196": lambda: next(b for b in range(1, 500) if F(1, 4) * F(1, b * b) == F(1, 196)),
+    "Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³": lambda: [next(k for k in range(-20, 21) if F(1, 100) ** 4 == F(10) ** k), next(k for k in range(-20, 21) if F(1, 8) * F(1, 125) == F(10) ** k)],
+    "Ein Kind berechnet (2⁻²)³ · 4²": lambda: [1, 1 / (F(1, 4) ** 3 * 16)],
+    "Ein Kind schreibt: 3⁻¹ · 3⁻¹ = 3¹ = 3": lambda: [3, 1 / (F(1, 3) * F(1, 3))],
+    "Ein Kind sollte 2⁻⁴ · 2ᵐ vereinfachen": lambda: (lambda m: -4 + m)(next(m for m in range(-20, 21) if -4 * m == 8)),
+    "Ein Kind vereinfacht x⁻⁴ · x⁶ : x⁻¹ zu x¹": lambda: F(1, 16) * 64 / F(1, 2),
+})
+
 dateien = sorted(glob.glob(os.path.join(HIER, "*.json")))
 n = 0
 abw = []

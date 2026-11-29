@@ -21,6 +21,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent.parent
@@ -93,7 +94,7 @@ def teil1():
     probe = (AUS / 'bestand_berichtigung3_probe.sql').read_text(encoding='utf-8')
     for t in (einsp, probe):
         assert not re.search(r'^\s*(begin|commit|rollback)\s*;', t, re.M | re.I) and not re.search(r'^\s*\\', t, re.M)
-        assert t.startswith('-- Bestands-Berichtigung 3, Teil 1') and "set_config('lock_timeout', '3s', true)" in t and t.index('set_config') < t.index('do $bb3$')
+        assert t.startswith('-- Bestands-Berichtigung 3, Teil 1') and "set_config('lock_timeout', '3s', true), set_config('statement_timeout', '170s', true)" in t and t.index('set_config') < t.index('do $bb3$')
         assert 'bb1' not in t.lower() and not re.search(r'\b(delete\s+from|drop\s+(table|function|trigger))\b', t, re.I) and 'OHNE KENNNUMMERN' not in t
         assert 'bb3.ohne_kennnummern' not in t and "if zw.live ? 'id' then" in t and 'erst VTEST-S einspielen' in t and 'erst NF-S einspielen' not in t
         for m in ('fd87f0545441a31dd83d309d8dc73867', 'fe77413f22a7575844100f0ff0b38d29', 'a0c9666e3ce1bb5bc8426a38c3192155'):
@@ -309,18 +310,18 @@ def teil2(paare):
               '(Themen- und Runden-Aufgabe), Gegenprobe Stufe/Teilfähigkeit (je Paket mit und ohne Kennnummern, Einspielen und Probe), Einheit nicht freigegeben, '
               'Zwischenstand, verfälschtes Paket, fehlende Zusatzdaten, Trigger -> Abbruch, nichts geblieben')
 
-        # --- Offener Verweis (Mischkarte) -> zurückgestellt, die übrigen 59 berichtigt; später nachgeholt
+        # --- Offener Verweis (Mischkarte) -> ALLE ODER KEINS (Urteil 1264): Abbruch mit Paar und Verweis, nichts geschrieben; nach dem Einlösen alle 60
         pg.sql(f"insert into schule.misch_ausgabe (lernender_id, aufgabe_id) values (2, {i14});")
-        vor['misch_ausgabe'] = sig(pg, 'misch_ausgabe')
-        out = pg.paket(einsp)
-        assert 'BB3 eingespielt' in out and f'"neu_eingefuegt": {N - 1}' in out and f'"alte_gesperrt": {N - 1}' in out and 'BB3-14' in out and 'offene Mischkarte' in out, out[-1500:]
-        assert zahl(pg, f'select count(*) from schule.aufgabe where id = {i14} and freigegeben') == 1
-        out = pg.paket(einsp)
-        assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {N - 1}' in out, out[-1500:]
+        for paket_ in (einsp, probe):
+            out = pg.paket(paket_, erwartet_fehler='offener Verweis')
+            assert 'BB3 ABBRUCH' in out and 'BB3-14' in out and 'offene Mischkarte' in out and f'alle {N} Paare oder keins' in out, out[:800]
+        nichts_geaendert('offener Verweis')
         pg.sql("update schule.misch_ausgabe set eingeloest_am = now();")
         out = pg.paket(einsp)
-        assert '"neu_eingefuegt": 1' in out and f'"schon_berichtigt": {N - 1}' in out and '"zurueckgestellt": []' in out, out[-1500:]
-        print(f'Offener Verweis: BB3-14 zurückgestellt (unberührt), {N - 1} berichtigt; zweiter Lauf ohne Änderung; nach Einlösen nachgeholt')
+        assert 'BB3 eingespielt' in out and f'"neu_eingefuegt": {N}' in out and '"zurueckgestellt": []' in out, out[-1500:]
+        out = pg.paket(einsp)
+        assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {N}' in out, out[-1500:]
+        print(f'Offener Verweis: ganzer Lauf abgebrochen (Einspielen und Probe, Meldung nennt BB3-14 und die Mischkarte), nichts geschrieben; nach Einlösen {N} berichtigt, zweiter Lauf ohne Änderung')
 
         # --- Frischer Nachbau: Einspielen in einem Zug, Versuche/Karten/Sterne byteidentisch, zweiter Lauf (mit und ohne Kennnummern)
         pg.ende()
@@ -332,7 +333,10 @@ def teil2(paare):
         n_gesperrt_vor = zahl(pg, 'select count(*) from schule.aufgabe where not freigegeben')
         assert n_gesperrt_vor == 5, 'BB2 nicht im Nachbau'
         n_reg, n_fb = zahl(pg, 'select count(*) from schule.aufgabe_regel'), zahl(pg, 'select count(*) from schule.aufgabe_fehlbild')
+        t0 = time.time()
         out = pg.paket(einsp)
+        dauer = time.time() - t0
+        assert dauer < 170, f'Einspielen dauerte {dauer:.0f} s (statement_timeout 170 s)'
         assert 'BB3 eingespielt' in out and f'"neu_eingefuegt": {N}' in out and f'"alte_gesperrt": {N}' in out and '"schon_berichtigt": 0' in out and '"zurueckgestellt": []' in out, out[-1500:]
         assert zahl(pg, 'select count(*) from schule.aufgabe where freigegeben') == n_frei
         assert zahl(pg, 'select count(*) from schule.aufgabe where not freigegeben') == n_gesperrt_vor + N
@@ -353,6 +357,7 @@ def teil2(paare):
             out = pg.sql(vorsatz + ein(paket_), erwartet_fehler=erw)
             assert '"neu_eingefuegt": 0' in out and '"alte_gesperrt": 0' in out and f'"schon_berichtigt": {N}' in out, out[-1500:]
         assert {t: sig(pg, t) for t in nach} == nach, 'zweiter Lauf hat etwas verändert'
+        print(f'Dauer Einspielen am Nachbau: {dauer:.1f} s (statement_timeout 170 s)')
         print(f'Einspielen: {N} neu, {N} gesperrt, {N_REGEL} Regeln, {N_FB} Fehlbilder; Versuche/Karten/Sterne byteidentisch; zweiter Lauf (mit und ohne Kennnummern, '
               f'Einspielen und Probe): {N} schon berichtigt, nichts verändert')
 

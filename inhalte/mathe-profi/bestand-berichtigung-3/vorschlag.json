@@ -77,7 +77,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Radfahrer fährt ohne Wind v km/h. Gegen den Wind ist er 5 km/h langsamer, also (v − 5) km/h. Für 80 km gegen den Wind braucht er 4 Stunden: 80/(v − 5) = 4. Welche Zahl ist für v ausgeschlossen?"
+     "text": "Ein Radfahrer fährt ohne Wind v km/h. Gegen den Wind ist er 5 km/h langsamer, also (v − 5) km/h. Für 80 km gegen den Wind braucht er 4 Stunden: 80/(v − 5) = 4. Für welche Zahl v wird der Nenner 0?"
     },
     "o": {
      "wert": 5
@@ -160,7 +160,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Boot fährt in ruhigem Wasser v km/h. Mit der Strömung ist es 10 km/h schneller, also (v + 10) km/h. Für 150 km mit der Strömung braucht es 2 Stunden: 150/(v + 10) = 2. Welche Zahl ist für v ausgeschlossen?"
+     "text": "Ein Boot fährt in ruhigem Wasser v km/h. Mit der Strömung ist es 10 km/h schneller, also (v + 10) km/h. Für 150 km mit der Strömung braucht es 2 Stunden: 150/(v + 10) = 2. Für welche Zahl v wird der Nenner 0?"
     },
     "o": {
      "wert": -10
@@ -243,7 +243,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Gruppe aus x Personen mietet einen Raum für 360 €. Zwei Personen zahlen nichts, die übrigen teilen den Preis. Jede von ihnen zahlt 360/(x − 2) Euro. Man löst 360/(x − 2) = 20. Welche Zahl ist für x ausgeschlossen?"
+     "text": "Eine Gruppe aus x Personen mietet einen Raum für 360 €. Zwei Personen zahlen nichts, die übrigen teilen den Preis. Jede von ihnen zahlt 360/(x − 2) Euro. Man löst 360/(x − 2) = 20. Für welche Zahl x wird der Nenner 0?"
     },
     "o": {
      "wert": 2
@@ -323,7 +323,7 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Bei x Mitfahrenden zahlt jeder 480/x Euro für den Bus. Man löst 480/x = 16. Welche Zahl gehört nicht zur Definitionsmenge?"
+     "text": "Bei x Mitfahrenden zahlt jeder 480/x Euro für den Bus. Man löst 480/x = 16. Für welche Zahl x wird der Nenner 0?"
     },
     "o": {
      "wert": 0
@@ -403,7 +403,7 @@
     "g": "einkleidung",
     "y": "zahl",
     "f": {
-     "text": "Ein Boot fährt in ruhigem Wasser v km/h. Gegen die Strömung ist es 3 km/h langsamer, also (v − 3) km/h. Für 36 km gegen die Strömung braucht es darum 36/(v − 3) Stunden. Man löst 36/(v − 3) = 4. Welche Zahl ist für v ausgeschlossen?"
+     "text": "Ein Boot fährt in ruhigem Wasser v km/h. Gegen die Strömung ist es 3 km/h langsamer, also (v − 3) km/h. Für 36 km gegen die Strömung braucht es darum 36/(v − 3) Stunden. Man löst 36/(v − 3) = 4. Für welche Zahl v wird der Nenner 0?"
     },
     "o": {
      "wert": 3
@@ -492,7 +492,7 @@
     "g": "pruefung",
     "y": "zahl",
     "f": {
-     "text": "Ein Becken wird mit zwei Leitungen gefüllt. Die erste allein braucht 6 Stunden. Die zweite braucht 2 Stunden weniger als eine alte Leitung, die x Stunden brauchte, also x − 2 Stunden. In einer Stunde füllen beide zusammen ein Drittel des Beckens: 1/6 + 1/(x − 2) = 1/3. Welche Zahl ist für x ausgeschlossen?"
+     "text": "Ein Becken wird mit zwei Leitungen gefüllt, beide liefern gleichmäßig Wasser. Die erste allein braucht 6 Stunden. Die zweite braucht 2 Stunden weniger als eine alte Leitung, die x Stunden brauchte, also x − 2 Stunden. In einer Stunde füllen beide zusammen ein Drittel des Beckens: 1/6 + 1/(x − 2) = 1/3. Für welche Zahl x wird einer der Nenner 0?"
     },
     "o": {
      "wert": 2
@@ -588,7 +588,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Eine Klasse mietet einen Bus für 240 €. Dazu zahlt jedes Kind 4 € Eintritt. Bei x Kindern zahlt jedes Kind (240 + 4x)/x Euro. Man löst (240 + 4x)/x = 10. Jemand sagt: „D = ℚ \\ {−60}, weil 240 + 4x dort 0 wird.“ Was stimmt?"
+     "text": "Eine Klasse mietet einen Bus für 240 €. Dazu zahlt jedes Kind 4 € Eintritt. Bei x Kindern zahlt jedes Kind (240 + 4x)/x Euro. Man löst (240 + 4x)/x = 10. Jemand sagt über die Definitionsmenge dieser Gleichung: „D = ℚ \\ {−60}, weil 240 + 4x dort 0 wird.“ Was stimmt?"
     },
     "a": [
      "Richtig.",
@@ -1035,7 +1035,7 @@
      "wert": 15
     },
     "c": "120 / 10 + 3",
-    "w": "Gegeben: D = ℚ \\ {3}. Gesucht: x. Ansatz: Umstellen. Rechnung: x − 3 = 12 ⇒ x = 15. Antwort: x = 15.",
+    "w": "Gegeben: Definitionsmenge der Gleichung D = ℚ \\ {3}. Gesucht: x. Ansatz: Beide Seiten mal (x − 3). Rechnung: 120 = 10 · (x − 3), also x − 3 = 12 und x = 15. Antwort: x = 15 liegt in D.",
     "h": "Erst D bestimmen, dann beide Seiten mit dem Nenner malnehmen."
    }
   },
@@ -1115,7 +1115,7 @@
      "einheit": "km/h"
     },
     "c": "45 / 3 + 5",
-    "w": "Gegeben: D = ℚ \\ {5}. Gesucht: v. Ansatz: Umstellen. Rechnung: v − 5 = 15 ⇒ v = 20. Antwort: v = 20 ist gültig.",
+    "w": "Gegeben: Definitionsmenge der Gleichung D = ℚ \\ {5}. Gesucht: v. Ansatz: Beide Seiten mal (v − 5). Rechnung: 45 = 3 · (v − 5), also v − 5 = 15 und v = 20. Antwort: v = 20 liegt in D und ist gültig.",
     "h": "Erst D bestimmen, dann beide Seiten mit dem Nenner malnehmen."
    }
   },
@@ -1293,7 +1293,7 @@
     "g": "erkennen",
     "y": "auswahl",
     "f": {
-     "text": "Ein Boot fährt in ruhigem Wasser v km/h, gegen die Strömung 4 km/h weniger. Für 24 km gegen die Strömung braucht es 3 Stunden: 24/(v − 4) = 3. Man erhält v = 12. Gehört die Lösung zur Definitionsmenge?"
+     "text": "Ein Boot fährt in ruhigem Wasser v km/h, gegen die Strömung 4 km/h weniger. Für 24 km gegen die Strömung braucht es 3 Stunden: 24/(v − 4) = 3. Man erhält v = 12. Gehört die Lösung zur Definitionsmenge der Gleichung?"
     },
     "a": [
      "Nein, man muss v = 4 nehmen.",
@@ -1303,7 +1303,7 @@
     "o": {
      "index": 2
     },
-    "w": "Gegeben: D = ℚ \\ {4}, Lösung 12. Gesucht: Ist 12 erlaubt? Ansatz: Mit D vergleichen. Rechnung: 12 ≠ 4. Antwort: Die Lösung ist gültig.",
+    "w": "Gegeben: Definitionsmenge der Gleichung D = ℚ \\ {4}, Lösung 12. Gesucht: Liegt 12 in D? Ansatz: Mit D vergleichen. Rechnung: 12 ≠ 4. Antwort: Die Lösung ist gültig.",
     "h": "Welche Zahl ist ausgeschlossen?"
    }
   },
@@ -1667,7 +1667,7 @@
      "index": 1
     },
     "w": "Gegeben: 120/v = 3. Gesucht: richtiges v. Ansatz: Umstellen. Rechnung: v = 40. Antwort: v = 40 km/h.",
-    "h": "Hat man multipliziert statt geteilt?"
+    "h": "Setze v = 360 in 120/v ein. Kommt 3 heraus?"
    }
   },
   {
@@ -1739,7 +1739,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Boot fährt in ruhigem Wasser v km/h, gegen die Strömung 6 km/h weniger. Für 24 km gegen die Strömung braucht es 24/(v − 6) Stunden. Welches v ist ausgeschlossen?"
+     "text": "Ein Boot fährt in ruhigem Wasser v km/h, gegen die Strömung 6 km/h weniger. Für 24 km gegen die Strömung braucht es 24/(v − 6) Stunden. Für welche Zahl v wird der Nenner 0?"
     },
     "o": {
      "wert": 6
@@ -1818,7 +1818,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Radfahrer fährt ohne Wind v km/h, mit Rückenwind 10 km/h mehr. Für 50 km mit Rückenwind braucht er 50/(v + 10) Stunden. Welche Zahl ist für v ausgeschlossen?"
+     "text": "Ein Radfahrer fährt ohne Wind v km/h, mit Rückenwind 10 km/h mehr. Für 50 km mit Rückenwind braucht er 50/(v + 10) Stunden. Für welche Zahl v wird der Nenner 0?"
     },
     "o": {
      "wert": -10
@@ -1895,7 +1895,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Lehrerin und x Kinder teilen sich 150 € für ein Boot. Jeder zahlt 150/(x + 1) Euro. Welche Zahl ist für x ausgeschlossen?"
+     "text": "Eine Lehrerin und x Kinder teilen sich 150 € für ein Boot. Jeder zahlt 150/(x + 1) Euro. Für welche Zahl x wird der Nenner 0?"
     },
     "o": {
      "wert": -1
@@ -1954,7 +1954,7 @@
      "antwort": -2,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Tiefe 2 m in die Rechnung genommen",
+     "beschreibung": "die Tiefe 2 als vermeintliche Nullstelle eines Nenners mit Minus übernommen: −2",
      "c": "-2"
     }
    ],
@@ -1975,7 +1975,7 @@
     "g": "pruefung",
     "y": "zahl",
     "f": {
-     "text": "Ein 2 m tiefer Teich wird mit zwei Pumpen geleert. Die erste allein braucht x Stunden, die zweite 3 Stunden länger, also x + 3 Stunden. In einer Stunde schaffen beide zusammen 1/x + 1/(x + 3) des Teichs. Welche negative Zahl ist ausgeschlossen?"
+     "text": "Ein 2 m tiefer Teich wird mit zwei Pumpen geleert, beide pumpen gleichmäßig. Die erste allein braucht x Stunden, die zweite 3 Stunden länger, also x + 3 Stunden. In einer Stunde schaffen beide zusammen 1/x + 1/(x + 3) des Teichs. Für welche negative Zahl wird einer der beiden Nenner 0?"
     },
     "o": {
      "wert": -3
@@ -2029,17 +2029,17 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Falsch: Es ist nichts ausgeschlossen.",
+     "antwort": "Falsch: Man darf jede Zahl einsetzen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "übersehen, dass der Nenner x selbst 0 werden kann",
      "index": 1
     },
     {
-     "antwort": "Falsch: x = 240 ist ausgeschlossen.",
+     "antwort": "Falsch: Man darf x = 240 nicht einsetzen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahl 240 aus dem Zähler als ausgeschlossene Zahl genommen",
+     "beschreibung": "die Zahl 240 aus dem Zähler als verbotene Zahl genommen",
      "index": 2
     },
     {
@@ -2067,18 +2067,18 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Eine Klasse mietet einen Bus für 240 €, dazu zahlt jedes Kind 4 € Eintritt. Bei x Kindern kostet der Ausflug für jedes Kind (240 + 4x)/x Euro. Jemand sagt: „x = −60 ist ausgeschlossen, weil dann 240 + 4x = 0 ist.“ Was stimmt?"
+     "text": "Eine Klasse mietet einen Bus für 240 €, dazu zahlt jedes Kind 4 € Eintritt. Bei x Kindern kostet der Ausflug für jedes Kind (240 + 4x)/x Euro. Jemand sagt: „In den Term darf man x = −60 nicht einsetzen, weil dann 240 + 4x = 0 ist.“ Was stimmt?"
     },
     "a": [
-     "Falsch: Nur der Nenner zählt; ausgeschlossen ist x = 0.",
-     "Falsch: Es ist nichts ausgeschlossen.",
-     "Falsch: x = 240 ist ausgeschlossen.",
+     "Falsch: Nur der Nenner zählt; nicht einsetzen darf man x = 0.",
+     "Falsch: Man darf jede Zahl einsetzen.",
+     "Falsch: Man darf x = 240 nicht einsetzen.",
      "Richtig."
     ],
     "o": {
      "index": 0
     },
-    "w": "Gegeben: (240 + 4x)/x. Gesucht: ausgeschlossene Zahl. Ansatz: Nur der Nenner darf nicht 0 sein. Rechnung: x = 0. Antwort: Die Aussage ist falsch.",
+    "w": "Gegeben: (240 + 4x)/x. Gesucht: die Zahl, die man nicht einsetzen darf. Ansatz: Nur der Nenner darf nicht 0 sein; ein Zähler 0 ist erlaubt. Rechnung: Nenner x = 0. Antwort: Die Aussage ist falsch, nicht einsetzen darf man nur x = 0.",
     "h": "Darf ein Zähler 0 sein?"
    }
   },
@@ -2232,7 +2232,7 @@
      "antwort": 24,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "4 · 6 = 24 gerechnet statt der kleinsten Zahl, die durch 4 und durch 6 teilbar ist",
+     "beschreibung": "4 · 6 = 24 gerechnet statt der kleinsten positiven ganzen Zahl, die durch 4 und durch 6 teilbar ist",
      "luecke": 1,
      "c": "4 * 6"
     },
@@ -2279,8 +2279,8 @@
     "c": [
      "12"
     ],
-    "w": "Zahlen: Die kleinste Zahl, die durch 4 und durch 6 teilbar ist, ist 12. Bei x: x² enthält x. Der Nenner ist 12x²: 1/(4x) wird mit 3x erweitert, 5/(6x²) mit 2. (24x³ ginge auch, ist aber nicht der kleinste.)",
-    "h": "Suche die kleinste Zahl, die durch 4 und durch 6 teilbar ist. Bei x reicht x², denn x² : x geht auf.",
+    "w": "Zahlen: Die kleinste positive ganze Zahl, die durch 4 und durch 6 teilbar ist, ist 12. Bei x: x² enthält x. Der Nenner ist 12x²: 1/(4x) wird mit 3x erweitert, 5/(6x²) mit 2. (24x³ ginge auch, ist aber nicht der kleinste.)",
+    "h": "Suche die kleinste positive ganze Zahl, die durch 4 und durch 6 teilbar ist. Bei x reicht x², denn x² : x geht auf.",
     "g": "transfer"
    }
   },
@@ -2353,7 +2353,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Die Brüche 2/(x + 1) und 3/(x² + x) sollen durch Erweitern denselben Nenner bekommen. Wie heißt der kleinste Nenner, auf den man beide erweitern kann?",
+     "text": "Die Brüche 2/(x + 1) und 3/(x² + x) sollen durch Erweitern denselben Nenner bekommen. Wie heißt der kleinste Nenner, auf den man beide erweitern kann? Gib den Nenner ausmultipliziert an.",
      "schablone": "□x² + □x",
      "hinweis": "Tippe den Term ein, z. B. 2x² + 3x."
     },
@@ -2534,7 +2534,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Buch hat x Teile mit je 3 Kapiteln, zusammen also 3x Kapitel. Ein Kind liest jeden Tag 2 Kapitel, also 2/(3x) des Buches. Schreibe diesen Anteil mit dem Nenner 12x. Wie heißt der Zähler?"
+     "text": "Ein Buch hat x Teile mit je 3 Kapiteln, zusammen also 3x Kapitel. Ein Kind liest jeden Tag 2 Kapitel, also 2/(3x) aller Kapitel. Schreibe diesen Anteil mit dem Nenner 12x. Wie heißt der Zähler?"
     },
     "o": {
      "wert": 8
@@ -2620,7 +2620,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Pumpe leert ein Becken in genau x Stunden. Eine alte Pumpe braucht fünfmal so lange, also 5x Stunden; sie schafft pro Stunde 1/(5x) des Beckens. Schreibe diesen Anteil mit dem Nenner 10x. Wie heißt der Zähler?"
+     "text": "Eine Pumpe leert ein Becken gleichmäßig in genau x Stunden. Eine alte Pumpe pumpt ebenfalls gleichmäßig und braucht fünfmal so lange, also 5x Stunden; sie schafft pro Stunde 1/(5x) des Beckens. Schreibe diesen Anteil mit dem Nenner 10x. Wie heißt der Zähler?"
     },
     "o": {
      "wert": 2
@@ -2700,7 +2700,7 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Ein Kind braucht für ein Puzzle genau x Stunden. Pro Stunde schafft es also 1/x des Puzzles. Um das mit 1/(2x) zu vergleichen, erweitert man 1/x auf den Nenner 2x. Wie heißt der neue Zähler?"
+     "text": "Ein Kind puzzelt gleichmäßig schnell und braucht für ein Puzzle genau x Stunden. Pro Stunde schafft es also 1/x des Puzzles. Um das mit 1/(2x) zu vergleichen, erweitert man 1/x auf den Nenner 2x. Wie heißt der neue Zähler?"
     },
     "o": {
      "wert": 2
@@ -2779,7 +2779,7 @@
     "g": "einkleidung",
     "y": "luecken",
     "f": {
-     "text": "Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B braucht dreimal so lange und schafft pro Stunde 1/(3x). Bringe beide Anteile auf den Nenner 3x.",
+     "text": "Beide Pumpen pumpen gleichmäßig. Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B braucht dreimal so lange und schafft pro Stunde 1/(3x). Bringe beide Anteile auf den Nenner 3x.",
      "schablone": "□/(3x) und □/(3x)",
      "hinweis": "Je Lücke eine ganze Zahl."
     },
@@ -2931,7 +2931,7 @@
      "antwort": "24x",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "4 · 6 = 24 gerechnet statt der kleinsten Zahl, die durch 4 und durch 6 teilbar ist",
+     "beschreibung": "4 · 6 = 24 gerechnet statt der kleinsten positiven ganzen Zahl, die durch 4 und durch 6 teilbar ist",
      "index": 0
     },
     {
@@ -2972,7 +2972,7 @@
     "g": "pruefung",
     "y": "auswahl",
     "f": {
-     "text": "Ein Becken fasst 50 m³. Eine kleine Pumpe leert es in genau x Stunden. Pumpe A braucht viermal so lange, Pumpe B sechsmal so lange. Pro Stunde schafft A also 1/(4x) des Beckens, B 1/(6x). Beide Anteile sollen durch Erweitern denselben Nenner bekommen. Welcher ist der kleinste solche Nenner?"
+     "text": "Ein Becken fasst 50 m³. Alle Pumpen pumpen gleichmäßig. Eine kleine Pumpe leert es in genau x Stunden. Pumpe A braucht viermal so lange, Pumpe B sechsmal so lange. Pro Stunde schafft A also 1/(4x) des Beckens, B 1/(6x). Beide Anteile sollen durch Erweitern denselben Nenner bekommen. Welcher ist der kleinste solche Nenner?"
     },
     "a": [
      "24x",
@@ -2983,7 +2983,7 @@
     "o": {
      "index": 2
     },
-    "w": "Gegeben: Nenner 4x und 6x; die 50 m³ spielen keine Rolle. Gesucht: der kleinste Nenner, auf den man beide erweitern kann. Ansatz: die kleinste Zahl, die durch 4 und durch 6 teilbar ist, mal x. Rechnung: 12 ist durch 4 und durch 6 teilbar; 12x : (4x) = 3 und 12x : (6x) = 2. Antwort: 12x.",
+    "w": "Gegeben: Nenner 4x und 6x; die 50 m³ spielen keine Rolle. Gesucht: der kleinste Nenner, auf den man beide erweitern kann. Ansatz: die kleinste positive ganze Zahl, die durch 4 und durch 6 teilbar ist, mal x. Rechnung: 12 ist durch 4 und durch 6 teilbar; 12x : (4x) = 3 und 12x : (6x) = 2. Antwort: 12x.",
     "h": "Welche Angabe brauchst du nicht?"
    }
   },
@@ -3073,7 +3073,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Ein Buch hat x Teile mit je 4 Kapiteln, zusammen also 4x Kapitel. Ein Kind liest jeden Tag 3 Kapitel, also 3/(4x) des Buches. Jemand sagt: „Erweitert man 3/(4x) mit 5, liest es mehr pro Tag.“ Was stimmt?"
+     "text": "Ein Buch hat x Teile mit je 4 Kapiteln, zusammen also 4x Kapitel. Ein Kind liest jeden Tag 3 Kapitel, also 3/(4x) aller Kapitel. Jemand sagt: „Erweitert man 3/(4x) mit 5, liest es mehr pro Tag.“ Was stimmt?"
     },
     "a": [
      "Richtig: fünfmal so viel.",
@@ -3170,7 +3170,7 @@
     "g": "direkt",
     "y": "auswahl",
     "f": {
-     "text": "Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B schafft doppelt so viel, pro Stunde 2/x. Welchen Anteil schaffen beide zusammen in einer Stunde?"
+     "text": "Beide Pumpen pumpen gleichmäßig. Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B schafft doppelt so viel, pro Stunde 2/x. Welchen Anteil des Beckens schaffen beide zusammen pro Stunde, wenn sie gleichzeitig pumpen?"
     },
     "a": [
      "3/x²",
@@ -3267,7 +3267,7 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B braucht doppelt so lange, 2x Stunden, und schafft pro Stunde 1/(2x). Welchen Anteil schaffen beide zusammen in einer Stunde?"
+     "text": "Beide Pumpen pumpen gleichmäßig. Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B braucht doppelt so lange, 2x Stunden, und schafft pro Stunde 1/(2x). Welchen Anteil des Beckens schaffen beide zusammen pro Stunde, wenn sie gleichzeitig pumpen?"
     },
     "a": [
      "3/(2x)",
@@ -3364,7 +3364,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x. Pumpe B braucht doppelt so lange und schafft pro Stunde 1/(2x). Jemand rechnet für beide zusammen: 1/x + 1/(2x) = 2/(3x). Was stimmt?"
+     "text": "Beide Pumpen pumpen gleichmäßig. Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x. Pumpe B braucht doppelt so lange und schafft pro Stunde 1/(2x). Jemand rechnet für den gemeinsamen Anteil pro Stunde: 1/x + 1/(2x) = 2/(3x). Was stimmt?"
     },
     "a": [
      "Falsch: Nenner nicht addieren – 2/(2x) + 1/(2x) = 3/(2x).",
@@ -3465,7 +3465,7 @@
     "g": "erkennen",
     "y": "auswahl",
     "f": {
-     "text": "Pumpe A leert in genau x Stunden zwei Becken, pro Stunde also 2/x eines Beckens. Pumpe B leert in derselben Zeit drei Becken, pro Stunde 3/x. Welche Rechnung für den gemeinsamen Anteil stimmt?"
+     "text": "Alle Becken sind gleich groß, beide Pumpen pumpen gleichmäßig. Pumpe A leert in genau x Stunden zwei Becken, pro Stunde also 2/x eines Beckens. Pumpe B leert in derselben Zeit drei Becken, pro Stunde 3/x. Welche Rechnung für die gemeinsamen Becken pro Stunde stimmt?"
     },
     "a": [
      "2/x + 3/x = 5/(2x)",
@@ -3507,7 +3507,7 @@
     }
    },
    "grund": "x steht in Preis und Menge, der Text sagt nicht, was x ist; „18/x Euro pro kg bei x/6 kg“ ist nicht vorstellbar (R1).",
-   "aenderung": "x als Gewicht des ganzen Käselaibs eingeführt (18 € für x kg), x/6 kg als ein Sechstel des Laibs erklärt; Hinweis ergänzt.",
+   "aenderung": "x als Gewicht des ganzen Käselaibs eingeführt (18 € für x kg), x/6 kg gekauft (Urteil 1264: ohne „ein Sechstel“, damit die Rechnung mit Bruchtermen nötig ist); Hinweis ergänzt.",
    "thema": "terme.bruchterme",
    "lernkarte": "multiplizieren",
    "stufe": 2,
@@ -3549,7 +3549,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Käselaib wiegt x kg und kostet 18 €. Ein Kilogramm kostet also 18/x Euro. Man kauft ein Sechstel des Laibs, also x/6 kg. Was kostet das?"
+     "text": "Ein Käselaib wiegt x kg und kostet 18 €. Ein Kilogramm kostet also 18/x Euro. Man kauft x/6 kg davon. Was kostet das?"
     },
     "o": {
      "wert": 3,
@@ -3587,7 +3587,7 @@
     }
    },
    "grund": "x steht in Preis und Länge, der Text sagt nicht, was x ist; „10/x Euro pro Meter bei x/2 Metern“ ist nicht vorstellbar (R1).",
-   "aenderung": "x als Länge des ganzen Stoffballens eingeführt (10 € für x m), x/2 m als die Hälfte erklärt; Hinweis ergänzt.",
+   "aenderung": "x als Länge des ganzen Stoffballens eingeführt (10 € für x m), x/2 m gekauft (Urteil 1264: ohne „die Hälfte“); Hinweis ergänzt.",
    "thema": "terme.bruchterme",
    "lernkarte": "multiplizieren",
    "stufe": 2,
@@ -3629,7 +3629,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Stoffballen mit x Metern kostet 10 €. Ein Meter kostet also 10/x Euro. Man kauft die Hälfte des Ballens, also x/2 Meter. Was kostet das?"
+     "text": "Ein Stoffballen mit x Metern kostet 10 €. Ein Meter kostet also 10/x Euro. Man kauft x/2 Meter davon. Was kostet das?"
     },
     "o": {
      "wert": 5,
@@ -3667,7 +3667,7 @@
     }
    },
    "grund": "x steht in Preis und Länge, der Text sagt nicht, was x ist; „24/x Euro pro Meter bei x/3 Metern“ ist nicht vorstellbar (R1).",
-   "aenderung": "x als Länge des ganzen Stoffballens eingeführt (24 € für x m), x/3 m als ein Drittel erklärt.",
+   "aenderung": "x als Länge des ganzen Stoffballens eingeführt (24 € für x m), x/3 m gekauft (Urteil 1264: ohne „ein Drittel“).",
    "thema": "terme.bruchterme",
    "lernkarte": "multiplizieren",
    "stufe": 1,
@@ -3710,7 +3710,7 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Ein Stoffballen mit x Metern kostet 24 €. Ein Meter kostet also 24/x Euro. Man kauft ein Drittel des Ballens, also x/3 Meter. Was kostet das?"
+     "text": "Ein Stoffballen mit x Metern kostet 24 €. Ein Meter kostet also 24/x Euro. Man kauft x/3 Meter davon. Was kostet das?"
     },
     "o": {
      "wert": 8,
@@ -3876,7 +3876,7 @@
      "antwort": "Falsch: Er kommt 36x km weit.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit x malgenommen, aber nicht gekürzt: 36x",
+     "beschreibung": "für 36x den Nenner x weggelassen: (36/x) · x als 36x gerechnet",
      "index": 2
     },
     {
@@ -3912,7 +3912,7 @@
     },
     "a": [
      "Richtig: Je größer x, desto kürzer.",
-     "Falsch: (36/x) · x = 36 km, für jedes x.",
+     "Falsch: (36/x) · x = 36 km, für jedes positive x.",
      "Falsch: Er kommt 36x km weit.",
      "Richtig: Je größer x, desto weiter."
     ],
@@ -3950,7 +3950,7 @@
     }
    },
    "grund": "x steht in Preis und Länge, der Text sagt nicht, was x ist; „12/x Euro pro Meter bei x/4 Metern“ ist nicht vorstellbar (R1).",
-   "aenderung": "x als Länge des ganzen Stoffballens eingeführt (12 € für x m), x/4 m als ein Viertel erklärt; Hinweis ergänzt.",
+   "aenderung": "x als Länge des ganzen Stoffballens eingeführt (12 € für x m), x/4 m gekauft (Urteil 1264: ohne „ein Viertel“); Hinweis ergänzt.",
    "thema": "terme.bruchterme",
    "lernkarte": "fehler_finden",
    "stufe": 2,
@@ -3996,7 +3996,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Stoffballen mit x Metern kostet 12 €. Ein Meter kostet also 12/x Euro. Man kauft ein Viertel des Ballens, also x/4 Meter. Jemand rechnet 12/(4x). Was kostet es richtig?"
+     "text": "Ein Stoffballen mit x Metern kostet 12 €. Ein Meter kostet also 12/x Euro. Man kauft x/4 Meter davon. Jemand rechnet 12/(4x). Was kostet es richtig?"
     },
     "o": {
      "wert": 3,
@@ -4165,10 +4165,10 @@
      "index": 2
     },
     {
-     "antwort": "(−4) · 28 = x",
+     "antwort": "4 · x = 28",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die 28 mit (−4) malgenommen statt x: Zahl und Ergebnis vertauscht",
+     "beschreibung": "das Minus von (−4) weggelassen",
      "index": 3
     }
    ],
@@ -4182,13 +4182,22 @@
      28
     ],
     [
-     "(-4) * 28",
+     "28 - (-4)",
+     32
+    ],
+    [
+     "28 * (-4)",
      -112
+    ],
+    [
+     "28 / 4",
+     7
     ]
    ],
    "weg": [
     "fache",
-    "4 · x = −28"
+    "4 · x = −28",
+    "(−4) · 28"
    ],
    "aufgabe": {
     "l": "umkehraufgabe_mal",
@@ -4204,7 +4213,7 @@
      "x + (−4) = 28",
      "(−4) · x = 28",
      "x : (−4) = 28",
-     "(−4) · 28 = x"
+     "4 · x = 28"
     ],
     "o": {
      "index": 1
@@ -4352,7 +4361,7 @@
      "antwort": 4,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Armlänge und Augenabstand vertauscht: 40 · 6,5 : 65",
+     "beschreibung": "Abstand des Daumens und Augenabstand vertauscht: 40 · 6,5 : 65",
      "c": "40 * 6.5 / 65"
     },
     {
@@ -4374,7 +4383,8 @@
     ]
    ],
    "weg": [
-    "das auge ist s"
+    "das auge ist s",
+    "armlänge"
    ],
    "aufgabe": {
     "l": "anwendung",
@@ -4383,14 +4393,14 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Daumensprung: Du streckst den Arm aus und schaust abwechselnd mit dem linken und dem rechten Auge an deinem Daumen vorbei. Die beiden Blicklinien kreuzen sich am Daumen. Dein Arm ist 65 cm lang, deine Augen sind 6,5 cm voneinander entfernt. Vor einem Haus springt der Daumen dabei um 40 m hin und her. Wie weit ist das Haus entfernt?"
+     "text": "Daumensprung: Du streckst den Arm aus und schaust abwechselnd mit dem linken und dem rechten Auge an deinem Daumen vorbei. Die beiden Blicklinien kreuzen sich am Daumen. Dein Daumen ist 65 cm von der Linie zwischen deinen Augen entfernt, deine Augen sind 6,5 cm voneinander entfernt. Vor einem Haus springt der Daumen dabei um 40 m hin und her. Wie weit ist das Haus vom Daumen entfernt?"
     },
     "o": {
      "wert": 400,
      "einheit": "m"
     },
     "c": "40 * 65 / 6.5",
-    "w": "Vom Daumen aus gilt: Entfernung : Sprung = Armlänge : Augenabstand. Also e = 40 m · 65 : 6,5 = 40 m · 10 = 400 m.",
+    "w": "Vom Daumen aus gilt: Entfernung vom Daumen : Sprung = Abstand des Daumens von der Augenlinie : Augenabstand. Also e = 40 m · 65 : 6,5 = 40 m · 10 = 400 m vom Daumen.",
     "h": "Der Daumen ist der Scheitel S. Augenabstand und Daumensprung sind die parallelen Strecken.",
     "g": "einkleidung"
    }
@@ -4437,7 +4447,7 @@
      "antwort": 2.5,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Armlänge und Augenabstand vertauscht: 25 · 6 : 60",
+     "beschreibung": "Abstand des Daumens und Augenabstand vertauscht: 25 · 6 : 60",
      "c": "25 * 6 / 60"
     },
     {
@@ -4459,7 +4469,8 @@
     ]
    ],
    "weg": [
-    "das auge ist s"
+    "das auge ist s",
+    "armlänge"
    ],
    "aufgabe": {
     "l": "anwendung",
@@ -4468,14 +4479,14 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Daumensprung: Du streckst den Arm aus und schaust abwechselnd mit dem linken und dem rechten Auge an deinem Daumen vorbei. Die beiden Blicklinien kreuzen sich am Daumen. Dein Arm ist 60 cm lang, deine Augen sind 6 cm voneinander entfernt. Vor einem Haus springt der Daumen dabei um 25 m hin und her. Wie weit ist das Haus entfernt?"
+     "text": "Daumensprung: Du streckst den Arm aus und schaust abwechselnd mit dem linken und dem rechten Auge an deinem Daumen vorbei. Die beiden Blicklinien kreuzen sich am Daumen. Dein Daumen ist 60 cm von der Linie zwischen deinen Augen entfernt, deine Augen sind 6 cm voneinander entfernt. Vor einem Haus springt der Daumen dabei um 25 m hin und her. Wie weit ist das Haus vom Daumen entfernt?"
     },
     "o": {
      "wert": 250,
      "einheit": "m"
     },
     "c": "25 * 60 / 6",
-    "w": "Vom Daumen aus gilt: Entfernung : Sprung = Armlänge : Augenabstand. Also e = 25 m · 60 : 6 = 25 m · 10 = 250 m.",
+    "w": "Vom Daumen aus gilt: Entfernung vom Daumen : Sprung = Abstand des Daumens von der Augenlinie : Augenabstand. Also e = 25 m · 60 : 6 = 25 m · 10 = 250 m vom Daumen.",
     "h": "Der Daumen ist der Scheitel S. Augenabstand und Daumensprung sind die parallelen Strecken.",
     "g": "einkleidung"
    }
@@ -4751,14 +4762,14 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Ein Läufer startet mit 10 km/h. Ein Radfahrer startet eine halbe Stunde später am selben Ort mit 20 km/h in dieselbe Richtung. Beide bewegen sich mit gleichbleibendem Tempo. x ist die Zeit in Stunden seit dem Start des Läufers. Wie lange nach dem Start des Läufers liegt dieser noch vorne? Die Lösung hat die Form x < □."
+     "text": "Ein Läufer startet mit 10 km/h. Ein Radfahrer startet eine halbe Stunde später am selben Ort mit 20 km/h in dieselbe Richtung. Beide bewegen sich mit gleichbleibendem Tempo. x ist die Zeit in Stunden seit dem Start des Läufers. Bis zu welcher Zeit liegt der Läufer vorne? Die Lösung hat die Form 0 < x < □."
     },
     "o": {
      "wert": 1,
      "einheit": "h"
     },
     "c": "20 * 0.5 / (20 - 10)",
-    "w": "Gegeben: Läufer 10x, Radfahrer 20(x − 0,5), x ≥ 0,5. Gesucht: Grenze. Ansatz: 10x > 20(x − 0,5). Rechnung: 10x > 20x − 10 ⇒ x < 1. Antwort: Der Läufer ist weniger als 1 Stunde nach seinem Start vorne.",
+    "w": "In der ersten halben Stunde (0 < x < 0,5) fährt der Radfahrer noch nicht, der Läufer liegt vorne. Ab x = 0,5 gilt: Läufer 10x km, Radfahrer 20(x − 0,5) km. Ansatz: 10x > 20(x − 0,5). Rechnung: 10x > 20x − 10, also 10 > 10x und x < 1. Zusammen: 0 < x < 1. Antwort: Der Läufer liegt bis 1 Stunde nach seinem Start vorne.",
     "h": "Wie weit ist der Radfahrer x Stunden nach dem Start des Läufers gefahren?"
    }
   },
@@ -4818,7 +4829,7 @@
      "antwort": 8,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Länge statt der Breite genommen: 800 cm : 100",
+     "beschreibung": "die Länge 8 m statt der Breite genommen und nicht verkürzt: 800 cm : 100; gesucht ist die Breite, und diese Kante nach hinten wird halb so lang gezeichnet",
      "c": "800 / 100"
     }
    ],
@@ -5134,7 +5145,7 @@
      "index": 0
     },
     "h": "Wann nimmt man den Kehrbruch? Prüfe mit x = 3.",
-    "w": "Beim Malnehmen gibt es keinen Kehrbruch. Richtig: Zähler 6 · x² = 6x², Nenner x · 3 = 3x, also 6x²/(3x) = 2x für x ≠ 0. Probe mit x = 3: (6/3) · (9/3) = 6 und 2x = 6."
+    "w": "Beim Multiplizieren dieser beiden Brüche drehst du den zweiten Bruch nicht um. Richtig: Zähler 6 · x² = 6x², Nenner x · 3 = 3x, also 6x²/(3x) = 2x für x ≠ 0. Probe mit x = 3: (6/3) · (9/3) = 6 und 2x = 6."
    }
   },
   {
@@ -5193,7 +5204,7 @@
      "rechnung": "2 * 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die falschen Zahlen über Kreuz genommen"
+     "beschreibung": "du hast 2 · 4 statt 2 · 3 gerechnet: die zweite Zahl von AB mal die zweite Zahl von AD"
     }
    ],
    "nachrechnung": [
@@ -5221,7 +5232,7 @@
     "g": "direkt",
     "y": "luecken",
     "f": {
-     "text": "Ein Parallelogramm hat A(0 | 0), B(5 | 2) und D(3 | 4). Die Pfeile sind AB = (5 | 2) und AD = (3 | 4). Für die Determinante nimmst du über Kreuz mal. Das erste Produkt ist ①, das zweite ②. Die Fläche des Parallelogramms ist ③ FE.",
+     "text": "Ein Parallelogramm hat A(0 | 0), B(5 | 2) und D(3 | 4). Die Pfeile sind AB = (5 | 2) und AD = (3 | 4). Für die Determinante nimmst du über Kreuz mal: Das erste Produkt ist die erste Zahl von AB mal die zweite Zahl von AD, also ①. Das zweite Produkt ist die zweite Zahl von AB mal die erste Zahl von AD, also ②. Die Fläche des Parallelogramms ist ③ FE.",
      "schablone": "① = □; ② = □; ③ = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },

@@ -22,7 +22,7 @@ PAARE = [
          grund='v steht in der Gleichung, der Text sagt nicht, was v ist (R1).',
          aenderung='v als Geschwindigkeit ohne Wind eingeführt, (v − 5) km/h gegen den Wind erklärt.',
          text='Ein Radfahrer fährt ohne Wind v km/h. Gegen den Wind ist er 5 km/h langsamer, also (v − 5) km/h. Für 80 km gegen den Wind braucht er '
-              '4 Stunden: 80/(v − 5) = 4. Welche Zahl ist für v ausgeschlossen?',
+              '4 Stunden: 80/(v − 5) = 4. Für welche Zahl v wird der Nenner 0?',
          h='Für welches v wird der Nenner 0?',
          fb=[(-5, 'v + 5 = 0 gerechnet: das Vorzeichen der 5 umgedreht', '-5'),
              (25, 'die Gleichung gelöst, statt den Nenner gleich 0 zu setzen: 80 : 4 + 5', '80 / 4 + 5')],
@@ -31,7 +31,7 @@ PAARE = [
          grund='v steht in der Gleichung, der Text sagt nicht, was v ist (R1).',
          aenderung='v als Geschwindigkeit des Boots in ruhigem Wasser eingeführt, (v + 10) km/h mit der Strömung erklärt.',
          text='Ein Boot fährt in ruhigem Wasser v km/h. Mit der Strömung ist es 10 km/h schneller, also (v + 10) km/h. Für 150 km mit der Strömung '
-              'braucht es 2 Stunden: 150/(v + 10) = 2. Welche Zahl ist für v ausgeschlossen?',
+              'braucht es 2 Stunden: 150/(v + 10) = 2. Für welche Zahl v wird der Nenner 0?',
          h='Für welches v wird der Nenner 0?',
          fb=[(10, 'v − 10 = 0 gerechnet: das Vorzeichen der 10 umgedreht', '10'),
              (65, 'die Gleichung gelöst, statt den Nenner gleich 0 zu setzen: 150 : 2 − 10', '150 / 2 - 10')],
@@ -40,7 +40,7 @@ PAARE = [
          grund='x steht in der Gleichung, der Text sagt nicht, was x zählt (R1).',
          aenderung='x als Zahl der Personen eingeführt, x − 2 als die Zahlenden erklärt.',
          text='Eine Gruppe aus x Personen mietet einen Raum für 360 €. Zwei Personen zahlen nichts, die übrigen teilen den Preis. Jede von ihnen zahlt '
-              '360/(x − 2) Euro. Man löst 360/(x − 2) = 20. Welche Zahl ist für x ausgeschlossen?',
+              '360/(x − 2) Euro. Man löst 360/(x − 2) = 20. Für welche Zahl x wird der Nenner 0?',
          h='Für welches x wird der Nenner 0?',
          fb=[(-2, 'x + 2 = 0 gerechnet: das Vorzeichen der 2 umgedreht', '-2'),
              (20, 'die Gleichung gelöst, statt den Nenner gleich 0 zu setzen: 360 : 20 + 2', '360 / 20 + 2')],
@@ -48,7 +48,7 @@ PAARE = [
     dict(q=('th', 'gleichungen.bruch', 40), gruppe='A', weg=('für eine busfahrt gilt',),
          grund='x steht im Bruch 480/x, der Text sagt nicht, was x zählt (R1).',
          aenderung='„Bei x Mitfahrenden“ vor den Bruch gestellt.',
-         text='Bei x Mitfahrenden zahlt jeder 480/x Euro für den Bus. Man löst 480/x = 16. Welche Zahl gehört nicht zur Definitionsmenge?',
+         text='Bei x Mitfahrenden zahlt jeder 480/x Euro für den Bus. Man löst 480/x = 16. Für welche Zahl x wird der Nenner 0?',
          fb=[(30, 'die Gleichung gelöst, statt den Nenner zu prüfen: 480 : 16', '480 / 16'),
              (16, 'die Zahl auf der rechten Seite genommen', '16')],
          r=[('480 / 30', 16)]),
@@ -56,16 +56,16 @@ PAARE = [
          grund='v steht im Bruch, der Text sagt nicht, was v ist (R1).',
          aenderung='v als Geschwindigkeit in ruhigem Wasser eingeführt, (v − 3) km/h gegen die Strömung erklärt.',
          text='Ein Boot fährt in ruhigem Wasser v km/h. Gegen die Strömung ist es 3 km/h langsamer, also (v − 3) km/h. Für 36 km gegen die Strömung '
-              'braucht es darum 36/(v − 3) Stunden. Man löst 36/(v − 3) = 4. Welche Zahl ist für v ausgeschlossen?',
+              'braucht es darum 36/(v − 3) Stunden. Man löst 36/(v − 3) = 4. Für welche Zahl v wird der Nenner 0?',
          fb=[(-3, 'v + 3 = 0 gerechnet: das Vorzeichen der 3 umgedreht', '-3'),
              (12, 'die Gleichung gelöst, statt den Nenner gleich 0 zu setzen: 36 : 4 + 3', '36 / 4 + 3')],
          r=[('36 / (12 - 3)', 4)]),
     dict(q=('th', 'gleichungen.bruch', 43), gruppe='A', weg=('25-m', 'für die zweite gilt', 'beckenlänge'),
          grund='x steht in der Gleichung ohne Bedeutung (R1); dazu überladener Text (Beckenlänge als zusätzliche Angabe).',
          aenderung='x als Zeit der alten Leitung eingeführt, x − 2 als Zeit der neuen erklärt, Beckenlänge gestrichen; Lösungsweg angepasst.',
-         text='Ein Becken wird mit zwei Leitungen gefüllt. Die erste allein braucht 6 Stunden. Die zweite braucht 2 Stunden weniger als eine alte Leitung, '
-              'die x Stunden brauchte, also x − 2 Stunden. In einer Stunde füllen beide zusammen ein Drittel des Beckens: 1/6 + 1/(x − 2) = 1/3. '
-              'Welche Zahl ist für x ausgeschlossen?',
+         text='Ein Becken wird mit zwei Leitungen gefüllt, beide liefern gleichmäßig Wasser. Die erste allein braucht 6 Stunden. Die zweite braucht 2 Stunden '
+              'weniger als eine alte Leitung, die x Stunden brauchte, also x − 2 Stunden. In einer Stunde füllen beide zusammen ein Drittel des Beckens: '
+              '1/6 + 1/(x − 2) = 1/3. Für welche Zahl x wird einer der Nenner 0?',
          w='Gegeben: Nenner 6, 3 und x − 2. Gesucht: ausgeschlossene Zahl. Ansatz: Nur x − 2 kann 0 werden. Rechnung: x − 2 = 0, also x = 2. '
            'Antwort: D = ℚ \\ {2}.',
          fb=[(8, 'die Gleichung gelöst, statt den Nenner zu prüfen: x − 2 = 6, also x = 8', '6 + 2'),
@@ -76,7 +76,7 @@ PAARE = [
          grund='x steht in der Gleichung, der Text sagt nicht, was x zählt (R1).',
          aenderung='Sachlage (Busmiete + Eintritt) und „Bei x Kindern“ vor die Gleichung gestellt.',
          text='Eine Klasse mietet einen Bus für 240 €. Dazu zahlt jedes Kind 4 € Eintritt. Bei x Kindern zahlt jedes Kind (240 + 4x)/x Euro. '
-              'Man löst (240 + 4x)/x = 10. Jemand sagt: „D = ℚ \\ {−60}, weil 240 + 4x dort 0 wird.“ Was stimmt?',
+              'Man löst (240 + 4x)/x = 10. Jemand sagt über die Definitionsmenge dieser Gleichung: „D = ℚ \\ {−60}, weil 240 + 4x dort 0 wird.“ Was stimmt?',
          fb=[(0, 'den Zähler statt des Nenners gleich 0 gesetzt'),
              (1, 'die Zahl auf der rechten Seite ausgeschlossen'),
              (2, 'übersehen, dass der Nenner x selbst 0 werden kann')],
@@ -130,6 +130,8 @@ PAARE = [
          text='Eine Gruppe aus x Personen teilt sich 120 € Miete. 3 Personen zahlen nichts, die übrigen zahlen gleich viel, jede 120/(x − 3) Euro. '
               'Jede zahlende Person gibt 10 €. Löse 120/(x − 3) = 10 und gib x an.',
          h='Erst D bestimmen, dann beide Seiten mit dem Nenner malnehmen.',
+         w='Gegeben: Definitionsmenge der Gleichung D = ℚ \\ {3}. Gesucht: x. Ansatz: Beide Seiten mal (x − 3). Rechnung: 120 = 10 · (x − 3), also x − 3 = 12 '
+           'und x = 15. Antwort: x = 15 liegt in D.',
          fb=[(12, 'nur 120 : 10 gerechnet: das ist die Zahl der Zahlenden, die 3 Nichtzahler fehlen', '120 / 10'),
              (9, 'die 3 abgezogen statt dazugezählt: 120 : 10 − 3', '120 / 10 - 3')],
          r=[('120 / (15 - 3)', 10)]),
@@ -139,6 +141,8 @@ PAARE = [
          text='Ein Radfahrer fährt ohne Wind v km/h, gegen den Wind 5 km/h weniger, also (v − 5) km/h. Für 45 km gegen den Wind braucht er 3 Stunden: '
               '45/(v − 5) = 3. Löse und gib v an.',
          h='Erst D bestimmen, dann beide Seiten mit dem Nenner malnehmen.',
+         w='Gegeben: Definitionsmenge der Gleichung D = ℚ \\ {5}. Gesucht: v. Ansatz: Beide Seiten mal (v − 5). Rechnung: 45 = 3 · (v − 5), also v − 5 = 15 '
+           'und v = 20. Antwort: v = 20 liegt in D und ist gültig.',
          fb=[(15, 'nur 45 : 3 gerechnet: das ist die Geschwindigkeit gegen den Wind', '45 / 3'),
              (10, 'die 5 abgezogen statt dazugezählt: 45 : 3 − 5', '45 / 3 - 5')],
          r=[('45 / (20 - 5)', 3)]),
@@ -158,7 +162,9 @@ PAARE = [
          grund='v steht in der Gleichung, der Text sagt nicht, was v ist (R1).',
          aenderung='v als Geschwindigkeit in ruhigem Wasser eingeführt, (v − 4) km/h gegen die Strömung erklärt.',
          text='Ein Boot fährt in ruhigem Wasser v km/h, gegen die Strömung 4 km/h weniger. Für 24 km gegen die Strömung braucht es 3 Stunden: '
-              '24/(v − 4) = 3. Man erhält v = 12. Gehört die Lösung zur Definitionsmenge?',
+              '24/(v − 4) = 3. Man erhält v = 12. Gehört die Lösung zur Definitionsmenge der Gleichung?',
+         w='Gegeben: Definitionsmenge der Gleichung D = ℚ \\ {4}, Lösung 12. Gesucht: Liegt 12 in D? Ansatz: Mit D vergleichen. Rechnung: 12 ≠ 4. '
+           'Antwort: Die Lösung ist gültig.',
          fb=[(0, 'die ausgeschlossene Zahl 4 für die Lösung gehalten'),
              (1, 'gemeint, eine errechnete Zahl sei immer ausgeschlossen')],
          r=[('24 / (12 - 4)', 3)]),
@@ -197,6 +203,7 @@ PAARE = [
          aenderung='„mit v km/h … t = 120/v Stunden“ eingeführt, t(v) gestrichen.',
          text='Für eine Fahrt von 120 km mit v km/h braucht man t = 120/v Stunden. Jemand liest am Graphen von t = 120/v ab: „Bei t = 3 ist v = 360.“ '
               'Was stimmt?',
+         h='Setze v = 360 in 120/v ein. Kommt 3 heraus?',
          fb=[(0, '3 abgezogen statt geteilt: 120 − 3'),
              (2, 'den Wert von t als v genommen'),
              (3, 'die falsche Ablesung für richtig gehalten')],
@@ -207,7 +214,7 @@ PAARE = [
          grund='v steht im Bruch, der Text sagt nicht, was v ist (R1).',
          aenderung='v als Geschwindigkeit in ruhigem Wasser eingeführt, (v − 6) km/h gegen die Strömung erklärt; Hinweis ergänzt.',
          text='Ein Boot fährt in ruhigem Wasser v km/h, gegen die Strömung 6 km/h weniger. Für 24 km gegen die Strömung braucht es 24/(v − 6) Stunden. '
-              'Welches v ist ausgeschlossen?',
+              'Für welche Zahl v wird der Nenner 0?',
          h='Für welches v wird der Nenner 0?',
          fb=[(-6, 'v + 6 = 0 gerechnet: das Vorzeichen der 6 umgedreht', '-6'),
              (0, 'nur v gleich 0 gesetzt statt des ganzen Nenners v − 6', '0')],
@@ -216,7 +223,7 @@ PAARE = [
          grund='v steht im Bruch, der Text sagt nicht, was v ist (R1).',
          aenderung='v als Geschwindigkeit ohne Wind eingeführt, (v + 10) km/h mit Rückenwind erklärt; Hinweis ergänzt.',
          text='Ein Radfahrer fährt ohne Wind v km/h, mit Rückenwind 10 km/h mehr. Für 50 km mit Rückenwind braucht er 50/(v + 10) Stunden. '
-              'Welche Zahl ist für v ausgeschlossen?',
+              'Für welche Zahl v wird der Nenner 0?',
          h='Für welches v wird der Nenner 0?',
          fb=[(10, 'v − 10 = 0 gerechnet: das Vorzeichen der 10 umgedreht', '10'),
              (0, 'nur v gleich 0 gesetzt statt des ganzen Nenners v + 10', '0')],
@@ -224,7 +231,7 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 25), gruppe='A', weg=(),
          grund='x steht im Bruch, der Text sagt nicht, was x zählt (R1).',
          aenderung='x als Zahl der Kinder eingeführt, x + 1 (mit der Lehrerin) erklärt; Hinweis ergänzt.',
-         text='Eine Lehrerin und x Kinder teilen sich 150 € für ein Boot. Jeder zahlt 150/(x + 1) Euro. Welche Zahl ist für x ausgeschlossen?',
+         text='Eine Lehrerin und x Kinder teilen sich 150 € für ein Boot. Jeder zahlt 150/(x + 1) Euro. Für welche Zahl x wird der Nenner 0?',
          h='Für welches x wird der Nenner 0?',
          fb=[(1, 'x − 1 = 0 gerechnet: das Vorzeichen der 1 umgedreht', '1'),
              (0, 'nur x gleich 0 gesetzt statt des ganzen Nenners x + 1', '0')],
@@ -232,18 +239,21 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 40), gruppe='A', weg=('die zweite braucht 3 stunden länger. pro',),
          grund='x steht im Bruch 1/x + 1/(x + 3), der Text sagt nicht, was x ist (R1); die Teichtiefe ist eine gewollte Zusatzangabe.',
          aenderung='x als Zeit der ersten Pumpe in Stunden eingeführt, x + 3 erklärt; die Teichtiefe bleibt als Zusatzangabe.',
-         text='Ein 2 m tiefer Teich wird mit zwei Pumpen geleert. Die erste allein braucht x Stunden, die zweite 3 Stunden länger, also x + 3 Stunden. '
-              'In einer Stunde schaffen beide zusammen 1/x + 1/(x + 3) des Teichs. Welche negative Zahl ist ausgeschlossen?',
+         text='Ein 2 m tiefer Teich wird mit zwei Pumpen geleert, beide pumpen gleichmäßig. Die erste allein braucht x Stunden, die zweite 3 Stunden länger, '
+              'also x + 3 Stunden. In einer Stunde schaffen beide zusammen 1/x + 1/(x + 3) des Teichs. Für welche negative Zahl wird einer der beiden Nenner 0?',
          fb=[(3, 'x − 3 = 0 gerechnet: das Vorzeichen der 3 umgedreht', '3'),
-             (-2, 'die Tiefe 2 m in die Rechnung genommen', '-2')],
+             (-2, 'die Tiefe 2 als vermeintliche Nullstelle eines Nenners mit Minus übernommen: −2', '-2')],
          r=[('-3 + 3', 0)]),
     dict(q=('th', 'terme.bruchterme', 41), gruppe='A', weg=('pro kind kostet ein ausflug',),
          grund='x steht im Bruch, der Text sagt nicht, was x zählt (R1).',
          aenderung='Sachlage (Busmiete + Eintritt) und „Bei x Kindern“ vor den Bruch gestellt.',
          text='Eine Klasse mietet einen Bus für 240 €, dazu zahlt jedes Kind 4 € Eintritt. Bei x Kindern kostet der Ausflug für jedes Kind '
-              '(240 + 4x)/x Euro. Jemand sagt: „x = −60 ist ausgeschlossen, weil dann 240 + 4x = 0 ist.“ Was stimmt?',
+              '(240 + 4x)/x Euro. Jemand sagt: „In den Term darf man x = −60 nicht einsetzen, weil dann 240 + 4x = 0 ist.“ Was stimmt?',
+         a=['Falsch: Nur der Nenner zählt; nicht einsetzen darf man x = 0.', 'Falsch: Man darf jede Zahl einsetzen.', 'Falsch: Man darf x = 240 nicht einsetzen.', 'Richtig.'],
+         w='Gegeben: (240 + 4x)/x. Gesucht: die Zahl, die man nicht einsetzen darf. Ansatz: Nur der Nenner darf nicht 0 sein; ein Zähler 0 ist erlaubt. '
+           'Rechnung: Nenner x = 0. Antwort: Die Aussage ist falsch, nicht einsetzen darf man nur x = 0.',
          fb=[(1, 'übersehen, dass der Nenner x selbst 0 werden kann'),
-             (2, 'die Zahl 240 aus dem Zähler als ausgeschlossene Zahl genommen'),
+             (2, 'die Zahl 240 aus dem Zähler als verbotene Zahl genommen'),
              (3, 'den Zähler statt des Nenners gleich 0 gesetzt')],
          r=[('240 + 4 * (-60)', 0)]),
     dict(q=('th', 'terme.bruchterme', 90), gruppe='A', weg=('durchschnittspreis', 'aber man muss mit 6 malnehmen'),
@@ -262,17 +272,17 @@ PAARE = [
          text='Die Brüche 1/(4x) und 5/(6x²) sollen durch Erweitern denselben Nenner bekommen. Wie heißt der kleinste Nenner, auf den man beide '
               'erweitern kann?',
          fx={'hinweis': 'Tippe den Term ein, z. B. 20x².'},
-         h='Suche die kleinste Zahl, die durch 4 und durch 6 teilbar ist. Bei x reicht x², denn x² : x geht auf.',
-         w='Zahlen: Die kleinste Zahl, die durch 4 und durch 6 teilbar ist, ist 12. Bei x: x² enthält x. Der Nenner ist 12x²: 1/(4x) wird mit 3x '
+         h='Suche die kleinste positive ganze Zahl, die durch 4 und durch 6 teilbar ist. Bei x reicht x², denn x² : x geht auf.',
+         w='Zahlen: Die kleinste positive ganze Zahl, die durch 4 und durch 6 teilbar ist, ist 12. Bei x: x² enthält x. Der Nenner ist 12x²: 1/(4x) wird mit 3x '
            'erweitert, 5/(6x²) mit 2. (24x³ ginge auch, ist aber nicht der kleinste.)',
-         fb=[(1, 24, '4 · 6 = 24 gerechnet statt der kleinsten Zahl, die durch 4 und durch 6 teilbar ist', '4 * 6'),
+         fb=[(1, 24, '4 · 6 = 24 gerechnet statt der kleinsten positiven ganzen Zahl, die durch 4 und durch 6 teilbar ist', '4 * 6'),
              (1, 10, 'die Zahlen 4 und 6 addiert', '4 + 6')],
          r=[('12 / 4', 3), ('12 / 6', 2)]),
     dict(q=('th', 'terme.bruchterme', 150), gruppe='A', weg=('hauptnenner', 'z. b. x² + x'),
          grund='„Hauptnenner“ führt erst die spätere Karte addieren ein; der Hinweis im Feld nannte mit „z. B. x² + x“ die Lösung.',
          aenderung='Frage als „kleinster Nenner, auf den man beide erweitern kann“ gestellt, Lösungsweg ohne „Hauptnenner“, Beispiel im Feld durch einen anderen Term ersetzt.',
          text='Die Brüche 2/(x + 1) und 3/(x² + x) sollen durch Erweitern denselben Nenner bekommen. Wie heißt der kleinste Nenner, auf den man beide '
-              'erweitern kann?',
+              'erweitern kann? Gib den Nenner ausmultipliziert an.',
          fx={'hinweis': 'Tippe den Term ein, z. B. 2x² + 3x.'},
          w='x² + x = x(x + 1) enthält schon den Faktor x + 1. Darum erweitert man nur 2/(x + 1), und zwar mit x. Der Nenner ist x(x + 1) = x² + x.',
          fb=[(1, 0, 'nur den ausgeklammerten Faktor x genommen und die Klammer (x + 1) vergessen: 0x² + 1x = x', '0'),
@@ -292,7 +302,7 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 167), gruppe='A', weg=('pro tag 2/(3x)',),
          grund='x steht nur im Bruch („pro Tag 2/(3x) eines Buches“), der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zahl der Buchteile eingeführt (3x Kapitel), der Anteil als 2 Kapitel am Tag erklärt; Hinweis ergänzt.',
-         text='Ein Buch hat x Teile mit je 3 Kapiteln, zusammen also 3x Kapitel. Ein Kind liest jeden Tag 2 Kapitel, also 2/(3x) des Buches. '
+         text='Ein Buch hat x Teile mit je 3 Kapiteln, zusammen also 3x Kapitel. Ein Kind liest jeden Tag 2 Kapitel, also 2/(3x) aller Kapitel. '
               'Schreibe diesen Anteil mit dem Nenner 12x. Wie heißt der Zähler?',
          h='Rechne 12x : (3x). Mit dieser Zahl erweiterst du.',
          w='Gegeben: 2/(3x) → □/(12x). Gesucht: Zähler. Ansatz: 12x : (3x) = 4, also mit 4 erweitern. Rechnung: 2 · 4 = 8. Antwort: 8/(12x).',
@@ -303,7 +313,7 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 168), gruppe='A', weg=('eine pumpe leert pro stunde',),
          grund='x steht nur im Bruch („pro Stunde 1/(5x) eines Beckens“), der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zeit einer Pumpe in Stunden eingeführt, 5x Stunden und 1/(5x) pro Stunde für die alte Pumpe erklärt; Hinweis ergänzt.',
-         text='Eine Pumpe leert ein Becken in genau x Stunden. Eine alte Pumpe braucht fünfmal so lange, also 5x Stunden; sie schafft pro Stunde '
+         text='Eine Pumpe leert ein Becken gleichmäßig in genau x Stunden. Eine alte Pumpe pumpt ebenfalls gleichmäßig und braucht fünfmal so lange, also 5x Stunden; sie schafft pro Stunde '
               '1/(5x) des Beckens. Schreibe diesen Anteil mit dem Nenner 10x. Wie heißt der Zähler?',
          h='Rechne 10x : (5x). Mit dieser Zahl erweiterst du.',
          w='Gegeben: 1/(5x) → □/(10x). Gesucht: Zähler. Ansatz: 10x : (5x) = 2, also mit 2 erweitern. Rechnung: 1 · 2 = 2. Antwort: 2/(10x).',
@@ -314,7 +324,7 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 179), gruppe='A', weg=('ein kind schafft pro stunde',),
          grund='x steht nur im Bruch („pro Stunde 1/x eines Puzzles“), der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zeit für das ganze Puzzle in Stunden eingeführt.',
-         text='Ein Kind braucht für ein Puzzle genau x Stunden. Pro Stunde schafft es also 1/x des Puzzles. Um das mit 1/(2x) zu vergleichen, '
+         text='Ein Kind puzzelt gleichmäßig schnell und braucht für ein Puzzle genau x Stunden. Pro Stunde schafft es also 1/x des Puzzles. Um das mit 1/(2x) zu vergleichen, '
               'erweitert man 1/x auf den Nenner 2x. Wie heißt der neue Zähler?',
          fb=[(1, 'nur den Nenner geändert, den Zähler gelassen', '1'),
              (3, 'zum Zähler 2 addiert statt mit 2 malgenommen', '1 + 2')],
@@ -322,7 +332,7 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 180), gruppe='A', weg=('zwei pumpen leeren pro stunde',),
          grund='x steht nur im Bruch („pro Stunde 1/x und 1/(3x) eines Beckens“), der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zeit von Pumpe A in Stunden eingeführt, Pumpe B als dreimal so langsam erklärt.',
-         text='Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B braucht dreimal so lange und schafft pro Stunde '
+         text='Beide Pumpen pumpen gleichmäßig. Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B braucht dreimal so lange und schafft pro Stunde '
               '1/(3x). Bringe beide Anteile auf den Nenner 3x.',
          fb=[(1, 1, '1/x nicht erweitert, nur den Nenner geändert', '1'),
              (2, 3, 'auch den zweiten Bruch mit 3 erweitert, obwohl er den Nenner 3x schon hat', '1 * 3')],
@@ -339,19 +349,19 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 183), gruppe='A', weg=('hauptnenner', 'kgv', 'kleinsten gemeinsamen nenner'),
          grund='x ist nicht eingeführt (R1), und Text/Lösungsweg setzen „kleinster gemeinsamer Nenner“, „Hauptnenner“ und „kgV“ voraus, die erst die Karte addieren einführt.',
          aenderung='x als Zeit einer kleinen Pumpe eingeführt, A und B als vier- und sechsmal so langsam erklärt, Frage ohne „Hauptnenner/kgV“ gestellt; Becken-Inhalt bleibt Zusatzangabe.',
-         text='Ein Becken fasst 50 m³. Eine kleine Pumpe leert es in genau x Stunden. Pumpe A braucht viermal so lange, Pumpe B sechsmal so lange. '
+         text='Ein Becken fasst 50 m³. Alle Pumpen pumpen gleichmäßig. Eine kleine Pumpe leert es in genau x Stunden. Pumpe A braucht viermal so lange, Pumpe B sechsmal so lange. '
               'Pro Stunde schafft A also 1/(4x) des Beckens, B 1/(6x). Beide Anteile sollen durch Erweitern denselben Nenner bekommen. '
               'Welcher ist der kleinste solche Nenner?',
          w='Gegeben: Nenner 4x und 6x; die 50 m³ spielen keine Rolle. Gesucht: der kleinste Nenner, auf den man beide erweitern kann. Ansatz: die kleinste '
-           'Zahl, die durch 4 und durch 6 teilbar ist, mal x. Rechnung: 12 ist durch 4 und durch 6 teilbar; 12x : (4x) = 3 und 12x : (6x) = 2. Antwort: 12x.',
-         fb=[(0, '4 · 6 = 24 gerechnet statt der kleinsten Zahl, die durch 4 und durch 6 teilbar ist'),
+           'positive ganze Zahl, die durch 4 und durch 6 teilbar ist, mal x. Rechnung: 12 ist durch 4 und durch 6 teilbar; 12x : (4x) = 3 und 12x : (6x) = 2. Antwort: 12x.',
+         fb=[(0, '4 · 6 = 24 gerechnet statt der kleinsten positiven ganzen Zahl, die durch 4 und durch 6 teilbar ist'),
              (1, 'die Nenner addiert'),
              (3, 'die ganzen Nenner malgenommen: 4x · 6x = 24x²')],
          r=[('12 / 4', 3), ('12 / 6', 2)]),
     dict(q=('th', 'terme.bruchterme', 184), gruppe='A', weg=('ein kind liest pro tag 3/(4x)',),
          grund='x steht nur im Bruch („pro Tag 3/(4x) eines Buches“), der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zahl der Buchteile eingeführt (4x Kapitel), der Anteil als 3 Kapitel am Tag erklärt.',
-         text='Ein Buch hat x Teile mit je 4 Kapiteln, zusammen also 4x Kapitel. Ein Kind liest jeden Tag 3 Kapitel, also 3/(4x) des Buches. '
+         text='Ein Buch hat x Teile mit je 4 Kapiteln, zusammen also 4x Kapitel. Ein Kind liest jeden Tag 3 Kapitel, also 3/(4x) aller Kapitel. '
               'Jemand sagt: „Erweitert man 3/(4x) mit 5, liest es mehr pro Tag.“ Was stimmt?',
          fb=[(0, 'gemeint, Erweitern nehme den ganzen Bruch mit 5 mal'),
              (1, 'nur auf den größeren Zähler 15 geschaut und den größeren Nenner 20x übersehen'),
@@ -360,8 +370,8 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 225), gruppe='A', weg=('zwei pumpen leeren pro stunde',),
          grund='x steht nur in den Brüchen 1/x und 2/x, der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zeit von Pumpe A in Stunden eingeführt, Pumpe B als doppelt so stark erklärt.',
-         text='Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B schafft doppelt so viel, pro Stunde 2/x. '
-              'Welchen Anteil schaffen beide zusammen in einer Stunde?',
+         text='Beide Pumpen pumpen gleichmäßig. Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B schafft doppelt so viel, '
+              'pro Stunde 2/x. Welchen Anteil des Beckens schaffen beide zusammen pro Stunde, wenn sie gleichzeitig pumpen?',
          fb=[(0, 'die Nenner malgenommen: x · x = x²'),
              (2, 'Zähler mit Zähler und Nenner mit Nenner malgenommen statt addiert'),
              (3, 'die Nenner addiert: x + x = 2x')],
@@ -369,8 +379,8 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 227), gruppe='A', weg=('pumpe a leert pro stunde 1/x,',),
          grund='x steht nur in den Brüchen 1/x und 1/(2x), der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zeit von Pumpe A in Stunden eingeführt, Pumpe B als doppelt so langsam (2x Stunden) erklärt.',
-         text='Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B braucht doppelt so lange, 2x Stunden, und schafft '
-              'pro Stunde 1/(2x). Welchen Anteil schaffen beide zusammen in einer Stunde?',
+         text='Beide Pumpen pumpen gleichmäßig. Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x des Beckens. Pumpe B braucht doppelt so lange, '
+              '2x Stunden, und schafft pro Stunde 1/(2x). Welchen Anteil des Beckens schaffen beide zusammen pro Stunde, wenn sie gleichzeitig pumpen?',
          fb=[(1, 'nur den ersten Bruch auf 2/(2x) erweitert und den zweiten vergessen'),
              (2, 'Zähler und Nenner jeweils addiert: (1 + 1)/(x + 2x)'),
              (3, 'die Nenner addiert und nur einen Zähler genommen')],
@@ -378,8 +388,8 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 230), gruppe='A', weg=('zwei pumpen schaffen pro stunde',),
          grund='x steht nur in den Brüchen 1/x und 1/(2x), der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zeit von Pumpe A in Stunden eingeführt, Pumpe B als doppelt so langsam erklärt.',
-         text='Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x. Pumpe B braucht doppelt so lange und schafft pro Stunde 1/(2x). '
-              'Jemand rechnet für beide zusammen: 1/x + 1/(2x) = 2/(3x). Was stimmt?',
+         text='Beide Pumpen pumpen gleichmäßig. Pumpe A leert ein Becken in genau x Stunden, pro Stunde also 1/x. Pumpe B braucht doppelt so lange und schafft '
+              'pro Stunde 1/(2x). Jemand rechnet für den gemeinsamen Anteil pro Stunde: 1/x + 1/(2x) = 2/(3x). Was stimmt?',
          fb=[(1, 'die Nenner addiert und nur einen Zähler genommen'),
              (2, 'die falsche Rechnung für richtig gehalten'),
              (3, 'nur den ersten Bruch erweitert und den zweiten vergessen')],
@@ -387,8 +397,8 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 320), gruppe='A', weg=('zwei pumpen leeren pro stunde',),
          grund='x steht nur in den Brüchen 2/x und 3/x, der Text sagt nicht, was x ist (R1).',
          aenderung='x als Zeit in Stunden eingeführt, in der Pumpe A zwei und Pumpe B drei Becken leert.',
-         text='Pumpe A leert in genau x Stunden zwei Becken, pro Stunde also 2/x eines Beckens. Pumpe B leert in derselben Zeit drei Becken, '
-              'pro Stunde 3/x. Welche Rechnung für den gemeinsamen Anteil stimmt?',
+         text='Alle Becken sind gleich groß, beide Pumpen pumpen gleichmäßig. Pumpe A leert in genau x Stunden zwei Becken, pro Stunde also 2/x eines Beckens. '
+              'Pumpe B leert in derselben Zeit drei Becken, pro Stunde 3/x. Welche Rechnung für die gemeinsamen Becken pro Stunde stimmt?',
          h='Was passiert mit dem Nenner, wenn beide Brüche denselben Nenner haben?',
          fb=[(0, 'die Nenner addiert: x + x = 2x'),
              (1, 'die Zähler malgenommen statt addiert'),
@@ -396,8 +406,8 @@ PAARE = [
          r=[('2 + 3', 5), ('2 * 3', 6)]),
     dict(q=('th', 'terme.bruchterme', 251), gruppe='A', weg=('käse kostet 18/x euro pro kg',),
          grund='x steht in Preis und Menge, der Text sagt nicht, was x ist; „18/x Euro pro kg bei x/6 kg“ ist nicht vorstellbar (R1).',
-         aenderung='x als Gewicht des ganzen Käselaibs eingeführt (18 € für x kg), x/6 kg als ein Sechstel des Laibs erklärt; Hinweis ergänzt.',
-         text='Ein Käselaib wiegt x kg und kostet 18 €. Ein Kilogramm kostet also 18/x Euro. Man kauft ein Sechstel des Laibs, also x/6 kg. Was kostet das?',
+         aenderung='x als Gewicht des ganzen Käselaibs eingeführt (18 € für x kg), x/6 kg gekauft (Urteil 1264: ohne „ein Sechstel“, damit die Rechnung mit Bruchtermen nötig ist); Hinweis ergänzt.',
+         text='Ein Käselaib wiegt x kg und kostet 18 €. Ein Kilogramm kostet also 18/x Euro. Man kauft x/6 kg davon. Was kostet das?',
          h='Zähler mal Zähler, Nenner mal Nenner, dann kürzen.',
          w='Gegeben: (18/x) · (x/6). Gesucht: Preis. Ansatz: Zähler mal Zähler, Nenner mal Nenner, dann kürzen. Rechnung: 18x/(6x) = 3. Antwort: 3 €.',
          fb=[(108, 'mit 6 malgenommen statt geteilt: 18 · 6', '18 * 6'),
@@ -405,8 +415,8 @@ PAARE = [
          r=[('18 / 6', 3)]),
     dict(q=('th', 'terme.bruchterme', 258), gruppe='A', weg=('ein stoff kostet 10/x euro pro meter',),
          grund='x steht in Preis und Länge, der Text sagt nicht, was x ist; „10/x Euro pro Meter bei x/2 Metern“ ist nicht vorstellbar (R1).',
-         aenderung='x als Länge des ganzen Stoffballens eingeführt (10 € für x m), x/2 m als die Hälfte erklärt; Hinweis ergänzt.',
-         text='Ein Stoffballen mit x Metern kostet 10 €. Ein Meter kostet also 10/x Euro. Man kauft die Hälfte des Ballens, also x/2 Meter. Was kostet das?',
+         aenderung='x als Länge des ganzen Stoffballens eingeführt (10 € für x m), x/2 m gekauft (Urteil 1264: ohne „die Hälfte“); Hinweis ergänzt.',
+         text='Ein Stoffballen mit x Metern kostet 10 €. Ein Meter kostet also 10/x Euro. Man kauft x/2 Meter davon. Was kostet das?',
          h='Zähler mal Zähler, Nenner mal Nenner, dann kürzen.',
          w='Gegeben: (10/x) · (x/2). Gesucht: Preis. Ansatz: Zähler mal Zähler, Nenner mal Nenner, dann kürzen. Rechnung: 10x/(2x) = 5. Antwort: 5 €.',
          fb=[(20, 'mit 2 malgenommen statt geteilt: 10 · 2', '10 * 2'),
@@ -414,8 +424,8 @@ PAARE = [
          r=[('10 / 2', 5)]),
     dict(q=('th', 'terme.bruchterme', 272), gruppe='A', weg=('ein stoff kostet 24/x euro pro meter',),
          grund='x steht in Preis und Länge, der Text sagt nicht, was x ist; „24/x Euro pro Meter bei x/3 Metern“ ist nicht vorstellbar (R1).',
-         aenderung='x als Länge des ganzen Stoffballens eingeführt (24 € für x m), x/3 m als ein Drittel erklärt.',
-         text='Ein Stoffballen mit x Metern kostet 24 €. Ein Meter kostet also 24/x Euro. Man kauft ein Drittel des Ballens, also x/3 Meter. Was kostet das?',
+         aenderung='x als Länge des ganzen Stoffballens eingeführt (24 € für x m), x/3 m gekauft (Urteil 1264: ohne „ein Drittel“).',
+         text='Ein Stoffballen mit x Metern kostet 24 €. Ein Meter kostet also 24/x Euro. Man kauft x/3 Meter davon. Was kostet das?',
          fb=[(72, 'mit 3 malgenommen statt geteilt: 24 · 3', '24 * 3'),
              (24, 'den Preis des ganzen Ballens genommen', '24')],
          r=[('24 / 3', 8)]),
@@ -431,16 +441,17 @@ PAARE = [
     dict(q=('th', 'terme.bruchterme', 277), gruppe='A', weg=('ein radfahrer fährt 36/x km pro minute',),
          grund='x steht in der Rate 36/x km pro Minute, bevor der Text sagt, was x ist (R1).',
          aenderung='Zuerst „genau x Minuten unterwegs“, dann die Rate „in jeder Minute 36/x km“; gleichbleibendes Tempo genannt.',
+         a=['Richtig: Je größer x, desto kürzer.', 'Falsch: (36/x) · x = 36 km, für jedes positive x.', 'Falsch: Er kommt 36x km weit.', 'Richtig: Je größer x, desto weiter.'],
          text='Ein Radfahrer ist genau x Minuten unterwegs und fährt mit gleichbleibendem Tempo, in jeder Minute 36/x km. Jemand sagt: '
               '„Wie weit er kommt, hängt von x ab.“ Was stimmt?',
          fb=[(0, 'gemeint, mehr Minuten machten den Weg kürzer'),
-             (2, 'mit x malgenommen, aber nicht gekürzt: 36x'),
+             (2, 'für 36x den Nenner x weggelassen: (36/x) · x als 36x gerechnet'),
              (3, 'gemeint, mehr Minuten machten den Weg immer länger')],
          r=[('36 / 4 * 4', 36), ('36 / 9 * 9', 36)]),
     dict(q=('th', 'terme.bruchterme', 306), gruppe='A', weg=('ein stoff kostet 12/x euro pro meter',),
          grund='x steht in Preis und Länge, der Text sagt nicht, was x ist; „12/x Euro pro Meter bei x/4 Metern“ ist nicht vorstellbar (R1).',
-         aenderung='x als Länge des ganzen Stoffballens eingeführt (12 € für x m), x/4 m als ein Viertel erklärt; Hinweis ergänzt.',
-         text='Ein Stoffballen mit x Metern kostet 12 €. Ein Meter kostet also 12/x Euro. Man kauft ein Viertel des Ballens, also x/4 Meter. '
+         aenderung='x als Länge des ganzen Stoffballens eingeführt (12 € für x m), x/4 m gekauft (Urteil 1264: ohne „ein Viertel“); Hinweis ergänzt.',
+         text='Ein Stoffballen mit x Metern kostet 12 €. Ein Meter kostet also 12/x Euro. Man kauft x/4 Meter davon. '
               'Jemand rechnet 12/(4x). Was kostet es richtig?',
          h='Setze zur Probe x = 4 ein: Was kostet dann ein Meter, und wie viele Meter kauft man?',
          w='Gegeben: (12/x) · (x/4). Gesucht: Preis. Ansatz: Zähler mal Zähler, Nenner mal Nenner, dann kürzen. Rechnung: 12x/(4x) = 3. '
@@ -460,17 +471,17 @@ PAARE = [
          fb=[(1, 6, 'die erste Zahl positiv gelassen: 6 · 6 = 36, nicht −36', '6'),
              (2, -6, 'beide negativ: (−6) · (−6) = 36, denn gleiche Vorzeichen ergeben plus', '-6')],
          r=[('(-6) * 6', -36), ('6 * 6', 36), ('(-6) * (-6)', 36)]),
-    dict(q=('th', 'zahlen.rechengesetze', 447), gruppe='A', weg=('fache', '4 · x = −28'),
+    dict(q=('th', 'zahlen.rechengesetze', 447), gruppe='A', weg=('fache', '4 · x = −28', '(−4) · 28'),
          grund='Der Hinweis fragt nach „das Fache“ (die Zahl fehlt), „das (−4)-Fache“ führt die Karte nicht ein; Option 4 (4 · x = −28) hat dieselbe Lösung wie die richtige.',
          aenderung='Satz als „Nimmt man eine Zahl x mit (−4) mal, erhält man 28“, Hinweis zum Malnehmen, Option 4 durch einen echten Fehlweg ((−4) · 28 = x) ersetzt.',
          text='Welche Gleichung passt zu: „Nimmt man eine Zahl x mit (−4) mal, erhält man 28.“',
-         a=['x + (−4) = 28', '(−4) · x = 28', 'x : (−4) = 28', '(−4) · 28 = x'],
+         a=['x + (−4) = 28', '(−4) · x = 28', 'x : (−4) = 28', '4 · x = 28'],
          h='„Mit (−4) malnehmen“: Welches Rechenzeichen gehört dazu?',
          w='„Eine Zahl x mit (−4) malnehmen“ heißt (−4) · x. Das Ergebnis ist 28, also (−4) · x = 28.',
          fb=[(0, '„malnehmen“ als plus gelesen'),
              (2, '„malnehmen“ als geteilt gelesen'),
-             (3, 'die 28 mit (−4) malgenommen statt x: Zahl und Ergebnis vertauscht')],
-         r=[('28 / (-4)', -7), ('(-4) * (-7)', 28), ('(-4) * 28', -112)]),
+             (3, 'das Minus von (−4) weggelassen')],
+         r=[('28 / (-4)', -7), ('(-4) * (-7)', 28), ('28 - (-4)', 32), ('28 * (-4)', -112), ('28 / 4', 7)]),
     dict(q=('th', 'terme.umformen', 29), gruppe='A', weg=('gleichwertig',),
          grund='„gleichwertig“ führt die Erklärung der Karte nicht ein (schon in Welle 1 gemeldet).',
          aenderung='Frage als „Fasse … zusammen. Welcher Term kommt heraus?“ gestellt.',
@@ -481,26 +492,26 @@ PAARE = [
          r=[('7 - 5', 2)]),
 
     # ===================================================================== B: lesepruefung-bestand-lang.md (7)
-    dict(q=('th', 'abbildungen.aehnlichkeit', 245), gruppe='B', weg=('das auge ist s',),
+    dict(q=('th', 'abbildungen.aehnlichkeit', 245), gruppe='B', weg=('das auge ist s', 'armlänge'),
          grund='Der Hinweis „Das Auge ist S“ widerspricht der Figur: Die Blicklinien beider Augen kreuzen sich am Daumen, die Spitze ist der Daumen.',
          aenderung='Situation in zwei Sätzen erklärt (abwechselnd mit beiden Augen, Blicklinien kreuzen sich am Daumen), Hinweis „Der Daumen ist der Scheitel S“.',
          text='Daumensprung: Du streckst den Arm aus und schaust abwechselnd mit dem linken und dem rechten Auge an deinem Daumen vorbei. Die beiden '
-              'Blicklinien kreuzen sich am Daumen. Dein Arm ist 65 cm lang, deine Augen sind 6,5 cm voneinander entfernt. Vor einem Haus springt der Daumen '
-              'dabei um 40 m hin und her. Wie weit ist das Haus entfernt?',
+              'Blicklinien kreuzen sich am Daumen. Dein Daumen ist 65 cm von der Linie zwischen deinen Augen entfernt, deine Augen sind 6,5 cm voneinander entfernt. Vor einem Haus springt der Daumen '
+              'dabei um 40 m hin und her. Wie weit ist das Haus vom Daumen entfernt?',
          h='Der Daumen ist der Scheitel S. Augenabstand und Daumensprung sind die parallelen Strecken.',
-         w='Vom Daumen aus gilt: Entfernung : Sprung = Armlänge : Augenabstand. Also e = 40 m · 65 : 6,5 = 40 m · 10 = 400 m.',
-         fb=[(4, 'Armlänge und Augenabstand vertauscht: 40 · 6,5 : 65', '40 * 6.5 / 65'),
+         w='Vom Daumen aus gilt: Entfernung vom Daumen : Sprung = Abstand des Daumens von der Augenlinie : Augenabstand. Also e = 40 m · 65 : 6,5 = 40 m · 10 = 400 m vom Daumen.',
+         fb=[(4, 'Abstand des Daumens und Augenabstand vertauscht: 40 · 6,5 : 65', '40 * 6.5 / 65'),
              (2600, 'nicht durch den Augenabstand geteilt: 40 · 65', '40 * 65')],
          r=[('65 / 6.5', 10), ('40 * 65 / 6.5', 400)]),
-    dict(q=('th', 'abbildungen.aehnlichkeit', 247), gruppe='B', weg=('das auge ist s',),
+    dict(q=('th', 'abbildungen.aehnlichkeit', 247), gruppe='B', weg=('das auge ist s', 'armlänge'),
          grund='Der Hinweis „Das Auge ist S“ widerspricht der Figur: Die Blicklinien beider Augen kreuzen sich am Daumen, die Spitze ist der Daumen.',
          aenderung='Situation in zwei Sätzen erklärt (abwechselnd mit beiden Augen, Blicklinien kreuzen sich am Daumen), Hinweis „Der Daumen ist der Scheitel S“.',
          text='Daumensprung: Du streckst den Arm aus und schaust abwechselnd mit dem linken und dem rechten Auge an deinem Daumen vorbei. Die beiden '
-              'Blicklinien kreuzen sich am Daumen. Dein Arm ist 60 cm lang, deine Augen sind 6 cm voneinander entfernt. Vor einem Haus springt der Daumen '
-              'dabei um 25 m hin und her. Wie weit ist das Haus entfernt?',
+              'Blicklinien kreuzen sich am Daumen. Dein Daumen ist 60 cm von der Linie zwischen deinen Augen entfernt, deine Augen sind 6 cm voneinander entfernt. Vor einem Haus springt der Daumen '
+              'dabei um 25 m hin und her. Wie weit ist das Haus vom Daumen entfernt?',
          h='Der Daumen ist der Scheitel S. Augenabstand und Daumensprung sind die parallelen Strecken.',
-         w='Vom Daumen aus gilt: Entfernung : Sprung = Armlänge : Augenabstand. Also e = 25 m · 60 : 6 = 25 m · 10 = 250 m.',
-         fb=[(2.5, 'Armlänge und Augenabstand vertauscht: 25 · 6 : 60', '25 * 6 / 60'),
+         w='Vom Daumen aus gilt: Entfernung vom Daumen : Sprung = Abstand des Daumens von der Augenlinie : Augenabstand. Also e = 25 m · 60 : 6 = 25 m · 10 = 250 m vom Daumen.',
+         fb=[(2.5, 'Abstand des Daumens und Augenabstand vertauscht: 25 · 6 : 60', '25 * 6 / 60'),
              (1500, 'nicht durch den Augenabstand geteilt: 25 · 60', '25 * 60')],
          r=[('60 / 6', 10), ('25 * 60 / 6', 250)]),
     dict(q=('th', 'abbildungen.aehnlichkeit', 157), gruppe='B', weg=('(von s aus)',),
@@ -529,8 +540,11 @@ PAARE = [
          grund='„Die Lösung hat die Form x < □“: x wird im Text nirgends eingeführt, die Einheit der Lücke ist offen.',
          aenderung='„x ist die Zeit in Stunden seit dem Start des Läufers“ und gleichbleibendes Tempo in den Text aufgenommen.',
          text='Ein Läufer startet mit 10 km/h. Ein Radfahrer startet eine halbe Stunde später am selben Ort mit 20 km/h in dieselbe Richtung. Beide '
-              'bewegen sich mit gleichbleibendem Tempo. x ist die Zeit in Stunden seit dem Start des Läufers. Wie lange nach dem Start des Läufers liegt '
-              'dieser noch vorne? Die Lösung hat die Form x < □.',
+              'bewegen sich mit gleichbleibendem Tempo. x ist die Zeit in Stunden seit dem Start des Läufers. Bis zu welcher Zeit liegt der Läufer vorne? '
+              'Die Lösung hat die Form 0 < x < □.',
+         w='In der ersten halben Stunde (0 < x < 0,5) fährt der Radfahrer noch nicht, der Läufer liegt vorne. Ab x = 0,5 gilt: Läufer 10x km, '
+           'Radfahrer 20(x − 0,5) km. Ansatz: 10x > 20(x − 0,5). Rechnung: 10x > 20x − 10, also 10 > 10x und x < 1. Zusammen: 0 < x < 1. '
+           'Antwort: Der Läufer liegt bis 1 Stunde nach seinem Start vorne.',
          fb=[(0.5, 'die Zeit ab dem Start des Radfahrers angegeben: 1 − 0,5', '1 - 1/2'),
              (0.05, 'die Klammer falsch aufgelöst: 20(x − 0,5) als 20x − 0,5', '1/2 / (20 - 10)'),
              (2, 'nur die beiden Tempos geteilt: 20 : 10', '20 / 10')],
@@ -544,7 +558,7 @@ PAARE = [
            'Ansatz: erst der Maßstab, dann halbieren. Rechnung: 400 cm : 100 = 4 cm; 4 cm : 2 = 2 cm. Antwort: Die Breite wird 2 cm lang gezeichnet.',
          fb=[(4, 'nicht halbiert: nur den Maßstab genommen', '400 / 100'),
              (200, 'den Maßstab vergessen: 400 cm : 2', '400 / 2'),
-             (8, 'die Länge statt der Breite genommen: 800 cm : 100', '800 / 100')],
+             (8, 'die Länge 8 m statt der Breite genommen und nicht verkürzt: 800 cm : 100; gesucht ist die Breite, und diese Kante nach hinten wird halb so lang gezeichnet', '800 / 100')],
          r=[('400 / 100 / 2', 2)]),
     dict(q=('th', 'stochastik.verknuepft', 29), gruppe='B', weg=('nicht:', 'aber:'),
          grund='„nicht: hat einen Sitzplatz reserviert, aber: fährt in der 1. Klasse“ lässt sich als „nicht (A und B)“ oder als „nicht A und B“ lesen.',
@@ -567,12 +581,14 @@ PAARE = [
     dict(q=('ro', 'K8-V063'), gruppe='C', weg=('kehrwert',),
          grund='Text, Hinweis und Lösungsweg sagen „Kehrwert“, die Karte multiplizieren nennt das „Kehrbruch“.',
          aenderung='„Kehrwert“ → „Kehrbruch“ in Text, Hinweis und Lösungsweg.',
-         ers=[('text', 'den Kehrwert', 'den Kehrbruch'), ('h', 'den Kehrwert', 'den Kehrbruch'), ('w', 'keinen Kehrwert', 'keinen Kehrbruch')],
+         ers=[('text', 'den Kehrwert', 'den Kehrbruch'), ('h', 'den Kehrwert', 'den Kehrbruch'), ('w', 'Beim Malnehmen gibt es keinen Kehrwert.', 'Beim Multiplizieren dieser beiden Brüche drehst du den zweiten Bruch nicht um.')],
          r=[('6 * 3**2 / (3 * 3)', 6), ('(6 / 3) * (9 / 3)', 6), ('2 * 3', 6)]),
     dict(q=('ro', 'K7-V118'), gruppe='C', weg=('kreuzprodukt',),
          grund='„Das erste Kreuzprodukt ist ①“: „Kreuzprodukt“ steht in keiner Karte (die Karte sagt „über Kreuz malnehmen“) und heißt in der Mathematik etwas anderes.',
          aenderung='„Für die Determinante nimmst du über Kreuz mal. Das erste Produkt ist ①, das zweite ②.“',
-         ers=[('text', 'Das erste Kreuzprodukt ist ①, das zweite ②.', 'Für die Determinante nimmst du über Kreuz mal. Das erste Produkt ist ①, das zweite ②.')],
+         ers=[('text', 'Das erste Kreuzprodukt ist ①, das zweite ②.', 'Für die Determinante nimmst du über Kreuz mal: Das erste Produkt ist die erste Zahl von AB mal '
+              'die zweite Zahl von AD, also ①. Das zweite Produkt ist die zweite Zahl von AB mal die erste Zahl von AD, also ②.'),
+              ('fb', 'die falschen Zahlen über Kreuz genommen', 'du hast 2 · 4 statt 2 · 3 gerechnet: die zweite Zahl von AB mal die zweite Zahl von AD')],
          r=[('5 * 4', 20), ('2 * 3', 6), ('5 * 4 - 2 * 3', 14)]),
     dict(q=('ro', 'K7-V084'), gruppe='C', weg=('box',),
          grund='„Box“ und „Breite der Box“ erklärt erst die Folge-Karte boxplot; der Hinweis „Was misst die Breite der Box?“ setzt sie voraus.',

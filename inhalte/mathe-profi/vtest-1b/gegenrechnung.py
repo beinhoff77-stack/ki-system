@@ -211,8 +211,8 @@ NEU.update({
     "In der Gleichung a/(x + 5) = 7/(x − 2)": _e20_kreuz_test,
     "p und q sind beliebige Zahlen mit p ≠ −q": _e20_pq,
     "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x)": lambda: _e20_c(4),
-    "Tim löst die Gleichung (x² + 4x)/(x² − 4x) = −1": lambda: [sum(1 for x in _e20_q() if x != 4 and (x + 4) / (x - 4) == -1),
-                                                           sum(1 for x in _e20_q() if x not in (0, 4) and (x * x + 4 * x) / (x * x - 4 * x) == -1), len({F(0), F(4)})],
+    "In der Gleichung (x² + 4x)/(x² − 4x) = k": lambda: [k for k in range(-6, 7)
+                                                        if not any(x not in (0, 4) and (x * x + 4 * x) / (x * x - 4 * x) == k for x in _e20_q(30, 8))],
     "Ali denkt sich eine Zahl": lambda: sum(1 for x in _e20_q() if x not in (2, -3) and F(2) / (x - 2) + F(3) / (x + 3) == F(10) / ((x - 2) * (x + 3))),
     "Lena löst 5/(x + 3) + 2/x": lambda: [3, sum(1 for x in _e20_q() if x not in (0, -3) and F(5) / (x + 3) + F(2) / x == (x - 12) / (x * x + 3 * x))],
     "Mischung A enthält Saft und Wasser im Verhältnis 1 : 1": lambda: next(x for x in range(0, 4001) if 2 * (100 + F(x, 4)) == 100 + F(3 * x, 4)),

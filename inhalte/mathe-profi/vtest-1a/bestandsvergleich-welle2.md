@@ -1,6 +1,6 @@
 # Runde VT1A, Welle 2: Bestandsvergleich, Regel und Tabelle je Lernziel
 
-Erzeugt von `bauen.py` aus den Feldern `bauplan`, `schema`, `idee`, `bestand`, `unterschied`, `regel` in `th_*.py` (Welle 2: `zahlen.ganz`, `geometrie.grundbegriffe`, `geometrie.ortslinien`). Bestand gelesen je Lernziel: `inhalte/themen/<einheit>.json` (alle Pools) und alle `inhalte/mathe-profi/rollend-*`. Schema = ruft ein geübtes Verfahren direkt ab, baut ein Bestandsformat nach, Text schreibt das Verfahren vor oder Optionen sind nur ausgerechnete Werte (aufgaben-vorgaben.md, Punkt 17).
+Erzeugt von `bauen.py` aus den Feldern `bauplan`, `schema`, `idee`, `bestand`, `unterschied`, `regel` in `th_*.py` (Welle 2: `zahlen.ganz`, `geometrie.grundbegriffe`, `geometrie.ortslinien`, `zahlen.teilbarkeit`). Bestand gelesen je Lernziel: `inhalte/themen/<einheit>.json` (alle Pools) und alle `inhalte/mathe-profi/rollend-*`. Schema = ruft ein geübtes Verfahren direkt ab, baut ein Bestandsformat nach, Text schreibt das Verfahren vor oder Optionen sind nur ausgerechnete Werte (aufgaben-vorgaben.md, Punkt 17).
 
 Baupläne: a Begründung wählen/geben; b Fehlvorstellung aufdecken; c Rückwärts mit Wahl; d Darstellungswechsel; e Was-wäre-wenn/Invarianz; f Gegenbeispiel/immer–manchmal–nie; g Vergleichen ohne Ausrechnen; h Modellwahl.
 
@@ -161,3 +161,51 @@ Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'f': 2, 'b': 1, 'c'
 | VT1A-120 | sicherung | 3 | auswahl | e | hoechstens_und_mindestens | nein | `id.geometrie.abstand` | rollend-4 „M und N liegen 9 cm auseinander. Gibt es einen Punkt, der von M genau 3 cm und von N genau 5 cm entfernt ist?“ | Dort zwei Kreislinien (genau); hier Kreisfläche (höchstens) und Abstand zu einer Geraden (mindestens), die Antwort hängt am Punkt, der am weitesten weg liegt. Warum kein Schema: Die Wörter höchstens und mindestens müssen zusammen gedeutet werden. |
 
 Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'a': 1, 'b': 1, 'g': 1, 'd': 1, 'e': 1} · Test: VT1A-116
+
+## zahlen.teilbarkeit / teiler
+
+| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1A-121 | test | 3 | zahl | c | drei_teiler_rueckwaerts | nein | `id.zahlen.bausteine` | themen teiler (Fehlerbild) „Bei 16 = 4 · 4 zählt die 4 nur einmal“; Teiler-Aufgaben „Wie viele Teiler hat …?“ | Dort wird zu einer Zahl die Zahl der Teiler bestimmt; hier umgekehrt aus der Zahl der Teiler (ungerade) auf die Zahl geschlossen. Warum kein Schema: Man muss die Paar-Regel umkehren und das gleiche Paar als Grund erkennen. |
+| VT1A-122 | korrektur | 2 | zahl | b | paar_fehler_zaehlen | nein | `id.zahlen.bausteine` | themen teiler (Fehlerbild) „1 und 12 vergessen … Bei 16 = 4 · 4 zählt die 4 nur einmal“ | Dort stehen die beiden Fehler als Merksatz; hier macht ein Kind beide zugleich, und die Fehlbilder trennen sie. Warum kein Schema: Gefragt ist, die Zählung des Kindes zu berichtigen, nicht neu zu suchen. |
+| VT1A-123 | korrektur | 2 | zahl | d | fehlender_partner | nein | `id.zahlen.bausteine` | themen teiler „Wie viele Teiler hat …?“ (Liste aufschreiben) | Dort wird die Liste selbst erstellt; hier ist sie fast vollständig, und man muss erst die Zahl (der größte Teiler) erkennen und dann den fehlenden Partner finden. Warum kein Schema: Die Zahl selbst ist nicht genannt. |
+| VT1A-124 | sicherung | 2 | zahl | h | gruppen_als_teiler | ja | `id.zahlen.bausteine` | themen teiler (Erklärung) „12 Muffins … gleichmäßig auf Teller“; Teiler-Aufgaben mit Einkleidung | Gleiche Leistung wie der Bestand (Teiler suchen), mit Grenzen. Ich zähle sie als die eine Schema-Aufgabe des Lernziels. |
+| VT1A-125 | sicherung | 3 | auswahl | a | ungerade_anzahl_begruenden | nein | `id.zahlen.bausteine` | themen teiler (Erklärung) „Teiler findest du in Paaren“ | Dort wird die Paar-Regel zum Finden benutzt; hier wird mit ihr begründet, wann die Anzahl ungerade ist. Warum kein Schema: Allgemeine Begründung, keine Zahl gegeben. |
+
+Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'c': 1, 'b': 1, 'd': 1, 'h': 1, 'a': 1} · Test: VT1A-121
+
+## zahlen.teilbarkeit / endziffer
+
+| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1A-126 | test | 3 | auswahl | g | zwei_regeln_zusammen | nein | `id.zahlen.bausteine` | themen endziffer (Erklärung) „Endziffer 0 heißt auch: durch 5 und 10“ | Dort wird von 0 auf 2, 5, 10 geschlossen (vorwärts); hier umgekehrt von 2 und 5 auf die Endziffer und damit auf 10. Warum kein Schema: Keine Zahl gegeben, die beiden Regeln müssen verknüpft werden. |
+| VT1A-127 | korrektur | 2 | auswahl | b | nur_die_letzte_ziffer | nein | `id.zahlen.bausteine` | themen endziffer (Fehlerbild) „2 465 beginnt mit einer geraden 2, ist aber nicht durch 2 teilbar“ | Dort ist der Fehler erklärt; hier wird die Fehlbegründung eines Kindes beurteilt, mit Ablenkern für jede Ziffer und für „erst teilen“. Warum kein Schema: Gefragt ist das Urteil über die Begründung. |
+| VT1A-128 | korrektur | 2 | zahl | c | endziffer_rueckwaerts | nein | `id.zahlen.bausteine` | themen endziffer (Erklärung) „2 465 hat die Endziffer 5. Von 2, 5 und 10 nur durch 5“ | Dort wird aus der Endziffer die Teilbarkeit bestimmt; hier umgekehrt aus der Teilbarkeit die Endziffer. Warum kein Schema: Umkehrung der geübten Richtung mit einer Ausschluss-Bedingung. |
+| VT1A-129 | sicherung | 2 | zahl | g | endziffer_zaehlen | ja | `id.zahlen.bausteine` | themen endziffer „Ist … durch 5 teilbar?“ (einzelne Zahlen) | Gleiche Leistung wie der Bestand, für fünf Zahlen gezählt. Ich zähle sie als die eine Schema-Aufgabe des Lernziels. |
+| VT1A-130 | sicherung | 3 | zahl | e | ziffernkarten_endziffer | nein | `id.zahlen.bausteine` | themen endziffer (Erklärung) Stellentafel 3 470 | Dort wird eine gegebene Zahl geprüft; hier werden Zahlen gebaut, die die Regel erfüllen; die Endziffer legt eine Karte fest. Warum kein Schema: Kein Bestandsformat; man muss die Regel als Bauanleitung benutzen. |
+
+Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'g': 2, 'b': 1, 'c': 1, 'e': 1} · Test: VT1A-126
+
+## zahlen.teilbarkeit / neunerregel
+
+| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1A-131 | test | 3 | zahl | c | fehlende_ziffer_neun | nein | `id.zahlen.bausteine` | themen neunerregel (Erklärung) „Quersumme von 2 754: 2 + 7 + 5 + 4 = 18 …“ | Dort wird für eine fertige Zahl geprüft; hier rückwärts eine fehlende Ziffer so gewählt, dass die Regel erfüllt ist, und es gibt nur eine passende Ziffer. Warum kein Schema: Umkehrung der Regel, die Ziffer ist nicht durch Prüfen einer Zahl zu finden. |
+| VT1A-132 | korrektur | 2 | auswahl | b | drei_ist_nicht_neun | nein | `id.zahlen.bausteine` | themen neunerregel (Fehlerbild) „Durch 3 teilbar heißt nicht durch 9 teilbar: 12 hat die Quersumme 3 …“ | Dort wird der Fehler an der 12 erklärt; hier begründet ein Kind falsch, und die Ablenker trennen Regel für 3, Regel für 9 und „gerade“. Warum kein Schema: Gefragt ist das Urteil über eine Begründung. |
+| VT1A-133 | korrektur | 2 | auswahl | d | drei_ja_neun_nein | nein | `id.zahlen.bausteine` | themen neunerregel „Ist … durch 9 teilbar?“; quersumme „Ist … durch 3 teilbar?“ | Dort wird je eine Regel an einer Zahl geprüft; hier müssen beide Regeln zugleich angewendet und gegeneinander gestellt werden. Warum kein Schema: Die vier Zahlen unterscheiden sich nur in der Endziffer, die Endziffer allein entscheidet nichts. |
+| VT1A-134 | sicherung | 2 | zahl | h | neunerregel_zaehlen | ja | `id.zahlen.bausteine` | themen neunerregel (Erklärung) „Ein Bäcker hat 2 754 Brötchen und packt immer 9 in eine Tüte“ | Gleiche Leistung wie die Erklärung, für vier Zahlen. Ich zähle sie als die eine Schema-Aufgabe des Lernziels. |
+| VT1A-135 | sicherung | 3 | auswahl | f | neun_folgt_nicht_aus_drei | nein | `id.zahlen.bausteine` | themen neunerregel (Erklärung) „Jede Zahl, die durch 9 teilbar ist, ist auch durch 3 teilbar“ | Dort die eine Richtung als Merksatz; hier die umgekehrte Richtung beurteilt (immer – manchmal – nie). Warum kein Schema: Allgemeines Urteil, keine Zahl gegeben. |
+
+Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'c': 1, 'b': 1, 'd': 1, 'h': 1, 'f': 1} · Test: VT1A-131
+
+## zahlen.teilbarkeit / primzahl
+
+| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1A-136 | test | 3 | zahl | b | ungerade_ist_nicht_prim | nein | `id.zahlen.bausteine` | themen primzahl (Fehlerbild) „Nicht jede ungerade Zahl ist eine Primzahl. 9 Muffins …“; „Ist 53 eine Primzahl?“ | Dort eine Zahl geprüft; hier fünf ungerade Zahlen mit einer falschen Regel eines Kindes, und die 91 widersteht allen schnellen Regeln (2, 3, 5), erst die 7 entscheidet. Warum kein Schema: Die Falle 91 verlangt, die Prüfzahlen bis zum Ende zu gehen. |
+| VT1A-137 | korrektur | 2 | zahl | b | quersumme_entlarvt | nein | `id.zahlen.bausteine` | themen primzahl „Ist … eine Primzahl?“; Erklärung „53 ist ungerade, Quersumme 8 …“ | Dort wird geprüft, ob eine Zahl prim ist; hier ist die falsche Begründung eines Kindes gegeben und der kleinste Primteiler gesucht, den die Quersumme verrät. Warum kein Schema: Die Fehlbegründung lenkt auf 2 und 5, der Weg über die 3 muss selbst gewählt werden. |
+| VT1A-138 | korrektur | 2 | auswahl | f | einzige_gerade_primzahl | nein | `id.zahlen.bausteine` | themen primzahl (Erklärung) „Eine Primzahl hat genau zwei Teiler: 1 und sich selbst“ | Dort wird die Bedeutung erklärt; hier muss man sie auf alle geraden Zahlen anwenden und die eine Ausnahme sehen. Warum kein Schema: Keine Zahl zu prüfen, ein allgemeines Urteil. |
+| VT1A-139 | sicherung | 2 | zahl | d | primzahlen_bis_30 | ja | `id.zahlen.bausteine` | themen primzahl „Ist … eine Primzahl?“ (einzelne Zahlen) | Geübtes Prüfen für alle Zahlen bis 20. Ich zähle sie als die eine Schema-Aufgabe des Lernziels. |
+| VT1A-140 | sicherung | 3 | auswahl | f | produkt_zweier_primzahlen | nein | `id.zahlen.bausteine` | themen primzahl „Stimmt die Aussage? …“; primfaktoren (Erklärung) „jede Zahl über 1 besteht aus Primzahlen“ | Dort einzelne Zahlen; hier ein allgemeines Urteil über alle Produkte zweier Primzahlen, mit dem Ablenker „1 ist prim“. Warum kein Schema: Begründung über die Teiler, keine Rechnung. |
+
+Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'b': 2, 'f': 2, 'd': 1} · Test: VT1A-136

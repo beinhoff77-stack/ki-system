@@ -399,6 +399,38 @@ wahl("118", "Unendlich viele", mitte == [3])        # eine ganze Parallele (y = 
 zahl("119", sum(1 for d in (2, 4, 5, 7) if d <= 5))
 wahl("120", "Es gibt solche Punkte", max(4 + t for t in range(-2, 3)) >= 5)
 
+# ═════════ Welle 2: zahlen.teilbarkeit (121–140) ═════════
+tl = lambda n: [t for t in range(1, n + 1) if n % t == 0]
+ist_prim = lambda n: len(tl(n)) == 2
+qs = lambda n: sum(int(c) for c in str(n))
+# teiler
+zahl("121", next(n for n in range(1, 2000) if len(tl(n)) == 3 and 7 in tl(n)))
+zahl("122", len(tl(36)))
+zahl("123", next(t for t in tl(20) if t not in (1, 2, 4, 5, 20)))
+zahl("124", sum(1 for g in range(2, 11) if 48 % g == 0))
+ungerade_anz = {n for n in range(1, 300) if len(tl(n)) % 2 == 1}
+wahl("125", "Wenn ein Teilerpaar aus zwei gleichen Zahlen besteht", ungerade_anz == {k * k for k in range(1, 18) if k * k < 300})
+# endziffer
+beide = [n for n in range(1000, 10000) if n % 2 == 0 and n % 5 == 0]
+wahl("126", "Sie ist durch 10 teilbar", all(n % 10 == 0 for n in beide) and any(str(n)[0] in "13579" for n in beide))
+wahl("127", "Nicht durch 2 teilbar", 4627 % 2 == 1)
+zahl("128", next(z for z in range(10) if (2810 + z) % 5 == 0 and (2810 + z) % 10 != 0))
+zahl("129", sum(1 for c in (340, 455, 1002, 7005, 8760) if c % 5 == 0))
+import itertools as _it
+zahl("130", sum(1 for p_ in _it.permutations("3058") if p_[0] != "0" and int("".join(p_)) % 10 == 0))
+# neunerregel
+zahl("131", next(z for z in range(10) if int(f"47{z}2") % 9 == 0))
+wahl("132", "Nicht durch 9 teilbar", 2172 % 9 != 0 and qs(2172) == 12)
+wahl_genau("133", lambda o: (lambda n: n % 3 == 0 and n % 9 != 0)(int(o.replace(" ", ""))))
+zahl("134", sum(1 for n in (3456, 7281, 5013, 6663) if n % 9 == 0))
+wahl("135", "Manchmal ja, manchmal nein", any(n % 9 == 0 for n in range(3, 100, 3)) and any(n % 9 for n in range(3, 100, 3)))
+# primzahl
+zahl("136", sum(1 for n in (91, 93, 95, 97, 99) if ist_prim(n)))
+zahl("137", min(p for p in tl(51) if ist_prim(p)))
+wahl("138", "Ja, genau eine", [n for n in range(2, 1000, 2) if ist_prim(n)] == [2])
+zahl("139", sum(1 for n in range(1, 31) if ist_prim(n)))
+wahl("140", "Nie", not any(ist_prim(p * q) for p in range(2, 50) for q in range(2, 50) if ist_prim(p) and ist_prim(q)))
+
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:
     abw.append(("nicht geprüft", fehlt))

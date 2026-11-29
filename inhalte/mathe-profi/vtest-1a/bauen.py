@@ -25,7 +25,7 @@ from kern import A, ip, WURZEL, POOLS   # noqa: E402
 KUERZEL = "VT1A"
 WELLE1 = ["zahlen.potenzen_basis", "zahlen.rechengesetze"]
 # Welle 2 (30.11., Kind 1, Klasse 5): neue Einheiten; Kennungen ab VT1A-056. Auswahl der Lernziele: bericht-welle2-<einheit>.md.
-WELLE2 = ["zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien"]
+WELLE2 = ["zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien", "zahlen.teilbarkeit"]
 EINHEITEN = WELLE1 + WELLE2
 # gewählte Lernziele (Reihenfolge der Etappen); die Begründung steht in auswahl.md
 GEWAEHLT = {
@@ -34,11 +34,13 @@ GEWAEHLT = {
     "zahlen.ganz": ["zahlengerade", "betrag", "addieren", "subtrahieren", "ketten", "verstehen"],
     "geometrie.grundbegriffe": ["strecken", "kreis_lage", "vierecke", "verstehen"],
     "geometrie.ortslinien": ["parallelen", "verknuepfen", "verstehen"],
+    "zahlen.teilbarkeit": ["teiler", "endziffer", "neunerregel", "primzahl"],
 }
 AUSWAHL_GRUND = {   # Begründung der Auswahl (ausführlich in bericht-welle2-<einheit>.md)
     "zahlen.ganz": "Gewählt nach Verstehensgehalt unter der Regel ⌈11/2⌉ = 6 ohne zwei R oder drei V nebeneinander: zahlengerade (Abschnittswert erschließen), betrag (Abstand, Gegenzahl, Fälle), addieren (weiter weg von 0 entscheidet), subtrahieren (Gegenzahl addieren, minus minus), ketten (Klammern auflösen, Zeichen wandern mit), verstehen (Gegenbeispiel, Grenzfall). deuten, ordnen, schriftlich_plus_minus, umkehraufgabe, sach bleiben Rechnen.",
     "geometrie.grundbegriffe": "⌈7/2⌉ = 4, Muster RVRVRVV: strecken (über die 0 addieren, sonst abziehen; Fälle), kreis_lage (Abstand gegen Radius, auch umgekehrt), vierecke (Nachbar- gegen Gegenseiten, Quadrat als Raute und Rechteck), verstehen (Gegenbeispiel und Voraussetzung). koordinaten, lagebeziehungen, winkelarten bleiben Rechnen bzw. Einordnen.",
     "geometrie.ortslinien": "⌈6/2⌉ = 3, Muster RVRVRV: parallelen (zwei Seiten, rückwärts über g, Streifen mit Rand), verknuepfen (beide Parallelen prüfen, Höchstzahl, alle Anzahlen), verstehen (Gegenbeispiel Kreis im Kreis, höchstens/genau/mindestens, unendlich viele). kreislinie, zwei_kreise, sachsituationen bleiben Rechnen bzw. Anwenden.",
+    "zahlen.teilbarkeit": "⌈7/2⌉ = 4 (rollend-einheiten zählt die Vertiefung neunerregel mit), Muster VRVRVVR (lz: teiler, vielfache, endziffer, quersumme, neunerregel, primzahl, primfaktoren): teiler (Teilerpaare, gleiches Paar zählt einmal, rückwärts), endziffer (nur die letzte Ziffer; 2 und 5 zusammen), neunerregel (durch 3 heißt nicht durch 9, fehlende Ziffer), primzahl (1 ist keine, ungerade ist nicht prim, Produkt zweier Primzahlen). vielfache, quersumme, primfaktoren bleiben Rechnen.",
 }
 NEGATIV_ERLAUBT = {"zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien"}        # Einheiten, deren Zahl-Antworten negativ oder 0 sein dürfen
 STAND = {s: "2026-11-28" for s in WELLE1} | {s: "2026-11-30" for s in WELLE2}
@@ -62,6 +64,11 @@ for p in sorted(glob.glob(os.path.join(WURZEL, "inhalte", "themen", "*.json"))):
     d = json.load(open(p, encoding="utf-8"))
     BESTAND[d["thema_schluessel"]] = d
 PFLICHT = {s: BESTAND[s]["inhalt"]["bewertung"]["lernziele_pflicht"] for s in EINHEITEN}
+# Welle 2: Zahl der Lernziele wie tools/vtest_pruefen.py aus inhalte/plan/rollend-einheiten.json („lz“); bei zahlen.teilbarkeit gehört dort
+# die Vertiefung neunerregel dazu (7 statt 6 Pflicht-Lernziele). Für alle anderen Einheiten sind beide Listen gleich.
+_PLAN_LZ = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"]
+for _s in WELLE2:
+    PFLICHT[_s] = _PLAN_LZ[_s]["lz"]
 
 ZAHL = re.compile(r"[−-]?\d+(?:[  ]\d{3})*(?:[,.]\d+)?")
 HOCH = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")

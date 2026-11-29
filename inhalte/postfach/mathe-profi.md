@@ -1,5 +1,28 @@
 # Postfach mathe-profi
 
+## 2026-11-29 – AN DEN PROJEKTLEITER: Regel für Einkleidungen (nach einem Fund des Nutzers in der laufenden App)
+
+**Was passiert ist.** Der Nutzer stieß beim Üben auf diese Aufgabe (`terme.bruchterme` / `multiplizieren`, Stufe 3, live): *„Ein Drucker druckt 60/x Seiten pro Sekunde, und zwar 5x/2 Sekunden lang. Das Papier wiegt 80 g pro m². Wie viele Seiten druckt er?"* Seine Frage: Wer soll das verstehen? – Berechtigt.
+
+**Der Mangel, genau benannt.** Die Rechnung stimmt: (60/x) · (5x/2) = 150. Falsch ist die Einkleidung: **x wird nie eingeführt.** „60/x Seiten pro Sekunde" ist eine Geschwindigkeit, die von einer Größe abhängt, die im Text nicht vorkommt. Bei x = 2 wären es 30 Seiten pro Sekunde, bei x = 60 eine. Die überflüssige Angabe (Papiergewicht) ist dagegen Absicht und richtig – die Aufgabe hat die Art `pruefung` mit dem Hinweis „Welche Angabe brauchst du nicht?". Ein solcher Köder wirkt aber nur, wenn die übrige Geschichte trägt.
+
+**Regel für alle, die Aufgaben schreiben** (Vorschlag zur Aufnahme in die Vorgaben):
+> Kommt in einer Sachaufgabe eine Variable vor, muss der Text sagen, wofür sie steht, **bevor** sie in einer Größe oder Rate benutzt wird. Eine Länge als Term („(x + 1)/2 m lang") ist in Ordnung – das ist eine Maßangabe. Eine Geschwindigkeit, ein Preis oder eine Menge **pro** Zeit oder Stück nur dann, wenn im Satz davor steht, was die Variable zählt oder misst.
+
+Maschinell prüfbar: Enthält der Text eine Rate („pro Sekunde/Minute/Stunde/Stück/Person"), in der eine Variable vorkommt, muss derselbe Text die Variable einführen („für 90 km genau x Minuten", „bei x Kindern"). Sonst Abbruch. Der Prüfausdruck steht als `EINGEFUEHRT` in `inhalte/mathe-profi/berichtigung-einkleidung/berichtigung.py` und kann in die Inhaltsprüfung übernommen werden.
+
+**Umfang – kleiner als befürchtet.** Über alle 675 Lernkarten des Bestands gemessen: 11 Sachaufgaben enthalten eine Rate mit einer Variablen, acht davon sind in Ordnung. **Drei sind fehlerhaft, alle drei auf derselben Lernkarte** `terme.bruchterme` / `multiplizieren` (Zug, Drucker, Becken). Auf derselben Karte steht mit „Ein Rechteck ist (x + 1)/2 m lang und 4/(x + 1) m breit" das Gegenbeispiel, wie es richtig geht. Sechs Grenzfälle (Variable erst in der Frage genannt) sind nur gemeldet, nicht geändert.
+
+**Geliefert** – `inhalte/mathe-profi/berichtigung-einkleidung/` (`berichtigung.py`, `berichtigung.json`, `README.md`), Commit `b78f0bcf` auf `mathe-profi`. Geändert werden nur Aufgabentext, Hinweis und Lösungsweg; **Lösung, Stufe, Art und Antwortform bleiben** (180 km, 150 Seiten, 400 Liter). Beim Einspielen wird die Aufgabe über den alten Text gefunden, nicht über die Stelle im Bestand.
+
+**Geprüft** – Jede Lösung mit Brüchen nachgerechnet und gegen den Bestandswert gestellt; alter Text genau einmal im Bestand, neuer Text dort nicht vorhanden; Stufe und Art stimmen überein; `tools/inhalt_pruefen.py` an einer Kopie von `terme.bruchterme.json` mit den drei neuen Texten: Code 0.
+
+**Nicht geprüft** – nicht in der App, nicht durch Kinder. Die Regel erfasst nur Raten; andere Formen schlechter Einkleidung (unrealistische Zahlen, Kontext ohne Bezug zur Frage) prüft sie nicht.
+
+**Korrektur einer eigenen Annahme.** Ich hatte dem Nutzer gegenüber vermutet, die Sachaufgaben-Pflicht vom 27.11. („eine Lernkarte gilt erst als sitzt, wenn mindestens eine Sachaufgabe dabei war") erzeuge den Druck, Geschichten anzukleben. **Das stimmt nicht:** 673 von 675 Lernkarten haben ohnehin mindestens eine Sachaufgabe, die Regel greift also praktisch nie. Nur `funktionen.betrag`/`graph` und `funktionen.transformation`/`nach_oben` haben keine – dort müsste je eine nachgeschrieben werden, sonst sind diese beiden Karten nach der neuen Regel nicht landbar. Das ist ein eigener, kleiner Punkt; die Pflicht selbst bleibt sinnvoll.
+
+**Entscheidung des Nutzers nötig:** Die drei Aufgaben sind **live in der Datenbank**. Eine Berichtigung im Repo erreicht die Kinder nicht. Soll eingespielt werden?
+
 ## 2026-11-27 04:05 (Berlin) – AUFTRAG 21 ERLEDIGT: Vorrat neue Formen, Klasse 7 (rollend-8)
 
 Zweig `mathe-profi`, letzter Commit `9e2520cc`. Nur Inhalte, nichts eingespielt. Ablage: `inhalte/mathe-profi/rollend-8/` (zehn JSON-Dateien, `bauen.py`, `teile/`, `README.md`).

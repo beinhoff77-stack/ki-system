@@ -23,34 +23,34 @@
    "antwortform": "auswahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "faktoren_umgruppieren",
-   "bauplan": "d",
+   "idee": "potenz_gegen_produkt",
+   "bauplan": "f",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine Darstellung gebildet oder ausgerechnet; hier werden vier Darstellungen über die Zahl der Faktoren verglichen, Ausrechnen (über eine Million) ist keine Hilfe.",
+   "abgrenzung": "Dort wird ein einzelner Fehler (Basis mal Hochzahl) benannt; hier wird eine allgemeine Aussage über Potenz und Produkt geprüft und die einzige Ausnahme gefunden.",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "4¹⁰",
+     "antwort": "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Für anders gehalten, weil die Hochzahl nur halb so groß ist; aber 4 = 2 · 2, also stehen in 4¹⁰ wieder zwanzig Zweier"
+     "beschreibung": "Nicht geprüft, ob es eine Ausnahme gibt; bei 2² = 4 = 2 · 2 sind beide gleich"
+    },
+    {
+     "index": 1,
+     "antwort": "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Potenz mit Basis mal Hochzahl gleichgesetzt; aber 2³ = 8 und 2 · 3 = 6"
     },
     {
      "index": 2,
-     "antwort": "32⁴",
+     "antwort": "Bei kleinen Zahlen nicht: Bei 2³ und 3² ist das Produkt größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Für anders gehalten, weil die Hochzahl viel kleiner ist; aber 32 = 2 · 2 · 2 · 2 · 2, also stehen in 32⁴ viermal fünf, also zwanzig Zweier"
-    },
-    {
-     "index": 3,
-     "antwort": "1 024²",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Für anders gehalten, weil nur zwei Faktoren dastehen; aber 1 024 = 2¹⁰, also stehen in 1 024² zweimal zehn, also zwanzig Zweier"
+     "beschreibung": "Falsch gerechnet: 2³ = 8 ist größer als 2 · 3 = 6, 3² = 9 ist größer als 3 · 2 = 6"
     }
    ],
    "ersetzt_test": true,
@@ -62,18 +62,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Drei der vier Potenzen haben denselben Wert wie 2²⁰. Welche Potenz hat einen anderen Wert?"
+     "text": "Lea behauptet: „Eine Potenz ist immer größer als das Produkt aus ihrer Basis und ihrer Hochzahl.“ Basis und Hochzahl sind natürliche Zahlen, beide mindestens 2. Welche Antwort auf Leas Behauptung stimmt?"
     },
     "a": [
-     "4¹⁰",
-     "8⁵",
-     "32⁴",
-     "1 024²"
+     "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
+     "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
+     "Bei kleinen Zahlen nicht: Bei 2³ und 3² ist das Produkt größer.",
+     "Fast immer: Bei 2² ist das Produkt gleich groß, sonst ist die Potenz größer."
     ],
     "o": {
-     "index": 1
+     "index": 3
     },
-    "w": "Zähle die Zweier. 4 = 2 · 2, also hat 4¹⁰ zehnmal zwei Zweier, das sind 20 Zweier. 32 = 2 · 2 · 2 · 2 · 2, also hat 32⁴ viermal fünf Zweier, das sind 20. 1 024 = 2¹⁰, also hat 1 024² zweimal zehn Zweier, das sind 20. 8 = 2 · 2 · 2, also hat 8⁵ nur fünfmal drei Zweier, das sind 15. 8⁵ = 2¹⁵ ist kleiner als 2²⁰."
+    "w": "Probiere kleine Zahlen: 2² = 4 und 2 · 2 = 4, hier sind beide gleich. 2³ = 8 und 2 · 3 = 6, 3² = 9 und 3 · 2 = 6: Hier ist die Potenz größer. Wird Basis oder Hochzahl noch größer, wächst die Potenz viel schneller als das Produkt: Jeder weitere Faktor (mindestens 2) verdoppelt die Potenz mindestens, während das Produkt nur um die Basis wächst. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme."
    }
   },
   {
@@ -96,14 +96,14 @@
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Sie ist gerade, wenn die Hochzahl gerade ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die Hochzahl für entscheidend gehalten; aber 3² = 3 · 3 = 9 ist ungerade"
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Sie ist mal gerade, mal ungerade.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -125,16 +125,16 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Eine Potenz hat eine ungerade Basis, zum Beispiel 3, 5 oder 7, und eine beliebige Hochzahl. Welche Aussage über den Wert der Potenz stimmt?"
+     "text": "Eine Potenz hat eine ungerade Basis, zum Beispiel 3, 5 oder 7, und eine beliebige natürliche Hochzahl. Welche Aussage über den Wert der Potenz stimmt?"
     },
     "a": [
-     "Sie ist immer ungerade.",
      "Sie ist gerade, wenn die Hochzahl gerade ist.",
      "Sie ist mal gerade, mal ungerade.",
+     "Sie ist immer ungerade.",
      "Sie ist immer gerade, sobald die Hochzahl größer als 1 ist."
     ],
     "o": {
-     "index": 0
+     "index": 2
     },
     "w": "Eine Potenz ist ein Produkt aus lauter gleichen Faktoren. Bei einer ungeraden Basis sind alle Faktoren ungerade. Ungerade mal ungerade ergibt wieder eine ungerade Zahl (3 · 3 = 9, 9 · 3 = 27, …). Also bleibt der Wert immer ungerade, egal wie groß die Hochzahl ist."
    }
@@ -166,7 +166,7 @@
      "beschreibung": "Gedacht: eine dreimal so große Hochzahl gibt einen dreimal so großen Wert; es kämen aber 24 Faktoren 3 dazu"
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Die Basis 3 durch 9 ersetzen",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -192,12 +192,12 @@
     },
     "a": [
      "Die Hochzahl 12 durch 36 ersetzen",
-     "Die Hochzahl 12 durch 13 ersetzen",
      "Die Basis 3 durch 9 ersetzen",
+     "Die Hochzahl 12 durch 13 ersetzen",
      "Die Hochzahl 12 durch 15 ersetzen"
     ],
     "o": {
-     "index": 1
+     "index": 2
     },
     "w": "3¹² ist das Produkt aus zwölf Faktoren 3. Ein Faktor 3 mehr verdreifacht den Wert: 3¹³ = 3¹² · 3. Mit der Hochzahl 15 kämen drei Faktoren 3 dazu, das ist 27-mal so viel. Mit der Hochzahl 36 oder mit der Basis 9 (9¹² = 3²⁴) kämen sogar 24 Faktoren 3 dazu."
    }
@@ -213,34 +213,34 @@
    "antwortform": "auswahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "potenz_gegen_produkt",
-   "bauplan": "f",
+   "idee": "faktoren_umgruppieren",
+   "bauplan": "d",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird ein einzelner Fehler (Basis mal Hochzahl) benannt; hier wird eine allgemeine Aussage über Potenz und Produkt geprüft und die einzige Ausnahme gefunden.",
+   "abgrenzung": "Dort wird eine Darstellung gebildet oder ausgerechnet; hier werden vier Darstellungen über die Zahl der Faktoren verglichen, Ausrechnen (über eine Million) ist keine Hilfe.",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Nicht geprüft, ob es eine Ausnahme gibt; bei 2² = 4 = 2 · 2 sind beide gleich"
-    },
-    {
      "index": 1,
-     "antwort": "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
+     "antwort": "4¹⁰",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Potenz mit Basis mal Hochzahl gleichgesetzt; aber 2³ = 8 und 2 · 3 = 6"
+     "beschreibung": "Für anders gehalten, weil die Hochzahl nur halb so groß ist; aber 4 = 2 · 2, also stehen in 4¹⁰ wieder zwanzig Zweier"
     },
     {
      "index": 2,
-     "antwort": "Bei kleinen Zahlen nicht: Bei 2³ und 3² ist das Produkt größer.",
+     "antwort": "32⁴",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Falsch gerechnet: 2³ = 8 ist größer als 2 · 3 = 6, 3² = 9 ist größer als 3 · 2 = 6"
+     "beschreibung": "Für anders gehalten, weil die Hochzahl viel kleiner ist; aber 32 = 2 · 2 · 2 · 2 · 2, also stehen in 32⁴ viermal fünf, also zwanzig Zweier"
+    },
+    {
+     "index": 3,
+     "antwort": "1 024²",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für anders gehalten, weil nur zwei Faktoren dastehen; aber 1 024 = 2¹⁰, also stehen in 1 024² zweimal zehn, also zwanzig Zweier"
     }
    ],
    "aufgabe": {
@@ -251,18 +251,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Lea behauptet: „Eine Potenz ist immer größer als das Produkt aus ihrer Basis und ihrer Hochzahl.“ Basis und Hochzahl sind natürliche Zahlen, beide mindestens 2. Welche Antwort auf Leas Behauptung stimmt?"
+     "text": "Drei der vier Potenzen haben denselben Wert wie 2²⁰. Welche Potenz hat einen anderen Wert?"
     },
     "a": [
-     "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
-     "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
-     "Bei kleinen Zahlen nicht: Bei 2³ und 3² ist das Produkt größer.",
-     "Fast immer: Bei 2² ist das Produkt gleich groß, sonst ist die Potenz größer."
+     "8⁵",
+     "4¹⁰",
+     "32⁴",
+     "1 024²"
     ],
     "o": {
-     "index": 3
+     "index": 0
     },
-    "w": "Probiere kleine Zahlen: 2² = 4 und 2 · 2 = 4, hier sind beide gleich. 2³ = 8 und 2 · 3 = 6, 3² = 9 und 3 · 2 = 6: Hier ist die Potenz größer. Wird Basis oder Hochzahl noch größer, wächst die Potenz viel schneller als das Produkt: Jeder weitere Faktor (mindestens 2) verdoppelt die Potenz mindestens, während das Produkt nur um die Basis wächst. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme."
+    "w": "Zähle die Zweier. 4 = 2 · 2, also hat 4¹⁰ zehnmal zwei Zweier, das sind 20 Zweier. 32 = 2 · 2 · 2 · 2 · 2, also hat 32⁴ viermal fünf Zweier, das sind 20. 1 024 = 2¹⁰, also hat 1 024² zweimal zehn Zweier, das sind 20. 8 = 2 · 2 · 2, also hat 8⁵ nur fünfmal drei Zweier, das sind 15. 8⁵ = 2¹⁵ ist kleiner als 2²⁰."
    }
   },
   {
@@ -292,14 +292,14 @@
      "beschreibung": "Die Hochzahl 3 als Anzahl der Kisten gelesen: 3 · 4 · 4"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegen 3 Stifte. Wie viele Stifte sind es?",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Basis und Hochzahl vermischt: 4 · 3 · 3"
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegt 1 Stift. Wie viele Stifte sind es?",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -318,12 +318,12 @@
     },
     "a": [
      "In 3 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4 Stifte. Wie viele Stifte sind es?",
+     "In 4 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4 Stifte. Wie viele Stifte sind es?",
      "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegen 3 Stifte. Wie viele Stifte sind es?",
-     "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegt 1 Stift. Wie viele Stifte sind es?",
-     "In 4 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4 Stifte. Wie viele Stifte sind es?"
+     "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegt 1 Stift. Wie viele Stifte sind es?"
     ],
     "o": {
-     "index": 3
+     "index": 1
     },
     "w": "4³ = 4 · 4 · 4: Die 4 steht dreimal als Faktor da. Das passt zu 4 Kisten mit je 4 Schachteln mit je 4 Stiften, also 4 · 4 · 4 = 64 Stifte. Die anderen Geschichten gehören zu 3 · 4 · 4 = 48, 4 · 3 · 3 = 36 und 4 · 3 · 1 = 12."
    }
@@ -469,11 +469,11 @@
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "Ein Rechteck mit 30 cm Länge und 7 cm Breite",
+     "index": 0,
+     "antwort": "Zwei Quadrate mit je 7 cm Seitenlänge",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur eine der beiden freien Flächen gesehen"
+     "beschreibung": "Gedacht, neben dem großen Teil bleibe zweimal das kleine Quadrat frei; frei sind aber zwei Rechtecke 30 cm mal 7 cm"
     },
     {
      "index": 2,
@@ -501,13 +501,13 @@
      "text": "Ein Kind sagt: „Ein Quadrat mit der Seitenlänge 30 cm + 7 cm ist so groß wie ein Quadrat mit 30 cm Seitenlänge und eines mit 7 cm Seitenlänge zusammen.“ Zeichne das große Quadrat und lege die beiden kleinen Quadrate in zwei gegenüberliegende Ecken. Was bleibt im großen Quadrat noch frei?"
     },
     "a": [
+     "Zwei Quadrate mit je 7 cm Seitenlänge",
      "Zwei Rechtecke mit 30 cm Länge und 7 cm Breite",
-     "Ein Rechteck mit 30 cm Länge und 7 cm Breite",
      "Ein Streifen mit 37 cm Länge und 7 cm Breite",
      "Nichts, die beiden Quadrate füllen es ganz aus"
     ],
     "o": {
-     "index": 0
+     "index": 1
     },
     "w": "Das große Quadrat hat die Seite 37 cm. Das Quadrat mit 30 cm liegt in einer Ecke, das mit 7 cm in der gegenüberliegenden Ecke. Frei bleiben zwei Rechtecke, jedes 30 cm lang und 7 cm breit. Das Kind irrt sich also um 2 · 30 · 7 = 420 cm²: 37 · 37 = 1 369, aber 30 · 30 + 7 · 7 = 949."
    }
@@ -546,7 +546,7 @@
      "beschreibung": "Gedacht, ungerade Zahlen seien keine Quadratzahlen; aber 7 · 7 = 49 ist ungerade (5 929 = 77 · 77)"
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "4 761",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -566,11 +566,11 @@
     "a": [
      "7 396",
      "5 929",
-     "4 761",
-     "6 727"
+     "6 727",
+     "4 761"
     ],
     "o": {
-     "index": 3
+     "index": 2
     },
     "w": "Die Endziffer einer Quadratzahl hängt nur von der Endziffer der Zahl ab, die quadriert wird: 0·0, 1·1, …, 9·9 enden auf 0, 1, 4, 9, 6, 5, 6, 9, 4, 1. Eine Quadratzahl endet also nie auf 2, 3, 7 oder 8. 6 727 endet auf 7 und ist keine Quadratzahl. Die anderen sind 86 · 86 = 7 396, 77 · 77 = 5 929 und 69 · 69 = 4 761."
    }
@@ -602,7 +602,7 @@
      "beschreibung": "Mit dem Unterschied der beiden Quadratzahlen verwechselt (16 − 9 = 7 ist ungerade, dazwischen liegen aber 6 Zahlen)"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Die Anzahl ist mal gerade, mal ungerade.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -628,12 +628,12 @@
     },
     "a": [
      "Die Anzahl ist immer ungerade.",
-     "Die Anzahl ist mal gerade, mal ungerade.",
      "Die Anzahl ist immer gerade.",
+     "Die Anzahl ist mal gerade, mal ungerade.",
      "Die Anzahl ist immer gleich."
     ],
     "o": {
-     "index": 2
+     "index": 1
     },
     "w": "Zwischen 1 und 4 liegen 2 Zahlen, zwischen 4 und 9 liegen 4, zwischen 9 und 16 liegen 6, zwischen 16 und 25 liegen 8. Allgemein: Von n · n bis (n + 1) · (n + 1) kommt eine Reihe mit n und eine Spalte mit n + 1 Plättchen dazu, das sind n + n + 1 Zahlen mehr. Ohne die obere Quadratzahl liegen dazwischen n + n Zahlen, also immer eine gerade Anzahl."
    }
@@ -706,7 +706,7 @@
    "stufe": 2,
    "typ": "darstellung",
    "form": "bruecke",
-   "antwortform": "auswahl",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
    "idee": "stellenzahl_zu_zehnerpotenz",
@@ -718,47 +718,36 @@
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Sie ist kleiner als 9 · 10⁷ und mindestens 10⁷.",
+     "antwort": 8,
+     "rechnung": "8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die obere Grenze zu klein gewählt, als beginne jede achtstellige Zahl mit höchstens 8; aber 95 000 000 hat auch 8 Stellen"
+     "beschreibung": "Die Stellenzahl als Hochzahl genommen; 10⁸ hat aber eine Stelle mehr als eine achtstellige Zahl"
     },
     {
-     "index": 1,
-     "antwort": "Sie ist mindestens 10⁸ und kleiner als 10⁹.",
+     "antwort": 6,
+     "rechnung": "8 - 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Stellenzahl und Hochzahl gleichgesetzt; 10⁸ hat aber 9 Stellen"
-    },
-    {
-     "index": 2,
-     "antwort": "Sie ist mindestens 10⁶ und kleiner als 10⁷.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Die Hochzahl um zwei zu klein genommen; 10⁷ hat schon 8 Stellen"
+     "beschreibung": "Eine Hochzahl zu klein genommen: 10⁶ ist kleiner als nötig"
     }
    ],
+   "loesung_rechnung": "8 - 1",
    "aufgabe": {
     "l": "zehner",
     "t": "zehner",
     "p": "korrektur",
     "s": 2,
     "g": "darstellung",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Eine natürliche Zahl hat genau 8 Stellen. Welche Aussage über sie stimmt für jede solche Zahl?"
+     "text": "Jede natürliche Zahl mit genau 8 Stellen ist mindestens so groß wie 10ⁿ. Welches ist die größte Hochzahl n, für die das bei allen achtstelligen Zahlen gilt?"
     },
-    "a": [
-     "Sie ist kleiner als 9 · 10⁷ und mindestens 10⁷.",
-     "Sie ist mindestens 10⁸ und kleiner als 10⁹.",
-     "Sie ist mindestens 10⁶ und kleiner als 10⁷.",
-     "Sie ist mindestens 10⁷ und kleiner als 10⁸."
-    ],
     "o": {
-     "index": 3
+     "wert": 7
     },
-    "w": "10ⁿ ist eine 1 mit n Nullen und hat n + 1 Stellen. Die kleinste Zahl mit 8 Stellen ist 10 000 000 = 10⁷, die kleinste mit 9 Stellen ist 10⁸. Also ist jede Zahl mit 8 Stellen mindestens 10⁷ und kleiner als 10⁸."
+    "c": "8 - 1",
+    "w": "10ⁿ ist eine 1 mit n Nullen und hat n + 1 Stellen. Die kleinste Zahl mit 8 Stellen ist 10 000 000 = 10⁷. Jede achtstellige Zahl ist also mindestens 10⁷; 10⁸ = 100 000 000 hat schon 9 Stellen und ist größer als jede achtstellige Zahl. Also ist n = 7."
    }
   },
   {
@@ -788,14 +777,14 @@
      "beschreibung": "Für jeden der drei Teile einen Faktor 10 gerechnet: 10 · 10 · 10"
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Sie wird um 3 größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die drei zusätzlichen Einsen der Hochzahlen zur Zahl addiert"
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Sie wird um 30 größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -814,12 +803,12 @@
     },
     "a": [
      "Sie wird 1 000-mal so groß.",
-     "Sie wird 10-mal so groß.",
      "Sie wird um 3 größer.",
-     "Sie wird um 30 größer."
+     "Sie wird um 30 größer.",
+     "Sie wird 10-mal so groß."
     ],
     "o": {
-     "index": 1
+     "index": 3
     },
     "w": "Eine Hochzahl mehr heißt ein Faktor 10 mehr: 7 · 10¹⁰ ist das Zehnfache von 7 · 10⁹, ebenso bei den anderen Teilen. Wird jeder Teil einer Summe zehnmal so groß, wird die ganze Summe zehnmal so groß. Jede Ziffer rückt eine Stelle nach links: aus 7 005 000 300 wird 70 050 003 000."
    }
@@ -851,14 +840,14 @@
      "beschreibung": "Gedacht, die Neuner füllen alle Stellen bis zur Einerstelle: 999 999"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Sie sind gleich groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gedacht, drei Neuner ergeben wie beim Bündeln schon die nächste Stufe"
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Die Summe ist größer als 10⁶.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -877,12 +866,12 @@
     },
     "a": [
      "10⁶ ist um 1 größer.",
+     "10⁶ ist um 1 000 größer.",
      "Sie sind gleich groß.",
-     "Die Summe ist größer als 10⁶.",
-     "10⁶ ist um 1 000 größer."
+     "Die Summe ist größer als 10⁶."
     ],
     "o": {
-     "index": 3
+     "index": 1
     },
     "w": "9 · 10⁵ + 9 · 10⁴ + 9 · 10³ = 900 000 + 90 000 + 9 000 = 999 000. Bis 10⁶ = 1 000 000 fehlen noch 1 000. Erst mit 9 · 10² + 9 · 10 + 9 · 1 dazu käme man auf 999 999, und mit 1 mehr auf 10⁶."
    }
@@ -908,24 +897,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Immer: 3 · 10² ist 300 und hat 2 Nullen.",
+     "antwort": "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Aus einem Beispiel verallgemeinert, bei dem die Zahl vorn keine Null hat"
+     "beschreibung": "Nicht nach einem Gegenbeispiel gesucht: Bei einer Zahl vorn, die auf 0 endet, kommen Nullen dazu"
+    },
+    {
+     "index": 1,
+     "antwort": "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 1 vor den Nullen von 10ⁿ als weitere Null gezählt"
     },
     {
      "index": 2,
-     "antwort": "Nie: 3 · 10² ist 3 000 und hat 3 Nullen.",
+     "antwort": "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Falsch ausgeschrieben (eine Null zu viel) und daraus „nie“ geschlossen"
-    },
-    {
-     "index": 3,
-     "antwort": "Wenn vorn die 1 steht, sonst nie: 1 · 10³ ist 1 000 und hat 3 Nullen.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Übersehen, dass es auch mit anderen Zahlen ohne Null klappt, z. B. 3 · 10² = 300"
+     "beschreibung": "Eine erfundene Bedingung; die Größe von n spielt keine Rolle, nur die Endnullen von □"
     }
    ],
    "aufgabe": {
@@ -936,18 +925,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, hat sie genau n Nullen.“ Für □ steht eine natürliche Zahl. Welche Antwort auf Lenas Aussage stimmt?"
+     "text": "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine natürliche Zahl, mindestens 1. Welche Antwort auf Lenas Aussage stimmt?"
     },
     "a": [
-     "Immer: 3 · 10² ist 300 und hat 2 Nullen.",
-     "Manchmal: 50 · 10³ ist 50 000 und hat 4 Nullen.",
-     "Nie: 3 · 10² ist 3 000 und hat 3 Nullen.",
-     "Wenn vorn die 1 steht, sonst nie: 1 · 10³ ist 1 000 und hat 3 Nullen."
+     "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
+     "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
+     "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □.",
+     "Das stimmt nicht immer: Endet □ selbst auf 0, endet die Zahl auf mehr als n Nullen."
     ],
     "o": {
-     "index": 1
+     "index": 3
     },
-    "w": "10ⁿ hat n Nullen. Hat die Zahl vorn selbst Nullen am Ende, kommen diese dazu: 50 · 10³ = 50 000 hat 1 + 3 = 4 Nullen. Ohne Null am Ende der Zahl vorn stimmt Lenas Satz, z. B. 3 · 10² = 300. Also gilt er manchmal, aber nicht immer."
+    "w": "10ⁿ ist eine 1 mit n Nullen, also endet □ · 10ⁿ auf die Endnullen von □ und dahinter n weitere Nullen. Hat □ keine Endnull (zum Beispiel 3), stimmt Lenas Satz; endet □ selbst auf 0 (zum Beispiel 50), sind es mehr als n Nullen: 50 · 10³ = 50 000. Also stimmt der Satz nicht immer."
    }
   },
   {
@@ -958,56 +947,60 @@
    "stufe": 3,
    "typ": "begruenden",
    "form": null,
-   "antwortform": "zahl",
+   "antwortform": "auswahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "falsche_basis_folgen",
-   "bauplan": "b",
+   "idee": "linear_gegen_verdoppeln",
+   "bauplan": "f",
    "schema": "nein",
-   "alt_kennung": null,
-   "abgrenzung": "Dort wird der Fehler benannt oder vorwärts gerechnet; hier wird die Folge der falschen Basis (Startzahl unter der Hochzahl) über die Zahl der Faktoren bestimmt. Nach B4 wird nach den überzähligen Faktoren gefragt, nicht mehr nach dem Verhältnis (46 656 : 1 458).",
+   "alt_kennung": "VT1A-022",
+   "abgrenzung": "Dort wird ein einzelnes Wachstum vorwärts gerechnet; hier werden zwei Wachstumsarten (gleichmäßiges Dazukommen, Verdoppeln) langfristig verglichen und begründet, warum B nach dem Überholen vorn bleibt. Frühere Fassung (VT1A-022, Zahlantwort 11) war durch eine Tabelle lösbar, darum umgebaut; „Kultur“ nach C3 durch „Schale“ ersetzt.",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "antwort": 6,
-     "rechnung": "6",
+     "index": 0,
+     "antwort": "A bleibt immer vorn, weil bei A jede Stunde mehr dazukommt als bei B.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Vergessen, dass auch in der richtigen Rechnung die Startzahl 2 einmal vorkommt"
+     "beschreibung": "Nur auf die ersten Stunden geschaut; nach 7 Stunden bekommt B in jeder Stunde mehr als 100 dazu"
     },
     {
-     "antwort": 1,
-     "rechnung": "1",
+     "index": 1,
+     "antwort": "A und B wechseln sich immer wieder mit der Führung ab.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, das Kind habe nur eine 2 zu viel"
+     "beschreibung": "Nicht gesehen, dass B danach jede Stunde um viel mehr als 100 wächst"
     },
     {
-     "antwort": 0,
-     "rechnung": "0",
+     "index": 2,
+     "antwort": "B kann A nicht einholen, kommt aber immer näher heran.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, 6⁶ und die richtige Rechnung enthielten gleich viele Zweier"
+     "beschreibung": "Verdoppeln wie gleichmäßiges Wachsen gedacht; B überholt A nach 11 Stunden"
     }
    ],
    "ersetzt_test": true,
-   "loesung_rechnung": "6 - 1",
    "aufgabe": {
     "l": "sach",
     "t": "anwenden",
     "p": "test",
     "s": 3,
     "g": "begruenden",
-    "y": "zahl",
+    "y": "auswahl",
     "f": {
-     "text": "Eine Pflanze hat am Anfang 2 Blätter und verdreifacht jeden Tag ihre Blätterzahl. Ein Kind will die Blätterzahl nach 6 Tagen ausrechnen und schreibt 6⁶, weil 2 · 3 = 6 ist. Wie viele Faktoren 2 stehen in der Rechnung des Kindes mehr als in der richtigen Rechnung 2 · 3 · 3 · 3 · 3 · 3 · 3?"
+     "text": "In Schale A sind am Anfang 100 Bakterien, und jede Stunde kommen 100 dazu. In Schale B ist am Anfang 1 Bakterium, und ihre Zahl verdoppelt sich jede Stunde. Welche Aussage über die beiden Schalen stimmt?"
     },
+    "a": [
+     "A bleibt immer vorn, weil bei A jede Stunde mehr dazukommt als bei B.",
+     "A und B wechseln sich immer wieder mit der Führung ab.",
+     "B kann A nicht einholen, kommt aber immer näher heran.",
+     "B überholt A irgendwann, und A kann danach nicht mehr aufholen."
+    ],
     "o": {
-     "wert": 5
+     "index": 3
     },
-    "c": "6 - 1",
-    "w": "Richtig ist 2 · 3 · 3 · 3 · 3 · 3 · 3 = 2 · 3⁶: einmal die 2 (die Startzahl) und sechsmal die 3. Das Kind rechnet 6⁶ = (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3): sechsmal die 2 und sechsmal die 3. Es hat also 6 − 1 = 5 Faktoren 2 zu viel; sein Ergebnis ist 2 · 2 · 2 · 2 · 2 = 32-mal zu groß."
+    "w": "Am Anfang ist A weit vorn. B wächst aber jede Stunde um so viel, wie es gerade hat. Sobald B mehr als 100 Bakterien hat (nach 7 Stunden sind es 128), wächst B in jeder Stunde mehr als A. Nach 10 Stunden hat A 1 100 und B 1 024, nach 11 Stunden hat A 1 200 und B 2 048: B ist vorn. Danach wächst B jede Stunde um mehr als 2 000, A nur um 100, also kann A nicht wieder aufholen."
    }
   },
   {
@@ -1137,6 +1130,65 @@
    "thema": "zahlen.potenzen_basis",
    "lernkarte": "sach",
    "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "falsche_basis_folgen",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird der Fehler benannt oder vorwärts gerechnet; hier wird die Folge der falschen Basis (Startzahl unter der Hochzahl) über die Zahl der Faktoren bestimmt. Nach B4 wird nach den überzähligen Faktoren gefragt, nicht mehr nach dem Verhältnis (46 656 : 1 458).",
+   "regel": "rr.potenz",
+   "regel_name": "Potenzen",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Vergessen, dass auch in der richtigen Rechnung die Startzahl 2 einmal vorkommt"
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, das Kind habe nur eine 2 zu viel"
+    },
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, 6⁶ und die richtige Rechnung enthielten gleich viele Zweier"
+    }
+   ],
+   "loesung_rechnung": "6 - 1",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Pflanze hat am Anfang 2 Blätter und verdreifacht jeden Tag ihre Blätterzahl. Ein Kind will die Blätterzahl nach 6 Tagen ausrechnen und schreibt 6⁶, weil 2 · 3 = 6 ist. Wie viele Faktoren 2 stehen in der Rechnung des Kindes mehr als in der richtigen Rechnung 2 · 3 · 3 · 3 · 3 · 3 · 3?"
+    },
+    "o": {
+     "wert": 5
+    },
+    "c": "6 - 1",
+    "w": "Richtig ist 2 · 3 · 3 · 3 · 3 · 3 · 3 = 2 · 3⁶: einmal die 2 (die Startzahl) und sechsmal die 3. Das Kind rechnet 6⁶ = (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3) · (2 · 3): sechsmal die 2 und sechsmal die 3. Es hat also 6 − 1 = 5 Faktoren 2 zu viel; sein Ergebnis ist 2 · 2 · 2 · 2 · 2 = 32-mal zu groß."
+   }
+  },
+  {
+   "kennung": "VT1A-020",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "sach",
+   "pool": "sicherung",
    "stufe": 2,
    "typ": "mehrschritt",
    "form": "zwei_wege",
@@ -1189,69 +1241,6 @@
     },
     "c": "10 // 5",
     "w": "Nach 20 Tagen hat A genau 5 · 3²⁰ Mitglieder und B genau 10 · 3²⁰. Beide werden mit demselben Faktor 3²⁰ malgenommen. Deshalb bleibt das Verhältnis wie am Anfang: 10 : 5 = 2. Man muss 3²⁰ (fast 3,5 Milliarden) dafür nicht ausrechnen."
-   }
-  },
-  {
-   "kennung": "VT1A-020",
-   "thema": "zahlen.potenzen_basis",
-   "lernkarte": "sach",
-   "pool": "sicherung",
-   "stufe": 3,
-   "typ": "begruenden",
-   "form": null,
-   "antwortform": "auswahl",
-   "zaehlt": "ja",
-   "lehrplan": "M5 3",
-   "idee": "linear_gegen_verdoppeln",
-   "bauplan": "f",
-   "schema": "nein",
-   "alt_kennung": "VT1A-022",
-   "abgrenzung": "Dort wird ein einzelnes Wachstum vorwärts gerechnet; hier werden zwei Wachstumsarten (gleichmäßiges Dazukommen, Verdoppeln) langfristig verglichen und begründet, warum B nach dem Überholen vorn bleibt. Frühere Fassung (VT1A-022, Zahlantwort 11) war durch eine Tabelle lösbar, darum umgebaut; „Kultur“ nach C3 durch „Schale“ ersetzt.",
-   "regel": "rr.potenz",
-   "regel_name": "Potenzen",
-   "fehlbilder": [
-    {
-     "index": 0,
-     "antwort": "A bleibt immer vorn, weil A mit viel mehr Bakterien anfängt.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Nur auf den Anfang geschaut; nach 11 Stunden hat B 2 048, A nur 1 200"
-    },
-    {
-     "index": 1,
-     "antwort": "B überholt A, aber danach holt A wieder auf.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Nicht gesehen, dass B danach jede Stunde um viel mehr als 100 wächst"
-    },
-    {
-     "index": 3,
-     "antwort": "B holt A nie ganz ein, kommt aber immer näher heran.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Verdoppeln wie gleichmäßiges Wachsen gedacht; B überholt A nach 11 Stunden"
-    }
-   ],
-   "aufgabe": {
-    "l": "sach",
-    "t": "anwenden",
-    "p": "sicherung",
-    "s": 3,
-    "g": "begruenden",
-    "y": "auswahl",
-    "f": {
-     "text": "In Schale A sind am Anfang 100 Bakterien, und jede Stunde kommen 100 dazu. In Schale B ist am Anfang 1 Bakterium, und ihre Zahl verdoppelt sich jede Stunde. Welche Aussage über die beiden Schalen stimmt?"
-    },
-    "a": [
-     "A bleibt immer vorn, weil A mit viel mehr Bakterien anfängt.",
-     "B überholt A, aber danach holt A wieder auf.",
-     "B überholt A irgendwann und bleibt danach immer vorn.",
-     "B holt A nie ganz ein, kommt aber immer näher heran."
-    ],
-    "o": {
-     "index": 2
-    },
-    "w": "Am Anfang ist A weit vorn. B wächst aber jede Stunde um so viel, wie es gerade hat. Sobald B mehr als 100 Bakterien hat (nach 7 Stunden sind es 128), wächst B in jeder Stunde mehr als A. Nach 10 Stunden hat A 1 100 und B 1 024, nach 11 Stunden hat A 1 200 und B 2 048: B ist vorn. Danach wächst B jede Stunde um mehr als 2 000, A nur um 100, also kann A nicht wieder aufholen."
    }
   }
  ]

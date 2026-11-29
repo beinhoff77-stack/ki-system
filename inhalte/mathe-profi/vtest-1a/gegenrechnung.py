@@ -70,7 +70,7 @@ def erste(f, bis=100000, ab=0):
 
 # ═════════ zahlen.potenzen_basis ═════════
 # schreibweise
-wahl_genau("001", lambda o: term(o) != 2 ** 20)
+wahl_genau("004", lambda o: term(o) != 2 ** 20)
 wahl("002", "Sie ist immer ungerade", all(b ** n % 2 == 1 for b in range(1, 50, 2) for n in range(1, 15)) and 3 ** 2 % 2 == 1)
 def wert_003(o):
     z = [int(x) for x in re.findall(r"\d+", o)]
@@ -79,7 +79,7 @@ def wert_003(o):
 
 wahl_genau("003", lambda o: wert_003(o) == 3 * 3 ** 12)
 gleich_oder_kleiner = [(a, b) for a in range(2, 30) for b in range(2, 30) if a ** b <= a * b]
-wahl("004", "Fast immer: Bei 2²", gleich_oder_kleiner == [(2, 2)])
+wahl("001", "Fast immer: Bei 2²", gleich_oder_kleiner == [(2, 2)])
 wahl("005", "In 4 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4", 4 * 4 * 4 == 4 ** 3)
 # quadrat
 zahl("006", next(n * n for n in range(1, 200) if (n + 2) * (n + 2) - n * n == 44))
@@ -92,28 +92,28 @@ wahl("010", "Die Anzahl ist immer gerade", all(x % 2 == 0 for x in anzahlen) and
 # zehner
 zahl("011", erste(lambda x: x * 10 ** 8 > 7 * 10 ** 11, 10 ** 6, 1))
 acht = [z for z in (10 ** 7, 10 ** 7 + 1, 54321098, 10 ** 8 - 1, 10 ** 8) if len(str(z)) == 8]
-wahl("012", "Sie ist mindestens 10⁷ und kleiner als 10⁸", all(10 ** 7 <= z < 10 ** 8 for z in acht) and 10 ** 7 in acht and 10 ** 8 not in acht and len(str(95000000)) == 8)
+zahl("012", max(n for n in range(0, 20) if all(z >= 10 ** n for z in (10 ** 7, 54321098, 10 ** 8 - 1))))
 vorher = 7 * 10 ** 9 + 5 * 10 ** 6 + 3 * 10 ** 2
 nachher = 7 * 10 ** 10 + 5 * 10 ** 7 + 3 * 10 ** 3
 wahl("013", "Sie wird 10-mal so groß", nachher == 10 * vorher)
 wahl("014", "10⁶ ist um 1 000 größer", 10 ** 6 - (9 * 10 ** 5 + 9 * 10 ** 4 + 9 * 10 ** 3) == 1000)
 nullen = lambda z: len(str(z)) - len(str(z).rstrip("0"))
-wahl("015", "Manchmal", nullen(50 * 10 ** 3) == 4 != 3 and nullen(3 * 10 ** 2) == 2)
+wahl("015", "Das stimmt nicht immer: Endet □ selbst auf 0", nullen(50 * 10 ** 3) == 4 != 3 and nullen(3 * 10 ** 2) == 2 and nullen(105 * 10 ** 2) == 2)
 # sach
 zweier = lambda z: next(k for k in range(60) if z % 2 ** (k + 1))      # Zahl der Faktoren 2
-zahl("016", zweier(6 ** 6) - zweier(2 * 3 ** 6))
+zahl("019", zweier(6 ** 6) - zweier(2 * 3 ** 6))
 zahl("017", len({96 // 2 ** n for n in range(1, 10) if 96 % 2 ** n == 0}))
 wahl("018", "Ein Stapel hat am Anfang 3 Blätter. Er wird 5-mal hintereinander verdoppelt", 3 * 2 ** 5 == 96 and 5 * 2 ** 3 != 96)
 a_, b_ = 5, 10
 for _ in range(20):
     a_, b_ = 3 * a_, 3 * b_
-zahl("019", F(b_, a_))
+zahl("020", F(b_, a_))
 A_, B_, vorn = 100, 1, []
 for _ in range(80):
     A_, B_ = A_ + 100, B_ * 2
     vorn.append(B_ > A_)
 erst = vorn.index(True)
-wahl("020", "B überholt A irgendwann und bleibt danach immer vorn", all(vorn[erst:]) and not any(vorn[:erst]))
+wahl("016", "B überholt A irgendwann, und A kann danach nicht mehr aufholen", all(vorn[erst:]) and not any(vorn[:erst]))
 
 # ═════════ zahlen.rechengesetze ═════════
 # klammern
@@ -121,7 +121,9 @@ unterschiede = {(z - 4800 + 650) - (z - (4800 + 650)) for z in range(10001, 3000
 assert len(unterschiede) == 1
 zahl("021", unterschiede.pop())
 ohne_klammern = lambda t: term(t.replace("(", "").replace(")", ""))   # Regel des Kindes: Klammern weglassen
-assert [ohne_klammern(t) for t in ("3 · (4 + 5)", "(8 − 2) · 3", "2 · (10 − 4)")] == [17, 2, 16]
+assert [ohne_klammern(t) for t in ("3 · (4 + 5)", "(8 − 2) · 3", "(2 + 3) · (4 + 1)")] == [17, 2, 15]
+nur_erste = lambda t: term(t.replace("(", "", 1).replace(")", "", 1))   # andere Regel: nur das erste Klammerpaar weglassen
+assert nur_erste("(2 + 3) · (4 + 1)") != 15                            # durch das Beispiel mit zwei Klammerpaaren ausgeschlossen
 zahl("022", ohne_klammern("(6 + 4) · (5 − 3)") - term("(6 + 4) · (5 − 3)"))
 wahl_genau("023", lambda o: term(o) == 50 - 3 * (9 - 2))
 ketten_gleich = {"Plus": all((a + b) + c == a + (b + c) for a in range(1, 20) for b in range(1, 20) for c in range(1, 20)),
@@ -134,9 +136,8 @@ assert len(zuwachs) == 1
 zahl("025", zuwachs.pop())
 # termaufbau
 alt_, neu_ = F(136 * 89 + 64 * 112 - 20, 4), F(136 * 89 + 64 * 112 - 36, 4)
-wahl("026", "Er wird um 4 kleiner", alt_ - neu_ == 4 and neu_.denominator == 1)
-passend = [n for n, w in (("①", 30 - 6 - 4), ("②", 30 - (6 + 4)), ("③", 30 - 6 + 4), ("④", 30 - (6 - 4))) if w == 30 - 6 - 4]
-wahl("027", "Genau ① und ②", passend == ["①", "②"])
+wahl("029", "Er wird um 4 kleiner", alt_ - neu_ == 4 and neu_.denominator == 1)
+zahl("027", sum(1 for w in (30 - 6 - 4, 30 - (6 + 4), 30 - 6 + 4, 30 - (6 - 4)) if w == 30 - 6 - 4))
 
 
 def letzter_schritt(t):
@@ -161,33 +162,28 @@ beispiele = {"4 + 6 · 2": "Produkt", "12 : 3 − 1": "Differenz", "20 − (5 + 
 rechts = lambda t: namen[[z for z in t if z in namen][-1]]
 links = lambda t: namen[[z for z in t if z in namen][0]]
 zuletzt = lambda t: namen[letzter_schritt(t)]
-wahl("029", "Es benennt den Term nach dem Rechenzeichen, das ganz rechts",
+wahl("030", "Es benennt den Term nach dem Rechenzeichen, das ganz rechts",
      all(rechts(t) == n for t, n in beispiele.items()) and not all(links(t) == n for t, n in beispiele.items()) and not all(zuletzt(t) == n for t, n in beispiele.items()))
-wahl("030", "Setzt man den ganzen Term in eine Klammer", all(namen[letzter_schritt("(" + t + ") · 2")] == "Produkt" for t in ("20 − 5 + 3", "7 + 3 · 5", "8 : 2", "4 · 6 − 1"))
+wahl("026", "Setzt man den ganzen Term in eine Klammer", all(namen[letzter_schritt("(" + t + ") · 2")] == "Produkt" for t in ("20 − 5 + 3", "7 + 3 · 5", "8 : 2", "4 · 6 − 1"))
      and namen[letzter_schritt("2 · 3 + 4")] == "Summe" and namen[letzter_schritt("7 + 3 · 5")] == "Summe")
 # vorteil
 paare = [(a, 200 // a) for a in range(6, 201) if 200 % a == 0 and a < 200 // a and 200 // a > 5 and a % 10 and (200 // a) % 10]
 assert len(paare) == 1 and 4600 // 23 == 200
 zahl("031", paare[0][1])
-wahl("032", "Sie sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
+wahl("032", "Die Produkte sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
 zahl("033", (748362 - 199997) - (748362 - 200000 - 3))
-wahl("034", "Die Zahlen nehmen ihre Rechenzeichen mit", 763 - 289 + 237 == 763 + 237 - 289 != 763 - 237 + 289)
+wahl("034", "Die Zahlen nehmen ihre Rechenzeichen mit", 845 - 367 + 155 == 845 + 155 - 367 != 845 - 155 + 367)
 zahl("035", F(4368 * 75, 1456 * 25))
 # verteilen
-def fehlt_036(o):
-    teile = [term(t) for t in re.findall(r"\d+ · \d+", o)]
-    return 300 * 40 + 68 * 7 + sum(teile) == 368 * 47
-
-
-wahl_genau("036", fehlt_036)
+wahl("036", "Es ist zu klein, weil die Teilrechtecke 300 mal 7 und 68 mal 40 fehlen", 300 * 40 + 68 * 7 + 300 * 7 + 68 * 40 == 368 * 47 and 300 * 40 + 68 * 7 < 368 * 47)
 zahl("037", 2347 * 89 - 2347 * 86)
-wahl("038", "Erst werden alle vier Eis bezahlt, danach alle vier Getränke", 4 * 2 + 4 * 3 == 4 * (2 + 3))
+wahl("038", "4 · 2 + 4 · 3", 4 * 2 + 4 * 3 == 4 * (2 + 3))
 verteilt_produkt = lambda a, b, c: a * b * a * c                     # Regel des Kindes: a · (b · c) = a · b · a · c
 assert (verteilt_produkt(2, 3, 5), verteilt_produkt(3, 2, 4)) == (60, 72)
 wahl("039", "Es ist □-mal so groß", all(F(verteilt_produkt(a, 2, 7), a * 2 * 7) == a for a in range(1, 100)))
 wahl("040", "Er wird dreimal so groß", all(3 * h * b1 + 3 * h * b2 == 3 * (h * b1 + h * b2) for h in range(1, 9) for b1 in range(1, 9) for b2 in range(1, 9)))
 # umkehraufgabe_mal
-zahl("041", sum(1 for a in range(1, 13) if any(a * x == 36 for x in range(1, 37))))
+zahl("044", sum(1 for a in range(1, 13) if any(a * x == 36 for x in range(1, 37))))
 def gilt_042(o, x, q):
     l, rr = o.replace("□", str(q)).replace("x", str(x)).split("=")
     return term(l) == term(rr)
@@ -196,13 +192,13 @@ def gilt_042(o, x, q):
 wahl_genau("042", lambda o: all(gilt_042(o, x, 8 * x) for x in range(1, 30)))
 wahl("043", "48 Murmeln werden gleichmäßig verteilt", 48 // 8 == 6 and 48 % 8 == 0)
 loes = {a: 360 // a for a in range(1, 361) if 360 % a == 0}
-wahl("044", "Sie wird zu einem Drittel", all(loes[a] == 3 * loes[3 * a] for a in loes if 3 * a in loes))
+wahl("045", "Sie wird zu einem Drittel", all(loes[a] == 3 * loes[3 * a] for a in loes if 3 * a in loes))
 
 
 mal_immer = all(b % a == 0 for a in range(1, 20) for b in range(1, 20))
 geteilt_immer = all((a * b) % a == 0 and (a * b) // a == b for a in range(1, 20) for b in range(1, 20))
 ausnahmen = {a for a in range(1, 40) for b in range(1, 300) if b % a == 0 and not b // a < b}
-wahl("045", "Bei a = 1 ist x so groß wie b, bei jedem größeren a ist x kleiner", ausnahmen == {1})
+wahl("041", "Bei a = 1 ist x so groß wie b, bei jedem größeren a ist x kleiner", ausnahmen == {1})
 # ueberschlag
 fragen = {"Reichen 500 € für 26 Karten zu je 19 €?": (26, 19, 500), "Reichen 100 € für 4 Spiele zu je 19 €?": (4, 19, 100),
           "Passen 6 Kisten zu je 38 kg auf einen Wagen für 300 kg?": (6, 38, 300), "Reichen 400 Plätze für 9 Klassen mit je 27 Kindern?": (9, 27, 400)}
@@ -225,7 +221,7 @@ while rest > 0:
     rest -= 52
 wahl("052", "Wie viele Busse werden gebraucht", busse == 4 and 189 // 52 == 3 and 189 % 52 == 33)
 unt = {(8 * h + 8 * 3) - (8 * (h + 1) + 8 * 1) for h in range(1, 500)}
-wahl("053", "Mia zahlt 8 € mehr", unt == {8})
+wahl("053", "Mia bezahlt 8 € mehr als Tom", unt == {8})
 wahl("054", "Mias Ergebnis ist immer um 6 größer", {(x + 6) * 2 - (2 * x + 6) for x in range(1, 2000)} == {6})
 wahl("055", "4 · x + 12 − 4 = 108", erste(lambda x: 4 * x + 12 - 4 == 108, 1000, 1) == 25)
 

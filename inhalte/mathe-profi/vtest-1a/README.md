@@ -1,6 +1,6 @@
 # Runde VT1A: Verstehens-Aufgaben für Tests, Klasse 5
 
-Stand 29.11.2026 (nach Vorprüfung W1, 2. Durchgang; siehe `korrektur-nach-vorpruefung-w1-2.md`). Nichts davon ist eingespielt; es sind nur Inhalte in `inhalte/mathe-profi/vtest-1a/`.
+Stand 29.11.2026 (nach Gegenprüfung, Urteil 1233; siehe `korrektur-nach-gegenpruefung-2.md`). Nichts davon ist eingespielt; es sind nur Inhalte in `inhalte/mathe-profi/vtest-1a/`.
 
 **55 Aufgaben** in zwei Einheiten (11 von 21 Lernzielen: `zahlen.potenzen_basis` 4 von 7, `zahlen.rechengesetze` 7 von 14). Je Lernziel **1 Test-Aufgabe** (`ersetzt_test`), **2 Korrektur-** und **2 Sicherungs-Aufgaben** (Entscheidung des Nutzers; vorher 1/3/3). Kennungen `VT1A-001` bis `VT1A-055`.
 
@@ -23,7 +23,11 @@ Aufrufe vom Wurzelordner: `python3 -I inhalte/mathe-profi/vtest-1a/bauen.py`, `p
 ## Maßstab und feste Prüfungen in `bauen.py`
 
 - je Lernziel genau 1/2/2; Korrektur Stufe 2, Sicherung Stufe 2 und 3, Test Stufe 3
-- höchstens eine Schema-Aufgabe je Lernziel, der Test ist keine; Schema = durch ein bekanntes Verfahren oder bloßes Ausrechnen lösbar, auch als Zahlenvergleich, Fehler-Detektiv oder Auswahl durch Ausrechnen der Optionen, im Zweifel ja (Urteil von Hand, Feld `schema`)
+- höchstens eine Schema-Aufgabe je Lernziel, der Test ist keine (Feld `schema`, Urteil von Hand). Maßstab (Entscheidung des Nutzers vom 29.11., seit Urteil 1233):
+  - Schema ist eine Aufgabe, die ein geübtes Verfahren abfragt (ausrechnen, umformen, runden, umrechnen, in eine Formel einsetzen), ein Übungsformat des Bestands nachbaut, deren Text den Lösungsweg vorgibt oder deren Optionen ausgerechnete Werte sind, sodass Ausrechnen der direkte Weg ist.
+  - Kein Schema-Grund ist, dass man die bewertete Antwort notfalls mit einem selbst gewählten Beispiel, durch Einsetzen oder Probieren finden kann – entscheidend ist, dass der naheliegende, schnelle Weg die Einsicht ist.
+  - Gleichartige Aufgaben mit anderen Zahlen oder anderem Zusammenhang dürfen vorkommen, auch gegenüber dem Übungsbestand; verboten ist nur die wörtliche oder zahlengleiche Wiederholung.
+  - Weiter Pflicht: eindeutig (Grundmengen genannt), genau eine richtige Option, kein Ablenker mit richtigem Anfangsurteil, richtigem Teilurteil, wahrer Teilklausel oder wahrem Einzelbeispiel als Begründung, keine austauschbaren Ablenker; Test = anspruchsvollste Aufgabe des Lernziels; für ein gutes Kind in 2–4 Minuten lösbar.
 - mindestens 4 Denkfiguren (`idee`) je Lernziel, keine doppelt im selben Pool (erreicht: überall 5)
 - Auswahl: genau eine richtige Option; jedes Urteil höchstens einmal je Aufgabe; kein Zwillings-Paar (gleicher Anfang aus 5 Wörtern oder nur ein Wort anders), das als einziges Paar die richtige Option enthält; kein Merkmal nur in der richtigen Option (=, ·, darf/muss/man, denn/weil, Nebensatz, Sammelwort, Absolutwort, Verneinung, kleiner/größer); Merkmale global gleich verteilt; Länge, Lage und Anfangswörter geprüft
 - Fehlbilder: jede Zahl-Fehlantwort mit Rechnung, die genau sie ergibt; Zahlen der Beschreibung stammen aus Text oder Rechnung; zu jeder falschen Option eine Beschreibung der Fehlvorstellung
@@ -50,7 +54,7 @@ Gesamt: 34 Auswahl, 21 Zahl; Stufe 2: 33, Stufe 3: 22; 11 Schema-Aufgaben (je Le
 
 ## Ehrlich: Zweifel und Grenzen
 
-1. **Pool-Meldung.** `tools/vtest_pruefen.py` verlangt 3 Sicherungs-Aufgaben und meldet je Lernziel „2 sicherung-Aufgaben, Soll 3“ (11 Fehlerzeilen). Das ist mit der Entscheidung 1/2/2 erwartet; `bauen.py` lässt genau diese Meldungen zu und bricht bei jeder anderen ab. Vor dem Einspielen muss `mengen.sicherung` in `vtest-1/auswahl.json` (oder das Werkzeug) angepasst werden – das habe ich nicht getan (nicht mein Ordner).
+1. **Pool-Meldung.** Seit `lernen-app` die Mindestmenge Sicherung auf 2 gesetzt hat, meldet `tools/vtest_pruefen.py` keine Fehler mehr; `bauen.py` lässt zur Sicherheit auch die alte Meldung „2 statt 3“ zu.
 2. **Schema-Urteile sind von Hand;** maßgeblich ist die Zählung der Vorprüfung W1-2 (033 und 038 jetzt Schema). Nach dem 3. Durchgang (`korrektur-nach-vorpruefung-w1-3.md`) haben alle Ersatzaufgaben eine Zeile „warum kein Schema“. Grenzfälle mit beliebiger Zahl, die der Prüfer gelten lässt: 021, 025, 039, 053.
 3. **Typ-Etiketten.** Korrektur muss Stufe 2 sein; Fehlvorstellungs-Aufgaben (Bauplan b) in der Korrektur tragen deshalb `umkehr` (von den Ergebnissen zurück auf die Regel), Vergleiche `mehrschritt` mit `zwei_wege`. Der Bauplan steht im Feld `bauplan`.
 4. **Kinderregel-Form** (B1) nur noch in 022, 029, 039, 047, jeweils anders gefragt (Unterschied zum richtigen Ergebnis, Regel wählen, Wirkung der Regel für jede Zahl □, größte Abweichung); keine Zahlaufgabe hat mehr einen falschen Wert als Lösung. Fehlvorstellungs-Aufgaben ohne Kinderregel-Form: 016, 036.

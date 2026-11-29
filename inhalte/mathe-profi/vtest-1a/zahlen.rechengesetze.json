@@ -122,13 +122,13 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Ein Kind rechnet Terme mit Klammern immer nach derselben falschen Regel: 3 · (4 + 5) ergibt bei ihm 17, (8 − 2) · 3 ergibt 2, und 2 · (10 − 4) ergibt 16. Um wie viel ist das Ergebnis, das es mit seiner Regel für (6 + 4) · (5 − 3) erhält, größer als das richtige Ergebnis?"
+     "text": "Ein Kind rechnet Terme mit Klammern immer nach derselben falschen Regel: 3 · (4 + 5) ergibt bei ihm 17, (8 − 2) · 3 ergibt 2, und (2 + 3) · (4 + 1) ergibt 15. Um wie viel ist das Ergebnis, das es mit seiner Regel für (6 + 4) · (5 − 3) erhält, größer als das richtige Ergebnis?"
     },
     "o": {
      "wert": 3
     },
     "c": "(6 + 4 * 5 - 3) - (6 + 4) * (5 - 3)",
-    "w": "Das Kind lässt die Klammern weg und rechnet Punkt vor Strich: 3 · 4 + 5 = 17, 8 − 2 · 3 = 2, 2 · 10 − 4 = 16. Bei (6 + 4) · (5 − 3) rechnet es also 6 + 4 · 5 − 3 = 23. Richtig ist 10 · 2 = 20. Das Ergebnis des Kindes ist um 23 − 20 = 3 größer."
+    "w": "Das Kind lässt alle Klammern weg und rechnet Punkt vor Strich: 3 · 4 + 5 = 17, 8 − 2 · 3 = 2, 2 + 3 · 4 + 1 = 15 (beide Klammerpaare weggelassen). Bei (6 + 4) · (5 − 3) rechnet es also 6 + 4 · 5 − 3 = 23. Richtig ist 10 · 2 = 20. Das Ergebnis des Kindes ist um 23 − 20 = 3 größer."
    }
   },
   {
@@ -151,7 +151,7 @@
    "regel_name": "Reihenfolge beim Rechnen",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "50 − 3 · 9 − 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -183,13 +183,13 @@
      "text": "Mia hat 50 €. Sie kauft 3 Bücher zu je 9 €. Für jedes Buch bekommt sie 2 € Rabatt. Welcher Term gibt an, wie viel Geld ihr danach bleibt?"
     },
     "a": [
-     "50 − 3 · 9 − 2",
      "50 − 3 · (9 − 2)",
+     "50 − 3 · 9 − 2",
      "50 − 3 · 9 + 2",
      "50 − 3 · (9 + 2)"
     ],
     "o": {
-     "index": 1
+     "index": 0
     },
     "w": "Ein Buch kostet nach dem Rabatt 9 € − 2 € = 7 €. Drei Bücher kosten 3 · (9 − 2) = 21 €. Es bleiben 50 − 3 · (9 − 2) = 50 − 21 = 29 €. Die Klammer ist nötig, weil der Rabatt bei jedem Buch abgezogen wird."
    }
@@ -322,260 +322,7 @@
    "lernkarte": "termaufbau",
    "pool": "test",
    "stufe": 3,
-   "typ": "transfer",
-   "form": null,
-   "antwortform": "auswahl",
-   "zaehlt": "ja",
-   "lehrplan": "M5 3",
-   "idee": "aenderungswirkung_im_term",
-   "bauplan": "e",
-   "schema": "nein",
-   "alt_kennung": "VT1A-042",
-   "abgrenzung": "Dort wird ein Term aufgestellt oder ausgerechnet; hier wird die Wirkung einer Änderung über den Aufbau (Differenz im Dividenden) bestimmt. Gegenüber der früheren Fassung große Zahlen, damit Ausrechnen nicht lohnt.",
-   "regel": "rr.reihenfolge",
-   "regel_name": "Reihenfolge beim Rechnen",
-   "fehlbilder": [
-    {
-     "index": 0,
-     "antwort": "Er wird um 16 kleiner, denn der Rabatt wird um 16 € größer als vorher.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Das Teilen durch 4 vergessen"
-    },
-    {
-     "index": 1,
-     "antwort": "Er wird um 36 kleiner, denn jetzt werden 36 € statt 20 € abgezogen.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Den neuen Rabatt statt der Änderung genommen"
-    },
-    {
-     "index": 3,
-     "antwort": "Er wird um 9 kleiner, denn der neue Rabatt 36 wird durch 4 geteilt.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Nur den neuen Rabatt durch 4 geteilt statt die Änderung"
-    }
-   ],
-   "ersetzt_test": true,
-   "aufgabe": {
-    "l": "termaufbau",
-    "t": "terme",
-    "p": "test",
-    "s": 3,
-    "g": "transfer",
-    "y": "auswahl",
-    "f": {
-     "text": "Im Term (136 · 89 + 64 · 112 − 20) : 4 steht die 20 für einen Rabatt in Euro. Der Rabatt wird auf 36 € erhöht, sonst bleibt alles gleich. Wie verändert sich der Wert des Terms?"
-    },
-    "a": [
-     "Er wird um 16 kleiner, denn der Rabatt wird um 16 € größer als vorher.",
-     "Er wird um 36 kleiner, denn jetzt werden 36 € statt 20 € abgezogen.",
-     "Er wird um 4 kleiner, denn 16 € mehr Rabatt werden durch 4 geteilt.",
-     "Er wird um 9 kleiner, denn der neue Rabatt 36 wird durch 4 geteilt."
-    ],
-    "o": {
-     "index": 2
-    },
-    "w": "Der Rabatt wird um 36 − 20 = 16 € größer. Diese 16 werden zusätzlich abgezogen, bevor durch 4 geteilt wird. Also wird der Wert um 16 : 4 = 4 kleiner. Probe: (12 104 + 7 168 − 20) : 4 = 4 813 und (12 104 + 7 168 − 36) : 4 = 4 809."
-   }
-  },
-  {
-   "kennung": "VT1A-027",
-   "thema": "zahlen.rechengesetze",
-   "lernkarte": "termaufbau",
-   "pool": "korrektur",
-   "stufe": 2,
-   "typ": "darstellung",
-   "form": null,
-   "antwortform": "auswahl",
-   "zaehlt": "ja",
-   "lehrplan": "M5 3",
-   "idee": "mehrere_terme_zur_geschichte",
-   "bauplan": "d",
-   "schema": "ja",
-   "alt_kennung": "VT1A-036",
-   "abgrenzung": "Dort passt genau ein Term; hier passen zwei gleichwertige Terme, und die Ablenker sind Klammer- und Zeichenfehler. Weil man die vier Werte ausrechnen und mit der Geschichte vergleichen kann, zähle ich die Aufgabe im Zweifel als Schema.",
-   "regel": "rr.reihenfolge",
-   "regel_name": "Reihenfolge beim Rechnen",
-   "fehlbilder": [
-    {
-     "index": 0,
-     "antwort": "Genau ②: Nur bei ② fasst eine Klammer beide Haltestellen zusammen.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Nur den Term mit Klammer für richtig gehalten (① ergibt ebenfalls 20)"
-    },
-    {
-     "index": 1,
-     "antwort": "Genau ① und ③: Bei ③ steht die 4 wie in der Geschichte am Schluss.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Das Minus vor der 4 übersehen (③ ergibt 28)"
-    },
-    {
-     "index": 3,
-     "antwort": "Genau ② und ④: Bei beiden fasst eine Klammer die Haltestellen zusammen.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Übersehen, dass ④ nur 6 − 4 = 2 Kinder abzieht (④ ergibt 28)"
-    }
-   ],
-   "aufgabe": {
-    "l": "termaufbau",
-    "t": "terme",
-    "p": "korrektur",
-    "s": 2,
-    "g": "darstellung",
-    "y": "auswahl",
-    "f": {
-     "text": "Eine Geschichte: „Im Bus sitzen 30 Kinder. An der ersten Haltestelle steigen 6 Kinder aus, an der zweiten steigen 4 Kinder aus.“ Vier Terme stehen zur Wahl: ① 30 − 6 − 4  ② 30 − (6 + 4)  ③ 30 − 6 + 4  ④ 30 − (6 − 4). Welche Terme passen zur Geschichte?"
-    },
-    "a": [
-     "Genau ②: Nur bei ② fasst eine Klammer beide Haltestellen zusammen.",
-     "Genau ① und ③: Bei ③ steht die 4 wie in der Geschichte am Schluss.",
-     "Genau ① und ②: Beide ziehen nacheinander oder zusammen 6 und 4 Kinder ab.",
-     "Genau ② und ④: Bei beiden fasst eine Klammer die Haltestellen zusammen."
-    ],
-    "o": {
-     "index": 2
-    },
-    "w": "Insgesamt steigen 6 + 4 = 10 Kinder aus, im Bus bleiben 30 − 10 = 20 Kinder. Term ① zieht nacheinander 6 und 4 ab: 24, dann 20. Term ② zieht 6 + 4 = 10 auf einmal ab: 20. Term ③ addiert die 4 und ergibt 28, Term ④ zieht nur 6 − 4 = 2 ab und ergibt ebenfalls 28."
-   }
-  },
-  {
-   "kennung": "VT1A-028",
-   "thema": "zahlen.rechengesetze",
-   "lernkarte": "termaufbau",
-   "pool": "korrektur",
-   "stufe": 2,
-   "typ": "umkehr",
-   "form": "umkehren",
-   "antwortform": "auswahl",
-   "zaehlt": "ja",
-   "lehrplan": "M5 3",
-   "idee": "termart_herstellen",
-   "bauplan": "c",
-   "schema": "nein",
-   "alt_kennung": null,
-   "abgrenzung": "Dort wird die Art eines gegebenen Terms erkannt; hier wird rückwärts vom Ziel (Produkt) zur nötigen Änderung gedacht, die Ablenker sind Verwechslungen von Malzeichen, Punktrechnung und letztem Schritt.",
-   "regel": "rr.reihenfolge",
-   "regel_name": "Reihenfolge beim Rechnen",
-   "fehlbilder": [
-    {
-     "index": 1,
-     "antwort": "Das + durch · ersetzen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, mehr Malzeichen machen ein Produkt; (6 · 4) · 5 − 2 bleibt eine Differenz"
-    },
-    {
-     "index": 2,
-     "antwort": "Das − durch : ersetzen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Jede Punktrechnung für ein Malnehmen gehalten; (6 + 4) · 5 : 2 ist ein Quotient"
-    },
-    {
-     "index": 3,
-     "antwort": "Das · durch + ersetzen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Das einzige Malzeichen entfernt; (6 + 4) + 5 − 2 ist eine Differenz"
-    }
-   ],
-   "aufgabe": {
-    "l": "termaufbau",
-    "t": "terme",
-    "p": "korrektur",
-    "s": 2,
-    "g": "umkehr",
-    "y": "auswahl",
-    "f": {
-     "text": "Im Term (6 + 4) · 5 − 2 soll genau ein Rechenzeichen durch ein anderes ersetzt werden, sodass der Term ein Produkt ist, also der letzte Rechenschritt ein Malnehmen. Welche Änderung erreicht das?"
-    },
-    "a": [
-     "Das − durch · ersetzen",
-     "Das + durch · ersetzen",
-     "Das − durch : ersetzen",
-     "Das · durch + ersetzen"
-    ],
-    "o": {
-     "index": 0
-    },
-    "w": "Gerechnet wird zuerst die Klammer, dann Punkt vor Strich, Gleichrangiges von links nach rechts. Bei (6 + 4) · 5 · 2 ist der letzte Schritt das Malnehmen mit 2, der Term ist ein Produkt. Bei (6 · 4) · 5 − 2 und (6 + 4) + 5 − 2 ist der letzte Schritt das Minus (Differenz), bei (6 + 4) · 5 : 2 ist es das Teilen (Quotient)."
-   }
-  },
-  {
-   "kennung": "VT1A-029",
-   "thema": "zahlen.rechengesetze",
-   "lernkarte": "termaufbau",
-   "pool": "sicherung",
-   "stufe": 3,
    "typ": "begruenden",
-   "form": null,
-   "antwortform": "auswahl",
-   "zaehlt": "ja",
-   "lehrplan": "M5 3",
-   "idee": "fehlregel_benennen",
-   "bauplan": "b",
-   "schema": "nein",
-   "alt_kennung": null,
-   "abgrenzung": "Dort wird eine einzelne falsche Benennung beurteilt; hier muss aus drei Benennungen die verborgene Regel bestimmt werden, indem vier mögliche Regeln an allen Beispielen geprüft werden.",
-   "regel": "rr.reihenfolge",
-   "regel_name": "Reihenfolge beim Rechnen",
-   "fehlbilder": [
-    {
-     "index": 0,
-     "antwort": "Es benennt den Term nach dem Rechenzeichen, das ganz links steht.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Nicht an allen Beispielen geprüft: Bei 4 + 6 · 2 steht links ein +, das Kind sagt aber Produkt"
-    },
-    {
-     "index": 2,
-     "antwort": "Es benennt den Term nach der Rechnung, die man zuerst ausrechnet.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Nicht an allen Beispielen geprüft: Bei 12 : 3 − 1 rechnet man zuerst 12 : 3, das Kind sagt aber Differenz"
-    },
-    {
-     "index": 3,
-     "antwort": "Es benennt den Term nach der Rechnung, die man zuletzt ausrechnet.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Die richtige Regel angenommen; mit ihr wäre 4 + 6 · 2 eine Summe, nicht ein Produkt"
-    }
-   ],
-   "aufgabe": {
-    "l": "termaufbau",
-    "t": "terme",
-    "p": "sicherung",
-    "s": 3,
-    "g": "begruenden",
-    "y": "auswahl",
-    "f": {
-     "text": "Ein Kind benennt Terme nach einer falschen Regel. Es sagt: „4 + 6 · 2 ist ein Produkt, 12 : 3 − 1 ist eine Differenz, 20 − (5 + 3) ist eine Summe.“ Nach welcher Regel benennt es die Terme?"
-    },
-    "a": [
-     "Es benennt den Term nach dem Rechenzeichen, das ganz links steht.",
-     "Es benennt den Term nach dem Rechenzeichen, das ganz rechts steht.",
-     "Es benennt den Term nach der Rechnung, die man zuerst ausrechnet.",
-     "Es benennt den Term nach der Rechnung, die man zuletzt ausrechnet."
-    ],
-    "o": {
-     "index": 1
-    },
-    "w": "Prüfe jede Regel an allen drei Beispielen. Ganz rechts steht bei 4 + 6 · 2 das Malzeichen, bei 12 : 3 − 1 das Minus, bei 20 − (5 + 3) das Plus: Das passt zu Produkt, Differenz, Summe. Die anderen Regeln passen nicht zu allen drei. Richtig benannt (nach dem letzten Rechenschritt) ist 4 + 6 · 2 eine Summe und 20 − (5 + 3) eine Differenz."
-   }
-  },
-  {
-   "kennung": "VT1A-030",
-   "thema": "zahlen.rechengesetze",
-   "lernkarte": "termaufbau",
-   "pool": "sicherung",
-   "stufe": 2,
-   "typ": "darstellung",
    "form": "bruecke",
    "antwortform": "auswahl",
    "zaehlt": "ja",
@@ -610,12 +357,13 @@
      "beschreibung": "Nach dem Malzeichen statt nach dem letzten Rechenschritt benannt: 7 + 3 · 5 ist eine Summe"
     }
    ],
+   "ersetzt_test": true,
    "aufgabe": {
     "l": "termaufbau",
     "t": "terme",
-    "p": "sicherung",
-    "s": 2,
-    "g": "darstellung",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
     "y": "auswahl",
     "f": {
      "text": "Welche Aussage über Terme stimmt für jeden Term, ohne Ausnahme?"
@@ -630,6 +378,254 @@
      "index": 3
     },
     "w": "Die Art eines Terms richtet sich nach dem letzten Rechenschritt. Steht der ganze Term in einer Klammer und dahinter „· 2“, wird zuerst die Klammer ausgerechnet und zuletzt mit 2 malgenommen, also ist es immer ein Produkt. Für die anderen Aussagen gibt es Gegenbeispiele: 2 · 3 + 4 ist eine Summe, 20 − (5 + 3) ist eine Differenz, 20 − 5 + 3 eine Summe, und 7 + 3 · 5 ist eine Summe."
+   }
+  },
+  {
+   "kennung": "VT1A-027",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "termaufbau",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "mehrere_terme_zur_geschichte",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": "VT1A-036",
+   "abgrenzung": "Dort passt genau ein Term; hier passen zwei gleichwertige Terme, und die Ablenker sind Klammer- und Zeichenfehler. Weil man die vier Werte ausrechnen und mit der Geschichte vergleichen kann, zähle ich die Aufgabe im Zweifel als Schema.",
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur den Term mit Klammer gezählt, weil die Klammer beide Haltestellen zusammenfasst"
+    },
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Auch ③ mitgezählt, weil die 4 wie in der Geschichte am Schluss steht"
+    },
+    {
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Alle vier gezählt, weil überall dieselben Zahlen vorkommen"
+    }
+   ],
+   "loesung_rechnung": "2",
+   "aufgabe": {
+    "l": "termaufbau",
+    "t": "terme",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Geschichte: „Im Bus sitzen 30 Kinder. An der ersten Haltestelle steigen 6 Kinder aus, an der zweiten steigen 4 Kinder aus.“ Vier Terme stehen zur Wahl: ① 30 − 6 − 4  ② 30 − (6 + 4)  ③ 30 − 6 + 4  ④ 30 − (6 − 4). Wie viele der vier Terme passen zur Geschichte?"
+    },
+    "o": {
+     "wert": 2
+    },
+    "c": "2",
+    "w": "Insgesamt steigen 6 + 4 = 10 Kinder aus, im Bus bleiben 30 − 10 = 20 Kinder. Term ① zieht nacheinander 6 und 4 ab: 20. Term ② zieht 6 + 4 = 10 auf einmal ab: 20. Term ③ addiert die 4 und ergibt 28, Term ④ zieht nur 6 − 4 = 2 ab und ergibt ebenfalls 28. Es passen also 2 Terme."
+   }
+  },
+  {
+   "kennung": "VT1A-028",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "termaufbau",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": "umkehren",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "termart_herstellen",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird die Art eines gegebenen Terms erkannt; hier wird rückwärts vom Ziel (Produkt) zur nötigen Änderung gedacht, die Ablenker sind Verwechslungen von Malzeichen, Punktrechnung und letztem Schritt.",
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das + durch · ersetzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, mehr Malzeichen machen ein Produkt; (6 · 4) · 5 − 2 bleibt eine Differenz"
+    },
+    {
+     "index": 1,
+     "antwort": "Das − durch : ersetzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Jede Punktrechnung für ein Malnehmen gehalten; (6 + 4) · 5 : 2 ist ein Quotient"
+    },
+    {
+     "index": 3,
+     "antwort": "Das · durch + ersetzen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das einzige Malzeichen entfernt; (6 + 4) + 5 − 2 ist eine Differenz"
+    }
+   ],
+   "aufgabe": {
+    "l": "termaufbau",
+    "t": "terme",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Im Term (6 + 4) · 5 − 2 soll genau ein Rechenzeichen durch ein anderes ersetzt werden, sodass der Term ein Produkt ist, also der letzte Rechenschritt ein Malnehmen. Welche Änderung erreicht das?"
+    },
+    "a": [
+     "Das + durch · ersetzen",
+     "Das − durch : ersetzen",
+     "Das − durch · ersetzen",
+     "Das · durch + ersetzen"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Gerechnet wird zuerst die Klammer, dann Punkt vor Strich, Gleichrangiges von links nach rechts. Bei (6 + 4) · 5 · 2 ist der letzte Schritt das Malnehmen mit 2, der Term ist ein Produkt. Bei (6 · 4) · 5 − 2 und (6 + 4) + 5 − 2 ist der letzte Schritt das Minus (Differenz), bei (6 + 4) · 5 : 2 ist es das Teilen (Quotient)."
+   }
+  },
+  {
+   "kennung": "VT1A-029",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "termaufbau",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "aenderungswirkung_im_term",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": "VT1A-042",
+   "abgrenzung": "Dort wird ein Term aufgestellt oder ausgerechnet; hier wird die Wirkung einer Änderung über den Aufbau (Differenz im Dividenden) bestimmt. Gegenüber der früheren Fassung große Zahlen, damit Ausrechnen nicht lohnt.",
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Er wird um 16 kleiner.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das Teilen durch 4 vergessen"
+    },
+    {
+     "index": 1,
+     "antwort": "Er wird um 36 kleiner.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den neuen Rabatt statt der Änderung genommen"
+    },
+    {
+     "index": 2,
+     "antwort": "Er wird um 9 kleiner.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur den neuen Rabatt durch 4 geteilt statt die Änderung"
+    }
+   ],
+   "aufgabe": {
+    "l": "termaufbau",
+    "t": "terme",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Im Term (136 · 89 + 64 · 112 − 20) : 4 steht die 20 für einen Rabatt in Euro. Der Rabatt wird auf 36 € erhöht, sonst bleibt alles gleich. Wie verändert sich der Wert des Terms?"
+    },
+    "a": [
+     "Er wird um 16 kleiner.",
+     "Er wird um 36 kleiner.",
+     "Er wird um 9 kleiner.",
+     "Er wird um 4 kleiner."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Der Rabatt wird um 36 − 20 = 16 € größer. Diese 16 werden zusätzlich abgezogen, bevor durch 4 geteilt wird. Also wird der Wert um 16 : 4 = 4 kleiner. Probe: (12 104 + 7 168 − 20) : 4 = 4 813 und (12 104 + 7 168 − 36) : 4 = 4 809."
+   }
+  },
+  {
+   "kennung": "VT1A-030",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "termaufbau",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "fehlregel_benennen",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine einzelne falsche Benennung beurteilt; hier muss aus drei Benennungen die verborgene Regel bestimmt werden, indem vier mögliche Regeln an allen Beispielen geprüft werden.",
+   "regel": "rr.reihenfolge",
+   "regel_name": "Reihenfolge beim Rechnen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Es benennt den Term nach dem Rechenzeichen, das ganz links steht.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht an allen Beispielen geprüft: Bei 4 + 6 · 2 steht links ein +, das Kind sagt aber Produkt"
+    },
+    {
+     "index": 1,
+     "antwort": "Es benennt den Term nach der Rechnung, die man zuerst ausrechnet.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht an allen Beispielen geprüft: Bei 12 : 3 − 1 rechnet man zuerst 12 : 3, das Kind sagt aber Differenz"
+    },
+    {
+     "index": 2,
+     "antwort": "Es benennt den Term nach der Rechnung, die man zuletzt ausrechnet.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die richtige Regel angenommen; mit ihr wäre 4 + 6 · 2 eine Summe, nicht ein Produkt"
+    }
+   ],
+   "aufgabe": {
+    "l": "termaufbau",
+    "t": "terme",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind benennt Terme nach einer falschen Regel. Es sagt: „4 + 6 · 2 ist ein Produkt, 12 : 3 − 1 ist eine Differenz, 20 − (5 + 3) ist eine Summe.“ Nach welcher Regel benennt es die Terme?"
+    },
+    "a": [
+     "Es benennt den Term nach dem Rechenzeichen, das ganz links steht.",
+     "Es benennt den Term nach der Rechnung, die man zuerst ausrechnet.",
+     "Es benennt den Term nach der Rechnung, die man zuletzt ausrechnet.",
+     "Es benennt den Term nach dem Rechenzeichen, das ganz rechts steht."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Prüfe jede Regel an allen drei Beispielen. Ganz rechts steht bei 4 + 6 · 2 das Malzeichen, bei 12 : 3 − 1 das Minus, bei 20 − (5 + 3) das Plus: Das passt zu Produkt, Differenz, Summe. Die anderen Regeln passen nicht zu allen drei. Richtig benannt (nach dem letzten Rechenschritt) ist 4 + 6 · 2 eine Summe und 20 − (5 + 3) eine Differenz."
    }
   },
   {
@@ -712,22 +708,22 @@
    "regel_name": "Tauschen, Klammern, Zusammenfassen",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Das zweite ist größer, denn 10 ist 2 · 5, also doppelt so groß wie 5.",
+     "index": 1,
+     "antwort": "Das zweite Produkt ist größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nur 10 und 5 verglichen, 36 und 18 übersehen"
     },
     {
      "index": 2,
-     "antwort": "Das erste ist größer, denn 36 ist 2 · 18, also doppelt so groß wie 18.",
+     "antwort": "Das erste Produkt ist größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nur 36 und 18 verglichen, 5 und 10 übersehen"
     },
     {
      "index": 3,
-     "antwort": "Das lässt sich nur durch vollständiges Ausrechnen entscheiden, denn die Faktoren sind verschieden.",
+     "antwort": "Ohne vollständiges Ausrechnen lässt sich das nicht entscheiden.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Das Vertauschen und Zusammenfassen der Faktoren nicht genutzt"
@@ -744,13 +740,13 @@
      "text": "Ohne die Produkte auszurechnen: Welche Aussage über 36 · 4 375 · 5 und 18 · 4 375 · 10 stimmt?"
     },
     "a": [
-     "Das zweite ist größer, denn 10 ist 2 · 5, also doppelt so groß wie 5.",
-     "Sie sind gleich groß, denn 36 · 5 und 18 · 10 ergeben beide 180.",
-     "Das erste ist größer, denn 36 ist 2 · 18, also doppelt so groß wie 18.",
-     "Das lässt sich nur durch vollständiges Ausrechnen entscheiden, denn die Faktoren sind verschieden."
+     "Die Produkte sind gleich groß.",
+     "Das zweite Produkt ist größer.",
+     "Das erste Produkt ist größer.",
+     "Ohne vollständiges Ausrechnen lässt sich das nicht entscheiden."
     ],
     "o": {
-     "index": 1
+     "index": 0
     },
     "w": "Tausche die Faktoren: 36 · 4 375 · 5 = (36 · 5) · 4 375 = 180 · 4 375 und 18 · 4 375 · 10 = (18 · 10) · 4 375 = 180 · 4 375. Beide sind gleich groß (787 500). 36 ist zwar doppelt so groß wie 18, aber 5 ist nur halb so groß wie 10."
    }
@@ -827,21 +823,21 @@
    "regel_name": "Tauschen, Klammern, Zusammenfassen",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Plus und Minus umstellen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Zeichen nicht mitgenommen: 763 − 237 + 289 = 815, richtig ist 711"
-    },
-    {
-     "index": 1,
-     "antwort": "Kommt ein Minus vor, darf man gar nicht umstellen, auch nicht mit dem Rechenzeichen.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Das Verbot 69 − 8 ≠ 8 − 69 auf Ketten mit mitgenommenem Zeichen übertragen: 763 + 237 − 289 = 711"
+     "beschreibung": "Die Zeichen nicht mitgenommen: 845 − 155 + 367 = 1 057, richtig ist 633"
     },
     {
      "index": 2,
+     "antwort": "Kommt ein Minus vor, darf man gar nicht umstellen, auch nicht mit dem Rechenzeichen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das Verbot 69 − 8 ≠ 8 − 69 auf Ketten mit mitgenommenem Zeichen übertragen: 845 + 155 − 367 = 633"
+    },
+    {
+     "index": 3,
      "antwort": "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Mal und Geteilt umstellen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -856,18 +852,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "In einer Rechnung sollen Zahlen umgestellt werden, damit man leichter rechnen kann, zum Beispiel bei 763 − 289 + 237. Welche Aussage stimmt?"
+     "text": "Vor dem Rechnen möchte ein Kind die Reihenfolge der Zahlen ändern, damit es leichter wird, etwa bei 845 − 367 + 155. Welche Aussage über dieses Umstellen ist richtig?"
     },
     "a": [
+     "Die Zahlen nehmen ihre Rechenzeichen mit, dann darf man bei Plus und Minus umstellen.",
      "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Plus und Minus umstellen.",
      "Kommt ein Minus vor, darf man gar nicht umstellen, auch nicht mit dem Rechenzeichen.",
-     "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Mal und Geteilt umstellen.",
-     "Die Zahlen nehmen ihre Rechenzeichen mit, dann darf man bei Plus und Minus umstellen."
+     "Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Mal und Geteilt umstellen."
     ],
     "o": {
-     "index": 3
+     "index": 0
     },
-    "w": "Jede Zahl gehört zu dem Rechenzeichen davor. Nimmt sie es beim Umstellen mit, bleibt der Wert gleich: 763 − 289 + 237 = 763 + 237 − 289 = 1 000 − 289 = 711. Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 763 − 237 + 289 = 815. Auch bei Mal und Geteilt geht das nicht: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90."
+    "w": "Jede Zahl gehört zu dem Rechenzeichen davor. Nimmt sie es beim Umstellen mit, bleibt der Wert gleich: 845 − 367 + 155 = 845 + 155 − 367 = 1 000 − 367 = 633. Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Auch bei Mal und Geteilt geht das nicht: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90."
    }
   },
   {
@@ -941,33 +937,33 @@
    "zaehlt": "ja",
    "lehrplan": "M5 3",
    "idee": "zerlegung_pruefen",
-   "bauplan": "b",
+   "bauplan": "d",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird ein Faktor zerlegt und angewendet; hier werden beide Faktoren zerlegt, und die fehlenden Teilprodukte müssen am Aufbau erkannt werden (Rechteck aus vier Teilen). Nach B3 nicht mehr „Drei der vier … welche anders?“.",
+   "abgrenzung": "Dort wird ein Faktor zerlegt; hier werden beide zerlegt, und am Rechteckbild wird begründet, welche Flächen fehlen. Die Optionen sind Urteile mit Begründung, keine ausgerechneten Werte (Urteil 1233).",
    "regel": "rr.ausmultiplizieren",
    "regel_name": "Ausmultiplizieren und Ausklammern",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Ihm fehlen 300 · 68 und 40 · 7.",
+     "antwort": "Es ist richtig, weil 300 mal 40 und 68 mal 7 zusammen das ganze Rechteck bedecken.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die beiden Teile derselben Zahl miteinander malgenommen statt mit den Teilen der anderen Zahl"
+     "beschreibung": "Nur zwei der vier Teilrechtecke gesehen (Teil mit Teil malgenommen)"
     },
     {
      "index": 1,
-     "antwort": "Ihm fehlt nur 68 · 40.",
+     "antwort": "Es ist zu groß, weil beim Zerlegen beider Zahlen Teile doppelt gezählt werden.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur eines der beiden fehlenden Teilprodukte gesehen"
+     "beschreibung": "Gedacht, beim Zerlegen überlappten sich die Teile; die Teilrechtecke liegen aber nebeneinander"
     },
     {
      "index": 3,
-     "antwort": "Ihm fehlt nichts.",
+     "antwort": "Ob es stimmt, lässt sich ohne genaues Ausrechnen nicht sagen, weil die Teile zufällig passen könnten.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, beim Zerlegen beider Faktoren nehme man nur Teil mit Teil mal"
+     "beschreibung": "Nicht gesehen, dass am Bild zwei Teilrechtecke fehlen"
     }
    ],
    "ersetzt_test": true,
@@ -979,18 +975,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind soll 368 · 47 rechnen. Es zerlegt beide Zahlen, 368 = 300 + 68 und 47 = 40 + 7, und rechnet 300 · 40 + 68 · 7. Welche Aussage über seine Rechnung stimmt?"
+     "text": "Ein Kind soll 368 · 47 rechnen. Zeichne dazu ein Rechteck, 368 lang und 47 breit. Teile die Länge in 300 und 68 und die Breite in 40 und 7; so entstehen vier Teilrechtecke. Das Kind rechnet nur 300 · 40 + 68 · 7. Welche Aussage über sein Ergebnis stimmt?"
     },
     "a": [
-     "Ihm fehlen 300 · 68 und 40 · 7.",
-     "Ihm fehlt nur 68 · 40.",
-     "Ihm fehlen 300 · 7 und 68 · 40.",
-     "Ihm fehlt nichts."
+     "Es ist richtig, weil 300 mal 40 und 68 mal 7 zusammen das ganze Rechteck bedecken.",
+     "Es ist zu groß, weil beim Zerlegen beider Zahlen Teile doppelt gezählt werden.",
+     "Es ist zu klein, weil die Teilrechtecke 300 mal 7 und 68 mal 40 fehlen.",
+     "Ob es stimmt, lässt sich ohne genaues Ausrechnen nicht sagen, weil die Teile zufällig passen könnten."
     ],
     "o": {
      "index": 2
     },
-    "w": "Zerlegt man beide Faktoren, muss jeder Teil des einen mit jedem Teil des anderen malgenommen werden, wie bei einem Rechteck aus vier Teilen: 300 · 40 + 300 · 7 + 68 · 40 + 68 · 7. Dem Kind fehlen 300 · 7 = 2 100 und 68 · 40 = 2 720. Sein Ergebnis 12 476 ist darum um 4 820 kleiner als 17 296."
+    "w": "Die vier Teilrechtecke sind 300 mal 40, 300 mal 7, 68 mal 40 und 68 mal 7. Zusammen ergeben sie 368 · 47 = 300 · 40 + 300 · 7 + 68 · 40 + 68 · 7. Das Kind hat nur zwei davon genommen; es fehlen 300 · 7 = 2 100 und 68 · 40 = 2 720. Darum ist sein Ergebnis 12 476 zu klein, richtig ist 17 296."
    }
   },
   {
@@ -1073,24 +1069,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Erst wird ein Eis bezahlt, danach ein Getränk, und das viermal.",
+     "antwort": "4 · (2 + 3)",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Den Weg zur anderen Rechnung 4 · (2 + 3) gewählt"
+     "beschreibung": "Die Rechnung zum anderen Bezahlweg gewählt (jedes Kind bezahlt Eis und Getränk zusammen); der Wert ist gleich, der Weg nicht"
     },
     {
-     "index": 1,
-     "antwort": "Erst werden alle vier Eis bezahlt, danach ein Getränk für alle.",
+     "index": 2,
+     "antwort": "4 · 2 + 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur ein Getränk bezahlt; das wäre 4 · 2 + 3"
+     "beschreibung": "Nur ein Getränk bezahlt"
     },
     {
      "index": 3,
-     "antwort": "Erst wird ein Eis bezahlt, danach alle vier Getränke.",
+     "antwort": "2 + 4 · 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur ein Eis bezahlt; das wäre 2 + 4 · 3"
+     "beschreibung": "Nur ein Eis bezahlt"
     }
    ],
    "aufgabe": {
@@ -1101,18 +1097,18 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "4 Kinder kaufen jeweils ein Eis für 2 € und ein Getränk für 3 €. Sie können die Kosten als 4 · (2 + 3) oder als 4 · 2 + 4 · 3 berechnen. Welcher Bezahlweg gehört zur Rechnung 4 · 2 + 4 · 3?"
+     "text": "4 Kinder kaufen jeweils ein Eis für 2 € und ein Getränk für 3 €. An der Kasse werden erst alle Eis zusammen bezahlt und danach alle Getränke zusammen. Welche Rechnung passt genau zu diesem Bezahlweg?"
     },
     "a": [
-     "Erst wird ein Eis bezahlt, danach ein Getränk, und das viermal.",
-     "Erst werden alle vier Eis bezahlt, danach ein Getränk für alle.",
-     "Erst werden alle vier Eis bezahlt, danach alle vier Getränke.",
-     "Erst wird ein Eis bezahlt, danach alle vier Getränke."
+     "4 · (2 + 3)",
+     "4 · 2 + 4 · 3",
+     "4 · 2 + 3",
+     "2 + 4 · 3"
     ],
     "o": {
-     "index": 2
+     "index": 1
     },
-    "w": "4 · 2 heißt: viermal 2 € für die Eis, 4 · 3 heißt: viermal 3 € für die Getränke. Also werden erst alle Eis und dann alle Getränke bezahlt: 8 € + 12 € = 20 €. Bezahlt jedes Kind beides zusammen, rechnet man 4 · (2 + 3) = 4 · 5 = 20 €. Beide Wege ergeben dasselbe; das ist das Verteilungsgesetz."
+    "w": "Erst alle Eis: viermal 2 €, also 4 · 2. Danach alle Getränke: viermal 3 €, also 4 · 3. Zusammen 4 · 2 + 4 · 3 = 8 + 12 = 20 €. Bezahlt jedes Kind beides zusammen, rechnet man 4 · (2 + 3) = 20 €. Beide Wege ergeben dasselbe; das ist das Verteilungsgesetz."
    }
   },
   {
@@ -1135,7 +1131,7 @@
    "regel_name": "Ausmultiplizieren und Ausklammern",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Es ist doppelt so groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1167,13 +1163,13 @@
      "text": "Ein Kind wendet das Verteilungsgesetz auch an, wenn in der Klammer ein Produkt steht: Es rechnet 2 · (3 · 5) = 2 · 3 · 2 · 5 und 3 · (2 · 4) = 3 · 2 · 3 · 4. Mit dieser Regel rechnet es □ · (2 · 7) für eine beliebige natürliche Zahl □ (mindestens 1). Wievielmal so groß ist sein Ergebnis wie das richtige?"
     },
     "a": [
-     "Es ist □-mal so groß.",
      "Es ist doppelt so groß.",
+     "Es ist □-mal so groß.",
      "Es ist 14-mal so groß.",
      "Es ist um □ größer."
     ],
     "o": {
-     "index": 0
+     "index": 1
     },
     "w": "Richtig ist □ · 2 · 7. Das Kind rechnet □ · 2 · □ · 7: Bei ihm steht der Faktor □ einmal zu viel. Ein Faktor □ mehr macht das Ergebnis □-mal so groß. Beispiel mit □ = 3: Das Kind erhält 3 · 2 · 3 · 7 = 126, richtig ist 42, und 126 = 3 · 42. Verteilen darf man nur über eine Summe oder Differenz."
    }
@@ -1198,7 +1194,7 @@
    "regel_name": "Ausmultiplizieren und Ausklammern",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Er wird neunmal so groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1206,10 +1202,10 @@
     },
     {
      "index": 2,
-     "antwort": "Der Flächeninhalt des breiteren Teils wird dreimal so groß, der andere bleibt.",
+     "antwort": "Er bleibt gleich.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Übersehen, dass die Höhe in beiden Teilen vorkommt"
+     "beschreibung": "Gedacht, die Fläche hänge nur von den Breiten ab, die gleich bleiben"
     },
     {
      "index": 3,
@@ -1230,13 +1226,13 @@
      "text": "Ein Rechteck besteht aus zwei Teilrechtecken, die nebeneinander liegen und gleich hoch sind. Die Höhe wird verdreifacht, die beiden Breiten bleiben gleich. Wie verändert sich der Flächeninhalt des ganzen Rechtecks?"
     },
     "a": [
-     "Er wird neunmal so groß.",
      "Er wird dreimal so groß.",
-     "Der Flächeninhalt des breiteren Teils wird dreimal so groß, der andere bleibt.",
+     "Er wird neunmal so groß.",
+     "Er bleibt gleich.",
      "Er wird sechsmal so groß."
     ],
     "o": {
-     "index": 1
+     "index": 0
     },
     "w": "Jede Teilfläche ist Höhe mal Breite. Wird die Höhe verdreifacht, wird jede Teilfläche dreimal so groß, also auch ihre Summe. Beispiel mit Höhe 8 und Breiten 30 und 2: vorher 8 · 30 + 8 · 2 = 256, nachher 24 · 30 + 24 · 2 = 768 = 3 · 256."
    }
@@ -1246,6 +1242,196 @@
    "thema": "zahlen.rechengesetze",
    "lernkarte": "umkehraufgabe_mal",
    "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "loesung_gegen_b",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Gleichung gelöst oder eine Rechenregel geprüft; hier wird eine allgemeine Aussage über die Größe der Lösung geprüft und das einzige Gegenbeispiel gesucht. Warum kein Schema: a und b sind beliebig, die Lösbarkeit (Test 041) spielt keine Rolle; entscheidend ist die Suche nach dem Gegenbeispiel a = 1 in einem offenen Suchraum. Ersetzt 045 (B1).",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Bei a = 1 ist x kleiner als b, bei jedem größeren a ist x größer.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gleichung und Lösung verwechselt: x ist ein Faktor von b, nicht das Produkt; bei 1 · x = 5 ist x = 5, bei 3 · x = 12 ist x = 4"
+    },
+    {
+     "index": 2,
+     "antwort": "x ist bei jedem a größer als b.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, eine Mal-Gleichung habe immer eine größere Lösung; bei 3 · x = 12 ist x = 4"
+    },
+    {
+     "index": 3,
+     "antwort": "x ist bei jedem a genauso groß wie b.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur an den Fall 1 · x = b gedacht; bei 3 · x = 12 ist x = 4"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "umkehraufgabe_mal",
+    "t": "gleichungen",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Die Gleichung a · x = b hat eine Lösung x in den natürlichen Zahlen; a und b sind natürliche Zahlen, mindestens 1. Ein Kind behauptet: „Die Lösung x ist immer kleiner als b.“ Wie verhält sich x wirklich zu b?"
+    },
+    "a": [
+     "Bei a = 1 ist x so groß wie b, bei jedem größeren a ist x kleiner.",
+     "Bei a = 1 ist x kleiner als b, bei jedem größeren a ist x größer.",
+     "x ist bei jedem a größer als b.",
+     "x ist bei jedem a genauso groß wie b."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Aus a · x = b folgt x = b : a. Ist a mindestens 2, dann ist b mindestens doppelt so groß wie x, also ist x kleiner als b. Nur bei a = 1 ist x = b. Die Behauptung des Kindes ist also falsch: Bei a = 1 (zum Beispiel 1 · x = 7, x = 7) ist x so groß wie b."
+   }
+  },
+  {
+   "kennung": "VT1A-042",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "umkehraufgabe_mal",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": "umkehren",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "aufgabenfamilie",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird die Rechnung für x gewählt; hier ist das Produkt □ unbekannt (nichts auszurechnen), gesucht ist eine gleichwertige Gleichung aus derselben Aufgabenfamilie. Ersetzt die Kinderregel-Aufgabe (B1).",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "x : 8 = □",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Umkehrung falsch herum gedacht: hier wäre x = 8 · □"
+    },
+    {
+     "index": 1,
+     "antwort": "8 : x = □",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "8 und □ in der Geteilt-Aufgabe vertauscht"
+    },
+    {
+     "index": 3,
+     "antwort": "x · □ = 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "□ und 8 vertauscht"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkehraufgabe_mal",
+    "t": "gleichungen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Für eine positive ganze Zahl □ hat die Gleichung 8 · x = □ eine Lösung x, die ebenfalls eine positive ganze Zahl ist. Welche der vier Gleichungen hat für jede solche Zahl □ dieselbe Lösung x?"
+    },
+    "a": [
+     "x : 8 = □",
+     "8 : x = □",
+     "□ : x = 8",
+     "x · □ = 8"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Aus 8 · x = □ folgt: Teilt man das Produkt □ durch den einen Faktor x, erhält man den anderen Faktor 8, also □ : x = 8. Beispiel: 8 · 6 = 48 und 48 : 6 = 8. Bei x : 8 = □ wäre x = 8 · □; bei 8 : x = □ und x · □ = 8 wäre x meist gar keine natürliche Zahl."
+   }
+  },
+  {
+   "kennung": "VT1A-043",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "umkehraufgabe_mal",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "gleichung_zu_geschichte",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": "VT1A-061",
+   "abgrenzung": "Umgekehrte Richtung (Gleichung → Geschichte), Ablenker vertauschen die Rollen von Gesamtzahl, Anteil und Anzahl. Weil es im Kern das Bestandsformat „Text ↔ Gleichung“ ist, zähle ich die Aufgabe als Schema.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Jedes Kind bekommt 48 Murmeln. Es gibt 6 Kinder. Wie viele Murmeln sind es?",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mal statt geteilt: 48 · 6"
+    },
+    {
+     "index": 2,
+     "antwort": "Ein Kind hat 48 Murmeln und verliert 6. Wie viele Murmeln bleiben ihm übrig?",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Minus statt geteilt: 48 − 6"
+    },
+    {
+     "index": 3,
+     "antwort": "6 Kinder teilen sich eine Zahl von Murmeln. Jedes bekommt 48. Wie viele Murmeln sind es?",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Zahlen vertauscht: x : 6 = 48"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkehraufgabe_mal",
+    "t": "gleichungen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Zu welcher Geschichte gehört die Gleichung 48 : x = 6?"
+    },
+    "a": [
+     "Jedes Kind bekommt 48 Murmeln. Es gibt 6 Kinder. Wie viele Murmeln sind es?",
+     "48 Murmeln werden gleichmäßig verteilt. Jedes Kind bekommt 6. Wie viele Kinder sind es?",
+     "Ein Kind hat 48 Murmeln und verliert 6. Wie viele Murmeln bleiben ihm übrig?",
+     "6 Kinder teilen sich eine Zahl von Murmeln. Jedes bekommt 48. Wie viele Murmeln sind es?"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "48 : x = 6 heißt: 48 wird durch x geteilt, jeder Teil ist 6. Das passt zu 48 Murmeln, die gleichmäßig verteilt werden, wobei jedes Kind 6 bekommt. x = 48 : 6 = 8 Kinder. Die anderen Geschichten gehören zu 48 · 6, 48 − 6 und x : 6 = 48."
+   }
+  },
+  {
+   "kennung": "VT1A-044",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "umkehraufgabe_mal",
+   "pool": "sicherung",
    "stufe": 3,
    "typ": "parameter",
    "form": "umkehren",
@@ -1282,12 +1468,11 @@
      "beschreibung": "Alle Teiler von 36 gezählt, auch die, die über der Grenze liegen"
     }
    ],
-   "ersetzt_test": true,
    "loesung_rechnung": "7",
    "aufgabe": {
     "l": "umkehraufgabe_mal",
     "t": "gleichungen",
-    "p": "test",
+    "p": "sicherung",
     "s": 3,
     "g": "parameter",
     "y": "zahl",
@@ -1302,133 +1487,7 @@
    }
   },
   {
-   "kennung": "VT1A-042",
-   "thema": "zahlen.rechengesetze",
-   "lernkarte": "umkehraufgabe_mal",
-   "pool": "korrektur",
-   "stufe": 2,
-   "typ": "umkehr",
-   "form": "umkehren",
-   "antwortform": "auswahl",
-   "zaehlt": "ja",
-   "lehrplan": "M5 3",
-   "idee": "aufgabenfamilie",
-   "bauplan": "d",
-   "schema": "nein",
-   "alt_kennung": null,
-   "abgrenzung": "Dort wird die Rechnung für x gewählt; hier ist das Produkt □ unbekannt (nichts auszurechnen), gesucht ist eine gleichwertige Gleichung aus derselben Aufgabenfamilie. Ersetzt die Kinderregel-Aufgabe (B1).",
-   "regel": "rr.gegenrechnung",
-   "regel_name": "Gegenrechnung",
-   "fehlbilder": [
-    {
-     "index": 1,
-     "antwort": "x : 8 = □",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Die Umkehrung falsch herum gedacht: hier wäre x = 8 · □"
-    },
-    {
-     "index": 2,
-     "antwort": "8 : x = □",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "8 und □ in der Geteilt-Aufgabe vertauscht"
-    },
-    {
-     "index": 3,
-     "antwort": "x · □ = 8",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "□ und 8 vertauscht"
-    }
-   ],
-   "aufgabe": {
-    "l": "umkehraufgabe_mal",
-    "t": "gleichungen",
-    "p": "korrektur",
-    "s": 2,
-    "g": "umkehr",
-    "y": "auswahl",
-    "f": {
-     "text": "Für eine Zahl □ hat die Gleichung 8 · x = □ die natürliche Lösung x. Welche der vier Gleichungen hat für jede solche Zahl □ dieselbe Lösung x?"
-    },
-    "a": [
-     "□ : x = 8",
-     "x : 8 = □",
-     "8 : x = □",
-     "x · □ = 8"
-    ],
-    "o": {
-     "index": 0
-    },
-    "w": "Aus 8 · x = □ folgt: Teilt man das Produkt □ durch den einen Faktor x, erhält man den anderen Faktor 8, also □ : x = 8. Beispiel: 8 · 6 = 48 und 48 : 6 = 8. Bei x : 8 = □ wäre x = 8 · □; bei 8 : x = □ und x · □ = 8 wäre x meist gar keine natürliche Zahl."
-   }
-  },
-  {
-   "kennung": "VT1A-043",
-   "thema": "zahlen.rechengesetze",
-   "lernkarte": "umkehraufgabe_mal",
-   "pool": "korrektur",
-   "stufe": 2,
-   "typ": "darstellung",
-   "form": "bruecke",
-   "antwortform": "auswahl",
-   "zaehlt": "ja",
-   "lehrplan": "M5 3",
-   "idee": "gleichung_zu_geschichte",
-   "bauplan": "d",
-   "schema": "ja",
-   "alt_kennung": "VT1A-061",
-   "abgrenzung": "Umgekehrte Richtung (Gleichung → Geschichte), Ablenker vertauschen die Rollen von Gesamtzahl, Anteil und Anzahl. Weil es im Kern das Bestandsformat „Text ↔ Gleichung“ ist, zähle ich die Aufgabe als Schema.",
-   "regel": "rr.gegenrechnung",
-   "regel_name": "Gegenrechnung",
-   "fehlbilder": [
-    {
-     "index": 1,
-     "antwort": "Jedes Kind bekommt 48 Murmeln. Es gibt 6 Kinder. Wie viele Murmeln sind es?",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Mal statt geteilt: 48 · 6"
-    },
-    {
-     "index": 2,
-     "antwort": "Ein Kind hat 48 Murmeln und verliert 6. Wie viele Murmeln bleiben ihm übrig?",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Minus statt geteilt: 48 − 6"
-    },
-    {
-     "index": 3,
-     "antwort": "6 Kinder teilen sich eine Zahl von Murmeln. Jedes bekommt 48. Wie viele Murmeln sind es?",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Zahlen vertauscht: x : 6 = 48"
-    }
-   ],
-   "aufgabe": {
-    "l": "umkehraufgabe_mal",
-    "t": "gleichungen",
-    "p": "korrektur",
-    "s": 2,
-    "g": "darstellung",
-    "y": "auswahl",
-    "f": {
-     "text": "Zu welcher Geschichte gehört die Gleichung 48 : x = 6?"
-    },
-    "a": [
-     "48 Murmeln werden gleichmäßig verteilt. Jedes Kind bekommt 6. Wie viele Kinder sind es?",
-     "Jedes Kind bekommt 48 Murmeln. Es gibt 6 Kinder. Wie viele Murmeln sind es?",
-     "Ein Kind hat 48 Murmeln und verliert 6. Wie viele Murmeln bleiben ihm übrig?",
-     "6 Kinder teilen sich eine Zahl von Murmeln. Jedes bekommt 48. Wie viele Murmeln sind es?"
-    ],
-    "o": {
-     "index": 0
-    },
-    "w": "48 : x = 6 heißt: 48 wird durch x geteilt, jeder Teil ist 6. Das passt zu 48 Murmeln, die gleichmäßig verteilt werden, wobei jedes Kind 6 bekommt. x = 48 : 6 = 8 Kinder. Die anderen Geschichten gehören zu 48 · 6, 48 − 6 und x : 6 = 48."
-   }
-  },
-  {
-   "kennung": "VT1A-044",
+   "kennung": "VT1A-045",
    "thema": "zahlen.rechengesetze",
    "lernkarte": "umkehraufgabe_mal",
    "pool": "sicherung",
@@ -1461,7 +1520,7 @@
      "beschreibung": "Gedacht, nur die 360 bestimme die Lösung"
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Sie wird um 3 kleiner.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1481,76 +1540,13 @@
     "a": [
      "Sie wird dreimal so groß.",
      "Sie bleibt gleich.",
-     "Sie wird um 3 kleiner.",
-     "Sie wird zu einem Drittel."
+     "Sie wird zu einem Drittel.",
+     "Sie wird um 3 kleiner."
     ],
     "o": {
-     "index": 3
+     "index": 2
     },
     "w": "Das Produkt a · x soll 360 bleiben. Wird a dreimal so groß, muss x dreimal so klein werden, damit das Produkt gleich bleibt. Beispiel: 4 · 90 = 360, und mit 12 statt 4 ist 12 · 30 = 360; aus 90 wird 30."
-   }
-  },
-  {
-   "kennung": "VT1A-045",
-   "thema": "zahlen.rechengesetze",
-   "lernkarte": "umkehraufgabe_mal",
-   "pool": "sicherung",
-   "stufe": 3,
-   "typ": "begruenden",
-   "form": null,
-   "antwortform": "auswahl",
-   "zaehlt": "ja",
-   "lehrplan": "M5 3",
-   "idee": "loesung_gegen_b",
-   "bauplan": "f",
-   "schema": "nein",
-   "alt_kennung": null,
-   "abgrenzung": "Dort wird eine Gleichung gelöst oder eine Rechenregel geprüft; hier wird eine allgemeine Aussage über die Größe der Lösung geprüft und das einzige Gegenbeispiel gesucht. Warum kein Schema: a und b sind beliebig, die Lösbarkeit (Test 041) spielt keine Rolle; entscheidend ist die Suche nach dem Gegenbeispiel a = 1 in einem offenen Suchraum. Ersetzt 045 (B1).",
-   "regel": "rr.gegenrechnung",
-   "regel_name": "Gegenrechnung",
-   "fehlbilder": [
-    {
-     "index": 1,
-     "antwort": "Bei jedem a ist x kleiner als b, auch bei a = 1.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Den Fall a = 1 übersehen: 1 · x = 5 hat die Lösung 5"
-    },
-    {
-     "index": 2,
-     "antwort": "Für a = 1 ist x kleiner als b, für größere a ist x größer.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Gleichung und Lösung verwechselt: x ist ein Faktor von b, nicht das Produkt; bei 3 · x = 12 ist x = 4"
-    },
-    {
-     "index": 3,
-     "antwort": "Ist a gerade, ist x kleiner als b; ist a ungerade, ist x größer.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Gerade und ungerade für wichtig gehalten; bei 3 · x = 12 ist x = 4 kleiner als 12"
-    }
-   ],
-   "aufgabe": {
-    "l": "umkehraufgabe_mal",
-    "t": "gleichungen",
-    "p": "sicherung",
-    "s": 3,
-    "g": "begruenden",
-    "y": "auswahl",
-    "f": {
-     "text": "Die Gleichung a · x = b hat eine Lösung x in den natürlichen Zahlen; a und b sind natürliche Zahlen, mindestens 1. Ein Kind behauptet: „Die Lösung x ist immer kleiner als b.“ Wie verhält sich x wirklich zu b?"
-    },
-    "a": [
-     "Bei a = 1 ist x so groß wie b, bei jedem größeren a ist x kleiner.",
-     "Bei jedem a ist x kleiner als b, auch bei a = 1.",
-     "Für a = 1 ist x kleiner als b, für größere a ist x größer.",
-     "Ist a gerade, ist x kleiner als b; ist a ungerade, ist x größer."
-    ],
-    "o": {
-     "index": 0
-    },
-    "w": "Aus a · x = b folgt x = b : a. Ist a mindestens 2, dann ist b mindestens doppelt so groß wie x, also ist x kleiner als b. Nur bei a = 1 ist x = b. Die Behauptung des Kindes ist also falsch: Bei a = 1 (zum Beispiel 1 · x = 7, x = 7) ist x so groß wie b."
    }
   },
   {
@@ -1573,14 +1569,14 @@
    "regel_name": null,
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Es sind 7 Stellen: Der Überschlag 3 000 · 3 000 hat 7 Stellen, also auch das genaue Ergebnis.",
+     "index": 1,
+     "antwort": "Es sind 7 Stellen: Ein Überschlag wie 3 000 · 3 000 hat immer genauso viele Stellen wie das genaue Ergebnis.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Dem groben Überschlag vertraut, obwohl beide Zahlen stark abgerundet sind und 9 000 000 nahe an 10 000 000 liegt"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Es sind 6 Stellen: Ein Überschlag ist immer größer als das genaue Ergebnis.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1606,13 +1602,13 @@
      "text": "Lena soll ohne genaues Rechnen herausfinden, wie viele Stellen das Ergebnis von 3 412 · 3 438 hat. Sie überschlägt 3 000 · 3 000 = 9 000 000 und sagt: „7 Stellen.“ Welche Aussage stimmt?"
     },
     "a": [
-     "Es sind 7 Stellen: Der Überschlag 3 000 · 3 000 hat 7 Stellen, also auch das genaue Ergebnis.",
-     "Es sind 6 Stellen: Ein Überschlag ist immer größer als das genaue Ergebnis.",
      "Es sind 8 Stellen: Schon 3 400 · 3 400 hat 8 Stellen, und 3 500 · 3 500 hat auch 8.",
+     "Es sind 7 Stellen: Ein Überschlag wie 3 000 · 3 000 hat immer genauso viele Stellen wie das genaue Ergebnis.",
+     "Es sind 6 Stellen: Ein Überschlag ist immer größer als das genaue Ergebnis.",
      "Das lässt sich ohne genaue Rechnung nicht sagen: Ein Überschlag gibt nie die Stellenzahl an."
     ],
     "o": {
-     "index": 2
+     "index": 0
     },
     "w": "Lena hat 3 412 und 3 438 beide um über 400 abgerundet; ihr Überschlag ist deshalb zu klein und liegt knapp unter 10 000 000. Das entscheidet die Stellenzahl nicht. Rundet man nur auf Hunderter ab, ist 3 400 · 3 400 = 11 560 000 sicher kleiner als das genaue Ergebnis und hat schon 8 Stellen; 3 500 · 3 500 = 12 250 000 ist sicher größer und hat auch 8. Also hat das Ergebnis 8 Stellen (genau 11 730 456)."
    }
@@ -1697,21 +1693,21 @@
    "regel_name": null,
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "A ist besser, weil Tausender einfacher zu rechnen sind und das Ergebnis dann genauer ist.",
+     "index": 0,
+     "antwort": "A ist genauer, weil gröber gerundet wurde.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Einfach mit genau verwechselt (A ergibt 8 000)"
+     "beschreibung": "Gedacht, gröberes Runden mache einen Überschlag genauer (A ergibt 8 000)"
+    },
+    {
+     "index": 1,
+     "antwort": "Gleich genau sind sie, weil die Rundungsstelle keine Rolle spielt.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, es sei egal, auf welche Stelle man rundet"
     },
     {
      "index": 2,
-     "antwort": "Gleich gut sind sie, weil beide auf volle Hunderter oder Tausender gerundet haben.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Die Rundungsstelle nicht verglichen"
-    },
-    {
-     "index": 3,
      "antwort": "B ist falsch, weil man bei einer Summe nur auf Tausender runden darf.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1729,13 +1725,13 @@
      "text": "Zwei Kinder überschlagen 4 812 + 3 487. Kind A rundet auf Tausender: 5 000 + 3 000. Kind B rundet auf Hunderter: 4 800 + 3 500. Das genaue Ergebnis ist 8 299. Welche Aussage stimmt?"
     },
     "a": [
-     "B ist genauer als A, weil feiner gerundet wurde; brauchbar sind beide.",
-     "A ist besser, weil Tausender einfacher zu rechnen sind und das Ergebnis dann genauer ist.",
-     "Gleich gut sind sie, weil beide auf volle Hunderter oder Tausender gerundet haben.",
-     "B ist falsch, weil man bei einer Summe nur auf Tausender runden darf."
+     "A ist genauer, weil gröber gerundet wurde.",
+     "Gleich genau sind sie, weil die Rundungsstelle keine Rolle spielt.",
+     "B ist falsch, weil man bei einer Summe nur auf Tausender runden darf.",
+     "B ist genauer als A, weil feiner gerundet wurde; brauchbar sind beide."
     ],
     "o": {
-     "index": 0
+     "index": 3
     },
     "w": "A ergibt 5 000 + 3 000 = 8 000, B ergibt 4 800 + 3 500 = 8 300. Das genaue Ergebnis ist 8 299. B liegt nur um 1 daneben, A um 299. Je feiner man rundet, desto genauer wird der Überschlag, aber desto mehr muss man rechnen."
    }
@@ -1767,7 +1763,7 @@
      "beschreibung": "Nicht gesehen, dass schon der aufgerundete Überschlag 4 · 20 = 80 € reicht; dann reicht es sicher"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Passen 6 Kisten zu je 38 kg auf einen Wagen für 300 kg?",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1778,7 +1774,7 @@
      "antwort": "Reichen 400 Plätze für 9 Klassen mit je 27 Kindern?",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nicht gesehen, dass schon 10 · 30 = 300 Kinder unter 400 liegen; aufgerundet und trotzdem darunter heißt sicher"
+     "beschreibung": "Nicht gesehen, dass schon 9 · 30 = 270 Kinder unter 400 liegen; aufgerundet und trotzdem darunter heißt sicher"
     }
    ],
    "aufgabe": {
@@ -1789,18 +1785,18 @@
     "g": "transfer",
     "y": "auswahl",
     "f": {
-     "text": "Drei der vier Fragen lassen sich mit einem einfachen Überschlag sicher beantworten. Bei welcher Frage muss man genau rechnen?"
+     "text": "Ein Kind rundet bei vier Fragen alle zweistelligen Zahlen auf Zehner auf, einstellige lässt es, wie sie sind, und rechnet damit. Bei drei Fragen zeigt dieser aufgerundete Überschlag sofort, dass es sicher reicht. Bei welcher Frage zeigt er das nicht?"
     },
     "a": [
      "Reichen 100 € für 4 Spiele zu je 19 €?",
-     "Passen 6 Kisten zu je 38 kg auf einen Wagen für 300 kg?",
      "Reichen 500 € für 26 Karten zu je 19 €?",
+     "Passen 6 Kisten zu je 38 kg auf einen Wagen für 300 kg?",
      "Reichen 400 Plätze für 9 Klassen mit je 27 Kindern?"
     ],
     "o": {
-     "index": 2
+     "index": 1
     },
-    "w": "Rundet man alle Zahlen auf und liegt der Überschlag trotzdem unter der Grenze, reicht es sicher: 4 · 20 = 80 ist höchstens 100, 6 · 40 = 240 ist höchstens 300, 10 · 30 = 300 ist höchstens 400. Bei 26 · 19 ergibt der aufgerundete Überschlag 30 · 20 = 600, das liegt über 500 und entscheidet nichts; bei 25 · 20 = 500 ist eine Zahl ab- und eine aufgerundet. Genau gerechnet ist 26 · 19 = 494, es reicht knapp."
+    "w": "Liegt ein aufgerundeter Überschlag trotzdem unter der Grenze, reicht es sicher: 4 · 20 = 80 ist höchstens 100, 6 · 40 = 240 ist höchstens 300, 9 · 30 = 270 ist höchstens 400. Bei 26 · 19 ergibt der aufgerundete Überschlag 30 · 20 = 600; das liegt über 500, also zeigt er nicht, dass es reicht. (Es reicht trotzdem: 26 · 19 = 494; das sieht man erst mit einer feineren Überlegung, zum Beispiel 26 · 20 = 520 und davon 26 ab.)"
    }
   },
   {
@@ -1823,14 +1819,14 @@
    "regel_name": null,
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Kleiner: Die 9 wurde aufgerundet, also ist der Überschlag zu groß.",
+     "index": 1,
+     "antwort": "Kleiner: Beim Teilen macht Aufrunden den Überschlag immer zu groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gedacht, Aufrunden mache immer ein zu großes Ergebnis; beim Teilen durch eine größere Zahl wird es aber kleiner"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Genau gleich: Die beiden Rundungen gleichen sich aus.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1838,7 +1834,7 @@
     },
     {
      "index": 3,
-     "antwort": "Das lässt sich ohne genaue Rechnung nicht sagen: Es wurde einmal ab- und einmal aufgerundet.",
+     "antwort": "Das lässt sich ohne genaue Rechnung nicht sagen: Beim Teilen verrät ein Überschlag nie die Richtung.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nicht gesehen, dass beim Teilen beide Rundungen in dieselbe Richtung wirken"
@@ -1855,13 +1851,13 @@
      "text": "Ein Kind überschlägt 7 236 : 9 mit 7 000 : 10 = 700. Ist das genaue Ergebnis größer oder kleiner als 700?"
     },
     "a": [
-     "Kleiner: Die 9 wurde aufgerundet, also ist der Überschlag zu groß.",
-     "Genau gleich: Die beiden Rundungen gleichen sich aus.",
      "Größer: Beide Rundungen machen das Ergebnis des Überschlags kleiner.",
-     "Das lässt sich ohne genaue Rechnung nicht sagen: Es wurde einmal ab- und einmal aufgerundet."
+     "Kleiner: Beim Teilen macht Aufrunden den Überschlag immer zu groß.",
+     "Genau gleich: Die beiden Rundungen gleichen sich aus.",
+     "Das lässt sich ohne genaue Rechnung nicht sagen: Beim Teilen verrät ein Überschlag nie die Richtung."
     ],
     "o": {
-     "index": 2
+     "index": 0
     },
     "w": "7 236 wurde auf 7 000 abgerundet: Wer weniger verteilt, bekommt je Teil weniger. 9 wurde auf 10 aufgerundet: Wer auf mehr Teile verteilt, bekommt je Teil auch weniger. Beide Rundungen machen den Überschlag kleiner, also ist das genaue Ergebnis größer als 700. Genau: 7 236 : 9 = 804."
    }
@@ -1947,14 +1943,14 @@
    "regel_name": "Gegenrechnung",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Wie viele Busse sind ganz voll besetzt?",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Den Rest nicht beachtet: 3 Busse sind voll"
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Wie viele Kinder sitzen im letzten Bus?",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1979,13 +1975,13 @@
      "text": "189 Kinder fahren mit Bussen zu einem Fest. In jeden Bus passen 52 Kinder. Es gilt 189 : 52 = 3 Rest 33. Bei welcher Frage ist die Antwort 4?"
     },
     "a": [
-     "Wie viele Busse werden gebraucht?",
      "Wie viele Busse sind ganz voll besetzt?",
      "Wie viele Kinder sitzen im letzten Bus?",
+     "Wie viele Busse werden gebraucht?",
      "Wie viele Plätze bleiben im letzten Bus frei?"
     ],
     "o": {
-     "index": 0
+     "index": 2
     },
     "w": "189 : 52 = 3 Rest 33 heißt: 3 Busse werden voll (3 · 52 = 156 Kinder), 33 Kinder bleiben übrig. Für sie braucht man einen 4. Bus. Also braucht man 4 Busse. Ganz voll sind 3 Busse, im letzten sitzen 33 Kinder, dort bleiben 52 − 33 = 19 Plätze frei."
    }
@@ -2018,10 +2014,10 @@
     },
     {
      "index": 2,
-     "antwort": "Mia zahlt 16 € mehr.",
+     "antwort": "Mia und Tom zahlen gleich viel.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur die Stifte verglichen (8 · 3 − 8 · 1) und die teureren Hefte von Tom vergessen"
+     "beschreibung": "Gedacht, die teureren Hefte und die billigeren Stifte glichen sich genau aus"
     },
     {
      "index": 3,
@@ -2042,9 +2038,9 @@
      "text": "Ein Heft kostet bei Mia □ €. Mia kauft 8 Hefte zu je □ € und 8 Stifte zu je 3 €. Tom kauft 8 Hefte zu je (□ + 1) € und 8 Stifte zu je 1 €. Für □ steht eine beliebige natürliche Zahl. Welche Aussage stimmt?"
     },
     "a": [
-     "Mia zahlt 8 € mehr.",
+     "Mia bezahlt 8 € mehr als Tom.",
      "Tom zahlt 8 € mehr.",
-     "Mia zahlt 16 € mehr.",
+     "Mia und Tom zahlen gleich viel.",
      "Das hängt vom Heftpreis □ ab."
     ],
     "o": {
@@ -2073,21 +2069,21 @@
    "regel_name": "Gegenrechnung",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Die Ergebnisse sind immer gleich groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die Reihenfolge der Schritte für egal gehalten"
     },
     {
-     "index": 1,
-     "antwort": "Mias Ergebnis ist immer doppelt so groß wie Toms.",
+     "index": 2,
+     "antwort": "Toms Ergebnis ist immer um 6 größer als Mias.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, weil Mia am Schluss verdoppelt, sei ihr Ergebnis das Doppelte"
+     "beschreibung": "Die Richtung vertauscht: Bei Mia wird auch die 6 verdoppelt, ihr Ergebnis ist größer"
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Mal ist Mias, mal Toms Ergebnis größer, je nach Startzahl.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -2105,13 +2101,13 @@
      "text": "Mia und Tom starten mit derselben natürlichen Zahl. Mia addiert zuerst 6 und verdoppelt dann. Tom verdoppelt zuerst und addiert dann 6. Welche Aussage über die beiden Ergebnisse stimmt?"
     },
     "a": [
+     "Mias Ergebnis ist immer um 6 größer als Toms.",
      "Die Ergebnisse sind immer gleich groß.",
-     "Mias Ergebnis ist immer doppelt so groß wie Toms.",
-     "Mal ist Mias, mal Toms Ergebnis größer, je nach Startzahl.",
-     "Mias Ergebnis ist immer um 6 größer als Toms."
+     "Toms Ergebnis ist immer um 6 größer als Mias.",
+     "Mal ist Mias, mal Toms Ergebnis größer, je nach Startzahl."
     ],
     "o": {
-     "index": 3
+     "index": 0
     },
     "w": "Mia rechnet (Zahl + 6) · 2, das ist Zahl · 2 + 12, denn auch die 6 wird verdoppelt. Tom rechnet Zahl · 2 + 6. Beide haben das Doppelte der Zahl, Mia dazu 12, Tom nur 6. Also ist Mias Ergebnis immer um 6 größer, egal mit welcher Zahl beide starten. Beispiel mit 9: Mia 30, Tom 24."
    }

@@ -25,18 +25,20 @@ from kern import A, ip, WURZEL, POOLS   # noqa: E402
 KUERZEL = "VT1A"
 WELLE1 = ["zahlen.potenzen_basis", "zahlen.rechengesetze"]
 # Welle 2 (30.11., Kind 1, Klasse 5): neue Einheiten; Kennungen ab VT1A-056. Auswahl der Lernziele: bericht-welle2-<einheit>.md.
-WELLE2 = ["zahlen.ganz"]
+WELLE2 = ["zahlen.ganz", "geometrie.grundbegriffe"]
 EINHEITEN = WELLE1 + WELLE2
 # gewählte Lernziele (Reihenfolge der Etappen); die Begründung steht in auswahl.md
 GEWAEHLT = {
     "zahlen.potenzen_basis": ["schreibweise", "quadrat", "zehner", "sach"],
     "zahlen.rechengesetze": ["klammern", "termaufbau", "vorteil", "verteilen", "umkehraufgabe_mal", "ueberschlag", "sach"],
     "zahlen.ganz": ["zahlengerade", "betrag", "addieren", "subtrahieren", "ketten", "verstehen"],
+    "geometrie.grundbegriffe": ["strecken", "kreis_lage", "vierecke", "verstehen"],
 }
 AUSWAHL_GRUND = {   # Begründung der Auswahl (ausführlich in bericht-welle2-<einheit>.md)
     "zahlen.ganz": "Gewählt nach Verstehensgehalt unter der Regel ⌈11/2⌉ = 6 ohne zwei R oder drei V nebeneinander: zahlengerade (Abschnittswert erschließen), betrag (Abstand, Gegenzahl, Fälle), addieren (weiter weg von 0 entscheidet), subtrahieren (Gegenzahl addieren, minus minus), ketten (Klammern auflösen, Zeichen wandern mit), verstehen (Gegenbeispiel, Grenzfall). deuten, ordnen, schriftlich_plus_minus, umkehraufgabe, sach bleiben Rechnen.",
+    "geometrie.grundbegriffe": "⌈7/2⌉ = 4, Muster RVRVRVV: strecken (über die 0 addieren, sonst abziehen; Fälle), kreis_lage (Abstand gegen Radius, auch umgekehrt), vierecke (Nachbar- gegen Gegenseiten, Quadrat als Raute und Rechteck), verstehen (Gegenbeispiel und Voraussetzung). koordinaten, lagebeziehungen, winkelarten bleiben Rechnen bzw. Einordnen.",
 }
-NEGATIV_ERLAUBT = {"zahlen.ganz"}        # Einheiten, deren Zahl-Antworten negativ oder 0 sein dürfen
+NEGATIV_ERLAUBT = {"zahlen.ganz", "geometrie.grundbegriffe"}        # Einheiten, deren Zahl-Antworten negativ oder 0 sein dürfen
 STAND = {s: "2026-11-28" for s in WELLE1} | {s: "2026-11-30" for s in WELLE2}
 # Abgrenzung je Aufgabe: Feld „unterschied“ in th_*.py (wird als „abgrenzung“ geschrieben und steht in bestandsvergleich.md).
 VERBOTEN_LZ = {"negativ", "mal_ganz", "geteilt_ganz"}      # Rechnen mit negativen Zahlen: nicht Klasse 5
@@ -436,7 +438,7 @@ with open(os.path.join(HIER, "regeln-zuordnung.md"), "w", encoding="utf-8") as f
     f.write(f"**{sum(1 for z in ZEILEN if z[3])} Aufgaben mit Regel, {sum(1 for z in ZEILEN if not z[3])} ohne.**\n\n## Verteilung\n\n| Regel | Name | Aufgaben |\n|---|---|---|\n")
     for r_, n_ in sorted(Counter(z[3] for z in ZEILEN).items(), key=lambda x: (x[0] is None, -x[1], str(x[0]))):
         f.write(f"| {'`' + r_ + '`' if r_ else '– (ohne Regel)'} | {REGELN[r_]['name'] if r_ else ''} | {n_} |\n")
-    f.write("\n## Hinweis zur Themenliste des Katalogs\n\nDiese Regeln der Lernkarten stehen im Katalog nicht mit der Einheit in der Themenliste: " + "; ".join(f"`{r_}` ({t_}.{l_})" for t_, l_, r_ in sorted(REGEL_AUSSER_LISTE)) + ". Sie wurden trotzdem vergeben, weil die Lernkarte sie so führt (Vorgabe der Prüfung); die Themenliste des Katalogs könnte um `zahlen.rechengesetze` ergänzt werden.\n")
+    f.write("\n## Hinweis zur Themenliste des Katalogs\n\nDiese Regeln der Lernkarten stehen im Katalog nicht mit der Einheit in der Themenliste: " + "; ".join(f"`{r_}` ({t_}.{l_})" for t_, l_, r_ in sorted(x for x in REGEL_AUSSER_LISTE if x[0] in WELLE1)) + ". Sie wurden trotzdem vergeben, weil die Lernkarte sie so führt (Vorgabe der Prüfung); die Themenliste des Katalogs könnte um `zahlen.rechengesetze` ergänzt werden.\n")
     f.write("\n## Aufgaben ohne Regel (mit Begründung)\n\n| Aufgabe | Einheit.Lernziel | Begründung |\n|---|---|---|\n")
     for z in ZEILEN:
         if not z[3]:
@@ -474,7 +476,9 @@ with open(os.path.join(HIER, "bestandsvergleich-welle2.md"), "w", encoding="utf-
             + ", ".join(f"`{s_}`" for s_ in WELLE2) + "). Bestand gelesen je Lernziel: `inhalte/themen/<einheit>.json` (alle Pools) und alle "
             "`inhalte/mathe-profi/rollend-*`. Schema = ruft ein geübtes Verfahren direkt ab, baut ein Bestandsformat nach, Text schreibt das Verfahren vor "
             "oder Optionen sind nur ausgerechnete Werte (aufgaben-vorgaben.md, Punkt 17).\n\n"
-            "Baupläne: " + "; ".join(f"{k} {v}" for k, v in BP.items()) + ".\n")
+            "Baupläne: " + "; ".join(f"{k} {v}" for k, v in BP.items()) + ".\n\n"
+            "Regeln der Lernkarten, die im Katalog nicht mit der Einheit in der Themenliste stehen (trotzdem vergeben, weil die Lernkarte sie führt): "
+            + ("; ".join(f"`{r_}` ({t_}.{l_})" for t_, l_, r_ in sorted(x for x in REGEL_AUSSER_LISTE if x[0] in WELLE2)) or "keine") + ".\n")
     for s_ in WELLE2:
         for lz in GEWAEHLT[s_]:
             xs = [(e, a) for e, a in zip(aus[s_], [x for x in A if x["thema"] == s_]) if e["lernkarte"] == lz]

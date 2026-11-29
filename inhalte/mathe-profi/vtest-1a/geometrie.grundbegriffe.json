@@ -1,0 +1,1232 @@
+{
+ "stand": "2026-11-30",
+ "runde": "vtest-1a",
+ "kuerzel": "VT1A",
+ "flug": "vt1a-geometrie.grundbegriffe",
+ "titel": "geometrie.grundbegriffe",
+ "fuer": "Klasse 5",
+ "klasse": 5,
+ "themen": [
+  "geometrie.grundbegriffe"
+ ],
+ "themen_datei_im_bestand": "geometrie.grundbegriffe",
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), Auftrag „Verstehen in Tests“. Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, stufe, typ (Aufgabentyp g), form (optional), zaehlt, lehrplan, ersetzt_test (nur Pool test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp).",
+ "aufgaben": [
+  {
+   "kennung": "VT1A-086",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "strecken",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "teilpunkt_ueber_null",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist die Zahl der Teile vorgegeben; hier muss man aus „doppelt so weit“ selbst die Teilung in 3 Teile erschließen und vom richtigen Ende aus zählen. Warum kein Schema: Der Text nennt die Teilung nicht.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": -3,
+     "rechnung": "5 - 2 * ((5 - (-7)) // 3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Von B aus doppelt so weit gerechnet: 5 − 8"
+    },
+    {
+     "antwort": -1,
+     "rechnung": "-7 + (5 - (-7)) // 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Mitte genommen: −7 + 12 : 2"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "-7 + 2 * ((5 - (-7)) // 3)",
+   "aufgabe": {
+    "l": "strecken",
+    "t": "strecken",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Im Koordinatensystem liegen A(−7 | 2) und B(5 | 2). Der Punkt C liegt auf der Strecke [AB]. C ist von A doppelt so weit entfernt wie von B. Welche erste Zahl (x) hat C?"
+    },
+    "o": {
+     "wert": 1
+    },
+    "c": "-7 + 2 * ((5 - (-7)) // 3)",
+    "w": "[AB] ist 7 + 5 = 12 Einheiten lang, denn die 0 liegt zwischen −7 und 5. Doppelt so weit von A wie von B heißt: 12 in 3 gleiche Teile, C ist 2 Teile von A und 1 Teil von B entfernt. Ein Teil ist 12 : 3 = 4 Einheiten. C liegt 8 Einheiten rechts von A: −7 + 8 = 1. Probe: Von 1 bis 5 sind es 4, von −7 bis 1 sind es 8."
+   }
+  },
+  {
+   "kennung": "VT1A-087",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "strecken",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "addieren_nur_ueber_null",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist der umgekehrte Fehler gezeigt (abziehen statt addieren, die 0 liegt dazwischen); hier wird zu oft addiert, beide Punkte liegen auf derselben Seite. Warum kein Schema: Man muss die Regel der Karte in ihrer anderen Hälfte anwenden und den Fehler erkennen.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "9 + 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind addiert, obwohl die 0 nicht zwischen den Punkten liegt: 9 + 2"
+    },
+    {
+     "antwort": -7,
+     "rechnung": "-9 - (-2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "In der falschen Reihenfolge abgezogen: −9 − (−2); eine Länge ist nie kleiner als null"
+    }
+   ],
+   "loesung_rechnung": "-2 - (-9)",
+   "aufgabe": {
+    "l": "strecken",
+    "t": "strecken",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Im Koordinatensystem liegen A(−9 | 3) und B(−2 | 3). Ein Kind rechnet für die Länge von [AB]: 9 + 2 = 11. Wie lang ist [AB] wirklich (in Einheiten)?"
+    },
+    "o": {
+     "wert": 7
+    },
+    "c": "-2 - (-9)",
+    "w": "Beide Punkte liegen links von der y-Achse, die 0 liegt also nicht zwischen ihnen. Dann zieht man die Koordinaten voneinander ab: Von −9 bis −2 sind es 9 − 2 = 7 Einheiten. Addieren darf man nur, wenn die 0 zwischen den Punkten liegt."
+   }
+  },
+  {
+   "kennung": "VT1A-088",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "strecken",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "weg_ueber_beide_achsen",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort sind die Schritte vorgegeben oder liegen auf einer Seite; hier sind nur Punkte gegeben, und beide Teilstrecken kreuzen eine Achse (einmal x-, einmal y-Richtung). Warum kein Schema: Man muss für beide Richtungen selbst erkennen, ob die 0 dazwischen liegt.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "rechnung": "(5 - 4) + (6 - 2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Beide Male die Zahlen ohne Minus abgezogen: (5 − 4) + (6 − 2)"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "(5 - 4) + (6 + 2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur bei [AB] falsch abgezogen: (5 − 4) + (6 + 2)"
+    },
+    {
+     "antwort": 13,
+     "rechnung": "(5 + 4) + (6 - 2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur bei [BC] falsch abgezogen: (5 + 4) + (6 − 2)"
+    }
+   ],
+   "loesung_rechnung": "(5 - (-4)) + (6 - (-2))",
+   "aufgabe": {
+    "l": "strecken",
+    "t": "strecken",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Im Koordinatensystem liegen A(−4 | −2), B(5 | −2) und C(5 | 6). Wie lang ist der Weg von A geradeaus nach B und dann geradeaus nach C (in Einheiten)?"
+    },
+    "o": {
+     "wert": 17
+    },
+    "c": "(5 - (-4)) + (6 - (-2))",
+    "w": "Von A nach B bleibt die Höhe −2; die 0 liegt zwischen −4 und 5, also 4 + 5 = 9. Von B nach C bleibt die erste Zahl 5; die 0 liegt zwischen −2 und 6, also 2 + 6 = 8. Zusammen sind es 9 + 8 = 17 Einheiten."
+   }
+  },
+  {
+   "kennung": "VT1A-089",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "strecken",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "laengen_vergleichen",
+   "bauplan": "g",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Vier Längen wie im Bestand ausrechnen und vergleichen. Weil Ausrechnen der direkte Weg ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "[CD] mit C(2 | 4) und D(12 | 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wegen der großen Zahl 12 gewählt; [CD] ist aber nur 12 − 2 = 10 lang"
+    },
+    {
+     "index": 2,
+     "antwort": "[EF] mit E(−9 | 0) und F(−1 | 0)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "9 + 1 gerechnet; beide Punkte liegen links von 0, [EF] ist nur 9 − 1 = 8 lang"
+    },
+    {
+     "index": 3,
+     "antwort": "[GH] mit G(−3 | −2) und H(4 | −2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, Strecken unter der x-Achse seien länger; [GH] ist 3 + 4 = 7 lang"
+    }
+   ],
+   "aufgabe": {
+    "l": "strecken",
+    "t": "strecken",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Alle vier Strecken sind waagrecht. Welche ist am längsten?"
+    },
+    "a": [
+     "[CD] mit C(2 | 4) und D(12 | 4)",
+     "[AB] mit A(−6 | 1) und B(5 | 1)",
+     "[EF] mit E(−9 | 0) und F(−1 | 0)",
+     "[GH] mit G(−3 | −2) und H(4 | −2)"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "[AB]: Die 0 liegt zwischen −6 und 5, also 6 + 5 = 11. [CD]: 12 − 2 = 10. [EF]: beide links von 0, also 9 − 1 = 8. [GH]: 3 + 4 = 7. Am längsten ist [AB] mit 11 Einheiten."
+   }
+  },
+  {
+   "kennung": "VT1A-090",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "strecken",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": "viele_antworten",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "zwei_lagen_auf_gleicher_hoehe",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist die Richtung vorgegeben (rechts von E) oder es wird senkrecht gezählt; hier ist die Richtung offen, und die Ablenker prüfen beide Richtungen, das Minus und die Bedeutung von „gleicher Höhe“. Warum kein Schema: Gefragt sind alle Lagen; die Optionen sind Punkte, nicht ausgerechnete Längen.",
+   "regel": "rr.plusminus",
+   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Bei (5 | 4) oder bei (−5 | 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Von der y-Achse aus 5 gezählt statt von P aus"
+    },
+    {
+     "index": 1,
+     "antwort": "Bei (8 | 4) oder bei (−2 | 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das Minus der −3 vergessen und von 3 aus gezählt: 3 + 5 und 3 − 5"
+    },
+    {
+     "index": 2,
+     "antwort": "Bei (−3 | 9) oder bei (−3 | −1)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nach oben und unten gezählt statt auf gleicher Höhe zu bleiben"
+    }
+   ],
+   "aufgabe": {
+    "l": "strecken",
+    "t": "strecken",
+    "p": "sicherung",
+    "s": 3,
+    "g": "transfer",
+    "y": "auswahl",
+    "f": {
+     "text": "Im Koordinatensystem liegt P(−3 | 4). Ein Punkt Q liegt auf gleicher Höhe wie P und ist 5 Einheiten von P entfernt. Wo kann Q liegen?"
+    },
+    "a": [
+     "Bei (5 | 4) oder bei (−5 | 4)",
+     "Bei (8 | 4) oder bei (−2 | 4)",
+     "Bei (−3 | 9) oder bei (−3 | −1)",
+     "Bei (2 | 4) oder bei (−8 | 4)"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Auf gleicher Höhe heißt: Die zweite Zahl bleibt 4. 5 Einheiten nach rechts: −3 + 5 = 2, also (2 | 4). 5 Einheiten nach links: −3 − 5 = −8, also (−8 | 4). Beide Punkte sind möglich."
+   }
+  },
+  {
+   "kennung": "VT1A-091",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "kreis_lage",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "form": "viele_antworten",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "tangente_parallel_verschieben",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist der Abstand zu M direkt gegeben oder ablesbar; hier muss er aus einer Tangente und einer Parallele erst gebildet werden, und es gibt zwei Fälle. Warum kein Schema: Abstand zu M steht nicht im Text, die Fallunterscheidung muss man selbst sehen.",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Immer eine Sekante, weil h näher ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur an die Seite von M gedacht: Dort ist h 5 − 3 = 2 cm von M entfernt; auf der anderen Seite sind es 5 + 3 = 8 cm"
+    },
+    {
+     "index": 1,
+     "antwort": "Immer eine Passante, weil h weiter weg ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur an die Seite weg von M gedacht: Dort ist h 5 + 3 = 8 cm von M entfernt; auf der Seite von M nur 5 − 3 = 2 cm"
+    },
+    {
+     "index": 2,
+     "antwort": "Wieder eine Tangente, weil h parallel zu g ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, parallel verschoben bleibe eine Tangente; h hat aber einen anderen Abstand zu M als g"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "kreis_lage",
+    "t": "kreis_lage",
+    "p": "test",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kreis um M hat den Radius 5 cm. Die Gerade g ist eine Tangente an den Kreis. Die Gerade h ist parallel zu g und 3 cm von g entfernt. Was kann h für den Kreis sein?"
+    },
+    "a": [
+     "Immer eine Sekante, weil h näher ist",
+     "Immer eine Passante, weil h weiter weg ist",
+     "Wieder eine Tangente, weil h parallel zu g ist",
+     "Eine Sekante oder eine Passante, je nach Seite"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "g ist eine Tangente, also ist g genau 5 cm von M entfernt. h ist 3 cm von g entfernt, entweder auf der Seite von M oder auf der anderen Seite. Auf der Seite von M ist h 5 − 3 = 2 cm von M entfernt, weniger als der Radius: eine Sekante. Auf der anderen Seite ist h 5 + 3 = 8 cm entfernt, mehr als der Radius: eine Passante."
+   }
+  },
+  {
+   "kennung": "VT1A-092",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "kreis_lage",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "vom_namen_zum_abstand",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird aus dem Abstand der Name bestimmt; hier umgekehrt aus dem Namen die möglichen Abstände (ein ganzer Bereich, nicht eine Zahl). Warum kein Schema: Umkehrung der geübten Richtung, Antwort ist ein Bereich.",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Jeder Abstand unter 6 cm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Passante und Sekante verwechselt; eine Gerade näher als 6 cm schneidet den Kreis"
+    },
+    {
+     "index": 2,
+     "antwort": "Genau 6 cm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Passante und Tangente verwechselt; bei genau 6 cm berührt g den Kreis"
+    },
+    {
+     "index": 3,
+     "antwort": "Genau 12 cm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, eine Passante müsse doppelt so weit weg sein wie der Radius; schon 7 cm reichen"
+    }
+   ],
+   "aufgabe": {
+    "l": "kreis_lage",
+    "t": "kreis_lage",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kreis um M hat den Radius 6 cm. Die Gerade g ist eine Passante. Welche Abstände von M zu g sind möglich?"
+    },
+    "a": [
+     "Jeder Abstand über 6 cm",
+     "Jeder Abstand unter 6 cm",
+     "Genau 6 cm",
+     "Genau 12 cm"
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Eine Passante verfehlt den Kreis. Das ist so, wenn ihr Abstand zu M größer ist als der Radius. Also ist jeder Abstand über 6 cm möglich, zum Beispiel 7 cm oder 12 cm. Bei genau 6 cm wäre g eine Tangente, darunter eine Sekante."
+   }
+  },
+  {
+   "kennung": "VT1A-093",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "kreis_lage",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "radien_zusammen_vergleichen",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Lage (berühren), aber mit einer falschen Begründung eines Kindes, die nur einen Radius benutzt; geprüft wird, ob man beide Radien zusammen nimmt. Warum kein Schema: Die Fehlbegründung lenkt vom geübten Vergleich ab, man muss sie zurückweisen.",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind nur mit einem Radius verglichen und die Kreise für getrennt gehalten"
+    },
+    {
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, so nahe Kreise überlappen und schneiden sich zweimal"
+    }
+   ],
+   "loesung_rechnung": "1",
+   "aufgabe": {
+    "l": "kreis_lage",
+    "t": "kreis_lage",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Zwei Kreise haben die Radien 4 cm und 3 cm. Ihre Mittelpunkte sind 7 cm voneinander entfernt. Ein Kind sagt: „Die Kreise liegen getrennt, weil 7 cm mehr ist als 4 cm.“ Wie viele gemeinsame Punkte haben die beiden Kreise?"
+    },
+    "o": {
+     "wert": 1
+    },
+    "c": "1",
+    "w": "Man vergleicht den Abstand der Mittelpunkte mit beiden Radien zusammen: 4 + 3 = 7. Der Abstand ist genau 7 cm. Dann berühren sich die Kreise in genau einem Punkt. Das Kind hat nur einen Radius genommen."
+   }
+  },
+  {
+   "kennung": "VT1A-094",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "kreis_lage",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "achse_als_gerade",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie im Bestand, nur ist die Gerade die x-Achse selbst. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "rechnung": "5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Abstand 5 als Zahl der Punkte genommen"
+    },
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, der Kreis liege über der x-Achse, weil M über ihr liegt"
+    }
+   ],
+   "loesung_rechnung": "2",
+   "aufgabe": {
+    "l": "kreis_lage",
+    "t": "kreis_lage",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Im Koordinatensystem liegt ein Kreis um M(−6 | 5) mit dem Radius 7. Wie viele gemeinsame Punkte hat der Kreis mit der x-Achse?"
+    },
+    "o": {
+     "wert": 2
+    },
+    "c": "2",
+    "w": "Der Abstand von M zur x-Achse ist das Lot von M(−6 | 5) nach unten: 5 Einheiten. 5 ist kleiner als der Radius 7. Also ist die x-Achse eine Sekante und schneidet den Kreis in 2 Punkten."
+   }
+  },
+  {
+   "kennung": "VT1A-095",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "kreis_lage",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "ein_abstand_zwei_radien",
+   "bauplan": "g",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ein Kreis und eine Gerade; hier eine Gerade für zwei Kreise mit verschiedenen Radien, mit den Verwechslungen Richtung der Regel und Unterschied der Radien. Warum kein Schema: Kein Bestandsformat mit zwei Kreisen um denselben Mittelpunkt.",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Eine Sekante für den kleinen, eine Passante für den großen Kreis",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Regel umgedreht: Bei 3 cm Abstand ist der kleine Kreis (2 cm) zu klein zum Schneiden"
+    },
+    {
+     "index": 1,
+     "antwort": "Für beide Kreise eine Sekante, weil 3 cm wenig ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht mit jedem Radius einzeln verglichen; 3 cm ist mehr als 2 cm"
+    },
+    {
+     "index": 3,
+     "antwort": "Für den großen Kreis eine Tangente, weil 3 cm der Unterschied der Radien ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit dem Unterschied der Radien verglichen statt mit dem Radius; der große Kreis hat 5 cm"
+    }
+   ],
+   "aufgabe": {
+    "l": "kreis_lage",
+    "t": "kreis_lage",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Zwei Kreise haben denselben Mittelpunkt M, der eine den Radius 2 cm, der andere den Radius 5 cm. Eine Gerade hat von M den Abstand 3 cm. Was ist die Gerade für die beiden Kreise?"
+    },
+    "a": [
+     "Eine Sekante für den kleinen, eine Passante für den großen Kreis",
+     "Für beide Kreise eine Sekante, weil 3 cm wenig ist",
+     "Für den kleinen Kreis eine Passante, für den großen eine Sekante",
+     "Für den großen Kreis eine Tangente, weil 3 cm der Unterschied der Radien ist"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Vergleiche den Abstand 3 cm mit jedem Radius. Beim kleinen Kreis ist 3 cm größer als 2 cm: Die Gerade verfehlt ihn, sie ist eine Passante. Beim großen Kreis ist 3 cm kleiner als 5 cm: Die Gerade schneidet ihn zweimal, sie ist eine Sekante."
+   }
+  },
+  {
+   "kennung": "VT1A-096",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "vierecke",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "raute_rechteck_ueberschneiden",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine einzelne „jede“-Aussage geprüft; hier muss man die Bedingung finden, unter der ein Schluss gilt (Quadrat als gemeinsamer Fall von Raute und Rechteck). Warum kein Schema: Kein Bestandsformat; man muss zwei Namen zugleich bedenken.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Es hat immer recht: Eine Raute ist kein Rechteck.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Übersehen, dass ein Quadrat eine Raute und zugleich ein Rechteck ist"
+    },
+    {
+     "index": 1,
+     "antwort": "Es hat nie recht: Jede Raute ist auch ein Rechteck.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, vier gleich lange Seiten genügten für ein Rechteck; ein Rechteck braucht 4 rechte Winkel"
+    },
+    {
+     "index": 3,
+     "antwort": "Wenn seine Raute 4 rechte Winkel hat, hat es recht.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Bedingung umgedreht: Mit 4 rechten Winkeln ist die Raute ein Quadrat und damit ein Rechteck"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "vierecke",
+    "t": "vierecke",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind sagt: „Mein Viereck ist eine Raute. Also ist es kein Rechteck.“ Wann hat das Kind recht?"
+    },
+    "a": [
+     "Es hat immer recht: Eine Raute ist kein Rechteck.",
+     "Es hat nie recht: Jede Raute ist auch ein Rechteck.",
+     "Es hat recht, wenn seine Raute kein Quadrat ist.",
+     "Wenn seine Raute 4 rechte Winkel hat, hat es recht."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Eine Raute hat 4 gleich lange Seiten. Ein Rechteck braucht 4 rechte Winkel. Hat die Raute 4 rechte Winkel, ist sie ein Quadrat, und ein Quadrat ist auch ein Rechteck. Hat die Raute keine rechten Winkel, ist sie kein Rechteck. Das Kind hat also genau dann recht, wenn seine Raute kein Quadrat ist."
+   }
+  },
+  {
+   "kennung": "VT1A-097",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "vierecke",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "nachbarseiten_gegen_gegenseiten",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort stehen die gleichen Seiten als Gegenseiten in der Reihenfolge; hier sind die gleichen Seiten benannt, und man muss aus den Ecken erschließen, dass sie Nachbarn sind. Warum kein Schema: Die Zuordnung Nachbar/Gegenseite ist der Prüfpunkt.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Parallelogramm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gleich lange Seiten für Gegenseiten gehalten; hier sind die gleich langen Seiten Nachbarn: [AB] und [BC] treffen sich in B"
+    },
+    {
+     "index": 1,
+     "antwort": "Raute",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, zwei Paare gleich langer Seiten genügten; eine Raute braucht 4 gleich lange Seiten"
+    },
+    {
+     "index": 2,
+     "antwort": "Rechteck",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gegenseiten und Nachbarseiten verwechselt und die rechten Winkel nicht geprüft; das Viereck hat keinen"
+    }
+   ],
+   "aufgabe": {
+    "l": "vierecke",
+    "t": "vierecke",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Im Viereck ABCD sind die Seiten [AB] und [BC] je 5 cm lang, die Seiten [CD] und [DA] je 8 cm. Das Viereck hat keinen rechten Winkel. Welcher Name passt am genauesten?"
+    },
+    "a": [
+     "Parallelogramm",
+     "Raute",
+     "Rechteck",
+     "Drachen"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "[AB] und [BC] haben die Ecke B gemeinsam, sie sind Nachbarseiten. Ebenso [CD] und [DA] mit der Ecke D. Zwei Paare gleich langer Nachbarseiten hat ein Drachen. Gegenseiten wären [AB] und [CD]; die sind 5 cm und 8 cm lang, also verschieden."
+   }
+  },
+  {
+   "kennung": "VT1A-098",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "vierecke",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "vierte_ecke_rechteck",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort Parallelogramm mit schräger Seite, Antwort als Lücken; hier Rechteck mit Wahl, die Ablenker prüfen Reihenfolge der Koordinaten, Rechteck gegen Quadrat und falschen Startpunkt. Warum kein Schema: Andere Figur, andere Fehler; ich halte es für eine Umkehrung (Figur gegeben, Punkt gesucht).",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Bei (4 | 1)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die beiden Zahlen von D vertauscht: erst x, dann y"
+    },
+    {
+     "index": 1,
+     "antwort": "Bei (1 | 5)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, alle Seiten müssten 4 lang sein wie [AB]; das wäre ein Quadrat, und [BC] ist nur 3 lang"
+    },
+    {
+     "index": 2,
+     "antwort": "Bei (4 | 5)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Von C aus 1 nach links und 1 nach oben gegangen statt von A aus nach oben"
+    }
+   ],
+   "aufgabe": {
+    "l": "vierecke",
+    "t": "vierecke",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Im Koordinatensystem liegen A(1 | 1), B(5 | 1) und C(5 | 4). Wo muss D liegen, damit ABCD ein Rechteck wird?"
+    },
+    "a": [
+     "Bei (4 | 1)",
+     "Bei (1 | 5)",
+     "Bei (4 | 5)",
+     "Bei (1 | 4)"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "[AB] ist waagrecht, [BC] geht von B 3 nach oben. Im Rechteck ist [DA] so lang wie [BC] und liegt gegenüber. Also geht man von A 3 nach oben: D(1 | 4). Dann ist [CD] waagrecht und 4 lang wie [AB]."
+   }
+  },
+  {
+   "kennung": "VT1A-099",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "vierecke",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "name_aus_koordinaten",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Bestandsformat (genauester Name aus Koordinaten), hier mit Seiten über die Achsen hinweg. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Rechteck",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die rechten Winkel gesehen und nicht nachgemessen: [AB] und [BC] sind beide 6 lang"
+    },
+    {
+     "index": 2,
+     "antwort": "Raute",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die gleich langen Seiten gesehen, aber die 4 rechten Winkel übersehen; der genaueste Name ist Quadrat"
+    },
+    {
+     "index": 3,
+     "antwort": "Parallelogramm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die parallelen Gegenseiten gesehen"
+    }
+   ],
+   "aufgabe": {
+    "l": "vierecke",
+    "t": "vierecke",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Im Koordinatensystem werden A(−3 | −1), B(3 | −1), C(3 | 5) und D(−3 | 5) der Reihe nach verbunden. Welcher Name passt am genauesten zu diesem Viereck?"
+    },
+    "a": [
+     "Rechteck",
+     "Quadrat",
+     "Raute",
+     "Parallelogramm"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "[AB] ist waagrecht, die 0 liegt zwischen −3 und 3: 3 + 3 = 6. [BC] geht senkrecht von −1 bis 5: 1 + 5 = 6. Ebenso sind [CD] und [DA] 6 lang. Die Seiten laufen waagrecht und senkrecht, also hat das Viereck 4 rechte Winkel. 4 gleich lange Seiten und 4 rechte Winkel: ein Quadrat."
+   }
+  },
+  {
+   "kennung": "VT1A-100",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "vierecke",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "gemeinsame_eigenschaft",
+   "bauplan": "g",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ein Name bestimmt oder eine Aussage geprüft; hier werden drei Vierecke über ihre Eigenschaften verglichen (gemeinsam bei zweien, fehlt beim dritten). Warum kein Schema: Die Tabelle der Karte muss quer gelesen werden.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "4 rechte Winkel",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur ans Quadrat gedacht; eine Raute hat keinen rechten Winkel, das Rechteck dagegen schon"
+    },
+    {
+     "index": 2,
+     "antwort": "Gegenseiten gleich lang",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Diese Eigenschaft hat das Rechteck auch"
+    },
+    {
+     "index": 3,
+     "antwort": "Kein rechter Winkel",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur an die Raute gedacht; das Quadrat hat 4 rechte Winkel"
+    }
+   ],
+   "aufgabe": {
+    "l": "vierecke",
+    "t": "vierecke",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Welche Eigenschaft haben ein Quadrat und eine Raute immer, ein Rechteck mit verschieden langen Nachbarseiten aber nicht?"
+    },
+    "a": [
+     "4 gleich lange Seiten",
+     "4 rechte Winkel",
+     "Gegenseiten gleich lang",
+     "Kein rechter Winkel"
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Quadrat und Raute haben beide 4 gleich lange Seiten. Ein Rechteck mit verschieden langen Nachbarseiten hat das nicht. 4 rechte Winkel hat die Raute nicht immer. Gleich lange Gegenseiten hat auch das Rechteck. Keinen rechten Winkel hat nur die Raute, das Quadrat nicht."
+   }
+  },
+  {
+   "kennung": "VT1A-101",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "verstehen",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "abstand_null_sekante",
+   "bauplan": "a",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird mit bestimmten Zahlen geprüft; hier gilt die Aussage für alle Kreise, und man muss den Abstand 0 selbst erkennen und begründen, warum kein Gegenbeispiel möglich ist. Warum kein Schema: Kein Maß gegeben, die Begründung ist der Kern.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie stimmt nicht: Eine solche Gerade ist eine Tangente.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Tangente und Sekante verwechselt; eine Tangente ist so weit weg wie der Radius"
+    },
+    {
+     "index": 1,
+     "antwort": "Man kann es nicht sagen: Ist der Radius kleiner als 1 cm, ist es eine Passante.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, der Abstand hänge vom Radius ab; er ist aber 0, und jeder Radius ist größer als 0"
+    },
+    {
+     "index": 2,
+     "antwort": "Sie stimmt nur, wenn die Gerade waagrecht ist.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Richtung der Geraden zähle; es zählt nur der Abstand zum Mittelpunkt"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Aussage: „Jede Gerade, die durch den Mittelpunkt eines Kreises geht, ist eine Sekante dieses Kreises.“ Welche Antwort stimmt?"
+    },
+    "a": [
+     "Sie stimmt nicht: Eine solche Gerade ist eine Tangente.",
+     "Man kann es nicht sagen: Ist der Radius kleiner als 1 cm, ist es eine Passante.",
+     "Sie stimmt nur, wenn die Gerade waagrecht ist.",
+     "Sie stimmt: Der Abstand zum Mittelpunkt ist 0, also kleiner als der Radius."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Geht die Gerade durch den Mittelpunkt, ist ihr Abstand zum Mittelpunkt 0. Der Radius ist größer als 0. Abstand kleiner als Radius heißt Sekante. Das gilt für jeden Kreis und jede Richtung der Geraden, die Aussage stimmt also immer."
+   }
+  },
+  {
+   "kennung": "VT1A-102",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "gegenbeispiel_muss_voraussetzung_haben",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist die Voraussetzung „zwei rechte Winkel“; hier „zwei Paare paralleler Seiten“, und ein Ablenker erfüllt die Voraussetzung gar nicht (kein Gegenbeispiel, obwohl kein Rechteck). Warum kein Schema: Man muss Voraussetzung und Folgerung getrennt prüfen.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ein Quadrat",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Ein Quadrat hat zwei Paare paralleler Seiten und ist ein Rechteck; bei ihm stimmt die Aussage"
+    },
+    {
+     "index": 1,
+     "antwort": "Ein Rechteck mit 8 cm und 2 cm langen Seiten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Bei einem Rechteck stimmt die Aussage"
+    },
+    {
+     "index": 3,
+     "antwort": "Ein Drachen ohne parallele Seiten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Für ein Viereck ohne parallele Seiten sagt die Aussage nichts; es ist kein Gegenbeispiel"
+    }
+   ],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Aussage: „Jedes Viereck mit zwei Paaren paralleler Seiten ist ein Rechteck.“ Welches Viereck ist ein Gegenbeispiel?"
+    },
+    "a": [
+     "Ein Quadrat",
+     "Ein Rechteck mit 8 cm und 2 cm langen Seiten",
+     "Ein Parallelogramm ohne rechten Winkel",
+     "Ein Drachen ohne parallele Seiten"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Ein Gegenbeispiel muss zwei Paare paralleler Seiten haben und trotzdem kein Rechteck sein. Ein Parallelogramm hat parallele Gegenseiten; ohne rechten Winkel ist es kein Rechteck. Quadrat und Rechteck erfüllen die Aussage, der Drachen hat gar keine parallelen Seiten."
+   }
+  },
+  {
+   "kennung": "VT1A-103",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "beispiele_reichen_nicht",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort im Zeilenformat oder an Vierecken; hier an Kreis und Gerade, und gefragt ist, was aus Leas Beispielen folgt. Warum kein Schema: Gefragt ist das Urteil über den Beweis.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie hat recht: Drei passende Beispiele genügen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, Beispiele beweisen eine „immer“-Aussage"
+    },
+    {
+     "index": 1,
+     "antwort": "Das stimmt, weil 2 cm ein sehr kleiner Abstand ist.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht mit dem Radius verglichen; ob 2 cm klein ist, hängt vom Radius ab"
+    },
+    {
+     "index": 3,
+     "antwort": "Man kann es nicht wissen: Es gibt unendlich viele Kreise.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht gesehen, dass ein einziges Gegenbeispiel genügt"
+    }
+   ],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Lea zeichnet drei Kreise mit verschiedenen Radien und zu jedem eine Gerade mit 2 cm Abstand vom Mittelpunkt. Jedes Mal ist es eine Sekante. Lea sagt: „Eine Gerade mit 2 cm Abstand vom Mittelpunkt ist immer eine Sekante.“ Welche Antwort stimmt?"
+    },
+    "a": [
+     "Sie hat recht: Drei passende Beispiele genügen.",
+     "Das stimmt, weil 2 cm ein sehr kleiner Abstand ist.",
+     "Sie irrt sich: Bei einem Radius von 1 cm ist die Gerade eine Passante.",
+     "Man kann es nicht wissen: Es gibt unendlich viele Kreise."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Ob die Gerade eine Sekante ist, hängt vom Radius ab: Der Abstand muss kleiner sein als der Radius. Bei einem Kreis mit 1 cm Radius ist 2 cm mehr als der Radius, die Gerade ist eine Passante. Dieses eine Gegenbeispiel widerlegt Leas Aussage. Ihre drei Beispiele hatten wohl alle einen Radius über 2 cm."
+   }
+  },
+  {
+   "kennung": "VT1A-104",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "punkt_als_gegenbeispiel",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Ähnlich zu rollend-12 (andere Aussage, vier Punkte statt Tabelle). Weil jeder Punkt nur eingesetzt wird, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Q(−4 | 2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Q liegt links von der y-Achse; für ihn sagt die Aussage nichts"
+    },
+    {
+     "index": 2,
+     "antwort": "R(2 | 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "R liegt rechts von der y-Achse und über der x-Achse; bei ihm stimmt die Aussage"
+    },
+    {
+     "index": 3,
+     "antwort": "S(−2 | −4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "S liegt unter der x-Achse, aber links von der y-Achse; für ihn sagt die Aussage nichts"
+    }
+   ],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Aussage: „Jeder Punkt, der rechts von der y-Achse liegt, liegt auch über der x-Achse.“ Welcher Punkt ist ein Gegenbeispiel?"
+    },
+    "a": [
+     "Q(−4 | 2)",
+     "P(4 | −2)",
+     "R(2 | 4)",
+     "S(−2 | −4)"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Ein Gegenbeispiel muss rechts von der y-Achse liegen (erste Zahl größer als 0) und nicht über der x-Achse (zweite Zahl nicht größer als 0). Nur P(4 | −2) erfüllt beides: 4 nach rechts, 2 nach unten."
+   }
+  },
+  {
+   "kennung": "VT1A-105",
+   "thema": "geometrie.grundbegriffe",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 2",
+   "idee": "winkel_halbieren",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird ein einzelner Winkel eingeordnet; hier gilt eine Aussage für alle stumpfen Winkel, und ein Ablenker nennt ein Gegenbeispiel, das die Voraussetzung nicht erfüllt. Warum kein Schema: Kein Winkel gegeben, die Grenzen 90° und 180° müssen halbiert werden.",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie stimmt nie: Die Hälften eines stumpfen Winkels sind wieder stumpf.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Winkelart bleibe beim Halbieren gleich; 120° : 2 = 60° ist spitz"
+    },
+    {
+     "index": 2,
+     "antwort": "Sie stimmt manchmal: Bei 100° ja, bei 170° bleibt mehr als 90°.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Falsch halbiert; 170° : 2 = 85° ist auch spitz"
+    },
+    {
+     "index": 3,
+     "antwort": "Sie stimmt nicht: Ein Gegenbeispiel ist 200°.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "200° ist überstumpf, nicht stumpf; für ihn sagt die Aussage nichts"
+    }
+   ],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Aussage: „Halbiert man einen stumpfen Winkel, entstehen zwei spitze Winkel.“ Welche Antwort stimmt?"
+    },
+    "a": [
+     "Sie stimmt nie: Die Hälften eines stumpfen Winkels sind wieder stumpf.",
+     "Sie stimmt immer: Die Hälfte von weniger als 180° ist weniger als 90°.",
+     "Sie stimmt manchmal: Bei 100° ja, bei 170° bleibt mehr als 90°.",
+     "Sie stimmt nicht: Ein Gegenbeispiel ist 200°."
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Ein stumpfer Winkel ist größer als 90° und kleiner als 180°. Seine Hälfte ist größer als 45° und kleiner als 90°, also spitz. Das gilt für jeden stumpfen Winkel, zum Beispiel 170° : 2 = 85°. 200° ist kein stumpfer Winkel und darum kein Gegenbeispiel."
+   }
+  }
+ ]
+}

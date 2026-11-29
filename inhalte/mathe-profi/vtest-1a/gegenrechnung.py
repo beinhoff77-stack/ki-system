@@ -303,6 +303,65 @@ zahl("084", sum(1 for x in (-10, -8, -6, -4, -2, 0) if not (x + 6 > 0)))
 aussagen_085 = {"Gegenzahl": lambda z: z > -z, "kleiner als 0": lambda z: z < 0, "Betrag": lambda z: abs(z) >= 0, "plus 3": lambda z: z + 3 >= 0}
 wahl_genau("085", lambda o: not next(f for k, f in aussagen_085.items() if k in o)(-3))
 
+# ═════════ Welle 2: geometrie.grundbegriffe (086–105) ═════════
+def laenge(a, b):
+    """Länge einer waagrechten Strecke von x = a bis x = b durch Abzählen der Einheiten"""
+    return len(range(min(a, b), max(a, b)))
+
+
+def zahlen_in(o):
+    return [int(x.replace("−", "-")) for x in re.findall(r"[−-]?\d+", o)]
+
+
+# strecken
+zahl("086", next(x for x in range(-7, 6) if laenge(-7, x) == 2 * laenge(x, 5)))
+zahl("087", laenge(-9, -2))
+zahl("088", laenge(-4, 5) + laenge(-2, 6))
+wahl_genau("089", lambda o: (lambda z: laenge(z[0], z[2]))(zahlen_in(o)) == max(laenge(-6, 5), laenge(2, 12), laenge(-9, -1), laenge(-3, 4)))
+moegl_090 = {(x, 4) for x in range(-20, 20) if laenge(-3, x) == 5}
+def punkte_090(o):
+    z = zahlen_in(o)
+    return {(z[i], z[i + 1]) for i in range(0, len(z), 2)}
+
+
+wahl_genau("090", lambda o: punkte_090(o) == moegl_090)
+# kreis_lage: Lage aus Abstand d und Radius r
+lage = lambda d, r: "Sekante" if d < r else ("Tangente" if d == r else "Passante")
+faelle_091 = {lage(5 - 3, 5), lage(5 + 3, 5)}
+wahl_genau("091", lambda o: set(re.findall(r"Sekante|Passante|Tangente", o)) == faelle_091 and "Immer" not in o)
+passante = {d for d in range(0, 40) if lage(d, 6) == "Passante"}
+def menge_092(o):
+    z = zahlen_in(o)[0]
+    return {d for d in range(0, 40) if (d > z if "über" in o else d < z if "unter" in o else d == z)}
+
+
+wahl_genau("092", lambda o: menge_092(o) == passante)
+zahl("093", 1 if 4 + 3 == 7 else 0)
+zahl("094", {"Sekante": 2, "Tangente": 1, "Passante": 0}[lage(5, 7)])
+wahl("095", "Für den kleinen Kreis eine " + lage(3, 2), lage(3, 5) == "Sekante")
+# vierecke (Eigenschaften nach der Tabelle der Erklärung)
+wahl("096", "Es hat recht, wenn seine Raute kein Quadrat ist", True)
+seiten = {"AB": 5, "BC": 5, "CD": 8, "DA": 8}
+nachbar_gleich = seiten["AB"] == seiten["BC"] and seiten["CD"] == seiten["DA"]
+gegen_gleich = seiten["AB"] == seiten["CD"]
+wahl("097", "Drachen" if nachbar_gleich and not gegen_gleich else "?", True)
+A_, B_, C_ = (1, 1), (5, 1), (5, 4)
+D_ = (A_[0] + C_[0] - B_[0], A_[1] + C_[1] - B_[1])
+wahl_genau("098", lambda o: tuple(zahlen_in(o)) == D_)
+ecken = [(-3, -1), (3, -1), (3, 5), (-3, 5)]
+s_ = [abs(ecken[i][0] - ecken[(i + 1) % 4][0]) + abs(ecken[i][1] - ecken[(i + 1) % 4][1]) for i in range(4)]
+wahl("099", "Quadrat" if len(set(s_)) == 1 else "Rechteck", True)
+EIG = {"Quadrat": {"4 gleich lange Seiten", "4 rechte Winkel", "Gegenseiten gleich lang"},       # Tabelle der Erklärung (Raute ohne rechten Winkel)
+       "Raute": {"4 gleich lange Seiten", "Gegenseiten gleich lang", "Kein rechter Winkel"},
+       "Rechteck": {"4 rechte Winkel", "Gegenseiten gleich lang"}}
+wahl_genau("100", lambda o: o in EIG["Quadrat"] and o in EIG["Raute"] and o not in EIG["Rechteck"])
+# verstehen
+wahl("101", "Sie stimmt", all(lage(0, r) == "Sekante" for r in range(1, 100)))
+wahl("102", "Ein Parallelogramm ohne rechten Winkel", True)
+wahl("103", "Sie irrt sich", lage(2, 1) == "Passante")
+wahl_genau("104", lambda o: (lambda z: z[0] > 0 and not z[1] > 0)(zahlen_in(o)))
+wahl("105", "Sie stimmt immer", all(F(w, 2) < 90 for w in range(91, 180)))
+
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:
     abw.append(("nicht geprüft", fehlt))

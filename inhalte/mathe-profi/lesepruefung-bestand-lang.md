@@ -73,7 +73,7 @@ Aufruf des Skripts: `python3 -I inhalte/mathe-profi/lesepruefung-bestand-lang.py
 
 1. **Beweis-Aufgaben ohne Figur und ohne eingeführte Bezeichnungen** (geometrie.kreis/beweis, geometrie.winkelsaetze/beweisen):
    Punkte und Winkel (M, A, B, C, α, β, γ, p) kommen im Text nicht vor, nur in der Erklärung samt Bild. Größte Gruppe
-   (14 Aufgaben aus 4 Vorlagenfamilien), als Grenzfall eingestuft, weil ein Kind mit frischer Erklärung es ergänzen kann.
+   (mehr als ein Dutzend Vorlagen), als Grenzfall eingestuft, weil ein Kind mit frischer Erklärung es ergänzen kann.
 2. **Köder und Reste anderer Vorlagen**: überflüssige Angaben (Preis, Gewicht, Inhalt) sind in mehreren Aufgaben
    absichtlich; unproblematisch, solange der Text sonst kurz ist. Problematisch sind Reste, die den Text unlesbar machen
    (stochastik: „ohne Befund“/„Gerät“ bei E-Mails, Hinweis „Spamen“).
@@ -111,4 +111,4 @@ Aufruf des Skripts: `python3 -I inhalte/mathe-profi/lesepruefung-bestand-lang.py
   sonder.optimierung/sach, daten.stichproben/repraesentativ) eine Variante ein Problem hat, das die gelesene nicht hat
   (z. B. bei Aufgaben, bei denen die Zahlen eine Sonderlage erzeugen). Das Skript kann diese Varianten mit `--liste`
   vollständig ausgeben, wenn jemand gezielt nachsehen will.
-- Die dreizehn Rechnungen im Kopf sind keine Rechenprüfung. Ich habe keine Aufgabe geändert.
+- Die Nachrechnungen im Kopf sind keine Rechenprüfung. Es wurde keine Aufgabe geändert.

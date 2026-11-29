@@ -303,7 +303,8 @@
    "loesung_rechnung": [
     "4",
     "4 * 4 * 4",
-    "64 / 4"
+    "64 / 4",
+    "-1 + 3"
    ],
    "fehlbilder": [
     {
@@ -329,6 +330,22 @@
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "4 · 64 gerechnet statt 64 : 4"
+    },
+    {
+     "luecke": 4,
+     "antwort": -3,
+     "rechnung": "-1 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Exponenten −1 und 3 malgenommen statt addiert"
+    },
+    {
+     "luecke": 4,
+     "antwort": 4,
+     "rechnung": "3 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Exponenten voneinander abgezogen: 3 − (−1)"
     }
    ],
    "regel": "rr.potenz",
@@ -341,23 +358,25 @@
     "g": "mehrschritt",
     "y": "luecken",
     "f": {
-     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.",
-     "schablone": "4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □",
+     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Rechne 4⁻¹ · 4³ mit Werten aus und schreibe das Ergebnis als Potenz von 4.",
+     "schablone": "4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □ = 4 hoch □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
       4,
       64,
-      16
+      16,
+      2
      ]
     },
     "c": [
      "4",
      "4 * 4 * 4",
-     "64 / 4"
+     "64 / 4",
+     "-1 + 3"
     ],
-    "w": "4⁻¹ = 1/4 und 4³ = 64. Also 4⁻¹ · 4³ = 64/4 = 16. Rechts steht 4² = 16. Beides passt, das Gesetz gilt auch hier: −1 + 3 = 2."
+    "w": "4⁻¹ = 1/4 und 4³ = 64. Also 4⁻¹ · 4³ = 64/4 = 16, und 16 = 4 · 4 = 4². Das passt zum Gesetz: −1 + 3 = 2. Es gilt also auch mit dem Exponenten −1."
    }
   },
   {
@@ -964,7 +983,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?"
+     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?"
     },
     "a": [
      "Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.",

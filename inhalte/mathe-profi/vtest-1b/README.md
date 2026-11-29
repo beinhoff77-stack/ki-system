@@ -39,7 +39,7 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `messen.flaechen_vielecke` | `rueckwaerts` | 1 | 3 | 3 | 4 / 3 | 4 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 2, fehler_detektiv 1, umkehren 1 |
 | `messen.flaechen_vielecke` | `zusammengesetzt` | 1 | 3 | 3 | 4 / 3 | 2 / 2 / 3 | darstellung 3, fehler 1, rueckwaerts 1, transfer 1, umkehr 1 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `messen.flaechen_vielecke` | `verstehen` | 1 | 3 | 3 | 4 / 3 | 4 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, transfer 1, umkehr 2 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
-| `terme.bruchterme` | `definitionsmenge` | 1 | 2 | 2 | 3 / 2 | 1 / 2 / 2 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
+| `terme.bruchterme` | `definitionsmenge` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
 | `terme.bruchterme` | `kuerzen` | 1 | 2 | 2 | 3 / 2 | 1 / 2 / 2 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
 | `terme.bruchterme` | `addieren` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 3, bruecke 1, umkehren 1 |
 | `terme.bruchterme` | `fehler_finden` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 3, bruecke 1, fehler_detektiv 1 |
@@ -49,7 +49,7 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `terme.potenzgesetze_ganzzahlig` | `warum_gilt` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `exponent_und_potenz` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `fehler_ganz` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 2, fehler 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
-| Summe | 27 Lernziele | 27 | 67 | 67 | 94 / 67 | 58 / 48 / 55 | | |
+| Summe | 27 Lernziele | 27 | 67 | 67 | 94 / 67 | 59 / 47 / 55 | | |
 
 Typen insgesamt:
 
@@ -89,7 +89,7 @@ Formen insgesamt:
 | `gleichungen.formeln` | VT1B-140 bis VT1B-154 | 15 |
 | `terme.potenzgesetze_ganzzahlig` | VT1B-155 bis VT1B-169 | 15 |
 
-Fehlbilder: 566 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 567 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

@@ -318,58 +318,58 @@
    "idee": "ungewohnte_umstellung",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "6 + 3 * 5",
-    "21 / 3 - 2",
-    "9 / 3"
+    "6 + 3 * 8",
+    "30 / 3 - 2",
+    "30 / 3 - 6"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 45,
-     "rechnung": "(6 + 3) * 5",
+     "antwort": 72,
+     "rechnung": "(6 + 3) * 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Punkt vor Strich nicht beachtet: (6 + 3) · 5"
+     "beschreibung": "Punkt vor Strich nicht beachtet: (6 + 3) · 8"
     },
     {
      "luecke": 1,
-     "antwort": 14,
-     "rechnung": "6 + 3 + 5",
+     "antwort": 17,
+     "rechnung": "6 + 3 + 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "alles addiert: 6 + 3 + 5"
+     "beschreibung": "alles addiert: 6 + 3 + 8"
     },
     {
      "luecke": 2,
-     "antwort": 1,
-     "rechnung": "21 / 3 - 6",
+     "antwort": 28,
+     "rechnung": "30 - 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "statt Idas 2 die Grundgebühr 6 abgezogen: 21 : 3 − 6"
+     "beschreibung": "30 − 2 gerechnet und das Teilen durch 3 vergessen"
     },
     {
      "luecke": 2,
-     "antwort": 19,
-     "rechnung": "21 - 2",
+     "antwort": 4,
+     "rechnung": "30 / 3 - 6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "21 − 2 gerechnet und das Teilen durch 3 vergessen"
+     "beschreibung": "bei Ida wie bei Ben die ganze Grundgebühr 6 abgezogen"
     },
     {
      "luecke": 3,
-     "antwort": 9,
-     "rechnung": "9",
+     "antwort": 8,
+     "rechnung": "8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die ganze Grundgebühr 9 genommen; nach dem Teilen durch 3 muss auch sie geteilt werden"
+     "beschreibung": "geglaubt, beide Formen müssten dasselbe liefern, ohne zu rechnen"
     },
     {
      "luecke": 3,
-     "antwort": 2,
-     "rechnung": "2",
+     "antwort": 24,
+     "rechnung": "30 - 6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Idas Zahl 2 einfach übernommen"
+     "beschreibung": "30 − 6 gerechnet und das Teilen durch 3 vergessen"
     }
    ],
    "ersetzt_test": true,
@@ -382,23 +382,23 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2; sie zieht also nicht die Grundgebühr 6 ab, sondern 2. Welche Kosten K gehören zu s = 5 km, und welchen Wert liefert Idas Umstellung für dieses K? Ein anderes Taxi kostet 9 € Grundgebühr und 3 € für jeden Kilometer. Welche Zahl muss dort in Idas Form s = K : 3 − □ stehen, damit die Umstellung richtig ist?",
-     "schablone": "K = □ €; Idas Umstellung liefert s = □; beim zweiten Taxi: s = K : 3 − □",
+     "text": "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Prüfe beide mit einer Fahrt von 8 km: Welche Kosten K gehören dazu, und welchen Wert liefert Idas Form und welchen Bens Form für dieses K?",
+     "schablone": "K = □ €; Idas Form liefert s = □; Bens Form liefert s = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      21,
-      5,
-      3
+      30,
+      8,
+      4
      ]
     },
     "c": [
-     "6 + 3 * 5",
-     "21 / 3 - 2",
-     "9 / 3"
+     "6 + 3 * 8",
+     "30 / 3 - 2",
+     "30 / 3 - 6"
     ],
-    "w": "K = 6 + 3 · 5 = 6 + 15 = 21 €. Idas Umstellung: 21 : 3 − 2 = 7 − 2 = 5. Das passt, und auch mit einer zweiten Zahl, z. B. s = 2 (K = 12, 12 : 3 − 2 = 2). Idas Form ist richtig, weil (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2 ist: Wer erst teilt, muss auch die Grundgebühr teilen. Falsch wäre K : 3 − 6, dort würde die ganze Grundgebühr nach dem Teilen abgezogen. Beim zweiten Taxi: (K − 9) : 3 = K : 3 − 3, also steht dort 3. Probe: s = 4 gibt K = 21, und 21 : 3 − 3 = 4."
+    "w": "K = 6 + 3 · 8 = 6 + 24 = 30 €. Idas Form: 30 : 3 − 2 = 10 − 2 = 8, das ist wieder die Strecke. Bens Form: 30 : 3 − 6 = 10 − 6 = 4, nicht 8. Richtig umgestellt ist s = (K − 6) : 3. Teilt man zuerst durch 3, muss man auch die Grundgebühr durch 3 teilen: (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2. Darum stimmt Idas Form, obwohl sie wie das falsche Muster „K : p − G“ der Lernkarte aussieht: Sie zieht nicht G = 6 ab, sondern 6 : 3 = 2. Bens Form ist genau das falsche Muster."
    }
   },
   {

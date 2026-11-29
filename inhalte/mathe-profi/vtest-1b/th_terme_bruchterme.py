@@ -79,15 +79,14 @@ neu(T, "definitionsmenge", "korrektur", "mehrschritt", W(
     lambda: _verboten("(x+5)/(x-5) + F(3)/(2*x)") == {F(0), F(5)} and _wert("(x+5)/(x-5) + F(3)/(2*x)", -5) == F(3, -10) and _wert("(x+5)/(x-5) + F(3)/(2*x)", 2) is not None, pos=2),
     lp=LP, idee="D_zwei_nenner", schema=True)
 # Sicherung 1 (Stufe 3): begründen, warum ein Nenner nie 0 wird
-neu(T, "definitionsmenge", "sicherung", "begruenden", W(
-    f"Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {{−1}}.“ Dabei steht {BZ}. Zur Erinnerung: Ein Quadrat x² = x · x ist für jede Zahl x größer als 0 oder gleich 0. Welche Aussage stimmt?",
-    "D = ℚ, denn x² ist nie negativ, also ist x² + 1 mindestens 1.",
-    [("D = ℚ \\ {−1}, denn für x = −1 wird der Nenner x² + 1 null.", "x² + 1 wie x + 1 behandelt; für x = −1 ist x² + 1 = 1 + 1 = 2"),
-     ("D = ℚ \\ {−1; 1}, denn x² + 1 wird für x = 1 und für x = −1 null.", "x² + 1 mit x² − 1 verwechselt; für x = 1 und für x = −1 ist x² + 1 = 2"),
-     ("D = ℚ \\ {0}, denn für x = 0 ist x² null und damit auch der Nenner.", "übersehen, dass zu x² noch 1 addiert wird; für x = 0 ist der Nenner 0 + 1 = 1")],
-    "Ein Quadrat ist nie negativ: x² ist 0 oder größer. Dann ist x² + 1 mindestens 1 und nie 0. Kein x ist verboten, D = ℚ. "
-    "Für x = −1 und für x = 1 ist der Nenner 1 + 1 = 2, für x = 0 ist er 1.",
-    lambda: not _verboten("F(3)/(x*x+1)") and all((x * x + 1) >= 1 for x in _q(10, 6)) and (F(-1) ** 2 + 1) == 2 and (F(1) ** 2 + 1) == 2 and (F(0) ** 2 + 1) == 1, pos=0),
+neu(T, "definitionsmenge", "sicherung", "begruenden", Z(
+    f"Zur Erinnerung: x · x ist nie kleiner als 0. Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {{−1}}.“ Dabei steht {BZ}. "
+    "Für wie viele Zahlen x ist der Term 3/(x² + 1) nicht definiert?",
+    0, "1 - 1", len(_verboten("F(3)/(x*x+1)")),
+    "Der Term ist nur dort nicht definiert, wo der Nenner x² + 1 null wird. x² = x · x ist nie kleiner als 0, also ist x² + 1 mindestens 1 und nie 0. "
+    "Darum ist der Term für keine Zahl nicht definiert: 0 Zahlen, D = ℚ. Tim irrt: Für x = −1 ist der Nenner (−1) · (−1) + 1 = 2.",
+    [B("1", "wie Tim x² + 1 wie x + 1 behandelt und −1 ausgeschlossen; für x = −1 ist der Nenner aber 2"),
+     B("1 + 1", "x² + 1 mit x² − 1 verwechselt und 1 und −1 ausgeschlossen; dort ist der Nenner 2")]),
     lp=LP, idee="nenner_nie_null", schema=False)
 # Sicherung 2 (Stufe 2): umkehren – gleiche Definitionsmenge für einen zweiten Term
 neu(T, "definitionsmenge", "sicherung", "umkehr", Z(

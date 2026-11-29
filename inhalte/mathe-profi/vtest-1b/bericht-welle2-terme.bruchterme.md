@@ -26,7 +26,7 @@ Kennungen VT1B-120 bis VT1B-139 (20 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 ## Blindlösung (Vorgabe 20)
 
-Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Die geänderten Aufgaben gehen erneut in die Blindlösung; Eingabe dafür ist die neu erzeugte `blind-welle2-<einheit>.md`.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -38,26 +38,26 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 
 | Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|
-| VT1B-120 | definitionsmenge | Test | parameter / – / luecken | nein | ✓ | bestanden | „feste Bruchzahl a“: Parameter ist Stoff der Karte nicht; im Bestand von gleichungen.bruch gleichartig. Im Test kein Erklärsatz. |
-| VT1B-121 | definitionsmenge | Korrektur | einkleidung / bruecke / luecken | nein | ✓ | bestanden | Sachlage: bei x = 4 zahlt ein Kind allein 240 € – möglich, aber ungewohnt. „Mindestens ein Kind fährt mit“ steht im Text (sonst zweite Lesart x = 3). |
-| VT1B-122 | definitionsmenge | Korrektur | mehrschritt / – / auswahl | ja | ✓ | bestanden, danach geändert: doppeltes „x steht“ im Fragetext entfernt (Fehler in der Textbausteinkonstante) | Schema (D bestimmen). |
-| VT1B-123 | definitionsmenge | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden, danach geändert: doppeltes „x steht“ entfernt; Erinnerungssatz „x² ist für jede Zahl ≥ 0“ ergänzt | Erinnerungssatz und richtige Option nennen beide „x² nicht negativ“ – Gegenprüfung: verrät das zu viel? |
-| VT1B-124 | definitionsmenge | Sicherung | umkehr / umkehren / zahl | nein | ✓ | bestanden, danach geändert: doppeltes „x steht“ entfernt | – |
-| VT1B-125 | kuerzen | Test | rueckwaerts / – / luecken | nein | ✓ | bestanden, danach geändert: doppeltes „x steht“ entfernt | Lücke 2: „nur 3/x ist definiert“ – Leser könnte 0 nennen (beide nicht definiert); Fehlbild dafür vorhanden. |
-| VT1B-126 | kuerzen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | „für alle diese x denselben Wert“ – ungewohnte Fragestellung, Blindlösung abwarten. |
-| VT1B-127 | kuerzen | Korrektur | darstellung / – / auswahl | ja | ✓ | bestanden | Schema (ausklammern und vergleichen). |
-| VT1B-128 | kuerzen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | Ablenker 2 („nichts dazugezählt“) liegt nah am Merksatz „nie aus Summen“ – gewollt als echte Fehlvorstellung; Gegenprüfung bitte ansehen. |
-| VT1B-129 | kuerzen | Sicherung | mehrschritt / bruecke / luecken | nein | ✓ | bestanden, danach geändert: doppeltes „x steht“ entfernt | „Zahl(en)“ in der Schablone; Lücke 1 hat nur ein Fehlbild. |
-| VT1B-130 | addieren | Test | parameter / – / zahl | nein | ✓ | bestanden | Antwort 6 steht nicht im Text. |
-| VT1B-131 | addieren | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | „dessen Zähler eine Zahl ist“ ergänzt. |
-| VT1B-132 | addieren | Korrektur | mehrschritt / – / luecken | ja | ✓ | bestanden | Schema (zusammenfassen). |
-| VT1B-133 | addieren | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | „gemeinsamer Nenner“ statt Hauptnenner (Karte: Hauptnenner = ein gemeinsamer Nenner). |
-| VT1B-134 | addieren | Sicherung | einkleidung / bruecke / zahl | nein | ✓ | bestanden | Lösen von 24/x = 2 ist Bruchgleichung light; durch „18 : ? = 2“-Denken lösbar. |
-| VT1B-135 | fehler_finden | Test | rueckwaerts / – / zahl | nein | ✓ | bestanden | Gleichung x² + 6 = x² + 6x aufstellen ist anspruchsvoll; durch Probieren auch findbar. |
-| VT1B-136 | fehler_finden | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | ✓ | bestanden | nah an der Karte (x = 0 passt zufällig), andere Zahlen. |
-| VT1B-137 | fehler_finden | Korrektur | einkleidung / bruecke / zahl | nein | ✓ | bestanden | nah am Bestand („Kosten (8x + 16) €“), andere Zahlen und Sachlage. |
-| VT1B-138 | fehler_finden | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | – |
-| VT1B-139 | fehler_finden | Sicherung | umkehr / – / zahl | ja | ✓ | bestanden | Schema (Ausnahme beim Kürzen). |
+| VT1B-120 | definitionsmenge | Test | parameter / – / luecken | nein | ✓ | bestanden (1. Lauf) | „feste Bruchzahl a“: Parameter ist Stoff der Karte nicht; im Bestand von gleichungen.bruch gleichartig. Im Test kein Erklärsatz. |
+| VT1B-121 | definitionsmenge | Korrektur | einkleidung / bruecke / luecken | nein | ✓ | bestanden (1. Lauf) | Sachlage: bei x = 4 zahlt ein Kind allein 240 € – möglich, aber ungewohnt. „Mindestens ein Kind fährt mit“ steht im Text (sonst zweite Lesart x = 3). |
+| VT1B-122 | definitionsmenge | Korrektur | mehrschritt / – / auswahl | ja | ✓ | bestanden (2×; 2. Lauf nach Änderung): doppeltes „x steht“ im Fragetext entfernt (Fehler in der Textbausteinkonstante) | Schema (D bestimmen). |
+| VT1B-123 | definitionsmenge | Sicherung | begruenden / – / zahl | nein | ✓ | bestanden (2×), danach geändert: Auswahl → Zahl „Für wie viele Zahlen x ist 3/(x² + 1) nicht definiert?“ (Soll 0), Erinnerungssatz „x · x ist nie kleiner als 0“; keine Option wiederholt mehr den Satz | – |
+| VT1B-124 | definitionsmenge | Sicherung | umkehr / umkehren / zahl | nein | ✓ | bestanden (2×; 2. Lauf nach Änderung): doppeltes „x steht“ entfernt | – |
+| VT1B-125 | kuerzen | Test | rueckwaerts / – / luecken | nein | ✓ | bestanden (2×; 2. Lauf nach Änderung): doppeltes „x steht“ entfernt | Lücke 2: „nur 3/x ist definiert“ – Leser könnte 0 nennen; Fehlbild vorhanden. Für die Gegenprüfung: Die Aufgabe verlangt, x auszuklammern (x² + 4x = x(x + 4)); die Karte klammert nur Zahlen aus. Nach Absprache bleibt der Test so. |
+| VT1B-126 | kuerzen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | „für alle diese x denselben Wert“ – ungewohnte Fragestellung, Blindlösung abwarten. |
+| VT1B-127 | kuerzen | Korrektur | darstellung / – / auswahl | ja | ✓ | bestanden (1. Lauf) | Schema (ausklammern und vergleichen). |
+| VT1B-128 | kuerzen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | Ablenker 2 („nichts dazugezählt“) liegt nah am Merksatz „nie aus Summen“ – gewollt als echte Fehlvorstellung; Gegenprüfung bitte ansehen. |
+| VT1B-129 | kuerzen | Sicherung | mehrschritt / bruecke / luecken | nein | ✓ | bestanden (2×; 2. Lauf nach Änderung): doppeltes „x steht“ entfernt | „Zahl(en)“ in der Schablone; Lücke 1 hat nur ein Fehlbild. |
+| VT1B-130 | addieren | Test | parameter / – / zahl | nein | ✓ | bestanden (1. Lauf) | Antwort 6 steht nicht im Text. |
+| VT1B-131 | addieren | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | „dessen Zähler eine Zahl ist“ ergänzt. |
+| VT1B-132 | addieren | Korrektur | mehrschritt / – / luecken | ja | ✓ | bestanden (1. Lauf) | Schema (zusammenfassen). |
+| VT1B-133 | addieren | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | „gemeinsamer Nenner“ statt Hauptnenner (Karte: Hauptnenner = ein gemeinsamer Nenner). |
+| VT1B-134 | addieren | Sicherung | einkleidung / bruecke / zahl | nein | ✓ | bestanden (1. Lauf) | Lösen von 24/x = 2 ist Bruchgleichung light; durch „18 : ? = 2“-Denken lösbar. |
+| VT1B-135 | fehler_finden | Test | rueckwaerts / – / zahl | nein | ✓ | bestanden (1. Lauf) | Gleichung x² + 6 = x² + 6x aufstellen ist anspruchsvoll; durch Probieren auch findbar. |
+| VT1B-136 | fehler_finden | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | ✓ | bestanden (1. Lauf) | nah an der Karte (x = 0 passt zufällig), andere Zahlen. |
+| VT1B-137 | fehler_finden | Korrektur | einkleidung / bruecke / zahl | nein | ✓ | bestanden (1. Lauf) | nah am Bestand („Kosten (8x + 16) €“), andere Zahlen und Sachlage. |
+| VT1B-138 | fehler_finden | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | – |
+| VT1B-139 | fehler_finden | Sicherung | umkehr / – / zahl | ja | ✓ | bestanden (1. Lauf) | Schema (Ausnahme beim Kürzen). |
 
 ## Was für das Prüfwerkzeug noch fehlt (außerhalb meines Ordners, nicht geändert)
 

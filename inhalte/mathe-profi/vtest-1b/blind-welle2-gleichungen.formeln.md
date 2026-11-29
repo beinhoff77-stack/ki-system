@@ -84,8 +84,8 @@ Für eine Kette aus gleichen Perlen gilt m = 4 · n: m ist die Masse der Kette i
 - Antwortform: Lücken (ganze Zahlen) – □ Perlen; □ Perlen mehr
 
 ### VT1B-145 (Etappe 3: pruefen; Wortschatz: Etappen 1–3)
-Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2; sie zieht also nicht die Grundgebühr 6 ab, sondern 2. Welche Kosten K gehören zu s = 5 km, und welchen Wert liefert Idas Umstellung für dieses K? Ein anderes Taxi kostet 9 € Grundgebühr und 3 € für jeden Kilometer. Welche Zahl muss dort in Idas Form s = K : 3 − □ stehen, damit die Umstellung richtig ist?
-- Antwortform: Lücken (ganze Zahlen) – K = □ €; Idas Umstellung liefert s = □; beim zweiten Taxi: s = K : 3 − □
+Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Prüfe beide mit einer Fahrt von 8 km: Welche Kosten K gehören dazu, und welchen Wert liefert Idas Form und welchen Bens Form für dieses K?
+- Antwortform: Lücken (ganze Zahlen) – K = □ €; Idas Form liefert s = □; Bens Form liefert s = □
 
 ### VT1B-146 (Etappe 3: pruefen; Wortschatz: Etappen 1–3)
 Für einen Fahrradverleih gilt K = 4 · t + 8: K sind die Kosten in €, t ist die Leihdauer in Stunden. Ein Kind stellt nach t um und erhält t = K : 4 − 8. Es macht die Probe mit t = 3. Welche Kosten K gehören zu t = 3, und welchen Wert liefert die Umstellung des Kindes für dieses K?

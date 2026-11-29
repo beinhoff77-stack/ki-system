@@ -63,22 +63,22 @@ neu(T, "ein_schritt", "sicherung", "mehrschritt", L(
     form="umkehren", lp=LP, idee="aenderung_umstellen", schema=False)
 
 # ───────── pruefen ─────────
-# Test (Stufe 3): eine ungewohnt aussehende Umstellung mit der Probe prüfen und übertragen
+# Test (Stufe 3): zwei ähnlich aussehende Umstellungen mit der Probe vergleichen
 neu(T, "pruefen", "test", "transfer", L(
     "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. "
-    "Ida stellt nach s um und schreibt s = K : 3 − 2; sie zieht also nicht die Grundgebühr 6 ab, sondern 2. Welche Kosten K gehören zu s = 5 km, und welchen Wert liefert Idas Umstellung für dieses K? "
-    "Ein anderes Taxi kostet 9 € Grundgebühr und 3 € für jeden Kilometer. Welche Zahl muss dort in Idas Form s = K : 3 − □ stehen, damit die Umstellung richtig ist?",
-    "K = □ €; Idas Umstellung liefert s = □; beim zweiten Taxi: s = K : 3 − □", [21, 5, 3], ["6 + 3 * 5", "21 / 3 - 2", "9 / 3"],
-    [6 + 3 * 5, F(6 + 3 * 5, 3) - 2, next(z for z in range(0, 20) if all(F(9 + 3 * t, 3) - z == t for t in (2, 4, 7)))],
-    "K = 6 + 3 · 5 = 6 + 15 = 21 €. Idas Umstellung: 21 : 3 − 2 = 7 − 2 = 5. Das passt, und auch mit einer zweiten Zahl, z. B. s = 2 (K = 12, 12 : 3 − 2 = 2). "
-    "Idas Form ist richtig, weil (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2 ist: Wer erst teilt, muss auch die Grundgebühr teilen. Falsch wäre K : 3 − 6, dort würde die ganze Grundgebühr nach dem Teilen abgezogen. "
-    "Beim zweiten Taxi: (K − 9) : 3 = K : 3 − 3, also steht dort 3. Probe: s = 4 gibt K = 21, und 21 : 3 − 3 = 4.",
-    {0: [(45, "Punkt vor Strich nicht beachtet: (6 + 3) · 5", "(6 + 3) * 5"),
-         (14, "alles addiert: 6 + 3 + 5", "6 + 3 + 5")],
-     1: [(1, "statt Idas 2 die Grundgebühr 6 abgezogen: 21 : 3 − 6", "21 / 3 - 6"),
-         (19, "21 − 2 gerechnet und das Teilen durch 3 vergessen", "21 - 2")],
-     2: [(9, "die ganze Grundgebühr 9 genommen; nach dem Teilen durch 3 muss auch sie geteilt werden", "9"),
-         (2, "Idas Zahl 2 einfach übernommen", "2")]}),
+    "Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Prüfe beide mit einer Fahrt von 8 km: Welche Kosten K gehören dazu, "
+    "und welchen Wert liefert Idas Form und welchen Bens Form für dieses K?",
+    "K = □ €; Idas Form liefert s = □; Bens Form liefert s = □", [30, 8, 4], ["6 + 3 * 8", "30 / 3 - 2", "30 / 3 - 6"],
+    [6 + 3 * 8, F(6 + 3 * 8, 3) - 2, F(6 + 3 * 8, 3) - 6],
+    "K = 6 + 3 · 8 = 6 + 24 = 30 €. Idas Form: 30 : 3 − 2 = 10 − 2 = 8, das ist wieder die Strecke. Bens Form: 30 : 3 − 6 = 10 − 6 = 4, nicht 8. "
+    "Richtig umgestellt ist s = (K − 6) : 3. Teilt man zuerst durch 3, muss man auch die Grundgebühr durch 3 teilen: (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2. "
+    "Darum stimmt Idas Form, obwohl sie wie das falsche Muster „K : p − G“ der Lernkarte aussieht: Sie zieht nicht G = 6 ab, sondern 6 : 3 = 2. Bens Form ist genau das falsche Muster.",
+    {0: [(72, "Punkt vor Strich nicht beachtet: (6 + 3) · 8", "(6 + 3) * 8"),
+         (17, "alles addiert: 6 + 3 + 8", "6 + 3 + 8")],
+     1: [(28, "30 − 2 gerechnet und das Teilen durch 3 vergessen", "30 - 2"),
+         (4, "bei Ida wie bei Ben die ganze Grundgebühr 6 abgezogen", "30 / 3 - 6")],
+     2: [(8, "geglaubt, beide Formen müssten dasselbe liefern, ohne zu rechnen", "8"),
+         (24, "30 − 6 gerechnet und das Teilen durch 3 vergessen", "30 - 6")]}),
     form="zwei_wege", lp=LP, idee="ungewohnte_umstellung", schema=False)
 # Korrektur 1 (Stufe 2): Schema-Aufgabe des Lernziels – Probe mit vorgegebener Zahl durchführen
 neu(T, "pruefen", "korrektur", "einkleidung", L(

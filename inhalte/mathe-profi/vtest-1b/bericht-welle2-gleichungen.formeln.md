@@ -24,7 +24,7 @@ Kennungen VT1B-140 bis VT1B-154 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 ## Blindlösung (Vorgabe 20)
 
-Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Die geänderten Aufgaben gehen erneut in die Blindlösung; Eingabe dafür ist die neu erzeugte `blind-welle2-<einheit>.md`.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -36,21 +36,21 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 
 | Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|
-| VT1B-140 | ein_schritt | Test | parameter / – / zahl | nein | ✓ | bestanden | Antwort 2,5 (Komma-Eingabe). |
-| VT1B-141 | ein_schritt | Korrektur | einkleidung / – / zahl | ja | ✓ | bestanden | Schema (umstellen, einsetzen). |
-| VT1B-142 | ein_schritt | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | – |
-| VT1B-143 | ein_schritt | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | „pro Person“ – keine Variable in einer Rate (R1 geprüft). |
-| VT1B-144 | ein_schritt | Sicherung | mehrschritt / umkehren / luecken | nein | ✓ | bestanden | – |
-| VT1B-145 | pruefen | Test | transfer / zwei_wege / luecken | nein | ✓ | bestanden, danach geändert: neu gebaut: statt „Wie viele von vier?“ drei Lücken – K für s = 5 (21), Idas Umstellung K : 3 − 2 für dieses K (5), Übertrag auf 9 € Grundgebühr (3); der Text sagt, dass Ida nicht die Grundgebühr, sondern 2 abzieht, der Lösungsweg erklärt den Unterschied zum Kartenfehler K : p − G. Typ jetzt transfer. Offen: Lücke 2 ergibt die vorgegebene 5 (Probe-Ergebnis, so vom Koordinator vorgeschlagen) | Rateanteil entfällt; siehe Spalte davor. |
-| VT1B-146 | pruefen | Korrektur | einkleidung / bruecke / luecken | ja | ✓ | bestanden | Schema (Probe ist vorgeschrieben). |
-| VT1B-147 | pruefen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | – |
-| VT1B-148 | pruefen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden | – |
-| VT1B-149 | pruefen | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | ✓ | bestanden | Fehler ist ein Punkt-vor-Strich-Fehler in der Probe, nicht in der Umstellung – gewollt. |
-| VT1B-150 | geometrie | Test | parameter / – / luecken | nein | ✓ | bestanden | – |
-| VT1B-151 | geometrie | Korrektur | einkleidung / – / zahl | ja | ✓ | bestanden | Schema (Höhe aus A und g); Antwort 4,5. |
-| VT1B-152 | geometrie | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden | Erklärsatz Parallelogramm. |
-| VT1B-153 | geometrie | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden, danach geändert: „ohne Klammer“ in den Text; richtige Option sagt „V : a · b bedeutet dasselbe wie (V : a) · b“; Würfel-Ablenker ersetzt durch „Klammern darf man beim Umstellen immer weglassen“ | Erklärsatz Quader; Klammerregel beim Teilen ist Vorwissen. |
-| VT1B-154 | geometrie | Sicherung | darstellung / – / luecken | nein | ✓ | bestanden | Erklärsatz Höhe auf einer Seite; das Dreieck mit c = 10, h_c = 6, a = 12 existiert (nachgerechnet). |
+| VT1B-140 | ein_schritt | Test | parameter / – / zahl | nein | ✓ | bestanden (1. Lauf) | Antwort 2,5 (Komma-Eingabe). |
+| VT1B-141 | ein_schritt | Korrektur | einkleidung / – / zahl | ja | ✓ | bestanden (1. Lauf) | Schema (umstellen, einsetzen). |
+| VT1B-142 | ein_schritt | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | – |
+| VT1B-143 | ein_schritt | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | „pro Person“ – keine Variable in einer Rate (R1 geprüft). |
+| VT1B-144 | ein_schritt | Sicherung | mehrschritt / umkehren / luecken | nein | ✓ | bestanden (1. Lauf) | – |
+| VT1B-145 | pruefen | Test | transfer / zwei_wege / luecken | nein | ✓ | bestanden (2×), danach geändert: neu nach Vorschlag der Koordination – Ida s = K : 3 − 2 und Ben s = K : 3 − 6 ohne Wertung, Probe mit 8 km: Lücken K = 30, Ida 8, Ben 4; Lösungsweg erklärt, warum Idas Form trotz des Kartenmusters „K : p − G“ stimmt (6 : 3 = 2) | Lücke 2 (8) ist die im Text genannte Strecke – gewollt als Probe-Ergebnis (Vorgabe 13, mit Koordination abgestimmt). |
+| VT1B-146 | pruefen | Korrektur | einkleidung / bruecke / luecken | ja | ✓ | bestanden (1. Lauf) | Schema (Probe ist vorgeschrieben). |
+| VT1B-147 | pruefen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | – |
+| VT1B-148 | pruefen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | – |
+| VT1B-149 | pruefen | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | ✓ | bestanden (1. Lauf) | Fehler ist ein Punkt-vor-Strich-Fehler in der Probe, nicht in der Umstellung – gewollt. |
+| VT1B-150 | geometrie | Test | parameter / – / luecken | nein | ✓ | bestanden (1. Lauf) | – |
+| VT1B-151 | geometrie | Korrektur | einkleidung / – / zahl | ja | ✓ | bestanden (1. Lauf) | Schema (Höhe aus A und g); Antwort 4,5. |
+| VT1B-152 | geometrie | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | Erklärsatz Parallelogramm. |
+| VT1B-153 | geometrie | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (2×; 2. Lauf nach Änderung): „ohne Klammer“ in den Text; richtige Option sagt „V : a · b bedeutet dasselbe wie (V : a) · b“; Würfel-Ablenker ersetzt durch „Klammern darf man beim Umstellen immer weglassen“ | Erklärsatz Quader; Klammerregel beim Teilen ist Vorwissen. |
+| VT1B-154 | geometrie | Sicherung | darstellung / – / luecken | nein | ✓ | bestanden (1. Lauf) | Erklärsatz Höhe auf einer Seite; das Dreieck mit c = 10, h_c = 6, a = 12 existiert (nachgerechnet). |
 
 ## Was für das Prüfwerkzeug noch fehlt (außerhalb meines Ordners, nicht geändert)
 

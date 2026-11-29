@@ -54,12 +54,14 @@ neu(T, "warum_gilt", "sicherung", "begruenden", W(
     lp=LP, idee="hoch_null_begruenden", schema=False)
 # Sicherung 2 (Stufe 2): Schema-Aufgabe des Lernziels – Gesetz mit Werten nachrechnen
 neu(T, "warum_gilt", "sicherung", "mehrschritt", L(
-    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.",
-    "4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □", [4, 64, 16], ["4", "4 * 4 * 4", "64 / 4"], [4, 4 ** 3, F(4) ** -1 * 4 ** 3],
-    "4⁻¹ = 1/4 und 4³ = 64. Also 4⁻¹ · 4³ = 64/4 = 16. Rechts steht 4² = 16. Beides passt, das Gesetz gilt auch hier: −1 + 3 = 2.",
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Rechne 4⁻¹ · 4³ mit Werten aus und schreibe das Ergebnis als Potenz von 4.",
+    "4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □ = 4 hoch □", [4, 64, 16, 2], ["4", "4 * 4 * 4", "64 / 4", "-1 + 3"], [4, 4 ** 3, F(4) ** -1 * 4 ** 3, next(j for j in range(-9, 10) if F(4) ** j == F(4) ** -1 * 4 ** 3)],
+    "4⁻¹ = 1/4 und 4³ = 64. Also 4⁻¹ · 4³ = 64/4 = 16, und 16 = 4 · 4 = 4². Das passt zum Gesetz: −1 + 3 = 2. Es gilt also auch mit dem Exponenten −1.",
     {0: [(-4, "4⁻¹ für die negative Zahl −4 gehalten", "-4")],
      1: [(12, "4 · 3 gerechnet statt 4 · 4 · 4", "4 * 3")],
-     2: [(256, "4 · 64 gerechnet statt 64 : 4", "4 * 64")]}),
+     2: [(256, "4 · 64 gerechnet statt 64 : 4", "4 * 64")],
+     3: [(-3, "die Exponenten −1 und 3 malgenommen statt addiert", "-1 * 3"),
+         (4, "die Exponenten voneinander abgezogen: 3 − (−1)", "3 + 1")]}),
     lp=LP, idee="gesetz_mit_werten", schema=True)
 
 # ───────── exponent_und_potenz ─────────
@@ -150,7 +152,7 @@ neu(T, "fehler_ganz", "korrektur", "umkehr", Z(
     form="umkehren", lp=LP, idee="aufgabe_zurueck", schema=False)
 # Sicherung 1 (Stufe 3): Klammer bei negativer Basis
 neu(T, "fehler_ganz", "sicherung", "begruenden", W(
-    "Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?",
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?",
     "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) kommt das Minus erst nach dem Rechnen dazu.",
     [("Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.", "negativen Exponenten mit negativer Zahl verwechselt; 2⁻² = 1/4"),
      ("Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.", "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört, sondern erst nach dem Rechnen davorgesetzt wird"),

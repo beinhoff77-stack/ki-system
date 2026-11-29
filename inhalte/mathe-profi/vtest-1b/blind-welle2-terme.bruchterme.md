@@ -94,12 +94,8 @@ Im Term (x + 5)/(x − 5) + 3/(2x) steht x für eine Bruchzahl (auch negativ, ga
   D) D = ℚ \ {2; 5}
 
 ### VT1B-123 (Etappe 1: definitionsmenge; Wortschatz: Etappen 1–1)
-Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \ {−1}.“ Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0). Zur Erinnerung: Ein Quadrat x² = x · x ist für jede Zahl x größer als 0 oder gleich 0. Welche Aussage stimmt?
-- Antwortform: genau eine Möglichkeit wählen
-  A) D = ℚ, denn x² ist nie negativ, also ist x² + 1 mindestens 1.
-  B) D = ℚ \ {−1}, denn für x = −1 wird der Nenner x² + 1 null.
-  C) D = ℚ \ {−1; 1}, denn x² + 1 wird für x = 1 und für x = −1 null.
-  D) D = ℚ \ {0}, denn für x = 0 ist x² null und damit auch der Nenner.
+Zur Erinnerung: x · x ist nie kleiner als 0. Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \ {−1}.“ Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0). Für wie viele Zahlen x ist der Term 3/(x² + 1) nicht definiert?
+- Antwortform: eine Zahl
 
 ### VT1B-124 (Etappe 1: definitionsmenge; Wortschatz: Etappen 1–1)
 Im Term 5/(x + c) steht x für eine Bruchzahl (auch negativ, ganz oder 0), und c ist eine feste Bruchzahl. Für welche Zahl c hat dieser Term dieselbe Definitionsmenge wie der Term 3/(2x − 8)?

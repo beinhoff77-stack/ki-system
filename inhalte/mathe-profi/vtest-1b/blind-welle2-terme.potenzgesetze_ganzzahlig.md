@@ -79,8 +79,8 @@ Das Gesetz 7ᵐ · 7ⁿ = 7ᵐ⁺ⁿ soll auch für den Exponenten 0 gelten. Wel
   D) Aus 7² · 7⁰ = 7²⁺⁰ = 7² folgt, dass Malnehmen mit 7⁰ nichts ändert; also ist 7⁰ = 1.
 
 ### VT1B-159 (Etappe 1: warum_gilt; Wortschatz: Etappen 1–1)
-Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Prüfe das Gesetz an 4⁻¹ · 4³ = 4² und rechne die linke Seite mit Werten aus.
-- Antwortform: Lücken (ganze Zahlen) – 4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □
+Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 2⁻² = 1/4. Rechne 4⁻¹ · 4³ mit Werten aus und schreibe das Ergebnis als Potenz von 4.
+- Antwortform: Lücken (ganze Zahlen) – 4⁻¹ = 1/□; 4³ = □; 4⁻¹ · 4³ = □ = 4 hoch □
 
 ### VT1B-160 (Etappe 3: exponent_und_potenz; Wortschatz: Etappen 1–3)
 Für welche ganze Zahl k gilt (2⁻³)ᵏ = 64? Und welche Potenz von 10 ist 4ᵏ · 25ᵏ für dieses k?
@@ -119,7 +119,7 @@ Ein Kind sollte 2⁻⁴ · 2ᵐ vereinfachen; m ist eine ganze Zahl. Es hat die 
 - Antwortform: eine Zahl
 
 ### VT1B-168 (Etappe 5: fehler_ganz; Wortschatz: Etappen 1–5)
-Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?
+Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?
 - Antwortform: genau eine Möglichkeit wählen
   A) Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.
   B) (−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) kommt das Minus erst nach dem Rechnen dazu.

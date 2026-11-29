@@ -243,29 +243,22 @@
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchterme: Definitionsmenge, Kürzen, Addieren, Umformungen prüfen)",
    "abgrenzung": "Die Übungen bestimmen D eines einzelnen Nenners; hier wird D rückwärts zu einem Term gebaut, mit den in der Sachlage möglichen Zahlen verglichen und begründet, warum ein Nenner nie 0 wird.",
    "idee": "nenner_nie_null",
-   "antwortform": "auswahl",
-   "loesung_rechnung": null,
+   "antwortform": "zahl",
+   "loesung_rechnung": "1 - 1",
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "D = ℚ \\ {−1}, denn für x = −1 wird der Nenner x² + 1 null.",
+     "antwort": 1,
+     "rechnung": "1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "x² + 1 wie x + 1 behandelt; für x = −1 ist x² + 1 = 1 + 1 = 2"
+     "beschreibung": "wie Tim x² + 1 wie x + 1 behandelt und −1 ausgeschlossen; für x = −1 ist der Nenner aber 2"
     },
     {
-     "index": 2,
-     "antwort": "D = ℚ \\ {−1; 1}, denn x² + 1 wird für x = 1 und für x = −1 null.",
+     "antwort": 2,
+     "rechnung": "1 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "x² + 1 mit x² − 1 verwechselt; für x = 1 und für x = −1 ist x² + 1 = 2"
-    },
-    {
-     "index": 3,
-     "antwort": "D = ℚ \\ {0}, denn für x = 0 ist x² null und damit auch der Nenner.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "übersehen, dass zu x² noch 1 addiert wird; für x = 0 ist der Nenner 0 + 1 = 1"
+     "beschreibung": "x² + 1 mit x² − 1 verwechselt und 1 und −1 ausgeschlossen; dort ist der Nenner 2"
     }
    ],
    "regel": "id.algebra.erlaubte_zahlen",
@@ -276,20 +269,15 @@
     "p": "sicherung",
     "s": 3,
     "g": "begruenden",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {−1}.“ Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0). Zur Erinnerung: Ein Quadrat x² = x · x ist für jede Zahl x größer als 0 oder gleich 0. Welche Aussage stimmt?"
+     "text": "Zur Erinnerung: x · x ist nie kleiner als 0. Tim sagt: „Der Term 3/(x² + 1) hat die Definitionsmenge ℚ \\ {−1}.“ Dabei steht x für eine Bruchzahl (auch negativ, ganz oder 0). Für wie viele Zahlen x ist der Term 3/(x² + 1) nicht definiert?"
     },
-    "a": [
-     "D = ℚ, denn x² ist nie negativ, also ist x² + 1 mindestens 1.",
-     "D = ℚ \\ {−1}, denn für x = −1 wird der Nenner x² + 1 null.",
-     "D = ℚ \\ {−1; 1}, denn x² + 1 wird für x = 1 und für x = −1 null.",
-     "D = ℚ \\ {0}, denn für x = 0 ist x² null und damit auch der Nenner."
-    ],
     "o": {
-     "index": 0
+     "wert": 0
     },
-    "w": "Ein Quadrat ist nie negativ: x² ist 0 oder größer. Dann ist x² + 1 mindestens 1 und nie 0. Kein x ist verboten, D = ℚ. Für x = −1 und für x = 1 ist der Nenner 1 + 1 = 2, für x = 0 ist er 1."
+    "c": "1 - 1",
+    "w": "Der Term ist nur dort nicht definiert, wo der Nenner x² + 1 null wird. x² = x · x ist nie kleiner als 0, also ist x² + 1 mindestens 1 und nie 0. Darum ist der Term für keine Zahl nicht definiert: 0 Zahlen, D = ℚ. Tim irrt: Für x = −1 ist der Nenner (−1) · (−1) + 1 = 2."
    }
   },
   {

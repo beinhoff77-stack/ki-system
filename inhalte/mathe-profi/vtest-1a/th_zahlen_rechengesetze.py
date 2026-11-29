@@ -21,7 +21,7 @@ neu(T, "klammern", "korrektur", "umkehr", W(
      ("(□ + 4) · 5", "Gedacht, eine Klammer ganz vorn sei egal; ohne Klammer würde aber nur die 4 mit 5 malgenommen", (3 + 4) * 5 != 3 + 4 * 5),
      ("□ − (4 + 5)", "Gedacht, bei Strichrechnungen sei die Klammer egal; ohne Klammer würde die 5 addiert statt abgezogen", 20 - (4 + 5) != 20 - 4 + 5)],
     "Ohne Klammern rechnet das Kind Punkt vor Strich. Bei (□ · 4) + 5 wird ohnehin zuerst □ · 4 gerechnet, die Klammer ändert also nichts. "
-    "Bei den anderen Termen ändert das Weglassen das Ergebnis: □ · 4 + 5 statt □ · 9, □ + 20 statt (□ + 4) · 5, □ − 4 + 5 statt □ − 9.",
+    "Bei den anderen Termen ändert das Weglassen das Ergebnis für mindestens eine eingesetzte Zahl (beim ersten bleibt es bei □ = 1 sogar gleich): □ · 4 + 5 statt □ · 9, □ + 20 statt (□ + 4) · 5, □ − 4 + 5 statt □ − 9.",
     all((a * 4) + 5 == a * 4 + 5 for a in range(0, 50))), form="umkehren", regel=RR, idee="fehlregel_erschliessen", bauplan="b", schema=False, alt=None,
     bestand="themen klammern „Jemand rechnet 30 − (10 − 4) = 30 − 10 − 4 = 16. Was ist falsch?“",
     unterschied="Die falsche Regel ist genannt; gefragt ist, bei welchem Term sie für jede Zahl □ zufällig nichts ausmacht (Urteil 1237: Regel vorgeben, Wirkung abfragen).")
@@ -113,10 +113,10 @@ neu(T, "termaufbau", "test", "begruenden", W(
     unterschied="Dort wird eine einzelne Aussage an einem genannten Term bestätigt oder widerlegt; hier gelten die Aussagen für alle Terme, und man muss selbst Gegenbeispiele finden. Warum kein Schema: Es ist kein konkreter Term zu benennen; die richtige Aussage braucht die Begründung über den letzten Rechenschritt, die falschen werden nur durch selbst gesuchte Gegenbeispiele widerlegt. Ersetzt 030 (A2).")
 # ═════════ vorteil ═════════
 neu(T, "vorteil", "test", "parameter", Z(
-    "In der Rechnung □ · 23 · △ = 4 600 stehen □ und △ für zwei Zahlen über 5. Keine der beiden endet auf 0. △ ist die größere. Welche Zahl ist △?",
+    "In der Rechnung □ · 23 · △ = 4 600 stehen □ und △ für zwei Zahlen aus 6, 7, 8, … Keine der beiden endet auf 0. △ ist die größere. Welche Zahl ist △?",
     25, "25", lambda: next(b for a in range(6, 200) for b in range(a + 1, 200) if a * 23 * b == 4600 and a % 10 and b % 10),
     "Bei mal darf man tauschen und zusammenfassen: □ · 23 · △ = 23 · (□ · △). Also muss □ · △ = 4 600 : 23 = 200 sein. "
-    "200 als Produkt aus zwei Zahlen über 5: 8 · 25 oder 10 · 20. Weil keine Zahl auf 0 enden darf, bleibt nur 8 · 25, also △ = 25.",
+    "200 als Produkt aus zwei Zahlen aus 6, 7, 8, …: 8 · 25 oder 10 · 20. Weil keine Zahl auf 0 enden darf, bleibt nur 8 · 25, also △ = 25.",
     [(200, "Nur □ · △ bestimmt (4 600 : 23)", "4600 // 23"),
      (20, "Die Zerlegung mit einer Zahl genommen, die auf 0 endet", "20"),
      (8, "□ statt △ genannt", "8")]), form="umkehren", regel=RT, idee="zerlegungen_nach_vertauschen", bauplan="c", schema=False, alt=None,
@@ -220,7 +220,7 @@ neu(T, "verteilen", "sicherung", "darstellung", W(
     unterschied="Dort wird ein Term zur Fläche gewählt; hier wird ohne Zahlen die Wirkung einer Änderung des gemeinsamen Faktors auf die ganze Summe beurteilt. Gegenüber der früheren Fassung ohne Zahlen, damit Ausrechnen nicht genügt. Nach der Lese-Prüfung mit Preisen statt Rechteck erzählt, weil die Lernkarte die Rechteck-Darstellung nicht zeigt.")
 # ═════════ umkehraufgabe_mal ═════════
 neu(T, "umkehraufgabe_mal", "sicherung", "parameter", Z(
-    "Für wie viele Zahlen a von 1 bis 12 (1 und 12 mitgezählt) gibt es in der Gleichung a · x = 36 eine passende Zahl x aus 1, 2, 3, …?",
+    "Für wie viele der Zahlen a = 1, 2, …, 12 gibt es in der Gleichung a · x = 36 eine passende Zahl x aus 1, 2, 3, …?",
     7, "7", lambda: sum(1 for a in range(1, 13) if 36 % a == 0),
     "Ein passendes x gibt es genau dann, wenn 36 in der Malreihe von a steht. Das ist bei a = 1, 2, 3, 4, 6, 9 und 12 so. Das sind 7 Zahlen.",
     [(6, "Die 12 nicht mitgezählt, obwohl sie mitzählt: 7 − 1", "7 - 1"),
@@ -229,7 +229,7 @@ neu(T, "umkehraufgabe_mal", "sicherung", "parameter", Z(
     bestand="themen umkehraufgabe_mal (Bonus) „Für wie viele ganze Zahlen x ist (−60) : x eine ganze Zahl, die größer als 5 ist?“",
     unterschied="Dort wird eine Divisionsaufgabe mit ganzen Zahlen durchsucht; hier wird die Lösbarkeit einer Gleichung mit Parameter als Teilbarkeit gedeutet (nur natürliche Zahlen, Grenzen eingeschlossen).")
 neu(T, "umkehraufgabe_mal", "korrektur", "umkehr", W(
-    "Die Zahl x lässt sich ohne Rest durch 6 teilen: x : 6 = □. Welchen Wert hat dann x : 3?",
+    "Die Zahl x ist eine der Zahlen 1, 2, 3, … und lässt sich ohne Rest durch 6 teilen: x : 6 = □. Welchen Wert hat dann x : 3?",
     "2 · □",
     [("□ : 2", "Gedacht, durch eine halb so große Zahl geteilt gebe ein halb so großes Ergebnis", None),
      ("□ + 3", "Den Unterschied von 6 und 3 zum Ergebnis addiert", None),

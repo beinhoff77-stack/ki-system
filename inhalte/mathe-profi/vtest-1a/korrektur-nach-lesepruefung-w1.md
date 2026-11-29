@@ -39,3 +39,20 @@ Bei allen 55 Aufgaben habe ich Text, Optionen, Lösungsweg und Rückmeldungen ge
 - „Drittel“: 045 → „Sie wird durch 3 geteilt.“
 
 Bewusst gelassen: Faktor, Produkt, Summe, addieren (Grundwortschatz der Grundschule; die Karte `zahlen.rechengesetze` benutzt „Faktor“, „Produkt“ und „Summe“, die Potenz-Karte nicht), Rechteck in 008 (Gegenstand, keine Darstellung), Sachwörter in 051 (Tarif, Grundgebühr, Gigabyte).
+
+## Nachtrag Urteil 1248
+
+| Kennung | Befund | geschlossen wie |
+|---|---|---|
+| 014 | ohne Zahlenbereich keine kleinste Zahl | „Welche kleinste der Zahlen □ = 1, 2, 3, … “; Lösung 7 001 |
+| 003 | Lösungsweg: Exponent 36 und Basis 9 mit gleich vielen zusätzlichen Faktoren | Exponent 36: 24 Faktoren 3 mehr; Basis 9: 9¹² = 3²⁴, zwölf mehr |
+| 005 | bei Basis 0 ist „wievielmal“ unbestimmt | „Die Basis kann jede Zahl außer 0 sein.“ (die Fassung mit „1, 2, 3, …“ meldet `bauen.py` als zahlengleich mit einer Bestandsaufgabe) |
+| 031 | ohne Ganzzahligkeit passt auch 6,25 · 23 · 32 | „zwei Zahlen aus 6, 7, 8, …“ |
+| 044 | Bereich für a fehlte | „Für wie viele der Zahlen a = 1, 2, …, 12 …“; Gegenrechnung über ganze a: 7 |
+| 022 | Erklärung | „ändert das Ergebnis für mindestens eine eingesetzte Zahl (beim ersten bleibt es bei □ = 1 gleich)“ |
+| 015 | Übertrag | an 999 + 1 Stelle für Stelle erklärt; Zahl wieder „eine der Zahlen 1, 2, 3, …“ (sonst passt 99,9) |
+| 017 | Halbieren der 3 | „es blieben 1,5 Bakterien, keine ganze Anzahl“ |
+| 042 | bei x = 0 wären mehrere Optionen richtig | „x ist eine der Zahlen 1, 2, 3, …“ |
+
+Durchsicht aller Aufgaben, in denen ein Zahlenbereich ersetzt oder weggelassen wurde (gefragt: bleibt genau eine Lösung, wenn auch Brüche, Dezimalzahlen, 0 und negative Zahlen zugelassen sind?):
+001, 002, 011, 039, 041, 053 Bereich steht im Text · 012 auch mit Dezimalzahlen ist 7 der größte Exponent · 025, 054 gilt für jede Zahl · 045 a · x = 360 schließt a = 0 aus, x wird immer durch 3 geteilt · 005, 014, 015, 042, 044 Bereich wieder genannt (siehe oben).

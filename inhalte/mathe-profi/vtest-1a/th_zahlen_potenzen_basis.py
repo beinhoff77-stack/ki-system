@@ -33,7 +33,7 @@ neu(T, "schreibweise", "korrektur", "umkehr", W(
      ("Die Basis 3 durch 9 ersetzen", "Gedacht: eine dreimal so große Basis gibt einen dreimal so großen Wert; 9¹² hat aber 24 Faktoren 3", 9 ** 12 != 3 * 3 ** 12),
      ("Den Exponenten 12 durch 15 ersetzen", "Gedacht: verdreifachen heißt 3 zum Exponenten addieren; das sind drei Faktoren 3 mehr, also 27-mal so viel", 3 ** 15 == 27 * 3 ** 12)],
     "3¹² ist das Produkt aus zwölf Faktoren 3. Ein Faktor 3 mehr verdreifacht den Wert: 3¹³ = 3¹² · 3. Mit dem Exponenten 15 kämen drei Faktoren 3 dazu, das ist 27-mal so viel. "
-    "Mit dem Exponenten 36 oder mit der Basis 9 (9¹² = 3²⁴) kämen sogar 24 Faktoren 3 dazu.",
+    "Mit dem Exponenten 36 kämen sogar 24 Faktoren 3 dazu. Mit der Basis 9 ist 9¹² = 3²⁴, das sind zwölf Faktoren 3 mehr.",
     3 ** 13 == 3 * 3 ** 12), form="umkehren", regel=P, idee="wirkung_hochzahl", bauplan="e", schema=False, alt=None,
     bestand="themen schreibweise „Die Zahlenfolge 3, 9, 27, 81, … Welche Zahl steht an der 6. Stelle?“",
     unterschied="Dort wird eine Folge fortgesetzt (ausrechnen); hier wird die Wirkung von Änderungen an Basis und Exponent verglichen, ohne die Potenz (über 500 000) auszurechnen.")
@@ -49,7 +49,7 @@ neu(T, "schreibweise", "test", "begruenden", W(
     bestand="themen berechnen „Jemand rechnet 7² = 14. Was ist falsch?“ (und 9² = 18, 5³ = 15)",
     unterschied="Dort wird ein einzelner Fehler (Basis mal Exponent) benannt; hier wird eine allgemeine Aussage über Potenz und Produkt geprüft und die einzige Ausnahme gefunden.")
 neu(T, "schreibweise", "sicherung", "darstellung", Z(
-    "Bei einer Potenz mit dem Exponenten 3 wird die Basis verdoppelt, der Exponent bleibt 3. Welche Zahl die Basis ist, spielt keine Rolle. Wievielmal so groß wird der Wert der Potenz?",
+    "Bei einer Potenz mit dem Exponenten 3 wird die Basis verdoppelt, der Exponent bleibt 3. Die Basis kann jede Zahl außer 0 sein. Wievielmal so groß wird der Wert der Potenz?",
     8, "2 * 2 * 2", lambda: (2 * 5) ** 3 // 5 ** 3,
     "Die Potenz ist ein Produkt aus drei gleichen Faktoren: Basis · Basis · Basis. Wird die Basis verdoppelt, wird jeder der drei Faktoren doppelt so groß. "
     "Das macht 2 · 2 · 2 = 8-mal so viel, egal wie groß die Basis ist. Beispiel: 5³ = 125 und 10³ = 1 000 = 8 · 125.",
@@ -114,7 +114,7 @@ neu(T, "quadrat", "sicherung", "begruenden", W(
     unterschied="Dort wird ein Unterschied ausgerechnet oder rückwärts gesucht; hier wird eine allgemeine Aussage über alle Nachbarquadrate geprüft (immer – manchmal – nie).")
 # ═════════ zehner ═════════
 neu(T, "zehner", "sicherung", "parameter", Z(
-    "Welche kleinste Zahl □ macht die Zahl □ · 10⁸ größer als 7 · 10¹¹ (also nicht nur gleich groß)?",
+    "Welche kleinste der Zahlen □ = 1, 2, 3, … macht die Zahl □ · 10⁸ größer als 7 · 10¹¹ (also nicht nur gleich groß)?",
     7001, "7 * 10 ** 3 + 1", lambda: next(x for x in range(1, 10 ** 5) if x * 10 ** 8 > 7 * 10 ** 11),
     "7 · 10¹¹ = 7 · 10³ · 10⁸ = 7 000 · 10⁸, denn drei Nullen der Zehnerpotenz kann man an die 7 hängen. □ · 10⁸ ist größer als 7 000 · 10⁸, wenn □ größer als 7 000 ist. "
     "Die kleinste solche Zahl ist 7 001. Mit □ = 7 000 sind beide Zahlen gleich groß.",
@@ -144,9 +144,9 @@ neu(T, "zehner", "korrektur", "darstellung", W(
     bestand="themen zehner „Schreibe 3 · 10⁵ + 4 · 10³ als Zahl“; „Schreibe als Zahl: 2 · 10⁶ + 7 · 10⁴ + 5 · 10“",
     unterschied="Dort wird eine solche Summe ausgeschrieben; hier wird die Wirkung einer Änderung aller Exponenten auf die ganze Zahl beurteilt.")
 neu(T, "zehner", "sicherung", "darstellung", Z(
-    "Eine Zahl hat n Stellen und besteht nur aus Neunern, zum Beispiel 99 oder 9 999. Um wie viel ist sie kleiner als 10ⁿ – für jede solche Zahl?",
+    "Eine der Zahlen 1, 2, 3, … hat n Stellen und besteht nur aus Neunern, zum Beispiel 99 oder 9 999. Um wie viel ist sie kleiner als 10ⁿ – für jede solche Zahl?",
     1, "1", lambda: 10 ** 7 - int("9" * 7),
-    "Addiert man zu einer Zahl aus lauter Neunern 1, entsteht an jeder Stelle ein Übertrag: 99 + 1 = 100, 9 999 + 1 = 10 000. Das Ergebnis ist eine 1 mit n Nullen, also 10ⁿ. "
+    "Addiert man zu einer Zahl aus lauter Neunern 1, entsteht an jeder Stelle ein Übertrag. Bei 999 + 1: 9 + 1 = 10 bei den Einern, schreibe 0, die 1 geht weiter zu den Zehnern; dort wieder 9 + 1 = 10, und ebenso bei den Hundertern. So wird 999 + 1 = 1 000 und 9 999 + 1 = 10 000. Das Ergebnis ist eine 1 mit n Nullen, also 10ⁿ. "
     "Die Zahl aus n Neunern ist darum immer um 1 kleiner als 10ⁿ.",
     [(9, "Nur auf die letzte Ziffer 9 geschaut", "9"),
      (10, "Eine Null zu viel: an 10 statt an 1 gedacht", "10"),
@@ -178,7 +178,7 @@ neu(T, "sach", "sicherung", "begruenden", Z(
 neu(T, "sach", "korrektur", "umkehr", Z(
     "Die Zahl der Bakterien in einer Schale verdoppelt sich zu jeder vollen Stunde. Jetzt zählt Lea 96 Bakterien. Seit dem Anfang ist mindestens eine volle Stunde vergangen, wie viele genau, weiß Lea nicht. Wie viele verschiedene Anfangszahlen sind möglich?",
     5, "5", lambda: sum(1 for a in range(1, 96) for n in range(1, 10) if a * 2 ** n == 96),
-    "Rückwärts wird jede Stunde halbiert: 96 → 48 → 24 → 12 → 6 → 3. Die 3 lässt sich nicht mehr halbieren. Nach mindestens einer Stunde kommen als Anfangszahl 48, 24, 12, 6 und 3 in Frage, "
+    "Rückwärts wird jede Stunde halbiert: 96 → 48 → 24 → 12 → 6 → 3. Die 3 lässt sich nicht mehr halbieren: Es blieben 1,5 Bakterien, und das ist keine ganze Anzahl. Nach mindestens einer Stunde kommen als Anfangszahl 48, 24, 12, 6 und 3 in Frage, "
     "das sind 5 Anfangszahlen. Die 96 selbst zählt nicht, weil schon mindestens eine Stunde vergangen ist.",
     [(6, "Die 96 selbst mitgezählt, obwohl mindestens eine Stunde vergangen ist", "5 + 1"),
      (1, "Nur eine Anfangszahl gesucht, als wäre die Zahl der Stunden bekannt", "1"),

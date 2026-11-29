@@ -466,7 +466,7 @@ function tuerZeigen(args) {
     if (!r || r.aktiv === false || r.geoeffnet === false) { // erwartbare Zustände: still weiter; zweites Gerät – das zuletzt geöffnete zeigen
       if (r?.letzte_nr) { try { const x = await lernCall('schule_advent_tuer_lesen', { lernender_id: kid, nr: Number(r.letzte_nr) });
         if (huelle.isConnected && store.token === tok0 && x?.tuer) { zeige(x.tuer, { schon: true }); return; } } catch { /* still weiter */ } }
-      if (huelle.isConnected) weiter(); return;
+      if (huelle.isConnected && store.token === tok0) weiter(); return; // Urteil 1230 (b): auch hier Zugang prüfen
     }
     if (r.tuer?.sterne_gutgeschrieben && !r.wiederholt) lernVergessen(kid); // Konto und Sterne-Chip neu laden (Urteil 1219/2: der Server liefert es in r.tuer)
     zeige(r.tuer, { r: r.wiederholt ? null : r, schon: !!r.wiederholt && !!r.schon_offen });
@@ -1066,13 +1066,15 @@ function festRandZeichnen(fest, L, s, nacht) {
   const sk = (tag24 ? 1.9 : 1.15) * s; const sb = Math.round(110 * sk), sh = Math.round(46 * sk); // Schlitten als eigenes kleines SVG (per CSS-transform bewegt – kein Neuzeichnen der Ebene)
   const mask = `<mask id="${u}frei" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="#fff"/>${zoom ? `<rect x="${zoom[0]}" y="${zoom[1]}" width="${zoom[2]}" height="${zoom[3]}" rx="12" fill="#000"/>` : ''}${uni ? `<circle cx="${uni[0] + uni[2] / 2}" cy="${uni[1] + 29}" r="30" fill="#000"/>` : ''}</mask>`;
   const dpr = Math.min(2, window.devicePixelRatio || 1); fest.dpr = dpr;
-  fest.rand.innerHTML = `<canvas class="rkf-schnee" width="${Math.round(W * dpr)}" height="${Math.round(H * dpr)}"></canvas><svg class="rkf-statisch" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${festDefs(u, nacht)}${mask}</defs><g mask="url(#${u}frei)">${g.join('')}</g></svg>`
+  // Qualitätsstufe „still“ (Urteil 1230 c): nur EINE stehende Ebene – keine Schnee-Leinwand, keine Leucht-Ebenen, kein Schlitten (weniger Ebenen zum Zusammensetzen beim Ziehen)
+  const sparsam = festQualitaet() === 'still' && !lernWenigBewegung();
+  fest.rand.innerHTML = (sparsam ? '' : `<canvas class="rkf-schnee" width="${Math.round(W * dpr)}" height="${Math.round(H * dpr)}"></canvas>`) + `<svg class="rkf-statisch" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${festDefs(u, nacht)}${mask}</defs><g mask="url(#${u}frei)">${g.join('')}</g></svg>`
     + '<svg class="rkf-bahn-svg" width="1" height="1" aria-hidden="true"><path id="rkf-bahn" d="" fill="none" stroke="none"/></svg>' // Bahn unsichtbar: Ändern zeichnet nichts neu
-    + `<svg class="rkf-schlitten" viewBox="${-sb} ${-sh} ${2 * sb} ${2 * sh}" width="${2 * sb}" height="${2 * sh}" style="display:none">${festSchlitten(nacht, sk)}</svg>`;
+    + (sparsam ? '' : `<svg class="rkf-schlitten" viewBox="${-sb} ${-sh} ${2 * sb} ${2 * sh}" width="${2 * sb}" height="${2 * sh}" style="display:none">${festSchlitten(nacht, sk)}</svg>`);
   fest.schlittenMass = [sb, sh];
   // Lampen-Leuchten: drei eigene SVG-Ebenen (nur Deckkraft animiert – der Rest der Ebene wird nicht neu gezeichnet)
   const st = fest.rand.querySelector('svg.rkf-statisch');
-  st.querySelectorAll('g.fk-glanz').forEach((gl) => { const w = document.createElementNS(FEST_SVG, 'svg'); w.setAttribute('viewBox', `0 0 ${W} ${H}`); w.setAttribute('width', W); w.setAttribute('height', H);
+  if (!sparsam) st.querySelectorAll('g.fk-glanz').forEach((gl) => { const w = document.createElementNS(FEST_SVG, 'svg'); w.setAttribute('viewBox', `0 0 ${W} ${H}`); w.setAttribute('width', W); w.setAttribute('height', H);
     w.setAttribute('class', gl.getAttribute('class') + ' rkf-glanz'); gl.removeAttribute('class'); w.append(gl); fest.rand.append(w); });
   fest.bahnTag24 = tag24;
 }
@@ -1138,7 +1140,7 @@ function festDefsOben(nacht) {
 function festLaufStarten(fest, L, s, nacht) {
   festLaufStop(fest);
   const c = fest.rand.querySelector('canvas.rkf-schnee'); const ctx = c?.getContext('2d'); if (!ctx) return;
-  if (lernWenigBewegung()) { ctx.clearRect(0, 0, c.width, c.height); return; } // Bewegung reduzieren: kein Schnee, kein Schlitten
+  if (festStill()) { ctx.clearRect(0, 0, c.width, c.height); return; } // Bewegung reduzieren bzw. Qualitätsstufe „still“: kein Schnee, kein Schlitten
   const W2 = c.width, H2 = c.height; const dp = fest.dpr || 1; const s2 = s * dp; let sd = 11; const zf = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const sprite = (r, weich) => { const q = document.createElement('canvas'); const d = Math.ceil(r * 2 + 6); q.width = q.height = d; const x = q.getContext('2d'); const m = d / 2;
     const gr = x.createRadialGradient(m, m, 0, m, m, r + (weich ? 2 : .6)); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(weich ? .25 : .7, 'rgba(255,255,255,.95)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
@@ -1165,6 +1167,7 @@ function festLaufStarten(fest, L, s, nacht) {
     if (!document.body.contains(fest.rand)) { festLaufStop(fest); return; }
     // Karte wird gezogen/gezoomt: Schnee und Schlitten pausieren – Urteil 1219/8: KEIN weiteres rAF je Bild, sondern ein Wecker nach der Ruhezeit
     if (t < (fest.ruheBis || 0)) { fest.lauf = 0; clearTimeout(fest.ruheT); fest.ruheT = setTimeout(() => { fest.ruheT = 0; if (!fest.lauf && !document.hidden && document.body.contains(fest.rand)) fest.lauf = requestAnimationFrame(lauf); }, Math.max(16, fest.ruheBis - performance.now() + 4)); return; }
+    festMessen(fest, t);
     for (const p of fl) { p.y += p.v; p.x += Math.sin((p.y / s2 + p.p * 40) / 40) * .18 * (p.li + 1); if (p.y > H2 + 12) { p.y = -12; p.x = zf() * W2; } } male();
     if (g) { const x = (t - t0) % (dauer + pause); if ((fest.bahnTag24 && (!einmal24 || t - t0 > dauer)) || x > dauer) g.style.display = 'none'; else setze(x / dauer); }
     fest.lauf = requestAnimationFrame(lauf);
@@ -1188,10 +1191,36 @@ function festJwMuetze(fest, L) {
     m.dataset.seite = seite; }
   return rb && e.width ? [e.left - rb.left, e.top - rb.top, e.width, e.height] : null;
 }
+// Urteil 1230 (c): automatische Qualitätsstufe der Kartenebene. „still“ = nur stehende Dekoration (Mützen, Lichterkette ohne Leuchten, Tönung, Stern),
+// kein Schnee, kein Schlitten – wie „Bewegung reduzieren“. Schalter LERN_ADVENT.qualitaet: 'auto' | 'voll' | 'still' (Prüfen: localStorage „lern.advent.qualitaet“).
+// auto: still bei wenig Kernen (< 4) oder Speicher (< 4 GB) oder Datensparmodus, sonst voll – bis die Messung beim Ziehen/Animieren zweimal hintereinander
+// unter etwa 20 Bildern je Sekunde liegt (je 30 Bilder gemessen); dann still für den Rest des Tages auf diesem Gerät.
+const FEST_LANGSAM = 'lern.advent.langsam';
+let festGemessenLangsam = false;
+function festQualitaet() {
+  let q = null; try { q = localStorage.getItem('lern.advent.qualitaet'); } catch { /* egal */ }
+  q = q || LERN_ADVENT.qualitaet || 'auto'; if (q === 'voll' || q === 'still') return q;
+  if (festGemessenLangsam) return 'still';
+  try { if (localStorage.getItem(FEST_LANGSAM) === lernAdventTag()) return 'still'; } catch { /* egal */ }
+  const n = navigator; if ((n.hardwareConcurrency && n.hardwareConcurrency < 4) || (n.deviceMemory && n.deviceMemory < 4) || n.connection?.saveData) return 'still';
+  return 'voll';
+}
+const festStill = () => lernWenigBewegung() || festQualitaet() === 'still';
+// Messung: Abstände aufeinanderfolgender Bilder (Neuzeichnen beim Ziehen bzw. Schleife), nur dichte Folgen (< 600 ms) zählen
+function festMessen(fest, t) {
+  if (festQualitaet() !== 'voll' || (localStorage.getItem('lern.advent.qualitaet') || LERN_ADVENT.qualitaet || 'auto') !== 'auto') return;
+  const d = t - (fest.messT || 0); fest.messT = t; if (d <= 0 || d > 600) return;
+  (fest.mess ||= []).push(d); if (fest.mess.length < 30) return;
+  const fps = 1000 / (fest.mess.reduce((a, b) => a + b, 0) / fest.mess.length); fest.mess = [];
+  fest.langsam = fps < 20 ? (fest.langsam || 0) + 1 : 0; fest.fps = Math.round(fps * 10) / 10;
+  if (fest.langsam >= 2) { festGemessenLangsam = true; try { localStorage.setItem(FEST_LANGSAM, lernAdventTag()); } catch { /* egal */ }
+    if (fest.L) setTimeout(() => lernFestZeichnen(fest, fest.L), 0); } // neu zeichnen: Schnee und Schlitten aus
+}
 function lernFestZeichnen(fest, L) {
-  fest.ruheBis = performance.now() + 180;
+  fest.ruheBis = performance.now() + 180; fest.L = L; festMessen(fest, performance.now());
   L = { ...L, jw: festJwMuetze(fest, L) }; // jedes Neuzeichnen der Karte (Ziehen, Zoomen) hält Schnee/Schlitten kurz an
-  const nacht = !!fest.nacht; const s = L.W >= 700 ? 1.2 : 1; const wenig = lernWenigBewegung();
+  const nacht = !!fest.nacht; const s = L.W >= 700 ? 1.2 : 1; const wenig = festStill();
+  L.wurzel?.classList.toggle('lr-adv-still', wenig && !lernWenigBewegung()); if (L.wurzel) L.wurzel.dataset.festQualitaet = wenig ? 'still' : 'voll';
   L.wurzel?.classList.toggle('lr-adv-bewegt', !wenig);
   if (!fest.css && L.wurzel) { fest.css = true; // Schneehaube auf „Gerade dran“, Mütze am Jugendwort-Schild (CSS, pointer-events none)
     L.wurzel.style.setProperty('--rk-fest-haube', datenUrl(`<svg xmlns="${FEST_SVG}" viewBox="0 0 120 22" width="120" height="22" preserveAspectRatio="none"><defs>${festDefs('h', nacht)}</defs>${festHaube('h', -2, 122, 9, 4, .8, nacht, 17, [], 5)}</svg>`));
@@ -1199,7 +1228,7 @@ function lernFestZeichnen(fest, L) {
   // unter: nur bei neuer Größe neu; Transformation hält sie am Kartenrand
   const schlU = [Math.round(L.W), Math.round(L.H), nacht].join('|');
   if (fest.schlUnter !== schlU) { fest.schlUnter = schlU; festUnterZeichnen(fest, L.W, L.H, s, nacht); }
-  fest.vb = (vb, W0) => { fest.unter.setAttribute('transform', `translate(${f1(vb[0])} ${f1(vb[1])}) scale(${(vb[2] / W0).toFixed(5)})`);
+  fest.vb = (vb, W0) => { festMessen(fest, performance.now()); // jedes Bild beim Ziehen/Zoomen zählt für die Qualitätsstufe fest.unter.setAttribute('transform', `translate(${f1(vb[0])} ${f1(vb[1])}) scale(${(vb[2] / W0).toFixed(5)})`);
     const v0 = fest.vb0; if (!v0) return; const k = vb[2] / W0, k0 = v0[2] / W0; // Ebene „oben“ folgt dem Ausschnitt per CSS (Compositor), bis sie neu gezeichnet ist
     fest.oben.style.transform = `translate(${((v0[0] - vb[0]) / k).toFixed(2)}px, ${((v0[1] - vb[1]) / k).toFixed(2)}px) scale(${(k0 / k).toFixed(5)})`; };
   if (L.vb) fest.vb(L.vb, L.W);

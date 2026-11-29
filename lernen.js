@@ -966,6 +966,17 @@ function lernSchrittKnopf(kindId, { gross = true, klasse = '', ohne = null, vorh
   }).catch(() => setze(lernNeutral(kindId)));
   return a;
 }
+// Urteil 1230/4: Themen-Chips (Lehrplan, Meine Route) dürfen nie überlaufen – unabhängig von Schrift und Silbentrennung (Chromium Headless Shell
+// trennt z. B. nicht). Normal trennt der Browser mit hyphens: auto; ragt ein Chip trotzdem über, bekommt er „lr-eng“ = Umbruch auch mitten im Wort.
+let lernChipsT = 0;
+function lernChipsEinpassen() {
+  lernChipsT = 0;
+  for (const c of document.querySelectorAll('.mx-chip:not(.lr-eng)')) if (c.getClientRects().length && c.scrollWidth > c.clientWidth + 1) c.classList.add('lr-eng');
+}
+const lernChipsSpaeter = () => { if (!lernChipsT) lernChipsT = requestAnimationFrame(lernChipsEinpassen); };
+new MutationObserver(() => { if (document.querySelector('.mx-chip')) lernChipsSpaeter(); }).observe(document.documentElement, { childList: true, subtree: true });
+addEventListener('resize', () => { document.querySelectorAll('.mx-chip.lr-eng').forEach((c) => c.classList.remove('lr-eng')); lernChipsSpaeter(); });
+document.fonts?.addEventListener?.('loadingdone', () => { document.querySelectorAll('.mx-chip.lr-eng').forEach((c) => c.classList.remove('lr-eng')); lernChipsSpaeter(); });
 // Lehrer/Eltern (WK F3, Ergänzung): Name eines Flugs wie auf der Reisekarte des Kindes – Land, bei einer Etappe „Land · Stadt“;
 // alt (alter Ortsname) nur, wenn die Karte keinen Namen liefert. Einheit → Thema aus schule_uebersicht (gemerkt).
 const lernEinheitThema = new Map();
@@ -2390,7 +2401,7 @@ let lernRkStadtLesen = null; // TEMPO: letzter Abruf „Bordkarten der Stadt“ 
 // Außerhalb läuft kein Advent-Code und es gibt keinen zusätzlichen Abruf. Prüfen/Abschalten: localStorage „lern.advent“ = „an“ | „aus“.
 // Grafik, Motive, Ansichten und CSS liegen in lernen-advent.js / lernen-advent.css – nachgeladen nur im Fenster bzw. auf den Advent-Seiten.
 // Server (ADVENT-S, inhalte/design/advent/server.md): schule_advent_*; fehlt er („Unbekannte Aktion“) oder ist er aus („nicht_aktiv“), zeigt die App nichts.
-const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true }; // tausch: Kind-Bedienung der Tauschkarte, nur wenn der Server sie meldet (tausch.aktiv)
+const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, qualitaet: 'auto' }; // qualitaet: Kartenebene 'auto' | 'voll' | 'still' (lernen-advent.js, festQualitaet); // tausch: Kind-Bedienung der Tauschkarte, nur wenn der Server sie meldet (tausch.aktiv)
 function lernAdventFenster(d = new Date()) {
   let s = null; try { s = localStorage.getItem('lern.advent'); } catch { /* egal */ }
   if (s === 'aus') return false; if (s === 'an') return true;
@@ -2407,7 +2418,11 @@ function lernAdventAbfrage(kindId, d = new Date()) {
   let s = null; try { s = localStorage.getItem('lern.advent'); } catch { /* egal */ }
   if (s === 'aus') return false; if (s === 'an') return true;
   if (lernAdventFenster(d) || lernAdventFenster(new Date(d.getTime() + 864e5)) || lernAdventFenster(new Date(d.getTime() - 864e5))) return true;
-  try { return !!kindId && localStorage.getItem(lernAdventGsSchl(kindId)) === '1'; } catch { return false; }
+  try { if (!!kindId && localStorage.getItem(lernAdventGsSchl(kindId)) === '1') return true; } catch { return false; }
+  // Urteil 1230 (a): ohne Merker (z. B. neues Gerät nach der Saison) EIN autorisierter Erkundungs-Abruf je Kind und Sitzung – meldet der Server offene
+  // Gutscheine, entsteht der Merker; sonst (vorbei ohne Gutscheine, nicht_aktiv, „Unbekannte Aktion“) bleibt es für diese Sitzung still.
+  lernSitzungPruefen(); const e = lernAdventSt.get(`${lernSpeicherToken}|${Number(kindId)}`);
+  return !!kindId && (!e || !e.fertig); // noch nicht gefragt oder Abruf läuft (gleichzeitige Aufrufer teilen ihn)
 }
 function lernAdventGsMerken(kindId, r) { try { if (r?.menue?.gutscheine) localStorage.setItem(lernAdventGsSchl(kindId), '1'); else localStorage.removeItem(lernAdventGsSchl(kindId)); } catch { /* egal */ } }
 const LERN_ADVENT_QUELLE = (() => { try { const s = document.currentScript?.src || [...document.scripts].map((x) => x.src).find((x) => /lernen\.js/.test(x)); const u = new URL(s || location.href);
@@ -5353,17 +5368,35 @@ const LERN_MISCH_FRAGE = LERN_MISCH_MUSTER.filter(([g]) => ['lage', 'position', 
 const lernMischText = (t) => String(t ?? '').replace(/[⟦⟧]/g, '').toLocaleLowerCase('de').replace(/\s+/g, ' ').trim();
 const lernMischZahl = (t) => { const m = String(t ?? '').trim().match(/^([−–-]?\d{1,3}(?:[\s  ]\d{3})*(?:,\d+)?|[−–-]?\d+(?:,\d+)?)\s*([^\d\s].*)?$/u);
   return m ? { v: Number(m[1].replace(/[\s  ]/g, '').replace(/[−–]/, '-').replace(',', '.')), e: (m[2] || '').trim() } : null; };
+const LERN_MISCH_ZAHLWORT = /^(beiden|zwei|drei|vier|fünf)$/;
+// Ist die Option eine Sammeloption? kurze Form mit Sammelwort vorne: allein, mit Bezugswort/Verb (LERN_MISCH_SAMMEL_ZWEIT), „beide/alle <Nomen>“,
+// „keine(s)/beide/alle der|des|dieser|von [beiden|drei …] <Nomen>“
+function lernMischSammel(t) {
+  const w = t.replace(/[.,;:!?()„“”"'«»–-]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (!w.length || w.length > 6 || !LERN_MISCH_SAMMELWORT.test(w[0])) return false;
+  if (w.length === 1 || (w.length <= 3 && LERN_MISCH_SAMMEL_ZWEIT.test(w[1]))) return 'kurz'; // wie bisher: immer ausnehmen
+  if (w.length <= 4 && LERN_MISCH_SAMMEL_ZWEIT.test(w[1])) return 'satz'; // „beide sind gleich groß“
+  if (/^(beide|beiden|alle)$/.test(w[0]) && (w.length === 2 || LERN_MISCH_ZAHLWORT.test(w[1]))) return 'nomen'; // „beide Verfahren“, „alle drei Zahlen“
+  return /^(der|des|dieser|von)$/.test(w[1]) && w.length <= 5 ? 'nomen' : false; // „keines der beiden Verfahren“
+}
+// Nennt die Option etwas, das in der Frage steht? (ein kennzeichnendes Wort/Zeichen der Option kommt in der Frage vor; Füllwörter zählen nicht)
+const LERN_MISCH_FUELL = new Set('ist sind hat haben wird werden war nur die der das den dem des ein eine einen einer und oder nach von mit mehr weniger weil es er sie um zu nicht auch so als bei für in im an auf aus man immer noch schon dann wenn denn'.split(' '));
+const lernMischWoerter = (t) => lernMischText(t).split(/[^\p{L}\p{N}\u00b2\u00b3\u00b9\u2070-\u209f]+/u).filter((w) => w && !LERN_MISCH_FUELL.has(w));
+function lernMischGenannt(roh, frage) { const fw = new Set(lernMischWoerter(frage)); return lernMischWoerter(roh).some((w) => fw.has(w)); }
 // Grund, warum NICHT gemischt wird (null = mischen erlaubt). Auch für die Prüfung der Aufgabendateien (Bericht MI).
 function lernMischAusnahme(a) {
   const liste = a?.antworten || [];
   if (a?.antworttyp !== 'auswahl' || liste.length < 2) return 'keine_auswahl';
-  for (const roh of liste) {
-    const t = lernMischText(roh);
-    const woerter = t.replace(/[.,;:!?()„“”"'«»–-]/g, ' ').trim().split(/\s+/).filter(Boolean);
-    if (woerter.length <= 3 && LERN_MISCH_SAMMELWORT.test(woerter[0] || '') && (woerter.length === 1 || LERN_MISCH_SAMMEL_ZWEIT.test(woerter[1]))) return 'sammeloption';
-    for (const [grund, re] of LERN_MISCH_MUSTER) if (re.test(t)) return grund;
-  }
+  for (const roh of liste) { const t = lernMischText(roh); for (const [grund, re] of LERN_MISCH_MUSTER) if (re.test(t)) return grund; }
   const f = lernMischText(a.frage?.text);
+  // Sammeloption („beide“, „keine“, „beide gleich“, „beide Verfahren“, „keines der beiden Verfahren“, „alle drei Zahlen“, „beide sind gleich groß“ …):
+  // gemischt wird nur, wenn die gemeinten Dinge in der Frage stehen (mindestens zwei der übrigen Optionen nennen etwas aus der Frage) – dann verweist die
+  // Sammeloption auf die Frage, nicht auf ihre Geschwister.
+  // Urteil 1230: „keines der beiden Verfahren | beide Verfahren | die Streifenmethode | die Monte-Carlo-Methode“ – die Frage nennt die Verfahren nicht → nicht mischen.
+  const sammel = liste.map((roh) => lernMischSammel(lernMischText(roh)));
+  if (sammel.includes('kurz')) return 'sammeloption';
+  if (sammel.some(Boolean)) { const andere = liste.filter((_, i) => !sammel[i]); const genannt = andere.filter((roh) => lernMischGenannt(roh, f)).length;
+    if (genannt < Math.min(2, andere.length) || !andere.length) return 'sammeloption'; } // mindestens zwei der gemeinten Dinge stehen in der Frage, sonst nicht mischen
   for (const [grund, re] of LERN_MISCH_FRAGE) if (re.test(f)) return 'frage_' + grund;
   if (LERN_MISCHEN_ZAHLENFOLGE_BEHALTEN) {
     const z = liste.map(lernMischZahl);
@@ -5444,6 +5477,9 @@ const lernMerke = (liste, x) => { liste.push(x); return x; };
 function lernTestLauf(ctx, box, t) {
   const aufg = t.aufgaben || [];
   const antworten = new Map(); const gesendet = new Set(t.beantwortet || []);
+  // Urteil 1230 (Hinweis): Liefert der Server die gespeicherten Antworten mit (test_starten: „antworten“: [{aufgabe_id, antwort}]), ist die frühere Wahl
+  // auch nach Neuladen/Gerätewechsel markiert (Originalindex – unabhängig vom Mischen). Fehlt das Feld (heutiger Server), bleibt alles wie bisher.
+  for (const x of Array.isArray(t.antworten) ? t.antworten : []) { const id = Number(x?.aufgabe_id); if (id && x.antwort && typeof x.antwort === 'object' && aufg.some((a) => Number(a.id) === id)) { antworten.set(aufg.find((a) => Number(a.id) === id).id, x.antwort); gesendet.add(aufg.find((a) => Number(a.id) === id).id); } }
   let i = Math.max(0, aufg.findIndex((a) => !gesendet.has(a.id)));
   const art = { blocktest: 'Test', korrektur: 'Verbessern', nachtest: 'Nachtest' }[t.art] || 'Test';
   // 1199: eine Sperre für die ganze Test-Sitzung – synchron VOR dem ersten await gesetzt; solange gespeichert oder abgegeben wird, gehen weder

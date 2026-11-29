@@ -170,7 +170,7 @@ body.lr-adv-oben main.view .lr-menue-zeile:not(.unten) { display: none; }
 .lr-adv { --adv-gold: #E9C46A; --adv-gold-hell: #FFF1C2; --adv-gold-tief: #B98A2A; --adv-tanne: #0F3326; --adv-tanne-tief: #07190F; --adv-tinte: #2A1A05; }
 .kal-held { position: relative; overflow: hidden; border-radius: 20px; padding: 16px 16px 14px; color: #FFF6DB; background: radial-gradient(120% 90% at 85% -10%, #1C5A41 0, #0F3326 50%, #07190F 100%); box-shadow: inset 0 0 0 1px #E9C46A40; }
 .kal-held .ober { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; letter-spacing: .12em; color: #E9DDBB; margin: 0; }
-.kal-held h2 { font-size: 30px; font-weight: 700; line-height: 1.05; margin: 4px 0 0; letter-spacing: -.01em; color: #FFF6DB; }
+.kal-held h2, .kal-held .kal-h { font-size: 30px; font-weight: 700; line-height: 1.05; margin: 4px 0 0; letter-spacing: -.01em; color: #FFF6DB; }
 .kal-held p { margin: 8px 0 0; font-size: 16px; max-width: 520px; color: #EFE6CC; }
 .kal-held .licht { position: absolute; right: -30px; top: -40px; width: 180px; height: 180px; background: radial-gradient(closest-side, #E9C46A4d, transparent); pointer-events: none; }
 .kal-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
@@ -221,6 +221,7 @@ body.lr-adv-oben main.view .lr-menue-zeile:not(.unten) { display: none; }
 .td2.nachholen { background: linear-gradient(160deg, #7C4126, #5C2D19 60%, #45200F); color: #FFD9BC; } .td2.nachholen::after { border: 1.5px dashed #F0A473; } .td2.nachholen .orn { color: #F0A473; }
 /* heute (nach der Etappe): hellere Tanne mit Goldrand und ruhigem Leuchten – der Blickfang ohne Bewegung */
 .td2.heute { background: linear-gradient(155deg, #23785A, #145238 60%, #0E3D2A); color: #FFF1C2; box-shadow: inset 0 1px 0 #7FE0B455, inset 0 -2px 0 #0005, 0 0 0 2px var(--adv-gold), 0 0 18px #E9C46A66, 0 2px 0 #020a06; }
+.td2.heute:not(.offen):not(.bereit) .n { background: linear-gradient(180deg, #FFF8DE 0, #F6DA86 55%, #E6BE62); -webkit-background-clip: text; background-clip: text; } /* Urteil 1246/8: hellerer unterer Goldton auf der helleren Tanne */
 .td2.heute::after { border-color: #FFF1C273; } .td2.heute .s { color: #FFF6DB; }
 /* bereit: ganze Tür in Gold – nach dem Öffnen-Tipp sucht das Auge hier */
 .td2.bereit { background: linear-gradient(155deg, var(--adv-gold-hell), var(--adv-gold) 45%, var(--adv-gold-tief)); color: var(--adv-tinte); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #8A621255, 0 0 0 2px var(--adv-gold-hell), 0 0 22px #E9C46Acc, 0 2px 0 #020a06; }
@@ -288,6 +289,9 @@ a.karte2.gs-link { display: block; text-decoration: none; }
 .gs-bereich-h::before { content: ""; width: 26px; height: 2px; background: var(--adv-gold, #E9C46A); border-radius: 2px; }
 .gs-bereich-h:focus { outline: none; } .gs-bereich-h:focus-visible { outline: 3px solid var(--adv-gold, #E9C46A); outline-offset: 4px; border-radius: 6px; }
 .gs-seite .gs-bereich { margin-top: 8px; }
+.gs-laedt { margin-top: 10px; }
+.gs-ladefehler { margin-top: 12px; padding: 14px; border-radius: 14px; border: 1px solid var(--lr-linie); background: var(--lr-flaeche); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.gs-ladefehler .gs-fehler { flex: 1 1 220px; color: var(--lr-text); } .gs-ladefehler .gs-nochmal { margin-left: 0; }
 .gs-unter { color: var(--lr-leise); font-size: 15px; margin: 0; }
 .gs-unter.klein { font-size: 14px; margin-top: 14px; } .gs-unter a { color: var(--lr-text); }
 .gs-liste { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }

@@ -512,7 +512,7 @@ function lernAdventZeile(kindId, st) {
 // „Meine Gutscheine“ (dieselbe Seite, nur der Gutschein-Bereich).
 function lernAdventMenue(st, kind, aktiv, zu) {
   const w = st.aktiv ? wartendeNr(st).length : 0; const g = st.gutscheine || {};
-  const offen = (Number(g.offen) || 0) + (Number(g.tauschkarten) || 0);
+  const offen = Number(g.offen) || 0; // Urteil 1246/1: „offen“ enthält die offenen Tauschkarten schon (advent_zaehler)
   const an = aktiv === 'advent' || aktiv === 'gutscheine'; const auf = an ? { 'aria-current': 'page' } : {};
   const gsZahl = offen ? el('span', { class: 'lr-adv-zahl g', 'aria-label': `${offen} ${offen === 1 ? 'Gutschein' : 'Gutscheine'} offen` }, grafik(GESCHENK_ICO, 'lr-adv-zg', 'span'), String(offen)) : null;
   if (st.menue?.kalender) return [el('a', { href: `#/advent/${kind.id}`, class: 'lr-adv-menue' + (an ? ' on' : ''), ...auf, onclick: zu },
@@ -571,7 +571,8 @@ function blattTuer(t, kind) {
 }
 // App-4 (Wunsch des Nutzers): EINE Seite „Adventskalender“ – oben der Kalender, darunter „Meine Gutscheine“ (Einlösen, Krampus, Tausch).
 // #/advent/<kind> oben; #/gutscheine/<kind> (alte Links) dieselbe Seite, direkt beim Gutschein-Bereich. Außerhalb der Saison (Kalender nicht aktiv,
-// Gutscheine offen) nur der Gutschein-Bereich. Stand und Gutscheine werden gleichzeitig geholt (nur auf dieser Seite – der Lernweg fragt nicht mehr).
+// Gutscheine offen) nur der Gutschein-Bereich. Urteil 1246/3: der Kalender steht sofort da (nur der Stand wird abgewartet); die Gutscheine laden in ihren
+// eigenen Bereich nach – mit Hinweis und „Erneut versuchen“, wenn das scheitert. Abgerufen wird beides gleichzeitig (nur auf dieser Seite).
 // Girlande über der Tafel: Tannenzweige mit Lichtern (feste Folge Gold · Rot · Warmweiß · Grün, Stil-Leitblatt), skaliert auf die Breite
 const GIRLANDE = (() => { const z = []; for (let i = 0; i < 12; i++) { const x = 8 + i * 33.3; const y = 9 + Math.sin(i * 1.3) * 2.5;
   z.push(`<path d="M${x - 15} ${y + 1} Q${x} ${y - 9} ${x + 18} ${y + 2}" stroke="#1D5A3F" stroke-width="7" fill="none" stroke-linecap="round"/>`,
@@ -586,41 +587,63 @@ async function lernAdventKalenderSeite(arg) {
   const d = await lernLadeKind(kArg); if (!d || !live()) return;
   const { kind } = d; const kid = kind.id; const tok0 = store.token;
   if (!lernNeu(kind)) { lernErsetze(main, lernRahmen(kind, 'advent', el('p', { class: 'lr-karte-box' }, 'Den Adventskalender gibt es in der neuen Ansicht (Menü › Ansicht).'))); return; }
-  const [st, gl] = await Promise.all([lernAdventStand(kid, { frisch: true, immer: true }), lernCall('schule_advent_gutscheine', { lernender_id: kid }).catch(() => null)]);
+  const glP = lernCall('schule_advent_gutscheine', { lernender_id: kid }); glP.catch(() => null); // gleichzeitig mit dem Stand, aber nicht abgewartet
+  const st = await lernAdventStand(kid, { frisch: true, immer: true });
   if (!live() || store.token !== tok0) return;
   const kalender = !!(st?.aktiv && st.tueren);
-  const gsOk = !!(gl && typeof gl === 'object' && gl.aktiv !== false);
-  const gsZeigen = gsOk && (kalender || !!st?.menue?.gutscheine || (gl.gutscheine || []).length + (gl.krampus || []).length > 0);
+  const gsZeigen = kalender || !!st?.menue?.gutscheine; // Server-Stand entscheidet (menue.gutscheine: Saison oder offene Gutscheine/Krampus)
   const neu = () => { springGs = true; render(); };
-  const bereich = gsZeigen ? gutscheinBereich({ kid, g: gl, live, tok0, neu, mitKalender: kalender }) : null;
   const titel = kalender || !gsZeigen ? 'Adventskalender' : 'Meine Gutscheine';
   $('#title').textContent = titel;
   const ansage = el('p', { class: 'adv-ansage', role: 'status', 'aria-live': 'polite' });
-  const kopf = el('h1', { class: 'sr-only' }, titel); kopfOben(d, titel);
+  // Urteil 1246/8: keine zwei gleichlautenden Überschriften – mit Kalender eine (unsichtbare) H1, ohne Kalender ist „Meine Gutscheine“ selbst die H1
+  const kopf = kalender || !gsZeigen ? el('h1', { class: 'sr-only' }, titel) : null; kopfOben(d, titel);
+  // Zähler: Menü = offen (enthält die offenen Tauschkarten), Sprunglink = offen + offene Krampus-Aufgaben (Urteil 1246/1); neu gezeichnet aus jedem bestätigten Stand
+  let zaehler = st?.gutscheine || {};
+  const gsZahl = () => (Number(zaehler.offen) || 0) + (Number(zaehler.krampus_offen) || 0);
+  const sprung = gsZeigen && kalender ? el('a', { class: 'kal-gs-sprung', href: `#/gutscheine/${kid}`, onclick: (ev) => { ev.preventDefault(); hin(); } }) : null;
+  const sprungZeichnen = () => { if (sprung) lernErsetze(sprung, grafik(GESCHENK_ICO, 'gi', 'span'), gsZahl() ? `Gutscheine (${gsZahl()})` : 'Gutscheine', el('span', { 'aria-hidden': 'true' }, ' ↓')); };
+  const zaehlerNeu = (z) => { if (!z || typeof z !== 'object') return; zaehler = z; sprungZeichnen();
+    const s0 = lernAdventStandJetzt(kid) || st; if (s0) { s0.gutscheine = z; document.querySelectorAll('.lr-blatt-advent').forEach((pl) => pl._advMenue?.(s0)); } };
+  sprungZeichnen();
+  // Gutschein-Bereich: Platzhalter sofort, Inhalt sobald die Liste da ist; bei Fehler Hinweis + „Erneut versuchen“ (Bereich bleibt)
+  let bereich = null;
+  const kopfLevel = kalender ? 'h2' : 'h1';
+  const gsKopf = () => el(kopfLevel, { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
+  const setzeBereich = (neuEl) => { if (bereich?.isConnected) bereich.replaceWith(neuEl); bereich = neuEl; };
+  const laden = (p) => {
+    if (!gsZeigen) return;
+    setzeBereich(el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine', 'aria-busy': 'true' }, gsKopf(), el('p', { class: 'gs-unter gs-laedt' }, 'Gutscheine werden geladen …')));
+    p.then((gl) => { if (!live() || store.token !== tok0) return;
+      if (!gl || typeof gl !== 'object' || gl.aktiv === false) throw new Error('aus');
+      zaehlerNeu(gl.zaehler); setzeBereich(gutscheinBereich({ kid, g: gl, live, tok0, neu, mitKalender: kalender, kopf: gsKopf(), zaehlerNeu }));
+    }).catch(() => { if (!live() || store.token !== tok0) return;
+      const nochmal = el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => laden(lernCall('schule_advent_gutscheine', { lernender_id: kid })) }, 'Erneut versuchen');
+      setzeBereich(el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' }, gsKopf(),
+        el('div', { class: 'gs-ladefehler' }, el('p', { class: 'gs-fehler', role: 'alert' }, 'Die Gutscheine lassen sich gerade nicht laden. Sie sind nicht weg.'), nochmal))); });
+  };
+  laden(glP);
   const hin = () => { if (!bereich) return; requestAnimationFrame(() => { bereich.scrollIntoView({ block: 'start' }); bereich.querySelector('.gs-bereich-h')?.focus({ preventScroll: true }); }); };
+  const frist = (iso, alt) => (iso ? datumKurz(iso) : alt); const nachholenBis = frist(st?.nachholen_bis, '6.1.'), sichtbarBis = frist(st?.sichtbar_bis, '6.1.'); // Urteil 1246/6
   if (!kalender) {
     if (bereich) { lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv gs-seite' }, kopf, bereich))); if (zuGs) hin(); return; } // außerhalb der Saison: nur Gutscheine
     const t = st?.grund === 'vor_start' ? `Ab ${datumKurz(st.start)} geht nach jeder geschafften Etappe ein Türchen auf.` : st?.grund === 'vorbei' ? 'Der Adventskalender ist vorbei. Deine Gutscheine bleiben.' : 'Der Adventskalender ist gerade nicht da.';
-    lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv' }, kopf, el('div', { class: 'kal-held lr-adv-leer' }, el('h2', {}, 'Adventskalender'), el('p', {}, t))))); return;
+    lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv' }, kopf, el('div', { class: 'kal-held lr-adv-leer' }, el('p', { class: 'kal-h' }, 'Adventskalender'), el('p', {}, t))))); return;
   }
   const tueren = new Map((st.tueren || []).map((t) => [Number(t.nr), t]));
   const offen = (st.tueren || []).filter((t) => t.zustand === 'offen').length; const w = wartendeNr(st);
   const limit = Number(st.moeglich_heute) === 0 && geschlosseneFaellige(st);
   let h, p, banner = null;
-  if (st.phase === 'nur_ansehen') { h = 'Adventskalender'; p = 'Nachholen ist vorbei. Der Kalender bleibt zum Ansehen bis 6. Januar.'; }
+  if (st.phase === 'nur_ansehen') { h = 'Adventskalender'; p = `Nachholen ist vorbei. Der Kalender bleibt zum Ansehen bis ${sichtbarBis}`; }
   else if (!w.length && offen >= 24) { h = 'Frohe Weihnachten'; p = 'Alle 24 Türchen sind offen.'; }
   else if (st.bereit) { h = 'Adventskalender'; p = `Türchen ${st.naechste_nr} ist bereit – du hast heute schon eine Etappe geschafft. Tippen und öffnen.`; }
   else if (limit) { h = 'Für heute: alles raus.'; p = `Du hast heute ${Number(st.offen_heute) || 2} Türchen geöffnet – mehr geht an einem Tag nicht.`;
     banner = el('div', { class: 'kal-banner' }, el('span', { class: 'sym', 'aria-hidden': 'true' }, '☾'), el('span', {}, el('b', {}, 'Morgen geht’s weiter. '), 'Deine Etappen zählen trotzdem – nur Türchen gibt’s höchstens 2 am Tag.')); }
   else if (w.length) { h = st.phase === 'nachholen' ? 'Frohe Weihnachten' : 'Adventskalender'; const z = w.length === 1 ? `Türchen ${w[0]} wartet.` : `Türchen ${w.slice(0, -1).join(', ')} und ${w.at(-1)} warten.`;
-    p = `${z} Je geschaffte Etappe geht eins auf – höchstens 2 am Tag, das älteste zuerst.${st.phase === 'nachholen' ? ' Nachholen geht bis 6. Januar.' : ''}`; }
+    p = `${z} Je geschaffte Etappe geht eins auf – höchstens 2 am Tag, das älteste zuerst.${st.phase === 'nachholen' ? ` Nachholen geht bis ${nachholenBis}` : ''}`; }
   else { h = 'Adventskalender'; p = 'Nach jeder geschafften Etappe geht ein Türchen auf.'; }
-  // Sprunglink zum Gutschein-Bereich (App-4): sichtbar oben in der Kopfkarte, Zahl = einlösbare Gutscheine + offene Krampus-Aufgaben
-  const gz = gl?.zaehler || st.gutscheine || {}; const gsZahl = (Number(gz.offen) || 0) + (Number(gz.tauschkarten) || 0) + (Number(gz.krampus_offen) || 0);
-  const sprung = bereich ? el('a', { class: 'kal-gs-sprung', href: `#/gutscheine/${kid}`, onclick: (ev) => { ev.preventDefault(); hin(); } },
-    grafik(GESCHENK_ICO, 'gi', 'span'), gsZahl ? `Gutscheine (${gsZahl})` : 'Gutscheine', el('span', { 'aria-hidden': 'true' }, ' ↓')) : null;
   const chips = el('div', { class: 'kal-status' }, w.length ? el('span', { class: 'gold' }, `${w.length} ${w.length === 1 ? 'wartet' : 'warten'}`) : null, sprung);
-  const held = el('div', { class: 'kal-held' }, el('div', { class: 'licht', 'aria-hidden': 'true' }), el('p', { class: 'ober' }, datumOben(st.heute)), el('h2', {}, h), el('p', {}, p), chips);
+  const held = el('div', { class: 'kal-held' }, el('div', { class: 'licht', 'aria-hidden': 'true' }), el('p', { class: 'ober' }, datumOben(st.heute)), h === titel ? el('p', { class: 'kal-h' }, h) : el('h2', {}, h), el('p', {}, p), chips);
   const tuerAuf = () => { const t0 = tueren.get(Number(st.naechste_nr)) || { nr: st.naechste_nr };
     tuerZeigen({ kindObj: kind, kindId: kid, stand: st, quelle: 'kalender', weiter: () => { lernAbschlussZu(); if (location.hash !== `#/advent/${kid}`) location.hash = `#/advent/${kid}`; else render(); } }); return t0; };
   const beiTipp = async (t) => {
@@ -634,7 +657,7 @@ async function lernAdventKalenderSeite(arg) {
     el('div', { class: 'tafel-kopf' }, el('p', { class: 'tafel-titel' }, `Advent ${Number(st.jahr) || new Date().getFullYear()}`), el('p', { class: 'tafel-zahl' }, el('b', {}, String(offen)), ` von 24 offen`)),
     el('div', { class: 'tueren2', role: 'group', 'aria-label': '24 Türchen' }, ...UMORDNUNG.map((n) => kachel(tueren.get(n) || { nr: n, zustand: 'zu' }, beiTipp))));
   const legende = el('div', { class: 'legende2', 'aria-hidden': 'true' }, ...[['o', 'offen'], ['b', 'bereit'], ['h', 'heute'], ['n', 'nachholen'], ['m', 'morgen'], ['z', 'noch zu']].map(([c, t]) => el('span', {}, el('i', { class: c }), t)));
-  const regeln = el('div', { class: 'karte2' }, el('h2', {}, 'SO GEHT’S'), el('ul', { class: 'regel-l' }, ...['Etappe geschafft → ein Türchen geht auf.', 'Verpasst? Holst du nach – das älteste zuerst.', 'Höchstens 2 am Tag, dann braucht’s 2 Etappen.', 'Morgen-Türchen bleiben zu bis morgen.', 'Nachholen geht bis 6. Januar.'].map((x) => el('li', {}, x))));
+  const regeln = el('div', { class: 'karte2' }, el('h2', {}, 'SO GEHT’S'), el('ul', { class: 'regel-l' }, ...['Etappe geschafft → ein Türchen geht auf.', 'Verpasst? Holst du nach – das älteste zuerst.', 'Höchstens 2 am Tag, dann braucht’s 2 Etappen.', 'Morgen-Türchen bleiben zu bis morgen.', `Nachholen geht bis ${nachholenBis}`].map((x) => el('li', {}, x))));
   const seite = el('div', { class: 'lr-adv' + (lernWenigBewegung() ? '' : ' lr-adv-bewegt') }, kopf, el('div', { class: 'lr-adv-inhalt' }, el('div', {}, held, banner, ansage, tafel, legende, bereich), el('div', { class: 'seite-r' }, regeln)));
   lernErsetze(main, lernRahmen(kind, 'advent', seite));
   if (zuGs) hin();
@@ -646,11 +669,11 @@ async function lernAdventKalenderSeite(arg) {
 
 // ================= Meine Gutscheine (Kind) – Bereich auf der Seite „Adventskalender“ (App-4) =================
 // g: Antwort von schule_advent_gutscheine; neu(): ganze Seite neu aufbauen und zum Bereich springen (Tausch, „nicht gefunden“)
-function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender }) {
+function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender, kopf = null, zaehlerNeu = () => {} }) {
   const ansage = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   const liste = el('ul', { class: 'gs-liste' }); const kListe = el('ul', { class: 'gs-liste' }); const kTeil = el('div', {}, el('h2', { class: 'gs-h' }, 'VOM KRAMPUS'), kListe);
   const tauschAn = !!(LERN_ADVENT.tausch && g?.tausch?.aktiv);
-  const kopfH = el('h2', { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
+  const kopfH = kopf || el('h2', { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
   const bereich = el('section', { class: 'gs-bereich' + (mitKalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' });
   const sperren = new Set();
   const zeichne = () => {
@@ -671,7 +694,7 @@ function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender }) {
     else if (verbr) lernErsetze(fuss, el('span', { class: 'gs-status' }, '✓ Getauscht'), el('span', { class: 'gs-stempel', 'aria-hidden': 'true' }, 'VERBRAUCHT'));
     else if (tausch && tauschAn) lernErsetze(fuss, el('span', { class: 'gs-status' }, 'Gegen einen Gutschein vom Geschwister'), el('button', { type: 'button', class: 'gs-ein', onclick: () => tauschPanel(li, x) }, 'Tauschen'));
     else if (tausch) lernErsetze(fuss, el('span', { class: 'gs-status' }, 'Zeig ihn Mama oder Papa.'));
-    else lernErsetze(fuss, el('button', { type: 'button', class: 'gs-ein', 'aria-label': `Eingelöst: ${x.titel || 'Gutschein'}`, onclick: () => frage(fuss, x) }, 'Eingelöst'));
+    else lernErsetze(fuss, el('button', { type: 'button', class: 'gs-ein', 'aria-label': `Einlösen: ${x.titel || 'Gutschein'}`, onclick: () => frage(fuss, x) }, 'Einlösen'));
     return li;
   }
   function krampusTicket(x) {
@@ -702,14 +725,14 @@ function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender }) {
       if (!ok) {
         if (r?.aktiv === false) { lernErsetze(bereich, kopfH, el('p', { class: 'gs-unter', role: 'alert' }, 'Der Adventskalender ist gerade aus. Dein Gutschein ist nicht als eingelöst vermerkt.')); return; }
         ansage.textContent = 'Das ließ sich nicht bestätigen. Die Liste wird neu geladen.';
-        try { const n = await lernCall('schule_advent_gutscheine', { lernender_id: kid }); if (!live() || store.token !== tok0) return; if (n && n.aktiv !== false) g = n; } catch { /* alte Liste */ }
+        try { const n = await lernCall('schule_advent_gutscheine', { lernender_id: kid }); if (!live() || store.token !== tok0) return; if (n && n.aktiv !== false) { g = n; zaehlerNeu(n.zaehler); } } catch { /* alte Liste */ }
         zeichne(); liste.querySelector(`[data-id="${x.id}"] .gs-ein`)?.focus(); return;
       }
       Object.assign(x, r.gutschein);
-      if (r.zaehler) g.zaehler = r.zaehler;
+      if (r.zaehler) { g.zaehler = r.zaehler; zaehlerNeu(r.zaehler); } // Urteil 1246/2: Sprunglink und Menü aus dem bestätigten Stand
       zeichne(); ansage.textContent = `„${x.titel || 'Gutschein'}“ ist eingelöst.`;
       fokusNachEinloesen(x);
-      lernCall('schule_advent_gutscheine', { lernender_id: kid }).then((n) => { if (n && live() && store.token === tok0 && n.aktiv !== false) { const f0 = document.activeElement?.closest?.('[data-id]')?.dataset.id; g = n; zeichne(); if (f0) fokusNachEinloesen({ id: Number(f0) }, true); } }).catch(() => { /* bleibt */ });
+      lernCall('schule_advent_gutscheine', { lernender_id: kid }).then((n) => { if (n && live() && store.token === tok0 && n.aktiv !== false) { const f0 = document.activeElement?.closest?.('[data-id]')?.dataset.id; g = n; zaehlerNeu(n.zaehler); zeichne(); if (f0) fokusNachEinloesen({ id: Number(f0) }, true); } }).catch(() => { /* bleibt */ });
     } catch (e) {
       if (!live() || store.token !== tok0) return;
       lernAnhaengen(fuss, el('p', { class: 'gs-fehler', role: 'alert' }, /nicht gefunden/.test(e.message) ? 'Den Gutschein gibt es so nicht mehr. Die Liste wird neu geladen.' : /Krampus/.test(e.message) ? 'Krampus-Aufgaben haken nur Mama oder Papa ab.' : 'Das hat gerade nicht geklappt. Versuch es gleich noch einmal.'));
@@ -733,13 +756,13 @@ function gutscheinBereich({ kid, g, live, tok0, neu, mitKalender }) {
         if (!live() || store.token !== tok0) return;
         if (r?.getauscht === false) { meld.textContent = 'Tauschen ist gerade aus.'; return; }
         lernAdventVergessen(kid); neu();
-      } catch (e) { if (!live()) return; meld.textContent = String(e.message || '').replace(/^.*?…\s*/, '') || 'Das hat nicht geklappt.'; sp = false; los.disabled = false; }
+      } catch (e) { if (!live() || store.token !== tok0) return; meld.textContent = String(e.message || '').replace(/^.*?…\s*/, '') || 'Das hat nicht geklappt.'; sp = false; los.disabled = false; }
     });
     li.append(panel);
   }
   zeichne();
   lernErsetze(bereich, kopfH, el('p', { class: 'gs-unter' }, 'Aus deinem Adventskalender. Sie gelten, bis du sie einlöst – auch nach Weihnachten.'), ansage, liste, kTeil,
-    el('p', { class: 'gs-unter klein' }, 'Hast du einen bei Mama oder Papa eingelöst, tipp auf „Eingelöst“.'));
+    el('p', { class: 'gs-unter klein' }, 'Hast du einen bei Mama oder Papa eingelöst, tipp auf „Einlösen“.'));
   return bereich;
 }
 
@@ -1223,31 +1246,41 @@ function festJwMuetze(fest, L) {
 // Urteil 1230 (c): automatische Qualitätsstufe der Kartenebene. „still“ = nur stehende Dekoration (Mützen, Lichterkette ohne Leuchten, Tönung, Stern),
 // kein Schnee, kein Schlitten – wie „Bewegung reduzieren“. Schalter LERN_ADVENT.qualitaet: 'auto' | 'voll' | 'still' (Prüfen: localStorage „lern.advent.qualitaet“).
 // auto: still bei wenig Kernen (< 4) oder Speicher (< 4 GB) oder Datensparmodus, sonst voll. Gemessen wird beim Ziehen/Animieren je tatsächlichem Bild
-// (rAF-Zeitstempel, je Bild genau einmal – Urteil 1241/2): liegt die Bildrate zweimal hintereinander (je 30 Bilder) unter etwa 20 je Sekunde, geht es eine
+// (Abstand zweier rAF-Zeitstempel, je Bild höchstens einmal – Urteil 1241/2, 1246/5): liegt die Bildrate zweimal hintereinander (je 30 Bilder) unter etwa 20 je Sekunde, geht es eine
 // Stufe herunter (voll → still → aus) und bleibt für den Rest des Tages auf diesem Gerät so. „aus“ = gar keine Kartenebene (Urteil 1241/3).
 const FEST_LANGSAM = 'lern.advent.langsam', FEST_AUS = 'lern.advent.aus';
-let festGemessen = null; // 'still' | 'aus' in dieser Sitzung
+let festGemessen = null; // { stufe: 'still' | 'aus', tag } – gilt wie der Geräte-Merker nur für diesen Tag (Urteil 1246/5)
 const festSchalter = () => { let q = null; try { q = localStorage.getItem('lern.advent.qualitaet'); } catch { /* egal */ } return q || LERN_ADVENT.qualitaet || 'auto'; };
 function festQualitaet() {
   const q = festSchalter(); if (q === 'voll' || q === 'still' || q === 'aus') return q;
-  if (festGemessen) return festGemessen;
+  if (festGemessen?.tag === lernAdventTag()) return festGemessen.stufe;
   try { if (localStorage.getItem(FEST_AUS) === lernAdventTag()) return 'aus'; if (localStorage.getItem(FEST_LANGSAM) === lernAdventTag()) return 'still'; } catch { /* egal */ }
   const n = navigator; if ((n.hardwareConcurrency && n.hardwareConcurrency < 4) || (n.deviceMemory && n.deviceMemory < 4) || n.connection?.saveData) return 'still';
   return 'voll';
 }
 const festStill = () => lernWenigBewegung() || festQualitaet() !== 'voll';
 function festMessen(fest) {
-  if (fest.messGeplant || fest.aus || festSchalter() !== 'auto') return;
-  fest.messGeplant = true;
-  requestAnimationFrame((t) => { fest.messGeplant = false; // ein Zeitstempel je Bild, egal wie oft in diesem Bild gerufen
-    const d = t - (fest.messT || 0); fest.messT = t; if (d <= 0 || d > 1000) return;
-    (fest.mess ||= []).push(d); if (fest.mess.length < 30) return;
-    const fps = 1000 / (fest.mess.reduce((a, b) => a + b, 0) / fest.mess.length); fest.mess = [];
-    fest.langsam = fps < 20 ? (fest.langsam || 0) + 1 : 0; fest.fps = Math.round(fps * 10) / 10;
-    if (fest.langsam < 2) return;
-    fest.langsam = 0; const jetzt = festQualitaet(); const neu = jetzt === 'voll' ? 'still' : 'aus'; festGemessen = neu;
-    try { localStorage.setItem(neu === 'aus' ? FEST_AUS : FEST_LANGSAM, lernAdventTag()); } catch { /* egal */ }
-    if (fest.L) setTimeout(() => lernFestZeichnen(fest, fest.L), 0); }); // neu zeichnen: eine Stufe einfacher
+  if (fest.aus || festSchalter() !== 'auto') return;
+  // Urteil 1246/5: eine Kette von rAF-Zeitstempeln läuft nur, solange zwischen zwei Bildern ein Anlass kam (Ziehen, Zoomen, Schnee). Gezählt wird der
+  // Abstand zweier Bilder nur, wenn dazwischen ein Anlass war – je Bild genau einmal; eine Pause beendet die Kette und zählt nie als Bildabstand.
+  fest.messAnlass = true; if (fest.messKette) return; fest.messKette = true; fest.messT = 0;
+  const schritt = (t) => {
+    if (fest.aus) { fest.messKette = false; return; }
+    if (fest.messT && fest.messAnlass) festMessWert(fest, t - fest.messT);
+    const weiter = fest.messAnlass; fest.messAnlass = false; fest.messT = t;
+    if (weiter) requestAnimationFrame(schritt); else fest.messKette = false;
+  };
+  requestAnimationFrame(schritt);
+}
+function festMessWert(fest, d) {
+  if (d <= 0 || d > 1000) return;
+  (fest.mess ||= []).push(d); if (fest.mess.length < 30) return;
+  const fps = 1000 / (fest.mess.reduce((a, b) => a + b, 0) / fest.mess.length); fest.mess = [];
+  fest.langsam = fps < 20 ? (fest.langsam || 0) + 1 : 0; fest.fps = Math.round(fps * 10) / 10;
+  if (fest.langsam < 2) return;
+  fest.langsam = 0; const jetzt = festQualitaet(); const neu = jetzt === 'voll' ? 'still' : 'aus'; festGemessen = { stufe: neu, tag: lernAdventTag() };
+  try { localStorage.setItem(neu === 'aus' ? FEST_AUS : FEST_LANGSAM, lernAdventTag()); } catch { /* egal */ }
+  if (fest.L) setTimeout(() => lernFestZeichnen(fest, fest.L), 0); // neu zeichnen: eine Stufe einfacher
 }
 // Stufe „aus“: alle Ebenen weg, keine Schleife, nichts mehr messen
 function festAusschalten(fest, L) {

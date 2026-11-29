@@ -745,7 +745,7 @@
     {
      "index": 3,
      "antwort": "Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten.",
-     "beschreibung": "Ecken sind keine Hölzer. Oben und unten liegen je n Hölzer, zusammen 2n; das ist nicht 3 · (n − 1), bei Figur 4 zum Beispiel 8 gegen 9.",
+     "beschreibung": "Ecken sind keine Hölzer. Oben und unten liegen je n Hölzer, zusammen 2n; 2n und 3 · (n − 1) zählen unterschiedliche Hölzer, bei Figur 4 ergeben sie 8 und 9.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }

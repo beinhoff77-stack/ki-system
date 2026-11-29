@@ -277,7 +277,7 @@ def bauen():
        'Klasse A hat sicher mehr gesammelt, denn eine auf Hunderter gerundete Zahl liegt nie unter einer auf Zehner gerundeten.',
        'Klasse B hat sicher mehr gesammelt, denn A kann in Wirklichkeit nicht mehr als 300 € gesammelt haben.',
        'Beide haben gleich viel gesammelt, denn beim Runden verschwinden die Unterschiede zwischen den Beträgen.'], 0,
-      {1: '300 ist zwar größer als 280, aber gesammelt haben die Klassen andere Beträge: A kann auch nur 260 € haben, B 282 €.',
+      {1: '300 ist zwar größer als 280, aber die tatsächlichen Beträge können von den gerundeten Angaben abweichen: A kann auch nur 260 € haben, B 282 €.',
        2: 'Auf Hunderter gerundet 300 € heißt 250 € bis 349 €; A kann also auch mehr als 300 € haben, zum Beispiel 340 €.',
        3: 'Beim Runden verschwinden die Unterschiede nicht: A kann 250 € bis 349 € haben, B 275 € bis 284 €.'},
       '„Rund 300 €“ auf Hunderter heißt 250 € bis 349 €, „rund 280 €“ auf Zehner heißt 275 € bis 284 €. Die beiden Bereiche überschneiden sich: A kann mehr haben (340 € gegen 280 €) oder weniger (260 € gegen 282 €). '

@@ -138,7 +138,7 @@ def bauen():
        'Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten.',
        'Die 4 sind die Hölzer an den beiden Enden der Reihe, 3 · (n − 1) sind die Hölzer, die den Quadraten dazwischen fehlen.'], 0,
       {1: 'Im Term wird 3 · (n − 1) addiert, nicht abgezogen, und gemeinsame Hölzer gibt es nur n − 1, nicht 3 · (n − 1).',
-       2: 'Ecken sind keine Hölzer. Oben und unten liegen je n Hölzer, zusammen 2n; das ist nicht 3 · (n − 1), bei Figur 4 zum Beispiel 8 gegen 9.',
+       2: 'Ecken sind keine Hölzer. Oben und unten liegen je n Hölzer, zusammen 2n; 2n und 3 · (n − 1) zählen unterschiedliche Hölzer, bei Figur 4 ergeben sie 8 und 9.',
        3: 'An den Enden stehen nur 2 senkrechte Hölzer, und den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern des ersten Quadrats dazugezählt.'},
       'In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann kommen zu jedem der n − 1 weiteren Quadrate drei neue Hölzer (oben, unten und rechts; das linke teilt es mit dem Nachbarn). '
       'Probe: Figur 2 hat 4 + 3 = 7 Hölzer.',

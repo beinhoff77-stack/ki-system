@@ -1535,7 +1535,7 @@
     {
      "index": 2,
      "antwort": "Klasse A hat sicher mehr gesammelt, denn eine auf Hunderter gerundete Zahl liegt nie unter einer auf Zehner gerundeten.",
-     "beschreibung": "300 ist zwar größer als 280, aber gesammelt haben die Klassen andere Beträge: A kann auch nur 260 € haben, B 282 €.",
+     "beschreibung": "300 ist zwar größer als 280, aber die tatsächlichen Beträge können von den gerundeten Angaben abweichen: A kann auch nur 260 € haben, B 282 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },

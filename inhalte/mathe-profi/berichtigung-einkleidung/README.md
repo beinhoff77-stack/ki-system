@@ -70,3 +70,50 @@ für eine Zeile. Entscheidung liegt beim Projektleiter.
   nicht. Dafür braucht es die Freigabe des Nutzers zum Einspielen.
 - Die Regel ist nur für Sachaufgaben mit Raten formuliert. Andere Formen schlechter Einkleidung (unrealistische
   Zahlen, Kontext ohne Bezug zur Frage) prüft sie nicht.
+
+---
+
+# Berichtigung 2: Aufgabe nennt eine Darstellung, die die Lernkarte nicht einführt
+
+Anlass: Der Nutzer fand in der laufenden App die Aufgabe **S3-V013** („Das Malgitter gehört zu einer
+schriftlichen Multiplikation …“, `zahlen.rechengesetze` / `schriftlich`, Stufe 3, Typ Brücke) – aus meinem
+eigenen Vorrat `rollend-11`. Prüfen: `python3 -I inhalte/mathe-profi/berichtigung-einkleidung/darstellung.py`
+→ „OK“, schreibt `darstellung.json`. **Nicht eingespielt.**
+
+## Der Mangel
+
+Die Rechnung stimmt (1 380 − 1 200 = 180; die Aufgabe beschreibt 46 · 38). Vier Dinge sind falsch:
+
+1. **„Malgitter“ kommt im ganzen Bestand nicht vor** – nicht in der Erklärung dieser Lernkarte, in keiner
+   anderen Aufgabe. Die Aufgabe verlangt eine Darstellung, die das Kind nie gesehen hat. Vom Programm geprüft.
+2. **Sie widerspricht dem Gelernten.** Die Erklärung zeigt die Teilprodukte als **Zeilen** (347 · 20, dann
+   347 · 6, dann „zusammen“). Die Aufgabe nennt den Zehnerwert eine **Spalte**.
+3. **Fünf Bedingungen in einem Textblock**, dazu eine zweite Person mit einem zweiten Verfahren.
+4. „das Feld unten rechts ist verdeckt“ wird für die Lösung nicht gebraucht.
+
+## Die zweite Regel
+
+> **Ein Aufgabentext darf keine Darstellung und kein Fachwort benutzen, das die Erklärung seiner Lernkarte
+> nicht einführt.** Gitter, Schema, Diagramm, Netz, Strahl, Tabelle, Zeile, Spalte, Teilprodukt und
+> dergleichen müssen in der Erklärung vorkommen, bevor eine Aufgabe sie verlangt.
+
+Maschinell prüfbar: Jedes Wort des Aufgabentexts, das auf `-gitter`, `-schema`, `-diagramm`, `-netz`,
+`-strahl`, `-raster`, `-skala` endet oder zu einer kurzen Liste von Darstellungswörtern gehört, muss im
+`inhalt` der zugehörigen Etappe stehen. Der Prüfausdruck steht als `DARSTELLUNG` in `darstellung.py`.
+
+## Was die Berichtigung ändert
+
+| | |
+|---|---|
+| alt | Das Malgitter gehört zu einer schriftlichen Multiplikation. Die Zahlen am Rand fehlen, das Feld unten rechts ist verdeckt. Die linke Spalte gehört zum Zehnerwert des zweiten Faktors, die rechte Spalte zum Einerwert. Kim rechnet dieselbe Aufgabe schriftlich. Seine erste Zeile (die Multiplikation mit dem Zehnerwert) ergibt 1 380. Welche Zahl gehört in das Feld mit dem Fragezeichen? **+ Tabelle** |
+| neu | Kim rechnet 46 · 38 schriftlich. Seine erste Zeile ist das Teilprodukt 46 · 30 = 1 380. Diese Zeile lässt sich noch einmal zerlegen: 40 · 30 = 1 200 und 6 · 30 = ?. Welche Zahl gehört an die Stelle des Fragezeichens? **ohne Tabelle** |
+
+Lösung 180, Lernkarte, Stufe, Art und Antwortform bleiben. Der neue Text benutzt nur Wörter, die die
+Erklärung einführt („Teilprodukt“, „Zeile“, „zerlegen“) – vom Programm geprüft.
+
+## Nicht geprüft
+
+- Ob die Aufgabe nach der Kürzung noch Stufe 3 trägt. Sie ist leichter geworden; Stufe 2 wäre vertretbar.
+  Die Lernkarte hat im Bestand zehn weitere Stufe-3-Aufgaben, der Platz ist also nicht knapp.
+- **Beobachtung zur App, nicht zum Inhalt:** Das Zahlenfeld zeigte vier Kästchen (T H Z E) für die
+  dreistellige Antwort 180. Woher die Zahl der Kästchen kommt, habe ich nicht geprüft.

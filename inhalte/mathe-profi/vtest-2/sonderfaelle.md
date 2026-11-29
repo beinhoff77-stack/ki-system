@@ -54,17 +54,17 @@ Zu jeder Aufgabe ein Satz: welcher Sonderfall geprüft wurde und wie er behandel
 ## terme.umformen / minusklammer
 
 - VT2-034 (test): a positiv vorgegeben; der Unterschied 2a gilt für jedes x, nur a = 9 passt. Tims Regel ist im Text an einem eigenen Beispiel (20 − (x − 5)) erklärt, das nicht die gefragte Zahl enthält.
-- VT2-035 (korrektur): Erster Fehler in Zeile 2, Zeile 3 enthält nur den Folgefehler; Fehlbild „Zeile 3“ als eigener Fall.
+- VT2-035 (korrektur): Der Fehler liegt in der Minusklammer (Zeile 2: das Minus vor −3x nicht umgekehrt); Zeile 1 ist eine Plusklammer und stimmt. Richtig 5x + 7.
 - VT2-036 (korrektur): Das Pfand wird vom Preis abgezogen (steht im Text); für x < 3 bekäme Lisa Geld zurück, auch dann gilt 50 − (x − 3).
 - VT2-037 (sicherung): Bildungsregel der Terme ausdrücklich beschrieben; gerade Nummern ergeben 1, ungerade x − 1 (rekursiv nachgerechnet).
 - VT2-038 (sicherung): a und b verschiedene ganze Zahlen von 1 bis 20 (steht im Text); alle 380 Paare nachgerechnet: 38 Werte (1 bis 39 ohne 20), größter 39. Auflisten aller Paare ist zu lang.
 
 ## terme.umformen / aequivalenz
 
-- VT2-039 (test): Beide Terme haben ausdrücklich die Form a · x + b; nur dann genügen zwei Einsetzungen. Der Lösungsweg nennt das Gegenbeispiel x² und 3x − 2 (gleich bei 1 und 2), damit die Einsicht nicht übertragen wird.
+- VT2-039 (test): Beide Terme haben ausdrücklich die Form a · x + b; nur dann genügen zwei Einsetzungen. Kein Ablenker teilt das Urteil „gleichwertig“; „hängt noch von a ab“ und „nie beweisbar“ sind verschiedene falsche Urteile.
 - VT2-040 (korrektur): Alle vier Zählweisen zählen richtig (gleichwertige Terme, für n = 1 … 29 geprüft); eindeutig ist nur, welche zum Aufbau 4 + 3 · (n − 1) passt.
 - VT2-041 (korrektur): Das Ergebnis (2x + k) : 2 − x = k : 2 hängt nicht von x ab; k = 20 eindeutig, Brüche treten bei ungeraden x nicht auf, weil 2x + 20 gerade ist.
-- VT2-042 (sicherung): Fallunterscheidung über (a − 2) · x + (9 − b) für a von −5 bis 5, b von −9 bis 19 und x von −60 bis 60 nachgeprüft; das Beispiel a = 3, b = 4 (x = −5) im Fehlbild ist ganzzahlig.
+- VT2-042 (sicherung): Fallunterscheidung über (a − 2) · x + (9 − b) nachgeprüft; jede Möglichkeit hat ein anderes falsches bzw. das richtige Urteil (keine, genau eine, jede, keine bei anderer Bedingung).
 - VT2-043 (sicherung): sechs Terme, Paare ohne Reihenfolge gezählt (A–B, A–C, B–C, D–E); F ist zu keinem gleichwertig.
 
 ## terme.umformen_teil2 / ausklammern
@@ -127,17 +127,17 @@ Zu jeder Aufgabe ein Satz: welcher Sonderfall geprüft wurde und wie er behandel
 
 ## zahlen.natuerlich / ziffern_zu_zahlwort
 
-- VT2-090 (test): „größer als eine Million und kleiner als zwei Millionen“ schließt beide Ränder aus; mit einem echten Zahlwort-Erzeuger nachgezählt: 999 (1 000 001 … 1 000 999).
+- VT2-090 (sicherung, nach Urteil 1232 aus dem Test hierher getauscht): „natürliche Zahlen“ steht im Text; beide Ränder ausgeschlossen; 999.
 - VT2-091 (korrektur): Zahlwörter, die mit „zehn Millionen“ beginnen, gehören zu 10 000 000 … 10 999 999 (alle achtstellig); „elf Millionen“ beginnt anders.
 - VT2-092 (korrektur): Zeilen 1 und 2 stimmen; Fehler eindeutig in Zeile 3.
-- VT2-093 (sicherung): Einteilung von links und von rechts für 1 000 … 999 999 verglichen: gleich genau bei den sechsstelligen Zahlen (900 000). Tims Regel ist an 45 000 120 gezeigt, nicht an einer Zahl des gefragten Bereichs.
+- VT2-093 (test, nach Urteil 1232): Einteilung von links und von rechts für 1 000 … 999 999 verglichen: gleich genau bei den sechsstelligen Zahlen (900 000).
 - VT2-094 (sicherung): „hundert“ höchstens einmal je Klasse (für 0 … 999 nachgezählt), drei Klassen unter einer Milliarde; kleinste Zahl 100 100 100.
 
 ## zahlen.natuerlich / strahl_eintragen
 
 - VT2-095 (sicherung, nach Vorprüfung W1-3 aus dem Test hierher getauscht): „dieselben zwei Zahlen“ steht im Text; der Unterschied 300 ist auf beiden Strahlen gleich, 300 : 4 = 75 ganzzahlig.
 - VT2-096 (korrektur): Für 200 Strichzahlen geprüft, dass das Doppelte nie auf einem Strich liegt; die Beschriftung 300, 500, 700, … steht im Text.
-- VT2-097 (korrektur): Für alle Zehnerzahlen 10 … 1 000 nachgerechnet: Lenas Marke liegt immer genau 10 zu weit links.
+- VT2-097 (korrektur): „eine Zahl, die auf einem Strich liegt (nicht die 0)“ steht im Text; für alle Zehnerzahlen 10 … 1 000 nachgerechnet: immer 10 zu weit links.
 - VT2-098 (test, nach Vorprüfung W1-3): Ränder 0 und 12 000 ausgeschlossen; gemeinsame Striche alle 600, also 19; Auflisten aller 59 bzw. 79 Striche ist absichtlich unbequem.
 - VT2-099 (sicherung): Die Abstände sind gleich groß (steht im Text), die Beschriftung 0, 10, 100, 1 000 wächst „regelmäßig“ um das Zehnfache – genau das ist die Fehlvorstellung.
 
@@ -146,29 +146,29 @@ Zu jeder Aufgabe ein Satz: welcher Sonderfall geprüft wurde und wie er behandel
 - VT2-100 (test): Zahlen 1 bis 100 einschließlich; der Hinweis „auch 0 kann herauskommen“ steht im Text (B3); die 5 ergibt 10 gegen 0 und zählt nicht.
 - VT2-101 (korrektur): Höchstabweichung 50 bei 4 950 (Aufrunden ab 5), über 0 … 19 999 geprüft.
 - VT2-102 (korrektur): Zeile 1 stimmt; erster Fehler in Zeile 2.
-- VT2-103 (sicherung): Die drei Fälle stehen in der Frage; ein Ablenker ist ebenfalls eine Sammel-Aussage („Alle drei Fälle … nur über 100 000“), widerlegt an 3 000, 6 000, 10 000.
-- VT2-104 (sicherung): Monotonie für a < b < a + 120, a < 2 000 geprüft; zwei Möglichkeiten sind zweiteilig (B6).
+- VT2-103 (sicherung): Jeder Ablenker ist eine einzelne falsche Aussage (immer größer / nie größer / nie gleich); keiner beginnt mit dem richtigen Urteil.
+- VT2-104 (sicherung): Monotonie für a < b < a + 120, a < 2 000 geprüft; Ablenker: kann größer sein / immer gleich bei Abstand unter 100 (widerlegt an 4 849 und 4 850) / stets kleiner.
 
 ## zahlen.natuerlich / runden_sinnvoll
 
 - VT2-105 (test): Länge ganzzahlig in Metern (steht im Text), Bereich 25 … 34 m; Rest unter 3 m zählt nicht.
 - VT2-106 (korrektur): 1 000 : 36 = 27 Rest 28 ohne Dezimalbruch; A abrunden, B aufrunden.
 - VT2-107 (korrektur): 22 817 auf Tausender 23 000, auf Zehntausender 20 000; beide richtig.
-- VT2-108 (sicherung): Keiner der Faktoren ist eine Zehnerzahl (steht im Text), also wird Leas Schätzung sicher größer; für alle Faktoren 11 … 59 geprüft. Tom: Beispiele für zu groß (18 · 11) und zu klein (12 · 19).
-- VT2-109 (sicherung): Alle vier Zahlen haben die Hunderterziffer 4 (Abrunden); der Ablenker „verrechnet, 14 000“ hat ein falsches Urteil (B7).
+- VT2-108 (sicherung): Lea und Tom haben verschiedene Zahlenpaare (Ausgangslage möglich); für alle Paare 11 … 99 ohne Zehnerzahlen geprüft: Leas Schätzung immer zu groß, Toms je nach Zahlen zu groß oder zu klein. Gefragt ist nur nach Tom.
+- VT2-109 (sicherung, neu nach Urteil 1232): ganze Euro; 250 … 349 € und 275 … 284 € überschneiden sich, beide Reihenfolgen sind möglich.
 
 ## zahlen.natuerlich / roemisch_schreiben
 
-- VT2-110 (test): Kurzer Text mit Beispielen statt Regelwerk (B1); für 10 … 99 nachgezählt: genau 49 und 94 sparen 5 Zeichen.
+- VT2-110 (test): Der Text nennt nur die Regeln, keine Umschreibungen; für 10 … 99 nachgezählt: genau 49 und 94 sparen 5 Zeichen.
 - VT2-111 (korrektur): Regeln ausgeschrieben; nur VC verstößt (V darf nicht vor C).
-- VT2-112 (korrektur): Gegenbeispiel XVIII → XIX in der richtigen Möglichkeit; auch unter 10 gibt es Fälle (VIII → IX), der Ablenker „recht bei Zahlen unter 10“ ist damit widerlegt.
+- VT2-112 (korrektur): Jede Möglichkeit führt ein Beispiel an; nur das der richtigen (III → IV) stimmt, die übrigen (IV → V, IX → X, VIII → IX länger) sind falsch.
 - VT2-113 (sicherung): Nur Regeln im Text, keine Bauanleitung (A3); „V, L, D höchstens einmal“ und „der Größe nach“ schließen DD und MMMCMM aus. 3 999.
 - VT2-114 (sicherung): Regeln ausgeschrieben (B11); ohne „höchstens dreimal“ wäre schon 19 = XVIIII sechsstellig.
 
 ## zahlen.natuerlich / dualsystem
 
 - VT2-115 (test): Vorn darf eine 0 stehen (steht im Text), sonst gäbe es keine Gegenzahl; Summe immer 31; einziges Paar mit Unterschied 7: 19 und 12 (nachgeprüft).
-- VT2-116 (korrektur): 0111 und 111 beide 7; die richtige Möglichkeit ist keine Sammel-Aussage mehr (B5).
-- VT2-117 (korrektur): Für alle Paare 1 … 63 geprüft: mehr Einsen kommt mit größerem und mit kleinerem Wert vor; „nichts Sicheres“ ist hier richtig (B4).
+- VT2-116 (korrektur): 0111 und 111 beide 7; die Ablenker haben verschiedene Urteile (0111 größer / 0111 kleiner / nicht bewertbar).
+- VT2-117 (korrektur): Für alle Paare 1 … 63 geprüft: mehr Einsen kommt mit größerem und mit kleinerem Wert vor; Ablenker: A größer / B größer / A nur bei mehr Stellen größer.
 - VT2-118 (sicherung): Die Zahlen 0 bis 31 (einschließlich 0); 16 davon haben an der Vierer-Stelle eine 0.
 - VT2-119 (sicherung): zehnstellig im Zweiersystem = 512 … 1 023, also 3 oder 4 Ziffern im Zehnersystem.

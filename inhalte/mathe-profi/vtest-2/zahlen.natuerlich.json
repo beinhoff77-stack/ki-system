@@ -355,11 +355,10 @@
    "kennung": "VT2-090",
    "thema": "zahlen.natuerlich",
    "lernkarte": "ziffern_zu_zahlwort",
-   "pool": "test",
-   "ersetzt_test": true,
+   "pool": "sicherung",
    "typ": "transfer",
    "form": null,
-   "stufe": 3,
+   "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M5 1 (Natürliche Zahlen)",
    "regel": "id.zahlen.schreibweisen",
@@ -392,12 +391,12 @@
    "aufgabe": {
     "l": "ziffern_zu_zahlwort",
     "t": "ziffern_zu_zahlwort",
-    "p": "test",
-    "s": 3,
+    "p": "sicherung",
+    "s": 2,
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Betrachtet werden alle Zahlen, die größer als eine Million und kleiner als zwei Millionen sind. Bei wie vielen dieser Zahlen kommt im Zahlwort das Wort „tausend“ nicht vor (auch nicht als Teil eines Wortes wie „dreitausend“ oder „hunderttausend“)?"
+     "text": "Betrachtet werden alle natürlichen Zahlen, die größer als eine Million und kleiner als zwei Millionen sind. Bei wie vielen dieser Zahlen kommt im Zahlwort das Wort „tausend“ nicht vor (auch nicht als Teil eines Wortes wie „dreitausend“ oder „hunderttausend“)?"
     },
     "o": {
      "wert": 999
@@ -528,7 +527,8 @@
    "kennung": "VT2-093",
    "thema": "zahlen.natuerlich",
    "lernkarte": "ziffern_zu_zahlwort",
-   "pool": "sicherung",
+   "pool": "test",
+   "ersetzt_test": true,
    "typ": "transfer",
    "form": null,
    "stufe": 3,
@@ -564,7 +564,7 @@
    "aufgabe": {
     "l": "ziffern_zu_zahlwort",
     "t": "ziffern_zu_zahlwort",
-    "p": "sicherung",
+    "p": "test",
     "s": 3,
     "g": "transfer",
     "y": "zahl",
@@ -787,8 +787,8 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Jede ihrer Marken liegt genau 10 zu weit rechts, denn der Strich bei 0 zählt bei ihr schon als Zehner.",
-     "beschreibung": "Weil der Strich bei 0 schon mitgezählt wird, landet Lena einen Strich zu früh, also links von der richtigen Stelle.",
+     "antwort": "Nur bei großen Zahlen liegt ihre Marke daneben, denn bei kleinen Zahlen fällt ein Strich nicht ins Gewicht.",
+     "beschreibung": "Auch bei kleinen Zahlen fehlt ein Abstand: Für 10 zählt Lena nur den Strich bei 0 und landet bei 0.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -818,7 +818,7 @@
      "text": "Ein Zahlenstrahl beginnt bei 0, seine Striche haben den Abstand 10. Lena trägt eine Zahl, die auf einem Strich liegt (nicht die 0), so ein: Sie teilt die Zahl durch 10 und zählt so viele Striche ab, wobei sie den Strich bei 0 als ersten Strich mitzählt. Welche Aussage über Lenas Marken stimmt?"
     },
     "a": [
-     "Jede ihrer Marken liegt genau 10 zu weit rechts, denn der Strich bei 0 zählt bei ihr schon als Zehner.",
+     "Nur bei großen Zahlen liegt ihre Marke daneben, denn bei kleinen Zahlen fällt ein Strich nicht ins Gewicht.",
      "Je größer die Zahl ist, desto weiter liegt ihre Marke daneben, denn der Fehler wächst mit jedem Strich.",
      "Jede ihrer Marken liegt genau 10 zu weit links, denn Lena zählt immer einen Abstand zu wenig.",
      "Ihre Marken liegen richtig, denn sie zählt genau so viele Striche, wie die Zahl Zehner hat."
@@ -1156,15 +1156,15 @@
     },
     {
      "index": 2,
-     "antwort": "Sie ist kleiner oder gleich, denn beim Runden werden hinten Stellen einfach weggeschnitten.",
+     "antwort": "Sie ist nie größer, denn beim Runden werden hinten Stellen einfach weggeschnitten.",
      "beschreibung": "Wird aufgerundet, ist die gerundete Zahl größer: 66 000 wird zu 70 000.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Alle drei Fälle kommen vor, aber nur bei Zahlen über 100 000, denn kleinere werden stets auf 0 gerundet.",
-     "beschreibung": "Auch kleine Zahlen zeigen alle drei Fälle: 3 000 wird zu 0, 6 000 zu 10 000, und 10 000 bleibt 10 000.",
+     "antwort": "Sie ist nie gleich, denn eine gerundete Zahl ist stets eine andere Zahl als die ursprüngliche Zahl vor dem Runden.",
+     "beschreibung": "Liegt die Zahl schon auf einem Zehntausender, bleibt sie gleich: 60 000 bleibt 60 000.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1182,8 +1182,8 @@
     "a": [
      "Sie ist immer größer, denn gerundete Zahlen sind „voller“ als die ursprüngliche Zahl.",
      "Jeder der drei Fälle kommt vor, denn entscheidend sind die Stellen hinter der Zehntausenderstelle.",
-     "Sie ist kleiner oder gleich, denn beim Runden werden hinten Stellen einfach weggeschnitten.",
-     "Alle drei Fälle kommen vor, aber nur bei Zahlen über 100 000, denn kleinere werden stets auf 0 gerundet."
+     "Sie ist nie größer, denn beim Runden werden hinten Stellen einfach weggeschnitten.",
+     "Sie ist nie gleich, denn eine gerundete Zahl ist stets eine andere Zahl als die ursprüngliche Zahl vor dem Runden."
     ],
     "o": {
      "index": 1
@@ -1208,15 +1208,15 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die gerundete Zahl von a kann größer sein als die von b und ist nie gleich, denn beim Aufrunden springt a nach oben und b nicht.",
+     "antwort": "Die gerundete Zahl von a kann größer sein als die von b, denn beim Aufrunden springt a nach oben und b nicht.",
      "beschreibung": "a kann b nicht überholen (aus 4 849 → 4 800 und 4 850 → 4 900 sieht man, dass die kleinere Zahl höchstens denselben Wert bekommt), und gleich ist möglich: 4 760 und 4 770 ergeben beide 4 800.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Die gerundeten Zahlen sind nur dann gleich, wenn a = b ist, denn verschiedene Zahlen haben verschiedene Rundungen.",
-     "beschreibung": "Verschiedene Zahlen können denselben Rundungswert haben: 4 760 und 4 770 ergeben beide 4 800.",
+     "antwort": "Die gerundeten Zahlen sind immer gleich, wenn a und b weniger als 100 auseinanderliegen, denn sie liegen dann im selben Bereich.",
+     "beschreibung": "Auch nah beieinander können sie verschieden gerundet werden: 4 849 ergibt 4 800, 4 850 schon 4 900.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -1239,8 +1239,8 @@
      "text": "Zwei natürliche Zahlen a und b mit a < b werden beide auf Hunderter gerundet. Welche Aussage über die gerundeten Zahlen stimmt?"
     },
     "a": [
-     "Die gerundete Zahl von a kann größer sein als die von b und ist nie gleich, denn beim Aufrunden springt a nach oben und b nicht.",
-     "Die gerundeten Zahlen sind nur dann gleich, wenn a = b ist, denn verschiedene Zahlen haben verschiedene Rundungen.",
+     "Die gerundete Zahl von a kann größer sein als die von b, denn beim Aufrunden springt a nach oben und b nicht.",
+     "Die gerundeten Zahlen sind immer gleich, wenn a und b weniger als 100 auseinanderliegen, denn sie liegen dann im selben Bereich.",
      "Die gerundete Zahl von a ist stets kleiner als die von b, denn aus a < b folgt auch gerundet a < b.",
      "Die gerundete Zahl von a ist nie größer als die von b und manchmal gleich, denn die Bereiche liegen in derselben Reihenfolge."
     ],
@@ -1473,22 +1473,22 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Toms Schätzung ist genau richtig, denn sein Auf- und Abrunden gleichen sich im Produkt aus, Leas dagegen nicht.",
-     "beschreibung": "Auf- und Abrunden gleichen sich im Produkt nicht aus: 12 · 19 = 228, aber 10 · 20 = 200.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "index": 2,
-     "antwort": "Leas Schätzung ist zu groß und Toms Schätzung zu klein, denn Tom rundet einen der beiden Faktoren ab.",
+     "antwort": "Sie ist zu klein, denn beim Malnehmen wiegt das Abrunden schwerer als das Aufrunden.",
      "beschreibung": "Toms Schätzung kann auch zu groß sein: 18 · 11 = 198, geschätzt 20 · 10 = 200.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
+     "index": 2,
+     "antwort": "Sie ist genau richtig, denn Aufrunden und Abrunden gleichen sich im Produkt aus.",
+     "beschreibung": "Auf- und Abrunden gleichen sich im Produkt nicht aus: 12 · 19 = 228, aber 10 · 20 = 200.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
      "index": 3,
-     "antwort": "Beide Schätzungen sind zu groß, denn beim Runden kommt bei jedem Faktor etwas dazu, und das wirkt auf das ganze Produkt.",
-     "beschreibung": "Beim Abrunden wird ein Faktor kleiner; Toms Schätzung kann deshalb auch zu klein sein: 12 · 19 = 228, geschätzt 10 · 20 = 200.",
+     "antwort": "Sie ist zu groß, denn wie bei Lea wird beim Runden insgesamt etwas dazugerechnet und nicht weggenommen.",
+     "beschreibung": "Toms Schätzung kann auch zu klein sein: 12 · 19 = 228, geschätzt 10 · 20 = 200.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1501,18 +1501,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Lea und Tom schätzen das Produkt zweier Zahlen, von denen keine eine Zehnerzahl ist, und runden dazu beide Faktoren auf Zehner. Lea rundet beide Faktoren auf. Tom rundet einen Faktor auf und den anderen ab. Was kann man über die beiden Schätzungen sagen, ohne die Zahlen zu kennen?"
+     "text": "Lea und Tom schätzen jeweils ein Produkt aus zwei anderen Zahlen; keine der vier Zahlen ist eine Zehnerzahl. Beide runden ihre zwei Faktoren nach der Rundungsregel auf Zehner. Bei Leas Zahlen werden beide Faktoren aufgerundet, Leas Schätzung ist also sicher zu groß. Bei Toms Zahlen wird ein Faktor aufgerundet und der andere abgerundet. Was lässt sich über Toms Schätzung sagen, ohne seine Zahlen zu kennen?"
     },
     "a": [
-     "Leas Schätzung ist zu groß, denn beide Faktoren wachsen; ob Toms zu groß oder zu klein ist, lässt sich nicht sagen.",
-     "Toms Schätzung ist genau richtig, denn sein Auf- und Abrunden gleichen sich im Produkt aus, Leas dagegen nicht.",
-     "Leas Schätzung ist zu groß und Toms Schätzung zu klein, denn Tom rundet einen der beiden Faktoren ab.",
-     "Beide Schätzungen sind zu groß, denn beim Runden kommt bei jedem Faktor etwas dazu, und das wirkt auf das ganze Produkt."
+     "Das lässt sich nicht sagen, denn je nach Zahlen wiegt das Aufrunden oder das Abrunden mehr.",
+     "Sie ist zu klein, denn beim Malnehmen wiegt das Abrunden schwerer als das Aufrunden.",
+     "Sie ist genau richtig, denn Aufrunden und Abrunden gleichen sich im Produkt aus.",
+     "Sie ist zu groß, denn wie bei Lea wird beim Runden insgesamt etwas dazugerechnet und nicht weggenommen."
     ],
     "o": {
      "index": 0
     },
-    "w": "Lea macht beide Faktoren größer, also wird auch das Produkt größer: Ihre Schätzung ist sicher zu groß. Bei Tom wird ein Faktor größer und der andere kleiner. Je nach Zahlen überwiegt das eine oder das andere: 12 · 19 = 228 wird zu 10 · 20 = 200 (zu klein), 18 · 11 = 198 wird zu 20 · 10 = 200 (zu groß). Ohne die Zahlen lässt sich bei Tom also nichts sagen."
+    "w": "Bei Tom wird ein Faktor größer und der andere kleiner. Je nach Zahlen überwiegt das eine oder das andere: 12 · 19 = 228 wird zu 10 · 20 = 200 (zu klein), 18 · 11 = 198 wird zu 20 · 10 = 200 (zu groß). Ohne Toms Zahlen lässt sich also nicht sagen, ob seine Schätzung zu groß oder zu klein ist. Bei Lea ist es anders: Beide Faktoren werden größer, also auch das Produkt."
    },
    "idee": "Richtung des Schätzfehlers beim Produkt"
   },
@@ -1527,27 +1527,27 @@
    "zaehlt": "ja",
    "lehrplan": "M5 1 (Natürliche Zahlen)",
    "regel": "id.zahlen.buendeln",
-   "abgrenzung": "Wirkung vieler gleichgerichteter Rundungsfehler; die Übungen runden einzelne Zahlen oder vergleichen nur zwei Rechenwege.",
+   "abgrenzung": "Die Übungen bestimmen den Bereich einer einzelnen gerundeten Zahl; hier werden zwei verschieden genau gerundete Angaben verglichen, und die Entscheidung bleibt offen.",
    "antwortform": "auswahl",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Der Unterschied kommt daher, dass man die Zahlen hätte aufrunden müssen, weil 13 790 größer ist.",
-     "beschreibung": "Die Zahlen werden nach der Regel gerundet: Hunderterstelle 4, also abrunden.",
+     "antwort": "Beide haben gleich viel gesammelt, denn 280 € ergeben auf Hunderter gerundet ebenfalls 300 €.",
+     "beschreibung": "Dass 280 auf Hunderter 300 ergibt, heißt nicht, dass beide gleich viel haben: A kann 250 € bis 349 € haben, B 275 € bis 284 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Mia hat sich beim Addieren verrechnet, denn vier auf Tausender gerundete Zahlen wie diese ergeben zusammen genau 14 000 und nicht 12 000.",
-     "beschreibung": "3 000 + 3 000 + 3 000 + 3 000 = 12 000; Mia hat richtig addiert. 14 000 wäre die gerundete genaue Summe.",
+     "antwort": "Klasse A hat sicher mehr gesammelt, denn 300 € sind mehr als 280 €, und daran ändert das Runden nichts.",
+     "beschreibung": "Gerundete Zahlen verschiedener Genauigkeit lassen sich so nicht vergleichen: A kann auch nur 260 € haben, B 282 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Runden auf Tausender ist immer falsch, denn beim Addieren mehrerer Zahlen wird jede Rundung zum Fehler.",
-     "beschreibung": "Runden zum Schätzen ist erlaubt; man muss nur wissen, wie genau das Ergebnis dann ist.",
+     "antwort": "Klasse B hat sicher mehr gesammelt, denn A kann nach dem Runden auf Hunderter höchstens 300 € haben.",
+     "beschreibung": "Auf Hunderter gerundet 300 € heißt 250 € bis 349 €; A kann also auch mehr als 300 € haben, zum Beispiel 340 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1560,18 +1560,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Mia rundet die vier Zahlen 3 460, 3 420, 3 440 und 3 470 jeweils auf Tausender und addiert die gerundeten Zahlen: 12 000. Die genaue Summe ist 13 790. Wie erklärt man den großen Unterschied?"
+     "text": "Klasse A meldet „rund 300 € gesammelt“ (auf Hunderter gerundet), Klasse B meldet „rund 280 € gesammelt“ (auf Zehner gerundet). Beide Beträge sind ganze Euro. Welche Aussage stimmt?"
     },
     "a": [
-     "Der Unterschied kommt daher, dass man die Zahlen hätte aufrunden müssen, weil 13 790 größer ist.",
-     "Mia hat sich beim Addieren verrechnet, denn vier auf Tausender gerundete Zahlen wie diese ergeben zusammen genau 14 000 und nicht 12 000.",
-     "Runden auf Tausender ist immer falsch, denn beim Addieren mehrerer Zahlen wird jede Rundung zum Fehler.",
-     "Jede Zahl wurde um 420 bis 470 abgerundet, denn alle vier Fehler gehen in dieselbe Richtung und addieren sich zu 1 790."
+     "Beide haben gleich viel gesammelt, denn 280 € ergeben auf Hunderter gerundet ebenfalls 300 €.",
+     "Klasse A hat sicher mehr gesammelt, denn 300 € sind mehr als 280 €, und daran ändert das Runden nichts.",
+     "Klasse B hat sicher mehr gesammelt, denn A kann nach dem Runden auf Hunderter höchstens 300 € haben.",
+     "Das lässt sich nicht sagen, denn A kann 250 € bis 349 € gesammelt haben, B 275 € bis 284 €."
     ],
     "o": {
      "index": 3
     },
-    "w": "Jede Zahl hat die Hunderterstelle 4 und wird abgerundet: Die Rundungsfehler sind 460, 420, 440 und 470. Weil sie alle in dieselbe Richtung gehen, addieren sie sich: 460 + 420 + 440 + 470 = 1 790 = 13 790 − 12 000."
+    "w": "„Rund 300 €“ auf Hunderter heißt 250 € bis 349 €, „rund 280 €“ auf Zehner heißt 275 € bis 284 €. Die beiden Bereiche überschneiden sich: A kann mehr haben (340 € gegen 280 €) oder weniger (260 € gegen 282 €). Die Zahl 300 ist nur gröber gerundet, nicht größer. Welche Klasse mehr gesammelt hat, lässt sich nicht sagen."
    },
    "idee": "Gleichgerichtete Rundungsfehler addieren sich"
   },
@@ -1635,7 +1635,7 @@
     "g": "rueckwaerts",
     "y": "luecken",
     "f": {
-     "text": "Lea schreibt eine Zahl römisch zuerst nur durch Addieren (zum Beispiel 4 = IIII, 9 = VIIII, 40 = XXXX, 90 = LXXXX) und dann nach den üblichen Regeln (4 = IV, 9 = IX, 40 = XL, 90 = XC). Alle anderen Ziffern schreibt sie beide Male gleich. Bei genau zwei Zahlen von 10 bis 99 spart sie dadurch genau 5 Zeichen. Welche Zahlen sind es?",
+     "text": "Lea schreibt eine Zahl römisch zuerst nur durch Addieren (jedes Zeichen darf dann beliebig oft hintereinander stehen, sie nimmt aber möglichst wenige Zeichen) und danach nach den üblichen Regeln mit Abziehen (I vor V oder X, X vor L oder C). Bei genau zwei Zahlen von 10 bis 99 spart sie dadurch genau 5 Zeichen. Welche Zahlen sind es?",
      "schablone": "kleinere Zahl □, größere Zahl □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1719,27 +1719,27 @@
    "zaehlt": "ja",
    "lehrplan": "M5 1 (Natürliche Zahlen)",
    "regel": "id.zahlen.schreibweisen",
-   "abgrenzung": "Die Übungen schreiben einzelne Zahlen; hier wird eine allgemeine Behauptung über das Schreiben nach den Regeln mit einem selbst gefundenen Gegenbeispiel geprüft.",
+   "abgrenzung": "Die Übungen schreiben einzelne Zahlen; hier wird eine allgemeine Behauptung über das Schreiben nach den Regeln geprüft; jede Möglichkeit führt ein Beispiel an, nur das der richtigen stimmt.",
    "antwortform": "auswahl",
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Ben hat recht, denn für eine größere Zahl braucht man nie weniger Zeichen als für eine kleinere.",
-     "beschreibung": "Eine größere Zahl kann weniger Zeichen brauchen: XIV (14) hat drei, XV (15) nur zwei Zeichen.",
+     "antwort": "Ben hat recht, denn auch beim Schritt von IV zu V kommt ein Zeichen dazu.",
+     "beschreibung": "Beim Schritt von IV (zwei Zeichen) zu V (ein Zeichen) wird die Schreibweise kürzer, es kommt kein Zeichen dazu.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Die Schreibweise wird beim Addieren von 1 sogar immer länger, denn es kommt jedes Mal ein I dazu.",
-     "beschreibung": "Aus XIV (14) wird XV (15): Es kommt kein I dazu, sondern eines fällt weg.",
+     "antwort": "Sie wird länger, wenn die Zahl eine Ziffer mehr bekommt, denn beim Schritt von IX zu X kommt ein Zeichen dazu.",
+     "beschreibung": "IX hat zwei Zeichen, X nur eines: Obwohl 10 eine Ziffer mehr hat als 9, wird die römische Schreibweise kürzer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Ben hat recht bei Zahlen unter 10, denn erst ab dem Zeichen X kann eine Schreibweise kürzer werden.",
-     "beschreibung": "Schon unter 10 wird es kürzer: III (3) hat drei Zeichen, IV (4) nur zwei; IV hat zwei, V (5) nur eins.",
+     "antwort": "Die Schreibweise wird sogar jedes Mal länger, denn beim Schritt von VIII zu IX kommt ein Zeichen dazu.",
+     "beschreibung": "VIII hat vier Zeichen, IX nur zwei: Die Schreibweise wird kürzer, nicht länger.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1755,15 +1755,15 @@
      "text": "Ben behauptet: „Addiert man zu einer Zahl 1, so wird ihre römische Schreibweise (nach den üblichen Regeln) nie kürzer.“ Welche Aussage stimmt?"
     },
     "a": [
-     "Ben irrt sich, denn wenn ein neues Zeichen gebraucht wird, kann eine Schreibweise auch kürzer werden.",
-     "Ben hat recht, denn für eine größere Zahl braucht man nie weniger Zeichen als für eine kleinere.",
-     "Die Schreibweise wird beim Addieren von 1 sogar immer länger, denn es kommt jedes Mal ein I dazu.",
-     "Ben hat recht bei Zahlen unter 10, denn erst ab dem Zeichen X kann eine Schreibweise kürzer werden."
+     "Ben irrt sich, denn III hat drei Zeichen, IV dagegen nur zwei.",
+     "Ben hat recht, denn auch beim Schritt von IV zu V kommt ein Zeichen dazu.",
+     "Sie wird länger, wenn die Zahl eine Ziffer mehr bekommt, denn beim Schritt von IX zu X kommt ein Zeichen dazu.",
+     "Die Schreibweise wird sogar jedes Mal länger, denn beim Schritt von VIII zu IX kommt ein Zeichen dazu."
     ],
     "o": {
      "index": 0
     },
-    "w": "Beim Addieren von 1 wird die Schreibweise oft länger (XI → XII), aber nicht immer: Kommt ein neues Zeichen ins Spiel, kann sie kürzer werden. Beispiel: XIV (14) hat drei Zeichen, XV (15) nur zwei; ebenso III → IV und IV → V. Ben irrt sich."
+    "w": "Beim Addieren von 1 wird die Schreibweise oft länger (XI → XII), aber nicht immer: Kommt ein Paar wie IV oder ein neues Zeichen wie V oder X ins Spiel, kann sie kürzer werden. Gegenbeispiel: III hat drei Zeichen, IV nur zwei; ebenso IV → V und XIV → XV. Ben irrt sich."
    },
    "idee": "Plus 1 kann die Schreibweise verkürzen"
   },
@@ -1986,8 +1986,8 @@
     },
     {
      "index": 3,
-     "antwort": "111 ist größer, denn die Null vorn ist ein Platzhalter für den Wert 8.",
-     "beschreibung": "Die Null an der Achterstelle liefert 0 · 8 = 0, nicht 8.",
+     "antwort": "Man kann 0111 gar nicht bewerten, denn eine Zweierzahl darf nicht mit einer 0 beginnen.",
+     "beschreibung": "Eine Null vorn ist erlaubt und liefert 0 · 8 = 0; 0111 hat wie 111 den Wert 7.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -2006,7 +2006,7 @@
      "0111 ist größer, denn sie hat vier Stellen und 111 nur drei.",
      "0111 und 111 haben denselben Wert, denn eine Null vorn ändert nichts.",
      "0111 ist kleiner, denn eine Null vorn macht die Zahl nicht gleich groß, sondern kleiner.",
-     "111 ist größer, denn die Null vorn ist ein Platzhalter für den Wert 8."
+     "Man kann 0111 gar nicht bewerten, denn eine Zweierzahl darf nicht mit einer 0 beginnen."
     ],
     "o": {
      "index": 1
@@ -2031,8 +2031,8 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "A ist mindestens doppelt so groß wie B, denn jede weitere Eins verdoppelt den Wert der ganzen Zweierzahl noch einmal.",
-     "beschreibung": "Eine weitere Eins verdoppelt nicht: 11 = 3 und 10 = 2; 111 = 7 ist sogar kleiner als 1000 = 8.",
+     "antwort": "A ist nur dann größer, wenn A auch mehr Stellen hat als B, denn bei gleich vielen Stellen zählen die Einsen nicht.",
+     "beschreibung": "Auch bei gleich vielen Stellen kann A größer sein: 11 = 3 hat mehr Einsen als 10 = 2 und ist größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -2062,7 +2062,7 @@
      "text": "Die Zweierzahl A enthält mehr Einsen als die Zweierzahl B (beide beginnen mit 1). Was folgt daraus für ihre Werte im Zehnersystem?"
     },
     "a": [
-     "A ist mindestens doppelt so groß wie B, denn jede weitere Eins verdoppelt den Wert der ganzen Zweierzahl noch einmal.",
+     "A ist nur dann größer, wenn A auch mehr Stellen hat als B, denn bei gleich vielen Stellen zählen die Einsen nicht.",
      "B ist größer, denn wer mit weniger Einsen auskommt, braucht dafür mehr Stellen und ist deshalb größer.",
      "A ist größer, denn jede Eins bringt einen Wert dazu, eine Null an derselben Stelle dagegen nicht.",
      "Nichts Sicheres, denn für den Wert zählt, an welchen Stellen die Einsen stehen, und nicht, wie viele es sind."

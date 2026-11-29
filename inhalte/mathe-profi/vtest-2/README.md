@@ -68,3 +68,11 @@ Jede Aufgabe trägt das Feld `idee` (Liste in `ideen.py`). Je Lernziel gibt es m
 - `bauen.py`: Fehlerzeilen der Auswahl-Detektive jetzt `VT2-030` und `VT2-092` (vorher 032, 094).
 - `gegenrechnung.py`: neuer Abschnitt für VT2-029 … 043 und 085 … 119 mit eigenem Rechenweg (Aufzählen, echte Zahlwörter, Rekursion); die alten Zeilen dieser Kennungen sind entfernt.
 - `bauen.py` prüft seit der zweiten Vorprüfung W1 auch, dass „nicht entscheidbar / nichts Sicheres“ nicht systematisch falsch ist (ab 4 Vorkommen mindestens 2 Aufgaben und 20 % richtig).
+
+## Maßstab für Verstehens-Aufgaben (gilt ab Urteil 1232, Entscheidung des Nutzers)
+
+- Bewertet wird nur eine Zahl, Lücken oder eine Auswahl. Dass man die Antwort zur Not auch mit einem selbst gewählten Beispiel, durch Einsetzen oder Probieren finden kann, macht eine Aufgabe noch nicht zu einer Routine. Es kommt darauf an, dass der naheliegende, schnelle Weg über die Einsicht führt und kein eingeübtes Verfahren abgefragt wird.
+- Als Schema zählt: ein eingeübtes Rechenverfahren anwenden (ausrechnen, umformen, runden, umrechnen, in eine Formel einsetzen); eine Routine-Rechenaufgabe aus dem Bestand mit neuen Zahlen nachbauen; ein Text, der das Vorgehen selbst vorschreibt; eine Auswahl aus ausgerechneten Werten, bei der Ausrechnen der direkte Weg ist. Je Lernziel höchstens eine solche Aufgabe unter den fünf, nie der Test.
+- Gleichartige Aufgaben, die dem Verständnis dienen, dürfen mehrfach vorkommen, auch gegenüber dem Übungsbestand und innerhalb eines Lernziels, solange nicht Zahlen und Frage zugleich übereinstimmen.
+- Weiter Pflicht: eindeutige Aufgabe mit allen Voraussetzungen und einer möglichen Ausgangslage; genau eine richtige Möglichkeit, die ganz wahr ist; kein Ablenker, der mit dem richtigen Urteil beginnt, ein richtiges Teilurteil enthält, sich auf ein wahres Einzelbeispiel stützt oder mit einem anderen Ablenker austauschbar ist; der Test ist die anspruchsvollste Aufgabe und trifft den Kern des Lernziels; die Antwort steht nicht im Text; jede Lücke hat ein passendes Fehlbild; ein gutes Kind der Klassenstufe löst die Aufgabe in 2 bis 4 Minuten.
+- Möglichst verschiedene Denkleistungen je Lernziel (Soll, kein Grund zum Ersetzen).

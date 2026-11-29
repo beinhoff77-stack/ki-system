@@ -74,14 +74,15 @@ def bauen():
       'Probe mit x = 1: richtig 40 − (3 − 9) = 46, bei Tim 40 − 3 − 9 = 28, Unterschied 18.',
       'Die Übungen lösen Klammern richtig auf oder beurteilen eine falsche Umformung; hier wird aus der Wirkung einer falschen Regel rückwärts auf eine Zahl in der Klammer geschlossen.')
     L(lz, 'korrektur', 'fehler', 'fehler_detektiv', 2, LP,
-      'Mia löst auf: 4a − (3 − 2a) + (a − 1). Zeile 1: 4a − (3 − 2a) = 4a − 3 + 2a. Zeile 2: + (a − 1) = + a + 1. Zeile 3: Zusammen 4a − 3 + 2a + a + 1 = 7a − 2. In welcher Zeile steckt der erste Fehler, und wie lautet das richtige Ergebnis?',
-      'Fehler in Zeile □, richtig: □a + □', [2, 7, -4], ['2', '4 + 2 + 1', '−3 − 1'],
-      [(3, -2, '−3 + 1', 'wie Mia + (a − 1) als + a + 1 gerechnet: −3 + 1 = −2'),
+      'Mia löst auf: 12 + (2x − 1) − (−3x + 4). Zeile 1: 12 + (2x − 1) = 12 + 2x − 1. Zeile 2: − (−3x + 4) = − 3x − 4. Zeile 3: Zusammen 12 + 2x − 1 − 3x − 4 = −x + 7. In welcher Zeile steckt der erste Fehler, und wie lautet das richtige Ergebnis?',
+      'Fehler in Zeile □, richtig: □x + □', [2, 5, 7], ['2', '2 + 3', '12 − 1 − 4'],
+      [(2, -1, '2 − 3', 'wie Mia das Minus vor −3x nicht umgekehrt: 2x − 3x = −x'),
        (1, 3, '3', 'den Folgefehler in Zeile 3 für den ersten Fehler gehalten'),
-       (2, 3, '4 − 2 + 1', 'die 2a aus der ersten Klammer abgezogen statt addiert'),
-       (3, 4, '3 + 1', 'die Zahlen −3 und −1 als +3 und +1 gerechnet')],
-      'Zeile 1 stimmt. Bei einer Plusklammer bleiben die Vorzeichen: + (a − 1) = + a − 1. Dann ist 4a − 3 + 2a + a − 1 = 7a − 4.',
-      'Unterschied Plus- und Minusklammer im selben Term; Fehler-Detektiv mit Berichtigung der ganzen Lösung.')
+       (1, 1, '1', 'Zeile 1 für falsch gehalten, obwohl bei einer Plusklammer die Vorzeichen bleiben'),
+       (3, 15, '12 − 1 + 4', 'auch die 4 aus der Minusklammer mit Plus gerechnet, statt ihr Vorzeichen umzukehren')],
+      'Zeile 1 stimmt: Bei einer Plusklammer bleiben die Vorzeichen. In Zeile 2 kehrt das Minus vor der Klammer jedes Vorzeichen in der Klammer um, auch das Minus vor 3x: − (−3x + 4) = + 3x − 4. '
+      'Dann ist 12 + 2x − 1 + 3x − 4 = 5x + 7.',
+      'Fehler-Detektiv in einer Minusklammer, deren erstes Glied schon ein Minus trägt; die Übungen haben in der Minusklammer vorn ein positives Glied.')
     A(lz, 'korrektur', 'darstellung', None, 2, LP,
       'Lisa hat 50 €. Ihr Einkauf kostet x €; an der Kasse werden davon 3 € Pfand für zurückgegebene Flaschen abgezogen. Ben schreibt für das Geld, das Lisa danach noch hat, den Term 50 − x − 3, Mia schreibt 50 − (x − 3). Welche Aussage stimmt?',
       ['Mia hat recht, denn Lisa zahlt x − 3 €, und durch das Pfand bleibt ihr mehr Geld übrig.',
@@ -121,10 +122,10 @@ def bauen():
       ['Sie sind gleichwertig, denn x = 0 zeigt, dass die Zahlen b gleich sind, und x = 1 dann, dass auch die a gleich sind.',
        'Das weiß man nicht, denn durch Einsetzen einzelner Zahlen kann man nie beweisen, dass zwei Terme gleichwertig sind.',
        'Sie sind nicht gleichwertig, denn sie stimmen nur für die Zahlen 0 und 1 überein, für andere Zahlen meist nicht.',
-       'Das weiß man erst, wenn sie auch für x = 2 übereinstimmen, denn für einen Beweis braucht man drei verschiedene Zahlen.'], 0,
+       'Das hängt noch von a ab, denn die Einsetzungen x = 0 und x = 1 legen zwar die Zahl b fest, die Zahl a dagegen noch nicht.'], 0,
       {1: 'Bei Termen der Form a · x + b genügen zwei Zahlen: x = 0 liefert b, x = 1 liefert a + b und damit auch a.',
        2: 'Sind a und b bei beiden Termen gleich, stimmen die Werte für jede Zahl überein, nicht nur für 0 und 1.',
-       3: 'Eine dritte Probe ist hier unnötig; schon x = 0 und x = 1 legen beide Zahlen a und b fest.'},
+       3: 'x = 1 liefert a + b; weil b schon feststeht, liegt damit auch a fest.'},
       'Für x = 0 hat a · x + b den Wert b. Gleiche Werte bei x = 0 heißen also: Beide Terme haben dasselbe b. Für x = 1 hat der Term den Wert a + b; sind diese Werte gleich und ist b gleich, muss auch a gleich sein. '
       'Dann sind es dieselben Terme, also gleichwertig. Vorsicht: Das gilt nur, weil beide die Form a · x + b haben. x² und 3x − 2 haben zum Beispiel für x = 1 und x = 2 denselben Wert und sind trotzdem nicht gleichwertig.',
       'Die Übungen zeigen, dass ein einzelnes Beispiel keine Gleichwertigkeit beweist; hier wird begründet, warum bei Termen der Form a · x + b zwei Einsetzungen doch genügen.')
@@ -151,10 +152,10 @@ def bauen():
     A(lz, 'sicherung', 'begruenden', None, 3, LP,
       'Gegeben sind die Terme a · x + 9 und 2x + b; a und b sind feste Zahlen. Welche Aussage stimmt?',
       ['Ist a = 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert.',
-       'Ist a nicht 2 und b = 9, so haben die beiden Terme für keine Zahl x denselben Wert.',
+       'Ist a nicht 2 und b = 9, so haben die beiden Terme für jede Zahl x denselben Wert.',
        'Ist a = 2 und b = 9, so haben die beiden Terme für genau eine Zahl x denselben Wert.',
        'Ist a nicht 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert.'], 0,
-      {1: 'Für x = 0 haben beide den Wert 9; bei a nicht 2 stimmen sie genau dort überein.',
+      {1: 'Gleiche Zahlglieder genügen nicht: Für x = 0 haben beide den Wert 9, für jede andere Zahl unterscheiden sie sich, wenn a nicht 2 ist.',
        2: 'Bei a = 2 und b = 9 sind es dieselben Terme; sie stimmen für jede Zahl x überein, nicht nur für eine.',
        3: 'Bei verschiedenen Zahlen vor x gibt es genau eine Stelle, an der beide Werte gleich sind, zum Beispiel a = 3, b = 4: 3x + 9 = 2x + 4 für x = −5.'},
       'Der Unterschied der Terme ist (a · x + 9) − (2x + b) = (a − 2) · x + (9 − b). Ist a = 2, fällt das x weg, und der Unterschied ist immer 9 − b: für b = 9 immer 0 (gleichwertig), für b nicht 9 nie 0 (keine Übereinstimmung). '

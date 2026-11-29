@@ -14,16 +14,17 @@ neu(T, "klammern", "test", "parameter", Z(
      (0, "Gedacht, eine Klammer in einer Rechnung mit Plus und Minus ändert nichts", "0")]), regel=RR, idee="klammer_wirkung", bauplan="e", schema=False, alt=None,
     bestand="themen klammern „Jemand rechnet 30 − (10 − 4) = 30 − 10 − 4 = 16. Was ist falsch?“; rollend-12 „(48 − 12) : 6 auf zwei Wegen“",
     unterschied="Dort wird ein Term ausgerechnet oder ein Fehler benannt; hier wird die Wirkung einer Klammer über die Struktur bestimmt (eine Zahl wechselt von Plus zu Minus). Nach B6 ist die Anfangszahl unbekannt, schriftliches Ausrechnen führt nicht zum Ziel.")
-neu(T, "klammern", "korrektur", "umkehr", Z(
-    "Ein Kind rechnet Terme mit Klammern immer nach derselben falschen Regel: 3 · (4 + 5) ergibt bei ihm 17, (8 − 2) · 3 ergibt 2, und (2 + 3) · (4 + 1) ergibt 15. Um wie viel ist das Ergebnis, das es mit seiner Regel für (6 + 4) · (5 − 3) erhält, größer als das richtige Ergebnis?",
-    3, "(6 + 4 * 5 - 3) - (6 + 4) * (5 - 3)", lambda: 23 - 20,
-    "Das Kind lässt alle Klammern weg und rechnet Punkt vor Strich: 3 · 4 + 5 = 17, 8 − 2 · 3 = 2, 2 + 3 · 4 + 1 = 15 (beide Klammerpaare weggelassen). Bei (6 + 4) · (5 − 3) rechnet es also 6 + 4 · 5 − 3 = 23. "
-    "Richtig ist 10 · 2 = 20. Das Ergebnis des Kindes ist um 23 − 20 = 3 größer.",
-    [(23, "Nur das Ergebnis des Kindes genannt (6 + 4 · 5 − 3)", "6 + 4 * 5 - 3"),
-     (20, "Nur das richtige Ergebnis genannt (10 · 2)", "(6 + 4) * (5 - 3)"),
-     (27, "Eine andere Regel angenommen (nur die zweite Klammer weggelassen): 47 − 20", "(6 + 4) * 5 - 3 - (6 + 4) * (5 - 3)")]), form="umkehren", regel=RR, idee="fehlregel_erschliessen", bauplan="b", schema=False, alt=None,
-    bestand="themen klammern „Jemand rechnet 30 − (10 − 4) = 30 − 10 − 4 = 16. Was ist falsch?“; rollend-12 „Jan berechnet (30 − 6) · 3 − 4 · 2 … erster Fehler in Zeile …“",
-    unterschied="Dort wird ein Fehler benannt; hier wird die falsche Regel aus drei Ergebnissen erschlossen, gefragt ist der Unterschied zum richtigen Ergebnis (kein falscher Wert als Lösung, B1).")
+neu(T, "klammern", "korrektur", "umkehr", W(
+    "Ein Kind lässt beim Rechnen alle Klammern weg und rechnet dann Punkt vor Strich. Bei welchem Term bekommt es trotzdem das richtige Ergebnis, egal welche natürliche Zahl □ ist?",
+    "(□ · 4) + 5",
+    [("□ · (4 + 5)", "Gedacht, bei einem Malzeichen vor der Klammer sei die Klammer egal; ohne Klammer würde aber nur die 4 mit □ malgenommen", 3 * (4 + 5) != 3 * 4 + 5),
+     ("(□ + 4) · 5", "Gedacht, eine Klammer ganz vorn sei egal; ohne Klammer würde aber nur die 4 mit 5 malgenommen", (3 + 4) * 5 != 3 + 4 * 5),
+     ("□ − (4 + 5)", "Gedacht, bei Strichrechnungen sei die Klammer egal; ohne Klammer würde die 5 addiert statt abgezogen", 20 - (4 + 5) != 20 - 4 + 5)],
+    "Ohne Klammern rechnet das Kind Punkt vor Strich. Bei (□ · 4) + 5 wird ohnehin zuerst □ · 4 gerechnet, die Klammer ändert also nichts. "
+    "Bei den anderen Termen ändert das Weglassen das Ergebnis: □ · 4 + 5 statt □ · 9, □ + 20 statt (□ + 4) · 5, □ − 4 + 5 statt □ − 9.",
+    all((a * 4) + 5 == a * 4 + 5 for a in range(0, 50))), form="umkehren", regel=RR, idee="fehlregel_erschliessen", bauplan="b", schema=False, alt=None,
+    bestand="themen klammern „Jemand rechnet 30 − (10 − 4) = 30 − 10 − 4 = 16. Was ist falsch?“",
+    unterschied="Die falsche Regel ist genannt; gefragt ist, bei welchem Term sie für jede Zahl □ zufällig nichts ausmacht (Urteil 1237: Regel vorgeben, Wirkung abfragen).")
 neu(T, "klammern", "korrektur", "darstellung", W(
     "Mia hat 50 €. Sie kauft 3 Bücher zu je 9 €. Für jedes Buch bekommt sie 2 € Rabatt. Welcher Term gibt an, wie viel Geld ihr danach bleibt?",
     "50 − 3 · (9 − 2)",
@@ -57,15 +58,14 @@ neu(T, "klammern", "sicherung", "mehrschritt", Z(
     bestand="themen klammern „Für welche Zahl a ergeben (12 + a) · 2 und 12 + a · 2 zusammen 60?“",
     unterschied="Dort wird eine Zahl gesucht; hier wird die Wirkung einer Änderung in der Klammer bestimmt, die für jede Zahl □ gleich ist (□ unbekannt, Ausrechnen nicht möglich). Ersetzt den Termvergleich 97 · (348 + 6) (A1).")
 # ═════════ termaufbau ═════════
-neu(T, "termaufbau", "sicherung", "darstellung", W(
-    "Im Term (136 · 89 + 64 · 112 − 20) : 4 steht die 20 für einen Rabatt in Euro. Der Rabatt wird auf 36 € erhöht, sonst bleibt alles gleich. Wie verändert sich der Wert des Terms?",
-    "Er wird um 4 kleiner.",
-    [("Er wird um 16 kleiner.", "Das Teilen durch 4 vergessen", (136 * 89 + 64 * 112 - 20) // 4 - (136 * 89 + 64 * 112 - 36) // 4 != 16),
-     ("Er wird um 36 kleiner.", "Den neuen Rabatt statt der Änderung genommen", (136 * 89 + 64 * 112 - 20) // 4 - (136 * 89 + 64 * 112 - 36) // 4 != 36),
-     ("Er wird um 9 kleiner.", "Nur den neuen Rabatt durch 4 geteilt statt die Änderung", (136 * 89 + 64 * 112 - 20) // 4 - (136 * 89 + 64 * 112 - 36) // 4 != 9)],
+neu(T, "termaufbau", "sicherung", "darstellung", Z(
+    "Im Term (136 · 89 + 64 · 112 − 20) : 4 steht die 20 für einen Rabatt in Euro. Der Rabatt wird auf 36 € erhöht, sonst bleibt alles gleich. Dadurch wird der Wert des Terms kleiner. Um wie viel wird er kleiner?",
+    4, "(36 - 20) // 4", lambda: (136 * 89 + 64 * 112 - 20) // 4 - (136 * 89 + 64 * 112 - 36) // 4,
     "Der Rabatt wird um 36 − 20 = 16 € größer. Diese 16 werden zusätzlich abgezogen, bevor durch 4 geteilt wird. Also wird der Wert um 16 : 4 = 4 kleiner. "
     "Probe: (12 104 + 7 168 − 20) : 4 = 4 813 und (12 104 + 7 168 − 36) : 4 = 4 809.",
-    (136 * 89 + 64 * 112 - 20) // 4 - (136 * 89 + 64 * 112 - 36) // 4 == 4 and (136 * 89 + 64 * 112 - 36) % 4 == 0), regel=RR, idee="aenderungswirkung_im_term", bauplan="e", schema=False, alt="VT1A-042",
+    [(16, "Das Teilen durch 4 vergessen: 36 − 20", "36 - 20"),
+     (36, "Den neuen Rabatt statt der Änderung genommen", "36"),
+     (9, "Nur den neuen Rabatt durch 4 geteilt: 36 : 4", "36 // 4")]), regel=RR, idee="aenderungswirkung_im_term", bauplan="e", schema=False, alt="VT1A-042",
     bestand="themen termaufbau „24 Kinder zahlen je 7 € … Der Rest wird gleich auf 4 Gruppen verteilt. Welcher Term …?“; rollend-12 „Term A 6 + 4 · 5, Term B (6 + 4) · 5 … Um wie viel ist B größer?“",
     unterschied="Dort wird ein Term aufgestellt oder ausgerechnet; hier wird die Wirkung einer Änderung über den Aufbau (Differenz im Dividenden) bestimmt. Gegenüber der früheren Fassung große Zahlen, damit Ausrechnen nicht lohnt.")
 neu(T, "termaufbau", "korrektur", "darstellung", Z(
@@ -134,14 +134,14 @@ neu(T, "vorteil", "korrektur", "mehrschritt", W(
     bestand="themen vorteil „Rechne geschickt: 125 · 15 · 8“; rollend-5 „Du rechnest 25 · 17 · 4 geschickt …“",
     unterschied="Dort wird ein Produkt geschickt ausgerechnet; hier werden zwei Produkte durch Umordnen verglichen. Gegenüber der früheren Fassung große Zahlen, damit Ausrechnen (über 700 000) nicht lohnt.")
 neu(T, "vorteil", "korrektur", "mehrschritt", Z(
-    "Ein Kind rechnet 748 362 − 199 997 geschickt so: 748 362 − 200 000 − 3. Um wie viel ist sein Ergebnis zu klein?",
+    "Ein Kind rechnet □ − 199 997 geschickt so: □ − 200 000 − 3. Dabei ist □ eine beliebige Zahl, die größer als 200 003 ist. Um wie viel ist sein Ergebnis zu klein?",
     6, "3 + 3", lambda: (748362 - 199997) - (748362 - 200000 - 3),
-    "200 000 ist um 3 größer als 199 997. Wer 200 000 abzieht, hat also 3 zu viel abgezogen und muss 3 wieder addieren: 748 362 − 200 000 + 3. "
+    "200 000 ist um 3 größer als 199 997. Wer 200 000 abzieht, hat also 3 zu viel abgezogen und muss 3 wieder addieren: □ − 200 000 + 3. "
     "Das Kind zieht die 3 aber noch einmal ab. Damit fehlen zweimal 3, sein Ergebnis ist um 6 zu klein.",
     [(3, "Nur gesehen, dass 3 zu viel abgezogen wurden, nicht dass das Kind die 3 noch einmal abzieht", "3"),
-     (0, "Den Ausgleich mit „− 3“ für richtig gehalten", "0")]), form="zwei_wege", regel=RT, idee="ausgleich_richtung", bauplan="b", schema=True, alt=None,
+     (0, "Den Ausgleich mit „− 3“ für richtig gehalten", "0")]), form="zwei_wege", regel=RT, idee="ausgleich_richtung", bauplan="b", schema=False, alt=None,
     bestand="themen vorteil „Rechne geschickt: 198 + 467 + 2“",
-    unterschied="Dort wird ein Rechenvorteil angewendet; hier wird ein Ausgleich in die falsche Richtung erkannt und seine Wirkung bestimmt. Nach der Zählung der Vorprüfung (zwei Subtraktionen genügen) als Schema gezählt; einzige im Lernziel.")
+    unterschied="Dort wird ein Rechenvorteil angewendet; hier wird ein Ausgleich in die falsche Richtung erkannt und seine Wirkung bestimmt. Nach Urteil 1237 mit beliebiger Zahl □, damit Ausrechnen nicht der Weg ist; Schema des Lernziels ist 034.")
 neu(T, "vorteil", "sicherung", "begruenden", W(
     "Vor dem Rechnen möchte ein Kind die Reihenfolge der Zahlen ändern, damit es leichter wird, etwa bei 845 − 367 + 155. Welche Aussage über dieses Umstellen ist richtig?",
     "Die Zahlen nehmen ihre Rechenzeichen mit, dann darf man bei Plus und Minus umstellen.",
@@ -150,7 +150,7 @@ neu(T, "vorteil", "sicherung", "begruenden", W(
      ("Die Rechenzeichen bleiben an ihrem Platz, dann darf man bei Mal und Geteilt umstellen.", "Die Zeichen nicht mitgenommen: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90", 60 // 3 * 2 != 60 // 2 * 3)],
     "Jede Zahl gehört zu dem Rechenzeichen davor. Nimmt sie es beim Umstellen mit, bleibt der Wert gleich: 845 − 367 + 155 = 845 + 155 − 367 = 1 000 − 367 = 633. "
     "Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Auch bei Mal und Geteilt geht das nicht: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90.",
-    845 - 367 + 155 == 845 + 155 - 367 == 633), regel=RT, idee="umstellen_mit_zeichen", bauplan="f", schema=False, alt=None,
+    845 - 367 + 155 == 845 + 155 - 367 == 633), regel=RT, idee="umstellen_mit_zeichen", bauplan="f", schema=True, alt=None,
     bestand="themen vorteil „Welche Gleichung ist falsch? … 69 − 8 = 8 − 69 …“; „Jemand rechnet 80 : 8 : 2 = 80 : 4 = 20. Was ist falsch?“",
     unterschied="Dort wird eine einzelne falsche Gleichung gefunden; hier werden Regeln für das Umstellen in Ketten (mit oder ohne Rechenzeichen) geprüft, die Ablenker sind verallgemeinerte Fehlvorstellungen.")
 neu(T, "vorteil", "sicherung", "mehrschritt", Z(
@@ -165,16 +165,16 @@ neu(T, "vorteil", "sicherung", "mehrschritt", Z(
     unterschied="Dort wird mit einer erlaubten Umformung gerechnet; hier wird die Wirkung einer unerlaubten (gleichsinnigen) Änderung beider Faktoren auf das Produkt bestimmt, ohne die Produkte auszurechnen.")
 # ═════════ verteilen ═════════
 neu(T, "verteilen", "test", "begruenden", W(
-    "Ein Kind soll 368 · 47 rechnen. Zeichne dazu ein Rechteck, 368 lang und 47 breit. Teile die Länge in 300 und 68 und die Breite in 40 und 7; so entstehen vier Teilrechtecke. Das Kind rechnet nur 300 · 40 + 68 · 7. Welche Aussage über sein Ergebnis stimmt?",
-    "Es ist zu klein, weil die Teilrechtecke 300 mal 7 und 68 mal 40 fehlen.",
-    [("Es ist richtig, weil 300 mal 40 und 68 mal 7 zusammen das ganze Rechteck bedecken.", "Nur zwei der vier Teilrechtecke gesehen (Teil mit Teil malgenommen)", 300 * 40 + 68 * 7 != 368 * 47),
-     ("Es ist zu groß, weil beim Zerlegen beider Zahlen Teile doppelt gezählt werden.", "Gedacht, beim Zerlegen überlappten sich die Teile; die Teilrechtecke liegen aber nebeneinander", 300 * 40 + 68 * 7 < 368 * 47),
-     ("Ob es stimmt, lässt sich ohne genaues Ausrechnen nicht sagen, weil die Teile zufällig passen könnten.", "Nicht gesehen, dass am Bild zwei Teilrechtecke fehlen", 300 * 7 + 68 * 40 > 0)],
-    "Die vier Teilrechtecke sind 300 mal 40, 300 mal 7, 68 mal 40 und 68 mal 7. Zusammen ergeben sie 368 · 47 = 300 · 40 + 300 · 7 + 68 · 40 + 68 · 7. "
-    "Das Kind hat nur zwei davon genommen; es fehlen 300 · 7 = 2 100 und 68 · 40 = 2 720. Darum ist sein Ergebnis 12 476 zu klein, richtig ist 17 296.",
-    300 * 40 + 300 * 7 + 68 * 40 + 68 * 7 == 368 * 47), regel=RA, idee="zerlegung_pruefen", bauplan="d", schema=False, alt=None,
+    "Ein Kind soll 368 · 47 rechnen. Es zerlegt beide Zahlen in 300 + 68 und 40 + 7 und rechnet nur 300 · 40 + 68 · 7. Welche Aussage über sein Ergebnis stimmt?",
+    "Es ist zu klein, weil die Produkte aus 300 und 7 sowie aus 68 und 40 fehlen.",
+    [("Es ist richtig, weil jede der vier Teilzahlen genau einmal vorkommt.", "Gedacht, beim Zerlegen beider Faktoren nehme man nur Teil mit Teil mal", 300 * 40 + 68 * 7 != 368 * 47),
+     ("Es ist zu groß, weil beim Zerlegen beider Zahlen Teile doppelt gezählt werden.", "Gedacht, beim Zerlegen überlappten sich die Teile", 300 * 40 + 68 * 7 < 368 * 47),
+     ("Ob es stimmt, lässt sich ohne vollständiges Ausrechnen nicht sagen.", "Nicht gesehen, dass beim Verteilen jeder Teil mit jedem Teil malgenommen werden muss", 300 * 7 + 68 * 40 > 0)],
+    "Zerlegt man beide Faktoren, muss jeder Teil des einen mit jedem Teil des anderen malgenommen werden: 368 · 47 = 300 · 40 + 300 · 7 + 68 · 40 + 68 · 7 (am Rechteck: vier Teilflächen). "
+    "Dem Kind fehlen 300 · 7 = 2 100 und 68 · 40 = 2 720. Sein Ergebnis 12 476 ist darum zu klein, richtig ist 17 296.",
+    300 * 40 + 300 * 7 + 68 * 40 + 68 * 7 == 368 * 47), regel=RA, idee="zerlegung_pruefen", bauplan="a", schema=False, alt=None,
     bestand="themen verteilen „Welcher Term ist gleich 3 · (10 + 3)?“; rollend-5 „Zwei Teile eines Rechtecks: Welcher Term gibt die ganze Fläche?“",
-    unterschied="Dort wird ein Faktor zerlegt; hier werden beide zerlegt, und am Rechteckbild wird begründet, welche Flächen fehlen. Die Optionen sind Urteile mit Begründung, keine ausgerechneten Werte (Urteil 1233).")
+    unterschied="Dort wird ein Faktor zerlegt; hier werden beide zerlegt, und das Kind muss selbst erkennen, welche Teilprodukte fehlen. Nach Urteil 1237 schreibt der Text keine Zeichnung mehr vor.")
 neu(T, "verteilen", "korrektur", "darstellung", Z(
     "Im Produkt 2 347 · 86 wird der zweite Faktor um 3 größer, aus 86 wird 89. Um wie viel wird das Produkt größer?",
     7041, "3 * 2347", lambda: 2347 * 89 - 2347 * 86,
@@ -229,24 +229,24 @@ neu(T, "umkehraufgabe_mal", "sicherung", "parameter", Z(
     bestand="themen umkehraufgabe_mal (Bonus) „Für wie viele ganze Zahlen x ist (−60) : x eine ganze Zahl, die größer als 5 ist?“",
     unterschied="Dort wird eine Divisionsaufgabe mit ganzen Zahlen durchsucht; hier wird die Lösbarkeit einer Gleichung mit Parameter als Teilbarkeit gedeutet (nur natürliche Zahlen, Grenzen eingeschlossen).")
 neu(T, "umkehraufgabe_mal", "korrektur", "umkehr", W(
-    "Für eine positive ganze Zahl □ hat die Gleichung 8 · x = □ eine Lösung x, die ebenfalls eine positive ganze Zahl ist. Welche der vier Gleichungen hat für jede solche Zahl □ dieselbe Lösung x?",
-    "□ : x = 8",
-    [("x : 8 = □", "Die Umkehrung falsch herum gedacht: hier wäre x = 8 · □", None),
-     ("8 : x = □", "8 und □ in der Geteilt-Aufgabe vertauscht", None),
-     ("x · □ = 8", "□ und 8 vertauscht", None)],
-    "Aus 8 · x = □ folgt: Teilt man das Produkt □ durch den einen Faktor x, erhält man den anderen Faktor 8, also □ : x = 8. Beispiel: 8 · 6 = 48 und 48 : 6 = 8. "
-    "Bei x : 8 = □ wäre x = 8 · □; bei 8 : x = □ und x · □ = 8 wäre x meist gar keine natürliche Zahl.",
-    48 // 6 == 8 and 6 * 8 == 48), form="umkehren", regel=RG, idee="aufgabenfamilie", bauplan="d", schema=False, alt=None,
-    bestand="themen umkehraufgabe_mal „Welche Umkehraufgabe löst die Gleichung 5 · x = −10?“",
-    unterschied="Dort wird die Rechnung für x gewählt; hier ist das Produkt □ unbekannt (nichts auszurechnen), gesucht ist eine gleichwertige Gleichung aus derselben Aufgabenfamilie. Ersetzt die Kinderregel-Aufgabe (B1).")
+    "Für eine positive ganze Zahl x gilt x : 6 = □, und □ ist ebenfalls eine positive ganze Zahl. Welchen Wert hat dann x : 3?",
+    "2 · □",
+    [("□ : 2", "Gedacht, ein halb so großer Teiler gebe ein halb so großes Ergebnis", None),
+     ("□ + 3", "Den Unterschied der Teiler zum Ergebnis addiert", None),
+     ("□ · 3", "Mit dem neuen Teiler malgenommen statt verdoppelt", None)],
+    "x : 6 = □ heißt x = 6 · □. Teilt man x nur durch 3, bekommt jeder Teil doppelt so viel, denn 6 = 2 · 3: x : 3 = 6 · □ : 3 = 2 · □. "
+    "Beispiel: 48 : 6 = 8 und 48 : 3 = 16 = 2 · 8.",
+    all((6 * q) // 3 == 2 * q for q in range(1, 100))), form="umkehren", regel=RG, idee="teiler_halbieren", bauplan="e", schema=False, alt=None,
+    bestand="themen umkehraufgabe_mal „Löse 72 : x = 9“; „Welche Umkehraufgabe löst die Gleichung 5 · x = −10?“",
+    unterschied="Dort wird eine Gleichung gelöst; hier wird für eine beliebige Zahl x bestimmt, wie sich das Ergebnis ändert, wenn der Teiler halbiert wird. Ersetzt die Wahl einer gleichwertigen Gleichung (zweite Schema-Aufgabe und gleichwertige Ablenker nach Urteil 1237).")
 neu(T, "umkehraufgabe_mal", "korrektur", "darstellung", W(
     "Zu welcher Geschichte gehört die Gleichung 48 : x = 6?",
     "48 Murmeln werden gleichmäßig verteilt. Jedes Kind bekommt 6. Wie viele Kinder sind es?",
     [("Jedes Kind bekommt 48 Murmeln. Es gibt 6 Kinder. Wie viele Murmeln sind es?", "Mal statt geteilt: 48 · 6", 48 * 6 != 48 // 6),
      ("Ein Kind hat 48 Murmeln und verliert 6. Wie viele Murmeln bleiben ihm übrig?", "Minus statt geteilt: 48 − 6", 48 - 6 != 48 // 6),
-     ("6 Kinder teilen sich eine Zahl von Murmeln. Jedes bekommt 48. Wie viele Murmeln sind es?", "Zahlen vertauscht: x : 6 = 48", 48 * 6 != 48 // 6)],
+     ("Jedes von 6 Kindern bekommt 8 Murmeln. Wie viele Murmeln sind es?", "Die Lösung 8 schon in die Geschichte genommen: 6 · 8 = x", 6 * 8 == 48)],
     "48 : x = 6 heißt: 48 wird durch x geteilt, jeder Teil ist 6. Das passt zu 48 Murmeln, die gleichmäßig verteilt werden, wobei jedes Kind 6 bekommt. x = 48 : 6 = 8 Kinder. "
-    "Die anderen Geschichten gehören zu 48 · 6, 48 − 6 und x : 6 = 48.",
+    "Die anderen Geschichten gehören zu 48 · 6 = x, 48 − 6 = x und 6 · 8 = x.",
     48 // 8 == 6), form="bruecke", regel=RG, idee="gleichung_zu_geschichte", bauplan="d", schema=True, alt="VT1A-061",
     bestand="themen umkehraufgabe_mal „Welche Gleichung passt zu: Das (−4)-Fache einer Zahl ist 28?“",
     unterschied="Umgekehrte Richtung (Gleichung → Geschichte), Ablenker vertauschen die Rollen von Gesamtzahl, Anteil und Anzahl. Weil es im Kern das Bestandsformat „Text ↔ Gleichung“ ist, zähle ich die Aufgabe als Schema.")
@@ -296,30 +296,30 @@ neu(T, "ueberschlag", "korrektur", "umkehr", Z(
     unterschied="Gleiche Fehlvorstellung (Abschneiden statt Runden), aber andere Leistung: Die Regel ist genannt, gefragt ist die größte mögliche Abweichung zum richtigen Runden (kein falscher Wert als Lösung, B1).")
 neu(T, "ueberschlag", "korrektur", "mehrschritt", W(
     "Zwei Kinder überschlagen 4 812 + 3 487. Kind A rundet auf Tausender: 5 000 + 3 000. Kind B rundet auf Hunderter: 4 800 + 3 500. Das genaue Ergebnis ist 8 299. Welche Aussage stimmt?",
-    "B ist genauer als A, weil feiner gerundet wurde; brauchbar sind beide.",
-    [("A ist genauer, weil gröber gerundet wurde.", "Gedacht, gröberes Runden mache einen Überschlag genauer (A ergibt 8 000)", abs(8000 - 8299) > abs(8300 - 8299)),
-     ("Gleich genau sind sie, weil die Rundungsstelle keine Rolle spielt.", "Gedacht, es sei egal, auf welche Stelle man rundet", abs(8000 - 8299) != abs(8300 - 8299)),
-     ("B ist falsch, weil man bei einer Summe nur auf Tausender runden darf.", "Eine falsche Rundungsregel erfunden", 4800 + 3500 == 8300)],
+    "B ist genauer als A.",
+    [("A ist genauer als B.", "Gedacht, der Überschlag mit Tausendern sei genauer (A ergibt 8 000, B 8 300)", abs(8000 - 8299) > abs(8300 - 8299)),
+     ("A und B sind gleich genau.", "Gedacht, es sei egal, auf welche Stelle man rundet", abs(8000 - 8299) != abs(8300 - 8299)),
+     ("B ist falsch, man darf nur auf Tausender runden.", "Eine falsche Rundungsregel erfunden", 4800 + 3500 == 8300)],
     "A ergibt 5 000 + 3 000 = 8 000, B ergibt 4 800 + 3 500 = 8 300. Das genaue Ergebnis ist 8 299. B liegt nur um 1 daneben, A um 299. "
     "Je feiner man rundet, desto genauer wird der Überschlag, aber desto mehr muss man rechnen.",
     4812 + 3487 == 8299 and abs(8300 - 8299) < abs(8000 - 8299)), form="zwei_wege", regel=None, ohne=OU, idee="genauigkeit_der_rundung", bauplan="a", schema=True, alt="VT1A-067",
     bestand="rollend-5 ueberschlag „Überschlage 612 + 349 + 98. Weg A rundet auf Hunderter, Weg B auf Zehner. Um wie viel ist B größer?“",
     unterschied="Dort wird der Unterschied zweier Überschläge berechnet; hier wird die Genauigkeit beurteilt. Weil das genaue Ergebnis genannt ist, genügt Ausrechnen und Vergleichen; ich zähle die Aufgabe als Schema.")
 neu(T, "ueberschlag", "sicherung", "transfer", W(
-    "Ein Kind rundet bei vier Fragen alle zweistelligen Zahlen auf Zehner auf, einstellige lässt es, wie sie sind, und rechnet damit. Bei drei Fragen zeigt dieser aufgerundete Überschlag sofort, dass es sicher reicht. Bei welcher Frage zeigt er das nicht?",
-    "Reichen 500 € für 26 Karten zu je 19 €?",
-    [("Reichen 100 € für 4 Spiele zu je 19 €?", "Nicht gesehen, dass schon der aufgerundete Überschlag 4 · 20 = 80 € reicht; dann reicht es sicher", 4 * 19 <= 4 * 20 <= 100),
-     ("Passen 6 Kisten zu je 38 kg auf einen Wagen für 300 kg?", "Nicht gesehen, dass schon 6 · 40 = 240 kg unter 300 kg liegen; aufgerundet und trotzdem darunter heißt sicher", 6 * 38 <= 6 * 40 <= 300),
-     ("Reichen 400 Plätze für 9 Klassen mit je 27 Kindern?", "Nicht gesehen, dass schon 9 · 30 = 270 Kinder unter 400 liegen; aufgerundet und trotzdem darunter heißt sicher", 9 * 27 <= 9 * 30 <= 400)],
-    "Liegt ein aufgerundeter Überschlag trotzdem unter der Grenze, reicht es sicher: 4 · 20 = 80 ist höchstens 100, 6 · 40 = 240 ist höchstens 300, 9 · 30 = 270 ist höchstens 400. "
-    "Bei 26 · 19 ergibt der aufgerundete Überschlag 30 · 20 = 600; das liegt über 500, also zeigt er nicht, dass es reicht. (Es reicht trotzdem: 26 · 19 = 494; das sieht man erst mit einer feineren Überlegung, zum Beispiel 26 · 20 = 520 und davon 26 ab.)",
-    26 * 19 == 494 <= 500 < 30 * 20), regel=None, ohne=OU, idee="sicher_entscheiden", bauplan="h", schema=False, alt=None,
-    bestand="themen ueberschlag „Ein Kino hat 12 Reihen mit je 28 Plätzen. Reichen die Plätze für 3 Klassen mit je 105 Kindern? Entscheide mit einem Überschlag.“",
-    unterschied="Dort wird eine einzelne Frage mit einem Überschlag entschieden; hier muss beurteilt werden, wann ein Überschlag überhaupt sicher entscheidet (Rundungsrichtung und Abstand zur Grenze). Nach B3 aus dem Test in die Sicherung verschoben (früher VT1A-046).")
+    "Ein Kind will wissen, ob ein Geldbetrag für einen Einkauf reicht. Es überschlägt die Kosten und rundet dabei alle Zahlen auf. Welche Aussage über so einen Überschlag stimmt?",
+    "Liegt er unter dem Geldbetrag, reicht das Geld sicher.",
+    [("Liegt er über dem Geldbetrag, reicht das Geld sicher nicht.", "Übersehen, dass der aufgerundete Überschlag zu groß ist: 26 Karten zu 19 € kosten 494 €, der Überschlag 30 · 20 = 600 liegt aber über 500 €", 26 * 19 <= 500 < 30 * 20),
+     ("Er zeigt nie sicher, ob das Geld reicht.", "Nicht gesehen, dass ein zu großer Überschlag unter dem Betrag sicher reicht: 4 · 20 = 80 € für 4 Spiele zu 19 € bei 100 €", 4 * 19 <= 4 * 20 <= 100),
+     ("Er ist immer kleiner als die genauen Kosten.", "Auf- und Abrunden verwechselt: Wer aufrundet, rechnet mit größeren Zahlen", 30 * 20 > 26 * 19)],
+    "Wer alle Zahlen aufrundet, rechnet mit größeren Zahlen; der Überschlag ist also mindestens so groß wie die genauen Kosten. Liegt er trotzdem unter dem Geldbetrag, reicht das Geld sicher. "
+    "Liegt er darüber, ist nichts entschieden: Bei 26 Karten zu 19 € ist 30 · 20 = 600 mehr als 500 €, genau kosten sie aber nur 494 €.",
+    all(-(-a // 10) * 10 * (-(-b // 10) * 10) >= a * b for a in range(10, 99) for b in range(10, 99))), regel=None, ohne=OU, idee="sicher_entscheiden", bauplan="f", schema=False, alt=None,
+    bestand="themen ueberschlag „Stimmt die Aussage? Rundet man beim Überschlag einer Summe beide Zahlen auf, ist der Überschlag größer als das genaue Ergebnis.“",
+    unterschied="Ähnliche Einsicht (aufgerundet heißt zu groß), weitergeführt zur Folgerung, wann ein Überschlag eine Ja-Nein-Frage sicher entscheidet. Kein Verfahren ist vorgeschrieben, die Frage gilt für jeden Einkauf (Urteil 1237: vorher Schema nach A(c)).")
 neu(T, "ueberschlag", "sicherung", "mehrschritt", W(
     "Ein Kind überschlägt 7 236 : 9 mit 7 000 : 10 = 700. Ist das genaue Ergebnis größer oder kleiner als 700?",
     "Größer: Beide Rundungen machen das Ergebnis des Überschlags kleiner.",
-    [("Kleiner: Beim Teilen macht Aufrunden den Überschlag immer zu groß.", "Gedacht, Aufrunden mache immer ein zu großes Ergebnis; beim Teilen durch eine größere Zahl wird es aber kleiner", 7236 // 9 > 700),
+    [("Kleiner: Das Aufrunden des Teilers von 9 auf 10 macht den Überschlag zu groß.", "Gedacht, Aufrunden mache immer ein zu großes Ergebnis; beim Teilen durch eine größere Zahl wird es aber kleiner", 7236 // 9 > 700),
      ("Genau gleich: Die beiden Rundungen gleichen sich aus.", "Gedacht, Ab- und Aufrunden höben sich auf", 7236 / 9 != 700),
      ("Das lässt sich ohne genaue Rechnung nicht sagen: Beim Teilen verrät ein Überschlag nie die Richtung.", "Nicht gesehen, dass beim Teilen beide Rundungen in dieselbe Richtung wirken", 7000 / 10 < 7236 / 10 < 7236 / 9)],
     "7 236 wurde auf 7 000 abgerundet: Wer weniger verteilt, bekommt je Teil weniger. 9 wurde auf 10 aufgerundet: Wer auf mehr Teile verteilt, bekommt je Teil auch weniger. "
@@ -339,16 +339,16 @@ neu(T, "sach", "test", "verknuepfen", Z(
     bestand="themen sach (Bonus) „Kinderkarten kosten 6 €, Erwachsenenkarten 10 €. 30 Personen zahlen zusammen 220 €. Wie viele Kinder?“",
     unterschied="Dort wird eine Aufteilung gesucht; hier werden zwei Kostenmodelle (Grundgebühr und Preis je Einheit) aufgestellt und der Punkt bestimmt, ab dem sich die Reihenfolge umkehrt. Gegenüber der früheren Fassung wird nach „ab wann teurer“ statt „gleich teuer“ gefragt.")
 neu(T, "sach", "korrektur", "darstellung", W(
-    "189 Kinder fahren mit Bussen zu einem Fest. In jeden Bus passen 52 Kinder. Es gilt 189 : 52 = 3 Rest 33. Bei welcher Frage ist die Antwort 4?",
-    "Wie viele Busse werden gebraucht?",
-    [("Wie viele Busse sind ganz voll besetzt?", "Den Rest nicht beachtet: 3 Busse sind voll", 189 // 52 == 3),
-     ("Wie viele Kinder sitzen im letzten Bus?", "Die Antwort mit dem Rest verwechselt: im letzten Bus sitzen 33 Kinder", 189 % 52 == 33),
-     ("Wie viele Plätze bleiben im letzten Bus frei?", "Die freien Plätze mit der Zahl der Busse verwechselt: 52 − 33 = 19 Plätze sind frei", 52 - 189 % 52 == 19)],
-    "189 : 52 = 3 Rest 33 heißt: 3 Busse werden voll (3 · 52 = 156 Kinder), 33 Kinder bleiben übrig. Für sie braucht man einen 4. Bus. "
-    "Also braucht man 4 Busse. Ganz voll sind 3 Busse, im letzten sitzen 33 Kinder, dort bleiben 52 − 33 = 19 Plätze frei.",
-    -(-189 // 52) == 4), form="bruecke", regel=RG, idee="rest_deuten", bauplan="d", schema=False, alt=None,
-    bestand="themen sach „Eine Klasse fährt mit dem Bus ins Museum. Der Bus kostet 420 €, jedes Kind zahlt 15 €. Welche Angabe fehlt …?“",
-    unterschied="Dort wird nach einer fehlenden Angabe gefragt; hier ist die Rechnung gegeben, und der Rest einer Division muss je nach Frage verschieden gedeutet werden (aufrunden, abrunden, Rest, Ergänzung).")
+    "Eine Klasse mietet einen Bus zu einem festen Preis und teilt die Kosten gleichmäßig auf alle mitfahrenden Kinder auf. Wie ändert sich der Betrag für jedes Kind, wenn doppelt so viele Kinder mitfahren?",
+    "Der Betrag halbiert sich.",
+    [("Er wird doppelt so groß.", "Gedacht, mehr Kinder machten alles teurer", None),
+     ("Er bleibt gleich.", "Gedacht, nur der Buspreis bestimme den Betrag", None),
+     ("Er wird um 2 € kleiner.", "Verdoppeln mit Plus 2 verwechselt", None)],
+    "Der Buspreis bleibt gleich und wird durch die Zahl der Kinder geteilt. Bei doppelt so vielen Kindern teilt man durch die doppelte Zahl, also bekommt jedes Kind die Hälfte des Betrags. "
+    "Beispiel: 480 € für 20 Kinder sind 24 € je Kind, für 40 Kinder 12 € je Kind.",
+    480 // 20 == 2 * (480 // 40)), form="bruecke", regel=RG, idee="aufteilen_wirkung", bauplan="e", schema=False, alt=None,
+    bestand="themen sach „Aus der Klassenkasse gehen 250 € an den Bus. Den Rest teilen 4 Gruppen gleich auf …“",
+    unterschied="Dort wird ein Betrag zurückgerechnet; hier wird ohne Zahlen beurteilt, wie sich der Anteil bei doppelter Zahl der Kinder ändert. Ersetzt die Deutung eines Rests (zweite Schema-Aufgabe nach Urteil 1237).")
 neu(T, "sach", "korrektur", "mehrschritt", W(
     "Ein Heft kostet bei Mia □ €. Mia kauft 8 Hefte zu je □ € und 8 Stifte zu je 3 €. Tom kauft 8 Hefte zu je (□ + 1) € und 8 Stifte zu je 1 €. Für □ steht eine beliebige natürliche Zahl. Welche Aussage stimmt?",
     "Mia bezahlt 8 € mehr als Tom.",
@@ -372,12 +372,12 @@ neu(T, "sach", "sicherung", "begruenden", W(
     bestand="rollend-5 sach „Ich denke mir eine Zahl. Ich addiere 12 und multipliziere die Summe mit 4 …“",
     unterschied="Dort wird ein einzelnes Rätsel rückwärts gelöst; hier wird die Wirkung der Reihenfolge zweier Schritte für alle Startzahlen beurteilt (immer – manchmal), begründet mit dem Verteilungsgesetz.")
 neu(T, "sach", "sicherung", "umkehr", W(
-    "Vier Gruppen sammeln jede gleich viele Flaschen, x Flaschen je Gruppe. Dazu kommen 12 Flaschen vom Hausmeister, 4 Flaschen gehen kaputt. Am Ende sind es 108 Flaschen. Welche Gleichung beschreibt die Geschichte, und was ergibt x?",
-    "4 · x + 12 − 4 = 108: Rückwärts ist 108 − 12 + 4 = 100 und 100 : 4 = 25, also x = 25.",
-    [("4 · x − 12 − 4 = 108: Rückwärts ist 108 + 4 + 12 = 124 und 124 : 4 = 31, also x = 31.", "Die Flaschen vom Hausmeister abgezogen statt dazugezählt", 4 * 31 - 12 - 4 == 108 and 4 * 31 + 12 - 4 != 108),
-     ("4 · x − 12 + 4 = 108: Rückwärts ist 108 + 12 − 4 = 116 und 116 : 4 = 29, also x = 29.", "Plus und Minus bei den 12 und den 4 vertauscht", 4 * 29 - 12 + 4 == 108 and 4 * 29 + 12 - 4 != 108),
-     ("4 · x + 12 + 4 = 108: Rückwärts ist 108 − 12 − 4 = 92 und 92 : 4 = 23, also x = 23.", "Die kaputten Flaschen dazugezählt statt abgezogen", 4 * 23 + 12 + 4 == 108 and 4 * 23 + 12 - 4 != 108)],
-    "Vier Gruppen mit je x Flaschen sind 4 · x. Dazu kommen 12 (plus), 4 gehen kaputt (minus): 4 · x + 12 − 4 = 108. Rückwärts: erst die 4 wieder dazu und die 12 weg, 108 − 12 + 4 = 100, dann durch 4 teilen: x = 25. "
+    "Vier Gruppen sammeln jede gleich viele Flaschen, x Flaschen je Gruppe. Dazu kommen 12 Flaschen vom Hausmeister, 4 Flaschen gehen kaputt. Am Ende sind es 108 Flaschen. Welche Gleichung beschreibt die Geschichte?",
+    "4 · x + 12 − 4 = 108",
+    [("4 · x − 12 − 4 = 108", "Die Flaschen vom Hausmeister abgezogen statt dazugezählt", 4 * 31 - 12 - 4 == 108),
+     ("4 · x − 12 + 4 = 108", "Plus und Minus bei den 12 und den 4 vertauscht", 4 * 29 - 12 + 4 == 108),
+     ("4 · x + 12 + 4 = 108", "Die kaputten Flaschen dazugezählt statt abgezogen", 4 * 23 + 12 + 4 == 108)],
+    "Vier Gruppen mit je x Flaschen sind 4 · x. Dazu kommen 12 (plus), 4 gehen kaputt (minus): 4 · x + 12 − 4 = 108. Rückwärts: 108 − 12 + 4 = 100 und 100 : 4 = 25, also x = 25. "
     "Probe: 4 · 25 + 12 − 4 = 108.",
     4 * 25 + 12 - 4 == 108), regel=RG, idee="modellwahl_gleichung", bauplan="h", schema=True, alt="VT1A-076",
     bestand="themen sach „Ein Fest: 39 Gäste zahlen je 4 € Eintritt. Davon gehen 43 € für Getränke ab. Welcher Term …?“",

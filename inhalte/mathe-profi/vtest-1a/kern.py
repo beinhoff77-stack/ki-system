@@ -25,7 +25,7 @@ def _lagenfolge(n_runden=9, k=4, saat=0):
         return f
 
 
-LAGEN_SAAT = 13
+LAGEN_SAAT = 6
 POSITION = {4: itertools.chain(_lagenfolge(saat=LAGEN_SAAT), _lagenfolge(n_runden=3, saat=LAGEN_SAAT + 1)),   # Verlängerung für mehr Auswahl-Aufgaben (W1-3), ältere Lagen unverändert
             5: itertools.cycle([3, 1, 4, 0, 2, 0, 4, 2, 1, 3])}
 POOLS = ("test", "korrektur", "sicherung")

@@ -47,10 +47,10 @@
     },
     {
      "index": 2,
-     "antwort": "Bei kleinen Zahlen nicht: Bei 2³ und 3² ist das Produkt größer.",
+     "antwort": "Umgekehrt: Das Produkt aus Basis und Hochzahl ist immer größer als die Potenz.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Falsch gerechnet: 2³ = 8 ist größer als 2 · 3 = 6, 3² = 9 ist größer als 3 · 2 = 6"
+     "beschreibung": "Potenz und Produkt verwechselt; schon 2³ = 8 ist größer als 2 · 3 = 6"
     }
    ],
    "ersetzt_test": true,
@@ -67,7 +67,7 @@
     "a": [
      "Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.",
      "Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.",
-     "Bei kleinen Zahlen nicht: Bei 2³ und 3² ist das Produkt größer.",
+     "Umgekehrt: Das Produkt aus Basis und Hochzahl ist immer größer als die Potenz.",
      "Fast immer: Bei 2² ist das Produkt gleich groß, sonst ist die Potenz größer."
     ],
     "o": {
@@ -222,21 +222,21 @@
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "4¹⁰",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Für anders gehalten, weil die Hochzahl nur halb so groß ist; aber 4 = 2 · 2, also stehen in 4¹⁰ wieder zwanzig Zweier"
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "32⁴",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Für anders gehalten, weil die Hochzahl viel kleiner ist; aber 32 = 2 · 2 · 2 · 2 · 2, also stehen in 32⁴ viermal fünf, also zwanzig Zweier"
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "1 024²",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -254,13 +254,13 @@
      "text": "Drei der vier Potenzen haben denselben Wert wie 2²⁰. Welche Potenz hat einen anderen Wert?"
     },
     "a": [
-     "8⁵",
      "4¹⁰",
      "32⁴",
-     "1 024²"
+     "1 024²",
+     "8⁵"
     ],
     "o": {
-     "index": 0
+     "index": 3
     },
     "w": "Zähle die Zweier. 4 = 2 · 2, also hat 4¹⁰ zehnmal zwei Zweier, das sind 20 Zweier. 32 = 2 · 2 · 2 · 2 · 2, also hat 32⁴ viermal fünf Zweier, das sind 20. 1 024 = 2¹⁰, also hat 1 024² zweimal zehn Zweier, das sind 20. 8 = 2 · 2 · 2, also hat 8⁵ nur fünfmal drei Zweier, das sind 15. 8⁵ = 2¹⁵ ist kleiner als 2²⁰."
    }
@@ -273,59 +273,55 @@
    "stufe": 2,
    "typ": "darstellung",
    "form": "bruecke",
-   "antwortform": "auswahl",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "situation_potenz",
-   "bauplan": "d",
-   "schema": "ja",
+   "idee": "basis_verdoppeln",
+   "bauplan": "e",
+   "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine Geschichte ausgerechnet; hier wird zu einer Potenz die passende Geschichte unter Geschichten mit vertauschten Rollen von Basis und Hochzahl gewählt. Im Kern das Format „Term ↔ Text“, darum als Schema gezählt.",
+   "abgrenzung": "Dort wird eine Potenz gelesen oder ausgerechnet; hier wird für eine beliebige Basis die Wirkung einer Verdopplung bestimmt (jeder Faktor doppelt). Ersetzt die Geschichte zu 4³ (Bestandsformat, zweite Schema-Aufgabe nach Urteil 1237).",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "In 3 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4 Stifte. Wie viele Stifte sind es?",
+     "antwort": 2,
+     "rechnung": "2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Hochzahl 3 als Anzahl der Kisten gelesen: 3 · 4 · 4"
+     "beschreibung": "Gedacht, eine doppelte Basis gebe einen doppelten Wert"
     },
     {
-     "index": 2,
-     "antwort": "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegen 3 Stifte. Wie viele Stifte sind es?",
+     "antwort": 6,
+     "rechnung": "2 * 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Basis und Hochzahl vermischt: 4 · 3 · 3"
+     "beschreibung": "Die Verdopplung mit der Hochzahl 3 malgenommen: 2 · 3"
     },
     {
-     "index": 3,
-     "antwort": "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegt 1 Stift. Wie viele Stifte sind es?",
+     "antwort": 9,
+     "rechnung": "3 * 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Basis mal Hochzahl gerechnet: 4 · 3 = 12"
+     "beschreibung": "Die Hochzahl 3 quadriert statt die 2 dreimal genommen: 3 · 3"
     }
    ],
+   "loesung_rechnung": "2 * 2 * 2",
    "aufgabe": {
     "l": "schreibweise",
     "t": "begriff",
     "p": "sicherung",
     "s": 2,
     "g": "darstellung",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Zu welcher Geschichte passt die Rechnung 4³?"
+     "text": "Bei einer Potenz mit der Hochzahl 3 wird die Basis verdoppelt, die Hochzahl bleibt 3. Die Basis ist eine beliebige natürliche Zahl, mindestens 1. Wievielmal so groß wird der Wert der Potenz?"
     },
-    "a": [
-     "In 3 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4 Stifte. Wie viele Stifte sind es?",
-     "In 4 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4 Stifte. Wie viele Stifte sind es?",
-     "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegen 3 Stifte. Wie viele Stifte sind es?",
-     "In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegt 1 Stift. Wie viele Stifte sind es?"
-    ],
     "o": {
-     "index": 1
+     "wert": 8
     },
-    "w": "4³ = 4 · 4 · 4: Die 4 steht dreimal als Faktor da. Das passt zu 4 Kisten mit je 4 Schachteln mit je 4 Stiften, also 4 · 4 · 4 = 64 Stifte. Die anderen Geschichten gehören zu 3 · 4 · 4 = 48, 4 · 3 · 3 = 36 und 4 · 3 · 1 = 12."
+    "c": "2 * 2 * 2",
+    "w": "Die Potenz ist ein Produkt aus drei gleichen Faktoren: Basis · Basis · Basis. Wird die Basis verdoppelt, wird jeder der drei Faktoren doppelt so groß. Das macht 2 · 2 · 2 = 8-mal so viel, egal wie groß die Basis ist. Beispiel: 5³ = 125 und 10³ = 1 000 = 8 · 125."
    }
   },
   {
@@ -461,33 +457,33 @@
    "zaehlt": "ja",
    "lehrplan": "M5 3",
    "idee": "quadrat_einer_summe_zerlegen",
-   "bauplan": "d",
+   "bauplan": "a",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird der Unterschied ausgerechnet; hier wird am Flächenbild gedeutet, welche Teile beim Quadrat einer Summe fehlen, ohne zu rechnen.",
+   "abgrenzung": "Dort wird der Unterschied ausgerechnet; hier wird eine Behauptung über das Quadrat einer Summe beurteilt, ohne dass der Text ein Zeichnen oder Legen vorschreibt (Urteil 1237).",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Zwei Quadrate mit je 7 cm Seitenlänge",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, neben dem großen Teil bleibe zweimal das kleine Quadrat frei; frei sind aber zwei Rechtecke 30 cm mal 7 cm"
-    },
-    {
-     "index": 2,
-     "antwort": "Ein Streifen mit 37 cm Länge und 7 cm Breite",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Einen durchgehenden Streifen angenommen; die freien Flächen sind aber zwei Rechtecke 30 cm mal 7 cm"
-    },
-    {
-     "index": 3,
-     "antwort": "Nichts, die beiden Quadrate füllen es ganz aus",
+     "antwort": "Das große Quadrat ist genauso groß, denn beim Quadrat einer Summe darf man jeden Teil einzeln quadrieren.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Wie das Kind gedacht, das Quadrat einer Summe sei die Summe der Quadrate"
+    },
+    {
+     "index": 1,
+     "antwort": "Das große Quadrat ist kleiner, denn zwei einzelne Quadrate bedecken immer mehr Fläche als ein einziges.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, zwei Flächen zusammen seien immer mehr als eine"
+    },
+    {
+     "index": 3,
+     "antwort": "Welches größer ist, hängt davon ab, wie man die beiden kleinen Quadrate hinlegt.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nicht gesehen, dass Flächen beim Verschieben gleich bleiben"
     }
    ],
    "aufgabe": {
@@ -498,18 +494,18 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind sagt: „Ein Quadrat mit der Seitenlänge 30 cm + 7 cm ist so groß wie ein Quadrat mit 30 cm Seitenlänge und eines mit 7 cm Seitenlänge zusammen.“ Zeichne das große Quadrat und lege die beiden kleinen Quadrate in zwei gegenüberliegende Ecken. Was bleibt im großen Quadrat noch frei?"
+     "text": "Ein Kind sagt: „Ein Quadrat mit der Seitenlänge 30 cm + 7 cm ist genauso groß wie ein Quadrat mit 30 cm Seitenlänge und ein Quadrat mit 7 cm Seitenlänge zusammen.“ Welche Aussage über diese Behauptung stimmt?"
     },
     "a": [
-     "Zwei Quadrate mit je 7 cm Seitenlänge",
-     "Zwei Rechtecke mit 30 cm Länge und 7 cm Breite",
-     "Ein Streifen mit 37 cm Länge und 7 cm Breite",
-     "Nichts, die beiden Quadrate füllen es ganz aus"
+     "Das große Quadrat ist genauso groß, denn beim Quadrat einer Summe darf man jeden Teil einzeln quadrieren.",
+     "Das große Quadrat ist kleiner, denn zwei einzelne Quadrate bedecken immer mehr Fläche als ein einziges.",
+     "Das große Quadrat ist größer: Es enthält außer den beiden kleinen Quadraten noch zwei Rechtecke 30 cm mal 7 cm.",
+     "Welches größer ist, hängt davon ab, wie man die beiden kleinen Quadrate hinlegt."
     ],
     "o": {
-     "index": 1
+     "index": 2
     },
-    "w": "Das große Quadrat hat die Seite 37 cm. Das Quadrat mit 30 cm liegt in einer Ecke, das mit 7 cm in der gegenüberliegenden Ecke. Frei bleiben zwei Rechtecke, jedes 30 cm lang und 7 cm breit. Das Kind irrt sich also um 2 · 30 · 7 = 420 cm²: 37 · 37 = 1 369, aber 30 · 30 + 7 · 7 = 949."
+    "w": "Das große Quadrat hat die Seite 37 cm. Legt man das Quadrat mit 30 cm in eine Ecke und das mit 7 cm in die gegenüberliegende Ecke, bleiben zwei Rechtecke 30 cm mal 7 cm frei. Das große Quadrat ist also um 2 · 30 · 7 = 420 cm² größer: 37 · 37 = 1 369, 30 · 30 + 7 · 7 = 949."
    }
   },
   {
@@ -546,7 +542,7 @@
      "beschreibung": "Gedacht, ungerade Zahlen seien keine Quadratzahlen; aber 7 · 7 = 49 ist ungerade (5 929 = 77 · 77)"
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "4 761",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -566,11 +562,11 @@
     "a": [
      "7 396",
      "5 929",
-     "6 727",
-     "4 761"
+     "4 761",
+     "6 727"
     ],
     "o": {
-     "index": 2
+     "index": 3
     },
     "w": "Die Endziffer einer Quadratzahl hängt nur von der Endziffer der Zahl ab, die quadriert wird: 0·0, 1·1, …, 9·9 enden auf 0, 1, 4, 9, 6, 5, 6, 9, 4, 1. Eine Quadratzahl endet also nie auf 2, 3, 7 oder 8. 6 727 endet auf 7 und ist keine Quadratzahl. Die anderen sind 86 · 86 = 7 396, 77 · 77 = 5 929 und 69 · 69 = 4 761."
    }
@@ -595,7 +591,7 @@
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Die Anzahl ist immer ungerade.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -627,13 +623,13 @@
      "text": "Zwischen zwei benachbarten Quadratzahlen liegen Zahlen, zum Beispiel zwischen 9 und 16 die Zahlen 10 bis 15. Welche Aussage über die Anzahl der Zahlen dazwischen (ohne die beiden Quadratzahlen) stimmt?"
     },
     "a": [
-     "Die Anzahl ist immer ungerade.",
      "Die Anzahl ist immer gerade.",
+     "Die Anzahl ist immer ungerade.",
      "Die Anzahl ist mal gerade, mal ungerade.",
      "Die Anzahl ist immer gleich."
     ],
     "o": {
-     "index": 1
+     "index": 0
     },
     "w": "Zwischen 1 und 4 liegen 2 Zahlen, zwischen 4 und 9 liegen 4, zwischen 9 und 16 liegen 6, zwischen 16 und 25 liegen 8. Allgemein: Von n · n bis (n + 1) · (n + 1) kommt eine Reihe mit n und eine Spalte mit n + 1 Plättchen dazu, das sind n + n + 1 Zahlen mehr. Ohne die obere Quadratzahl liegen dazwischen n + n Zahlen, also immer eine gerade Anzahl."
    }
@@ -644,58 +640,62 @@
    "lernkarte": "zehner",
    "pool": "test",
    "stufe": 3,
-   "typ": "parameter",
-   "form": "umkehren",
-   "antwortform": "zahl",
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "faktor_hochzahl_verrechnen",
-   "bauplan": "g",
+   "idee": "aussage_nullen_pruefen",
+   "bauplan": "f",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort ist eine ausgeschriebene Zahl gegeben und der Exponent gesucht; hier werden zwei Zehnerpotenz-Schreibweisen ohne Ausschreiben (12 Stellen) verglichen und eine Grenze (größer, nicht gleich) bestimmt.",
+   "abgrenzung": "Dieselbe Einsicht (die Nullen der Zahl vorn zählen mit), aber eine andere Leistung: Dort wird gezählt, hier wird eine allgemeine Aussage geprüft und mit einem Gegenbeispiel entschieden (immer – manchmal – nie).",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "antwort": 8,
-     "rechnung": "7 + 1",
+     "index": 0,
+     "antwort": "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur die Ziffern verglichen: 8 ist größer als 7"
+     "beschreibung": "Nicht nach einem Gegenbeispiel gesucht: Bei einer Zahl vorn, die auf 0 endet, kommen Nullen dazu"
     },
     {
-     "antwort": 7000,
-     "rechnung": "7 * 10 ** 3",
+     "index": 1,
+     "antwort": "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gleich groß statt größer gewählt: Mit 7 000 vorn sind beide Zahlen gleich"
+     "beschreibung": "Die 1 vor den Nullen von 10ⁿ als weitere Null gezählt"
     },
     {
-     "antwort": 701,
-     "rechnung": "7 * 10 ** 2 + 1",
+     "index": 3,
+     "antwort": "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Den Unterschied der Hochzahlen um eins zu klein genommen: zwei statt drei Nullen"
+     "beschreibung": "Eine erfundene Bedingung; die Größe von n spielt keine Rolle, nur die Endnullen von □"
     }
    ],
    "ersetzt_test": true,
-   "loesung_rechnung": "7 * 10 ** 3 + 1",
    "aufgabe": {
     "l": "zehner",
     "t": "zehner",
     "p": "test",
     "s": 3,
-    "g": "parameter",
-    "y": "zahl",
+    "g": "begruenden",
+    "y": "auswahl",
     "f": {
-     "text": "Welche kleinste natürliche Zahl □ macht die Zahl □ · 10⁸ größer als 7 · 10¹¹ (also nicht nur gleich groß)?"
+     "text": "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine natürliche Zahl, mindestens 1, für n eine nichtnegative ganze Zahl. Welche Antwort auf Lenas Aussage stimmt?"
     },
+    "a": [
+     "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
+     "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
+     "Das stimmt nicht immer: Endet □ selbst auf 0, endet die Zahl auf mehr als n Nullen.",
+     "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □."
+    ],
     "o": {
-     "wert": 7001
+     "index": 2
     },
-    "c": "7 * 10 ** 3 + 1",
-    "w": "7 · 10¹¹ = 7 · 10³ · 10⁸ = 7 000 · 10⁸, denn drei Nullen der Zehnerpotenz kann man an die 7 hängen. □ · 10⁸ ist größer als 7 000 · 10⁸, wenn □ größer als 7 000 ist. Die kleinste solche Zahl ist 7 001. Mit □ = 7 000 sind beide Zahlen gleich groß."
+    "w": "10ⁿ ist eine 1 mit n Nullen, also endet □ · 10ⁿ auf die Endnullen von □ und dahinter n weitere Nullen. Hat □ keine Endnull (zum Beispiel 3), stimmt Lenas Satz; endet □ selbst auf 0 (zum Beispiel 50), sind es mehr als n Nullen: 50 · 10³ = 50 000. Also stimmt der Satz nicht immer."
    }
   },
   {
@@ -770,21 +770,21 @@
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Sie wird 1 000-mal so groß.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Für jeden der drei Teile einen Faktor 10 gerechnet: 10 · 10 · 10"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Sie wird um 3 größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die drei zusätzlichen Einsen der Hochzahlen zur Zahl addiert"
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Sie wird um 30 größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -802,13 +802,13 @@
      "text": "Die Zahl 7 · 10⁹ + 5 · 10⁶ + 3 · 10² wird verändert: In jedem der drei Teile wird die Hochzahl um 1 größer. Was geschieht mit der Zahl?"
     },
     "a": [
+     "Sie wird 10-mal so groß.",
      "Sie wird 1 000-mal so groß.",
      "Sie wird um 3 größer.",
-     "Sie wird um 30 größer.",
-     "Sie wird 10-mal so groß."
+     "Sie wird um 30 größer."
     ],
     "o": {
-     "index": 3
+     "index": 0
     },
     "w": "Eine Hochzahl mehr heißt ein Faktor 10 mehr: 7 · 10¹⁰ ist das Zehnfache von 7 · 10⁹, ebenso bei den anderen Teilen. Wird jeder Teil einer Summe zehnmal so groß, wird die ganze Summe zehnmal so groß. Jede Ziffer rückt eine Stelle nach links: aus 7 005 000 300 wird 70 050 003 000."
    }
@@ -818,62 +818,58 @@
    "thema": "zahlen.potenzen_basis",
    "lernkarte": "zehner",
    "pool": "sicherung",
-   "stufe": 2,
-   "typ": "darstellung",
-   "form": "bruecke",
-   "antwortform": "auswahl",
+   "stufe": 3,
+   "typ": "parameter",
+   "form": "umkehren",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "stellenwert_buendeln",
+   "idee": "faktor_hochzahl_verrechnen",
    "bauplan": "g",
    "schema": "ja",
    "alt_kennung": null,
-   "abgrenzung": "Ähnliche Rechnung (Summe von Stufenzahlen ausschreiben), aber andere Frage: Vergleich mit der nächsten Zehnerpotenz und Fehlvorstellung „lauter Neuner = nächste Stufe“. Weil Ausrechnen genügt, zähle ich die Aufgabe als Schema.",
+   "abgrenzung": "Dort ist eine ausgeschriebene Zahl gegeben und der Exponent gesucht; hier werden zwei Zehnerpotenz-Schreibweisen ohne Ausschreiben (12 Stellen) verglichen und eine Grenze (größer, nicht gleich) bestimmt.",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "10⁶ ist um 1 größer.",
+     "antwort": 8,
+     "rechnung": "7 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, die Neuner füllen alle Stellen bis zur Einerstelle: 999 999"
+     "beschreibung": "Nur die Ziffern verglichen: 8 ist größer als 7"
     },
     {
-     "index": 2,
-     "antwort": "Sie sind gleich groß.",
+     "antwort": 7000,
+     "rechnung": "7 * 10 ** 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, drei Neuner ergeben wie beim Bündeln schon die nächste Stufe"
+     "beschreibung": "Gleich groß statt größer gewählt: Mit 7 000 vorn sind beide Zahlen gleich"
     },
     {
-     "index": 3,
-     "antwort": "Die Summe ist größer als 10⁶.",
+     "antwort": 701,
+     "rechnung": "7 * 10 ** 2 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, eine Summe aus drei großen Teilen sei größer als eine einzelne Zehnerpotenz"
+     "beschreibung": "Den Unterschied der Hochzahlen um eins zu klein genommen: zwei statt drei Nullen"
     }
    ],
+   "loesung_rechnung": "7 * 10 ** 3 + 1",
    "aufgabe": {
     "l": "zehner",
     "t": "zehner",
     "p": "sicherung",
-    "s": 2,
-    "g": "darstellung",
-    "y": "auswahl",
+    "s": 3,
+    "g": "parameter",
+    "y": "zahl",
     "f": {
-     "text": "Vergleiche die Zahl 9 · 10⁵ + 9 · 10⁴ + 9 · 10³ mit 10⁶. Welche Aussage stimmt?"
+     "text": "Welche kleinste natürliche Zahl □ macht die Zahl □ · 10⁸ größer als 7 · 10¹¹ (also nicht nur gleich groß)?"
     },
-    "a": [
-     "10⁶ ist um 1 größer.",
-     "10⁶ ist um 1 000 größer.",
-     "Sie sind gleich groß.",
-     "Die Summe ist größer als 10⁶."
-    ],
     "o": {
-     "index": 1
+     "wert": 7001
     },
-    "w": "9 · 10⁵ + 9 · 10⁴ + 9 · 10³ = 900 000 + 90 000 + 9 000 = 999 000. Bis 10⁶ = 1 000 000 fehlen noch 1 000. Erst mit 9 · 10² + 9 · 10 + 9 · 1 dazu käme man auf 999 999, und mit 1 mehr auf 10⁶."
+    "c": "7 * 10 ** 3 + 1",
+    "w": "7 · 10¹¹ = 7 · 10³ · 10⁸ = 7 000 · 10⁸, denn drei Nullen der Zehnerpotenz kann man an die 7 hängen. □ · 10⁸ ist größer als 7 000 · 10⁸, wenn □ größer als 7 000 ist. Die kleinste solche Zahl ist 7 001. Mit □ = 7 000 sind beide Zahlen gleich groß."
    }
   },
   {
@@ -881,62 +877,58 @@
    "thema": "zahlen.potenzen_basis",
    "lernkarte": "zehner",
    "pool": "sicherung",
-   "stufe": 3,
-   "typ": "begruenden",
-   "form": null,
-   "antwortform": "auswahl",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "aussage_nullen_pruefen",
-   "bauplan": "f",
+   "idee": "stellenwert_buendeln",
+   "bauplan": "e",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dieselbe Einsicht (die Nullen der Zahl vorn zählen mit), aber eine andere Leistung: Dort wird gezählt, hier wird eine allgemeine Aussage geprüft und mit einem Gegenbeispiel entschieden (immer – manchmal – nie).",
+   "abgrenzung": "Dort wird eine Summe von Stufenzahlen ausgeschrieben; hier gilt die Aussage für jede Zahl aus lauter Neunern (Übertrag bis zur nächsten Zehnerpotenz). Ersetzt 9 · 10⁵ + 9 · 10⁴ + 9 · 10³ gegen 10⁶ (zweite Schema-Aufgabe nach Urteil 1237).",
    "regel": "rr.potenz",
    "regel_name": "Potenzen",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
+     "antwort": 9,
+     "rechnung": "9",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nicht nach einem Gegenbeispiel gesucht: Bei einer Zahl vorn, die auf 0 endet, kommen Nullen dazu"
+     "beschreibung": "Nur auf die letzte Ziffer 9 geschaut"
     },
     {
-     "index": 1,
-     "antwort": "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
+     "antwort": 10,
+     "rechnung": "10",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die 1 vor den Nullen von 10ⁿ als weitere Null gezählt"
+     "beschreibung": "Eine Null zu viel: an 10 statt an 1 gedacht"
     },
     {
-     "index": 2,
-     "antwort": "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □.",
+     "antwort": 11,
+     "rechnung": "10 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Eine erfundene Bedingung; die Größe von n spielt keine Rolle, nur die Endnullen von □"
+     "beschreibung": "Eine Null zu viel und dazu noch die 1 gerechnet: 10 + 1"
     }
    ],
+   "loesung_rechnung": "1",
    "aufgabe": {
     "l": "zehner",
     "t": "zehner",
     "p": "sicherung",
-    "s": 3,
-    "g": "begruenden",
-    "y": "auswahl",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
     "f": {
-     "text": "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine natürliche Zahl, mindestens 1. Welche Antwort auf Lenas Aussage stimmt?"
+     "text": "Eine natürliche Zahl hat n Stellen und besteht nur aus Neunern, zum Beispiel 99 oder 9 999. Um wie viel ist sie kleiner als 10ⁿ – für jede solche Zahl?"
     },
-    "a": [
-     "Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.",
-     "Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.",
-     "Lena hat nur recht, wenn die Hochzahl n größer ist als die Zahl □.",
-     "Das stimmt nicht immer: Endet □ selbst auf 0, endet die Zahl auf mehr als n Nullen."
-    ],
     "o": {
-     "index": 3
+     "wert": 1
     },
-    "w": "10ⁿ ist eine 1 mit n Nullen, also endet □ · 10ⁿ auf die Endnullen von □ und dahinter n weitere Nullen. Hat □ keine Endnull (zum Beispiel 3), stimmt Lenas Satz; endet □ selbst auf 0 (zum Beispiel 50), sind es mehr als n Nullen: 50 · 10³ = 50 000. Also stimmt der Satz nicht immer."
+    "c": "1",
+    "w": "Addiert man zu einer Zahl aus lauter Neunern 1, entsteht an jeder Stelle ein Übertrag: 99 + 1 = 100, 9 999 + 1 = 10 000. Das Ergebnis ist eine 1 mit n Nullen, also 10ⁿ. Die Zahl aus n Neunern ist darum immer um 1 kleiner als 10ⁿ."
    }
   },
   {
@@ -966,14 +958,14 @@
      "beschreibung": "Nur auf die ersten Stunden geschaut; nach 7 Stunden bekommt B in jeder Stunde mehr als 100 dazu"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "A und B wechseln sich immer wieder mit der Führung ab.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nicht gesehen, dass B danach jede Stunde um viel mehr als 100 wächst"
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "B kann A nicht einholen, kommt aber immer näher heran.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -993,12 +985,12 @@
     },
     "a": [
      "A bleibt immer vorn, weil bei A jede Stunde mehr dazukommt als bei B.",
+     "B überholt A irgendwann, und A kann danach nicht mehr aufholen.",
      "A und B wechseln sich immer wieder mit der Führung ab.",
-     "B kann A nicht einholen, kommt aber immer näher heran.",
-     "B überholt A irgendwann, und A kann danach nicht mehr aufholen."
+     "B kann A nicht einholen, kommt aber immer näher heran."
     ],
     "o": {
-     "index": 3
+     "index": 1
     },
     "w": "Am Anfang ist A weit vorn. B wächst aber jede Stunde um so viel, wie es gerade hat. Sobald B mehr als 100 Bakterien hat (nach 7 Stunden sind es 128), wächst B in jeder Stunde mehr als A. Nach 10 Stunden hat A 1 100 und B 1 024, nach 11 Stunden hat A 1 200 und B 2 048: B ist vorn. Danach wächst B jede Stunde um mehr als 2 000, A nur um 100, also kann A nicht wieder aufholen."
    }
@@ -1089,14 +1081,14 @@
      "beschreibung": "Startzahl und Faktor vertauscht: 2 · 3⁵"
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Ein Stapel hat am Anfang 3 Blätter. Er bekommt 5-mal hintereinander 2 Blätter dazu.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Verdoppeln als Dazulegen gedeutet: 3 + 5 · 2"
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Ein Stapel hat am Anfang 5 Blätter. Er wird 3-mal hintereinander verdoppelt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
@@ -1115,12 +1107,12 @@
     },
     "a": [
      "Ein Stapel hat am Anfang 2 Blätter. Er wird 5-mal hintereinander verdreifacht.",
-     "Ein Stapel hat am Anfang 3 Blätter. Er wird 5-mal hintereinander verdoppelt.",
      "Ein Stapel hat am Anfang 3 Blätter. Er bekommt 5-mal hintereinander 2 Blätter dazu.",
-     "Ein Stapel hat am Anfang 5 Blätter. Er wird 3-mal hintereinander verdoppelt."
+     "Ein Stapel hat am Anfang 5 Blätter. Er wird 3-mal hintereinander verdoppelt.",
+     "Ein Stapel hat am Anfang 3 Blätter. Er wird 5-mal hintereinander verdoppelt."
     ],
     "o": {
-     "index": 1
+     "index": 3
     },
     "w": "In 3 · 2⁵ ist 3 die Startzahl und 2⁵ heißt: 5-mal hintereinander mal 2, also 5-mal verdoppeln. Das ergibt 3 · 32 = 96 Blätter. Die anderen Geschichten gehören zu 2 · 3⁵ = 486, zu 3 + 5 · 2 = 13 und zu 5 · 2³ = 40."
    }

@@ -42,23 +42,22 @@ neu(T, "schreibweise", "test", "begruenden", W(
     "Fast immer: Bei 2² ist das Produkt gleich groß, sonst ist die Potenz größer.",
     [("Immer: Bei einer Potenz wird mehr malgenommen als bei Basis mal Hochzahl.", "Nicht geprüft, ob es eine Ausnahme gibt; bei 2² = 4 = 2 · 2 sind beide gleich", 2 ** 2 == 2 * 2),
      ("Nie: Die Potenz und das Produkt aus Basis und Hochzahl sind gleich groß.", "Potenz mit Basis mal Hochzahl gleichgesetzt; aber 2³ = 8 und 2 · 3 = 6", 2 ** 3 != 2 * 3),
-     ("Bei kleinen Zahlen nicht: Bei 2³ und 3² ist das Produkt größer.", "Falsch gerechnet: 2³ = 8 ist größer als 2 · 3 = 6, 3² = 9 ist größer als 3 · 2 = 6", 2 ** 3 > 2 * 3 and 3 ** 2 > 3 * 2)],
+     ("Umgekehrt: Das Produkt aus Basis und Hochzahl ist immer größer als die Potenz.", "Potenz und Produkt verwechselt; schon 2³ = 8 ist größer als 2 · 3 = 6", 2 ** 3 > 2 * 3)],
     "Probiere kleine Zahlen: 2² = 4 und 2 · 2 = 4, hier sind beide gleich. 2³ = 8 und 2 · 3 = 6, 3² = 9 und 3 · 2 = 6: Hier ist die Potenz größer. "
     "Wird Basis oder Hochzahl noch größer, wächst die Potenz viel schneller als das Produkt: Jeder weitere Faktor (mindestens 2) verdoppelt die Potenz mindestens, während das Produkt nur um die Basis wächst. Also stimmt Leas Satz fast immer, nur 2² ist eine Ausnahme.",
     2 ** 2 == 2 * 2 and all(a ** b > a * b for a in range(2, 12) for b in range(2, 12) if (a, b) != (2, 2))), regel=P, idee="potenz_gegen_produkt", bauplan="f", schema=False, alt=None,
     bestand="themen berechnen „Jemand rechnet 7² = 14. Was ist falsch?“ (und 9² = 18, 5³ = 15)",
     unterschied="Dort wird ein einzelner Fehler (Basis mal Hochzahl) benannt; hier wird eine allgemeine Aussage über Potenz und Produkt geprüft und die einzige Ausnahme gefunden.")
-neu(T, "schreibweise", "sicherung", "darstellung", W(
-    "Zu welcher Geschichte passt die Rechnung 4³?",
-    "In 4 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4 Stifte. Wie viele Stifte sind es?",
-    [("In 3 Kisten stehen je 4 Schachteln, in jeder Schachtel liegen 4 Stifte. Wie viele Stifte sind es?", "Die Hochzahl 3 als Anzahl der Kisten gelesen: 3 · 4 · 4", 3 * 4 * 4 != 4 ** 3),
-     ("In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegen 3 Stifte. Wie viele Stifte sind es?", "Basis und Hochzahl vermischt: 4 · 3 · 3", 4 * 3 * 3 != 4 ** 3),
-     ("In 4 Kisten stehen je 3 Schachteln, in jeder Schachtel liegt 1 Stift. Wie viele Stifte sind es?", "Basis mal Hochzahl gerechnet: 4 · 3 = 12", 4 * 3 * 1 != 4 ** 3)],
-    "4³ = 4 · 4 · 4: Die 4 steht dreimal als Faktor da. Das passt zu 4 Kisten mit je 4 Schachteln mit je 4 Stiften, also 4 · 4 · 4 = 64 Stifte. "
-    "Die anderen Geschichten gehören zu 3 · 4 · 4 = 48, 4 · 3 · 3 = 36 und 4 · 3 · 1 = 12.",
-    4 * 4 * 4 == 4 ** 3 == 64), form="bruecke", regel=P, idee="situation_potenz", bauplan="d", schema=True, alt=None,
-    bestand="themen sach „Ein Karton enthält 10 Packungen. In jeder Packung sind 10 Beutel mit je 10 Bonbons. Wie viele Bonbons?“",
-    unterschied="Dort wird eine Geschichte ausgerechnet; hier wird zu einer Potenz die passende Geschichte unter Geschichten mit vertauschten Rollen von Basis und Hochzahl gewählt. Im Kern das Format „Term ↔ Text“, darum als Schema gezählt.")
+neu(T, "schreibweise", "sicherung", "darstellung", Z(
+    "Bei einer Potenz mit der Hochzahl 3 wird die Basis verdoppelt, die Hochzahl bleibt 3. Die Basis ist eine beliebige natürliche Zahl, mindestens 1. Wievielmal so groß wird der Wert der Potenz?",
+    8, "2 * 2 * 2", lambda: (2 * 5) ** 3 // 5 ** 3,
+    "Die Potenz ist ein Produkt aus drei gleichen Faktoren: Basis · Basis · Basis. Wird die Basis verdoppelt, wird jeder der drei Faktoren doppelt so groß. "
+    "Das macht 2 · 2 · 2 = 8-mal so viel, egal wie groß die Basis ist. Beispiel: 5³ = 125 und 10³ = 1 000 = 8 · 125.",
+    [(2, "Gedacht, eine doppelte Basis gebe einen doppelten Wert", "2"),
+     (6, "Die Verdopplung mit der Hochzahl 3 malgenommen: 2 · 3", "2 * 3"),
+     (9, "Die Hochzahl 3 quadriert statt die 2 dreimal genommen: 3 · 3", "3 * 3")]), form="bruecke", regel=P, idee="basis_verdoppeln", bauplan="e", schema=False, alt=None,
+    bestand="themen schreibweise „Was bedeutet 5⁴?“; themen sach „Ein Würfel hat die Kantenlänge 8 cm …“",
+    unterschied="Dort wird eine Potenz gelesen oder ausgerechnet; hier wird für eine beliebige Basis die Wirkung einer Verdopplung bestimmt (jeder Faktor doppelt). Ersetzt die Geschichte zu 4³ (Bestandsformat, zweite Schema-Aufgabe nach Urteil 1237).")
 # ═════════ quadrat ═════════
 neu(T, "quadrat", "test", "rueckwaerts", Z(
     "Ein Quadrat ist aus gleich großen quadratischen Plättchen gelegt. Rundherum wird ein Rand gelegt, ein Plättchen breit, sodass wieder ein Quadrat entsteht. Für den Rand braucht man genau 44 Plättchen. Aus wie vielen Plättchen bestand das Quadrat vorher?",
@@ -81,17 +80,16 @@ neu(T, "quadrat", "korrektur", "darstellung", Z(
     bestand="themen quadrat „Ein quadratisches Muster hat 15 Felder je Seite. Wie viele Felder hat es insgesamt?“; rollend-5 „Ein Quadrat hat die Fläche 196 cm². Wie lang ist eine Seite?“",
     unterschied="Dort wird aus der Seite die Fläche (oder umgekehrt) ausgerechnet; hier ist die Seite keine natürliche Zahl, die Wirkung der Verdreifachung muss am Bild der neun Teilquadrate erkannt werden.")
 neu(T, "quadrat", "korrektur", "darstellung", W(
-    "Ein Kind sagt: „Ein Quadrat mit der Seitenlänge 30 cm + 7 cm ist so groß wie ein Quadrat mit 30 cm Seitenlänge und eines mit 7 cm Seitenlänge zusammen.“ "
-    "Zeichne das große Quadrat und lege die beiden kleinen Quadrate in zwei gegenüberliegende Ecken. Was bleibt im großen Quadrat noch frei?",
-    "Zwei Rechtecke mit 30 cm Länge und 7 cm Breite",
-    [("Zwei Quadrate mit je 7 cm Seitenlänge", "Gedacht, neben dem großen Teil bleibe zweimal das kleine Quadrat frei; frei sind aber zwei Rechtecke 30 cm mal 7 cm", 2 * 7 * 7 != 2 * 30 * 7),
-     ("Ein Streifen mit 37 cm Länge und 7 cm Breite", "Einen durchgehenden Streifen angenommen; die freien Flächen sind aber zwei Rechtecke 30 cm mal 7 cm", 37 * 7 != 2 * 30 * 7),
-     ("Nichts, die beiden Quadrate füllen es ganz aus", "Wie das Kind gedacht, das Quadrat einer Summe sei die Summe der Quadrate", 37 * 37 != 30 * 30 + 7 * 7)],
-    "Das große Quadrat hat die Seite 37 cm. Das Quadrat mit 30 cm liegt in einer Ecke, das mit 7 cm in der gegenüberliegenden Ecke. Frei bleiben zwei Rechtecke, jedes 30 cm lang und 7 cm breit. "
-    "Das Kind irrt sich also um 2 · 30 · 7 = 420 cm²: 37 · 37 = 1 369, aber 30 · 30 + 7 · 7 = 949.",
-    37 * 37 - 30 * 30 - 7 * 7 == 2 * 30 * 7), form="bruecke", regel=P, idee="quadrat_einer_summe_zerlegen", bauplan="d", schema=False, alt=None,
+    "Ein Kind sagt: „Ein Quadrat mit der Seitenlänge 30 cm + 7 cm ist genauso groß wie ein Quadrat mit 30 cm Seitenlänge und ein Quadrat mit 7 cm Seitenlänge zusammen.“ Welche Aussage über diese Behauptung stimmt?",
+    "Das große Quadrat ist größer: Es enthält außer den beiden kleinen Quadraten noch zwei Rechtecke 30 cm mal 7 cm.",
+    [("Das große Quadrat ist genauso groß, denn beim Quadrat einer Summe darf man jeden Teil einzeln quadrieren.", "Wie das Kind gedacht, das Quadrat einer Summe sei die Summe der Quadrate", 37 * 37 != 30 * 30 + 7 * 7),
+     ("Das große Quadrat ist kleiner, denn zwei einzelne Quadrate bedecken immer mehr Fläche als ein einziges.", "Gedacht, zwei Flächen zusammen seien immer mehr als eine", 37 * 37 > 30 * 30 + 7 * 7),
+     ("Welches größer ist, hängt davon ab, wie man die beiden kleinen Quadrate hinlegt.", "Nicht gesehen, dass Flächen beim Verschieben gleich bleiben", 37 * 37 - 30 * 30 - 7 * 7 == 2 * 30 * 7)],
+    "Das große Quadrat hat die Seite 37 cm. Legt man das Quadrat mit 30 cm in eine Ecke und das mit 7 cm in die gegenüberliegende Ecke, bleiben zwei Rechtecke 30 cm mal 7 cm frei. "
+    "Das große Quadrat ist also um 2 · 30 · 7 = 420 cm² größer: 37 · 37 = 1 369, 30 · 30 + 7 · 7 = 949.",
+    37 * 37 - 30 * 30 - 7 * 7 == 2 * 30 * 7), form="bruecke", regel=P, idee="quadrat_einer_summe_zerlegen", bauplan="a", schema=False, alt=None,
     bestand="themen quadrat „Berechne 20² − 2²“; themen berechnen „Berechne (2 + 3)² − (2² + 3²)“",
-    unterschied="Dort wird der Unterschied ausgerechnet; hier wird am Flächenbild gedeutet, welche Teile beim Quadrat einer Summe fehlen, ohne zu rechnen.")
+    unterschied="Dort wird der Unterschied ausgerechnet; hier wird eine Behauptung über das Quadrat einer Summe beurteilt, ohne dass der Text ein Zeichnen oder Legen vorschreibt (Urteil 1237).")
 neu(T, "quadrat", "sicherung", "darstellung", W(
     "Genau eine der vier Zahlen ist keine Quadratzahl. Welche?",
     "6 727",
@@ -115,14 +113,14 @@ neu(T, "quadrat", "sicherung", "begruenden", W(
     bestand="themen quadrat „Berechne 15² − 14²“; „Zwei Quadratzahlen, die direkt aufeinander folgen, unterscheiden sich um 31“",
     unterschied="Dort wird ein Unterschied ausgerechnet oder rückwärts gesucht; hier wird eine allgemeine Aussage über alle Nachbarquadrate geprüft (immer – manchmal – nie).")
 # ═════════ zehner ═════════
-neu(T, "zehner", "test", "parameter", Z(
+neu(T, "zehner", "sicherung", "parameter", Z(
     "Welche kleinste natürliche Zahl □ macht die Zahl □ · 10⁸ größer als 7 · 10¹¹ (also nicht nur gleich groß)?",
     7001, "7 * 10 ** 3 + 1", lambda: next(x for x in range(1, 10 ** 5) if x * 10 ** 8 > 7 * 10 ** 11),
     "7 · 10¹¹ = 7 · 10³ · 10⁸ = 7 000 · 10⁸, denn drei Nullen der Zehnerpotenz kann man an die 7 hängen. □ · 10⁸ ist größer als 7 000 · 10⁸, wenn □ größer als 7 000 ist. "
     "Die kleinste solche Zahl ist 7 001. Mit □ = 7 000 sind beide Zahlen gleich groß.",
     [(8, "Nur die Ziffern verglichen: 8 ist größer als 7", "7 + 1"),
      (7000, "Gleich groß statt größer gewählt: Mit 7 000 vorn sind beide Zahlen gleich", "7 * 10 ** 3"),
-     (701, "Den Unterschied der Hochzahlen um eins zu klein genommen: zwei statt drei Nullen", "7 * 10 ** 2 + 1")]), form="umkehren", regel=P, idee="faktor_hochzahl_verrechnen", bauplan="g", schema=False, alt=None,
+     (701, "Den Unterschied der Hochzahlen um eins zu klein genommen: zwei statt drei Nullen", "7 * 10 ** 2 + 1")]), form="umkehren", regel=P, idee="faktor_hochzahl_verrechnen", bauplan="g", schema=True, alt=None,
     bestand="themen zehner „Für welchen Exponenten n gilt 25 · 10ⁿ = 2 500 000?“; „4 300 000 = 43 · 10 hoch … Welcher Exponent passt?“",
     unterschied="Dort ist eine ausgeschriebene Zahl gegeben und der Exponent gesucht; hier werden zwei Zehnerpotenz-Schreibweisen ohne Ausschreiben (12 Stellen) verglichen und eine Grenze (größer, nicht gleich) bestimmt.")
 neu(T, "zehner", "korrektur", "darstellung", Z(
@@ -145,18 +143,18 @@ neu(T, "zehner", "korrektur", "darstellung", W(
     10 ** 10 * 7 + 5 * 10 ** 7 + 3 * 10 ** 3 == 10 * (7 * 10 ** 9 + 5 * 10 ** 6 + 3 * 10 ** 2)), form="bruecke", regel=P, idee="hochzahl_in_summe", bauplan="e", schema=False, alt=None,
     bestand="themen zehner „Schreibe 3 · 10⁵ + 4 · 10³ als Zahl“; „Schreibe als Zahl: 2 · 10⁶ + 7 · 10⁴ + 5 · 10“",
     unterschied="Dort wird eine solche Summe ausgeschrieben; hier wird die Wirkung einer Änderung aller Hochzahlen auf die ganze Zahl beurteilt.")
-neu(T, "zehner", "sicherung", "darstellung", W(
-    "Vergleiche die Zahl 9 · 10⁵ + 9 · 10⁴ + 9 · 10³ mit 10⁶. Welche Aussage stimmt?",
-    "10⁶ ist um 1 000 größer.",
-    [("10⁶ ist um 1 größer.", "Gedacht, die Neuner füllen alle Stellen bis zur Einerstelle: 999 999", 10 ** 6 - (9 * 10 ** 5 + 9 * 10 ** 4 + 9 * 10 ** 3) != 1),
-     ("Sie sind gleich groß.", "Gedacht, drei Neuner ergeben wie beim Bündeln schon die nächste Stufe", 10 ** 6 != 9 * 10 ** 5 + 9 * 10 ** 4 + 9 * 10 ** 3),
-     ("Die Summe ist größer als 10⁶.", "Gedacht, eine Summe aus drei großen Teilen sei größer als eine einzelne Zehnerpotenz", 9 * 10 ** 5 + 9 * 10 ** 4 + 9 * 10 ** 3 < 10 ** 6)],
-    "9 · 10⁵ + 9 · 10⁴ + 9 · 10³ = 900 000 + 90 000 + 9 000 = 999 000. Bis 10⁶ = 1 000 000 fehlen noch 1 000. Erst mit 9 · 10² + 9 · 10 + 9 · 1 dazu käme man auf 999 999, und mit 1 mehr auf 10⁶.",
-    10 ** 6 - (9 * 10 ** 5 + 9 * 10 ** 4 + 9 * 10 ** 3) == 1000), form="bruecke", regel=P, idee="stellenwert_buendeln", bauplan="g", schema=True, alt=None,
-    bestand="themen zehner „Schreibe 6 · 10⁵ + 3 · 10² + 8 als Zahl und runde sie auf Tausender“",
-    unterschied="Ähnliche Rechnung (Summe von Stufenzahlen ausschreiben), aber andere Frage: Vergleich mit der nächsten Zehnerpotenz und Fehlvorstellung „lauter Neuner = nächste Stufe“. Weil Ausrechnen genügt, zähle ich die Aufgabe als Schema.")
-neu(T, "zehner", "sicherung", "begruenden", W(
-    "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine natürliche Zahl, mindestens 1. Welche Antwort auf Lenas Aussage stimmt?",
+neu(T, "zehner", "sicherung", "darstellung", Z(
+    "Eine natürliche Zahl hat n Stellen und besteht nur aus Neunern, zum Beispiel 99 oder 9 999. Um wie viel ist sie kleiner als 10ⁿ – für jede solche Zahl?",
+    1, "1", lambda: 10 ** 7 - int("9" * 7),
+    "Addiert man zu einer Zahl aus lauter Neunern 1, entsteht an jeder Stelle ein Übertrag: 99 + 1 = 100, 9 999 + 1 = 10 000. Das Ergebnis ist eine 1 mit n Nullen, also 10ⁿ. "
+    "Die Zahl aus n Neunern ist darum immer um 1 kleiner als 10ⁿ.",
+    [(9, "Nur auf die letzte Ziffer 9 geschaut", "9"),
+     (10, "Eine Null zu viel: an 10 statt an 1 gedacht", "10"),
+     (11, "Eine Null zu viel und dazu noch die 1 gerechnet: 10 + 1", "10 + 1")]), form="bruecke", regel=P, idee="stellenwert_buendeln", bauplan="e", schema=False, alt=None,
+    bestand="themen zehner „Schreibe 6 · 10⁵ + 3 · 10² + 8 als Zahl …“",
+    unterschied="Dort wird eine Summe von Stufenzahlen ausgeschrieben; hier gilt die Aussage für jede Zahl aus lauter Neunern (Übertrag bis zur nächsten Zehnerpotenz). Ersetzt 9 · 10⁵ + 9 · 10⁴ + 9 · 10³ gegen 10⁶ (zweite Schema-Aufgabe nach Urteil 1237).")
+neu(T, "zehner", "test", "begruenden", W(
+    "Lena sagt: „Schreibt man eine Zahl der Form □ · 10ⁿ aus, endet sie auf genau n Nullen.“ Für □ steht eine natürliche Zahl, mindestens 1, für n eine nichtnegative ganze Zahl. Welche Antwort auf Lenas Aussage stimmt?",
     "Das stimmt nicht immer: Endet □ selbst auf 0, endet die Zahl auf mehr als n Nullen.",
     [("Immer: Die Hochzahl n zählt die Nullen am Ende, die Zahl vorn spielt keine Rolle.", "Nicht nach einem Gegenbeispiel gesucht: Bei einer Zahl vorn, die auf 0 endet, kommen Nullen dazu", str(50 * 10 ** 3).endswith("0000")),
      ("Nie: Die ausgeschriebene Zahl endet immer auf genau n + 1 Nullen.", "Die 1 vor den Nullen von 10ⁿ als weitere Null gezählt", str(3 * 10 ** 2) == "300"),

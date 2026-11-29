@@ -199,7 +199,7 @@ assert len(_d33) == 1
 pruefe('VT2-033', _d33.pop())
 # minusklammer
 pruefe('VT2-034', [a for a in range(1, 60) if all((40 - (3*x - a)) - (40 - 3*x - a) == 18 for x in range(-5, 6))][0])
-_f35 = lambda a: 4*a - (3 - 2*a) + (a - 1)
+_f35 = lambda x: 12 + (2*x - 1) - (-3*x + 4)
 pruefe('VT2-035', [2, _f35(1) - _f35(0), _f35(0)])
 waehle('VT2-036', lambda m: m.startswith('Mia hat recht') and all(50 - (x - 3) == 53 - x != 50 - x - 3 for x in range(0, 50)))
 def _T37(n, x): return x - 1 if n == 1 else x - _T37(n - 1, x)
@@ -281,12 +281,13 @@ waehle('VT2-104', lambda m: m.startswith('Die gerundete Zahl von a ist nie grö�
 pruefe('VT2-105', [min(n // 3 for n in range(1, 100) if rund(n, 10) == 30), max(n // 3 for n in range(1, 100) if rund(n, 10) == 30)])
 pruefe('VT2-106', [max(n for n in range(1, 100) if n * 36 <= 1000), min(n for n in range(1, 100) if n * 36 >= 1000)])
 waehle('VT2-107', lambda m: m.startswith('Beide sind richtig gerundet') and rund(22817, 1000) == 23000 and rund(22817, 10000) == 20000)
-_ok108 = all(a2 * b2 > a * b for a in range(11, 60) for b in range(11, 60) if a % 10 and b % 10 for a2, b2 in [(-(-a // 10) * 10, -(-b // 10) * 10)])
-_tom = {(a // 10 * 10) * (-(-b // 10) * 10) > a * b for a in range(11, 60) for b in range(11, 60) if a % 10 and b % 10}
-waehle('VT2-108', lambda m: m.startswith('Leas Schätzung ist zu groß, denn') and _ok108 and _tom == {True, False})
-_z109 = (3460, 3420, 3440, 3470)
-waehle('VT2-109', lambda m: m.startswith('Jede Zahl wurde um 420 bis 470') and sum(_z109) == 13790 and sum(rund(z, 1000) for z in _z109) == 12000
-       and {z - rund(z, 1000) for z in _z109} <= set(range(420, 471)) and rund(sum(_z109), 1000) != sum(_z109))
+_paare = [(a, b) for a in range(11, 100) for b in range(11, 100) if a % 10 and b % 10]
+_tom = {rund(a, 10) * rund(b, 10) > a * b for a, b in _paare if (rund(a, 10) > a) != (rund(b, 10) > b)}
+_lea = {rund(a, 10) * rund(b, 10) > a * b for a, b in _paare if rund(a, 10) > a and rund(b, 10) > b}
+waehle('VT2-108', lambda m: m.startswith('Das lässt sich nicht sagen, denn je nach Zahlen') and _lea == {True} and _tom == {True, False})
+_A109 = [n for n in range(1, 1000) if rund(n, 100) == 300]; _B109 = [n for n in range(1, 1000) if rund(n, 10) == 280]
+waehle('VT2-109', lambda m: m.startswith('Das lässt sich nicht sagen, denn A kann') and (min(_A109), max(_A109), min(_B109), max(_B109)) == (250, 349, 275, 284)
+       and any(a > b for a in _A109 for b in _B109) and any(a < b for a in _A109 for b in _B109))
 # roemisch_schreiben
 def _add(n):
     s = 0
@@ -298,7 +299,7 @@ assert len(_best) == 1
 _sp110 = {n: _add(n) - len(roem(n)) for n in range(10, 100)}
 pruefe('VT2-110', [n for n in _sp110 if _sp110[n] == 5])
 waehle('VT2-111', lambda m: roem(roem_wert(m)) != m)
-waehle('VT2-112', lambda m: m.startswith('Ben irrt sich') and len(roem(15)) < len(roem(14)) == 3 and any(len(roem(n + 1)) < len(roem(n)) for n in range(1, 9)))
+waehle('VT2-112', lambda m: m.startswith('Ben irrt sich') and len(roem(4)) < len(roem(3)) == 3 and len(roem(5)) < len(roem(4)) and len(roem(9)) < len(roem(8)) and len(roem(10)) < len(roem(9)) and any(len(roem(n + 1)) < len(roem(n)) for n in range(1, 9)))
 pruefe('VT2-113', max(n for n in range(1, 6000) if 'MMMM' not in roem(n)))
 pruefe('VT2-114', min(n for n in range(1, 200) if len(roem(n)) == 6))
 # dualsystem

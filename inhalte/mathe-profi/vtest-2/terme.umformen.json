@@ -369,19 +369,19 @@
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "rr.minusklammer",
-   "abgrenzung": "Unterschied Plus- und Minusklammer im selben Term; Fehler-Detektiv mit Berichtigung der ganzen Lösung.",
+   "abgrenzung": "Fehler-Detektiv in einer Minusklammer, deren erstes Glied schon ein Minus trägt; die Übungen haben in der Minusklammer vorn ein positives Glied.",
    "antwortform": "luecken",
    "loesung_rechnung": [
     "2",
-    "4 + 2 + 1",
-    "−3 − 1"
+    "2 + 3",
+    "12 − 1 − 4"
    ],
    "fehlbilder": [
     {
-     "luecke": 3,
-     "antwort": -2,
-     "rechnung": "−3 + 1",
-     "beschreibung": "wie Mia + (a − 1) als + a + 1 gerechnet: −3 + 1 = −2",
+     "luecke": 2,
+     "antwort": -1,
+     "rechnung": "2 − 3",
+     "beschreibung": "wie Mia das Minus vor −3x nicht umgekehrt: 2x − 3x = −x",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -394,18 +394,18 @@
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": 3,
-     "rechnung": "4 − 2 + 1",
-     "beschreibung": "die 2a aus der ersten Klammer abgezogen statt addiert",
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "Zeile 1 für falsch gehalten, obwohl bei einer Plusklammer die Vorzeichen bleiben",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 3,
-     "antwort": 4,
-     "rechnung": "3 + 1",
-     "beschreibung": "die Zahlen −3 und −1 als +3 und +1 gerechnet",
+     "antwort": 15,
+     "rechnung": "12 − 1 + 4",
+     "beschreibung": "auch die 4 aus der Minusklammer mit Plus gerechnet, statt ihr Vorzeichen umzukehren",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -418,18 +418,18 @@
     "g": "fehler",
     "y": "luecken",
     "f": {
-     "text": "Mia löst auf: 4a − (3 − 2a) + (a − 1). Zeile 1: 4a − (3 − 2a) = 4a − 3 + 2a. Zeile 2: + (a − 1) = + a + 1. Zeile 3: Zusammen 4a − 3 + 2a + a + 1 = 7a − 2. In welcher Zeile steckt der erste Fehler, und wie lautet das richtige Ergebnis?",
-     "schablone": "Fehler in Zeile □, richtig: □a + □",
+     "text": "Mia löst auf: 12 + (2x − 1) − (−3x + 4). Zeile 1: 12 + (2x − 1) = 12 + 2x − 1. Zeile 2: − (−3x + 4) = − 3x − 4. Zeile 3: Zusammen 12 + 2x − 1 − 3x − 4 = −x + 7. In welcher Zeile steckt der erste Fehler, und wie lautet das richtige Ergebnis?",
+     "schablone": "Fehler in Zeile □, richtig: □x + □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
     "o": {
      "werte": [
       2,
-      7,
-      -4
+      5,
+      7
      ]
     },
-    "w": "Zeile 1 stimmt. Bei einer Plusklammer bleiben die Vorzeichen: + (a − 1) = + a − 1. Dann ist 4a − 3 + 2a + a − 1 = 7a − 4."
+    "w": "Zeile 1 stimmt: Bei einer Plusklammer bleiben die Vorzeichen. In Zeile 2 kehrt das Minus vor der Klammer jedes Vorzeichen in der Klammer um, auch das Minus vor 3x: − (−3x + 4) = + 3x − 4. Dann ist 12 + 2x − 1 + 3x − 4 = 5x + 7."
    },
    "idee": "Fehlersuche bei Plus- und Minusklammer"
   },
@@ -663,8 +663,8 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Das weiß man erst, wenn sie auch für x = 2 übereinstimmen, denn für einen Beweis braucht man drei verschiedene Zahlen.",
-     "beschreibung": "Eine dritte Probe ist hier unnötig; schon x = 0 und x = 1 legen beide Zahlen a und b fest.",
+     "antwort": "Das hängt noch von a ab, denn die Einsetzungen x = 0 und x = 1 legen zwar die Zahl b fest, die Zahl a dagegen noch nicht.",
+     "beschreibung": "x = 1 liefert a + b; weil b schon feststeht, liegt damit auch a fest.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -694,7 +694,7 @@
      "text": "Zwei Terme haben beide die Form a · x + b (a und b stehen jeweils für feste Zahlen, zum Beispiel 3x + 5 oder 2x − 1). Sie haben für x = 0 denselben Wert und auch für x = 1 denselben Wert. Welche Aussage stimmt?"
     },
     "a": [
-     "Das weiß man erst, wenn sie auch für x = 2 übereinstimmen, denn für einen Beweis braucht man drei verschiedene Zahlen.",
+     "Das hängt noch von a ab, denn die Einsetzungen x = 0 und x = 1 legen zwar die Zahl b fest, die Zahl a dagegen noch nicht.",
      "Sie sind gleichwertig, denn x = 0 zeigt, dass die Zahlen b gleich sind, und x = 1 dann, dass auch die a gleich sind.",
      "Sie sind nicht gleichwertig, denn sie stimmen nur für die Zahlen 0 und 1 überein, für andere Zahlen meist nicht.",
      "Das weiß man nicht, denn durch Einsetzen einzelner Zahlen kann man nie beweisen, dass zwei Terme gleichwertig sind."
@@ -842,8 +842,8 @@
     },
     {
      "index": 2,
-     "antwort": "Ist a nicht 2 und b = 9, so haben die beiden Terme für keine Zahl x denselben Wert.",
-     "beschreibung": "Für x = 0 haben beide den Wert 9; bei a nicht 2 stimmen sie genau dort überein.",
+     "antwort": "Ist a nicht 2 und b = 9, so haben die beiden Terme für jede Zahl x denselben Wert.",
+     "beschreibung": "Gleiche Zahlglieder genügen nicht: Für x = 0 haben beide den Wert 9, für jede andere Zahl unterscheiden sie sich, wenn a nicht 2 ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -868,7 +868,7 @@
     "a": [
      "Ist a = 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert.",
      "Ist a = 2 und b = 9, so haben die beiden Terme für genau eine Zahl x denselben Wert.",
-     "Ist a nicht 2 und b = 9, so haben die beiden Terme für keine Zahl x denselben Wert.",
+     "Ist a nicht 2 und b = 9, so haben die beiden Terme für jede Zahl x denselben Wert.",
      "Ist a nicht 2 und b nicht 9, so haben die beiden Terme für keine Zahl x denselben Wert."
     ],
     "o": {

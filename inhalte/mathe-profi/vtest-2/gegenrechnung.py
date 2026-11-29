@@ -208,12 +208,12 @@ _w38 = {20 - (a - b) for a in range(1, 21) for b in range(1, 21) if a != b}
 pruefe('VT2-038', [len(_w38), max(_w38)])
 # aequivalenz
 _z39 = all((a == c and b == d) for a in range(-5, 6) for b in range(-5, 6) for c in range(-5, 6) for d in range(-5, 6) if b == d and a + b == c + d)
-waehle('VT2-039', lambda m: m.startswith('Sie sind gleichwertig') and _z39 and [x for x in (1, 2) if x*x == 3*x - 2] == [1, 2])
+waehle('VT2-039', lambda m: m.startswith('Sie sind äquivalent') and _z39 and [x for x in (1, 2) if x*x == 3*x - 2] == [1, 2])
 _t40 = {'erst': lambda n: 4 + 3 * (n - 1), 'je3': lambda n: 3 * n + 1, 'ab': lambda n: 4 * n - (n - 1), 'getrennt': lambda n: n + n + (n + 1)}
 assert len({tuple(t(n) for n in range(1, 30)) for t in _t40.values()}) == 1
 waehle('VT2-040', lambda m: m.startswith('Die 4 sind die Hölzer des ersten Quadrats'))
 _g41 = [(lambda x: 2*(x + 3), lambda x: 2*x + 6), (lambda x: 3*x - (x - 4), lambda x: 2*x + 4)]
-waehle('VT2-041', lambda m: m.startswith('Sie sind wieder gleichwertig') and all(ev(lambda x: A(2*x)) == ev(lambda x: B(2*x)) for A, B in _g41))
+waehle('VT2-041', lambda m: m.startswith('Sie sind wieder äquivalent') and all(ev(lambda x: A(2*x)) == ev(lambda x: B(2*x)) for A, B in _g41))
 def _f42(a, b): return sum(1 for x in range(-60, 61) if a * x + 9 == 2 * x + b)
 assert all(_f42(2, b) == 0 for b in range(-9, 20) if b != 9) and _f42(2, 9) == 121 and all(_f42(a, b) <= 1 for a in range(-5, 6) if a != 2 for b in range(-9, 20))
 assert _f42(3, 9) == 1 and _f42(3, 4) == 1
@@ -268,7 +268,7 @@ _m95 = F(2000 - 1200, 4)
 pruefe('VT2-095', [c for c in range(1, 500) if 4 * c == 6 * 50][0])
 waehle('VT2-096', lambda m: m.startswith('Das stimmt nie') and all((2 * (300 + 200 * k) - 300) % 200 != 0 for k in range(200)))
 _l97 = {n - (n // 10 - 1) * 10 for n in range(10, 1001, 10)}
-waehle('VT2-097', lambda m: m.startswith('Jede ihrer Marken liegt genau 10 zu weit links') and _l97 == {10})
+waehle('VT2-097', lambda m: m.startswith('Jeder ihrer Einträge liegt genau 10 zu weit links') and _l97 == {10})
 pruefe('VT2-098', sum(1 for n in range(1, 12000) if n % (12000 // 60) == 0 and n % (12000 // 80) == 0))
 waehle('VT2-099', lambda m: m.startswith('Er ist falsch beschriftet') and len({10 - 0, 100 - 10, 1000 - 100}) == 3)
 # runden_regel
@@ -284,6 +284,7 @@ waehle('VT2-107', lambda m: m.startswith('Beide sind richtig gerundet') and rund
 _paare = [(a, b) for a in range(11, 100) for b in range(11, 100) if a % 10 and b % 10]
 _tom = {rund(a, 10) * rund(b, 10) > a * b for a, b in _paare if (rund(a, 10) > a) != (rund(b, 10) > b)}
 _lea = {rund(a, 10) * rund(b, 10) > a * b for a, b in _paare if rund(a, 10) > a and rund(b, 10) > b}
+assert rund(12, 10) * rund(25, 10) == 12 * 25
 waehle('VT2-108', lambda m: m.startswith('Das lässt sich nicht sagen, denn je nach Zahlen') and _lea == {True} and _tom == {True, False})
 _A109 = [n for n in range(1, 1000) if rund(n, 100) == 300]; _B109 = [n for n in range(1, 1000) if rund(n, 10) == 280]
 waehle('VT2-109', lambda m: m.startswith('Das lässt sich nicht sagen, denn A kann') and (min(_A109), max(_A109), min(_B109), max(_B109)) == (250, 349, 275, 284)

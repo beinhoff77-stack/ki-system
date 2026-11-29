@@ -166,7 +166,7 @@ neu(T, "definitionsmenge", "sicherung", "umkehr", L(
     "p = □; mit (x − 1): □ ausgeschlossene Zahlen", [4, 1], ["4", "2 - 1"], [next(q for q in range(-10, 11) if -q == -4), len(nullstellen_q("x+4"))],
     "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da. In dieser neu hingeschriebenen Gleichung kommt der Nenner x + 4 nicht mehr vor; ihre Definitionsmenge schließt nur noch 1 aus. Also ist p = 4. "
     "Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; die Definitionsmenge dieser neuen Gleichung schließt nur noch −4 aus, also 1 Zahl. Für die ursprüngliche Gleichung bleiben −4 und 1 trotzdem verboten; "
-    "die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt und am Ende jeder Kandidat dagegen geprüft.",
+    "die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt, und am Ende wird jeder Kandidat an der Ausgangsgleichung geprüft.",
     {0: [(-4, "die ausgeschlossene Zahl −4 statt der Zahl p im Term genommen", "-4"),
          (-1, "den anderen Nenner x − 1 genommen", "-1")],
      1: [(2, "geglaubt, die neu hingeschriebene Gleichung habe dieselbe Definitionsmenge wie die Ausgangsgleichung", "1 + 1"),
@@ -248,7 +248,7 @@ neu(T, "ueber_kreuz", "sicherung", "mehrschritt", W(
     [("4/(x − 1) + 1 = 5/(x + 2)", "die Summe links übersehen; erst muss 4/(x − 1) + 1 zu einem Bruch zusammengefasst werden"),
      ("3/x = 2/(x + 2) − 1", "die Differenz rechts übersehen; rechts steht kein einzelner Bruch"),
      ("1/x + 2/x = 6/(x − 4)", "links zwei Brüche gesehen und sie wie einen behandelt; erst zusammenfassen zu 3/x")],
-    "Über Kreuz darf man nur multiplizieren, wenn auf jeder Seite genau ein Bruch steht. Bei (x + 3)/(x − 1) = 5/(x + 2) ist das so; dass im Zähler eine Summe steht, stört nicht, sie wird in Klammern gesetzt: "
+    "Direkt über Kreuz multiplizieren kann man, wenn auf jeder Seite genau ein Bruch steht. Bei (x + 3)/(x − 1) = 5/(x + 2) ist das so; dass im Zähler eine Summe steht, stört nicht, sie wird in Klammern gesetzt: "
     "(x + 3)(x + 2) = 5(x − 1). In den anderen drei Gleichungen steht auf einer Seite eine Summe oder Differenz; dort muss man zuerst zu einem Bruch zusammenfassen.",
     lambda: [(1, 1), (2, 1), (1, 2), (2, 1)].count((1, 1)) == 1, pos=2),
     form="verfahren_waehlen", lp=LP, idee="wann_direkt_ueber_kreuz")
@@ -294,8 +294,8 @@ neu(T, "scheinloesung", "korrektur", "mehrschritt", W(
       "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; nach dem Kürzen von (x² + x)/(x² − x) verbietet die gekürzte Gleichung die 0 nicht mehr, und 0 kann als Kandidat herauskommen"),
      ("Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als Kandidat herauskommen.",
       "geglaubt, eine einzelne verbotene Zahl könne nicht herauskommen; gerade sie kann der einzige Kandidat sein")],
-    "Eine Scheinlösung kann nur entstehen, wenn die umgeformte Gleichung eine Zahl nicht mehr verbietet, die in der Ausgangsgleichung verboten ist: beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x. "
-    "Eine solche Zahl wird dadurch aber nicht von selbst zur Scheinlösung, sie kann nur als zusätzlicher Kandidat herauskommen: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Darum prüft man jeden Kandidaten gegen D der Ausgangsgleichung. "
+    "Beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x verbietet die umgeformte Gleichung eine Zahl nicht mehr, die in der Ausgangsgleichung ausgeschlossen ist. "
+    "Diese Zahl kann dann als zusätzlicher Kandidat auftreten, muss es aber nicht: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Ob ein Kandidat wirklich eine Lösung ist, prüft man an der Ausgangsgleichung. "
     "Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen.",
     lambda: (loesungen_q("(x+1)/(x-2)", "F(3)/(x-2)") == [] and all(F(x + 1) == 3 for x in [2])
              and all((lambda v: v is None or (v[0] == v[1]) == (bruch_gl("F(6)/(x-2) + 5", "F(3)/(x+1) + 5", x)[0] == bruch_gl("F(6)/(x-2) + 5", "F(3)/(x+1) + 5", x)[1]))(bruch_gl("F(6)/(x-2)", "F(3)/(x+1)", x)) for x in range(-6, 7) if x not in (2, -1))), pos=2),
@@ -324,7 +324,7 @@ neu(T, "scheinloesung", "sicherung", "darstellung", W(
      ("gar keine; die Zahlen −2 und 0 braucht man nur für die Probe",
       "die Bedingungen für bloße Probe-Hinweise gehalten; für c = 2 ergäbe sich sonst die verbotene Zahl 0")],
     "Der Hauptnenner ist x² + 2x = x(x + 2); verboten sind −2 und 0. Malnehmen gibt 4x + (x + 2) = c, also 5x + 2 = c. Diese Gleichung allein ist nicht gleichwertig: "
-    "Für c = 2 liefert sie x = 0, für c = −8 liefert sie x = −2, beides verbotene Zahlen. Gleichwertig für jedes c ist nur „5x + 2 = c, wobei x ≠ −2 und x ≠ 0“: Die Bedingungen aus D gehören zur umgeformten Gleichung dazu.",
+    "Für c = 2 liefert sie x = 0, für c = −8 liefert sie x = −2, beides verbotene Zahlen. Von den angebotenen Ergänzungen ergibt nur „5x + 2 = c, wobei x ≠ −2 und x ≠ 0“ für jedes c dieselbe Lösungsmenge: Die Bedingungen aus D gehören zur umgeformten Gleichung dazu.",
     lambda: _aequivalent_fuer_alle_c(), pos=1),
     lp=LP, idee="aequivalent_mit_bedingung")
 # ───────── verhaeltnis ─────────

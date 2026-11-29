@@ -2692,6 +2692,7 @@ test('AB-A 3: Ort geschafft → Reisepass-Stempel → Bordkarte VON → NACH; Ü
   await page.screenshot({ path: path.join(root, 'test-results/ab-ort-nacht-400.png') });
   await o.locator('.lr-ab-gross').click();
   const k = page.locator('.lr-abschluss-bordkarte'); await k.waitFor();
+  await page.waitForFunction(() => { const b = document.querySelector('.lr-abschluss-bordkarte .lr-ab-gross'); return b && !b.hasAttribute('aria-busy') && !b.classList.contains('lr-schritt-wartet'); }); // Urteil 1241/5: erst das fertige Ziel lesen
   assert.equal(await k.locator('.lr-ab-oben').innerText(), 'NEUES THEMA · NEUER ORT');
   assert.match((await k.locator('.lr-ab-route').innerText()).replace(/\s+/g, ' '), /VON ROM ✈ NACH ATHEN/);
   assert.match(await k.locator('.lr-ab-gross').innerText(), /^Abflug nach Athen/);
@@ -2896,7 +2897,9 @@ const mxOeffnen = async (t, breite, opt = {}) => { const { page, calls } = await
   await page.goto(origin + '/#/lehrplan' + (opt.kind ? '/' + opt.kind : '')); await page.getByRole('heading', { name: 'Mathe Klasse 5–10: was gelernt wird' }).waitFor(); return { page, calls }; };
 // kein Wort ohne Trennstrich umbrochen: Silbentrennung (hyphens: auto) ist erlaubt, Überlaufen nicht
 const ueberlaeuft = (loc) => loc.evaluateAll((els) => els.filter((x) => x.getClientRects().length && x.scrollWidth > x.clientWidth + 1).map((x) => x.textContent.slice(0, 40)));
-const mitteImWort = (loc) => loc.evaluateAll((els) => els.filter((x) => { const s = getComputedStyle(x); return s.getClientRects !== undefined && x.getClientRects().length && (s.overflowWrap === 'anywhere' || s.wordBreak === 'break-all' || s.overflowWrap === 'break-word'); }).map((x) => x.className));
+// Urteil 1241/6: vorher stand hier s.getClientRects (an der Stilangabe, immer undefined) – die Prüfung fand nie etwas. Jetzt am Element; „lr-eng“ ist der
+// bewusste Rückfall gegen Überlauf (Urteil 1230/4) und nur gesetzt, wenn ein Chip sonst abgeschnitten wäre.
+const mitteImWort = (loc) => loc.evaluateAll((els) => els.filter((x) => { const s = getComputedStyle(x); return x.getClientRects().length && !x.closest('.lr-eng') && (s.overflowWrap === 'anywhere' || s.wordBreak === 'break-all' || s.overflowWrap === 'break-word'); }).map((x) => x.className));
 
 test('LM-1: Matrix unter Nachschlagen → Lehrplan – alle Themen, Zeilen/Spalten, Einordnen nach, Kopf je Klasse, Kurzbeschreibung, Suche', async (t) => {
   const { page } = await mxOeffnen(t, 1280);
@@ -7879,9 +7882,9 @@ test('ADV 1: Sichtbarkeit nach dem Server-Stand (Urteil 1219/6) – Gerätedatum
   const faelle = [
     ['2026-11-20T12:00:00', { aus: 'vor_start' }, false, { ebene: 0, abrufe: 1, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // weit vor dem Fenster: ein Erkundungs-Abruf je Sitzung (Urteil 1230 a), nichts sichtbar, keine Datei
     ['2026-11-30T23:30:00', { aus: 'vor_start' }, false, { ebene: 0, abrufe: 1, dateien: 0, kal: 0, gs: 0, zeile: 0 }], // Puffertag: fragt; Server noch vor dem Start → nichts, keine Datei
-    ['2026-11-30T23:30:00', {}, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }], // Gerät noch 30.11., Server schon im Advent → Türchen/Menü/Hinweiszeile, aber keine Dekoration
-    ['2026-12-01T00:10:00', {}, false, { ebene: 1, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }],
-    ['2027-01-06T22:00:00', {}, false, { ebene: 1, abrufe: 1, dateien: 2, kal: 1, gs: 1, zeile: 1 }],
+    ['2026-11-30T23:30:00', {}, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 1, gs: 0, zeile: 1 }], // Gerät noch 30.11., Server schon im Advent → Türchen/Menü/Hinweiszeile, aber keine Dekoration
+    ['2026-12-01T00:10:00', {}, false, { ebene: 1, abrufe: 1, dateien: 2, kal: 1, gs: 0, zeile: 1 }],
+    ['2027-01-06T22:00:00', {}, false, { ebene: 1, abrufe: 1, dateien: 2, kal: 1, gs: 0, zeile: 1 }],
     ['2027-01-07T00:05:00', { aus: 'vorbei', offen: [2] }, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // vorbei, Gutschein offen → nur „Meine Gutscheine“
     ['2027-02-10T10:00:00', { aus: 'vorbei', offen: [2] }, true, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // Wochen später: weiter, solange der Server offene meldet
     ['2027-02-10T10:00:00', { aus: 'vorbei', offen: [2] }, false, { ebene: 0, abrufe: 1, dateien: 2, kal: 0, gs: 1, zeile: 0 }], // neues Gerät ohne Merker: Erkundungs-Abruf findet den Gutschein (Urteil 1230 a)
@@ -8178,7 +8181,7 @@ test('ADV 13: beide Einstiege – Schul-Seite (lernen/) mit Kind-Code: Menü „
   await page.goto(origin + '/lernen/'); await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/);
   await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(500);
   await page.locator('.rk-menue').first().click(); const m = page.locator('dialog.lr-blatt[open]'); await m.waitFor();
-  await m.locator('a[href="#/advent/1"]').waitFor(); assert.match(await m.innerText(), /Adventskalender[\s\S]*Meine Gutscheine/);
+  await m.locator('a[href="#/advent/1"]').waitFor(); assert.match(await m.innerText(), /Adventskalender/); assert.equal(await m.locator('a[href^="#/gutscheine/"]').count(), 0, 'App-4: ein Eintrag');
   await m.locator('a[href="#/advent/1"]').click(); await page.locator('.tafel').waitFor(); assert.equal(await page.locator('.td2').count(), 24);
   await page.goto(origin + '/lernen/#/gutscheine/1'); await page.locator('.gs-liste').first().waitFor();
   await page.goto(origin + '/lernen/#/adventeltern'); await page.waitForURL(/#\/reise\/1$/);
@@ -8198,22 +8201,27 @@ test('ADV 14: Ladezeit – Reiseseite im Fenster: höchstens ein Advent-Abruf je
   }
   console.log('# ADV Abrufe', JSON.stringify(abrufe));
   assert.equal(abrufe.an.advent, 1); assert.ok(abrufe.an.api <= abrufe.aus.api + 1, 'höchstens ein Abruf mehr'); assert.equal(abrufe.an.liste, abrufe.aus.liste);
-  const fps = {};
-  for (let w = 0; w < 3; w++) for (const modus of ['aus', 'an', 'auto']) { // an = Qualität voll; auto = automatische Stufe (Urteil 1230 c; hier 2 Kerne → still)
-    const { page } = await advSeite(t, { karte: true, advent: modus === 'aus' ? 'aus' : 'an', gestaltung: 'tag', bewegung: 'no-preference', qualitaet: modus === 'auto' ? 'auto' : 'voll' }); await advReise(page); await page.waitForTimeout(1200);
+  // Urteil 1241/4: Stufe je Lauf erzwungen und protokolliert (data-fest-qualitaet), Bildabstände beim Ziehen aufgezeichnet
+  const fps = {}; const stufe = {};
+  for (let w = 0; w < 3; w++) for (const modus of ['ohne', 'voll', 'still', 'aus']) {
+    const { page } = await advSeite(t, { karte: true, advent: modus === 'ohne' ? 'aus' : 'an', gestaltung: 'tag', bewegung: 'no-preference', qualitaet: modus === 'ohne' ? 'voll' : modus }); await advReise(page); await page.waitForTimeout(1200);
+    stufe[modus] = await page.locator('.rk').getAttribute('data-fest-qualitaet');
     const cdp = await page.context().newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const r = await page.evaluate(() => new Promise((ok) => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
       const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
       ev('pointerdown', x0, y0); const f = []; const t0 = performance.now(); let i = 0;
-      const l = (tt) => { f.push(tt); i++; ev('pointermove', x0 + Math.sin(i / 8) * 90 + 20, y0 + Math.cos(i / 11) * 60); if (tt - t0 < 3000) requestAnimationFrame(l); else { ev('pointerup', x0, y0); const d = f.slice(1).map((x, j) => x - f[j]); ok({ fps: d.length / ((f.at(-1) - f[0]) / 1000), max: Math.max(...d) }); } };
+      const l = (tt) => { f.push(tt); i++; ev('pointermove', x0 + Math.sin(i / 8) * 90 + 20, y0 + Math.cos(i / 11) * 60); if (tt - t0 < 3000) requestAnimationFrame(l); else { ev('pointerup', x0, y0); const d = f.slice(1).map((x, j) => x - f[j]); const ds = d.slice().sort((a, c) => a - c);
+        ok({ fps: d.length / ((f.at(-1) - f[0]) / 1000), max: Math.max(...d), p50: ds[Math.floor(ds.length / 2)], p90: ds[Math.floor(ds.length * .9)] }); } };
       requestAnimationFrame(l); }));
     (fps[modus] ||= []).push(r); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await page.close();
   }
-  const med = (xs) => xs.map((x) => x.fps).sort((a, b) => a - b)[1];
-  const lang = (m) => Math.round(Math.max(...fps[m].map((x) => x.max)));
-  console.log(`# ADV Bildrate beim Ziehen (390 px, CPU 4×): ohne Ebene ${med(fps.aus).toFixed(1)} fps, Ebene voll ${med(fps.an).toFixed(1)} fps, Ebene auto ${med(fps.auto).toFixed(1)} fps; längstes Bild ${lang('aus')} / ${lang('an')} / ${lang('auto')} ms`);
-  assert.ok(med(fps.an) > 5, 'Karte bleibt bedienbar');
-  assert.ok(med(fps.auto) >= med(fps.aus) * 0.7, `Stufe auto nicht spürbar langsamer als ohne Ebene (${med(fps.auto).toFixed(1)} / ${med(fps.aus).toFixed(1)})`);
+  const med = (m) => fps[m].map((x) => x.fps).sort((a, b) => a - b)[1];
+  const abst = (m) => { const x = fps[m].slice().sort((a, b) => a.fps - b.fps)[1]; return `${Math.round(x.p50)}/${Math.round(x.p90)}/${Math.round(x.max)} ms`; };
+  console.log(`# ADV Bildrate beim Ziehen (390 px, CPU 4×), Median aus 3, Bildabstand p50/p90/max: ${['ohne', 'voll', 'still', 'aus'].map((m) => `${m} (Stufe ${stufe[m] ?? '–'}) ${med(m).toFixed(1)} fps ${abst(m)}`).join(' · ')}`);
+  assert.deepEqual([stufe.voll, stufe.still, stufe.ohne], ['voll', 'still', null], 'Stufen wie erzwungen'); assert.equal(stufe.aus, null, 'Stufe aus: keine Ebene (kein data-Attribut, keine Ebene angelegt)');
+  assert.ok(med('voll') > 5, 'Karte bleibt bedienbar');
+  assert.ok(med('aus') >= med('ohne') * 0.85, `Stufe aus ≈ ohne Ebene (${med('aus').toFixed(1)} / ${med('ohne').toFixed(1)})`);
+  assert.ok(med('still') >= med('voll') * 0.85, `still nicht langsamer als voll (${med('still').toFixed(1)} / ${med('voll').toFixed(1)})`); // „aus“ ist die Stufe, die auto bei anhaltend langsamem Ziehen erreicht (ADV 22)
 });
 
 // ---------- Advent-Feinschliff: Bilder vorher/nachher (nur mit ADV_BILDER=vorher|nachher) ----------
@@ -8427,11 +8435,21 @@ test('ADV 22 (Urteil 1230 c): Qualitätsstufe der Kartenebene – auto: wenig Ke
     await page.evaluate(() => new Promise((ok) => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
       const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
       ev('pointerdown', x0, y0); const t0 = performance.now(); let i = 0;
-      const l = (tt) => { i++; ev('pointermove', x0 + Math.sin(i / 6) * 90, y0 + Math.cos(i / 9) * 60); if (tt - t0 < 9000 && document.querySelector('.rk').dataset.festQualitaet !== 'still') requestAnimationFrame(l); else { ev('pointerup', x0, y0); ok(); } };
+      const l = (tt) => { i++; ev('pointermove', x0 + Math.sin(i / 6) * 90, y0 + Math.cos(i / 9) * 60); if (tt - t0 < 20000 && document.querySelector('.rk').dataset.festQualitaet !== 'still') requestAnimationFrame(l); else { ev('pointerup', x0, y0); ok(); } };
       requestAnimationFrame(l); }));
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await page.waitForTimeout(600);
     assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'still', 'nach Messung still');
     assert.equal(await page.evaluate(() => localStorage.getItem('lern.advent.langsam') === lernAdventTag()), true, 'für heute gemerkt');
+    // Urteil 1241/3: weiter langsam → Stufe „aus“ (keine Kartenebene mehr), ebenfalls für heute gemerkt; neu laden: Ebene wird gar nicht angelegt
+    await page.evaluate(() => new Promise((ok) => { const ra = document.querySelector('.rk-rahmen'); const b = ra.getBoundingClientRect(); const x0 = b.left + b.width / 2, y0 = b.top + 250;
+      const ev = (typ, x, y) => ra.dispatchEvent(new PointerEvent(typ, { pointerId: 7, clientX: x, clientY: y, bubbles: true, isPrimary: true, pointerType: 'touch' }));
+      ev('pointerdown', x0, y0); const t0 = performance.now(); let i = 0;
+      const l = (tt) => { i++; ev('pointermove', x0 + Math.sin(i / 6) * 90, y0 + Math.cos(i / 9) * 60); if (tt - t0 < 20000 && document.querySelector('.rk').dataset.festQualitaet !== 'aus') requestAnimationFrame(l); else { ev('pointerup', x0, y0); ok(); } };
+      requestAnimationFrame(l); }));
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), 'aus', 'nach weiterer Messung aus');
+    assert.equal(await page.locator('.rk-fest-rand, svg.rk-fest, .rk-fest-unter').count(), 0, 'keine Kartenebene');
+    await page.reload(); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.rk-fest-rand, svg.rk-fest, .rk-fest-unter').count(), 0, 'nach Neuladen heute aus');
     await page.close(); }
   // 3) Schalter voll: bleibt voll (auch mit wenig Kernen)
   { const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', bewegung: 'no-preference', qualitaet: 'voll' }); await advReise(page); await page.waitForTimeout(800);
@@ -8449,6 +8467,94 @@ test('ADV 23 (Urteil 1230 a): Abrufzahlen außerhalb der Saison im normalen Lern
     const ist = { stand: aufrufe('schule_advent_stand').length, dateien: dateien.length };
     console.log(`# ADV Abrufe außerhalb der Saison ${JSON.stringify(srv)}: ${JSON.stringify({ ...ist, alle: aufrufe().length })}`);
     assert.deepEqual(ist, erw, JSON.stringify(srv)); assert.equal(aufrufe().length, ist.stand, 'keine anderen Advent-Aktionen');
+    await page.close();
+  }
+});
+
+// ---------- App-4: Bilder der Advent-Seite für den Nutzer (nur mit ADV_ZEIGEN=<Ordner außerhalb des Repos>[:präfix]) ----------
+test('ADV Zeigen: Seite Adventskalender (Kalender + Gutscheine), nur Gutscheine außerhalb der Saison, geöffnete Tür', { skip: !process.env.ADV_ZEIGEN }, async (t) => {
+  const [ziel, vor = ''] = process.env.ADV_ZEIGEN.split(':'); fs.mkdirSync(ziel, { recursive: true });
+  const gsDazu = (adv) => { adv.st.gs.push({ id: 50, nr: 12, lernender_id: 1, art: 'gutschein', titel: 'Kinoabend', text: 'Du suchst den Film aus.', zustand: 'offen', getauscht: false });
+    adv.st.gs.push({ id: 51, nr: 3, lernender_id: 1, art: 'gutschein', titel: 'Pizza backen', text: 'Mit Papa, am Wochenende.', zustand: 'eingeloest', eingeloest_am: '2026-12-05T18:00:00+01:00', getauscht: false }); };
+  const ganz = async (page, name) => { await page.waitForTimeout(500); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: path.join(ziel, `${vor}${name}.png`), fullPage: true }); };
+  for (const [breite, g] of [[390, 'tag'], [390, 'nacht'], [820, 'tag']]) {
+    const { page, adv } = await advSeite(t, { srv: { offen: [1, 2, 4, 5, 6], etappen: 1, heute: '2026-12-07' }, gestaltung: g, breite }); gsDazu(adv);
+    await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor();
+    if (vor.startsWith('vorher')) { await ganz(page, `a-kalender-${breite}-${g === 'tag' ? 'hell' : 'nacht'}`); await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-liste').first().waitFor(); await ganz(page, `a2-gutscheine-${breite}-${g === 'tag' ? 'hell' : 'nacht'}`); }
+    else await ganz(page, `a-kalender-und-gutscheine-${breite}-${g === 'tag' ? 'hell' : 'nacht'}`);
+    if (breite === 390) { await page.goto(origin + '/#/advent/1-oeffnen'); await page.locator('.adv-tuer-knopf').click(); await page.locator('.lr-ab-blatt').getByText(/ist offen/).waitFor(); await page.waitForTimeout(900);
+      await page.screenshot({ path: path.join(ziel, `${vor}c-tuer-offen-390-${g === 'tag' ? 'hell' : 'nacht'}.png`) }); }
+    await page.close();
+  }
+  for (const g of ['tag', 'nacht']) {
+    const { page, adv } = await advSeite(t, { advent: null, datum: '2027-02-10T10:00:00', srv: { aus: 'vorbei', offen: [2, 5] }, gestaltung: g }); gsDazu(adv);
+    await page.goto(origin + '/#/' + (vor.startsWith('vorher') ? 'gutscheine' : 'advent') + '/1'); await page.locator('.gs-liste').first().waitFor(); await ganz(page, `b-nur-gutscheine-390-${g === 'tag' ? 'hell' : 'nacht'}`);
+    await page.close();
+  }
+});
+
+test('ADV 24 (App-4): eine Seite – Kalender oben, „Meine Gutscheine“ darunter; Sprunglink „Gutscheine (n)“; #/gutscheine/ springt zum Bereich; Menü ein Eintrag mit Zähler; außerhalb der Saison nur Gutscheine; nur ansehen mit beiden', async (t) => {
+  for (const breite of [320, 390]) {
+    const { page, adv, aufrufe } = await advSeite(t, { karte: true, srv: { offen: [1, 2, 5] }, gestaltung: 'tag', breite });
+    adv.st.gs.push({ id: 50, nr: 12, lernender_id: 1, art: 'gutschein', titel: 'Kinoabend', zustand: 'offen', getauscht: false });
+    await advReise(page); await page.locator('.rk-menue').first().click(); const m = page.locator('dialog.lr-blatt[open]'); await m.locator('a.lr-adv-menue').first().waitFor();
+    assert.equal(await m.locator('a.lr-adv-menue').count(), 1, 'ein Menüeintrag'); assert.match(await m.locator('a.lr-adv-menue').innerText(), /Adventskalender[\s\S]*2/);
+    await m.locator('a.lr-adv-menue').click(); await page.locator('.tafel').waitFor(); await page.locator('.gs-bereich').waitFor();
+    assert.ok((await page.locator('.tafel').boundingBox()).y < (await page.locator('.gs-bereich').boundingBox()).y, 'Kalender oben, Gutscheine darunter');
+    assert.equal(await page.locator('.gs-bereich .gs2').count(), 3, '2 Gutscheine + 1 Krampus');
+    const sp = page.locator('.kal-gs-sprung'); assert.match(await sp.innerText(), /Gutscheine \(3\)/); const b = await sp.boundingBox(); assert.ok(b.height >= 44 && b.y < 844, 'Sprunglink oben, ≥ 44 px');
+    await sp.click(); await page.waitForTimeout(300); assert.equal(await page.evaluate(() => document.activeElement?.id), 'adv-gutscheine');
+    assert.ok((await page.locator('.gs-bereich-h').boundingBox()).y < 200, 'zum Bereich gesprungen'); assert.equal(await page.evaluate(() => location.hash), '#/advent/1');
+    // alte Route: dieselbe Seite, beim Bereich
+    await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-bereich').waitFor(); await page.locator('.tafel').waitFor(); await page.waitForTimeout(300);
+    assert.ok((await page.locator('.gs-bereich-h').boundingBox()).y < 200, '#/gutscheine/ springt zum Bereich');
+    // Einlösen auf der gemeinsamen Seite
+    await page.getByRole('button', { name: 'Eingelöst: Kinoabend' }).click(); await page.getByRole('button', { name: 'Ja, eingelöst' }).click(); await page.locator('.gs2[data-id="50"] .gs-stempel').waitFor();
+    assert.equal(aufrufe('schule_advent_einloesen').length, 1);
+    assert.deepEqual(await advAngeschnitten(page), [], `${breite}: Kalender-Beschriftungen nicht angeschnitten`);
+    await page.close();
+  }
+  // außerhalb der Saison: nur Gutscheine, Menü „Meine Gutscheine“
+  { const { page } = await advSeite(t, { karte: true, advent: null, datum: '2027-02-10T10:00:00', srv: { aus: 'vorbei', offen: [2] }, gestaltung: 'tag' });
+    await advReise(page); await page.locator('.rk-menue').first().click(); const m = page.locator('dialog.lr-blatt[open]'); await m.locator('a.lr-adv-menue').waitFor();
+    assert.equal(await m.locator('a.lr-adv-menue').count(), 1); assert.match(await m.locator('a.lr-adv-menue').innerText(), /Meine Gutscheine/);
+    await m.locator('a.lr-adv-menue').click(); await page.locator('.gs-bereich').waitFor();
+    assert.equal(await page.locator('.tafel').count(), 0, 'kein Kalender'); assert.match(await page.locator('.lr-adv-hkopf').innerText(), /Meine Gutscheine/);
+    await page.goto(origin + '/#/advent/1'); await page.locator('.gs-bereich').waitFor(); assert.equal(await page.locator('.tafel').count(), 0);
+    await page.close(); }
+  // nur ansehen: verfallene Türen + Gutscheine auf einer Seite
+  { const { page } = await advSeite(t, { srv: { offen: [1, 2], heute: '2027-01-08' }, gestaltung: 'nacht' });
+    await page.goto(origin + '/#/advent/1'); await page.locator('.tafel').waitFor(); await page.locator('.gs-bereich').waitFor();
+    assert.match(await page.locator('.kal-held').innerText(), /Nachholen ist vorbei/); await page.close(); }
+});
+
+test('ADV 25 (Urteil 1241/1/3): Tönung folgt dem Ausschnitt – nach Zoomen und Ziehen hat .rk-fest-unter ein transform und deckt den sichtbaren Ausschnitt; LERN_ADVENT.karte=false liefert keine Kartenebene', async (t) => {
+  const { page } = await advSeite(t, { karte: true, gestaltung: 'tag' }); await advReise(page); await page.waitForTimeout(600);
+  const deckt = () => page.evaluate(() => { const u = document.querySelector('.rk-fest-unter'); const r = u.getBoundingClientRect(); const ra = document.querySelector('.rk-rahmen').getBoundingClientRect();
+    return { transform: u.getAttribute('transform'), deckt: r.left <= ra.left + 2 && r.top <= ra.top + 2 && r.right >= ra.right - 2 && r.bottom >= ra.bottom - 2 }; });
+  await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(500);
+  let d = await deckt(); assert.ok(d.transform && /scale/.test(d.transform), JSON.stringify(d)); assert.ok(d.deckt, 'nach Zoom: deckt den Ausschnitt ' + JSON.stringify(d));
+  const b = await page.locator('.rk-rahmen').boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + 250); await page.mouse.down(); await page.mouse.move(b.x + b.width / 2 + 80, b.y + 300, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(300);
+  d = await deckt(); assert.ok(d.deckt, 'nach Ziehen: deckt den Ausschnitt ' + JSON.stringify(d));
+  await page.evaluate(() => { LERN_ADVENT.karte = false; location.hash = '#/weg/1'; }); await page.waitForTimeout(300); await page.evaluate(() => { location.hash = '#/reise/1'; }); await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(400);
+  assert.equal(await page.locator('.rk-fest-rand, svg.rk-fest, .rk-fest-unter').count(), 0, 'karte=false: keine Ebene');
+});
+
+test('App-4 Zusatz 3: kompakte Karten auf der Reiseseite (Handy) – langer Etappen- und Zusatztitel bei 320 und 390 px vollständig lesbar (Umbruch statt „…“), Knopf ≥ 44 px', async (t) => {
+  const lang = 'Gleichartige Terme zusammenfassen und vereinfachen';
+  for (const [b, g] of [[320, 'tag'], [390, 'nacht'], [390, 'tag'], [320, 'nacht']]) {
+    const srv = rkServer(); const kj = kjServer({ nb: [{ ...KJ_NB[0], etappe: lang }], basis: srv.anpassen });
+    const fn = (a, e, d) => { const r = kj(a, e, d);
+      if (a === 'schule_uebersicht' && r) (r.einheiten || []).forEach((x) => { if (x.id === 3) x.titel = 'Konstruktionen mit Zirkel und Geodreieck'; }); return r; }; fn.neueAktionen = kj.neueAktionen;
+    const { page } = await setup(t, { gestaltung: g, anpassen: fn });
+    await page.setViewportSize({ width: b, height: 844 }); await page.goto(origin + '/#/reise/1'); await page.locator('.rk-schwebe .lr-nb-kompakt').waitFor(); await page.waitForTimeout(400);
+    const r = await page.evaluate(() => [...document.querySelectorAll('.rk-schwebe .lr-nb-kompakt, .rk-schwebe .lr-zp-kompakt')].map((k) => { const t = k.querySelector('.lr-nb-zeile, :scope > span'); const kb = k.getBoundingClientRect(); const tb = t.getBoundingClientRect();
+      const s = getComputedStyle(t); const knopf = k.querySelector('a').getBoundingClientRect();
+      return { text: t.textContent, ellipsis: s.textOverflow === 'ellipsis' && s.whiteSpace === 'nowrap', ueber: t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1, drin: tb.left >= kb.left - .5 && tb.right <= kb.right + .5, knopf: knopf.height }; }));
+    assert.equal(r.length, 2, JSON.stringify(r));
+    for (const x of r) { assert.ok(!x.ellipsis && !x.ueber && x.drin, `${b} ${g}: ${JSON.stringify(x)}`); assert.ok(x.knopf >= 44, `${b}: Knopf ${x.knopf}`); }
+    assert.match(r[0].text, new RegExp(lang)); assert.match(r[1].text, /Konstruktionen mit Zirkel und Geodreieck|Zusatz/);
+    if (process.env.ADV_ZEIGEN && b === 390 && g === 'nacht') { const [ziel] = process.env.ADV_ZEIGEN.split(':'); await page.screenshot({ path: path.join(ziel, 'reise-karten-390-nacht.png') }); }
     await page.close();
   }
 });

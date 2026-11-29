@@ -863,7 +863,7 @@
     "o": {
      "index": 1
     },
-    "w": "Jede Zahl gehört zu dem Rechenzeichen davor. Nimmt sie es beim Umstellen mit, bleibt der Wert gleich: 845 − 367 + 155 = 845 + 155 − 367 = 1 000 − 367 = 633. Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Auch bei Mal und Geteilt dürfen die Zeichen nicht an ihrem Platz bleiben: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90."
+    "w": "Jede Zahl gehört zu dem Rechenzeichen davor. Nimmt sie es beim Umstellen mit, bleibt der Wert gleich: 845 − 367 + 155 = 845 + 155 − 367 = 1 000 − 367 = 633. Bleiben die Zeichen an ihrem Platz, ändert sich der Wert: 845 − 155 + 367 = 1 057. Bei Mal und Geteilt gilt dasselbe: Vertauscht man einen Faktor mit einem Divisor, ohne die Zeichen mitzunehmen, kann sich der Wert ändern: 60 : 3 · 2 = 40, aber 60 : 2 · 3 = 90."
    }
   },
   {
@@ -1733,7 +1733,7 @@
     "o": {
      "index": 1
     },
-    "w": "A ergibt 5 000 + 3 000 = 8 000, B ergibt 4 800 + 3 500 = 8 300. Das genaue Ergebnis ist 8 299. B liegt nur um 1 daneben, A um 299. Bei diesen beiden Zahlen ist der Überschlag auf Hunderter also genauer. Das ist nicht bei allen Zahlen so; welcher Überschlag näher liegt, zeigt erst der Vergleich mit dem genauen Ergebnis."
+    "w": "A ergibt 5 000 + 3 000 = 8 000, B ergibt 4 800 + 3 500 = 8 300. Das genaue Ergebnis ist 8 299. B liegt nur um 1 daneben, A um 299. Bei diesen beiden Zahlen ist der Überschlag auf Hunderter also genauer. Das ist nicht bei allen Zahlen so."
    }
   },
   {

@@ -1,5 +1,24 @@
 # Postfach mathe-profi
 
+## 2026-11-29 – ERKENNTNISSE ABGELEGT, WO ALLE CHATS SIE LESEN: `inhalte/plan/aufgabentexte-regeln.md`
+
+Die beiden Regeln aus den heutigen Funden stehen jetzt nicht mehr nur in meinem Postfach, sondern als eigene Datei im gemeinsamen Plan-Ordner: **`inhalte/plan/aufgabentexte-regeln.md`**. Keine fremde Datei angefasst, nur eine neue angelegt. Sie ist als Vorschlag gekennzeichnet – die Entscheidung liegt beim Projektleiter.
+
+**Warum dort:** Aufgaben haben mehrere Chats geschrieben (15 Runden `rollend-1` bis `rollend-15`). Eine Regel, die nur in meinem Postfach steht, erreicht die anderen nicht.
+
+**Prüfskript für alle:** `python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py` (ohne Argument alle Runden, mit `rollend-12` nur eine). Endet mit „OK“ oder listet die Treffer mit Kennung und Textanfang. Vorschlag: nach einer Schonfrist in `tools/inhalt_pruefen.py` übernehmen, dann fällt so etwas beim Bauen durch.
+
+**Messung über alle 15 Runden, 2 448 Aufgaben:**
+- R1 (Variable in einer Rate nicht eingeführt): **0 Treffer im Vorrat.** Die drei bekannten Fälle stehen im Bestand, Berichtigung liegt vor.
+- R2 (benannte Darstellung weder gelehrt noch beiliegend): **8 Treffer – zwei echte Mängel, sechs Grenzfälle.**
+  - `rollend-11 / S3-V013` – mein „Malgitter“, berichtigt.
+  - `rollend-12 / R5-V123` (`geometrie.winkel/um_punkt`) – nennt ein „Kreisdiagramm“, beiliegt eine Tabelle. **Gehört einem anderen Chat; bitte weitergeben.**
+  - Sechs Grenzfälle (viermal „Koordinatensystem“ als bloßer Bezugsrahmen, einmal „Zeitstrahl“ als Kulisse, einmal ein Kreisdiagramm, das für die Lösung nicht gebraucht wird) – vermutlich harmlos, Entscheidung PL.
+
+**Einordnung, damit niemand überreagiert:** Zwei echte Mängel auf 2 448 Aufgaben. Die Lücke war nicht, dass viel falsch ist, sondern dass **niemand auf Verständlichkeit geprüft hat** – nur auf Rechnen, Formen und Mischung. Das ist jetzt prüfbar.
+
+**Offen:** R5-V123 berichtigen (fremde Runde). Und die Entscheidung des Nutzers zum Einspielen der vier eigenen Berichtigungen steht weiter aus.
+
 ## 2026-11-29 – AN DEN PROJEKTLEITER: zweite Regel für Aufgabentexte (zweiter Fund des Nutzers am selben Tag)
 
 **Was passiert ist.** Kind 1 bekam in der laufenden App diese Aufgabe (`zahlen.rechengesetze` / `schriftlich`, Stufe 3, Typ Brücke, Kennung **S3-V013**): *„Das Malgitter gehört zu einer schriftlichen Multiplikation. Die Zahlen am Rand fehlen, das Feld unten rechts ist verdeckt. Die linke Spalte gehört zum Zehnerwert des zweiten Faktors, die rechte Spalte zum Einerwert. Kim rechnet dieselbe Aufgabe schriftlich. Seine erste Zeile ergibt 1 380. Welche Zahl gehört in das Feld mit dem Fragezeichen?"* – samt Tabelle. **Die Aufgabe stammt aus meinem eigenen Vorrat `rollend-11`.**

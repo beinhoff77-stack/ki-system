@@ -1,0 +1,120 @@
+{
+ "stand": "2026-11-29",
+ "titel": "Berichtigung: Rate als Term ohne eingeführte Variable",
+ "hinweis": "Nur der Aufgabentext, der Hinweis und der Lösungsweg ändern sich. Lösung, Stufe, Art und Antwortform bleiben gleich. Erkennung beim Einspielen über den alten Text, nicht über die Stelle im Bestand (Stellen verschieben sich). Nicht eingespielt.",
+ "berichtigungen": [
+  {
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stelle_im_bestand": 273,
+   "stufe": 2,
+   "art": "einkleidung",
+   "antwortform": "zahl",
+   "alter_text": "Ein Zug fährt 90/x km pro Minute, und zwar 2x Minuten lang. Wie weit fährt er?",
+   "neuer_text": "Ein Zug braucht für 90 km genau x Minuten. Er fährt doppelt so lange, also 2x Minuten. Wie weit fährt er insgesamt?",
+   "mangel": "„90/x km pro Minute“ ist eine Geschwindigkeit, die von einem x abhängt, das der Text nie einführt. Die Angabe ist für ein Kind nicht vorstellbar.",
+   "loesung": 180,
+   "einheit": "km",
+   "c": "90 * 2",
+   "neuer_hinweis": "Rechne zuerst, wie weit er in einer Minute kommt.",
+   "neuer_weg": "Für 90 km braucht er x Minuten, pro Minute also 90/x km. In 2x Minuten sind das (90/x) · 2x = 180x/x = 180. Antwort: Er fährt 180 km.",
+   "unveraendert": [
+    "l",
+    "t",
+    "p",
+    "s",
+    "g",
+    "y",
+    "o"
+   ]
+  },
+  {
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stelle_im_bestand": 275,
+   "stufe": 3,
+   "art": "pruefung",
+   "antwortform": "zahl",
+   "alter_text": "Ein Drucker druckt 60/x Seiten pro Sekunde, und zwar 5x/2 Sekunden lang. Das Papier wiegt 80 g pro m². Wie viele Seiten druckt er?",
+   "neuer_text": "Ein Drucker braucht für 60 Seiten genau x Sekunden. Er läuft zweieinhalbmal so lange, also 5x/2 Sekunden. Das Papier wiegt 80 g pro m². Wie viele Seiten druckt er?",
+   "mangel": "Dieselbe Stelle wie beim Zug: „60/x Seiten pro Sekunde“ ohne eingeführtes x. Die überflüssige Angabe (Papiergewicht) bleibt, sie gehört zum Aufgabentyp.",
+   "loesung": 150,
+   "einheit": null,
+   "c": "60 * 5 / 2",
+   "neuer_hinweis": "Welche Angabe brauchst du nicht?",
+   "neuer_weg": "Für 60 Seiten braucht er x Sekunden, pro Sekunde also 60/x Seiten. In 5x/2 Sekunden sind das (60/x) · (5x/2) = 300x/(2x) = 150. Das Papiergewicht wird nicht gebraucht. Antwort: Er druckt 150 Seiten.",
+   "unveraendert": [
+    "l",
+    "t",
+    "p",
+    "s",
+    "g",
+    "y",
+    "o"
+   ]
+  },
+  {
+   "thema": "terme.bruchterme",
+   "lernkarte": "multiplizieren",
+   "stelle_im_bestand": 278,
+   "stufe": 3,
+   "art": "transfer",
+   "antwortform": "zahl",
+   "alter_text": "Ein Becken wird erst 2x/3 Minuten lang mit 300/x Litern pro Minute gefüllt, danach 4 Minuten mit 50 Litern pro Minute. Wie viele Liter sind dann darin?",
+   "neuer_text": "Eine Pumpe braucht für 300 Liter genau x Minuten. Sie läuft zwei Drittel dieser Zeit, also 2x/3 Minuten. Danach füllt eine zweite Pumpe 4 Minuten lang mit 50 Litern pro Minute. Wie viele Liter sind dann im Becken?",
+   "mangel": "„300/x Liter pro Minute“ ohne eingeführtes x; zusätzlich war unklar, dass die zweite Angabe eine andere Pumpe ist.",
+   "loesung": 400,
+   "einheit": "l",
+   "c": "300 * 2 / 3 + 50 * 4",
+   "neuer_hinweis": "Rechne die beiden Abschnitte getrennt.",
+   "neuer_weg": "Für 300 Liter braucht die erste Pumpe x Minuten, pro Minute also 300/x Liter. In 2x/3 Minuten sind das (300/x) · (2x/3) = 600x/(3x) = 200 Liter. Die zweite Pumpe bringt 4 · 50 = 200 Liter. Zusammen 400. Antwort: Es sind 400 Liter darin.",
+   "unveraendert": [
+    "l",
+    "t",
+    "p",
+    "s",
+    "g",
+    "y",
+    "o"
+   ]
+  }
+ ],
+ "grenzfaelle": [
+  {
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "beurteilen",
+   "stelle": "Ein Fotograf kommt um 8 Uhr in die Schule. Ein Klassenfoto kostet pro Kind k(x) = 90/x + 2 Euro.",
+   "vorschlag": "besser: „bei x Kindern kostet ein Klassenfoto pro Kind …“"
+  },
+  {
+   "thema": "funktionen.gebrochen",
+   "lernkarte": "asymptoten",
+   "stelle": "Flyer im Format 21 cm × 10 cm kosten pro Stück k(x) = 1 200/x + 0,8 Euro.",
+   "vorschlag": "besser: „bei x Stück kosten Flyer pro Stück …“"
+  },
+  {
+   "thema": "gleichungen.bruch",
+   "lernkarte": "ein_bruch",
+   "stelle": "Ein Klassenfoto kostet pro Kind 90/x + 2 Euro.",
+   "vorschlag": "x wird erst durch die Frage klar („Bei wie vielen Kindern …“)"
+  },
+  {
+   "thema": "gleichungen.bruch",
+   "lernkarte": "graphisch",
+   "stelle": "Für eine Klassenfahrt zeigt der Graph f(x) = 450/x + 12 die Kosten pro Kind.",
+   "vorschlag": "x wird erst durch die Frage klar („Bei welcher Kinderzahl …“)"
+  },
+  {
+   "thema": "terme.bruchterme",
+   "lernkarte": "erweitern",
+   "stelle": "Zwei Pumpen leeren pro Stunde 1/x und 1/(3x) eines Beckens.",
+   "vorschlag": "harmlos: gefragt ist nur der Nenner, x wird nie als Größe gebraucht"
+  },
+  {
+   "thema": "terme.bruchterme",
+   "lernkarte": "erweitern",
+   "stelle": "Pumpe A leert pro Stunde 1/(4x), Pumpe B 1/(6x) eines 50-m³-Beckens.",
+   "vorschlag": "harmlos: gefragt ist nur der Hauptnenner"
+  }
+ ]
+}

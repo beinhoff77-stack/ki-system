@@ -159,79 +159,102 @@ body.lr-adv-oben header.top #title, body.lr-adv-oben header.top .ver { display: 
 body.lr-adv-oben main.view .lr-menue-zeile:not(.unten) { display: none; }
 .lr-adv-hkopf { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; background: transparent; color: var(--lr-text); }
 .lr-adv-hkopf > b { flex: 1; min-width: 0; font-size: 19px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 420px) { .lr-adv-hkopf > b { font-size: 17px; white-space: normal; line-height: 1.1; overflow-wrap: anywhere; } } /* App-4: „Meine Gutscheine“ nicht abschneiden */
 .lr-adv-hkopf .lr-chip-stern { margin-left: 0; min-height: 44px; padding: 0 12px; flex: none; }
 .lr-adv-hkopf .rk-menue { flex: none; width: 48px; min-height: 48px; border: 1px solid var(--lr-linie); background: var(--lr-flaeche); color: var(--lr-text); border-radius: 14px; font-size: 22px; cursor: pointer; }
 .lr-adv-kopf { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
 .lr-adv-kopf .zur { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--lr-linie); background: var(--lr-flaeche); text-decoration: none; color: var(--lr-text); font-size: 22px; }
 .lr-adv-kopf h1 { font-size: 22px; margin: 0; flex: 1; }
 .lr-adv-kopf .lr-chip-stern { margin-left: auto; }
-.kal-held { position: relative; overflow: hidden; border-radius: 22px; padding: 16px 16px 14px; color: #fff; background: radial-gradient(120% 90% at 85% -10%, #1F7A4C 0, #0D3B28 45%, #071A12 100%); }
-.lr-abflug-nacht .kal-held { background: radial-gradient(120% 90% at 85% -10%, #134E33 0, #082418 50%, #030B07 100%); border: 1px solid #1F3A2C; }
-.kal-held .ober { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; letter-spacing: .12em; opacity: .85; margin: 0; }
-.kal-held h2 { font-size: 30px; font-weight: 700; line-height: 1.05; margin: 4px 0 0; letter-spacing: -.01em; color: #fff; }
-.kal-held p { margin: 8px 0 0; font-size: 16px; max-width: 520px; }
-.kal-held .licht { position: absolute; right: -30px; top: -40px; width: 180px; height: 180px; background: radial-gradient(closest-side, #FFD23F55, transparent); pointer-events: none; }
-.kal-status { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.kal-status span { font-size: 13.5px; font-weight: 700; border-radius: 999px; padding: 5px 11px; background: #ffffff1f; border: 1px solid #ffffff38; }
-.kal-status span.gold { background: #FFD23F; color: #11161D; border-color: #FFD23F; }
+/* ===== App-4 Gestaltung: lackierter Tannen-Kalender mit Goldprägung (Tafel ist ein Gegenstand – hell und Nacht gleich) ===== */
+.lr-adv { --adv-gold: #E9C46A; --adv-gold-hell: #FFF1C2; --adv-gold-tief: #B98A2A; --adv-tanne: #0F3326; --adv-tanne-tief: #07190F; --adv-tinte: #2A1A05; }
+.kal-held { position: relative; overflow: hidden; border-radius: 20px; padding: 16px 16px 14px; color: #FFF6DB; background: radial-gradient(120% 90% at 85% -10%, #1C5A41 0, #0F3326 50%, #07190F 100%); box-shadow: inset 0 0 0 1px #E9C46A40; }
+.kal-held .ober { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; letter-spacing: .12em; color: #E9DDBB; margin: 0; }
+.kal-held h2 { font-size: 30px; font-weight: 700; line-height: 1.05; margin: 4px 0 0; letter-spacing: -.01em; color: #FFF6DB; }
+.kal-held p { margin: 8px 0 0; font-size: 16px; max-width: 520px; color: #EFE6CC; }
+.kal-held .licht { position: absolute; right: -30px; top: -40px; width: 180px; height: 180px; background: radial-gradient(closest-side, #E9C46A4d, transparent); pointer-events: none; }
+.kal-status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.kal-status > span { font-size: 14px; font-weight: 700; border-radius: 999px; padding: 5px 11px; background: #ffffff1a; border: 1px solid #ffffff33; }
+.kal-status > span.gold { background: var(--adv-gold); color: var(--adv-tinte); border-color: var(--adv-gold); }
+.kal-gs-sprung { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--adv-gold); color: var(--adv-gold-hell); font-weight: 700; font-size: 15px; text-decoration: none; }
+.kal-gs-sprung .gi, .kal-gs-sprung .gi svg { width: 17px; height: 17px; display: block; color: var(--adv-gold); }
+.kal-gs-sprung:focus-visible { outline: 3px solid var(--adv-gold-hell); outline-offset: 2px; }
 .kal-banner { margin-top: 12px; border-radius: 16px; padding: 12px 14px; font-size: 15.5px; background: var(--lr-flaeche); border: 1px solid var(--lr-linie); display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; }
-.kal-banner .sym { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #2A2F5A; color: #CFD6FF; font-weight: 800; }
+.kal-banner .sym { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #1B2B4A; color: #DCE4FF; font-weight: 800; }
 .adv-ansage { min-height: 1px; margin: 8px 0 0; font-size: 15px; color: var(--lr-leise); }
 .adv-ansage:empty { margin: 0; }
-.tafel { position: relative; margin-top: 14px; padding: 12px; border-radius: 22px; background: radial-gradient(120% 80% at 20% 0, #1B6B45 0, #0D3D28 50%, #072216 100%); box-shadow: inset 0 1px 0 #ffffff1c, inset 0 -3px 0 #0004, 0 10px 24px #0d3b2833; overflow: hidden; }
-.lr-abflug-nacht .tafel { background: radial-gradient(120% 80% at 20% 0, #11402A 0, #082417 55%, #030D08 100%); box-shadow: inset 0 0 0 1px #1F3A2C, 0 10px 24px #0006; }
-.tafel-deko { position: absolute; inset: 0; pointer-events: none; opacity: .5;
-  background: radial-gradient(circle at 12% 18%, #fff 0 1px, #0000 1.6px), radial-gradient(circle at 78% 9%, #fff 0 1.2px, #0000 1.8px), radial-gradient(circle at 46% 54%, #FFE27A 0 1px, #0000 1.6px), radial-gradient(circle at 90% 70%, #fff 0 1px, #0000 1.6px), radial-gradient(circle at 30% 88%, #fff 0 1.1px, #0000 1.7px), radial-gradient(circle at 64% 32%, #fff 0 .9px, #0000 1.5px); }
+/* Tafel: tiefes Tannengrün mit feiner Maserung, goldene Innenkante, Girlande mit Lichtern oben */
+.tafel { position: relative; margin-top: 14px; padding: 0 12px 14px; border-radius: 22px; overflow: hidden;
+  background: repeating-linear-gradient(112deg, #ffffff06 0 1px, #0000 1px 7px), radial-gradient(130% 90% at 50% -20%, #1C5A41 0, var(--adv-tanne) 45%, var(--adv-tanne-tief) 100%);
+  box-shadow: inset 0 0 0 1px #E9C46A33, inset 0 0 0 7px #0000, 0 12px 28px #07190F44; }
+.lr-abflug-nacht .tafel { box-shadow: inset 0 0 0 1px #E9C46A40, 0 12px 28px #0008; }
+.tafel::after { content: ""; position: absolute; inset: 6px; border-radius: 17px; border: 1px solid #E9C46A26; pointer-events: none; }
+.tafel-deko { position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background: radial-gradient(circle at 12% 30%, #fff 0 1px, #0000 1.6px), radial-gradient(circle at 78% 14%, #fff 0 1.2px, #0000 1.8px), radial-gradient(circle at 46% 54%, #FFE27A 0 1px, #0000 1.6px), radial-gradient(circle at 90% 70%, #fff 0 1px, #0000 1.6px), radial-gradient(circle at 30% 88%, #fff 0 1.1px, #0000 1.7px); }
+.tafel-girlande { display: block; position: relative; margin: 0 -12px; height: 26px; pointer-events: none; }
+.tafel-girlande svg { display: block; width: 100%; height: 26px; }
+.tafel-kopf { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 4px 4px 12px; }
+.tafel-titel { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; color: var(--adv-gold);
+  background: linear-gradient(180deg, var(--adv-gold-hell), var(--adv-gold) 55%, #C99A3A); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.tafel-zahl { margin: 0; font-size: 14.5px; color: #E9DDBB; white-space: nowrap; } .tafel-zahl b { color: var(--adv-gold-hell); font-size: 17px; }
 .tueren2 { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 600px) { .tueren2 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 11px; } }
 @media (min-width: 1100px) { .tueren2 { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
-.td2 { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; min-height: 76px; border: 0; padding: 0; border-radius: 11px; text-align: left; font: inherit; color: #1D4A33; cursor: pointer;
-  background: linear-gradient(160deg, #F7F0DE, #E9DFC6); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #0000001a, 0 2px 0 #031009, 0 4px 8px #0005; }
-.td2::after { content: ""; position: absolute; inset: 5px; border-radius: 7px; border: 1.5px dotted #1D4A3340; pointer-events: none; }
-.td2:focus-visible { outline: 3px solid #FFD23F; outline-offset: 2px; }
-.td2 .n { position: absolute; left: 8px; top: 5px; font-weight: 700; font-size: 25px; line-height: 1; letter-spacing: -.03em; z-index: 3; }
-.td2 .s { position: absolute; left: 7px; right: 4px; bottom: 7px; font-size: 11.5px; font-weight: 700; line-height: 1.15; z-index: 3; display: flex; align-items: center; gap: 2px; white-space: nowrap; overflow: hidden; }
+/* Tür: lackiertes Tannenpaneel, goldene Haarlinie innen, Ziffer in Goldprägung */
+.td2 { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; min-height: 76px; border: 0; padding: 0; border-radius: 10px; text-align: left; font: inherit; color: #EBD9A6; cursor: pointer;
+  background: linear-gradient(160deg, #1B5A43 0, #124232 55%, #0D3125); box-shadow: inset 0 1px 0 #ffffff24, inset 0 -2px 0 #0006, 0 2px 0 #020a06, 0 6px 12px #0006; }
+.td2::after { content: ""; position: absolute; inset: 4px; border-radius: 7px; border: 1px solid #E9C46A59; pointer-events: none; }
+.td2:focus-visible { outline: 3px solid var(--adv-gold-hell); outline-offset: 2px; }
+.td2 .n { position: absolute; left: 9px; top: 6px; font-weight: 700; font-size: 26px; line-height: 1; letter-spacing: -.03em; z-index: 3; color: var(--adv-gold); }
+.td2:not(.offen):not(.bereit) .n { background: linear-gradient(180deg, var(--adv-gold-hell) 0, var(--adv-gold) 55%, #C99A3A); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 1px 0 #0009); }
+.td2 .orn { position: absolute; right: 8px; top: 8px; width: 13px; height: 13px; color: var(--adv-gold); opacity: .5; z-index: 2; pointer-events: none; }
+.td2 .orn svg { display: block; width: 100%; height: 100%; }
+.td2.besonders .orn { width: 19px; height: 19px; opacity: .9; }
+.td2.besonders::after { border: 1.5px solid #E9C46Abf; box-shadow: inset 0 0 0 2px #0D3125, inset 0 0 0 3px #E9C46A4d; }
+.td2 .s { position: absolute; left: 8px; right: 4px; bottom: 8px; font-size: 11.5px; font-weight: 700; line-height: 1.15; z-index: 3; display: flex; align-items: center; gap: 2px; white-space: nowrap; overflow: hidden; }
 .td2 .s svg { width: 11px; height: 11px; flex: none; }
-.td2.zu .n, .td2.verfallen .n { color: #1D4A33AA; font-weight: 600; }
-.td2.verfallen { opacity: .55; }
-.td2.morgen { background: linear-gradient(160deg, #E9E2CF, #D9CFB6); } .td2.morgen .n { color: #1D4A3399; } .td2.morgen .s { color: #3B4A6B; }
-.td2.nachholen { background: linear-gradient(160deg, #FFF1E2, #F7DCC2); color: #A8410F; } .td2.nachholen::after { border: 2px dashed #E0662F; }
-.td2.heute { background: linear-gradient(155deg, #26A065, #0D5232); color: #fff; box-shadow: inset 0 1px 0 #6FE3A8, inset 0 -3px 0 #0004, 0 0 0 2px #FFD23F, 0 0 16px #FFD23F66, 0 2px 0 #031009; }
-.td2.heute::after { border-color: #C9F5DD66; } .td2.heute .n { color: #FFE27A; text-shadow: 0 2px 0 #062E1B; } .td2.heute .s { color: #D7FBE7; }
-.td2.bereit { background: linear-gradient(155deg, #FFF1A8, #FFD23F 45%, #E0A40E); color: #1B0C3A; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #9A6A0855, 0 0 0 2px #FFF1A8, 0 0 22px #FFD23Fbb, 0 2px 0 #031009; }
-.td2.bereit::after { border-color: #9A6A0866; } .td2.bereit .n { text-shadow: 0 1px 0 #FFF6C8; }
+.td2.zu .n { opacity: .92; }
+.td2.verfallen { filter: saturate(.25); opacity: .5; }
+/* morgen: Nachtblau mit Mond */
+.td2.morgen { background: linear-gradient(160deg, #22355A, #16233F 60%, #101A30); } .td2.morgen::after { border-color: #AFC2EE59; } .td2.morgen .s { color: #CFDAF5; } .td2.morgen .n { opacity: .8; }
+/* nachholen: Kupfer mit gestrichelter Kante und Uhr */
+.td2.nachholen { background: linear-gradient(160deg, #7C4126, #5C2D19 60%, #45200F); color: #FFD9BC; } .td2.nachholen::after { border: 1.5px dashed #F0A473; } .td2.nachholen .orn { color: #F0A473; }
+/* heute (nach der Etappe): hellere Tanne mit Goldrand und ruhigem Leuchten – der Blickfang ohne Bewegung */
+.td2.heute { background: linear-gradient(155deg, #23785A, #145238 60%, #0E3D2A); color: #FFF1C2; box-shadow: inset 0 1px 0 #7FE0B455, inset 0 -2px 0 #0005, 0 0 0 2px var(--adv-gold), 0 0 18px #E9C46A66, 0 2px 0 #020a06; }
+.td2.heute::after { border-color: #FFF1C273; } .td2.heute .s { color: #FFF6DB; }
+/* bereit: ganze Tür in Gold – nach dem Öffnen-Tipp sucht das Auge hier */
+.td2.bereit { background: linear-gradient(155deg, var(--adv-gold-hell), var(--adv-gold) 45%, var(--adv-gold-tief)); color: var(--adv-tinte); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #8A621255, 0 0 0 2px var(--adv-gold-hell), 0 0 22px #E9C46Acc, 0 2px 0 #020a06; }
+.td2.bereit::after { border-color: #8A621266; } .td2.bereit .n { color: var(--adv-tinte); text-shadow: 0 1px 0 #FFF6C8; }
 .k-schleife { position: absolute; left: 50%; top: -3px; width: 34px; margin-left: -17px; z-index: 4; filter: drop-shadow(0 1px 1px #0005); }
-.td2.offen { background: #0A1F15; box-shadow: inset 0 0 0 1px #000, 0 2px 0 #031009, 0 4px 8px #0005; overflow: visible; }
+.td2.offen { background: #0A1F15; box-shadow: inset 0 0 0 1px #000, 0 2px 0 #020a06, 0 6px 12px #0006; overflow: visible; }
 .td2.offen::after { display: none; }
-.td2 .fach { position: absolute; inset: 0; border-radius: 11px; overflow: hidden; }
+.td2 .fach { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; }
 .td2 .fach > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.td2 .fach::after { content: ""; position: absolute; inset: 0; border-radius: 11px; box-shadow: inset 5px 5px 10px #000a, inset 0 0 0 1px #0008; }
-.td2 .fluegel { position: absolute; left: -4px; top: 3px; bottom: 3px; width: 10px; border-radius: 3px 2px 2px 3px; background: linear-gradient(90deg, #CFC4A8, #F7F0DE 60%, #E9DFC6); box-shadow: 1px 0 3px #0007; transform: skewY(-8deg); z-index: 2; }
+.td2 .fach::after { content: ""; position: absolute; inset: 0; border-radius: 10px; box-shadow: inset 5px 5px 10px #000a, inset 0 0 0 1px #E9C46A55; }
+.td2 .fluegel { position: absolute; left: -4px; top: 3px; bottom: 3px; width: 10px; border-radius: 3px 2px 2px 3px; background: linear-gradient(90deg, #0C2F22, #1B5A43 60%, #124232); box-shadow: 1px 0 3px #0008, inset -1px 0 0 #E9C46A66; transform: skewY(-8deg); z-index: 2; }
 .td2.offen .n { color: #fff; font-size: 18px; text-shadow: 0 1px 4px #000c; left: 10px; }
 .td2.offen .s { color: #fff; text-shadow: 0 1px 4px #000; font-weight: 600; left: 9px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.td2.offen.geschenk .fach { background: radial-gradient(circle at 50% 40%, #4A2A78, #1B0C3A); }
-.td2.offen .gico { position: absolute; left: 50%; top: 45%; width: 36%; transform: translate(-50%, -50%); color: #FFD23F; }
+.td2.offen.geschenk .fach { background: radial-gradient(circle at 50% 40%, #A61E33, #5A0E1B); }
+.td2.offen .gico { position: absolute; left: 50%; top: 45%; width: 36%; transform: translate(-50%, -50%); color: var(--adv-gold); }
 .td2.offen.krampus .fach { background: radial-gradient(circle at 50% 40%, #6B1E26, #1C0A0E); } .td2.offen.krampus .gico { color: #FF9A8A; }
-.td2.offen.jackpot .fach, .td2.offen.sterne .fach { background: radial-gradient(circle at 50% 40%, #FFF3B0, #FFD23F 45%, #B57A06); } .td2.offen.jackpot .n, .td2.offen.jackpot .s, .td2.offen.sterne .n, .td2.offen.sterne .s { color: #1B0C3A; text-shadow: none; }
+.td2.offen.jackpot .fach, .td2.offen.sterne .fach { background: radial-gradient(circle at 50% 40%, #FFF3B0, #E9C46A 45%, #A97C1E); } .td2.offen.jackpot .n, .td2.offen.jackpot .s, .td2.offen.sterne .n, .td2.offen.sterne .s { color: var(--adv-tinte); text-shadow: none; }
 .td2.offen.niete .fach { background: linear-gradient(160deg, #B4B9C2, #8A909B); }
-.td2.offen.leer .fach { background: radial-gradient(circle at 50% 45%, #FFFDF0 0, #FFE27A 30%, #8A6200 85%); } .td2.offen.leer .s { color: #1B0C3A; text-shadow: none; }
+.td2.offen.leer .fach { background: radial-gradient(circle at 50% 45%, #FFFDF0 0, #FFE27A 30%, #8A6200 85%); } .td2.offen.leer .s { color: var(--adv-tinte); text-shadow: none; }
 .td2 .gross-z { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-weight: 700; font-size: 17px; z-index: 3; } .td2 .gross-z i { font-style: normal; font-size: .8em; margin-left: 1px; }
-.td2.offen.jackpot .gross-z, .td2.offen.sterne .gross-z { color: #1B0C3A; } .td2.offen.niete .gross-z { color: #fff; }
-@media (prefers-reduced-motion: no-preference) { .lr-adv-bewegt .td2.bereit { animation: advPuls 1.8s ease-in-out infinite; } }
-@keyframes advPuls { 50% { box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #9A6A0855, 0 0 0 2px #FFF1A8, 0 0 34px #FFD23F, 0 2px 0 #031009; } }
+.td2.offen.jackpot .gross-z, .td2.offen.sterne .gross-z { color: var(--adv-tinte); } .td2.offen.niete .gross-z { color: #fff; }
+/* bereit: dreimal sanft aufleuchten, dann ruhig (keine Dauer-Animation) */
+@media (prefers-reduced-motion: no-preference) { .lr-adv-bewegt .td2.bereit { animation: advPuls 1.8s ease-in-out 3; } }
+@keyframes advPuls { 50% { box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #8A621255, 0 0 0 2px var(--adv-gold-hell), 0 0 34px var(--adv-gold), 0 2px 0 #020a06; } }
 .td2.nachholen .s, .td2.heute .s, .td2.morgen .s { font-size: 10.5px; letter-spacing: -.01em; }
 /* Feinschliff: „nachholen“ und „heute · nach Etappe“ dürfen umbrechen (bei 390 px war „nachholen“ rechts angeschnitten); Symbol bleibt vor der ersten Zeile */
 .td2.nachholen .s, .td2.heute .s { white-space: normal; align-items: flex-start; right: 3px; }
 .td2 .s .w { min-width: 0; hyphens: manual; }
 .td2.nachholen .s svg { margin-top: 1px; }
-.lr-abflug-nacht .td2:not(.offen):not(.heute):not(.bereit) { background: linear-gradient(160deg, #D9CFB7, #C2B696); box-shadow: inset 0 1px 0 #EFE6CF, inset 0 -3px 0 #0000002a, 0 2px 0 #000, 0 4px 8px #0008; }
-.lr-abflug-nacht .td2.nachholen { background: linear-gradient(160deg, #F2D9BF, #DDB993); }
-.lr-abflug-nacht .td2 .fluegel { background: linear-gradient(90deg, #A99E82, #D9CFB7 60%, #C2B696); }
 .legende2 { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 12px; font-size: 13.5px; color: var(--lr-leise); }
 .legende2 span { display: inline-flex; align-items: center; gap: 6px; }
 .legende2 i { width: 15px; height: 18px; border-radius: 4px; display: inline-block; box-shadow: inset 0 0 0 1px #0002; }
-.legende2 i.o { background: #0A1F15; box-shadow: inset 3px 0 0 #E9DFC6; } .legende2 i.b { background: linear-gradient(155deg, #FFF1A8, #E0A40E); } .legende2 i.h { background: #1F8A55; box-shadow: 0 0 0 2px #FFD23F; }
-.legende2 i.n { background: #FFF1E2; box-shadow: inset 0 0 0 2px #E0662F; } .legende2 i.m { background: #D9CFB6; } .legende2 i.z { background: #F0E8D3; }
+.legende2 i.o { background: #0A1F15; box-shadow: inset 3px 0 0 #1B5A43, inset 0 0 0 1px #E9C46A66; } .legende2 i.b { background: linear-gradient(155deg, #FFF1C2, #B98A2A); } .legende2 i.h { background: #1C6448; box-shadow: 0 0 0 2px #E9C46A; }
+.legende2 i.n { background: #6A341D; box-shadow: inset 0 0 0 1.5px #F0A473; } .legende2 i.m { background: #1B2B4A; } .legende2 i.z { background: #124232; box-shadow: inset 0 0 0 1px #E9C46A80; }
 .lr-adv .karte2 { background: var(--lr-flaeche); border: 1px solid var(--lr-linie); border-radius: 18px; padding: 14px 16px; margin-top: 14px; color: var(--lr-text); }
 @media (min-width: 1100px) { .lr-adv .seite-r .karte2:first-child { margin-top: 0; } }
 .karte2 h2 { font-size: 13px; font-family: ui-monospace, Menlo, monospace; letter-spacing: .12em; color: var(--lr-leise); font-weight: 700; margin: 0; }
@@ -259,24 +282,31 @@ a.karte2.gs-link { display: block; text-decoration: none; }
 
 /* Meine Gutscheine */
 .gs-seite { max-width: 640px; margin: 0 auto; }
+/* App-4: „Meine Gutscheine“ als Bereich der Seite Adventskalender – Geschenkkarten mit rotem Band und Goldkante */
+.gs-bereich { margin-top: 30px; scroll-margin-top: 84px; }
+.gs-bereich-h { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 6px; color: var(--lr-text); }
+.gs-bereich-h::before { content: ""; width: 26px; height: 2px; background: var(--adv-gold, #E9C46A); border-radius: 2px; }
+.gs-bereich-h:focus { outline: none; } .gs-bereich-h:focus-visible { outline: 3px solid var(--adv-gold, #E9C46A); outline-offset: 4px; border-radius: 6px; }
+.gs-seite .gs-bereich { margin-top: 8px; }
 .gs-unter { color: var(--lr-leise); font-size: 15px; margin: 0; }
 .gs-unter.klein { font-size: 14px; margin-top: 14px; } .gs-unter a { color: var(--lr-text); }
-.gs-liste { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
-.gs-h { font-family: ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: .12em; color: var(--lr-leise); margin: 22px 0 0; }
-.gs2 { position: relative; border-radius: 16px; background: #FFFBEF; color: #1B0C3A; filter: drop-shadow(0 6px 10px #0003);
+.gs-liste { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 760px) { .gs-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gs-h { font-family: ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: .12em; color: var(--lr-leise); margin: 24px 0 0; }
+.gs2 { position: relative; border-radius: 14px; background: #FBF5E6; color: #241A0E; filter: drop-shadow(0 6px 10px #0003);
   -webkit-mask: radial-gradient(circle 9px at 0 calc(100% - 64px), #0000 98%, #000), radial-gradient(circle 9px at 100% calc(100% - 64px), #0000 98%, #000); -webkit-mask-composite: source-in;
   mask: radial-gradient(circle 9px at 0 calc(100% - 64px), #0000 98%, #000), radial-gradient(circle 9px at 100% calc(100% - 64px), #0000 98%, #000); mask-composite: intersect; }
-.gs2 .gk { display: flex; justify-content: space-between; gap: 8px; padding: 8px 14px; border-radius: 16px 16px 0 0; background: linear-gradient(90deg, #1B0C3A, #3B1D5E); color: #FFD23F; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; }
-.gs2 .gk span:first-child { display: inline-flex; align-items: center; gap: 5px; } .gs2 .gk svg { width: 11px; height: 11px; } .gs2 .gk span:last-child { color: #E8DDFF; opacity: .85; }
-.gs2 .gs-in { position: relative; padding: 12px 14px 10px; } .gs2 .gs-in h3 { font-size: 21px; line-height: 1.1; max-width: 80%; margin: 0; overflow-wrap: anywhere; } .gs2 .gs-in p { font-size: 14.5px; color: #4A3A66; margin: 4px 0 0; max-width: 86%; }
-.gs-perf { height: 8px; margin: 0 12px; background: radial-gradient(circle, #1B0C3A30 1.6px, #0000 2.1px) 0 50% / 9px 8px repeat-x; }
-.gs2 .gs-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 56px; padding: 4px 14px 8px; border-radius: 0 0 16px 16px; background: #FFF4D6; }
-.gs-ein { margin-left: auto; min-height: 48px; padding: 0 20px; border-radius: 14px; border: 0; background: #FFD23F; color: #11161D; font: inherit; font-weight: 700; font-size: 17px; box-shadow: 0 4px 0 #C79E1C; cursor: pointer; }
+.gs2 .gk { display: flex; justify-content: space-between; gap: 8px; padding: 8px 14px; border-radius: 14px 14px 0 0; background: linear-gradient(90deg, #7A1424, #A61E33 60%, #7A1424); color: #FFE7A8; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; }
+.gs2 .gk span:first-child { display: inline-flex; align-items: center; gap: 5px; } .gs2 .gk svg { width: 11px; height: 11px; } .gs2 .gk span:last-child { color: #FFE7A8; opacity: .9; }
+.gs2 .gs-in { position: relative; padding: 12px 16px 10px; box-shadow: inset 0 1px 0 #E9C46A; } .gs2 .gs-in h3 { font-size: 21px; line-height: 1.15; max-width: 82%; margin: 0; overflow-wrap: anywhere; } .gs2 .gs-in p { font-size: 14.5px; color: #5A4632; margin: 4px 0 0; max-width: 86%; }
+.gs-perf { height: 8px; margin: 0 12px; background: radial-gradient(circle, #B98A2A80 1.6px, #0000 2.1px) 0 50% / 9px 8px repeat-x; }
+.gs2 .gs-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 56px; padding: 4px 16px 10px; border-radius: 0 0 14px 14px; background: #F3E8CC; }
+.gs-ein { margin-left: auto; min-height: 48px; padding: 0 20px; border-radius: 14px; border: 0; background: linear-gradient(180deg, #F6DC8C, #E9C46A); color: #2A1A05; font: inherit; font-weight: 700; font-size: 17px; box-shadow: 0 3px 0 #A97C1E; cursor: pointer; }
 .gs-ein.zweit { background: transparent; box-shadow: inset 0 0 0 2px #C9C4B6; }
-.gs-ein:focus-visible { outline: 3px solid #1B0C3A; outline-offset: 2px; }
+.gs-ein:focus-visible { outline: 3px solid #7A1424; outline-offset: 2px; }
 .gs-ein[disabled] { opacity: .6; cursor: default; }
 .gs-frage { flex: 1 1 100%; font-weight: 700; font-size: 15px; margin: 4px 0 0; }
-.gs-status { font-size: 14px; font-weight: 700; color: #4A3A66; }
+.gs-status { font-size: 14px; font-weight: 700; color: #5A4632; }
 .gs-fehler { flex: 1 1 100%; color: #A8410F; font-weight: 700; font-size: 14px; margin: 0; }
 .gs-stempel { margin-left: auto; font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 800; letter-spacing: .14em; color: #5A6270; border: 2px solid currentColor; border-radius: 6px; padding: 3px 7px; transform: rotate(-9deg); opacity: .85; }
 .gs2.eingeloest, .gs2.verbraucht { background: #ECEAE3; color: #6B7280; filter: grayscale(1) drop-shadow(0 2px 4px #0001); opacity: .82; }
@@ -289,7 +319,7 @@ a.karte2.gs-link { display: block; text-decoration: none; }
 .gs2.krampus .gs-perf { background-image: radial-gradient(circle, #FF9A8A40 1.6px, #0000 2.1px); } .gs2.krampus .gs-fuss { background: #1C0A0E; }
 .gs2.krampus .gs-status { color: #FF9A8A; }
 .gs2.krampus.erledigt { filter: grayscale(.6); opacity: .8; } .gs2.krampus.erledigt h3 { text-decoration: line-through; }
-.kr-huf2 { position: absolute; right: 12px; top: 12px; width: 28px; height: 28px; color: #D9363E; opacity: .5; transform: rotate(14deg); }
+.kr-huf2 { position: absolute; right: 14px; top: 12px; width: 28px; height: 28px; color: #D9363E; opacity: .5; transform: rotate(14deg); }
 .gs-tausch { margin-top: 10px; padding: 12px; border-radius: 14px; background: var(--lr-flaeche); border: 1px solid var(--lr-linie); color: var(--lr-text); }
 .gs-tausch fieldset { border: 0; padding: 0; margin: 8px 0 0; } .gs-tausch legend { font-weight: 700; font-size: 14px; }
 .gs-tausch label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; }

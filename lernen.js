@@ -2401,7 +2401,10 @@ let lernRkStadtLesen = null; // TEMPO: letzter Abruf „Bordkarten der Stadt“ 
 // Außerhalb läuft kein Advent-Code und es gibt keinen zusätzlichen Abruf. Prüfen/Abschalten: localStorage „lern.advent“ = „an“ | „aus“.
 // Grafik, Motive, Ansichten und CSS liegen in lernen-advent.js / lernen-advent.css – nachgeladen nur im Fenster bzw. auf den Advent-Seiten.
 // Server (ADVENT-S, inhalte/design/advent/server.md): schule_advent_*; fehlt er („Unbekannte Aktion“) oder ist er aus („nicht_aktiv“), zeigt die App nichts.
-const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, qualitaet: 'auto' }; // qualitaet: Kartenebene 'auto' | 'voll' | 'still' (lernen-advent.js, festQualitaet); // tausch: Kind-Bedienung der Tauschkarte, nur wenn der Server sie meldet (tausch.aktiv)
+const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, qualitaet: 'auto', karte: true }; // tausch: Kind-Bedienung der Tauschkarte (nur wenn der Server tausch.aktiv meldet); qualitaet: Kartenebene 'auto' | 'voll' | 'still' | 'aus' (lernen-advent.js, festQualitaet)
+// karte: Weihnachts-Ebene der Reisekarte (Dekoration) – false = gar nicht ausliefern, unabhängig vom Server-Schalter (Kalender/Türchen/Gutscheine bleiben; Urteil 1241/3)
+// Stufe „aus“ der Qualität (Schalter oder heute auf diesem Gerät gemessen): die Ebene wird gar nicht erst angelegt
+function lernFestAus() { try { const q = localStorage.getItem('lern.advent.qualitaet') || LERN_ADVENT.qualitaet; return q === 'aus' || (q === 'auto' && localStorage.getItem('lern.advent.aus') === lernAdventTag()); } catch { return false; } }
 function lernAdventFenster(d = new Date()) {
   let s = null; try { s = localStorage.getItem('lern.advent'); } catch { /* egal */ }
   if (s === 'aus') return false; if (s === 'an') return true;
@@ -2505,7 +2508,7 @@ async function lernAdventSeite(name, arg) {
   return window[name](arg);
 }
 async function viewAdvent(arg) { setChrome('Adventskalender', { back: true, showTabs: false }); loading(); return lernAdventSeite('lernAdventKalenderSeite', arg); }
-async function viewGutscheine(arg) { setChrome('Meine Gutscheine', { back: true, showTabs: false }); loading(); return lernAdventSeite('lernAdventGutscheinSeite', arg); }
+async function viewGutscheine(arg) { setChrome('Adventskalender', { back: true, showTabs: false }); loading(); return lernAdventSeite('lernAdventKalenderSeite', `${String(arg || '').split('-')[0]}-gutscheine`); } // App-4: dieselbe Seite, beim Gutschein-Bereich
 async function viewAdventEltern() { setChrome('Adventskalender', { back: true, tab: 'lernen' }); loading(); return lernAdventSeite('lernAdventElternSeite'); }
 
 function lernReisekarte(d, karte, start) {
@@ -2560,7 +2563,7 @@ function lernReisekarte(d, karte, start) {
   const ebenen = { meer: s('g'), land: s('g', { class: 'rk-laender' }), kette: s('g', { class: 'rk-kette' }), route: s('g', { class: 'rk-routen' }), oben: s('g', { class: 'rk-oben' }) };
   // Advent: Weihnachts-Ebene „Winternacht“ (nur Grafik, fängt keine Tipps ab) – Tönung/Nordlicht UNTER Routen, Pins und Namen; Mützen, Stern, Stiefel, Feuerwerk
   // darüber; Lichterkette, Schneehaube, Schnee und Schlitten als feste Ebene am Kartenrand. Gezeichnet in lernen-advent.js (lernFestZeichnen).
-  const fest = lernAdventFenster() && lernNeu(kind) ? { unter: s('g', { class: 'rk-fest-unter', 'pointer-events': 'none', 'aria-hidden': 'true' }), oben: s('svg', { class: 'rk-fest', 'aria-hidden': 'true', focusable: 'false' }),
+  const fest = LERN_ADVENT.karte !== false && lernAdventFenster() && lernNeu(kind) && !lernFestAus() ? { unter: s('g', { class: 'rk-fest-unter', 'pointer-events': 'none', 'aria-hidden': 'true' }), oben: s('svg', { class: 'rk-fest', 'aria-hidden': 'true', focusable: 'false' }),
     rand: el('div', { class: 'rk-fest-rand', 'aria-hidden': 'true' }), nacht: lernGestaltung(kind) === 'nacht' } : null;
   svg.append(s('defs', {}, s('pattern', { id: 'rk-schraffur', width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, s('rect', { width: 6, height: 6, class: 'rk-schr-g' }), s('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'rk-schr-l' })),
     s('clipPath', { id: 'rk-kreis', clipPathUnits: 'objectBoundingBox' }, s('circle', { cx: 0.5, cy: 0.5, r: 0.5 }))), ebenen.meer, ebenen.land, fest?.unter, ebenen.kette, ebenen.route, ebenen.oben);
@@ -5382,7 +5385,14 @@ function lernMischSammel(t) {
 // Nennt die Option etwas, das in der Frage steht? (ein kennzeichnendes Wort/Zeichen der Option kommt in der Frage vor; Füllwörter zählen nicht)
 const LERN_MISCH_FUELL = new Set('ist sind hat haben wird werden war nur die der das den dem des ein eine einen einer und oder nach von mit mehr weniger weil es er sie um zu nicht auch so als bei für in im an auf aus man immer noch schon dann wenn denn'.split(' '));
 const lernMischWoerter = (t) => lernMischText(t).split(/[^\p{L}\p{N}\u00b2\u00b3\u00b9\u2070-\u209f]+/u).filter((w) => w && !LERN_MISCH_FUELL.has(w));
-function lernMischGenannt(roh, frage) { const fw = new Set(lernMischWoerter(frage)); return lernMischWoerter(roh).some((w) => fw.has(w)); }
+// Urteil 1241/7: wie viele der übrigen Optionen nennen etwas Eigenes aus der Frage? Ein Wort zählt nur für die Option, in der es allein vorkommt – ein
+// gemeinsames Gattungswort („Methode“, auch wenn es in einer anderen Option nur als Wortteil steht wie in „Streifenmethode“, ab 4 Zeichen) zählt nicht.
+function lernMischGenannt(andere, frage) {
+  const fw = new Set(lernMischWoerter(frage)); const ws = andere.map((o) => new Set(lernMischWoerter(o)));
+  const teilt = (w, y) => y === w || (w.length >= 4 && y.includes(w)); // w ist der allgemeine Teil eines Worts der anderen Option („methode“ in „streifenmethode“); das Kompositum selbst bleibt eigen
+  const eigen = (w, i) => ws.every((x, j) => j === i || ![...x].some((y) => teilt(w, y)));
+  return ws.filter((x, i) => [...x].some((w) => fw.has(w) && eigen(w, i))).length;
+}
 // Grund, warum NICHT gemischt wird (null = mischen erlaubt). Auch für die Prüfung der Aufgabendateien (Bericht MI).
 function lernMischAusnahme(a) {
   const liste = a?.antworten || [];
@@ -5395,8 +5405,8 @@ function lernMischAusnahme(a) {
   // Urteil 1230: „keines der beiden Verfahren | beide Verfahren | die Streifenmethode | die Monte-Carlo-Methode“ – die Frage nennt die Verfahren nicht → nicht mischen.
   const sammel = liste.map((roh) => lernMischSammel(lernMischText(roh)));
   if (sammel.includes('kurz')) return 'sammeloption';
-  if (sammel.some(Boolean)) { const andere = liste.filter((_, i) => !sammel[i]); const genannt = andere.filter((roh) => lernMischGenannt(roh, f)).length;
-    if (genannt < Math.min(2, andere.length) || !andere.length) return 'sammeloption'; } // mindestens zwei der gemeinten Dinge stehen in der Frage, sonst nicht mischen
+  if (sammel.some(Boolean)) { const andere = liste.filter((_, i) => !sammel[i]); // immer mindestens zwei eigene Treffer (eine übrige Option allein genügt nie)
+    if (andere.length < 2 || lernMischGenannt(andere, f) < 2) return 'sammeloption'; } // mindestens zwei der gemeinten Dinge stehen in der Frage, sonst nicht mischen
   for (const [grund, re] of LERN_MISCH_FRAGE) if (re.test(f)) return 'frage_' + grund;
   if (LERN_MISCHEN_ZAHLENFOLGE_BEHALTEN) {
     const z = liste.map(lernMischZahl);

@@ -138,7 +138,7 @@ def bauen():
        'Das stimmt immer, denn verdoppelt man eine Zahl, die auf einem Strich liegt, kommt man jedes Mal wieder genau auf einen Strich.',
        'Das stimmt manchmal, denn runde Zahlen wie Tausender liegen auf jedem Zahlenstrahl auf einem Strich.',
        'Das lässt sich nicht entscheiden, denn dafür bräuchte man die Länge eines Abstands in Zentimetern.'], 0,
-      {1: 'Das gilt nur, wenn der Strahl bei 0 beginnt; hier beginnt er bei 300, und schon 300 · 2 = 600 liegt zwischen 500 und 700.',
+      {1: 'Gegenbeispiel aus der Aufgabe: 300 liegt auf einem Strich, das Doppelte 600 liegt aber zwischen den Strichen 500 und 700.',
        2: '1 000 liegt zwischen den Strichen 900 und 1 100; eine runde Zahl muss nicht auf einem Strich liegen.',
        3: 'Ob eine Zahl auf einem Strich liegt, hängt nur von den Zahlen an den Strichen ab, nicht von der Länge in cm.'},
       'Die Striche gehören zu 300, 500, 700, 900, 1 100, …: jedes Mal eine ungerade Anzahl von Hundertern (3, 5, 7, 9, 11, …). Verdoppelt man eine solche Zahl, entsteht eine gerade Anzahl von Hundertern: '
@@ -267,15 +267,15 @@ def bauen():
        'Sie ist genau richtig, denn Aufrunden und Abrunden gleichen sich im Produkt aus.'], 0,
       {1: 'Toms Schätzung kann auch zu klein sein: 12 · 19 = 228, geschätzt 10 · 20 = 200.',
        2: 'Toms Schätzung kann auch zu groß sein: 18 · 11 = 198, geschätzt 20 · 10 = 200.',
-       3: 'Auf- und Abrunden gleichen sich im Produkt nicht aus: 12 · 19 = 228, aber 10 · 20 = 200.'},
-      'Bei Tom wird ein Faktor größer und der andere kleiner. Je nach Zahlen überwiegt das eine oder das andere: 12 · 19 = 228 wird zu 10 · 20 = 200 (zu klein), 18 · 11 = 198 wird zu 20 · 10 = 200 (zu groß). '
-      'Ohne Toms Zahlen lässt sich also nicht sagen, ob seine Schätzung zu groß oder zu klein ist. Bei Lea ist es anders: Beide Faktoren werden größer, also auch das Produkt.',
+       3: 'Auf- und Abrunden gleichen sich im Produkt nicht immer aus: 12 · 19 = 228, aber 10 · 20 = 200.'},
+      'Bei Tom wird ein Faktor größer und der andere kleiner. Je nach Zahlen überwiegt das eine oder das andere: 12 · 19 = 228 wird zu 10 · 20 = 200 (zu klein), 18 · 11 = 198 wird zu 20 · 10 = 200 (zu groß), und 12 · 25 = 300 wird zu 10 · 30 = 300 (genau gleich). '
+      'Ohne Toms Zahlen lässt sich also nicht sagen, ob seine Schätzung zu groß, zu klein oder genau richtig ist. Bei Lea ist es anders: Beide Faktoren werden größer, also auch das Produkt.',
       'Die Übungen rechnen eine Schätzung aus; hier wird ohne Zahlen über die Richtung des Schätzfehlers entschieden, auch dass sie bei gemischtem Runden offen bleibt.')
     A(lz, 'sicherung', 'begruenden', None, 3, LP,
-      'Klasse A meldet „rund 300 € gesammelt“ (auf Hunderter gerundet), Klasse B meldet „rund 280 € gesammelt“ (auf Zehner gerundet). Beide Beträge sind ganze Euro. Welche Aussage stimmt?',
+      'Klasse A meldet „rund 300 € gesammelt“ (auf Hunderter gerundet), Klasse B meldet „rund 280 € gesammelt“ (auf Zehner gerundet). Beide Beträge sind ganze Euro. Welche Aussage über die Beträge, die die Klassen wirklich gesammelt haben, stimmt?',
       ['Das lässt sich nicht sagen, denn A kann 250 € bis 349 € gesammelt haben, B 275 € bis 284 €.',
        'Klasse A hat sicher mehr gesammelt, denn eine auf Hunderter gerundete Zahl liegt nie unter einer auf Zehner gerundeten.',
-       'Klasse B hat sicher mehr gesammelt, denn A kann nach dem Runden auf Hunderter nicht mehr als 300 € haben.',
+       'Klasse B hat sicher mehr gesammelt, denn A kann in Wirklichkeit nicht mehr als 300 € gesammelt haben.',
        'Beide haben gleich viel gesammelt, denn beim Runden verschwinden die Unterschiede zwischen den Beträgen.'], 0,
       {1: 'Gerundete Zahlen verschiedener Genauigkeit lassen sich so nicht vergleichen: A kann auch nur 260 € haben, B 282 €.',
        2: 'Auf Hunderter gerundet 300 € heißt 250 € bis 349 €; A kann also auch mehr als 300 € haben, zum Beispiel 340 €.',
@@ -359,14 +359,14 @@ def bauen():
       'Führende Nullen bei Zweierzahlen; die Übungen wandeln Zahl für Zahl um.')
     A(lz, 'korrektur', 'begruenden', None, 2, LP,
       'Die Zweierzahl A enthält mehr Einsen als die Zweierzahl B (beide beginnen mit 1). Was folgt daraus für ihre Werte im Zehnersystem?',
-      ['Nichts Sicheres, denn für den Wert zählt, an welchen Stellen die Einsen stehen, und nicht, wie viele es sind.',
+      ['Nichts Sicheres, denn aus der Anzahl der Einsen allein folgt nicht, welche der beiden Zahlen größer ist.',
        'A ist größer, denn jede Eins ist gleich viel wert, ganz egal, an welcher Stelle sie steht.',
        'A ist nur dann größer, wenn A auch mehr Stellen hat als B, denn bei gleich vielen Stellen zählen die Einsen nicht.',
        'B ist größer, denn wer mit weniger Einsen auskommt, braucht dafür mehr Stellen und ist deshalb größer.'], 0,
       {1: 'Es kommt darauf an, wo die Einsen stehen: 111 = 7 hat drei Einsen, 1000 = 8 nur eine und ist trotzdem größer.',
        2: 'Auch bei gleich vielen Stellen kann A größer sein: 11 = 3 hat mehr Einsen als 10 = 2 und ist größer.',
        3: 'Weniger Einsen bedeuten nicht mehr Stellen: 10 hat weniger Einsen als 11 und ist kleiner.'},
-      'Der Wert hängt davon ab, an welchen Stellen die Einsen stehen, nicht wie viele es sind. 111 = 4 + 2 + 1 = 7 hat drei Einsen, 1000 = 8 nur eine; trotzdem ist 1000 größer. 11 = 3 hat mehr Einsen als 10 = 2 und ist größer. '
+      'Welche Zahl größer ist, hängt davon ab, an welchen Stellen die Einsen stehen; aus ihrer Anzahl allein folgt es nicht. 111 = 4 + 2 + 1 = 7 hat drei Einsen, 1000 = 8 nur eine; trotzdem ist 1000 größer. 11 = 3 hat mehr Einsen als 10 = 2 und ist größer. '
       'Aus der Zahl der Einsen allein folgt also nichts über die Größe.',
       'Die Übungen vergleichen zwei gegebene Zweierzahlen durch Umrechnen; hier wird allgemein entschieden, ob die Zahl der Einsen etwas über die Größe sagt.')
     Z(lz, 'sicherung', 'transfer', None, 3, LP,

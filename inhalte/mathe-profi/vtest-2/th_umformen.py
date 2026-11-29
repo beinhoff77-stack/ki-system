@@ -112,7 +112,8 @@ def bauen():
        (1, 39, '19 + 19 + 1', 'den Wert 20 mitgezählt, der nur bei a = b entstünde'),
        (1, 19, '19', 'nur die Paare mit a größer als b betrachtet'),
        (2, 1, '20 − (20 − 1)', 'a möglichst groß und b möglichst klein gewählt'),
-       (2, -1, '20 − 20 − 1', 'die Klammer weggelassen, ohne das Vorzeichen von b zu ändern')],
+       (2, 17, '20 − 1 − 2', 'die Klammer als 20 − a − b aufgelöst und dann mit a = 1, b = 2 den größten Wert gesucht'),
+       (2, -1, '20 − 20 − 1', 'die Klammer als 20 − a − b aufgelöst und dazu a möglichst groß und b möglichst klein gewählt (a = 20, b = 1)')],
       '20 − (a − b) = 20 − a + b = 20 + (b − a). Der Wert hängt also nur vom Unterschied b − a ab. Bei zwei verschiedenen Zahlen von 1 bis 20 kann b − a jede Zahl von −19 bis 19 außer 0 sein, also 38 verschiedene Werte (1 bis 39 ohne 20). '
       'Am größten wird der Term für b = 20 und a = 1: 20 − (1 − 20) = 39. Alle 380 Paare auszurechnen ist nicht nötig.',
       'Die Übungen lösen eine Klammer für gegebene Zahlen auf; hier zeigt das Auflösen, dass der Wert nur vom Unterschied zweier Zahlen abhängt, und darüber wird gezählt.')
@@ -131,14 +132,14 @@ def bauen():
       'Dann sind es dieselben Terme, also gleichwertig. Vorsicht: Das gilt nur, weil beide die Form a · x + b haben. x² und 3x − 2 haben zum Beispiel für x = 1 und x = 2 denselben Wert und sind trotzdem nicht gleichwertig.',
       'Die Übungen zeigen, dass ein einzelnes Beispiel keine Gleichwertigkeit beweist; hier wird begründet, warum bei Termen der Form a · x + b zwei Einsetzungen doch genügen.')
     A(lz, 'korrektur', 'darstellung', None, 2, LP,
-      'Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n mit dem Term 4 + 3 · (n − 1) gezählt, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?',
+      'Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n von links nach rechts gezählt und dafür den Term 4 + 3 · (n − 1) aufgeschrieben, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?',
       ['Die 4 sind die Hölzer des ersten Quadrats, 3 · (n − 1) sind je 3 neue Hölzer für die übrigen n − 1 Quadrate.',
        'Die 4 sind die Hölzer jedes Quadrats, 3 · (n − 1) sind die gemeinsamen Hölzer, die Mia danach wieder abzieht.',
        'Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten.',
-       'Die 4 sind die Hölzer des letzten Quadrats, 3 · (n − 1) sind die Hölzer, die den anderen Quadraten fehlen.'], 0,
+       'Die 4 sind die Hölzer an den beiden Enden der Reihe, 3 · (n − 1) sind die Hölzer, die den Quadraten dazwischen fehlen.'], 0,
       {1: 'Im Term wird 3 · (n − 1) addiert, nicht abgezogen, und gemeinsame Hölzer gibt es nur n − 1, nicht 3 · (n − 1).',
        2: 'Ecken sind keine Hölzer; oben und unten liegen zusammen 2n Hölzer, nicht 3 · (n − 1).',
-       3: 'Den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern dazugezählt.'},
+       3: 'An den Enden stehen nur 2 senkrechte Hölzer, und den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern des ersten Quadrats dazugezählt.'},
       'In 4 + 3 · (n − 1) steht die 4 einzeln, und 3 wird (n − 1)-mal genommen: erst ein ganzes Quadrat mit 4 Hölzern, dann für jedes der n − 1 weiteren Quadrate 3 neue Hölzer (eines teilt es mit dem Nachbarn). '
       'Probe: Figur 2 hat 4 + 3 = 7 Hölzer.',
       'Die Übungen prüfen, ob zwei Zählterme gleichwertig sind; hier wird umgekehrt aus dem Aufbau eines Terms die Zählweise gedeutet.')

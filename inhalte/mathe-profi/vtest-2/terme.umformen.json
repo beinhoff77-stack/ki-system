@@ -617,9 +617,17 @@
     },
     {
      "luecke": 2,
+     "antwort": 17,
+     "rechnung": "20 − 1 − 2",
+     "beschreibung": "die Klammer als 20 − a − b aufgelöst und dann mit a = 1, b = 2 den größten Wert gesucht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
      "antwort": -1,
      "rechnung": "20 − 20 − 1",
-     "beschreibung": "die Klammer weggelassen, ohne das Vorzeichen von b zu ändern",
+     "beschreibung": "die Klammer als 20 − a − b aufgelöst und dazu a möglichst groß und b möglichst klein gewählt (a = 20, b = 1)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -722,8 +730,8 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die 4 sind die Hölzer des letzten Quadrats, 3 · (n − 1) sind die Hölzer, die den anderen Quadraten fehlen.",
-     "beschreibung": "Den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern dazugezählt.",
+     "antwort": "Die 4 sind die Hölzer an den beiden Enden der Reihe, 3 · (n − 1) sind die Hölzer, die den Quadraten dazwischen fehlen.",
+     "beschreibung": "An den Enden stehen nur 2 senkrechte Hölzer, und den Quadraten fehlt nichts; 3 · (n − 1) wird zu den 4 Hölzern des ersten Quadrats dazugezählt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -750,10 +758,10 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n mit dem Term 4 + 3 · (n − 1) gezählt, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?"
+     "text": "Figur n besteht aus n Quadraten aus Streichhölzern in einer Reihe; benachbarte Quadrate haben ein Streichholz gemeinsam (Figur 1: 4 Hölzer, Figur 2: 7 Hölzer). Mia hat die Hölzer von Figur n von links nach rechts gezählt und dafür den Term 4 + 3 · (n − 1) aufgeschrieben, ohne ihn umzuformen. Wofür stehen in Mias Zählung die 4 und das 3 · (n − 1)?"
     },
     "a": [
-     "Die 4 sind die Hölzer des letzten Quadrats, 3 · (n − 1) sind die Hölzer, die den anderen Quadraten fehlen.",
+     "Die 4 sind die Hölzer an den beiden Enden der Reihe, 3 · (n − 1) sind die Hölzer, die den Quadraten dazwischen fehlen.",
      "Die 4 sind die Hölzer jedes Quadrats, 3 · (n − 1) sind die gemeinsamen Hölzer, die Mia danach wieder abzieht.",
      "Die 4 sind die Hölzer des ersten Quadrats, 3 · (n − 1) sind je 3 neue Hölzer für die übrigen n − 1 Quadrate.",
      "Die 4 sind die vier Ecken der ganzen Figur, 3 · (n − 1) sind die Hölzer oben und unten."

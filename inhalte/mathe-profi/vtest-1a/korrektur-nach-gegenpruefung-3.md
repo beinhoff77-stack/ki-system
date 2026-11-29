@@ -50,11 +50,11 @@ Geprüft: keine falsche Option mit für sich wahrer Begründung, wahrer Teilbeob
 
 | Kennung | Befund | geschlossen wie |
 |---|---|---|
-| 048 (Muss) | Erklärung schloss mit einem allgemeinen Satz „feiner runden gibt immer einen genaueren Überschlag“, der nicht stimmt | Schlusssatz auf das Beispiel begrenzt: Bei diesen Zahlen ist der Hunderter-Überschlag genauer; das gilt nicht für alle Zahlen, entscheiden kann erst der Vergleich mit dem genauen Ergebnis |
+| 048 (Muss) | Erklärung schloss mit einem allgemeinen Satz „feiner runden gibt immer einen genaueren Überschlag“, der nicht stimmt | Schlusssatz auf das Beispiel begrenzt: Bei diesen Zahlen ist der Hunderter-Überschlag genauer; das gilt nicht für alle Zahlen (Urteil 1243: Halbsatz zum Vergleich gestrichen) |
 | 001 | Lösungsweg begann mit Probieren | beginnt jetzt mit b² ≥ 2 · b für jede Basis b ab 2, gleich nur bei b = 2; danach wird die Hochzahl erhöht (jeder weitere Faktor verdoppelt die Potenz mindestens, das Produkt wächst nur um b) |
 | 004 | Schema-Zählung | 004 (direkter Potenzvergleich) ist die Schema-Aufgabe von schreibweise; Feld `schema` und Tabelle berichtigt |
 | 036 | erster Ablenker mit wahrer Teilbeobachtung (jede Teilzahl kommt einmal vor) | Begründung jetzt falsch für sich: zwei Teilprodukte genügten für zwei zerlegte Zahlen |
-| 034 | Durchsicht der Erklärtexte | „Auch bei Mal und Geteilt geht das nicht“ las sich wie ein allgemeines Verbot; jetzt: Auch bei Mal und Geteilt dürfen die Zeichen nicht an ihrem Platz bleiben |
+| 034 | Durchsicht der Erklärtexte | „Auch bei Mal und Geteilt geht das nicht“ las sich wie ein allgemeines Verbot; nach Urteil 1243: Vertauscht man einen Faktor mit einem Divisor, ohne die Zeichen mitzunehmen, kann sich der Wert ändern |
 
 Alle anderen Erklär- und Rückmeldetexte der Einheit habe ich auf zu allgemeine Merksätze geprüft (immer, nie, jede, je … desto, muss, darf). Die übrigen Sätze gelten so, wie sie dastehen, oder sind auf das Beispiel bezogen. Weiter umgebaut habe ich nichts.
 
@@ -62,4 +62,4 @@ Alle anderen Erklär- und Rückmeldetexte der Einheit habe ich auf zu allgemeine
 
 - Kennung: `rr.ueberschlag`
 - Titel: Überschlag (runden, dann rechnen)
-- Kurztext: Man rundet die Zahlen auf eine passende Stelle und rechnet mit den gerundeten Zahlen weiter. Bei Summen und Produkten nichtnegativer Zahlen gilt: Wer alle Zahlen aufrundet, bekommt eine obere Schranke für das Ergebnis, wer alle abrundet, eine untere. Wird gemischt gerundet, kann der Überschlag zu groß, zu klein oder sogar genau richtig sein. Bei einer Differenz macht ein größerer Subtrahend das Ergebnis kleiner; bei positivem Dividenden und Teiler macht ein größerer Teiler den Quotienten kleiner. Beim Einkauf: Liegt eine obere Schranke der Kosten höchstens beim Budget, reicht das Geld sicher; liegt eine untere Schranke darüber, reicht es sicher nicht; sonst enger schätzen oder genau rechnen.
+- Kurztext: Man rundet die Zahlen auf eine passende Stelle und rechnet mit den gerundeten Zahlen weiter. Bei Summen und Produkten nichtnegativer Zahlen gilt: Wer alle Zahlen aufrundet, bekommt eine obere Schranke für das Ergebnis, wer alle abrundet, eine untere. Wird gemischt gerundet, kann der Überschlag zu groß, zu klein oder sogar genau richtig sein. Bei einer Differenz mit gleichem Minuenden macht ein größerer Subtrahend das Ergebnis kleiner; bei gleichem positivem Dividenden und positivem Teiler macht ein größerer Teiler den Quotienten kleiner. Beim Einkauf: Liegt eine obere Schranke der Kosten höchstens beim Budget, reicht das Geld sicher; liegt eine untere Schranke darüber, reicht es sicher nicht; sonst enger schätzen oder genau rechnen.

@@ -1,6 +1,6 @@
 # Runde VT1A: Verstehens-Aufgaben für Tests, Klasse 5
 
-Stand 29.11.2026 (nach Gegenprüfung, Urteil 1233, 1237 und 1240; siehe `korrektur-nach-gegenpruefung-2.md` und `-3.md`). Nichts davon ist eingespielt; es sind nur Inhalte in `inhalte/mathe-profi/vtest-1a/`.
+Stand 29.11.2026 (nach Gegenprüfung, Urteil 1233, 1237, 1240 und 1243; siehe `korrektur-nach-gegenpruefung-2.md` und `-3.md`). Nichts davon ist eingespielt; es sind nur Inhalte in `inhalte/mathe-profi/vtest-1a/`.
 
 **55 Aufgaben** in zwei Einheiten (11 von 21 Lernzielen: `zahlen.potenzen_basis` 4 von 7, `zahlen.rechengesetze` 7 von 14). Je Lernziel **1 Test-Aufgabe** (`ersetzt_test`), **2 Korrektur-** und **2 Sicherungs-Aufgaben** (Entscheidung des Nutzers; vorher 1/3/3). Kennungen `VT1A-001` bis `VT1A-055`.
 

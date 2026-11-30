@@ -22,9 +22,14 @@ Kennungen VT1B-140 bis VT1B-154 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 - `python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py vtest-1b/<einheit>.json`: 0 auffällig.
 - `python3 tools/vtest_pruefen.py --runde 1b`: „OK – keine Fehler“ (seit lernen-app die Einheiten in `auswahl.json` und `gleichungen.formeln` als Einheit 21 in `rollend-einheiten.json` führt).
 
-## Blindlösung (Vorgabe 20)
+## Blindlösung (Vorgabe 20) – Stand nach Urteil 1275
 
-Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Nach Urteil 1273 der Gegenprüfung geändert: 145, 168; 125 mit Fundstelle belegt und unverändert. Nach dem dritten Blindlauf nochmals geändert: 145, 168. Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann.
+
+- **1. Lauf (alle 15):** alle Antworten wie Soll, keine Aufgabe „zu schwer“.
+- **2. Lauf (geänderte 145, 153):** wie Soll.
+- **3. und 4. Lauf (145 nach Umbau):** wie Soll; Befunde zur Passung eingearbeitet.
+- **Gegenprüfung:** Urteil 1275 „Ja“ (145 bestätigt). Kein Lauf steht aus.
 
 ## Kennzeichen `schema`
 

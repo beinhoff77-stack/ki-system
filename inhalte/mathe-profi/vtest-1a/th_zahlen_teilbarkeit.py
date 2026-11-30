@@ -85,7 +85,7 @@ neu(T, "endziffer", "korrektur", "umkehr", W(
     "Nicht durch 2 teilbar: Die Endziffer 7 ist ungerade.",
     [("Durch 2 teilbar: Die erste Ziffer 4 ist gerade.", "Wie das Kind auf die erste statt auf die letzte Ziffer geschaut", 4627 % 2 == 1),
      ("Durch 2 teilbar: Die Ziffer 6 in der Mitte ist gerade.", "Auf eine Ziffer in der Mitte geschaut; es zählt nur die Endziffer", 4627 % 2 == 1),
-     ("Das kann man nicht sagen, ohne zu teilen.", "Die Regel mit der Endziffer nicht benutzt; sie entscheidet sofort", None)],
+     ("Das kann man nicht sagen: Die Endziffer allein reicht nicht, man muss teilen.", "Der Endziffer nicht getraut; für 2 entscheidet sie sofort", None)],
     "Für die Teilbarkeit durch 2 zählt nur die Endziffer. Die Endziffer von 4 627 ist 7, also ungerade. "
     "4 627 ist nicht durch 2 teilbar (4 627 : 2 = 2 313 Rest 1). Die 4 vorne spielt keine Rolle.",
     4627 % 2 == 1), regel=BS, lehrplan=LP, idee="nur_die_letzte_ziffer", bauplan="b", schema=False, alt=None,
@@ -143,16 +143,17 @@ neu(T, "quersumme", "korrektur", "umkehr", Z(
     regel=BS, lehrplan=LP, idee="regel_nur_fuer_drei", bauplan="b", schema=False, alt=None,
     bestand="themen quersumme (Fehlerbild) „13 hat die Quersumme 4, ist aber nicht durch 4 teilbar“",
     unterschied="Dort ist das Gegenbeispiel genannt; hier muss das kleinste dreistellige Gegenbeispiel selbst gefunden werden, und ein Ablenker ist eine Zahl, bei der der falsche Satz zufällig stimmt. Warum kein Schema: Kein geübtes Verfahren, man sucht ein Gegenbeispiel.")
-neu(T, "quersumme", "korrektur", "umkehr", Z(
-    "Eine Zahl hat die Quersumme 17. Welche kleinste Zahl musst du zu ihr addieren, damit das Ergebnis durch 3 teilbar ist?",
-    1, "18 - 17", lambda: next(k for k in range(1, 10) if all((n + k) % 3 == 0 for n in range(10, 2000) if sum(map(int, str(n))) == 17)),
-    "Eine Zahl mit der Quersumme 17 ist nicht durch 3 teilbar, denn 17 ist nicht durch 3 teilbar. Die nächste Zahl der Dreierreihe nach 17 ist 18. "
-    "Addiert man 1, ist das Ergebnis durch 3 teilbar. Beispiel: 89 + 1 = 90, Quersumme 9; 377 + 1 = 378, Quersumme 18.",
-    [(4, "Die übernächste Zahl der Dreierreihe genommen: 21 − 17", "21 - 17"),
-     (3, "Gedacht, man müsse immer 3 addieren", "3")]),
-    form="umkehren", regel=BS, lehrplan=LP, idee="quersumme_bis_zur_dreierreihe", bauplan="c", schema=False, alt=None,
-    bestand="themen quersumme „Ist … durch 3 teilbar?“",
-    unterschied="Dort wird für eine bekannte Zahl entschieden; hier ist nur die Quersumme bekannt, und man muss rückwärts den kleinsten Zuschlag bis zur Dreierreihe finden. Warum kein Schema: Die Zahl selbst ist nicht gegeben.")
+neu(T, "quersumme", "korrektur", "umkehr", W(
+    "Ein Kind sagt: „6 078 ist nicht durch 3 teilbar, weil die Endziffer 8 nicht durch 3 teilbar ist.“ Welche Antwort stimmt?",
+    "6 078 ist durch 3 teilbar: Die Quersumme 21 ist durch 3 teilbar.",
+    [("6 078 ist nicht durch 3 teilbar: Die Endziffer 8 ist nicht durch 3 teilbar.", "Wie das Kind die Endziffer-Regel (für 2, 5, 10) auf 3 übertragen", 6078 % 3 == 0),
+     ("6 078 ist nicht durch 3 teilbar: Die Quersumme 21 ist ungerade.", "Gerade und durch 3 teilbar verwechselt; 21 = 3 · 7", 21 % 3 == 0),
+     ("6 078 ist nicht durch 3 teilbar: Die erste Ziffer 6 ist gerade.", "Auf die erste Ziffer geschaut und gerade mit durch 3 teilbar verwechselt", 6078 % 3 == 0)],
+    "Für 3 zählt die Quersumme, nicht die Endziffer: 6 + 0 + 7 + 8 = 21. 21 ist durch 3 teilbar, also ist auch 6 078 durch 3 teilbar (6 078 : 3 = 2 026). "
+    "Die Endziffer-Regel gilt für 2, 5 und 10. Die erste Ziffer entscheidet nichts.",
+    6078 % 3 == 0 and 6 + 0 + 7 + 8 == 21, lage=2), regel=BS, lehrplan=LP, idee="quersumme_statt_endziffer", bauplan="b", schema=False, alt=None,
+    bestand="themen quersumme (Erklärung) „Ist die Quersumme durch 3 teilbar, dann auch die Zahl“; endziffer „Schau nur auf die Endziffer“",
+    unterschied="Dort je eine Regel für sich; hier überträgt ein Kind die Endziffer-Regel auf 3, und die Optionen trennen richtige und falsche Begründungen. Warum kein Schema: Gefragt ist die passende Begründung, nicht nur das Ergebnis. Ersetzt die erste Fassung „Quersumme 17“ (setzte gleiche Reste voraus, Blindlesung).")
 neu(T, "quersumme", "sicherung", "einkleidung", W(
     "Vier Klassen bekommen Bonbons: 2 581, 7 314, 3 334 und 6 662 Stück. Jede Klasse soll ihre Bonbons ohne Rest auf 3 Gruppen verteilen. Bei welcher Menge geht das?",
     "7 314",
@@ -167,9 +168,9 @@ neu(T, "quersumme", "sicherung", "einkleidung", W(
 neu(T, "quersumme", "sicherung", "begruenden", W(
     "Die Ziffern einer Zahl werden in eine andere Reihenfolge gebracht, zum Beispiel wird aus 4 125 die Zahl 5 214. Was gilt für die Teilbarkeit durch 3?",
     "Sie bleibt gleich, denn die Quersumme bleibt dieselbe.",
-    [("Sie kann sich ändern, weil die neue Zahl größer ist.", "Gedacht, die Größe entscheide; die Quersumme ist bei beiden 12", 4125 % 3 == 5214 % 3 == 0),
-     ("Sie hängt davon ab, ob die Endziffer gleich bleibt.", "Die Regel für 3 mit der Endziffer-Regel verwechselt", 4125 % 3 == 5214 % 3),
-     ("Sie bleibt gleich, aber bloß bei geraden Zahlen.", "Eine Bedingung erfunden; 4 125 ist ungerade und behält trotzdem die Quersumme 12", 4125 % 2 == 1)],
+    [("Sie kann sich ändern, denn die neue Zahl ist größer.", "Gedacht, die Größe entscheide; die Quersumme ist bei beiden 12", 4125 % 3 == 5214 % 3 == 0),
+     ("Sie hängt von der Endziffer ab, denn die Endziffer ändert sich.", "Die Regel für 3 mit der Endziffer-Regel verwechselt", 4125 % 3 == 5214 % 3),
+     ("Sie ändert sich, denn die Quersumme wird größer.", "Falsch zusammengezählt; die Quersumme bleibt bei beiden 12", 4 + 1 + 2 + 5 == 5 + 2 + 1 + 4)],
     "Die Quersumme zählt alle Ziffern zusammen, die Reihenfolge spielt dabei keine Rolle: 4 + 1 + 2 + 5 = 5 + 2 + 1 + 4 = 12. "
     "Weil die Teilbarkeit durch 3 nur von der Quersumme abhängt, bleibt sie beim Umstellen der Ziffern gleich.",
     all(int("".join(p)) % 3 == 4125 % 3 for p in __import__("itertools").permutations("4125"))), regel=BS, lehrplan=LP, idee="ziffern_umstellen", bauplan="e", schema=False, alt=None,

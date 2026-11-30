@@ -397,10 +397,10 @@
     },
     {
      "index": 3,
-     "antwort": "Das kann man nicht sagen, ohne zu teilen.",
+     "antwort": "Das kann man nicht sagen: Die Endziffer allein reicht nicht, man muss teilen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Regel mit der Endziffer nicht benutzt; sie entscheidet sofort"
+     "beschreibung": "Der Endziffer nicht getraut; für 2 entscheidet sie sofort"
     }
    ],
    "aufgabe": {
@@ -417,7 +417,7 @@
      "Durch 2 teilbar: Die erste Ziffer 4 ist gerade.",
      "Durch 2 teilbar: Die Ziffer 6 in der Mitte ist gerade.",
      "Nicht durch 2 teilbar: Die Endziffer 7 ist ungerade.",
-     "Das kann man nicht sagen, ohne zu teilen."
+     "Das kann man nicht sagen: Die Endziffer allein reicht nicht, man muss teilen."
     ],
     "o": {
      "index": 2
@@ -700,49 +700,60 @@
    "pool": "korrektur",
    "stufe": 2,
    "typ": "umkehr",
-   "form": "umkehren",
-   "antwortform": "zahl",
+   "form": null,
+   "antwortform": "auswahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "quersumme_bis_zur_dreierreihe",
-   "bauplan": "c",
+   "idee": "quersumme_statt_endziffer",
+   "bauplan": "b",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird für eine bekannte Zahl entschieden; hier ist nur die Quersumme bekannt, und man muss rückwärts den kleinsten Zuschlag bis zur Dreierreihe finden. Warum kein Schema: Die Zahl selbst ist nicht gegeben.",
+   "abgrenzung": "Dort je eine Regel für sich; hier überträgt ein Kind die Endziffer-Regel auf 3, und die Optionen trennen richtige und falsche Begründungen. Warum kein Schema: Gefragt ist die passende Begründung, nicht nur das Ergebnis. Ersetzt die erste Fassung „Quersumme 17“ (setzte gleiche Reste voraus, Blindlesung).",
    "regel": "id.zahlen.bausteine",
    "regel_name": "Bausteine",
    "fehlbilder": [
     {
-     "antwort": 4,
-     "rechnung": "21 - 17",
+     "index": 0,
+     "antwort": "6 078 ist nicht durch 3 teilbar: Die Endziffer 8 ist nicht durch 3 teilbar.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die übernächste Zahl der Dreierreihe genommen: 21 − 17"
+     "beschreibung": "Wie das Kind die Endziffer-Regel (für 2, 5, 10) auf 3 übertragen"
     },
     {
-     "antwort": 3,
-     "rechnung": "3",
+     "index": 1,
+     "antwort": "6 078 ist nicht durch 3 teilbar: Die Quersumme 21 ist ungerade.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, man müsse immer 3 addieren"
+     "beschreibung": "Gerade und durch 3 teilbar verwechselt; 21 = 3 · 7"
+    },
+    {
+     "index": 3,
+     "antwort": "6 078 ist nicht durch 3 teilbar: Die erste Ziffer 6 ist gerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Auf die erste Ziffer geschaut und gerade mit durch 3 teilbar verwechselt"
     }
    ],
-   "loesung_rechnung": "18 - 17",
    "aufgabe": {
     "l": "quersumme",
     "t": "quersumme",
     "p": "korrektur",
     "s": 2,
     "g": "umkehr",
-    "y": "zahl",
+    "y": "auswahl",
     "f": {
-     "text": "Eine Zahl hat die Quersumme 17. Welche kleinste Zahl musst du zu ihr addieren, damit das Ergebnis durch 3 teilbar ist?"
+     "text": "Ein Kind sagt: „6 078 ist nicht durch 3 teilbar, weil die Endziffer 8 nicht durch 3 teilbar ist.“ Welche Antwort stimmt?"
     },
+    "a": [
+     "6 078 ist nicht durch 3 teilbar: Die Endziffer 8 ist nicht durch 3 teilbar.",
+     "6 078 ist nicht durch 3 teilbar: Die Quersumme 21 ist ungerade.",
+     "6 078 ist durch 3 teilbar: Die Quersumme 21 ist durch 3 teilbar.",
+     "6 078 ist nicht durch 3 teilbar: Die erste Ziffer 6 ist gerade."
+    ],
     "o": {
-     "wert": 1
+     "index": 2
     },
-    "c": "18 - 17",
-    "w": "Eine Zahl mit der Quersumme 17 ist nicht durch 3 teilbar, denn 17 ist nicht durch 3 teilbar. Die nächste Zahl der Dreierreihe nach 17 ist 18. Addiert man 1, ist das Ergebnis durch 3 teilbar. Beispiel: 89 + 1 = 90, Quersumme 9; 377 + 1 = 378, Quersumme 18."
+    "w": "Für 3 zählt die Quersumme, nicht die Endziffer: 6 + 0 + 7 + 8 = 21. 21 ist durch 3 teilbar, also ist auch 6 078 durch 3 teilbar (6 078 : 3 = 2 026). Die Endziffer-Regel gilt für 2, 5 und 10. Die erste Ziffer entscheidet nichts."
    }
   },
   {
@@ -829,24 +840,24 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Sie kann sich ändern, weil die neue Zahl größer ist.",
+     "antwort": "Sie kann sich ändern, denn die neue Zahl ist größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gedacht, die Größe entscheide; die Quersumme ist bei beiden 12"
     },
     {
      "index": 2,
-     "antwort": "Sie hängt davon ab, ob die Endziffer gleich bleibt.",
+     "antwort": "Sie hängt von der Endziffer ab, denn die Endziffer ändert sich.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die Regel für 3 mit der Endziffer-Regel verwechselt"
     },
     {
      "index": 3,
-     "antwort": "Sie bleibt gleich, aber bloß bei geraden Zahlen.",
+     "antwort": "Sie ändert sich, denn die Quersumme wird größer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Eine Bedingung erfunden; 4 125 ist ungerade und behält trotzdem die Quersumme 12"
+     "beschreibung": "Falsch zusammengezählt; die Quersumme bleibt bei beiden 12"
     }
    ],
    "aufgabe": {
@@ -861,9 +872,9 @@
     },
     "a": [
      "Sie bleibt gleich, denn die Quersumme bleibt dieselbe.",
-     "Sie kann sich ändern, weil die neue Zahl größer ist.",
-     "Sie hängt davon ab, ob die Endziffer gleich bleibt.",
-     "Sie bleibt gleich, aber bloß bei geraden Zahlen."
+     "Sie kann sich ändern, denn die neue Zahl ist größer.",
+     "Sie hängt von der Endziffer ab, denn die Endziffer ändert sich.",
+     "Sie ändert sich, denn die Quersumme wird größer."
     ],
     "o": {
      "index": 0

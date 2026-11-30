@@ -584,14 +584,14 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Sie stimmt: Dann überlappen sich die Kreise immer.",
+     "antwort": "Sie stimmt: Ein Gegenbeispiel gibt es nicht, die Kreise überlappen dann immer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Den Fall „Kreis im Kreis“ übersehen: Der kleine Kreis kann ganz im großen liegen"
     },
     {
      "index": 2,
-     "antwort": "Sie ist falsch, wie dieses Beispiel zeigt: Radien 3 cm und 3 cm, Abstand 6 cm.",
+     "antwort": "Sie ist falsch, wie dieses Gegenbeispiel zeigt: Radien 3 cm und 3 cm, Abstand 6 cm.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Ein Beispiel gewählt, das die Bedingung gar nicht erfüllt: 3 + 3 ist nicht größer als 6"
@@ -616,9 +616,9 @@
      "text": "Aussage: „Zwei Kreislinien haben zwei Schnittpunkte, wenn ihre Radien zusammen größer sind als der Abstand der Mittelpunkte.“ Welche Antwort stimmt?"
     },
     "a": [
-     "Sie stimmt: Dann überlappen sich die Kreise immer.",
+     "Sie stimmt: Ein Gegenbeispiel gibt es nicht, die Kreise überlappen dann immer.",
      "Ein Gegenbeispiel zeigt, dass sie falsch ist: Radien 6 cm und 2 cm, Abstand 1 cm.",
-     "Sie ist falsch, wie dieses Beispiel zeigt: Radien 3 cm und 3 cm, Abstand 6 cm.",
+     "Sie ist falsch, wie dieses Gegenbeispiel zeigt: Radien 3 cm und 3 cm, Abstand 6 cm.",
      "Sie stimmt nur, wenn beide Radien gleich groß sind."
     ],
     "o": {
@@ -648,24 +648,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Gegossen wird nur der Rand, also die Kreislinie.",
+     "antwort": "Die Punkte, die genau 5 m vom Sprenger entfernt sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Wie das Kind „bis 5 m“ als „genau 5 m“ gelesen"
+     "beschreibung": "„Bis 5 m“ als „genau 5 m“ gelesen: nur die Kreislinie"
     },
     {
      "index": 2,
-     "antwort": "Gegossen wird alles, was nicht in der Kreisfläche liegt.",
+     "antwort": "Die Punkte, die weniger als 5 m vom Sprenger entfernt sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Innen und außen verwechselt"
+     "beschreibung": "Den Rand vergessen; „bis 5 m“ schließt 5 m ein"
     },
     {
      "index": 3,
-     "antwort": "Gegossen wird ein Streifen von 5 m Breite.",
+     "antwort": "Die Punkte, die mehr als 5 m vom Sprenger entfernt sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Kreisfläche und Streifen verwechselt; ein Streifen gehört zu einer Geraden"
+     "beschreibung": "Innen und außen verwechselt"
     }
    ],
    "aufgabe": {
@@ -676,13 +676,13 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Ein Rasensprenger erreicht alles bis 5 m. Ein Kind sagt: „Gegossen werden die Punkte auf der Kreislinie mit 5 m Radius.“ Welche Antwort stimmt?"
+     "text": "Ein Rasensprenger erreicht alles bis 5 m. Welche Punkte werden gegossen?"
     },
     "a": [
-     "Gegossen wird nur der Rand, also die Kreislinie.",
-     "Gegossen wird die ganze Kreisfläche, nicht nur ihr Rand.",
-     "Gegossen wird alles, was nicht in der Kreisfläche liegt.",
-     "Gegossen wird ein Streifen von 5 m Breite."
+     "Die Punkte, die genau 5 m vom Sprenger entfernt sind",
+     "Die Punkte, die 5 m oder weniger vom Sprenger entfernt sind",
+     "Die Punkte, die weniger als 5 m vom Sprenger entfernt sind",
+     "Die Punkte, die mehr als 5 m vom Sprenger entfernt sind"
     ],
     "o": {
      "index": 1

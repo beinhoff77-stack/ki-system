@@ -271,7 +271,7 @@ wahl_genau("067", lambda o: term(o) == -15 + 6)
 zahl("068", next(x for x in range(-50, 50) if 4 + x == -7))
 wahl_genau("069", lambda o: term(o) == max(-40 + 25, -25 + 40, -40 - 25, 40 - 50))
 PAARE = [(a, b) for a in range(-25, 0) for b in range(1, 26)]
-regeln_070 = {"über null weiter": lambda a, b: b > -a, "weiter von 0": lambda a, b: -a > b, "vorne": lambda a, b: True, "gleich weit": lambda a, b: -a == b}
+regeln_070 = {"über null weiter": lambda a, b: b > -a, "weiter von 0": lambda a, b: -a > b, "vorne": lambda a, b: True, "kleiner als 10": lambda a, b: b < 10}
 wahl_genau("070", lambda o: all(next(f for k, f in regeln_070.items() if k in o)(a, b) == (a + b < 0) for a, b in PAARE))
 # subtrahieren
 S_071 = [x for x in range(-100, 101) if 6 - x > 6]
@@ -340,7 +340,8 @@ zahl("093", 1 if 4 + 3 == 7 else 0)
 zahl("094", {"Sekante": 2, "Tangente": 1, "Passante": 0}[lage(5, 7)])
 wahl("095", "Für den kleinen Kreis eine " + lage(3, 2), lage(3, 5) == "Sekante")
 # vierecke (Eigenschaften nach der Tabelle der Erklärung)
-wahl("096", "Dass es vier rechte Winkel hat", True)   # Quadrat = Raute + 4 rechte Winkel (Erklärung vierecke)
+vierecke_096 = {"A": (True, True), "B": (True, False), "C": (True, None), "D": (False, True), "E": (None, True)}   # (4 gleich lange Seiten?, 4 rechte Winkel?), None = unbekannt
+zahl("096", sum(1 for seiten, winkel in vierecke_096.values() if seiten is True))   # Raute: 4 gleich lange Seiten, Winkel egal
 seiten = {"AB": 5, "BC": 5, "CD": 8, "DA": 8}
 nachbar_gleich = seiten["AB"] == seiten["BC"] and seiten["CD"] == seiten["DA"]
 gegen_gleich = seiten["AB"] == seiten["CD"]
@@ -393,7 +394,8 @@ def schnitt(r1, r2, e):
 
 
 wahl("116", "Ein Gegenbeispiel zeigt", 6 + 2 > 1 and schnitt(6, 2, 1) == 0 and not 3 + 3 > 6)
-wahl("117", "Gegossen wird die ganze Kreisfläche", all(d <= 5 for d in (0, 2, 5)))
+menge_117 = {d for d in range(0, 11) if d <= 5}   # bis 5 m: höchstens 5 m
+wahl_genau("117", lambda o: {d for d in range(0, 11) if (d == 5 if "genau" in o else d < 5 if "weniger als" in o else d > 5 if "mehr als" in o else d <= 5)} == menge_117)
 mitte = [y for y in [F(k, 2) for k in range(-20, 40)] if abs(y - 0) == 3 and abs(y - 6) == 3]   # g bei 0, h bei 6
 wahl("118", "Unendlich viele", mitte == [3])        # eine ganze Parallele (y = 3), also unendlich viele Punkte
 zahl("119", sum(1 for d in (2, 4, 5, 7) if d <= 5))
@@ -421,7 +423,7 @@ zahl("130", sum(1 for p_ in _it.permutations("3058") if p_[0] != "0" and int("".
 # quersumme (141–145; neunerregel 131–135 liegt im Vorrat)
 zahl("141", sum(1 for z in range(10) if qs(int(f"5{z}34")) % 3 == 0))
 zahl("142", next(n for n in range(100, 1000) if qs(n) % 4 == 0 and n % 4 != 0))
-zahl("143", min(k for k in range(1, 20) if (17 + k) % 3 == 0))
+wahl("143", "6 078 ist durch 3 teilbar: Die Quersumme 21", 6078 % 3 == 0 and qs(6078) == 21)
 wahl_genau("144", lambda o: int(o.replace(" ", "")) % 3 == 0)
 wahl("145", "Sie bleibt gleich", len({qs(int("".join(p))) for p in _it.permutations("4125")}) == 1)
 # primzahl

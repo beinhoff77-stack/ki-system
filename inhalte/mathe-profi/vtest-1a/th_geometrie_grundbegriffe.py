@@ -66,7 +66,7 @@ neu(T, "kreis_lage", "test", "verknuepfen", W(
     "Eine Sekante oder eine Passante, je nach Seite",
     [("Eine Sekante, auf welcher Seite h auch liegt", "Nur an die Seite von M gedacht: Dort ist h 5 − 3 = 2 cm von M entfernt; auf der anderen Seite sind es 5 + 3 = 8 cm", 5 + 3 > 5),
      ("Eine Passante, auf welcher Seite h auch liegt", "Nur an die Seite weg von M gedacht: Dort ist h 5 + 3 = 8 cm von M entfernt; auf der Seite von M nur 5 − 3 = 2 cm", 5 - 3 < 5),
-     ("Wieder eine Tangente, weil h parallel zu g ist", "Gedacht, parallel verschoben bleibe eine Tangente; h hat aber einen anderen Abstand zu M als g", 5 - 3 != 5 and 5 + 3 != 5)],
+     ("Wieder eine Tangente, genau wie g", "Gedacht, parallel verschoben bleibe eine Tangente; h hat aber einen anderen Abstand zu M als g", 5 - 3 != 5 and 5 + 3 != 5)],
     "g ist eine Tangente, also ist g genau 5 cm von M entfernt. h ist 3 cm von g entfernt, entweder auf der Seite von M oder auf der anderen Seite. "
     "Auf der Seite von M ist h 5 − 3 = 2 cm von M entfernt, weniger als der Radius: eine Sekante. Auf der anderen Seite ist h 5 + 3 = 8 cm entfernt, mehr als der Radius: eine Passante.",
     5 - 3 < 5 < 5 + 3), form="viele_antworten", regel=AB, lehrplan=LP, idee="tangente_parallel_verschieben", bauplan="e", schema=False, alt=None,
@@ -107,31 +107,31 @@ neu(T, "kreis_lage", "sicherung", "begruenden", W(
     "Zwei Kreise haben denselben Mittelpunkt M, der eine den Radius 2 cm, der andere den Radius 5 cm. Eine Gerade hat von M den Abstand 3 cm. Was ist die Gerade für die beiden Kreise?",
     "Für den kleinen Kreis eine Passante, für den großen eine Sekante",
     [("Eine Sekante für den kleinen, eine Passante für den großen Kreis", "Die Regel umgedreht: Bei 3 cm Abstand ist der kleine Kreis (2 cm) zu klein zum Schneiden", 3 > 2 and 3 < 5),
-     ("Für beide Kreise eine Sekante, weil 3 cm wenig ist", "Nicht mit jedem Radius einzeln verglichen; 3 cm ist mehr als 2 cm", 3 > 2),
-     ("Für den großen Kreis eine Tangente, weil 3 cm der Unterschied der Radien ist", "Mit dem Unterschied der Radien verglichen statt mit dem Radius; der große Kreis hat 5 cm", 5 - 2 == 3 != 5)],
+     ("Für beide Kreise eine Sekante, denn 3 cm sind wenig", "Nicht mit jedem Radius einzeln verglichen; 3 cm ist mehr als 2 cm", 3 > 2),
+     ("Für den großen Kreis eine Tangente: 3 cm sind der Unterschied der Radien", "Mit dem Unterschied der Radien verglichen statt mit dem Radius; der große Kreis hat 5 cm", 5 - 2 == 3 != 5)],
     "Vergleiche den Abstand 3 cm mit jedem Radius. Beim kleinen Kreis ist 3 cm größer als 2 cm: Die Gerade verfehlt ihn, sie ist eine Passante. "
     "Beim großen Kreis ist 3 cm kleiner als 5 cm: Die Gerade schneidet ihn zweimal, sie ist eine Sekante.",
     3 > 2 and 3 < 5), regel=AB, lehrplan=LP, idee="ein_abstand_zwei_radien", bauplan="g", schema=False, alt=None,
     bestand="themen kreis_lage „Ein Kreis hat den Radius 2 cm. Eine Gerade hat vom Mittelpunkt den Abstand 1 cm. Was ist die Gerade?“",
     unterschied="Dort ein Kreis und eine Gerade; hier eine Gerade für zwei Kreise mit verschiedenen Radien, mit den Verwechslungen Richtung der Regel und Unterschied der Radien. Warum kein Schema: Kein Bestandsformat mit zwei Kreisen um denselben Mittelpunkt.")
 # ═════════ vierecke ═════════
-neu(T, "vierecke", "test", "begruenden", W(
-    "Von einem Viereck weißt du: Es ist eine Raute. Welche Angabe brauchst du noch, damit du sicher sagen kannst, dass es ein Quadrat ist?",
-    "Dass es vier rechte Winkel hat",
-    [("Dass alle vier Seiten gleich lang sind", "Das weißt du schon, denn jede Raute hat 4 gleich lange Seiten; für ein Quadrat fehlen die rechten Winkel", None),
-     ("Dass es genau vier Ecken hat", "Das hat jedes Viereck; es sagt nichts über die Winkel", None),
-     ("Keine, jede Raute ist ein Quadrat", "Raute und Quadrat verwechselt; eine Raute ohne rechten Winkel ist kein Quadrat", None)],
-    "Eine Raute hat 4 gleich lange Seiten. Ein Quadrat hat 4 gleich lange Seiten und 4 rechte Winkel. "
-    "Die gleich langen Seiten weißt du schon. Es fehlen die 4 rechten Winkel; mit ihnen ist die Raute ein Quadrat.",
-    True), regel=DG, lehrplan=LP, idee="raute_zum_quadrat", bauplan="f", schema=False, alt=None,
-    bestand="themen vierecke (Erklärung) „Das passt zu Quadrat und Raute. Ein Quadrat braucht 4 rechte Winkel …“; „Stimmt die Aussage? Jede Raute ist ein Quadrat.“",
-    unterschied="Dort wird ein gegebenes Viereck benannt oder eine Aussage geprüft; hier muss man aus den beiden Namen selbst ableiten, welche Eigenschaft den Unterschied macht (was fehlt, was schon bekannt ist). Warum kein Schema: Kein Viereck gegeben, gefragt ist der Unterschied zweier Namen. Ersetzt die erste Fassung (Rechteck-Erklärung lieferte einen Teil des Kriteriums, Urteil 1273).")
+neu(T, "vierecke", "test", "begruenden", Z(
+    "Von fünf Vierecken weißt du Folgendes. A: alle Seiten 4 cm, 4 rechte Winkel. B: alle Seiten 4 cm, kein rechter Winkel. C: alle Seiten 4 cm, über die Winkel weißt du nichts. D: Seiten 4 cm, 6 cm, 4 cm, 6 cm, 4 rechte Winkel. E: 4 rechte Winkel, über die Seiten weißt du nichts. Wie viele dieser Vierecke sind sicher eine Raute?",
+    3, "3", lambda: sum(1 for seiten_gleich in (True, True, True, False, None) if seiten_gleich is True),
+    "Eine Raute hat 4 gleich lange Seiten, auf die Winkel kommt es nicht an. A, B und C haben 4 gleich lange Seiten, sie sind sicher Rauten. A ist dazu ein Quadrat, und ein Quadrat ist auch eine Raute. "
+    "D hat verschieden lange Seiten. Bei E weißt du nichts über die Seiten, E ist also nicht sicher eine Raute. Es sind 3.",
+    [(2, "A nicht gezählt, weil es ein Quadrat ist; ein Quadrat ist aber auch eine Raute", "3 - 1"),
+     (1, "Nur B gezählt: gedacht, eine Raute dürfe keinen rechten Winkel haben, und bei C fehle die Angabe", "1"),
+     (4, "Auch E gezählt, obwohl über seine Seiten nichts bekannt ist", "3 + 1")], platz_halten=True),
+    regel=DG, lehrplan=LP, idee="sicher_raute_zaehlen", bauplan="f", schema=False, alt=None,
+    bestand="themen vierecke (Fehlerbild) „Ein Quadrat ist keine Raute ist falsch“; „Stimmt die Aussage? Jedes Quadrat ist eine Raute.“",
+    unterschied="Dort ein Viereck oder eine Aussage; hier fünf Vierecke mit vollständigen, fehlenden und widersprechenden Angaben, und gefragt ist, welche sicher Rauten sind (Quadrat zählt mit, fehlende Angabe zählt nicht). Warum kein Schema: Kein Bestandsformat; man muss „sicher“ von „vielleicht“ trennen. Ersetzt zwei frühere Fassungen (Urteil 1273, Blindlesung: Antwort stand fast wörtlich auf der Karte).")
 neu(T, "vierecke", "korrektur", "darstellung", W(
     "Ein Viereck hat 4 gleich lange Seiten und 4 rechte Winkel. Ein Kind nennt es Raute, ein anderes Kind nennt es Quadrat. Welche Antwort stimmt?",
     "Beide haben recht, Quadrat ist aber der genaueste Name.",
     [("Recht hat allein das Kind mit Quadrat: Eine Raute hat keine rechten Winkel.", "Gedacht, eine Raute dürfe keinen rechten Winkel haben; die Raute braucht nur 4 gleich lange Seiten", None),
      ("Recht hat allein das Kind mit Raute: Gleiche Seiten machen eine Raute.", "Die rechten Winkel übersehen; mit ihnen ist der genaueste Name Quadrat", None),
-     ("Keines hat recht: Mit 4 rechten Winkeln ist es ein Rechteck.", "Die gleich langen Seiten übersehen; ein Rechteck ist es auch, aber Quadrat ist genauer", None)],
+     ("Keines hat recht: Der genaueste Name ist Rechteck, wegen der 4 rechten Winkel.", "Die gleich langen Seiten übersehen; ein Rechteck ist es auch, aber Quadrat ist genauer", None)],
     "Eine Raute hat 4 gleich lange Seiten, das trifft zu. Ein Quadrat hat 4 gleich lange Seiten und 4 rechte Winkel, das trifft auch zu. "
     "Also ist das Viereck eine Raute und ein Quadrat. Der genaueste Name ist Quadrat, weil er mehr über das Viereck sagt.",
     True), regel=DG, lehrplan=LP, idee="quadrat_ist_auch_raute", bauplan="b", schema=False, alt=None,
@@ -195,10 +195,10 @@ neu(T, "verstehen", "korrektur", "umkehr", W(
     unterschied="Dort andere Aussagen; hier „4 gleich lange Seiten ⇒ rechter Winkel“, und zwei Ablenker erfüllen die Voraussetzung gar nicht (kein Gegenbeispiel). Warum kein Schema: Man muss Voraussetzung und Folgerung getrennt prüfen. Ersetzt die erste Fassung mit „Parallelogramm“ (Wort nicht in der Erklärung).")
 neu(T, "verstehen", "korrektur", "umkehr", W(
     "Lea zeichnet drei Kreise mit verschiedenen Radien und zu jedem eine Gerade mit 2 cm Abstand vom Mittelpunkt. Jedes Mal ist es eine Sekante. Lea sagt: „Eine Gerade mit 2 cm Abstand vom Mittelpunkt ist immer eine Sekante.“ Welche Antwort stimmt?",
-    "Sie irrt sich: Bei einem Radius von 1 cm ist die Gerade eine Passante.",
-    [("Sie hat recht: Drei passende Beispiele genügen.", "Gedacht, Beispiele beweisen eine „immer“-Aussage", None),
-     ("Das stimmt, weil 2 cm ein sehr kleiner Abstand ist.", "Nicht mit dem Radius verglichen; ob 2 cm klein ist, hängt vom Radius ab", 2 > 1),
-     ("Man kann es nicht wissen: Es gibt unendlich viele Kreise.", "Nicht gesehen, dass ein einziges Gegenbeispiel genügt", 2 > 1)],
+    "Sie irrt sich: Bei einem Radius von 1 cm trifft die Gerade den Kreis nicht, sie ist eine Passante.",
+    [("Sie hat recht: Drei passende Beispiele mit verschiedenen Radien genügen.", "Gedacht, Beispiele beweisen eine „immer“-Aussage", None),
+     ("Das stimmt: 2 cm sind ein sehr kleiner Abstand vom Mittelpunkt.", "Nicht mit dem Radius verglichen; ob 2 cm klein ist, hängt vom Radius ab", 2 > 1),
+     ("Man kann es nicht wissen: Es gibt unendlich viele Kreise mit verschiedenen Radien.", "Nicht gesehen, dass ein einziges Gegenbeispiel genügt", 2 > 1)],
     "Ob die Gerade eine Sekante ist, hängt vom Radius ab: Der Abstand muss kleiner sein als der Radius. Bei einem Kreis mit 1 cm Radius ist 2 cm mehr als der Radius, die Gerade ist eine Passante. "
     "Dieses eine Gegenbeispiel widerlegt Leas Aussage. Ihre drei Beispiele hatten wohl alle einen Radius über 2 cm.",
     2 > 1), regel=AB, lehrplan=LP, idee="beispiele_reichen_nicht", bauplan="b", schema=False, alt=None,

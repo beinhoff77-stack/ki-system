@@ -116,8 +116,8 @@ neu(T, "verknuepfen", "sicherung", "begruenden", W(
 neu(T, "verstehen", "test", "begruenden", W(
     "Aussage: „Zwei Kreislinien haben zwei Schnittpunkte, wenn ihre Radien zusammen größer sind als der Abstand der Mittelpunkte.“ Welche Antwort stimmt?",
     "Ein Gegenbeispiel zeigt, dass sie falsch ist: Radien 6 cm und 2 cm, Abstand 1 cm.",
-    [("Sie stimmt: Dann überlappen sich die Kreise immer.", "Den Fall „Kreis im Kreis“ übersehen: Der kleine Kreis kann ganz im großen liegen", None),
-     ("Sie ist falsch, wie dieses Beispiel zeigt: Radien 3 cm und 3 cm, Abstand 6 cm.", "Ein Beispiel gewählt, das die Bedingung gar nicht erfüllt: 3 + 3 ist nicht größer als 6", 3 + 3 == 6),
+    [("Sie stimmt: Ein Gegenbeispiel gibt es nicht, die Kreise überlappen dann immer.", "Den Fall „Kreis im Kreis“ übersehen: Der kleine Kreis kann ganz im großen liegen", None),
+     ("Sie ist falsch, wie dieses Gegenbeispiel zeigt: Radien 3 cm und 3 cm, Abstand 6 cm.", "Ein Beispiel gewählt, das die Bedingung gar nicht erfüllt: 3 + 3 ist nicht größer als 6", 3 + 3 == 6),
      ("Sie stimmt nur, wenn beide Radien gleich groß sind.", "Gedacht, nur gleich große Kreise machten Ausnahmen; das Gegenbeispiel hat verschiedene Radien", None)],
     "Bei Radien 6 cm und 2 cm und 1 cm Abstand ist 6 + 2 = 8 größer als 1, die Bedingung ist erfüllt. Trotzdem liegt der kleine Kreis ganz im großen: 1 cm ist weniger als 6 − 2 = 4 cm. "
     "Die Kreislinien treffen sich nicht. Ein Gegenbeispiel genügt, die Aussage ist falsch. Das Beispiel mit 3 cm, 3 cm und 6 cm erfüllt die Bedingung nicht.",
@@ -125,11 +125,11 @@ neu(T, "verstehen", "test", "begruenden", W(
     bestand="themen verstehen „Stimmt die Aussage? Zwei Kreise mit r = 5 cm, deren Mittelpunkte 11 cm auseinander liegen, schneiden sich.“; Erklärung zwei_kreise „Kreis im Kreis, kein Ort“",
     unterschied="Dort wird eine Aussage mit festen Zahlen geprüft; hier eine allgemeine Regel, die man mit dem Fall „Kreis im Kreis“ widerlegt, und ein Ablenker nennt ein Beispiel, das die Bedingung nicht erfüllt. Warum kein Schema: Man muss ein passendes Gegenbeispiel erkennen, keine Zahl ausrechnen.")
 neu(T, "verstehen", "korrektur", "darstellung", W(
-    "Ein Rasensprenger erreicht alles bis 5 m. Ein Kind sagt: „Gegossen werden die Punkte auf der Kreislinie mit 5 m Radius.“ Welche Antwort stimmt?",
-    "Gegossen wird die ganze Kreisfläche, nicht nur ihr Rand.",
-    [("Gegossen wird nur der Rand, also die Kreislinie.", "Wie das Kind „bis 5 m“ als „genau 5 m“ gelesen", None),
-     ("Gegossen wird alles, was nicht in der Kreisfläche liegt.", "Innen und außen verwechselt", None),
-     ("Gegossen wird ein Streifen von 5 m Breite.", "Kreisfläche und Streifen verwechselt; ein Streifen gehört zu einer Geraden", None)],
+    "Ein Rasensprenger erreicht alles bis 5 m. Welche Punkte werden gegossen?",
+    "Die Punkte, die 5 m oder weniger vom Sprenger entfernt sind",
+    [("Die Punkte, die genau 5 m vom Sprenger entfernt sind", "„Bis 5 m“ als „genau 5 m“ gelesen: nur die Kreislinie", None),
+     ("Die Punkte, die weniger als 5 m vom Sprenger entfernt sind", "Den Rand vergessen; „bis 5 m“ schließt 5 m ein", None),
+     ("Die Punkte, die mehr als 5 m vom Sprenger entfernt sind", "Innen und außen verwechselt", None)],
     "„Bis 5 m“ heißt höchstens 5 m. Dazu gehören alle Punkte mit Abstand 5 m oder weniger vom Sprenger. "
     "Das ist die ganze Kreisfläche, das Innere samt Rand. Die Kreislinie allein sind nur die Punkte mit genau 5 m.",
     True), regel=AB, lehrplan=LP, idee="hoechstens_gegen_genau", bauplan="b", schema=False, alt=None,

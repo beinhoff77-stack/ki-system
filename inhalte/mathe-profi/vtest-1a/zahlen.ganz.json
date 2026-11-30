@@ -859,10 +859,10 @@
     },
     {
      "index": 3,
-     "antwort": "Wenn beide Zahlen gleich weit von 0 weg sind",
+     "antwort": "Wenn die Zahl über null kleiner als 10 ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Dann heben sie sich auf: (−6) + 6 = 0, das ist nicht negativ"
+     "beschreibung": "Gedacht, eine kleine Zahl reiche nicht bis über die 0; (−3) + 8 = 5 liegt über null"
     }
    ],
    "aufgabe": {
@@ -879,12 +879,12 @@
      "Wenn die negative Zahl in der Rechnung vorne steht",
      "Wenn die negative Zahl weiter von 0 weg ist als die Zahl über null",
      "Wenn die Zahl über null weiter von 0 weg ist als die negative",
-     "Wenn beide Zahlen gleich weit von 0 weg sind"
+     "Wenn die Zahl über null kleiner als 10 ist"
     ],
     "o": {
      "index": 1
     },
-    "w": "Plus eine Zahl über null führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die Zahl über null näher an der 0 liegt. Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die Zahl über null weiter weg, liegt das Ergebnis über null: (−3) + 8 = 5. Sind beide gleich weit weg, kommt 0 heraus."
+    "w": "Plus eine Zahl über null führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die Zahl über null näher an der 0 liegt. Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die Zahl über null weiter weg, liegt das Ergebnis über null: (−3) + 8 = 5. Auf die Größe der Zahl über null allein kommt es nicht an."
    }
   },
   {
@@ -1405,7 +1405,7 @@
     "g": "einkleidung",
     "y": "zahl",
     "f": {
-     "text": "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. In den −13 stecken 9 Minuspunkte, die er in Runde 1 auf einmal bekommen hat. Nun bekommt Ben 8 Punkte. Dann werden die 9 Minuspunkte aus Runde 1 gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?"
+     "text": "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. In den −13 stecken 9 Minuspunkte, die er in Runde 1 auf einmal bekommen hat. Nun bekommt Ben 8 Punkte. Dann werden die 9 Minuspunkte aus Runde 1 gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie ist sein Punktestand jetzt? Schreibe ihn als Zahl, mit Minus, wenn er unter null liegt."
     },
     "o": {
      "wert": -7,

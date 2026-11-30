@@ -161,9 +161,9 @@ neu(T, "addieren", "sicherung", "begruenden", W(
     "Wenn die negative Zahl weiter von 0 weg ist als die Zahl über null",
     [("Wenn die negative Zahl in der Rechnung vorne steht", "Gedacht, die Reihenfolge entscheide; (−3) + 8 = 5 ist positiv, obwohl die negative Zahl vorne steht", -3 + 8 > 0),
      ("Wenn die Zahl über null weiter von 0 weg ist als die negative", "Die beiden Zahlen vertauscht; dann führt der Schritt nach rechts über die 0 hinaus: (−3) + 8 = 5", -3 + 8 > 0),
-     ("Wenn beide Zahlen gleich weit von 0 weg sind", "Dann heben sie sich auf: (−6) + 6 = 0, das ist nicht negativ", -6 + 6 == 0)],
+     ("Wenn die Zahl über null kleiner als 10 ist", "Gedacht, eine kleine Zahl reiche nicht bis über die 0; (−3) + 8 = 5 liegt über null", -3 + 8 > 0)],
     "Plus eine Zahl über null führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die Zahl über null näher an der 0 liegt. "
-    "Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die Zahl über null weiter weg, liegt das Ergebnis über null: (−3) + 8 = 5. Sind beide gleich weit weg, kommt 0 heraus.",
+    "Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die Zahl über null weiter weg, liegt das Ergebnis über null: (−3) + 8 = 5. Auf die Größe der Zahl über null allein kommt es nicht an.",
     all((a + b < 0) == (-a > b) for a in range(-30, 0) for b in range(1, 30))), regel=PM, lehrplan=LP, idee="wann_negativ_begruenden", bauplan="a", schema=False, alt=None,
     bestand="themen addieren „Ist (−52) + 43 positiv oder negativ? Entscheide, ohne auszurechnen.“ (mehrfach, mit anderen Zahlen)",
     unterschied="Dort wird für eine bestimmte Rechnung entschieden; hier wird die Regel selbst begründet, für alle Paare, mit den Verwechslungen Reihenfolge und Kleiner-als. Warum kein Schema: Keine Rechnung gegeben, nur die Regel ist gefragt.")
@@ -254,7 +254,7 @@ neu(T, "ketten", "korrektur", "darstellung", W(
     bestand="themen ketten „Welche Rechnung gehört zu: Starte bei −4, gehe 6 nach rechts und dann 9 nach links?“; rollend-5 „Dein Kontostand ist −20 €. Dann kommen 85 € …“",
     unterschied="Dort werden Schritte auf der Zahlengeraden oder ein Kontostand gerechnet; hier wird eine Geschichte mit „erlassen“ in eine Kette mit Klammern übersetzt; die falschen Ketten führen auf verschiedene Werte. Warum kein Schema: Die Optionen sind Ketten, keine Werte; gefragt ist die Übersetzung.")
 neu(T, "ketten", "sicherung", "einkleidung", Z(
-    "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. In den −13 stecken 9 Minuspunkte, die er in Runde 1 auf einmal bekommen hat. Nun bekommt Ben 8 Punkte. Dann werden die 9 Minuspunkte aus Runde 1 gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?",
+    "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. In den −13 stecken 9 Minuspunkte, die er in Runde 1 auf einmal bekommen hat. Nun bekommt Ben 8 Punkte. Dann werden die 9 Minuspunkte aus Runde 1 gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie ist sein Punktestand jetzt? Schreibe ihn als Zahl, mit Minus, wenn er unter null liegt.",
     -7, "-13 + 8 - (-9) + (-11)", lambda: (8 + 9) - (13 + 11),
     "Als Rechenkette: −13 + 8 − (−9) + (−11). Nach den 8 Punkten steht Ben bei −5. Die gestrichenen Minuspunkte aus Runde 1 werden abgezogen, das wirkt wie plus 9. Neue Minuspunkte sind plus (−11), also minus 11. "
     "Plus-Zahlen: 8 + 9 = 17. Minus-Zahlen: 13 + 11 = 24. 17 − 24 = −7. Ben hat jetzt −7 Punkte.",

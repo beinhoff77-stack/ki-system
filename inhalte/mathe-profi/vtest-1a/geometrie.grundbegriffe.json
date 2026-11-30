@@ -337,7 +337,7 @@
     },
     {
      "index": 2,
-     "antwort": "Wieder eine Tangente, weil h parallel zu g ist",
+     "antwort": "Wieder eine Tangente, genau wie g",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gedacht, parallel verschoben bleibe eine Tangente; h hat aber einen anderen Abstand zu M als g"
@@ -357,7 +357,7 @@
     "a": [
      "Eine Sekante, auf welcher Seite h auch liegt",
      "Eine Passante, auf welcher Seite h auch liegt",
-     "Wieder eine Tangente, weil h parallel zu g ist",
+     "Wieder eine Tangente, genau wie g",
      "Eine Sekante oder eine Passante, je nach Seite"
     ],
     "o": {
@@ -561,14 +561,14 @@
     },
     {
      "index": 1,
-     "antwort": "Für beide Kreise eine Sekante, weil 3 cm wenig ist",
+     "antwort": "Für beide Kreise eine Sekante, denn 3 cm sind wenig",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nicht mit jedem Radius einzeln verglichen; 3 cm ist mehr als 2 cm"
     },
     {
      "index": 3,
-     "antwort": "Für den großen Kreis eine Tangente, weil 3 cm der Unterschied der Radien ist",
+     "antwort": "Für den großen Kreis eine Tangente: 3 cm sind der Unterschied der Radien",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Mit dem Unterschied der Radien verglichen statt mit dem Radius; der große Kreis hat 5 cm"
@@ -586,9 +586,9 @@
     },
     "a": [
      "Eine Sekante für den kleinen, eine Passante für den großen Kreis",
-     "Für beide Kreise eine Sekante, weil 3 cm wenig ist",
+     "Für beide Kreise eine Sekante, denn 3 cm sind wenig",
      "Für den kleinen Kreis eine Passante, für den großen eine Sekante",
-     "Für den großen Kreis eine Tangente, weil 3 cm der Unterschied der Radien ist"
+     "Für den großen Kreis eine Tangente: 3 cm sind der Unterschied der Radien"
     ],
     "o": {
      "index": 2
@@ -604,60 +604,56 @@
    "stufe": 3,
    "typ": "begruenden",
    "form": null,
-   "antwortform": "auswahl",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 2",
-   "idee": "raute_zum_quadrat",
+   "idee": "sicher_raute_zaehlen",
    "bauplan": "f",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird ein gegebenes Viereck benannt oder eine Aussage geprüft; hier muss man aus den beiden Namen selbst ableiten, welche Eigenschaft den Unterschied macht (was fehlt, was schon bekannt ist). Warum kein Schema: Kein Viereck gegeben, gefragt ist der Unterschied zweier Namen. Ersetzt die erste Fassung (Rechteck-Erklärung lieferte einen Teil des Kriteriums, Urteil 1273).",
+   "abgrenzung": "Dort ein Viereck oder eine Aussage; hier fünf Vierecke mit vollständigen, fehlenden und widersprechenden Angaben, und gefragt ist, welche sicher Rauten sind (Quadrat zählt mit, fehlende Angabe zählt nicht). Warum kein Schema: Kein Bestandsformat; man muss „sicher“ von „vielleicht“ trennen. Ersetzt zwei frühere Fassungen (Urteil 1273, Blindlesung: Antwort stand fast wörtlich auf der Karte).",
    "regel": "id.geometrie.deckungsgleich",
    "regel_name": "Deckungsgleich",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Dass alle vier Seiten gleich lang sind",
+     "antwort": 2,
+     "rechnung": "3 - 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das weißt du schon, denn jede Raute hat 4 gleich lange Seiten; für ein Quadrat fehlen die rechten Winkel"
+     "beschreibung": "A nicht gezählt, weil es ein Quadrat ist; ein Quadrat ist aber auch eine Raute"
     },
     {
-     "index": 1,
-     "antwort": "Dass es genau vier Ecken hat",
+     "antwort": 1,
+     "rechnung": "1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das hat jedes Viereck; es sagt nichts über die Winkel"
+     "beschreibung": "Nur B gezählt: gedacht, eine Raute dürfe keinen rechten Winkel haben, und bei C fehle die Angabe"
     },
     {
-     "index": 3,
-     "antwort": "Keine, jede Raute ist ein Quadrat",
+     "antwort": 4,
+     "rechnung": "3 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Raute und Quadrat verwechselt; eine Raute ohne rechten Winkel ist kein Quadrat"
+     "beschreibung": "Auch E gezählt, obwohl über seine Seiten nichts bekannt ist"
     }
    ],
    "ersetzt_test": true,
+   "loesung_rechnung": "3",
    "aufgabe": {
     "l": "vierecke",
     "t": "vierecke",
     "p": "test",
     "s": 3,
     "g": "begruenden",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Von einem Viereck weißt du: Es ist eine Raute. Welche Angabe brauchst du noch, damit du sicher sagen kannst, dass es ein Quadrat ist?"
+     "text": "Von fünf Vierecken weißt du Folgendes. A: alle Seiten 4 cm, 4 rechte Winkel. B: alle Seiten 4 cm, kein rechter Winkel. C: alle Seiten 4 cm, über die Winkel weißt du nichts. D: Seiten 4 cm, 6 cm, 4 cm, 6 cm, 4 rechte Winkel. E: 4 rechte Winkel, über die Seiten weißt du nichts. Wie viele dieser Vierecke sind sicher eine Raute?"
     },
-    "a": [
-     "Dass alle vier Seiten gleich lang sind",
-     "Dass es genau vier Ecken hat",
-     "Dass es vier rechte Winkel hat",
-     "Keine, jede Raute ist ein Quadrat"
-    ],
     "o": {
-     "index": 2
+     "wert": 3
     },
-    "w": "Eine Raute hat 4 gleich lange Seiten. Ein Quadrat hat 4 gleich lange Seiten und 4 rechte Winkel. Die gleich langen Seiten weißt du schon. Es fehlen die 4 rechten Winkel; mit ihnen ist die Raute ein Quadrat."
+    "c": "3",
+    "w": "Eine Raute hat 4 gleich lange Seiten, auf die Winkel kommt es nicht an. A, B und C haben 4 gleich lange Seiten, sie sind sicher Rauten. A ist dazu ein Quadrat, und ein Quadrat ist auch eine Raute. D hat verschieden lange Seiten. Bei E weißt du nichts über die Seiten, E ist also nicht sicher eine Raute. Es sind 3."
    }
   },
   {
@@ -695,7 +691,7 @@
     },
     {
      "index": 2,
-     "antwort": "Keines hat recht: Mit 4 rechten Winkeln ist es ein Rechteck.",
+     "antwort": "Keines hat recht: Der genaueste Name ist Rechteck, wegen der 4 rechten Winkel.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die gleich langen Seiten übersehen; ein Rechteck ist es auch, aber Quadrat ist genauer"
@@ -714,7 +710,7 @@
     "a": [
      "Recht hat allein das Kind mit Quadrat: Eine Raute hat keine rechten Winkel.",
      "Recht hat allein das Kind mit Raute: Gleiche Seiten machen eine Raute.",
-     "Keines hat recht: Mit 4 rechten Winkeln ist es ein Rechteck.",
+     "Keines hat recht: Der genaueste Name ist Rechteck, wegen der 4 rechten Winkel.",
      "Beide haben recht, Quadrat ist aber der genaueste Name."
     ],
     "o": {
@@ -1060,21 +1056,21 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Sie hat recht: Drei passende Beispiele genügen.",
+     "antwort": "Sie hat recht: Drei passende Beispiele mit verschiedenen Radien genügen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gedacht, Beispiele beweisen eine „immer“-Aussage"
     },
     {
      "index": 1,
-     "antwort": "Das stimmt, weil 2 cm ein sehr kleiner Abstand ist.",
+     "antwort": "Das stimmt: 2 cm sind ein sehr kleiner Abstand vom Mittelpunkt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nicht mit dem Radius verglichen; ob 2 cm klein ist, hängt vom Radius ab"
     },
     {
      "index": 3,
-     "antwort": "Man kann es nicht wissen: Es gibt unendlich viele Kreise.",
+     "antwort": "Man kann es nicht wissen: Es gibt unendlich viele Kreise mit verschiedenen Radien.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nicht gesehen, dass ein einziges Gegenbeispiel genügt"
@@ -1091,10 +1087,10 @@
      "text": "Lea zeichnet drei Kreise mit verschiedenen Radien und zu jedem eine Gerade mit 2 cm Abstand vom Mittelpunkt. Jedes Mal ist es eine Sekante. Lea sagt: „Eine Gerade mit 2 cm Abstand vom Mittelpunkt ist immer eine Sekante.“ Welche Antwort stimmt?"
     },
     "a": [
-     "Sie hat recht: Drei passende Beispiele genügen.",
-     "Das stimmt, weil 2 cm ein sehr kleiner Abstand ist.",
-     "Sie irrt sich: Bei einem Radius von 1 cm ist die Gerade eine Passante.",
-     "Man kann es nicht wissen: Es gibt unendlich viele Kreise."
+     "Sie hat recht: Drei passende Beispiele mit verschiedenen Radien genügen.",
+     "Das stimmt: 2 cm sind ein sehr kleiner Abstand vom Mittelpunkt.",
+     "Sie irrt sich: Bei einem Radius von 1 cm trifft die Gerade den Kreis nicht, sie ist eine Passante.",
+     "Man kann es nicht wissen: Es gibt unendlich viele Kreise mit verschiedenen Radien."
     ],
     "o": {
      "index": 2

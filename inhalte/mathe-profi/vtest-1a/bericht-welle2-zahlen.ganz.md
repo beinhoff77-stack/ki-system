@@ -59,7 +59,7 @@ Keine Aufgabe benutzt Buchstaben für Zahlen (der Bestand von `verstehen` arbeit
 | VT1A-067 | addieren | Korrektur (St. 2) | nein | 9: Lesart „15 + (−6) = 9 € Schulden“ gefunden, darum „wenn sie mit Toms Geld am Anfang beginnt“ ergänzt | bestanden | – |
 | VT1A-068 | addieren | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-069 | addieren | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (Ausrechnen ist der direkte Weg) | bestanden | – |
-| VT1A-070 | addieren | Sicherung (St. 3) | nein | ok | neu oder geändert nach Urteil 1273, Blindlösung ausstehend: „positive Zahl“ ersetzt durch das Wort der Karte „Zahl über null“ (Text und Optionen) | – |
+| VT1A-070 | addieren | Sicherung (St. 3) | nein | ok | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: Ablenker „beide gleich weit von 0“ (liefert offensichtlich 0) ersetzt durch „Zahl über null kleiner als 10“ | – |
 | VT1A-071 | subtrahieren | Test (St. 3) | nein | 10: „kleiner als −6“ ist möglich, aber nicht sicher; Frage „sicher“ trägt das | bestanden | Ob Kinder „sicher“ von „kann sein“ trennen, ist genau der Prüfpunkt. |
 | VT1A-072 | subtrahieren | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-073 | subtrahieren | Korrektur (St. 2) | nein | 10: (−20) + 8 wäre auch richtig, steht aber nicht zur Wahl | neu oder geändert nach Urteil 1273, Blindlösung ausstehend: Frage nach dem neuen Schuldenstand statt nach Tims Geld (Erlass legt das Bargeld nicht fest) | – |
@@ -68,7 +68,7 @@ Keine Aufgabe benutzt Buchstaben für Zahlen (der Bestand von `verstehen` arbeit
 | VT1A-076 | ketten | Test (St. 3) | nein | 13: Die 6 im Text ist das Ergebnis der ersten Kette, nicht die Antwort (16) | bestanden | – |
 | VT1A-077 | ketten | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-078 | ketten | Korrektur (St. 2) | nein | 5: vier Ereignisse, je Satz eines; 10: 8 + 3 − 5 + 2 wäre auch richtig, steht nicht zur Wahl | bestanden | – |
-| VT1A-079 | ketten | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; ersetzt eine reine „Berechne …“-Kette, die `bauen.py` als zu nah am Bestand abgelehnt hat | neu oder geändert nach Urteil 1273, Blindlösung ausstehend: die 9 Minuspunkte als frühere Einzelbuchung aus Runde 1 gekennzeichnet; Stand vor der Streichung −5, Ergebnis −7 | – |
+| VT1A-079 | ketten | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; ersetzt eine reine „Berechne …“-Kette, die `bauen.py` als zu nah am Bestand abgelehnt hat | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: Frage eindeutig: „Wie ist sein Punktestand jetzt? Schreibe ihn als Zahl, mit Minus, wenn er unter null liegt.“ | – |
 | VT1A-080 | ketten | Sicherung (St. 3) | nein | ok | bestanden | – |
 | VT1A-081 | verstehen | Test (St. 3) | nein | 11: Lösungsweg begrenzt auf „ganze Zahl“ | bestanden, danach geändert: Satz ergänzt: erlaubt sind alle ganzen Zahlen, auch 0 und negative | Der Grenzfall 0 (gleich ist nicht kleiner) ist streng; ein Kind mit richtigem Verständnis könnte −1 nennen. Genau das soll der Test trennen. |
 | VT1A-082 | verstehen | Korrektur (St. 2) | nein | 9: Lesart „der Betrag (wovon?)“ gefunden, darum „hat das Ergebnis einen kleineren Betrag als die Zahl vorher“ | bestanden | – |

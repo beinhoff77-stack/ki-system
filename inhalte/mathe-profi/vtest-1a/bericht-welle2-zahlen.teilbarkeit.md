@@ -47,15 +47,15 @@ Feste Kennungen in `bauen.py` (`KENNUNG_START`): quersumme 141–145, primzahl b
 | VT1A-124 | teiler | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; Wortlaut geändert (Bestand hatte denselben Satz mit anderen Zahlen) | bestanden, danach geändert: Frage umformuliert: „Wie viele verschiedene Mannschaftsgrößen sind möglich?“ | – |
 | VT1A-125 | teiler | Sicherung (St. 3) | nein | 10: Längen und Merkmale der Optionen angeglichen (Prüfung in `bauen.py`) | bestanden | – |
 | VT1A-126 | endziffer | Test (St. 3) | nein | ok | bestanden | – |
-| VT1A-127 | endziffer | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-127 | endziffer | Korrektur (St. 2) | nein | ok | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: eigene Prüfung: Kartenwort „Endziffer“ stand nur in der richtigen Option, jetzt auch im Ablenker „Das kann man nicht sagen …“ | – |
 | VT1A-128 | endziffer | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-129 | endziffer | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; als Kasse mit Cent-Beträgen eingekleidet (Bestand) | bestanden | – |
 | VT1A-130 | endziffer | Sicherung (St. 3) | nein | ok | bestanden | Zählen von Anordnungen (3 · 2 · 1) ist in Klasse 5 bekannt, steht aber nicht in der Karte; der Lösungsweg zählt sie einzeln. |
 | VT1A-141 | quersumme | Test (St. 3) | nein | ok | neu nach Urteil 1273, Blindlösung ausstehend | Vier Lösungen (0, 3, 6, 9); die 0 ist der Prüfpunkt. |
 | VT1A-142 | quersumme | Korrektur (St. 2) | nein | ok | neu nach Urteil 1273, Blindlösung ausstehend | Die Karte nennt 13 als Gegenbeispiel; gefragt ist das kleinste dreistellige (103). |
-| VT1A-143 | quersumme | Korrektur (St. 2) | nein | 11: gilt für jede Zahl mit Quersumme 17 (auch mit Übertrag, z. B. 89 + 1); Lösungsweg zeigt zwei Beispiele | neu nach Urteil 1273, Blindlösung ausstehend | Ein Kind könnte am Übertrag zweifeln; die Antwort 1 stimmt trotzdem. |
+| VT1A-143 | quersumme | Korrektur (St. 2) | nein | 10: ein Ablenker hatte das richtige Urteil mit falscher Begründung, ersetzt durch „nicht teilbar: erste Ziffer gerade“ | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: ersetzt: Kind überträgt die Endziffer-Regel auf 6 078; vier Optionen mit Begründung, nur „Quersumme durch 3 ⇒ Zahl durch 3“ nötig | – |
 | VT1A-144 | quersumme | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | neu nach Urteil 1273, Blindlösung ausstehend | – |
-| VT1A-145 | quersumme | Sicherung (St. 3) | nein | ok | neu nach Urteil 1273, Blindlösung ausstehend | – |
+| VT1A-145 | quersumme | Sicherung (St. 3) | nein | ok | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: alle vier Optionen mit „denn“ und Kartenwörtern (Quersumme, Endziffer) | – |
 | VT1A-136 | primzahl | Test (St. 3) | nein | ok | bestanden | 91 = 7 · 13 ist die Falle; die Karte zeigt die Prüfzahl 7 an der 53. |
 | VT1A-137 | primzahl | Korrektur (St. 2) | nein | 9: „kleinste Primzahl“, weil 51 auch durch 17 teilbar ist | bestanden | – |
 | VT1A-138 | primzahl | Korrektur (St. 2) | nein | ok | bestanden | – |

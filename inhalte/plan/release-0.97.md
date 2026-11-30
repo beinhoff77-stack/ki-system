@@ -83,3 +83,9 @@ Hinweise:
 - Versionssprung wie Abschnitt 1: 0.97.0 → 0.97.1 an allen Stellen (`index.html` 21, `lernen/index.html` 6, `sw.js` `HUELLE` 24, beide `APP_VERSION`), Cache `v190` → `v191`.
 - Release-Test: `RELEASE_CACHE_VORHER=v190 node --test tests/lernen-tempo.test.cjs`.
 - Schalter unverändert (`LERN_ADVENT.karte = 'test'`, `LERN_TEST_MISCHEN = true`).
+
+### Nachträge zu 0.97.1 (App-10 bis App-12, Urteile 1280, 1283, 1287)
+- Lesungen sind an Zugang und Schreibgeneration ihres Kindes gebunden; eine überholte Antwort wird nie ausgeliefert.
+- Wartefrist: EINE Gesamtfrist von 8 s je Lese-Aufruf (`LERN_WARTE_MS`) für das Warten auf laufende Buchungen desselben Kindes – über alle Wiederholungen; eine erschöpfte Frist wird außen nicht noch einmal durchlaufen. Danach „Stand konnte nicht geladen werden“ mit „Erneut versuchen“.
+- Fehleranzeige: nur die Rollenabsage („Nur Eltern“) ist still; 403 = „Kein Zugriff“ (ohne Wiederholen); 400 „Interner Fehler“, 429, 5xx und Netzabbruch = „Erneut versuchen“; 401 beendet die Sitzung.
+- Live-Prüfung zusätzlich: Schul-Einstieg mit Lehrer-Code → Startseite ohne Alarm.

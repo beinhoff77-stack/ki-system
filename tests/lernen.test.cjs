@@ -8833,3 +8833,63 @@ test('App-11 (Urteil 1283/1): Lehrer-Startseite ohne Elternalarm (kein Abruf sch
       if (b.aktion === 'schule_eltern') return route.abort('timedout'); return route.fallback(); });
     await page.goto(origin + '/#/lernen'); await page.locator('.lr-eltern-fehler').waitFor(); await page.close(); }
 });
+
+// ---------- App-12 (Urteil 1287) ----------
+// Reale Antwortformen der Edge-Funktion lernen-api (Version 13): Fehler als JSON { ok: false, fehler } mit HTTP-Status
+const app12Fehl = (status, fehler) => ({ status, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler }) });
+const APP12_FAELLE = [['400 Interner Fehler', app12Fehl(400, 'Interner Fehler – bitte später erneut versuchen.'), 'wieder'], ['403 Kein Zugriff', app12Fehl(403, 'Kein Zugriff'), 'zugriff'],
+  ['429 Zu viele Anfragen', app12Fehl(429, 'Zu viele Anfragen'), 'wieder'], ['503', app12Fehl(503, 'Dienst nicht verfügbar'), 'wieder'], ['Netzabbruch', null, 'wieder'], ['400 Nur Eltern (Rollenabsage)', app12Fehl(400, 'Nur Eltern'), 'still']];
+test('App-12 (Urteil 1287/1): Eltern-Startseite mit den realen Fehlantworten von schule_eltern – nur die Rollenabsage ist still; 403 erklärt fehlenden Zugriff; 400 „Interner Fehler“, 429, 503 und Netzabbruch mit „Erneut versuchen“', async (t) => {
+  for (const [name, antwort, erw] of APP12_FAELLE) {
+    const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_eltern') return antwort ? route.fulfill(antwort) : route.abort('failed'); return route.fallback(); });
+    await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(400);
+    const hinweis = await page.locator('.lr-eltern-fehler').count(), knopf = await page.locator('.lr-eltern-nochmal').count();
+    const txt = hinweis ? await page.locator('.lr-eltern-fehler').innerText() : '';
+    if (erw === 'still') assert.deepEqual([hinweis, knopf], [0, 0], name);
+    if (erw === 'zugriff') { assert.deepEqual([hinweis, knopf], [1, 0], name); assert.match(txt, /Kein Zugriff/, name); }
+    if (erw === 'wieder') { assert.deepEqual([hinweis, knopf], [1, 1], name); assert.match(txt, /Stand konnte nicht geladen werden/, name); }
+    await page.close();
+  }
+});
+test('App-12 (Urteil 1287/1): Reisepass mit den realen Fehlantworten von schule_konto – 403 „Kein Zugriff“ ohne Wiederholknopf, sonst „Stand konnte nicht geladen werden“ mit „Erneut versuchen“; nie Nullen', async (t) => {
+  for (const [name, antwort, erw] of APP12_FAELLE.filter(([n]) => !/Rollenabsage/.test(n))) {
+    const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto') return antwort ? route.fulfill(antwort) : route.abort('failed'); return route.fallback(); });
+    await page.goto(origin + '/#/reisepass/2'); await page.waitForFunction(() => location.hash === '#/reisepass/2' && !!document.querySelector('main .lr-konto-fehler'), null, { timeout: 10000 });
+    const txt = await page.locator('main .lr-konto-fehler').innerText();
+    assert.equal(await page.locator('main .lr-stats').count(), 0, name);
+    if (erw === 'zugriff') { assert.match(txt, /Kein Zugriff/, name); assert.equal(await page.locator('.lr-konto-nochmal').count(), 0, name); }
+    else { assert.match(txt, /Stand konnte nicht geladen werden/, name); assert.equal(await page.locator('.lr-konto-nochmal').count(), 1, name); }
+    await page.close();
+  }
+});
+test('App-12 (Urteil 1287/2): öffentlicher Ladepfad lernLadeKind – Übersicht unter Sitzung A fertig, Konto für Kind 2 läuft, Wechsel zu B → der ganze Vorgang endet (nie der Stand unter B); kurzer Netzausfall ohne Wechsel wird einmal wiederholt', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' });
+  let n = 0, aus = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_konto') { n++; if (aus > 0) { aus--; return route.abort('failed'); } await new Promise((ok) => setTimeout(ok, 400)); } return route.fallback(); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernLadeKind === 'function');
+  const r = await page.evaluate(async () => { await lernCall('schule_uebersicht'); const p = lernLadeKind(2, { still: true });
+    await new Promise((ok) => setTimeout(ok, 150)); localStorage.setItem('ks_token', 'sitzung-b-zum-test');
+    const d = await p; return d === null ? 'beendet' : `geliefert (konto ${JSON.stringify(d.konto)})`; });
+  assert.equal(r, 'beendet');
+  await page.evaluate(() => localStorage.setItem('ks_token', 'synthetic-test-session'));
+  aus = 1; const n0 = n;
+  const r2 = await page.evaluate(async () => { lernVergessen(); const d = await lernLadeKind(2, { still: true }); return d ? { sterne: d.konto?.sterne ?? null, fehler: d.kontoFehler } : null; });
+  assert.equal(r2.fehler, null); assert.ok(r2.sterne > 0, JSON.stringify(r2)); assert.equal(n - n0, 2, 'einmal wiederholt');
+});
+test('App-12 (Urteil 1287/3): Gesamtfrist – sechs überholte Konto-Antworten und eine hängende Buchung für dasselbe Kind: kontoFehler nach EINER Frist (nicht doppelt); Buchung genau einmal gesendet', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' }); let buchungen = 0;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_plan_setzen') { buchungen++; await new Promise((ok) => setTimeout(ok, 20000)); } return route.fallback().catch(() => {}); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernLadeKind === 'function');
+  const r = await page.evaluate(async () => { LERN_WARTE_MS = 1500;
+    const o = window.lernCallNetz; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto') lernVergessen(d?.lernender_id); return w; };
+    lernCall('schule_plan_setzen', { lernender_id: 2, x: 1 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 30));
+    const t0 = performance.now(); const d = await lernLadeKind(2, { still: true }); return { ms: performance.now() - t0, fehler: d?.kontoFehler ?? null }; });
+  console.log(`# App-12 Gesamtfrist 1500 ms → kontoFehler nach ${Math.round(r.ms)} ms`);
+  assert.ok(r.fehler, 'Hinweis statt Nullen'); assert.ok(r.ms < 1500 + 1200, `eine Frist, nicht zwei (${Math.round(r.ms)} ms)`);
+  assert.equal(buchungen, 1, 'Buchung genau einmal');
+});

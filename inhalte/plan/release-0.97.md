@@ -76,3 +76,10 @@ Hinweise:
 - Neu laden: Die App meldet 0.97.0, und die alte Hülle ist weg (Service Worker mit neuem Cache-Namen).
 - Advent: Türchen nach einer Etappe, Kalender, „Meine Gutscheine“; auf der Reisekarte (nur Testkind) hängt das Tannengehänge oben fest am Rahmen und bewegt sich beim Ziehen nicht mit.
 - Test mit Auswahl-Bordkarten: Reihenfolge gemischt (falls eingeschaltet), Antworten und Ergebnis stimmen.
+
+## 5. Release 0.97.1 (App-9, vorbereitet auf `helfer-app-fix6`, nicht live)
+
+- Inhalt: Reisepass/Stand ohne falsche Nullen, wenn `schule_konto` scheitert (einmal wiederholt, sonst Hinweis „Stand konnte nicht geladen werden“ mit „Erneut versuchen“).
+- Versionssprung wie Abschnitt 1: 0.97.0 → 0.97.1 an allen Stellen (`index.html` 21, `lernen/index.html` 6, `sw.js` `HUELLE` 24, beide `APP_VERSION`), Cache `v190` → `v191`.
+- Release-Test: `RELEASE_CACHE_VORHER=v190 node --test tests/lernen-tempo.test.cjs`.
+- Schalter unverändert (`LERN_ADVENT.karte = 'test'`, `LERN_TEST_MISCHEN = true`).

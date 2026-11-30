@@ -2090,29 +2090,41 @@
    "klasse_gym_by": 8,
    "lernkarten": {
     "ein_schritt": {
-     "regel": null,
+     "regel": "rr.gegenrechnung",
      "weitere": [],
-     "quelle": "offen"
+     "quelle": "aufgaben",
+     "aufgaben": 8,
+     "anteil": "8/8"
     },
     "zwei_schritte": {
-     "regel": null,
+     "regel": "rr.gegenrechnung",
      "weitere": [],
-     "quelle": "offen"
+     "quelle": "aufgaben",
+     "aufgaben": 8,
+     "anteil": "8/8"
     },
     "pruefen": {
-     "regel": null,
+     "regel": "rr.gegenrechnung",
      "weitere": [],
-     "quelle": "offen"
+     "quelle": "aufgaben",
+     "aufgaben": 8,
+     "anteil": "8/8"
     },
     "einsetzen": {
-     "regel": null,
+     "regel": "rr.gegenrechnung",
      "weitere": [],
-     "quelle": "offen"
+     "quelle": "aufgaben",
+     "aufgaben": 8,
+     "anteil": "8/8"
     },
     "geometrie": {
-     "regel": null,
-     "weitere": [],
-     "quelle": "offen"
+     "regel": "id.flaeche_raum.aus_dem_rechteck",
+     "weitere": [
+      "rr.gegenrechnung"
+     ],
+     "quelle": "aufgaben",
+     "aufgaben": 8,
+     "anteil": "6/8"
     }
    }
   },
@@ -5493,56 +5505,6 @@
     "rr.gegenrechnung",
     "rr.reihenfolge",
     "rr.waage"
-   ]
-  },
-  {
-   "thema": "gleichungen.formeln",
-   "lernkarte": "ein_schritt",
-   "grund": "Thema steht bei 3 Regeln",
-   "kandidaten": [
-    "id.algebra.gleichung_loesen",
-    "id.flaeche_raum.aus_dem_rechteck",
-    "rr.gegenrechnung"
-   ]
-  },
-  {
-   "thema": "gleichungen.formeln",
-   "lernkarte": "zwei_schritte",
-   "grund": "Thema steht bei 3 Regeln",
-   "kandidaten": [
-    "id.algebra.gleichung_loesen",
-    "id.flaeche_raum.aus_dem_rechteck",
-    "rr.gegenrechnung"
-   ]
-  },
-  {
-   "thema": "gleichungen.formeln",
-   "lernkarte": "pruefen",
-   "grund": "Thema steht bei 3 Regeln",
-   "kandidaten": [
-    "id.algebra.gleichung_loesen",
-    "id.flaeche_raum.aus_dem_rechteck",
-    "rr.gegenrechnung"
-   ]
-  },
-  {
-   "thema": "gleichungen.formeln",
-   "lernkarte": "einsetzen",
-   "grund": "Thema steht bei 3 Regeln",
-   "kandidaten": [
-    "id.algebra.gleichung_loesen",
-    "id.flaeche_raum.aus_dem_rechteck",
-    "rr.gegenrechnung"
-   ]
-  },
-  {
-   "thema": "gleichungen.formeln",
-   "lernkarte": "geometrie",
-   "grund": "Thema steht bei 3 Regeln",
-   "kandidaten": [
-    "id.algebra.gleichung_loesen",
-    "id.flaeche_raum.aus_dem_rechteck",
-    "rr.gegenrechnung"
    ]
   },
   {

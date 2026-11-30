@@ -614,13 +614,19 @@ async function lernAdventKalenderSeite(arg) {
   const gsKopf = el(mitH1 ? 'h2' : 'h1', { class: 'gs-bereich-h', id: 'adv-gutscheine', tabindex: '-1' }, 'Meine Gutscheine');
   const gsInhalt = el('div', { class: 'gs-inhalt' });
   const bereich = gsZeigen ? el('section', { class: 'gs-bereich' + (kalender ? ' mit-kalender' : ''), 'aria-labelledby': 'adv-gutscheine' }, gsKopf, gsInhalt) : null;
+  let standKnopf = null; // „Erneut versuchen“ des Kalenderstands (nur bei Stand-Fehler)
+  // Urteil 1269/2: Bereich ausblenden – liegt der Fokus darin, vorher auf den sichtbaren Wiederholknopf des Kalenderstands (sonst landet er auf BODY)
+  const ausblenden = () => { if (bereich.contains(document.activeElement) && standKnopf?.isConnected) standKnopf.focus({ preventScroll: true }); bereich.hidden = true; };
   const laden = (p) => {
     if (!bereich) return;
     bereich.setAttribute('aria-busy', 'true'); lernErsetze(gsInhalt, el('p', { class: 'gs-unter gs-laedt' }, 'Gutscheine werden geladen …'));
     p.then((gl) => { if (!live() || store.token !== tok0) return;
-      if (!gl || typeof gl !== 'object' || gl.aktiv === false) throw new Error('aus');
+      if (!gl || typeof gl !== 'object') throw new Error('Antwort unvollständig');
       bereich.removeAttribute('aria-busy');
-      if (standFehler && !((gl.gutscheine || []).length + (gl.krampus || []).length)) { bereich.hidden = true; return; } // Stand unbekannt, Liste leer: nichts zu zeigen
+      // Urteil 1269/1: bestätigtes „aus“ der Liste ({ aktiv: false, grund: 'nicht_aktiv' }) ist ein regulärer Zustand, kein Ladefehler – still ausblenden;
+      // einen Wiederholknopf gibt es nur für den Abruf, der wirklich scheiterte (hier: der Stand)
+      if (gl.aktiv === false) { ausblenden(); return; }
+      if (standFehler && !((gl.gutscheine || []).length + (gl.krampus || []).length)) { ausblenden(); return; } // Stand unbekannt, Liste leer: nichts zu zeigen
       zaehlerNeu(gl.zaehler); lernErsetze(gsInhalt, gutscheinBereich({ kid, g: gl, live, tok0, neu, zaehlerNeu }));
     }).catch(() => { if (!live() || store.token !== tok0) return; bereich.removeAttribute('aria-busy');
       const nochmal = el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => { const f = document.activeElement === nochmal; laden(lernCall('schule_advent_gutscheine', { lernender_id: kid })); if (f) gsKopf.focus({ preventScroll: true }); } }, 'Erneut versuchen');
@@ -632,7 +638,7 @@ async function lernAdventKalenderSeite(arg) {
   if (!kalender) {
     // Stand nicht ladbar: Hinweis + „Erneut versuchen“ (lädt die Seite neu), darunter die Gutscheine, falls die Liste Inhalt hat
     const standHinweis = standFehler ? el('div', { class: 'gs-ladefehler adv-stand-fehler' }, el('p', { class: 'gs-fehler', role: 'alert' }, 'Der Adventskalender lässt sich gerade nicht laden.'),
-      el('button', { type: 'button', class: 'gs-ein gs-nochmal', onclick: () => { if (zuGs) springGs = true; render(); } }, 'Erneut versuchen')) : null;
+      standKnopf = el('button', { type: 'button', class: 'gs-ein gs-nochmal adv-stand-nochmal', onclick: () => { if (zuGs) springGs = true; render(); } }, 'Erneut versuchen')) : null;
     if (bereich) { lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv gs-seite' }, kopf, standHinweis, bereich))); if (zuGs) hin(); return; } // außerhalb der Saison: nur Gutscheine
     const t = st?.grund === 'vor_start' ? `Ab ${datumKurz(st.start)} geht nach jeder geschafften Etappe ein Türchen auf.` : st?.grund === 'vorbei' ? 'Der Adventskalender ist vorbei. Deine Gutscheine bleiben.' : 'Der Adventskalender ist gerade nicht da.';
     lernErsetze(main, lernRahmen(kind, 'advent', el('div', { class: 'lr-adv' }, kopf, el('div', { class: 'kal-held lr-adv-leer' }, el('p', { class: 'kal-h' }, 'Adventskalender'), el('p', {}, t))))); return;

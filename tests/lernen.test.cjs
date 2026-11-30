@@ -8245,7 +8245,8 @@ test('ADV 14: Ladezeit – Reiseseite im Fenster: höchstens ein Advent-Abruf je
   // Ziel der Auflage: 95 %. In dieser Umgebung (Chrome ohne Grafikkarte, 2 Kerne, Software-Rastern) kostet JEDE sichtbare Fläche über der Karte Bildrate –
   // gemessen auch für ein festes Bild außerhalb des Karten-Baums; ein 20 px schmaler einfarbiger Streifen kostet nichts. Gemessen 85–99 % je Lauf.
   // Der Test sichert die Grenze (80 %) und meldet, ob das Ziel erreicht ist; die Probe am echten Handy entscheidet (Release-Plan, Schritt 6).
-  if (anteil < 0.95) console.log(`# ADV 14: Ziel 95 % in diesem Lauf nicht erreicht (${(100 * anteil).toFixed(0)} %)`);
+  // Urteil 1269/4: Verhältnis UND absolute Bildzeiten (mittlere Zeit je Bild = 1000 / fps, Median der Läufe)
+  console.log(`# ADV 14: Ziel ≥ 95 % ${anteil >= 0.95 ? 'erreicht' : 'NICHT erreicht'} – Verhältnis ${(100 * anteil).toFixed(0)} % · mittlere Bildzeit ohne ${(1000 / med('ohne')).toFixed(1)} ms, mit Rahmenschmuck ${(1000 / med('mit')).toFixed(1)} ms (Differenz ${(1000 / med('mit') - 1000 / med('ohne')).toFixed(1)} ms je Bild)`);
   assert.ok(anteil >= 0.80, `Karte mit Rahmenschmuck mindestens 80 % von ohne (Median je Paar ${(100 * anteil).toFixed(0)} %)`);
 });
 
@@ -8675,4 +8676,42 @@ test('ADV 30 (Urteil 1261/2/3): Stand-Fehler ≠ „aus“ – Stand 503 + Liste
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'adv-gutscheine', 'Fehler: Fokus bleibt');
     await page.getByRole('button', { name: 'Erneut versuchen' }).focus(); await page.keyboard.press('Enter'); await page.locator('.gs-bereich .gs2').first().waitFor();
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'adv-gutscheine', 'nach „Erneut versuchen“: Fokus auf der Überschrift, nicht BODY'); await page.close(); }
+});
+
+// ---------- Urteil 1269 ----------
+// Stand mit ECHTEM HTTP 503 (nicht HTTP 200 mit Fehlerhülle); Liste je nach Fall
+async function adv503(page, liste) {
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_advent_stand') return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst nicht verfügbar' }) });
+    if (b.aktion === 'schule_advent_gutscheine' && liste) return liste(route);
+    return route.fallback(); });
+}
+test('ADV 31 (Urteil 1269/1/2/3): Stand HTTP 503 + Liste „aus“ → genau EIN Ladefehler (der Stand) mit „Erneut versuchen“, kein „Sie sind nicht weg“; zwei bestätigte „aus“ → still; Stand 503 + verzögerte leere Liste → Fokus auf dem Wiederholknopf des Stands, nie BODY', async (t) => {
+  // 1) Stand 503, Liste bestätigt aus ({ ok: true, aktiv: false, grund: 'nicht_aktiv' }) – der Betrieb nach dem Release mit advent_aktiv = 0
+  { const { page } = await advSeite(t, { gestaltung: 'tag' });
+    await adv503(page, (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { aktiv: false, grund: 'nicht_aktiv' } }) }));
+    await page.goto(origin + '/#/gutscheine/1'); await page.locator('.adv-stand-fehler').waitFor(); await page.waitForFunction(() => !document.querySelector('.gs-bereich[aria-busy]')); await page.waitForTimeout(300);
+    const main = await page.locator('main').innerText();
+    assert.equal(await page.locator('.gs-ladefehler:visible').count(), 1, 'genau ein Ladefehler'); assert.equal(await page.getByRole('button', { name: 'Erneut versuchen' }).count(), 1, 'ein Wiederholknopf');
+    assert.doesNotMatch(main, /nicht weg/, 'kein Gutschein-Fehler'); assert.match(main, /Adventskalender lässt sich gerade nicht laden/);
+    assert.equal(await page.locator('.gs-bereich:not([hidden])').count(), 0, 'Gutschein-Bereich still ausgeblendet');
+    // Tastatur: der Wiederholknopf des Stands ist erreichbar und lädt neu
+    await page.locator('.adv-stand-nochmal').focus(); assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('adv-stand-nochmal')), true);
+    await page.close(); }
+  // 2) zwei bestätigte „aus“ (HTTP 200): still wie bisher – kein Fehler, kein Wiederholknopf
+  { const { page } = await advSeite(t, { srv: { aktiv: 0 }, gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_advent_gutscheine') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { aktiv: false, grund: 'nicht_aktiv' } }) }); return route.fallback(); });
+    await page.goto(origin + '/#/gutscheine/1'); await page.waitForTimeout(1200);
+    assert.equal(await page.locator('.gs-ladefehler').count(), 0, 'kein Ladefehler'); assert.equal(await page.getByRole('button', { name: 'Erneut versuchen' }).count(), 0, 'kein Wiederholknopf');
+    await page.close(); }
+  // 3) Stand 503, Liste aktiv und LEER, verzögert: Fokus zuerst auf der Überschrift, nach dem Ausblenden auf dem Wiederholknopf des Stands
+  { const { page } = await advSeite(t, { gestaltung: 'tag' });
+    await adv503(page, async (route) => { await new Promise((ok) => setTimeout(ok, 1200)); return route.fallback(); });
+    await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-bereich .gs-laedt').waitFor(); await page.waitForTimeout(200);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'adv-gutscheine', 'beim Laden: Fokus auf der Überschrift');
+    await page.waitForFunction(() => document.querySelector('.gs-bereich')?.hidden === true, null, { timeout: 8000 });
+    const f = await page.evaluate(() => ({ tag: document.activeElement?.tagName, stand: document.activeElement?.classList.contains('adv-stand-nochmal') }));
+    assert.deepEqual(f, { tag: 'BUTTON', stand: true }, 'nach dem Ausblenden: Fokus auf „Erneut versuchen“ des Stands, nicht BODY');
+    await page.keyboard.press('Enter'); await page.locator('.adv-stand-fehler').waitFor(); await page.close(); }
 });

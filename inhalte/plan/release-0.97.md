@@ -13,6 +13,7 @@ Entscheidung des Nutzers: **Kartendekoration zuerst nur fürs Testkind; für all
 4. **Pilot am Testkind**: Etappe schaffen → Tür nach der Etappe → Kalender (eine Seite mit „Meine Gutscheine“) → Gutschein einlösen; Karte ziehen und zoomen: der Rahmenschmuck (Tannengehänge oben) bleibt stehen, die Karte läuft flüssig darunter; Zoom-Knöpfe, ⓘ und Pins am oberen Rand bleiben bedienbar.
 5. **Advent für alle**: `advent_aktiv = 1` (Kalender, Türchen, Gutscheine für beide Kinder; Kartendekoration weiter nur Testkind).
 6. **Dekoration für alle**: erst nach der Probe des Nutzers am echten Handy – `LERN_ADVENT.karte = true`, Release mit Versionssprung.
+   Die Handy-Probe prüft: Ziehen UND Zwei-Finger-Zoom flüssig (Ziel der Bildrate: ≥ 95 % der Karte ohne Schmuck; im Testrechner ohne Grafikkarte gemessen 85–99 %, siehe ADV 14), und oben bleibt alles bedienbar – Zoom-Knöpfe, ⓘ, Regel-Universum und Pins, die unter das Tannengehänge geraten.
 
 ## 1. Gemeinsam in EINEM Release umstellen (0.96.0 → 0.97.0)
 
@@ -36,7 +37,7 @@ Hinweise:
 |---|---|---|---|
 | `LERN_TEST_MISCHEN` | `lernen.js` | `true` | laut Urteil 1230 erst nach „Mischen“ live; sonst auf `false` |
 | `LERN_MISCHEN_ZAHLENFOLGE_BEHALTEN` | `lernen.js` | `false` | offene Frage an den Nutzer |
-| `LERN_ADVENT.karte` | `lernen.js` | `'test'` | `true` = Rahmenschmuck der Reisekarte für alle, `false` = gar nicht, `'test'` = nur für Testkinder (`ist_test`), reguläre Kinder ohne Schmuck. Vorerst `'test'` ausgeliefert (Urteil 1246; Entscheidung des Nutzers offen). Unabhängig vom Server-Schalter. Der ausgelieferte Wert ist die **Obergrenze** (Urteil 1261): ein Gerät kann nur einschränken (localStorage `lern.advent.karte` = `aus`), nie erweitern; andere Werte werden ignoriert |
+| `LERN_ADVENT.karte` | `lernen.js` | `'test'` | `true` = Rahmenschmuck der Reisekarte für alle, `false` = gar nicht, `'test'` = nur für Testkinder (`ist_test`), reguläre Kinder ohne Schmuck. Ausgeliefert wird `'test'` (Urteil 1246; Entscheidung des Nutzers: zuerst nur das Testkind). Unabhängig vom Server-Schalter. Der ausgelieferte Wert ist die **Obergrenze** (Urteil 1261): ein Gerät kann nur einschränken (localStorage `lern.advent.karte` = `aus`), nie erweitern; andere Werte werden ignoriert |
 | Server-Schalter Advent | Datenbank | – | ADVENT-S (helfer-advent-s2) muss vor oder mit der App eingespielt sein (`erwartet_nr`, `schon_offen`, `andere_tuer`) |
 
 ### Rahmenschmuck statt mitlaufender Kartenebene (Zusatz „Rahmenschmuck“)

@@ -336,7 +336,14 @@ function lernAdventMenuePlatz(kind, aktiv, zu) {
 function lernKopf(gruss, titel) {
   return el('header', { class: 'lr-kopf' }, el('p', { class: 'lr-gruss' }, gruss), el('h1', { class: 'lr-titel' }, titel));
 }
+// App-9: Hinweis statt falscher Nullen, wenn schule_konto nicht geladen werden konnte (d.kontoFehler aus lernLadeKind)
+function lernKontoFehler(d) {
+  const knopf = el('button', { type: 'button', class: 'lr-knopf lr-knopf-klein lr-konto-nochmal', onclick: () => { knopf.disabled = true; lernVergessen(d.kind.id); render(); } }, 'Erneut versuchen');
+  return el('div', { class: 'lr-karte-box lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand konnte nicht geladen werden.'), ' Sterne, Stempel und Lerntage sind nicht weg – nur gerade nicht abrufbar.'), knopf);
+}
+const lernSterneText = (d) => (d?.kontoFehler ? '–' : lernZahl(d?.konto?.sterne ?? 0)); // Chip „★ n“: bei Ladefehler „★ –“, nie „★ 0“
 function lernStats(konto, ex = null) {
+  if (ex?.d?.kontoFehler) return lernKontoFehler(ex.d);
   const s = (icon, wert, text) => el('div', { class: 'lr-stat' }, lernIcon(icon, 22), el('div', {}, el('b', {}, String(wert)), el('span', {}, text)));
   // Antippen erklärt, was die Zahlen bedeuten.
   return el('details', { class: 'lr-stats-box' },
@@ -356,10 +363,15 @@ function lernStats(konto, ex = null) {
 async function lernLadeKind(arg, { still = false, frischMs = null } = {}) {
   const kindId = Number(arg); lernJwLaden(); // JW: Wortliste früh holen (Sticker erscheinen dann ohne Verzögerung)
   if (!kindId) { if (!still) route('lernen'); return null; }
-  const [u, k] = await Promise.all([lernCall('schule_uebersicht', {}, { frischMs }), lernCall('schule_konto', { lernender_id: kindId }, { frischMs }).catch(() => null)]);
+  // App-9: schule_konto, das scheitert (Netz, Zeitüberschreitung, „veraltet“), wird einmal wiederholt; scheitert es wieder, merkt sich die Ansicht den
+  // Fehler (d.kontoFehler) – die Seiten zeigen dann „Stand konnte nicht geladen werden“ mit „Erneut versuchen“ statt falscher Nullen
+  const kontoHolen = () => lernCall('schule_konto', { lernender_id: kindId }, { frischMs });
+  let [u, k] = await Promise.all([lernCall('schule_uebersicht', {}, { frischMs }), kontoHolen().catch(() => kontoHolen()).catch((e) => ({ __fehler: e }))]);
   lernEinheitThemenMerken(u); // WK F3: Einheit → Thema (für die Namen der Reisekarte)
   const d = lernReiseDaten(u, kindId);
   if (!d) { if (!still) route('lernen'); return null; }
+  d.kontoFehler = k?.__fehler ? String(k.__fehler?.message || 'Fehler') : null;
+  if (d.kontoFehler) { k = null; console.warn('schule_konto nicht geladen:', d.kontoFehler); } // eslint-disable-line no-console
   if (k?.look) Object.assign(d.kind, k.look);
   d.konto = k?.konto || null; d.belohnungen = k?.belohnungen || []; d.einloesungen = k?.einloesungen || [];
   d.regeln = k?.regeln || null; d.landungNachbuchung = k?.landung_nachbuchung || null; // FP-S: Sterne-Regeln und einmaliger Hinweis nach der Nachbuchung
@@ -1218,7 +1230,8 @@ async function viewLernen() {
     return el('a', { class: 'card lern-kindkarte', href: `#/reise/${k.id}` },
       el('div', { class: 'lern-einheit-kopf' }, el('b', {}, k.name), k.ist_test ? el('span', { class: 'pill wartet' }, 'zum Ausprobieren') : null),
       el('p', { class: 'small muted' }, n ? `Jetzt: ${lernFlugName(k.id, n, n.stadt || n.ort_titel)} · ${n.titel} (${n.fertig}/${n.n})` : 'Gerade nichts offen'),
-      ko ? el('p', { class: 'small muted' }, `${ko.stempel} Stempel · ${lernZahl(ko.sterne)} Sterne · ${ko.lerntage} Lerntage`) : null,
+      ko ? el('p', { class: 'small muted' }, `${ko.stempel} Stempel · ${lernZahl(ko.sterne)} Sterne · ${ko.lerntage} Lerntage`)
+        : !eltern ? el('p', { class: 'small muted lr-konto-fehler', role: 'alert' }, 'Stand konnte nicht geladen werden. ', el('button', { type: 'button', class: 'linkish', onclick: () => { lernVergessen(); render(); } }, 'Erneut versuchen')) : null, // App-9: keine stillen Lücken
       el('span', { class: 'lern-kindkarte-los' }, 'Lernreise öffnen ›'));
   });
   const offen = (rm?.rueckmeldungen || []).filter((r) => ['offen', 'in_arbeit'].includes(r.status)).length;
@@ -2152,7 +2165,7 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
   return [
     el('header', { class: 'lr-kopf lr-tafelkopf' }, el('h1', { class: 'lr-titel' }, 'Abflüge · ', kind.name),
       innerWidth >= 600 ? anrede : null, // JW: Anrede „Digga“ einmal je Lerntag (KJ 2 S1: unter 600 px auf der Ecke der ersten Karte)
-      el('a', { class: 'lr-chip-stern', href: `#/reisepass/${kind.id}`, 'aria-label': `${lernZahl(d.konto?.sterne ?? 0)} Sterne – zum Reisepass` }, '★ ' + lernZahl(d.konto?.sterne ?? 0))),
+      el('a', { class: 'lr-chip-stern', href: `#/reisepass/${kind.id}`, 'aria-label': d.kontoFehler ? 'Sterne gerade nicht geladen – zum Reisepass' : `${lernSterneText(d)} Sterne – zum Reisepass` }, '★ ' + lernSterneText(d))),
     // K3: oben drei Mini-Linien GYM · RS · IB; Antippen öffnet „Mein Weg · Stand“ bei dieser Schulart
     // KJ §0: Nachbessern immer zuerst; solange es ansteht, ist die Expedition nur ein Chip
     (d.nachbessern || []).length ? [ecke(ersteKarte), lernExChip(d)] : lernExKarte(d), // EX-App: offene Expedition = oberste, größte Karte, vor dem nächsten Flug
@@ -2172,7 +2185,7 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
     lernSjKarte(d), // KJ §0.5: Mein Schuljahr
     el('a', { class: 'lr-textlink lr-ru-link', href: `#/regeln/${kind.id}` }, 'Regel-Universum ›'), // auch im Rückfall ohne Karte erreichbar
     // KJ 2 M2: keine Mini-Linien GYM · RS · IB mehr auf der Abflugtafel (widersprachen „Mein Schuljahr“); sie bleiben unter „Meine Route 5–10“ bzw. im Linienplan
-    el('div', { class: 'lr-tafelchips' }, el('a', { href: `#/reisepass/${kind.id}` }, `◎ ${d.konto?.stempel ?? 0} Stempel`), el('span', {}, 'Abflug, wann es dir passt')),
+    el('div', { class: 'lr-tafelchips' }, el('a', { href: `#/reisepass/${kind.id}` }, d.kontoFehler ? '◎ – Stempel' : `◎ ${d.konto?.stempel ?? 0} Stempel`), el('span', {}, 'Abflug, wann es dir passt')),
     // „Knobeln des Tages“ abgeschaltet (Entscheidung des Nutzers 27.11.)
     wdhRest ? el('a', { class: 'lr-textlink', href: `#/wiederholen/${kind.id}` }, `Noch ${wdhRest} ${wdhRest === 1 ? 'Wiederholung' : 'Wiederholungen'} offen – wenn du magst`) : null,
     nWdh ? null : lernExtraLink(ws, kind.id),
@@ -2613,7 +2626,7 @@ function lernReisekarte(d, karte, start) {
   const kopf = el('div', { class: 'rk-kopf' }, el('b', { class: 'rk-titel' }, 'Meine Reise'), pfad,
     dranFlug ? el('button', { type: 'button', class: 'rk-zumir', 'aria-label': 'Zu mir', title: 'Zu mir', onclick: zuMir }, el('span', { class: 'rk-sym', 'aria-hidden': 'true' }, '📍'), el('span', { class: 'rk-wort' }, ' Zu mir')) : null,
     // Abflugtafel abgeschaltet: kein Schalter mehr im Kartenkopf
-    el('a', { class: 'lr-chip-stern rk-stern', href: `#/reisepass/${kind.id}`, 'aria-label': `${lernZahl(d.konto?.sterne ?? 0)} Sterne – zum Reisepass` }, '★ ' + lernZahl(d.konto?.sterne ?? 0)),
+    el('a', { class: 'lr-chip-stern rk-stern', href: `#/reisepass/${kind.id}`, 'aria-label': d.kontoFehler ? 'Sterne gerade nicht geladen – zum Reisepass' : `${lernSterneText(d)} Sterne – zum Reisepass` }, '★ ' + lernSterneText(d)),
     el('button', { type: 'button', class: 'rk-menue', 'aria-label': 'Menü', 'aria-haspopup': 'dialog', onclick: menue }, '≡'));
   const wurzel = el('div', { class: 'rk' + (handy() ? ' rk-handy' : ' rk-rechner') }, el('div', { class: 'rk-koerper' }, kartenTeil, seite));
   requestAnimationFrame(() => { const h = document.querySelector('header.top'); if (!h || !document.body.contains(wurzel)) return;
@@ -3231,7 +3244,7 @@ async function viewReisepass(arg) {
       (konto?.orte || []).filter((o) => !o.abgeschlossen && o.erledigt).map((o) => { const ort = d.orte.find((x) => x.block_id === o.block_id);
         return ort ? el('p', { class: 'lr-leise' }, `${ort.stadt}: ${o.erledigt} von ${o.themen} Flügen geschafft`) : null; })),
     el('section', { class: 'lr-karte-box' }, el('h2', {}, 'Belohnungen'),
-      belohnungen.length ? el('div', { class: 'lr-belohnungen' }, ...belohnungen) : el('p', { class: 'lr-leise' }, 'Mama oder Papa legen hier bald Belohnungen an.'),
+      d.kontoFehler ? el('p', { class: 'lr-leise' }, 'Belohnungen erscheinen, sobald der Stand geladen ist.') : belohnungen.length ? el('div', { class: 'lr-belohnungen' }, ...belohnungen) : el('p', { class: 'lr-leise' }, 'Mama oder Papa legen hier bald Belohnungen an.'),
       d.einloesungen.length ? el('ul', { class: 'lr-wuensche' }, ...d.einloesungen.slice(0, 5).map((x) => el('li', {}, `${x.titel}: `, el('b', {}, { beantragt: 'wartet auf Bestätigung', bestaetigt: 'bestätigt', abgelehnt: 'abgelehnt' }[x.status] || x.status)))) : null,
       meldung),
     el('section', { class: 'lr-karte-box' }, el('h2', {}, 'Gestaltung'),
@@ -7867,7 +7880,9 @@ async function viewWiederholen(arg) {
   const versatz = checkin ? ws.erledigt : 0;
   let i = 0, richtig = 0, sterne = 0;
   const kontoSterne = Number(d.konto?.sterne || 0);
-  const zaehler = () => el('span', { class: 'lr-checkin-sterne', 'aria-label': `${lernZahl(kontoSterne + sterne)} Sterne` }, `★ ${lernZahl(kontoSterne + sterne)}`);
+  // App-9: Konto nicht geladen → nur die hier gewonnenen Sterne zeigen („★ +20“), nie einen falschen Kontostand
+  const zaehler = () => d.kontoFehler ? el('span', { class: 'lr-checkin-sterne', 'aria-label': `${lernZahl(sterne)} Sterne gewonnen` }, `★ +${lernZahl(sterne)}`)
+    : el('span', { class: 'lr-checkin-sterne', 'aria-label': `${lernZahl(kontoSterne + sterne)} Sterne` }, `★ ${lernZahl(kontoSterne + sterne)}`);
   const kopfZeile = (text, plus) => el('div', { class: 'lr-checkin-kopf' }, el('span', {}, text), el('span', { class: 'lr-checkin-zaehler' }, zaehler(), plus ? el('span', { class: 'lr-fliegt', 'aria-hidden': 'true' }, `+${plus}`) : null));
   const zeige = () => {
     const a = liste[i];

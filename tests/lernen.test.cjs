@@ -8722,3 +8722,39 @@ test('ADV 31 (Urteil 1269/1/2/3): Stand HTTP 503 + Liste „aus“ → genau EIN
     assert.equal(zaehl.stand, vorher + 1, 'Enter löst genau einen weiteren Stand-Abruf aus'); assert.equal(await page.locator('.adv-stand-fehler').count(), 0, 'Standfehler weg');
     await page.close(); }
 });
+
+// ---------- App-9: Reisepass zeigte nach Kindwechsel (Testkind → Kind 2) und schwachem Netz 0 Stempel / 0 Sterne / 0 Lerntage ----------
+// Ursache: lernLadeKind fing jeden Fehler von schule_konto mit .catch(() => null) ab, die Seiten zeigten dann Nullen (seit vor 0.96.0 so).
+test('App-9: Kindwechsel Testkind → Kind 2 → Mein Weg › Reisepass – langsames schule_konto läuft normal durch; scheitert es, steht „Stand konnte nicht geladen werden“ mit „Erneut versuchen“ statt falscher Nullen (auch ★-Chip, Belohnungen ohne „Einlösen“)', async (t) => {
+  const stats = (page) => page.locator('.lr-stats').innerText().then((x) => x.replace(/\s+/g, ' ').trim());
+  // 1) langsam (2,5 s) nach Kindwechsel: richtige Zahlen
+  { const { page } = await setup(t, { gestaltung: 'tag' }); page.on('pageerror', (e) => { throw e; });
+    let n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2) { n++; await new Promise((ok) => setTimeout(ok, 2500)); } return route.fallback(); });
+    await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800);
+    await page.goto(origin + '/#/weg/2'); await page.getByRole('link', { name: 'Reisepass' }).first().click();
+    await page.locator('.lr-stats').waitFor({ timeout: 8000 });
+    assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.equal(await page.locator('.lr-konto-fehler').count(), 0); assert.ok(n >= 1);
+    await page.close(); }
+  // 2) ein Aussetzer: wird einmal wiederholt, die Seite zeigt die richtigen Zahlen
+  { const { page } = await setup(t, { gestaltung: 'tag' });
+    let n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2 && n++ === 0) return route.abort('failed'); return route.fallback(); });
+    await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800); await page.goto(origin + '/#/reisepass/2'); await page.locator('.lr-stats').waitFor();
+    assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.equal(n, 2, 'einmal wiederholt'); await page.close(); }
+  // 3) Netz bricht dauerhaft ab: Hinweis statt Nullen; „Erneut versuchen“ (Tastatur) holt den Stand, sobald das Netz wieder geht
+  { const { page } = await setup(t, { gestaltung: 'tag' }); await page.addInitScript(() => { window.lernBelohnungenAn = true; });
+    let kaputt = true, n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2) { n++; if (kaputt) return route.abort('timedout'); } return route.fallback(); });
+    await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800);
+    await page.goto(origin + '/#/weg/2'); await page.getByRole('link', { name: 'Reisepass' }).first().click(); await page.locator('.lr-konto-fehler').waitFor();
+    const main = await page.locator('main').innerText();
+    assert.match(main, /Stand konnte nicht geladen werden/); assert.equal(await page.locator('.lr-stats').count(), 0, 'keine Zahlen');
+    assert.doesNotMatch(main, /0 von \d+ Stationen/, 'keine falsche Expeditions-Null'); assert.equal(await page.getByRole('button', { name: 'Einlösen' }).count(), 0, 'kein „Einlösen“ auf falscher Grundlage');
+    assert.match(main, /Belohnungen erscheinen, sobald der Stand geladen ist/);
+    kaputt = false; const n0 = n; await page.locator('.lr-konto-nochmal').focus(); await page.keyboard.press('Enter');
+    await page.locator('.lr-stats').waitFor(); assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.ok(n > n0, 'neuer Konto-Abruf');
+    // Reisekarte: Stern-Chip zeigt bei Ladefehler „★ –“, nie „★ 0“
+    kaputt = true; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/reise/2'); await page.locator('.lr-chip-stern').first().waitFor({ timeout: 10000 });
+    assert.equal((await page.locator('.lr-chip-stern').first().innerText()).trim(), '★ –'); await page.close(); }
+});

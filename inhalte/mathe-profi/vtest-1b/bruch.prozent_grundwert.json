@@ -1,0 +1,1259 @@
+{
+ "stand": "2026-11-28",
+ "runde": "vtest-1b",
+ "kuerzel": "VT1B",
+ "titel": "bruch.prozent_grundwert",
+ "klasse": {
+  "gym_by": 7,
+  "rs_by": 7,
+  "ib_myp": 3
+ },
+ "themen": [
+  "bruch.prozent_grundwert"
+ ],
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), je Lernziel 1 Test + 2 Korrektur + 2 Sicherung (Einheiten, die noch nicht gekürzt sind: 1 + 3 + 3). Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, typ (Aufgabentyp g), form, stufe, zaehlt, lehrplan, ersetzt_test (nur test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp h, ohne Toleranz).",
+ "aufgaben": [
+  {
+   "kennung": "VT1B-200",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "vermehrt",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen rechnen einen vermehrten Grundwert aus; hier werden zwei Erhöhungen mit verschiedenen Grundwerten verglichen, aus dem Faktor die Erhöhung in Euro bestimmt, ein falscher Faktor gefunden und ein Faktor auf einen zweiten Preis übertragen.",
+   "idee": "zwei_erhoehungen_vergleichen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "2400 * 1.05",
+    "2300 * 1.10"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2405,
+     "rechnung": "2400 + 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "5 % als 5 € gelesen"
+    },
+    {
+     "luecke": 1,
+     "antwort": 120,
+     "rechnung": "2400 * 0.05",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Erhöhung berechnet: 2 400 € · 0,05"
+    },
+    {
+     "luecke": 2,
+     "antwort": 2310,
+     "rechnung": "2300 + 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "10 % als 10 € gelesen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 230,
+     "rechnung": "2300 * 0.1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Erhöhung berechnet: 2 300 € · 0,1"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "vermehrt",
+    "t": "vermehrt",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Koch verdient 2 400 € im Monat und bekommt 5 % mehr. Eine Gärtnerin verdient 2 300 € im Monat und bekommt 10 % mehr. Wie hoch ist danach das Gehalt des Kochs, und wie hoch das der Gärtnerin?",
+     "schablone": "Koch: □ €; Gärtnerin: □ €",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      2520,
+      2530
+     ]
+    },
+    "c": [
+     "2400 * 1.05",
+     "2300 * 1.10"
+    ],
+    "w": "Koch: Faktor 1,05, also 2 400 € · 1,05 = 2 520 €. Gärtnerin: Faktor 1,10, also 2 300 € · 1,1 = 2 530 €. Obwohl sie vorher weniger verdiente, verdient die Gärtnerin danach 10 € mehr: Die Prozente beziehen sich jeweils auf das eigene Gehalt."
+   }
+  },
+  {
+   "kennung": "VT1B-201",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "vermehrt",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen rechnen einen vermehrten Grundwert aus; hier werden zwei Erhöhungen mit verschiedenen Grundwerten verglichen, aus dem Faktor die Erhöhung in Euro bestimmt, ein falscher Faktor gefunden und ein Faktor auf einen zweiten Preis übertragen.",
+   "idee": "erhoehung_aus_faktor",
+   "antwortform": "zahl",
+   "loesung_rechnung": "350 * 1.12 - 350",
+   "fehlbilder": [
+    {
+     "antwort": 392,
+     "rechnung": "350 * 1.12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den neuen Preis statt der Erhöhung angegeben"
+    },
+    {
+     "antwort": 12,
+     "rechnung": "12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "12 % als 12 € gelesen"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "vermehrt",
+    "t": "vermehrt",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Preis von 350 € wird mit dem Wachstumsfaktor 1,12 erhöht. Um wie viel Euro steigt der Preis?"
+    },
+    "o": {
+     "wert": 42,
+     "einheit": "€"
+    },
+    "c": "350 * 1.12 - 350",
+    "w": "Neuer Preis: 350 € · 1,12 = 392 €. Er steigt um 392 € − 350 € = 42 €. Der Faktor 1,12 bedeutet 12 % mehr, und 12 % von 350 € sind 42 €."
+   }
+  },
+  {
+   "kennung": "VT1B-202",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "vermehrt",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen rechnen einen vermehrten Grundwert aus; hier werden zwei Erhöhungen mit verschiedenen Grundwerten verglichen, aus dem Faktor die Erhöhung in Euro bestimmt, ein falscher Faktor gefunden und ein Faktor auf einen zweiten Preis übertragen.",
+   "idee": "falscher_faktor",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "2",
+    "450 * 1.06"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erst den Schluss in Zeile 3 für falsch gehalten"
+    },
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Umrechnung der Prozente in Zeile 1 für falsch gehalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 720,
+     "rechnung": "450 * 1.6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Kais Faktor 1,6 übernommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 456,
+     "rechnung": "450 + 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "6 % als 6 € gelesen"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "vermehrt",
+    "t": "vermehrt",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Kai berechnet den Preis eines Rads für 450 € nach einer Erhöhung um 6 %. Zeile 1: 6 % sind 6/100. Zeile 2: Der Faktor ist 1 + 6/100 = 1,6. Zeile 3: Neuer Preis: 450 € · 1,6 = 720 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der neue Preis richtig?",
+     "schablone": "Fehler in Zeile □; neuer Preis: □ €",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      2,
+      477
+     ]
+    },
+    "c": [
+     "2",
+     "450 * 1.06"
+    ],
+    "w": "Zeile 1 stimmt. In Zeile 2 ist 6/100 = 0,06, also ist der Faktor 1,06 und nicht 1,6. Richtig: 450 € · 1,06 = 477 €. Kais 720 € wären 60 % mehr."
+   }
+  },
+  {
+   "kennung": "VT1B-203",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "vermehrt",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen rechnen einen vermehrten Grundwert aus; hier werden zwei Erhöhungen mit verschiedenen Grundwerten verglichen, aus dem Faktor die Erhöhung in Euro bestimmt, ein falscher Faktor gefunden und ein Faktor auf einen zweiten Preis übertragen.",
+   "idee": "faktor_uebertragen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "150 * 92 / 80",
+   "fehlbilder": [
+    {
+     "antwort": 162,
+     "rechnung": "150 + 12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "denselben Betrag von 12 € addiert statt denselben Prozentsatz"
+    },
+    {
+     "antwort": 165,
+     "rechnung": "150 + 15",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "15 % als 15 € gelesen"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "vermehrt",
+    "t": "vermehrt",
+    "p": "sicherung",
+    "s": 3,
+    "g": "parameter",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Preis von 80 € wird um einen Prozentsatz erhöht und beträgt danach 92 €. Ein zweiter Preis von 150 € wird um denselben Prozentsatz erhöht. Wie hoch ist er danach?"
+    },
+    "o": {
+     "wert": 172.5,
+     "einheit": "€"
+    },
+    "c": "150 * 92 / 80",
+    "w": "Der Faktor ist 92 : 80 = 1,15, also 15 % mehr. Zweiter Preis: 150 € · 1,15 = 172,50 €. Gleich bleibt der Faktor, nicht der Betrag: Der erste Preis stieg um 12 €, der zweite um 22,50 €."
+   }
+  },
+  {
+   "kennung": "VT1B-204",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "vermehrt",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen rechnen einen vermehrten Grundwert aus; hier werden zwei Erhöhungen mit verschiedenen Grundwerten verglichen, aus dem Faktor die Erhöhung in Euro bestimmt, ein falscher Faktor gefunden und ein Faktor auf einen zweiten Preis übertragen.",
+   "idee": "vermehrt_rechnen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "64 * 1.25",
+   "fehlbilder": [
+    {
+     "antwort": 89,
+     "rechnung": "64 + 25",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "25 % als 25 € gelesen"
+    },
+    {
+     "antwort": 16,
+     "rechnung": "64 * 0.25",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Erhöhung berechnet"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "vermehrt",
+    "t": "vermehrt",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Im neuen Katalog sind alle Helme 25 % teurer. Wie viel kostet dort ein Helm, der bisher 64 € gekostet hat?"
+    },
+    "o": {
+     "wert": 80,
+     "einheit": "€"
+    },
+    "c": "64 * 1.25",
+    "w": "Faktor 1 + 25/100 = 1,25. Neuer Preis: 64 € · 1,25 = 80 €. Probe: 25 % von 64 € sind 16 €, und 64 + 16 = 80."
+   }
+  },
+  {
+   "kennung": "VT1B-205",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "zurueck",
+   "pool": "test",
+   "typ": "rueckwaerts",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen teilen durch den Faktor; hier wird der Unterschied zum falschen Abziehen der Prozente ausgerechnet, nach Rabatt zurückgerechnet und eine falsche Begründung („die Prozente beziehen sich auf den neuen Preis“) erkannt.",
+   "idee": "teilen_statt_abziehen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "60 / 1.25",
+    "60 / 1.25 - 60 * 0.75"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 45,
+     "rechnung": "60 * 0.75",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "25 % von 60 € abgezogen wie Lena"
+    },
+    {
+     "luecke": 1,
+     "antwort": 75,
+     "rechnung": "60 * 1.25",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 1,25 malgenommen statt geteilt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, beide Wege führten zum selben Preis"
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "60 * 0.25",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 25 % von 60 € als Unterschied genommen"
+    }
+   ],
+   "regel": "rr.gegenrechnung",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "zurueck",
+    "t": "zurueck",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Konzertticket ist um 25 % teurer geworden und kostet jetzt 60 €. Wie viel kostete es vorher? Lena rechnet anders: Sie zieht 25 % von 60 € ab. Um wie viel Euro liegt ihr Ergebnis unter dem richtigen Preis?",
+     "schablone": "Preis vorher: □ €; Lena liegt darunter um: □ €",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      48,
+      3
+     ]
+    },
+    "c": [
+     "60 / 1.25",
+     "60 / 1.25 - 60 * 0.75"
+    ],
+    "w": "Neuer Preis = alter Preis · 1,25, also zurück: 60 € : 1,25 = 48 €. Probe: 48 € · 1,25 = 60 €. Lena rechnet 60 € · 0,75 = 45 €. Ihr Ergebnis liegt 3 € zu tief, weil sich die 25 % auf den kleineren alten Preis beziehen, nicht auf 60 €."
+   }
+  },
+  {
+   "kennung": "VT1B-206",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "zurueck",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen teilen durch den Faktor; hier wird der Unterschied zum falschen Abziehen der Prozente ausgerechnet, nach Rabatt zurückgerechnet und eine falsche Begründung („die Prozente beziehen sich auf den neuen Preis“) erkannt.",
+   "idee": "nettopreis",
+   "antwortform": "zahl",
+   "loesung_rechnung": "71.4 / 1.19",
+   "fehlbilder": [
+    {
+     "antwort": 57.834,
+     "rechnung": "71.4 * 0.81",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "19 % vom Preis mit Steuer abgezogen"
+    },
+    {
+     "antwort": 84.966,
+     "rechnung": "71.4 * 1.19",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 1,19 malgenommen statt geteilt"
+    }
+   ],
+   "regel": "rr.gegenrechnung",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "zurueck",
+    "t": "zurueck",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Rucksack kostet mit 19 % Mehrwertsteuer 71,40 €. Wie hoch ist der Nettopreis?"
+    },
+    "o": {
+     "wert": 60,
+     "einheit": "€"
+    },
+    "c": "71.4 / 1.19",
+    "w": "Der Preis mit Steuer sind 119 % des Nettopreises. Zurück: 71,40 € : 1,19 = 60 €. Probe: 60 € · 1,19 = 71,40 €."
+   }
+  },
+  {
+   "kennung": "VT1B-207",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "zurueck",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen teilen durch den Faktor; hier wird der Unterschied zum falschen Abziehen der Prozente ausgerechnet, nach Rabatt zurückgerechnet und eine falsche Begründung („die Prozente beziehen sich auf den neuen Preis“) erkannt.",
+   "idee": "zurueck_nach_rabatt",
+   "antwortform": "zahl",
+   "loesung_rechnung": "56 / 0.7",
+   "fehlbilder": [
+    {
+     "antwort": 72.8,
+     "rechnung": "56 * 1.3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "30 % auf 56 € aufgeschlagen statt durch 0,7 zu teilen"
+    },
+    {
+     "antwort": 39.2,
+     "rechnung": "56 * 0.7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "noch einmal den Rabatt abgezogen"
+    }
+   ],
+   "regel": "rr.gegenrechnung",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "zurueck",
+    "t": "zurueck",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Nach 30 % Rabatt zahlt man für eine Jacke 56 €. Wie hoch war der Preis vor dem Rabatt?"
+    },
+    "o": {
+     "wert": 80,
+     "einheit": "€"
+    },
+    "c": "56 / 0.7",
+    "w": "Nach 30 % Rabatt bleiben 70 %, der Faktor ist 0,7. Zurück: 56 € : 0,7 = 80 €. Probe: 80 € · 0,7 = 56 €."
+   }
+  },
+  {
+   "kennung": "VT1B-208",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "zurueck",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen teilen durch den Faktor; hier wird der Unterschied zum falschen Abziehen der Prozente ausgerechnet, nach Rabatt zurückgerechnet und eine falsche Begründung („die Prozente beziehen sich auf den neuen Preis“) erkannt.",
+   "idee": "bezug_auf_alten_preis",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Er war 48 €, denn die 20 % beziehen sich auf den neuen Preis von 60 €.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 20 % auf den neuen statt auf den alten Preis bezogen"
+    },
+    {
+     "index": 1,
+     "antwort": "Er war 72 €, denn zurück rechnet man 60 € mal 1,2.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "zurück malgenommen statt geteilt"
+    },
+    {
+     "index": 2,
+     "antwort": "Er war 40 €, denn 20 % mehr heißt 20 € mehr.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "20 % als 20 € gelesen"
+    }
+   ],
+   "regel": "rr.gegenrechnung",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "zurueck",
+    "t": "zurueck",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Preis ist um 20 % gestiegen und beträgt jetzt 60 €. Welche Aussage über den Preis vorher stimmt?"
+    },
+    "a": [
+     "Er war 48 €, denn die 20 % beziehen sich auf den neuen Preis von 60 €.",
+     "Er war 72 €, denn zurück rechnet man 60 € mal 1,2.",
+     "Er war 40 €, denn 20 % mehr heißt 20 € mehr.",
+     "Er war 50 €, denn 60 € sind 120 % des Preises vorher."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Der neue Preis ist der alte Preis mal 1,2. Zurück: 60 € : 1,2 = 50 €. Probe: 20 % von 50 € sind 10 €, 50 € + 10 € = 60 €. Mit 48 € käme man auf 57,60 €, mit 72 € auf 86,40 €, mit 40 € auf 48 €."
+   }
+  },
+  {
+   "kennung": "VT1B-209",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "zurueck",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen teilen durch den Faktor; hier wird der Unterschied zum falschen Abziehen der Prozente ausgerechnet, nach Rabatt zurückgerechnet und eine falsche Begründung („die Prozente beziehen sich auf den neuen Preis“) erkannt.",
+   "idee": "steuer_falsch_abgezogen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "2",
+    "107.1 / 1.19"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Aussage in Zeile 1 für falsch gehalten; sie stimmt"
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erst den Schluss in Zeile 3 für falsch gehalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 87,
+     "rechnung": "87",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Jans Rechnung übernommen und auf Euro gerundet"
+    }
+   ],
+   "regel": "rr.gegenrechnung",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "zurueck",
+    "t": "zurueck",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Jan sucht den Nettopreis eines Mantels, der mit 19 % Mehrwertsteuer 107,10 € kostet. Zeile 1: Der Preis mit Steuer sind 119 % des Nettopreises. Zeile 2: Also ziehe ich 19 % von 107,10 € ab und rechne 107,10 € · 0,81. Zeile 3: Der Nettopreis ist rund 86,75 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Nettopreis richtig?",
+     "schablone": "Fehler in Zeile □; Nettopreis: □ €",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      2,
+      90
+     ]
+    },
+    "c": [
+     "2",
+     "107.1 / 1.19"
+    ],
+    "w": "Zeile 1 stimmt. In Zeile 2 zieht Jan die 19 % vom Preis mit Steuer ab; sie beziehen sich aber auf den kleineren Nettopreis. Richtig: 107,10 € : 1,19 = 90 €. Probe: 90 € · 1,19 = 107,10 €."
+   }
+  },
+  {
+   "kennung": "VT1B-210",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "mehrfach",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen multiplizieren Faktoren; hier wird die nötige Gegenänderung bestimmt, aus einem Gesamtfaktor auf zwei gleiche Änderungen zurückgeschlossen und gezeigt, dass die Reihenfolge der Änderungen keine Rolle spielt.",
+   "idee": "gegenaenderung",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "(1 / 0.8 - 1) * 100",
+    "(1 - 0.8 * 1.2) * 100"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, gleiche Prozente höben sich auf"
+    },
+    {
+     "luecke": 1,
+     "antwort": 80,
+     "rechnung": "80",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Faktor 0,8 als Prozentsatz gelesen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, −20 % und +20 % höben sich auf"
+    },
+    {
+     "luecke": 2,
+     "antwort": 40,
+     "rechnung": "20 + 20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Prozentsätze addiert"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "mehrfach",
+    "t": "mehrfach",
+    "p": "test",
+    "s": 3,
+    "g": "parameter",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Preis sinkt zuerst um 20 %. Um wie viel Prozent muss er danach steigen, damit er wieder so hoch ist wie am Anfang? Steigt er nach der Senkung stattdessen um 20 %, um wie viel Prozent liegt er dann unter dem Anfangspreis?",
+     "schablone": "nötige Erhöhung: □ %; unter dem Anfangspreis: □ %",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      25,
+      4
+     ]
+    },
+    "c": [
+     "(1 / 0.8 - 1) * 100",
+     "(1 - 0.8 * 1.2) * 100"
+    ],
+    "w": "Nach 20 % Senkung ist der Faktor 0,8. Damit wieder der Anfangspreis herauskommt, muss der zweite Faktor 1 : 0,8 = 1,25 sein, also 25 % mehr. Mit 20 % mehr ist der Gesamtfaktor 0,8 · 1,2 = 0,96, also 96 % des Anfangspreises, 4 % weniger. Die 20 % Erhöhung beziehen sich auf den schon gesenkten Preis."
+   }
+  },
+  {
+   "kennung": "VT1B-211",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "mehrfach",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen multiplizieren Faktoren; hier wird die nötige Gegenänderung bestimmt, aus einem Gesamtfaktor auf zwei gleiche Änderungen zurückgeschlossen und gezeigt, dass die Reihenfolge der Änderungen keine Rolle spielt.",
+   "idee": "gleiche_aenderungen_rueckwaerts",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(1.1 - 1) * 100",
+   "fehlbilder": [
+    {
+     "antwort": 10.5,
+     "rechnung": "21 / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Gesamtänderung halbiert, als ob man Prozente addieren dürfte"
+    },
+    {
+     "antwort": 21,
+     "rechnung": "21",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Gesamtänderung als einzelne Änderung genommen"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "mehrfach",
+    "t": "mehrfach",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Preis steigt zweimal nacheinander um denselben Prozentsatz. Danach ist er 1,21-mal so hoch wie am Anfang. Um wie viel Prozent stieg er jedes Mal?"
+    },
+    "o": {
+     "wert": 10,
+     "einheit": "%"
+    },
+    "c": "(1.1 - 1) * 100",
+    "w": "Zweimal derselbe Faktor q: q · q = 1,21. Weil 1,1 · 1,1 = 1,21 ist, ist q = 1,1, also 10 % mehr. Die 21 % halbiert ergäben 10,5 %, aber 1,105 · 1,105 ist mehr als 1,21."
+   }
+  },
+  {
+   "kennung": "VT1B-212",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "mehrfach",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen multiplizieren Faktoren; hier wird die nötige Gegenänderung bestimmt, aus einem Gesamtfaktor auf zwei gleiche Änderungen zurückgeschlossen und gezeigt, dass die Reihenfolge der Änderungen keine Rolle spielt.",
+   "idee": "gesamtaenderung",
+   "antwortform": "zahl",
+   "loesung_rechnung": "36 * 1.25 * 0.8 - 36",
+   "fehlbilder": [
+    {
+     "antwort": 1.8,
+     "rechnung": "36 * (25 - 20) / 100",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Prozentsätze verrechnet, als dürfe man sie addieren, und den Rest von 36 € genommen"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "45 - 36",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Erhöhung im Sommer betrachtet"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "mehrfach",
+    "t": "mehrfach",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Eintrittskarte kostet 36 €. Im Sommer wird sie um 25 % teurer, im Herbst danach um 20 % billiger. Um wie viel Euro hat sich der Preis insgesamt geändert?"
+    },
+    "o": {
+     "wert": 0,
+     "einheit": "€"
+    },
+    "c": "36 * 1.25 * 0.8 - 36",
+    "w": "Sommer: 36 € · 1,25 = 45 €. Herbst: 45 € · 0,8 = 36 €. Gesamtfaktor 1,25 · 0,8 = 1, der Preis ist wieder 36 €, die Änderung ist 0 €. Die 20 % Senkung beziehen sich auf die schon erhöhten 45 €."
+   }
+  },
+  {
+   "kennung": "VT1B-213",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "mehrfach",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen multiplizieren Faktoren; hier wird die nötige Gegenänderung bestimmt, aus einem Gesamtfaktor auf zwei gleiche Änderungen zurückgeschlossen und gezeigt, dass die Reihenfolge der Änderungen keine Rolle spielt.",
+   "idee": "reihenfolge_egal",
+   "antwortform": "zahl",
+   "loesung_rechnung": "300 - 300 * 1.1 * 0.9",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, +10 % und −10 % höben sich auf"
+    },
+    {
+     "antwort": 6,
+     "rechnung": "2 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim zweiten Artikel 303 € statt 297 € gerechnet und den Abstand der beiden Endpreise genommen"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "mehrfach",
+    "t": "mehrfach",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Zwei Artikel kosten je 300 €. Der erste wird erst um 10 % billiger und dann um 10 % teurer. Der zweite wird erst um 10 % teurer und dann um 10 % billiger. Um wie viel Euro liegt der Endpreis des zweiten Artikels unter 300 €?"
+    },
+    "o": {
+     "wert": 3,
+     "einheit": "€"
+    },
+    "c": "300 - 300 * 1.1 * 0.9",
+    "w": "Erster Artikel: 300 € · 0,9 · 1,1 = 297 €. Zweiter Artikel: 300 € · 1,1 · 0,9 = 297 €. Beide Gesamtfaktoren sind 0,99, die Reihenfolge spielt keine Rolle. Der zweite liegt 3 € unter 300 €, nicht bei 303 €."
+   }
+  },
+  {
+   "kennung": "VT1B-214",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "mehrfach",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen multiplizieren Faktoren; hier wird die nötige Gegenänderung bestimmt, aus einem Gesamtfaktor auf zwei gleiche Änderungen zurückgeschlossen und gezeigt, dass die Reihenfolge der Änderungen keine Rolle spielt.",
+   "idee": "aufheben_falsch",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "1",
+    "400 * 1.3 * 0.7"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erst den Gesamtfaktor in Zeile 2 für falsch gehalten; er folgt aus Zeile 1"
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erst den Schluss in Zeile 3 für falsch gehalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 400,
+     "rechnung": "400",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Tim geglaubt und 400 € behalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 280,
+     "rechnung": "400 * 0.7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Senkung auf 400 € angewandt"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "mehrfach",
+    "t": "mehrfach",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Tim rechnet für einen Preis von 400 €, der erst um 30 % steigt und dann um 30 % sinkt. Zeile 1: Plus 30 % und minus 30 % heben sich auf. Zeile 2: Der Gesamtfaktor ist 1. Zeile 3: Der Preis bleibt 400 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Endpreis richtig?",
+     "schablone": "Fehler in Zeile □; Endpreis: □ €",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      1,
+      364
+     ]
+    },
+    "c": [
+     "1",
+     "400 * 1.3 * 0.7"
+    ],
+    "w": "Schon Zeile 1 ist falsch: Die 30 % Senkung beziehen sich auf den erhöhten Preis. Gesamtfaktor: 1,3 · 0,7 = 0,91. Endpreis: 400 € · 0,91 = 364 €. Zeile 2 und 3 folgen nur aus dem Fehler."
+   }
+  },
+  {
+   "kennung": "VT1B-215",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "argumente",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen prüfen eine Werbeaussage; hier wird die wahre Ersparnis bei zwei Rabatten berechnet, rückwärts ein Einzelrabatt bestimmt, ein mathematisches von einem außermathematischen Argument getrennt und ein falscher Schluss in einer Rechnung gefunden.",
+   "idee": "werbung_nachrechnen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "(1 - 0.75 * 0.8) * 100",
+    "80 * 0.4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 45,
+     "rechnung": "25 + 20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "der Werbung geglaubt und die Prozentsätze addiert"
+    },
+    {
+     "luecke": 1,
+     "antwort": 60,
+     "rechnung": "0.75 * 0.8 * 100",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den gezahlten Anteil statt der Ersparnis angegeben"
+    },
+    {
+     "luecke": 2,
+     "antwort": 36,
+     "rechnung": "80 * 0.45",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit den 45 % der Werbung gerechnet"
+    },
+    {
+     "luecke": 2,
+     "antwort": 48,
+     "rechnung": "80 * 0.6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den zu zahlenden Preis statt der Ersparnis angegeben"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "argumente",
+    "t": "argumente",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Laden wirbt: „25 % Rabatt auf alles und an der Kasse noch einmal 20 %. Zusammen 45 % gespart!“ Wie viel Prozent spart man wirklich? Und wie viel Euro spart man bei einem Preis von 80 €?",
+     "schablone": "wirklich gespart: □ %; bei 80 €: □ €",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      40,
+      32
+     ]
+    },
+    "c": [
+     "(1 - 0.75 * 0.8) * 100",
+     "80 * 0.4"
+    ],
+    "w": "Nach 25 % Rabatt zahlt man 75 %, davon noch 80 %: 0,75 · 0,8 = 0,6. Man zahlt 60 % und spart 40 %, nicht 45 %. Bei 80 €: 80 € · 0,6 = 48 € zahlen, also 32 € gespart. Das Werbeschild ist kein mathematisches Argument; die Rechnung entscheidet."
+   }
+  },
+  {
+   "kennung": "VT1B-216",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "argumente",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen prüfen eine Werbeaussage; hier wird die wahre Ersparnis bei zwei Rabatten berechnet, rückwärts ein Einzelrabatt bestimmt, ein mathematisches von einem außermathematischen Argument getrennt und ein falscher Schluss in einer Rechnung gefunden.",
+   "idee": "einzelrabatt_rueckwaerts",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(1 - 0.8) * 100",
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "rechnung": "36 / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Gesamtrabatt halbiert, als ob man Prozente addieren dürfte"
+    },
+    {
+     "antwort": 64,
+     "rechnung": "64",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den gezahlten Anteil statt des Rabatts genommen"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "argumente",
+    "t": "argumente",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Laden will mit zwei gleich großen Rabatten nacheinander insgesamt 36 % Rabatt geben. Wie viel Prozent muss jeder der beiden Rabatte sein?"
+    },
+    "o": {
+     "wert": 20,
+     "einheit": "%"
+    },
+    "c": "(1 - 0.8) * 100",
+    "w": "Nach 36 % Rabatt zahlt man 64 %, der Gesamtfaktor ist 0,64. Zweimal derselbe Faktor: 0,8 · 0,8 = 0,64, also jeder Rabatt 20 %. Die Hälfte von 36 % wären 18 %, das ergäbe 0,82 · 0,82, also weniger Rabatt."
+   }
+  },
+  {
+   "kennung": "VT1B-217",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "argumente",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen prüfen eine Werbeaussage; hier wird die wahre Ersparnis bei zwei Rabatten berechnet, rückwärts ein Einzelrabatt bestimmt, ein mathematisches von einem außermathematischen Argument getrennt und ein falscher Schluss in einer Rechnung gefunden.",
+   "idee": "mathematisch_oder_nicht",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "So steht es auf dem Preisschild.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "außermathematisch: ein Schild ist keine Rechnung, die jeder nachprüfen kann"
+    },
+    {
+     "index": 2,
+     "antwort": "Die Verkäuferin hat es bestätigt.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "außermathematisch: eine Auskunft ist keine Rechnung"
+    },
+    {
+     "index": 3,
+     "antwort": "40 € klingt für diesen Preis fair.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "außermathematisch: ein Gefühl ist keine Rechnung"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "argumente",
+    "t": "argumente",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Bei 20 % Rabatt auf 50 € zahlt man 40 €. Welche Begründung ist ein mathematisches Argument dafür?"
+    },
+    "a": [
+     "50 € · 0,8 = 40 €.",
+     "So steht es auf dem Preisschild.",
+     "Die Verkäuferin hat es bestätigt.",
+     "40 € klingt für diesen Preis fair."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Ein mathematisches Argument ist eine Rechnung, die jeder nachprüfen kann: Nach 20 % Rabatt bleiben 80 %, und 50 € · 0,8 = 40 €. Schild, Auskunft und Gefühl sind außermathematische Gründe."
+   }
+  },
+  {
+   "kennung": "VT1B-218",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "argumente",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen prüfen eine Werbeaussage; hier wird die wahre Ersparnis bei zwei Rabatten berechnet, rückwärts ein Einzelrabatt bestimmt, ein mathematisches von einem außermathematischen Argument getrennt und ein falscher Schluss in einer Rechnung gefunden.",
+   "idee": "behauptung_pruefen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "120 * 1.5 * 0.5",
+   "fehlbilder": [
+    {
+     "antwort": 120,
+     "rechnung": "120",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "der Behauptung geglaubt"
+    },
+    {
+     "antwort": 180,
+     "rechnung": "120 * 1.5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Erhöhung gerechnet"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "argumente",
+    "t": "argumente",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind behauptet: „Erhöht man einen Preis um 50 % und senkt ihn danach um 50 %, kommt wieder der alte Preis heraus, weil 50 − 50 = 0 ist.“ Prüfe die Behauptung mit einer Rechnung: Welchen Endpreis hat ein Artikel, der vorher 120 € kostete?"
+    },
+    "o": {
+     "wert": 90,
+     "einheit": "€"
+    },
+    "c": "120 * 1.5 * 0.5",
+    "w": "120 € · 1,5 = 180 €, dann 180 € · 0,5 = 90 €. Der Endpreis ist 90 €, nicht 120 €. Die Rechnung widerlegt die Behauptung; „50 − 50 = 0“ ist kein Argument, weil sich die zweite Änderung auf 180 € bezieht."
+   }
+  },
+  {
+   "kennung": "VT1B-219",
+   "thema": "bruch.prozent_grundwert",
+   "lernkarte": "argumente",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
+   "abgrenzung": "Die Übungen prüfen eine Werbeaussage; hier wird die wahre Ersparnis bei zwei Rabatten berechnet, rückwärts ein Einzelrabatt bestimmt, ein mathematisches von einem außermathematischen Argument getrennt und ein falscher Schluss in einer Rechnung gefunden.",
+   "idee": "schluss_pruefen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "2",
+    "440 * 0.9"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Zeile 1 für falsch gehalten; sie stimmt"
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erst den Schluss in Zeile 3 für falsch gehalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 400,
+     "rechnung": "400",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "dem Vorstand geglaubt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 440,
+     "rechnung": "440",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Stand nach dem ersten Jahr genommen"
+    }
+   ],
+   "regel": "id.verhaeltnisse.prozent",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "argumente",
+    "t": "argumente",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Verein hatte 400 Mitglieder. Ein Jahr später waren es 10 % mehr, im Jahr danach 10 % weniger als im Vorjahr. Der Vorstand rechnet: Zeile 1: Nach dem ersten Jahr: 400 · 1,1 = 440. Zeile 2: Nach dem zweiten Jahr: 440 − 40 = 400. Zeile 3: Also hat der Verein wieder genauso viele Mitglieder wie am Anfang. In welcher Zeile steckt der erste Fehler, und wie viele Mitglieder sind es richtig?",
+     "schablone": "Fehler in Zeile □; Mitglieder: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      2,
+      396
+     ]
+    },
+    "c": [
+     "2",
+     "440 * 0.9"
+    ],
+    "w": "Zeile 1 stimmt. In Zeile 2 wurden 10 % von 400 statt von 440 abgezogen. 10 % von 440 sind 44, also 440 − 44 = 396 Mitglieder. Zeile 3 folgt nur aus dem Fehler."
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+# Bericht Welle 3 (Kind 2, Klasse 8) – `bruch.prozent_grundwert`
+
+Kennungen VT1B-200 bis VT1B-219 (20 Aufgaben, je Lernziel 1 Test + 2 Korrektur + 2 Sicherung). Nichts eingespielt. Quelltext `th_bruch_prozent_grundwert.py`, Daten `bruch.prozent_grundwert.json`, Blind-Eingabe `blind-welle3-bruch.prozent_grundwert.md`.
+
+## Auswahl der Lernziele
+
+8 Lernziele (faktor, vermehrt, vermindert, zurueck, prozentsatz, mehrfach, formel, argumente) → ⌈8/2⌉ = 4: **vermehrt, zurueck, mehrfach, argumente** (Muster RVRVRVRV). `formel` (Zinseszins mit Potenz) bleibt bewusst Rechnen: Die Potenzschreibweise qⁿ geht über die Pflicht der Prozentrechnung hinaus (Lehre „keine Vertiefungs-Lernziele als Pflicht-Test“); `argumente` steht im Lehrplantext („mathematische und außermathematische Argumente trennen“). Die Einheit ist Klasse 7 und dient Kind 2 als Wiederholung. Sie steht nicht in `vtest-1/auswahl.json` (kein Vorschlag).
+
+## Wortlisten (Vorgabe 1, aus den Erklärungen der Etappen)
+
+- **faktor (1):** % (Hundertstel), Grundwert (zählt als 100 %), Wachstumsfaktor.
+- **vermehrt (2):** vermehrter Grundwert, · (Malzeichen).
+- **vermindert (3):** Rabatt, verminderter Grundwert.
+- **zurueck (4):** Mehrwertsteuer (meist 19 %), Nettopreis; „Teilen macht das Malnehmen rückgängig“.
+- **prozentsatz (5):** Prozentsatz.
+- **mehrfach (6):** Gesamtfaktor; „Prozentsätze nicht addieren“.
+- **formel (7):** Zinseszins, q, K₀, Kₙ (nicht benutzt).
+- **argumente (8):** mathematisches Argument, außermathematisch.
+- Zusätzlich: „Gehalt“, „Eintrittskarte“, „Verein, Mitglieder“ (Alltagswörter). In 203 (Etappe vermehrt) steht „Prozentsatz“ (Etappe 5) – als Alltagswort ohne Erklärung; bei Bedarf durch „um dieselben Prozent“ ersetzen.
+
+## Angewandte Lehren (Urteile 1273/1275)
+
+- Kein Ablenker mit richtigem Urteil oder richtigem Teilwert; Auswahl nur, wo die Möglichkeiten je für sich falsch sind (sonst Zahl oder Lücken).
+- Richtige Möglichkeit nicht am Kartenwortlaut, an der Länge (Werkzeug) oder als einzige mit Begründung erkennbar.
+- Kein bewertetes Feld wiederholt eine Zahl aus dem Text (Werkzeug für Zahl ≥ 10, von Hand für alle Felder).
+- Test prüft die Entscheidung der Etappe (Umdrehen, Grenze dabei oder nicht, Auf- oder Abrunden, Faktor statt Prozent addieren), nicht nur Einsetzen.
+- Wörter nur von der Karte oder als ein kurzer Satz in der Aufgabe; im Test nie die geprüfte Regel.
+
+
+## Prüfläufe
+
+- `bauen.py`: OK; ältere Einheiten byte-gleich.
+- `gegenrechnung.py`: 0 Abweichungen; jede Zahl- und Lückenaufgabe dieser Einheit hat eine eigene Neuberechnung.
+- `pruefen-aufgabentexte.py vtest-1b/bruch.prozent_grundwert.json`: OK.
+- `tools/vtest_pruefen.py --runde 1b`: braucht den Eintrag der Einheit in `inhalte/mathe-profi/vtest-1/auswahl.json` (Runde 1b; außerhalb meines Ordners, nicht geändert). Mit einer ergänzten Kopie (`--auswahl /tmp/…`) ohne Fehler für diese Einheit.
+
+## Blindlösung (Vorgabe 20)
+
+Steht aus. Eingabe: `blind-welle3-bruch.prozent_grundwert.md` (ohne Lösungen).
+
+## Tabelle je Aufgabe (Vorgabe 19)
+
+Eigenprüfung 1–17 vom Verfasser einzeln durchgegangen; „✓“ = kein Befund, Zweifel in der letzten Spalte.
+
+| Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Soll | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
+|---|---|---|---|---|---|---|---|---|
+| VT1B-200 | vermehrt | Test | transfer / – / luecken | nein | [2520, 2530] | ✓ | steht aus | Lücken mit Tausenderzahl (2520, 2530). |
+| VT1B-201 | vermehrt | Korrektur | umkehr / umkehren / zahl | nein | 42 | ✓ | steht aus | – |
+| VT1B-202 | vermehrt | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | [2, 477] | ✓ | steht aus | – |
+| VT1B-203 | vermehrt | Sicherung | parameter / – / zahl | nein | 172.5 | ✓ | steht aus | Wort „Prozentsatz“ ist erst in Etappe 5 erklärt; Aufgabe gehört zu Etappe 2. |
+| VT1B-204 | vermehrt | Sicherung | darstellung / – / zahl | ja | 80 | ✓ | steht aus | – |
+| VT1B-205 | zurueck | Test | rueckwaerts / – / luecken | nein | [48, 3] | ✓ | steht aus | – |
+| VT1B-206 | zurueck | Korrektur | umkehr / – / zahl | ja | 60 | ✓ | steht aus | – |
+| VT1B-207 | zurueck | Korrektur | darstellung / – / zahl | nein | 80 | ✓ | steht aus | – |
+| VT1B-208 | zurueck | Sicherung | begruenden / – / auswahl | nein | Er war 50 €, denn 60 € sind 120 % des Preises vorher. | ✓ | steht aus | Begründungs-Auswahl; jede Möglichkeit nennt einen eigenen Preis und einen eigenen Grund, nur die richtige stimmt in beidem. |
+| VT1B-209 | zurueck | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [2, 90] | ✓ | steht aus | – |
+| VT1B-210 | mehrfach | Test | parameter / – / luecken | nein | [25, 4] | ✓ | steht aus | – |
+| VT1B-211 | mehrfach | Korrektur | umkehr / umkehren / zahl | nein | 10 | ✓ | steht aus | – |
+| VT1B-212 | mehrfach | Korrektur | mehrschritt / – / zahl | ja | 0 | ✓ | steht aus | Soll 0 € (Preis wieder gleich) – gewollt, Schema-Aufgabe. |
+| VT1B-213 | mehrfach | Sicherung | begruenden / – / zahl | nein | 3 | ✓ | steht aus | – |
+| VT1B-214 | mehrfach | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [1, 364] | ✓ | steht aus | – |
+| VT1B-215 | argumente | Test | begruenden / – / luecken | nein | [40, 32] | ✓ | steht aus | – |
+| VT1B-216 | argumente | Korrektur | umkehr / umkehren / zahl | nein | 20 | ✓ | steht aus | – |
+| VT1B-217 | argumente | Korrektur | darstellung / – / auswahl | ja | 50 € · 0,8 = 40 €. | ✓ | steht aus | Auswahl „mathematisches Argument“ ist Schema (Begriff der Karte); die richtige ist als einzige Rechnung erkennbar – das ist der Lerninhalt. |
+| VT1B-218 | argumente | Sicherung | begruenden / – / zahl | nein | 90 | ✓ | steht aus | – |
+| VT1B-219 | argumente | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [2, 396] | ✓ | steht aus | – |

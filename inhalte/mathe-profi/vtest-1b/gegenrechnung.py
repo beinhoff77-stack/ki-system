@@ -350,6 +350,30 @@ NEU.update({
     "Ein Kind zählt die ganzen Zahlen im Intervall ]−7; 2[": lambda: sum(1 for k in range(-20, 21) if _w3_in(k, -7, False, 2, False)),
 })
 
+
+# ── Welle 3 (bruch.prozent_grundwert): Prozentketten mit exakten Brüchen, Rückwärtsaufgaben durch Suchen ──
+_P = lambda p: 1 + F(p, 100)
+NEU.update({
+    "Ein Koch verdient 2 400 €": lambda: [2400 * _P(5), 2300 * _P(10)],
+    "Ein Preis von 350 € wird mit dem Wachstumsfaktor 1,12": lambda: 350 * F("1.12") - 350,
+    "Kai berechnet den Preis eines Rads für 450 €": lambda: [2, 450 * _P(6)],
+    "Ein Preis von 80 € wird um einen Prozentsatz erhöht": lambda: 150 * next(_P(p) for p in range(0, 101) if 80 * _P(p) == 92),
+    "Im neuen Katalog sind alle Helme 25 % teurer": lambda: 64 * _P(25),
+    "Ein Konzertticket ist um 25 % teurer geworden": lambda: (lambda alt: [alt, alt - 60 * _P(-25)])(next(F(a, 4) for a in range(1, 2000) if F(a, 4) * _P(25) == 60)),
+    "Ein Rucksack kostet mit 19 % Mehrwertsteuer 71,40 €": lambda: next(F(a, 100) for a in range(1, 20000) if F(a, 100) * _P(19) == F("71.4")),
+    "Nach 30 % Rabatt zahlt man für eine Jacke 56 €": lambda: next(F(a, 100) for a in range(1, 20000) if F(a, 100) * _P(-30) == 56),
+    "Jan sucht den Nettopreis eines Mantels": lambda: [2, next(F(a, 100) for a in range(1, 30000) if F(a, 100) * _P(19) == F("107.1"))],
+    "Ein Preis sinkt zuerst um 20 %": lambda: [next(p for p in range(0, 101) if _P(-20) * _P(p) == 1), (1 - _P(-20) * _P(20)) * 100],
+    "Ein Preis steigt zweimal nacheinander um denselben Prozentsatz": lambda: next(p for p in range(0, 101) if _P(p) ** 2 == F("1.21")),
+    "Eine Eintrittskarte kostet 36 €": lambda: 36 * _P(25) * _P(-20) - 36,
+    "Zwei Artikel kosten je 300 €": lambda: 300 - 300 * _P(10) * _P(-10),
+    "Tim rechnet für einen Preis von 400 €": lambda: [1, 400 * _P(30) * _P(-30)],
+    "Ein Laden wirbt: „25 % Rabatt": lambda: [(1 - _P(-25) * _P(-20)) * 100, 80 - 80 * _P(-25) * _P(-20)],
+    "Ein Laden will mit zwei gleich großen Rabatten": lambda: next(p for p in range(0, 101) if _P(-p) ** 2 == _P(-36)),
+    "Ein Kind behauptet: „Erhöht man einen Preis um 50 %": lambda: 120 * _P(50) * _P(-50),
+    "Ein Verein hatte 400 Mitglieder": lambda: [2, 400 * _P(10) * _P(-10)],
+})
+
 dateien = sorted(glob.glob(os.path.join(HIER, "*.json")))
 n = 0
 abw = []

@@ -63,7 +63,7 @@ def Z(text, wert, c, zweit, w, fb, einheit=None, grafik=None, platz_halten=False
     """Zahl. c: Rechenausdruck (für ip.rechne), zweit: zweite, unabhängige Rechnung (Ausdruck oder Zahl).
     fb: [(falscher Wert, Beschreibung, Rechnung)]; Rechnung = Ausdruck, dessen Wert der falsche Wert ist, oder True (von Hand gerechnet, Beschreibung nennt die Rechnung)."""
     if platz_halten:   # Welle 2: ersetzt eine frühere Auswahl-Aufgabe; verbraucht deren Lage, damit die Lagen der folgenden Aufgaben gleich bleiben
-        next(POSITION_W2[4])
+        next(POSITION_W2[4] if WELLE == 2 else POSITION_W3[4])
     o = {"wert": wert}
     if einheit:
         o["einheit"] = einheit

@@ -239,59 +239,48 @@
    "stufe": 3,
    "typ": "begruenden",
    "form": null,
-   "antwortform": "auswahl",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 4",
    "idee": "verschieden_aber_gleich_gross",
    "bauplan": "g",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort ein Rechteck auf zwei Wegen; hier zwei verschiedene Rechtecke verglichen, die Ablenker achten nur auf Länge oder nur auf Reihen. Alle Optionen begründen mit „denn“. Warum kein Schema: Vergleich statt Berechnung einer Fläche.",
+   "abgrenzung": "Dort ein Rechteck auf zwei Wegen; hier zwei verschiedene Formen verglichen: Die längere Form hat weniger Fläche, Summen- und Längenvergleich führen in die Irre. Fassung nach Blindlösung 2 als Zahl-Aufgabe (keine Optionen, die an der Form erkennbar wären). Warum kein Schema: Vergleich mit einer Falle, nicht eine Fläche ausrechnen.",
    "regel": "id.flaeche_raum.auslegen",
    "regel_name": "Auslegen und zählen",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "B braucht mehr Quadrate, denn 8 Quadrate pro Reihe sind mehr als 6.",
+     "antwort": 1,
+     "rechnung": "(9 + 2) - (5 + 5)",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur auf die Länge geschaut; B hat dafür weniger Reihen"
+     "beschreibung": "Länge und Breite addiert und verglichen: (9 + 2) − (5 + 5); so scheint A sogar größer"
     },
     {
-     "index": 2,
-     "antwort": "A braucht mehr Quadrate, denn 4 Reihen sind mehr als 3 Reihen.",
+     "antwort": 4,
+     "rechnung": "9 - 5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur auf die Zahl der Reihen geschaut; A hat dafür weniger Quadrate pro Reihe"
-    },
-    {
-     "index": 3,
-     "antwort": "A braucht weniger Quadrate, denn 6 plus 4 ist weniger als 8 plus 3.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Länge und Breite addiert statt Reihen mal Quadrate pro Reihe"
+     "beschreibung": "Nur die Längen verglichen: 9 − 5"
     }
    ],
+   "loesung_rechnung": "5 * 5 - 9 * 2",
    "aufgabe": {
     "l": "einheitsquadrate",
     "t": "einheitsquadrate",
     "p": "sicherung",
     "s": 3,
     "g": "begruenden",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Rechteck A ist 6 cm lang und 4 cm breit. Rechteck B ist 8 cm lang und 3 cm breit. Beide werden mit Einheitsquadraten von 1 cm Seitenlänge ausgelegt. Welche Aussage stimmt?"
+     "text": "Rechteck A ist 9 cm lang und 2 cm breit. Quadrat B ist 5 cm lang und 5 cm breit. Beide werden mit Einheitsquadraten von 1 cm Seitenlänge ausgelegt. Wie viele Einheitsquadrate braucht B mehr als A?"
     },
-    "a": [
-     "B braucht mehr Quadrate, denn 8 Quadrate pro Reihe sind mehr als 6.",
-     "A und B brauchen gleich viele Quadrate, denn 4 mal 6 ist so viel wie 3 mal 8.",
-     "A braucht mehr Quadrate, denn 4 Reihen sind mehr als 3 Reihen.",
-     "A braucht weniger Quadrate, denn 6 plus 4 ist weniger als 8 plus 3."
-    ],
     "o": {
-     "index": 1
+     "wert": 7
     },
-    "w": "A: 4 Reihen zu je 6 Quadraten, 4 · 6 = 24. B: 3 Reihen zu je 8 Quadraten, 3 · 8 = 24. Beide brauchen 24 Einheitsquadrate, sie haben denselben Flächeninhalt, obwohl sie verschieden aussehen."
+    "c": "5 * 5 - 9 * 2",
+    "w": "A: 2 Reihen zu je 9 Quadraten, 2 · 9 = 18. B: 5 Reihen zu je 5 Quadraten, 5 · 5 = 25. B braucht 25 − 18 = 7 Quadrate mehr, obwohl A länger ist."
    }
   },
   {
@@ -780,59 +769,56 @@
    "stufe": 3,
    "typ": "begruenden",
    "form": null,
-   "antwortform": "auswahl",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 4",
    "idee": "beide_wege_gleich",
    "bauplan": "a",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort werden beide Wege gerechnet; hier wird aus zwei verschiedenen Ergebnissen geschlossen, ohne die Figur zu kennen. Alle Optionen begründen mit „denn“. Warum kein Schema: Kein Rechnen möglich, nur ein Urteil.",
+   "abgrenzung": "Dort wird ein Weg gerechnet; hier liegen zwei falsche Ergebnisse auf zwei Wegen vor, und man muss die richtige Fläche finden und sehen, wo jeder Weg falsch lief. Fassung nach Blindlösung 2 mit Maßen und als Zahl-Aufgabe. Warum kein Schema: Zwei Fehlwege lenken ab.",
    "regel": "id.flaeche_raum.aus_dem_rechteck",
    "regel_name": "Aus dem Rechteck",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Es können beide recht haben, denn Ergänzen zählt das dazugedachte Stück mit.",
+     "antwort": 45,
+     "rechnung": "9 * 5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Vergessen, dass das dazugedachte Stück am Ende wieder abgezogen wird"
+     "beschreibung": "Wie Tom ergänzt und das Beet nicht abgezogen"
     },
     {
-     "index": 1,
-     "antwort": "Die Fläche liegt dazwischen, denn man muss beide Ergebnisse mitteln.",
+     "antwort": 53,
+     "rechnung": "9 * 5 + 4 * 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, aus zwei Ergebnissen werde der Mittelwert genommen; richtig ist genau eine Fläche"
+     "beschreibung": "Das Beet dazugezählt statt abgezogen: 45 + 8"
     },
     {
-     "index": 2,
-     "antwort": "Das zweite hat recht, denn beim Zerlegen zählt man leicht ein Stück nicht mit.",
+     "antwort": 29,
+     "rechnung": "(9 - 4) * 5 + 4 * 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Einen möglichen Fehler für sicher gehalten; auch beim Ergänzen kann man sich verrechnen"
+     "beschreibung": "Wie Lena beim Zerlegen das zweite Stück nur 4 · 1 gerechnet: 25 + 4"
     }
    ],
+   "loesung_rechnung": "9 * 5 - 4 * 2",
    "aufgabe": {
     "l": "zerlegen",
     "t": "zerlegen",
     "p": "sicherung",
     "s": 3,
     "g": "begruenden",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Zwei Kinder berechnen dieselbe L-Form. Das eine zerlegt sie und bekommt 38 m², das andere ergänzt sie und bekommt 42 m². Was stimmt?"
+     "text": "Aus einem Garten von 9 m × 5 m ist an einer Ecke ein Beet von 4 m × 2 m abgetrennt. Der Rest ist Rasen in L-Form. Lena zerlegt den Rasen und kommt auf 29 m². Tom ergänzt ihn und kommt auf 45 m². Wie viele m² Rasen sind es wirklich?"
     },
-    "a": [
-     "Es können beide recht haben, denn Ergänzen zählt das dazugedachte Stück mit.",
-     "Die Fläche liegt dazwischen, denn man muss beide Ergebnisse mitteln.",
-     "Das zweite hat recht, denn beim Zerlegen zählt man leicht ein Stück nicht mit.",
-     "Mindestens eines hat sich verrechnet, denn die Fläche hängt nicht vom Rechenweg ab."
-    ],
     "o": {
-     "index": 3
+     "wert": 37,
+     "einheit": "m²"
     },
-    "w": "Zerlegen zählt die Teile zusammen, Ergänzen nimmt ein Rechteck und zieht das fehlende Stück wieder ab. Beide berechnen dieselbe Fläche. Kommen zwei verschiedene Zahlen heraus, hat sich mindestens eines der Kinder verrechnet."
+    "c": "9 * 5 - 4 * 2",
+    "w": "Ergänzen: Der ganze Garten hat 9 · 5 = 45 m², das Beet 4 · 2 = 8 m². 45 − 8 = 37 m². Tom hat vergessen, das Beet abzuziehen. Zerlegen: ein Stück 5 m × 5 m (25 m²) und ein Stück 4 m × 3 m (12 m²), zusammen 37 m². Lena hat sich beim zweiten Stück verrechnet. Beide Wege müssen dasselbe ergeben."
    }
   },
   {

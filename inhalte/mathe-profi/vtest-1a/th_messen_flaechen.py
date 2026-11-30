@@ -45,17 +45,17 @@ neu(T, "einheitsquadrate", "sicherung", "einkleidung", Z(
     form="bruecke", regel=AU, lehrplan=LP, idee="sticker_auslegen", bauplan="h", schema=True, alt=None,
     bestand="themen einheitsquadrate (Test) „Ein Rechteck ist 5 cm lang und 2 cm breit. Wie viele Quadrate …“",
     unterschied="Gleiche Leistung wie der Test des Bestands, eingekleidet. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
-neu(T, "einheitsquadrate", "sicherung", "begruenden", W(
-    "Rechteck A ist 6 cm lang und 4 cm breit. Rechteck B ist 8 cm lang und 3 cm breit. Beide werden mit Einheitsquadraten von 1 cm Seitenlänge ausgelegt. Welche Aussage stimmt?",
-    "A und B brauchen gleich viele Quadrate, denn 4 mal 6 ist so viel wie 3 mal 8.",
-    [("B braucht mehr Quadrate, denn 8 Quadrate pro Reihe sind mehr als 6.", "Nur auf die Länge geschaut; B hat dafür weniger Reihen", 8 * 3 == 6 * 4),
-     ("A braucht mehr Quadrate, denn 4 Reihen sind mehr als 3 Reihen.", "Nur auf die Zahl der Reihen geschaut; A hat dafür weniger Quadrate pro Reihe", 6 * 4 == 8 * 3),
-     ("A braucht weniger Quadrate, denn 6 plus 4 ist weniger als 8 plus 3.", "Länge und Breite addiert statt Reihen mal Quadrate pro Reihe", 6 + 4 < 8 + 3 and 6 * 4 == 8 * 3)],
-    "A: 4 Reihen zu je 6 Quadraten, 4 · 6 = 24. B: 3 Reihen zu je 8 Quadraten, 3 · 8 = 24. "
-    "Beide brauchen 24 Einheitsquadrate, sie haben denselben Flächeninhalt, obwohl sie verschieden aussehen.",
-    6 * 4 == 8 * 3), regel=AU, lehrplan=LP, idee="verschieden_aber_gleich_gross", bauplan="g", schema=False, alt=None,
+neu(T, "einheitsquadrate", "sicherung", "begruenden", Z(
+    "Rechteck A ist 9 cm lang und 2 cm breit. Quadrat B ist 5 cm lang und 5 cm breit. Beide werden mit Einheitsquadraten von 1 cm Seitenlänge ausgelegt. Wie viele Einheitsquadrate braucht B mehr als A?",
+    7, "5 * 5 - 9 * 2", lambda: len([(i, j) for i in range(5) for j in range(5)]) - len([(i, j) for i in range(9) for j in range(2)]),
+    "A: 2 Reihen zu je 9 Quadraten, 2 · 9 = 18. B: 5 Reihen zu je 5 Quadraten, 5 · 5 = 25. "
+    "B braucht 25 − 18 = 7 Quadrate mehr, obwohl A länger ist.",
+    [(1, "Länge und Breite addiert und verglichen: (9 + 2) − (5 + 5); so scheint A sogar größer", "(9 + 2) - (5 + 5)"),
+     (4, "Nur die Längen verglichen: 9 − 5", "9 - 5")], platz_halten=True),
+    regel=AU, lehrplan=LP, idee="verschieden_aber_gleich_gross", bauplan="g", schema=False, alt=None,
     bestand="rollend-12 „Ein Rechteck besteht aus 6 Reihen mit je 12 Einheitsquadraten. Weg A … Weg B …“",
-    unterschied="Dort ein Rechteck auf zwei Wegen; hier zwei verschiedene Rechtecke verglichen, die Ablenker achten nur auf Länge oder nur auf Reihen. Alle Optionen begründen mit „denn“. Warum kein Schema: Vergleich statt Berechnung einer Fläche.")
+    unterschied="Dort ein Rechteck auf zwei Wegen; hier zwei verschiedene Formen verglichen: Die längere Form hat weniger Fläche, Summen- und Längenvergleich führen in die Irre. Fassung nach Blindlösung 2 als Zahl-Aufgabe (keine Optionen, die an der Form erkennbar wären). Warum kein Schema: Vergleich mit einer Falle, nicht eine Fläche ausrechnen.")
+
 # ═════════ einheiten ═════════
 neu(T, "einheiten", "test", "transfer", Z(
     "Wie viele dm² Unterschied sind zwischen den Flächen 3 m² und 250 dm²?",
@@ -146,17 +146,18 @@ neu(T, "zerlegen", "sicherung", "einkleidung", Z(
     form="verfahren_waehlen", regel=RE, lehrplan=LP, idee="zerlegt_addieren", bauplan="h", schema=True, alt=None,
     bestand="rollend-4 „Eine L-förmige Fläche wird in zwei Rechtecke zerlegt: eines ist 6 m mal 3 m, das andere 2 m mal 4 m …“",
     unterschied="Gleiche Leistung wie rollend-4, andere Zahlen und Einkleidung. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
-neu(T, "zerlegen", "sicherung", "begruenden", W(
-    "Zwei Kinder berechnen dieselbe L-Form. Das eine zerlegt sie und bekommt 38 m², das andere ergänzt sie und bekommt 42 m². Was stimmt?",
-    "Mindestens eines hat sich verrechnet, denn die Fläche hängt nicht vom Rechenweg ab.",
-    [("Es können beide recht haben, denn Ergänzen zählt das dazugedachte Stück mit.", "Vergessen, dass das dazugedachte Stück am Ende wieder abgezogen wird", None),
-     ("Die Fläche liegt dazwischen, denn man muss beide Ergebnisse mitteln.", "Gedacht, aus zwei Ergebnissen werde der Mittelwert genommen; richtig ist genau eine Fläche", None),
-     ("Das zweite hat recht, denn beim Zerlegen zählt man leicht ein Stück nicht mit.", "Einen möglichen Fehler für sicher gehalten; auch beim Ergänzen kann man sich verrechnen", None)],
-    "Zerlegen zählt die Teile zusammen, Ergänzen nimmt ein Rechteck und zieht das fehlende Stück wieder ab. Beide berechnen dieselbe Fläche. "
-    "Kommen zwei verschiedene Zahlen heraus, hat sich mindestens eines der Kinder verrechnet.",
-    True), regel=RE, lehrplan=LP, idee="beide_wege_gleich", bauplan="a", schema=False, alt=None,
-    bestand="themen zerlegen (Erklärung) „Beide Wege ergeben dasselbe“; rollend-3 „Weg A (ergänzen) … Weg B …“",
-    unterschied="Dort werden beide Wege gerechnet; hier wird aus zwei verschiedenen Ergebnissen geschlossen, ohne die Figur zu kennen. Alle Optionen begründen mit „denn“. Warum kein Schema: Kein Rechnen möglich, nur ein Urteil.")
+neu(T, "zerlegen", "sicherung", "begruenden", Z(
+    "Aus einem Garten von 9 m × 5 m ist an einer Ecke ein Beet von 4 m × 2 m abgetrennt. Der Rest ist Rasen in L-Form. Lena zerlegt den Rasen und kommt auf 29 m². Tom ergänzt ihn und kommt auf 45 m². Wie viele m² Rasen sind es wirklich?",
+    37, "9 * 5 - 4 * 2", lambda: sum(1 for i in range(9) for j in range(5) if not (i >= 5 and j >= 3)),
+    "Ergänzen: Der ganze Garten hat 9 · 5 = 45 m², das Beet 4 · 2 = 8 m². 45 − 8 = 37 m². Tom hat vergessen, das Beet abzuziehen. "
+    "Zerlegen: ein Stück 5 m × 5 m (25 m²) und ein Stück 4 m × 3 m (12 m²), zusammen 37 m². Lena hat sich beim zweiten Stück verrechnet. Beide Wege müssen dasselbe ergeben.",
+    [(45, "Wie Tom ergänzt und das Beet nicht abgezogen", "9 * 5"),
+     (53, "Das Beet dazugezählt statt abgezogen: 45 + 8", "9 * 5 + 4 * 2"),
+     (29, "Wie Lena beim Zerlegen das zweite Stück nur 4 · 1 gerechnet: 25 + 4", "(9 - 4) * 5 + 4 * 1")], einheit="m²", platz_halten=True),
+    regel=RE, lehrplan=LP, idee="beide_wege_gleich", bauplan="a", schema=False, alt=None,
+    bestand="themen zerlegen (Erklärung) „Beide Wege ergeben dasselbe“; rollend-12 „Ein rechteckiger Garten ist 12 m lang und 9 m breit. In einer Ecke liegt ein rechteckiger Teich …“",
+    unterschied="Dort wird ein Weg gerechnet; hier liegen zwei falsche Ergebnisse auf zwei Wegen vor, und man muss die richtige Fläche finden und sehen, wo jeder Weg falsch lief. Fassung nach Blindlösung 2 mit Maßen und als Zahl-Aufgabe. Warum kein Schema: Zwei Fehlwege lenken ab.")
+
 # ═════════ verstehen ═════════
 neu(T, "verstehen", "test", "begruenden", W(
     "Aussage: „Rechtecke mit gleichem Umfang haben auch denselben Flächeninhalt.“ Bei welchem Paar von Rechtecken ist der Umfang gleich, der Flächeninhalt aber verschieden?",

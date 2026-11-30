@@ -533,7 +533,7 @@ zahl("181", 3 * pro_reihe)
 zahl("182", auslegen(7, 4))
 zahl("183", next(l for l in range(1, 100) if auslegen(l, 5) == 45))
 zahl("184", auslegen(12, 9))
-wahl("185", "A und B brauchen gleich viele", auslegen(6, 4) == auslegen(8, 3))
+zahl("185", auslegen(5, 5) - auslegen(9, 2))
 # einheiten (in cm-Quadraten gezählt: 1 dm = 10, 1 m = 100)
 zahl("186", abs(3 * auslegen(10, 10) - 250))               # 1 m² = 10 · 10 dm² (Auslegen), 3 m² gegen 250 dm²
 zahl("187", 5 * auslegen(10, 10))
@@ -545,7 +545,8 @@ zahl("191", next(s_ for s_ in range(1, 7) if 9 * 6 - s_ * s_ == 45))
 zahl("192", sum(1 for i in range(6) for j in range(5) if not (i >= 4 and j >= 3)))
 zahl("193", 7 * 6 - (auslegen(7, 2) + auslegen(3, 4)))
 zahl("194", auslegen(6, 4) + auslegen(2, 3))
-wahl("195", "Mindestens eines hat sich verrechnet", 8 * 6 - 3 * 2 == 5 * 6 + 3 * 4)   # Beispiel: dieselbe L-Form, beide Wege
+zahl("195", auslegen(9, 5) - auslegen(4, 2))   # ergänzen; zerlegen: 5 × 5 + 4 × 3 ergibt dasselbe
+assert auslegen(5, 5) + auslegen(4, 3) == auslegen(9, 5) - auslegen(4, 2)
 # verstehen
 wahl_genau("196", lambda o: (lambda p, q: 2 * sum(p) == 2 * sum(q) and p[0] * p[1] != q[0] * q[1])(*rechteckpaar(o)))
 zahl("197", (2 * 5) * (2 * 3))

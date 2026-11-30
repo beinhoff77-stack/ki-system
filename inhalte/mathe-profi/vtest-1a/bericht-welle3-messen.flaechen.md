@@ -37,7 +37,7 @@ Regel-Kennungen nur aus dem Einheitenkatalog (`id.flaeche_raum.auslegen`, `id.fl
 | VT1A-182 | einheitsquadrate | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-183 | einheitsquadrate | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-184 | einheitsquadrate | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
-| VT1A-185 | einheitsquadrate | Sicherung (St. 3) | nein | ok | bestanden, danach geändert: Optionen gleich gebaut, alle mit „denn“ und einer Begründung aus Zahlen; die richtige ist nicht mehr die einzige mit Rechnung | – |
+| VT1A-185 | einheitsquadrate | Sicherung (St. 3) | nein | ok; die Lage der richtigen Antworten der übrigen Aufgaben bleibt gleich (platz_halten) | bestanden; nach Blindlösung 2 als Zahl-Aufgabe neu (A 9 × 2, Quadrat B 5 × 5, „Wie viele braucht B mehr?“, Antwort 7), keine Optionen mehr; Blindlösung ausstehend | – |
 | VT1A-186 | einheiten | Test (St. 3) | nein | ok | bestanden | – |
 | VT1A-187 | einheiten | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-188 | einheiten | Korrektur (St. 2) | nein | ok; erste Fassung (1 dm, 1 cm) meldete vtest_pruefen als zu ähnlich (dieselben Zahlen) | bestanden | – |
@@ -47,7 +47,7 @@ Regel-Kennungen nur aus dem Einheitenkatalog (`id.flaeche_raum.auslegen`, `id.fl
 | VT1A-192 | zerlegen | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-193 | zerlegen | Korrektur (St. 2) | nein | 5: Lage des oberen Rechtecks in Worten („links genau auf dem unteren“) | bestanden | Blindleser ohne Befund (L-Form eindeutig). |
 | VT1A-194 | zerlegen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
-| VT1A-195 | zerlegen | Sicherung (St. 3) | nein | 10: „Mindestens eines“, weil auch beide falsch rechnen können | bestanden, danach geändert: Optionen neu: richtige ohne Kartensatz („hängt nicht vom Rechenweg ab“); Ablenker mit verschiedenen Vorstellungen (mitzählen, mitteln, ein Fehler sicher) | – |
+| VT1A-195 | zerlegen | Sicherung (St. 3) | nein | ok; die Lage der richtigen Antworten der übrigen Aufgaben bleibt gleich (platz_halten) | bestanden; nach Blindlösung 2 als Zahl-Aufgabe mit Maßen neu (Garten 9 × 5 ohne Beet 4 × 2, zwei falsche Ergebnisse 29 und 45, Antwort 37), keine Optionen mehr; Blindlösung ausstehend | – |
 | VT1A-196 | verstehen | Test (St. 3) | nein | 10: Frage ausgeschrieben, reine Beispiele ohne Urteilssatz, kein „widerlegt“; zwei Ablenker vertauschen Umfang und Fläche | bestanden, danach geändert: neue Zahlen (5 × 4 und 8 × 1, Umfang 18), nicht das Kartenbeispiel | – |
 | VT1A-197 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-198 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |

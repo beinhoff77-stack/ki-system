@@ -36,17 +36,17 @@ Die Alternative waage, probe, aufstellen (`VRVVR`) ginge auch; zwei_schritte pr�
 
 | Kennung | Lernziel | Rolle | Schema | 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|
-| VT1A-146 | waage | Test (St. 3) | nein | ok | bestanden | – |
-| VT1A-147 | waage | Korrektur (St. 2) | nein | ok | bestanden | – |
-| VT1A-148 | waage | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
-| VT1A-149 | waage | Sicherung (St. 2) | nein | ok | bestanden | – |
+| VT1A-146 | waage | Test (St. 3) | nein | ok | geändert nach Urteil 1284, Blindlösung ausstehend: Satz „die leeren Dosen wiegen nichts“ ergänzt (Urteil 1284) | – |
+| VT1A-147 | waage | Korrektur (St. 2) | nein | ok | geändert nach Urteil 1284, Blindlösung ausstehend: „Dose mit Murmeln … die leere Dose wiegt nichts“ ergänzt (Urteil 1284) | – |
+| VT1A-148 | waage | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | geändert nach Urteil 1284, Blindlösung ausstehend: „Dose mit x Murmeln … die leere Dose wiegt nichts“ ergänzt; x damit im Text erklärt (Urteil 1284) | – |
+| VT1A-149 | waage | Sicherung (St. 2) | nein | ok | geändert nach Urteil 1284, Blindlösung ausstehend: „Dose mit Murmeln … die leere Dose wiegt nichts“ ergänzt (Urteil 1284) | – |
 | VT1A-150 | waage | Sicherung (St. 3) | nein | ok | bestanden | – |
 | VT1A-151 | zwei_schritte | Test (St. 3) | nein | 13: 39 steht als Ergebnis von Kette A im Text, gefragt ist Kette B (42) | bestanden | Anspruchsvoll: rückwärts und dann vorwärts in einer anderen Kette. |
 | VT1A-152 | zwei_schritte | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-153 | zwei_schritte | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden, danach geändert: Optionen neu gebaut (jede Option hat einen anderen ersten und zweiten Schritt, keine „Mitte“), Ergebnis 17 statt 15 | – |
 | VT1A-154 | zwei_schritte | Sicherung (St. 2) | nein | ok | bestanden | – |
 | VT1A-155 | zwei_schritte | Sicherung (St. 3) | nein | ok | bestanden | Nah am Bonus; der Vergleich zweier Rückwege ist neu. |
-| VT1A-156 | aufstellen | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-156 | aufstellen | Test (St. 3) | nein | 10: kein Ablenker mit richtigem Teil, keine Option an der Form erkennbar (2 × 2 gekreuzt) | geändert nach Urteil 1284, Blindlösung ausstehend: Test neu: gefragt ist die passende Gleichung; vier gleich gebaute Gleichungen kreuzen Reihenfolge (Klammer) und Rechenart (minus/plus), Lösungen 13, 5, 11, 7 (Urteil 1284) | – |
 | VT1A-157 | aufstellen | Korrektur (St. 2) | nein | 3: „Ihre Zahl heißt x.“ steht vor der Frage | bestanden | – |
 | VT1A-158 | aufstellen | Korrektur (St. 2) | nein | 3: x wird im Text erklärt (Preis eines Hefts); Wortlaut geändert (Bestand „Welche Geschichte passt …“) | bestanden, danach geändert: Optionen gleich lang und alle im Stil der Karte; die richtige ist nicht mehr die längste | – |
 | VT1A-159 | aufstellen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
@@ -60,9 +60,13 @@ Prüfung von Passung und Transfer (Bitte des Auftraggebers):
 
 - VT1A-146: Test: Dosen auf beiden Seiten wegnehmen ist die Entscheidung der Etappe („auf beiden Seiten dasselbe“) mit einem anderen Gegenstand; mit Kartenmitteln lösbar, bleibt.
 
+## Nach Urteil 1284
+
+Alle Waage-Aufgaben durchgesehen: 146, 147, 148 und 149 legen jetzt fest, dass die leere Dose nichts wiegt. 150 enthält nur Gleichungen ohne Dose und bleibt. 156 fragt nach der Gleichung statt nach der Zahl; die feste Lage (`lage=2`) hält die Lagen der übrigen Auswahl-Aufgaben gleich.
+
 ## Prüfläufe
 
-- `bauen.py`: OK (155 Aufgaben; `vorrat_pruefen` 0 Meldungen; `vtest_pruefen --auswahl auswahl-welle3/auswahl.json` keine Fehler).
+- `bauen.py`: OK (155 Aufgaben; `vorrat_pruefen` 0 Meldungen; `vtest_pruefen --runde 1a` (ohne Hilfsdatei; die Einträge stehen in `vtest-1/auswahl.json`) keine Fehler).
 - `gegenrechnung.py`: 155 neu gerechnet, 0 Abweichungen.
 - `pruefen-aufgabentexte.py vtest-1a`: 0 auffällig.
 - Welle 1 und Welle 2 sind byte-gleich; `auswahl-welle2/auswahl.json` wird nicht mehr geschrieben.

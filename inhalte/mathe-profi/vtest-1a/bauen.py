@@ -562,21 +562,8 @@ print(r.stdout[-2500:] + r.stderr[-800:])
 assert re.search(r"%d Aufgaben geprüft, 0 Meldungen" % len(A), r.stdout), "tools/vorrat_pruefen.py meldet etwas"
 # Welle 2: Die neuen Einheiten stehen (noch) nicht in inhalte/mathe-profi/vtest-1/auswahl.json (liegt außerhalb dieses Ordners).
 # Darum schreibt bauen.py eine Kopie mit den Einträgen der Welle 2 nach auswahl-welle2/auswahl.json und prüft mit --auswahl gegen diese Kopie.
-AW_W3 = json.load(open(os.path.join(WURZEL, "inhalte", "mathe-profi", "vtest-1", "auswahl.json"), encoding="utf-8"))
-PLAN = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"]
-# Welle 2 steht inzwischen in vtest-1/auswahl.json (auswahl-welle2/auswahl.json wird nicht mehr geschrieben). Welle 3: ergänzte Kopie.
-for e_ in AW_W3["einheiten"]:
-    if e_["schluessel"] in WELLE2 + WELLE3 and e_["verstehen"] != GEWAEHLT[e_["schluessel"]]:
-        e_["verstehen"] = GEWAEHLT[e_["schluessel"]]
-        e_["begruendung"] = AUSWAHL_GRUND[e_["schluessel"]]
-for s_ in WELLE3:
-    if s_ not in {e["schluessel"] for e in AW_W3["einheiten"]}:
-        AW_W3["einheiten"].append({"runde": "1a", "schluessel": s_, "id": PLAN[s_]["id"], "verstehen": GEWAEHLT[s_], "begruendung": AUSWAHL_GRUND[s_]})
-AW_W3["hinweis"] = "Kopie von inhalte/mathe-profi/vtest-1/auswahl.json, ergänzt um die Einheiten der Welle 3 (geschrieben von vtest-1a/bauen.py; nur für tools/vtest_pruefen.py --auswahl). " + AW_W3["hinweis"]
-os.makedirs(os.path.join(HIER, "auswahl-welle3"), exist_ok=True)
-AW_PFAD = os.path.join(HIER, "auswahl-welle3", "auswahl.json")
-json.dump(AW_W3, open(AW_PFAD, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-r2 = subprocess.run([sys.executable, "-I", os.path.join(WURZEL, "tools", "vtest_pruefen.py"), "--runde", "1a", "--auswahl", AW_PFAD], capture_output=True, text=True, cwd=WURZEL)
+# Welle 2 und Welle 3 stehen in inhalte/mathe-profi/vtest-1/auswahl.json; eine Hilfskopie wird nicht mehr geschrieben (Urteil 1284).
+r2 = subprocess.run([sys.executable, "-I", os.path.join(WURZEL, "tools", "vtest_pruefen.py"), "--runde", "1a"], capture_output=True, text=True, cwd=WURZEL)
 print(r2.stdout[-6000:] + r2.stderr[-800:])
 # Erwartet (Entscheidung des Nutzers: 1 + 2 + 2 je Lernziel): nur die Pool-Meldung „2 sicherung-Aufgaben, Soll 3“ je Lernziel; jede andere Fehlermeldung bricht ab.
 zeilen_ = r2.stdout.splitlines()

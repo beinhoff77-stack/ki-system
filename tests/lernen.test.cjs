@@ -8726,36 +8726,39 @@ test('ADV 31 (Urteil 1269/1/2/3): Stand HTTP 503 + Liste „aus“ → genau EIN
 // ---------- App-9: Reisepass zeigte nach Kindwechsel (Testkind → Kind 2) und schwachem Netz 0 Stempel / 0 Sterne / 0 Lerntage ----------
 // Ursache: lernLadeKind fing jeden Fehler von schule_konto mit .catch(() => null) ab, die Seiten zeigten dann Nullen (seit vor 0.96.0 so).
 test('App-9: Kindwechsel Testkind → Kind 2 → Mein Weg › Reisepass – langsames schule_konto läuft normal durch; scheitert es, steht „Stand konnte nicht geladen werden“ mit „Erneut versuchen“ statt falscher Nullen (auch ★-Chip, Belohnungen ohne „Einlösen“)', async (t) => {
-  const stats = (page) => page.locator('.lr-stats').innerText().then((x) => x.replace(/\s+/g, ' ').trim());
+  const stats = (page) => page.locator('main .lr-stats').innerText().then((x) => x.replace(/\s+/g, ' ').trim());
+  // Urteil 1283/5: erst prüfen, wenn die ZIELANSICHT (Reisepass von Kind 2) endgültig steht – Adresse, Abschnitt „Belohnungen“ (nur im Reisepass), kein „Lade …“
+  const pass = (page, art) => page.waitForFunction((art) => location.hash === '#/reisepass/2' && !/Lade …/.test(document.querySelector('main')?.innerText || '')
+    && [...document.querySelectorAll('main h2')].some((h) => h.textContent === 'Belohnungen') && !!document.querySelector(art === 'fehler' ? 'main .lr-konto-fehler' : 'main .lr-stats'), art, { timeout: 10000 });
   // 1) langsam (2,5 s) nach Kindwechsel: richtige Zahlen
   { const { page } = await setup(t, { gestaltung: 'tag' }); page.on('pageerror', (e) => { throw e; });
     let n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
       if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2) { n++; await new Promise((ok) => setTimeout(ok, 2500)); } return route.fallback(); });
     await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800);
     await page.goto(origin + '/#/weg/2'); await page.getByRole('link', { name: 'Reisepass' }).first().click();
-    await page.locator('.lr-stats').waitFor({ timeout: 8000 });
+    await pass(page, 'zahlen');
     assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.equal(await page.locator('.lr-konto-fehler').count(), 0); assert.ok(n >= 1);
     await page.close(); }
   // 2) ein Aussetzer: wird einmal wiederholt, die Seite zeigt die richtigen Zahlen
   { const { page } = await setup(t, { gestaltung: 'tag' });
     let n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
       if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2 && n++ === 0) return route.abort('failed'); return route.fallback(); });
-    await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800); await page.goto(origin + '/#/reisepass/2'); await page.locator('.lr-stats').waitFor();
+    await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800); await page.goto(origin + '/#/reisepass/2'); await pass(page, 'zahlen');
     assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.equal(n, 2, 'einmal wiederholt'); await page.close(); }
   // 3) Netz bricht dauerhaft ab: Hinweis statt Nullen; „Erneut versuchen“ (Tastatur) holt den Stand, sobald das Netz wieder geht
   { const { page } = await setup(t, { gestaltung: 'tag' }); await page.addInitScript(() => { window.lernBelohnungenAn = true; });
     let kaputt = true, n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
       if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2) { n++; if (kaputt) return route.abort('timedout'); } return route.fallback(); });
     await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800);
-    await page.goto(origin + '/#/weg/2'); await page.getByRole('link', { name: 'Reisepass' }).first().click(); await page.locator('.lr-konto-fehler').waitFor();
+    await page.goto(origin + '/#/weg/2'); await page.getByRole('link', { name: 'Reisepass' }).first().click(); await pass(page, 'fehler');
     const main = await page.locator('main').innerText();
     assert.match(main, /Stand konnte nicht geladen werden/); assert.equal(await page.locator('.lr-stats').count(), 0, 'keine Zahlen');
     assert.doesNotMatch(main, /0 von \d+ Stationen/, 'keine falsche Expeditions-Null'); assert.equal(await page.getByRole('button', { name: 'Einlösen' }).count(), 0, 'kein „Einlösen“ auf falscher Grundlage');
     assert.match(main, /Belohnungen erscheinen, sobald der Stand geladen ist/);
     kaputt = false; const n0 = n; await page.locator('.lr-konto-nochmal').focus(); await page.keyboard.press('Enter');
-    await page.locator('.lr-stats').waitFor(); assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.ok(n > n0, 'neuer Konto-Abruf');
+    await pass(page, 'zahlen'); assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.ok(n > n0, 'neuer Konto-Abruf');
     // Reisekarte: Stern-Chip zeigt bei Ladefehler „★ –“, nie „★ 0“
-    kaputt = true; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/reise/2'); await page.locator('.lr-chip-stern').first().waitFor({ timeout: 10000 });
+    kaputt = true; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/reise/2'); await page.waitForFunction(() => location.hash === '#/reise/2' && !!document.querySelector('main .lr-chip-stern, header .lr-chip-stern, .rk .lr-chip-stern'), null, { timeout: 10000 });
     assert.equal((await page.locator('.lr-chip-stern').first().innerText()).trim(), '★ –'); await page.close(); }
 });
 
@@ -8805,7 +8808,28 @@ test('App-10 (Urteil 1280/2): Expeditionen bei Kontoausfall – #/stationen zeig
   assert.equal(await page.locator('.rk-station-zu').count(), 0, 'keine Station als gesperrt'); assert.ok(await page.locator('.rk-station-unbekannt').count() >= 1);
   assert.equal((await page.locator('.lr-chip-stern').first().innerText()).trim(), '★ –');
   // Netz zurück: Wiederholung auf #/stationen bringt den Stand
-  z.kaputt = false; await page.goto(origin + '/#/stationen/1'); await page.locator('.lr-konto-nochmal').waitFor().catch(() => {});
-  if (await page.locator('.lr-konto-nochmal').count()) await page.locator('.lr-konto-nochmal').click();
+  // Urteil 1283/5: auf #/stationen im Fehlerzustand „Erneut versuchen“ UNBEDINGT klicken, dann die Rückkehr „3 von 21“ prüfen
+  await page.goto(origin + '/#/stationen/1'); await page.waitForFunction(() => location.hash === '#/stationen/1' && /\? von 21/.test(document.querySelector('.lr-ex-samml-zahl')?.textContent || ''), null, { timeout: 8000 });
+  z.kaputt = false; const n0 = z.n; await page.locator('.lr-konto-nochmal').click();
   await page.waitForFunction(() => /3 von 21 Stationen/.test(document.querySelector('.lr-ex-samml-zahl')?.textContent || ''), null, { timeout: 8000 });
+  assert.ok(z.n > n0, 'neuer Konto-Abruf'); assert.equal(await page.locator('.lr-konto-fehler').count(), 0);
+});
+
+// App-11 (Urteil 1283/1): echter Rollenunterschied – Lehrer (Schul-Einstieg mit Lehrer-Code) sehen bei gesundem Netz keinen Elternalarm;
+// fachliche Absage („Nur Eltern“) ist kein Netzfehler; Eltern sehen den echten Ausfall weiter
+test('App-11 (Urteil 1283/1): Lehrer-Startseite ohne Elternalarm (kein Abruf schule_eltern); Eltern mit fachlicher Absage still; Eltern mit Netzausfall: Hinweis', async (t) => {
+  { const { page, calls } = await setup(t, { lernSeite: true, rolle: 'lehrer' });
+    await page.goto(origin + '/lernen/'); await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click();
+    await page.waitForURL(/#\/lernen$/); await page.locator('.lst, .lern-kinderliste').first().waitFor(); await page.waitForTimeout(500);
+    assert.equal(await page.locator('.lr-eltern-fehler, .lr-konto-fehler').count(), 0, 'Lehrer: kein Alarm');
+    assert.equal(calls.filter((c) => c.aktion === 'schule_eltern').length, 0, 'Lehrer: kein Elternabruf'); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_eltern') return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Nur Eltern' }) }); return route.fallback(); });
+    await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.lr-eltern-fehler').count(), 0, 'fachliche Absage ≠ Netzfehler'); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_eltern') return route.abort('timedout'); return route.fallback(); });
+    await page.goto(origin + '/#/lernen'); await page.locator('.lr-eltern-fehler').waitFor(); await page.close(); }
 });

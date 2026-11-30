@@ -1062,24 +1062,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "k = 3 und m = 1",
+     "antwort": "k = 2 und m = 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit m = 1 ist P = k, dann ergibt k : P zufällig 1; die Probe passt"
+     "beschreibung": "mit k = 2 und m = 4 ist P = 8, und k : P = 0,25 ist nicht 4; die Probe zeigt den Fehler"
     },
     {
      "index": 1,
-     "antwort": "k = 5 und m = 1",
+     "antwort": "k = 3 und m = 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit m = 1 ist P = k, dann ergibt k : P zufällig 1; die Probe passt"
+     "beschreibung": "mit k = 3 und m = 3 ist P = 9, und k : P ist ein Drittel, nicht 3; die Probe zeigt den Fehler"
     },
     {
      "index": 2,
-     "antwort": "k = 1 und m = 1",
+     "antwort": "k = 5 und m = 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit lauter Einsen passt fast jede Umstellung"
+     "beschreibung": "mit k = 5 und m = 2 ist P = 10, und k : P = 0,5 ist nicht 2; die Probe zeigt den Fehler"
     }
    ],
    "aufgabe": {
@@ -1090,19 +1090,19 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia hat falsch nach m umgestellt: m = k : P. Mit welchen erfundenen Zahlen zeigt die Probe den Fehler?"
+     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia hat falsch nach m umgestellt: m = k : P. Sie macht die Probe mit vier Zahlenpaaren. Bei welchem Paar passt ihre falsche Umstellung zufällig?"
     },
     "a": [
-     "k = 3 und m = 1",
-     "k = 5 und m = 1",
-     "k = 1 und m = 1",
-     "k = 3 und m = 2"
+     "k = 2 und m = 4",
+     "k = 3 und m = 3",
+     "k = 5 und m = 2",
+     "k = 4 und m = 1"
     ],
     "o": {
      "index": 3
     },
-    "h": "Nimm für die Probe keine 0 und keine 1.",
-    "w": "Mit k = 3 und m = 2 ist P = 6. Mias Umstellung liefert 3 : 6 = 0,5 statt 2: Der Fehler wird sichtbar. Mit m = 1 ist P = k, und k : P = 1 passt zufällig. Richtig ist m = P : k."
+    "h": "Rechne für jedes Paar zuerst P = k · m aus und setze dann in Mias Umstellung ein.",
+    "w": "Mit k = 4 und m = 1 ist P = 4, und Mias Umstellung liefert 4 : 4 = 1 – zufällig richtig. Bei m = 1 sind P und k gleich. Darum nimmt man für die Probe keine 1. Bei den anderen Paaren zeigt die Probe den Fehler: P = 8 und 2 : 8 = 0,25; P = 9 und 3 : 9 ist ein Drittel; P = 10 und 5 : 10 = 0,5. Richtig ist m = P : k."
    }
   },
   {

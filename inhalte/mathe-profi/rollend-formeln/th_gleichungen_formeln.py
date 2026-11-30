@@ -142,14 +142,15 @@ neu(T, "pruefen", "umkehren", Z(
     "Mit s = 3 (K = 11) liefert Pia 8,5 : 3,5, das ist nicht 3. Richtig ist s = (K − 3,5) : 2,5.",
     [B("0", "die 0 vermutet; mit s = 0 ist K = 3,5, und Pias Umstellung liefert keine 0"), B("3.5", "die Grundgebühr 3,5 genommen"), B("2.5", "den Preis je km genommen")], einheit="km"), g="rueckwaerts", regel=GR, zweifel=Z_PROBE)
 neu(T, "pruefen", "verfahren_waehlen", W(
-    f"{OBST} Mia hat falsch nach m umgestellt: m = k : P. Mit welchen erfundenen Zahlen zeigt die Probe den Fehler?",
-    "k = 3 und m = 2",
-    [("k = 3 und m = 1", "mit m = 1 ist P = k, dann ergibt k : P zufällig 1; die Probe passt"),
-     ("k = 5 und m = 1", "mit m = 1 ist P = k, dann ergibt k : P zufällig 1; die Probe passt"),
-     ("k = 1 und m = 1", "mit lauter Einsen passt fast jede Umstellung")],
-    "Nimm für die Probe keine 0 und keine 1.",
-    "Mit k = 3 und m = 2 ist P = 6. Mias Umstellung liefert 3 : 6 = 0,5 statt 2: Der Fehler wird sichtbar. Mit m = 1 ist P = k, und k : P = 1 passt zufällig. Richtig ist m = P : k.",
-    lambda: F(3, 3 * 2) != 2 and F(3, 3 * 1) == 1 and F(5, 5 * 1) == 1 and F(1, 1) == 1), g="mehrschritt", regel=GR, zweifel=Z_PROBE)
+    f"{OBST} Mia hat falsch nach m umgestellt: m = k : P. Sie macht die Probe mit vier Zahlenpaaren. Bei welchem Paar passt ihre falsche Umstellung zufällig?",
+    "k = 4 und m = 1",
+    [("k = 2 und m = 4", "mit k = 2 und m = 4 ist P = 8, und k : P = 0,25 ist nicht 4; die Probe zeigt den Fehler"),
+     ("k = 3 und m = 3", "mit k = 3 und m = 3 ist P = 9, und k : P ist ein Drittel, nicht 3; die Probe zeigt den Fehler"),
+     ("k = 5 und m = 2", "mit k = 5 und m = 2 ist P = 10, und k : P = 0,5 ist nicht 2; die Probe zeigt den Fehler")],
+    "Rechne für jedes Paar zuerst P = k · m aus und setze dann in Mias Umstellung ein.",
+    "Mit k = 4 und m = 1 ist P = 4, und Mias Umstellung liefert 4 : 4 = 1 – zufällig richtig. Bei m = 1 sind P und k gleich. Darum nimmt man für die Probe keine 1. "
+    "Bei den anderen Paaren zeigt die Probe den Fehler: P = 8 und 2 : 8 = 0,25; P = 9 und 3 : 9 ist ein Drittel; P = 10 und 5 : 10 = 0,5. Richtig ist m = P : k.",
+    lambda: F(4, 4 * 1) == 1 and all(F(k_, k_ * m_) != m_ for k_, m_ in ((2, 4), (3, 3), (5, 2)))), g="mehrschritt", regel=GR, zweifel=Z_PROBE)
 neu(T, "pruefen", "zwei_wege", Z(
     "Für ein gleichseitiges Dreieck mit der Seitenlänge a gilt u = 3 · a (u ist der Umfang). Ali stellt nach a um und schreibt a = u : 3. Bea schreibt a = u · 1/3. Beide Umstellungen sind richtig. Berechne a für u = 45 cm mit Beas Umstellung.",
     15, "45 * 1 / 3", "45 / 3", "Ein Drittel von etwas nehmen ist dasselbe wie durch 3 teilen.",

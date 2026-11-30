@@ -69,7 +69,7 @@ zahl("V018", D("7.5") * 4)
 _K = 9 + D("0.1") * 50
 zahl("V019", _K / D("0.1") - 9)
 zahl("V020", suche(lambda n: n > 0 and 5 * n - 8 == n))
-auswahl("V021", "k = 3 und m = 2")
+auswahl("V021", "k = 4 und m = 1")
 zahl("V022", suche(lambda a: 3 * a == 45))
 zahl("V023", suche(lambda s: s > 0 and (D("3.5") + D("2.5") * s - D("2.5")) / D("3.5") == s))
 auswahl("V024", "In Zeile 3")

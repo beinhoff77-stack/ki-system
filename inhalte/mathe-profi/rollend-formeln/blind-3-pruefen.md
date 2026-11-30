@@ -61,13 +61,13 @@ Fünf gleiche Kugeln kosten zusammen P Euro, eine Kugel kostet n Euro: P = 5 · 
 - Tipp: Setze P = 5 · n in die falsche Umstellung ein. Wann kommt wieder n heraus?
 
 ### RFO-V021
-An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia hat falsch nach m umgestellt: m = k : P. Mit welchen erfundenen Zahlen zeigt die Probe den Fehler?
+An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia hat falsch nach m umgestellt: m = k : P. Sie macht die Probe mit vier Zahlenpaaren. Bei welchem Paar passt ihre falsche Umstellung zufällig?
 - Antwortform: genau eine Möglichkeit wählen
-  A) k = 3 und m = 1
-  B) k = 5 und m = 1
-  C) k = 1 und m = 1
-  D) k = 3 und m = 2
-- Tipp: Nimm für die Probe keine 0 und keine 1.
+  A) k = 2 und m = 4
+  B) k = 3 und m = 3
+  C) k = 5 und m = 2
+  D) k = 4 und m = 1
+- Tipp: Rechne für jedes Paar zuerst P = k · m aus und setze dann in Mias Umstellung ein.
 
 ### RFO-V022
 Für ein gleichseitiges Dreieck mit der Seitenlänge a gilt u = 3 · a (u ist der Umfang). Ali stellt nach a um und schreibt a = u : 3. Bea schreibt a = u · 1/3. Beide Umstellungen sind richtig. Berechne a für u = 45 cm mit Beas Umstellung.

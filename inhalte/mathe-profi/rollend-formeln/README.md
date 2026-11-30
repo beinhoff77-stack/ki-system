@@ -69,7 +69,7 @@ Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verf
 | RFO-V018 | pruefen | anwenden | 1 | zahl | 30 | ✓ | steht aus | reines Einsetzen (Stufe 1) als Vorstufe der Probe |
 | RFO-V019 | pruefen | anwenden | 2 | zahl | 131 | ✓ | steht aus | – |
 | RFO-V020 | pruefen | umkehren | 2 | zahl | 2 | ✓ | steht aus | – |
-| RFO-V021 | pruefen | verfahren_waehlen | 2 | auswahl | k = 3 und m = 2 | ✓ | steht aus | drei Ablenker haben m = 1; das Muster könnte die richtige Möglichkeit verraten – Blindlesung bitte darauf achten |
+| RFO-V021 | pruefen | verfahren_waehlen | 2 | auswahl | k = 4 und m = 1 | ✓ | steht aus | geändert vor der Blindlösung (Koordination): Frage jetzt „bei welchem Paar passt die falsche Umstellung zufällig?“; nur die richtige Möglichkeit hat m = 1, die drei Ablenker zeigen den Fehler |
 | RFO-V022 | pruefen | zwei_wege | 2 | zahl | 15 | ✓ | steht aus | zwei Wege mit gleichwertiger Rechnung (: 3 und · 1/3); prüft das Erkennen der Gleichwertigkeit nur schwach |
 | RFO-V023 | pruefen | umkehren | 3 | zahl | 1 | ✓ | steht aus | Lösung 1 – gewollt, zeigt die Kartenregel „keine 1 für die Probe“ |
 | RFO-V024 | pruefen | fehler_detektiv | 3 | auswahl | In Zeile 3 | ✓ | steht aus | – |

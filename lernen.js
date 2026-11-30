@@ -71,17 +71,31 @@ function lernSitzungPruefen() {
 }
 // 1175: Kindwechsel – kurz Gemerktes und Vorab-Antworten anderer Kinder vergessen (A → B → A holt für A frisch)
 // 1199: auch laufende Einträge anderer Kinder – eine neue Ansicht für A nach B holt frisch, statt sich an die Anfrage der alten A-Ansicht zu hängen
-let lernKindGen = 0;
+// App-10 (Urteil 1280/3): lernKindGen entfernt (wurde nur hochgezählt, nie gelesen). Entfernte Einträge anderer Kinder werden bewusst NICHT als vergessen
+// markiert: wer schon auf sie wartet, fragte für jenes Kind und bekommt dessen gültige Antwort; neue Abrufe holen frisch.
 function lernKindWechsel(daten) {
   if (daten?.lernender_id === undefined || daten.lernender_id === null) return;
   const k = Number(daten.lernender_id); if (k === lernKurzKind) return;
   for (const [s2, e2] of lernSpeicher) if (['kurz', 'vorab', 'lauf'].includes(e2.art) && e2.kind !== null && e2.kind !== k) lernSpeicher.delete(s2);
-  lernKurzKind = k; lernKindGen++;
+  lernKurzKind = k;
 }
 // 1199: Schreibende Aktion mit identischen Daten läuft schon → dieselbe Antwort teilen (Doppelklick, doppelte Tastatur-Auslösung), kein zweiter POST
 const lernSchreibtGerade = new Map();
 const LERN_VERSUCHE = 3;
 const lernVeraltet = () => Object.assign(new Error('Der Stand hat sich gerade geändert. Bitte noch einmal laden.'), { veraltet: true });
+// App-10 (Urteil 1280/3): Zähler der Schreibaktionen (Beginn und Ende). Ist das Budget der Wiederholungen erschöpft, weil Antworten immer wieder durch
+// Vergessen überholt wurden, gibt eine Lese-Aktion nicht still auf: sie wartet, bis laufende Schreibaktionen fertig sind, und holt dann EINMAL frisch.
+// Diese Antwort wird ausgeliefert, außer während ihres Laufs begann oder endete eine Schreibaktion oder der Zugang wechselte – dann ist sie wirklich
+// älter als der Server-Stand und wird verworfen („veraltet“). Bloßes Vergessen ohne Schreibaktion (Wiederholknopf, Neuzeichnen) verwirft sie nicht.
+let lernSchreibZahl = 0;
+async function lernLetzterVersuch(aktion, daten) {
+  await Promise.allSettled([...lernSchreibtGerade.values()]);
+  const z0 = lernSchreibZahl, tok0 = lernSpeicherToken;
+  const w = await lernCallNetz(aktion, daten);
+  lernSitzungPruefen();
+  if (lernSchreibZahl !== z0 || lernSpeicherToken !== tok0) throw lernVeraltet();
+  return lernKopie(w);
+}
 async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frischMs = null } = {}) {
   lernSitzungPruefen();
   const s = lernSpeicherSchl(aktion, daten);
@@ -95,7 +109,7 @@ async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frisch
     if (e && e.wert !== undefined && Date.now() - e.t > 10000) lernAuffrischen(s, aktion, daten, e);
     if (!e) e = lernMerkeAuf(s, aktion, daten, lernCallNetz(aktion, daten));
     const w = await e.p;
-    if (ueberholt(e)) { if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { nochmal: nochmal + 1, frischMs }); throw lernVeraltet(); }
+    if (ueberholt(e)) { if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { nochmal: nochmal + 1, frischMs }); return lernLetzterVersuch(aktion, daten); }
     return lernKopie(w); // Kopie: Aufrufer dürfen die Antwort verändern
   }
   const schreibt = !LERN_NUR_LESEN.test(aktion);
@@ -109,14 +123,14 @@ async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frisch
     else if (vorab && e.art === 'lauf') e.art = 'vorab'; // läuft schon: Antwort für den nächsten Abruf liegen lassen
     const w = await e.p;
     if (ueberholt(e)) { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s);
-      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs }); throw lernVeraltet(); }
+      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs }); return lernLetzterVersuch(aktion, daten); }
     return lernKopie(w);
   }
   const sz = `${lernSpeicherToken ?? ''}#${s}`; // Urteil 1220 B3: an den Zugang gebunden – ein anderer Zugang teilt nie die laufende Schreib-Antwort
   const laeuft = lernSchreibtGerade.get(sz); if (laeuft) return lernKopie(await laeuft);
-  lernVergessen(daten?.lernender_id);
+  lernVergessen(daten?.lernender_id); lernSchreibZahl++;
   const p = lernCallNetz(aktion, daten); lernSchreibtGerade.set(sz, p);
-  try { return lernKopie(await p); } finally { if (lernSchreibtGerade.get(sz) === p) lernSchreibtGerade.delete(sz); lernVergessen(daten?.lernender_id); }
+  try { return lernKopie(await p); } finally { if (lernSchreibtGerade.get(sz) === p) lernSchreibtGerade.delete(sz); lernSchreibZahl++; lernVergessen(daten?.lernender_id); }
 }
 // TEMPO: fertige Antwort einer Ansicht für den nächsten gleichen Abruf hinterlegen (einmal) – z. B. beim Neuzeichnen derselben Seite
 function lernVorabSetzen(aktion, daten, p, { stand, token } = {}) {
@@ -1081,7 +1095,11 @@ async function viewStationen(arg) {
         fehlen?.length ? el('p', { class: 'lr-leise' }, fehlen.every((v) => v.im_plan !== false) ? 'Die Etappen kommen in deinem Plan.' : 'Diese Etappen sind noch nicht in deinem Plan.') : null),
       el('p', { class: 'lr-leise' }, `★ ${lernZahl(g)} · ★ ${lernZahl(ff)} ohne Fehler`));
   };
+  const unbekannt = !!d.kontoFehler; // App-10 (Urteil 1280/2): Konto nicht geladen → Fortschritt unbekannt, nicht „0“ und nicht „gesperrt“
   const platz = (s) => {
+    if (unbekannt) return el('button', { type: 'button', class: 'lr-ex-platz lr-ex-unbekannt', 'aria-label': `Station ${s.nr}, ${s.kurz}: Stand gerade nicht geladen`,
+      onclick: () => zeigeBlatt(el('p', { class: 'lr-ueber' }, `STATION ${s.nr} VON ${gesamt}`), el('h2', {}, `${s.station}: ${s.titel}`), el('p', {}, 'Der Stand konnte gerade nicht geladen werden.')) },
+      el('span', { class: 'lr-ex-luecke' }, el('b', {}, String(s.nr)), el('small', { 'aria-hidden': 'true' }, '?')), el('span', { class: 'lr-ex-name' }, s.kurz));
     const x = zuX.get(s.schluessel); const z = x?.zustand || 'gesperrt';
     const kz = x ? lernExTeilK(x) : 0; const n = lernExTeile(x);
     const inhalt = z === 'geschafft' ? lernExStempel(s, { klein: true, ff: x.fehlerfrei === true })
@@ -1094,8 +1112,10 @@ async function viewStationen(arg) {
   const klassen = [...new Set(stationen.map((s) => s.klasse))].sort((a, b) => (a ?? 99) - (b ?? 99));
   lernErsetze(main, lernRahmen(kind, 'reisepass',
     el('header', { class: 'lr-kopf lr-ex-samml-kopf' }, el('p', { class: 'lr-ueber' }, 'REISEPASS · EXPEDITIONEN'), el('h1', { class: 'lr-titel' }, 'Antarktis'),
-      el('p', { class: 'lr-ex-samml-zahl' }, el('b', {}, `${k} von ${gesamt} Stationen`), frei ? ` · ${frei} freigeschaltet` : ''),
-      el('div', { class: 'lr-ex-balken', role: 'img', 'aria-label': `${k} von ${gesamt} Stationen` }, el('span', { style: `width:${Math.round(100 * k / Math.max(1, gesamt))}%` }))),
+      unbekannt ? el('p', { class: 'lr-ex-samml-zahl' }, el('b', {}, `? von ${gesamt} Stationen`), ' · Stand gerade nicht geladen')
+        : el('p', { class: 'lr-ex-samml-zahl' }, el('b', {}, `${k} von ${gesamt} Stationen`), frei ? ` · ${frei} freigeschaltet` : ''),
+      unbekannt ? null : el('div', { class: 'lr-ex-balken', role: 'img', 'aria-label': `${k} von ${gesamt} Stationen` }, el('span', { style: `width:${Math.round(100 * k / Math.max(1, gesamt))}%` }))),
+    unbekannt ? lernKontoFehler(d) : null,
     ...klassen.map((kl) => { const ss = stationen.filter((s) => s.klasse === kl);
       return el('section', { class: 'lr-ex-gruppe' }, el('h2', { class: 'lr-ex-gruppe-kopf' }, kl ? `KLASSE ${kl} · ${ss.length} STATIONEN` : `${ss.length} STATIONEN`), el('div', { class: 'lr-ex-raster' }, ...ss.map(platz))); }),
     karte?.quellen?.length ? el('p', { class: 'lr-leise lr-ex-quelle' }, 'Stationen: COMNAP Antarctic Facilities (für Bildung, nicht kommerziell).') : null,
@@ -1230,10 +1250,13 @@ async function viewLernen() {
     return el('a', { class: 'card lern-kindkarte', href: `#/reise/${k.id}` },
       el('div', { class: 'lern-einheit-kopf' }, el('b', {}, k.name), k.ist_test ? el('span', { class: 'pill wartet' }, 'zum Ausprobieren') : null),
       el('p', { class: 'small muted' }, n ? `Jetzt: ${lernFlugName(k.id, n, n.stadt || n.ort_titel)} · ${n.titel} (${n.fertig}/${n.n})` : 'Gerade nichts offen'),
-      ko ? el('p', { class: 'small muted' }, `${ko.stempel} Stempel · ${lernZahl(ko.sterne)} Sterne · ${ko.lerntage} Lerntage`)
-        : !eltern ? el('p', { class: 'small muted lr-konto-fehler', role: 'alert' }, 'Stand konnte nicht geladen werden. ', el('button', { type: 'button', class: 'linkish', onclick: () => { lernVergessen(); render(); } }, 'Erneut versuchen')) : null, // App-9: keine stillen Lücken
+      ko ? el('p', { class: 'small muted' }, `${ko.stempel} Stempel · ${lernZahl(ko.sterne)} Sterne · ${ko.lerntage} Lerntage`) : null,
       el('span', { class: 'lern-kindkarte-los' }, 'Lernreise öffnen ›'));
   });
+  // App-10 (Urteil 1280/1): schule_eltern nicht geladen → EIN Hinweis mit „Erneut versuchen“ außerhalb der Kinder-Links (Knopf nie in einem Link);
+  // die Wiederholung bleibt auf dieser Seite (render) und holt Stand und Wünsche frisch
+  const elternFehler = eltern ? null : (() => { const knopf = el('button', { type: 'button', class: 'secondary lr-eltern-nochmal', onclick: () => { knopf.disabled = true; lernVergessen(); render(); } }, 'Erneut versuchen');
+    return el('section', { class: 'card lr-konto-fehler lr-eltern-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand konnte nicht geladen werden.'), ' Sterne, Stempel und Wünsche der Kinder sind nicht weg – nur gerade nicht abrufbar.'), knopf); })();
   const offen = (rm?.rueckmeldungen || []).filter((r) => ['offen', 'in_arbeit'].includes(r.status)).length;
   const testkinder = (u.lernende || []).filter((k) => k.ist_test);
   // Reihenfolge nach Dringlichkeit: erst, was auf eine Antwort wartet, dann die Kinder, dann Verwalten.
@@ -1254,7 +1277,7 @@ async function viewLernen() {
     el('div', { class: 'row' }, el('a', { class: 'btn secondary', href: 'mathe/', target: '_blank', rel: 'noopener' }, 'Mathe-Lernblatt öffnen ↗'), kopie, status),
     el('p', { class: 'muted small learn-url' }, url));
   if (!u.leitung) {
-    lernErsetze(main, ...[wartet,
+    lernErsetze(main, ...[elternFehler, wartet,
       el('section', { class: 'start-intro lern-neu' }, el('p', { class: 'eyebrow' }, 'LERNREISE'), el('h2', {}, 'Wer lernt heute?')),
       el('div', { class: 'lern-kinderliste' }, ...(kinder.length ? kinder : [el('p', { class: 'card muted' }, 'Kein Kind freigeschaltet.')])),
       eltern ? lernElternBereich(eltern, { ohneWuensche: true }) : null, weitere].filter(Boolean));
@@ -1285,6 +1308,7 @@ async function viewLernen() {
     el('div', { class: 'lst' },
       // I-2: Kopf in einer Zeile (Überschrift links, „So funktioniert’s“ rechts)
       el('section', { class: 'lern-neu lern-was-ist-los' }, el('h1', { class: 'lern-h-start' }, 'Was ist los?'), lernInfoLink()),
+      elternFehler,
       lernZuTun(echte, lagen, neueAntworten, wuensche, meldung),
       echte.length ? lernKinderKacheln(u, echte, lagen) : el('p', { class: 'card muted' }, 'Kein Kind freigeschaltet.'),
       el('div', { class: 'lst-unten' }, nachschlagen, verwalten.length || eigeneSeite ? lernLsLinks('Verwalten', 'lern-verwalten lst-verw', verwalten, eigeneSeite) : null)),
@@ -2812,12 +2836,12 @@ function lernReisekarte(d, karte, start) {
         t.classList.add('rk-klick'); t.addEventListener('click', () => { if (!gezogen) geheKontinent(kk.id); }); ebenen.oben.append(t); }
       // Antarktis: Expeditionen (EX §7) – Stationen nach Breite/Länge; geschafft blau ✓, frei grün mit Puls, gesperrt grau 🔒
       const stand = lernExGeschafftZahl(d), gesamt = lernExGesamt(d); const frei2 = (d.expeditionen || []).filter(lernExOffen).length;
-      if (D.antarktis) { const t = gr(D.antarktis.mitte, s('text', { class: 'rk-kname rk-ant-name', y: -2 }, 'ANTARKTIS'), s('text', { class: 'rk-kzahl', y: 15 }, frei2 ? `⛯ ${frei2} ${frei2 === 1 ? 'Expedition' : 'Expeditionen'} freigeschaltet` : `Expeditionen · ${stand} von ${gesamt} Stationen`));
+      if (D.antarktis) { const t = gr(D.antarktis.mitte, s('text', { class: 'rk-kname rk-ant-name', y: -2 }, 'ANTARKTIS'), s('text', { class: 'rk-kzahl', y: 15 }, d.kontoFehler ? 'Expeditionen · Stand gerade nicht geladen' : frei2 ? `⛯ ${frei2} ${frei2 === 1 ? 'Expedition' : 'Expeditionen'} freigeschaltet` : `Expeditionen · ${stand} von ${gesamt} Stationen`)); // App-10: nie „0 von n“ bei Ladefehler
         t.classList.add('rk-klick'); t.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(t); }
       for (const st of karte.antarktis?.stationen || []) { const x = (st.expeditionen || []).map((sc) => (d.expeditionen || []).find((e) => e.schluessel === sc)).find(Boolean);
-        const zs = x?.zustand === 'geschafft' ? 'gesch' : lernExOffen(x) ? 'frei' : 'zu'; const p = lernKarteProj(D.proj, st.laenge, st.breite);
+        const zs = d.kontoFehler ? 'unbekannt' : x?.zustand === 'geschafft' ? 'gesch' : lernExOffen(x) ? 'frei' : 'zu'; const p = lernKarteProj(D.proj, st.laenge, st.breite); // App-10: unbekannt statt gesperrt
         const pin = gr(p, zs === 'frei' ? s('circle', { r: 9, class: 'rk-puls rk-puls-gruen' }) : null, s('circle', { r: 5.5, class: 'rk-station rk-station-' + zs }));
-        pin.append(s('title', {}, `${st.name}${zs === 'gesch' ? ' – geschafft' : zs === 'frei' ? ' – freigeschaltet' : ' – gesperrt'}`)); pin.classList.add('rk-klick');
+        pin.append(s('title', {}, `${st.name}${zs === 'gesch' ? ' – geschafft' : zs === 'frei' ? ' – freigeschaltet' : zs === 'unbekannt' ? ' – Stand gerade nicht geladen' : ' – gesperrt'}`)); pin.classList.add('rk-klick');
         pin.addEventListener('click', () => { if (!gezogen) route('stationen', String(kind.id)); }); ebenen.oben.append(pin); }
       // hier bist du
       if (dranStadt) ebenen.oben.append(gr(lernKarteProj(D.proj, dranStadt.laenge, dranStadt.breite), s('circle', { r: 10, class: 'rk-puls' }), s('circle', { r: 5, class: 'rk-hier' })));
@@ -5102,7 +5126,7 @@ async function viewWeg(arg) {
   const tabs = lernWegReiter(kind, reiter);
   const kopf = el('header', { class: 'lr-kopf' }, el('p', { class: 'lr-ueber' }, `MATHE${kind.klasse ? ' · KLASSE ' + kind.klasse : ''}`), el('h1', { class: 'lr-titel' }, 'Mein Weg'));
   const zeichne = (merk) => { const teile = reiter === 'karte' ? lernWegKarte(d) : reiter === 'kontinente' ? lernWegKontinente(d) : lernWegStand(d, merk, tiefer);
-    lernErsetze(main, lernRahmen(kind, 'weg', kopf, tabs, ...teile)); };
+    lernErsetze(main, lernRahmen(kind, 'weg', kopf, tabs, d.kontoFehler ? lernKontoFehler(d) : null, ...teile)); }; // App-10: Kontohinweis auch hier
   if (reiter !== 'stand') { zeichne([]); return; }
   let merk = null; const merkP = (merkVorab ? merkVorab.then((r) => r?.einheiten ?? null) : Promise.resolve(null)).then((m) => m ?? lernMerkDaten(d).catch(() => [])).then((m) => { merk = m; return m; });
   await Promise.race([merkP, new Promise((ok) => setTimeout(ok, 0))]);

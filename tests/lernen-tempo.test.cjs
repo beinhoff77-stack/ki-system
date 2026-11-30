@@ -243,17 +243,34 @@ test('TEMPO sw.js im Browser: Hülle beim Neuladen aus dem Cache; ein neues Rele
   assert.equal(zaehle('/lernen.js?v=9.9.9'), n, 'lernen/: aus dem Cache der neuen Hülle');
   assert.deepEqual(errors, []);
 });
-test('1199/2: erschöpftes Wiederholungsbudget – überholte Antwort wird verworfen, nie ausgeliefert; Lehrer-Vorab nur mit Stand beim Abruf', async (t) => {
+test('1199/2 (App-10, Urteil 1280/3): erschöpftes Wiederholungsbudget – überholte Antworten werden nie ausgeliefert; am Ende kommt der FRISCHE Stand (nach allen Buchungen), nicht „verworfen“; Lehrer-Vorab nur mit Stand beim Abruf', async (t) => {
   const { page, srv } = await seite(t, { ms: 30 });
   srv.msJe.schule_konto = 300;
   const r = await page.evaluate(async () => {
     const p = lernCall('schule_konto', { lernender_id: 1 }).then((x) => 'stand ' + x.stand, (e) => (e.veraltet ? 'verworfen' : e.message));
     for (let i = 0; i < 4; i++) { await new Promise((ok) => setTimeout(ok, 150)); await lernCall('schule_uebung_pruefen', { lernender_id: 1, aufgabe_id: 9, antwort: { wert: i } }); }
     return p; });
-  assert.equal(r, 'verworfen');
+  // vorher (0.97.0/0.97.1): 'verworfen' – das Konto wurde zu null bzw. „nicht geladen“, obwohl der Server längst ruhig war
+  assert.equal(r, 'stand ' + srv.stand, 'frischer Stand nach der letzten Buchung');
   // Ohne Stand beim Abruf hinterlegt lernVorabSetzen nichts
   const n = await page.evaluate(() => { lernVorabSetzen('schule_wiederholung', { lernender_id: 7 }, Promise.resolve({ x: 1 })); return lernSpeicher.has(lernSpeicherSchl('schule_wiederholung', { lernender_id: 7 })); });
   assert.equal(n, false);
+});
+// App-10 (Urteil 1280/3): deterministisch, nur erfolgreiche Netzantworten – nach Kindwechsel 3 → 2 wird vor JEDER Konto-Antwort für Kind 2 vergessen.
+// 0.97.0: nach drei Abrufen still konto = null; 0.97.1: nach zweimal drei Abrufen „Stand konnte nicht geladen werden“. Jetzt: frischer Stand.
+test('App-10 (Urteil 1280/3): Vergessen vor jeder Konto-Antwort nach Kindwechsel 3 → 2 – lernCall liefert am Ende den frischen Stand; läuft dabei eine Buchung, wird die überholte Antwort weiter verworfen', async (t) => {
+  const { page, srv } = await seite(t, { ms: 40 });
+  await page.evaluate(() => { const o = window.lernCallNetz; window.__vergiss = true; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto' && window.__vergiss) lernVergessen(d?.lernender_id); return w; }; });
+  const r = await page.evaluate(async () => { await lernCall('schule_konto', { lernender_id: 3 }).catch(() => null);
+    const x = await lernCall('schule_konto', { lernender_id: 2 }).then((k) => 'stand ' + k.stand, (e) => (e.veraltet ? 'verworfen' : e.message)); return x; });
+  assert.equal(r, 'stand ' + srv.stand, 'kein Aufgeben nach N Versuchen');
+  // läuft während des letzten Versuchs eine Buchung, ist die Antwort wirklich älter → verworfen (nie ausgeliefert)
+  srv.msJe.schule_konto = 250;
+  const r2 = await page.evaluate(async () => { const p = lernCall('schule_konto', { lernender_id: 2 }).then((k) => 'stand ' + k.stand, (e) => (e.veraltet ? 'verworfen' : e.message));
+    for (let i = 0; i < 8; i++) { await new Promise((ok) => setTimeout(ok, 120)); await lernCall('schule_uebung_pruefen', { lernender_id: 2, aufgabe_id: 9, antwort: { wert: i } }); }
+    return p; });
+  assert.ok(r2 === 'verworfen' || r2 === 'stand ' + srv.stand, `nie eine überholte Antwort: ${r2} (Server ${srv.stand})`);
+  assert.equal(await page.evaluate(() => typeof lernKindGen), 'undefined', 'toter Zähler entfernt');
 });
 test('1199/4: laufende Abfrage an das Kind gebunden (A → B → A holt für A frisch); gleiche Schreibaktion doppelt = ein POST', async (t) => {
   const { page, zahlKind, zahl } = await seite(t, { ms: 300 });

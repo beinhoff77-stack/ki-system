@@ -8758,3 +8758,54 @@ test('App-9: Kindwechsel Testkind → Kind 2 → Mein Weg › Reisepass – lang
     kaputt = true; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/reise/2'); await page.locator('.lr-chip-stern').first().waitFor({ timeout: 10000 });
     assert.equal((await page.locator('.lr-chip-stern').first().innerText()).trim(), '★ –'); await page.close(); }
 });
+
+// ---------- App-10 (Urteil 1280/1/2): Ausfall von schule_eltern bzw. schule_konto – Hinweis + Wiederholung statt stiller Lücken oder falscher Nullen ----------
+// Konto mit positivem Expeditions-Stand (3 von 21), damit eine falsche „0“ auffällt
+const app10Konto = (a, e) => (a === 'schule_konto' && e ? { ...e, expeditionen: [], expeditionen_stand: { stationen_gesamt: 21, stationen_geschafft: 3, angeboten: 0, vorn: 0, oben_id: null, heute: '2026-11-23', angebote: [] } } : e);
+async function app10Netz(page, aktion, kind = null) {
+  const z = { kaputt: false, n: 0 };
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === aktion && (kind === null || Number(b.daten?.lernender_id) === kind)) { z.n++; if (z.kaputt) return route.abort('timedout'); } return route.fallback(); });
+  return z;
+}
+test('App-10 (Urteil 1280/1): Eltern-Startseite – schule_eltern bricht ab: EIN Hinweis mit „Erneut versuchen“ (Leitungsseite und einfache Seite, Knopf nie in einem Link); Wiederholung bleibt auf der Seite und bringt nach Netzrückkehr Stand und Wünsche zurück', async (t) => {
+  for (const leitung of [true, false]) {
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: (a, e) => (a === 'schule_uebersicht' && e && !leitung ? { ...e, leitung: false } : e) });
+    const z = await app10Netz(page, 'schule_eltern'); z.kaputt = true;
+    await page.goto(origin + '/#/lernen'); await page.locator('.lr-eltern-fehler').waitFor();
+    assert.equal(await page.locator('.lr-eltern-fehler').count(), 1, `${leitung}: ein Hinweis`); assert.equal(await page.getByRole('button', { name: 'Erneut versuchen' }).count(), 1);
+    assert.equal(await page.locator('a .lr-eltern-nochmal, a button').count(), 0, 'kein Knopf in einem Link');
+    assert.match(await page.locator('.lr-eltern-fehler').innerText(), /Stand konnte nicht geladen werden/);
+    z.kaputt = false; const n0 = z.n; await page.locator('.lr-eltern-nochmal').focus(); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => !document.querySelector('.lr-eltern-fehler') && document.querySelector('.lern-kindkarte, .lst-kind, .lst'), null, { timeout: 8000 });
+    assert.ok(z.n > n0, 'neuer Abruf'); assert.match(page.url(), /#\/lernen$/, 'bleibt auf der Elternseite');
+    if (!leitung) await page.waitForFunction(() => /Stempel · [\d  ]+ Sterne/.test(document.querySelector('main')?.innerText || ''), null, { timeout: 8000 }); // Stand der Kinder wieder da
+    await page.close();
+  }
+});
+test('App-10 (Urteil 1280/2): Expeditionen bei Kontoausfall – #/stationen zeigt „? von 21“ statt „0 von 21“ und keine gesperrten Stationen; Weltkarte „Stand gerade nicht geladen“ statt „0 von 21“, Pins unbekannt; Reiter Stand mit Hinweis; Wiederholung bringt „3 von 21“', async (t) => {
+  const srv = rkServer({ basis: app10Konto });
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen }); await page.setViewportSize({ width: 1280, height: 900 });
+  const z = await app10Netz(page, 'schule_konto', 1);
+  // vorher positiv
+  await page.goto(origin + '/#/stationen/1'); await page.locator('.lr-ex-samml-zahl').waitFor();
+  assert.match(await page.locator('.lr-ex-samml-zahl').innerText(), /3 von 21 Stationen/);
+  // Ausfall
+  z.kaputt = true; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/weg/1'); await page.goto(origin + '/#/stationen/1'); await page.locator('.lr-ex-samml-zahl').waitFor();
+  const txt = await page.locator('main').innerText();
+  assert.match(txt, /\? von 21 Stationen · Stand gerade nicht geladen/); assert.doesNotMatch(txt, /0 von 21/);
+  assert.equal(await page.locator('.lr-ex-gesperrt').count(), 0, 'keine gesperrten Stationen'); assert.ok(await page.locator('.lr-ex-unbekannt').count() >= 21);
+  assert.equal(await page.locator('.lr-konto-nochmal').count(), 1);
+  // Reiter Stand
+  await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-konto-fehler').waitFor();
+  // Weltkarte
+  await page.goto(origin + '/#/reise/1'); await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click(); await page.locator('.rk-ant-name').waitFor(); await page.waitForTimeout(300);
+  const zahlen = await page.locator('.rk-kzahl').allTextContents();
+  assert.ok(zahlen.includes('Expeditionen · Stand gerade nicht geladen'), JSON.stringify(zahlen)); assert.ok(!zahlen.some((x) => /0 von 21/.test(x)));
+  assert.equal(await page.locator('.rk-station-zu').count(), 0, 'keine Station als gesperrt'); assert.ok(await page.locator('.rk-station-unbekannt').count() >= 1);
+  assert.equal((await page.locator('.lr-chip-stern').first().innerText()).trim(), '★ –');
+  // Netz zurück: Wiederholung auf #/stationen bringt den Stand
+  z.kaputt = false; await page.goto(origin + '/#/stationen/1'); await page.locator('.lr-konto-nochmal').waitFor().catch(() => {});
+  if (await page.locator('.lr-konto-nochmal').count()) await page.locator('.lr-konto-nochmal').click();
+  await page.waitForFunction(() => /3 von 21 Stationen/.test(document.querySelector('.lr-ex-samml-zahl')?.textContent || ''), null, { timeout: 8000 });
+});

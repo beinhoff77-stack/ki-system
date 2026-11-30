@@ -117,6 +117,8 @@ def fehlbilder(e, row):
             elif re.sub(r'\s', '', w).upper() == re.sub(r'\s', '', str(o.get('text', ''))).upper(): grund = 'gleich der Lösung'
         else:
             grund = f'Antworttyp {y}'
+        if grund is None and art in ('zahl', 'luecke') and not re.fullmatch(r'-?\d{1,15}(\.\d{1,15})?', str(w)):
+            grund = 'Wert passt nicht in die Spalte wert (höchstens 15 Stellen vor und nach dem Komma)'
         if grund is None:
             for feld, rx in (('fehlbild', FB_KENNUNG), ('regel_des_fehlbilds', KENNUNG)):
                 if fb.get(feld) is not None and not rx.match(fb[feld]): grund = f'{feld} „{fb[feld]}“ ungültig'
@@ -195,8 +197,8 @@ def sammeln(runden, ohne=()):
 # 0 Regeln). Die Regel-Kennung steht seit dem Nachtrag in den Dateien (inhalte/mathe-profi/rollend-14/regeln.py), kommt aber nur über rb_nachtrag_r14.sql
 # in die Datenbank. Damit das alte Paket bei jedem Neuerzeugen byteidentisch bleibt, lässt zeilen_neu die Regel dieser Kennungen weg.
 # Runde 15 (Paketbau nach Gegenprüfung 1209) ist nach demselben Muster gebaut: Aufgaben-Paket mit Fehlbildern, 0 Regeln; Regeln über rb_nachtrag_r15.sql.
-REGEL_ERST_IM_NACHTRAG = ('R14-', 'R15-')
-FEHLBILD_NUR_LESEN_RUNDEN = (14, 15)   # Nachtrag dieser Runden schreibt keine Fehlbilder (sie sind mit der Runde eingespielt), vergleicht sie nur lesend
+REGEL_ERST_IM_NACHTRAG = ('R14-', 'R15-', 'RFO-')   # RFO-: Runde rollend-formeln (Nummer 50), gleiches Muster wie 15
+FEHLBILD_NUR_LESEN_RUNDEN = (14, 15, 50)   # Nachtrag dieser Runden schreibt keine Fehlbilder (sie sind mit der Runde eingespielt), vergleicht sie nur lesend
 
 
 def gemischte_runden(runden):
@@ -336,7 +338,7 @@ def main():
         if gemischt:
             print(gemischt, file=sys.stderr); sys.exit(1)
         for a in abw: print('Abweichung:', a, file=sys.stderr)
-        print(block(zeilen, f'Nachtrag rollend-{",".join(map(str, runden))}', '--probe' in argv, fb_lesen=all(r in FEHLBILD_NUR_LESEN_RUNDEN for r in runden)), end='')
+        print(block(zeilen, f'Nachtrag rollend-{",".join(map(rollend_sql.runden_name, runden))}', '--probe' in argv, fb_lesen=all(r in FEHLBILD_NUR_LESEN_RUNDEN for r in runden)), end='')
         return
     print(f'Runden {",".join(map(str, runden))}: {z["aufgaben"]} Aufgaben, mit Regel {z["mit_regel"]}; Fehlbilder {z["fehlbilder"]} '
           f'(mit Kennung {z["fehlbilder_mit_kennung"]}), übernehmbar {z["fb_uebernommen"]} (mit Kennung {z["fb_uebernommen_mit_kennung"]}); '

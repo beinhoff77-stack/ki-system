@@ -8,6 +8,7 @@ aber mit Kopf (Voraussetzungen, Reihenfolge, Lernpause), Zeitgrenzen als ERSTER 
   rb_nachtrag_r<R>.sql        dasselbe, schreibt die Regeln
 
 Aufruf:  python3 -I tools/rollend_paket_sql.py --runde 15            -> schreibt die vier Dateien, druckt Größe/md5/Erwartung
+         python3 -I tools/rollend_paket_sql.py --runde formeln       -> Runde mit Namen (Ordner rollend-formeln): rollend_formeln_*.sql, rb_nachtrag_formeln*.sql
          python3 -I tools/rollend_paket_sql.py --runde 15 --pruefen  -> schreibt nichts; Rückgabe 1, wenn eine Datei nicht dem Stand entspricht
 Kein bestehendes Paket wird erzeugt oder verändert (nur die Dateien dieser Runde).
 
@@ -29,6 +30,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 AUS = WURZEL / 'tools/tests/aus'
 sys.path.insert(0, str(WURZEL / 'tools'))
 import regelbezug_sql as R  # noqa: E402
+import rollend_sql as RS  # noqa: E402
 
 ERWARTET_VORHER = (32440, 5756, 2004)   # Aufgaben, Fehlbilder, Regelzuordnungen live am 28.11.2026 (nur Anzeige im Bericht)
 
@@ -93,22 +95,33 @@ end $rende$;
 ZEITGRENZEN = "select set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);\n"
 
 
-def kopf(runde, art, probe, soll_a, soll_f, soll_r):
+def stamm(runde):
+    """Dateistamm: Zahl-Runden rollend<R>, Namens-Runden rollend_<Name> (rollend_sql.NAMENSRUNDEN)."""
+    n = RS.runden_name(runde)
+    return f'rollend{runde}' if n == str(runde) else f'rollend_{n}'
+
+
+def nachtrag_stamm(runde):
+    n = RS.runden_name(runde)
+    return f'rb_nachtrag_r{runde}' if n == str(runde) else f'rb_nachtrag_{n}'
+
+
+def kopf(runde, art, probe, soll_a, soll_f, soll_r, n_einheiten=14):
     probe_t = ('PROBELAUF: macht alles wie das echte Paket und rollt am Ende ABSICHTLICH zurück (Fehlermeldung beginnt mit BERICHT …, endet mit PROBELAUF bestanden); '
                'nichts bleibt in der Datenbank.' if probe else 'EINSPIEL-PAKET: schreibt in die Datenbank (nach der Probe, nur auf ausdrücklichen Satz des Nutzers).')
     if art == 'aufgaben':
-        was = (f'Runde {runde}: {soll_a} Aufgaben (14 Einheiten, form/zaehlt) über schule.aufgaben_einfuegen und {soll_f} Fehlbilder in schule.aufgabe_fehlbild; '
-               f'KEINE Regeln (die kommen mit rb_nachtrag_r{runde}.sql).')
-        reihenfolge = f'1. rollend{runde}_probe.sql  2. rollend{runde}_einspielen.sql  3. rb_nachtrag_r{runde}_probe.sql  4. rb_nachtrag_r{runde}.sql (diese Datei ist Schritt {"1" if probe else "2"}).'
+        was = (f'Runde {RS.runden_name(runde)}: {soll_a} Aufgaben ({n_einheiten} Einheit{"en" if n_einheiten != 1 else ""}, form/zaehlt) über schule.aufgaben_einfuegen und {soll_f} Fehlbilder in schule.aufgabe_fehlbild; '
+               f'KEINE Regeln (die kommen mit {nachtrag_stamm(runde)}.sql).')
+        reihenfolge = f'1. {stamm(runde)}_probe.sql  2. {stamm(runde)}_einspielen.sql  3. {nachtrag_stamm(runde)}_probe.sql  4. {nachtrag_stamm(runde)}.sql (diese Datei ist Schritt {"1" if probe else "2"}).'
         diff = f'+{soll_a} Aufgaben, +{soll_f} Fehlbilder, +0 Regelzuordnungen (fest geprüft)'
         wdh = 'Ein zweiter Lauf bricht ab („Reihenfolge-Nummern des Pakets sind schon belegt“) und ändert nichts.'
     else:
-        was = (f'Runde {runde}: {soll_r} Regel-Kennungen (schule.aufgabe_regel) der {soll_a} schon eingespielten Aufgaben; die {soll_f} Fehlbilder werden NUR LESEND '
+        was = (f'Runde {RS.runden_name(runde)}: {soll_r} Regel-Kennungen (schule.aufgabe_regel) der {soll_a} schon eingespielten Aufgaben; die {soll_f} Fehlbilder werden NUR LESEND '
                f'gegen das Soll verglichen (sie stehen mit dem Aufgaben-Paket schon da; fehlt, zusätzlich oder abweichend = Abbruch).')
-        reihenfolge = f'1. rollend{runde}_probe.sql  2. rollend{runde}_einspielen.sql  3. rb_nachtrag_r{runde}_probe.sql  4. rb_nachtrag_r{runde}.sql (diese Datei ist Schritt {"3" if probe else "4"}).'
+        reihenfolge = f'1. {stamm(runde)}_probe.sql  2. {stamm(runde)}_einspielen.sql  3. {nachtrag_stamm(runde)}_probe.sql  4. {nachtrag_stamm(runde)}.sql (diese Datei ist Schritt {"3" if probe else "4"}).'
         diff = f'+0 Aufgaben, +0 Fehlbilder, +{soll_r} Regelzuordnungen beim Erstlauf (0 bei Wiederholung; ein Teilvorbestand bricht ab)'
         wdh = 'Wiederholbar: ein zweiter Lauf fügt nichts hinzu (0 und 0).'
-    return f"""-- {'Aufgaben-Paket' if art == 'aufgaben' else 'Regel-Nachtrag'} Runde {runde} ({'Probe' if probe else 'Einspielen'}). Erzeugt von tools/rollend_paket_sql.py – nicht von Hand ändern.
+    return f"""-- {'Aufgaben-Paket' if art == 'aufgaben' else 'Regel-Nachtrag'} Runde {RS.runden_name(runde)} ({'Probe' if probe else 'Einspielen'}). Erzeugt von tools/rollend_paket_sql.py – nicht von Hand ändern.
 -- {probe_t}
 -- WAS: {was}
 -- REIHENFOLGE: {reihenfolge}
@@ -116,7 +129,7 @@ def kopf(runde, art, probe, soll_a, soll_f, soll_r):
 --   {'Die Aufgaben der Runde müssen schon eingespielt sein (Schritt 2).' if art != 'aufgaben' else 'Bestand wie am 28.11.2026: 32 440 Aufgaben, 5 756 Fehlbilder, 2 004 Regelzuordnungen – nur ERWARTET, Abweichung steht im Bericht und bricht nicht ab.'}
 -- FEST GEPRÜFT: {diff}. Jede Abweichung = Abbruch, ALLES zurück.
 -- {wdh}
--- LERNPAUSE: nicht nötig. Das Paket ändert keine bestehende Zeile (nur INSERT von Aufgaben/Fehlbildern/Regelzuordnungen), sperrt keine Einheit und setzt keinen Status; Details in inhalte/mathe-profi/rollend-{runde}/einspielen.md.
+-- LERNPAUSE: nicht nötig. Das Paket ändert keine bestehende Zeile (nur INSERT von Aufgaben/Fehlbildern/Regelzuordnungen), sperrt keine Einheit und setzt keinen Status; Details in inhalte/mathe-profi/rollend-{RS.runden_name(runde)}/{'einspielen.md' if RS.runden_name(runde) == str(runde) else 'README.md'}.
 -- AUFRUF: der gesamte Dateiinhalt in EINEM execute (kein psql-Meta, kein eigenes BEGIN/COMMIT).
 """
 
@@ -124,9 +137,21 @@ def kopf(runde, art, probe, soll_a, soll_f, soll_r):
 def bericht_zahlen(runde):
     """(Aufgaben, Fehlbilder, Regeln) der Runde laut Aufgaben-Paket und Nachtrag."""
     roh = erzeugen('tools/rollend_sql.py', '--runden', str(runde), '--sql')
-    m = re.search(r'^-- RB-S Regelbezug: neue Aufgaben rollend-%d: (\d+) Aufgaben, (\d+) Regeln, (\d+) Fehlbilder\.' % runde, roh, re.M)
+    m = re.search(r'^-- RB-S Regelbezug: neue Aufgaben rollend-%s: (\d+) Aufgaben, (\d+) Regeln, (\d+) Fehlbilder\.' % re.escape(RS.runden_name(runde)), roh, re.M)
     assert m and m.group(2) == '0', 'Aufgaben-Paket darf keine Regeln enthalten (REGEL_ERST_IM_NACHTRAG)'
     return roh, int(m.group(1)), int(m.group(3))
+
+
+def nicht_uebernommen(runde):
+    """Fehlbilder, die regelbezug_sql.fehlbilder nicht übernimmt (je Kennung der Grund) – wird beim Bau gemeldet, nicht still geschluckt."""
+    plan, je, fehler, *_ = RS.sammeln(True, (runde,))
+    rep = R.repo_eintraege()
+    out = []
+    for t, rows in je.items():
+        for k, row in rows:
+            _, weg = R.fehlbilder(rep[k], row)
+            out += [f'{k}: {g} ({n})' for g, n in weg.items()]
+    return out
 
 
 def aufgaben_paket(runde, probe):
@@ -139,37 +164,40 @@ def aufgaben_paket(runde, probe):
     teil_b = roh[k:]
     assert not re.search(r'^\s*\\|^\s*(begin|commit|rollback)\s*;', roh, re.M | re.I)
     # zweiter Block (Fehlbilder schreibend): die Probe dieses Blocks gibt es hier nicht (probe = False), die Probe endet nach den Differenzen
-    return (kopf(runde, 'aufgaben', probe, n_a, n_f, 0) + ZEITGRENZEN + vorher_block('rvor') + teil_a + teil_b
-            + nachher_block('rnach', f'Runde {runde} Aufgaben-Paket', n_a, n_f, 0, False) + ende(probe))
+    n_e = len(re.findall(r"^    \(\d+, '[\w.]+', \d+, \d+, \$auf\$", roh[i:j], re.M))
+    return (kopf(runde, 'aufgaben', probe, n_a, n_f, 0, 14 if RS.runden_name(runde) == str(runde) else n_e) + ZEITGRENZEN + vorher_block('rvor') + teil_a + teil_b
+            + nachher_block('rnach', f'Runde {RS.runden_name(runde)} Aufgaben-Paket', n_a, n_f, 0, False) + ende(probe))
 
 
 def nachtrag(runde, probe):
     zeilen, abw, fehlt, z, weg, je_typ = R.sammeln((runde,))
-    if fehlt: raise SystemExit(f'Nachtrag Runde {runde}: Aufgaben nicht im Paket rollend{runde}_einspielen.sql: {fehlt[:3]}')
+    if fehlt: raise SystemExit(f'Nachtrag Runde {runde}: Aufgaben nicht im Paket {stamm(runde)}_einspielen.sql: {fehlt[:3]}')
     n_r = sum(1 for x in zeilen if x['regel'])
     n_f = sum(len(x['fb']) for x in zeilen)
-    b = R.block(zeilen, f'Nachtrag rollend-{runde}', probe=False, fb_lesen=True)
+    b = R.block(zeilen, f'Nachtrag rollend-{RS.runden_name(runde)}', probe=False, fb_lesen=True)
     k = b.index('do $rbnach$')
     return (kopf(runde, 'nachtrag', probe, z['aufgaben'], n_f, n_r) + ZEITGRENZEN + vorher_block('rvor') + b[k:]
-            + nachher_block('rnach', f'Runde {runde} Regel-Nachtrag', 0, 0, n_r, True) + ende(probe))
+            + nachher_block('rnach', f'Runde {RS.runden_name(runde)} Regel-Nachtrag', 0, 0, n_r, True) + ende(probe))
 
 
 def dateien(runde):
     out = []
     for probe in (True, False):
-        out.append((f'rollend{runde}_probe.sql' if probe else f'rollend{runde}_einspielen.sql', aufgaben_paket(runde, probe)))
+        out.append((f'{stamm(runde)}_probe.sql' if probe else f'{stamm(runde)}_einspielen.sql', aufgaben_paket(runde, probe)))
     return out
 
 
 def dateien_nachtrag(runde):
-    return [(f'rb_nachtrag_r{runde}_probe.sql', nachtrag(runde, True)), (f'rb_nachtrag_r{runde}.sql', nachtrag(runde, False))]
+    return [(f'{nachtrag_stamm(runde)}_probe.sql', nachtrag(runde, True)), (f'{nachtrag_stamm(runde)}.sql', nachtrag(runde, False))]
 
 
 def main():
     argv = sys.argv[1:]
     if '--runde' not in argv: sys.exit('--runde N fehlt')
-    runde = int(argv[argv.index('--runde') + 1])
+    w = argv[argv.index('--runde') + 1]
+    runde = RS.NAMENSRUNDEN[w] if w in RS.NAMENSRUNDEN else int(w)   # Zahl oder Name (z. B. formeln = rollend-formeln)
     pruefen = '--pruefen' in argv
+    for z in nicht_uebernommen(runde): print('HINWEIS Fehlbild nicht übernommen:', z, file=sys.stderr)
     alle = []
     for name, text in dateien(runde):
         if not pruefen: (AUS / name).write_text(text, encoding='utf-8')   # der Nachtrag liest rollend<R>_einspielen.sql von der Platte

@@ -83,9 +83,9 @@ def teil1():
     return gruppen, texte, n_fb, n_rg, n_sch
 
 
-def bestand(pg):
+def bestand(pg, einheiten=None):
     k = P.kontext(runde='1a')
-    for s in list(W1_EINHEITEN) + list(EINHEITEN):
+    for s in (einheiten if einheiten is not None else list(W1_EINHEITEN) + list(EINHEITEN)):
         e = k['plan'][s]['id']
         th = json.loads((WURZEL / 'inhalte/themen' / f'{P.basis(s)}.json').read_text(encoding='utf-8'))
         rows = []

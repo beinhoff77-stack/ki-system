@@ -25,6 +25,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
@@ -42,13 +43,19 @@ TRIGGER_SOLL = ('einheit:einheit_schutz', 'aufgabe:aufgabe_schutz', 'aufgabe:auf
 # Einheiten der Welle 2, darum ausdrücklich ihre zwei Einheiten (die Kopfzeile bleibt wie damals, die Pakete byte-gleich).
 WELLEN = {'1': [('1a', ['zahlen.potenzen_basis', 'zahlen.rechengesetze'], True), ('1b', ['gleichungen.bruch'], False), ('2', ['zahlen.natuerlich', 'terme.umformen'], False)],
           '2': [('1a', ['zahlen.ganz', 'geometrie.grundbegriffe', 'geometrie.ortslinien', 'zahlen.teilbarkeit'], False),
-                ('1b', ['terme.bruchterme', 'gleichungen.formeln', 'terme.potenzgesetze_ganzzahlig'], False)]}
+                ('1b', ['terme.bruchterme', 'gleichungen.formeln', 'terme.potenzgesetze_ganzzahlig'], False)],
+          '3': [('1a', ['gleichungen.einfach', 'groessen.einheiten', 'messen.flaechen'], False),
+                ('1b', ['gleichungen.ungleichungen', 'zahlen.intervalle', 'bruch.prozent_grundwert'], False)]}
+# Einheiten, die (noch) nicht in inhalte/mathe-profi/vtest-1/auswahl.json stehen: Eintrag nur im Speicher, Verstehens-Lernziele = Lernziele mit Aufgaben in der
+# Lieferung (die Prüfung ⌈n/2⌉ und „nie RR/VVV“ läuft trotzdem). VORLÄUFIG – der Eintrag gehört in auswahl.json; steht er dort, gilt er (dieser hier wird ignoriert).
+AUSWAHL_NACHTRAG = {'gleichungen.ungleichungen': '1b', 'zahlen.intervalle': '1b', 'bruch.prozent_grundwert': '1b'}
 # Abgrenzung je Welle: Einheiten, Zahl der Aufgaben, ausgeschlossene Kennungen (in den Vorrat gelegt, dürfen nie im Paket stehen)
 WELLE_SOLL = {'1': dict(einheiten=[1, 3, 20, 41, 44], aufgaben=125, ohne=[]),
-              '2': dict(einheiten=[4, 21, 34, 39, 47, 48, 112], aufgaben=135, ohne=[f'VT1A-{i}' for i in range(131, 136)])}
+              '2': dict(einheiten=[4, 21, 34, 39, 47, 48, 112], aufgaben=135, ohne=[f'VT1A-{i}' for i in range(131, 136)]),
+              '3': dict(einheiten=[6, 27, 40, 50, 51, 55], aufgaben=105, ohne=[])}
 # Regel-Kennungen, die (noch) nicht im Katalog inhalte/mathe-profi/regeln-uebersicht/kennungen.json stehen: je Welle die bewusst zugelassenen.
 # Jede andere fehlende Kennung bricht den Bau der Welle ab und wird gemeldet (nie still zugeordnet). Welle 1: rr.ueberschlag geht über das eigene Paket.
-REGEL_OHNE_KATALOG = {'1': set(), '2': set()}
+REGEL_OHNE_KATALOG = {'1': set(), '2': set(), '3': set()}
 # Einheiten ohne max_r in inhalte/plan/rollend-einheiten.json (nie mit Übungs-Runden beliefert): Test-Platz ab 0 + 80000 + 1000·Block. Belegt ist der Platz
 # dann nur, wenn live eine Aufgabe der Einheit reihenfolge ≥ 80000 hat – das Paket prüft „Platz belegt“ und bricht sonst ab.
 OHNE_MAX_R = {'gleichungen.formeln'}
@@ -453,13 +460,17 @@ def quelle_commit(kontexte):
     dateien = [str(p.relative_to(WURZEL)) for k, nur in kontexte for p in sorted(k['ordner'].glob('*.json')) if nur is None or p.stem in nur]
     if any(k['runde'] == '1a' and 'zahlen.rechengesetze' in (nur or []) for k, nur in kontexte): dateien.append(str(KATALOG_QUELLE.relative_to(WURZEL)))
     r = subprocess.run(['git', 'log', '-1', '--format=%H', '--', *dateien], cwd=WURZEL, capture_output=True, text=True)
-    return r.stdout.strip()[:12] or None
+    h = r.stdout.strip()[:12] or None
+    lokal = subprocess.run(['git', 'status', '--porcelain', '--', *dateien], cwd=WURZEL, capture_output=True, text=True).stdout.split('\n')
+    lokal = [z for z in lokal if z.strip()]
+    if lokal: h = f'{h} + {len(lokal)} Datei(en) nicht im Commit (VORLÄUFIG)'
+    return h
 
 
 def welle_daten(nr, argv):
     gruppen, kontexte = [], []
     for runde, nur, _ in WELLEN[nr]:
-        k = P.kontext(**{**P.optionen(argv), 'runde': runde})
+        k = auswahl_nachtragen(P.kontext(**{**P.optionen(argv), 'runde': runde}), {**P.optionen(argv), 'runde': runde})
         kontexte.append((k, nur))
         gruppen += daten(k, nur)
     soll = WELLE_SOLL[nr]
@@ -472,6 +483,29 @@ def welle_daten(nr, argv):
     fehlt = regel_ohne_katalog(gruppen) - REGEL_OHNE_KATALOG[nr]
     if fehlt: raise SystemExit(f'Welle {nr}: Regel-Kennungen nicht im Katalog (melden, nicht anlegen): {sorted(fehlt)}')
     return gruppen, kontexte
+
+
+def auswahl_nachtragen(k, opt):
+    """Fehlende Auswahl-Einträge (AUSWAHL_NACHTRAG) ergänzen, wenn die Lieferung der Einheit im Ordner der Runde liegt: Kontext mit einer ergänzten Kopie der
+    Auswahl-Datei neu lesen (damit auch Bestand und alte Test-Aufgabe der Einheit gelesen werden). Die Datei im Repo bleibt unverändert."""
+    da = {e['schluessel'] for e in k['aw']['einheiten']}
+    neu = []
+    for s, runde in AUSWAHL_NACHTRAG.items():
+        if s in da or runde != k['runde']: continue
+        lz_mit = {x.get('lernkarte') for _, x in k['eintraege'] if x.get('thema') == s}
+        if not lz_mit: continue
+        pe = k['plan'][s]
+        neu.append(dict(runde=runde, schluessel=s, id=pe['id'], verstehen=[l for l in pe['lz'] if l in lz_mit],
+                        begruendung='VORLÄUFIG: Eintrag fehlt in vtest-1/auswahl.json, aus der Lieferung abgeleitet (tools/vtest_sql.py AUSWAHL_NACHTRAG)'))
+    if not neu: return k
+    aw = json.loads(json.dumps(k['aw']))
+    aw['einheiten'] += neu
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / 'auswahl.json'
+        f.write_text(json.dumps(aw, ensure_ascii=False), encoding='utf-8')
+        k2 = P.kontext(**{**opt, 'auswahl_datei': f})
+    k2['nachgetragen'] = [e['schluessel'] for e in neu]
+    return k2
 
 
 def regel_ohne_katalog(gruppen):

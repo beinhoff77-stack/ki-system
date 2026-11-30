@@ -2,7 +2,7 @@
 
 Enthält NUR die Erklärung der Lernkarte (diese und die früheren Etappen) und je Aufgabe Text, Antwortform, Möglichkeiten und Tipp – keine Lösung, keinen Lösungsweg, keine Fehlbilder.
 Auftrag an den Leser: jede Aufgabe lösen und die Antwort nennen; jedes Wort nennen, das nicht in den Erklärungen unten steht; jede zweite Lesart oder fehlende Angabe nennen; prüfen, ob Text oder Tipp die Antwort verraten und ob die Aufgabe zur Karte passt.
-Der Tipp ist in der App erst nach einem Fehlversuch sichtbar; die Aufgabe muss ohne ihn lösbar sein.
+Der Tipp-Knopf steht in der App schon vor der ersten Antwort; die Aufgabe muss ohne Tipp lösbar sein.
 
 ## Erklärung der Lernkarte
 
@@ -96,9 +96,9 @@ Eine Läuferin läuft mit gleichbleibendem Tempo 10 km in 50 Minuten. Wie schnel
 - Tipp: 50 Minuten sind 50/60 Stunden. Danach stellst du v = s : t nach t um.
 
 ### RFO-V032
-Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht: Zeile 1: Aus v = s : t folgt t = s : v. Zeile 2: Also t = 36 : 24 = 1,5 h. Zeile 3: Das sind 1 h 50 min. In welcher Zeile passiert der erste Fehler?
+Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht: Zeile 1: v = s : t, also t = s : v Zeile 2: t = 36 km : 24 km/h = 1,5 h Zeile 3: 1,5 h = 1 h 50 min In welcher Zeile passiert der erste Fehler?
 - Antwortform: genau eine Möglichkeit wählen
   A) In Zeile 1
   B) In Zeile 2
   C) In Zeile 3
-- Tipp: Wie viele Minuten hat eine halbe Stunde?
+- Tipp: Prüfe jede Zeile einzeln. Eine Stunde hat 60 Minuten.

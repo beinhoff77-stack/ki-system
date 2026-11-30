@@ -52,12 +52,12 @@ neu(T, "ein_schritt", "zwei_wege", Z(
     "Lina: n = G : 6 = 72 : 6 = 12. Max: 6 · 12 = 72, also n = 12. Beide Wege ergeben 12 Packungen.",
     [B("72 * 6", "dieselbe Rechnung wie in der Formel gemacht", GLEICH), B("72 - 6", "mal mit minus rückgängig gemacht")], einheit="Packungen"), g="mehrschritt", regel=GR)
 neu(T, "ein_schritt", "fehler_detektiv", FD(
-    f"{OBST} Eli stellt nach k um:",
-    [("k wird in der Formel mit m malgenommen.", True, True),
-     ("Also gilt k = P · m.", False, True),
-     ("Mit P = 12 und m = 3 ist k = 36.", True, F(12) * 3 == 36)],
-    "Was macht ein „mal m“ rückgängig?",
-    "Zeile 1 stimmt. In Zeile 2 hat Eli dieselbe Rechnung noch einmal gemacht. Richtig ist k = P : m, mit den Zahlen k = 12 : 3 = 4 € für 1 kg. Zeile 3 rechnet mit der falschen Formel richtig weiter."), regel=GR)
+    f"{OBST} Eli stellt die Formel nach k um und setzt dann P = 12 und m = 3 ein:",
+    [("P = k · m", True, True),
+     ("k = P · m", False, True),
+     ("k = 12 · 3 = 36", True, F(12) * 3 == 36)],
+    "Mach mit Elis Ergebnis die Probe in der Formel P = k · m.",
+    "Zeile 1 ist die Formel selbst. In Zeile 2 hat Eli dieselbe Rechnung noch einmal gemacht, statt „mal m“ rückgängig zu machen. Richtig ist k = P : m, mit den Zahlen k = 12 : 3 = 4 € für 1 kg. Zeile 3 rechnet mit der falschen Formel richtig weiter."), regel=GR)
 
 # ───────── zwei_schritte ─────────
 neu(T, "zwei_schritte", "lueckenweg", L(
@@ -106,13 +106,13 @@ neu(T, "zwei_schritte", "bruecke", Z(
     [B("3.5", "die Kosten des ersten Auftrags für die Grundgebühr gehalten"), B("(5.5 - 3.5) / (20 - 10)", "den Preis je Seite statt der Grundgebühr angegeben"), B("3.5 / 10", "die Kosten einfach durch die Seitenzahl geteilt")], einheit="€",
     grafik=TAB(["Seiten n", "Kosten K"], ["10", "3,50 €"], ["20", "5,50 €"], ["30", "7,50 €"])), g="darstellung", regel=GR)
 neu(T, "zwei_schritte", "fehler_detektiv", FD(
-    "Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt und rechnet die Strecke aus:",
-    [("Erst teile ich durch 3: 33 : 3 = 11.", False, True),
-     ("Dann ziehe ich die Grundgebühr ab: 11 − 6 = 5.", True, 11 - 6 == 5),
-     ("Also bin ich 5 km gefahren.", True, True)],
+    "Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt, stellt nach s um und setzt K = 33 ein:",
+    [("s = 33 : 3 − 6", F(33, 3) - 6 == 9, True),
+     ("s = 11 − 6", True, F(33, 3) == 11),
+     ("s = 5", True, 11 - 6 == 5)],
     "Mach mit Jules Ergebnis die Probe in der Formel.",
-    "Probe: 6 + 3 · 5 = 21, nicht 33. Die Grundgebühr wurde in der Formel zuletzt addiert, also muss sie zuerst abgezogen werden; Zeile 1 nimmt die Schritte in der falschen Reihenfolge zurück. "
-    "Richtig: 33 − 6 = 27 und 27 : 3 = 9 km. Probe: 6 + 3 · 9 = 33."), regel=GR)
+    "Probe: 6 + 3 · 5 = 21, nicht 33. Schon Zeile 1 ist falsch: Die Grundgebühr wurde in der Formel zuletzt addiert, also muss sie zuerst abgezogen werden: s = (33 − 6) : 3. "
+    "Wer zuerst durch 3 teilt, muss auch die 6 durch 3 teilen: 33 : 3 − 6 : 3 = 11 − 2 = 9. Richtig sind also 9 km. Probe: 6 + 3 · 9 = 33. Zeile 2 und 3 rechnen mit dem Fehler richtig weiter."), regel=GR)
 # ───────── pruefen ─────────
 neu(T, "pruefen", "lueckenweg", L(
     "Für ein Quadrat mit der Seitenlänge a gilt u = 4 · a (u ist der Umfang). Ole prüft die Umstellung a = u − 4. Er erfindet a = 7 cm. Dann ist u = 4 · 7 = ① cm. Die Umstellung liefert ① − 4 = ② cm. Weil das nicht die erfundene Seitenlänge ist, ist die Umstellung falsch.",
@@ -158,11 +158,11 @@ neu(T, "pruefen", "zwei_wege", Z(
     "Bea: 45 · 1/3 = 15 cm. Ali: 45 : 3 = 15 cm. Beide Umstellungen geben dasselbe. Probe: 3 · 15 = 45.",
     [B("45 * 3", "mit 3 malgenommen statt mit einem Drittel", GLEICH), B("45 - 3", "mal mit minus rückgängig gemacht")], einheit="cm"), g="mehrschritt", regel=GR, zweifel=Z_PROBE)
 neu(T, "pruefen", "fehler_detektiv", FD(
-    "Für ein Quadrat gilt u = 4 · a (u ist der Umfang, a die Seitenlänge). Dana prüft die Umstellung a = u : 4:",
-    [("Ich erfinde a = 6 cm.", True, True),
-     ("Dann ist u = 4 · 6 = 24 cm.", True, F(4) * 6 == 24),
-     ("In die Umstellung: 24 : 4 = 8 cm.", False, True),
-     ("8 cm ist nicht 6 cm, also ist die Umstellung falsch.", True, True)],
+    "Für ein Quadrat gilt u = 4 · a (u ist der Umfang, a die Seitenlänge). Dana prüft die Umstellung a = u : 4 mit einer erfundenen Seitenlänge:",
+    [("a = 6 cm", True, True),
+     ("u = 4 · 6 cm = 24 cm", True, F(4) * 6 == 24),
+     ("a = u : 4 = 24 cm : 4 = 8 cm", F(24, 4) == 8, True),
+     ("8 cm ≠ 6 cm, also ist a = u : 4 falsch.", True, True)],
     "Rechne jede Zeile mit den Zahlen nach.",
     "Zeile 1 und 2 stimmen. In Zeile 3 hat Dana falsch geteilt: 24 : 4 = 6. Dann liefert die Umstellung wieder 6 cm, sie ist richtig. Zeile 4 folgt nur aus dem Rechenfehler."), regel=GR, zweifel=Z_PROBE)
 
@@ -212,10 +212,10 @@ neu(T, "einsetzen", "bruecke", Z(
     grafik=TAB(["Zeit t", "Strecke s"], ["2 h", "180 km"], ["3 h", "270 km"])), g="darstellung", regel=GR)
 neu(T, "einsetzen", "fehler_detektiv", FD(
     "Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht:",
-    [("Aus v = s : t folgt t = s : v.", True, True),
-     ("Also t = 36 : 24 = 1,5 h.", True, F(36, 24) == F(3, 2)),
-     ("Das sind 1 h 50 min.", False, True)],
-    "Wie viele Minuten hat eine halbe Stunde?",
+    [("v = s : t, also t = s : v", True, True),
+     ("t = 36 km : 24 km/h = 1,5 h", True, F(36, 24) == F(3, 2)),
+     ("1,5 h = 1 h 50 min", F(3, 2) * 60 == 110, True)],
+    "Prüfe jede Zeile einzeln. Eine Stunde hat 60 Minuten.",
     "Zeile 1 und 2 stimmen: t = 36 km : 24 km/h = 1,5 h. In Zeile 3 hat Finn 0,5 h als 50 Minuten gelesen. Eine halbe Stunde sind 30 Minuten, also 1,5 h = 1 h 30 min = 90 Minuten."), regel=GR)
 # ───────── geometrie ─────────
 neu(T, "geometrie", "lueckenweg", L(
@@ -235,7 +235,7 @@ neu(T, "geometrie", "anwenden", Z(
     "2 · 600 = 1200 = g · 40. g = 1200 : 40 = 30 cm. Probe: 30 · 40 : 2 = 600.",
     [B("600 / 40", "das „: 2“ der Flächenformel vergessen", HALB), B("600 / 40 / 2", "durch 2 geteilt statt mit 2 malgenommen")], einheit="cm"), g="einkleidung", regel=RE)
 neu(T, "geometrie", "umkehren", L(
-    "Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Sandkasten fasst 140 m³ Sand, er ist 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er?",
+    "Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Löschwasserbehälter unter einem Schulhof fasst 140 m³ Wasser, er ist innen 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er innen?",
     "a · b = □ m²; Tiefe c = □ m", [28, 5], ["7 * 4", "140 / {1}"], ["28", "140 / 28"],
     "Fasse zuerst die beiden bekannten Maße zusammen. Welche Rechnung verbindet dann die Grundfläche mit V?",
     "a · b = 7 · 4 = 28 m². Dann V = 28 · c, also c = 140 : 28 = 5 m. Probe: 7 · 4 · 5 = 140.",
@@ -262,8 +262,8 @@ neu(T, "geometrie", "zwei_wege", Z(
     [B("63 / 14", "das „: 2“ der Flächenformel vergessen", HALB), B("63 / 14 / 2", "durch 2 geteilt statt mit 2 malgenommen")], einheit="cm"), g="mehrschritt", regel=RE)
 neu(T, "geometrie", "fehler_detektiv", FD(
     "Greta berechnet die Grundseite eines Dreiecks mit A = 24 cm² und h = 6 cm:",
-    [("Für das Dreieck gilt A = g · h : 2.", True, True),
-     ("Also ist g = A : h = 24 : 6.", False, True),
-     ("Damit ist g = 4 cm.", True, F(24, 6) == 4)],
-    "Was passiert mit dem „: 2“ der Formel beim Umstellen?",
-    "Zeile 1 stimmt. In Zeile 2 fehlt das Rückgängigmachen von „: 2“. Richtig: g = 2 · A : h = 48 : 6 = 8 cm. Probe: 8 · 6 : 2 = 24. Zeile 3 rechnet mit dem Fehler richtig weiter."), regel=RE)
+    [("A = g · h : 2", True, True),
+     ("g = A : h", False, True),
+     ("g = 24 cm² : 6 cm = 4 cm", True, F(24, 6) == 4)],
+    "Mach mit Gretas Ergebnis die Probe in der Flächenformel.",
+    "Zeile 1 ist die Flächenformel. In Zeile 2 fehlt das Rückgängigmachen von „: 2“. Richtig: g = 2 · A : h = 48 : 6 = 8 cm. Probe: 8 · 6 : 2 = 24. Zeile 3 rechnet mit dem Fehler richtig weiter."), regel=RE)

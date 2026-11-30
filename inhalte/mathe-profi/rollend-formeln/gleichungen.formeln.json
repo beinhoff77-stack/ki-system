@@ -391,7 +391,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Eli stellt nach k um: Zeile 1: k wird in der Formel mit m malgenommen. Zeile 2: Also gilt k = P · m. Zeile 3: Mit P = 12 und m = 3 ist k = 36. In welcher Zeile passiert der erste Fehler?"
+     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Eli stellt die Formel nach k um und setzt dann P = 12 und m = 3 ein: Zeile 1: P = k · m Zeile 2: k = P · m Zeile 3: k = 12 · 3 = 36 In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -401,8 +401,8 @@
     "o": {
      "index": 1
     },
-    "h": "Was macht ein „mal m“ rückgängig?",
-    "w": "Zeile 1 stimmt. In Zeile 2 hat Eli dieselbe Rechnung noch einmal gemacht. Richtig ist k = P : m, mit den Zahlen k = 12 : 3 = 4 € für 1 kg. Zeile 3 rechnet mit der falschen Formel richtig weiter."
+    "h": "Mach mit Elis Ergebnis die Probe in der Formel P = k · m.",
+    "w": "Zeile 1 ist die Formel selbst. In Zeile 2 hat Eli dieselbe Rechnung noch einmal gemacht, statt „mal m“ rückgängig zu machen. Richtig ist k = P : m, mit den Zahlen k = 12 : 3 = 4 € für 1 kg. Zeile 3 rechnet mit der falschen Formel richtig weiter."
    }
   },
   {
@@ -839,7 +839,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt und rechnet die Strecke aus: Zeile 1: Erst teile ich durch 3: 33 : 3 = 11. Zeile 2: Dann ziehe ich die Grundgebühr ab: 11 − 6 = 5. Zeile 3: Also bin ich 5 km gefahren. In welcher Zeile passiert der erste Fehler?"
+     "text": "Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt, stellt nach s um und setzt K = 33 ein: Zeile 1: s = 33 : 3 − 6 Zeile 2: s = 11 − 6 Zeile 3: s = 5 In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -850,7 +850,7 @@
      "index": 0
     },
     "h": "Mach mit Jules Ergebnis die Probe in der Formel.",
-    "w": "Probe: 6 + 3 · 5 = 21, nicht 33. Die Grundgebühr wurde in der Formel zuletzt addiert, also muss sie zuerst abgezogen werden; Zeile 1 nimmt die Schritte in der falschen Reihenfolge zurück. Richtig: 33 − 6 = 27 und 27 : 3 = 9 km. Probe: 6 + 3 · 9 = 33."
+    "w": "Probe: 6 + 3 · 5 = 21, nicht 33. Schon Zeile 1 ist falsch: Die Grundgebühr wurde in der Formel zuletzt addiert, also muss sie zuerst abgezogen werden: s = (33 − 6) : 3. Wer zuerst durch 3 teilt, muss auch die 6 durch 3 teilen: 33 : 3 − 6 : 3 = 11 − 2 = 9. Richtig sind also 9 km. Probe: 6 + 3 · 9 = 33. Zeile 2 und 3 rechnen mit dem Fehler richtig weiter."
    }
   },
   {
@@ -1265,7 +1265,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Für ein Quadrat gilt u = 4 · a (u ist der Umfang, a die Seitenlänge). Dana prüft die Umstellung a = u : 4: Zeile 1: Ich erfinde a = 6 cm. Zeile 2: Dann ist u = 4 · 6 = 24 cm. Zeile 3: In die Umstellung: 24 : 4 = 8 cm. Zeile 4: 8 cm ist nicht 6 cm, also ist die Umstellung falsch. In welcher Zeile passiert der erste Fehler?"
+     "text": "Für ein Quadrat gilt u = 4 · a (u ist der Umfang, a die Seitenlänge). Dana prüft die Umstellung a = u : 4 mit einer erfundenen Seitenlänge: Zeile 1: a = 6 cm Zeile 2: u = 4 · 6 cm = 24 cm Zeile 3: a = u : 4 = 24 cm : 4 = 8 cm Zeile 4: 8 cm ≠ 6 cm, also ist a = u : 4 falsch. In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -1717,7 +1717,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht: Zeile 1: Aus v = s : t folgt t = s : v. Zeile 2: Also t = 36 : 24 = 1,5 h. Zeile 3: Das sind 1 h 50 min. In welcher Zeile passiert der erste Fehler?"
+     "text": "Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht: Zeile 1: v = s : t, also t = s : v Zeile 2: t = 36 km : 24 km/h = 1,5 h Zeile 3: 1,5 h = 1 h 50 min In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -1727,7 +1727,7 @@
     "o": {
      "index": 2
     },
-    "h": "Wie viele Minuten hat eine halbe Stunde?",
+    "h": "Prüfe jede Zeile einzeln. Eine Stunde hat 60 Minuten.",
     "w": "Zeile 1 und 2 stimmen: t = 36 km : 24 km/h = 1,5 h. In Zeile 3 hat Finn 0,5 h als 50 Minuten gelesen. Eine halbe Stunde sind 30 Minuten, also 1,5 h = 1 h 30 min = 90 Minuten."
    }
   },
@@ -1914,7 +1914,7 @@
     "g": "umkehr",
     "y": "luecken",
     "f": {
-     "text": "Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Sandkasten fasst 140 m³ Sand, er ist 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er?",
+     "text": "Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Löschwasserbehälter unter einem Schulhof fasst 140 m³ Wasser, er ist innen 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er innen?",
      "schablone": "a · b = □ m²; Tiefe c = □ m",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -2128,7 +2128,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Greta berechnet die Grundseite eines Dreiecks mit A = 24 cm² und h = 6 cm: Zeile 1: Für das Dreieck gilt A = g · h : 2. Zeile 2: Also ist g = A : h = 24 : 6. Zeile 3: Damit ist g = 4 cm. In welcher Zeile passiert der erste Fehler?"
+     "text": "Greta berechnet die Grundseite eines Dreiecks mit A = 24 cm² und h = 6 cm: Zeile 1: A = g · h : 2 Zeile 2: g = A : h Zeile 3: g = 24 cm² : 6 cm = 4 cm In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -2138,8 +2138,8 @@
     "o": {
      "index": 1
     },
-    "h": "Was passiert mit dem „: 2“ der Formel beim Umstellen?",
-    "w": "Zeile 1 stimmt. In Zeile 2 fehlt das Rückgängigmachen von „: 2“. Richtig: g = 2 · A : h = 48 : 6 = 8 cm. Probe: 8 · 6 : 2 = 24. Zeile 3 rechnet mit dem Fehler richtig weiter."
+    "h": "Mach mit Gretas Ergebnis die Probe in der Flächenformel.",
+    "w": "Zeile 1 ist die Flächenformel. In Zeile 2 fehlt das Rückgängigmachen von „: 2“. Richtig: g = 2 · A : h = 48 : 6 = 8 cm. Probe: 8 · 6 : 2 = 24. Zeile 3 rechnet mit dem Fehler richtig weiter."
    }
   }
  ]

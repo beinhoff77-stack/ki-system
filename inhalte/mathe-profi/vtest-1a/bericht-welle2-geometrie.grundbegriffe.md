@@ -35,28 +35,39 @@ Keine Grafik. Jede Figur ist in Worten beschrieben (Radien, Abstände, Seitenlä
 
 | Kennung | Lernziel | Rolle | Schema | 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|
-| VT1A-086 | strecken | Test (St. 3) | nein | ok | bestanden | – |
-| VT1A-087 | strecken | Korrektur (St. 2) | nein | ok | bestanden | – |
-| VT1A-088 | strecken | Korrektur (St. 2) | nein | 1: „geradeaus“ statt „senkrecht“ (kommt erst in `lagebeziehungen`) | bestanden, danach geändert: Erklärsatz zur senkrechten Strecke (zweite Zahl y) ergänzt | – |
-| VT1A-089 | strecken | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
-| VT1A-090 | strecken | Sicherung (St. 3) | nein | 10: Den Ablenker „Bei (2 \| 4), weil man nach rechts zählt“ (richtiges Teilurteil) beim eigenen Durchlesen ersetzt durch „Bei (5 \| 4) oder bei (−5 \| 4)“ | bestanden | – |
-| VT1A-091 | kreis_lage | Test (St. 3) | nein | 10: „Immer eine Sekante“ trifft einen der beiden Fälle; das „immer“ macht die Option falsch | bestanden, danach geändert: „Immer …“-Ablenker umformuliert zu „Eine Sekante/Passante, auf welcher Seite h auch liegt“ | Wie bei VT1A-061: Ablenker, die einen Fall nennen; für eine Aufgabe mit mehreren Antworten halte ich das für zulässig. |
+| VT1A-086 | strecken | Test (St. 3) | nein | ok | bestanden; danach nur die Regel-Kennung geändert (Urteil 1273), Text unverändert | – |
+| VT1A-087 | strecken | Korrektur (St. 2) | nein | ok | bestanden; danach nur die Regel-Kennung geändert (Urteil 1273), Text unverändert | – |
+| VT1A-088 | strecken | Korrektur (St. 2) | nein | 1: „geradeaus“ statt „senkrecht“ (kommt erst in `lagebeziehungen`) | bestanden, danach geändert: Erklärsatz zur senkrechten Strecke (zweite Zahl y) ergänzt; danach nur die Regel-Kennung geändert (Urteil 1273), Text unverändert | – |
+| VT1A-089 | strecken | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden; danach nur die Regel-Kennung geändert (Urteil 1273), Text unverändert | – |
+| VT1A-090 | strecken | Sicherung (St. 3) | nein | 10: Den Ablenker „Bei (2 \| 4), weil man nach rechts zählt“ (richtiges Teilurteil) beim eigenen Durchlesen ersetzt durch „Bei (5 \| 4) oder bei (−5 \| 4)“ | bestanden; danach nur die Regel-Kennung geändert (Urteil 1273), Text unverändert | – |
+| VT1A-091 | kreis_lage | Test (St. 3) | nein | 10: „Immer eine Sekante“ trifft einen der beiden Fälle; das „immer“ macht die Option falsch | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: eigene Prüfung: einziges „weil“ eines Ablenkers entfernt („Wieder eine Tangente, genau wie g“) | Wie bei VT1A-061: Ablenker, die einen Fall nennen; für eine Aufgabe mit mehreren Antworten halte ich das für zulässig. |
 | VT1A-092 | kreis_lage | Korrektur (St. 2) | nein | ok | bestanden, danach geändert: Frage auf „alle möglichen Abstände“ gestellt; teilrichtiger Ablenker „Genau 12 cm“ ersetzt | – |
 | VT1A-093 | kreis_lage | Korrektur (St. 2) | nein | ok | bestanden | Fehlbild 2 („überlappen“) nennt einen Fall, den die Karte in dieser Etappe nicht benennt (nur „berühren“ und „getrennt“). |
 | VT1A-094 | kreis_lage | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; Zahlen zweimal geändert, weil `bauen.py`/`vtest_pruefen.py` „dieselben Zahlen“ wie im Bestand meldeten | bestanden | – |
-| VT1A-095 | kreis_lage | Sicherung (St. 3) | nein | ok | bestanden | – |
-| VT1A-096 | vierecke | Test (St. 3) | nein | 1: „Quadrat ist auch Rechteck“ folgt aus der Tabelle (4 rechte Winkel, Gegenseiten gleich), steht aber nicht wörtlich da | bestanden, danach geändert: Satz „Zur Erinnerung: Ein Rechteck ist ein Viereck mit 4 rechten Winkeln.“ ergänzt (nur das Wort) | – |
-| VT1A-097 | vierecke | Korrektur (St. 2) | nein | ok | bestanden, danach geändert: ersetzt (Drachen nicht in der Erklärung, zu schwer): jetzt Raute oder Quadrat, genauester Name | – |
+| VT1A-095 | kreis_lage | Sicherung (St. 3) | nein | ok | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: eigene Prüfung: „weil“-Begründungen der Ablenker umformuliert (Verteilung denn/weil) | – |
+| VT1A-096 | vierecke | Test (St. 3) | nein | ok | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: Test neu als Zahl-Aufgabe: fünf Vierecke mit Angaben, wie viele sind sicher eine Raute (3); positive Frage, kein Erklärsatz, nur Wörter der Karte | Nah an 097 (beide Raute/Quadrat); 096 fragt nach der fehlenden Eigenschaft, 097 nach dem richtigen Namen. |
+| VT1A-097 | vierecke | Korrektur (St. 2) | nein | ok | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: eigene Prüfung: Kartenwort „genauester Name“ stand nur in der richtigen Option, jetzt auch in einem Ablenker | – |
 | VT1A-098 | vierecke | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-099 | vierecke | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (Bestandsformat, umformuliert) | bestanden, danach geändert: Ablenker „Parallelogramm“ ersetzt durch „Ein Viereck ohne besonderen Namen“ | – |
 | VT1A-100 | vierecke | Sicherung (St. 3) | nein | 1/2: Ablenker „Gegenseiten parallel“ ersetzt durch „Kein rechter Winkel“, weil die Tabelle der Karte „parallel“ bei Raute und Rechteck nicht nennt | bestanden, danach geändert: „Gegenseiten“ und „Nachbarseiten“ entfernt; Optionen nur mit Wörtern der Karte | – |
-| VT1A-101 | verstehen | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-101 | verstehen | Test (St. 3) | nein | ok | bestanden; danach nur die Regel-Kennung geändert (Urteil 1273), Text unverändert | – |
 | VT1A-102 | verstehen | Korrektur (St. 2) | nein | 1: „Quadrat hat zwei Paare paralleler Seiten“ steht nicht in der Tabelle; es ist anschaulich klar | bestanden, danach geändert: ersetzt (Parallelogramm nicht in der Erklärung): Aussage „4 gleich lange Seiten ⇒ rechter Winkel“, Gegenbeispiel Raute | – |
-| VT1A-103 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
-| VT1A-104 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
-| VT1A-105 | verstehen | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-103 | verstehen | Korrektur (St. 2) | nein | ok | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: eigene Prüfung: richtige Option war deutlich die längste; Ablenker verlängert, richtige Option mit „trifft den Kreis nicht“ | – |
+| VT1A-104 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden; danach nur die Regel-Kennung geändert (Urteil 1273), Text unverändert | – |
+| VT1A-105 | verstehen | Sicherung (St. 3) | nein | ok | bestanden; danach nur die Regel-Kennung geändert (Urteil 1273), Text unverändert | – |
 
-Regel-Kennungen wie die Lernkarten (`regelbezug-lernkarten.json`): strecken `rr.plusminus` (steht im Katalog nicht bei dieser Einheit, Hinweis in `bestandsvergleich-welle2.md`), kreis_lage `id.geometrie.abstand`, vierecke und verstehen `id.geometrie.deckungsgleich`. Bei `verstehen` passt die Regel inhaltlich nur zu den Vierecks-Aufgaben. Ich habe sie trotzdem überall vergeben, wie in Welle 1: Jede Aufgabe trägt die Regel ihrer Lernkarte.
+Regel-Kennungen (nach Urteil 1273): nur Regeln, die der Katalog `regeln-uebersicht/kennungen.json` für `geometrie.grundbegriffe` führt (`id.geometrie.winkel`, `id.geometrie.abstand`, `id.geometrie.deckungsgleich`). `tools/vtest_pruefen.py` meldet dort, wo die Lernkarte etwas anderes nennt, nur einen HINWEIS. Zuordnung je Aufgabe:
+
+| Kennung | Regel | Begründung |
+|---|---|---|
+| VT1A-086 bis 090 (strecken) | `id.geometrie.abstand` | Die Länge einer Strecke ist der Abstand ihrer Endpunkte (086 Teilpunkt nach Abständen, 087/088/089 Längen, 090 Punkte mit Abstand 5 auf gleicher Höhe). Die Lernkarte nennt `rr.plusminus`, die Regel steht im Katalog aber nicht bei dieser Einheit. |
+| VT1A-091 bis 095 (kreis_lage) | `id.geometrie.abstand` | wie die Lernkarte: Abstand zum Mittelpunkt gegen Radius |
+| VT1A-096 bis 100 (vierecke) | `id.geometrie.deckungsgleich` | wie die Lernkarte |
+| VT1A-101 | `id.geometrie.abstand` | Abstand 0 zum Mittelpunkt, also Sekante |
+| VT1A-102 | `id.geometrie.deckungsgleich` | Vierecke (Raute, rechter Winkel), wie die Lernkarte |
+| VT1A-103 | `id.geometrie.abstand` | Abstand der Geraden zum Mittelpunkt gegen Radius |
+| VT1A-104 | `id.geometrie.abstand` | Lage zu den Achsen, wie die Lernkarte `koordinaten` (dort `id.geometrie.abstand`) |
+| VT1A-105 | `id.geometrie.winkel` | Winkelarten beim Halbieren eines Winkels |
 
 ## Blindlösung (Vorgabe 20)
 

@@ -291,7 +291,7 @@
      "text": "Eine Zahlengerade beginnt bei −10 und endet bei 10. Alle Abschnitte sind gleich lang, wie viele es sind, ist nicht bekannt. Bei welcher Anzahl von Abschnitten liegt die 0 genau auf einem Strich?"
     },
     "a": [
-     "Bei 2, 4, 6, 8, … Abschnitten",
+     "Bei 2, 4, 6, 8, … Abschnitten, sonst nicht",
      "Bei jeder Anzahl von Abschnitten",
      "Bei 1, 3, 5, 7, … Abschnitten",
      "Bei 10 oder 20 Abschnitten, sonst nicht"
@@ -852,17 +852,17 @@
     },
     {
      "index": 2,
-     "antwort": "Wenn die positive Zahl weiter von 0 weg ist als die negative",
+     "antwort": "Wenn die Zahl über null weiter von 0 weg ist als die negative",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die beiden Zahlen vertauscht; dann führt der Schritt nach rechts über die 0 hinaus: (−3) + 8 = 5"
     },
     {
      "index": 3,
-     "antwort": "Wenn beide Zahlen gleich weit von 0 weg sind",
+     "antwort": "Wenn die Zahl über null kleiner als 10 ist",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Dann heben sie sich auf: (−6) + 6 = 0, das ist nicht negativ"
+     "beschreibung": "Gedacht, eine kleine Zahl reiche nicht bis über die 0; (−3) + 8 = 5 liegt über null"
     }
    ],
    "aufgabe": {
@@ -873,18 +873,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Eine negative Zahl und eine positive Zahl werden addiert. Wann ist das Ergebnis negativ?"
+     "text": "Eine negative Zahl und eine Zahl über null werden addiert. Wann ist das Ergebnis negativ?"
     },
     "a": [
      "Wenn die negative Zahl in der Rechnung vorne steht",
-     "Wenn die negative Zahl weiter von 0 weg ist als die positive",
-     "Wenn die positive Zahl weiter von 0 weg ist als die negative",
-     "Wenn beide Zahlen gleich weit von 0 weg sind"
+     "Wenn die negative Zahl weiter von 0 weg ist als die Zahl über null",
+     "Wenn die Zahl über null weiter von 0 weg ist als die negative",
+     "Wenn die Zahl über null kleiner als 10 ist"
     ],
     "o": {
      "index": 1
     },
-    "w": "Plus eine positive Zahl führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die positive Zahl näher an der 0 liegt. Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die positive Zahl weiter weg, ist das Ergebnis positiv: (−3) + 8 = 5. Sind beide gleich weit weg, kommt 0 heraus."
+    "w": "Plus eine Zahl über null führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die Zahl über null näher an der 0 liegt. Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die Zahl über null weiter weg, liegt das Ergebnis über null: (−3) + 8 = 5. Auf die Größe der Zahl über null allein kommt es nicht an."
    }
   },
   {
@@ -1063,7 +1063,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Tim hat 20 € Schulden, also −20 €. Seine Schwester erlässt ihm 8 € davon. Mit welcher Rechnung erhält man, wie viel Geld Tim jetzt hat?"
+     "text": "Tim hat bei seiner Schwester 20 € Schulden, also −20 €. Sie erlässt ihm 8 € davon. Mit welcher Rechnung erhält man Tims neuen Schuldenstand, mit Minus geschrieben?"
     },
     "a": [
      "(−20) − 8",
@@ -1074,7 +1074,7 @@
     "o": {
      "index": 3
     },
-    "w": "Tim startet bei −20 €. Erlassen heißt: Schulden werden abgezogen, also minus (−8). (−20) − (−8) = (−20) + 8 = −12. Tim hat jetzt noch 12 € Schulden."
+    "w": "Der Schuldenstand startet bei −20 €. Erlassen heißt: Schulden werden abgezogen, also minus (−8). (−20) − (−8) = (−20) + 8 = −12. Der neue Schuldenstand ist −12 €, Tim hat noch 12 € Schulden."
    }
   },
   {
@@ -1396,6 +1396,7 @@
     }
    ],
    "loesung_rechnung": "-13 + 8 - (-9) + (-11)",
+   "runden": 0,
    "aufgabe": {
     "l": "ketten",
     "t": "verbinden",
@@ -1404,14 +1405,14 @@
     "g": "einkleidung",
     "y": "zahl",
     "f": {
-     "text": "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. Ben bekommt 8 Punkte. Dann werden 9 seiner Minuspunkte gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?"
+     "text": "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. In den −13 stecken 9 Minuspunkte, die er in Runde 1 auf einmal bekommen hat. Nun bekommt Ben 8 Punkte. Dann werden die 9 Minuspunkte aus Runde 1 gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie ist sein Punktestand jetzt? Schreibe ihn als Zahl, mit Minus, wenn er unter null liegt."
     },
     "o": {
      "wert": -7,
      "einheit": "Punkte"
     },
     "c": "-13 + 8 - (-9) + (-11)",
-    "w": "Als Rechenkette: −13 + 8 − (−9) + (−11). Gestrichene Minuspunkte werden abgezogen, das wirkt wie plus 9. Neue Minuspunkte sind plus (−11), also minus 11. Plus-Zahlen: 8 + 9 = 17. Minus-Zahlen: 13 + 11 = 24. 17 − 24 = −7. Ben hat jetzt −7 Punkte."
+    "w": "Als Rechenkette: −13 + 8 − (−9) + (−11). Nach den 8 Punkten steht Ben bei −5. Die gestrichenen Minuspunkte aus Runde 1 werden abgezogen, das wirkt wie plus 9. Neue Minuspunkte sind plus (−11), also minus 11. Plus-Zahlen: 8 + 9 = 17. Minus-Zahlen: 13 + 11 = 24. 17 − 24 = −7. Ben hat jetzt −7 Punkte."
    }
   },
   {

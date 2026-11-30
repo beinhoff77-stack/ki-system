@@ -1,7 +1,7 @@
 T = "geometrie.grundbegriffe"
-PM = "rr.plusminus"
 AB = "id.geometrie.abstand"
 DG = "id.geometrie.deckungsgleich"
+WI = "id.geometrie.winkel"
 LP = "M5 2"
 # Welle 2 (30.11.), Kind 1: Verstehens-Aufgaben zu geometrie.grundbegriffe, je Lernziel 1 Test, 2 Korrektur, 2 Sicherung.
 # Gewählt (bericht-welle2-geometrie.grundbegriffe.md): strecken, kreis_lage, vierecke, verstehen (Muster RVRVRVV).
@@ -14,7 +14,7 @@ neu(T, "strecken", "test", "transfer", Z(
     "Ein Teil ist 12 : 3 = 4 Einheiten. C liegt 8 Einheiten rechts von A: −7 + 8 = 1. Probe: Von 1 bis 5 sind es 4, von −7 bis 1 sind es 8.",
     [(-3, "Von B aus doppelt so weit gerechnet: 5 − 8", "5 - 2 * ((5 - (-7)) // 3)"),
      (-1, "Die Mitte genommen: −7 + 12 : 2", "-7 + (5 - (-7)) // 2")]),
-    regel=PM, lehrplan=LP, idee="teilpunkt_ueber_null", bauplan="c", schema=False, alt=None,
+    regel=AB, lehrplan=LP, idee="teilpunkt_ueber_null", bauplan="c", schema=False, alt=None,
     bestand="themen strecken „Die Strecke von A(−5 | 3) bis B(7 | 3) wird in 4 gleich lange Teile geteilt. Welche x-Koordinate hat der erste Teilungspunkt?“",
     unterschied="Dort ist die Zahl der Teile vorgegeben; hier muss man aus „doppelt so weit“ selbst die Teilung in 3 Teile erschließen und vom richtigen Ende aus zählen. Warum kein Schema: Der Text nennt die Teilung nicht.")
 neu(T, "strecken", "korrektur", "umkehr", Z(
@@ -24,7 +24,7 @@ neu(T, "strecken", "korrektur", "umkehr", Z(
     "Addieren darf man nur, wenn die 0 zwischen den Punkten liegt.",
     [(11, "Wie das Kind addiert, obwohl die 0 nicht zwischen den Punkten liegt: 9 + 2", "9 + 2"),
      (-7, "In der falschen Reihenfolge abgezogen: −9 − (−2); eine Länge ist nie kleiner als null", "-9 - (-2)")]),
-    regel=PM, lehrplan=LP, idee="addieren_nur_ueber_null", bauplan="b", schema=False, alt=None,
+    regel=AB, lehrplan=LP, idee="addieren_nur_ueber_null", bauplan="b", schema=False, alt=None,
     bestand="themen strecken „Jemand berechnet die Länge von [AB] mit A(−3 | 2) und B(4 | 2) als 4 − 3 = 1. Was ist falsch?“",
     unterschied="Dort ist der umgekehrte Fehler gezeigt (abziehen statt addieren, die 0 liegt dazwischen); hier wird zu oft addiert, beide Punkte liegen auf derselben Seite. Warum kein Schema: Man muss die Regel der Karte in ihrer anderen Hälfte anwenden und den Fehler erkennen.")
 neu(T, "strecken", "korrektur", "darstellung", Z(
@@ -35,7 +35,7 @@ neu(T, "strecken", "korrektur", "darstellung", Z(
     [(5, "Beide Male die Zahlen ohne Minus abgezogen: (5 − 4) + (6 − 2)", "(5 - 4) + (6 - 2)"),
      (9, "Nur bei [AB] falsch abgezogen: (5 − 4) + (6 + 2)", "(5 - 4) + (6 + 2)"),
      (13, "Nur bei [BC] falsch abgezogen: (5 + 4) + (6 − 2)", "(5 + 4) + (6 - 2)")]),
-    form="bruecke", regel=PM, lehrplan=LP, idee="weg_ueber_beide_achsen", bauplan="d", schema=False, alt=None,
+    form="bruecke", regel=AB, lehrplan=LP, idee="weg_ueber_beide_achsen", bauplan="d", schema=False, alt=None,
     bestand="themen strecken „Eine Ameise läuft von A(−4 | −5) 7 nach rechts, 8 nach oben und 3 nach links. Wie viele Einheiten …?“; „Ein Rechteck hat die Ecken A(−7 | 1), B(2 | 1) …“",
     unterschied="Dort sind die Schritte vorgegeben oder liegen auf einer Seite; hier sind nur Punkte gegeben, und beide Teilstrecken kreuzen eine Achse (einmal x-, einmal y-Richtung). Warum kein Schema: Man muss für beide Richtungen selbst erkennen, ob die 0 dazwischen liegt.")
 neu(T, "strecken", "sicherung", "darstellung", W(
@@ -46,7 +46,7 @@ neu(T, "strecken", "sicherung", "darstellung", W(
      ("[GH] mit G(−3 | −2) und H(4 | −2)", "Gedacht, Strecken unter der x-Achse seien länger; [GH] ist 3 + 4 = 7 lang", 4 - (-3) < 5 - (-6))],
     "[AB]: Die 0 liegt zwischen −6 und 5, also 6 + 5 = 11. [CD]: 12 − 2 = 10. [EF]: beide links von 0, also 9 − 1 = 8. [GH]: 3 + 4 = 7. "
     "Am längsten ist [AB] mit 11 Einheiten.",
-    5 - (-6) == 11 > max(10, 8, 7)), regel=PM, lehrplan=LP, idee="laengen_vergleichen", bauplan="g", schema=True, alt=None,
+    5 - (-6) == 11 > max(10, 8, 7)), regel=AB, lehrplan=LP, idee="laengen_vergleichen", bauplan="g", schema=True, alt=None,
     bestand="themen strecken „Wie lang ist [AB] mit A(−6 | −4) und B(8 | −4) (in Einheiten)?“ (viele mit anderen Zahlen)",
     unterschied="Vier Längen wie im Bestand ausrechnen und vergleichen. Weil Ausrechnen der direkte Weg ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "strecken", "sicherung", "transfer", W(
@@ -57,7 +57,7 @@ neu(T, "strecken", "sicherung", "transfer", W(
      ("Bei (−3 | 9) oder bei (−3 | −1)", "Nach oben und unten gezählt statt auf gleicher Höhe zu bleiben", 4 + 5 == 9 and 4 - 5 == -1)],
     "Auf gleicher Höhe heißt: Die zweite Zahl bleibt 4. 5 Einheiten nach rechts: −3 + 5 = 2, also (2 | 4). "
     "5 Einheiten nach links: −3 − 5 = −8, also (−8 | 4). Beide Punkte sind möglich.",
-    {x for x in range(-20, 20) if abs(x - (-3)) == 5} == {2, -8}), form="viele_antworten", regel=PM, lehrplan=LP, idee="zwei_lagen_auf_gleicher_hoehe", bauplan="e", schema=False, alt=None,
+    {x for x in range(-20, 20) if abs(x - (-3)) == 5} == {2, -8}), form="viele_antworten", regel=AB, lehrplan=LP, idee="zwei_lagen_auf_gleicher_hoehe", bauplan="e", schema=False, alt=None,
     bestand="themen strecken „Auf der senkrechten Linie durch P(1 | −5) liegen zwei Punkte, die von P den Abstand 4 haben. Welche y-Koordinaten …?“; rollend-1 „Die Strecke [EF] ist waagrecht und 7 Einheiten lang. E(−2 | 4), und F liegt rechts von E …“",
     unterschied="Dort ist die Richtung vorgegeben (rechts von E) oder es wird senkrecht gezählt; hier ist die Richtung offen, und die Ablenker prüfen beide Richtungen, das Minus und die Bedeutung von „gleicher Höhe“. Warum kein Schema: Gefragt sind alle Lagen; die Optionen sind Punkte, nicht ausgerechnete Längen.")
 # ═════════ kreis_lage ═════════
@@ -66,7 +66,7 @@ neu(T, "kreis_lage", "test", "verknuepfen", W(
     "Eine Sekante oder eine Passante, je nach Seite",
     [("Eine Sekante, auf welcher Seite h auch liegt", "Nur an die Seite von M gedacht: Dort ist h 5 − 3 = 2 cm von M entfernt; auf der anderen Seite sind es 5 + 3 = 8 cm", 5 + 3 > 5),
      ("Eine Passante, auf welcher Seite h auch liegt", "Nur an die Seite weg von M gedacht: Dort ist h 5 + 3 = 8 cm von M entfernt; auf der Seite von M nur 5 − 3 = 2 cm", 5 - 3 < 5),
-     ("Wieder eine Tangente, weil h parallel zu g ist", "Gedacht, parallel verschoben bleibe eine Tangente; h hat aber einen anderen Abstand zu M als g", 5 - 3 != 5 and 5 + 3 != 5)],
+     ("Wieder eine Tangente, genau wie g", "Gedacht, parallel verschoben bleibe eine Tangente; h hat aber einen anderen Abstand zu M als g", 5 - 3 != 5 and 5 + 3 != 5)],
     "g ist eine Tangente, also ist g genau 5 cm von M entfernt. h ist 3 cm von g entfernt, entweder auf der Seite von M oder auf der anderen Seite. "
     "Auf der Seite von M ist h 5 − 3 = 2 cm von M entfernt, weniger als der Radius: eine Sekante. Auf der anderen Seite ist h 5 + 3 = 8 cm entfernt, mehr als der Radius: eine Passante.",
     5 - 3 < 5 < 5 + 3), form="viele_antworten", regel=AB, lehrplan=LP, idee="tangente_parallel_verschieben", bauplan="e", schema=False, alt=None,
@@ -107,31 +107,31 @@ neu(T, "kreis_lage", "sicherung", "begruenden", W(
     "Zwei Kreise haben denselben Mittelpunkt M, der eine den Radius 2 cm, der andere den Radius 5 cm. Eine Gerade hat von M den Abstand 3 cm. Was ist die Gerade für die beiden Kreise?",
     "Für den kleinen Kreis eine Passante, für den großen eine Sekante",
     [("Eine Sekante für den kleinen, eine Passante für den großen Kreis", "Die Regel umgedreht: Bei 3 cm Abstand ist der kleine Kreis (2 cm) zu klein zum Schneiden", 3 > 2 and 3 < 5),
-     ("Für beide Kreise eine Sekante, weil 3 cm wenig ist", "Nicht mit jedem Radius einzeln verglichen; 3 cm ist mehr als 2 cm", 3 > 2),
-     ("Für den großen Kreis eine Tangente, weil 3 cm der Unterschied der Radien ist", "Mit dem Unterschied der Radien verglichen statt mit dem Radius; der große Kreis hat 5 cm", 5 - 2 == 3 != 5)],
+     ("Für beide Kreise eine Sekante, denn 3 cm sind wenig", "Nicht mit jedem Radius einzeln verglichen; 3 cm ist mehr als 2 cm", 3 > 2),
+     ("Für den großen Kreis eine Tangente: 3 cm sind der Unterschied der Radien", "Mit dem Unterschied der Radien verglichen statt mit dem Radius; der große Kreis hat 5 cm", 5 - 2 == 3 != 5)],
     "Vergleiche den Abstand 3 cm mit jedem Radius. Beim kleinen Kreis ist 3 cm größer als 2 cm: Die Gerade verfehlt ihn, sie ist eine Passante. "
     "Beim großen Kreis ist 3 cm kleiner als 5 cm: Die Gerade schneidet ihn zweimal, sie ist eine Sekante.",
     3 > 2 and 3 < 5), regel=AB, lehrplan=LP, idee="ein_abstand_zwei_radien", bauplan="g", schema=False, alt=None,
     bestand="themen kreis_lage „Ein Kreis hat den Radius 2 cm. Eine Gerade hat vom Mittelpunkt den Abstand 1 cm. Was ist die Gerade?“",
     unterschied="Dort ein Kreis und eine Gerade; hier eine Gerade für zwei Kreise mit verschiedenen Radien, mit den Verwechslungen Richtung der Regel und Unterschied der Radien. Warum kein Schema: Kein Bestandsformat mit zwei Kreisen um denselben Mittelpunkt.")
 # ═════════ vierecke ═════════
-neu(T, "vierecke", "test", "begruenden", W(
-    "Zur Erinnerung: Ein Rechteck ist ein Viereck mit 4 rechten Winkeln. Ein Kind sagt: „Mein Viereck ist eine Raute. Also ist es kein Rechteck.“ Wann hat das Kind recht?",
-    "Es hat recht, wenn seine Raute kein Quadrat ist.",
-    [("Es hat immer recht: Eine Raute ist kein Rechteck.", "Übersehen, dass ein Quadrat eine Raute und zugleich ein Rechteck ist", None),
-     ("Es hat nie recht: Jede Raute ist auch ein Rechteck.", "Gedacht, vier gleich lange Seiten genügten für ein Rechteck; ein Rechteck braucht 4 rechte Winkel", None),
-     ("Wenn seine Raute 4 rechte Winkel hat, hat es recht.", "Die Bedingung umgedreht: Mit 4 rechten Winkeln ist die Raute ein Quadrat und damit ein Rechteck", None)],
-    "Eine Raute hat 4 gleich lange Seiten. Ein Rechteck braucht 4 rechte Winkel. Hat die Raute 4 rechte Winkel, ist sie ein Quadrat, und ein Quadrat ist auch ein Rechteck. "
-    "Hat die Raute keine rechten Winkel, ist sie kein Rechteck. Das Kind hat also genau dann recht, wenn seine Raute kein Quadrat ist.",
-    True), regel=DG, lehrplan=LP, idee="raute_rechteck_ueberschneiden", bauplan="f", schema=False, alt=None,
-    bestand="themen vierecke „Stimmt die Aussage? Jede Raute ist ein Quadrat.“; „Stimmt die Aussage? Jedes Quadrat ist eine Raute.“",
-    unterschied="Dort wird eine einzelne „jede“-Aussage geprüft; hier muss man die Bedingung finden, unter der ein Schluss gilt (Quadrat als gemeinsamer Fall von Raute und Rechteck). Warum kein Schema: Kein Bestandsformat; man muss zwei Namen zugleich bedenken.")
+neu(T, "vierecke", "test", "begruenden", Z(
+    "Von fünf Vierecken weißt du Folgendes. A: alle Seiten 4 cm, 4 rechte Winkel. B: alle Seiten 4 cm, kein rechter Winkel. C: alle Seiten 4 cm, über die Winkel weißt du nichts. D: Seiten 4 cm, 6 cm, 4 cm, 6 cm, 4 rechte Winkel. E: 4 rechte Winkel, über die Seiten weißt du nichts. Wie viele dieser Vierecke sind sicher eine Raute?",
+    3, "3", lambda: sum(1 for seiten_gleich in (True, True, True, False, None) if seiten_gleich is True),
+    "Eine Raute hat 4 gleich lange Seiten, auf die Winkel kommt es nicht an. A, B und C haben 4 gleich lange Seiten, sie sind sicher Rauten. A ist dazu ein Quadrat, und ein Quadrat ist auch eine Raute. "
+    "D hat verschieden lange Seiten. Bei E weißt du nichts über die Seiten, E ist also nicht sicher eine Raute. Es sind 3.",
+    [(2, "A nicht gezählt, weil es ein Quadrat ist; ein Quadrat ist aber auch eine Raute", "3 - 1"),
+     (1, "Nur B gezählt: gedacht, eine Raute dürfe keinen rechten Winkel haben, und bei C fehle die Angabe", "1"),
+     (4, "Auch E gezählt, obwohl über seine Seiten nichts bekannt ist", "3 + 1")], platz_halten=True),
+    regel=DG, lehrplan=LP, idee="sicher_raute_zaehlen", bauplan="f", schema=False, alt=None,
+    bestand="themen vierecke (Fehlerbild) „Ein Quadrat ist keine Raute ist falsch“; „Stimmt die Aussage? Jedes Quadrat ist eine Raute.“",
+    unterschied="Dort ein Viereck oder eine Aussage; hier fünf Vierecke mit vollständigen, fehlenden und widersprechenden Angaben, und gefragt ist, welche sicher Rauten sind (Quadrat zählt mit, fehlende Angabe zählt nicht). Warum kein Schema: Kein Bestandsformat; man muss „sicher“ von „vielleicht“ trennen. Ersetzt zwei frühere Fassungen (Urteil 1273, Blindlesung: Antwort stand fast wörtlich auf der Karte).")
 neu(T, "vierecke", "korrektur", "darstellung", W(
     "Ein Viereck hat 4 gleich lange Seiten und 4 rechte Winkel. Ein Kind nennt es Raute, ein anderes Kind nennt es Quadrat. Welche Antwort stimmt?",
     "Beide haben recht, Quadrat ist aber der genaueste Name.",
     [("Recht hat allein das Kind mit Quadrat: Eine Raute hat keine rechten Winkel.", "Gedacht, eine Raute dürfe keinen rechten Winkel haben; die Raute braucht nur 4 gleich lange Seiten", None),
      ("Recht hat allein das Kind mit Raute: Gleiche Seiten machen eine Raute.", "Die rechten Winkel übersehen; mit ihnen ist der genaueste Name Quadrat", None),
-     ("Keines hat recht: Mit 4 rechten Winkeln ist es ein Rechteck.", "Die gleich langen Seiten übersehen; ein Rechteck ist es auch, aber Quadrat ist genauer", None)],
+     ("Keines hat recht: Der genaueste Name ist Rechteck, wegen der 4 rechten Winkel.", "Die gleich langen Seiten übersehen; ein Rechteck ist es auch, aber Quadrat ist genauer", None)],
     "Eine Raute hat 4 gleich lange Seiten, das trifft zu. Ein Quadrat hat 4 gleich lange Seiten und 4 rechte Winkel, das trifft auch zu. "
     "Also ist das Viereck eine Raute und ein Quadrat. Der genaueste Name ist Quadrat, weil er mehr über das Viereck sagt.",
     True), regel=DG, lehrplan=LP, idee="quadrat_ist_auch_raute", bauplan="b", schema=False, alt=None,
@@ -179,7 +179,7 @@ neu(T, "verstehen", "test", "begruenden", W(
      ("Sie stimmt nur, wenn die Gerade waagrecht ist.", "Gedacht, die Richtung der Geraden zähle; es zählt nur der Abstand zum Mittelpunkt", None)],
     "Geht die Gerade durch den Mittelpunkt, ist ihr Abstand zum Mittelpunkt 0. Der Radius ist größer als 0. "
     "Abstand kleiner als Radius heißt Sekante. Das gilt für jeden Kreis und jede Richtung der Geraden, die Aussage stimmt also immer.",
-    True), regel=DG, lehrplan=LP, idee="abstand_null_sekante", bauplan="a", schema=False, alt=None,
+    True), regel=AB, lehrplan=LP, idee="abstand_null_sekante", bauplan="a", schema=False, alt=None,
     bestand="themen verstehen „Stimmt die Aussage? Eine Tangente schneidet den Kreis in zwei Punkten.“; „Stimmt die Aussage? Eine Gerade mit Abstand 2 cm vom Mittelpunkt eines Kreises mit r = 2 cm ist eine Sekante.“",
     unterschied="Dort wird mit bestimmten Zahlen geprüft; hier gilt die Aussage für alle Kreise, und man muss den Abstand 0 selbst erkennen und begründen, warum kein Gegenbeispiel möglich ist. Warum kein Schema: Kein Maß gegeben, die Begründung ist der Kern.")
 neu(T, "verstehen", "korrektur", "umkehr", W(
@@ -195,13 +195,13 @@ neu(T, "verstehen", "korrektur", "umkehr", W(
     unterschied="Dort andere Aussagen; hier „4 gleich lange Seiten ⇒ rechter Winkel“, und zwei Ablenker erfüllen die Voraussetzung gar nicht (kein Gegenbeispiel). Warum kein Schema: Man muss Voraussetzung und Folgerung getrennt prüfen. Ersetzt die erste Fassung mit „Parallelogramm“ (Wort nicht in der Erklärung).")
 neu(T, "verstehen", "korrektur", "umkehr", W(
     "Lea zeichnet drei Kreise mit verschiedenen Radien und zu jedem eine Gerade mit 2 cm Abstand vom Mittelpunkt. Jedes Mal ist es eine Sekante. Lea sagt: „Eine Gerade mit 2 cm Abstand vom Mittelpunkt ist immer eine Sekante.“ Welche Antwort stimmt?",
-    "Sie irrt sich: Bei einem Radius von 1 cm ist die Gerade eine Passante.",
-    [("Sie hat recht: Drei passende Beispiele genügen.", "Gedacht, Beispiele beweisen eine „immer“-Aussage", None),
-     ("Das stimmt, weil 2 cm ein sehr kleiner Abstand ist.", "Nicht mit dem Radius verglichen; ob 2 cm klein ist, hängt vom Radius ab", 2 > 1),
-     ("Man kann es nicht wissen: Es gibt unendlich viele Kreise.", "Nicht gesehen, dass ein einziges Gegenbeispiel genügt", 2 > 1)],
+    "Sie irrt sich: Bei einem Radius von 1 cm trifft die Gerade den Kreis nicht, sie ist eine Passante.",
+    [("Sie hat recht: Drei passende Beispiele mit verschiedenen Radien genügen.", "Gedacht, Beispiele beweisen eine „immer“-Aussage", None),
+     ("Das stimmt: 2 cm sind ein sehr kleiner Abstand vom Mittelpunkt.", "Nicht mit dem Radius verglichen; ob 2 cm klein ist, hängt vom Radius ab", 2 > 1),
+     ("Man kann es nicht wissen: Es gibt unendlich viele Kreise mit verschiedenen Radien.", "Nicht gesehen, dass ein einziges Gegenbeispiel genügt", 2 > 1)],
     "Ob die Gerade eine Sekante ist, hängt vom Radius ab: Der Abstand muss kleiner sein als der Radius. Bei einem Kreis mit 1 cm Radius ist 2 cm mehr als der Radius, die Gerade ist eine Passante. "
     "Dieses eine Gegenbeispiel widerlegt Leas Aussage. Ihre drei Beispiele hatten wohl alle einen Radius über 2 cm.",
-    2 > 1), regel=DG, lehrplan=LP, idee="beispiele_reichen_nicht", bauplan="b", schema=False, alt=None,
+    2 > 1), regel=AB, lehrplan=LP, idee="beispiele_reichen_nicht", bauplan="b", schema=False, alt=None,
     bestand="themen verstehen (Erklärung) „Eine immer-Aussage mit einem passenden Beispiel beweisen wollen reicht nicht“; rollend-4 „Kim prüft die Aussage … Zeile 1 …“",
     unterschied="Dort im Zeilenformat oder an Vierecken; hier an Kreis und Gerade, und gefragt ist, was aus Leas Beispielen folgt. Warum kein Schema: Gefragt ist das Urteil über den Beweis.")
 neu(T, "verstehen", "sicherung", "darstellung", W(
@@ -212,7 +212,7 @@ neu(T, "verstehen", "sicherung", "darstellung", W(
      ("S(−2 | −4)", "S liegt unter der x-Achse, aber links von der y-Achse; für ihn sagt die Aussage nichts", None)],
     "Ein Gegenbeispiel muss rechts von der y-Achse liegen (erste Zahl größer als 0) und nicht über der x-Achse (zweite Zahl nicht größer als 0). "
     "Nur P(4 | −2) erfüllt beides: 4 nach rechts, 2 nach unten.",
-    True), regel=DG, lehrplan=LP, idee="punkt_als_gegenbeispiel", bauplan="d", schema=True, alt=None,
+    True), regel=AB, lehrplan=LP, idee="punkt_als_gegenbeispiel", bauplan="d", schema=True, alt=None,
     bestand="rollend-12 „Mia behauptet: Jeder Punkt mit negativer x-Koordinate liegt unter der x-Achse. In der Tabelle stehen sechs Punkte …“; themen verstehen „Stimmt die Aussage? Der Punkt (6 | −7) liegt unter der x-Achse.“",
     unterschied="Ähnlich zu rollend-12 (andere Aussage, vier Punkte statt Tabelle). Weil jeder Punkt nur eingesetzt wird, zähle ich sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "verstehen", "sicherung", "begruenden", W(
@@ -223,6 +223,6 @@ neu(T, "verstehen", "sicherung", "begruenden", W(
      ("Sie stimmt nicht: Ein Gegenbeispiel ist 200°.", "200° ist überstumpf, nicht stumpf; für ihn sagt die Aussage nichts", 200 > 180)],
     "Ein stumpfer Winkel ist größer als 90° und kleiner als 180°. Seine Hälfte ist größer als 45° und kleiner als 90°, also spitz. "
     "Das gilt für jeden stumpfen Winkel, zum Beispiel 170° : 2 = 85°. 200° ist kein stumpfer Winkel und darum kein Gegenbeispiel.",
-    all(w / 2 < 90 for w in range(91, 180))), regel=DG, lehrplan=LP, idee="winkel_halbieren", bauplan="f", schema=False, alt=None,
+    all(w / 2 < 90 for w in range(91, 180))), regel=WI, lehrplan=LP, idee="winkel_halbieren", bauplan="f", schema=False, alt=None,
     bestand="themen verstehen „Stimmt die Aussage? Ein Winkel von 96° ist spitz.“; „Stimmt die Aussage? Ein Winkel von 220° ist stumpf.“",
     unterschied="Dort wird ein einzelner Winkel eingeordnet; hier gilt eine Aussage für alle stumpfen Winkel, und ein Ablenker nennt ein Gegenbeispiel, das die Voraussetzung nicht erfüllt. Warum kein Schema: Kein Winkel gegeben, die Grenzen 90° und 180° müssen halbiert werden.")

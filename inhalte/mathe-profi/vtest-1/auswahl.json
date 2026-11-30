@@ -275,10 +275,10 @@
       "verstehen": [
         "teiler",
         "endziffer",
-        "neunerregel",
+        "quersumme",
         "primzahl"
       ],
-      "begruendung": "⌈7/2⌉ = 4 (rollend-einheiten zählt die Vertiefung neunerregel mit), Muster VRVRVVR (lz: teiler, vielfache, endziffer, quersumme, neunerregel, primzahl, primfaktoren): teiler (Teilerpaare, gleiches Paar zählt einmal, rückwärts), endziffer (nur die letzte Ziffer; 2 und 5 zusammen), neunerregel (durch 3 heißt nicht durch 9, fehlende Ziffer), primzahl (1 ist keine, ungerade ist nicht prim, Produkt zweier Primzahlen). vielfache, quersumme, primfaktoren bleiben Rechnen."
+      "begruendung": "⌈7/2⌉ = 4 (rollend-einheiten zählt die Vertiefung neunerregel mit; sie bekommt keinen Test, Urteil 1273), Muster VRVVRVR (lz: teiler, vielfache, endziffer, quersumme, neunerregel, primzahl, primfaktoren): teiler (Teilerpaare, gleiches Paar zählt einmal, rückwärts), endziffer (nur die letzte Ziffer; 2 und 5 zusammen), quersumme (Regel nur für 3, Ziffern vertauschen, fehlende Ziffer), primzahl (1 ist keine, ungerade ist nicht prim, Produkt zweier Primzahlen). vielfache, neunerregel, primfaktoren ohne Verstehens-Test."
     },
     {
       "runde": "1b",

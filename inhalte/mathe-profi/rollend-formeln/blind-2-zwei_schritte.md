@@ -46,18 +46,18 @@ In einem Fitnessstudio zahlt man einmal 30 € Aufnahmegebühr und dann 25 € f
 - Tipp: Gehe rückwärts: Was kam zuletzt dazu?
 
 ### RFO-V012
-Eine Kerze ist anfangs 24 cm hoch und brennt jede Stunde gleichmäßig 1,5 cm ab. Für ihre Höhe gilt H = 24 − 1,5 · t: H in cm, t in Stunden. Nach wie vielen Stunden ist die Kerze noch 7,5 cm hoch?
-- Antwortform: eine Zahl in h
-- Tipp: Welcher Teil der Kerze ist abgebrannt? Teile ihn dann durch das, was in einer Stunde abbrennt.
+Eine Pflanze ist 12 cm hoch und wächst jede Woche gleichmäßig 1,5 cm. Für ihre Höhe gilt H = 12 + 1,5 · t: H in cm, t in Wochen. Nach wie vielen Wochen ist die Pflanze 28,5 cm hoch?
+- Antwortform: eine Zahl in Wochen
+- Tipp: Wie viel ist die Pflanze gewachsen? Und wie oft passt das Wachstum einer Woche hinein?
 
 ### RFO-V013
-Die Formel K = G + p · s soll nach s umgestellt werden. In welcher Reihenfolge geht man vor?
+Für ein Taxi gilt K = 5 + 2,5 · s (K in €, s in km). Can hat für eine Fahrt 30 € bezahlt. Mit welcher Rechnung bekommt er die gefahrene Strecke?
 - Antwortform: genau eine Möglichkeit wählen
-  A) Erst G abziehen, dann durch p teilen.
-  B) Erst durch p teilen, dann G abziehen.
-  C) Erst G addieren, dann mit p malnehmen.
-  D) Erst mit p malnehmen, dann G abziehen.
-- Tipp: Rückwärts: Was in der Formel zuletzt gerechnet wird, machst du zuerst rückgängig.
+  A) (30 − 5) : 2,5
+  B) 30 : 2,5 − 5
+  C) (30 + 5) · 2,5
+  D) 30 · 2,5 − 5
+- Tipp: Was wurde in der Formel zuletzt gerechnet?
 
 ### RFO-V014
 In einem Kopierladen gilt K = G + p · n: K sind die Kosten in €, G eine Grundgebühr, p der Preis je Seite und n die Zahl der Seiten. Die Tabelle zeigt drei Aufträge. Wie hoch ist die Grundgebühr G?
@@ -72,14 +72,14 @@ In einem Kopierladen gilt K = G + p · n: K sind die Kosten in €, G eine Grund
 - Tipp: Von 10 auf 20 Seiten steigen die Kosten um wie viel? Daraus folgt der Preis je Seite.
 
 ### RFO-V015
-Ein Taxi berechnet eine Grundgebühr G und für jeden Kilometer den Preis p, also K = G + p · s (K in €, s in km). Eine Fahrt über 6 km kostet 16 €, eine Fahrt über 10 km kostet 24 €. Wie hoch ist der Preis p für einen Kilometer, und wie hoch ist die Grundgebühr G?
-- Antwortform: Lücken (ganze Zahlen) – p = □ €; G = □ €
-- Tipp: Vergleiche die beiden Fahrten: Um wie viel sind Strecke und Preis größer? Danach rechnest du bei einer Fahrt rückwärts.
+Ein Taxi kostet 2 € für jeden Kilometer und dazu eine Grundgebühr G, also K = G + 2 · s (K in €, s in km). Eine Fahrt über 7 km kostete 19 €. Wie hoch ist die Grundgebühr? Und wie weit kommt man mit diesem Taxi für 29 €?
+- Antwortform: Lücken (ganze Zahlen) – G = □ €; Strecke für 29 €: □ km
+- Tipp: Für die Grundgebühr stellst du die Formel nach G um. Für die Strecke gehst du danach rückwärts vor.
 
 ### RFO-V016
-Für ein Taxi gilt K = 4 + 2 · s (K in €, s in km). Jule hat 20 € bezahlt und rechnet die Strecke aus: Zeile 1: Erst teile ich durch 2: 20 : 2 = 10. Zeile 2: Dann ziehe ich die Grundgebühr ab: 10 − 4 = 6. Zeile 3: Also bin ich 6 km gefahren. In welcher Zeile passiert der erste Fehler?
+Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt und rechnet die Strecke aus: Zeile 1: Erst teile ich durch 3: 33 : 3 = 11. Zeile 2: Dann ziehe ich die Grundgebühr ab: 11 − 6 = 5. Zeile 3: Also bin ich 5 km gefahren. In welcher Zeile passiert der erste Fehler?
 - Antwortform: genau eine Möglichkeit wählen
   A) In Zeile 1
   B) In Zeile 2
   C) In Zeile 3
-- Tipp: Was kam in der Formel zuletzt dazu? Das muss zuerst weg.
+- Tipp: Mach mit Jules Ergebnis die Probe in der Formel.

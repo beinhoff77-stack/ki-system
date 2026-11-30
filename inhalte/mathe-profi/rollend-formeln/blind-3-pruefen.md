@@ -56,18 +56,18 @@ Für einen Handytarif gilt K = 9 + 0,1 · m: K sind die Kosten in €, m die tel
 - Tipp: Rechne zuerst K für 50 Minuten aus und setze dann K in Bens Umstellung ein.
 
 ### RFO-V020
-Fünf gleiche Kugeln kosten zusammen P Euro, eine Kugel kostet n Euro: P = 5 · n. Ein Kind stellt falsch um und schreibt n = P − 8. Für genau einen Preis n passt eine Probe trotzdem. Für welchen?
+Sechs gleiche Kugeln kosten zusammen P Euro, eine Kugel kostet n Euro: P = 6 · n. Ein Kind stellt falsch um und schreibt n = P − 6. Es prüft mit n = 4. Welchen Wert liefert seine Umstellung?
 - Antwortform: eine Zahl in €
-- Tipp: Setze P = 5 · n in die falsche Umstellung ein. Wann kommt wieder n heraus?
+- Tipp: Rechne zuerst P für n = 4 aus und setze P dann in die Umstellung des Kindes ein.
 
 ### RFO-V021
-An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia hat falsch nach m umgestellt: m = k : P. Sie macht die Probe mit vier Zahlenpaaren. Bei welchem Paar passt ihre falsche Umstellung zufällig?
+An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia prüft vier Umstellungen nach m mit k = 3 und m = 2, also P = 6. Welche Umstellung liefert bei dieser Probe wieder m = 2?
 - Antwortform: genau eine Möglichkeit wählen
-  A) k = 2 und m = 4
-  B) k = 3 und m = 3
-  C) k = 5 und m = 2
-  D) k = 4 und m = 1
-- Tipp: Rechne für jedes Paar zuerst P = k · m aus und setze dann in Mias Umstellung ein.
+  A) m = k : P
+  B) m = P − k
+  C) m = P · k
+  D) m = P : k
+- Tipp: Setze P = 6 und k = 3 in jede Umstellung ein.
 
 ### RFO-V022
 Für ein gleichseitiges Dreieck mit der Seitenlänge a gilt u = 3 · a (u ist der Umfang). Ali stellt nach a um und schreibt a = u : 3. Bea schreibt a = u · 1/3. Beide Umstellungen sind richtig. Berechne a für u = 45 cm mit Beas Umstellung.
@@ -75,9 +75,9 @@ Für ein gleichseitiges Dreieck mit der Seitenlänge a gilt u = 3 · a (u ist de
 - Tipp: Ein Drittel von etwas nehmen ist dasselbe wie durch 3 teilen.
 
 ### RFO-V023
-Für ein Taxi gilt K = 3,5 + 2,5 · s (K in €, s in km). Pia stellt um und schreibt s = (K − 2,5) : 3,5; sie hat die beiden Zahlen vertauscht. Für genau eine Strecke s passt eine Probe trotzdem. Für welche?
-- Antwortform: eine Zahl in km
-- Tipp: Setze K = 3,5 + 2,5 · s in Pias Umstellung ein und überlege, wann wieder s herauskommt.
+Für ein Taxi gilt K = 2 + 4 · s (K in €, s in km). Pia stellt nach s um und schreibt s = (K − 4) : 2; sie hat die beiden Zahlen vertauscht. Sie prüft mit s = 5. Welche Kosten K gehören zu s = 5, und welchen Wert liefert Pias Umstellung für dieses K?
+- Antwortform: Lücken (ganze Zahlen) – K = □ €; Pias Umstellung liefert s = □
+- Tipp: Rechne zuerst mit der Ausgangsformel, dann mit Pias Umstellung.
 
 ### RFO-V024
 Für ein Quadrat gilt u = 4 · a (u ist der Umfang, a die Seitenlänge). Dana prüft die Umstellung a = u : 4: Zeile 1: Ich erfinde a = 6 cm. Zeile 2: Dann ist u = 4 · 6 = 24 cm. Zeile 3: In die Umstellung: 24 : 4 = 8 cm. Zeile 4: 8 cm ist nicht 6 cm, also ist die Umstellung falsch. In welcher Zeile passiert der erste Fehler?

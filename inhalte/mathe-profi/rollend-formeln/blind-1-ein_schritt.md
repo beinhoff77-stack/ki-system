@@ -47,7 +47,7 @@ Bei welcher Formel teilt man beim Umstellen nach x durch 5?
   B) y = x + 5
   C) y = 5 · x
   D) y = x − 5
-- Tipp: Durch 5 teilt man, wenn man ein „mal 5“ rückgängig machen muss.
+- Tipp: Überlege bei jeder Formel, was mit x gerechnet wird.
 
 ### RFO-V006
 In eine Packung passen 6 Eier. Für G Eier in n vollen Packungen gilt G = 6 · n. Lina stellt zuerst nach n um und rechnet dann. Max setzt G = 72 ein und überlegt, welche Zahl mal 6 die 72 ergibt. Wie viele Packungen braucht man für 72 Eier?

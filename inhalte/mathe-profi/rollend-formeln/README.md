@@ -45,47 +45,47 @@ Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verf
 
 ## Tabelle je Aufgabe (Vorgabe 19)
 
-„✓“: Punkte 1–17 von Hand durchgesehen (Wörter, Variable eingeführt, Sachlage möglich, Zahlenbereich, Modell vollständig, Antwort nicht in Text oder Tipp – letzteres auch vom Werkzeug geprüft, eine richtige Möglichkeit, Fehlbilder als Rechnung). Blindlösung: steht aus (Eingabe `blind-<n>-<etappe>.md`).
+„✓“: Punkte 1–17 von Hand durchgesehen (Wörter, Variable eingeführt, Sachlage möglich, Zahlenbereich, Modell vollständig, Antwort nicht in Text oder Tipp – letzteres auch vom Werkzeug geprüft, eine richtige Möglichkeit, Fehlbilder als Rechnung). Blindlösung: 1. Lauf 39 von 40 wie Soll (Abweichung V021); nach den Befunden geändert: V005, V012, V013, V015, V016, V020, V021, V023, V029, V032, V036, V037 (Lauf für diese steht aus). V014 geprüft und belassen.
 
 | Kennung | Etappe | Form | Stufe | Antwort | Soll | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|---|
-| RFO-V001 | ein_schritt | lueckenweg | 1 | luecken | [7, 14] | ✓ | steht aus | – |
-| RFO-V002 | ein_schritt | anwenden | 1 | zahl | 9 | ✓ | steht aus | – |
-| RFO-V003 | ein_schritt | anwenden | 2 | zahl | 8 | ✓ | steht aus | – |
-| RFO-V004 | ein_schritt | umkehren | 2 | zahl | 13 | ✓ | steht aus | – |
-| RFO-V005 | ein_schritt | verfahren_waehlen | 2 | auswahl | y = 5 · x | ✓ | steht aus | leicht; die Auswahl prüft nur die Umkehrrechnung von „mal“ |
-| RFO-V006 | ein_schritt | zwei_wege | 2 | zahl | 12 | ✓ | steht aus | – |
-| RFO-V007 | ein_schritt | umkehren | 3 | zahl | 16.6 | ✓ | steht aus | – |
-| RFO-V008 | ein_schritt | fehler_detektiv | 3 | auswahl | In Zeile 2 | ✓ | steht aus | – |
-| RFO-V009 | zwei_schritte | lueckenweg | 1 | luecken | [16, 8] | ✓ | steht aus | – |
-| RFO-V010 | zwei_schritte | anwenden | 1 | zahl | 5 | ✓ | steht aus | – |
-| RFO-V011 | zwei_schritte | anwenden | 2 | zahl | 10 | ✓ | steht aus | – |
-| RFO-V012 | zwei_schritte | umkehren | 2 | zahl | 11 | ✓ | steht aus | – |
-| RFO-V013 | zwei_schritte | verfahren_waehlen | 2 | auswahl | Erst G abziehen, dann durch p teilen. | ✓ | steht aus | – |
-| RFO-V014 | zwei_schritte | bruecke | 2 | zahl | 1.5 | ✓ | steht aus | Tabelle als Grafik (in der App dargestellt); Grundgebühr aus zwei Zeilen erschließen |
-| RFO-V015 | zwei_schritte | umkehren | 3 | luecken | [2, 4] | ✓ | steht aus | zwei Fahrten vergleichen (Steigung) – über die Karte hinaus, als Stufe 3 |
-| RFO-V016 | zwei_schritte | fehler_detektiv | 3 | auswahl | In Zeile 1 | ✓ | steht aus | – |
-| RFO-V017 | pruefen | lueckenweg | 1 | luecken | [28, 24] | ✓ | steht aus | – |
-| RFO-V018 | pruefen | anwenden | 1 | zahl | 30 | ✓ | steht aus | reines Einsetzen (Stufe 1) als Vorstufe der Probe |
-| RFO-V019 | pruefen | anwenden | 2 | zahl | 131 | ✓ | steht aus | – |
-| RFO-V020 | pruefen | umkehren | 2 | zahl | 2 | ✓ | steht aus | – |
-| RFO-V021 | pruefen | verfahren_waehlen | 2 | auswahl | k = 4 und m = 1 | ✓ | steht aus | geändert vor der Blindlösung (Koordination): Frage jetzt „bei welchem Paar passt die falsche Umstellung zufällig?“; nur die richtige Möglichkeit hat m = 1, die drei Ablenker zeigen den Fehler |
-| RFO-V022 | pruefen | zwei_wege | 2 | zahl | 15 | ✓ | steht aus | zwei Wege mit gleichwertiger Rechnung (: 3 und · 1/3); prüft das Erkennen der Gleichwertigkeit nur schwach |
-| RFO-V023 | pruefen | umkehren | 3 | zahl | 1 | ✓ | steht aus | Lösung 1 – gewollt, zeigt die Kartenregel „keine 1 für die Probe“ |
-| RFO-V024 | pruefen | fehler_detektiv | 3 | auswahl | In Zeile 3 | ✓ | steht aus | – |
-| RFO-V025 | einsetzen | lueckenweg | 1 | luecken | [4, 240] | ✓ | steht aus | – |
-| RFO-V026 | einsetzen | anwenden | 1 | zahl | 315 | ✓ | steht aus | – |
-| RFO-V027 | einsetzen | anwenden | 2 | zahl | 105 | ✓ | steht aus | – |
-| RFO-V028 | einsetzen | umkehren | 2 | zahl | 14.4 | ✓ | steht aus | – |
-| RFO-V029 | einsetzen | verfahren_waehlen | 2 | auswahl | 45 km : 18 km/h | ✓ | steht aus | – |
-| RFO-V030 | einsetzen | bruecke | 2 | zahl | 4.5 | ✓ | steht aus | Tabelle als Grafik |
-| RFO-V031 | einsetzen | umkehren | 3 | luecken | [12, 105] | ✓ | steht aus | – |
-| RFO-V032 | einsetzen | fehler_detektiv | 3 | auswahl | In Zeile 1 | ✓ | steht aus | – |
-| RFO-V033 | geometrie | lueckenweg | 1 | luecken | [70, 7] | ✓ | steht aus | – |
-| RFO-V034 | geometrie | anwenden | 1 | zahl | 7 | ✓ | steht aus | – |
-| RFO-V035 | geometrie | anwenden | 2 | zahl | 30 | ✓ | steht aus | – |
-| RFO-V036 | geometrie | umkehren | 2 | zahl | 3 | ✓ | steht aus | Quaderformel steht als Erinnerungssatz im Text (nicht auf der Karte) |
-| RFO-V037 | geometrie | verfahren_waehlen | 2 | auswahl | h = 2 · A : g | ✓ | steht aus | – |
-| RFO-V038 | geometrie | zwei_wege | 2 | zahl | 9 | ✓ | steht aus | – |
-| RFO-V039 | geometrie | umkehren | 3 | luecken | [36, 6] | ✓ | steht aus | – |
-| RFO-V040 | geometrie | fehler_detektiv | 3 | auswahl | In Zeile 2 | ✓ | steht aus | – |
+| RFO-V001 | ein_schritt | lueckenweg | 1 | luecken | [7, 14] | ✓ | bestanden (1. Lauf) | – |
+| RFO-V002 | ein_schritt | anwenden | 1 | zahl | 9 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V003 | ein_schritt | anwenden | 2 | zahl | 8 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V004 | ein_schritt | umkehren | 2 | zahl | 13 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V005 | ein_schritt | verfahren_waehlen | 2 | auswahl | y = 5 · x | ✓ | bestanden (1. Lauf), danach geändert: Tipp war die Wahl selbst → Denkanstoß | leicht; die Auswahl prüft nur die Umkehrrechnung von „mal“ |
+| RFO-V006 | ein_schritt | zwei_wege | 2 | zahl | 12 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V007 | ein_schritt | umkehren | 3 | zahl | 16.6 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V008 | ein_schritt | fehler_detektiv | 3 | auswahl | In Zeile 2 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V009 | zwei_schritte | lueckenweg | 1 | luecken | [16, 8] | ✓ | bestanden (1. Lauf) | – |
+| RFO-V010 | zwei_schritte | anwenden | 1 | zahl | 5 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V011 | zwei_schritte | anwenden | 2 | zahl | 10 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V012 | zwei_schritte | umkehren | 2 | zahl | 11 | ✓ | bestanden (1. Lauf), danach geändert: Minus vor dem Produkt (Karte zeigt nur Plus) → Pflanze H = 12 + 1,5 · t | – |
+| RFO-V013 | zwei_schritte | verfahren_waehlen | 2 | auswahl | (30 − 5) : 2,5 | ✓ | bestanden (1. Lauf), danach geändert: Möglichkeiten klangen wie die Karte → Rechnungen an einer Fahrt (5 € + 2,5 €/km, 30 €) | – |
+| RFO-V014 | zwei_schritte | bruecke | 2 | zahl | 1.5 | ✓ | bestanden (1. Lauf) | Tabelle als Grafik (in der App dargestellt); Grundgebühr aus zwei Zeilen erschließen |
+| RFO-V015 | zwei_schritte | umkehren | 3 | luecken | [5, 12] | ✓ | bestanden (1. Lauf), danach geändert: zwei Unbekannte aus zwei Fahrten (nicht von der Karte) → Grundgebühr aus einer Fahrt, dann Strecke rückwärts [5; 12] | zwei Fahrten vergleichen (Steigung) – über die Karte hinaus, als Stufe 3 |
+| RFO-V016 | zwei_schritte | fehler_detektiv | 3 | auswahl | In Zeile 1 | ✓ | bestanden (1. Lauf), danach geändert: Zahlen des Kartenbeispiels und Tipp mit der Lösung → 6 € + 3 €/km, 33 €; Tipp „Probe machen“ | – |
+| RFO-V017 | pruefen | lueckenweg | 1 | luecken | [28, 24] | ✓ | bestanden (1. Lauf) | – |
+| RFO-V018 | pruefen | anwenden | 1 | zahl | 30 | ✓ | bestanden (1. Lauf) | reines Einsetzen (Stufe 1) als Vorstufe der Probe |
+| RFO-V019 | pruefen | anwenden | 2 | zahl | 131 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V020 | pruefen | umkehren | 2 | zahl | 18 | ✓ | bestanden (1. Lauf), danach geändert: brauchte 5n − 8 = n → Probe mit n = 4 einer falschen Umstellung (Soll 18) | – |
+| RFO-V021 | pruefen | verfahren_waehlen | 2 | auswahl | m = P : k | ✓ | 1. Lauf abweichend, geändert: ABWEICHUNG (Leser: „k = 3 und m = 2“) → neu: vier Umstellungen mit P = 6, k = 3 prüfen, keine 0/1 in den Möglichkeiten (Soll „m = P : k“) | – |
+| RFO-V022 | pruefen | zwei_wege | 2 | zahl | 15 | ✓ | bestanden (1. Lauf) | zwei Wege mit gleichwertiger Rechnung (: 3 und · 1/3); prüft das Erkennen der Gleichwertigkeit nur schwach |
+| RFO-V023 | pruefen | umkehren | 3 | luecken | [22, 9] | ✓ | bestanden (1. Lauf), danach geändert: brauchte 1 + 2,5s = 3,5s, Antwort 1 → Probe mit s = 5 der vertauschten Umstellung [22; 9] | Lösung 1 – gewollt, zeigt die Kartenregel „keine 1 für die Probe“ |
+| RFO-V024 | pruefen | fehler_detektiv | 3 | auswahl | In Zeile 3 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V025 | einsetzen | lueckenweg | 1 | luecken | [4, 240] | ✓ | bestanden (1. Lauf) | – |
+| RFO-V026 | einsetzen | anwenden | 1 | zahl | 315 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V027 | einsetzen | anwenden | 2 | zahl | 105 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V028 | einsetzen | umkehren | 2 | zahl | 14.4 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V029 | einsetzen | verfahren_waehlen | 2 | auswahl | 63 km : 14 km/h | ✓ | bestanden (1. Lauf), danach geändert: Kartenbeispiel 45 km / 18 km/h und Tipp mit der Lösung → 63 km / 14 km/h, Tipp „Einheit prüfen“ | – |
+| RFO-V030 | einsetzen | bruecke | 2 | zahl | 4.5 | ✓ | bestanden (1. Lauf) | Tabelle als Grafik |
+| RFO-V031 | einsetzen | umkehren | 3 | luecken | [12, 105] | ✓ | bestanden (1. Lauf) | – |
+| RFO-V032 | einsetzen | fehler_detektiv | 3 | auswahl | In Zeile 3 | ✓ | bestanden (1. Lauf), danach geändert: Kartenfehler t = v : s → Fehler beim Umrechnen 1,5 h = 1 h 50 min (Fehlerzeile 3) | – |
+| RFO-V033 | geometrie | lueckenweg | 1 | luecken | [70, 7] | ✓ | bestanden (1. Lauf) | – |
+| RFO-V034 | geometrie | anwenden | 1 | zahl | 7 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V035 | geometrie | anwenden | 2 | zahl | 30 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V036 | geometrie | umkehren | 2 | luecken | [28, 5] | ✓ | bestanden (1. Lauf), danach geändert: drei Faktoren ohne Anbahnung → Lücken: erst a · b, dann c [28; 5] | Quaderformel steht als Erinnerungssatz im Text (nicht auf der Karte) |
+| RFO-V037 | geometrie | verfahren_waehlen | 2 | auswahl | 2 · 18 : 4 | ✓ | bestanden (1. Lauf), danach geändert: Formeln wie die Karte → Rechnungen an einem Dreieck (18 cm², 4 cm) | – |
+| RFO-V038 | geometrie | zwei_wege | 2 | zahl | 9 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V039 | geometrie | umkehren | 3 | luecken | [36, 6] | ✓ | bestanden (1. Lauf) | – |
+| RFO-V040 | geometrie | fehler_detektiv | 3 | auswahl | In Zeile 2 | ✓ | bestanden (1. Lauf) | – |

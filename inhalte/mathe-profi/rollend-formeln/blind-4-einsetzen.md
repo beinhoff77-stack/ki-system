@@ -71,13 +71,13 @@ Für den Preis von Käse gilt P = k · m: P Preis in €, k Preis für 1 kg in �
 - Tipp: Bestimme zuerst k aus den ersten Angaben, dann setze k und die neue Menge ein.
 
 ### RFO-V029
-Gesucht ist die Zeit für 45 km bei 18 km/h. Welche Rechnung ergibt eine Zeit?
+Gesucht ist die Zeit für 63 km bei gleichbleibend 14 km/h. Welche Rechnung ergibt eine Zeit?
 - Antwortform: genau eine Möglichkeit wählen
-  A) 18 km/h : 45 km
-  B) 45 km : 18 km/h
-  C) 45 km · 18 km/h
-  D) 45 km − 18 km/h
-- Tipp: km geteilt durch km/h ergibt h.
+  A) 14 km/h : 63 km
+  B) 63 km : 14 km/h
+  C) 63 km · 14 km/h
+  D) 63 km − 14 km/h
+- Tipp: Prüfe bei jeder Rechnung, welche Einheit herauskommt.
 
 ### RFO-V030
 Die Tabelle zeigt Zeit und Strecke eines Zuges, der mit gleichbleibender Geschwindigkeit fährt. Wie viele Stunden braucht der Zug für 405 km?
@@ -96,9 +96,9 @@ Eine Läuferin läuft mit gleichbleibendem Tempo 10 km in 50 Minuten. Wie schnel
 - Tipp: 50 Minuten sind 50/60 Stunden. Danach stellst du v = s : t nach t um.
 
 ### RFO-V032
-Finn will wissen, wie lange er für 36 km mit 24 km/h braucht: Zeile 1: Aus v = s : t folgt t = v : s. Zeile 2: Also t = 24 : 36 = 2/3 h. Zeile 3: Das sind 40 Minuten. In welcher Zeile passiert der erste Fehler?
+Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht: Zeile 1: Aus v = s : t folgt t = s : v. Zeile 2: Also t = 36 : 24 = 1,5 h. Zeile 3: Das sind 1 h 50 min. In welcher Zeile passiert der erste Fehler?
 - Antwortform: genau eine Möglichkeit wählen
   A) In Zeile 1
   B) In Zeile 2
   C) In Zeile 3
-- Tipp: Prüfe mit den Einheiten: Was ergibt km/h geteilt durch km?
+- Tipp: Wie viele Minuten hat eine halbe Stunde?

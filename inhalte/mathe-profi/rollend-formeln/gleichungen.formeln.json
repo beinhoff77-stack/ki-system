@@ -264,7 +264,7 @@
     "o": {
      "index": 2
     },
-    "h": "Durch 5 teilt man, wenn man ein „mal 5“ rückgängig machen muss.",
+    "h": "Überlege bei jeder Formel, was mit x gerechnet wird.",
     "w": "Die Umkehrrechnung von „mal 5“ ist „durch 5 teilen“. Nur in y = 5 · x wird x mit 5 malgenommen: x = y : 5. Bei y = x : 5 ist x = 5 · y, bei y = x + 5 ist x = y − 5, bei y = x − 5 ist x = y + 5."
    }
   },
@@ -578,16 +578,16 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": 5,
+     "antwort": 19,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Resthöhe statt des abgebrannten Teils durch 1,5 geteilt"
+     "beschreibung": "die ganze Höhe statt des Zuwachses durch 1,5 geteilt"
     },
     {
-     "antwort": 21,
+     "antwort": 27,
      "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
      "regel_des_fehlbilds": "rr.gegenrechnung",
-     "beschreibung": "die Resthöhe addiert statt abgezogen"
+     "beschreibung": "die Anfangshöhe addiert statt abgezogen"
     },
     {
      "antwort": 16.5,
@@ -604,15 +604,15 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Eine Kerze ist anfangs 24 cm hoch und brennt jede Stunde gleichmäßig 1,5 cm ab. Für ihre Höhe gilt H = 24 − 1,5 · t: H in cm, t in Stunden. Nach wie vielen Stunden ist die Kerze noch 7,5 cm hoch?"
+     "text": "Eine Pflanze ist 12 cm hoch und wächst jede Woche gleichmäßig 1,5 cm. Für ihre Höhe gilt H = 12 + 1,5 · t: H in cm, t in Wochen. Nach wie vielen Wochen ist die Pflanze 28,5 cm hoch?"
     },
     "o": {
      "wert": 11,
-     "einheit": "h"
+     "einheit": "Wochen"
     },
-    "c": "(24 - 7.5) / 1.5",
-    "h": "Welcher Teil der Kerze ist abgebrannt? Teile ihn dann durch das, was in einer Stunde abbrennt.",
-    "w": "Abgebrannt sind 24 − 7,5 = 16,5 cm. 16,5 : 1,5 = 11 Stunden. Umgestellt: t = (24 − H) : 1,5. Probe: 24 − 1,5 · 11 = 7,5."
+    "c": "(28.5 - 12) / 1.5",
+    "h": "Wie viel ist die Pflanze gewachsen? Und wie oft passt das Wachstum einer Woche hinein?",
+    "w": "Gewachsen ist sie 28,5 − 12 = 16,5 cm. 16,5 : 1,5 = 11 Wochen. Umgestellt: t = (H − 12) : 1,5. Probe: 12 + 1,5 · 11 = 28,5."
    }
   },
   {
@@ -629,24 +629,24 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Erst durch p teilen, dann G abziehen.",
+     "antwort": "30 : 2,5 − 5",
      "fehlbild": "fb.gegenrechnung.reihenfolge_nicht_umgekehrt",
      "regel_des_fehlbilds": "rr.gegenrechnung",
-     "beschreibung": "die Reihenfolge nicht umgekehrt; G kam zuletzt dazu und muss zuerst weg"
+     "beschreibung": "die Schritte in derselben statt in umgekehrter Reihenfolge zurückgenommen; das ergibt 7 statt 10"
     },
     {
      "index": 2,
-     "antwort": "Erst G addieren, dann mit p malnehmen.",
+     "antwort": "(30 + 5) · 2,5",
      "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
      "regel_des_fehlbilds": "rr.gegenrechnung",
      "beschreibung": "dieselben Rechnungen wie in der Formel gemacht statt der Umkehrrechnungen"
     },
     {
      "index": 3,
-     "antwort": "Erst mit p malnehmen, dann G abziehen.",
+     "antwort": "30 · 2,5 − 5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mal statt geteilt und die Reihenfolge nicht umgekehrt"
+     "beschreibung": "mal statt geteilt gerechnet"
     }
    ],
    "aufgabe": {
@@ -657,19 +657,19 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Die Formel K = G + p · s soll nach s umgestellt werden. In welcher Reihenfolge geht man vor?"
+     "text": "Für ein Taxi gilt K = 5 + 2,5 · s (K in €, s in km). Can hat für eine Fahrt 30 € bezahlt. Mit welcher Rechnung bekommt er die gefahrene Strecke?"
     },
     "a": [
-     "Erst G abziehen, dann durch p teilen.",
-     "Erst durch p teilen, dann G abziehen.",
-     "Erst G addieren, dann mit p malnehmen.",
-     "Erst mit p malnehmen, dann G abziehen."
+     "(30 − 5) : 2,5",
+     "30 : 2,5 − 5",
+     "(30 + 5) · 2,5",
+     "30 · 2,5 − 5"
     ],
     "o": {
      "index": 0
     },
-    "h": "Rückwärts: Was in der Formel zuletzt gerechnet wird, machst du zuerst rückgängig.",
-    "w": "In K = G + p · s wird s zuerst mit p malgenommen, zuletzt wird G addiert. Rückwärts: erst G abziehen (K − G = p · s), dann durch p teilen: s = (K − G) : p."
+    "h": "Was wurde in der Formel zuletzt gerechnet?",
+    "w": "In K = 5 + 2,5 · s wird s zuerst mit 2,5 malgenommen, zuletzt kommen 5 € dazu. Rückwärts: erst 5 abziehen, dann durch 2,5 teilen: (30 − 5) : 2,5 = 10 km. Probe: 5 + 2,5 · 10 = 30. Die anderen Rechnungen ergeben 7, 87,5 und 70."
    }
   },
   {
@@ -757,24 +757,31 @@
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 2.4,
+     "antwort": 17,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den Preis der zweiten Fahrt durch ihre Strecke geteilt und die Grundgebühr übersehen"
+     "beschreibung": "nur den Preis für einen Kilometer abgezogen statt den für alle 7 km"
+    },
+    {
+     "luecke": 1,
+     "antwort": 12,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 7 km statt der Kosten für 7 km abgezogen"
     },
     {
      "luecke": 2,
-     "antwort": 10,
+     "antwort": 14.5,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die km-Zahl statt der Kosten für die km abgezogen: 16 − 6"
+     "beschreibung": "die Grundgebühr nicht abgezogen"
     },
     {
      "luecke": 2,
-     "antwort": 8,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Mehrpreis der längeren Fahrt als Grundgebühr genommen"
+     "antwort": 9.5,
+     "fehlbild": "fb.gegenrechnung.reihenfolge_nicht_umgekehrt",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "erst durch 2 geteilt, dann die Grundgebühr abgezogen"
     }
    ],
    "aufgabe": {
@@ -785,22 +792,22 @@
     "g": "rueckwaerts",
     "y": "luecken",
     "f": {
-     "text": "Ein Taxi berechnet eine Grundgebühr G und für jeden Kilometer den Preis p, also K = G + p · s (K in €, s in km). Eine Fahrt über 6 km kostet 16 €, eine Fahrt über 10 km kostet 24 €. Wie hoch ist der Preis p für einen Kilometer, und wie hoch ist die Grundgebühr G?",
-     "schablone": "p = □ €; G = □ €",
+     "text": "Ein Taxi kostet 2 € für jeden Kilometer und dazu eine Grundgebühr G, also K = G + 2 · s (K in €, s in km). Eine Fahrt über 7 km kostete 19 €. Wie hoch ist die Grundgebühr? Und wie weit kommt man mit diesem Taxi für 29 €?",
+     "schablone": "G = □ €; Strecke für 29 €: □ km",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      2,
-      4
+      5,
+      12
      ]
     },
     "c": [
-     "(24 - 16) / (10 - 6)",
-     "16 - 6 * ((24 - 16) / (10 - 6))"
+     "19 - 2 * 7",
+     "(29 - (19 - 2 * 7)) / 2"
     ],
-    "h": "Vergleiche die beiden Fahrten: Um wie viel sind Strecke und Preis größer? Danach rechnest du bei einer Fahrt rückwärts.",
-    "w": "Die längere Fahrt ist 4 km länger und kostet 8 € mehr, also p = 8 : 4 = 2 €. Bei 6 km: 16 = G + 2 · 6, also G = 16 − 12 = 4 €. Probe mit 10 km: 4 + 20 = 24."
+    "h": "Für die Grundgebühr stellst du die Formel nach G um. Für die Strecke gehst du danach rückwärts vor.",
+    "w": "Nach G umgestellt: G = K − 2 · s = 19 − 14 = 5 €. Für 29 €: erst die Grundgebühr abziehen, 29 − 5 = 24, dann durch 2 teilen: s = 12 km. Probe: 5 + 2 · 12 = 29."
    }
   },
   {
@@ -838,7 +845,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Für ein Taxi gilt K = 4 + 2 · s (K in €, s in km). Jule hat 20 € bezahlt und rechnet die Strecke aus: Zeile 1: Erst teile ich durch 2: 20 : 2 = 10. Zeile 2: Dann ziehe ich die Grundgebühr ab: 10 − 4 = 6. Zeile 3: Also bin ich 6 km gefahren. In welcher Zeile passiert der erste Fehler?"
+     "text": "Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt und rechnet die Strecke aus: Zeile 1: Erst teile ich durch 3: 33 : 3 = 11. Zeile 2: Dann ziehe ich die Grundgebühr ab: 11 − 6 = 5. Zeile 3: Also bin ich 5 km gefahren. In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -848,8 +855,8 @@
     "o": {
      "index": 0
     },
-    "h": "Was kam in der Formel zuletzt dazu? Das muss zuerst weg.",
-    "w": "Die Grundgebühr wurde in der Formel zuletzt addiert, also muss sie zuerst abgezogen werden. Zeile 1 nimmt die Schritte in der falschen Reihenfolge zurück. Richtig: 20 − 4 = 16 und 16 : 2 = 8 km. Probe: 4 + 2 · 8 = 20."
+    "h": "Mach mit Jules Ergebnis die Probe in der Formel.",
+    "w": "Probe: 6 + 3 · 5 = 21, nicht 33. Die Grundgebühr wurde in der Formel zuletzt addiert, also muss sie zuerst abgezogen werden; Zeile 1 nimmt die Schritte in der falschen Reihenfolge zurück. Richtig: 33 − 6 = 27 und 27 : 3 = 9 km. Probe: 6 + 3 · 9 = 33."
    }
   },
   {
@@ -1017,16 +1024,22 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": 8,
+     "antwort": 4,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die 8 aus der falschen Umstellung genommen"
+     "beschreibung": "geglaubt, die Probe müsse 4 ergeben, ohne die Umstellung des Kindes zu rechnen"
     },
     {
-     "antwort": 10,
+     "antwort": 24,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den Gesamtpreis P statt des Preises einer Kugel angegeben"
+     "beschreibung": "nur P ausgerechnet und nicht in die Umstellung eingesetzt"
+    },
+    {
+     "antwort": 30,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Umkehrrechnung von minus falsch angewandt: 24 + 6"
     }
    ],
    "aufgabe": {
@@ -1037,15 +1050,15 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Fünf gleiche Kugeln kosten zusammen P Euro, eine Kugel kostet n Euro: P = 5 · n. Ein Kind stellt falsch um und schreibt n = P − 8. Für genau einen Preis n passt eine Probe trotzdem. Für welchen?"
+     "text": "Sechs gleiche Kugeln kosten zusammen P Euro, eine Kugel kostet n Euro: P = 6 · n. Ein Kind stellt falsch um und schreibt n = P − 6. Es prüft mit n = 4. Welchen Wert liefert seine Umstellung?"
     },
     "o": {
-     "wert": 2,
+     "wert": 18,
      "einheit": "€"
     },
-    "c": "8 / 4",
-    "h": "Setze P = 5 · n in die falsche Umstellung ein. Wann kommt wieder n heraus?",
-    "w": "Zu n gehört P = 5 · n. Die falsche Umstellung liefert 5 · n − 8. Das ist n, wenn 4 · n = 8, also n = 2 €. Probe: P = 10 und 10 − 8 = 2. Mit n = 3 gäbe es 15 − 8 = 7: ein Beispiel, das passt, beweist nichts."
+    "c": "6 * 4 - 6",
+    "h": "Rechne zuerst P für n = 4 aus und setze P dann in die Umstellung des Kindes ein.",
+    "w": "P = 6 · 4 = 24 €. Die Umstellung des Kindes liefert 24 − 6 = 18 statt 4, also ist sie falsch. Richtig: n = P : 6 = 24 : 6 = 4."
    }
   },
   {
@@ -1062,24 +1075,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "k = 2 und m = 4",
+     "antwort": "m = k : P",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit k = 2 und m = 4 ist P = 8, und k : P = 0,25 ist nicht 4; die Probe zeigt den Fehler"
+     "beschreibung": "liefert 3 : 6 = 0,5 statt 2; k und P vertauscht"
     },
     {
      "index": 1,
-     "antwort": "k = 3 und m = 3",
+     "antwort": "m = P − k",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit k = 3 und m = 3 ist P = 9, und k : P ist ein Drittel, nicht 3; die Probe zeigt den Fehler"
+     "beschreibung": "liefert 6 − 3 = 3 statt 2; mal mit minus rückgängig gemacht"
     },
     {
      "index": 2,
-     "antwort": "k = 5 und m = 2",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "mit k = 5 und m = 2 ist P = 10, und k : P = 0,5 ist nicht 2; die Probe zeigt den Fehler"
+     "antwort": "m = P · k",
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "liefert 6 · 3 = 18 statt 2; dieselbe Rechnung wie in der Formel gemacht"
     }
    ],
    "aufgabe": {
@@ -1090,19 +1103,19 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia hat falsch nach m umgestellt: m = k : P. Sie macht die Probe mit vier Zahlenpaaren. Bei welchem Paar passt ihre falsche Umstellung zufällig?"
+     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia prüft vier Umstellungen nach m mit k = 3 und m = 2, also P = 6. Welche Umstellung liefert bei dieser Probe wieder m = 2?"
     },
     "a": [
-     "k = 2 und m = 4",
-     "k = 3 und m = 3",
-     "k = 5 und m = 2",
-     "k = 4 und m = 1"
+     "m = k : P",
+     "m = P − k",
+     "m = P · k",
+     "m = P : k"
     ],
     "o": {
      "index": 3
     },
-    "h": "Rechne für jedes Paar zuerst P = k · m aus und setze dann in Mias Umstellung ein.",
-    "w": "Mit k = 4 und m = 1 ist P = 4, und Mias Umstellung liefert 4 : 4 = 1 – zufällig richtig. Bei m = 1 sind P und k gleich. Darum nimmt man für die Probe keine 1. Bei den anderen Paaren zeigt die Probe den Fehler: P = 8 und 2 : 8 = 0,25; P = 9 und 3 : 9 ist ein Drittel; P = 10 und 5 : 10 = 0,5. Richtig ist m = P : k."
+    "h": "Setze P = 6 und k = 3 in jede Umstellung ein.",
+    "w": "m = P : k = 6 : 3 = 2, das passt. k : P = 0,5, P − k = 3 und P · k = 18 passen nicht. Weil P = 6 und k = 3 keine 0 und keine 1 sind, zeigt die Probe die Fehler."
    }
   },
   {
@@ -1156,28 +1169,38 @@
    "stufe": 3,
    "typ": "Umkehren",
    "form": "umkehren",
-   "antwortform": "zahl",
+   "antwortform": "luecken",
    "regel": "rr.gegenrechnung",
    "regel_name": "Gegenrechnung",
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": 0,
+     "luecke": 1,
+     "antwort": 30,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die 0 vermutet; mit s = 0 ist K = 3,5, und Pias Umstellung liefert keine 0"
+     "beschreibung": "Punkt vor Strich nicht beachtet: (2 + 4) · 5"
     },
     {
-     "antwort": 3.5,
+     "luecke": 1,
+     "antwort": 11,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Grundgebühr 3,5 genommen"
+     "beschreibung": "alles addiert: 2 + 4 + 5"
     },
     {
-     "antwort": 2.5,
+     "luecke": 2,
+     "antwort": 5,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den Preis je km genommen"
+     "beschreibung": "die richtige Umstellung statt Pias benutzt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nach dem Abziehen nicht durch 2 geteilt"
     }
    ],
    "aufgabe": {
@@ -1186,17 +1209,24 @@
     "p": "uebung",
     "s": 3,
     "g": "rueckwaerts",
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Für ein Taxi gilt K = 3,5 + 2,5 · s (K in €, s in km). Pia stellt um und schreibt s = (K − 2,5) : 3,5; sie hat die beiden Zahlen vertauscht. Für genau eine Strecke s passt eine Probe trotzdem. Für welche?"
+     "text": "Für ein Taxi gilt K = 2 + 4 · s (K in €, s in km). Pia stellt nach s um und schreibt s = (K − 4) : 2; sie hat die beiden Zahlen vertauscht. Sie prüft mit s = 5. Welche Kosten K gehören zu s = 5, und welchen Wert liefert Pias Umstellung für dieses K?",
+     "schablone": "K = □ €; Pias Umstellung liefert s = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
-     "wert": 1,
-     "einheit": "km"
+     "werte": [
+      22,
+      9
+     ]
     },
-    "c": "1",
-    "h": "Setze K = 3,5 + 2,5 · s in Pias Umstellung ein und überlege, wann wieder s herauskommt.",
-    "w": "Pias Umstellung liefert (3,5 + 2,5 · s − 2,5) : 3,5 = (1 + 2,5 · s) : 3,5. Das ist s, wenn 1 + 2,5 · s = 3,5 · s, also s = 1. Genau darum soll man für die Probe keine 1 nehmen. Mit s = 3 (K = 11) liefert Pia 8,5 : 3,5, das ist nicht 3. Richtig ist s = (K − 3,5) : 2,5."
+    "c": [
+     "2 + 4 * 5",
+     "((2 + 4 * 5) - 4) / 2"
+    ],
+    "h": "Rechne zuerst mit der Ausgangsformel, dann mit Pias Umstellung.",
+    "w": "K = 2 + 4 · 5 = 22 €. Pias Umstellung: (22 − 4) : 2 = 9, nicht 5. Also ist ihre Umstellung falsch. Richtig ist s = (K − 2) : 4 = 20 : 4 = 5."
    }
   },
   {
@@ -1481,21 +1511,21 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "18 km/h : 45 km",
+     "antwort": "14 km/h : 63 km",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "v durch s geteilt; die Einheit ist dann keine Zeit"
     },
     {
      "index": 2,
-     "antwort": "45 km · 18 km/h",
+     "antwort": "63 km · 14 km/h",
      "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
      "regel_des_fehlbilds": "rr.gegenrechnung",
      "beschreibung": "s mit v malgenommen; die Einheit ist dann keine Zeit"
     },
     {
      "index": 3,
-     "antwort": "45 km − 18 km/h",
+     "antwort": "63 km − 14 km/h",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Strecke und Geschwindigkeit kann man nicht voneinander abziehen"
@@ -1509,19 +1539,19 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Gesucht ist die Zeit für 45 km bei 18 km/h. Welche Rechnung ergibt eine Zeit?"
+     "text": "Gesucht ist die Zeit für 63 km bei gleichbleibend 14 km/h. Welche Rechnung ergibt eine Zeit?"
     },
     "a": [
-     "18 km/h : 45 km",
-     "45 km : 18 km/h",
-     "45 km · 18 km/h",
-     "45 km − 18 km/h"
+     "14 km/h : 63 km",
+     "63 km : 14 km/h",
+     "63 km · 14 km/h",
+     "63 km − 14 km/h"
     ],
     "o": {
      "index": 1
     },
-    "h": "km geteilt durch km/h ergibt h.",
-    "w": "Aus v = s : t folgt t = s : v. 45 km : 18 km/h = 2,5 h, denn km geteilt durch km/h ergibt h. Die Einheit zeigt, ob die Umstellung stimmt."
+    "h": "Prüfe bei jeder Rechnung, welche Einheit herauskommt.",
+    "w": "Aus v = s : t folgt t = s : v. 63 km : 14 km/h = 4,5 h, denn km geteilt durch km/h ergibt h. Die Einheit zeigt, ob die Umstellung stimmt."
    }
   },
   {
@@ -1671,18 +1701,18 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
      "index": 1,
      "antwort": "In Zeile 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
-    },
-    {
-     "index": 2,
-     "antwort": "In Zeile 3",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
     }
    ],
    "aufgabe": {
@@ -1693,7 +1723,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Finn will wissen, wie lange er für 36 km mit 24 km/h braucht: Zeile 1: Aus v = s : t folgt t = v : s. Zeile 2: Also t = 24 : 36 = 2/3 h. Zeile 3: Das sind 40 Minuten. In welcher Zeile passiert der erste Fehler?"
+     "text": "Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht: Zeile 1: Aus v = s : t folgt t = s : v. Zeile 2: Also t = 36 : 24 = 1,5 h. Zeile 3: Das sind 1 h 50 min. In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -1701,10 +1731,10 @@
      "In Zeile 3"
     ],
     "o": {
-     "index": 0
+     "index": 2
     },
-    "h": "Prüfe mit den Einheiten: Was ergibt km/h geteilt durch km?",
-    "w": "Zeile 1 ist falsch: Aus v = s : t folgt t = s : v. Richtig: t = 36 : 24 = 1,5 h = 90 Minuten. Mit Einheiten: km/h geteilt durch km ist keine Zeit. Zeile 2 und 3 rechnen mit der falschen Umstellung richtig weiter."
+    "h": "Wie viele Minuten hat eine halbe Stunde?",
+    "w": "Zeile 1 und 2 stimmen: t = 36 km : 24 km/h = 1,5 h. In Zeile 3 hat Finn 0,5 h als 50 Minuten gelesen. Eine halbe Stunde sind 30 Minuten, also 1,5 h = 1 h 30 min = 90 Minuten."
    }
   },
   {
@@ -1855,22 +1885,31 @@
    "stufe": 2,
    "typ": "Umkehren",
    "form": "umkehren",
-   "antwortform": "zahl",
+   "antwortform": "luecken",
    "regel": "rr.gegenrechnung",
    "regel_name": "Gegenrechnung",
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": 48,
+     "luecke": 1,
+     "antwort": 11,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Länge und Breite addiert statt malgenommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 80,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "ohne Klammer gerechnet: erst durch 7, dann mal 4"
     },
     {
-     "antwort": 73,
+     "luecke": 2,
+     "antwort": 112,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mal mit minus rückgängig gemacht"
+     "beschreibung": "die Grundfläche abgezogen statt durch sie geteilt"
     }
    ],
    "aufgabe": {
@@ -1879,17 +1918,24 @@
     "p": "uebung",
     "s": 2,
     "g": "umkehr",
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Sandkasten fasst 84 m³ Sand, er ist 7 m lang und 4 m breit. Wie tief ist er?"
+     "text": "Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Sandkasten fasst 140 m³ Sand, er ist 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er?",
+     "schablone": "a · b = □ m²; Tiefe c = □ m",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
-     "wert": 3,
-     "einheit": "m"
+     "werte": [
+      28,
+      5
+     ]
     },
-    "c": "84 / (7 * 4)",
-    "h": "Teile V durch das Produkt der beiden bekannten Maße.",
-    "w": "c = V : (a · b) = 84 : 28 = 3 m. Probe: 7 · 4 · 3 = 84."
+    "c": [
+     "7 * 4",
+     "140 / (7 * 4)"
+    ],
+    "h": "Fasse zuerst die beiden bekannten Maße zusammen. Welche Rechnung verbindet dann die Grundfläche mit V?",
+    "w": "a · b = 7 · 4 = 28 m². Dann V = 28 · c, also c = 140 : 28 = 5 m. Probe: 7 · 4 · 5 = 140."
    }
   },
   {
@@ -1906,24 +1952,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "h = A : g",
+     "antwort": "18 : 4",
      "fehlbild": "fb.aus_dem_rechteck.halbieren_vergessen",
      "regel_des_fehlbilds": "id.flaeche_raum.aus_dem_rechteck",
-     "beschreibung": "das „: 2“ der Flächenformel vergessen"
+     "beschreibung": "das „: 2“ der Flächenformel nicht rückgängig gemacht; das ergibt 4,5 statt 9"
     },
     {
      "index": 2,
-     "antwort": "h = A : (2 · g)",
+     "antwort": "18 : (2 · 4)",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "durch 2 geteilt statt mit 2 malgenommen"
     },
     {
      "index": 3,
-     "antwort": "h = 2 · g : A",
+     "antwort": "2 · 4 : 18",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "A und g vertauscht"
+     "beschreibung": "Fläche und Grundseite vertauscht"
     }
    ],
    "aufgabe": {
@@ -1934,19 +1980,19 @@
     "g": "mehrschritt",
     "y": "auswahl",
     "f": {
-     "text": "Mit welcher Formel berechnet man die Höhe h eines Dreiecks aus dem Flächeninhalt A und der Grundseite g?"
+     "text": "Ein Dreieck hat den Flächeninhalt 18 cm² und eine 4 cm lange Grundseite. Mit welcher Rechnung bekommt man die Höhe auf dieser Grundseite?"
     },
     "a": [
-     "h = A : g",
-     "h = 2 · A : g",
-     "h = A : (2 · g)",
-     "h = 2 · g : A"
+     "18 : 4",
+     "2 · 18 : 4",
+     "18 : (2 · 4)",
+     "2 · 4 : 18"
     ],
     "o": {
      "index": 1
     },
-    "h": "Aus A = g · h : 2: erst das „: 2“ rückgängig machen, dann durch g teilen.",
-    "w": "A = g · h : 2. Mal 2: 2 · A = g · h. Durch g: h = 2 · A : g. Probe mit g = 6, h = 4: A = 12, und 2 · 12 : 6 = 4."
+    "h": "Mach die Rechnungen der Flächenformel in umgekehrter Reihenfolge rückgängig.",
+    "w": "A = g · h : 2. Mal 2: 2 · 18 = 36 = 4 · h. Durch 4: h = 9 cm. Probe: 4 · 9 : 2 = 18. Die anderen Rechnungen ergeben 4,5, 2,25 und etwa 0,44."
    }
   },
   {

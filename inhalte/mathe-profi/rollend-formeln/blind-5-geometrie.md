@@ -76,18 +76,18 @@ Ein dreieckiger Wimpel braucht 600 cm² Stoff. Seine Spitze ist 40 cm von der ob
 - Tipp: In A = g · h : 2 ist jetzt g gesucht. Mach die Rechnungen rückwärts rückgängig.
 
 ### RFO-V036
-Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Sandkasten fasst 84 m³ Sand, er ist 7 m lang und 4 m breit. Wie tief ist er?
-- Antwortform: eine Zahl in m
-- Tipp: Teile V durch das Produkt der beiden bekannten Maße.
+Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Sandkasten fasst 140 m³ Sand, er ist 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er?
+- Antwortform: Lücken (ganze Zahlen) – a · b = □ m²; Tiefe c = □ m
+- Tipp: Fasse zuerst die beiden bekannten Maße zusammen. Welche Rechnung verbindet dann die Grundfläche mit V?
 
 ### RFO-V037
-Mit welcher Formel berechnet man die Höhe h eines Dreiecks aus dem Flächeninhalt A und der Grundseite g?
+Ein Dreieck hat den Flächeninhalt 18 cm² und eine 4 cm lange Grundseite. Mit welcher Rechnung bekommt man die Höhe auf dieser Grundseite?
 - Antwortform: genau eine Möglichkeit wählen
-  A) h = A : g
-  B) h = 2 · A : g
-  C) h = A : (2 · g)
-  D) h = 2 · g : A
-- Tipp: Aus A = g · h : 2: erst das „: 2“ rückgängig machen, dann durch g teilen.
+  A) 18 : 4
+  B) 2 · 18 : 4
+  C) 18 : (2 · 4)
+  D) 2 · 4 : 18
+- Tipp: Mach die Rechnungen der Flächenformel in umgekehrter Reihenfolge rückgängig.
 
 ### RFO-V038
 Ein Dreieck hat den Flächeninhalt 63 cm² und die Grundseite 14 cm. Kai rechnet erst 2 · 63 und teilt dann durch 14. Nele teilt erst 63 durch 14 und nimmt dann mit 2 mal. Wie lang ist die Höhe?

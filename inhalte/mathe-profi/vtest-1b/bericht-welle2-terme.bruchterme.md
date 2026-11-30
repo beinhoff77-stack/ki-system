@@ -22,11 +22,11 @@ Kennungen VT1B-120 bis VT1B-139 (20 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 - `python3 -I inhalte/mathe-profi/vtest-1b/bauen.py` endet mit OK; die älteren Einheiten (`bruch.prozent`, `gleichungen.bruch`, `terme.potenzgesetze`, `zahlen.potenzen_zehner`, `messen.flaechen_vielecke`) und der Vorrat bleiben byte-gleich.
 - `python3 -I inhalte/mathe-profi/vtest-1b/gegenrechnung.py`: 0 Abweichungen; jede neue Zahl- und Lückenaufgabe hat dort eine eigene Neuberechnung (Brute-Force über Bruchzahlen bzw. Exponenten).
 - `python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py vtest-1b/<einheit>.json`: 0 auffällig.
-- `python3 tools/vtest_pruefen.py --runde 1b`: **ohne Zusatz nicht grün**, weil die drei Welle-2-Einheiten nicht in `inhalte/mathe-profi/vtest-1/auswahl.json` stehen (Runde 1b) und `gleichungen.formeln` nicht in `inhalte/plan/rollend-einheiten.json` steht. Beide Dateien liegen außerhalb meines Ordners; ich habe sie nicht geändert. Mit Kopien in `/tmp` (Auswahl um die drei Einheiten ergänzt, Plan um `gleichungen.formeln` mit id 4 und den fünf Etappen) meldet das Werkzeug „OK – keine Fehler“: `python3 tools/vtest_pruefen.py --runde 1b --auswahl /tmp/vt2/auswahl.json --plan /tmp/vt2/plan.json`. Die nötigen Einträge stehen im Schlussabschnitt.
+- `python3 tools/vtest_pruefen.py --runde 1b`: „OK – keine Fehler“ (seit lernen-app die Einheiten in `auswahl.json` und `gleichungen.formeln` als Einheit 21 in `rollend-einheiten.json` führt).
 
 ## Blindlösung (Vorgabe 20)
 
-Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Nach Urteil 1273 der Gegenprüfung geändert: 145, 168; 125 mit Fundstelle belegt und unverändert. Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -43,7 +43,7 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 | VT1B-122 | definitionsmenge | Korrektur | mehrschritt / – / auswahl | ja | ✓ | bestanden (2×; 2. Lauf nach Änderung): doppeltes „x steht“ im Fragetext entfernt (Fehler in der Textbausteinkonstante) | Schema (D bestimmen). |
 | VT1B-123 | definitionsmenge | Sicherung | begruenden / – / zahl | nein | ✓ | bestanden (2×), danach geändert: Auswahl → Zahl „Für wie viele Zahlen x ist 3/(x² + 1) nicht definiert?“ (Soll 0), Erinnerungssatz „x · x ist nie kleiner als 0“; keine Option wiederholt mehr den Satz | – |
 | VT1B-124 | definitionsmenge | Sicherung | umkehr / umkehren / zahl | nein | ✓ | bestanden (2×; 2. Lauf nach Änderung): doppeltes „x steht“ entfernt | – |
-| VT1B-125 | kuerzen | Test | rueckwaerts / – / luecken | nein | ✓ | bestanden (2×; 2. Lauf nach Änderung): doppeltes „x steht“ entfernt | Lücke 2: „nur 3/x ist definiert“ – Leser könnte 0 nennen; Fehlbild vorhanden. Für die Gegenprüfung: Die Aufgabe verlangt, x auszuklammern (x² + 4x = x(x + 4)); die Karte klammert nur Zahlen aus. Nach Absprache bleibt der Test so. |
+| VT1B-125 | kuerzen | Test | rueckwaerts / – / luecken | nein | ✓ | bestanden (2×; 2. Lauf nach Änderung): doppeltes „x steht“ entfernt | Urteil 1273: Ausklammern eines variablen Faktors ist gelernte Voraussetzung – `inhalte/themen/terme.umformen.json` (Klasse 7), Etappe `ausklammern` „Gemeinsamen Faktor ausklammern“: „12x² + 4x = 4x(3x + 1)“, Wort „gemeinsamer Faktor: ein Faktor, der in jedem Glied steckt“. Dasselbe gilt für 128, 129, 139. Darum unverändert. Lücke 2: Fehlbild 0 vorhanden. |
 | VT1B-126 | kuerzen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | „für alle diese x denselben Wert“ – ungewohnte Fragestellung, Blindlösung abwarten. |
 | VT1B-127 | kuerzen | Korrektur | darstellung / – / auswahl | ja | ✓ | bestanden (1. Lauf) | Schema (ausklammern und vergleichen). |
 | VT1B-128 | kuerzen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | Ablenker 2 („nichts dazugezählt“) liegt nah am Merksatz „nie aus Summen“ – gewollt als echte Fehlvorstellung; Gegenprüfung bitte ansehen. |
@@ -58,7 +58,3 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 | VT1B-137 | fehler_finden | Korrektur | einkleidung / bruecke / zahl | nein | ✓ | bestanden (1. Lauf) | nah am Bestand („Kosten (8x + 16) €“), andere Zahlen und Sachlage. |
 | VT1B-138 | fehler_finden | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | – |
 | VT1B-139 | fehler_finden | Sicherung | umkehr / – / zahl | ja | ✓ | bestanden (1. Lauf) | Schema (Ausnahme beim Kürzen). |
-
-## Was für das Prüfwerkzeug noch fehlt (außerhalb meines Ordners, nicht geändert)
-
-- Eintrag in `inhalte/mathe-profi/vtest-1/auswahl.json`, Liste `einheiten`, Runde `1b`: Schlüssel `terme.bruchterme`, `verstehen` = die Lernziele oben, mit Begründung.

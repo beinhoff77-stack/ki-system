@@ -2523,10 +2523,10 @@ let lernRkStadtLesen = null; // TEMPO: letzter Abruf „Bordkarten der Stadt“ 
 // Außerhalb läuft kein Advent-Code und es gibt keinen zusätzlichen Abruf. Prüfen/Abschalten: localStorage „lern.advent“ = „an“ | „aus“.
 // Grafik, Motive, Ansichten und CSS liegen in lernen-advent.js / lernen-advent.css – nachgeladen nur im Fenster bzw. auf den Advent-Seiten.
 // Server (ADVENT-S, inhalte/design/advent/server.md): schule_advent_*; fehlt er („Unbekannte Aktion“) oder ist er aus („nicht_aktiv“), zeigt die App nichts.
-const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, karte: 'test' }; // tausch: Kind-Bedienung der Tauschkarte (nur wenn der Server tausch.aktiv meldet)
+const LERN_ADVENT = { von: [12, 1], bis: [1, 6], tausch: true, karte: true }; // App-15: Rahmenschmuck für alle (Entscheidung des Nutzers für 0.97.1) // tausch: Kind-Bedienung der Tauschkarte (nur wenn der Server tausch.aktiv meldet)
 // karte: Rahmenschmuck der Reisekarte (Dekoration, fest am Kartenrahmen; Zusatz „Rahmenschmuck“ – ersetzt die mitlaufende Ebene und ihre Qualitätsstufen) – true für alle, false gar nicht, 'test' nur für Testkinder (Auslieferung vorerst, Urteil 1246/4);
 // unabhängig vom Server-Schalter (Kalender/Türchen/Gutscheine bleiben; Urteil 1241/3)
-// Urteil 1246/4, 1261/1: karte true | false | 'test'. Der AUSGELIEFERTE Wert ist die Obergrenze: true = alle, 'test' = nur Kinder mit ist_test === true,
+// App-15: ausgeliefert true (für alle). Urteil 1246/4, 1261/1: karte true | false | 'test'. Der AUSGELIEFERTE Wert ist die Obergrenze: true = alle, 'test' = nur Kinder mit ist_test === true,
 // false = niemand. Das Gerät kann nur einschränken (localStorage „lern.advent.karte“ = „aus“), nie erweitern; andere Werte werden ignoriert.
 function lernFestKarte(kind) {
   const k = LERN_ADVENT.karte;

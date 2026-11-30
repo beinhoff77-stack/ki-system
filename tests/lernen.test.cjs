@@ -7900,9 +7900,10 @@ async function advFehlerRoute(page, srv) {
 const advAktionen = (calls, a) => calls.filter((c) => c.aktion === a);
 // lernen.js mit anderem ausgeliefertem Kartenschalter (true | false | 'test') ausliefern – wirkt nur in diesem Testlauf
 async function kartenAuslieferung(page, wert) {
-  if (wert === 'test') return; // Stand im Repo
-  const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); const neu = quelle.replace(/(const LERN_ADVENT = \{[^}]*karte: )'test'/, `$1${JSON.stringify(wert)}`);
-  assert.notEqual(neu, quelle, 'Kartenschalter in lernen.js gefunden');
+  if (wert === null) return; // Stand im Repo (App-15: ausgeliefert true)
+  const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); const neu = quelle.replace(/(const LERN_ADVENT = \{[^}]*karte: )('test'|true|false)/, `$1${JSON.stringify(wert)}`);
+  assert.ok(/const LERN_ADVENT = \{[^}]*karte: ('test'|true|false)/.test(quelle), 'Kartenschalter in lernen.js gefunden');
+  if (neu === quelle) return;
   await page.route('**/lernen.js?*', (r) => r.fulfill({ contentType: 'text/javascript', body: neu }));
 }
 async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, ausgeliefert = true, geraet = null, zeitzone = null } = {}) {
@@ -8475,7 +8476,7 @@ test('ADV 22 (Rahmenschmuck): keine Qualitätsstufen mehr – alte Gerätemerker
   assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), null, 'keine Stufe');
   const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8') + fs.readFileSync(path.join(root, 'lernen-advent.js'), 'utf8');
   assert.doesNotMatch(quelle, /festQualitaet|festMessen|lernFestAus|qualitaet: 'auto'/, 'Qualitätsstufen und Messung entfernt');
-  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: 'test'/, 'Kartenschalter bleibt (ausgeliefert: test)');
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: true/, 'Kartenschalter: ausgeliefert true (App-15, Schmuck für alle)');
 });
 
 test('ADV 23 (Urteil 1230 a): Abrufzahlen außerhalb der Saison im normalen Lernweg – höchstens ein Advent-Abruf je Sitzung (Reise, Menü, Landung, zurück); keine Advent-Datei ohne Gutscheine', async (t) => {
@@ -8608,7 +8609,7 @@ test('ADV 26 (Urteil 1246/1/2/4): Zähler wie advent_zaehler (offen enthält Tau
   // Wechsel im selben Elternzugang: Testkind → reguläres → Testkind → reguläres
   { const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', ausgeliefert: 'test' }); const folge = [];
     for (const k of [3, 1, 3, 1]) folge.push(await ebenen(page, k)); assert.deepEqual(folge, [1, 0, 1, 0]); await page.close(); }
-  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: 'test'/, 'Auslieferung: test');
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: true/, 'Auslieferung: true (App-15)');
 });
 
 test('ADV 27 (Urteil 1246/3): Gutscheine laden nach – Kalender steht sofort (langsamer Gutschein-Abruf hält ihn nicht auf); 503 → Bereich bleibt mit Hinweis und „Erneut versuchen“; auch außerhalb der Saison über den alten Direktlink', async (t) => {
@@ -9006,4 +9007,25 @@ test('App-16/4: Wartefrist über die äußere Wiederholung – erst Netzfehler n
     const t0 = performance.now(); const d = await lernLadeKind(2, { still: true }); return { ms: performance.now() - t0, fehler: d?.kontoFehler ?? null }; });
   console.log(`# App-16/4 Wartefrist 1500 ms, Netzfehler nach 1000 ms → kontoFehler nach ${Math.round(r.ms)} ms`);
   assert.ok(r.fehler); assert.ok(r.ms < 1500 + 400, `ein absoluter Endzeitpunkt (${Math.round(r.ms)} ms)`);
+});
+
+// ---------- App-15: Rahmenschmuck für alle (ausgeliefert karte: true) ----------
+test('App-15: Schmuck für alle – normales Kind im Fenster sieht ihn (ausgelieferter Stand), außerhalb des Fensters und bei Geräteschalter aus nicht; Pins unter dem Gehänge antippbar; Ziehen/Zoomen lädt durch den Schmuck nichts nach', async (t) => {
+  const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); assert.match(quelle, /const LERN_ADVENT = \{[^}]*karte: true/);
+  const fall = async (opt) => { const { page } = await advSeite(t, { karte: true, ausgeliefert: null, gestaltung: 'tag', ...opt }); await advReise(page); await page.waitForTimeout(500); return page; };
+  { const page = await fall({}); // Kind 1 (kein Testkind), im Fenster (Gerät „an“)
+    assert.equal(await page.locator('.rk-fest-rand svg.rkf-statisch').count(), 1, 'normales Kind: Schmuck');
+    assert.equal(await page.locator('.rk-fest-rand').evaluate((e) => getComputedStyle(e).pointerEvents), 'none');
+    const anfragen = []; page.on('request', (r) => { if (!/lernen-api|flaggen\//.test(r.url())) anfragen.push(r.url()); });
+    for (let i = 0; i < 2; i++) { await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(300); }
+    const b = await page.locator('.rk-rahmen').boundingBox(); await page.mouse.move(b.x + 200, b.y + 300); await page.mouse.down(); await page.mouse.move(b.x + 140, b.y + 80, { steps: 15 }); await page.mouse.up(); await page.waitForTimeout(400);
+    assert.deepEqual(anfragen, [], 'Schmuck lädt beim Ziehen/Zoomen keine Dateien');
+    // Pin unter dem Gehänge: Treffer geht an den Pin
+    const unter = await page.evaluate(() => { const rb = document.querySelector('.rk-fest-rand').getBoundingClientRect();
+      return [...document.querySelectorAll('.rk-pin .rk-kopfring')].map((k) => k.getBoundingClientRect()).filter((r) => r.top < rb.bottom && r.bottom > rb.top && r.width)
+        .map((r) => document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('.rk-pin, .rk-fest-rand')?.className.baseVal ?? null); });
+    assert.ok(unter.every((c) => c && /rk-pin/.test(c)), `Pins unter dem Gehänge treffen den Pin: ${JSON.stringify(unter)}`);
+    await page.close(); }
+  { const page = await fall({ advent: null, datum: '2026-11-20T12:00:00' }); assert.equal(await page.locator('.rk-fest-rand').count(), 0, 'außerhalb des Fensters: kein Schmuck'); await page.close(); }
+  { const page = await fall({ geraet: 'aus' }); assert.equal(await page.locator('.rk-fest-rand').count(), 0, 'Geräteschalter aus: kein Schmuck'); await page.close(); }
 });

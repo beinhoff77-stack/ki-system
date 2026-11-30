@@ -5,6 +5,7 @@ Aufruf:  python3 -I tools/vtest_sql.py --runde 1a                -> Übersicht (
          python3 -I tools/vtest_sql.py --runde 1a --sql           -> Einspiel-Paket (ein Aufruf, eine Transaktion) nach stdout (--probe: Probelauf)
          python3 -I tools/vtest_sql.py --welle 1                  -> Übersicht Welle 1 (fünf Einheiten aus den Runden 1a, 1b, 2 – WELLEN unten)
          python3 -I tools/vtest_sql.py --welle 1 --pakete         -> schreibt tools/tests/aus/vtest_w1_{probe,einspielen}.sql und vtest_w1_ueberschlag_{probe,einspielen}.sql
+         python3 -I tools/vtest_sql.py --welle 2 --pakete         -> schreibt tools/tests/aus/vtest_w2_{probe,einspielen}.sql (sieben Einheiten, WELLEN unten)
          (--pakete --pruefen: schreibt nichts, Rückgabe 1, wenn die Dateien nicht dem Stand entsprechen; --runde R --pakete: vtest<R>_*.sql)
          Testumgebung: --auswahl/--ordner/--plan/--themen/--themenliste wie bei tools/vtest_pruefen.py
 NICHT AUSFÜHREN ohne den ausdrücklichen Satz des Nutzers. Ändert nichts an App-Code, Lernständen, Bestandsaufgaben oder Quelldateien.
@@ -37,14 +38,28 @@ AUS = WURZEL / 'tools/tests/aus'
 BLOCK_TEST = 80000
 BLOCK_VORN = -100000
 TRIGGER_SOLL = ('einheit:einheit_schutz', 'aufgabe:aufgabe_schutz', 'aufgabe:aufgabe_bedingung_schutz', 'aufgabe_regel:aufgabe_regel_schutz', 'aufgabe_fehlbild:aufgabe_fehlbild_schutz')
-# Welle 1 (Auftrag VTEST-S2): (Runde, nur diese Einheiten; None = alle der Runde)
-WELLEN = {'1': [('1a', None), ('1b', ['gleichungen.bruch']), ('2', ['zahlen.natuerlich', 'terme.umformen'])]}
-WELLE_SOLL = {'1': dict(einheiten=[1, 3, 20, 41, 44], aufgaben=125)}
+# Wellen: (Runde, nur diese Einheiten, Kopfzeile ohne Einheitenliste). Welle 1 (Auftrag VTEST-S2) nahm damals die ganze Runde 1a – heute stehen dort auch
+# Einheiten der Welle 2, darum ausdrücklich ihre zwei Einheiten (die Kopfzeile bleibt wie damals, die Pakete byte-gleich).
+WELLEN = {'1': [('1a', ['zahlen.potenzen_basis', 'zahlen.rechengesetze'], True), ('1b', ['gleichungen.bruch'], False), ('2', ['zahlen.natuerlich', 'terme.umformen'], False)],
+          '2': [('1a', ['zahlen.ganz', 'geometrie.grundbegriffe', 'geometrie.ortslinien', 'zahlen.teilbarkeit'], False),
+                ('1b', ['terme.bruchterme', 'gleichungen.formeln', 'terme.potenzgesetze_ganzzahlig'], False)]}
+# Abgrenzung je Welle: Einheiten, Zahl der Aufgaben, ausgeschlossene Kennungen (in den Vorrat gelegt, dürfen nie im Paket stehen)
+WELLE_SOLL = {'1': dict(einheiten=[1, 3, 20, 41, 44], aufgaben=125, ohne=[]),
+              '2': dict(einheiten=[4, 21, 34, 39, 47, 48, 112], aufgaben=135, ohne=[f'VT1A-{i}' for i in range(131, 136)])}
+# Regel-Kennungen, die (noch) nicht im Katalog inhalte/mathe-profi/regeln-uebersicht/kennungen.json stehen: je Welle die bewusst zugelassenen.
+# Jede andere fehlende Kennung bricht den Bau der Welle ab und wird gemeldet (nie still zugeordnet). Welle 1: rr.ueberschlag geht über das eigene Paket.
+REGEL_OHNE_KATALOG = {'1': set(), '2': set()}
+# Einheiten ohne max_r in inhalte/plan/rollend-einheiten.json (nie mit Übungs-Runden beliefert): Test-Platz ab 0 + 80000 + 1000·Block. Belegt ist der Platz
+# dann nur, wenn live eine Aufgabe der Einheit reihenfolge ≥ 80000 hat – das Paket prüft „Platz belegt“ und bricht sonst ab.
+OHNE_MAX_R = {'gleichungen.formeln'}
+KATALOG_KENNUNGEN = WURZEL / 'inhalte/mathe-profi/regeln-uebersicht/kennungen.json'
 # Schema-Aufgabe je Lernziel, wo die JSON-Dateien das Feld `schema` (noch) nicht tragen – aus den Berichten der Schreiber (letzter Stand).
 # Trägt eine Datei das Feld, gilt es; ein Widerspruch zu dieser Liste ist ein Fehler.
+# Je Einheit (Welle 2 trägt das Feld überall; die Liste gilt nur für die genannten Einheiten).
 SCHEMA_BERICHT = {
-    'VT1B': {'VT1B-023', 'VT1B-031', 'VT1B-033', 'VT1B-041'},                       # vtest-1b/korrektur-nach-gegenpruefung-3.md (gleichungen.bruch)
-    'VT2': {'VT2-030', 'VT2-035', 'VT2-043', 'VT2-087', 'VT2-092', 'VT2-095', 'VT2-102', 'VT2-106', 'VT2-111', 'VT2-116'},  # vtest-2/korrektur-nach-gegenpruefung-3.md
+    'gleichungen.bruch': {'VT1B-023', 'VT1B-031', 'VT1B-033', 'VT1B-041'},          # vtest-1b/korrektur-nach-gegenpruefung-3.md
+    'terme.umformen': {'VT2-030', 'VT2-035', 'VT2-043'},                             # vtest-2/korrektur-nach-gegenpruefung-3.md
+    'zahlen.natuerlich': {'VT2-087', 'VT2-092', 'VT2-095', 'VT2-102', 'VT2-106', 'VT2-111', 'VT2-116'},
 }
 # Regel rr.ueberschlag (neu, Vorschlag vtest-1a/korrektur-nach-gegenpruefung-3.md): Zuordnung in einem eigenen kleinen Paket nach den Aufgaben
 UEBERSCHLAG = ('rr.ueberschlag', ['VT1A-046', 'VT1A-047', 'VT1A-048', 'VT1A-049', 'VT1A-050'])
@@ -61,7 +76,7 @@ def vtest_s_md5():
 
 def schema_von(x, k):
     w = x.get('schema')
-    liste = SCHEMA_BERICHT.get(k['kuerzel'])
+    liste = SCHEMA_BERICHT.get(x.get('thema'))
     if w is not None:
         if w not in ('ja', 'nein'): raise SystemExit(f'{x["kennung"]}: schema „{w}“ (erlaubt ja/nein)')
         if liste is not None and (w == 'ja') != (x['kennung'] in liste): raise SystemExit(f'{x["kennung"]}: schema {w} widerspricht der Berichtsliste in tools/vtest_sql.py')
@@ -91,7 +106,9 @@ def daten(k, nur=None):
             for pool in P.POOLS:
                 for x in (x for x in xs if x['pool'] == pool):
                     row = P.zeile(x)
-                    if pool == 'test': r = pe['max_r'] + BLOCK_TEST + 1000 * k['block'] + gi
+                    if pool == 'test':
+                        if 'max_r' not in pe and s not in OHNE_MAX_R: raise SystemExit(f'{s}: max_r fehlt in inhalte/plan/rollend-einheiten.json')
+                        r = pe.get('max_r', 0) + BLOCK_TEST + 1000 * k['block'] + gi
                     else:
                         j += 1
                         if j >= 1000: raise SystemExit(f'{s}: mehr als 999 Korrektur-/Sicherungs-Aufgaben')
@@ -432,32 +449,46 @@ begin
 
 
 def quelle_commit(kontexte):
-    dateien = [str(p.relative_to(WURZEL)) for k, nur in kontexte for p in sorted(k['ordner'].glob('*.json')) if nur is None or p.stem in nur] + [str(KATALOG_QUELLE.relative_to(WURZEL))]
+    """Jüngster Commit, der eine der Quelldateien der Welle berührt (die JSON-Dateien der Einheiten; bei Runde 1a mit zahlen.rechengesetze auch der Katalog-Vorschlag)."""
+    dateien = [str(p.relative_to(WURZEL)) for k, nur in kontexte for p in sorted(k['ordner'].glob('*.json')) if nur is None or p.stem in nur]
+    if any(k['runde'] == '1a' and 'zahlen.rechengesetze' in (nur or []) for k, nur in kontexte): dateien.append(str(KATALOG_QUELLE.relative_to(WURZEL)))
     r = subprocess.run(['git', 'log', '-1', '--format=%H', '--', *dateien], cwd=WURZEL, capture_output=True, text=True)
     return r.stdout.strip()[:12] or None
 
 
 def welle_daten(nr, argv):
     gruppen, kontexte = [], []
-    for runde, nur in WELLEN[nr]:
+    for runde, nur, _ in WELLEN[nr]:
         k = P.kontext(**{**P.optionen(argv), 'runde': runde})
         kontexte.append((k, nur))
         gruppen += daten(k, nur)
     soll = WELLE_SOLL[nr]
-    assert sorted({g['e'] for g in gruppen}) == soll['einheiten'], sorted({g['e'] for g in gruppen})
+    if sorted({g['e'] for g in gruppen}) != soll['einheiten']: raise SystemExit(f'Welle {nr}: Einheiten {sorted({g["e"] for g in gruppen})}, Soll {soll["einheiten"]}')
     n = sum(len(g['items']) for g in gruppen)
-    assert n == soll['aufgaben'], f'Welle {nr}: {n} Aufgaben, Soll {soll["aufgaben"]}'
+    if n != soll['aufgaben']: raise SystemExit(f'Welle {nr}: {n} Aufgaben, Soll {soll["aufgaben"]}')
+    kn = [it['k'] for g in gruppen for it in g['items']]
+    if len(set(kn)) != len(kn): raise SystemExit(f'Welle {nr}: doppelte Kennungen')
+    if set(kn) & set(soll['ohne']): raise SystemExit(f'Welle {nr}: ausgeschlossene Kennungen im Paket: {sorted(set(kn) & set(soll["ohne"]))}')
+    fehlt = regel_ohne_katalog(gruppen) - REGEL_OHNE_KATALOG[nr]
+    if fehlt: raise SystemExit(f'Welle {nr}: Regel-Kennungen nicht im Katalog (melden, nicht anlegen): {sorted(fehlt)}')
     return gruppen, kontexte
+
+
+def regel_ohne_katalog(gruppen):
+    kat = {x['kennung'] for x in json.loads(KATALOG_KENNUNGEN.read_text(encoding='utf-8'))['kennungen']}
+    return {r for g in gruppen for it in g['items'] for r in [it['regel']] + [f.get('regel') for f in it['fb']] if r and r not in kat}
 
 
 def welle_pakete(nr, gruppen, kontexte):
     soll = dict(aufgaben=sum(len(g['items']) for g in gruppen), fehlbilder=sum(len(it['fb']) for g in gruppen for it in g['items']),
                 regeln=sum(1 for g in gruppen for it in g['items'] if it['regel']), schema=sum(1 for g in gruppen for it in g['items'] if it['schema']))
     quelle = quelle_commit(kontexte)
-    titel = ', '.join(f"{k['ordner'].relative_to(WURZEL).as_posix()}{'' if nur is None else ' (' + ', '.join(nur) + ')'}" for k, nur in kontexte)
+    titel = ', '.join(f"{k['ordner'].relative_to(WURZEL).as_posix()}{'' if ohne_liste else ' (' + ', '.join(nur) + ')'}" for (k, nur), (_, _, ohne_liste) in zip(kontexte, WELLEN[nr]))
     k0 = kontexte[0][0]
-    return [(f'vtest_w{nr}_probe.sql', paket(k0, gruppen, True, f'VTW{nr}', titel, soll, quelle)), (f'vtest_w{nr}_einspielen.sql', paket(k0, gruppen, False, f'VTW{nr}', titel, soll, quelle)),
-            (f'vtest_w{nr}_ueberschlag_probe.sql', ueberschlag_paket(gruppen, True, quelle)), (f'vtest_w{nr}_ueberschlag_einspielen.sql', ueberschlag_paket(gruppen, False, quelle))]
+    out = [(f'vtest_w{nr}_probe.sql', paket(k0, gruppen, True, f'VTW{nr}', titel, soll, quelle)), (f'vtest_w{nr}_einspielen.sql', paket(k0, gruppen, False, f'VTW{nr}', titel, soll, quelle))]
+    if nr == '1':
+        out += [(f'vtest_w{nr}_ueberschlag_probe.sql', ueberschlag_paket(gruppen, True, quelle)), (f'vtest_w{nr}_ueberschlag_einspielen.sql', ueberschlag_paket(gruppen, False, quelle))]
+    return out
 
 
 KATALOG = WURZEL / 'inhalte/plan/neuer-stil/katalog-rr-ueberschlag.json'
@@ -520,7 +551,7 @@ def main():
         if nr not in WELLEN: raise SystemExit(f'Welle {nr} unbekannt')
         rest = argv[:i] + argv[i + 2:]
         gruppen, kontexte = welle_daten(nr, rest)
-        if '--pakete' in argv: schreiben(welle_pakete(nr, gruppen, kontexte), argv, [(KATALOG, katalog(quelle_commit(kontexte)))]); return
+        if '--pakete' in argv: schreiben(welle_pakete(nr, gruppen, kontexte), argv, [(KATALOG, katalog(quelle_commit(kontexte)))] if nr == '1' else []); return
         print(f'Welle {nr} (Inhalts-Commit {quelle_commit(kontexte)}):'); uebersicht(gruppen); return
     k = P.kontext(**P.optionen(argv))
     gruppen = daten(k)

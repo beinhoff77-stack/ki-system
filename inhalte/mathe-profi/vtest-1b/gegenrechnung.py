@@ -295,6 +295,41 @@ NEU.update({
     "Ein Kind vereinfacht x⁻⁴ · x⁶ : x⁻¹ zu x¹": lambda: F(1, 16) * 64 / F(1, 2),
 })
 
+
+# ── Welle 3 (gleichungen.ungleichungen): Lösungsmengen über ein feines Raster neu bestimmt ──
+_W3R = [F(k, 20) for k in range(-1200, 1201)]
+
+
+def _w3_menge(bed):
+    return [x for x in _W3R if bed(x)]
+
+
+def _w3_ganz(bed, von, bis):
+    return [x for x in range(von, bis + 1) if bed(F(x))]
+
+
+NEU.update({
+    "In der Ungleichung a · x < 12": lambda: [next(a for a in range(-20, 21) if a != 0 and _w3_menge(lambda x: a * x < 12) == _w3_menge(lambda x: x > -4)),
+                                              len(_w3_ganz(lambda x: -3 * x < 12, -6, 6))],
+    "In der Ungleichung −7x ≥ b": lambda: next(F(b, 2) for b in range(-200, 201) if _w3_menge(lambda x: -7 * x >= F(b, 2)) == _w3_menge(lambda x: x <= F(5, 2))),
+    "Ole löst 7 − 2x < 15": lambda: [2, min(_w3_ganz(lambda x: 7 - 2 * x < 15, -30, 30))],
+    "Löse −6x + 5 ≥ 29": lambda: max(_w3_ganz(lambda x: -6 * x + 5 >= 29, -30, 30)),
+    "Die Lösungsmenge der Ungleichung 3 − 2x < 11": lambda: [min(_w3_menge(lambda x: 3 - 2 * x < 11)) - F(1, 20), min(_w3_ganz(lambda x: 3 - 2 * x < 11, -30, 30))],
+    "In der Ungleichung 5x + c ≥ 2": lambda: next(c for c in range(-60, 61) if _w3_menge(lambda x: 5 * x + c >= 2) == _w3_menge(lambda x: x >= 3)),
+    "Wie viele ganze Zahlen von −12 bis 0": lambda: len(_w3_ganz(lambda x: -3 * x >= 21, -12, 0)),
+    "In der Ungleichung 2x < k": lambda: (lambda ks: [min(ks), max(ks)])([k for k in range(0, 40) if max(_w3_ganz(lambda x: 2 * x < k, -50, 50)) == 7]),
+    "Die Lösungsmenge der Ungleichung 2(x − 3)": lambda: min(_w3_menge(lambda x: 2 * (x - 3) < 5 * x + 9)) - F(1, 20),
+    "Lea löst 14 − 4x ≥ 2": lambda: [2, len(_w3_ganz(lambda x: 14 - 4 * x >= 2, -5, 5))],
+    "In der Ungleichung 3x + c < 20": lambda: next(c for c in range(-60, 61) if _w3_menge(lambda x: 3 * x + c < 20) == _w3_menge(lambda x: x < 4)),
+    "Für eine Party kauft Ben": lambda: 12 + 7 * 6,
+    "Bestimme die größte ganze Zahl x mit 17 − 3x > 2": lambda: max(_w3_ganz(lambda x: 17 - 3 * x > 2, -30, 30)),
+    "Ein Kino-Abo kostet 15 €": lambda: (lambda n: [n, 9 * n - (15 + 4 * n)])(min(n for n in range(0, 60) if 15 + 4 * n < 9 * n)),
+    "Ein Ruderboot trägt höchstens 450 kg": lambda: max(n for n in range(0, 100) if 70 + 25 * n <= 450),
+    "Ein Handwerker berechnet 30 € für die Anfahrt": lambda: min(n for n in range(0, 100) if 30 + 45 * n > 200),
+    "Für ein Schulfest braucht man mindestens 150": lambda: min(n for n in range(0, 100) if 12 * n >= 150),
+    "Ein Paket darf höchstens 20 kg wiegen": lambda: max(x for x in [F(k, 100) for k in range(0, 2001)] if 2 + 25 * x <= 20),
+})
+
 dateien = sorted(glob.glob(os.path.join(HIER, "*.json")))
 n = 0
 abw = []

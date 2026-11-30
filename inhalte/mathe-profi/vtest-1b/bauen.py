@@ -39,9 +39,14 @@ AUSWAHL = {
     "terme.bruchterme": ["definitionsmenge", "kuerzen", "addieren", "fehler_finden"],
     "gleichungen.formeln": ["ein_schritt", "pruefen", "geometrie"],
     "terme.potenzgesetze_ganzzahlig": ["warum_gilt", "exponent_und_potenz", "fehler_ganz"],
+    # Welle 3, Kind 2 (Klasse 8): Auswahl und Begründung in bericht-welle3-<einheit>.md
+    "gleichungen.ungleichungen": ["umdrehen", "intervall", "pruefen", "sachaufgabe"],
+    "zahlen.intervalle": ["schreiben", "beurteilen"],
+    "bruch.prozent_grundwert": ["vermehrt", "zurueck", "mehrfach", "argumente"],
 }
 # Welle 2: feste Kennungsbereiche (unabhängig davon, ob ältere Entwürfe später gekürzt werden; VT1B-001 … 119 waren für die Runde 1b vergeben)
-KENN_START = {"terme.bruchterme": 120, "gleichungen.formeln": 140, "terme.potenzgesetze_ganzzahlig": 155}
+KENN_START = {"terme.bruchterme": 120, "gleichungen.formeln": 140, "terme.potenzgesetze_ganzzahlig": 155,
+              "gleichungen.ungleichungen": 170, "zahlen.intervalle": 190, "bruch.prozent_grundwert": 200}
 WELLE2 = set(KENN_START)
 from vorrat_liste import VORRAT   # noqa: E402
 POOLFOLGE = {"test": 0, "korrektur": 1, "sicherung": 2}

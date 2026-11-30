@@ -49,30 +49,34 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `terme.potenzgesetze_ganzzahlig` | `warum_gilt` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `exponent_und_potenz` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `fehler_ganz` | 1 | 2 | 2 | 3 / 2 | 2 / 0 / 3 | begruenden 1, darstellung 2, fehler 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
-| Summe | 27 Lernziele | 27 | 67 | 67 | 94 / 67 | 59 / 46 / 56 | | |
+| `gleichungen.ungleichungen` | `umdrehen` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, mehrschritt 2, parameter 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
+| `gleichungen.ungleichungen` | `intervall` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | darstellung 1, mehrschritt 1, parameter 1, transfer 1, umkehr 1 | ohne 4, umkehren 1 |
+| `gleichungen.ungleichungen` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, fehler 1, mehrschritt 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
+| `gleichungen.ungleichungen` | `sachaufgabe` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | darstellung 1, einkleidung 1, transfer 2, umkehr 1 | ohne 4, umkehren 1 |
+| Summe | 37 Lernziele | 31 | 75 | 75 | 106 / 75 | 71 / 48 / 62 | | |
 
 Typen insgesamt:
 
 | Typ | Aufgaben | Anteil |
 |---|---|---|
-| umkehr | 36 | 22 % |
-| darstellung | 33 | 20 % |
-| begruenden | 22 | 14 % |
-| transfer | 15 | 9 % |
-| fehler | 15 | 9 % |
-| mehrschritt | 15 | 9 % |
-| einkleidung | 10 | 6 % |
-| parameter | 8 | 5 % |
+| umkehr | 40 | 22 % |
+| darstellung | 35 | 19 % |
+| begruenden | 24 | 13 % |
+| mehrschritt | 19 | 10 % |
+| transfer | 18 | 10 % |
+| fehler | 16 | 9 % |
+| einkleidung | 12 | 7 % |
+| parameter | 10 | 6 % |
 | rueckwaerts | 7 | 4 % |
 
 Formen insgesamt:
 
 | Form | Aufgaben | Anteil |
 |---|---|---|
-| (ohne Form) | 92 | 57 % |
-| bruecke | 23 | 14 % |
-| umkehren | 21 | 13 % |
-| fehler_detektiv | 18 | 11 % |
+| (ohne Form) | 105 | 58 % |
+| umkehren | 25 | 14 % |
+| bruecke | 24 | 13 % |
+| fehler_detektiv | 20 | 11 % |
 | zwei_wege | 5 | 3 % |
 | verfahren_waehlen | 2 | 1 % |
 
@@ -88,8 +92,9 @@ Formen insgesamt:
 | `terme.bruchterme` | VT1B-120 bis VT1B-139 | 20 |
 | `gleichungen.formeln` | VT1B-140 bis VT1B-154 | 15 |
 | `terme.potenzgesetze_ganzzahlig` | VT1B-155 bis VT1B-169 | 15 |
+| `gleichungen.ungleichungen` | VT1B-170 bis VT1B-189 | 20 |
 
-Fehlbilder: 567 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 619 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

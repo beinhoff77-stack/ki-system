@@ -53,30 +53,32 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `gleichungen.ungleichungen` | `intervall` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | darstellung 1, mehrschritt 1, parameter 1, transfer 1, umkehr 1 | ohne 4, umkehren 1 |
 | `gleichungen.ungleichungen` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, fehler 1, mehrschritt 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `gleichungen.ungleichungen` | `sachaufgabe` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | darstellung 1, einkleidung 1, transfer 2, umkehr 1 | ohne 4, umkehren 1 |
-| Summe | 37 Lernziele | 31 | 75 | 75 | 106 / 75 | 71 / 48 / 62 | | |
+| `zahlen.intervalle` | `schreiben` | 1 | 2 | 2 | 4 / 1 | 2 / 0 / 3 | darstellung 2, mehrschritt 1, transfer 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
+| `zahlen.intervalle` | `beurteilen` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | begruenden 2, darstellung 1, mehrschritt 1, umkehr 1 | ohne 4, umkehren 1 |
+| Summe | 37 Lernziele | 33 | 79 | 79 | 113 / 78 | 77 / 48 / 66 | | |
 
 Typen insgesamt:
 
 | Typ | Aufgaben | Anteil |
 |---|---|---|
-| umkehr | 40 | 22 % |
-| darstellung | 35 | 19 % |
-| begruenden | 24 | 13 % |
-| mehrschritt | 19 | 10 % |
-| transfer | 18 | 10 % |
-| fehler | 16 | 9 % |
-| einkleidung | 12 | 7 % |
-| parameter | 10 | 6 % |
+| umkehr | 42 | 22 % |
+| darstellung | 38 | 20 % |
+| begruenden | 26 | 14 % |
+| mehrschritt | 21 | 11 % |
+| transfer | 19 | 10 % |
+| fehler | 16 | 8 % |
+| einkleidung | 12 | 6 % |
+| parameter | 10 | 5 % |
 | rueckwaerts | 7 | 4 % |
 
 Formen insgesamt:
 
 | Form | Aufgaben | Anteil |
 |---|---|---|
-| (ohne Form) | 105 | 58 % |
-| umkehren | 25 | 14 % |
+| (ohne Form) | 112 | 59 % |
+| umkehren | 27 | 14 % |
 | bruecke | 24 | 13 % |
-| fehler_detektiv | 20 | 11 % |
+| fehler_detektiv | 21 | 11 % |
 | zwei_wege | 5 | 3 % |
 | verfahren_waehlen | 2 | 1 % |
 
@@ -93,8 +95,9 @@ Formen insgesamt:
 | `gleichungen.formeln` | VT1B-140 bis VT1B-154 | 15 |
 | `terme.potenzgesetze_ganzzahlig` | VT1B-155 bis VT1B-169 | 15 |
 | `gleichungen.ungleichungen` | VT1B-170 bis VT1B-189 | 20 |
+| `zahlen.intervalle` | VT1B-190 bis VT1B-199 | 10 |
 
-Fehlbilder: 619 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 646 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

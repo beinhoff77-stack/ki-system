@@ -330,6 +330,26 @@ NEU.update({
     "Ein Paket darf höchstens 20 kg wiegen": lambda: max(x for x in [F(k, 100) for k in range(0, 2001)] if 2 + 25 * x <= 20),
 })
 
+
+# ── Welle 3 (zahlen.intervalle): Zugehörigkeit über eigene Prüffunktion ──
+def _w3_in(x, a, ad, b, bd):
+    return (a is None or (x >= a if ad else x > a)) and (b is None or (x <= b if bd else x < b))
+
+
+NEU.update({
+    "Für einen Kinderfahrschein muss man mindestens 6": lambda: (lambda g: [len(g), max(g)])([k for k in range(0, 30) if _w3_in(k, 6, True, 15, False)]),
+    "Ina schreibt die Angabe „höchstens 8 °C“": lambda: [3, sum(1 for k in range(0, 11) if k <= 8)],
+    "Das Intervall [a; 8[ enthält genau 5": lambda: next(a for a in range(-20, 8) if sum(1 for k in range(a, 8)) == 5),
+    "Eine Klettergruppe nimmt Kinder ab 8 Jahren": lambda: (lambda g: [min(g), max(g)])([k for k in range(0, 30) if _w3_in(k, 8, True, 13, False) and _w3_in(k, 10, False, 16, True)]),
+    "Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5": lambda: sum(1 for k in range(-30, 30) if _w3_in(k, -5, True, F(9, 2), False)),
+    "Aussage: „Jede Zahl aus [−2; 5[": lambda: [sum(1 for k in range(-20, 21) if _w3_in(k, -2, True, 5, False) and not _w3_in(k, -3, False, 4, True)),
+                                            [z for z in range(-40, 41) if _w3_in(F(z, 2), -2, True, 5, False) and not _w3_in(F(z, 2), -3, False, 4, True)][0]],
+    "Die Aussage „Alle ganzen Zahlen von a bis 7": lambda: min(a for a in range(-20, 7) if all(_w3_in(k, -2, False, 7, True) for k in range(a, 8))),
+    "Wie viele ganze Zahlen liegen in [−6; 9], aber nicht": lambda: sum(1 for k in range(-20, 21) if _w3_in(k, -6, True, 9, True) and not _w3_in(k, -6, False, 9, False)),
+    "Jemand behauptet: „Das Intervall ]0; 1[": lambda: (F(0) + 1) / 2 if _w3_in(F(1, 2), 0, False, 1, False) else None,
+    "Ein Kind zählt die ganzen Zahlen im Intervall ]−7; 2[": lambda: sum(1 for k in range(-20, 21) if _w3_in(k, -7, False, 2, False)),
+})
+
 dateien = sorted(glob.glob(os.path.join(HIER, "*.json")))
 n = 0
 abw = []

@@ -28,7 +28,8 @@
    "antwortform": "luecken",
    "loesung_rechnung": [
     "20 / 0.2",
-    "250 * 0.2 - 20"
+    "250 * 1.2",
+    "250 * 1.2 - (250 + 20)"
    ],
    "fehlbilder": [
     {
@@ -49,11 +50,11 @@
     },
     {
      "luecke": 2,
-     "antwort": 0,
-     "rechnung": "0",
+     "antwort": 270,
+     "rechnung": "250 + 20",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "dem Händler geglaubt"
+     "beschreibung": "dem Händler geglaubt und 20 € aufgeschlagen"
     },
     {
      "luecke": 2,
@@ -61,7 +62,23 @@
      "rechnung": "250 * 0.2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die ganze Erhöhung statt des Unterschieds zu 20 € angegeben"
+     "beschreibung": "nur die Erhöhung statt des neuen Preises angegeben"
+    },
+    {
+     "luecke": 3,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "dem Händler geglaubt"
+    },
+    {
+     "luecke": 3,
+     "antwort": 50,
+     "rechnung": "250 * 0.2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die ganze Erhöhung statt des Unterschieds angegeben"
     }
    ],
    "regel": "id.verhaeltnisse.prozent",
@@ -75,21 +92,23 @@
     "g": "parameter",
     "y": "luecken",
     "f": {
-     "text": "Ein Händler erhöht alle Preise um 20 %. Er sagt: „Das ist dasselbe, als ob ich auf jeden Preis 20 € aufschlage.“ Für welchen alten Preis stimmt das genau? Und um wie viel Euro ist die Erhöhung bei einem alten Preis von 250 € größer als 20 €?",
-     "schablone": "alter Preis: □ €; bei 250 € größer um: □ €",
+     "text": "Ein Händler erhöht alle Preise um 20 %. Er sagt: „Das ist dasselbe, als ob ich auf jeden Preis 20 € aufschlage.“ Für welchen alten Preis stimmt das genau? Wie hoch ist der neue Preis bei einem alten Preis von 250 € wirklich, und um wie viel Euro liegt die Regel des Händlers dort zu niedrig?",
+     "schablone": "alter Preis: □ €; neuer Preis bei 250 €: □ €; zu niedrig um: □ €",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
       100,
+      300,
       30
      ]
     },
     "c": [
      "20 / 0.2",
-     "250 * 0.2 - 20"
+     "250 * 1.2",
+     "250 * 1.2 - (250 + 20)"
     ],
-    "w": "Die Erhöhung um 20 % ist 20 % des alten Preises, also alter Preis · 0,2. Das ist 20 €, wenn der alte Preis 100 € ist. Bei 250 €: 250 € · 1,2 = 300 €, die Erhöhung ist 50 € und damit 30 € größer als 20 €. Die Prozente beziehen sich auf den jeweiligen Grundwert; ein fester Betrag passt nur bei einem einzigen Preis."
+    "w": "Die Erhöhung um 20 % ist 20 % des alten Preises, also alter Preis · 0,2. Das ist 20 €, wenn der alte Preis 100 € ist. Bei 250 €: Der Faktor ist 1,2, also 250 € · 1,2 = 300 €. Mit der Regel des Händlers wären es 250 € + 20 € = 270 €, also 30 € zu wenig. Die Prozente beziehen sich auf den jeweiligen Grundwert; ein fester Betrag passt nur bei einem einzigen Preis."
    }
   },
   {
@@ -883,7 +902,7 @@
      "rechnung": "2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "erst den Gesamtfaktor in Zeile 2 für falsch gehalten; er folgt aus Zeile 1"
+     "beschreibung": "erst Zeile 2 für falsch gehalten; sie rechnet mit Zeile 1 richtig weiter"
     },
     {
      "luecke": 1,
@@ -891,7 +910,7 @@
      "rechnung": "3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "erst den Schluss in Zeile 3 für falsch gehalten"
+     "beschreibung": "erst Zeile 3 für falsch gehalten; sie rechnet mit Zeile 2 richtig weiter"
     },
     {
      "luecke": 2,
@@ -920,7 +939,7 @@
     "g": "mehrschritt",
     "y": "luecken",
     "f": {
-     "text": "Tim rechnet für einen Preis von 400 €, der erst um 30 % steigt und dann um 30 % sinkt. Zeile 1: Plus 30 % und minus 30 % heben sich auf. Zeile 2: Der Gesamtfaktor ist 1. Zeile 3: Der Preis bleibt 400 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Endpreis richtig?",
+     "text": "Tim rechnet für einen Preis von 400 €, der erst um 30 % steigt und dann um 30 % sinkt. Zeile 1: Gesamtänderung = 100 % + 30 % − 30 % = 100 %. Zeile 2: Endpreis = 100 % von 400 € = 400 €. Zeile 3: Änderung = 400 € − 400 € = 0 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Endpreis richtig?",
      "schablone": "Fehler in Zeile □; Endpreis: □ €",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -934,7 +953,7 @@
      "1",
      "400 * 1.3 * 0.7"
     ],
-    "w": "Schon Zeile 1 ist falsch: Die 30 % Senkung beziehen sich auf den erhöhten Preis. Gesamtfaktor: 1,3 · 0,7 = 0,91. Endpreis: 400 € · 0,91 = 364 €. Zeile 2 und 3 folgen nur aus dem Fehler."
+    "w": "Schon Zeile 1 ist falsch: Die 30 % Senkung beziehen sich auf den erhöhten Preis, die Prozentsätze darf man nicht einfach addieren. Gesamtfaktor: 1,3 · 0,7 = 0,91. Endpreis: 400 € · 0,91 = 364 €. Zeile 2 und 3 rechnen mit dem Fehler richtig weiter."
    }
   },
   {

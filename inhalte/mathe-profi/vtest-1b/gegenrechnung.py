@@ -340,13 +340,12 @@ def _w3_in(x, a, ad, b, bd):
 
 
 NEU.update({
-    "Ein Spielgerät ist für Kinder, die mindestens 1 Jahr": lambda: [12, int(_w3_in(F(12), 12, True, 48, False)), 48, int(_w3_in(F(48), 12, True, 48, False))],
     ER_W3 + "Ina schreibt die Angabe „höchstens 8 °C“": lambda: [3, sum(1 for k in range(0, 11) if k <= 8)],
     ER_W3 + "Das Intervall [a; 8[ enthält genau 5": lambda: next(a for a in range(-20, 8) if sum(1 for k in range(a, 8)) == 5),
     ER_W3 + "Eine Klettergruppe nimmt Kinder auf, die mindestens 8": lambda: sum(1 for x in (F(15, 2), F(8), F(25, 2), F(13), F(14)) if _w3_in(x, 8, True, 13, False)),
     ER_W3 + "Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5": lambda: sum(1 for k in range(-30, 30) if _w3_in(k, -5, True, F(9, 2), False)),
     "Aussage: „Jede Zahl aus [−2; 5[": lambda: [sum(1 for k in range(-20, 21) if _w3_in(k, -2, True, 5, False) and not _w3_in(k, -3, False, 4, True)),
-                                            [z for z in range(-40, 41) if _w3_in(F(z, 2), -2, True, 5, False) and not _w3_in(F(z, 2), -3, False, 4, True)][0]],
+                                            sum(1 for z in range(-40, 41) if z % 2 != 0 and _w3_in(F(z, 2), -2, True, 5, False) and not _w3_in(F(z, 2), -3, False, 4, True))],
     "Die Aussage „Alle ganzen Zahlen von a bis 7": lambda: min(a for a in range(-20, 7) if all(_w3_in(k, -2, False, 7, True) for k in range(a, 8))),
     "Wie viele ganze Zahlen liegen in [−6; 9], aber nicht": lambda: sum(1 for k in range(-20, 21) if _w3_in(k, -6, True, 9, True) and not _w3_in(k, -6, False, 9, False)),
     "Jemand behauptet: „Das Intervall ]0; 1[": lambda: (F(0) + 1) / 2 if _w3_in(F(1, 2), 0, False, 1, False) else None,
@@ -357,7 +356,7 @@ NEU.update({
 # ── Welle 3 (bruch.prozent_grundwert): Prozentketten mit exakten Brüchen, Rückwärtsaufgaben durch Suchen ──
 _P = lambda p: 1 + F(p, 100)
 NEU.update({
-    "Ein Händler erhöht alle Preise um 20 %": lambda: [next(x for x in range(1, 1000) if x * _P(20) - x == 20), 250 * _P(20) - 250 - 20],
+    "Ein Händler erhöht alle Preise um 20 %": lambda: [next(x for x in range(1, 1000) if x * _P(20) - x == 20), 250 * _P(20), 250 * _P(20) - (250 + 20)],
     "Ein Preis von 350 € wird mit dem Wachstumsfaktor 1,12": lambda: 350 * F("1.12") - 350,
     "Kai berechnet den Preis eines Rads für 450 €": lambda: [2, 450 * _P(6)],
     "Ein Sportverein hat 360 Mitglieder": lambda: 400 * _P(12) - 360 * _P(15),

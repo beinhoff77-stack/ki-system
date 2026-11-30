@@ -53,13 +53,13 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `gleichungen.ungleichungen` | `intervall` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | darstellung 1, mehrschritt 1, parameter 1, transfer 1, umkehr 1 | ohne 4, umkehren 1 |
 | `gleichungen.ungleichungen` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | begruenden 1, einkleidung 1, fehler 1, mehrschritt 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `gleichungen.ungleichungen` | `sachaufgabe` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | darstellung 1, einkleidung 1, transfer 2, umkehr 1 | ohne 4, umkehren 1 |
-| `zahlen.intervalle` | `schreiben` | 1 | 2 | 2 | 4 / 1 | 3 / 0 / 2 | darstellung 2, mehrschritt 1, transfer 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
+| `zahlen.intervalle` | `schreiben` | 1 | 2 | 2 | 4 / 1 | 3 / 1 / 1 | darstellung 2, mehrschritt 1, transfer 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
 | `zahlen.intervalle` | `beurteilen` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | begruenden 2, darstellung 1, mehrschritt 1, umkehr 1 | ohne 4, umkehren 1 |
 | `bruch.prozent_grundwert` | `vermehrt` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | darstellung 1, mehrschritt 1, parameter 1, transfer 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
 | `bruch.prozent_grundwert` | `zurueck` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, fehler_detektiv 1 |
 | `bruch.prozent_grundwert` | `mehrfach` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | begruenden 1, darstellung 1, mehrschritt 2, parameter 1 | ohne 4, fehler_detektiv 1 |
 | `bruch.prozent_grundwert` | `argumente` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 2, darstellung 1, einkleidung 1, mehrschritt 1 | ohne 3, bruecke 1, fehler_detektiv 1 |
-| Summe | 37 Lernziele | 37 | 87 | 87 | 125 / 86 | 91 / 48 / 72 | | |
+| Summe | 37 Lernziele | 37 | 87 | 87 | 125 / 86 | 91 / 49 / 71 | | |
 
 Typen insgesamt:
 
@@ -102,7 +102,7 @@ Formen insgesamt:
 | `zahlen.intervalle` | VT1B-190 bis VT1B-199 | 10 |
 | `bruch.prozent_grundwert` | VT1B-200 bis VT1B-219 | 20 |
 
-Fehlbilder: 700 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 701 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

@@ -13,12 +13,14 @@ ABG[(T, "argumente")] = "Die Übungen prüfen eine Werbeaussage; hier wird die w
 # ───────── vermehrt ─────────
 neu(T, "vermehrt", "test", "parameter", L(
     "Ein Händler erhöht alle Preise um 20 %. Er sagt: „Das ist dasselbe, als ob ich auf jeden Preis 20 € aufschlage.“ Für welchen alten Preis stimmt das genau? "
-    "Und um wie viel Euro ist die Erhöhung bei einem alten Preis von 250 € größer als 20 €?",
-    "alter Preis: □ €; bei 250 € größer um: □ €", [100, 30], ["20 / 0.2", "250 * 0.2 - 20"], [next(x for x in range(1, 1000) if x * 20 == 20 * 100), 250 * 20 // 100 - 20],
-    "Die Erhöhung um 20 % ist 20 % des alten Preises, also alter Preis · 0,2. Das ist 20 €, wenn der alte Preis 100 € ist. Bei 250 €: 250 € · 1,2 = 300 €, die Erhöhung ist 50 € und damit 30 € größer als 20 €. "
-    "Die Prozente beziehen sich auf den jeweiligen Grundwert; ein fester Betrag passt nur bei einem einzigen Preis.",
+    "Wie hoch ist der neue Preis bei einem alten Preis von 250 € wirklich, und um wie viel Euro liegt die Regel des Händlers dort zu niedrig?",
+    "alter Preis: □ €; neuer Preis bei 250 €: □ €; zu niedrig um: □ €", [100, 300, 30], ["20 / 0.2", "250 * 1.2", "250 * 1.2 - (250 + 20)"],
+    [next(x for x in range(1, 1000) if x * 20 == 20 * 100), 250 * 120 // 100, 250 * 120 // 100 - 250 - 20],
+    "Die Erhöhung um 20 % ist 20 % des alten Preises, also alter Preis · 0,2. Das ist 20 €, wenn der alte Preis 100 € ist. Bei 250 €: Der Faktor ist 1,2, also 250 € · 1,2 = 300 €. "
+    "Mit der Regel des Händlers wären es 250 € + 20 € = 270 €, also 30 € zu wenig. Die Prozente beziehen sich auf den jeweiligen Grundwert; ein fester Betrag passt nur bei einem einzigen Preis.",
     {0: [(20, "geglaubt, 20 % seien bei 20 € dasselbe wie 20 €", "20"), (120, "den neuen statt den alten Preis angegeben", "100 * 1.2")],
-     1: [(0, "dem Händler geglaubt", "0"), (50, "die ganze Erhöhung statt des Unterschieds zu 20 € angegeben", "250 * 0.2")]}),
+     1: [(270, "dem Händler geglaubt und 20 € aufgeschlagen", "250 + 20"), (50, "nur die Erhöhung statt des neuen Preises angegeben", "250 * 0.2")],
+     2: [(0, "dem Händler geglaubt", "0"), (50, "die ganze Erhöhung statt des Unterschieds angegeben", "250 * 0.2")]}),
     lp=LP, idee="prozent_oder_betrag", schema=False)
 neu(T, "vermehrt", "korrektur", "umkehr", Z(
     "Ein Preis von 350 € wird mit dem Wachstumsfaktor 1,12 erhöht. Um wie viel Euro steigt der Preis?",
@@ -116,11 +118,12 @@ neu(T, "mehrfach", "sicherung", "begruenden", Z(
     [B("0", "geglaubt, +10 % und −10 % höben sich auf"), B("2 * 3", "beim zweiten Artikel 303 € statt 297 € gerechnet und den Abstand der beiden Endpreise genommen")], einheit="€"),
     lp=LP, idee="reihenfolge_egal", schema=False)
 neu(T, "mehrfach", "sicherung", "mehrschritt", L(
-    "Tim rechnet für einen Preis von 400 €, der erst um 30 % steigt und dann um 30 % sinkt. Zeile 1: Plus 30 % und minus 30 % heben sich auf. Zeile 2: Der Gesamtfaktor ist 1. "
-    "Zeile 3: Der Preis bleibt 400 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Endpreis richtig?",
+    "Tim rechnet für einen Preis von 400 €, der erst um 30 % steigt und dann um 30 % sinkt. Zeile 1: Gesamtänderung = 100 % + 30 % − 30 % = 100 %. Zeile 2: Endpreis = 100 % von 400 € = 400 €. "
+    "Zeile 3: Änderung = 400 € − 400 € = 0 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Endpreis richtig?",
     "Fehler in Zeile □; Endpreis: □ €", [1, 364], ["1", "400 * 1.3 * 0.7"], [1, 400 * 13 * 7 // 100],
-    "Schon Zeile 1 ist falsch: Die 30 % Senkung beziehen sich auf den erhöhten Preis. Gesamtfaktor: 1,3 · 0,7 = 0,91. Endpreis: 400 € · 0,91 = 364 €. Zeile 2 und 3 folgen nur aus dem Fehler.",
-    {0: [(2, "erst den Gesamtfaktor in Zeile 2 für falsch gehalten; er folgt aus Zeile 1", "2"), (3, "erst den Schluss in Zeile 3 für falsch gehalten", "3")],
+    "Schon Zeile 1 ist falsch: Die 30 % Senkung beziehen sich auf den erhöhten Preis, die Prozentsätze darf man nicht einfach addieren. Gesamtfaktor: 1,3 · 0,7 = 0,91. Endpreis: 400 € · 0,91 = 364 €. "
+    "Zeile 2 und 3 rechnen mit dem Fehler richtig weiter.",
+    {0: [(2, "erst Zeile 2 für falsch gehalten; sie rechnet mit Zeile 1 richtig weiter", "2"), (3, "erst Zeile 3 für falsch gehalten; sie rechnet mit Zeile 2 richtig weiter", "3")],
      1: [(400, "Tim geglaubt und 400 € behalten", "400"), (280, "nur die Senkung auf 400 € angewandt", "400 * 0.7")]}),
     form="fehler_detektiv", lp=LP, idee="aufheben_falsch", schema=False)
 

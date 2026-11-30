@@ -22,13 +22,13 @@ ABG[(T, "schreiben")] = "Die Übungen schreiben eine Angabe als Intervall; hier 
 ABG[(T, "beurteilen")] = "Die Übungen beurteilen eine Aussage über ein Intervall; hier werden Gegenbeispiele gesucht, die keine ganzen Zahlen sind, Unterschiede nur an den Grenzen gezählt und rückwärts der kleinste Anfang bestimmt, für den eine Aussage stimmt."
 
 # ───────── schreiben ─────────
-neu(T, "schreiben", "test", "darstellung", L(
-    "Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Schreibe den erlaubten Bereich für das Alter in Monaten als Intervall. "
-    "Gib beide Grenzen in Monaten an und für jede Grenze, ob sie zum Intervall gehört: 1 heißt „gehört dazu, die Klammer zeigt zur Zahl hin“, 0 heißt „gehört nicht dazu, die Klammer zeigt weg“.",
-    "linke Grenze: □ Monate, gehört dazu: □; rechte Grenze: □ Monate, gehört dazu: □", [12, 1, 48, 0], ["1 * 12", "1", "4 * 12", "0"], [12, 1, 48, 0],
+neu(T, "schreiben", "test", "darstellung", W(
+    "Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Welches Intervall beschreibt den erlaubten Bereich für das Alter in Monaten?",
+    "[12; 48[",
+    [("]12; 48]", "beide Klammern verkehrt herum gesetzt"), ("[12; 48]", "„jünger als 4 Jahre“ so gelesen, als gehöre die 48 dazu"),
+     ("[1; 4[", "die Grenzen in Jahren statt in Monaten angegeben")],
     "1 Jahr = 12 Monate, 4 Jahre = 48 Monate. „Mindestens 1 Jahr“: 12 gehört dazu, die Klammer zeigt zur 12 hin. „Jünger als 4 Jahre“: 48 gehört nicht dazu, die Klammer zeigt weg. Das Intervall ist [12; 48[.",
-    {0: [(1, "die Grenze in Jahren statt in Monaten angegeben", "1")], 1: [(0, "„mindestens“ so gelesen, als gehöre die Grenze nicht dazu", "0")],
-     2: [(4, "die Grenze in Jahren statt in Monaten angegeben", "4")], 3: [(1, "„jünger als“ so gelesen, als gehöre die Grenze dazu", "1")]}),
+    lambda: _in(12, 12, True, 48, False) and not _in(48, 12, True, 48, False) and _in(47, 12, True, 48, False) and not _in(5, 12, True, 48, False)),
     lp=LP, idee="angabe_zu_grenzen", schema=False)
 neu(T, "schreiben", "korrektur", "mehrschritt", L(
     ER + "Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. "
@@ -61,15 +61,16 @@ neu(T, "schreiben", "sicherung", "darstellung", Z(
 
 # ───────── beurteilen ─────────
 neu(T, "beurteilen", "test", "begruenden", L(
-    "Aussage: „Jede Zahl aus [−2; 5[ liegt auch in ]−3; 4].“ Wie viele ganze Zahlen sind Gegenbeispiele zu dieser Aussage? "
-    "Die Aussage ist trotzdem falsch: Gib ein Gegenbeispiel als Bruch mit dem Nenner 2 an.",
-    "ganze Gegenbeispiele: □; Gegenbeispiel: □/2", [0, 9], ["0", "2 * 4 + 1"],
+    "Aussage: „Jede Zahl aus [−2; 5[ liegt auch in ]−3; 4].“ Prüfe die Aussage. Ein Gegenbeispiel ist eine Zahl aus [−2; 5[, die nicht in ]−3; 4] liegt. "
+    "Wie viele ganze Zahlen sind Gegenbeispiele? Und wie viele Gegenbeispiele gibt es unter den halben Zahlen wie 3/2 oder 7/2 (Brüche mit dem Nenner 2, die keine ganzen Zahlen sind)?",
+    "ganze Zahlen: □; halbe Zahlen: □", [0, 1], ["0", "(9 - 7) / 2"],
     [sum(1 for k in range(-20, 21) if _in(k, -2, True, 5, False) and not _in(k, -3, False, 4, True)),
-     next(z for z in range(-20, 21) if _in(F(z, 2), -2, True, 5, False) and not _in(F(z, 2), -3, False, 4, True))],
+     sum(1 for z in range(-40, 41) if z % 2 and _in(F(z, 2), -2, True, 5, False) and not _in(F(z, 2), -3, False, 4, True))],
     "Gegenbeispiele liegen in [−2; 5[, aber nicht in ]−3; 4]. Links ist alles in Ordnung, denn −2 liegt in ]−3; 4]. Rechts fehlen die Zahlen über 4 und unter 5. "
-    "Die 4 gehört noch zu ]−3; 4], die 5 gehört nicht zu [−2; 5[. Ganze Gegenbeispiele gibt es also keine; 4,5 = 9/2 ist eines. Ein Intervall enthält nicht nur ganze Zahlen.",
+    "Die 4 gehört noch zu ]−3; 4], die 5 gehört nicht zu [−2; 5[. Ganze Gegenbeispiele gibt es also keine. Von den halben Zahlen liegt nur 9/2 = 4,5 dort; die nächste, 11/2, ist schon größer als 5. "
+    "Die Aussage ist also falsch, obwohl keine ganze Zahl sie widerlegt: Ein Intervall enthält nicht nur ganze Zahlen.",
     {0: [(1, "die 5 als Gegenbeispiel gezählt; sie gehört nicht zu [−2; 5[", "1"), (2, "die 4 und die 5 gezählt", "2")],
-     1: [(8, "die 4 genommen; sie liegt in ]−3; 4]", "2 * 4"), (10, "die 5 genommen; sie gehört nicht zu [−2; 5[", "2 * 5")]}),
+     1: [(0, "nur ganze Zahlen im Blick und die Aussage für richtig gehalten", "0"), (2, "über die 5 hinaus weitergezählt; die 5 ist die rechte Grenze von [−2; 5[", "2")]}),
     lp=LP, idee="gegenbeispiel_nicht_ganz", schema=False)
 neu(T, "beurteilen", "korrektur", "umkehr", Z(
     "Die Aussage „Alle ganzen Zahlen von a bis 7 liegen in ]−2; 7]“ ist richtig; a ist eine ganze Zahl, die kleiner als 7 ist. Welches ist die kleinste mögliche Zahl a?",

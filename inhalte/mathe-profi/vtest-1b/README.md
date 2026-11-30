@@ -49,29 +49,29 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `terme.potenzgesetze_ganzzahlig` | `warum_gilt` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `exponent_und_potenz` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, umkehren 1 |
 | `terme.potenzgesetze_ganzzahlig` | `fehler_ganz` | 1 | 2 | 2 | 3 / 2 | 2 / 0 / 3 | begruenden 1, darstellung 2, fehler 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
-| `gleichungen.ungleichungen` | `umdrehen` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, mehrschritt 2, parameter 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
-| `gleichungen.ungleichungen` | `intervall` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | darstellung 1, mehrschritt 1, parameter 1, transfer 1, umkehr 1 | ohne 4, umkehren 1 |
-| `gleichungen.ungleichungen` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 3 / 1 / 1 | begruenden 1, einkleidung 1, fehler 1, mehrschritt 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
+| `gleichungen.ungleichungen` | `umdrehen` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | begruenden 1, mehrschritt 2, parameter 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
+| `gleichungen.ungleichungen` | `intervall` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | darstellung 1, mehrschritt 1, parameter 1, transfer 1, umkehr 1 | ohne 4, umkehren 1 |
+| `gleichungen.ungleichungen` | `pruefen` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | begruenden 1, einkleidung 1, fehler 1, mehrschritt 1, umkehr 1 | ohne 2, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `gleichungen.ungleichungen` | `sachaufgabe` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | darstellung 1, einkleidung 1, transfer 2, umkehr 1 | ohne 4, umkehren 1 |
-| `zahlen.intervalle` | `schreiben` | 1 | 2 | 2 | 4 / 1 | 2 / 0 / 3 | darstellung 2, mehrschritt 1, transfer 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
+| `zahlen.intervalle` | `schreiben` | 1 | 2 | 2 | 4 / 1 | 3 / 0 / 2 | darstellung 2, mehrschritt 1, transfer 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
 | `zahlen.intervalle` | `beurteilen` | 1 | 2 | 2 | 3 / 2 | 4 / 0 / 1 | begruenden 2, darstellung 1, mehrschritt 1, umkehr 1 | ohne 4, umkehren 1 |
 | `bruch.prozent_grundwert` | `vermehrt` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | darstellung 1, mehrschritt 1, parameter 1, transfer 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
 | `bruch.prozent_grundwert` | `zurueck` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, fehler_detektiv 1 |
-| `bruch.prozent_grundwert` | `mehrfach` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | begruenden 1, mehrschritt 2, parameter 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
-| `bruch.prozent_grundwert` | `argumente` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 2, darstellung 1, mehrschritt 1, umkehr 1 | ohne 3, fehler_detektiv 1, umkehren 1 |
-| Summe | 37 Lernziele | 37 | 87 | 87 | 125 / 86 | 87 / 50 / 74 | | |
+| `bruch.prozent_grundwert` | `mehrfach` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | begruenden 1, darstellung 1, mehrschritt 2, parameter 1 | ohne 4, fehler_detektiv 1 |
+| `bruch.prozent_grundwert` | `argumente` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 2, darstellung 1, einkleidung 1, mehrschritt 1 | ohne 3, bruecke 1, fehler_detektiv 1 |
+| Summe | 37 Lernziele | 37 | 87 | 87 | 125 / 86 | 91 / 48 / 72 | | |
 
 Typen insgesamt:
 
 | Typ | Aufgaben | Anteil |
 |---|---|---|
-| umkehr | 46 | 22 % |
-| darstellung | 41 | 19 % |
+| umkehr | 44 | 21 % |
+| darstellung | 42 | 20 % |
 | begruenden | 30 | 14 % |
 | mehrschritt | 26 | 12 % |
 | transfer | 20 | 9 % |
 | fehler | 16 | 8 % |
-| einkleidung | 12 | 6 % |
+| einkleidung | 13 | 6 % |
 | parameter | 12 | 6 % |
 | rueckwaerts | 8 | 4 % |
 
@@ -79,10 +79,10 @@ Formen insgesamt:
 
 | Form | Aufgaben | Anteil |
 |---|---|---|
-| (ohne Form) | 125 | 59 % |
-| umkehren | 30 | 14 % |
+| (ohne Form) | 126 | 60 % |
+| umkehren | 28 | 13 % |
 | fehler_detektiv | 25 | 12 % |
-| bruecke | 24 | 11 % |
+| bruecke | 25 | 12 % |
 | zwei_wege | 5 | 2 % |
 | verfahren_waehlen | 2 | 1 % |
 
@@ -102,7 +102,7 @@ Formen insgesamt:
 | `zahlen.intervalle` | VT1B-190 bis VT1B-199 | 10 |
 | `bruch.prozent_grundwert` | VT1B-200 bis VT1B-219 | 20 |
 
-Fehlbilder: 703 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 700 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

@@ -27,33 +27,43 @@
    "idee": "angabe_zu_grenzen",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "15 - 6",
-    "15 - 1"
+    "1 * 12",
+    "1",
+    "4 * 12",
+    "0"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 10,
-     "rechnung": "15 - 6 + 1",
+     "antwort": 1,
+     "rechnung": "1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "auch 15 mitgezählt; „jünger als 15“ schließt 15 aus"
-    },
-    {
-     "luecke": 1,
-     "antwort": 8,
-     "rechnung": "15 - 6 - 1",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "auch die 6 weggelassen; „mindestens 6“ schließt 6 ein"
+     "beschreibung": "die Grenze in Jahren statt in Monaten angegeben"
     },
     {
      "luecke": 2,
-     "antwort": 15,
-     "rechnung": "15",
+     "antwort": 0,
+     "rechnung": "0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die 15 mitgenommen"
+     "beschreibung": "„mindestens“ so gelesen, als gehöre die Grenze nicht dazu"
+    },
+    {
+     "luecke": 3,
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze in Jahren statt in Monaten angegeben"
+    },
+    {
+     "luecke": 4,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "„jünger als“ so gelesen, als gehöre die Grenze dazu"
     }
    ],
    "regel": "id.algebra.gleichung_loesen",
@@ -67,21 +77,25 @@
     "g": "darstellung",
     "y": "luecken",
     "f": {
-     "text": "Für einen Kinderfahrschein muss man mindestens 6 Jahre alt und jünger als 15 Jahre sein. Für das Alter x (in Jahren, auch mit Bruchteilen wie 6,5) bilden die erlaubten Werte ein Intervall. Wie viele ganze Altersjahre gehören zum Intervall, und welches ist das höchste ganze Alter darin?",
-     "schablone": "ganze Altersjahre: □; höchstes ganzes Alter: □",
+     "text": "Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Schreibe den erlaubten Bereich für das Alter in Monaten als Intervall. Gib beide Grenzen in Monaten an und für jede Grenze, ob sie zum Intervall gehört: 1 heißt „gehört dazu, die Klammer zeigt zur Zahl hin“, 0 heißt „gehört nicht dazu, die Klammer zeigt weg“.",
+     "schablone": "linke Grenze: □ Monate, gehört dazu: □; rechte Grenze: □ Monate, gehört dazu: □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      9,
-      14
+      12,
+      1,
+      48,
+      0
      ]
     },
     "c": [
-     "15 - 6",
-     "15 - 1"
+     "1 * 12",
+     "1",
+     "4 * 12",
+     "0"
     ],
-    "w": "„Mindestens 6“ heißt: 6 gehört dazu, die Klammer zeigt zur 6 hin. „Jünger als 15“ heißt: 15 gehört nicht dazu, die Klammer zeigt weg. Das Intervall ist [6; 15[. Ganze Altersjahre: 6, 7, …, 14, das sind 9; das höchste ist 14."
+    "w": "1 Jahr = 12 Monate, 4 Jahre = 48 Monate. „Mindestens 1 Jahr“: 12 gehört dazu, die Klammer zeigt zur 12 hin. „Jünger als 4 Jahre“: 48 gehört nicht dazu, die Klammer zeigt weg. Das Intervall ist [12; 48[."
    }
   },
   {
@@ -145,7 +159,7 @@
     "g": "mehrschritt",
     "y": "luecken",
     "f": {
-     "text": "Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. Zeile 3: Nach unten gibt es kein Ende, also schreibe ich −∞ mit einer Klammer, die zur −∞ hin zeigt: [−∞; 8]. In welcher Zeile steckt der erste Fehler, und wie viele ganze Zahlen von 0 bis 10 (einschließlich) liegen im richtigen Intervall?",
+     "text": "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. Zeile 3: Nach unten gibt es kein Ende, also schreibe ich −∞ mit einer Klammer, die zur −∞ hin zeigt: [−∞; 8]. In welcher Zeile steckt der erste Fehler, und wie viele der ganzen Zahlen 0, 1, 2, …, 10 liegen im richtigen Intervall?",
      "schablone": "Fehler in Zeile □; Anzahl: □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
@@ -202,7 +216,7 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Das Intervall [a; 8[ enthält genau 5 ganze Zahlen; a ist eine ganze Zahl. Welche Zahl ist a?"
+     "text": "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Das Intervall [a; 8[ enthält genau 5 ganze Zahlen; a ist eine ganze Zahl. Welche Zahl ist a?"
     },
     "o": {
      "wert": 3
@@ -223,43 +237,22 @@
    "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
    "abgrenzung": "Die Übungen schreiben eine Angabe als Intervall; hier wird an den ganzen Zahlen sichtbar, ob die Grenzen richtig gesetzt sind, ein Fehler bei ∞ gefunden, rückwärts eine Grenze bestimmt und eine Angabe aus zwei Bedingungen gebildet.",
    "idee": "zwei_angaben",
-   "antwortform": "luecken",
-   "loesung_rechnung": [
-    "10 + 1",
-    "13 - 1"
-   ],
+   "antwortform": "zahl",
+   "loesung_rechnung": "1 + 1",
    "fehlbilder": [
     {
-     "luecke": 1,
-     "antwort": 10,
-     "rechnung": "10",
+     "antwort": 3,
+     "rechnung": "3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "„über 10“ so gelesen, als gehöre die 10 dazu"
+     "beschreibung": "auch die 13 mitgezählt, als gehöre die Grenze dazu"
     },
     {
-     "luecke": 1,
-     "antwort": 8,
-     "rechnung": "8",
+     "antwort": 1,
+     "rechnung": "1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur die Klettergruppe beachtet"
-    },
-    {
-     "luecke": 2,
-     "antwort": 13,
-     "rechnung": "13",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "„jünger als 13“ so gelesen, als gehöre die 13 dazu"
-    },
-    {
-     "luecke": 2,
-     "antwort": 16,
-     "rechnung": "16",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur die Schwimmgruppe beachtet"
+     "beschreibung": "die 8 nicht mitgezählt, als gehöre die Grenze nicht dazu"
     }
    ],
    "regel": "id.algebra.gleichung_loesen",
@@ -270,23 +263,16 @@
     "p": "sicherung",
     "s": 3,
     "g": "transfer",
-    "y": "luecken",
+    "y": "zahl",
     "f": {
-     "text": "Eine Klettergruppe nimmt Kinder ab 8 Jahren auf, die jünger als 13 sind. Eine Schwimmgruppe nimmt Kinder über 10 bis einschließlich 16 Jahre auf. Ein Kind will in beide Gruppen. Welches ist das kleinste und welches das größte ganze Alter, mit dem das geht?",
-     "schablone": "kleinstes ganzes Alter: □; größtes ganzes Alter: □",
-     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+     "text": "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Eine Klettergruppe nimmt Kinder auf, die mindestens 8 Jahre alt und jünger als 13 Jahre sind. Schreibe das als Intervall für das Alter in Jahren. Wie viele der Altersangaben 7,5 Jahre, 8 Jahre, 12,5 Jahre, 13 Jahre und 14 Jahre liegen darin?"
     },
     "o": {
-     "werte": [
-      11,
-      12
-     ]
+     "wert": 2,
+     "einheit": "Angaben"
     },
-    "c": [
-     "10 + 1",
-     "13 - 1"
-    ],
-    "w": "Klettern: [8; 13[. Schwimmen: „über 10“ schließt die 10 aus, „bis einschließlich 16“ schließt die 16 ein: ]10; 16]. In beiden liegt ]10; 13[. Ganze Altersjahre darin: 11 und 12."
+    "c": "1 + 1",
+    "w": "„Mindestens 8“: 8 gehört dazu. „Jünger als 13“: 13 gehört nicht dazu. Das Intervall ist [8; 13[. Darin liegen 8 und 12,5, also 2 der Angaben; 7,5 ist zu jung, 13 und 14 sind zu alt."
    }
   },
   {
@@ -329,7 +315,7 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5 und kleiner als 4,5“ beschreibt?"
+     "text": "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5 und kleiner als 4,5“ beschreibt?"
     },
     "o": {
      "wert": 10,

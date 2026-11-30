@@ -36,7 +36,7 @@ Kennungen VT1B-200 bis VT1B-219 (20 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 ## Blindlösung (Vorgabe 20)
 
-Steht aus. Eingabe: `blind-welle3-bruch.prozent_grundwert.md` (ohne Lösungen).
+1. Lauf (vom Koordinator veranlasst): alle Antworten wie Soll. Danach nach den Befunden geändert (Spalte „Blindlösung“); für die geänderten Aufgaben steht der 2. Lauf aus. Eingabe: `blind-welle3-bruch.prozent_grundwert.md` (neu erzeugt, ohne Lösungen).
 
 ## Tabelle je Aufgabe (Vorgabe 19)
 
@@ -44,23 +44,23 @@ Eigenprüfung 1–17 vom Verfasser einzeln durchgegangen; „✓“ = kein Befun
 
 | Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Soll | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|---|
-| VT1B-200 | vermehrt | Test | transfer / – / luecken | nein | [2520, 2530] | ✓ | steht aus | Lücken mit Tausenderzahl (2520, 2530). |
-| VT1B-201 | vermehrt | Korrektur | umkehr / umkehren / zahl | nein | 42 | ✓ | steht aus | – |
-| VT1B-202 | vermehrt | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | [2, 477] | ✓ | steht aus | – |
-| VT1B-203 | vermehrt | Sicherung | parameter / – / zahl | nein | 172.5 | ✓ | steht aus | Wort „Prozentsatz“ ist erst in Etappe 5 erklärt; Aufgabe gehört zu Etappe 2. |
-| VT1B-204 | vermehrt | Sicherung | darstellung / – / zahl | ja | 80 | ✓ | steht aus | – |
-| VT1B-205 | zurueck | Test | rueckwaerts / – / luecken | nein | [48, 3] | ✓ | steht aus | – |
-| VT1B-206 | zurueck | Korrektur | umkehr / – / zahl | ja | 60 | ✓ | steht aus | – |
-| VT1B-207 | zurueck | Korrektur | darstellung / – / zahl | nein | 80 | ✓ | steht aus | – |
-| VT1B-208 | zurueck | Sicherung | begruenden / – / auswahl | nein | Er war 50 €, denn 60 € sind 120 % des Preises vorher. | ✓ | steht aus | Begründungs-Auswahl; jede Möglichkeit nennt einen eigenen Preis und einen eigenen Grund, nur die richtige stimmt in beidem. |
-| VT1B-209 | zurueck | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [2, 90] | ✓ | steht aus | – |
-| VT1B-210 | mehrfach | Test | parameter / – / luecken | nein | [25, 4] | ✓ | steht aus | – |
-| VT1B-211 | mehrfach | Korrektur | umkehr / umkehren / zahl | nein | 10 | ✓ | steht aus | – |
-| VT1B-212 | mehrfach | Korrektur | mehrschritt / – / zahl | ja | 0 | ✓ | steht aus | Soll 0 € (Preis wieder gleich) – gewollt, Schema-Aufgabe. |
-| VT1B-213 | mehrfach | Sicherung | begruenden / – / zahl | nein | 3 | ✓ | steht aus | – |
-| VT1B-214 | mehrfach | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [1, 364] | ✓ | steht aus | – |
-| VT1B-215 | argumente | Test | begruenden / – / luecken | nein | [40, 32] | ✓ | steht aus | – |
-| VT1B-216 | argumente | Korrektur | umkehr / umkehren / zahl | nein | 20 | ✓ | steht aus | – |
-| VT1B-217 | argumente | Korrektur | darstellung / – / auswahl | ja | 50 € · 0,8 = 40 €. | ✓ | steht aus | Auswahl „mathematisches Argument“ ist Schema (Begriff der Karte); die richtige ist als einzige Rechnung erkennbar – das ist der Lerninhalt. |
-| VT1B-218 | argumente | Sicherung | begruenden / – / zahl | nein | 90 | ✓ | steht aus | – |
-| VT1B-219 | argumente | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [2, 396] | ✓ | steht aus | – |
+| VT1B-200 | vermehrt | Test | parameter / – / luecken | nein | [100, 30] | ✓ | bestanden (1. Lauf), danach geändert: Test nur Formel anwenden → Entscheidung Prozent oder fester Betrag: Für welchen Preis sind 20 % = 20 €, um wie viel größer bei 250 € [100; 30] | Lücken mit Tausenderzahl (2520, 2530). |
+| VT1B-201 | vermehrt | Korrektur | umkehr / umkehren / zahl | nein | 42 | ✓ | bestanden (1. Lauf) | – |
+| VT1B-202 | vermehrt | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | [2, 477] | ✓ | bestanden (1. Lauf) | – |
+| VT1B-203 | vermehrt | Sicherung | transfer / – / zahl | nein | 34 | ✓ | bestanden (1. Lauf), danach geändert: gehörte zu Etappe prozentsatz → zwei Vereine mit verschiedenen Grundwerten vergleichen (Soll 34), ohne „Prozentsatz“ | Wort „Prozentsatz“ ist erst in Etappe 5 erklärt; Aufgabe gehört zu Etappe 2. |
+| VT1B-204 | vermehrt | Sicherung | darstellung / – / zahl | ja | 80 | ✓ | bestanden (1. Lauf) | – |
+| VT1B-205 | zurueck | Test | rueckwaerts / – / luecken | nein | [48, 3] | ✓ | bestanden (1. Lauf) | – |
+| VT1B-206 | zurueck | Korrektur | umkehr / – / zahl | ja | 60 | ✓ | bestanden (1. Lauf) | – |
+| VT1B-207 | zurueck | Korrektur | darstellung / – / zahl | nein | 80 | ✓ | bestanden (1. Lauf) | – |
+| VT1B-208 | zurueck | Sicherung | begruenden / – / auswahl | nein | Er war 50 €, denn 60 € sind 120 % des Preises vorher. | ✓ | bestanden (1. Lauf) | Begründungs-Auswahl; jede Möglichkeit nennt einen eigenen Preis und einen eigenen Grund, nur die richtige stimmt in beidem. |
+| VT1B-209 | zurueck | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [2, 90] | ✓ | bestanden (1. Lauf) | – |
+| VT1B-210 | mehrfach | Test | parameter / – / luecken | nein | [25, 4] | ✓ | bestanden (1. Lauf) | 210 (Faktor rückwärts, Test): belassen; 1 : 0,8 = 1,25 ist Teilen durch den Faktor wie in Etappe „zurueck“, also mit Kartenmitteln lösbar. |
+| VT1B-211 | mehrfach | Korrektur | darstellung / – / zahl | nein | 21 | ✓ | bestanden (1. Lauf), danach geändert: brauchte Umkehrung des Quadrierens → vorwärts: zweimal 10 % ergibt insgesamt 21 % | – |
+| VT1B-212 | mehrfach | Korrektur | mehrschritt / – / zahl | ja | 0 | ✓ | bestanden (1. Lauf) | Soll 0 € (Preis wieder gleich) – gewollt, Schema-Aufgabe. |
+| VT1B-213 | mehrfach | Sicherung | begruenden / – / zahl | nein | 3 | ✓ | bestanden (1. Lauf) | – |
+| VT1B-214 | mehrfach | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [1, 364] | ✓ | bestanden (1. Lauf) | – |
+| VT1B-215 | argumente | Test | begruenden / – / luecken | nein | [40, 32] | ✓ | bestanden (1. Lauf) | – |
+| VT1B-216 | argumente | Korrektur | einkleidung / bruecke / zahl | nein | 36 | ✓ | bestanden (1. Lauf), danach geändert: brauchte Umkehrung des Quadrierens → Werbung „zweimal 20 % = 40 %“ nachrechnen (Soll 36) | – |
+| VT1B-217 | argumente | Korrektur | darstellung / – / auswahl | ja | 50 € · 0,8 = 40 € | ✓ | bestanden (1. Lauf), danach geändert: Ablenker ohne Rechnung → vier gleich gebaute Rechnungen, nur eine passt zum gezahlten Preis | Auswahl „mathematisches Argument“ ist Schema (Begriff der Karte); die richtige ist als einzige Rechnung erkennbar – das ist der Lerninhalt. |
+| VT1B-218 | argumente | Sicherung | begruenden / – / zahl | nein | 90 | ✓ | bestanden (1. Lauf) | – |
+| VT1B-219 | argumente | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [2, 396] | ✓ | bestanden (1. Lauf) | – |

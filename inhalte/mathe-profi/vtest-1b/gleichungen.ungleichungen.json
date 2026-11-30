@@ -231,29 +231,22 @@
    "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
    "abgrenzung": "Die Übungen lösen eine Ungleichung mit negativem Faktor; hier wird aus der Lösung auf den Faktor zurückgeschlossen, ein fehlendes Umdrehen in einer Rechnung gefunden und eine falsche Begründung für das Umdrehen beurteilt.",
    "idee": "grund_fuers_umdrehen",
-   "antwortform": "auswahl",
-   "loesung_rechnung": null,
+   "antwortform": "zahl",
+   "loesung_rechnung": "1 + 1 + 1",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Umgedreht wird, weil rechts eine positive Zahl steht.",
+     "antwort": 1,
+     "rechnung": "1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, die Zahl rechts entscheide; bei −4x > −8 wird ebenso umgedreht, bei 4x > 8 nicht"
+     "beschreibung": "nicht umgedreht; dann hätte nur −4x < 12 die Form „x < …“"
     },
     {
-     "index": 1,
-     "antwort": "Umgedreht wird, weil links ein x steht und rechts nur eine Zahl.",
+     "antwort": 4,
+     "rechnung": "4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, die Form der Seiten entscheide; bei 4x > 8 steht auch links ein x, und es wird nicht umgedreht"
-    },
-    {
-     "index": 3,
-     "antwort": "Umgedreht wird, weil aus > beim Lösen einer Ungleichung immer < wird.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, man drehe immer um; bei 4x > 8 bleibt es bei x > 2"
+     "beschreibung": "auch bei −4x < 12 die Form „x < …“ behalten, obwohl dort umgedreht werden muss"
     }
    ],
    "regel": "rr.waage",
@@ -264,20 +257,15 @@
     "p": "sicherung",
     "s": 3,
     "g": "begruenden",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Mia löst −4x > 8 und dreht dabei das Zeichen um: x < −2. Welche Begründung für das Umdrehen ist richtig?"
+     "text": "Löse die fünf Ungleichungen 5x > 15, −5x > 15, −5x > −15, −4x < 12 und −7x > 14 jeweils nach x auf. Bei wie vielen hat die Lösung die Form „x < eine Zahl“?"
     },
-    "a": [
-     "Umgedreht wird, weil rechts eine positive Zahl steht.",
-     "Umgedreht wird, weil links ein x steht und rechts nur eine Zahl.",
-     "Umgedreht wird, weil beide Seiten durch die Zahl −4 geteilt werden.",
-     "Umgedreht wird, weil aus > beim Lösen einer Ungleichung immer < wird."
-    ],
     "o": {
-     "index": 2
+     "wert": 3
     },
-    "w": "Man teilt beide Seiten durch −4. Teilen durch eine negative Zahl dreht die Reihenfolge um: Aus 2 < 3 wird −2 > −3. Darum wird aus > hier <: x < −2. Probe: −3 gibt 12 > 8, stimmt; −1 gibt 4 > 8, falsch. Bei 4x > 8 wird nicht umgedreht (x > 2), auch bei −4x > −8 wird umgedreht (x < 2)."
+    "c": "1 + 1 + 1",
+    "w": "Teilt man durch eine negative Zahl, dreht sich das Zeichen um. 5x > 15 gibt x > 3. −5x > 15 gibt x < −3. −5x > −15 gibt x < 3. −4x < 12 gibt x > −3. −7x > 14 gibt x < −2. Die Form „x < …“ haben also 3 Ungleichungen. Ohne Umdrehen hätte nur −4x < 12 diese Form."
    }
   },
   {
@@ -293,21 +281,21 @@
    "abgrenzung": "Die Übungen lösen eine Ungleichung mit negativem Faktor; hier wird aus der Lösung auf den Faktor zurückgeschlossen, ein fehlendes Umdrehen in einer Rechnung gefunden und eine falsche Begründung für das Umdrehen beurteilt.",
    "idee": "umdrehen_rechnen",
    "antwortform": "zahl",
-   "loesung_rechnung": "(29 - 5) / -6",
+   "loesung_rechnung": "(29 - 5) / -6 - 1",
    "fehlbilder": [
     {
-     "antwort": 4,
-     "rechnung": "24 / 6",
+     "antwort": -4,
+     "rechnung": "-4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Minus vor der 6 übersehen"
+     "beschreibung": "die Grenze −4 mitgenommen"
     },
     {
-     "antwort": 24,
-     "rechnung": "29 - 5",
+     "antwort": -3,
+     "rechnung": "-3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nach dem Abziehen nicht durch −6 geteilt"
+     "beschreibung": "nicht umgedreht (x > −4) und die kleinste ganze Lösung genannt"
     }
    ],
    "regel": "rr.waage",
@@ -320,13 +308,13 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Löse −6x + 5 ≥ 29. Die Lösung hat die Form x ≤ □. Welche Zahl gehört in das Kästchen?"
+     "text": "Gib die größte ganze Zahl x an, für die −6x + 5 > 29 gilt."
     },
     "o": {
-     "wert": -4
+     "wert": -5
     },
-    "c": "(29 - 5) / -6",
-    "w": "5 abziehen: −6x ≥ 24. Durch −6 teilen und umdrehen: x ≤ −4. Probe: x = −4 gibt 29 ≥ 29, stimmt; x = −3 gibt 23 ≥ 29, falsch."
+    "c": "(29 - 5) / -6 - 1",
+    "w": "5 abziehen: −6x > 24. Durch −6 teilen und umdrehen: x < −4. Die −4 gehört nicht dazu, die größte ganze Zahl ist −5. Probe: x = −5 gibt 35 > 29, stimmt; x = −4 gibt 29 > 29, falsch."
    }
   },
   {
@@ -518,28 +506,23 @@
    "zaehlt": "ja",
    "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
    "abgrenzung": "Die Übungen geben eine Lösungsmenge als Intervall an; hier wird aus dem Intervall auf eine Zahl der Ungleichung zurückgeschlossen, die Grenze über die kleinste ganze Lösung geprüft und eine Ungleichung mit Parameter so gewählt, dass eine bestimmte Zahl die größte Lösung ist.",
-   "idee": "parameter_groesste_loesung",
-   "antwortform": "luecken",
-   "loesung_rechnung": [
-    "2 * 7 + 1",
-    "2 * 8"
-   ],
+   "idee": "parameter_aus_intervall",
+   "antwortform": "zahl",
+   "loesung_rechnung": "6 * 3.5",
    "fehlbilder": [
     {
-     "luecke": 1,
-     "antwort": 14,
-     "rechnung": "2 * 7",
+     "antwort": 3.5,
+     "rechnung": "3.5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "k = 14 genommen; dann ist x < 7, und 7 gehört nicht dazu"
+     "beschreibung": "die Grenze 3,5 als k genommen"
     },
     {
-     "luecke": 2,
-     "antwort": 17,
-     "rechnung": "2 * 8 + 1",
+     "antwort": 9.5,
+     "rechnung": "3.5 + 6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "k = 17 genommen; dann ist x < 8,5, und 8 gehört dazu"
+     "beschreibung": "6 addiert statt malgenommen"
     }
    ],
    "regel": "id.algebra.gleichung_loesen",
@@ -550,23 +533,15 @@
     "p": "sicherung",
     "s": 3,
     "g": "parameter",
-    "y": "luecken",
+    "y": "zahl",
     "f": {
-     "text": "In der Ungleichung 2x < k ist k eine ganze Zahl. Die größte ganze Zahl in der Lösungsmenge soll 7 sein. Welches ist die kleinste mögliche Zahl k, und welches die größte?",
-     "schablone": "kleinstes k = □; größtes k = □",
-     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+     "text": "Für welche Zahl k beschreibt das Intervall ]−∞; 3,5[ genau alle Lösungen der Ungleichung 6x < k?"
     },
     "o": {
-     "werte": [
-      15,
-      16
-     ]
+     "wert": 21
     },
-    "c": [
-     "2 * 7 + 1",
-     "2 * 8"
-    ],
-    "w": "Die Lösung ist x < k : 2. Damit 7 dazugehört, muss 7 < k : 2 sein, also k > 14. Damit 8 nicht dazugehört, darf k : 2 höchstens 8 sein, also k ≤ 16. Ganze k: 15 und 16. Probe: k = 15 gibt x < 7,5, k = 16 gibt x < 8; in beiden Fällen ist 7 die größte ganze Lösung. Mit k = 17 wäre x < 8,5, und 8 gehörte dazu."
+    "c": "6 * 3.5",
+    "w": "Aus 6x < k folgt x < k : 6. Das Intervall ]−∞; 3,5[ heißt x < 3,5, also k : 6 = 3,5 und k = 21. Probe: 6x < 21 gibt x < 3,5."
    }
   },
   {
@@ -582,18 +557,18 @@
    "abgrenzung": "Die Übungen geben eine Lösungsmenge als Intervall an; hier wird aus dem Intervall auf eine Zahl der Ungleichung zurückgeschlossen, die Grenze über die kleinste ganze Lösung geprüft und eine Ungleichung mit Parameter so gewählt, dass eine bestimmte Zahl die größte Lösung ist.",
    "idee": "intervall_rechnen",
    "antwortform": "zahl",
-   "loesung_rechnung": "(9 + 6) / -3",
+   "loesung_rechnung": "(9 + 6) / -3 + 1",
    "fehlbilder": [
     {
-     "antwort": 5,
-     "rechnung": "(9 + 6) / 3",
+     "antwort": -5,
+     "rechnung": "-5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Minus vor 3x übersehen"
+     "beschreibung": "die Grenze −5 mitgezählt"
     },
     {
-     "antwort": -4,
-     "rechnung": "(9 + 3) / -3",
+     "antwort": -3,
+     "rechnung": "(9 + 3) / -3 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "die Klammer zu 2x − 3 aufgelöst"
@@ -609,13 +584,13 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Die Lösungsmenge der Ungleichung 2(x − 3) < 5x + 9 ist ein Intervall der Form ]□; ∞[. Welche Zahl gehört in das Kästchen?"
+     "text": "Die Lösungsmenge der Ungleichung 2(x − 3) < 5x + 9 ist ein Intervall. Welche ist die kleinste ganze Zahl in diesem Intervall?"
     },
     "o": {
-     "wert": -5
+     "wert": -4
     },
-    "c": "(9 + 6) / -3",
-    "w": "Klammer auflösen: 2x − 6 < 5x + 9. 5x abziehen: −3x − 6 < 9. 6 addieren: −3x < 15. Durch −3 teilen und umdrehen: x > −5. Intervall ]−5; ∞[."
+    "c": "(9 + 6) / -3 + 1",
+    "w": "Klammer auflösen: 2x − 6 < 5x + 9. 5x abziehen: −3x − 6 < 9. 6 addieren: −3x < 15. Durch −3 teilen und umdrehen: x > −5. Intervall ]−5; ∞[; −5 gehört nicht dazu, die kleinste ganze Zahl ist −4."
    }
   },
   {
@@ -808,29 +783,22 @@
    "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
    "abgrenzung": "Die Übungen prüfen eine Lösung durch Einsetzen; hier zeigt eine Probe, dass eine Rechnung falsch ist, eine Sachrechnung wird an der Grenze geprüft und beurteilt, was eine einzelne Probe weit weg von der Grenze zeigt.",
    "idee": "probe_nahe_grenze",
-   "antwortform": "auswahl",
-   "loesung_rechnung": null,
+   "antwortform": "zahl",
+   "loesung_rechnung": "4 + 1",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Sie zeigt, dass x > 4 richtig ist; eine eingesetzte Zahl hat die Ungleichung erfüllt.",
+     "antwort": 4,
+     "rechnung": "4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, eine passende Probe beweise die ganze Lösung; auch x > 2 würde die Probe mit 10 bestehen"
+     "beschreibung": "Sams Grenze 4 genommen; sie gehört nach seiner Lösung gar nicht dazu"
     },
     {
-     "index": 2,
-     "antwort": "Sie zeigt, dass x > 4 falsch ist; 10 liegt viel zu weit von der Grenze 4 entfernt.",
+     "antwort": 6,
+     "rechnung": "6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, die Probezahl müsse nahe am Ergebnis liegen, sonst sei es falsch; 10 erfüllt die Ungleichung"
-    },
-    {
-     "index": 3,
-     "antwort": "Sie zeigt, dass auch die Grenze 4 eine Lösung ist; 4 ist kleiner als 10.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Grenze für eine Lösung gehalten; 2 · 4 + 3 = 11, und 11 > 11 ist falsch"
+     "beschreibung": "die 6 genommen; sie erfüllt die Ungleichung"
     }
    ],
    "regel": "id.algebra.gleichung_loesen",
@@ -841,20 +809,15 @@
     "p": "sicherung",
     "s": 3,
     "g": "begruenden",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Sam hat 2x + 3 > 11 gelöst und x > 4 erhalten. Zur Probe setzt er nur x = 10 ein: 23 > 11 stimmt. Welche Aussage über diese Probe stimmt?"
+     "text": "Sam hat die Ungleichung 2x + 3 > 13 falsch gelöst und x > 4 erhalten. Er prüft nur mit x = 10 und findet keinen Fehler. Es gibt genau eine ganze Zahl, die nach Sams Lösung dazugehört, die Ungleichung aber nicht erfüllt. Welche ist das?"
     },
-    "a": [
-     "Sie zeigt, dass x > 4 richtig ist; eine eingesetzte Zahl hat die Ungleichung erfüllt.",
-     "Sie zeigt nur, dass 10 eine Lösung ist; ob die Grenze 4 stimmt, sieht man erst an Zahlen wie 4 und 5.",
-     "Sie zeigt, dass x > 4 falsch ist; 10 liegt viel zu weit von der Grenze 4 entfernt.",
-     "Sie zeigt, dass auch die Grenze 4 eine Lösung ist; 4 ist kleiner als 10."
-    ],
     "o": {
-     "index": 1
+     "wert": 5
     },
-    "w": "Eine Probe weit weg von der Grenze zeigt nur, dass diese eine Zahl passt. Ob die Grenze stimmt, prüft man nahe daran: x = 4 gibt 11 > 11, falsch; x = 5 gibt 13 > 11, stimmt. Erst damit ist x > 4 bestätigt. Auch mit dem falschen Ergebnis x > 2 hätte die Probe mit 10 gepasst."
+    "c": "4 + 1",
+    "w": "Richtig ist x > 5, denn 2x > 10. Nach Sams Lösung gehört die 5 dazu, aber 2 · 5 + 3 = 13, und 13 > 13 ist falsch. Die Probe mit 10 passt zu beiden Lösungen; erst eine Zahl nahe der Grenze zeigt den Fehler."
    }
   },
   {
@@ -1075,7 +1038,7 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Ein Handwerker berechnet 30 € für die Anfahrt und 45 € für jede angefangene Stunde. Ab wie vielen Stunden ist seine Rechnung mehr als 200 €? Gib die kleinste ganze Zahl an."
+     "text": "Ein Handwerker berechnet 30 € für die Anfahrt und 45 € für jede Stunde; er rechnet nur ganze Stunden ab. Wie viele Stunden muss er mindestens arbeiten, damit seine Rechnung mehr als 200 € beträgt?"
     },
     "o": {
      "wert": 4,

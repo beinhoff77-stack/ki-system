@@ -90,15 +90,11 @@ Ole löst 7 − 2x < 15. Zeile 1: Auf beiden Seiten 7 abziehen: −2x < 8. Zeile
 - Antwortform: Lücken (ganze Zahlen) – Fehler in Zeile □; kleinste ganze Lösung: □
 
 ### VT1B-173 (Etappe 2: umdrehen; Wortschatz: Etappen 1–2)
-Mia löst −4x > 8 und dreht dabei das Zeichen um: x < −2. Welche Begründung für das Umdrehen ist richtig?
-- Antwortform: genau eine Möglichkeit wählen
-  A) Umgedreht wird, weil rechts eine positive Zahl steht.
-  B) Umgedreht wird, weil links ein x steht und rechts nur eine Zahl.
-  C) Umgedreht wird, weil beide Seiten durch die Zahl −4 geteilt werden.
-  D) Umgedreht wird, weil aus > beim Lösen einer Ungleichung immer < wird.
+Löse die fünf Ungleichungen 5x > 15, −5x > 15, −5x > −15, −4x < 12 und −7x > 14 jeweils nach x auf. Bei wie vielen hat die Lösung die Form „x < eine Zahl“?
+- Antwortform: eine Zahl
 
 ### VT1B-174 (Etappe 2: umdrehen; Wortschatz: Etappen 1–2)
-Löse −6x + 5 ≥ 29. Die Lösung hat die Form x ≤ □. Welche Zahl gehört in das Kästchen?
+Gib die größte ganze Zahl x an, für die −6x + 5 > 29 gilt.
 - Antwortform: eine Zahl
 
 ### VT1B-175 (Etappe 4: intervall; Wortschatz: Etappen 1–4)
@@ -114,11 +110,11 @@ Wie viele ganze Zahlen von −12 bis 0 (einschließlich) liegen in der Lösungsm
 - Antwortform: eine Zahl in Zahlen
 
 ### VT1B-178 (Etappe 4: intervall; Wortschatz: Etappen 1–4)
-In der Ungleichung 2x < k ist k eine ganze Zahl. Die größte ganze Zahl in der Lösungsmenge soll 7 sein. Welches ist die kleinste mögliche Zahl k, und welches die größte?
-- Antwortform: Lücken (ganze Zahlen) – kleinstes k = □; größtes k = □
+Für welche Zahl k beschreibt das Intervall ]−∞; 3,5[ genau alle Lösungen der Ungleichung 6x < k?
+- Antwortform: eine Zahl
 
 ### VT1B-179 (Etappe 4: intervall; Wortschatz: Etappen 1–4)
-Die Lösungsmenge der Ungleichung 2(x − 3) < 5x + 9 ist ein Intervall der Form ]□; ∞[. Welche Zahl gehört in das Kästchen?
+Die Lösungsmenge der Ungleichung 2(x − 3) < 5x + 9 ist ein Intervall. Welche ist die kleinste ganze Zahl in diesem Intervall?
 - Antwortform: eine Zahl
 
 ### VT1B-180 (Etappe 5: pruefen; Wortschatz: Etappen 1–5)
@@ -134,12 +130,8 @@ Für eine Party kauft Ben Getränke für 12 € und Pizzen zu je 7 €. Er will 
 - Antwortform: eine Zahl in €
 
 ### VT1B-183 (Etappe 5: pruefen; Wortschatz: Etappen 1–5)
-Sam hat 2x + 3 > 11 gelöst und x > 4 erhalten. Zur Probe setzt er nur x = 10 ein: 23 > 11 stimmt. Welche Aussage über diese Probe stimmt?
-- Antwortform: genau eine Möglichkeit wählen
-  A) Sie zeigt, dass x > 4 richtig ist; eine eingesetzte Zahl hat die Ungleichung erfüllt.
-  B) Sie zeigt nur, dass 10 eine Lösung ist; ob die Grenze 4 stimmt, sieht man erst an Zahlen wie 4 und 5.
-  C) Sie zeigt, dass x > 4 falsch ist; 10 liegt viel zu weit von der Grenze 4 entfernt.
-  D) Sie zeigt, dass auch die Grenze 4 eine Lösung ist; 4 ist kleiner als 10.
+Sam hat die Ungleichung 2x + 3 > 13 falsch gelöst und x > 4 erhalten. Er prüft nur mit x = 10 und findet keinen Fehler. Es gibt genau eine ganze Zahl, die nach Sams Lösung dazugehört, die Ungleichung aber nicht erfüllt. Welche ist das?
+- Antwortform: eine Zahl
 
 ### VT1B-184 (Etappe 5: pruefen; Wortschatz: Etappen 1–5)
 Bestimme die größte ganze Zahl x mit 17 − 3x > 2 und prüfe dein Ergebnis an der Grenze.
@@ -154,7 +146,7 @@ Ein Ruderboot trägt höchstens 450 kg. Die Bootsführerin wiegt 70 kg, jeder Sa
 - Antwortform: eine Zahl in Säcke
 
 ### VT1B-187 (Etappe 7: sachaufgabe; Wortschatz: Etappen 1–7)
-Ein Handwerker berechnet 30 € für die Anfahrt und 45 € für jede angefangene Stunde. Ab wie vielen Stunden ist seine Rechnung mehr als 200 €? Gib die kleinste ganze Zahl an.
+Ein Handwerker berechnet 30 € für die Anfahrt und 45 € für jede Stunde; er rechnet nur ganze Stunden ab. Wie viele Stunden muss er mindestens arbeiten, damit seine Rechnung mehr als 200 € beträgt?
 - Antwortform: eine Zahl in h
 
 ### VT1B-188 (Etappe 7: sachaufgabe; Wortschatz: Etappen 1–7)

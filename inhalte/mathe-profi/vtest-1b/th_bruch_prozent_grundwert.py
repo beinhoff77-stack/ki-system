@@ -11,14 +11,15 @@ ABG[(T, "mehrfach")] = "Die Übungen multiplizieren Faktoren; hier wird die nöt
 ABG[(T, "argumente")] = "Die Übungen prüfen eine Werbeaussage; hier wird die wahre Ersparnis bei zwei Rabatten berechnet, rückwärts ein Einzelrabatt bestimmt, ein mathematisches von einem außermathematischen Argument getrennt und ein falscher Schluss in einer Rechnung gefunden."
 
 # ───────── vermehrt ─────────
-neu(T, "vermehrt", "test", "transfer", L(
-    "Ein Koch verdient 2 400 € im Monat und bekommt 5 % mehr. Eine Gärtnerin verdient 2 300 € im Monat und bekommt 10 % mehr. Wie hoch ist danach das Gehalt des Kochs, und wie hoch das der Gärtnerin?",
-    "Koch: □ €; Gärtnerin: □ €", [2520, 2530], ["2400 * 1.05", "2300 * 1.10"], [2400 + 2400 * 5 // 100, 2300 + 2300 * 10 // 100],
-    "Koch: Faktor 1,05, also 2 400 € · 1,05 = 2 520 €. Gärtnerin: Faktor 1,10, also 2 300 € · 1,1 = 2 530 €. Obwohl sie vorher weniger verdiente, verdient die Gärtnerin danach 10 € mehr: "
-    "Die Prozente beziehen sich jeweils auf das eigene Gehalt.",
-    {0: [(2405, "5 % als 5 € gelesen", "2400 + 5"), (120, "nur die Erhöhung berechnet: 2 400 € · 0,05", "2400 * 0.05")],
-     1: [(2310, "10 % als 10 € gelesen", "2300 + 10"), (230, "nur die Erhöhung berechnet: 2 300 € · 0,1", "2300 * 0.1")]}),
-    lp=LP, idee="zwei_erhoehungen_vergleichen", schema=False)
+neu(T, "vermehrt", "test", "parameter", L(
+    "Ein Händler erhöht alle Preise um 20 %. Er sagt: „Das ist dasselbe, als ob ich auf jeden Preis 20 € aufschlage.“ Für welchen alten Preis stimmt das genau? "
+    "Und um wie viel Euro ist die Erhöhung bei einem alten Preis von 250 € größer als 20 €?",
+    "alter Preis: □ €; bei 250 € größer um: □ €", [100, 30], ["20 / 0.2", "250 * 0.2 - 20"], [next(x for x in range(1, 1000) if x * 20 == 20 * 100), 250 * 20 // 100 - 20],
+    "Die Erhöhung um 20 % ist 20 % des alten Preises, also alter Preis · 0,2. Das ist 20 €, wenn der alte Preis 100 € ist. Bei 250 €: 250 € · 1,2 = 300 €, die Erhöhung ist 50 € und damit 30 € größer als 20 €. "
+    "Die Prozente beziehen sich auf den jeweiligen Grundwert; ein fester Betrag passt nur bei einem einzigen Preis.",
+    {0: [(20, "geglaubt, 20 % seien bei 20 € dasselbe wie 20 €", "20"), (120, "den neuen statt den alten Preis angegeben", "100 * 1.2")],
+     1: [(0, "dem Händler geglaubt", "0"), (50, "die ganze Erhöhung statt des Unterschieds zu 20 € angegeben", "250 * 0.2")]}),
+    lp=LP, idee="prozent_oder_betrag", schema=False)
 neu(T, "vermehrt", "korrektur", "umkehr", Z(
     "Ein Preis von 350 € wird mit dem Wachstumsfaktor 1,12 erhöht. Um wie viel Euro steigt der Preis?",
     42, "350 * 1.12 - 350", "350 * 12 / 100",
@@ -33,12 +34,12 @@ neu(T, "vermehrt", "korrektur", "mehrschritt", L(
     {0: [(3, "erst den Schluss in Zeile 3 für falsch gehalten", "3"), (1, "die Umrechnung der Prozente in Zeile 1 für falsch gehalten", "1")],
      1: [(720, "Kais Faktor 1,6 übernommen", "450 * 1.6"), (456, "6 % als 6 € gelesen", "450 + 6")]}),
     form="fehler_detektiv", lp=LP, idee="falscher_faktor", schema=False)
-neu(T, "vermehrt", "sicherung", "parameter", Z(
-    "Ein Preis von 80 € wird um einen Prozentsatz erhöht und beträgt danach 92 €. Ein zweiter Preis von 150 € wird um denselben Prozentsatz erhöht. Wie hoch ist er danach?",
-    172.5, "150 * 92 / 80", "150 * 1.15",
-    "Der Faktor ist 92 : 80 = 1,15, also 15 % mehr. Zweiter Preis: 150 € · 1,15 = 172,50 €. Gleich bleibt der Faktor, nicht der Betrag: Der erste Preis stieg um 12 €, der zweite um 22,50 €.",
-    [B("150 + 12", "denselben Betrag von 12 € addiert statt denselben Prozentsatz"), B("150 + 15", "15 % als 15 € gelesen")], einheit="€"),
-    lp=LP, idee="faktor_uebertragen", schema=False)
+neu(T, "vermehrt", "sicherung", "transfer", Z(
+    "Ein Sportverein hat 360 Mitglieder und bekommt in diesem Jahr 15 % dazu. Ein zweiter Verein hat 400 Mitglieder und bekommt 12 % dazu. Wie viele Mitglieder hat der zweite Verein danach mehr als der erste?",
+    34, "400 * 1.12 - 360 * 1.15", "448 - 414",
+    "Erster Verein: 360 · 1,15 = 414. Zweiter Verein: 400 · 1,12 = 448. Der zweite hat danach 448 − 414 = 34 Mitglieder mehr. Die Prozente beziehen sich jeweils auf die eigene Mitgliederzahl.",
+    [B("400 - 360", "die Erhöhungen weggelassen"), B("400 + 12 - (360 + 15)", "die Prozente als feste Anzahlen addiert")], einheit="Mitglieder"),
+    lp=LP, idee="vereine_vergleichen", schema=False)
 neu(T, "vermehrt", "sicherung", "darstellung", Z(
     "Im neuen Katalog sind alle Helme 25 % teurer. Wie viel kostet dort ein Helm, der bisher 64 € gekostet hat?",
     80, "64 * 1.25", "64 + 64 / 4",
@@ -95,12 +96,12 @@ neu(T, "mehrfach", "test", "parameter", L(
     {0: [(20, "geglaubt, gleiche Prozente höben sich auf", "20"), (80, "den Faktor 0,8 als Prozentsatz gelesen", "80")],
      1: [(0, "geglaubt, −20 % und +20 % höben sich auf", "0"), (40, "die Prozentsätze addiert", "20 + 20")]}),
     lp=LP, idee="gegenaenderung", schema=False)
-neu(T, "mehrfach", "korrektur", "umkehr", Z(
-    "Ein Preis steigt zweimal nacheinander um denselben Prozentsatz. Danach ist er 1,21-mal so hoch wie am Anfang. Um wie viel Prozent stieg er jedes Mal?",
-    10, "(1.1 - 1) * 100", next(p for p in range(0, 101) if (1 + F(p, 100)) ** 2 == F(121, 100)),
-    "Zweimal derselbe Faktor q: q · q = 1,21. Weil 1,1 · 1,1 = 1,21 ist, ist q = 1,1, also 10 % mehr. Die 21 % halbiert ergäben 10,5 %, aber 1,105 · 1,105 ist mehr als 1,21.",
-    [B("21 / 2", "die Gesamtänderung halbiert, als ob man Prozente addieren dürfte"), B("21", "die Gesamtänderung als einzelne Änderung genommen")], einheit="%"),
-    form="umkehren", lp=LP, idee="gleiche_aenderungen_rueckwaerts", schema=False)
+neu(T, "mehrfach", "korrektur", "darstellung", Z(
+    "Ein Preis steigt zweimal nacheinander um 10 %. Um wie viel Prozent ist er insgesamt gestiegen?",
+    21, "(1.1 * 1.1 - 1) * 100", "121 - 100",
+    "Gesamtfaktor: 1,1 · 1,1 = 1,21. Der Preis ist 121 % des Anfangspreises, also insgesamt 21 % gestiegen. Die zweite Erhöhung bezieht sich auf den schon erhöhten Preis, darum sind es mehr als 20 %.",
+    [B("10 + 10", "die Prozentsätze addiert"), B("1.1 * 1.1 * 100", "den Gesamtfaktor als Prozentsatz der Erhöhung genommen")], einheit="%"),
+    lp=LP, idee="zweimal_gleich_vorwaerts", schema=False)
 neu(T, "mehrfach", "korrektur", "mehrschritt", Z(
     "Eine Eintrittskarte kostet 36 €. Im Sommer wird sie um 25 % teurer, im Herbst danach um 20 % billiger. Um wie viel Euro hat sich der Preis insgesamt geändert?",
     0, "36 * 1.25 * 0.8 - 36", "45 * 0.8 - 36",
@@ -132,19 +133,19 @@ neu(T, "argumente", "test", "begruenden", L(
     {0: [(45, "der Werbung geglaubt und die Prozentsätze addiert", "25 + 20"), (60, "den gezahlten Anteil statt der Ersparnis angegeben", "0.75 * 0.8 * 100")],
      1: [(36, "mit den 45 % der Werbung gerechnet", "80 * 0.45"), (48, "den zu zahlenden Preis statt der Ersparnis angegeben", "80 * 0.6")]}),
     lp=LP, idee="werbung_nachrechnen", schema=False)
-neu(T, "argumente", "korrektur", "umkehr", Z(
-    "Ein Laden will mit zwei gleich großen Rabatten nacheinander insgesamt 36 % Rabatt geben. Wie viel Prozent muss jeder der beiden Rabatte sein?",
-    20, "(1 - 0.8) * 100", next(p for p in range(0, 101) if (1 - F(p, 100)) ** 2 == F(64, 100)),
-    "Nach 36 % Rabatt zahlt man 64 %, der Gesamtfaktor ist 0,64. Zweimal derselbe Faktor: 0,8 · 0,8 = 0,64, also jeder Rabatt 20 %. Die Hälfte von 36 % wären 18 %, das ergäbe 0,82 · 0,82, also weniger Rabatt.",
-    [B("36 / 2", "den Gesamtrabatt halbiert, als ob man Prozente addieren dürfte"), B("64", "den gezahlten Anteil statt des Rabatts genommen")], einheit="%"),
-    form="umkehren", lp=LP, idee="einzelrabatt_rueckwaerts", schema=False)
+neu(T, "argumente", "korrektur", "einkleidung", Z(
+    "Ein Laden wirbt: „Erst 20 % Rabatt und an der Kasse noch einmal 20 % – zusammen 40 %!“ Prüfe die Werbung mit einer Rechnung: Wie viel Prozent Rabatt sind es insgesamt wirklich?",
+    36, "(1 - 0.8 * 0.8) * 100", "100 - 64",
+    "Nach dem ersten Rabatt zahlt man 80 %, davon noch einmal 80 %: 0,8 · 0,8 = 0,64. Man zahlt 64 % und bekommt 36 % Rabatt, nicht 40 %. Die Werbung ist kein mathematisches Argument; die Rechnung entscheidet.",
+    [B("20 + 20", "der Werbung geglaubt und die Rabatte addiert"), B("0.8 * 0.8 * 100", "den gezahlten Anteil statt des Rabatts angegeben")], einheit="%"),
+    form="bruecke", lp=LP, idee="werbung_zweimal", schema=False)
 neu(T, "argumente", "korrektur", "darstellung", W(
-    "Bei 20 % Rabatt auf 50 € zahlt man 40 €. Welche Begründung ist ein mathematisches Argument dafür?",
-    "50 € · 0,8 = 40 €.",
-    [("So steht es auf dem Preisschild.", "außermathematisch: ein Schild ist keine Rechnung, die jeder nachprüfen kann"), ("Die Verkäuferin hat es bestätigt.", "außermathematisch: eine Auskunft ist keine Rechnung"),
-     ("40 € klingt für diesen Preis fair.", "außermathematisch: ein Gefühl ist keine Rechnung")],
-    "Ein mathematisches Argument ist eine Rechnung, die jeder nachprüfen kann: Nach 20 % Rabatt bleiben 80 %, und 50 € · 0,8 = 40 €. Schild, Auskunft und Gefühl sind außermathematische Gründe.",
-    lambda: F(50) * F(8, 10) == 40, pos=0),
+    "Eine Jacke kostet 50 €; es gibt 20 % Rabatt. Welche Rechnung ist ein richtiges mathematisches Argument für den Preis, den man zahlt?",
+    "50 € · 0,8 = 40 €",
+    [("50 € · 0,2 = 10 €", "das ist der Rabatt, nicht der Preis, den man zahlt"), ("50 € − 20 € = 30 €", "20 % als 20 € gelesen"),
+     ("50 € : 1,2 ≈ 41,67 €", "durch 1,2 geteilt, als wäre der Preis vorher um 20 % erhöht worden")],
+    "Nach 20 % Rabatt bleiben 80 % des Preises, der Faktor ist 0,8: 50 € · 0,8 = 40 €. Die anderen Rechnungen sind zwar nachprüfbar, beweisen aber etwas anderes oder rechnen falsch.",
+    lambda: F(50) * F(8, 10) == 40 and F(50) * F(2, 10) == 10 and F(50) / F(6, 5) != 40, pos=0),
     lp=LP, idee="mathematisch_oder_nicht", schema=True)
 neu(T, "argumente", "sicherung", "begruenden", Z(
     "Ein Kind behauptet: „Erhöht man einen Preis um 50 % und senkt ihn danach um 50 %, kommt wieder der alte Preis heraus, weil 50 − 50 = 0 ist.“ "

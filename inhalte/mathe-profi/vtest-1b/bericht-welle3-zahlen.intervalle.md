@@ -12,6 +12,7 @@ Kennungen VT1B-190 bis VT1B-199 (10 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 - **schreiben (2):** ∞ (unendlich), x ≥ 140; bei ∞ und −∞ Klammer nach außen.
 - **enthalten (3):** ]1; 3], einschließlich; „nicht nur ganze Zahlen“.
 - **beurteilen (4):** Gegenbeispiel, [0; 4[.
+- Nach der Blindlösung: Zählen ganzer Zahlen und „einschließlich“ gehören zur Etappe `enthalten` (3). Darum steht in 191, 192, 193, 194 (nicht im Test) der Erinnerungssatz „Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer.“; der Test 190 fragt nur noch nach Grenzen und Klammern (Code 1 = gehört dazu, 0 = nicht).
 - Zusätzlich benutzt: „mindestens“, „höchstens“, „jünger als“, „über“ (Alltagswörter; „über 1“ steht auf der Karte enthalten), „Bruch mit dem Nenner 2“ (Klasse 6). Keine Aufgabe verlangt das Lösen einer Ungleichung, weil die Einheit vor `gleichungen.ungleichungen` steht.
 
 ## Angewandte Lehren (Urteile 1273/1275)
@@ -32,7 +33,7 @@ Kennungen VT1B-190 bis VT1B-199 (10 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 ## Blindlösung (Vorgabe 20)
 
-Steht aus. Eingabe: `blind-welle3-zahlen.intervalle.md` (ohne Lösungen).
+1. Lauf (vom Koordinator veranlasst): alle Antworten wie Soll. Danach nach den Befunden geändert (Spalte „Blindlösung“); für die geänderten Aufgaben steht der 2. Lauf aus. Eingabe: `blind-welle3-zahlen.intervalle.md` (neu erzeugt, ohne Lösungen).
 
 ## Tabelle je Aufgabe (Vorgabe 19)
 
@@ -40,13 +41,13 @@ Eigenprüfung 1–17 vom Verfasser einzeln durchgegangen; „✓“ = kein Befun
 
 | Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Soll | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|---|
-| VT1B-190 | schreiben | Test | darstellung / – / luecken | nein | [9, 14] | ✓ | steht aus | Test zählt ganze Altersjahre; die Entscheidung über die Grenzen steckt im Zählen. Alter „mit Bruchteilen“ ausdrücklich erlaubt. |
-| VT1B-191 | schreiben | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | [3, 9] | ✓ | steht aus | „x ≤ 8“ in Zeile 1 nutzt das Zeichen ≤ (Karte schreiben: x ≥ 140). |
-| VT1B-192 | schreiben | Korrektur | umkehr / umkehren / zahl | nein | 3 | ✓ | steht aus | – |
-| VT1B-193 | schreiben | Sicherung | transfer / – / luecken | nein | [11, 12] | ✓ | steht aus | – |
-| VT1B-194 | schreiben | Sicherung | darstellung / – / zahl | ja | 10 | ✓ | steht aus | – |
-| VT1B-195 | beurteilen | Test | begruenden / – / luecken | nein | [0, 9] | ✓ | steht aus | Gegenbeispiel 9/2 als Lücke „□/2“ (Bestand nutzt „□/□“). |
-| VT1B-196 | beurteilen | Korrektur | umkehr / umkehren / zahl | nein | -1 | ✓ | steht aus | – |
-| VT1B-197 | beurteilen | Korrektur | darstellung / – / zahl | nein | 2 | ✓ | steht aus | – |
-| VT1B-198 | beurteilen | Sicherung | begruenden / – / zahl | nein | 0.5 | ✓ | steht aus | Zahl 0,5 als Gegenbeispiel; Komma-Eingabe. |
-| VT1B-199 | beurteilen | Sicherung | mehrschritt / – / zahl | ja | 8 | ✓ | steht aus | – |
+| VT1B-190 | schreiben | Test | darstellung / – / luecken | nein | [12, 1, 48, 0] | ✓ | bestanden (1. Lauf), danach geändert: Test zählte ganze Zahlen (Etappe enthalten) → Intervall in Monaten schreiben: Grenzen 12 und 48 und je „gehört dazu“ (1/0) [12; 1; 48; 0] | Test zählt ganze Altersjahre; die Entscheidung über die Grenzen steckt im Zählen. Alter „mit Bruchteilen“ ausdrücklich erlaubt. |
+| VT1B-191 | schreiben | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | [3, 9] | ✓ | bestanden (1. Lauf), danach geändert: „einschließlich“ entfernt, Erinnerungssatz zur Zugehörigkeit ergänzt | „x ≤ 8“ in Zeile 1 nutzt das Zeichen ≤ (Karte schreiben: x ≥ 140). |
+| VT1B-192 | schreiben | Korrektur | umkehr / umkehren / zahl | nein | 3 | ✓ | bestanden (1. Lauf), danach geändert: Erinnerungssatz zur Zugehörigkeit ergänzt | – |
+| VT1B-193 | schreiben | Sicherung | transfer / – / zahl | nein | 2 | ✓ | bestanden (1. Lauf), danach geändert: „ganzes Alter“ mehrdeutig und Schnitt zweier Intervalle → eine Gruppe, fünf Altersangaben prüfen (Soll 2), Erinnerungssatz | – |
+| VT1B-194 | schreiben | Sicherung | darstellung / – / zahl | ja | 10 | ✓ | bestanden (1. Lauf), danach geändert: Erinnerungssatz zur Zugehörigkeit ergänzt | – |
+| VT1B-195 | beurteilen | Test | begruenden / – / luecken | nein | [0, 9] | ✓ | bestanden (1. Lauf) | Gegenbeispiel 9/2 als Lücke „□/2“ (Bestand nutzt „□/□“). |
+| VT1B-196 | beurteilen | Korrektur | umkehr / umkehren / zahl | nein | -1 | ✓ | bestanden (1. Lauf) | – |
+| VT1B-197 | beurteilen | Korrektur | darstellung / – / zahl | nein | 2 | ✓ | bestanden (1. Lauf) | – |
+| VT1B-198 | beurteilen | Sicherung | begruenden / – / zahl | nein | 0.5 | ✓ | bestanden (1. Lauf) | Zahl 0,5 als Gegenbeispiel; Komma-Eingabe. |
+| VT1B-199 | beurteilen | Sicherung | mehrschritt / – / zahl | ja | 8 | ✓ | bestanden (1. Lauf) | – |

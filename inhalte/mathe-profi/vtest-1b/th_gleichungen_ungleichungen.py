@@ -47,21 +47,18 @@ neu(T, "umdrehen", "korrektur", "mehrschritt", L(
     {0: [(1, "das Abziehen in Zeile 1 für falsch gehalten; es ist richtig", "1"), (3, "erst den Schluss in Zeile 3 für falsch gehalten", "3")],
      1: [(-4, "die Grenze −4 mitgezählt", "-4"), (-5, "Oles Zahl übernommen", "-5")]}),
     form="fehler_detektiv", lp=LP, idee="fehlendes_umdrehen", schema=False)
-neu(T, "umdrehen", "sicherung", "begruenden", W(
-    "Mia löst −4x > 8 und dreht dabei das Zeichen um: x < −2. Welche Begründung für das Umdrehen ist richtig?",
-    "Umgedreht wird, weil beide Seiten durch die Zahl −4 geteilt werden.",
-    [("Umgedreht wird, weil rechts eine positive Zahl steht.", "geglaubt, die Zahl rechts entscheide; bei −4x > −8 wird ebenso umgedreht, bei 4x > 8 nicht"),
-     ("Umgedreht wird, weil links ein x steht und rechts nur eine Zahl.", "geglaubt, die Form der Seiten entscheide; bei 4x > 8 steht auch links ein x, und es wird nicht umgedreht"),
-     ("Umgedreht wird, weil aus > beim Lösen einer Ungleichung immer < wird.", "geglaubt, man drehe immer um; bei 4x > 8 bleibt es bei x > 2")],
-    "Man teilt beide Seiten durch −4. Teilen durch eine negative Zahl dreht die Reihenfolge um: Aus 2 < 3 wird −2 > −3. Darum wird aus > hier <: x < −2. "
-    "Probe: −3 gibt 12 > 8, stimmt; −1 gibt 4 > 8, falsch. Bei 4x > 8 wird nicht umgedreht (x > 2), auch bei −4x > −8 wird umgedreht (x < 2).",
-    lambda: (_ganz("F(-4)*x", ">", "F(8)", -10, 10) == list(range(-10, -2))) and _ganz("4*x", ">", "F(8)", -10, 10) == list(range(3, 11)) and _ganz("F(-4)*x", ">", "F(-8)", -10, 10) == list(range(-10, 2)), pos=2),
+neu(T, "umdrehen", "sicherung", "begruenden", Z(
+    "Löse die fünf Ungleichungen 5x > 15, −5x > 15, −5x > −15, −4x < 12 und −7x > 14 jeweils nach x auf. Bei wie vielen hat die Lösung die Form „x < eine Zahl“?",
+    3, "1 + 1 + 1", sum(1 for (a, op) in ((5, ">"), (-5, ">"), (-5, ">"), (-4, "<"), (-7, ">")) if (op == ">") == (a < 0)),
+    "Teilt man durch eine negative Zahl, dreht sich das Zeichen um. 5x > 15 gibt x > 3. −5x > 15 gibt x < −3. −5x > −15 gibt x < 3. −4x < 12 gibt x > −3. −7x > 14 gibt x < −2. "
+    "Die Form „x < …“ haben also 3 Ungleichungen. Ohne Umdrehen hätte nur −4x < 12 diese Form.",
+    [B("1", "nicht umgedreht; dann hätte nur −4x < 12 die Form „x < …“"), B("4", "auch bei −4x < 12 die Form „x < …“ behalten, obwohl dort umgedreht werden muss")]),
     lp=LP, idee="grund_fuers_umdrehen", schema=False)
 neu(T, "umdrehen", "sicherung", "mehrschritt", Z(
-    "Löse −6x + 5 ≥ 29. Die Lösung hat die Form x ≤ □. Welche Zahl gehört in das Kästchen?",
-    -4, "(29 - 5) / -6", max(_ganz("F(-6)*x + 5", ">=", "F(29)")),
-    "5 abziehen: −6x ≥ 24. Durch −6 teilen und umdrehen: x ≤ −4. Probe: x = −4 gibt 29 ≥ 29, stimmt; x = −3 gibt 23 ≥ 29, falsch.",
-    [B("24 / 6", "das Minus vor der 6 übersehen"), B("29 - 5", "nach dem Abziehen nicht durch −6 geteilt")]),
+    "Gib die größte ganze Zahl x an, für die −6x + 5 > 29 gilt.",
+    -5, "(29 - 5) / -6 - 1", max(_ganz("F(-6)*x + 5", ">", "F(29)")),
+    "5 abziehen: −6x > 24. Durch −6 teilen und umdrehen: x < −4. Die −4 gehört nicht dazu, die größte ganze Zahl ist −5. Probe: x = −5 gibt 35 > 29, stimmt; x = −4 gibt 29 > 29, falsch.",
+    [B("-4", "die Grenze −4 mitgenommen"), B("-3", "nicht umgedreht (x > −4) und die kleinste ganze Lösung genannt")]),
     lp=LP, idee="umdrehen_rechnen", schema=True)
 
 # ───────── intervall ─────────
@@ -84,20 +81,17 @@ neu(T, "intervall", "korrektur", "darstellung", Z(
     "Durch −3 teilen und umdrehen: x ≤ −7. Das Intervall ist ]−∞; −7], die −7 gehört dazu. Von −12 bis 0 sind das −12, −11, −10, −9, −8, −7, also 6 Zahlen.",
     [B("0 - (-7) + 1", "nicht umgedreht und x ≥ −7 gezählt: −7 bis 0"), B("-7 - (-12)", "die Grenze −7 nicht mitgezählt")], einheit="Zahlen"),
     lp=LP, idee="zaehlen_im_intervall", schema=False)
-neu(T, "intervall", "sicherung", "parameter", L(
-    "In der Ungleichung 2x < k ist k eine ganze Zahl. Die größte ganze Zahl in der Lösungsmenge soll 7 sein. Welches ist die kleinste mögliche Zahl k, und welches die größte?",
-    "kleinstes k = □; größtes k = □", [15, 16], ["2 * 7 + 1", "2 * 8"],
-    [min(k for k in range(0, 40) if max(_ganz("2*x", "<", f"F({k})")) == 7), max(k for k in range(0, 40) if max(_ganz("2*x", "<", f"F({k})")) == 7)],
-    "Die Lösung ist x < k : 2. Damit 7 dazugehört, muss 7 < k : 2 sein, also k > 14. Damit 8 nicht dazugehört, darf k : 2 höchstens 8 sein, also k ≤ 16. Ganze k: 15 und 16. "
-    "Probe: k = 15 gibt x < 7,5, k = 16 gibt x < 8; in beiden Fällen ist 7 die größte ganze Lösung. Mit k = 17 wäre x < 8,5, und 8 gehörte dazu.",
-    {0: [(14, "k = 14 genommen; dann ist x < 7, und 7 gehört nicht dazu", "2 * 7")],
-     1: [(17, "k = 17 genommen; dann ist x < 8,5, und 8 gehört dazu", "2 * 8 + 1")]}),
-    lp=LP, idee="parameter_groesste_loesung", schema=False)
+neu(T, "intervall", "sicherung", "parameter", Z(
+    "Für welche Zahl k beschreibt das Intervall ]−∞; 3,5[ genau alle Lösungen der Ungleichung 6x < k?",
+    21, "6 * 3.5", next(k for k in range(-40, 41) if all(_erfuellt("6*x", "<", f"F({k})", F(j, 20)) == (F(j, 20) < F(7, 2)) for j in range(-400, 401))),
+    "Aus 6x < k folgt x < k : 6. Das Intervall ]−∞; 3,5[ heißt x < 3,5, also k : 6 = 3,5 und k = 21. Probe: 6x < 21 gibt x < 3,5.",
+    [B("3.5", "die Grenze 3,5 als k genommen"), B("3.5 + 6", "6 addiert statt malgenommen")]),
+    lp=LP, idee="parameter_aus_intervall", schema=False)
 neu(T, "intervall", "sicherung", "mehrschritt", Z(
-    "Die Lösungsmenge der Ungleichung 2(x − 3) < 5x + 9 ist ein Intervall der Form ]□; ∞[. Welche Zahl gehört in das Kästchen?",
-    -5, "(9 + 6) / -3", min(_ganz("2*(x - 3)", "<", "5*x + 9")) - 1,
-    "Klammer auflösen: 2x − 6 < 5x + 9. 5x abziehen: −3x − 6 < 9. 6 addieren: −3x < 15. Durch −3 teilen und umdrehen: x > −5. Intervall ]−5; ∞[.",
-    [B("(9 + 6) / 3", "das Minus vor 3x übersehen"), B("(9 + 3) / -3", "die Klammer zu 2x − 3 aufgelöst")]),
+    "Die Lösungsmenge der Ungleichung 2(x − 3) < 5x + 9 ist ein Intervall. Welche ist die kleinste ganze Zahl in diesem Intervall?",
+    -4, "(9 + 6) / -3 + 1", min(_ganz("2*(x - 3)", "<", "5*x + 9")),
+    "Klammer auflösen: 2x − 6 < 5x + 9. 5x abziehen: −3x − 6 < 9. 6 addieren: −3x < 15. Durch −3 teilen und umdrehen: x > −5. Intervall ]−5; ∞[; −5 gehört nicht dazu, die kleinste ganze Zahl ist −4.",
+    [B("-5", "die Grenze −5 mitgezählt"), B("(9 + 3) / -3 + 1", "die Klammer zu 2x − 3 aufgelöst")]),
     lp=LP, idee="intervall_rechnen", schema=True)
 
 # ───────── pruefen ─────────
@@ -123,15 +117,12 @@ neu(T, "pruefen", "korrektur", "einkleidung", Z(
     "12 + 7 · 6 = 12 + 42 = 54 €. 54 < 50 ist falsch: 6 Pizzen gehen nicht. Aus 12 + 7x < 50 folgt 7x < 38 und x < 5,43; es gehen höchstens 5 Pizzen (12 + 35 = 47 €).",
     [B("7 * 6", "die Getränke vergessen"), B("(12 + 7) * 6", "Punkt vor Strich nicht beachtet")], einheit="€"),
     form="bruecke", lp=LP, idee="sachprobe", schema=False)
-neu(T, "pruefen", "sicherung", "begruenden", W(
-    "Sam hat 2x + 3 > 11 gelöst und x > 4 erhalten. Zur Probe setzt er nur x = 10 ein: 23 > 11 stimmt. Welche Aussage über diese Probe stimmt?",
-    "Sie zeigt nur, dass 10 eine Lösung ist; ob die Grenze 4 stimmt, sieht man erst an Zahlen wie 4 und 5.",
-    [("Sie zeigt, dass x > 4 richtig ist; eine eingesetzte Zahl hat die Ungleichung erfüllt.", "geglaubt, eine passende Probe beweise die ganze Lösung; auch x > 2 würde die Probe mit 10 bestehen"),
-     ("Sie zeigt, dass x > 4 falsch ist; 10 liegt viel zu weit von der Grenze 4 entfernt.", "geglaubt, die Probezahl müsse nahe am Ergebnis liegen, sonst sei es falsch; 10 erfüllt die Ungleichung"),
-     ("Sie zeigt, dass auch die Grenze 4 eine Lösung ist; 4 ist kleiner als 10.", "die Grenze für eine Lösung gehalten; 2 · 4 + 3 = 11, und 11 > 11 ist falsch")],
-    "Eine Probe weit weg von der Grenze zeigt nur, dass diese eine Zahl passt. Ob die Grenze stimmt, prüft man nahe daran: x = 4 gibt 11 > 11, falsch; x = 5 gibt 13 > 11, stimmt. "
-    "Erst damit ist x > 4 bestätigt. Auch mit dem falschen Ergebnis x > 2 hätte die Probe mit 10 gepasst.",
-    lambda: _erfuellt("2*x + 3", ">", "F(11)", 10) and not _erfuellt("2*x + 3", ">", "F(11)", 4) and _erfuellt("2*x + 3", ">", "F(11)", 5), pos=1),
+neu(T, "pruefen", "sicherung", "begruenden", Z(
+    "Sam hat die Ungleichung 2x + 3 > 13 falsch gelöst und x > 4 erhalten. Er prüft nur mit x = 10 und findet keinen Fehler. Es gibt genau eine ganze Zahl, die nach Sams Lösung dazugehört, "
+    "die Ungleichung aber nicht erfüllt. Welche ist das?",
+    5, "4 + 1", next(x for x in range(-20, 21) if x > 4 and not _erfuellt("2*x + 3", ">", "F(13)", x)),
+    "Richtig ist x > 5, denn 2x > 10. Nach Sams Lösung gehört die 5 dazu, aber 2 · 5 + 3 = 13, und 13 > 13 ist falsch. Die Probe mit 10 passt zu beiden Lösungen; erst eine Zahl nahe der Grenze zeigt den Fehler.",
+    [B("4", "Sams Grenze 4 genommen; sie gehört nach seiner Lösung gar nicht dazu"), B("6", "die 6 genommen; sie erfüllt die Ungleichung")]),
     lp=LP, idee="probe_nahe_grenze", schema=False)
 neu(T, "pruefen", "sicherung", "mehrschritt", Z(
     "Bestimme die größte ganze Zahl x mit 17 − 3x > 2 und prüfe dein Ergebnis an der Grenze.",
@@ -157,7 +148,7 @@ neu(T, "sachaufgabe", "korrektur", "einkleidung", Z(
     [B("16", "aufgerundet; 16 Säcke sind mit der Bootsführerin 470 kg"), B("450 / 25", "die Bootsführerin vergessen: 450 : 25 = 18")], einheit="Säcke"),
     lp=LP, idee="hoechstens_abrunden", schema=True)
 neu(T, "sachaufgabe", "korrektur", "darstellung", Z(
-    "Ein Handwerker berechnet 30 € für die Anfahrt und 45 € für jede angefangene Stunde. Ab wie vielen Stunden ist seine Rechnung mehr als 200 €? Gib die kleinste ganze Zahl an.",
+    "Ein Handwerker berechnet 30 € für die Anfahrt und 45 € für jede Stunde; er rechnet nur ganze Stunden ab. Wie viele Stunden muss er mindestens arbeiten, damit seine Rechnung mehr als 200 € beträgt?",
     4, "(200 - 30 + 10) / 45", min(n for n in range(0, 100) if 30 + 45 * n > 200),
     "„Mehr als 200 €“: 30 + 45x > 200. 30 abziehen: 45x > 170. Durch 45 teilen: x > 3,7… Die kleinste ganze Zahl darüber ist 4 (30 + 180 = 210 €). Hier wird aufgerundet, weil „mehr als“ gefragt ist; 3 Stunden kosten nur 165 €. Ohne Anfahrt käme 200 : 45 = 4,4… heraus.",
     [B("3", "wie bei „höchstens“ abgerundet; 3 Stunden kosten nur 165 €"), B("4 + 1", "die Anfahrt vergessen und dann aufgerundet")], einheit="h"),

@@ -1,4 +1,5 @@
 T = "zahlen.intervalle"
+ER = "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. "
 LP = "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)"
 # Welle 3, Kind 2 (Klasse 8). Lernziele schreiben, beurteilen (Muster RVRV, ⌈4/2⌉ = 2). Je Lernziel 1 Test + 2 Korrektur + 2 Sicherung, Feld schema.
 # Die Einheit steht in der Reihenfolge vor gleichungen.ungleichungen: keine Aufgabe verlangt das Lösen einer Ungleichung.
@@ -22,40 +23,37 @@ ABG[(T, "beurteilen")] = "Die Übungen beurteilen eine Aussage über ein Interva
 
 # ───────── schreiben ─────────
 neu(T, "schreiben", "test", "darstellung", L(
-    "Für einen Kinderfahrschein muss man mindestens 6 Jahre alt und jünger als 15 Jahre sein. Für das Alter x (in Jahren, auch mit Bruchteilen wie 6,5) bilden die erlaubten Werte ein Intervall. "
-    "Wie viele ganze Altersjahre gehören zum Intervall, und welches ist das höchste ganze Alter darin?",
-    "ganze Altersjahre: □; höchstes ganzes Alter: □", [9, 14], ["15 - 6", "15 - 1"], [len(_ganz_in(6, True, 15, False)), max(_ganz_in(6, True, 15, False))],
-    "„Mindestens 6“ heißt: 6 gehört dazu, die Klammer zeigt zur 6 hin. „Jünger als 15“ heißt: 15 gehört nicht dazu, die Klammer zeigt weg. Das Intervall ist [6; 15[. "
-    "Ganze Altersjahre: 6, 7, …, 14, das sind 9; das höchste ist 14.",
-    {0: [(10, "auch 15 mitgezählt; „jünger als 15“ schließt 15 aus", "15 - 6 + 1"), (8, "auch die 6 weggelassen; „mindestens 6“ schließt 6 ein", "15 - 6 - 1")],
-     1: [(15, "die 15 mitgenommen", "15")]}),
+    "Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Schreibe den erlaubten Bereich für das Alter in Monaten als Intervall. "
+    "Gib beide Grenzen in Monaten an und für jede Grenze, ob sie zum Intervall gehört: 1 heißt „gehört dazu, die Klammer zeigt zur Zahl hin“, 0 heißt „gehört nicht dazu, die Klammer zeigt weg“.",
+    "linke Grenze: □ Monate, gehört dazu: □; rechte Grenze: □ Monate, gehört dazu: □", [12, 1, 48, 0], ["1 * 12", "1", "4 * 12", "0"], [12, 1, 48, 0],
+    "1 Jahr = 12 Monate, 4 Jahre = 48 Monate. „Mindestens 1 Jahr“: 12 gehört dazu, die Klammer zeigt zur 12 hin. „Jünger als 4 Jahre“: 48 gehört nicht dazu, die Klammer zeigt weg. Das Intervall ist [12; 48[.",
+    {0: [(1, "die Grenze in Jahren statt in Monaten angegeben", "1")], 1: [(0, "„mindestens“ so gelesen, als gehöre die Grenze nicht dazu", "0")],
+     2: [(4, "die Grenze in Jahren statt in Monaten angegeben", "4")], 3: [(1, "„jünger als“ so gelesen, als gehöre die Grenze dazu", "1")]}),
     lp=LP, idee="angabe_zu_grenzen", schema=False)
 neu(T, "schreiben", "korrektur", "mehrschritt", L(
-    "Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. "
+    ER + "Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. "
     "Zeile 3: Nach unten gibt es kein Ende, also schreibe ich −∞ mit einer Klammer, die zur −∞ hin zeigt: [−∞; 8]. In welcher Zeile steckt der erste Fehler, "
-    "und wie viele ganze Zahlen von 0 bis 10 (einschließlich) liegen im richtigen Intervall?",
+    "und wie viele der ganzen Zahlen 0, 1, 2, …, 10 liegen im richtigen Intervall?",
     "Fehler in Zeile □; Anzahl: □", [3, 9], ["3", "8 - 0 + 1"], [3, len(_ganz_in(None, False, 8, True, 0, 10))],
     "Zeile 1 und 2 stimmen. In Zeile 3 ist die Klammer bei −∞ falsch: Bei ∞ und −∞ zeigt sie immer nach außen. Richtig ist ]−∞; 8]. Von 0 bis 10 liegen 0, 1, …, 8 darin, das sind 9 Zahlen.",
     {0: [(2, "die Klammer bei der 8 für falsch gehalten; bei „höchstens“ gehört die 8 dazu", "2"), (1, "die Übersetzung in Zeile 1 für falsch gehalten", "1")],
      1: [(8, "die 8 nicht mitgezählt", "8 - 0"), (11, "alle Zahlen von 0 bis 10 gezählt", "10 - 0 + 1")]}),
     form="fehler_detektiv", lp=LP, idee="klammer_bei_unendlich", schema=False)
 neu(T, "schreiben", "korrektur", "umkehr", Z(
-    "Das Intervall [a; 8[ enthält genau 5 ganze Zahlen; a ist eine ganze Zahl. Welche Zahl ist a?",
+    ER + "Das Intervall [a; 8[ enthält genau 5 ganze Zahlen; a ist eine ganze Zahl. Welche Zahl ist a?",
     3, "8 - 5", next(a for a in range(-20, 8) if len(_ganz_in(a, True, 8, False)) == 5),
     "Die 8 gehört nicht dazu, die Klammer zeigt weg. Die a gehört dazu. Fünf ganze Zahlen unter 8 sind 7, 6, 5, 4, 3, also a = 3. Probe: [3; 8[ enthält 3, 4, 5, 6, 7.",
     [B("8 - 5 + 1", "auch die 8 mitgezählt, als zeige die Klammer zu ihr hin"), B("8 - 5 - 1", "die a nicht mitgezählt, als zeige die Klammer von ihr weg")]),
     form="umkehren", lp=LP, idee="grenze_rueckwaerts", schema=False)
-neu(T, "schreiben", "sicherung", "transfer", L(
-    "Eine Klettergruppe nimmt Kinder ab 8 Jahren auf, die jünger als 13 sind. Eine Schwimmgruppe nimmt Kinder über 10 bis einschließlich 16 Jahre auf. "
-    "Ein Kind will in beide Gruppen. Welches ist das kleinste und welches das größte ganze Alter, mit dem das geht?",
-    "kleinstes ganzes Alter: □; größtes ganzes Alter: □", [11, 12], ["10 + 1", "13 - 1"],
-    [min(set(_ganz_in(8, True, 13, False)) & set(_ganz_in(10, False, 16, True))), max(set(_ganz_in(8, True, 13, False)) & set(_ganz_in(10, False, 16, True)))],
-    "Klettern: [8; 13[. Schwimmen: „über 10“ schließt die 10 aus, „bis einschließlich 16“ schließt die 16 ein: ]10; 16]. In beiden liegt ]10; 13[. Ganze Altersjahre darin: 11 und 12.",
-    {0: [(10, "„über 10“ so gelesen, als gehöre die 10 dazu", "10"), (8, "nur die Klettergruppe beachtet", "8")],
-     1: [(13, "„jünger als 13“ so gelesen, als gehöre die 13 dazu", "13"), (16, "nur die Schwimmgruppe beachtet", "16")]}),
+neu(T, "schreiben", "sicherung", "transfer", Z(
+    ER + "Eine Klettergruppe nimmt Kinder auf, die mindestens 8 Jahre alt und jünger als 13 Jahre sind. Schreibe das als Intervall für das Alter in Jahren. "
+    "Wie viele der Altersangaben 7,5 Jahre, 8 Jahre, 12,5 Jahre, 13 Jahre und 14 Jahre liegen darin?",
+    2, "1 + 1", sum(1 for x in (F(15, 2), 8, F(25, 2), 13, 14) if _in(x, 8, True, 13, False)),
+    "„Mindestens 8“: 8 gehört dazu. „Jünger als 13“: 13 gehört nicht dazu. Das Intervall ist [8; 13[. Darin liegen 8 und 12,5, also 2 der Angaben; 7,5 ist zu jung, 13 und 14 sind zu alt.",
+    [B("3", "auch die 13 mitgezählt, als gehöre die Grenze dazu"), B("1", "die 8 nicht mitgezählt, als gehöre die Grenze nicht dazu")], einheit="Angaben"),
     lp=LP, idee="zwei_angaben", schema=False)
 neu(T, "schreiben", "sicherung", "darstellung", Z(
-    "Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5 und kleiner als 4,5“ beschreibt?",
+    ER + "Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5 und kleiner als 4,5“ beschreibt?",
     10, "4 - (-5) + 1", len(_ganz_in(-5, True, F(9, 2), False)),
     "„Mindestens −5“: −5 gehört dazu. „Kleiner als 4,5“: 4,5 gehört nicht dazu, die größte ganze Zahl darin ist 4. Intervall [−5; 4,5[. Ganze Zahlen: −5, −4, …, 4, also 10.",
     [B("4 - (-5) + 2", "bis 5 gezählt, als gehöre die nächste ganze Zahl über 4,5 dazu"), B("4 - (-5)", "die −5 nicht mitgezählt")], einheit="Zahlen"),

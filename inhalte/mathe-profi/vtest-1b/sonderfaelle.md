@@ -50,7 +50,5 @@ Kurzvermerk je Aufgabe mit Antwortform auswahl: Platz der richtigen Möglichkeit
 | VT1B-153 | gleichungen.formeln / geometrie | sicherung | 3 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
 | VT1B-158 | terme.potenzgesetze_ganzzahlig / warum_gilt | sicherung | 4 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
 | VT1B-163 | terme.potenzgesetze_ganzzahlig / exponent_und_potenz | sicherung | 1 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
-| VT1B-173 | gleichungen.ungleichungen / umdrehen | sicherung | 3 | Möglichkeiten sind Ordnungen; genau eine ist richtig geordnet. |
-| VT1B-183 | gleichungen.ungleichungen / pruefen | sicherung | 2 | Möglichkeiten sind Ordnungen; genau eine ist richtig geordnet. |
 | VT1B-208 | bruch.prozent_grundwert / zurueck | sicherung | 4 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |
 | VT1B-217 | bruch.prozent_grundwert / argumente | korrektur | 1 | keine; Ablenker sind echte Fehlvorstellungen, in den Fehlbildern beschrieben. |

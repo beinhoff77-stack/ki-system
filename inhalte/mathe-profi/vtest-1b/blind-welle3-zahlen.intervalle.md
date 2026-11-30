@@ -47,23 +47,23 @@ Merksätze: [ ] nach innen: Grenze gehört dazu. ] [ nach außen: Grenze gehört
 ## Aufgaben
 
 ### VT1B-190 (Etappe 2: schreiben; Wortschatz: Etappen 1–2)
-Für einen Kinderfahrschein muss man mindestens 6 Jahre alt und jünger als 15 Jahre sein. Für das Alter x (in Jahren, auch mit Bruchteilen wie 6,5) bilden die erlaubten Werte ein Intervall. Wie viele ganze Altersjahre gehören zum Intervall, und welches ist das höchste ganze Alter darin?
-- Antwortform: Lücken (ganze Zahlen) – ganze Altersjahre: □; höchstes ganzes Alter: □
+Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Schreibe den erlaubten Bereich für das Alter in Monaten als Intervall. Gib beide Grenzen in Monaten an und für jede Grenze, ob sie zum Intervall gehört: 1 heißt „gehört dazu, die Klammer zeigt zur Zahl hin“, 0 heißt „gehört nicht dazu, die Klammer zeigt weg“.
+- Antwortform: Lücken (ganze Zahlen) – linke Grenze: □ Monate, gehört dazu: □; rechte Grenze: □ Monate, gehört dazu: □
 
 ### VT1B-191 (Etappe 2: schreiben; Wortschatz: Etappen 1–2)
-Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. Zeile 3: Nach unten gibt es kein Ende, also schreibe ich −∞ mit einer Klammer, die zur −∞ hin zeigt: [−∞; 8]. In welcher Zeile steckt der erste Fehler, und wie viele ganze Zahlen von 0 bis 10 (einschließlich) liegen im richtigen Intervall?
+Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. Zeile 3: Nach unten gibt es kein Ende, also schreibe ich −∞ mit einer Klammer, die zur −∞ hin zeigt: [−∞; 8]. In welcher Zeile steckt der erste Fehler, und wie viele der ganzen Zahlen 0, 1, 2, …, 10 liegen im richtigen Intervall?
 - Antwortform: Lücken (ganze Zahlen) – Fehler in Zeile □; Anzahl: □
 
 ### VT1B-192 (Etappe 2: schreiben; Wortschatz: Etappen 1–2)
-Das Intervall [a; 8[ enthält genau 5 ganze Zahlen; a ist eine ganze Zahl. Welche Zahl ist a?
+Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Das Intervall [a; 8[ enthält genau 5 ganze Zahlen; a ist eine ganze Zahl. Welche Zahl ist a?
 - Antwortform: eine Zahl
 
 ### VT1B-193 (Etappe 2: schreiben; Wortschatz: Etappen 1–2)
-Eine Klettergruppe nimmt Kinder ab 8 Jahren auf, die jünger als 13 sind. Eine Schwimmgruppe nimmt Kinder über 10 bis einschließlich 16 Jahre auf. Ein Kind will in beide Gruppen. Welches ist das kleinste und welches das größte ganze Alter, mit dem das geht?
-- Antwortform: Lücken (ganze Zahlen) – kleinstes ganzes Alter: □; größtes ganzes Alter: □
+Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Eine Klettergruppe nimmt Kinder auf, die mindestens 8 Jahre alt und jünger als 13 Jahre sind. Schreibe das als Intervall für das Alter in Jahren. Wie viele der Altersangaben 7,5 Jahre, 8 Jahre, 12,5 Jahre, 13 Jahre und 14 Jahre liegen darin?
+- Antwortform: eine Zahl in Angaben
 
 ### VT1B-194 (Etappe 2: schreiben; Wortschatz: Etappen 1–2)
-Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5 und kleiner als 4,5“ beschreibt?
+Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5 und kleiner als 4,5“ beschreibt?
 - Antwortform: eine Zahl in Zahlen
 
 ### VT1B-195 (Etappe 4: beurteilen; Wortschatz: Etappen 1–4)

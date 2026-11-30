@@ -18,50 +18,50 @@
    "thema": "bruch.prozent_grundwert",
    "lernkarte": "vermehrt",
    "pool": "test",
-   "typ": "transfer",
+   "typ": "parameter",
    "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
    "abgrenzung": "Die Übungen rechnen einen vermehrten Grundwert aus; hier werden zwei Erhöhungen mit verschiedenen Grundwerten verglichen, aus dem Faktor die Erhöhung in Euro bestimmt, ein falscher Faktor gefunden und ein Faktor auf einen zweiten Preis übertragen.",
-   "idee": "zwei_erhoehungen_vergleichen",
+   "idee": "prozent_oder_betrag",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "2400 * 1.05",
-    "2300 * 1.10"
+    "20 / 0.2",
+    "250 * 0.2 - 20"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 2405,
-     "rechnung": "2400 + 5",
+     "antwort": 20,
+     "rechnung": "20",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "5 % als 5 € gelesen"
+     "beschreibung": "geglaubt, 20 % seien bei 20 € dasselbe wie 20 €"
     },
     {
      "luecke": 1,
      "antwort": 120,
-     "rechnung": "2400 * 0.05",
+     "rechnung": "100 * 1.2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur die Erhöhung berechnet: 2 400 € · 0,05"
+     "beschreibung": "den neuen statt den alten Preis angegeben"
     },
     {
      "luecke": 2,
-     "antwort": 2310,
-     "rechnung": "2300 + 10",
+     "antwort": 0,
+     "rechnung": "0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "10 % als 10 € gelesen"
+     "beschreibung": "dem Händler geglaubt"
     },
     {
      "luecke": 2,
-     "antwort": 230,
-     "rechnung": "2300 * 0.1",
+     "antwort": 50,
+     "rechnung": "250 * 0.2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur die Erhöhung berechnet: 2 300 € · 0,1"
+     "beschreibung": "die ganze Erhöhung statt des Unterschieds zu 20 € angegeben"
     }
    ],
    "regel": "id.verhaeltnisse.prozent",
@@ -72,24 +72,24 @@
     "t": "vermehrt",
     "p": "test",
     "s": 3,
-    "g": "transfer",
+    "g": "parameter",
     "y": "luecken",
     "f": {
-     "text": "Ein Koch verdient 2 400 € im Monat und bekommt 5 % mehr. Eine Gärtnerin verdient 2 300 € im Monat und bekommt 10 % mehr. Wie hoch ist danach das Gehalt des Kochs, und wie hoch das der Gärtnerin?",
-     "schablone": "Koch: □ €; Gärtnerin: □ €",
+     "text": "Ein Händler erhöht alle Preise um 20 %. Er sagt: „Das ist dasselbe, als ob ich auf jeden Preis 20 € aufschlage.“ Für welchen alten Preis stimmt das genau? Und um wie viel Euro ist die Erhöhung bei einem alten Preis von 250 € größer als 20 €?",
+     "schablone": "alter Preis: □ €; bei 250 € größer um: □ €",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      2520,
-      2530
+      100,
+      30
      ]
     },
     "c": [
-     "2400 * 1.05",
-     "2300 * 1.10"
+     "20 / 0.2",
+     "250 * 0.2 - 20"
     ],
-    "w": "Koch: Faktor 1,05, also 2 400 € · 1,05 = 2 520 €. Gärtnerin: Faktor 1,10, also 2 300 € · 1,1 = 2 530 €. Obwohl sie vorher weniger verdiente, verdient die Gärtnerin danach 10 € mehr: Die Prozente beziehen sich jeweils auf das eigene Gehalt."
+    "w": "Die Erhöhung um 20 % ist 20 % des alten Preises, also alter Preis · 0,2. Das ist 20 €, wenn der alte Preis 100 € ist. Bei 250 €: 250 € · 1,2 = 300 €, die Erhöhung ist 50 € und damit 30 € größer als 20 €. Die Prozente beziehen sich auf den jeweiligen Grundwert; ein fester Betrag passt nur bei einem einzigen Preis."
    }
   },
   {
@@ -225,29 +225,29 @@
    "thema": "bruch.prozent_grundwert",
    "lernkarte": "vermehrt",
    "pool": "sicherung",
-   "typ": "parameter",
+   "typ": "transfer",
    "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
    "abgrenzung": "Die Übungen rechnen einen vermehrten Grundwert aus; hier werden zwei Erhöhungen mit verschiedenen Grundwerten verglichen, aus dem Faktor die Erhöhung in Euro bestimmt, ein falscher Faktor gefunden und ein Faktor auf einen zweiten Preis übertragen.",
-   "idee": "faktor_uebertragen",
+   "idee": "vereine_vergleichen",
    "antwortform": "zahl",
-   "loesung_rechnung": "150 * 92 / 80",
+   "loesung_rechnung": "400 * 1.12 - 360 * 1.15",
    "fehlbilder": [
     {
-     "antwort": 162,
-     "rechnung": "150 + 12",
+     "antwort": 40,
+     "rechnung": "400 - 360",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "denselben Betrag von 12 € addiert statt denselben Prozentsatz"
+     "beschreibung": "die Erhöhungen weggelassen"
     },
     {
-     "antwort": 165,
-     "rechnung": "150 + 15",
+     "antwort": 37,
+     "rechnung": "400 + 12 - (360 + 15)",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "15 % als 15 € gelesen"
+     "beschreibung": "die Prozente als feste Anzahlen addiert"
     }
    ],
    "regel": "id.verhaeltnisse.prozent",
@@ -257,17 +257,17 @@
     "t": "vermehrt",
     "p": "sicherung",
     "s": 3,
-    "g": "parameter",
+    "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Ein Preis von 80 € wird um einen Prozentsatz erhöht und beträgt danach 92 €. Ein zweiter Preis von 150 € wird um denselben Prozentsatz erhöht. Wie hoch ist er danach?"
+     "text": "Ein Sportverein hat 360 Mitglieder und bekommt in diesem Jahr 15 % dazu. Ein zweiter Verein hat 400 Mitglieder und bekommt 12 % dazu. Wie viele Mitglieder hat der zweite Verein danach mehr als der erste?"
     },
     "o": {
-     "wert": 172.5,
-     "einheit": "€"
+     "wert": 34,
+     "einheit": "Mitglieder"
     },
-    "c": "150 * 92 / 80",
-    "w": "Der Faktor ist 92 : 80 = 1,15, also 15 % mehr. Zweiter Preis: 150 € · 1,15 = 172,50 €. Gleich bleibt der Faktor, nicht der Betrag: Der erste Preis stieg um 12 €, der zweite um 22,50 €."
+    "c": "400 * 1.12 - 360 * 1.15",
+    "w": "Erster Verein: 360 · 1,15 = 414. Zweiter Verein: 400 · 1,12 = 448. Der zweite hat danach 448 − 414 = 34 Mitglieder mehr. Die Prozente beziehen sich jeweils auf die eigene Mitgliederzahl."
    }
   },
   {
@@ -714,29 +714,29 @@
    "thema": "bruch.prozent_grundwert",
    "lernkarte": "mehrfach",
    "pool": "korrektur",
-   "typ": "umkehr",
-   "form": "umkehren",
+   "typ": "darstellung",
+   "form": null,
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
    "abgrenzung": "Die Übungen multiplizieren Faktoren; hier wird die nötige Gegenänderung bestimmt, aus einem Gesamtfaktor auf zwei gleiche Änderungen zurückgeschlossen und gezeigt, dass die Reihenfolge der Änderungen keine Rolle spielt.",
-   "idee": "gleiche_aenderungen_rueckwaerts",
+   "idee": "zweimal_gleich_vorwaerts",
    "antwortform": "zahl",
-   "loesung_rechnung": "(1.1 - 1) * 100",
+   "loesung_rechnung": "(1.1 * 1.1 - 1) * 100",
    "fehlbilder": [
     {
-     "antwort": 10.5,
-     "rechnung": "21 / 2",
+     "antwort": 20,
+     "rechnung": "10 + 10",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Gesamtänderung halbiert, als ob man Prozente addieren dürfte"
+     "beschreibung": "die Prozentsätze addiert"
     },
     {
-     "antwort": 21,
-     "rechnung": "21",
+     "antwort": 121,
+     "rechnung": "1.1 * 1.1 * 100",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Gesamtänderung als einzelne Änderung genommen"
+     "beschreibung": "den Gesamtfaktor als Prozentsatz der Erhöhung genommen"
     }
    ],
    "regel": "id.verhaeltnisse.prozent",
@@ -746,17 +746,17 @@
     "t": "mehrfach",
     "p": "korrektur",
     "s": 2,
-    "g": "umkehr",
+    "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Ein Preis steigt zweimal nacheinander um denselben Prozentsatz. Danach ist er 1,21-mal so hoch wie am Anfang. Um wie viel Prozent stieg er jedes Mal?"
+     "text": "Ein Preis steigt zweimal nacheinander um 10 %. Um wie viel Prozent ist er insgesamt gestiegen?"
     },
     "o": {
-     "wert": 10,
+     "wert": 21,
      "einheit": "%"
     },
-    "c": "(1.1 - 1) * 100",
-    "w": "Zweimal derselbe Faktor q: q · q = 1,21. Weil 1,1 · 1,1 = 1,21 ist, ist q = 1,1, also 10 % mehr. Die 21 % halbiert ergäben 10,5 %, aber 1,105 · 1,105 ist mehr als 1,21."
+    "c": "(1.1 * 1.1 - 1) * 100",
+    "w": "Gesamtfaktor: 1,1 · 1,1 = 1,21. Der Preis ist 121 % des Anfangspreises, also insgesamt 21 % gestiegen. Die zweite Erhöhung bezieht sich auf den schon erhöhten Preis, darum sind es mehr als 20 %."
    }
   },
   {
@@ -1021,29 +1021,29 @@
    "thema": "bruch.prozent_grundwert",
    "lernkarte": "argumente",
    "pool": "korrektur",
-   "typ": "umkehr",
-   "form": "umkehren",
+   "typ": "einkleidung",
+   "form": "bruecke",
    "stufe": 2,
    "zaehlt": "ja",
    "lehrplan": "M7 3 Lineare Gleichungen und Vertiefung der Prozentrechnung (vermehrter und verminderter Grundwert, komplexere Prozentaufgaben)",
    "abgrenzung": "Die Übungen prüfen eine Werbeaussage; hier wird die wahre Ersparnis bei zwei Rabatten berechnet, rückwärts ein Einzelrabatt bestimmt, ein mathematisches von einem außermathematischen Argument getrennt und ein falscher Schluss in einer Rechnung gefunden.",
-   "idee": "einzelrabatt_rueckwaerts",
+   "idee": "werbung_zweimal",
    "antwortform": "zahl",
-   "loesung_rechnung": "(1 - 0.8) * 100",
+   "loesung_rechnung": "(1 - 0.8 * 0.8) * 100",
    "fehlbilder": [
     {
-     "antwort": 18,
-     "rechnung": "36 / 2",
+     "antwort": 40,
+     "rechnung": "20 + 20",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den Gesamtrabatt halbiert, als ob man Prozente addieren dürfte"
+     "beschreibung": "der Werbung geglaubt und die Rabatte addiert"
     },
     {
      "antwort": 64,
-     "rechnung": "64",
+     "rechnung": "0.8 * 0.8 * 100",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den gezahlten Anteil statt des Rabatts genommen"
+     "beschreibung": "den gezahlten Anteil statt des Rabatts angegeben"
     }
    ],
    "regel": "id.verhaeltnisse.prozent",
@@ -1053,17 +1053,17 @@
     "t": "argumente",
     "p": "korrektur",
     "s": 2,
-    "g": "umkehr",
+    "g": "einkleidung",
     "y": "zahl",
     "f": {
-     "text": "Ein Laden will mit zwei gleich großen Rabatten nacheinander insgesamt 36 % Rabatt geben. Wie viel Prozent muss jeder der beiden Rabatte sein?"
+     "text": "Ein Laden wirbt: „Erst 20 % Rabatt und an der Kasse noch einmal 20 % – zusammen 40 %!“ Prüfe die Werbung mit einer Rechnung: Wie viel Prozent Rabatt sind es insgesamt wirklich?"
     },
     "o": {
-     "wert": 20,
+     "wert": 36,
      "einheit": "%"
     },
-    "c": "(1 - 0.8) * 100",
-    "w": "Nach 36 % Rabatt zahlt man 64 %, der Gesamtfaktor ist 0,64. Zweimal derselbe Faktor: 0,8 · 0,8 = 0,64, also jeder Rabatt 20 %. Die Hälfte von 36 % wären 18 %, das ergäbe 0,82 · 0,82, also weniger Rabatt."
+    "c": "(1 - 0.8 * 0.8) * 100",
+    "w": "Nach dem ersten Rabatt zahlt man 80 %, davon noch einmal 80 %: 0,8 · 0,8 = 0,64. Man zahlt 64 % und bekommt 36 % Rabatt, nicht 40 %. Die Werbung ist kein mathematisches Argument; die Rechnung entscheidet."
    }
   },
   {
@@ -1083,24 +1083,24 @@
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "So steht es auf dem Preisschild.",
+     "antwort": "50 € · 0,2 = 10 €",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "außermathematisch: ein Schild ist keine Rechnung, die jeder nachprüfen kann"
+     "beschreibung": "das ist der Rabatt, nicht der Preis, den man zahlt"
     },
     {
      "index": 2,
-     "antwort": "Die Verkäuferin hat es bestätigt.",
+     "antwort": "50 € − 20 € = 30 €",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "außermathematisch: eine Auskunft ist keine Rechnung"
+     "beschreibung": "20 % als 20 € gelesen"
     },
     {
      "index": 3,
-     "antwort": "40 € klingt für diesen Preis fair.",
+     "antwort": "50 € : 1,2 ≈ 41,67 €",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "außermathematisch: ein Gefühl ist keine Rechnung"
+     "beschreibung": "durch 1,2 geteilt, als wäre der Preis vorher um 20 % erhöht worden"
     }
    ],
    "regel": "id.verhaeltnisse.prozent",
@@ -1113,18 +1113,18 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Bei 20 % Rabatt auf 50 € zahlt man 40 €. Welche Begründung ist ein mathematisches Argument dafür?"
+     "text": "Eine Jacke kostet 50 €; es gibt 20 % Rabatt. Welche Rechnung ist ein richtiges mathematisches Argument für den Preis, den man zahlt?"
     },
     "a": [
-     "50 € · 0,8 = 40 €.",
-     "So steht es auf dem Preisschild.",
-     "Die Verkäuferin hat es bestätigt.",
-     "40 € klingt für diesen Preis fair."
+     "50 € · 0,8 = 40 €",
+     "50 € · 0,2 = 10 €",
+     "50 € − 20 € = 30 €",
+     "50 € : 1,2 ≈ 41,67 €"
     ],
     "o": {
      "index": 0
     },
-    "w": "Ein mathematisches Argument ist eine Rechnung, die jeder nachprüfen kann: Nach 20 % Rabatt bleiben 80 %, und 50 € · 0,8 = 40 €. Schild, Auskunft und Gefühl sind außermathematische Gründe."
+    "w": "Nach 20 % Rabatt bleiben 80 % des Preises, der Faktor ist 0,8: 50 € · 0,8 = 40 €. Die anderen Rechnungen sind zwar nachprüfbar, beweisen aber etwas anderes oder rechnen falsch."
    }
   },
   {

@@ -85,8 +85,8 @@ Merksätze: Plus p %: mal (1 + p/100). Minus p %: mal (1 − p/100). · Zurück 
 ## Aufgaben
 
 ### VT1B-200 (Etappe 2: vermehrt; Wortschatz: Etappen 1–2)
-Ein Koch verdient 2 400 € im Monat und bekommt 5 % mehr. Eine Gärtnerin verdient 2 300 € im Monat und bekommt 10 % mehr. Wie hoch ist danach das Gehalt des Kochs, und wie hoch das der Gärtnerin?
-- Antwortform: Lücken (ganze Zahlen) – Koch: □ €; Gärtnerin: □ €
+Ein Händler erhöht alle Preise um 20 %. Er sagt: „Das ist dasselbe, als ob ich auf jeden Preis 20 € aufschlage.“ Für welchen alten Preis stimmt das genau? Und um wie viel Euro ist die Erhöhung bei einem alten Preis von 250 € größer als 20 €?
+- Antwortform: Lücken (ganze Zahlen) – alter Preis: □ €; bei 250 € größer um: □ €
 
 ### VT1B-201 (Etappe 2: vermehrt; Wortschatz: Etappen 1–2)
 Ein Preis von 350 € wird mit dem Wachstumsfaktor 1,12 erhöht. Um wie viel Euro steigt der Preis?
@@ -97,8 +97,8 @@ Kai berechnet den Preis eines Rads für 450 € nach einer Erhöhung um 6 %. Zei
 - Antwortform: Lücken (ganze Zahlen) – Fehler in Zeile □; neuer Preis: □ €
 
 ### VT1B-203 (Etappe 2: vermehrt; Wortschatz: Etappen 1–2)
-Ein Preis von 80 € wird um einen Prozentsatz erhöht und beträgt danach 92 €. Ein zweiter Preis von 150 € wird um denselben Prozentsatz erhöht. Wie hoch ist er danach?
-- Antwortform: eine Zahl in €
+Ein Sportverein hat 360 Mitglieder und bekommt in diesem Jahr 15 % dazu. Ein zweiter Verein hat 400 Mitglieder und bekommt 12 % dazu. Wie viele Mitglieder hat der zweite Verein danach mehr als der erste?
+- Antwortform: eine Zahl in Mitglieder
 
 ### VT1B-204 (Etappe 2: vermehrt; Wortschatz: Etappen 1–2)
 Im neuen Katalog sind alle Helme 25 % teurer. Wie viel kostet dort ein Helm, der bisher 64 € gekostet hat?
@@ -133,7 +133,7 @@ Ein Preis sinkt zuerst um 20 %. Um wie viel Prozent muss er danach steigen, dami
 - Antwortform: Lücken (ganze Zahlen) – nötige Erhöhung: □ %; unter dem Anfangspreis: □ %
 
 ### VT1B-211 (Etappe 6: mehrfach; Wortschatz: Etappen 1–6)
-Ein Preis steigt zweimal nacheinander um denselben Prozentsatz. Danach ist er 1,21-mal so hoch wie am Anfang. Um wie viel Prozent stieg er jedes Mal?
+Ein Preis steigt zweimal nacheinander um 10 %. Um wie viel Prozent ist er insgesamt gestiegen?
 - Antwortform: eine Zahl in %
 
 ### VT1B-212 (Etappe 6: mehrfach; Wortschatz: Etappen 1–6)
@@ -153,16 +153,16 @@ Ein Laden wirbt: „25 % Rabatt auf alles und an der Kasse noch einmal 20 %. Zus
 - Antwortform: Lücken (ganze Zahlen) – wirklich gespart: □ %; bei 80 €: □ €
 
 ### VT1B-216 (Etappe 8: argumente; Wortschatz: Etappen 1–8)
-Ein Laden will mit zwei gleich großen Rabatten nacheinander insgesamt 36 % Rabatt geben. Wie viel Prozent muss jeder der beiden Rabatte sein?
+Ein Laden wirbt: „Erst 20 % Rabatt und an der Kasse noch einmal 20 % – zusammen 40 %!“ Prüfe die Werbung mit einer Rechnung: Wie viel Prozent Rabatt sind es insgesamt wirklich?
 - Antwortform: eine Zahl in %
 
 ### VT1B-217 (Etappe 8: argumente; Wortschatz: Etappen 1–8)
-Bei 20 % Rabatt auf 50 € zahlt man 40 €. Welche Begründung ist ein mathematisches Argument dafür?
+Eine Jacke kostet 50 €; es gibt 20 % Rabatt. Welche Rechnung ist ein richtiges mathematisches Argument für den Preis, den man zahlt?
 - Antwortform: genau eine Möglichkeit wählen
-  A) 50 € · 0,8 = 40 €.
-  B) So steht es auf dem Preisschild.
-  C) Die Verkäuferin hat es bestätigt.
-  D) 40 € klingt für diesen Preis fair.
+  A) 50 € · 0,8 = 40 €
+  B) 50 € · 0,2 = 10 €
+  C) 50 € − 20 € = 30 €
+  D) 50 € : 1,2 ≈ 41,67 €
 
 ### VT1B-218 (Etappe 8: argumente; Wortschatz: Etappen 1–8)
 Ein Kind behauptet: „Erhöht man einen Preis um 50 % und senkt ihn danach um 50 %, kommt wieder der alte Preis heraus, weil 50 − 50 = 0 ist.“ Prüfe die Behauptung mit einer Rechnung: Welchen Endpreis hat ein Artikel, der vorher 120 € kostete?

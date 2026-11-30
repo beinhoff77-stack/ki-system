@@ -26,6 +26,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WURZEL / 'tools'))
+import rollend_sql as RS  # noqa: E402  (Rundennummer auch für Ordner mit Namen, z. B. rollend-formeln)
 ZIEL = WURZEL / 'inhalte/plan/regelbezug-lernkarten.json'
 KLASSEN = (5, 8)   # die Jahrgänge, die gerade gelernt werden (Auszählung getrennt); Klasse nach gym_by
 
@@ -83,7 +85,7 @@ def bauen():
             r = e.get('regel') or None
             if r is not None and r not in gueltig: raise SystemExit(f'{e["kennung"]}: Regel {r} steht nicht in kennungen.json')
             aufg_alle[(grundthema(e.get('thema')), e['aufgabe']['l'])][r] += 1
-            if int(re.search(r'rollend-(\d+)', p).group(1)) <= GRUNDSTAND_BIS: aufg_fest[(grundthema(e.get('thema')), e['aufgabe']['l'])][r] += 1
+            if (RS.runde_von(p) or 0) <= GRUNDSTAND_BIS: aufg_fest[(grundthema(e.get('thema')), e['aufgabe']['l'])][r] += 1
     plan = json.loads((WURZEL / 'inhalte/plan/rollend-einheiten.json').read_text(encoding='utf-8'))
     teile = {k: grundthema(k) for k in sorted(plan['einheiten']) if grundthema(k) != k}
 

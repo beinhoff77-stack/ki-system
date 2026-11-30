@@ -47,9 +47,24 @@ FORM = {'Lückenweg': 'lueckenweg', 'Fehler-Detektiv (einfache Form)': 'fehler_d
         'Viele richtige Antworten (bedingung)': 'viele_antworten'}
 
 
+# Runden mit Namen statt Nummer (Ordner inhalte/mathe-profi/rollend-<Name>/): fest zugeordnete Rundennummer. Die Nummer bestimmt nur den Platzblock
+# (reihenfolge = max_r + 1000·R + Platz) und die Namen der Pakete; sie liegt weit hinter den Zahl-Runden (1–15) und unter den vtest-Plätzen (max_r + 80000 …).
+NAMENSRUNDEN = {'formeln': 50}
+# Einheiten ohne max_r in inhalte/plan/rollend-einheiten.json (noch nie mit Übungs-Runden beliefert): Platz ab 0 + 1000·R + Platz; das Paket prüft dann
+# zusätzlich, dass der ganze Block der Einheit (alle Vorräte) frei ist und keine Aufgabe zwischen Bestand und Block liegt (siehe main).
+OHNE_MAX_R = {'gleichungen.formeln'}
+
+
 def runde_von(pfad):
     m = re.search(r'rollend-(\d+)', pfad)
-    return int(m.group(1)) if m else None
+    if m: return int(m.group(1))
+    m = re.search(r'rollend-([a-z][a-z0-9_]*)', pfad)
+    return NAMENSRUNDEN.get(m.group(1)) if m else None
+
+
+def runden_name(r):
+    """Anzeigename einer Runde (Zahl bzw. Name des Ordners)."""
+    return next((n for n, z in NAMENSRUNDEN.items() if z == r), str(r))
 
 
 def sammeln(mit_bedingung=False, runden=ALTRUNDEN, ohne_kennungen=()):
@@ -138,7 +153,8 @@ def sammeln(mit_bedingung=False, runden=ALTRUNDEN, ohne_kennungen=()):
         fehler.append(f'{len(doppelt)} Fragen kommen doppelt vor (auch über Runden): ' + '; '.join('/'.join(k for _, k in v) for v in doppelt[:10]))
     # Nummern: Altrunden hinter allen früheren Altrunden derselben Einheit, Runde R >= 5 im eigenen Block
     for t, zeilen in je.items():
-        mr = plan['einheiten'][t]['max_r']
+        if 'max_r' not in plan['einheiten'][t] and t not in OHNE_MAX_R: fehler.append(f'{t}: max_r fehlt in rollend-einheiten.json'); continue
+        mr = plan['einheiten'][t].get('max_r', 0)
         for i, (k, r, runde, slot) in enumerate(zeilen):
             if slot >= BLOCK: fehler.append(f'{k}: mehr als {BLOCK} Aufgaben in einer Runde und Einheit')
             vorher = sum(n for (rr, tt), n in slots.items() if tt == t and rr in ALTRUNDEN and rr < runde) if runde in ALTRUNDEN else BLOCK * runde
@@ -158,7 +174,7 @@ def optionen(argv):
     if rw is None: runden = ALTRUNDEN
     elif rw == 'alle': runden = tuple(sorted({runde_von(p) for p in glob.glob(str(WURZEL / 'inhalte/mathe-profi/rollend-*/*.json'))} - {None}))
     else:
-        try: runden = tuple(sorted({int(x) for x in rw.split(',') if x.strip()}))
+        try: runden = tuple(sorted({NAMENSRUNDEN[x.strip()] if x.strip() in NAMENSRUNDEN else int(x) for x in rw.split(',') if x.strip()}))
         except ValueError: sys.exit(f'--runden: „{rw}“ ist keine Liste von Rundennummern (z. B. 1,2,3,4 oder 5 oder alle)')
         if not runden: sys.exit('--runden: leer')
     ow = wert('--ohne')
@@ -176,10 +192,10 @@ def main():
     if not sql:
         for t in sorted(je, key=lambda t: plan['einheiten'][t]['id']):
             print(f'{plan["einheiten"][t]["id"]:>4}  {t:<32} {len(je[t]):>3} Aufgaben  {dict(Counter(r["y"] for _, r in je[t]))}')
-    print(f'Runden {",".join(map(str, runden))}' + (f', ohne {",".join(ohne_k)}' if ohne_k else '') + ':', file=aus)
+    print(f'Runden {",".join(map(runden_name, runden))}' + (f', ohne {",".join(ohne_k)}' if ohne_k else '') + ':', file=aus)
     for rn in runden:
         st = stat[rn]
-        print(f'  Runde {rn}: {st["n"]} Aufgaben, {len(st["einheiten"])} Einheiten; Form {dict(st["form"])}; zaehlt {dict(st["zaehlt"])}; '
+        print(f'  Runde {runden_name(rn)}: {st["n"]} Aufgaben, {len(st["einheiten"])} Einheiten; Form {dict(st["form"])}; zaehlt {dict(st["zaehlt"])}; '
               f'Teilfähigkeit nicht in tf: {len(st["t_abw"])}' + (f'; herausgenommen: {st["heraus"]}' if st['heraus'] else '')
               + (f'; „bedingung“ liegen geblieben: {st["bedingung"]}' if st['bedingung'] else '') + (f'; ohne Zuordnung: {st["ohne"]}' if st['ohne'] else ''), file=aus)
         if st['t_abw']: print(f'    t nicht in tf bei: {", ".join(st["t_abw"])}', file=sys.stderr)
@@ -210,9 +226,15 @@ def main():
         rows = [r for _, r in je[t]]
         js = json.dumps(rows, ensure_ascii=False)
         assert '$auf$' not in js
-        teile.append(f"    ({ein['id']}, '{t}', {ein['max_r']}, {len(rows)}, $auf${js}$auf$::jsonb)")
+        teile.append(f"    ({ein['id']}, '{t}', {ein.get('max_r', 0)}, {len(rows)}, $auf${js}$auf$::jsonb)")
+    ohne_mr = [plan['einheiten'][t]['id'] for t in ids if 'max_r' not in plan['einheiten'][t]]
+    # nur bei Einheiten ohne max_r (sonst bleibt das Paket byte-gleich): der ganze Tausenderblock des Pakets ist über ALLE Vorräte frei
+    lo = "(select min((x->>'r')::int) - min((x->>'r')::int) % 1000 from jsonb_array_elements(e.aufgaben) x)"
+    extra = '' if not ohne_mr else (f"""
+    if e.id in ({', '.join(map(str, ohne_mr))}) and exists (select 1 from schule.aufgabe a where a.einheit_id = e.id and a.reihenfolge between {lo} and {lo} + 999) then
+      fehler := fehler || ('Einheit ' || e.id || ' (ohne max_r): im Platzblock des Pakets liegt schon eine Aufgabe (alle Vorräte geprüft)')::text; continue; end if;""")
     rset = "(select (x->>'r')::int from jsonb_array_elements(e.aufgaben) x)"
-    print(f"""-- Vorrats-Aufgaben (rollend-{','.join(map(str, runden))}) in bestehende Flüge einfügen: {gesamt} Aufgaben, {len(je)} Einheiten, mit form und zaehlt (FT-S). Ein Aufruf, eine Transaktion.
+    print(f"""-- Vorrats-Aufgaben (rollend-{','.join(map(runden_name, runden))}) in bestehende Flüge einfügen: {gesamt} Aufgaben, {len(je)} Einheiten, mit form und zaehlt (FT-S). Ein Aufruf, eine Transaktion.
 select set_config('lock_timeout', '3s', true), set_config('statement_timeout', '60s', true);
 do $einspielen$
 declare e record; n int; vorher int; gesamt int := 0; fehler text[] := '{{}}';
@@ -228,7 +250,7 @@ begin
     if (select coalesce(max(reihenfolge), 0) from schule.aufgabe where einheit_id = e.id and pool = 'uebung' and reihenfolge <= e.max_r) <> e.max_r then
       fehler := fehler || ('Einheit ' || e.id || ': Bestand hat sich seit dem Lesen geändert')::text; continue; end if;
     if exists (select 1 from schule.aufgabe a where a.einheit_id = e.id and a.pool = 'uebung' and a.reihenfolge in {rset}) then
-      fehler := fehler || ('Einheit ' || e.id || ': Reihenfolge-Nummern des Pakets sind schon belegt (Paket schon eingespielt?)')::text; continue; end if;
+      fehler := fehler || ('Einheit ' || e.id || ': Reihenfolge-Nummern des Pakets sind schon belegt (Paket schon eingespielt?)')::text; continue; end if;{extra}
     if exists (select 1 from jsonb_array_elements(e.aufgaben) x where not exists (select 1 from schule.einheit ei, jsonb_array_elements(ei.inhalt->'etappen') et where ei.id = e.id and et->>'lernziel' = x->>'l')) then
       fehler := fehler || ('Einheit ' || e.id || ': Lernziel unbekannt')::text; continue; end if;
     select count(*) into vorher from schule.aufgabe where einheit_id = e.id;
@@ -250,7 +272,7 @@ select einheit_id, count(*) filter (where pool = 'uebung') as uebungen, count(*)
         sys.path.insert(0, str(WURZEL / 'tools'))
         import regelbezug_sql   # RB-S: Regel und Fehlbilder gleich mit (Abgleich gegen die Datei selbst)
         zeilen = regelbezug_sql.zeilen_neu(plan, je)
-        if zeilen: print(regelbezug_sql.block(zeilen, f'neue Aufgaben rollend-{",".join(map(str, runden))}'), end='')
+        if zeilen: print(regelbezug_sql.block(zeilen, f'neue Aufgaben rollend-{",".join(map(runden_name, runden))}'), end='')
 
 
 if __name__ == '__main__':

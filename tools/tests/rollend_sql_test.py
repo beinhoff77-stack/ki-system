@@ -17,6 +17,7 @@ TOOL = WURZEL / 'tools' / 'rollend_sql.py'
 PLAN = json.loads((WURZEL / 'inhalte/plan/rollend-einheiten.json').read_text(encoding='utf-8'))
 ZEILE = re.compile(r"\((\d+), '([\w.]+)', (\d+), (\d+), \$auf\$(.*?)\$auf\$::jsonb\)", re.S)
 SOLL = {1: 76, 2: 116, 3: 127, 4: 314, 5: 174, 6: 198, 7: 183, 8: 156, 9: 174, 10: 108, 11: 60, 12: 210, 13: 132, 14: 213, 15: 207}   # mit --mit-bedingung (Runden 1-4), Stand 27.11.2026
+if (WURZEL / 'inhalte/mathe-profi/rollend-formeln').exists(): SOLL[50] = 40      # Runde mit Namen rollend-formeln (tools/rollend_sql.NAMENSRUNDEN), Einheit 21 ohne max_r
 
 
 def lauf(*args):
@@ -33,7 +34,7 @@ def paket(*args):
     for eid, schl, max_r, soll, js in teile:
         rows = json.loads(js)
         assert int(soll) == len(rows), (schl, soll, len(rows))
-        assert PLAN['einheiten'][schl]['id'] == int(eid) and PLAN['einheiten'][schl]['max_r'] == int(max_r), schl
+        assert PLAN['einheiten'][schl]['id'] == int(eid) and PLAN['einheiten'][schl].get('max_r', 0) == int(max_r), schl
         assert schl not in pak
         pak[schl] = rows
     return pak, out
@@ -43,7 +44,7 @@ def pruefe_paket(pak, name):
     for schl, rows in pak.items():
         rs = [r['r'] for r in rows]
         assert len(rs) == len(set(rs)), f'{name} {schl}: Reihenfolge-Nummern doppelt'
-        assert min(rs) > PLAN['einheiten'][schl]['max_r'], f'{name} {schl}: Nummer nicht hinter max_r'
+        assert min(rs) > PLAN['einheiten'][schl].get('max_r', 0), f'{name} {schl}: Nummer nicht hinter max_r'
         assert rs == sorted(rs), f'{name} {schl}: Nummern nicht aufsteigend'
         for r in rows:
             assert r['form'] in ('lueckenweg', 'fehler_detektiv', 'verfahren_waehlen', 'zwei_wege', 'umkehren', 'bruecke', 'anwenden', 'viele_antworten'), r

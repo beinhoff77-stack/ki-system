@@ -520,6 +520,39 @@ zahl("178", next(w for w in range(1, 100) if 3 * w == 15))
 zahl("179", 7 * 10000 // CM["m"])
 wahl("180", "Auf A, und zwar 5-mal so lang", (5000 * CM["m"] / 10000) / (5000 * CM["m"] / 50000) == 5)
 
+# ═════════ Welle 3: messen.flaechen (181–200) ═════════
+auslegen = lambda l, b, s=1: len([(i, j) for i in range(0, l, s) for j in range(0, b, s)])   # Quadrate der Seite s in l × b
+def rechteckpaar(o):
+    z = [int(x) for x in re.findall(r"\d+", o)]
+    return (z[0], z[1]), (z[2], z[3])
+
+
+# einheitsquadrate
+pro_reihe = next(q for q in range(1, 50) if (3 + 2) * q == 35)
+zahl("181", 3 * pro_reihe)
+zahl("182", auslegen(7, 4))
+zahl("183", next(l for l in range(1, 100) if auslegen(l, 5) == 45))
+zahl("184", auslegen(12, 9))
+wahl("185", "A und B brauchen gleich viele", auslegen(6, 4) == auslegen(8, 3))
+# einheiten (in cm-Quadraten gezählt: 1 dm = 10, 1 m = 100)
+zahl("186", abs(3 * auslegen(10, 10) - 250))               # 1 m² = 10 · 10 dm² (Auslegen), 3 m² gegen 250 dm²
+zahl("187", 5 * auslegen(10, 10))
+zahl("188", auslegen(20, 20))
+zahl("189", 6 * 100)
+zahl("190", auslegen(30, 30))
+# zerlegen
+zahl("191", next(s_ for s_ in range(1, 7) if 9 * 6 - s_ * s_ == 45))
+zahl("192", sum(1 for i in range(6) for j in range(5) if not (i >= 4 and j >= 3)))
+zahl("193", 7 * 6 - (auslegen(7, 2) + auslegen(3, 4)))
+zahl("194", auslegen(6, 4) + auslegen(2, 3))
+wahl("195", "Mindestens eines hat sich verrechnet", 8 * 6 - 3 * 2 == 5 * 6 + 3 * 4)   # Beispiel: dieselbe L-Form, beide Wege
+# verstehen
+wahl_genau("196", lambda o: (lambda p, q: 2 * sum(p) == 2 * sum(q) and p[0] * p[1] != q[0] * q[1])(*rechteckpaar(o)))
+zahl("197", (2 * 5) * (2 * 3))
+zahl("198", 2 * (9 + 5))
+zahl("199", next(b_ for b_ in range(1, 20) if 2 * (6 + b_) == 2 * (7 + 3)))
+zahl("200", max(l * (10 - l) for l in range(1, 10)))
+
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:
     abw.append(("nicht geprüft", fehlt))

@@ -27,7 +27,7 @@ WELLE1 = ["zahlen.potenzen_basis", "zahlen.rechengesetze"]
 # Welle 2 (30.11., Kind 1, Klasse 5): neue Einheiten; Kennungen ab VT1A-056. Auswahl der Lernziele: bericht-welle2-<einheit>.md.
 WELLE2 = ["zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien", "zahlen.teilbarkeit"]
 # Welle 3 (01.12., Klasse 5): Kennungen ab VT1A-146. Auswahl und Begründung je Thema in bericht-welle3-<einheit>.md.
-WELLE3 = ["gleichungen.einfach", "groessen.einheiten"]
+WELLE3 = ["gleichungen.einfach", "groessen.einheiten", "messen.flaechen"]
 EINHEITEN = WELLE1 + WELLE2 + WELLE3
 # gewählte Lernziele (Reihenfolge der Etappen); die Begründung steht in auswahl.md
 GEWAEHLT = {
@@ -39,8 +39,10 @@ GEWAEHLT = {
     "zahlen.teilbarkeit": ["teiler", "endziffer", "quersumme", "primzahl"],
     "gleichungen.einfach": ["waage", "zwei_schritte", "aufstellen"],
     "groessen.einheiten": ["laenge", "zeit", "kommaschreibweise", "massstab"],
+    "messen.flaechen": ["einheitsquadrate", "einheiten", "zerlegen", "verstehen"],
 }
 AUSWAHL_GRUND = {   # Begründung der Auswahl (ausführlich in bericht-welle2-<einheit>.md bzw. bericht-welle3-<einheit>.md)
+    "messen.flaechen": "⌈7/2⌉ = 4, Muster VRVRVRV: einheitsquadrate (Reihen mal Quadrate pro Reihe, auch mit größeren Fliesen), einheiten (Umrechnungszahl 100), zerlegen (zerlegen und ergänzen, rückwärts), verstehen (gleicher Umfang ist nicht gleiche Fläche, Verdoppeln vervierfacht). rechteck, kommaschreibweise, sachaufgaben ohne Verstehens-Test.",
     "groessen.einheiten": "⌈8/2⌉ = 4, Muster RVRVVRVR: laenge (mal in die kleinere Einheit, zwei Stufen), zeit (60 statt 100, volle Stunde), kommaschreibweise (Stellen nach der Umrechnungszahl), massstab (mal statt teilen, rückwärts, Vergrößerung). schaetzen, masse, rechnen, verstehen ohne Verstehens-Test.",
     "gleichungen.einfach": "⌈5/2⌉ = 3 (rollend-einheiten zählt die Vertiefung ohne_loesung mit; sie bekommt keinen Test), Muster VVRVR: waage (auf beiden Seiten dasselbe), zwei_schritte (letzten Schritt zuerst umkehren), aufstellen (Reihenfolge im Text übersetzen). probe ohne Verstehens-Test; ist ohne_loesung R, muss aufstellen V sein.",
     "zahlen.ganz": "Gewählt nach Verstehensgehalt unter der Regel ⌈11/2⌉ = 6 ohne zwei R oder drei V nebeneinander: zahlengerade (Abschnittswert erschließen), betrag (Abstand, Gegenzahl, Fälle), addieren (weiter weg von 0 entscheidet), subtrahieren (Gegenzahl addieren, minus minus), ketten (Klammern auflösen, Zeichen wandern mit), verstehen (Gegenbeispiel, Grenzfall). deuten, ordnen, schriftlich_plus_minus, umkehraufgabe, sach bleiben Rechnen.",

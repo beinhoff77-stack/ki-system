@@ -1,6 +1,6 @@
 # Runde VT1A, Welle 3: Bestandsvergleich, Regel und Tabelle je Lernziel
 
-Erzeugt von `bauen.py` aus den Feldern `bauplan`, `schema`, `idee`, `bestand`, `unterschied`, `regel` in `th_*.py` (Welle 3: `gleichungen.einfach`, `groessen.einheiten`). Bestand gelesen je Lernziel: `inhalte/themen/<einheit>.json` (alle Pools) und alle `inhalte/mathe-profi/rollend-*`. Schema = ruft ein geübtes Verfahren direkt ab, baut ein Bestandsformat nach, Text schreibt das Verfahren vor oder Optionen sind nur ausgerechnete Werte (aufgaben-vorgaben.md, Punkt 17).
+Erzeugt von `bauen.py` aus den Feldern `bauplan`, `schema`, `idee`, `bestand`, `unterschied`, `regel` in `th_*.py` (Welle 3: `gleichungen.einfach`, `groessen.einheiten`, `messen.flaechen`). Bestand gelesen je Lernziel: `inhalte/themen/<einheit>.json` (alle Pools) und alle `inhalte/mathe-profi/rollend-*`. Schema = ruft ein geübtes Verfahren direkt ab, baut ein Bestandsformat nach, Text schreibt das Verfahren vor oder Optionen sind nur ausgerechnete Werte (aufgaben-vorgaben.md, Punkt 17).
 
 Baupläne: a Begründung wählen/geben; b Fehlvorstellung aufdecken; c Rückwärts mit Wahl; d Darstellungswechsel; e Was-wäre-wenn/Invarianz; f Gegenbeispiel/immer–manchmal–nie; g Vergleichen ohne Ausrechnen; h Modellwahl.
 
@@ -89,3 +89,51 @@ Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'c': 1, 'b': 1, 'd'
 | VT1A-180 | sicherung | 3 | auswahl | g | zwei_massstaebe_vergleichen | nein | `id.verhaeltnisse.groesse` | themen massstab (Erklärung) „Maßstab: sagt, wie stark eine Karte verkleinert ist“ | Dort eine Karte; hier zwei Karten verglichen, ohne die Länge des Wegs zu kennen. Warum kein Schema: Vergleich ohne Ausrechnen. |
 
 Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'c': 1, 'b': 1, 'd': 2, 'g': 1} · Test: VT1A-176
+
+## messen.flaechen / einheitsquadrate
+
+| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1A-181 | test | 3 | zahl | c | reihen_rueckwaerts | nein | `id.flaeche_raum.auslegen` | rollend-4 „Ein Rechteck wird mit Quadraten von 1 cm² ausgelegt. In jede Reihe passen 6 Quadrate. Insgesamt sind es 42 …“ | Dort ist die Zahl pro Reihe gegeben; hier muss sie aus dem vergrößerten Rechteck erschlossen und dann auf das alte zurückgerechnet werden. Warum kein Schema: Zwei Schritte rückwärts, „Reihen mal Quadrate pro Reihe“ muss man selbst anwenden. |
+| VT1A-182 | korrektur | 2 | zahl | b | plus_statt_mal | nein | `id.flaeche_raum.auslegen` | themen einheitsquadrate (Fehlerbild) „5 + 3 = 8 cm² ist falsch“; rollend-3 „Pia rechnet 5 + 3 + 5 + 3 = 16 …“ | Gleiche Fehlvorstellung wie im Bestand mit anderen Zahlen; das zweite Fehlbild (Rand gezählt) trennt Umfang und Fläche. Warum kein Schema: Der Fehlweg des Kindes ist gegeben und muss berichtigt werden. |
+| VT1A-183 | korrektur | 2 | zahl | c | laenge_aus_flaeche | nein | `id.flaeche_raum.auslegen` | rollend-4 „Ein Rechteck wird mit Quadraten von 1 cm² ausgelegt. In jede Reihe passen 6 Quadrate. Insgesamt sind es 42 …“ | Dort ist die Zahl pro Reihe gegeben; hier die Breite, und man muss sie als Zahl der Reihen deuten, bevor man teilt. Warum kein Schema: Umkehrung mit Deutung der Breite. |
+| VT1A-184 | sicherung | 2 | zahl | h | sticker_auslegen | ja | `id.flaeche_raum.auslegen` | themen einheitsquadrate (Test) „Ein Rechteck ist 5 cm lang und 2 cm breit. Wie viele Quadrate …“ | Gleiche Leistung wie der Test des Bestands, eingekleidet. Ich zähle sie als die eine Schema-Aufgabe des Lernziels. |
+| VT1A-185 | sicherung | 3 | auswahl | g | verschieden_aber_gleich_gross | nein | `id.flaeche_raum.auslegen` | rollend-12 „Ein Rechteck besteht aus 6 Reihen mit je 12 Einheitsquadraten. Weg A … Weg B …“ | Dort ein Rechteck auf zwei Wegen; hier zwei verschiedene Rechtecke verglichen, die Ablenker achten nur auf Länge oder nur auf Reihen. Alle Optionen begründen mit „denn“. Warum kein Schema: Vergleich statt Berechnung einer Fläche. |
+
+Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'c': 2, 'b': 1, 'h': 1, 'g': 1} · Test: VT1A-181
+
+## messen.flaechen / einheiten
+
+| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1A-186 | test | 3 | zahl | g | flaechen_vergleichen_mit_100 | nein | `id.flaeche_raum.auslegen` | themen einheiten (Test) „Rechne um: 29 ha = ? m²“; rollend-3 „Nenne eine Fläche in ganzen dm², die größer als 2,5 m² …“ | Dort wird umgerechnet; hier zwei Flächen in verschiedenen Einheiten verglichen, die falsche Umrechnungszahl 10 dreht sogar die Größenordnung um. Warum kein Schema: Vergleich mit Entscheidung, welche Zahl die Umrechnung trägt. |
+| VT1A-187 | korrektur | 2 | zahl | b | zehn_statt_hundert | nein | `id.flaeche_raum.auslegen` | themen einheiten (Fehlerbild) „1 m² = 10 dm² ist falsch“; rollend-4 „Kim rechnet 4 m² in dm² um …“ | Gleiche Fehlvorstellung wie im Bestand, hier mit vorgegebenem falschem Ergebnis; das zweite Fehlbild (1 000) trennt eine andere Verwechslung. Warum kein Schema: Der Fehlweg ist gegeben, man muss die Umrechnungszahl begründet berichtigen. |
+| VT1A-188 | korrektur | 2 | zahl | d | hundert_im_bild | nein | `id.flaeche_raum.auslegen` | themen einheiten (Erklärung) „Ein Quadrat mit 1 m Seite legst du mit Quadraten von 1 dm aus“; rollend-3 „Warum ist die Umrechnungszahl bei Flächen 100 und nicht 10?“ | Dort zwischen m² und dm²; hier zwischen dm² und cm² mit einer Fliese von 2 dm Seite, das Bild muss selbst gedacht werden. Warum kein Schema: Kein Umrechnen nach Regel, sondern Auslegen. |
+| VT1A-189 | sicherung | 2 | zahl | d | hektar_in_ar | ja | `id.flaeche_raum.auslegen` | themen einheiten (Test) „Rechne um: 29 ha = ? m²“ | Geübte Umrechnung mit einem Schritt. Ich zähle sie als die eine Schema-Aufgabe des Lernziels. |
+| VT1A-190 | sicherung | 3 | zahl | e | laenge_und_flaeche_umrechnen | nein | `id.flaeche_raum.auslegen` | rollend-3 „1 m² = ① dm², also 3 m² = 3 · ① = ② dm² …“ | Dort wird schrittweise mit vorgegebenen Lücken umgerechnet; hier ist nur die Seite in dm gegeben, und man muss Längen- und Flächenumrechnung selbst trennen. Warum kein Schema: Zwei mögliche Wege, keiner vorgegeben. |
+
+Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'g': 1, 'b': 1, 'd': 2, 'e': 1} · Test: VT1A-186
+
+## messen.flaechen / zerlegen
+
+| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1A-191 | test | 3 | zahl | c | ergaenzen_rueckwaerts | nein | `id.flaeche_raum.aus_dem_rechteck` | rollend-3 „Aus einem Rechteck von 10 cm mal 6 cm wird an einer Ecke ein kleineres Rechteck herausgeschnitten (ganze Zentimeter) …“ | Dort wird die übrige Fläche gesucht oder ein Rechteck gewählt; hier ist die übrige Fläche gegeben und die Seite des fehlenden Quadrats gesucht (ergänzen, dann rückwärts). Warum kein Schema: Umkehrung des Ergänzens, die Fläche muss in eine Seite zurückgeführt werden. |
+| VT1A-192 | korrektur | 2 | zahl | b | alle_seiten_mal_fehler | nein | `id.flaeche_raum.aus_dem_rechteck` | themen zerlegen (Fehlerbild) „Alle Seiten der L-Form malnehmen ist falsch“; rollend-3 „Aus einem Rechteck von 8 m mal 6 m wird an einer Ecke ein Rechteck von 3 m mal 2 m herausgeschnitten …“ | Dort Fehlerbild oder zwei Wege; hier ein vorgegebener Fehlweg mit allen Zahlen und das Fehlbild „dazuzählen statt abziehen“. Warum kein Schema: Der Fehlweg ist gegeben, man muss das Ergänzen selbst wählen. |
+| VT1A-193 | korrektur | 2 | zahl | d | zerlegen_und_ergaenzen_verbinden | nein | `id.flaeche_raum.aus_dem_rechteck` | themen zerlegen (Erklärung) „Zerlegen in Rechtecke und addieren oder ergänzen und abziehen“ | Dort zwei Wege für die Fläche; hier wird gefragt, wie groß das ergänzte Stück ist, sodass beide Wege zusammen gedacht werden müssen. Warum kein Schema: Das ergänzte Stück ist nicht direkt gegeben. |
+| VT1A-194 | sicherung | 2 | zahl | h | zerlegt_addieren | ja | `id.flaeche_raum.aus_dem_rechteck` | rollend-4 „Eine L-förmige Fläche wird in zwei Rechtecke zerlegt: eines ist 6 m mal 3 m, das andere 2 m mal 4 m …“ | Gleiche Leistung wie rollend-4, andere Zahlen und Einkleidung. Ich zähle sie als die eine Schema-Aufgabe des Lernziels. |
+| VT1A-195 | sicherung | 3 | auswahl | a | beide_wege_gleich | nein | `id.flaeche_raum.aus_dem_rechteck` | themen zerlegen (Erklärung) „Beide Wege ergeben dasselbe“; rollend-3 „Weg A (ergänzen) … Weg B …“ | Dort werden beide Wege gerechnet; hier wird aus zwei verschiedenen Ergebnissen geschlossen, ohne die Figur zu kennen. Alle Optionen begründen mit „denn“. Warum kein Schema: Kein Rechnen möglich, nur ein Urteil. |
+
+Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'c': 1, 'b': 1, 'd': 1, 'h': 1, 'a': 1} · Test: VT1A-191
+
+## messen.flaechen / verstehen
+
+| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |
+|---|---|---|---|---|---|---|---|---|---|
+| VT1A-196 | test | 3 | auswahl | f | umfang_gleich_flaeche_nicht | nein | `id.flaeche_raum.aus_dem_rechteck` | rollend-3 „Zwei Rechtecke haben beide den Umfang 20 cm …“; rollend-3 „Nenne zwei Rechtecke … mit gleicher Fläche, aber verschiedenem Umfang“ | Dort wird gerechnet oder ein Beispiel genannt; hier aus vier Paaren das eine gewählt, bei dem die Bedingung (gleicher Umfang) erfüllt ist und die Folgerung (gleiche Fläche) nicht; zwei Ablenker vertauschen Umfang und Fläche. Warum kein Schema: Für jedes Paar sind beide Größen zu prüfen und zu trennen. |
+| VT1A-197 | korrektur | 2 | zahl | b | verdoppeln_vervierfacht | nein | `id.flaeche_raum.aus_dem_rechteck` | themen verstehen (Fehlerbild) „Doppelte Seiten, doppelte Fläche ist falsch“; rollend-12 „Bei einem Rechteck mit 5 cm Länge und 7 cm Breite werden Länge und Breite verdoppelt …“ | Ähnlich zu rollend-12, hier mit der Behauptung eines Kindes und gefragt nach der neuen Fläche (nicht nach dem Faktor). Warum kein Schema: Die Behauptung lenkt ab. |
+| VT1A-198 | korrektur | 2 | zahl | d | rand_oder_flaeche | nein | `id.flaeche_raum.aus_dem_rechteck` | themen sachaufgaben (Fehlerbild) „Für den Zaun 12 · 7 = 84 rechnen ist falsch“ | Dort als Merksatz einer anderen Etappe; hier mit vorgegebenem Fehlweg und dem zweiten Fehlbild „halber Umfang“. Warum kein Schema: Man muss die Größe (Rand oder Fläche) selbst wählen. |
+| VT1A-199 | sicherung | 2 | zahl | c | breite_aus_gleichem_umfang | ja | `id.flaeche_raum.aus_dem_rechteck` | rollend-12 „Ein Quadrat und ein Rechteck haben denselben Flächeninhalt von 36 cm² …“ | Ähnliche Bauart (eine Größe gleich, eine Seite gesucht), hier mit dem Umfang. Weil der Weg über den Umfang direkt ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels. |
+| VT1A-200 | sicherung | 3 | zahl | f | groesste_flaeche_bei_festem_umfang | nein | `id.flaeche_raum.aus_dem_rechteck` | rollend-3 „Nenne Länge und Breite (ganze Zentimeter) eines Rechtecks mit dem Umfang 24 cm und einer Fläche von weniger als …“ | Dort ein Rechteck unter einer Grenze; hier alle Rechtecke mit festem Umfang geprüft und das mit der größten Fläche gesucht. Warum kein Schema: Man muss alle Fälle bilden und vergleichen. |
+
+Schema: 1 von 5 · Denkfiguren: 5 verschieden · Baupläne: {'f': 2, 'b': 1, 'd': 1, 'c': 1} · Test: VT1A-196

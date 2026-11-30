@@ -1,0 +1,1115 @@
+{
+ "stand": "2026-12-01",
+ "runde": "vtest-1a",
+ "kuerzel": "VT1A",
+ "flug": "vt1a-messen.flaechen",
+ "titel": "messen.flaechen",
+ "fuer": "Klasse 5",
+ "klasse": 5,
+ "themen": [
+  "messen.flaechen"
+ ],
+ "themen_datei_im_bestand": "messen.flaechen",
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), Auftrag „Verstehen in Tests“. Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, stufe, typ (Aufgabentyp g), form (optional), zaehlt, lehrplan, ersetzt_test (nur Pool test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp).",
+ "aufgaben": [
+  {
+   "kennung": "VT1A-181",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheitsquadrate",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "reihen_rueckwaerts",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist die Zahl pro Reihe gegeben; hier muss sie aus dem vergrößerten Rechteck erschlossen und dann auf das alte zurückgerechnet werden. Warum kein Schema: Zwei Schritte rückwärts, „Reihen mal Quadrate pro Reihe“ muss man selbst anwenden.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "rechnung": "35 // 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Zahl der Quadrate pro Reihe genannt statt aller Quadrate: 35 : 5"
+    },
+    {
+     "antwort": 33,
+     "rechnung": "35 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 2 Reihen wie 2 einzelne Quadrate abgezogen: 35 − 2"
+    },
+    {
+     "antwort": 14,
+     "rechnung": "2 * (35 // 5)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die 2 neuen Reihen gezählt: 2 · 7"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "3 * (35 // (3 + 2))",
+   "aufgabe": {
+    "l": "einheitsquadrate",
+    "t": "einheitsquadrate",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Rechteck ist aus Einheitsquadraten gelegt, es hat 3 Reihen. Nun werden 2 weitere Reihen gleicher Länge angelegt. Danach besteht das Rechteck aus 35 Einheitsquadraten. Aus wie vielen bestand es vorher?"
+    },
+    "o": {
+     "wert": 21,
+     "einheit": "Einheitsquadrate"
+    },
+    "c": "3 * (35 // (3 + 2))",
+    "w": "Nach dem Anlegen hat das Rechteck 3 + 2 = 5 Reihen. 35 Quadrate in 5 Reihen sind 35 : 5 = 7 Quadrate pro Reihe. Vorher waren es 3 Reihen zu je 7: 3 · 7 = 21 Einheitsquadrate."
+   }
+  },
+  {
+   "kennung": "VT1A-182",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheitsquadrate",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "plus_statt_mal",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Fehlvorstellung wie im Bestand mit anderen Zahlen; das zweite Fehlbild (Rand gezählt) trennt Umfang und Fläche. Warum kein Schema: Der Fehlweg des Kindes ist gegeben und muss berichtigt werden.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "7 + 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind Länge und Breite addiert"
+    },
+    {
+     "antwort": 22,
+     "rechnung": "2 * (7 + 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Rand gezählt statt die Fläche: 2 · (7 + 4)"
+    }
+   ],
+   "loesung_rechnung": "7 * 4",
+   "aufgabe": {
+    "l": "einheitsquadrate",
+    "t": "einheitsquadrate",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind sagt: „In ein Rechteck, das 7 cm lang und 4 cm breit ist, passen 11 Einheitsquadrate mit 1 cm Seitenlänge, denn 7 + 4 = 11.“ Wie viele passen wirklich hinein?"
+    },
+    "o": {
+     "wert": 28
+    },
+    "c": "7 * 4",
+    "w": "In eine Reihe passen 7 Einheitsquadrate, und es gibt 4 Reihen. Reihen mal Quadrate pro Reihe: 4 · 7 = 28. Das Kind hat nur eine Reihe und eine Spalte gezählt."
+   }
+  },
+  {
+   "kennung": "VT1A-183",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheitsquadrate",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "laenge_aus_flaeche",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist die Zahl pro Reihe gegeben; hier die Breite, und man muss sie als Zahl der Reihen deuten, bevor man teilt. Warum kein Schema: Umkehrung mit Deutung der Breite.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "rechnung": "45 - 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Breite abgezogen statt geteilt: 45 − 5"
+    },
+    {
+     "antwort": 225,
+     "rechnung": "45 * 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit der Breite malgenommen statt geteilt: 45 · 5"
+    }
+   ],
+   "loesung_rechnung": "45 // 5",
+   "aufgabe": {
+    "l": "einheitsquadrate",
+    "t": "einheitsquadrate",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Rechteck ist 5 cm breit und mit 45 Einheitsquadraten von 1 cm Seitenlänge ausgelegt. Wie viele Zentimeter ist es lang?"
+    },
+    "o": {
+     "wert": 9,
+     "einheit": "cm"
+    },
+    "c": "45 // 5",
+    "w": "In jede Reihe entlang der Länge passt ein Quadrat je Zentimeter. Bei 5 cm Breite gibt es 5 Reihen. 45 Quadrate in 5 Reihen sind 45 : 5 = 9 Quadrate pro Reihe, also ist das Rechteck 9 cm lang. Probe: 5 · 9 = 45."
+   }
+  },
+  {
+   "kennung": "VT1A-184",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheitsquadrate",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "sticker_auslegen",
+   "bauplan": "h",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie der Test des Bestands, eingekleidet. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 21,
+     "rechnung": "12 + 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Länge und Breite addiert: 12 + 9"
+    },
+    {
+     "antwort": 42,
+     "rechnung": "2 * (12 + 9)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Rand gezählt: 2 · (12 + 9)"
+    }
+   ],
+   "loesung_rechnung": "12 * 9",
+   "aufgabe": {
+    "l": "einheitsquadrate",
+    "t": "einheitsquadrate",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Albumblatt ist 12 cm lang und 9 cm breit. Es wird ohne Lücken mit Stickern beklebt, die 1 cm lang und 1 cm breit sind. Wie viele Sticker passen auf das Blatt?"
+    },
+    "o": {
+     "wert": 108,
+     "einheit": "Sticker"
+    },
+    "c": "12 * 9",
+    "w": "In eine Reihe passen 12 Sticker, es gibt 9 Reihen. 9 · 12 = 108 Sticker. Der Flächeninhalt ist 108 cm²."
+   }
+  },
+  {
+   "kennung": "VT1A-185",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheitsquadrate",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "verschieden_aber_gleich_gross",
+   "bauplan": "g",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ein Rechteck auf zwei Wegen; hier zwei verschiedene Rechtecke verglichen, die Ablenker achten nur auf Länge oder nur auf Reihen. Alle Optionen begründen mit „denn“. Warum kein Schema: Vergleich statt Berechnung einer Fläche.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "B braucht mehr Quadrate, denn B hat die größte Länge.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur auf die Länge geschaut; B hat dafür weniger Reihen"
+    },
+    {
+     "index": 2,
+     "antwort": "A braucht mehr Quadrate, denn A hat mehr Reihen als B.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur auf die Zahl der Reihen geschaut; A hat dafür weniger Quadrate pro Reihe"
+    },
+    {
+     "index": 3,
+     "antwort": "Man kann A und B nicht vergleichen, denn sie haben verschiedene Formen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, nur gleiche Formen ließen sich vergleichen; man kann die Quadrate zählen"
+    }
+   ],
+   "aufgabe": {
+    "l": "einheitsquadrate",
+    "t": "einheitsquadrate",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Rechteck A ist 6 cm lang und 4 cm breit. Rechteck B ist 8 cm lang und 3 cm breit. Beide werden mit Einheitsquadraten von 1 cm Seitenlänge ausgelegt. Welche Aussage stimmt?"
+    },
+    "a": [
+     "B braucht mehr Quadrate, denn B hat die größte Länge.",
+     "A und B brauchen gleich viele, denn 4 Reihen zu 6 sind so viel wie 3 Reihen zu 8.",
+     "A braucht mehr Quadrate, denn A hat mehr Reihen als B.",
+     "Man kann A und B nicht vergleichen, denn sie haben verschiedene Formen."
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "A: 4 Reihen zu je 6 Quadraten, 4 · 6 = 24. B: 3 Reihen zu je 8 Quadraten, 3 · 8 = 24. Beide brauchen 24 Einheitsquadrate, sie haben denselben Flächeninhalt, obwohl sie verschieden aussehen."
+   }
+  },
+  {
+   "kennung": "VT1A-186",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheiten",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "flaechen_vergleichen_mit_100",
+   "bauplan": "g",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird umgerechnet; hier zwei Flächen in verschiedenen Einheiten verglichen, die falsche Umrechnungszahl 10 dreht sogar die Größenordnung um. Warum kein Schema: Vergleich mit Entscheidung, welche Zahl die Umrechnung trägt.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 220,
+     "rechnung": "250 - 3 * 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "3 m² als 30 dm² gerechnet (Umrechnungszahl 10): 250 − 30"
+    },
+    {
+     "antwort": 2750,
+     "rechnung": "3 * 1000 - 250",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit der Umrechnungszahl 1 000 gerechnet: 3 000 − 250"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "3 * 100 - 250",
+   "aufgabe": {
+    "l": "einheiten",
+    "t": "einheiten",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Wie viele dm² Unterschied sind zwischen den Flächen 3 m² und 250 dm²?"
+    },
+    "o": {
+     "wert": 50,
+     "einheit": "dm²"
+    },
+    "c": "3 * 100 - 250",
+    "w": "Bei Flächen ist die Umrechnungszahl 100: 1 m² = 100 dm², also 3 m² = 300 dm². 300 dm² − 250 dm² = 50 dm². 3 m² ist die größere Fläche."
+   }
+  },
+  {
+   "kennung": "VT1A-187",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheiten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "zehn_statt_hundert",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Fehlvorstellung wie im Bestand, hier mit vorgegebenem falschem Ergebnis; das zweite Fehlbild (1 000) trennt eine andere Verwechslung. Warum kein Schema: Der Fehlweg ist gegeben, man muss die Umrechnungszahl begründet berichtigen.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 50,
+     "rechnung": "5 * 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind mit der Umrechnungszahl 10 gerechnet"
+    },
+    {
+     "antwort": 5000,
+     "rechnung": "5 * 1000",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit der Umrechnungszahl 1 000 gerechnet"
+    }
+   ],
+   "loesung_rechnung": "5 * 100",
+   "aufgabe": {
+    "l": "einheiten",
+    "t": "einheiten",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind rechnet: 5 m² = 50 dm². Wie viele dm² sind 5 m² wirklich?"
+    },
+    "o": {
+     "wert": 500,
+     "einheit": "dm²"
+    },
+    "c": "5 * 100",
+    "w": "Ein Quadrat mit 1 m Seite ist 10 dm lang und 10 dm breit. Hinein passen 10 Reihen zu je 10, also 100 Quadrate von 1 dm². Darum ist 1 m² = 100 dm² und 5 m² = 500 dm². Das Kind hat mit 10 gerechnet wie bei Längen."
+   }
+  },
+  {
+   "kennung": "VT1A-188",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheiten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "hundert_im_bild",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort zwischen m² und dm²; hier zwischen dm² und cm² mit einer Fliese von 2 dm Seite, das Bild muss selbst gedacht werden. Warum kein Schema: Kein Umrechnen nach Regel, sondern Auslegen.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "rechnung": "2 * 2 * 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 4 dm² mit 10 statt mit hundert umgerechnet"
+    },
+    {
+     "antwort": 80,
+     "rechnung": "4 * 20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die kleinen Quadrate am Rand gezählt: 4 · 20"
+    }
+   ],
+   "loesung_rechnung": "20 * 20",
+   "aufgabe": {
+    "l": "einheiten",
+    "t": "einheiten",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Fliese ist 2 dm lang und 2 dm breit. Man legt sie mit kleinen Quadraten aus, die 1 cm lang und 1 cm breit sind. Wie viele kleine Quadrate passen auf die Fliese?"
+    },
+    "o": {
+     "wert": 400
+    },
+    "c": "20 * 20",
+    "w": "2 dm = 20 cm. In eine Reihe passen 20 kleine Quadrate, und es gibt 20 Reihen: 20 · 20 = 400. Anders gerechnet: Die Fliese hat 2 · 2 = 4 dm², und 1 dm² = 100 cm², also 400 cm²."
+   }
+  },
+  {
+   "kennung": "VT1A-189",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheiten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": "verfahren_waehlen",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "hektar_in_ar",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Geübte Umrechnung mit einem Schritt. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 60,
+     "rechnung": "6 * 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit der Umrechnungszahl 10 gerechnet"
+    },
+    {
+     "antwort": 6000,
+     "rechnung": "6 * 1000",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit der Umrechnungszahl 1 000 gerechnet"
+    }
+   ],
+   "loesung_rechnung": "6 * 100",
+   "aufgabe": {
+    "l": "einheiten",
+    "t": "einheiten",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Feld ist 6 ha groß. Wie viele a sind das?"
+    },
+    "o": {
+     "wert": 600,
+     "einheit": "a"
+    },
+    "c": "6 * 100",
+    "w": "Bei Flächen ist jeder Schritt mal 100: 1 ha = 100 a. Also sind 6 ha = 600 a."
+   }
+  },
+  {
+   "kennung": "VT1A-190",
+   "thema": "messen.flaechen",
+   "lernkarte": "einheiten",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": "zwei_wege",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "laenge_und_flaeche_umrechnen",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird schrittweise mit vorgegebenen Lücken umgerechnet; hier ist nur die Seite in dm gegeben, und man muss Längen- und Flächenumrechnung selbst trennen. Warum kein Schema: Zwei mögliche Wege, keiner vorgegeben.",
+   "regel": "id.flaeche_raum.auslegen",
+   "regel_name": "Auslegen und zählen",
+   "fehlbilder": [
+    {
+     "antwort": 90,
+     "rechnung": "9 * 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Fläche 9 dm² mit 10 statt mit hundert umgerechnet"
+    },
+    {
+     "antwort": 300,
+     "rechnung": "3 * 100",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die Seite mit 100 malgenommen und nicht quadriert: 3 · 100"
+    }
+   ],
+   "loesung_rechnung": "30 * 30",
+   "aufgabe": {
+    "l": "einheiten",
+    "t": "einheiten",
+    "p": "sicherung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Quadrat ist 3 dm lang und 3 dm breit. Wie viele cm² groß ist es?"
+    },
+    "o": {
+     "wert": 900,
+     "einheit": "cm²"
+    },
+    "c": "30 * 30",
+    "w": "Erst die Seite: 3 dm = 30 cm. Dann die Fläche: 30 cm · 30 cm = 900 cm². Anderer Weg: 3 · 3 = 9 dm², und 1 dm² = 100 cm², also 9 · 100 = 900 cm²."
+   }
+  },
+  {
+   "kennung": "VT1A-191",
+   "thema": "messen.flaechen",
+   "lernkarte": "zerlegen",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "ergaenzen_rueckwaerts",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird die übrige Fläche gesucht oder ein Rechteck gewählt; hier ist die übrige Fläche gegeben und die Seite des fehlenden Quadrats gesucht (ergänzen, dann rückwärts). Warum kein Schema: Umkehrung des Ergänzens, die Fläche muss in eine Seite zurückgeführt werden.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "antwort": 9,
+     "rechnung": "9 * 6 - 45",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Fläche des Quadrats genannt statt seiner Seite: 9 · 6 − 45"
+    },
+    {
+     "antwort": 81,
+     "rechnung": "9 * 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die herausgeschnittenen 9 m² als Seite genommen und noch einmal quadriert"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "3",
+   "aufgabe": {
+    "l": "zerlegen",
+    "t": "zerlegen",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Rechteck ist 9 m lang und 6 m breit. An einer Ecke wird ein quadratisches Stück herausgeschnitten. Übrig bleiben 45 m². Wie viele Meter ist eine Seite des herausgeschnittenen Quadrats lang?"
+    },
+    "o": {
+     "wert": 3,
+     "einheit": "m"
+    },
+    "c": "3",
+    "w": "Ergänzen: Das ganze Rechteck hat 9 · 6 = 54 m². Herausgeschnitten wurden 54 − 45 = 9 m². Ein Quadrat mit 9 m² hat die Seite 3 m, denn 3 · 3 = 9."
+   }
+  },
+  {
+   "kennung": "VT1A-192",
+   "thema": "messen.flaechen",
+   "lernkarte": "zerlegen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "alle_seiten_mal_fehler",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort Fehlerbild oder zwei Wege; hier ein vorgegebener Fehlweg mit allen Zahlen und das Fehlbild „dazuzählen statt abziehen“. Warum kein Schema: Der Fehlweg ist gegeben, man muss das Ergänzen selbst wählen.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "antwort": 120,
+     "rechnung": "6 * 5 * 2 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind alle Zahlen malgenommen"
+    },
+    {
+     "antwort": 34,
+     "rechnung": "6 * 5 + 2 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das fehlende Stück dazugezählt statt abgezogen: 30 + 4"
+    }
+   ],
+   "loesung_rechnung": "6 * 5 - 2 * 2",
+   "aufgabe": {
+    "l": "zerlegen",
+    "t": "zerlegen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Eine L-Form entsteht aus einem Rechteck 6 m × 5 m, aus dem an einer Ecke ein Stück 2 m × 2 m fehlt. Ein Kind rechnet für die Fläche 6 · 5 · 2 · 2 = 120. Wie viele m² hat die L-Form wirklich?"
+    },
+    "o": {
+     "wert": 26,
+     "einheit": "m²"
+    },
+    "c": "6 * 5 - 2 * 2",
+    "w": "Ergänzen: Das ganze Rechteck hat 6 · 5 = 30 m². Das fehlende Stück hat 2 · 2 = 4 m². 30 − 4 = 26 m². Jedes Rechteck hat nur eine Länge und eine Breite; alle Zahlen malzunehmen ergibt keine Fläche."
+   }
+  },
+  {
+   "kennung": "VT1A-193",
+   "thema": "messen.flaechen",
+   "lernkarte": "zerlegen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "zwei_wege",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "zerlegen_und_ergaenzen_verbinden",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort zwei Wege für die Fläche; hier wird gefragt, wie groß das ergänzte Stück ist, sodass beide Wege zusammen gedacht werden müssen. Warum kein Schema: Das ergänzte Stück ist nicht direkt gegeben.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "antwort": 26,
+     "rechnung": "7 * 2 + 3 * 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Fläche der L-Form genannt statt des ergänzten Stücks"
+    },
+    {
+     "antwort": 28,
+     "rechnung": "7 * 6 - 7 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur das untere Rechteck abgezogen: 7 · 6 − 7 · 2"
+    }
+   ],
+   "loesung_rechnung": "7 * 6 - (7 * 2 + 3 * 4)",
+   "aufgabe": {
+    "l": "zerlegen",
+    "t": "zerlegen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine L-Form besteht aus einem Rechteck 7 m × 2 m und einem Rechteck 3 m × 4 m, das links genau auf dem unteren Rechteck steht. Ergänzt man sie, entsteht ein Rechteck 7 m × 6 m. Wie viele m² hat das Stück, das beim Ergänzen dazukommt?"
+    },
+    "o": {
+     "wert": 16,
+     "einheit": "m²"
+    },
+    "c": "7 * 6 - (7 * 2 + 3 * 4)",
+    "w": "Zerlegt hat die L-Form 7 · 2 + 3 · 4 = 14 + 12 = 26 m². Ergänzt ist das Rechteck 7 · 6 = 42 m². Dazu kommt 42 − 26 = 16 m². Das ist das Stück rechts oben, 4 m × 4 m."
+   }
+  },
+  {
+   "kennung": "VT1A-194",
+   "thema": "messen.flaechen",
+   "lernkarte": "zerlegen",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": "verfahren_waehlen",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "zerlegt_addieren",
+   "bauplan": "h",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie rollend-4, andere Zahlen und Einkleidung. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "antwort": 15,
+     "rechnung": "6 + 4 + 2 + 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Alle Seiten addiert: 6 + 4 + 2 + 3"
+    },
+    {
+     "antwort": 144,
+     "rechnung": "6 * 4 * 2 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Alle Seiten malgenommen: 6 · 4 · 2 · 3"
+    }
+   ],
+   "loesung_rechnung": "6 * 4 + 2 * 3",
+   "aufgabe": {
+    "l": "zerlegen",
+    "t": "zerlegen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Zimmer hat die Form eines L. Man kann den Boden in ein Rechteck 6 m × 4 m und ein Rechteck 2 m × 3 m zerlegen. Wie viele m² Teppich braucht man für den ganzen Boden?"
+    },
+    "o": {
+     "wert": 30,
+     "einheit": "m²"
+    },
+    "c": "6 * 4 + 2 * 3",
+    "w": "Zerlegen und addieren: 6 · 4 = 24 m² und 2 · 3 = 6 m². Zusammen 24 + 6 = 30 m²."
+   }
+  },
+  {
+   "kennung": "VT1A-195",
+   "thema": "messen.flaechen",
+   "lernkarte": "zerlegen",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "beide_wege_gleich",
+   "bauplan": "a",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort werden beide Wege gerechnet; hier wird aus zwei verschiedenen Ergebnissen geschlossen, ohne die Figur zu kennen. Alle Optionen begründen mit „denn“. Warum kein Schema: Kein Rechnen möglich, nur ein Urteil.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Es können beide recht haben, denn Ergänzen ergibt immer etwas mehr.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, beim Ergänzen bleibe ein Rest; das dazugedachte Stück wird aber wieder abgezogen"
+    },
+    {
+     "index": 1,
+     "antwort": "Das zweite hat recht, denn Ergänzen ist der genauere Weg.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, ein Weg sei genauer; beide sind gleich genau"
+    },
+    {
+     "index": 2,
+     "antwort": "Das erste hat recht, denn Zerlegen ist der richtige Weg.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, nur ein Weg sei erlaubt; beide sind erlaubt"
+    }
+   ],
+   "aufgabe": {
+    "l": "zerlegen",
+    "t": "zerlegen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Zwei Kinder berechnen dieselbe L-Form. Das eine zerlegt sie und bekommt 38 m², das andere ergänzt sie und bekommt 42 m². Was stimmt?"
+    },
+    "a": [
+     "Es können beide recht haben, denn Ergänzen ergibt immer etwas mehr.",
+     "Das zweite hat recht, denn Ergänzen ist der genauere Weg.",
+     "Das erste hat recht, denn Zerlegen ist der richtige Weg.",
+     "Mindestens eines hat sich verrechnet, denn beide Wege führen auf dieselbe Zahl."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Zerlegen zählt die Teile zusammen, Ergänzen nimmt ein Rechteck und zieht das fehlende Stück wieder ab. Beide berechnen dieselbe Fläche. Kommen zwei verschiedene Zahlen heraus, hat sich mindestens eines der Kinder verrechnet."
+   }
+  },
+  {
+   "kennung": "VT1A-196",
+   "thema": "messen.flaechen",
+   "lernkarte": "verstehen",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "umfang_gleich_flaeche_nicht",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird gerechnet oder ein Beispiel genannt; hier aus vier Paaren das eine gewählt, bei dem die Bedingung (gleicher Umfang) erfüllt ist und die Folgerung (gleiche Fläche) nicht; zwei Ablenker vertauschen Umfang und Fläche. Warum kein Schema: Für jedes Paar sind beide Größen zu prüfen und zu trennen.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "4 cm × 3 cm und 6 cm × 2 cm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Hier ist der Flächeninhalt gleich (12 cm²), aber der Umfang verschieden (14 cm und 16 cm)"
+    },
+    {
+     "index": 1,
+     "antwort": "5 cm × 2 cm und 10 cm × 1 cm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Hier ist der Flächeninhalt gleich (10 cm²), der Umfang verschieden (14 cm und 22 cm)"
+    },
+    {
+     "index": 2,
+     "antwort": "5 cm × 2 cm und 2 cm × 5 cm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das ist zweimal dasselbe Rechteck, nur gedreht; Umfang und Fläche sind gleich"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Aussage: „Rechtecke mit gleichem Umfang haben auch denselben Flächeninhalt.“ Bei welchem Paar von Rechtecken ist der Umfang gleich, der Flächeninhalt aber verschieden?"
+    },
+    "a": [
+     "4 cm × 3 cm und 6 cm × 2 cm",
+     "5 cm × 2 cm und 10 cm × 1 cm",
+     "5 cm × 2 cm und 2 cm × 5 cm",
+     "4 cm × 4 cm und 6 cm × 2 cm"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "4 cm × 4 cm: Umfang 16 cm, Fläche 16 cm². 6 cm × 2 cm: Umfang 16 cm, Fläche 12 cm². Gleicher Umfang, verschiedene Fläche. Bei den anderen Paaren ist entweder der Umfang verschieden oder beides gleich."
+   }
+  },
+  {
+   "kennung": "VT1A-197",
+   "thema": "messen.flaechen",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "verdoppeln_vervierfacht",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Ähnlich zu rollend-12, hier mit der Behauptung eines Kindes und gefragt nach der neuen Fläche (nicht nach dem Faktor). Warum kein Schema: Die Behauptung lenkt ab.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "antwort": 30,
+     "rechnung": "2 * 5 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind die alte Fläche verdoppelt: 2 · 5 · 3"
+    },
+    {
+     "antwort": 32,
+     "rechnung": "2 * (10 + 6)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Umfang des neuen Rechtecks berechnet: 2 · (10 + 6)"
+    }
+   ],
+   "loesung_rechnung": "10 * 6",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Rechteck ist 5 m lang und 3 m breit. Länge und Breite werden verdoppelt. Ein Kind sagt: „Dann wird auch die Fläche doppelt so groß.“ Wie viele m² hat das neue Rechteck wirklich?"
+    },
+    "o": {
+     "wert": 60,
+     "einheit": "m²"
+    },
+    "c": "10 * 6",
+    "w": "Das neue Rechteck ist 10 m lang und 6 m breit: 10 · 6 = 60 m². Das alte hatte 5 · 3 = 15 m². 60 ist viermal 15: Doppelte Länge und Breite ergeben die vierfache Fläche."
+   }
+  },
+  {
+   "kennung": "VT1A-198",
+   "thema": "messen.flaechen",
+   "lernkarte": "verstehen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "rand_oder_flaeche",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort als Merksatz einer anderen Etappe; hier mit vorgegebenem Fehlweg und dem zweiten Fehlbild „halber Umfang“. Warum kein Schema: Man muss die Größe (Rand oder Fläche) selbst wählen.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "antwort": 45,
+     "rechnung": "9 * 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind die Fläche statt des Umfangs berechnet"
+    },
+    {
+     "antwort": 14,
+     "rechnung": "9 + 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur zwei Seiten addiert: 9 + 5"
+    }
+   ],
+   "loesung_rechnung": "2 * 9 + 2 * 5",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Garten ist 9 m lang und 5 m breit. Ein Kind rechnet für den Zaun ringsherum 9 · 5 = 45 m. Wie viele Meter Zaun braucht man wirklich?"
+    },
+    "o": {
+     "wert": 28,
+     "einheit": "m"
+    },
+    "c": "2 * 9 + 2 * 5",
+    "w": "Der Zaun läuft am Rand entlang: Das ist der Umfang, eine Länge. u = 2 · 9 + 2 · 5 = 18 + 10 = 28 m. 9 · 5 = 45 ist die Fläche des Gartens in m², kein Zaun in Metern."
+   }
+  },
+  {
+   "kennung": "VT1A-199",
+   "thema": "messen.flaechen",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "form": "verfahren_waehlen",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "breite_aus_gleichem_umfang",
+   "bauplan": "c",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Ähnliche Bauart (eine Größe gleich, eine Seite gesucht), hier mit dem Umfang. Weil der Weg über den Umfang direkt ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "antwort": 14,
+     "rechnung": "2 * 7 + 2 * 3 - 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Vom ganzen Umfang statt vom halben abgezogen: 20 − 6"
+    },
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Breite bleibe gleich"
+    }
+   ],
+   "loesung_rechnung": "(2 * 7 + 2 * 3) // 2 - 6",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Rechteck ist 7 cm lang und 3 cm breit. Ein zweites Rechteck hat denselben Umfang und ist 6 cm lang. Wie viele Zentimeter ist es breit?"
+    },
+    "o": {
+     "wert": 4,
+     "einheit": "cm"
+    },
+    "c": "(2 * 7 + 2 * 3) // 2 - 6",
+    "w": "Umfang des ersten Rechtecks: 2 · 7 + 2 · 3 = 20 cm. Das zweite hat auch 20 cm, also Länge und Breite zusammen 10 cm. 10 − 6 = 4 cm. Probe: 2 · 6 + 2 · 4 = 20."
+   }
+  },
+  {
+   "kennung": "VT1A-200",
+   "thema": "messen.flaechen",
+   "lernkarte": "verstehen",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "parameter",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 4",
+   "idee": "groesste_flaeche_bei_festem_umfang",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ein Rechteck unter einer Grenze; hier alle Rechtecke mit festem Umfang geprüft und das mit der größten Fläche gesucht. Warum kein Schema: Man muss alle Fälle bilden und vergleichen.",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "fehlbilder": [
+    {
+     "antwort": 100,
+     "rechnung": "10 * 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den halben Umfang mit sich selbst malgenommen: 10 · 10"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "9 * 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das längste Rechteck gewählt: 9 × 1"
+    }
+   ],
+   "loesung_rechnung": "5 * 5",
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "parameter",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Rechteck hat den Umfang 20 cm. Länge und Breite sind ganze Zentimeter. Wie viele cm² hat das Rechteck mit dem größten Flächeninhalt?"
+    },
+    "o": {
+     "wert": 25,
+     "einheit": "cm²"
+    },
+    "c": "5 * 5",
+    "w": "Länge und Breite ergeben zusammen 10 cm. Möglich sind 9 × 1 (9 cm²), 8 × 2 (16 cm²), 7 × 3 (21 cm²), 6 × 4 (24 cm²) und 5 × 5 (25 cm²). Am größten ist das Quadrat mit 25 cm². Gleicher Umfang heißt also nicht gleiche Fläche."
+   }
+  }
+ ]
+}

@@ -87,11 +87,18 @@ const lernVeraltet = (extra = {}) => Object.assign(new Error('Der Stand hat sich
 const lernZugangWeg = () => Object.assign(new Error('Zugang gewechselt'), { veraltet: true, zugang: true });
 // App-12 (Urteil 1287/1): Einstufung von Fehlern für die Anzeige. Nur die erwartete Rollenabsage („Nur Eltern“ …) ist still; 403 heißt fehlender Zugriff;
 // alles andere (Netz, 5xx, 429, 400 „Interner Fehler“, Wartefrist, überholt) ist vorübergehend und wiederholbar. Zugangswechsel beendet den Vorgang.
+// App-16 (Werkstatt-Nachricht 1291): enger gefasst. „rolle“ NUR für den Elternabruf mit HTTP 400 und exakt „Nur Eltern“ (nach der 403-Prüfung);
+// „zugriff“ für 403 und für die Konto-Absage „Kein Zugriff auf diesen Lernenden“ (HTTP 400); vorübergehend nur Netz, 5xx, 429 und 400 „Interner Fehler“;
+// jede andere fachliche Absage (übrige 4xx) heißt „abgelehnt“ – ohne Wiederholung.
 function lernFehlerArt(e) {
   if (e?.zugang) return 'zugang';
-  if (e?.rolle) return 'rolle';
-  if (e?.status === 403) return 'zugriff';
-  return 'voruebergehend';
+  if (e?.status === undefined || e?.status === null) return 'voruebergehend'; // Netzabbruch, Zeitüberschreitung, „veraltet“ (Wartefrist)
+  if (e.status === 403) return 'zugriff';
+  const text = String(e.message || '');
+  if (e.status === 400 && e.aktion === 'schule_eltern' && text === 'Nur Eltern') return 'rolle';
+  if (e.status === 400 && /^Kein Zugriff\b/.test(text)) return 'zugriff';
+  if (e.status >= 500 || e.status === 429 || (e.status === 400 && /^Interner Fehler\b/.test(text))) return 'voruebergehend';
+  return 'abgelehnt';
 }
 // App-11 (Urteil 1283/2/4): Schreibgeneration je Kind ('*' = Schreiben ohne Kind, gilt für alle). Jede Schreibaktion zählt bei Beginn UND Ende hoch.
 // Eine Lesung merkt sich die Generation ihres Kindes beim Start (e.gen0) und ist überholt, wenn sie sich bis zur Auslieferung geändert hat – auch dann,
@@ -112,7 +119,7 @@ async function lernLetzterVersuch(aktion, daten, tok0, bis) {
     // App-12 (Urteil 1287/3): eine Frist für den ganzen Aufruf (bis = Start + LERN_WARTE_MS), nicht je Wartephase
     let uhr; const zeit = new Promise((ok) => { uhr = setTimeout(() => ok('zeit'), Math.max(0, bis - Date.now())); });
     const r = await Promise.race([Promise.allSettled(relevant).then(() => 'fertig'), zeit]); clearTimeout(uhr);
-    if (r === 'zeit') throw lernVeraltet({ wartefrist: true });
+    if (r === 'zeit') { lernSitzungPruefen(); if (lernSpeicherToken !== tok0) throw lernZugangWeg(); throw lernVeraltet({ wartefrist: true }); } // App-16/1
   }
   lernSitzungPruefen(); if (lernSpeicherToken !== tok0) throw lernZugangWeg(); // Urteil 1283/3: Sitzung des ursprünglichen Aufrufers
   const g0 = lernGen(kind);
@@ -179,7 +186,7 @@ async function lernCallNetz(aktion, daten = {}) {
   if ((store.token || null) !== tok) throw lernZugangWeg(); // Antwort eines alten Zugangs: verwerfen; ein verspätetes 401 meldet den neuen nicht ab
   if (r.status === 401) { store.token = null; lernSitzungPruefen(); route('login'); throw new Error('Nicht angemeldet'); }
   // App-12: HTTP-Status und die erwartete Rollenabsage mitgeben (lernFehlerArt); alle übrigen Fehlantworten – auch JSON mit 400/403/429 – sind Ausfälle
-  if (!j.ok) throw Object.assign(new Error(j.fehler || 'Fehler bei ' + aktion), { status: r.status, json, rolle: json && /^Nur (Eltern|Lehrer|Kinder)\b/.test(String(j.fehler || '')) });
+  if (!j.ok) throw Object.assign(new Error(j.fehler || 'Fehler bei ' + aktion), { status: r.status, json, aktion }); // App-16: Einstufung in lernFehlerArt
   return j.ergebnis;
 }
 // TEMPO: Knopf während einer Server-Prüfung (Prüfen, Abgeben): sichtbar „Prüfe …“ mit Lauf-Hinweis, aria-busy, gesperrt gegen ein zweites Absenden
@@ -390,6 +397,7 @@ function lernKopf(gruss, titel) {
 }
 // App-9: Hinweis statt falscher Nullen, wenn schule_konto nicht geladen werden konnte (d.kontoFehler aus lernLadeKind)
 function lernKontoFehler(d) {
+  if (d.kontoFehlerArt === 'abgelehnt') return el('div', { class: 'lr-karte-box lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand konnte nicht geladen werden.'), ' Der Server hat die Anfrage abgelehnt – ein neuer Versuch hilft hier nicht.'));
   if (d.kontoFehlerArt === 'zugriff') return el('div', { class: 'lr-karte-box lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Kein Zugriff auf den Stand dieses Kindes.'), ' Dieser Zugang darf Sterne, Stempel und Lerntage nicht sehen.'));
   const knopf = el('button', { type: 'button', class: 'lr-knopf lr-knopf-klein lr-konto-nochmal', onclick: () => { knopf.disabled = true; lernVergessen(d.kind.id); render(); } }, 'Erneut versuchen');
   return el('div', { class: 'lr-karte-box lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand konnte nicht geladen werden.'), ' Sterne, Stempel und Lerntage sind nicht weg – nur gerade nicht abrufbar.'), knopf);
@@ -422,14 +430,19 @@ async function lernLadeKind(arg, { still = false, frischMs = null } = {}) {
   // (null, nichts angezeigt). Wiederholt wird nur ein vorübergehender Fehler und nur, wenn er nicht schon aus der erschöpften Wartefrist kommt (sonst
   // liefe die Frist ein zweites Mal ab).
   lernSitzungPruefen(); const tok0 = lernSpeicherToken;
-  const kontoHolen = () => lernCall('schule_konto', { lernender_id: kindId }, { frischMs, tok0 });
+  // App-16/1: vor jeder Rückgabe (und im Fehlerpfad) den AKTUELLEN Zugang mit dem vom Start vergleichen – nicht einen zwischengespeicherten Wert
+  const zugangWeg = () => { lernSitzungPruefen(); return lernSpeicherToken !== tok0; };
+  // App-16/4: EIN absoluter Endzeitpunkt der Wartefrist für den ganzen Ladevorgang, auch über die äußere Wiederholung
+  const bis = Date.now() + LERN_WARTE_MS;
+  const kontoHolen = () => lernCall('schule_konto', { lernender_id: kindId }, { frischMs, tok0, bis });
   const nochmal = (e) => (lernFehlerArt(e) === 'voruebergehend' && !e?.wartefrist && !e?.veraltet ? kontoHolen() : Promise.reject(e));
   let u, k;
   try { [u, k] = await Promise.all([lernCall('schule_uebersicht', {}, { frischMs, tok0 }), kontoHolen().catch(nochmal).catch((e) => { if (lernFehlerArt(e) === 'zugang') throw e; return { __fehler: e }; })]); }
-  catch (e) { if (lernFehlerArt(e) === 'zugang' || lernSpeicherToken !== tok0) return null; throw e; }
-  if (lernSpeicherToken !== tok0) return null;
+  catch (e) { if (lernFehlerArt(e) === 'zugang' || zugangWeg()) return null; throw e; }
+  if (zugangWeg()) return null;
   lernEinheitThemenMerken(u); // WK F3: Einheit → Thema (für die Namen der Reisekarte)
   const d = lernReiseDaten(u, kindId);
+  if (zugangWeg()) return null;
   if (!d) { if (!still) route('lernen'); return null; }
   d.kontoFehler = k?.__fehler ? String(k.__fehler?.message || 'Fehler') : null; d.kontoFehlerArt = k?.__fehler ? lernFehlerArt(k.__fehler) : null;
   if (d.kontoFehler) { k = null; console.warn('schule_konto nicht geladen:', d.kontoFehler); } // eslint-disable-line no-console
@@ -1308,6 +1321,7 @@ async function viewLernen() {
   // die Wiederholung bleibt auf dieser Seite (render) und holt Stand und Wünsche frisch
   const elternFehler = eltern || !elternArt || elternArt === 'rolle' || elternArt === 'zugang' ? null
     : elternArt === 'zugriff' ? el('section', { class: 'card lr-konto-fehler lr-eltern-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Kein Zugriff auf die Elternangaben.'), ' Dieser Zugang darf Stand und Wünsche der Kinder nicht sehen.'))
+    : elternArt === 'abgelehnt' ? el('section', { class: 'card lr-konto-fehler lr-eltern-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand konnte nicht geladen werden.'), ' Der Server hat die Anfrage abgelehnt – ein neuer Versuch hilft hier nicht.')) // App-16
     : (() => { const knopf = el('button', { type: 'button', class: 'secondary lr-eltern-nochmal', onclick: () => { knopf.disabled = true; lernVergessen(); render(); } }, 'Erneut versuchen');
     return el('section', { class: 'card lr-konto-fehler lr-eltern-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand konnte nicht geladen werden.'), ' Sterne, Stempel und Wünsche der Kinder sind nicht weg – nur gerade nicht abrufbar.'), knopf); })();
   const offen = (rm?.rueckmeldungen || []).filter((r) => ['offen', 'in_arbeit'].includes(r.status)).length;

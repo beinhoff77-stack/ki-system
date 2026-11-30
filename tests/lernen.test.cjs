@@ -8952,3 +8952,58 @@ test('App-13 (Flaggen, Service Worker aktiv): Zoomen, Ziehen und Ortsblatt holen
   await page.locator('.ru-universum, .ru-fehler').first().waitFor({ timeout: 15000 });
   assert.equal(await page.locator('.ru-fehler').count(), 0, 'Regel-Universum bei 429 aus dem Cache'); assert.equal(ruDatenAbrufe.at(-1), 429);
 });
+
+// ---------- App-16 (Werkstatt-Nachricht 1291) ----------
+test('App-16/1: Sitzungswechsel WÄHREND der Wartefrist – lernLadeKind liefert null (nie Name/Klasse der alten Sitzung mit Fehlerhinweis)', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' });
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_plan_setzen') await new Promise((ok) => setTimeout(ok, 20000)); return route.fallback().catch(() => {}); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernLadeKind === 'function');
+  const r = await page.evaluate(async () => { LERN_WARTE_MS = 1500;
+    const o = window.lernCallNetz; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto') lernVergessen(d?.lernender_id); return w; };
+    lernCall('schule_plan_setzen', { lernender_id: 2, x: 1 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 30));
+    const p = lernLadeKind(2, { still: true }); await new Promise((ok) => setTimeout(ok, 700)); localStorage.setItem('ks_token', 'sitzung-b-zum-test');
+    const d = await p; return d === null ? 'null' : `geliefert (${d.kind?.name}, kontoFehler ${d.kontoFehler})`; });
+  assert.equal(r, 'null');
+});
+// echte Antwortform des Servers: HTTP 400 + JSON { ok: false, fehler }
+const app16Fehl = (status, fehler) => ({ status, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler }) });
+test('App-16/2: Konto-Absage „Kein Zugriff auf diesen Lernenden“ (HTTP 400) → „Kein Zugriff“ ohne Wiederholung; andere fachliche 400 ohne Wiederholung; 400 „Interner Fehler“ bleibt wiederholbar', async (t) => {
+  for (const [fehler, erw] of [['Kein Zugriff auf diesen Lernenden', 'zugriff'], ['Ungültige Eingabe', 'abgelehnt'], ['Interner Fehler – bitte später erneut versuchen.', 'wieder']]) {
+    const { page } = await setup(t, { gestaltung: 'tag' }); let n = 0;
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto') { n++; return route.fulfill(app16Fehl(400, fehler)); } return route.fallback(); });
+    await page.goto(origin + '/#/reisepass/2'); await page.waitForFunction(() => location.hash === '#/reisepass/2' && !!document.querySelector('main .lr-konto-fehler'), null, { timeout: 10000 });
+    const txt = await page.locator('main .lr-konto-fehler').innerText(); const knopf = await page.locator('.lr-konto-nochmal').count();
+    if (erw === 'zugriff') { assert.match(txt, /Kein Zugriff/, fehler); assert.equal(knopf, 0, fehler); assert.equal(n, 1, `${fehler}: keine automatische Wiederholung`); }
+    if (erw === 'abgelehnt') { assert.doesNotMatch(txt, /Kein Zugriff/); assert.equal(knopf, 0, fehler); assert.equal(n, 1, `${fehler}: keine automatische Wiederholung`); }
+    if (erw === 'wieder') { assert.match(txt, /Stand konnte nicht geladen werden/); assert.equal(knopf, 1, fehler); assert.equal(n, 2, `${fehler}: einmal automatisch wiederholt`); }
+    await page.close();
+  }
+});
+test('App-16/3: still ist nur der Elternabruf mit exakt „Nur Eltern“ (HTTP 400) – 403 „Nur Eltern“, abweichender Text und dieselbe Meldung bei schule_konto sind nicht still', async (t) => {
+  const fall = async (aktion, status, fehler) => { const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === aktion) return route.fulfill(app16Fehl(status, fehler)); return route.fallback(); });
+    if (aktion === 'schule_eltern') { await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(400); }
+    else { await page.goto(origin + '/#/reisepass/2'); await page.waitForFunction(() => !!document.querySelector('main .lr-konto-fehler, main .lr-stats'), null, { timeout: 10000 }); }
+    const n = await page.locator('.lr-eltern-fehler, main .lr-konto-fehler').count(); await page.close(); return n; };
+  assert.equal(await fall('schule_eltern', 400, 'Nur Eltern'), 0, 'erwartete Rollenabsage: still');
+  assert.equal(await fall('schule_eltern', 403, 'Nur Eltern'), 1, '403: Zugriff fehlt');
+  assert.equal(await fall('schule_eltern', 400, 'Nur Eltern oder Leitung'), 1, 'anderer Text: nicht still');
+  assert.equal(await fall('schule_konto', 400, 'Nur Eltern'), 1, 'Konto: nicht still');
+});
+test('App-16/4: Wartefrist über die äußere Wiederholung – erst Netzfehler nach 1000 ms, dann offene Buchung: kontoFehler nach höchstens einer Frist ab Start (1500 ms), nicht 2500 ms', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' }); let erster = true;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_plan_setzen') { await new Promise((ok) => setTimeout(ok, 20000)); return route.fallback().catch(() => {}); }
+    if (b.aktion === 'schule_konto' && erster) { erster = false; await new Promise((ok) => setTimeout(ok, 1000)); return route.abort('failed'); }
+    return route.fallback(); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernLadeKind === 'function');
+  const r = await page.evaluate(async () => { LERN_WARTE_MS = 1500;
+    const o = window.lernCallNetz; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto') lernVergessen(d?.lernender_id); return w; };
+    lernCall('schule_plan_setzen', { lernender_id: 2, x: 1 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 30));
+    const t0 = performance.now(); const d = await lernLadeKind(2, { still: true }); return { ms: performance.now() - t0, fehler: d?.kontoFehler ?? null }; });
+  console.log(`# App-16/4 Wartefrist 1500 ms, Netzfehler nach 1000 ms → kontoFehler nach ${Math.round(r.ms)} ms`);
+  assert.ok(r.fehler); assert.ok(r.ms < 1500 + 400, `ein absoluter Endzeitpunkt (${Math.round(r.ms)} ms)`);
+});

@@ -10,13 +10,14 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 let browser, server, origin;
 // Release-Nachstellung für den Service-Worker-Test: 'alt' = Dateien wie im Repo, 'neu' = alle ?v=0.96.0 → ?v=9.9.9, Cache-Name neu, lernen.js mit Marke
-let release = 'alt'; const abrufe = [];
+let release = 'alt'; const abrufe = []; let flaggenFehler = null; // App-13: null | 429 | 503 | 'abbruch' für karte/flaggen/
 const VERSION = (fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/lernen\.js\?v=([\w.-]+)/) || [])[1];
 const CACHE_NR = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/CACHE_PREFIX \+ '(v\d+)'/) || [])[1];
 before(async () => {
   server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://localhost'); const name = u.pathname;
     abrufe.push(name + u.search);
+    if (flaggenFehler && name.startsWith('/karte/flaggen/')) { if (flaggenFehler === 'abbruch') { req.socket.destroy(); return; } res.writeHead(flaggenFehler, { 'Content-Type': 'text/plain' }); res.end('Too Many Requests'); return; }
     const file = path.join(root, name.endsWith('/') ? name + 'index.html' : name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -337,4 +338,29 @@ test('Urteil 1220 B3: laufende Schreibaktion an den Zugang gebunden – gleicher
     await Promise.allSettled([a, b, c]); return { schl, schl2 }; });
   assert.equal(r.schl.length, 1); assert.ok(r.schl[0].startsWith('synthetic-test-session#'), r.schl[0]);
   assert.equal(r.schl2.length, 2, 'anderer Zugang: eigener Eintrag'); assert.equal(zahl('schule_einloesen'), 2, 'gleicher Zugang ein POST, anderer Zugang ein eigener');
+});
+
+// App-13 (Befund vom iPhone: Flaggen nach Zoomen als „?“): Flaggen über den Service Worker – einmal geladen, bleiben sie sichtbar, auch wenn das Netz danach
+// 429/503 liefert oder abbricht; eine nie geladene Flagge zeigt bei Fehlschlag einen Platzhalter statt eines kaputten Bildes
+test('App-13: Flaggen – Cache zuerst im Service Worker; nach erstem Laden bei 429/503/Abbruch weiter sichtbar; nie geladene Flagge bei Fehler → Platzhalter, beim nächsten Zeichnen neuer Versuch', async (t) => {
+  flaggenFehler = null;
+  const context = await browser.newContext({ serviceWorkers: 'allow' });
+  t.after(async () => { flaggenFehler = null; await context.close(); });
+  await context.route('https://cdnjs.cloudflare.com/**', (r) => r.abort());
+  const page = await context.newPage();
+  await page.goto(origin + '/'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller && typeof lernRkFlagge === 'function');
+  const bild = (iso) => page.evaluate((iso) => new Promise((ok) => { const i = document.createElement('img'); i.src = lernRkFlagge(iso); document.body.append(i);
+    const fertig = () => setTimeout(() => ok({ breite: i.naturalWidth, src: i.getAttribute('src').slice(0, 20), fehlt: i.dataset.flaggeFehlt || null }), 50);
+    i.addEventListener('load', fertig); i.addEventListener('error', fertig); }), iso);
+  assert.ok((await bild('de')).breite > 0, 'erstes Laden');
+  const n0 = abrufe.filter((a) => a.startsWith('/karte/flaggen/de.svg')).length;
+  for (const f of [429, 503, 'abbruch']) {
+    flaggenFehler = f;
+    const r = await bild('de'); assert.ok(r.breite > 0 && !r.fehlt, `${f}: Flagge bleibt sichtbar ${JSON.stringify(r)}`);
+    const st = await page.evaluate(() => fetch(lernRkFlagge('de')).then((x) => x.status, () => 'fehler')); assert.equal(st, 200, `${f}: Antwort aus dem Cache`);
+  }
+  assert.equal(abrufe.filter((a) => a.startsWith('/karte/flaggen/de.svg')).length, n0, 'geladene Flagge wird nicht erneut beim Server angefragt');
+  // nie geladen + Fehler → Platzhalter (kein kaputtes Bild); Netz wieder da → nächstes Bild lädt
+  flaggenFehler = 429; const p = await bild('fr'); assert.equal(p.fehlt, 'fr.svg'); assert.match(p.src, /^data:image\/svg/);
+  flaggenFehler = null; assert.ok((await bild('fr')).breite > 0, 'neuer Versuch beim nächsten Zeichnen');
 });

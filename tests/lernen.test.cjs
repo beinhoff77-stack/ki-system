@@ -6,7 +6,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 let browser, server, origin;
-let ruDatenStatus = 0; const ruDatenAbrufe = []; // RU-SW-Test (Werkstatt 1093): 0 = normal
+let ruDatenStatus = 0; const ruDatenAbrufe = []; let flaggenStatus = 0; const flaggenAbrufe = []; // App-13: Flaggen-Abrufe am Server zählen, Fehlantworten vorgeben // RU-SW-Test (Werkstatt 1093): 0 = normal
 const root = path.resolve(__dirname, '..');
 // Urteil 1261/7: Inhaltsdateien werden gelesen, wenn sie fertig bereitgestellt sind – zweimal im Abstand von 150 ms gleich und gültiges JSON
 // (vorher scheiterten Tests, während Inhalte gerade geschrieben wurden). Wartet höchstens etwa 15 s.
@@ -29,6 +29,7 @@ const inhaltJson = (datei) => JSON.parse(inhaltText(datei));
 before(async () => {
   server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
+    if (name.startsWith('/karte/flaggen/')) { flaggenAbrufe.push(name); if (flaggenStatus) { res.writeHead(flaggenStatus, { 'Content-Type': 'text/plain' }); res.end('Too Many Requests'); return; } }
     if (ruDatenStatus && name === '/daten/regeln-universum.json') { ruDatenAbrufe.push(ruDatenStatus); if (ruDatenStatus !== 200) { res.writeHead(ruDatenStatus); res.end(); return; } } // RU-SW-Test: Server liefert die Regel-Daten nach Vorgabe
     const file = path.join(root, name.endsWith('/') ? name + 'index.html' : name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
@@ -77,7 +78,7 @@ function bewerte(a, w) {
 }
 
 async function setup(t, opt = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', ...(opt.touch ? { hasTouch: true, isMobile: true } : {}) });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: opt.sw ? 'allow' : 'block', ...(opt.touch ? { hasTouch: true, isMobile: true } : {}), ...(opt.zeitzone ? { timezoneId: opt.zeitzone } : {}) });
   t.after(() => context.close());
   if (!opt.lernSeite) await context.addInitScript(() => { localStorage.setItem('ks_token', 'synthetic-test-session'); });
   // Die bisherigen Tests prüfen das bisherige Design; das neue („Abflug“) hat eigene Tests (opt.gestaltung).
@@ -6229,7 +6230,7 @@ function ruSwLaden() {
   return { quelle, huelle: ctx.self.__HUELLE, gespeichert, abruf };
 }
 
-test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/404/410/Netzabbruch × mit/ohne Cache', async () => {
+test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
   assert.ok(huelle.includes('./lernen-regeln.js?v=0.97.1') && huelle.includes('./lernen-regeln.css?v=0.97.1'));
@@ -6240,19 +6241,20 @@ test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste;
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
     if (antwort === 200) return ['netz-200', true];
     if (antwort === 'abbruch') return [mitCache ? 'gespeichert' : 'Response.error', mitCache];
-    if (art === 'daten' && antwort === 503) return [mitCache ? 'gespeichert' : 'netz-503', mitCache];
-    if (art === 'daten') return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg
-    return ['netz-' + antwort, mitCache]; // Hülle, karte/: wie vor 0.95.0
+    if (art === 'daten' && (antwort === 404 || antwort === 410)) return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg
+    // App-13: karte/ und daten/ – 429 und 5xx (jede Fehlantwort außer 404/410) → gespeicherte Fassung, falls da; nie eine Fehlantwort speichern
+    if ((art === 'daten' || art === 'karte') && (antwort === 503 || antwort === 429)) return [mitCache ? 'gespeichert' : 'netz-' + antwort, mitCache];
+    return ['netz-' + antwort, mitCache]; // Hülle; karte/ 404/410: durchreichen
   };
   let faelle = 0;
-  for (const [art, url] of Object.entries(PFADE)) for (const antwort of [200, 503, 404, 410, 'abbruch']) for (const mitCache of [true, false]) {
+  for (const [art, url] of Object.entries(PFADE)) for (const antwort of [200, 503, 429, 404, 410, 'abbruch']) for (const mitCache of [true, false]) {
     const sw = ruSwLaden(); if (mitCache) sw.gespeichert.set(url, { name: 'gespeichert' });
     const [antwortSoll, drin] = soll(art, antwort, mitCache);
     assert.equal(await sw.abruf(url, antwort), antwortSoll, `${art} ${antwort} ${mitCache ? 'mit' : 'ohne'} Cache`);
     assert.equal(sw.gespeichert.has(url), drin, `${art} ${antwort} ${mitCache ? 'mit' : 'ohne'} Cache: Eintrag`);
     faelle++;
   }
-  assert.equal(faelle, 40);
+  assert.equal(faelle, 48);
   // Entfernte Datei (404) → Eintrag weg; wiederhergestellt (200) → wieder gefüllt; danach 503 → gespeicherte Fassung
   const sw = ruSwLaden();
   assert.equal(await sw.abruf(PFADE.daten, 200), 'netz-200'); assert.ok(sw.gespeichert.has(PFADE.daten));
@@ -7903,9 +7905,9 @@ async function kartenAuslieferung(page, wert) {
   assert.notEqual(neu, quelle, 'Kartenschalter in lernen.js gefunden');
   await page.route('**/lernen.js?*', (r) => r.fulfill({ contentType: 'text/javascript', body: neu }));
 }
-async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, ausgeliefert = true, geraet = null } = {}) {
+async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, ausgeliefert = true, geraet = null, zeitzone = null } = {}) {
   const adv = advServer({ ...srv, basis }); const anpassen = karte ? rkServer({ basis: adv }).anpassen : adv;
-  const { page, calls } = await setup(t, { gestaltung, anpassen, advent, lernSeite, rolle });
+  const { page, calls } = await setup(t, { gestaltung, anpassen, advent, lernSeite, rolle, zeitzone });
   // Kartenschalter (Urteil 1261/1): der ausgelieferte Wert ist die Obergrenze – im Testlauf wird er in der ausgelieferten lernen.js gesetzt (nur dieser Lauf);
   // die Advent-Tests der Karte laufen mit Kind 1 (kein Testkind) und brauchen true. geraet: localStorage „lern.advent.karte“ (darf nur einschränken).
   await kartenAuslieferung(page, ausgeliefert);
@@ -8078,7 +8080,8 @@ test('ADV 7: Kalender – 24 Türen als Buttons, Zustände offen/bereit/heute/na
 });
 
 test('ADV 8: Meine Gutscheine – „Eingelöst“ mit Rückfrage in der Seite (kein confirm), danach grau, durchgestrichen, unten; Krampus ohne Knopf; Tauschkarte bei Tausch aus wie ein Gutschein; Tausch an: Kind tauscht', async (t) => {
-  const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, gestaltung: 'tag' });
+  // App-13: Zeitpunkte erscheinen jetzt in Ortszeit – die Testdaten tragen +01:00, also im Browser Europe/Berlin (sonst hinge der Test an der Zeitzone des Rechners)
+  const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, gestaltung: 'tag', zeitzone: 'Europe/Berlin' });
   adv.st.gs.push({ id: 50, nr: 12, lernender_id: 1, art: 'gutschein', titel: 'Gutschein 12', text: 'Ein Beispiel.', zustand: 'offen', getauscht: false });
   let dialoge = 0; page.on('dialog', (d) => { dialoge++; d.dismiss(); });
   await page.goto(origin + '/#/gutscheine/1'); const liste = page.locator('.gs-liste').first(); await liste.waitFor();
@@ -8892,4 +8895,60 @@ test('App-12 (Urteil 1287/3): Gesamtfrist – sechs überholte Konto-Antworten u
   console.log(`# App-12 Gesamtfrist 1500 ms → kontoFehler nach ${Math.round(r.ms)} ms`);
   assert.ok(r.fehler, 'Hinweis statt Nullen'); assert.ok(r.ms < 1500 + 1200, `eine Frist, nicht zwei (${Math.round(r.ms)} ms)`);
   assert.equal(buchungen, 1, 'Buchung genau einmal');
+});
+
+// ---------- App-13 ----------
+test('App-13 (Datum): Zeitzone Australia/Adelaide – Gutschein eingelöst 30.11. 22:32 UTC (= 1.12. 09:02 Ortszeit) zeigt „Eingelöst am 1.12.“; reine Tage bleiben Ortstage (auch westlich von UTC)', async (t) => {
+  const { page, adv } = await advSeite(t, { srv: { offen: [2], heute: '2026-12-01' }, gestaltung: 'tag', zeitzone: 'Australia/Adelaide' });
+  Object.assign(adv.st.gs.find((x) => x.nr === 2), { zustand: 'eingeloest', eingeloest_am: '2026-11-30T22:32:00Z', eingeloest_von: 'kind' });
+  await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-status').first().waitFor();
+  assert.match(await page.locator('.gs-status').first().innerText(), /Eingelöst am 1\.12\./);
+  const r = await page.evaluate(() => ({ ort: lernOrtTag('2026-11-30T22:32:00Z'), rein: lernOrtTag('2026-12-01'), tag: lernTag('2026-12-01') }));
+  assert.deepEqual(r, { ort: '2026-12-01', rein: '2026-12-01', tag: '1.12.' });
+  const { page: p2 } = await setup(t, { gestaltung: 'tag', zeitzone: 'America/Los_Angeles' }); await p2.goto(origin + '/#/info'); await p2.waitForFunction(() => typeof lernTag === 'function');
+  assert.deepEqual(await p2.evaluate(() => [lernTag('2026-12-01'), lernOrtTag('2026-12-01T05:00:00Z')]), ['1.12.', '2026-11-30']);
+});
+test('App-13 (Umbruch): langes Zahlwort in schmaler Bordkarte (auch Antwortknopf mit overflow-wrap: anywhere) bricht nur an den Fugen …tausend|…hundert|…und|…zig, nie mitten in einer Silbe', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' }); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernMathe === 'function');
+  const r = await page.evaluate(() => { const ergebnis = [];
+    for (const [wort, breite] of [['neuntausendneunhundertneunundneunzig', 160], ['neuntausendneunhundertneunundneunzig', 230], ['neuntausendneunhundertneunundneunzig', 300], ['dreihundertsiebenundzwanzigtausend', 200]]) { // Knopfbreiten 320–390 px
+      const box = document.createElement('div'); box.style.cssText = `width:${breite}px;font-size:20px;overflow-wrap:anywhere;font-family:sans-serif`; box.append(...[].concat(lernMathe(wort))); document.body.append(box);
+      const tn = [...box.childNodes].find((n) => n.nodeType === 3) || box.firstChild; const txt = tn.textContent; const brueche = []; let oben = null, sichtbar = 0;
+      for (let i = 0; i < txt.length; i++) { if (txt[i] === '­') continue; const rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1); const links = Math.round(rg.getBoundingClientRect().left); // neue Zeile = Sprung zurück an den linken Rand (die Oberkante des ersten Zeichens meldet Chrome teils noch für die alte Zeile)
+        if (oben !== null && links < oben - 5) brueche.push(sichtbar); oben = links; sichtbar++; }
+      const fugen = []; const re = /(tausend|hundert|und|zig)(?=.)/gi; let m; while ((m = re.exec(wort))) fugen.push(m.index + m[0].length);
+      ergebnis.push({ wort, breite, brueche, fugen, ok: brueche.length > 0 && brueche.every((b) => fugen.includes(b)) }); box.remove(); }
+    return ergebnis; });
+  for (const x of r) assert.ok(x.ok, JSON.stringify(x));
+});
+
+// App-13 (Befund 429 vom Webhoster): Flaggen bei aktivem Service Worker – wie viele Abrufe löst Zoomen/Ziehen/Blatt aus, und bleiben sie bei 429 sichtbar?
+test('App-13 (Flaggen, Service Worker aktiv): Zoomen, Ziehen und Ortsblatt holen keine Flagge erneut beim Server; danach 429 vom Webhoster → alle Flaggen bleiben sichtbar, Regel-Universum kommt aus dem Cache', async (t) => {
+  const srv = rkServer(); flaggenAbrufe.length = 0; flaggenStatus = 0;
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, sw: true }); t.after(() => { flaggenStatus = 0; ruDatenStatus = 0; });
+  await page.goto(origin + '/#/reise/1'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(800);
+  const n0 = flaggenAbrufe.length; const anfr0 = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.includes('/flaggen/')).length);
+  for (let i = 0; i < 3; i++) { await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(350); }
+  const b = await page.locator('.rk-rahmen').boundingBox(); await page.mouse.move(b.x + 200, b.y + 300); await page.mouse.down(); await page.mouse.move(b.x + 120, b.y + 250, { steps: 25 }); await page.mouse.up(); await page.waitForTimeout(400);
+  await page.getByRole('button', { name: 'Herauszoomen' }).click(); await page.waitForTimeout(400);
+  const anfr = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.includes('/flaggen/')).length) - anfr0;
+  const schon = new Set(flaggenAbrufe.slice(0, n0)); const danach = flaggenAbrufe.slice(n0); const erneut = danach.filter((x) => schon.has(x));
+  console.log(`# App-13 Flaggen beim ersten Zeichnen ${n0} Serverabrufe (${schon.size} verschiedene); danach 3× Zoom + Ziehen + Herauszoomen: ${anfr} Anfragen der Seite, ${danach.length} beim Server, davon ${erneut.length} für schon geladene Flaggen (neu sichtbar: ${[...new Set(danach)].length})`);
+  assert.equal(erneut.length, 0, 'keine schon geladene Flagge erneut beim Server angefragt (Cache zuerst)');
+  // jetzt drosselt der Webhoster: 429 für Flaggen UND Regel-Daten
+  flaggenStatus = 429;
+  for (let i = 0; i < 2; i++) { await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(350); }
+  const pin = page.locator('.rk-pin[data-id]').first(); await pin.locator('.rk-kopfring').click({ force: true }); await page.waitForTimeout(600);
+  const lage = await page.evaluate(() => [...document.querySelectorAll('.rk image, .rk img, .rk-blatt img')].map((i) => ({ datei: i.dataset.flaggeFehlt || (i.getAttribute('href') || i.getAttribute('src') || '').split('/').pop(),
+    ersetzt: !!i.dataset.flaggeFehlt, kaputt: i.tagName === 'IMG' && i.complete && !i.naturalWidth && !(i.getAttribute('src') || '').startsWith('data:') })).filter((x) => /\.svg$/.test(x.datei)));
+  const ok200 = new Set(flaggenAbrufe.slice(0, n0 + danach.length).map((x) => x.split('/').pop())); // vor dem 429 erfolgreich geladen
+  const falsch = lage.filter((x) => x.kaputt || (x.ersetzt && ok200.has(x.datei)));
+  console.log(`# App-13 bei 429: ${lage.length} Flaggenbilder, ${lage.filter((x) => x.ersetzt).length} nie geladene mit Platzhalter, ${falsch.length} falsch`);
+  assert.deepEqual(falsch, [], 'schon geladene Flaggen bleiben sichtbar; nie kaputtes Bild');
+  // Regel-Universum: einmal geladen (200), dann 429 → aus dem Cache
+  ruDatenStatus = 200; await page.goto(origin + '/#/regeln/1'); await page.locator('.ru-universum, .ru-fehler').first().waitFor({ timeout: 15000 });
+  ruDatenStatus = 429; await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller); await page.goto(origin + '/#/regeln/1');
+  await page.locator('.ru-universum, .ru-fehler').first().waitFor({ timeout: 15000 });
+  assert.equal(await page.locator('.ru-fehler').count(), 0, 'Regel-Universum bei 429 aus dem Cache'); assert.equal(ruDatenAbrufe.at(-1), 429);
 });

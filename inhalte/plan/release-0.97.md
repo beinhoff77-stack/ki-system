@@ -89,3 +89,6 @@ Hinweise:
 - Wartefrist: EINE Gesamtfrist von 8 s je Lese-Aufruf (`LERN_WARTE_MS`) für das Warten auf laufende Buchungen desselben Kindes – über alle Wiederholungen; eine erschöpfte Frist wird außen nicht noch einmal durchlaufen. Danach „Stand konnte nicht geladen werden“ mit „Erneut versuchen“.
 - Fehleranzeige: nur die Rollenabsage („Nur Eltern“) ist still; 403 = „Kein Zugriff“ (ohne Wiederholen); 400 „Interner Fehler“, 429, 5xx und Netzabbruch = „Erneut versuchen“; 401 beendet die Sitzung.
 - Live-Prüfung zusätzlich: Schul-Einstieg mit Lehrer-Code → Startseite ohne Alarm.
+- App-13: Flaggen (`karte/flaggen/*.svg`) im Service Worker „Cache zuerst“; übrige `karte/`- und `daten/`-Dateien fallen bei jeder Fehlantwort außer 404/410 auf die gespeicherte Fassung zurück. Nicht ladbare Flagge → neutraler Platzhalter statt Safari-„?“. Datumsanzeigen in Ortszeit (Zeitpunkte umgerechnet, reine Tage unverändert). Lange Zahlwörter mit weichen Trennstellen an den Fugen.
+- Live-Prüfung zusätzlich (iPhone): Reisekarte Europa hineinzoomen, Land antippen → alle Flaggen bleiben; eingelöster Gutschein zeigt das Ortsdatum.
+- Hinweis: Flaggen liegen im versionierten Cache – nach jedem Release werden sie einmal neu geladen.

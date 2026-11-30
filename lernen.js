@@ -196,7 +196,16 @@ const lernCid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-
 const lernKinder = (kids) => kids.flat().filter((k) => k !== null && k !== undefined && k !== false);
 const lernErsetze = (node, ...kids) => { node.replaceChildren(...lernKinder(kids)); return node; };
 const lernAnhaengen = (node, ...kids) => { node.append(...lernKinder(kids)); return node; };
-const lernText = (t) => String(t ?? '').replace(/(\d) (?=\d{3}(?!\d))/g, '$1 '); // Zahlen wie 20 000 nicht umbrechen
+// App-13 (Befund „neuntausendneunhundertneunun|dneunzig“): lange Zahlwörter bekommen weiche Trennstellen (U+00AD) an den Fugen …tausend|…hundert|…und|…zig/ßig
+// (und Million/Milliarde) – getrennt wird dann nur dort, nie mitten in einer Silbe. Nur Wörter, die GANZ aus Zahlwort-Teilen bestehen, ab 12 Buchstaben.
+const LERN_ZW_TEILE = ['milliarden', 'milliarde', 'millionen', 'million', 'tausend', 'hundert', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig',
+  'sieben', 'zwölf', 'sechs', 'sieb', 'sech', 'eins', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'acht', 'neun', 'zehn', 'elf', 'ein', 'und'];
+const LERN_ZW_RE = new RegExp(`^(?:${LERN_ZW_TEILE.join('|')})+$`, 'i');
+const LERN_ZW_TEIL_RE = new RegExp(LERN_ZW_TEILE.join('|'), 'gi');
+const lernZahlwortFugen = (t) => t.replace(/[A-Za-zÄÖÜäöüß]{12,}/g, (w) => { if (!LERN_ZW_RE.test(w)) return w;
+  const teile = w.match(LERN_ZW_TEIL_RE) || [w]; if (teile.join('').length !== w.length) return w;
+  return teile.map((x, i) => (i < teile.length - 1 && /^(tausend|hundert|und|millionen|million|milliarden|milliarde)$|(zig|ßig)$/i.test(x) ? x + '\u00AD' : x)).join(''); });
+const lernText = (t) => lernZahlwortFugen(String(t ?? '').replace(/(\d) (?=\d{3}(?!\d))/g, '$1 '));  // Zahlen wie 20 000 nicht umbrechen; App-13: Zahlwörter an Fugen
 const lernZahl = (n) => Number(n).toLocaleString('de-DE').replace(/\./g, ' ').replace('-', '−'); // Tausender mit Leerzeichen, echtes Minuszeichen
 const lernIcon = (d, size = 24) => {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -758,7 +767,7 @@ function lernExKarte(d) {
       el('span', { 'aria-hidden': 'true' }, '⛯ '), 'Expedition wartet: ', el('b', {}, w.titel), ' ›');
   }
   const s = lernExStation(x); const n = lernExTeile(x); const k = lernExTeilK(x); const begonnen = x.zustand === 'begonnen';
-  const heute = d.exStand?.heute; const neu = !begonnen && heute && String(x.angeboten_am || '').slice(0, 10) === String(heute).slice(0, 10);
+  const heute = d.exStand?.heute; const neu = !begonnen && heute && lernOrtTag(x.angeboten_am || '') === String(heute).slice(0, 10); // App-13: Ortszeit
   const weitere = Math.max(0, (Number(d.exStand?.angeboten) || (d.expeditionen || []).filter(lernExOffen).length) - 1);
   const mitLohn = lernExMitLohn(x); const ff = lernExNochFehlerfrei(x);
   const g = Number(x.sterne_geschafft ?? 150), f = Number(x.sterne_fehlerfrei ?? 200);
@@ -1401,7 +1410,14 @@ function lernFehlerSeite(e, nochmal) {
     el('button', { type: 'button', class: 'primary', onclick: nochmal }, 'Nochmal versuchen'),
     technik && lernRolle() !== 'kind' ? el('details', { class: 'lern-fehler-einzelheiten' }, el('summary', {}, 'Einzelheiten'), el('p', { class: 'small muted' }, technik)) : null);
 }
-const lernTag = (t) => new Date(t).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' });
+const lernTag = (t) => new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(t)) ? t + 'T00:00:00' : t).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' }); // App-13: reiner Tag = Ortstag (nicht UTC-Mitternacht)
+// App-13 (Befund „Eingelöst am 30.11.“ statt 1.12.): Kalendertag eines Werts in ORTSZEIT. Reine Tage („2026-12-01“, vom Server schon in der Zeitzone des
+// Kindes gerechnet) bleiben, wie sie sind; Zeitpunkte („2026-11-30T22:32:00Z“) werden in die Zeitzone des Geräts umgerechnet – nie das UTC-Datum abschneiden.
+function lernOrtTag(w) {
+  const t = String(w ?? ''); if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+  const d = new Date(t); if (Number.isNaN(d.getTime())) return t.slice(0, 10);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 const lernTageSeit = (datum) => { if (!datum) return null; const h = new Date(); h.setHours(0, 0, 0, 0); const d = new Date(String(datum).slice(0, 10) + 'T00:00:00'); return Math.round((h - d) / 864e5); };
 // „wackelt“ (wie bisher auf „Was wackelt?“): mindestens 3 falsche, mehr falsche als richtige – oder wieder geöffnet (H1)
 const lernKarteWackelt = (k) => !k.sitzt && (!!k.wieder_offen || (k.falsch >= 3 && k.falsch > k.richtig));
@@ -2438,6 +2454,16 @@ const lernStartWort = (kindId) => (lernRkKarteDa(kindId) ? 'Reisekarte' : 'Abflu
 const lernRkSchl = (f) => (f.region ? `${f.iso}:${f.region}` : f.iso);
 const lernRkKurz = (t) => String(t || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+–\s+neu.*$/, '').trim();
 const lernRkFlagge = (iso) => (iso ? LERN_KARTE_BASIS + 'flaggen/' + String(iso).toLowerCase() + '.svg' : '');
+// App-13 (Befund Flaggen als „?“): Lädt eine Flagge nicht (Netz, 429/503 ohne gespeicherte Kopie), zeigt die Seite statt des kaputten Bildes (Safari: blaues
+// Fragezeichen) einen neutralen Platzhalter. Gilt für jedes Flaggenbild (Pins als SVG-<image>, Blatt, Pfad, Listen) über EINEN Fehler-Lauscher (Erfassungsphase,
+// Ladefehler steigen nicht auf). Beim nächsten Zeichnen entstehen neue Bilder mit der echten Adresse – so wird es erneut versucht.
+const LERN_FLAGGE_PLATZ = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" fill="#C9D1CC"/><path d="M4 12h16" stroke="#E8ECEA" stroke-width="3"/></svg>');
+if (typeof document !== 'undefined') document.addEventListener('error', (ev) => {
+  const t = ev.target; if (!t || !t.tagName) return; const svgBild = t.tagName.toLowerCase() === 'image', imgBild = t.tagName === 'IMG'; if (!svgBild && !imgBild) return;
+  const attr = svgBild ? 'href' : 'src'; const url = t.getAttribute(attr) || '';
+  if (!/\/flaggen\/[a-z0-9-]+\.svg/i.test(url)) return;
+  t.dataset.flaggeFehlt = url.split('/').pop(); t.setAttribute(attr, LERN_FLAGGE_PLATZ); t.classList.add('lr-flagge-platz');
+}, true);
 // Zustand eines Flugs/Landes (§4): golden · gerade dran · geschafft · „Kann er“ · im Plan · Zusatz · offen
 function lernRkZustand(f, nst) {
   if (!f) return 'ohne';
@@ -4356,7 +4382,7 @@ function lernJwSprueche(daten, anlass, heute) {
 const lernJwSchl = (kindId) => `lern.jw.${kindId}`;
 function lernJwStand(kindId) { try { const x = JSON.parse(localStorage.getItem(lernJwSchl(kindId)) || 'null'); if (x && typeof x === 'object') return { sack: {}, letzte: [], ...x }; } catch { /* neu */ } return { sack: {}, letzte: [] }; }
 function lernJwSpeichern(kindId, st) { try { localStorage.setItem(lernJwSchl(kindId), JSON.stringify(st)); } catch { /* ohne Speicher: Abwechslung startet neu */ } }
-const lernJwHeute = (kindId) => { try { return lernHeuteTag(kindId); } catch { return new Date().toISOString().slice(0, 10); } };
+const lernJwHeute = (kindId) => { try { return lernHeuteTag(kindId); } catch { return lernGeraetTag(); } }; // App-13: Ortszeit statt UTC
 // Spruch ziehen (ohne Daten: null). zufall für Tests austauschbar.
 function lernJwZiehen(kindId, anlass, { daten = lernJwDaten, heute = lernJwHeute(kindId), zufall = Math.random } = {}) {
   const kand = lernJwSprueche(daten, anlass, heute); if (!kand.length) return null;
@@ -7474,7 +7500,8 @@ async function lernWwHolen(kindId, { tage = 14, erledigt = false } = {}) {
 const LERN_WW_GRUND = { vorzeichen: 'Vorzeichen', komma: 'Komma verrutscht', vertauscht: 'vertauscht', gerundet: 'gerundet', falsche_einheit: 'Einheit' };
 const lernWwArt = (x) => (!x.fehlerart ? 'nicht erkannt' : x.fehlerart.quelle === 'grund' ? LERN_WW_GRUND[x.fehlerart.grund || String(x.fehlerart.schluessel || '').replace(/^g:/, '')] || x.fehlerart.text || 'nicht erkannt'
   : x.fehlerart.text || 'nicht erkannt');
-const lernWwDatum = (x) => { const t = x.tag || String(x.am || '').slice(0, 10); const m = t.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${Number(m[3])}.${Number(m[2])}.` : ''; };
+// App-13: Ortszeit statt UTC-Datum
+const lernWwDatum = (x) => { const t = x.tag || lernOrtTag(x.am || ''); const m = t.match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${Number(m[3])}.${Number(m[2])}.` : ''; };
 const lernWwWochentag = (t) => { const d = new Date(t + 'T12:00:00'); return isNaN(d) ? '' : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'][d.getDay()]; };
 // Schlüssel und Name eines Themas; ohne thema_id (Einheit ohne Thema) → „Ohne Thema“
 const lernWwTk = (id) => (id === undefined || id === null ? 'ohne' : String(id));

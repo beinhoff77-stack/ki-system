@@ -343,7 +343,8 @@ const SCHLEIFE_KL = (gold) => `<svg class="k-schleife" viewBox="0 0 40 20" aria-
 // ---------- Datum ----------
 const WT = ['SO', 'MO', 'DI', 'MI', 'DO', 'FR', 'SA'];
 const MON = ['JANUAR', 'FEBRUAR', 'MÄRZ', 'APRIL', 'MAI', 'JUNI', 'JULI', 'AUGUST', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DEZEMBER'];
-const tagDatum = (iso) => { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : new Date(); };
+// App-13: Tag in Ortszeit – reine Tage bleiben, Zeitpunkte (eingelöst am …) in die Zeitzone des Geräts umgerechnet (vorher: UTC-Datum abgeschnitten)
+const tagDatum = (iso) => { const m = lernOrtTag(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : new Date(); };
 const datumOben = (iso) => { const d = tagDatum(iso); return `${WT[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}`; };
 const datumKurz = (iso) => { const d = tagDatum(iso); return `${d.getDate()}.${d.getMonth() + 1}.`; };
 const zeitpunkt = (iso) => { if (!iso) return ''; const d = new Date(iso); if (Number.isNaN(d.getTime())) return ''; return `${d.getDate()}.${d.getMonth() + 1}. um ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} Uhr`; };

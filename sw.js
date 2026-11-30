@@ -32,14 +32,24 @@ self.addEventListener('fetch', (e) => {
     })));
     return;
   }
+  // App-13 (Befund Flaggen als „?“): Flaggen (karte/flaggen/*.svg) ändern sich nicht – CACHE ZUERST. Beim Zoomen/Neuzeichnen entstehen die Pin-Bilder neu;
+  // mit „Netz zuerst“ ging jedes davon als bedingte Anfrage ans Netz, und eine Fehlantwort (429/503/Abbruch) ersetzte das schon geladene Bild.
+  const flagge = karte && url.pathname.startsWith(new URL('karte/flaggen/', self.registration.scope).pathname);
+  if (flagge) {
+    e.respondWith(caches.open(CACHE).then(async (c) => { const treffer = await c.match(e.request); if (treffer) return treffer;
+      const r = await fetch(e.request).catch(() => Response.error());
+      if (r.ok) { const kopie = r.clone(); e.waitUntil(c.put(e.request, kopie)); }
+      return r; }));
+    return;
+  }
   // Netz zuerst, bei Ausfall aus dem Cache (so kommen neue Versionen sofort an).
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }).then(async (r) => {
       if (r.ok) { const kopie = r.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, kopie))); return r; }
-      // RU-App (Werkstatt 1093): nur daten/ – vorübergehender Serverfehler (5xx) → gespeicherte Fassung, falls da; Datei entfernt (404/410) → Eintrag löschen.
-      // Alle anderen Antworten (übrige 4xx, Hülle, karte/) gehen unverändert durch wie vor 0.96.0.
-      if (daten && r.status >= 500) return (await (await caches.open(CACHE)).match(e.request)) || r;
-      if (daten && (r.status === 404 || r.status === 410)) await (await caches.open(CACHE)).delete(e.request);
+      // RU-App (Werkstatt 1093): daten/ – Datei entfernt (404/410) → Eintrag löschen. App-13: karte/ und daten/ – jede andere Fehlantwort (429, 5xx, übrige 4xx)
+      // → gespeicherte Fassung, falls da (vorher gingen 4xx und bei karte/ auch 5xx unverändert durch). Hülle wie bisher.
+      if ((karte || daten) && (r.status === 404 || r.status === 410)) { if (daten) await (await caches.open(CACHE)).delete(e.request); return r; }
+      if (karte || daten) return (await (await caches.open(CACHE)).match(e.request)) || r;
       return r;
     }).catch(async () => {
       const cache = await caches.open(CACHE);

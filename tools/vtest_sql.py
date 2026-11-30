@@ -1,0 +1,535 @@
+#!/usr/bin/env python3
+"""W1 – Einspiel-Pakete „Verstehen in Tests“ (inhalte/mathe-profi/vtest-1/plan.md; Server: inhalte/plan/neuer-stil/server-schritt.md).
+
+Aufruf:  python3 -I tools/vtest_sql.py --runde 1a                -> Übersicht (prüft alles wie tools/vtest_pruefen.py, schreibt nichts)
+         python3 -I tools/vtest_sql.py --runde 1a --sql           -> Einspiel-Paket (ein Aufruf, eine Transaktion) nach stdout (--probe: Probelauf)
+         python3 -I tools/vtest_sql.py --welle 1                  -> Übersicht Welle 1 (fünf Einheiten aus den Runden 1a, 1b, 2 – WELLEN unten)
+         python3 -I tools/vtest_sql.py --welle 1 --pakete         -> schreibt tools/tests/aus/vtest_w1_{probe,einspielen}.sql und vtest_w1_ueberschlag_{probe,einspielen}.sql
+         (--pakete --pruefen: schreibt nichts, Rückgabe 1, wenn die Dateien nicht dem Stand entsprechen; --runde R --pakete: vtest<R>_*.sql)
+         Testumgebung: --auswahl/--ordner/--plan/--themen/--themenliste wie bei tools/vtest_pruefen.py
+NICHT AUSFÜHREN ohne den ausdrücklichen Satz des Nutzers. Ändert nichts an App-Code, Lernständen, Bestandsaufgaben oder Quelldateien.
+
+Was ein Paket tut – je VERSTEHENS-LERNZIEL (eine „Gruppe“, nur ganz oder gar nicht):
+  die neue Verstehens-Test-Aufgabe und die neuen Korrektur- und Sicherungs-Aufgaben über schule.aufgaben_einfuegen einfügen (pool, typ, form, stufe, zaehlt = ja),
+  Regel und Fehlbilder in schule.aufgabe_regel / aufgabe_fehlbild, je Aufgabe ein Kennzeichen in schule.aufgabe_vtest (VTEST-S): Kennung, bei der Test-Aufgabe
+  ersetzt_test = die alte Rechen-Testaufgabe dieses Lernziels, schema = die eine Schema-Aufgabe des Lernziels (zählt nicht als Verstehen).
+  KEINE Sperre, KEIN Statuswechsel, keine Änderung an Bestandsaufgaben oder Einheiten (Urteil 1231): Im bisherigen Modus (Schalter verstehen_test_an = 0,
+  bei 2 für alle Nicht-Testkinder) blenden test_starten_intern/nachtest_* die gekennzeichneten Aufgaben aus – die alte Rechen-Testaufgabe bleibt die gewählte;
+  nur im Verstehens-Modus ersetzt die neue Test-Aufgabe die alte. Darum Voraussetzung: VTEST-S eingespielt (sonst Abbruch).
+  Platz (reihenfolge): test max_r + 80000 + 1000·Block + Nr.; korrektur, sicherung −100000 + 1000·Block + laufende Nr. (NEGATIV = im Verstehens-Modus vor dem Bestand).
+Zustände je Gruppe: neu (keine der neuen Aufgaben da) | fertig (alle da und gleich dem Soll in allen Feldern, Regel, Fehlbildern, Kennzeichen) | sonst Abbruch.
+"""
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WURZEL / 'tools'))
+sys.path.insert(0, str(WURZEL / 'tools/tests'))
+import vtest_pruefen as P  # noqa: E402
+import regelbezug_sql as R  # noqa: E402
+import vtest_s_einspielen as VS  # noqa: E402
+
+AUS = WURZEL / 'tools/tests/aus'
+BLOCK_TEST = 80000
+BLOCK_VORN = -100000
+TRIGGER_SOLL = ('einheit:einheit_schutz', 'aufgabe:aufgabe_schutz', 'aufgabe:aufgabe_bedingung_schutz', 'aufgabe_regel:aufgabe_regel_schutz', 'aufgabe_fehlbild:aufgabe_fehlbild_schutz')
+# Welle 1 (Auftrag VTEST-S2): (Runde, nur diese Einheiten; None = alle der Runde)
+WELLEN = {'1': [('1a', None), ('1b', ['gleichungen.bruch']), ('2', ['zahlen.natuerlich', 'terme.umformen'])]}
+WELLE_SOLL = {'1': dict(einheiten=[1, 3, 20, 41, 44], aufgaben=125)}
+# Schema-Aufgabe je Lernziel, wo die JSON-Dateien das Feld `schema` (noch) nicht tragen – aus den Berichten der Schreiber (letzter Stand).
+# Trägt eine Datei das Feld, gilt es; ein Widerspruch zu dieser Liste ist ein Fehler.
+SCHEMA_BERICHT = {
+    'VT1B': {'VT1B-023', 'VT1B-031', 'VT1B-033', 'VT1B-041'},                       # vtest-1b/korrektur-nach-gegenpruefung-3.md (gleichungen.bruch)
+    'VT2': {'VT2-030', 'VT2-035', 'VT2-043', 'VT2-087', 'VT2-092', 'VT2-095', 'VT2-102', 'VT2-106', 'VT2-111', 'VT2-116'},  # vtest-2/korrektur-nach-gegenpruefung-3.md
+}
+# Regel rr.ueberschlag (neu, Vorschlag vtest-1a/korrektur-nach-gegenpruefung-3.md): Zuordnung in einem eigenen kleinen Paket nach den Aufgaben
+UEBERSCHLAG = ('rr.ueberschlag', ['VT1A-046', 'VT1A-047', 'VT1A-048', 'VT1A-049', 'VT1A-050'])
+
+
+def md5(s):
+    return hashlib.md5(s.encode('utf-8')).hexdigest()
+
+
+def vtest_s_md5():
+    """Funktionstexte nach VTEST-S (Voraussetzung jedes Aufgaben-Pakets)."""
+    return {sig: md5(neu()) for sig, _, _, _, neu in VS.GEAENDERT}
+
+
+def schema_von(x, k):
+    w = x.get('schema')
+    liste = SCHEMA_BERICHT.get(k['kuerzel'])
+    if w is not None:
+        if w not in ('ja', 'nein'): raise SystemExit(f'{x["kennung"]}: schema „{w}“ (erlaubt ja/nein)')
+        if liste is not None and (w == 'ja') != (x['kennung'] in liste): raise SystemExit(f'{x["kennung"]}: schema {w} widerspricht der Berichtsliste in tools/vtest_sql.py')
+        return w == 'ja'
+    return liste is not None and x['kennung'] in liste
+
+
+def daten(k, nur=None):
+    """Gruppen (je Verstehens-Lernziel) mit allem, was das SQL braucht. Bricht ab, wenn die Prüfung (W2) Fehler meldet. nur: nur diese Einheiten."""
+    fehler, _, je, ein = P.runde_pruefen(k)
+    if fehler:
+        raise SystemExit('ABBRUCH (Prüfung wie tools/vtest_pruefen.py):\n  ' + '\n  '.join(fehler[:60]) + (f'\n  … ({len(fehler)} Fehler)' if len(fehler) > 60 else ''))
+    if not 1 <= k['block'] <= 9: raise SystemExit('block 1..9 (Platzschema)')
+    if nur is not None and set(nur) - set(ein): raise SystemExit(f'Einheiten {sorted(set(nur) - set(ein))} nicht in Runde {k["runde"]}')
+    gruppen = []
+    for s in sorted(ein, key=lambda s: k['plan'][s]['id']):
+        if nur is not None and s not in nur: continue
+        pe = k['plan'][s]
+        e = pe['id']
+        gi, j = 0, 0
+        for l in pe['lz']:
+            if l not in ein[s]['verstehen']: continue
+            gi += 1
+            alt = k['alt_test'][(s, l)]
+            xs = je[(s, l)]
+            items = []
+            for pool in P.POOLS:
+                for x in (x for x in xs if x['pool'] == pool):
+                    row = P.zeile(x)
+                    if pool == 'test': r = pe['max_r'] + BLOCK_TEST + 1000 * k['block'] + gi
+                    else:
+                        j += 1
+                        if j >= 1000: raise SystemExit(f'{s}: mehr als 999 Korrektur-/Sicherungs-Aufgaben')
+                        r = BLOCK_VORN + 1000 * k['block'] + j
+                    row['r'] = r
+                    fb, weg = R.fehlbilder(x, row)
+                    assert not weg and len(fb) == len(x.get('fehlbilder') or []), (x['kennung'], weg)
+                    sch = schema_von(x, k)
+                    spaeter = UEBERSCHLAG[0] if x['kennung'] in UEBERSCHLAG[1] and not x.get('regel') else None
+                    items.append(dict(k=x['kennung'], pool=pool, row=row, nr=r, nf=row['f'], na=row.get('a'), regel=x.get('regel'), fb=fb, schema=sch, spaeter=spaeter))
+            n_sch = sum(1 for it in items if it['schema'])
+            if n_sch > 1: raise SystemExit(f'{s}/{l}: {n_sch} Schema-Aufgaben (höchstens eine)')
+            if any(it['schema'] and it['pool'] == 'test' for it in items): raise SystemExit(f'{s}/{l}: die Test-Aufgabe ist als Schema gekennzeichnet')
+            gruppen.append(dict(gk=f'{k["kuerzel"]}:{e}:{l}', e=e, s=s, l=l, af=alt['f'], aa=alt.get('a'), ao=alt['o'], items=items, block=k['block']))
+    return gruppen
+
+
+def q(s):
+    return 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
+
+
+def j(x):
+    s = json.dumps(x, ensure_ascii=False)
+    assert '$vtj$' not in s
+    return f'$vtj${s}$vtj$::jsonb'
+
+
+def jn(x):
+    return 'null::jsonb' if x is None else j(x)
+
+
+SOLL_VGL = """(neu.einheit_id, neu.freigegeben, neu.pool, neu.variante_gruppe, neu.antworttyp, neu.loesung, neu.reihenfolge, neu.frage, neu.antworten, neu.stufe, neu.typ, neu.form, neu.zaehlt,
+          neu.teilfaehigkeit, neu.tipp, neu.loesungsweg, neu.expedition_id, neu.teil, neu.art, neu.punkte_max, neu.thema_id)
+         is distinct from (@.e, true, @.pool, @.l, @.nrow->>'y', @.nrow->'o', @.nr, @.nf, @.na, (@.nrow->>'s')::smallint, @.nrow->>'g', @.nrow->>'form', @.nrow->>'zaehlt',
+          @.nrow->>'t', @.nrow->>'h', @.nrow->>'w', null::bigint, null::text, case @.pool when 'test' then 'blocktest' else 'nachtest' end, 1, (select ei.thema_id from schule.einheit ei where ei.id = @.e))"""
+
+
+def SOLL(var):
+    return SOLL_VGL.replace('@', var)
+
+
+FB_VGL = """(select r.regel from schule.aufgabe_regel r where r.aufgabe_id = neu.id) is distinct from @.regel
+           and ((select r.regel from schule.aufgabe_regel r where r.aufgabe_id = neu.id) is distinct from @.regel_spaeter or @.regel is not null)
+         or (select count(*) from schule.aufgabe_fehlbild x where x.aufgabe_id = neu.id) <> jsonb_array_length(@.fb)
+         or exists (select 1 from jsonb_array_elements(@.fb) y where not exists (select 1 from schule.aufgabe_fehlbild x where x.aufgabe_id = neu.id and x.nr = (y->>'nr')::smallint
+              and (x.art, x.luecke, x.wert, x.beschreibung, x.fehlbild, x.regel) is not distinct from (y->>'art', (y->>'luecke')::smallint, y->>'wert', y->>'text', y->>'fehlbild', y->>'regel')))"""
+
+
+
+
+def paket(k, gruppen, probe=False, kz=None, titel=None, soll=None, quelle=None):
+    """kz: Kürzel in den Meldungen (Vorgabe: Kürzel der Runde); soll: feste Zählprüfung {aufgaben, fehlbilder, regeln, schema}; quelle: Inhalts-Commit (Kopfzeile)."""
+    gw, nw = [], []
+    for g in gruppen:
+        gw.append(f"    ({q(g['gk'])}, {g['e']}, {q(g['l'])}, {j(g['af'])}, {jn(g['aa'])}, {j(g['ao'])}, {len(g['items'])})")
+        for it in g['items']:
+            nw.append(f"    ({q(it['k'])}, {q(g['gk'])}, {g['e']}, {q(g['l'])}, {q(it['pool'])}, {j(it['row'])}, {it['nr']}, {j(it['nf'])}, {jn(it['na'])}, {q(it['regel'])}, {j(it['fb'])}, "
+                      f"{'true' if it['schema'] else 'false'}, {q(it['spaeter'])})")
+    n_g = len(gruppen)
+    n_i = sum(len(g['items']) for g in gruppen)
+    n_fb = sum(len(it['fb']) for g in gruppen for it in g['items'])
+    n_rg = sum(1 for g in gruppen for it in g['items'] if it['regel'])
+    n_sch = sum(1 for g in gruppen for it in g['items'] if it['schema'])
+    if soll is not None:
+        assert (n_i, n_fb, n_rg, n_sch) == (soll['aufgaben'], soll['fehlbilder'], soll['regeln'], soll['schema']), ((n_i, n_fb, n_rg, n_sch), soll)
+    ein = sorted({g['e'] for g in gruppen})
+    kz = kz or k['kuerzel']
+    modus = 'PROBELAUF (rollt am Ende ALLES zurück)' if probe else 'Einspielen'
+    ende = ("  raise exception '%', v_kurz || ' | PROBELAUF bestanden, ALLES zurückgerollt (nichts eingespielt) | Einzelheiten: ' || v_bericht::text;\n" if probe
+            else "  raise notice '%', v_kurz || ' | eingespielt | Einzelheiten: ' || v_bericht::text;\n")
+    trg_soll = ', '.join(f"'{t}'" for t in TRIGGER_SOLL)
+    vs = vtest_s_md5()
+    vs_pruef = '\n     or '.join(f"md5((select prosrc from pg_proc where oid = to_regprocedure({q(f)}))) is distinct from '{m}'" for f, m in sorted(vs.items()))
+    herkunft = titel or (k['ordner'].relative_to(WURZEL).as_posix() if k['ordner'].is_relative_to(WURZEL) else k['ordner'].name)
+    neu_ids = "(select n.neu_id from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu')"
+    return f"""-- {kz} „Verstehen in Tests“ ({modus}): {n_g} Verstehens-Lernziele, {n_i} neue Aufgaben, {n_rg} Regeln, {n_fb} Fehlbilder, {n_sch} Schema-Kennzeichen, Einheiten {', '.join(map(str, ein))}.
+-- Erzeugt mit tools/vtest_sql.py aus {herkunft}{f' (Inhalts-Commit {quelle})' if quelle else ''}. NICHT ohne den Satz des Nutzers ausführen.
+-- VORAUSSETZUNG: VTEST-S (supabase/migrations/20261212_vtest_s.sql) eingespielt – Tabelle schule.aufgabe_vtest und die fünf Funktionstexte exakt im neuen Stand; sonst Abbruch.
+-- KEINE Sperre, kein Statuswechsel, keine Änderung an Bestandsaufgaben oder Einheiten: nur INSERT in aufgabe, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest.
+-- Im bisherigen Modus (Schalter verstehen_test_an 0, bei 2 alle Nicht-Testkinder) bleiben die neuen Aufgaben unsichtbar; nur im Verstehens-Modus ersetzt die neue
+-- Test-Aufgabe die alte (aufgabe_vtest.ersetzt_test). Keine Lernpause nötig (laufende Testsitzungen haben ihre Aufgaben fest in testsitzung.aufgaben).
+-- Ein Aufruf, eine Transaktion, kein BEGIN/COMMIT. Jede Abweichung = Abbruch, ALLES zurück. Wiederholbar: ein zweiter Lauf erkennt „fertig“ (voller Sollvergleich) und schreibt nichts.
+-- Prüfungen: feste Zählung (Aufgaben, Fehlbilder, Regeln, Schema-Kennzeichen gesamt), Antwortprobe aller Soll- und Fehlantworten, je Gruppe genau ein Kennzeichen mit
+-- ersetzt_test = die alte Test-Aufgabe, Zahl freigegebener Aufgaben je Einheit/Lernziel/Vorrat genau um das Soll, neue Korrektur/Sicherung vorn in der Zugreihenfolge,
+-- Lernkarten-Regeln gleich, Trigger-Satz gleich (feste Soll-Liste), Fingerabdruck aller übrigen Zeilen von aufgabe/einheit/aufgabe_regel/aufgabe_fehlbild/aufgabe_vtest gleich,
+-- Schreib-Prüfung (xmin) über alle Tabellen des Schemas schule AUSSER versuch (dort weder Sperre noch Zugriff).
+select set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
+do $vt$
+declare z record; z2 record; neu schule.aufgabe; fehler text[] := '{{}}';
+  n_alt int; n_neu int; cnt bigint; id1 bigint; f jsonb; v jsonb; b jsonb;
+  n_grp_neu int := 0; n_grp_fertig int := 0; n_ins int := 0; n_regel_neu int := 0; n_fb_neu int := 0; n_vt_neu int := 0; n_soll_ok int := 0; n_fb_ok int := 0;
+  tr record; kk record; trg text; trg_vor text; trg_nach text; wert text; fn text; fp_vor text[]; fp_nach text[]; erw jsonb; audit jsonb := '{{}}'; tab text;
+  v_bericht jsonb; v_kurz text; xid_ xid := pg_current_xact_id()::xid;
+begin
+  -- 0. Voraussetzungen (RB-S, FT-S, VTEST-S, Karten-Funktionen, keine Prüfbedingung auf reihenfolge)
+  if to_regclass('schule.aufgabe_fehlbild') is null or to_regclass('schule.aufgabe_regel') is null
+     or to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)') is null or to_regprocedure('schule.fehlbild_probeantwort(schule.aufgabe, text, integer, text)') is null
+     or to_regprocedure('schule.aufgaben_einfuegen(bigint, jsonb)') is null or to_regprocedure('schule.antwort_bewerten(schule.aufgabe, jsonb)') is null then
+    raise exception '{kz} ABBRUCH: erst RB-S und FT-S einspielen'; end if;
+  if (select count(*) from pg_attribute where attrelid = 'schule.aufgabe'::regclass and attname in ('form', 'zaehlt', 'freigegeben', 'typ', 'expedition_id', 'teil') and not attisdropped) <> 6
+     or position('x->>''form''' in pg_get_functiondef('schule.aufgaben_einfuegen(bigint, jsonb)'::regprocedure)) = 0 then
+    raise exception '{kz} ABBRUCH: erst FT-S einspielen (Spalten form/zaehlt, aufgaben_einfuegen)'; end if;
+  foreach fn in array array['karte_ziel', 'karte_typen_noetig', 'karte_schwer_noetig', 'karte_anwenden_noetig'] loop
+    if to_regprocedure('schule.' || fn || '(bigint, text)') is null then raise exception '{kz} ABBRUCH: schule.%(bigint, text) fehlt', fn; end if;
+  end loop;
+  if to_regclass('schule.aufgabe_vtest') is null then raise exception '{kz} ABBRUCH: erst VTEST-S einspielen (Tabelle schule.aufgabe_vtest fehlt)'; end if;
+  if {VS.TABELLE_SIG_SQL} is distinct from {q(VS.TABELLE_SIG)}
+     or {vs_pruef} then
+    raise exception '{kz} ABBRUCH: erst VTEST-S einspielen (Tabelle schule.aufgabe_vtest und test_starten_intern, nachtest_auswahl, nachtest_stand, etappen_stand, karte_landet exakt im neuen Stand)'; end if;
+  if exists (select 1 from pg_constraint c where c.conrelid = 'schule.aufgabe'::regclass and c.contype = 'c' and pg_get_constraintdef(c.oid) ~ 'reihenfolge') then
+    raise exception '{kz} ABBRUCH: eine Prüfbedingung auf schule.aufgabe.reihenfolge (z. B. > 0) – die negativen Plätze der Korrektur-/Sicherungs-Aufgaben sind dann nicht möglich (plan.md)'; end if;
+  create temp table vt_g on commit drop as
+    select x.*, null::bigint alt_id, null::text zustand from (values
+{(',' + chr(10)).join(gw)}
+  ) x(gk, e, l, af, aa, ao, n_soll);
+  create temp table vt_n on commit drop as
+    select x.*, null::bigint neu_id from (values
+{(',' + chr(10)).join(nw)}
+  ) x(k, gk, e, l, pool, nrow, nr, nf, na, regel, fb, schema, regel_spaeter);
+  -- 1. Erkennen und Zustand je Gruppe
+  for z in select * from vt_g order by gk collate "C" loop
+    if (select ei.status from schule.einheit ei where ei.id = z.e) is distinct from 'freigegeben' then
+      fehler := fehler || format('%s: Einheit %s ist nicht freigegeben (oder fehlt)', z.gk, z.e); continue; end if;
+    select count(*), min(x.id) into n_alt, id1 from schule.aufgabe x
+     where x.einheit_id = z.e and x.pool = 'test' and x.variante_gruppe is not distinct from z.l
+       and x.frage is not distinct from z.af and x.antworten is not distinct from z.aa and x.loesung is not distinct from z.ao
+       and not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = x.id);
+    if n_alt <> 1 then fehler := fehler || format('%s: alte Test-Aufgabe %s-mal gefunden (erwartet genau 1; Lernkarte, Frage, Antworten, Lösung wie inhalte/themen)', z.gk, n_alt); continue; end if;
+    update vt_g set alt_id = id1 where gk = z.gk;
+    select count(*) into n_neu from vt_n n where n.gk = z.gk and exists (select 1 from schule.aufgabe x where x.einheit_id = n.e and x.frage is not distinct from n.nf and x.antworten is not distinct from n.na);
+    if n_neu = 0 then
+      if exists (select 1 from schule.aufgabe x join vt_n n on n.gk = z.gk and x.einheit_id = n.e and x.reihenfolge = n.nr) then
+        fehler := fehler || format('%s: ein Platz (reihenfolge) des Pakets ist in Einheit %s schon belegt', z.gk, z.e); continue; end if;
+      if exists (select 1 from schule.aufgabe_vtest k join vt_n n on n.gk = z.gk and n.k = k.kennung) then
+        fehler := fehler || format('%s: eine Kennung des Pakets ist in schule.aufgabe_vtest schon vergeben', z.gk); continue; end if;
+      update vt_g set zustand = 'neu' where gk = z.gk;
+    elsif n_neu = z.n_soll then
+      for z2 in select * from vt_n where gk = z.gk order by nr loop
+        select count(*) into cnt from schule.aufgabe x where x.einheit_id = z2.e and x.frage is not distinct from z2.nf and x.antworten is not distinct from z2.na;
+        select * into neu from schule.aufgabe x where x.einheit_id = z2.e and x.frage is not distinct from z2.nf and x.antworten is not distinct from z2.na order by x.id limit 1;
+        if cnt <> 1 or {SOLL('z2')} then
+          fehler := fehler || format('%s: neue Aufgabe %s steht schon da, weicht aber vom Soll ab (alle Felder nullsicher verglichen)', z2.k, neu.id); continue; end if;
+        if {FB_VGL.replace('@', 'z2')} then
+          fehler := fehler || format('%s: neue Aufgabe %s hat andere Regel/Fehlbilder als das Soll', z2.k, neu.id); continue; end if;
+        if (select row(k.kennung, k.ersetzt_test, k.schema)::text from schule.aufgabe_vtest k where k.aufgabe_id = neu.id)
+           is distinct from row(z2.k, case when z2.pool = 'test' then id1 end, z2.schema)::text then
+          fehler := fehler || format('%s: Kennzeichen der neuen Aufgabe %s fehlt oder weicht ab', z2.k, neu.id); continue; end if;
+        update vt_n set neu_id = neu.id where k = z2.k;
+      end loop;
+      update vt_g set zustand = 'fertig' where gk = z.gk;
+    else
+      fehler := fehler || format('%s: %s von %s neuen Aufgaben stehen schon da – Zwischenstand, nicht von diesem Paket', z.gk, n_neu, z.n_soll);
+    end if;
+  end loop;
+  if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler[1:40], ' | '); end if;
+  select count(*) into n_grp_neu from vt_g where zustand = 'neu';
+  select count(*) into n_grp_fertig from vt_g where zustand = 'fertig';
+  -- 2. Vorher-Stand
+  create temp table vt_e on commit drop as select distinct e id from vt_g where zustand = 'neu';
+  create temp table vt_c on commit drop as select x.einheit_id e, x.variante_gruppe l, x.pool, count(*) filter (where x.freigegeben) vor, null::bigint nach
+    from schule.aufgabe x where x.einheit_id in (select id from vt_e) group by 1, 2, 3;
+  create temp table vt_k on commit drop as select distinct e, l, null::text karte_vor, null::text karte_nach from vt_g where zustand = 'neu';
+  for kk in select * from vt_k loop
+    wert := '';
+    foreach fn in array array['karte_ziel', 'karte_typen_noetig', 'karte_schwer_noetig', 'karte_anwenden_noetig'] loop
+      execute format('select coalesce(schule.%I($1, $2)::text, ''-'')', fn) into trg using kk.e, kk.l; wert := wert || fn || '=' || trg || ';';
+    end loop;
+    update vt_k set karte_vor = wert where e = kk.e and l = kk.l;
+  end loop;
+  select coalesce(string_agg(cl.relname || ':' || g.tgname || ':' || md5(pg_get_triggerdef(g.oid)) || ':' || md5(p.prosrc), ',' order by cl.relname collate "C", g.tgname collate "C"), '') into trg_vor
+    from pg_trigger g join pg_class cl on cl.oid = g.tgrelid join pg_proc p on p.oid = g.tgfoid
+   where not g.tgisinternal and cl.relnamespace = 'schule'::regnamespace and cl.relname in ('einheit', 'aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_vtest');
+  for tr in select cl.relname, tg.tgname, p.proname, p.prosrc from pg_trigger tg join pg_class cl on cl.oid = tg.tgrelid join pg_proc p on p.oid = tg.tgfoid
+            where not tg.tgisinternal and cl.relnamespace = 'schule'::regnamespace and cl.relname in ('einheit', 'aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_vtest') loop
+    if tr.prosrc ~* '(insert\\s+into|delete\\s+from|update\\s+[a-z_.]+\\s+set|pg_notify|net\\.http|http_|dblink|truncate)' then
+      fehler := fehler || format('Trigger %s.%s (Funktion %s) schreibt oder meldet vielleicht – von Hand prüfen', tr.relname, tr.tgname, tr.proname); end if;
+  end loop;
+  if exists (select 1 from (select (cl.relname || ':' || g.tgname) collate "C" as n from pg_trigger g join pg_class cl on cl.oid = g.tgrelid
+                             where not g.tgisinternal and cl.relnamespace = 'schule'::regnamespace and cl.relname in ('einheit', 'aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_vtest')) ist
+              full join (select unnest(array[{trg_soll}]) collate "C" as n) soll on ist.n = soll.n where ist.n is null or soll.n is null) then
+    fehler := fehler || format('Trigger auf einheit/aufgabe/aufgabe_regel/aufgabe_fehlbild/aufgabe_vtest weichen von der festen Soll-Liste ab (erwartet {", ".join(TRIGGER_SOLL)}); gefunden: %s',
+      coalesce((select string_agg(cl.relname || ':' || g.tgname, ', ' order by cl.relname collate "C", g.tgname collate "C") from pg_trigger g join pg_class cl on cl.oid = g.tgrelid
+       where not g.tgisinternal and cl.relnamespace = 'schule'::regnamespace and cl.relname in ('einheit', 'aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_vtest')), '(keine)')); end if;
+  if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler[1:40], ' | '); end if;
+  fp_vor := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x)];
+  -- 3. Neue Aufgaben einfügen (je Aufgabe einzeln: genau 1), Werte prüfen, Regel, Fehlbilder, Kennzeichen schreiben
+  for z2 in select n.*, g.alt_id from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu' order by n.gk collate "C", n.nr loop
+    cnt := schule.aufgaben_einfuegen(z2.e, jsonb_build_array(z2.nrow));
+    if cnt <> 1 then fehler := fehler || format('%s: %s statt 1 Aufgabe eingefügt (gleiche Frage/Antworten schon in der Einheit?)', z2.k, cnt); continue; end if;
+    select * into neu from schule.aufgabe x where x.einheit_id = z2.e and x.frage is not distinct from z2.nf and x.antworten is not distinct from z2.na;
+    update vt_n set neu_id = neu.id where k = z2.k;
+    n_ins := n_ins + 1;
+    if neu.id is null or {SOLL('z2')} then
+      fehler := fehler || format('%s: eingefügte Aufgabe %s hat nicht die Werte des Pakets', z2.k, neu.id); continue; end if;
+    if z2.regel is not null then
+      insert into schule.aufgabe_regel (aufgabe_id, regel) values (neu.id, z2.regel) on conflict do nothing;
+      get diagnostics cnt = row_count; n_regel_neu := n_regel_neu + cnt;
+    end if;
+    for f in select * from jsonb_array_elements(z2.fb) loop
+      insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung, fehlbild, regel)
+      values (neu.id, (f->>'nr')::smallint, f->>'art', (f->>'luecke')::smallint, f->>'wert', f->>'text', f->>'fehlbild', f->>'regel') on conflict do nothing;
+      get diagnostics cnt = row_count; n_fb_neu := n_fb_neu + cnt;
+    end loop;
+    insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values (neu.id, z2.k, case when z2.pool = 'test' then z2.alt_id end, z2.schema);
+    n_vt_neu := n_vt_neu + 1;
+  end loop;
+  if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler[1:40], ' | '); end if;
+  -- 3b. Antwortprobe (neu UND fertig): Soll-Antwort richtig, jede Fehlantwort gültig, falsch und als genau dieses Fehlbild erkannt
+  for z2 in select n.* from vt_n n join vt_g g on g.gk = n.gk where g.zustand in ('neu', 'fertig') order by n.gk collate "C", n.nr loop
+    select * into neu from schule.aufgabe where id = z2.neu_id;
+    v := case z2.nrow->>'y' when 'zahl' then jsonb_build_object('wert', replace(z2.nrow->'o'->>'wert', '.', ',')) when 'luecken' then jsonb_build_object('werte', z2.nrow->'o'->'werte')
+                  when 'auswahl' then jsonb_build_object('index', z2.nrow->'o'->'index') end;
+    b := schule.antwort_bewerten(neu, v);
+    if coalesce((b->>'format_ok')::boolean, false) and coalesce((b->>'richtig')::boolean, false) then n_soll_ok := n_soll_ok + 1;
+    else fehler := fehler || format('%s: die Soll-Antwort %s wird nicht als richtig bewertet (%s)', z2.k, v, b); end if;
+    for f in select * from jsonb_array_elements(z2.fb) loop
+      v := schule.fehlbild_probeantwort(neu, f->>'art', (f->>'luecke')::int, f->>'wert');
+      b := schule.antwort_bewerten(neu, v);
+      if not coalesce((b->>'format_ok')::boolean, false) or coalesce((b->>'richtig')::boolean, true) then
+        fehler := fehler || format('%s: Fehlbild %s – Antwort %s wird nicht als gültig und falsch bewertet (%s)', z2.k, f->>'nr', v, b); continue; end if;
+      if schule.fehlbild_finden(neu, v) is distinct from (f->>'nr')::smallint then fehler := fehler || format('%s: Fehlbild %s wird an der Antwort %s nicht wiedererkannt', z2.k, f->>'nr', v); continue; end if;
+      n_fb_ok := n_fb_ok + 1;
+    end loop;
+  end loop;
+  if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler[1:40], ' | '); end if;
+  -- 4. Nachprüfungen
+  -- 4a. feste Zählung über das ganze Paket (neu + fertig)
+  if (select count(*) from vt_n where neu_id is not null) <> {n_i} or n_soll_ok <> {n_i} or n_fb_ok <> {n_fb}
+     or (select count(*) from vt_n n join schule.aufgabe_regel r on r.aufgabe_id = n.neu_id where n.regel is not null) <> {n_rg}
+     or (select count(*) from vt_n n join schule.aufgabe_fehlbild x on x.aufgabe_id = n.neu_id) <> {n_fb}
+     or (select count(*) from vt_n n join schule.aufgabe_vtest k on k.aufgabe_id = n.neu_id) <> {n_i}
+     or (select count(*) from vt_n n join schule.aufgabe_vtest k on k.aufgabe_id = n.neu_id where k.schema) <> {n_sch} then
+    fehler := fehler || format('Zählprüfung: Aufgaben %s (Soll {n_i}), Antwortproben %s/%s (Soll {n_i}/{n_fb}); Regeln, Fehlbilder oder Kennzeichen weichen ab',
+      (select count(*) from vt_n where neu_id is not null), n_soll_ok, n_fb_ok); end if;
+  -- 4b. je Gruppe: genau ein Kennzeichen mit ersetzt_test = die alte Test-Aufgabe; neue Korrektur/Sicherung vorn in der Zugreihenfolge des Verstehens-Modus
+  for z in select * from vt_g where zustand in ('neu', 'fertig') loop
+    if (select count(*) from schule.aufgabe a join schule.aufgabe_vtest k on k.aufgabe_id = a.id where a.einheit_id = z.e and a.pool = 'test' and a.variante_gruppe = z.l
+          and a.freigegeben and k.ersetzt_test = z.alt_id) <> 1 then
+      fehler := fehler || format('%s: nicht genau eine freigegebene ersetzende Test-Aufgabe für die alte %s', z.gk, z.alt_id); end if;
+    for tab in select unnest(array['korrektur', 'sicherung']) loop
+      if (select coalesce(array_agg(x.id order by x.reihenfolge, x.id), '{{}}') from (select a.id, a.reihenfolge from schule.aufgabe a where a.einheit_id = z.e and a.pool = tab
+            and a.variante_gruppe is not distinct from z.l and a.freigegeben order by a.reihenfolge, a.id limit (select count(*) from vt_n where gk = z.gk and pool = tab)) x)
+         is distinct from (select coalesce(array_agg(n.neu_id order by n.nr), '{{}}') from vt_n n where n.gk = z.gk and n.pool = tab) then
+        fehler := fehler || format('%s: die neuen %s-Aufgaben stehen nicht vorn in der Zugreihenfolge (reihenfolge, id)', z.gk, tab); end if;
+    end loop;
+  end loop;
+  -- 4c. Zahl freigegebener Aufgaben je Einheit/Lernziel/Vorrat: genau um das Soll verändert (auch test +1: die alte bleibt)
+  insert into vt_c (e, l, pool, vor) select distinct n.e, n.l, n.pool, 0 from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu'
+    and not exists (select 1 from vt_c c where c.e = n.e and c.l is not distinct from n.l and c.pool = n.pool);
+  update vt_c c set nach = (select count(*) from schule.aufgabe x where x.einheit_id = c.e and x.variante_gruppe is not distinct from c.l and x.pool = c.pool and x.freigegeben);
+  if exists (select 1 from vt_c c where c.nach - c.vor is distinct from (select count(*) from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu' and n.e = c.e
+               and n.l is not distinct from c.l and n.pool = c.pool)) then
+    fehler := fehler || ('Zahl freigegebener Aufgaben weicht vom Soll ab: ' || (select string_agg(format('%s/%s/%s %s -> %s', e, l, pool, vor, nach), '; ') from vt_c c
+      where c.nach - c.vor is distinct from (select count(*) from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu' and n.e = c.e and n.l is not distinct from c.l and n.pool = c.pool))); end if;
+  -- 4d. Lernkarten-Regeln, Trigger, Fingerabdruck, Schreib-Prüfung
+  for kk in select * from vt_k loop
+    wert := '';
+    foreach fn in array array['karte_ziel', 'karte_typen_noetig', 'karte_schwer_noetig', 'karte_anwenden_noetig'] loop
+      execute format('select coalesce(schule.%I($1, $2)::text, ''-'')', fn) into trg using kk.e, kk.l; wert := wert || fn || '=' || trg || ';';
+    end loop;
+    update vt_k set karte_nach = wert where e = kk.e and l = kk.l;
+  end loop;
+  if exists (select 1 from vt_k where karte_vor is distinct from karte_nach) then
+    fehler := fehler || ('Lernkarten-Regeln ändern sich: ' || (select string_agg(format('%s/%s: %s -> %s', e, l, karte_vor, karte_nach), ' | ') from vt_k where karte_vor is distinct from karte_nach)); end if;
+  select coalesce(string_agg(cl.relname || ':' || g.tgname || ':' || md5(pg_get_triggerdef(g.oid)) || ':' || md5(p.prosrc), ',' order by cl.relname collate "C", g.tgname collate "C"), '') into trg_nach
+    from pg_trigger g join pg_class cl on cl.oid = g.tgrelid join pg_proc p on p.oid = g.tgfoid
+   where not g.tgisinternal and cl.relnamespace = 'schule'::regnamespace and cl.relname in ('einheit', 'aufgabe', 'aufgabe_regel', 'aufgabe_fehlbild', 'aufgabe_vtest');
+  if trg_vor is distinct from trg_nach then fehler := fehler || 'der Trigger-Satz hat sich während des Pakets verändert'::text; end if;
+  fp_nach := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x where x.id not in {neu_ids}),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x where x.aufgabe_id not in {neu_ids}),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x where x.aufgabe_id not in {neu_ids}),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x where x.aufgabe_id not in {neu_ids})];
+  if fp_vor is distinct from fp_nach then fehler := fehler || 'Fingerabdruck der übrigen Zeilen (aufgabe, einheit, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest) hat sich geändert (Bestand berührt?)'::text; end if;
+  erw := jsonb_build_object('aufgabe', n_ins, 'aufgabe_regel', n_regel_neu, 'aufgabe_fehlbild', n_fb_neu, 'aufgabe_vtest', n_vt_neu);
+  for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' and cl.relname <> 'versuch' order by 1 loop
+    execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using xid_;
+    if cnt > 0 or erw ? tab then audit := audit || jsonb_build_object(tab, cnt); end if;
+    if cnt <> coalesce((erw->>tab)::int, 0) then fehler := fehler || format('Tabelle schule.%s: %s von diesem Paket geschriebene Zeilen, erwartet %s (Nebenwirkung?)', tab, cnt, coalesce((erw->>tab)::int, 0)); end if;
+  end loop;
+  if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler[1:40], ' | '); end if;
+  v_kurz := format('{kz} BERICHT: Lernziele %s (neu %s, schon fertig %s) | Aufgaben neu %s (test %s, korrektur %s, sicherung %s), Kennzeichen %s (Schema %s) | Regeln %s, Fehlbilder %s | Einheiten %s | Bestand unverändert, nichts gesperrt',
+    (select count(*) from vt_g), n_grp_neu, n_grp_fertig, n_ins,
+    (select count(*) from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu' and n.pool = 'test'),
+    (select count(*) from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu' and n.pool = 'korrektur'),
+    (select count(*) from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu' and n.pool = 'sicherung'),
+    n_vt_neu, (select count(*) from vt_n n join vt_g g on g.gk = n.gk where g.zustand = 'neu' and n.schema),
+    n_regel_neu, n_fb_neu, (select count(*) from vt_e));
+  v_bericht := jsonb_build_object('lernziele', (select count(*) from vt_g), 'neu', n_grp_neu, 'fertig', n_grp_fertig,
+    'aufgaben_neu', n_ins, 'kennzeichen_neu', n_vt_neu, 'regeln_neu', n_regel_neu, 'fehlbilder_neu', n_fb_neu,
+    'soll_gesamt', jsonb_build_object('aufgaben', {n_i}, 'fehlbilder', {n_fb}, 'regeln', {n_rg}, 'schema', {n_sch}),
+    'alte_testaufgaben_freigegeben', (select count(*) from vt_g g join schule.aufgabe a on a.id = g.alt_id where a.freigegeben),
+    'sollantworten_richtig', n_soll_ok, 'fehlantworten_gueltig_und_falsch', n_fb_ok, 'je_lernziel_ein_ersetzendes_kennzeichen', true, 'neue_vorn_in_der_zugreihenfolge', true,
+    'lernkarten_regeln_gleich', true, 'fingerabdruck_uebriger_zeilen_gleich', true, 'vtest_s_vorhanden', true, 'trigger', trg_nach, 'schreibzeilen_je_tabelle', audit, 'fehler', 0);
+{ende}end $vt$;
+"""
+
+
+def ueberschlag_paket(gruppen, probe=False, quelle=None):
+    """Kleines Paket: Regel rr.ueberschlag den Aufgaben VT1A-046…050 zuordnen (nach dem Aufgaben-Paket; die Aufgaben über die Kennzeichen gefunden)."""
+    regel, kennungen = UEBERSCHLAG
+    its = {it['k']: (g, it) for g in gruppen for it in g['items'] if it['k'] in kennungen}
+    assert sorted(its) == sorted(kennungen) and all(it['regel'] is None and it['spaeter'] == regel for _, it in its.values())
+    werte = ', '.join(f"({q(k)}, {g['e']}, {q(g['l'])})" for k, (g, _) in sorted(its.items()))
+    n = len(kennungen)
+    kz = 'VTW1-RR'
+    modus = 'PROBELAUF (rollt am Ende ALLES zurück)' if probe else 'Einspielen'
+    ende = ("  raise exception '% | PROBELAUF bestanden, ALLES zurückgerollt (nichts eingespielt)', v_kurz;\n" if probe else "  raise notice '% | eingespielt', v_kurz;\n")
+    return f"""-- {kz} Regel {regel} für {n} Aufgaben ({modus}). Erzeugt mit tools/vtest_sql.py{f' (Inhalts-Commit {quelle})' if quelle else ''}. NICHT ohne den Satz des Nutzers ausführen.
+-- Ordnet den Aufgaben {', '.join(kennungen)} (Lernziel ueberschlag, Einheit 44) die Regel {regel} zu (schule.aufgabe_regel, nur INSERT).
+-- Text der Regel (Katalog): inhalte/plan/neuer-stil/katalog-rr-ueberschlag.json – in der Datenbank gibt es keinen Regel-Katalog (aufgabe_regel prüft nur die Schreibweise).
+-- VORAUSSETZUNG: Aufgaben-Paket vtest_w1_einspielen.sql eingespielt (die Aufgaben werden über schule.aufgabe_vtest.kennung gefunden). Zustände: alle ohne Regel -> zuordnen;
+-- alle mit genau dieser Regel -> nichts; sonst Abbruch. Ein Aufruf, eine Transaktion, kein BEGIN/COMMIT. Keine Lernpause nötig.
+select set_config('lock_timeout', '3s', true), set_config('statement_timeout', '60s', true);
+do $vtr$
+declare n_da int; n_ohne int; n_gleich int; cnt int; v_kurz text; xid_ xid := pg_current_xact_id()::xid;
+begin
+  if to_regclass('schule.aufgabe_vtest') is null or to_regclass('schule.aufgabe_regel') is null then raise exception '{kz} ABBRUCH: erst VTEST-S und RB-S einspielen'; end if;
+  create temp table vt_r on commit drop as select x.*, (select k.aufgabe_id from schule.aufgabe_vtest k join schule.aufgabe a on a.id = k.aufgabe_id
+      where k.kennung = x.k and a.einheit_id = x.e and a.variante_gruppe = x.l) id from (values {werte}) x(k, e, l);
+  select count(id), count(*) filter (where id is not null and not exists (select 1 from schule.aufgabe_regel r where r.aufgabe_id = vt_r.id)),
+         count(*) filter (where exists (select 1 from schule.aufgabe_regel r where r.aufgabe_id = vt_r.id and r.regel = {q(regel)})) into n_da, n_ohne, n_gleich from vt_r;
+  if n_da <> {n} then raise exception '{kz} ABBRUCH: % von {n} Aufgaben gefunden – erst das Aufgaben-Paket der Welle 1 einspielen', n_da; end if;
+  if n_ohne = {n} then
+    insert into schule.aufgabe_regel (aufgabe_id, regel) select id, {q(regel)} from vt_r order by id;
+    get diagnostics cnt = row_count;
+    if cnt <> {n} then raise exception '{kz} ABBRUCH: % statt {n} Zuordnungen geschrieben', cnt; end if;
+    v_kurz := format('{kz} BERICHT: {regel} %s Aufgaben zugeordnet', cnt);
+  elsif n_gleich = {n} then v_kurz := '{kz} BERICHT: schon zugeordnet, nichts geändert';
+  else raise exception '{kz} ABBRUCH: Zwischenstand (ohne Regel %, mit {regel} %, andere Regel %)', n_ohne, n_gleich, {n} - n_ohne - n_gleich; end if;
+  if (select count(*) from schule.aufgabe_regel where xmin = xid_) <> (case when n_ohne = {n} then {n} else 0 end) then raise exception '{kz} ABBRUCH: unerwartete Schreibvorgänge'; end if;
+{ende}end $vtr$;
+"""
+
+
+def quelle_commit(kontexte):
+    dateien = [str(p.relative_to(WURZEL)) for k, nur in kontexte for p in sorted(k['ordner'].glob('*.json')) if nur is None or p.stem in nur] + [str(KATALOG_QUELLE.relative_to(WURZEL))]
+    r = subprocess.run(['git', 'log', '-1', '--format=%H', '--', *dateien], cwd=WURZEL, capture_output=True, text=True)
+    return r.stdout.strip()[:12] or None
+
+
+def welle_daten(nr, argv):
+    gruppen, kontexte = [], []
+    for runde, nur in WELLEN[nr]:
+        k = P.kontext(**{**P.optionen(argv), 'runde': runde})
+        kontexte.append((k, nur))
+        gruppen += daten(k, nur)
+    soll = WELLE_SOLL[nr]
+    assert sorted({g['e'] for g in gruppen}) == soll['einheiten'], sorted({g['e'] for g in gruppen})
+    n = sum(len(g['items']) for g in gruppen)
+    assert n == soll['aufgaben'], f'Welle {nr}: {n} Aufgaben, Soll {soll["aufgaben"]}'
+    return gruppen, kontexte
+
+
+def welle_pakete(nr, gruppen, kontexte):
+    soll = dict(aufgaben=sum(len(g['items']) for g in gruppen), fehlbilder=sum(len(it['fb']) for g in gruppen for it in g['items']),
+                regeln=sum(1 for g in gruppen for it in g['items'] if it['regel']), schema=sum(1 for g in gruppen for it in g['items'] if it['schema']))
+    quelle = quelle_commit(kontexte)
+    titel = ', '.join(f"{k['ordner'].relative_to(WURZEL).as_posix()}{'' if nur is None else ' (' + ', '.join(nur) + ')'}" for k, nur in kontexte)
+    k0 = kontexte[0][0]
+    return [(f'vtest_w{nr}_probe.sql', paket(k0, gruppen, True, f'VTW{nr}', titel, soll, quelle)), (f'vtest_w{nr}_einspielen.sql', paket(k0, gruppen, False, f'VTW{nr}', titel, soll, quelle)),
+            (f'vtest_w{nr}_ueberschlag_probe.sql', ueberschlag_paket(gruppen, True, quelle)), (f'vtest_w{nr}_ueberschlag_einspielen.sql', ueberschlag_paket(gruppen, False, quelle))]
+
+
+KATALOG = WURZEL / 'inhalte/plan/neuer-stil/katalog-rr-ueberschlag.json'
+KATALOG_QUELLE = WURZEL / 'inhalte/mathe-profi/vtest-1a/korrektur-nach-gegenpruefung-3.md'
+
+
+def katalog(quelle=None):
+    """Katalogeintrag rr.ueberschlag – Titel und Kurztext wörtlich aus dem Vorschlag des Schreibers (letzter Stand)."""
+    t = KATALOG_QUELLE.read_text(encoding='utf-8')
+    blk = t[t.index('## Vorschlag für den Katalog'):]
+    assert re.search(r'- Kennung: `rr\.ueberschlag`', blk)
+    titel = re.search(r'- Titel: (.*)', blk).group(1).strip()
+    kurz = re.search(r'- Kurztext: (.*)', blk).group(1).strip()
+    d = {'stand': '2026-11-29', 'hinweis': f'Katalogeintrag für rr.ueberschlag – Titel und Kurztext wörtlich aus {KATALOG_QUELLE.relative_to(WURZEL).as_posix()}'
+         + (f' (Inhalts-Commit {quelle})' if quelle else '') + '. Erzeugt mit tools/vtest_sql.py --welle 1 --pakete. Die Datenbank hat keinen Regel-Katalog '
+         '(schule.aufgabe_regel prüft nur die Schreibweise); eingetragen wird er in inhalte/mathe-profi/regeln-uebersicht/kennungen.json (Mathe-Profi) und daraus für die App '
+         'gebaut (tools/regeln_bauen.cjs). Felder ohne Vorlage (merksatz, genau, klassen, fehlbilder) sind offen – nicht erfunden.',
+         'eintrag': {'kennung': UEBERSCHLAG[0], 'art': 'rechenregel', 'name': titel, 'kurztext': kurz, 'merksatz': None, 'genau': None, 'klassen': None,
+                     'themen': ['zahlen.rechengesetze'], 'fehlbilder': []},
+         'zuordnung': {'paket': 'tools/tests/aus/vtest_w1_ueberschlag_einspielen.sql', 'aufgaben': UEBERSCHLAG[1]}}
+    return json.dumps(d, ensure_ascii=False, indent=1) + '\n'
+
+
+def pakete(k, gruppen):
+    n = f'vtest{k["runde"]}'
+    return [(f'{n}_probe.sql', paket(k, gruppen, True)), (f'{n}_einspielen.sql', paket(k, gruppen, False))]
+
+
+def uebersicht(gruppen):
+    print(f'{len(gruppen)} Verstehens-Lernziele, {sum(len(g["items"]) for g in gruppen)} Aufgaben, {sum(len(i["fb"]) for g in gruppen for i in g["items"])} Fehlbilder, '
+          f'{sum(1 for g in gruppen for i in g["items"] if i["schema"])} Schema-Kennzeichen')
+    for g in gruppen:
+        print(f'  {g["gk"]:34} ' + '  '.join(f'{i["k"]}:{i["pool"][:4]}@{i["nr"]}{"*S" if i["schema"] else ""}' for i in g['items']))
+
+
+def schreiben(out, argv, extra=()):
+    """out: Pakete unter tools/tests/aus; extra: (Pfad, Text) weitere erzeugte Dateien (Katalog)."""
+    for pfad, t in extra:
+        if '--pruefen' in argv:
+            if not pfad.exists() or pfad.read_text(encoding='utf-8') != t: print('nicht auf dem Stand:', pfad.name, file=sys.stderr); sys.exit(1)
+        else:
+            pfad.write_text(t, encoding='utf-8'); print(f'`{pfad.relative_to(WURZEL)}` geschrieben ({len(t.encode("utf-8"))} Bytes, md5 `{md5(t)}`)')
+    for nm, t in out:
+        assert len(t.encode('utf-8')) < 3_000_000 and not re.search(r'^\s*\\', t, re.M) and not re.search(r'^\s*(begin|commit|rollback)\s*;', t, re.M | re.I), nm
+    if '--pruefen' in argv:
+        alt = [nm for nm, t in out if not (AUS / nm).exists() or (AUS / nm).read_text(encoding='utf-8') != t]
+        if alt: print('nicht auf dem Stand:', ', '.join(alt), file=sys.stderr); sys.exit(1)
+        print('OK'); return
+    print('| Datei | Bytes | md5 |\n|---|---|---|')
+    for nm, t in out:
+        (AUS / nm).write_text(t, encoding='utf-8')
+        print(f'| `tools/tests/aus/{nm}` | {len(t.encode("utf-8"))} | `{md5(t)}` |')
+
+
+def main():
+    argv = sys.argv[1:]
+    if '--welle' in argv:
+        i = argv.index('--welle')
+        nr = argv[i + 1]
+        if nr not in WELLEN: raise SystemExit(f'Welle {nr} unbekannt')
+        rest = argv[:i] + argv[i + 2:]
+        gruppen, kontexte = welle_daten(nr, rest)
+        if '--pakete' in argv: schreiben(welle_pakete(nr, gruppen, kontexte), argv, [(KATALOG, katalog(quelle_commit(kontexte)))]); return
+        print(f'Welle {nr} (Inhalts-Commit {quelle_commit(kontexte)}):'); uebersicht(gruppen); return
+    k = P.kontext(**P.optionen(argv))
+    gruppen = daten(k)
+    if not gruppen: raise SystemExit('ABBRUCH: keine Gruppe')
+    if '--sql' in argv:
+        print(paket(k, gruppen, '--probe' in argv), end=''); return
+    if '--pakete' in argv: schreiben(pakete(k, gruppen), argv); return
+    uebersicht(gruppen)
+
+
+if __name__ == '__main__':
+    main()

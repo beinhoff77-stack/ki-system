@@ -9,6 +9,7 @@ Teil 2 (nur wenn lokale Postgres-Programme da sind, z. B. /usr/lib/postgresql/16
 Aufruf: python3 -I tools/tests/regelbezug_sql_test.py   (endet mit OK; Teil 2 wird übersprungen, wenn kein Postgres da ist)
 """
 import glob
+import hashlib
 import json
 import os
 import shutil
@@ -54,6 +55,50 @@ def teil1():
     for r in ALLE:
         rc, out, err = py('tools/regelbezug_sql.py', '--runden', str(r), '--sql')
         assert rc == 0 and out.count('$rbf$') % 2 == 0 and 'do $rbnach$' in out, (r, err[-400:])
+    # Runde 14: seit 28.11. mit 640 Fehlbildern und ohne Regel eingespielt; die Regel kommt nur über rb_nachtrag_r14.sql. Das alte Paket bleibt byteidentisch.
+    z14, abw14, fehlt14, c14, weg14, _ = R.sammeln((14,))
+    assert c14['aufgaben'] == 213 and not fehlt14 and not abw14 and c14['mit_regel'] == 195 and c14['fb_uebernommen'] == 640 and not weg14, (c14, abw14, weg14)
+    assert len(z14) == 213 and sum(len(x['fb']) for x in z14) == 640 and sum(1 for x in z14 if x['regel']) == 195
+    alt14 = (WURZEL / 'tools/tests/aus/rollend14_einspielen.sql').read_bytes()
+    assert hashlib.md5(alt14).hexdigest() == 'b2d081b8da216e6d45691f55d0e73569', 'rollend14_einspielen.sql ist nicht mehr das eingespielte Paket'
+    rc, out, err = py('tools/rollend_sql.py', '--runden', '14', '--sql')
+    assert rc == 0 and out.encode('utf-8') == alt14, 'rollend_sql.py erzeugt für Runde 14 nicht mehr das eingespielte Paket (Regel darf dort nicht stehen)'
+    assert 'neue Aufgaben rollend-14: 213 Aufgaben, 0 Regeln, 640 Fehlbilder.' in out
+    # Auflage Werkstatt 1177: eine Nur-Lesen-Runde (14) zusammen mit anderen Runden bricht mit klarer Meldung ab (kein gemeinsamer schreibender Block)
+    assert R.FEHLBILD_NUR_LESEN_RUNDEN == (14, 15)   # Runde 15 seit Werkstatt 1209 nach demselben Muster wie Runde 14
+    assert R.gemischte_runden((14,)) is None and R.gemischte_runden((13,)) is None and R.gemischte_runden((12, 13)) is None
+    assert R.gemischte_runden((13, 14)) and R.gemischte_runden((1, 5, 14)) and R.gemischte_runden((14, 13))
+    assert R.gemischte_runden((15,)) is None and R.gemischte_runden((14, 15)) is None
+    assert R.gemischte_runden((13, 15)) and R.gemischte_runden((15, 1)) and R.gemischte_runden((13, 14, 15))
+    # Runde 15: Aufgaben-Paket mit Fehlbildern und ohne Regel, Regel nur über rb_nachtrag_r15.sql; vier Dateien von tools/rollend_paket_sql.py
+    z15, abw15, fehlt15, c15, weg15, _ = R.sammeln((15,))
+    assert c15['aufgaben'] == 207 and not fehlt15 and not abw15 and c15['mit_regel'] == 169 and c15['fb_uebernommen'] == 585 and not weg15, (c15, abw15, weg15)
+    assert len(z15) == 207 and sum(len(x['fb']) for x in z15) == 585 and sum(1 for x in z15 if x['regel']) == 169
+    rc, out, err = py('tools/rollend_sql.py', '--runden', '15', '--sql')
+    assert rc == 0 and 'neue Aufgaben rollend-15: 207 Aufgaben, 0 Regeln, 585 Fehlbilder.' in out, err[-300:]
+    pk15 = (WURZEL / 'tools/tests/aus/rollend15_einspielen.sql').read_text(encoding='utf-8')
+    assert out[out.index('do $einspielen$'):out.index('select einheit_id, count(*) filter')] in pk15 and out[out.index('do $rbnach$'):] in pk15
+    rc, out, err = py('tools/rollend_paket_sql.py', '--runde', '15', '--pruefen')
+    assert rc == 0, 'Dateien von Runde 15 unter tools/tests/aus nicht auf dem Stand: python3 -I tools/rollend_paket_sql.py --runde 15\n' + err
+    for n in ('rollend15_probe.sql', 'rollend15_einspielen.sql', 'rb_nachtrag_r15_probe.sql', 'rb_nachtrag_r15.sql'):
+        t = (WURZEL / 'tools/tests/aus' / n).read_text(encoding='utf-8')
+        erste = [l for l in t.splitlines() if not l.startswith('--')][0]
+        assert erste.startswith("select set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);"), (n, erste[:80])
+        assert 'savepoint' not in t.lower() and 'exception when' not in t.lower() and len(t.encode('utf-8')) < 1_500_000, n
+    assert 'insert into schule.aufgabe_fehlbild' not in (WURZEL / 'tools/tests/aus/rb_nachtrag_r15.sql').read_text(encoding='utf-8')
+    for rl in ('13,14', '14,13', '1,2,3,4,14', '13,15', '14,15,13', 'alle'):
+        lesen = ','.join(str(r) for r in sorted(R.FEHLBILD_NUR_LESEN_RUNDEN) if r in (range(1, 16) if rl == 'alle' else [int(x) for x in rl.split(',')]))
+        rc, out, err = py('tools/regelbezug_sql.py', '--runden', rl, '--sql')
+        assert rc == 1 and out == '' and err.startswith(f'ABBRUCH: Runde {lesen} darf nur lesend verglichen werden') and 'getrennt erzeugen' in err, (rl, rc, err[:300])
+        rc, out, err = py('tools/regelbezug_sql.py', '--runden', rl, '--sql', '--probe')
+        assert rc == 1 and out == '' and 'ABBRUCH' in err, (rl, 'probe')
+    rc, out, err = py('tools/regelbezug_sql.py', '--runden', '14', '--sql')
+    assert rc == 0 and 'insert into schule.aufgabe_fehlbild' not in out and 'do $rbnach$' in out, err[-300:]
+    rc, out, err = py('tools/regelbezug_sql.py', '--runden', '13', '--sql')
+    assert rc == 0 and 'insert into schule.aufgabe_fehlbild' in out, err[-300:]
+    rc, out, err = py('tools/regelbezug_sql.py', '--runden', '13,14')   # Übersicht (schreibt nichts) bleibt erlaubt
+    assert rc == 0 and out.startswith('Runden 13,14:'), err[-300:]
+    print('Runde 14 gemischt mit anderen Runden: Abbruch mit Meldung (13,14 / 14,13 / 1,2,3,4,14 / alle), 14 allein und 13 allein unverändert')
     # neue Runden bringen den Block mit, --ohne-regelbezug lässt ihn weg
     rc, out, _ = py('tools/rollend_sql.py', '--runden', '8', '--sql')
     assert rc == 0 and 'do $rbnach$' in out
@@ -75,7 +120,9 @@ class PG:
         self.root = os.geteuid() == 0
         if self.root: shutil.chown(self.dir, 'nobody')
         self.port = '55433'
-        self.als(f'{bindir}/initdb -D {self.dir}/d -U postgres -E UTF8 --locale=C.UTF-8 -A trust > {self.dir}/init.log 2>&1')
+        icu = os.environ.get('RB_PG_ICU')      # z. B. RB_PG_ICU=de-DE: Datenbank mit ICU-Kollation (nicht C) -> Tests kollationsunabhängig prüfen
+        loc = f'--locale=C.UTF-8 --locale-provider=icu --icu-locale={icu}' if icu else '--locale=C.UTF-8'
+        self.als(f'{bindir}/initdb -D {self.dir}/d -U postgres -E UTF8 {loc} -A trust > {self.dir}/init.log 2>&1')
         self.als(f"{bindir}/pg_ctl -D {self.dir}/d -o '-k {self.dir} -p {self.port} -c listen_addresses=' -l {self.dir}/log -w start > /dev/null")
 
     def als(self, cmd):
@@ -91,7 +138,7 @@ class PG:
         if erwartet_fehler is None:
             assert p.returncode == 0, p.stderr[-3000:]
         else:
-            assert p.returncode != 0 and erwartet_fehler in p.stderr, (erwartet_fehler, p.stderr[-3000:])
+            assert p.returncode != 0 and erwartet_fehler in p.stderr, (erwartet_fehler, p.stderr[:700], p.stderr[-1500:])
         return p.stdout + p.stderr
 
     def paket(self, text, erwartet_fehler=None):
@@ -174,15 +221,79 @@ def nachbau_sql():
       (4, 'teiler', 'auswahl', '{"text": "Bestand auswahl"}', '["a", "b", "c"]', '{"index": 1}', 't', 'w', 2),
       (4, 'teiler', 'luecken', '{"text": "Bestand luecken"}', null, '{"werte": [3, 4, 5]}', 't', 'w', 3);""")
     # alles, was laut tools/tests/aus eingespielt ist
-    aus, _ = R.eingespielt()
+    aus, quelle = R.eingespielt()
     werte = []
     for (eid, r), row in sorted(aus.items()):
+        if quelle[(eid, r)] == 'rollend15_einspielen.sql': continue    # Runde 15 ist noch NICHT eingespielt: der Test spielt sie mit dem echten Paket ein (teil2)
         js = json.dumps(row, ensure_ascii=False)
         werte.append(f"({eid}, $j${js}$j$::jsonb)")
     teile.append('insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antworten, loesung, tipp, loesungsweg, reihenfolge, stufe, typ, form, zaehlt) '
                  "select e, x->>'l', x->>'y', x->'f', x->'a', x->'o', x->>'h', x->>'w', (x->>'r')::int, (x->>'s')::smallint, x->>'g', x->>'form', x->>'zaehlt' from (values "
                  + ',\n'.join(werte) + ') v(e, x);')
     return '\n'.join(teile)
+
+
+def zahl1(pg, sql):
+    return int(pg.sql('\\pset tuples_only on\n' + sql).split()[0])
+
+
+def runde15(pg):
+    """Runde 15 mit den ECHTEN Dateien aus tools/tests/aus: Probe -> Einspielen -> Nachtrag-Probe -> Nachtrag; Zahlen, Bericht, Wiederholung, Negativtests."""
+    aus = WURZEL / 'tools/tests/aus'
+    plan = json.loads((WURZEL / 'inhalte/plan/rollend-einheiten.json').read_text(encoding='utf-8'))
+    ein = sorted({x['e'] for x in R.sammeln((15,))[0]})
+    # Bausteine, die der Nachbau nicht hat: aufgaben_einfuegen (Migration, mit form/zaehlt wie FT-S), Lernziele je Einheit, ein Bestandsplatz je Einheit (max_r)
+    kb = auszug('20261118_w150_f_stufen_typ_bonus.sql', 'create or replace function schule.aufgaben_einfuegen(', '$function$;\n')
+    for alt, neu in (("reihenfolge, pool, typ)", "reihenfolge, pool, typ, form, zaehlt)"), ("x->>'g' from q", "x->>'g', x->>'form', x->>'zaehlt' from q")):
+        assert kb.count(alt) == 1, alt
+        kb = kb.replace(alt, neu)
+    pg.sql(kb)
+    for t, e in plan['einheiten'].items():
+        if e['id'] not in ein: continue
+        etappen = json.dumps({'etappen': [{'lernziel': l} for l in e['lz']]}, ensure_ascii=False)
+        pg.sql(f"""update schule.einheit set inhalt = $j${etappen}$j$::jsonb where id = {e['id']};
+insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, tipp, loesungsweg, reihenfolge, pool) values
+  ({e['id']}, '{e['lz'][0]}', 'zahl', '{{"text": "Bestand {t}"}}', '{{"wert": 1}}', 't', 'w', {e['max_r']}, 'uebung');""")
+    a0, f0, r0 = (zahl1(pg, f'select count(*) from schule.{x};') for x in ('aufgabe', 'aufgabe_fehlbild', 'aufgabe_regel'))
+    # 1. Probe: rollt zurück, Bericht am ANFANG der Meldung
+    out = pg.paket((aus / 'rollend15_probe.sql').read_text(encoding='utf-8'), erwartet_fehler='PROBELAUF bestanden')
+    assert 'BERICHT Runde 15 Aufgaben-Paket: 207 Aufgaben, 585 Fehlbilder, 0 Regelzuordnungen neu' in out and f'Bestand vorher {a0} / {f0} / {r0}' in out, out[:1200]
+    assert 'WEICHT AB' in out, 'der Nachbau hat nicht die Live-Zahlen: der Bericht muss die Abweichung ausweisen, ohne abzubrechen'
+    assert (zahl1(pg, 'select count(*) from schule.aufgabe;'), zahl1(pg, 'select count(*) from schule.aufgabe_fehlbild;')) == (a0, f0), 'Probe hat etwas zurückgelassen'
+    # Nachtrag vor den Aufgaben: Abbruch ohne Änderung
+    pg.paket((aus / 'rb_nachtrag_r15.sql').read_text(encoding='utf-8'), erwartet_fehler='ist nichts')
+    # 2. Einspielen (mit Bericht), Wiederholung bricht ab
+    out = pg.paket((aus / 'rollend15_einspielen.sql').read_text(encoding='utf-8'))
+    assert 'BERICHT Runde 15 Aufgaben-Paket: 207 Aufgaben, 585 Fehlbilder, 0 Regelzuordnungen neu' in out, out[:1200]
+    assert (zahl1(pg, 'select count(*) from schule.aufgabe;'), zahl1(pg, 'select count(*) from schule.aufgabe_fehlbild;'), zahl1(pg, 'select count(*) from schule.aufgabe_regel;')) == (a0 + 207, f0 + 585, r0)
+    pg.paket((aus / 'rollend15_einspielen.sql').read_text(encoding='utf-8'), erwartet_fehler='schon belegt')
+    assert zahl1(pg, 'select count(*) from schule.aufgabe;') == a0 + 207
+    # 3. Nachtrag: Probe, dann echt, dann Wiederholung
+    pg.paket((aus / 'rb_nachtrag_r15_probe.sql').read_text(encoding='utf-8'), erwartet_fehler='PROBELAUF bestanden')
+    assert zahl1(pg, 'select count(*) from schule.aufgabe_regel;') == r0, 'Nachtrag-Probe hat Regeln zurückgelassen'
+    n1 = pg.paket((aus / 'rb_nachtrag_r15.sql').read_text(encoding='utf-8'))
+    assert 'BERICHT Runde 15 Regel-Nachtrag: 0 Aufgaben, 0 Fehlbilder, 169 Regelzuordnungen neu' in n1 and 'RB-S Regelbezug: 207 Aufgaben, 169 Regeln neu, 0 Fehlbilder neu' in n1, n1[:1200]
+    n2 = pg.paket((aus / 'rb_nachtrag_r15.sql').read_text(encoding='utf-8'))
+    assert '0 Aufgaben, 0 Fehlbilder, 0 Regelzuordnungen neu' in n2 and 'RB-S Regelbezug: 207 Aufgaben, 0 Regeln neu, 0 Fehlbilder neu' in n2, n2[:1200]
+    assert zahl1(pg, 'select count(*) from schule.aufgabe_regel;') == r0 + 169
+    # Negativtest: ein Fehlbild der Runde fehlt -> der Nachtrag bricht ab und lässt keine Regel zurück (Regeln erst entfernen: Erstlauf nachstellen)
+    x0 = R.sammeln((15,))[0][0]
+    aid = f"(select id from schule.aufgabe where einheit_id = {x0['e']} and pool = 'uebung' and reihenfolge = {x0['r']})"
+    ids = ','.join(map(str, ein))
+    offen = f"update schule.einheit set status = 'geprueft' where id in ({ids});\n"
+    zu = f"\nupdate schule.einheit set status = 'freigegeben' where id in ({ids});"
+    if x0['fb']:
+        pg.sql(offen + 'delete from schule.aufgabe_regel where aufgabe_id in (select id from schule.aufgabe where einheit_id in (' + ','.join(map(str, ein)) + ')' + " and reihenfolge > 15000);"
+               + f"delete from schule.aufgabe_fehlbild where aufgabe_id = {aid} and nr = {x0['fb'][0]['nr']};" + zu)
+        assert zahl1(pg, 'select count(*) from schule.aufgabe_regel;') == r0
+        pg.paket((aus / 'rb_nachtrag_r15.sql').read_text(encoding='utf-8'), erwartet_fehler='RB-S Regelbezug ABBRUCH')
+        assert zahl1(pg, 'select count(*) from schule.aufgabe_regel;') == r0, 'Abbruch hat Regeln von R15 zurückgelassen'
+        pg.sql(offen + f"insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung, fehlbild, regel) values ({aid}, {x0['fb'][0]['nr']}, '{x0['fb'][0]['art']}', "
+               + ('null' if x0['fb'][0]['luecke'] is None else str(x0['fb'][0]['luecke'])) + f", '{x0['fb'][0]['wert']}', $b${x0['fb'][0]['text']}$b$, "
+               + ('null' if not x0['fb'][0]['fehlbild'] else "'" + x0['fb'][0]['fehlbild'] + "'") + ', ' + ('null' if not x0['fb'][0]['regel'] else "'" + x0['fb'][0]['regel'] + "'") + ');' + zu)
+        pg.paket((aus / 'rb_nachtrag_r15.sql').read_text(encoding='utf-8'))      # Erstlauf (wieder) möglich: 169 Regeln neu
+        assert zahl1(pg, 'select count(*) from schule.aufgabe_regel;') == r0 + 169
+    print('Runde 15 (echte Dateien): Probe, Einspielen (+207 Aufgaben, +585 Fehlbilder), Wiederholung bricht ab, Nachtrag-Probe, Nachtrag (+169 Regeln), Wiederholung 0; Bericht ausgewiesen')
 
 
 def teil2(zeilen):
@@ -208,8 +319,58 @@ def teil2(zeilen):
             out1 = pg.paket(paket)
             out2 = pg.paket(paket)
             assert 'Fehlbilder neu' in out1 and ', 0 Regeln neu, 0 Fehlbilder neu' in out2, (runde, out1[-300:], out2[-300:])
+        # Runde 14: erst der Fehlbild-Block des eingespielten Pakets (0 Regeln, 640 Fehlbilder), dann der Nachtrag der Regeln
+        pk14 = (aus / 'rollend14_einspielen.sql').read_text(encoding='utf-8')
+        out = pg.paket(pk14[pk14.index('-- RB-S Regelbezug: neue Aufgaben rollend-14'):])
+        assert 'RB-S Regelbezug: 213 Aufgaben, 0 Regeln neu, 640 Fehlbilder neu' in out, out[-400:]
+        nach14 = (aus / 'rb_nachtrag_r14.sql').read_text(encoding='utf-8')
+        assert 'insert into schule.aufgabe_fehlbild' not in nach14, 'rb_nachtrag_r14.sql darf nichts in aufgabe_fehlbild schreiben'
+        # Negativtests: der Nachtrag r14 bricht ab, wenn die Fehlbilder nicht genau dem Soll entsprechen; danach steht keine Regel von R14 in der Tabelle
+        x0 = R.sammeln((14,))[0][0]
+        f0 = x0['fb'][0]
+        aid = f"(select id from schule.aufgabe where einheit_id = {x0['e']} and pool = 'uebung' and reihenfolge = {x0['r']})"
+        offen = f"update schule.einheit set status = 'geprueft' where id = {x0['e']};\n"
+        zu = f"\nupdate schule.einheit set status = 'freigegeben' where id = {x0['e']};"
+        regeln_vor = pg.sql("\\pset tuples_only on\nselect count(*) from schule.aufgabe_regel;").split()[0]
+        fb_vor = pg.sql("\\pset tuples_only on\nselect count(*) from schule.aufgabe_fehlbild;").split()[0]
+        def nichts_geblieben(was):
+            assert pg.sql("\\pset tuples_only on\nselect count(*) from schule.aufgabe_regel;").split()[0] == regeln_vor, f'{was}: Regeln von R14 sind zurückgeblieben'
+        # 1. ein Fehlbild fehlt
+        pg.sql("create table public.fb_sicher as select * from schule.aufgabe_fehlbild where false;\n" + offen
+               + f"insert into public.fb_sicher select * from schule.aufgabe_fehlbild where aufgabe_id = {aid} and nr = {f0['nr']};\n"
+               + f"delete from schule.aufgabe_fehlbild where aufgabe_id = {aid} and nr = {f0['nr']};" + zu)
+        out = pg.paket(nach14, erwartet_fehler='RB-S Regelbezug ABBRUCH')
+        assert x0['k'] in out and 'fehlt oder weicht' in out, out[-600:]
+        nichts_geblieben('Fehlbild fehlt')
+        pg.sql(offen + "insert into schule.aufgabe_fehlbild select * from public.fb_sicher;\ndrop table public.fb_sicher;" + zu)
+        # 2. ein zusätzliches Fehlbild
+        assert x0['y'] == 'zahl'      # alle Aufgaben der Runde 14 haben eine Zahlantwort
+        pg.sql(offen + f"insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung) values ({aid}, 99, 'zahl', null, '987654', 'zusätzlich');" + zu)
+        pg.paket(nach14, erwartet_fehler='RB-S Regelbezug ABBRUCH')
+        nichts_geblieben('zusätzliches Fehlbild')
+        pg.sql(offen + f"delete from schule.aufgabe_fehlbild where aufgabe_id = {aid} and nr = 99;" + zu)
+        # 3. ein abweichendes Fehlbild
+        pg.sql(offen + f"update schule.aufgabe_fehlbild set beschreibung = beschreibung || ' (geändert)' where aufgabe_id = {aid} and nr = {f0['nr']};" + zu)
+        out = pg.paket(nach14, erwartet_fehler='RB-S Regelbezug ABBRUCH')
+        assert 'fehlt oder weicht' in out, out[-600:]
+        nichts_geblieben('abweichendes Fehlbild')
+        pg.sql(offen + f"update schule.aufgabe_fehlbild set beschreibung = replace(beschreibung, ' (geändert)', '') where aufgabe_id = {aid} and nr = {f0['nr']};" + zu)
+        assert pg.sql("\\pset tuples_only on\nselect count(*) from schule.aufgabe_fehlbild;").split()[0] == fb_vor, 'Fehlbilder nicht wiederhergestellt'
+        # 4. Teilvorbestand an Regeln (eine Regel von R14 steht schon) -> Abbruch
+        pg.sql(f"insert into schule.aufgabe_regel (aufgabe_id, regel) values ({aid}, '{x0['regel']}');")
+        out = pg.paket(nach14, erwartet_fehler='Teilvorbestand')
+        pg.sql(offen + f"delete from schule.aufgabe_regel where aufgabe_id = {aid};" + zu)
+        nichts_geblieben('Teilvorbestand')
+        print('Negativtests Nachtrag r14 (Fehlbild fehlt / zusätzlich / abweichend / Teilvorbestand): Abbruch, 0 Regeln von R14 zurückgeblieben')
+        out1 = pg.paket(nach14)
+        out2 = pg.paket(nach14)
+        assert 'RB-S Regelbezug: 213 Aufgaben, 195 Regeln neu, 0 Fehlbilder neu' in out1, out1[-400:]
+        assert 'RB-S Regelbezug: 213 Aufgaben, 0 Regeln neu, 0 Fehlbilder neu' in out2, out2[-400:]
+        print('Runde 14, Nachtrag, 1. Lauf:', [l for l in out1.splitlines() if 'RB-S Regelbezug' in l][-1].strip())
+        print('Runde 14, Nachtrag, 2. Lauf:', [l for l in out2.splitlines() if 'RB-S Regelbezug' in l][-1].strip())
+        runde15(pg)
         zahl = pg.sql("\\pset tuples_only on\nselect count(*) || ' ' || (select count(*) from schule.aufgabe_fehlbild) from schule.aufgabe_regel;").split()
-        assert int(zahl[0]) == sum(1 for x in zeilen if x['regel']) and int(zahl[1]) == sum(len(x['fb']) for x in zeilen), zahl
+        assert int(zahl[0]) == sum(1 for x in zeilen if x['regel']) + 195 + 169 and int(zahl[1]) == sum(len(x['fb']) for x in zeilen) + 640 + 585, zahl
         # eine echte Fehlantwort aus einer Datei (Zahl mit Kennung) über die Bewertung
         x = next(x for x in zeilen if x['y'] == 'zahl' and any(f['fehlbild'] for f in x['fb']))
         f = next(f for f in x['fb'] if f['fehlbild'])
@@ -227,7 +388,8 @@ update schule.einheit set status = 'freigegeben' where id = {zeilen[0]['e']};"""
         pg.sql(f"""update schule.einheit set status = 'geprueft' where id = {z1['e']};
 update schule.aufgabe set loesung = loesung || '{{"toleranz": 0.5}}' where einheit_id = {z1['e']} and reihenfolge = {z1['r']};
 update schule.einheit set status = 'freigegeben' where id = {z1['e']};""")
-        rc, pk, _ = py('tools/regelbezug_sql.py', '--runden', 'alle', '--sql')
+        rc, pk, _ = py('tools/regelbezug_sql.py', '--runden', ','.join(map(str, ALLE)), '--sql')   # Runden 1-13 (14 nur einzeln, s. gemischte_runden)
+        assert rc == 0, rc
         out = pg.sql(pk, erwartet_fehler='ist nicht die erwartete')
         assert f"{z1['k']}: Aufgabe" in out and 'wie eingespielt' in out, out[-1500:]
         print('Teil 2 (lokaler Nachbau) bestanden')

@@ -1,0 +1,1272 @@
+{
+ "stand": "2026-11-28",
+ "runde": "vtest-1b",
+ "kuerzel": "VT1B",
+ "titel": "gleichungen.bruch",
+ "klasse": {
+  "gym_by": 8,
+  "rs_by": 8,
+  "ib_myp": 4
+ },
+ "themen": [
+  "gleichungen.bruch"
+ ],
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), je Lernziel 1 Test + 2 Korrektur + 2 Sicherung (Einheiten, die noch nicht gekürzt sind: 1 + 3 + 3). Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, typ (Aufgabentyp g), form, stufe, zaehlt, lehrplan, ersetzt_test (nur test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp h, ohne Toleranz).",
+ "aufgaben": [
+  {
+   "kennung": "VT1B-022",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "definitionsmenge",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen bestimmen D an einer gegebenen Gleichung; hier wird untersucht, wie Umformungen D verändern, wie D von der Lösungsmenge und von der Grundmenge abhängt und wie sich D von den sachlich sinnvollen Werten unterscheidet.",
+   "idee": "umformung_aendert_D",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "1 - 1",
+    "2 + 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, das Addieren desselben Bruchs auf beiden Seiten ändere die Lösungsmenge nie; die Lösung 0 ist in Leas Gleichung aber verboten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "3 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Nenner der Ausgangsgleichung beachtet; der neue Nenner x verbietet auch die 0"
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "3 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, die beiden Brüche 1/x höben sich auf und es bleibe nur der Nenner x"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "luecken",
+    "f": {
+     "text": "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1); x steht für eine Bruchzahl (auch negativ, ganz oder 0), für die kein Nenner 0 wird. Lea addiert auf beiden Seiten den Bruch 1/x und erhält die Gleichung 6/(x − 2) + 1/x = 3/(x − 1) + 1/x. Wie viele Lösungen hat Leas Gleichung, und wie viele Zahlen schließt ihre Definitionsmenge aus?",
+     "schablone": "Leas Gleichung: □ Lösungen; ausgeschlossen: □ Zahlen",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      0,
+      3
+     ]
+    },
+    "c": [
+     "1 - 1",
+     "2 + 1"
+    ],
+    "w": "Die Ausgangsgleichung hat D = ℚ \\ {1; 2}, und 0 ist ihre einzige Lösung: 6(x − 1) = 3(x − 2) gibt 3x = 0. Lea addiert 1/x. Dadurch steht der Nenner x in der Gleichung, und ihre Definitionsmenge schließt 0, 1 und 2 aus, also 3 Zahlen. Für jede andere Zahl sagt Leas Gleichung dasselbe wie die Ausgangsgleichung, deren einzige Lösung aber gerade 0 war. Leas Gleichung hat also keine Lösung: Durch das Addieren ist die Lösung verloren gegangen. Darum bestimmt man D an der Ausgangsgleichung; eine Umformung, die einen neuen Nenner bringt, kann die Lösungsmenge verändern."
+   }
+  },
+  {
+   "kennung": "VT1B-023",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "definitionsmenge",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen bestimmen D an einer gegebenen Gleichung; hier wird untersucht, wie Umformungen D verändern, wie D von der Lösungsmenge und von der Grundmenge abhängt und wie sich D von den sachlich sinnvollen Werten unterscheidet.",
+   "idee": "umkehr_D",
+   "antwortform": "zahl",
+   "loesung_rechnung": "2 * 7",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "rechnung": "7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "a gleich der ausgeschlossenen Zahl 7 gesetzt; der Faktor 2 vor dem x wurde übersehen"
+    },
+    {
+     "antwort": -14,
+     "rechnung": "-2 * 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Wert a mit falschem Vorzeichen übernommen: −(2 · 7)"
+    },
+    {
+     "antwort": 3.5,
+     "rechnung": "7 / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch 2 geteilt statt mit 2 malgenommen: 7 : 2"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Die Gleichung 6/(2x − a) + 4/(x + 3) = 2 hat die Definitionsmenge ℚ \\ {−3; 7}. Welche Zahl ist a?"
+    },
+    "o": {
+     "wert": 14
+    },
+    "c": "2 * 7",
+    "w": "Die Zahl −3 kommt vom Nenner x + 3. Die Zahl 7 muss vom Nenner 2x − a kommen: 2 · 7 − a = 0, also a = 14. Probe: 2x − 14 = 0 gibt x = 7. Mit a = 7 wäre 2x − 7 = 0 bei x = 3,5, nicht bei 7."
+   }
+  },
+  {
+   "kennung": "VT1B-024",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "definitionsmenge",
+   "pool": "korrektur",
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen bestimmen D an einer gegebenen Gleichung; hier wird untersucht, wie Umformungen D verändern, wie D von der Lösungsmenge und von der Grundmenge abhängt und wie sich D von den sachlich sinnvollen Werten unterscheidet.",
+   "idee": "sach_D_gegen_sinnvoll",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "1 + 1",
+    "3",
+    "108 / 12"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "2 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Nenner x − 3 beachtet und die 0 vergessen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur verlangt, dass die erste Breite x positiv ist; auch die zweite Breite x − 3 muss positiv sein"
+    },
+    {
+     "luecke": 3,
+     "antwort": -9,
+     "rechnung": "-108 / 12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das zweite Rechteck 3 cm breiter angesetzt: 36/x = 24/(x + 3)"
+    },
+    {
+     "luecke": 3,
+     "antwort": -6,
+     "rechnung": "-72 / 12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Flächen vertauscht: 24/x = 36/(x − 3)"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "korrektur",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "luecken",
+    "f": {
+     "text": "Zwei Rechtecke sind gleich lang. Das erste hat den Flächeninhalt 36 cm² und ist x cm breit. Das zweite hat den Flächeninhalt 24 cm² und ist 3 cm schmaler als das erste. Für x gilt dann die Gleichung 36/x = 24/(x − 3). Wie viele Zahlen schließt die Definitionsmenge dieser Gleichung aus, größer als welche Zahl muss x für die Sachaufgabe sein, und wie breit ist das erste Rechteck?",
+     "schablone": "ausgeschlossen: □ Zahlen; sinnvoll nur für x > □; Breite x = □ cm",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      2,
+      3,
+      9
+     ]
+    },
+    "c": [
+     "1 + 1",
+     "3",
+     "108 / 12"
+    ],
+    "w": "Das erste Rechteck ist x cm breit und 36/x cm lang, das zweite ist (x − 3) cm breit und 24/(x − 3) cm lang. Gleich lang heißt: 36/x = 24/(x − 3). Die Nenner verbieten 0 und 3, also schließt die Definitionsmenge 2 Zahlen aus. Für die Sachaufgabe reicht das nicht: Beide Breiten müssen positiv sein, x > 0 und x − 3 > 0, also x > 3. Die Zahlen zwischen 0 und 3 liegen in D, sind als Breite aber sinnlos. Beide Seiten mit x(x − 3) malnehmen: 36(x − 3) = 24x, also 12x = 108 und x = 9. Probe: 36/9 = 4 und 24/6 = 4."
+   }
+  },
+  {
+   "kennung": "VT1B-025",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "definitionsmenge",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen bestimmen D an einer gegebenen Gleichung; hier wird untersucht, wie Umformungen D verändern, wie D von der Lösungsmenge und von der Grundmenge abhängt und wie sich D von den sachlich sinnvollen Werten unterscheidet.",
+   "idee": "L_und_D_unabhaengig",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Sie sind immer gleich, denn die Definitionsmenge ergibt sich aus der Lösungsmenge.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, D folge aus L; D hängt nur von den Nennern ab, 2/x = 2 und 3/(x + 2) = 1 haben dieselbe Lösung und verschiedene D"
+    },
+    {
+     "index": 2,
+     "antwort": "Sie sind nie gleich, denn zu zwei verschiedenen Gleichungen gehören immer verschiedene Nenner.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, verschiedene Gleichungen hätten verschiedene Nenner; 2/x = 2 und 4/x = 4 haben dieselbe Definitionsmenge"
+    },
+    {
+     "index": 3,
+     "antwort": "Sie können nur dann verschieden sein, wenn beide Lösungsmengen leer sind, denn sonst legt die Lösung die Nenner fest.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, eine Lösung lege die Nenner fest; 2/x = 2 und 3/(x + 2) = 1 haben die Lösung 1 und trotzdem verschiedene Definitionsmengen"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Zwei Bruchgleichungen, in denen x jeweils für eine Bruchzahl (auch negativ, ganz oder 0) steht, für die kein Nenner 0 wird, haben dieselbe Lösungsmenge (die Menge aller Zahlen, die die Gleichung erfüllen). Welche Aussage über ihre Definitionsmengen ist richtig?"
+    },
+    "a": [
+     "Sie sind immer gleich, denn die Definitionsmenge ergibt sich aus der Lösungsmenge.",
+     "Sie können verschieden sein, denn 2/x = 2 und 3/(x + 2) = 1 haben beide L = {1}, aber verschiedene Definitionsmengen.",
+     "Sie sind nie gleich, denn zu zwei verschiedenen Gleichungen gehören immer verschiedene Nenner.",
+     "Sie können nur dann verschieden sein, wenn beide Lösungsmengen leer sind, denn sonst legt die Lösung die Nenner fest."
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Die Definitionsmenge hängt nur von den Nennern ab, die Lösungsmenge von der ganzen Gleichung. 2/x = 2 hat L = {1} und D = ℚ \\ {0}; 3/(x + 2) = 1 hat ebenfalls L = {1}, aber D = ℚ \\ {−2}. Gleiche Lösungsmengen erzwingen also keine gleichen Definitionsmengen. Dass sie trotzdem gleich sein können, zeigen 2/x = 2 und 4/x = 4 (beide D = ℚ \\ {0}); „nie“ ist darum auch falsch. Und verschieden können sie nicht nur bei leerer Lösungsmenge sein: Die beiden ersten Gleichungen haben ja die Lösung 1."
+   }
+  },
+  {
+   "kennung": "VT1B-026",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "definitionsmenge",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen bestimmen D an einer gegebenen Gleichung; hier wird untersucht, wie Umformungen D verändern, wie D von der Lösungsmenge und von der Grundmenge abhängt und wie sich D von den sachlich sinnvollen Werten unterscheidet.",
+   "idee": "umformung_rueckwaerts",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "4",
+    "2 - 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -4,
+     "rechnung": "-4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die ausgeschlossene Zahl −4 statt der Zahl p im Term genommen"
+    },
+    {
+     "luecke": 1,
+     "antwort": -1,
+     "rechnung": "-1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den anderen Nenner x − 1 genommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "1 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, die neu hingeschriebene Gleichung habe dieselbe Definitionsmenge wie die Ausgangsgleichung"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "1 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, nach dem Malnehmen stehe gar kein Nenner mehr da"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "aufgabe": {
+    "l": "definitionsmenge",
+    "t": "definitionsmenge",
+    "p": "sicherung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "luecken",
+    "f": {
+     "text": "Die Gleichung 5/(x + 4) = 2/(x − 1) hat die Definitionsmenge ℚ \\ {−4; 1}. Ben multipliziert beide Seiten mit einem Term der Form (x + p) und kürzt; danach schließt die Definitionsmenge seiner neuen Gleichung nur noch die Zahl 1 aus. Welche Zahl ist p? Und wie viele Zahlen schließt die Definitionsmenge aus, wenn Ben stattdessen beide Seiten mit (x − 1) multipliziert und kürzt?",
+     "schablone": "p = □; mit (x − 1): □ ausgeschlossene Zahlen",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      4,
+      1
+     ]
+    },
+    "c": [
+     "4",
+     "2 - 1"
+    ],
+    "w": "Nach dem Malnehmen mit (x + 4) und Kürzen steht 5 = 2(x + 4)/(x − 1) da. In dieser neu hingeschriebenen Gleichung kommt der Nenner x + 4 nicht mehr vor; ihre Definitionsmenge schließt nur noch 1 aus. Also ist p = 4. Mit (x − 1) entsteht 5(x − 1)/(x + 4) = 2; die Definitionsmenge dieser neuen Gleichung schließt nur noch −4 aus, also 1 Zahl. Für die ursprüngliche Gleichung bleiben −4 und 1 trotzdem verboten; die neue Schreibweise zeigt diese Einschränkung nur nicht mehr. Darum wird D an der Ausgangsgleichung bestimmt, und am Ende wird jeder Kandidat (eine errechnete Zahl, die man noch prüfen muss) an der Ausgangsgleichung geprüft."
+   }
+  },
+  {
+   "kennung": "VT1B-027",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "ueber_kreuz",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
+   "idee": "x_quadrat_faellt_weg",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Sie haben immer genau eine Lösung, denn jede Gleichung, in der kein x² mehr steht, hat genau eine Lösung.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, eine Gleichung ohne x² habe stets genau eine Lösung; es kann auch eine falsche Aussage wie 4 = 6 übrig bleiben"
+    },
+    {
+     "index": 2,
+     "antwort": "Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Teile mit x immer ganz auf.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, auch die Glieder mit x fielen immer weg; bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5"
+    },
+    {
+     "index": 3,
+     "antwort": "Sie können zwei Lösungen haben, denn beim Über-Kreuz-Multiplizieren bleibt x² auf einer Seite stehen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "übersehen, dass x² auf beiden Seiten entsteht und wegfällt; übrig bleibt eine Gleichung ohne x²"
+    }
+   ],
+   "regel": "rr.waage",
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "ueber_kreuz",
+    "t": "ueber_kreuz",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz; x steht für eine Bruchzahl (auch negativ, ganz oder 0), für die kein Nenner 0 wird. Welche Aussage über solche Gleichungen stimmt?"
+    },
+    "a": [
+     "Sie haben nie mehr als eine Lösung, denn über Kreuz fällt x² weg, und die Bedingungen schließen aus, dass 0 = 0 übrig bleibt.",
+     "Sie haben immer genau eine Lösung, denn jede Gleichung, in der kein x² mehr steht, hat genau eine Lösung.",
+     "Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Teile mit x immer ganz auf.",
+     "Sie können zwei Lösungen haben, denn beim Über-Kreuz-Multiplizieren bleibt x² auf einer Seite stehen."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Über Kreuz: (x + a)(x + d) = (x + c)(x + b). Auf beiden Seiten steht x², es fällt weg; übrig bleibt (a + d − b − c) · x = bc − ad, eine Gleichung ohne x². Sie hat eine Lösung oder keine; unendlich viele Lösungen gäbe es nur, wenn beide Seiten gleich wären, und das schließen a ≠ b, c ≠ d und b ≠ d aus. Bei (x + 1)/(x + 2) = (x + 3)/(x + 4) wird daraus 4 = 6: keine Lösung. Bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5, also x = −2,5. Damit sind „immer genau eine“ und „nie eine“ widerlegt."
+   }
+  },
+  {
+   "kennung": "VT1B-028",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "ueber_kreuz",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
+   "idee": "parameter_keine_loesung",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "7",
+    "63 / 7"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -5,
+     "rechnung": "-5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die verbotene Zahl −5 als Wert für a genommen"
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die verbotene Zahl 2 als Wert für a genommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": -12,
+     "rechnung": "-84 / 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "über Kreuz falsch zugeordnet: 14(x + 5) = 7(x − 2)"
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "7 / 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zahlen 35 und 28 voneinander abgezogen statt addiert, also 7x = 7"
+    }
+   ],
+   "regel": "rr.waage",
+   "aufgabe": {
+    "l": "ueber_kreuz",
+    "t": "ueber_kreuz",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "luecken",
+    "f": {
+     "text": "In der Gleichung a/(x + 5) = 7/(x − 2) steht x für eine Bruchzahl, für die kein Nenner 0 wird, und a für eine Bruchzahl ungleich 0 (Bruchzahlen können auch negativ oder ganz sein). Für welche Zahl a ≠ 0 hat die Gleichung keine Lösung? Und welche Lösung hat die Gleichung für a = 14?",
+     "schablone": "keine Lösung für a = □; für a = 14 ist x = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      7,
+      9
+     ]
+    },
+    "c": [
+     "7",
+     "63 / 7"
+    ],
+    "w": "Über Kreuz: a(x − 2) = 7(x + 5), also ax − 2a = 7x + 35 und (a − 7)x = 2a + 35. Für a = 7 steht 0 · x = 49 da: keine Lösung, denn zwei Brüche mit demselben Zähler ungleich 0 und verschiedenen Nennern sind nie gleich. Für jedes andere a ≠ 0 ist x = (2a + 35)/(a − 7) die Lösung; sie ist nie 2 (sonst wäre 2a + 35 = 2a − 14) und für a ≠ 0 auch nie −5. Für a = 14: 14(x − 2) = 7(x + 5), also 14x − 28 = 7x + 35, 7x = 63 und x = 9. Probe: 14/14 = 1 = 7/7. (Für a = 0 gäbe es übrigens auch keine Lösung: links stünde immer 0, rechts nie.)"
+   }
+  },
+  {
+   "kennung": "VT1B-029",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "ueber_kreuz",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": "zwei_wege",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
+   "idee": "kehrwert_zwei_wege",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beide Wege führen auf verschiedene Lösungen, denn eine Gleichung und ihre Kehrwert-Gleichung haben nie dieselben Lösungen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, mit Kehrwerten ändere sich die Lösung; Bea erhält 5(x − 2) = 3(x + 4), genau wie Ali"
+    },
+    {
+     "index": 1,
+     "antwort": "Nur Alis Weg ist hier erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Kehrwertbilden für verboten gehalten; sind beide Seiten nicht 0, haben auch die Kehrwerte gleiche Werte"
+    },
+    {
+     "index": 2,
+     "antwort": "Nur Beas Weg ist erlaubt, denn über Kreuz darf man nur multiplizieren, wenn beide Nenner gleich sind.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, über Kreuz gehe nur bei gleichen Nennern; es geht immer, wenn auf jeder Seite genau ein Bruch steht"
+    }
+   ],
+   "regel": "rr.waage",
+   "aufgabe": {
+    "l": "ueber_kreuz",
+    "t": "ueber_kreuz",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Ali und Bea lösen 3/(x − 2) = 5/(x + 4). Ali multipliziert über Kreuz. Bea nimmt auf beiden Seiten den Kehrwert (sie vertauscht Zähler und Nenner), erhält (x − 2)/3 = (x + 4)/5 und multipliziert dann beide Seiten mit 15. Welche Aussage über die beiden Wege stimmt?"
+    },
+    "a": [
+     "Beide Wege führen auf verschiedene Lösungen, denn eine Gleichung und ihre Kehrwert-Gleichung haben nie dieselben Lösungen.",
+     "Nur Alis Weg ist hier erlaubt, denn den Kehrwert darf man bei einer Gleichung nie auf beiden Seiten nehmen.",
+     "Nur Beas Weg ist erlaubt, denn über Kreuz darf man nur multiplizieren, wenn beide Nenner gleich sind.",
+     "Beide Wege sind hier erlaubt und führen auf dieselbe Gleichung ohne Brüche, denn kein Zähler ist 0."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Ali: 3(x + 4) = 5(x − 2). Bea: 15 · (x − 2)/3 = 5(x − 2) und 15 · (x + 4)/5 = 3(x + 4), also 5(x − 2) = 3(x + 4). Das ist dieselbe Gleichung, nur mit vertauschten Seiten; beide erhalten x = 11. Den Kehrwert darf man hier nehmen, weil keine Seite 0 werden kann: Die Zähler 3 und 5 sind nie 0. Eine Lösung ginge beim Kehrwertbilden nur dann verloren, wenn an einer erlaubten Lösung beide Seiten 0 wären. Probe: 3/9 = 1/3 = 5/15."
+   }
+  },
+  {
+   "kennung": "VT1B-030",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "ueber_kreuz",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": "umkehren",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
+   "idee": "zaehlerverhaeltnis_rueckwaerts",
+   "antwortform": "zahl",
+   "loesung_rechnung": "10 * 9 / 15",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "rechnung": "9 - 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "additiv gedacht: von 15 auf 10 sind es 5 weniger, also auch 9 − 5"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zahl 9 einfach übernommen"
+    },
+    {
+     "antwort": 13.5,
+     "rechnung": "9 * 15 / 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Verhältnis falsch herum angesetzt: 9 · 15 : 10"
+    }
+   ],
+   "regel": "rr.waage",
+   "aufgabe": {
+    "l": "ueber_kreuz",
+    "t": "ueber_kreuz",
+    "p": "sicherung",
+    "s": 3,
+    "g": "parameter",
+    "y": "zahl",
+    "f": {
+     "text": "p und q sind beliebige Zahlen mit p ≠ −q. Für welche Zahl a haben die Gleichungen 10/(x − p) = a/(x + q) und 15/(x − p) = 9/(x + q) für jede Wahl von p und q dieselbe Lösung?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "c": "10 * 9 / 15",
+    "w": "Über Kreuz wird aus 15/(x − p) = 9/(x + q) die Gleichung 15(x + q) = 9(x − p), geteilt durch 3: 5(x + q) = 3(x − p). Es kommt nur auf das Verhältnis 15 : 9 = 5 : 3 der Zähler an, nicht auf p und q. Dieselbe Gleichung entsteht aus 10/(x − p) = a/(x + q) genau dann, wenn 10 : a = 5 : 3 ist, also a = 6. Ausrechnen geht hier nicht, weil p und q nicht bekannt sind. Probe mit p = 3, q = 2: Beide Gleichungen haben die Lösung x = −9,5."
+   }
+  },
+  {
+   "kennung": "VT1B-031",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "ueber_kreuz",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": "verfahren_waehlen",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
+   "idee": "wann_direkt_ueber_kreuz",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "4/(x − 1) + 1 = 5/(x + 2)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Summe links übersehen; erst muss 4/(x − 1) + 1 zu einem Bruch zusammengefasst werden"
+    },
+    {
+     "index": 1,
+     "antwort": "3/x = 2/(x + 2) − 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Differenz rechts übersehen; rechts steht kein einzelner Bruch"
+    },
+    {
+     "index": 3,
+     "antwort": "1/x + 2/x = 6/(x − 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "links zwei Brüche gesehen und sie wie einen behandelt; erst zusammenfassen zu 3/x"
+    }
+   ],
+   "regel": "rr.waage",
+   "aufgabe": {
+    "l": "ueber_kreuz",
+    "t": "ueber_kreuz",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Welche der vier Gleichungen kann man ohne vorheriges Zusammenfassen direkt über Kreuz multiplizieren?"
+    },
+    "a": [
+     "4/(x − 1) + 1 = 5/(x + 2)",
+     "3/x = 2/(x + 2) − 1",
+     "(x + 3)/(x − 1) = 5/(x + 2)",
+     "1/x + 2/x = 6/(x − 4)"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Direkt über Kreuz multiplizieren kann man, wenn auf jeder Seite genau ein Bruch steht. Bei (x + 3)/(x − 1) = 5/(x + 2) ist das so; dass im Zähler eine Summe steht, stört nicht, sie wird in Klammern gesetzt: (x + 3)(x + 2) = 5(x − 1). In den anderen drei Gleichungen steht auf einer Seite eine Summe oder Differenz; dort muss man zuerst zu einem Bruch zusammenfassen."
+   }
+  },
+  {
+   "kennung": "VT1B-032",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "scheinloesung",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen prüfen einen Kandidaten gegen D; hier wird gesucht, an welchem Schritt eine Scheinlösung entsteht (nahe Bestand: T 180, T 198, T 224, K8-V081 – dort wird nur gelöst bzw. ein Parameter bestimmt), eine Gleichung mit vorgegebener Scheinlösung gebaut und eine Regel über Scheinlösungen an Beispielen geprüft.",
+   "idee": "kuerzen_scheinloesung",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "-1",
+    "1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "k = 0 für unlösbar gehalten; für k = 0 ist aber x = −4 eine Lösung"
+    },
+    {
+     "luecke": 1,
+     "antwort": -4,
+     "rechnung": "-4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zahl −4 aus dem Zähler x + 4 als Wert für k genommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die verbotene Zahl 4 als Wert für k genommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "weil x = 0 verboten ist, auch k = 0 für unlösbar gehalten"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "scheinloesung",
+    "t": "scheinloesung",
+    "p": "test",
+    "s": 3,
+    "g": "parameter",
+    "y": "luecken",
+    "f": {
+     "text": "In der Gleichung (x² + 4x)/(x² − 4x) = k stehen x und k für Bruchzahlen (auch negativ, ganz oder 0). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
+     "schablone": "keine Lösung für k = □ und k = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      -1,
+      1
+     ]
+    },
+    "c": [
+     "-1",
+     "1"
+    ],
+    "w": "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. Für k = 1 steht 0 · x = −8 da: kein Kandidat (eine errechnete Zahl, die man noch prüfen muss), keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. Die gekürzte Gleichung verbietet die 0 nicht mehr, darum kann 0 dort als Kandidat herauskommen; in der Ausgangsgleichung ist 0 aber verboten (dort stünde 0/0), also ist sie eine Scheinlösung. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine."
+   }
+  },
+  {
+   "kennung": "VT1B-033",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "scheinloesung",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen prüfen einen Kandidaten gegen D; hier wird gesucht, an welchem Schritt eine Scheinlösung entsteht (nahe Bestand: T 180, T 198, T 224, K8-V081 – dort wird nur gelöst bzw. ein Parameter bestimmt), eine Gleichung mit vorgegebener Scheinlösung gebaut und eine Regel über Scheinlösungen an Beispielen geprüft.",
+   "idee": "scheinloesung_konstruieren",
+   "antwortform": "zahl",
+   "loesung_rechnung": "9 * 4 - 8",
+   "fehlbilder": [
+    {
+     "antwort": 30,
+     "rechnung": "7 * 4 + 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim Malnehmen den Bruch 2/x nur mit x statt mit x(x − 4) malgenommen: 7 · 4 + 2"
+    },
+    {
+     "antwort": 44,
+     "rechnung": "9 * 4 + 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Minuszeichen bei (x − 4) übersehen: 9 · 4 + 8"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "aufgabe": {
+    "l": "scheinloesung",
+    "t": "scheinloesung",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) stehen x und c für Bruchzahlen (auch negativ, ganz oder 0); für x sind nur Zahlen erlaubt, bei denen kein Nenner 0 wird. Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?"
+    },
+    "o": {
+     "wert": 28
+    },
+    "c": "9 * 4 - 8",
+    "w": "Der Hauptnenner ist x² − 4x = x(x − 4); verboten sind 0 und 4. Malnehmen mit x(x − 4) gibt 7x + 2(x − 4) = c, also 9x − 8 = c. Soll der Kandidat (eine errechnete Zahl, die man noch prüfen muss) 4 sein, muss c = 9 · 4 − 8 = 28 sein. Für c = 28 liefert die Rechnung x = 4, und für x = 4 ist der Nenner x − 4 null: Die Gleichung hat keine Lösung, 4 ist eine Scheinlösung."
+   }
+  },
+  {
+   "kennung": "VT1B-034",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "scheinloesung",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": "verfahren_waehlen",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen prüfen einen Kandidaten gegen D; hier wird gesucht, an welchem Schritt eine Scheinlösung entsteht (nahe Bestand: T 180, T 198, T 224, K8-V081 – dort wird nur gelöst bzw. ein Parameter bestimmt), eine Gleichung mit vorgegebener Scheinlösung gebaut und eine Regel über Scheinlösungen an Beispielen geprüft.",
+   "idee": "schritt_ohne_scheinloesung",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, Malnehmen mit dem Hauptnenner sei immer gleichwertig; in der neuen Gleichung können Zahlen erlaubt sein, bei denen ein Nenner der Ausgangsgleichung 0 wird, und eine davon kann als errechnete Zahl herauskommen"
+    },
+    {
+     "index": 1,
+     "antwort": "Beim Kürzen eines Bruchs durch einen Term mit x, denn beim Kürzen geht keine Einschränkung verloren.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "übersehen, dass der weggekürzte Term auch eine verbotene Zahl hatte; nach dem Kürzen von (x² + x)/(x² − x) verbietet die gekürzte Gleichung die 0 nicht mehr, und 0 kann als errechnete Zahl herauskommen"
+    },
+    {
+     "index": 3,
+     "antwort": "Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als errechnete Zahl herauskommen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, eine einzelne verbotene Zahl könne nicht herauskommen; gerade sie kann die einzige errechnete Zahl sein"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "aufgabe": {
+    "l": "scheinloesung",
+    "t": "scheinloesung",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Beim Lösen einer Bruchgleichung, in der x für eine Bruchzahl (auch negativ, ganz oder 0) steht, bei der kein Nenner 0 wird, kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?"
+    },
+    "a": [
+     "Beim Multiplizieren beider Seiten mit dem Hauptnenner, denn danach gilt die neue Gleichung für genau dieselben Zahlen wie vorher.",
+     "Beim Kürzen eines Bruchs durch einen Term mit x, denn beim Kürzen geht keine Einschränkung verloren.",
+     "Beim Addieren derselben Zahl auf beiden Seiten, denn dabei bleiben alle Nenner und damit alle Einschränkungen unverändert.",
+     "Beim Multiplizieren mit einem Nenner, der nur eine Zahl ausschließt, denn diese eine Zahl kann nie als errechnete Zahl herauskommen."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Beim Malnehmen mit einem Term, der 0 werden kann (Hauptnenner, einzelner Nenner), und beim Kürzen durch einen Term mit x kann eine Zahl, die in der Ausgangsgleichung ausgeschlossen ist, in der umgeformten Gleichung erlaubt sein. Diese Zahl kann dann als zusätzlicher Kandidat (eine errechnete Zahl, die man noch prüfen muss) auftreten, muss es aber nicht: Bei 1/x = 1 bleibt nach dem Malnehmen mit x die Gleichung 1 = x, und 0 ist gar kein Kandidat. Darum prüft man jede errechnete Zahl an der Ausgangsgleichung. Addiert man auf beiden Seiten dieselbe Zahl, bleiben alle Nenner stehen, und die Gleichung gilt für genau dieselben Zahlen wie vorher. Dabei kann keine Scheinlösung entstehen."
+   }
+  },
+  {
+   "kennung": "VT1B-035",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "scheinloesung",
+   "pool": "sicherung",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen prüfen einen Kandidaten gegen D; hier wird gesucht, an welchem Schritt eine Scheinlösung entsteht (nahe Bestand: T 180, T 198, T 224, K8-V081 – dort wird nur gelöst bzw. ein Parameter bestimmt), eine Gleichung mit vorgegebener Scheinlösung gebaut und eine Regel über Scheinlösungen an Beispielen geprüft.",
+   "idee": "probe_am_falschen_ort",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "3",
+    "1 - 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erst die Schlusszeile für falsch gehalten, weil dort L = {−3} steht"
+    },
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Malnehmen in Zeile 1 für den Fehler gehalten, obwohl es richtig gerechnet ist"
+    },
+    {
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "der Probe in der umgeformten Gleichung geglaubt und −3 als Lösung gezählt"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "aufgabe": {
+    "l": "scheinloesung",
+    "t": "scheinloesung",
+    "p": "sicherung",
+    "s": 3,
+    "g": "fehler",
+    "y": "luecken",
+    "f": {
+     "text": "Lena löst 5/(x + 3) + 2/x = (x − 12)/(x² + 3x) so: Zeile 1: Mal x(x + 3): 5x + 2(x + 3) = x − 12. Zeile 2: Also 7x + 6 = x − 12, 6x = −18 und x = −3. Zeile 3: Probe in Zeile 1: 5 · (−3) + 2 · 0 = −15 und −3 − 12 = −15, also ist −3 eine Lösung der Gleichung. Zeile 4: Also L = {−3}. In welcher Zeile steckt der erste Fehler, und wie viele Lösungen hat die Gleichung?",
+     "schablone": "Fehler in Zeile □; Zahl der Lösungen: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      3,
+      0
+     ]
+    },
+    "c": [
+     "3",
+     "1 - 1"
+    ],
+    "w": "Zeile 1 und Zeile 2 sind richtig gerechnet, auch die Rechnung in Zeile 3 stimmt. Falsch ist der Schluss in Zeile 3: Eine Probe in der Gleichung nach dem Malnehmen zeigt nicht, dass −3 eine Lösung ist; die Probe gehört in die Ausgangsgleichung. Dort ist x = −3 verboten, denn die Nenner x + 3 und x² + 3x sind für x = −3 null. In der umgeformten Gleichung gibt es keine Nenner mehr, deshalb „stimmt“ dort auch die Scheinlösung. Die Gleichung hat keine Lösung; Zeile 4 ist nur die Folge."
+   }
+  },
+  {
+   "kennung": "VT1B-036",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "scheinloesung",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen prüfen einen Kandidaten gegen D; hier wird gesucht, an welchem Schritt eine Scheinlösung entsteht (nahe Bestand: T 180, T 198, T 224, K8-V081 – dort wird nur gelöst bzw. ein Parameter bestimmt), eine Gleichung mit vorgegebener Scheinlösung gebaut und eine Regel über Scheinlösungen an Beispielen geprüft.",
+   "idee": "aequivalent_mit_bedingung",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "die Zahlen −2 und 0 als zusätzliche Lösungen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die verbotenen Zahlen für zusätzliche Lösungen gehalten; sie sind gerade die Zahlen, die nie Lösung sein können"
+    },
+    {
+     "index": 2,
+     "antwort": "die Bedingung, dass c positiv ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Bedingung auf c statt auf x bezogen; x = −1 ist für ein negatives c eine Lösung der Bruchgleichung, die Aussage schließt sie aber aus"
+    },
+    {
+     "index": 3,
+     "antwort": "gar keine; die Zahlen −2 und 0 braucht man nur für die Probe",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Bedingungen für bloße Probe-Hinweise gehalten; für c = 2 ergäbe sich sonst die verbotene Zahl 0"
+    }
+   ],
+   "regel": "id.algebra.erlaubte_zahlen",
+   "aufgabe": {
+    "l": "scheinloesung",
+    "t": "scheinloesung",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "In der Gleichung 4/(x + 2) + 1/x = c/(x² + 2x) stehen x und c für Bruchzahlen (auch negativ, ganz oder 0); c kann jede Bruchzahl sein. Multipliziert man mit dem Hauptnenner, erhält man 5x + 2 = c. Welche Ergänzung zu 5x + 2 = c ergibt eine Aussage ohne Brüche, die für jede Zahl c genau dieselbe Lösungsmenge hat wie die Bruchgleichung?"
+    },
+    "a": [
+     "die Zahlen −2 und 0 als zusätzliche Lösungen",
+     "die Bedingung x ≠ −2 und x ≠ 0",
+     "die Bedingung, dass c positiv ist",
+     "gar keine; die Zahlen −2 und 0 braucht man nur für die Probe"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Der Hauptnenner ist x² + 2x = x(x + 2); verboten sind −2 und 0. Malnehmen gibt 4x + (x + 2) = c, also 5x + 2 = c. Diese Gleichung allein ist nicht gleichwertig: Für c = 2 liefert sie x = 0, für c = −8 liefert sie x = −2, beides verbotene Zahlen. Von den angebotenen Ergänzungen ergibt nur „5x + 2 = c, wobei x ≠ −2 und x ≠ 0“ für jedes c dieselbe Lösungsmenge: Die Bedingungen aus D gehören zur umgeformten Gleichung dazu."
+   }
+  },
+  {
+   "kennung": "VT1B-037",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "verhaeltnis",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
+   "idee": "mischung_aus_mischungen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "100 * 4",
+   "fehlbilder": [
+    {
+     "antwort": 200,
+     "rechnung": "200",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Verhältniszahlen der beiden Mischungen einfach addiert (aus eins zu eins und eins zu drei wird zwei zu vier) und darum gleich viel von B genommen wie von A"
+    },
+    {
+     "antwort": 1600,
+     "rechnung": "200 * 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mischung A so gelesen, als bestehe sie ganz aus Saft, und damit gerechnet"
+    }
+   ],
+   "regel": "rr.verhaeltnis",
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Mischung A enthält Saft und Wasser im Verhältnis 1 : 1, Mischung B im Verhältnis 1 : 3. Zu 200 ml von Mischung A gießt man so viel von Mischung B, dass in der neuen Mischung Saft und Wasser im Verhältnis 1 : 2 stehen. Wie viele Milliliter von Mischung B braucht man?"
+    },
+    "o": {
+     "wert": 400,
+     "einheit": "ml"
+    },
+    "c": "100 * 4",
+    "w": "In 200 ml von A sind 100 ml Saft und 100 ml Wasser. Von x ml der Mischung B ist ein Viertel Saft und drei Viertel Wasser (1 + 3 = 4 Teile). Gesucht ist x mit (100 + x/4) : (100 + 3x/4) = 1 : 2. Über Kreuz: 2 · (100 + x/4) = 100 + 3x/4, also 200 + x/2 = 100 + 3x/4, 100 = x/4 und x = 400. Probe: Saft 100 + 100 = 200 ml, Wasser 100 + 300 = 400 ml, 200 : 400 = 1 : 2. Die Verhältniszahlen der beiden Mischungen darf man nicht einfach addieren; man rechnet mit den Mengen von Saft und Wasser."
+   }
+  },
+  {
+   "kennung": "VT1B-038",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "verhaeltnis",
+   "pool": "korrektur",
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
+   "idee": "additiv_oder_multiplikativ_modell",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "10 + 3",
+    "10 * 9 / 6"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 15,
+     "rechnung": "10 * 3 / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auch beim Alter das Verhältnis beibehalten; beim Älterwerden bleibt aber der Altersunterschied gleich"
+    },
+    {
+     "luecke": 2,
+     "antwort": 13,
+     "rechnung": "10 + 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim Rezept den Unterschied 3 beibehalten statt das Verhältnis"
+    }
+   ],
+   "regel": "rr.verhaeltnis",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "korrektur",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "luecken",
+    "f": {
+     "text": "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. Im Moment stehen also bei beiden Angaben die Zahlen im Verhältnis 2 : 3. Wie alt ist der Bruder, wenn Mia 10 Jahre alt ist, und wie viele Esslöffel Zucker braucht man für einen solchen Kuchen für 10 Personen?",
+     "schablone": "Bruder: □ Jahre; Zucker: □ Esslöffel",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      13,
+      15
+     ]
+    },
+    "c": [
+     "10 + 3",
+     "10 * 9 / 6"
+    ],
+    "w": "Beim Alter kommt bei beiden in derselben Zeit gleich viel dazu: Mia wird 4 Jahre älter, ihr Bruder auch; er ist dann 13. Der Unterschied von 3 Jahren bleibt, das Verhältnis ändert sich (10 : 13 statt 2 : 3). Beim Rezept bleibt das Verhältnis: Für 10 statt 6 Personen nimmt man alles 10/6-mal, also 9 · 10 : 6 = 15 Esslöffel. Dieselbe Angabe „2 : 3“ verhält sich also je nach Sache verschieden: Beim Alter bleibt der Unterschied gleich, beim Rezept das Verhältnis."
+   }
+  },
+  {
+   "kennung": "VT1B-039",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "verhaeltnis",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
+   "idee": "anteil_halbieren",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "2 * (1 + 3) - 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "rechnung": "3 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Wasserteile verdoppelt; dann ist der Saftanteil ein Siebtel und nicht die Hälfte von einem Viertel"
+    },
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "rechnung": "2 * (1 + 3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den halbierten Anteil (ein Achtel) bestimmt, aber 8 Teile Wasser statt 8 Teile Schorle genommen"
+    }
+   ],
+   "regel": "rr.verhaeltnis",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "luecken",
+    "f": {
+     "text": "Eine Schorle enthält Saft und Wasser im Verhältnis 1 : 3. Durch Zugabe von Wasser soll der Anteil des Safts an der ganzen Schorle halbiert werden. In welchem Verhältnis stehen Saft und Wasser danach?",
+     "schablone": "Saft : Wasser = 1 : □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      7
+     ]
+    },
+    "c": [
+     "2 * (1 + 3) - 1"
+    ],
+    "w": "Bei 1 : 3 hat die Schorle 1 + 3 = 4 Teile, der Saftanteil ist 1/4. Halbiert ist er 1/8: Auf 1 Teil Saft kommen dann insgesamt 8 Teile Schorle, also 7 Teile Wasser. Saft : Wasser = 1 : 7. Verdoppelt man nur das Wasser (1 : 6), ist der Saftanteil 1/7, nicht die Hälfte von 1/4."
+   }
+  },
+  {
+   "kennung": "VT1B-040",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
+   "idee": "zuwachs_verhaeltnis",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Er ist gleich 3/5, denn wenn man zu Zähler und Nenner dasselbe addiert, bleibt ein Bruch gleich.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, Addieren verändere ein Verhältnis nicht; gleich bleibt es beim Malnehmen beider Zahlen mit derselben Zahl"
+    },
+    {
+     "index": 2,
+     "antwort": "Er ist kleiner als 3/5, denn b wächst durch die 10 stärker als a.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "übersehen, dass beide Zahlen um genau gleich viel wachsen; für a ist das aber ein größerer Teil"
+    },
+    {
+     "index": 3,
+     "antwort": "Ob er größer oder kleiner als 3/5 ist, hängt von den Zahlen a und b ab, denn bei großen Zahlen wird der Bruch kleiner und bei kleinen größer.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, man brauche die Zahlen selbst; für jede Wahl mit a : b = 3 : 5 wird der Bruch größer"
+    }
+   ],
+   "regel": "rr.verhaeltnis",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Für zwei positive Zahlen a und b gilt a : b = 3 : 5. Zu beiden Zahlen wird 10 addiert. Welche Aussage über den Wert des neuen Verhältnisses, also den Bruch (a + 10)/(b + 10), stimmt?"
+    },
+    "a": [
+     "Er ist größer als 3/5, denn die 10 ist bei der kleineren Zahl a ein größerer Teil als bei b.",
+     "Er ist gleich 3/5, denn wenn man zu Zähler und Nenner dasselbe addiert, bleibt ein Bruch gleich.",
+     "Er ist kleiner als 3/5, denn b wächst durch die 10 stärker als a.",
+     "Ob er größer oder kleiner als 3/5 ist, hängt von den Zahlen a und b ab, denn bei großen Zahlen wird der Bruch kleiner und bei kleinen größer."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Bei a : b = 3 : 5 ist a die kleinere Zahl. Addiert man 10, wächst a um einen größeren Teil seiner selbst als b; das Verhältnis rückt näher an 1. Rechnung: (a + 10)/(b + 10) > a/b, weil b(a + 10) > a(b + 10) gleichwertig zu 10b > 10a ist, und das gilt wegen b > a. Beispiel: a = 3, b = 5 gibt 13/15 > 9/15; a = 30, b = 50 gibt 40/60 = 2/3 > 3/5."
+   }
+  },
+  {
+   "kennung": "VT1B-041",
+   "thema": "gleichungen.bruch",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
+   "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
+   "idee": "verhaeltnis_zu_prozent",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(5 - 4) / 4 * 100",
+   "fehlbilder": [
+    {
+     "antwort": 20,
+     "rechnung": "(5 - 4) / 5 * 100",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auf b statt auf a bezogen: 1 Teil von 5 Teilen"
+    },
+    {
+     "antwort": 1,
+     "rechnung": "5 - 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Unterschied der Verhältniszahlen als Prozentsatz genommen"
+    },
+    {
+     "antwort": 80,
+     "rechnung": "4 / 5 * 100",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Anteil 4 von 5 als Prozentsatz genommen"
+    }
+   ],
+   "regel": "rr.verhaeltnis",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Für zwei positive Zahlen a und b gilt a : b = 4 : 5. Um wie viel Prozent ist b größer als a?"
+    },
+    "o": {
+     "wert": 25,
+     "einheit": "%"
+    },
+    "c": "(5 - 4) / 4 * 100",
+    "w": "Aus a : b = 4 : 5 folgt: a besteht aus 4 Teilen, b aus 5 gleich großen Teilen. b ist um 1 Teil größer, und 1 Teil ist ein Viertel von a, also 25 % von a. Probe mit a = 40 und b = 50: 50 ist um 10 größer als 40, und 10 sind 25 % von 40. Umgekehrt ist a um 20 % kleiner als b: Der Prozentsatz hängt davon ab, worauf man sich bezieht."
+   }
+  }
+ ]
+}

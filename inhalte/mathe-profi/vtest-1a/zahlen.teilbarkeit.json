@@ -1,0 +1,1176 @@
+{
+ "stand": "2026-11-30",
+ "runde": "vtest-1a",
+ "kuerzel": "VT1A",
+ "flug": "vt1a-zahlen.teilbarkeit",
+ "titel": "zahlen.teilbarkeit",
+ "fuer": "Klasse 5",
+ "klasse": 5,
+ "themen": [
+  "zahlen.teilbarkeit"
+ ],
+ "themen_datei_im_bestand": "zahlen.teilbarkeit",
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), Auftrag „Verstehen in Tests“. Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, stufe, typ (Aufgabentyp g), form (optional), zaehlt, lehrplan, ersetzt_test (nur Pool test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp).",
+ "aufgaben": [
+  {
+   "kennung": "VT1A-121",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "teiler",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "drei_teiler_rueckwaerts",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird zu einer Zahl die Zahl der Teiler bestimmt; hier umgekehrt aus der Zahl der Teiler (ungerade) auf die Zahl geschlossen. Warum kein Schema: Man muss die Paar-Regel umkehren und das gleiche Paar als Grund erkennen.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 21,
+     "rechnung": "3 * 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Teiler seien 1, 3 und 7; 21 hat aber noch den Teiler 21 selbst"
+    },
+    {
+     "antwort": 14,
+     "rechnung": "2 * 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Teiler seien 1, 2 und 7; 14 hat aber noch den Teiler 14 selbst"
+    },
+    {
+     "antwort": 7,
+     "rechnung": "7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 7 selbst genannt; 7 hat aber nur 2 Teiler, 1 und 7"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "7 * 7",
+   "aufgabe": {
+    "l": "teiler",
+    "t": "teiler",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Zahl hat genau 3 Teiler. Einer ihrer Teiler ist 7. Welche Zahl ist es?"
+    },
+    "o": {
+     "wert": 49
+    },
+    "c": "7 * 7",
+    "w": "Teiler kommen in Paaren. Eine ungerade Anzahl gibt es nur, wenn ein Paar aus zwei gleichen Zahlen besteht, wie 4 · 4 bei 16. Die drei Teiler sind 1, die Zahl selbst und die Zahl in der Mitte. Ist 7 der mittlere Teiler, ist die Zahl 7 · 7 = 49 mit den Teilern 1, 7, 49. Ist 7 die Zahl selbst, hat sie nur 2 Teiler."
+   }
+  },
+  {
+   "kennung": "VT1A-122",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "teiler",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "paar_fehler_zaehlen",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort stehen die beiden Fehler als Merksatz; hier macht ein Kind beide zugleich, und die Fehlbilder trennen sie. Warum kein Schema: Gefragt ist, die Zählung des Kindes zu berichtigen, nicht neu zu suchen.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "rechnung": "4 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind gezählt: 1 und 36 vergessen, die 6 doppelt"
+    },
+    {
+     "antwort": 10,
+     "rechnung": "5 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "1 und 36 dazugenommen, aber die 6 doppelt gezählt: 5 · 2"
+    },
+    {
+     "antwort": 7,
+     "rechnung": "4 * 2 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "1 und 36 vergessen, die 6 einmal gezählt: 4 · 2 − 1"
+    }
+   ],
+   "loesung_rechnung": "2 * 5 - 1",
+   "aufgabe": {
+    "l": "teiler",
+    "t": "teiler",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind sucht die Teiler von 36 und schreibt die Teilerpaare 2 · 18, 3 · 12, 4 · 9 und 6 · 6 auf. Es sagt: „36 hat 8 Teiler.“ Wie viele Teiler hat 36 wirklich?"
+    },
+    "o": {
+     "wert": 9
+    },
+    "c": "2 * 5 - 1",
+    "w": "Das Kind hat das Paar 1 · 36 vergessen; 1 und die Zahl selbst sind immer Teiler. Mit ihm sind es 5 Paare. Das Paar 6 · 6 besteht aus zwei gleichen Zahlen, die 6 zählt nur einmal. Also 2 · 5 − 1 = 9 Teiler: 1, 2, 3, 4, 6, 9, 12, 18, 36."
+   }
+  },
+  {
+   "kennung": "VT1A-123",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "teiler",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "fehlender_partner",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird die Liste selbst erstellt; hier ist sie fast vollständig, und man muss erst die Zahl (der größte Teiler) erkennen und dann den fehlenden Partner finden. Warum kein Schema: Die Zahl selbst ist nicht genannt.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "rechnung": "4 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Reihe 1, 2, 4 als Verdoppeln fortgesetzt: 4 · 2"
+    },
+    {
+     "antwort": 15,
+     "rechnung": "5 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, nach 5 komme das Vielfache 15"
+    }
+   ],
+   "loesung_rechnung": "20 // 2",
+   "aufgabe": {
+    "l": "teiler",
+    "t": "teiler",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Die Teiler einer Zahl, der Größe nach: 1, 2, 4, 5, □, 20. Ein Teiler fehlt. Welche Zahl gehört in das Kästchen?"
+    },
+    "o": {
+     "wert": 10
+    },
+    "c": "20 // 2",
+    "w": "Der größte Teiler ist die Zahl selbst: 20. Teiler kommen in Paaren: 1 · 20, 2 · 10, 4 · 5. Der Partner von 2 fehlt noch: 20 : 2 = 10."
+   }
+  },
+  {
+   "kennung": "VT1A-124",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "teiler",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "gruppen_als_teiler",
+   "bauplan": "h",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie der Bestand (Teiler suchen), mit Grenzen. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "rechnung": "5 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Einen der Teiler vergessen, weil er in seinem Teilerpaar hinten steht"
+    },
+    {
+     "antwort": 10,
+     "rechnung": "10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Alle Teiler von 48 gezählt, ohne die Grenzen zu beachten"
+    }
+   ],
+   "loesung_rechnung": "5",
+   "aufgabe": {
+    "l": "teiler",
+    "t": "teiler",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Beim Sportfest werden 48 Kinder auf Mannschaften verteilt. Alle Mannschaften sind gleich groß und haben mindestens 2, aber höchstens 10 Kinder. Wie viele verschiedene Mannschaftsgrößen sind möglich?"
+    },
+    "o": {
+     "wert": 5
+    },
+    "c": "5",
+    "w": "Möglich sind die Teiler von 48 von 2 bis 10. Teilerpaare: 1 · 48, 2 · 24, 3 · 16, 4 · 12, 6 · 8. Zwischen 2 und 10 liegen 2, 3, 4, 6 und 8. Das sind 5 Mannschaftsgrößen."
+   }
+  },
+  {
+   "kennung": "VT1A-125",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "teiler",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "ungerade_anzahl_begruenden",
+   "bauplan": "a",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird die Paar-Regel zum Finden benutzt; hier wird mit ihr begründet, wann die Anzahl ungerade ist. Warum kein Schema: Allgemeine Begründung, keine Zahl gegeben.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nie, denn Teiler kommen immer in Paaren vor",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das Paar aus zwei gleichen Zahlen übersehen; 9 hat die Teiler 1, 3, 9"
+    },
+    {
+     "index": 1,
+     "antwort": "Wenn die Zahl selbst eine ungerade Zahl ist",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Zahl und die Anzahl ihrer Teiler verwechselt; 15 hat 4 Teiler"
+    },
+    {
+     "index": 2,
+     "antwort": "Wenn die Zahl groß genug ist, zum Beispiel über 100",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Größe entscheide; 13 hat weniger Teiler als 12"
+    }
+   ],
+   "aufgabe": {
+    "l": "teiler",
+    "t": "teiler",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Wann hat eine Zahl eine ungerade Anzahl von Teilern?"
+    },
+    "a": [
+     "Nie, denn Teiler kommen immer in Paaren vor",
+     "Wenn die Zahl selbst eine ungerade Zahl ist",
+     "Wenn die Zahl groß genug ist, zum Beispiel über 100",
+     "Wenn ein Teilerpaar aus zwei gleichen Zahlen besteht"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Teiler kommen in Paaren, jedes Paar bringt zwei Teiler. Nur wenn ein Paar aus zwei gleichen Zahlen besteht, wie 3 · 3 bei 9, zählt dieser Teiler einmal. Dann ist die Anzahl ungerade, sonst gerade. Beispiele: 9 hat 3 Teiler, 15 hat 4, 16 hat 5."
+   }
+  },
+  {
+   "kennung": "VT1A-126",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "endziffer",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "zwei_regeln_zusammen",
+   "bauplan": "g",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird von 0 auf 2, 5, 10 geschlossen (vorwärts); hier umgekehrt von 2 und 5 auf die Endziffer und damit auf 10. Warum kein Schema: Keine Zahl gegeben, die beiden Regeln müssen verknüpft werden.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ihre Endziffer ist 5.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur an die 5 gedacht; mit Endziffer 5 ist eine Zahl ungerade und nicht durch 2 teilbar"
+    },
+    {
+     "index": 2,
+     "antwort": "Ihre Endziffer ist 2 oder 5.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Regeln für 2 und 5 einzeln genommen statt zusammen; mit Endziffer 2 ist sie nicht durch 5 teilbar"
+    },
+    {
+     "index": 3,
+     "antwort": "Ihre erste Ziffer ist gerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Auf die falsche Ziffer geschaut; es zählt nur die letzte, zum Beispiel 3 450"
+    }
+   ],
+   "ersetzt_test": true,
+   "aufgabe": {
+    "l": "endziffer",
+    "t": "endziffer",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Eine vierstellige Zahl ist durch 2 teilbar und auch durch 5. Was weißt du sicher über diese Zahl?"
+    },
+    "a": [
+     "Ihre Endziffer ist 5.",
+     "Sie ist durch 10 teilbar.",
+     "Ihre Endziffer ist 2 oder 5.",
+     "Ihre erste Ziffer ist gerade."
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Durch 2 teilbar heißt: Die Endziffer ist gerade (0, 2, 4, 6, 8). Durch 5 teilbar heißt: Die Endziffer ist 0 oder 5. Beides zugleich geht nur mit der Endziffer 0. Endziffer 0 heißt: durch 10 teilbar."
+   }
+  },
+  {
+   "kennung": "VT1A-127",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "endziffer",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "nur_die_letzte_ziffer",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist der Fehler erklärt; hier wird die Fehlbegründung eines Kindes beurteilt, mit Ablenkern für jede Ziffer und für „erst teilen“. Warum kein Schema: Gefragt ist das Urteil über die Begründung.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Durch 2 teilbar: Die erste Ziffer 4 ist gerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind auf die erste statt auf die letzte Ziffer geschaut"
+    },
+    {
+     "index": 1,
+     "antwort": "Durch 2 teilbar: Die Ziffer 6 in der Mitte ist gerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Auf eine Ziffer in der Mitte geschaut; es zählt nur die Endziffer"
+    },
+    {
+     "index": 3,
+     "antwort": "Das kann man nicht sagen: Die Endziffer allein reicht nicht, man muss teilen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Der Endziffer nicht getraut; für 2 entscheidet sie sofort"
+    }
+   ],
+   "aufgabe": {
+    "l": "endziffer",
+    "t": "endziffer",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind sagt: „4 627 ist durch 2 teilbar, weil die 4 vorne gerade ist.“ Welche Antwort stimmt?"
+    },
+    "a": [
+     "Durch 2 teilbar: Die erste Ziffer 4 ist gerade.",
+     "Durch 2 teilbar: Die Ziffer 6 in der Mitte ist gerade.",
+     "Nicht durch 2 teilbar: Die Endziffer 7 ist ungerade.",
+     "Das kann man nicht sagen: Die Endziffer allein reicht nicht, man muss teilen."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Für die Teilbarkeit durch 2 zählt nur die Endziffer. Die Endziffer von 4 627 ist 7, also ungerade. 4 627 ist nicht durch 2 teilbar (4 627 : 2 = 2 313 Rest 1). Die 4 vorne spielt keine Rolle."
+   }
+  },
+  {
+   "kennung": "VT1A-128",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "endziffer",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "endziffer_rueckwaerts",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird aus der Endziffer die Teilbarkeit bestimmt; hier umgekehrt aus der Teilbarkeit die Endziffer. Warum kein Schema: Umkehrung der geübten Richtung mit einer Ausschluss-Bedingung.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Endziffer 0 gewählt; dann ist die Zahl auch durch 10 teilbar"
+    },
+    {
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, eine gerade Endziffer passe zu „nicht durch 10“; mit 2 ist die Zahl nicht durch 5 teilbar"
+    }
+   ],
+   "loesung_rechnung": "5",
+   "aufgabe": {
+    "l": "endziffer",
+    "t": "endziffer",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "In der Zahl 2 81□ fehlt die Endziffer. Die Zahl ist durch 5 teilbar, aber nicht durch 10. Welche Ziffer gehört in das Kästchen?"
+    },
+    "o": {
+     "wert": 5
+    },
+    "c": "5",
+    "w": "Durch 5 teilbar: Endziffer 0 oder 5. Durch 10 teilbar: Endziffer 0. Durch 5, aber nicht durch 10, geht also nur mit der Endziffer 5: 2 815."
+   }
+  },
+  {
+   "kennung": "VT1A-129",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "endziffer",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "form": "verfahren_waehlen",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "endziffer_zaehlen",
+   "bauplan": "g",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie der Bestand, für fünf Zahlen gezählt. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "rechnung": "4 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die Endziffer 0 gezählt"
+    },
+    {
+     "antwort": 3,
+     "rechnung": "4 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 7 005 übersehen, weil in der Mitte Nullen stehen"
+    }
+   ],
+   "loesung_rechnung": "4",
+   "aufgabe": {
+    "l": "endziffer",
+    "t": "endziffer",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "In einer Kasse liegen fünf Beträge: 340 Cent, 455 Cent, 1 002 Cent, 7 005 Cent und 8 760 Cent. Wie viele dieser Beträge kann man genau in 5-Cent-Münzen auszahlen?"
+    },
+    "o": {
+     "wert": 4
+    },
+    "c": "4",
+    "w": "Genau in 5-Cent-Münzen geht es, wenn der Betrag durch 5 teilbar ist, also bei der Endziffer 0 oder 5. Endziffer 0: 340 und 8 760. Endziffer 5: 455 und 7 005. 1 002 endet auf 2. Es sind 4 Beträge."
+   }
+  },
+  {
+   "kennung": "VT1A-130",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "endziffer",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "ziffernkarten_endziffer",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine gegebene Zahl geprüft; hier werden Zahlen gebaut, die die Regel erfüllen; die Endziffer legt eine Karte fest. Warum kein Schema: Kein Bestandsformat; man muss die Regel als Bauanleitung benutzen.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 10,
+     "rechnung": "6 + 2 * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Durch 5 statt durch 10 geprüft: auch die Endziffer 5 mitgezählt, 6 + 4"
+    },
+    {
+     "antwort": 18,
+     "rechnung": "3 * 3 * 2 * 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Alle erlaubten Zahlen gezählt, nicht nur die durch 10 teilbaren: 3 · 3 · 2 · 1"
+    }
+   ],
+   "loesung_rechnung": "3 * 2 * 1",
+   "aufgabe": {
+    "l": "endziffer",
+    "t": "endziffer",
+    "p": "sicherung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Aus den Ziffernkarten 3, 0, 5 und 8 wird eine vierstellige Zahl gelegt. Jede Karte kommt genau einmal vor, die 0 steht nicht vorne. Wie viele solche Zahlen sind durch 10 teilbar?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "c": "3 * 2 * 1",
+    "w": "Durch 10 teilbar heißt: Die Endziffer ist 0. Die 0 liegt also hinten. Vorne stehen 3, 5 und 8 in irgendeiner Reihenfolge. Für die erste Stelle gibt es 3 Möglichkeiten, für die zweite noch 2, für die dritte 1: 3 · 2 · 1 = 6 Zahlen, zum Beispiel 3 580 und 8 530."
+   }
+  },
+  {
+   "kennung": "VT1A-141",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "quersumme",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "fehlende_ziffer_drei",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine fertige Zahl geprüft; hier rückwärts gezählt, welche Ziffern die Regel erfüllen (vier Lösungen, die 0 ist leicht zu vergessen), und ein Ablenker verwechselt mit der Endziffer-Regel. Warum kein Schema: Umkehrung der Regel mit Abzählen aller Fälle.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "4 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 0 vergessen; auch mit der Ziffer 0 ist die Quersumme durch drei teilbar"
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur eine passende Ziffer gesucht und dann aufgehört"
+    },
+    {
+     "antwort": 10,
+     "rechnung": "10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Hunderterziffer spiele keine Rolle, weil nur die Endziffer zählt"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "4",
+   "aufgabe": {
+    "l": "quersumme",
+    "t": "quersumme",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "In der Zahl 5 □34 fehlt die Hunderterziffer. Die Zahl soll durch 3 teilbar sein. Wie viele der Ziffern 0, 1, 2, …, 9 passen in das Kästchen?"
+    },
+    "o": {
+     "wert": 4
+    },
+    "c": "4",
+    "w": "Die bekannten Ziffern ergeben 5 + 3 + 4 = 12. Mit der fehlenden Ziffer muss die Quersumme durch 3 teilbar sein: 12, 15, 18 oder 21. Also passen 0, 3, 6 und 9, das sind 4 Ziffern. Zum Beispiel 5 334: Quersumme 15."
+   }
+  },
+  {
+   "kennung": "VT1A-142",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "quersumme",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "regel_nur_fuer_drei",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort ist das Gegenbeispiel genannt; hier muss das kleinste dreistellige Gegenbeispiel selbst gefunden werden, und ein Ablenker ist eine Zahl, bei der der falsche Satz zufällig stimmt. Warum kein Schema: Kein geübtes Verfahren, man sucht ein Gegenbeispiel.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 112,
+     "rechnung": "112",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eine Zahl mit Quersumme 4 genommen, die durch 4 teilbar ist; bei ihr stimmt der Satz des Kindes zufällig"
+    },
+    {
+     "antwort": 13,
+     "rechnung": "13",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eine zweistellige Zahl genannt statt einer dreistelligen"
+    }
+   ],
+   "loesung_rechnung": "103",
+   "aufgabe": {
+    "l": "quersumme",
+    "t": "quersumme",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind sagt: „Ist die Quersumme einer Zahl durch 4 teilbar, dann ist auch die Zahl durch 4 teilbar.“ Welche ist die kleinste dreistellige Zahl, die zeigt, dass das falsch ist?"
+    },
+    "o": {
+     "wert": 103
+    },
+    "c": "103",
+    "w": "Gesucht ist eine Zahl, deren Quersumme durch 4 teilbar ist, die selbst aber nicht durch 4 teilbar ist. 100, 101, 102 haben die Quersummen 1, 2, 3. 103 hat die Quersumme 4, aber 103 : 4 = 25 Rest 3. Die Regel mit der Quersumme gilt für 3, nicht für 4."
+   }
+  },
+  {
+   "kennung": "VT1A-143",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "quersumme",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "quersumme_statt_endziffer",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort je eine Regel für sich; hier überträgt ein Kind die Endziffer-Regel auf 3, und die Optionen trennen richtige und falsche Begründungen. Warum kein Schema: Gefragt ist die passende Begründung, nicht nur das Ergebnis. Ersetzt die erste Fassung „Quersumme 17“ (setzte gleiche Reste voraus, Blindlesung).",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "6 078 ist nicht durch 3 teilbar: Die Endziffer 8 ist nicht durch 3 teilbar.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind die Endziffer-Regel (für 2, 5, 10) auf 3 übertragen"
+    },
+    {
+     "index": 1,
+     "antwort": "6 078 ist nicht durch 3 teilbar: Die Quersumme 21 ist ungerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gerade und durch 3 teilbar verwechselt; 21 = 3 · 7"
+    },
+    {
+     "index": 3,
+     "antwort": "6 078 ist nicht durch 3 teilbar: Die erste Ziffer 6 ist gerade.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Auf die erste Ziffer geschaut und gerade mit durch 3 teilbar verwechselt"
+    }
+   ],
+   "aufgabe": {
+    "l": "quersumme",
+    "t": "quersumme",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind sagt: „6 078 ist nicht durch 3 teilbar, weil die Endziffer 8 nicht durch 3 teilbar ist.“ Welche Antwort stimmt?"
+    },
+    "a": [
+     "6 078 ist nicht durch 3 teilbar: Die Endziffer 8 ist nicht durch 3 teilbar.",
+     "6 078 ist nicht durch 3 teilbar: Die Quersumme 21 ist ungerade.",
+     "6 078 ist durch 3 teilbar: Die Quersumme 21 ist durch 3 teilbar.",
+     "6 078 ist nicht durch 3 teilbar: Die erste Ziffer 6 ist gerade."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Für 3 zählt die Quersumme, nicht die Endziffer: 6 + 0 + 7 + 8 = 21. 21 ist durch 3 teilbar, also ist auch 6 078 durch 3 teilbar (6 078 : 3 = 2 026). Die Endziffer-Regel gilt für 2, 5 und 10. Die erste Ziffer entscheidet nichts."
+   }
+  },
+  {
+   "kennung": "VT1A-144",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "quersumme",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "quersumme_anwenden",
+   "bauplan": "g",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie die Erklärung, für vier Mengen. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "2 581",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Quersumme 16, nicht durch 3 teilbar; vielleicht wegen der ungeraden Endziffer gewählt"
+    },
+    {
+     "index": 2,
+     "antwort": "3 334",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wegen der vielen Dreien gewählt; die Quersumme 13 ist nicht durch 3 teilbar"
+    },
+    {
+     "index": 3,
+     "antwort": "6 662",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wegen der Sechsen gewählt; die Quersumme 20 ist nicht durch 3 teilbar"
+    }
+   ],
+   "aufgabe": {
+    "l": "quersumme",
+    "t": "quersumme",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "auswahl",
+    "f": {
+     "text": "Vier Klassen bekommen Bonbons: 2 581, 7 314, 3 334 und 6 662 Stück. Jede Klasse soll ihre Bonbons ohne Rest auf 3 Gruppen verteilen. Bei welcher Menge geht das?"
+    },
+    "a": [
+     "7 314",
+     "2 581",
+     "3 334",
+     "6 662"
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Prüfe die Quersummen: 2 + 5 + 8 + 1 = 16, 7 + 3 + 1 + 4 = 15, 3 + 3 + 3 + 4 = 13, 6 + 6 + 6 + 2 = 20. Nur 15 ist durch 3 teilbar. Also lassen sich nur die 7 314 Bonbons ohne Rest verteilen: 2 438 je Gruppe."
+   }
+  },
+  {
+   "kennung": "VT1A-145",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "quersumme",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "ziffern_umstellen",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird die Regel an einer Zahl angewendet; hier wird begründet, warum sie beim Umstellen der Ziffern gleich bleibt (Invarianz). Warum kein Schema: Allgemeines Urteil, kein Prüfen einer Zahl.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Sie kann sich ändern, denn die neue Zahl ist größer.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Größe entscheide; die Quersumme ist bei beiden 12"
+    },
+    {
+     "index": 2,
+     "antwort": "Sie hängt von der Endziffer ab, denn die Endziffer ändert sich.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Regel für 3 mit der Endziffer-Regel verwechselt"
+    },
+    {
+     "index": 3,
+     "antwort": "Sie ändert sich, denn die Quersumme wird größer.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Falsch zusammengezählt; die Quersumme bleibt bei beiden 12"
+    }
+   ],
+   "aufgabe": {
+    "l": "quersumme",
+    "t": "quersumme",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Die Ziffern einer Zahl werden in eine andere Reihenfolge gebracht, zum Beispiel wird aus 4 125 die Zahl 5 214. Was gilt für die Teilbarkeit durch 3?"
+    },
+    "a": [
+     "Sie bleibt gleich, denn die Quersumme bleibt dieselbe.",
+     "Sie kann sich ändern, denn die neue Zahl ist größer.",
+     "Sie hängt von der Endziffer ab, denn die Endziffer ändert sich.",
+     "Sie ändert sich, denn die Quersumme wird größer."
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Die Quersumme zählt alle Ziffern zusammen, die Reihenfolge spielt dabei keine Rolle: 4 + 1 + 2 + 5 = 5 + 2 + 1 + 4 = 12. Weil die Teilbarkeit durch 3 nur von der Quersumme abhängt, bleibt sie beim Umstellen der Ziffern gleich."
+   }
+  },
+  {
+   "kennung": "VT1A-136",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "primzahl",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "ungerade_ist_nicht_prim",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort eine Zahl geprüft; hier fünf ungerade Zahlen mit einer falschen Regel eines Kindes, und die 91 widersteht allen schnellen Regeln (2, 3, 5), erst die 7 entscheidet. Warum kein Schema: Die Falle 91 verlangt, die Prüfzahlen bis zum Ende zu gehen.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie Lisa gedacht, jede ungerade Zahl ohne Endziffer 5 sei eine Primzahl"
+    },
+    {
+     "antwort": 2,
+     "rechnung": "1 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 91 für eine Primzahl gehalten; sie hat aber mehr als zwei Teiler"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "1",
+   "aufgabe": {
+    "l": "primzahl",
+    "t": "primzahl",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Lisa sagt: „Die ungeraden Zahlen 91, 93, 97 und 99 sind alle Primzahlen. Nur 95 nicht, weil sie auf 5 endet.“ Wie viele der Zahlen 91, 93, 95, 97 und 99 sind wirklich Primzahlen?"
+    },
+    "o": {
+     "wert": 1
+    },
+    "c": "1",
+    "w": "93 hat die Quersumme 12, ist also durch 3 teilbar. 99 hat die Quersumme 18, auch durch 3 teilbar. 95 ist durch 5 teilbar. 91 ist ungerade, Quersumme 10, Endziffer 1, aber 7 · 13 = 91. Nur 97 bleibt: Prüfzahlen 2, 3, 5, 7 gehen nicht, 10 · 10 = 100 ist größer. Es ist 1 Primzahl."
+   }
+  },
+  {
+   "kennung": "VT1A-137",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "primzahl",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "quersumme_entlarvt",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird geprüft, ob eine Zahl prim ist; hier ist die falsche Begründung eines Kindes gegeben und der kleinste Primteiler gesucht, den die Quersumme verrät. Warum kein Schema: Die Fehlbegründung lenkt auf 2 und 5, der Weg über die 3 muss selbst gewählt werden.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 17,
+     "rechnung": "51 // 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den größeren Teiler des Paars 3 · 17 genannt: 51 : 3"
+    },
+    {
+     "antwort": 7,
+     "rechnung": "7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, 51 sei durch 7 teilbar; es bleibt aber ein Rest"
+    }
+   ],
+   "loesung_rechnung": "3",
+   "aufgabe": {
+    "l": "primzahl",
+    "t": "primzahl",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind sagt: „51 ist eine Primzahl, denn 51 ist ungerade und endet nicht auf 5.“ Durch welche kleinste Primzahl ist 51 teilbar?"
+    },
+    "o": {
+     "wert": 3
+    },
+    "c": "3",
+    "w": "Die Quersumme von 51 ist 5 + 1 = 6, und 6 ist durch 3 teilbar. Also ist 51 durch 3 teilbar: 51 = 3 · 17. 51 hat mehr als zwei Teiler und ist keine Primzahl. Durch 2 ist 51 nicht teilbar, weil die Endziffer ungerade ist."
+   }
+  },
+  {
+   "kennung": "VT1A-138",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "primzahl",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "einzige_gerade_primzahl",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird die Bedeutung erklärt; hier muss man sie auf alle geraden Zahlen anwenden und die eine Ausnahme sehen. Warum kein Schema: Keine Zahl zu prüfen, ein allgemeines Urteil.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nein, gerade Zahlen sind durch 2 teilbar.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Übersehen, dass die 2 selbst nur die Teiler 1 und 2 hat"
+    },
+    {
+     "index": 1,
+     "antwort": "Ja, alle geraden Zahlen bis 10.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gerade und prim verwechselt; 4 hat die Teiler 1, 2, 4"
+    },
+    {
+     "index": 2,
+     "antwort": "Ja, die 2 und die 4.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 4 für eine Primzahl gehalten; sie hat 3 Teiler"
+    }
+   ],
+   "aufgabe": {
+    "l": "primzahl",
+    "t": "primzahl",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Gibt es eine gerade Primzahl?"
+    },
+    "a": [
+     "Nein, gerade Zahlen sind durch 2 teilbar.",
+     "Ja, alle geraden Zahlen bis 10.",
+     "Ja, die 2 und die 4.",
+     "Ja, genau eine: die 2."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Eine Primzahl hat genau zwei Teiler. Die 2 hat die Teiler 1 und 2, sie ist eine Primzahl. Jede andere gerade Zahl hat außer 1 und sich selbst noch den Teiler 2, also mindestens drei Teiler. Die 2 ist die einzige gerade Primzahl."
+   }
+  },
+  {
+   "kennung": "VT1A-139",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "primzahl",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "form": "verfahren_waehlen",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "primzahlen_bis_30",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Geübtes Prüfen für alle Zahlen bis 20. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "10 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 1 mitgezählt"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "10 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 2 weggelassen, weil sie gerade ist"
+    },
+    {
+     "antwort": 15,
+     "rechnung": "15",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Alle ungeraden Zahlen bis 30 gezählt"
+    }
+   ],
+   "loesung_rechnung": "10",
+   "aufgabe": {
+    "l": "primzahl",
+    "t": "primzahl",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Wie viele Primzahlen gibt es unter den Zahlen 1, 2, 3, …, 30?"
+    },
+    "o": {
+     "wert": 10
+    },
+    "c": "10",
+    "w": "Die Primzahlen bis 30 sind 2, 3, 5, 7, 11, 13, 17, 19, 23 und 29. Die 1 hat nur einen Teiler und ist keine Primzahl. Die anderen Zahlen haben mehr als zwei Teiler, zum Beispiel 9 = 3 · 3, 15 = 3 · 5 und 27 = 3 · 9. Es sind 10 Primzahlen."
+   }
+  },
+  {
+   "kennung": "VT1A-140",
+   "thema": "zahlen.teilbarkeit",
+   "lernkarte": "primzahl",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "produkt_zweier_primzahlen",
+   "bauplan": "f",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort einzelne Zahlen; hier ein allgemeines Urteil über alle Produkte zweier Primzahlen, mit dem Ablenker „1 ist prim“. Warum kein Schema: Begründung über die Teiler, keine Rechnung.",
+   "regel": "id.zahlen.bausteine",
+   "regel_name": "Bausteine",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Immer: Primzahl mal Primzahl ergibt wieder eine Primzahl.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Eigenschaft bleibe beim Malnehmen erhalten; 2 · 3 = 6 hat 4 Teiler"
+    },
+    {
+     "index": 1,
+     "antwort": "Manchmal: Bei 2 und 3 nicht, bei 1 und 7 schon.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 1 für eine Primzahl gehalten; sie ist keine"
+    },
+    {
+     "index": 2,
+     "antwort": "Bloß dann, wenn eine der beiden Zahlen die 2 ist.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die 2 sei eine Ausnahme; 2 · 5 = 10 ist keine Primzahl"
+    }
+   ],
+   "aufgabe": {
+    "l": "primzahl",
+    "t": "primzahl",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Zwei Primzahlen werden malgenommen. Kann das Ergebnis wieder eine Primzahl sein?"
+    },
+    "a": [
+     "Immer: Primzahl mal Primzahl ergibt wieder eine Primzahl.",
+     "Manchmal: Bei 2 und 3 nicht, bei 1 und 7 schon.",
+     "Bloß dann, wenn eine der beiden Zahlen die 2 ist.",
+     "Nie: Auch die beiden Primzahlen sind Teiler des Ergebnisses."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Werden zwei Primzahlen malgenommen, zum Beispiel 3 · 5 = 15, dann sind 3 und 5 Teiler des Ergebnisses. Dazu kommen 1 und das Ergebnis selbst. Das sind mehr als zwei Teiler, also ist das Ergebnis keine Primzahl. Das gilt für jedes Paar, auch für 2 · 2 = 4 (Teiler 1, 2, 4)."
+   }
+  }
+ ]
+}

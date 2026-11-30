@@ -1,0 +1,51 @@
+{
+ "stand": "2026-11-29",
+ "titel": "Berichtigung: Aufgabe nennt eine Darstellung, die die Lernkarte nicht einführt",
+ "hinweis": "Erkennung beim Einspielen über den alten Text. Lösung (180), Lernkarte, Stufe, Art und Antwortform bleiben. Die Tabelle („Malgitter“) entfällt ersatzlos. Nicht eingespielt.",
+ "befund": {
+  "malgitter_in_erklaerung": false,
+  "malgitter_im_ganzen_bestand": false,
+  "zeile_in_erklaerung": true,
+  "teilprodukt_in_erklaerung": true
+ },
+ "berichtigung": {
+  "kennung": "S3-V013",
+  "herkunft": "inhalte/mathe-profi/rollend-11/zahlen.rechengesetze.json",
+  "thema": "zahlen.rechengesetze",
+  "lernkarte": "schriftlich",
+  "stufe": 3,
+  "typ": "Brücke",
+  "art": "verknuepfen",
+  "antwortform": "zahl",
+  "alter_text": "Das Malgitter gehört zu einer schriftlichen Multiplikation. Die Zahlen am Rand fehlen, das Feld unten rechts ist verdeckt. Die linke Spalte gehört zum Zehnerwert des zweiten Faktors, die rechte Spalte zum Einerwert. Kim rechnet dieselbe Aufgabe schriftlich. Seine erste Zeile (die Multiplikation mit dem Zehnerwert) ergibt 1 380. Welche Zahl gehört in das Feld mit dem Fragezeichen?",
+  "neuer_text": "Kim rechnet 46 · 38 schriftlich. Seine erste Zeile ist das Teilprodukt 46 · 30 = 1 380. Diese Zeile lässt sich noch einmal zerlegen: 40 · 30 = 1 200 und 6 · 30 = ?. Welche Zahl gehört an die Stelle des Fragezeichens?",
+  "grafik_alt": "Tabelle mit den Spalten Feld / linke Spalte / rechte Spalte",
+  "grafik_neu": null,
+  "mangel": [
+   "Das Wort „Malgitter“ kommt in der Erklärung der Lernkarte nicht vor und im ganzen Bestand nicht – die Aufgabe verlangt eine Darstellung, die das Kind nie gesehen hat.",
+   "Die Erklärung zeigt die Teilprodukte als ZEILEN (347 · 20, dann 347 · 6). Die Aufgabe nennt den Zehnerwert eine SPALTE und widerspricht damit dem Gelernten.",
+   "Fünf Bedingungen in einem Textblock, dazu eine zweite Person mit einem zweiten Verfahren.",
+   "„das Feld unten rechts ist verdeckt“ wird für die Lösung nicht gebraucht."
+  ],
+  "loesung": 180,
+  "c": "1380 - 1200",
+  "probe": "6 * 30",
+  "neuer_hinweis": "Die erste Zeile ist die Summe von zwei kleineren Teilprodukten.",
+  "neuer_weg": "Die erste Zeile 46 · 30 besteht aus 40 · 30 = 1 200 und 6 · 30. Also ist 6 · 30 = 1 380 − 1 200 = 180. Probe: 6 · 30 = 180 und 1 200 + 180 = 1 380.",
+  "neue_fehlbilder": [
+   {
+    "antwort": 1380,
+    "beschreibung": "die ganze erste Zeile genannt statt des fehlenden Teilprodukts"
+   },
+   {
+    "antwort": 1200,
+    "beschreibung": "das schon bekannte Teilprodukt genannt"
+   },
+   {
+    "antwort": 48,
+    "beschreibung": "6 · 8 gerechnet statt 6 · 30 – der Einerwert statt des Zehnerwerts"
+   }
+  ]
+ },
+ "beobachtung_app": "Das Zahlenfeld zeigte vier Kästchen (T H Z E) für die dreistellige Antwort 180. Nicht geprüft, woher die Zahl der Kästchen kommt; gehört zur App, nicht zum Inhalt."
+}

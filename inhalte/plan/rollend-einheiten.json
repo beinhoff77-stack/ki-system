@@ -1605,6 +1605,23 @@
     "zusammengesetzt",
     "verstehen"
    ]
+  },
+  "gleichungen.formeln": {
+   "id": 21,
+   "lz": [
+    "ein_schritt",
+    "zwei_schritte",
+    "pruefen",
+    "einsetzen",
+    "geometrie"
+   ],
+   "tf": [
+    "ein_schritt",
+    "zwei_schritte",
+    "pruefen",
+    "einsetzen",
+    "geometrie"
+   ]
   }
  },
  "grafik_typen_bekannt": [

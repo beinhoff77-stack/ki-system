@@ -3,7 +3,7 @@
    Schreibende Aktionen laufen nur nach einem Klick vom Nutzer. */
 'use strict';
 
-const APP_VERSION = '0.96.0';
+const APP_VERSION = '0.97.0';
 const API = 'https://sdgzwxiqcijxfpcjpydw.supabase.co/functions/v1/app-api';
 // Serverfunktionen in der Datenbank-Region (Irland) ausführen: sonst läuft die Funktion nahe beim Gerät (z. B. Asien) und jede DB-Abfrage geht um die Welt (W155b, ~4 s statt ~0,3 s)
 const mitRegion = (u) => u + (u.includes('?') ? '&' : '?') + 'forceFunctionRegion=eu-west-1';
@@ -139,10 +139,13 @@ const store = {
 
 async function http(path, { method = 'GET', body, auth = true, signal } = {}) {
   const headers = { 'Content-Type': 'application/json' };
-  if (auth && store.token) headers.Authorization = 'Bearer ' + store.token;
+  const tok = store.token || null; // 1199: Antwort gehört zum Zugang beim Absenden
+  if (auth && tok) headers.Authorization = 'Bearer ' + tok;
   const r = await fetch(mitRegion(API + path), { method, headers, body: body ? JSON.stringify(body) : undefined, signal });
   let j; try { j = await r.json(); } catch { j = { ok: false, fehler: 'Keine Antwort (' + r.status + ')' }; }
-  if (r.status === 401 && auth) { store.token = null; route('login'); throw new Error(j?.fehler || 'Nicht angemeldet'); }
+  if (r.status === 401 && auth) {
+    if ((store.token || null) !== tok) throw new Error('Zugang gewechselt'); // verspätetes 401 einer Anfrage des alten Zugangs: den neuen nicht abmelden
+    store.token = null; if (typeof lernSitzungPruefen === 'function') lernSitzungPruefen(); route('login'); throw new Error(j?.fehler || 'Nicht angemeldet'); }
   if (!r.ok) throw new Error(j?.fehler || 'Die Anfrage ist fehlgeschlagen (HTTP ' + r.status + ').');
   return j;
 }
@@ -176,9 +179,9 @@ function parseHash() {
 window.addEventListener('hashchange', render);
 
 function setChrome(title, { back = false, showTabs = true, tab = null } = {}) {
-  const area = current.view === 'login' ? 'login' : current.view === 'start' ? 'start' : ['lernen', 'lerneinheit', 'reise', 'weltkarte', 'reisepass', 'weg', 'merkheft', 'wiederholen', 'plan', 'rueckmeldungen', 'lernauftraege', 'zugaenge', 'lehrplan', 'inhalte', 'lernstand', 'wackelt', 'kind', 'schulstand', 'expedition', 'stationen', 'expeditionen', 'info', 'regeln'].includes(current.view) ? 'lernen' : ['suche', 'ergebnisse', 'viertel', 'anzeige', 'reisen', 'etappe', 'papierkorb', 'highlights'].includes(current.view) ? 'unterkunft' : 'council';
+  const area = current.view === 'login' ? 'login' : current.view === 'start' ? 'start' : ['lernen', 'lerneinheit', 'reise', 'weltkarte', 'reisepass', 'weg', 'merkheft', 'wiederholen', 'plan', 'rueckmeldungen', 'lernauftraege', 'zugaenge', 'lehrplan', 'inhalte', 'lernstand', 'wackelt', 'kind', 'schulstand', 'expedition', 'stationen', 'expeditionen', 'info', 'regeln', 'route', 'advent', 'gutscheine', 'adventeltern'].includes(current.view) ? 'lernen' : ['suche', 'ergebnisse', 'viertel', 'anzeige', 'reisen', 'etappe', 'papierkorb', 'highlights'].includes(current.view) ? 'unterkunft' : 'council';
   document.body.dataset.area = area;
-  document.body.toggleAttribute('data-kindmodus', ['reise', 'weltkarte', 'reisepass', 'lerneinheit', 'weg', 'merkheft', 'wiederholen', 'expedition', 'stationen'].includes(current.view)); // W150: Lernreise der Kinder ohne App-Bereichsleiste
+  document.body.toggleAttribute('data-kindmodus', ['reise', 'weltkarte', 'reisepass', 'lerneinheit', 'weg', 'merkheft', 'wiederholen', 'expedition', 'stationen', 'route', 'advent', 'gutscheine'].includes(current.view)); // W150 (TEMPO/1175 e: route wie lernen/schule.js): Lernreise der Kinder ohne App-Bereichsleiste
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = ['unterkunft', 'start', 'lernen'].includes(area) ? '#f6f4ec' : meta.media.includes('dark') ? '#101721' : '#f4f6f8';
   $('#areas').hidden = area === 'login';
   $('#notifications-link').hidden=area==='login';
@@ -210,12 +213,9 @@ tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if
 
 function loading(text = 'Lade …') { main.replaceChildren(el('div', { class: 'spinner' }, text)); }
 function showError(e) {
-  // Lernbereich: verständlich für Kinder, mit „Nochmal versuchen“ statt stehendem „Lade …“.
+  // Lernbereich: verständlich für Kinder, mit „Nochmal versuchen“ statt stehendem „Lade …“; der technische Text nur hinter „Einzelheiten“ (lernFehlerSeite)
   if (document.body.hasAttribute('data-kindmodus') || document.body.dataset.area === 'lernen') {
-    main.replaceChildren(el('div', { class: 'card lern-fehlerseite' }, el('h2', {}, 'Das hat gerade nicht geklappt.'),
-      el('p', {}, 'Prüfe das Internet und versuch es nochmal.'),
-      el('button', { type: 'button', class: 'primary', onclick: () => render() }, 'Nochmal versuchen'),
-      el('p', { class: 'small muted' }, String(e?.message || e))));
+    main.replaceChildren(lernFehlerSeite(e, () => render()));
     return;
   }
   main.append(el('div', { class: 'card err-text' }, 'Fehler: ' + (e?.message || e)));
@@ -228,7 +228,7 @@ async function render() {
   disposeSuche = () => {};
   current = parseHash();
   if (!store.token && current.view !== 'login') { route('login'); return; }
-  const views = { highlights: viewHighlights, reisen: viewReisen, etappe: viewDecisionPlace, papierkorb: viewPapierkorb, meldungen: viewMeldungen, start: viewStart, lernen: viewLernen, lerneinheit: viewLernEinheit, reise: viewReise, weltkarte: viewWeltkarte, reisepass: viewReisepass, route: viewRoute, weg: viewWeg, merkheft: viewMerkheft, wiederholen: viewWiederholen, plan: lernUmleiten('plan'), kind: viewKind, rueckmeldungen: viewRueckmeldungen, lernauftraege: viewRueckmeldungen, zugaenge: viewZugaenge, lehrplan: viewLehrplan, inhalte: viewInhalte, lernstand: viewLernstand, wackelt: lernUmleiten('wackelt'), schulstand: viewSchulstand, expedition: viewExpedition, stationen: viewStationen, expeditionen: viewExpeditionen, info: viewInfo, regeln: viewRegeln, login: viewLogin, auftraege: viewAuftraege, auftrag: viewAuftrag, neu: viewNeu, einstellungen: viewEinstellungen, anzeige: viewAnzeige, werkstatt: viewWerkstatt, suche: viewSuche, viertel: viewViertel, ergebnisse: () => viewSuche(null, { historyOnly: true }) };
+  const views = { highlights: viewHighlights, reisen: viewReisen, etappe: viewDecisionPlace, papierkorb: viewPapierkorb, meldungen: viewMeldungen, start: viewStart, lernen: viewLernen, lerneinheit: viewLernEinheit, reise: viewReise, weltkarte: viewWeltkarte, reisepass: viewReisepass, route: viewRoute, weg: viewWeg, merkheft: viewMerkheft, wiederholen: viewWiederholen, plan: lernUmleiten('plan'), kind: viewKind, rueckmeldungen: viewRueckmeldungen, lernauftraege: viewRueckmeldungen, zugaenge: viewZugaenge, lehrplan: viewLehrplan, inhalte: viewInhalte, lernstand: viewLernstand, wackelt: lernUmleiten('wackelt'), schulstand: viewSchulstand, expedition: viewExpedition, stationen: viewStationen, expeditionen: viewExpeditionen, info: viewInfo, regeln: viewRegeln, advent: viewAdvent, gutscheine: viewGutscheine, adventeltern: viewAdventEltern, login: viewLogin, auftraege: viewAuftraege, auftrag: viewAuftrag, neu: viewNeu, einstellungen: viewEinstellungen, anzeige: viewAnzeige, werkstatt: viewWerkstatt, suche: viewSuche, viertel: viewViertel, ergebnisse: () => viewSuche(null, { historyOnly: true }) };
   const fn = views[current.view] || (() => route('start'));
   try { await fn(current.arg); } catch (e) { if (live()) showError(e); }
 }
@@ -842,7 +842,7 @@ async function viewEinstellungen() {
     el('div', { class: 'card' }, el('h2', {}, 'Meine Modelle'), mList),
     el('div', { class: 'card' }, el('h2', {}, 'Aktive Rollen'), renderAny(rollenListe.map((r) => r.name ? `${r.name}${r.typ ? ' (' + r.typ + ')' : ''}` : r))),
     el('div', { class: 'card' }, el('h2', {}, 'Zugang'), pwForm,
-      el('div', { class: 'actions' }, confirmButton('Auf diesem Gerät abmelden', async () => { await notificationSignOut(); try { await http('/logout', { method: 'POST' }); } catch { /* egal */ } store.token = null; route('login'); }, 'danger'))),
+      el('div', { class: 'actions' }, confirmButton('Auf diesem Gerät abmelden', async () => { await notificationSignOut(); try { await http('/logout', { method: 'POST' }); } catch { /* egal */ } store.token = null; if (typeof lernSitzungPruefen === 'function') lernSitzungPruefen(); route('login'); }, 'danger'))),
     el('p', { class: 'muted small' }, `App-Version ${APP_VERSION} · Schnittstelle: app-api`),
   );
 }

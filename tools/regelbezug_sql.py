@@ -7,6 +7,8 @@ Aufruf:  python3 -I tools/regelbezug_sql.py [--runden 1,2,3,4 | 5 | alle]       
          python3 -I tools/regelbezug_sql.py --runden 5 --sql --probe > x.sql     -> dasselbe, rollt am Ende absichtlich zurück (Bericht in der Meldung)
          --json                                                                   -> Zählungen als JSON (für inhalte/plan/regelbezug.md)
 Vorgabe für --runden wie tools/rollend_sql.py (1,2,3,4). Je Runde ein Paket (Größe); die Reihenfolge ist egal, ein zweiter Lauf ändert nichts.
+Runde 14 und 15 (FEHLBILD_NUR_LESEN_RUNDEN) dürfen mit --sql nur ALLEIN oder zusammen (nicht mit anderen Runden) erzeugt werden: ihre Fehlbilder sind schon eingespielt und werden nur lesend verglichen.
+Eine Mischung mit anderen Runden (auch „alle“) bricht mit Meldung ab (Auflage Werkstatt 1177); die Übersicht ohne --sql ist davon nicht betroffen.
 
 ZUORDNUNG Repo-Aufgabe -> Datenbank-Aufgabe (es gibt in der Datenbank keine Kennung):
   1. Einheit und Reihenfolge-Nummer r rechnet tools/rollend_sql.sammeln genau wie beim Einspielen (Runden 1-4: max_r + Platz unter allen Aufgaben
@@ -189,13 +191,33 @@ def sammeln(runden, ohne=()):
     return zeilen, abw, fehlt, z, weg, je_typ
 
 
+# Runde 14 ist am 28.11.2026 ohne Regel eingespielt worden (tools/tests/aus/rollend14_einspielen.sql, md5 b2d081b8da216e6d45691f55d0e73569: 640 Fehlbilder,
+# 0 Regeln). Die Regel-Kennung steht seit dem Nachtrag in den Dateien (inhalte/mathe-profi/rollend-14/regeln.py), kommt aber nur über rb_nachtrag_r14.sql
+# in die Datenbank. Damit das alte Paket bei jedem Neuerzeugen byteidentisch bleibt, lässt zeilen_neu die Regel dieser Kennungen weg.
+# Runde 15 (Paketbau nach Gegenprüfung 1209) ist nach demselben Muster gebaut: Aufgaben-Paket mit Fehlbildern, 0 Regeln; Regeln über rb_nachtrag_r15.sql.
+REGEL_ERST_IM_NACHTRAG = ('R14-', 'R15-')
+FEHLBILD_NUR_LESEN_RUNDEN = (14, 15)   # Nachtrag dieser Runden schreibt keine Fehlbilder (sie sind mit der Runde eingespielt), vergleicht sie nur lesend
+
+
+def gemischte_runden(runden):
+    """Auflage Werkstatt 1177: Ein Paket (--sql) ist entweder ganz „nur lesend“ (nur Runden aus FEHLBILD_NUR_LESEN_RUNDEN) oder ganz schreibend.
+    Eine Mischung würde die Fehlbilder der Nur-Lesen-Runde im gemeinsamen schreibenden Block einfügen. Rückgabe: Meldung oder None."""
+    lesen = [r for r in runden if r in FEHLBILD_NUR_LESEN_RUNDEN]
+    if lesen and len(lesen) != len(runden):
+        andere = [r for r in runden if r not in FEHLBILD_NUR_LESEN_RUNDEN]
+        return (f'ABBRUCH: Runde {",".join(map(str, lesen))} darf nur lesend verglichen werden (ihre Fehlbilder sind schon eingespielt), '
+                f'--runden {",".join(map(str, runden))} mischt sie mit schreibenden Runden ({",".join(map(str, andere))}). '
+                f'Bitte getrennt erzeugen: --runden {",".join(map(str, lesen))} --sql und --runden {",".join(map(str, andere))} --sql.')
+    return None
+
+
 def zeilen_neu(plan, je):
     """Für ein Einspiel-Paket von rollend_sql: Regel und Fehlbilder der Aufgaben, wie sie in der Datei stehen (= wie sie gerade eingefügt werden)."""
     rep, zeilen = repo_eintraege(), []
     for t, rows in je.items():
         for k, row in rows:
             e = rep[k]
-            regel = e.get('regel') or None
+            regel = None if k.startswith(REGEL_ERST_IM_NACHTRAG) else (e.get('regel') or None)
             if regel and not KENNUNG.match(regel): raise SystemExit(f'{k}: Regel „{regel}“ ist keine Kennung')
             fb, _ = fehlbilder(e, row)
             if not regel and not fb: continue
@@ -208,8 +230,11 @@ def q(s):
     return 'null' if s is None else "'" + str(s).replace("'", "''") + "'"
 
 
-def block(zeilen, titel, probe=False):
-    """SQL-Block: prüft Zuordnung, fügt ein (on conflict nichts), prüft jedes Fehlbild an der Datenbank. Eine Transaktion (ein Aufruf)."""
+def block(zeilen, titel, probe=False, fb_lesen=False):
+    """SQL-Block: prüft Zuordnung, fügt ein (on conflict nichts), prüft jedes Fehlbild an der Datenbank. Eine Transaktion (ein Aufruf).
+    fb_lesen (nur Runde 14, FEHLBILD_NUR_LESEN_RUNDEN): schreibt NICHTS in schule.aufgabe_fehlbild; die Fehlbilder (schon mit der Runde eingespielt) werden nur
+    gelesen und feldweise mit dem Soll verglichen (fehlend, zusätzlich oder abweichend = Abbruch, alles zurück, auch die Regeln). Neue Regeln: nur alle (Erstlauf)
+    oder keine (vollständige Wiederholung); ein Teilvorbestand bricht ab."""
     werte = []
     for x in zeilen:
         js = json.dumps(x['fb'], ensure_ascii=False)
@@ -220,7 +245,7 @@ def block(zeilen, titel, probe=False):
     n_fb = sum(len(x['fb']) for x in zeilen)
     ende = ("  raise exception 'PROBELAUF bestanden, ALLES zurückgerollt (nichts eingespielt): % Aufgaben, % Regeln neu, % Fehlbilder neu', "
             "array_length(v_ids, 1), n_regel_neu, n_fb_neu;\n" if probe else '')
-    return f"""-- RB-S Regelbezug: {titel}: {len(zeilen)} Aufgaben, {n_regel} Regeln, {n_fb} Fehlbilder. Ein Aufruf, eine Transaktion; Abweichung = alles zurück.
+    text = f"""-- RB-S Regelbezug: {titel}: {len(zeilen)} Aufgaben, {n_regel} Regeln, {n_fb} Fehlbilder. Ein Aufruf, eine Transaktion; Abweichung = alles zurück.
 select set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
 do $rbnach$
 declare z record; a schule.aufgabe; n int; f jsonb; b jsonb; v jsonb; fehler text[] := '{{}}'; v_ids bigint[] := '{{}}'; v_alt schule.aufgabe_fehlbild;
@@ -275,6 +300,24 @@ begin
 {ende}  raise notice 'RB-S Regelbezug: % Aufgaben, % Regeln neu, % Fehlbilder neu (zweiter Lauf: 0 und 0)', array_length(v_ids, 1), n_regel_neu, n_fb_neu;
 end $rbnach$;
 """
+    if not fb_lesen:
+        return text
+    teile = [
+        ("""      insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung, fehlbild, regel)
+      values (a.id, (f->>'nr')::smallint, f->>'art', (f->>'luecke')::smallint, f->>'wert', f->>'text', f->>'fehlbild', f->>'regel') on conflict do nothing;
+      get diagnostics c = row_count; n_fb_neu := n_fb_neu + c;
+""", ""),
+        ("Fehlbild %s steht schon anders da (oder gleicher Schlüssel unter anderer Nummer)", "Fehlbild %s fehlt oder weicht vom Soll ab (nur lesender Vergleich, es wird nichts geschrieben)"),
+        ("  if coalesce(array_length(v_ids, 1), 0) <> ",
+         "  if n_regel_neu not in (0, " + str(n_regel) + ") then\n    raise exception 'RB-S Regelbezug ABBRUCH: % Regeln neu, erlaubt sind nur 0 (Wiederholung) oder " + str(n_regel) + " (Erstlauf) – Teilvorbestand', n_regel_neu; end if;\n"
+         "  if coalesce(array_length(v_ids, 1), 0) <> "),
+        ("-- RB-S Regelbezug: " + titel + ":", "-- RB-S Regelbezug (Fehlbilder nur lesend verglichen, nicht geschrieben): " + titel + ":"),
+    ]
+    for alt, neu in teile:
+        assert text.count(alt) == 1, alt[:60]
+        text = text.replace(alt, neu)
+    assert 'insert into schule.aufgabe_fehlbild' not in text
+    return text
 
 
 def main():
@@ -289,8 +332,11 @@ def main():
             print('ABBRUCH: Aufgaben ohne eingespieltes Gegenstück:\n' + '\n'.join(fehlt), file=sys.stderr); sys.exit(1)
         if not zeilen:
             print('ABBRUCH: nichts zu übernehmen', file=sys.stderr); sys.exit(1)
+        gemischt = gemischte_runden(runden)
+        if gemischt:
+            print(gemischt, file=sys.stderr); sys.exit(1)
         for a in abw: print('Abweichung:', a, file=sys.stderr)
-        print(block(zeilen, f'Nachtrag rollend-{",".join(map(str, runden))}', '--probe' in argv), end='')
+        print(block(zeilen, f'Nachtrag rollend-{",".join(map(str, runden))}', '--probe' in argv, fb_lesen=all(r in FEHLBILD_NUR_LESEN_RUNDEN for r in runden)), end='')
         return
     print(f'Runden {",".join(map(str, runden))}: {z["aufgaben"]} Aufgaben, mit Regel {z["mit_regel"]}; Fehlbilder {z["fehlbilder"]} '
           f'(mit Kennung {z["fehlbilder_mit_kennung"]}), übernehmbar {z["fb_uebernommen"]} (mit Kennung {z["fb_uebernommen_mit_kennung"]}); '

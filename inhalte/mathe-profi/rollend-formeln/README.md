@@ -45,7 +45,7 @@ Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verf
 
 ## Tabelle je Aufgabe (Vorgabe 19)
 
-„✓“: Punkte 1–17 von Hand durchgesehen (Wörter, Variable eingeführt, Sachlage möglich, Zahlenbereich, Modell vollständig, Antwort nicht in Text oder Tipp – letzteres auch vom Werkzeug geprüft, eine richtige Möglichkeit, Fehlbilder als Rechnung). Blindlösung: 1. Lauf 39 von 40 wie Soll (Abweichung V021); nach den Befunden geändert: V005, V012, V013, V015, V016, V020, V021, V023, V029, V032, V036, V037 (Lauf für diese steht aus). V014 geprüft und belassen.
+„✓“: Punkte 1–17 von Hand durchgesehen (Wörter, Variable eingeführt, Sachlage möglich, Zahlenbereich, Modell vollständig, Antwort nicht in Text oder Tipp – letzteres auch vom Werkzeug geprüft, eine richtige Möglichkeit, Fehlbilder als Rechnung). Blindlösung: 1. Lauf 39 von 40 wie Soll (Abweichung V021); nach den Befunden geändert: V005, V012, V013, V015, V016, V020, V021, V023, V029, V032, V036, V037 (Lauf für diese steht aus). V014 geprüft und belassen. 2. Lauf der 12: alle wie Soll. Danach nur Fehlbilder bereinigt (Paket-Werkzeug): ganze Zahlen in den Lücken-Fehlbildern von V009, V015, V025, V031, V033, V039, glatte Werte statt periodischer in V010, V026, V030; Aufgabentexte unverändert.
 
 | Kennung | Etappe | Form | Stufe | Antwort | Soll | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|---|

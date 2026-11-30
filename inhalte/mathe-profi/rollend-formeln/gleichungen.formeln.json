@@ -433,10 +433,10 @@
     },
     {
      "luecke": 2,
-     "antwort": 6.5,
-     "fehlbild": "fb.gegenrechnung.reihenfolge_nicht_umgekehrt",
-     "regel_des_fehlbilds": "rr.gegenrechnung",
-     "beschreibung": "erst geteilt, dann die Grundgebühr abgezogen: 19 : 2 − 3"
+     "antwort": 16,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nach dem Abziehen nicht durch 2 geteilt"
     }
    ],
    "aufgabe": {
@@ -478,16 +478,10 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": -38.81578947368421,
-     "fehlbild": "fb.gegenrechnung.reihenfolge_nicht_umgekehrt",
-     "regel_des_fehlbilds": "rr.gegenrechnung",
-     "beschreibung": "erst geteilt, dann die Anfahrt abgezogen"
-    },
-    {
-     "antwort": 7.368421052631579,
+     "antwort": 7220,
      "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
      "regel_des_fehlbilds": "rr.gegenrechnung",
-     "beschreibung": "die Anfahrt addiert statt abgezogen"
+     "beschreibung": "nach dem Abziehen mit 38 malgenommen statt geteilt"
     },
     {
      "antwort": 190,
@@ -771,17 +765,17 @@
     },
     {
      "luecke": 2,
-     "antwort": 14.5,
+     "antwort": 24,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Grundgebühr nicht abgezogen"
+     "beschreibung": "nach dem Abziehen der Grundgebühr nicht durch 2 geteilt"
     },
     {
      "luecke": 2,
-     "antwort": 9.5,
-     "fehlbild": "fb.gegenrechnung.reihenfolge_nicht_umgekehrt",
+     "antwort": 17,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
      "regel_des_fehlbilds": "rr.gegenrechnung",
-     "beschreibung": "erst durch 2 geteilt, dann die Grundgebühr abgezogen"
+     "beschreibung": "die Grundgebühr addiert statt abgezogen"
     }
    ],
    "aufgabe": {
@@ -1307,10 +1301,10 @@
     },
     {
      "luecke": 1,
-     "antwort": 0.25,
+     "antwort": 45,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "v durch s geteilt statt s durch v"
+     "beschreibung": "15 von 60 abgezogen statt geteilt"
     },
     {
      "luecke": 2,
@@ -1366,10 +1360,10 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": 25.714285714285715,
+     "antwort": 3150,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geteilt statt malgenommen"
+     "beschreibung": "das Komma bei 3,5 übersehen"
     },
     {
      "antwort": 93.5,
@@ -1579,10 +1573,10 @@
      "beschreibung": "mit v malgenommen und durch 100 geteilt"
     },
     {
-     "antwort": 0.2222222222222222,
+     "antwort": 270,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "v durch s geteilt"
+     "beschreibung": "die Zeit in Minuten statt in Stunden angegeben"
     }
    ],
    "aufgabe": {
@@ -1635,10 +1629,10 @@
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 0.2,
+     "antwort": 10,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "km durch Minuten geteilt und nicht in Stunden umgerechnet"
+     "beschreibung": "die Strecke als Geschwindigkeit genommen"
     },
     {
      "luecke": 1,
@@ -1649,10 +1643,10 @@
     },
     {
      "luecke": 2,
-     "antwort": 1.75,
+     "antwort": 126,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zeit in Stunden statt in Minuten angegeben"
+     "beschreibung": "mit 6 statt mit 5 Minuten je Kilometer gerechnet"
     },
     {
      "luecke": 2,
@@ -1751,10 +1745,10 @@
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 17.5,
-     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
-     "regel_des_fehlbilds": "rr.gegenrechnung",
-     "beschreibung": "durch 2 geteilt statt mit 2 malgenommen"
+     "antwort": 37,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "2 addiert statt mit 2 malgenommen"
     },
     {
      "luecke": 2,
@@ -2067,10 +2061,10 @@
     },
     {
      "luecke": 2,
-     "antwort": 1.5,
+     "antwort": 432,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "durch 2 geteilt statt mit 2 malgenommen"
+     "beschreibung": "mit 12 malgenommen statt durch 12 geteilt"
     }
    ],
    "aufgabe": {

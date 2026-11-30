@@ -66,12 +66,12 @@ neu(T, "zwei_schritte", "lueckenweg", L(
     "Was zuletzt dazukam, kommt zuerst weg: erst die Grundgebühr, dann das „mal 2“.",
     "19 − 3 = 16, dann 16 : 2 = 8 km. Probe: 3 + 2 · 8 = 19.",
     {0: [(22, GLEICH, "die Grundgebühr addiert statt abgezogen", "19 + 3")],
-     1: [(32, GLEICH, "mit 2 malgenommen statt geteilt", "{1} * 2"), (6.5, REIHE, "erst geteilt, dann die Grundgebühr abgezogen: 19 : 2 − 3", "19 / 2 - 3")]}), regel=GR)
+     1: [(32, GLEICH, "mit 2 malgenommen statt geteilt", "{1} * 2"), (16, None, "nach dem Abziehen nicht durch 2 geteilt", "{1}")]}), regel=GR)
 neu(T, "zwei_schritte", "anwenden", Z(
     "Für einen Handwerker gilt K = 45 + 38 · t: K sind die Kosten in €, 45 € kostet die Anfahrt, t ist die Arbeitszeit in Stunden. Die Rechnung beträgt 235 €. Wie viele Stunden hat er gearbeitet?",
     5, "(235 - 45) / 38", "190 / 38", "Erst die Anfahrt abziehen, dann durch den Preis je Stunde teilen.",
     "235 − 45 = 190, dann 190 : 38 = 5 Stunden. Probe: 45 + 38 · 5 = 235.",
-    [B("235 / 38 - 45", "erst geteilt, dann die Anfahrt abgezogen", REIHE), B("(235 + 45) / 38", "die Anfahrt addiert statt abgezogen", GLEICH), B("235 - 45", "nach dem Abziehen nicht durch 38 geteilt")], einheit="h"), g="direkt", regel=GR)
+    [B("(235 - 45) * 38", "nach dem Abziehen mit 38 malgenommen statt geteilt", GLEICH), B("235 - 45", "nach dem Abziehen nicht durch 38 geteilt")], einheit="h"), g="direkt", regel=GR)
 neu(T, "zwei_schritte", "anwenden", Z(
     "In einem Fitnessstudio zahlt man einmal 30 € Aufnahmegebühr und dann 25 € für jeden Monat. Für die Kosten nach n Monaten gilt K = 30 + 25 · n (K in €). Lea hat bisher 280 € bezahlt. Wie viele Monate ist sie schon Mitglied?",
     10, "(280 - 30) / 25", "250 / 25", "Gehe rückwärts: Was kam zuletzt dazu?",
@@ -88,7 +88,7 @@ neu(T, "zwei_schritte", "umkehren", L(
     "Für die Grundgebühr stellst du die Formel nach G um. Für die Strecke gehst du danach rückwärts vor.",
     "Nach G umgestellt: G = K − 2 · s = 19 − 14 = 5 €. Für 29 €: erst die Grundgebühr abziehen, 29 − 5 = 24, dann durch 2 teilen: s = 12 km. Probe: 5 + 2 · 12 = 29.",
     {0: [(17, None, "nur den Preis für einen Kilometer abgezogen statt den für alle 7 km", "19 - 2"), (12, None, "die 7 km statt der Kosten für 7 km abgezogen", "19 - 7")],
-     1: [(14.5, None, "die Grundgebühr nicht abgezogen", "29 / 2"), (9.5, REIHE, "erst durch 2 geteilt, dann die Grundgebühr abgezogen", "29 / 2 - {1}")]}), g="rueckwaerts", regel=GR)
+     1: [(24, None, "nach dem Abziehen der Grundgebühr nicht durch 2 geteilt", "29 - {1}"), (17, GLEICH, "die Grundgebühr addiert statt abgezogen", "(29 + {1}) / 2")]}), g="rueckwaerts", regel=GR)
 neu(T, "zwei_schritte", "verfahren_waehlen", W(
     "Für ein Taxi gilt K = 5 + 2,5 · s (K in €, s in km). Can hat für eine Fahrt 30 € bezahlt. Mit welcher Rechnung bekommt er die gefahrene Strecke?",
     "(30 − 5) : 2,5",
@@ -172,13 +172,13 @@ neu(T, "einsetzen", "lueckenweg", L(
     "① = □; ② = □", [4, 240], ["60 / 15", "{1} * 60"], ["4", "240"],
     "Erst umstellen, dann einsetzen. Eine Stunde hat 60 Minuten.",
     "t = s : v = 60 km : 15 km/h = 4 h. km geteilt durch km/h ergibt h. 4 h = 4 · 60 = 240 Minuten.",
-    {0: [(900, GLEICH, "s mit v malgenommen statt geteilt", "60 * 15"), (0.25, None, "v durch s geteilt statt s durch v", "15 / 60")],
+    {0: [(900, GLEICH, "s mit v malgenommen statt geteilt", "60 * 15"), (45, None, "15 von 60 abgezogen statt geteilt", "60 - 15")],
      1: [(24, None, "nur mit 6 statt mit 60 malgenommen", "{1} * 6"), (64, None, "60 addiert statt malgenommen", "{1} + 60")]}), regel=GR)
 neu(T, "einsetzen", "anwenden", Z(
     "Ein Auto fährt 3,5 h lang mit gleichbleibend 90 km/h. Für die Strecke gilt s = v · t. Wie viele Kilometer fährt es?",
     315, "90 * 3.5", "90 * 3.5", "Setze v und t mit ihren Einheiten ein: km/h mal h ergibt km.",
     "s = v · t = 90 km/h · 3,5 h = 315 km.",
-    [B("90 / 3.5", "geteilt statt malgenommen"), B("90 + 3.5", "addiert statt malgenommen")], einheit="km"), g="direkt", regel=GR)
+    [B("90 * 35", "das Komma bei 3,5 übersehen"), B("90 + 3.5", "addiert statt malgenommen")], einheit="km"), g="direkt", regel=GR)
 neu(T, "einsetzen", "anwenden", Z(
     "Ein Radfahrer fährt mit gleichbleibend 16 km/h. Wie viele Minuten braucht er für 28 km? Benutze v = s : t.",
     105, "28 / 16 * 60", "1.75 * 60", "Stelle zuerst nach t um. Das Ergebnis ist in Stunden; rechne dann in Minuten um.",
@@ -194,8 +194,8 @@ neu(T, "einsetzen", "umkehren", L(
     "v = □ km/h; Zeit für 21 km: □ Minuten", [12, 105], ["10 / (50 / 60)", "21 / {1} * 60"], ["600 / 50", "21 * 5"],
     "50 Minuten sind 50/60 Stunden. Danach stellst du v = s : t nach t um.",
     "50 min = 5/6 h. v = s : t = 10 : 5/6 = 12 km/h. Für 21 km: t = s : v = 21 : 12 = 1,75 h = 105 Minuten. Kürzer: Für 1 km braucht sie 5 Minuten, also 21 · 5 = 105.",
-    {0: [(0.2, None, "km durch Minuten geteilt und nicht in Stunden umgerechnet", "10 / 50"), (5, None, "Minuten je km statt km je Stunde angegeben", "50 / 10")],
-     1: [(1.75, None, "die Zeit in Stunden statt in Minuten angegeben", "21 / {1}"), (252, GLEICH, "s mit v malgenommen statt geteilt", "21 * {1}")]}), g="rueckwaerts", regel=GR)
+    {0: [(10, None, "die Strecke als Geschwindigkeit genommen", "10"), (5, None, "Minuten je km statt km je Stunde angegeben", "50 / 10")],
+     1: [(126, None, "mit 6 statt mit 5 Minuten je Kilometer gerechnet", "21 * 6"), (252, GLEICH, "s mit v malgenommen statt geteilt", "21 * {1}")]}), g="rueckwaerts", regel=GR)
 neu(T, "einsetzen", "verfahren_waehlen", W(
     "Gesucht ist die Zeit für 63 km bei gleichbleibend 14 km/h. Welche Rechnung ergibt eine Zeit?",
     "63 km : 14 km/h",
@@ -208,7 +208,7 @@ neu(T, "einsetzen", "bruecke", Z(
     "Die Tabelle zeigt Zeit und Strecke eines Zuges, der mit gleichbleibender Geschwindigkeit fährt. Wie viele Stunden braucht der Zug für 405 km?",
     4.5, "405 / (180 / 2)", "405 / 90", "Bestimme zuerst die Geschwindigkeit aus der Tabelle, dann stelle v = s : t nach t um.",
     "v = s : t = 180 km : 2 h = 90 km/h (auch 270 : 3 = 90). Für 405 km: t = s : v = 405 : 90 = 4,5 h. Probe: 90 · 4,5 = 405.",
-    [B("405 / 180", "die Strecke aus der ersten Zeile als Geschwindigkeit genommen"), B("405 * 90 / 100", "mit v malgenommen und durch 100 geteilt"), B("90 / 405", "v durch s geteilt")], einheit="h",
+    [B("405 / 180", "die Strecke aus der ersten Zeile als Geschwindigkeit genommen"), B("405 * 90 / 100", "mit v malgenommen und durch 100 geteilt"), B("405 / 90 * 60", "die Zeit in Minuten statt in Stunden angegeben")], einheit="h",
     grafik=TAB(["Zeit t", "Strecke s"], ["2 h", "180 km"], ["3 h", "270 km"])), g="darstellung", regel=GR)
 neu(T, "einsetzen", "fehler_detektiv", FD(
     "Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht:",
@@ -223,7 +223,7 @@ neu(T, "geometrie", "lueckenweg", L(
     "① = □; ② = □", [70, 7], ["2 * 35", "{1} / 10"], ["70", "7"],
     "Rückwärts: zuerst das „: 2“, dann das „· g“ rückgängig machen.",
     "2 · 35 = 70 = g · h. Dann h = 70 : 10 = 7 cm. Probe: 10 · 7 : 2 = 35.",
-    {0: [(17.5, GLEICH, "durch 2 geteilt statt mit 2 malgenommen", "35 / 2")], 1: [(700, None, "mit 10 malgenommen statt geteilt", "{1} * 10")]}), regel=RE)
+    {0: [(37, None, "2 addiert statt mit 2 malgenommen", "35 + 2")], 1: [(700, None, "mit 10 malgenommen statt geteilt", "{1} * 10")]}), regel=RE)
 neu(T, "geometrie", "anwenden", Z(
     "Ein rechteckiger Garten hat den Flächeninhalt 91 m² und ist 13 m lang. Für das Rechteck gilt A = a · b. Wie breit ist der Garten?",
     7, "91 / 13", "91 / 13", "Stelle A = a · b nach b um.",
@@ -247,7 +247,7 @@ neu(T, "geometrie", "umkehren", L(
     "Rechne zuerst die Fläche des Rechtecks aus. Dann stelle die Flächenformel des Dreiecks nach h um.",
     "A = 9 · 4 = 36 cm². Für das Dreieck: 36 = 12 · h : 2, also 72 = 12 · h und h = 6 cm. Probe: 12 · 6 : 2 = 36.",
     {0: [(26, None, "den Umfang des Rechtecks statt des Flächeninhalts berechnet", "2 * 9 + 2 * 4")],
-     1: [(3, HALB, "das „: 2“ der Flächenformel vergessen: 36 : 12", "{1} / 12"), (1.5, None, "durch 2 geteilt statt mit 2 malgenommen", "{1} / 12 / 2")]}), g="rueckwaerts", regel=RE)
+     1: [(3, HALB, "das „: 2“ der Flächenformel vergessen: 36 : 12", "{1} / 12"), (432, None, "mit 12 malgenommen statt durch 12 geteilt", "{1} * 12")]}), g="rueckwaerts", regel=RE)
 neu(T, "geometrie", "verfahren_waehlen", W(
     "Ein Dreieck hat den Flächeninhalt 18 cm² und eine 4 cm lange Grundseite. Mit welcher Rechnung bekommt man die Höhe auf dieser Grundseite?",
     "2 · 18 : 4",

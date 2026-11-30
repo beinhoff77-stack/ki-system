@@ -114,16 +114,17 @@ neu(T, "verknuepfen", "sicherung", "begruenden", W(
     unterschied="Dort (Bonus, andere Etappe) die Höchstzahl bei sich schneidenden Geraden; hier alle möglichen Anzahlen bei zwei Parallelen, einschließlich 1 und 3 (Berühren). Warum kein Schema: Keine Maße gegeben, man muss alle Fälle selbst bilden.")
 # ═════════ verstehen ═════════
 neu(T, "verstehen", "test", "begruenden", W(
-    "Aussage: „Zwei Kreislinien haben zwei Schnittpunkte, wenn ihre Radien zusammen größer sind als der Abstand der Mittelpunkte.“ Welche Antwort stimmt?",
-    "Ein Gegenbeispiel zeigt, dass sie falsch ist: Radien 6 cm und 2 cm, Abstand 1 cm.",
-    [("Sie stimmt: Ein Gegenbeispiel gibt es nicht, die Kreise überlappen dann immer.", "Den Fall „Kreis im Kreis“ übersehen: Der kleine Kreis kann ganz im großen liegen", None),
-     ("Sie ist falsch, wie dieses Gegenbeispiel zeigt: Radien 3 cm und 3 cm, Abstand 6 cm.", "Ein Beispiel gewählt, das die Bedingung gar nicht erfüllt: 3 + 3 ist nicht größer als 6", 3 + 3 == 6),
-     ("Sie stimmt nur, wenn beide Radien gleich groß sind.", "Gedacht, nur gleich große Kreise machten Ausnahmen; das Gegenbeispiel hat verschiedene Radien", None)],
-    "Bei Radien 6 cm und 2 cm und 1 cm Abstand ist 6 + 2 = 8 größer als 1, die Bedingung ist erfüllt. Trotzdem liegt der kleine Kreis ganz im großen: 1 cm ist weniger als 6 − 2 = 4 cm. "
-    "Die Kreislinien treffen sich nicht. Ein Gegenbeispiel genügt, die Aussage ist falsch. Das Beispiel mit 3 cm, 3 cm und 6 cm erfüllt die Bedingung nicht.",
+    "Aussage: „Zwei Kreislinien haben zwei Schnittpunkte, wenn ihre Radien zusammen größer sind als der Abstand der Mittelpunkte.“ Welches Beispiel widerlegt die Aussage?",
+    "Radien 6 cm und 2 cm, Abstand 1 cm",
+    [("Radien 3 cm und 3 cm, Abstand 6 cm", "Erfüllt die Bedingung nicht: 3 + 3 ist nicht größer als 6; die Kreise berühren sich nur", 3 + 3 == 6),
+     ("Radien 5 cm und 4 cm, Abstand 3 cm", "Hier stimmt die Aussage: 5 + 4 ist größer als 3, und die Kreise schneiden sich zweimal", 5 - 4 < 3 < 5 + 4),
+     ("Radien 4 cm und 2 cm, Abstand 7 cm", "Erfüllt die Bedingung nicht: 4 + 2 ist kleiner als 7; die Kreise liegen getrennt", 4 + 2 < 7)],
+    "Ein Gegenbeispiel muss die Bedingung erfüllen (Radien zusammen größer als der Abstand) und darf trotzdem keine zwei Schnittpunkte haben. "
+    "Bei 6 cm und 2 cm mit 1 cm Abstand ist 6 + 2 = 8 größer als 1. Aber 1 cm ist weniger als 6 − 2 = 4 cm: Der kleine Kreis liegt ganz im großen, die Kreislinien treffen sich nicht. "
+    "Bei 3, 3, 6 und bei 4, 2, 7 ist die Bedingung nicht erfüllt, bei 5, 4, 3 stimmt die Aussage.",
     6 + 2 > 1 and 1 < 6 - 2), regel=AB, lehrplan=LP, idee="kreis_im_kreis_gegenbeispiel", bauplan="a", schema=False, alt=None,
     bestand="themen verstehen „Stimmt die Aussage? Zwei Kreise mit r = 5 cm, deren Mittelpunkte 11 cm auseinander liegen, schneiden sich.“; Erklärung zwei_kreise „Kreis im Kreis, kein Ort“",
-    unterschied="Dort wird eine Aussage mit festen Zahlen geprüft; hier eine allgemeine Regel, die man mit dem Fall „Kreis im Kreis“ widerlegt, und ein Ablenker nennt ein Beispiel, das die Bedingung nicht erfüllt. Warum kein Schema: Man muss ein passendes Gegenbeispiel erkennen, keine Zahl ausrechnen.")
+    unterschied="Dort wird eine Aussage mit festen Zahlen geprüft; hier wird zu einer allgemeinen Regel das Gegenbeispiel gesucht, zwei Ablenker erfüllen die Bedingung nicht, einer bestätigt die Aussage. Warum kein Schema: Man muss Bedingung und Folgerung getrennt prüfen. Fassung nach Urteil 1275 (reine Zahlenbeispiele statt Urteilssätze).")
 neu(T, "verstehen", "korrektur", "darstellung", W(
     "Ein Rasensprenger erreicht alles bis 5 m. Welche Punkte werden gegossen?",
     "Die Punkte, die 5 m oder weniger vom Sprenger entfernt sind",

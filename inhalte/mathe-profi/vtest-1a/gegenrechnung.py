@@ -393,7 +393,7 @@ def schnitt(r1, r2, e):
     return 2 if abs(r1 - r2) < e < r1 + r2 else (1 if e in (r1 + r2, abs(r1 - r2)) and e > 0 else 0)
 
 
-wahl("116", "Ein Gegenbeispiel zeigt", 6 + 2 > 1 and schnitt(6, 2, 1) == 0 and not 3 + 3 > 6)
+wahl_genau("116", lambda o: (lambda r1, r2, e: r1 + r2 > e and schnitt(r1, r2, e) != 2)(*zahlen_in(o)))   # Bedingung erfüllt, aber keine zwei Schnittpunkte
 menge_117 = {d for d in range(0, 11) if d <= 5}   # bis 5 m: höchstens 5 m
 wahl_genau("117", lambda o: {d for d in range(0, 11) if (d == 5 if "genau" in o else d < 5 if "weniger als" in o else d > 5 if "mehr als" in o else d <= 5)} == menge_117)
 mitte = [y for y in [F(k, 2) for k in range(-20, 40)] if abs(y - 0) == 3 and abs(y - 6) == 3]   # g bei 0, h bei 6
@@ -423,7 +423,7 @@ zahl("130", sum(1 for p_ in _it.permutations("3058") if p_[0] != "0" and int("".
 # quersumme (141–145; neunerregel 131–135 liegt im Vorrat)
 zahl("141", sum(1 for z in range(10) if qs(int(f"5{z}34")) % 3 == 0))
 zahl("142", next(n for n in range(100, 1000) if qs(n) % 4 == 0 and n % 4 != 0))
-wahl("143", "6 078 ist durch 3 teilbar: Die Quersumme 21", 6078 % 3 == 0 and qs(6078) == 21)
+zahl("143", sum(1 for n in (6078, 6081, 6083, 6096) if qs(n) % 3 == 0))
 wahl_genau("144", lambda o: int(o.replace(" ", "")) % 3 == 0)
 wahl("145", "Sie bleibt gleich", len({qs(int("".join(p))) for p in _it.permutations("4125")}) == 1)
 # primzahl

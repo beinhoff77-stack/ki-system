@@ -1,0 +1,1152 @@
+{
+ "stand": "2026-11-28",
+ "runde": "vtest-1b",
+ "kuerzel": "VT1B",
+ "titel": "gleichungen.ungleichungen",
+ "klasse": {
+  "gym_by": 8,
+  "rs_by": 7,
+  "ib_myp": 4
+ },
+ "themen": [
+  "gleichungen.ungleichungen"
+ ],
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), je Lernziel 1 Test + 2 Korrektur + 2 Sicherung (Einheiten, die noch nicht gekürzt sind: 1 + 3 + 3). Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, typ (Aufgabentyp g), form, stufe, zaehlt, lehrplan, ersetzt_test (nur test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp h, ohne Toleranz).",
+ "aufgaben": [
+  {
+   "kennung": "VT1B-170",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "umdrehen",
+   "pool": "test",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen lösen eine Ungleichung mit negativem Faktor; hier wird aus der Lösung auf den Faktor zurückgeschlossen, ein fehlendes Umdrehen in einer Rechnung gefunden und eine falsche Begründung für das Umdrehen beurteilt.",
+   "idee": "faktor_aus_loesung",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "12 / -4",
+    "6 - (-4)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "12 / 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Vorzeichen übersehen: 12 : 4"
+    },
+    {
+     "luecke": 1,
+     "antwort": -48,
+     "rechnung": "12 * -4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "malgenommen statt geteilt: 12 · (−4)"
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Lösung ohne Umdrehen als x < −4 gelesen und −6 und −5 gezählt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 11,
+     "rechnung": "6 - (-4) + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze −4 mitgezählt"
+    }
+   ],
+   "regel": "rr.waage",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "umdrehen",
+    "t": "umdrehen",
+    "p": "test",
+    "s": 3,
+    "g": "parameter",
+    "y": "luecken",
+    "f": {
+     "text": "In der Ungleichung a · x < 12 ist a eine feste Zahl ungleich 0. Löst man sie nach x auf, erhält man x > −4. Welche Zahl ist a? Und wie viele ganze Zahlen von −6 bis 6 (einschließlich) erfüllen die Ungleichung?",
+     "schablone": "a = □; Anzahl: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      -3,
+      10
+     ]
+    },
+    "c": [
+     "12 / -4",
+     "6 - (-4)"
+    ],
+    "w": "Aus a · x < 12 wird beim Teilen durch a entweder x < 12 : a (a positiv) oder, mit umgedrehtem Zeichen, x > 12 : a (a negativ). Da „>“ herauskommt, ist a negativ, und 12 : a = −4 gibt a = −3. Lösung x > −4: Von −6 bis 6 sind das −3, −2, …, 6, also 10 ganze Zahlen; die −4 selbst gehört nicht dazu. Ohne Umdrehen (x < −4) wären es nur −6 und −5."
+   }
+  },
+  {
+   "kennung": "VT1B-171",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "umdrehen",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen lösen eine Ungleichung mit negativem Faktor; hier wird aus der Lösung auf den Faktor zurückgeschlossen, ein fehlendes Umdrehen in einer Rechnung gefunden und eine falsche Begründung für das Umdrehen beurteilt.",
+   "idee": "zahl_aus_loesung",
+   "antwortform": "zahl",
+   "loesung_rechnung": "-7 * 2.5",
+   "fehlbilder": [
+    {
+     "antwort": 17.5,
+     "rechnung": "7 * 2.5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Minus vor der 7 übersehen"
+    },
+    {
+     "antwort": -2.5,
+     "rechnung": "-2.5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze 2,5 mit Minus als b genommen"
+    }
+   ],
+   "regel": "rr.waage",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "umdrehen",
+    "t": "umdrehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "In der Ungleichung −7x ≥ b ist b eine feste Zahl. Die Ungleichung hat die Lösung x ≤ 2,5. Welche Zahl ist b?"
+    },
+    "o": {
+     "wert": -17.5
+    },
+    "c": "-7 * 2.5",
+    "w": "Teilen durch −7 dreht das Zeichen um: x ≤ b : (−7). Das soll x ≤ 2,5 sein, also b : (−7) = 2,5 und b = −17,5. Probe: x = 2,5 gibt −17,5 ≥ −17,5, x = 3 gibt −21 ≥ −17,5, das ist falsch."
+   }
+  },
+  {
+   "kennung": "VT1B-172",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "umdrehen",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen lösen eine Ungleichung mit negativem Faktor; hier wird aus der Lösung auf den Faktor zurückgeschlossen, ein fehlendes Umdrehen in einer Rechnung gefunden und eine falsche Begründung für das Umdrehen beurteilt.",
+   "idee": "fehlendes_umdrehen",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "2",
+    "-4 + 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Abziehen in Zeile 1 für falsch gehalten; es ist richtig"
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erst den Schluss in Zeile 3 für falsch gehalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": -4,
+     "rechnung": "-4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze −4 mitgezählt"
+    },
+    {
+     "luecke": 2,
+     "antwort": -5,
+     "rechnung": "-5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Oles Zahl übernommen"
+    }
+   ],
+   "regel": "rr.waage",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "umdrehen",
+    "t": "umdrehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Ole löst 7 − 2x < 15. Zeile 1: Auf beiden Seiten 7 abziehen: −2x < 8. Zeile 2: Durch −2 teilen: x < −4. Zeile 3: Also ist zum Beispiel −5 eine Lösung. In welcher Zeile steckt der erste Fehler, und welche ist die kleinste ganze Zahl, die die Ungleichung erfüllt?",
+     "schablone": "Fehler in Zeile □; kleinste ganze Lösung: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      2,
+      -3
+     ]
+    },
+    "c": [
+     "2",
+     "-4 + 1"
+    ],
+    "w": "Zeile 1 stimmt. In Zeile 2 wird durch die negative Zahl −2 geteilt, dabei muss das Zeichen umgedreht werden: x > −4. Die −4 gehört nicht dazu, die kleinste ganze Lösung ist −3. Probe: 7 − 2 · (−3) = 13 < 15 stimmt; Oles −5 gibt 17 < 15, das ist falsch."
+   }
+  },
+  {
+   "kennung": "VT1B-173",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "umdrehen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen lösen eine Ungleichung mit negativem Faktor; hier wird aus der Lösung auf den Faktor zurückgeschlossen, ein fehlendes Umdrehen in einer Rechnung gefunden und eine falsche Begründung für das Umdrehen beurteilt.",
+   "idee": "grund_fuers_umdrehen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "1 + 1 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht umgedreht; dann hätte nur −4x < 12 die Form „x < …“"
+    },
+    {
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auch bei −4x < 12 die Form „x < …“ behalten, obwohl dort umgedreht werden muss"
+    }
+   ],
+   "regel": "rr.waage",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "umdrehen",
+    "t": "umdrehen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Löse die fünf Ungleichungen 5x > 15, −5x > 15, −5x > −15, −4x < 12 und −7x > 14 jeweils nach x auf. Bei wie vielen hat die Lösung die Form „x < eine Zahl“?"
+    },
+    "o": {
+     "wert": 3
+    },
+    "c": "1 + 1 + 1",
+    "w": "Teilt man durch eine negative Zahl, dreht sich das Zeichen um. 5x > 15 gibt x > 3. −5x > 15 gibt x < −3. −5x > −15 gibt x < 3. −4x < 12 gibt x > −3. −7x > 14 gibt x < −2. Die Form „x < …“ haben also 3 Ungleichungen. Ohne Umdrehen hätte nur −4x < 12 diese Form."
+   }
+  },
+  {
+   "kennung": "VT1B-174",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "umdrehen",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen lösen eine Ungleichung mit negativem Faktor; hier wird aus der Lösung auf den Faktor zurückgeschlossen, ein fehlendes Umdrehen in einer Rechnung gefunden und eine falsche Begründung für das Umdrehen beurteilt.",
+   "idee": "umdrehen_rechnen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(29 - 5) / -6 - 1",
+   "fehlbilder": [
+    {
+     "antwort": -4,
+     "rechnung": "-4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze −4 mitgenommen"
+    },
+    {
+     "antwort": -3,
+     "rechnung": "-3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht umgedreht (x > −4) und die kleinste ganze Lösung genannt"
+    }
+   ],
+   "regel": "rr.waage",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "umdrehen",
+    "t": "umdrehen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Gib die größte ganze Zahl x an, für die −6x + 5 > 29 gilt."
+    },
+    "o": {
+     "wert": -5
+    },
+    "c": "(29 - 5) / -6 - 1",
+    "w": "5 abziehen: −6x > 24. Durch −6 teilen und umdrehen: x < −4. Die −4 gehört nicht dazu, die größte ganze Zahl ist −5. Probe: x = −5 gibt 35 > 29, stimmt; x = −4 gibt 29 > 29, falsch."
+   }
+  },
+  {
+   "kennung": "VT1B-175",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "intervall",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen geben eine Lösungsmenge als Intervall an; hier wird aus dem Intervall auf eine Zahl der Ungleichung zurückgeschlossen, die Grenze über die kleinste ganze Lösung geprüft und eine Ungleichung mit Parameter so gewählt, dass eine bestimmte Zahl die größte Lösung ist.",
+   "idee": "grenze_und_kleinste",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "(11 - 3) / -2",
+    "-4 + 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "(11 - 3) / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht auf das Minus vor 2x geachtet"
+    },
+    {
+     "luecke": 1,
+     "antwort": -7,
+     "rechnung": "(11 + 3) / -2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 3 addiert statt abgezogen"
+    },
+    {
+     "luecke": 2,
+     "antwort": -4,
+     "rechnung": "-4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze mitgezählt; bei „>“ gehört sie nicht dazu"
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "4 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "ohne Umdrehen und mit falschem Vorzeichen gerechnet"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "intervall",
+    "t": "intervall",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "luecken",
+    "f": {
+     "text": "Die Lösungsmenge der Ungleichung 3 − 2x < 11 ist ein Intervall. Gib seine Grenze an und die kleinste ganze Zahl, die zum Intervall gehört.",
+     "schablone": "Grenze: □; kleinste ganze Zahl: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      -4,
+      -3
+     ]
+    },
+    "c": [
+     "(11 - 3) / -2",
+     "-4 + 1"
+    ],
+    "w": "3 abziehen: −2x < 8. Durch −2 teilen und umdrehen: x > −4. Das Intervall ist ]−4; ∞[; die Klammer zeigt von der −4 weg, die Grenze gehört nicht dazu. Die kleinste ganze Zahl darin ist −3."
+   }
+  },
+  {
+   "kennung": "VT1B-176",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "intervall",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen geben eine Lösungsmenge als Intervall an; hier wird aus dem Intervall auf eine Zahl der Ungleichung zurückgeschlossen, die Grenze über die kleinste ganze Lösung geprüft und eine Ungleichung mit Parameter so gewählt, dass eine bestimmte Zahl die größte Lösung ist.",
+   "idee": "zahl_aus_intervall",
+   "antwortform": "zahl",
+   "loesung_rechnung": "2 - 5 * 3",
+   "fehlbilder": [
+    {
+     "antwort": 13,
+     "rechnung": "5 * 3 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Vorzeichen vertauscht: 15 − 2"
+    },
+    {
+     "antwort": 17,
+     "rechnung": "2 + 5 * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "15 addiert statt abgezogen"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "intervall",
+    "t": "intervall",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "In der Ungleichung 5x + c ≥ 2 ist c eine feste Zahl. Die Lösungsmenge ist das Intervall [3; ∞[. Welche Zahl ist c?"
+    },
+    "o": {
+     "wert": -13
+    },
+    "c": "2 - 5 * 3",
+    "w": "An der Grenze 3 sind beide Seiten gleich: 5 · 3 + c = 2, also c = 2 − 15 = −13. Probe: 5x − 13 ≥ 2 gibt 5x ≥ 15 und x ≥ 3, das ist [3; ∞[."
+   }
+  },
+  {
+   "kennung": "VT1B-177",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "intervall",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen geben eine Lösungsmenge als Intervall an; hier wird aus dem Intervall auf eine Zahl der Ungleichung zurückgeschlossen, die Grenze über die kleinste ganze Lösung geprüft und eine Ungleichung mit Parameter so gewählt, dass eine bestimmte Zahl die größte Lösung ist.",
+   "idee": "zaehlen_im_intervall",
+   "antwortform": "zahl",
+   "loesung_rechnung": "-7 - (-12) + 1",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "rechnung": "0 - (-7) + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht umgedreht und x ≥ −7 gezählt: −7 bis 0"
+    },
+    {
+     "antwort": 5,
+     "rechnung": "-7 - (-12)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze −7 nicht mitgezählt"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "intervall",
+    "t": "intervall",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Wie viele ganze Zahlen von −12 bis 0 (einschließlich) liegen in der Lösungsmenge der Ungleichung −3x ≥ 21?"
+    },
+    "o": {
+     "wert": 6,
+     "einheit": "Zahlen"
+    },
+    "c": "-7 - (-12) + 1",
+    "w": "Durch −3 teilen und umdrehen: x ≤ −7. Das Intervall ist ]−∞; −7], die −7 gehört dazu. Von −12 bis 0 sind das −12, −11, −10, −9, −8, −7, also 6 Zahlen."
+   }
+  },
+  {
+   "kennung": "VT1B-178",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "intervall",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen geben eine Lösungsmenge als Intervall an; hier wird aus dem Intervall auf eine Zahl der Ungleichung zurückgeschlossen, die Grenze über die kleinste ganze Lösung geprüft und eine Ungleichung mit Parameter so gewählt, dass eine bestimmte Zahl die größte Lösung ist.",
+   "idee": "parameter_aus_intervall",
+   "antwortform": "zahl",
+   "loesung_rechnung": "6 * 3.5",
+   "fehlbilder": [
+    {
+     "antwort": 3.5,
+     "rechnung": "3.5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze 3,5 als k genommen"
+    },
+    {
+     "antwort": 9.5,
+     "rechnung": "3.5 + 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "6 addiert statt malgenommen"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "intervall",
+    "t": "intervall",
+    "p": "sicherung",
+    "s": 3,
+    "g": "parameter",
+    "y": "zahl",
+    "f": {
+     "text": "Für welche Zahl k beschreibt das Intervall ]−∞; 3,5[ genau alle Lösungen der Ungleichung 6x < k?"
+    },
+    "o": {
+     "wert": 21
+    },
+    "c": "6 * 3.5",
+    "w": "Aus 6x < k folgt x < k : 6. Das Intervall ]−∞; 3,5[ heißt x < 3,5, also k : 6 = 3,5 und k = 21. Probe: 6x < 21 gibt x < 3,5."
+   }
+  },
+  {
+   "kennung": "VT1B-179",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "intervall",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen geben eine Lösungsmenge als Intervall an; hier wird aus dem Intervall auf eine Zahl der Ungleichung zurückgeschlossen, die Grenze über die kleinste ganze Lösung geprüft und eine Ungleichung mit Parameter so gewählt, dass eine bestimmte Zahl die größte Lösung ist.",
+   "idee": "intervall_rechnen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(9 + 6) / -3 + 1",
+   "fehlbilder": [
+    {
+     "antwort": -5,
+     "rechnung": "-5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze −5 mitgezählt"
+    },
+    {
+     "antwort": -3,
+     "rechnung": "(9 + 3) / -3 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Klammer zu 2x − 3 aufgelöst"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "intervall",
+    "t": "intervall",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Die Lösungsmenge der Ungleichung 2(x − 3) < 5x + 9 ist ein Intervall. Welche ist die kleinste ganze Zahl in diesem Intervall?"
+    },
+    "o": {
+     "wert": -4
+    },
+    "c": "(9 + 6) / -3 + 1",
+    "w": "Klammer auflösen: 2x − 6 < 5x + 9. 5x abziehen: −3x − 6 < 9. 6 addieren: −3x < 15. Durch −3 teilen und umdrehen: x > −5. Intervall ]−5; ∞[; −5 gehört nicht dazu, die kleinste ganze Zahl ist −4."
+   }
+  },
+  {
+   "kennung": "VT1B-180",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "pruefen",
+   "pool": "test",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen prüfen eine Lösung durch Einsetzen; hier zeigt eine Probe, dass eine Rechnung falsch ist, eine Sachrechnung wird an der Grenze geprüft und beurteilt, was eine einzelne Probe weit weg von der Grenze zeigt.",
+   "idee": "probe_widerspricht",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "2",
+    "3 - (-5) + 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Probe in Zeile 3 für falsch gehalten; sie ist richtig gerechnet"
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erst den Schluss in Zeile 4 für falsch gehalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "5 - 3 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Leas Lösung x ≥ 3 gezählt: 3, 4, 5"
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "3 - (-5)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze 3 nicht mitgezählt"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "test",
+    "s": 3,
+    "g": "fehler",
+    "y": "luecken",
+    "f": {
+     "text": "Lea löst 14 − 4x ≥ 2. Zeile 1: 14 abziehen: −4x ≥ −12. Zeile 2: Durch −4 teilen: x ≥ 3. Zeile 3: Probe mit x = 0: 14 − 0 = 14, und 14 ≥ 2 stimmt. Zeile 4: Also ist x ≥ 3 die Lösung. In welcher Zeile steckt der erste Fehler, und wie viele ganze Zahlen von −5 bis 5 (einschließlich) erfüllen die Ungleichung?",
+     "schablone": "Fehler in Zeile □; Anzahl: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      2,
+      9
+     ]
+    },
+    "c": [
+     "2",
+     "3 - (-5) + 1"
+    ],
+    "w": "Zeile 1 stimmt. In Zeile 2 wird durch −4 geteilt, ohne das Zeichen umzudrehen; richtig ist x ≤ 3. Die Probe in Zeile 3 ist richtig gerechnet und passt nicht zu Leas Ergebnis: 0 erfüllt die Ungleichung, liegt aber nicht in x ≥ 3. Von −5 bis 5 erfüllen −5, −4, …, 3 die Ungleichung, das sind 9 Zahlen."
+   }
+  },
+  {
+   "kennung": "VT1B-181",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "pruefen",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen prüfen eine Lösung durch Einsetzen; hier zeigt eine Probe, dass eine Rechnung falsch ist, eine Sachrechnung wird an der Grenze geprüft und beurteilt, was eine einzelne Probe weit weg von der Grenze zeigt.",
+   "idee": "zahl_aus_grenze",
+   "antwortform": "zahl",
+   "loesung_rechnung": "20 - 3 * 4",
+   "fehlbilder": [
+    {
+     "antwort": 16,
+     "rechnung": "20 - 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 3 vor dem x vergessen"
+    },
+    {
+     "antwort": 32,
+     "rechnung": "20 + 3 * 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "12 addiert statt abgezogen"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "In der Ungleichung 3x + c < 20 ist c eine feste Zahl. Ihre Lösung ist x < 4. Prüfe an der Grenze: Welche Zahl ist c?"
+    },
+    "o": {
+     "wert": 8
+    },
+    "c": "20 - 3 * 4",
+    "w": "An der Grenze 4 sind beide Seiten gleich: 3 · 4 + c = 20, also c = 8. Probe: 3x + 8 < 20 gibt 3x < 12 und x < 4."
+   }
+  },
+  {
+   "kennung": "VT1B-182",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "pruefen",
+   "pool": "korrektur",
+   "typ": "einkleidung",
+   "form": "bruecke",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen prüfen eine Lösung durch Einsetzen; hier zeigt eine Probe, dass eine Rechnung falsch ist, eine Sachrechnung wird an der Grenze geprüft und beurteilt, was eine einzelne Probe weit weg von der Grenze zeigt.",
+   "idee": "sachprobe",
+   "antwortform": "zahl",
+   "loesung_rechnung": "12 + 7 * 6",
+   "fehlbilder": [
+    {
+     "antwort": 42,
+     "rechnung": "7 * 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Getränke vergessen"
+    },
+    {
+     "antwort": 114,
+     "rechnung": "(12 + 7) * 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Punkt vor Strich nicht beachtet"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Für eine Party kauft Ben Getränke für 12 € und Pizzen zu je 7 €. Er will weniger als 50 € ausgeben; für x Pizzen gilt 12 + 7x < 50. Ben glaubt, dass 6 Pizzen noch gehen. Mache die Probe: Wie viel Euro kosten die Getränke und 6 Pizzen zusammen?"
+    },
+    "o": {
+     "wert": 54,
+     "einheit": "€"
+    },
+    "c": "12 + 7 * 6",
+    "w": "12 + 7 · 6 = 12 + 42 = 54 €. 54 < 50 ist falsch: 6 Pizzen gehen nicht. Aus 12 + 7x < 50 folgt 7x < 38 und x < 5,43; es gehen höchstens 5 Pizzen (12 + 35 = 47 €)."
+   }
+  },
+  {
+   "kennung": "VT1B-183",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "pruefen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen prüfen eine Lösung durch Einsetzen; hier zeigt eine Probe, dass eine Rechnung falsch ist, eine Sachrechnung wird an der Grenze geprüft und beurteilt, was eine einzelne Probe weit weg von der Grenze zeigt.",
+   "idee": "probe_nahe_grenze",
+   "antwortform": "zahl",
+   "loesung_rechnung": "4 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "rechnung": "4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Sams Grenze 4 genommen; sie gehört nach seiner Lösung gar nicht dazu"
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 6 genommen; sie erfüllt die Ungleichung"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Sam hat die Ungleichung 2x + 3 > 13 falsch gelöst und x > 4 erhalten. Er prüft nur mit x = 10 und findet keinen Fehler. Es gibt genau eine ganze Zahl, die nach Sams Lösung dazugehört, die Ungleichung aber nicht erfüllt. Welche ist das?"
+    },
+    "o": {
+     "wert": 5
+    },
+    "c": "4 + 1",
+    "w": "Richtig ist x > 5, denn 2x > 10. Nach Sams Lösung gehört die 5 dazu, aber 2 · 5 + 3 = 13, und 13 > 13 ist falsch. Die Probe mit 10 passt zu beiden Lösungen; erst eine Zahl nahe der Grenze zeigt den Fehler."
+   }
+  },
+  {
+   "kennung": "VT1B-184",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "pruefen",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen prüfen eine Lösung durch Einsetzen; hier zeigt eine Probe, dass eine Rechnung falsch ist, eine Sachrechnung wird an der Grenze geprüft und beurteilt, was eine einzelne Probe weit weg von der Grenze zeigt.",
+   "idee": "groesste_loesung",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(17 - 2) / 3 - 1",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "rechnung": "15 / 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze 5 selbst genommen"
+    },
+    {
+     "antwort": 15,
+     "rechnung": "17 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nach dem Abziehen nicht durch −3 geteilt"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Bestimme die größte ganze Zahl x mit 17 − 3x > 2 und prüfe dein Ergebnis an der Grenze."
+    },
+    "o": {
+     "wert": 4
+    },
+    "c": "(17 - 2) / 3 - 1",
+    "w": "17 abziehen: −3x > −15. Durch −3 teilen und umdrehen: x < 5. Die 5 gehört nicht dazu, die größte ganze Zahl ist 4. Probe: 17 − 12 = 5 > 2 stimmt; 17 − 15 = 2 > 2 ist falsch."
+   }
+  },
+  {
+   "kennung": "VT1B-185",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "sachaufgabe",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen übersetzen „höchstens“ und runden ab; hier wird zwischen Ab- und Aufrunden entschieden („mehr als“, „mindestens“), ein Tarifvergleich mit „billiger“ gelöst und rückwärts eine Höchstmasse bestimmt.",
+   "idee": "tarifvergleich",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "15 / (9 - 4) + 1",
+    "9 * 4 - (15 + 4 * 4)"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "15 / 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze mitgenommen; bei 3 Filmen sind beide gleich teuer"
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Abo-Preis durch den Preis ohne Abo geteilt und abgerundet"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "9 * 3 - (15 + 4 * 3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Ersparnis bei 3 Filmen berechnet, dort sind beide gleich"
+    },
+    {
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "4 * (9 - 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Filmpreise verglichen: 4 · (9 − 4)"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "sachaufgabe",
+    "t": "sachaufgabe",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kino-Abo kostet 15 € im Monat; mit Abo kostet dann jeder Film 4 €. Ohne Abo kostet jeder Film 9 €. Ab wie vielen Filmen im Monat ist das Abo billiger? Und wie viel Euro spart man mit dem Abo bei genau dieser Zahl von Filmen?",
+     "schablone": "ab □ Filmen; Ersparnis: □ €",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      4,
+      5
+     ]
+    },
+    "c": [
+     "15 / (9 - 4) + 1",
+     "9 * 4 - (15 + 4 * 4)"
+    ],
+    "w": "Das Abo ist billiger, wenn 15 + 4x < 9x. 4x abziehen: 15 < 5x, also x > 3. Bei 3 Filmen kosten beide 27 €, das Abo ist dann nicht billiger. Ab 4 Filmen: ohne Abo 36 €, mit Abo 15 + 16 = 31 €, Ersparnis 5 €."
+   }
+  },
+  {
+   "kennung": "VT1B-186",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "sachaufgabe",
+   "pool": "korrektur",
+   "typ": "einkleidung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen übersetzen „höchstens“ und runden ab; hier wird zwischen Ab- und Aufrunden entschieden („mehr als“, „mindestens“), ein Tarifvergleich mit „billiger“ gelöst und rückwärts eine Höchstmasse bestimmt.",
+   "idee": "hoechstens_abrunden",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(450 - 70 - 5) / 25",
+   "fehlbilder": [
+    {
+     "antwort": 16,
+     "rechnung": "16",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "aufgerundet; 16 Säcke sind mit der Bootsführerin 470 kg"
+    },
+    {
+     "antwort": 18,
+     "rechnung": "450 / 25",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Bootsführerin vergessen: 450 : 25 = 18"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "sachaufgabe",
+    "t": "sachaufgabe",
+    "p": "korrektur",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Ruderboot trägt höchstens 450 kg. Die Bootsführerin wiegt 70 kg, jeder Sack Sand wiegt 25 kg. Wie viele Säcke darf sie höchstens mitnehmen?"
+    },
+    "o": {
+     "wert": 15,
+     "einheit": "Säcke"
+    },
+    "c": "(450 - 70 - 5) / 25",
+    "w": "70 + 25x ≤ 450. 70 abziehen: 25x ≤ 380. Durch 25 teilen: x ≤ 15,2. Nur ganze Säcke, also abrunden: höchstens 15 Säcke (70 + 375 = 445 kg). 16 Säcke wären mit ihr 470 kg."
+   }
+  },
+  {
+   "kennung": "VT1B-187",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "sachaufgabe",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen übersetzen „höchstens“ und runden ab; hier wird zwischen Ab- und Aufrunden entschieden („mehr als“, „mindestens“), ein Tarifvergleich mit „billiger“ gelöst und rückwärts eine Höchstmasse bestimmt.",
+   "idee": "mehr_als_aufrunden",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(200 - 30 + 10) / 45",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "wie bei „höchstens“ abgerundet; 3 Stunden kosten nur 165 €"
+    },
+    {
+     "antwort": 5,
+     "rechnung": "4 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Anfahrt vergessen und dann aufgerundet"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "sachaufgabe",
+    "t": "sachaufgabe",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Handwerker berechnet 30 € für die Anfahrt und 45 € für jede Stunde; er rechnet nur ganze Stunden ab. Wie viele Stunden muss er mindestens arbeiten, damit seine Rechnung mehr als 200 € beträgt?"
+    },
+    "o": {
+     "wert": 4,
+     "einheit": "h"
+    },
+    "c": "(200 - 30 + 10) / 45",
+    "w": "„Mehr als 200 €“: 30 + 45x > 200. 30 abziehen: 45x > 170. Durch 45 teilen: x > 3,7… Die kleinste ganze Zahl darüber ist 4 (30 + 180 = 210 €). Hier wird aufgerundet, weil „mehr als“ gefragt ist; 3 Stunden kosten nur 165 €. Ohne Anfahrt käme 200 : 45 = 4,4… heraus."
+   }
+  },
+  {
+   "kennung": "VT1B-188",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "sachaufgabe",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen übersetzen „höchstens“ und runden ab; hier wird zwischen Ab- und Aufrunden entschieden („mehr als“, „mindestens“), ein Tarifvergleich mit „billiger“ gelöst und rückwärts eine Höchstmasse bestimmt.",
+   "idee": "mindestens_aufrunden",
+   "antwortform": "zahl",
+   "loesung_rechnung": "156 / 12",
+   "fehlbilder": [
+    {
+     "antwort": 12,
+     "rechnung": "144 / 12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "abgerundet wie bei „höchstens“; 12 Tüten sind nur 144 Brötchen"
+    },
+    {
+     "antwort": 138,
+     "rechnung": "150 - 12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "12 abgezogen statt geteilt"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "sachaufgabe",
+    "t": "sachaufgabe",
+    "p": "sicherung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Für ein Schulfest braucht man mindestens 150 Brötchen. Der Bäcker liefert nur volle Tüten zu je 12 Brötchen. Wie viele Tüten muss man mindestens bestellen?"
+    },
+    "o": {
+     "wert": 13,
+     "einheit": "Tüten"
+    },
+    "c": "156 / 12",
+    "w": "„Mindestens 150“: 12x ≥ 150, also x ≥ 12,5. Nur volle Tüten, also aufrunden: 13 Tüten (156 Brötchen). Mit 12 Tüten wären es nur 144 Brötchen. Bei „mindestens“ rundet man hier auf, nicht ab."
+   }
+  },
+  {
+   "kennung": "VT1B-189",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "sachaufgabe",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (lineare Ungleichungen rechnerisch lösen, Intervallschreibweise)",
+   "abgrenzung": "Die Übungen übersetzen „höchstens“ und runden ab; hier wird zwischen Ab- und Aufrunden entschieden („mehr als“, „mindestens“), ein Tarifvergleich mit „billiger“ gelöst und rückwärts eine Höchstmasse bestimmt.",
+   "idee": "hoechstmasse",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(20 - 2) / 25",
+   "fehlbilder": [
+    {
+     "antwort": 0.8,
+     "rechnung": "20 / 25",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Karton vergessen"
+    },
+    {
+     "antwort": 0.88,
+     "rechnung": "(20 + 2) / 25",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Karton addiert statt abgezogen"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "sachaufgabe",
+    "t": "sachaufgabe",
+    "p": "sicherung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Paket darf höchstens 20 kg wiegen. Der Karton wiegt 2 kg. Es sollen 25 gleich schwere Bücher hinein. Wie viel Kilogramm darf ein Buch höchstens wiegen?"
+    },
+    "o": {
+     "wert": 0.72,
+     "einheit": "kg"
+    },
+    "c": "(20 - 2) / 25",
+    "w": "2 + 25x ≤ 20. 2 abziehen: 25x ≤ 18. Durch 25 teilen: x ≤ 0,72. Ein Buch darf höchstens 0,72 kg wiegen. Probe: 2 + 25 · 0,72 = 20."
+   }
+  }
+ ]
+}

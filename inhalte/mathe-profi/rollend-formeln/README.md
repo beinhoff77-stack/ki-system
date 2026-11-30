@@ -22,7 +22,7 @@
 | 7 | Zwei Wege oder Brücke | mehrschritt bzw. darstellung / 2 | Zahl |
 | 8 | Fehler-Detektiv | fehler / 3 | Auswahl (Zeile) |
 
-Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verfahren wählen 5, Zwei Wege 3, Brücke 2, Fehler-Detektiv 5 (Fehlerzeile 1: 2, 2: 2, 3: 1). Regel: `rr.gegenrechnung` (32), `id.flaeche_raum.aus_dem_rechteck` (8, Dreiecksfläche); Fehlbild-Kennungen aus dem Katalog bei 27 Fehlbildern.
+Stufen gesamt 10 / 20 / 10; sechs Formen je Etappe, sieben im Gesamtpaket: Lückenweg 5, Anwenden 10, Umkehren 10, Verfahren wählen 5, Zwei Wege 3, Brücke 2, Fehler-Detektiv 5 (Fehlerzeile 1: 1, 2: 2, 3: 2). Regel: `rr.gegenrechnung` (34), `id.flaeche_raum.aus_dem_rechteck` (6, Dreiecksfläche); Fehlbild-Kennungen aus dem Katalog bei 26 Fehlbildern.
 
 ## Wortlisten (Vorgabe 1, aus den Erklärungen der Etappen)
 
@@ -45,7 +45,7 @@ Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verf
 
 ## Tabelle je Aufgabe (Vorgabe 19)
 
-„✓“: Punkte 1–17 von Hand durchgesehen (Wörter, Variable eingeführt, Sachlage möglich, Zahlenbereich, Modell vollständig, Antwort nicht in Text oder Tipp – letzteres auch vom Werkzeug geprüft, eine richtige Möglichkeit, Fehlbilder als Rechnung). Blindlösung: 1. Lauf 39 von 40 wie Soll (Abweichung V021); nach den Befunden geändert: V005, V012, V013, V015, V016, V020, V021, V023, V029, V032, V036, V037 (Lauf für diese steht aus). V014 geprüft und belassen. 2. Lauf der 12: alle wie Soll. Danach nur Fehlbilder bereinigt (Paket-Werkzeug): ganze Zahlen in den Lücken-Fehlbildern von V009, V015, V025, V031, V033, V039, glatte Werte statt periodischer in V010, V026, V030; Aufgabentexte unverändert.
+„✓“: Punkte 1–17 von Hand durchgesehen (Wörter, Variable eingeführt, Sachlage möglich, Zahlenbereich, Modell vollständig, Antwort nicht in Text oder Tipp – letzteres auch vom Werkzeug geprüft, eine richtige Möglichkeit, Fehlbilder als Rechnung). Blindlösung: 1. Lauf 39 von 40 wie Soll (Abweichung V021); nach den Befunden geändert: V005, V012, V013, V015, V016, V020, V021, V023, V029, V032, V036, V037 (Lauf für diese steht aus). V014 geprüft und belassen. 2. Lauf der 12: alle wie Soll. Danach nur Fehlbilder bereinigt (Paket-Werkzeug): ganze Zahlen in den Lücken-Fehlbildern von V009, V015, V025, V031, V033, V039, glatte Werte statt periodischer in V010, V026, V030; Aufgabentexte unverändert. Nach Urteil 1284 geändert (Lauf steht aus): alle fünf Fehler-Detektive V008, V016, V024, V032, V040 zeigen jede Zeile als vollständige Gleichung; auf jedem zulässigen Rechenweg gibt es genau eine erste falsche Zeile (V016 hatte zwei begründbare Fehlerzeilen, weil man 33 = 6 + 3 · s zuerst ganz durch 3 teilen darf; jetzt steht dort s = 33 : 3 − 6, das ist auf jedem Weg falsch). Tipps von V008 und V040 jetzt „Probe mit dem Ergebnis“, V032 „Prüfe jede Zeile einzeln: Stimmt die Rechnung, und stimmen die Einheiten?“ (Nachtrag nach dem Blindlauf: vorher zeigte „Eine Stunde hat 60 Minuten“ auf Zeile 3), damit kein Tipp auf die Fehlerzeile zeigt. V036 Sachlage Löschwasserbehälter statt Sandkasten. Alle 40 Tipps durchgesehen: keiner nennt ein Ergebnis oder eine Wahl; der Tipp-Knopf steht im Üben schon vor der ersten Antwort.
 
 | Kennung | Etappe | Form | Stufe | Antwort | Soll | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|---|
@@ -56,7 +56,7 @@ Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verf
 | RFO-V005 | ein_schritt | verfahren_waehlen | 2 | auswahl | y = 5 · x | ✓ | bestanden (1. Lauf), danach geändert: Tipp war die Wahl selbst → Denkanstoß | leicht; die Auswahl prüft nur die Umkehrrechnung von „mal“ |
 | RFO-V006 | ein_schritt | zwei_wege | 2 | zahl | 12 | ✓ | bestanden (1. Lauf) | – |
 | RFO-V007 | ein_schritt | umkehren | 3 | zahl | 16.6 | ✓ | bestanden (1. Lauf) | – |
-| RFO-V008 | ein_schritt | fehler_detektiv | 3 | auswahl | In Zeile 2 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V008 | ein_schritt | fehler_detektiv | 3 | auswahl | In Zeile 2 | ✓ | bestanden (1. Lauf); nach Urteil 1284 geändert (Lauf steht aus): Zeilen als vollständige Gleichungen | – |
 | RFO-V009 | zwei_schritte | lueckenweg | 1 | luecken | [16, 8] | ✓ | bestanden (1. Lauf) | – |
 | RFO-V010 | zwei_schritte | anwenden | 1 | zahl | 5 | ✓ | bestanden (1. Lauf) | – |
 | RFO-V011 | zwei_schritte | anwenden | 2 | zahl | 10 | ✓ | bestanden (1. Lauf) | – |
@@ -64,7 +64,7 @@ Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verf
 | RFO-V013 | zwei_schritte | verfahren_waehlen | 2 | auswahl | (30 − 5) : 2,5 | ✓ | bestanden (1. Lauf), danach geändert: Möglichkeiten klangen wie die Karte → Rechnungen an einer Fahrt (5 € + 2,5 €/km, 30 €) | – |
 | RFO-V014 | zwei_schritte | bruecke | 2 | zahl | 1.5 | ✓ | bestanden (1. Lauf) | Tabelle als Grafik (in der App dargestellt); Grundgebühr aus zwei Zeilen erschließen |
 | RFO-V015 | zwei_schritte | umkehren | 3 | luecken | [5, 12] | ✓ | bestanden (1. Lauf), danach geändert: zwei Unbekannte aus zwei Fahrten (nicht von der Karte) → Grundgebühr aus einer Fahrt, dann Strecke rückwärts [5; 12] | zwei Fahrten vergleichen (Steigung) – über die Karte hinaus, als Stufe 3 |
-| RFO-V016 | zwei_schritte | fehler_detektiv | 3 | auswahl | In Zeile 1 | ✓ | bestanden (1. Lauf), danach geändert: Zahlen des Kartenbeispiels und Tipp mit der Lösung → 6 € + 3 €/km, 33 €; Tipp „Probe machen“ | – |
+| RFO-V016 | zwei_schritte | fehler_detektiv | 3 | auswahl | In Zeile 1 | ✓ | bestanden (1. Lauf), danach geändert: Zahlen des Kartenbeispiels und Tipp mit der Lösung → 6 € + 3 €/km, 33 €; Tipp „Probe machen“; nach Urteil 1284 geändert (Lauf steht aus): Zeilen als vollständige Gleichungen | – |
 | RFO-V017 | pruefen | lueckenweg | 1 | luecken | [28, 24] | ✓ | bestanden (1. Lauf) | – |
 | RFO-V018 | pruefen | anwenden | 1 | zahl | 30 | ✓ | bestanden (1. Lauf) | reines Einsetzen (Stufe 1) als Vorstufe der Probe |
 | RFO-V019 | pruefen | anwenden | 2 | zahl | 131 | ✓ | bestanden (1. Lauf) | – |
@@ -72,7 +72,7 @@ Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verf
 | RFO-V021 | pruefen | verfahren_waehlen | 2 | auswahl | m = P : k | ✓ | 1. Lauf abweichend, geändert: ABWEICHUNG (Leser: „k = 3 und m = 2“) → neu: vier Umstellungen mit P = 6, k = 3 prüfen, keine 0/1 in den Möglichkeiten (Soll „m = P : k“) | – |
 | RFO-V022 | pruefen | zwei_wege | 2 | zahl | 15 | ✓ | bestanden (1. Lauf) | zwei Wege mit gleichwertiger Rechnung (: 3 und · 1/3); prüft das Erkennen der Gleichwertigkeit nur schwach |
 | RFO-V023 | pruefen | umkehren | 3 | luecken | [22, 9] | ✓ | bestanden (1. Lauf), danach geändert: brauchte 1 + 2,5s = 3,5s, Antwort 1 → Probe mit s = 5 der vertauschten Umstellung [22; 9] | Lösung 1 – gewollt, zeigt die Kartenregel „keine 1 für die Probe“ |
-| RFO-V024 | pruefen | fehler_detektiv | 3 | auswahl | In Zeile 3 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V024 | pruefen | fehler_detektiv | 3 | auswahl | In Zeile 3 | ✓ | bestanden (1. Lauf); nach Urteil 1284 geändert (Lauf steht aus): Zeilen als vollständige Gleichungen | – |
 | RFO-V025 | einsetzen | lueckenweg | 1 | luecken | [4, 240] | ✓ | bestanden (1. Lauf) | – |
 | RFO-V026 | einsetzen | anwenden | 1 | zahl | 315 | ✓ | bestanden (1. Lauf) | – |
 | RFO-V027 | einsetzen | anwenden | 2 | zahl | 105 | ✓ | bestanden (1. Lauf) | – |
@@ -80,12 +80,12 @@ Stufen gesamt 10 / 20 / 10; Formen: Lückenweg 5, Anwenden 10, Umkehren 10, Verf
 | RFO-V029 | einsetzen | verfahren_waehlen | 2 | auswahl | 63 km : 14 km/h | ✓ | bestanden (1. Lauf), danach geändert: Kartenbeispiel 45 km / 18 km/h und Tipp mit der Lösung → 63 km / 14 km/h, Tipp „Einheit prüfen“ | – |
 | RFO-V030 | einsetzen | bruecke | 2 | zahl | 4.5 | ✓ | bestanden (1. Lauf) | Tabelle als Grafik |
 | RFO-V031 | einsetzen | umkehren | 3 | luecken | [12, 105] | ✓ | bestanden (1. Lauf) | – |
-| RFO-V032 | einsetzen | fehler_detektiv | 3 | auswahl | In Zeile 3 | ✓ | bestanden (1. Lauf), danach geändert: Kartenfehler t = v : s → Fehler beim Umrechnen 1,5 h = 1 h 50 min (Fehlerzeile 3) | – |
+| RFO-V032 | einsetzen | fehler_detektiv | 3 | auswahl | In Zeile 3 | ✓ | bestanden (1. Lauf), danach geändert: Kartenfehler t = v : s → Fehler beim Umrechnen 1,5 h = 1 h 50 min (Fehlerzeile 3); nach Urteil 1284 geändert (Lauf steht aus): Zeilen als vollständige Gleichungen | – |
 | RFO-V033 | geometrie | lueckenweg | 1 | luecken | [70, 7] | ✓ | bestanden (1. Lauf) | – |
 | RFO-V034 | geometrie | anwenden | 1 | zahl | 7 | ✓ | bestanden (1. Lauf) | – |
 | RFO-V035 | geometrie | anwenden | 2 | zahl | 30 | ✓ | bestanden (1. Lauf) | – |
-| RFO-V036 | geometrie | umkehren | 2 | luecken | [28, 5] | ✓ | bestanden (1. Lauf), danach geändert: drei Faktoren ohne Anbahnung → Lücken: erst a · b, dann c [28; 5] | Quaderformel steht als Erinnerungssatz im Text (nicht auf der Karte) |
+| RFO-V036 | geometrie | umkehren | 2 | luecken | [28, 5] | ✓ | bestanden (1. Lauf), danach geändert: drei Faktoren ohne Anbahnung → Lücken: erst a · b, dann c [28; 5]; nach Urteil 1284 geändert (Lauf steht aus): Sachlage Löschwasserbehälter statt Sandkasten | Quaderformel steht als Erinnerungssatz im Text (nicht auf der Karte) |
 | RFO-V037 | geometrie | verfahren_waehlen | 2 | auswahl | 2 · 18 : 4 | ✓ | bestanden (1. Lauf), danach geändert: Formeln wie die Karte → Rechnungen an einem Dreieck (18 cm², 4 cm) | – |
 | RFO-V038 | geometrie | zwei_wege | 2 | zahl | 9 | ✓ | bestanden (1. Lauf) | – |
 | RFO-V039 | geometrie | umkehren | 3 | luecken | [36, 6] | ✓ | bestanden (1. Lauf) | – |
-| RFO-V040 | geometrie | fehler_detektiv | 3 | auswahl | In Zeile 2 | ✓ | bestanden (1. Lauf) | – |
+| RFO-V040 | geometrie | fehler_detektiv | 3 | auswahl | In Zeile 2 | ✓ | bestanden (1. Lauf); nach Urteil 1284 geändert (Lauf steht aus): Zeilen als vollständige Gleichungen | – |

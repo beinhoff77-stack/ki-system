@@ -2,7 +2,7 @@
 
 Enthält NUR die Erklärung der Lernkarte (diese und die früheren Etappen) und je Aufgabe Text, Antwortform, Möglichkeiten und Tipp – keine Lösung, keinen Lösungsweg, keine Fehlbilder.
 Auftrag an den Leser: jede Aufgabe lösen und die Antwort nennen; jedes Wort nennen, das nicht in den Erklärungen unten steht; jede zweite Lesart oder fehlende Angabe nennen; prüfen, ob Text oder Tipp die Antwort verraten und ob die Aufgabe zur Karte passt.
-Der Tipp ist in der App erst nach einem Fehlversuch sichtbar; die Aufgabe muss ohne ihn lösbar sein.
+Der Tipp-Knopf steht in der App schon vor der ersten Antwort; die Aufgabe muss ohne Tipp lösbar sein.
 
 ## Erklärung der Lernkarte
 
@@ -76,7 +76,7 @@ Ein dreieckiger Wimpel braucht 600 cm² Stoff. Seine Spitze ist 40 cm von der ob
 - Tipp: In A = g · h : 2 ist jetzt g gesucht. Mach die Rechnungen rückwärts rückgängig.
 
 ### RFO-V036
-Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Sandkasten fasst 140 m³ Sand, er ist 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er?
+Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Löschwasserbehälter unter einem Schulhof fasst 140 m³ Wasser, er ist innen 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er innen?
 - Antwortform: Lücken (ganze Zahlen) – a · b = □ m²; Tiefe c = □ m
 - Tipp: Fasse zuerst die beiden bekannten Maße zusammen. Welche Rechnung verbindet dann die Grundfläche mit V?
 
@@ -100,9 +100,9 @@ Ein Dreieck und ein Rechteck haben denselben Flächeninhalt. Das Rechteck ist 9 
 - Tipp: Rechne zuerst die Fläche des Rechtecks aus. Dann stelle die Flächenformel des Dreiecks nach h um.
 
 ### RFO-V040
-Greta berechnet die Grundseite eines Dreiecks mit A = 24 cm² und h = 6 cm: Zeile 1: Für das Dreieck gilt A = g · h : 2. Zeile 2: Also ist g = A : h = 24 : 6. Zeile 3: Damit ist g = 4 cm. In welcher Zeile passiert der erste Fehler?
+Greta berechnet die Grundseite eines Dreiecks mit A = 24 cm² und h = 6 cm: Zeile 1: A = g · h : 2 Zeile 2: g = A : h Zeile 3: g = 24 cm² : 6 cm = 4 cm In welcher Zeile passiert der erste Fehler?
 - Antwortform: genau eine Möglichkeit wählen
   A) In Zeile 1
   B) In Zeile 2
   C) In Zeile 3
-- Tipp: Was passiert mit dem „: 2“ der Formel beim Umstellen?
+- Tipp: Mach mit Gretas Ergebnis die Probe in der Flächenformel.

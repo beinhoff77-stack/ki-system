@@ -2,7 +2,7 @@
 
 Enthält NUR die Erklärung der Lernkarte (diese und die früheren Etappen) und je Aufgabe Text, Antwortform, Möglichkeiten und Tipp – keine Lösung, keinen Lösungsweg, keine Fehlbilder.
 Auftrag an den Leser: jede Aufgabe lösen und die Antwort nennen; jedes Wort nennen, das nicht in den Erklärungen unten steht; jede zweite Lesart oder fehlende Angabe nennen; prüfen, ob Text oder Tipp die Antwort verraten und ob die Aufgabe zur Karte passt.
-Der Tipp ist in der App erst nach einem Fehlversuch sichtbar; die Aufgabe muss ohne ihn lösbar sein.
+Der Tipp-Knopf steht in der App schon vor der ersten Antwort; die Aufgabe muss ohne Tipp lösbar sein.
 
 ## Erklärung der Lernkarte
 
@@ -60,9 +60,9 @@ Für das Wechselgeld gilt W = B − P: W ist das Wechselgeld, B der bezahlte Bet
 - Tipp: P wird von B abgezogen. Überlege: Was muss man von 20 € abziehen, damit 3,40 € übrig bleiben?
 
 ### RFO-V008
-An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Eli stellt nach k um: Zeile 1: k wird in der Formel mit m malgenommen. Zeile 2: Also gilt k = P · m. Zeile 3: Mit P = 12 und m = 3 ist k = 36. In welcher Zeile passiert der erste Fehler?
+An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Eli stellt die Formel nach k um und setzt dann P = 12 und m = 3 ein: Zeile 1: P = k · m Zeile 2: k = P · m Zeile 3: k = 12 · 3 = 36 In welcher Zeile passiert der erste Fehler?
 - Antwortform: genau eine Möglichkeit wählen
   A) In Zeile 1
   B) In Zeile 2
   C) In Zeile 3
-- Tipp: Was macht ein „mal m“ rückgängig?
+- Tipp: Mach mit Elis Ergebnis die Probe in der Formel P = k · m.

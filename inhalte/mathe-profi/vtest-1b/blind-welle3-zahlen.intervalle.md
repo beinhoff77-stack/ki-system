@@ -47,8 +47,12 @@ Merksätze: [ ] nach innen: Grenze gehört dazu. ] [ nach außen: Grenze gehört
 ## Aufgaben
 
 ### VT1B-190 (Etappe 2: schreiben; Wortschatz: Etappen 1–2)
-Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Schreibe den erlaubten Bereich für das Alter in Monaten als Intervall. Gib beide Grenzen in Monaten an und für jede Grenze, ob sie zum Intervall gehört: 1 heißt „gehört dazu, die Klammer zeigt zur Zahl hin“, 0 heißt „gehört nicht dazu, die Klammer zeigt weg“.
-- Antwortform: Lücken (ganze Zahlen) – linke Grenze: □ Monate, gehört dazu: □; rechte Grenze: □ Monate, gehört dazu: □
+Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Welches Intervall beschreibt den erlaubten Bereich für das Alter in Monaten?
+- Antwortform: genau eine Möglichkeit wählen
+  A) ]12; 48]
+  B) [12; 48]
+  C) [12; 48[
+  D) [1; 4[
 
 ### VT1B-191 (Etappe 2: schreiben; Wortschatz: Etappen 1–2)
 Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. Zeile 3: Nach unten gibt es kein Ende, also schreibe ich −∞ mit einer Klammer, die zur −∞ hin zeigt: [−∞; 8]. In welcher Zeile steckt der erste Fehler, und wie viele der ganzen Zahlen 0, 1, 2, …, 10 liegen im richtigen Intervall?
@@ -67,8 +71,8 @@ Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen l
 - Antwortform: eine Zahl in Zahlen
 
 ### VT1B-195 (Etappe 4: beurteilen; Wortschatz: Etappen 1–4)
-Aussage: „Jede Zahl aus [−2; 5[ liegt auch in ]−3; 4].“ Wie viele ganze Zahlen sind Gegenbeispiele zu dieser Aussage? Die Aussage ist trotzdem falsch: Gib ein Gegenbeispiel als Bruch mit dem Nenner 2 an.
-- Antwortform: Lücken (ganze Zahlen) – ganze Gegenbeispiele: □; Gegenbeispiel: □/2
+Aussage: „Jede Zahl aus [−2; 5[ liegt auch in ]−3; 4].“ Prüfe die Aussage. Ein Gegenbeispiel ist eine Zahl aus [−2; 5[, die nicht in ]−3; 4] liegt. Wie viele ganze Zahlen sind Gegenbeispiele? Und wie viele Gegenbeispiele gibt es unter den halben Zahlen wie 3/2 oder 7/2 (Brüche mit dem Nenner 2, die keine ganzen Zahlen sind)?
+- Antwortform: Lücken (ganze Zahlen) – ganze Zahlen: □; halbe Zahlen: □
 
 ### VT1B-196 (Etappe 4: beurteilen; Wortschatz: Etappen 1–4)
 Die Aussage „Alle ganzen Zahlen von a bis 7 liegen in ]−2; 7]“ ist richtig; a ist eine ganze Zahl, die kleiner als 7 ist. Welches ist die kleinste mögliche Zahl a?

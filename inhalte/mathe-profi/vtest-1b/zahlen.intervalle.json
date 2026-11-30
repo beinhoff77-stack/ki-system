@@ -25,45 +25,29 @@
    "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
    "abgrenzung": "Die Übungen schreiben eine Angabe als Intervall; hier wird an den ganzen Zahlen sichtbar, ob die Grenzen richtig gesetzt sind, ein Fehler bei ∞ gefunden, rückwärts eine Grenze bestimmt und eine Angabe aus zwei Bedingungen gebildet.",
    "idee": "angabe_zu_grenzen",
-   "antwortform": "luecken",
-   "loesung_rechnung": [
-    "1 * 12",
-    "1",
-    "4 * 12",
-    "0"
-   ],
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
    "fehlbilder": [
     {
-     "luecke": 1,
-     "antwort": 1,
-     "rechnung": "1",
+     "index": 0,
+     "antwort": "]12; 48]",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Grenze in Jahren statt in Monaten angegeben"
+     "beschreibung": "beide Klammern verkehrt herum gesetzt"
     },
     {
-     "luecke": 2,
-     "antwort": 0,
-     "rechnung": "0",
+     "index": 1,
+     "antwort": "[12; 48]",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "„mindestens“ so gelesen, als gehöre die Grenze nicht dazu"
+     "beschreibung": "„jünger als 4 Jahre“ so gelesen, als gehöre die 48 dazu"
     },
     {
-     "luecke": 3,
-     "antwort": 4,
-     "rechnung": "4",
+     "index": 3,
+     "antwort": "[1; 4[",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Grenze in Jahren statt in Monaten angegeben"
-    },
-    {
-     "luecke": 4,
-     "antwort": 1,
-     "rechnung": "1",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "„jünger als“ so gelesen, als gehöre die Grenze dazu"
+     "beschreibung": "die Grenzen in Jahren statt in Monaten angegeben"
     }
    ],
    "regel": "id.algebra.gleichung_loesen",
@@ -75,26 +59,19 @@
     "p": "test",
     "s": 2,
     "g": "darstellung",
-    "y": "luecken",
+    "y": "auswahl",
     "f": {
-     "text": "Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Schreibe den erlaubten Bereich für das Alter in Monaten als Intervall. Gib beide Grenzen in Monaten an und für jede Grenze, ob sie zum Intervall gehört: 1 heißt „gehört dazu, die Klammer zeigt zur Zahl hin“, 0 heißt „gehört nicht dazu, die Klammer zeigt weg“.",
-     "schablone": "linke Grenze: □ Monate, gehört dazu: □; rechte Grenze: □ Monate, gehört dazu: □",
-     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+     "text": "Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Welches Intervall beschreibt den erlaubten Bereich für das Alter in Monaten?"
     },
-    "o": {
-     "werte": [
-      12,
-      1,
-      48,
-      0
-     ]
-    },
-    "c": [
-     "1 * 12",
-     "1",
-     "4 * 12",
-     "0"
+    "a": [
+     "]12; 48]",
+     "[12; 48]",
+     "[12; 48[",
+     "[1; 4["
     ],
+    "o": {
+     "index": 2
+    },
     "w": "1 Jahr = 12 Monate, 4 Jahre = 48 Monate. „Mindestens 1 Jahr“: 12 gehört dazu, die Klammer zeigt zur 12 hin. „Jünger als 4 Jahre“: 48 gehört nicht dazu, die Klammer zeigt weg. Das Intervall ist [12; 48[."
    }
   },
@@ -340,7 +317,7 @@
    "antwortform": "luecken",
    "loesung_rechnung": [
     "0",
-    "2 * 4 + 1"
+    "(9 - 7) / 2"
    ],
    "fehlbilder": [
     {
@@ -361,19 +338,19 @@
     },
     {
      "luecke": 2,
-     "antwort": 8,
-     "rechnung": "2 * 4",
+     "antwort": 0,
+     "rechnung": "0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die 4 genommen; sie liegt in ]−3; 4]"
+     "beschreibung": "nur ganze Zahlen im Blick und die Aussage für richtig gehalten"
     },
     {
      "luecke": 2,
-     "antwort": 10,
-     "rechnung": "2 * 5",
+     "antwort": 2,
+     "rechnung": "2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die 5 genommen; sie gehört nicht zu [−2; 5["
+     "beschreibung": "über die 5 hinaus weitergezählt; die 5 ist die rechte Grenze von [−2; 5["
     }
    ],
    "regel": "id.algebra.gleichung_loesen",
@@ -387,21 +364,21 @@
     "g": "begruenden",
     "y": "luecken",
     "f": {
-     "text": "Aussage: „Jede Zahl aus [−2; 5[ liegt auch in ]−3; 4].“ Wie viele ganze Zahlen sind Gegenbeispiele zu dieser Aussage? Die Aussage ist trotzdem falsch: Gib ein Gegenbeispiel als Bruch mit dem Nenner 2 an.",
-     "schablone": "ganze Gegenbeispiele: □; Gegenbeispiel: □/2",
+     "text": "Aussage: „Jede Zahl aus [−2; 5[ liegt auch in ]−3; 4].“ Prüfe die Aussage. Ein Gegenbeispiel ist eine Zahl aus [−2; 5[, die nicht in ]−3; 4] liegt. Wie viele ganze Zahlen sind Gegenbeispiele? Und wie viele Gegenbeispiele gibt es unter den halben Zahlen wie 3/2 oder 7/2 (Brüche mit dem Nenner 2, die keine ganzen Zahlen sind)?",
+     "schablone": "ganze Zahlen: □; halbe Zahlen: □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
       0,
-      9
+      1
      ]
     },
     "c": [
      "0",
-     "2 * 4 + 1"
+     "(9 - 7) / 2"
     ],
-    "w": "Gegenbeispiele liegen in [−2; 5[, aber nicht in ]−3; 4]. Links ist alles in Ordnung, denn −2 liegt in ]−3; 4]. Rechts fehlen die Zahlen über 4 und unter 5. Die 4 gehört noch zu ]−3; 4], die 5 gehört nicht zu [−2; 5[. Ganze Gegenbeispiele gibt es also keine; 4,5 = 9/2 ist eines. Ein Intervall enthält nicht nur ganze Zahlen."
+    "w": "Gegenbeispiele liegen in [−2; 5[, aber nicht in ]−3; 4]. Links ist alles in Ordnung, denn −2 liegt in ]−3; 4]. Rechts fehlen die Zahlen über 4 und unter 5. Die 4 gehört noch zu ]−3; 4], die 5 gehört nicht zu [−2; 5[. Ganze Gegenbeispiele gibt es also keine. Von den halben Zahlen liegt nur 9/2 = 4,5 dort; die nächste, 11/2, ist schon größer als 5. Die Aussage ist also falsch, obwohl keine ganze Zahl sie widerlegt: Ein Intervall enthält nicht nur ganze Zahlen."
    }
   },
   {

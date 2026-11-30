@@ -2,7 +2,7 @@
 
 Enthält NUR die Erklärung der Lernkarte (diese und die früheren Etappen) und je Aufgabe Text, Antwortform, Möglichkeiten und Tipp – keine Lösung, keinen Lösungsweg, keine Fehlbilder.
 Auftrag an den Leser: jede Aufgabe lösen und die Antwort nennen; jedes Wort nennen, das nicht in den Erklärungen unten steht; jede zweite Lesart oder fehlende Angabe nennen; prüfen, ob Text oder Tipp die Antwort verraten und ob die Aufgabe zur Karte passt.
-Der Tipp ist in der App erst nach einem Fehlversuch sichtbar; die Aufgabe muss ohne ihn lösbar sein.
+Der Tipp-Knopf steht in der App schon vor der ersten Antwort; die Aufgabe muss ohne Tipp lösbar sein.
 
 ## Erklärung der Lernkarte
 
@@ -80,7 +80,7 @@ Für ein Taxi gilt K = 2 + 4 · s (K in €, s in km). Pia stellt nach s um und 
 - Tipp: Rechne zuerst mit der Ausgangsformel, dann mit Pias Umstellung.
 
 ### RFO-V024
-Für ein Quadrat gilt u = 4 · a (u ist der Umfang, a die Seitenlänge). Dana prüft die Umstellung a = u : 4: Zeile 1: Ich erfinde a = 6 cm. Zeile 2: Dann ist u = 4 · 6 = 24 cm. Zeile 3: In die Umstellung: 24 : 4 = 8 cm. Zeile 4: 8 cm ist nicht 6 cm, also ist die Umstellung falsch. In welcher Zeile passiert der erste Fehler?
+Für ein Quadrat gilt u = 4 · a (u ist der Umfang, a die Seitenlänge). Dana prüft die Umstellung a = u : 4 mit einer erfundenen Seitenlänge: Zeile 1: a = 6 cm Zeile 2: u = 4 · 6 cm = 24 cm Zeile 3: a = u : 4 = 24 cm : 4 = 8 cm Zeile 4: 8 cm ≠ 6 cm, also ist a = u : 4 falsch. In welcher Zeile passiert der erste Fehler?
 - Antwortform: genau eine Möglichkeit wählen
   A) In Zeile 1
   B) In Zeile 2

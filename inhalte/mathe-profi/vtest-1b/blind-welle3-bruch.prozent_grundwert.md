@@ -85,8 +85,8 @@ Merksätze: Plus p %: mal (1 + p/100). Minus p %: mal (1 − p/100). · Zurück 
 ## Aufgaben
 
 ### VT1B-200 (Etappe 2: vermehrt; Wortschatz: Etappen 1–2)
-Ein Händler erhöht alle Preise um 20 %. Er sagt: „Das ist dasselbe, als ob ich auf jeden Preis 20 € aufschlage.“ Für welchen alten Preis stimmt das genau? Und um wie viel Euro ist die Erhöhung bei einem alten Preis von 250 € größer als 20 €?
-- Antwortform: Lücken (ganze Zahlen) – alter Preis: □ €; bei 250 € größer um: □ €
+Ein Händler erhöht alle Preise um 20 %. Er sagt: „Das ist dasselbe, als ob ich auf jeden Preis 20 € aufschlage.“ Für welchen alten Preis stimmt das genau? Wie hoch ist der neue Preis bei einem alten Preis von 250 € wirklich, und um wie viel Euro liegt die Regel des Händlers dort zu niedrig?
+- Antwortform: Lücken (ganze Zahlen) – alter Preis: □ €; neuer Preis bei 250 €: □ €; zu niedrig um: □ €
 
 ### VT1B-201 (Etappe 2: vermehrt; Wortschatz: Etappen 1–2)
 Ein Preis von 350 € wird mit dem Wachstumsfaktor 1,12 erhöht. Um wie viel Euro steigt der Preis?
@@ -145,7 +145,7 @@ Zwei Artikel kosten je 300 €. Der erste wird erst um 10 % billiger und dann um
 - Antwortform: eine Zahl in €
 
 ### VT1B-214 (Etappe 6: mehrfach; Wortschatz: Etappen 1–6)
-Tim rechnet für einen Preis von 400 €, der erst um 30 % steigt und dann um 30 % sinkt. Zeile 1: Plus 30 % und minus 30 % heben sich auf. Zeile 2: Der Gesamtfaktor ist 1. Zeile 3: Der Preis bleibt 400 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Endpreis richtig?
+Tim rechnet für einen Preis von 400 €, der erst um 30 % steigt und dann um 30 % sinkt. Zeile 1: Gesamtänderung = 100 % + 30 % − 30 % = 100 %. Zeile 2: Endpreis = 100 % von 400 € = 400 €. Zeile 3: Änderung = 400 € − 400 € = 0 €. In welcher Zeile steckt der erste Fehler, und wie hoch ist der Endpreis richtig?
 - Antwortform: Lücken (ganze Zahlen) – Fehler in Zeile □; Endpreis: □ €
 
 ### VT1B-215 (Etappe 8: argumente; Wortschatz: Etappen 1–8)

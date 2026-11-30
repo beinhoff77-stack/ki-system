@@ -2,7 +2,7 @@
 
 Enthält NUR die Erklärung der Lernkarte (diese und die früheren Etappen) und je Aufgabe Text, Antwortform, Möglichkeiten und Tipp – keine Lösung, keinen Lösungsweg, keine Fehlbilder.
 Auftrag an den Leser: jede Aufgabe lösen und die Antwort nennen; jedes Wort nennen, das nicht in den Erklärungen unten steht; jede zweite Lesart oder fehlende Angabe nennen; prüfen, ob Text oder Tipp die Antwort verraten und ob die Aufgabe zur Karte passt.
-Der Tipp ist in der App erst nach einem Fehlversuch sichtbar; die Aufgabe muss ohne ihn lösbar sein.
+Der Tipp-Knopf steht in der App schon vor der ersten Antwort; die Aufgabe muss ohne Tipp lösbar sein.
 
 ## Erklärung der Lernkarte
 
@@ -77,7 +77,7 @@ Ein Taxi kostet 2 € für jeden Kilometer und dazu eine Grundgebühr G, also K 
 - Tipp: Für die Grundgebühr stellst du die Formel nach G um. Für die Strecke gehst du danach rückwärts vor.
 
 ### RFO-V016
-Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt und rechnet die Strecke aus: Zeile 1: Erst teile ich durch 3: 33 : 3 = 11. Zeile 2: Dann ziehe ich die Grundgebühr ab: 11 − 6 = 5. Zeile 3: Also bin ich 5 km gefahren. In welcher Zeile passiert der erste Fehler?
+Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt, stellt nach s um und setzt K = 33 ein: Zeile 1: s = 33 : 3 − 6 Zeile 2: s = 11 − 6 Zeile 3: s = 5 In welcher Zeile passiert der erste Fehler?
 - Antwortform: genau eine Möglichkeit wählen
   A) In Zeile 1
   B) In Zeile 2

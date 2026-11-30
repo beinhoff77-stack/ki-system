@@ -320,7 +320,7 @@
    "loesung_rechnung": [
     "30 / 3 - 2",
     "30 / 3 - 6",
-    "6 + 3 * 4"
+    "30 - (6 + 3 * 4)"
    ],
    "fehlbilder": [
     {
@@ -353,23 +353,31 @@
      "rechnung": "30 / 3 - 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, beide Formen lieferten dasselbe, und Idas Ergebnis übernommen"
+     "beschreibung": "geglaubt, beide Umstellungen lieferten dasselbe, und Idas Ergebnis übernommen"
     },
     {
      "luecke": 3,
-     "antwort": 30,
-     "rechnung": "30",
+     "antwort": 18,
+     "rechnung": "6 + 3 * 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, Bens Strecke koste wieder 30 €, ohne die Probe zu rechnen"
+     "beschreibung": "die Kosten der falschen Strecke statt des Unterschieds zu 30 € angegeben"
     },
     {
      "luecke": 3,
-     "antwort": 36,
-     "rechnung": "(6 + 3) * 4",
+     "antwort": 4,
+     "rechnung": "8 - 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Punkt vor Strich nicht beachtet: (6 + 3) · 4"
+     "beschreibung": "den Unterschied der beiden Strecken statt den Unterschied der Kosten genommen"
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "(6 + 3) * 4 - 30",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Punkt vor Strich nicht beachtet: (6 + 3) · 4 = 36 und 36 − 30"
     }
    ],
    "ersetzt_test": true,
@@ -382,23 +390,23 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Eine Fahrt hat 30 € gekostet. Welche Strecke liefert Idas Form, welche Bens Form? Und was kostet nach K = 6 + 3 · s eine Fahrt über die Strecke, die Bens Form liefert?",
-     "schablone": "Idas Form: s = □ km; Bens Form: s = □ km; Fahrt über Bens Strecke: K = □ €",
-     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+     "text": "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Eine Fahrt hat 30 € gekostet. Welche Strecke liefert Idas Umstellung, welche Bens Umstellung? Mache mit beiden Strecken die Probe in K = 6 + 3 · s. Um wie viele € verfehlt die falsche Umstellung die 30 €?",
+     "schablone": "Idas Umstellung: s = □ km; Bens Umstellung: s = □ km; die falsche Umstellung verfehlt die 30 € um □ €",
+     "hinweis": "Je Lücke eine ganze Zahl."
     },
     "o": {
      "werte": [
       8,
       4,
-      18
+      12
      ]
     },
     "c": [
      "30 / 3 - 2",
      "30 / 3 - 6",
-     "6 + 3 * 4"
+     "30 - (6 + 3 * 4)"
     ],
-    "w": "Idas Form: 30 : 3 − 2 = 10 − 2 = 8 km. Probe: 6 + 3 · 8 = 30, das passt. Bens Form: 30 : 3 − 6 = 10 − 6 = 4 km. Probe: 6 + 3 · 4 = 18 €, nicht 30 €; Bens Form ist falsch. Richtig umgestellt ist s = (K − 6) : 3. Teilt man zuerst durch 3, muss man auch die Grundgebühr durch 3 teilen: (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2. Darum stimmt Idas Form, obwohl sie wie das falsche Muster „K : p − G“ der Lernkarte aussieht: Sie zieht nicht G = 6 ab, sondern 6 : 3 = 2. Bens Form ist genau das falsche Muster."
+    "w": "Idas Umstellung: 30 : 3 − 2 = 10 − 2 = 8 km. Bens Umstellung: 30 : 3 − 6 = 10 − 6 = 4 km. Probe: 6 + 3 · 8 = 30, das passt; 6 + 3 · 4 = 18, das passt nicht. Bens Umstellung ist falsch, sie verfehlt die 30 € um 30 − 18 = 12 €. Richtig umgestellt ist s = (K − 6) : 3. Teilt man zuerst durch 3, muss man auch die Grundgebühr durch 3 teilen: (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2. Darum stimmt Idas Umstellung, obwohl sie wie das falsche Muster „K : p − G“ der Lernkarte aussieht: Sie zieht nicht G = 6 ab, sondern 6 : 3 = 2. Bens Umstellung ist genau das falsche Muster."
    }
   },
   {

@@ -952,25 +952,25 @@
    "loesung_rechnung": null,
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Beide sind −4, denn ein negativer Exponent macht aus der Potenz eine negative Zahl, egal wo die Klammer steht.",
+     "index": 1,
+     "antwort": "(−2)⁻² ist −1/4 und −(2⁻²) ist −1/4, denn in beiden Fällen steht ein Minus vor der 2, und es bleibt beim Kehrbruch erhalten.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "negativen Exponenten mit negativer Zahl verwechselt; 2⁻² = 1/4"
+     "beschreibung": "übersehen, dass bei (−2)⁻² die ganze Zahl −2 zweimal mit sich malgenommen wird: (−2) · (−2) = 4, also (−2)⁻² = 1/4"
     },
     {
      "index": 2,
-     "antwort": "Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten weg, mit und ohne Klammer um die −2.",
+     "antwort": "(−2)⁻² ist 1/4 und −(2⁻²) ist 1/4, denn der gerade Exponent macht das Ergebnis in beiden Fällen positiv, mit oder ohne Klammer.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört, sondern erst nach dem Rechnen davorgesetzt wird"
+     "beschreibung": "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört; erst 2⁻² = 1/4, dann das Minus davor: −1/4"
     },
     {
      "index": 3,
-     "antwort": "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus mit in den Exponenten hinein.",
+     "antwort": "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² bleibt das Minus der Basis stehen, bei −(2⁻²) heben sich zwei Minus auf.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Klammer falsch gedeutet; bei (−2)⁻² ist −2 die Basis, und (−2)⁻² = 1/(−2)² = 1/4"
+     "beschreibung": "das Minus vor der Klammer mit dem Minus im Exponenten verrechnet; der negative Exponent ist kein Vorzeichen, er bedeutet den Kehrbruch"
     }
    ],
    "regel": "rr.potenz",
@@ -986,15 +986,15 @@
      "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?"
     },
     "a": [
-     "Beide sind −4, denn ein negativer Exponent macht aus der Potenz eine negative Zahl, egal wo die Klammer steht.",
-     "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) wird das Minus erst nach dem Rechnen davorgesetzt.",
-     "Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten weg, mit und ohne Klammer um die −2.",
-     "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus mit in den Exponenten hinein."
+     "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei (−2)⁻² ist −2 die Basis, bei −(2⁻²) kommt das Minus erst nach dem Rechnen davor.",
+     "(−2)⁻² ist −1/4 und −(2⁻²) ist −1/4, denn in beiden Fällen steht ein Minus vor der 2, und es bleibt beim Kehrbruch erhalten.",
+     "(−2)⁻² ist 1/4 und −(2⁻²) ist 1/4, denn der gerade Exponent macht das Ergebnis in beiden Fällen positiv, mit oder ohne Klammer.",
+     "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² bleibt das Minus der Basis stehen, bei −(2⁻²) heben sich zwei Minus auf."
     ],
     "o": {
-     "index": 1
+     "index": 0
     },
-    "w": "Bei (−2)⁻² ist die Basis −2: (−2)⁻² = 1/(−2)² = 1/4. Bei −(2⁻²) rechnet man erst 2⁻² = 1/4 und setzt dann das Minus davor: −1/4. Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch."
+    "w": "Bei (−2)⁻² ist die Basis −2: (−2)⁻² = 1/(−2)², und (−2) · (−2) = 4, also 1/4. Bei −(2⁻²) rechnet man erst 2⁻² = 1/4 und setzt dann das Minus davor: −1/4. Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch. Man braucht beide Werte, um die richtige Aussage zu finden."
    }
   },
   {

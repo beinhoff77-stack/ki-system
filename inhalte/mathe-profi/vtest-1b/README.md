@@ -89,7 +89,7 @@ Formen insgesamt:
 | `gleichungen.formeln` | VT1B-140 bis VT1B-154 | 15 |
 | `terme.potenzgesetze_ganzzahlig` | VT1B-155 bis VT1B-169 | 15 |
 
-Fehlbilder: 567 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 568 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

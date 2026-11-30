@@ -24,7 +24,7 @@ Kennungen VT1B-140 bis VT1B-154 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 ## Blindlösung (Vorgabe 20)
 
-Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Nach Urteil 1273 der Gegenprüfung geändert: 145, 168; 125 mit Fundstelle belegt und unverändert. Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Nach Urteil 1273 der Gegenprüfung geändert: 145, 168; 125 mit Fundstelle belegt und unverändert. Nach dem dritten Blindlauf nochmals geändert: 145, 168. Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -41,7 +41,7 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 | VT1B-142 | ein_schritt | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | – |
 | VT1B-143 | ein_schritt | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | „pro Person“ – keine Variable in einer Rate (R1 geprüft). |
 | VT1B-144 | ein_schritt | Sicherung | mehrschritt / umkehren / luecken | nein | ✓ | bestanden (1. Lauf) | – |
-| VT1B-145 | pruefen | Test | transfer / zwei_wege / luecken | nein | ✓ | bestanden (2×), nach Urteil 1273 geändert: kein Feld wiederholt mehr eine gegebene Zahl – gegeben sind die Kosten 30 €; Lücken: Idas Form liefert 8 km, Bens Form 4 km, Fahrt über Bens Strecke kostet 18 € (Probe zeigt: Ben falsch). Lösungsweg erklärt, warum Idas Form trotz des Kartenmusters „K : p − G“ stimmt | – |
+| VT1B-145 | pruefen | Test | transfer / zwei_wege / luecken | nein | ✓ | bestanden (3×), danach geändert (Befund Blindleser: prüfte nur Einsetzen): dritte Lücke verlangt jetzt beide Proben und die eigene Entscheidung – „Um wie viele € verfehlt die falsche Umstellung die 30 €?“ [8; 4; 12]; „Form“ → „Umstellung“ (Wort der Karte); Hinweis ohne „mit Minus, falls negativ“ | – |
 | VT1B-146 | pruefen | Korrektur | einkleidung / bruecke / luecken | ja | ✓ | bestanden (1. Lauf) | Schema (Probe ist vorgeschrieben). |
 | VT1B-147 | pruefen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | – |
 | VT1B-148 | pruefen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | – |

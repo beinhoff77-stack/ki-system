@@ -63,22 +63,24 @@ neu(T, "ein_schritt", "sicherung", "mehrschritt", L(
     form="umkehren", lp=LP, idee="aenderung_umstellen", schema=False)
 
 # ───────── pruefen ─────────
-# Test (Stufe 3): zwei ähnlich aussehende Umstellungen an einer Fahrt prüfen
+# Test (Stufe 3): zwei ähnlich aussehende Umstellungen – mit der Probe selbst entscheiden, welche falsch ist
 neu(T, "pruefen", "test", "transfer", L(
     "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. "
-    "Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Eine Fahrt hat 30 € gekostet. Welche Strecke liefert Idas Form, welche Bens Form? "
-    "Und was kostet nach K = 6 + 3 · s eine Fahrt über die Strecke, die Bens Form liefert?",
-    "Idas Form: s = □ km; Bens Form: s = □ km; Fahrt über Bens Strecke: K = □ €", [8, 4, 18], ["30 / 3 - 2", "30 / 3 - 6", "6 + 3 * 4"],
-    [F(30, 3) - 2, F(30, 3) - 6, 6 + 3 * (F(30, 3) - 6)],
-    "Idas Form: 30 : 3 − 2 = 10 − 2 = 8 km. Probe: 6 + 3 · 8 = 30, das passt. Bens Form: 30 : 3 − 6 = 10 − 6 = 4 km. Probe: 6 + 3 · 4 = 18 €, nicht 30 €; Bens Form ist falsch. "
-    "Richtig umgestellt ist s = (K − 6) : 3. Teilt man zuerst durch 3, muss man auch die Grundgebühr durch 3 teilen: (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2. "
-    "Darum stimmt Idas Form, obwohl sie wie das falsche Muster „K : p − G“ der Lernkarte aussieht: Sie zieht nicht G = 6 ab, sondern 6 : 3 = 2. Bens Form ist genau das falsche Muster.",
+    "Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Eine Fahrt hat 30 € gekostet. Welche Strecke liefert Idas Umstellung, welche Bens Umstellung? "
+    "Mache mit beiden Strecken die Probe in K = 6 + 3 · s. Um wie viele € verfehlt die falsche Umstellung die 30 €?",
+    "Idas Umstellung: s = □ km; Bens Umstellung: s = □ km; die falsche Umstellung verfehlt die 30 € um □ €", [8, 4, 12], ["30 / 3 - 2", "30 / 3 - 6", "30 - (6 + 3 * 4)"],
+    [F(30, 3) - 2, F(30, 3) - 6, next(abs(30 - (6 + 3 * s_)) for s_ in (F(30, 3) - 2, F(30, 3) - 6) if 6 + 3 * s_ != 30)],
+    "Idas Umstellung: 30 : 3 − 2 = 10 − 2 = 8 km. Bens Umstellung: 30 : 3 − 6 = 10 − 6 = 4 km. Probe: 6 + 3 · 8 = 30, das passt; 6 + 3 · 4 = 18, das passt nicht. "
+    "Bens Umstellung ist falsch, sie verfehlt die 30 € um 30 − 18 = 12 €. Richtig umgestellt ist s = (K − 6) : 3. Teilt man zuerst durch 3, muss man auch die Grundgebühr durch 3 teilen: "
+    "(K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2. Darum stimmt Idas Umstellung, obwohl sie wie das falsche Muster „K : p − G“ der Lernkarte aussieht: Sie zieht nicht G = 6 ab, sondern 6 : 3 = 2. "
+    "Bens Umstellung ist genau das falsche Muster.",
     {0: [(28, "30 − 2 gerechnet und das Teilen durch 3 vergessen", "30 - 2"),
          (4, "bei Ida wie bei Ben die ganze Grundgebühr 6 abgezogen", "30 / 3 - 6")],
      1: [(24, "30 − 6 gerechnet und das Teilen durch 3 vergessen", "30 - 6"),
-         (8, "geglaubt, beide Formen lieferten dasselbe, und Idas Ergebnis übernommen", "30 / 3 - 2")],
-     2: [(30, "geglaubt, Bens Strecke koste wieder 30 €, ohne die Probe zu rechnen", "30"),
-         (36, "Punkt vor Strich nicht beachtet: (6 + 3) · 4", "(6 + 3) * 4")]}),
+         (8, "geglaubt, beide Umstellungen lieferten dasselbe, und Idas Ergebnis übernommen", "30 / 3 - 2")],
+     2: [(18, "die Kosten der falschen Strecke statt des Unterschieds zu 30 € angegeben", "6 + 3 * 4"),
+         (4, "den Unterschied der beiden Strecken statt den Unterschied der Kosten genommen", "8 - 4"),
+         (6, "Punkt vor Strich nicht beachtet: (6 + 3) · 4 = 36 und 36 − 30", "(6 + 3) * 4 - 30")]}, hinweis="Je Lücke eine ganze Zahl."),
     form="zwei_wege", lp=LP, idee="ungewohnte_umstellung", schema=False)
 # Korrektur 1 (Stufe 2): Schema-Aufgabe des Lernziels – Probe mit vorgegebener Zahl durchführen
 neu(T, "pruefen", "korrektur", "einkleidung", L(

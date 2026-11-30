@@ -53,7 +53,7 @@ Feste Kennungen in `bauen.py` (`KENNUNG_START`): quersumme 141–145, primzahl b
 | VT1A-130 | endziffer | Sicherung (St. 3) | nein | ok | bestanden | Zählen von Anordnungen (3 · 2 · 1) ist in Klasse 5 bekannt, steht aber nicht in der Karte; der Lösungsweg zählt sie einzeln. |
 | VT1A-141 | quersumme | Test (St. 3) | nein | ok | bestanden | Vier Lösungen (0, 3, 6, 9); die 0 ist der Prüfpunkt. |
 | VT1A-142 | quersumme | Korrektur (St. 2) | nein | ok | bestanden | Die Karte nennt 13 als Gegenbeispiel; gefragt ist das kleinste dreistellige (103). |
-| VT1A-143 | quersumme | Korrektur (St. 2) | nein | ok | geändert nach Urteil 1275, Blindlösung ausstehend: Zahl-Aufgabe, wie viele von 6 078, 6 081, 6 083, 6 096 durch 3 teilbar sind (3); die Endziffer-Regel des Kindes führt auf 2 | – |
+| VT1A-143 | quersumme | Korrektur (St. 2) | nein | ok | geändert nach Urteil 1275, Blindlösung der Endfassung bestanden (30.11., Werkstatt-Nachrichten 1276/1278): Zahl-Aufgabe, wie viele von 6 078, 6 081, 6 083, 6 096 durch 3 teilbar sind (3); die Endziffer-Regel des Kindes führt auf 2 | – |
 | VT1A-144 | quersumme | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
 | VT1A-145 | quersumme | Sicherung (St. 3) | nein | ok | bestanden (nach Änderung: alle vier Optionen mit „denn“ und Kartenwörtern (Quersumme, Endziffer)) | – |
 | VT1A-136 | primzahl | Test (St. 3) | nein | ok | bestanden | 91 = 7 · 13 ist die Falle; die Karte zeigt die Prüfzahl 7 an der 53. |

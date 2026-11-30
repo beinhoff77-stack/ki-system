@@ -30,7 +30,7 @@ Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus
 - **2. Lauf (geänderte 157, 159, 160, 161, 162, 164, 168):** alle wie Soll.
 - **3. Lauf (159, 168):** wie Soll.
 - **4. Lauf (168, Optionen mit vier Kombinationen):** wie Soll.
-- **Nach Urteil 1275 (Auflage zu 168):** 168 ist jetzt eine Lückenaufgabe (beide Werte als Bruch mit Nenner 4, Soll [1; −1]). **Für diese eine Aufgabe steht die Blindlösung aus**; alle übrigen sind bestanden.
+- **Nach Urteil 1275 (Auflage zu 168):** 168 ist jetzt eine Lückenaufgabe (beide Werte als Bruch mit Nenner 4, Soll [1; −1]). **Für diese eine Aufgabe ist die Blindlösung der Endfassung bestanden (30.11., Werkstatt-Nachricht 1276)**; alle übrigen sind bestanden.
 
 ## Kennzeichen `schema`
 

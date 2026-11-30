@@ -114,7 +114,7 @@ neu(T, "verknuepfen", "sicherung", "begruenden", W(
     unterschied="Dort (Bonus, andere Etappe) die Höchstzahl bei sich schneidenden Geraden; hier alle möglichen Anzahlen bei zwei Parallelen, einschließlich 1 und 3 (Berühren). Warum kein Schema: Keine Maße gegeben, man muss alle Fälle selbst bilden.")
 # ═════════ verstehen ═════════
 neu(T, "verstehen", "test", "begruenden", W(
-    "Aussage: „Zwei Kreislinien haben zwei Schnittpunkte, wenn ihre Radien zusammen größer sind als der Abstand der Mittelpunkte.“ Welches Beispiel widerlegt die Aussage?",
+    "Aussage: „Zwei Kreislinien haben zwei Schnittpunkte, wenn ihre Radien zusammen größer sind als der Abstand der Mittelpunkte.“ Bei welchem Beispiel sind die Radien zusammen größer als der Abstand der Mittelpunkte, und trotzdem gibt es keine zwei Schnittpunkte?",
     "Radien 6 cm und 2 cm, Abstand 1 cm",
     [("Radien 3 cm und 3 cm, Abstand 6 cm", "Erfüllt die Bedingung nicht: 3 + 3 ist nicht größer als 6; die Kreise berühren sich nur", 3 + 3 == 6),
      ("Radien 5 cm und 4 cm, Abstand 3 cm", "Hier stimmt die Aussage: 5 + 4 ist größer als 3, und die Kreise schneiden sich zweimal", 5 - 4 < 3 < 5 + 4),

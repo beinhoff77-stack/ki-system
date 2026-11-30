@@ -613,7 +613,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Aussage: „Zwei Kreislinien haben zwei Schnittpunkte, wenn ihre Radien zusammen größer sind als der Abstand der Mittelpunkte.“ Welches Beispiel widerlegt die Aussage?"
+     "text": "Aussage: „Zwei Kreislinien haben zwei Schnittpunkte, wenn ihre Radien zusammen größer sind als der Abstand der Mittelpunkte.“ Bei welchem Beispiel sind die Radien zusammen größer als der Abstand der Mittelpunkte, und trotzdem gibt es keine zwei Schnittpunkte?"
     },
     "a": [
      "Radien 3 cm und 3 cm, Abstand 6 cm",

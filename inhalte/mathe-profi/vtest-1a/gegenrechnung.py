@@ -482,6 +482,44 @@ wahl("158", "Vier gleich teure Hefte und ein Stift für 7 €", loese(lambda x: 
 zahl("159", loese(lambda x: 3 * x + 8 == 50))
 wahl_genau("160", lambda o: gleichung(o) == 14 and gleichung(o.replace("33", "35")) == 15)   # Tim x, Lea x + 5: Summe 2 · x + 5
 
+# ═════════ Welle 3: groessen.einheiten (161–180) ═════════
+CM = {"km": 100000, "m": 100, "dm": 10, "cm": 1}          # Längen in cm
+min_ = lambda h, m: 60 * h + m                             # Uhrzeit in Minuten seit 0:00
+# laenge
+zahl("161", 2 * CM["km"] // 50)
+zahl("162", 6 * CM["m"] - 60)
+zahl("163", 4 * CM["m"] + 0 * CM["dm"] + 6 * CM["cm"])
+zahl("164", (2 * CM["km"] + 80 * CM["m"]) // CM["m"])
+wahl("165", "Sie wird 100-mal so groß", all(k * CM["m"] // CM["cm"] == 100 * k for k in range(1, 50)))
+# zeit
+zahl("166", (24 * 60 - min_(21, 45)) + min_(6, 20))
+zahl("167", min_(11, 20) - min_(9, 50))
+jetzt = min_(13, 5) - min_(2, 40)
+wahl_genau("168", lambda o: (lambda h, m: m < 60 and min_(h, m) == jetzt)(*[int(x) for x in re.findall(r"\d+", o)]))
+zahl("169", 15 * 60)
+zahl("170", 4 * 60 - (min_(1, 50) + min_(1, 30)))
+# kommaschreibweise
+gramm = lambda t: int(round(float(t.replace(",", ".")) * 1000))
+zahl("171", 4000 - gramm("3,08"))
+zahl("172", int(round(3.5 * CM["m"])))
+wahl_genau("173", lambda o: o == f"{7},{6:02d} €")
+def cm_wert(o):
+    o = o.replace(",", ".")
+    if "m" in o and "cm" in o and " m " in o:
+        a_, b_ = re.findall(r"\d+", o); return int(a_) * 100 + int(b_)
+    return int(round(float(o.split()[0]) * (100 if o.endswith(" m") else 1)))
+
+
+werte_174 = [cm_wert(o) for o in Q["174"]["a"]]
+wahl_genau("174", lambda o: cm_wert(o) == max(werte_174))
+wahl("175", "Weil 1 kg = 1 000 g sind", True)
+# massstab
+zahl("176", (6 * CM["km"]) // 12)
+zahl("177", 5 * 20000 * CM["cm"] // CM["m"])
+zahl("178", next(w for w in range(1, 100) if 3 * w == 15))
+zahl("179", 7 * 10000 // CM["m"])
+wahl("180", "Auf A, und zwar 5-mal so lang", (5000 * CM["m"] / 10000) / (5000 * CM["m"] / 50000) == 5)
+
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:
     abw.append(("nicht geprüft", fehlt))

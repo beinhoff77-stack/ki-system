@@ -37,7 +37,7 @@ Keine Grafik. Lagen stehen in Worten („M ist 5 cm von g entfernt“) oder mit 
 |---|---|---|---|---|---|---|
 | VT1A-106 | parallelen | Test (St. 3) | nein | ok | bestanden | Das Fehlbild −1 („von der x-Achse aus“) ist schwach; die beiden anderen tragen. |
 | VT1A-107 | parallelen | Korrektur (St. 2) | nein | ok | bestanden | Nah an rollend-1 (gleiche Bauart, Vorgabe 15 erlaubt das); hier mit dem Fehler „nur eine Parallele“. |
-| VT1A-108 | parallelen | Korrektur (St. 2) | nein | 10: Option (3 \| 4) in (2 \| 4) geändert (Zwillings-Paar mit der richtigen Option, `bauen.py`) | bestanden | – |
+| VT1A-108 | parallelen | Korrektur (St. 2) | nein | 10: Option (3 \ | 4) in (2 \ | 4) geändert (Zwillings-Paar mit der richtigen Option, `bauen.py`) |
 | VT1A-109 | parallelen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
 | VT1A-110 | parallelen | Sicherung (St. 3) | nein | 1: „Abstand von der y-Achse“ ist eine senkrechte Gerade; die Etappe zeigt nur waagrechte. Das Lot kennt das Kind aus grundbegriffe. | bestanden, danach geändert: Satz zur x- und y-Achse ergänzt (ohne „Koordinatensystem“, R2) | Ob „Parallele zur y-Achse“ ohne Bild vorstellbar ist, sollte der Blindleser zeigen. |
 | VT1A-111 | verknuepfen | Test (St. 3) | nein | 3: d eingeführt; Zahlen zweimal geändert (Bestand hatte gleiche Zahlen mit gleichem Ergebnis) | bestanden, danach geändert: entschärft: festes d = 6 cm mit falscher Begründung eines Kindes statt frei wählbarem d | Anspruchsvoll für Klasse 5: Man muss einsehen, dass die ferne Parallele nie trifft. Das ist gewollt. |
@@ -45,8 +45,8 @@ Keine Grafik. Lagen stehen in Worten („M ist 5 cm von g entfernt“) oder mit 
 | VT1A-113 | verknuepfen | Korrektur (St. 2) | nein | 9: „kleinstes d“, weil auch d = 9 eine Tangente gibt; Zahlen geändert (Bestand) | bestanden | – |
 | VT1A-114 | verknuepfen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; Antwort 0 | bestanden | – |
 | VT1A-115 | verknuepfen | Sicherung (St. 3) | nein | ok | bestanden | – |
-| VT1A-116 | verstehen | Test (St. 3) | nein | 10: Zwei Optionen urteilen „falsch“, aber nur eine mit einem gültigen Gegenbeispiel; die Begründung entscheidet | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: eigene Prüfung: Kartenwort „Gegenbeispiel“ stand nur in der richtigen Option, jetzt in drei Optionen | „Kreis im Kreis“ steht in der Etappe zwei_kreise, nicht in verstehen; das Kind kennt es aus der Karte. |
-| VT1A-117 | verstehen | Korrektur (St. 2) | nein | ok | geändert nach Blindlesung 2 (Antwortverrat/Passung), Blindlösung ausstehend: Optionen neu: Kreislinie, Kreisfläche mit Rand, Kreisfläche ohne Rand, außerhalb; Aussage des Kindes aus dem Text genommen | – |
+| VT1A-116 | verstehen | Test (St. 3) | nein | 10: vorher begann ein falscher Ablenker mit dem richtigen Urteil „Sie ist falsch“; jetzt keine Urteilssätze mehr | geändert nach Urteil 1275, Blindlösung ausstehend: vier reine Zahlenbeispiele (Radien, Abstand) ohne Urteilssatz; nach Blindlesung nur die Frage geändert: „Bei welchem Beispiel sind die Radien zusammen größer als der Abstand der Mittelpunkte, und trotzdem gibt es keine zwei Schnittpunkte?“ („widerlegt“ führt die Karte nicht) | „Kreis im Kreis“ steht in der Etappe zwei_kreise, nicht in verstehen; das Kind kennt es aus der Karte. |
+| VT1A-117 | verstehen | Korrektur (St. 2) | nein | ok | bestanden (nach Änderung: Optionen neu: Kreislinie, Kreisfläche mit Rand, Kreisfläche ohne Rand, außerhalb; Aussage des Kindes aus dem Text genommen) | – |
 | VT1A-118 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-119 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
 | VT1A-120 | verstehen | Sicherung (St. 3) | nein | 5: drei Angaben | bestanden | – |

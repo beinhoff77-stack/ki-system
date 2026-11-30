@@ -143,17 +143,16 @@ neu(T, "quersumme", "korrektur", "umkehr", Z(
     regel=BS, lehrplan=LP, idee="regel_nur_fuer_drei", bauplan="b", schema=False, alt=None,
     bestand="themen quersumme (Fehlerbild) „13 hat die Quersumme 4, ist aber nicht durch 4 teilbar“",
     unterschied="Dort ist das Gegenbeispiel genannt; hier muss das kleinste dreistellige Gegenbeispiel selbst gefunden werden, und ein Ablenker ist eine Zahl, bei der der falsche Satz zufällig stimmt. Warum kein Schema: Kein geübtes Verfahren, man sucht ein Gegenbeispiel.")
-neu(T, "quersumme", "korrektur", "umkehr", W(
-    "Ein Kind sagt: „6 078 ist nicht durch 3 teilbar, weil die Endziffer 8 nicht durch 3 teilbar ist.“ Welche Antwort stimmt?",
-    "6 078 ist durch 3 teilbar: Die Quersumme 21 ist durch 3 teilbar.",
-    [("6 078 ist nicht durch 3 teilbar: Die Endziffer 8 ist nicht durch 3 teilbar.", "Wie das Kind die Endziffer-Regel (für 2, 5, 10) auf 3 übertragen", 6078 % 3 == 0),
-     ("6 078 ist nicht durch 3 teilbar: Die Quersumme 21 ist ungerade.", "Gerade und durch 3 teilbar verwechselt; 21 = 3 · 7", 21 % 3 == 0),
-     ("6 078 ist nicht durch 3 teilbar: Die erste Ziffer 6 ist gerade.", "Auf die erste Ziffer geschaut und gerade mit durch 3 teilbar verwechselt", 6078 % 3 == 0)],
-    "Für 3 zählt die Quersumme, nicht die Endziffer: 6 + 0 + 7 + 8 = 21. 21 ist durch 3 teilbar, also ist auch 6 078 durch 3 teilbar (6 078 : 3 = 2 026). "
-    "Die Endziffer-Regel gilt für 2, 5 und 10. Die erste Ziffer entscheidet nichts.",
-    6078 % 3 == 0 and 6 + 0 + 7 + 8 == 21, lage=2), regel=BS, lehrplan=LP, idee="quersumme_statt_endziffer", bauplan="b", schema=False, alt=None,
-    bestand="themen quersumme (Erklärung) „Ist die Quersumme durch 3 teilbar, dann auch die Zahl“; endziffer „Schau nur auf die Endziffer“",
-    unterschied="Dort je eine Regel für sich; hier überträgt ein Kind die Endziffer-Regel auf 3, und die Optionen trennen richtige und falsche Begründungen. Warum kein Schema: Gefragt ist die passende Begründung, nicht nur das Ergebnis. Ersetzt die erste Fassung „Quersumme 17“ (setzte gleiche Reste voraus, Blindlesung).")
+neu(T, "quersumme", "korrektur", "umkehr", Z(
+    "Ein Kind sagt: „Ob eine Zahl durch 3 teilbar ist, sieht man an der Endziffer.“ Wie viele der Zahlen 6 078, 6 081, 6 083 und 6 096 sind wirklich durch 3 teilbar?",
+    3, "3", lambda: sum(1 for n in (6078, 6081, 6083, 6096) if n % 3 == 0),
+    "Für 3 zählt die Quersumme, nicht die Endziffer. 6 078: 6 + 0 + 7 + 8 = 21. 6 081: 15. 6 083: 17. 6 096: 21. "
+    "21, 15 und 21 sind durch 3 teilbar, 17 nicht. Also sind 6 078, 6 081 und 6 096 durch 3 teilbar, das sind 3 Zahlen. Nach der Endziffer wären es nur 6 083 und 6 096.",
+    [(2, "Wie das Kind nach der Endziffer entschieden; dann zählen nur 6 083 und 6 096", "2"),
+     (4, "Gedacht, Zahlen, die so nah beieinander liegen, seien alle gleich teilbar", "4")]),
+    regel=BS, lehrplan=LP, idee="quersumme_statt_endziffer", bauplan="b", schema=False, alt=None,
+    bestand="themen quersumme „Wie viele der Zahlen 123, 456, 789 und 1 010 sind durch 3 teilbar?“; endziffer „Schau nur auf die Endziffer“",
+    unterschied="Ähnliches Zählformat wie der Bestand, aber die Zahlen sind so gewählt, dass die falsche Endziffer-Regel des Kindes auf ein anderes Ergebnis führt (2 statt 3); wer nur den Fehler des Kindes sieht, muss trotzdem jede Quersumme bilden. Warum kein Schema: Der Text nennt die Quersumme nicht, die Wahl der Regel ist der Prüfpunkt. Fassung nach Urteil 1275.")
 neu(T, "quersumme", "sicherung", "einkleidung", W(
     "Vier Klassen bekommen Bonbons: 2 581, 7 314, 3 334 und 6 662 Stück. Jede Klasse soll ihre Bonbons ohne Rest auf 3 Gruppen verteilen. Bei welcher Menge geht das?",
     "7 314",

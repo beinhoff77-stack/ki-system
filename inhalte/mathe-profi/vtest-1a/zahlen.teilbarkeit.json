@@ -701,59 +701,48 @@
    "stufe": 2,
    "typ": "umkehr",
    "form": null,
-   "antwortform": "auswahl",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
    "idee": "quersumme_statt_endziffer",
    "bauplan": "b",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort je eine Regel für sich; hier überträgt ein Kind die Endziffer-Regel auf 3, und die Optionen trennen richtige und falsche Begründungen. Warum kein Schema: Gefragt ist die passende Begründung, nicht nur das Ergebnis. Ersetzt die erste Fassung „Quersumme 17“ (setzte gleiche Reste voraus, Blindlesung).",
+   "abgrenzung": "Ähnliches Zählformat wie der Bestand, aber die Zahlen sind so gewählt, dass die falsche Endziffer-Regel des Kindes auf ein anderes Ergebnis führt (2 statt 3); wer nur den Fehler des Kindes sieht, muss trotzdem jede Quersumme bilden. Warum kein Schema: Der Text nennt die Quersumme nicht, die Wahl der Regel ist der Prüfpunkt. Fassung nach Urteil 1275.",
    "regel": "id.zahlen.bausteine",
    "regel_name": "Bausteine",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "6 078 ist nicht durch 3 teilbar: Die Endziffer 8 ist nicht durch 3 teilbar.",
+     "antwort": 2,
+     "rechnung": "2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Wie das Kind die Endziffer-Regel (für 2, 5, 10) auf 3 übertragen"
+     "beschreibung": "Wie das Kind nach der Endziffer entschieden; dann zählen nur 6 083 und 6 096"
     },
     {
-     "index": 1,
-     "antwort": "6 078 ist nicht durch 3 teilbar: Die Quersumme 21 ist ungerade.",
+     "antwort": 4,
+     "rechnung": "4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gerade und durch 3 teilbar verwechselt; 21 = 3 · 7"
-    },
-    {
-     "index": 3,
-     "antwort": "6 078 ist nicht durch 3 teilbar: Die erste Ziffer 6 ist gerade.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Auf die erste Ziffer geschaut und gerade mit durch 3 teilbar verwechselt"
+     "beschreibung": "Gedacht, Zahlen, die so nah beieinander liegen, seien alle gleich teilbar"
     }
    ],
+   "loesung_rechnung": "3",
    "aufgabe": {
     "l": "quersumme",
     "t": "quersumme",
     "p": "korrektur",
     "s": 2,
     "g": "umkehr",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Ein Kind sagt: „6 078 ist nicht durch 3 teilbar, weil die Endziffer 8 nicht durch 3 teilbar ist.“ Welche Antwort stimmt?"
+     "text": "Ein Kind sagt: „Ob eine Zahl durch 3 teilbar ist, sieht man an der Endziffer.“ Wie viele der Zahlen 6 078, 6 081, 6 083 und 6 096 sind wirklich durch 3 teilbar?"
     },
-    "a": [
-     "6 078 ist nicht durch 3 teilbar: Die Endziffer 8 ist nicht durch 3 teilbar.",
-     "6 078 ist nicht durch 3 teilbar: Die Quersumme 21 ist ungerade.",
-     "6 078 ist durch 3 teilbar: Die Quersumme 21 ist durch 3 teilbar.",
-     "6 078 ist nicht durch 3 teilbar: Die erste Ziffer 6 ist gerade."
-    ],
     "o": {
-     "index": 2
+     "wert": 3
     },
-    "w": "Für 3 zählt die Quersumme, nicht die Endziffer: 6 + 0 + 7 + 8 = 21. 21 ist durch 3 teilbar, also ist auch 6 078 durch 3 teilbar (6 078 : 3 = 2 026). Die Endziffer-Regel gilt für 2, 5 und 10. Die erste Ziffer entscheidet nichts."
+    "c": "3",
+    "w": "Für 3 zählt die Quersumme, nicht die Endziffer. 6 078: 6 + 0 + 7 + 8 = 21. 6 081: 15. 6 083: 17. 6 096: 21. 21, 15 und 21 sind durch 3 teilbar, 17 nicht. Also sind 6 078, 6 081 und 6 096 durch 3 teilbar, das sind 3 Zahlen. Nach der Endziffer wären es nur 6 083 und 6 096."
    }
   },
   {

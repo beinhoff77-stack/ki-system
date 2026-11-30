@@ -290,6 +290,7 @@ NEU.update({
     "Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³": lambda: [next(k for k in range(-20, 21) if F(1, 100) ** 4 == F(10) ** k), next(k for k in range(-20, 21) if F(1, 8) * F(1, 125) == F(10) ** k)],
     "Ein Kind berechnet (2⁻²)³ · 4²": lambda: [1, 1 / (F(1, 4) ** 3 * 16)],
     "Ein Kind schreibt: 3⁻¹ · 3⁻¹ = 3¹ = 3": lambda: [3, 1 / (F(1, 3) * F(1, 3))],
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welchen Wert hat (−2)⁻²": lambda: [4 / (F(-2) * F(-2)), 4 * -(1 / (F(2) * F(2)))],
     "Ein Kind sollte 2⁻⁴ · 2ᵐ vereinfachen": lambda: (lambda m: -4 + m)(next(m for m in range(-20, 21) if -4 * m == 8)),
     "Ein Kind vereinfacht x⁻⁴ · x⁶ : x⁻¹ zu x¹": lambda: F(1, 16) * 64 / F(1, 2),
 })

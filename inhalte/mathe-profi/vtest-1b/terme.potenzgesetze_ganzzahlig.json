@@ -948,29 +948,27 @@
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Potenzgesetze mit ganzzahligen Exponenten)",
    "abgrenzung": "Die Übungen nennen den richtigen Exponenten zu einer falschen Rechnung; hier wird in einer mehrzeiligen Rechnung der erste Fehler gesucht, aus einem falschen Ergebnis auf die Aufgabe zurückgeschlossen und die Rolle der Klammer bei negativer Basis begründet.",
    "idee": "klammer_negative_basis",
-   "antwortform": "auswahl",
-   "loesung_rechnung": null,
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "4 * (-2) ** -2",
+    "4 * -(2 ** -2)"
+   ],
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "(−2)⁻² ist −1/4 und −(2⁻²) ist −1/4, denn in beiden Fällen steht ein Minus vor der 2, und es bleibt beim Kehrbruch erhalten.",
+     "luecke": 1,
+     "antwort": -1,
+     "rechnung": "-1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "übersehen, dass bei (−2)⁻² die ganze Zahl −2 zweimal mit sich malgenommen wird: (−2) · (−2) = 4, also (−2)⁻² = 1/4"
+     "beschreibung": "geglaubt, das Minus der Basis bleibe beim Kehrbruch stehen oder der negative Exponent mache die Zahl negativ; das Quadrat von −2 ist aber positiv"
     },
     {
-     "index": 2,
-     "antwort": "(−2)⁻² ist 1/4 und −(2⁻²) ist 1/4, denn der gerade Exponent macht das Ergebnis in beiden Fällen positiv, mit oder ohne Klammer.",
+     "luecke": 2,
+     "antwort": 1,
+     "rechnung": "1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört; erst 2⁻² = 1/4, dann das Minus davor: −1/4"
-    },
-    {
-     "index": 3,
-     "antwort": "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² bleibt das Minus der Basis stehen, bei −(2⁻²) heben sich zwei Minus auf.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Minus vor der Klammer mit dem Minus im Exponenten verrechnet; der negative Exponent ist kein Vorzeichen, er bedeutet den Kehrbruch"
+     "beschreibung": "geglaubt, der gerade Exponent mache auch −(2⁻²) positiv; das Minus steht aber vor der Klammer und kommt erst nach dem Rechnen dazu"
     }
    ],
    "regel": "rr.potenz",
@@ -981,20 +979,23 @@
     "p": "sicherung",
     "s": 3,
     "g": "begruenden",
-    "y": "auswahl",
+    "y": "luecken",
     "f": {
-     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?"
+     "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welchen Wert hat (−2)⁻², und welchen Wert hat −(2⁻²)? Schreibe beide als Bruch mit dem Nenner 4.",
+     "schablone": "(−2)⁻² = □/4; −(2⁻²) = □/4",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
-    "a": [
-     "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei (−2)⁻² ist −2 die Basis, bei −(2⁻²) kommt das Minus erst nach dem Rechnen davor.",
-     "(−2)⁻² ist −1/4 und −(2⁻²) ist −1/4, denn in beiden Fällen steht ein Minus vor der 2, und es bleibt beim Kehrbruch erhalten.",
-     "(−2)⁻² ist 1/4 und −(2⁻²) ist 1/4, denn der gerade Exponent macht das Ergebnis in beiden Fällen positiv, mit oder ohne Klammer.",
-     "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² bleibt das Minus der Basis stehen, bei −(2⁻²) heben sich zwei Minus auf."
-    ],
     "o": {
-     "index": 0
+     "werte": [
+      1,
+      -1
+     ]
     },
-    "w": "Bei (−2)⁻² ist die Basis −2: (−2)⁻² = 1/(−2)², und (−2) · (−2) = 4, also 1/4. Bei −(2⁻²) rechnet man erst 2⁻² = 1/4 und setzt dann das Minus davor: −1/4. Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch. Man braucht beide Werte, um die richtige Aussage zu finden."
+    "c": [
+     "4 * (-2) ** -2",
+     "4 * -(2 ** -2)"
+    ],
+    "w": "Bei (−2)⁻² ist die Basis −2: (−2)⁻² = 1/(−2)², und (−2) · (−2) = 4, also 1/4. Bei −(2⁻²) rechnet man erst 2⁻² = 1/4 und setzt dann das Minus davor: −1/4. Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch. Nur das Minus vor der Klammer macht −(2⁻²) negativ."
    }
   },
   {

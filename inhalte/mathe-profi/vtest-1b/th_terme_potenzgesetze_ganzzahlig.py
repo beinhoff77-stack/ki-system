@@ -153,10 +153,10 @@ neu(T, "fehler_ganz", "korrektur", "umkehr", Z(
 # Sicherung 1 (Stufe 3): Klammer bei negativer Basis
 neu(T, "fehler_ganz", "sicherung", "begruenden", W(
     "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?",
-    "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) kommt das Minus erst nach dem Rechnen dazu.",
-    [("Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.", "negativen Exponenten mit negativer Zahl verwechselt; 2⁻² = 1/4"),
-     ("Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.", "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört, sondern erst nach dem Rechnen davorgesetzt wird"),
-     ("(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus zum Exponenten.", "die Klammer falsch gedeutet; bei (−2)⁻² ist −2 die Basis, und (−2)⁻² = 1/(−2)² = 1/4")],
+    "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) wird das Minus erst nach dem Rechnen davorgesetzt.",
+    [("Beide sind −4, denn ein negativer Exponent macht aus der Potenz eine negative Zahl, egal wo die Klammer steht.", "negativen Exponenten mit negativer Zahl verwechselt; 2⁻² = 1/4"),
+     ("Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten weg, mit und ohne Klammer um die −2.", "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört, sondern erst nach dem Rechnen davorgesetzt wird"),
+     ("(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus mit in den Exponenten hinein.", "die Klammer falsch gedeutet; bei (−2)⁻² ist −2 die Basis, und (−2)⁻² = 1/(−2)² = 1/4")],
     "Bei (−2)⁻² ist die Basis −2: (−2)⁻² = 1/(−2)² = 1/4. Bei −(2⁻²) rechnet man erst 2⁻² = 1/4 und setzt dann das Minus davor: −1/4. "
     "Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch.",
     lambda: F(-2) ** -2 == F(1, 4) and -(F(2) ** -2) == F(-1, 4) and F(-2) ** -2 != -(F(2) ** -2), pos=1),

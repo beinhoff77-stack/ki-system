@@ -271,7 +271,7 @@ NEU.update({
     "Beim Tanken gilt K = p · V": lambda: F(54) / F("1.8"),
     "Für einen Verkaufsstand gilt G = E − K": lambda: next(k for k in range(0, 500) if 140 - k == 85),
     "Für eine Kette aus gleichen Perlen": lambda: [F(96, 4), F(96 + 20, 4) - F(96, 4)],
-    "Ein Taxi kostet 6 € Grundgebühr": lambda: [6 + 3 * 8, F(6 + 3 * 8, 3) - 2, F(6 + 3 * 8, 3) - 6] if all(F(6 + 3 * t, 3) - 2 == t for t in _w2_q(5, 2)) else None,
+    "Ein Taxi kostet 6 € Grundgebühr": lambda: (lambda si, sb: [si, sb, 6 + 3 * sb] if 6 + 3 * si == 30 and 6 + 3 * sb != 30 else None)(F(30) / 3 - 2, F(30) / 3 - 6),
     "Für einen Fahrradverleih gilt K = 4 · t + 8": lambda: [4 * 3 + 8, F(4 * 3 + 8, 4) - 8],
     "Für ein gleichseitiges Dreieck mit der Seitenlänge a in cm": lambda: next(a for a in _w2_q(30, 2) if a > 0 and 3 * a - 10 == a),
     "Jonas prüft die Umstellung s = (K − 6) : 2": lambda: [2, 6 + 2 * 4],

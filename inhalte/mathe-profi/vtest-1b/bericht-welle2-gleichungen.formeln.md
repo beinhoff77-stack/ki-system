@@ -20,11 +20,11 @@ Kennungen VT1B-140 bis VT1B-154 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 - `python3 -I inhalte/mathe-profi/vtest-1b/bauen.py` endet mit OK; die älteren Einheiten (`bruch.prozent`, `gleichungen.bruch`, `terme.potenzgesetze`, `zahlen.potenzen_zehner`, `messen.flaechen_vielecke`) und der Vorrat bleiben byte-gleich.
 - `python3 -I inhalte/mathe-profi/vtest-1b/gegenrechnung.py`: 0 Abweichungen; jede neue Zahl- und Lückenaufgabe hat dort eine eigene Neuberechnung (Brute-Force über Bruchzahlen bzw. Exponenten).
 - `python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py vtest-1b/<einheit>.json`: 0 auffällig.
-- `python3 tools/vtest_pruefen.py --runde 1b`: **ohne Zusatz nicht grün**, weil die drei Welle-2-Einheiten nicht in `inhalte/mathe-profi/vtest-1/auswahl.json` stehen (Runde 1b) und `gleichungen.formeln` nicht in `inhalte/plan/rollend-einheiten.json` steht. Beide Dateien liegen außerhalb meines Ordners; ich habe sie nicht geändert. Mit Kopien in `/tmp` (Auswahl um die drei Einheiten ergänzt, Plan um `gleichungen.formeln` mit id 4 und den fünf Etappen) meldet das Werkzeug „OK – keine Fehler“: `python3 tools/vtest_pruefen.py --runde 1b --auswahl /tmp/vt2/auswahl.json --plan /tmp/vt2/plan.json`. Die nötigen Einträge stehen im Schlussabschnitt.
+- `python3 tools/vtest_pruefen.py --runde 1b`: „OK – keine Fehler“ (seit lernen-app die Einheiten in `auswahl.json` und `gleichungen.formeln` als Einheit 21 in `rollend-einheiten.json` führt).
 
 ## Blindlösung (Vorgabe 20)
 
-Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Nach Urteil 1273 der Gegenprüfung geändert: 145, 168; 125 mit Fundstelle belegt und unverändert. Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -41,7 +41,7 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 | VT1B-142 | ein_schritt | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | – |
 | VT1B-143 | ein_schritt | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | „pro Person“ – keine Variable in einer Rate (R1 geprüft). |
 | VT1B-144 | ein_schritt | Sicherung | mehrschritt / umkehren / luecken | nein | ✓ | bestanden (1. Lauf) | – |
-| VT1B-145 | pruefen | Test | transfer / zwei_wege / luecken | nein | ✓ | bestanden (2×), danach geändert: neu nach Vorschlag der Koordination – Ida s = K : 3 − 2 und Ben s = K : 3 − 6 ohne Wertung, Probe mit 8 km: Lücken K = 30, Ida 8, Ben 4; Lösungsweg erklärt, warum Idas Form trotz des Kartenmusters „K : p − G“ stimmt (6 : 3 = 2) | Lücke 2 (8) ist die im Text genannte Strecke – gewollt als Probe-Ergebnis (Vorgabe 13, mit Koordination abgestimmt). |
+| VT1B-145 | pruefen | Test | transfer / zwei_wege / luecken | nein | ✓ | bestanden (2×), nach Urteil 1273 geändert: kein Feld wiederholt mehr eine gegebene Zahl – gegeben sind die Kosten 30 €; Lücken: Idas Form liefert 8 km, Bens Form 4 km, Fahrt über Bens Strecke kostet 18 € (Probe zeigt: Ben falsch). Lösungsweg erklärt, warum Idas Form trotz des Kartenmusters „K : p − G“ stimmt | – |
 | VT1B-146 | pruefen | Korrektur | einkleidung / bruecke / luecken | ja | ✓ | bestanden (1. Lauf) | Schema (Probe ist vorgeschrieben). |
 | VT1B-147 | pruefen | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | – |
 | VT1B-148 | pruefen | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (1. Lauf) | – |
@@ -51,8 +51,3 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 | VT1B-152 | geometrie | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | Erklärsatz Parallelogramm. |
 | VT1B-153 | geometrie | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (2×; 2. Lauf nach Änderung): „ohne Klammer“ in den Text; richtige Option sagt „V : a · b bedeutet dasselbe wie (V : a) · b“; Würfel-Ablenker ersetzt durch „Klammern darf man beim Umstellen immer weglassen“ | Erklärsatz Quader; Klammerregel beim Teilen ist Vorwissen. |
 | VT1B-154 | geometrie | Sicherung | darstellung / – / luecken | nein | ✓ | bestanden (1. Lauf) | Erklärsatz Höhe auf einer Seite; das Dreieck mit c = 10, h_c = 6, a = 12 existiert (nachgerechnet). |
-
-## Was für das Prüfwerkzeug noch fehlt (außerhalb meines Ordners, nicht geändert)
-
-- Eintrag in `inhalte/mathe-profi/vtest-1/auswahl.json`, Liste `einheiten`, Runde `1b`: Schlüssel `gleichungen.formeln`, `verstehen` = die Lernziele oben, mit Begründung.
-- Eintrag in `inhalte/plan/rollend-einheiten.json`: `gleichungen.formeln` mit id 4 (thema_id der Lernkarte; bitte bestätigen), `lz` und `tf` = ein_schritt, zwei_schritte, pruefen, einsetzen, geometrie.

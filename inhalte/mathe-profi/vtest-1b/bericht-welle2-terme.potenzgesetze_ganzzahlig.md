@@ -20,11 +20,11 @@ Kennungen VT1B-155 bis VT1B-169 (15 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 - `python3 -I inhalte/mathe-profi/vtest-1b/bauen.py` endet mit OK; die älteren Einheiten (`bruch.prozent`, `gleichungen.bruch`, `terme.potenzgesetze`, `zahlen.potenzen_zehner`, `messen.flaechen_vielecke`) und der Vorrat bleiben byte-gleich.
 - `python3 -I inhalte/mathe-profi/vtest-1b/gegenrechnung.py`: 0 Abweichungen; jede neue Zahl- und Lückenaufgabe hat dort eine eigene Neuberechnung (Brute-Force über Bruchzahlen bzw. Exponenten).
 - `python3 -I inhalte/mathe-profi/pruefen-aufgabentexte.py vtest-1b/<einheit>.json`: 0 auffällig.
-- `python3 tools/vtest_pruefen.py --runde 1b`: **ohne Zusatz nicht grün**, weil die drei Welle-2-Einheiten nicht in `inhalte/mathe-profi/vtest-1/auswahl.json` stehen (Runde 1b) und `gleichungen.formeln` nicht in `inhalte/plan/rollend-einheiten.json` steht. Beide Dateien liegen außerhalb meines Ordners; ich habe sie nicht geändert. Mit Kopien in `/tmp` (Auswahl um die drei Einheiten ergänzt, Plan um `gleichungen.formeln` mit id 4 und den fünf Etappen) meldet das Werkzeug „OK – keine Fehler“: `python3 tools/vtest_pruefen.py --runde 1b --auswahl /tmp/vt2/auswahl.json --plan /tmp/vt2/plan.json`. Die nötigen Einträge stehen im Schlussabschnitt.
+- `python3 tools/vtest_pruefen.py --runde 1b`: „OK – keine Fehler“ (seit lernen-app die Einheiten in `auswahl.json` und `gleichungen.formeln` als Einheit 21 in `rollend-einheiten.json` führt).
 
 ## Blindlösung (Vorgabe 20)
 
-Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
+Vom Koordinator veranlasst (zweiter Leser, nur Frage, Optionen und Lernkarte aus den JSON-Dateien), weil ich keinen Unter-Helfer starten kann: **alle Antworten stimmen mit dem Soll überein, keine Aufgabe „zu schwer“.** Nachgebessert wurden die Befunde des Lesers und der Koordination (Spalte „Blindlösung“). Zweiter Lauf (14 geänderte Aufgaben): alle Antworten stimmen mit dem Soll. Danach auf Hinweis der Koordination noch geändert: 123, 145, 159, 168 (dritter Lauf steht für diese vier aus). Nach Urteil 1273 der Gegenprüfung geändert: 145, 168; 125 mit Fundstelle belegt und unverändert. Eingabe: die neu erzeugte `blind-welle2-<einheit>.md`.
 
 ## Kennzeichen `schema`
 
@@ -49,9 +49,5 @@ Eigenprüfung 1–17 = vom Verfasser einzeln durchgegangen: 1 Wörter (Liste obe
 | VT1B-165 | fehler_ganz | Test | fehler / fehler_detektiv / luecken | nein | ✓ | bestanden (1. Lauf) | Zeile 2 (4² = 2⁴) braucht Potenz einer Potenz (Etappe 3) – erlaubt, frühere Etappe. |
 | VT1B-166 | fehler_ganz | Korrektur | darstellung / – / luecken | ja | ✓ | bestanden (1. Lauf) | Schema (Zahlenprobe vorgeschrieben). |
 | VT1B-167 | fehler_ganz | Korrektur | umkehr / umkehren / zahl | nein | ✓ | bestanden (1. Lauf) | zweistufig rückwärts; Blindlösung abwarten. |
-| VT1B-168 | fehler_ganz | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (2×), danach geändert: Erinnerungssatz a⁻ⁿ = 1/aⁿ (z. B. 3⁻² = 1/9) ergänzt; die Klammer-Deutung bleibt der Prüfkern | – |
+| VT1B-168 | fehler_ganz | Sicherung | begruenden / – / auswahl | nein | ✓ | bestanden (2×), nach Urteil 1273 geändert: alle drei Falschantworten mit ähnlich ausführlicher Begründung (Längen 98–102 Zeichen, richtige Option 110) | – |
 | VT1B-169 | fehler_ganz | Sicherung | darstellung / bruecke / zahl | nein | ✓ | bestanden (1. Lauf) | Teilen durch x⁻¹ gehört zu Etappe 2 (gleiche Basis) – frühere Etappe, erlaubt. |
-
-## Was für das Prüfwerkzeug noch fehlt (außerhalb meines Ordners, nicht geändert)
-
-- Eintrag in `inhalte/mathe-profi/vtest-1/auswahl.json`, Liste `einheiten`, Runde `1b`: Schlüssel `terme.potenzgesetze_ganzzahlig`, `verstehen` = die Lernziele oben, mit Begründung.

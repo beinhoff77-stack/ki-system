@@ -121,10 +121,10 @@ Ein Kind sollte 2⁻⁴ · 2ᵐ vereinfachen; m ist eine ganze Zahl. Es hat die 
 ### VT1B-168 (Etappe 5: fehler_ganz; Wortschatz: Etappen 1–5)
 Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?
 - Antwortform: genau eine Möglichkeit wählen
-  A) Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.
-  B) (−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) kommt das Minus erst nach dem Rechnen dazu.
-  C) Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.
-  D) (−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus zum Exponenten.
+  A) Beide sind −4, denn ein negativer Exponent macht aus der Potenz eine negative Zahl, egal wo die Klammer steht.
+  B) (−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) wird das Minus erst nach dem Rechnen davorgesetzt.
+  C) Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten weg, mit und ohne Klammer um die −2.
+  D) (−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus mit in den Exponenten hinein.
 
 ### VT1B-169 (Etappe 5: fehler_ganz; Wortschatz: Etappen 1–5)
 Ein Kind vereinfacht x⁻⁴ · x⁶ : x⁻¹ zu x¹; x steht für eine Zahl ungleich 0. Welchen Wert hat x⁻⁴ · x⁶ : x⁻¹ für x = 2 wirklich?

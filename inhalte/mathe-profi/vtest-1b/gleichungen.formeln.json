@@ -318,29 +318,13 @@
    "idee": "ungewohnte_umstellung",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "6 + 3 * 8",
     "30 / 3 - 2",
-    "30 / 3 - 6"
+    "30 / 3 - 6",
+    "6 + 3 * 4"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 72,
-     "rechnung": "(6 + 3) * 8",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Punkt vor Strich nicht beachtet: (6 + 3) · 8"
-    },
-    {
-     "luecke": 1,
-     "antwort": 17,
-     "rechnung": "6 + 3 + 8",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "alles addiert: 6 + 3 + 8"
-    },
-    {
-     "luecke": 2,
      "antwort": 28,
      "rechnung": "30 - 2",
      "fehlbild": null,
@@ -348,7 +332,7 @@
      "beschreibung": "30 − 2 gerechnet und das Teilen durch 3 vergessen"
     },
     {
-     "luecke": 2,
+     "luecke": 1,
      "antwort": 4,
      "rechnung": "30 / 3 - 6",
      "fehlbild": null,
@@ -356,20 +340,36 @@
      "beschreibung": "bei Ida wie bei Ben die ganze Grundgebühr 6 abgezogen"
     },
     {
-     "luecke": 3,
-     "antwort": 8,
-     "rechnung": "8",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, beide Formen müssten dasselbe liefern, ohne zu rechnen"
-    },
-    {
-     "luecke": 3,
+     "luecke": 2,
      "antwort": 24,
      "rechnung": "30 - 6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "30 − 6 gerechnet und das Teilen durch 3 vergessen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "30 / 3 - 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, beide Formen lieferten dasselbe, und Idas Ergebnis übernommen"
+    },
+    {
+     "luecke": 3,
+     "antwort": 30,
+     "rechnung": "30",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, Bens Strecke koste wieder 30 €, ohne die Probe zu rechnen"
+    },
+    {
+     "luecke": 3,
+     "antwort": 36,
+     "rechnung": "(6 + 3) * 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Punkt vor Strich nicht beachtet: (6 + 3) · 4"
     }
    ],
    "ersetzt_test": true,
@@ -382,23 +382,23 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Prüfe beide mit einer Fahrt von 8 km: Welche Kosten K gehören dazu, und welchen Wert liefert Idas Form und welchen Bens Form für dieses K?",
-     "schablone": "K = □ €; Idas Form liefert s = □; Bens Form liefert s = □",
+     "text": "Ein Taxi kostet 6 € Grundgebühr und 3 € für jeden Kilometer. Darum gilt K = 6 + 3 · s: K sind die Kosten in €, s ist die Strecke in km. Ida stellt nach s um und schreibt s = K : 3 − 2. Ben schreibt s = K : 3 − 6. Eine Fahrt hat 30 € gekostet. Welche Strecke liefert Idas Form, welche Bens Form? Und was kostet nach K = 6 + 3 · s eine Fahrt über die Strecke, die Bens Form liefert?",
+     "schablone": "Idas Form: s = □ km; Bens Form: s = □ km; Fahrt über Bens Strecke: K = □ €",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      30,
       8,
-      4
+      4,
+      18
      ]
     },
     "c": [
-     "6 + 3 * 8",
      "30 / 3 - 2",
-     "30 / 3 - 6"
+     "30 / 3 - 6",
+     "6 + 3 * 4"
     ],
-    "w": "K = 6 + 3 · 8 = 6 + 24 = 30 €. Idas Form: 30 : 3 − 2 = 10 − 2 = 8, das ist wieder die Strecke. Bens Form: 30 : 3 − 6 = 10 − 6 = 4, nicht 8. Richtig umgestellt ist s = (K − 6) : 3. Teilt man zuerst durch 3, muss man auch die Grundgebühr durch 3 teilen: (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2. Darum stimmt Idas Form, obwohl sie wie das falsche Muster „K : p − G“ der Lernkarte aussieht: Sie zieht nicht G = 6 ab, sondern 6 : 3 = 2. Bens Form ist genau das falsche Muster."
+    "w": "Idas Form: 30 : 3 − 2 = 10 − 2 = 8 km. Probe: 6 + 3 · 8 = 30, das passt. Bens Form: 30 : 3 − 6 = 10 − 6 = 4 km. Probe: 6 + 3 · 4 = 18 €, nicht 30 €; Bens Form ist falsch. Richtig umgestellt ist s = (K − 6) : 3. Teilt man zuerst durch 3, muss man auch die Grundgebühr durch 3 teilen: (K − 6) : 3 = K : 3 − 6 : 3 = K : 3 − 2. Darum stimmt Idas Form, obwohl sie wie das falsche Muster „K : p − G“ der Lernkarte aussieht: Sie zieht nicht G = 6 ab, sondern 6 : 3 = 2. Bens Form ist genau das falsche Muster."
    }
   },
   {

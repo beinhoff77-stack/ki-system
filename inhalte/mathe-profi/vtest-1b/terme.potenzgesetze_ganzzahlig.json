@@ -953,21 +953,21 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.",
+     "antwort": "Beide sind −4, denn ein negativer Exponent macht aus der Potenz eine negative Zahl, egal wo die Klammer steht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "negativen Exponenten mit negativer Zahl verwechselt; 2⁻² = 1/4"
     },
     {
      "index": 2,
-     "antwort": "Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.",
+     "antwort": "Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten weg, mit und ohne Klammer um die −2.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört, sondern erst nach dem Rechnen davorgesetzt wird"
     },
     {
      "index": 3,
-     "antwort": "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus zum Exponenten.",
+     "antwort": "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus mit in den Exponenten hinein.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "die Klammer falsch gedeutet; bei (−2)⁻² ist −2 die Basis, und (−2)⁻² = 1/(−2)² = 1/4"
@@ -986,10 +986,10 @@
      "text": "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?"
     },
     "a": [
-     "Beide sind −4, denn ein negativer Exponent macht das Ergebnis negativ.",
-     "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) kommt das Minus erst nach dem Rechnen dazu.",
-     "Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten in beiden Fällen weg.",
-     "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus zum Exponenten."
+     "Beide sind −4, denn ein negativer Exponent macht aus der Potenz eine negative Zahl, egal wo die Klammer steht.",
+     "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei −(2⁻²) wird das Minus erst nach dem Rechnen davorgesetzt.",
+     "Beide sind 1/4, denn das Minus fällt durch den geraden Exponenten weg, mit und ohne Klammer um die −2.",
+     "(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² gehört das Minus mit in den Exponenten hinein."
     ],
     "o": {
      "index": 1

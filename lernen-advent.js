@@ -524,7 +524,7 @@ function lernAdventMenue(st, kind, aktiv, zu) {
 
 // Kopfzeile der Kinderseiten im App-Kopf (wie die Reisekarte): Titel · ★ · ≡ – ersetzt Titel und obere Menüzeile
 function kopfOben(d, titel) {
-  const g = lernGestaltung(d.kind); const n = lernZahl(d.konto?.sterne ?? 0);
+  const g = lernGestaltung(d.kind); const n = d.kontoFehler ? '–' : lernZahl(d.konto?.sterne ?? 0); // App-9: nie „★ 0“ bei Ladefehler
   const kopf = el('div', { class: 'lr-adv-hkopf lr-abflug-' + g }, el('b', {}, titel),
     el('a', { class: 'lr-chip-stern', href: `#/reisepass/${d.kind.id}`, 'aria-label': `${n} Sterne – zum Reisepass` }, '★ ' + n),
     el('button', { type: 'button', class: 'rk-menue', 'aria-label': 'Menü', 'aria-haspopup': 'dialog', onclick: () => { const dlg = main.querySelector('dialog.lr-blatt'); if (dlg && !dlg.open) dlg.showModal(); } }, '≡'));

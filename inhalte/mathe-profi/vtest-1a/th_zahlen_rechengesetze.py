@@ -112,16 +112,19 @@ neu(T, "termaufbau", "test", "begruenden", W(
     bestand="themen termaufbau „Stimmt die Aussage? Jeder Term mit einer Klammer ist ein Produkt.“; „Jemand sagt: 7 + 3 · 5 ist ein Produkt, weil ein Malzeichen vorkommt.“",
     unterschied="Dort wird eine einzelne Aussage an einem genannten Term bestätigt oder widerlegt; hier gelten die Aussagen für alle Terme, und man muss selbst Gegenbeispiele finden. Warum kein Schema: Es ist kein konkreter Term zu benennen; die richtige Aussage braucht die Begründung über den letzten Rechenschritt, die falschen werden nur durch selbst gesuchte Gegenbeispiele widerlegt. Ersetzt 030 (A2).")
 # ═════════ vorteil ═════════
-neu(T, "vorteil", "test", "parameter", Z(
-    "In der Rechnung □ · 23 · △ = 4 600 stehen □ und △ für zwei Zahlen aus 6, 7, 8, … Keine der beiden endet auf 0. △ ist die größere. Welche Zahl ist △?",
-    25, "25", lambda: next(b for a in range(6, 200) for b in range(a + 1, 200) if a * 23 * b == 4600 and a % 10 and b % 10),
-    "Bei mal darf man tauschen und zusammenfassen: □ · 23 · △ = 23 · (□ · △). Also muss □ · △ = 4 600 : 23 = 200 sein. "
-    "200 als Produkt aus zwei Zahlen aus 6, 7, 8, …: 8 · 25 oder 10 · 20. Weil keine Zahl auf 0 enden darf, bleibt nur 8 · 25, also △ = 25.",
-    [(200, "Nur □ · △ bestimmt (4 600 : 23)", "4600 // 23"),
-     (20, "Die Zerlegung mit einer Zahl genommen, die auf 0 endet", "20"),
-     (8, "□ statt △ genannt", "8")]), form="umkehren", regel=RT, idee="zerlegungen_nach_vertauschen", bauplan="c", schema=False, alt=None,
-    bestand="themen vorteil „Ergänze: 25 · □ · 4 = 3 700“; rollend-12 „4 · □ · 25 = 1 700“",
-    unterschied="Dort ist eine Lücke bei zwei bekannten Faktoren zu füllen; hier gibt es zwei Lücken, erst das Vertauschen zeigt □ · △ = 200, und die Bedingungen lassen genau eine Zerlegung übrig. Nach B5 andere Zahlen (nicht 37 · 100) und kein Abzählen mehr.")
+# Nachbesserung Welle 1 (Blindlösung): bisher □ · 23 · △ = 4 600 mit Teilen durch 23 und Faktorpaaren von 200 – zu schwer und neben dem Lernziel.
+# Jetzt: ein bekanntes Produkt durch Tauschen und Zusammenfassen wiederverwenden (Wert bleibt gleich, 25 · 4 ist glatt).
+neu(T, "vorteil", "test", "transfer", Z(
+    "Ein Kind hat schon ausgerechnet: 37 · 48 = 1 776. Welchen Wert hat 25 · 37 · 4 · 48?",
+    177600, "100 * 1776", lambda: 25 * 37 * 4 * 48,
+    "Bei mal darf man tauschen und zusammenfassen, der Wert bleibt gleich: 25 · 37 · 4 · 48 = (25 · 4) · (37 · 48). "
+    "25 · 4 = 100 ist glatt, und 37 · 48 = 1 776 ist schon bekannt. Also ist der Wert 100 · 1 776 = 177 600. Ausrechnen von links (25 · 37 = 925, dann · 4, dann · 48) wäre mühsam.",
+    [(1876, "25 · 4 = 100 richtig zusammengefasst, die 100 aber zu 1 776 addiert statt malgenommen: 1 776 + 100", "1776 + 100"),
+     (44400, "Nur mit 25 malgenommen und die 4 vergessen: 1 776 · 25", "1776 * 25"),
+     (51504, "Die 25 und die 4 addiert statt malgenommen: 1 776 · (25 + 4)", "1776 * (25 + 4)")]), regel=RT, idee="bekanntes_produkt_wiederverwenden", bauplan="e", schema=False, alt=None,
+    bestand="themen vorteil „Rechne geschickt: 4 · 13 · 25“; „Rechne geschickt: 125 · 6 · 9 · 8“",
+    unterschied="Dort wird ein Produkt mit kleinen Zahlen geschickt ausgerechnet; hier ist ein Teilprodukt mit großen Zahlen schon gegeben, und nur wer erkennt, dass Tauschen und Zusammenfassen den Wert nicht ändern, kann es wiederverwenden. "
+    "Warum kein Schema: Kein geübtes Rechne-geschickt-Format; der direkte Weg (von links ausrechnen) ist lang, der kurze Weg ist die Einsicht (25 · 4) · (37 · 48). Ersetzt die frühere Test-Aufgabe mit 4 600 : 23 und Faktorpaaren (Blindlösung Welle 1: zu schwer).")
 neu(T, "vorteil", "korrektur", "mehrschritt", W(
     "Ohne die Produkte auszurechnen: Welche Aussage über 36 · 4 375 · 5 und 18 · 4 375 · 10 stimmt?",
     "Die Produkte sind gleich groß.",
@@ -328,16 +331,22 @@ neu(T, "ueberschlag", "sicherung", "mehrschritt", W(
     bestand="themen ueberschlag „Stimmt die Aussage? Rundet man beim Überschlag einer Summe beide Zahlen auf, ist der Überschlag größer als das genaue Ergebnis.“; „Überschlage 4 812 : 6“",
     unterschied="Dort geht es um die Richtung bei einer Summe oder um das Bilden eines Überschlags; hier wird die Richtung beim Teilen beurteilt, wo Aufrunden des Teilers das Ergebnis kleiner macht.")
 # ═════════ sach ═════════
-neu(T, "sach", "test", "verknuepfen", Z(
-    "Tarif A kostet 12 € Grundgebühr und 2 € für jedes Gigabyte. Tarif B kostet 4 € Grundgebühr und 4 € für jedes Gigabyte. Es werden nur volle Gigabyte berechnet. Ab wie vielen Gigabyte ist Tarif B teurer als Tarif A?",
-    5, "(12 - 4) // (4 - 2) + 1", lambda: next(g for g in range(0, 100) if 4 + 4 * g > 12 + 2 * g),
-    "B ist am Anfang 12 − 4 = 8 € billiger, aber jedes Gigabyte kostet bei B 4 − 2 = 2 € mehr. Nach 8 : 2 = 4 Gigabyte sind beide gleich teuer (A: 12 + 4 · 2 = 20 €, B: 4 + 4 · 4 = 20 €). "
-    "Ab 5 Gigabyte ist B teurer (A: 22 €, B: 24 €).",
-    [(4, "Die Zahl genannt, bei der beide gleich teuer sind: 8 : 2", "(12 - 4) // (4 - 2)"),
-     (8, "Nur die Grundgebühren verglichen: 12 − 4", "12 - 4"),
-     (2, "Nur die Preise je Gigabyte verglichen: 4 − 2", "4 - 2")], einheit="Gigabyte"), form="zwei_wege", regel=RG, idee="zwei_modelle_vergleichen", bauplan="h", schema=False, alt="VT1A-071",
-    bestand="themen sach (Bonus) „Kinderkarten kosten 6 €, Erwachsenenkarten 10 €. 30 Personen zahlen zusammen 220 €. Wie viele Kinder?“",
-    unterschied="Dort wird eine Aufteilung gesucht; hier werden zwei Kostenmodelle (Grundgebühr und Preis je Einheit) aufgestellt und der Punkt bestimmt, ab dem sich die Reihenfolge umkehrt. Gegenüber der früheren Fassung wird nach „ab wann teurer“ statt „gleich teuer“ gefragt.")
+# Nachbesserung Welle 1 (Blindlösung): bisher Tarifvergleich mit Grundgebühr – trifft die Etappe (Rückwärtsarbeiten) nicht.
+# Jetzt: ein falscher Rückweg (Schritte in der Reihenfolge der Geschichte umgekehrt) ist gegeben; man muss ihn nachvollziehen und richtig rückwärts rechnen.
+neu(T, "sach", "test", "rueckwaerts", Z(
+    "Bei einem Losverkauf gehen von den Einnahmen zuerst 60 € für die Preise ab. Den Rest teilen 5 Gruppen gleich auf. "
+    "Ein Kind will die Einnahmen rückwärts finden. Es beginnt mit dem Betrag einer Gruppe, rechnet zuerst plus 60 € und danach mal 5 und erhält 370 €. Wie viel Euro wurden wirklich eingenommen?",
+    130, "(370 // 5 - 60) * 5 + 60", lambda: next(e for e in range(60, 1000) if (e - 60) % 5 == 0 and ((e - 60) // 5 + 60) * 5 == 370),
+    "Das Kind hat die Schritte in der falschen Reihenfolge umgekehrt. Man geht seinen Weg zurück: 370 : 5 = 74 und 74 − 60 = 14. Jede Gruppe bekam also 14 €. "
+    "Richtig rückwärts beginnt man mit dem letzten Schritt, dem Teilen: 14 · 5 = 70. Dann kommen die 60 € für die Preise wieder dazu: 70 + 60 = 130. "
+    "Probe: 130 − 60 = 70 und 70 : 5 = 14. Das Kind hat die 60 € fünfmal statt einmal gezählt, darum ist sein Ergebnis um 240 € zu groß.",
+    [(370, "Dem Kind geglaubt und seine Zahl übernommen, ohne den Weg zu prüfen", "370"),
+     (14, "Nur den Betrag je Gruppe bestimmt: 370 : 5 − 60", "370 // 5 - 60"),
+     (70, "Den Betrag je Gruppe richtig mal 5 genommen, die 60 € für die Preise aber nicht wieder dazugezählt", "(370 // 5 - 60) * 5"),
+     (310, "Gedacht, das Kind habe nur die 60 € zu viel: 370 − 60", "370 - 60")]), form="umkehren", regel=RG, idee="falschen_rueckweg_nachvollziehen", bauplan="b", schema=False, alt=None,
+    bestand="themen sach „Aus der Klassenkasse gehen 250 € an den Bus. Den Rest teilen 4 Gruppen gleich auf, jede bekommt 58 €. Wie viel Euro waren in der Kasse?“; Lernkarte sach, Fehler „35 + 180 = 215, dann 215 · 4 = 860 €“",
+    unterschied="Dort ist der Betrag je Gruppe gegeben und wird rückwärts gerechnet; hier fehlt er, gegeben ist nur das Ergebnis eines Rückwegs in falscher Reihenfolge. Man muss den falschen Weg umkehren und dann richtig rückwärts rechnen. "
+    "Warum kein Schema: Das geübte Rückwärts-Format ist nicht direkt anwendbar, weil der Endwert je Gruppe erst aus dem Fehler erschlossen werden muss. Ersetzt den Tarifvergleich (Blindlösung Welle 1: trifft die Etappe nicht).")
 neu(T, "sach", "korrektur", "darstellung", W(
     "Eine Klasse mietet einen Bus zu einem festen Preis und teilt die Kosten gleichmäßig auf alle mitfahrenden Kinder auf. Wie ändert sich der Betrag für jedes Kind, wenn doppelt so viele Kinder mitfahren?",
     "Der Betrag halbiert sich.",

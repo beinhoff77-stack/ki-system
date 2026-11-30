@@ -167,9 +167,13 @@ wahl("030", "Es benennt den Term nach dem Rechenzeichen, das ganz rechts",
 wahl("026", "Setzt man den ganzen Term in eine Klammer", all(namen[letzter_schritt("(" + t + ") · 2")] == "Produkt" for t in ("20 − 5 + 3", "7 + 3 · 5", "8 : 2", "4 · 6 − 1"))
      and namen[letzter_schritt("2 · 3 + 4")] == "Summe" and namen[letzter_schritt("7 + 3 · 5")] == "Summe")
 # vorteil
-paare = [(a, 200 // a) for a in range(6, 201) if 200 % a == 0 and a < 200 // a and 200 // a > 5 and a % 10 and (200 // a) % 10]
-assert len(paare) == 1 and 4600 // 23 == 200
-zahl("031", paare[0][1])
+# 031 (Nachbesserung Welle 1): Wert von 25 · 37 · 4 · 48 aus 37 · 48 = 1 776; hier ganz ausgerechnet (von links) und gegen den Umweg geprüft
+assert 37 * 48 == 1776
+_w031 = 1
+for _f in (25, 37, 4, 48):
+    _w031 *= _f
+assert _w031 == (25 * 4) * 1776
+zahl("031", _w031)
 wahl("032", "Die Produkte sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
 zahl("033", (748362 - 199997) - (748362 - 200000 - 3))
 wahl_genau("034", lambda o: term(o.split(" = ")[0]) == term(o.split(" = ")[1]))
@@ -213,7 +217,10 @@ wahl("048", "B ist genauer als A", abs(4800 + 3500 - 8299) < abs(5000 + 3000 - 8
 wahl("046", "Es sind 8 Stellen", len(str(3000 * 3000)) == 7 and len(str(3400 * 3400)) == len(str(3412 * 3438)) == len(str(3500 * 3500)) == 8)
 wahl("050", "Größer", F(7236, 9) > 700 and F(7000, 10) < F(7236, 10) < F(7236, 9))
 # sach
-zahl("051", erste(lambda g: 4 + 4 * g > 12 + 2 * g, 100))
+# 051 (Nachbesserung Welle 1): alle Einnahmen e durchprobieren; der falsche Rückweg des Kindes (erst + 60, dann · 5) muss 370 ergeben
+_e051 = [e for e in range(60, 2000) if (e - 60) % 5 == 0 and ((e - 60) // 5 + 60) * 5 == 370]
+assert len(_e051) == 1 and (_e051[0] - 60) // 5 == 14
+zahl("051", _e051[0])
 busse = 0
 rest = 189
 while rest > 0:

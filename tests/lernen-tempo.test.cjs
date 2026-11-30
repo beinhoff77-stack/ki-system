@@ -272,6 +272,40 @@ test('App-10 (Urteil 1280/3): Vergessen vor jeder Konto-Antwort nach Kindwechsel
   assert.ok(r2 === 'verworfen' || r2 === 'stand ' + srv.stand, `nie eine überholte Antwort: ${r2} (Server ${srv.stand})`);
   assert.equal(await page.evaluate(() => typeof lernKindGen), 'undefined', 'toter Zähler entfernt');
 });
+// App-11 (Urteil 1283/2): letzter Versuch wartet nur auf Schreibaktionen DESSELBEN Kindes, zeitlich begrenzt; keine Buchung doppelt
+test('App-11 (Urteil 1283/2): fremde offene Buchung (Kind 3) hält den letzten Konto-Versuch für Kind 2 nicht auf; eigene hängende Buchung → zeitlich begrenzt „veraltet“ (wiederholbar), Buchung nie doppelt gesendet', async (t) => {
+  const { page, srv, zahl } = await seite(t, { ms: 40 });
+  srv.msJe.schule_plan_setzen = 15000;
+  await page.evaluate(() => { const o = window.lernCallNetz; window.__vergiss = 0; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto' && window.__vergiss > 0) { window.__vergiss--; lernVergessen(d?.lernender_id); } return w; }; });
+  const r = await page.evaluate(async () => { lernCall('schule_plan_setzen', { lernender_id: 3, x: 1 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 50));
+    window.__vergiss = 3; const t0 = performance.now(); const x = await lernCall('schule_konto', { lernender_id: 2 }).then((k) => 'stand ' + k.stand, (e) => (e.veraltet ? 'verworfen' : e.message));
+    return { x, ms: performance.now() - t0 }; });
+  assert.equal(r.x, 'stand ' + srv.stand); assert.ok(r.ms < 3000, `nicht auf die fremde Buchung gewartet (${Math.round(r.ms)} ms)`);
+  // eigene hängende Buchung für Kind 2: Ausgang nach LERN_WARTE_MS (hier 400 ms), Buchung läuft weiter und wird nicht erneut gesendet
+  const r2 = await page.evaluate(async () => { LERN_WARTE_MS = 400; lernCall('schule_plan_setzen', { lernender_id: 2, x: 2 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 50));
+    window.__vergiss = 3; const t0 = performance.now(); const x = await lernCall('schule_konto', { lernender_id: 2 }).then((k) => 'stand ' + k.stand, (e) => (e.veraltet ? 'verworfen' : e.message));
+    return { x, ms: performance.now() - t0 }; });
+  assert.equal(r2.x, 'verworfen'); assert.ok(r2.ms < 3000, `begrenzt (${Math.round(r2.ms)} ms)`);
+  assert.equal(zahl('schule_plan_setzen'), 2, 'je Buchung genau ein POST');
+});
+// App-11 (Urteil 1283/3): Sitzung über alle Wiederholungen gebunden
+test('App-11 (Urteil 1283/3): Konto-Lesung unter Sitzung A, Wechsel auf B während der Wiederholungen → der Aufruf endet, liefert nie eine Antwort unter B', async (t) => {
+  const { page, netz } = await seite(t, { ms: 60 });
+  const r = await page.evaluate(async () => { const o = window.lernCallNetz; let n = 0;
+    window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto') { n++; lernVergessen(d?.lernender_id); if (n === 2) store.token = 'sitzung-b-zum-test'; } return w; };
+    return lernCall('schule_konto', { lernender_id: 1 }).then((k) => 'geliefert ' + k.nr, (e) => 'beendet: ' + e.message); });
+  assert.match(r, /^beendet/, r);
+});
+// App-11 (Urteil 1283/4): abgelöste laufende Lesung (Kindwechsel) an der Schreibgeneration ihres Kindes geprüft
+test('App-11 (Urteil 1283/4): Konto Kind 2 (Stand 0) läuft, Kind 3 lesen (Eintrag fliegt aus der Map), Buchung für Kind 2 → die alte Antwort wird nicht ausgeliefert, der Aufrufer bekommt den frischen Stand', async (t) => {
+  const { page, srv } = await seite(t, { ms: 40 });
+  srv.msJe.schule_konto = 500;
+  const r = await page.evaluate(async () => { const p = lernCall('schule_konto', { lernender_id: 2 }).then((k) => k.stand, (e) => 'fehler ' + e.message);
+    await new Promise((ok) => setTimeout(ok, 50)); lernCall('schule_konto', { lernender_id: 3 }).catch(() => null);
+    await new Promise((ok) => setTimeout(ok, 50)); await lernCall('schule_uebung_pruefen', { lernender_id: 2, aufgabe_id: 9, antwort: { wert: 1 } });
+    return p; });
+  assert.equal(r, srv.stand, 'frischer Stand nach der Buchung, nicht 0'); assert.ok(srv.stand >= 1);
+});
 test('1199/4: laufende Abfrage an das Kind gebunden (A → B → A holt für A frisch); gleiche Schreibaktion doppelt = ein POST', async (t) => {
   const { page, zahlKind, zahl } = await seite(t, { ms: 300 });
   await page.evaluate(async () => { const a1 = lernCall('schule_einheit_lesen', { lernender_id: 1, einheit_id: 5 }); await new Promise((ok) => setTimeout(ok, 30));

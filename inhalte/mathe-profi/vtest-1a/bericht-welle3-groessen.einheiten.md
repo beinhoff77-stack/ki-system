@@ -52,12 +52,12 @@ Regel-Kennungen nur aus dem Einheitenkatalog (`rr.stellenwert`, `id.verhaeltniss
 | VT1A-172 | kommaschreibweise | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-173 | kommaschreibweise | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
 | VT1A-174 | kommaschreibweise | Sicherung (St. 2) | nein | ok | bestanden | – |
-| VT1A-175 | kommaschreibweise | Sicherung (St. 3) | nein | ok | geändert nach Urteil 1284, Blindlösung ausstehend: Frage auf „Kilogramm genau bis auf das Gramm“ und „Meter genau bis auf den Zentimeter“ bezogen (Urteil 1284) | – |
+| VT1A-175 | kommaschreibweise | Sicherung (St. 3) | nein | ok | bestanden (nach Urteil 1284: Frage auf „Kilogramm genau bis auf das Gramm“ und „Meter genau bis auf den Zentimeter“ bezogen) | – |
 | VT1A-176 | massstab | Test (St. 3) | nein | ok | bestanden | Zwei Umrechnungsstufen (km → m → cm) und Rückwärtsrechnen; anspruchsvoll, aber nur Wissen der Karte. |
 | VT1A-177 | massstab | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-178 | massstab | Korrektur (St. 2) | nein | ok | bestanden | Antwort 5 klein; der Prüfpunkt ist die Richtung (teilen bei Vergrößerung). |
 | VT1A-179 | massstab | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
-| VT1A-180 | massstab | Sicherung (St. 3) | nein | ok | geändert nach Urteil 1284, Blindlösung ausstehend: als eine Zahl gefragt: Wievielmal so lang ist der Weg auf A wie auf B? (5); keine Optionen mit richtigem Teilurteil mehr (Urteil 1284) | – |
+| VT1A-180 | massstab | Sicherung (St. 3) | nein | ok | bestanden (nach Urteil 1284: als eine Zahl gefragt: Wievielmal so lang ist der Weg auf A wie auf B? (5); keine Optionen mit richtigem Teilurteil mehr) | – |
 
 ## Blindlösung
 

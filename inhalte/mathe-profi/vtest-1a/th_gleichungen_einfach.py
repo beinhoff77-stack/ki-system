@@ -6,12 +6,12 @@ LP = "M5 3"
 # Gewählt (bericht-welle3-gleichungen.einfach.md): waage, zwei_schritte, aufstellen (Muster VVRVR; ohne_loesung ist Vertiefung).
 # ═════════ waage ═════════
 neu(T, "waage", "test", "rueckwaerts", Z(
-    "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 5 Murmeln, rechts liegen 1 Dose und 12 Murmeln. In jeder Dose sind gleich viele Murmeln, die leeren Dosen wiegen nichts. Wie viele Murmeln sind in einer Dose?",
-    7, "12 - 5", lambda: next(x for x in range(0, 100) if 2 * x + 5 == x + 12),
-    "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 5 Murmeln, rechts 12 Murmeln, und die Waage bleibt im Gleichgewicht. "
-    "Nimm auf beiden Seiten 5 Murmeln weg: Links bleibt die Dose, rechts bleiben 12 − 5 = 7 Murmeln. Probe: links 7 + 7 + 5 = 19, rechts 7 + 12 = 19.",
-    [(12, "Nur links die 5 Murmeln weggenommen, rechts nicht", "12"),
-     (17, "Die 5 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 12 + 5", "12 + 5")], einheit="Murmeln"),
+    "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 4 Murmeln, rechts liegen 1 Dose und 13 Murmeln. In jeder Dose sind gleich viele Murmeln, die leeren Dosen wiegen nichts. Wie viele Murmeln sind in einer Dose?",
+    9, "13 - 4", lambda: next(x for x in range(0, 100) if 2 * x + 4 == x + 13),
+    "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 4 Murmeln, rechts 13 Murmeln, und die Waage bleibt im Gleichgewicht. "
+    "Nimm auf beiden Seiten 4 Murmeln weg: Links bleibt die Dose, rechts bleiben 13 − 4 = 9 Murmeln. Probe: links 9 + 9 + 4 = 22, rechts 9 + 13 = 22.",
+    [(13, "Nur links die 4 Murmeln weggenommen, rechts nicht", "13"),
+     (17, "Die 4 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 13 + 4", "13 + 4")], einheit="Murmeln"),
     regel=WA, lehrplan=LP, idee="dose_auf_beiden_seiten", bauplan="c", schema=False, alt=None,
     bestand="themen waage (Bonus) „3 Würfel wiegen so viel wie 2 Kugeln …“; (Test) „Die Waage ist im Gleichgewicht: x + 19 = 53“",
     unterschied="Dort steht die Unbekannte nur links; hier liegen Dosen auf beiden Seiten, und man muss zuerst auf beiden Seiten eine Dose wegnehmen. Warum kein Schema: Kein Bestandsformat, die Gleichung ist nicht vorgegeben.")

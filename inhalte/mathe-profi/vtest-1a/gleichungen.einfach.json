@@ -32,22 +32,22 @@
    "regel_name": "Gleichung als Waage",
    "fehlbilder": [
     {
-     "antwort": 12,
-     "rechnung": "12",
+     "antwort": 13,
+     "rechnung": "13",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur links die 5 Murmeln weggenommen, rechts nicht"
+     "beschreibung": "Nur links die 4 Murmeln weggenommen, rechts nicht"
     },
     {
      "antwort": 17,
-     "rechnung": "12 + 5",
+     "rechnung": "13 + 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die 5 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 12 + 5"
+     "beschreibung": "Die 4 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 13 + 4"
     }
    ],
    "ersetzt_test": true,
-   "loesung_rechnung": "12 - 5",
+   "loesung_rechnung": "13 - 4",
    "aufgabe": {
     "l": "waage",
     "t": "verstehen",
@@ -56,14 +56,14 @@
     "g": "rueckwaerts",
     "y": "zahl",
     "f": {
-     "text": "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 5 Murmeln, rechts liegen 1 Dose und 12 Murmeln. In jeder Dose sind gleich viele Murmeln, die leeren Dosen wiegen nichts. Wie viele Murmeln sind in einer Dose?"
+     "text": "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 4 Murmeln, rechts liegen 1 Dose und 13 Murmeln. In jeder Dose sind gleich viele Murmeln, die leeren Dosen wiegen nichts. Wie viele Murmeln sind in einer Dose?"
     },
     "o": {
-     "wert": 7,
+     "wert": 9,
      "einheit": "Murmeln"
     },
-    "c": "12 - 5",
-    "w": "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 5 Murmeln, rechts 12 Murmeln, und die Waage bleibt im Gleichgewicht. Nimm auf beiden Seiten 5 Murmeln weg: Links bleibt die Dose, rechts bleiben 12 − 5 = 7 Murmeln. Probe: links 7 + 7 + 5 = 19, rechts 7 + 12 = 19."
+    "c": "13 - 4",
+    "w": "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 4 Murmeln, rechts 13 Murmeln, und die Waage bleibt im Gleichgewicht. Nimm auf beiden Seiten 4 Murmeln weg: Links bleibt die Dose, rechts bleiben 13 − 4 = 9 Murmeln. Probe: links 9 + 9 + 4 = 22, rechts 9 + 13 = 22."
    }
   },
   {

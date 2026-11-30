@@ -448,7 +448,7 @@ def gleichung(o):
 
 
 # waage
-zahl("146", loese(lambda x: 2 * x + 5 == x + 12))
+zahl("146", loese(lambda x: 2 * x + 4 == x + 13))
 zahl("147", 15 - 6)
 wahl_genau("148", lambda o: o.replace(" ", "") == "x=23−9".replace(" ", ""))   # links nur noch die Dose, rechts 9 weniger
 zahl("149", loese(lambda x: x + 7 + 4 == 20 + 4))

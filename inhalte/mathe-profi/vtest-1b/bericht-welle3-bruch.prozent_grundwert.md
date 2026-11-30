@@ -38,7 +38,7 @@ Kennungen VT1B-200 bis VT1B-219 (20 Aufgaben, je Lernziel 1 Test + 2 Korrektur +
 
 1. Lauf (vom Koordinator veranlasst): alle Antworten wie Soll. Danach nach den Befunden geändert (Spalte „Blindlösung“); für die geänderten Aufgaben steht der 2. Lauf aus. Eingabe: `blind-welle3-bruch.prozent_grundwert.md` (neu erzeugt, ohne Lösungen).
 
-Nach Urteil 1284 geändert (Lauf steht aus): 200 und 214.
+Nach Urteil 1284 geändert (Blindlauf der Endfassung bestanden (30.11., Werkstatt-Nachricht 1285; Urteil 1288)): 200 und 214.
 
 - **200 (Test „vermehrt“):** Beide Felder waren nur mit Erhöhungsbeträgen lösbar. Neu ist eine mittlere Lücke „neuer Preis bei 250 €“ (300 €, Faktor 1,2), die dritte fragt, um wie viel die Händler-Regel dort zu niedrig liegt (30 €). Damit verlangt der Test den vermehrten Grundwert selbst.
 - **214 (Fehler-Detektiv, Durchsicht aller Fehler-Detektive):** Zeile 1 war ein Satz („heben sich auf“), keine Rechnung. Jetzt sind alle drei Zeilen vollständige Gleichungen; nur Zeile 1 (100 % + 30 % − 30 % = 100 %) ist auf jedem Weg falsch, Zeile 2 und 3 rechnen richtig weiter. Die übrigen Fehler-Detektive der Welle 3 (172, 180, 191, 202, 209, 219) durchgesehen: Jede Zeile vor dem Fehler stimmt, die Fehlerzeile ist auf jedem zulässigen Rechenweg falsch, die Zeilen danach folgen richtig – unverändert.
@@ -49,7 +49,7 @@ Eigenprüfung 1–17 vom Verfasser einzeln durchgegangen; „✓“ = kein Befun
 
 | Kennung | Lernziel | Rolle | Typ / Form / Antwort | Schema | Soll | Eigenprüfung 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|---|---|
-| VT1B-200 | vermehrt | Test | parameter / – / luecken | nein | [100, 300, 30] | ✓ | bestanden (1. Lauf), danach geändert: Test nur Formel anwenden → Entscheidung Prozent oder fester Betrag [100; 30]; nach Urteil 1284 geändert (Lauf steht aus): Lücke „neuer Preis bei 250 €“ ergänzt [100; 300; 30] | – |
+| VT1B-200 | vermehrt | Test | parameter / – / luecken | nein | [100, 300, 30] | ✓ | bestanden (1. Lauf), danach geändert: Test nur Formel anwenden → Entscheidung Prozent oder fester Betrag [100; 30]; nach Urteil 1284 geändert (Blindlauf der Endfassung bestanden (30.11., Werkstatt-Nachricht 1285; Urteil 1288)): Lücke „neuer Preis bei 250 €“ ergänzt [100; 300; 30] | – |
 | VT1B-201 | vermehrt | Korrektur | umkehr / umkehren / zahl | nein | 42 | ✓ | bestanden (1. Lauf) | – |
 | VT1B-202 | vermehrt | Korrektur | mehrschritt / fehler_detektiv / luecken | nein | [2, 477] | ✓ | bestanden (1. Lauf) | – |
 | VT1B-203 | vermehrt | Sicherung | transfer / – / zahl | nein | 34 | ✓ | bestanden (1. Lauf), danach geändert: gehörte zu Etappe prozentsatz → zwei Vereine mit verschiedenen Grundwerten vergleichen (Soll 34), ohne „Prozentsatz“ | Wort „Prozentsatz“ ist erst in Etappe 5 erklärt; Aufgabe gehört zu Etappe 2. |
@@ -63,7 +63,7 @@ Eigenprüfung 1–17 vom Verfasser einzeln durchgegangen; „✓“ = kein Befun
 | VT1B-211 | mehrfach | Korrektur | darstellung / – / zahl | nein | 21 | ✓ | bestanden (1. Lauf), danach geändert: brauchte Umkehrung des Quadrierens → vorwärts: zweimal 10 % ergibt insgesamt 21 % | – |
 | VT1B-212 | mehrfach | Korrektur | mehrschritt / – / zahl | ja | 0 | ✓ | bestanden (1. Lauf) | Soll 0 € (Preis wieder gleich) – gewollt, Schema-Aufgabe. |
 | VT1B-213 | mehrfach | Sicherung | begruenden / – / zahl | nein | 3 | ✓ | bestanden (1. Lauf) | – |
-| VT1B-214 | mehrfach | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [1, 364] | ✓ | bestanden (1. Lauf); nach Urteil 1284 geändert (Lauf steht aus): Zeilen als vollständige Gleichungen | – |
+| VT1B-214 | mehrfach | Sicherung | mehrschritt / fehler_detektiv / luecken | nein | [1, 364] | ✓ | bestanden (1. Lauf); nach Urteil 1284 geändert (Blindlauf der Endfassung bestanden (30.11., Werkstatt-Nachricht 1285; Urteil 1288)): Zeilen als vollständige Gleichungen | – |
 | VT1B-215 | argumente | Test | begruenden / – / luecken | nein | [40, 32] | ✓ | bestanden (1. Lauf) | – |
 | VT1B-216 | argumente | Korrektur | einkleidung / bruecke / zahl | nein | 36 | ✓ | bestanden (1. Lauf), danach geändert: brauchte Umkehrung des Quadrierens → Werbung „zweimal 20 % = 40 %“ nachrechnen (Soll 36) | – |
 | VT1B-217 | argumente | Korrektur | darstellung / – / auswahl | ja | 50 € · 0,8 = 40 € | ✓ | bestanden (1. Lauf), danach geändert: Ablenker ohne Rechnung → vier gleich gebaute Rechnungen, nur eine passt zum gezahlten Preis | Auswahl „mathematisches Argument“ ist Schema (Begriff der Karte); die richtige ist als einzige Rechnung erkennbar – das ist der Lerninhalt. |

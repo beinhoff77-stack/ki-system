@@ -71,3 +71,8 @@ Alle Waage-Aufgaben durchgesehen: 146, 147, 148 und 149 legen jetzt fest, dass d
 - `pruefen-aufgabentexte.py vtest-1a`: 0 auffällig.
 - Welle 1 und Welle 2 sind byte-gleich; `auswahl-welle2/auswahl.json` wird nicht mehr geschrieben.
 - Ohne `--auswahl` meldet `vtest_pruefen` „gehört nicht zu Runde 1a“, bis `gleichungen.einfach` in `vtest-1/auswahl.json` steht.
+
+
+## Prüfvermerk (Stand 1.12.)
+
+Blindlauf nach Urteil 1284: VT1A-146, 147, 148, 149, 156 (alle wie Soll). Ausgenommen: Bei VT1A-146 wurden danach nur noch die Zahlen geändert (2x + 4 = x + 13, Lösung 9) – diese letzte Fassung wurde nicht erneut blind gelesen, nur gegengerechnet. Gegenprüfung: Urteil 1288.

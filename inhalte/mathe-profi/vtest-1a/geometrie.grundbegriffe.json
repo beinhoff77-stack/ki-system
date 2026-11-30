@@ -28,8 +28,8 @@
    "schema": "nein",
    "alt_kennung": null,
    "abgrenzung": "Dort ist die Zahl der Teile vorgegeben; hier muss man aus „doppelt so weit“ selbst die Teilung in 3 Teile erschließen und vom richtigen Ende aus zählen. Warum kein Schema: Der Text nennt die Teilung nicht.",
-   "regel": "rr.plusminus",
-   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
      "antwort": -3,
@@ -81,8 +81,8 @@
    "schema": "nein",
    "alt_kennung": null,
    "abgrenzung": "Dort ist der umgekehrte Fehler gezeigt (abziehen statt addieren, die 0 liegt dazwischen); hier wird zu oft addiert, beide Punkte liegen auf derselben Seite. Warum kein Schema: Man muss die Regel der Karte in ihrer anderen Hälfte anwenden und den Fehler erkennen.",
-   "regel": "rr.plusminus",
-   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
      "antwort": 11,
@@ -133,8 +133,8 @@
    "schema": "nein",
    "alt_kennung": null,
    "abgrenzung": "Dort sind die Schritte vorgegeben oder liegen auf einer Seite; hier sind nur Punkte gegeben, und beide Teilstrecken kreuzen eine Achse (einmal x-, einmal y-Richtung). Warum kein Schema: Man muss für beide Richtungen selbst erkennen, ob die 0 dazwischen liegt.",
-   "regel": "rr.plusminus",
-   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
      "antwort": 5,
@@ -192,8 +192,8 @@
    "schema": "ja",
    "alt_kennung": null,
    "abgrenzung": "Vier Längen wie im Bestand ausrechnen und vergleichen. Weil Ausrechnen der direkte Weg ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
-   "regel": "rr.plusminus",
-   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
      "index": 0,
@@ -255,8 +255,8 @@
    "schema": "nein",
    "alt_kennung": null,
    "abgrenzung": "Dort ist die Richtung vorgegeben (rechts von E) oder es wird senkrecht gezählt; hier ist die Richtung offen, und die Ablenker prüfen beide Richtungen, das Minus und die Bedeutung von „gleicher Höhe“. Warum kein Schema: Gefragt sind alle Lagen; die Optionen sind Punkte, nicht ausgerechnete Längen.",
-   "regel": "rr.plusminus",
-   "regel_name": "Plus und Minus mit negativen Zahlen",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
      "index": 0,
@@ -607,34 +607,34 @@
    "antwortform": "auswahl",
    "zaehlt": "ja",
    "lehrplan": "M5 2",
-   "idee": "raute_rechteck_ueberschneiden",
+   "idee": "raute_zum_quadrat",
    "bauplan": "f",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine einzelne „jede“-Aussage geprüft; hier muss man die Bedingung finden, unter der ein Schluss gilt (Quadrat als gemeinsamer Fall von Raute und Rechteck). Warum kein Schema: Kein Bestandsformat; man muss zwei Namen zugleich bedenken.",
+   "abgrenzung": "Dort wird ein gegebenes Viereck benannt oder eine Aussage geprüft; hier muss man aus den beiden Namen selbst ableiten, welche Eigenschaft den Unterschied macht (was fehlt, was schon bekannt ist). Warum kein Schema: Kein Viereck gegeben, gefragt ist der Unterschied zweier Namen. Ersetzt die erste Fassung (Rechteck-Erklärung lieferte einen Teil des Kriteriums, Urteil 1273).",
    "regel": "id.geometrie.deckungsgleich",
    "regel_name": "Deckungsgleich",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Es hat immer recht: Eine Raute ist kein Rechteck.",
+     "antwort": "Dass alle vier Seiten gleich lang sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Übersehen, dass ein Quadrat eine Raute und zugleich ein Rechteck ist"
+     "beschreibung": "Das weißt du schon, denn jede Raute hat 4 gleich lange Seiten; für ein Quadrat fehlen die rechten Winkel"
     },
     {
      "index": 1,
-     "antwort": "Es hat nie recht: Jede Raute ist auch ein Rechteck.",
+     "antwort": "Dass es genau vier Ecken hat",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, vier gleich lange Seiten genügten für ein Rechteck; ein Rechteck braucht 4 rechte Winkel"
+     "beschreibung": "Das hat jedes Viereck; es sagt nichts über die Winkel"
     },
     {
      "index": 3,
-     "antwort": "Wenn seine Raute 4 rechte Winkel hat, hat es recht.",
+     "antwort": "Keine, jede Raute ist ein Quadrat",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Bedingung umgedreht: Mit 4 rechten Winkeln ist die Raute ein Quadrat und damit ein Rechteck"
+     "beschreibung": "Raute und Quadrat verwechselt; eine Raute ohne rechten Winkel ist kein Quadrat"
     }
    ],
    "ersetzt_test": true,
@@ -646,18 +646,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Zur Erinnerung: Ein Rechteck ist ein Viereck mit 4 rechten Winkeln. Ein Kind sagt: „Mein Viereck ist eine Raute. Also ist es kein Rechteck.“ Wann hat das Kind recht?"
+     "text": "Von einem Viereck weißt du: Es ist eine Raute. Welche Angabe brauchst du noch, damit du sicher sagen kannst, dass es ein Quadrat ist?"
     },
     "a": [
-     "Es hat immer recht: Eine Raute ist kein Rechteck.",
-     "Es hat nie recht: Jede Raute ist auch ein Rechteck.",
-     "Es hat recht, wenn seine Raute kein Quadrat ist.",
-     "Wenn seine Raute 4 rechte Winkel hat, hat es recht."
+     "Dass alle vier Seiten gleich lang sind",
+     "Dass es genau vier Ecken hat",
+     "Dass es vier rechte Winkel hat",
+     "Keine, jede Raute ist ein Quadrat"
     ],
     "o": {
      "index": 2
     },
-    "w": "Eine Raute hat 4 gleich lange Seiten. Ein Rechteck braucht 4 rechte Winkel. Hat die Raute 4 rechte Winkel, ist sie ein Quadrat, und ein Quadrat ist auch ein Rechteck. Hat die Raute keine rechten Winkel, ist sie kein Rechteck. Das Kind hat also genau dann recht, wenn seine Raute kein Quadrat ist."
+    "w": "Eine Raute hat 4 gleich lange Seiten. Ein Quadrat hat 4 gleich lange Seiten und 4 rechte Winkel. Die gleich langen Seiten weißt du schon. Es fehlen die 4 rechten Winkel; mit ihnen ist die Raute ein Quadrat."
    }
   },
   {
@@ -928,8 +928,8 @@
    "schema": "nein",
    "alt_kennung": null,
    "abgrenzung": "Dort wird mit bestimmten Zahlen geprüft; hier gilt die Aussage für alle Kreise, und man muss den Abstand 0 selbst erkennen und begründen, warum kein Gegenbeispiel möglich ist. Warum kein Schema: Kein Maß gegeben, die Begründung ist der Kern.",
-   "regel": "id.geometrie.deckungsgleich",
-   "regel_name": "Deckungsgleich",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
      "index": 0,
@@ -1055,8 +1055,8 @@
    "schema": "nein",
    "alt_kennung": null,
    "abgrenzung": "Dort im Zeilenformat oder an Vierecken; hier an Kreis und Gerade, und gefragt ist, was aus Leas Beispielen folgt. Warum kein Schema: Gefragt ist das Urteil über den Beweis.",
-   "regel": "id.geometrie.deckungsgleich",
-   "regel_name": "Deckungsgleich",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
      "index": 0,
@@ -1118,8 +1118,8 @@
    "schema": "ja",
    "alt_kennung": null,
    "abgrenzung": "Ähnlich zu rollend-12 (andere Aussage, vier Punkte statt Tabelle). Weil jeder Punkt nur eingesetzt wird, zähle ich sie als die eine Schema-Aufgabe des Lernziels.",
-   "regel": "id.geometrie.deckungsgleich",
-   "regel_name": "Deckungsgleich",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
    "fehlbilder": [
     {
      "index": 0,
@@ -1181,8 +1181,8 @@
    "schema": "nein",
    "alt_kennung": null,
    "abgrenzung": "Dort wird ein einzelner Winkel eingeordnet; hier gilt eine Aussage für alle stumpfen Winkel, und ein Ablenker nennt ein Gegenbeispiel, das die Voraussetzung nicht erfüllt. Warum kein Schema: Kein Winkel gegeben, die Grenzen 90° und 180° müssen halbiert werden.",
-   "regel": "id.geometrie.deckungsgleich",
-   "regel_name": "Deckungsgleich",
+   "regel": "id.geometrie.winkel",
+   "regel_name": "Winkel an Geraden",
    "fehlbilder": [
     {
      "index": 0,

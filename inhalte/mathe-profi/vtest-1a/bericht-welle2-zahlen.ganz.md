@@ -49,7 +49,7 @@ Keine Aufgabe benutzt Buchstaben für Zahlen (der Bestand von `verstehen` arbeit
 | VT1A-057 | zahlengerade | Korrektur (St. 2) | nein | 13: Das Ergebnis −4 kommt nicht im Text vor | bestanden | – |
 | VT1A-058 | zahlengerade | Korrektur (St. 2) | nein | ok | bestanden | Kleines Ergebnis (3); das Fehlbild 4 („0 in der Mitte“) ist der eigentliche Prüfpunkt. |
 | VT1A-059 | zahlengerade | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
-| VT1A-060 | zahlengerade | Sicherung (St. 3) | nein | ok | bestanden | Die Option „Bei 10 oder 20 Abschnitten, sonst nicht“ stimmt für 10 und 20, ist aber als Ganzes falsch (Punkt 10: kein wahres Teilurteil?). Ich halte sie für zulässig, weil „sonst nicht“ zum Urteil gehört. |
+| VT1A-060 | zahlengerade | Sicherung (St. 3) | nein | ok | neu oder geändert nach Urteil 1273, Blindlösung ausstehend: richtige Option um „sonst nicht“ ergänzt (Verteilung des Merkmals Verneinung in bauen.py) | Die Option „Bei 10 oder 20 Abschnitten, sonst nicht“ stimmt für 10 und 20, ist aber als Ganzes falsch (Punkt 10: kein wahres Teilurteil?). Ich halte sie für zulässig, weil „sonst nicht“ zum Urteil gehört. |
 | VT1A-061 | betrag | Test (St. 3) | nein | 1: „ganze Zahl“ gestrichen (Karte führt es erst später), Schrittlänge erklärt | bestanden, danach geändert: „Immer …“-Ablenker umformuliert zu „3 Schritte, egal wo die Zahlen liegen“ / „15 Schritte, …“ | – |
 | VT1A-062 | betrag | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-063 | betrag | Korrektur (St. 2) | nein | 6: vorstellbar (−4 °C morgens, 4 °C mittags) | bestanden | – |
@@ -59,16 +59,16 @@ Keine Aufgabe benutzt Buchstaben für Zahlen (der Bestand von `verstehen` arbeit
 | VT1A-067 | addieren | Korrektur (St. 2) | nein | 9: Lesart „15 + (−6) = 9 € Schulden“ gefunden, darum „wenn sie mit Toms Geld am Anfang beginnt“ ergänzt | bestanden | – |
 | VT1A-068 | addieren | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-069 | addieren | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe (Ausrechnen ist der direkte Weg) | bestanden | – |
-| VT1A-070 | addieren | Sicherung (St. 3) | nein | ok | bestanden, danach geändert: Ablenker „negative Zahl kleiner als die positive“ (immer wahr) ersetzt durch „positive Zahl weiter von 0 weg“ | – |
+| VT1A-070 | addieren | Sicherung (St. 3) | nein | ok | neu oder geändert nach Urteil 1273, Blindlösung ausstehend: „positive Zahl“ ersetzt durch das Wort der Karte „Zahl über null“ (Text und Optionen) | – |
 | VT1A-071 | subtrahieren | Test (St. 3) | nein | 10: „kleiner als −6“ ist möglich, aber nicht sicher; Frage „sicher“ trägt das | bestanden | Ob Kinder „sicher“ von „kann sein“ trennen, ist genau der Prüfpunkt. |
 | VT1A-072 | subtrahieren | Korrektur (St. 2) | nein | ok | bestanden | – |
-| VT1A-073 | subtrahieren | Korrektur (St. 2) | nein | 10: (−20) + 8 wäre auch richtig, steht aber nicht zur Wahl | bestanden | – |
+| VT1A-073 | subtrahieren | Korrektur (St. 2) | nein | 10: (−20) + 8 wäre auch richtig, steht aber nicht zur Wahl | neu oder geändert nach Urteil 1273, Blindlösung ausstehend: Frage nach dem neuen Schuldenstand statt nach Tims Geld (Erlass legt das Bargeld nicht fest) | – |
 | VT1A-074 | subtrahieren | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
 | VT1A-075 | subtrahieren | Sicherung (St. 3) | nein | 10: (−3) + 11 wäre auch richtig, steht nicht zur Wahl | bestanden | – |
 | VT1A-076 | ketten | Test (St. 3) | nein | 13: Die 6 im Text ist das Ergebnis der ersten Kette, nicht die Antwort (16) | bestanden | – |
 | VT1A-077 | ketten | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-078 | ketten | Korrektur (St. 2) | nein | 5: vier Ereignisse, je Satz eines; 10: 8 + 3 − 5 + 2 wäre auch richtig, steht nicht zur Wahl | bestanden | – |
-| VT1A-079 | ketten | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; ersetzt eine reine „Berechne …“-Kette, die `bauen.py` als zu nah am Bestand abgelehnt hat | bestanden, danach geändert: Satz „Minuspunkte zählen wie negative Zahlen.“ ergänzt, „gestrichen“ im Text erläutert | – |
+| VT1A-079 | ketten | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; ersetzt eine reine „Berechne …“-Kette, die `bauen.py` als zu nah am Bestand abgelehnt hat | neu oder geändert nach Urteil 1273, Blindlösung ausstehend: die 9 Minuspunkte als frühere Einzelbuchung aus Runde 1 gekennzeichnet; Stand vor der Streichung −5, Ergebnis −7 | – |
 | VT1A-080 | ketten | Sicherung (St. 3) | nein | ok | bestanden | – |
 | VT1A-081 | verstehen | Test (St. 3) | nein | 11: Lösungsweg begrenzt auf „ganze Zahl“ | bestanden, danach geändert: Satz ergänzt: erlaubt sind alle ganzen Zahlen, auch 0 und negative | Der Grenzfall 0 (gleich ist nicht kleiner) ist streng; ein Kind mit richtigem Verständnis könnte −1 nennen. Genau das soll der Test trennen. |
 | VT1A-082 | verstehen | Korrektur (St. 2) | nein | 9: Lesart „der Betrag (wovon?)“ gefunden, darum „hat das Ergebnis einen kleineren Betrag als die Zahl vorher“ | bestanden | – |

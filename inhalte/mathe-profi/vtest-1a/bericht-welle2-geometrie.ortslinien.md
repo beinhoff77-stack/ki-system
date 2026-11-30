@@ -46,7 +46,7 @@ Keine Grafik. Lagen stehen in Worten („M ist 5 cm von g entfernt“) oder mit 
 | VT1A-114 | verknuepfen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe; Antwort 0 | bestanden | – |
 | VT1A-115 | verknuepfen | Sicherung (St. 3) | nein | ok | bestanden | – |
 | VT1A-116 | verstehen | Test (St. 3) | nein | 10: Zwei Optionen urteilen „falsch“, aber nur eine mit einem gültigen Gegenbeispiel; die Begründung entscheidet | bestanden | „Kreis im Kreis“ steht in der Etappe zwei_kreise, nicht in verstehen; das Kind kennt es aus der Karte. |
-| VT1A-117 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-117 | verstehen | Korrektur (St. 2) | nein | ok | neu oder geändert nach Urteil 1273, Blindlösung ausstehend: Optionen umformuliert („nicht nur ihr Rand“, „alles, was nicht in der Kreisfläche liegt“; Verteilung des Merkmals Verneinung) | – |
 | VT1A-118 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-119 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
 | VT1A-120 | verstehen | Sicherung (St. 3) | nein | 5: drei Angaben | bestanden | – |

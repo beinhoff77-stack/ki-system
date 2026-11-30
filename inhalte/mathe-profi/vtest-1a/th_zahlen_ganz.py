@@ -52,7 +52,7 @@ neu(T, "zahlengerade", "sicherung", "darstellung", W(
     unterschied="Dort wird eine Gerade ausgewertet; hier werden vier Geraden verglichen. Weil der direkte Weg das geübte Ausrechnen des Abschnittswerts ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "zahlengerade", "sicherung", "begruenden", W(
     "Eine Zahlengerade beginnt bei −10 und endet bei 10. Alle Abschnitte sind gleich lang, wie viele es sind, ist nicht bekannt. Bei welcher Anzahl von Abschnitten liegt die 0 genau auf einem Strich?",
-    "Bei 2, 4, 6, 8, … Abschnitten",
+    "Bei 2, 4, 6, 8, … Abschnitten, sonst nicht",
     [("Bei jeder Anzahl von Abschnitten", "Gedacht, in der Mitte sei immer ein Strich; bei 5 Abschnitten sind die Striche −10, −6, −2, 2, 6, 10", 0 not in [-10 + i * 4 for i in range(6)]),
      ("Bei 1, 3, 5, 7, … Abschnitten", "Gerade und ungerade verwechselt; bei 3 Abschnitten liegt kein Strich in der Mitte", all(F(-10) + F(20 * i, 3) != 0 for i in range(4))),
      ("Bei 10 oder 20 Abschnitten, sonst nicht", "Gedacht, ein Abschnitt müsse 1 oder 2 wert sein; auch bei 4 Abschnitten (je 5) ist die 0 ein Strich", 0 in range(-10, 11, 5))],
@@ -157,13 +157,13 @@ neu(T, "addieren", "sicherung", "darstellung", W(
     bestand="themen addieren „Welche Rechnung hat das kleinste Ergebnis?“; „Ist (−26) + 2 positiv oder negativ? Entscheide, ohne auszurechnen.“",
     unterschied="Ähnlich zum Bestand (größte statt kleinste Summe, andere Zahlen). Weil Ausrechnen der direkte Weg ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "addieren", "sicherung", "begruenden", W(
-    "Eine negative Zahl und eine positive Zahl werden addiert. Wann ist das Ergebnis negativ?",
-    "Wenn die negative Zahl weiter von 0 weg ist als die positive",
+    "Eine negative Zahl und eine Zahl über null werden addiert. Wann ist das Ergebnis negativ?",
+    "Wenn die negative Zahl weiter von 0 weg ist als die Zahl über null",
     [("Wenn die negative Zahl in der Rechnung vorne steht", "Gedacht, die Reihenfolge entscheide; (−3) + 8 = 5 ist positiv, obwohl die negative Zahl vorne steht", -3 + 8 > 0),
-     ("Wenn die positive Zahl weiter von 0 weg ist als die negative", "Die beiden Zahlen vertauscht; dann führt der Schritt nach rechts über die 0 hinaus: (−3) + 8 = 5", -3 + 8 > 0),
+     ("Wenn die Zahl über null weiter von 0 weg ist als die negative", "Die beiden Zahlen vertauscht; dann führt der Schritt nach rechts über die 0 hinaus: (−3) + 8 = 5", -3 + 8 > 0),
      ("Wenn beide Zahlen gleich weit von 0 weg sind", "Dann heben sie sich auf: (−6) + 6 = 0, das ist nicht negativ", -6 + 6 == 0)],
-    "Plus eine positive Zahl führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die positive Zahl näher an der 0 liegt. "
-    "Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die positive Zahl weiter weg, ist das Ergebnis positiv: (−3) + 8 = 5. Sind beide gleich weit weg, kommt 0 heraus.",
+    "Plus eine Zahl über null führt nach rechts. Startet man bei der negativen Zahl, kommt man nur dann nicht bis zur 0, wenn die Zahl über null näher an der 0 liegt. "
+    "Beispiel: (−9) + 4 = −5, denn −9 ist weiter von 0 weg als 4. Ist die Zahl über null weiter weg, liegt das Ergebnis über null: (−3) + 8 = 5. Sind beide gleich weit weg, kommt 0 heraus.",
     all((a + b < 0) == (-a > b) for a in range(-30, 0) for b in range(1, 30))), regel=PM, lehrplan=LP, idee="wann_negativ_begruenden", bauplan="a", schema=False, alt=None,
     bestand="themen addieren „Ist (−52) + 43 positiv oder negativ? Entscheide, ohne auszurechnen.“ (mehrfach, mit anderen Zahlen)",
     unterschied="Dort wird für eine bestimmte Rechnung entschieden; hier wird die Regel selbst begründet, für alle Paare, mit den Verwechslungen Reihenfolge und Kleiner-als. Warum kein Schema: Keine Rechnung gegeben, nur die Regel ist gefragt.")
@@ -191,13 +191,13 @@ neu(T, "subtrahieren", "korrektur", "umkehr", W(
     bestand="themen subtrahieren „Ein Kind rechnet 9 − (−12) = −3. Was stimmt?“; „Jemand rechnet 4 − (−9) = −5. Was ist falsch?“",
     unterschied="Dort ist ein falsch ausgerechnetes Ergebnis gegeben; hier eine falsche Begründung („abziehen macht kleiner“), die drei falschen Antworten stehen für drei verschiedene Fehlvorstellungen über das doppelte Minus. Warum kein Schema: Gefragt ist die Deutung, das Ausrechnen allein entscheidet nicht zwischen den Begründungen.")
 neu(T, "subtrahieren", "korrektur", "darstellung", W(
-    "Tim hat 20 € Schulden, also −20 €. Seine Schwester erlässt ihm 8 € davon. Mit welcher Rechnung erhält man, wie viel Geld Tim jetzt hat?",
+    "Tim hat bei seiner Schwester 20 € Schulden, also −20 €. Sie erlässt ihm 8 € davon. Mit welcher Rechnung erhält man Tims neuen Schuldenstand, mit Minus geschrieben?",
     "(−20) − (−8)",
     [("(−20) − 8", "Erlassen mit Abziehen von Geld verwechselt; dann hätte Tim 28 € Schulden statt weniger", -20 - 8 == -28),
      ("(−8) − (−20)", "Die Zahlen vertauscht: Man startet bei den 20 € Schulden, nicht bei den 8 €", -8 - (-20) == 12),
      ("8 − (−20)", "Bei den 8 € gestartet und das Minus der 8 € vergessen", 8 - (-20) == 28)],
-    "Tim startet bei −20 €. Erlassen heißt: Schulden werden abgezogen, also minus (−8). "
-    "(−20) − (−8) = (−20) + 8 = −12. Tim hat jetzt noch 12 € Schulden.",
+    "Der Schuldenstand startet bei −20 €. Erlassen heißt: Schulden werden abgezogen, also minus (−8). "
+    "(−20) − (−8) = (−20) + 8 = −12. Der neue Schuldenstand ist −12 €, Tim hat noch 12 € Schulden.",
     -20 - (-8) == -12), regel=PM, lehrplan=LP, idee="erlassen_als_rechnung", bauplan="d", schema=False, alt=None,
     bestand="themen subtrahieren „Ein Konto steht bei 25 €. Es werden 60 € abgebucht. Wie ist der Kontostand jetzt?“; Erklärung subtrahieren „Werden dir 3 € Schulden erlassen …“",
     unterschied="Dort wird ein Kontostand ausgerechnet; hier wird „Schulden erlassen“ in eine Minus-Rechnung mit negativer Zahl übersetzt; jede falsche Rechnung führt auf einen anderen Wert. Warum kein Schema: Gefragt ist die Übersetzung, nicht der Wert.")
@@ -254,9 +254,9 @@ neu(T, "ketten", "korrektur", "darstellung", W(
     bestand="themen ketten „Welche Rechnung gehört zu: Starte bei −4, gehe 6 nach rechts und dann 9 nach links?“; rollend-5 „Dein Kontostand ist −20 €. Dann kommen 85 € …“",
     unterschied="Dort werden Schritte auf der Zahlengeraden oder ein Kontostand gerechnet; hier wird eine Geschichte mit „erlassen“ in eine Kette mit Klammern übersetzt; die falschen Ketten führen auf verschiedene Werte. Warum kein Schema: Die Optionen sind Ketten, keine Werte; gefragt ist die Übersetzung.")
 neu(T, "ketten", "sicherung", "einkleidung", Z(
-    "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. Ben bekommt 8 Punkte. Dann werden 9 seiner Minuspunkte gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?",
+    "Bei einem Spiel steht Ben bei −13 Punkten. Minuspunkte zählen wie negative Zahlen. In den −13 stecken 9 Minuspunkte, die er in Runde 1 auf einmal bekommen hat. Nun bekommt Ben 8 Punkte. Dann werden die 9 Minuspunkte aus Runde 1 gestrichen, sie zählen also nicht mehr. Zuletzt bekommt er 11 Minuspunkte. Wie viele Punkte hat er jetzt?",
     -7, "-13 + 8 - (-9) + (-11)", lambda: (8 + 9) - (13 + 11),
-    "Als Rechenkette: −13 + 8 − (−9) + (−11). Gestrichene Minuspunkte werden abgezogen, das wirkt wie plus 9. Neue Minuspunkte sind plus (−11), also minus 11. "
+    "Als Rechenkette: −13 + 8 − (−9) + (−11). Nach den 8 Punkten steht Ben bei −5. Die gestrichenen Minuspunkte aus Runde 1 werden abgezogen, das wirkt wie plus 9. Neue Minuspunkte sind plus (−11), also minus 11. "
     "Plus-Zahlen: 8 + 9 = 17. Minus-Zahlen: 13 + 11 = 24. 17 − 24 = −7. Ben hat jetzt −7 Punkte.",
     [(-25, "Die gestrichenen Minuspunkte auch abgezogen: aus − (−9) wurde − 9", "-13 + 8 - 9 - 11"),
      (15, "Die neuen Minuspunkte dazugezählt: aus + (−11) wurde + 11", "-13 + 8 + 9 + 11")], einheit="Punkte"),

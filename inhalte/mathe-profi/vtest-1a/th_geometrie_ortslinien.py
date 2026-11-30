@@ -126,9 +126,9 @@ neu(T, "verstehen", "test", "begruenden", W(
     unterschied="Dort wird eine Aussage mit festen Zahlen geprüft; hier eine allgemeine Regel, die man mit dem Fall „Kreis im Kreis“ widerlegt, und ein Ablenker nennt ein Beispiel, das die Bedingung nicht erfüllt. Warum kein Schema: Man muss ein passendes Gegenbeispiel erkennen, keine Zahl ausrechnen.")
 neu(T, "verstehen", "korrektur", "darstellung", W(
     "Ein Rasensprenger erreicht alles bis 5 m. Ein Kind sagt: „Gegossen werden die Punkte auf der Kreislinie mit 5 m Radius.“ Welche Antwort stimmt?",
-    "Gegossen wird die ganze Kreisfläche, auch ihr Rand.",
+    "Gegossen wird die ganze Kreisfläche, nicht nur ihr Rand.",
     [("Gegossen wird nur der Rand, also die Kreislinie.", "Wie das Kind „bis 5 m“ als „genau 5 m“ gelesen", None),
-     ("Gegossen wird alles außerhalb der Kreislinie.", "Innen und außen verwechselt", None),
+     ("Gegossen wird alles, was nicht in der Kreisfläche liegt.", "Innen und außen verwechselt", None),
      ("Gegossen wird ein Streifen von 5 m Breite.", "Kreisfläche und Streifen verwechselt; ein Streifen gehört zu einer Geraden", None)],
     "„Bis 5 m“ heißt höchstens 5 m. Dazu gehören alle Punkte mit Abstand 5 m oder weniger vom Sprenger. "
     "Das ist die ganze Kreisfläche, das Innere samt Rand. Die Kreislinie allein sind nur die Punkte mit genau 5 m.",

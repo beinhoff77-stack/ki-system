@@ -34,13 +34,13 @@ GEWAEHLT = {
     "zahlen.ganz": ["zahlengerade", "betrag", "addieren", "subtrahieren", "ketten", "verstehen"],
     "geometrie.grundbegriffe": ["strecken", "kreis_lage", "vierecke", "verstehen"],
     "geometrie.ortslinien": ["parallelen", "verknuepfen", "verstehen"],
-    "zahlen.teilbarkeit": ["teiler", "endziffer", "neunerregel", "primzahl"],
+    "zahlen.teilbarkeit": ["teiler", "endziffer", "quersumme", "primzahl"],
 }
 AUSWAHL_GRUND = {   # Begründung der Auswahl (ausführlich in bericht-welle2-<einheit>.md)
     "zahlen.ganz": "Gewählt nach Verstehensgehalt unter der Regel ⌈11/2⌉ = 6 ohne zwei R oder drei V nebeneinander: zahlengerade (Abschnittswert erschließen), betrag (Abstand, Gegenzahl, Fälle), addieren (weiter weg von 0 entscheidet), subtrahieren (Gegenzahl addieren, minus minus), ketten (Klammern auflösen, Zeichen wandern mit), verstehen (Gegenbeispiel, Grenzfall). deuten, ordnen, schriftlich_plus_minus, umkehraufgabe, sach bleiben Rechnen.",
     "geometrie.grundbegriffe": "⌈7/2⌉ = 4, Muster RVRVRVV: strecken (über die 0 addieren, sonst abziehen; Fälle), kreis_lage (Abstand gegen Radius, auch umgekehrt), vierecke (Nachbar- gegen Gegenseiten, Quadrat als Raute und Rechteck), verstehen (Gegenbeispiel und Voraussetzung). koordinaten, lagebeziehungen, winkelarten bleiben Rechnen bzw. Einordnen.",
     "geometrie.ortslinien": "⌈6/2⌉ = 3, Muster RVRVRV: parallelen (zwei Seiten, rückwärts über g, Streifen mit Rand), verknuepfen (beide Parallelen prüfen, Höchstzahl, alle Anzahlen), verstehen (Gegenbeispiel Kreis im Kreis, höchstens/genau/mindestens, unendlich viele). kreislinie, zwei_kreise, sachsituationen bleiben Rechnen bzw. Anwenden.",
-    "zahlen.teilbarkeit": "⌈7/2⌉ = 4 (rollend-einheiten zählt die Vertiefung neunerregel mit), Muster VRVRVVR (lz: teiler, vielfache, endziffer, quersumme, neunerregel, primzahl, primfaktoren): teiler (Teilerpaare, gleiches Paar zählt einmal, rückwärts), endziffer (nur die letzte Ziffer; 2 und 5 zusammen), neunerregel (durch 3 heißt nicht durch 9, fehlende Ziffer), primzahl (1 ist keine, ungerade ist nicht prim, Produkt zweier Primzahlen). vielfache, quersumme, primfaktoren bleiben Rechnen.",
+    "zahlen.teilbarkeit": "⌈7/2⌉ = 4 (rollend-einheiten zählt die Vertiefung neunerregel mit; sie bekommt keinen Test, Urteil 1273), Muster VRVVRVR (lz: teiler, vielfache, endziffer, quersumme, neunerregel, primzahl, primfaktoren): teiler (Teilerpaare, gleiches Paar zählt einmal, rückwärts), endziffer (nur die letzte Ziffer; 2 und 5 zusammen), quersumme (Regel nur für 3, Ziffern vertauschen, fehlende Ziffer), primzahl (1 ist keine, ungerade ist nicht prim, Produkt zweier Primzahlen). vielfache, neunerregel, primfaktoren ohne Verstehens-Test.",
 }
 NEGATIV_ERLAUBT = {"zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien"}        # Einheiten, deren Zahl-Antworten negativ oder 0 sein dürfen
 STAND = {s: "2026-11-28" for s in WELLE1} | {s: "2026-11-30" for s in WELLE2}
@@ -164,7 +164,18 @@ n_fb = n_fb_rechnung = n_fb_bool = n_fb_hand = n_opt_geprueft = n_opt_hand = 0
 treffer = []
 FEHLER = []
 REGEL_AUSSER_LISTE = set()
-for zaehler, a in enumerate(A, 1):
+# Feste Kennungen (Urteil 1273): Vergebene Kennungen werden nicht neu belegt. zahlen.teilbarkeit/neunerregel (131–135) liegt im Vorrat,
+# quersumme ist neu (ab 141), primzahl behält 136–140. Alle anderen Aufgaben werden wie bisher der Reihe nach gezählt.
+KENNUNG_START = {("zahlen.teilbarkeit", "quersumme"): 141, ("zahlen.teilbarkeit", "primzahl"): 136}
+NUMMERN, _z, _je = [], 0, Counter()
+for a in A:
+    k_ = (a["thema"], a["lz"])
+    if k_ in KENNUNG_START:
+        NUMMERN.append(KENNUNG_START[k_] + _je[k_]); _je[k_] += 1
+    else:
+        _z += 1; NUMMERN.append(_z)
+assert len(set(NUMMERN)) == len(NUMMERN), "Kennung doppelt"
+for zaehler, a in zip(NUMMERN, A):
     try:
         kenn = f"{KUERZEL}-{zaehler:03d}"
         q = dict(a["aufgabe"])
@@ -525,6 +536,10 @@ assert re.search(r"%d Aufgaben geprüft, 0 Meldungen" % len(A), r.stdout), "tool
 # Darum schreibt bauen.py eine Kopie mit den Einträgen der Welle 2 nach auswahl-welle2/auswahl.json und prüft mit --auswahl gegen diese Kopie.
 AW_W2 = json.load(open(os.path.join(WURZEL, "inhalte", "mathe-profi", "vtest-1", "auswahl.json"), encoding="utf-8"))
 PLAN = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"]
+for e_ in AW_W2["einheiten"]:       # Welle 2: Vorschlag = eigene Auswahl (nach Urteil 1273 bei zahlen.teilbarkeit geändert)
+    if e_["schluessel"] in WELLE2 and e_["verstehen"] != GEWAEHLT[e_["schluessel"]]:
+        e_["verstehen"] = GEWAEHLT[e_["schluessel"]]
+        e_["begruendung"] = AUSWAHL_GRUND[e_["schluessel"]]
 for s_ in WELLE2:
     if s_ not in {e["schluessel"] for e in AW_W2["einheiten"]}:
         AW_W2["einheiten"].append({"runde": "1a", "schluessel": s_, "id": PLAN[s_]["id"], "verstehen": GEWAEHLT[s_], "begruendung": AUSWAHL_GRUND[s_]})

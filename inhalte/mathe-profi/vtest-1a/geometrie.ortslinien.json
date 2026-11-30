@@ -655,7 +655,7 @@
     },
     {
      "index": 2,
-     "antwort": "Gegossen wird alles außerhalb der Kreislinie.",
+     "antwort": "Gegossen wird alles, was nicht in der Kreisfläche liegt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Innen und außen verwechselt"
@@ -680,8 +680,8 @@
     },
     "a": [
      "Gegossen wird nur der Rand, also die Kreislinie.",
-     "Gegossen wird die ganze Kreisfläche, auch ihr Rand.",
-     "Gegossen wird alles außerhalb der Kreislinie.",
+     "Gegossen wird die ganze Kreisfläche, nicht nur ihr Rand.",
+     "Gegossen wird alles, was nicht in der Kreisfläche liegt.",
      "Gegossen wird ein Streifen von 5 m Breite."
     ],
     "o": {

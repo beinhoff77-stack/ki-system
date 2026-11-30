@@ -1186,7 +1186,7 @@ test('E-2/LA-2/LS: Stand je Schulart in der Kachel – eigene Schulart mit Balke
   const a = page.locator('.lst-kind', { hasText: 'Kind A' });
   await a.waitFor();
   const sj = a.locator('.lst-z-schuljahr');
-  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+ % von Klasse 5 gelandet$/);
+  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+\/\d+ Flüge von Klasse 5 gelandet$/); // App-14: ohne schuljahr_stand eindeutig als Flüge
   assert.equal(await sj.locator('.lst-schularten p').isVisible(), false, 'andere Schularten zugeklappt');
   await sj.getByText('andere Schularten').click();
   assert.equal(await sj.locator('.lst-schularten p').innerText(), 'Realschule Kl. 5: – · IB MYP: ab Kl. 6'); // I-8: kurz, IB unter Klasse 6 ohne MYP-Jahr
@@ -7522,7 +7522,7 @@ test('LS: Kachel je Kind – fünf Zeilen (Woche mit Textalternative, Aufgaben, 
   assert.equal(await a.locator('.lst-z-dran .lst-nr').innerText(), 'Karte 2/2');
   // Schuljahr: zu → auf
   const sj = a.locator('.lst-z-schuljahr');
-  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+ % von Klasse 5 gelandet$/);
+  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+\/\d+ Flüge von Klasse 5 gelandet$/); // App-14: ohne schuljahr_stand eindeutig als Flüge
   await page.setViewportSize({ width: 1440, height: 900 }); // Breite des Entwurfs (bei 1280 darf der Aufklapper in eine zweite Zeile rutschen)
   const hoch = (await sj.boundingBox()).height; assert.ok(hoch <= 46, 'Schuljahr-Zeile zugeklappt so hoch wie die anderen: ' + hoch);
   assert.equal(await sj.locator('.lst-schularten').evaluate((d) => d.open), false);
@@ -9028,4 +9028,28 @@ test('App-15: Schmuck für alle – normales Kind im Fenster sieht ihn (ausgelie
     await page.close(); }
   { const page = await fall({ advent: null, datum: '2026-11-20T12:00:00' }); assert.equal(await page.locator('.rk-fest-rand').count(), 0, 'außerhalb des Fensters: kein Schmuck'); await page.close(); }
   { const page = await fall({ geraet: 'aus' }); assert.equal(await page.locator('.rk-fest-rand').count(), 0, 'Geräteschalter aus: kein Schmuck'); await page.close(); }
+});
+
+// ---------- App-14: einheitliche Prozentzahl (Etappen wie Reisekarte), Flüge eindeutig beschriftet ----------
+test('App-14: „Mein Weg“ › Stand zeigt für die eigene Schulart dieselbe Etappen-Prozentzahl wie die Reisekarte (26 %), Flüge daneben; andere Linien nur als Flüge (Bruch, kein %); Reisepass mit gelandeten Flügen; Eltern-Startseite eindeutig', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer() });
+  await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor();
+  const minis = await page.locator('.lr-mini').allInnerTexts();
+  const gym = minis.find((x) => /^GYM/.test(x.trim())) || ''; assert.match(gym, /26 % · \d+\/\d+ Flüge/, JSON.stringify(minis));
+  for (const x of minis.filter((x) => x !== gym)) assert.doesNotMatch(x, /%/, `andere Linie ohne Prozent: ${x}`);
+  const ringe = await page.locator('.lr-lp-halt').evaluateAll((as) => as.map((a) => [a.getAttribute('aria-label'), a.querySelector('.lr-lp-wert')?.textContent || '']));
+  const gym5 = ringe.find(([l]) => /Gymnasium.*5|Klasse 5/.test(l) && /deine Stufe/.test(l)); assert.ok(gym5, JSON.stringify(ringe.slice(0, 4)));
+  assert.equal(gym5[1], '26%', 'Ring der eigenen Klasse = Etappen-Prozent'); assert.match(gym5[0], /26 Prozent der Etappen, \d+ von \d+ Flügen gelandet/);
+  const fremd = ringe.filter(([l]) => !/Gymnasium/.test(l)); assert.ok(fremd.length && fremd.every(([, w]) => !/%/.test(w)), 'andere Linien: kein Prozent');
+  assert.match(await page.locator('.lr-mass-erkl').innerText(), /Prozent = gelandete Etappen/);
+  // Klassen-Detail
+  await page.goto(origin + '/#/weg/1-stand-gym_by-5'); await page.locator('.lr-pass-karte').waitFor();
+  assert.match(await page.locator('.lr-pass-karte .lr-fortschritt').innerText(), /26 % der Etappen · \d+ von \d+ Flügen gelandet/);
+  // Reisepass
+  await page.goto(origin + '/#/reisepass/1'); await page.locator('.lr-pass-gelandet').waitFor();
+  assert.match(await page.locator('.lr-pass-gelandet').innerText(), /✈ \d+ Flüge? gelandet · Einen Stempel gibt es, wenn alle Flüge eines Ortes geschafft sind\./);
+  // Eltern-/Lehrer-Startseite
+  await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(300);
+  const txt = await page.locator('main').innerText();
+  assert.match(txt, /26 % der Etappen von Klasse 5 gelandet/); assert.doesNotMatch(txt, /\d+ % von Klasse \d+ gelandet/, 'kein unbeschriftetes Prozent');
 });

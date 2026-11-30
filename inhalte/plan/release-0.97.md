@@ -98,3 +98,9 @@ Hinweise:
 - Unverändert: Zeitfenster 1.12.–6.1. (Gerätedatum), Geräteschalter `lern.advent` / `lern.advent.karte = aus`, Kalender/Türchen/Gutscheine weiter am Server-Schalter `advent_aktiv`.
 - Der Schmuck lädt keine eigenen Dateien (Grafik inline bzw. als Daten-Adresse); `lernen-advent.js`/`.css` stehen versioniert in der Hülle (Cache zuerst). Ziehen/Zoomen löst durch ihn keine Netzanfragen aus (Test App-15).
 - Weiter offen aus ADV 14: Bildrate am echten Handy (Ziel ≥ 95 % ohne Schmuck) – die Probe des Nutzers bleibt sinnvoll.
+
+### App-14: einheitliche Prozentzahl (Entscheidung des Nutzers „Einheitlich“)
+- „Mein Weg“ › Stand: Mini-Linien, Linienplan-Ringe und Klassen-Detail zeigen für die Schulart des Kindes dieselbe Zahl wie die Reisekarte (gelandete Etappen in %, `schuljahr_stand.klassen[].prozent`), die Flüge stehen daneben („2/15 Flüge“).
+- Andere Linien (Realschule, IB MYP bzw. jede Schulart außer der des Kindes): `schuljahr_stand` liefert dafür keine Etappen – dort steht kein Prozent, sondern „f/n Flüge gelandet“. Für eine Etappen-Zahl auch dort müsste der Server `schuljahr_stand` je Schulart liefern (z. B. `schularten: { gym_by: {klassen…}, rs_by: …, ib_myp: … }`).
+- Reisepass: „✈ n Flüge gelandet“ neben den Stempeln, mit Hinweis, wofür es einen Stempel gibt.
+- Eltern-/Lehrer-Startseite: „x % der Etappen von Klasse k gelandet“ (aus `schuljahr_stand`); fehlt er, „f/n Flüge von Klasse k gelandet“; andere Schularten als Flüge.

@@ -433,6 +433,127 @@ wahl("138", "Ja, genau eine", [n for n in range(2, 1000, 2) if ist_prim(n)] == [
 zahl("139", sum(1 for n in range(1, 31) if ist_prim(n)))
 wahl("140", "Nie", not any(ist_prim(p * q) for p in range(2, 50) for q in range(2, 50) if ist_prim(p) and ist_prim(q)))
 
+# ═════════ Welle 3: gleichungen.einfach (146–160) ═════════
+loese = lambda f, bis=500: next(x for x in range(0, bis) if f(x))
+def gleichung(o):
+    """Lösung einer Optionsgleichung in x (nur natürliche Zahlen), sonst None"""
+    l_, r_ = o.split("=")
+    for x in range(0, 200):
+        try:
+            if term(l_.replace("x", str(x))) == term(r_.replace("x", str(x))):
+                return x
+        except Exception:
+            return None
+    return None
+
+
+# waage
+zahl("146", loese(lambda x: 2 * x + 5 == x + 12))
+zahl("147", 15 - 6)
+wahl_genau("148", lambda o: o.replace(" ", "") == "x=23−9".replace(" ", ""))   # links nur noch die Dose, rechts 9 weniger
+zahl("149", loese(lambda x: x + 7 + 4 == 20 + 4))
+wahl_genau("150", lambda o: gleichung(o) == loese(lambda x: x + 5 == 12))
+# zwei_schritte
+zahl("151", (loese(lambda x: 3 * x + 12 == 39) + 5) * 3)
+zahl("152", loese(lambda x: 3 * x + 6 == 36))
+x153 = loese(lambda x: x % 2 == 0 and x // 2 + 9 == 17)
+def rueckweg(o):
+    z = o.replace("−", "-")
+    a_, b_ = [t.strip() for t in z.split(", dann")]
+    v = term(a_)
+    return term(f"({v.numerator}:{v.denominator}) {b_}")   # zweiter Schritt auf das Zwischenergebnis
+
+
+wahl_genau("153", lambda o: rueckweg(o) == x153)
+def erster_rueckschritt(o):
+    letzter = o.split("dann ")[1]
+    gegen = {"plus": "minus", "minus": "plus", "mal": "geteilt durch", "geteilt durch": "mal"}
+    for k_, v_ in gegen.items():
+        if letzter.startswith(k_):
+            return v_ + letzter[len(k_):]
+
+
+wahl_genau("154", lambda o: erster_rueckschritt(o) == "mal 6")
+zahl("155", loese(lambda y: 2 * y + 10 == 56) - loese(lambda x: 2 * x + 10 == 50))
+# aufstellen
+zahl("156", loese(lambda x: x >= 4 and (x - 4) * 2 == 18))
+wahl_genau("157", lambda o: gleichung(o) == 8 and all((gleichung(o.replace("37", str(5 * k - 3))) == k) for k in range(1, 10)))
+wahl("158", "Vier gleich teure Hefte und ein Stift für 7 €", loese(lambda x: 4 * x + 7 == 31) == 6)
+zahl("159", loese(lambda x: 3 * x + 8 == 50))
+wahl_genau("160", lambda o: gleichung(o) == 14 and gleichung(o.replace("33", "35")) == 15)   # Tim x, Lea x + 5: Summe 2 · x + 5
+
+# ═════════ Welle 3: groessen.einheiten (161–180) ═════════
+CM = {"km": 100000, "m": 100, "dm": 10, "cm": 1}          # Längen in cm
+min_ = lambda h, m: 60 * h + m                             # Uhrzeit in Minuten seit 0:00
+# laenge
+zahl("161", 2 * CM["km"] // 50)
+zahl("162", 6 * CM["m"] - 60)
+zahl("163", 4 * CM["m"] + 0 * CM["dm"] + 6 * CM["cm"])
+zahl("164", (2 * CM["km"] + 80 * CM["m"]) // CM["m"])
+wahl("165", "Sie wird 100-mal so groß", all(k * CM["m"] // CM["cm"] == 100 * k for k in range(1, 50)))
+# zeit
+zahl("166", (24 * 60 - min_(21, 45)) + min_(6, 20))
+zahl("167", min_(11, 20) - min_(9, 50))
+jetzt = min_(13, 5) - min_(2, 40)
+wahl_genau("168", lambda o: (lambda h, m: m < 60 and min_(h, m) == jetzt)(*[int(x) for x in re.findall(r"\d+", o)]))
+zahl("169", 15 * 60)
+zahl("170", 4 * 60 - (min_(1, 50) + min_(1, 30)))
+# kommaschreibweise
+gramm = lambda t: int(round(float(t.replace(",", ".")) * 1000))
+zahl("171", 4000 - gramm("3,08"))
+zahl("172", int(round(3.5 * CM["m"])))
+wahl_genau("173", lambda o: o == f"{7},{6:02d} €")
+def cm_wert(o):
+    o = o.replace(",", ".")
+    if "m" in o and "cm" in o and " m " in o:
+        a_, b_ = re.findall(r"\d+", o); return int(a_) * 100 + int(b_)
+    return int(round(float(o.split()[0]) * (100 if o.endswith(" m") else 1)))
+
+
+werte_174 = [cm_wert(o) for o in Q["174"]["a"]]
+wahl_genau("174", lambda o: cm_wert(o) == max(werte_174))
+wahl("175", "Weil 1 kg = 1 000 g sind", True)
+# massstab
+zahl("176", (6 * CM["km"]) // 12)
+zahl("177", 5 * 20000 * CM["cm"] // CM["m"])
+zahl("178", next(w for w in range(1, 100) if 3 * w == 15))
+zahl("179", 7 * 10000 // CM["m"])
+wahl("180", "Auf A, und zwar 5-mal so lang", (5000 * CM["m"] / 10000) / (5000 * CM["m"] / 50000) == 5)
+
+# ═════════ Welle 3: messen.flaechen (181–200) ═════════
+auslegen = lambda l, b, s=1: len([(i, j) for i in range(0, l, s) for j in range(0, b, s)])   # Quadrate der Seite s in l × b
+def rechteckpaar(o):
+    z = [int(x) for x in re.findall(r"\d+", o)]
+    return (z[0], z[1]), (z[2], z[3])
+
+
+# einheitsquadrate
+pro_reihe = next(q for q in range(1, 50) if (3 + 2) * q == 35)
+zahl("181", 3 * pro_reihe)
+zahl("182", auslegen(7, 4))
+zahl("183", next(l for l in range(1, 100) if auslegen(l, 5) == 45))
+zahl("184", auslegen(12, 9))
+zahl("185", auslegen(5, 5) - auslegen(9, 2))
+# einheiten (in cm-Quadraten gezählt: 1 dm = 10, 1 m = 100)
+zahl("186", abs(3 * auslegen(10, 10) - 250))               # 1 m² = 10 · 10 dm² (Auslegen), 3 m² gegen 250 dm²
+zahl("187", 5 * auslegen(10, 10))
+zahl("188", auslegen(20, 20))
+zahl("189", 6 * 100)
+zahl("190", auslegen(30, 30))
+# zerlegen
+zahl("191", next(s_ for s_ in range(1, 7) if 9 * 6 - s_ * s_ == 45))
+zahl("192", sum(1 for i in range(6) for j in range(5) if not (i >= 4 and j >= 3)))
+zahl("193", 7 * 6 - (auslegen(7, 2) + auslegen(3, 4)))
+zahl("194", auslegen(6, 4) + auslegen(2, 3))
+zahl("195", auslegen(9, 5) - auslegen(4, 2))   # ergänzen; zerlegen: 5 × 5 + 4 × 3 ergibt dasselbe
+assert auslegen(5, 5) + auslegen(4, 3) == auslegen(9, 5) - auslegen(4, 2)
+# verstehen
+wahl_genau("196", lambda o: (lambda p, q: 2 * sum(p) == 2 * sum(q) and p[0] * p[1] != q[0] * q[1])(*rechteckpaar(o)))
+zahl("197", (2 * 5) * (2 * 3))
+zahl("198", 2 * (9 + 5))
+zahl("199", next(b_ for b_ in range(1, 20) if 2 * (6 + b_) == 2 * (7 + 3)))
+zahl("200", max(l * (10 - l) for l in range(1, 10)))
+
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:
     abw.append(("nicht geprüft", fehlt))

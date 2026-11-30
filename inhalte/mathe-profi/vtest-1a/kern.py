@@ -53,6 +53,7 @@ def _lagen_welle2(k, saat):
 
 
 POSITION_W2 = {4: _lagen_welle2(4, 2026113004), 5: _lagen_welle2(5, 2026113005)}
+POSITION_W3 = {4: _lagen_welle2(4, 2026120104), 5: _lagen_welle2(5, 2026120105)}   # Welle 3 (01.12.): eigene Folge
 POOLS = ("test", "korrektur", "sicherung")
 TYPEN_ERLAUBT = ("mehrschritt", "einkleidung", "umkehr", "darstellung", "rueckwaerts", "verknuepfen", "begruenden", "fehler", "transfer", "parameter", "pruefung")
 FORMEN = ("anwenden", "umkehren", "verfahren_waehlen", "fehler_detektiv", "bruecke", "zwei_wege", "viele_antworten")
@@ -62,7 +63,7 @@ def Z(text, wert, c, zweit, w, fb, einheit=None, grafik=None, platz_halten=False
     """Zahl. c: Rechenausdruck (für ip.rechne), zweit: zweite, unabhängige Rechnung (Ausdruck oder Zahl).
     fb: [(falscher Wert, Beschreibung, Rechnung)]; Rechnung = Ausdruck, dessen Wert der falsche Wert ist, oder True (von Hand gerechnet, Beschreibung nennt die Rechnung)."""
     if platz_halten:   # Welle 2: ersetzt eine frühere Auswahl-Aufgabe; verbraucht deren Lage, damit die Lagen der folgenden Aufgaben gleich bleiben
-        next(POSITION_W2[4])
+        next(POSITION_W2[4] if WELLE == 2 else POSITION_W3[4])
     o = {"wert": wert}
     if einheit:
         o["einheit"] = einheit
@@ -77,7 +78,7 @@ def W(text, richtig, falsch, w, probe, grafik=None, lage=None):
     und aus dem beschriebenen Fehler entsteht (oder None: nur von Hand gelesen). probe: bool, dass die richtige Antwort stimmt."""
     n = len(falsch) + 1
     assert n in (4, 5), text
-    p = (next(POSITION[n]) if WELLE == 1 else next(POSITION_W2[n])) if lage is None else lage   # lage: feste Lage, ohne die Folge der übrigen Aufgaben zu verschieben
+    p = (next(POSITION[n]) if WELLE == 1 else next(POSITION_W2[n]) if WELLE == 2 else next(POSITION_W3[n])) if lage is None else lage   # lage: feste Lage, ohne die Folge der übrigen Aufgaben zu verschieben
     antworten = [f[0] for f in falsch]
     antworten.insert(p, richtig)
     fb = {}

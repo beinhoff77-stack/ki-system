@@ -6232,9 +6232,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.96.0') && huelle.includes('./lernen-regeln.css?v=0.96.0'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.97.0') && huelle.includes('./lernen-regeln.css?v=0.97.0'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.96.0', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.97.0', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -8680,11 +8680,14 @@ test('ADV 30 (Urteil 1261/2/3): Stand-Fehler ≠ „aus“ – Stand 503 + Liste
 
 // ---------- Urteil 1269 ----------
 // Stand mit ECHTEM HTTP 503 (nicht HTTP 200 mit Fehlerhülle); Liste je nach Fall
+// zaehl.stand: Zahl der Stand-Abrufe (Urteil 1272/1); zaehl.fehler = false: weitere Stand-Abrufe gehen zum Testserver (Antwort ändert sich)
 async function adv503(page, liste) {
+  const zaehl = { stand: 0, fehler: true };
   await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
-    if (b.aktion === 'schule_advent_stand') return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst nicht verfügbar' }) });
+    if (b.aktion === 'schule_advent_stand') { zaehl.stand++; if (zaehl.fehler) return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Dienst nicht verfügbar' }) }); }
     if (b.aktion === 'schule_advent_gutscheine' && liste) return liste(route);
     return route.fallback(); });
+  return zaehl;
 }
 test('ADV 31 (Urteil 1269/1/2/3): Stand HTTP 503 + Liste „aus“ → genau EIN Ladefehler (der Stand) mit „Erneut versuchen“, kein „Sie sind nicht weg“; zwei bestätigte „aus“ → still; Stand 503 + verzögerte leere Liste → Fokus auf dem Wiederholknopf des Stands, nie BODY', async (t) => {
   // 1) Stand 503, Liste bestätigt aus ({ ok: true, aktiv: false, grund: 'nicht_aktiv' }) – der Betrieb nach dem Release mit advent_aktiv = 0
@@ -8707,11 +8710,15 @@ test('ADV 31 (Urteil 1269/1/2/3): Stand HTTP 503 + Liste „aus“ → genau EIN
     await page.close(); }
   // 3) Stand 503, Liste aktiv und LEER, verzögert: Fokus zuerst auf der Überschrift, nach dem Ausblenden auf dem Wiederholknopf des Stands
   { const { page } = await advSeite(t, { gestaltung: 'tag' });
-    await adv503(page, async (route) => { await new Promise((ok) => setTimeout(ok, 1200)); return route.fallback(); });
+    const zaehl = await adv503(page, async (route) => { await new Promise((ok) => setTimeout(ok, 1200)); return route.fallback(); });
     await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-bereich .gs-laedt').waitFor(); await page.waitForTimeout(200);
     assert.equal(await page.evaluate(() => document.activeElement?.id), 'adv-gutscheine', 'beim Laden: Fokus auf der Überschrift');
     await page.waitForFunction(() => document.querySelector('.gs-bereich')?.hidden === true, null, { timeout: 8000 });
     const f = await page.evaluate(() => ({ tag: document.activeElement?.tagName, stand: document.activeElement?.classList.contains('adv-stand-nochmal') }));
     assert.deepEqual(f, { tag: 'BUTTON', stand: true }, 'nach dem Ausblenden: Fokus auf „Erneut versuchen“ des Stands, nicht BODY');
-    await page.keyboard.press('Enter'); await page.locator('.adv-stand-fehler').waitFor(); await page.close(); }
+    // Urteil 1272/1: Enter muss wirken – ein weiterer Stand-Abruf, diesmal erfolgreich: Kalender da, Standfehler weg
+    const vorher = zaehl.stand; zaehl.fehler = false; await page.waitForTimeout(300); assert.equal(zaehl.stand, vorher, 'ohne Enter kein weiterer Stand-Abruf');
+    await page.keyboard.press('Enter'); await page.locator('.tafel').waitFor({ timeout: 8000 });
+    assert.equal(zaehl.stand, vorher + 1, 'Enter löst genau einen weiteren Stand-Abruf aus'); assert.equal(await page.locator('.adv-stand-fehler').count(), 0, 'Standfehler weg');
+    await page.close(); }
 });

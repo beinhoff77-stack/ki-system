@@ -3,6 +3,8 @@
 Stand: integrierter Arbeitsstand `lernen-app` (ab 26ffdf23, mit den Nachbesserungen zu Urteil 1261). Grundlage: Release-Regel in `inhalte/plan/ladezeiten.md`, Urteil 1230 (gemeinsames Release mit Versionssprung), Urteil 1241, Urteil 1246 und Urteil 1261; dazu der Zusatz „Rahmenschmuck“ (Kartendekoration fest am Rahmen statt mitlaufender Ebene).
 Live geht nur, was der Nutzer mit „Live“ freigibt; Merge auf `main` erst danach.
 
+**Vorbereitet (App-8, Urteil 1272):** Abschnitt 1 ist auf dem Zweig `helfer-app-fix6` als eigener Release-Commit umgesetzt (0.97.0 überall, Cache `v190`, `LERN_ADVENT.karte = 'test'`, `LERN_TEST_MISCHEN` unverändert `true`). Release-Test mit `RELEASE_CACHE_VORHER=v189` grün. Nicht auf `main`, nicht live.
+
 ## 0. Reihenfolge (Klartext)
 
 Entscheidung des Nutzers: **Kartendekoration zuerst nur fürs Testkind; für alle erst nach seiner Probe am echten Handy.**

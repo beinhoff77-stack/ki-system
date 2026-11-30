@@ -215,7 +215,7 @@ neu(T, "einsetzen", "fehler_detektiv", FD(
     [("v = s : t, also t = s : v", True, True),
      ("t = 36 km : 24 km/h = 1,5 h", True, F(36, 24) == F(3, 2)),
      ("1,5 h = 1 h 50 min", F(3, 2) * 60 == 110, True)],
-    "Prüfe jede Zeile einzeln. Eine Stunde hat 60 Minuten.",
+    "Prüfe jede Zeile einzeln: Stimmt die Rechnung, und stimmen die Einheiten?",
     "Zeile 1 und 2 stimmen: t = 36 km : 24 km/h = 1,5 h. In Zeile 3 hat Finn 0,5 h als 50 Minuten gelesen. Eine halbe Stunde sind 30 Minuten, also 1,5 h = 1 h 30 min = 90 Minuten."), regel=GR)
 # ───────── geometrie ─────────
 neu(T, "geometrie", "lueckenweg", L(

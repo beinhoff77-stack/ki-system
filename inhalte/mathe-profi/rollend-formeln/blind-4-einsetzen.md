@@ -101,4 +101,4 @@ Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht: Ze
   A) In Zeile 1
   B) In Zeile 2
   C) In Zeile 3
-- Tipp: Prüfe jede Zeile einzeln. Eine Stunde hat 60 Minuten.
+- Tipp: Prüfe jede Zeile einzeln: Stimmt die Rechnung, und stimmen die Einheiten?

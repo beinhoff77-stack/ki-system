@@ -32,22 +32,22 @@
    "regel_name": "Gleichung als Waage",
    "fehlbilder": [
     {
-     "antwort": 12,
-     "rechnung": "12",
+     "antwort": 13,
+     "rechnung": "13",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur links die 5 Murmeln weggenommen, rechts nicht"
+     "beschreibung": "Nur links die 4 Murmeln weggenommen, rechts nicht"
     },
     {
      "antwort": 17,
-     "rechnung": "12 + 5",
+     "rechnung": "13 + 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die 5 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 12 + 5"
+     "beschreibung": "Die 4 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 13 + 4"
     }
    ],
    "ersetzt_test": true,
-   "loesung_rechnung": "12 - 5",
+   "loesung_rechnung": "13 - 4",
    "aufgabe": {
     "l": "waage",
     "t": "verstehen",
@@ -56,14 +56,14 @@
     "g": "rueckwaerts",
     "y": "zahl",
     "f": {
-     "text": "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 5 Murmeln, rechts liegen 1 Dose und 12 Murmeln. In jeder Dose sind gleich viele Murmeln. Wie viele Murmeln sind in einer Dose?"
+     "text": "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 4 Murmeln, rechts liegen 1 Dose und 13 Murmeln. In jeder Dose sind gleich viele Murmeln, die leeren Dosen wiegen nichts. Wie viele Murmeln sind in einer Dose?"
     },
     "o": {
-     "wert": 7,
+     "wert": 9,
      "einheit": "Murmeln"
     },
-    "c": "12 - 5",
-    "w": "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 5 Murmeln, rechts 12 Murmeln, und die Waage bleibt im Gleichgewicht. Nimm auf beiden Seiten 5 Murmeln weg: Links bleibt die Dose, rechts bleiben 12 − 5 = 7 Murmeln. Probe: links 7 + 7 + 5 = 19, rechts 7 + 12 = 19."
+    "c": "13 - 4",
+    "w": "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 4 Murmeln, rechts 13 Murmeln, und die Waage bleibt im Gleichgewicht. Nimm auf beiden Seiten 4 Murmeln weg: Links bleibt die Dose, rechts bleiben 13 − 4 = 9 Murmeln. Probe: links 9 + 9 + 4 = 22, rechts 9 + 13 = 22."
    }
   },
   {
@@ -109,7 +109,7 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Auf einer Waage im Gleichgewicht liegen links eine Dose und 6 Murmeln, rechts 15 Murmeln. Ein Kind nimmt links die 6 Murmeln weg und rechts nichts. Wie viele Murmeln müssen rechts liegen, damit die Waage wieder gerade hängt?"
+     "text": "Auf einer Waage im Gleichgewicht liegen links eine Dose mit Murmeln und 6 Murmeln, rechts 15 Murmeln; die leere Dose wiegt nichts. Ein Kind nimmt links die 6 Murmeln weg und rechts nichts. Wie viele Murmeln müssen rechts liegen, damit die Waage wieder gerade hängt?"
     },
     "o": {
      "wert": 9,
@@ -168,7 +168,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Die Gleichung x + 9 = 23 gehört zu einer Waage: eine Dose und 9 Murmeln gegen 23 Murmeln. Von jeder Schale kommen 9 Murmeln herunter. Welche Gleichung gehört zur Waage danach?"
+     "text": "Die Gleichung x + 9 = 23 gehört zu einer Waage: eine Dose mit x Murmeln und 9 Murmeln gegen 23 Murmeln; die leere Dose wiegt nichts. Von jeder Schale kommen 9 Murmeln herunter. Welche Gleichung gehört zur Waage danach?"
     },
     "a": [
      "x + 9 = 23 − 9",
@@ -225,7 +225,7 @@
     "g": "darstellung",
     "y": "zahl",
     "f": {
-     "text": "Auf einer Waage im Gleichgewicht liegen links eine Dose und 7 Murmeln, rechts 20 Murmeln. Nun legt man auf beide Seiten je 4 Murmeln dazu. Wie viele Murmeln sind in der Dose?"
+     "text": "Auf einer Waage im Gleichgewicht liegen links eine Dose mit Murmeln und 7 Murmeln, rechts 20 Murmeln; die leere Dose wiegt nichts. Nun legt man auf beide Seiten je 4 Murmeln dazu. Wie viele Murmeln sind in der Dose?"
     },
     "o": {
      "wert": 13,
@@ -587,51 +587,62 @@
    "lernkarte": "aufstellen",
    "pool": "test",
    "stufe": 3,
-   "typ": "rueckwaerts",
+   "typ": "transfer",
    "form": null,
-   "antwortform": "zahl",
+   "antwortform": "auswahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
    "idee": "reihenfolge_im_text",
-   "bauplan": "b",
+   "bauplan": "d",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort steht das Malnehmen vorne; hier wird erst abgezogen und dann verdoppelt, und die falsche Übersetzung (verdoppeln zuerst) führt auf eine andere Zahl. Warum kein Schema: Die Reihenfolge muss aus dem Text gelesen werden.",
+   "abgrenzung": "Dort steht das Malnehmen vorne; hier wird erst abgezogen und dann verdoppelt. Die vier Gleichungen kreuzen Reihenfolge (Klammer ja/nein) und Rechenart (minus/plus), keine Option ist an der Form erkennbar. Fassung nach Urteil 1284: gefragt ist die Gleichung, nicht die Zahl. Warum kein Schema: Die Reihenfolge muss aus dem Text gelesen werden.",
    "regel": "rr.gegenrechnung",
    "regel_name": "Gegenrechnung",
    "fehlbilder": [
     {
-     "antwort": 11,
-     "rechnung": "(18 + 4) // 2",
+     "index": 0,
+     "antwort": "(x + 4) · 2 = 18",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Als 2 · x − 4 = 18 übersetzt (erst verdoppelt, dann abgezogen): (18 + 4) : 2"
+     "beschreibung": "„Abziehen“ als plus übersetzt; die Lösung wäre 5"
     },
     {
-     "antwort": 5,
-     "rechnung": "18 // 2 - 4",
+     "index": 1,
+     "antwort": "x · 2 − 4 = 18",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Rückwärts die 4 abgezogen statt dazugezählt: (18 : 2) − 4"
+     "beschreibung": "Die Reihenfolge vertauscht: erst verdoppelt, dann abgezogen; die Lösung wäre 11"
+    },
+    {
+     "index": 3,
+     "antwort": "x · 2 + 4 = 18",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Reihenfolge vertauscht und „abziehen“ als plus übersetzt; die Lösung wäre 7"
     }
    ],
    "ersetzt_test": true,
-   "loesung_rechnung": "18 // 2 + 4",
    "aufgabe": {
     "l": "aufstellen",
     "t": "anwenden",
     "p": "test",
     "s": 3,
-    "g": "rueckwaerts",
-    "y": "zahl",
+    "g": "transfer",
+    "y": "auswahl",
     "f": {
-     "text": "„Ich denke mir eine Zahl. Ich ziehe 4 ab und verdopple dann das Ergebnis. Ich erhalte 18.“ Welche Zahl habe ich mir gedacht?"
+     "text": "„Ich denke mir eine Zahl x. Ich ziehe 4 ab und verdopple dann das Ergebnis. Ich erhalte 18.“ Welche Gleichung passt zu diesem Text?"
     },
+    "a": [
+     "(x + 4) · 2 = 18",
+     "x · 2 − 4 = 18",
+     "(x − 4) · 2 = 18",
+     "x · 2 + 4 = 18"
+    ],
     "o": {
-     "wert": 13
+     "index": 2
     },
-    "c": "18 // 2 + 4",
-    "w": "Übersetzt Stück für Stück: erst x − 4, dann wird das Ergebnis verdoppelt, also (x − 4) · 2 = 18. Rückwärts: 18 : 2 = 9, dann 9 + 4 = 13. Probe: 13 − 4 = 9, 9 · 2 = 18."
+    "w": "Stück für Stück übersetzen: Die Zahl heißt x. „Ich ziehe 4 ab“: x − 4. „Dann verdopple ich das Ergebnis“: Das ganze Ergebnis wird mal 2 genommen, also (x − 4) · 2. „Ich erhalte 18“: = 18. Die Lösung ist 13: 13 − 4 = 9, 9 · 2 = 18."
    }
   },
   {

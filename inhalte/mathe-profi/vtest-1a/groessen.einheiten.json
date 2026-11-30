@@ -846,7 +846,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Warum stehen bei Kilogramm drei Stellen hinter dem Komma, bei Metern mit Zentimetern aber nur zwei?"
+     "text": "Schreibt man eine Masse in Kilogramm genau bis auf das Gramm, stehen drei Stellen hinter dem Komma. Schreibt man eine Länge in Metern genau bis auf den Zentimeter, sind es nur zwei. Warum?"
     },
     "a": [
      "Weil 1 kg = 1 000 g sind, aber 1 m = 100 cm.",
@@ -1080,59 +1080,48 @@
    "stufe": 3,
    "typ": "begruenden",
    "form": null,
-   "antwortform": "auswahl",
+   "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 4",
    "idee": "zwei_massstaebe_vergleichen",
    "bauplan": "g",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort eine Karte; hier zwei Karten verglichen, ohne die Länge des Wegs zu kennen. Warum kein Schema: Vergleich ohne Ausrechnen.",
+   "abgrenzung": "Dort eine Karte; hier zwei Karten verglichen, ohne die Länge des Wegs zu kennen. Fassung nach Urteil 1284 als eine Zahl (keine Optionen mit richtigem Teilurteil). Warum kein Schema: Vergleich ohne Ausrechnen einer Länge.",
    "regel": "id.verhaeltnisse.groesse",
    "regel_name": "Größe",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Auf B, und zwar 5-mal so lang.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, die größere Zahl im Maßstab mache den Weg länger; sie verkleinert stärker"
-    },
-    {
-     "index": 1,
-     "antwort": "Auf A, und zwar 4-mal so lang.",
+     "antwort": 4,
+     "rechnung": "(50000 - 10000) // 10000",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Den Unterschied der Maßstabszahlen genommen: (50 000 − 10 000) : 10 000"
     },
     {
-     "index": 3,
-     "antwort": "Auf beiden gleich lang, es ist ja derselbe Weg.",
+     "antwort": 1,
+     "rechnung": "1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Wirklichkeit und Karte verwechselt; in Wirklichkeit ist der Weg gleich, auf den Karten nicht"
+     "beschreibung": "Gedacht, derselbe Weg sei auf beiden Karten gleich lang"
     }
    ],
+   "loesung_rechnung": "50000 // 10000",
    "aufgabe": {
     "l": "massstab",
     "t": "massstab",
     "p": "sicherung",
     "s": 3,
     "g": "begruenden",
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Karte A hat den Maßstab 1 : 10 000, Karte B den Maßstab 1 : 50 000. Derselbe Weg ist auf beiden Karten eingezeichnet. Überlege, wie viele cm draußen 1 cm auf jeder Karte sind. Auf welcher Karte ist der Weg länger, und wievielmal so lang?"
+     "text": "Karte A hat den Maßstab 1 : 10 000, Karte B den Maßstab 1 : 50 000. Derselbe Weg ist auf beiden Karten eingezeichnet. Überlege, wie viele cm draußen 1 cm auf jeder Karte sind. Wievielmal so lang ist der Weg auf Karte A wie auf Karte B?"
     },
-    "a": [
-     "Auf B, und zwar 5-mal so lang.",
-     "Auf A, und zwar 4-mal so lang.",
-     "Auf A, und zwar 5-mal so lang.",
-     "Auf beiden gleich lang, es ist ja derselbe Weg."
-    ],
     "o": {
-     "index": 2
+     "wert": 5
     },
-    "w": "Auf A ist 1 cm draußen 10 000 cm, auf B sind es 50 000 cm. B verkleinert also 5-mal so stark wie A. Derselbe Weg ist darum auf A 5-mal so lang wie auf B. Beispiel: 5 000 m sind auf A 50 cm, auf B 10 cm."
+    "c": "50000 // 10000",
+    "w": "Auf A ist 1 cm draußen 10 000 cm, auf B sind es 50 000 cm. B verkleinert also 5-mal so stark wie A. Derselbe Weg ist darum auf A 5-mal so lang wie auf B. Beispiel: 5 000 m sind auf A 50 cm, auf B 10 cm, und 50 : 10 = 5."
    }
   }
  ]

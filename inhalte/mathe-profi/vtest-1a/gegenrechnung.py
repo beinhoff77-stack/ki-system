@@ -448,7 +448,7 @@ def gleichung(o):
 
 
 # waage
-zahl("146", loese(lambda x: 2 * x + 5 == x + 12))
+zahl("146", loese(lambda x: 2 * x + 4 == x + 13))
 zahl("147", 15 - 6)
 wahl_genau("148", lambda o: o.replace(" ", "") == "x=23−9".replace(" ", ""))   # links nur noch die Dose, rechts 9 weniger
 zahl("149", loese(lambda x: x + 7 + 4 == 20 + 4))
@@ -476,7 +476,7 @@ def erster_rueckschritt(o):
 wahl_genau("154", lambda o: erster_rueckschritt(o) == "mal 6")
 zahl("155", loese(lambda y: 2 * y + 10 == 56) - loese(lambda x: 2 * x + 10 == 50))
 # aufstellen
-zahl("156", loese(lambda x: x >= 4 and (x - 4) * 2 == 18))
+wahl_genau("156", lambda o: gleichung(o) == loese(lambda x: x >= 4 and (x - 4) * 2 == 18))
 wahl_genau("157", lambda o: gleichung(o) == 8 and all((gleichung(o.replace("37", str(5 * k - 3))) == k) for k in range(1, 10)))
 wahl("158", "Vier gleich teure Hefte und ein Stift für 7 €", loese(lambda x: 4 * x + 7 == 31) == 6)
 zahl("159", loese(lambda x: 3 * x + 8 == 50))
@@ -518,7 +518,7 @@ zahl("176", (6 * CM["km"]) // 12)
 zahl("177", 5 * 20000 * CM["cm"] // CM["m"])
 zahl("178", next(w for w in range(1, 100) if 3 * w == 15))
 zahl("179", 7 * 10000 // CM["m"])
-wahl("180", "Auf A, und zwar 5-mal so lang", (5000 * CM["m"] / 10000) / (5000 * CM["m"] / 50000) == 5)
+zahl("180", (5000 * CM["m"] // 10000) // (5000 * CM["m"] // 50000))
 
 # ═════════ Welle 3: messen.flaechen (181–200) ═════════
 auslegen = lambda l, b, s=1: len([(i, j) for i in range(0, l, s) for j in range(0, b, s)])   # Quadrate der Seite s in l × b

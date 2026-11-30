@@ -83,8 +83,16 @@ function lernKindWechsel(daten) {
 // 1199: Schreibende Aktion mit identischen Daten läuft schon → dieselbe Antwort teilen (Doppelklick, doppelte Tastatur-Auslösung), kein zweiter POST
 const lernSchreibtGerade = new Map();
 const LERN_VERSUCHE = 3;
-const lernVeraltet = () => Object.assign(new Error('Der Stand hat sich gerade geändert. Bitte noch einmal laden.'), { veraltet: true });
-const lernZugangWeg = () => Object.assign(new Error('Zugang gewechselt'), { veraltet: true });
+const lernVeraltet = (extra = {}) => Object.assign(new Error('Der Stand hat sich gerade geändert. Bitte noch einmal laden.'), { veraltet: true, ...extra });
+const lernZugangWeg = () => Object.assign(new Error('Zugang gewechselt'), { veraltet: true, zugang: true });
+// App-12 (Urteil 1287/1): Einstufung von Fehlern für die Anzeige. Nur die erwartete Rollenabsage („Nur Eltern“ …) ist still; 403 heißt fehlender Zugriff;
+// alles andere (Netz, 5xx, 429, 400 „Interner Fehler“, Wartefrist, überholt) ist vorübergehend und wiederholbar. Zugangswechsel beendet den Vorgang.
+function lernFehlerArt(e) {
+  if (e?.zugang) return 'zugang';
+  if (e?.rolle) return 'rolle';
+  if (e?.status === 403) return 'zugriff';
+  return 'voruebergehend';
+}
 // App-11 (Urteil 1283/2/4): Schreibgeneration je Kind ('*' = Schreiben ohne Kind, gilt für alle). Jede Schreibaktion zählt bei Beginn UND Ende hoch.
 // Eine Lesung merkt sich die Generation ihres Kindes beim Start (e.gen0) und ist überholt, wenn sie sich bis zur Auslieferung geändert hat – auch dann,
 // wenn der Eintrag inzwischen aus dem Speicher genommen wurde (Kindwechsel). So wird eine überholte Antwort nie ausgeliefert.
@@ -92,18 +100,19 @@ const lernSchreibGen = new Map(); let lernSchreibZahl = 0;
 const lernSchreibLaeuft = new Set(); // { p, kind } der laufenden Schreibaktionen
 const lernGen = (kind) => (kind === null || kind === undefined ? lernSchreibZahl : (lernSchreibGen.get(Number(kind)) || 0) + (lernSchreibGen.get('*') || 0));
 const lernGenPlus = (kind) => { const k = kind === null || kind === undefined ? '*' : Number(kind); lernSchreibGen.set(k, (lernSchreibGen.get(k) || 0) + 1); lernSchreibZahl++; };
-let LERN_WARTE_MS = 8000; // letzter Versuch: so lange höchstens auf laufende Schreibaktionen DESSELBEN Kindes warten
+let LERN_WARTE_MS = 8000; // App-12: GESAMTFRIST je Lese-Aufruf (über alle Wiederholungen) für das Warten auf laufende Schreibaktionen DESSELBEN Kindes
 // App-10/11: Ist das Budget erschöpft, gibt eine Lesung nicht still auf: Sie wartet (zeitlich begrenzt) auf laufende Schreibaktionen desselben Kindes
 // (bzw. ohne Kind), holt dann einmal frisch und liefert das aus – außer die Schreibgeneration ihres Kindes oder der Zugang änderte sich währenddessen.
 // Dauert eine Schreibaktion länger als LERN_WARTE_MS, endet die Lesung mit „veraltet“ (die Seite zeigt „Stand konnte nicht geladen werden“ und
 // „Erneut versuchen“); die Buchung selbst läuft unberührt weiter, nichts wird abgebrochen oder doppelt gesendet.
-async function lernLetzterVersuch(aktion, daten, tok0) {
+async function lernLetzterVersuch(aktion, daten, tok0, bis) {
   const kind = daten?.lernender_id !== undefined && daten?.lernender_id !== null ? Number(daten.lernender_id) : null;
   const relevant = [...lernSchreibLaeuft].filter((x) => kind === null || x.kind === null || x.kind === kind).map((x) => x.p);
   if (relevant.length) {
-    let uhr; const zeit = new Promise((ok) => { uhr = setTimeout(() => ok('zeit'), LERN_WARTE_MS); });
+    // App-12 (Urteil 1287/3): eine Frist für den ganzen Aufruf (bis = Start + LERN_WARTE_MS), nicht je Wartephase
+    let uhr; const zeit = new Promise((ok) => { uhr = setTimeout(() => ok('zeit'), Math.max(0, bis - Date.now())); });
     const r = await Promise.race([Promise.allSettled(relevant).then(() => 'fertig'), zeit]); clearTimeout(uhr);
-    if (r === 'zeit') throw lernVeraltet();
+    if (r === 'zeit') throw lernVeraltet({ wartefrist: true });
   }
   lernSitzungPruefen(); if (lernSpeicherToken !== tok0) throw lernZugangWeg(); // Urteil 1283/3: Sitzung des ursprünglichen Aufrufers
   const g0 = lernGen(kind);
@@ -112,8 +121,8 @@ async function lernLetzterVersuch(aktion, daten, tok0) {
   if (lernGen(kind) !== g0 || lernSpeicherToken !== tok0) throw lernVeraltet();
   return lernKopie(w);
 }
-async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frischMs = null, tok0 } = {}) {
-  lernSitzungPruefen();
+async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frischMs = null, tok0, bis } = {}) {
+  lernSitzungPruefen(); if (bis === undefined) bis = Date.now() + LERN_WARTE_MS; // App-12: Gesamtfrist ab dem ersten Versuch
   // Urteil 1283/3: Die Sitzung des ursprünglichen Aufrufers gilt über alle Wiederholungen – wechselt sie, endet der Aufruf (nie eine Antwort der neuen Sitzung)
   if (tok0 === undefined) tok0 = lernSpeicherToken; else if (tok0 !== lernSpeicherToken) throw lernZugangWeg();
   const s = lernSpeicherSchl(aktion, daten);
@@ -127,7 +136,7 @@ async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frisch
     if (e && e.wert !== undefined && Date.now() - e.t > 10000) lernAuffrischen(s, aktion, daten, e);
     if (!e) e = lernMerkeAuf(s, aktion, daten, lernCallNetz(aktion, daten));
     const w = await e.p;
-    if (ueberholt(e)) { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s); if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { nochmal: nochmal + 1, frischMs, tok0 }); return lernLetzterVersuch(aktion, daten, tok0); }
+    if (ueberholt(e)) { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s); if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { nochmal: nochmal + 1, frischMs, tok0, bis }); return lernLetzterVersuch(aktion, daten, tok0, bis); }
     return lernKopie(w); // Kopie: Aufrufer dürfen die Antwort verändern
   }
   const schreibt = !LERN_NUR_LESEN.test(aktion);
@@ -141,7 +150,7 @@ async function lernCall(aktion, daten = {}, { vorab = false, nochmal = 0, frisch
     else if (vorab && e.art === 'lauf') e.art = 'vorab'; // läuft schon: Antwort für den nächsten Abruf liegen lassen
     const w = await e.p;
     if (ueberholt(e)) { if (lernSpeicher.get(s) === e) lernSpeicher.delete(s);
-      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs, tok0 }); return lernLetzterVersuch(aktion, daten, tok0); }
+      if (nochmal + 1 < LERN_VERSUCHE) return lernCall(aktion, daten, { vorab, nochmal: nochmal + 1, frischMs, tok0, bis }); return lernLetzterVersuch(aktion, daten, tok0, bis); }
     return lernKopie(w);
   }
   const sz = `${lernSpeicherToken ?? ''}#${s}`; // Urteil 1220 B3: an den Zugang gebunden – ein anderer Zugang teilt nie die laufende Schreib-Antwort
@@ -167,9 +176,10 @@ async function lernCallNetz(aktion, daten = {}) {
   if (tok) headers.Authorization = 'Bearer ' + tok;
   const r = await fetch(mitRegion(lernApi() + '/aktion'), { method: 'POST', headers, body: JSON.stringify({ aktion, daten }) });
   let j, json = true; try { j = await r.json(); } catch { json = false; j = { ok: false, fehler: 'Keine Antwort (' + r.status + ')' }; }
-  if ((store.token || null) !== tok) throw new Error('Zugang gewechselt'); // Antwort eines alten Zugangs: verwerfen; ein verspätetes 401 meldet den neuen nicht ab
+  if ((store.token || null) !== tok) throw lernZugangWeg(); // Antwort eines alten Zugangs: verwerfen; ein verspätetes 401 meldet den neuen nicht ab
   if (r.status === 401) { store.token = null; lernSitzungPruefen(); route('login'); throw new Error('Nicht angemeldet'); }
-  if (!j.ok) throw Object.assign(new Error(j.fehler || 'Fehler bei ' + aktion), { fachlich: json && r.status < 500 }); // App-11: begründete Absage des Servers (z. B. „Nur Eltern“) ≠ Netzfehler/Ausfall
+  // App-12: HTTP-Status und die erwartete Rollenabsage mitgeben (lernFehlerArt); alle übrigen Fehlantworten – auch JSON mit 400/403/429 – sind Ausfälle
+  if (!j.ok) throw Object.assign(new Error(j.fehler || 'Fehler bei ' + aktion), { status: r.status, json, rolle: json && /^Nur (Eltern|Lehrer|Kinder)\b/.test(String(j.fehler || '')) });
   return j.ergebnis;
 }
 // TEMPO: Knopf während einer Server-Prüfung (Prüfen, Abgeben): sichtbar „Prüfe …“ mit Lauf-Hinweis, aria-busy, gesperrt gegen ein zweites Absenden
@@ -371,6 +381,7 @@ function lernKopf(gruss, titel) {
 }
 // App-9: Hinweis statt falscher Nullen, wenn schule_konto nicht geladen werden konnte (d.kontoFehler aus lernLadeKind)
 function lernKontoFehler(d) {
+  if (d.kontoFehlerArt === 'zugriff') return el('div', { class: 'lr-karte-box lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Kein Zugriff auf den Stand dieses Kindes.'), ' Dieser Zugang darf Sterne, Stempel und Lerntage nicht sehen.'));
   const knopf = el('button', { type: 'button', class: 'lr-knopf lr-knopf-klein lr-konto-nochmal', onclick: () => { knopf.disabled = true; lernVergessen(d.kind.id); render(); } }, 'Erneut versuchen');
   return el('div', { class: 'lr-karte-box lr-konto-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand konnte nicht geladen werden.'), ' Sterne, Stempel und Lerntage sind nicht weg – nur gerade nicht abrufbar.'), knopf);
 }
@@ -398,12 +409,20 @@ async function lernLadeKind(arg, { still = false, frischMs = null } = {}) {
   if (!kindId) { if (!still) route('lernen'); return null; }
   // App-9: schule_konto, das scheitert (Netz, Zeitüberschreitung, „veraltet“), wird einmal wiederholt; scheitert es wieder, merkt sich die Ansicht den
   // Fehler (d.kontoFehler) – die Seiten zeigen dann „Stand konnte nicht geladen werden“ mit „Erneut versuchen“ statt falscher Nullen
-  const kontoHolen = () => lernCall('schule_konto', { lernender_id: kindId }, { frischMs });
-  let [u, k] = await Promise.all([lernCall('schule_uebersicht', {}, { frischMs }), kontoHolen().catch(() => kontoHolen()).catch((e) => ({ __fehler: e }))]);
+  // App-12 (Urteil 1287/2/3): der ganze Ladevorgang ist an den Zugang beim Start gebunden (tok0) – auch die Wiederholung; wechselt er, endet der Vorgang
+  // (null, nichts angezeigt). Wiederholt wird nur ein vorübergehender Fehler und nur, wenn er nicht schon aus der erschöpften Wartefrist kommt (sonst
+  // liefe die Frist ein zweites Mal ab).
+  lernSitzungPruefen(); const tok0 = lernSpeicherToken;
+  const kontoHolen = () => lernCall('schule_konto', { lernender_id: kindId }, { frischMs, tok0 });
+  const nochmal = (e) => (lernFehlerArt(e) === 'voruebergehend' && !e?.wartefrist && !e?.veraltet ? kontoHolen() : Promise.reject(e));
+  let u, k;
+  try { [u, k] = await Promise.all([lernCall('schule_uebersicht', {}, { frischMs, tok0 }), kontoHolen().catch(nochmal).catch((e) => { if (lernFehlerArt(e) === 'zugang') throw e; return { __fehler: e }; })]); }
+  catch (e) { if (lernFehlerArt(e) === 'zugang' || lernSpeicherToken !== tok0) return null; throw e; }
+  if (lernSpeicherToken !== tok0) return null;
   lernEinheitThemenMerken(u); // WK F3: Einheit → Thema (für die Namen der Reisekarte)
   const d = lernReiseDaten(u, kindId);
   if (!d) { if (!still) route('lernen'); return null; }
-  d.kontoFehler = k?.__fehler ? String(k.__fehler?.message || 'Fehler') : null;
+  d.kontoFehler = k?.__fehler ? String(k.__fehler?.message || 'Fehler') : null; d.kontoFehlerArt = k?.__fehler ? lernFehlerArt(k.__fehler) : null;
   if (d.kontoFehler) { k = null; console.warn('schule_konto nicht geladen:', d.kontoFehler); } // eslint-disable-line no-console
   if (k?.look) Object.assign(d.kind, k.look);
   d.konto = k?.konto || null; d.belohnungen = k?.belohnungen || []; d.einloesungen = k?.einloesungen || [];
@@ -1249,10 +1268,11 @@ async function viewLernen() {
   setChrome('Lernen Schule', { tab: 'lernen' });
   const live = viewGuard();
   loading();
-  // App-11 (Urteil 1283/1): schule_eltern nur für Eltern (Lehrer bekommen „Nur Eltern“). Eine fachliche Absage ist kein Netzfehler – Alarm nur bei echtem Ausfall.
-  const istEltern = lernRolle() === 'eltern'; let elternAusfall = false;
+  // App-11/12 (Urteil 1283/1, 1287/1): schule_eltern nur für Eltern abrufen; Einstufung der Fehler über lernFehlerArt (unten).
+  // App-12 (Urteil 1287/1): nur die Rollenabsage ist still; 403 = kein Zugriff (erklärt), alles andere sichtbar mit „Erneut versuchen“
+  const istEltern = lernRolle() === 'eltern'; let elternArt = null;
   const [u, eltern, rm] = await Promise.all([lernCall('schule_uebersicht'),
-    istEltern ? lernCall('schule_eltern').catch((e) => { elternAusfall = !e?.fachlich; return null; }) : Promise.resolve(null),
+    istEltern ? lernCall('schule_eltern').catch((e) => { elternArt = lernFehlerArt(e); return null; }) : Promise.resolve(null),
     lernCall('schule_rueckmeldungen').catch(() => null)]);
   lernEinheitThemenMerken(u);
   // WK F3: Namen der Reisekarte je Kind (gleichzeitig, Fehler egal – dann bleibt der alte Ortsname)
@@ -1277,7 +1297,9 @@ async function viewLernen() {
   });
   // App-10 (Urteil 1280/1): schule_eltern nicht geladen → EIN Hinweis mit „Erneut versuchen“ außerhalb der Kinder-Links (Knopf nie in einem Link);
   // die Wiederholung bleibt auf dieser Seite (render) und holt Stand und Wünsche frisch
-  const elternFehler = eltern || !elternAusfall ? null : (() => { const knopf = el('button', { type: 'button', class: 'secondary lr-eltern-nochmal', onclick: () => { knopf.disabled = true; lernVergessen(); render(); } }, 'Erneut versuchen');
+  const elternFehler = eltern || !elternArt || elternArt === 'rolle' || elternArt === 'zugang' ? null
+    : elternArt === 'zugriff' ? el('section', { class: 'card lr-konto-fehler lr-eltern-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Kein Zugriff auf die Elternangaben.'), ' Dieser Zugang darf Stand und Wünsche der Kinder nicht sehen.'))
+    : (() => { const knopf = el('button', { type: 'button', class: 'secondary lr-eltern-nochmal', onclick: () => { knopf.disabled = true; lernVergessen(); render(); } }, 'Erneut versuchen');
     return el('section', { class: 'card lr-konto-fehler lr-eltern-fehler', role: 'alert' }, el('p', {}, el('b', {}, 'Stand konnte nicht geladen werden.'), ' Sterne, Stempel und Wünsche der Kinder sind nicht weg – nur gerade nicht abrufbar.'), knopf); })();
   const offen = (rm?.rueckmeldungen || []).filter((r) => ['offen', 'in_arbeit'].includes(r.status)).length;
   const testkinder = (u.lernende || []).filter((k) => k.ist_test);

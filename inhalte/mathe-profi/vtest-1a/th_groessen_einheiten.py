@@ -150,7 +150,7 @@ neu(T, "kommaschreibweise", "sicherung", "darstellung", W(
     bestand="rollend-2 „Welche Länge ist am größten?“",
     unterschied="Ähnliche Bauart wie rollend-2, hier mit 2,5 m gegen 2,05 m gegen 254 cm, sodass die Stellen hinter dem Komma den Ausschlag geben. Warum kein Schema: Kein Ausrechnen, sondern Deuten der Kommaschreibweise.")
 neu(T, "kommaschreibweise", "sicherung", "begruenden", W(
-    "Warum stehen bei Kilogramm drei Stellen hinter dem Komma, bei Metern mit Zentimetern aber nur zwei?",
+    "Schreibt man eine Masse in Kilogramm genau bis auf das Gramm, stehen drei Stellen hinter dem Komma. Schreibt man eine Länge in Metern genau bis auf den Zentimeter, sind es nur zwei. Warum?",
     "Weil 1 kg = 1 000 g sind, aber 1 m = 100 cm.",
     [("Weil Gramm kleiner sind als Zentimeter.", "Masse und Länge verglichen; die Stellen hängen an der Umrechnungszahl", None),
      ("Weil man Massen genauer messen muss als Längen.", "Gedacht, die Genauigkeit entscheide; es entscheidet die Umrechnungszahl", None),
@@ -200,14 +200,13 @@ neu(T, "massstab", "sicherung", "mehrschritt", Z(
     form="verfahren_waehlen", regel=GR, lehrplan=LP, idee="karte_in_wirklichkeit", bauplan="d", schema=True, alt=None,
     bestand="rollend-4 „Auf einer Karte 1 : 25 000 sind zwei Orte 6 cm voneinander entfernt …“",
     unterschied="Geübtes Verfahren mit anderen Zahlen. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
-neu(T, "massstab", "sicherung", "begruenden", W(
-    "Karte A hat den Maßstab 1 : 10 000, Karte B den Maßstab 1 : 50 000. Derselbe Weg ist auf beiden Karten eingezeichnet. Überlege, wie viele cm draußen 1 cm auf jeder Karte sind. Auf welcher Karte ist der Weg länger, und wievielmal so lang?",
-    "Auf A, und zwar 5-mal so lang.",
-    [("Auf B, und zwar 5-mal so lang.", "Gedacht, die größere Zahl im Maßstab mache den Weg länger; sie verkleinert stärker", None),
-     ("Auf A, und zwar 4-mal so lang.", "Den Unterschied der Maßstabszahlen genommen: (50 000 − 10 000) : 10 000", None),
-     ("Auf beiden gleich lang, es ist ja derselbe Weg.", "Wirklichkeit und Karte verwechselt; in Wirklichkeit ist der Weg gleich, auf den Karten nicht", None)],
+neu(T, "massstab", "sicherung", "begruenden", Z(
+    "Karte A hat den Maßstab 1 : 10 000, Karte B den Maßstab 1 : 50 000. Derselbe Weg ist auf beiden Karten eingezeichnet. Überlege, wie viele cm draußen 1 cm auf jeder Karte sind. Wievielmal so lang ist der Weg auf Karte A wie auf Karte B?",
+    5, "50000 // 10000", lambda: (500000 // 10000) // (500000 // 50000),
     "Auf A ist 1 cm draußen 10 000 cm, auf B sind es 50 000 cm. B verkleinert also 5-mal so stark wie A. "
-    "Derselbe Weg ist darum auf A 5-mal so lang wie auf B. Beispiel: 5 000 m sind auf A 50 cm, auf B 10 cm.",
-    50000 // 10000 == 5), regel=GR, lehrplan=LP, idee="zwei_massstaebe_vergleichen", bauplan="g", schema=False, alt=None,
+    "Derselbe Weg ist darum auf A 5-mal so lang wie auf B. Beispiel: 5 000 m sind auf A 50 cm, auf B 10 cm, und 50 : 10 = 5.",
+    [(4, "Den Unterschied der Maßstabszahlen genommen: (50 000 − 10 000) : 10 000", "(50000 - 10000) // 10000"),
+     (1, "Gedacht, derselbe Weg sei auf beiden Karten gleich lang", "1")], platz_halten=True),
+    regel=GR, lehrplan=LP, idee="zwei_massstaebe_vergleichen", bauplan="g", schema=False, alt=None,
     bestand="themen massstab (Erklärung) „Maßstab: sagt, wie stark eine Karte verkleinert ist“",
-    unterschied="Dort eine Karte; hier zwei Karten verglichen, ohne die Länge des Wegs zu kennen. Warum kein Schema: Vergleich ohne Ausrechnen.")
+    unterschied="Dort eine Karte; hier zwei Karten verglichen, ohne die Länge des Wegs zu kennen. Fassung nach Urteil 1284 als eine Zahl (keine Optionen mit richtigem Teilurteil). Warum kein Schema: Vergleich ohne Ausrechnen einer Länge.")

@@ -52,12 +52,12 @@ Regel-Kennungen nur aus dem Einheitenkatalog (`rr.stellenwert`, `id.verhaeltniss
 | VT1A-172 | kommaschreibweise | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-173 | kommaschreibweise | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
 | VT1A-174 | kommaschreibweise | Sicherung (St. 2) | nein | ok | bestanden | – |
-| VT1A-175 | kommaschreibweise | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-175 | kommaschreibweise | Sicherung (St. 3) | nein | ok | bestanden (nach Urteil 1284: Frage auf „Kilogramm genau bis auf das Gramm“ und „Meter genau bis auf den Zentimeter“ bezogen) | – |
 | VT1A-176 | massstab | Test (St. 3) | nein | ok | bestanden | Zwei Umrechnungsstufen (km → m → cm) und Rückwärtsrechnen; anspruchsvoll, aber nur Wissen der Karte. |
 | VT1A-177 | massstab | Korrektur (St. 2) | nein | ok | bestanden | – |
 | VT1A-178 | massstab | Korrektur (St. 2) | nein | ok | bestanden | Antwort 5 klein; der Prüfpunkt ist die Richtung (teilen bei Vergrößerung). |
 | VT1A-179 | massstab | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
-| VT1A-180 | massstab | Sicherung (St. 3) | nein | ok | bestanden, danach geändert: angebahnt: „Überlege, wie viele cm draußen 1 cm auf jeder Karte sind.“ | – |
+| VT1A-180 | massstab | Sicherung (St. 3) | nein | ok | bestanden (nach Urteil 1284: als eine Zahl gefragt: Wievielmal so lang ist der Weg auf A wie auf B? (5); keine Optionen mit richtigem Teilurteil mehr) | – |
 
 ## Blindlösung
 
@@ -74,5 +74,5 @@ Prüfung von Passung und Transfer (Bitte des Auftraggebers):
 - `bauen.py`: OK (175 Aufgaben).
 - `gegenrechnung.py`: 175 neu gerechnet, 0 Abweichungen.
 - `pruefen-aufgabentexte.py vtest-1a`: 0 auffällig.
-- `vtest_pruefen --auswahl auswahl-welle3/auswahl.json`: keine Fehler.
+- `vtest_pruefen --runde 1a` (ohne Hilfsdatei; die Einträge stehen in `vtest-1/auswahl.json`): keine Fehler.
 - Welle 1, Welle 2 und `gleichungen.einfach` sind byte-gleich.

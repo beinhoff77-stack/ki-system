@@ -6,17 +6,17 @@ LP = "M5 3"
 # Gewählt (bericht-welle3-gleichungen.einfach.md): waage, zwei_schritte, aufstellen (Muster VVRVR; ohne_loesung ist Vertiefung).
 # ═════════ waage ═════════
 neu(T, "waage", "test", "rueckwaerts", Z(
-    "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 5 Murmeln, rechts liegen 1 Dose und 12 Murmeln. In jeder Dose sind gleich viele Murmeln. Wie viele Murmeln sind in einer Dose?",
-    7, "12 - 5", lambda: next(x for x in range(0, 100) if 2 * x + 5 == x + 12),
-    "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 5 Murmeln, rechts 12 Murmeln, und die Waage bleibt im Gleichgewicht. "
-    "Nimm auf beiden Seiten 5 Murmeln weg: Links bleibt die Dose, rechts bleiben 12 − 5 = 7 Murmeln. Probe: links 7 + 7 + 5 = 19, rechts 7 + 12 = 19.",
-    [(12, "Nur links die 5 Murmeln weggenommen, rechts nicht", "12"),
-     (17, "Die 5 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 12 + 5", "12 + 5")], einheit="Murmeln"),
+    "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 4 Murmeln, rechts liegen 1 Dose und 13 Murmeln. In jeder Dose sind gleich viele Murmeln, die leeren Dosen wiegen nichts. Wie viele Murmeln sind in einer Dose?",
+    9, "13 - 4", lambda: next(x for x in range(0, 100) if 2 * x + 4 == x + 13),
+    "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 4 Murmeln, rechts 13 Murmeln, und die Waage bleibt im Gleichgewicht. "
+    "Nimm auf beiden Seiten 4 Murmeln weg: Links bleibt die Dose, rechts bleiben 13 − 4 = 9 Murmeln. Probe: links 9 + 9 + 4 = 22, rechts 9 + 13 = 22.",
+    [(13, "Nur links die 4 Murmeln weggenommen, rechts nicht", "13"),
+     (17, "Die 4 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 13 + 4", "13 + 4")], einheit="Murmeln"),
     regel=WA, lehrplan=LP, idee="dose_auf_beiden_seiten", bauplan="c", schema=False, alt=None,
     bestand="themen waage (Bonus) „3 Würfel wiegen so viel wie 2 Kugeln …“; (Test) „Die Waage ist im Gleichgewicht: x + 19 = 53“",
     unterschied="Dort steht die Unbekannte nur links; hier liegen Dosen auf beiden Seiten, und man muss zuerst auf beiden Seiten eine Dose wegnehmen. Warum kein Schema: Kein Bestandsformat, die Gleichung ist nicht vorgegeben.")
 neu(T, "waage", "korrektur", "umkehr", Z(
-    "Auf einer Waage im Gleichgewicht liegen links eine Dose und 6 Murmeln, rechts 15 Murmeln. Ein Kind nimmt links die 6 Murmeln weg und rechts nichts. Wie viele Murmeln müssen rechts liegen, damit die Waage wieder gerade hängt?",
+    "Auf einer Waage im Gleichgewicht liegen links eine Dose mit Murmeln und 6 Murmeln, rechts 15 Murmeln; die leere Dose wiegt nichts. Ein Kind nimmt links die 6 Murmeln weg und rechts nichts. Wie viele Murmeln müssen rechts liegen, damit die Waage wieder gerade hängt?",
     9, "15 - 6", lambda: next(r for r in range(0, 30) if r == 15 - 6),
     "Links wurden 6 Murmeln weggenommen. Damit das Gleichgewicht bleibt, müssen auch rechts 6 Murmeln weg: 15 − 6 = 9. "
     "Dann liegt links nur die Dose, rechts liegen 9 Murmeln. In der Dose sind also 9 Murmeln.",
@@ -26,7 +26,7 @@ neu(T, "waage", "korrektur", "umkehr", Z(
     bestand="themen waage (Fehlerbild) „Nur links 3 wegnehmen ergibt x = 10 … Die Waage kippt“; korrektur „Du nimmst links 25 weg. Was musst du rechts tun …?“",
     unterschied="Dort wird gefragt, was rechts zu tun ist (Auswahl); hier ist der halbe Schritt eines Kindes gegeben, und gesucht ist, wie viel rechts liegen muss. Warum kein Schema: Man muss den Fehler des Kindes erkennen und zu Ende führen.")
 neu(T, "waage", "korrektur", "darstellung", W(
-    "Die Gleichung x + 9 = 23 gehört zu einer Waage: eine Dose und 9 Murmeln gegen 23 Murmeln. Von jeder Schale kommen 9 Murmeln herunter. Welche Gleichung gehört zur Waage danach?",
+    "Die Gleichung x + 9 = 23 gehört zu einer Waage: eine Dose mit x Murmeln und 9 Murmeln gegen 23 Murmeln; die leere Dose wiegt nichts. Von jeder Schale kommen 9 Murmeln herunter. Welche Gleichung gehört zur Waage danach?",
     "x = 23 − 9",
     [("x + 9 = 23 − 9", "Nur rechts weggenommen, links liegen die 9 Murmeln noch", None),
      ("x = 9 + 23", "Rechts die 9 Murmeln dazugezählt statt weggenommen", None),
@@ -37,7 +37,7 @@ neu(T, "waage", "korrektur", "darstellung", W(
     bestand="themen waage (Erklärung) „Links bleibt die Dose, rechts bleiben 10 − 3 = 7 Murmeln“",
     unterschied="Nachbau des Schritts aus der Erklärung mit anderen Zahlen. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "waage", "sicherung", "darstellung", Z(
-    "Auf einer Waage im Gleichgewicht liegen links eine Dose und 7 Murmeln, rechts 20 Murmeln. Nun legt man auf beide Seiten je 4 Murmeln dazu. Wie viele Murmeln sind in der Dose?",
+    "Auf einer Waage im Gleichgewicht liegen links eine Dose mit Murmeln und 7 Murmeln, rechts 20 Murmeln; die leere Dose wiegt nichts. Nun legt man auf beide Seiten je 4 Murmeln dazu. Wie viele Murmeln sind in der Dose?",
     13, "20 - 7", lambda: next(x for x in range(0, 100) if x + 7 + 4 == 20 + 4),
     "Auf beide Seiten dasselbe dazulegen lässt die Waage im Gleichgewicht, an der Dose ändert sich nichts. "
     "Vorher galt x + 7 = 20, also x = 20 − 7 = 13. Nachher gilt x + 11 = 24, auch x = 13.",
@@ -111,16 +111,17 @@ neu(T, "zwei_schritte", "sicherung", "transfer", Z(
     bestand="themen zwei_schritte (Bonus) „Ich denke mir eine Zahl, addiere 5, nehme das Ergebnis mal 3 …“",
     unterschied="Dort eine Zahl rückwärts gesucht; hier verglichen, wie sich eine Änderung des Ergebnisses rückwärts auf die Startzahl auswirkt. Warum kein Schema: Zwei Rückwege und ein Vergleich, kein Bestandsformat.")
 # ═════════ aufstellen ═════════
-neu(T, "aufstellen", "test", "rueckwaerts", Z(
-    "„Ich denke mir eine Zahl. Ich ziehe 4 ab und verdopple dann das Ergebnis. Ich erhalte 18.“ Welche Zahl habe ich mir gedacht?",
-    13, "18 // 2 + 4", lambda: next(x for x in range(0, 100) if (x - 4) * 2 == 18),
-    "Übersetzt Stück für Stück: erst x − 4, dann wird das Ergebnis verdoppelt, also (x − 4) · 2 = 18. "
-    "Rückwärts: 18 : 2 = 9, dann 9 + 4 = 13. Probe: 13 − 4 = 9, 9 · 2 = 18.",
-    [(11, "Als 2 · x − 4 = 18 übersetzt (erst verdoppelt, dann abgezogen): (18 + 4) : 2", "(18 + 4) // 2"),
-     (5, "Rückwärts die 4 abgezogen statt dazugezählt: (18 : 2) − 4", "18 // 2 - 4")]),
-    regel=GR, lehrplan=LP, idee="reihenfolge_im_text", bauplan="b", schema=False, alt=None,
-    bestand="themen aufstellen (Fehlerbild) „Das Doppelte, vermindert um 4 … Falsch ist 2 · (x − 4)“; „Ich denke mir eine Zahl, nehme sie mal 3 und addiere dann 17 …“",
-    unterschied="Dort steht das Malnehmen vorne; hier wird erst abgezogen und dann verdoppelt, und die falsche Übersetzung (verdoppeln zuerst) führt auf eine andere Zahl. Warum kein Schema: Die Reihenfolge muss aus dem Text gelesen werden.")
+neu(T, "aufstellen", "test", "transfer", W(
+    "„Ich denke mir eine Zahl x. Ich ziehe 4 ab und verdopple dann das Ergebnis. Ich erhalte 18.“ Welche Gleichung passt zu diesem Text?",
+    "(x − 4) · 2 = 18",
+    [("(x + 4) · 2 = 18", "„Abziehen“ als plus übersetzt; die Lösung wäre 5", (18 // 2) - 4 == 5),
+     ("x · 2 − 4 = 18", "Die Reihenfolge vertauscht: erst verdoppelt, dann abgezogen; die Lösung wäre 11", (18 + 4) // 2 == 11),
+     ("x · 2 + 4 = 18", "Reihenfolge vertauscht und „abziehen“ als plus übersetzt; die Lösung wäre 7", (18 - 4) // 2 == 7)],
+    "Stück für Stück übersetzen: Die Zahl heißt x. „Ich ziehe 4 ab“: x − 4. „Dann verdopple ich das Ergebnis“: Das ganze Ergebnis wird mal 2 genommen, also (x − 4) · 2. "
+    "„Ich erhalte 18“: = 18. Die Lösung ist 13: 13 − 4 = 9, 9 · 2 = 18.",
+    (13 - 4) * 2 == 18, lage=2), regel=GR, lehrplan=LP, idee="reihenfolge_im_text", bauplan="d", schema=False, alt=None,
+    bestand="themen aufstellen (Fehlerbild) „Das Doppelte, vermindert um 4 … Falsch ist 2 · (x − 4)“; „Das 8-Fache einer Zahl, vermindert um 15, ergibt 105. Welche Gleichung passt?“",
+    unterschied="Dort steht das Malnehmen vorne; hier wird erst abgezogen und dann verdoppelt. Die vier Gleichungen kreuzen Reihenfolge (Klammer ja/nein) und Rechenart (minus/plus), keine Option ist an der Form erkennbar. Fassung nach Urteil 1284: gefragt ist die Gleichung, nicht die Zahl. Warum kein Schema: Die Reihenfolge muss aus dem Text gelesen werden.")
 neu(T, "aufstellen", "korrektur", "darstellung", W(
     "Mia sagt: „Ich nehme meine Zahl fünfmal und ziehe dann 3 ab. Dann habe ich 37.“ Ihre Zahl heißt x. Welche Gleichung passt?",
     "5 · x − 3 = 37",

@@ -433,6 +433,55 @@ wahl("138", "Ja, genau eine", [n for n in range(2, 1000, 2) if ist_prim(n)] == [
 zahl("139", sum(1 for n in range(1, 31) if ist_prim(n)))
 wahl("140", "Nie", not any(ist_prim(p * q) for p in range(2, 50) for q in range(2, 50) if ist_prim(p) and ist_prim(q)))
 
+# ═════════ Welle 3: gleichungen.einfach (146–160) ═════════
+loese = lambda f, bis=500: next(x for x in range(0, bis) if f(x))
+def gleichung(o):
+    """Lösung einer Optionsgleichung in x (nur natürliche Zahlen), sonst None"""
+    l_, r_ = o.split("=")
+    for x in range(0, 200):
+        try:
+            if term(l_.replace("x", str(x))) == term(r_.replace("x", str(x))):
+                return x
+        except Exception:
+            return None
+    return None
+
+
+# waage
+zahl("146", loese(lambda x: 2 * x + 5 == x + 12))
+zahl("147", 15 - 6)
+wahl_genau("148", lambda o: o.replace(" ", "") == "x=23−9".replace(" ", ""))   # links nur noch die Dose, rechts 9 weniger
+zahl("149", loese(lambda x: x + 7 + 4 == 20 + 4))
+wahl_genau("150", lambda o: gleichung(o) == loese(lambda x: x + 5 == 12))
+# zwei_schritte
+zahl("151", (loese(lambda x: 3 * x + 12 == 39) + 5) * 3)
+zahl("152", loese(lambda x: 3 * x + 6 == 36))
+x153 = loese(lambda x: x % 2 == 0 and x // 2 + 9 == 15)
+def rueckweg(o):
+    z = o.replace("−", "-")
+    a_, b_ = [t.strip() for t in z.split(", dann")]
+    v = term(a_)
+    return term(f"({v.numerator}:{v.denominator}) {b_}")   # zweiter Schritt auf das Zwischenergebnis
+
+
+wahl_genau("153", lambda o: rueckweg(o) == x153)
+def erster_rueckschritt(o):
+    letzter = o.split("dann ")[1]
+    gegen = {"plus": "minus", "minus": "plus", "mal": "geteilt durch", "geteilt durch": "mal"}
+    for k_, v_ in gegen.items():
+        if letzter.startswith(k_):
+            return v_ + letzter[len(k_):]
+
+
+wahl_genau("154", lambda o: erster_rueckschritt(o) == "mal 6")
+zahl("155", loese(lambda y: 2 * y + 10 == 56) - loese(lambda x: 2 * x + 10 == 50))
+# aufstellen
+zahl("156", loese(lambda x: x >= 4 and (x - 4) * 2 == 18))
+wahl_genau("157", lambda o: gleichung(o) == 8 and all((gleichung(o.replace("37", str(5 * k - 3))) == k) for k in range(1, 10)))
+wahl("158", "Vier gleich teure Hefte und ein Stift für 7 €", loese(lambda x: 4 * x + 7 == 31) == 6)
+zahl("159", loese(lambda x: 3 * x + 8 == 50))
+wahl_genau("160", lambda o: gleichung(o) == 14 and gleichung(o.replace("33", "35")) == 15)   # Tim x, Lea x + 5: Summe 2 · x + 5
+
 fehlt = sorted(set(Q) - gesehen)
 if fehlt:
     abw.append(("nicht geprüft", fehlt))

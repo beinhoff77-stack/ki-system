@@ -1,0 +1,880 @@
+{
+ "stand": "2026-12-01",
+ "runde": "vtest-1a",
+ "kuerzel": "VT1A",
+ "flug": "vt1a-gleichungen.einfach",
+ "titel": "gleichungen.einfach",
+ "fuer": "Klasse 5",
+ "klasse": 5,
+ "themen": [
+  "gleichungen.einfach"
+ ],
+ "themen_datei_im_bestand": "gleichungen.einfach",
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), Auftrag „Verstehen in Tests“. Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, stufe, typ (Aufgabentyp g), form (optional), zaehlt, lehrplan, ersetzt_test (nur Pool test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp).",
+ "aufgaben": [
+  {
+   "kennung": "VT1A-146",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "waage",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "dose_auf_beiden_seiten",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort steht die Unbekannte nur links; hier liegen Dosen auf beiden Seiten, und man muss zuerst auf beiden Seiten eine Dose wegnehmen. Warum kein Schema: Kein Bestandsformat, die Gleichung ist nicht vorgegeben.",
+   "regel": "rr.waage",
+   "regel_name": "Gleichung als Waage",
+   "fehlbilder": [
+    {
+     "antwort": 12,
+     "rechnung": "12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur links die 5 Murmeln weggenommen, rechts nicht"
+    },
+    {
+     "antwort": 17,
+     "rechnung": "12 + 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 5 Murmeln zur rechten Seite dazugezählt statt auf beiden Seiten weggenommen: 12 + 5"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "12 - 5",
+   "aufgabe": {
+    "l": "waage",
+    "t": "verstehen",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Waage ist im Gleichgewicht. Links liegen 2 Dosen und 5 Murmeln, rechts liegen 1 Dose und 12 Murmeln. In jeder Dose sind gleich viele Murmeln. Wie viele Murmeln sind in einer Dose?"
+    },
+    "o": {
+     "wert": 7,
+     "einheit": "Murmeln"
+    },
+    "c": "12 - 5",
+    "w": "Nimm auf beiden Seiten eine Dose weg. Dann liegen links 1 Dose und 5 Murmeln, rechts 12 Murmeln, und die Waage bleibt im Gleichgewicht. Nimm auf beiden Seiten 5 Murmeln weg: Links bleibt die Dose, rechts bleiben 12 − 5 = 7 Murmeln. Probe: links 7 + 7 + 5 = 19, rechts 7 + 12 = 19."
+   }
+  },
+  {
+   "kennung": "VT1A-147",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "waage",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "nur_links_wegnehmen",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird gefragt, was rechts zu tun ist (Auswahl); hier ist der halbe Schritt eines Kindes gegeben, und gesucht ist, wie viel rechts liegen muss. Warum kein Schema: Man muss den Fehler des Kindes erkennen und zu Ende führen.",
+   "regel": "rr.waage",
+   "regel_name": "Gleichung als Waage",
+   "fehlbilder": [
+    {
+     "antwort": 15,
+     "rechnung": "15",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind rechts nichts verändert"
+    },
+    {
+     "antwort": 21,
+     "rechnung": "15 + 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Rechts 6 Murmeln dazugelegt statt weggenommen: 15 + 6"
+    }
+   ],
+   "loesung_rechnung": "15 - 6",
+   "aufgabe": {
+    "l": "waage",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Auf einer Waage im Gleichgewicht liegen links eine Dose und 6 Murmeln, rechts 15 Murmeln. Ein Kind nimmt links die 6 Murmeln weg und rechts nichts. Wie viele Murmeln müssen rechts liegen, damit die Waage wieder gerade hängt?"
+    },
+    "o": {
+     "wert": 9,
+     "einheit": "Murmeln"
+    },
+    "c": "15 - 6",
+    "w": "Links wurden 6 Murmeln weggenommen. Damit das Gleichgewicht bleibt, müssen auch rechts 6 Murmeln weg: 15 − 6 = 9. Dann liegt links nur die Dose, rechts liegen 9 Murmeln. In der Dose sind also 9 Murmeln."
+   }
+  },
+  {
+   "kennung": "VT1A-148",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "waage",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "gleichung_nach_dem_wegnehmen",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Nachbau des Schritts aus der Erklärung mit anderen Zahlen. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "rr.waage",
+   "regel_name": "Gleichung als Waage",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "x + 9 = 23 − 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur rechts weggenommen, links liegen die 9 Murmeln noch"
+    },
+    {
+     "index": 1,
+     "antwort": "x = 9 + 23",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Rechts die 9 Murmeln dazugezählt statt weggenommen"
+    },
+    {
+     "index": 3,
+     "antwort": "x − 9 = 23",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Links abgezogen, rechts nichts getan"
+    }
+   ],
+   "aufgabe": {
+    "l": "waage",
+    "t": "verstehen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Die Gleichung x + 9 = 23 gehört zu einer Waage: eine Dose und 9 Murmeln gegen 23 Murmeln. Von jeder Schale kommen 9 Murmeln herunter. Welche Gleichung gehört zur Waage danach?"
+    },
+    "a": [
+     "x + 9 = 23 − 9",
+     "x = 9 + 23",
+     "x = 23 − 9",
+     "x − 9 = 23"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Links werden die 9 Murmeln weggenommen, es bleibt die Dose x. Rechts werden auch 9 weggenommen: 23 − 9. Die Gleichung danach ist x = 23 − 9, also x = 14."
+   }
+  },
+  {
+   "kennung": "VT1A-149",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "waage",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "dazulegen_aendert_nichts",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird gelöst; hier wird die Waage auf beiden Seiten verändert, und man muss sehen, dass die Dose gleich bleibt (Invarianz). Warum kein Schema: Gefragt ist die Wirkung einer Änderung, nicht ein Lösungsschritt.",
+   "regel": "rr.waage",
+   "regel_name": "Gleichung als Waage",
+   "fehlbilder": [
+    {
+     "antwort": 17,
+     "rechnung": "20 + 4 - 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 4 Murmeln nur rechts dazugezählt: 20 + 4 − 7"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "20 - 7 - 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 4 Murmeln abgezogen statt auf beiden Seiten dazugelegt: 20 − 7 − 4"
+    }
+   ],
+   "loesung_rechnung": "20 - 7",
+   "aufgabe": {
+    "l": "waage",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Auf einer Waage im Gleichgewicht liegen links eine Dose und 7 Murmeln, rechts 20 Murmeln. Nun legt man auf beide Seiten je 4 Murmeln dazu. Wie viele Murmeln sind in der Dose?"
+    },
+    "o": {
+     "wert": 13,
+     "einheit": "Murmeln"
+    },
+    "c": "20 - 7",
+    "w": "Auf beide Seiten dasselbe dazulegen lässt die Waage im Gleichgewicht, an der Dose ändert sich nichts. Vorher galt x + 7 = 20, also x = 20 − 7 = 13. Nachher gilt x + 11 = 24, auch x = 13."
+   }
+  },
+  {
+   "kennung": "VT1A-150",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "waage",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "gleiche_loesung_erkennen",
+   "bauplan": "g",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Lösung gesucht; hier vier Gleichungen verglichen: Nur wer auf beiden Seiten dasselbe getan hat, behält die Lösung. Warum kein Schema: Man kann jede lösen, schneller ist die Einsicht „beide Seiten plus 4“.",
+   "regel": "rr.waage",
+   "regel_name": "Gleichung als Waage",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "x + 5 = 15",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur rechts dazugezählt; die Lösung ist dann 10"
+    },
+    {
+     "index": 1,
+     "antwort": "x + 1 = 12",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur links 4 weggenommen; die Lösung ist dann 11"
+    },
+    {
+     "index": 2,
+     "antwort": "x + 10 = 24",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur die beiden Zahlen verdoppelt, nicht die Dose; die Lösung ist dann 14"
+    }
+   ],
+   "aufgabe": {
+    "l": "waage",
+    "t": "verstehen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Welche der vier Gleichungen hat dieselbe Lösung wie x + 5 = 12?"
+    },
+    "a": [
+     "x + 5 = 15",
+     "x + 1 = 12",
+     "x + 10 = 24",
+     "x + 9 = 16"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "x + 5 = 12 hat die Lösung 7. Bei x + 9 = 16 wurden auf beiden Seiten 4 dazugelegt, die Lösung bleibt 7. x + 5 = 15 hat die Lösung 10, x + 1 = 12 die Lösung 11, x + 10 = 24 die Lösung 14."
+   }
+  },
+  {
+   "kennung": "VT1A-151",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "zwei_schritte",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "kette_rueckwaerts_dann_vorwaerts",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort endet die Aufgabe mit der Startzahl; hier muss man erst rückwärts in der richtigen Reihenfolge rechnen und die Startzahl dann in eine andere Kette einsetzen. Warum kein Schema: Zwei Ketten, kein Bestandsformat.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "antwort": 39,
+     "rechnung": "39",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, beide Ketten ergäben dasselbe, weil dieselben Schritte vorkommen"
+    },
+    {
+     "antwort": 18,
+     "rechnung": "(39 // 3 - 12 + 5) * 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Kette A in falscher Reihenfolge rückwärts gerechnet: 39 : 3 = 13, 13 − 12 = 1, dann (1 + 5) · 3"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "(39 - 12) // 3 * 3 + 5 * 3",
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "umkehren",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Zwei Rechenketten starten mit derselben Zahl. Kette A: erst mal 3, dann plus 12. Kette B: erst plus 5, dann mal 3. Kette A ergibt 39. Was ergibt Kette B?"
+    },
+    "o": {
+     "wert": 42
+    },
+    "c": "(39 - 12) // 3 * 3 + 5 * 3",
+    "w": "Erst Kette A rückwärts, den letzten Schritt zuerst umkehren: 39 − 12 = 27, dann 27 : 3 = 9. Die Startzahl ist 9. Kette B vorwärts: 9 + 5 = 14, dann 14 · 3 = 42."
+   }
+  },
+  {
+   "kennung": "VT1A-152",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "zwei_schritte",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "zuerst_geteilt_fehler",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Fehlvorstellung wie im Bestand, hier mit vorgegebenem Fehlweg und der Frage nach der richtigen Lösung; das Fehlbild „+ 6 statt − 6“ trennt eine zweite Verwechslung. Warum kein Schema: Der Fehlweg lenkt ab, man muss die Reihenfolge selbst richtigstellen.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "36 // 3 - 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Wie das Kind zuerst geteilt: 36 : 3 − 6"
+    },
+    {
+     "antwort": 14,
+     "rechnung": "(36 + 6) // 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 6 dazugezählt statt abgezogen: (36 + 6) : 3"
+    }
+   ],
+   "loesung_rechnung": "(36 - 6) // 3",
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "umkehren",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind löst 3 · x + 6 = 36 so: erst 36 : 3 = 12, dann 12 − 6. Welche Zahl ist die richtige Lösung?"
+    },
+    "o": {
+     "wert": 10
+    },
+    "c": "(36 - 6) // 3",
+    "w": "Vorwärts wurde erst mal 3 gerechnet, dann plus 6. Rückwärts kehrt man den letzten Schritt zuerst um: 36 − 6 = 30, dann 30 : 3 = 10. Probe: 3 · 10 + 6 = 36. Das Kind hat die Reihenfolge vertauscht; seine Zahl ergibt 3 · 6 + 6 = 24."
+   }
+  },
+  {
+   "kennung": "VT1A-153",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "zwei_schritte",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "rueckweg_waehlen",
+   "bauplan": "d",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Wie im Bestand wird ein Rückweg gewählt, hier mit „geteilt“ im ersten Schritt. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "15 : 2, dann − 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mit dem ersten Schritt angefangen statt mit dem letzten"
+    },
+    {
+     "index": 2,
+     "antwort": "15 − 9, dann : 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Reihenfolge stimmt, aber „geteilt“ wurde nicht umgekehrt"
+    },
+    {
+     "index": 3,
+     "antwort": "15 + 9, dann · 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das Plus nicht umgekehrt"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "umkehren",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Eine Rechenkette: Start x, dann geteilt durch 2, dann plus 9, Ergebnis 15. Welcher Rückweg findet x?"
+    },
+    "a": [
+     "15 : 2, dann − 9",
+     "15 − 9, dann · 2",
+     "15 − 9, dann : 2",
+     "15 + 9, dann · 2"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Den letzten Schritt zuerst umkehren: Aus plus 9 wird minus 9, 15 − 9 = 6. Dann den ersten: Aus geteilt durch 2 wird mal 2, 6 · 2 = 12. Probe: 12 : 2 = 6, 6 + 9 = 15."
+   }
+  },
+  {
+   "kennung": "VT1A-154",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "zwei_schritte",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "letzter_schritt_bestimmt_anfang",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort wird eine Kette gelöst; hier ist der erste Rückwärts-Schritt vorgegeben, und man muss die passende Kette finden (Umkehrung der Umkehrung). Warum kein Schema: Keine Zahl zu rechnen.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "erst geteilt durch 6, dann plus 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den ersten Schritt der Kette zuerst umgekehrt; rückwärts kommt zuerst minus 2"
+    },
+    {
+     "index": 1,
+     "antwort": "erst mal 6, dann minus 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mal 6 steht vorne; rückwärts kommt zuerst plus 2"
+    },
+    {
+     "index": 3,
+     "antwort": "erst minus 2, dann mal 6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den letzten Schritt nicht umgekehrt; rückwärts kommt zuerst geteilt durch 6"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "umkehren",
+    "p": "sicherung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Bei welcher Rechenkette heißt der erste Schritt auf dem Rückweg „mal 6“?"
+    },
+    "a": [
+     "erst geteilt durch 6, dann plus 2",
+     "erst mal 6, dann minus 2",
+     "erst plus 2, dann geteilt durch 6",
+     "erst minus 2, dann mal 6"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Rückwärts kehrt man den letzten Schritt zuerst um. „Mal 6“ ist die Umkehrung von „geteilt durch 6“. Also muss die Kette mit „geteilt durch 6“ enden: erst plus 2, dann geteilt durch 6."
+   }
+  },
+  {
+   "kennung": "VT1A-155",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "zwei_schritte",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "unterschied_rueckwaerts",
+   "bauplan": "e",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort eine Zahl rückwärts gesucht; hier verglichen, wie sich eine Änderung des Ergebnisses rückwärts auf die Startzahl auswirkt. Warum kein Schema: Zwei Rückwege und ein Vergleich, kein Bestandsformat.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "56 - 50",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Gedacht, die Zahl müsse genauso viel größer sein wie das Ergebnis: 56 − 50"
+    },
+    {
+     "antwort": 12,
+     "rechnung": "(56 - 50) * 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den Unterschied verdoppelt statt halbiert: (56 − 50) · 2"
+    }
+   ],
+   "loesung_rechnung": "(56 - 10) // 2 - (50 - 10) // 2",
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "umkehren",
+    "p": "sicherung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Lena denkt sich eine Zahl, verdoppelt sie und zählt dann 10 dazu. Heraus kommt 50. Um wie viel größer müsste ihre gedachte Zahl sein, damit 56 herauskommt?"
+    },
+    "o": {
+     "wert": 3
+    },
+    "c": "(56 - 10) // 2 - (50 - 10) // 2",
+    "w": "Rückwärts für 50: 50 − 10 = 40, 40 : 2 = 20. Rückwärts für 56: 56 − 10 = 46, 46 : 2 = 23. Die Zahl muss um 23 − 20 = 3 größer sein. Das Ergebnis ist um 6 größer, aber beim Rückweg wird durch 2 geteilt."
+   }
+  },
+  {
+   "kennung": "VT1A-156",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "aufstellen",
+   "pool": "test",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "reihenfolge_im_text",
+   "bauplan": "b",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort steht das Malnehmen vorne; hier wird erst abgezogen und dann verdoppelt, und die falsche Übersetzung (verdoppeln zuerst) führt auf eine andere Zahl. Warum kein Schema: Die Reihenfolge muss aus dem Text gelesen werden.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "(18 + 4) // 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Als 2 · x − 4 = 18 übersetzt (erst verdoppelt, dann abgezogen): (18 + 4) : 2"
+    },
+    {
+     "antwort": 5,
+     "rechnung": "18 // 2 - 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Rückwärts die 4 abgezogen statt dazugezählt: (18 : 2) − 4"
+    }
+   ],
+   "ersetzt_test": true,
+   "loesung_rechnung": "18 // 2 + 4",
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "anwenden",
+    "p": "test",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "„Ich denke mir eine Zahl. Ich ziehe 4 ab und verdopple dann das Ergebnis. Ich erhalte 18.“ Welche Zahl habe ich mir gedacht?"
+    },
+    "o": {
+     "wert": 13
+    },
+    "c": "18 // 2 + 4",
+    "w": "Übersetzt Stück für Stück: erst x − 4, dann wird das Ergebnis verdoppelt, also (x − 4) · 2 = 18. Rückwärts: 18 : 2 = 9, dann 9 + 4 = 13. Probe: 13 − 4 = 9, 9 · 2 = 18."
+   }
+  },
+  {
+   "kennung": "VT1A-157",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "aufstellen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "darstellung",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "text_in_gleichung",
+   "bauplan": "d",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Ähnliche Bauart wie der Bestand, aber in Alltagssprache („fünfmal nehmen“, „dann“) statt in Fachwörtern; die Ablenker trennen Reihenfolge, Vertauschen und „mal/plus“. Warum kein Schema: Die Übersetzung muss aus der Alltagssprache kommen.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "5 · (x − 3) = 37",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Erst abgezogen, dann fünfmal genommen; Mia nimmt aber zuerst fünfmal"
+    },
+    {
+     "index": 2,
+     "antwort": "5 − 3 · x = 37",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Zahl und Fünf vertauscht"
+    },
+    {
+     "index": 3,
+     "antwort": "x + 5 − 3 = 37",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "„Fünfmal“ als „plus 5“ übersetzt"
+    }
+   ],
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "anwenden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Mia sagt: „Ich nehme meine Zahl fünfmal und ziehe dann 3 ab. Dann habe ich 37.“ Ihre Zahl heißt x. Welche Gleichung passt?"
+    },
+    "a": [
+     "5 · x − 3 = 37",
+     "5 · (x − 3) = 37",
+     "5 − 3 · x = 37",
+     "x + 5 − 3 = 37"
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Die gedachte Zahl heißt x. „Fünfmal nehmen“ heißt 5 · x. „Dann 3 abziehen“ heißt − 3, „dann habe ich“ heißt =. Also 5 · x − 3 = 37. Lösung: 37 + 3 = 40, 40 : 5 = 8."
+   }
+  },
+  {
+   "kennung": "VT1A-158",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "aufstellen",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": "umkehr",
+   "form": "umkehren",
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "gleichung_in_text",
+   "bauplan": "c",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Wie rollend-2 von der Gleichung zum Satz (umgekehrt), hier ohne Klammer und mit den Verwechslungen Anzahl/Preis. Warum kein Schema: Die Richtung ist umgekehrt, kein Rechnen nötig.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Vier gleich teure Hefte kosten zusammen 7 € mehr als 31 €.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Das „+ 7“ auf die falsche Seite gestellt"
+    },
+    {
+     "index": 1,
+     "antwort": "Ein Heft kostet 4 €, und sieben Hefte kosten zusammen 31 €.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 4 als Preis und die 7 als Anzahl gelesen"
+    },
+    {
+     "index": 2,
+     "antwort": "Sieben Stifte und vier gleich teure Hefte kosten zusammen 31 €.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 7 als Anzahl der Stifte gelesen statt als Preis"
+    }
+   ],
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "anwenden",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "auswahl",
+    "f": {
+     "text": "Zu einer Einkaufsgeschichte gehört die Gleichung 4 · x + 7 = 31. Dabei steht x für den Preis eines Hefts in Euro. Welche Geschichte ist es?"
+    },
+    "a": [
+     "Vier gleich teure Hefte kosten zusammen 7 € mehr als 31 €.",
+     "Ein Heft kostet 4 €, und sieben Hefte kosten zusammen 31 €.",
+     "Sieben Stifte und vier gleich teure Hefte kosten zusammen 31 €.",
+     "Vier gleich teure Hefte und ein Stift für 7 € kosten zusammen 31 €."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "4 · x heißt: vier gleiche Dinge, jedes kostet x. „+ 7“ kommt ein Ding für 7 € dazu, „= 31“ heißt zusammen 31 €. Das passt zu vier Heften und einem Stift für 7 €."
+   }
+  },
+  {
+   "kennung": "VT1A-159",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "aufstellen",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "form": null,
+   "antwortform": "zahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "preis_aus_gleichung",
+   "bauplan": "h",
+   "schema": "ja",
+   "alt_kennung": null,
+   "abgrenzung": "Gleiche Leistung wie der Bestand, andere Zahlen und Einkleidung. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "antwort": 42,
+     "rechnung": "50 - 8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Den letzten Schritt richtig umgekehrt, aber danach nicht mehr geteilt: 50 − 8"
+    },
+    {
+     "antwort": 39,
+     "rechnung": "50 - 8 - 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "„Durch 3 teilen“ mit „3 abziehen“ verwechselt: 50 − 8 − 3"
+    }
+   ],
+   "loesung_rechnung": "(50 - 8) // 3",
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "anwenden",
+    "p": "sicherung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Drei gleich teure Bücher und eine Tasche für 8 € kosten zusammen 50 €. Wie viel kostet ein Buch?"
+    },
+    "o": {
+     "wert": 14,
+     "einheit": "€"
+    },
+    "c": "(50 - 8) // 3",
+    "w": "Ein Buch kostet x €. Gleichung: 3 · x + 8 = 50. Rückwärts: 50 − 8 = 42, dann 42 : 3 = 14. Probe: 3 · 14 + 8 = 50."
+   }
+  },
+  {
+   "kennung": "VT1A-160",
+   "thema": "gleichungen.einfach",
+   "lernkarte": "aufstellen",
+   "pool": "sicherung",
+   "stufe": 3,
+   "typ": "transfer",
+   "form": null,
+   "antwortform": "auswahl",
+   "zaehlt": "ja",
+   "lehrplan": "M5 3",
+   "idee": "zwei_personen_eine_gleichung",
+   "bauplan": "h",
+   "schema": "nein",
+   "alt_kennung": null,
+   "abgrenzung": "Dort (Bonus) drei Personen; hier zwei Personen mit „5 mehr“, die Unbekannte kommt in der Gleichung zweimal vor. Warum kein Schema: Kein Bestandsformat, die Gleichung muss aus zwei Angaben gebaut werden.",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "x + 5 = 33",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Nur Leas Sticker gezählt, Tims fehlen"
+    },
+    {
+     "index": 1,
+     "antwort": "5 · x = 33",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "„5 mehr“ als „fünfmal so viele“ gelesen"
+    },
+    {
+     "index": 3,
+     "antwort": "x + 5 + x + 5 = 33",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 5 Sticker zweimal gezählt: einmal bei Lea und noch einmal extra"
+    }
+   ],
+   "aufgabe": {
+    "l": "aufstellen",
+    "t": "anwenden",
+    "p": "sicherung",
+    "s": 3,
+    "g": "transfer",
+    "y": "auswahl",
+    "f": {
+     "text": "Tim hat x Sticker. Lea hat 5 Sticker mehr als Tim. Zusammen haben sie 33 Sticker. Welche Gleichung passt?"
+    },
+    "a": [
+     "x + 5 = 33",
+     "5 · x = 33",
+     "x + x + 5 = 33",
+     "x + 5 + x + 5 = 33"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Tim hat x Sticker, Lea hat x + 5. Zusammen sind das x + x + 5. Das ergibt 33: x + x + 5 = 33. Lösung: 33 − 5 = 28, das sind zweimal Tims Sticker, also x = 14."
+   }
+  }
+ ]
+}

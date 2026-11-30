@@ -33,26 +33,34 @@ Regel-Kennungen nur aus dem Einheitenkatalog (`id.flaeche_raum.auslegen`, `id.fl
 
 | Kennung | Lernziel | Rolle | Schema | 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|
-| VT1A-181 | einheitsquadrate | Test (St. 3) | nein | ok; erste Fassung (Fliesen 2 cm) zu nah am Bestand, ersetzt | ausstehend | – |
-| VT1A-182 | einheitsquadrate | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-183 | einheitsquadrate | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-184 | einheitsquadrate | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-185 | einheitsquadrate | Sicherung (St. 3) | nein | ok | ausstehend | – |
-| VT1A-186 | einheiten | Test (St. 3) | nein | ok | ausstehend | – |
-| VT1A-187 | einheiten | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-188 | einheiten | Korrektur (St. 2) | nein | ok; erste Fassung (1 dm, 1 cm) meldete vtest_pruefen als zu ähnlich (dieselben Zahlen) | ausstehend | – |
-| VT1A-189 | einheiten | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-190 | einheiten | Sicherung (St. 3) | nein | ok | ausstehend | – |
-| VT1A-191 | zerlegen | Test (St. 3) | nein | ok | ausstehend | Quadratzahl 9 → Seite 3 ist Wissen aus zahlen.potenzen_basis (Klasse 5, früher); die Karte nennt es nicht. |
-| VT1A-192 | zerlegen | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-193 | zerlegen | Korrektur (St. 2) | nein | 5: Lage des oberen Rechtecks in Worten („links genau auf dem unteren“) | ausstehend | Ohne Bild anspruchsvoll; ein Blindleser sollte prüfen, ob die L-Form eindeutig vorstellbar ist. |
-| VT1A-194 | zerlegen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-195 | zerlegen | Sicherung (St. 3) | nein | 10: „Mindestens eines“, weil auch beide falsch rechnen können | ausstehend | – |
-| VT1A-196 | verstehen | Test (St. 3) | nein | 10: Frage ausgeschrieben, reine Beispiele ohne Urteilssatz, kein „widerlegt“; zwei Ablenker vertauschen Umfang und Fläche | ausstehend | – |
-| VT1A-197 | verstehen | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-198 | verstehen | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-199 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-200 | verstehen | Sicherung (St. 3) | nein | ok | ausstehend | – |
+| VT1A-181 | einheitsquadrate | Test (St. 3) | nein | ok; erste Fassung (Fliesen 2 cm) zu nah am Bestand, ersetzt | bestanden | – |
+| VT1A-182 | einheitsquadrate | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-183 | einheitsquadrate | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-184 | einheitsquadrate | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-185 | einheitsquadrate | Sicherung (St. 3) | nein | ok | bestanden, danach geändert: Optionen gleich gebaut, alle mit „denn“ und einer Begründung aus Zahlen; die richtige ist nicht mehr die einzige mit Rechnung | – |
+| VT1A-186 | einheiten | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-187 | einheiten | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-188 | einheiten | Korrektur (St. 2) | nein | ok; erste Fassung (1 dm, 1 cm) meldete vtest_pruefen als zu ähnlich (dieselben Zahlen) | bestanden | – |
+| VT1A-189 | einheiten | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden, danach geändert: Satz zu ha (Hektar) und a (Ar) ergänzt (nur die Wörter, nicht die 100) | – |
+| VT1A-190 | einheiten | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-191 | zerlegen | Test (St. 3) | nein | ok | bestanden | Blindleser ohne Befund. |
+| VT1A-192 | zerlegen | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-193 | zerlegen | Korrektur (St. 2) | nein | 5: Lage des oberen Rechtecks in Worten („links genau auf dem unteren“) | bestanden | Blindleser ohne Befund (L-Form eindeutig). |
+| VT1A-194 | zerlegen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-195 | zerlegen | Sicherung (St. 3) | nein | 10: „Mindestens eines“, weil auch beide falsch rechnen können | bestanden, danach geändert: Optionen neu: richtige ohne Kartensatz („hängt nicht vom Rechenweg ab“); Ablenker mit verschiedenen Vorstellungen (mitzählen, mitteln, ein Fehler sicher) | – |
+| VT1A-196 | verstehen | Test (St. 3) | nein | 10: Frage ausgeschrieben, reine Beispiele ohne Urteilssatz, kein „widerlegt“; zwei Ablenker vertauschen Umfang und Fläche | bestanden, danach geändert: neue Zahlen (5 × 4 und 8 × 1, Umfang 18), nicht das Kartenbeispiel | – |
+| VT1A-197 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-198 | verstehen | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-199 | verstehen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden, danach geändert: angebahnt: „Berechne zuerst den Umfang des ersten Rechtecks.“ | – |
+| VT1A-200 | verstehen | Sicherung (St. 3) | nein | ok | bestanden, danach geändert: „auch ein Quadrat zählt hier als Rechteck“ ergänzt | – |
+
+## Blindlösung
+
+Durchgeführt vom Auftraggeber (aus den JSON erzeugte Blind-Dateien). Alle Antworten stimmen mit dem Soll überein, keine Aufgabe ist als zu schwer gemeldet. Geändert nach der Blindlösung: siehe Spalte „Blindlösung“.
+
+Prüfung von Passung und Transfer (Bitte des Auftraggebers):
+
+- VT1A-199: Sicherung: Breite aus gleichem Umfang; ein Satz nennt den ersten Schritt (Umfang des ersten Rechtecks).
 
 ## Prüfläufe
 

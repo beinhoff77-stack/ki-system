@@ -38,26 +38,36 @@ Regel-Kennungen nur aus dem Einheitenkatalog (`rr.stellenwert`, `id.verhaeltniss
 
 | Kennung | Lernziel | Rolle | Schema | 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|
-| VT1A-161 | laenge | Test (St. 3) | nein | ok | ausstehend | – |
-| VT1A-162 | laenge | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-163 | laenge | Korrektur (St. 2) | nein | 4: Einheitentafel steht in der Erklärung (laenge); die Tafel ist in Worten beschrieben | ausstehend | Fehlbild 4 060 setzt eine Spalte mm voraus, die die Karte nicht hat; es bleibt ein möglicher Fehler beim Anhängen von Nullen. |
-| VT1A-164 | laenge | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-165 | laenge | Sicherung (St. 3) | nein | ok | ausstehend | – |
-| VT1A-166 | zeit | Test (St. 3) | nein | 6: Nachtzug über Mitternacht ist vorstellbar | ausstehend | – |
-| VT1A-167 | zeit | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-168 | zeit | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-169 | zeit | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-170 | zeit | Sicherung (St. 3) | nein | ok | ausstehend | – |
-| VT1A-171 | kommaschreibweise | Test (St. 3) | nein | ok | ausstehend | – |
-| VT1A-172 | kommaschreibweise | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-173 | kommaschreibweise | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-174 | kommaschreibweise | Sicherung (St. 2) | nein | ok | ausstehend | – |
-| VT1A-175 | kommaschreibweise | Sicherung (St. 3) | nein | ok | ausstehend | – |
-| VT1A-176 | massstab | Test (St. 3) | nein | ok | ausstehend | Zwei Umrechnungsstufen (km → m → cm) und Rückwärtsrechnen; anspruchsvoll, aber nur Wissen der Karte. |
-| VT1A-177 | massstab | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-178 | massstab | Korrektur (St. 2) | nein | ok | ausstehend | Antwort 5 klein; der Prüfpunkt ist die Richtung (teilen bei Vergrößerung). |
-| VT1A-179 | massstab | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-180 | massstab | Sicherung (St. 3) | nein | ok | ausstehend | – |
+| VT1A-161 | laenge | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-162 | laenge | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-163 | laenge | Korrektur (St. 2) | nein | 4: Einheitentafel steht in der Erklärung (laenge); die Tafel ist in Worten beschrieben | bestanden | Fehlbild 4 060 setzt eine Spalte mm voraus, die die Karte nicht hat; es bleibt ein möglicher Fehler beim Anhängen von Nullen. |
+| VT1A-164 | laenge | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-165 | laenge | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-166 | zeit | Test (St. 3) | nein | 6: Nachtzug über Mitternacht ist vorstellbar | bestanden | – |
+| VT1A-167 | zeit | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-168 | zeit | Korrektur (St. 2) | nein | ok | bestanden, danach geändert: angebahnt: „Tipp: Rechne erst die 2 Stunden zurück, dann die 40 Minuten über die volle Stunde.“ | – |
+| VT1A-169 | zeit | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-170 | zeit | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-171 | kommaschreibweise | Test (St. 3) | nein | ok | bestanden, danach geändert: 3,080 kg statt 3,08 kg (drei Stellen sichtbar, ohne die Regel zu nennen); Fehlbild 992 ersetzt durch 200 (Zehntel gelesen) | – |
+| VT1A-172 | kommaschreibweise | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-173 | kommaschreibweise | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-174 | kommaschreibweise | Sicherung (St. 2) | nein | ok | bestanden | – |
+| VT1A-175 | kommaschreibweise | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-176 | massstab | Test (St. 3) | nein | ok | bestanden | Zwei Umrechnungsstufen (km → m → cm) und Rückwärtsrechnen; anspruchsvoll, aber nur Wissen der Karte. |
+| VT1A-177 | massstab | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-178 | massstab | Korrektur (St. 2) | nein | ok | bestanden | Antwort 5 klein; der Prüfpunkt ist die Richtung (teilen bei Vergrößerung). |
+| VT1A-179 | massstab | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-180 | massstab | Sicherung (St. 3) | nein | ok | bestanden, danach geändert: angebahnt: „Überlege, wie viele cm draußen 1 cm auf jeder Karte sind.“ | – |
+
+## Blindlösung
+
+Durchgeführt vom Auftraggeber (aus den JSON erzeugte Blind-Dateien). Alle Antworten stimmen mit dem Soll überein, keine Aufgabe ist als zu schwer gemeldet. Geändert nach der Blindlösung: siehe Spalte „Blindlösung“.
+
+Prüfung von Passung und Transfer (Bitte des Auftraggebers):
+
+- VT1A-168: Korrektur: rückwärts über die volle Stunde war nicht angebahnt; ein Tipp nennt jetzt die Reihenfolge.
+- VT1A-176: Test: Maßstab rückwärts aus Wirklichkeit und Karte; nur „Wirklichkeit = Kartenlänge · n“ und Umrechnen nötig, bleibt.
+- VT1A-180: Sicherung: Vergleich zweier Maßstäbe; ein Satz bahnt an, was 1 cm auf jeder Karte draußen bedeutet.
 
 ## Prüfläufe
 

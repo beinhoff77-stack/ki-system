@@ -444,7 +444,7 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Bis zum Abflug um 13:05 Uhr sind es noch 2 h 40 min. Wie spät ist es jetzt?"
+     "text": "Bis zum Abflug um 13:05 Uhr sind es noch 2 h 40 min. Wie spät ist es jetzt? Tipp: Rechne erst die 2 Stunden zurück, dann die 40 Minuten über die volle Stunde."
     },
     "a": [
      "10:25 Uhr",
@@ -584,11 +584,11 @@
    "regel_name": "Stellenwert",
    "fehlbilder": [
     {
-     "antwort": 992,
-     "rechnung": "4000 - 3008",
+     "antwort": 200,
+     "rechnung": "4000 - 3800",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Ziffern hinter dem Komma als Gramm ohne die dritte Stelle gelesen: 4 000 − 3 008"
+     "beschreibung": "Die Ziffern hinter dem Komma als Zehntel gelesen, also 3 800 g: 4 000 − 3 800"
     },
     {
      "antwort": 20,
@@ -608,14 +608,14 @@
     "g": "rueckwaerts",
     "y": "zahl",
     "f": {
-     "text": "Ein Paket wiegt 3,08 kg. Wie viele Gramm fehlen bis 4 kg?"
+     "text": "Ein Paket wiegt 3,080 kg. Wie viele Gramm fehlen bis 4 kg?"
     },
     "o": {
      "wert": 920,
      "einheit": "g"
     },
     "c": "4000 - 3080",
-    "w": "Bei kg und g gibt es drei Stellen hinter dem Komma: 3,08 kg = 3,080 kg = 3 kg 80 g = 3 080 g. 4 kg = 4 000 g. Es fehlen 4 000 − 3 080 = 920 g."
+    "w": "Bei kg und g gibt es drei Stellen hinter dem Komma: 3,080 kg = 3 kg 80 g = 3 080 g. 4 kg = 4 000 g. Es fehlen 4 000 − 3 080 = 920 g."
    }
   },
   {
@@ -1121,7 +1121,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Karte A hat den Maßstab 1 : 10 000, Karte B den Maßstab 1 : 50 000. Derselbe Weg ist auf beiden Karten eingezeichnet. Auf welcher Karte ist er länger, und wievielmal so lang?"
+     "text": "Karte A hat den Maßstab 1 : 10 000, Karte B den Maßstab 1 : 50 000. Derselbe Weg ist auf beiden Karten eingezeichnet. Überlege, wie viele cm draußen 1 cm auf jeder Karte sind. Auf welcher Karte ist der Weg länger, und wievielmal so lang?"
     },
     "a": [
      "Auf B, und zwar 5-mal so lang.",

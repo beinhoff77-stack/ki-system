@@ -424,24 +424,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "15 : 2, dann − 9",
+     "antwort": "17 · 2, dann − 9",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Mit dem ersten Schritt angefangen statt mit dem letzten"
+     "beschreibung": "Beide Schritte umgekehrt, aber in der Reihenfolge der Kette statt vom letzten aus"
     },
     {
      "index": 2,
-     "antwort": "15 − 9, dann : 2",
+     "antwort": "17 + 9, dann : 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Reihenfolge stimmt, aber „geteilt“ wurde nicht umgekehrt"
+     "beschreibung": "Die Reihenfolge rückwärts genommen, aber keinen Schritt umgekehrt"
     },
     {
      "index": 3,
-     "antwort": "15 + 9, dann · 2",
+     "antwort": "17 : 2, dann + 9",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das Plus nicht umgekehrt"
+     "beschreibung": "Die Kette einfach noch einmal vorwärts gerechnet"
     }
    ],
    "aufgabe": {
@@ -452,18 +452,18 @@
     "g": "darstellung",
     "y": "auswahl",
     "f": {
-     "text": "Eine Rechenkette: Start x, dann geteilt durch 2, dann plus 9, Ergebnis 15. Welcher Rückweg findet x?"
+     "text": "Eine Rechenkette: Start x, dann geteilt durch 2, dann plus 9, Ergebnis 17. Welcher Rückweg findet x?"
     },
     "a": [
-     "15 : 2, dann − 9",
-     "15 − 9, dann · 2",
-     "15 − 9, dann : 2",
-     "15 + 9, dann · 2"
+     "17 · 2, dann − 9",
+     "17 − 9, dann · 2",
+     "17 + 9, dann : 2",
+     "17 : 2, dann + 9"
     ],
     "o": {
      "index": 1
     },
-    "w": "Den letzten Schritt zuerst umkehren: Aus plus 9 wird minus 9, 15 − 9 = 6. Dann den ersten: Aus geteilt durch 2 wird mal 2, 6 · 2 = 12. Probe: 12 : 2 = 6, 6 + 9 = 15."
+    "w": "Den letzten Schritt zuerst umkehren: Aus plus 9 wird minus 9, 17 − 9 = 8. Dann den ersten: Aus geteilt durch 2 wird mal 2, 8 · 2 = 16. Probe: 16 : 2 = 8, 8 + 9 = 17."
    }
   },
   {
@@ -718,24 +718,24 @@
    "fehlbilder": [
     {
      "index": 0,
+     "antwort": "Ein Stift und vier Hefte für je 7 € kosten zusammen 31 €.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 7 € als Preis eines Hefts gelesen; gesucht wäre dann der Stift, nicht x"
+    },
+    {
+     "index": 1,
+     "antwort": "Sieben gleich teure Hefte und vier Stifte kosten 31 €.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die 4 und die 7 als Anzahlen gelesen und vertauscht"
+    },
+    {
+     "index": 2,
      "antwort": "Vier gleich teure Hefte kosten zusammen 7 € mehr als 31 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Das „+ 7“ auf die falsche Seite gestellt"
-    },
-    {
-     "index": 1,
-     "antwort": "Ein Heft kostet 4 €, und sieben Hefte kosten zusammen 31 €.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Die 4 als Preis und die 7 als Anzahl gelesen"
-    },
-    {
-     "index": 2,
-     "antwort": "Sieben Stifte und vier gleich teure Hefte kosten zusammen 31 €.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Die 7 als Anzahl der Stifte gelesen statt als Preis"
     }
    ],
    "aufgabe": {
@@ -749,10 +749,10 @@
      "text": "Zu einer Einkaufsgeschichte gehört die Gleichung 4 · x + 7 = 31. Dabei steht x für den Preis eines Hefts in Euro. Welche Geschichte ist es?"
     },
     "a": [
+     "Ein Stift und vier Hefte für je 7 € kosten zusammen 31 €.",
+     "Sieben gleich teure Hefte und vier Stifte kosten 31 €.",
      "Vier gleich teure Hefte kosten zusammen 7 € mehr als 31 €.",
-     "Ein Heft kostet 4 €, und sieben Hefte kosten zusammen 31 €.",
-     "Sieben Stifte und vier gleich teure Hefte kosten zusammen 31 €.",
-     "Vier gleich teure Hefte und ein Stift für 7 € kosten zusammen 31 €."
+     "Vier gleich teure Hefte und ein Stift für 7 € kosten 31 €."
     ],
     "o": {
      "index": 3

@@ -47,10 +47,10 @@ neu(T, "einheitsquadrate", "sicherung", "einkleidung", Z(
     unterschied="Gleiche Leistung wie der Test des Bestands, eingekleidet. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "einheitsquadrate", "sicherung", "begruenden", W(
     "Rechteck A ist 6 cm lang und 4 cm breit. Rechteck B ist 8 cm lang und 3 cm breit. Beide werden mit Einheitsquadraten von 1 cm Seitenlänge ausgelegt. Welche Aussage stimmt?",
-    "A und B brauchen gleich viele, denn 4 Reihen zu 6 sind so viel wie 3 Reihen zu 8.",
-    [("B braucht mehr Quadrate, denn B hat die größte Länge.", "Nur auf die Länge geschaut; B hat dafür weniger Reihen", 8 * 3 == 6 * 4),
-     ("A braucht mehr Quadrate, denn A hat mehr Reihen als B.", "Nur auf die Zahl der Reihen geschaut; A hat dafür weniger Quadrate pro Reihe", 6 * 4 == 8 * 3),
-     ("Man kann A und B nicht vergleichen, denn sie haben verschiedene Formen.", "Gedacht, nur gleiche Formen ließen sich vergleichen; man kann die Quadrate zählen", 6 * 4 == 24)],
+    "A und B brauchen gleich viele Quadrate, denn 4 mal 6 ist so viel wie 3 mal 8.",
+    [("B braucht mehr Quadrate, denn 8 Quadrate pro Reihe sind mehr als 6.", "Nur auf die Länge geschaut; B hat dafür weniger Reihen", 8 * 3 == 6 * 4),
+     ("A braucht mehr Quadrate, denn 4 Reihen sind mehr als 3 Reihen.", "Nur auf die Zahl der Reihen geschaut; A hat dafür weniger Quadrate pro Reihe", 6 * 4 == 8 * 3),
+     ("A braucht weniger Quadrate, denn 6 plus 4 ist weniger als 8 plus 3.", "Länge und Breite addiert statt Reihen mal Quadrate pro Reihe", 6 + 4 < 8 + 3 and 6 * 4 == 8 * 3)],
     "A: 4 Reihen zu je 6 Quadraten, 4 · 6 = 24. B: 3 Reihen zu je 8 Quadraten, 3 · 8 = 24. "
     "Beide brauchen 24 Einheitsquadrate, sie haben denselben Flächeninhalt, obwohl sie verschieden aussehen.",
     6 * 4 == 8 * 3), regel=AU, lehrplan=LP, idee="verschieden_aber_gleich_gross", bauplan="g", schema=False, alt=None,
@@ -88,7 +88,7 @@ neu(T, "einheiten", "korrektur", "darstellung", Z(
     bestand="themen einheiten (Erklärung) „Ein Quadrat mit 1 m Seite legst du mit Quadraten von 1 dm aus“; rollend-3 „Warum ist die Umrechnungszahl bei Flächen 100 und nicht 10?“",
     unterschied="Dort zwischen m² und dm²; hier zwischen dm² und cm² mit einer Fliese von 2 dm Seite, das Bild muss selbst gedacht werden. Warum kein Schema: Kein Umrechnen nach Regel, sondern Auslegen.")
 neu(T, "einheiten", "sicherung", "einkleidung", Z(
-    "Ein Feld ist 6 ha groß. Wie viele a sind das?",
+    "Ein Feld ist 6 ha groß. Zur Erinnerung: ha heißt Hektar und a heißt Ar, beides sind Flächeneinheiten aus der Reihe km², ha, a, m². Wie viele a sind das?",
     600, "6 * 100", lambda: 6 * 100,
     "Bei Flächen ist jeder Schritt mal 100: 1 ha = 100 a. Also sind 6 ha = 600 a.",
     [(60, "Mit der Umrechnungszahl 10 gerechnet", "6 * 10"),
@@ -148,10 +148,10 @@ neu(T, "zerlegen", "sicherung", "einkleidung", Z(
     unterschied="Gleiche Leistung wie rollend-4, andere Zahlen und Einkleidung. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "zerlegen", "sicherung", "begruenden", W(
     "Zwei Kinder berechnen dieselbe L-Form. Das eine zerlegt sie und bekommt 38 m², das andere ergänzt sie und bekommt 42 m². Was stimmt?",
-    "Mindestens eines hat sich verrechnet, denn beide Wege führen auf dieselbe Zahl.",
-    [("Es können beide recht haben, denn Ergänzen ergibt immer etwas mehr.", "Gedacht, beim Ergänzen bleibe ein Rest; das dazugedachte Stück wird aber wieder abgezogen", None),
-     ("Das zweite hat recht, denn Ergänzen ist der genauere Weg.", "Gedacht, ein Weg sei genauer; beide sind gleich genau", None),
-     ("Das erste hat recht, denn Zerlegen ist der richtige Weg.", "Gedacht, nur ein Weg sei erlaubt; beide sind erlaubt", None)],
+    "Mindestens eines hat sich verrechnet, denn die Fläche hängt nicht vom Rechenweg ab.",
+    [("Es können beide recht haben, denn Ergänzen zählt das dazugedachte Stück mit.", "Vergessen, dass das dazugedachte Stück am Ende wieder abgezogen wird", None),
+     ("Die Fläche liegt dazwischen, denn man muss beide Ergebnisse mitteln.", "Gedacht, aus zwei Ergebnissen werde der Mittelwert genommen; richtig ist genau eine Fläche", None),
+     ("Das zweite hat recht, denn beim Zerlegen zählt man leicht ein Stück nicht mit.", "Einen möglichen Fehler für sicher gehalten; auch beim Ergänzen kann man sich verrechnen", None)],
     "Zerlegen zählt die Teile zusammen, Ergänzen nimmt ein Rechteck und zieht das fehlende Stück wieder ab. Beide berechnen dieselbe Fläche. "
     "Kommen zwei verschiedene Zahlen heraus, hat sich mindestens eines der Kinder verrechnet.",
     True), regel=RE, lehrplan=LP, idee="beide_wege_gleich", bauplan="a", schema=False, alt=None,
@@ -160,15 +160,15 @@ neu(T, "zerlegen", "sicherung", "begruenden", W(
 # ═════════ verstehen ═════════
 neu(T, "verstehen", "test", "begruenden", W(
     "Aussage: „Rechtecke mit gleichem Umfang haben auch denselben Flächeninhalt.“ Bei welchem Paar von Rechtecken ist der Umfang gleich, der Flächeninhalt aber verschieden?",
-    "4 cm × 4 cm und 6 cm × 2 cm",
-    [("4 cm × 3 cm und 6 cm × 2 cm", "Hier ist der Flächeninhalt gleich (12 cm²), aber der Umfang verschieden (14 cm und 16 cm)", 4 * 3 == 6 * 2 and 2 * (4 + 3) != 2 * (6 + 2)),
-     ("5 cm × 2 cm und 10 cm × 1 cm", "Hier ist der Flächeninhalt gleich (10 cm²), der Umfang verschieden (14 cm und 22 cm)", 5 * 2 == 10 * 1 and 2 * (5 + 2) != 2 * (10 + 1)),
-     ("5 cm × 2 cm und 2 cm × 5 cm", "Das ist zweimal dasselbe Rechteck, nur gedreht; Umfang und Fläche sind gleich", None)],
-    "4 cm × 4 cm: Umfang 16 cm, Fläche 16 cm². 6 cm × 2 cm: Umfang 16 cm, Fläche 12 cm². Gleicher Umfang, verschiedene Fläche. "
+    "5 cm × 4 cm und 8 cm × 1 cm",
+    [("6 cm × 2 cm und 4 cm × 3 cm", "Hier ist der Flächeninhalt gleich (12 cm²), aber der Umfang verschieden (16 cm und 14 cm)", 6 * 2 == 4 * 3 and 2 * (6 + 2) != 2 * (4 + 3)),
+     ("5 cm × 4 cm und 10 cm × 2 cm", "Hier ist der Flächeninhalt gleich (20 cm²), der Umfang verschieden (18 cm und 24 cm)", 5 * 4 == 10 * 2 and 2 * (5 + 4) != 2 * (10 + 2)),
+     ("6 cm × 2 cm und 2 cm × 6 cm", "Das ist zweimal dasselbe Rechteck, nur gedreht; Umfang und Fläche sind gleich", None)],
+    "5 cm × 4 cm: Umfang 18 cm, Fläche 20 cm². 8 cm × 1 cm: Umfang 18 cm, Fläche 8 cm². Gleicher Umfang, verschiedene Fläche. "
     "Bei den anderen Paaren ist entweder der Umfang verschieden oder beides gleich.",
-    2 * (4 + 4) == 2 * (6 + 2) and 4 * 4 != 6 * 2), regel=RE, lehrplan=LP, idee="umfang_gleich_flaeche_nicht", bauplan="f", schema=False, alt=None,
-    bestand="rollend-3 „Zwei Rechtecke haben beide den Umfang 20 cm …“; rollend-3 „Nenne zwei Rechtecke … mit gleicher Fläche, aber verschiedenem Umfang“",
-    unterschied="Dort wird gerechnet oder ein Beispiel genannt; hier aus vier Paaren das eine gewählt, bei dem die Bedingung (gleicher Umfang) erfüllt ist und die Folgerung (gleiche Fläche) nicht; zwei Ablenker vertauschen Umfang und Fläche. Warum kein Schema: Für jedes Paar sind beide Größen zu prüfen und zu trennen.")
+    2 * (5 + 4) == 2 * (8 + 1) and 5 * 4 != 8 * 1), regel=RE, lehrplan=LP, idee="umfang_gleich_flaeche_nicht", bauplan="f", schema=False, alt=None,
+    bestand="rollend-3 „Zwei Rechtecke haben beide den Umfang 20 cm …“; Erklärung verstehen (zwei Gärten mit 16 m Zaun)",
+    unterschied="Dort wird gerechnet, ein Beispiel genannt oder das Beispiel der Karte (Umfang 16) gezeigt; hier aus vier Paaren mit neuen Zahlen das eine gewählt, bei dem die Bedingung (gleicher Umfang) erfüllt ist und die Folgerung (gleiche Fläche) nicht; zwei Ablenker vertauschen Umfang und Fläche. Warum kein Schema: Für jedes Paar sind beide Größen zu prüfen und zu trennen.")
 neu(T, "verstehen", "korrektur", "umkehr", Z(
     "Ein Rechteck ist 5 m lang und 3 m breit. Länge und Breite werden verdoppelt. Ein Kind sagt: „Dann wird auch die Fläche doppelt so groß.“ Wie viele m² hat das neue Rechteck wirklich?",
     60, "10 * 6", lambda: (2 * 5) * (2 * 3),
@@ -190,7 +190,7 @@ neu(T, "verstehen", "korrektur", "darstellung", Z(
     bestand="themen sachaufgaben (Fehlerbild) „Für den Zaun 12 · 7 = 84 rechnen ist falsch“",
     unterschied="Dort als Merksatz einer anderen Etappe; hier mit vorgegebenem Fehlweg und dem zweiten Fehlbild „halber Umfang“. Warum kein Schema: Man muss die Größe (Rand oder Fläche) selbst wählen.")
 neu(T, "verstehen", "sicherung", "mehrschritt", Z(
-    "Ein Rechteck ist 7 cm lang und 3 cm breit. Ein zweites Rechteck hat denselben Umfang und ist 6 cm lang. Wie viele Zentimeter ist es breit?",
+    "Ein Rechteck ist 7 cm lang und 3 cm breit. Ein zweites Rechteck hat denselben Umfang und ist 6 cm lang. Berechne zuerst den Umfang des ersten Rechtecks. Wie viele Zentimeter ist das zweite breit?",
     4, "(2 * 7 + 2 * 3) // 2 - 6", lambda: next(b for b in range(1, 20) if 2 * (6 + b) == 2 * (7 + 3)),
     "Umfang des ersten Rechtecks: 2 · 7 + 2 · 3 = 20 cm. Das zweite hat auch 20 cm, also Länge und Breite zusammen 10 cm. "
     "10 − 6 = 4 cm. Probe: 2 · 6 + 2 · 4 = 20.",
@@ -200,7 +200,7 @@ neu(T, "verstehen", "sicherung", "mehrschritt", Z(
     bestand="rollend-12 „Ein Quadrat und ein Rechteck haben denselben Flächeninhalt von 36 cm² …“",
     unterschied="Ähnliche Bauart (eine Größe gleich, eine Seite gesucht), hier mit dem Umfang. Weil der Weg über den Umfang direkt ist, zähle ich sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "verstehen", "sicherung", "parameter", Z(
-    "Ein Rechteck hat den Umfang 20 cm. Länge und Breite sind ganze Zentimeter. Wie viele cm² hat das Rechteck mit dem größten Flächeninhalt?",
+    "Ein Rechteck hat den Umfang 20 cm. Länge und Breite sind ganze Zentimeter; auch ein Quadrat zählt hier als Rechteck. Wie viele cm² hat das Rechteck mit dem größten Flächeninhalt?",
     25, "5 * 5", lambda: max(l * (10 - l) for l in range(1, 10)),
     "Länge und Breite ergeben zusammen 10 cm. Möglich sind 9 × 1 (9 cm²), 8 × 2 (16 cm²), 7 × 3 (21 cm²), 6 × 4 (24 cm²) und 5 × 5 (25 cm²). "
     "Am größten ist das Quadrat mit 25 cm². Gleicher Umfang heißt also nicht gleiche Fläche.",

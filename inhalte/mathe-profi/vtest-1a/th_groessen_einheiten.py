@@ -77,7 +77,7 @@ neu(T, "zeit", "korrektur", "umkehr", Z(
     bestand="themen zeit (Fehlerbild) „Uhrzeiten wie normale Zahlen abziehen: 2 015 − 1 840 = 175“; rollend-4 „Ein Zug fährt um 9:50 Uhr ab und kommt um 12:20 Uhr an …“",
     unterschied="Dort ist der Fehler erklärt oder ein Weg gefragt; hier ist der Fehlweg gegeben, und ein Fehlbild deutet das falsche Ergebnis weiter. Warum kein Schema: Der Fehlweg lenkt ab, die volle Stunde muss man selbst einsetzen.")
 neu(T, "zeit", "korrektur", "darstellung", W(
-    "Bis zum Abflug um 13:05 Uhr sind es noch 2 h 40 min. Wie spät ist es jetzt?",
+    "Bis zum Abflug um 13:05 Uhr sind es noch 2 h 40 min. Wie spät ist es jetzt? Tipp: Rechne erst die 2 Stunden zurück, dann die 40 Minuten über die volle Stunde.",
     "10:25 Uhr",
     [("10:65 Uhr", "Uhrzeit wie eine Zahl gerechnet: 1 305 − 240 = 1 065; eine Stunde hat aber nur 60 Minuten", 1305 - 240 == 1065),
      ("11:25 Uhr", "Nur 1 h 40 min abgezogen statt 2 h 40 min", None),
@@ -108,11 +108,11 @@ neu(T, "zeit", "sicherung", "transfer", Z(
     unterschied="Dort eine Zeitspanne zwischen zwei Uhrzeiten; hier werden zwei Zeitspannen addiert (80 min über eine Stunde) und mit einer dritten verglichen. Warum kein Schema: Mehrere Schritte, kein Bestandsformat.")
 # ═════════ kommaschreibweise ═════════
 neu(T, "kommaschreibweise", "test", "rueckwaerts", Z(
-    "Ein Paket wiegt 3,08 kg. Wie viele Gramm fehlen bis 4 kg?",
+    "Ein Paket wiegt 3,080 kg. Wie viele Gramm fehlen bis 4 kg?",
     920, "4000 - 3080", lambda: 4000 - (3 * 1000 + 80),
-    "Bei kg und g gibt es drei Stellen hinter dem Komma: 3,08 kg = 3,080 kg = 3 kg 80 g = 3 080 g. "
+    "Bei kg und g gibt es drei Stellen hinter dem Komma: 3,080 kg = 3 kg 80 g = 3 080 g. "
     "4 kg = 4 000 g. Es fehlen 4 000 − 3 080 = 920 g.",
-    [(992, "Die Ziffern hinter dem Komma als Gramm ohne die dritte Stelle gelesen: 4 000 − 3 008", "4000 - 3008"),
+    [(200, "Die Ziffern hinter dem Komma als Zehntel gelesen, also 3 800 g: 4 000 − 3 800", "4000 - 3800"),
      (20, "Nur mit den Ziffern hinter dem Komma gerechnet: 100 − 80", "100 - 80")], einheit="g"),
     regel=SW, lehrplan=LP, idee="drei_stellen_bei_kg", bauplan="c", schema=False, alt=None,
     bestand="themen kommaschreibweise (Test) „Rechne um: 21,866 t = ? kg“; rollend-12 „Tim rechnet: 3,08 kg sind 3 kg 8 g …“",
@@ -201,7 +201,7 @@ neu(T, "massstab", "sicherung", "mehrschritt", Z(
     bestand="rollend-4 „Auf einer Karte 1 : 25 000 sind zwei Orte 6 cm voneinander entfernt …“",
     unterschied="Geübtes Verfahren mit anderen Zahlen. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "massstab", "sicherung", "begruenden", W(
-    "Karte A hat den Maßstab 1 : 10 000, Karte B den Maßstab 1 : 50 000. Derselbe Weg ist auf beiden Karten eingezeichnet. Auf welcher Karte ist er länger, und wievielmal so lang?",
+    "Karte A hat den Maßstab 1 : 10 000, Karte B den Maßstab 1 : 50 000. Derselbe Weg ist auf beiden Karten eingezeichnet. Überlege, wie viele cm draußen 1 cm auf jeder Karte sind. Auf welcher Karte ist der Weg länger, und wievielmal so lang?",
     "Auf A, und zwar 5-mal so lang.",
     [("Auf B, und zwar 5-mal so lang.", "Gedacht, die größere Zahl im Maßstab mache den Weg länger; sie verkleinert stärker", None),
      ("Auf A, und zwar 4-mal so lang.", "Den Unterschied der Maßstabszahlen genommen: (50 000 − 10 000) : 10 000", None),

@@ -456,7 +456,7 @@ wahl_genau("150", lambda o: gleichung(o) == loese(lambda x: x + 5 == 12))
 # zwei_schritte
 zahl("151", (loese(lambda x: 3 * x + 12 == 39) + 5) * 3)
 zahl("152", loese(lambda x: 3 * x + 6 == 36))
-x153 = loese(lambda x: x % 2 == 0 and x // 2 + 9 == 15)
+x153 = loese(lambda x: x % 2 == 0 and x // 2 + 9 == 17)
 def rueckweg(o):
     z = o.replace("−", "-")
     a_, b_ = [t.strip() for t in z.split(", dann")]

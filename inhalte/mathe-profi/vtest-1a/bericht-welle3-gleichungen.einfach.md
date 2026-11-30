@@ -36,21 +36,29 @@ Die Alternative waage, probe, aufstellen (`VRVVR`) ginge auch; zwei_schritte pr�
 
 | Kennung | Lernziel | Rolle | Schema | 1–17 | Blindlösung | offene Zweifel |
 |---|---|---|---|---|---|---|
-| VT1A-146 | waage | Test (St. 3) | nein | ok | ausstehend | – |
-| VT1A-147 | waage | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-148 | waage | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-149 | waage | Sicherung (St. 2) | nein | ok | ausstehend | – |
-| VT1A-150 | waage | Sicherung (St. 3) | nein | ok | ausstehend | – |
-| VT1A-151 | zwei_schritte | Test (St. 3) | nein | 13: 39 steht als Ergebnis von Kette A im Text, gefragt ist Kette B (42) | ausstehend | Anspruchsvoll: rückwärts und dann vorwärts in einer anderen Kette. |
-| VT1A-152 | zwei_schritte | Korrektur (St. 2) | nein | ok | ausstehend | – |
-| VT1A-153 | zwei_schritte | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-154 | zwei_schritte | Sicherung (St. 2) | nein | ok | ausstehend | – |
-| VT1A-155 | zwei_schritte | Sicherung (St. 3) | nein | ok | ausstehend | Nah am Bonus; der Vergleich zweier Rückwege ist neu. |
-| VT1A-156 | aufstellen | Test (St. 3) | nein | ok | ausstehend | – |
-| VT1A-157 | aufstellen | Korrektur (St. 2) | nein | 3: „Ihre Zahl heißt x.“ steht vor der Frage | ausstehend | – |
-| VT1A-158 | aufstellen | Korrektur (St. 2) | nein | 3: x wird im Text erklärt (Preis eines Hefts); Wortlaut geändert (Bestand „Welche Geschichte passt …“) | ausstehend | – |
-| VT1A-159 | aufstellen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | ausstehend | – |
-| VT1A-160 | aufstellen | Sicherung (St. 3) | nein | 10: kein Ablenker hat die Lösung 14 | ausstehend | – |
+| VT1A-146 | waage | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-147 | waage | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-148 | waage | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-149 | waage | Sicherung (St. 2) | nein | ok | bestanden | – |
+| VT1A-150 | waage | Sicherung (St. 3) | nein | ok | bestanden | – |
+| VT1A-151 | zwei_schritte | Test (St. 3) | nein | 13: 39 steht als Ergebnis von Kette A im Text, gefragt ist Kette B (42) | bestanden | Anspruchsvoll: rückwärts und dann vorwärts in einer anderen Kette. |
+| VT1A-152 | zwei_schritte | Korrektur (St. 2) | nein | ok | bestanden | – |
+| VT1A-153 | zwei_schritte | Korrektur (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden, danach geändert: Optionen neu gebaut (jede Option hat einen anderen ersten und zweiten Schritt, keine „Mitte“), Ergebnis 17 statt 15 | – |
+| VT1A-154 | zwei_schritte | Sicherung (St. 2) | nein | ok | bestanden | – |
+| VT1A-155 | zwei_schritte | Sicherung (St. 3) | nein | ok | bestanden | Nah am Bonus; der Vergleich zweier Rückwege ist neu. |
+| VT1A-156 | aufstellen | Test (St. 3) | nein | ok | bestanden | – |
+| VT1A-157 | aufstellen | Korrektur (St. 2) | nein | 3: „Ihre Zahl heißt x.“ steht vor der Frage | bestanden | – |
+| VT1A-158 | aufstellen | Korrektur (St. 2) | nein | 3: x wird im Text erklärt (Preis eines Hefts); Wortlaut geändert (Bestand „Welche Geschichte passt …“) | bestanden, danach geändert: Optionen gleich lang und alle im Stil der Karte; die richtige ist nicht mehr die längste | – |
+| VT1A-159 | aufstellen | Sicherung (St. 2) | ja | 17: die eine Schema-Aufgabe | bestanden | – |
+| VT1A-160 | aufstellen | Sicherung (St. 3) | nein | 10: kein Ablenker hat die Lösung 14 | bestanden | – |
+
+## Blindlösung
+
+Durchgeführt vom Auftraggeber (aus den JSON erzeugte Blind-Dateien). Alle Antworten stimmen mit dem Soll überein, keine Aufgabe ist als zu schwer gemeldet. Geändert nach der Blindlösung: siehe Spalte „Blindlösung“.
+
+Prüfung von Passung und Transfer (Bitte des Auftraggebers):
+
+- VT1A-146: Test: Dosen auf beiden Seiten wegnehmen ist die Entscheidung der Etappe („auf beiden Seiten dasselbe“) mit einem anderen Gegenstand; mit Kartenmitteln lösbar, bleibt.
 
 ## Prüfläufe
 

@@ -252,24 +252,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "B braucht mehr Quadrate, denn B hat die größte Länge.",
+     "antwort": "B braucht mehr Quadrate, denn 8 Quadrate pro Reihe sind mehr als 6.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nur auf die Länge geschaut; B hat dafür weniger Reihen"
     },
     {
      "index": 2,
-     "antwort": "A braucht mehr Quadrate, denn A hat mehr Reihen als B.",
+     "antwort": "A braucht mehr Quadrate, denn 4 Reihen sind mehr als 3 Reihen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nur auf die Zahl der Reihen geschaut; A hat dafür weniger Quadrate pro Reihe"
     },
     {
      "index": 3,
-     "antwort": "Man kann A und B nicht vergleichen, denn sie haben verschiedene Formen.",
+     "antwort": "A braucht weniger Quadrate, denn 6 plus 4 ist weniger als 8 plus 3.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, nur gleiche Formen ließen sich vergleichen; man kann die Quadrate zählen"
+     "beschreibung": "Länge und Breite addiert statt Reihen mal Quadrate pro Reihe"
     }
    ],
    "aufgabe": {
@@ -283,10 +283,10 @@
      "text": "Rechteck A ist 6 cm lang und 4 cm breit. Rechteck B ist 8 cm lang und 3 cm breit. Beide werden mit Einheitsquadraten von 1 cm Seitenlänge ausgelegt. Welche Aussage stimmt?"
     },
     "a": [
-     "B braucht mehr Quadrate, denn B hat die größte Länge.",
-     "A und B brauchen gleich viele, denn 4 Reihen zu 6 sind so viel wie 3 Reihen zu 8.",
-     "A braucht mehr Quadrate, denn A hat mehr Reihen als B.",
-     "Man kann A und B nicht vergleichen, denn sie haben verschiedene Formen."
+     "B braucht mehr Quadrate, denn 8 Quadrate pro Reihe sind mehr als 6.",
+     "A und B brauchen gleich viele Quadrate, denn 4 mal 6 ist so viel wie 3 mal 8.",
+     "A braucht mehr Quadrate, denn 4 Reihen sind mehr als 3 Reihen.",
+     "A braucht weniger Quadrate, denn 6 plus 4 ist weniger als 8 plus 3."
     ],
     "o": {
      "index": 1
@@ -496,7 +496,7 @@
     "g": "einkleidung",
     "y": "zahl",
     "f": {
-     "text": "Ein Feld ist 6 ha groß. Wie viele a sind das?"
+     "text": "Ein Feld ist 6 ha groß. Zur Erinnerung: ha heißt Hektar und a heißt Ar, beides sind Flächeneinheiten aus der Reihe km², ha, a, m². Wie viele a sind das?"
     },
     "o": {
      "wert": 600,
@@ -793,24 +793,24 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Es können beide recht haben, denn Ergänzen ergibt immer etwas mehr.",
+     "antwort": "Es können beide recht haben, denn Ergänzen zählt das dazugedachte Stück mit.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, beim Ergänzen bleibe ein Rest; das dazugedachte Stück wird aber wieder abgezogen"
+     "beschreibung": "Vergessen, dass das dazugedachte Stück am Ende wieder abgezogen wird"
     },
     {
      "index": 1,
-     "antwort": "Das zweite hat recht, denn Ergänzen ist der genauere Weg.",
+     "antwort": "Die Fläche liegt dazwischen, denn man muss beide Ergebnisse mitteln.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, ein Weg sei genauer; beide sind gleich genau"
+     "beschreibung": "Gedacht, aus zwei Ergebnissen werde der Mittelwert genommen; richtig ist genau eine Fläche"
     },
     {
      "index": 2,
-     "antwort": "Das erste hat recht, denn Zerlegen ist der richtige Weg.",
+     "antwort": "Das zweite hat recht, denn beim Zerlegen zählt man leicht ein Stück nicht mit.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, nur ein Weg sei erlaubt; beide sind erlaubt"
+     "beschreibung": "Einen möglichen Fehler für sicher gehalten; auch beim Ergänzen kann man sich verrechnen"
     }
    ],
    "aufgabe": {
@@ -824,10 +824,10 @@
      "text": "Zwei Kinder berechnen dieselbe L-Form. Das eine zerlegt sie und bekommt 38 m², das andere ergänzt sie und bekommt 42 m². Was stimmt?"
     },
     "a": [
-     "Es können beide recht haben, denn Ergänzen ergibt immer etwas mehr.",
-     "Das zweite hat recht, denn Ergänzen ist der genauere Weg.",
-     "Das erste hat recht, denn Zerlegen ist der richtige Weg.",
-     "Mindestens eines hat sich verrechnet, denn beide Wege führen auf dieselbe Zahl."
+     "Es können beide recht haben, denn Ergänzen zählt das dazugedachte Stück mit.",
+     "Die Fläche liegt dazwischen, denn man muss beide Ergebnisse mitteln.",
+     "Das zweite hat recht, denn beim Zerlegen zählt man leicht ein Stück nicht mit.",
+     "Mindestens eines hat sich verrechnet, denn die Fläche hängt nicht vom Rechenweg ab."
     ],
     "o": {
      "index": 3
@@ -850,27 +850,27 @@
    "bauplan": "f",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird gerechnet oder ein Beispiel genannt; hier aus vier Paaren das eine gewählt, bei dem die Bedingung (gleicher Umfang) erfüllt ist und die Folgerung (gleiche Fläche) nicht; zwei Ablenker vertauschen Umfang und Fläche. Warum kein Schema: Für jedes Paar sind beide Größen zu prüfen und zu trennen.",
+   "abgrenzung": "Dort wird gerechnet, ein Beispiel genannt oder das Beispiel der Karte (Umfang 16) gezeigt; hier aus vier Paaren mit neuen Zahlen das eine gewählt, bei dem die Bedingung (gleicher Umfang) erfüllt ist und die Folgerung (gleiche Fläche) nicht; zwei Ablenker vertauschen Umfang und Fläche. Warum kein Schema: Für jedes Paar sind beide Größen zu prüfen und zu trennen.",
    "regel": "id.flaeche_raum.aus_dem_rechteck",
    "regel_name": "Aus dem Rechteck",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "4 cm × 3 cm und 6 cm × 2 cm",
+     "antwort": "6 cm × 2 cm und 4 cm × 3 cm",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Hier ist der Flächeninhalt gleich (12 cm²), aber der Umfang verschieden (14 cm und 16 cm)"
+     "beschreibung": "Hier ist der Flächeninhalt gleich (12 cm²), aber der Umfang verschieden (16 cm und 14 cm)"
     },
     {
      "index": 1,
-     "antwort": "5 cm × 2 cm und 10 cm × 1 cm",
+     "antwort": "5 cm × 4 cm und 10 cm × 2 cm",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Hier ist der Flächeninhalt gleich (10 cm²), der Umfang verschieden (14 cm und 22 cm)"
+     "beschreibung": "Hier ist der Flächeninhalt gleich (20 cm²), der Umfang verschieden (18 cm und 24 cm)"
     },
     {
      "index": 2,
-     "antwort": "5 cm × 2 cm und 2 cm × 5 cm",
+     "antwort": "6 cm × 2 cm und 2 cm × 6 cm",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Das ist zweimal dasselbe Rechteck, nur gedreht; Umfang und Fläche sind gleich"
@@ -888,15 +888,15 @@
      "text": "Aussage: „Rechtecke mit gleichem Umfang haben auch denselben Flächeninhalt.“ Bei welchem Paar von Rechtecken ist der Umfang gleich, der Flächeninhalt aber verschieden?"
     },
     "a": [
-     "4 cm × 3 cm und 6 cm × 2 cm",
-     "5 cm × 2 cm und 10 cm × 1 cm",
-     "5 cm × 2 cm und 2 cm × 5 cm",
-     "4 cm × 4 cm und 6 cm × 2 cm"
+     "6 cm × 2 cm und 4 cm × 3 cm",
+     "5 cm × 4 cm und 10 cm × 2 cm",
+     "6 cm × 2 cm und 2 cm × 6 cm",
+     "5 cm × 4 cm und 8 cm × 1 cm"
     ],
     "o": {
      "index": 3
     },
-    "w": "4 cm × 4 cm: Umfang 16 cm, Fläche 16 cm². 6 cm × 2 cm: Umfang 16 cm, Fläche 12 cm². Gleicher Umfang, verschiedene Fläche. Bei den anderen Paaren ist entweder der Umfang verschieden oder beides gleich."
+    "w": "5 cm × 4 cm: Umfang 18 cm, Fläche 20 cm². 8 cm × 1 cm: Umfang 18 cm, Fläche 8 cm². Gleicher Umfang, verschiedene Fläche. Bei den anderen Paaren ist entweder der Umfang verschieden oder beides gleich."
    }
   },
   {
@@ -1048,7 +1048,7 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Ein Rechteck ist 7 cm lang und 3 cm breit. Ein zweites Rechteck hat denselben Umfang und ist 6 cm lang. Wie viele Zentimeter ist es breit?"
+     "text": "Ein Rechteck ist 7 cm lang und 3 cm breit. Ein zweites Rechteck hat denselben Umfang und ist 6 cm lang. Berechne zuerst den Umfang des ersten Rechtecks. Wie viele Zentimeter ist das zweite breit?"
     },
     "o": {
      "wert": 4,
@@ -1101,7 +1101,7 @@
     "g": "parameter",
     "y": "zahl",
     "f": {
-     "text": "Ein Rechteck hat den Umfang 20 cm. Länge und Breite sind ganze Zentimeter. Wie viele cm² hat das Rechteck mit dem größten Flächeninhalt?"
+     "text": "Ein Rechteck hat den Umfang 20 cm. Länge und Breite sind ganze Zentimeter; auch ein Quadrat zählt hier als Rechteck. Wie viele cm² hat das Rechteck mit dem größten Flächeninhalt?"
     },
     "o": {
      "wert": 25,

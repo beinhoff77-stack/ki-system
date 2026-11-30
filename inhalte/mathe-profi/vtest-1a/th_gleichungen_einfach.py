@@ -79,14 +79,14 @@ neu(T, "zwei_schritte", "korrektur", "umkehr", Z(
     bestand="themen zwei_schritte (Fehlerbild) „Bei 2 · x + 6 = 20 erst teilen: 10 − 6 = 4“; rollend-2 „Jemand löst 5 · x − 3 = 32 so: Schritt 1: 32 : 5 …“",
     unterschied="Gleiche Fehlvorstellung wie im Bestand, hier mit vorgegebenem Fehlweg und der Frage nach der richtigen Lösung; das Fehlbild „+ 6 statt − 6“ trennt eine zweite Verwechslung. Warum kein Schema: Der Fehlweg lenkt ab, man muss die Reihenfolge selbst richtigstellen.")
 neu(T, "zwei_schritte", "korrektur", "darstellung", W(
-    "Eine Rechenkette: Start x, dann geteilt durch 2, dann plus 9, Ergebnis 15. Welcher Rückweg findet x?",
-    "15 − 9, dann · 2",
-    [("15 : 2, dann − 9", "Mit dem ersten Schritt angefangen statt mit dem letzten", None),
-     ("15 − 9, dann : 2", "Die Reihenfolge stimmt, aber „geteilt“ wurde nicht umgekehrt", None),
-     ("15 + 9, dann · 2", "Das Plus nicht umgekehrt", None)],
-    "Den letzten Schritt zuerst umkehren: Aus plus 9 wird minus 9, 15 − 9 = 6. Dann den ersten: Aus geteilt durch 2 wird mal 2, 6 · 2 = 12. "
-    "Probe: 12 : 2 = 6, 6 + 9 = 15.",
-    (15 - 9) * 2 == 12 and 12 // 2 + 9 == 15), regel=GR, lehrplan=LP, idee="rueckweg_waehlen", bauplan="d", schema=True, alt=None,
+    "Eine Rechenkette: Start x, dann geteilt durch 2, dann plus 9, Ergebnis 17. Welcher Rückweg findet x?",
+    "17 − 9, dann · 2",
+    [("17 · 2, dann − 9", "Beide Schritte umgekehrt, aber in der Reihenfolge der Kette statt vom letzten aus", None),
+     ("17 + 9, dann : 2", "Die Reihenfolge rückwärts genommen, aber keinen Schritt umgekehrt", None),
+     ("17 : 2, dann + 9", "Die Kette einfach noch einmal vorwärts gerechnet", None)],
+    "Den letzten Schritt zuerst umkehren: Aus plus 9 wird minus 9, 17 − 9 = 8. Dann den ersten: Aus geteilt durch 2 wird mal 2, 8 · 2 = 16. "
+    "Probe: 16 : 2 = 8, 8 + 9 = 17.",
+    (17 - 9) * 2 == 16 and 16 // 2 + 9 == 17), regel=GR, lehrplan=LP, idee="rueckweg_waehlen", bauplan="d", schema=True, alt=None,
     bestand="themen zwei_schritte „Welcher Rechenweg löst x · 4 − 15 = 33?“",
     unterschied="Wie im Bestand wird ein Rückweg gewählt, hier mit „geteilt“ im ersten Schritt. Ich zähle sie als die eine Schema-Aufgabe des Lernziels.")
 neu(T, "zwei_schritte", "sicherung", "umkehr", W(
@@ -134,10 +134,10 @@ neu(T, "aufstellen", "korrektur", "darstellung", W(
     unterschied="Ähnliche Bauart wie der Bestand, aber in Alltagssprache („fünfmal nehmen“, „dann“) statt in Fachwörtern; die Ablenker trennen Reihenfolge, Vertauschen und „mal/plus“. Warum kein Schema: Die Übersetzung muss aus der Alltagssprache kommen.")
 neu(T, "aufstellen", "korrektur", "umkehr", W(
     "Zu einer Einkaufsgeschichte gehört die Gleichung 4 · x + 7 = 31. Dabei steht x für den Preis eines Hefts in Euro. Welche Geschichte ist es?",
-    "Vier gleich teure Hefte und ein Stift für 7 € kosten zusammen 31 €.",
-    [("Vier gleich teure Hefte kosten zusammen 7 € mehr als 31 €.", "Das „+ 7“ auf die falsche Seite gestellt", None),
-     ("Ein Heft kostet 4 €, und sieben Hefte kosten zusammen 31 €.", "Die 4 als Preis und die 7 als Anzahl gelesen", None),
-     ("Sieben Stifte und vier gleich teure Hefte kosten zusammen 31 €.", "Die 7 als Anzahl der Stifte gelesen statt als Preis", None)],
+    "Vier gleich teure Hefte und ein Stift für 7 € kosten 31 €.",
+    [("Ein Stift und vier Hefte für je 7 € kosten zusammen 31 €.", "Die 7 € als Preis eines Hefts gelesen; gesucht wäre dann der Stift, nicht x", None),
+     ("Sieben gleich teure Hefte und vier Stifte kosten 31 €.", "Die 4 und die 7 als Anzahlen gelesen und vertauscht", None),
+     ("Vier gleich teure Hefte kosten zusammen 7 € mehr als 31 €.", "Das „+ 7“ auf die falsche Seite gestellt", None)],
     "4 · x heißt: vier gleiche Dinge, jedes kostet x. „+ 7“ kommt ein Ding für 7 € dazu, „= 31“ heißt zusammen 31 €. "
     "Das passt zu vier Heften und einem Stift für 7 €.",
     True), form="umkehren", regel=GR, lehrplan=LP, idee="gleichung_in_text", bauplan="c", schema=False, alt=None,

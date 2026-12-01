@@ -10,7 +10,7 @@ select p.oid::regprocedure as funktion, md5(p.prosrc) as md5, length(p.prosrc) a
                  to_regprocedure('schule.ziel_rechnen(bigint)'), to_regprocedure('schule.ziel_abruf(bigint)'),
                  to_regprocedure('api.schule_ziel_setzen(text, jsonb)'), to_regprocedure('api.schule_ziel_lesen(text, jsonb)'),
                  to_regprocedure('api.schule_ziel_abloesen(text, jsonb)'), to_regprocedure('api.schule_ziel_vorschau(text, jsonb)'),
-                 to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)'), to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)'),
+                 to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)'), to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone)'),
                  to_regprocedure('schule.ziel_pflegen(bigint)'), to_regprocedure('api.schule_ziel_pflegen(text, jsonb)'),
                  to_regprocedure('schule.ziel_freie_tage(date, date, datemultirange)'), to_regprocedure('schule.ziel_nter_freier_tag(date, integer, datemultirange, date)'))
  order by 1;

@@ -384,6 +384,51 @@ def rechte(pg):
     print('Rechte und Eingaben bestanden: Vorschau = Speichern (neu, Änderung, schon erfüllt), erreichtes Ziel auch in der Vorschau nicht änderbar, nur Pausen -> keine_lerntage_mehr, Übersicht Kind-Sicht, Pflegen nur für sich; Kind kann nicht schreiben/lesen/ablösen/Vorschau, 17 fehlerhafte Eingaben abgewiesen, ein aktuelles Ziel je Kind (Index), Verlauf, Konto nur eingestellte Prognose, Übersicht beide, Ablösen')
 
 
+def zeitpunkt(pg):
+    """Gegenprüfung 1324 (1): Rechenzeitpunkt nach der Sperre (clock_timestamp), Ortsdatum daraus, stand_heute abgeleitet."""
+    h = dt.date.fromisoformat(text(pg, 'select schule.kind_heute(3);'))
+    setzen(pg, 'leiter', {'lernender_id': 3, 'zieldatum': (h + dt.timedelta(50)).isoformat(), 'bedingungen': [{'schulart': 'rs_by', 'klasse': 7, 'prozent': 100}]})
+    # umgekehrte Reihenfolge: T1 beginnt zuerst, pflegt aber nach T2 -> T1 legt mit späterem Zeitpunkt ab
+    f = Path(pg.dir) / 't1.sql'
+    f.write_text("begin;\nselect now();\nselect pg_sleep(2);\nselect schule.ziel_pflegen(3)->>'gerechnet_am';\nselect now()::text;\ncommit;\n", encoding='utf-8'); os.chmod(f, 0o644)
+    t1 = subprocess.Popen([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '-t', '-A', '-v', 'ON_ERROR_STOP=1', '-f', str(f)],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    time.sleep(0.7)
+    g2 = j(pg, 'select schule.ziel_pflegen(3);')['gerechnet_am']
+    out, err = t1.communicate(timeout=30)
+    assert t1.returncode == 0, err
+    zeilen = [z for z in out.split('\n') if z.strip()]
+    t1_start, g1 = zeilen[0], zeilen[1]
+    ts = lambda x: dt.datetime.fromisoformat(x.replace(' ', 'T').replace('+00', '+00:00') if x.endswith('+00') else x)  # noqa: E731
+    assert ts(g1) > ts(g2) > ts(t1_start), (t1_start, g2, g1)
+    assert ts(j(pg, 'select schule.ziel_abruf(3);')['gerechnet_am']) == ts(g1), 'zuletzt gepflegt = spätester Zeitpunkt'
+    # zwei Pflegen in einer Transaktion: verschiedene Zeitpunkte
+    zz = [z for z in text(pg, "select schule.ziel_pflegen(3)->>'gerechnet_am';\nselect schule.ziel_pflegen(3)->>'gerechnet_am';").split('\n') if z.strip()]
+    assert len(zz) == 2 and ts(zz[1]) > ts(zz[0]), zz
+    # Ortsdatum aus dem Rechenzeitpunkt (Zeitzone des Kindes): 23:30 UTC ist in UTC+14 schon der nächste Tag
+    pg.sql("update schule.lernender set zeitzone = 'Pacific/Kiritimati' where id = 3;")
+    z = text(pg, "select schule.ziel_rechnen_aus(3, z, null, '2026-12-01 23:30+00')->>'stand_tag' from schule.ziel z where lernender_id = 3 and status <> 'abgeloest';")
+    pg.sql("update schule.lernender set zeitzone = 'Etc/GMT+12' where id = 3;")
+    z2 = text(pg, "select schule.ziel_rechnen_aus(3, z, null, '2026-12-01 23:30+00')->>'stand_tag' from schule.ziel z where lernender_id = 3 and status <> 'abgeloest';")
+    pg.sql("update schule.lernender set zeitzone = 'Europe/Berlin' where id = 3;")
+    assert z == '2026-12-02' and z2 == '2026-12-01', (z, z2)
+    r = j(pg, "select schule.ziel_rechnen_aus(3, z, null, now() + interval '1 day') from schule.ziel z where lernender_id = 3 and status <> 'abgeloest';")
+    assert r['heute'] == r['stand_tag'] == (h + dt.timedelta(1)).isoformat()
+    # Stand von gestern: stand_heute false (nur Kalendertag)
+    pg.sql("update schule.ziel_cache set stand_tag = stand_tag - 1 where lernender_id = 3;")
+    a = j(pg, 'select schule.ziel_abruf(3);')
+    assert a['stand_heute'] is False and j(pg, 'select schule.ziel_pflegen(3);')['stand_heute'] is True
+    # Datumsgrenzen für die Maske
+    rl = j(pg, "select api.schule_ziel_lesen('leiter', '{\"lernender_id\": 3}');")
+    rv = j(pg, "select api.schule_ziel_vorschau('leiter', " + E.sq(json.dumps({'lernender_id': 3, 'zieldatum': (h + dt.timedelta(9)).isoformat(),
+            'bedingungen': [{'schulart': 'rs_by', 'klasse': 7, 'prozent': 50}]})) + "::jsonb);")
+    for x in (rl, rv):
+        assert x['heute'] == h.isoformat() and x['spaetestes_zieldatum'] == text(pg, f"select ('{h}'::date + interval '5 years')::date;")
+    setzen(pg, 'leiter', {'lernender_id': 3, 'ziel_id': a['ziel_id'], 'zieldatum': rl['spaetestes_zieldatum']})        # Grenze selbst ist erlaubt
+    print('Zeitpunkt bestanden: umgekehrte Start-/Pflegereihenfolge (späterer Zeitpunkt gewinnt), zwei Pflegen in einer Transaktion verschieden, '
+          'Ortsdatum aus Rechenzeitpunkt und Zeitzone (UTC+14 / UTC−12), stand_heute abgeleitet, heute/spaetestes_zieldatum in Lesen und Vorschau')
+
+
 def fall_a(pg):
     """Gegenprüfung 1322 (A): eine Berichtigung der Aufgabenzuordnung (aufgabe.variante_gruppe) ändert karte_sicher -> thema_stufe komplett ->
     Prozent und Erreichen. Ohne Fingerabdruck: der Abruf zeigt den gepflegten Stand (mit gerechnet_am), die nächste Pflege das neue Ergebnis."""
@@ -590,6 +635,7 @@ def teil2(probe, einsp):
         rechte(pg)
         nur_lesen(pg)
         parallel(pg)
+        zeitpunkt(pg)
         fall_a(pg)
         berichtigung(pg)
         laufzeit(pg)

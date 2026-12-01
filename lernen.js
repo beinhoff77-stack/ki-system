@@ -2414,7 +2414,7 @@ function lernSjKarte(d) {
   return el('section', { class: 'lr-karte-box lr-sj-karte', 'aria-label': 'Mein Schuljahr' },
     el('p', { class: 'lr-ueber' }, `MEIN SCHULJAHR · ${String(LERN_SCHULART[sa] || sa).toUpperCase()}`),
     vor ? balken(vor, geschafft(vor) ? `✓ ${klName(vor)} geschafft` : `${klName(vor)}: noch ${Number(vor.fluege?.offen) || 0} Flüge · ${Number(vor.etappen?.offen) || 0} Etappen`) : null,
-    el('div', { class: 'lr-sj-haupt' }, el('span', { class: 'lr-sj-ring' }, ring(pz, true), el('b', {}, lernPzText(lernSjHaupt(d)?.pz ?? null))), // App-18: ohne Pflicht-Etappen „–“
+    el('div', { class: 'lr-sj-haupt' }, el('span', { class: 'lr-sj-ring', role: 'img', 'aria-label': (lernSjHaupt(d)?.pz ?? null) === null ? 'keine Pflicht-Etappen' : `${lernSjHaupt(d).pz} Prozent` }, ring(pz, true), el('b', { 'aria-hidden': 'true' }, lernPzText(lernSjHaupt(d)?.pz ?? null))), // 1308: eigener Vorlesetext des Hauptrings // App-18: ohne Pflicht-Etappen „–“
       el('div', { class: 'lr-sj-text' }, el('b', { class: 'lr-sj-kl' }, fertig ? `${klName(h)} geschafft!` : klName(h)),
         el('p', {}, `Schon geschafft: ${Number(fl.fertig) || 0} von ${Number(fl.gesamt) || 0} Flügen · ${Number(et.gelandet) || 0} von ${Number(et.gesamt) || 0} Etappen`),
         fertig ? null : el('p', {}, 'Noch ', el('b', {}, `${Number(fl.offen) || 0} Flüge`), ' und ', el('b', {}, `${Number(et.offen) || 0} Etappen`), ` bis ${klName(h)} geschafft`))),
@@ -4935,7 +4935,9 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
     const naechsteKarte = etappen.slice(e.nr).find((x) => !x.fertig && x.aufgaben.length) || etappen.find((x) => x !== e && !x.fertig && x.aufgaben.length);
     // NB-App: wieder offene Etappe (schule_konto.nachbessern) – Leiste über der Bordkarte, Folge x von 3; bei 3 in Folge „Sitzt wieder!“ statt der Landung
     const nbFertig = () => { // Bestätigung (kurz, ohne Extra-Sterne): drei Haken, „Sitzt wieder!“, weiter zur nächsten Nachbessern-Etappe bzw. zum nächsten Flug
-      const rest = (ctx.konto?.nachbessern || []).filter((x) => x !== nbE); if (ctx.konto) ctx.konto.nachbessern = rest; lernVergessen(ctx.kind);
+      // Gegenprüfung 1308/P1: über Einheit UND Lernziel entfernen, nicht über die Objekt-Identität – nach einem Neuladen des Kontos (N5) ist die Liste neu
+      const istDiese = (x) => Number(x.einheit_id) === Number(nbE.einheit_id) && x.lernziel === nbE.lernziel;
+      const rest = (ctx.konto?.nachbessern || []).filter((x) => !istDiese(x)); if (ctx.konto) ctx.konto.nachbessern = rest; lernVergessen(ctx.kind);
       const nf = ctx.u ? lernNamenSetzen(lernReiseDaten(ctx.u, ctx.kind))?.naechste : null;
       const knopf = rest.length ? lernGrossKnopf(`Weiter nachbessern: ${rest[0].etappe || rest[0].titel}`, null, { href: lernNbZiel(ctx.kind, rest[0]), onclick: () => lernAbschlussZu() })
         : lernSchrittKnopf(ctx.kind, { vorher: nf ? { text: `Weiter in ${nf.stadt || nf.ort_titel || nf.titel}`, klein: null, ziel: lernUebenZiel(ctx.kind, nf) } : { text: 'Weiter', klein: null, ziel: `#/reise/${ctx.kind}` } }); // WK 2 (A2): Schritt 1–5

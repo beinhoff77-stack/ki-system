@@ -24,18 +24,25 @@ Setzt ZD-S1 Fassung 7 voraus.
 |---|---|
 | `start_tag` | Tag des Setzens bzw. des ausdrücklichen Neubeginns (Zone des Kindes) |
 | `seit_start` `{lerntage, landungen, tage_ohne_pause}` | Lerntage, eigene Landungen und Tage ohne Pause von `start_tag` bis heute |
-| `soll_ist.start_offen` | offene Etappen beim Start (bei der ersten Pflege festgehalten) |
-| `soll_ist.soll_bis_heute` | Etappen, die bei gleichmäßigem Tempo bis gestern hätten wegfallen sollen: `start_offen` × (Tage ohne Pause von Start bis gestern) ÷ (Tage ohne Pause von Start bis Zieldatum) |
+| `soll_ist.basis_tag` | Tag, ab dem Soll/Ist läuft: Tag, an dem `start_offen` festgehalten wurde – beim Setzen = Starttag; neu bei `neu_zaehlen` oder geänderten Bedingungen; bei den vorhandenen Zielen = Tag des Einspielens |
+| `soll_ist.start_offen` | offene Etappen am `basis_tag` |
+| `soll_ist.soll_bis_heute` | Etappen, die bei gleichmäßigem Tempo bis gestern hätten wegfallen sollen: `start_offen` × (Tage ohne Pause von `basis_tag` bis gestern) ÷ (Tage ohne Pause von `basis_tag` bis Zieldatum) |
 | `soll_ist.ist_bis_heute` | tatsächlich weggefallene offene Etappen (`start_offen` − `offene_etappen`) |
 | `soll_ist.differenz` | Ist − Soll; > 0 = vor dem Plan |
 | `soll_ist.tage_ohne_pause_gesamt`, `tage_ohne_pause_vergangen` | die beiden Tageszahlen der Rechnung |
 
 **Neue Lage:** `lage = 'gestartet'` mit `grund = 'seit_start_zu_wenig'`.
-- Bedingung: Seit dem Start gibt es weniger als `mindest_lerntage` Lerntage, oder bei Tempo je Woche weniger als 7 Tage ohne Pause.
+- Bedingung (geprüft über die GESAMTE Zeit seit dem Start, nicht im rollenden Fenster):
+  - am lokalen Starttag immer, unabhängig von Mindestzahl und Landungen;
+  - sonst, solange seit dem Start weniger als `mindest_lerntage` Lerntage liegen oder bei Tempo je Woche weniger als 7 Tage ohne Pause.
+- Der gespeicherte `start_tag` wird unverändert ausgegeben. Liegt er nach dem heutigen Ortsdatum (Zeitzone nach Westen gewechselt), ist die Zeit seit dem Start leer und die Lage neutral.
 - Dann gibt es kein `prognose_datum` und kein `tage_abstand`. Geliefert werden `zieldatum`, `offene_etappen`, `verbleibende_lerntage`, `noetig_je_lerntag`, `seit_start` und `soll_ist`.
 - Anzeige z. B.: „Ziel gestartet am … – nötig 1,6 Etappen je Lerntag“. Neutral, nicht als „hinterher“.
 - `grund = 'noch_kein_lerntag'` gibt es nicht mehr (fällt unter `gestartet`).
-- `hinterher` bleibt bei `keine_lerntage_mehr` (Zieldatum vorbei oder nur Pausen) und bei `keine_landung` (genug Grundlage seit dem Start, aber keine eigene Landung).
+- `hinterher` ohne Prognose bleibt bei:
+  - `keine_lerntage_mehr` (Zieldatum vorbei oder nur Pausen);
+  - `keine_landung` (Startphase vorbei, seit dem Start keine eigene Landung);
+  - neu: `keine_landung_im_fenster` (Startphase vorbei, seit dem Start gelandet, aber im aktuellen Tempo-Fenster nicht).
 
 **Tempo** (beide Arten) nur ab `start_tag`:
 - `lerntag`: die letzten n Lerntage, nur solche ab Start.
@@ -54,6 +61,10 @@ Setzt ZD-S1 Fassung 7 voraus.
 - Dazu `neu_gezaehlt`.
 
 **Lesen:** `verlauf[]` enthält `start_tag` und `start_offen`.
+
+**Soll/Ist bei geänderten Bedingungen:** Ändert der Leiter die Bedingungen (ohne `neu_zaehlen`), bleibt der Starttag für das Tempo. Die Soll/Ist-Basis (`start_offen`, `basis_tag`) wird aber neu festgehalten, damit die Differenz nicht aus dem geänderten Umfang stammt. Ändern nur des Zieldatums lässt die Basis stehen.
+
+**Zweitlauf des Pakets:** Funktionen und Spalten unverändert, keine Ziele neu gepflegt.
 
 **Vorhandene Ziele beim Einspielen:**
 - `start_tag` = Tag von `am` (Setzen) in der Zone des Kindes.

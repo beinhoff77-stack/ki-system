@@ -407,12 +407,12 @@ def zeitpunkt(pg):
     assert len(zz) == 2 and ts(zz[1]) > ts(zz[0]), zz
     # Ortsdatum aus dem Rechenzeitpunkt (Zeitzone des Kindes): 23:30 UTC ist in UTC+14 schon der nächste Tag
     pg.sql("update schule.lernender set zeitzone = 'Pacific/Kiritimati' where id = 3;")
-    z = text(pg, "select schule.ziel_rechnen_aus(3, z, null, '2026-12-01 23:30+00')->>'stand_tag' from schule.ziel z where lernender_id = 3 and status <> 'abgeloest';")
+    z = text(pg, "select schule.ziel_rechnen_aus(3, z, null, '2026-12-01 23:30+00', l.zeitzone)->>'stand_tag' from schule.ziel z join schule.lernender l on l.id = z.lernender_id where lernender_id = 3 and status <> 'abgeloest';")
     pg.sql("update schule.lernender set zeitzone = 'Etc/GMT+12' where id = 3;")
-    z2 = text(pg, "select schule.ziel_rechnen_aus(3, z, null, '2026-12-01 23:30+00')->>'stand_tag' from schule.ziel z where lernender_id = 3 and status <> 'abgeloest';")
+    z2 = text(pg, "select schule.ziel_rechnen_aus(3, z, null, '2026-12-01 23:30+00', l.zeitzone)->>'stand_tag' from schule.ziel z join schule.lernender l on l.id = z.lernender_id where lernender_id = 3 and status <> 'abgeloest';")
     pg.sql("update schule.lernender set zeitzone = 'Europe/Berlin' where id = 3;")
     assert z == '2026-12-02' and z2 == '2026-12-01', (z, z2)
-    r = j(pg, "select schule.ziel_rechnen_aus(3, z, null, now() + interval '1 day') from schule.ziel z where lernender_id = 3 and status <> 'abgeloest';")
+    r = j(pg, "select schule.ziel_rechnen_aus(3, z, null, now() + interval '1 day', 'Europe/Berlin') from schule.ziel z where lernender_id = 3 and status <> 'abgeloest';")
     assert r['heute'] == r['stand_tag'] == (h + dt.timedelta(1)).isoformat()
     # Stand von gestern: stand_heute false (nur Kalendertag)
     pg.sql("update schule.ziel_cache set stand_tag = stand_tag - 1 where lernender_id = 3;")
@@ -427,6 +427,93 @@ def zeitpunkt(pg):
     setzen(pg, 'leiter', {'lernender_id': 3, 'ziel_id': a['ziel_id'], 'zieldatum': rl['spaetestes_zieldatum']})        # Grenze selbst ist erlaubt
     print('Zeitpunkt bestanden: umgekehrte Start-/Pflegereihenfolge (späterer Zeitpunkt gewinnt), zwei Pflegen in einer Transaktion verschieden, '
           'Ortsdatum aus Rechenzeitpunkt und Zeitzone (UTC+14 / UTC−12), stand_heute abgeleitet, heute/spaetestes_zieldatum in Lesen und Vorschau')
+
+
+def mitternacht(pg):
+    """Gegenprüfung 1326: Transaktionsbeginn vor, wirksamer Zeitpunkt nach der lokalen Mitternacht des Kindes (Zeitzone mit Sekunden-Versatz so
+    gewählt, dass now() = 23:59:57 Ortszeit). Setzen und Vorschau nehmen EINEN Zeitpunkt: Vorabend abgewiesen, neue obere Grenze angenommen,
+    Vorschau.heute = ziel.heute = ziel.stand_tag."""
+    out = pg.sql("""do $mn$
+declare off int; tz text; d0 date; d1 date; r jsonb; v jsonb; b jsonb := '[{"schulart": "rs_by", "klasse": 7, "prozent": 100}]';
+begin
+  off := 86397 - floor(extract(epoch from (now() at time zone 'UTC')::time))::int;
+  off := ((off % 86400) + 86400) % 86400;
+  if off > 43200 then off := off - 86400; end if;
+  tz := 'ZZZ' || case when off >= 0 then '-' else '+' end || to_char(make_interval(secs => abs(off)), 'HH24:MI:SS');
+  update schule.lernender set zeitzone = tz where id = 3;
+  d0 := (now() at time zone tz)::date;
+  perform pg_sleep(4);
+  d1 := (clock_timestamp() at time zone tz)::date;
+  if d1 <> d0 + 1 then raise exception 'Testaufbau: kein Mitternachtswechsel (% / %)', d0, d1; end if;
+  begin   -- Vorabend als neues Zieldatum: abgewiesen
+    perform api.schule_ziel_setzen('leiter', jsonb_build_object('lernender_id', 3, 'zieldatum', d0, 'bedingungen', b));
+    raise exception 'Vorabend nicht abgewiesen';
+  exception when others then
+    if sqlerrm not like '%zwischen heute und 5 Jahren%' then raise; end if;
+  end;
+  r := api.schule_ziel_setzen('leiter', jsonb_build_object('lernender_id', 3, 'zieldatum', (d1 + interval '5 years')::date, 'bedingungen', b));
+  if (r->>'heute')::date <> d1 or (r->'ziel'->>'heute')::date <> d1 or (r->'ziel'->>'stand_tag')::date <> d1
+     or (r->>'spaetestes_zieldatum')::date <> (d1 + interval '5 years')::date or (r->'ziel'->>'zieldatum')::date <> (d1 + interval '5 years')::date then
+    raise exception 'Setzen: Zeitpunkte uneinheitlich: %', r; end if;
+  v := api.schule_ziel_vorschau('leiter', jsonb_build_object('lernender_id', 3, 'zieldatum', d1, 'bedingungen', b));
+  if (v->>'heute')::date <> d1 or (v->'ziel'->>'heute')::date <> d1 or (v->'ziel'->>'stand_tag')::date <> d1
+     or (v->>'spaetestes_zieldatum')::date <> (d1 + interval '5 years')::date or not (v->'ziel'->>'stand_heute')::boolean then
+    raise exception 'Vorschau: Zeitpunkte uneinheitlich: %', v; end if;
+  begin
+    perform api.schule_ziel_vorschau('leiter', jsonb_build_object('lernender_id', 3, 'zieldatum', d0, 'bedingungen', b));
+    raise exception 'Vorschau: Vorabend nicht abgewiesen';
+  exception when others then
+    if sqlerrm not like '%zwischen heute und 5 Jahren%' then raise; end if;
+  end;
+  r := api.schule_ziel_lesen('leiter', '{"lernender_id": 3}');
+  if (r->>'heute')::date <> d1 or not (r->'ziel'->>'stand_heute')::boolean then raise exception 'Lesen: %', r->>'heute'; end if;
+  update schule.lernender set zeitzone = 'Europe/Berlin' where id = 3;
+  raise notice 'MITTERNACHT ok: Transaktionsbeginn % (Ortsdatum), wirksam %', d0, d1;
+end $mn$;""")
+    assert 'MITTERNACHT ok' in out, out
+    print('Mitternacht bestanden: Beginn vor, Zeitpunkt nach lokaler Mitternacht – Vorabend abgewiesen (Setzen und Vorschau), neue obere Grenze angenommen,'
+          ' Vorschau.heute = ziel.heute = ziel.stand_tag, Lesen-Grenzen vom selben Zeitpunkt')
+
+
+def zeitzone(pg):
+    """Gegenprüfung 1328: Zeitzone je Vorgang EINMAL festgehalten und durchgereicht (Eingabe, Grenzen, Kalender, Landungsdaten, Tagesvergleich)."""
+    # (1) Rechnung nimmt die übergebene Zone, nicht die Tabelle: 15:30 UTC = 16:30 Berlin (1.12.) / 02:00 Adelaide (2.12.)
+    pg.sql("update schule.lernender set zeitzone = 'Europe/Berlin' where id = 3;")
+    q = ("select schule.ziel_rechnen_aus(3, z, null, '2026-12-01 15:30+00', '{zone}')->>'stand_tag' from schule.ziel z "
+         "where lernender_id = 3 and status <> 'abgeloest';")
+    assert text(pg, q.format(zone='Australia/Adelaide')) == '2026-12-02' and text(pg, q.format(zone='Europe/Berlin')) == '2026-12-01'
+    a = j(pg, "select schule.ziel_abruf(3, '2026-12-01 15:30+00', 'Australia/Adelaide');")
+    b = j(pg, "select schule.ziel_abruf(3, '2026-12-01 15:30+00', 'Europe/Berlin');")
+    assert a['stand_tag'] == b['stand_tag'] and (a['stand_heute'], b['stand_heute']) == (a['stand_tag'] == '2026-12-02', b['stand_tag'] == '2026-12-01')
+    # (2) Gegenprobe parallel: eine zweite Sitzung wechselt die Zone des Kindes laufend zwischen UTC−12 und UTC+14 (Ortsdatum immer verschieden);
+    #     jede Vorschau- und Lese-Antwort muss in sich EINEN Ortstag haben
+    f = Path(pg.dir) / 'zonen.sql'
+    f.write_text("do $w$ begin for i in 1 .. 2000 loop update schule.lernender set zeitzone = case when i % 2 = 0 then 'ZZZ+12' else 'ZZZ-14' end where id = 3; "
+                 "commit; perform pg_sleep(0.005); end loop; end $w$;\n", encoding='utf-8'); os.chmod(f, 0o644)
+    w = subprocess.Popen([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '-v', 'ON_ERROR_STOP=1', '-f', str(f)],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    h = dt.date.fromisoformat(text(pg, 'select schule.kind_heute(3);'))
+    daten = {'lernender_id': 3, 'zieldatum': (h + dt.timedelta(20)).isoformat(), 'bedingungen': [{'schulart': 'rs_by', 'klasse': 7, 'prozent': 100}]}
+    sql = ("select api.schule_ziel_vorschau('leiter', " + E.sq(json.dumps(daten)) + "::jsonb)::text;\n"
+           "select api.schule_ziel_lesen('leiter', '{\"lernender_id\": 3}')::text;\n") * 15
+    tage = set(); n = 0
+    while w.poll() is None and n < 5:
+        for z in text(pg, sql).split('\n'):
+            if not z.startswith('{'): continue
+            x = json.loads(z)
+            if x.get('vorschau'):
+                assert x['heute'] == x['ziel']['heute'] == x['ziel']['stand_tag'], (x['heute'], x['ziel']['heute'], x['ziel']['stand_tag'])
+                assert x['ziel']['stand_heute'] is True
+            else:
+                assert x['ziel']['stand_heute'] == (x['ziel']['stand_tag'] == x['heute']), (x['heute'], x['ziel']['stand_tag'], x['ziel']['stand_heute'])
+            tage.add(x['heute'])
+        n += 1
+    w.terminate() if w.poll() is None else None
+    w.wait(60)
+    assert len(tage) == 2, f'Gegenprobe hat beide Zonen getroffen: {tage}'
+    pg.sql("update schule.lernender set zeitzone = 'Europe/Berlin' where id = 3;")
+    print(f'Zeitzone bestanden: Rechnung/Abruf nehmen die übergebene Zone (Berlin/Adelaide 15:30 UTC), {n * 30} Vorschau-/Lese-Antworten bei '
+          f'laufendem Zonenwechsel je in sich EIN Ortstag (beide Ortstage getroffen: {sorted(tage)})')
 
 
 def fall_a(pg):
@@ -636,6 +723,8 @@ def teil2(probe, einsp):
         nur_lesen(pg)
         parallel(pg)
         zeitpunkt(pg)
+        mitternacht(pg)
+        zeitzone(pg)
         fall_a(pg)
         berichtigung(pg)
         laufzeit(pg)

@@ -28,13 +28,13 @@ MIG = WURZEL / 'supabase/migrations'
 AUS = WURZEL / 'tools/tests/aus'
 MIGRATION = MIG / '20261213_zd_s1_zieldatum.sql'
 
-ZE = 'schule.ziel_eingabe(bigint, jsonb, schule.ziel)'
+ZE = 'schule.ziel_eingabe(bigint, jsonb, schule.ziel, date)'
 ZFT = 'schule.ziel_freie_tage(date, date, datemultirange)'
 ZNT = 'schule.ziel_nter_freier_tag(date, integer, datemultirange, date)'
-ZRA = 'schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone)'
+ZRA = 'schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)'
 ZR = 'schule.ziel_rechnen(bigint)'
-ZA = 'schule.ziel_abruf(bigint)'
-ZP = 'schule.ziel_pflegen(bigint)'
+ZA = 'schule.ziel_abruf(bigint, timestamp with time zone, text)'
+ZP = 'schule.ziel_pflegen(bigint, timestamp with time zone)'
 ZS = 'api.schule_ziel_setzen(text, jsonb)'
 ZV = 'api.schule_ziel_vorschau(text, jsonb)'
 ZL = 'api.schule_ziel_lesen(text, jsonb)'
@@ -121,7 +121,7 @@ REGEL = ("Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflic
 # Zieldatum: JJJJ-MM-TT, nicht vor heute (Ortsdatum des Kindes), höchstens 5 Jahre voraus (Schulzeit Kl. 5–10; schließt infinity und Tippfehler aus).
 ZE_BODY = """
 declare z schule.ziel := p_alt; v_b jsonb := p_daten->'bedingungen'; v_e jsonb; v_sa text; v_kl int; v_pz int; v_neu jsonb; v_datum date; v_titel text;
-  v_neu_ziel boolean := p_alt.id is null; v_heute date := schule.kind_heute(p_l); v_t text;
+  v_neu_ziel boolean := p_alt.id is null; v_heute date := p_heute; v_t text;   -- p_heute: Ortsdatum des fachlichen Zeitpunkts des Vorgangs
 begin
   if v_neu_ziel then   -- Standardwerte; Einstellungen des bisherigen Ziels übernimmt der Aufrufer über p_alt
     z.lerntage_woche := coalesce(z.lerntage_woche, 5); z.tempo_art := coalesce(z.tempo_art, 'woche'); z.tempo_lerntage := coalesce(z.tempo_lerntage, 10);
@@ -207,8 +207,8 @@ end
 """
 
 # Rechnung aus einem Ziel-Datensatz (gespeichert oder Vorschau); schreibt nichts. p_pausen null = gespeicherte Pausen des Kindes, sonst [{von, bis}].
-# p_zeit: Rechenzeitpunkt (vom Aufrufer nach der Sperre mit clock_timestamp() erfasst); heute/stand_tag und alle Datumsangaben folgen daraus
-# (Ortsdatum des Kindes zu p_zeit). Die fachliche Rechnung läuft in einem Snapshot (STABLE).
+# p_zeit, p_zone: Rechenzeitpunkt und Zeitzone des Kindes, beide vom Aufrufer EINMAL je Vorgang festgehalten; heute/stand_tag, Kalender und
+# Landungsdaten folgen daraus (Ortsdatum des Kindes zu p_zeit). Die fachliche Rechnung läuft in einem Snapshot (STABLE).
 # status im Ergebnis: erreicht, wenn gespeichert erreicht ODER jetzt alle Bedingungen erfüllt (erreicht_gesichert sagt, ob schon festgehalten).
 ZRA_BODY = """
 declare v_heute date; v_tz text; v_b jsonb; v_voll int := 0; v_teil int := 0; v_rest int := 0; v_offen int;
@@ -218,8 +218,7 @@ declare v_heute date; v_tz text; v_b jsonb; v_voll int := 0; v_teil int := 0; v_
   v_geschafft_am date; v_jemals boolean := exists (select 1 from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik');
 begin
   if z.zieldatum is null or z.bedingungen is null then return null; end if;
-  select coalesce(l.zeitzone, 'UTC') into v_tz from schule.lernender l where l.id = p_l;
-  v_tz := coalesce(v_tz, 'UTC');
+  v_tz := coalesce(p_zone, 'UTC');   -- Zeitzone des Kindes vom Aufrufer (einmal je Vorgang gelesen), nicht erneut aus der Tabelle
   v_heute := (p_zeit at time zone v_tz)::date;
   v_pm := case when p_pausen is null
                then (select coalesce(range_agg(daterange(p.von, p.bis, '[]')), '{}'::datemultirange) from schule.pause p where p.lernender_id = p_l and p.geloescht_am is null)
@@ -320,7 +319,8 @@ end
 """.replace('REGELTEXT', sq(REGEL))
 
 ZR_BODY = """
-  select schule.ziel_rechnen_aus(p_l, z, null, clock_timestamp()) from schule.ziel z where z.lernender_id = p_l and z.status <> 'abgeloest';
+  select schule.ziel_rechnen_aus(p_l, z, null, clock_timestamp(), coalesce(l.zeitzone, 'UTC'))
+    from schule.ziel z join schule.lernender l on l.id = z.lernender_id where z.lernender_id = p_l and z.status <> 'abgeloest';
 """
 
 # Reine Lesefunktion (für schule_konto und schule_uebersicht, beide STABLE): liefert das zuletzt GEPFLEGTE Ergebnis des aktuellen Ziels mit
@@ -329,7 +329,7 @@ ZR_BODY = """
 ZA_BODY = """
   select case when c.ziel_id is not null
               then c.ergebnis || jsonb_build_object('gerechnet_am', c.gerechnet_am, 'stand_tag', c.stand_tag,
-                                                    'stand_heute', c.stand_tag = (clock_timestamp() at time zone coalesce(l.zeitzone, 'UTC'))::date)
+                                                    'stand_heute', c.stand_tag = (coalesce(p_zeit, clock_timestamp()) at time zone coalesce(p_zone, l.zeitzone, 'UTC'))::date)
               else jsonb_build_object('ziel_id', z.id, 'titel', z.titel, 'status', z.status, 'erreicht_gesichert', z.status = 'erreicht', 'zieldatum', z.zieldatum,
                                       'tempo_art', z.tempo_art, 'lage', 'wird_berechnet', 'geschafft_am', z.erreicht_am, 'bedingungen_gesamt', jsonb_array_length(z.bedingungen),
                                       'gerechnet_am', null, 'stand_tag', null, 'stand_heute', false) end
@@ -345,10 +345,10 @@ ZP_BODY = """
 declare z schule.ziel; r jsonb; v_zeit timestamptz; v_tz text;
 begin
   select coalesce(l.zeitzone, 'UTC') into v_tz from schule.lernender l where l.id = p_l for update;
-  v_zeit := clock_timestamp();   -- Rechenzeitpunkt NACH Erwerb der Sperre: eindeutig und in Sperr-Reihenfolge steigend
+  v_zeit := coalesce(p_zeit, clock_timestamp());   -- fachlicher Zeitpunkt NACH Erwerb der Sperre (oder der des aufrufenden Vorgangs, z. B. Setzen)
   select * into z from schule.ziel where lernender_id = p_l and status <> 'abgeloest';
   if not found then return null; end if;
-  r := schule.ziel_rechnen_aus(p_l, z, null, v_zeit);
+  r := schule.ziel_rechnen_aus(p_l, z, null, v_zeit, v_tz);   -- Zone unter der Sperre gelesen
   if z.status = 'aktiv' and r->>'status' = 'erreicht' then
     update schule.ziel set status = 'erreicht', erreicht_am = (r->>'geschafft_am')::date where id = z.id and status = 'aktiv';
     r := r || jsonb_build_object('erreicht_gesichert', true);
@@ -356,6 +356,7 @@ begin
   insert into schule.ziel_cache (lernender_id, ziel_id, ergebnis, gerechnet_am, stand_tag)
   values (p_l, z.id, r - 'gerechnet_am' - 'stand_tag', (r->>'gerechnet_am')::timestamptz, (r->>'stand_tag')::date)
     on conflict (lernender_id) do update set ziel_id = excluded.ziel_id, ergebnis = excluded.ergebnis, gerechnet_am = excluded.gerechnet_am, stand_tag = excluded.stand_tag;
+  -- stand_heute: Regel wie im Abruf – stand_tag = Ortsdatum beim Ausliefern (Kalendertag, nicht Aktualität)
   return r || jsonb_build_object('stand_heute', (r->>'stand_tag')::date = (clock_timestamp() at time zone coalesce(v_tz, 'UTC'))::date);
 end
 """
@@ -377,34 +378,39 @@ BASIS = """
   else
     v_basis := v_alt;
   end if;
-  z := schule.ziel_eingabe(v_l, p_daten, v_basis);"""
+  z := schule.ziel_eingabe(v_l, p_daten, v_basis, v_heute);"""
 
 ZS_BODY = """
 declare v_l bigint := nullif(p_daten->>'lernender_id', '')::bigint; v_id bigint := nullif(p_daten->>'ziel_id', '')::bigint; v_wer text;
-  v_alt schule.ziel; v_basis schule.ziel; z schule.ziel;
+  v_alt schule.ziel; v_basis schule.ziel; z schule.ziel; v_zeit timestamptz; v_heute date;
 begin""" + LEITER + """
   perform 1 from schule.lernender where id = v_l for update;   -- Setzen, Ablösen und Pflegen für dasselbe Kind nacheinander
+  v_zeit := clock_timestamp();                                 -- EIN fachlicher Zeitpunkt nach der Sperre: Prüfung, Ablage, erste Rechnung
+  v_heute := (v_zeit at time zone coalesce((select l.zeitzone from schule.lernender l where l.id = v_l), 'UTC'))::date;
   select * into v_alt from schule.ziel where lernender_id = v_l and status <> 'abgeloest';""" + BASIS + """
   if v_id is not null then   -- aktives Ziel ändern (wirkt sofort auf die Rechnung)
     update schule.ziel set zieldatum = z.zieldatum, bedingungen = z.bedingungen, titel = z.titel, lerntage_woche = z.lerntage_woche, tempo_art = z.tempo_art,
       tempo_lerntage = z.tempo_lerntage, tempo_wochen = z.tempo_wochen, mindest_lerntage = z.mindest_lerntage, schwelle_tage = z.schwelle_tage,
-      geaendert_am = now(), geaendert_von = v_wer
+      geaendert_am = v_zeit, geaendert_von = v_wer
      where id = v_id;
   else                       -- neues Ziel: das bisherige (aktiv oder erreicht) wird abgelöst, nicht gelöscht
-    update schule.ziel set status = 'abgeloest', abgeloest_am = now(), geaendert_von = v_wer where id = v_alt.id;
-    insert into schule.ziel (lernender_id, titel, zieldatum, bedingungen, lerntage_woche, tempo_art, tempo_lerntage, tempo_wochen, mindest_lerntage, schwelle_tage, wer)
-    values (v_l, z.titel, z.zieldatum, z.bedingungen, z.lerntage_woche, z.tempo_art, z.tempo_lerntage, z.tempo_wochen, z.mindest_lerntage, z.schwelle_tage, v_wer)
+    update schule.ziel set status = 'abgeloest', abgeloest_am = v_zeit, geaendert_von = v_wer where id = v_alt.id;
+    insert into schule.ziel (lernender_id, titel, zieldatum, bedingungen, lerntage_woche, tempo_art, tempo_lerntage, tempo_wochen, mindest_lerntage, schwelle_tage, wer, am)
+    values (v_l, z.titel, z.zieldatum, z.bedingungen, z.lerntage_woche, z.tempo_art, z.tempo_lerntage, z.tempo_wochen, z.mindest_lerntage, z.schwelle_tage, v_wer, v_zeit)
     returning id into v_id;
   end if;
-  return jsonb_build_object('ok', true, 'ziel_id', v_id, 'abgeloest', case when p_daten->>'ziel_id' is null then v_alt.id end, 'ziel', schule.ziel_pflegen(v_l));
+  return jsonb_build_object('ok', true, 'ziel_id', v_id, 'abgeloest', case when p_daten->>'ziel_id' is null then v_alt.id end,
+    'heute', v_heute, 'spaetestes_zieldatum', (v_heute + interval '5 years')::date, 'ziel', schule.ziel_pflegen(v_l, v_zeit));
 end
 """
 
 # Vorschau: dieselbe Prüfung (auch: erreichtes Ziel nicht änderbar) und dieselbe Rechnung wie das gespeicherte Ziel, schreibt nichts.
 ZV_BODY = """
 declare v_l bigint := nullif(p_daten->>'lernender_id', '')::bigint; v_id bigint := nullif(p_daten->>'ziel_id', '')::bigint; v_wer text;
-  v_alt schule.ziel; v_basis schule.ziel; z schule.ziel; v_p jsonb := p_daten->'pausen'; v_x jsonb;
+  v_alt schule.ziel; v_basis schule.ziel; z schule.ziel; v_p jsonb := p_daten->'pausen'; v_x jsonb; v_zeit timestamptz := clock_timestamp(); v_heute date; v_zone text;
 begin""" + LEITER + """
+  v_zone := coalesce((select l.zeitzone from schule.lernender l where l.id = v_l), 'UTC');   -- Zeitzone EINMAL je Vorgang
+  v_heute := (v_zeit at time zone v_zone)::date;                                            -- EIN fachlicher Zeitpunkt
   select * into v_alt from schule.ziel where lernender_id = v_l and status <> 'abgeloest';
   if v_p is not null then
     if jsonb_typeof(v_p) <> 'array' or jsonb_array_length(v_p) > 50 then raise exception 'pausen: Liste [{von, bis}]' using errcode = 'P0001'; end if;
@@ -416,8 +422,9 @@ begin""" + LEITER + """
     end loop;
   end if;""" + BASIS + """
   z.id := v_id;
-  return jsonb_build_object('ok', true, 'vorschau', true, 'heute', schule.kind_heute(v_l), 'spaetestes_zieldatum', (schule.kind_heute(v_l) + interval '5 years')::date,
-    'ziel', schule.ziel_rechnen_aus(v_l, z, v_p, clock_timestamp()) || jsonb_build_object('stand_heute', true));
+  return jsonb_build_object('ok', true, 'vorschau', true, 'heute', v_heute, 'spaetestes_zieldatum', (v_heute + interval '5 years')::date,
+    'ziel', (select r || jsonb_build_object('stand_heute', (r->>'stand_tag')::date = (clock_timestamp() at time zone v_zone)::date)
+               from (select schule.ziel_rechnen_aus(v_l, z, v_p, v_zeit, v_zone) r) x));   -- stand_heute: Regel wie in der Pflege
 end
 """
 
@@ -425,18 +432,21 @@ ZB_BODY = """
 declare v_l bigint := nullif(p_daten->>'lernender_id', '')::bigint; v_id bigint; v_wer text;
 begin""" + LEITER + """
   perform 1 from schule.lernender where id = v_l for update;
-  update schule.ziel set status = 'abgeloest', abgeloest_am = now(), geaendert_von = v_wer
+  update schule.ziel set status = 'abgeloest', abgeloest_am = clock_timestamp(), geaendert_von = v_wer
    where lernender_id = v_l and status <> 'abgeloest' returning id into v_id;
   return jsonb_build_object('ok', true, 'abgeloest', v_id);
 end
 """
 
 ZL_BODY = """
-declare v_l bigint := nullif(p_daten->>'lernender_id', '')::bigint; v_wer text;
+declare v_l bigint := nullif(p_daten->>'lernender_id', '')::bigint; v_wer text; v_zeit timestamptz := clock_timestamp(); v_heute date; v_zone text;
 begin""" + LEITER + """
+  v_zone := coalesce((select l.zeitzone from schule.lernender l where l.id = v_l), 'UTC');   -- Zeitzone EINMAL je Vorgang
+  v_heute := (v_zeit at time zone v_zone)::date;                                            -- EIN Zeitpunkt für Grenzen und stand_heute
+  -- die Antwort ist EINE Anweisung (ein Snapshot): Ziel, Verlauf und Pausen passen zueinander
   return jsonb_build_object('ok', true,
-    'heute', schule.kind_heute(v_l), 'spaetestes_zieldatum', (schule.kind_heute(v_l) + interval '5 years')::date,   -- Grenzen für das Zieldatum (wie schule.ziel_eingabe)
-    'ziel', schule.ziel_abruf(v_l),
+    'heute', v_heute, 'spaetestes_zieldatum', (v_heute + interval '5 years')::date,   -- Grenzen für das Zieldatum (Setzen prüft mit seinem eigenen Zeitpunkt)
+    'ziel', schule.ziel_abruf(v_l, v_zeit, v_zone),
     'verlauf', (select coalesce(jsonb_agg(jsonb_build_object('ziel_id', z.id, 'titel', z.titel, 'status', z.status, 'zieldatum', z.zieldatum,
                   'bedingungen', z.bedingungen, 'erreicht_am', z.erreicht_am, 'abgeloest_am', z.abgeloest_am, 'lerntage_woche', z.lerntage_woche,
                   'tempo_art', z.tempo_art, 'tempo_lerntage', z.tempo_lerntage, 'tempo_wochen', z.tempo_wochen, 'mindest_lerntage', z.mindest_lerntage,
@@ -461,13 +471,13 @@ end
 
 API = " returns jsonb language plpgsql security definer set search_path to ''\nas $function$"
 KOEPFE = {
-    ZE: "create function schule.ziel_eingabe(p_l bigint, p_daten jsonb, p_alt schule.ziel)\n returns schule.ziel language plpgsql stable set search_path to ''\nas $function$",
+    ZE: "create function schule.ziel_eingabe(p_l bigint, p_daten jsonb, p_alt schule.ziel, p_heute date)\n returns schule.ziel language plpgsql stable set search_path to ''\nas $function$",
     ZFT: "create function schule.ziel_freie_tage(p_von date, p_bis date, p_pausen datemultirange)\n returns integer language sql immutable set search_path to ''\nas $function$",
     ZNT: "create function schule.ziel_nter_freier_tag(p_ab date, p_n integer, p_pausen datemultirange, p_max date)\n returns date language plpgsql immutable set search_path to ''\nas $function$",
-    ZRA: "create function schule.ziel_rechnen_aus(p_l bigint, z schule.ziel, p_pausen jsonb, p_zeit timestamp with time zone)\n returns jsonb language plpgsql stable set search_path to ''\nas $function$",
+    ZRA: "create function schule.ziel_rechnen_aus(p_l bigint, z schule.ziel, p_pausen jsonb, p_zeit timestamp with time zone, p_zone text)\n returns jsonb language plpgsql stable set search_path to ''\nas $function$",
     ZR: "create function schule.ziel_rechnen(p_l bigint)\n returns jsonb language sql stable set search_path to ''\nas $function$",
-    ZA: "create function schule.ziel_abruf(p_l bigint)\n returns jsonb language sql stable set search_path to ''\nas $function$",
-    ZP: "create function schule.ziel_pflegen(p_l bigint)\n returns jsonb language plpgsql volatile set search_path to ''\nas $function$",
+    ZA: "create function schule.ziel_abruf(p_l bigint, p_zeit timestamp with time zone default null, p_zone text default null)\n returns jsonb language sql stable set search_path to ''\nas $function$",
+    ZP: "create function schule.ziel_pflegen(p_l bigint, p_zeit timestamp with time zone default null)\n returns jsonb language plpgsql volatile set search_path to ''\nas $function$",
     ZS: "create function api.schule_ziel_setzen(p_schluessel text, p_daten jsonb)\n" + API,
     ZV: "create function api.schule_ziel_vorschau(p_schluessel text, p_daten jsonb)\n" + API,
     ZL: "create function api.schule_ziel_lesen(p_schluessel text, p_daten jsonb)\n" + API,
@@ -797,11 +807,11 @@ select p.oid::regprocedure as funktion, md5(p.prosrc) as md5, length(p.prosrc) a
   from pg_proc p
  where p.oid in (to_regprocedure('schule.schuljahr_stand(bigint)'), to_regprocedure('schule.schuljahr_fluege_alle(bigint, boolean)'),
                  to_regprocedure('api.schule_konto(text, jsonb)'), to_regprocedure('api.schule_uebersicht(text, jsonb)'),
-                 to_regprocedure('schule.ziel_rechnen(bigint)'), to_regprocedure('schule.ziel_abruf(bigint)'),
+                 to_regprocedure('schule.ziel_rechnen(bigint)'), to_regprocedure('schule.ziel_abruf(bigint, timestamp with time zone, text)'),
                  to_regprocedure('api.schule_ziel_setzen(text, jsonb)'), to_regprocedure('api.schule_ziel_lesen(text, jsonb)'),
                  to_regprocedure('api.schule_ziel_abloesen(text, jsonb)'), to_regprocedure('api.schule_ziel_vorschau(text, jsonb)'),
-                 to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)'), to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone)'),
-                 to_regprocedure('schule.ziel_pflegen(bigint)'), to_regprocedure('api.schule_ziel_pflegen(text, jsonb)'),
+                 to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel, date)'), to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)'),
+                 to_regprocedure('schule.ziel_pflegen(bigint, timestamp with time zone)'), to_regprocedure('api.schule_ziel_pflegen(text, jsonb)'),
                  to_regprocedure('schule.ziel_freie_tage(date, date, datemultirange)'), to_regprocedure('schule.ziel_nter_freier_tag(date, integer, datemultirange, date)'))
  order by 1;
 """

@@ -1,0 +1,180 @@
+{
+ "thema": "stochastik.grundbegriffe_teil2",
+ "klasse": 8,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2318ae2f8504bee36dd2110d111b708d9",
+ "vorlagen_gelesen": 14,
+ "aufgaben_abgedeckt": 14,
+ "bemerkung": "Thema ist Vorrat K9A (rollend-9, R:K9A-V112..123) plus 2 Expeditionsaufgaben; keine Datei inhalte/themen/stochastik.grundbegriffe_teil2.json. Karten gelesen: stochastik.grundbegriffe (begriffe, rel_haeufigkeit, laplace, laplace_pruefen, gegenereignis, grosse_zahlen; regelbezug-lernkarten.json). Je Vorlage = alle 14 Aufgaben des Themas.",
+ "eintraege": [
+  {
+   "schluessel": "R:K9A-V112",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V113",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "b",
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Kinderansicht nennt „Additionssatz“ und „Gegenereignis“; beides fehlt auf den Karten bis laplace (Gegenereignis ist die nächste Etappe). Mit Weg A lösbar, Soll 40 % stimmt.",
+   "vorschlag": "Wörter in der Aufgabe erklären oder Weg B streichen; Aufgabe in die Etappe gegenereignis verschieben.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V114",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V115",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g",
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp „jedes Ergebnis genau denselben Anteil“ gibt Option 1 fast wörtlich wieder; die Frage ist reine Wiedergabe der Regel der Karte. Soll Index 0 stimmt.",
+   "vorschlag": "Hinweis korrigieren: Tipp auf ein Auszähl-Beispiel statt auf die Definition lenken.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V116",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V117",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Fairer Würfel (jede Seite gleich wahrscheinlich)“ steht vor der Laplace-Frage und kann zu „immer, also 12“ verleiten; „Ergebnis = Zahl“ folgt erst danach. Soll 7.",
+   "vorschlag": "Hinweis korrigieren: zuerst „Ergebnis ist die Zahl“, dann Fairness der Seiten nennen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V118",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Zahlenpaar“ ohne Angabe, ob (1|2) und (2|1) verschieden zählen; ungeordnet gezählt ergibt 21/4/17 statt Soll 36/6/30.",
+   "vorschlag": "Hinweis korrigieren: „Würfel 1 und Würfel 2; (1|2) und (2|1) zählen als verschiedene Paare“.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V119",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V120",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "g",
+    "j",
+    "k"
+   ],
+   "kritisch": false,
+   "beleg": "Lösungsweg nutzt (5/6)³ (Produkt unabhängiger Würfe), auf keiner Karte des Themas; Kind bräuchte 6·6·6 = 216. Soll 42 %; wer 5/6 auf 0,83 rundet, kommt auf 43.",
+   "vorschlag": "Erklärung ergänzen: „6 · 6 · 6 = 216 Möglichkeiten, ohne Sechs 5 · 5 · 5“ in die Aufgabe, oder neu schreiben.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V121",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V122",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9A-V123",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-schulfest:a",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "expedition",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "e",
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Rad-Legende „G/N“ unerklärt (N = Niete?); Farben wiederholen sich im Vierertakt, Gewinnfelder nicht an Farbe erkennbar. Text nennt 12 und 3, ohne Bild lösbar. Soll 1/4.",
+   "vorschlag": "Hinweis korrigieren: Legende „G = Gewinn, N = Niete“ ergänzen oder Gewinnfelder einfarbig zeigen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-schulfest:b",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

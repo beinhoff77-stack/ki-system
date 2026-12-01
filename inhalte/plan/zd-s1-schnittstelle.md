@@ -24,22 +24,14 @@ Setzt ZD-S1 Fassung 7 voraus.
 |---|---|
 | `start_tag` | Tag des Setzens bzw. des ausdrücklichen Neubeginns (Zone des Kindes) |
 | `seit_start` `{lerntage, landungen, tage_ohne_pause}` | Lerntage, eigene Landungen und Tage ohne Pause von `start_tag` bis heute |
-| `soll_ist.basis_tag` | Tag, ab dem Soll/Ist läuft: Tag, an dem `start_offen` festgehalten wurde – beim Setzen = Starttag; neu bei `neu_zaehlen` oder geänderten Bedingungen; bei den vorhandenen Zielen = Tag des Einspielens |
-| `soll_ist.start_offen` | offene Etappen am `basis_tag` |
-| `soll_ist.umfang` | Umfang des Ziels heute in Etappen (alle Etappen der Flüge der 100-%-Bedingungen, je Flug einmal, + Ziel-Etappen der Teil-Bedingungen) |
-| `soll_ist.umfang_aenderung` | Umfang heute − Umfang am `basis_tag` (neue Etappen +, entfallene −; z. B. durch eine Inhaltsänderung) |
-| `soll_ist.soll_bis_heute` | Etappen, die bei gleichmäßigem Tempo bis gestern hätten wegfallen sollen: (`start_offen` + `umfang_aenderung`) × (Tage ohne Pause von `basis_tag` bis gestern) ÷ (Tage ohne Pause von `basis_tag` bis Zieldatum) |
-| `soll_ist.ist_bis_heute` | tatsächlich weggefallene offene Etappen (`start_offen` + `umfang_aenderung` − `offene_etappen`) – neue Etappen in den Inhalten senken das Ist also nicht |
-| `soll_ist.differenz` | Ist − Soll; > 0 = vor dem Plan |
 | `keine_lerntage_bis_ziel` | true, wenn von heute bis zum Zieldatum kein Tag ohne Pause liegt (Zieldatum vorbei oder nur Pausen); dann `noetig_je_lerntag` = null (nicht berechenbar, nicht 0) |
-| `soll_ist.tage_ohne_pause_gesamt`, `tage_ohne_pause_vergangen` | die beiden Tageszahlen der Rechnung |
 
 **Neue Lage:** `lage = 'gestartet'` mit `grund = 'seit_start_zu_wenig'`.
 - Bedingung (geprüft über die GESAMTE Zeit seit dem Start, nicht im rollenden Fenster):
   - am lokalen Starttag ausnahmslos (einzige Ausnahme: das Ziel ist schon erreicht → `geschafft`), unabhängig von Mindestzahl, Landungen und Pausen – auch wenn bis zum Zieldatum nur Pausen liegen;
   - sonst, solange seit dem Start weniger als `mindest_lerntage` Lerntage liegen oder bei Tempo je Woche weniger als 7 Tage ohne Pause.
 - Der gespeicherte `start_tag` wird unverändert ausgegeben. Liegt er nach dem heutigen Ortsdatum (Zeitzone nach Westen gewechselt), ist die Zeit seit dem Start leer und die Lage neutral.
-- Dann gibt es kein `prognose_datum` und kein `tage_abstand`. Geliefert werden `zieldatum`, `offene_etappen`, `verbleibende_lerntage`, `noetig_je_lerntag`, `keine_lerntage_bis_ziel`, `seit_start` und `soll_ist`.
+- Dann gibt es kein `prognose_datum` und kein `tage_abstand`. Geliefert werden `zieldatum`, `offene_etappen`, `verbleibende_lerntage`, `noetig_je_lerntag`, `keine_lerntage_bis_ziel` und `seit_start`.
 - Anzeige z. B.: „Ziel gestartet am … – nötig 1,6 Etappen je Lerntag“. Neutral, nicht als „hinterher“.
 - Ist `keine_lerntage_bis_ziel` true (am Starttag nur Pausen bis zum Zieldatum), ist `noetig_je_lerntag` null: keinen Bedarf anzeigen und nicht „0“ sagen, sondern z. B. „Ziel gestartet am … – bis zum Zieldatum sind keine Lerntage eingeplant (nur Pause)“.
 - **Vorlesetext der App:** Bei `gestartet` nie „hinterher“ vorlesen. Den Bedarf nur vorlesen, wenn `noetig_je_lerntag` nicht null ist; sonst bei `keine_lerntage_bis_ziel` den Satz „bis zum Zieldatum sind keine Lerntage eingeplant“.
@@ -56,7 +48,7 @@ Setzt ZD-S1 Fassung 7 voraus.
 
 **Setzen:**
 - Ein neues Ziel beginnt immer heute.
-- Ändern (`ziel_id`) behält den Starttag. Nur mit `neu_zaehlen: true` beginnt die Zählung heute neu (`start_offen` neu).
+- Ändern (`ziel_id`) behält den Starttag. Nur mit `neu_zaehlen: true` beginnt die Zählung heute neu.
 - Die Antwort hat `neu_gezaehlt`.
 - Edge-Funktion: `neu_zaehlen?` bei `schule_ziel_setzen` und `schule_ziel_vorschau` ergänzen.
 
@@ -65,17 +57,16 @@ Setzt ZD-S1 Fassung 7 voraus.
 - Neu: `tempo_bisher: {lerntag, woche}`. Das ist das Tempo der letzten Lerntage bzw. Wochen ohne Starttag, nur als Information für den Leiter (getrennt anzeigen, z. B. „bisher etwa 1,2 je Lerntag“). Es geht in nichts ein.
 - Dazu `neu_gezaehlt`.
 
-**Lesen:** `verlauf[]` enthält `start_tag`, `start_offen`, `start_offen_am` und `start_umfang`.
+**Lesen:** `verlauf[]` enthält `start_tag`.
 
-**Soll/Ist bei geänderten Bedingungen:** Ändert der Leiter die Bedingungen (ohne `neu_zaehlen`), bleibt der Starttag für das Tempo. Die Soll/Ist-Basis (`start_offen`, `basis_tag`) wird aber neu festgehalten, damit die Differenz nicht aus dem geänderten Umfang stammt. Ändern nur des Zieldatums lässt die Basis stehen.
+**Kein Soll/Ist in dieser Fassung (Fassung 4):** Ein Feld `soll_ist` wird nicht geliefert – es fehlt ganz (kein Platzhalter), die App hat es nie gelesen. Spalten `start_offen`, `start_offen_am`, `start_umfang` gibt es nicht; neu ist nur `start_tag`. Ändert sich der Inhalt (z. B. KL7-L, neue oder entfallene Etappen), folgen Prognose (`prognose_datum`), `offene_etappen` und `noetig_je_lerntag` dem Umfang automatisch; ein Soll/Ist gibt es noch nicht.
 
-**Soll/Ist bei geänderten Inhalten:** Bekommt ein Flug neue Etappen (oder verliert welche, z. B. durch eine Inhaltsänderung wie KL7-L), ändert sich `offene_etappen` ohne Zutun des Kindes. Die Pflege hält deshalb mit `start_offen` auch den Umfang fest (Spalte `start_umfang`); die Differenz `umfang_aenderung` wird der Basis zugeschlagen. Ergebnis: Das Ist bleibt, das Soll wächst anteilig mit, `start_offen` und `basis_tag` bleiben stehen. Die Reihenfolge der Einspielung von KL7-L und ZD-S2 ist damit gleichgültig.
+**Offen (späterer eigener Schritt): sauberes Soll/Ist.** Inhaltswirkung und Lernleistung getrennt; Maßstab: bei unveränderten Lernhandlungen bleibt das Ist bei reiner Inhaltsänderung gleich, sonst „nicht bestimmbar“. Regression aus Gegenprüfung 1341: (1) Flüge, die zugleich einer 100-%- und einer Teil-Bedingung angehören, bekommen unbearbeitete Etappen – Ist darf nicht steigen; (2) eine bereits gelandete Etappe entfällt bei 100 % – Ist darf nicht sinken.
 
 **Zweitlauf des Pakets:** Funktionen und Spalten unverändert, keine Ziele neu gepflegt.
 
 **Vorhandene Ziele beim Einspielen:**
 - `start_tag` = Tag von `am` (Setzen) in der Zone des Kindes.
-- `start_offen` wird bei der Pflege am Ende des Pakets festgehalten. Für diese Ziele beginnt `soll_ist` also beim Einspielen, nicht beim Setzen.
 
 ## 0e. Änderungen gegenüber Fassung 6 (für den App-Helfer)
 

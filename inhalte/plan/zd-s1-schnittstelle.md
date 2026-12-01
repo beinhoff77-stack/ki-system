@@ -1,6 +1,6 @@
 # ZD-S1 „Zieldatum je Kind“ – Schnittstelle für die App
 
-Stand 01.12.2026, Fassung 2 (Entscheidungen des Nutzers „alle wie empfohlen“) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
+Stand 01.12.2026, Fassung 3 (nach Gegenprüfung Werkstatt 1319) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
 Pakete: `tools/tests/aus/zd_s1_probe.sql`, `tools/tests/aus/zd_s1_einspielen.sql` (= Migration), `zd_s1_md5_lesen.sql` (nur SELECT).
 Erzeuger: `tools/tests/zd_s1_einspielen.py` · Test: `tools/tests/zd_s1_test.py`.
 Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `schuljahr_stand` und `schuljahr_fluege_alle`, sonst Abbruch).
@@ -10,6 +10,43 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 - Ein Ziel hat ein Zieldatum und Bedingungen. Bedingung = Schulart, Klasse und Mindest-Prozent. Erfüllt sein müssen ALLE (UND).
 - Über der Landkarte und in der Lehrer-Übersicht steht ein voraussichtliches Fertig-Datum mit Lage. Es rechnet sich nach jeder Landung neu.
 - Nichts ist fest verdrahtet: keine Daten, Klassen oder Kinder im Code. Die App rechnet nichts selbst.
+
+## 0. Änderungen gegenüber Fassung 2 (für den App-Helfer)
+
+**Neue Aktion**
+- `schule_ziel_pflegen {lernender_id}`: Kind für sich selbst oder Eltern/Lehrer. Antwort `{ok, ziel}`; das Kind bekommt das Kind-Feld.
+- Sie ist der **einzige schreibende Zeitpunkt** für „erreicht“ und für den Cache.
+- Die App ruft sie auf:
+  - nach jeder Antwort, in der eine Etappe gelandet ist (`karte.sitzt` wurde wahr);
+  - beim Öffnen der Reisekarte, wenn `schule_konto.ziel` ≠ null.
+- Edge-Funktion: `schule_ziel_pflegen: ['lernender_id']`.
+
+**Neues Feld**
+- `ziel.erreicht_gesichert` (true/false).
+  - `status = erreicht` und `erreicht_gesichert = false`: Alle Bedingungen sind gerade erfüllt, aber noch nicht festgehalten. Die Anzeige ist trotzdem `geschafft`.
+  - Erst nach `schule_ziel_pflegen` (oder Lehrer-Speichern) bleibt es dauerhaft `geschafft`.
+
+**Geändertes Verhalten**
+1. **`status`** ist jetzt immer in sich stimmig mit `lage`: `lage = geschafft` ⇔ `status = erreicht` (gesichert oder nicht). Vorher war `geschafft` zusammen mit `aktiv` möglich.
+2. **Konto und Übersicht** lesen nur noch und schreiben nie, auch nicht im Cache.
+   - Das Feld ist trotzdem immer aktuell: Ist der Cache veraltet, wird frisch gerechnet.
+   - In einer schreibgeschützten Transaktion gibt es keinen Fehler.
+3. **`schule_uebersicht` für Nicht-Leiter** (Kind-Zugang) liefert jetzt das Kind-Feld ohne `prognosen` und `wieder_offen`, wie das Konto. Für Eltern/Lehrer bleibt es vollständig.
+4. **Kein `prognose_datum` und kein `tage_abstand`** (in beiden `prognosen`) mehr bei:
+   - `lage = geschafft`;
+   - `grund = keine_lerntage_mehr` (Zieldatum vorbei oder bis dahin nur Pausentage). Dann ist `grund` immer `keine_lerntage_mehr` und `noetig_je_lerntag` = null.
+5. **`noetig_je_lerntag`** = null, wenn das Ziel erreicht ist.
+6. **Vorschau = Speichern:**
+   - Ein neues, schon erfülltes Ziel meldet in beiden `status = erreicht`, `lage = geschafft`. Die Vorschau hat `erreicht_gesichert = false`, das Speichern `true`.
+   - Ein erreichtes Ziel lässt sich auch in der Vorschau nicht ändern (gleiche Fehlermeldung wie beim Speichern).
+7. **`zieldatum`** (Anlegen und Ändern): Format JJJJ-MM-TT, nicht vor heute (Ortsdatum des Kindes), höchstens 5 Jahre voraus.
+   - Begründung: Klasse 5–10 passt in 5 Jahre; das schließt `infinity` und Tippfehler aus.
+   - Fehlermeldung „zieldatum muss zwischen heute und 5 Jahren voraus liegen“.
+   - Ein später ablaufendes Ziel bleibt gültig und zeigt `hinterher`/`keine_lerntage_mehr`.
+8. **Vorschau-`pausen`:** je Pause höchstens 366 Tage, `bis` nicht vor `von`.
+9. **Ablösen** geht für ein aktives UND ein erreichtes Ziel. Danach liefern Konto und Übersicht sofort `ziel = null`; der Verlauf zeigt das Ziel mit Status, `erreicht_am` und `abgeloest_am`.
+
+Unverändert: alle übrigen Feldnamen, Aktionen, Standardwerte und Rechenregeln.
 
 ## 1. Datenmodell
 
@@ -38,7 +75,7 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 
 ## 2. Aktionen (Edge-Funktion `lernen-api`: in `AKTIONEN` ergänzen – nicht Teil dieses Pakets)
 
-Alle Aktionen nur für Eltern/Lehrer mit Zugriff auf das Kind. Kinder können nichts davon aufrufen.
+Alle Aktionen außer `schule_ziel_pflegen` nur für Eltern/Lehrer mit Zugriff auf das Kind. `schule_ziel_pflegen` darf auch das Kind, aber nur für sich selbst.
 
 | Aktion | Felder | Ergebnis |
 |---|---|---|
@@ -46,6 +83,7 @@ Alle Aktionen nur für Eltern/Lehrer mit Zugriff auf das Kind. Kinder können ni
 | `schule_ziel_vorschau` | wie `schule_ziel_setzen`, dazu `pausen?` [{von, bis}] (ersetzt für die Vorschau die gespeicherten Pausen) | `{ok, vorschau: true, ziel}`; **schreibt nichts** |
 | `schule_ziel_abloesen` | `lernender_id` | `{ok, abgeloest}`; Kind hat danach kein Ziel (`ziel` null) |
 | `schule_ziel_lesen` | `lernender_id` | `{ok, ziel, verlauf[] (alle Ziele, neuestes zuerst), standard, pausen[]}` |
+| `schule_ziel_pflegen` | `lernender_id` | `{ok, ziel}`; hält „erreicht“ fest, legt den Cache ab (Kind: Kind-Feld) |
 
 Vorschlag Edge-Funktion:
 ```
@@ -53,6 +91,7 @@ schule_ziel_setzen:   ['lernender_id', 'ziel_id?', 'titel?', 'zieldatum?', 'bedi
 schule_ziel_vorschau: [… dieselben …, 'pausen?'],
 schule_ziel_abloesen: ['lernender_id'],
 schule_ziel_lesen:    ['lernender_id'],
+schule_ziel_pflegen:  ['lernender_id'],
 ```
 
 **Vorschau beim Eingeben:**
@@ -159,28 +198,36 @@ schule_ziel_lesen:    ['lernender_id'],
    - `woche`: Landungen in den letzten `tempo_wochen` × 7 Kalendertagen (Pausentage ausgenommen) ÷ (Tage ohne Pause ÷ 7). Ausgefallene Tage zählen als null.
    - **Prognose** (beide Arten): je Tag ohne Pause schafft das Kind „je Woche ÷ 7“. Prognose = der k-te Tag ohne Pause ab heute, mit k = ⌈offen ÷ (je Woche ÷ 7)⌉.
 
-## 5. Laufzeit und Neuberechnung
+## 5. Laufzeit, Neuberechnung, Schreiben
 
-- `ziel` liegt in einem Cache (`schule.ziel_cache`). Gerechnet wird nur, wenn sich der Fingerabdruck der Eingaben ändert:
-  - Tag, aktuelles Ziel, Pausen, Klasse/Schulart;
-  - Karten (sitzt, Landung, gesetzt), Plan, Tests, Lernziel-Status, Zusatz, Lerntage;
-  - Einheiten (Status/Version), Themen, Zuordnungen, Quellen.
-- Damit rechnet sich das Feld nach jeder Landung beim nächsten Abruf neu, sonst höchstens einmal am Tag.
-- Inhaltliche Änderungen an einer Einheit ohne neue Version wirken spätestens am nächsten Tag.
-- **Kinder ohne Ziel:** eine Abfrage, kein Rechnen.
-- Nur-Lese-Zugriffe rechnen, legen aber nichts ab.
-- **Nachbau** (170 erfundene Themen, Mittel aus 5):
+- **Lesen** (`schule_konto`, `schule_uebersicht`, `schule_ziel_lesen`) über `schule.ziel_abruf`:
+  - reine Lesefunktion (STABLE, schreibt nie);
+  - liefert das abgelegte Ergebnis, wenn der Fingerabdruck gleich ist, sonst frisch gerechnet;
+  - Kinder ohne Ziel: eine Abfrage.
+- **Schreiben** nur über `schule.ziel_pflegen`:
+  - Aufgerufen von `schule_ziel_setzen` und `schule_ziel_pflegen`.
+  - Sperrt den Lernenden, so wie Setzen und Ablösen. Danach liest es das Ziel, rechnet, hält „erreicht“ fest und legt den Cache ab – alles unter derselben Sperre.
+  - Eine parallele Verschärfung oder Ablösung wartet bzw. wird abgewartet. Ein altes Ziel kann so nicht als erreicht markiert oder reaktiviert werden.
+  - **Entscheidung:** Ein Kind löst die Pflege bewusst selbst aus, aber nur über diese eigene Aktion und nur für sich. Das Konto (STABLE) schreibt nicht.
+- **Fingerabdruck** (vollständig, geordnet):
+  - Tag, aktuelles Ziel (alle Felder), Pausen, Klasse/Schulart/Zweig/Zeitzone;
+  - Karten (sitzt, sitzt_am, gesetzt, wdh_stufe, misch_ok_am, Landung); eine Antwort ohne Landung ändert ihn nicht;
+  - Plan, Testsitzungen, Lernziel-Status, Zusatz, alle Lerntage (geordnete Liste), Mischkarten;
+  - **Version der Lehrplan-/Inhaltstabellen** (`schule.ziel_lehrplan_stand`): Anweisungs-Trigger auf einheit, thema, zuordnung, eintrag, quelle und block_thema erhöhen sie bei jeder Änderung.
+  - Begründung für die Version statt eines Hashes über die Zeilen: Ein Hash über 50 000 Zuordnungen kostet im Test etwa 70 ms; die Version kostet O(1).
+- **Nachbau** (170 erfundene Themen, Mittel aus 5; Rechner belastet):
 
   | Messung | Dauer |
   |---|---|
-  | Fingerabdruck (Cache-Treffer) | 4–5 ms |
-  | volle Rechnung | 130–200 ms (etwa so viel wie `schuljahr_stand`) |
+  | Fingerabdruck | 4,6–9 ms |
+  | volle Rechnung | 140–290 ms |
 
   Der Probelauf misst den Konto-Abruf live und meldet die md5 von Konto und Übersicht vorher → nachher.
 
 ## 6. Was die App ändern müsste (nur beschrieben)
 
-1. Edge-Funktion `lernen-api`: vier Aktionen ergänzen (Abschnitt 2).
+1. Edge-Funktion `lernen-api`: fünf Aktionen ergänzen (Abschnitt 2).
+2a. Nach einer Antwort mit gelandeter Etappe und beim Öffnen der Reisekarte (wenn `ziel` ≠ null) `schule_ziel_pflegen` aufrufen, ohne auf die Antwort zu warten.
 2. Reisekarte des Kindes (oberhalb der Karte): Zeile aus `schule_konto.ziel`; nichts anzeigen bei `null`.
 3. Lehrer-Übersicht je Kind: `ziel` aus `schule_uebersicht.lernende[]`, beide Prognosen.
 4. Lehrer-Formular „Ziel“ je Kind:

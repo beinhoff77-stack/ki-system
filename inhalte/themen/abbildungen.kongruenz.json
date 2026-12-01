@@ -47,6 +47,8 @@
     "titel": "Lehrplan-Ergänzung (LK)",
     "lernziele": [
      "vektor_koordinaten",
+     "verketten",
+     "mittelpunkt",
      "vektor_drehen"
     ]
    }
@@ -2295,6 +2297,338 @@
     "fehler": "Anfang minus Ende rechnen: 1 − 6 = −5 ist falsch herum. Der Vektor zeigt dann von B nach A. Immer ⟦Ende minus Anfang⟧."
    },
    {
+    "lernziel": "verketten",
+    "titel": "Verschiebungen hintereinander",
+    "einstieg": "Ein Lieferroboter fährt erst 3 Felder nach rechts und 1 nach oben. Dann fährt er 2 nach rechts und 4 nach unten. Eine einzige Fahrt ersetzt beide. Man sagt: Die Verschiebungen werden ⟦verkettet⟧.",
+    "woerter": [
+     [
+      "verkettet",
+      "zwei Verschiebungen direkt hintereinander ausgeführt"
+     ],
+     [
+      "Pfeilkette",
+      "Pfeile, bei denen der nächste an der Spitze des vorigen beginnt"
+     ],
+     [
+      "v + w",
+      "Summe der Vektoren: ein Pfeil für „erst v, dann w“"
+     ]
+    ],
+    "bild": {
+     "typ": "koordinaten",
+     "x": [
+      -1,
+      6
+     ],
+     "y": [
+      -4,
+      2
+     ],
+     "pfeile": [
+      [
+       0,
+       0,
+       3,
+       1,
+       "v"
+      ],
+      [
+       3,
+       1,
+       5,
+       -3,
+       "w"
+      ]
+     ]
+    },
+    "schritte": [
+     {
+      "text": "Erst v = (3 | 1), dann w = (2 | −4): eine Pfeilkette.",
+      "bild": {
+       "pfeile": [
+        [
+         0,
+         0,
+         3,
+         1,
+         "v"
+        ],
+        [
+         3,
+         1,
+         5,
+         -3,
+         "w"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Rechts zusammen: 3 + 2 = 5. Oben zusammen: 1 + (−4) = −3."
+     },
+     {
+      "text": "Also ist v + w = ⟦(5 | −3)⟧. Ein Pfeil ersetzt beide Fahrten.",
+      "bild": {
+       "pfeile": [
+        [
+         0,
+         0,
+         3,
+         1,
+         "v"
+        ],
+        [
+         3,
+         1,
+         5,
+         -3,
+         "w"
+        ],
+        [
+         0,
+         0,
+         5,
+         -3,
+         "v + w"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Probe: Auch w + v ergibt (5 | −3). Die Reihenfolge ist egal."
+     },
+     {
+      "text": "Rückwärts: w = (5 | −3) − (3 | 1) = ⟦(2 | −4)⟧."
+     }
+    ],
+    "fehler": "Nicht über Kreuz rechnen: 3 + (−4) und 1 + 2 mischt rechts und oben. Der Roboter käme bei (−1 | 3) an statt bei (5 | −3).",
+    "fehler_bild": {
+     "pfeile": [
+      [
+       0,
+       0,
+       3,
+       1,
+       "v"
+      ],
+      [
+       3,
+       1,
+       5,
+       -3,
+       "w"
+      ],
+      [
+       0,
+       0,
+       -1,
+       3,
+       "falsch"
+      ]
+     ]
+    },
+    "regel": "Hintereinander verschieben heißt: Vektoren ⟦addieren⟧. Rechne v + w = (erste Zahlen addiert | zweite Zahlen addiert)."
+   },
+   {
+    "lernziel": "mittelpunkt",
+    "titel": "Mittelpunkt einer Strecke",
+    "einstieg": "Zwei Freunde wohnen auf einem Stadtplan bei A und bei B. Sie treffen sich auf dem geraden Weg dazwischen, genau in der Mitte. Dieser Treffpunkt ist der ⟦Mittelpunkt⟧ der Strecke [AB].",
+    "woerter": [
+     [
+      "Mittelpunkt",
+      "der Punkt auf der Strecke, der von beiden Enden gleich weit weg ist"
+     ],
+     [
+      "[AB]",
+      "die Strecke von A nach B; A und B sind ihre Endpunkte"
+     ],
+     [
+      "Endpunkt",
+      "Anfang oder Ende einer Strecke"
+     ]
+    ],
+    "bild": {
+     "typ": "koordinaten",
+     "x": [
+      -3,
+      7
+     ],
+     "y": [
+      -1,
+      6
+     ],
+     "punkte": [
+      {
+       "x": -2,
+       "y": 1,
+       "name": "A"
+      },
+      {
+       "x": 6,
+       "y": 5,
+       "name": "B"
+      }
+     ],
+     "strecken": [
+      [
+       -2,
+       1,
+       6,
+       5
+      ]
+     ]
+    },
+    "schritte": [
+     {
+      "text": "Gegeben sind die Endpunkte A(−2 | 1) und B(6 | 5)."
+     },
+     {
+      "text": "x-Wert: (−2 + 6) : 2 = 2, die Mitte zwischen −2 und 6.",
+      "bild": {
+       "strecken": [
+        [
+         -2,
+         0,
+         6,
+         0,
+         "gestrichelt"
+        ]
+       ],
+       "punkte": [
+        {
+         "x": -2,
+         "y": 1,
+         "name": "A"
+        },
+        {
+         "x": 6,
+         "y": 5,
+         "name": "B"
+        },
+        {
+         "x": 2,
+         "y": 0,
+         "name": "x = 2"
+        }
+       ]
+      }
+     },
+     {
+      "text": "y-Wert: (1 + 5) : 2 = 3. Also ist ⟦M(2 | 3)⟧.",
+      "bild": {
+       "strecken": [
+        [
+         -2,
+         1,
+         6,
+         5
+        ]
+       ],
+       "punkte": [
+        {
+         "x": -2,
+         "y": 1,
+         "name": "A"
+        },
+        {
+         "x": 6,
+         "y": 5,
+         "name": "B"
+        },
+        {
+         "x": 2,
+         "y": 3,
+         "name": "M"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Von A nach M ist der Vektor (4 | 2), von M nach B auch.",
+      "bild": {
+       "strecken": [
+        [
+         -2,
+         1,
+         6,
+         5
+        ]
+       ],
+       "punkte": [
+        {
+         "x": -2,
+         "y": 1,
+         "name": "A"
+        },
+        {
+         "x": 6,
+         "y": 5,
+         "name": "B"
+        },
+        {
+         "x": 2,
+         "y": 3,
+         "name": "M"
+        }
+       ],
+       "pfeile": [
+        [
+         -2,
+         1,
+         2,
+         3,
+         "(4 | 2)"
+        ],
+        [
+         2,
+         3,
+         6,
+         5,
+         "(4 | 2)"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Rückwärts: Kennst du A und M, gehe denselben Schritt von M noch einmal: ⟦B⟧."
+     }
+    ],
+    "fehler": "Nicht abziehen: (6 − (−2)) : 2 = 4 ist nur der halbe Weg. Der Treffpunkt liegt bei x = 2, nicht bei x = 4.",
+    "fehler_bild": {
+     "strecken": [
+      [
+       -2,
+       1,
+       6,
+       5
+      ]
+     ],
+     "punkte": [
+      {
+       "x": -2,
+       "y": 1,
+       "name": "A"
+      },
+      {
+       "x": 6,
+       "y": 5,
+       "name": "B"
+      },
+      {
+       "x": 2,
+       "y": 3,
+       "name": "M"
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "name": "falsch"
+      }
+     ]
+    },
+    "regel": "Mittelpunkt: von x-Werten und y-Werten je die ⟦Mitte⟧ nehmen. M = ((xA + xB) : 2 | (yA + yB) : 2)."
+   },
+   {
     "lernziel": "vektor_drehen",
     "titel": "Vektoren um 90° und 180° drehen",
     "einstieg": "Ein Kran schwenkt seinen Ausleger um eine Vierteldrehung. Die Spitze bewegt sich auf einem Kreis. Mit den Koordinaten des Auslegers kann man ihre neue Lage genau ausrechnen.",
@@ -2401,6 +2735,20 @@
     ]
    },
    {
+    "k": "verketten",
+    "text": "Verschiebungen hintereinander",
+    "lernziele": [
+     "verketten"
+    ]
+   },
+   {
+    "k": "mittelpunkt",
+    "text": "Mittelpunkt einer Strecke",
+    "lernziele": [
+     "mittelpunkt"
+    ]
+   },
+   {
     "k": "vektor_drehen",
     "lernziele": [
      "vektor_drehen"
@@ -2422,14 +2770,17 @@
     "drehung",
     "gegenvektor",
     "vektor_koordinaten",
-    "vektor_drehen"
+    "vektor_drehen",
+    "verketten",
+    "mittelpunkt"
    ],
    "testaufgaben_je_lernziel": 1
   },
   "quellen": {
    "erklaerungen": "Eigene Fassung (Claude).",
    "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern (Gymnasium).",
-   "luecken_kl7": "LehrplanPLUS Gymnasium Bayern, M7 2.1 (https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik): Mittelsenkrechte, Lote und Winkelhalbierende konstruieren und das Vorgehen beschreiben; Abstandsprobleme; symmetrische Vierecke ordnen. Prüfungsvorbilder (Typ und Niveau, eigene Zahlen): Bayerischer Mathematik-Test 8 (ISB) 2024 A4b, 2019 A4, 2022 A1, 2014 B, 2023 A3."
+   "luecken_kl7": "LehrplanPLUS Gymnasium Bayern, M7 2.1 (https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik): Mittelsenkrechte, Lote und Winkelhalbierende konstruieren und das Vorgehen beschreiben; Abstandsprobleme; symmetrische Vierecke ordnen. Prüfungsvorbilder (Typ und Niveau, eigene Zahlen): Bayerischer Mathematik-Test 8 (ISB) 2024 A4b, 2019 A4, 2022 A1, 2014 B, 2023 A3.",
+   "luecken_kl7_rs": "LehrplanPLUS Realschule Bayern, M7 Lernbereich 2 (Wahlpflichtfächergruppe I, https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/mathematik/wpfg1): Koordinaten von Vektoren und Punkten berechnen, u. a. Mittelpunkt einer Strecke, auch mithilfe der Vektoraddition. Testbelege (nur Typ und Niveau, eigene Zahlen und Einkleidung): inhalte/pruefmaterial/rs/katalog.md – Jahrgangsstufentest 8 und Klassenarbeiten Kl. 7 (Streckenmittelpunkt 13×, Vektoraddition/Verketten 4×)."
   }
  },
  "aufgaben": [
@@ -16625,6 +16976,1520 @@
    "o": {
     "index": 2
    }
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "luecken",
+   "f": {
+    "text": "Berechne v + w für v = (3 | −5) und w = (−1 | 2).",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     2,
+     -3
+    ]
+   },
+   "c": [
+    "3 + (-1)",
+    "(-5) + 2"
+   ],
+   "w": "Erste Zahlen: 3 + (−1) = 2. Zweite Zahlen: −5 + 2 = −3. v + w = (2 | −3).",
+   "h": "Addiere die ersten Zahlen und die zweiten Zahlen getrennt."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Die Zeichnung zeigt eine Pfeilkette: erst v, dann w. Welcher Vektor ersetzt beide Verschiebungen?",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      -1,
+      5
+     ],
+     "pfeile": [
+      [
+       0,
+       0,
+       4,
+       1,
+       "v"
+      ],
+      [
+       4,
+       1,
+       2,
+       4,
+       "w"
+      ]
+     ]
+    }
+   },
+   "a": [
+    "(6 | −2)",
+    "(2 | 4)",
+    "(7 | −1)",
+    "(−2 | 3)"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Abgelesen: v = (4 | 1), w = (−2 | 3). v + w = (4 + (−2) | 1 + 3) = (2 | 4). Das ist der Pfeil vom Anfang von v zur Spitze von w.",
+   "h": "Der neue Pfeil geht vom Anfang des ersten Pfeils zur Spitze des letzten."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Punkt wird erst mit v = (−4 | 1) und danach mit w = (6 | 3) verschoben. Mit welchem einzelnen Vektor geht das in einem Schritt?",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     2,
+     4
+    ]
+   },
+   "c": [
+    "(-4) + 6",
+    "1 + 3"
+   ],
+   "w": "v + w = (−4 + 6 | 1 + 3) = (2 | 4).",
+   "h": "Zwei Verschiebungen hintereinander: Vektoren addieren."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Rechnung beschreibt: erst mit v = (2 | 5) verschieben, dann mit w = (−3 | 1)?"
+   },
+   "a": [
+    "(2 + (−3) | 5 + 1)",
+    "(2 + 5 | −3 + 1)",
+    "(2 − (−3) | 5 − 1)",
+    "(2 · (−3) | 5 · 1)"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Erste Zahlen zusammen, zweite Zahlen zusammen: (2 + (−3) | 5 + 1) = (−1 | 6).",
+   "h": "Was gehört bei beiden Vektoren zu „nach rechts“, was zu „nach oben“?"
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Punkt wird erst mit v = (5 | −2) und dann mit einem Vektor w verschoben. Insgesamt ist er um (1 | 4) gewandert. Berechne w.",
+    "schablone": "w = (□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     -4,
+     6
+    ]
+   },
+   "c": [
+    "1 - 5",
+    "4 - (-2)"
+   ],
+   "w": "v + w = (1 | 4), also w = (1 | 4) − (5 | −2) = (1 − 5 | 4 − (−2)) = (−4 | 6). Probe: (5 | −2) + (−4 | 6) = (1 | 4).",
+   "h": "Was muss zu v noch dazukommen, damit das Ganze herauskommt?"
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Schiff fährt erst 7 km nach Osten und 2 km nach Süden, danach 3 km nach Westen und 6 km nach Norden. Schreibe Vektoren als (nach Osten | nach Norden) in km; Westen und Süden sind negativ. Mit welchem Vektor wäre es direkt zum Ziel gefahren?",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     4,
+     4
+    ]
+   },
+   "c": [
+    "7 + (-3)",
+    "(-2) + 6"
+   ],
+   "w": "Erste Fahrt (7 | −2), zweite Fahrt (−3 | 6). Zusammen: (7 + (−3) | −2 + 6) = (4 | 4): 4 km nach Osten und 4 km nach Norden.",
+   "h": "Schreibe beide Fahrten als Vektoren und addiere sie."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "luecken",
+   "f": {
+    "text": "P(−2 | 3) wird erst mit v = (4 | −6) und danach mit w = (−1 | 5) verschoben. Wo liegt der Bildpunkt P″?",
+    "schablone": "P″(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     1,
+     2
+    ]
+   },
+   "c": [
+    "(-2) + 4 + (-1)",
+    "3 + (-6) + 5"
+   ],
+   "w": "P′ = (−2 + 4 | 3 + (−6)) = (2 | −3). P″ = (2 + (−1) | −3 + 5) = (1 | 2). Oder gleich mit v + w = (3 | −1).",
+   "h": "Verschiebe zweimal hintereinander – oder addiere zuerst die Vektoren."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 2,
+   "g": "darstellung",
+   "y": "luecken",
+   "f": {
+    "text": "Lies die Vektoren v und w aus der Zeichnung ab und gib v + w an.",
+    "schablone": "v + w = (□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -4,
+      3
+     ],
+     "y": [
+      -2,
+      5
+     ],
+     "pfeile": [
+      [
+       -3,
+       1,
+       0,
+       -1,
+       "v"
+      ],
+      [
+       0,
+       -1,
+       2,
+       4,
+       "w"
+      ]
+     ]
+    }
+   },
+   "o": {
+    "werte": [
+     5,
+     3
+    ]
+   },
+   "c": [
+    "3 + 2",
+    "(-2) + 5"
+   ],
+   "w": "v geht 3 nach rechts und 2 nach unten: v = (3 | −2). w geht 2 nach rechts und 5 nach oben: w = (2 | 5). v + w = (5 | 3).",
+   "h": "Zähle bei jedem Pfeil die Kästchen nach rechts und nach oben (nach unten negativ)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr",
+   "y": "luecken",
+   "f": {
+    "text": "Für zwei Vektoren gilt v + w = (−3 | 8). Es ist w = (2 | 5). Gib v an.",
+    "schablone": "v = (□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     -5,
+     3
+    ]
+   },
+   "c": [
+    "(-3) - 2",
+    "8 - 5"
+   ],
+   "w": "v = (−3 | 8) − (2 | 5) = (−3 − 2 | 8 − 5) = (−5 | 3). Probe: (−5 | 3) + (2 | 5) = (−3 | 8).",
+   "h": "Ziehe den bekannten Vektor von der Summe ab."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "luecken",
+   "f": {
+    "text": "Berechne u + v + w für u = (2 | −1), v = (−5 | 4) und w = (6 | 3).",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     3,
+     6
+    ]
+   },
+   "c": [
+    "2 + (-5) + 6",
+    "(-1) + 4 + 3"
+   ],
+   "w": "Erste Zahlen: 2 + (−5) + 6 = 3. Zweite Zahlen: −1 + 4 + 3 = 6. Ergebnis (3 | 6).",
+   "h": "Bei drei Vektoren genauso: alle ersten Zahlen, dann alle zweiten Zahlen addieren."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Kind rechnet: (4 | −2) + (−1 | 5) = (4 + 5 | −2 + (−1)) = (9 | −3). Was stimmt?"
+   },
+   "a": [
+    "Richtig: Man addiert die Zahlen über Kreuz.",
+    "Falsch: Man muss abziehen. Richtig ist (5 | −7).",
+    "Falsch: Richtig ist (9 | 3), nur ein Vorzeichen stimmt nicht.",
+    "Falsch: Es hat über Kreuz addiert. Richtig ist (3 | 3)."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Erste Zahlen gehören zusammen: 4 + (−1) = 3. Zweite Zahlen: −2 + 5 = 3. Richtig ist (3 | 3); das Kind hat 4 mit 5 und −2 mit −1 verbunden.",
+   "h": "Rechne selbst und vergleiche, welche Zahlen das Kind zusammengezählt hat."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 3,
+   "g": "rueckwaerts",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Punkt P wird erst mit v = (3 | −4) und dann mit w = (−6 | 1) verschoben. Er landet bei P″(2 | 5). Wo lag P?",
+    "schablone": "P(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     5,
+     8
+    ]
+   },
+   "c": [
+    "2 - 3 - (-6)",
+    "5 - (-4) - 1"
+   ],
+   "w": "v + w = (−3 | −3). Rückwärts: P = P″ − (v + w) = (2 − (−3) | 5 − (−3)) = (5 | 8). Probe: (5 | 8) + (−3 | −3) = (2 | 5).",
+   "h": "Gehe den Weg zurück: Welche Verschiebung macht beide zusammen rückgängig?"
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden",
+   "y": "auswahl",
+   "f": {
+    "text": "Stimmt: Erst mit v und dann mit w verschieben führt immer zum selben Punkt wie erst mit w und dann mit v?"
+   },
+   "a": [
+    "Nein: Die Reihenfolge ändert immer den Endpunkt.",
+    "Nur, wenn v und w gleich lang sind.",
+    "Ja: v + w und w + v haben dieselben Zahlen, weil man beim Addieren tauschen darf.",
+    "Nur, wenn beide Vektoren nach rechts zeigen."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "v + w = (v₁ + w₁ | v₂ + w₂) und w + v = (w₁ + v₁ | w₂ + v₂). Beim Addieren darf man tauschen, also ist das derselbe Vektor. Beispiel: (3 | 1) + (2 | −4) = (5 | −3) = (2 | −4) + (3 | 1).",
+   "h": "Probiere es mit zwei Vektoren aus und denke an die Regel für Plus."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 3,
+   "g": "verknuepfen",
+   "y": "luecken",
+   "f": {
+    "text": "ABCD ist ein Parallelogramm. Zur Erinnerung: Gegenüberliegende Seiten eines Parallelogramms sind gleich lang und parallel. Der Vektor von A nach B ist (5 | 1), der Vektor von A nach D ist (2 | 4). Welcher Vektor führt von A nach C?",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     7,
+     5
+    ]
+   },
+   "c": [
+    "5 + 2",
+    "1 + 4"
+   ],
+   "w": "Im Parallelogramm ist der Vektor von B nach C gleich dem von A nach D: (2 | 4). Von A nach C: erst A → B, dann B → C. (5 | 1) + (2 | 4) = (7 | 5).",
+   "h": "Von A nach C kommst du über B. Welcher Vektor führt im Parallelogramm von B nach C?"
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer",
+   "y": "luecken",
+   "f": {
+    "text": "Eine Drohne soll von S(1 | 2) nach Z(9 | −3). Sie fliegt erst mit v = (4 | 3) und dann mit w = (−2 | −1). Mit welchem dritten Vektor kommt sie genau ans Ziel?",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     6,
+     -7
+    ]
+   },
+   "c": [
+    "9 - 1 - 4 - (-2)",
+    "(-3) - 2 - 3 - (-1)"
+   ],
+   "w": "Ganzer Weg: Z − S = (8 | −5). Schon geflogen: v + w = (2 | 2). Rest: (8 | −5) − (2 | 2) = (6 | −7). Probe: (2 | 2) + (6 | −7) = (8 | −5).",
+   "h": "Der ganze Weg von S nach Z ist eine Pfeilkette aus drei Pfeilen."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung",
+   "y": "auswahl",
+   "f": {
+    "text": "A, B, C und D sind vier Punkte. Man verschiebt erst mit dem Vektor von A nach B, dann mit dem von B nach C und dann mit dem von C nach D. Welcher einzelne Vektor ersetzt diese drei Verschiebungen?"
+   },
+   "a": [
+    "der Vektor von A nach D",
+    "der Vektor von D nach A",
+    "der Vektor von A nach C",
+    "der Vektor von B nach D"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Die drei Pfeile bilden eine Pfeilkette A → B → C → D. Der Ersatzpfeil geht vom Anfang der Kette (A) zu ihrem Ende (D).",
+   "h": "Wo beginnt die Pfeilkette, und wo endet sie?"
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter",
+   "y": "zahl",
+   "f": {
+    "text": "Für eine Zahl a ist v = (a | 3) und w = (5 | 2 − a). Für welche Zahl a verschiebt v + w einen Punkt nur nach oben oder unten, aber nicht nach links oder rechts?"
+   },
+   "o": {
+    "wert": -5
+   },
+   "c": "-5",
+   "w": "v + w = (a + 5 | 3 + 2 − a) = (a + 5 | 5 − a). Nicht nach links oder rechts heißt: erste Zahl 0. a + 5 = 0, also a = −5. Dann ist v + w = (0 | 10).",
+   "h": "Welche Zahl von v + w gibt an, wie weit nach rechts oder links es geht?"
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung",
+   "y": "luecken",
+   "f": {
+    "text": "P(4 | −1) wird mit v = (−3 | 5) auf P′ verschoben, danach P′ mit w = (6 | −2) auf P″. a) Berechne P′. b) Gib den Vektor an, der P direkt auf P″ verschiebt.",
+    "schablone": "P′(□ | □); (□ | □)",
+    "hinweis": "Erst P′ (x, y), dann den Vektor."
+   },
+   "o": {
+    "werte": [
+     1,
+     4,
+     3,
+     3
+    ]
+   },
+   "c": [
+    "4 + (-3)",
+    "(-1) + 5",
+    "(-3) + 6",
+    "5 + (-2)"
+   ],
+   "w": "a) P′ = (4 + (−3) | −1 + 5) = (1 | 4). b) v + w = (−3 + 6 | 5 + (−2)) = (3 | 3). Probe: P″ = (7 | 2) = (4 | −1) + (3 | 3).",
+   "h": "Teil b brauchst du P′ nicht: Zwei Verschiebungen hintereinander ergeben v + w."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Roboter startet bei (0 | 0). Seine 1. Fahrt ist 1 Einheit lang, die 2. Fahrt 2 Einheiten, die 3. Fahrt 3 Einheiten und so weiter. Die Richtungen wechseln der Reihe nach: rechts, oben, links, unten, rechts, oben, … Wo steht er nach 8 Fahrten?",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     -4,
+     -4
+    ]
+   },
+   "c": [
+    "1 - 3 + 5 - 7",
+    "2 - 4 + 6 - 8"
+   ],
+   "w": "Als Vektoren: (1 | 0), (0 | 2), (−3 | 0), (0 | −4), (5 | 0), (0 | 6), (−7 | 0), (0 | −8). Erste Zahlen: 1 − 3 + 5 − 7 = −4. Zweite Zahlen: 2 − 4 + 6 − 8 = −4. Er steht bei (−4 | −4).",
+   "h": "Schreibe jede Fahrt als Vektor. Addiere dann getrennt die ersten und die zweiten Zahlen – vielleicht paarweise."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Roboter macht genau 7 Fahrten. Jede Fahrt ist entweder a = (2 | 1) oder b = (1 | 3). Er startet bei (0 | 0) und kommt bei (11 | 13) an. Wie oft ist er die Fahrt b gefahren?"
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "7 - (11 - 7)",
+   "w": "Wären alle 7 Fahrten b, käme er bei x = 7 an. Jede Fahrt a statt b bringt 1 mehr nach rechts (2 statt 1). Für x = 11 braucht er 11 − 7 = 4 Fahrten a, also 7 − 4 = 3 Fahrten b. Probe: 4 · (2 | 1) + 3 · (1 | 3) = (8 + 3 | 4 + 9) = (11 | 13).",
+   "h": "Stell dir vor, alle Fahrten wären b. Was ändert sich, wenn du eine davon durch a ersetzt?"
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "test",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Ein Punkt wird erst mit v = (−2 | 7) und dann mit einem Vektor w verschoben. Insgesamt wandert er um (3 | −1). Berechne w.",
+    "schablone": "w = (□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     5,
+     -8
+    ]
+   },
+   "c": [
+    "3 - (-2)",
+    "(-1) - 7"
+   ],
+   "w": "w = (3 | −1) − (−2 | 7) = (3 − (−2) | −1 − 7) = (5 | −8). Probe: (−2 | 7) + (5 | −8) = (3 | −1)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Berechne v + w für v = (−6 | 2) und w = (4 | 3).",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     -2,
+     5
+    ]
+   },
+   "c": [
+    "(-6) + 4",
+    "2 + 3"
+   ],
+   "w": "(−6 + 4 | 2 + 3) = (−2 | 5)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Berechne v + w für v = (1 | −7) und w = (5 | −2).",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     6,
+     -9
+    ]
+   },
+   "c": [
+    "1 + 5",
+    "(-7) + (-2)"
+   ],
+   "w": "(1 + 5 | −7 + (−2)) = (6 | −9)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Für zwei Vektoren gilt v + w = (4 | 0). Es ist v = (7 | −3). Gib w an.",
+    "schablone": "w = (□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     -3,
+     3
+    ]
+   },
+   "c": [
+    "4 - 7",
+    "0 - (-3)"
+   ],
+   "w": "w = (4 | 0) − (7 | −3) = (4 − 7 | 0 − (−3)) = (−3 | 3)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Berechne v + w für v = (−8 | 5) und w = (3 | −2).",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     -5,
+     3
+    ]
+   },
+   "c": [
+    "(-8) + 3",
+    "5 + (-2)"
+   ],
+   "w": "(−8 + 3 | 5 + (−2)) = (−5 | 3)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Berechne v + w für v = (0 | −4) und w = (−5 | 9).",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     -5,
+     5
+    ]
+   },
+   "c": [
+    "0 + (-5)",
+    "(-4) + 9"
+   ],
+   "w": "(0 + (−5) | −4 + 9) = (−5 | 5)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Ein Punkt wird erst mit v = (6 | 1) und danach mit w = (−2 | −5) verschoben. Mit welchem einzelnen Vektor geht das in einem Schritt?",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     4,
+     -4
+    ]
+   },
+   "c": [
+    "6 + (-2)",
+    "1 + (-5)"
+   ],
+   "w": "v + w = (6 + (−2) | 1 + (−5)) = (4 | −4)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "P(3 | −4) wird erst mit v = (−5 | 2) und danach mit w = (1 | 6) verschoben. Wo liegt der Bildpunkt P″?",
+    "schablone": "P″(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     -1,
+     4
+    ]
+   },
+   "c": [
+    "3 + (-5) + 1",
+    "(-4) + 2 + 6"
+   ],
+   "w": "v + w = (−4 | 8). P″ = (3 + (−4) | −4 + 8) = (−1 | 4)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Ein Punkt wird erst mit einem Vektor v und dann mit w = (−3 | −1) verschoben. Insgesamt wandert er um (2 | −6). Berechne v.",
+    "schablone": "v = (□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     5,
+     -5
+    ]
+   },
+   "c": [
+    "2 - (-3)",
+    "(-6) - (-1)"
+   ],
+   "w": "v = (2 | −6) − (−3 | −1) = (2 − (−3) | −6 − (−1)) = (5 | −5)."
+  },
+  {
+   "l": "verketten",
+   "t": "verketten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Rechnung beschreibt: erst mit v = (−4 | 3) verschieben, dann mit w = (6 | −1)?"
+   },
+   "a": [
+    "(−4 + 3 | 6 + (−1))",
+    "(−4 + 6 | 3 + (−1))",
+    "(−4 − 6 | 3 − (−1))",
+    "(−4 + (−1) | 3 + 6)"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Erste Zahlen zusammen, zweite Zahlen zusammen: (−4 + 6 | 3 + (−1)) = (2 | 2)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "luecken",
+   "f": {
+    "text": "Berechne den Mittelpunkt M der Strecke [AB] mit A(1 | −3) und B(7 | 5).",
+    "schablone": "M(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     4,
+     1
+    ]
+   },
+   "c": [
+    "(1 + 7) / 2",
+    "((-3) + 5) / 2"
+   ],
+   "w": "M = ((1 + 7) : 2 | (−3 + 5) : 2) = (4 | 1).",
+   "h": "Addiere die beiden x-Werte und teile durch 2. Mache dasselbe mit den y-Werten."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Im Koordinatensystem sind die Strecke [AB] und drei Punkte R, S und T eingezeichnet. Welcher Punkt ist der Mittelpunkt von [AB]?",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -4,
+      6
+     ],
+     "y": [
+      -2,
+      4
+     ],
+     "punkte": [
+      {
+       "x": -3,
+       "y": -1,
+       "name": "A"
+      },
+      {
+       "x": 5,
+       "y": 3,
+       "name": "B"
+      },
+      {
+       "x": 4,
+       "y": 2,
+       "name": "R"
+      },
+      {
+       "x": 1,
+       "y": 1,
+       "name": "S"
+      },
+      {
+       "x": 3,
+       "y": 2,
+       "name": "T"
+      }
+     ],
+     "strecken": [
+      [
+       -3,
+       -1,
+       5,
+       3
+      ]
+     ]
+    }
+   },
+   "a": [
+    "R",
+    "S",
+    "T"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "A(−3 | −1), B(5 | 3). M = ((−3 + 5) : 2 | (−1 + 3) : 2) = (1 | 1). Das ist S. T(3 | 2) liegt auch auf [AB], aber näher bei B.",
+   "h": "Lies A und B ab und rechne die Mitte der x-Werte und der y-Werte aus."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "zahl",
+   "f": {
+    "text": "Die Strecke [PQ] hat die Endpunkte P(−6 | 2) und Q(4 | 8). Welche x-Koordinate hat ihr Mittelpunkt?"
+   },
+   "o": {
+    "wert": -1
+   },
+   "c": "((-6) + 4) / 2",
+   "w": "x-Wert des Mittelpunkts: (−6 + 4) : 2 = −2 : 2 = −1. (Der y-Wert wäre (2 + 8) : 2 = 5.)",
+   "h": "Nur die x-Werte der beiden Endpunkte werden gebraucht."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Welcher Punkt ist der Mittelpunkt der Strecke [AB] mit A(2 | 9) und B(8 | 3)?"
+   },
+   "a": [
+    "M(3 | −3)",
+    "M(5 | 6)",
+    "M(10 | 12)",
+    "M(6 | 5)"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "M = ((2 + 8) : 2 | (9 + 3) : 2) = (5 | 6).",
+   "h": "Mitte der x-Werte, Mitte der y-Werte."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr",
+   "y": "luecken",
+   "f": {
+    "text": "M(3 | −2) ist der Mittelpunkt der Strecke [AB]. Es ist A(−1 | 4). Berechne B.",
+    "schablone": "B(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     7,
+     -8
+    ]
+   },
+   "c": [
+    "2 * 3 - (-1)",
+    "2 * (-2) - 4"
+   ],
+   "w": "Von A nach M: (3 − (−1) | −2 − 4) = (4 | −6). Von M nach B ist es genauso weit: B = (3 + 4 | −2 + (−6)) = (7 | −8). Kurz: B = 2 · M − A. Probe: ((−1 + 7) : 2 | (4 + (−8)) : 2) = (3 | −2).",
+   "h": "Gehe von A nach M – und noch einmal denselben Weg weiter."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "luecken",
+   "f": {
+    "text": "Auf einer Wanderkarte (1 Kästchen = 1 km) liegt die Hütte bei H(−5 | 3) und der See bei S(7 | −1). Auf dem geraden Weg dazwischen soll genau in der Mitte ein Rastplatz R entstehen. Wo liegt er?",
+    "schablone": "R(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     1,
+     1
+    ]
+   },
+   "c": [
+    "((-5) + 7) / 2",
+    "(3 + (-1)) / 2"
+   ],
+   "w": "R = ((−5 + 7) : 2 | (3 + (−1)) : 2) = (1 | 1).",
+   "h": "Der Rastplatz ist der Mittelpunkt der Strecke [HS]."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "luecken",
+   "f": {
+    "text": "Gegeben sind A(−4 | −1) und B(6 | 7). M ist der Mittelpunkt der Strecke [AB]. Gib den Vektor von A nach M an.",
+    "schablone": "(□ | □)",
+    "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
+   },
+   "o": {
+    "werte": [
+     5,
+     4
+    ]
+   },
+   "c": [
+    "(6 - (-4)) / 2",
+    "(7 - (-1)) / 2"
+   ],
+   "w": "Vektor von A nach B: (6 − (−4) | 7 − (−1)) = (10 | 8). Bis zur Mitte ist es die Hälfte: (5 | 4). Probe: M = A + (5 | 4) = (1 | 3) = ((−4 + 6) : 2 | (−1 + 7) : 2).",
+   "h": "Der Weg von A zur Mitte ist halb so lang wie der Weg von A nach B."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 2,
+   "g": "darstellung",
+   "y": "luecken",
+   "f": {
+    "text": "Lies die Endpunkte A und B der Strecke ab und berechne ihren Mittelpunkt M.",
+    "schablone": "M(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein.",
+    "grafik": {
+     "typ": "koordinaten",
+     "x": [
+      -3,
+      5
+     ],
+     "y": [
+      -4,
+      6
+     ],
+     "punkte": [
+      {
+       "x": -2,
+       "y": 5,
+       "name": "A"
+      },
+      {
+       "x": 4,
+       "y": -3,
+       "name": "B"
+      }
+     ],
+     "strecken": [
+      [
+       -2,
+       5,
+       4,
+       -3
+      ]
+     ]
+    }
+   },
+   "o": {
+    "werte": [
+     1,
+     1
+    ]
+   },
+   "c": [
+    "((-2) + 4) / 2",
+    "(5 + (-3)) / 2"
+   ],
+   "w": "Abgelesen: A(−2 | 5), B(4 | −3). M = ((−2 + 4) : 2 | (5 + (−3)) : 2) = (1 | 1).",
+   "h": "Erst die Koordinaten von A und B ablesen, dann die Mitte berechnen."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr",
+   "y": "zahl",
+   "f": {
+    "text": "Der Mittelpunkt der Strecke [PQ] ist M(0 | 5). Der Endpunkt P liegt bei (−3 | 2). Welche y-Koordinate hat Q?"
+   },
+   "o": {
+    "wert": 8
+   },
+   "c": "2 * 5 - 2",
+   "w": "Von P nach M geht es in y-Richtung 5 − 2 = 3 nach oben. Von M nach Q noch einmal 3: 5 + 3 = 8. (Ganz: Q = (3 | 8).)",
+   "h": "Q liegt hinter M genauso weit wie P davor."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "luecken",
+   "f": {
+    "text": "Gegeben sind A(−3 | 4) und B(5 | 0). M ist der Mittelpunkt von [AB]. M wird mit v = (2 | −5) verschoben. Wo liegt M′?",
+    "schablone": "M′(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     3,
+     -3
+    ]
+   },
+   "c": [
+    "((-3) + 5) / 2 + 2",
+    "(4 + 0) / 2 + (-5)"
+   ],
+   "w": "M = ((−3 + 5) : 2 | (4 + 0) : 2) = (1 | 2). M′ = (1 + 2 | 2 + (−5)) = (3 | −3).",
+   "h": "Zuerst den Mittelpunkt, dann verschieben."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Kind berechnet den Mittelpunkt von A(−4 | 6) und B(8 | 2) so: M((8 − (−4)) : 2 | (6 − 2) : 2) = M(6 | 2). Was stimmt?"
+   },
+   "a": [
+    "Falsch: Es hat die Koordinaten abgezogen. Richtig ist M(2 | 4).",
+    "Richtig: Der Mittelpunkt ist die halbe Differenz der Koordinaten.",
+    "Falsch: Man muss durch 4 teilen. Richtig ist M(3 | 1).",
+    "Falsch: Es hat nur das Vorzeichen vergessen. Richtig ist M(−6 | −2)."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Richtig: M = ((−4 + 8) : 2 | (6 + 2) : 2) = (2 | 4). (6 | 2) ist die Hälfte des Vektors von A nach B, also nur der halbe Weg – nicht der Punkt.",
+   "h": "Rechne den Mittelpunkt selbst aus und vergleiche mit dem Rechenweg."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter",
+   "y": "zahl",
+   "f": {
+    "text": "Für eine Zahl a liegen die Punkte A(2a | 5) und B(6 | 2a − 1). Für welche Zahl a liegt der Mittelpunkt von [AB] auf der x-Achse?"
+   },
+   "o": {
+    "wert": -2
+   },
+   "c": "-(5 - 1) / 2",
+   "w": "Auf der x-Achse ist die y-Koordinate 0. y-Wert von M: (5 + 2a − 1) : 2 = (4 + 2a) : 2 = 2 + a. 2 + a = 0, also a = −2. Probe: A(−4 | 5), B(6 | −5), M(1 | 0).",
+   "h": "Welche Koordinate ist bei einem Punkt auf der x-Achse gleich 0?"
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung",
+   "y": "luecken",
+   "f": {
+    "text": "Gegeben sind A(−3 | 2) und B(5 | −4). a) Berechne den Mittelpunkt M von [AB]. b) Der Punkt C ist so gewählt, dass B der Mittelpunkt der Strecke [AC] ist. Berechne C.",
+    "schablone": "M(□ | □); C(□ | □)",
+    "hinweis": "Erst M (x, y), dann C (x, y)."
+   },
+   "o": {
+    "werte": [
+     1,
+     -1,
+     13,
+     -10
+    ]
+   },
+   "c": [
+    "((-3) + 5) / 2",
+    "(2 + (-4)) / 2",
+    "2 * 5 - (-3)",
+    "2 * (-4) - 2"
+   ],
+   "w": "a) M = ((−3 + 5) : 2 | (2 + (−4)) : 2) = (1 | −1). b) Von A nach B: (8 | −6). Von B noch einmal so weit: C = (5 + 8 | −4 + (−6)) = (13 | −10). Kurz: C = 2 · B − A.",
+   "h": "In b) ist B die Mitte von [AC]: Von A nach B ist es genauso weit wie von B nach C."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden",
+   "y": "auswahl",
+   "f": {
+    "text": "M ist der Mittelpunkt der Strecke [AB]. Stimmt: Der Vektor von A nach M ist derselbe wie der Vektor von M nach B?"
+   },
+   "a": [
+    "Nein: Die beiden Vektoren sind Gegenvektoren.",
+    "Nein: Der Vektor von M nach B ist doppelt so lang.",
+    "Nur, wenn die Strecke [AB] waagrecht liegt.",
+    "Ja: Beide Hälften sind gleich lang und zeigen in dieselbe Richtung."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "M teilt [AB] in zwei gleich lange Hälften. Beide Pfeile zeigen von A in Richtung B. Beispiel: A(−2 | 1), M(2 | 3), B(6 | 5): beide Vektoren sind (4 | 2).",
+   "h": "Probiere es an einem Beispiel aus: Rechne beide Vektoren aus."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 3,
+   "g": "verknuepfen",
+   "y": "luecken",
+   "f": {
+    "text": "ABCD ist ein Parallelogramm. Seine Diagonalen [AC] und [BD] halbieren sich gegenseitig. Es ist A(−2 | −1), C(6 | 5) und B(5 | 0). Berechne D.",
+    "schablone": "D(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     -1,
+     4
+    ]
+   },
+   "c": [
+    "2 * ((-2) + 6) / 2 - 5",
+    "2 * ((-1) + 5) / 2 - 0"
+   ],
+   "w": "Die Diagonalen schneiden sich in ihrer Mitte M = ((−2 + 6) : 2 | (−1 + 5) : 2) = (2 | 2). M ist auch die Mitte von [BD]: D = 2 · M − B = (4 − 5 | 4 − 0) = (−1 | 4). Probe: Vektor von A nach B (7 | 1) = Vektor von D nach C (7 | 1).",
+   "h": "Der Schnittpunkt der Diagonalen ist der Mittelpunkt von [AC] – und auch von [BD]."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung",
+   "y": "auswahl",
+   "f": {
+    "text": "Die Strecke [AB] hat den Mittelpunkt M. Nur der Endpunkt B wird mit v = (6 | −4) verschoben; A bleibt liegen. Mit welchem Vektor wandert dabei der Mittelpunkt?"
+   },
+   "a": [
+    "mit (6 | −4)",
+    "gar nicht, weil A liegen bleibt",
+    "mit (3 | −2)",
+    "mit (12 | −8)"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "M ist der Durchschnitt von A und B. Ändert sich nur B um (6 | −4), ändert sich der Durchschnitt um die Hälfte: (3 | −2). Beispiel: A(0 | 0), B(2 | 2), M(1 | 1); B′(8 | −2), M′(4 | −1); M wandert um (3 | −2).",
+   "h": "Probiere es mit A(0 | 0) und B(2 | 2) aus."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer",
+   "y": "luecken",
+   "f": {
+    "text": "Ein gerader Radweg führt von S(−4 | 2) nach Z(12 | 10) (1 Einheit = 100 m). Nach einem Viertel des Weges, von S aus gemessen, steht eine Bank. Wo steht sie?",
+    "schablone": "Bank(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     0,
+     4
+    ]
+   },
+   "c": [
+    "((-4) + ((-4) + 12) / 2) / 2",
+    "(2 + (2 + 10) / 2) / 2"
+   ],
+   "w": "Mitte des Weges: M = ((−4 + 12) : 2 | (2 + 10) : 2) = (4 | 6). Ein Viertel ist die Mitte zwischen S und M: ((−4 + 4) : 2 | (2 + 6) : 2) = (0 | 4).",
+   "h": "Ein Viertel des Weges ist die Hälfte der Hälfte."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "uebung",
+   "s": 3,
+   "g": "rueckwaerts",
+   "y": "luecken",
+   "f": {
+    "text": "Die Strecke [AB] wird mit v = (−2 | 3) verschoben. Der Mittelpunkt der Bildstrecke ist M′(1 | 5). Außerdem ist A(−4 | 0). Berechne B.",
+    "schablone": "B(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     10,
+     4
+    ]
+   },
+   "c": [
+    "2 * (1 - (-2)) - (-4)",
+    "2 * (5 - 3) - 0"
+   ],
+   "w": "Die Verschiebung rückgängig machen: M = M′ − v = (1 − (−2) | 5 − 3) = (3 | 2). Dann B = 2 · M − A = (6 − (−4) | 4 − 0) = (10 | 4). Probe: Mitte von A und B ist ((−4 + 10) : 2 | (0 + 4) : 2) = (3 | 2).",
+   "h": "Zuerst den Mittelpunkt der ursprünglichen Strecke finden."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "luecken",
+   "f": {
+    "text": "Im Dreieck ABC ist (1 | 2) der Mittelpunkt von [AB], (5 | 4) der Mittelpunkt von [BC] und (3 | 6) der Mittelpunkt von [CA]. Berechne A.",
+    "schablone": "A(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     -1,
+     4
+    ]
+   },
+   "c": [
+    "1 + 3 - 5",
+    "2 + 6 - 4"
+   ],
+   "w": "Nenne die Mitten M(1 | 2) auf [AB], N(5 | 4) auf [BC], K(3 | 6) auf [CA]. Es gilt A + B = 2 · M, B + C = 2 · N, C + A = 2 · K. Alle drei addiert: 2 · (A + B + C) = 2 · (M + N + K), also A + B + C = M + N + K = (9 | 12). A = (A + B + C) − (B + C) = (9 | 12) − (10 | 8) = (−1 | 4). Probe: B = (2 | 4) − (−1 | 4) = (3 | 0), C = (10 | 8) − (3 | 0) = (7 | 8); Mitte von C und A: (3 | 6).",
+   "h": "Schreibe für jede Seite auf, was die beiden Ecken zusammen ergeben (Ecke plus Ecke = 2 · Mitte)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "luecken",
+   "f": {
+    "text": "Es ist A(0 | 0) und B(64 | 32). M₁ ist der Mittelpunkt von [AB], M₂ der Mittelpunkt von [AM₁], M₃ der Mittelpunkt von [AM₂] und so weiter. Wo liegt M₅?",
+    "schablone": "M₅(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     2,
+     1
+    ]
+   },
+   "c": [
+    "64 / 2 / 2 / 2 / 2 / 2",
+    "32 / 2 / 2 / 2 / 2 / 2"
+   ],
+   "w": "Weil A im Ursprung liegt, halbiert jeder Schritt beide Koordinaten: M₁(32 | 16), M₂(16 | 8), M₃(8 | 4), M₄(4 | 2), M₅(2 | 1).",
+   "h": "Was passiert mit den Koordinaten, wenn ein Endpunkt im Ursprung liegt?"
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "test",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Der Mittelpunkt der Strecke [AB] ist M(−1 | 3). Der Endpunkt B liegt bei (5 | −2). Berechne A.",
+    "schablone": "A(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     -7,
+     8
+    ]
+   },
+   "c": [
+    "2 * (-1) - 5",
+    "2 * 3 - (-2)"
+   ],
+   "w": "Von B nach M: (−1 − 5 | 3 − (−2)) = (−6 | 5). Von M noch einmal so weit: A = (−1 + (−6) | 3 + 5) = (−7 | 8). Probe: ((−7 + 5) : 2 | (8 + (−2)) : 2) = (−1 | 3)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Berechne den Mittelpunkt M der Strecke [AB] mit A(−5 | 7) und B(3 | −1).",
+    "schablone": "M(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     -1,
+     3
+    ]
+   },
+   "c": [
+    "((-5) + 3) / 2",
+    "(7 + (-1)) / 2"
+   ],
+   "w": "M = ((−5 + 3) : 2 | (7 + (−1)) : 2) = (−1 | 3)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Berechne den Mittelpunkt M der Strecke [AB] mit A(4 | −6) und B(10 | 2).",
+    "schablone": "M(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     7,
+     -2
+    ]
+   },
+   "c": [
+    "(4 + 10) / 2",
+    "((-6) + 2) / 2"
+   ],
+   "w": "M = ((4 + 10) : 2 | (−6 + 2) : 2) = (7 | −2)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "korrektur",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "M(2 | 2) ist der Mittelpunkt der Strecke [AB]. Es ist A(−3 | 5). Berechne B.",
+    "schablone": "B(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     7,
+     -1
+    ]
+   },
+   "c": [
+    "2 * 2 - (-3)",
+    "2 * 2 - 5"
+   ],
+   "w": "B = 2 · M − A = (4 − (−3) | 4 − 5) = (7 | −1)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Berechne den Mittelpunkt M der Strecke [AB] mit A(0 | −8) und B(6 | 4).",
+    "schablone": "M(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     3,
+     -2
+    ]
+   },
+   "c": [
+    "(0 + 6) / 2",
+    "((-8) + 4) / 2"
+   ],
+   "w": "M = ((0 + 6) : 2 | (−8 + 4) : 2) = (3 | −2)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Berechne den Mittelpunkt M der Strecke [AB] mit A(−7 | −3) und B(−1 | 9).",
+    "schablone": "M(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     -4,
+     3
+    ]
+   },
+   "c": [
+    "((-7) + (-1)) / 2",
+    "((-3) + 9) / 2"
+   ],
+   "w": "M = ((−7 + (−1)) : 2 | (−3 + 9) : 2) = (−4 | 3)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "M(−2 | 1) ist der Mittelpunkt der Strecke [AB]. Es ist A(4 | 6). Berechne B.",
+    "schablone": "B(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     -8,
+     -4
+    ]
+   },
+   "c": [
+    "2 * (-2) - 4",
+    "2 * 1 - 6"
+   ],
+   "w": "B = 2 · M − A = (−4 − 4 | 2 − 6) = (−8 | −4)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Der Mittelpunkt der Strecke [AB] ist M(5 | 0). Der Endpunkt B liegt bei (9 | −3). Berechne A.",
+    "schablone": "A(□ | □)",
+    "hinweis": "Trage die x- und die y-Koordinate ein."
+   },
+   "o": {
+    "werte": [
+     1,
+     3
+    ]
+   },
+   "c": [
+    "2 * 5 - 9",
+    "2 * 0 - (-3)"
+   ],
+   "w": "A = 2 · M − B = (10 − 9 | 0 − (−3)) = (1 | 3)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welcher Punkt ist der Mittelpunkt der Strecke [AB] mit A(−6 | 1) und B(2 | 7)?"
+   },
+   "a": [
+    "M(4 | 3)",
+    "M(−4 | 8)",
+    "M(−2 | 4)",
+    "M(4 | −2)"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "M = ((−6 + 2) : 2 | (1 + 7) : 2) = (−2 | 4)."
+  },
+  {
+   "l": "mittelpunkt",
+   "t": "mittelpunkt",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Strecke [CD] hat die Endpunkte C(3 | −5) und D(13 | 9). Welche y-Koordinate hat ihr Mittelpunkt?"
+   },
+   "o": {
+    "wert": 2
+   },
+   "c": "((-5) + 9) / 2",
+   "w": "y-Wert: (−5 + 9) : 2 = 4 : 2 = 2. (Der x-Wert wäre (3 + 13) : 2 = 8.)"
   }
  ],
  "offen": [
@@ -16633,6 +18498,7 @@
   "Annahme der Prüfung, nicht umgesetzt: Drehungen würden in Klasse 7 vor allem konstruierend behandelt. Die Koordinatenregeln bleiben, werden aber über das Mitdrehen des Weges (rechts/oben) begründet; Konstruieren durch das Kind kann die App nicht.",
   "lehrplan_gym ist für dieses Thema in themenliste.json leer (Hinweis der Prüfung); themenliste.json gehört nicht zu diesem Paket und bleibt unverändert.",
   "Drehungen nur um Vielfache von 90°, weil andere Winkel im Koordinatensystem ohne Trigonometrie nicht exakt berechenbar sind.",
-  "Achtzehnte Runde (luecken-kl7): neue Lernkarten mittelsenkrechte, winkelhalbierende (nach punktspiegelung) und vierecke_ordnen (nach symmetrie), alle Pflicht (LehrplanPLUS M7 2.1). Konstruieren mit Zirkel und Lineal kann das Kind in der App nicht; geprüft werden Eigenschaften, Konstruktionsschritte (Auswahl) und Abstandsprobleme im Koordinatensystem ohne schräge Längen (Pythagoras kommt erst später)."
+  "Achtzehnte Runde (luecken-kl7): neue Lernkarten mittelsenkrechte, winkelhalbierende (nach punktspiegelung) und vierecke_ordnen (nach symmetrie), alle Pflicht (LehrplanPLUS M7 2.1). Konstruieren mit Zirkel und Lineal kann das Kind in der App nicht; geprüft werden Eigenschaften, Konstruktionsschritte (Auswahl) und Abstandsprobleme im Koordinatensystem ohne schräge Längen (Pythagoras kommt erst später).",
+  "Auftrag schreiber-kl7-luecken (02.12.): neue Lernkarten verketten (Verschiebungen hintereinander, Vektoraddition) und mittelpunkt (Mittelpunkt einer Strecke, auch rückwärts) nach vektor_koordinaten, im Abschnitt „Lehrplan-Ergänzung (LK)“ (Teil 2 von 3 „Verschieben und Vektoren“). Pflicht laut Lehrplan nur Realschule (RS M7 2.4, Gruppe I und II/III), im Gymnasium nicht verlangt (dort Kür wie verschiebung/gegenvektor/vektor_koordinaten); deshalb in dieser Datei unter lernziele_vertiefung – die Pflicht je Schulart setzt die Lehrplan-Zuordnung. In Tests wird auch gezeichnet (Pfeilkette, Mittelpunkt einzeichnen); die App fragt Koordinaten, Vektoren, Auswahl und Ablesen aus dem Koordinatensystem."
  ]
 }

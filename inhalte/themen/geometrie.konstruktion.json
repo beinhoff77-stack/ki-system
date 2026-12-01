@@ -30,6 +30,7 @@
     "lernziele": [
      "kongruenzsatz",
      "konstruierbar",
+     "seite_winkel",
      "planfigur"
     ]
    },
@@ -507,6 +508,149 @@
       }
      ]
     }
+   },
+   {
+    "lernziel": "seite_winkel",
+    "titel": "Größere Seite, größerer Winkel",
+    "einstieg": "Öffnest du einen Zirkel weiter, rücken seine Spitzen weiter auseinander. Im Dreieck ist es genauso: Dem größten Winkel liegt die längste Seite gegenüber. Das ist die ⟦Seiten-Winkel-Beziehung⟧.",
+    "woerter": [
+     [
+      "gegenüber",
+      "die Seite, die eine Ecke nicht berührt: a liegt α gegenüber, b liegt β gegenüber, c liegt γ gegenüber"
+     ],
+     [
+      "Seiten-Winkel-Beziehung",
+      "der größeren Seite liegt der größere Winkel gegenüber, und umgekehrt"
+     ]
+    ],
+    "bild": {
+     "typ": "figur",
+     "punkte": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       4.0,
+       0.0
+      ],
+      "C": [
+       -1.0,
+       4.899
+      ]
+     },
+     "flaeche": [
+      "A",
+      "B",
+      "C"
+     ],
+     "linien": [
+      [
+       "B",
+       "C",
+       "a = 7 cm"
+      ],
+      [
+       "C",
+       "A",
+       "b = 5 cm"
+      ],
+      [
+       "A",
+       "B",
+       "c = 4 cm"
+      ]
+     ]
+    },
+    "schritte": [
+     {
+      "text": "Im Dreieck ist a = 7 cm, b = 5 cm, c = 4 cm."
+     },
+     {
+      "text": "Die längste Seite ist a. Ihr gegenüber liegt der Winkel α bei A.",
+      "bild": {
+       "winkel": [
+        [
+         "A",
+         "B",
+         "C",
+         "α"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Also ist ⟦α der größte Winkel⟧. Der kürzesten Seite c liegt γ gegenüber.",
+      "bild": {
+       "winkel": [
+        [
+         "A",
+         "B",
+         "C",
+         "α"
+        ],
+        [
+         "C",
+         "A",
+         "B",
+         "γ"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Winkel wie Seiten geordnet: γ < β < α, denn c < b < a.",
+      "bild": {
+       "winkel": [
+        [
+         "A",
+         "B",
+         "C",
+         "α"
+        ],
+        [
+         "B",
+         "C",
+         "A",
+         "β"
+        ],
+        [
+         "C",
+         "A",
+         "B",
+         "γ"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Hier ist α über 90°. Ein solcher Winkel ist immer der größte im Dreieck."
+     }
+    ],
+    "fehler": "Nicht den Winkel an der längsten Seite nehmen: β und γ liegen an a. Gegenüber von a liegt nur α, die Ecke, die a nicht berührt.",
+    "fehler_bild": {
+     "winkel": [
+      [
+       "B",
+       "C",
+       "A",
+       "an a"
+      ],
+      [
+       "C",
+       "A",
+       "B",
+       "an a"
+      ],
+      [
+       "A",
+       "B",
+       "C",
+       "gegenüber"
+      ]
+     ]
+    },
+    "regel": "Der größeren Seite liegt der ⟦größere Winkel⟧ gegenüber. Das gilt auch umgekehrt. Gleich lange Seiten haben gleich große Gegenwinkel."
    },
    {
     "lernziel": "planfigur",
@@ -1159,6 +1303,13 @@
     ]
    },
    {
+    "k": "seite_winkel",
+    "text": "Größere Seite, größerer Winkel",
+    "lernziele": [
+     "seite_winkel"
+    ]
+   },
+   {
     "k": "planfigur",
     "text": "Planfigur und Konstruktionsbeschreibung",
     "lernziele": [
@@ -1196,14 +1347,16 @@
     "satz_kehrsatz"
    ],
    "lernziele_vertiefung": [
-    "vierecke_konstruieren"
+    "vierecke_konstruieren",
+    "seite_winkel"
    ],
    "testaufgaben_je_lernziel": 1
   },
   "quellen": {
    "erklaerungen": "Eigene Fassung (Claude).",
    "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern (Gymnasium).",
-   "luecken_kl7": "LehrplanPLUS Gymnasium Bayern, M7 5 (https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik): „konstruieren Dreiecke aus verschiedenen Bestimmungsstücken (darunter insbesondere Höhen) und nutzen zur Ideenfindung Planfiguren“. Vorbilder (Typ und Niveau, eigene Zahlen): ISB/Uni Bayreuth SMART „Konstruktionen in Jgst. 7“; Schulaufgabe Kl. 7 (klassenarbeiten.de Nr. 3023); Bayerischer Mathematik-Test 8 (ISB) 2012 A8."
+   "luecken_kl7": "LehrplanPLUS Gymnasium Bayern, M7 5 (https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik): „konstruieren Dreiecke aus verschiedenen Bestimmungsstücken (darunter insbesondere Höhen) und nutzen zur Ideenfindung Planfiguren“. Vorbilder (Typ und Niveau, eigene Zahlen): ISB/Uni Bayreuth SMART „Konstruktionen in Jgst. 7“; Schulaufgabe Kl. 7 (klassenarbeiten.de Nr. 3023); Bayerischer Mathematik-Test 8 (ISB) 2012 A8.",
+   "luecken_kl7_rs": "LehrplanPLUS Realschule Bayern, M7 Lernbereich 3 (Wahlpflichtfächergruppe I): Existenz von Dreiecken mithilfe der Beziehungen zwischen Seitenlängen und Winkelmaßen begründen. Testbelege (nur Typ und Niveau): inhalte/pruefmaterial/rs/katalog.md (Seiten-Winkel-Beziehung 6×: längste Seite begründen, Nichtexistenz begründen, unmögliche Seitenlänge, Seiten nach Winkeln ordnen)."
   }
  },
  "aufgaben": [
@@ -7308,11 +7461,747 @@
    "o": {
     "index": 2
    }
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist a = 6 cm, b = 9 cm und c = 7 cm. Welcher Winkel ist der größte?"
+   },
+   "a": [
+    "α",
+    "γ",
+    "β"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die längsten Seite ist b = 9 cm. Ihr liegt β gegenüber, also ist β der größte Winkel.",
+   "h": "Suche zuerst die längste Seite. Welcher Winkel liegt ihr gegenüber?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck PQR: Welche Seite liegt dem Winkel bei Q gegenüber?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "P": [
+       0.0,
+       0.0
+      ],
+      "Q": [
+       6.0,
+       0.0
+      ],
+      "R": [
+       5.0,
+       4.899
+      ]
+     },
+     "flaeche": [
+      "P",
+      "Q",
+      "R"
+     ],
+     "linien": [
+      [
+       "P",
+       "Q"
+      ],
+      [
+       "Q",
+       "R"
+      ],
+      [
+       "R",
+       "P"
+      ]
+     ]
+    }
+   },
+   "a": [
+    "[PQ]",
+    "[PR]",
+    "[QR]"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die Seiten [PQ] und [QR] berühren die Ecke Q. Gegenüber liegt die Seite, die Q nicht berührt: [PR].",
+   "h": "Gegenüber liegt die Seite, die die Ecke Q nicht berührt."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist a = 8 cm, b = 5 cm und c = 11 cm. Welcher Winkel ist der kleinste?"
+   },
+   "a": [
+    "β",
+    "α",
+    "γ"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Die kürzesten Seite ist b = 5 cm. Ihr liegt β gegenüber, also ist β der kleinste Winkel.",
+   "h": "Der kleinste Winkel liegt der kürzesten Seite gegenüber."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Das Dreieck KLM hat bei K einen Winkel von 35°, bei L 60° und bei M 85°. Welche Seite ist die längste?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "K": [
+       0.0,
+       0.0
+      ],
+      "L": [
+       6.0,
+       0.0
+      ],
+      "M": [
+       4.273,
+       2.992
+      ]
+     },
+     "flaeche": [
+      "K",
+      "L",
+      "M"
+     ],
+     "linien": [
+      [
+       "K",
+       "L"
+      ],
+      [
+       "L",
+       "M"
+      ],
+      [
+       "M",
+       "K"
+      ]
+     ],
+     "winkel": [
+      [
+       "K",
+       "L",
+       "M",
+       "35°"
+      ],
+      [
+       "L",
+       "M",
+       "K",
+       "60°"
+      ],
+      [
+       "M",
+       "K",
+       "L",
+       "85°"
+      ]
+     ]
+    }
+   },
+   "a": [
+    "[KL]",
+    "[LM]",
+    "[KM]"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Der größte Winkel ist 85° bei M. Ihm gegenüber liegt [KL]; das ist die längste Seite.",
+   "h": "Welcher Winkel ist der größte? Welche Seite berührt seine Ecke nicht?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist α = 48° und β = 67°. Welche Seite ist die längste?"
+   },
+   "a": [
+    "c",
+    "b",
+    "a"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "γ = 180° − 48° − 67° = 65°. Der größte Winkel ist β = 67°. Ihm liegt b gegenüber: b ist die längste Seite.",
+   "h": "Berechne zuerst den dritten Winkel."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "auswahl",
+   "f": {
+    "text": "Drei Orte bilden ein Dreieck. Von A nach B sind es 12 km, von B nach C 9 km und von A nach C 15 km. An welchem Ort hat das Dreieck seinen größten Winkel?"
+   },
+   "a": [
+    "bei A",
+    "bei C",
+    "bei B"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die längste Strecke ist [AC] = 15 km. Sie berührt den Ort B nicht, liegt ihm also gegenüber. Der größte Winkel ist bei B.",
+   "h": "Welche Strecke ist die längste, und welcher Ort liegt ihr gegenüber?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr",
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC gilt β < γ < α. Welche Seite ist die kürzeste?"
+   },
+   "a": [
+    "a",
+    "c",
+    "b"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Der kleinste Winkel ist β. Ihm gegenüber liegt b. Also ist b die kürzeste Seite (b < c < a).",
+   "h": "Welcher Winkel ist der kleinste, und welche Seite liegt ihm gegenüber?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 2,
+   "g": "darstellung",
+   "y": "auswahl",
+   "f": {
+    "text": "Die Zeichnung zeigt ein Dreieck ABC mit den Seitenlängen. Welche Reihenfolge der Winkel stimmt?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       4.0,
+       0.0
+      ],
+      "C": [
+       5.0,
+       4.899
+      ]
+     },
+     "flaeche": [
+      "A",
+      "B",
+      "C"
+     ],
+     "linien": [
+      [
+       "B",
+       "C",
+       "a = 5 cm"
+      ],
+      [
+       "C",
+       "A",
+       "b = 7 cm"
+      ],
+      [
+       "A",
+       "B",
+       "c = 4 cm"
+      ]
+     ]
+    }
+   },
+   "a": [
+    "α < β < γ",
+    "β < α < γ",
+    "α < γ < β",
+    "γ < α < β"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Seiten: c = 4 cm < a = 5 cm < b = 7 cm. Die Gegenwinkel sind genauso geordnet: γ < α < β.",
+   "h": "Ordne zuerst die Seiten. Jeder Winkel gehört zu der Seite, die ihm gegenüber liegt."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein dreieckiges Segel hat zwei Kanten von je 4 m und eine Kante von 3 m. Welche zwei Winkel des Segels sind gleich groß?"
+   },
+   "a": [
+    "die beiden Winkel an den Enden der 3-m-Kante",
+    "der Winkel zwischen den beiden 4-m-Kanten und einer der beiden anderen Winkel",
+    "alle drei Winkel",
+    "keine zwei Winkel"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Den beiden 4-m-Kanten liegen gleich große Winkel gegenüber. Diese Winkel sitzen an den Enden der 3-m-Kante.",
+   "h": "Gleich lange Seiten – gleich große Gegenwinkel. Wo liegen diese Winkel?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist α = 52° und γ = 61°. Welcher Winkel ist der größte, und welche Seite liegt ihm gegenüber?"
+   },
+   "a": [
+    "γ und c",
+    "β und c",
+    "β und b",
+    "α und a"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "β = 180° − 52° − 61° = 67°. β ist der größte Winkel, ihm gegenüber liegt b.",
+   "h": "Berechne zuerst den dritten Winkel."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Dreieck soll a = 5 cm, b = 8 cm und α = 95° haben. Gibt es so ein Dreieck?"
+   },
+   "a": [
+    "Ja: Ein Winkel über 90° darf an jeder Ecke liegen, egal wie lang die Seiten sind.",
+    "Nein: α wäre der größte Winkel. Dann müsste a die längste Seite sein, aber b ist länger.",
+    "Ja: Zwei Seiten und ein Winkel legen immer ein Dreieck fest.",
+    "Das kann man ohne Zeichnung nicht entscheiden."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Ein Winkel über 90° ist der größte im Dreieck (die anderen zwei haben zusammen weniger als 90°). Der größten Winkel α liegt a gegenüber, also müsste a die längste Seite sein. Aber b = 8 cm > a = 5 cm. Widerspruch: Es gibt kein solches Dreieck.",
+   "h": "Welcher Winkel wäre der größte, und welche Seite müsste dann die längste sein?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler",
+   "y": "auswahl",
+   "f": {
+    "text": "Jemand sagt: „Im Dreieck mit a = 4 cm, b = 6 cm und c = 9 cm ist α der größte Winkel, weil α an der längsten Seite c liegt.“ Was stimmt?"
+   },
+   "a": [
+    "Falsch: Der längsten Seite c liegt γ gegenüber. γ ist der größte Winkel.",
+    "Richtig: Der Winkel an der längsten Seite ist der größte.",
+    "Falsch: β ist der größte, weil b die mittlere Seite ist.",
+    "Falsch: Ohne Winkelmesser lässt sich das nicht sagen."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "α liegt an c, aber nicht gegenüber. Gegenüber von c = 9 cm liegt γ (die Ecke C berührt c nicht). Also ist γ der größte Winkel.",
+   "h": "Welche Ecke berührt die Seite c nicht?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter",
+   "y": "zahl",
+   "f": {
+    "text": "Im Dreieck ABC ist a = 7 cm, b = 4 cm und c = x cm, wobei x eine ganze Zahl ist. γ soll größer sein als jeder der beiden anderen Winkel. Zur Erinnerung: In jedem Dreieck sind zwei Seiten zusammen länger als die dritte. Wie viele Werte kann x haben?"
+   },
+   "o": {
+    "wert": 3
+   },
+   "c": "(7 + 4 - 1) - 7",
+   "w": "γ ist größer als α und β genau dann, wenn c länger als a und b ist: x > 7. Damit es ein Dreieck gibt, muss x < 7 + 4 = 11 sein. Also x = 8, 9 oder 10: 3 Werte.",
+   "h": "Zwei Bedingungen: c muss die längste Seite sein, und es muss ein Dreieck geben."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 3,
+   "g": "verknuepfen",
+   "y": "auswahl",
+   "f": {
+    "text": "In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 70°. Ist die Basis länger als ein Schenkel, kürzer oder gleich lang?"
+   },
+   "a": [
+    "länger",
+    "kürzer",
+    "gleich lang"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Basiswinkel: (180° − 70°) : 2 = 55°. Der Basis liegt der Spitzenwinkel 70° gegenüber, einem Schenkel ein Basiswinkel von 55°. 70° > 55°, also ist die Basis länger.",
+   "h": "Berechne die Basiswinkel. Welcher Winkel liegt der Basis gegenüber?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung",
+   "y": "auswahl",
+   "f": {
+    "text": "Von einem Dreieck kennt man α = 40°, β = 75° und a = 9 cm. Kann die Seite c 8 cm lang sein?"
+   },
+   "a": [
+    "Ja: c muss nur kürzer als a + b sein, mehr gilt nicht.",
+    "Ja: γ ist kleiner als α, also ist c kürzer als a.",
+    "Ohne die Länge von b lässt sich das nicht entscheiden.",
+    "Nein: γ = 65° ist größer als α = 40°. Also ist c länger als a = 9 cm."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "γ = 180° − 40° − 75° = 65°. Weil γ > α, ist c > a = 9 cm. 8 cm ist zu kurz.",
+   "h": "Berechne γ und vergleiche ihn mit dem Winkel, dessen Gegenseite du kennst."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden",
+   "y": "auswahl",
+   "f": {
+    "text": "Stimmt: In jedem Dreieck mit einem rechten Winkel liegt dem rechten Winkel die längste Seite gegenüber?"
+   },
+   "a": [
+    "Nein: Die längste Seite liegt immer am rechten Winkel.",
+    "Nur, wenn das Dreieck gleichschenklig ist.",
+    "Ja: Die beiden anderen Winkel sind zusammen 90°, also ist jeder kleiner als 90°.",
+    "Nur, wenn alle Seitenlängen ganze Zahlen sind."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "180° − 90° = 90° bleiben für die beiden anderen Winkel, jeder ist also kleiner als 90°. Der rechte Winkel ist der größte, ihm liegt deshalb die längste Seite gegenüber.",
+   "h": "Wie groß können die beiden anderen Winkel höchstens sein?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung",
+   "y": "auswahl",
+   "f": {
+    "text": "In einem Dreieck verhalten sich die Winkel wie α : β : γ = 3 : 1 : 2. Welche Anordnung der Seiten stimmt?"
+   },
+   "a": [
+    "a < b < c",
+    "b < c < a",
+    "a < c < b",
+    "c < b < a"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die Winkel sind 90°, 30° und 60° (6 Teile zu je 30°). Also β < γ < α, und die Gegenseiten genauso: b < c < a.",
+   "h": "Ordne zuerst die Winkel der Größe nach."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer",
+   "y": "zahl",
+   "f": {
+    "text": "In einem Dreieck sind die Seiten b und c gleich lang. Die Seite a ist länger als b. Alle Winkel sind ganze Gradzahlen. Wie viel Grad kann β höchstens haben?"
+   },
+   "o": {
+    "wert": 59
+   },
+   "c": "59",
+   "w": "b = c, also β = γ. a ist die längste Seite, also ist α größer als β: 180° − 2 · β > β, also 3 · β < 180°, β < 60°. Höchstens β = 59°. Probe: β = γ = 59°, α = 62° > 59°.",
+   "h": "Wegen b = c sind β und γ gleich. Welcher Winkel muss der größte sein?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Dreieck hat ganzzahlige Seitenlängen (in cm) und den Umfang 12 cm. Keine zwei seiner Winkel sind gleich groß. Zur Erinnerung: In jedem Dreieck sind zwei Seiten zusammen länger als die dritte. Wie lang ist seine längste Seite?"
+   },
+   "o": {
+    "wert": 5,
+    "einheit": "cm"
+   },
+   "c": "12 - 3 - 4",
+   "w": "Keine zwei gleichen Winkel heißt: keine zwei gleich langen Seiten. Die längste Seite muss kürzer sein als die beiden anderen zusammen, also kürzer als 6 cm. Mögliche Seiten mit Umfang 12: 2, 5, 5 · 3, 4, 5 · 4, 4, 4. Nur 3, 4, 5 hat drei verschiedene Seiten. Die längste ist 5 cm.",
+   "h": "Was heißt „keine zwei gleichen Winkel“ für die Seiten? Und wie lang darf die längste Seite höchstens sein?"
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "zahl",
+   "f": {
+    "text": "In einem Dreieck gilt a < b < c und β = 50°. Alle Winkel sind Vielfache von 10°. Wie viele verschiedene Möglichkeiten gibt es für die drei Winkel?"
+   },
+   "o": {
+    "wert": 4
+   },
+   "c": "4",
+   "w": "a < b < c heißt α < β < γ. Also α < 50° und α + γ = 130°. α kann 10°, 20°, 30° oder 40° sein; dann ist γ = 120°, 110°, 100° oder 90°, jeweils größer als 50°. Das sind 4 Dreiecke.",
+   "h": "Übersetze die Reihenfolge der Seiten in eine Reihenfolge der Winkel."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "test",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Dreieck ABC hat α = 52° und γ = 71°. Welche Seite ist die kürzeste?"
+   },
+   "a": [
+    "b",
+    "a",
+    "c"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "β = 180° − 52° − 71° = 57°. Der kleinste Winkel ist α = 52°, ihm gegenüber liegt a: a ist die kürzeste Seite."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist a = 10 cm, b = 7 cm und c = 12 cm. Welcher Winkel ist der größte?"
+   },
+   "a": [
+    "γ",
+    "α",
+    "β"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Die längsten Seite ist c = 12 cm. Ihr liegt γ gegenüber, also ist γ der größte Winkel."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist α = 63° und β = 39°. Welche Seite ist die längste?"
+   },
+   "a": [
+    "a",
+    "c",
+    "b"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "γ = 180° − 63° − 39° = 78°. γ ist der größte Winkel, ihm gegenüber liegt c."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist a = 9 cm, b = 13 cm und c = 6 cm. Welcher Winkel ist der kleinste?"
+   },
+   "a": [
+    "α",
+    "β",
+    "γ"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die kürzesten Seite ist c = 6 cm. Ihr liegt γ gegenüber, also ist γ der kleinste Winkel."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist a = 5 cm, b = 4 cm und c = 8 cm. Welcher Winkel ist der größte?"
+   },
+   "a": [
+    "α",
+    "β",
+    "γ"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die längsten Seite ist c = 8 cm. Ihr liegt γ gegenüber, also ist γ der größte Winkel."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist α = 28° und β = 81°. Welche Seite ist die kürzeste?"
+   },
+   "a": [
+    "a",
+    "b",
+    "c"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "γ = 180° − 28° − 81° = 71°. Der kleinste Winkel ist α, ihm gegenüber liegt a."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC gilt γ < α < β. Welche Seite ist die längste?"
+   },
+   "a": [
+    "c",
+    "b",
+    "a"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Der größte Winkel ist β, ihm gegenüber liegt b: b ist die längste Seite."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist α = 34° und β = 56°. Welche Seite ist die längste?"
+   },
+   "a": [
+    "c",
+    "b",
+    "a"
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "γ = 180° − 34° − 56° = 90°. γ ist der größte Winkel, ihm gegenüber liegt c."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Kann es ein Dreieck mit b = 6 cm, c = 4 cm und γ = 100° geben?"
+   },
+   "a": [
+    "Ja: Zwei Seiten und ein Winkel legen immer ein Dreieck fest.",
+    "Ja: Ein Winkel über 90° darf an jeder Ecke liegen, egal wie lang die Seiten sind.",
+    "Nein: γ wäre der größte Winkel. Dann müsste c die längste Seite sein, aber b ist länger.",
+    "Das kann man ohne Zeichnung nicht entscheiden."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Ein Winkel über 90° ist der größte. Ihm (γ) liegt c gegenüber, also müsste c die längste Seite sein. Aber b = 6 cm > c = 4 cm."
+  },
+  {
+   "l": "seite_winkel",
+   "t": "seite_winkel",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Im Dreieck ABC ist a = 11 cm, b = 6 cm und c = 8 cm. Welcher Winkel ist der kleinste?"
+   },
+   "a": [
+    "α",
+    "γ",
+    "β"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die kürzesten Seite ist b = 6 cm. Ihr liegt β gegenüber, also ist β der kleinste Winkel."
   }
  ],
  "offen": [
   "Konstruieren mit Zirkel und Lineal (Konstruktionsschritte, Planfigur, Ortslinien) kann die App nicht abfragen, weil das Kind nicht zeichnen kann. Gebaut wurden Winkelberechnungen mit Zeichnung, Kongruenzsätze, Konstruierbarkeit und Satz/Kehrsatz.",
   "Mittelsenkrechte und Winkelhalbierende als Ortslinien sind Stoff von geometrie.ortslinien (Klasse 5) und hier nicht wiederholt.",
-  "Achtzehnte Runde (luecken-kl7): neue Pflicht-Lernkarte planfigur nach konstruierbar (LehrplanPLUS M7 5). Selbst konstruieren kann das Kind in der App weiterhin nicht; abgefragt werden Planfigur lesen, fehlende Schritte der Konstruktionsbeschreibung (Auswahl), Radien/Abstände, die Lage von C (h_c als Parallele) im Koordinatensystem mit 45°- und 90°-Winkeln (ohne schräge Längen) und die Anzahl möglicher Punkte C. Mittelsenkrechte und Winkelhalbierende stehen seit dieser Runde in abbildungen.kongruenz (Klasse 7); der ältere Hinweis auf geometrie.ortslinien oben ist damit überholt."
+  "Achtzehnte Runde (luecken-kl7): neue Pflicht-Lernkarte planfigur nach konstruierbar (LehrplanPLUS M7 5). Selbst konstruieren kann das Kind in der App weiterhin nicht; abgefragt werden Planfigur lesen, fehlende Schritte der Konstruktionsbeschreibung (Auswahl), Radien/Abstände, die Lage von C (h_c als Parallele) im Koordinatensystem mit 45°- und 90°-Winkeln (ohne schräge Längen) und die Anzahl möglicher Punkte C. Mittelsenkrechte und Winkelhalbierende stehen seit dieser Runde in abbildungen.kongruenz (Klasse 7); der ältere Hinweis auf geometrie.ortslinien oben ist damit überholt.",
+  "Auftrag schreiber-kl7-luecken (02.12.): neue Lernkarte seite_winkel (Größere Seite, größerer Winkel) nach konstruierbar. Pflicht laut Lehrplan in der Realschule (RS M7 3.1 Gruppe I; Gruppe II/III mit den Dreiecken in Kl. 8). Im Gymnasium nicht ausdrücklich verlangt (LehrplanPLUS M7 5 nennt sie nicht; mittelbar im Kongruenzsatz SsW) – deshalb unter lernziele_vertiefung. Begründen in eigenen Worten kann die App nicht abfragen; das Kind wählt die richtige Begründung aus."
  ]
 }

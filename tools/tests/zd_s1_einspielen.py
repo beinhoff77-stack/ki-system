@@ -28,7 +28,6 @@ MIG = WURZEL / 'supabase/migrations'
 AUS = WURZEL / 'tools/tests/aus'
 MIGRATION = MIG / '20261213_zd_s1_zieldatum.sql'
 
-ZT = 'schule.ziel_lehrplan_neu()'
 ZE = 'schule.ziel_eingabe(bigint, jsonb, schule.ziel)'
 ZFT = 'schule.ziel_freie_tage(date, date, datemultirange)'
 ZNT = 'schule.ziel_nter_freier_tag(date, integer, datemultirange, date)'
@@ -102,24 +101,11 @@ create table schule.ziel_cache (
 );
 alter table schule.ziel_cache enable row level security;
 revoke all on schule.ziel_cache from public;
-create table schule.ziel_lehrplan_stand (
-  id smallint primary key check (id = 1),
-  version bigint not null default 0,
-  geaendert_am timestamptz not null default now()
-);
-insert into schule.ziel_lehrplan_stand (id) values (1);
-alter table schule.ziel_lehrplan_stand enable row level security;
-revoke all on schule.ziel_lehrplan_stand from public;
-comment on table schule.ziel_lehrplan_stand is 'ZD-S1: Version der Lehrplan-/Inhaltstabellen (einheit, thema, zuordnung, eintrag, quelle, block_thema) – jede Änderung erhöht sie (Anweisungs-Trigger); Teil des Ziel-Fingerabdrucks';
 comment on table schule.ziel_cache is 'ZD-S1: zuletzt gepflegtes Feld ziel je Kind (geschrieben nur von schule.ziel_pflegen); gilt, solange schule.ziel_fingerabdruck gleich ist';
 """
 TAB_SPALTEN = {'ziel': ['id', 'lernender_id', 'titel', 'status', 'erreicht_am', 'abgeloest_am', 'zieldatum', 'bedingungen', 'lerntage_woche', 'tempo_art',
                         'tempo_lerntage', 'tempo_wochen', 'mindest_lerntage', 'schwelle_tage', 'wer', 'am', 'geaendert_am', 'geaendert_von'],
-               'ziel_cache': ['lernender_id', 'fingerabdruck', 'ergebnis', 'berechnet_am'],
-               'ziel_lehrplan_stand': ['id', 'version', 'geaendert_am']}
-LP_TABELLEN = ['einheit', 'thema', 'zuordnung', 'eintrag', 'quelle', 'block_thema']
-TRIGGER = '\n'.join(f"create trigger ziel_lehrplan_neu after insert or update or delete or truncate on schule.{t} for each statement execute function schule.ziel_lehrplan_neu();"
-                     for t in LP_TABELLEN)
+               'ziel_cache': ['lernender_id', 'fingerabdruck', 'ergebnis', 'berechnet_am']}
 
 REGEL = ("Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: "
          "Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle "
@@ -333,8 +319,9 @@ ZR_BODY = """
   select schule.ziel_rechnen_aus(p_l, z, null) from schule.ziel z where z.lernender_id = p_l and z.status <> 'abgeloest';
 """
 
-# Fingerabdruck: alle Eingaben der Rechnung, vollständig und geordnet. Lehrplan-/Inhaltstabellen über die Version aus schule.ziel_lehrplan_stand
-# (Anweisungs-Trigger: jede Änderung, jedes Einfügen/Entfernen erhöht sie – O(1) statt Hash über Zehntausende Zeilen). Karten nur mit den Spalten, von denen gelandet/fertig abhängen
+# Fingerabdruck: alle Eingaben der Rechnung, vollständig und geordnet. Lehrplan-/Inhaltstabellen (einheit, thema, zuordnung, eintrag, quelle,
+# block_thema) über (Schlüssel, xmin) je Zeile, geordnet: jede Änderung, jedes Einfügen/Entfernen ändert den Abdruck, ohne Inhalte zu hashen und
+# ohne in fremden Transaktionen zu schreiben (kein Trigger – die Schreibprüfungen der Inhaltspakete bleiben unberührt). Karten nur mit den Spalten, von denen gelandet/fertig abhängen
 # (sitzt, sitzt_am, gesetzt_am, wdh_stufe, misch_ok_am, wdh_gesetzt_am, Landung) – sonst würde jede Antwort den Cache ungültig machen.
 ZF_BODY = """
   select md5(concat_ws('|', schule.kind_heute(p_l),
@@ -352,7 +339,12 @@ ZF_BODY = """
     (select md5(string_agg(d.datum::text, ';' order by d.datum)) from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik'),
     (select md5(string_agg(concat_ws(',', m.aufgabe_id, m.xmin), ';' order by m.aufgabe_id, m.xmin::text)) from schule.misch_ausgabe m where m.lernender_id = p_l),
     (select concat_ws(',', count(*), max(v.id)) from schule.versuch v where v.lernender_id = p_l and coalesce(v.misch, false)),
-    (select v.version from schule.ziel_lehrplan_stand v where v.id = 1)));
+    (select md5(string_agg(concat_ws(',', e.id, e.xmin), ';' order by e.id)) from schule.einheit e),
+    (select md5(string_agg(concat_ws(',', t.id, t.xmin), ';' order by t.id)) from schule.thema t),
+    (select md5(string_agg(concat_ws(',', z.thema_id, z.eintrag_id, z.xmin), ';' order by z.thema_id, z.eintrag_id, z.xmin::text)) from schule.zuordnung z),
+    (select md5(string_agg(concat_ws(',', e.id, e.xmin), ';' order by e.id)) from schule.eintrag e),
+    (select md5(string_agg(concat_ws(',', q.id, q.xmin), ';' order by q.id)) from schule.quelle q),
+    (select md5(string_agg(concat_ws(',', b.block_id, b.thema_id, b.xmin), ';' order by b.block_id, b.thema_id, b.xmin::text)) from schule.block_thema b)));
 """
 
 # Reine Lesefunktion (für schule_konto und schule_uebersicht, beide STABLE): Cache, wenn der Fingerabdruck gleich ist, sonst frisch gerechnet. Schreibt nie.
@@ -483,16 +475,8 @@ begin
 end
 """
 
-ZT_BODY = """
-begin
-  update schule.ziel_lehrplan_stand set version = version + 1, geaendert_am = now() where id = 1;
-  return null;
-end
-"""
-
 API = " returns jsonb language plpgsql security definer set search_path to ''\nas $function$"
 KOEPFE = {
-    ZT: "create function schule.ziel_lehrplan_neu()\n returns trigger language plpgsql security definer set search_path to ''\nas $function$",
     ZE: "create function schule.ziel_eingabe(p_l bigint, p_daten jsonb, p_alt schule.ziel)\n returns schule.ziel language plpgsql stable set search_path to ''\nas $function$",
     ZFT: "create function schule.ziel_freie_tage(p_von date, p_bis date, p_pausen datemultirange)\n returns integer language sql immutable set search_path to ''\nas $function$",
     ZNT: "create function schule.ziel_nter_freier_tag(p_ab date, p_n integer, p_pausen datemultirange, p_max date)\n returns date language plpgsql immutable set search_path to ''\nas $function$",
@@ -507,10 +491,9 @@ KOEPFE = {
     ZB: "create function api.schule_ziel_abloesen(p_schluessel text, p_daten jsonb)\n" + API,
     ZPA: "create function api.schule_ziel_pflegen(p_schluessel text, p_daten jsonb)\n" + API,
 }
-KOERPER = {ZT: ZT_BODY, ZE: ZE_BODY, ZFT: ZFT_BODY, ZNT: ZNT_BODY, ZRA: ZRA_BODY, ZR: ZR_BODY, ZF: ZF_BODY, ZA: ZA_BODY, ZP: ZP_BODY,
+KOERPER = {ZE: ZE_BODY, ZFT: ZFT_BODY, ZNT: ZNT_BODY, ZRA: ZRA_BODY, ZR: ZR_BODY, ZF: ZF_BODY, ZA: ZA_BODY, ZP: ZP_BODY,
            ZS: ZS_BODY, ZV: ZV_BODY, ZL: ZL_BODY, ZB: ZB_BODY, ZPA: ZPA_BODY}   # Reihenfolge = Anlegen
 KOMMENTARE = {
-    ZT: 'ZD-S1: Anweisungs-Trigger der Lehrplan-/Inhaltstabellen – erhöht schule.ziel_lehrplan_stand.version (Fingerabdruck der Ziele)',
     ZE: 'ZD-S1: Eingabe eines Ziels prüfen und als (nicht gespeicherten) Datensatz liefern – eine Stelle für Speichern und Vorschau',
     ZFT: 'ZD-S1: Tage ohne Pause in [von, bis] (Rechnung über die Pausen-Bereiche)',
     ZNT: 'ZD-S1: n-ter Tag ohne Pause ab einem Tag (Schleife über die Pausen-Bereiche), null nach p_max',
@@ -663,9 +646,9 @@ $zdx$;
 -- Erzeugt von tools/tests/zd_s1_einspielen.py – nicht von Hand ändern. Test: tools/tests/zd_s1_test.py. Schnittstelle: inhalte/plan/zd-s1-schnittstelle.md.
 --
 -- WAS:
---   Tabellen schule.ziel (Ziele je Kind, Verlauf), schule.ziel_cache (gepflegtes Feld), schule.ziel_lehrplan_stand (Version der Lehrplan-/Inhaltstabellen)
---   – RLS an, keine Rechte für public; kein Fremdschlüssel. Anweisungs-Trigger ziel_lehrplan_neu auf einheit, thema, zuordnung, eintrag, quelle,
---   block_thema (je Anweisung ein UPDATE der Versionszeile; kurze Sperre beim Anlegen, lock_timeout 3 s).
+--   Tabellen schule.ziel (Ziele je Kind, Verlauf) und schule.ziel_cache (gepflegtes Feld) – RLS an, keine Rechte für public; kein Fremdschlüssel.
+--   KEIN Trigger, keine Änderung an bestehenden Tabellen: Inhalts-/Berichtigungspakete (Schreibprüfung über alle schule-Tabellen per xmin,
+--   feste Trigger-Liste auf einheit) laufen unverändert weiter.
 --   Pausen: die bestehende Tabelle schule.pause (I-10, eingetragen über schule_notiz_setzen) – keine zweite Pausenliste.
 --   schule.ziel_rechnen   Bedingungen (Ist-/Soll-Prozent wie schuljahr_stand.schularten, SJ-S3), offene Etappen, Tempo, Prognose, Lage
 --   schule.ziel_abruf     reine Lesefunktion (STABLE, schreibt nie) für schule_konto/schule_uebersicht: abgelegtes Ergebnis, wenn der Fingerabdruck
@@ -690,7 +673,7 @@ declare
   m_sj_ss constant text := '{st['sj_ss']}'; m_sj_fa constant text := '{st['sj_fa']}';
   ko_anker constant text := {sq(KO_ANKER)}; ko_neu constant text := {sq(KO_NEU)};
   ue_anker constant text := {sq(UE_ANKER)}; ue_neu constant text := {sq(UE_NEU)};
-  fehler text[] := '{{}}'; z_f text[] := '{{}}'; z_tab text; n_trig int; z_ko text; z_ue text; d text; r record; n_neu int; n_alt int; n_l int := 0; n_z int := 0;
+  fehler text[] := '{{}}'; z_f text[] := '{{}}'; z_tab text; z_ko text; z_ue text; d text; r record; n_neu int; n_alt int; n_l int := 0; n_z int := 0;
   v_ko_alt text; v_ue_alt text; v_ko_neu text; v_ue_neu text; v_ue_kind text; v_ko_src text; v_ue_src text; v_a jsonb; v_n jsonb; v_z jsonb; v_s jsonb; v_vergl text := '';
   t timestamptz; v_ms_alt float8[] := '{{}}'; v_ms_neu float8[] := '{{}}'; v_kurz text;
 begin
@@ -716,12 +699,9 @@ begin
   end loop;
   -- Zustände
 {zust}
-  n_trig := (select count(*) from pg_trigger g join pg_class c on c.oid = g.tgrelid join pg_namespace n on n.oid = c.relnamespace
-              where n.nspname = 'schule' and g.tgname = 'ziel_lehrplan_neu' and c.relname = any(array[{', '.join(sq(t) for t in LP_TABELLEN)}]));
-  z_tab := case when to_regclass('schule.ziel') is null and to_regclass('schule.ziel_cache') is null and to_regclass('schule.ziel_lehrplan_stand') is null and n_trig = 0 then 'alt'
-                when to_regclass('schule.ziel') is not null and to_regclass('schule.ziel_cache') is not null and to_regclass('schule.ziel_lehrplan_stand') is not null
-                     and n_trig = {len(LP_TABELLEN)} then 'neu' else 'sonst' end;
-  if z_tab = 'sonst' then fehler := fehler || text 'nur ein Teil der Tabellen schule.ziel / ziel_cache / ziel_lehrplan_stand bzw. der Trigger ziel_lehrplan_neu vorhanden'; end if;
+  z_tab := case when to_regclass('schule.ziel') is null and to_regclass('schule.ziel_cache') is null then 'alt'
+                when to_regclass('schule.ziel') is not null and to_regclass('schule.ziel_cache') is not null then 'neu' else 'sonst' end;
+  if z_tab = 'sonst' then fehler := fehler || text 'nur eine der Tabellen schule.ziel / schule.ziel_cache vorhanden'; end if;
   if z_tab = 'neu' and exists (select 1 from (values {', '.join(f"('{t}', '{c}')" for t, cs in TAB_SPALTEN.items() for c in cs)}) x(t, s)
                                 where not exists (select 1 from information_schema.columns c where c.table_schema = 'schule' and c.table_name = x.t and c.column_name = x.s)) then
     fehler := fehler || text 'schule.ziel / schule.ziel_cache vorhanden, aber mit anderen Spalten'; end if;
@@ -749,10 +729,9 @@ begin
     v_kurz := 'schon eingespielt, nichts geändert';
   else
     execute $zdx${TABELLEN}$zdx$;
-    if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on schule.ziel, schule.ziel_cache, schule.ziel_lehrplan_stand from anon'; end if;
-    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute 'revoke all on schule.ziel, schule.ziel_cache, schule.ziel_lehrplan_stand from authenticated'; end if;
+    if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on schule.ziel, schule.ziel_cache from anon'; end if;
+    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute 'revoke all on schule.ziel, schule.ziel_cache from authenticated'; end if;
 {anlegen}
-    execute $zdx${TRIGGER}$zdx$;
     if exists (select 1 from pg_roles where rolname = 'anon') then
       execute 'revoke all on function {', '.join(KOERPER)} from anon'; end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then
@@ -768,7 +747,7 @@ begin
   end if;
   -- Nachher: alles im neuen Stand
   if {nachher}
-     or to_regclass('schule.ziel') is null or to_regclass('schule.ziel_cache') is null or to_regclass('schule.ziel_lehrplan_stand') is null
+     or to_regclass('schule.ziel') is null or to_regclass('schule.ziel_cache') is null
      or position(ko_neu in (select prosrc from pg_proc where oid = to_regprocedure({sq(KO)}))) = 0
      or position(ue_neu in (select prosrc from pg_proc where oid = to_regprocedure({sq(UE)}))) = 0 then
     raise exception 'ZD-S1 ABBRUCH – nichts geändert: Änderung nicht vollständig angekommen'; end if;

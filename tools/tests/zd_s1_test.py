@@ -480,6 +480,32 @@ def parallel(pg):
           ' Ändern wirkt beim nächsten Abruf; Ablösen aktiv -> Anzeige sofort null')
 
 
+TRIGGER_LISTE = """select coalesce(string_agg(cl.relname || ':' || g.tgname, ',' order by cl.relname collate "C", g.tgname collate "C"), '')
+  from pg_trigger g join pg_class cl on cl.oid = g.tgrelid where cl.relnamespace = 'schule'::regnamespace and not g.tgisinternal;"""
+
+
+def berichtigung(pg):
+    """Ein Inhalts-/Berichtigungspaket nach ZD-S1 (Muster tools/erklaerung_sql.py, bestand_berichtigung*_sql.py, vtest_sql.py): Einheit kurz auf
+    geprueft und zurück, dann Schreibprüfung per xmin über ALLE Tabellen des Schemas schule – nur einheit darf geschrieben sein."""
+    zid = text(pg, 'select min(id) from schule.einheit;')
+    fa = text(pg, 'select schule.ziel_fingerabdruck(1);')
+    pg.sql(f"""do $bb$
+declare tab text; cnt bigint; audit jsonb := '{{}}'::jsonb; xid_ xid := pg_current_xact_id()::xid;
+begin
+  update schule.einheit set status = 'geprueft' where id = {zid};
+  update schule.einheit set status = 'freigegeben' where id = {zid};
+  perform api.schule_konto('kind:1', '{{"lernender_id": 1}}');          -- Lese-Abruf in derselben Transaktion schreibt nichts
+  perform api.schule_uebersicht('leiter', '{{}}');
+  for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop
+    execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using xid_;
+    if cnt > 0 then audit := audit || jsonb_build_object(tab, cnt); end if;
+  end loop;
+  if audit is distinct from jsonb_build_object('einheit', 1) then raise exception 'Schreibprüfung: % (erwartet nur einheit)', audit; end if;
+end $bb$;""")
+    assert text(pg, 'select schule.ziel_fingerabdruck(1);') != fa, 'Einheit geändert -> Fingerabdruck neu'
+    print('Berichtigungspaket nach ZD-S1 bestanden: Schreibprüfung über alle schule-Tabellen sieht nur einheit (kein Trigger, Lese-Abrufe schreiben nicht)')
+
+
 def messen(pg, sql, n=5):
     werte = []
     for _ in range(n):
@@ -523,6 +549,7 @@ def teil2(probe, einsp):
     try:
         nachbau(pg)
         k0 = katalog(pg)
+        trig0 = text(pg, TRIGGER_LISTE)
         out = pg.paket(probe, 'ZD-S1 PROBELAUF bestanden – Änderung angewandt')
         out = pg.sql(probe, 'ZD-S1 PROBELAUF bestanden')
         assert 'Konto für alle Lernenden verglichen; Übersicht verglichen' in out, out[-800:]
@@ -530,6 +557,7 @@ def teil2(probe, einsp):
         print('Probelauf bestanden (execute und direkt), alles zurückgerollt:', re.search(r'Konto je Abruf[^–]*', out).group(0).strip())
         out = pg.paket(einsp)
         assert 'ZD-S1 eingespielt' in out, out
+        assert text(pg, TRIGGER_LISTE) == trig0, 'ZD-S1 legt keinen Trigger an'
         k1 = katalog(pg).split('\n')
         st = E.stand()
         assert [z.split('|')[0] for z in k1[:len(E.KOERPER)]] == [st[f] for f in E.KOERPER], k1
@@ -545,6 +573,7 @@ def teil2(probe, einsp):
         nur_lesen(pg)
         parallel(pg)
         fp_ms = fingerabdruck(pg)
+        berichtigung(pg)
         laufzeit(pg)
         # Cache: eine neue Landung macht den Cache ungültig, offene Etappen sinken oder bleiben
         vor = j(pg, 'select schule.ziel_pflegen(1)')
@@ -559,7 +588,7 @@ def teil2(probe, einsp):
         pg.ende()
     for name, vorb, meldung in [
         ('fremde Funktion', "create function schule.ziel_rechnen(p_l bigint) returns jsonb language sql as $f$ select null::jsonb $f$;", 'ist vorhanden, aber nicht im neuen Stand'),
-        ('Tabelle allein', "create table schule.ziel (lernender_id bigint);", 'nur ein Teil der Tabellen'),
+        ('Tabelle allein', "create table schule.ziel (lernender_id bigint);", 'nur eine der Tabellen'),
         ('Konto ohne Anker', "do $x$ declare d text := pg_get_functiondef('api.schule_konto(text, jsonb)'::regprocedure); begin execute replace(d, '/* SJ-S */', '/* SJ */'); end $x$;",
          'schule_konto: Anker')]:
         pg = T.PG(bindir)

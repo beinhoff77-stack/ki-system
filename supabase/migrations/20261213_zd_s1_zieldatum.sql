@@ -2,9 +2,9 @@
 -- Erzeugt von tools/tests/zd_s1_einspielen.py – nicht von Hand ändern. Test: tools/tests/zd_s1_test.py. Schnittstelle: inhalte/plan/zd-s1-schnittstelle.md.
 --
 -- WAS:
---   Tabellen schule.ziel (Ziele je Kind, Verlauf), schule.ziel_cache (gepflegtes Feld), schule.ziel_lehrplan_stand (Version der Lehrplan-/Inhaltstabellen)
---   – RLS an, keine Rechte für public; kein Fremdschlüssel. Anweisungs-Trigger ziel_lehrplan_neu auf einheit, thema, zuordnung, eintrag, quelle,
---   block_thema (je Anweisung ein UPDATE der Versionszeile; kurze Sperre beim Anlegen, lock_timeout 3 s).
+--   Tabellen schule.ziel (Ziele je Kind, Verlauf) und schule.ziel_cache (gepflegtes Feld) – RLS an, keine Rechte für public; kein Fremdschlüssel.
+--   KEIN Trigger, keine Änderung an bestehenden Tabellen: Inhalts-/Berichtigungspakete (Schreibprüfung über alle schule-Tabellen per xmin,
+--   feste Trigger-Liste auf einheit) laufen unverändert weiter.
 --   Pausen: die bestehende Tabelle schule.pause (I-10, eingetragen über schule_notiz_setzen) – keine zweite Pausenliste.
 --   schule.ziel_rechnen   Bedingungen (Ist-/Soll-Prozent wie schuljahr_stand.schularten, SJ-S3), offene Etappen, Tempo, Prognose, Lage
 --   schule.ziel_abruf     reine Lesefunktion (STABLE, schreibt nie) für schule_konto/schule_uebersicht: abgelegtes Ergebnis, wenn der Fingerabdruck
@@ -21,13 +21,12 @@
 --   Bestehende Felder unverändert (geprüft für ALLE Lernenden über Kopien ohne Anmeldung, sonst Abbruch).
 -- Regel: Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle (aufgerundet) abzüglich der offenen Etappen ihrer Flüge, die schon in den 100-%-Bedingungen stehen; diese Reste werden addiert, höchstens bis zu den übrigen offenen Etappen ihrer Flüge. Kalender: jeder Tag außerhalb der Pausen zählt als n/7 Lerntag (n = Lerntage je Woche). verbleibende_lerntage = Tage ohne Pause von heute bis zum Zieldatum × n/7; noetig_je_lerntag = offene Etappen ÷ verbleibende_lerntage. Tempo 'lerntag' = eigene Landungen an den letzten Lerntagen (Tage mit Versuch) ÷ Zahl dieser Lerntage; Tempo 'woche' = eigene Landungen der letzten Kalenderwochen ÷ (Tage ohne Pause ÷ 7). Prognose = der Tag ohne Pause (ab heute), an dem die offenen Etappen bei diesem Tempo gelandet sind. Keine Tage ohne Pause mehr bis zum Zieldatum: hinterher ohne Prognose. Ohne Tempo bei einem Kind, das schon gelernt hat: hinterher ohne Prognose. Erreicht: geschafft, keine Prognose.
 -- Voraussetzung SJ-S3 Fassung 2: schuljahr_stand md5 52a104c072e07a63574a44decffd1636, schuljahr_fluege_alle md5 e5ff98bd35da2c80bdc15d3615c1f86d (sonst Abbruch).
---   neu schule.ziel_lehrplan_neu()  md5 4bb128aaaf2cc35bedc717b0a335209f
 --   neu schule.ziel_eingabe(bigint, jsonb, schule.ziel)  md5 beaa8545a2c2129392918f3e65ad3f32
 --   neu schule.ziel_freie_tage(date, date, datemultirange)  md5 8b5ecf48302a5ca84f6b652742e0da1a
 --   neu schule.ziel_nter_freier_tag(date, integer, datemultirange, date)  md5 b3ec98659376b1d4361e38ae01c09723
 --   neu schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)  md5 546a59ac94012f9d2b1b771894b8ce3f
 --   neu schule.ziel_rechnen(bigint)  md5 983c51ad20f20e29fc102e9537908711
---   neu schule.ziel_fingerabdruck(bigint)  md5 073e6df1292dc8d245702e2449ec6359
+--   neu schule.ziel_fingerabdruck(bigint)  md5 df3fb55c6739ffb8f649376835ec4bb3
 --   neu schule.ziel_abruf(bigint)  md5 0e80dc5d2effdd79f353a691ea5ca2c4
 --   neu schule.ziel_pflegen(bigint)  md5 890edf1e455f913dfcec93c3be40842b
 --   neu api.schule_ziel_setzen(text, jsonb)  md5 3f6abba9b35bcdc9abe60bdd77964efe
@@ -38,24 +37,23 @@
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s. Zweiter Lauf: „ZD-S1 schon eingespielt, nichts geändert“.
 do $zd1$
 declare
-  m_0 constant text := '4bb128aaaf2cc35bedc717b0a335209f';
-  m_1 constant text := 'beaa8545a2c2129392918f3e65ad3f32';
-  m_2 constant text := '8b5ecf48302a5ca84f6b652742e0da1a';
-  m_3 constant text := 'b3ec98659376b1d4361e38ae01c09723';
-  m_4 constant text := '546a59ac94012f9d2b1b771894b8ce3f';
-  m_5 constant text := '983c51ad20f20e29fc102e9537908711';
-  m_6 constant text := '073e6df1292dc8d245702e2449ec6359';
-  m_7 constant text := '0e80dc5d2effdd79f353a691ea5ca2c4';
-  m_8 constant text := '890edf1e455f913dfcec93c3be40842b';
-  m_9 constant text := '3f6abba9b35bcdc9abe60bdd77964efe';
-  m_10 constant text := '3b43fa44d6bb64128a4a36c53b4e512d';
-  m_11 constant text := 'ad59e31cfb3fba5580ec5b93eb6ebb08';
-  m_12 constant text := '1af78d6d170a904059f4e50b78d6a255';
-  m_13 constant text := '08de8321e97c90f90804ea2fb9c6aa75';
+  m_0 constant text := 'beaa8545a2c2129392918f3e65ad3f32';
+  m_1 constant text := '8b5ecf48302a5ca84f6b652742e0da1a';
+  m_2 constant text := 'b3ec98659376b1d4361e38ae01c09723';
+  m_3 constant text := '546a59ac94012f9d2b1b771894b8ce3f';
+  m_4 constant text := '983c51ad20f20e29fc102e9537908711';
+  m_5 constant text := 'df3fb55c6739ffb8f649376835ec4bb3';
+  m_6 constant text := '0e80dc5d2effdd79f353a691ea5ca2c4';
+  m_7 constant text := '890edf1e455f913dfcec93c3be40842b';
+  m_8 constant text := '3f6abba9b35bcdc9abe60bdd77964efe';
+  m_9 constant text := '3b43fa44d6bb64128a4a36c53b4e512d';
+  m_10 constant text := 'ad59e31cfb3fba5580ec5b93eb6ebb08';
+  m_11 constant text := '1af78d6d170a904059f4e50b78d6a255';
+  m_12 constant text := '08de8321e97c90f90804ea2fb9c6aa75';
   m_sj_ss constant text := '52a104c072e07a63574a44decffd1636'; m_sj_fa constant text := 'e5ff98bd35da2c80bdc15d3615c1f86d';
   ko_anker constant text := '''schuljahr_stand'', schule.schuljahr_stand(v_l), /* SJ-S */'; ko_neu constant text := '''schuljahr_stand'', schule.schuljahr_stand(v_l), /* SJ-S */ ''ziel'', schule.ziel_abruf(v_l) - ''prognosen'' - ''wieder_offen'', /* ZD-S1 */';
   ue_anker constant text := '''schuljahr_stand'', schule.schuljahr_stand(l.id), /* SJ-S */'; ue_neu constant text := '''schuljahr_stand'', schule.schuljahr_stand(l.id), /* SJ-S */ ''ziel'', case when v_leiter then schule.ziel_abruf(l.id) else schule.ziel_abruf(l.id) - ''prognosen'' - ''wieder_offen'' end, /* ZD-S1 */';
-  fehler text[] := '{}'; z_f text[] := '{}'; z_tab text; n_trig int; z_ko text; z_ue text; d text; r record; n_neu int; n_alt int; n_l int := 0; n_z int := 0;
+  fehler text[] := '{}'; z_f text[] := '{}'; z_tab text; z_ko text; z_ue text; d text; r record; n_neu int; n_alt int; n_l int := 0; n_z int := 0;
   v_ko_alt text; v_ue_alt text; v_ko_neu text; v_ue_neu text; v_ue_kind text; v_ko_src text; v_ue_src text; v_a jsonb; v_n jsonb; v_z jsonb; v_s jsonb; v_vergl text := '';
   t timestamptz; v_ms_alt float8[] := '{}'; v_ms_neu float8[] := '{}'; v_kurz text;
 begin
@@ -80,55 +78,49 @@ begin
       fehler := fehler || format('Spalte fehlt: schule.%s.%s', r.t, r.s); end if;
   end loop;
   -- Zustände
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_lehrplan_neu()');
-  z_f := z_f || case when d is null then 'alt' when d = m_0 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_0 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_lehrplan_neu()', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)');
-  z_f := z_f || case when d is null then 'alt' when d = m_1 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_1 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_eingabe(bigint, jsonb, schule.ziel)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_0 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_0 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_eingabe(bigint, jsonb, schule.ziel)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_freie_tage(date, date, datemultirange)');
-  z_f := z_f || case when d is null then 'alt' when d = m_2 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_2 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_freie_tage(date, date, datemultirange)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_1 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_1 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_freie_tage(date, date, datemultirange)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_nter_freier_tag(date, integer, datemultirange, date)');
-  z_f := z_f || case when d is null then 'alt' when d = m_3 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_3 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_nter_freier_tag(date, integer, datemultirange, date)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_2 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_2 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_nter_freier_tag(date, integer, datemultirange, date)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)');
-  z_f := z_f || case when d is null then 'alt' when d = m_4 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_4 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_3 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_3 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_rechnen(bigint)');
-  z_f := z_f || case when d is null then 'alt' when d = m_5 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_5 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_rechnen(bigint)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_4 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_4 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_rechnen(bigint)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_fingerabdruck(bigint)');
-  z_f := z_f || case when d is null then 'alt' when d = m_6 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_6 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_fingerabdruck(bigint)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_5 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_5 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_fingerabdruck(bigint)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_abruf(bigint)');
-  z_f := z_f || case when d is null then 'alt' when d = m_7 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_7 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_abruf(bigint)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_6 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_6 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_abruf(bigint)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_pflegen(bigint)');
-  z_f := z_f || case when d is null then 'alt' when d = m_8 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_8 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_pflegen(bigint)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_7 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_7 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_pflegen(bigint)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_ziel_setzen(text, jsonb)');
-  z_f := z_f || case when d is null then 'alt' when d = m_9 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_9 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_setzen(text, jsonb)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_8 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_8 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_setzen(text, jsonb)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_ziel_vorschau(text, jsonb)');
-  z_f := z_f || case when d is null then 'alt' when d = m_10 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_10 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_vorschau(text, jsonb)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_9 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_9 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_vorschau(text, jsonb)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_ziel_lesen(text, jsonb)');
-  z_f := z_f || case when d is null then 'alt' when d = m_11 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_11 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_lesen(text, jsonb)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_10 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_10 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_lesen(text, jsonb)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_ziel_abloesen(text, jsonb)');
-  z_f := z_f || case when d is null then 'alt' when d = m_12 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_12 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_abloesen(text, jsonb)', d); end if;
+  z_f := z_f || case when d is null then 'alt' when d = m_11 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_11 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_abloesen(text, jsonb)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_ziel_pflegen(text, jsonb)');
-  z_f := z_f || case when d is null then 'alt' when d = m_13 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_13 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_pflegen(text, jsonb)', d); end if;
-  n_trig := (select count(*) from pg_trigger g join pg_class c on c.oid = g.tgrelid join pg_namespace n on n.oid = c.relnamespace
-              where n.nspname = 'schule' and g.tgname = 'ziel_lehrplan_neu' and c.relname = any(array['einheit', 'thema', 'zuordnung', 'eintrag', 'quelle', 'block_thema']));
-  z_tab := case when to_regclass('schule.ziel') is null and to_regclass('schule.ziel_cache') is null and to_regclass('schule.ziel_lehrplan_stand') is null and n_trig = 0 then 'alt'
-                when to_regclass('schule.ziel') is not null and to_regclass('schule.ziel_cache') is not null and to_regclass('schule.ziel_lehrplan_stand') is not null
-                     and n_trig = 6 then 'neu' else 'sonst' end;
-  if z_tab = 'sonst' then fehler := fehler || text 'nur ein Teil der Tabellen schule.ziel / ziel_cache / ziel_lehrplan_stand bzw. der Trigger ziel_lehrplan_neu vorhanden'; end if;
-  if z_tab = 'neu' and exists (select 1 from (values ('ziel', 'id'), ('ziel', 'lernender_id'), ('ziel', 'titel'), ('ziel', 'status'), ('ziel', 'erreicht_am'), ('ziel', 'abgeloest_am'), ('ziel', 'zieldatum'), ('ziel', 'bedingungen'), ('ziel', 'lerntage_woche'), ('ziel', 'tempo_art'), ('ziel', 'tempo_lerntage'), ('ziel', 'tempo_wochen'), ('ziel', 'mindest_lerntage'), ('ziel', 'schwelle_tage'), ('ziel', 'wer'), ('ziel', 'am'), ('ziel', 'geaendert_am'), ('ziel', 'geaendert_von'), ('ziel_cache', 'lernender_id'), ('ziel_cache', 'fingerabdruck'), ('ziel_cache', 'ergebnis'), ('ziel_cache', 'berechnet_am'), ('ziel_lehrplan_stand', 'id'), ('ziel_lehrplan_stand', 'version'), ('ziel_lehrplan_stand', 'geaendert_am')) x(t, s)
+  z_f := z_f || case when d is null then 'alt' when d = m_12 then 'neu' else 'sonst' end;
+  if d is not null and d <> m_12 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'api.schule_ziel_pflegen(text, jsonb)', d); end if;
+  z_tab := case when to_regclass('schule.ziel') is null and to_regclass('schule.ziel_cache') is null then 'alt'
+                when to_regclass('schule.ziel') is not null and to_regclass('schule.ziel_cache') is not null then 'neu' else 'sonst' end;
+  if z_tab = 'sonst' then fehler := fehler || text 'nur eine der Tabellen schule.ziel / schule.ziel_cache vorhanden'; end if;
+  if z_tab = 'neu' and exists (select 1 from (values ('ziel', 'id'), ('ziel', 'lernender_id'), ('ziel', 'titel'), ('ziel', 'status'), ('ziel', 'erreicht_am'), ('ziel', 'abgeloest_am'), ('ziel', 'zieldatum'), ('ziel', 'bedingungen'), ('ziel', 'lerntage_woche'), ('ziel', 'tempo_art'), ('ziel', 'tempo_lerntage'), ('ziel', 'tempo_wochen'), ('ziel', 'mindest_lerntage'), ('ziel', 'schwelle_tage'), ('ziel', 'wer'), ('ziel', 'am'), ('ziel', 'geaendert_am'), ('ziel', 'geaendert_von'), ('ziel_cache', 'lernender_id'), ('ziel_cache', 'fingerabdruck'), ('ziel_cache', 'ergebnis'), ('ziel_cache', 'berechnet_am')) x(t, s)
                                 where not exists (select 1 from information_schema.columns c where c.table_schema = 'schule' and c.table_name = x.t and c.column_name = x.s)) then
     fehler := fehler || text 'schule.ziel / schule.ziel_cache vorhanden, aber mit anderen Spalten'; end if;
   select p.prosrc into v_ko_src from pg_proc p where p.oid = to_regprocedure('api.schule_konto(text, jsonb)');
@@ -196,30 +188,10 @@ create table schule.ziel_cache (
 );
 alter table schule.ziel_cache enable row level security;
 revoke all on schule.ziel_cache from public;
-create table schule.ziel_lehrplan_stand (
-  id smallint primary key check (id = 1),
-  version bigint not null default 0,
-  geaendert_am timestamptz not null default now()
-);
-insert into schule.ziel_lehrplan_stand (id) values (1);
-alter table schule.ziel_lehrplan_stand enable row level security;
-revoke all on schule.ziel_lehrplan_stand from public;
-comment on table schule.ziel_lehrplan_stand is 'ZD-S1: Version der Lehrplan-/Inhaltstabellen (einheit, thema, zuordnung, eintrag, quelle, block_thema) – jede Änderung erhöht sie (Anweisungs-Trigger); Teil des Ziel-Fingerabdrucks';
 comment on table schule.ziel_cache is 'ZD-S1: zuletzt gepflegtes Feld ziel je Kind (geschrieben nur von schule.ziel_pflegen); gilt, solange schule.ziel_fingerabdruck gleich ist';
 $zdx$;
-    if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on schule.ziel, schule.ziel_cache, schule.ziel_lehrplan_stand from anon'; end if;
-    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute 'revoke all on schule.ziel, schule.ziel_cache, schule.ziel_lehrplan_stand from authenticated'; end if;
-    execute $zdx$create function schule.ziel_lehrplan_neu()
- returns trigger language plpgsql security definer set search_path to ''
-as $function$
-begin
-  update schule.ziel_lehrplan_stand set version = version + 1, geaendert_am = now() where id = 1;
-  return null;
-end
-$function$
-$zdx$;
-    execute $zdx$revoke all on function schule.ziel_lehrplan_neu() from public$zdx$;
-    execute $zdx$comment on function schule.ziel_lehrplan_neu() is 'ZD-S1: Anweisungs-Trigger der Lehrplan-/Inhaltstabellen – erhöht schule.ziel_lehrplan_stand.version (Fingerabdruck der Ziele)'$zdx$;
+    if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on schule.ziel, schule.ziel_cache from anon'; end if;
+    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute 'revoke all on schule.ziel, schule.ziel_cache from authenticated'; end if;
     execute $zdx$create function schule.ziel_eingabe(p_l bigint, p_daten jsonb, p_alt schule.ziel)
  returns schule.ziel language plpgsql stable set search_path to ''
 as $function$
@@ -454,7 +426,12 @@ as $function$
     (select md5(string_agg(d.datum::text, ';' order by d.datum)) from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik'),
     (select md5(string_agg(concat_ws(',', m.aufgabe_id, m.xmin), ';' order by m.aufgabe_id, m.xmin::text)) from schule.misch_ausgabe m where m.lernender_id = p_l),
     (select concat_ws(',', count(*), max(v.id)) from schule.versuch v where v.lernender_id = p_l and coalesce(v.misch, false)),
-    (select v.version from schule.ziel_lehrplan_stand v where v.id = 1)));
+    (select md5(string_agg(concat_ws(',', e.id, e.xmin), ';' order by e.id)) from schule.einheit e),
+    (select md5(string_agg(concat_ws(',', t.id, t.xmin), ';' order by t.id)) from schule.thema t),
+    (select md5(string_agg(concat_ws(',', z.thema_id, z.eintrag_id, z.xmin), ';' order by z.thema_id, z.eintrag_id, z.xmin::text)) from schule.zuordnung z),
+    (select md5(string_agg(concat_ws(',', e.id, e.xmin), ';' order by e.id)) from schule.eintrag e),
+    (select md5(string_agg(concat_ws(',', q.id, q.xmin), ';' order by q.id)) from schule.quelle q),
+    (select md5(string_agg(concat_ws(',', b.block_id, b.thema_id, b.xmin), ';' order by b.block_id, b.thema_id, b.xmin::text)) from schule.block_thema b)));
 $function$
 $zdx$;
     execute $zdx$revoke all on function schule.ziel_fingerabdruck(bigint) from public$zdx$;
@@ -628,16 +605,10 @@ $function$
 $zdx$;
     execute $zdx$revoke all on function api.schule_ziel_pflegen(text, jsonb) from public$zdx$;
     execute $zdx$comment on function api.schule_ziel_pflegen(text, jsonb) is 'ZD-S1: Feld ziel pflegen (Kind für sich selbst nach einer Landung, Eltern/Lehrer) – hält „erreicht“ fest und legt den Cache ab'$zdx$;
-    execute $zdx$create trigger ziel_lehrplan_neu after insert or update or delete or truncate on schule.einheit for each statement execute function schule.ziel_lehrplan_neu();
-create trigger ziel_lehrplan_neu after insert or update or delete or truncate on schule.thema for each statement execute function schule.ziel_lehrplan_neu();
-create trigger ziel_lehrplan_neu after insert or update or delete or truncate on schule.zuordnung for each statement execute function schule.ziel_lehrplan_neu();
-create trigger ziel_lehrplan_neu after insert or update or delete or truncate on schule.eintrag for each statement execute function schule.ziel_lehrplan_neu();
-create trigger ziel_lehrplan_neu after insert or update or delete or truncate on schule.quelle for each statement execute function schule.ziel_lehrplan_neu();
-create trigger ziel_lehrplan_neu after insert or update or delete or truncate on schule.block_thema for each statement execute function schule.ziel_lehrplan_neu();$zdx$;
     if exists (select 1 from pg_roles where rolname = 'anon') then
-      execute 'revoke all on function schule.ziel_lehrplan_neu(), schule.ziel_eingabe(bigint, jsonb, schule.ziel), schule.ziel_freie_tage(date, date, datemultirange), schule.ziel_nter_freier_tag(date, integer, datemultirange, date), schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb), schule.ziel_rechnen(bigint), schule.ziel_fingerabdruck(bigint), schule.ziel_abruf(bigint), schule.ziel_pflegen(bigint), api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) from anon'; end if;
+      execute 'revoke all on function schule.ziel_eingabe(bigint, jsonb, schule.ziel), schule.ziel_freie_tage(date, date, datemultirange), schule.ziel_nter_freier_tag(date, integer, datemultirange, date), schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb), schule.ziel_rechnen(bigint), schule.ziel_fingerabdruck(bigint), schule.ziel_abruf(bigint), schule.ziel_pflegen(bigint), api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) from anon'; end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then
-      execute 'revoke all on function schule.ziel_lehrplan_neu(), schule.ziel_eingabe(bigint, jsonb, schule.ziel), schule.ziel_freie_tage(date, date, datemultirange), schule.ziel_nter_freier_tag(date, integer, datemultirange, date), schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb), schule.ziel_rechnen(bigint), schule.ziel_fingerabdruck(bigint), schule.ziel_abruf(bigint), schule.ziel_pflegen(bigint), api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) from authenticated'; end if;
+      execute 'revoke all on function schule.ziel_eingabe(bigint, jsonb, schule.ziel), schule.ziel_freie_tage(date, date, datemultirange), schule.ziel_nter_freier_tag(date, integer, datemultirange, date), schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb), schule.ziel_rechnen(bigint), schule.ziel_fingerabdruck(bigint), schule.ziel_abruf(bigint), schule.ziel_pflegen(bigint), api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) from authenticated'; end if;
     if exists (select 1 from pg_roles where rolname = 'council_mcp') then
       execute 'grant execute on function api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) to council_mcp'; end if;
     execute replace(v_ko_alt, ko_anker, ko_neu);
@@ -648,21 +619,20 @@ create trigger ziel_lehrplan_neu after insert or update or delete or truncate on
     v_kurz := 'eingespielt';
   end if;
   -- Nachher: alles im neuen Stand
-  if (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_lehrplan_neu()')) is distinct from m_0
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)')) is distinct from m_1
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_freie_tage(date, date, datemultirange)')) is distinct from m_2
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_nter_freier_tag(date, integer, datemultirange, date)')) is distinct from m_3
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)')) is distinct from m_4
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_rechnen(bigint)')) is distinct from m_5
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_fingerabdruck(bigint)')) is distinct from m_6
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_abruf(bigint)')) is distinct from m_7
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_pflegen(bigint)')) is distinct from m_8
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_setzen(text, jsonb)')) is distinct from m_9
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_vorschau(text, jsonb)')) is distinct from m_10
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_lesen(text, jsonb)')) is distinct from m_11
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_abloesen(text, jsonb)')) is distinct from m_12
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_pflegen(text, jsonb)')) is distinct from m_13
-     or to_regclass('schule.ziel') is null or to_regclass('schule.ziel_cache') is null or to_regclass('schule.ziel_lehrplan_stand') is null
+  if (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)')) is distinct from m_0
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_freie_tage(date, date, datemultirange)')) is distinct from m_1
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_nter_freier_tag(date, integer, datemultirange, date)')) is distinct from m_2
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)')) is distinct from m_3
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_rechnen(bigint)')) is distinct from m_4
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_fingerabdruck(bigint)')) is distinct from m_5
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_abruf(bigint)')) is distinct from m_6
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_pflegen(bigint)')) is distinct from m_7
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_setzen(text, jsonb)')) is distinct from m_8
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_vorschau(text, jsonb)')) is distinct from m_9
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_lesen(text, jsonb)')) is distinct from m_10
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_abloesen(text, jsonb)')) is distinct from m_11
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_pflegen(text, jsonb)')) is distinct from m_12
+     or to_regclass('schule.ziel') is null or to_regclass('schule.ziel_cache') is null
      or position(ko_neu in (select prosrc from pg_proc where oid = to_regprocedure('api.schule_konto(text, jsonb)'))) = 0
      or position(ue_neu in (select prosrc from pg_proc where oid = to_regprocedure('api.schule_uebersicht(text, jsonb)'))) = 0 then
     raise exception 'ZD-S1 ABBRUCH – nichts geändert: Änderung nicht vollständig angekommen'; end if;

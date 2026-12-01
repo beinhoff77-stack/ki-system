@@ -20,6 +20,15 @@ Stand 01.12. Grundlage für die umgestellte Aufgabenprüfung. Die Werkzeuge lese
    `inhalte/aufgabenpruefung/register-hashes.txt` (je Aufgabe Hash 12, Thema, Quelle, Frage-Hash 12; keine Inhalte). Datei per `net.http_get`
    (raw.githubusercontent, Zweig lernen-app) holen, die id der Antwort in die letzte Zeile von `tools/aufgaben_register_abgleich_server.sql`
    setzen, Ergebniszeile in eine Datei legen und `--server-ergebnis DATEI` lesen; ids je Thema mit `tools/aufgaben_register_abgleich_server_ids.sql`.
+   **Live-Freigabe je Datenbank-Zeile** (Korrektur 1304): `tools/aufgaben_register_freigabe.sql` (Hash-Datei wie oben in
+   `net._http_response`; letzte Zeile: id, Arten, offset, Zeilen je Seite). Zurück kommen nur Abweichungen vom Normalfall „genau eine
+   freigegebene Entsprechung“: m (gesperrt/mehrfach), v (Inhalt unter anderer Lernkarte/Pool), f (fehlt live), d (reine Datenbank-Zeile, getrennt).
+   Seiten (Arten 'mvf' vollständig, 'd' nach Bedarf) als Dateien in ein Verzeichnis, dann `--freigabe VERZEICHNIS` →
+   `inhalte/aufgabenpruefung/freigabe-stand.json`. Regel: aktiv, wenn mindestens eine passende Live-Zeile frei ist; gesperrt, wenn alle passenden
+   gesperrt sind; fehlt; unbekannt (gemeldet, nie still ausgelassen). Technikprüfung, Kinderansicht (`--thema`) und Kennzahlen lassen live
+   Gesperrtes aus und nennen die Zahl (`--mit-gesperrten` schaltet das ab). Neue Berichtigung: `--paket-pruefen vorschlag.json` nennt Vorgänger,
+   die live nicht aktiv sind. NICHT gefiltert: Lesungen (Prüfstand) und Zweitlauf/Rücknahme der Pakete.
+   Inhalt einzelner Zeilen: `tools/aufgaben_register_inhalt_ids.sql`, gelesen mit `--db-inhalt DATEI`.
 3. **Technikprüfung** – `python3 -I tools/aufgaben_technik.py --schreiben` (alle Aufgaben, etwa 30 s).
    FEHLER sind maschinell sicher; LESEFALL und HINWEIS gehen an einen Leser (Schritt 4).
 4. **Kinderansicht** – `node tools/kinderansicht.cjs --thema T [--je-vorlage] [--fotos]` oder `--liste schluessel.txt`
@@ -60,7 +69,9 @@ Stand 01.12. Grundlage für die umgestellte Aufgabenprüfung. Die Werkzeuge lese
 | Tests | `tools/tests/aufgaben_register_test.py` (mit lokalem Postgres), `aufgaben_technik_test.py`, `aufgaben_kennzahlen_test.py`, `kinderansicht_test.cjs` (`node --test`) | ja |
 
 **Erfasste Quellen:** inhalte/themen (Bestand), mathe-profi/rollend-* und fachwoerter (Vorrat), vtest-* oberste Ebene (Verstehen in Tests),
-bestand-berichtigung-1/2/3 (Vorgänger bekommt „nein_ersetzt“), expeditionen. **Nicht erfasst:** vtest-*/vorrat-folgerunde (beiseitegelegt),
+bestand-berichtigung-* (alle; Vorgänger und „nur sperren“ bekommen „nein_ersetzt“), expeditionen, und Paket-Fassungen: Aufgaben, die in einem
+Einspiel-Paket (`tools/tests/aus/*einspielen*.sql`, `vtest_w1_austausch.sql`) stehen, aber in keiner Quelldatei mehr (`P:<Paket>:<Kennung>`,
+z. B. die zwölf Welle-1-Fassungen vor dem Austausch). **Nicht erfasst:** vtest-*/vorrat-folgerunde (beiseitegelegt),
 vtest-1a/auswahl-welle2 (keine Aufgaben), schritt1/*.neu.json und aufgaben-auftrag1–3.json (Entwürfe, nicht eingespielt),
 berichtigung-einkleidung (Textersetzungen ohne eigene Zeile), Generatoren und HTML-Blätter.
 

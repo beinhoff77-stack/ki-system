@@ -9,6 +9,7 @@ Aufruf: python3 -I tools/tests/aufgaben_register_test.py
      jeder Einzel-Hash und jede Hash-Summe je Gruppe muss dem Register gleichen; eine geänderte Aufgabe muss als Abweichung erscheinen.
 """
 import csv
+from collections import defaultdict
 import io
 import json
 import os
@@ -38,11 +39,13 @@ def test_register():
     z = AR.lade(mit_aufgabe=True)
     q = {}
     for x in z: q[x['quelle']] = q.get(x['quelle'], 0) + 1
-    assert set(q) == {'thema', 'rollend', 'fachwoerter', 'vtest', 'berichtigung', 'expedition'}, q
+    assert set(q) == {'thema', 'rollend', 'fachwoerter', 'vtest', 'berichtigung', 'expedition', 'paket'}, q
     assert len({x['schluessel'] for x in z}) == len(z)
     bb = [x for x in z if x['quelle'] == 'berichtigung']
     assert bb and all(not str(x['ersetzt']).startswith('?') for x in bb), [x['schluessel'] for x in bb if str(x['ersetzt']).startswith('?')]
-    assert sum(1 for x in z if x['freigabe'] == 'nein_ersetzt') == len(bb)
+    nur_sperren = sum(len(json.loads(p_.read_text(encoding='utf-8')).get('nur_sperren') or []) for p_ in WURZEL.glob('inhalte/mathe-profi/bestand-berichtigung-*/vorschlag.json'))
+    assert sum(1 for x in z if x['freigabe'] == 'nein_ersetzt') == len(bb) + nur_sperren
+    assert not AR.GEMELDET, AR.GEMELDET
     # Vorlage = Gerüst der Lesprüfung (Text | Optionen | Schablone, Ziffern -> #)
     a = {'f': {'text': 'Rechne 12 + 3.', 'schablone': '□ + □'}, 'a': ['15', '9']}
     assert AR.geruest(a) == 'Rechne # + #.|# / #|□ + □'
@@ -224,6 +227,46 @@ insert into schule.aufgabe (einheit_id, pool, frage) values ((select id from sch
             gefunden += json.loads(jsonzeilen(q)[0])
         assert len(gefunden) == 2, gefunden
         print(f'Server-Abgleich: Summen {g}, Ergebnis {len(roh)} Bytes, ids-Abfrage findet beide freigegebenen Fremdaufgaben')
+        # Freigabe je Datenbank-Zeile (aufgaben_register_freigabe.sql): gesperrt, Dublette frei+gesperrt, andere Lernkarte, fehlt, reine DB-Zeile
+        pg.sql(f"update net._http_response set content = $hd${hd}$hd$ where id = 7;")
+        ziel = {}
+        def eine(bed):
+            return int(jsonzeilen(f"select min(a.id) from schule.aufgabe a join schule.einheit e on e.id = a.einheit_id where e.status <> 'ersetzt' and {bed};")[0])
+        ziel['gesperrt'] = eine("a.pool = 'uebung' and a.freigegeben")
+        ziel['dublette'] = eine(f"a.pool = 'test' and a.freigegeben and a.id <> {ziel['gesperrt']}")
+        ziel['verschoben'] = eine(f"a.pool = 'korrektur' and a.freigegeben")
+        pg.sql(f"update schule.aufgabe set freigegeben = false where id = {ziel['gesperrt']};"
+               f"insert into schule.aufgabe (einheit_id, thema_id, pool, variante_gruppe, frage, antworten, loesung, tipp, loesungsweg, freigegeben) "
+               f"select einheit_id, thema_id, pool, variante_gruppe, frage, antworten, loesung, tipp, loesungsweg, false from schule.aufgabe where id = {ziel['dublette']};"
+               f"update schule.aufgabe set variante_gruppe = variante_gruppe || '_alt' where id = {ziel['verschoben']};")
+        fq = (WURZEL / 'tools/aufgaben_register_freigabe.sql').read_text(encoding='utf-8')
+        assert len(fq.encode()) < 4000
+        with tempfile.TemporaryDirectory() as d:
+            for arten in ('mvf', 'd'):
+                off = 0
+                while True:
+                    q = fq.replace("select 0::bigint as id, 'mvf'::text as arten, 0 as o, 120 as n", f"select 7::bigint as id, '{arten}'::text as arten, {off} as o, 120 as n")
+                    seite = jsonzeilen(q)[0]
+                    if not json.loads(seite).get('z'): break
+                    assert len(seite.encode()) < 9500, len(seite)
+                    (Path(d) / f'{arten}-{off:05d}.json').write_text(seite + '\n', encoding='utf-8'); off += 120
+            seiten, staende, n, dateien = AR.freigabe_seiten_lesen(d)
+            fs = AR.freigabe_auswerten(z, seiten, staende, n, dateien)
+        ids = {k: [s_ for s_, v in fs['aufgaben'].items() if k in v['ids']] for k in ()}
+        st = {v['status'] for v in fs['aufgaben'].values()}
+        nach_id = defaultdict(list)
+        for k_, v in fs['aufgaben'].items():
+            for i in v['ids']: nach_id[i].append((k_, v['status']))
+        assert all(x[1] == 'gesperrt' for x in nach_id[ziel['gesperrt']]) and nach_id[ziel['gesperrt']], nach_id[ziel['gesperrt']]
+        assert all(x[1] == 'aktiv' for x in nach_id[ziel['dublette']]) and nach_id[ziel['dublette']]
+        assert all(x[1] == 'unbekannt' for x in nach_id[ziel['verschoben']]) and nach_id[ziel['verschoben']]
+        assert fs['je_status'].get('fehlt', 0) >= 2                       # gelöschte + geänderte Lösung (Gegenprobe oben)
+        assert sum(1 for x in fs['reine_db_zeilen'] if x['frei']) == 2    # „nur DB“ und die geänderte Lösung
+        assert sum(fs['je_status'].values()) == len(z)
+        print(f'Freigabe: {len(dateien)} Seiten; je Status {fs["je_status"]}; reine DB-Zeilen {len(fs["reine_db_zeilen"])}')
+        iq = (WURZEL / 'tools/aufgaben_register_inhalt_ids.sql').read_text(encoding='utf-8').replace("'{30971, 47661}'", f"'{{{ziel['gesperrt']}, {ziel['dublette']}}}'")
+        zl = jsonzeilen(iq)
+        assert len(zl) == 2 and all('\"f\"' in x or '"f"' in x for x in zl)
     finally:
         pg.ende()
 

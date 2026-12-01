@@ -156,16 +156,18 @@ def bauen():
       'Zur Zahl 30 gehören 3 Abstände von 0 aus, also der Strich bei 30. Lena zählt Striche und beginnt beim Strich 0: 0, 10, 20 – sie landet bei 20. '
       'Weil sie bei jeder Zahl den Strich bei 0 mitzählt, fehlt ihr immer genau ein Abstand: Jeder Eintrag liegt 10 zu weit links.',
       'Die Übungen zählen Abschnitte bei einer einzelnen Zahl; hier wird die Folge einer falschen Zählregel für alle Zahlen beurteilt.')
+    # Nachbesserung Welle 1 (Blindlösung): bisher zwei Teilungen mit gemeinsamen Strichen (läuft auf das kleinste gemeinsame Vielfache hinaus, nicht Stoff Klasse 5).
+    # Jetzt: Abschnittswert aus zwei beschrifteten Strichen mit Strichen dazwischen (Abschnitte, nicht Striche zählen), dann von einem Strich aus eintragen, der nicht der Anfang ist.
     Z(lz, 'test', 'transfer', None, 3, LP,
-      'Anna teilt den Zahlenstrahl von 0 bis 12 000 in 60 gleich große Abschnitte, Ben teilt ihn in 80 gleich große Abschnitte. Wie viele Zahlen zwischen 0 und 12 000 (ohne 0 und 12 000) liegen bei beiden auf einem Strich?',
-      19, '12000 : 600 − 1',
-      [(1, '1', 'nur die erste gemeinsame Zahl 600 gezählt'),
-       (20, '12000 : 600', 'die 12 000 mitgezählt, obwohl sie ausgeschlossen ist'),
-       (138, '59 + 79', 'die Striche beider Strahlen addiert'),
-       (59, '60 − 1', 'nur die Striche auf Annas Strahl gezählt')],
-      'Annas Abschnitte sind 12 000 : 60 = 200 lang, Bens 12 000 : 80 = 150. Zum ersten Mal treffen sich die Striche bei 600 (3 · 200 = 4 · 150), danach immer wieder nach 600: 600, 1 200, …, 11 400. '
-      'Das sind 12 000 : 600 − 1 = 19 Zahlen (die 12 000 selbst zählt nicht).',
-      'Die Übungen tragen Zahlen auf einer Skala ein; hier werden zwei Teilungen desselben Strahls verglichen, und man muss den Abstand der gemeinsamen Striche erkennen, weil Auflisten zu lang wäre.')
+      'Auf einem Zahlenstrahl haben alle Striche den gleichen Abstand. An einem Strich steht 340, an einem Strich weiter rechts steht 400. Zwischen diesen beiden Strichen liegen genau 2 weitere Striche. Wie viele Abschnitte rechts vom Strich mit 400 liegt die Zahl 520?',
+      6, '(520 − 400) : ((400 − 340) : 3)',
+      [(4, '(520 − 400) : ((400 − 340) : 2)', 'die 2 Striche dazwischen als 2 Abschnitte gezählt; dann ist ein Abschnitt 30 statt 20'),
+       (8, '(520 − 400) : ((400 − 340) : 4)', 'alle 4 Striche von 340 bis 400 als Abschnitte gezählt; dann ist ein Abschnitt 15 statt 20'),
+       (9, '(520 − 340) : 20', 'vom Strich mit 340 aus gezählt statt vom Strich mit 400'),
+       (26, '520 : 20', 'von 0 aus gezählt und den Strich mit 400 als Anfang nicht beachtet')],
+      'Zwischen den Strichen mit 340 und 400 liegen 2 weitere Striche, also 3 Abschnitte (Abschnitte zählen, nicht Striche). Ein Abschnitt ist (400 − 340) : 3 = 60 : 3 = 20 wert. '
+      'Vom Strich mit 400 aus: (520 − 400) : 20 = 120 : 20 = 6 Abschnitte. Probe: 400 + 6 · 20 = 520.',
+      'Die Übungen tragen eine Zahl ein, wenn Anfang, Ende und Zahl der Abschnitte genannt sind; hier muss man den Abschnittswert erst aus zwei beschrifteten Strichen erschließen und dabei Abschnitte statt Striche zählen, und der Bezugsstrich ist nicht der Anfang des Strahls.')
     A(lz, 'sicherung', 'begruenden', None, 3, LP,
       'Mia zeichnet einen Strahl mit gleich großen Abständen zwischen den Strichen und beschriftet die Striche der Reihe nach mit 0, 10, 100 und 1 000. Welche Aussage über Mias Zahlenstrahl stimmt?',
       ['Er ist falsch beschriftet, denn gleich lange Abschnitte müssen gleich große Unterschiede haben, hier sind es 10, 90 und 900.',

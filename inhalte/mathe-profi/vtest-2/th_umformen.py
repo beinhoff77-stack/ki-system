@@ -105,18 +105,18 @@ def bauen():
        (2, 51, '50 + 1', 'beim Auflösen die 1 mit dem falschen Vorzeichen genommen: x + 1 statt x − 1')],
       'T2 = x − (x − 1) = x − x + 1 = 1. T3 = x − T2 = x − 1, also wieder T1. T4 = x − T3 = 1, und so weiter: Jede gerade Nummer ergibt 1, jede ungerade x − 1. Also T10 = 1 und T11 = x − 1 = 49 für x = 50.',
       'Die Übungen lösen höchstens doppelt geschachtelte Klammern auf; hier wird ein Muster aus immer neuen Minusklammern erkannt und fortgesetzt.')
+    # Nachbesserung Welle 1 (Blindlösung): bisher „Wie viele verschiedene Werte kann 20 − (a − b) annehmen“ (Zählaufgabe mit 38 Werten) – prüfte Zählen statt Minusklammer.
+    # Jetzt: größter und kleinster Wert; man muss sehen, dass b nach dem Auflösen mit Plus wirkt und a mit Minus.
     L(lz, 'test', 'transfer', None, 3, LP,
-      'Für a und b werden zwei verschiedene ganze Zahlen von 1 bis 20 gewählt. Wie viele verschiedene Werte kann der Term 20 − (a − b) annehmen, und welches ist der größte?',
-      'verschiedene Werte: □; größter Wert: □', [38, 39], ['19 + 19', '20 − (1 − 20)'],
-      [(1, 380, '20 · 19', 'alle Paare (a, b) gezählt, auch wenn verschiedene Paare denselben Wert ergeben'),
-       (1, 39, '19 + 19 + 1', 'den Wert 20 mitgezählt, der nur bei a = b entstünde'),
-       (1, 19, '19', 'nur die Paare mit a größer als b betrachtet'),
-       (2, 1, '20 − (20 − 1)', 'a möglichst groß und b möglichst klein gewählt'),
-       (2, 17, '20 − 1 − 2', 'die Klammer als 20 − a − b aufgelöst und dann mit a = 1, b = 2 den größten Wert gesucht'),
-       (2, -1, '20 − 20 − 1', 'die Klammer als 20 − a − b aufgelöst und dazu a möglichst groß und b möglichst klein gewählt (a = 20, b = 1)')],
-      '20 − (a − b) = 20 − a + b = 20 + (b − a). Der Wert hängt also nur vom Unterschied b − a ab. Bei zwei verschiedenen Zahlen von 1 bis 20 kann b − a jede Zahl von −19 bis 19 außer 0 sein, also 38 verschiedene Werte (1 bis 39 ohne 20). '
-      'Am größten wird der Term für b = 20 und a = 1: 20 − (1 − 20) = 39. Alle 380 Paare auszurechnen ist nicht nötig.',
-      'Die Übungen lösen eine Klammer für gegebene Zahlen auf; hier zeigt das Auflösen, dass der Wert nur vom Unterschied zweier Zahlen abhängt, und darüber wird gezählt.')
+      'Für a und b darf man jede ganze Zahl von 1 bis 20 einsetzen, auch zweimal dieselbe. Welches ist der größte Wert, und welches der kleinste Wert, den der Term 20 − (a − b) annehmen kann?',
+      'größter Wert: □; kleinster Wert: □', [39, 1], ['20 − (1 − 20)', '20 − (20 − 1)'],
+      [(1, 20, '20 − (1 − 1)', 'gemeint, a und b müssten beide möglichst klein sein, damit wenig abgezogen wird'),
+       (1, 18, '20 − 1 − 1', 'die Klammer als 20 − a − b aufgelöst und dann a und b möglichst klein gewählt'),
+       (2, -20, '20 − 20 − 20', 'die Klammer als 20 − a − b aufgelöst und dann a und b möglichst groß gewählt'),
+       (2, 0, '20 − 20', 'gemeint, der kleinste Wert entstehe, wenn man von 20 genau 20 abzieht')],
+      'Minus vor der Klammer: jedes Vorzeichen in der Klammer wechselt. 20 − (a − b) = 20 − a + b. Der Wert wird also größer, je größer b und je kleiner a ist. '
+      'Größter Wert: a = 1 und b = 20 gibt 20 − 1 + 20 = 39. Kleinster Wert: a = 20 und b = 1 gibt 20 − 20 + 1 = 1. Probe: 20 − (1 − 20) = 20 − (−19) = 39 und 20 − (20 − 1) = 20 − 19 = 1.',
+      'Die Übungen lösen eine Klammer für gegebene Zahlen auf; hier muss man am aufgelösten Term ablesen, in welche Richtung a und b den Wert verändern, und daraus größten und kleinsten Wert bestimmen, ohne Paare durchzuprobieren.')
     # ---------------- aequivalenz ----------------
     lz = 'aequivalenz'
     A(lz, 'test', 'begruenden', None, 3, LP,

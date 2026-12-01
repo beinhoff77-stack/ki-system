@@ -204,8 +204,9 @@ pruefe('VT2-035', [2, _f35(1) - _f35(0), _f35(0)])
 waehle('VT2-036', lambda m: m.startswith('Mia hat recht') and all(50 - (x - 3) == 53 - x != 50 - x - 3 for x in range(0, 50)))
 def _T37(n, x): return x - 1 if n == 1 else x - _T37(n - 1, x)
 pruefe('VT2-037', [_T37(10, 50), _T37(11, 50)])
-_w38 = {20 - (a - b) for a in range(1, 21) for b in range(1, 21) if a != b}
-pruefe('VT2-038', [len(_w38), max(_w38)])
+# 038 (Nachbesserung Welle 1): alle 400 Paare (a, b) einsetzen, auch a = b
+_w38 = {20 - (a - b) for a in range(1, 21) for b in range(1, 21)}
+pruefe('VT2-038', [max(_w38), min(_w38)])
 # aequivalenz
 _z39 = all((a == c and b == d) for a in range(-5, 6) for b in range(-5, 6) for c in range(-5, 6) for d in range(-5, 6) if b == d and a + b == c + d)
 waehle('VT2-039', lambda m: m.startswith('Sie sind äquivalent') and _z39 and [x for x in (1, 2) if x*x == 3*x - 2] == [1, 2])
@@ -269,7 +270,11 @@ pruefe('VT2-095', [c for c in range(1, 500) if 4 * c == 6 * 50][0])
 waehle('VT2-096', lambda m: m.startswith('Das stimmt nie') and all((2 * (300 + 200 * k) - 300) % 200 != 0 for k in range(200)))
 _l97 = {n - (n // 10 - 1) * 10 for n in range(10, 1001, 10)}
 waehle('VT2-097', lambda m: m.startswith('Jeder ihrer Einträge liegt genau 10 zu weit links') and _l97 == {10})
-pruefe('VT2-098', sum(1 for n in range(1, 12000) if n % (12000 // 60) == 0 and n % (12000 // 80) == 0))
+# 098 (Nachbesserung Welle 1): Strahl Strich für Strich aufbauen; Abstand so wählen, dass zwischen 340 und 400 genau 2 Striche liegen
+_a98 = [d for d in range(1, 61) if (400 - 340) % d == 0 and len(range(340 + d, 400, d)) == 2]
+assert _a98 == [20]
+_s98 = [400 + k * _a98[0] for k in range(0, 50)]
+pruefe('VT2-098', _s98.index(520))
 waehle('VT2-099', lambda m: m.startswith('Er ist falsch beschriftet') and len({10 - 0, 100 - 10, 1000 - 100}) == 3)
 # runden_regel
 pruefe('VT2-100', sum(1 for n in range(1, 101) if rund(n, 10) == rund(n, 100)))

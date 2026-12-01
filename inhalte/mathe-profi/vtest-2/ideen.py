@@ -154,3 +154,9 @@ IDEEN.update({
  113: 'Größte schreibbare Zahl aus den Regeln', 115: 'Zahl und Gegenzahl ergeben zusammen 11111',
  117: 'Zahl der Einsen sagt nichts über die Größe', 118: 'Jede Stelle wird von genau der Hälfte der Zahlen gebraucht',
 })
+
+# Nachbesserung Welle 1 nach der Blindlösung (01.12.): neue Test-Aufgaben
+IDEEN.update({
+ 38: 'Größter und kleinster Wert nach dem Auflösen der Minusklammer',
+ 98: 'Abschnittswert aus zwei beschrifteten Strichen, Bezugsstrich nicht der Anfang',
+})

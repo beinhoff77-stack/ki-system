@@ -26,8 +26,8 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `bruch.prozent` | `grundwert` | 1 | 3 | 3 | 4 / 3 | 3 / 2 / 2 | begruenden 1, darstellung 2, fehler 1, transfer 1, umkehr 2 | ohne 6, fehler_detektiv 1 |
 | `bruch.prozent` | `verstehen` | 1 | 3 | 3 | 4 / 3 | 3 / 2 / 2 | begruenden 1, darstellung 1, einkleidung 1, fehler 1, transfer 1, umkehr 2 | ohne 4, bruecke 1, fehler_detektiv 1, umkehren 1 |
 | `gleichungen.bruch` | `definitionsmenge` | 1 | 2 | 2 | 3 / 2 | 1 / 1 / 3 | begruenden 1, einkleidung 1, transfer 1, umkehr 2 | ohne 3, bruecke 1, umkehren 1 |
-| `gleichungen.bruch` | `ueber_kreuz` | 1 | 2 | 2 | 3 / 2 | 1 / 3 / 1 | begruenden 1, mehrschritt 2, parameter 1, umkehr 1 | ohne 2, umkehren 1, verfahren_waehlen 1, zwei_wege 1 |
-| `gleichungen.bruch` | `scheinloesung` | 1 | 2 | 2 | 3 / 2 | 1 / 2 / 2 | darstellung 1, fehler 1, mehrschritt 1, parameter 1, umkehr 1 | ohne 2, fehler_detektiv 1, umkehren 1, verfahren_waehlen 1 |
+| `gleichungen.bruch` | `ueber_kreuz` | 1 | 2 | 2 | 3 / 2 | 1 / 2 / 2 | fehler 1, mehrschritt 2, parameter 1, umkehr 1 | ohne 1, fehler_detektiv 1, umkehren 1, verfahren_waehlen 1, zwei_wege 1 |
+| `gleichungen.bruch` | `scheinloesung` | 1 | 2 | 2 | 3 / 2 | 1 / 2 / 2 | darstellung 1, fehler 1, mehrschritt 1, transfer 1, umkehr 1 | ohne 2, fehler_detektiv 1, umkehren 1, verfahren_waehlen 1 |
 | `gleichungen.bruch` | `verhaeltnis` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 2, einkleidung 1, transfer 1 | ohne 2, bruecke 3 |
 | `terme.potenzgesetze` | `negativer_exponent` | 1 | 3 | 3 | 4 / 3 | 3 / 2 / 2 | begruenden 1, darstellung 2, parameter 1, transfer 1, umkehr 2 | ohne 6, bruecke 1 |
 | `terme.potenzgesetze` | `fehler_finden` | 1 | 3 | 3 | 4 / 3 | 1 / 4 / 2 | begruenden 1, darstellung 1, fehler 2, mehrschritt 1, umkehr 2 | ohne 3, fehler_detektiv 3, zwei_wege 1 |
@@ -59,7 +59,7 @@ Je gewähltem Lernziel 7 Aufgaben: 1 **test** (`ersetzt_test: true`, die anspruc
 | `bruch.prozent_grundwert` | `zurueck` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 1, darstellung 1, mehrschritt 1, rueckwaerts 1, umkehr 1 | ohne 4, fehler_detektiv 1 |
 | `bruch.prozent_grundwert` | `mehrfach` | 1 | 2 | 2 | 3 / 2 | 3 / 0 / 2 | begruenden 1, darstellung 1, mehrschritt 2, parameter 1 | ohne 4, fehler_detektiv 1 |
 | `bruch.prozent_grundwert` | `argumente` | 1 | 2 | 2 | 3 / 2 | 2 / 1 / 2 | begruenden 2, darstellung 1, einkleidung 1, mehrschritt 1 | ohne 3, bruecke 1, fehler_detektiv 1 |
-| Summe | 37 Lernziele | 37 | 87 | 87 | 125 / 86 | 91 / 49 / 71 | | |
+| Summe | 37 Lernziele | 37 | 87 | 87 | 125 / 86 | 91 / 48 / 72 | | |
 
 Typen insgesamt:
 
@@ -67,21 +67,21 @@ Typen insgesamt:
 |---|---|---|
 | umkehr | 44 | 21 % |
 | darstellung | 42 | 20 % |
-| begruenden | 30 | 14 % |
+| begruenden | 29 | 14 % |
 | mehrschritt | 26 | 12 % |
-| transfer | 20 | 9 % |
-| fehler | 16 | 8 % |
+| transfer | 21 | 10 % |
+| fehler | 17 | 8 % |
 | einkleidung | 13 | 6 % |
-| parameter | 12 | 6 % |
+| parameter | 11 | 5 % |
 | rueckwaerts | 8 | 4 % |
 
 Formen insgesamt:
 
 | Form | Aufgaben | Anteil |
 |---|---|---|
-| (ohne Form) | 126 | 60 % |
+| (ohne Form) | 125 | 59 % |
 | umkehren | 28 | 13 % |
-| fehler_detektiv | 25 | 12 % |
+| fehler_detektiv | 26 | 12 % |
 | bruecke | 25 | 12 % |
 | zwei_wege | 5 | 2 % |
 | verfahren_waehlen | 2 | 1 % |
@@ -102,7 +102,7 @@ Formen insgesamt:
 | `zahlen.intervalle` | VT1B-190 bis VT1B-199 | 10 |
 | `bruch.prozent_grundwert` | VT1B-200 bis VT1B-219 | 20 |
 
-Fehlbilder: 701 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 704 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 
@@ -149,7 +149,7 @@ Herleitungs-, Zerlegungs- oder Ergänzungsaufgaben je Lernziel (Handzählung): d
 - Lehrplanzuordnung: Die Lernbereiche stammen aus `inhalte/themenliste.json` (M6 1, M6 2, M6 3, M8 4). Ob negative Exponenten und wissenschaftliche Schreibweise im Gymnasium der Jahrgangsstufe 6 genau so im Lernbereich M6 1 stehen, ist am Repo nicht zu belegen und sollte geprüft werden.
 - `regel` ist je Lernziel gesetzt (`regeln-zuordnung.md`); `fehlbild` und `regel_des_fehlbilds` sind leer, weil die Katalogzuordnung nicht sicher ist.
 - Lehrplan, geklärt durch die Vorprüfung 2 (Quelle: LehrplanPLUS Gymnasium Jgst. 6 Mathematik, https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik): Prozentpunkte stehen in M6 3 (Klasse 6), nicht erst in Klasse 7; die Annahme „liegt im Vorrat, weil Klasse 7“ war falsch. Negative Exponenten in Jgst. 6 nur als Brüche mit Zähler 1 und als Zehnerpotenzen (M6 1.4); Trapez und Herleitung durch Zerlegen und Ergänzen stehen in M6 2.1. Folge in dieser Fassung: keine Bruchbasis und keine negative Basis bei negativen Exponenten mehr (053, 058, 059, 061 geändert).
-- Lehrplan, weiter offen (nicht geraten): (1) wissenschaftliche Schreibweise und die Vorsilben nano und mikro (zahlen.potenzen_zehner) sind am Lehrplantext der Jgst. 6 nicht belegt; (2) Gleichungen mit Parameter (gleichungen.bruch 027, 028, 033, 036; Stand nach Vorprüfung W1-2) und die Prozentrechnung in Flächenaufgaben (113, 114, 117) sind am Lehrplan nicht belegt; Parameterfragen („Für welche Zahl c …“) gibt es im Bestand (`gleichungen.potenz`, `gleichungen.reinquadratisch`, `rollend-7`), dort aber nicht in Jgst. 6. Bitte in der Gegenprüfung gegen den Lehrplantext der Etappe prüfen.
+- Lehrplan, weiter offen (nicht geraten): (1) wissenschaftliche Schreibweise und die Vorsilben nano und mikro (zahlen.potenzen_zehner) sind am Lehrplantext der Jgst. 6 nicht belegt; (2) Gleichungen mit Parameter (gleichungen.bruch 028, 033, 036; Stand nach Vorprüfung W1-2, 027 seit der Nachbesserung Welle 1 ohne Parameter) und die Prozentrechnung in Flächenaufgaben (113, 114, 117) sind am Lehrplan nicht belegt; Parameterfragen („Für welche Zahl c …“) gibt es im Bestand (`gleichungen.potenz`, `gleichungen.reinquadratisch`, `rollend-7`), dort aber nicht in Jgst. 6. Bitte in der Gegenprüfung gegen den Lehrplantext der Etappe prüfen.
 - Doppelungsprüfung gegen den Bestand: werkzeuggestützt (Kern, mit und ohne Maskierung der Zahlen), je Lernziel mit Stichprobe von Hand; `bestandsvergleich.md` nennt die Grenzen.
 - Die Aufgabenanzahl mit „Schema-nahem Rechnen“ (höchstens zwei je Lernziel) ist von Hand eingeschätzt.
 - Mehrdeutigkeit: In den Koordinaten- und Maßaufgaben ist jede Seite und jeder Winkel ausdrücklich genannt; bei Aufgaben zu „Höhe liegt außen“ ist die Lage der Spitze im Text angegeben.

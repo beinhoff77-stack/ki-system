@@ -576,58 +576,42 @@
    "zaehlt": "ja",
    "lehrplan": "M7 1 (Terme)",
    "regel": "rr.minusklammer",
-   "abgrenzung": "Die Übungen lösen eine Klammer für gegebene Zahlen auf; hier zeigt das Auflösen, dass der Wert nur vom Unterschied zweier Zahlen abhängt, und darüber wird gezählt.",
+   "abgrenzung": "Die Übungen lösen eine Klammer für gegebene Zahlen auf; hier muss man am aufgelösten Term ablesen, in welche Richtung a und b den Wert verändern, und daraus größten und kleinsten Wert bestimmen, ohne Paare durchzuprobieren.",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "19 + 19",
-    "20 − (1 − 20)"
+    "20 − (1 − 20)",
+    "20 − (20 − 1)"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 380,
-     "rechnung": "20 · 19",
-     "beschreibung": "alle Paare (a, b) gezählt, auch wenn verschiedene Paare denselben Wert ergeben",
+     "antwort": 20,
+     "rechnung": "20 − (1 − 1)",
+     "beschreibung": "gemeint, a und b müssten beide möglichst klein sein, damit wenig abgezogen wird",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 1,
-     "antwort": 39,
-     "rechnung": "19 + 19 + 1",
-     "beschreibung": "den Wert 20 mitgezählt, der nur bei a = b entstünde",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 1,
-     "antwort": 19,
-     "rechnung": "19",
-     "beschreibung": "nur die Paare mit a größer als b betrachtet",
+     "antwort": 18,
+     "rechnung": "20 − 1 − 1",
+     "beschreibung": "die Klammer als 20 − a − b aufgelöst und dann a und b möglichst klein gewählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 1,
-     "rechnung": "20 − (20 − 1)",
-     "beschreibung": "a möglichst groß und b möglichst klein gewählt",
+     "antwort": -20,
+     "rechnung": "20 − 20 − 20",
+     "beschreibung": "die Klammer als 20 − a − b aufgelöst und dann a und b möglichst groß gewählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "luecke": 2,
-     "antwort": 17,
-     "rechnung": "20 − 1 − 2",
-     "beschreibung": "die Klammer als 20 − a − b aufgelöst und dann mit a = 1, b = 2 den größten Wert gesucht",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
-     "antwort": -1,
-     "rechnung": "20 − 20 − 1",
-     "beschreibung": "die Klammer als 20 − a − b aufgelöst und dazu a möglichst groß und b möglichst klein gewählt (a = 20, b = 1)",
+     "antwort": 0,
+     "rechnung": "20 − 20",
+     "beschreibung": "gemeint, der kleinste Wert entstehe, wenn man von 20 genau 20 abzieht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -640,19 +624,19 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Für a und b werden zwei verschiedene ganze Zahlen von 1 bis 20 gewählt. Wie viele verschiedene Werte kann der Term 20 − (a − b) annehmen, und welches ist der größte?",
-     "schablone": "verschiedene Werte: □; größter Wert: □",
+     "text": "Für a und b darf man jede ganze Zahl von 1 bis 20 einsetzen, auch zweimal dieselbe. Welches ist der größte Wert, und welches der kleinste Wert, den der Term 20 − (a − b) annehmen kann?",
+     "schablone": "größter Wert: □; kleinster Wert: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
     "o": {
      "werte": [
-      38,
-      39
+      39,
+      1
      ]
     },
-    "w": "20 − (a − b) = 20 − a + b = 20 + (b − a). Der Wert hängt also nur vom Unterschied b − a ab. Bei zwei verschiedenen Zahlen von 1 bis 20 kann b − a jede Zahl von −19 bis 19 außer 0 sein, also 38 verschiedene Werte (1 bis 39 ohne 20). Am größten wird der Term für b = 20 und a = 1: 20 − (1 − 20) = 39. Alle 380 Paare auszurechnen ist nicht nötig."
+    "w": "Minus vor der Klammer: jedes Vorzeichen in der Klammer wechselt. 20 − (a − b) = 20 − a + b. Der Wert wird also größer, je größer b und je kleiner a ist. Größter Wert: a = 1 und b = 20 gibt 20 − 1 + 20 = 39. Kleinster Wert: a = 20 und b = 1 gibt 20 − 20 + 1 = 1. Probe: 20 − (1 − 20) = 20 − (−19) = 39 und 20 − (20 − 1) = 20 − 19 = 1."
    },
-   "idee": "Wert einer Minusklammer hängt nur vom Unterschied ab"
+   "idee": "Größter und kleinster Wert nach dem Auflösen der Minusklammer"
   },
   {
    "kennung": "VT2-039",

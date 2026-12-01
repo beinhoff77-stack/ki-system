@@ -203,6 +203,14 @@ def _e20_pq():
     return gute[0] if len(gute) == 1 else None
 
 
+def _e20_jan():
+    original = [x for x in _e20_q() if x not in (2, -1) and F(6) / (x - 2) == F(4) / (x + 1)]
+    zeilen = {1: {x for x in range(-10, 11) if (x - 2) * (x + 1) == 0} == {2, -1},
+              2: [x for x in _e20_q() if 6 * (x - 2) == 4 * (x + 1)] == original,
+              3: [x for x in _e20_q() if 6 * x - 12 == 4 * x + 4] == [x for x in _e20_q() if 6 * (x - 2) == 4 * (x + 1)]}
+    return [min(z for z, ok in zeilen.items() if not ok), original[0] if len(original) == 1 else None]
+
+
 NEU.update({
     "Gegeben ist die Gleichung 6/(x − 2) = 3/(x − 1); x steht": _e20_def_test,
     "Die Gleichung 6/(2x − a) + 4/(x + 3) = 2 hat die Definitionsmenge": lambda: next(a for a in range(-50, 51) if {F(a, 2), F(-3)} == {F(7), F(-3)}),
@@ -211,12 +219,16 @@ NEU.update({
     "In der Gleichung a/(x + 5) = 7/(x − 2)": _e20_kreuz_test,
     "p und q sind beliebige Zahlen mit p ≠ −q": _e20_pq,
     "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x)": lambda: _e20_c(4),
-    "In der Gleichung (x² + 4x)/(x² − 4x) = k": lambda: [k for k in range(-6, 7)
-                                                        if not any(x not in (0, 4) and (x * x + 4 * x) / (x * x - 4 * x) == k for x in _e20_q(30, 8))],
+    # Nachbesserung Welle 1 (032): zwei Gleichungen, Lösungsmengen auf dem Raster mit Nennerprüfung
+    "Gegeben sind die Gleichungen A: x/(x − 5)": lambda: [len([x for x in _e20_q() if x != 5 and x / (x - 5) == F(5) / (x - 5) + 2]),
+                                                      [x for x in _e20_q() if x != 5 and x / (x - 5) == F(3) / (x - 5) + 2][0]],
+    # Nachbesserung Welle 1 (027): erste Zeile, deren Gleichung eine andere Lösungsmenge hat, und die Lösung selbst (Raster)
+    "Jan löst die Gleichung 6/(x − 2) = 4/(x + 1)": _e20_jan,
     "Ali denkt sich eine Zahl": lambda: sum(1 for x in _e20_q() if x not in (2, -3) and F(2) / (x - 2) + F(3) / (x + 3) == F(10) / ((x - 2) * (x + 3))),
     "Lena löst 5/(x + 3) + 2/x": lambda: [3, sum(1 for x in _e20_q() if x not in (0, -3) and F(5) / (x + 3) + F(2) / x == (x - 12) / (x * x + 3 * x))],
     "Die Gleichung 5/(x + 4) = 2/(x − 1) hat die Definitionsmenge": lambda: [next(q for q in range(-10, 11) if F(-4) + q == 0), len({F(-4)})],
-    "Mischung A enthält Saft und Wasser im Verhältnis 1 : 1": lambda: next(x for x in range(0, 4001) if 2 * (100 + F(x, 4)) == 100 + F(3 * x, 4)),
+    # Nachbesserung Welle 1 (037): Zucker z in Gramm durchprobieren, bis Mehl : Zucker = 5 : 2 im ganzen Teig
+    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2": lambda: next(z for z in range(0, 2001) if 400 * 2 == 5 * (100 + z)),
     "Mia ist 6 Jahre alt": lambda: [10 + (9 - 6), F(9, 6) * 10],
     "Eine Schorle enthält Saft und Wasser im Verhältnis 1 : 3": lambda: [next(w for w in range(1, 100) if 2 * (1 + w) == 2 * 2 * (1 + 3))],
     "Für zwei positive Zahlen a und b gilt a : b = 4 : 5": lambda: (F(50) - 40) / 40 * 100,

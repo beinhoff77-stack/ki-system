@@ -226,21 +226,30 @@ neu(T, "ueber_kreuz", "korrektur", "mehrschritt", W(
     lambda: (all(3 * (x + 4) - 5 * (x - 2) == -(F(15) * (x - 2) / 3 - F(15) * (x + 4) / 5) for x in (F(-7), F(0), F(5, 2), F(11)))
              and loesungen("F(3)/(x-2)", "F(5)/(x+4)") == [11] == loesungen("(x-2)/F(3)", "(x+4)/F(5)")), pos=3),
     form="zwei_wege", lp=LP, idee="kehrwert_zwei_wege")
-# Sicherung 1 (Stufe 3): immer – manchmal – nie bei (x + a)/(x + b) = (x + c)/(x + d)
-neu(T, "ueber_kreuz", "test", "begruenden", W(
-    "Gleichungen der Form (x + a)/(x + b) = (x + c)/(x + d) mit Zahlen a, b, c, d, bei denen a ≠ b, c ≠ d und b ≠ d ist, löst man über Kreuz; x steht für eine Bruchzahl (auch negativ, ganz oder 0), für die kein Nenner 0 wird. Welche Aussage über solche Gleichungen stimmt?",
-    "Sie haben nie mehr als eine Lösung, denn über Kreuz fällt x² weg, und die Bedingungen schließen aus, dass 0 = 0 übrig bleibt.",
-    [("Sie haben immer genau eine Lösung, denn jede Gleichung, in der kein x² mehr steht, hat genau eine Lösung.",
-      "geglaubt, eine Gleichung ohne x² habe stets genau eine Lösung; es kann auch eine falsche Aussage wie 4 = 6 übrig bleiben"),
-     ("Sie haben nie eine Lösung, denn beim Über-Kreuz-Multiplizieren heben sich die Teile mit x immer ganz auf.",
-      "geglaubt, auch die Glieder mit x fielen immer weg; bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5"),
-     ("Sie können zwei Lösungen haben, denn beim Über-Kreuz-Multiplizieren bleibt x² auf einer Seite stehen.",
-      "übersehen, dass x² auf beiden Seiten entsteht und wegfällt; übrig bleibt eine Gleichung ohne x²")],
-    "Über Kreuz: (x + a)(x + d) = (x + c)(x + b). Auf beiden Seiten steht x², es fällt weg; übrig bleibt (a + d − b − c) · x = bc − ad, eine Gleichung ohne x². "
-    "Sie hat eine Lösung oder keine; unendlich viele Lösungen gäbe es nur, wenn beide Seiten gleich wären, und das schließen a ≠ b, c ≠ d und b ≠ d aus. "
-    "Bei (x + 1)/(x + 2) = (x + 3)/(x + 4) wird daraus 4 = 6: keine Lösung. Bei (x + 1)/(x + 2) = (x + 4)/(x + 3) bleibt −2x = 5, also x = −2,5. Damit sind „immer genau eine“ und „nie eine“ widerlegt.",
-    lambda: (loesungen_q("(x+1)/(x+2)", "(x+3)/(x+4)") == [] and loesungen_q("(x+1)/(x+2)", "(x+4)/(x+3)") == [F(-5, 2)] and _hoechstens_eine()), pos=0),
-    lp=LP, idee="x_quadrat_faellt_weg")
+# Test (Stufe 3), Nachbesserung Welle 1 (Blindlösung): bisher allgemeine Gleichung (x + a)/(x + b) = (x + c)/(x + d) mit vier Parametern – zu abstrakt.
+# Jetzt: Fehler-Detektiv an einer konkreten Gleichung; der Fehler ist der Denkfehler der Lernkarte (jeden Zähler mit dem eigenen Nenner malgenommen).
+def _erste_falsche_zeile_027():
+    """Erste Zeile von Jans Rechnung, die nicht mehr dieselbe Lösungsmenge hat wie die Ausgangsgleichung 6/(x − 2) = 4/(x + 1)."""
+    soll = loesungen_q("F(6)/(x-2)", "F(4)/(x+1)")
+    zeilen = [(1, nullstellen_q("x-2", "x+1") == [-1, 2]),
+              (2, loesungen_q("6*(x-2)", "4*(x+1)") == soll),
+              (3, loesungen_q("6*x-12", "4*x+4") == loesungen_q("6*(x-2)", "4*(x+1)"))]
+    return next(z for z, ok in zeilen if not ok)
+
+
+neu(T, "ueber_kreuz", "test", "fehler", L(
+    "Jan löst die Gleichung 6/(x − 2) = 4/(x + 1). Zeile 1: x darf nicht 2 und nicht −1 sein. Zeile 2: Über Kreuz: 6 · (x − 2) = 4 · (x + 1). "
+    "Zeile 3: Ausmultiplizieren: 6x − 12 = 4x + 4. Zeile 4: Also 2x = 16 und x = 8. In welcher Zeile steckt der erste Fehler, und welche Zahl ist die Lösung der Gleichung?",
+    "Fehler in Zeile □, richtig: x = □", [2, -7], ["2", "-14 / 2"], [_erste_falsche_zeile_027(), loesungen_q("F(6)/(x-2)", "F(4)/(x+1)")[0]],
+    "Zeile 1 stimmt: Für x = 2 und x = −1 wird ein Nenner 0. In Zeile 2 hat Jan jeden Zähler mit seinem eigenen Nenner malgenommen. Über Kreuz heißt aber: Zähler links mal Nenner rechts = Zähler rechts mal Nenner links, "
+    "also 6 · (x + 1) = 4 · (x − 2). Dann 6x + 6 = 4x − 8, 2x = −14 und x = −7. Die −7 ist erlaubt. Probe: 6/(−9) = −2/3 und 4/(−6) = −2/3. "
+    "Jans Zahl 8 besteht die Probe nicht: 6/6 = 1, aber 4/9 ist kleiner als 1. Zeile 3 und 4 sind richtig gerechnet, aber Folgen des Fehlers.",
+    {0: [(3, "die Zeile mit dem Ausmultiplizieren für falsch gehalten; sie ist richtig gerechnet, nur schon eine Folge von Zeile 2", "3"),
+         (4, "erst die Schlusszeile für falsch gehalten, weil dort die falsche Zahl 8 steht", "4")],
+     1: [(8, "Jans Gleichung aus Zeile 2 übernommen: jeden Zähler mit dem eigenen Nenner malgenommen, 2x = 4 + 12 und x = 16 : 2", "(4 + 12) / 2"),
+         (7, "richtig über Kreuz, aber beim Umstellen von 6x + 6 = 4x − 8 das Minus verloren: 2x = 8 + 6 und x = 14 : 2", "(8 + 6) / 2"),
+         (-1, "richtig über Kreuz, aber die 6 mit falschem Vorzeichen nach rechts gebracht: 2x = −8 + 6 und x = −2 : 2", "(-8 + 6) / 2")]}),
+    form="fehler_detektiv", lp=LP, idee="eigener_nenner_statt_kreuz")
 # Sicherung 2 (Stufe 2): Verfahren wählen (Schema-Aufgabe des Lernziels: Regel „auf jeder Seite genau ein Bruch“)
 neu(T, "ueber_kreuz", "sicherung", "mehrschritt", W(
     "Welche der vier Gleichungen kann man ohne vorheriges Zusammenfassen direkt über Kreuz multiplizieren?",
@@ -253,20 +262,22 @@ neu(T, "ueber_kreuz", "sicherung", "mehrschritt", W(
     lambda: [(1, 1), (2, 1), (1, 2), (2, 1)].count((1, 1)) == 1, pos=2),
     form="verfahren_waehlen", lp=LP, idee="wann_direkt_ueber_kreuz")
 # ───────── scheinloesung ─────────
-# Test (Stufe 3): die gekürzte Gleichung verbietet 0 nicht mehr, 0 kann als Kandidat herauskommen
-neu(T, "scheinloesung", "test", "parameter", L(
-    "In der Gleichung (x² + 4x)/(x² − 4x) = k stehen x und k für Bruchzahlen (auch negativ, ganz oder 0). Für fast alle Zahlen k hat die Gleichung genau eine Lösung. "
-    "Für welche zwei Zahlen k hat sie keine Lösung? Gib die kleinere zuerst an.",
-    "keine Lösung für k = □ und k = □", [-1, 1], ["-1", "1"],
-    (lambda ks: ks if len(ks) == 2 else [None, None])([k for k in range(-6, 7) if loesungen_q("(x*x+4*x)/(x*x-4*x)", f"F({k})", nenner=range(1, 8)) == []]),
-    "Verboten sind 0 und 4, denn x² − 4x = x(x − 4). Für x ≠ 0 darf man mit x kürzen: (x + 4)/(x − 4) = k. Malnehmen mit (x − 4) gibt x + 4 = kx − 4k, also (1 − k)x = −4 − 4k. "
-    "Für k = 1 steht 0 · x = −8 da: kein Kandidat (eine errechnete Zahl, die man noch prüfen muss), keine Lösung. Für k ≠ 1 ist x = 4(k + 1)/(k − 1) der einzige Kandidat; er ist nie 4, aber für k = −1 ist er 0. "
-    "Die gekürzte Gleichung verbietet die 0 nicht mehr, darum kann 0 dort als Kandidat herauskommen; in der Ausgangsgleichung ist 0 aber verboten (dort stünde 0/0), also ist sie eine Scheinlösung. Also hat die Gleichung für k = −1 und k = 1 keine Lösung, sonst genau eine.",
-    {0: [(0, "k = 0 für unlösbar gehalten; für k = 0 ist aber x = −4 eine Lösung", "0"),
-         (-4, "die Zahl −4 aus dem Zähler x + 4 als Wert für k genommen", "-4")],
-     1: [(4, "die verbotene Zahl 4 als Wert für k genommen", "4"),
-         (0, "weil x = 0 verboten ist, auch k = 0 für unlösbar gehalten", "0")]}),
-    lp=LP, idee="kuerzen_scheinloesung")
+# Test (Stufe 3), Nachbesserung Welle 1 (Blindlösung): bisher (x² + 4x)/(x² − 4x) = k mit Parameter k und Kürzen – zu schwer.
+# Jetzt: zwei fast gleiche Gleichungen, gleicher Rechenweg; erst der Vergleich mit D entscheidet, ob die errechnete Zahl Lösung oder Scheinlösung ist.
+_GL_A = ("x/(x-5)", "F(5)/(x-5) + 2")
+_GL_B = ("x/(x-5)", "F(3)/(x-5) + 2")
+neu(T, "scheinloesung", "test", "transfer", L(
+    "Gegeben sind die Gleichungen A: x/(x − 5) = 5/(x − 5) + 2 und B: x/(x − 5) = 3/(x − 5) + 2. x steht für eine Bruchzahl, für die kein Nenner 0 wird. "
+    "Wie viele Lösungen hat Gleichung A, und welche Zahl ist die Lösung von Gleichung B?",
+    "A hat □ Lösungen; B hat die Lösung x = □", [0, 7], ["0", "10 - 3"], [len(loesungen_q(*_GL_A)), loesungen_q(*_GL_B)[0] if len(loesungen_q(*_GL_B)) == 1 else None],
+    "In beiden Gleichungen ist x = 5 verboten, denn dann wird der Nenner x − 5 null. A: Malnehmen mit (x − 5) gibt x = 5 + 2(x − 5) = 2x − 5, also x = 5. "
+    "Die 5 liegt nicht in D, sie ist eine Scheinlösung: A hat keine Lösung, L = { }. B: Malnehmen mit (x − 5) gibt x = 3 + 2(x − 5) = 2x − 7, also x = 7. Die 7 liegt in D. "
+    "Probe für B: 7/2 = 3,5 und 3/2 + 2 = 3,5. Beide Gleichungen werden gleich gerechnet; erst der Vergleich der errechneten Zahl mit D entscheidet.",
+    {0: [(1, "die errechnete Zahl 5 als Lösung gezählt, obwohl für x = 5 der Nenner x − 5 null wird", "1")],
+     1: [(5, "die 2 nicht mit (x − 5) malgenommen: x = 3 + 2", "3 + 2"),
+         (-13, "2 · (x − 5) als 2x + 10 ausmultipliziert; aus x = 3 + 2x + 10 folgt x = −3 − 10", "-(3 + 10)"),
+         (-7, "aus x = 2x − 7 beim Umstellen das Vorzeichen verloren", "3 - 10")]}),
+    lp=LP, idee="zwei_gleichungen_D_entscheidet")
 # Korrektur 1: rückwärts – Zahl c so wählen, dass eine vorgegebene Zahl Scheinlösung wird
 def _c_fuer(schein):
     """c, für das der einzige Kandidat von 7/(x − 4) + 2/x = c/(x² − 4x) nach dem Malnehmen mit x(x − 4) die Zahl schein ist."""
@@ -328,17 +339,18 @@ neu(T, "scheinloesung", "sicherung", "darstellung", W(
     lambda: _aequivalent_fuer_alle_c(), pos=1),
     lp=LP, idee="aequivalent_mit_bedingung")
 # ───────── verhaeltnis ─────────
-# Test (Stufe 3): Mischung aus zwei Mischungen – Verhältnisse kann man nicht addieren, man muss auf die Mengen zurückgehen
+# Test (Stufe 3), Nachbesserung Welle 1 (Blindlösung): bisher Mischung aus zwei Mischungen – die Lernkarte lehrt nur einfache Verhältnisgleichungen.
+# Jetzt: eine einfache Verhältnisgleichung, aber das Verhältnis gilt für die ganze Menge; ein Teil liegt schon in der Schüssel.
 neu(T, "verhaeltnis", "test", "transfer", Z(
-    "Mischung A enthält Saft und Wasser im Verhältnis 1 : 1, Mischung B im Verhältnis 1 : 3. Zu 200 ml von Mischung A gießt man so viel von Mischung B, "
-    "dass in der neuen Mischung Saft und Wasser im Verhältnis 1 : 2 stehen. Wie viele Milliliter von Mischung B braucht man?",
-    400, "100 * 4", next(x for x in range(0, 4001) if F(100 + F(x, 4)) / (100 + F(3 * x, 4)) == F(1, 2)),
-    "In 200 ml von A sind 100 ml Saft und 100 ml Wasser. Von x ml der Mischung B ist ein Viertel Saft und drei Viertel Wasser (1 + 3 = 4 Teile). Gesucht ist x mit (100 + x/4) : (100 + 3x/4) = 1 : 2. "
-    "Über Kreuz: 2 · (100 + x/4) = 100 + 3x/4, also 200 + x/2 = 100 + 3x/4, 100 = x/4 und x = 400. Probe: Saft 100 + 100 = 200 ml, Wasser 100 + 300 = 400 ml, 200 : 400 = 1 : 2. "
-    "Die Verhältniszahlen der beiden Mischungen darf man nicht einfach addieren; man rechnet mit den Mengen von Saft und Wasser.",
-    [B("200", "die Verhältniszahlen der beiden Mischungen einfach addiert (aus eins zu eins und eins zu drei wird zwei zu vier) und darum gleich viel von B genommen wie von A"),
-     B("200 * 8", "Mischung A so gelesen, als bestehe sie ganz aus Saft, und damit gerechnet")], einheit="ml"),
-    lp=LP, idee="mischung_aus_mischungen")
+    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker. Wie viel Gramm Zucker muss man noch dazugeben?",
+    60, "400 * 2 / 5 - 100", next(z for z in range(0, 1001) if F(400, 100 + z) == F(5, 2)),
+    "Das Verhältnis gilt für den ganzen Zucker im Teig, nicht für das, was noch fehlt. Zu 400 g Mehl gehören z g Zucker mit 5 : 2 = 400 : z. "
+    "Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 5 · z = 2 · 400 = 800, also z = 160. In der Schüssel sind schon 100 g, es fehlen also 160 − 100 = 60 g. "
+    "Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5.",
+    [B("400 * 2 / 5", "den ganzen Zucker für 400 g Mehl genannt und die 100 g in der Schüssel nicht abgezogen"),
+     B("400 * 5 / 2 - 100", "Außen- und Innenglieder vertauscht (Zucker mit 5 statt mit 2 angesetzt) und dann die 100 g abgezogen"),
+     B("100 * 5 / 2", "das Verhältnis vom Zucker in der Schüssel aus angewendet und die passende Menge Mehl genannt")], einheit="g"),
+    lp=LP, idee="verhaeltnis_der_ganzen_menge")
 # Korrektur 1: Modellwahl – additiv (Alter) oder multiplikativ (Rezept)
 neu(T, "verhaeltnis", "korrektur", "einkleidung", L(
     "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. Im Moment stehen also bei beiden Angaben die Zahlen im Verhältnis 2 : 3. "

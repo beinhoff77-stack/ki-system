@@ -16,9 +16,12 @@ Begriffe
   geprüft      je Prüfart:
                technik       die Technikprüfung lief über die Aufgabe (immer alle) und meldet keinen FEHLER (Lesefälle zählen nicht dagegen);
                kinderansicht Prüfstand-Eintrag pruefart kinderansicht mit Ergebnis ok oder mangel (nicht kritisch) auf den AKTUELLEN Hash;
+                             „einzeln“ = selbst gelesen, sonst auch „über Vorlage abgedeckt“ (abdeckung vorlage: Geschwister einer gelesenen
+                             Vorlage, nur Zahlen anders) – beide Zahlen werden getrennt ausgewiesen;
                blindloesung  dito pruefart blindloesung.
   offen kritisch  Prüfstand: ergebnis fehler, schwere kritisch, bestaetigt true, und danach (Datum, dann Dateireihenfolge) kein „behoben“ für
-               diese Aufgabe. Daneben gezählt: Aufgaben mit maschinell sicherem FEHLER der Technikprüfung (unbestätigt).
+               diese Aufgabe. Daneben gezählt: kritische Befunde der Leser (unbestätigt, aktueller Hash) und Aufgaben mit maschinell
+               sicherem FEHLER der Technikprüfung (unbestätigt). Nur bestätigte Fehler sperren in (3).
   Etappe vollständig  (Etappe = Lernkarte eines Themas; alle Etappen aus inhalte/themen/*.json inhalt.etappen)
                Übung: mindestens 6 zählende (zaehlt ≠ „nein“) auswählbare Übungen ohne offenen kritischen Fehler, darunter mindestens 2 verschiedene
                Aufgabentypen (Feld g; Aufgaben ohne g zählen als Aufgabe, nicht als Typ), und – wenn die Etappe überhaupt Übungen der Stufe 3 hat –
@@ -76,7 +79,19 @@ def pruefstand_auswerten(zeilen, eintraege):
         if e['pruefart'] in ('kinderansicht', 'blindloesung') and h.get(s) == e['hash'] and (
                 e['ergebnis'] == 'ok' or (e['ergebnis'] == 'mangel' and e.get('schwere') != 'kritisch')):
             geprueft[e['pruefart']].add(s)
+            if e.get('abdeckung', 'einzeln') == 'einzeln': geprueft[e['pruefart'] + '_einzeln'].add(s)
     return geprueft, set(offen)
+
+
+def kritisch_unbestaetigt(zeilen, eintraege):
+    """Aufgaben mit kritischem Befund (fehler + kritisch) auf den aktuellen Hash, nicht bestätigt und nicht behoben."""
+    h = {z['schluessel']: z['hash'] for z in zeilen}
+    offen = {}
+    for _, e in sorted(enumerate(eintraege), key=lambda ie: (ie[1].get('datum') or '', ie[0])):
+        if e['ergebnis'] == 'behoben': offen.pop(e['schluessel'], None)
+        elif e['ergebnis'] == 'fehler' and e.get('schwere') == 'kritisch' and not e.get('bestaetigt') and h.get(e['schluessel']) == e['hash']:
+            offen[e['schluessel']] = e
+    return set(offen)
 
 
 def auswaehlbar(zeilen, modus='bisher'):
@@ -113,19 +128,21 @@ def kennzahlen(zeilen, eintraege, tfehler, sperre=frozenset(), modus='bisher'):
     ausw = auswaehlbar(zeilen, modus) - set(sperre)
     geprueft, offen = pruefstand_auswerten(zeilen, eintraege)
     geprueft['technik'] = {z['schluessel'] for z in zeilen} - tfehler
+    kunb = kritisch_unbestaetigt(zeilen, eintraege)
     nutzbar = ausw - offen
     et = etappen_stand(zeilen, nutzbar)
-    je = defaultdict(lambda: {'pools': {p: {'auswaehlbar': 0, **{a: 0 for a in PRUEFARTEN}} for p in POOLS},
-                              'offen_kritisch': 0, 'technik_fehler': 0, 'etappen': 0, 'etappen_voll': 0, 'unvollstaendig': []})
+    je = defaultdict(lambda: {'pools': {p: {'auswaehlbar': 0, 'kinderansicht_einzeln': 0, **{a: 0 for a in PRUEFARTEN}} for p in POOLS},
+                              'offen_kritisch': 0, 'kritisch_unbestaetigt': 0, 'technik_fehler': 0, 'etappen': 0, 'etappen_voll': 0, 'unvollstaendig': []})
     for z in zeilen:
         g = AR.gruppe(z) if z['quelle'] == 'expedition' else basis(z['thema'])
         k = je[g]
         if z['schluessel'] in offen: k['offen_kritisch'] += 1
         if z['schluessel'] in tfehler: k['technik_fehler'] += 1
+        if z['schluessel'] in kunb: k['kritisch_unbestaetigt'] += 1
         if z['schluessel'] not in ausw or z['pool'] not in POOLS: continue
         p = k['pools'][z['pool']]
         p['auswaehlbar'] += 1
-        for a in PRUEFARTEN:
+        for a in PRUEFARTEN + ('kinderansicht_einzeln',):
             if z['schluessel'] in geprueft[a]: p[a] += 1
     for (t, l), (voll, grund) in et.items():
         je[t]['etappen'] += 1
@@ -136,23 +153,27 @@ def kennzahlen(zeilen, eintraege, tfehler, sperre=frozenset(), modus='bisher'):
 
 def markdown(je, titel):
     L = [f'# {titel}', '', 'Erzeugt von `tools/aufgaben_kennzahlen.py` (Begriffe: Kopf des Skripts; Verfahren: `inhalte/plan/aufgabenpruefung-verfahren.md`).', '',
-         '(1) geprüft/auswählbar je Prüfart über alle Pools (T = Technik ohne FEHLER, K = Kinderansicht, B = Blindlösung); (2) offen kritisch (bestätigt) und '
-         'maschinell sichere Technik-FEHLER; (3) Etappen vollständig / alle.', '',
-         '| Thema | auswählbar | T | K | B | Übung T/K/B | Test T/K/B | offen kritisch | Technik-FEHLER | Etappen voll/alle |', '|---|---|---|---|---|---|---|---|---|---|']
+         '(1) geprüft/auswählbar je Prüfart über alle Pools (T = Technik ohne FEHLER, K = Kinderansicht gesamt, davon Ke = einzeln gelesen, '
+         'der Rest über die gelesene Vorlage abgedeckt; B = Blindlösung); (2) offen kritisch bestätigt / kritisch laut Leser unbestätigt / maschinell sichere '
+         'Technik-FEHLER; (3) Etappen vollständig / alle.', '',
+         '| Thema | auswählbar | T | K | Ke | B | Übung T/K/B | Test T/K/B | kritisch best./unbest. | Technik-FEHLER | Etappen voll/alle |',
+         '|---|---|---|---|---|---|---|---|---|---|---|']
     summe = Counter()
     for g, k in je.items():
         a = sum(p['auswaehlbar'] for p in k['pools'].values())
-        s = {x: sum(p[x] for p in k['pools'].values()) for x in PRUEFARTEN}
+        s = {x: sum(p[x] for p in k['pools'].values()) for x in PRUEFARTEN + ('kinderansicht_einzeln',)}
         u, t = k['pools']['uebung'], k['pools']['test']
-        L.append(f'| {g} | {a} | {s["technik"]} | {s["kinderansicht"]} | {s["blindloesung"]} | {u["technik"]}/{u["kinderansicht"]}/{u["blindloesung"]} von {u["auswaehlbar"]} '
-                 f'| {t["technik"]}/{t["kinderansicht"]}/{t["blindloesung"]} von {t["auswaehlbar"]} | {k["offen_kritisch"]} | {k["technik_fehler"]} | '
+        L.append(f'| {g} | {a} | {s["technik"]} | {s["kinderansicht"]} | {s["kinderansicht_einzeln"]} | {s["blindloesung"]} | '
+                 f'{u["technik"]}/{u["kinderansicht"]}/{u["blindloesung"]} von {u["auswaehlbar"]} '
+                 f'| {t["technik"]}/{t["kinderansicht"]}/{t["blindloesung"]} von {t["auswaehlbar"]} | {k["offen_kritisch"]}/{k["kritisch_unbestaetigt"]} | {k["technik_fehler"]} | '
                  f'{k["etappen_voll"]}/{k["etappen"]} |')
-        summe.update({'a': a, **s, 'ok': k['offen_kritisch'], 'tf': k['technik_fehler'], 'ev': k['etappen_voll'], 'e': k['etappen']})
-    L.append(f'| **Summe** | {summe["a"]} | {summe["technik"]} | {summe["kinderansicht"]} | {summe["blindloesung"]} | | | {summe["ok"]} | {summe["tf"]} | {summe["ev"]}/{summe["e"]} |')
-    L += ['', '## Pools je Prüfart (alle Themen)', '', '| Pool | auswählbar | Technik | Kinderansicht | Blindlösung |', '|---|---|---|---|---|']
+        summe.update({'a': a, **s, 'ok': k['offen_kritisch'], 'ku': k['kritisch_unbestaetigt'], 'tf': k['technik_fehler'], 'ev': k['etappen_voll'], 'e': k['etappen']})
+    L.append(f'| **Summe** | {summe["a"]} | {summe["technik"]} | {summe["kinderansicht"]} | {summe["kinderansicht_einzeln"]} | {summe["blindloesung"]} | | | '
+             f'{summe["ok"]}/{summe["ku"]} | {summe["tf"]} | {summe["ev"]}/{summe["e"]} |')
+    L += ['', '## Pools je Prüfart (alle Themen)', '', '| Pool | auswählbar | Technik | Kinderansicht gesamt | davon einzeln | Blindlösung |', '|---|---|---|---|---|---|']
     for p in POOLS:
-        v = {x: sum(k['pools'][p][x] for k in je.values()) for x in ('auswaehlbar',) + PRUEFARTEN}
-        L.append(f'| {p} | {v["auswaehlbar"]} | {v["technik"]} | {v["kinderansicht"]} | {v["blindloesung"]} |')
+        v = {x: sum(k['pools'][p][x] for k in je.values()) for x in ('auswaehlbar', 'kinderansicht_einzeln') + PRUEFARTEN}
+        L.append(f'| {p} | {v["auswaehlbar"]} | {v["technik"]} | {v["kinderansicht"]} | {v["kinderansicht_einzeln"]} | {v["blindloesung"]} |')
     L += ['', '## Unvollständige Etappen', '']
     for g, k in je.items():
         if k['unvollstaendig']: L.append(f'- {g}: ' + '; '.join(k['unvollstaendig']))

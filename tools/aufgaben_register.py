@@ -16,6 +16,11 @@ Aufruf:  python3 -I tools/aufgaben_register.py                      -> Übersich
                                                                        Lösungsweg, Rechnung, Grafikwerte, Hash (JSONL nach stdout)
          python3 -I tools/aufgaben_register.py --eintragen SCHLÜSSEL PRÜFART ERGEBNIS [--schwere kritisch|normal] [--bestaetigt]
                                                [--pruefer NAME] [--beleg TEXT] [--datum JJJJ-MM-TT]
+         python3 -I tools/aufgaben_register.py --lesungen-importieren -> übernimmt inhalte/aufgabenpruefung/lesung/*.json als Prüfart
+                                               kinderansicht (idempotent: Schlüssel + Quelle + Hash); Hash = Inhalt im Stand der Lesung
+                                               (stand_commit); Geschwister mit abdeckung „vorlage“ (vorlage_von), gelesene mit „einzeln“;
+                                               ok -> ok, grenzfall / mangel -> mangel (normal), mangel + kritisch -> fehler (kritisch,
+                                               bestaetigt false); Etappe/Pool, die nicht zum Register passen, werden nicht übernommen und gemeldet
                                                                     -> hängt eine Zeile an den Prüfstand an (Hash = aktueller Register-Hash)
 
 Prüfstand inhalte/aufgabenpruefung/pruefstand.jsonl (im Repo, nur anhängen, nie umschreiben): eine Zeile je Prüfung einer Aufgabe
@@ -23,6 +28,8 @@ Prüfstand inhalte/aufgabenpruefung/pruefstand.jsonl (im Repo, nur anhängen, ni
   pruefart: technik | kinderansicht (Verständlichkeit an der Kinderansicht) | blindloesung | gegenpruefung
   ergebnis: ok | mangel (Lesefall, nicht kritisch) | fehler | behoben (schließt einen Fehler dieser Aufgabe)
   schwere: kritisch | normal (nur bei mangel/fehler); bestaetigt: true, wenn der Nutzer oder die Gegenprüfung den Fehler bestätigt hat.
+  Zusatzfelder (Import der Lesungen): abdeckung einzeln | vorlage (über die gelesene Vorlage abgedeckt), vorlage_von, quelle, stand_commit,
+  lesung_ergebnis, kategorie.
   Eine Prüfung gilt nur für den Inhalt mit diesem Hash: ändert sich die Aufgabe, ist sie für diese Prüfart wieder ungeprüft.
 
 Erfasste Quellen (Feld „quelle“):
@@ -293,16 +300,35 @@ def schreiben(zeilen):
     ZUSAMMENFASSUNG.write_text(json.dumps(zusammenfassung(zeilen), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
+KURZ = {'t': 'thema', 'n': 'anzahl', 'f': 'anzahl_frei', 's': 'hash_summe', 'i': 'id', 'p': 'pool', 'l': 'lernziel', 'r': 'reihenfolge', 'h': 'h'}
+
+
 def lies_csv(pfad):
-    return list(csv.DictReader(open(pfad, encoding='utf-8-sig')))
+    """Ergebnis einer Abgleich-Abfrage: CSV mit Kopfzeile (aufgaben_register_abgleich.sql) oder JSON-Zeilen (aufgaben_register_abgleich_kurz.sql;
+    je Zeile {"t": …} oder {"z": {"t": …}}). Kurze Schlüssel werden auf die langen abgebildet, „x:“ auf „expedition:“."""
+    text = Path(pfad).read_text(encoding='utf-8-sig')
+    if not text.lstrip().startswith('{'): return list(csv.DictReader(io.StringIO(text)))
+    out = []
+    for t in text.splitlines():
+        t = t.strip().rstrip(',')
+        if not t: continue
+        r = json.loads(t)
+        if isinstance(r.get('z'), (dict, str)): r = r['z'] if isinstance(r['z'], dict) else json.loads(r['z'])
+        r = {KURZ.get(k, k): v for k, v in r.items()}
+        if str(r.get('thema', '')).startswith('x:'): r['thema'] = 'expedition:' + r['thema'][2:]
+        out.append(r)
+    return out
 
 
 def abgleich(zeilen, db):
     """db: Zeilen aus Abfrage 2 (thema, id, pool, lernziel, reihenfolge, freigegeben, h). Ordnet über (Gruppe, Hash) zu."""
+    n = min((len(r['h']) for r in db), default=32)          # gekürzte Hashes (Abfrage 2 kurz: 12 Zeichen) über den Anfang vergleichen
+    themen = {r['thema'] for r in db}                         # nur die Themen, die im Ergebnis vorkommen (seitenweiser Abgleich)
     reg = defaultdict(list)
-    for z in zeilen: reg[(gruppe(z), z['hash'])].append(z)
+    for z in zeilen:
+        if gruppe(z) in themen: reg[(gruppe(z), z['hash'][:n])].append(z)
     dbg = defaultdict(list)
-    for r in db: dbg[(r['thema'], r['h'])].append(r)
+    for r in db: dbg[(r['thema'], r['h'][:n])].append(r)
     nur_reg, nur_db, beide = [], [], 0
     for k in set(reg) | set(dbg):
         a, b = reg.get(k, []), dbg.get(k, [])
@@ -322,6 +348,97 @@ def pruefstand_lesen(pfad=None):
             raise SystemExit(f'{pfad}: Zeile {n} ungültig: {t[:120]}')
         out.append(e)
     return out
+
+
+LESUNG = WURZEL / 'inhalte/aufgabenpruefung/lesung'
+LESUNG_ERGEBNIS = {   # Lesung -> Prüfstand (ergebnis, schwere); „kritisch“ der Lesung ist das Urteil des Lesers, nicht bestätigt
+    ('ok', False): ('ok', None), ('grenzfall', False): ('mangel', 'normal'), ('mangel', False): ('mangel', 'normal'), ('mangel', True): ('fehler', 'kritisch'),
+    ('grenzfall', True): ('fehler', 'kritisch')}
+
+
+def _datei_bei(commit, datei, cache={}):
+    k = (commit, datei)
+    if k not in cache:
+        import subprocess
+        p = subprocess.run(['git', '-C', str(WURZEL), 'show', f'{commit}:{datei}'], capture_output=True, text=True)
+        cache[k] = json.loads(p.stdout) if p.returncode == 0 else None
+    return cache[k]
+
+
+def hash_bei(z, commit):
+    """Versions-Hash der Aufgabe z im Stand commit (None, wenn sie dort nicht sicher zu finden ist)."""
+    d = _datei_bei(commit, z['datei'])
+    if d is None: return None
+    if z['quelle'] == 'thema':
+        au = d.get('aufgaben') or []
+        return inhalt_hash(au[z['index']]) if z['index'] < len(au) else None
+    if z['quelle'] == 'expedition':
+        t = [x for x in d.get('teile') or [] if x.get('k') == z['kennung']]
+        return inhalt_hash(t[0]) if len(t) == 1 else None
+    kenn = z['schluessel'].split(':', 1)[1]
+    t = [x for x in d.get('aufgaben') or [] if x.get('kennung') == kenn]
+    return inhalt_hash(t[0]['aufgabe']) if len(t) == 1 else None
+
+
+def _normtext(x):
+    return re.sub(r'\s+', ' ', json.dumps(x, ensure_ascii=False).replace('\\"', '"')).replace('−', '-').lower()
+
+
+def zitat_pruefen(z, beleg, je_datei):
+    """Zitate „…“ (ab 8 Zeichen, ohne […]) im Beleg müssen in Text, Optionen, Schablone, Hinweis, Tipp oder Lösungsweg der Aufgabe stehen.
+    Fehlt eins, nennt die Meldung Nachbaraufgaben (±3 in derselben Datei), in denen es steht."""
+    if '_a' not in z: return None
+    a = z['_a']; hier = _normtext([a.get('f'), a.get('a'), a.get('h'), a.get('w')])
+    fehlt = []
+    for q in re.findall(r'„([^“]{8,})“', beleg):
+        if '[' in q or '…' in q: continue
+        qn = re.sub(r'\s+', ' ', q).replace('−', '-').lower().strip(' .')
+        if qn not in hier:
+            nb = [x['schluessel'] for i in range(z['index'] - 3, z['index'] + 4) if i != z['index'] and (x := je_datei[z['datei']].get(i))
+                  and qn in _normtext([x['_a'].get('f'), x['_a'].get('a'), x['_a'].get('h'), x['_a'].get('w')])]
+            fehlt.append(f'„{q[:50]}“' + (f' steht in {", ".join(nb)}' if nb else ' nicht gefunden'))
+    return '; '.join(fehlt) or None
+
+
+def lesungen_importieren(zeilen, ordner=None, pfad=None):
+    """Übernimmt inhalte/aufgabenpruefung/lesung/*.json als Prüfart kinderansicht (idempotent). -> (neue Einträge, Bericht)"""
+    nach = {z['schluessel']: z for z in zeilen}
+    vorhanden = {(e['schluessel'], e.get('quelle'), e['hash']) for e in pruefstand_lesen(pfad)}
+    zeilen_je_datei = defaultdict(dict)
+    for z in zeilen:
+        if '_a' in z: zeilen_je_datei[z['datei']][z['index']] = z
+    neu, bericht = [], defaultdict(list)
+    for p in sorted(Path(ordner or LESUNG).glob('*.json')):
+        d = json.loads(p.read_text(encoding='utf-8'))
+        quelle = 'lesung/' + p.name
+        einzeln = {e['schluessel'] for e in d['eintraege']}
+        for e in d['eintraege']:
+            erg = LESUNG_ERGEBNIS.get((e.get('ergebnis'), bool(e.get('kritisch'))))
+            if erg is None: bericht['unbekanntes Ergebnis'].append(f'{p.name}: {e.get("schluessel")} {e.get("ergebnis")}'); continue
+            for schl, abd in [(e['schluessel'], 'einzeln')] + [(g, 'vorlage') for g in e.get('geschwister') or []]:
+                z = nach.get(schl)
+                if z is None: bericht['Schlüssel nicht im Register'].append(f'{p.name}: {schl}' + (f' (Geschwister von {e["schluessel"]})' if abd == 'vorlage' else '')); continue
+                if abd == 'vorlage' and schl in einzeln: bericht['Geschwister auch einzeln gelesen (Einzeleintrag gilt)'].append(f'{p.name}: {schl}'); continue
+                if z['lernziel'] != e.get('etappe') or (abd == 'einzeln' and z['pool'] != e.get('pool')):   # Geschwister dürfen in anderen Pools stehen
+                    bericht['Etappe/Pool passt nicht zum Register (nicht übernommen)'].append(
+                        f'{p.name}: {schl} Lesung {e.get("etappe")}/{e.get("pool")}, Register {z["lernziel"]}/{z["pool"]}' + (f' (Geschwister von {e["schluessel"]})' if abd == 'vorlage' else ''))
+                    continue
+                if abd == 'vorlage' and z['vorlage'] != nach[e['schluessel']]['vorlage']:
+                    bericht['Geschwister mit anderer Vorlage (übernommen, bitte ansehen)'].append(f'{p.name}: {schl} ≠ Vorlage von {e["schluessel"]}')
+                if abd == 'einzeln' and e.get('beleg'):
+                    pruef = zitat_pruefen(z, e['beleg'], zeilen_je_datei)
+                    if pruef: bericht['Zitat im Beleg nicht wörtlich in dieser Aufgabe (meist Umschreibung oder App-/Kartentext; „steht in …“ = möglicherweise verwechselt)'].append(f'{p.name}: {schl}: {pruef}')
+                h = hash_bei(z, d['stand_commit'])
+                if h is None: bericht['Stand der Lesung nicht auffindbar (aktueller Hash verwendet)'].append(f'{p.name}: {schl}'); h = z['hash']
+                elif h != z['hash']: bericht['seit der Lesung geändert (gilt nicht für den aktuellen Inhalt)'].append(f'{p.name}: {schl}')
+                if (schl, quelle, h) in vorhanden: continue
+                vorhanden.add((schl, quelle, h))
+                x = {'schluessel': schl, 'pruefart': 'kinderansicht', 'datum': d.get('gelesen_am'), 'ergebnis': erg[0], 'hash': h, 'pruefer': 'Lesung',
+                     'schwere': erg[1], 'bestaetigt': False, 'beleg': e.get('beleg'), 'abdeckung': abd, 'quelle': quelle, 'stand_commit': d['stand_commit'],
+                     'lesung_ergebnis': e.get('ergebnis'), 'kategorie': e.get('kategorie') or []}
+                if abd == 'vorlage': x['vorlage_von'] = e['schluessel']
+                neu.append(x)
+    return neu, bericht
 
 
 def eintrag(zeilen, schl, art, erg, schwere=None, bestaetigt=False, pruefer=None, beleg=None, datum=None):
@@ -399,6 +516,17 @@ def main(argv):
     if '--soll-blatt' in argv:
         for e in soll_blatt(zeilen, argv[argv.index('--soll-blatt') + 1]): print(json.dumps(e, ensure_ascii=False))
         return 0
+    if '--lesungen-importieren' in argv:
+        neu, bericht = lesungen_importieren(zeilen)
+        with open(PRUEFSTAND, 'a', encoding='utf-8') as f:
+            for e in neu: f.write(json.dumps(e, ensure_ascii=False) + '\n')
+        alle = pruefstand_lesen()
+        print(f'{len(neu)} neue Prüfstand-Einträge; Prüfstand jetzt {len(alle)} Zeilen')
+        print('  je Ergebnis/Abdeckung:', dict(Counter((e['ergebnis'], e.get('abdeckung')) for e in alle)))
+        for k, v in bericht.items():
+            print(f'== {k}: {len(v)}')
+            for x in v[:60]: print('  ' + x)
+        return 0
     if '--eintragen' in argv:
         i = argv.index('--eintragen'); schl, art, erg = argv[i + 1:i + 4]
         opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
@@ -425,7 +553,7 @@ def main(argv):
         for g in sorted(set(db) | set(zf)):
             r, z = db.get(g), zf.get(g)
             if not r or not z: print(f'{g}: nur {"Register" if z else "Datenbank"}'); continue
-            ok = r.get('hash_summe') == z['hash_summe']
+            ok = z['hash_summe'].startswith(str(r.get('hash_summe')))      # Abfrage 1 kurz liefert die ersten 16 Zeichen
             print(f'{g}: Register {z["anzahl"]} / Datenbank {r.get("anzahl")} – Hash-Summe {"gleich" if ok else "VERSCHIEDEN"}')
     else:
         print(f'{len(zeilen)} Aufgaben')

@@ -39,7 +39,7 @@
     }
    },
    "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
-   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 1,
@@ -146,7 +146,7 @@
     }
    },
    "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
-   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 1,
@@ -253,7 +253,7 @@
     }
    },
    "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr). Als Test-Aufgabe nicht die anspruchsvollste der Etappe (2 < 5 mal (−5)).",
-   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -281,10 +281,10 @@
      "index": 2
     },
     {
-     "antwort": "3 < 8",
+     "antwort": "3 > 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur die linke Seite gerechnet (−12 : (−4) = 3), die 8 rechts nicht, Zeichen nicht umgedreht",
+     "beschreibung": "Zeichen umgedreht, aber rechts das Vorzeichen falsch: 8 : (−4) als 2 statt −2 gerechnet",
      "index": 3
     }
    ],
@@ -315,7 +315,7 @@
      "3 > −2",
      "3 < −2",
      "−3 < 2",
-     "3 < 8"
+     "3 > 2"
     ],
     "o": {
      "index": 0
@@ -358,7 +358,7 @@
     }
    },
    "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
-   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -462,8 +462,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
-   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr). Dritte Fassung: richtige Option war die einzige mit „>“, rechte Seite 0 machte sie durchsichtig.",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -477,39 +477,39 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "−2 < 0",
+     "antwort": "−3 > 5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Minus übersehen: durch 4 statt durch (−4) gerechnet (−2 und 0) und darum das Zeichen nicht umgedreht",
+     "beschreibung": "richtig gerechnet (6 : (−2) = −3, −10 : (−2) = 5), aber das Zeichen > nicht umgedreht",
      "index": 1
     },
     {
-     "antwort": "2 < 0",
+     "antwort": "3 > −5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "richtig gerechnet (−8 : (−4) = 2, 0 : (−4) = 0), aber das Zeichen < nicht umgedreht",
+     "beschreibung": "das Minus übersehen: durch 2 statt durch (−2) gerechnet (3 und −5) und darum das Zeichen nicht umgedreht",
      "index": 2
     },
     {
-     "antwort": "−8 < 0",
+     "antwort": "3 < 5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur die rechte Seite gerechnet (0 : (−4) = 0), die −8 links nicht, Zeichen nicht umgedreht",
+     "beschreibung": "Zeichen umgedreht, aber links das Vorzeichen falsch: 6 : (−2) als 3 statt −3 gerechnet",
      "index": 3
     }
    ],
    "nachrechnung": [
     [
-     "(-8) / (-4)",
-     2.0
+     "(6) / (-2)",
+     -3.0
     ],
     [
-     "(0) / (-4)",
-     -0.0
+     "(-10) / (-2)",
+     5.0
     ]
    ],
    "weg": [
-    "2 = 0",
+    "−3 = 5",
     "was stimmt"
    ],
    "aufgabe": {
@@ -519,18 +519,18 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt −8 < 0. Teile beide Seiten durch (−4). Welche Ungleichung kommt heraus?"
+     "text": "Es gilt 6 > −10. Teile beide Seiten durch (−2). Welche Ungleichung kommt heraus?"
     },
     "a": [
-     "2 > 0",
-     "−2 < 0",
-     "2 < 0",
-     "−8 < 0"
+     "−3 < 5",
+     "−3 > 5",
+     "3 > −5",
+     "3 < 5"
     ],
     "o": {
      "index": 0
     },
-    "w": "−8 : (−4) = 2 und 0 : (−4) = 0. Teilen durch eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt 2 > 0 heraus."
+    "w": "6 : (−2) = −3 und −10 : (−2) = 5. Teilen durch eine negative Zahl dreht das Zeichen um: aus > wird <. Es kommt −3 < 5 heraus."
    }
   },
   {
@@ -568,7 +568,7 @@
     }
    },
    "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
-   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -673,7 +673,7 @@
     }
    },
    "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
-   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -777,8 +777,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
-   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr). Dritte Fassung: richtige Option war die einzige mit „>“; jetzt Start mit „>“.",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 1,
@@ -792,39 +792,39 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "3 < −4",
+     "antwort": "−4 > 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "richtig gerechnet (−9 : (−3) = 3, 12 : (−3) = −4), aber das Zeichen < nicht umgedreht",
+     "beschreibung": "richtig gerechnet (12 : (−3) = −4, −9 : (−3) = 3), aber das Zeichen > nicht umgedreht",
      "index": 0
     },
     {
-     "antwort": "3 < 12",
+     "antwort": "4 > −3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur die linke Seite gerechnet (−9 : (−3) = 3), die 12 rechts nicht, Zeichen nicht umgedreht",
+     "beschreibung": "das Minus übersehen: durch 3 statt durch (−3) gerechnet (4 und −3) und darum das Zeichen nicht umgedreht",
      "index": 1
     },
     {
-     "antwort": "−3 < 4",
+     "antwort": "−4 < −3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Minus übersehen: durch 3 statt durch (−3) gerechnet (−3 und 4) und darum das Zeichen nicht umgedreht",
+     "beschreibung": "Zeichen umgedreht, aber rechts das Vorzeichen falsch: −9 : (−3) als −3 statt 3 gerechnet",
      "index": 2
     }
    ],
    "nachrechnung": [
     [
-     "(-9) / (-3)",
-     3.0
-    ],
-    [
      "(12) / (-3)",
      -4.0
+    ],
+    [
+     "(-9) / (-3)",
+     3.0
     ]
    ],
    "weg": [
-    "3 = −4",
+    "−4 = 3",
     "was stimmt"
    ],
    "aufgabe": {
@@ -834,18 +834,18 @@
     "s": 1,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt −9 < 12. Teile beide Seiten durch (−3). Welche Ungleichung kommt heraus?"
+     "text": "Es gilt 12 > −9. Teile beide Seiten durch (−3). Welche Ungleichung kommt heraus?"
     },
     "a": [
-     "3 < −4",
-     "3 < 12",
-     "−3 < 4",
-     "3 > −4"
+     "−4 > 3",
+     "4 > −3",
+     "−4 < −3",
+     "−4 < 3"
     ],
     "o": {
      "index": 3
     },
-    "w": "−9 : (−3) = 3 und 12 : (−3) = −4. Teilen durch eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt 3 > −4 heraus.",
+    "w": "12 : (−3) = −4 und −9 : (−3) = 3. Teilen durch eine negative Zahl dreht das Zeichen um: aus > wird <. Es kommt −4 < 3 heraus.",
     "h": "Rechne beide Seiten aus. Was passiert mit dem Zeichen, wenn du durch eine negative Zahl teilst?",
     "g": "erkennen"
    }

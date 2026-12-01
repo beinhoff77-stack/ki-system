@@ -30,6 +30,7 @@ WURZEL = HIER.parent.parent.parent
 sys.path.insert(0, str(WURZEL / 'tools'))
 import inhalt_pruefen as IP  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
+import aufgaben_technik as AT  # noqa: E402
 
 STAND = '2026-12-01'
 KN_MAX = 4000
@@ -71,6 +72,8 @@ LIVE_NETZ = {'uebung': (28, 23), 'korrektur_ohne_bb5': (4, 3), 'korrektur_mit_bb
 # --------------------------------------------------------------------------------------------------------------------- 2. Volumen-Verschiebung
 VERSCHIEBEN = [
     dict(bb='BB7-V1', kennung_alt='R14-V087', datei='inhalte/mathe-profi/rollend-14/messen.koerper_berechnung.json', l_neu='rueckwaerts',
+         text_neu='Ein Quader ist 9 cm lang und 6 cm breit. Sein Volumen ist 270 cm³. Für ein Kantenmodell biegt man aus Draht alle 12 Kanten des Quaders. '
+                  'Wie viele Zentimeter Draht braucht man?',
          warum='Höhe aus dem Volumen ist die Regel der Volumen-Etappe „Fehlende Kante und Füllhöhe“ (Höhe = Volumen : Grundfläche); das Kantenmodell '
                '(12 Kanten, je 4 gleich) kommt aus messen.koerper_berechnung/quader (Klasse 5, früher). Stufe 3 (Anwenden) bleibt: Volumen rückwärts plus '
                'Kantensumme; in rueckwaerts gibt es Stufe-3-Übungen. Vorrat uebung wie vorher.'),
@@ -103,14 +106,26 @@ PAARE = [
          h='Rechne zuerst Gewicht mal Abstand für Kind A aus.',
          fb=[fb(30.625, 'wie direkt proportional gerechnet (35 · 1,4 : 1,6)', c='35 * 1.4 / 1.6'), fb(56, 'nur Gewicht mal Abstand von A berechnet', c='35 * 1.6'),
              fb(35, 'gleich schwer wie A angenommen', c='35')]),
-    dict(bb='BB7-05', thema='gleichungen.formeln', idx=5, punkt=3, satz=('An einem Widerstand R = 3 Ω liegt U = 9 V.', 'Es gilt U = R · I.'),
-         fb_opt={0: 'Einheit statt Probe', 2: 'Größenvergleich statt Probe („also passt es“)', 3: 'Bauchgefühl statt Probe'}),
-    dict(bb='BB7-06', thema='gleichungen.formeln', idx=15, punkt=3, satz=('An einem Widerstand R = 6 Ω liegt U = 24 V.', 'Es gilt U = R · I.'),
-         fb_opt={1: 'Größenvergleich statt Probe („also passt es“)', 2: 'Einheit statt Probe', 3: 'Bauchgefühl statt Probe'}),
-    dict(bb='BB7-07', thema='gleichungen.formeln', idx=27, punkt=3, satz=('An einem Widerstand R = 10 Ω liegt die Spannung U = 200 V.', 'Es gilt U = R · I.'),
-         fb_opt={0: 'Einheit statt Probe', 1: 'Größenvergleich statt Probe („also passt es“)', 2: 'Bauchgefühl statt Probe'}),
-    dict(bb='BB7-08', thema='gleichungen.formeln', idx=23, punkt=3, satz=('Ein Stoff hat ρ = 2,5 g/cm³, ein Stück wiegt m = 10 g.', 'Es gilt ρ = m : V.'),
-         fb_opt={0: 'Bauchgefühl statt Probe', 2: 'Einheit statt Probe', 3: 'Größenvergleich statt Probe („also passt es“)'}),
+    dict(bb='BB7-05', thema='gleichungen.formeln', idx=5, punkt=3,
+         f={'text': 'An einem Widerstand R = 3 Ω (Ohm) liegt die Spannung U = 9 V (Volt). Es gilt U = R · I, dabei ist I die Stromstärke in A (Ampere). '
+                    'Jemand rechnet I = R : U = 0,33 A. Welche Probe zeigt den Fehler?'},
+         a=['9 · 0,33 ergibt etwa 3, also passt es', '3 · 0,33 ergibt etwa 1, nicht 9', '9 : 3 = 3 ist größer, also passt es', '0,33 A ist zu klein für eine Stromstärke'],
+         fb_opt={0: 'falsche Probe (U · I statt R · I) und falscher Schluss', 2: 'Größenvergleich statt Probe („also passt es“)', 3: 'Bauchgefühl statt Probe'}),
+    dict(bb='BB7-06', thema='gleichungen.formeln', idx=15, punkt=3,
+         f={'text': 'An einem Widerstand R = 6 Ω (Ohm) liegt die Spannung U = 24 V (Volt). Es gilt U = R · I, dabei ist I die Stromstärke in A (Ampere). '
+                    'Jemand rechnet I = R : U = 0,25 A. Welche Probe zeigt den Fehler?'},
+         a=['6 · 0,25 ergibt 1,5, nicht 24', '24 : 6 = 4 ist größer, also passt es', '24 · 0,25 ergibt 6, also passt es', '0,25 A ist zu klein für eine Stromstärke'],
+         fb_opt={1: 'Größenvergleich statt Probe („also passt es“)', 2: 'falsche Probe (U · I statt R · I) und falscher Schluss', 3: 'Bauchgefühl statt Probe'}),
+    dict(bb='BB7-07', thema='gleichungen.formeln', idx=27, punkt=3,
+         f={'text': 'An einem Widerstand R = 10 Ω (Ohm) liegt die Spannung U = 200 V (Volt). Es gilt U = R · I, dabei ist I die Stromstärke in A (Ampere). '
+                    'Jemand rechnet I = R : U = 0,05 A. Welche Probe zeigt den Fehler?'},
+         a=['200 · 0,05 ergibt 10, also passt es', '200 : 10 = 20 ist größer, also passt es', '0,05 A ist zu klein für eine Stromstärke', 'R · I = 10 · 0,05 = 0,5, nicht 200'],
+         fb_opt={0: 'falsche Probe (U · I statt R · I) und falscher Schluss', 1: 'Größenvergleich statt Probe („also passt es“)', 2: 'Bauchgefühl statt Probe'}),
+    dict(bb='BB7-08', thema='gleichungen.formeln', idx=23, punkt=3,
+         f={'text': 'Ein Stoff hat die Dichte ρ = 2,5 g/cm³, ein Stück davon wiegt m = 10 g. Es gilt ρ = m : V, dabei ist V das Volumen in cm³. '
+                    'Jemand rechnet V = ρ : m = 0,25 cm³. Welche Probe zeigt den Fehler?'},
+         a=['0,25 ist kleiner als 1', '2,5 · 0,25 = 0,625, nicht 10', '2,5 · 10 = 25, also passt es', '10 : 2,5 = 4, also passt es'],
+         fb_opt={0: 'Bauchgefühl statt Probe', 2: 'falsche Probe (ρ · m statt ρ · V) und falscher Schluss', 3: 'Größenvergleich statt Probe („also passt es“)'}),
     dict(bb='BB7-09', thema='messen.prisma_zylinder', idx=18, punkt=3,
          f={'text': 'Ein gerades Prisma hat als Grundfläche ein Dreieck mit der Grundseite g und der Höhe h_D (D wie Dreieck). Die Körperhöhe des Prismas '
                     'ist h. Welche Formel gilt für das Volumen?'},
@@ -118,12 +133,11 @@ PAARE = [
          fb_opt={0: 'Grundseite statt Grundfläche genommen', 2: 'beim Dreieck das „: 2“ vergessen', 3: 'Längen addiert statt multipliziert'}),
     # 4. Scheitelform
     dict(bb='BB7-10', thema='funktionen.quadratisch', idx=19, punkt=4, live=13228,
-         f={'text': 'Normalparabel, Scheitel S(−4 | −1), nach oben geöffnet. Gib die Gleichung in Scheitelform an.', 'schablone': '□(x + □)² + □',
-            'hinweis': 'In ein Kästchen darf auch eine negative Zahl.'},
-         o={'werte': [1, 4, -1]}, c=['1', '4', '-1'],
-         w='a = 1 (Normalparabel, nach oben geöffnet). Scheitel S(−4 | −1): y = (x + 4)² − 1. In die Kästchen: 1, 4 und −1.',
-         fb=[fb(-4, 'die x-Koordinate des Scheitels ohne Vorzeichenwechsel eingesetzt', luecke=2), fb(1, 'das Vorzeichen der y-Koordinate vertauscht', luecke=3),
-             fb(-1, 'a negativ genommen (wäre nach unten geöffnet)', luecke=1)]),
+         f={'text': 'Normalparabel, Scheitel S(−4 | −1), nach oben geöffnet. Gib die Gleichung in Scheitelform an.', 'schablone': '(x + □)² + □',
+            'hinweis': 'Achte auf die Vorzeichen in der Schablone.'},
+         o={'werte': [4, -1]}, c=['4', '-1'],
+         w='Normalparabel mit Scheitel S(−4 | −1): y = (x + 4)² − 1, denn x + 4 = x − (−4). In die Kästchen: 4 und −1.',
+         fb=[fb(-4, 'die x-Koordinate des Scheitels ohne Vorzeichenwechsel eingesetzt', luecke=1), fb(1, 'das Vorzeichen der y-Koordinate vertauscht', luecke=2)]),
     # 5. Vornamen-Altfassung live 30971
     dict(bb='BB7-11', thema='sonder.graphentheorie', idx=163, punkt=5, live=30971, alt_hash=ALT_30971,
          fb_opt={0: 'Eulerweg und Eulerkreis verwechselt', 1: 'Regel für den Eulerkreis nicht beachtet', 3: 'erfundene Bedingung'}),
@@ -170,7 +184,7 @@ def neu_aufgabe(p):
         assert alt['f']['text'].startswith(vor + ' '), p['bb']
         a['f'] = {**alt['f'], 'text': f"{vor} {satz} {alt['f']['text'][len(vor) + 1:]}"}
     if p.get('f'): a['f'] = p['f']
-    for k in ('h', 'o', 'c', 'w'):
+    for k in ('h', 'o', 'c', 'w', 'a'):
         if k in p: a[k] = p[k]
     if p['bb'] == 'BB7-11':
         a = copy.deepcopy(alt)       # die Repo-Fassung (ohne Namen) IST die neue
@@ -184,6 +198,7 @@ def verschieben_daten():
         e = next(x for x in lesen(WURZEL / v['datei'])['aufgaben'] if x.get('kennung') == v['kennung_alt'])
         a = copy.deepcopy(e['aufgabe'])
         a['l'] = a['t'] = v['l_neu']
+        if v.get('text_neu'): a['f'] = {**a['f'], 'text': v['text_neu']}
         out.append({**v, 'eintrag': e, 'alt': e['aufgabe'], 'neu': a})
     return out
 
@@ -223,6 +238,7 @@ def pruefen():
         if n.get('g') and n['g'] not in TYP_STUFE[n['s']]: F(f'{k}: Typ {n["g"]} passt nicht zu Stufe {n["s"]}')
         if n['p'] in ('test', 'korrektur', 'sicherung') and n.get('h') != alt.get('h'): F(f'{k}: neuer Tipp in {n["p"]}')
         IP.pruefe_antwort(k, n, F, lambda m: None)
+        if n['f'].get('schablone') and AT.ist_term_vorlage(n['f']['schablone']): F(f'{k}: Schablone wäre ein freies Termfeld')
         if n['y'] == 'zahl' and 'c' in n:
             T = n['o'].get('toleranz') or 0
             if abs(IP.rechne(n['c']) - IP.rechne(str(n['o']['wert']))) > max(T, 1e-9) + 1e-9: F(f'{k}: Nachrechnung {n["c"]}')
@@ -371,7 +387,9 @@ def blind(vs, ordner):
     auf, soll, erk = [], {}, {}
     eintraege = [(v['kennung'], v['thema'], v['lernkarte'], v['aufgabe']) for v in vs['aufgaben'] if v['punkt'] in (3, 4)]
     eintraege += [(v['kennung'], v['thema_neu'], v['lernkarte_neu'], v['aufgabe']) for v in vs['verschieben']]
+    nur = sys.argv[sys.argv.index('--nur') + 1].split(',') if '--nur' in sys.argv else None
     for k, th, l, a in eintraege:
+        if nur and k not in nur: continue
         d = lesen(WURZEL / f'inhalte/themen/{th}.json')
         auf.append({'kennung': k, 'thema': th, 'klasse': d.get('klasse'), 'etappe': l, 'vorrat': a['p'], 'stufe': a['s'], 'antwortform': a['y'],
                     'fragetext': a['f']['text'], 'schablone': a['f'].get('schablone'), 'hinweis': a['f'].get('hinweis'), 'optionen': a.get('a'), 'tipp': a.get('h')})

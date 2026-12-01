@@ -1,0 +1,192 @@
+# ZD-S1 „Zieldatum je Kind“ – Schnittstelle für die App
+
+Stand 01.12.2026 · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
+Pakete: `tools/tests/aus/zd_s1_probe.sql`, `tools/tests/aus/zd_s1_einspielen.sql` (= Migration), `zd_s1_md5_lesen.sql` (nur SELECT).
+Erzeuger: `tools/tests/zd_s1_einspielen.py` · Test: `tools/tests/zd_s1_test.py`.
+Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `schuljahr_stand` und `schuljahr_fluege_alle`, sonst Abbruch).
+
+**Wunsch des Nutzers (dauerhaftes Feature):**
+- Der Lehrer legt je Kind Ziele an, ändert sie und setzt nach einem erreichten Ziel ein neues.
+- Ein Ziel hat ein Zieldatum und Bedingungen. Bedingung = Schulart, Klasse und Mindest-Prozent. Erfüllt sein müssen ALLE (UND).
+- Über der Landkarte und in der Lehrer-Übersicht steht ein voraussichtliches Fertig-Datum mit Lage. Es rechnet sich nach jeder Landung neu.
+- Nichts ist fest verdrahtet: keine Daten, Klassen oder Kinder im Code. Die App rechnet nichts selbst.
+
+## 1. Datenmodell
+
+`schule.ziel`: ein Datensatz je Ziel. Er bleibt immer gespeichert; es gibt kein DELETE.
+
+| Feld | Bedeutung |
+|---|---|
+| `id`, `lernender_id`, `titel` (frei, höchstens 80 Zeichen) | |
+| `status` | `aktiv` · `erreicht` (mit `erreicht_am`) · `abgeloest` (mit `abgeloest_am`) |
+| `zieldatum`, `bedingungen` | `bedingungen` = [{schulart, klasse, prozent}] |
+| `lerntage_woche` | 1–7, Standard 5 |
+| `tempo_art` | `lerntag` \| `woche`, Standard `lerntag` |
+| `tempo_lerntage` | 10 |
+| `tempo_wochen` | 4 |
+| `mindest_lerntage` | 3 |
+| `schwelle_tage` | 5 |
+| `wer`, `am`, `geaendert_am`, `geaendert_von` | angelegt/geändert |
+
+- **Je Kind höchstens ein aktuelles Ziel** (Status `aktiv` oder `erreicht`); ein eindeutiger Index sichert das ab.
+- **Neues Ziel:** Das bisherige wird `abgeloest`. Seine Einstellungen (Lerntage je Woche, Tempo, Schwelle) werden übernommen, solange sie nicht neu angegeben sind.
+- **Erreicht:** wird beim Abruf automatisch erkannt (alle Bedingungen erfüllt). Status und Datum werden festgehalten.
+  - Die Anzeige bleibt danach auf `geschafft`, auch wenn später wieder Etappen offen sind, bis der Lehrer ein neues Ziel setzt.
+  - Ein erreichtes Ziel lässt sich nicht mehr ändern, nur ablösen.
+- **Ändern** des aktiven Ziels (Datum, Bedingungen, Einstellungen) und neue oder geänderte **Pausen** wirken sofort auf die Rechnung.
+- **Pausen** kommen aus der vorhandenen Tabelle `schule.pause` (I-10, eingetragen über `schule_notiz_setzen {pause}`). Es gibt keine zweite Liste.
+
+## 2. Aktionen (Edge-Funktion `lernen-api`: in `AKTIONEN` ergänzen – nicht Teil dieses Pakets)
+
+Alle Aktionen nur für Eltern/Lehrer mit Zugriff auf das Kind. Kinder können nichts davon aufrufen.
+
+| Aktion | Felder | Ergebnis |
+|---|---|---|
+| `schule_ziel_setzen` | `lernender_id`, ohne `ziel_id` = **neues Ziel** (`zieldatum`, `bedingungen` Pflicht; `titel?`, `lerntage_woche?`, `tempo_art?`, `tempo_lerntage?`, `tempo_wochen?`, `mindest_lerntage?`, `schwelle_tage?`); mit `ziel_id` = **aktives Ziel ändern** (nur die angegebenen Felder) | `{ok, ziel_id, abgeloest (id des abgelösten Ziels), ziel}` |
+| `schule_ziel_vorschau` | wie `schule_ziel_setzen`, dazu `pausen?` [{von, bis}] (ersetzt für die Vorschau die gespeicherten Pausen) | `{ok, vorschau: true, ziel}`; **schreibt nichts** |
+| `schule_ziel_abloesen` | `lernender_id` | `{ok, abgeloest}`; Kind hat danach kein Ziel (`ziel` null) |
+| `schule_ziel_lesen` | `lernender_id` | `{ok, ziel, verlauf[] (alle Ziele, neuestes zuerst), standard, pausen[]}` |
+
+Vorschlag Edge-Funktion:
+```
+schule_ziel_setzen:   ['lernender_id', 'ziel_id?', 'titel?', 'zieldatum?', 'bedingungen?', 'lerntage_woche?', 'tempo_art?', 'tempo_lerntage?', 'tempo_wochen?', 'mindest_lerntage?', 'schwelle_tage?'],
+schule_ziel_vorschau: [… dieselben …, 'pausen?'],
+schule_ziel_abloesen: ['lernender_id'],
+schule_ziel_lesen:    ['lernender_id'],
+```
+
+**Vorschau beim Eingeben:**
+- Gleiche Eingabe-Prüfung (`schule.ziel_eingabe`) und gleiche Rechnung (`schule.ziel_rechnen_aus`) wie beim gespeicherten Ziel.
+- Der Test prüft: gleiche Eingabe → gleiches Ergebnis (bis auf `ziel_id`/`berechnet_am`), für neue Ziele und für Änderungen.
+- Die App kann die Vorschau bei jeder Änderung im Formular abrufen und z. B. „nötig 1,4 Etappen je Lerntag, schafft gerade 1,1“ zeigen.
+
+**Eingaberegeln** (sonst lesbare Fehlermeldung):
+- `bedingungen`: 1–36 Einträge, frei wählbar, keine Bedingung ist Pflicht.
+  - `schulart`: `gym_by`, `rs_by` oder `ib_myp`.
+  - `klasse`: 5–10; bei IB 6–10 (MYP-Jahr = Klasse − 5).
+  - `prozent`: 1–100.
+  - Je Schulart und Klasse nur einmal.
+- Kurzformen wie „Klassen 5–8 je 100 % in allen Schularten“ klappt die App selbst in Einzel-Bedingungen auf.
+- Grenzen: `lerntage_woche` 1–7, `tempo_lerntage` 3–60, `tempo_wochen` 1–26, `mindest_lerntage` 1 bis `tempo_lerntage`, `schwelle_tage` 0–60.
+
+## 3. Das Feld `ziel`
+
+- **Kind:** `schule_konto.ziel` enthält nur die eingestellte Tempo-Art, ohne `prognosen`.
+- **Lehrer:** `schule_uebersicht.lernende[].ziel` sowie `schule_ziel_lesen`/`_setzen` enthalten zusätzlich `prognosen.lerntag` und `prognosen.woche`.
+- Ohne aktuelles Ziel ist `ziel` = `null` (nichts anzeigen).
+
+```json
+{ "ziel_id": 12, "titel": "Klasse 5 fertig", "status": "aktiv", "zieldatum": "2027-01-31", "tempo_art": "lerntag",
+  "prognose_datum": "2027-01-27", "tage_abstand": -4, "lage": "im_plan", "grund": null, "geschafft_am": null,
+  "offene_etappen": 46, "offene_etappen_teile": {"voll": 40, "teilweise": 6},
+  "verbleibende_tage_ohne_pause": 50, "verbleibende_lerntage": 35.7, "noetig_je_lerntag": 1.3,
+  "tempo": {"etappen_je_lerntag": 1.4, "etappen_je_woche": 7.0, "landungen": 14, "lerntage": 10, "von": "2026-11-17", "bis": "2026-12-01",
+            "fenster": 10, "fenster_einheit": "lerntage", "tage_ohne_pause": null},
+  "kalender": {"lerntage_woche": 5, "schwelle_tage": 5, "mindest_lerntage": 3, "pausen": [{"von": "2026-12-23", "bis": "2027-01-02"}]},
+  "bedingungen": [
+    {"schulart": "gym_by", "klasse": 5, "myp_jahr": null, "soll_prozent": 100, "ist_prozent": 93, "fluege": 13, "etappen_gesamt": 84,
+     "etappen_gelandet": 78, "etappen_ziel": 84, "etappen_fehlen": 6, "ohne_pflicht": false, "erfuellt": false},
+    {"schulart": "rs_by", "klasse": 6, "soll_prozent": 50, "ist_prozent": 55, "etappen_fehlen": 0, "erfuellt": true, "…": "…"}],
+  "bedingungen_erfuellt": 1, "bedingungen_gesamt": 4, "bedingungen_ohne_pflicht": 0, "alle_erfuellt": false,
+  "heute": "2026-12-01", "berechnet_am": "2026-12-01T09:14:03Z", "regel": "…",
+  "prognosen": { "lerntag": {"prognose_datum": "…", "tage_abstand": -4, "lage": "im_plan", "grund": null, "tempo": {"…": "…"}, "tage_ohne_pause_noetig": 33},
+                 "woche":   {"prognose_datum": "…", "tage_abstand": 3, "lage": "im_plan", "grund": null, "tempo": {"…": "…"}, "tage_ohne_pause_noetig": 40} } }
+```
+(Zahlen erfunden.)
+
+**`lage` und `grund`:**
+
+| `lage` | Bedeutung | `grund` |
+|---|---|---|
+| `geschafft` | Ziel erreicht (`geschafft_am` = Datum, `status` = `erreicht`) | – |
+| `schneller` | Prognose mehr als `schwelle_tage` vor dem Zieldatum | – |
+| `im_plan` | Abstand höchstens ± `schwelle_tage` (Standard 5) | – |
+| `hinterher` | Prognose mehr als `schwelle_tage` nach dem Zieldatum, oder keine Tage mehr bis zum Zieldatum | im zweiten Fall `keine_lerntage_mehr`; dann `noetig_je_lerntag` = null |
+| `keine_prognose` | „noch keine Prognose“; `prognose_datum` = null | `zu_wenig_lerntage` (unter `mindest_lerntage` im Fenster), `keine_landung`, `zu_weit` (über 1500 Tage) |
+
+**Anzeige** (Vorschlag):
+- **Über der Landkarte:** „Ziel 31.01.: voraussichtlich fertig am 27.01. – im Plan“.
+- **Zweite Zeile:** „Du brauchst 1,3 Etappen je Lerntag, du schaffst gerade 1,4.“ Werte aus `noetig_je_lerntag` und `tempo.etappen_je_lerntag`.
+- **Farben:** `schneller` grün, `im_plan` neutral, `hinterher` orange; `keine_prognose` „noch keine Prognose“; `geschafft` „Ziel geschafft am …“.
+- **Bedingungen:** „Gymnasium Kl. 5: 93 % von 100 %“; bei `ohne_pflicht` „– (keine Pflicht-Etappen, zählt als erfüllt)“; IB als „MYP-Jahr n“.
+- **Lehrer-Übersicht:** eingestellte Prognose, darunter klein die andere aus `prognosen`. Verlauf über `schule_ziel_lesen`.
+- **Vorlesetext:** „Ziel 31. Januar. Voraussichtlich fertig am 27. Januar, im Plan. Noch 46 Etappen, nötig 1,3 je Lerntag, zurzeit 1,4.“
+
+## 4. Rechenregeln (begründet)
+
+1. **Ist-Prozent je Bedingung** = `schuljahr_stand.schularten[schulart].klassen[klasse].prozent` (SJ-S3 Fassung 2).
+   - Gezählt werden die Etappen der Pflicht-Flüge der Klasse im Lehrplan dieser Schulart. Fertige Flüge zählen vollständig.
+   - Der Test vergleicht beide Werte.
+2. **Erfüllt**, wenn gelandet ≥ ⌈Soll % × Etappen gesamt⌉.
+   - `etappen_fehlen` = ⌈Soll % × gesamt⌉ − gelandet, mindestens 0. Aufgerundet, also eher eine Etappe mehr.
+   - Eine Klasse ohne Pflicht-Etappen gilt als erfüllt (`ohne_pflicht`).
+3. **Offene Etappen** (eine Etappe = Einheit + Lernziel; ein Flug, der in mehreren Schularten/Klassen vorkommt, zählt EINMAL):
+   - a) Bedingungen mit 100 %: alle offenen Etappen der Vereinigung ihrer Flüge (`voll`).
+   - b) Bedingungen unter 100 %:
+     - Lücke minus die offenen Etappen ihrer Flüge, die schon in a) stehen.
+     - Die Reste werden addiert (konservativ: Teil-Bedingungen teilen sich keine Etappen).
+     - Die Summe ist begrenzt auf die übrigen offenen Etappen ihrer Flüge (`teilweise`).
+   - Für reine 100-%-Ziele ist das genau. Bei Teilzielen ist die kleinste Zahl ein Optimierungsproblem; die Regel unterschätzt nie.
+   - Prüfung: Das Ergebnis liegt zwischen der größten Einzel-Lücke und der Summe der Lücken.
+4. **Kalender:**
+   - Jeder Kalendertag außerhalb der Pausen zählt als n/7 Lerntag (n = `lerntage_woche`). Kein Wochentag muss festgelegt werden.
+   - Begründung: Die Familie ist auf Reisen, feste Wochentage passen nicht. Für die Prognose ist nur die Menge je Woche wichtig.
+   - `verbleibende_lerntage` = Tage ohne Pause von **heute** bis einschließlich Zieldatum × n/7 (eine Nachkommastelle).
+   - `noetig_je_lerntag` = offene Etappen ÷ (Tage ohne Pause × n/7), eine Nachkommastelle.
+5. **Lerntag (Messung)** = Tag mit mindestens einem Versuch (`schule.lerntag`).
+   - Dieselbe Zählung wie „Lernt“, Wiederholungs-Abstände und Nachtests.
+   - Üben ohne Landung bremst das Tempo; das ist ehrlich.
+6. **Landung** = eigene Landung:
+   - Die Karte sitzt, ist nicht gesetzt („kann schon“ zählt nicht), hat `landung_art`, und `landung.am` = `sitzt_am`.
+   - „Sitzt wieder!“ nach dem Nachbessern zählt mit.
+   - Grenze der Daten: Je Etappe gibt es nur die letzte Landung. Eine Etappe, die im Fenster landete und jetzt wieder offen ist, zählt nicht.
+7. **Tempo:** Einstellung `tempo_art`; beide Arten werden immer gerechnet.
+   - `lerntag`: Landungen an den letzten `tempo_lerntage` Lerntagen ÷ Zahl dieser Lerntage → je Woche = × n.
+   - `woche`: Landungen in den letzten `tempo_wochen` × 7 Kalendertagen (Pausentage ausgenommen) ÷ (Tage ohne Pause ÷ 7). Ausgefallene Tage zählen als null.
+   - **Prognose** (beide Arten): je Tag ohne Pause schafft das Kind „je Woche ÷ 7“. Prognose = der k-te Tag ohne Pause ab heute, mit k = ⌈offen ÷ (je Woche ÷ 7)⌉.
+
+## 5. Laufzeit und Neuberechnung
+
+- `ziel` liegt in einem Cache (`schule.ziel_cache`). Gerechnet wird nur, wenn sich der Fingerabdruck der Eingaben ändert:
+  - Tag, aktuelles Ziel, Pausen, Klasse/Schulart;
+  - Karten (sitzt, Landung, gesetzt), Plan, Tests, Lernziel-Status, Zusatz, Lerntage;
+  - Einheiten (Status/Version), Themen, Zuordnungen, Quellen.
+- Damit rechnet sich das Feld nach jeder Landung beim nächsten Abruf neu, sonst höchstens einmal am Tag.
+- Inhaltliche Änderungen an einer Einheit ohne neue Version wirken spätestens am nächsten Tag.
+- **Kinder ohne Ziel:** eine Abfrage, kein Rechnen.
+- Nur-Lese-Zugriffe rechnen, legen aber nichts ab.
+- **Nachbau** (170 erfundene Themen, Mittel aus 5):
+
+  | Messung | Dauer |
+  |---|---|
+  | Fingerabdruck (Cache-Treffer) | 4–5 ms |
+  | volle Rechnung | 130–200 ms (etwa so viel wie `schuljahr_stand`) |
+
+  Der Probelauf misst den Konto-Abruf live und meldet die md5 von Konto und Übersicht vorher → nachher.
+
+## 6. Was die App ändern müsste (nur beschrieben)
+
+1. Edge-Funktion `lernen-api`: vier Aktionen ergänzen (Abschnitt 2).
+2. Reisekarte des Kindes (oberhalb der Karte): Zeile aus `schule_konto.ziel`; nichts anzeigen bei `null`.
+3. Lehrer-Übersicht je Kind: `ziel` aus `schule_uebersicht.lernende[]`, beide Prognosen.
+4. Lehrer-Formular „Ziel“ je Kind:
+   - Titel, Zieldatum;
+   - Bedingungen als Tabelle Schulart × Klasse mit Prozent, mit Kurzwahl;
+   - Lerntage je Woche, Tempo-Art, Fenster, Schwelle;
+   - Live-Vorschau über `schule_ziel_vorschau`;
+   - Speichern, „Ziel ablösen“, Verlauf;
+   - Link zum bestehenden Pausen-Formular.
+
+## 7. Offene Entscheidungen für den Nutzer (je mit Empfehlung)
+
+1. **Tempo-Art als Standard:** `lerntag` oder `woche`?
+   - Empfehlung: **`woche`**. Ausgefallene Tage zählen als null, die Prognose ist ehrlicher.
+2. **Tempo aus allen eigenen Landungen oder nur aus Landungen in Ziel-Flügen?**
+   - Empfehlung: **alle** (stabil).
+   - Lernt ein Kind viel außerhalb des Ziels, wird die Prognose aber zu gut.
+3. **Teil-Bedingungen bei Überschneidung:** konservative Summe (heute) oder geteilt?
+   - Empfehlung: **konservativ lassen**.
+4. **Keine eigene Landung im Fenster:** heute „noch keine Prognose“.
+   - Empfehlung: **„hinterher“, sobald `noetig_je_lerntag` > 0**, sonst sieht ein stehendes Kind neutral aus.
+5. **Erreichtes Ziel:** Die Anzeige bleibt „geschafft“, auch wenn später Etappen wieder offen sind (so verlangt).
+   - Empfehlung: **so lassen**, in der Lehrer-Übersicht aber `offene_etappen` > 0 als Hinweis „wieder offen“ zeigen.

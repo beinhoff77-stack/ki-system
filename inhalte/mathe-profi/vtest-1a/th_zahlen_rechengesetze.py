@@ -114,27 +114,31 @@ neu(T, "termaufbau", "test", "begruenden", W(
     unterschied="Dort wird eine einzelne Aussage an einem genannten Term bestätigt oder widerlegt; hier gelten die Aussagen für alle Terme, und man muss selbst Gegenbeispiele finden. Warum kein Schema: Es ist kein konkreter Term zu benennen; die richtige Aussage braucht die Begründung über den letzten Rechenschritt, die falschen werden nur durch selbst gesuchte Gegenbeispiele widerlegt. Ersetzt 030 (A2).")
 # ═════════ vorteil ═════════
 # Nachbesserung Welle 1, Runde 5 (Gegenprüfung 1307): Die Zählfrage („bei wie vielen …“) ließ sich durch Einsetzen einer Zahl lösen.
-# Jetzt steht im Text, welche Umformungen den Wert erhalten; gefragt ist die Begründung an den Zeilen (Runde 6: alle vier Möglichkeiten gleich gebaut,
-# jede nennt einen Grund für B und für D; keine gibt den Wortlaut der Karte wieder). Einsetzen hilft dabei nicht.
+# Runde 7 (Gegenprüfung 1313): Der Stamm verrät die Einordnung nicht mehr. Zwei Möglichkeiten haben dieselbe richtige Einordnung (A und C) und unterscheiden sich
+# erst in der rechnerischen Wirkung bei B (50 statt 100 abgezogen) und D (links 16-mal so viel); die beiden übrigen ordnen B oder D falsch ein.
 neu(T, "vorteil", "test", "begruenden", W(
-    "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um. "
+    "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um und glaubt, der Wert bleibe jedes Mal gleich. "
     "A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. "
-    "Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Begründung passt zu allen vier Zeilen?",
-    "Bei B wird bei minus zusammengefasst und bei D bei geteilt; A und C haben nur Malzeichen.",
-    [("Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.",
-      "Die glatte Zahl für den Grund gehalten; bei D ist 25 · 4 = 100 aber glatt, und der Wert ändert sich trotzdem", 25 * 4 == 100 and 200 // 25 * 4 != 200 // 100),
-     ("Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.",
-      "Gedacht, nur Nachbarn dürften zusammengefasst werden; in B stehen 75 und 25 nebeneinander, in C stehen 8 und 125 getrennt", True),
-     ("Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst.",
-      "Tauschen und Zusammenfassen verwechselt; in B und D bleibt die Reihenfolge gleich und es wird zusammengefasst, in A wird die 25 zur 4 getauscht", True)],
-    "Tauschen und zusammenfassen darfst du nur bei plus und mal. A: nur mal, 4 und 25 werden zusammengefasst (100). C: nur mal, 8 · 125 = 1 000 und · 3 gibt 3 000; dass 8 und 125 getrennt stehen, stört nicht, denn bei mal darf man tauschen. "
-    "B: Bei minus wird zusammengefasst; mit □ = 200 ist links 200 − 75 − 25 = 100, rechts 200 − 50 = 150. D: Geteilt und mal werden zusammengefasst; mit □ = 200 ist links 200 : 25 · 4 = 32, rechts 200 : 100 = 2. "
-    "Die anderen Begründungen stimmen an den Zeilen nicht: Bei D ist 25 · 4 = 100 glatt; in B stehen 75 und 25 nebeneinander, in C stehen 8 und 125 getrennt; in B und D wird nichts getauscht, in A dagegen schon.",
+    "Welche Aussage über die vier Umformungen stimmt für jede dieser Zahlen □?",
+    "Gleich bleiben dabei nur A und C; bei B zieht man rechts 50 statt 100 ab, und bei D ist links 16-mal so viel wie rechts.",
+    [("Gleich bleiben dabei nur A und C; bei B zieht man rechts 100 zu viel ab, und bei D ist links 4-mal so viel wie rechts.",
+      "Die Einordnung stimmt, die Wirkung nicht: rechts werden 50 weniger abgezogen, nicht 100 mehr; und links ist □ : 25 · 4, also 16-mal so viel wie □ : 100, nicht 4-mal",
+      all((q - 75 - 25) - (q - (75 - 25)) == -50 and F(q, 25) * 4 == 16 * F(q, 100) for q in range(200, 5001, 100))),
+     ("Gleich bleiben dabei nur A, C und D; bei D wird 25 · 4 nur zu 100 zusammengefasst, und bei B zieht man rechts 100 zu viel ab.",
+      "Bei D geteilt und mal zusammengefasst, als wäre es zweimal mal; dazu die Wirkung bei B falsch herum (rechts wird weniger abgezogen)",
+      F(200, 25) * 4 != F(200, 100) and (200 - (75 - 25)) > (200 - 75 - 25)),
+     ("Gleich bleiben dabei nur A, B und C; bei B wird 75 − 25 nur früher gerechnet, und bei D ist links 4-mal so viel wie rechts.",
+      "Bei B bei minus zusammengefasst, als wäre es plus; links werden 100, rechts nur 50 abgezogen; bei D ist das Verhältnis 16, nicht 4",
+      (200 - 75 - 25) != (200 - (75 - 25)) and F(200, 25) * 4 == 16 * F(200, 100))],
+    "Tauschen und zusammenfassen darfst du nur bei plus und mal. A und C haben nur Malzeichen, ihr Wert bleibt gleich (4 · 25 = 100; 8 · 125 · 3 = 3 000). "
+    "B: Links werden 75 und 25 abgezogen, zusammen 100. Rechts wird nur 75 − 25 = 50 abgezogen; das Ergebnis rechts ist für jede Zahl □ um 50 größer (□ = 200: links 100, rechts 150). "
+    "D: Links wird durch 25 geteilt und dann mit 4 malgenommen, das ist 4 : 25 von □; rechts wird durch 100 geteilt, das ist 1 : 100 von □. Links ist also 16-mal so viel wie rechts (□ = 200: links 32, rechts 2). "
+    "Die anderen Aussagen sagen eine falsche Wirkung voraus (100 zu viel abgezogen, 4-mal so viel) oder ordnen B oder D falsch ein.",
     all(4 * q * 25 == q * 100 and 8 * q * 125 * 3 == q * 3000 and q - 75 - 25 != q - (75 - 25) and F(q, 25) * 4 != F(q, 100) for q in range(200, 5001, 100)),
-    lage=1), regel=RT, idee="regel_zu_umformungen_waehlen", bauplan="a", schema=False, alt=None,
+    lage=1), regel=RT, idee="wirkung_falscher_umformungen", bauplan="a", schema=False, alt=None,
     bestand="themen vorteil „Welche Gleichung ist falsch? … 69 − 8 = 8 − 69 …“; „Rechne geschickt: 1 + 2 + 3 + … + 19 + 20“; „Für welche Zahl a gilt 4 · a · 25 = 2 300?“",
-    unterschied="Dort wird eine einzelne Gleichung beurteilt oder geschickt gerechnet; hier ist das Ergebnis der Prüfung gegeben und gefragt ist die Begründung an den vier Zeilen. Alle vier Möglichkeiten sind gleich gebaut und nennen je einen Grund für B und D; jede falsche wird erst an einer bestimmten Zeile widerlegt (glatte Zahl in D, Nachbarn in B und C, Tauschen in A, B und D). "
-    "Einsetzen einer Zahl liefert nur, was der Text schon sagt; die Regel muss man verstanden haben. Anders als 034 (eine richtige Zeile unter festen Rechnungen wählen) und 032 (zwei Produkte vergleichen). Warum kein Schema: kein Bestandsformat, keine Rechnung als Lösungsweg.")
+    unterschied="Dort wird eine einzelne Gleichung beurteilt oder geschickt gerechnet; hier muss man für alle □ einordnen, welche Umformungen den Wert erhalten, und die Wirkung der falschen bei B (50 statt 100 abgezogen) und D (16-mal so viel) bestimmen; zwei Möglichkeiten haben dieselbe richtige Einordnung und unterscheiden sich erst an dieser Wirkung. "
+    "Die Einordnung verrät der Text nicht mehr; zwischen den beiden Möglichkeiten mit richtiger Einordnung entscheidet erst die Wirkung (was bei B abgezogen wird, wie D teilt). Anders als 034 (eine richtige Zeile unter festen Rechnungen wählen) und 032 (zwei Produkte vergleichen). Warum kein Schema: kein Bestandsformat, keine Rechnung als Lösungsweg.")
 neu(T, "vorteil", "korrektur", "mehrschritt", W(
     "Ohne die Produkte auszurechnen: Welche Aussage über 36 · 4 375 · 5 und 18 · 4 375 · 10 stimmt?",
     "Die Produkte sind gleich groß.",

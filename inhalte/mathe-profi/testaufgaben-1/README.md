@@ -1,6 +1,6 @@
 # BBT1 – Testaufgaben (Stufe 1: Vorschlag, Nachrechnung, blind.json, Lese-Abfragen; NICHTS eingespielt)
 
-Stand 02.12.2026. Anlass: Gegenprüfung 1307 – die Test-Aufgaben von BB4-03, BB5-06, -17, -24 gehören nicht zu den anspruchsvollsten ihrer Etappe (BB4 fünfte
+Stand 01.12.2026. Anlass: Gegenprüfung 1307 – die Test-Aufgaben von BB4-03, BB5-06, -17, -24 gehören nicht zu den anspruchsvollsten ihrer Etappe (BB4 fünfte
 und BB5 vierte Fassung haben sie ausgesetzt). Hier je Etappe eine neue Test-Aufgabe; Stufe 2 ersetzt 1:1 (neue im Vorrat test einfügen, alte sperren).
 
 **Maßstab:** schwer innerhalb dessen, was die Etappe und die früheren Etappen des Themas lehren (keine Technik einer späteren Etappe; Lehre aus dem

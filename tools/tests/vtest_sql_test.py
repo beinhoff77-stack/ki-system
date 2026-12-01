@@ -14,6 +14,7 @@ Aufruf: python3 -I tools/tests/vtest_sql_test.py   und   RB_PG_ICU=de-DE python3
 import copy
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -63,7 +64,11 @@ def teil1():
     k = k_muster(); x = nach_kennung(k, 'VTM-002'); x['typ'] = 'transfer'; x['aufgabe']['g'] = 'transfer'; x['stufe'] = 2; x['aufgabe']['s'] = 2
     assert not P.runde_pruefen(k)[0], 'typ transfer auf Stufe 2 erlaubt'
     rc = subprocess.run([sys.executable, '-I', 'tools/vtest_pruefen.py', '--nur-auswahl'], cwd=WURZEL, capture_output=True, text=True)
-    assert rc.returncode == 0 and 'zusammen 65 Verstehens-Lernziele von 120' in rc.stdout, rc.stdout[-500:]
+    # die Auswahl wächst mit jeder Welle (Stand 30.11.: 92 von 168) – geprüft wird die Regel ⌈n/2⌉ je Einheit, nicht eine feste Summe
+    m = re.search(r'zusammen (\d+) Verstehens-Lernziele von (\d+)', rc.stdout)
+    assert rc.returncode == 0 and m and int(m.group(1)) >= 65, rc.stdout[-500:]
+    for z in re.findall(r'^\| \S+ \| \S+ \| \d+ \| [RV]+ \| (\d+) \| (\d+) \|$', rc.stdout, re.M):
+        assert int(z[1]) == -(-int(z[0]) // 2), z
     # Negativfälle der Prüfung (jeder für sich auf einer Kopie)
     def setze(kn, fn):
         def a(k): fn(nach_kennung(k, kn))
@@ -110,7 +115,7 @@ def teil1():
         soll = hashlib.md5(subprocess.run(['git', 'show', f'origin/lernen-app:{n}'], cwd=WURZEL, capture_output=True, check=True).stdout).hexdigest()
         ist = hashlib.md5((WURZEL / n).read_bytes()).hexdigest()
         assert soll == ist, f'{n} ist nicht mehr byteidentisch'
-    print(f'Teil 1: Muster besteht, Vorschlag 65/120 besteht, {len(faelle)} Negativfälle der Prüfung, W1 bricht ab; {len(namen)} Pakete unter tools/tests/aus byteidentisch zu origin/lernen-app')
+    print(f'Teil 1: Muster besteht, Vorschlag {m.group(1)}/{m.group(2)} besteht (⌈n/2⌉ je Einheit), {len(faelle)} Negativfälle der Prüfung, W1 bricht ab; {len(namen)} Pakete unter tools/tests/aus byteidentisch zu origin/lernen-app')
     return gruppen
 
 

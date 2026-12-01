@@ -26,7 +26,9 @@ KUERZEL = "VT1A"
 WELLE1 = ["zahlen.potenzen_basis", "zahlen.rechengesetze"]
 # Welle 2 (30.11., Kind 1, Klasse 5): neue Einheiten; Kennungen ab VT1A-056. Auswahl der Lernziele: bericht-welle2-<einheit>.md.
 WELLE2 = ["zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien", "zahlen.teilbarkeit"]
-EINHEITEN = WELLE1 + WELLE2
+# Welle 3 (01.12., Klasse 5): Kennungen ab VT1A-146. Auswahl und Begründung je Thema in bericht-welle3-<einheit>.md.
+WELLE3 = ["gleichungen.einfach", "groessen.einheiten", "messen.flaechen"]
+EINHEITEN = WELLE1 + WELLE2 + WELLE3
 # gewählte Lernziele (Reihenfolge der Etappen); die Begründung steht in auswahl.md
 GEWAEHLT = {
     "zahlen.potenzen_basis": ["schreibweise", "quadrat", "zehner", "sach"],
@@ -35,15 +37,21 @@ GEWAEHLT = {
     "geometrie.grundbegriffe": ["strecken", "kreis_lage", "vierecke", "verstehen"],
     "geometrie.ortslinien": ["parallelen", "verknuepfen", "verstehen"],
     "zahlen.teilbarkeit": ["teiler", "endziffer", "quersumme", "primzahl"],
+    "gleichungen.einfach": ["waage", "zwei_schritte", "aufstellen"],
+    "groessen.einheiten": ["laenge", "zeit", "kommaschreibweise", "massstab"],
+    "messen.flaechen": ["einheitsquadrate", "einheiten", "zerlegen", "verstehen"],
 }
-AUSWAHL_GRUND = {   # Begründung der Auswahl (ausführlich in bericht-welle2-<einheit>.md)
+AUSWAHL_GRUND = {   # Begründung der Auswahl (ausführlich in bericht-welle2-<einheit>.md bzw. bericht-welle3-<einheit>.md)
+    "messen.flaechen": "⌈7/2⌉ = 4, Muster VRVRVRV: einheitsquadrate (Reihen mal Quadrate pro Reihe, auch mit größeren Fliesen), einheiten (Umrechnungszahl 100), zerlegen (zerlegen und ergänzen, rückwärts), verstehen (gleicher Umfang ist nicht gleiche Fläche, Verdoppeln vervierfacht). rechteck, kommaschreibweise, sachaufgaben ohne Verstehens-Test.",
+    "groessen.einheiten": "⌈8/2⌉ = 4, Muster RVRVVRVR: laenge (mal in die kleinere Einheit, zwei Stufen), zeit (60 statt 100, volle Stunde), kommaschreibweise (Stellen nach der Umrechnungszahl), massstab (mal statt teilen, rückwärts, Vergrößerung). schaetzen, masse, rechnen, verstehen ohne Verstehens-Test.",
+    "gleichungen.einfach": "⌈5/2⌉ = 3 (rollend-einheiten zählt die Vertiefung ohne_loesung mit; sie bekommt keinen Test), Muster VVRVR: waage (auf beiden Seiten dasselbe), zwei_schritte (letzten Schritt zuerst umkehren), aufstellen (Reihenfolge im Text übersetzen). probe ohne Verstehens-Test; ist ohne_loesung R, muss aufstellen V sein.",
     "zahlen.ganz": "Gewählt nach Verstehensgehalt unter der Regel ⌈11/2⌉ = 6 ohne zwei R oder drei V nebeneinander: zahlengerade (Abschnittswert erschließen), betrag (Abstand, Gegenzahl, Fälle), addieren (weiter weg von 0 entscheidet), subtrahieren (Gegenzahl addieren, minus minus), ketten (Klammern auflösen, Zeichen wandern mit), verstehen (Gegenbeispiel, Grenzfall). deuten, ordnen, schriftlich_plus_minus, umkehraufgabe, sach bleiben Rechnen.",
     "geometrie.grundbegriffe": "⌈7/2⌉ = 4, Muster RVRVRVV: strecken (über die 0 addieren, sonst abziehen; Fälle), kreis_lage (Abstand gegen Radius, auch umgekehrt), vierecke (Nachbar- gegen Gegenseiten, Quadrat als Raute und Rechteck), verstehen (Gegenbeispiel und Voraussetzung). koordinaten, lagebeziehungen, winkelarten bleiben Rechnen bzw. Einordnen.",
     "geometrie.ortslinien": "⌈6/2⌉ = 3, Muster RVRVRV: parallelen (zwei Seiten, rückwärts über g, Streifen mit Rand), verknuepfen (beide Parallelen prüfen, Höchstzahl, alle Anzahlen), verstehen (Gegenbeispiel Kreis im Kreis, höchstens/genau/mindestens, unendlich viele). kreislinie, zwei_kreise, sachsituationen bleiben Rechnen bzw. Anwenden.",
     "zahlen.teilbarkeit": "⌈7/2⌉ = 4 (rollend-einheiten zählt die Vertiefung neunerregel mit; sie bekommt keinen Test, Urteil 1273), Muster VRVVRVR (lz: teiler, vielfache, endziffer, quersumme, neunerregel, primzahl, primfaktoren): teiler (Teilerpaare, gleiches Paar zählt einmal, rückwärts), endziffer (nur die letzte Ziffer; 2 und 5 zusammen), quersumme (Regel nur für 3, Ziffern vertauschen, fehlende Ziffer), primzahl (1 ist keine, ungerade ist nicht prim, Produkt zweier Primzahlen). vielfache, neunerregel, primfaktoren ohne Verstehens-Test.",
 }
 NEGATIV_ERLAUBT = {"zahlen.ganz", "geometrie.grundbegriffe", "geometrie.ortslinien"}        # Einheiten, deren Zahl-Antworten negativ oder 0 sein dürfen
-STAND = {s: "2026-11-28" for s in WELLE1} | {s: "2026-11-30" for s in WELLE2}
+STAND = {s: "2026-11-28" for s in WELLE1} | {s: "2026-11-30" for s in WELLE2} | {s: "2026-12-01" for s in WELLE3}
 # Abgrenzung je Aufgabe: Feld „unterschied“ in th_*.py (wird als „abgrenzung“ geschrieben und steht in bestandsvergleich.md).
 VERBOTEN_LZ = {"negativ", "mal_ganz", "geteilt_ganz"}      # Rechnen mit negativen Zahlen: nicht Klasse 5
 NAMEN_SUMMEN = {"8535e86c8118", "6a61eb7383e8", "ac818c81a10c", "96ae70b8d33e", "a26ac014d8b9", "4dd68e2ab3a3", "97bbc80c5a10", "68168224c472", "f7f376a1fcd0"}   # sha256-Anfänge; keine Namen im Klartext
@@ -54,7 +62,7 @@ REGELN = {e["kennung"]: e for e in KENN}
 
 # ═════════ Themen-Dateien laden ═════════
 for schl in EINHEITEN:
-    kern.WELLE = 1 if schl in WELLE1 else 2
+    kern.WELLE = 1 if schl in WELLE1 else 2 if schl in WELLE2 else 3
     pfad = os.path.join(HIER, "th_" + schl.replace(".", "_") + ".py")
     exec(compile(open(pfad, encoding="utf-8").read(), pfad, "exec"), {"__name__": "th", "neu": kern.neu, "Z": kern.Z, "W": kern.W})
 
@@ -67,7 +75,7 @@ PFLICHT = {s: BESTAND[s]["inhalt"]["bewertung"]["lernziele_pflicht"] for s in EI
 # Welle 2: Zahl der Lernziele wie tools/vtest_pruefen.py aus inhalte/plan/rollend-einheiten.json („lz“); bei zahlen.teilbarkeit gehört dort
 # die Vertiefung neunerregel dazu (7 statt 6 Pflicht-Lernziele). Für alle anderen Einheiten sind beide Listen gleich.
 _PLAN_LZ = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"]
-for _s in WELLE2:
+for _s in WELLE2 + WELLE3:
     PFLICHT[_s] = _PLAN_LZ[_s]["lz"]
 
 ZAHL = re.compile(r"[−-]?\d+(?:[  ]\d{3})*(?:[,.]\d+)?")
@@ -120,7 +128,7 @@ for s in EINHEITEN:
             assert len(ip_) == len(set(ip_)), (s, lz, p_, "Denkfigur doppelt im selben Pool", ip_)
         assert sum(a["schema"] for a in xs) <= 1, (s, lz, "höchstens eine Schema-Aufgabe", [a["idee"] for a in xs if a["schema"]])
         assert not [a for a in xs if a["pool"] == "test"][0]["schema"], (s, lz, "Test ist keine Schema-Aufgabe")
-        if s in WELLE2:   # Vorgabe 16 (aufgaben-vorgaben.md): höchstens zwei von fünf Aufgaben derselben Bauart
+        if s in WELLE2 + WELLE3:   # Vorgabe 16 (aufgaben-vorgaben.md): höchstens zwei von fünf Aufgaben derselben Bauart
             assert max(Counter(a["bauplan"] for a in xs).values()) <= 2, (s, lz, "mehr als zwei Aufgaben derselben Bauart", dict(Counter(a["bauplan"] for a in xs)))
 assert len([a for a in A if a["thema"] in WELLE1]) == 55, len(A)
 assert all(a["thema"] in EINHEITEN and a["lz"] in GEWAEHLT[a["thema"]] for a in A)
@@ -173,6 +181,8 @@ for a in A:
     if k_ in KENNUNG_START:
         NUMMERN.append(KENNUNG_START[k_] + _je[k_]); _je[k_] += 1
     else:
+        if a["thema"] in WELLE3 and _z < 145:   # Welle 3 beginnt bei VT1A-146 (131–135 gesperrt, 136–145 vergeben)
+            _z = 145
         _z += 1; NUMMERN.append(_z)
 assert len(set(NUMMERN)) == len(NUMMERN), "Kennung doppelt"
 for zaehler, a in zip(NUMMERN, A):
@@ -290,7 +300,7 @@ for s in EINHEITEN:
 # ═════════ Bauart-Prüfungen der Auswahlaufgaben (Urteil 1222 und frühere Vorprüfungen) ═════════
 import re as _re
 # Welle 1 (55 Aufgaben) und Welle 2 werden getrennt geprüft, damit die Verteilung der Welle 1 unverändert bleibt.
-for WELLE_NR, WELLE_E in ((1, WELLE1), (2, WELLE2)):
+for WELLE_NR, WELLE_E in ((1, WELLE1), (2, WELLE2), (3, WELLE3)):
     aus_w = {s: aus[s] for s in WELLE_E}
     if not any(e["antwortform"] == "auswahl" for l in aus_w.values() for e in l):
         continue
@@ -507,6 +517,24 @@ with open(os.path.join(HIER, "bestandsvergleich-welle2.md"), "w", encoding="utf-
                 f.write(f"| {e['kennung']} | {e['pool']} | {e['stufe']} | {e['antwortform']} | {a['bauplan']} | {a['idee']} | {'ja' if a['schema'] else 'nein'} | {'`' + a['regel'] + '`' if a['regel'] else '–'} | {a['bestand']} | {a['unterschied']} |\n")
             f.write(f"\nSchema: {sum(a['schema'] for _, a in xs)} von 5 · Denkfiguren: {len({a['idee'] for _, a in xs})} verschieden · Baupläne: {dict(Counter(a['bauplan'] for _, a in xs))} · Test: {xs[0][0]['kennung']}\n")
 
+# ═════════ Welle 3: Regel-Zuordnung und Bestandsvergleich in eigenen Dateien (die Dateien der Welle 1 bleiben unverändert) ═════════
+with open(os.path.join(HIER, "bestandsvergleich-welle3.md"), "w", encoding="utf-8") as f:
+    f.write("# Runde VT1A, Welle 3: Bestandsvergleich, Regel und Tabelle je Lernziel\n\n"
+            "Erzeugt von `bauen.py` aus den Feldern `bauplan`, `schema`, `idee`, `bestand`, `unterschied`, `regel` in `th_*.py` (Welle 3: "
+            + ", ".join(f"`{s_}`" for s_ in WELLE3) + "). Bestand gelesen je Lernziel: `inhalte/themen/<einheit>.json` (alle Pools) und alle "
+            "`inhalte/mathe-profi/rollend-*`. Schema = ruft ein geübtes Verfahren direkt ab, baut ein Bestandsformat nach, Text schreibt das Verfahren vor "
+            "oder Optionen sind nur ausgerechnete Werte (aufgaben-vorgaben.md, Punkt 17).\n\n"
+            "Baupläne: " + "; ".join(f"{k} {v}" for k, v in BP.items()) + ".\n\n"
+            "Regeln der Lernkarten, die im Katalog nicht mit der Einheit in der Themenliste stehen (trotzdem vergeben, weil die Lernkarte sie führt): "
+            + ("; ".join(f"`{r_}` ({t_}.{l_})" for t_, l_, r_ in sorted(x for x in REGEL_AUSSER_LISTE if x[0] in WELLE3)) or "keine") + ".\n")
+    for s_ in WELLE3:
+        for lz in GEWAEHLT[s_]:
+            xs = [(e, a) for e, a in zip(aus[s_], [x for x in A if x["thema"] == s_]) if e["lernkarte"] == lz]
+            f.write(f"\n## {s_} / {lz}\n\n| Kennung | Pool | Stufe | Antwort | Bauplan | Denkfigur | Schema | Regel | nächstliegender Bestandskern | Unterschied |\n|---|---|---|---|---|---|---|---|---|---|\n")
+            for e, a in xs:
+                f.write(f"| {e['kennung']} | {e['pool']} | {e['stufe']} | {e['antwortform']} | {a['bauplan']} | {a['idee']} | {'ja' if a['schema'] else 'nein'} | {'`' + a['regel'] + '`' if a['regel'] else '–'} | {a['bestand']} | {a['unterschied']} |\n")
+            f.write(f"\nSchema: {sum(a['schema'] for _, a in xs)} von 5 · Denkfiguren: {len({a['idee'] for _, a in xs})} verschieden · Baupläne: {dict(Counter(a['bauplan'] for _, a in xs))} · Test: {xs[0][0]['kennung']}\n")
+
 # ═════════ Zählen ═════════
 alle = [e for s in EINHEITEN for e in aus[s]]
 print("Einheit · Lernziele · Aufgaben:")
@@ -534,20 +562,8 @@ print(r.stdout[-2500:] + r.stderr[-800:])
 assert re.search(r"%d Aufgaben geprüft, 0 Meldungen" % len(A), r.stdout), "tools/vorrat_pruefen.py meldet etwas"
 # Welle 2: Die neuen Einheiten stehen (noch) nicht in inhalte/mathe-profi/vtest-1/auswahl.json (liegt außerhalb dieses Ordners).
 # Darum schreibt bauen.py eine Kopie mit den Einträgen der Welle 2 nach auswahl-welle2/auswahl.json und prüft mit --auswahl gegen diese Kopie.
-AW_W2 = json.load(open(os.path.join(WURZEL, "inhalte", "mathe-profi", "vtest-1", "auswahl.json"), encoding="utf-8"))
-PLAN = json.load(open(os.path.join(WURZEL, "inhalte", "plan", "rollend-einheiten.json"), encoding="utf-8"))["einheiten"]
-for e_ in AW_W2["einheiten"]:       # Welle 2: Vorschlag = eigene Auswahl (nach Urteil 1273 bei zahlen.teilbarkeit geändert)
-    if e_["schluessel"] in WELLE2 and e_["verstehen"] != GEWAEHLT[e_["schluessel"]]:
-        e_["verstehen"] = GEWAEHLT[e_["schluessel"]]
-        e_["begruendung"] = AUSWAHL_GRUND[e_["schluessel"]]
-for s_ in WELLE2:
-    if s_ not in {e["schluessel"] for e in AW_W2["einheiten"]}:
-        AW_W2["einheiten"].append({"runde": "1a", "schluessel": s_, "id": PLAN[s_]["id"], "verstehen": GEWAEHLT[s_], "begruendung": AUSWAHL_GRUND[s_]})
-AW_W2["hinweis"] = "Kopie von inhalte/mathe-profi/vtest-1/auswahl.json, ergänzt um die Einheiten der Welle 2 (geschrieben von vtest-1a/bauen.py; nur für tools/vtest_pruefen.py --auswahl). " + AW_W2["hinweis"]
-os.makedirs(os.path.join(HIER, "auswahl-welle2"), exist_ok=True)
-AW_PFAD = os.path.join(HIER, "auswahl-welle2", "auswahl.json")
-json.dump(AW_W2, open(AW_PFAD, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-r2 = subprocess.run([sys.executable, "-I", os.path.join(WURZEL, "tools", "vtest_pruefen.py"), "--runde", "1a", "--auswahl", AW_PFAD], capture_output=True, text=True, cwd=WURZEL)
+# Welle 2 und Welle 3 stehen in inhalte/mathe-profi/vtest-1/auswahl.json; eine Hilfskopie wird nicht mehr geschrieben (Urteil 1284).
+r2 = subprocess.run([sys.executable, "-I", os.path.join(WURZEL, "tools", "vtest_pruefen.py"), "--runde", "1a"], capture_output=True, text=True, cwd=WURZEL)
 print(r2.stdout[-6000:] + r2.stderr[-800:])
 # Erwartet (Entscheidung des Nutzers: 1 + 2 + 2 je Lernziel): nur die Pool-Meldung „2 sicherung-Aufgaben, Soll 3“ je Lernziel; jede andere Fehlermeldung bricht ab.
 zeilen_ = r2.stdout.splitlines()

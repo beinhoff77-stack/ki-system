@@ -1,0 +1,583 @@
+{
+ "stand": "2026-11-28",
+ "runde": "vtest-1b",
+ "kuerzel": "VT1B",
+ "titel": "zahlen.intervalle",
+ "klasse": {
+  "gym_by": 8,
+  "rs_by": 7,
+  "ib_myp": 4
+ },
+ "themen": [
+  "zahlen.intervalle"
+ ],
+ "hinweis": "Verstehens-Aufgaben für Tests (Pools test, korrektur, sicherung), je Lernziel 1 Test + 2 Korrektur + 2 Sicherung (Einheiten, die noch nicht gekürzt sind: 1 + 3 + 3). Nicht eingespielt. Je Eintrag: thema, lernkarte, pool, typ (Aufgabentyp g), form, stufe, zaehlt, lehrplan, ersetzt_test (nur test), Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md (ohne Tipp h, ohne Toleranz).",
+ "aufgaben": [
+  {
+   "kennung": "VT1B-190",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "schreiben",
+   "pool": "test",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen schreiben eine Angabe als Intervall; hier wird an den ganzen Zahlen sichtbar, ob die Grenzen richtig gesetzt sind, ein Fehler bei ∞ gefunden, rückwärts eine Grenze bestimmt und eine Angabe aus zwei Bedingungen gebildet.",
+   "idee": "angabe_zu_grenzen",
+   "antwortform": "auswahl",
+   "loesung_rechnung": null,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "]12; 48]",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beide Klammern verkehrt herum gesetzt"
+    },
+    {
+     "index": 1,
+     "antwort": "[12; 48]",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "„jünger als 4 Jahre“ so gelesen, als gehöre die 48 dazu"
+    },
+    {
+     "index": 3,
+     "antwort": "[1; 4[",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenzen in Jahren statt in Monaten angegeben"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "schreiben",
+    "t": "schreiben",
+    "p": "test",
+    "s": 2,
+    "g": "darstellung",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Spielgerät ist für Kinder, die mindestens 1 Jahr alt und jünger als 4 Jahre sind. Welches Intervall beschreibt den erlaubten Bereich für das Alter in Monaten?"
+    },
+    "a": [
+     "]12; 48]",
+     "[12; 48]",
+     "[12; 48[",
+     "[1; 4["
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "1 Jahr = 12 Monate, 4 Jahre = 48 Monate. „Mindestens 1 Jahr“: 12 gehört dazu, die Klammer zeigt zur 12 hin. „Jünger als 4 Jahre“: 48 gehört nicht dazu, die Klammer zeigt weg. Das Intervall ist [12; 48[."
+   }
+  },
+  {
+   "kennung": "VT1B-191",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "schreiben",
+   "pool": "korrektur",
+   "typ": "mehrschritt",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen schreiben eine Angabe als Intervall; hier wird an den ganzen Zahlen sichtbar, ob die Grenzen richtig gesetzt sind, ein Fehler bei ∞ gefunden, rückwärts eine Grenze bestimmt und eine Angabe aus zwei Bedingungen gebildet.",
+   "idee": "klammer_bei_unendlich",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "3",
+    "8 - 0 + 1"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Klammer bei der 8 für falsch gehalten; bei „höchstens“ gehört die 8 dazu"
+    },
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Übersetzung in Zeile 1 für falsch gehalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "8 - 0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 8 nicht mitgezählt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 11,
+     "rechnung": "10 - 0 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "alle Zahlen von 0 bis 10 gezählt"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "schreiben",
+    "t": "schreiben",
+    "p": "korrektur",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "luecken",
+    "f": {
+     "text": "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Ina schreibt die Angabe „höchstens 8 °C“ als Intervall. Zeile 1: Höchstens 8 heißt x ≤ 8. Zeile 2: Die 8 gehört dazu, die Klammer zeigt zur 8 hin. Zeile 3: Nach unten gibt es kein Ende, also schreibe ich −∞ mit einer Klammer, die zur −∞ hin zeigt: [−∞; 8]. In welcher Zeile steckt der erste Fehler, und wie viele der ganzen Zahlen 0, 1, 2, …, 10 liegen im richtigen Intervall?",
+     "schablone": "Fehler in Zeile □; Anzahl: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      3,
+      9
+     ]
+    },
+    "c": [
+     "3",
+     "8 - 0 + 1"
+    ],
+    "w": "Zeile 1 und 2 stimmen. In Zeile 3 ist die Klammer bei −∞ falsch: Bei ∞ und −∞ zeigt sie immer nach außen. Richtig ist ]−∞; 8]. Von 0 bis 10 liegen 0, 1, …, 8 darin, das sind 9 Zahlen."
+   }
+  },
+  {
+   "kennung": "VT1B-192",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "schreiben",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen schreiben eine Angabe als Intervall; hier wird an den ganzen Zahlen sichtbar, ob die Grenzen richtig gesetzt sind, ein Fehler bei ∞ gefunden, rückwärts eine Grenze bestimmt und eine Angabe aus zwei Bedingungen gebildet.",
+   "idee": "grenze_rueckwaerts",
+   "antwortform": "zahl",
+   "loesung_rechnung": "8 - 5",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "rechnung": "8 - 5 + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auch die 8 mitgezählt, als zeige die Klammer zu ihr hin"
+    },
+    {
+     "antwort": 2,
+     "rechnung": "8 - 5 - 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die a nicht mitgezählt, als zeige die Klammer von ihr weg"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "schreiben",
+    "t": "schreiben",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Das Intervall [a; 8[ enthält genau 5 ganze Zahlen; a ist eine ganze Zahl. Welche Zahl ist a?"
+    },
+    "o": {
+     "wert": 3
+    },
+    "c": "8 - 5",
+    "w": "Die 8 gehört nicht dazu, die Klammer zeigt weg. Die a gehört dazu. Fünf ganze Zahlen unter 8 sind 7, 6, 5, 4, 3, also a = 3. Probe: [3; 8[ enthält 3, 4, 5, 6, 7."
+   }
+  },
+  {
+   "kennung": "VT1B-193",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "schreiben",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen schreiben eine Angabe als Intervall; hier wird an den ganzen Zahlen sichtbar, ob die Grenzen richtig gesetzt sind, ein Fehler bei ∞ gefunden, rückwärts eine Grenze bestimmt und eine Angabe aus zwei Bedingungen gebildet.",
+   "idee": "zwei_angaben",
+   "antwortform": "zahl",
+   "loesung_rechnung": "1 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "rechnung": "3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auch die 13 mitgezählt, als gehöre die Grenze dazu"
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 8 nicht mitgezählt, als gehöre die Grenze nicht dazu"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "schreiben",
+    "t": "schreiben",
+    "p": "sicherung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Eine Klettergruppe nimmt Kinder auf, die mindestens 8 Jahre alt und jünger als 13 Jahre sind. Schreibe das als Intervall für das Alter in Jahren. Wie viele der Altersangaben 7,5 Jahre, 8 Jahre, 12,5 Jahre, 13 Jahre und 14 Jahre liegen darin?"
+    },
+    "o": {
+     "wert": 2,
+     "einheit": "Angaben"
+    },
+    "c": "1 + 1",
+    "w": "„Mindestens 8“: 8 gehört dazu. „Jünger als 13“: 13 gehört nicht dazu. Das Intervall ist [8; 13[. Darin liegen 8 und 12,5, also 2 der Angaben; 7,5 ist zu jung, 13 und 14 sind zu alt."
+   }
+  },
+  {
+   "kennung": "VT1B-194",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "schreiben",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen schreiben eine Angabe als Intervall; hier wird an den ganzen Zahlen sichtbar, ob die Grenzen richtig gesetzt sind, ein Fehler bei ∞ gefunden, rückwärts eine Grenze bestimmt und eine Angabe aus zwei Bedingungen gebildet.",
+   "idee": "angabe_zaehlen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "4 - (-5) + 1",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "4 - (-5) + 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "bis 5 gezählt, als gehöre die nächste ganze Zahl über 4,5 dazu"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "4 - (-5)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die −5 nicht mitgezählt"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "schreiben",
+    "t": "schreiben",
+    "p": "sicherung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5 und kleiner als 4,5“ beschreibt?"
+    },
+    "o": {
+     "wert": 10,
+     "einheit": "Zahlen"
+    },
+    "c": "4 - (-5) + 1",
+    "w": "„Mindestens −5“: −5 gehört dazu. „Kleiner als 4,5“: 4,5 gehört nicht dazu, die größte ganze Zahl darin ist 4. Intervall [−5; 4,5[. Ganze Zahlen: −5, −4, …, 4, also 10."
+   }
+  },
+  {
+   "kennung": "VT1B-195",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "beurteilen",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen beurteilen eine Aussage über ein Intervall; hier werden Gegenbeispiele gesucht, die keine ganzen Zahlen sind, Unterschiede nur an den Grenzen gezählt und rückwärts der kleinste Anfang bestimmt, für den eine Aussage stimmt.",
+   "idee": "gegenbeispiel_nicht_ganz",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "0",
+    "(9 - 7) / 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 5 als Gegenbeispiel gezählt; sie gehört nicht zu [−2; 5["
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 4 und die 5 gezählt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur ganze Zahlen im Blick und die Aussage für richtig gehalten"
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "rechnung": "2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "über die 5 hinaus weitergezählt; die 5 ist die rechte Grenze von [−2; 5["
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "ersetzt_test": true,
+   "schema": "nein",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "test",
+    "s": 3,
+    "g": "begruenden",
+    "y": "luecken",
+    "f": {
+     "text": "Aussage: „Jede Zahl aus [−2; 5[ liegt auch in ]−3; 4].“ Prüfe die Aussage. Ein Gegenbeispiel ist eine Zahl aus [−2; 5[, die nicht in ]−3; 4] liegt. Wie viele ganze Zahlen sind Gegenbeispiele? Und wie viele Gegenbeispiele gibt es unter den halben Zahlen wie 3/2 oder 7/2 (Brüche mit dem Nenner 2, die keine ganzen Zahlen sind)?",
+     "schablone": "ganze Zahlen: □; halbe Zahlen: □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      0,
+      1
+     ]
+    },
+    "c": [
+     "0",
+     "(9 - 7) / 2"
+    ],
+    "w": "Gegenbeispiele liegen in [−2; 5[, aber nicht in ]−3; 4]. Links ist alles in Ordnung, denn −2 liegt in ]−3; 4]. Rechts fehlen die Zahlen über 4 und unter 5. Die 4 gehört noch zu ]−3; 4], die 5 gehört nicht zu [−2; 5[. Ganze Gegenbeispiele gibt es also keine. Von den halben Zahlen liegt nur 9/2 = 4,5 dort; die nächste, 11/2, ist schon größer als 5. Die Aussage ist also falsch, obwohl keine ganze Zahl sie widerlegt: Ein Intervall enthält nicht nur ganze Zahlen."
+   }
+  },
+  {
+   "kennung": "VT1B-196",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "beurteilen",
+   "pool": "korrektur",
+   "typ": "umkehr",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen beurteilen eine Aussage über ein Intervall; hier werden Gegenbeispiele gesucht, die keine ganzen Zahlen sind, Unterschiede nur an den Grenzen gezählt und rückwärts der kleinste Anfang bestimmt, für den eine Aussage stimmt.",
+   "idee": "kleinster_anfang",
+   "antwortform": "zahl",
+   "loesung_rechnung": "-2 + 1",
+   "fehlbilder": [
+    {
+     "antwort": -2,
+     "rechnung": "-2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grenze −2 mitgezählt, obwohl die Klammer von ihr weg zeigt"
+    },
+    {
+     "antwort": -3,
+     "rechnung": "-3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "noch eine Zahl unter der Grenze genommen"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Die Aussage „Alle ganzen Zahlen von a bis 7 liegen in ]−2; 7]“ ist richtig; a ist eine ganze Zahl, die kleiner als 7 ist. Welches ist die kleinste mögliche Zahl a?"
+    },
+    "o": {
+     "wert": -1
+    },
+    "c": "-2 + 1",
+    "w": "Die Klammer bei −2 zeigt weg: −2 gehört nicht dazu. Die kleinste ganze Zahl in ]−2; 7] ist −1. Also muss a mindestens −1 sein. Mit a = −2 wäre −2 ein Gegenbeispiel."
+   }
+  },
+  {
+   "kennung": "VT1B-197",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "beurteilen",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen beurteilen eine Aussage über ein Intervall; hier werden Gegenbeispiele gesucht, die keine ganzen Zahlen sind, Unterschiede nur an den Grenzen gezählt und rückwärts der kleinste Anfang bestimmt, für den eine Aussage stimmt.",
+   "idee": "unterschied_an_grenzen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "1 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, die beiden Intervalle enthielten dieselben Zahlen"
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur eine der beiden Grenzen beachtet"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "korrektur",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Wie viele ganze Zahlen liegen in [−6; 9], aber nicht in ]−6; 9[?"
+    },
+    "o": {
+     "wert": 2,
+     "einheit": "Zahlen"
+    },
+    "c": "1 + 1",
+    "w": "Die beiden Intervalle unterscheiden sich nur an den Grenzen: −6 und 9 gehören zu [−6; 9], aber nicht zu ]−6; 9[. Das sind 2 ganze Zahlen."
+   }
+  },
+  {
+   "kennung": "VT1B-198",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "beurteilen",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen beurteilen eine Aussage über ein Intervall; hier werden Gegenbeispiele gesucht, die keine ganzen Zahlen sind, Unterschiede nur an den Grenzen gezählt und rückwärts der kleinste Anfang bestimmt, für den eine Aussage stimmt.",
+   "idee": "gegenbeispiel_waehlen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "(0 + 1) / 2",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "rechnung": "0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "eine Grenze genommen; die 0 gehört nicht dazu"
+    },
+    {
+     "antwort": 1,
+     "rechnung": "1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "eine Grenze genommen; die 1 gehört nicht dazu"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "nein",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "sicherung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "zahl",
+    "f": {
+     "text": "Jemand behauptet: „Das Intervall ]0; 1[ enthält keine Zahl, weil zwischen 0 und 1 keine ganze Zahl liegt.“ Widerlege die Behauptung mit einem Gegenbeispiel: Gib die Zahl an, die genau in der Mitte zwischen den beiden Grenzen liegt."
+    },
+    "o": {
+     "wert": 0.5
+    },
+    "c": "(0 + 1) / 2",
+    "w": "Ein Gegenbeispiel ist eine Zahl, die in ]0; 1[ liegt. Die Mitte zwischen 0 und 1 ist 0,5; sie liegt zwischen den Grenzen und gehört dazu. Also ist die Behauptung falsch. 0 und 1 selbst gehören nicht dazu, die Klammern zeigen von ihnen weg. Ein Intervall enthält nicht nur ganze Zahlen."
+   }
+  },
+  {
+   "kennung": "VT1B-199",
+   "thema": "zahlen.intervalle",
+   "lernkarte": "beurteilen",
+   "pool": "sicherung",
+   "typ": "mehrschritt",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 2 Lineare Funktionen (Intervallschreibweise; laut themenliste ohne eigenen Lehrplansatz für das Gymnasium)",
+   "abgrenzung": "Die Übungen beurteilen eine Aussage über ein Intervall; hier werden Gegenbeispiele gesucht, die keine ganzen Zahlen sind, Unterschiede nur an den Grenzen gezählt und rückwärts der kleinste Anfang bestimmt, für den eine Aussage stimmt.",
+   "idee": "ganze_zahlen_zaehlen",
+   "antwortform": "zahl",
+   "loesung_rechnung": "2 - (-7) - 1",
+   "fehlbilder": [
+    {
+     "antwort": 10,
+     "rechnung": "2 - (-7) + 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beide Grenzen mitgezählt"
+    },
+    {
+     "antwort": 9,
+     "rechnung": "2 - (-7)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "eine Grenze mitgezählt"
+    }
+   ],
+   "regel": "id.algebra.gleichung_loesen",
+   "schema": "ja",
+   "aufgabe": {
+    "l": "beurteilen",
+    "t": "beurteilen",
+    "p": "sicherung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind zählt die ganzen Zahlen im Intervall ]−7; 2[. Wie viele sind es?"
+    },
+    "o": {
+     "wert": 8,
+     "einheit": "Zahlen"
+    },
+    "c": "2 - (-7) - 1",
+    "w": "Beide Klammern zeigen nach außen: −7 und 2 gehören nicht dazu. Ganze Zahlen: −6, −5, …, 1, das sind 8."
+   }
+  }
+ ]
+}

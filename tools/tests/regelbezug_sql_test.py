@@ -65,7 +65,7 @@ def teil1():
     assert rc == 0 and out.encode('utf-8') == alt14, 'rollend_sql.py erzeugt für Runde 14 nicht mehr das eingespielte Paket (Regel darf dort nicht stehen)'
     assert 'neue Aufgaben rollend-14: 213 Aufgaben, 0 Regeln, 640 Fehlbilder.' in out
     # Auflage Werkstatt 1177: eine Nur-Lesen-Runde (14) zusammen mit anderen Runden bricht mit klarer Meldung ab (kein gemeinsamer schreibender Block)
-    assert R.FEHLBILD_NUR_LESEN_RUNDEN == (14, 15)   # Runde 15 seit Werkstatt 1209 nach demselben Muster wie Runde 14
+    assert R.FEHLBILD_NUR_LESEN_RUNDEN == (14, 15, 50)   # Runde 15 seit Werkstatt 1209 nach demselben Muster wie Runde 14; 50 = rollend-formeln
     assert R.gemischte_runden((14,)) is None and R.gemischte_runden((13,)) is None and R.gemischte_runden((12, 13)) is None
     assert R.gemischte_runden((13, 14)) and R.gemischte_runden((1, 5, 14)) and R.gemischte_runden((14, 13))
     assert R.gemischte_runden((15,)) is None and R.gemischte_runden((14, 15)) is None
@@ -224,7 +224,7 @@ def nachbau_sql():
     aus, quelle = R.eingespielt()
     werte = []
     for (eid, r), row in sorted(aus.items()):
-        if quelle[(eid, r)] == 'rollend15_einspielen.sql': continue    # Runde 15 ist noch NICHT eingespielt: der Test spielt sie mit dem echten Paket ein (teil2)
+        if quelle[(eid, r)] in ('rollend15_einspielen.sql', 'rollend_formeln_einspielen.sql'): continue    # Runde 15 / rollend-formeln: der Test spielt sie mit dem echten Paket ein (teil2 bzw. rollend_formeln_test.py)
         js = json.dumps(row, ensure_ascii=False)
         werte.append(f"({eid}, $j${js}$j$::jsonb)")
     teile.append('insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antworten, loesung, tipp, loesungsweg, reihenfolge, stufe, typ, form, zaehlt) '

@@ -290,8 +290,90 @@ NEU.update({
     "Schreibe (10⁻²)⁴ und 2⁻³ · 5⁻³": lambda: [next(k for k in range(-20, 21) if F(1, 100) ** 4 == F(10) ** k), next(k for k in range(-20, 21) if F(1, 8) * F(1, 125) == F(10) ** k)],
     "Ein Kind berechnet (2⁻²)³ · 4²": lambda: [1, 1 / (F(1, 4) ** 3 * 16)],
     "Ein Kind schreibt: 3⁻¹ · 3⁻¹ = 3¹ = 3": lambda: [3, 1 / (F(1, 3) * F(1, 3))],
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welchen Wert hat (−2)⁻²": lambda: [4 / (F(-2) * F(-2)), 4 * -(1 / (F(2) * F(2)))],
     "Ein Kind sollte 2⁻⁴ · 2ᵐ vereinfachen": lambda: (lambda m: -4 + m)(next(m for m in range(-20, 21) if -4 * m == 8)),
     "Ein Kind vereinfacht x⁻⁴ · x⁶ : x⁻¹ zu x¹": lambda: F(1, 16) * 64 / F(1, 2),
+})
+
+
+# ── Welle 3 (gleichungen.ungleichungen): Lösungsmengen über ein feines Raster neu bestimmt ──
+_W3R = [F(k, 20) for k in range(-1200, 1201)]
+
+
+def _w3_menge(bed):
+    return [x for x in _W3R if bed(x)]
+
+
+def _w3_ganz(bed, von, bis):
+    return [x for x in range(von, bis + 1) if bed(F(x))]
+
+
+NEU.update({
+    "In der Ungleichung a · x < 12": lambda: [next(a for a in range(-20, 21) if a != 0 and _w3_menge(lambda x: a * x < 12) == _w3_menge(lambda x: x > -4)),
+                                              len(_w3_ganz(lambda x: -3 * x < 12, -6, 6))],
+    "In der Ungleichung −7x ≥ b": lambda: next(F(b, 2) for b in range(-200, 201) if _w3_menge(lambda x: -7 * x >= F(b, 2)) == _w3_menge(lambda x: x <= F(5, 2))),
+    "Ole löst 7 − 2x < 15": lambda: [2, min(_w3_ganz(lambda x: 7 - 2 * x < 15, -30, 30))],
+    "Löse die fünf Ungleichungen 5x > 15": lambda: sum(1 for a, b, op in ((5, 15, ">"), (-5, 15, ">"), (-5, -15, ">"), (-4, 12, "<"), (-7, 14, ">")) if all((x < F(b, a)) == ((a * x > b) if op == ">" else (a * x < b)) for x in _W3R if x != F(b, a))),
+    "Gib die größte ganze Zahl x an, für die −6x + 5 > 29": lambda: max(_w3_ganz(lambda x: -6 * x + 5 > 29, -30, 30)),
+    "Die Lösungsmenge der Ungleichung 3 − 2x < 11": lambda: [min(_w3_menge(lambda x: 3 - 2 * x < 11)) - F(1, 20), min(_w3_ganz(lambda x: 3 - 2 * x < 11, -30, 30))],
+    "In der Ungleichung 5x + c ≥ 2": lambda: next(c for c in range(-60, 61) if _w3_menge(lambda x: 5 * x + c >= 2) == _w3_menge(lambda x: x >= 3)),
+    "Wie viele ganze Zahlen von −12 bis 0": lambda: len(_w3_ganz(lambda x: -3 * x >= 21, -12, 0)),
+    "Für welche Zahl k beschreibt das Intervall ]−∞; 3,5[": lambda: next(k for k in range(-60, 61) if _w3_menge(lambda x: 6 * x < k) == _w3_menge(lambda x: x < F(7, 2))),
+    "Die Lösungsmenge der Ungleichung 2(x − 3)": lambda: min(_w3_ganz(lambda x: 2 * (x - 3) < 5 * x + 9, -30, 30)),
+    "Lea löst 14 − 4x ≥ 2": lambda: [2, len(_w3_ganz(lambda x: 14 - 4 * x >= 2, -5, 5))],
+    "In der Ungleichung 3x + c < 20": lambda: next(c for c in range(-60, 61) if _w3_menge(lambda x: 3 * x + c < 20) == _w3_menge(lambda x: x < 4)),
+    "Für eine Party kauft Ben": lambda: 12 + 7 * 6,
+    "Bestimme die größte ganze Zahl x mit 17 − 3x > 2": lambda: max(_w3_ganz(lambda x: 17 - 3 * x > 2, -30, 30)),
+    "Sam hat die Ungleichung 2x + 3 > 13 falsch gelöst": lambda: next(x for x in range(-20, 21) if x > 4 and not 2 * x + 3 > 13),
+    "Ein Kino-Abo kostet 15 €": lambda: (lambda n: [n, 9 * n - (15 + 4 * n)])(min(n for n in range(0, 60) if 15 + 4 * n < 9 * n)),
+    "Ein Ruderboot trägt höchstens 450 kg": lambda: max(n for n in range(0, 100) if 70 + 25 * n <= 450),
+    "Ein Handwerker berechnet 30 € für die Anfahrt": lambda: min(n for n in range(0, 100) if 30 + 45 * n > 200),
+    "Für ein Schulfest braucht man mindestens 150": lambda: min(n for n in range(0, 100) if 12 * n >= 150),
+    "Ein Paket darf höchstens 20 kg wiegen": lambda: max(x for x in [F(k, 100) for k in range(0, 2001)] if 2 + 25 * x <= 20),
+})
+
+
+# ── Welle 3 (zahlen.intervalle): Zugehörigkeit über eigene Prüffunktion ──
+ER_W3 = "Zur Erinnerung: Eine Zahl gehört zum Intervall, wenn sie zwischen den Grenzen liegt; liegt sie genau auf einer Grenze, entscheidet die Klammer. "
+def _w3_in(x, a, ad, b, bd):
+    return (a is None or (x >= a if ad else x > a)) and (b is None or (x <= b if bd else x < b))
+
+
+NEU.update({
+    ER_W3 + "Ina schreibt die Angabe „höchstens 8 °C“": lambda: [3, sum(1 for k in range(0, 11) if k <= 8)],
+    ER_W3 + "Das Intervall [a; 8[ enthält genau 5": lambda: next(a for a in range(-20, 8) if sum(1 for k in range(a, 8)) == 5),
+    ER_W3 + "Eine Klettergruppe nimmt Kinder auf, die mindestens 8": lambda: sum(1 for x in (F(15, 2), F(8), F(25, 2), F(13), F(14)) if _w3_in(x, 8, True, 13, False)),
+    ER_W3 + "Wie viele ganze Zahlen liegen in dem Intervall, das „mindestens −5": lambda: sum(1 for k in range(-30, 30) if _w3_in(k, -5, True, F(9, 2), False)),
+    "Aussage: „Jede Zahl aus [−2; 5[": lambda: [sum(1 for k in range(-20, 21) if _w3_in(k, -2, True, 5, False) and not _w3_in(k, -3, False, 4, True)),
+                                            sum(1 for z in range(-40, 41) if z % 2 != 0 and _w3_in(F(z, 2), -2, True, 5, False) and not _w3_in(F(z, 2), -3, False, 4, True))],
+    "Die Aussage „Alle ganzen Zahlen von a bis 7": lambda: min(a for a in range(-20, 7) if all(_w3_in(k, -2, False, 7, True) for k in range(a, 8))),
+    "Wie viele ganze Zahlen liegen in [−6; 9], aber nicht": lambda: sum(1 for k in range(-20, 21) if _w3_in(k, -6, True, 9, True) and not _w3_in(k, -6, False, 9, False)),
+    "Jemand behauptet: „Das Intervall ]0; 1[": lambda: (F(0) + 1) / 2 if _w3_in(F(1, 2), 0, False, 1, False) else None,
+    "Ein Kind zählt die ganzen Zahlen im Intervall ]−7; 2[": lambda: sum(1 for k in range(-20, 21) if _w3_in(k, -7, False, 2, False)),
+})
+
+
+# ── Welle 3 (bruch.prozent_grundwert): Prozentketten mit exakten Brüchen, Rückwärtsaufgaben durch Suchen ──
+_P = lambda p: 1 + F(p, 100)
+NEU.update({
+    "Ein Händler erhöht alle Preise um 20 %": lambda: [next(x for x in range(1, 1000) if x * _P(20) - x == 20), 250 * _P(20), 250 * _P(20) - (250 + 20)],
+    "Ein Preis von 350 € wird mit dem Wachstumsfaktor 1,12": lambda: 350 * F("1.12") - 350,
+    "Kai berechnet den Preis eines Rads für 450 €": lambda: [2, 450 * _P(6)],
+    "Ein Sportverein hat 360 Mitglieder": lambda: 400 * _P(12) - 360 * _P(15),
+    "Im neuen Katalog sind alle Helme 25 % teurer": lambda: 64 * _P(25),
+    "Ein Konzertticket ist um 25 % teurer geworden": lambda: (lambda alt: [alt, alt - 60 * _P(-25)])(next(F(a, 4) for a in range(1, 2000) if F(a, 4) * _P(25) == 60)),
+    "Ein Rucksack kostet mit 19 % Mehrwertsteuer 71,40 €": lambda: next(F(a, 100) for a in range(1, 20000) if F(a, 100) * _P(19) == F("71.4")),
+    "Nach 30 % Rabatt zahlt man für eine Jacke 56 €": lambda: next(F(a, 100) for a in range(1, 20000) if F(a, 100) * _P(-30) == 56),
+    "Jan sucht den Nettopreis eines Mantels": lambda: [2, next(F(a, 100) for a in range(1, 30000) if F(a, 100) * _P(19) == F("107.1"))],
+    "Ein Preis sinkt zuerst um 20 %": lambda: [next(p for p in range(0, 101) if _P(-20) * _P(p) == 1), (1 - _P(-20) * _P(20)) * 100],
+    "Ein Preis steigt zweimal nacheinander um 10 %": lambda: (_P(10) * _P(10) - 1) * 100,
+    "Eine Eintrittskarte kostet 36 €": lambda: 36 * _P(25) * _P(-20) - 36,
+    "Zwei Artikel kosten je 300 €": lambda: 300 - 300 * _P(10) * _P(-10),
+    "Tim rechnet für einen Preis von 400 €": lambda: [1, 400 * _P(30) * _P(-30)],
+    "Ein Laden wirbt: „25 % Rabatt": lambda: [(1 - _P(-25) * _P(-20)) * 100, 80 - 80 * _P(-25) * _P(-20)],
+    "Ein Laden wirbt: „Erst 20 % Rabatt": lambda: (1 - _P(-20) * _P(-20)) * 100,
+    "Ein Kind behauptet: „Erhöht man einen Preis um 50 %": lambda: 120 * _P(50) * _P(-50),
+    "Ein Verein hatte 400 Mitglieder": lambda: [2, 400 * _P(10) * _P(-10)],
 })
 
 dateien = sorted(glob.glob(os.path.join(HIER, "*.json")))

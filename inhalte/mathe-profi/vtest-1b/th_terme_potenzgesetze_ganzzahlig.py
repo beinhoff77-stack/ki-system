@@ -150,19 +150,14 @@ neu(T, "fehler_ganz", "korrektur", "umkehr", Z(
      B("-4 + 8", "die 8 als zweiten Exponenten genommen und addiert"),
      B("8 / (-4)", "den Exponenten m der Aufgabe statt k angegeben")]),
     form="umkehren", lp=LP, idee="aufgabe_zurueck", schema=False)
-# Sicherung 1 (Stufe 3): Klammer bei negativer Basis
-neu(T, "fehler_ganz", "sicherung", "begruenden", W(
-    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welche Aussage über (−2)⁻² und −(2⁻²) stimmt?",
-    "(−2)⁻² ist 1/4 und −(2⁻²) ist −1/4, denn bei (−2)⁻² ist −2 die Basis, bei −(2⁻²) kommt das Minus erst nach dem Rechnen davor.",
-    [("(−2)⁻² ist −1/4 und −(2⁻²) ist −1/4, denn in beiden Fällen steht ein Minus vor der 2, und es bleibt beim Kehrbruch erhalten.",
-      "übersehen, dass bei (−2)⁻² die ganze Zahl −2 zweimal mit sich malgenommen wird: (−2) · (−2) = 4, also (−2)⁻² = 1/4"),
-     ("(−2)⁻² ist 1/4 und −(2⁻²) ist 1/4, denn der gerade Exponent macht das Ergebnis in beiden Fällen positiv, mit oder ohne Klammer.",
-      "übersehen, dass bei −(2⁻²) das Minus nicht zur Basis gehört; erst 2⁻² = 1/4, dann das Minus davor: −1/4"),
-     ("(−2)⁻² ist −1/4 und −(2⁻²) ist 1/4, denn bei (−2)⁻² bleibt das Minus der Basis stehen, bei −(2⁻²) heben sich zwei Minus auf.",
-      "das Minus vor der Klammer mit dem Minus im Exponenten verrechnet; der negative Exponent ist kein Vorzeichen, er bedeutet den Kehrbruch")],
+# Sicherung 1 (Stufe 3): Klammer bei negativer Basis – beide Werte als Lücken
+neu(T, "fehler_ganz", "sicherung", "begruenden", L(
+    "Zur Erinnerung: Ein negativer Exponent bedeutet einen Kehrbruch, a⁻ⁿ = 1/aⁿ, z. B. 3⁻² = 1/9. Welchen Wert hat (−2)⁻², und welchen Wert hat −(2⁻²)? Schreibe beide als Bruch mit dem Nenner 4.",
+    "(−2)⁻² = □/4; −(2⁻²) = □/4", [1, -1], ["4 * (-2) ** -2", "4 * -(2 ** -2)"], [4 * F(-2) ** -2, 4 * -(F(2) ** -2)],
     "Bei (−2)⁻² ist die Basis −2: (−2)⁻² = 1/(−2)², und (−2) · (−2) = 4, also 1/4. Bei −(2⁻²) rechnet man erst 2⁻² = 1/4 und setzt dann das Minus davor: −1/4. "
-    "Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch. Man braucht beide Werte, um die richtige Aussage zu finden.",
-    lambda: F(-2) ** -2 == F(1, 4) and -(F(2) ** -2) == F(-1, 4) and F(-2) ** -2 != -(F(2) ** -2), pos=0),
+    "Der negative Exponent macht keine Zahl negativ; er bedeutet den Kehrbruch. Nur das Minus vor der Klammer macht −(2⁻²) negativ.",
+    {0: [(-1, "geglaubt, das Minus der Basis bleibe beim Kehrbruch stehen oder der negative Exponent mache die Zahl negativ; das Quadrat von −2 ist aber positiv", "-1")],
+     1: [(1, "geglaubt, der gerade Exponent mache auch −(2⁻²) positiv; das Minus steht aber vor der Klammer und kommt erst nach dem Rechnen dazu", "1")]}),
     lp=LP, idee="klammer_negative_basis", schema=False)
 # Sicherung 2 (Stufe 2): Zahlenprobe zeigt den Fehler beim Teilen durch eine Potenz mit negativem Exponenten
 neu(T, "fehler_ganz", "sicherung", "darstellung", Z(

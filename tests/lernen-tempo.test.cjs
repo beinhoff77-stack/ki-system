@@ -10,13 +10,14 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 let browser, server, origin;
 // Release-Nachstellung für den Service-Worker-Test: 'alt' = Dateien wie im Repo, 'neu' = alle ?v=0.96.0 → ?v=9.9.9, Cache-Name neu, lernen.js mit Marke
-let release = 'alt'; const abrufe = [];
+let release = 'alt'; const abrufe = []; let flaggenFehler = null; // App-13: null | 429 | 503 | 'abbruch' für karte/flaggen/
 const VERSION = (fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/lernen\.js\?v=([\w.-]+)/) || [])[1];
 const CACHE_NR = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/CACHE_PREFIX \+ '(v\d+)'/) || [])[1];
 before(async () => {
   server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://localhost'); const name = u.pathname;
     abrufe.push(name + u.search);
+    if (flaggenFehler && name.startsWith('/karte/flaggen/')) { if (flaggenFehler === 'abbruch') { req.socket.destroy(); return; } res.writeHead(flaggenFehler, { 'Content-Type': 'text/plain' }); res.end('Too Many Requests'); return; }
     const file = path.join(root, name.endsWith('/') ? name + 'index.html' : name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
@@ -243,17 +244,68 @@ test('TEMPO sw.js im Browser: Hülle beim Neuladen aus dem Cache; ein neues Rele
   assert.equal(zaehle('/lernen.js?v=9.9.9'), n, 'lernen/: aus dem Cache der neuen Hülle');
   assert.deepEqual(errors, []);
 });
-test('1199/2: erschöpftes Wiederholungsbudget – überholte Antwort wird verworfen, nie ausgeliefert; Lehrer-Vorab nur mit Stand beim Abruf', async (t) => {
+test('1199/2 (App-10, Urteil 1280/3): erschöpftes Wiederholungsbudget – überholte Antworten werden nie ausgeliefert; am Ende kommt der FRISCHE Stand (nach allen Buchungen), nicht „verworfen“; Lehrer-Vorab nur mit Stand beim Abruf', async (t) => {
   const { page, srv } = await seite(t, { ms: 30 });
   srv.msJe.schule_konto = 300;
   const r = await page.evaluate(async () => {
     const p = lernCall('schule_konto', { lernender_id: 1 }).then((x) => 'stand ' + x.stand, (e) => (e.veraltet ? 'verworfen' : e.message));
     for (let i = 0; i < 4; i++) { await new Promise((ok) => setTimeout(ok, 150)); await lernCall('schule_uebung_pruefen', { lernender_id: 1, aufgabe_id: 9, antwort: { wert: i } }); }
     return p; });
-  assert.equal(r, 'verworfen');
+  // vorher (0.97.0/0.97.1): 'verworfen' – das Konto wurde zu null bzw. „nicht geladen“, obwohl der Server längst ruhig war
+  assert.equal(r, 'stand ' + srv.stand, 'frischer Stand nach der letzten Buchung');
   // Ohne Stand beim Abruf hinterlegt lernVorabSetzen nichts
   const n = await page.evaluate(() => { lernVorabSetzen('schule_wiederholung', { lernender_id: 7 }, Promise.resolve({ x: 1 })); return lernSpeicher.has(lernSpeicherSchl('schule_wiederholung', { lernender_id: 7 })); });
   assert.equal(n, false);
+});
+// App-10 (Urteil 1280/3): deterministisch, nur erfolgreiche Netzantworten – nach Kindwechsel 3 → 2 wird vor JEDER Konto-Antwort für Kind 2 vergessen.
+// 0.97.0: nach drei Abrufen still konto = null; 0.97.1: nach zweimal drei Abrufen „Stand konnte nicht geladen werden“. Jetzt: frischer Stand.
+test('App-10 (Urteil 1280/3): Vergessen vor jeder Konto-Antwort nach Kindwechsel 3 → 2 – lernCall liefert am Ende den frischen Stand; läuft dabei eine Buchung, wird die überholte Antwort weiter verworfen', async (t) => {
+  const { page, srv } = await seite(t, { ms: 40 });
+  await page.evaluate(() => { const o = window.lernCallNetz; window.__vergiss = true; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto' && window.__vergiss) lernVergessen(d?.lernender_id); return w; }; });
+  const r = await page.evaluate(async () => { await lernCall('schule_konto', { lernender_id: 3 }).catch(() => null);
+    const x = await lernCall('schule_konto', { lernender_id: 2 }).then((k) => 'stand ' + k.stand, (e) => (e.veraltet ? 'verworfen' : e.message)); return x; });
+  assert.equal(r, 'stand ' + srv.stand, 'kein Aufgeben nach N Versuchen');
+  // läuft während des letzten Versuchs eine Buchung, ist die Antwort wirklich älter → verworfen (nie ausgeliefert)
+  srv.msJe.schule_konto = 250;
+  const r2 = await page.evaluate(async () => { const p = lernCall('schule_konto', { lernender_id: 2 }).then((k) => 'stand ' + k.stand, (e) => (e.veraltet ? 'verworfen' : e.message));
+    for (let i = 0; i < 8; i++) { await new Promise((ok) => setTimeout(ok, 120)); await lernCall('schule_uebung_pruefen', { lernender_id: 2, aufgabe_id: 9, antwort: { wert: i } }); }
+    return p; });
+  assert.ok(r2 === 'verworfen' || r2 === 'stand ' + srv.stand, `nie eine überholte Antwort: ${r2} (Server ${srv.stand})`);
+  assert.equal(await page.evaluate(() => typeof lernKindGen), 'undefined', 'toter Zähler entfernt');
+});
+// App-11 (Urteil 1283/2): letzter Versuch wartet nur auf Schreibaktionen DESSELBEN Kindes, zeitlich begrenzt; keine Buchung doppelt
+test('App-11 (Urteil 1283/2): fremde offene Buchung (Kind 3) hält den letzten Konto-Versuch für Kind 2 nicht auf; eigene hängende Buchung → zeitlich begrenzt „veraltet“ (wiederholbar), Buchung nie doppelt gesendet', async (t) => {
+  const { page, srv, zahl } = await seite(t, { ms: 40 });
+  srv.msJe.schule_plan_setzen = 15000;
+  await page.evaluate(() => { const o = window.lernCallNetz; window.__vergiss = 0; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto' && window.__vergiss > 0) { window.__vergiss--; lernVergessen(d?.lernender_id); } return w; }; });
+  const r = await page.evaluate(async () => { lernCall('schule_plan_setzen', { lernender_id: 3, x: 1 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 50));
+    window.__vergiss = 3; const t0 = performance.now(); const x = await lernCall('schule_konto', { lernender_id: 2 }).then((k) => 'stand ' + k.stand, (e) => (e.veraltet ? 'verworfen' : e.message));
+    return { x, ms: performance.now() - t0 }; });
+  assert.equal(r.x, 'stand ' + srv.stand); assert.ok(r.ms < 3000, `nicht auf die fremde Buchung gewartet (${Math.round(r.ms)} ms)`);
+  // eigene hängende Buchung für Kind 2: Ausgang nach LERN_WARTE_MS (hier 400 ms), Buchung läuft weiter und wird nicht erneut gesendet
+  const r2 = await page.evaluate(async () => { LERN_WARTE_MS = 400; lernCall('schule_plan_setzen', { lernender_id: 2, x: 2 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 50));
+    window.__vergiss = 3; const t0 = performance.now(); const x = await lernCall('schule_konto', { lernender_id: 2 }).then((k) => 'stand ' + k.stand, (e) => (e.veraltet ? 'verworfen' : e.message));
+    return { x, ms: performance.now() - t0 }; });
+  assert.equal(r2.x, 'verworfen'); assert.ok(r2.ms < 3000, `begrenzt (${Math.round(r2.ms)} ms)`);
+  assert.equal(zahl('schule_plan_setzen'), 2, 'je Buchung genau ein POST');
+});
+// App-11 (Urteil 1283/3): Sitzung über alle Wiederholungen gebunden
+test('App-11 (Urteil 1283/3): Konto-Lesung unter Sitzung A, Wechsel auf B während der Wiederholungen → der Aufruf endet, liefert nie eine Antwort unter B', async (t) => {
+  const { page, netz } = await seite(t, { ms: 60 });
+  const r = await page.evaluate(async () => { const o = window.lernCallNetz; let n = 0;
+    window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto') { n++; lernVergessen(d?.lernender_id); if (n === 2) store.token = 'sitzung-b-zum-test'; } return w; };
+    return lernCall('schule_konto', { lernender_id: 1 }).then((k) => 'geliefert ' + k.nr, (e) => 'beendet: ' + e.message); });
+  assert.match(r, /^beendet/, r);
+});
+// App-11 (Urteil 1283/4): abgelöste laufende Lesung (Kindwechsel) an der Schreibgeneration ihres Kindes geprüft
+test('App-11 (Urteil 1283/4): Konto Kind 2 (Stand 0) läuft, Kind 3 lesen (Eintrag fliegt aus der Map), Buchung für Kind 2 → die alte Antwort wird nicht ausgeliefert, der Aufrufer bekommt den frischen Stand', async (t) => {
+  const { page, srv } = await seite(t, { ms: 40 });
+  srv.msJe.schule_konto = 500;
+  const r = await page.evaluate(async () => { const p = lernCall('schule_konto', { lernender_id: 2 }).then((k) => k.stand, (e) => 'fehler ' + e.message);
+    await new Promise((ok) => setTimeout(ok, 50)); lernCall('schule_konto', { lernender_id: 3 }).catch(() => null);
+    await new Promise((ok) => setTimeout(ok, 50)); await lernCall('schule_uebung_pruefen', { lernender_id: 2, aufgabe_id: 9, antwort: { wert: 1 } });
+    return p; });
+  assert.equal(r, srv.stand, 'frischer Stand nach der Buchung, nicht 0'); assert.ok(srv.stand >= 1);
 });
 test('1199/4: laufende Abfrage an das Kind gebunden (A → B → A holt für A frisch); gleiche Schreibaktion doppelt = ein POST', async (t) => {
   const { page, zahlKind, zahl } = await seite(t, { ms: 300 });
@@ -286,4 +338,29 @@ test('Urteil 1220 B3: laufende Schreibaktion an den Zugang gebunden – gleicher
     await Promise.allSettled([a, b, c]); return { schl, schl2 }; });
   assert.equal(r.schl.length, 1); assert.ok(r.schl[0].startsWith('synthetic-test-session#'), r.schl[0]);
   assert.equal(r.schl2.length, 2, 'anderer Zugang: eigener Eintrag'); assert.equal(zahl('schule_einloesen'), 2, 'gleicher Zugang ein POST, anderer Zugang ein eigener');
+});
+
+// App-13 (Befund vom iPhone: Flaggen nach Zoomen als „?“): Flaggen über den Service Worker – einmal geladen, bleiben sie sichtbar, auch wenn das Netz danach
+// 429/503 liefert oder abbricht; eine nie geladene Flagge zeigt bei Fehlschlag einen Platzhalter statt eines kaputten Bildes
+test('App-13: Flaggen – Cache zuerst im Service Worker; nach erstem Laden bei 429/503/Abbruch weiter sichtbar; nie geladene Flagge bei Fehler → Platzhalter, beim nächsten Zeichnen neuer Versuch', async (t) => {
+  flaggenFehler = null;
+  const context = await browser.newContext({ serviceWorkers: 'allow' });
+  t.after(async () => { flaggenFehler = null; await context.close(); });
+  await context.route('https://cdnjs.cloudflare.com/**', (r) => r.abort());
+  const page = await context.newPage();
+  await page.goto(origin + '/'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller && typeof lernRkFlagge === 'function');
+  const bild = (iso) => page.evaluate((iso) => new Promise((ok) => { const i = document.createElement('img'); i.src = lernRkFlagge(iso); document.body.append(i);
+    const fertig = () => setTimeout(() => ok({ breite: i.naturalWidth, src: i.getAttribute('src').slice(0, 20), fehlt: i.dataset.flaggeFehlt || null }), 50);
+    i.addEventListener('load', fertig); i.addEventListener('error', fertig); }), iso);
+  assert.ok((await bild('de')).breite > 0, 'erstes Laden');
+  const n0 = abrufe.filter((a) => a.startsWith('/karte/flaggen/de.svg')).length;
+  for (const f of [429, 503, 'abbruch']) {
+    flaggenFehler = f;
+    const r = await bild('de'); assert.ok(r.breite > 0 && !r.fehlt, `${f}: Flagge bleibt sichtbar ${JSON.stringify(r)}`);
+    const st = await page.evaluate(() => fetch(lernRkFlagge('de')).then((x) => x.status, () => 'fehler')); assert.equal(st, 200, `${f}: Antwort aus dem Cache`);
+  }
+  assert.equal(abrufe.filter((a) => a.startsWith('/karte/flaggen/de.svg')).length, n0, 'geladene Flagge wird nicht erneut beim Server angefragt');
+  // nie geladen + Fehler → Platzhalter (kein kaputtes Bild); Netz wieder da → nächstes Bild lädt
+  flaggenFehler = 429; const p = await bild('fr'); assert.equal(p.fehlt, 'fr.svg'); assert.match(p.src, /^data:image\/svg/);
+  flaggenFehler = null; assert.ok((await bild('fr')).breite > 0, 'neuer Versuch beim nächsten Zeichnen');
 });

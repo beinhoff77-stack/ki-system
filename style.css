@@ -5655,6 +5655,8 @@ header.top .lw-schlank .btn.lern-start { min-height: 44px; }
 @media (prefers-reduced-motion: no-preference) { .rk-puls { animation: rkPuls 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; } @keyframes rkPuls { from { transform: scale(.6); opacity: .6; } to { transform: scale(2.2); opacity: 0; } } }
 .rk-hier { fill: var(--dranR); stroke: #fff; stroke-width: 2; }
 .rk-station { stroke: #fff; stroke-width: 1.5; } .rk-station-gesch { fill: #1D6E8C; } .rk-station-frei { fill: #4BE3A6; } .rk-station-zu { fill: #9AA19D; }
+.rk-station-unbekannt { fill: none; stroke: #9AA19D; stroke-dasharray: 2 2; } /* App-10: Stand nicht geladen – weder geschafft noch gesperrt */
+.lr-ex-unbekannt .lr-ex-name { color: var(--lr-leise); } .lr-ex-unbekannt .lr-ex-luecke { border-style: dashed; opacity: .7; }
 .rk-stadt { stroke: #fff; stroke-width: 2; filter: drop-shadow(0 1px 2px #0004); }
 .rk-st-offen { fill: #fff; stroke: #33413C; stroke-width: 1.6; } .rk-st-begonnen { fill: #E6F0FB; stroke: var(--dranR); stroke-width: 1.6; } .rk-st-gelandet, .rk-st-sicher { fill: var(--geschR); } .rk-st-wieder_offen { fill: #C8642B; } .rk-st-gold { fill: var(--goldR); } .rk-st-hier { fill: var(--dranR); }
 .rk-st-kuer { fill: #fff; stroke: #9AA19D; stroke-dasharray: 3 2; stroke-width: 1.6; }

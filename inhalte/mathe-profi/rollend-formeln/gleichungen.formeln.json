@@ -1,0 +1,2146 @@
+{
+ "stand": "2026-11-30",
+ "runde": "rollend-formeln",
+ "kuerzel": "RFO",
+ "flug": "rfo-gleichungen.formeln",
+ "titel": "gleichungen.formeln",
+ "fuer": "Klasse 8",
+ "klasse": 8,
+ "themen": [
+  "gleichungen.formeln"
+ ],
+ "themen_datei_im_bestand": "gleichungen.formeln",
+ "hinweis": "Aufgaben auf Vorrat in neuer Form (Feld form: lueckenweg, fehler_detektiv, verfahren_waehlen, zwei_wege, umkehren, bruecke, anwenden), Auftrag Vorrat neue Formen. Nicht eingespielt. Je Eintrag: thema (Einheit), lernkarte, typ (Name wie in tools/rollend_sql.py), form, zaehlt (ja/nein), Regel-Kennung, Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md.",
+ "aufgaben": [
+  {
+   "kennung": "RFO-V001",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 1,
+   "typ": "Lückenweg",
+   "form": "lueckenweg",
+   "antwortform": "luecken",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 112,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "dieselbe Rechnung wie in der Formel gemacht: 28 · 4 statt 28 : 4"
+    },
+    {
+     "luecke": 1,
+     "antwort": 24,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal mit minus rückgängig gemacht: 28 − 4"
+    },
+    {
+     "luecke": 2,
+     "antwort": 56,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das doppelte Geld als Menge genommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "zur Menge 2 addiert statt sie zu verdoppeln"
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "luecken",
+    "f": {
+     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Kirschen kosten 4 € für 1 kg. In P = k · m wird m mit k malgenommen; die Umkehrrechnung ist: durch k teilen. Für 28 € bekommst du m = 28 : 4 = ① kg. Für doppelt so viel Geld bekommst du ② kg.",
+     "schablone": "① = □; ② = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      7,
+      14
+     ]
+    },
+    "c": [
+     "28 / 4",
+     "2 * (28 / 4)"
+    ],
+    "h": "Mal wird durch Geteilt rückgängig gemacht. Doppelt so viel Geld bei gleichem Preis heißt doppelt so viel Menge.",
+    "w": "m = P : k = 28 : 4 = 7 kg. Für 56 € bekommt man 56 : 4 = 14 kg, also doppelt so viel. Probe: 4 · 7 = 28."
+   }
+  },
+  {
+   "kennung": "RFO-V002",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 56.25,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "dieselbe Rechnung wie in der Formel gemacht: 22,5 · 2,5"
+    },
+    {
+     "antwort": 20,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal mit minus rückgängig gemacht"
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Heft kostet 2,50 €. Für n Hefte zahlt man P = 2,5 · n Euro. Ida zahlt 22,50 €. Wie viele Hefte kauft sie?"
+    },
+    "o": {
+     "wert": 9,
+     "einheit": "Hefte"
+    },
+    "c": "22.5 / 2.5",
+    "h": "n wird mit 2,5 malgenommen. Welche Rechnung macht das rückgängig?",
+    "w": "n = P : 2,5 = 22,50 : 2,50 = 9 Hefte. Probe: 2,50 · 9 = 22,50."
+   }
+  },
+  {
+   "kennung": "RFO-V003",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 1.62,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "dieselbe Rechnung wie in der Formel gemacht"
+    },
+    {
+     "antwort": 3.15,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal mit minus rückgängig gemacht"
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Tischlerin sägt ein 3,6 m langes Brett in gleich lange Stücke von je 0,45 m, ohne Rest. Für die Brettlänge gilt L = n · s: L ist die Länge des Bretts, n die Zahl der Stücke, s die Länge eines Stücks. Wie viele Stücke bekommt sie?"
+    },
+    "o": {
+     "wert": 8,
+     "einheit": "Stücke"
+    },
+    "c": "3.6 / 0.45",
+    "h": "Stelle L = n · s nach n um. n wird mit s malgenommen.",
+    "w": "n = L : s = 3,6 : 0,45 = 360 : 45 = 8 Stücke. Probe: 8 · 0,45 = 3,6."
+   }
+  },
+  {
+   "kennung": "RFO-V004",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 2,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 69,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "dieselbe Rechnung wie in der Formel gemacht: plus statt minus"
+    },
+    {
+     "antwort": -13,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "in der falschen Reihenfolge abgezogen"
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Für das Alter einer Mutter und ihrer Tochter gilt M = T + 28: M ist das Alter der Mutter, T das Alter der Tochter, beide in Jahren. Die Mutter ist 41 Jahre alt. Wie alt ist die Tochter?"
+    },
+    "o": {
+     "wert": 13,
+     "einheit": "Jahre"
+    },
+    "c": "41 - 28",
+    "h": "Zu T wird 28 addiert. Welche Rechnung macht das rückgängig?",
+    "w": "T = M − 28 = 41 − 28 = 13 Jahre. Probe: 13 + 28 = 41."
+   }
+  },
+  {
+   "kennung": "RFO-V005",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "y = x : 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "hier wird x durch 5 geteilt; rückgängig macht man das mit mal 5"
+    },
+    {
+     "index": 1,
+     "antwort": "y = x + 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "hier wird 5 addiert; rückgängig macht man das mit minus 5"
+    },
+    {
+     "index": 3,
+     "antwort": "y = x − 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "hier wird 5 abgezogen; rückgängig macht man das mit plus 5"
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Bei welcher Formel teilt man beim Umstellen nach x durch 5?"
+    },
+    "a": [
+     "y = x : 5",
+     "y = x + 5",
+     "y = 5 · x",
+     "y = x − 5"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Überlege bei jeder Formel, was mit x gerechnet wird.",
+    "w": "Die Umkehrrechnung von „mal 5“ ist „durch 5 teilen“. Nur in y = 5 · x wird x mit 5 malgenommen: x = y : 5. Bei y = x : 5 ist x = 5 · y, bei y = x + 5 ist x = y − 5, bei y = x − 5 ist x = y + 5."
+   }
+  },
+  {
+   "kennung": "RFO-V006",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 2,
+   "typ": "Zwei Wege vergleichen",
+   "form": "zwei_wege",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 432,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "dieselbe Rechnung wie in der Formel gemacht"
+    },
+    {
+     "antwort": 66,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal mit minus rückgängig gemacht"
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "In eine Packung passen 6 Eier. Für G Eier in n vollen Packungen gilt G = 6 · n. Lina stellt zuerst nach n um und rechnet dann. Max setzt G = 72 ein und überlegt, welche Zahl mal 6 die 72 ergibt. Wie viele Packungen braucht man für 72 Eier?"
+    },
+    "o": {
+     "wert": 12,
+     "einheit": "Packungen"
+    },
+    "c": "72 / 6",
+    "h": "Beide Wege führen zur selben Zahl: n = G : 6 oder 6 · ? = 72.",
+    "w": "Lina: n = G : 6 = 72 : 6 = 12. Max: 6 · 12 = 72, also n = 12. Beide Wege ergeben 12 Packungen."
+   }
+  },
+  {
+   "kennung": "RFO-V007",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 3,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 23.4,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "aus „minus P“ einfach „plus“ gemacht: P = B + W"
+    },
+    {
+     "antwort": -16.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "in der falschen Reihenfolge abgezogen"
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Für das Wechselgeld gilt W = B − P: W ist das Wechselgeld, B der bezahlte Betrag, P der Preis, alles in €. Tom bezahlt mit einem 20-€-Schein und bekommt 3,40 € zurück. Wie teuer war sein Einkauf?"
+    },
+    "o": {
+     "wert": 16.6,
+     "einheit": "€"
+    },
+    "c": "20 - 3.4",
+    "h": "P wird von B abgezogen. Überlege: Was muss man von 20 € abziehen, damit 3,40 € übrig bleiben?",
+    "w": "Gesucht ist P. Von 20 € wurde P abgezogen, übrig sind 3,40 €. Also P = B − W = 20 − 3,40 = 16,60 €. Probe: 20 − 16,60 = 3,40. Aus „− P“ wird hier nicht einfach „+“."
+   }
+  },
+  {
+   "kennung": "RFO-V008",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Eli stellt die Formel nach k um und setzt dann P = 12 und m = 3 ein: Zeile 1: P = k · m Zeile 2: k = P · m Zeile 3: k = 12 · 3 = 36 In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Mach mit Elis Ergebnis die Probe in der Formel P = k · m.",
+    "w": "Zeile 1 ist die Formel selbst. In Zeile 2 hat Eli dieselbe Rechnung noch einmal gemacht, statt „mal m“ rückgängig zu machen. Richtig ist k = P : m, mit den Zahlen k = 12 : 3 = 4 € für 1 kg. Zeile 3 rechnet mit der falschen Formel richtig weiter."
+   }
+  },
+  {
+   "kennung": "RFO-V009",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "stufe": 1,
+   "typ": "Lückenweg",
+   "form": "lueckenweg",
+   "antwortform": "luecken",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 22,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "die Grundgebühr addiert statt abgezogen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 32,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "mit 2 malgenommen statt geteilt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 16,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nach dem Abziehen nicht durch 2 geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Taxi kostet 3 € Grundgebühr und 2 € für jeden Kilometer: K = 3 + 2 · s (K in €, s in km). Du hast 19 € bezahlt. Gehe rückwärts vor. Zuerst die Grundgebühr abziehen: 19 − 3 = ①. Dann durch 2 teilen: s = ② km.",
+     "schablone": "① = □; ② = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      16,
+      8
+     ]
+    },
+    "c": [
+     "19 - 3",
+     "(19 - 3) / 2"
+    ],
+    "h": "Was zuletzt dazukam, kommt zuerst weg: erst die Grundgebühr, dann das „mal 2“.",
+    "w": "19 − 3 = 16, dann 16 : 2 = 8 km. Probe: 3 + 2 · 8 = 19."
+   }
+  },
+  {
+   "kennung": "RFO-V010",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 7220,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "nach dem Abziehen mit 38 malgenommen statt geteilt"
+    },
+    {
+     "antwort": 190,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nach dem Abziehen nicht durch 38 geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Für einen Handwerker gilt K = 45 + 38 · t: K sind die Kosten in €, 45 € kostet die Anfahrt, t ist die Arbeitszeit in Stunden. Die Rechnung beträgt 235 €. Wie viele Stunden hat er gearbeitet?"
+    },
+    "o": {
+     "wert": 5,
+     "einheit": "h"
+    },
+    "c": "(235 - 45) / 38",
+    "h": "Erst die Anfahrt abziehen, dann durch den Preis je Stunde teilen.",
+    "w": "235 − 45 = 190, dann 190 : 38 = 5 Stunden. Probe: 45 + 38 · 5 = 235."
+   }
+  },
+  {
+   "kennung": "RFO-V011",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 11.2,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Aufnahmegebühr vergessen"
+    },
+    {
+     "antwort": 12.4,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "die Aufnahmegebühr addiert statt abgezogen"
+    },
+    {
+     "antwort": -18.8,
+     "fehlbild": "fb.gegenrechnung.reihenfolge_nicht_umgekehrt",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "erst geteilt, dann abgezogen"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "uebung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "In einem Fitnessstudio zahlt man einmal 30 € Aufnahmegebühr und dann 25 € für jeden Monat. Für die Kosten nach n Monaten gilt K = 30 + 25 · n (K in €). Lea hat bisher 280 € bezahlt. Wie viele Monate ist sie schon Mitglied?"
+    },
+    "o": {
+     "wert": 10,
+     "einheit": "Monate"
+    },
+    "c": "(280 - 30) / 25",
+    "h": "Gehe rückwärts: Was kam zuletzt dazu?",
+    "w": "280 − 30 = 250, dann 250 : 25 = 10 Monate. Probe: 30 + 25 · 10 = 280."
+   }
+  },
+  {
+   "kennung": "RFO-V012",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "stufe": 2,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 19,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die ganze Höhe statt des Zuwachses durch 1,5 geteilt"
+    },
+    {
+     "antwort": 27,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "die Anfangshöhe addiert statt abgezogen"
+    },
+    {
+     "antwort": 16.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nach dem Abziehen nicht durch 1,5 geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "uebung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Pflanze ist 12 cm hoch und wächst jede Woche gleichmäßig 1,5 cm. Für ihre Höhe gilt H = 12 + 1,5 · t: H in cm, t in Wochen. Nach wie vielen Wochen ist die Pflanze 28,5 cm hoch?"
+    },
+    "o": {
+     "wert": 11,
+     "einheit": "Wochen"
+    },
+    "c": "(28.5 - 12) / 1.5",
+    "h": "Wie viel ist die Pflanze gewachsen? Und wie oft passt das Wachstum einer Woche hinein?",
+    "w": "Gewachsen ist sie 28,5 − 12 = 16,5 cm. 16,5 : 1,5 = 11 Wochen. Umgestellt: t = (H − 12) : 1,5. Probe: 12 + 1,5 · 11 = 28,5."
+   }
+  },
+  {
+   "kennung": "RFO-V013",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "30 : 2,5 − 5",
+     "fehlbild": "fb.gegenrechnung.reihenfolge_nicht_umgekehrt",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "die Schritte in derselben statt in umgekehrter Reihenfolge zurückgenommen; das ergibt 7 statt 10"
+    },
+    {
+     "index": 2,
+     "antwort": "(30 + 5) · 2,5",
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "dieselben Rechnungen wie in der Formel gemacht statt der Umkehrrechnungen"
+    },
+    {
+     "index": 3,
+     "antwort": "30 · 2,5 − 5",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal statt geteilt gerechnet"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Für ein Taxi gilt K = 5 + 2,5 · s (K in €, s in km). Can hat für eine Fahrt 30 € bezahlt. Mit welcher Rechnung bekommt er die gefahrene Strecke?"
+    },
+    "a": [
+     "(30 − 5) : 2,5",
+     "30 : 2,5 − 5",
+     "(30 + 5) · 2,5",
+     "30 · 2,5 − 5"
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Was wurde in der Formel zuletzt gerechnet?",
+    "w": "In K = 5 + 2,5 · s wird s zuerst mit 2,5 malgenommen, zuletzt kommen 5 € dazu. Rückwärts: erst 5 abziehen, dann durch 2,5 teilen: (30 − 5) : 2,5 = 10 km. Probe: 5 + 2,5 · 10 = 30. Die anderen Rechnungen ergeben 7, 87,5 und 70."
+   }
+  },
+  {
+   "kennung": "RFO-V014",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "stufe": 2,
+   "typ": "Brücke",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 3.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Kosten des ersten Auftrags für die Grundgebühr gehalten"
+    },
+    {
+     "antwort": 0.2,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Preis je Seite statt der Grundgebühr angegeben"
+    },
+    {
+     "antwort": 0.35,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Kosten einfach durch die Seitenzahl geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "In einem Kopierladen gilt K = G + p · n: K sind die Kosten in €, G eine Grundgebühr, p der Preis je Seite und n die Zahl der Seiten. Die Tabelle zeigt drei Aufträge. Wie hoch ist die Grundgebühr G?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Seiten n",
+       "Kosten K"
+      ],
+      "zeilen": [
+       [
+        "10",
+        "3,50 €"
+       ],
+       [
+        "20",
+        "5,50 €"
+       ],
+       [
+        "30",
+        "7,50 €"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 1.5,
+     "einheit": "€"
+    },
+    "c": "3.5 - 10 * (5.5 - 3.5) / (20 - 10)",
+    "h": "Von 10 auf 20 Seiten steigen die Kosten um wie viel? Daraus folgt der Preis je Seite.",
+    "w": "Von 10 auf 20 Seiten steigen die Kosten um 2 €, also p = 2 : 10 = 0,20 € je Seite. 10 Seiten kosten 2 €; dazu kommt G: 3,50 − 2 = 1,50 €. Probe mit 30 Seiten: 1,50 + 6 = 7,50."
+   }
+  },
+  {
+   "kennung": "RFO-V015",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "stufe": 3,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "luecken",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 17,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Preis für einen Kilometer abgezogen statt den für alle 7 km"
+    },
+    {
+     "luecke": 1,
+     "antwort": 12,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 7 km statt der Kosten für 7 km abgezogen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 24,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nach dem Abziehen der Grundgebühr nicht durch 2 geteilt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 17,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "die Grundgebühr addiert statt abgezogen"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Taxi kostet 2 € für jeden Kilometer und dazu eine Grundgebühr G, also K = G + 2 · s (K in €, s in km). Eine Fahrt über 7 km kostete 19 €. Wie hoch ist die Grundgebühr? Und wie weit kommt man mit diesem Taxi für 29 €?",
+     "schablone": "G = □ €; Strecke für 29 €: □ km",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      5,
+      12
+     ]
+    },
+    "c": [
+     "19 - 2 * 7",
+     "(29 - (19 - 2 * 7)) / 2"
+    ],
+    "h": "Für die Grundgebühr stellst du die Formel nach G um. Für die Strecke gehst du danach rückwärts vor.",
+    "w": "Nach G umgestellt: G = K − 2 · s = 19 − 14 = 5 €. Für 29 €: erst die Grundgebühr abziehen, 29 − 5 = 24, dann durch 2 teilen: s = 12 km. Probe: 5 + 2 · 12 = 29."
+   }
+  },
+  {
+   "kennung": "RFO-V016",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "zwei_schritte",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "zwei_schritte",
+    "t": "zwei_schritte",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Für ein Taxi gilt K = 6 + 3 · s (K in €, s in km). Jule hat 33 € bezahlt, stellt nach s um und setzt K = 33 ein: Zeile 1: s = 33 : 3 − 6 Zeile 2: s = 11 − 6 Zeile 3: s = 5 In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Mach mit Jules Ergebnis die Probe in der Formel.",
+    "w": "Probe: 6 + 3 · 5 = 21, nicht 33. Schon Zeile 1 ist falsch: Die Grundgebühr wurde in der Formel zuletzt addiert, also muss sie zuerst abgezogen werden: s = (33 − 6) : 3. Wer zuerst durch 3 teilt, muss auch die 6 durch 3 teilen: 33 : 3 − 6 : 3 = 11 − 2 = 9. Richtig sind also 9 km. Probe: 6 + 3 · 9 = 33. Zeile 2 und 3 rechnen mit dem Fehler richtig weiter."
+   }
+  },
+  {
+   "kennung": "RFO-V017",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 1,
+   "typ": "Lückenweg",
+   "form": "lueckenweg",
+   "antwortform": "luecken",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 11,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "4 + 7 statt 4 · 7 gerechnet"
+    },
+    {
+     "luecke": 2,
+     "antwort": 7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die richtige Umstellung u : 4 benutzt statt der zu prüfenden"
+    },
+    {
+     "luecke": 2,
+     "antwort": 32,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "4 addiert statt abgezogen"
+    }
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "luecken",
+    "f": {
+     "text": "Für ein Quadrat mit der Seitenlänge a gilt u = 4 · a (u ist der Umfang). Ole prüft die Umstellung a = u − 4. Er erfindet a = 7 cm. Dann ist u = 4 · 7 = ① cm. Die Umstellung liefert ① − 4 = ② cm. Weil das nicht die erfundene Seitenlänge ist, ist die Umstellung falsch.",
+     "schablone": "① = □; ② = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      28,
+      24
+     ]
+    },
+    "c": [
+     "4 * 7",
+     "(4 * 7) - 4"
+    ],
+    "h": "Rechne zuerst mit der Formel u aus, dann setze u in die Umstellung ein.",
+    "w": "u = 4 · 7 = 28 cm. Die Umstellung liefert 28 − 4 = 24 cm statt 7 cm. Also ist a = u − 4 falsch. Richtig ist a = u : 4, denn 28 : 4 = 7."
+   }
+  },
+  {
+   "kennung": "RFO-V018",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 11.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "addiert statt malgenommen"
+    },
+    {
+     "antwort": 1.875,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geteilt statt malgenommen"
+    }
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Für einen Quader gilt V = G · h: G ist die Grundfläche, h die Höhe. Für eine Probe erfindet Pia G = 7,5 und h = 4. Welchen Wert hat V?"
+    },
+    "o": {
+     "wert": 30
+    },
+    "c": "7.5 * 4",
+    "h": "Setze die erfundenen Zahlen in die ursprüngliche Formel ein.",
+    "w": "V = 7,5 · 4 = 30. Mit diesem V kann Pia nun eine Umstellung prüfen, zum Beispiel h = V : G = 30 : 7,5 = 4."
+   }
+  },
+  {
+   "kennung": "RFO-V019",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 50,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, die Probe müsse 50 ergeben, ohne Bens Umstellung zu rechnen"
+    },
+    {
+     "antwort": 140,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die − 9 in Bens Umstellung vergessen"
+    },
+    {
+     "antwort": -7.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch 0,1 teilen mit mal 0,1 verwechselt"
+    }
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Für einen Handytarif gilt K = 9 + 0,1 · m: K sind die Kosten in €, m die telefonierten Minuten. Ben stellt nach m um und erhält m = K : 0,1 − 9. Er macht die Probe mit m = 50. Welchen Wert liefert seine Umstellung?"
+    },
+    "o": {
+     "wert": 131
+    },
+    "c": "(9 + 0.1 * 50) / 0.1 - 9",
+    "h": "Rechne zuerst K für 50 Minuten aus und setze dann K in Bens Umstellung ein.",
+    "w": "K = 9 + 0,1 · 50 = 9 + 5 = 14 €. Bens Umstellung: 14 : 0,1 − 9 = 140 − 9 = 131. Das ist nicht 50, also ist die Umstellung falsch. Richtig: m = (K − 9) : 0,1 = 5 : 0,1 = 50."
+   }
+  },
+  {
+   "kennung": "RFO-V020",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 2,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "geglaubt, die Probe müsse 4 ergeben, ohne die Umstellung des Kindes zu rechnen"
+    },
+    {
+     "antwort": 24,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur P ausgerechnet und nicht in die Umstellung eingesetzt"
+    },
+    {
+     "antwort": 30,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Umkehrrechnung von minus falsch angewandt: 24 + 6"
+    }
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Sechs gleiche Kugeln kosten zusammen P Euro, eine Kugel kostet n Euro: P = 6 · n. Ein Kind stellt falsch um und schreibt n = P − 6. Es prüft mit n = 4. Welchen Wert liefert seine Umstellung?"
+    },
+    "o": {
+     "wert": 18,
+     "einheit": "€"
+    },
+    "c": "6 * 4 - 6",
+    "h": "Rechne zuerst P für n = 4 aus und setze P dann in die Umstellung des Kindes ein.",
+    "w": "P = 6 · 4 = 24 €. Die Umstellung des Kindes liefert 24 − 6 = 18 statt 4, also ist sie falsch. Richtig: n = P : 6 = 24 : 6 = 4."
+   }
+  },
+  {
+   "kennung": "RFO-V021",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "m = k : P",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "liefert 3 : 6 = 0,5 statt 2; k und P vertauscht"
+    },
+    {
+     "index": 1,
+     "antwort": "m = P − k",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "liefert 6 − 3 = 3 statt 2; mal mit minus rückgängig gemacht"
+    },
+    {
+     "index": 2,
+     "antwort": "m = P · k",
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "liefert 6 · 3 = 18 statt 2; dieselbe Rechnung wie in der Formel gemacht"
+    }
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "An der Obsttheke gilt P = k · m: P ist der Preis in €, k der Preis für 1 kg in €, m die Menge in kg. Mia prüft vier Umstellungen nach m mit k = 3 und m = 2, also P = 6. Welche Umstellung liefert bei dieser Probe wieder m = 2?"
+    },
+    "a": [
+     "m = k : P",
+     "m = P − k",
+     "m = P · k",
+     "m = P : k"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Setze P = 6 und k = 3 in jede Umstellung ein.",
+    "w": "m = P : k = 6 : 3 = 2, das passt. k : P = 0,5, P − k = 3 und P · k = 18 passen nicht. Weil P = 6 und k = 3 keine 0 und keine 1 sind, zeigt die Probe die Fehler."
+   }
+  },
+  {
+   "kennung": "RFO-V022",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 2,
+   "typ": "Zwei Wege vergleichen",
+   "form": "zwei_wege",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 135,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "mit 3 malgenommen statt mit einem Drittel"
+    },
+    {
+     "antwort": 42,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal mit minus rückgängig gemacht"
+    }
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Für ein gleichseitiges Dreieck mit der Seitenlänge a gilt u = 3 · a (u ist der Umfang). Ali stellt nach a um und schreibt a = u : 3. Bea schreibt a = u · 1/3. Beide Umstellungen sind richtig. Berechne a für u = 45 cm mit Beas Umstellung."
+    },
+    "o": {
+     "wert": 15,
+     "einheit": "cm"
+    },
+    "c": "45 * 1 / 3",
+    "h": "Ein Drittel von etwas nehmen ist dasselbe wie durch 3 teilen.",
+    "w": "Bea: 45 · 1/3 = 15 cm. Ali: 45 : 3 = 15 cm. Beide Umstellungen geben dasselbe. Probe: 3 · 15 = 45."
+   }
+  },
+  {
+   "kennung": "RFO-V023",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 3,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "luecken",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 30,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Punkt vor Strich nicht beachtet: (2 + 4) · 5"
+    },
+    {
+     "luecke": 1,
+     "antwort": 11,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "alles addiert: 2 + 4 + 5"
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die richtige Umstellung statt Pias benutzt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 18,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nach dem Abziehen nicht durch 2 geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "luecken",
+    "f": {
+     "text": "Für ein Taxi gilt K = 2 + 4 · s (K in €, s in km). Pia stellt nach s um und schreibt s = (K − 4) : 2; sie hat die beiden Zahlen vertauscht. Sie prüft mit s = 5. Welche Kosten K gehören zu s = 5, und welchen Wert liefert Pias Umstellung für dieses K?",
+     "schablone": "K = □ €; Pias Umstellung liefert s = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      22,
+      9
+     ]
+    },
+    "c": [
+     "2 + 4 * 5",
+     "((2 + 4 * 5) - 4) / 2"
+    ],
+    "h": "Rechne zuerst mit der Ausgangsformel, dann mit Pias Umstellung.",
+    "w": "K = 2 + 4 · 5 = 22 €. Pias Umstellung: (22 − 4) : 2 = 9, nicht 5. Also ist ihre Umstellung falsch. Richtig ist s = (K − 2) : 4 = 20 : 4 = 5."
+   }
+  },
+  {
+   "kennung": "RFO-V024",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 3,
+     "antwort": "In Zeile 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Für ein Quadrat gilt u = 4 · a (u ist der Umfang, a die Seitenlänge). Dana prüft die Umstellung a = u : 4 mit einer erfundenen Seitenlänge: Zeile 1: a = 6 cm Zeile 2: u = 4 · 6 cm = 24 cm Zeile 3: a = u : 4 = 24 cm : 4 = 8 cm Zeile 4: 8 cm ≠ 6 cm, also ist a = u : 4 falsch. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Rechne jede Zeile mit den Zahlen nach.",
+    "w": "Zeile 1 und 2 stimmen. In Zeile 3 hat Dana falsch geteilt: 24 : 4 = 6. Dann liefert die Umstellung wieder 6 cm, sie ist richtig. Zeile 4 folgt nur aus dem Rechenfehler."
+   }
+  },
+  {
+   "kennung": "RFO-V025",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "stufe": 1,
+   "typ": "Lückenweg",
+   "form": "lueckenweg",
+   "antwortform": "luecken",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 900,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "s mit v malgenommen statt geteilt"
+    },
+    {
+     "luecke": 1,
+     "antwort": 45,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "15 von 60 abgezogen statt geteilt"
+    },
+    {
+     "luecke": 2,
+     "antwort": 24,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur mit 6 statt mit 60 malgenommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 64,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "60 addiert statt malgenommen"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "luecken",
+    "f": {
+     "text": "Für eine Fahrt mit gleichbleibender Geschwindigkeit gilt v = s : t (v Geschwindigkeit, s Strecke, t Zeit). Gesucht ist die Zeit für 60 km mit 15 km/h. Mal t und durch v teilen gibt t = s : v = ① h. Das sind ② Minuten.",
+     "schablone": "① = □; ② = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      4,
+      240
+     ]
+    },
+    "c": [
+     "60 / 15",
+     "(60 / 15) * 60"
+    ],
+    "h": "Erst umstellen, dann einsetzen. Eine Stunde hat 60 Minuten.",
+    "w": "t = s : v = 60 km : 15 km/h = 4 h. km geteilt durch km/h ergibt h. 4 h = 4 · 60 = 240 Minuten."
+   }
+  },
+  {
+   "kennung": "RFO-V026",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 3150,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Komma bei 3,5 übersehen"
+    },
+    {
+     "antwort": 93.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "addiert statt malgenommen"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Auto fährt 3,5 h lang mit gleichbleibend 90 km/h. Für die Strecke gilt s = v · t. Wie viele Kilometer fährt es?"
+    },
+    "o": {
+     "wert": 315,
+     "einheit": "km"
+    },
+    "c": "90 * 3.5",
+    "h": "Setze v und t mit ihren Einheiten ein: km/h mal h ergibt km.",
+    "w": "s = v · t = 90 km/h · 3,5 h = 315 km."
+   }
+  },
+  {
+   "kennung": "RFO-V027",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 1.75,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zeit in Stunden statt in Minuten angegeben"
+    },
+    {
+     "antwort": 448,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "s mit v malgenommen"
+    },
+    {
+     "antwort": 175,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "1 h als 100 Minuten gerechnet"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Radfahrer fährt mit gleichbleibend 16 km/h. Wie viele Minuten braucht er für 28 km? Benutze v = s : t."
+    },
+    "o": {
+     "wert": 105,
+     "einheit": "min"
+    },
+    "c": "28 / 16 * 60",
+    "h": "Stelle zuerst nach t um. Das Ergebnis ist in Stunden; rechne dann in Minuten um.",
+    "w": "t = s : v = 28 : 16 = 1,75 h. 1,75 · 60 = 105 Minuten. Probe: 16 km/h · 1,75 h = 28 km."
+   }
+  },
+  {
+   "kennung": "RFO-V028",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "stufe": 2,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 90,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "k = P · m gerechnet statt P : m"
+    },
+    {
+     "antwort": 10.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Unterschied der Mengen dazugezählt statt mit dem Preis für 1 kg zu rechnen"
+    },
+    {
+     "antwort": 5.625,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Menge und Preis vertauscht"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "zahl",
+    "f": {
+     "text": "Für den Preis von Käse gilt P = k · m: P Preis in €, k Preis für 1 kg in €, m Menge in kg. 2,5 kg kosten 9 €. Was kosten 4 kg desselben Käses?"
+    },
+    "o": {
+     "wert": 14.4,
+     "einheit": "€"
+    },
+    "c": "9 / 2.5 * 4",
+    "h": "Bestimme zuerst k aus den ersten Angaben, dann setze k und die neue Menge ein.",
+    "w": "k = P : m = 9 : 2,5 = 3,60 € für 1 kg. Dann P = 3,60 · 4 = 14,40 €. Probe: 3,60 · 2,5 = 9."
+   }
+  },
+  {
+   "kennung": "RFO-V029",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "14 km/h : 63 km",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "v durch s geteilt; die Einheit ist dann keine Zeit"
+    },
+    {
+     "index": 2,
+     "antwort": "63 km · 14 km/h",
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "s mit v malgenommen; die Einheit ist dann keine Zeit"
+    },
+    {
+     "index": 3,
+     "antwort": "63 km − 14 km/h",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Strecke und Geschwindigkeit kann man nicht voneinander abziehen"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Gesucht ist die Zeit für 63 km bei gleichbleibend 14 km/h. Welche Rechnung ergibt eine Zeit?"
+    },
+    "a": [
+     "14 km/h : 63 km",
+     "63 km : 14 km/h",
+     "63 km · 14 km/h",
+     "63 km − 14 km/h"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Prüfe bei jeder Rechnung, welche Einheit herauskommt.",
+    "w": "Aus v = s : t folgt t = s : v. 63 km : 14 km/h = 4,5 h, denn km geteilt durch km/h ergibt h. Die Einheit zeigt, ob die Umstellung stimmt."
+   }
+  },
+  {
+   "kennung": "RFO-V030",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "stufe": 2,
+   "typ": "Brücke",
+   "form": "bruecke",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 2.25,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Strecke aus der ersten Zeile als Geschwindigkeit genommen"
+    },
+    {
+     "antwort": 364.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit v malgenommen und durch 100 geteilt"
+    },
+    {
+     "antwort": 270,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Zeit in Minuten statt in Stunden angegeben"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Die Tabelle zeigt Zeit und Strecke eines Zuges, der mit gleichbleibender Geschwindigkeit fährt. Wie viele Stunden braucht der Zug für 405 km?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeit t",
+       "Strecke s"
+      ],
+      "zeilen": [
+       [
+        "2 h",
+        "180 km"
+       ],
+       [
+        "3 h",
+        "270 km"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 4.5,
+     "einheit": "h"
+    },
+    "c": "405 / (180 / 2)",
+    "h": "Bestimme zuerst die Geschwindigkeit aus der Tabelle, dann stelle v = s : t nach t um.",
+    "w": "v = s : t = 180 km : 2 h = 90 km/h (auch 270 : 3 = 90). Für 405 km: t = s : v = 405 : 90 = 4,5 h. Probe: 90 · 4,5 = 405."
+   }
+  },
+  {
+   "kennung": "RFO-V031",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "stufe": 3,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "luecken",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 10,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Strecke als Geschwindigkeit genommen"
+    },
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Minuten je km statt km je Stunde angegeben"
+    },
+    {
+     "luecke": 2,
+     "antwort": 126,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 6 statt mit 5 Minuten je Kilometer gerechnet"
+    },
+    {
+     "luecke": 2,
+     "antwort": 252,
+     "fehlbild": "fb.gegenrechnung.gleiche_rechnung",
+     "regel_des_fehlbilds": "rr.gegenrechnung",
+     "beschreibung": "s mit v malgenommen statt geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "luecken",
+    "f": {
+     "text": "Eine Läuferin läuft mit gleichbleibendem Tempo 10 km in 50 Minuten. Wie schnell ist sie in km/h? Und wie viele Minuten bräuchte sie bei diesem Tempo für 21 km?",
+     "schablone": "v = □ km/h; Zeit für 21 km: □ Minuten",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      12,
+      105
+     ]
+    },
+    "c": [
+     "10 / (50 / 60)",
+     "21 / (10 / (50 / 60)) * 60"
+    ],
+    "h": "50 Minuten sind 50/60 Stunden. Danach stellst du v = s : t nach t um.",
+    "w": "50 min = 5/6 h. v = s : t = 10 : 5/6 = 12 km/h. Für 21 km: t = s : v = 21 : 12 = 1,75 h = 105 Minuten. Kürzer: Für 1 km braucht sie 5 Minuten, also 21 · 5 = 105."
+   }
+  },
+  {
+   "kennung": "RFO-V032",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Finn will wissen, wie lange er für 36 km mit gleichbleibend 24 km/h braucht: Zeile 1: v = s : t, also t = s : v Zeile 2: t = 36 km : 24 km/h = 1,5 h Zeile 3: 1,5 h = 1 h 50 min In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Prüfe jede Zeile einzeln: Stimmt die Rechnung, und stimmen die Einheiten?",
+    "w": "Zeile 1 und 2 stimmen: t = 36 km : 24 km/h = 1,5 h. In Zeile 3 hat Finn 0,5 h als 50 Minuten gelesen. Eine halbe Stunde sind 30 Minuten, also 1,5 h = 1 h 30 min = 90 Minuten."
+   }
+  },
+  {
+   "kennung": "RFO-V033",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 1,
+   "typ": "Lückenweg",
+   "form": "lueckenweg",
+   "antwortform": "luecken",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 37,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "2 addiert statt mit 2 malgenommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 700,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 10 malgenommen statt geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Dreieck hat den Flächeninhalt A = 35 cm² und die Grundseite g = 10 cm. Gesucht ist die Höhe h in A = g · h : 2. Erst „: 2“ rückgängig machen: 2 · 35 = ①. Dann durch g teilen: h = ① : 10 = ② cm.",
+     "schablone": "① = □; ② = □",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      70,
+      7
+     ]
+    },
+    "c": [
+     "2 * 35",
+     "(2 * 35) / 10"
+    ],
+    "h": "Rückwärts: zuerst das „: 2“, dann das „· g“ rückgängig machen.",
+    "w": "2 · 35 = 70 = g · h. Dann h = 70 : 10 = 7 cm. Probe: 10 · 7 : 2 = 35."
+   }
+  },
+  {
+   "kennung": "RFO-V034",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 78,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal mit minus rückgängig gemacht"
+    },
+    {
+     "antwort": 3.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "wie beim Dreieck halbiert, obwohl es ein Rechteck ist"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Ein rechteckiger Garten hat den Flächeninhalt 91 m² und ist 13 m lang. Für das Rechteck gilt A = a · b. Wie breit ist der Garten?"
+    },
+    "o": {
+     "wert": 7,
+     "einheit": "m"
+    },
+    "c": "91 / 13",
+    "h": "Stelle A = a · b nach b um.",
+    "w": "b = A : a = 91 : 13 = 7 m. Probe: 13 · 7 = 91."
+   }
+  },
+  {
+   "kennung": "RFO-V035",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 15,
+     "fehlbild": "fb.aus_dem_rechteck.halbieren_vergessen",
+     "regel_des_fehlbilds": "id.flaeche_raum.aus_dem_rechteck",
+     "beschreibung": "das „: 2“ der Flächenformel vergessen"
+    },
+    {
+     "antwort": 7.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch 2 geteilt statt mit 2 malgenommen"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 2,
+    "g": "einkleidung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein dreieckiger Wimpel braucht 600 cm² Stoff. Seine Spitze ist 40 cm von der oberen Kante entfernt; diese Kante ist die Grundseite, und 40 cm ist die Höhe. Wie lang ist die obere Kante?"
+    },
+    "o": {
+     "wert": 30,
+     "einheit": "cm"
+    },
+    "c": "2 * 600 / 40",
+    "h": "In A = g · h : 2 ist jetzt g gesucht. Mach die Rechnungen rückwärts rückgängig.",
+    "w": "2 · 600 = 1200 = g · 40. g = 1200 : 40 = 30 cm. Probe: 30 · 40 : 2 = 600."
+   }
+  },
+  {
+   "kennung": "RFO-V036",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 2,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "luecken",
+   "regel": "rr.gegenrechnung",
+   "regel_name": "Gegenrechnung",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 11,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Länge und Breite addiert statt malgenommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": 80,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "ohne Klammer gerechnet: erst durch 7, dann mal 4"
+    },
+    {
+     "luecke": 2,
+     "antwort": 112,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Grundfläche abgezogen statt durch sie geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 2,
+    "g": "umkehr",
+    "y": "luecken",
+    "f": {
+     "text": "Zur Erinnerung: Für einen Quader mit Länge a, Breite b und Höhe c gilt V = a · b · c. Ein quaderförmiger Löschwasserbehälter unter einem Schulhof fasst 140 m³ Wasser, er ist innen 7 m lang und 4 m breit. Wie groß ist seine Grundfläche a · b, und wie tief ist er innen?",
+     "schablone": "a · b = □ m²; Tiefe c = □ m",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      28,
+      5
+     ]
+    },
+    "c": [
+     "7 * 4",
+     "140 / (7 * 4)"
+    ],
+    "h": "Fasse zuerst die beiden bekannten Maße zusammen. Welche Rechnung verbindet dann die Grundfläche mit V?",
+    "w": "a · b = 7 · 4 = 28 m². Dann V = 28 · c, also c = 140 : 28 = 5 m. Probe: 7 · 4 · 5 = 140."
+   }
+  },
+  {
+   "kennung": "RFO-V037",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "18 : 4",
+     "fehlbild": "fb.aus_dem_rechteck.halbieren_vergessen",
+     "regel_des_fehlbilds": "id.flaeche_raum.aus_dem_rechteck",
+     "beschreibung": "das „: 2“ der Flächenformel nicht rückgängig gemacht; das ergibt 4,5 statt 9"
+    },
+    {
+     "index": 2,
+     "antwort": "18 : (2 · 4)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch 2 geteilt statt mit 2 malgenommen"
+    },
+    {
+     "index": 3,
+     "antwort": "2 · 4 : 18",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Fläche und Grundseite vertauscht"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Dreieck hat den Flächeninhalt 18 cm² und eine 4 cm lange Grundseite. Mit welcher Rechnung bekommt man die Höhe auf dieser Grundseite?"
+    },
+    "a": [
+     "18 : 4",
+     "2 · 18 : 4",
+     "18 : (2 · 4)",
+     "2 · 4 : 18"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Mach die Rechnungen der Flächenformel in umgekehrter Reihenfolge rückgängig.",
+    "w": "A = g · h : 2. Mal 2: 2 · 18 = 36 = 4 · h. Durch 4: h = 9 cm. Probe: 4 · 9 : 2 = 18. Die anderen Rechnungen ergeben 4,5, 2,25 und etwa 0,44."
+   }
+  },
+  {
+   "kennung": "RFO-V038",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 2,
+   "typ": "Zwei Wege vergleichen",
+   "form": "zwei_wege",
+   "antwortform": "zahl",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 4.5,
+     "fehlbild": "fb.aus_dem_rechteck.halbieren_vergessen",
+     "regel_des_fehlbilds": "id.flaeche_raum.aus_dem_rechteck",
+     "beschreibung": "das „: 2“ der Flächenformel vergessen"
+    },
+    {
+     "antwort": 2.25,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch 2 geteilt statt mit 2 malgenommen"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Dreieck hat den Flächeninhalt 63 cm² und die Grundseite 14 cm. Kai rechnet erst 2 · 63 und teilt dann durch 14. Nele teilt erst 63 durch 14 und nimmt dann mit 2 mal. Wie lang ist die Höhe?"
+    },
+    "o": {
+     "wert": 9,
+     "einheit": "cm"
+    },
+    "c": "2 * 63 / 14",
+    "h": "Beide Wege machen dieselben zwei Rechnungen rückgängig, nur in anderer Reihenfolge.",
+    "w": "Kai: 2 · 63 = 126, 126 : 14 = 9 cm. Nele: 63 : 14 = 4,5, 4,5 · 2 = 9 cm. Bei Mal und Geteilt darf man hier die Reihenfolge tauschen. Probe: 14 · 9 : 2 = 63."
+   }
+  },
+  {
+   "kennung": "RFO-V039",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 3,
+   "typ": "Umkehren",
+   "form": "umkehren",
+   "antwortform": "luecken",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 26,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang des Rechtecks statt des Flächeninhalts berechnet"
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "fehlbild": "fb.aus_dem_rechteck.halbieren_vergessen",
+     "regel_des_fehlbilds": "id.flaeche_raum.aus_dem_rechteck",
+     "beschreibung": "das „: 2“ der Flächenformel vergessen: 36 : 12"
+    },
+    {
+     "luecke": 2,
+     "antwort": 432,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 12 malgenommen statt durch 12 geteilt"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "luecken",
+    "f": {
+     "text": "Ein Dreieck und ein Rechteck haben denselben Flächeninhalt. Das Rechteck ist 9 cm lang und 4 cm breit. Das Dreieck hat eine 12 cm lange Grundseite. Wie groß ist der Flächeninhalt, und wie lang ist die Höhe des Dreiecks auf dieser Grundseite?",
+     "schablone": "A = □ cm²; h = □ cm",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
+    },
+    "o": {
+     "werte": [
+      36,
+      6
+     ]
+    },
+    "c": [
+     "9 * 4",
+     "2 * (9 * 4) / 12"
+    ],
+    "h": "Rechne zuerst die Fläche des Rechtecks aus. Dann stelle die Flächenformel des Dreiecks nach h um.",
+    "w": "A = 9 · 4 = 36 cm². Für das Dreieck: 36 = 12 · h : 2, also 72 = 12 · h und h = 6 cm. Probe: 12 · 6 : 2 = 36."
+   }
+  },
+  {
+   "kennung": "RFO-V040",
+   "thema": "gleichungen.formeln",
+   "lernkarte": "geometrie",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "regel_name": "Aus dem Rechteck",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "geometrie",
+    "t": "geometrie",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Greta berechnet die Grundseite eines Dreiecks mit A = 24 cm² und h = 6 cm: Zeile 1: A = g · h : 2 Zeile 2: g = A : h Zeile 3: g = 24 cm² : 6 cm = 4 cm In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Mach mit Gretas Ergebnis die Probe in der Flächenformel.",
+    "w": "Zeile 1 ist die Flächenformel. In Zeile 2 fehlt das Rückgängigmachen von „: 2“. Richtig: g = 2 · A : h = 48 : 6 = 8 cm. Probe: 8 · 6 : 2 = 24. Zeile 3 rechnet mit dem Fehler richtig weiter."
+   }
+  }
+ ]
+}

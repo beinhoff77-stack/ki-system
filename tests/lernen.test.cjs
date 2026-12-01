@@ -6,7 +6,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 let browser, server, origin;
-let ruDatenStatus = 0; const ruDatenAbrufe = []; // RU-SW-Test (Werkstatt 1093): 0 = normal
+let ruDatenStatus = 0; const ruDatenAbrufe = []; let flaggenStatus = 0; const flaggenAbrufe = []; // App-13: Flaggen-Abrufe am Server zählen, Fehlantworten vorgeben // RU-SW-Test (Werkstatt 1093): 0 = normal
 const root = path.resolve(__dirname, '..');
 // Urteil 1261/7: Inhaltsdateien werden gelesen, wenn sie fertig bereitgestellt sind – zweimal im Abstand von 150 ms gleich und gültiges JSON
 // (vorher scheiterten Tests, während Inhalte gerade geschrieben wurden). Wartet höchstens etwa 15 s.
@@ -29,6 +29,7 @@ const inhaltJson = (datei) => JSON.parse(inhaltText(datei));
 before(async () => {
   server = http.createServer((req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname;
+    if (name.startsWith('/karte/flaggen/')) { flaggenAbrufe.push(name); if (flaggenStatus) { res.writeHead(flaggenStatus, { 'Content-Type': 'text/plain' }); res.end('Too Many Requests'); return; } }
     if (ruDatenStatus && name === '/daten/regeln-universum.json') { ruDatenAbrufe.push(ruDatenStatus); if (ruDatenStatus !== 200) { res.writeHead(ruDatenStatus); res.end(); return; } } // RU-SW-Test: Server liefert die Regel-Daten nach Vorgabe
     const file = path.join(root, name.endsWith('/') ? name + 'index.html' : name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
@@ -77,7 +78,7 @@ function bewerte(a, w) {
 }
 
 async function setup(t, opt = {}) {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', ...(opt.touch ? { hasTouch: true, isMobile: true } : {}) });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: opt.sw ? 'allow' : 'block', ...(opt.touch ? { hasTouch: true, isMobile: true } : {}), ...(opt.zeitzone ? { timezoneId: opt.zeitzone } : {}) });
   t.after(() => context.close());
   if (!opt.lernSeite) await context.addInitScript(() => { localStorage.setItem('ks_token', 'synthetic-test-session'); });
   // Die bisherigen Tests prüfen das bisherige Design; das neue („Abflug“) hat eigene Tests (opt.gestaltung).
@@ -1185,7 +1186,7 @@ test('E-2/LA-2/LS: Stand je Schulart in der Kachel – eigene Schulart mit Balke
   const a = page.locator('.lst-kind', { hasText: 'Kind A' });
   await a.waitFor();
   const sj = a.locator('.lst-z-schuljahr');
-  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+ % von Klasse 5 gelandet$/);
+  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+\/\d+ Flüge von Klasse 5 gelandet$/); // App-14: ohne schuljahr_stand eindeutig als Flüge
   assert.equal(await sj.locator('.lst-schularten p').isVisible(), false, 'andere Schularten zugeklappt');
   await sj.getByText('andere Schularten').click();
   assert.equal(await sj.locator('.lst-schularten p').innerText(), 'Realschule Kl. 5: – · IB MYP: ab Kl. 6'); // I-8: kurz, IB unter Klasse 6 ohne MYP-Jahr
@@ -6229,30 +6230,31 @@ function ruSwLaden() {
   return { quelle, huelle: ctx.self.__HUELLE, gespeichert, abruf };
 }
 
-test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/404/410/Netzabbruch × mit/ohne Cache', async () => {
+test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.97.0') && huelle.includes('./lernen-regeln.css?v=0.97.0'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.97.1') && huelle.includes('./lernen-regeln.css?v=0.97.1'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.97.0', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.97.1', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
     if (antwort === 200) return ['netz-200', true];
     if (antwort === 'abbruch') return [mitCache ? 'gespeichert' : 'Response.error', mitCache];
-    if (art === 'daten' && antwort === 503) return [mitCache ? 'gespeichert' : 'netz-503', mitCache];
-    if (art === 'daten') return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg
-    return ['netz-' + antwort, mitCache]; // Hülle, karte/: wie vor 0.95.0
+    if (art === 'daten' && (antwort === 404 || antwort === 410)) return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg
+    // App-13: karte/ und daten/ – 429 und 5xx (jede Fehlantwort außer 404/410) → gespeicherte Fassung, falls da; nie eine Fehlantwort speichern
+    if ((art === 'daten' || art === 'karte') && (antwort === 503 || antwort === 429)) return [mitCache ? 'gespeichert' : 'netz-' + antwort, mitCache];
+    return ['netz-' + antwort, mitCache]; // Hülle; karte/ 404/410: durchreichen
   };
   let faelle = 0;
-  for (const [art, url] of Object.entries(PFADE)) for (const antwort of [200, 503, 404, 410, 'abbruch']) for (const mitCache of [true, false]) {
+  for (const [art, url] of Object.entries(PFADE)) for (const antwort of [200, 503, 429, 404, 410, 'abbruch']) for (const mitCache of [true, false]) {
     const sw = ruSwLaden(); if (mitCache) sw.gespeichert.set(url, { name: 'gespeichert' });
     const [antwortSoll, drin] = soll(art, antwort, mitCache);
     assert.equal(await sw.abruf(url, antwort), antwortSoll, `${art} ${antwort} ${mitCache ? 'mit' : 'ohne'} Cache`);
     assert.equal(sw.gespeichert.has(url), drin, `${art} ${antwort} ${mitCache ? 'mit' : 'ohne'} Cache: Eintrag`);
     faelle++;
   }
-  assert.equal(faelle, 40);
+  assert.equal(faelle, 48);
   // Entfernte Datei (404) → Eintrag weg; wiederhergestellt (200) → wieder gefüllt; danach 503 → gespeicherte Fassung
   const sw = ruSwLaden();
   assert.equal(await sw.abruf(PFADE.daten, 200), 'netz-200'); assert.ok(sw.gespeichert.has(PFADE.daten));
@@ -7520,7 +7522,7 @@ test('LS: Kachel je Kind – fünf Zeilen (Woche mit Textalternative, Aufgaben, 
   assert.equal(await a.locator('.lst-z-dran .lst-nr').innerText(), 'Karte 2/2');
   // Schuljahr: zu → auf
   const sj = a.locator('.lst-z-schuljahr');
-  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+ % von Klasse 5 gelandet$/);
+  assert.match(await sj.locator('.lst-wert').innerText(), /^\d+\/\d+ Flüge von Klasse 5 gelandet$/); // App-14: ohne schuljahr_stand eindeutig als Flüge
   await page.setViewportSize({ width: 1440, height: 900 }); // Breite des Entwurfs (bei 1280 darf der Aufklapper in eine zweite Zeile rutschen)
   const hoch = (await sj.boundingBox()).height; assert.ok(hoch <= 46, 'Schuljahr-Zeile zugeklappt so hoch wie die anderen: ' + hoch);
   assert.equal(await sj.locator('.lst-schularten').evaluate((d) => d.open), false);
@@ -7898,14 +7900,15 @@ async function advFehlerRoute(page, srv) {
 const advAktionen = (calls, a) => calls.filter((c) => c.aktion === a);
 // lernen.js mit anderem ausgeliefertem Kartenschalter (true | false | 'test') ausliefern – wirkt nur in diesem Testlauf
 async function kartenAuslieferung(page, wert) {
-  if (wert === 'test') return; // Stand im Repo
-  const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); const neu = quelle.replace(/(const LERN_ADVENT = \{[^}]*karte: )'test'/, `$1${JSON.stringify(wert)}`);
-  assert.notEqual(neu, quelle, 'Kartenschalter in lernen.js gefunden');
+  if (wert === null) return; // Stand im Repo (App-15: ausgeliefert true)
+  const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); const neu = quelle.replace(/(const LERN_ADVENT = \{[^}]*karte: )('test'|true|false)/, `$1${JSON.stringify(wert)}`);
+  assert.ok(/const LERN_ADVENT = \{[^}]*karte: ('test'|true|false)/.test(quelle), 'Kartenschalter in lernen.js gefunden');
+  if (neu === quelle) return;
   await page.route('**/lernen.js?*', (r) => r.fulfill({ contentType: 'text/javascript', body: neu }));
 }
-async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, ausgeliefert = true, geraet = null } = {}) {
+async function advSeite(t, { srv = {}, gestaltung = 'nacht', breite = 390, hoehe = 844, karte = false, advent = 'an', bewegung = 'reduce', datum = null, lernSeite = false, rolle, basis = null, ausgeliefert = true, geraet = null, zeitzone = null } = {}) {
   const adv = advServer({ ...srv, basis }); const anpassen = karte ? rkServer({ basis: adv }).anpassen : adv;
-  const { page, calls } = await setup(t, { gestaltung, anpassen, advent, lernSeite, rolle });
+  const { page, calls } = await setup(t, { gestaltung, anpassen, advent, lernSeite, rolle, zeitzone });
   // Kartenschalter (Urteil 1261/1): der ausgelieferte Wert ist die Obergrenze – im Testlauf wird er in der ausgelieferten lernen.js gesetzt (nur dieser Lauf);
   // die Advent-Tests der Karte laufen mit Kind 1 (kein Testkind) und brauchen true. geraet: localStorage „lern.advent.karte“ (darf nur einschränken).
   await kartenAuslieferung(page, ausgeliefert);
@@ -8078,7 +8081,8 @@ test('ADV 7: Kalender – 24 Türen als Buttons, Zustände offen/bereit/heute/na
 });
 
 test('ADV 8: Meine Gutscheine – „Eingelöst“ mit Rückfrage in der Seite (kein confirm), danach grau, durchgestrichen, unten; Krampus ohne Knopf; Tauschkarte bei Tausch aus wie ein Gutschein; Tausch an: Kind tauscht', async (t) => {
-  const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, gestaltung: 'tag' });
+  // App-13: Zeitpunkte erscheinen jetzt in Ortszeit – die Testdaten tragen +01:00, also im Browser Europe/Berlin (sonst hinge der Test an der Zeitzone des Rechners)
+  const { page, adv, aufrufe } = await advSeite(t, { srv: { offen: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, gestaltung: 'tag', zeitzone: 'Europe/Berlin' });
   adv.st.gs.push({ id: 50, nr: 12, lernender_id: 1, art: 'gutschein', titel: 'Gutschein 12', text: 'Ein Beispiel.', zustand: 'offen', getauscht: false });
   let dialoge = 0; page.on('dialog', (d) => { dialoge++; d.dismiss(); });
   await page.goto(origin + '/#/gutscheine/1'); const liste = page.locator('.gs-liste').first(); await liste.waitFor();
@@ -8472,7 +8476,7 @@ test('ADV 22 (Rahmenschmuck): keine Qualitätsstufen mehr – alte Gerätemerker
   assert.equal(await page.locator('.rk').getAttribute('data-fest-qualitaet'), null, 'keine Stufe');
   const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8') + fs.readFileSync(path.join(root, 'lernen-advent.js'), 'utf8');
   assert.doesNotMatch(quelle, /festQualitaet|festMessen|lernFestAus|qualitaet: 'auto'/, 'Qualitätsstufen und Messung entfernt');
-  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: 'test'/, 'Kartenschalter bleibt (ausgeliefert: test)');
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: true/, 'Kartenschalter: ausgeliefert true (App-15, Schmuck für alle)');
 });
 
 test('ADV 23 (Urteil 1230 a): Abrufzahlen außerhalb der Saison im normalen Lernweg – höchstens ein Advent-Abruf je Sitzung (Reise, Menü, Landung, zurück); keine Advent-Datei ohne Gutscheine', async (t) => {
@@ -8605,7 +8609,7 @@ test('ADV 26 (Urteil 1246/1/2/4): Zähler wie advent_zaehler (offen enthält Tau
   // Wechsel im selben Elternzugang: Testkind → reguläres → Testkind → reguläres
   { const { page } = await advSeite(t, { karte: true, gestaltung: 'tag', ausgeliefert: 'test' }); const folge = [];
     for (const k of [3, 1, 3, 1]) folge.push(await ebenen(page, k)); assert.deepEqual(folge, [1, 0, 1, 0]); await page.close(); }
-  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: 'test'/, 'Auslieferung: test');
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_ADVENT = \{[^}]*karte: true/, 'Auslieferung: true (App-15)');
 });
 
 test('ADV 27 (Urteil 1246/3): Gutscheine laden nach – Kalender steht sofort (langsamer Gutschein-Abruf hält ihn nicht auf); 503 → Bereich bleibt mit Hinweis und „Erneut versuchen“; auch außerhalb der Saison über den alten Direktlink', async (t) => {
@@ -8721,4 +8725,331 @@ test('ADV 31 (Urteil 1269/1/2/3): Stand HTTP 503 + Liste „aus“ → genau EIN
     await page.keyboard.press('Enter'); await page.locator('.tafel').waitFor({ timeout: 8000 });
     assert.equal(zaehl.stand, vorher + 1, 'Enter löst genau einen weiteren Stand-Abruf aus'); assert.equal(await page.locator('.adv-stand-fehler').count(), 0, 'Standfehler weg');
     await page.close(); }
+});
+
+// ---------- App-9: Reisepass zeigte nach Kindwechsel (Testkind → Kind 2) und schwachem Netz 0 Stempel / 0 Sterne / 0 Lerntage ----------
+// Ursache: lernLadeKind fing jeden Fehler von schule_konto mit .catch(() => null) ab, die Seiten zeigten dann Nullen (seit vor 0.96.0 so).
+test('App-9: Kindwechsel Testkind → Kind 2 → Mein Weg › Reisepass – langsames schule_konto läuft normal durch; scheitert es, steht „Stand konnte nicht geladen werden“ mit „Erneut versuchen“ statt falscher Nullen (auch ★-Chip, Belohnungen ohne „Einlösen“)', async (t) => {
+  const stats = (page) => page.locator('main .lr-stats').innerText().then((x) => x.replace(/\s+/g, ' ').trim());
+  // Urteil 1283/5: erst prüfen, wenn die ZIELANSICHT (Reisepass von Kind 2) endgültig steht – Adresse, Abschnitt „Belohnungen“ (nur im Reisepass), kein „Lade …“
+  const pass = (page, art) => page.waitForFunction((art) => location.hash === '#/reisepass/2' && !/Lade …/.test(document.querySelector('main')?.innerText || '')
+    && [...document.querySelectorAll('main h2')].some((h) => h.textContent === 'Belohnungen') && !!document.querySelector(art === 'fehler' ? 'main .lr-konto-fehler' : 'main .lr-stats'), art, { timeout: 10000 });
+  // 1) langsam (2,5 s) nach Kindwechsel: richtige Zahlen
+  { const { page } = await setup(t, { gestaltung: 'tag' }); page.on('pageerror', (e) => { throw e; });
+    let n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2) { n++; await new Promise((ok) => setTimeout(ok, 2500)); } return route.fallback(); });
+    await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800);
+    await page.goto(origin + '/#/weg/2'); await page.getByRole('link', { name: 'Reisepass' }).first().click();
+    await pass(page, 'zahlen');
+    assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.equal(await page.locator('.lr-konto-fehler').count(), 0); assert.ok(n >= 1);
+    await page.close(); }
+  // 2) ein Aussetzer: wird einmal wiederholt, die Seite zeigt die richtigen Zahlen
+  { const { page } = await setup(t, { gestaltung: 'tag' });
+    let n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2 && n++ === 0) return route.abort('failed'); return route.fallback(); });
+    await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800); await page.goto(origin + '/#/reisepass/2'); await pass(page, 'zahlen');
+    assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.equal(n, 2, 'einmal wiederholt'); await page.close(); }
+  // 3) Netz bricht dauerhaft ab: Hinweis statt Nullen; „Erneut versuchen“ (Tastatur) holt den Stand, sobald das Netz wieder geht
+  { const { page } = await setup(t, { gestaltung: 'tag' }); await page.addInitScript(() => { window.lernBelohnungenAn = true; });
+    let kaputt = true, n = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto' && Number(b.daten?.lernender_id) === 2) { n++; if (kaputt) return route.abort('timedout'); } return route.fallback(); });
+    await page.goto(origin + '/#/reise/3'); await page.waitForTimeout(800);
+    await page.goto(origin + '/#/weg/2'); await page.getByRole('link', { name: 'Reisepass' }).first().click(); await pass(page, 'fehler');
+    const main = await page.locator('main').innerText();
+    assert.match(main, /Stand konnte nicht geladen werden/); assert.equal(await page.locator('.lr-stats').count(), 0, 'keine Zahlen');
+    assert.doesNotMatch(main, /0 von \d+ Stationen/, 'keine falsche Expeditions-Null'); assert.equal(await page.getByRole('button', { name: 'Einlösen' }).count(), 0, 'kein „Einlösen“ auf falscher Grundlage');
+    assert.match(main, /Belohnungen erscheinen, sobald der Stand geladen ist/);
+    kaputt = false; const n0 = n; await page.locator('.lr-konto-nochmal').focus(); await page.keyboard.press('Enter');
+    await pass(page, 'zahlen'); assert.match(await stats(page), /1 Stempel 340 Sterne 12 Lerntage/); assert.ok(n > n0, 'neuer Konto-Abruf');
+    // Reisekarte: Stern-Chip zeigt bei Ladefehler „★ –“, nie „★ 0“
+    kaputt = true; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/reise/2'); await page.waitForFunction(() => location.hash === '#/reise/2' && !!document.querySelector('main .lr-chip-stern, header .lr-chip-stern, .rk .lr-chip-stern'), null, { timeout: 10000 });
+    assert.equal((await page.locator('.lr-chip-stern').first().innerText()).trim(), '★ –'); await page.close(); }
+});
+
+// ---------- App-10 (Urteil 1280/1/2): Ausfall von schule_eltern bzw. schule_konto – Hinweis + Wiederholung statt stiller Lücken oder falscher Nullen ----------
+// Konto mit positivem Expeditions-Stand (3 von 21), damit eine falsche „0“ auffällt
+const app10Konto = (a, e) => (a === 'schule_konto' && e ? { ...e, expeditionen: [], expeditionen_stand: { stationen_gesamt: 21, stationen_geschafft: 3, angeboten: 0, vorn: 0, oben_id: null, heute: '2026-11-23', angebote: [] } } : e);
+async function app10Netz(page, aktion, kind = null) {
+  const z = { kaputt: false, n: 0 };
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === aktion && (kind === null || Number(b.daten?.lernender_id) === kind)) { z.n++; if (z.kaputt) return route.abort('timedout'); } return route.fallback(); });
+  return z;
+}
+test('App-10 (Urteil 1280/1): Eltern-Startseite – schule_eltern bricht ab: EIN Hinweis mit „Erneut versuchen“ (Leitungsseite und einfache Seite, Knopf nie in einem Link); Wiederholung bleibt auf der Seite und bringt nach Netzrückkehr Stand und Wünsche zurück', async (t) => {
+  for (const leitung of [true, false]) {
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: (a, e) => (a === 'schule_uebersicht' && e && !leitung ? { ...e, leitung: false } : e) });
+    const z = await app10Netz(page, 'schule_eltern'); z.kaputt = true;
+    await page.goto(origin + '/#/lernen'); await page.locator('.lr-eltern-fehler').waitFor();
+    assert.equal(await page.locator('.lr-eltern-fehler').count(), 1, `${leitung}: ein Hinweis`); assert.equal(await page.getByRole('button', { name: 'Erneut versuchen' }).count(), 1);
+    assert.equal(await page.locator('a .lr-eltern-nochmal, a button').count(), 0, 'kein Knopf in einem Link');
+    assert.match(await page.locator('.lr-eltern-fehler').innerText(), /Stand konnte nicht geladen werden/);
+    z.kaputt = false; const n0 = z.n; await page.locator('.lr-eltern-nochmal').focus(); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => !document.querySelector('.lr-eltern-fehler') && document.querySelector('.lern-kindkarte, .lst-kind, .lst'), null, { timeout: 8000 });
+    assert.ok(z.n > n0, 'neuer Abruf'); assert.match(page.url(), /#\/lernen$/, 'bleibt auf der Elternseite');
+    if (!leitung) await page.waitForFunction(() => /Stempel · [\d  ]+ Sterne/.test(document.querySelector('main')?.innerText || ''), null, { timeout: 8000 }); // Stand der Kinder wieder da
+    await page.close();
+  }
+});
+test('App-10 (Urteil 1280/2): Expeditionen bei Kontoausfall – #/stationen zeigt „? von 21“ statt „0 von 21“ und keine gesperrten Stationen; Weltkarte „Stand gerade nicht geladen“ statt „0 von 21“, Pins unbekannt; Reiter Stand mit Hinweis; Wiederholung bringt „3 von 21“', async (t) => {
+  const srv = rkServer({ basis: app10Konto });
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen }); await page.setViewportSize({ width: 1280, height: 900 });
+  const z = await app10Netz(page, 'schule_konto', 1);
+  // vorher positiv
+  await page.goto(origin + '/#/stationen/1'); await page.locator('.lr-ex-samml-zahl').waitFor();
+  assert.match(await page.locator('.lr-ex-samml-zahl').innerText(), /3 von 21 Stationen/);
+  // Ausfall
+  z.kaputt = true; await page.evaluate(() => lernVergessen()); await page.goto(origin + '/#/weg/1'); await page.goto(origin + '/#/stationen/1'); await page.locator('.lr-ex-samml-zahl').waitFor();
+  const txt = await page.locator('main').innerText();
+  assert.match(txt, /\? von 21 Stationen · Stand gerade nicht geladen/); assert.doesNotMatch(txt, /0 von 21/);
+  assert.equal(await page.locator('.lr-ex-gesperrt').count(), 0, 'keine gesperrten Stationen'); assert.ok(await page.locator('.lr-ex-unbekannt').count() >= 21);
+  assert.equal(await page.locator('.lr-konto-nochmal').count(), 1);
+  // Reiter Stand
+  await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-konto-fehler').waitFor();
+  // Weltkarte
+  await page.goto(origin + '/#/reise/1'); await page.locator('.rk-pfad-teil', { hasText: 'Welt' }).click(); await page.locator('.rk-ant-name').waitFor(); await page.waitForTimeout(300);
+  const zahlen = await page.locator('.rk-kzahl').allTextContents();
+  assert.ok(zahlen.includes('Expeditionen · Stand gerade nicht geladen'), JSON.stringify(zahlen)); assert.ok(!zahlen.some((x) => /0 von 21/.test(x)));
+  assert.equal(await page.locator('.rk-station-zu').count(), 0, 'keine Station als gesperrt'); assert.ok(await page.locator('.rk-station-unbekannt').count() >= 1);
+  assert.equal((await page.locator('.lr-chip-stern').first().innerText()).trim(), '★ –');
+  // Netz zurück: Wiederholung auf #/stationen bringt den Stand
+  // Urteil 1283/5: auf #/stationen im Fehlerzustand „Erneut versuchen“ UNBEDINGT klicken, dann die Rückkehr „3 von 21“ prüfen
+  await page.goto(origin + '/#/stationen/1'); await page.waitForFunction(() => location.hash === '#/stationen/1' && /\? von 21/.test(document.querySelector('.lr-ex-samml-zahl')?.textContent || ''), null, { timeout: 8000 });
+  z.kaputt = false; const n0 = z.n; await page.locator('.lr-konto-nochmal').click();
+  await page.waitForFunction(() => /3 von 21 Stationen/.test(document.querySelector('.lr-ex-samml-zahl')?.textContent || ''), null, { timeout: 8000 });
+  assert.ok(z.n > n0, 'neuer Konto-Abruf'); assert.equal(await page.locator('.lr-konto-fehler').count(), 0);
+});
+
+// App-11 (Urteil 1283/1): echter Rollenunterschied – Lehrer (Schul-Einstieg mit Lehrer-Code) sehen bei gesundem Netz keinen Elternalarm;
+// fachliche Absage („Nur Eltern“) ist kein Netzfehler; Eltern sehen den echten Ausfall weiter
+test('App-11 (Urteil 1283/1): Lehrer-Startseite ohne Elternalarm (kein Abruf schule_eltern); Eltern mit fachlicher Absage still; Eltern mit Netzausfall: Hinweis', async (t) => {
+  { const { page, calls } = await setup(t, { lernSeite: true, rolle: 'lehrer' });
+    await page.goto(origin + '/lernen/'); await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click();
+    await page.waitForURL(/#\/lernen$/); await page.locator('.lst, .lern-kinderliste').first().waitFor(); await page.waitForTimeout(500);
+    assert.equal(await page.locator('.lr-eltern-fehler, .lr-konto-fehler').count(), 0, 'Lehrer: kein Alarm');
+    assert.equal(calls.filter((c) => c.aktion === 'schule_eltern').length, 0, 'Lehrer: kein Elternabruf'); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_eltern') return route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Nur Eltern' }) }); return route.fallback(); });
+    await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.lr-eltern-fehler').count(), 0, 'fachliche Absage ≠ Netzfehler'); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_eltern') return route.abort('timedout'); return route.fallback(); });
+    await page.goto(origin + '/#/lernen'); await page.locator('.lr-eltern-fehler').waitFor(); await page.close(); }
+});
+
+// ---------- App-12 (Urteil 1287) ----------
+// Reale Antwortformen der Edge-Funktion lernen-api (Version 13): Fehler als JSON { ok: false, fehler } mit HTTP-Status
+const app12Fehl = (status, fehler) => ({ status, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler }) });
+const APP12_FAELLE = [['400 Interner Fehler', app12Fehl(400, 'Interner Fehler – bitte später erneut versuchen.'), 'wieder'], ['403 Kein Zugriff', app12Fehl(403, 'Kein Zugriff'), 'zugriff'],
+  ['429 Zu viele Anfragen', app12Fehl(429, 'Zu viele Anfragen'), 'wieder'], ['503', app12Fehl(503, 'Dienst nicht verfügbar'), 'wieder'], ['Netzabbruch', null, 'wieder'], ['400 Nur Eltern (Rollenabsage)', app12Fehl(400, 'Nur Eltern'), 'still']];
+test('App-12 (Urteil 1287/1): Eltern-Startseite mit den realen Fehlantworten von schule_eltern – nur die Rollenabsage ist still; 403 erklärt fehlenden Zugriff; 400 „Interner Fehler“, 429, 503 und Netzabbruch mit „Erneut versuchen“', async (t) => {
+  for (const [name, antwort, erw] of APP12_FAELLE) {
+    const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_eltern') return antwort ? route.fulfill(antwort) : route.abort('failed'); return route.fallback(); });
+    await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(400);
+    const hinweis = await page.locator('.lr-eltern-fehler').count(), knopf = await page.locator('.lr-eltern-nochmal').count();
+    const txt = hinweis ? await page.locator('.lr-eltern-fehler').innerText() : '';
+    if (erw === 'still') assert.deepEqual([hinweis, knopf], [0, 0], name);
+    if (erw === 'zugriff') { assert.deepEqual([hinweis, knopf], [1, 0], name); assert.match(txt, /Kein Zugriff/, name); }
+    if (erw === 'wieder') { assert.deepEqual([hinweis, knopf], [1, 1], name); assert.match(txt, /Stand konnte nicht geladen werden/, name); }
+    await page.close();
+  }
+});
+test('App-12 (Urteil 1287/1): Reisepass mit den realen Fehlantworten von schule_konto – 403 „Kein Zugriff“ ohne Wiederholknopf, sonst „Stand konnte nicht geladen werden“ mit „Erneut versuchen“; nie Nullen', async (t) => {
+  for (const [name, antwort, erw] of APP12_FAELLE.filter(([n]) => !/Rollenabsage/.test(n))) {
+    const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto') return antwort ? route.fulfill(antwort) : route.abort('failed'); return route.fallback(); });
+    await page.goto(origin + '/#/reisepass/2'); await page.waitForFunction(() => location.hash === '#/reisepass/2' && !!document.querySelector('main .lr-konto-fehler'), null, { timeout: 10000 });
+    const txt = await page.locator('main .lr-konto-fehler').innerText();
+    assert.equal(await page.locator('main .lr-stats').count(), 0, name);
+    if (erw === 'zugriff') { assert.match(txt, /Kein Zugriff/, name); assert.equal(await page.locator('.lr-konto-nochmal').count(), 0, name); }
+    else { assert.match(txt, /Stand konnte nicht geladen werden/, name); assert.equal(await page.locator('.lr-konto-nochmal').count(), 1, name); }
+    await page.close();
+  }
+});
+test('App-12 (Urteil 1287/2): öffentlicher Ladepfad lernLadeKind – Übersicht unter Sitzung A fertig, Konto für Kind 2 läuft, Wechsel zu B → der ganze Vorgang endet (nie der Stand unter B); kurzer Netzausfall ohne Wechsel wird einmal wiederholt', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' });
+  let n = 0, aus = 0; await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_konto') { n++; if (aus > 0) { aus--; return route.abort('failed'); } await new Promise((ok) => setTimeout(ok, 400)); } return route.fallback(); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernLadeKind === 'function');
+  const r = await page.evaluate(async () => { await lernCall('schule_uebersicht'); const p = lernLadeKind(2, { still: true });
+    await new Promise((ok) => setTimeout(ok, 150)); localStorage.setItem('ks_token', 'sitzung-b-zum-test');
+    const d = await p; return d === null ? 'beendet' : `geliefert (konto ${JSON.stringify(d.konto)})`; });
+  assert.equal(r, 'beendet');
+  await page.evaluate(() => localStorage.setItem('ks_token', 'synthetic-test-session'));
+  aus = 1; const n0 = n;
+  const r2 = await page.evaluate(async () => { lernVergessen(); const d = await lernLadeKind(2, { still: true }); return d ? { sterne: d.konto?.sterne ?? null, fehler: d.kontoFehler } : null; });
+  assert.equal(r2.fehler, null); assert.ok(r2.sterne > 0, JSON.stringify(r2)); assert.equal(n - n0, 2, 'einmal wiederholt');
+});
+test('App-12 (Urteil 1287/3): Gesamtfrist – sechs überholte Konto-Antworten und eine hängende Buchung für dasselbe Kind: kontoFehler nach EINER Frist (nicht doppelt); Buchung genau einmal gesendet', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' }); let buchungen = 0;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_plan_setzen') { buchungen++; await new Promise((ok) => setTimeout(ok, 20000)); } return route.fallback().catch(() => {}); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernLadeKind === 'function');
+  const r = await page.evaluate(async () => { LERN_WARTE_MS = 1500;
+    const o = window.lernCallNetz; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto') lernVergessen(d?.lernender_id); return w; };
+    lernCall('schule_plan_setzen', { lernender_id: 2, x: 1 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 30));
+    const t0 = performance.now(); const d = await lernLadeKind(2, { still: true }); return { ms: performance.now() - t0, fehler: d?.kontoFehler ?? null }; });
+  console.log(`# App-12 Gesamtfrist 1500 ms → kontoFehler nach ${Math.round(r.ms)} ms`);
+  assert.ok(r.fehler, 'Hinweis statt Nullen'); assert.ok(r.ms < 1500 + 1200, `eine Frist, nicht zwei (${Math.round(r.ms)} ms)`);
+  assert.equal(buchungen, 1, 'Buchung genau einmal');
+});
+
+// ---------- App-13 ----------
+test('App-13 (Datum): Zeitzone Australia/Adelaide – Gutschein eingelöst 30.11. 22:32 UTC (= 1.12. 09:02 Ortszeit) zeigt „Eingelöst am 1.12.“; reine Tage bleiben Ortstage (auch westlich von UTC)', async (t) => {
+  const { page, adv } = await advSeite(t, { srv: { offen: [2], heute: '2026-12-01' }, gestaltung: 'tag', zeitzone: 'Australia/Adelaide' });
+  Object.assign(adv.st.gs.find((x) => x.nr === 2), { zustand: 'eingeloest', eingeloest_am: '2026-11-30T22:32:00Z', eingeloest_von: 'kind' });
+  await page.goto(origin + '/#/gutscheine/1'); await page.locator('.gs-status').first().waitFor();
+  assert.match(await page.locator('.gs-status').first().innerText(), /Eingelöst am 1\.12\./);
+  const r = await page.evaluate(() => ({ ort: lernOrtTag('2026-11-30T22:32:00Z'), rein: lernOrtTag('2026-12-01'), tag: lernTag('2026-12-01') }));
+  assert.deepEqual(r, { ort: '2026-12-01', rein: '2026-12-01', tag: '1.12.' });
+  const { page: p2 } = await setup(t, { gestaltung: 'tag', zeitzone: 'America/Los_Angeles' }); await p2.goto(origin + '/#/info'); await p2.waitForFunction(() => typeof lernTag === 'function');
+  assert.deepEqual(await p2.evaluate(() => [lernTag('2026-12-01'), lernOrtTag('2026-12-01T05:00:00Z')]), ['1.12.', '2026-11-30']);
+});
+test('App-13 (Umbruch): langes Zahlwort in schmaler Bordkarte (auch Antwortknopf mit overflow-wrap: anywhere) bricht nur an den Fugen …tausend|…hundert|…und|…zig, nie mitten in einer Silbe', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' }); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernMathe === 'function');
+  const r = await page.evaluate(() => { const ergebnis = [];
+    for (const [wort, breite] of [['neuntausendneunhundertneunundneunzig', 160], ['neuntausendneunhundertneunundneunzig', 230], ['neuntausendneunhundertneunundneunzig', 300], ['dreihundertsiebenundzwanzigtausend', 200]]) { // Knopfbreiten 320–390 px
+      const box = document.createElement('div'); box.style.cssText = `width:${breite}px;font-size:20px;overflow-wrap:anywhere;font-family:sans-serif`; box.append(...[].concat(lernMathe(wort))); document.body.append(box);
+      const tn = [...box.childNodes].find((n) => n.nodeType === 3) || box.firstChild; const txt = tn.textContent; const brueche = []; let oben = null, sichtbar = 0;
+      for (let i = 0; i < txt.length; i++) { if (txt[i] === '­') continue; const rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + 1); const links = Math.round(rg.getBoundingClientRect().left); // neue Zeile = Sprung zurück an den linken Rand (die Oberkante des ersten Zeichens meldet Chrome teils noch für die alte Zeile)
+        if (oben !== null && links < oben - 5) brueche.push(sichtbar); oben = links; sichtbar++; }
+      const fugen = []; const re = /(tausend|hundert|und|zig)(?=.)/gi; let m; while ((m = re.exec(wort))) fugen.push(m.index + m[0].length);
+      ergebnis.push({ wort, breite, brueche, fugen, ok: brueche.length > 0 && brueche.every((b) => fugen.includes(b)) }); box.remove(); }
+    return ergebnis; });
+  for (const x of r) assert.ok(x.ok, JSON.stringify(x));
+});
+
+// App-13 (Befund 429 vom Webhoster): Flaggen bei aktivem Service Worker – wie viele Abrufe löst Zoomen/Ziehen/Blatt aus, und bleiben sie bei 429 sichtbar?
+test('App-13 (Flaggen, Service Worker aktiv): Zoomen, Ziehen und Ortsblatt holen keine Flagge erneut beim Server; danach 429 vom Webhoster → alle Flaggen bleiben sichtbar, Regel-Universum kommt aus dem Cache', async (t) => {
+  const srv = rkServer(); flaggenAbrufe.length = 0; flaggenStatus = 0;
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, sw: true }); t.after(() => { flaggenStatus = 0; ruDatenStatus = 0; });
+  await page.goto(origin + '/#/reise/1'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await page.locator('.rk .rk-pin').first().waitFor(); await page.waitForTimeout(800);
+  const n0 = flaggenAbrufe.length; const anfr0 = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.includes('/flaggen/')).length);
+  for (let i = 0; i < 3; i++) { await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(350); }
+  const b = await page.locator('.rk-rahmen').boundingBox(); await page.mouse.move(b.x + 200, b.y + 300); await page.mouse.down(); await page.mouse.move(b.x + 120, b.y + 250, { steps: 25 }); await page.mouse.up(); await page.waitForTimeout(400);
+  await page.getByRole('button', { name: 'Herauszoomen' }).click(); await page.waitForTimeout(400);
+  const anfr = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.name.includes('/flaggen/')).length) - anfr0;
+  const schon = new Set(flaggenAbrufe.slice(0, n0)); const danach = flaggenAbrufe.slice(n0); const erneut = danach.filter((x) => schon.has(x));
+  console.log(`# App-13 Flaggen beim ersten Zeichnen ${n0} Serverabrufe (${schon.size} verschiedene); danach 3× Zoom + Ziehen + Herauszoomen: ${anfr} Anfragen der Seite, ${danach.length} beim Server, davon ${erneut.length} für schon geladene Flaggen (neu sichtbar: ${[...new Set(danach)].length})`);
+  assert.equal(erneut.length, 0, 'keine schon geladene Flagge erneut beim Server angefragt (Cache zuerst)');
+  // jetzt drosselt der Webhoster: 429 für Flaggen UND Regel-Daten
+  flaggenStatus = 429;
+  for (let i = 0; i < 2; i++) { await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(350); }
+  const pin = page.locator('.rk-pin[data-id]').first(); await pin.locator('.rk-kopfring').click({ force: true }); await page.waitForTimeout(600);
+  const lage = await page.evaluate(() => [...document.querySelectorAll('.rk image, .rk img, .rk-blatt img')].map((i) => ({ datei: i.dataset.flaggeFehlt || (i.getAttribute('href') || i.getAttribute('src') || '').split('/').pop(),
+    ersetzt: !!i.dataset.flaggeFehlt, kaputt: i.tagName === 'IMG' && i.complete && !i.naturalWidth && !(i.getAttribute('src') || '').startsWith('data:') })).filter((x) => /\.svg$/.test(x.datei)));
+  const ok200 = new Set(flaggenAbrufe.slice(0, n0 + danach.length).map((x) => x.split('/').pop())); // vor dem 429 erfolgreich geladen
+  const falsch = lage.filter((x) => x.kaputt || (x.ersetzt && ok200.has(x.datei)));
+  console.log(`# App-13 bei 429: ${lage.length} Flaggenbilder, ${lage.filter((x) => x.ersetzt).length} nie geladene mit Platzhalter, ${falsch.length} falsch`);
+  assert.deepEqual(falsch, [], 'schon geladene Flaggen bleiben sichtbar; nie kaputtes Bild');
+  // Regel-Universum: einmal geladen (200), dann 429 → aus dem Cache
+  ruDatenStatus = 200; await page.goto(origin + '/#/regeln/1'); await page.locator('.ru-universum, .ru-fehler').first().waitFor({ timeout: 15000 });
+  ruDatenStatus = 429; await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller); await page.goto(origin + '/#/regeln/1');
+  await page.locator('.ru-universum, .ru-fehler').first().waitFor({ timeout: 15000 });
+  assert.equal(await page.locator('.ru-fehler').count(), 0, 'Regel-Universum bei 429 aus dem Cache'); assert.equal(ruDatenAbrufe.at(-1), 429);
+});
+
+// ---------- App-16 (Werkstatt-Nachricht 1291) ----------
+test('App-16/1: Sitzungswechsel WÄHREND der Wartefrist – lernLadeKind liefert null (nie Name/Klasse der alten Sitzung mit Fehlerhinweis)', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' });
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_plan_setzen') await new Promise((ok) => setTimeout(ok, 20000)); return route.fallback().catch(() => {}); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernLadeKind === 'function');
+  const r = await page.evaluate(async () => { LERN_WARTE_MS = 1500;
+    const o = window.lernCallNetz; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto') lernVergessen(d?.lernender_id); return w; };
+    lernCall('schule_plan_setzen', { lernender_id: 2, x: 1 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 30));
+    const p = lernLadeKind(2, { still: true }); await new Promise((ok) => setTimeout(ok, 700)); localStorage.setItem('ks_token', 'sitzung-b-zum-test');
+    const d = await p; return d === null ? 'null' : `geliefert (${d.kind?.name}, kontoFehler ${d.kontoFehler})`; });
+  assert.equal(r, 'null');
+});
+// echte Antwortform des Servers: HTTP 400 + JSON { ok: false, fehler }
+const app16Fehl = (status, fehler) => ({ status, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler }) });
+test('App-16/2: Konto-Absage „Kein Zugriff auf diesen Lernenden“ (HTTP 400) → „Kein Zugriff“ ohne Wiederholung; andere fachliche 400 ohne Wiederholung; 400 „Interner Fehler“ bleibt wiederholbar', async (t) => {
+  for (const [fehler, erw] of [['Kein Zugriff auf diesen Lernenden', 'zugriff'], ['Ungültige Eingabe', 'abgelehnt'], ['Interner Fehler – bitte später erneut versuchen.', 'wieder']]) {
+    const { page } = await setup(t, { gestaltung: 'tag' }); let n = 0;
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === 'schule_konto') { n++; return route.fulfill(app16Fehl(400, fehler)); } return route.fallback(); });
+    await page.goto(origin + '/#/reisepass/2'); await page.waitForFunction(() => location.hash === '#/reisepass/2' && !!document.querySelector('main .lr-konto-fehler'), null, { timeout: 10000 });
+    const txt = await page.locator('main .lr-konto-fehler').innerText(); const knopf = await page.locator('.lr-konto-nochmal').count();
+    if (erw === 'zugriff') { assert.match(txt, /Kein Zugriff/, fehler); assert.equal(knopf, 0, fehler); assert.equal(n, 1, `${fehler}: keine automatische Wiederholung`); }
+    if (erw === 'abgelehnt') { assert.doesNotMatch(txt, /Kein Zugriff/); assert.equal(knopf, 0, fehler); assert.equal(n, 1, `${fehler}: keine automatische Wiederholung`); }
+    if (erw === 'wieder') { assert.match(txt, /Stand konnte nicht geladen werden/); assert.equal(knopf, 1, fehler); assert.equal(n, 2, `${fehler}: einmal automatisch wiederholt`); }
+    await page.close();
+  }
+});
+test('App-16/3: still ist nur der Elternabruf mit exakt „Nur Eltern“ (HTTP 400) – 403 „Nur Eltern“, abweichender Text und dieselbe Meldung bei schule_konto sind nicht still', async (t) => {
+  const fall = async (aktion, status, fehler) => { const { page } = await setup(t, { gestaltung: 'tag' });
+    await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+      if (b.aktion === aktion) return route.fulfill(app16Fehl(status, fehler)); return route.fallback(); });
+    if (aktion === 'schule_eltern') { await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(400); }
+    else { await page.goto(origin + '/#/reisepass/2'); await page.waitForFunction(() => !!document.querySelector('main .lr-konto-fehler, main .lr-stats'), null, { timeout: 10000 }); }
+    const n = await page.locator('.lr-eltern-fehler, main .lr-konto-fehler').count(); await page.close(); return n; };
+  assert.equal(await fall('schule_eltern', 400, 'Nur Eltern'), 0, 'erwartete Rollenabsage: still');
+  assert.equal(await fall('schule_eltern', 403, 'Nur Eltern'), 1, '403: Zugriff fehlt');
+  assert.equal(await fall('schule_eltern', 400, 'Nur Eltern oder Leitung'), 1, 'anderer Text: nicht still');
+  assert.equal(await fall('schule_konto', 400, 'Nur Eltern'), 1, 'Konto: nicht still');
+});
+test('App-16/4: Wartefrist über die äußere Wiederholung – erst Netzfehler nach 1000 ms, dann offene Buchung: kontoFehler nach höchstens einer Frist ab Start (1500 ms), nicht 2500 ms', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag' }); let erster = true;
+  await page.route('**/functions/v1/lernen-api/**', async (route) => { const b = JSON.parse(route.request().postData() || '{}');
+    if (b.aktion === 'schule_plan_setzen') { await new Promise((ok) => setTimeout(ok, 20000)); return route.fallback().catch(() => {}); }
+    if (b.aktion === 'schule_konto' && erster) { erster = false; await new Promise((ok) => setTimeout(ok, 1000)); return route.abort('failed'); }
+    return route.fallback(); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernLadeKind === 'function');
+  const r = await page.evaluate(async () => { LERN_WARTE_MS = 1500;
+    const o = window.lernCallNetz; window.lernCallNetz = async (a, d) => { const w = await o(a, d); if (a === 'schule_konto') lernVergessen(d?.lernender_id); return w; };
+    lernCall('schule_plan_setzen', { lernender_id: 2, x: 1 }).catch(() => null); await new Promise((ok) => setTimeout(ok, 30));
+    const t0 = performance.now(); const d = await lernLadeKind(2, { still: true }); return { ms: performance.now() - t0, fehler: d?.kontoFehler ?? null }; });
+  console.log(`# App-16/4 Wartefrist 1500 ms, Netzfehler nach 1000 ms → kontoFehler nach ${Math.round(r.ms)} ms`);
+  assert.ok(r.fehler); assert.ok(r.ms < 1500 + 400, `ein absoluter Endzeitpunkt (${Math.round(r.ms)} ms)`);
+});
+
+// ---------- App-15: Rahmenschmuck für alle (ausgeliefert karte: true) ----------
+test('App-15: Schmuck für alle – normales Kind im Fenster sieht ihn (ausgelieferter Stand), außerhalb des Fensters und bei Geräteschalter aus nicht; Pins unter dem Gehänge antippbar; Ziehen/Zoomen lädt durch den Schmuck nichts nach', async (t) => {
+  const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'); assert.match(quelle, /const LERN_ADVENT = \{[^}]*karte: true/);
+  const fall = async (opt) => { const { page } = await advSeite(t, { karte: true, ausgeliefert: null, gestaltung: 'tag', ...opt }); await advReise(page); await page.waitForTimeout(500); return page; };
+  { const page = await fall({}); // Kind 1 (kein Testkind), im Fenster (Gerät „an“)
+    assert.equal(await page.locator('.rk-fest-rand svg.rkf-statisch').count(), 1, 'normales Kind: Schmuck');
+    assert.equal(await page.locator('.rk-fest-rand').evaluate((e) => getComputedStyle(e).pointerEvents), 'none');
+    const anfragen = []; page.on('request', (r) => { if (!/lernen-api|flaggen\//.test(r.url())) anfragen.push(r.url()); });
+    for (let i = 0; i < 2; i++) { await page.getByRole('button', { name: 'Hineinzoomen' }).click(); await page.waitForTimeout(300); }
+    const b = await page.locator('.rk-rahmen').boundingBox(); await page.mouse.move(b.x + 200, b.y + 300); await page.mouse.down(); await page.mouse.move(b.x + 140, b.y + 80, { steps: 15 }); await page.mouse.up(); await page.waitForTimeout(400);
+    assert.deepEqual(anfragen, [], 'Schmuck lädt beim Ziehen/Zoomen keine Dateien');
+    // Pin unter dem Gehänge: Treffer geht an den Pin
+    const unter = await page.evaluate(() => { const rb = document.querySelector('.rk-fest-rand').getBoundingClientRect();
+      return [...document.querySelectorAll('.rk-pin .rk-kopfring')].map((k) => k.getBoundingClientRect()).filter((r) => r.top < rb.bottom && r.bottom > rb.top && r.width)
+        .map((r) => document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('.rk-pin, .rk-fest-rand')?.className.baseVal ?? null); });
+    assert.ok(unter.every((c) => c && /rk-pin/.test(c)), `Pins unter dem Gehänge treffen den Pin: ${JSON.stringify(unter)}`);
+    await page.close(); }
+  { const page = await fall({ advent: null, datum: '2026-11-20T12:00:00' }); assert.equal(await page.locator('.rk-fest-rand').count(), 0, 'außerhalb des Fensters: kein Schmuck'); await page.close(); }
+  { const page = await fall({ geraet: 'aus' }); assert.equal(await page.locator('.rk-fest-rand').count(), 0, 'Geräteschalter aus: kein Schmuck'); await page.close(); }
+});
+
+// ---------- App-14: einheitliche Prozentzahl (Etappen wie Reisekarte), Flüge eindeutig beschriftet ----------
+test('App-14: „Mein Weg“ › Stand zeigt für die eigene Schulart dieselbe Etappen-Prozentzahl wie die Reisekarte (26 %), Flüge daneben; andere Linien nur als Flüge (Bruch, kein %); Reisepass mit gelandeten Flügen; Eltern-Startseite eindeutig', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer() });
+  await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor();
+  const minis = await page.locator('.lr-mini').allInnerTexts();
+  const gym = minis.find((x) => /^GYM/.test(x.trim())) || ''; assert.match(gym, /26 % · \d+\/\d+ Flüge/, JSON.stringify(minis));
+  for (const x of minis.filter((x) => x !== gym)) assert.doesNotMatch(x, /%/, `andere Linie ohne Prozent: ${x}`);
+  const ringe = await page.locator('.lr-lp-halt').evaluateAll((as) => as.map((a) => [a.getAttribute('aria-label'), a.querySelector('.lr-lp-wert')?.textContent || '']));
+  const gym5 = ringe.find(([l]) => /Gymnasium.*5|Klasse 5/.test(l) && /deine Stufe/.test(l)); assert.ok(gym5, JSON.stringify(ringe.slice(0, 4)));
+  assert.equal(gym5[1], '26%', 'Ring der eigenen Klasse = Etappen-Prozent'); assert.match(gym5[0], /26 Prozent der Etappen, \d+ von \d+ Flügen gelandet/);
+  const fremd = ringe.filter(([l]) => !/Gymnasium/.test(l)); assert.ok(fremd.length && fremd.every(([, w]) => !/%/.test(w)), 'andere Linien: kein Prozent');
+  assert.match(await page.locator('.lr-mass-erkl').innerText(), /Prozent = gelandete Etappen/);
+  // Klassen-Detail
+  await page.goto(origin + '/#/weg/1-stand-gym_by-5'); await page.locator('.lr-pass-karte').waitFor();
+  assert.match(await page.locator('.lr-pass-karte .lr-fortschritt').innerText(), /26 % der Etappen · \d+ von \d+ Flügen gelandet/);
+  // Reisepass
+  await page.goto(origin + '/#/reisepass/1'); await page.locator('.lr-pass-gelandet').waitFor();
+  assert.match(await page.locator('.lr-pass-gelandet').innerText(), /✈ \d+ Flüge? gelandet · Einen Stempel gibt es, wenn alle Flüge eines Ortes geschafft sind\./);
+  // Eltern-/Lehrer-Startseite
+  await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(300);
+  const txt = await page.locator('main').innerText();
+  assert.match(txt, /26 % der Etappen von Klasse 5 gelandet/); assert.doesNotMatch(txt, /\d+ % von Klasse \d+ gelandet/, 'kein unbeschriftetes Prozent');
 });

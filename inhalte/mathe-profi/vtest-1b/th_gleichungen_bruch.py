@@ -288,20 +288,21 @@ neu(T, "scheinloesung", "sicherung", "darstellung", W(
     lambda: _aequivalent_fuer_alle_c(), pos=1),
     lp=LP, idee="aequivalent_mit_bedingung")
 # ───────── verhaeltnis ─────────
-# Test (Stufe 3), Nachbesserung Welle 1, Runde 5 (Gegenprüfung 1307): vorher waren beide Verhältnisgleichungen vorgegeben.
-# Jetzt muss man aus einer Verhältnisänderung (zu beiden Zutaten kommt etwas dazu) die Verhältnisgleichung selbst aufstellen.
+# Test (Stufe 3), Nachbesserung Welle 1, Runden 5 und 6 (Gegenprüfung 1307): vorher waren beide Verhältnisgleichungen vorgegeben.
+# Jetzt muss man aus einer Verhältnisänderung (zu beiden Sorten kommt etwas dazu) die Verhältnisgleichung selbst aufstellen.
+# Runde 6: anderer Zusammenhang (Murmeln statt Mehl/Zucker), damit die Aufgabe nicht mit der Übung zu Mehl : Zucker 5 : 2 → 5 : 4 verwechselt wird.
 neu(T, "verhaeltnis", "test", "transfer", L(
-    "In einer Schüssel liegen Mehl und Zucker im Verhältnis 3 : 1. Man gibt 50 g Mehl und 100 g Zucker dazu. Danach stehen Mehl und Zucker im Verhältnis 2 : 1. "
-    "Wie viel Gramm Mehl und wie viel Gramm Zucker lagen vorher in der Schüssel?",
-    "Mehl vorher: □ g; Zucker vorher: □ g", [450, 150], ["3 * (200 - 50)", "200 - 50"],
-    [next(3 * z for z in range(1, 2001) if (3 * z + 50) * 1 == 2 * (z + 100)), next(z for z in range(1, 2001) if (3 * z + 50) * 1 == 2 * (z + 100))],
-    "Vorher sind es z g Zucker und 3 · z g Mehl (Verhältnis 3 : 1). Danach sind es 3z + 50 g Mehl und z + 100 g Zucker im Verhältnis 2 : 1: "
-    "(3z + 50) : (z + 100) = 2 : 1. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · (3z + 50) = 2 · (z + 100), also 3z + 50 = 2z + 200 und z = 150. "
-    "Vorher lagen 150 g Zucker und 450 g Mehl in der Schüssel. Probe: danach 500 g Mehl und 250 g Zucker, 500 : 250 = 2 : 1.",
-    {0: [(600, "die 50 g Mehl vergessen: 3z = 2 · (z + 100) gibt z = 200 und Mehl 3 · 200", "3 * 200"),
-         (500, "das Mehl nach dem Dazugeben genannt: 450 + 50", "450 + 50")],
-     1: [(200, "die 50 g Mehl vergessen: 3z = 2 · (z + 100) gibt z = 200", "200"),
-         (250, "den Zucker nach dem Dazugeben genannt: 150 + 100", "150 + 100")]}),
+    "In einem Glas liegen rote und blaue Murmeln im Verhältnis 3 : 1. Es kommen 20 rote und 40 blaue Murmeln dazu. Danach stehen rote und blaue Murmeln im Verhältnis 2 : 1. "
+    "Wie viele rote und wie viele blaue Murmeln lagen vorher im Glas?",
+    "rote vorher: □; blaue vorher: □", [180, 60], ["3 * (80 - 20)", "80 - 20"],
+    [next(3 * z for z in range(1, 2001) if (3 * z + 20) * 1 == 2 * (z + 40)), next(z for z in range(1, 2001) if (3 * z + 20) * 1 == 2 * (z + 40))],
+    "Vorher sind es z blaue und 3 · z rote Murmeln (Verhältnis 3 : 1). Danach sind es 3z + 20 rote und z + 40 blaue im Verhältnis 2 : 1: "
+    "(3z + 20) : (z + 40) = 2 : 1. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · (3z + 20) = 2 · (z + 40), also 3z + 20 = 2z + 80 und z = 60. "
+    "Vorher lagen 180 rote und 60 blaue Murmeln im Glas. Probe: danach 200 rote und 100 blaue, 200 : 100 = 2 : 1.",
+    {0: [(240, "die 20 roten Murmeln vergessen: 3z = 2 · (z + 40) gibt z = 80 und rot 3 · 80", "3 * 80"),
+         (200, "die roten Murmeln nach dem Dazugeben genannt: 180 + 20", "180 + 20")],
+     1: [(80, "die 20 roten Murmeln vergessen: 3z = 2 · (z + 40) gibt z = 80", "80"),
+         (100, "die blauen Murmeln nach dem Dazugeben genannt: 60 + 40", "60 + 40")]}),
     lp=LP, idee="verhaeltnis_aus_aenderung_aufstellen")
 # Korrektur 1: Modellwahl – additiv (Alter) oder multiplikativ (Rezept)
 neu(T, "verhaeltnis", "korrektur", "einkleidung", L(

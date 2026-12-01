@@ -643,30 +643,30 @@
    "bauplan": "a",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine einzelne Gleichung beurteilt oder geschickt gerechnet; hier ist das Ergebnis der Prüfung gegeben und gefragt ist die Regel, die alle vier Fälle erklärt. Jede falsche Regel passt zu einem Teil der Zeilen und wird erst durch eine andere Zeile widerlegt (glatte Zahl in D, getrennte Faktoren in C, Stellung von □ in A). Einsetzen einer Zahl liefert nur, was der Text schon sagt; die Regel muss man verstanden haben. Anders als 034 (eine richtige Zeile unter festen Rechnungen wählen) und 032 (zwei Produkte vergleichen). Warum kein Schema: kein Bestandsformat, keine Rechnung als Lösungsweg.",
+   "abgrenzung": "Dort wird eine einzelne Gleichung beurteilt oder geschickt gerechnet; hier ist das Ergebnis der Prüfung gegeben und gefragt ist die Begründung an den vier Zeilen. Alle vier Möglichkeiten sind gleich gebaut und nennen je einen Grund für B und D; jede falsche wird erst an einer bestimmten Zeile widerlegt (glatte Zahl in D, Nachbarn in B und C, Tauschen in A, B und D). Einsetzen einer Zahl liefert nur, was der Text schon sagt; die Regel muss man verstanden haben. Anders als 034 (eine richtige Zeile unter festen Rechnungen wählen) und 032 (zwei Produkte vergleichen). Warum kein Schema: kein Bestandsformat, keine Rechnung als Lösungsweg.",
    "regel": "rr.tauschen",
    "regel_name": "Tauschen, Klammern, Zusammenfassen",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Zusammenfassen klappt immer dann, wenn dabei eine glatte Zahl entsteht: Bei A und C entsteht eine glatte Zahl, bei B und D nicht.",
+     "antwort": "Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die glatte Zahl für die Regel gehalten; D liefert aber mit 25 · 4 = 100 auch eine glatte Zahl und ändert den Wert trotzdem"
+     "beschreibung": "Die glatte Zahl für den Grund gehalten; bei D ist 25 · 4 = 100 aber glatt, und der Wert ändert sich trotzdem"
     },
     {
      "index": 2,
-     "antwort": "Zusammenfassen klappt nur bei Zahlen, die direkt nebeneinander stehen: Bei A und C ist das so, bei B und D nicht.",
+     "antwort": "Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, nur Nachbarn dürften zusammen; in C stehen 8 und 125 getrennt und der Wert bleibt, in B stehen 75 und 25 nebeneinander und er ändert sich"
+     "beschreibung": "Gedacht, nur Nachbarn dürften zusammengefasst werden; in B stehen 75 und 25 nebeneinander, in C stehen 8 und 125 getrennt"
     },
     {
      "index": 3,
-     "antwort": "Zusammenfassen klappt nur, wenn □ ganz vorn steht: Bei A und C steht □ vorn, bei B und D nicht.",
+     "antwort": "Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gedacht, die Stellung von □ entscheide; in A und C steht □ gerade nicht vorn, in B und D steht □ vorn"
+     "beschreibung": "Tauschen und Zusammenfassen verwechselt; in B und D bleibt die Reihenfolge gleich und es wird zusammengefasst, in A wird die 25 zur 4 getauscht"
     }
    ],
    "ersetzt_test": true,
@@ -678,18 +678,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um. A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Regel erklärt alle vier Zeilen richtig?"
+     "text": "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um. A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Begründung passt zu allen vier Zeilen?"
     },
     "a": [
-     "Zusammenfassen klappt immer dann, wenn dabei eine glatte Zahl entsteht: Bei A und C entsteht eine glatte Zahl, bei B und D nicht.",
-     "Tauschen und zusammenfassen ändert den Wert nur bei plus und mal nicht: A und C haben nur mal, B fasst bei minus und D bei geteilt zusammen.",
-     "Zusammenfassen klappt nur bei Zahlen, die direkt nebeneinander stehen: Bei A und C ist das so, bei B und D nicht.",
-     "Zusammenfassen klappt nur, wenn □ ganz vorn steht: Bei A und C steht □ vorn, bei B und D nicht."
+     "Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.",
+     "Bei B wird bei minus zusammengefasst und bei D bei geteilt; A und C haben nur Malzeichen.",
+     "Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.",
+     "Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst."
     ],
     "o": {
      "index": 1
     },
-    "w": "Tauschen und zusammenfassen darfst du nur bei plus und mal. A: nur mal, 4 und 25 werden zusammengefasst (100). C: nur mal, 8 · 125 = 1 000 und · 3 gibt 3 000; dass 8 und 125 getrennt stehen, stört nicht, denn bei mal darf man tauschen. B: Bei minus wird zusammengefasst; mit □ = 200 ist links 200 − 75 − 25 = 100, rechts 200 − 50 = 150. D: Geteilt und mal werden zusammengefasst; mit □ = 200 ist links 200 : 25 · 4 = 32, rechts 200 : 100 = 2. Die anderen Regeln passen nicht zu den Zeilen: D liefert auch die glatte Zahl 100, in C stehen 8 und 125 nicht nebeneinander, und in A und C steht □ nicht vorn."
+    "w": "Tauschen und zusammenfassen darfst du nur bei plus und mal. A: nur mal, 4 und 25 werden zusammengefasst (100). C: nur mal, 8 · 125 = 1 000 und · 3 gibt 3 000; dass 8 und 125 getrennt stehen, stört nicht, denn bei mal darf man tauschen. B: Bei minus wird zusammengefasst; mit □ = 200 ist links 200 − 75 − 25 = 100, rechts 200 − 50 = 150. D: Geteilt und mal werden zusammengefasst; mit □ = 200 ist links 200 : 25 · 4 = 32, rechts 200 : 100 = 2. Die anderen Begründungen stimmen an den Zeilen nicht: Bei D ist 25 · 4 = 100 glatt; in B stehen 75 und 25 nebeneinander, in C stehen 8 und 125 getrennt; in B und D wird nichts getauscht, in A dagegen schon."
    }
   },
   {

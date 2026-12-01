@@ -114,26 +114,26 @@ neu(T, "termaufbau", "test", "begruenden", W(
     unterschied="Dort wird eine einzelne Aussage an einem genannten Term bestätigt oder widerlegt; hier gelten die Aussagen für alle Terme, und man muss selbst Gegenbeispiele finden. Warum kein Schema: Es ist kein konkreter Term zu benennen; die richtige Aussage braucht die Begründung über den letzten Rechenschritt, die falschen werden nur durch selbst gesuchte Gegenbeispiele widerlegt. Ersetzt 030 (A2).")
 # ═════════ vorteil ═════════
 # Nachbesserung Welle 1, Runde 5 (Gegenprüfung 1307): Die Zählfrage („bei wie vielen …“) ließ sich durch Einsetzen einer Zahl lösen.
-# Jetzt steht im Text, welche Umformungen den Wert erhalten; gefragt ist die Regel, die alle vier Zeilen erklärt. Einsetzen hilft dabei nicht,
-# jede falsche Regel ist eine echte Fehlvorstellung und wird von mindestens einer Zeile widerlegt.
+# Jetzt steht im Text, welche Umformungen den Wert erhalten; gefragt ist die Begründung an den Zeilen (Runde 6: alle vier Möglichkeiten gleich gebaut,
+# jede nennt einen Grund für B und für D; keine gibt den Wortlaut der Karte wieder). Einsetzen hilft dabei nicht.
 neu(T, "vorteil", "test", "begruenden", W(
     "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um. "
     "A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. "
-    "Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Regel erklärt alle vier Zeilen richtig?",
-    "Tauschen und zusammenfassen ändert den Wert nur bei plus und mal nicht: A und C haben nur mal, B fasst bei minus und D bei geteilt zusammen.",
-    [("Zusammenfassen klappt immer dann, wenn dabei eine glatte Zahl entsteht: Bei A und C entsteht eine glatte Zahl, bei B und D nicht.",
-      "Die glatte Zahl für die Regel gehalten; D liefert aber mit 25 · 4 = 100 auch eine glatte Zahl und ändert den Wert trotzdem", 25 * 4 == 100 and 200 // 25 * 4 != 200 // 100),
-     ("Zusammenfassen klappt nur bei Zahlen, die direkt nebeneinander stehen: Bei A und C ist das so, bei B und D nicht.",
-      "Gedacht, nur Nachbarn dürften zusammen; in C stehen 8 und 125 getrennt und der Wert bleibt, in B stehen 75 und 25 nebeneinander und er ändert sich", 8 * 300 * 125 * 3 == 300 * 3000 and 300 - 75 - 25 != 300 - (75 - 25)),
-     ("Zusammenfassen klappt nur, wenn □ ganz vorn steht: Bei A und C steht □ vorn, bei B und D nicht.",
-      "Gedacht, die Stellung von □ entscheide; in A und C steht □ gerade nicht vorn, in B und D steht □ vorn", True)],
+    "Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Begründung passt zu allen vier Zeilen?",
+    "Bei B wird bei minus zusammengefasst und bei D bei geteilt; A und C haben nur Malzeichen.",
+    [("Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.",
+      "Die glatte Zahl für den Grund gehalten; bei D ist 25 · 4 = 100 aber glatt, und der Wert ändert sich trotzdem", 25 * 4 == 100 and 200 // 25 * 4 != 200 // 100),
+     ("Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.",
+      "Gedacht, nur Nachbarn dürften zusammengefasst werden; in B stehen 75 und 25 nebeneinander, in C stehen 8 und 125 getrennt", True),
+     ("Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst.",
+      "Tauschen und Zusammenfassen verwechselt; in B und D bleibt die Reihenfolge gleich und es wird zusammengefasst, in A wird die 25 zur 4 getauscht", True)],
     "Tauschen und zusammenfassen darfst du nur bei plus und mal. A: nur mal, 4 und 25 werden zusammengefasst (100). C: nur mal, 8 · 125 = 1 000 und · 3 gibt 3 000; dass 8 und 125 getrennt stehen, stört nicht, denn bei mal darf man tauschen. "
     "B: Bei minus wird zusammengefasst; mit □ = 200 ist links 200 − 75 − 25 = 100, rechts 200 − 50 = 150. D: Geteilt und mal werden zusammengefasst; mit □ = 200 ist links 200 : 25 · 4 = 32, rechts 200 : 100 = 2. "
-    "Die anderen Regeln passen nicht zu den Zeilen: D liefert auch die glatte Zahl 100, in C stehen 8 und 125 nicht nebeneinander, und in A und C steht □ nicht vorn.",
+    "Die anderen Begründungen stimmen an den Zeilen nicht: Bei D ist 25 · 4 = 100 glatt; in B stehen 75 und 25 nebeneinander, in C stehen 8 und 125 getrennt; in B und D wird nichts getauscht, in A dagegen schon.",
     all(4 * q * 25 == q * 100 and 8 * q * 125 * 3 == q * 3000 and q - 75 - 25 != q - (75 - 25) and F(q, 25) * 4 != F(q, 100) for q in range(200, 5001, 100)),
     lage=1), regel=RT, idee="regel_zu_umformungen_waehlen", bauplan="a", schema=False, alt=None,
     bestand="themen vorteil „Welche Gleichung ist falsch? … 69 − 8 = 8 − 69 …“; „Rechne geschickt: 1 + 2 + 3 + … + 19 + 20“; „Für welche Zahl a gilt 4 · a · 25 = 2 300?“",
-    unterschied="Dort wird eine einzelne Gleichung beurteilt oder geschickt gerechnet; hier ist das Ergebnis der Prüfung gegeben und gefragt ist die Regel, die alle vier Fälle erklärt. Jede falsche Regel passt zu einem Teil der Zeilen und wird erst durch eine andere Zeile widerlegt (glatte Zahl in D, getrennte Faktoren in C, Stellung von □ in A). "
+    unterschied="Dort wird eine einzelne Gleichung beurteilt oder geschickt gerechnet; hier ist das Ergebnis der Prüfung gegeben und gefragt ist die Begründung an den vier Zeilen. Alle vier Möglichkeiten sind gleich gebaut und nennen je einen Grund für B und D; jede falsche wird erst an einer bestimmten Zeile widerlegt (glatte Zahl in D, Nachbarn in B und C, Tauschen in A, B und D). "
     "Einsetzen einer Zahl liefert nur, was der Text schon sagt; die Regel muss man verstanden haben. Anders als 034 (eine richtige Zeile unter festen Rechnungen wählen) und 032 (zwei Produkte vergleichen). Warum kein Schema: kein Bestandsformat, keine Rechnung als Lösungsweg.")
 neu(T, "vorteil", "korrektur", "mehrschritt", W(
     "Ohne die Produkte auszurechnen: Welche Aussage über 36 · 4 375 · 5 und 18 · 4 375 · 10 stimmt?",

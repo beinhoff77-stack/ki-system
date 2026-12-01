@@ -6280,3 +6280,87 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .lern-rechtseite h2 { margin: 0; font-size: 1.2rem; }
 .lern-rechtseite p { margin: 0; color: var(--muted); }
 .lern-rechtseite .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-control); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
+
+/* App-24 (0.99.0): Zieldatum – Datumsstempel über der Karte, Block in „Mein Weg → Stand“, Lehrer-Zeile und Maske */
+.lr-zd { --zd-f: #4A5563; display: flex; align-items: center; gap: 12px; margin: 6px 12px 8px; color: var(--lr-text, #1F2A24); }
+.lr-zd.lr-zd-ueber-karte { margin: 4px 12px 8px; }
+.lr-zd[data-lage="schneller"] { --zd-f: #1F7A45; } .lr-zd[data-lage="im_plan"] { --zd-f: #2E5E9E; }
+.lr-zd[data-lage="hinterher"] { --zd-f: #C0521A; } .lr-zd[data-lage="geschafft"] { --zd-f: #7A3FA0; } .lr-zd[data-lage="keine_prognose"] { --zd-f: #6B7280; }
+.lr-zd-stempel { flex: 0 0 auto; display: grid; justify-items: center; gap: 0; min-width: 92px; padding: 5px 9px 4px; border: 2.5px solid var(--zd-f); border-radius: 8px; color: var(--zd-f);
+  transform: rotate(-6deg); font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; line-height: 1.05; background: color-mix(in srgb, var(--zd-f) 7%, transparent); }
+.lr-zd-stempel .zd-kopf { font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.lr-zd-stempel .zd-datum { font-size: 22px; font-weight: 800; letter-spacing: .02em; }
+.lr-zd-stempel .zd-jahr { font-size: 10px; font-weight: 600; letter-spacing: .1em; }
+.lr-zd-stempel .zd-wort { font-size: 11px; font-weight: 800; letter-spacing: .08em; border-top: 1.5px solid var(--zd-f); margin-top: 2px; padding-top: 1px; }
+.lr-zd-stempel .zd-wort:empty { display: none; }
+.lr-zd-stempel.zd-schneller { border-style: double; border-width: 5px; transform: rotate(-4deg); }
+.lr-zd-stempel.zd-hinterher { transform: rotate(5deg); border-radius: 2px; }
+.lr-zd-stempel.zd-geschafft { border-radius: 50px; padding: 6px 14px; border-width: 3px; }
+.lr-zd-stempel.zd-ohne { border-style: dashed; transform: rotate(-2deg); }
+.lr-zd .zd-text { min-width: 0; }
+.lr-zd .zd-zeile { margin: 0; font-size: 15px; font-weight: 600; }
+.lr-zd .zd-zeile b { color: var(--zd-f); font-size: 17px; }
+.lr-zd .zd-klein { margin: 1px 0 0; font-size: 13px; color: var(--lr-leise, #5B6660); }
+.lr-zd .zd-klein:empty { display: none; }
+.lr-zd-stempel.zd-neu { animation: lr-zd-auf .7s cubic-bezier(.2, .9, .3, 1.3); }
+@keyframes lr-zd-auf { 0% { transform: scale(1.7) rotate(-14deg); opacity: 0; } 60% { transform: scale(.94) rotate(-5deg); opacity: 1; } 100% { transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .lr-zd-stempel.zd-neu { animation: none; } }
+.lr-abflug-nacht .lr-zd, .lr-nacht .lr-zd { color: var(--lr-text, #EEF2EF); }
+.lr-abflug-nacht .lr-zd[data-lage="schneller"], .lr-nacht .lr-zd[data-lage="schneller"] { --zd-f: #5BD08B; }
+.lr-abflug-nacht .lr-zd[data-lage="im_plan"], .lr-nacht .lr-zd[data-lage="im_plan"] { --zd-f: #7FB2F0; }
+.lr-abflug-nacht .lr-zd[data-lage="hinterher"], .lr-nacht .lr-zd[data-lage="hinterher"] { --zd-f: #FF9A5C; }
+.lr-abflug-nacht .lr-zd[data-lage="geschafft"], .lr-nacht .lr-zd[data-lage="geschafft"] { --zd-f: #D4A2F5; }
+.lr-abflug-nacht .lr-zd[data-lage="keine_prognose"], .lr-nacht .lr-zd[data-lage="keine_prognose"] { --zd-f: #A9B3C1; }
+/* Mein Weg → Stand */
+.lr-zd-weg { --zd-f: #2E5E9E; display: grid; gap: 8px; border-left: 6px solid var(--zd-f); }
+.lr-zd-weg.zd-schneller { --zd-f: #1F7A45; } .lr-zd-weg.zd-hinterher { --zd-f: #C0521A; } .lr-zd-weg.zd-geschafft { --zd-f: #7A3FA0; } .lr-zd-weg.zd-ohne { --zd-f: #6B7280; }
+.lr-zd-weg .lr-ueber { margin: 0; }
+.lr-zd-weg .zd-weg-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.lr-zd-weg .zd-weg-kopf small { display: block; font-size: 13px; color: var(--lr-leise, #5B6660); }
+.lr-zd-weg .zd-weg-datum { font-size: 30px; line-height: 1.1; color: var(--zd-f); }
+.lr-zd-weg .zd-weg-lage { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--zd-f); border: 2px solid var(--zd-f); border-radius: 6px; padding: 3px 8px; transform: rotate(-3deg); white-space: nowrap; }
+.lr-zd-weg .zd-weg-ziel { margin: 0; font-size: 15px; }
+.lr-zd-weg .zd-weg-zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.lr-zd-weg .zd-weg-zahlen > div { display: grid; text-align: center; padding: 6px 2px; border-radius: 10px; background: color-mix(in srgb, var(--zd-f) 8%, transparent); }
+.lr-zd-weg .zd-weg-zahlen b { font-size: 20px; }
+.lr-zd-weg .zd-weg-zahlen small { font-size: 11px; line-height: 1.2; color: var(--lr-leise, #5B6660); }
+.lr-zd-weg .zd-bed-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lr-zd-weg .zd-bed-text { display: block; font-size: 14px; }
+.lr-zd-weg .zd-bed-balken { position: relative; display: block; height: 8px; border-radius: 4px; background: var(--lr-linie, #E3DCCB); margin-top: 3px; }
+.lr-zd-weg .zd-bed-balken i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--zd-f); }
+.lr-zd-weg .zd-bed-balken s { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--lr-text, #1F2A24); }
+.lr-zd-weg .zd-bed-ok .zd-bed-balken i { background: #1F7A45; }
+.lr-abflug-nacht .lr-zd-weg.zd-schneller { --zd-f: #5BD08B; } .lr-abflug-nacht .lr-zd-weg.zd-plan, .lr-abflug-nacht .lr-zd-weg { --zd-f: #7FB2F0; } .lr-abflug-nacht .lr-zd-weg.zd-hinterher { --zd-f: #FF9A5C; } .lr-abflug-nacht .lr-zd-weg.zd-geschafft { --zd-f: #D4A2F5; } .lr-abflug-nacht .lr-zd-weg.zd-ohne { --zd-f: #A9B3C1; }
+/* Lehrer */
+.lr-zd-lehrer { margin: 0 0 8px; }
+.lr-zd-lehrer .lr-zd-zeile { margin: 0; font-size: 13px; }
+.lr-zd-lehrer.zd-hinterher .lr-zd-zeile::before { content: "● "; color: #C0521A; } .lr-zd-lehrer.zd-schneller .lr-zd-zeile::before { content: "● "; color: #1F7A45; }
+.lr-zd-lehrer .lr-zd-aendern { font-size: 13px; min-height: 0; display: inline; }
+.lr-zd-maske { display: grid; gap: 10px; margin-top: 8px; }
+.lr-zd-maske h3 { margin: 0; }
+.lr-zd-maske .lr-zd-reihe, .lr-zd-maske .lr-zd-bed, .lr-zd-maske .lr-zd-komfort, .lr-zd-maske .lr-zd-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.lr-zd-maske .lr-zd-bed-zeilen { display: grid; gap: 6px; }
+.lr-zd-maske .lr-zd-zahl { width: 4.5em; }
+.lr-zd-maske .lr-zd-titel input { width: 100%; box-sizing: border-box; }
+.lr-zd-maske .lr-zd-h { margin: 0; }
+.lr-zd-maske .lr-zd-vorschau { border: 1px dashed var(--border, #ccc); border-radius: 10px; padding: 8px 10px; }
+.lr-zd-maske .lr-zd-vorschau p { margin: 2px 0; }
+.lr-zd-maske .lr-zd-v-kopf.zd-hinterher b { color: #C0521A; } .lr-zd-maske .lr-zd-v-kopf.zd-schneller b { color: #1F7A45; }
+.lr-zd-maske .lr-zd-meldung:empty { display: none; }
+.lr-zd-maske .lr-zd-meldung { color: #B3261E; margin: 0; }
+/* App-24: Maske kompakt (die App setzt Eingaben sonst auf volle Breite) und Textlinks ohne Knopf-Rahmen */
+.lr-zd-lehrer button.lr-textlink, .lr-zd-maske button.lr-textlink { all: unset; cursor: pointer; text-decoration: underline; font-weight: 600; color: inherit; font-size: inherit; }
+.lr-zd-lehrer button.lr-textlink:focus-visible, .lr-zd-maske button.lr-textlink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lr-zd-maske label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; }
+.lr-zd-maske label.lr-zd-titel { display: flex; }
+.lr-zd-maske input, .lr-zd-maske select { width: auto; min-width: 0; margin: 0; padding: 6px 8px; font-size: 15px; min-height: 38px; box-sizing: border-box; }
+.lr-zd-maske .lr-zd-titel input { flex: 1 1 auto; width: auto; }
+.lr-zd-maske .lr-zd-zahl { width: 3.6em; padding-left: 6px; padding-right: 4px; }
+.lr-zd-maske .lr-zd-bed, .lr-zd-maske .lr-zd-komfort { flex-wrap: nowrap; }
+.lr-zd-maske .lr-zd-bed select, .lr-zd-maske .lr-zd-komfort select { max-width: 9.5em; }
+.lr-zd-maske .lr-zd-bed .lr-textlink { padding: 4px 6px; text-decoration: none; }
+.lr-zd-maske .lr-zd-komfort { flex-wrap: wrap; }
+.lr-zd-maske button.secondary, .lr-zd-maske button.primary { width: auto; min-height: 38px; padding: 6px 14px; }
+.lr-zd-maske .lr-zd-bed > span, .lr-zd-maske .lr-zd-komfort > span, .lr-zd-maske label { white-space: nowrap; flex: 0 0 auto; }
+.lr-zd-maske label > select, .lr-zd-maske label > input { white-space: normal; }
+.lr-zd-maske .lr-zd-bed select, .lr-zd-maske .lr-zd-komfort select { max-width: none; flex: 1 1 auto; }

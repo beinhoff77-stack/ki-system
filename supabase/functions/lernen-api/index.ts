@@ -81,8 +81,8 @@ const AKTIONEN: Record<string, string[]> = {
   schule_advent_gutschein_eltern: ['gutschein_id', 'aktion'],
   schule_advent_protokoll: ['lernender_id?', 'anzahl?'],
   // ZD-S1 (Zieldatum je Kind, inhalte/plan/zd-s1-schnittstelle.md): setzen/vorschau/abloesen/lesen nur Eltern/Lehrer, pflegen auch das Kind – die Rechte prüft die Datenbank
-  schule_ziel_setzen: ['lernender_id', 'ziel_id?', 'titel?', 'zieldatum?', 'bedingungen?', 'lerntage_woche?', 'tempo_art?', 'tempo_lerntage?', 'tempo_wochen?', 'mindest_lerntage?', 'schwelle_tage?'],
-  schule_ziel_vorschau: ['lernender_id', 'ziel_id?', 'titel?', 'zieldatum?', 'bedingungen?', 'lerntage_woche?', 'tempo_art?', 'tempo_lerntage?', 'tempo_wochen?', 'mindest_lerntage?', 'schwelle_tage?', 'pausen?'],
+  schule_ziel_setzen: ['lernender_id', 'ziel_id?', 'titel?', 'zieldatum?', 'bedingungen?', 'lerntage_woche?', 'tempo_art?', 'tempo_lerntage?', 'tempo_wochen?', 'mindest_lerntage?', 'schwelle_tage?', 'neu_zaehlen?'],
+  schule_ziel_vorschau: ['lernender_id', 'ziel_id?', 'titel?', 'zieldatum?', 'bedingungen?', 'lerntage_woche?', 'tempo_art?', 'tempo_lerntage?', 'tempo_wochen?', 'mindest_lerntage?', 'schwelle_tage?', 'neu_zaehlen?', 'pausen?'],
   schule_ziel_abloesen: ['lernender_id'],
   schule_ziel_lesen: ['lernender_id'],
   schule_ziel_pflegen: ['lernender_id'], // Fassung 3: Kind für sich selbst oder Eltern/Lehrer – einziger schreibender Zeitpunkt für „erreicht“

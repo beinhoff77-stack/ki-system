@@ -1853,7 +1853,8 @@ function lernPauseFormular({ kinder = [], kindId = null, eintrag = null, fertig 
   });
   return form;
 }
-function lernPauseListe(pausen, { neu }) {
+// 0.99.1 (Gegenprüfung 1333): kindId = bekanntes Kind der Ansicht (jede Pausenzeile gehört genau einem Kind) → Ziel-Pflege nur für dieses Kind
+function lernPauseListe(pausen, { neu, kindId = null }) {
   const heute = lernIso(new Date());
   const tag = (d) => lernTag(String(d).slice(0, 10) + 'T00:00:00');
   if (!pausen.length) return el('p', { class: 'small muted' }, 'Noch nichts eingetragen.');
@@ -1864,9 +1865,9 @@ function lernPauseListe(pausen, { neu }) {
       el('span', {}, el('b', {}, p.von === p.bis ? tag(p.von) : `${tag(p.von)}–${tag(p.bis)}`), p.grund ? ` · ${p.grund}` : '', vorbei ? el('small', { class: 'muted' }, ' · vorbei') : null,
         p.wer ? el('small', { class: 'muted' }, ` · ${String(p.wer).replace(/^[a-z]+:/, '')}`) : null),
       el('span', { class: 'lern-pause-knoepfe' },
-        el('button', { type: 'button', class: 'secondary', onclick: () => lernErsetze(platz, lernPauseFormular({ eintrag: p, fertig: neu })) }, 'Ändern'),
+        el('button', { type: 'button', class: 'secondary', onclick: () => lernErsetze(platz, lernPauseFormular({ eintrag: p, kindId, fertig: neu })) }, 'Ändern'),
         el('button', { type: 'button', class: 'secondary', 'aria-label': `Eintrag ${tag(p.von)} löschen`, onclick: async () => {
-          try { await lernCall('schule_notiz_setzen', { pause: { id: p.id, loeschen: true } }); lernZdNachPause(p.lernender_id ? [Number(p.lernender_id)] : null); neu(); } /* ohne Zuordnung: alle sichtbaren Kinder mit Ziel */ catch (err) { meldung.textContent = err.message; } } }, 'Löschen'), meldung),
+          try { await lernCall('schule_notiz_setzen', { pause: { id: p.id, loeschen: true } }); lernZdNachPause(p.lernender_id ?? kindId ? [Number(p.lernender_id ?? kindId)] : null); neu(); } /* ohne Zuordnung: alle sichtbaren Kinder mit Ziel */ catch (err) { meldung.textContent = err.message; } } }, 'Löschen'), meldung),
       platz);
   }));
 }
@@ -1968,7 +1969,7 @@ async function lernEinstellenBlatt(id) {
     lernErsetze(karte5, el('h3', {}, 'Reisetage und Pausen'),
       el('p', { class: 'small muted' }, 'Eingetragene Tage zählen nicht für „Lernt“ und „kein Lerntag seit …“; ein Tag gilt als Kalendertag am Ort des Kindes. Lernregeln, Wiederholungen und Nachtests ändern sich nicht.'),
       lernPauseFormular({ kindId: id, fertig: () => zeichnePausen(true) }),
-      lernPauseListe(ls.pausen, { neu: () => zeichnePausen(true) }));
+      lernPauseListe(ls.pausen, { neu: () => zeichnePausen(true), kindId: Number(ls?.kind?.id ?? id) }));
   };
   zeichnePausen(false);
   lernErsetze(inhalt, karte1, karte2, karte5, karte3, vorlage);
@@ -8182,8 +8183,18 @@ const lernZdZahl = (n) => (n === null || n === undefined || !Number.isFinite(Num
 const lernZdAbstand = (z) => { const a = Number(z.tage_abstand); if (!Number.isFinite(a) || !z.prognose_datum) return null;
   return a === 0 ? 'genau am Ziel' : a < 0 ? `${-a} ${a === -1 ? 'Tag' : 'Tage'} früher` : `${a} ${a === 1 ? 'Tag' : 'Tage'} hinterher`; };
 // Datum des Stempels: geschafft → geschafft_am; mit Prognose → prognose_datum; sonst das Zieldatum
+// 0.99.1 / ZD-S2 (Zählung ab dem Start des Ziels): neutrale Anzeige bei lage 'gestartet', bei jeder unbekannten Lage und bei fehlendem prognose_datum
+// ohne „hinterher“-Grund – Stempel „ZIEL <Zieldatum>“ in neutraler Farbe, kein „VERSPÄTET“; daneben nur „X Etappen/Lerntag“ und ggf. „seit Start: N gelandet“.
+const LERN_ZD_HINTERHER_GRUND = ['zu_wenig_lerntage', 'keine_landung', 'keine_lerntage_mehr'];
+const lernZdNeutral = (z) => !!z && (z.lage === 'gestartet' || (!LERN_ZD_LAGE[z.lage] && z.lage !== 'wird_berechnet')
+  || (!z.prognose_datum && ['schneller', 'im_plan'].includes(z.lage)) || (!z.prognose_datum && z.lage === 'hinterher' && !LERN_ZD_HINTERHER_GRUND.includes(z.grund)));
+// ZD-S2: tempo_bisher {lerntag, woche} – Zahl oder Tempo-Objekt; nur Information für den Leiter
+const lernZdBisher = (tb, art) => { const x = tb?.[art || 'woche'] ?? tb?.woche ?? tb?.lerntag ?? tb; const n = typeof x === 'number' ? x : x?.etappen_je_lerntag; return lernZdZahl(n); };
+const lernZdSeitStart = (z) => (z?.seit_start && Number.isFinite(Number(z.seit_start.landungen)) ? `seit Start: ${Number(z.seit_start.landungen)} gelandet` : null);
 const lernZdStempelDatum = (z) => (z.lage === 'geschafft' ? z.geschafft_am || z.zieldatum : z.prognose_datum || z.zieldatum);
 const lernZdVorlesen = (z) => {
+  if (lernZdNeutral(z)) return [`Ziel ${lernZdSprech(z.zieldatum)}.`, z.noetig_je_lerntag !== null && z.noetig_je_lerntag !== undefined ? `Nötig ${lernZdZahl(z.noetig_je_lerntag)} Etappen je Lerntag.` : '',
+    z.seit_start ? `Seit dem Start ${Number(z.seit_start.landungen) || 0} gelandet.` : ''].filter(Boolean).join(' ');
   const [, satz] = LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose; const n = lernZdZahl(z.noetig_je_lerntag), t = lernZdZahl(z.tempo?.etappen_je_lerntag);
   if (z.lage === 'geschafft') return `Ziel geschafft am ${lernZdSprech(z.geschafft_am || z.zieldatum)}.`;
   if (z.lage === 'wird_berechnet') return `Ziel ${lernZdSprech(z.zieldatum)}. Wird berechnet.`;
@@ -8194,6 +8205,7 @@ let lernZdAufgeschoben = false; // App-24: Hintergrund-Neuladen des Überblicks,
 const lernZdLetzt = new Map(); // je Kind das zuletzt gezeigte Stempel-Datum (Animation, wenn es sich nach einer Landung ändert)
 function lernZdStempel(z, kindId = null) {
   if (!z || typeof z !== 'object' || !z.zieldatum) return null;
+  if (lernZdNeutral(z)) return lernZdStempelNeutral(z, kindId);
   const [wort, , klasse] = LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose;
   const datum = lernZdStempelDatum(z); const x = lernZdTeile(datum);
   const ohne = !LERN_ZD_LAGE[z.lage] || z.lage === 'keine_prognose' || z.lage === 'wird_berechnet';
@@ -8213,13 +8225,36 @@ function lernZdStempel(z, kindId = null) {
       el('p', { class: 'zd-klein' }, [`Ziel ${lernZdKurz(z.zieldatum)}`, z.grund === 'keine_lerntage_mehr' ? 'keine Lerntage mehr' : t ? `du: ${t}` : ohneTempo ? 'zurzeit kein Tempo' : null].filter(Boolean).join(' · '))];
   return el('section', { class: 'lr-zd', role: 'img', 'aria-label': lernZdVorlesen(z), 'data-lage': z.lage || 'keine_prognose' }, stempel, el('div', { class: 'zd-text' }, ...zeilen));
 }
+function lernZdStempelNeutral(z, kindId) {
+  const x = lernZdTeile(z.zieldatum); const vorher = kindId !== null ? lernZdLetzt.get(Number(kindId)) : undefined; if (kindId !== null) lernZdLetzt.set(Number(kindId), z.zieldatum);
+  const neu = vorher !== undefined && vorher !== z.zieldatum; const n = lernZdZahl(z.noetig_je_lerntag), seit = lernZdSeitStart(z);
+  const stempel = el('div', { class: `lr-zd-stempel zd-ohne${neu ? ' zd-neu' : ''}`, 'aria-hidden': 'true' }, el('span', { class: 'zd-kopf' }, 'ZIEL'),
+    el('span', { class: 'zd-datum' }, x ? `${x.t}. ${LERN_ZD_MON[x.m - 1]}` : '–'), el('span', { class: 'zd-jahr' }, x ? String(x.j) : ''), el('span', { class: 'zd-wort' }, ''));
+  return el('section', { class: 'lr-zd lr-zd-neutral', role: 'img', 'aria-label': lernZdVorlesen(z), 'data-lage': z.lage || 'unbekannt' }, stempel,
+    el('div', { class: 'zd-text' }, el('p', { class: 'zd-zeile' }, ...(n ? [el('b', {}, n), ' Etappen/Lerntag'] : ['Ziel gesetzt'])), seit ? el('p', { class: 'zd-klein' }, seit) : null));
+}
 // Über der Karte (bzw. ohne Karte über der Abflugtafel / dem Kopf): eigenes Element davor, die Karte selbst bleibt unberührt
 function lernZdEinsetzen(wurzel, d) {
   if (!wurzel || !d) return; wurzel.querySelectorAll('.lr-zd').forEach((x) => x.remove());
   d.ziel = lernZdAktuell(d.kind?.id, d.ziel, { kind: true }); const s = lernZdStempel(d.ziel, d.kind?.id ?? null); if (!s) return;
-  const ort = wurzel.querySelector('.rk-karte') || wurzel.querySelector('.lr-abflugtafel') || wurzel.querySelector('.lr-kopf');
+  // 0.99.1 (Live-Fehler und Vorgabe des Nutzers): als kleine, halbtransparente Einblendung IN den Kartenrahmen (.rk-karte, absolut oben links neben dem
+  // Regel-Universum, nicht über den Knöpfen rechts) – kein eigener Platz im Seitenfluss, die Karte bleibt so groß wie ohne Ziel; im Vollbild an derselben Stelle.
+  // Antippen klappt die zweite Zeile auf/zu; Zieh-/Zoom-Gesten werden nur auf der eigenen kleinen Fläche abgefangen.
+  const karte = wurzel.querySelector('.rk-karte');
+  if (karte) {
+    s.classList.add('lr-zd-auf-karte'); s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', 'false');
+    const umschalten = () => { const auf = !s.classList.contains('offen'); s.classList.toggle('offen', auf); s.setAttribute('aria-expanded', String(auf)); };
+    s.addEventListener('click', (ev) => { ev.stopPropagation(); umschalten(); });
+    s.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); umschalten(); } });
+    for (const art of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel', 'dblclick', 'mousedown']) s.addEventListener(art, (ev) => ev.stopPropagation(), { passive: true });
+    karte.append(s);
+    // unter das Regel-Universum (und die Festgirlande) setzen; dessen Höhe hängt von Schrift und Gestaltung ab
+    const lage = () => { if (!s.isConnected) return; const u = karte.querySelector('.rk-universum'); const kr = karte.getBoundingClientRect();
+      const unten = u && u.getClientRects().length ? u.getBoundingClientRect().bottom - kr.top : 0; if (unten > 0) s.style.top = `${Math.round(unten + 6)}px`; };
+    lage(); requestAnimationFrame(lage); return;
+  }
+  const ort = wurzel.querySelector('.lr-abflugtafel') || wurzel.querySelector('.lr-kopf');
   if (ort?.classList.contains('lr-kopf')) ort.after(s); else if (ort) ort.before(s); else wurzel.prepend(s);
-  if (ort?.classList.contains('rk-karte')) s.classList.add('lr-zd-ueber-karte');
 }
 // ZD-S1 Fassung 4: schule_ziel_pflegen ist die einzige rechnende Stelle; Konto/Übersicht liefern den zuletzt gepflegten Stand (gerechnet_am, stand_tag, stand_heute).
 // Die App pflegt: nach einer Landung (nur, wenn das Konto ein Feld ziel ≠ null geliefert hat), beim Öffnen der Reisekarte bei stand_heute = false oder
@@ -8279,6 +8314,12 @@ function lernZdNachPause(kindIds = null) {
 const lernZdBedText = (b) => `${b.schulart === 'ib_myp' ? 'IB MYP-Jahr ' + (b.myp_jahr ?? Number(b.klasse) - 5) : `${LERN_SCHULART[b.schulart] || b.schulart} Kl. ${b.klasse}`}`;
 function lernZdWegBlock(d) {
   const z = lernZdAktuell(d?.kind?.id, d?.ziel, { kind: true }); if (!z || typeof z !== 'object' || !z.zieldatum) return null;
+  if (lernZdNeutral(z)) { const n = lernZdZahl(z.noetig_je_lerntag), seit = lernZdSeitStart(z);
+    return el('section', { class: 'lr-karte-box lr-zd-weg zd-ohne', 'aria-label': 'Mein Ziel' }, el('p', { class: 'lr-ueber' }, 'MEIN ZIEL' + (z.titel ? ' · ' + String(z.titel).toUpperCase() : '')),
+      el('div', { class: 'zd-weg-kopf' }, el('div', {}, el('small', {}, 'Zieldatum'), el('b', { class: 'zd-weg-datum' }, lernZdLang(z.zieldatum))), el('span', { class: 'zd-weg-lage' }, z.lage === 'gestartet' ? 'GESTARTET' : 'ZIEL')),
+      seit ? el('p', { class: 'zd-weg-ziel' }, seit, z.start_tag ? ` (seit ${lernZdLang(z.start_tag)})` : '') : null,
+      el('div', { class: 'zd-weg-zahlen' }, el('div', {}, el('b', {}, n || '–'), el('small', {}, 'nötig je Lerntag')), el('div', {}, el('b', {}, z.offene_etappen ?? '–'), el('small', {}, 'Etappen offen')),
+        el('div', {}, el('b', {}, lernZdZahl(z.verbleibende_lerntage) ?? '–'), el('small', {}, 'Lerntage bis zum Ziel')), el('div', {}, el('b', {}, z.kalender?.lerntage_woche ?? '–'), el('small', {}, 'Lerntage pro Woche')))); }
   if (z.lage === 'wird_berechnet') return el('section', { class: 'lr-karte-box lr-zd-weg zd-ohne', 'aria-label': 'Mein Ziel' }, el('p', { class: 'lr-ueber' }, 'MEIN ZIEL' + (z.titel ? ' · ' + String(z.titel).toUpperCase() : '')),
     el('p', { class: 'zd-weg-ziel' }, `Zieldatum ${lernZdLang(z.zieldatum)} · wird berechnet …`));
   const [, satz, klasse] = LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose;
@@ -8324,6 +8365,12 @@ function lernZdLehrerKarte(k) {
     if (!z) return [el('p', { class: 'lr-zd-satz' }, 'Noch kein Ziel. Ein Zieldatum mit Bedingungen zeigt dem Kind über der Karte, wann es voraussichtlich ankommt.')];
     const kopf = el('p', { class: 'lr-zd-kopf' }, el('b', { class: 'lw-ue-titel' }, `Ziel ${lernZdLang(z.zieldatum)}`), z.titel ? el('small', {}, z.titel) : null);
     if (z.lage === 'wird_berechnet') return [kopf, el('p', { class: 'lr-zd-prog' }, 'wird berechnet …')];
+    if (lernZdNeutral(z)) { const seit = z.seit_start ? `seit ${z.start_tag ? lernZdLang(z.start_tag) : 'Start'}: ${Number(z.seit_start.landungen) || 0} gelandet · ${Number(z.seit_start.lerntage) || 0} Lerntage` : null;
+      const tb = z.tempo_bisher ? lernZdBisher(z.tempo_bisher, z.tempo_art) : null;
+      return [kopf, el('p', { class: 'lr-zd-prog' }, el('span', { class: 'lr-zd-lage lr-zd-lage-neutral' }, z.lage === 'gestartet' ? 'GESTARTET' : 'ZIEL'), seit ? ' ' + seit : ''),
+        el('div', { class: 'lw-ue-werte' }, el('span', {}, el('b', {}, lernZdZahl(z.noetig_je_lerntag) ?? '–'), el('small', {}, 'nötig je Lerntag')), el('span', {}, el('b', {}, z.offene_etappen ?? '–'), el('small', {}, 'Etappen offen')),
+          el('span', {}, el('b', {}, lernZdZahl(z.verbleibende_lerntage) ?? '–'), el('small', {}, 'Lerntage bis zum Ziel'))),
+        tb ? el('p', { class: 'small lr-zd-bisher' }, `bisher: ${tb} Etappen je Lerntag`) : null]; }
     if (z.lage === 'geschafft') return [kopf, el('p', { class: 'lr-zd-prog' }, el('span', { class: 'lr-zd-lage' }, 'GESCHAFFT'), ` am ${lernZdLang(z.geschafft_am)}`),
       Number(z.wieder_offen) > 0 ? el('p', { class: 'small lr-zd-wieder' }, `wieder offen: ${z.wieder_offen} ${Number(z.wieder_offen) === 1 ? 'Etappe' : 'Etappen'}`) : null];
     const ab = lernZdAbstand(z);
@@ -8360,6 +8407,9 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
   const titel = el('input', { type: 'text', maxlength: 80, value: aendern ? z?.titel || '' : '', placeholder: 'z. B. Klasse 8 fertig', 'aria-label': 'Titel (frei)' });
   const lw = el('select', { 'aria-label': 'Lerntage je Woche' }, ...[1, 2, 3, 4, 5, 6, 7].map((n) => el('option', { value: n, selected: Number(z?.kalender?.lerntage_woche || 5) === n }, String(n))));
   const art = el('select', { 'aria-label': 'Tempo-Art' }, el('option', { value: 'woche', selected: (z?.tempo_art || 'woche') === 'woche' }, 'je Woche (ausgefallene Tage zählen mit)'), el('option', { value: 'lerntag', selected: z?.tempo_art === 'lerntag' }, 'je Lerntag (letzte Lerntage)')); // Fassung 2: Standard woche
+  // ZD-S2: „Zählung neu beginnen“ nur beim Ändern und nur, wenn der Server die Zählung ab Start kennt (start_tag); mitgesendet nur, wenn angehakt.
+  // Feldname neu_zaehlen laut Schnittstelle (ZD-S2)
+  const neuZaehlen = aendern && z?.start_tag ? el('input', { type: 'checkbox', 'aria-label': 'Zählung neu beginnen' }) : null;
   const zeilen = el('div', { class: 'lr-zd-bed-zeilen' });
   const zeileNeu = (b = {}) => {
     const sa = el('select', { 'aria-label': 'Schulart' }, ...Object.entries(LERN_SCHULART).map(([v, t]) => el('option', { value: v, selected: (b.schulart || k.schulart || 'gym_by') === v }, t)));
@@ -8381,7 +8431,7 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
     el('button', { type: 'button', class: 'secondary', onclick: () => { for (const b of lernZdAufklappen(vSa.value, vVon.value, vBis.value, vPz.value)) zeileNeu(b); vorschau(); } }, 'Zeilen erzeugen'));
   // 1322/2: Titel immer mitsenden – ein geleerter Titel als '' (fehlt hieße beim Ändern „alten behalten“)
   const lesen = () => ({ lernender_id: k.id, ...(aendern ? { ziel_id: z.ziel_id } : {}), zieldatum: datum.value || undefined, titel: titel.value.trim(),
-    bedingungen: [...zeilen.children].map((r) => r.lesen()), lerntage_woche: Number(lw.value), tempo_art: art.value });
+    bedingungen: [...zeilen.children].map((r) => r.lesen()), lerntage_woche: Number(lw.value), tempo_art: art.value, ...(neuZaehlen?.checked ? { neu_zaehlen: true } : {}) });
   const vor = el('div', { class: 'lr-zd-vorschau', role: 'status', 'aria-live': 'polite' }, el('p', { class: 'small muted' }, 'Vorschau erscheint, sobald Datum und Bedingungen stehen.'));
   const summe = el('p', { class: 'lr-zd-summe', 'aria-live': 'polite' }); // „Zusammen: N Etappen offen“ (Gesamtzahl der Vorschau)
   const meldung = el('p', { class: 'small lr-zd-meldung', role: 'alert' });
@@ -8404,6 +8454,7 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
       lernErsetze(vor, el('p', { class: 'lr-zd-v-kopf ' + (LERN_ZD_LAGE[v.lage] || LERN_ZD_LAGE.keine_prognose)[2] }, el('b', {}, v.prognose_datum ? `voraussichtlich ${lernZdLang(v.prognose_datum)}` : v.lage === 'geschafft' ? 'schon geschafft' : 'noch keine Prognose'),
         ` · ${(LERN_ZD_LAGE[v.lage] || LERN_ZD_LAGE.keine_prognose)[1]}`, lernZdAbstand(v) ? ` (${lernZdAbstand(v)})` : ''),
       el('p', { class: 'small' }, [`${lernZdZahl(v.verbleibende_lerntage) ?? '–'} Lerntage bis zum Ziel`, `${v.offene_etappen ?? '–'} Etappen offen`, n ? `${n} Etappen je Lerntag nötig` : null, t ? `schafft gerade ${t}` : null].filter(Boolean).join(' · ')),
+      v.tempo_bisher && lernZdBisher(v.tempo_bisher, e.tempo_art) ? el('p', { class: 'small muted lr-zd-bisher' }, `bisher etwa ${lernZdBisher(v.tempo_bisher, e.tempo_art)} je Lerntag (zählt nicht)`) : null,
       v.prognosen ? el('p', { class: 'small muted' }, ['lerntag', 'woche'].filter((a) => v.prognosen[a]).map((a) => `${a === 'woche' ? 'nach Wochen' : 'nach Lerntagen'}: ${v.prognosen[a].prognose_datum ? lernZdKurz(v.prognosen[a].prognose_datum) : '–'}`).join(' · ')) : null);
     } catch (err) { if (meine === nr) { lernErsetze(vor, el('p', { class: 'small muted' }, lernZdFehlerText(err))); summe.textContent = ''; geprueft = null; angefragt = null; speichern.disabled = true; } }
   }, 400); };
@@ -8417,6 +8468,7 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
     el('div', { class: 'lr-zd-reihe' }, el('button', { type: 'button', class: 'secondary', onclick: () => { zeileNeu(); vorschau(); } }, '+ Bedingung')),
     el('details', { class: 'lr-zd-kurz' }, el('summary', {}, 'Mehrere Klassen auf einmal (von–bis)'), komfort),
     el('label', {}, 'Tempo ', art),
+    neuZaehlen ? el('label', { class: 'lr-zd-neu-zaehlen' }, neuZaehlen, ' Zählung neu beginnen (ab heute)') : null,
     el('p', { class: 'small muted' }, 'Pausen und Reisetage zählen mit. ', el('button', { type: 'button', class: 'lr-textlink', onclick: () => lernEinstellenBlatt(k.id) }, 'Pausen bearbeiten')),
     vor, meldung,
     el('div', { class: 'lr-zd-knoepfe' }, speichern, el('button', { type: 'button', class: 'secondary', onclick: abbrechen }, 'Abbrechen'),

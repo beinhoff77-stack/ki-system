@@ -1,12 +1,13 @@
 -- SJ-S3 Plausibilitätsprobe (reine SELECT-Abfrage, ändert nichts, vor dem Einspielen lauffähig). Erzeugt von tools/tests/sj_s3_einspielen.py.
 -- Kind-ID unten in par eintragen. Je Schulart und Klasse:
 --   app_fluege      = heutige Flug-Zahl der App („3/10 Flüge“: alle Mathe-Themen mit thema_jahrgang[Schulart] = Klasse bzw. MYP-Jahr; lernStandModell.zahl)
---   ohne_inhalt     = davon ohne freigegebene/geprüfte Einheit (keine Etappen; zählen nicht im Prozent)
+--   ohne_inhalt     = davon ohne Einheit im Status geprueft/freigegeben (keine Etappen; zählen nicht im Prozent)
+--   ohne_basisquelle= davon ohne aktive Basis-Lehrplanquelle dieser Schulart (nur klasse_fest; zählen als Zusatz, auch bei IB)
 --   pflicht_fluege  = Nenner-Flüge der neuen Zahl (Pflicht laut Lehrplan dieser Schulart, mit Inhalt), fertig = davon fertig
 --   zusatz_fluege   = übrige Flüge mit Inhalt (Zusatz dieser Gruppe oder nur klasse_fest ohne Basis-Lehrplan)
 --   etappen_gesamt, etappen_gelandet, prozent_neu = neue Zahl; prozent_heute = heutiger Wert aus schuljahr_stand (nur eigene Schulart, −1/+1)
 with par as (select 0::bigint as kind),   -- <<< Kind-ID hier eintragen
-fa (schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer) as (
+fa (schulart, gruppe, klasse, thema_id, mit_einheit, basis, pflicht, pflicht_alt, alt, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer) as (
     with k as (select l.id, coalesce(l.schulart, 'gym_by') sa, l.klasse kl, schule.kind_gruppe(l.id) gr from schule.lernender l where l.id = (select kind from par)),
       s as (select x.sa, case when x.sa = k.sa then schule.kind_gruppe(k.id) when x.sa = 'gym_by' then 'gym_by' else schule.kind_zweig(x.sa, null) end gr, x.sa = k.sa eigen, case when x.sa = 'ib_myp' then 5 else 0 end plus
               from k cross join (values ('gym_by'), ('rs_by'), ('ib_myp')) x(sa)),
@@ -22,7 +23,9 @@ fa (schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, s
          where t.fach = 'Mathematik'),
       ts as (
         select s.sa, s.gr, t.id, t.e, t.bw, t.lz_alle, c.klasse,
-               (s.sa = 'ib_myp' or s.sa = any(t.basis)) and not coalesce(s.gr = any(t.zusatz), false) pflicht,
+               coalesce(s.sa = any(t.basis), false) basis,
+               coalesce(s.sa = any(t.basis), false) and not coalesce(s.gr = any(t.zusatz), false) pflicht,                      -- SJ-S3: Basisquelle auch für IB
+               (s.sa = 'ib_myp' or coalesce(s.sa = any(t.basis), false)) and not coalesce(s.gr = any(t.zusatz), false) pflicht_alt,  -- bisherige Regel (Feld klassen)
                s.eigen and t.e is not null and c.klasse between greatest(k.kl - 1, 5) and least(k.kl + 1, 10) alt
           from k cross join s cross join t
           cross join lateral (select (t.jg->>s.sa)::int + s.plus klasse) c
@@ -41,7 +44,7 @@ fa (schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, s
           cross join lateral (select coalesce(st.st->>'stufe' in ('komplett', 'wiederholung'), false) fertig) fe
           cross join lateral (select array(select ks.lernziel from schule.karte_stand ks
                                             where ks.lernender_id = (select kind from par) and ks.einheit_id = th.e and ks.sitzt and ks.lernziel = any(th.lz_alle)) sitz offset 0) g)
-      select ts.sa, ts.gr, ts.klasse, ts.id, ts.e is not null, ts.pflicht, ts.alt, coalesce((f.st->>'zusatz_eingeplant')::boolean, false), f.st->>'stufe',
+      select ts.sa, ts.gr, ts.klasse, ts.id, ts.e is not null, ts.basis, ts.pflicht, ts.pflicht_alt, ts.alt, coalesce((f.st->>'zusatz_eingeplant')::boolean, false), f.st->>'stufe',
              coalesce(f.n, 0),
              case when f.fertig then f.n else least(coalesce(f.n, 0), coalesce((f.st->>'gelandet')::int, 0)) end,
              coalesce(f.fertig, false),
@@ -60,7 +63,7 @@ fa (schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, s
 ),
 heute as (select j from par, jsonb_array_elements(schule.schuljahr_stand(par.kind)->'klassen') j)
 select fa.schulart, fa.gruppe, fa.klasse, case when fa.schulart = 'ib_myp' then fa.klasse - 5 end as myp_jahr,
-       count(*) as app_fluege, count(*) filter (where not fa.mit_einheit) as ohne_inhalt,
+       count(*) as app_fluege, count(*) filter (where not fa.mit_einheit) as ohne_inhalt, count(*) filter (where not fa.basis) as ohne_basisquelle,
        count(*) filter (where fa.pflicht and fa.mit_einheit) as pflicht_fluege,
        count(*) filter (where fa.pflicht and fa.mit_einheit and fa.fertig) as fertig,
        count(*) filter (where not fa.pflicht and fa.mit_einheit) as zusatz_fluege,

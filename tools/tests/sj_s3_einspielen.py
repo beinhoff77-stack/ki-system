@@ -77,6 +77,7 @@ GR_KOMMENTAR = ('SJ-S3: Gruppe, mit der schuljahr_stand eine Schulart zählt –
 #   Plan-Eintrag bei einem Zusatz-Thema der Gruppe des Kindes (eingeplanter Zusatz). Ohne Spur ist der Flug nach thema_stufe weder komplett
 #   noch Wiederholung (beides braucht gelandete Karten oder „kann schon“/„kann wiederholen“), gelandet = 0 und kein eingeplanter Zusatz –
 #   die Zeile ist ohne Aufruf dieselbe (stufe bleibt dann leer). Der Probelauf prüft das für alle Lernenden gegen p_voll = true.
+# pflicht = Basisquelle der Schulart (auch IB, Urteil 1314) und nicht Zusatz der Gruppe; pflicht_alt = bisherige Regel (IB: jedes Thema mit MYP-Jahr) für klassen.
 # Pflicht-Etappen (etappen_pflicht/kuer, SJ-S 2): alt-Zeilen wie bisher über stufe_etappen(p_l, e); sonst dieselbe Regel (pflicht_lernziele)
 #   mit den Schlüsseln [Gruppe der Schulart, Schulart] – für die eigene Schulart sind das genau pflicht_schluessel des Kindes.
 FA_BODY = """
@@ -95,7 +96,9 @@ FA_BODY = """
      where t.fach = 'Mathematik'),
   ts as (
     select s.sa, s.gr, t.id, t.e, t.bw, t.lz_alle, c.klasse,
-           (s.sa = 'ib_myp' or s.sa = any(t.basis)) and not coalesce(s.gr = any(t.zusatz), false) pflicht,
+           coalesce(s.sa = any(t.basis), false) basis,
+           coalesce(s.sa = any(t.basis), false) and not coalesce(s.gr = any(t.zusatz), false) pflicht,                      -- SJ-S3: Basisquelle auch für IB
+           (s.sa = 'ib_myp' or coalesce(s.sa = any(t.basis), false)) and not coalesce(s.gr = any(t.zusatz), false) pflicht_alt,  -- bisherige Regel (Feld klassen)
            s.eigen and t.e is not null and c.klasse between greatest(k.kl - 1, 5) and least(k.kl + 1, 10) alt
       from k cross join s cross join t
       cross join lateral (select (t.jg->>s.sa)::int + s.plus klasse) c
@@ -114,7 +117,7 @@ FA_BODY = """
       cross join lateral (select coalesce(st.st->>'stufe' in ('komplett', 'wiederholung'), false) fertig) fe
       cross join lateral (select array(select ks.lernziel from schule.karte_stand ks
                                         where ks.lernender_id = p_l and ks.einheit_id = th.e and ks.sitzt and ks.lernziel = any(th.lz_alle)) sitz offset 0) g)
-  select ts.sa, ts.gr, ts.klasse, ts.id, ts.e is not null, ts.pflicht, ts.alt, coalesce((f.st->>'zusatz_eingeplant')::boolean, false), f.st->>'stufe',
+  select ts.sa, ts.gr, ts.klasse, ts.id, ts.e is not null, ts.basis, ts.pflicht, ts.pflicht_alt, ts.alt, coalesce((f.st->>'zusatz_eingeplant')::boolean, false), f.st->>'stufe',
          coalesce(f.n, 0),
          case when f.fertig then f.n else least(coalesce(f.n, 0), coalesce((f.st->>'gelandet')::int, 0)) end,
          coalesce(f.fertig, false),
@@ -143,11 +146,14 @@ SS_BODY = """
   with l as (select coalesce(l.schulart, 'gym_by') sa, l.klasse kl from schule.lernender l where l.id = p_l),
   x as materialized (select * from schule.schuljahr_fluege_alle(p_l, false)),
   s as (select v.sa, v.o, schule.schuljahr_gruppe(p_l, v.sa) gr from (values ('gym_by', 1), ('rs_by', 2), ('ib_myp', 3)) v(sa, o)),
-  kl as (select s.sa, c.klasse from s cross join lateral (
+  kl as (select 'neu' art, s.sa, c.klasse from s cross join lateral (
            select generate_series(case when s.sa = 'ib_myp' then 6 else 5 end, 10) klasse
-           union select x.klasse from x where x.schulart = s.sa) c),
+           union select x.klasse from x where x.schulart = s.sa) c
+         union all   -- Feld klassen: eigene Schulart, −1/Haupt/+1, bisherige Pflicht-Regel (pflicht_alt)
+         select distinct 'alt', x.schulart, x.klasse from x where x.alt),
   je as (
-    select kl.sa, kl.klasse, jsonb_build_object('fluege', lp.n, 'ohne_inhalt', lp.ohne, 'pflicht', lp.np, 'pflicht_ohne_inhalt', lp.np_ohne) lehrplan, (kl.sa = l.sa and kl.klasse between greatest(l.kl - 1, 5) and least(l.kl + 1, 10)) alt, p.n + z.n > 0 mit,
+    select kl.art, kl.sa, kl.klasse,
+      jsonb_build_object('fluege', lp.n, 'ohne_inhalt', lp.ohne, 'ohne_basisquelle', lp.ohne_b, 'pflicht', lp.np, 'pflicht_ohne_inhalt', lp.np_ohne) lehrplan,
       jsonb_build_object(
         'klasse', kl.klasse, 'myp_jahr', case when kl.sa = 'ib_myp' then kl.klasse - 5 end, 'haupt', kl.klasse = l.kl,
         'fluege', jsonb_build_object('gesamt', p.n, 'fertig', p.f, 'offen', p.n - p.f),
@@ -164,25 +170,26 @@ SS_BODY = """
                                  coalesce(sum(x.etappen) filter (where x.stufe = 'komplett'), 0)::int kann, coalesce(sum(x.etappen) filter (where x.stufe = 'wiederholung'), 0)::int wdh,
                                  coalesce(sum(x.etappen_pflicht), 0)::int ep, coalesce(sum(x.gelandet_pflicht), 0)::int gp,
                                  coalesce(sum(x.kuer), 0)::int ek, coalesce(sum(x.gelandet_kuer), 0)::int gk
-                            from x where x.schulart = kl.sa and x.klasse = kl.klasse and x.mit_einheit and x.pflicht) p
+                            from x where x.schulart = kl.sa and x.klasse = kl.klasse and x.mit_einheit and case when kl.art = 'alt' then x.pflicht_alt else x.pflicht end) p
       cross join lateral (select count(*)::int n, count(*) filter (where x.fertig)::int f, count(*) filter (where x.eingeplant)::int ein,
                                  coalesce(sum(x.etappen), 0)::int e, coalesce(sum(x.gelandet), 0)::int g
-                            from x where x.schulart = kl.sa and x.klasse = kl.klasse and x.mit_einheit and not x.pflicht) z
+                            from x where x.schulart = kl.sa and x.klasse = kl.klasse and x.mit_einheit and not case when kl.art = 'alt' then x.pflicht_alt else x.pflicht end) z
       cross join lateral (select count(*)::int n, count(*) filter (where x.pflicht)::int np, count(*) filter (where not x.mit_einheit)::int ohne,
+                                 count(*) filter (where not x.basis)::int ohne_b,
                                  count(*) filter (where x.pflicht and not x.mit_einheit)::int np_ohne
                             from x where x.schulart = kl.sa and x.klasse = kl.klasse) lp)
   select jsonb_build_object('schulart', l.sa, 'klasse', l.kl,
     'rechnung', RECHNUNG,
-    'klassen', coalesce((select jsonb_agg(je.j order by je.klasse) from je where je.sa = l.sa and je.alt and je.mit), '[]'::jsonb),
+    'klassen', coalesce((select jsonb_agg(je.j order by je.klasse) from je where je.art = 'alt'), '[]'::jsonb),
     -- SJ-S3 „Prozent überall“: je Schulart alle Klassen (5–10; IB MYP-Jahr 1–5 = Klasse 6–10), gleiche Felder und Rechnung wie klassen
     'schularten', (select jsonb_object_agg(s.sa, jsonb_build_object('eigen', s.sa = l.sa, 'gruppe', s.gr,
-                     'klassen', coalesce((select jsonb_agg(je.j || jsonb_build_object('lehrplan', je.lehrplan) order by je.klasse) from je where je.sa = s.sa), '[]'::jsonb))) from s))
+                     'klassen', coalesce((select jsonb_agg(je.j || jsonb_build_object('lehrplan', je.lehrplan) order by je.klasse) from je where je.art = 'neu' and je.sa = s.sa), '[]'::jsonb))) from s))
   from l;
 """.replace('RECHNUNG', RECHNUNG)
 
 KOPF_SS = "create or replace function schule.schuljahr_stand(p_l bigint)\n returns jsonb language sql stable set search_path to ''\nas $function$"
 KOPF_FA = ("create function schule.schuljahr_fluege_alle(p_l bigint, p_voll boolean default false)\n"
-           " returns table (schulart text, gruppe text, klasse int, thema_id bigint, mit_einheit boolean, pflicht boolean, alt boolean, eingeplant boolean, stufe text,\n"
+           " returns table (schulart text, gruppe text, klasse int, thema_id bigint, mit_einheit boolean, basis boolean, pflicht boolean, pflicht_alt boolean, alt boolean, eingeplant boolean, stufe text,\n"
            "                etappen int, gelandet int, fertig boolean, etappen_pflicht int, gelandet_pflicht int, kuer int, gelandet_kuer int)\n"
            " language sql stable set search_path to ''\nas $function$")
 KOPF_GR = "create function schule.schuljahr_gruppe(p_l bigint, p_sa text)\n returns text language sql stable set search_path to ''\nas $function$"
@@ -216,8 +223,9 @@ PFLICHT = r"""
     if v_neu is not null then
       if (select array_agg(k order by k) from jsonb_object_keys(v_neu->'schularten') k) is distinct from array['gym_by', 'ib_myp', 'rs_by'] then
         raise exception 'SJ-S3 ABBRUCH – nichts geändert: Lernender %: schularten ohne die drei Schularten', r.id; end if;
-      -- eigene Schulart: dieselben Bausteine wie klassen (für die Klassen in klassen) …
-      if coalesce((select jsonb_agg(j - 'lehrplan' order by (j->>'klasse')::int) from jsonb_array_elements(v_neu->'schularten'->r.sa->'klassen') j
+      -- eigene Schulart: dieselben Bausteine wie klassen (für die Klassen in klassen) – außer IB: dort verlangt das neue Feld die
+      -- MYP-Basisquelle (Urteil 1314), klassen behält die bisherige Regel (jedes Thema mit MYP-Jahr)
+      if r.sa <> 'ib_myp' and coalesce((select jsonb_agg(j - 'lehrplan' order by (j->>'klasse')::int) from jsonb_array_elements(v_neu->'schularten'->r.sa->'klassen') j
                     where (j->>'klasse')::int in (select (o->>'klasse')::int from jsonb_array_elements(v_neu->'klassen') o)), '[]'::jsonb)::text
          is distinct from (v_neu->'klassen')::text then
         raise exception 'SJ-S3 ABBRUCH – nichts geändert: Lernender %: neues Feld (eigene Schulart) ≠ klassen', r.id; end if;
@@ -248,26 +256,26 @@ SELBSTTEST = r"""
     if exists ((select klasse, thema_id, pflicht, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer
                   from schule.schuljahr_fluege(r.id)
                 except all
-                select klasse, thema_id, pflicht, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer
+                select klasse, thema_id, pflicht_alt, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer
                   from schule.schuljahr_fluege_alle(r.id, false) where alt)
                union all
-               (select klasse, thema_id, pflicht, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer
+               (select klasse, thema_id, pflicht_alt, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer
                   from schule.schuljahr_fluege_alle(r.id, false) where alt
                 except all
                 select klasse, thema_id, pflicht, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer
                   from schule.schuljahr_fluege(r.id))) then
       raise exception 'SJ-S3 PROBELAUF ABBRUCH (1): Lernender %: Zeilen alt ≠ schuljahr_fluege', r.id; end if;
     -- (2) Abkürzung ohne Spur: gleiche Zeilen wie mit thema_stufe für jedes Thema (stufe zählt nur als komplett/wiederholung)
-    if exists ((select schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, case when stufe in ('komplett', 'wiederholung') then stufe end,
+    if exists ((select schulart, gruppe, klasse, thema_id, mit_einheit, basis, pflicht, pflicht_alt, alt, eingeplant, case when stufe in ('komplett', 'wiederholung') then stufe end,
                        etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer from schule.schuljahr_fluege_alle(r.id, false)
                 except all
-                select schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, case when stufe in ('komplett', 'wiederholung') then stufe end,
+                select schulart, gruppe, klasse, thema_id, mit_einheit, basis, pflicht, pflicht_alt, alt, eingeplant, case when stufe in ('komplett', 'wiederholung') then stufe end,
                        etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer from schule.schuljahr_fluege_alle(r.id, true))
                union all
-               (select schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, case when stufe in ('komplett', 'wiederholung') then stufe end,
+               (select schulart, gruppe, klasse, thema_id, mit_einheit, basis, pflicht, pflicht_alt, alt, eingeplant, case when stufe in ('komplett', 'wiederholung') then stufe end,
                        etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer from schule.schuljahr_fluege_alle(r.id, true)
                 except all
-                select schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, case when stufe in ('komplett', 'wiederholung') then stufe end,
+                select schulart, gruppe, klasse, thema_id, mit_einheit, basis, pflicht, pflicht_alt, alt, eingeplant, case when stufe in ('komplett', 'wiederholung') then stufe end,
                        etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer from schule.schuljahr_fluege_alle(r.id, false))) then
       raise exception 'SJ-S3 PROBELAUF ABBRUCH (2): Lernender %: Abkürzung ohne Spur ändert Zeilen', r.id; end if;
     -- (3) Pflicht-Etappen der eigenen Schulart auch außerhalb −1/+1 nach der Regel des Kindes (stufe_etappen)
@@ -300,13 +308,19 @@ def paket(probe):
 --   (klasse, myp_jahr, haupt, fluege, etappen, prozent, etappen_pflicht, prozent_pflicht, kuer, ring, zusatz).
 --   Das bisherige Feld klassen (eigene Schulart, Hauptklasse −1/+1, nur Klassen mit Flügen) und alle übrigen Felder bleiben byte-gleich
 --   (beide Pakete prüfen das für ALLE Lernenden und brechen sonst ab).
--- Regeln je fremder Schulart (begründet in inhalte/plan/sj-s3-schnittstelle.md):
---   Klasse eines Flugs = thema_jahrgang je Schulart (IB + 5). Pflicht-Flug = freigegebene Einheit, aktive Basis-Lehrplanquelle DIESER Schulart
---   (IB: alle mit MYP-Jahr), nicht Zusatz der Gruppe dieser Schulart (eigene: Gruppe des Kindes; fremde: gym_by, rs_I, myp_standard).
---   Fertig = Stufe des Kindes (thema_stufe: komplett oder wiederholung) – ein Flug ist für das Kind fertig oder nicht, gleich in welcher Schulart;
---   fertige Flüge zählen mit allen Etappen. Zusatz-Flüge getrennt (zählen nicht). Klasse ohne Pflicht-Etappen: prozent null (nie 0/0 als geschafft).
+-- Regeln im neuen Feld (begründet in inhalte/plan/sj-s3-schnittstelle.md; Urteil 1314):
+--   Klasse eines Flugs = thema_jahrgang je Schulart (IB: MYP-Jahr + 5). Pflicht-Flug der Schulart = aktive Basis-Lehrplanquelle DIESER Schulart
+--   (auch für IB – eine gesetzte Klassenstufe allein, klasse_fest, ist keine Pflichtzuordnung) und nicht Zusatz der Gruppe dieser Schulart
+--   (eigene: Gruppe des Kindes; fremde: gym_by, rs_I, myp_standard). Nenner nur mit Inhalt: Einheit im Status geprueft oder freigegeben
+--   (neueste Version, schule.thema_einheit – dieselben Einheiten, die die App Kindern zeigt; Entwürfe nicht).
+--   Hauptring (etappen/prozent): alle Etappen der Pflicht-Flüge; fertig (thema_stufe komplett oder wiederholung, gleich in jeder Schulart) zählt
+--   mit allen Etappen, sonst thema_stufe.gelandet des Kindes. Getrennt etappen_pflicht/prozent_pflicht: Pflichtliste der Gruppe der Schulart.
+--   Zusatz-Flüge getrennt (zählen nicht). Klasse ohne Pflicht-Etappen: prozent null (nie 0/0 als geschafft).
+--   Das Feld klassen behält die bisherige Regel (IB: jedes Thema mit MYP-Jahr ist Pflicht); für Kinder der Schulart IB weicht das neue Feld
+--   daher in der eigenen Schulart von klassen ab, für alle anderen ist es gleich (geprüft).
 -- Laufzeit: je Thema einmal gerechnet; thema_stufe nur für die bisherigen Klassen und für Flüge mit einer Spur des Kindes (Karte oder
---   Plan-Eintrag mit „kann schon“/„kann wiederholen“ oder eingeplanter Zusatz) – ohne Spur ist das Ergebnis ohne Aufruf dasselbe (Probelauf prüft es gegen die volle Rechnung). Messung: Meldung am Ende.
+--   Plan-Eintrag mit „kann schon“/„kann wiederholen“ oder eingeplanter Zusatz) – ohne Spur ist das Ergebnis ohne
+--   Aufruf dasselbe (Probelauf prüft es gegen die volle Rechnung). Messung: Meldung am Ende.
 --
 -- Geändert (prosrc-md5 alt -> neu; neu -> nichts; sonst Abbruch):
 --   {SS}  alt {ss_a} -> neu {ss_n}
@@ -426,17 +440,18 @@ def plausi_sql():
     return f"""-- SJ-S3 Plausibilitätsprobe (reine SELECT-Abfrage, ändert nichts, vor dem Einspielen lauffähig). Erzeugt von tools/tests/sj_s3_einspielen.py.
 -- Kind-ID unten in par eintragen. Je Schulart und Klasse:
 --   app_fluege      = heutige Flug-Zahl der App („3/10 Flüge“: alle Mathe-Themen mit thema_jahrgang[Schulart] = Klasse bzw. MYP-Jahr; lernStandModell.zahl)
---   ohne_inhalt     = davon ohne freigegebene/geprüfte Einheit (keine Etappen; zählen nicht im Prozent)
+--   ohne_inhalt     = davon ohne Einheit im Status geprueft/freigegeben (keine Etappen; zählen nicht im Prozent)
+--   ohne_basisquelle= davon ohne aktive Basis-Lehrplanquelle dieser Schulart (nur klasse_fest; zählen als Zusatz, auch bei IB)
 --   pflicht_fluege  = Nenner-Flüge der neuen Zahl (Pflicht laut Lehrplan dieser Schulart, mit Inhalt), fertig = davon fertig
 --   zusatz_fluege   = übrige Flüge mit Inhalt (Zusatz dieser Gruppe oder nur klasse_fest ohne Basis-Lehrplan)
 --   etappen_gesamt, etappen_gelandet, prozent_neu = neue Zahl; prozent_heute = heutiger Wert aus schuljahr_stand (nur eigene Schulart, −1/+1)
 with par as (select 0::bigint as kind),   -- <<< Kind-ID hier eintragen
-fa (schulart, gruppe, klasse, thema_id, mit_einheit, pflicht, alt, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer) as (
+fa (schulart, gruppe, klasse, thema_id, mit_einheit, basis, pflicht, pflicht_alt, alt, eingeplant, stufe, etappen, gelandet, fertig, etappen_pflicht, gelandet_pflicht, kuer, gelandet_kuer) as (
 FA_HIER
 ),
 heute as (select j from par, jsonb_array_elements(schule.schuljahr_stand(par.kind)->'klassen') j)
 select fa.schulart, fa.gruppe, fa.klasse, case when fa.schulart = 'ib_myp' then fa.klasse - 5 end as myp_jahr,
-       count(*) as app_fluege, count(*) filter (where not fa.mit_einheit) as ohne_inhalt,
+       count(*) as app_fluege, count(*) filter (where not fa.mit_einheit) as ohne_inhalt, count(*) filter (where not fa.basis) as ohne_basisquelle,
        count(*) filter (where fa.pflicht and fa.mit_einheit) as pflicht_fluege,
        count(*) filter (where fa.pflicht and fa.mit_einheit and fa.fertig) as fertig,
        count(*) filter (where not fa.pflicht and fa.mit_einheit) as zusatz_fluege,

@@ -1,0 +1,113 @@
+{
+ "thema": "groessen.proportional_teil2",
+ "klasse": 5,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 9,
+ "aufgaben_abgedeckt": 9,
+ "eintraege": [
+  {
+   "schluessel": "R:R14-V136",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Etappe erkennen: 4 s → 10 s ist kein ganzer Faktor; Tipp/Soll-Weg verlangen den Schluss auf 1 Sekunde (2,5 m), der erst in Etappe einheit steht. Soll 25 m stimmt.",
+   "vorschlag": "Hinweis korrigieren oder Aufgabe in Etappe „einheit“ verschieben."
+  },
+  {
+   "schluessel": "R:R14-V137",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V138",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d",
+    "k"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Sechs Zahlen (8 J, 128 cm, 12 J, 152 cm, 20 J, 180 cm), 12 J/152 cm werden nicht gebraucht; dreischrittig (16 cm/Jahr, 320 cm, −180). Soll 140 cm stimmt.",
+   "vorschlag": "Überflüssige Angabe streichen oder Schritte vereinfachen."
+  },
+  {
+   "schluessel": "R:R14-V139",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V140",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Etappe vervielfachen: Tipp verlangt km/h (4) und dann Minuten je km (15) – Schluss auf die Einheit mit Zeitumrechnung, erst in Etappe einheit. Soll 75 Minuten stimmt.",
+   "vorschlag": "Hinweis korrigieren oder in Etappe „einheit“ verschieben."
+  },
+  {
+   "schluessel": "R:R14-V141",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V142",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V143",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V144",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

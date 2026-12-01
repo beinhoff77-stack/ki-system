@@ -5534,7 +5534,7 @@
     }
    },
    "grund": "Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten. Blindlösung: die Rundungsrichtung war nicht erkennbar (wer bei „mindestens“ aufrundet, liegt über der Schranke).",
-   "aenderung": "Text: „Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.“ (Richtung begründbar: abrunden); Toleranz gestrichen; Fehlbild „aufgerundet“.",
+   "aenderung": "Text: „Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.“ (Richtung begründbar: abrunden); Toleranz gestrichen; Fehlbild „aufgerundet“. Gegenprüfung 1314: „eine Breite …, die das Rechteck sicher mindestens hat“ ließ auch kleinere Untergrenzen zu – jetzt die GRÖSSTE garantierte Untergrenze; Fehlbild „zu vorsichtig“.",
    "thema": "zahlen.schranken",
    "einheit_thema": "zahlen.schranken",
    "lernkarte": "produkt",
@@ -5548,6 +5548,13 @@
    "regel_name": null,
    "zaehlt": "ja",
    "fehlbilder": [
+    {
+     "antwort": 8.04,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "zu vorsichtig – auch eine Untergrenze, aber nicht die größte",
+     "c": "8.04"
+    },
     {
      "antwort": 8.06,
      "fehlbild": null,
@@ -5584,14 +5591,14 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Rechteck hat die Fläche 77 cm² (auf ganze cm² gerundet) und die Länge 9 cm (auf ganze cm gerundet). Wie breit ist es mindestens? Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat."
+     "text": "Ein Rechteck hat die Fläche 77 cm² (auf ganze cm² gerundet) und die Länge 9 cm (auf ganze cm gerundet). Was ist die größte Breite mit zwei Nachkommastellen, die du als Untergrenze garantieren kannst?"
     },
     "o": {
      "wert": 8.05,
      "einheit": "cm"
     },
     "c": "round(76.5 / 9.5, 2)",
-    "w": "Breite = Fläche : Länge. Kleinste Fläche durch größte Länge: 76,5 : 9,5 ≈ 8,05 cm.",
+    "w": "Breite = Fläche : Länge. Die Fläche ist mindestens 76,5 cm². Die Länge ist kleiner als 9,5 cm (9,5 cm würde schon aufgerundet) – diese Grenze wird nicht erreicht. Also ist die Breite immer größer als 76,5 : 9,5 = 8,052… cm. Die größte Zahl mit zwei Nachkommastellen, die darunter bleibt, ist 8,05 cm.",
     "h": "Breite = Fläche : Länge. Beim Teilen: Für das Minimum durch die größte Zahl teilen.",
     "g": "rueckwaerts"
    },
@@ -5639,7 +5646,7 @@
     }
    },
    "grund": "Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten. Blindlösung: die Rundungsrichtung war nicht erkennbar (wer bei „mindestens“ aufrundet, liegt über der Schranke).",
-   "aenderung": "Text: „Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.“ (Richtung begründbar: abrunden); Toleranz gestrichen; Fehlbild „aufgerundet“.",
+   "aenderung": "Text: „Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.“ (Richtung begründbar: abrunden); Toleranz gestrichen; Fehlbild „aufgerundet“. Gegenprüfung 1314: „eine Breite …, die das Rechteck sicher mindestens hat“ ließ auch kleinere Untergrenzen zu – jetzt die GRÖSSTE garantierte Untergrenze; Fehlbild „zu vorsichtig“.",
    "thema": "zahlen.schranken",
    "einheit_thema": "zahlen.schranken",
    "lernkarte": "produkt",
@@ -5653,6 +5660,13 @@
    "regel_name": null,
    "zaehlt": "ja",
    "fehlbilder": [
+    {
+     "antwort": 12.37,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "zu vorsichtig – auch eine Untergrenze, aber nicht die größte",
+     "c": "12.37"
+    },
     {
      "antwort": 12.39,
      "fehlbild": null,
@@ -5689,14 +5703,14 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Rechteck hat die Fläche 81 cm² (auf ganze cm² gerundet) und die Länge 6 cm (auf ganze cm gerundet). Wie breit ist es mindestens? Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat."
+     "text": "Ein Rechteck hat die Fläche 81 cm² (auf ganze cm² gerundet) und die Länge 6 cm (auf ganze cm gerundet). Was ist die größte Breite mit zwei Nachkommastellen, die du als Untergrenze garantieren kannst?"
     },
     "o": {
      "wert": 12.38,
      "einheit": "cm"
     },
     "c": "round(80.5 / 6.5, 2)",
-    "w": "Breite = Fläche : Länge. Kleinste Fläche durch größte Länge: 80,5 : 6,5 ≈ 12,38 cm.",
+    "w": "Breite = Fläche : Länge. Die Fläche ist mindestens 80,5 cm². Die Länge ist kleiner als 6,5 cm (6,5 cm würde schon aufgerundet) – diese Grenze wird nicht erreicht. Also ist die Breite immer größer als 80,5 : 6,5 = 12,384… cm. Die größte Zahl mit zwei Nachkommastellen, die darunter bleibt, ist 12,38 cm.",
     "h": "Breite = Fläche : Länge. Beim Teilen: Für das Minimum durch die größte Zahl teilen.",
     "g": "rueckwaerts"
    },

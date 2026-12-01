@@ -31,7 +31,7 @@ import regelbezug_sql_test as T  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
 
 AUS = WURZEL / 'tools/tests/aus'
-N, N_FB, N_ENT = 47, 99, 19
+N, N_FB, N_ENT = 47, 101, 19    # Gegenprüfung 1314: BB6-64/-65 je ein Fehlbild „zu vorsichtig“ mehr (99 -> 101)
 ARTEN = {'berichtigt': 2, 'toleranz': 45}
 KJ = json.loads((B.BB / 'kennnummern.json').read_text(encoding='utf-8'))
 EINHEITEN_AUSSEN = {th: e['id'] for th, e in KJ['einheiten'].items()}          # funktionen.trig 62, stochastik.mehrstufig 66, zahlen.schranken 91
@@ -250,6 +250,8 @@ def teil2(paare):
         assert bewerte(pg, nid['BB6-57'], '31,9') == 'true' and bewerte(pg, nid['BB6-57'], '31,8') == 'false'
         assert bewerte(pg, nid['BB6-59'], '613') == 'true' and bewerte(pg, nid['BB6-59'], '612') == 'false'
         assert bewerte(pg, nid['BB6-64'], '8,05') == 'true' and bewerte(pg, nid['BB6-64'], '8,06') == 'false'
+        assert bewerte(pg, nid['BB6-64'], '8,04') == 'false'                    # Gegenprüfung 1314: größte garantierte Untergrenze, nicht irgendeine
+        assert [bewerte(pg, nid['BB6-65'], w) for w in ('12,37', '12,38', '12,39')] == ['false', 'true', 'false']
         nach = {t: sig(pg, t) for t in TABELLEN}
         out = pg.paket(einsp)
         assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {N}' in out, out[-1500:]

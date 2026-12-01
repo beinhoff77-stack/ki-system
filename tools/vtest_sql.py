@@ -59,8 +59,8 @@ EINGEFROREN = {'1': '2b6ffef5779669082ba82724ed2326e88e056ea1', '2': '16fee7c3f2
 # Austausch-Pakete: Kennung -> schule.aufgabe.id live (vom Projektleiter aus schule.aufgabe_vtest gelesen, 01.12.2026); das Paket prüft die Zuordnung.
 # kennungen: alle zu berichtigenden; ids: live gelesene alte ids (Kennnummern-Probe). Kennungen ohne id werden im Paket über aufgabe_vtest.kennung (eindeutig)
 # gefunden und genauso gegen den eingespielten Inhalt geprüft (alle Felder, Regel, Fehlbilder, Kennzeichen) – Nachbesserung nach Werkstatt-Nachricht 1300.
-AUSTAUSCH = {'w1': dict(welle='1', ids={'VT1A-031': 51153, 'VT1A-051': 51128, 'VT1B-027': 51168, 'VT1B-032': 51163, 'VT1B-037': 51173,
-                                       'VT2-098': 51203, 'VT2-038': 51218},
+AUSTAUSCH = {'w1': dict(welle='1', ids={'VT1A-031': 51153, 'VT1A-051': 51128, 'VT1B-027': 51168, 'VT1B-028': 51164, 'VT1B-030': 51166, 'VT1B-032': 51163,
+                                       'VT1B-033': 51159, 'VT1B-037': 51173, 'VT1B-039': 51170, 'VT1B-040': 51171, 'VT2-038': 51218, 'VT2-098': 51203},
                         kennungen=['VT1A-031', 'VT1A-051', 'VT1B-027', 'VT1B-028', 'VT1B-030', 'VT1B-032', 'VT1B-033', 'VT1B-037', 'VT1B-039', 'VT1B-040',
                                    'VT2-038', 'VT2-098'])}
 WELLE_SOLL = {'1': dict(einheiten=[1, 3, 20, 41, 44], aufgaben=125, ohne=[]),
@@ -612,7 +612,7 @@ def items_json(gruppen):
             for g in gruppen for it in g['items']}
 
 
-PLATZ_VERSATZ = 100   # Platz der berichtigten Aufgabe (jede Rolle) = alter Platz + 100 (im selben 1000er-Block der Runde; das Paket prüft, dass er frei ist)
+PLATZ_VERSATZ = 100   # Platz der berichtigten Aufgabe (jede Rolle) = alter Platz + 100 (im selben 1000er-Block der Runde; keine Reservierung – das Paket prüft nur, dass er frei ist)
 
 
 def zeilen_sql(items, ids, verschiebe=0):
@@ -665,21 +665,23 @@ def austausch_paket(name, probe=False, ids=None):
                                          if vorher[k]['row'].get(f) != jetzt[k]['row'].get(f)) for k in anders
                         if any(vorher[k]['row'].get(f) != jetzt[k]['row'].get(f) for f in ('g', 'form', 'y')))
     ohne_id = [k for k in anders if k not in cfg['ids']]
+    ohne_text = (f'; {len(ohne_id)} ({", ".join(ohne_id)}) werden über den eingespielten Inhalt gefunden (Einheit, Pool, Etappe, Platz, Frage, Antworten: '
+                 'genau eine Aufgabe) und müssen im Zustand „alt“ die Aufgabe ihrer (eindeutigen) Kennung sein' if ohne_id else '')
     return f"""-- {kz} Berichtigung von {n} eingespielten Verstehens-Aufgaben der Welle {nr} ({'PROBELAUF (rollt am Ende ALLES zurück)' if probe else 'Einspielen'}): {', '.join(anders)}.
 -- Erzeugt mit tools/vtest_sql.py --austausch {name} (Inhalts-Commit {quelle}; eingespielter Stand {EINGEFROREN[nr][:12]}). NICHT ohne den Satz des Nutzers ausführen.
 -- Grund: inhalte/mathe-profi/vtest-1/bericht-welle1-nachbesserung.md. Verfahren wie Bestands-Berichtigung (inhalte/mathe-profi/bestand-berichtigung-3/README.md):
 -- freigegebene Aufgaben sind unveränderlich – je Kennung die berichtigte Aufgabe NEU einfügen (gleiche Einheit, Etappe, Pool, Stufe, Teilfähigkeit, Schema-Kennzeichen;
 -- Rollen: {rollen}). Typ, Form und Antwortform kommen aus der Neufassung und ändern sich bei: {wechsel or 'keiner'}.
--- Platz = alter Platz + {PLATZ_VERSATZ} (keine Reservierung: frei geprüft vor UND nach den Sperren, danach genau eine Aufgabe auf dem Platz).
+-- Platz = alter Platz + {PLATZ_VERSATZ}. Das ist KEINE Reservierung und kein Schutz gegen andere Schreiber: Hat jemand vorher auf diesen Platz geschrieben, bricht das
+-- Paket ab (geprüft vor und nach den Sperren, nach dem Einfügen genau eine Aufgabe auf dem Platz) – es verhindert nur, dass es selbst doppelt belegt.
 -- Fehlbilder und Regel schreiben, die alte Aufgabe sperren (freigegeben = false;
 -- dafür je Einheit kurz Status 'geprueft' und zurück, Einheitszeile danach gleich). Keine Zeile wird gelöscht; Versuche, Sitzungen, Lernstände bleiben.
 -- Kennzeichen schule.aufgabe_vtest: Die Kennung ist eindeutig (aufgabe_vtest_kennung_key), eine zweite Zeile mit derselben Kennung geht nicht. Die Zeile der Kennung
 -- wird darum auf die neue Aufgabe UMGEHÄNGT (nur aufgabe_id; kennung, ersetzt_test, schema, am bleiben). Die gesperrte alte Aufgabe hat danach kein Kennzeichen;
 -- sie wird in keinem Modus gezogen (alle Auswahlen verlangen a.freigegeben). Test-Rollen: je Etappe bleibt genau eine ersetzende Test-Aufgabe (die neue);
 -- Korrektur/Sicherung (ersetzt_test leer): Zahl freigegebener gekennzeichneter und Verstehens-Aufgaben je Etappe und Pool bleibt gleich.
--- VORAUSSETZUNG: RB-S, FT-S, VTEST-S, Welle {nr} eingespielt. Kennnummern-Probe: {len(cfg['ids'])} Kennungen mit live gelesener alter id; {len(ohne_id)} ({', '.join(ohne_id) or '–'})
--- werden über den eingespielten Inhalt gefunden (Einheit, Pool, Etappe, Platz, Frage, Antworten: genau eine Aufgabe) und müssen im Zustand „alt“ die Aufgabe ihrer
--- (eindeutigen) Kennung sein. Für alle: eingespielter Inhalt (alle Felder, Regel, Fehlbilder, Kennzeichen). Alle oder keins: ein offener Verweis auf eine alte
+-- VORAUSSETZUNG: RB-S, FT-S, VTEST-S, Welle {nr} eingespielt. Kennnummern-Probe: {len(cfg['ids'])} Kennungen mit live gelesener alter id{ohne_text}.
+-- Für alle: eingespielter Inhalt (alle Felder, Regel, Fehlbilder, Kennzeichen). Alle oder keins: ein offener Verweis auf eine alte
 -- Aufgabe (laufende Sitzung jeder Art – Flugtest, Korrektur, Nachtest –, offene Mischkarte, falscher 1. Anlauf in der Übung ohne Folgeversuch) bricht ab.
 -- Zustände: alle alt -> berichtigen; alle schon berichtigt -> nichts; gemischt -> Abbruch.
 -- Selbstprüfung: {n} neu = {n} gesperrt = {n} umgehängt, Soll-Vergleich, Antwortprobe (Soll-Antwort richtig, jedes Fehlbild erkannt), Rollenprüfung (oben),
@@ -753,7 +755,7 @@ begin
       if array_length(gef, 1) > 0 then fehler := fehler || format('%s (alte Aufgabe %s): %s', z.k, z.alt_id, array_to_string(gef, ', ')); end if;
     end loop;
     if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, nichts geändert – offener Verweis (Lernpause einhalten, dann neu): %', array_to_string(fehler, ' | '); end if;
-    -- Platz erneut prüfen, jetzt unter den Sperren (Einheiten FOR NO KEY UPDATE, Test-Start-Sperre); „+{PLATZ_VERSATZ}“ ist keine Reservierung
+    -- Platz erneut prüfen, jetzt unter den Sperren (Einheiten FOR NO KEY UPDATE, Test-Start-Sperre); „+{PLATZ_VERSATZ}“ ist keine Reservierung gegen Fremdschreiber
     if exists (select 1 from vt_x z2 join schule.aufgabe x on x.einheit_id = z2.e and x.reihenfolge = z2.nr) then
       raise exception '{kz} ABBRUCH, nichts geändert: ein Platz des Pakets ist inzwischen belegt (%)', (select string_agg(z2.k || '@' || z2.nr, ', ') from vt_x z2
         join schule.aufgabe x on x.einheit_id = z2.e and x.reihenfolge = z2.nr); end if;

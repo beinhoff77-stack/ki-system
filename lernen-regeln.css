@@ -774,3 +774,23 @@
 .ru .ru-vk-offen { background: var(--ru-akzent); color: #11161D; }
 .ru .ru-vk-mehr { margin-top: 8px; }
 .ru .ru-vk-mehr summary { cursor: pointer; color: var(--ru-leise); font-size: 15px; padding: 6px 0; }
+
+/* App-22 (0.98.0): Formel-Ansicht – Unter-Tafeln als eigene Kacheln, Knöpfe zu den Einzelansichten, Figurenkarten (Titel ganze Wörter, Knopf eigene Zeile, größere Zeichnung) */
+.ru .ru-tafel-einzeln { display: grid; gap: 8px; margin: 0 0 14px; }
+.ru .ru-tafel-einzeln-k { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; gap: 12px; align-items: center; min-height: 64px; padding: 10px 14px; border: 1.5px solid var(--ru-linie); border-left: 5px solid var(--ru-tafel-f); border-radius: 14px; background: var(--ru-flaeche); color: var(--ru-text); text-decoration: none; }
+.ru .ru-tafel-einzeln-k > svg { width: 48px; height: 40px; color: var(--ru-text); }
+.ru .ru-tafel-einzeln-k b { display: block; font-size: 17px; }
+.ru .ru-tafel-einzeln-k small { display: block; color: var(--ru-leise); font-size: 14px; }
+.ru .ru-tafel-einzeln-k:hover { border-color: var(--ru-text); border-left-color: var(--ru-tafel-f); }
+.ru .ru-tafel-einzeln-k:focus-visible { outline: 3px solid var(--ru-marke); outline-offset: 2px; }
+@media (min-width: 700px) { .ru .ru-tafel-einzeln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ru .ru-tafel-figur-titel { overflow-wrap: normal; word-break: normal; hyphens: auto; -webkit-hyphens: auto; }
+.ru .ru-tafel-figur-ae { justify-content: flex-end; margin-top: 2px; }
+.ru .ru-tafel-figur { grid-template-columns: minmax(120px, 40%) minmax(0, 1fr); }
+.ru .ru-tafel-figur .ru-tafel-bild svg { width: 100%; max-width: 240px; }
+.ru .ru-tafel-bez-fig { color: var(--ru-leise); font-weight: 600; }
+@media (max-width: 520px) {
+  .ru .ru-tafel-figur { grid-template-columns: 1fr; }
+  .ru .ru-tafel-figur .ru-tafel-bild { justify-self: center; width: min(100%, 260px); }
+  .ru .ru-tafel-figur .ru-tafel-bild svg { max-width: none; }
+}

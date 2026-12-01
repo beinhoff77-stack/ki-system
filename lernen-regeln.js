@@ -507,11 +507,14 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
   // Startseite: kleines Tafel-Zeichen mit Zahl in der Zeile des Gebiets (ausgeschrieben für Screenreader und als Titel) – die Zeile bleibt einzeilig, alle Gebiete im ersten Bildschirm
   const blickHinweis = (name) => { const n = blickZahl(name); const w = `${n} ${n === 1 ? 'Übersicht' : 'Übersichten'}`; return n ? ` <span class="ru-blick-hinweis" title="${w}">${TAFEL_SYM}${n}<span class="ru-unsichtbar"> ${n === 1 ? 'Übersicht' : 'Übersichten'}</span></span>` : ''; };
   const gebietFarbe = (name) => (PLANET[name] ? PLANET[name].kuerzel : 'sonne');
+  const unterTitel = (u) => u.titel.replace(/^Formeln: /, '') + ' im Einzelnen'; // „Flächen und Umfänge im Einzelnen“, „Körper im Einzelnen“
   function aufEinenBlick(name) {
     const tl = blickTafeln(name), so = blickSonst(name); if (!tl.length && !so.length) return '';
     const karte = (href, t, titel, klein, chip) => `<a class="ru-blick-k" href="${href}">${t.ikon}<span class="ru-blick-t"><b>${esc(titel)}</b><small>${klein}</small>${chip ? `<span class="ru-tafel-chip">${esc(chip)}</span>` : ''}</span><span class="ru-tafel-pf" aria-hidden="true">›</span></a>`;
     const eintraege = tl.map((t) => { const unter = I.TAFELN.filter((u) => u.unter === t.id && (u.gebiete || []).includes(name));
-      return `<li class="ru-blick-e">${karte(Z(adr.tafel(t.id)), t, t.titel, esc(t.kurz), t.chip)}${unter.length ? `<p class="ru-blick-unter">${unter.map((u) => `<a href="${Z(adr.tafel(u.id))}">${esc(u.titel.replace(/^Formeln: /, ''))} im Einzelnen ›</a>`).join('')}</p>` : ''}</li>`; });
+      // App-22: Unter-Tafeln (tafel.unter) bekommen im Gebiet eine eigene Kachel wie ihre Ober-Tafel (Symbol, Titel, eine Zeile Beschreibung) statt eines Textlinks
+      return [`<li class="ru-blick-e">${karte(Z(adr.tafel(t.id)), t, t.titel, esc(t.kurz), t.chip)}</li>`,
+        ...unter.map((u) => `<li class="ru-blick-e ru-blick-e-unter">${karte(Z(adr.tafel(u.id)), u, unterTitel(u), esc((TAFEL_SICHT[u.id] || [])[1] || u.kurz), u.chip)}</li>`)].join(''); });
     if (so.length) { const f = TAFEL.formeln, ziel = so.length === 1 ? adr.tafel('formeln', 'so-' + so[0].gesetz.toLowerCase()) : adr.tafel('formeln', 'sonst');
       eintraege.push(`<li class="ru-blick-e">${karte(Z(ziel), f, f.titel + ' · Was man sonst noch braucht', so.map((z) => esc(GESETZ[z.gesetz].name)).join(' · '), '')}</li>`); }
     return `<section class="ru-blick" data-gebiet="${esc(gebietFarbe(name))}" aria-labelledby="ru-blick-kopf"><h2 class="ru-ueber" id="ru-blick-kopf">${TAFEL_SYM}Auf einen Blick</h2><ul class="ru-blick-liste">${eintraege.join('')}</ul></section>`;
@@ -596,10 +599,19 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
     for (const f of k.zeilen) { if (ohneMantel && /^Mantel/.test(teilName(f))) continue; const i = sp.findIndex(([, re]) => re.test(teilName(f))); zellen[i].push(formelHtml(f, formelLabel(f, k, sp[i][0]))); }
     return zellen.map((z) => (z.length ? z.join('') : '<span class="ru-tafel-leer" aria-label="keine Formel auf der Tafel">–</span>'));
   }
+  // App-22: jeder Buchstabe nur einmal ohne Zuordnung. Gleicher Buchstabe mit anderem Namen in DERSELBEN Figur (z. B. M: Mantelflächeninhalt/Mantelfläche)
+  // → einmal (erster Name). In VERSCHIEDENEN Figuren einer Karte (Drachenviereck und Raute: a) → je Figur eine Zeile mit Zusatz „(Raute)“.
+  function bezeichnungsListe(k) {
+    const liste = [];
+    for (const f of [...k.zeilen, ...k.zusatz]) for (const g of [f.ergebnis, ...(f.groessen || [])]) {
+      const figur = f.figur || k.name, gleich = liste.filter((x) => x.g.zeichen === g.zeichen);
+      if (gleich.some((x) => x.g.name === g.name || x.figur === figur)) continue;
+      liste.push({ g, figur });
+    }
+    return liste.map((x) => ({ ...x, zusatz: liste.some((y) => y !== x && y.g.zeichen === x.g.zeichen) && x.figur !== k.name ? x.figur : null }));
+  }
   function bezeichnungen(k) {
-    const seen = new Map();
-    for (const f of [...k.zeilen, ...k.zusatz]) for (const g of [f.ergebnis, ...(f.groessen || [])]) { const key = g.zeichen + '|' + g.name; if (![...seen.keys()].some((x) => x === key)) seen.set(key, g); }
-    return `<dl class="ru-tafel-bez">${[...seen.values()].map((g) => `<div><dt>${esc(g.zeichen)}</dt><dd>${esc(g.name)}${g.einheit ? ` <span class="ru-leise">(in ${esc(g.einheit)})</span>` : ''}</dd></div>`).join('')}</dl>`;
+    return `<dl class="ru-tafel-bez">${bezeichnungsListe(k).map(({ g, zusatz }) => `<div><dt>${esc(g.zeichen)}</dt><dd>${esc(g.name)}${zusatz ? ` <span class="ru-tafel-bez-fig">(${esc(zusatz)})</span>` : ''}${g.einheit ? ` <span class="ru-leise">(in ${esc(g.einheit)})</span>` : ''}</dd></div>`).join('')}</dl>`;
   }
   const bedingungen = (liste, k) => { const b = liste.filter((f) => f.bedingung && f.bedingung !== '–'); return b.length ? `<ul class="ru-tafel-liste ru-tafel-bed">${b.map((f) => `<li><b>${esc(teilName(f))}${f.figur !== k.name ? ' (' + esc(f.figur) + ')' : ''}:</b> ${nb(f.bedingung)}</li>`).join('')}</ul>` : ''; };
   const beispiele = (liste) => `<ul class="ru-tafel-liste ru-tafel-bsp-liste">${liste.filter((f) => f.beispiel).map((f) => `<li><span class="ru-rechnung">${nb(f.beispiel.rechnung)}</span>${f.beispiel.hilfe ? ` <small>${nb(f.beispiel.hilfe)}</small>` : ''}</li>`).join('')}</ul>`;
@@ -632,7 +644,9 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
   function tafelFormeln(t) {
     const F = TAFEL['formeln-flaechen'], K = TAFEL['formeln-koerper'];
     const legende = (q) => (q && q.groessenarten ? `<p class="ru-tafel-hinweis">${Object.entries(q.groessenarten).filter(([k]) => k !== 'Winkel').map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' · ')}. Tippe auf eine Zeile für Bezeichnungen und Bedingungen.</p>` : '');
-    return `${F ? tfKarte(t, 'flaechen', 'Ebene Figuren', `${formelMatrix(F, 'Figur')}${legende(F)}<p class="ru-tafel-weiter"><a class="ru-tafel-warum" href="${Z(adr.tafel(F.id))}">Alle Figuren mit Beispielen ›</a></p>`, { klasse: 'ru-tafel-erste' }) : ''}
+    // App-22: zwei deutliche Knöpfe zu den Einzelansichten über der Tabelle
+    const einzeln = [F, K].filter(Boolean).map((q) => `<a class="ru-tafel-einzeln-k" href="${Z(adr.tafel(q.id))}">${q.ikon}<span><b>${esc(unterTitel(q))}</b><small>${esc((TAFEL_SICHT[q.id] || [])[1] || q.kurz)}</small></span><span class="ru-tafel-pf" aria-hidden="true">›</span></a>`).join('');
+    return `${einzeln ? `<nav class="ru-tafel-einzeln" aria-label="Einzelansichten">${einzeln}</nav>` : ''}${F ? tfKarte(t, 'flaechen', 'Ebene Figuren', `${formelMatrix(F, 'Figur')}${legende(F)}<p class="ru-tafel-weiter"><a class="ru-tafel-warum" href="${Z(adr.tafel(F.id))}">Alle Figuren mit Beispielen ›</a></p>`, { klasse: 'ru-tafel-erste' }) : ''}
       ${K ? tfKarte(t, 'koerper', 'Körper', `${formelMatrix(K, 'Körper')}<p class="ru-tafel-hinweis">Volumen in cm³, Oberfläche und Mantel in cm². G ist der Flächeninhalt der Grundfläche, M der Mantelflächeninhalt des Körpers.</p><p class="ru-tafel-weiter"><a class="ru-tafel-warum" href="${Z(adr.tafel(K.id))}">Alle Körper mit Beispielen ›</a></p>`) : ''}
       ${tfKarte(t, 'sonst', 'Was man sonst noch braucht', matrix(['Wofür', 'Formel oder Regel'], (t.sonst || []).map(sonstZeile).filter(Boolean), { titel: 'Weitere Formeln', klasse: 'ru-tafel-sonst' }))}`;
   }
@@ -640,7 +654,7 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
   function tafelFormelKarten(t) {
     const sp = SPALTEN[t.id];
     return `<div class="ru-tafel-figuren">${t.karten.map((k) => { const zellen = karteSpalten(t, k);
-      return `<section class="ru-tafel-figur" id="ru-tf-${k.anker}"${dkl(k.kl)}><div class="ru-tafel-bild">${k.bild}</div><div class="ru-tafel-figur-kt">${aeKopf(`<h2 class="ru-tafel-h2">${esc(k.name)}</h2>`, tfAe(t, k.anker, k.name, 'Karte'))}${tfKl(k.kl)}</div>
+      return `<section class="ru-tafel-figur" id="ru-tf-${k.anker}"${dkl(k.kl)}><div class="ru-tafel-bild">${k.bild}</div><div class="ru-tafel-figur-kt"><h2 class="ru-tafel-h2 ru-tafel-figur-titel" lang="de">${esc(k.name)}</h2>${tfKl(k.kl)}${(() => { const kn = tfAe(t, k.anker, k.name, 'Karte'); return kn ? `<div class="ru-ae-kopf ru-tafel-figur-ae">${kn}</div>` : ''; })()}</div>
         <dl class="ru-tafel-fdl">${sp.map(([s], i) => `<dt>${s}</dt><dd>${zellen[i]}</dd>`).join('')}</dl>
         ${tfH3('Bezeichnungen')}${bezeichnungen(k)}${bedingungen(k.zeilen, k)}${tfMehr('Beispiele', beispiele(k.zeilen) + zusatzHtml(k))}${tfRegeln(karteKenn(k))}${karteErw(k)}</section>`; }).join('')}</div>`;
   }

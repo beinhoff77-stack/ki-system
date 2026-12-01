@@ -9319,3 +9319,54 @@ test('1308/Zusatz: Hauptring im Schuljahresblatt hat einen eigenen Vorlesetext (
     assert.equal(await page.locator('.lr-sj-blatt .lr-sj-ring').getAttribute('aria-label'), soll); await page.close();
   }
 });
+
+// ---------- App-22 (0.98.0): Formel-Ansicht im Regel-Universum ----------
+test('App-22/1: Gebiet „Fläche und Raum“ – Unter-Tafeln als eigene Kacheln (kein Textlink), führen zur richtigen Adresse; „Formeln auf einen Blick“ mit zwei Knöpfen zu den Einzelansichten', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag', rolle: 'kind' });
+  await page.goto(origin + '/#/regeln/1-gebiet-fur'); const blick = page.locator('.ru-blick'); await blick.waitFor();
+  assert.equal(await blick.locator('.ru-blick-unter').count(), 0, 'kein Textlink mehr');
+  const hrefs = await blick.locator('a.ru-blick-k').evaluateAll((xs) => xs.map((x) => [x.querySelector('b').textContent, x.getAttribute('href')]));
+  for (const [titel, ziel] of [['Flächen und Umfänge im Einzelnen', '#/regeln/1-tafel-formeln-flaechen'], ['Körper im Einzelnen', '#/regeln/1-tafel-formeln-koerper']]) {
+    assert.ok(hrefs.some(([b, h]) => b === titel && h === ziel), `${titel} → ${ziel}: ${JSON.stringify(hrefs)}`);
+    const k = blick.locator('a.ru-blick-k', { hasText: titel }); assert.equal(await k.locator('svg').count() >= 1, true, 'Symbol'); assert.ok((await k.locator('small').innerText()).length > 10, 'Beschreibung');
+  }
+  await blick.locator('a.ru-blick-k', { hasText: 'Körper im Einzelnen' }).click(); await page.waitForURL(/#\/regeln\/1-tafel-formeln-koerper$/); await page.locator('#ru-tf-prisma').waitFor();
+  await page.goto(origin + '/#/regeln/1-tafel-formeln'); const kn = page.locator('.ru-tafel-einzeln a.ru-tafel-einzeln-k'); await kn.first().waitFor();
+  assert.deepEqual(await kn.evaluateAll((xs) => xs.map((x) => x.getAttribute('href'))), ['#/regeln/1-tafel-formeln-flaechen', '#/regeln/1-tafel-formeln-koerper']);
+  const tab = await page.locator('.ru-tafel-matrix').first().boundingBox(), knb = await kn.first().boundingBox(); assert.ok(knb.y < tab.y, 'Knöpfe über der Tabelle');
+});
+test('App-22/2: Figurenkarten (Flächen und Körper) bei 360/400/820/1280, hell und dunkel – Titel bricht nie im Wort, keine doppelte Bezeichnung ohne Figur, Zeichnung schmal ≥ 40 % der Karte', async (t) => {
+  const fs2 = require('node:fs'); const ordner = path.join(root, 'test-results/app22'); fs2.mkdirSync(ordner, { recursive: true });
+  for (const g of ['tag', 'nacht']) {
+    const { page } = await setup(t, { gestaltung: g, rolle: 'kind' });
+    for (const b of [360, 400, 820, 1280]) {
+      await page.setViewportSize({ width: b, height: 900 });
+      for (const tafel of ['formeln-flaechen', 'formeln-koerper']) {
+        await page.goto(origin + '/#/regeln/1-tafel-' + tafel); await page.locator('.ru-tafel-figur').first().waitFor(); await page.waitForTimeout(100);
+        await page.addStyleTag({ content: '.ru .ru-kopf { position: static !important; }' }); // nur für die Fotos: die klebende Kopfzeile verdeckt sonst Teile der Karte
+        const r = await page.evaluate(() => [...document.querySelectorAll('.ru-tafel-figur')].map((sec) => {
+          const h = sec.querySelector('.ru-tafel-figur-titel'); const woerter = []; const tn = h.firstChild; let i = 0;
+          for (const w of tn.textContent.split(' ')) { const rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + w.length); woerter.push([w, [...rg.getClientRects()].filter((x) => x.width > 0).length]); i += w.length + 1; }
+          const dts = [...sec.querySelectorAll('.ru-tafel-bez > div')].map((d) => [d.querySelector('dt').textContent, !!d.querySelector('.ru-tafel-bez-fig')]);
+          const doppelt = dts.filter(([z], k) => dts.findIndex(([y]) => y === z) !== k || dts.filter(([y]) => y === z).length > 1).filter(([, fig]) => !fig).map(([z]) => z);
+          const bild = sec.querySelector('.ru-tafel-bild svg').getBoundingClientRect().width, karte = sec.getBoundingClientRect().width;
+          return { id: sec.id, name: h.textContent, imWort: woerter.filter(([, n]) => n > 1).map(([w]) => w), doppelt, anteil: bild / karte, titelBreite: h.getBoundingClientRect().width / (karte - 28) };
+        }));
+        for (const x of r) {
+          assert.deepEqual(x.imWort, [], `${g} ${b}px ${x.name}: Umbruch im Wort`); assert.deepEqual(x.doppelt, [], `${g} ${b}px ${x.name}: doppelte Bezeichnung ohne Figur`);
+          if (b <= 400) { assert.ok(x.anteil >= 0.4, `${g} ${b}px ${x.name}: Zeichnung ${Math.round(x.anteil * 100)} %`); assert.ok(x.titelBreite > 0.9, `${g} ${b}px ${x.name}: Titel volle Breite`); }
+        }
+        for (const a of (tafel === 'formeln-flaechen' ? ['drachen', 'ausschnitt', 'trapez'] : ['prisma', 'kegel'])) {
+          const sec = page.locator('#ru-tf-' + a); await sec.scrollIntoViewIfNeeded(); await sec.screenshot({ path: path.join(ordner, `${a}-${b}-${g === 'tag' ? 'hell' : 'dunkel'}.png`) });
+        }
+      }
+      if (b === 400) { await page.goto(origin + '/#/regeln/1-gebiet-fur'); await page.locator('.ru-blick').waitFor(); await page.locator('.ru-blick').screenshot({ path: path.join(ordner, `gebiet-auf-einen-blick-400-${g === 'tag' ? 'hell' : 'dunkel'}.png`) });
+        await page.goto(origin + '/#/regeln/1-tafel-formeln'); await page.locator('.ru-tafel-einzeln').waitFor(); await page.screenshot({ path: path.join(ordner, `formeln-knoepfe-400-${g === 'tag' ? 'hell' : 'dunkel'}.png`) }); }
+    }
+    await page.goto(origin + '/#/regeln/1-tafel-formeln-flaechen');
+    await page.locator('#ru-tf-drachen').waitFor();
+    const bez = await page.locator('#ru-tf-drachen .ru-tafel-bez > div').allInnerTexts();
+    assert.ok(bez.some((x) => /^a\s+erste Seitenlänge \(Drachenviereck\)/.test(x)) && bez.some((x) => /^a\s+Seitenlänge \(Raute\)/.test(x)), JSON.stringify(bez));
+    await page.close();
+  }
+});

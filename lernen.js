@@ -3516,7 +3516,11 @@ function lernGleichwertigAusgeklammert(schablone, werte, loesung) {
   return [...new Set([...a.keys(), ...b.keys()])].every((k) => Math.abs((a.get(k) || 0) - (b.get(k) || 0)) < 1e-9);
 }
 // Term-Vorlage (Polynom wie „□x² + □x + □“ oder „□(□x + □)“): frei eintippen. Alles andere: je Lücke ein Feld.
-const lernIstTermVorlage = (schablone) => { const t = String(schablone || ''); return /[a-z]/.test(t) && /^[\s□+\-−·()a-z²³]*$/.test(t); };
+// App-19 (Technikprüfung T5_TERM): Zeichenvorrat allein reicht nicht – „□ h □ min“, „□ und □“, „x² + □x + □“, „(x + □)²“ galten als Term und waren
+// mit dem freien Feld nicht lösbar. Term nur, wenn zusätzlich jeder Buchstabe direkt nach einem □ steht (Koeffizient-Kästchen; „□ab“, „□x²“: auch nach
+// Buchstabe/Hochzahl) und kein „−“ unmittelbar vor einem □ steht (dort ist das Soll die abgezogene Zahl, das Termfeld läse sie mit Vorzeichen).
+// Alles andere bekommt Zahlenkästchen. Spiegel: tools/aufgaben_technik.py ist_term_vorlage.
+const lernIstTermVorlage = (schablone) => { const t = String(schablone || ''); return /[a-z]/.test(t) && /^[\s□+\-−·()a-z²³]*$/.test(t) && !/(^|[^□a-z²³])[a-z]/.test(t) && !/[−-]\s*□/.test(t); };
 function lernTermFehler(f, schablone) {
   const form = String(schablone).replace(/□/g, '…');
   return { klammer: `Hier gehört eine Klammer in die Antwort, so: ${form}`, ohneklammer: 'Die Antwort soll ohne Klammer sein. Rechne die Klammer aus.',
@@ -3528,7 +3532,8 @@ function lernVorlageFuellen(schablone, werte) {
   return st.map((t, i) => t + (i < st.length - 1 ? String(werte[i] ?? '') : '')).join('').replace(/\+ ?[−-]/g, '− ');
 }
 
-const LERN_HINWEIS_GANZER_TERM = /^\s*tipp(e|t)?\s+(den|die|das)\s+ganzen?\s+(term|ausdruck|gleichung)/i;
+// App-19: auch „Tippe den Term ein …“ (ohne „ganzen“) – gehört zur freien Term-Eingabe, nicht zu Kästchen
+const LERN_HINWEIS_GANZER_TERM = /^\s*tipp(e|t)?\s+(den|die|das)\s+(ganzen?\s+)?(term|ausdruck|gleichung)/i;
 // Liefert { node, antwort(), sperren() }; antwort() ist null, solange nichts eingegeben ist.
 function lernAufgabe(a, vorher, opts = {}) {
   const f = a.frage || {};

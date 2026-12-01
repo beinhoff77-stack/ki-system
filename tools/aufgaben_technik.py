@@ -64,12 +64,14 @@ ART = {'T1_INDEX': 'FEHLER', 'T1_LUECKEN': 'FEHLER', 'T1_DOPPELT': 'FEHLER', 'T2
 
 
 # ---------- Sichtbarkeit in der App (Spiegel von lernAufgabe in lernen.js; Gegenprobe in tools/tests/kinderansicht_test.cjs) ----------
-GANZER_TERM = re.compile(r'^\s*tipp(e|t)?\s+(den|die|das)\s+ganzen?\s+(term|ausdruck|gleichung)', re.I)
+GANZER_TERM = re.compile(r'^\s*tipp(e|t)?\s+(den|die|das)\s+(ganzen?\s+)?(term|ausdruck|gleichung)', re.I)  # App-19: auch ohne „ganzen“ (Spiegel von LERN_HINWEIS_GANZER_TERM)
 
 
 def ist_term_vorlage(s):
+    # App-19: Spiegel von lernIstTermVorlage (lernen.js) – Zeichenvorrat UND jeder Buchstabe direkt nach □/Buchstabe/Hochzahl UND kein „−“ direkt vor □
     t = str(s or '')
-    return bool(re.search(r'[a-z]', t)) and bool(re.fullmatch(r'[\s□+\-−·()a-z²³]*', t))
+    return (bool(re.search(r'[a-z]', t)) and bool(re.fullmatch(r'[\s□+\-−·()a-z²³]*', t))
+            and not re.search(r'(^|[^□a-z²³])[a-z]', t) and not re.search(r'[−-]\s*□', t))
 
 
 def hinweis_sichtbar(a):

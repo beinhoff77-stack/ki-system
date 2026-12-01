@@ -9098,3 +9098,34 @@ test('App-18/3: eigene Einstufung (Gymnasium 6) – Reisekarte und „Mein Weg�
     assert.match(await page.locator('.lr-sj-hauptzeile').innerText(), /Klasse 5 · –/); assert.match(await page.locator('.lr-mini').first().innerText(), /– · 2\/15 Pflichtflüge/);
     await page.close(); }
 });
+
+// ---------- App-19 (Technikprüfung T5_TERM): Term-Vorlage nur bei Koeffizient-Kästchen und ohne „− □“ ----------
+test('App-19: Lücken-Schablonen – Einheiten/Wörter, Polynome mit festem Anteil, Klammerformen und „□x − □“ sind Kästchen und mit den Sollzahlen lösbar; echte Term-Vorlagen (je Schablone) bleiben Termfeld; „Tippe den Term ein …“ nie bei Kästchen', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernAufgabe === 'function');
+  const r = await page.evaluate(() => {
+    const zahl = (n) => String(n).replace('-', '−');
+    const probe = (schablone, soll, hinweis = null) => {
+      const bau = () => { const a = lernAufgabe({ id: 9, antworttyp: 'luecken', frage: { text: 'Aufgabe', schablone, ...(hinweis ? { hinweis } : {}) } }, null, { tasten: true }); document.body.append(a.node); return a; };
+      const a1 = bau(); const term = !!a1.node.querySelector('input.lern-term'); const kaesten = a1.node.querySelectorAll('input.lern-luecke').length;
+      const setze = (a, werte) => { if (term) { const i = a.node.querySelector('input.lern-term'); i.value = lernVorlageFuellen(schablone, werte.map(zahl)); i.dispatchEvent(new Event('input')); }
+        else a.node.querySelectorAll('input.lern-luecke').forEach((i, k) => { i.value = zahl(werte[k]); i.dispatchEvent(new Event('input')); }); return a.antwort()?.werte?.map((x) => Number(String(x).replace('−', '-'))) ?? null; };
+      const richtig = setze(a1, soll); const a2 = bau(); const falsch = setze(a2, soll.map((v, i) => (i === 0 ? v + 1 : v)));
+      const hinweisSichtbar = !!hinweis && a1.node.textContent.includes(hinweis); a1.node.remove(); a2.node.remove();
+      return { schablone, term, kaesten, richtig, falsch, soll, hinweisSichtbar };
+    };
+    return [
+      // werden Kästchen (vorher Termfeld, nicht lösbar)
+      probe('□ h □ min', [8, 45]), probe('□ und □', [12, 20]), probe('□ cm und □ cm', [4, 5]), probe('□ min bis □ min', [27, 33]), probe('□-mal u und □-mal w', [5, 3]),
+      probe('x² + □x + □', [10, 24], 'Tippe den Term ein, z. B. x² + 4x + 4.'), probe('x³ + □x² + □x + □', [3, -1, -3]),
+      probe('(x + □)²', [5]), probe('□(x − □)', [2, 4], 'Tippe den Term ein, z. B. 3x + 5 oder 2(x − 1).'), probe('□(x − □)² + □', [1, -4, -1], 'Tippe den Term ein, z. B. −2(x + 3)² + 1.'),
+      probe('(x − □)(x − □)(x − □)', [-1, 1, 2]), probe('x(□x + □)', [1, 7]), probe('□x − □', [3, 6]),
+      // bleiben Termfeld
+      probe('□x + □', [3, 5], 'Tippe den ganzen Term ein, z. B. 3x − 2.'), probe('□x² + □x + □', [2, -3, 1]), probe('□b(□a + □)', [2, 3, 1]), probe('□ab', [4]), probe('□x(□x + □)', [2, 1, 3]),
+      probe('□n + □', [2, -1]), probe('□x + □y', [3, 2]), probe('□x³ + □x² + □x + □', [1, 0, -2, 5]), probe('□a² + □a', [3, 2]), probe('□(□x + □)', [2, 3, 1]),
+    ];
+  });
+  const kaesten = r.slice(0, 13), terme = r.slice(13);
+  for (const x of kaesten) { assert.equal(x.term, false, x.schablone); assert.equal(x.kaesten, x.soll.length, x.schablone); assert.deepEqual(x.richtig, x.soll, x.schablone); assert.notDeepEqual(x.falsch, x.soll, x.schablone); assert.equal(x.hinweisSichtbar, false, `${x.schablone}: kein Term-Hinweis bei Kästchen`); }
+  for (const x of terme) { assert.equal(x.term, true, x.schablone); assert.deepEqual(x.richtig, x.soll, x.schablone); assert.notDeepEqual(x.falsch, x.soll, x.schablone); }
+  assert.equal(r.find((x) => x.schablone === '□x − □').richtig.join(','), '3,6', 'T:terme.bruchterme#131: 3 und 6 in Kästchen');
+});

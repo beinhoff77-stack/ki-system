@@ -1,0 +1,191 @@
+# Realschule Wahlpflichtfächergruppe I (II/III nur im Abgleich vermerkt). Spalten wie punkte_gym.tsv. RS 5/6 gelten für alle Gruppen.
+R|5|RS M5 1.1/1|Menge der natürlichen Zahlen unbegrenzt|A|||15.unendlich|
+R|5|RS M5 1.1/2|Stufenzahlen, Dezimalsystem als Stellenwertsystem|A|u||15.stellenwert,ziffern_zu_zahlwort|Stufenzahlen nicht als Wort gefunden
+R|5|RS M5 1.1/3|Zahlenstrahl, kleiner/größer, Skalierung|A|||15.strahl_ablesen,strahl_eintragen,vergleichen|
+R|5|RS M5 1.1/4|Runden, Sinn in Sachzusammenhängen|A|||15.runden_regel,runden_uebertrag,runden_sinnvoll|
+R|5|RS M5 1.2/1|Dual-/römisches System ↔ Dezimal, Vor-/Nachteile|A|u||15.dualsystem,roemisch_schreiben,roemisch_system|Dualsystem nur 1 Etappe; Tiefe nicht geprüft
+R|5|RS M5 1.3/1|schriftliche Verfahren (Entbündeln, mal, geteilt)|A|||16.schriftlich_plus_minus;18.schriftlich,schriftlich_geteilt|
+R|5|RS M5 1.3/2|Sachaufgaben, Rechenwege vergleichen/bewerten, Plausibilität|A|h||18.sach,ueberschlag|Rechenwege vergleichen/bewerten nicht abfragbar
+R|5|RS M5 1.3/3|gemischte Rechnungen, Rechengesetze, vorteilhaft rechnen|A|||18.punkt_strich,klammern,vorteil,verteilen,kopfrechnen|
+R|5|RS M5 1.3/4|Zehnerpotenzschreibweise große Zahlen|A|||67.zehner;19.zehnerpotenz|
+R|5|RS M5 1.3/5|Potenzbegriffe, Quadratzahlen bis 400, exponentielles Wachstum|A|||67.schreibweise,berechnen,quadrat,sach|
+R|5|RS M5 1.3/6|Teilbarkeit, Teilermengen, Primfaktoren, ggT, kgV|T|||17.teiler,vielfache,endziffer,quersumme,neunerregel,primzahl,primfaktoren;21.ggt,kgv|ggT/kgV liegen im Thema 21 (Kl. 6), nicht in Kl. 5
+R|5|RS M5 1.4/1|Kombinatorik: Möglichkeiten zählen, Zählprinzip, Baum/Tabelle|A|||60.systematisch,zaehlprinzip,baumdiagramm|
+R|5|RS M5 2/1|Notwendigkeit ganzer Zahlen, Situationen|A|||16.deuten,sach|
+R|5|RS M5 2/2|Begriffe Gegenzahl, Vorzeichen, Betrag|A|||16.betrag,deuten|
+R|5|RS M5 2/3|ganze Zahlen an der Zahlengeraden, Ordnung, Skalierung|A|||16.zahlengerade,ordnen|
+R|5|RS M5 2/4|+,−,·,: ganze Zahlen schriftlich/Kopf, Vorzeichenregeln|A|||16.addieren,subtrahieren;18.mal_ganz,geteilt_ganz|
+R|5|RS M5 2/5|gemischte Rechnungen, Alltagsaufgaben|A|||16.ketten,sach|
+R|5|RS M5 3/1|Grundbegriffe Punkt/Strecke/Gerade/Halbgerade/Kreisfläche/Kreissektor, Lagebeziehungen|A|u||42.lagebeziehungen,kreis_lage|Halbgerade/Kreissektor als Begriff nicht gefunden
+R|5|RS M5 3/2|Dreiecke und Vierecke erzeugen (Zeichnen, Software, Falten), beschreiben|H|h||42.vierecke|Vierecke da; Dreiecksarten fehlen in Kl. 5; Erzeugen nicht abfragbar
+R|5|RS M5 3/3|Koordinatensystem, Figuren darin darstellen|A|h||42.koordinaten,strecken|Darstellen/Zeichnen nicht abfragbar
+R|5|RS M5 3/4|Winkel 0–360° messen, zeichnen; Scheitel-/Nebenwinkel|H|h||42.winkelarten;43.kreuzung|Messen/Zeichnen nicht abfragbar
+R|5|RS M5 3/5|Körper (Würfel…Kugel) nach Ecken, Kanten, Flächen beschreiben|T|u||52.prisma,zylinder;53.quader;91.pyramide|Kegel/Kugel beschreiben in Kl. 5 nicht; nur Volumen/Mantel in Kl. 9 (92)
+R|5|RS M5 3/6|Netze und Schrägbilder von Würfel/Quader zeichnen, Kopfgeometrie|H|h||52.netz,schraegbild,ansichten;53.quader|Würfelnetz-Lage/Quadernetz zeichnen nicht abfragbar (Tests 7×)
+R|5|RS M5 4/1|Maßzahl/Maßeinheit, Einheit wählen, schätzen|A|||25.schaetzen,verstehen|
+R|5|RS M5 4/2|Geld, Masse, Länge, Zeit, Hohlmaß umrechnen|T|||25.laenge,masse,zeit;100.liter|Hohlmaß (l/ml) nur in Thema 100 (Kl. 6)
+R|5|RS M5 4/3|Kommaschreibweise und Alltagsbrüche (½ kg, ¾ l)|T|u||25.kommaschreibweise;22.merkwerte|Alltagsbrüche stehen in Kl.-6-Themen
+R|5|RS M5 4/4|Maßstab ermitteln, Längen, maßstabsgetreue Zeichnungen anfertigen|A|h||25.massstab|Zeichnung anfertigen nicht abfragbar
+R|5|RS M5 4/5|Dreisatz|A|||26.einheit,dreisatz|
+R|5|RS M5 4/6|Größenangaben aus Texten/Bildern/Tabellen, Strategien, Modellieren|A|||25.rechnen;26.sach|
+R|5|RS M5 5/1|Umfang Rechteck/Quadrat|A|||50.rechteck,verstehen|
+R|5|RS M5 5/2|Umfang Vielecke, Sachaufgaben|A|||50.sachaufgaben|
+R|5|RS M5 5/3|Flächen ungenormt/genormt vergleichen, Zerlegen|A|||50.einheitsquadrate,zerlegen|
+R|5|RS M5 5/4|Flächeneinheiten umrechnen|A|||50.einheiten,kommaschreibweise|
+R|5|RS M5 5/5|Fläche Rechteck/Quadrat, umgekehrt|A|||50.rechteck|
+R|5|RS M5 5/6|Fläche Vielecke durch Zerlegung|A|||50.zerlegen,sachaufgaben|
+R|5|RS M5 6/1|Informationen aus Strichlisten, Diagrammen, Tabellen, Vierfeldertafeln, Daten umwandeln|T|u||57.absolute_haeufigkeit,tabelle_auswerten,saeulendiagramm,kreisdiagramm|Vierfeldertafel lesen erst in Etappen Kl. 8/9 (61.darstellen, 63.vierfeld)
+R|5|RS M5 6/2|sinnvolle Fragen zu Tabellen/Diagrammen formulieren, Antworten begründen|H|h||57.tabelle_auswerten|Frei formulieren/begründen nicht abfragbar
+R|5|RS M5 6/3|Fehler/Verzerrungen in Diagrammen erkennen und korrigieren|A|h||57.irrefuehrend|Korrigieren (neu zeichnen) nicht abfragbar
+R|6|RS M6 1.1|Brucheinsatz, Notwendigkeit rationaler Zahlen begründen|A|u||21.zahlbereiche,anteil_bestimmen|
+R|6|RS M6 1.2|Brüche deuten, Zähler/Nenner, gemischt, echt/unecht|A|||21.gemischte_zahlen,anteil_bestimmen,verstehen|
+R|6|RS M6 1.3|Bruchteile von Größen, Ganzes|A|||21.bruchteil_von,ganzes_bestimmen|
+R|6|RS M6 1.4|Erweitern und Kürzen|A|||21.erweitern,kuerzen|
+R|6|RS M6 1.5|Dezimaldarstellung, Stellenwerte, runden, endlich/periodisch|A|||22.stellenwerte,runden,bruch_zu_dezimal,periodisch|
+R|6|RS M6 1.6|Wechsel Bruch/Dezimal/Prozent/grafisch|A|||22.merkwerte;24.prozent_bedeutung;21.*|
+R|6|RS M6 1.7|Größenvergleich Bruch/Dezimal|A|||21.vergleichen;22.vergleichen_ordnen|
+R|6|RS M6 1.8|rationale Zahlen an der Zahlengeraden|A|||21.zahlenstrahl,zahlbereiche|
+R|6|RS M6 1.9|vier Grundrechenarten mit Brüchen/Dezimalzahlen, Kopf, Rechengesetze|A|||23.*|
+R|6|RS M6 1.10|Rechnen mit Größen, Sachaufgaben|A|||23.sach;25.rechnen|
+R|6|RS M6 2.1|Achsenspiegelung als Kongruenzabbildung, Eigenschaften|A|||46.achsenspiegelung,eigenschaften|
+R|6|RS M6 2.2|spiegeln mit Abbildungsvorschrift, Software|A|h||46.achsenspiegelung|Zeichnen/Software nicht abfragbar
+R|6|RS M6 2.3|Fundamentalkonstruktionen mit Zirkel und Lineal|H|h||46.mittelsenkrechte,winkelhalbierende|Eigenschaften da; Konstruieren nicht
+R|6|RS M6 2.4|achsensymmetrische Figuren, Achsen bestimmen|A|||46.symmetrie|
+R|6|RS M6 2.5|symmetrische Dreiecke/Vierecke erkennen|A|||46.vierecke_ordnen,symmetrie|
+R|6|RS M6 3.1|Flächen durch Zerlegung vergleichen, Figuren auf Bekanntes zurückführen|A|||99.parallelogramm,dreieck,trapez,drachen_raute,verstehen|
+R|6|RS M6 3.2|Flächenformeln, Höhen bestimmen|A|||99.parallelogramm,dreieck,trapez,drachen_raute|
+R|6|RS M6 3.3|Vielecke zerlegen, Sachaufgaben|A|||99.zusammengesetzt|
+R|6|RS M6 3.4|Oberfläche Quader/Würfel|A|||99.oberflaeche;53.oberflaeche|
+R|6|RS M6 4.1|Rauminhalte ungenormt/genormt, Hohlmaße|A|||100.einheitswuerfel,einheiten,liter|
+R|6|RS M6 4.2|Volumen Quader/Würfel/zusammengesetzt, Modellieren|A|||100.quader,zusammengesetzt,rueckwaerts|
+R|6|RS M6 5.1|Terme mit Variablen zur Strukturierung|A|||28.struktur,uebersetzen|
+R|6|RS M6 5.2|Darstellungsformen (Tabelle, Skizze, Text) für Terme|A|u||28.uebersetzen,muster,sachsituation|
+R|6|RS M6 5.3|Termwerte, Grundmenge|A|||28.termwert|
+R|6|RS M6 5.4|Äquivalenz von Termen durch Termwert und Umformung|T|u||28.deuten;29.aequivalenz|Äquivalenzbegriff liegt im Kl.-7-Thema 29
+R|6|RS M6 5.5|Gleichungen verbalisieren, aufstellen, lösen|A|||1.aufstellen,zwei_schritte,waage|
+R|6|RS M6 5.6|a·x=c, x+b=c per Äquivalenzumformung, Grundmengen|A|u||1.waage,ohne_loesung;2.sonderfaelle|
+R|6|RS M6 5.7|Sachaufgaben mit Gleichungen|A|||1.aufstellen|
+R|6|RS M6 6.1|Zuordnungen (Füllgraphen) grafisch/tabellarisch beschreiben|T|||26.erkennen|Grafische Darstellung/Füllgraph in Kl. 6 nicht; liegt in 32/33 (Kl. 8)
+R|6|RS M6 6.2|direkte Proportionalität erkennen/begründen, Proportionalitätsfaktor, Ursprungshalbgerade|T|||26.erkennen,pruefen|Fachbegriffe Proportionalitätsfaktor/quotientengleich/Ursprungshalbgerade und Graph fehlen in Kl. 6 (33.proportional ist Kl. 8)
+R|6|RS M6 6.3|darstellen (Graph, Tabelle, Sprache), Dreisatz und Verhältnisgleichungen|T|||26.vervielfachen,dreisatz,einheit|Graph und Verhältnisgleichung fehlen in Kl. 6 (5.verhaeltnis ist Kl. 8)
+R|6|RS M6 6.4|Prozentsatz/Grundwert/Prozentwert berechnen|A|||24.*|
+R|7|RS M7 1.1|Potenzen mit negativen ganzzahligen Exponenten|A|||30.negativer_exponent;103.*|
+R|7|RS M7 1.2|Potenzgesetze bei Variablentermen|A|||102.*;103.terme_vereinfachen|
+R|7|RS M7 1.3|Zehnerpotenzen, Vorsilben 10⁻¹⁸–10¹⁸|A|||19.*|
+R|7|RS M7 2.1|Parallelverschiebung als Kongruenzabbildung|A|||46.verschiebung,eigenschaften;48.eigenschaften|
+R|7|RS M7 2.2|abbilden mit Vorschrift, Software|A|h||46.verschiebung;48.bildpunkt|Zeichnen/Software nicht abfragbar
+R|7|RS M7 2.3|Gegenvektor, Umkehrabbildung|A|||46.gegenvektor;48.gegenvektor|
+R|7|RS M7 2.4|Koordinaten von Vektoren/Punkten (Parallelogramm, Streckenmittelpunkt), Vektoraddition|T|||46.vektor_koordinaten;48.punkt_berechnen,addition|Streckenmittelpunkt fehlt (Tests 13×); Verketten von Verschiebungen nur teils
+R|7|RS M7 2.5|Flächeninhalt mit zweireihigen Determinanten|A|||74.*|
+R|7|RS M7 2.6|Winkel an Parallelen begründen, Parallelität|A|||98.stufen_wechsel,parallel_pruefen|
+R|7|RS M7 2.7|Innenwinkelsumme, Außenwinkelsatz, Vielecke|A|||98.innenwinkelsumme,aussenwinkel,vieleck|
+R|7|RS M7 3.1|Existenz von Dreiecken (Seitenlängen, Seiten-Winkel-Beziehungen)|T|||44.konstruierbar|Seiten-Winkel-Beziehung (größere Seite ↔ größerer Winkel) fehlt (Tests 6×)
+R|7|RS M7 3.2|Dreieckskonstruktionen beschreiben und durchführen (Zirkel, Geodreieck, Software)|H|h||44.planfigur,konstruierbar,gleichschenklig|Planfigur/Beschreibung da; Konstruieren nicht
+R|7|RS M7 3.3|Kongruenzsätze prüfen, Kongruenzbeweise|A|h||44.kongruenzsatz|Beweis schreiben nicht abfragbar
+R|7|RS M7 3.4|Kongruenzwissen zum Begründen|A|h||44.satz_kehrsatz;98.beweisen|Begründen in eigenen Worten nicht abfragbar
+R|7|RS M7 4.1|Lagebeziehungen im Raum, Winkel Gerade–Ebene/Ebene–Ebene|A|u||91.lage,raumwinkel|
+R|7|RS M7 4.2|Schrägbilder Prisma/Pyramide zeichnen (Verzerrungswinkel, Maßstab, Achse)|H|h||91.pyramide;52.schraegbild|Rechnen am Schrägbild da; Zeichnen nicht (Tests 5×)
+R|7|RS M7 4.3|Strecken/Winkel in wahrer Größe|A|||91.wahre_groesse|
+R|7|RS M7 5.1|Ortslinien (Kreis, Mittelsenkrechte, Winkelhalbierende, Parallelenpaar, Thaleskreis), Ortsbereiche zeichnen|H|h||73.kreislinie,parallelen,zwei_kreise;45.thales|Eigenschaften da; Zeichnen nicht
+R|7|RS M7 5.2|Kreis–Gerade, Tangente, Tangenten durch äußeren Punkt konstruieren|A|h||45.lage,tangente|Konstruktion nicht abfragbar
+R|7|RS M7 5.3|Realsituationen, höchstens/mindestens zeichnerisch|A|h||73.sachsituationen,verstehen|Zeichnerisch umsetzen nicht abfragbar
+R|7|RS M7 5.4|Verknüpfungen von Ortslinien zeichnerisch lösen|A|h||73.verknuepfen|Zeichnerisch nicht abfragbar
+R|7|RS M7 5.5|Umkreis, Inkreis, Schwerpunkt|A|u||45.umkreis_inkreis;47.schwerpunkt|Höhen/Seitenhalbierende als Linien nicht eigen
+R|7|RS M7 6.1|Terme zusammenfassen, Äquivalenz, Potenzgesetze|A|||29.zusammenfassen,produkte,aequivalenz;102.*|
+R|7|RS M7 6.2|ax+b=c, Zusammenfassen|A|||2.waage,beide_seiten,klammern|
+R|7|RS M7 6.3|Ungleichungen, Intervall-/Mengenschreibweise|A|||3.*;69.*|
+R|7|RS M7 6.4|Sachaufgaben mit Gleichungen/Ungleichungen|A|||2.sach;3.sachaufgabe|
+R|7|RS M7 7.1|vermehrter/verminderter Grundwert|A|||94.vermehrt,vermindert,faktor,zurueck|
+R|7|RS M7 7.2|Zinsrechnung (Kapital, Zinssatz, Zinsen)|A|||71.*|
+R|7|RS M7 7.3|indirekte Proportionalität erkennen/begründen|A|||93.erkennen,produkt,graph|
+R|7|RS M7 7.4|indirekt proportional darstellen, Produktgleichheit, Dreisatz|A|||93.dreisatz,produkt,vervielfachen|
+R|7|RS M7 7.5|direkt/indirekt/nicht proportional unterscheiden|A|||93.unterscheiden;26.sach|
+R|7|RS M7 8.1|Mittelwert, Zentralwert, Modalwert, Spannweite|A|||58.mittelwert;95.median,kennwerte|
+R|7|RS M7 8.2|Daten mit Kenngrößen interpretieren|A|||95.mittel_median|
+R|7|RS M7 8.3|Stichprobe sinnvoll/repräsentativ|A|||81.repraesentativ,begriffe,fehlerquellen|
+R|7|RS M7 8.4|manipulative Diagramme deuten, besser darstellen|A|h||57.irrefuehrend|Neu darstellen nicht abfragbar
+R|8|RS M8 1.1|Vierecke unterscheiden|A|||42.vierecke;46.vierecke_ordnen;99.drachen_raute|
+R|8|RS M8 1.2|Vierecke konstruieren, Software|H|h||44.vierecke_konstruieren,vierecke|Bestimmungsstücke-Etappe da (Tests 19×); Konstruieren nicht
+R|8|RS M8 2.1|Drehung als Kongruenzabbildung|A|||46.drehung,eigenschaften|
+R|8|RS M8 2.2|Punktspiegelung als Sonderfall der Drehung|A|||46.punktspiegelung|
+R|8|RS M8 2.3|mit Drehvorschrift abbilden, Software|A|h||46.drehung|Zeichnen nicht abfragbar
+R|8|RS M8 2.4|dreh-/punktsymmetrische Figuren, Zentrum, Winkel|A|||46.drehung,symmetrie|
+R|8|RS M8 2.5|Vektoren um ±90°/180° drehen|A|||46.vektor_drehen|
+R|8|RS M8 3.1|symmetrische Körper, Symmetrieebenen/-achsen/-zentren|A|||91.koerper_symmetrie|
+R|8|RS M8 3.2|Axialschnitte zeichnen/skizzieren|A|h||91.rotation,axialschnitt|Skizzieren nicht abfragbar
+R|8|RS M8 3.3|3D-Koordinatensystem, Körper einzeichnen|A|h||91.koordinaten|Einzeichnen nicht abfragbar
+R|8|RS M8 4.1|komplexe Terme vereinfachen, faktorisieren, binomische Formeln|A|||29.*|
+R|8|RS M8 4.2|Extremwerte quadratischer Terme, Extremwertaufgaben|A|||97.*|
+R|8|RS M8 4.3|Gleichungen/Ungleichungen mit Summenprodukten, binomisch|A|||29.gleichungen_binomisch;2.*;3.*|
+R|8|RS M8 5.1|Bruchterme erkennen, Definitionsmenge erläutern|A|||31.definitionsmenge|
+R|8|RS M8 5.2|Definitionsmenge bestimmen, Verhältnisgleichungen|A|||31.definitionsmenge;5.verhaeltnis|
+R|8|RS M8 6.1|funktionale Zusammenhänge, nicht eindeutige Zuordnungen|A|||32.eindeutig,sachzusammenhang|
+R|8|RS M8 6.2|Darstellungen wechseln, Funktionswerte, Nullstellen, D/W|A|||32.*|
+R|8|RS M8 6.3|y=mx+t als Gerade, Parameter|A|||33.ablesen,wirkung|
+R|8|RS M8 6.4|Geraden zeichnen, Gleichungen aus Graphen, achsenparallele Sonderfälle|A|hu||33.graph_ablesen,ablesen|Zeichnen nicht abfragbar; achsenparallele Sonderfälle nur über Schar-Aufgabe
+R|8|RS M8 6.5|Gleichungen aus zwei Bestimmungsstücken, parallel/orthogonal, Parallelenscharen|A|||33.aufstellen,zwei_punkte,lage;78.parallelenschar|
+R|8|RS M8 6.6|Praxisaufgaben, Flächen mit Determinanten|A|||33.deuten;74.*|
+R|8|RS M8 7.1|Ergebnisse darstellen (Baum, Vierfeldertafel), Ergebnis/Ereignis|A|||61.begriffe,darstellen|
+R|8|RS M8 7.2|absolute/relative Häufigkeiten, Gewinnchancen|A|||61.rel_haeufigkeit;57.*|
+R|9|RS M9 1.1|Quadratwurzel erklären, Irrationalität √2|A|||68.*;20.zahlarten,irrational_beweis|
+R|9|RS M9 1.2|Wurzeln abschätzen, x²=a|A|||68.abschaetzen;8.reinquadratisch;20.eingrenzen|
+R|9|RS M9 1.3|Wurzelterme vereinfachen, teilweise radizieren, Nenner rational|A|||20.teilweise,nenner_rational,zusammenfassen,wurzel_mal|
+R|9|RS M9 2.1|zentrische Streckung als Ähnlichkeitsabbildung|A|||47.streckung|
+R|9|RS M9 2.2|abbilden mit Vorschrift, Software|A|h||47.streckung|Zeichnen nicht abfragbar
+R|9|RS M9 2.3|Streckungsfaktor, Lage/Länge/Fläche, Sonderfälle|A|||47.streckung,flaeche_volumen|
+R|9|RS M9 2.4|Strahlensätze|A|||47.strahlensatz1,strahlensatz2,anwendung|
+R|9|RS M9 2.5|Zahl mal Vektor, Urpunkte, Bildpunkte, Faktor|A|||47.streckung_vektor|
+R|9|RS M9 2.6|Parameterverfahren für gestreckte Geraden/Parabeln|T|u||47.bildgerade|Parameterverfahren (Ortskurve/Trägergraph) nicht gefunden
+R|9|RS M9 2.7|Strecken im Verhältnis teilen (Goldener Schnitt), Dreiecksschwerpunkt|T|||47.schwerpunkt|Teilung im Verhältnis/Goldener Schnitt fehlt
+R|9|RS M9 2.8|Ähnlichkeit erläutern, prüfen|A|||47.aehnlich|
+R|9|RS M9 3.1|Pythagoras in Figuren|A|||54.hypotenuse,kathete,anwendung|
+R|9|RS M9 3.2|Umkehrung|A|||54.umkehrung|
+R|9|RS M9 3.3|Strecken im Koordinatensystem, Vektorbeträge|A|||54.koordinaten|
+R|9|RS M9 3.4|funktionale Abhängigkeiten, Extremwertprobleme mit Pythagoras|T|u||54.anwendung|Extremwert/Abhängigkeit mit Pythagoras nicht gefunden
+R|9|RS M9 3.5|rechtwinklige Dreiecke in Körpern|A|||54.raum|
+R|9|RS M9 3.6|sin/cos/tan als Seitenverhältnisse, Aufgaben|A|||55.*|
+R|9|RS M9 4.1|Proportionalität Umfang/Durchmesser, Fläche/r², π irrational|A|||51.umfang,flaeche,verstehen;20.zahlarten|
+R|9|RS M9 4.2|Kreis, Sektor, Segment, zusammengesetzte Figuren|A|||51.sektor,zusammengesetzt,exakt|
+R|9|RS M9 5.1|Cavalieri/Grenzwertbetrachtung|A|||101.cavalieri;92.verstehen|
+R|9|RS M9 5.2|Oberflächen anhand von Netzen|A|||92.pyr_oberflaeche,kegel_mantel;52.netz;101.zylinder_oberflaeche|
+R|9|RS M9 5.3|Volumen/Oberfläche inkl. zusammengesetzte Körper modellieren|A|||92.sachkontext;101.sach;53.zusammengesetzt|
+R|9|RS M9 5.4|funktionale Abhängigkeiten, Extremwertprobleme bei Körpern|T|u||92.sachkontext|Extremwertprobleme an Körpern nicht gefunden
+R|9|RS M9 6.1|LGS mit zwei Variablen grafisch/algebraisch|A|||6.*|
+R|9|RS M9 7.1|Parabelgleichungen erkennen, Parameter deuten|A|||35.parameter,scheitel|
+R|9|RS M9 7.2|Funktionsgleichung aus Bestimmungsstücken, Formen umformen|A|||35.bestimmen,umformen|
+R|9|RS M9 7.3|Scheitelpunkt, D, W, Graphen zeichnen|A|h||35.scheitel;32.mengen|Zeichnen nicht abfragbar
+R|9|RS M9 7.4|Flug-/Wurfparabeln, Extremwertprobleme|A|||35.extremwert;97.optimierung|
+R|9|RS M9 7.5|Parabelscharen, Trägergraph (Parameterverfahren)|F|||35.parameter (nur Wirkung der Parameter)|Parabelscharen und Trägergraph der Scheitel: keine Etappe (78.scharen nur Geraden)
+R|9|RS M9 7.6|Lösungsformel, Diskriminante, Nullstellen|A|||8.loesungsformel,diskriminante;35.nullstellen|
+R|9|RS M9 7.7|quadratische Gleichungssysteme: Parabel–Gerade, Parabel–Parabel|T|||35.schnittpunkte|Parabel–Parabel fehlt
+R|9|RS M9 7.8|Diskriminante geometrisch bei Tangentenproblemen|T|||8.diskriminante;35.schnittpunkte|Tangentenproblem (Parallelenschar) nur angedeutet
+R|9|RS M9 7.9|Wurzelgleichungen mit Definitionsmenge|A|||13.*|
+R|9|RS M9 8.1|Gesetz der großen Zahlen|A|||61.grosse_zahlen|
+R|9|RS M9 8.2|Laplace, Abgrenzung anderer Wahrscheinlichkeitsbegriffe|A|||61.laplace,laplace_pruefen|
+R|9|RS M9 8.3|Ergebnisraum|A|||61.begriffe|
+R|9|RS M9 8.4|Ereignis, Gegenereignis|A|||61.gegenereignis|
+R|9|RS M9 8.5|Wahrscheinlichkeiten schätzen, begründen, vergleichen|A|u||61.rel_haeufigkeit,grosse_zahlen|
+R|10|RS M10 1.1|sin/cos/tan am Einheitskreis, Wertebereich, Beziehungen|A|||56.einheitskreis;55.beziehungen|
+R|10|RS M10 1.2|Winkel zwischen Geraden, m = tan α|A|||55.schnittwinkel|
+R|10|RS M10 1.3|Graphen von sin, cos, tan, periodische Vorgänge|T|||38.periode,anwendung,parameter|Graph der Tangensfunktion fehlt (38 nur sin/cos)
+R|10|RS M10 1.4|Taschenrechner pos./neg. Winkel, Supplementbeziehung|A|u||56.einheitskreis;14.*|
+R|10|RS M10 1.5|Komplementbeziehungen zum Umformen|A|u||55.beziehungen|
+R|10|RS M10 1.6|Additionstheoreme|A|||56.additionstheoreme|
+R|10|RS M10 1.7|Sinus-/Kosinussatz, Flächeninhalt mit Sinus|A|||56.sinussatz_*,kosinussatz_*,flaeche|
+R|10|RS M10 1.8|Ebene/räumliche Geometrie mit Hilfsdreiecken, Extremwerte|T|u||56.anwendung;91.raumwinkel|Extremwert/funktionale Abhängigkeit mit Trigonometrie nicht gefunden
+R|10|RS M10 1.9|trigonometrische Gleichungen, Trägergraph|T|u||14.*|Trägergraph nicht gefunden
+R|10|RS M10 1.10|Skalarprodukt, Orthogonalität, Winkel|A|||49.skalarprodukt|
+R|10|RS M10 1.11|ebene Geometrie mit Skalarprodukt, Abstand Punkt–Gerade|A|||49.skalarprodukt,abstand|
+R|10|RS M10 2.1|Koordinaten bei Verschiebung/Streckung/Spiegelung/Drehung (Vektoren, Matrizen)|A|||49.bildpunkt,abbildungsmatrix,drehung|
+R|10|RS M10 2.2|Bild-/Urpunkte, funktionale Abhängigkeiten|A|u||49.bildpunkt,inverse|
+R|10|RS M10 2.3|Graphen aus Potenz-/Exp-/Log-Funktionen verschieben/strecken/spiegeln|A|u||37.punkte;40.*;36.*|
+R|10|RS M10 2.4|Abbildungen hintereinander, Trägergraphen|T|u||49.rechnen|Trägergraph nicht gefunden
+R|10|RS M10 3.1|Potenzen mit rationalen Exponenten|A|||96.potenz_wert,zusammenfassen|
+R|10|RS M10 3.2|n-te Wurzel|A|||96.nte_wurzel,umwandeln|
+R|10|RS M10 3.3|y=a(x+b)^c: D, W, Asymptoten, Umkehrfunktion|A|||36.*;77.*|
+R|10|RS M10 3.4|Anwendungen funktionale Abhängigkeiten|A|u||36.*;9.sachaufgabe|
+R|10|RS M10 4.1|Logarithmus, Logarithmensätze, Gleichungen|A|||10.*|
+R|10|RS M10 4.2|Exponential-/Logarithmusfunktionen analysieren|A|||37.graph,logfunktion;77.exp_log|
+R|10|RS M10 4.3|Wachstum/Abklingen|A|||37.modell;10.wachstum|
+R|10|RS M10 5.1|mehrstufige Zufallsexperimente, Baum, Pfade|A|||62.baum_ergaenzen,pfad_mult|
+R|10|RS M10 5.2|Pfadregeln|A|||62.pfad_mult,pfad_add,gegenereignis|

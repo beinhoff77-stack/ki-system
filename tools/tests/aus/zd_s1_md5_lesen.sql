@@ -7,7 +7,7 @@ select p.oid::regprocedure as funktion, md5(p.prosrc) as md5, length(p.prosrc) a
   from pg_proc p
  where p.oid in (to_regprocedure('schule.schuljahr_stand(bigint)'), to_regprocedure('schule.schuljahr_fluege_alle(bigint, boolean)'),
                  to_regprocedure('api.schule_konto(text, jsonb)'), to_regprocedure('api.schule_uebersicht(text, jsonb)'),
-                 to_regprocedure('schule.ziel_rechnen(bigint)'), to_regprocedure('schule.ziel_fingerabdruck(bigint)'), to_regprocedure('schule.ziel_abruf(bigint)'),
+                 to_regprocedure('schule.ziel_rechnen(bigint)'), to_regprocedure('schule.ziel_abruf(bigint)'),
                  to_regprocedure('api.schule_ziel_setzen(text, jsonb)'), to_regprocedure('api.schule_ziel_lesen(text, jsonb)'),
                  to_regprocedure('api.schule_ziel_abloesen(text, jsonb)'), to_regprocedure('api.schule_ziel_vorschau(text, jsonb)'),
                  to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)'), to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)'),

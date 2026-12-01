@@ -284,3 +284,12 @@ _GRUND_NETZ = ('Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“
                'und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.')
 SPERREN = [dict(q=('th', 'messen.koerper_darstellung', i), art='sperren', quelle=f'T:messen.koerper_darstellung#{i} (zweite Fassung: nur sperren)',
                 bb=_nr[('messen.koerper_darstellung', i)], grund=_GRUND_NETZ) for i in (57, 62, 63)] + SPERREN
+
+# Dritte Fassung: sechs Vorgänger sind live schon gesperrt (freigegeben = false, Übung, Einheit 29; Auskunft des Projektleiters aus der echten
+# Datenbank). Sie entfallen: keine neue Fassung, nichts sperren. Ihre Arbeitskennungen bleiben frei (BB5-22, -26, -27, -31, -32, -34).
+_SCHON_GESPERRT = {'BB5-22': 16712, 'BB5-26': 4604, 'BB5-27': 16773, 'BB5-31': 16758, 'BB5-32': 16688, 'BB5-34': 16790}
+ENTFALLEN = [dict(bb=_p['bb'], quelle=_p['quelle'], thema=_p['q'][1], index_in_datei=_p['q'][2], kennnummer_live=_SCHON_GESPERRT[_p['bb']],
+                  art_vorher=_p['art'], grund='schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)')
+             for _p in PAARE if _p['bb'] in _SCHON_GESPERRT]
+assert len(ENTFALLEN) == 6, [x['bb'] for x in ENTFALLEN]
+PAARE = [_p for _p in PAARE if _p['bb'] not in _SCHON_GESPERRT]

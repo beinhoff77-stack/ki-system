@@ -2,7 +2,7 @@
 -- freigegeben (true), tipp_gleich/weg_gleich (md5, true), keine_fehlbilder (true), vorrat, in_aufgabe_vtest (false), eintrag für kennnummern.json.
 -- Suche über Einheit (null = alle), Vorrat, Lernkarte, Antworttyp, md5(Fragetext), md5(Antworten), Lösung; exakte Gleichheit prüft der Probelauf.
 with p(bb, e, pool, l, y, mt, ma, lo, mh, mw) as (values
-('BB5-01', null::bigint, 'uebung', 'achsenpunkte', 'zahl', 'ecbd7e0607782e577a756407fc64e2d8', null, '161', '7d3ad09307de2f7ab374d28f3aebc126', 'ca82ae37f1032711f78a6ca1ce8a96ec'),
+('BB5-01', 15::bigint, 'uebung', 'achsenpunkte', 'zahl', 'ecbd7e0607782e577a756407fc64e2d8', null, '161', '7d3ad09307de2f7ab374d28f3aebc126', 'ca82ae37f1032711f78a6ca1ce8a96ec'),
 ('BB5-02', 6::bigint, 'uebung', 'ohne_loesung', 'zahl', 'eb740599b7330f7930f6a40fa2fb1a8e', null, '0', '38003a94170ae7c0a22630e02b52602a', '07177240620ba6f872a93e920912a1d9'),
 ('BB5-03', 21::bigint, 'uebung', 'ein_schritt', 'auswahl', '46272ffd2fa70107c17eba3a56f64862', 'e574d65021e5eb39fb8bbdaab9a020cc', '3', '4b72569be83eeeb10d4da519e090fb73', 'cc8d548a61d9a0b512e88319ae6dc724'),
 ('BB5-04', 67::bigint, 'bonus', 'dreisatz', 'zahl', 'f4639e212392761f7b6804b047815bfb', null, '8', 'c886974b53c9a444e66b37870be51750', '728db440332704d5d8b2f084845f1268'),

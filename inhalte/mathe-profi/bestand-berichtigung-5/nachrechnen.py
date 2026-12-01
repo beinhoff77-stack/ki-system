@@ -134,7 +134,9 @@ def pruefen(vs):
                 for x, w in zip(c, a['o']['werte']):
                     if PIL.search(str(x)) and round(ev_c(x, 3.14)) != w: E(f'{th} [{i}]: Lücke mit π nicht ganzzahlig mit 3,14 – prüfen')
     pi_ist = {key for key, v in paare.items() if 'pi' in v}
-    if pi_soll != pi_ist: E(f'π-Fälle: rechnerisch {sorted(pi_soll - pi_ist)} fehlen, {sorted(pi_ist - pi_soll)} zu viel')
+    pi_weg = {(x['thema'], x['index_in_datei']) for x in vs.get('entfallen', [])}         # live schon gesperrt: entfallen (dritte Fassung)
+    if pi_ist & pi_weg: E(f'π-Fälle: {sorted(pi_ist & pi_weg)} sind Paar und entfallen zugleich')
+    if pi_soll != pi_ist | pi_weg: E(f'π-Fälle: rechnerisch {sorted(pi_soll - pi_ist - pi_weg)} fehlen, {sorted((pi_ist | pi_weg) - pi_soll)} zu viel')
     # --- Vollständigkeit Netze
     netz_soll = set()
     for i, a in enumerate(thema('messen.koerper_darstellung')):

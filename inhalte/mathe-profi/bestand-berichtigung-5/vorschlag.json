@@ -2,7 +2,7 @@
  "stand": "2026-12-02",
  "paket": "bestand-berichtigung-5",
  "hinweis": "VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-3/vorschlag.json; ersetzt.live = Gegenprobe (Einheit, Stufe, Vorrat, Antworttyp, Teilfähigkeit aus dem Bestand; id = Kennnummer, vom Projektleiter mit kennnummern_lesen.sql an der echten Datenbank gelesen und in kennnummern.json eingetragen, bis dahin null). Die Kennungen BB5-* sind Platzhalter; die endgültigen vergibt tools/bestand_berichtigung5_sql.py (abbildung.json, erst mit eingetragenen Kennnummern). pool_alt = pool_neu je Paar.",
- "anzahl": 38,
+ "anzahl": 32,
  "aufgaben": [
   {
    "kennung": "BB5-01",
@@ -14,7 +14,8 @@
     "datei": "inhalte/themen/funktionen.gebrochen.json",
     "index_in_datei": 123,
     "thema": "funktionen.gebrochen",
-    "einheit_id": null,
+    "einheit_thema": "funktionen.gebrochen",
+    "einheit_id": 15,
     "lernkarte": "achsenpunkte",
     "pool": "uebung",
     "stufe": 3,
@@ -27,8 +28,8 @@
      "wert": 161
     },
     "live": {
-     "id": null,
-     "einheit_id": null,
+     "id": 36103,
+     "einheit_id": 15,
      "stufe": 3,
      "pool": "uebung",
      "antworttyp": "zahl",
@@ -38,6 +39,7 @@
    "grund": "Text fragte nach „Gewinn“ (Soll 161), der Tipp nach „genau 0“; die Etappe achsenpunkte übt die Nullstelle, eine Ungleichung kommt in der Erklärung nicht vor (Blindlösung: 160 ist eine zweite, naheliegende Antwort).",
    "aenderung": "Zweite Fassung: Frage nach der Heftzahl, bei der der Gewinn genau 0 ist (Nullstelle, Soll 160); Tipp und Lösungsweg dazu.",
    "thema": "funktionen.gebrochen",
+   "einheit_thema": "funktionen.gebrochen",
    "lernkarte": "achsenpunkte",
    "stufe": 3,
    "antwortform": "zahl",
@@ -109,6 +111,7 @@
     "datei": "inhalte/themen/gleichungen.einfach.json",
     "index_in_datei": 146,
     "thema": "gleichungen.einfach",
+    "einheit_thema": "gleichungen.einfach",
     "einheit_id": 6,
     "lernkarte": "ohne_loesung",
     "pool": "uebung",
@@ -122,7 +125,7 @@
      "wert": 0
     },
     "live": {
-     "id": null,
+     "id": 27499,
      "einheit_id": 6,
      "stufe": 3,
      "pool": "uebung",
@@ -133,6 +136,7 @@
    "grund": "In ℕ (Thema der Etappe) hat a · x = 7 nicht nur für a = 0 keine Lösung, sondern auch für a = 2, 3, 4, 5, 6, 8, … – die Frage hatte keine eindeutige Antwort.",
    "aenderung": "Endlicher Zahlenbereich für a (0 bis 7) und Frage nach der Anzahl: „Für wie viele …“; Lösung 6 (0, 2, 3, 4, 5, 6) – neue Lösung.",
    "thema": "gleichungen.einfach",
+   "einheit_thema": "gleichungen.einfach",
    "lernkarte": "ohne_loesung",
    "stufe": 3,
    "antwortform": "zahl",
@@ -208,6 +212,7 @@
     "datei": "inhalte/themen/gleichungen.formeln.json",
     "index_in_datei": 2,
     "thema": "gleichungen.formeln",
+    "einheit_thema": "gleichungen.formeln",
     "einheit_id": 21,
     "lernkarte": "ein_schritt",
     "pool": "uebung",
@@ -226,7 +231,7 @@
      "index": 3
     },
     "live": {
-     "id": null,
+     "id": 16127,
      "einheit_id": 21,
      "stufe": 3,
      "pool": "uebung",
@@ -237,6 +242,7 @@
    "grund": "Option „20 : 4 = 5 ist größer als 0,2“ zeigt den Fehler ebenfalls (richtig ist 5) – zwei richtige Optionen. Blindlösung der ersten Fassung: „Die Einheit cm stimmt nicht“ ist ebenfalls vertretbar (a : A hat die Einheit 1/cm), und die richtige Option war die einzige mit Rechnung.",
    "aenderung": "Optionen: zwei Rechnungen mit falschem Schluss („…, also passt es“) wie in den Schwesteraufgaben, ein Größenvergleich, die richtige Probe; keine Einheiten-Option mehr.",
    "thema": "gleichungen.formeln",
+   "einheit_thema": "gleichungen.formeln",
    "lernkarte": "ein_schritt",
    "stufe": 3,
    "antwortform": "auswahl",
@@ -316,6 +322,7 @@
     "datei": "inhalte/themen/groessen.proportional.json",
     "index_in_datei": 178,
     "thema": "groessen.proportional",
+    "einheit_thema": "groessen.proportional",
     "einheit_id": 67,
     "lernkarte": "dreisatz",
     "pool": "bonus",
@@ -329,7 +336,7 @@
      "wert": 8
     },
     "live": {
-     "id": null,
+     "id": 33933,
      "einheit_id": 67,
      "stufe": 3,
      "pool": "bonus",
@@ -340,6 +347,7 @@
    "grund": "Soll 8 (die letzte Kanne halb), aber der Text sagt nicht, dass nur ganze Kannen zählen; der Tipp führt auf 7,5, und 7,5 wird als falsch gewertet.",
    "aenderung": "Satz „Man holt nur ganze Kannen.“ in den Text; Tipp führt erst auf die genaue Zahl, dann auf ganze Kannen.",
    "thema": "groessen.proportional",
+   "einheit_thema": "groessen.proportional",
    "lernkarte": "dreisatz",
    "stufe": 3,
    "antwortform": "zahl",
@@ -412,6 +420,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 196,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "sektor",
     "pool": "uebung",
@@ -430,7 +439,7 @@
      "index": 1
     },
     "live": {
-     "id": null,
+     "id": 36704,
      "einheit_id": 29,
      "stufe": 3,
      "pool": "uebung",
@@ -441,6 +450,7 @@
    "grund": "„Welches Stück ist größer?“ ohne Angabe, dass die Torten gleich hoch sind; die Option „ohne Höhe nicht sagen“ war vertretbar.",
    "aenderung": "Satz „Beide Torten sind gleich hoch.“ in den Text; die Option zur Höhe ist damit ein echter Fehlweg.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "sektor",
    "stufe": 3,
    "antwortform": "auswahl",
@@ -518,6 +528,7 @@
     "datei": "inhalte/themen/messen.koerper_darstellung.json",
     "index_in_datei": 56,
     "thema": "messen.koerper_darstellung",
+    "einheit_thema": "messen.koerper_darstellung",
     "einheit_id": 28,
     "lernkarte": "netz",
     "pool": "test",
@@ -659,7 +670,7 @@
      "index": 0
     },
     "live": {
-     "id": null,
+     "id": 16541,
      "einheit_id": 28,
      "stufe": 2,
      "pool": "test",
@@ -670,6 +681,7 @@
    "grund": "Würfelnetz mit 2 × 2-Block: auch „überlappen …“ stimmte. Blindlösung: Die Etappe „Netze von Prismen“ lehrt zwei Grundflächen plus Streifen; Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, und das Muster der Optionen war lernbar.",
    "aenderung": "Neue Test-Aufgabe zur Karte: Netz eines Dreiecksprismas beurteilen (zwei gleiche Grundflächen, Streifen so lang wie der Umfang); vier gleich gebaute Optionen mit Begründung, genau eine stimmt.",
    "thema": "messen.koerper_darstellung",
+   "einheit_thema": "messen.koerper_darstellung",
    "lernkarte": "netz",
    "stufe": 2,
    "antwortform": "auswahl",
@@ -748,6 +760,7 @@
     "datei": "inhalte/themen/stochastik.grundbegriffe.json",
     "index_in_datei": 66,
     "thema": "stochastik.grundbegriffe",
+    "einheit_thema": "stochastik.grundbegriffe",
     "einheit_id": 31,
     "lernkarte": "rel_haeufigkeit",
     "pool": "sicherung",
@@ -761,7 +774,7 @@
      "wert": 0.37
     },
     "live": {
-     "id": null,
+     "id": 36807,
      "einheit_id": 31,
      "stufe": 2,
      "pool": "sicherung",
@@ -772,6 +785,7 @@
    "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
    "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
    "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe",
    "lernkarte": "rel_haeufigkeit",
    "stufe": 2,
    "antwortform": "zahl",
@@ -831,6 +845,7 @@
     "datei": "inhalte/themen/stochastik.grundbegriffe.json",
     "index_in_datei": 77,
     "thema": "stochastik.grundbegriffe",
+    "einheit_thema": "stochastik.grundbegriffe",
     "einheit_id": 31,
     "lernkarte": "rel_haeufigkeit",
     "pool": "uebung",
@@ -844,7 +859,7 @@
      "wert": 0.25
     },
     "live": {
-     "id": null,
+     "id": 36791,
      "einheit_id": 31,
      "stufe": 1,
      "pool": "uebung",
@@ -855,6 +870,7 @@
    "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
    "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
    "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe",
    "lernkarte": "rel_haeufigkeit",
    "stufe": 1,
    "antwortform": "zahl",
@@ -916,7 +932,8 @@
     "datei": "inhalte/themen/stochastik.grundbegriffe.json",
     "index_in_datei": 116,
     "thema": "stochastik.grundbegriffe",
-    "einheit_id": 31,
+    "einheit_thema": "stochastik.grundbegriffe_teil2",
+    "einheit_id": 309,
     "lernkarte": "laplace",
     "pool": "uebung",
     "stufe": 1,
@@ -929,8 +946,8 @@
      "wert": 0.2
     },
     "live": {
-     "id": null,
-     "einheit_id": 31,
+     "id": 36808,
+     "einheit_id": 309,
      "stufe": 1,
      "pool": "uebung",
      "antworttyp": "zahl",
@@ -940,6 +957,7 @@
    "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
    "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
    "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe_teil2",
    "lernkarte": "laplace",
    "stufe": 1,
    "antwortform": "zahl",
@@ -1001,7 +1019,8 @@
     "datei": "inhalte/themen/stochastik.grundbegriffe.json",
     "index_in_datei": 147,
     "thema": "stochastik.grundbegriffe",
-    "einheit_id": 31,
+    "einheit_thema": "stochastik.grundbegriffe_teil2",
+    "einheit_id": 309,
     "lernkarte": "laplace_pruefen",
     "pool": "sicherung",
     "stufe": 2,
@@ -1014,8 +1033,8 @@
      "wert": 0.25
     },
     "live": {
-     "id": null,
-     "einheit_id": 31,
+     "id": 36782,
+     "einheit_id": 309,
      "stufe": 2,
      "pool": "sicherung",
      "antworttyp": "zahl",
@@ -1025,6 +1044,7 @@
    "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
    "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
    "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe_teil2",
    "lernkarte": "laplace_pruefen",
    "stufe": 2,
    "antwortform": "zahl",
@@ -1084,7 +1104,8 @@
     "datei": "inhalte/themen/stochastik.grundbegriffe.json",
     "index_in_datei": 161,
     "thema": "stochastik.grundbegriffe",
-    "einheit_id": 31,
+    "einheit_thema": "stochastik.grundbegriffe_teil2",
+    "einheit_id": 309,
     "lernkarte": "laplace_pruefen",
     "pool": "uebung",
     "stufe": 2,
@@ -1097,8 +1118,8 @@
      "wert": 0.125
     },
     "live": {
-     "id": null,
-     "einheit_id": 31,
+     "id": 36801,
+     "einheit_id": 309,
      "stufe": 2,
      "pool": "uebung",
      "antworttyp": "zahl",
@@ -1108,6 +1129,7 @@
    "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
    "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
    "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe_teil2",
    "lernkarte": "laplace_pruefen",
    "stufe": 2,
    "antwortform": "zahl",
@@ -1169,6 +1191,7 @@
     "datei": "inhalte/themen/groessen.einheiten.json",
     "index_in_datei": 308,
     "thema": "groessen.einheiten",
+    "einheit_thema": "groessen.einheiten",
     "einheit_id": 50,
     "lernkarte": "verstehen",
     "pool": "uebung",
@@ -1183,7 +1206,7 @@
      "toleranz": 1
     },
     "live": {
-     "id": null,
+     "id": 33870,
      "einheit_id": 50,
      "stufe": 3,
      "pool": "uebung",
@@ -1194,6 +1217,7 @@
    "grund": "„etwa eine halbe Stunde“, „etwa pro Minute“, aber Toleranz 1 (82–84): ein Kind mit gerundetem 80 oder 85 bekommt „falsch“.",
    "aenderung": "Toleranz 5 (78–88); Satz „Gib eine ganze Zahl an.“ (die neue Fassung braucht einen anderen Text, siehe README); der Lösungsweg nennt den Bereich.",
    "thema": "groessen.einheiten",
+   "einheit_thema": "groessen.einheiten",
    "lernkarte": "verstehen",
    "stufe": 3,
    "antwortform": "zahl",
@@ -1264,6 +1288,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 8,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "umfang",
     "pool": "uebung",
@@ -1279,7 +1304,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16806,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "uebung",
@@ -1290,6 +1315,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 370,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (370,7) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "umfang",
    "stufe": 2,
    "antwortform": "zahl",
@@ -1364,6 +1390,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 14,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "umfang",
     "pool": "test",
@@ -1379,7 +1406,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16680,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "test",
@@ -1390,6 +1417,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 442,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (443,0) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "umfang",
    "stufe": 2,
    "antwortform": "zahl",
@@ -1460,6 +1488,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 18,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "umfang",
     "pool": "sicherung",
@@ -1475,7 +1504,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16764,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "sicherung",
@@ -1486,6 +1515,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 464,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (465,0) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "umfang",
    "stufe": 2,
    "antwortform": "zahl",
@@ -1556,6 +1586,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 33,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "flaeche",
     "pool": "uebung",
@@ -1571,7 +1602,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16690,
      "einheit_id": 29,
      "stufe": 1,
      "pool": "uebung",
@@ -1582,6 +1613,7 @@
    "grund": "Mit π ≈ 3,14 außerhalb der Toleranz; dazu (Blindlösung) gleich dem Beispiel der Erklärung (d = 30 cm, 706,9 cm²) – abschreibbar.",
    "aenderung": "Durchmesser 26 cm statt 30 cm (neue Lösung 530,9 cm²); π-Satz, Toleranz und Fehlbilder neu.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "flaeche",
    "stufe": 1,
    "antwortform": "zahl",
@@ -1654,6 +1686,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 46,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "flaeche",
     "pool": "korrektur",
@@ -1669,7 +1702,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16684,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "korrektur",
@@ -1680,6 +1713,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 1384,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (1385,4) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,7 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "flaeche",
    "stufe": 2,
    "antwortform": "zahl",
@@ -1750,6 +1784,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 47,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "flaeche",
     "pool": "korrektur",
@@ -1765,7 +1800,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16685,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "korrektur",
@@ -1776,6 +1811,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 2461,8 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (2463,0) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 1,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "flaeche",
    "stufe": 2,
    "antwortform": "zahl",
@@ -1837,103 +1873,6 @@
    }
   },
   {
-   "kennung": "BB5-22",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "Geschwister von #33/#45",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.kreisberechnung.json",
-    "index_in_datei": 34,
-    "thema": "messen.kreisberechnung",
-    "einheit_id": 29,
-    "lernkarte": "flaeche",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Berechne den Flächeninhalt eines Kreises mit r = 12 cm. Runde auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Berechne den Flächeninhalt eines Kreises mit r = 12 cm. Runde auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 452.4,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 29,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "flaeche"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 452,2 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (452,4) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "messen.kreisberechnung",
-   "lernkarte": "flaeche",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 75.4,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Umfang 2 · π · r statt der Fläche berechnet",
-     "c": "75.4"
-    },
-    {
-     "antwort": 1809.6,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "mit dem Durchmesser statt dem Radius gerechnet: π · d²",
-     "c": "1809.6"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "452.4",
-     452.4
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "flaeche",
-    "t": "flaeche",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Berechne den Flächeninhalt eines Kreises mit r = 12 cm. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 452.4,
-     "einheit": "cm²",
-     "toleranz": 0.3
-    },
-    "c": "round(3.141592653589793 * 12 ** 2, 1)",
-    "w": "A = π · 12² = π · 144 ≈ 452,4 cm². Mit π ≈ 3,14 gerechnet: ≈ 452,2; auch das zählt als richtig.",
-    "h": "Erst r² berechnen, dann mal π."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 452,2; Wert 452,4 bleibt.",
-   "pi": {
-    "ausdruck": "PI*12**2",
-    "stellen": 1,
-    "fehl": [
-     "2*PI*12",
-     "PI*24**2"
-    ]
-   }
-  },
-  {
    "kennung": "BB5-23",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -1943,6 +1882,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 41,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "flaeche",
     "pool": "uebung",
@@ -1958,7 +1898,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 4721,
      "einheit_id": 29,
      "stufe": 1,
      "pool": "uebung",
@@ -1969,6 +1909,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 907,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (907,9) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,5 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "flaeche",
    "stufe": 1,
    "antwortform": "zahl",
@@ -2041,6 +1982,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 45,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "flaeche",
     "pool": "test",
@@ -2056,7 +1998,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16736,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "test",
@@ -2067,6 +2009,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 506,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (506,7) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "flaeche",
    "stufe": 2,
    "antwortform": "zahl",
@@ -2137,6 +2080,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 50,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "flaeche",
     "pool": "sicherung",
@@ -2152,7 +2096,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 4617,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "sicherung",
@@ -2163,6 +2107,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 2122,6 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (2123,7) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 1,1 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "flaeche",
    "stufe": 2,
    "antwortform": "zahl",
@@ -2224,200 +2169,6 @@
    }
   },
   {
-   "kennung": "BB5-26",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "Geschwister von #33/#45",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.kreisberechnung.json",
-    "index_in_datei": 59,
-    "thema": "messen.kreisberechnung",
-    "einheit_id": 29,
-    "lernkarte": "flaeche",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Berechne den Flächeninhalt eines Kreises mit r = 14 cm. Runde auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Berechne den Flächeninhalt eines Kreises mit r = 14 cm. Runde auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 615.8,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 29,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "flaeche"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 615,4 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (615,8) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,4 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "messen.kreisberechnung",
-   "lernkarte": "flaeche",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 88.0,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Umfang 2 · π · r statt der Fläche berechnet",
-     "c": "88.0"
-    },
-    {
-     "antwort": 2463.0,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "mit dem Durchmesser statt dem Radius gerechnet: π · d²",
-     "c": "2463.0"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "615.8",
-     615.8
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "flaeche",
-    "t": "flaeche",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Berechne den Flächeninhalt eines Kreises mit r = 14 cm. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 615.8,
-     "einheit": "cm²",
-     "toleranz": 0.4
-    },
-    "c": "round(3.141592653589793 * 14 ** 2, 1)",
-    "w": "A = π · 14² = π · 196 ≈ 615,8 cm². Mit π ≈ 3,14 gerechnet: ≈ 615,4; auch das zählt als richtig.",
-    "h": "Erst r² berechnen, dann mal π."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.4: mit π ≈ 3,14 ergibt sich 615,4; Wert 615,8 bleibt.",
-   "pi": {
-    "ausdruck": "PI*14**2",
-    "stellen": 1,
-    "fehl": [
-     "2*PI*14",
-     "PI*28**2"
-    ]
-   }
-  },
-  {
-   "kennung": "BB5-27",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "π-Prüfung (rechnerisch)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.kreisberechnung.json",
-    "index_in_datei": 161,
-    "thema": "messen.kreisberechnung",
-    "einheit_id": 29,
-    "lernkarte": "sektor",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein Kreisausschnitt hat r = 15 cm und α = 135°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kreisausschnitt hat r = 15 cm und α = 135°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 265.1,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 29,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "sektor"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 264,9 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (265,1) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "messen.kreisberechnung",
-   "lernkarte": "sektor",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 706.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Anteil vergessen: die ganze Kreisfläche π · r²",
-     "c": "706.9"
-    },
-    {
-     "antwort": 35.3,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Anteil vom Umfang statt von der Fläche genommen",
-     "c": "35.3"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "265.1",
-     265.1
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "sektor",
-    "t": "sektor",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kreisausschnitt hat r = 15 cm und α = 135°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 265.1,
-     "einheit": "cm²",
-     "toleranz": 0.2
-    },
-    "c": "round(135 / 360 * 3.141592653589793 * 15 ** 2, 1)",
-    "w": "A = 135/360 · π · 15² ≈ 265,1 cm². Mit π ≈ 3,14 gerechnet: ≈ 264,9; auch das zählt als richtig.",
-    "h": "Fläche = Anteil · ganze Kreisfläche."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.2: mit π ≈ 3,14 ergibt sich 264,9; Wert 265,1 bleibt.",
-   "pi": {
-    "ausdruck": "135/360*PI*15**2",
-    "stellen": 1,
-    "fehl": [
-     "PI*15**2",
-     "135/360*2*PI*15"
-    ]
-   }
-  },
-  {
    "kennung": "BB5-28",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -2427,6 +2178,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 172,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "sektor",
     "pool": "korrektur",
@@ -2442,7 +2194,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16759,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "korrektur",
@@ -2453,6 +2205,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 316,6 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (316,8) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "sektor",
    "stufe": 2,
    "antwortform": "zahl",
@@ -2523,6 +2276,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 178,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "sektor",
     "pool": "sicherung",
@@ -2538,7 +2292,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16665,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "sicherung",
@@ -2549,6 +2303,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 307,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (307,9) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "sektor",
    "stufe": 2,
    "antwortform": "zahl",
@@ -2619,6 +2374,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 165,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "sektor",
     "pool": "uebung",
@@ -2634,7 +2390,7 @@
      "toleranz": 1
     },
     "live": {
-     "id": null,
+     "id": 16719,
      "einheit_id": 29,
      "stufe": 3,
      "pool": "uebung",
@@ -2645,6 +2401,7 @@
    "grund": "Mit π ≈ 3,14 außerhalb der Toleranz; Tipp nannte den Kreisring (Folge-Etappe) und den Ansatz; dazu (Blindlösung) zweite Lesart beim Radius (55 cm ab der inneren Grenze, also 67 cm).",
    "aenderung": "Text: Länge vom Drehpunkt bis zur Spitze (55 cm), Wischblatt ab 12 cm – Weg „großer minus kleiner Ausschnitt“ mit dem Stoff der Etappe; π-Satz, Toleranz 2; Tipp als Frage ohne Formel.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "sektor",
    "stufe": 3,
    "antwortform": "zahl",
@@ -2710,356 +2467,6 @@
    }
   },
   {
-   "kennung": "BB5-31",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T:messen.kreisberechnung#200",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.kreisberechnung.json",
-    "index_in_datei": 200,
-    "thema": "messen.kreisberechnung",
-    "einheit_id": 29,
-    "lernkarte": "zusammengesetzt",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Ein Kreisring hat den Außenradius 15 cm und den Innenradius 8 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kreisring hat den Außenradius 15 cm und den Innenradius 8 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        15,
-        0
-       ],
-       "_Q": [
-        0,
-        8
-       ]
-      },
-      "linien": [
-       [
-        "M",
-        "_P",
-        "R = 15 cm"
-       ],
-       [
-        "M",
-        "_Q",
-        "r = 8 cm"
-       ]
-      ],
-      "kreise": [
-       {
-        "m": "M",
-        "r": 15
-       },
-       {
-        "m": "M",
-        "r": 8
-       }
-      ]
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 505.8,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 29,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "zusammengesetzt"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 505,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (505,8) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "messen.kreisberechnung",
-   "lernkarte": "zusammengesetzt",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 153.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "(R − r)² statt R² − r² gerechnet",
-     "c": "153.9"
-    },
-    {
-     "antwort": 706.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den inneren Kreis nicht abgezogen",
-     "c": "706.9"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "505.8",
-     505.8
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "zusammengesetzt",
-    "t": "zusammengesetzt",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kreisring hat den Außenradius 15 cm und den Innenradius 8 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        15,
-        0
-       ],
-       "_Q": [
-        0,
-        8
-       ]
-      },
-      "linien": [
-       [
-        "M",
-        "_P",
-        "R = 15 cm"
-       ],
-       [
-        "M",
-        "_Q",
-        "r = 8 cm"
-       ]
-      ],
-      "kreise": [
-       {
-        "m": "M",
-        "r": 15
-       },
-       {
-        "m": "M",
-        "r": 8
-       }
-      ]
-     }
-    },
-    "o": {
-     "wert": 505.8,
-     "einheit": "cm²",
-     "toleranz": 0.3
-    },
-    "c": "round(3.141592653589793 * (15 ** 2 - 8 ** 2), 1)",
-    "w": "A = π · (15² − 8²) = π · 161 ≈ 505,8 cm². Mit π ≈ 3,14 gerechnet: ≈ 505,5; auch das zählt als richtig.",
-    "h": "Großer Kreis minus kleiner Kreis."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 505,5; Wert 505,8 bleibt.",
-   "pi": {
-    "ausdruck": "PI*(15**2-8**2)",
-    "stellen": 1,
-    "fehl": [
-     "PI*(15-8)**2",
-     "PI*15**2"
-    ]
-   }
-  },
-  {
-   "kennung": "BB5-32",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "Geschwister von #200",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.kreisberechnung.json",
-    "index_in_datei": 202,
-    "thema": "messen.kreisberechnung",
-    "einheit_id": 29,
-    "lernkarte": "zusammengesetzt",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Ein Kreisring hat den Außenradius 13 cm und den Innenradius 4 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kreisring hat den Außenradius 13 cm und den Innenradius 4 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        13,
-        0
-       ],
-       "_Q": [
-        0,
-        4
-       ]
-      },
-      "linien": [
-       [
-        "M",
-        "_P",
-        "R = 13 cm"
-       ],
-       [
-        "M",
-        "_Q",
-        "r = 4 cm"
-       ]
-      ],
-      "kreise": [
-       {
-        "m": "M",
-        "r": 13
-       },
-       {
-        "m": "M",
-        "r": 4
-       }
-      ]
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 480.7,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 29,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "zusammengesetzt"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 480,4 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (480,7) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "messen.kreisberechnung",
-   "lernkarte": "zusammengesetzt",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 254.5,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "(R − r)² statt R² − r² gerechnet",
-     "c": "254.5"
-    },
-    {
-     "antwort": 530.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den inneren Kreis nicht abgezogen",
-     "c": "530.9"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "480.7",
-     480.7
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "zusammengesetzt",
-    "t": "zusammengesetzt",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kreisring hat den Außenradius 13 cm und den Innenradius 4 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        13,
-        0
-       ],
-       "_Q": [
-        0,
-        4
-       ]
-      },
-      "linien": [
-       [
-        "M",
-        "_P",
-        "R = 13 cm"
-       ],
-       [
-        "M",
-        "_Q",
-        "r = 4 cm"
-       ]
-      ],
-      "kreise": [
-       {
-        "m": "M",
-        "r": 13
-       },
-       {
-        "m": "M",
-        "r": 4
-       }
-      ]
-     }
-    },
-    "o": {
-     "wert": 480.7,
-     "einheit": "cm²",
-     "toleranz": 0.3
-    },
-    "c": "round(3.141592653589793 * (13 ** 2 - 4 ** 2), 1)",
-    "w": "A = π · (13² − 4²) = π · 153 ≈ 480,7 cm². Mit π ≈ 3,14 gerechnet: ≈ 480,4; auch das zählt als richtig.",
-    "h": "Großer Kreis minus kleiner Kreis."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 480,4; Wert 480,7 bleibt.",
-   "pi": {
-    "ausdruck": "PI*(13**2-4**2)",
-    "stellen": 1,
-    "fehl": [
-     "PI*(13-4)**2",
-     "PI*13**2"
-    ]
-   }
-  },
-  {
    "kennung": "BB5-33",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -3069,6 +2476,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 207,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "zusammengesetzt",
     "pool": "uebung",
@@ -3123,7 +2531,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16792,
      "einheit_id": 29,
      "stufe": 1,
      "pool": "uebung",
@@ -3134,6 +2542,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 452,2 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (452,4) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "zusammengesetzt",
    "stufe": 1,
    "antwortform": "zahl",
@@ -3236,181 +2645,6 @@
    }
   },
   {
-   "kennung": "BB5-34",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "Geschwister von #200",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.kreisberechnung.json",
-    "index_in_datei": 209,
-    "thema": "messen.kreisberechnung",
-    "einheit_id": 29,
-    "lernkarte": "zusammengesetzt",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Ein Kreisring hat den Außenradius 15 cm und den Innenradius 12 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kreisring hat den Außenradius 15 cm und den Innenradius 12 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        15,
-        0
-       ],
-       "_Q": [
-        0,
-        12
-       ]
-      },
-      "linien": [
-       [
-        "M",
-        "_P",
-        "R = 15 cm"
-       ],
-       [
-        "M",
-        "_Q",
-        "r = 12 cm"
-       ]
-      ],
-      "kreise": [
-       {
-        "m": "M",
-        "r": 15
-       },
-       {
-        "m": "M",
-        "r": 12
-       }
-      ]
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 254.5,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 29,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "zusammengesetzt"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 254,3 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (254,5) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "messen.kreisberechnung",
-   "lernkarte": "zusammengesetzt",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 28.3,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "(R − r)² statt R² − r² gerechnet",
-     "c": "28.3"
-    },
-    {
-     "antwort": 706.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den inneren Kreis nicht abgezogen",
-     "c": "706.9"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "254.5",
-     254.5
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "zusammengesetzt",
-    "t": "zusammengesetzt",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kreisring hat den Außenradius 15 cm und den Innenradius 12 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        15,
-        0
-       ],
-       "_Q": [
-        0,
-        12
-       ]
-      },
-      "linien": [
-       [
-        "M",
-        "_P",
-        "R = 15 cm"
-       ],
-       [
-        "M",
-        "_Q",
-        "r = 12 cm"
-       ]
-      ],
-      "kreise": [
-       {
-        "m": "M",
-        "r": 15
-       },
-       {
-        "m": "M",
-        "r": 12
-       }
-      ]
-     }
-    },
-    "o": {
-     "wert": 254.5,
-     "einheit": "cm²",
-     "toleranz": 0.2
-    },
-    "c": "round(3.141592653589793 * (15 ** 2 - 12 ** 2), 1)",
-    "w": "A = π · (15² − 12²) = π · 81 ≈ 254,5 cm². Mit π ≈ 3,14 gerechnet: ≈ 254,3; auch das zählt als richtig.",
-    "h": "Großer Kreis minus kleiner Kreis."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.2: mit π ≈ 3,14 ergibt sich 254,3; Wert 254,5 bleibt.",
-   "pi": {
-    "ausdruck": "PI*(15**2-12**2)",
-    "stellen": 1,
-    "fehl": [
-     "PI*(15-12)**2",
-     "PI*15**2"
-    ]
-   }
-  },
-  {
    "kennung": "BB5-35",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -3420,6 +2654,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 211,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "zusammengesetzt",
     "pool": "uebung",
@@ -3474,7 +2709,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 16786,
      "einheit_id": 29,
      "stufe": 1,
      "pool": "uebung",
@@ -3485,6 +2720,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 602,9 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (603,2) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,4 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "zusammengesetzt",
    "stufe": 1,
    "antwortform": "zahl",
@@ -3596,6 +2832,7 @@
     "datei": "inhalte/themen/messen.kreisberechnung.json",
     "index_in_datei": 225,
     "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
     "einheit_id": 29,
     "lernkarte": "zusammengesetzt",
     "pool": "sicherung",
@@ -3611,7 +2848,7 @@
      "toleranz": 1
     },
     "live": {
-     "id": null,
+     "id": 36700,
      "einheit_id": 29,
      "stufe": 2,
      "pool": "sicherung",
@@ -3622,6 +2859,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 9615 heraus, die Toleranz 1 lässt nur das Ergebnis mit exaktem π (9617) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
    "lernkarte": "zusammengesetzt",
    "stufe": 2,
    "antwortform": "zahl",
@@ -3692,6 +2930,7 @@
     "datei": "inhalte/themen/messen.prisma_zylinder.json",
     "index_in_datei": 181,
     "thema": "messen.prisma_zylinder",
+    "einheit_thema": "messen.prisma_zylinder",
     "einheit_id": 94,
     "lernkarte": "zylinder_oberflaeche",
     "pool": "uebung",
@@ -3707,7 +2946,7 @@
      "toleranz": 1
     },
     "live": {
-     "id": null,
+     "id": 36745,
      "einheit_id": 94,
      "stufe": 3,
      "pool": "uebung",
@@ -3718,6 +2957,7 @@
    "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 5652 heraus, die Toleranz 1 lässt nur das Ergebnis mit exaktem π (5655) gelten; der Text nennt nicht, womit gerechnet wird.",
    "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
    "thema": "messen.prisma_zylinder",
+   "einheit_thema": "messen.prisma_zylinder",
    "lernkarte": "zylinder_oberflaeche",
    "stufe": 3,
    "antwortform": "zahl",
@@ -3790,7 +3030,8 @@
     "datei": "inhalte/themen/groessen.proportional.json",
     "index_in_datei": 18,
     "thema": "groessen.proportional",
-    "einheit_id": 67,
+    "einheit_thema": "groessen.proportional_teil2",
+    "einheit_id": 304,
     "lernkarte": "erkennen",
     "pool": "uebung",
     "stufe": 2,
@@ -3807,8 +3048,8 @@
      "index": 1
     },
     "live": {
-     "id": null,
-     "einheit_id": 67,
+     "id": 11921,
+     "einheit_id": 304,
      "stufe": 2,
      "pool": "uebung",
      "antworttyp": "auswahl",
@@ -3818,6 +3059,7 @@
    "grund": "Der Tipp fragt nach Kosten und einem festen Betrag; die Aufgabe handelt von Keksen je Packung.",
    "aenderung": "Tipp auf Packungen und Kekse bezogen; Text minimal: „Jede Packung“ statt „Eine Packung“.",
    "thema": "groessen.proportional",
+   "einheit_thema": "groessen.proportional_teil2",
    "lernkarte": "erkennen",
    "stufe": 2,
    "antwortform": "auswahl",
@@ -3885,6 +3127,7 @@
     "datei": "inhalte/themen/groessen.proportional.json",
     "index_in_datei": 219,
     "thema": "groessen.proportional",
+    "einheit_thema": "groessen.proportional",
     "einheit_id": 67,
     "lernkarte": "geschickt",
     "pool": "bonus",
@@ -3899,7 +3142,7 @@
      "einheit": "€"
     },
     "live": {
-     "id": null,
+     "id": 33926,
      "einheit_id": 67,
      "stufe": 3,
      "pool": "bonus",
@@ -3910,6 +3153,7 @@
    "grund": "Der Tipp „42 aus 30 und 18 zusammensetzen“ führt in die Irre (30 + 18 = 48); der Weg geht über 30 + 12.",
    "aenderung": "Tipp: „Wie viele Stück mehr sind 30 als 18 – und wie viel kosten sie mehr?“; Text minimal: „Rechne ohne …“.",
    "thema": "groessen.proportional",
+   "einheit_thema": "groessen.proportional",
    "lernkarte": "geschickt",
    "stufe": 3,
    "antwortform": "zahl",
@@ -3978,6 +3222,7 @@
     "datei": "inhalte/themen/gleichungen.formeln.json",
     "index_in_datei": 82,
     "thema": "gleichungen.formeln",
+    "einheit_thema": "gleichungen.formeln",
     "einheit_id": 21,
     "lernkarte": "pruefen",
     "pool": "uebung",
@@ -3996,7 +3241,7 @@
      "index": 2
     },
     "live": {
-     "id": null,
+     "id": 37204,
      "einheit_id": 21,
      "stufe": 3,
      "pool": "uebung",
@@ -4007,6 +3252,7 @@
    "grund": "Der Tipp „Prüfe mit der Probe: 240 · 7,5 : 100 = ?“ nennt das Ergebnis p = 7,5 und damit die richtige Option.",
    "aenderung": "Tipp ohne die Zahl 7,5; Text minimal: „Jemand stellt … um“.",
    "thema": "gleichungen.formeln",
+   "einheit_thema": "gleichungen.formeln",
    "lernkarte": "pruefen",
    "stufe": 3,
    "antwortform": "auswahl",
@@ -4086,6 +3332,7 @@
     "datei": "inhalte/themen/stochastik.kombinatorik.json",
     "index_in_datei": 200,
     "thema": "stochastik.kombinatorik",
+    "einheit_thema": "stochastik.kombinatorik",
     "einheit_id": 53,
     "lernkarte": "grenzen",
     "pool": "uebung",
@@ -4099,7 +3346,7 @@
      "wert": 4
     },
     "live": {
-     "id": null,
+     "id": 19544,
      "einheit_id": 53,
      "stufe": 3,
      "pool": "uebung",
@@ -4110,6 +3357,7 @@
    "grund": "Der Tipp „3 Mannschaften → 3 Spiele, 4 → 6, 5 → 10“ nennt die Antwort (6 Spiele gehören zu 4 Mannschaften).",
    "aenderung": "Tipp ohne Zahlen; Text minimal: „Insgesamt gibt es 6 Spiele.“",
    "thema": "stochastik.kombinatorik",
+   "einheit_thema": "stochastik.kombinatorik",
    "lernkarte": "grenzen",
    "stufe": 3,
    "antwortform": "zahl",
@@ -4179,6 +3427,7 @@
    "quelle": "T:messen.koerper_darstellung#57 (zweite Fassung: nur sperren)",
    "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
    "thema": "messen.koerper_darstellung",
+   "einheit_thema": "messen.koerper_darstellung",
    "lernkarte": "netz",
    "pool": "korrektur",
    "ersetzt": {
@@ -4333,7 +3582,7 @@
      "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
     },
     "live": {
-     "id": null,
+     "id": 16584,
      "einheit_id": 28,
      "stufe": 2,
      "pool": "korrektur",
@@ -4346,7 +3595,7 @@
     "anzahl_vorher": 4,
     "anzahl_nachher": 3,
     "davon_runden": 0,
-    "mindest": 1,
+    "mindest": 2,
     "gesperrt_in_dieser_etappe": 1,
     "stufe3_nachher": 0,
     "anwenden_nachher": 0,
@@ -4372,6 +3621,7 @@
    "quelle": "T:messen.koerper_darstellung#62 (zweite Fassung: nur sperren)",
    "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
    "thema": "messen.koerper_darstellung",
+   "einheit_thema": "messen.koerper_darstellung",
    "lernkarte": "netz",
    "pool": "sicherung",
    "ersetzt": {
@@ -4526,7 +3776,7 @@
      "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
     },
     "live": {
-     "id": null,
+     "id": 16646,
      "einheit_id": 28,
      "stufe": 2,
      "pool": "sicherung",
@@ -4565,6 +3815,7 @@
    "quelle": "T:messen.koerper_darstellung#63 (zweite Fassung: nur sperren)",
    "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
    "thema": "messen.koerper_darstellung",
+   "einheit_thema": "messen.koerper_darstellung",
    "lernkarte": "netz",
    "pool": "sicherung",
    "ersetzt": {
@@ -4719,7 +3970,7 @@
      "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
     },
     "live": {
-     "id": null,
+     "id": 16617,
      "einheit_id": 28,
      "stufe": 2,
      "pool": "sicherung",
@@ -4758,6 +4009,7 @@
    "quelle": "T:groessen.proportional#173",
    "grund": "Soll „Man kann auch über eine andere Zwischenmenge rechnen“ widerspricht der Regel der Etappe dreisatz („Erst auf 1 Stück schließen“); die Zwischenmenge lehrt erst die Etappe „geschickt“. Umschreiben in derselben Etappe ginge nur als Wiedergabe der Regel.",
    "thema": "groessen.proportional",
+   "einheit_thema": "groessen.proportional",
    "lernkarte": "dreisatz",
    "pool": "uebung",
    "ersetzt": {
@@ -4781,7 +4033,7 @@
      "loesungsweg": "Beispiel: 6 → 9 Stück geht über 3 Stück. Das Ergebnis ist dasselbe."
     },
     "live": {
-     "id": null,
+     "id": 33932,
      "einheit_id": 67,
      "stufe": 3,
      "pool": "uebung",
@@ -4812,6 +4064,62 @@
      "karte_anwenden_noetig": true
     }
    }
+  }
+ ],
+ "entfallen": [
+  {
+   "bb": "BB5-22",
+   "quelle": "Geschwister von #33/#45",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 34,
+   "kennnummer_live": 16712,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-26",
+   "quelle": "Geschwister von #33/#45",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 59,
+   "kennnummer_live": 4604,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-27",
+   "quelle": "π-Prüfung (rechnerisch)",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 161,
+   "kennnummer_live": 16773,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-31",
+   "quelle": "T:messen.kreisberechnung#200",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 200,
+   "kennnummer_live": 16758,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-32",
+   "quelle": "Geschwister von #200",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 202,
+   "kennnummer_live": 16688,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-34",
+   "quelle": "Geschwister von #200",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 209,
+   "kennnummer_live": 16790,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
   }
  ]
 }

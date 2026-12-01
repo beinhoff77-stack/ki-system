@@ -267,21 +267,21 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "3 < −2",
+     "antwort": "3 ≤ −2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "richtig gerechnet (−12 : (−4) = 3, 8 : (−4) = −2), aber das Zeichen < nicht umgedreht",
+     "beschreibung": "richtig gerechnet (−12 : (−4) = 3, 8 : (−4) = −2), aber das Zeichen ≤ nicht umgedreht",
      "index": 1
     },
     {
-     "antwort": "−3 < 2",
+     "antwort": "−3 ≤ 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "das Minus übersehen: durch 4 statt durch (−4) gerechnet (−3 und 2) und darum das Zeichen nicht umgedreht",
      "index": 2
     },
     {
-     "antwort": "3 > 2",
+     "antwort": "3 ≥ 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Zeichen umgedreht, aber rechts das Vorzeichen falsch: 8 : (−4) als 2 statt −2 gerechnet",
@@ -309,18 +309,18 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt −12 < 8. Teile beide Seiten durch (−4). Welche Ungleichung kommt heraus?"
+     "text": "Es gilt −12 ≤ 8. Teile beide Seiten durch (−4). Welche Ungleichung kommt heraus?"
     },
     "a": [
-     "3 > −2",
-     "3 < −2",
-     "−3 < 2",
-     "3 > 2"
+     "3 ≥ −2",
+     "3 ≤ −2",
+     "−3 ≤ 2",
+     "3 ≥ 2"
     ],
     "o": {
      "index": 0
     },
-    "w": "−12 : (−4) = 3 und 8 : (−4) = −2. Teilen durch eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt 3 > −2 heraus."
+    "w": "−12 : (−4) = 3 und 8 : (−4) = −2. Teilen durch eine negative Zahl dreht das Zeichen um: aus ≤ wird ≥. Es kommt 3 ≥ −2 heraus."
    }
   },
   {

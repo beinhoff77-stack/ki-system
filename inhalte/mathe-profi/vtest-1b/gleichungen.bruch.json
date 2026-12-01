@@ -1029,41 +1029,41 @@
    "idee": "verhaeltnis_aus_aenderung_aufstellen",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "3 * (200 - 50)",
-    "200 - 50"
+    "3 * (80 - 20)",
+    "80 - 20"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 600,
-     "rechnung": "3 * 200",
+     "antwort": 240,
+     "rechnung": "3 * 80",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die 50 g Mehl vergessen: 3z = 2 · (z + 100) gibt z = 200 und Mehl 3 · 200"
+     "beschreibung": "die 20 roten Murmeln vergessen: 3z = 2 · (z + 40) gibt z = 80 und rot 3 · 80"
     },
     {
      "luecke": 1,
-     "antwort": 500,
-     "rechnung": "450 + 50",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Mehl nach dem Dazugeben genannt: 450 + 50"
-    },
-    {
-     "luecke": 2,
      "antwort": 200,
-     "rechnung": "200",
+     "rechnung": "180 + 20",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die 50 g Mehl vergessen: 3z = 2 · (z + 100) gibt z = 200"
+     "beschreibung": "die roten Murmeln nach dem Dazugeben genannt: 180 + 20"
     },
     {
      "luecke": 2,
-     "antwort": 250,
-     "rechnung": "150 + 100",
+     "antwort": 80,
+     "rechnung": "80",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den Zucker nach dem Dazugeben genannt: 150 + 100"
+     "beschreibung": "die 20 roten Murmeln vergessen: 3z = 2 · (z + 40) gibt z = 80"
+    },
+    {
+     "luecke": 2,
+     "antwort": 100,
+     "rechnung": "60 + 40",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die blauen Murmeln nach dem Dazugeben genannt: 60 + 40"
     }
    ],
    "regel": "rr.verhaeltnis",
@@ -1076,21 +1076,21 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "In einer Schüssel liegen Mehl und Zucker im Verhältnis 3 : 1. Man gibt 50 g Mehl und 100 g Zucker dazu. Danach stehen Mehl und Zucker im Verhältnis 2 : 1. Wie viel Gramm Mehl und wie viel Gramm Zucker lagen vorher in der Schüssel?",
-     "schablone": "Mehl vorher: □ g; Zucker vorher: □ g",
+     "text": "In einem Glas liegen rote und blaue Murmeln im Verhältnis 3 : 1. Es kommen 20 rote und 40 blaue Murmeln dazu. Danach stehen rote und blaue Murmeln im Verhältnis 2 : 1. Wie viele rote und wie viele blaue Murmeln lagen vorher im Glas?",
+     "schablone": "rote vorher: □; blaue vorher: □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      450,
-      150
+      180,
+      60
      ]
     },
     "c": [
-     "3 * (200 - 50)",
-     "200 - 50"
+     "3 * (80 - 20)",
+     "80 - 20"
     ],
-    "w": "Vorher sind es z g Zucker und 3 · z g Mehl (Verhältnis 3 : 1). Danach sind es 3z + 50 g Mehl und z + 100 g Zucker im Verhältnis 2 : 1: (3z + 50) : (z + 100) = 2 : 1. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · (3z + 50) = 2 · (z + 100), also 3z + 50 = 2z + 200 und z = 150. Vorher lagen 150 g Zucker und 450 g Mehl in der Schüssel. Probe: danach 500 g Mehl und 250 g Zucker, 500 : 250 = 2 : 1."
+    "w": "Vorher sind es z blaue und 3 · z rote Murmeln (Verhältnis 3 : 1). Danach sind es 3z + 20 rote und z + 40 blaue im Verhältnis 2 : 1: (3z + 20) : (z + 40) = 2 : 1. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · (3z + 20) = 2 · (z + 40), also 3z + 20 = 2z + 80 und z = 60. Vorher lagen 180 rote und 60 blaue Murmeln im Glas. Probe: danach 200 rote und 100 blaue, 200 : 100 = 2 : 1."
    }
   },
   {

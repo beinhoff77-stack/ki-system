@@ -1,0 +1,1730 @@
+{
+ "thema": "gleichungen.einfach",
+ "klasse": 5,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 158,
+ "aufgaben_abgedeckt": 226,
+ "eintraege": [
+  {
+   "schluessel": "T:gleichungen.einfach#0",
+   "geschwister": [
+    "T:gleichungen.einfach#7",
+    "T:gleichungen.einfach#31"
+   ],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#1",
+   "geschwister": [
+    "T:gleichungen.einfach#8",
+    "T:gleichungen.einfach#18"
+   ],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#2",
+   "geschwister": [
+    "T:gleichungen.einfach#9"
+   ],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#3",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#4",
+   "geschwister": [
+    "T:gleichungen.einfach#6",
+    "T:gleichungen.einfach#11",
+    "T:gleichungen.einfach#13",
+    "T:gleichungen.einfach#15",
+    "T:gleichungen.einfach#25",
+    "T:gleichungen.einfach#26",
+    "T:gleichungen.einfach#27",
+    "T:gleichungen.einfach#32",
+    "T:gleichungen.einfach#33"
+   ],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#5",
+   "geschwister": [
+    "T:gleichungen.einfach#12",
+    "T:gleichungen.einfach#14",
+    "T:gleichungen.einfach#30",
+    "T:gleichungen.einfach#34"
+   ],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#10",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#16",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#17",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#19",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#20",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#21",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#22",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#23",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#24",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#28",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#29",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#35",
+   "geschwister": [
+    "T:gleichungen.einfach#37",
+    "T:gleichungen.einfach#62",
+    "T:gleichungen.einfach#68"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#36",
+   "geschwister": [
+    "T:gleichungen.einfach#39",
+    "T:gleichungen.einfach#65",
+    "T:gleichungen.einfach#67",
+    "T:gleichungen.einfach#178",
+    "T:gleichungen.einfach#179"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#38",
+   "geschwister": [
+    "T:gleichungen.einfach#52",
+    "T:gleichungen.einfach#54"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#40",
+   "geschwister": [
+    "T:gleichungen.einfach#42",
+    "T:gleichungen.einfach#44",
+    "T:gleichungen.einfach#46",
+    "T:gleichungen.einfach#48"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#41",
+   "geschwister": [
+    "T:gleichungen.einfach#50",
+    "T:gleichungen.einfach#61"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#43",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#45",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#47",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#49",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#51",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#53",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#55",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#56",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#57",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#58",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#59",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#60",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g"
+   ],
+   "kritisch": false,
+   "beleg": "Lösungsweg rechnet 3 · (x + 5) − x = 2 · x + 15 (Klammer ausmultiplizieren, x zusammenfassen); das ist in dem Thema nicht eingeführt. Aufgabe selbst lösbar durch Probieren.",
+   "vorschlag": "Lösungsweg durch Probieren/Probe ersetzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#63",
+   "geschwister": [
+    "T:gleichungen.einfach#64",
+    "T:gleichungen.einfach#69",
+    "T:gleichungen.einfach#70"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#66",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#71",
+   "geschwister": [
+    "T:gleichungen.einfach#76",
+    "T:gleichungen.einfach#83",
+    "T:gleichungen.einfach#96",
+    "T:gleichungen.einfach#101",
+    "T:gleichungen.einfach#104"
+   ],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#72",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Option \"Zuerst muss durch N geteilt werden\" ist hier ein gültiger Weg (beide Zahlen teilbar: Gleichung durch N); nur das Soll \"30 − 20\" ist als Fehler gemeint.",
+   "vorschlag": "Option umformulieren, die für diese Zahlen nicht zu einem richtigen Weg führt",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#73",
+   "geschwister": [
+    "T:gleichungen.einfach#80"
+   ],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#74",
+   "geschwister": [
+    "T:gleichungen.einfach#81"
+   ],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#75",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#77",
+   "geschwister": [
+    "T:gleichungen.einfach#87"
+   ],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#78",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#79",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#82",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Option \"Zuerst muss durch N geteilt werden\" ist hier ein gültiger Weg (beide Zahlen teilbar: Gleichung durch N); nur das Soll \"30 − 20\" ist als Fehler gemeint.",
+   "vorschlag": "Option umformulieren, die für diese Zahlen nicht zu einem richtigen Weg führt",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#84",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#85",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#86",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#88",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#89",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#90",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#91",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#92",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#93",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#94",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "a"
+   ],
+   "kritisch": false,
+   "beleg": "Neben x taucht der Buchstabe a auf (\"3 · x + a = 29\"), ohne zu sagen, dass es eine zweite unbekannte Zahl ist.",
+   "vorschlag": "Erklärung ergänzen: \"a ist eine Zahl, die du erst bestimmen musst\"",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#95",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#97",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "korrektur",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Option \"Zuerst muss durch N geteilt werden\" ist hier ein gültiger Weg (beide Zahlen teilbar: Gleichung durch N); nur das Soll \"30 − 20\" ist als Fehler gemeint.",
+   "vorschlag": "Option umformulieren, die für diese Zahlen nicht zu einem richtigen Weg führt",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#98",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "korrektur",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Option \"Zuerst muss durch N geteilt werden\" ist hier ein gültiger Weg (beide Zahlen teilbar: Gleichung durch N); nur das Soll \"30 − 20\" ist als Fehler gemeint.",
+   "vorschlag": "Option umformulieren, die für diese Zahlen nicht zu einem richtigen Weg führt",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#99",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#100",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#102",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#103",
+   "geschwister": [
+    "T:gleichungen.einfach#105"
+   ],
+   "etappe": "probe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#106",
+   "geschwister": [
+    "T:gleichungen.einfach#108",
+    "T:gleichungen.einfach#123"
+   ],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#107",
+   "geschwister": [
+    "T:gleichungen.einfach#109"
+   ],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#110",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#111",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#112",
+   "geschwister": [
+    "T:gleichungen.einfach#116"
+   ],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#113",
+   "geschwister": [
+    "T:gleichungen.einfach#119",
+    "T:gleichungen.einfach#121"
+   ],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#114",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#115",
+   "geschwister": [
+    "T:gleichungen.einfach#134"
+   ],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#117",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#118",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#120",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#122",
+   "geschwister": [
+    "T:gleichungen.einfach#139",
+    "T:gleichungen.einfach#140"
+   ],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#124",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#125",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#126",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#127",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#128",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#129",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#130",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#131",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#132",
+   "geschwister": [
+    "T:gleichungen.einfach#141"
+   ],
+   "etappe": "aufstellen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#133",
+   "geschwister": [
+    "T:gleichungen.einfach#136"
+   ],
+   "etappe": "aufstellen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#135",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#137",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#138",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#142",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#143",
+   "geschwister": [
+    "T:gleichungen.einfach#173",
+    "T:gleichungen.einfach#175"
+   ],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#144",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#145",
+   "geschwister": [
+    "T:gleichungen.einfach#148",
+    "T:gleichungen.einfach#157",
+    "T:gleichungen.einfach#169"
+   ],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#146",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Zahlenbereich fehlt. In ℕ (Thema der Etappe) hat a · x = 7 auch für a = 2, 3, 4 … keine Lösung; Soll nur 0, Lösungsweg: \"für jedes andere a gibt es x = 7 : a\".",
+   "vorschlag": "neu schreiben: \"in ℕ\" und genau eine Lösung sichern (z. B. a · x = 0 oder Zahlenbereich Brüche)",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#147",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#149",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#150",
+   "geschwister": [
+    "T:gleichungen.einfach#170",
+    "T:gleichungen.einfach#176",
+    "T:gleichungen.einfach#177"
+   ],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#151",
+   "geschwister": [
+    "T:gleichungen.einfach#161"
+   ],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#152",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#153",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#154",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#155",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#156",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#158",
+   "geschwister": [
+    "T:gleichungen.einfach#172"
+   ],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#159",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#160",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#162",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#163",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#164",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#165",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#166",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#167",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#168",
+   "geschwister": [
+    "T:gleichungen.einfach#174"
+   ],
+   "etappe": "ohne_loesung",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#171",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#180",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#181",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#182",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.einfach#183",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-01",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-02",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-03",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-04",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-05",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Option \"14 ist nicht durch 6 teilbar.\" ist wahr, begründet aber 6 · x + 20 = 14 nicht; Vorgabe 10 (keine falsche Option mit wahrem Urteil).",
+   "vorschlag": "Option 1 ändern, damit sie nicht für sich wahr ist",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-06",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-07",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-08",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-09",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-10",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-11",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-12",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-13",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-14",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-15",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-B1",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-B2",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-B3",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-B4",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-B5",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-V01",
+   "geschwister": [],
+   "etappe": "probe",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "kritisch": false,
+   "beleg": "Fünf Lücken ①–⑤ in einem Block mit mehr als vier Zahlenangaben und dem Satz \"Pro Schritt wächst der Wert um 4\"; lösbar, aber dicht.",
+   "vorschlag": "neu schreiben mit weniger Lücken",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-V02",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-V03",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-V04",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-V05",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:A1-V06",
+   "geschwister": [],
+   "etappe": "ohne_loesung",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "b",
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Text und Tipp nutzen Gerade, y = x + 3, Koordinatensystem, Steigung, Achsenabschnitt; keine Karte des Themas führt sie ein. Soll [0] stimmt.",
+   "vorschlag": "sperren (Stoff höherer Klasse) oder ohne Geradenbild neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-146",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-147",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-148",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-149",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-150",
+   "geschwister": [],
+   "etappe": "waage",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-151",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-152",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-153",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-154",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-155",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-156",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-157",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-158",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-159",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-160",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-aquarium:c",
+   "geschwister": [],
+   "etappe": "aufstellen",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

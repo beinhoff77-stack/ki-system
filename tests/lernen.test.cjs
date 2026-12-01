@@ -9422,11 +9422,11 @@ const ZD_ZIEL = (lage, mehr = {}) => {
 const zdServer = (ziel, { vorschau = null, aktionenFehlen = false, pflege = undefined, grenzenAus = false } = {}) => {
   const rk = rkServer(); const aufrufe = [];
   const f = (a, e, d) => {
-    if (a.startsWith('schule_ziel_')) { aufrufe.push({ a, d }); if (aktionenFehlen) return null; if (a === 'schule_ziel_vorschau') return { ok: true, vorschau: true, ziel: (typeof vorschau === 'function' ? vorschau(d) : vorschau) || ZD_ZIEL('hinterher') };
+    if (a.startsWith('schule_ziel_')) { aufrufe.push({ a, d }); if (aktionenFehlen) return null; if (a === 'schule_ziel_vorschau') return { ok: true, vorschau: true, ...(grenzenAus ? grenzenAus[a] || { heute: '2026-12-02', spaetestes_zieldatum: '2031-12-02' } : {}), ziel: (typeof vorschau === 'function' ? vorschau(d) : vorschau) || ZD_ZIEL('hinterher') };
       if (a === 'schule_ziel_pflegen') return { ok: true, ziel: pflege === undefined ? ziel : pflege };
-      if (grenzenAus && ['schule_ziel_vorschau', 'schule_ziel_lesen'].includes(a)) { const g = { heute: '2026-12-02', spaetestes_zieldatum: '2031-12-02' };
+      if (grenzenAus && ['schule_ziel_vorschau', 'schule_ziel_lesen'].includes(a)) { const g = grenzenAus[a] || { heute: '2026-12-02', spaetestes_zieldatum: '2031-12-02' };
         if (a === 'schule_ziel_vorschau') return { ok: true, vorschau: true, ...g, ziel: (typeof vorschau === 'function' ? vorschau(d) : vorschau) || ZD_ZIEL('hinterher') }; }
-      if (a === 'schule_ziel_lesen') return { ok: true, ...(grenzenAus ? { heute: '2026-12-02', spaetestes_zieldatum: '2031-12-02' } : {}), ziel, verlauf: [...(ziel ? [{ id: 12, titel: ziel.titel, status: ziel.status, zieldatum: ziel.zieldatum }] : []), { id: 7, titel: 'Klasse 4 fertig', status: 'erreicht', zieldatum: '2026-09-30', erreicht_am: '2026-09-20' }], pausen: [] };
+      if (a === 'schule_ziel_lesen') return { ok: true, ...(grenzenAus ? grenzenAus[a] || { heute: '2026-12-02', spaetestes_zieldatum: '2031-12-02' } : {}), ziel, verlauf: [...(ziel ? [{ id: 12, titel: ziel.titel, status: ziel.status, zieldatum: ziel.zieldatum }] : []), { id: 7, titel: 'Klasse 4 fertig', status: 'erreicht', zieldatum: '2026-09-30', erreicht_am: '2026-09-20' }], pausen: [] };
       return { ok: true, ziel_id: 12, ziel }; }
     const r = rk.anpassen(a, e, d); if (ziel === undefined || !r) return r;
     if (a === 'schule_konto') { const z = ziel ? { ...ziel } : null; if (z) delete z.prognosen; return { ...r, ziel: z }; }
@@ -9639,4 +9639,59 @@ test('1322/3 + Fassung 4: Pflege nur mit Feld ziel; bei stand_heute false; wird_
     await page.waitForTimeout(300);
     for (let i = 0; i < 40 && !calls.some((c) => c.aktion === 'schule_ziel_pflegen'); i++) await page.waitForTimeout(50);
     assert.deepEqual(calls.filter((c) => c.aktion === 'schule_ziel_pflegen').map((c) => c.daten.lernender_id), [1], 'nur Kind mit Ziel'); await page.close(); }
+});
+
+// ---------- Gegenprüfung 1331 ----------
+test('1331/1: Landung während einer laufenden Pflege (Rechnung fertig, Antwort noch unterwegs) → danach genau ein NEUER Abruf, sein Ergebnis gilt; gleichzeitige Ansichten teilen', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('im_plan', { stand_heute: true })) });
+  let n = 0; const halten = [];
+  await page.route('**/functions/v1/lernen-api/**', async (rt) => { const b = JSON.parse(rt.request().postData() || '{}'); if (b.aktion !== 'schule_ziel_pflegen') { await rt.fallback(); return; }
+    const nr = ++n; const ziel = nr === 1 ? ZD_ZIEL('im_plan', { gerechnet_am: '2026-12-01T10:00:00Z' }) : ZD_ZIEL('geschafft', { gerechnet_am: '2026-12-01T10:05:00Z' });
+    if (nr === 1) await new Promise((ok) => halten.push(ok)); await rt.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { ok: true, ziel } }) }); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernZdPflegen === 'function');
+  await page.evaluate(() => { window.__p1 = lernZdPflegen(1); window.__p1b = lernZdPflegen(1); window.__gleich = window.__p1 === window.__p1b; });
+  for (let i = 0; i < 40 && !halten.length; i++) await page.waitForTimeout(25);
+  assert.equal(await page.evaluate(() => window.__gleich), true, 'gleichzeitige Ansichten teilen den Abruf');
+  await page.evaluate(() => { window.__p2 = lernZdPflegen(1, { neu: true }); }); // bestätigte Landung, während die alte Antwort noch unterwegs ist
+  assert.equal(n, 1); halten[0]();
+  const r2 = await page.evaluate(() => window.__p2.then((r) => r?.ziel?.lage)); assert.equal(r2, 'geschafft', 'Ergebnis des zweiten Abrufs');
+  assert.equal(n, 2, 'genau ein weiterer Netzaufruf');
+  assert.equal(await page.evaluate(() => lernZdAktuell(1, { ziel_id: 12, gerechnet_am: '2026-12-01T09:00:00Z' }).lage), 'geschafft');
+  await page.waitForTimeout(300); assert.equal(n, 2, 'kein weiterer');
+});
+test('1331/2: Zielspeicher an Zugang und Rolle gebunden – Wechsel während und nach einer Pflege verwirft alles, keine Wiederholung im neuen Zugang; Kind-Ansicht ohne Lehrerfelder', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('im_plan', { stand_heute: true })) });
+  let n = 0, modus = 'ok'; const halten = [];
+  await page.route('**/functions/v1/lernen-api/**', async (rt) => { const b = JSON.parse(rt.request().postData() || '{}'); if (b.aktion !== 'schule_ziel_pflegen') { await rt.fallback(); return; } n++;
+    if (modus === 'halten') { await new Promise((ok) => halten.push(ok)); await rt.fulfill({ status: 500, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Interner Fehler' }) }); return; }
+    await rt.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { ok: true, ziel: ZD_ZIEL('hinterher', { gerechnet_am: '2026-12-01T11:00:00Z' }) } }) }); });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernZdPflegen === 'function');
+  // nach einer Pflege (Leitung, Objekt mit Lehrerfeldern): Kind-Ansicht übernimmt sie nie
+  await page.evaluate(() => lernZdPflegen(1)); const alt = { ziel_id: 12, gerechnet_am: '2026-12-01T09:00:00Z', lage: 'im_plan' };
+  const leitung = await page.evaluate((z) => lernZdAktuell(1, z), alt); assert.ok(leitung.prognosen, 'Leitung sieht ihren Stand');
+  const kind = await page.evaluate((z) => lernZdAktuell(1, z, { kind: true }), alt); assert.equal(kind.lage, 'hinterher'); assert.equal(kind.prognosen, undefined); assert.equal(kind.wieder_offen, undefined);
+  // Zugangswechsel nach der Pflege: alles verworfen
+  await page.evaluate(() => { store.token = 'anderer-zugang'; lernSitzungPruefen(); });
+  assert.equal((await page.evaluate((z) => lernZdAktuell(1, z), alt)).lage, 'im_plan', 'neuer Zugang: kein Stand aus dem alten');
+  // Wechsel WÄHREND einer Pflege: Antwort (Fehler) nach dem Wechsel → keine Wiederholung, nichts nachgeholt, nichts gespeichert
+  modus = 'halten'; const n0 = n;
+  await page.evaluate(() => { window.__p = lernZdPflegen(1); });
+  for (let i = 0; i < 40 && !halten.length; i++) await page.waitForTimeout(25);
+  await page.evaluate(() => { store.token = 'dritter-zugang'; lernSitzungPruefen(); }); halten[0]();
+  await page.evaluate(() => window.__p); await page.waitForTimeout(300);
+  assert.equal(n - n0, 1, 'keine Wiederholung im neuen Zugang');
+  assert.equal(await page.evaluate(() => lernZdPflegeNachholen.size + lernZdGepflegt.size + lernZdPflegeLaeuft.size), 0);
+});
+test('1331/a+b: Datumsgrenzen nur von der neuesten Antwort; geänderte Pause pflegt nur das betroffene Kind', async (t) => {
+  { const srv = zdServer(ZD_ZIEL('hinterher'), { vorschau: ZD_ZIEL('im_plan'), grenzenAus: { schule_ziel_lesen: { heute: '2026-12-01', spaetestes_zieldatum: '2031-12-01' }, schule_ziel_vorschau: { heute: '2026-12-02', spaetestes_zieldatum: '2031-12-02' } } });
+    const { page } = await setup(t, { anpassen: srv, verzoegerungJe: (a) => (a === 'schule_ziel_lesen' ? 1500 : 0) });
+    await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-lehrer').waitFor(); await page.waitForTimeout(200);
+    await page.getByRole('button', { name: 'Ziel ändern' }).click(); const d = page.locator('.lr-zd-maske input[type="date"]'); await page.locator('.lr-zd-summe:has-text("Zusammen")').waitFor();
+    await page.waitForTimeout(1700); assert.equal(await d.getAttribute('min'), '2026-12-02', 'verspätete ältere Antwort überschreibt nicht'); assert.equal(await d.getAttribute('max'), '2031-12-02'); await page.close(); }
+  { const srv = zdServer(ZD_ZIEL('im_plan', { stand_heute: true })); const f = (a, e, d) => { const r = srv(a, e, d); return a === 'schule_uebersicht' && r ? { ...r, lernende: r.lernende.map((l) => ({ ...l, ziel: ZD_ZIEL('im_plan') })) } : r; }; f.neueAktionen = true;
+    const { page, calls } = await setup(t, { anpassen: f }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-lehrer').waitFor();
+    const aendern = async (eintrag, kindId) => { const vor = calls.length; await page.evaluate(([e, k]) => { document.querySelector('.zd-test-pause')?.remove(); const f2 = lernPauseFormular({ kindId: k, eintrag: e, fertig: () => {} }); f2.classList.add('zd-test-pause'); document.querySelector('main').append(f2); }, [eintrag, kindId]);
+      await page.locator('.zd-test-pause').getByRole('button', { name: 'Ändern' }).click(); await page.waitForTimeout(600); return calls.slice(vor).filter((c) => c.aktion === 'schule_ziel_pflegen').map((c) => c.daten.lernender_id).sort(); };
+    const ids = (await aendern({ id: 5, von: '2026-12-10', bis: '2026-12-12', lernender_id: 1 }, null)); assert.deepEqual(ids, [1], 'Zuordnung bekannt: nur dieses Kind');
+    const alle = await aendern({ id: 6, von: '2026-12-10', bis: '2026-12-12' }, null); assert.ok(alle.length >= 2, 'Zuordnung unbekannt: alle sichtbaren Kinder mit Ziel ' + alle); await page.close(); }
 });

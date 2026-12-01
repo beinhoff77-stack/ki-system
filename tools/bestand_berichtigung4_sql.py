@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Einspiel-Paket für Bestands-Berichtigung 4 (13 berichtigte Themen-Aufgaben, inhalte/mathe-profi/bestand-berichtigung-4/vorschlag.json).
+
+Aufruf:  python3 -I tools/bestand_berichtigung4_sql.py [--ohne-kennnummern]        -> Übersicht (BB4-… -> endgültige Kennung, Platz, Vorrat alt = neu, Zählungen)
+         python3 -I tools/bestand_berichtigung4_sql.py --kennnummern-sql [--schreiben]
+                                                                                  -> kennnummern_lesen.sql nach stdout bzw. in den Ordner (nur SELECT; geht
+                                                                                     OHNE Kennnummern – sie wird ja gebraucht, um sie zu lesen)
+         python3 -I tools/bestand_berichtigung4_sql.py --sql [--probe]               -> Paket nach stdout (nur mit allen 13 Kennnummern)
+         python3 -I tools/bestand_berichtigung4_sql.py --pakete                      -> schreibt tools/tests/aus/bestand_berichtigung4_{probe,einspielen}.sql,
+                                                                                     abbildung.json und kennnummern_lesen.sql, druckt Größe/md5
+         python3 -I tools/bestand_berichtigung4_sql.py --pakete --pruefen            -> schreibt nichts; Rückgabe 1, wenn die Dateien nicht dem Stand entsprechen
+
+KENNNUMMERN ZUERST: Solange in inhalte/mathe-profi/bestand-berichtigung-4/kennnummern.json eine Kennnummer fehlt, bricht --sql/--pakete ab. Es gibt
+KEINE Paket-Dateien ohne Kennnummern (anders als BB3 Teil 1). Der Schalter --ohne-kennnummern gilt nur für die Übersicht und den Test (Paket im Speicher;
+das Einspiel-Paket verweigert dann die Arbeit, solange nicht bb4.ohne_kennnummern = 'ja' gesetzt ist). Ablauf: kennnummern_lesen.sql an der echten
+Datenbank, Nummern in kennnummern.json, bauen.py, dann --pakete.
+
+NICHT AUSFÜHREN ohne den ausdrücklichen Satz des Nutzers. Das Paket ändert nichts an App-Code, Kinder-Lernständen oder Quelldateien.
+Gleiches Verfahren wie Bestands-Berichtigung 3 (Teil 1): tools/bestand_berichtigung3_sql.py und tools/bestand_berichtigung1_sql.py werden NUR importiert (nicht
+geändert). Das Paket ist das BB3-Paket (B3.paket: Inhaltsprobe, Kennnummer-Probe, alle oder keins, Zählprüfungen, Vorbedingung VTEST-S, Vorgänger nicht in
+schule.aufgabe_vtest) mit dem Namen BB4. Hier kommt dazu:
+  * Kennungen und Plätze setzen die Vergabe von BB1, BB2 und BB3 fort (frei gegenüber Runden, BB1–BB3, vtest-Ordnern und allen „r“ der übrigen Pakete).
+  * Vorrat (Pool) der neuen Aufgabe = Vorrat der alten, je Paar geprüft (BB4-03 ist die einzige reguläre Test-Aufgabe ihrer Etappe: bleibt „test“).
+    Das Paket prüft zusätzlich (aus BB1), dass die Zahl freigegebener Aufgaben je Einheit/Lernkarte/Vorrat und die Lernkarten-Regeln gleich bleiben.
+  * BB4-10: neue Lösung ohne Toleranz (Wert gleich); die Erkennung der alten Aufgabe nutzt die alte Lösung (mit Toleranz), die neue wird mit ihrer Lösung geprüft.
+"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WURZEL / 'tools'))
+import bestand_berichtigung1_sql as B1  # noqa: E402
+import bestand_berichtigung3_sql as B3  # noqa: E402
+import regelbezug_sql as R  # noqa: E402
+
+BB = WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-4'
+AUS = WURZEL / 'tools/tests/aus'
+STAND = '2026-12-01'
+PRAEFIX_THEMEN = {'gleichungen.ungleichungen': 'A4', 'zahlen.intervalle': 'A4', 'funktionen.grundbegriffe': 'F1'}
+N_PAARE = 13
+FRUEHER = (B1.BB, B3.BB2, B3.BB)          # abbildung.json von BB1, BB2, BB3
+
+
+def md5(s):
+    return hashlib.md5(s.encode('utf-8')).hexdigest()
+
+
+def fremde_kennungen():
+    """Kennungen, die schon vergeben sind: Runden (Repo), BB1, BB2, BB3, vtest-Ordner."""
+    k = B3.fremde_kennungen()
+    k |= {a['kennung_neu'] for a in json.loads((B3.BB / 'abbildung.json').read_text(encoding='utf-8'))['aufgaben']}
+    return k
+
+
+def fremde_plaetze():
+    """(Einheit, Platz) von BB1–BB3 und Plätze („r“) aller übrigen Pakete in tools/tests/aus (ohne die eigenen)."""
+    ep = set()
+    for p in FRUEHER:
+        ep |= {(a['einheit_id'], a['platz_neu']) for a in json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))['aufgaben']}
+    nur_r = set()
+    for p in sorted(AUS.glob('*.sql')):
+        if p.name.startswith('bestand_berichtigung4_'): continue
+        nur_r |= {int(x) for x in re.findall(r'"r": (\d+)', p.read_text(encoding='utf-8'))}
+    return ep, nur_r
+
+
+def daten(ohne_kennnummern=False, live_ids=None):
+    """Paare wie B1.daten; Kennung/Platz im Anschluss an BB1–BB3; live = Gegenprobe; erwarteter Stand der alten Aufgabe.
+    live_ids (nur Test): {bb: id} ersetzt die Kennnummern aus vorschlag.json."""
+    alt_bb, alt_tp = B1.BB, dict(B1.THEMEN_PRAEFIX)
+    try:
+        B1.BB = BB
+        B1.THEMEN_PRAEFIX.update(PRAEFIX_THEMEN)
+        paare = B1.daten()
+    finally:
+        B1.BB = alt_bb
+        B1.THEMEN_PRAEFIX.clear(); B1.THEMEN_PRAEFIX.update(alt_tp)
+    assert len(paare) == N_PAARE, len(paare)
+    vs = {v['kennung']: v for v in json.loads((BB / 'vorschlag.json').read_text(encoding='utf-8'))['aufgaben']}
+    ab = [a for p in FRUEHER for a in json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))['aufgaben']]
+    plan = json.loads((WURZEL / 'inhalte/plan/rollend-einheiten.json').read_text(encoding='utf-8'))['einheiten']
+    belegt = fremde_kennungen()
+    nummer = {}
+    for k in belegt:
+        m = re.match(r'^([A-Z0-9]+)-V(\d+)$', k)
+        if m: nummer[m.group(1)] = max(nummer.get(m.group(1), 0), int(m.group(2)))
+    ep, nur_r = fremde_plaetze()
+    aus_, _ = R.eingespielt()
+    platz = {}
+    for a in ab: platz[a['einheit_id']] = max(platz.get(a['einheit_id'], 0), a['platz_neu'])
+    fehlt = []
+    for p in paare:
+        v = vs[p['bb']]
+        assert p['alt_kennung'] is None, (p['bb'], 'nur Themen-Aufgaben')
+        praefix = p['kennung'].split('-V')[0]
+        nummer[praefix] = nummer.get(praefix, 0) + 1
+        p['kennung'] = f'{praefix}-V{nummer[praefix]:03d}'
+        assert p['kennung'] not in belegt; belegt.add(p['kennung'])
+        e = p['e']
+        platz[e] = max(platz.get(e, 0), plan[p['thema']]['max_r'] + B1.BLOCK) + 1
+        while platz[e] in nur_r or (e, platz[e]) in ep or (e, platz[e]) in aus_: platz[e] += 1
+        p['nr'] = p['row']['r'] = platz[e]
+        live = dict(v['ersetzt']['live'])
+        if live_ids is not None: live['id'] = live_ids.get(p['bb'])
+        if live.get('id') is None:
+            fehlt.append(p['bb']); live.pop('id', None)
+        p['live'] = live
+        p['gruppe'] = v['gruppe']
+        arow = json.loads((WURZEL / p['datei']).read_text(encoding='utf-8'))['aufgaben'][p['alt_idx']]
+        p['soll_alt'] = {'tipp': arow.get('h'), 'loesungsweg': arow.get('w')}
+        p['fb_alt'] = []                                                   # Themen-Aufgaben: keine Fehlbilder geschrieben
+        assert live['einheit_id'] == e and live['stufe'] == p['s'] and live['pool'] == p['pool'] and live['antworttyp'] == p['y'], p['bb']
+        assert p['row']['p'] == p['pool'] == arow['p'] == v['pool_alt'] == v['pool_neu'], (p['bb'], 'Vorrat alt ≠ neu')
+        assert p['row'].get('t') == live.get('teilfaehigkeit'), (p['bb'], 'Teilfähigkeit neu ≠ alt')
+        assert p['ao'] == arow['o'], p['bb']
+    if fehlt and not ohne_kennnummern:
+        raise SystemExit(f'BB4: {len(fehlt)} von {len(paare)} Kennnummern fehlen ({", ".join(fehlt[:5])}{" …" if len(fehlt) > 5 else ""}). Erst mit '
+                         'inhalte/mathe-profi/bestand-berichtigung-4/kennnummern_lesen.sql an der echten Datenbank lesen, in kennnummern.json eintragen und '
+                         'bauen.py laufen lassen. (Die Lese-Datei schreibt: --kennnummern-sql --schreiben.)')
+    if not fehlt: assert len({p['live']['id'] for p in paare}) == len(paare), 'Kennnummer doppelt'
+    return paare
+
+
+def mit_kennnummern(paare):
+    return all('id' in p['live'] for p in paare)
+
+
+def abbildung(paare):
+    a = B1.abbildung(paare)
+    a.update(stand=STAND, paket='bestand-berichtigung-4',
+             hinweis=a['hinweis'].replace('BB1-', 'BB4-') + ' Kennung und Platz setzen die Vergabe von BB1, BB2 und BB3 fort. vorgaenger_id_live = vom '
+                     'Projektleiter an der echten Datenbank gelesene Kennnummer. vorrat = Vorrat der alten UND der neuen Aufgabe.')
+    for x, p in zip(a['aufgaben'], paare):
+        x['gruppe'] = p['gruppe']
+        x['vorgaenger_id_live'] = p['live'].get('id')
+        x['vorrat_alt'] = x['vorrat_neu'] = p['pool']
+        x['fehlbilder_alt'] = 0
+    return a
+
+
+def ersetze(t, alt, neu, anzahl=1):
+    assert t.count(alt) == anzahl, (alt[:80], t.count(alt))
+    return t.replace(alt, neu)
+
+
+def paket(paare, probe=False):
+    """Das BB3-Paket mit dem Namen BB4 (alle Prüfungen von BB3 Teil 1)."""
+    daten_text = json.dumps(paare, ensure_ascii=False, default=str).lower()
+    assert 'bb3' not in daten_text and '$bb4$' not in daten_text          # die Umbenennung trifft nur den Paket-Rahmen, nie Aufgabendaten
+    t = B3.paket(paare, probe)
+    # Alle Vorgänger sind Themen-Aufgaben (Platz unbekannt, ar = null): ohne Typangabe läse Postgres die Spalte ar als text (BB3 hatte Runden-Plätze)
+    t = ersetze(t, '$bbj$::jsonb, null, $bbj${"l": ', '$bbj$::jsonb, null::int, $bbj${"l": ', len(paare))
+    t = t.replace('bestand-berichtigung-3/', 'bestand-berichtigung-4/').replace('bestand_berichtigung3_sql.py', 'bestand_berichtigung4_sql.py')
+    t = t.replace('BB3', 'BB4').replace('bb3', 'bb4')                        # Paket-Rahmen: Meldungen, temporäre Tabellen, Schalter bb4.ohne_kennnummern
+    t = ersetze(t, '-- Bestands-Berichtigung 3, Teil 1 (', '-- Bestands-Berichtigung 4 (')
+    t = ersetze(t, 'statement_timeout 170 s (12 Einheiten,\n-- 60 Paare, Fingerabdruck über die ganzen Tabellen; der Live-Probelauf lief unter 120 s, 170 s lässt Reserve)',
+                f'statement_timeout 170 s (wie Bestands-Berichtigung 3:\n-- Fingerabdruck über die ganzen Tabellen; dort lief der Live-Probelauf mit 60 Paaren unter 120 s; hier {len(paare)} Paare)')
+    t = ersetze(t, 'Gleiches Verfahren wie Bestands-Berichtigung 1/2 (tools/bestand_berichtigung4_sql.py)',
+                'Gleiches Verfahren wie Bestands-Berichtigung 1 bis 3 (tools/bestand_berichtigung4_sql.py; Paket von tools/bestand_berichtigung3_sql.py übernommen)')
+    vor = ('-- VORRAT: Jede neue Aufgabe kommt in denselben Vorrat wie die alte (Pool alt = Pool neu, auch „test“); das Paket prüft, dass die Zahl freigegebener\n'
+           '-- Aufgaben je Einheit/Lernkarte/Vorrat gleich bleibt – die einzige reguläre Test-Aufgabe einer Etappe wird so durch ihre berichtigte Fassung ersetzt.\n'
+           '-- VORAUSSETZUNG:')
+    t = ersetze(t, '-- VORAUSSETZUNG:', vor)
+    assert 'BB3' not in t and 'bb3' not in t and 'BB1' not in t and 'bb1' not in t and t.count('$bb4$') == 2 and 'Teil 1' not in t
+    return t
+
+
+def kennnummern_sql(paare):
+    """Nur lesend: je Paar die über den Inhalt erkannte alte Aufgabe (Kennnummer), ob Tipp und Lösungsweg dem erwarteten Stand entsprechen, ob sie
+    Fehlbilder hat (erwartet keine), ihr Vorrat und ob sie in schule.aufgabe_vtest steht (erwartet nein, sonst bricht das Paket für dieses Paar ab)."""
+    werte = ',\n'.join(f"  ({B1.q(p['bb'])}, {p['e']}, {B1.q(p['pool'])}, {B1.q(p['l'])}, {B1.q(p['y'])}, {B1.j(p['af'])}, {B1.jn(p['aa'])}, {B1.j(p['ao'])}, "
+                       f"{B1.j(p['soll_alt'])})" for p in paare)
+    return f"""-- Bestands-Berichtigung 4: Kennnummern der {len(paare)} Vorgänger an der echten Datenbank LESEN (nur SELECT, schreibt nichts).
+-- Erzeugt mit tools/bestand_berichtigung4_sql.py --kennnummern-sql --schreiben. Ergebnis je Paar eine Zeile:
+--   treffer = Zahl der Aufgaben mit genau diesem Inhalt (Einheit, Vorrat, Lernkarte, Antworttyp, Frage-JSON, Antworten, Lösung) – erwartet 1;
+--   kennnummer = schule.aufgabe.id; freigegeben (erwartet true); tipp_gleich, weg_gleich, fehlbilder_gleich (= keine Fehlbilder; erwartet true);
+--   vorrat = Pool der alten Aufgabe (die neue kommt in denselben); in_aufgabe_vtest (erwartet false: steht die alte Aufgabe in schule.aufgabe_vtest,
+--   als aufgabe_id oder als ersetzt_test, bricht das Paket ab – betrifft möglich BB4-03, falls VTEST-W3 schon eingespielt ist);
+--   eintrag = Zeile für kennnummern.json.
+-- Nur Zeilen mit treffer = 1, freigegeben, allen drei Gleich-Spalten true und in_aufgabe_vtest false eintragen; sonst die Zeile an den Helfer geben.
+with p(bb, e, pool, l, y, af, aa, ao, soll) as (values
+{werte}
+), t as (
+  select p.bb, x.id, x.freigegeben, x.pool,
+         x.tipp is not distinct from p.soll->>'tipp' as tipp_gleich, x.loesungsweg is not distinct from p.soll->>'loesungsweg' as weg_gleich,
+         not exists (select 1 from schule.aufgabe_fehlbild f where f.aufgabe_id = x.id) as fehlbilder_gleich,
+         exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = x.id or k.ersetzt_test = x.id) as in_vtest
+    from p join schule.aufgabe x on x.einheit_id = p.e and x.pool is not distinct from p.pool and x.variante_gruppe is not distinct from p.l
+     and x.antworttyp is not distinct from p.y and x.frage is not distinct from p.af and x.antworten is not distinct from p.aa and x.loesung is not distinct from p.ao
+)
+select p.bb, count(t.id) as treffer, min(t.id) as kennnummer, bool_and(t.freigegeben) as freigegeben, bool_and(t.tipp_gleich) as tipp_gleich,
+       bool_and(t.weg_gleich) as weg_gleich, bool_and(t.fehlbilder_gleich) as fehlbilder_gleich, min(p.pool) as vorrat, bool_or(t.in_vtest) as in_aufgabe_vtest,
+       format('"%s": %s,', p.bb, coalesce(case when count(t.id) = 1 then min(t.id)::text end, 'null')) as eintrag
+  from p left join t on t.bb = p.bb group by p.bb order by p.bb collate "C";
+"""
+
+
+def nur_lesend(kn):
+    rumpf = re.sub(r'\$bbj\$.*?\$bbj\$', "''", kn.split('\nwith p(')[1], flags=re.S)
+    return not re.search(r'\b(insert|update|delete|drop|truncate|alter|create|grant|do|set_config)\b', rumpf, re.I) and rumpf.count(';') == 1
+
+
+def uebersicht(paare):
+    print(f'{len(paare)} Paare (alle Pflicht; Auftragspunkte ' + ', '.join(f'{g}: {sum(p["gruppe"] == g for p in paare)}' for g in '123456') +
+          f'); Regeln {sum(1 for p in paare if p["regel"])}, Fehlbilder {sum(len(p["fb"]) for p in paare)}, Einheiten {len({p["e"] for p in paare})}; '
+          f'Kennnummern {"eingetragen" if mit_kennnummern(paare) else "FEHLEN"}')
+    for p in paare:
+        print(f'{p["bb"]:7} -> {p["kennung"]:9} Einheit {p["e"]:>3} Platz {p["nr"]:>6}  Vorrat alt {p["pool"]:9} = neu {p["row"]["p"]:9} {p["l"]:12} '
+              f'{p["datei"].split("/")[-1][:-5]} [{p["alt_idx"]}]  live-id {p["live"].get("id")}')
+
+
+def pakete(paare):
+    return [('bestand_berichtigung4_probe.sql', paket(paare, True)), ('bestand_berichtigung4_einspielen.sql', paket(paare, False))]
+
+
+def main():
+    if '--kennnummern-sql' in sys.argv:
+        kn = kennnummern_sql(daten(ohne_kennnummern=True))
+        assert nur_lesend(kn), 'kennnummern_lesen.sql muss nur lesen'
+        if '--schreiben' in sys.argv:
+            (BB / 'kennnummern_lesen.sql').write_text(kn, encoding='utf-8')
+            print(f'| `{(BB / "kennnummern_lesen.sql").relative_to(WURZEL)}` | {len(kn.encode("utf-8"))} | `{md5(kn)}` |')
+        else:
+            print(kn, end='')
+        return
+    if '--sql' in sys.argv or '--pakete' in sys.argv:
+        paare = daten()                                   # bricht ab, solange eine Kennnummer fehlt
+        assert mit_kennnummern(paare)
+        if '--sql' in sys.argv:
+            print(paket(paare, '--probe' in sys.argv), end=''); return
+        out = pakete(paare)
+        abb = json.dumps(abbildung(paare), ensure_ascii=False, indent=1) + '\n'
+        kn = kennnummern_sql(paare)
+        assert nur_lesend(kn), 'kennnummern_lesen.sql muss nur lesen'
+        for n, t in out:
+            assert len(t.encode('utf-8')) < 1_500_000 and not re.search(r'^\s*\\', t, re.M) and not re.search(r'^\s*(begin|commit|rollback)\s*;', t, re.M | re.I), n
+            assert not re.search(r'^\s*(drop|delete|truncate)\s', t, re.M | re.I) and not re.search(r'\b(delete\s+from|drop\s+(table|function|trigger))\s+schule', t, re.I), n
+        dateien = [(AUS / n, t) for n, t in out] + [(BB / 'abbildung.json', abb), (BB / 'kennnummern_lesen.sql', kn)]
+        if '--pruefen' in sys.argv:
+            alt = [str(p.relative_to(WURZEL)) for p, t in dateien if not p.exists() or p.read_text(encoding='utf-8') != t]
+            if alt: print('nicht auf dem Stand:', ', '.join(alt), file=sys.stderr); sys.exit(1)
+            print('OK'); return
+        print('| Datei | Bytes | md5 |\n|---|---|---|')
+        for p, t in dateien:
+            p.write_text(t, encoding='utf-8')
+            print(f'| `{p.relative_to(WURZEL)}` | {len(t.encode("utf-8"))} | `{md5(t)}` |')
+        return
+    uebersicht(daten('--ohne-kennnummern' in sys.argv))
+
+
+if __name__ == '__main__':
+    main()

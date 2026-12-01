@@ -1,0 +1,18 @@
+{
+ "hinweis": "Kennnummern (schule.aufgabe.id) der 13 Vorgänger, an der echten Datenbank mit kennnummern_lesen.sql gelesen. NOCH NICHT EINGETRAGEN (null): erst eintragen, dann bauen.py und tools/bestand_berichtigung4_sql.py --pakete.",
+ "kennnummern": {
+  "BB4-01": null,
+  "BB4-02": null,
+  "BB4-03": null,
+  "BB4-04": null,
+  "BB4-05": null,
+  "BB4-06": null,
+  "BB4-07": null,
+  "BB4-08": null,
+  "BB4-09": null,
+  "BB4-10": null,
+  "BB4-11": null,
+  "BB4-12": null,
+  "BB4-13": null
+ }
+}

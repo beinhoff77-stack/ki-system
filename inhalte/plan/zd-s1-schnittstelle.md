@@ -128,7 +128,7 @@ schule_ziel_pflegen:  ['lernender_id'],
 
 **Vorschau beim Eingeben:**
 - Gleiche Eingabe-Prüfung (`schule.ziel_eingabe`) und gleiche Rechnung (`schule.ziel_rechnen_aus`) wie beim gespeicherten Ziel.
-- Der Test prüft: gleiche Eingabe → gleiches Ergebnis (bis auf `ziel_id`/`berechnet_am`), für neue Ziele und für Änderungen.
+- Der Test prüft: gleiche Eingabe → gleiches Ergebnis (bis auf `ziel_id`/`gerechnet_am`/`erreicht_gesichert`), für neue Ziele und für Änderungen.
 - Die App kann die Vorschau bei jeder Änderung im Formular abrufen und z. B. „nötig 1,4 Etappen je Lerntag, schafft gerade 1,1“ zeigen.
 
 **Eingaberegeln** (sonst lesbare Fehlermeldung):
@@ -167,7 +167,7 @@ schule_ziel_pflegen:  ['lernender_id'],
      "etappen_gelandet": 78, "etappen_ziel": 84, "etappen_fehlen": 6, "ohne_pflicht": false, "erfuellt": false},
     {"schulart": "rs_by", "klasse": 6, "soll_prozent": 50, "ist_prozent": 55, "etappen_fehlen": 0, "erfuellt": true, "…": "…"}],
   "bedingungen_erfuellt": 1, "bedingungen_gesamt": 4, "bedingungen_ohne_pflicht": 0, "alle_erfuellt": false,
-  "heute": "2026-12-01", "berechnet_am": "2026-12-01T09:14:03Z", "regel": "…",
+  "heute": "2026-12-01", "gerechnet_am": "2026-12-01T09:14:03Z", "stand_tag": "2026-12-01", "stand_heute": true, "regel": "…",
   "prognosen": { "lerntag": {"prognose_datum": "…", "tage_abstand": -4, "lage": "im_plan", "grund": null, "tempo": {"…": "…"}, "tage_ohne_pause_noetig": 33},
                  "woche":   {"prognose_datum": "…", "tage_abstand": 3, "lage": "im_plan", "grund": null, "tempo": {"…": "…"}, "tage_ohne_pause_noetig": 40} } }
 ```

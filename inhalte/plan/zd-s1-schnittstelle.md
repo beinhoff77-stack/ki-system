@@ -1,6 +1,6 @@
 # ZD-S1 „Zieldatum je Kind“ – Schnittstelle für die App
 
-Stand 01.12.2026, Fassung 3 (nach Gegenprüfung Werkstatt 1319) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
+Stand 01.12.2026, Fassung 3a (Fassung 3 nach Gegenprüfung Werkstatt 1319; 3a: ohne Trigger) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
 Pakete: `tools/tests/aus/zd_s1_probe.sql`, `tools/tests/aus/zd_s1_einspielen.sql` (= Migration), `zd_s1_md5_lesen.sql` (nur SELECT).
 Erzeuger: `tools/tests/zd_s1_einspielen.py` · Test: `tools/tests/zd_s1_test.py`.
 Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `schuljahr_stand` und `schuljahr_fluege_alle`, sonst Abbruch).
@@ -10,6 +10,14 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 - Ein Ziel hat ein Zieldatum und Bedingungen. Bedingung = Schulart, Klasse und Mindest-Prozent. Erfüllt sein müssen ALLE (UND).
 - Über der Landkarte und in der Lehrer-Übersicht steht ein voraussichtliches Fertig-Datum mit Lage. Es rechnet sich nach jeder Landung neu.
 - Nichts ist fest verdrahtet: keine Daten, Klassen oder Kinder im Code. Die App rechnet nichts selbst.
+
+## 0a. Änderung 3 → 3a (nur Server, für die App ohne Folgen)
+
+- Die Anweisungs-Trigger und die Tabelle `schule.ziel_lehrplan_stand` sind entfallen.
+- **Grund:** Die Inhalts- und Berichtigungspakete prüfen am Ende per xmin über alle schule-Tabellen, dass nur erwartete Zeilen geschrieben wurden (u. a. `tools/erklaerung_sql.py`, `tools/bestand_berichtigung*_sql.py`, `tools/vtest_sql.py`). `tools/vtest_sql.py` prüft außerdem eine feste Trigger-Liste auf einheit. Ein Trigger hätte in ihrer Transaktion geschrieben, und jedes dieser Pakete wäre abgebrochen.
+- **Jetzt:** Der Fingerabdruck liest die Inhaltstabellen geordnet über (Schlüssel, xmin). ZD-S1 schreibt nie in fremden Transaktionen und legt keinen Trigger an.
+- Fremde Pakete bleiben unverändert.
+- Feldnamen, Aktionen und Verhalten für die App sind gleich wie in Fassung 3.
 
 ## 0. Änderungen gegenüber Fassung 2 (für den App-Helfer)
 
@@ -213,8 +221,8 @@ schule_ziel_pflegen:  ['lernender_id'],
   - Tag, aktuelles Ziel (alle Felder), Pausen, Klasse/Schulart/Zweig/Zeitzone;
   - Karten (sitzt, sitzt_am, gesetzt, wdh_stufe, misch_ok_am, Landung); eine Antwort ohne Landung ändert ihn nicht;
   - Plan, Testsitzungen, Lernziel-Status, Zusatz, alle Lerntage (geordnete Liste), Mischkarten;
-  - **Version der Lehrplan-/Inhaltstabellen** (`schule.ziel_lehrplan_stand`): Anweisungs-Trigger auf einheit, thema, zuordnung, eintrag, quelle und block_thema erhöhen sie bei jeder Änderung.
-  - Begründung für die Version statt eines Hashes über die Zeilen: Ein Hash über 50 000 Zuordnungen kostet im Test etwa 70 ms; die Version kostet O(1).
+  - Lehrplan-/Inhaltstabellen einheit, thema, zuordnung, eintrag, quelle und block_thema: geordneter Hash über (Schlüssel, xmin) je Zeile. Jede Änderung, jedes Einfügen und Entfernen zählt; es wird kein Inhalt gehasht und nichts geschrieben.
+  - Kosten der Inhaltstabellen je 1 000 / 5 000 / 20 000 Zeilen: etwa 2 / 5 / 25 ms. Der Lehrplan hat nach den LZ-S-Messungen Zuordnungen im Bereich ~1 000.
 - **Nachbau** (170 erfundene Themen, Mittel aus 5; Rechner belastet):
 
   | Messung | Dauer |

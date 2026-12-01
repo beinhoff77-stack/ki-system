@@ -1021,58 +1021,49 @@
    "lernkarte": "verhaeltnis",
    "pool": "test",
    "typ": "transfer",
-   "form": "zwei_wege",
+   "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
-   "idee": "zwei_ansaetze_bedeutung_von_x",
+   "idee": "verhaeltnis_aus_aenderung_aufstellen",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "400 * 2 / 5",
-    "400 * 2 / 5 - 100",
-    "400 + 400 * 2 / 5"
+    "3 * (200 - 50)",
+    "200 - 50"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 1000,
-     "rechnung": "400 * 5 / 2",
+     "antwort": 600,
+     "rechnung": "3 * 200",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Außen- und Innenglieder vertauscht: x = 400 · 5 : 2"
+     "beschreibung": "die 50 g Mehl vergessen: 3z = 2 · (z + 100) gibt z = 200 und Mehl 3 · 200"
+    },
+    {
+     "luecke": 1,
+     "antwort": 500,
+     "rechnung": "450 + 50",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Mehl nach dem Dazugeben genannt: 450 + 50"
     },
     {
      "luecke": 2,
-     "antwort": 160,
-     "rechnung": "400 * 2 / 5",
+     "antwort": 200,
+     "rechnung": "200",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Beas Ansatz wie Alis gelöst, die 100 in der Klammer übersehen: x = 400 · 2 : 5"
+     "beschreibung": "die 50 g Mehl vergessen: 3z = 2 · (z + 100) gibt z = 200"
     },
     {
-     "luecke": 3,
-     "antwort": 660,
-     "rechnung": "400 + 100 + 160",
+     "luecke": 2,
+     "antwort": 250,
+     "rechnung": "150 + 100",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Alis x als Zucker gelesen, der noch dazukommt: 400 + 100 + 160"
-    },
-    {
-     "luecke": 3,
-     "antwort": 460,
-     "rechnung": "400 + 60",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Beas x als ganzen Zucker gelesen: 400 + 60"
-    },
-    {
-     "luecke": 3,
-     "antwort": 500,
-     "rechnung": "400 + 100",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur Mehl und Zucker in der Schüssel gezählt, ohne den Zucker, der dazukommt: 400 + 100"
+     "beschreibung": "den Zucker nach dem Dazugeben genannt: 150 + 100"
     }
    ],
    "regel": "rr.verhaeltnis",
@@ -1085,23 +1076,21 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker; es kommt nur noch Zucker dazu. Ali setzt an: 5 : 2 = 400 : x. Bea setzt an: 5 : 2 = 400 : (100 + x). Beide rechnen richtig weiter. Welche Zahl erhält jeder für x, und wie viel Gramm wiegen Mehl und Zucker zusammen, wenn der Teig fertig ist?",
-     "schablone": "Ali: x = □; Bea: x = □; fertiger Teig: □ g",
+     "text": "In einer Schüssel liegen Mehl und Zucker im Verhältnis 3 : 1. Man gibt 50 g Mehl und 100 g Zucker dazu. Danach stehen Mehl und Zucker im Verhältnis 2 : 1. Wie viel Gramm Mehl und wie viel Gramm Zucker lagen vorher in der Schüssel?",
+     "schablone": "Mehl vorher: □ g; Zucker vorher: □ g",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      160,
-      60,
-      560
+      450,
+      150
      ]
     },
     "c": [
-     "400 * 2 / 5",
-     "400 * 2 / 5 - 100",
-     "400 + 400 * 2 / 5"
+     "3 * (200 - 50)",
+     "200 - 50"
     ],
-    "w": "Ali: 5 · x = 2 · 400 = 800, also x = 160. Bei Ali ist x der ganze Zucker im fertigen Teig. Bea: 5 · (100 + x) = 800, also 100 + x = 160 und x = 60. Bei Bea ist x der Zucker, der noch dazukommt. Beide Ansätze sind richtig, ihr x bedeutet aber Verschiedenes. Im fertigen Teig sind 400 g Mehl und 160 g Zucker, zusammen 560 g. Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5."
+    "w": "Vorher sind es z g Zucker und 3 · z g Mehl (Verhältnis 3 : 1). Danach sind es 3z + 50 g Mehl und z + 100 g Zucker im Verhältnis 2 : 1: (3z + 50) : (z + 100) = 2 : 1. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · (3z + 50) = 2 · (z + 100), also 3z + 50 = 2z + 200 und z = 150. Vorher lagen 150 g Zucker und 450 g Mehl in der Schüssel. Probe: danach 500 g Mehl und 250 g Zucker, 500 : 250 = 2 : 1."
    }
   },
   {

@@ -160,3 +160,8 @@ IDEEN.update({
  38: 'Größter und kleinster Wert nach dem Auflösen der Minusklammer',
  98: 'Abschnittswert aus zwei beschrifteten Strichen, Bezugsstrich nicht der Anfang',
 })
+
+# Nachbesserung Welle 1, Runde 5 (Gegenprüfung 1307)
+IDEEN.update({
+ 98: 'Größten zulässigen Abschnitt aus Strich-Bedingungen bestimmen, dann vom Anfang zählen',
+})

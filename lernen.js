@@ -1264,7 +1264,10 @@ function lernMiniLinien(m, href, sj = null) {
   return el('div', { class: 'lr-mini3', role: 'list', 'aria-label': 'Mein Stand in drei Schularten' }, ...LERN_SYS.map((y) => {
     const kl = m.stufe(y.sa); const c = m.zahl(y.sa, kl); const inf = lernEtappenInfo(sj, y, kl);
     // eigene Linie mit Serverdaten: Etappen-% und Pflichtflüge laut Server; gewählte Stufe ≠ Hauptklasse → „eingestuft“; sonst „alle Flüge“ der Übersicht
-    const eingestuft = !!inf && !inf.haupt && (sj?.klassen || []).some((q) => q.haupt);
+    // N2 (Gegenprüfung 1303): „eingestuft“ aus der GEWÄHLTEN Stufe ableiten (nicht aus einem vorhandenen Klassen-Datensatz – der Server liefert nur Klassen im
+    // Umkreis der Hauptklasse): eigene Linie des Kindes, Hauptklasse bekannt, gewählte Klasse ≠ Hauptklasse → eingestuft, auch ohne Daten zu dieser Klasse.
+    const hauptK = Number((sj?.klassen || []).find((q) => q.haupt)?.klasse) || null, gewK = kl ? (y.sa === 'ib_myp' ? kl + 5 : kl) : null;
+    const eingestuft = sj?.schulart ? (sj.schulart === y.sa && !!hauptK && !!gewK && gewK !== hauptK) : (!!inf && !inf.haupt && !!hauptK);
     const fl = inf ? `${inf.flF}/${inf.flN} Pflichtflüge` : `${c.f}/${c.n} Flüge`;
     return el('a', { class: 'lr-mini' + (eingestuft ? ' lr-mini-eingestuft' : ''), role: 'listitem', href: href(y, kl || null), style: `--f:${y.farbe}`,
       'aria-label': `${kl || (kl === 0 && y.sa === 'ib_myp') ? lernSysVoll(y, kl) : y.name}${eingestuft ? ' (eingestuft)' : ''}: ${inf ? `${inf.pz === null ? 'keine Pflicht-Etappen' : inf.pz + ' Prozent der Etappen'}, ${inf.flF} von ${inf.flN} Pflichtflügen gelandet` : `${c.f} von ${c.n} Flügen gelandet`}` },
@@ -2400,13 +2403,17 @@ function lernSjKarte(d) {
     for (const [farbe, l] of [['#E6E1D4', u], ['#2E7D4F', (u * Math.min(100, p)) / 100]]) { const c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', d0 / 2); c.setAttribute('cy', d0 / 2); c.setAttribute('r', r);
       c.setAttribute('fill', 'none'); c.setAttribute('stroke', farbe); c.setAttribute('stroke-width', sw); c.setAttribute('stroke-dasharray', `${l} ${u}`); c.setAttribute('transform', `rotate(-90 ${d0 / 2} ${d0 / 2})`); s0.append(c); }
     return s0; };
-  const fertig = pz >= 100 || (Number(et.offen) === 0 && Number(et.gesamt) > 0);
+  // N3 (Gegenprüfung 1303): dieselbe Nennerprüfung wie in der Hauptzeile – ohne Pflicht-Etappen (etappen.gesamt 0) kein Prozent („–“, auch im Vorlesetext)
+  // und nie „geschafft“ (0/0 ist nicht geschafft)
+  const mitNenner = (x) => Number(x?.etappen?.gesamt) > 0; const pzVon = (x) => (mitNenner(x) && x.prozent !== null && x.prozent !== undefined ? Math.round(Number(x.prozent)) : null);
+  const geschafft = (x) => mitNenner(x) && (Number(x.prozent) >= 100 || Number(x.etappen?.offen) === 0);
+  const fertig = geschafft(h);
   const ziel = fertig ? null : lernSjZiel(Number(et.gesamt) || 0, Number(et.gelandet) || 0);
-  const balken = (x, text) => el('div', { class: 'lr-sj-nachbar' }, el('span', { class: 'lr-sj-nb-text' }, text),
-    el('span', { class: 'lr-balken lr-sj-balken', role: 'img', 'aria-label': `${Number(x.prozent) || 0} Prozent` }, el('span', { style: `width:${Math.min(100, Number(x.prozent) || 0)}%` })), el('b', {}, `${Number(x.prozent) || 0} %`));
+  const balken = (x, text) => { const p = pzVon(x); return el('div', { class: 'lr-sj-nachbar' }, el('span', { class: 'lr-sj-nb-text' }, text),
+    el('span', { class: 'lr-balken lr-sj-balken', role: 'img', 'aria-label': p === null ? 'keine Pflicht-Etappen' : `${p} Prozent` }, el('span', { style: `width:${Math.min(100, p || 0)}%` })), el('b', {}, lernPzText(p))); };
   return el('section', { class: 'lr-karte-box lr-sj-karte', 'aria-label': 'Mein Schuljahr' },
     el('p', { class: 'lr-ueber' }, `MEIN SCHULJAHR · ${String(LERN_SCHULART[sa] || sa).toUpperCase()}`),
-    vor ? balken(vor, Number(vor.prozent) >= 100 || Number(vor.etappen?.offen) === 0 ? `✓ ${klName(vor)} geschafft` : `${klName(vor)}: noch ${Number(vor.fluege?.offen) || 0} Flüge · ${Number(vor.etappen?.offen) || 0} Etappen`) : null,
+    vor ? balken(vor, geschafft(vor) ? `✓ ${klName(vor)} geschafft` : `${klName(vor)}: noch ${Number(vor.fluege?.offen) || 0} Flüge · ${Number(vor.etappen?.offen) || 0} Etappen`) : null,
     el('div', { class: 'lr-sj-haupt' }, el('span', { class: 'lr-sj-ring' }, ring(pz, true), el('b', {}, lernPzText(lernSjHaupt(d)?.pz ?? null))), // App-18: ohne Pflicht-Etappen „–“
       el('div', { class: 'lr-sj-text' }, el('b', { class: 'lr-sj-kl' }, fertig ? `${klName(h)} geschafft!` : klName(h)),
         el('p', {}, `Schon geschafft: ${Number(fl.fertig) || 0} von ${Number(fl.gesamt) || 0} Flügen · ${Number(et.gelandet) || 0} von ${Number(et.gesamt) || 0} Etappen`),
@@ -3461,7 +3468,7 @@ function lernZahlenstrahl(g, waehlbar, onWahl) {
 
 // ---------- Terme lesen (W150) ----------
 // Liest einen frei getippten Term und füllt damit die Vorlage der Aufgabe (z. B. „□x(□x + □)“) – die Datenbank prüft wie bisher die Zahlen.
-const lernTermNorm = (t) => String(t ?? '').replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/[·*⋅×]/g, '').replace(/\^2/g, '²').replace(/\^3/g, '³')
+const lernTermNorm = (t) => lernStrichMinus(String(t ?? '')).replace(/\s+/g, '').replace(/[·*⋅×]/g, '').replace(/\^2/g, '²').replace(/\^3/g, '³')
   .replace(/\+-|-\+/g, '-').replace(/--/g, '+').replace(/\.(?=\d)/g, ',');
 function lernMonoKey(v) {
   const m = [...v.matchAll(/([a-z])([²³]?)/g)];
@@ -3640,7 +3647,7 @@ function lernAufgabe(a, vorher, opts = {}) {
     const inp = el('input', { type: 'text', inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': 'Dein Term', class: 'lern-term',
       placeholder: 'Term eintippen', value: wert?.werte ? lernVorlageFuellen(vorlage, wert.werte) : '' });
     const lies = () => {
-      const r = inp.value.trim() ? lernTermWerte(vorlage, inp.value) : null;
+      const r = inp.value.trim() ? lernTermWerte(vorlage, lernStrichMinus(inp.value)) : null; // N4: alle Strich-Varianten vor dem Termlesen (interne Kopie; das Feld bleibt, wie getippt)
       wert = r?.werte ? { werte: r.werte } : null; fehler = r?.fehler ? lernTermFehler(r.fehler, vorlage) : null;
     };
     inp.addEventListener('input', lies);
@@ -3691,7 +3698,7 @@ function lernTastenfeld(t, pruefen) {
 // W150 Abflug: „Kurskorrektur“ – deine Zahl und die Zielzahl stellengerecht untereinander, Abweichungen markiert.
 function lernKurs(a, w) {
   if (a.antworttyp !== 'zahl' || a.loesung?.wert === undefined) return null;
-  const norm = (x) => String(x ?? '').replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.');
+  const norm = (x) => lernStrichMinus(String(x ?? '')).replace(/\s/g, '').replace(',', '.');
   const du = norm(w?.wert), ziel = norm(a.loesung.wert);
   if (!/^-?\d+(\.\d+)?$/.test(du) || !/^-?\d+(\.\d+)?$/.test(ziel) || du === ziel) return null;
   const teil = (x) => { const [g, n = ''] = x.replace('-', '').split('.'); return { neg: x.startsWith('-'), g, n }; };
@@ -5072,18 +5079,29 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
           if (dasWar) meldung.prepend(dasWar); // W176: nach der Mischkarte die Etappe nennen
           if (wdhFertigBox) { meldung.after(wdhFertigBox); wdhFertigBox.scrollIntoView?.({ block: 'nearest' }); wdhFertigBox.querySelector('a,button')?.focus({ preventScroll: true }); }
           if (nb && !a.misch) { // NB: eigene Lösung zählt (+1), Tipp/2. Versuch lässt die Folge stehen, Fehler → 0 („Kein Problem – neuer Anlauf.“)
-            if (typeof r.karte?.folge === 'number') nb.folge = r.karte.folge; else if (r.richtig && !hilfe && anlauf !== 2) nb.folge++; else if (!r.richtig) nb.folge = 0;
-            nbZeichnen();
-            if (!r.richtig) meldung.firstElementChild?.prepend(el('div', { class: 'lr-nb-rueck' }, el('b', {}, 'Kein Problem – neuer Anlauf.'), el('p', {}, `Noch ${nb.noetig} richtige in Folge, dann sitzt die Etappe wieder.`)));
             // App-17 (Gegenprüfung 1293/1): Abschluss nur, wenn der SERVER die Etappe als sitzend bestätigt (karte.sitzt dieser Etappe), nicht schon bei
-            // erfüllter Folge. Folge erfüllt, sitzt = false → Karte bleibt, keine Feier, keine Advent-Abfrage, kurzer Satz. Status fehlt → Stand neu laden.
+            // erfüllter Folge. Folge erfüllt, sitzt = false → Karte bleibt, keine Feier, keine Advent-Abfrage, kurzer Satz.
             const karteDieser = r.karte && (!r.karte.lernziel || r.karte.lernziel === nbE.lernziel) && (!r.karte.einheit_id || Number(r.karte.einheit_id) === Number(nbE.einheit_id)) ? r.karte : null;
             const sitztServer = typeof karteDieser?.sitzt === 'boolean' ? karteDieser.sitzt : null;
-            if (sitztServer === true) { nbFertig(); return; }
-            if (nb.folge >= nb.noetig) {
-              if (sitztServer === null) { lernVergessen(ctx.kind); render(); return; } // nicht raten: frischer Stand vom Server
-              nb.fastFertig = true; nbZeichnen();
-              meldung.firstElementChild?.append(el('p', { class: 'lr-nb-fast' }, el('b', {}, 'Fast geschafft – '), 'die Etappe sitzt noch nicht ganz. Übe weiter, dann klappt es.'));
+            if (!r.richtig) meldung.firstElementChild?.prepend(el('div', { class: 'lr-nb-rueck' }, el('b', {}, 'Kein Problem – neuer Anlauf.'), el('p', {}, `Noch ${nb.noetig} richtige in Folge, dann sitzt die Etappe wieder.`)));
+            const fastFertig = () => { if (nb.folge < nb.noetig) return; nb.fastFertig = true; nbZeichnen();
+              meldung.firstElementChild?.append(el('p', { class: 'lr-nb-fast' }, el('b', {}, 'Fast geschafft – '), 'die Etappe sitzt noch nicht ganz. Übe weiter, dann klappt es.')); };
+            if (sitztServer === null) {
+              // N5 (Gegenprüfung 1303): Status fehlt – bei JEDER Folge erst den Stand vom Server neu laden, nie lokal weiterzählen. Die Rückmeldung bleibt stehen;
+              // die Folge kommt aus schule_konto.nachbessern. Ist die Etappe dort nicht mehr (oder geht der Abruf schief): ganze Ansicht neu vom Server.
+              lernVergessen(ctx.kind);
+              lernCall('schule_konto', { lernender_id: ctx.kind }).catch(() => null).then((k) => {
+                if (!ctx.live()) return;
+                const x = Array.isArray(k?.nachbessern) ? k.nachbessern.find((y) => Number(y.einheit_id) === Number(nbE.einheit_id) && y.lernziel === nbE.lernziel) : null;
+                if (!x) { render(); return; }
+                if (ctx.konto) ctx.konto.nachbessern = k.nachbessern;
+                nb.folge = Math.max(0, Number(x.folge) || 0); nb.noetig = Number(x.folge_noetig) || nb.noetig; nbZeichnen(); fastFertig();
+              });
+            } else {
+              if (typeof karteDieser.folge === 'number') nb.folge = karteDieser.folge; else if (r.richtig && !hilfe && anlauf !== 2) nb.folge++; else if (!r.richtig) nb.folge = 0;
+              nbZeichnen();
+              if (sitztServer === true) { nbFertig(); return; }
+              fastFertig();
             }
           }
           if (r.abgelegt) lernAbgelegtZeigen(ctx.kindObj || { id: ctx.kind }, r.abgelegt); // WD-6 über eine Mischkarte
@@ -5554,7 +5572,7 @@ const LERN_MISCH_MUSTER = [
 ];
 const LERN_MISCH_FRAGE = LERN_MISCH_MUSTER.filter(([g]) => ['lage', 'position', 'kennung'].includes(g)); // Frage verweist auf Optionen („Antwort B“, „obige“, „die erste Antwort“)
 const lernMischText = (t) => String(t ?? '').replace(/[⟦⟧]/g, '').toLocaleLowerCase('de').replace(/\s+/g, ' ').trim();
-const lernMischZahl = (t) => { const m = String(t ?? '').trim().match(/^([−–-]?\d{1,3}(?:[\s  ]\d{3})*(?:,\d+)?|[−–-]?\d+(?:,\d+)?)\s*([^\d\s].*)?$/u);
+const lernMischZahl = (t) => { const m = lernStrichMinus(String(t ?? '')).trim().match(/^([−–-]?\d{1,3}(?:[\s  ]\d{3})*(?:,\d+)?|[−–-]?\d+(?:,\d+)?)\s*([^\d\s].*)?$/u);
   return m ? { v: Number(m[1].replace(/[\s  ]/g, '').replace(/[−–]/, '-').replace(',', '.')), e: (m[2] || '').trim() } : null; };
 const LERN_MISCH_ZAHLWORT = /^(beiden|zwei|drei|vier|fünf)$/;
 // Ist die Option eine Sammeloption? kurze Form mit Sammelwort vorne: allein, mit Bezugswort/Verb (LERN_MISCH_SAMMEL_ZWEIT), „beide/alle <Nomen>“,

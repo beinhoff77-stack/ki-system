@@ -1,0 +1,2449 @@
+{
+ "thema": "gleichungen.formeln",
+ "klasse": 8,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 234,
+ "aufgaben_abgedeckt": 266,
+ "eintraege": [
+  {
+   "schluessel": "T:gleichungen.formeln#0",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#1",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#2",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i",
+    "b"
+   ],
+   "kritisch": true,
+   "beleg": "Option (3) „20 : 4 = 5 ist größer als 0,2“ zeigt den Fehler ebenfalls (richtig wäre 5) – Soll nennt nur (4). Kind mit richtigem Denken wählt (3) und bekommt „falsch“. „Probe“ erst in Etappe 3.",
+   "vorschlag": "Optionen neu schreiben: (3) mit falschem Schluss wie in den Schwesteraufgaben („… also passt es“) oder streichen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#3",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#4",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#5",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Formel U = R · I steht nicht im Text; „Probe“ ist noch nicht eingeführt (erst Etappe 3, nur der Tipp erklärt sie). Ω, V, A ohne Erklärung. Soll (2).",
+   "vorschlag": "Erklärung ergänzen: Formel U = R · I in die Aufgabe schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#6",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#7",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "kritisch": false,
+   "beleg": "Formel mit 1/f, 1/g, 1/b als Umstellungsziel „1/b“; die Karte zeigt nur einfache Formeln. Soll (2).",
+   "vorschlag": "Erklärung ergänzen: 1/b wie eine einzelne Größe behandeln",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#8",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#9",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#10",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#11",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#12",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#13",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#14",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#15",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "korrektur",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Formel U = R · I steht nicht im Text; „Probe“ in dieser Etappe noch nicht eingeführt. Soll (1).",
+   "vorschlag": "Erklärung ergänzen: Formel U = R · I in die Aufgabe schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#16",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#17",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#18",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#19",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#20",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#21",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#22",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#23",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Dichte ρ und die Formel ρ = m : V stehen nicht im Text; nur die Einheit g/cm³ deutet es an. „Probe“ noch nicht eingeführt. Soll (2).",
+   "vorschlag": "Erklärung ergänzen: ρ = m : V in die Aufgabe schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#24",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#25",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#26",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#27",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Formel U = R · I steht nicht im Text; „Probe“ in dieser Etappe noch nicht eingeführt. Soll (4).",
+   "vorschlag": "Erklärung ergänzen: Formel U = R · I in die Aufgabe schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#28",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#29",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#30",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#31",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#32",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#33",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#34",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#35",
+   "geschwister": [
+    "T:gleichungen.formeln#47",
+    "T:gleichungen.formeln#48"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#36",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#37",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#38",
+   "geschwister": [
+    "T:gleichungen.formeln#54"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#39",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#40",
+   "geschwister": [
+    "T:gleichungen.formeln#46",
+    "T:gleichungen.formeln#49",
+    "T:gleichungen.formeln#51"
+   ],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#41",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#42",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#43",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#44",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#45",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#50",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#52",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#53",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#55",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#56",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#57",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#58",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#59",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#60",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#61",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#62",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#63",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "kritisch": false,
+   "beleg": "x auf beiden Seiten, Ausklammern und (c − a) als Divisor: nicht in den Karten der Etappe. Soll (1) x = b : (c − a).",
+   "vorschlag": "In Pool bonus verschieben oder Erklärung ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#64",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#65",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#66",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#67",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#68",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#69",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#70",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#71",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#72",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#73",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#74",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#75",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#76",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#77",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#78",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#79",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#80",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#81",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#82",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "g",
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp „Prüfe mit der Probe: 240 · 7,5 : 100 = ?“ nennt das Ergebnis p = 7,5 und damit die richtige Option (3). Soll: Ja; p = 7,5.",
+   "vorschlag": "Hinweis korrigieren: Tipp ohne die Zahl 7,5 formulieren",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#83",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#84",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#85",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#86",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#87",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#88",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#89",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#90",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#91",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#92",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#93",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#94",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#95",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#96",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#97",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#98",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#99",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#100",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#101",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#102",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#103",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#104",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#105",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#106",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#107",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#108",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#109",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#110",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#111",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#112",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp „Durch welche Zahl darf man nie teilen?“ verrät praktisch die richtige Option (1) m ≠ 0.",
+   "vorschlag": "Hinweis korrigieren: Tipp allgemeiner fassen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#113",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#114",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#115",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#116",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#117",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#118",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#119",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#120",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#121",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#122",
+   "geschwister": [
+    "T:gleichungen.formeln#130",
+    "T:gleichungen.formeln#137",
+    "T:gleichungen.formeln#138",
+    "T:gleichungen.formeln#140",
+    "T:gleichungen.formeln#141",
+    "T:gleichungen.formeln#144",
+    "T:gleichungen.formeln#147"
+   ],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#123",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#124",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#125",
+   "geschwister": [
+    "T:gleichungen.formeln#136"
+   ],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#126",
+   "geschwister": [
+    "T:gleichungen.formeln#135"
+   ],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#127",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#128",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#129",
+   "geschwister": [
+    "T:gleichungen.formeln#146"
+   ],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#131",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#132",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#133",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#134",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#139",
+   "geschwister": [
+    "T:gleichungen.formeln#143"
+   ],
+   "etappe": "einsetzen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#142",
+   "geschwister": [
+    "T:gleichungen.formeln#145"
+   ],
+   "etappe": "einsetzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#148",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#149",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#150",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#151",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "kritisch": false,
+   "beleg": "Gleichung C = 1,8 · C + 32 mit C auf beiden Seiten (Soll −40); die Etappe lehrt nur Umstellen und Einsetzen.",
+   "vorschlag": "In Pool bonus verschieben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#152",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#153",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#154",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#155",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Welche Dichte“ ohne die Formel ρ = m : V im Text (andere Aufgaben nennen sie in Klammern). Soll 7,8 g/cm³.",
+   "vorschlag": "Erklärung ergänzen: „(ρ = m : V)“ in die Aufgabe schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#156",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#157",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#158",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#159",
+   "geschwister": [
+    "T:gleichungen.formeln#189",
+    "T:gleichungen.formeln#192"
+   ],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#160",
+   "geschwister": [
+    "T:gleichungen.formeln#166",
+    "T:gleichungen.formeln#174"
+   ],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#161",
+   "geschwister": [
+    "T:gleichungen.formeln#165",
+    "T:gleichungen.formeln#177",
+    "T:gleichungen.formeln#195",
+    "T:gleichungen.formeln#197",
+    "T:gleichungen.formeln#210"
+   ],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#162",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#163",
+   "geschwister": [
+    "T:gleichungen.formeln#190",
+    "T:gleichungen.formeln#191",
+    "T:gleichungen.formeln#194",
+    "T:gleichungen.formeln#196",
+    "T:gleichungen.formeln#198"
+   ],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#164",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#167",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#168",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#169",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#170",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Trapezformel A = (a + c) · h : 2 steht nur im Tipp; die Karte der Etappe nennt nur die Dreiecksformel. Soll 8 cm.",
+   "vorschlag": "Erklärung ergänzen: Trapezformel als Satz vor die Frage",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#171",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Trapezformel steht nicht im Text; die Karte nennt nur die Dreiecksformel. Zusätzlich Ansatz c = 2a nötig. Soll 6 cm.",
+   "vorschlag": "Erklärung ergänzen: Trapezformel als Satz vor die Frage",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#172",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#173",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#175",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#176",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#178",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#179",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#180",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#181",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#182",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#183",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#184",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#185",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#186",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#187",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#188",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#193",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#199",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#200",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#201",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#202",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#203",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#204",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#205",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#206",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#207",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#208",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#209",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V001",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V002",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V003",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V004",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V005",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V006",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V007",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V008",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V009",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V010",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V011",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V012",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V013",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V014",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V015",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V016",
+   "geschwister": [],
+   "etappe": "zwei_schritte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V017",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V018",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V019",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V020",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V021",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V022",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V023",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V024",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V025",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V026",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V027",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V028",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V029",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V030",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V031",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V032",
+   "geschwister": [],
+   "etappe": "einsetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V033",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V034",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V035",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V036",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V037",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V038",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V039",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:RFO-V040",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-140",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-141",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-142",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-143",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-144",
+   "geschwister": [],
+   "etappe": "ein_schritt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-145",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-146",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-147",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-148",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-149",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-150",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-151",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-152",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-153",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1B-154",
+   "geschwister": [],
+   "etappe": "geometrie",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

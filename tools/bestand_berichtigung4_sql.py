@@ -43,7 +43,8 @@ BB = WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-4'
 AUS = WURZEL / 'tools/tests/aus'
 STAND = '2026-12-01'
 PRAEFIX_THEMEN = {'gleichungen.ungleichungen': 'A4', 'zahlen.intervalle': 'A4', 'funktionen.grundbegriffe': 'F1'}
-N_PAARE = 13
+N_PAARE = 11                               # Paare neu + sperren; dazu 2 nur-Sperren-Fälle (BB4-11, BB4-12; zweite Fassung nach der Blindlösung)
+N_SPERREN = 2
 FRUEHER = (B1.BB, B3.BB2, B3.BB)          # abbildung.json von BB1, BB2, BB3
 # Einzige Ausnahme von „kein Vorgänger in schule.aufgabe_vtest“ (Entscheidung des Nutzers 01.12.): VTEST-W3 ist live, VT1B-170 (aufgabe_id 52098) hat
 # ersetzt_test = Vorgänger von BB4-03 (16393). Das Paket hängt diesen einen Verweis auf die neue berichtigte Test-Aufgabe um; sonst bleibt aufgabe_vtest unverändert.
@@ -130,6 +131,119 @@ def daten(ohne_kennnummern=False, live_ids=None):
     return paare
 
 
+def sperren_daten(ohne_kennnummern=False, live_ids=None):
+    """Die nur-Sperren-Fälle (vorschlag.json, nur_sperren): Erkennung über den Inhalt, Gegenprobe, Kennnummer."""
+    vs = json.loads((BB / 'vorschlag.json').read_text(encoding='utf-8'))['nur_sperren']
+    assert len(vs) == N_SPERREN, len(vs)
+    out, fehlt = [], []
+    for v in vs:
+        er = v['ersetzt']
+        arow = json.loads((WURZEL / er['datei']).read_text(encoding='utf-8'))['aufgaben'][er['index_in_datei']]
+        assert arow['f'] == er['alte_frage_json'] and arow['o'] == er['alte_loesung'] and arow['p'] == v['pool'], v['kennung']
+        assert v['vorrat']['karte_vorher'] == v['vorrat']['karte_nachher'], (v['kennung'], 'Vorrat trägt das Sperren nicht')
+        live = dict(er['live'])
+        if live_ids is not None: live['id'] = live_ids.get(v['kennung'])
+        if live.get('id') is None: fehlt.append(v['kennung']); live.pop('id', None)
+        out.append(dict(bb=v['kennung'], e=er['einheit_id'], pool=v['pool'], l=v['lernkarte'], y=arow['y'], af=arow['f'], aa=arow.get('a'), ao=arow['o'],
+                        soll_alt=er['soll_alt'], live=live, thema=v['thema'], datei=er['datei'], alt_idx=er['index_in_datei'], vorrat=v['vorrat'], gruppe=v['gruppe']))
+    if fehlt and not ohne_kennnummern:
+        raise SystemExit(f'BB4: Kennnummern fehlen ({", ".join(fehlt)}) – erst eintragen.')
+    return out
+
+
+def sperren_sql(sp):
+    """Eigener Block VOR dem Paar-Block (gleiche Transaktion): nur SPERREN ohne Ersatz, mit Vorratsprüfung. Der Probelauf rollt ihn mit zurück
+    (der Paar-Block endet dort mit einer Ausnahme)."""
+    werte = ',\n'.join(f"    ({B1.q(x['bb'])}, {x['live'].get('id', 'null')}::bigint, {x['e']}, {B1.q(x['pool'])}, {B1.q(x['l'])}, {B1.q(x['y'])}, {B1.j(x['af'])}, "
+                        f"{B1.jn(x['aa'])}, {B1.j(x['ao'])}, {B1.j(x['soll_alt'])}, {B1.j({k: v for k, v in x['live'].items() if k != 'id'})})" for x in sp)
+    return f"""-- NUR SPERREN ohne Ersatz ({len(sp)} Aufgaben: {', '.join(x['bb'] for x in sp)}; Entscheidung nach der Blindlösung). Eigener Block vor dem Paar-Block, gleiche Transaktion.
+-- Je Aufgabe: Erkennung über den Inhalt (genau 1), Kennnummer gleich, Tipp/Lösungsweg wie erwartet, keine Fehlbilder, Gegenprobe Einheit/Stufe/Vorrat/Antworttyp/
+-- Teilfähigkeit, nicht in schule.aufgabe_vtest; offener Verweis (Mischkarte, laufende Testsitzung, falscher 1. Anlauf ohne Folgeversuch) = Abbruch (alle oder keins).
+-- VORRAT: Lernkarten-Regeln (karte_ziel, karte_typen_noetig, karte_schwer_noetig, karte_anwenden_noetig) vorher = nachher, Übungen je Etappe genau um 1 weniger;
+-- Einheitszeile nach dem Statuswechsel gleich; alle übrigen Zeilen von aufgabe, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest unverändert. Schon gesperrt = fertig.
+do $bb4s$
+declare z record; a schule.aufgabe; fehler text[] := '{{}}'; gef text[]; d text; cnt bigint; n_sp int := 0; n_fertig int := 0; kk record; wert text; trg text; fn text;
+  v_vor jsonb; v_nach jsonb; fp_vor text[]; fp_nach text[]; tr record;
+begin
+  create temp table bb4s_p on commit drop as select x.*, null::bigint alt_id, null::text zustand from (values
+{werte}
+  ) x(bb, kn, e, pool, l, y, af, aa, ao, soll, live);
+  for z in select * from bb4s_p order by bb collate "C" loop
+    select count(*), min(x.id) into cnt, d from schule.aufgabe x where x.einheit_id = z.e and x.pool is not distinct from z.pool and x.variante_gruppe is not distinct from z.l
+       and x.antworttyp is not distinct from z.y and x.frage is not distinct from z.af and x.antworten is not distinct from z.aa and x.loesung is not distinct from z.ao;
+    if cnt <> 1 then fehler := fehler || format('%s: alte Aufgabe %s-mal über den Inhalt gefunden (erwartet 1)', z.bb, cnt); continue; end if;
+    select * into a from schule.aufgabe where id = d::bigint;
+    if z.kn is not null and a.id <> z.kn then fehler := fehler || format('%s: über den Inhalt erkannt %s, Kennnummer %s', z.bb, a.id, z.kn); continue; end if;
+    d := concat_ws(', ', case when a.tipp is distinct from z.soll->>'tipp' then 'Tipp' end, case when a.loesungsweg is distinct from z.soll->>'loesungsweg' then 'Lösungsweg' end,
+      case when exists (select 1 from schule.aufgabe_fehlbild x where x.aufgabe_id = a.id) then 'Fehlbilder' end,
+      case when exists (select 1 from jsonb_each_text(z.live) g where (to_jsonb(a)->>g.key) is distinct from g.value) then 'Gegenprobe ' || z.live::text end,
+      case when exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id or k.ersetzt_test = a.id) then 'steht in schule.aufgabe_vtest' end,
+      case when (select status from schule.einheit where id = z.e) is distinct from 'freigegeben' then 'Einheit nicht freigegeben' end);
+    if d <> '' then fehler := fehler || format('%s: alte Aufgabe %s nicht im erwarteten Stand: %s', z.bb, a.id, d); continue; end if;
+    update bb4s_p set alt_id = a.id, zustand = case when a.freigegeben then 'neu' else 'fertig' end where bb = z.bb;
+  end loop;
+  if array_length(fehler, 1) > 0 then raise exception 'BB4 ABBRUCH (nur sperren), alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler, ' | '); end if;
+  select count(*) into n_fertig from bb4s_p where zustand = 'fertig';
+  perform 1 from schule.einheit where id in (select e from bb4s_p where zustand = 'neu') order by id for no key update;
+  for z in select * from bb4s_p where zustand = 'neu' order by bb collate "C" loop
+{B1.VERWEIS('z')}
+    if array_length(gef, 1) > 0 then fehler := fehler || format('%s (Aufgabe %s): %s', z.bb, z.alt_id, array_to_string(gef, ', ')); end if;
+  end loop;
+  if array_length(fehler, 1) > 0 then raise exception 'BB4 ABBRUCH (nur sperren), alles zurückgerollt: offener Verweis – alle oder keins. Lernpause abwarten. Betroffen: %', array_to_string(fehler, ' | '); end if;
+  create temp table bb4s_v on commit drop as select distinct e, l, pool, null::text karte_vor, null::text karte_nach, null::bigint frei_vor, null::bigint frei_nach,
+    (select count(*) from bb4s_p y where y.e = x.e and y.l = x.l and y.pool = x.pool and y.zustand = 'neu') n from bb4s_p x where zustand = 'neu';
+  for kk in select * from bb4s_v loop
+    wert := '';
+    foreach fn in array array['karte_ziel', 'karte_typen_noetig', 'karte_schwer_noetig', 'karte_anwenden_noetig'] loop
+      execute format('select coalesce(schule.%I($1, $2)::text, ''-'')', fn) into trg using kk.e, kk.l; wert := wert || fn || '=' || trg || ';';
+    end loop;
+    update bb4s_v set karte_vor = wert, frei_vor = (select count(*) from schule.aufgabe x where x.einheit_id = kk.e and x.pool = kk.pool and x.variante_gruppe = kk.l and x.freigegeben)
+     where e = kk.e and l = kk.l and pool = kk.pool;
+  end loop;
+  fp_vor := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x where x.id not in (select alt_id from bb4s_p)),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x),
+                  (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x)];
+  create temp table bb4s_a on commit drop as select x.id, to_jsonb(x) - 'freigegeben' vor from schule.aufgabe x where x.id in (select alt_id from bb4s_p where zustand = 'neu');
+  for tr in select distinct e from bb4s_p where zustand = 'neu' order by e loop
+    select to_jsonb(x) into v_vor from schule.einheit x where x.id = tr.e;
+    update schule.einheit set status = 'geprueft' where id = tr.e;
+    update schule.aufgabe set freigegeben = false where id in (select alt_id from bb4s_p where zustand = 'neu' and e = tr.e) and freigegeben;
+    get diagnostics cnt = row_count; n_sp := n_sp + cnt;
+    update schule.einheit set status = 'freigegeben' where id = tr.e;
+    select to_jsonb(x) into v_nach from schule.einheit x where x.id = tr.e;
+    if v_nach is distinct from v_vor then fehler := fehler || format('Einheit %s hat sich durch den Statuswechsel verändert', tr.e); end if;
+  end loop;
+  if n_sp <> (select count(*) from bb4s_p where zustand = 'neu') then fehler := fehler || format('%s statt %s Aufgaben gesperrt', n_sp, (select count(*) from bb4s_p where zustand = 'neu')); end if;
+  if exists (select 1 from bb4s_a x join schule.aufgabe y on y.id = x.id where y.freigegeben or to_jsonb(y) - 'freigegeben' is distinct from x.vor) then
+    fehler := fehler || 'eine zu sperrende Aufgabe ist nicht gesperrt oder hat sich in einer anderen Spalte verändert'::text; end if;
+  for kk in select * from bb4s_v loop
+    wert := '';
+    foreach fn in array array['karte_ziel', 'karte_typen_noetig', 'karte_schwer_noetig', 'karte_anwenden_noetig'] loop
+      execute format('select coalesce(schule.%I($1, $2)::text, ''-'')', fn) into trg using kk.e, kk.l; wert := wert || fn || '=' || trg || ';';
+    end loop;
+    update bb4s_v set karte_nach = wert, frei_nach = (select count(*) from schule.aufgabe x where x.einheit_id = kk.e and x.pool = kk.pool and x.variante_gruppe = kk.l and x.freigegeben)
+     where e = kk.e and l = kk.l and pool = kk.pool;
+  end loop;
+  if exists (select 1 from bb4s_v where karte_vor is distinct from karte_nach or frei_nach <> frei_vor - n) then
+    fehler := fehler || ('Vorrat trägt das Sperren nicht (Lernkarten-Regeln oder Zahl ändern sich anders als erwartet): ' || (select string_agg(format('Einheit %s/%s/%s: %s -> %s (freigegeben %s -> %s)',
+      e, l, pool, karte_vor, karte_nach, frei_vor, frei_nach), ' | ') from bb4s_v where karte_vor is distinct from karte_nach or frei_nach <> frei_vor - n)); end if;
+  fp_nach := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x where x.id not in (select alt_id from bb4s_p)),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x),
+                   (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x)];
+  if fp_vor is distinct from fp_nach then fehler := fehler || 'Fingerabdruck der übrigen Zeilen (aufgabe, einheit, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest) hat sich geändert'::text; end if;
+  if array_length(fehler, 1) > 0 then raise exception 'BB4 ABBRUCH (nur sperren), alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler, ' | '); end if;
+  create temp table bb4s_bericht on commit drop as select jsonb_build_object('gesperrt', n_sp, 'schon_gesperrt', n_fertig,
+    'ids', (select jsonb_object_agg(bb, alt_id order by bb) from bb4s_p), 'einheiten', (select coalesce(jsonb_agg(distinct e), '[]') from bb4s_p where zustand = 'neu'),
+    'vorrat', (select coalesce(jsonb_agg(jsonb_build_object('einheit', e, 'lernkarte', l, 'vorrat', pool, 'freigegeben_vorher', frei_vor, 'freigegeben_nachher', frei_nach,
+               'lernkarten_regeln', karte_nach) order by e, l), '[]') from bb4s_v)) sb;
+end $bb4s$;
+"""
+
+
 def mit_kennnummern(paare):
     return all('id' in p['live'] for p in paare)
 
@@ -152,8 +266,10 @@ def ersetze(t, alt, neu, anzahl=1):
     return t.replace(alt, neu)
 
 
-def paket(paare, probe=False):
-    """Das BB3-Paket mit dem Namen BB4 (alle Prüfungen von BB3 Teil 1)."""
+def paket(paare, probe=False, sp=None):
+    """Das BB3-Paket mit dem Namen BB4 (alle Prüfungen von BB3 Teil 1), davor der Block „nur sperren“ (sp = sperren_daten(); ohne Angabe: aus vorschlag.json
+    mit denselben Kennnummern wie die Paare)."""
+    if sp is None: sp = sperren_daten(ohne_kennnummern=not mit_kennnummern(paare))
     daten_text = json.dumps(paare, ensure_ascii=False, default=str).lower()
     assert 'bb3' not in daten_text and '$bb4$' not in daten_text          # die Umbenennung trifft nur den Paket-Rahmen, nie Aufgabendaten
     t = B3.paket(paare, probe)
@@ -171,6 +287,7 @@ def paket(paare, probe=False):
            '-- Aufgaben je Einheit/Lernkarte/Vorrat gleich bleibt – die einzige reguläre Test-Aufgabe einer Etappe wird so durch ihre berichtigte Fassung ersetzt.\n'
            '-- VORAUSSETZUNG:')
     t = ersetze(t, '-- VORAUSSETZUNG:', vor)
+    t = nur_sperren(t, sp)
     assert 'BB3' not in t and 'bb3' not in t and 'BB1' not in t and 'bb1' not in t and t.count('$bb4$') == 2 and 'Teil 1' not in t
     return t
 
@@ -228,12 +345,24 @@ def vtest_umhaengen(t):
     return t
 
 
-def kennnummern_sql(paare):
+def nur_sperren(t, sp):
+    """Block „nur sperren“ vor den Paar-Block; Schreibprüfung und Bericht des Paar-Blocks kennen die gesperrten Zeilen."""
+    t = ersetze(t, '\ndo $bb4$\n', '\n' + sperren_sql(sp) + 'do $bb4$\n')
+    t = ersetze(t, "erw := jsonb_build_object('aufgabe', n_neu_ges * 2,", "erw := jsonb_build_object('aufgabe', n_neu_ges * 2 + (select (x.sb->>'gesperrt')::int from bb4s_bericht x),")
+    t = ersetze(t, "'einheit', (select count(*) from bb4_e), 'aufgabe_vtest', n_vt);",
+                "'einheit', (select count(*) from (select id from bb4_e union select jsonb_array_elements_text(x.sb->'einheiten')::bigint from bb4s_bericht x) u), 'aufgabe_vtest', n_vt);")
+    t = ersetze(t, "    'vtest_umgehaengt', n_vt,", "    'nur_sperren', (select x.sb from bb4s_bericht x), 'vtest_umgehaengt', n_vt,")
+    t = ersetze(t, '-- VORRAT: Jede neue Aufgabe', f'-- NUR SPERREN (ohne Ersatz, eigener Block vor dem Paar-Block): {", ".join(x["bb"] for x in sp)}; Bericht unter „nur_sperren“.\n-- VORRAT: Jede neue Aufgabe')
+    return t
+
+
+def kennnummern_sql(paare, sp=None):
     """Nur lesend: je Paar die über den Inhalt erkannte alte Aufgabe (Kennnummer), ob Tipp und Lösungsweg dem erwarteten Stand entsprechen, ob sie
     Fehlbilder hat (erwartet keine), ihr Vorrat und ob sie in schule.aufgabe_vtest steht (erwartet nein, sonst bricht das Paket für dieses Paar ab)."""
+    if sp is None: sp = sperren_daten(ohne_kennnummern=True)
     werte = ',\n'.join(f"  ({B1.q(p['bb'])}, {p['e']}, {B1.q(p['pool'])}, {B1.q(p['l'])}, {B1.q(p['y'])}, {B1.j(p['af'])}, {B1.jn(p['aa'])}, {B1.j(p['ao'])}, "
-                       f"{B1.j(p['soll_alt'])})" for p in paare)
-    return f"""-- Bestands-Berichtigung 4: Kennnummern der {len(paare)} Vorgänger an der echten Datenbank LESEN (nur SELECT, schreibt nichts).
+                       f"{B1.j(p['soll_alt'])})" for p in sorted(paare + sp, key=lambda x: x['bb']))
+    return f"""-- Bestands-Berichtigung 4: Kennnummern der {len(paare) + len(sp)} Vorgänger ({len(paare)} Paare, {len(sp)} nur sperren: {', '.join(x['bb'] for x in sp)}) an der echten Datenbank LESEN (nur SELECT, schreibt nichts).
 -- Erzeugt mit tools/bestand_berichtigung4_sql.py --kennnummern-sql --schreiben. Ergebnis je Paar eine Zeile:
 --   treffer = Zahl der Aufgaben mit genau diesem Inhalt (Einheit, Vorrat, Lernkarte, Antworttyp, Frage-JSON, Antworten, Lösung) – erwartet 1;
 --   kennnummer = schule.aufgabe.id; freigegeben (erwartet true); tipp_gleich, weg_gleich, fehlbilder_gleich (= keine Fehlbilder; erwartet true);
@@ -267,6 +396,9 @@ def uebersicht(paare):
     print(f'{len(paare)} Paare (alle Pflicht; Auftragspunkte ' + ', '.join(f'{g}: {sum(p["gruppe"] == g for p in paare)}' for g in '123456') +
           f'); Regeln {sum(1 for p in paare if p["regel"])}, Fehlbilder {sum(len(p["fb"]) for p in paare)}, Einheiten {len({p["e"] for p in paare})}; '
           f'Kennnummern {"eingetragen" if mit_kennnummern(paare) else "FEHLEN"}')
+    for x in sperren_daten(ohne_kennnummern=True):
+        print(f'{x["bb"]:7} -> NUR SPERREN  Einheit {x["e"]:>3}  Vorrat {x["pool"]:9} {x["l"]:12} {x["datei"].split("/")[-1][:-5]} [{x["alt_idx"]}]  live-id {x["live"].get("id")}  '
+              f'Übungen {x["vorrat"]["uebung_vorher"]} -> {x["vorrat"]["uebung_nachher"]}')
     for p in paare:
         print(f'{p["bb"]:7} -> {p["kennung"]:9} Einheit {p["e"]:>3} Platz {p["nr"]:>6}  Vorrat alt {p["pool"]:9} = neu {p["row"]["p"]:9} {p["l"]:12} '
               f'{p["datei"].split("/")[-1][:-5]} [{p["alt_idx"]}]  live-id {p["live"].get("id")}')

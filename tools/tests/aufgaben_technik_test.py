@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Tests für tools/aufgaben_technik.py.  Aufruf: python3 -I tools/tests/aufgaben_technik_test.py
+  1. Jede Regel an gebauten Aufgaben: trifft den Mangel, trifft die saubere Fassung nicht.
+  2. Bekannte Fälle aus dem Bestand: gleichungen.ungleichungen [311] (T3), die acht Aufgaben „zwei wahre Optionen“ der Karte umdrehen (T2),
+     die Hinweise „Tippe den Term ein“ bei Term-Vorlagen (funktionen.linear) gelten als in der App unsichtbar.
+"""
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(WURZEL / 'tools'))
+import aufgaben_technik as T  # noqa: E402
+
+
+def zeile(a, schl='X'):
+    return {'schluessel': schl, '_a': a, 'quelle': 'thema', 'datei': '-', 'index': 0, 'thema': 't', 'lernziel': a.get('l', 'l')}
+
+
+def regeln(a):
+    tr, _ = T.pruefe([zeile(a)], mit_bestehenden=False)
+    return sorted(t['regel'] for t in tr)
+
+
+def test_regeln():
+    A = lambda opts, i, text='Was stimmt?', **x: {'y': 'auswahl', 'p': 'uebung', 'f': {'text': text}, 'a': opts, 'o': {'index': i}, **x}
+    assert regeln(A(['1', '2', '3'], 3)) == ['T1_INDEX']
+    assert regeln(A(['1', '2', '3'], 2)) == []
+    assert regeln(A(['−3', '-3', '4'], 2)) == ['T1_DOPPELT']
+    assert regeln(A(['1 000', '1000', '4'], 2)) == ['T1_DOPPELT']
+    assert regeln({'y': 'luecken', 'p': 'uebung', 'f': {'text': 't', 'schablone': 'x = □; y = □'}, 'o': {'werte': [1]}}) == ['T1_LUECKEN']
+    assert regeln({'y': 'markierung', 'p': 'uebung', 'f': {'text': 't', 'grafik': {'typ': 'zahlenstrahl', 'abschnitte': 4}}, 'o': {'index': 5}}) == ['T1_INDEX']
+    # T2: zwei wahre, keine wahre, Soll falsch, „falsch“-Frage, Rechnungs-Frage nicht entscheidbar
+    assert regeln(A(['12 > 6', '−12 < −6', '12 = 6'], 0, 'Es gilt −6 < −3. Multipliziere mit (−2). Was stimmt dann?')) == ['T2_AUSSAGEN']
+    assert regeln(A(['12 > 6', '−12 > −6', '12 = 6'], 0, 'Was stimmt dann?')) == []
+    assert regeln(A(['12 > 6', '−12 > −6', '12 = 6'], 1, 'Was stimmt dann?')) == ['T2_SOLL']
+    assert regeln(A(['12 < 6', '−12 > −6', '12 = 6'], 1, 'Welche Aussage ist wahr?')) == ['T2_AUSSAGEN']
+    assert regeln(A(['24 ist durch 6 teilbar', '25 ist durch 6 teilbar', '7 teilt 21', '9 ist eine Primzahl'], 1, 'Welche Aussage ist falsch?')) == ['T2_AUSSAGEN']
+    assert regeln(A(['24 ist durch 6 teilbar', '7 teilt 22', '9 ist keine Primzahl'], 1, 'Welche Aussage ist falsch?')) == []
+    assert regeln(A(['3 · 4 = 12', '2 · 6 = 12', '1 · 12 = 12'], 0, 'Welche Rechnung ist richtig?')) == []          # Rechnungs-Frage
+    assert regeln(A(['1/2 : 1/4 = 2', '3/4 − 1/2 = 1/4', '0,2 · 0,3 = 0,6'], 2, 'In welcher Rechnung steckt ein Fehler?')) == []
+    assert regeln(A(['1/2 : 1/4 = 1/8', '3/4 − 1/2 = 1/4', '0,2 · 0,3 = 0,6'], 2, 'In welcher Rechnung steckt ein Fehler?')) == ['T2_AUSSAGEN']
+    assert regeln(A(['x < 5', '3 < 5', '4 > 5'], 1, 'Was stimmt?')) == []                       # nicht verstanden -> nicht gemeldet
+    assert T.aussage('2³ · 5³ = 10⁶') is False and T.aussage('2³ · 5³ = 10³') is True and T.aussage('1 000 ≥ 999,5') is True
+    # T3
+    Z = lambda text, tol: {'y': 'zahl', 'p': 'uebung', 'f': {'text': text}, 'o': {'wert': 32.7, **({'toleranz': tol} if tol else {})}}
+    assert regeln(Z('Ein Aufzug trägt höchstens 400 kg. Runde ab.', 0.1)) == ['T3_TOLERANZ']
+    assert regeln(Z('Ein Aufzug trägt höchstens 400 kg.', None)) == []
+    assert regeln(Z('Runde auf eine Nachkommastelle.', 0.1)) == []
+    # T4
+    G = lambda text, **f: {'y': 'zahl', 'p': 'uebung', 'f': {'text': text, **f}, 'o': {'wert': 1}}
+    assert regeln(G('Die Tabelle zeigt die Preise. Was kostet ein Heft?')) == ['T4_VERWEIS']
+    assert regeln(G('Die Tabelle zeigt die Preise.', grafik={'typ': 'tabelle'})) == []
+    assert regeln(G('Zeichne eine Tabelle mit drei Zeilen. Wie viele Felder hat sie?')) == []
+    assert regeln(G('Liegt P(1 | 2) auf dem Graphen von f(x) = 2x?')) == []
+    assert regeln(G('Ein Graph zeigt die Temperatur.')) == ['T4_VERWEIS']
+    assert regeln(G('Die Abbildung mit M = (1 0; 0 1) bildet P ab.')) == []
+    # T5
+    L = lambda s, w: {'y': 'luecken', 'p': 'uebung', 'f': {'text': 't', 'schablone': s}, 'o': {'werte': w}}
+    assert regeln(L('x = □', [2.5])) == ['T5_GANZZAHL']
+    assert regeln(L('□x + □', [2, -1])) == []
+    assert regeln(L('□x² + □x + □', [1, 0, -4])) == []
+    assert regeln(L('x² + □x + □', [3, 2])) == ['T5_TERM']            # App liest drei Zahlen aus dem Term, Schablone hat zwei Lücken
+    assert regeln(L('□ cm bis □ cm', [4, 5])) == ['T5_TERM']          # App hält „cm“ für einen Term und kann die Eingabe nie lesen
+    assert regeln(L('(x + □)²', [3])) == ['T5_TERM']
+    assert regeln({'y': 'text', 'p': 'uebung', 'f': {'text': 't'}, 'o': {'text': 'A B'}}) == ['T5_TEXT']
+    assert regeln({'y': 'zahl', 'p': 'uebung', 'f': {'text': 't'}, 'o': {'wert': 0.33333}}) == ['T5_STELLEN']
+    # T6 mit Sichtbarkeit
+    tr, _ = T.pruefe([zeile({'y': 'zahl', 'p': 'uebung', 'f': {'text': 'Rechne 6 · 7.'}, 'o': {'wert': 42}, 'h': 'Das Ergebnis ist 42.'})], mit_bestehenden=False)
+    assert [(t['regel'], t['sichtbar']) for t in tr] == [('T6_TIPP_SOLL', 'nach Knopfdruck')]
+    tr, _ = T.pruefe([zeile(L('□x + □', [2, 1]) | {'f': {'text': 'Gib die Gleichung an.', 'schablone': '□x + □', 'hinweis': 'Tippe den Term ein, z. B. 2x + 1.'}})], mit_bestehenden=False)
+    assert [(t['regel'], t['sichtbar']) for t in tr] == [('T6_TIPP_SOLL', 'nein (App blendet aus)')]
+    assert T.hinweis_sichtbar({'y': 'luecken', 'f': {'schablone': 'x = □; y = □', 'hinweis': 'Je Feld eine Zahl.'}})
+    assert not T.hinweis_sichtbar({'y': 'luecken', 'f': {'schablone': 'S(□ | □)', 'hinweis': 'Tippe den ganzen Term ein.'}})
+    assert T.hinweis_sichtbar({'y': 'zahl', 'f': {'hinweis': 'In Euro.'}})
+    print('Regeln T1–T6 an gebauten Aufgaben: ok')
+
+
+def test_bestand():
+    import aufgaben_register as AR
+    z = AR.lade(mit_aufgabe=True)
+    tr, zaehl = T.pruefe(z, mit_bestehenden=False)
+    t3 = {t['schluessel'] for t in tr if t['regel'] == 'T3_TOLERANZ'}
+    assert 'T:gleichungen.ungleichungen#311' in t3, t3
+    t2 = {t['schluessel'] for t in tr if t['regel'] == 'T2_AUSSAGEN'}
+    for i in (48, 53, 61, 62, 64, 66):
+        assert f'T:gleichungen.ungleichungen#{i}' in t2, i
+    lin = [x for x in z if x['thema'] == 'funktionen.linear' and x['antwortform'] == 'luecken' and T.ist_term_vorlage(x['schablone'])]
+    assert lin and not any(T.hinweis_sichtbar(x['_a']) for x in lin)
+    print(f'Bestand: T3 trifft [311], T2 trifft die Karte umdrehen ({len(t2)} Treffer), {len(lin)} Term-Vorlagen in funktionen.linear ohne sichtbaren Hinweis')
+
+
+if __name__ == '__main__':
+    test_regeln()
+    test_bestand()
+    print('OK')

@@ -9419,12 +9419,14 @@ const ZD_ZIEL = (lage, mehr = {}) => {
     prognosen: { lerntag: { prognose_datum: p[0], tage_abstand: p[1], lage }, woche: { prognose_datum: p[0] ? '2027-02-15' : null, tage_abstand: 15, lage: 'hinterher' } }, ...mehr };
 };
 // Server mit ZD-S1 nachstellen: ziel in schule_konto und schule_uebersicht.lernende[]; ziel === undefined → Feld fehlt ganz (Server alt)
-const zdServer = (ziel, { vorschau = null, aktionenFehlen = false, pflege = undefined } = {}) => {
+const zdServer = (ziel, { vorschau = null, aktionenFehlen = false, pflege = undefined, grenzenAus = false } = {}) => {
   const rk = rkServer(); const aufrufe = [];
   const f = (a, e, d) => {
     if (a.startsWith('schule_ziel_')) { aufrufe.push({ a, d }); if (aktionenFehlen) return null; if (a === 'schule_ziel_vorschau') return { ok: true, vorschau: true, ziel: (typeof vorschau === 'function' ? vorschau(d) : vorschau) || ZD_ZIEL('hinterher') };
       if (a === 'schule_ziel_pflegen') return { ok: true, ziel: pflege === undefined ? ziel : pflege };
-      if (a === 'schule_ziel_lesen') return { ok: true, ziel, verlauf: [...(ziel ? [{ id: 12, titel: ziel.titel, status: ziel.status, zieldatum: ziel.zieldatum }] : []), { id: 7, titel: 'Klasse 4 fertig', status: 'erreicht', zieldatum: '2026-09-30', erreicht_am: '2026-09-20' }], pausen: [] };
+      if (grenzenAus && ['schule_ziel_vorschau', 'schule_ziel_lesen'].includes(a)) { const g = { heute: '2026-12-02', spaetestes_zieldatum: '2031-12-02' };
+        if (a === 'schule_ziel_vorschau') return { ok: true, vorschau: true, ...g, ziel: (typeof vorschau === 'function' ? vorschau(d) : vorschau) || ZD_ZIEL('hinterher') }; }
+      if (a === 'schule_ziel_lesen') return { ok: true, ...(grenzenAus ? { heute: '2026-12-02', spaetestes_zieldatum: '2031-12-02' } : {}), ziel, verlauf: [...(ziel ? [{ id: 12, titel: ziel.titel, status: ziel.status, zieldatum: ziel.zieldatum }] : []), { id: 7, titel: 'Klasse 4 fertig', status: 'erreicht', zieldatum: '2026-09-30', erreicht_am: '2026-09-20' }], pausen: [] };
       return { ok: true, ziel_id: 12, ziel }; }
     const r = rk.anpassen(a, e, d); if (ziel === undefined || !r) return r;
     if (a === 'schule_konto') { const z = ziel ? { ...ziel } : null; if (z) delete z.prognosen; return { ...r, ziel: z }; }
@@ -9570,7 +9572,7 @@ test('App-24 Lehrer: Hintergrund-Neuladen („lern-frisch“) schließt die offe
 // ---------- App-24 / Gegenprüfung 1322 und ZD-S1 Fassung 4 ----------
 test('1322/1: Vorschau und Speichern – Speichern gesperrt, bis die Vorschau zu genau diesen Werten da ist; jede Eingabe entwertet sofort; überholte langsame Antwort zählt nicht; Speichern schickt den geprüften Stand', async (t) => {
   const vor = (d) => ZD_ZIEL('im_plan', { offene_etappen: d.bedingungen.reduce((n, b) => n + Number(b.prozent), 0), heute: '2026-12-01' });
-  const srv = zdServer(ZD_ZIEL('hinterher', { heute: '2026-12-01' }), { vorschau: vor });
+  const srv = zdServer(ZD_ZIEL('hinterher', { heute: '2026-11-30' }), { vorschau: vor, grenzenAus: true }); // Fassung 5: Grenzen von oberster Ebene, nicht aus ziel.heute
   const { page } = await setup(t, { anpassen: srv, verzoegerungJe: (a, d) => (a === 'schule_ziel_vorschau' ? (d.bedingungen?.[1]?.prozent === 80 ? 1500 : 100) : 0) });
   await page.setViewportSize({ width: 400, height: 900 }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-lehrer').waitFor(); await page.waitForTimeout(300);
   await page.getByRole('button', { name: 'Ziel ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.waitFor();
@@ -9586,7 +9588,7 @@ test('1322/1: Vorschau und Speichern – Speichern gesperrt, bis die Vorschau zu
   await m.locator('.lr-zd-summe:has-text("Zusammen: 170")').waitFor();
   // Titel leeren → ausdrücklich '' mitsenden; Datumsgrenzen aus heute des Servers
   await m.getByLabel('Titel (frei)').fill(''); await m.locator('.lr-zd-summe:has-text("Zusammen: 170")').waitFor(); await page.waitForTimeout(200);
-  assert.equal(await m.locator('input[type="date"]').getAttribute('min'), '2026-12-01'); assert.equal(await m.locator('input[type="date"]').getAttribute('max'), '2031-12-01');
+  assert.equal(await m.locator('input[type="date"]').getAttribute('min'), '2026-12-02'); assert.equal(await m.locator('input[type="date"]').getAttribute('max'), '2031-12-02');
   await knopf.click();
   await m.waitFor({ state: 'detached' });
   const sp = srv.aufrufe.filter((x) => x.a === 'schule_ziel_setzen'); assert.equal(sp.length, 1); assert.equal(sp[0].d.titel, ''); assert.deepEqual(sp[0].d.bedingungen.map((b) => b.prozent), [100, 70]);

@@ -1,6 +1,6 @@
 # Release 0.99.0 – Zieldatum je Kind (App-24, vorbereitet auf `helfer-app-zd`, NICHT live)
 
-Grundlage: `helfer-app-098` (0.98.0 / `v193`, enthält App-20/22/23) mit `lernen-app` c1ef1fe6 (ZD-S1 Fassung 4, Serverteil nicht eingespielt). Live nur nach „Live“ des Nutzers.
+Grundlage: `helfer-app-098` (0.98.0 / `v193`, enthält App-20/22/23) mit `lernen-app` bca3d48a (ZD-S1 Fassung 5, Serverteil nicht eingespielt). Live nur nach „Live“ des Nutzers.
 
 ## Versionssprung 0.98.0 → 0.99.0, Cache `v193` → `v194`
 `index.html` 21 · `lernen/index.html` 6 · `app.js`, `lernen/schule.js` je 1 · `sw.js` `HUELLE` 24 + Cache-Name · `tests/lernen.test.cjs` 2 feste Versionsadressen.
@@ -18,3 +18,4 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 - **Lehrer-Karte „ZIEL“** (Rückmeldung des Nutzers): statt der kleinen Zeile oben eine normale Überblick-Karte am Ende der Kartenliste (Zieldatum, Titel, Lage, drei Werte, „Ziel ändern“; erreicht: Ablegen / Neues Ziel; ohne Ziel: Satz und „Ziel setzen“); die Maske klappt in der Karte auf.
 - **Gegenprüfung 1322:** (1) jede Eingabe entwertet die Vorschau sofort („wird berechnet …“), überholte Antworten zählen nicht, „Speichern“ ist gesperrt, bis die Vorschau zu genau den aktuellen Werten da ist, und schickt genau diesen Stand; (2) Titel wird immer mitgeschickt (geleert als ''), Datumsgrenzen nur aus `heute` der Server-Antwort (sonst keine); (3) Pflege nach Landung nur, wenn das Konto ein Feld `ziel` ≠ null hat; fehlgeschlagene Pflege einmal wiederholt, sonst beim nächsten Öffnen der Reisekarte nachgeholt.
 - **ZD-S1 Fassung 4:** Pflege beim Öffnen der Reisekarte nur bei `stand_heute` = false oder `wird_berechnet`, im Lehrer-Überblick bei `stand_heute` = false, nach Speichern/Löschen einer Pause für Kinder mit Ziel; `lage` `wird_berechnet` → schlichter Stempel „ZIEL <Datum>“ mit „Ziel wird berechnet …“, Karte/Block „wird berechnet …“, bis die Pflege antwortet. Ein neuerer gepflegter Stand desselben Ziels (gerechnet_am) gilt vor einem älteren aus dem Kurzspeicher.
+- **ZD-S1 Fassung 5:** Datumsgrenzen der Maske aus `heute` und `spaetestes_zieldatum` (oberste Ebene von `schule_ziel_lesen`/`_vorschau`); solange keine Antwort da ist, keine Grenzen.

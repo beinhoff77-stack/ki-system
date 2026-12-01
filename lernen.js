@@ -8331,9 +8331,10 @@ const LERN_ZD_STATUS = { aktiv: 'aktiv', erreicht: 'erreicht', abgeloest: 'abgel
 function lernZdMaske(k, z, { fertig, abbrechen }) {
   const aendern = z && z.status === 'aktiv'; // erreichtes Ziel: nur ablösen bzw. neues setzen
   // Gegenprüfung 1322/2: Grenzen nur aus dem Ortsdatum des Kindes (Feld heute der Server-Antwort), nie aus dem Gerätedatum; ohne heute keine Grenzen (Server meldet)
-  const grenzen = (h) => { const m = String(h || '').match(/^(\d{4})(-\d{2}-\d{2})$/); if (!m) return; datum.min = h; datum.max = `${Number(m[1]) + 5}${m[2]}`; };
+  // Fassung 5: heute und spaetestes_zieldatum auf oberster Ebene von schule_ziel_lesen/-vorschau (dieselben Grenzen, die der Server beim Speichern prüft); vorher keine Grenzen
+  const grenzen = (r) => { const iso = (x) => /^\d{4}-\d{2}-\d{2}$/.test(String(x || '')); if (iso(r?.heute)) datum.min = r.heute; if (iso(r?.spaetestes_zieldatum)) datum.max = r.spaetestes_zieldatum; };
   const datum = el('input', { type: 'date', lang: 'de', value: z?.zieldatum || '', 'aria-label': 'Zieldatum', required: true });
-  grenzen(z?.heute); // Anzeige folgt der Browser-Sprache; alle Texte der App sind TT.MM.JJJJ
+  // Anzeige folgt der Browser-Sprache; alle Texte der App sind TT.MM.JJJJ
   const titel = el('input', { type: 'text', maxlength: 80, value: aendern ? z?.titel || '' : '', placeholder: 'z. B. Klasse 8 fertig', 'aria-label': 'Titel (frei)' });
   const lw = el('select', { 'aria-label': 'Lerntage je Woche' }, ...[1, 2, 3, 4, 5, 6, 7].map((n) => el('option', { value: n, selected: Number(z?.kalender?.lerntage_woche || 5) === n }, String(n))));
   const art = el('select', { 'aria-label': 'Tempo-Art' }, el('option', { value: 'woche', selected: (z?.tempo_art || 'woche') === 'woche' }, 'je Woche (ausgefallene Tage zählen mit)'), el('option', { value: 'lerntag', selected: z?.tempo_art === 'lerntag' }, 'je Lerntag (letzte Lerntage)')); // Fassung 2: Standard woche
@@ -8374,7 +8375,7 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
     clearTimeout(uhr); const e0 = entwerten(); angefragt = k0; if (!e0.zieldatum || !e0.bedingungen.length) { angefragt = null; return; } const meine = nr; uhr = setTimeout(async () => {
     if (meine !== nr) return; const e = lesen(); const schl = JSON.stringify(e);
     try { const r = await lernCall('schule_ziel_vorschau', e); if (meine !== nr || JSON.stringify(lesen()) !== schl) return; const v = r?.ziel; if (!v) { lernErsetze(vor, el('p', { class: 'small muted' }, 'Keine Vorschau.')); return; }
-      grenzen(v.heute); geprueft = schl; angefragt = null; speichern.disabled = false;
+      grenzen(r); geprueft = schl; angefragt = null; speichern.disabled = false;
       summe.textContent = v.offene_etappen !== undefined && v.offene_etappen !== null ? `Zusammen: ${v.offene_etappen} ${Number(v.offene_etappen) === 1 ? 'Etappe' : 'Etappen'} offen` : '';
       for (const row of zeilen.children) { const b = row.lesen(); row.erfuellt(!!(v.bedingungen || []).find((x) => x.schulart === b.schulart && Number(x.klasse) === b.klasse)?.erfuellt); }
       const n = lernZdZahl(v.noetig_je_lerntag), t = lernZdZahl(v.tempo?.etappen_je_lerntag);
@@ -8402,7 +8403,7 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
   maske.addEventListener('input', vorschau); maske.addEventListener('change', vorschau);
   vorschau();
   // Verlauf (schule_ziel_lesen): abgelegte und erreichte Ziele klein und aufklappbar; ohne Aktion bzw. ohne Einträge nichts
-  lernCall('schule_ziel_lesen', { lernender_id: k.id }).then((r) => {
+  lernCall('schule_ziel_lesen', { lernender_id: k.id }).then((r) => { grenzen(r);
     const alte = (r?.verlauf || []).filter((x) => x.status !== 'aktiv' && (x.ziel_id ?? x.id) !== z?.ziel_id); if (!alte.length) return;
     lernErsetze(verlauf, el('details', { class: 'lr-zd-verlauf' }, el('summary', {}, `Frühere Ziele (${alte.length})`),
       el('ul', { class: 'small' }, ...alte.map((x) => el('li', {}, [x.titel || 'Ziel', `Zieldatum ${lernZdLang(x.zieldatum)}`, LERN_ZD_STATUS[x.status] || x.status,

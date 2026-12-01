@@ -172,6 +172,13 @@ def teil2(paare):
             assert pg.sql(f"\\pset tuples_only on\nselect (schule.antwort_bewerten({x}, jsonb_build_object('wert', '{w}')))->>'richtig';").strip() == 'true', p['bb']
             for f in p['fb']:
                 assert pg.sql(f"\\pset tuples_only on\nselect (schule.antwort_bewerten({x}, jsonb_build_object('wert', '{f['wert'].replace('.', ',')}')))->>'richtig';").strip() == 'false'
+        # BBT1-04 ohne Toleranz (Gegenprüfung 1313): nur 8,9 richtig; 8,8 und 9,0 falsch und als Fehlbild erkannt
+        p4 = next(p for p in paare if p['bb'] == 'BBT1-04')
+        assert 'toleranz' not in p4['row']['o'] and {'8.8', '9.0', '9'} & {f['wert'] for f in p4['fb']}
+        x4 = f"(select x from schule.aufgabe x where einheit_id = 29 and reihenfolge = {p4['nr']})"
+        for eingabe, soll_r in (('8,9', 'true'), ('8,8', 'false'), ('9,0', 'false'), ('9', 'false'), ('8,85', 'false')):
+            r_ = pg.sql(f"\\pset tuples_only on\nselect (schule.antwort_bewerten({x4}, jsonb_build_object('wert', '{eingabe}')))->>'richtig';").strip()
+            assert r_ == soll_r, ('BBT1-04', eingabe, r_)
         vt = json.loads(pg.sql(VT_ZEILE).strip())
         assert vt['ersetzt_test'] == n01 and vt['aufgabe_id'] == 52098, vt
         assert T4.flugtest_umdrehen(pg, 0) == [n01] and T4.flugtest_umdrehen(pg, 1) == [B.VT['aufgabe_id']], 'Flugtest nachher'

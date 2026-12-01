@@ -212,6 +212,20 @@
      "aufgaben": 4,
      "anteil": "4/4"
     },
+    "verketten": {
+     "regel": "id.geometrie.deckungsgleich",
+     "weitere": [],
+     "quelle": "redaktion",
+     "begruendung": "Verkettete Verschiebungen sind wieder eine Verschiebung (Deckungsabbildung), wie die übrigen Verschiebungs-Karten des Themas (verschiebung, gegenvektor)."
+    },
+    "mittelpunkt": {
+     "regel": "id.geometrie.abstand",
+     "weitere": [
+      "id.geometrie.deckungsgleich"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Der Mittelpunkt ist der Punkt der Strecke, der von beiden Endpunkten gleich weit entfernt ist; die Idee „Gleicher Abstand“ nennt dazu das Fehlbild „halbe Länge statt Mitte“. Berechnet wird mit Vektoren der Verschiebung."
+    },
     "vektor_drehen": {
      "regel": "id.geometrie.deckungsgleich",
      "weitere": [],
@@ -1832,6 +1846,11 @@
      "quelle": "aufgaben",
      "aufgaben": 5,
      "anteil": "5/5"
+    },
+    "seite_winkel": {
+     "regel": "id.geometrie.deckungsgleich",
+     "weitere": [],
+     "quelle": "thema"
     },
     "planfigur": {
      "regel": "id.geometrie.deckungsgleich",

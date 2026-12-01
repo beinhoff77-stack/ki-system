@@ -1,0 +1,2199 @@
+{
+ "stand": "2026-12-02",
+ "auftrag": "schreiber-kl7-luecken",
+ "hinweis": "Typische falsche Antworten der neuen Aufgaben (Lernkarten verketten, mittelpunkt in abbildungen.kongruenz; seite_winkel in geometrie.konstruktion). Erzeugt von inhalte/generatoren/_luecken_kl7_rs.py, nicht von Hand ändern. Schlüssel wie im Aufgaben-Register (T:<thema>#<Index in aufgaben>). zahl/luecken: antwort und Rechnung c (beim Bauen nachgerechnet); luecken: Nummer der Lücke (nur die erste falsche Lücke ist erkennbar); auswahl: index der falschen Option. fehlbild = Kennung aus inhalte/mathe-profi/regeln-uebersicht/kennungen.json nur, wenn der Katalog genau diesen Fehler beschreibt, sonst null. In die Datenbank kommen sie erst über einen eigenen Schritt (tools/regelbezug_sql.py liest nur rollend-Runden).",
+ "aufgaben": [
+  {
+   "schluessel": "T:abbildungen.kongruenz#405",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "luecken",
+   "frage": "Berechne v + w für v = (3 | −5) und w = (−1 | 2).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "c": "3 + 2",
+     "beschreibung": "über Kreuz addiert (erste Zahl von v mit zweiter Zahl von w)",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "c": "3 - (-1)",
+     "beschreibung": "subtrahiert statt addiert (v − w)",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#406",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Die Zeichnung zeigt eine Pfeilkette: erst v, dann w. Welcher Vektor ersetzt beide Verschiebungen?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(6 | −2)",
+     "beschreibung": "v − w gerechnet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "(7 | −1)",
+     "beschreibung": "über Kreuz addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "(−2 | 3)",
+     "beschreibung": "nur den zweiten Pfeil abgelesen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#407",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "luecken",
+   "frage": "Ein Punkt wird erst mit v = (−4 | 1) und danach mit w = (6 | 3) verschoben. Mit welchem einzelnen Vektor geht das in einem Schritt?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 10,
+     "c": "6 - (-4)",
+     "beschreibung": "w − v gerechnet",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -1,
+     "c": "(-4) + 3",
+     "beschreibung": "über Kreuz addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#408",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Welche Rechnung beschreibt: erst mit v = (2 | 5) verschieben, dann mit w = (−3 | 1)?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "(2 + 5 | −3 + 1)",
+     "beschreibung": "die Zahlen innerhalb eines Vektors addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "(2 − (−3) | 5 − 1)",
+     "beschreibung": "subtrahiert statt addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "(2 · (−3) | 5 · 1)",
+     "beschreibung": "multipliziert statt addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#409",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "luecken",
+   "frage": "Ein Punkt wird erst mit v = (5 | −2) und dann mit einem Vektor w verschoben. Insgesamt ist er um (1 | 4) gewandert. Berechne w.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "c": "1 + 5",
+     "beschreibung": "v zum Gesamtvektor addiert statt abgezogen",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "c": "5 - 1",
+     "beschreibung": "falsch herum abgezogen (v − Gesamtvektor)",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#410",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "luecken",
+   "frage": "Ein Schiff fährt erst 7 km nach Osten und 2 km nach Süden, danach 3 km nach Westen und 6 km nach Norden. Schreibe Vektoren als (nach Osten | nach Norden) in km; Westen und Süden sind negativ. Mit welchem Vektor wäre es direkt zum Ziel gefahren?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 10,
+     "c": "7 + 3",
+     "beschreibung": "Vorzeichen weggelassen: Westen nicht negativ geschrieben",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "c": "7 + (-2)",
+     "beschreibung": "die beiden Zahlen der ersten Fahrt addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#411",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "luecken",
+   "frage": "P(−2 | 3) wird erst mit v = (4 | −6) und danach mit w = (−1 | 5) verschoben. Wo liegt der Bildpunkt P″?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "c": "(-2) + 4",
+     "beschreibung": "nur mit v verschoben, w vergessen",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "c": "4 + (-1)",
+     "beschreibung": "nur v + w berechnet, den Startpunkt vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#412",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "luecken",
+   "frage": "Lies die Vektoren v und w aus der Zeichnung ab und gib v + w an.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "c": "3 + 5",
+     "beschreibung": "über Kreuz addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#413",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "luecken",
+   "frage": "Für zwei Vektoren gilt v + w = (−3 | 8). Es ist w = (2 | 5). Gib v an.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -1,
+     "c": "(-3) + 2",
+     "beschreibung": "addiert statt abgezogen",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "c": "2 - (-3)",
+     "beschreibung": "falsch herum abgezogen (w − Summe)",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#414",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "luecken",
+   "frage": "Berechne u + v + w für u = (2 | −1), v = (−5 | 4) und w = (6 | 3).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 13,
+     "c": "2 + 5 + 6",
+     "beschreibung": "das Minus bei −5 übersehen",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -3,
+     "c": "2 + (-5)",
+     "beschreibung": "den dritten Vektor vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#415",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind rechnet: (4 | −2) + (−1 | 5) = (4 + 5 | −2 + (−1)) = (9 | −3). Was stimmt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig: Man addiert die Zahlen über Kreuz.",
+     "beschreibung": "Fehler nicht erkannt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Falsch: Man muss abziehen. Richtig ist (5 | −7).",
+     "beschreibung": "Addition mit Subtraktion verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch: Richtig ist (9 | 3), nur ein Vorzeichen stimmt nicht.",
+     "beschreibung": "Kreuzrechnung beibehalten, nur Vorzeichen geändert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#416",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "antwortform": "luecken",
+   "frage": "Ein Punkt P wird erst mit v = (3 | −4) und dann mit w = (−6 | 1) verschoben. Er landet bei P″(2 | 5). Wo lag P?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -1,
+     "c": "2 + 3 + (-6)",
+     "beschreibung": "die Vektoren noch einmal addiert statt abgezogen",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "c": "5 - (-4)",
+     "beschreibung": "nur v rückgängig gemacht, w vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#417",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Stimmt: Erst mit v und dann mit w verschieben führt immer zum selben Punkt wie erst mit w und dann mit v?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nein: Die Reihenfolge ändert immer den Endpunkt.",
+     "beschreibung": "Reihenfolge für wichtig gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nur, wenn v und w gleich lang sind.",
+     "beschreibung": "unnötige Bedingung",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Nur, wenn beide Vektoren nach rechts zeigen.",
+     "beschreibung": "unnötige Bedingung",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#418",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "luecken",
+   "frage": "ABCD ist ein Parallelogramm. Der Vektor von A nach B ist (5 | 1), der Vektor von A nach D ist (2 | 4). Welcher Vektor führt von A nach C?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "c": "5 - 2",
+     "beschreibung": "AB − AD gerechnet (das ist der Vektor von D nach B)",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#419",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "transfer",
+   "antwortform": "luecken",
+   "frage": "Eine Drohne soll von S(1 | 2) nach Z(9 | −3). Sie fliegt erst mit v = (4 | 3) und dann mit w = (−2 | −1). Mit welchem dritten Vektor kommt sie genau ans Ziel?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "c": "9 - 1",
+     "beschreibung": "nur Z − S, die schon geflogenen Vektoren vergessen",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 7,
+     "c": "9 - 4 - (-2)",
+     "beschreibung": "den Startpunkt S vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#420",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "auswahl",
+   "frage": "A, B, C und D sind vier Punkte. Man verschiebt erst mit dem Vektor von A nach B, dann mit dem von B nach C und dann mit dem von C nach D. Welcher einzelne Vektor ersetzt diese drei Verschiebungen?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "der Vektor von D nach A",
+     "beschreibung": "Richtung verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "der Vektor von A nach C",
+     "beschreibung": "die letzte Verschiebung vergessen",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "der Vektor von B nach D",
+     "beschreibung": "die erste Verschiebung vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#421",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "frage": "Für eine Zahl a ist v = (a | 3) und w = (5 | 2 − a). Für welche Zahl a verschiebt v + w einen Punkt nur nach oben oder unten, aber nicht nach links oder rechts?",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "c": "5",
+     "beschreibung": "Vorzeichen beim Umstellen falsch (a + 5 = 0 als a = 5 gelesen)",
+     "fehlbild": null
+    },
+    {
+     "antwort": 2,
+     "c": "2",
+     "beschreibung": "die zweite Zahl 0 gesetzt (2 − a = 0) und nur w betrachtet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#422",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "luecken",
+   "frage": "P(4 | −1) wird mit v = (−3 | 5) auf P′ verschoben, danach P′ mit w = (6 | −2) auf P″. a) Berechne P′. b) Gib den Vektor an, der P direkt auf P″ verschiebt.",
+   "fehlbilder": [
+    {
+     "luecke": 3,
+     "antwort": 7,
+     "c": "1 + 6",
+     "beschreibung": "in b) den Bildpunkt P″ statt des Vektors angegeben",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#425",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Ein Punkt wird erst mit v = (−2 | 7) und dann mit einem Vektor w verschoben. Insgesamt wandert er um (3 | −1). Berechne w.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "c": "3 + (-2)",
+     "beschreibung": "v addiert statt abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#426",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Berechne v + w für v = (−6 | 2) und w = (4 | 3).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -3,
+     "c": "(-6) + 3",
+     "beschreibung": "über Kreuz addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#427",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Berechne v + w für v = (1 | −7) und w = (5 | −2).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -1,
+     "c": "1 + (-2)",
+     "beschreibung": "über Kreuz addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#428",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Für zwei Vektoren gilt v + w = (4 | 0). Es ist v = (7 | −3). Gib w an.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 11,
+     "c": "4 + 7",
+     "beschreibung": "addiert statt abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#429",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Berechne v + w für v = (−8 | 5) und w = (3 | −2).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -10,
+     "c": "(-8) + (-2)",
+     "beschreibung": "über Kreuz addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#430",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Berechne v + w für v = (0 | −4) und w = (−5 | 9).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 9,
+     "c": "0 + 9",
+     "beschreibung": "über Kreuz addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#431",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Ein Punkt wird erst mit v = (6 | 1) und danach mit w = (−2 | −5) verschoben. Mit welchem einzelnen Vektor geht das in einem Schritt?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "c": "6 - (-2)",
+     "beschreibung": "v − w gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#432",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "P(3 | −4) wird erst mit v = (−5 | 2) und danach mit w = (1 | 6) verschoben. Wo liegt der Bildpunkt P″?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -2,
+     "c": "3 + (-5)",
+     "beschreibung": "w vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#433",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Ein Punkt wird erst mit einem Vektor v und dann mit w = (−3 | −1) verschoben. Insgesamt wandert er um (2 | −6). Berechne v.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": -1,
+     "c": "2 + (-3)",
+     "beschreibung": "addiert statt abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#434",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "verketten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Welche Rechnung beschreibt: erst mit v = (−4 | 3) verschieben, dann mit w = (6 | −1)?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(−4 + 3 | 6 + (−1))",
+     "beschreibung": "die Zahlen innerhalb eines Vektors addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "(−4 − 6 | 3 − (−1))",
+     "beschreibung": "subtrahiert statt addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "(−4 + (−1) | 3 + 6)",
+     "beschreibung": "über Kreuz addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#435",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "luecken",
+   "frage": "Berechne den Mittelpunkt M der Strecke [AB] mit A(1 | −3) und B(7 | 5).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "c": "(7 - 1) / 2",
+     "beschreibung": "halbe Differenz statt Mitte (abgezogen statt addiert)",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 8,
+     "c": "1 + 7",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "c": "((-3) + 5) / 2",
+     "beschreibung": "x- und y-Koordinate vertauscht",
+     "fehlbild": "fb.abstand.koordinaten_vertauscht"
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#436",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Im Koordinatensystem sind die Strecke [AB] und drei Punkte R, S und T eingezeichnet. Welcher Punkt ist der Mittelpunkt von [AB]?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "R",
+     "beschreibung": "halbe Differenz der Koordinaten (4 | 2) statt Mitte",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "T",
+     "beschreibung": "liegt auf der Strecke, aber näher bei B",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#437",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "Die Strecke [PQ] hat die Endpunkte P(−6 | 2) und Q(4 | 8). Welche x-Koordinate hat ihr Mittelpunkt?",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "c": "(4 - (-6)) / 2",
+     "beschreibung": "halbe Differenz statt Mitte",
+     "fehlbild": null
+    },
+    {
+     "antwort": -2,
+     "c": "(-6) + 4",
+     "beschreibung": "nicht durch 2 geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#438",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Welcher Punkt ist der Mittelpunkt der Strecke [AB] mit A(2 | 9) und B(8 | 3)?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "M(3 | −3)",
+     "beschreibung": "halbe Differenz statt Mitte",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "M(10 | 12)",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "M(6 | 5)",
+     "beschreibung": "x und y vertauscht",
+     "fehlbild": "fb.abstand.koordinaten_vertauscht"
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#439",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "luecken",
+   "frage": "M(3 | −2) ist der Mittelpunkt der Strecke [AB]. Es ist A(−1 | 4). Berechne B.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "c": "((-1) + 3) / 2",
+     "beschreibung": "Mittelpunkt von A und M statt des Endpunkts B",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "c": "3 - (-1)",
+     "beschreibung": "nur den Vektor von A nach M angegeben",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "c": "3 + (-1)",
+     "beschreibung": "M + A statt 2 · M − A",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#440",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "luecken",
+   "frage": "Auf einer Wanderkarte (1 Kästchen = 1 km) liegt die Hütte bei H(−5 | 3) und der See bei S(7 | −1). Auf dem geraden Weg dazwischen soll genau in der Mitte ein Rastplatz R entstehen. Wo liegt er?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "c": "(7 - (-5)) / 2",
+     "beschreibung": "halbe Differenz statt Mitte (abgezogen statt addiert)",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "c": "(-5) + 7",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#441",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "luecken",
+   "frage": "Gegeben sind A(−4 | −1) und B(6 | 7). M ist der Mittelpunkt der Strecke [AB]. Gib den Vektor von A nach M an.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 10,
+     "c": "6 - (-4)",
+     "beschreibung": "ganzen Vektor von A nach B angegeben, nicht halbiert",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "c": "((-4) + 6) / 2",
+     "beschreibung": "Koordinaten von M statt des Vektors angegeben",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#442",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "luecken",
+   "frage": "Lies die Endpunkte A und B der Strecke ab und berechne ihren Mittelpunkt M.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "c": "(4 - (-2)) / 2",
+     "beschreibung": "halbe Differenz statt Mitte (abgezogen statt addiert)",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "c": "(-2) + 4",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#443",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Der Mittelpunkt der Strecke [PQ] ist M(0 | 5). Der Endpunkt P liegt bei (−3 | 2). Welche y-Koordinate hat Q?",
+   "fehlbilder": [
+    {
+     "antwort": 3.5,
+     "c": "(2 + 5) / 2",
+     "beschreibung": "Mittelpunkt von P und M statt Endpunkt Q",
+     "fehlbild": null
+    },
+    {
+     "antwort": 3,
+     "c": "5 - 2",
+     "beschreibung": "nur den Abstand von P bis M angegeben",
+     "fehlbild": null
+    },
+    {
+     "antwort": 7,
+     "c": "5 + 2",
+     "beschreibung": "M + P statt 2 · M − P",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#444",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "luecken",
+   "frage": "Gegeben sind A(−3 | 4) und B(5 | 0). M ist der Mittelpunkt von [AB]. M wird mit v = (2 | −5) verschoben. Wo liegt M′?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "c": "(5 - (-3)) / 2 + 2",
+     "beschreibung": "halbe Differenz statt Mitte, dann verschoben",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "c": "((-3) + 5) / 2",
+     "beschreibung": "M berechnet, aber nicht verschoben",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#445",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind berechnet den Mittelpunkt von A(−4 | 6) und B(8 | 2) so: M((8 − (−4)) : 2 | (6 − 2) : 2) = M(6 | 2). Was stimmt?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Richtig: Der Mittelpunkt ist die halbe Differenz der Koordinaten.",
+     "beschreibung": "Fehler nicht erkannt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch: Man muss durch 4 teilen. Richtig ist M(3 | 1).",
+     "beschreibung": "Teiler verändert statt Rechenart",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Falsch: Es hat nur das Vorzeichen vergessen. Richtig ist M(−6 | −2).",
+     "beschreibung": "nur Vorzeichen geändert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#446",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "frage": "Für eine Zahl a liegen die Punkte A(2a | 5) und B(6 | 2a − 1). Für welche Zahl a liegt der Mittelpunkt von [AB] auf der x-Achse?",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "c": "(5 - 1) / 2",
+     "beschreibung": "Vorzeichen beim Umstellen falsch",
+     "fehlbild": null
+    },
+    {
+     "antwort": -3,
+     "c": "-6 / 2",
+     "beschreibung": "x-Koordinate statt y-Koordinate gleich 0 gesetzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#447",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "luecken",
+   "frage": "Gegeben sind A(−3 | 2) und B(5 | −4). a) Berechne den Mittelpunkt M von [AB]. b) Der Punkt C ist so gewählt, dass B der Mittelpunkt der Strecke [AC] ist. Berechne C.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "c": "(5 - (-3)) / 2",
+     "beschreibung": "halbe Differenz statt Mitte",
+     "fehlbild": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 7,
+     "c": "2 * 5 + (-3)",
+     "beschreibung": "in b) 2 · B + A statt 2 · B − A",
+     "fehlbild": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 1,
+     "c": "((-3) + 5) / 2",
+     "beschreibung": "in b) noch einmal den Mittelpunkt M angegeben",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#448",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "M ist der Mittelpunkt der Strecke [AB]. Stimmt: Der Vektor von A nach M ist derselbe wie der Vektor von M nach B?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nein: Die beiden Vektoren sind Gegenvektoren.",
+     "beschreibung": "Richtung verwechselt (M → A wäre der Gegenvektor)",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nein: Der Vektor von M nach B ist doppelt so lang.",
+     "beschreibung": "Hälfte mit Ganzem verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Nur, wenn die Strecke [AB] waagrecht liegt.",
+     "beschreibung": "unnötige Bedingung",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#449",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "luecken",
+   "frage": "ABCD ist ein Parallelogramm. Seine Diagonalen [AC] und [BD] halbieren sich gegenseitig. Es ist A(−2 | −1), C(6 | 5) und B(5 | 0). Berechne D.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "c": "((-2) + 6) / 2",
+     "beschreibung": "nur den Schnittpunkt der Diagonalen angegeben",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 7,
+     "c": "((-2) + 6) / 2 + 5",
+     "beschreibung": "M + B statt 2 · M − B",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#450",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "auswahl",
+   "frage": "Die Strecke [AB] hat den Mittelpunkt M. Nur der Endpunkt B wird mit v = (6 | −4) verschoben; A bleibt liegen. Mit welchem Vektor wandert dabei der Mittelpunkt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "mit (6 | −4)",
+     "beschreibung": "angenommen, M wandert so weit wie B",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "gar nicht, weil A liegen bleibt",
+     "beschreibung": "Mitte hängt von beiden Enden ab",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "mit (12 | −8)",
+     "beschreibung": "verdoppelt statt halbiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#451",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "transfer",
+   "antwortform": "luecken",
+   "frage": "Ein gerader Radweg führt von S(−4 | 2) nach Z(12 | 10) (1 Einheit = 100 m). Nach einem Viertel des Weges, von S aus gemessen, steht eine Bank. Wo steht sie?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "c": "((-4) + 12) / 2",
+     "beschreibung": "nur die Mitte des ganzen Weges",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 2,
+     "c": "(10 - 2) / 4",
+     "beschreibung": "nur ein Viertel des Vektors, nicht zu S addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#452",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "antwortform": "luecken",
+   "frage": "Die Strecke [AB] wird mit v = (−2 | 3) verschoben. Der Mittelpunkt der Bildstrecke ist M′(1 | 5). Außerdem ist A(−4 | 0). Berechne B.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "c": "2 * 1 - (-4)",
+     "beschreibung": "mit M′ statt M gerechnet (Verschiebung nicht rückgängig gemacht)",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "c": "2 * (1 + (-2)) - (-4)",
+     "beschreibung": "v addiert statt abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#455",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Der Mittelpunkt der Strecke [AB] ist M(−1 | 3). Der Endpunkt B liegt bei (5 | −2). Berechne A.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "c": "(5 + (-1)) / 2",
+     "beschreibung": "Mittelpunkt von A und M statt des Endpunkts A",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -6,
+     "c": "(-1) - 5",
+     "beschreibung": "nur den Vektor von A nach M angegeben",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "c": "(-1) + 5",
+     "beschreibung": "M + A statt 2 · M − A",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#456",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Berechne den Mittelpunkt M der Strecke [AB] mit A(−5 | 7) und B(3 | −1).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "c": "(3 - (-5)) / 2",
+     "beschreibung": "halbe Differenz statt Mitte (abgezogen statt addiert)",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -2,
+     "c": "(-5) + 3",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "c": "(7 + (-1)) / 2",
+     "beschreibung": "x- und y-Koordinate vertauscht",
+     "fehlbild": "fb.abstand.koordinaten_vertauscht"
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#457",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Berechne den Mittelpunkt M der Strecke [AB] mit A(4 | −6) und B(10 | 2).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "c": "(10 - 4) / 2",
+     "beschreibung": "halbe Differenz statt Mitte (abgezogen statt addiert)",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 14,
+     "c": "4 + 10",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -2,
+     "c": "((-6) + 2) / 2",
+     "beschreibung": "x- und y-Koordinate vertauscht",
+     "fehlbild": "fb.abstand.koordinaten_vertauscht"
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#458",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "M(2 | 2) ist der Mittelpunkt der Strecke [AB]. Es ist A(−3 | 5). Berechne B.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 5,
+     "c": "2 - (-3)",
+     "beschreibung": "nur den Vektor von A nach M angegeben",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -1,
+     "c": "2 + (-3)",
+     "beschreibung": "M + A statt 2 · M − A",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#459",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Berechne den Mittelpunkt M der Strecke [AB] mit A(0 | −8) und B(6 | 4).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 6,
+     "c": "0 + 6",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -2,
+     "c": "((-8) + 4) / 2",
+     "beschreibung": "x- und y-Koordinate vertauscht",
+     "fehlbild": "fb.abstand.koordinaten_vertauscht"
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#460",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Berechne den Mittelpunkt M der Strecke [AB] mit A(−7 | −3) und B(−1 | 9).",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "c": "((-1) - (-7)) / 2",
+     "beschreibung": "halbe Differenz statt Mitte (abgezogen statt addiert)",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -8,
+     "c": "(-7) + (-1)",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#461",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "M(−2 | 1) ist der Mittelpunkt der Strecke [AB]. Es ist A(4 | 6). Berechne B.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1,
+     "c": "(4 + (-2)) / 2",
+     "beschreibung": "Mittelpunkt von A und M statt des Endpunkts B",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -6,
+     "c": "(-2) - 4",
+     "beschreibung": "nur den Vektor von A nach M angegeben",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "c": "(-2) + 4",
+     "beschreibung": "M + A statt 2 · M − A",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#462",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Der Mittelpunkt der Strecke [AB] ist M(5 | 0). Der Endpunkt B liegt bei (9 | −3). Berechne A.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 7,
+     "c": "(9 + 5) / 2",
+     "beschreibung": "Mittelpunkt von A und M statt des Endpunkts A",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": -4,
+     "c": "5 - 9",
+     "beschreibung": "nur den Vektor von A nach M angegeben",
+     "fehlbild": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 14,
+     "c": "5 + 9",
+     "beschreibung": "M + A statt 2 · M − A",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#463",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Welcher Punkt ist der Mittelpunkt der Strecke [AB] mit A(−6 | 1) und B(2 | 7)?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "M(4 | 3)",
+     "beschreibung": "halbe Differenz statt Mitte",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "M(−4 | 8)",
+     "beschreibung": "addiert, aber nicht durch 2 geteilt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "M(4 | −2)",
+     "beschreibung": "x und y vertauscht",
+     "fehlbild": "fb.abstand.koordinaten_vertauscht"
+    }
+   ]
+  },
+  {
+   "schluessel": "T:abbildungen.kongruenz#464",
+   "thema": "abbildungen.kongruenz",
+   "lernkarte": "mittelpunkt",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Die Strecke [CD] hat die Endpunkte C(3 | −5) und D(13 | 9). Welche y-Koordinate hat ihr Mittelpunkt?",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "c": "(9 - (-5)) / 2",
+     "beschreibung": "halbe Differenz statt Mitte",
+     "fehlbild": null
+    },
+    {
+     "antwort": 8,
+     "c": "(3 + 13) / 2",
+     "beschreibung": "x-Koordinate statt y-Koordinate",
+     "fehlbild": "fb.abstand.koordinaten_vertauscht"
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#244",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist a = 6 cm, b = 9 cm und c = 7 cm. Welcher Winkel ist der größte?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "α",
+     "beschreibung": "liegt an der längsten Seite b, nicht gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "γ",
+     "beschreibung": "liegt an der längsten Seite b, nicht gegenüber",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#245",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck PQR: Welche Seite liegt dem Winkel bei Q gegenüber?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "[PQ]",
+     "beschreibung": "Seite am Winkel bei Q, nicht gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "[QR]",
+     "beschreibung": "Seite am Winkel bei Q, nicht gegenüber",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#246",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist a = 8 cm, b = 5 cm und c = 11 cm. Welcher Winkel ist der kleinste?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "α",
+     "beschreibung": "liegt an der kürzesten Seite b, nicht gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "γ",
+     "beschreibung": "liegt an der kürzesten Seite b, nicht gegenüber",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#247",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Das Dreieck KLM hat bei K einen Winkel von 35°, bei L 60° und bei M 85°. Welche Seite ist die längste?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "[LM]",
+     "beschreibung": "Seite gegenüber dem kleinsten Winkel (bei K)",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "[KM]",
+     "beschreibung": "Seite gegenüber dem mittleren Winkel (bei L)",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#248",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist α = 48° und β = 67°. Welche Seite ist die längste?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "c",
+     "beschreibung": "angenommen, der berechnete Winkel γ = 65° sei der größte (ist er nicht)",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "a",
+     "beschreibung": "Seite gegenüber dem kleinsten Winkel",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#249",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "auswahl",
+   "frage": "Drei Orte bilden ein Dreieck. Von A nach B sind es 12 km, von B nach C 9 km und von A nach C 15 km. An welchem Ort hat das Dreieck seinen größten Winkel?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "bei A",
+     "beschreibung": "Ort an der längsten Strecke, nicht gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "bei C",
+     "beschreibung": "Ort an der längsten Strecke, nicht gegenüber",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#250",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC gilt β < γ < α. Welche Seite ist die kürzeste?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "a",
+     "beschreibung": "Seite gegenüber dem größten Winkel",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "c",
+     "beschreibung": "Seite gegenüber dem mittleren Winkel",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#251",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "auswahl",
+   "frage": "Die Zeichnung zeigt ein Dreieck ABC mit den Seitenlängen. Welche Reihenfolge der Winkel stimmt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "α < β < γ",
+     "beschreibung": "nach dem Alphabet geordnet, nicht nach den Seiten",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "β < α < γ",
+     "beschreibung": "umgekehrt geordnet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "α < γ < β",
+     "beschreibung": "zwei Winkel vertauscht",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#252",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "auswahl",
+   "frage": "Ein dreieckiges Segel hat zwei Kanten von je 4 m und eine Kante von 3 m. Welche zwei Winkel des Segels sind gleich groß?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "die beiden Winkel an einer der 4-m-Kanten",
+     "beschreibung": "Winkel an der Seite statt gegenüber gewählt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "alle drei Winkel",
+     "beschreibung": "nur bei drei gleich langen Kanten",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "keine zwei Winkel",
+     "beschreibung": "gleich lange Seiten übersehen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#253",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist α = 52° und γ = 61°. Welcher Winkel ist der größte, und welche Seite liegt ihm gegenüber?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "γ und c",
+     "beschreibung": "dritten Winkel nicht berechnet, größten gegebenen gewählt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "β und c",
+     "beschreibung": "Seite an β statt gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "α und a",
+     "beschreibung": "den ersten gegebenen Winkel gewählt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#254",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Ein Dreieck soll a = 5 cm, b = 8 cm und α = 95° haben. Gibt es so ein Dreieck?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ja: Ein Winkel über 90° darf an jeder Ecke liegen, egal wie lang die Seiten sind.",
+     "beschreibung": "Seiten-Winkel-Beziehung übersehen",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Ja: Zwei Seiten und ein Winkel legen immer ein Dreieck fest.",
+     "beschreibung": "SsW ohne Bedingung angewandt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das kann man ohne Zeichnung nicht entscheiden.",
+     "beschreibung": "Seiten-Winkel-Beziehung nicht genutzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#255",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Jemand sagt: „Im Dreieck mit a = 4 cm, b = 6 cm und c = 9 cm ist α der größte Winkel, weil α an der längsten Seite c liegt.“ Was stimmt?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Richtig: Der Winkel an der längsten Seite ist der größte.",
+     "beschreibung": "an und gegenüber verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch: β ist der größte, weil b die mittlere Seite ist.",
+     "beschreibung": "mittlere Seite gewählt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Falsch: Ohne Winkelmesser lässt sich das nicht sagen.",
+     "beschreibung": "Seiten-Winkel-Beziehung nicht genutzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#256",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "frage": "Im Dreieck ABC ist a = 7 cm, b = 4 cm und c = x cm, wobei x eine ganze Zahl ist. γ soll größer sein als jeder der beiden anderen Winkel. Wie viele Werte kann x haben?",
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "c": "10 - 4 + 1",
+     "beschreibung": "nur geprüft, ob es ein Dreieck gibt (x von 4 bis 10)",
+     "fehlbild": null
+    },
+    {
+     "antwort": 4,
+     "c": "11 - 8 + 1",
+     "beschreibung": "x = 11 mitgezählt (dann liegen die Seiten flach aufeinander)",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#257",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "auswahl",
+   "frage": "In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 70°. Ist die Basis länger als ein Schenkel, kürzer oder gleich lang?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "kürzer",
+     "beschreibung": "Spitzenwinkel für kleiner als die Basiswinkel gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "gleich lang",
+     "beschreibung": "mit gleichseitigem Dreieck verwechselt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#258",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "auswahl",
+   "frage": "Von einem Dreieck kennt man α = 40°, β = 75° und a = 9 cm. Kann die Seite c 8 cm lang sein?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ja: c muss nur kürzer als a + b sein, mehr gilt nicht.",
+     "beschreibung": "nur Seitenbedingung geprüft",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Ja: γ ist kleiner als α, also ist c kürzer als a.",
+     "beschreibung": "γ falsch berechnet oder falsch verglichen",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Ohne die Länge von b lässt sich das nicht entscheiden.",
+     "beschreibung": "Seiten-Winkel-Beziehung nicht genutzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#259",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Stimmt: In jedem Dreieck mit einem rechten Winkel liegt dem rechten Winkel die längste Seite gegenüber?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nein: Die längste Seite liegt immer am rechten Winkel.",
+     "beschreibung": "an und gegenüber verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Nur, wenn das Dreieck gleichschenklig ist.",
+     "beschreibung": "unnötige Bedingung",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Nein: Das hängt von den Seitenlängen ab.",
+     "beschreibung": "Seiten-Winkel-Beziehung nicht genutzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#260",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "auswahl",
+   "frage": "In einem Dreieck verhalten sich die Winkel wie α : β : γ = 3 : 1 : 2. Welche Anordnung der Seiten stimmt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "a < b < c",
+     "beschreibung": "nach dem Alphabet geordnet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "a < c < b",
+     "beschreibung": "umgekehrt geordnet",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "c < b < a",
+     "beschreibung": "zwei Seiten vertauscht",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#261",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "transfer",
+   "antwortform": "zahl",
+   "frage": "In einem Dreieck sind die Seiten b und c gleich lang. Die Seite a ist länger als b. Alle Winkel sind ganze Gradzahlen. Wie viel Grad kann β höchstens haben?",
+   "fehlbilder": [
+    {
+     "antwort": 60,
+     "c": "180 / 3",
+     "beschreibung": "Grenze 60° mitgenommen (dann wären alle Seiten gleich lang)",
+     "fehlbild": null
+    },
+    {
+     "antwort": 89,
+     "c": "90 - 1",
+     "beschreibung": "nur geprüft, dass β ein spitzer Winkel ist",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#264",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Ein Dreieck ABC hat α = 52° und γ = 71°. Welche Seite ist die kürzeste?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "b",
+     "beschreibung": "Seite gegenüber dem berechneten Winkel β = 57°",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "c",
+     "beschreibung": "Seite gegenüber dem größten Winkel",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#265",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist a = 10 cm, b = 7 cm und c = 12 cm. Welcher Winkel ist der größte?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "α",
+     "beschreibung": "liegt an der längsten Seite c, nicht gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "β",
+     "beschreibung": "liegt an der längsten Seite c, nicht gegenüber",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#266",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist α = 63° und β = 39°. Welche Seite ist die längste?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "a",
+     "beschreibung": "größten gegebenen Winkel gewählt, γ nicht berechnet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "b",
+     "beschreibung": "Seite gegenüber dem kleinsten Winkel",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#267",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist a = 9 cm, b = 13 cm und c = 6 cm. Welcher Winkel ist der kleinste?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "α",
+     "beschreibung": "liegt an der kürzesten Seite c, nicht gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "β",
+     "beschreibung": "liegt an der kürzesten Seite c, nicht gegenüber",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#268",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist a = 5 cm, b = 4 cm und c = 8 cm. Welcher Winkel ist der größte?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "α",
+     "beschreibung": "liegt an der längsten Seite c, nicht gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "β",
+     "beschreibung": "liegt an der längsten Seite c, nicht gegenüber",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#269",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist α = 28° und β = 81°. Welche Seite ist die kürzeste?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "b",
+     "beschreibung": "Seite gegenüber dem größten Winkel",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "c",
+     "beschreibung": "Seite gegenüber dem berechneten Winkel γ = 71°",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#270",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC gilt γ < α < β. Welche Seite ist die längste?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "c",
+     "beschreibung": "Seite gegenüber dem kleinsten Winkel",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "a",
+     "beschreibung": "Seite gegenüber dem mittleren Winkel",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#271",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist α = 34° und β = 56°. Welche Seite ist die längste?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "b",
+     "beschreibung": "größten gegebenen Winkel gewählt, γ nicht berechnet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "a",
+     "beschreibung": "Seite gegenüber dem kleinsten Winkel",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#272",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Kann es ein Dreieck mit b = 6 cm, c = 4 cm und γ = 100° geben?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ja: Zwei Seiten und ein Winkel legen immer ein Dreieck fest.",
+     "beschreibung": "SsW ohne Bedingung angewandt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Ja: Ein Winkel über 90° darf an jeder Ecke liegen, egal wie lang die Seiten sind.",
+     "beschreibung": "Seiten-Winkel-Beziehung übersehen",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das kann man ohne Zeichnung nicht entscheiden.",
+     "beschreibung": "Seiten-Winkel-Beziehung nicht genutzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:geometrie.konstruktion#273",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "seite_winkel",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Im Dreieck ABC ist a = 11 cm, b = 6 cm und c = 8 cm. Welcher Winkel ist der kleinste?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "α",
+     "beschreibung": "liegt an der kürzesten Seite b, nicht gegenüber",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "γ",
+     "beschreibung": "liegt an der kürzesten Seite b, nicht gegenüber",
+     "fehlbild": null
+    }
+   ]
+  }
+ ]
+}

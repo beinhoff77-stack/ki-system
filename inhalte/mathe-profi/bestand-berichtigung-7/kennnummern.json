@@ -1,0 +1,16 @@
+{
+ "stand": "2026-12-01",
+ "quelle": "Lese-Abfragen kennnummern_lesen/01–05.sql live (Projektleiter, md5 geprüft): alle 31 treffer = 1, freigegeben, Tipp/Weg gleich, nicht in aufgabe_vtest",
+ "kennnummern": {"BB7-01": 33484, "BB7-02": 25690, "BB7-03": 33901, "BB7-04": 25722, "BB7-05": 16130, "BB7-06": 16165, "BB7-07": 27507, "BB7-08": 16186,
+                 "BB7-09": 34130, "BB7-10": 13228, "BB7-11": 30971, "BB7-12": 16677, "BB7-13": 16810, "BB7-14": 16746, "BB7-15": 16785, "BB7-16": 16674,
+                 "BB7-17": 16692, "BB7-18": 16725, "BB7-19": 16695, "BB7-20": 16812, "BB7-21": 16661, "BB7-22": 16738, "BB7-23": 16803,
+                 "BB7-S1": 16543, "BB7-S2": 16650, "BB7-S3": 25855, "BB7-S4": 16598, "BB7-S5": 25873, "BB7-S6": 16656, "BB7-V1": 50316, "BB7-V2": 49290},
+ "einheiten": {"gleichungen.formeln": 21, "groessen.indirekt": 7, "messen.prisma_zylinder": 94, "funktionen.quadratisch": 19, "sonder.graphentheorie": 86,
+               "messen.kreisberechnung": 29, "messen.koerper_darstellung": 28, "messen.koerper_berechnung": 52, "messen.volumen": 95},
+ "platz_live_hoechster": {"19": 15693, "21": 82003, "28": 90591, "29": 90627, "52": 14567, "7": 11652, "86": 486, "94": 90412, "95": 14390},
+ "platz_alt_runden": {"BB7-V1": 14555, "BB7-V2": 6554},
+ "vorrat_live": {"28/netz": {"uebung": 28, "korrektur": 4, "sicherung": 8, "test": 1, "bonus": 2}, "29/zusammengesetzt": {"uebung": 26, "korrektur": 4, "sicherung": 8, "test": 1, "bonus": 2},
+                 "52/quader": {"uebung": 27, "korrektur": 3, "sicherung": 6, "test": 1, "bonus": 2}, "95/quader": {"uebung": 26, "korrektur": 3, "sicherung": 6, "test": 1, "bonus": 2},
+                 "95/rueckwaerts": {"uebung": 24, "korrektur": 3, "sicherung": 6, "test": 1, "bonus": 2}, "lernkarten_regeln": "6;2;true;true überall"},
+ "offen": "Punkt 5, fünf weitere Altfassungen (zahlen.rechengesetze 2, terme.umformen 1, zahlen.natuerlich 1, zahlen.teilbarkeit 1): zurückgestellt (Projektleiter), nicht in BB7"
+}

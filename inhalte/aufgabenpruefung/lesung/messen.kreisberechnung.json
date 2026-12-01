@@ -1,0 +1,2188 @@
+{
+ "thema": "messen.kreisberechnung",
+ "klasse": 8,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2318ae2f8504bee36dd2110d111b708d9",
+ "vorlagen_gelesen": 196,
+ "aufgaben_abgedeckt": 273,
+ "eintraege": [
+  {
+   "schluessel": "T:messen.kreisberechnung#0",
+   "geschwister": [
+    "T:messen.kreisberechnung#4",
+    "T:messen.kreisberechnung#17",
+    "T:messen.kreisberechnung#22"
+   ],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#1",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#2",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#3",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#5",
+   "geschwister": [
+    "T:messen.kreisberechnung#15"
+   ],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#6",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#7",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#8",
+   "geschwister": [
+    "T:messen.kreisberechnung#18"
+   ],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Text nennt kein π; Karte lehrt „π ≈ 3,14“. Mit 3,14 ergibt sich 370,5 statt Soll 370,7 (Toleranz 0,1): falsch. Tipp „π-Taste“ kommt erst nach Knopfdruck.",
+   "vorschlag": "Hinweis korrigieren: „Rechne mit der π-Taste“ in die Aufgabe schreiben oder Toleranz auf 0,5 weiten.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#9",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#10",
+   "geschwister": [
+    "T:messen.kreisberechnung#19",
+    "T:messen.kreisberechnung#20",
+    "T:messen.kreisberechnung#21",
+    "T:messen.kreisberechnung#26"
+   ],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#11",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#12",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#13",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#14",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "test",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Text nennt kein π; Karte lehrt „π ≈ 3,14“. Mit 3,14 ergibt sich 442,7 statt Soll 443,0 (Toleranz 0,1): falsch. Tipp „π-Taste“ kommt erst nach Knopfdruck. (Test: kein 2. Versuch)",
+   "vorschlag": "Hinweis korrigieren: „Rechne mit der π-Taste“ in die Aufgabe schreiben oder Toleranz auf 0,5 weiten.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#16",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#23",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#24",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#25",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#27",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#28",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#29",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#30",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#31",
+   "geschwister": [
+    "T:messen.kreisberechnung#34",
+    "T:messen.kreisberechnung#38",
+    "T:messen.kreisberechnung#41",
+    "T:messen.kreisberechnung#50",
+    "T:messen.kreisberechnung#52",
+    "T:messen.kreisberechnung#59"
+   ],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#32",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#33",
+   "geschwister": [
+    "T:messen.kreisberechnung#35",
+    "T:messen.kreisberechnung#44",
+    "T:messen.kreisberechnung#46",
+    "T:messen.kreisberechnung#47",
+    "T:messen.kreisberechnung#51"
+   ],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Text nennt kein π; Karte lehrt „π ≈ 3,14“. Mit 3,14 ergibt sich 706,5 statt Soll 706,9 (Toleranz 0,1): falsch. Tipp „π-Taste“ kommt erst nach Knopfdruck. Die Karte rechnet dieses Beispiel mit 706,9.",
+   "vorschlag": "Hinweis korrigieren: „Rechne mit der π-Taste“ in die Aufgabe schreiben oder Toleranz auf 0,5 weiten.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#36",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#37",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#39",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#40",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#42",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#43",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#45",
+   "geschwister": [
+    "T:messen.kreisberechnung#48",
+    "T:messen.kreisberechnung#54"
+   ],
+   "etappe": "flaeche",
+   "pool": "test",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Text nennt kein π; Karte lehrt „π ≈ 3,14“. Mit 3,14 ergibt sich 506,4 statt Soll 506,7 (Toleranz 0,1): falsch. Tipp „π-Taste“ kommt erst nach Knopfdruck. (Test: kein 2. Versuch)",
+   "vorschlag": "Hinweis korrigieren: „Rechne mit der π-Taste“ in die Aufgabe schreiben oder Toleranz auf 0,5 weiten.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#49",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#53",
+   "geschwister": [
+    "T:messen.kreisberechnung#55"
+   ],
+   "etappe": "flaeche",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#56",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#57",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#58",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#60",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "„36π cm²“ steht in der Etappe flaeche; die Schreibweise 6π/9π lehrt erst die Etappe exakt danach. Soll 6 cm, Weg rechnet r² = 36 aus.",
+   "vorschlag": "Erklärung ergänzen: einen Satz „36π heißt 36 · π“ in die Aufgabe.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#61",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#62",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#63",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#64",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#65",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "e",
+    "g"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp „Wie lang ist der Durchmesser im Bild?“, die Kinderansicht zeigt aber kein Bild (nur Text und Optionen). Soll: π · 5².",
+   "vorschlag": "Hinweis korrigieren: „im Bild“ streichen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#66",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#67",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#68",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#69",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#70",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#71",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#72",
+   "geschwister": [
+    "T:messen.kreisberechnung#74",
+    "T:messen.kreisberechnung#77",
+    "T:messen.kreisberechnung#85"
+   ],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#73",
+   "geschwister": [
+    "T:messen.kreisberechnung#75",
+    "T:messen.kreisberechnung#86",
+    "T:messen.kreisberechnung#88",
+    "T:messen.kreisberechnung#89",
+    "T:messen.kreisberechnung#91",
+    "T:messen.kreisberechnung#92",
+    "T:messen.kreisberechnung#94",
+    "T:messen.kreisberechnung#96",
+    "T:messen.kreisberechnung#100"
+   ],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#76",
+   "geschwister": [
+    "T:messen.kreisberechnung#87",
+    "T:messen.kreisberechnung#93",
+    "T:messen.kreisberechnung#95",
+    "T:messen.kreisberechnung#99",
+    "T:messen.kreisberechnung#101"
+   ],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#78",
+   "geschwister": [
+    "T:messen.kreisberechnung#103"
+   ],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#79",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#80",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#81",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#82",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#83",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#84",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#90",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#97",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#98",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#102",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#104",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Dieselbe Figur“ verweist auf eine andere Aufgabe; Durchmesser des Halbkreises (8 cm = Seite) steht nicht dabei. Soll 64 + 8π setzt r = 4 voraus.",
+   "vorschlag": "Hinweis korrigieren: „Halbkreis über der oberen Seite“ wie in der Schwesteraufgabe schreiben.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#105",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#106",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#107",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#108",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#109",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#110",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#111",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#112",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#113",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#114",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#115",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#116",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#117",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#118",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#119",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#120",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#121",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#122",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#123",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#124",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#125",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#126",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Distraktor „Für den Umfang braucht man den Durchmesser: u = π · d“ ist für sich wahr (π·14 = 2π·7), benennt aber nicht den Fehler; Kind kann zögern. Soll: Umfang-Formel bzw. quadrierter Durchmesser.",
+   "vorschlag": "Hinweis korrigieren: wahre Distraktor-Aussage streichen oder durch eindeutig falsche ersetzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#127",
+   "geschwister": [
+    "T:messen.kreisberechnung#136"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Distraktor „Für den Umfang braucht man den Durchmesser: u = π · d“ ist für sich wahr (π·14 = 2π·7), benennt aber nicht den Fehler; Kind kann zögern. Soll: Umfang-Formel bzw. quadrierter Durchmesser.",
+   "vorschlag": "Hinweis korrigieren: wahre Distraktor-Aussage streichen oder durch eindeutig falsche ersetzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#128",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "test",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Distraktor „Für den Umfang braucht man den Durchmesser: u = π · d“ ist für sich wahr (π·14 = 2π·7), benennt aber nicht den Fehler; Kind kann zögern. Soll: Umfang-Formel bzw. quadrierter Durchmesser.",
+   "vorschlag": "Hinweis korrigieren: wahre Distraktor-Aussage streichen oder durch eindeutig falsche ersetzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#129",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Distraktor „Für den Umfang braucht man den Durchmesser: u = π · d“ ist für sich wahr (π·14 = 2π·7), benennt aber nicht den Fehler; Kind kann zögern. Soll: Umfang-Formel bzw. quadrierter Durchmesser.",
+   "vorschlag": "Hinweis korrigieren: wahre Distraktor-Aussage streichen oder durch eindeutig falsche ersetzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#130",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#131",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#132",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#133",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Distraktor „Für den Umfang braucht man den Durchmesser: u = π · d“ ist für sich wahr (π·14 = 2π·7), benennt aber nicht den Fehler; Kind kann zögern. Soll: Umfang-Formel bzw. quadrierter Durchmesser.",
+   "vorschlag": "Hinweis korrigieren: wahre Distraktor-Aussage streichen oder durch eindeutig falsche ersetzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#134",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#135",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Distraktor „Für den Umfang braucht man den Durchmesser: u = π · d“ ist für sich wahr (π·14 = 2π·7), benennt aber nicht den Fehler; Kind kann zögern. Soll: Umfang-Formel bzw. quadrierter Durchmesser.",
+   "vorschlag": "Hinweis korrigieren: wahre Distraktor-Aussage streichen oder durch eindeutig falsche ersetzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#137",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#138",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#139",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#140",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#141",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Distraktor „Für den Umfang braucht man den Durchmesser: u = π · d“ ist für sich wahr (π·14 = 2π·7), benennt aber nicht den Fehler; Kind kann zögern. Soll: Umfang-Formel bzw. quadrierter Durchmesser.",
+   "vorschlag": "Hinweis korrigieren: wahre Distraktor-Aussage streichen oder durch eindeutig falsche ersetzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#142",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#143",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#144",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#145",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#146",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#147",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#148",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#149",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#150",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#151",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#152",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#153",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#154",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#155",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#156",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#157",
+   "geschwister": [
+    "T:messen.kreisberechnung#159",
+    "T:messen.kreisberechnung#161",
+    "T:messen.kreisberechnung#164",
+    "T:messen.kreisberechnung#166",
+    "T:messen.kreisberechnung#171",
+    "T:messen.kreisberechnung#172",
+    "T:messen.kreisberechnung#173",
+    "T:messen.kreisberechnung#176",
+    "T:messen.kreisberechnung#177",
+    "T:messen.kreisberechnung#178",
+    "T:messen.kreisberechnung#180"
+   ],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#158",
+   "geschwister": [
+    "T:messen.kreisberechnung#163",
+    "T:messen.kreisberechnung#185"
+   ],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#160",
+   "geschwister": [
+    "T:messen.kreisberechnung#174",
+    "T:messen.kreisberechnung#179",
+    "T:messen.kreisberechnung#181",
+    "T:messen.kreisberechnung#187"
+   ],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#162",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#165",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "b",
+    "f",
+    "g",
+    "i",
+    "j"
+   ],
+   "kritisch": true,
+   "beleg": "Mit π ≈ 3,14 gibt 3015 statt Soll 3017 (Toleranz 1): falsch. Zudem Tipp „Ausschnitt eines Kreisrings: Anteil·π·(R²−r²)“: Kreisring ist erst die Etappe danach, Tipp nennt den Ansatz.",
+   "vorschlag": "Hinweis korrigieren: π-Taste nennen; Kreisring in der Aufgabe erklären oder Aufgabe in die Etappe zusammengesetzt verschieben.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#167",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#168",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#169",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#170",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#175",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#182",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#183",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#184",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#186",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#188",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#189",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Text „Wie groß ist die Kreisfläche... Kreisdiagramm“: „Kreisdiagramm“ steht nicht auf den Karten und es liegt kein Bild bei; die 15 % stehen im Text. Soll 54°.",
+   "vorschlag": "Erklärung ergänzen: Satz zum Kreisdiagramm oder „Kreisdiagramm“ streichen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#190",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#191",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#192",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#193",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#194",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#195",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#196",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "„Welches Stück ist größer?“ ohne Angabe „Grundfläche/gleich hohe Torten“; Option 3 „ohne Höhe nicht sagen“ ist vertretbar, Lösungsweg vergleicht nur Grundflächen. Soll: Stück A.",
+   "vorschlag": "Hinweis korrigieren: „Welches Stück hat die größere Grundfläche?“ oder „gleich hohe Torten“ ergänzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#197",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#198",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#199",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#200",
+   "geschwister": [
+    "T:messen.kreisberechnung#202",
+    "T:messen.kreisberechnung#204",
+    "T:messen.kreisberechnung#207",
+    "T:messen.kreisberechnung#209",
+    "T:messen.kreisberechnung#211",
+    "T:messen.kreisberechnung#213",
+    "T:messen.kreisberechnung#231"
+   ],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Text nennt kein π; Karte lehrt „π ≈ 3,14“. Mit 3,14 ergibt sich 505,5 statt Soll 505,8 (Toleranz 0,1): falsch. Tipp „π-Taste“ kommt erst nach Knopfdruck.",
+   "vorschlag": "Hinweis korrigieren: „Rechne mit der π-Taste“ in die Aufgabe schreiben oder Toleranz auf 0,5 weiten.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#201",
+   "geschwister": [
+    "T:messen.kreisberechnung#208",
+    "T:messen.kreisberechnung#214",
+    "T:messen.kreisberechnung#215",
+    "T:messen.kreisberechnung#216",
+    "T:messen.kreisberechnung#217",
+    "T:messen.kreisberechnung#219",
+    "T:messen.kreisberechnung#220",
+    "T:messen.kreisberechnung#221",
+    "T:messen.kreisberechnung#222",
+    "T:messen.kreisberechnung#223",
+    "T:messen.kreisberechnung#224"
+   ],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "e",
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Text „Viertelkreis“, das Bild zeigt einen ganzen Kreis mit Dreieck M-A-B; „Sehne“ steht nicht auf den Karten. Soll 55,9 cm² stimmt.",
+   "vorschlag": "Hinweis korrigieren: Bild als Viertelkreis zeichnen; „Sehne“ erklären.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#203",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#205",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#206",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#210",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#212",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#218",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#225",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "sicherung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Text nennt kein π; Karte lehrt „π ≈ 3,14“. Mit 3,14 ergibt sich 9615 statt Soll 9617 (Toleranz 1): falsch. Tipp „π-Taste“ kommt erst nach Knopfdruck.",
+   "vorschlag": "Hinweis korrigieren: „Rechne mit der π-Taste“ in die Aufgabe schreiben oder Toleranz auf 0,5 weiten.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#226",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#227",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#228",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#229",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#230",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#232",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#233",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "e"
+   ],
+   "kritisch": false,
+   "beleg": "Bild zeigt vier ganze Kreise um die Ecken, der Text sagt Viertelkreise; die Restfläche ist nicht erkennbar abgesetzt. Mit Text lösbar. Soll 21,5 cm².",
+   "vorschlag": "Hinweis korrigieren: Bild nur mit den Viertelkreisen im Quadrat zeichnen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#234",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#235",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i",
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "Option 1 „Umfang mal Breite“ ist für den mittleren Umfang richtig (2π·r_m·b = π(R²−r²)); „Umfang“ nicht festgelegt. Soll: Option 3.",
+   "vorschlag": "Hinweis korrigieren: Option 1 ändern oder „Umfang des äußeren Kreises mal Breite“.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#236",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#237",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#238",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#239",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#240",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#241",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#242",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#243",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#244",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#245",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#246",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#247",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#248",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#249",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#250",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#251",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V067",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V068",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "kritisch": false,
+   "beleg": "Text mit π, zwei Durchmessern, Weg A und Weg B (Proportionalität in drei Sätzen): mehr als vier Angaben in einem Block. Soll 219,8 cm stimmt.",
+   "vorschlag": "neu schreiben: Weg B auf einen Satz kürzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V069",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V070",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V071",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "kritisch": false,
+   "beleg": "Text mit r, π, Weg A, Weg B (r = 1 → 3,14 cm², Längenfaktor 10, „passender Flächenfaktor“): mehr als vier Angaben in einem Block. Soll 314 cm².",
+   "vorschlag": "neu schreiben: Weg B auf einen Satz kürzen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V072",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V073",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V074",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V075",
+   "geschwister": [],
+   "etappe": "exakt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V076",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V077",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V078",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V079",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Kreissektor“ statt „Kreisausschnitt“ der Karte, nicht erklärt. Aufgabe ist nein_ersetzt (Nachfolger B:BB3-60 sagt Kreisausschnitt).",
+   "vorschlag": "sperren (schon ersetzt).",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V080",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Kreissektor“ statt „Kreisausschnitt“ der Karte, nicht erklärt; sonst lösbar. Soll 1535 cm² stimmt.",
+   "vorschlag": "Erklärung ergänzen: „Kreissektor (Kreisausschnitt)“.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V081",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Kreissektor“ statt „Kreisausschnitt“ der Karte, nicht erklärt; sonst lösbar. Soll 9 (·π) stimmt.",
+   "vorschlag": "Erklärung ergänzen: „Kreissektor (Kreisausschnitt)“.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V082",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V083",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K9B-V084",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "B:BB3-60",
+   "geschwister": [],
+   "etappe": "sektor",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-pool:a",
+   "geschwister": [],
+   "etappe": "umfang",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-pool:d",
+   "geschwister": [],
+   "etappe": "flaeche",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

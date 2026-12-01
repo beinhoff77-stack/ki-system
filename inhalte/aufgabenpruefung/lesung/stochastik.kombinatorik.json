@@ -1,0 +1,2357 @@
+{
+ "thema": "stochastik.kombinatorik",
+ "klasse": 5,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 218,
+ "aufgaben_abgedeckt": 311,
+ "eintraege": [
+  {
+   "schluessel": "T:stochastik.kombinatorik#0",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#1",
+   "geschwister": [
+    "T:stochastik.kombinatorik#11",
+    "T:stochastik.kombinatorik#35"
+   ],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#2",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#3",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#4",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#5",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#6",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#7",
+   "geschwister": [
+    "T:stochastik.kombinatorik#13",
+    "T:stochastik.kombinatorik#19"
+   ],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#8",
+   "geschwister": [
+    "T:stochastik.kombinatorik#14"
+   ],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#9",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#10",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#12",
+   "geschwister": [
+    "T:stochastik.kombinatorik#36"
+   ],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#15",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#16",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#17",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#18",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#20",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#21",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#22",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#23",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#24",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "\"Quersumme\" kommt auf keiner Karte des Themas vor und wird in Text und Tipp nicht erklärt.",
+   "vorschlag": "Erklärung ergänzen: \"Quersumme = alle Ziffern addiert\" in der Aufgabe",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#25",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#26",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#27",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#28",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#29",
+   "geschwister": [
+    "T:stochastik.kombinatorik#32",
+    "T:stochastik.kombinatorik#33",
+    "T:stochastik.kombinatorik#34"
+   ],
+   "etappe": "systematisch",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#30",
+   "geschwister": [
+    "T:stochastik.kombinatorik#31"
+   ],
+   "etappe": "systematisch",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#37",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#38",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#39",
+   "geschwister": [
+    "T:stochastik.kombinatorik#72",
+    "T:stochastik.kombinatorik#77"
+   ],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#40",
+   "geschwister": [
+    "T:stochastik.kombinatorik#42",
+    "T:stochastik.kombinatorik#44",
+    "T:stochastik.kombinatorik#47",
+    "T:stochastik.kombinatorik#49",
+    "T:stochastik.kombinatorik#52"
+   ],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#41",
+   "geschwister": [
+    "T:stochastik.kombinatorik#70",
+    "T:stochastik.kombinatorik#73",
+    "T:stochastik.kombinatorik#74",
+    "T:stochastik.kombinatorik#75",
+    "T:stochastik.kombinatorik#76"
+   ],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#43",
+   "geschwister": [
+    "T:stochastik.kombinatorik#55",
+    "T:stochastik.kombinatorik#57",
+    "T:stochastik.kombinatorik#68",
+    "T:stochastik.kombinatorik#69"
+   ],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#45",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#46",
+   "geschwister": [
+    "T:stochastik.kombinatorik#56",
+    "T:stochastik.kombinatorik#59",
+    "T:stochastik.kombinatorik#61"
+   ],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#48",
+   "geschwister": [
+    "T:stochastik.kombinatorik#71"
+   ],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#50",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#51",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#53",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#54",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#58",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#60",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#62",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#63",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#64",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#65",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#66",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#67",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#78",
+   "geschwister": [
+    "T:stochastik.kombinatorik#82"
+   ],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#79",
+   "geschwister": [
+    "T:stochastik.kombinatorik#81",
+    "T:stochastik.kombinatorik#113",
+    "T:stochastik.kombinatorik#116"
+   ],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#80",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#83",
+   "geschwister": [
+    "T:stochastik.kombinatorik#89",
+    "T:stochastik.kombinatorik#96",
+    "T:stochastik.kombinatorik#108",
+    "T:stochastik.kombinatorik#109",
+    "T:stochastik.kombinatorik#111",
+    "T:stochastik.kombinatorik#112",
+    "T:stochastik.kombinatorik#114",
+    "T:stochastik.kombinatorik#115"
+   ],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#84",
+   "geschwister": [
+    "T:stochastik.kombinatorik#94"
+   ],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#85",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#86",
+   "geschwister": [
+    "T:stochastik.kombinatorik#92",
+    "T:stochastik.kombinatorik#100"
+   ],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#87",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#88",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#90",
+   "geschwister": [
+    "T:stochastik.kombinatorik#107",
+    "T:stochastik.kombinatorik#110"
+   ],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#91",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#93",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#95",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#97",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#98",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#99",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#101",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#102",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#103",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#104",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#105",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#106",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#117",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "\"mit/ohne Zurücklegen\" ist auf den Karten nicht erklärt; der Tipp erklärt es erst nach Knopfdruck. Gleiches gilt für die Geschwister-Vorlagen #120, #126, #144–#152.",
+   "vorschlag": "Erklärung ergänzen oder im Text: \"Die Kugel kommt wieder in die Dose\"",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#118",
+   "geschwister": [
+    "T:stochastik.kombinatorik#121",
+    "T:stochastik.kombinatorik#134",
+    "T:stochastik.kombinatorik#146",
+    "T:stochastik.kombinatorik#153"
+   ],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#119",
+   "geschwister": [
+    "T:stochastik.kombinatorik#125"
+   ],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#120",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#122",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#123",
+   "geschwister": [
+    "T:stochastik.kombinatorik#128",
+    "T:stochastik.kombinatorik#137"
+   ],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#124",
+   "geschwister": [
+    "T:stochastik.kombinatorik#131",
+    "T:stochastik.kombinatorik#133"
+   ],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#126",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#127",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#129",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#130",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#132",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#135",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#136",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#138",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#139",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "\"mit/ohne Zurücklegen\" ist auf den Karten nicht erklärt; der Tipp erklärt es erst nach Knopfdruck. Gleiches gilt für die Geschwister-Vorlagen #120, #126, #144–#152.",
+   "vorschlag": "Erklärung ergänzen oder im Text: \"Die Kugel kommt wieder in die Dose\"",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#140",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#141",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#142",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#143",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#144",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#145",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#147",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#148",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#149",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#150",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#151",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#152",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#154",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#155",
+   "geschwister": [
+    "T:stochastik.kombinatorik#157",
+    "T:stochastik.kombinatorik#161",
+    "T:stochastik.kombinatorik#165",
+    "T:stochastik.kombinatorik#173",
+    "T:stochastik.kombinatorik#184",
+    "T:stochastik.kombinatorik#187",
+    "T:stochastik.kombinatorik#189",
+    "T:stochastik.kombinatorik#190",
+    "T:stochastik.kombinatorik#193"
+   ],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#156",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#158",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#159",
+   "geschwister": [
+    "T:stochastik.kombinatorik#166",
+    "T:stochastik.kombinatorik#172",
+    "T:stochastik.kombinatorik#174",
+    "T:stochastik.kombinatorik#186",
+    "T:stochastik.kombinatorik#188",
+    "T:stochastik.kombinatorik#191",
+    "T:stochastik.kombinatorik#192"
+   ],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#160",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#162",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#163",
+   "geschwister": [
+    "T:stochastik.kombinatorik#170"
+   ],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#164",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#167",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#168",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#169",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#171",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#175",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#176",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#177",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "\"Quersumme\" kommt auf keiner Karte des Themas vor und wird in Text und Tipp nicht erklärt.",
+   "vorschlag": "Erklärung ergänzen: \"Quersumme = alle Ziffern addiert\" in der Aufgabe",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#178",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#179",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#180",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#181",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp \"Wie viele Zahlen gibt es bei 3, 4, 5 Ziffern?\" enthält die Lösung 5 unter drei Probierwerten.",
+   "vorschlag": "Hinweis korrigieren: Formel n · (n − 1) nahelegen statt Werte nennen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#182",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#183",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#185",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#194",
+   "geschwister": [
+    "T:stochastik.kombinatorik#196",
+    "T:stochastik.kombinatorik#201",
+    "T:stochastik.kombinatorik#203",
+    "T:stochastik.kombinatorik#208",
+    "T:stochastik.kombinatorik#210",
+    "T:stochastik.kombinatorik#214"
+   ],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#195",
+   "geschwister": [
+    "T:stochastik.kombinatorik#199",
+    "T:stochastik.kombinatorik#205",
+    "T:stochastik.kombinatorik#213"
+   ],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#197",
+   "geschwister": [
+    "T:stochastik.kombinatorik#231"
+   ],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#198",
+   "geschwister": [
+    "T:stochastik.kombinatorik#202",
+    "T:stochastik.kombinatorik#211",
+    "T:stochastik.kombinatorik#223",
+    "T:stochastik.kombinatorik#224",
+    "T:stochastik.kombinatorik#225"
+   ],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#200",
+   "geschwister": [
+    "T:stochastik.kombinatorik#206"
+   ],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp \"Probiere: 3 Mannschaften → 3 Spiele, 4 → 6, 5 → 10\" nennt die Antwort (6 Spiele gehören zu 4 Mannschaften); Soll 4.",
+   "vorschlag": "Hinweis korrigieren: nur \"Rechne die Spiele für kleine Mannschaftszahlen aus\"",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#204",
+   "geschwister": [
+    "T:stochastik.kombinatorik#226",
+    "T:stochastik.kombinatorik#229"
+   ],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#207",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "\"Diagonale\" steht in keiner Karte des Themas und wird nur im Tipp umschrieben (Verbindungslinien minus Seiten); R:R5-V182 erklärt das Wort im Text.",
+   "vorschlag": "Erklärung ergänzen: Diagonale = Strecke zwischen zwei nicht benachbarten Ecken",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#209",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#212",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#215",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#216",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp \"Rechne für 6, 7, 8 Mannschaften …\" nennt die Lösung 8 unter drei Probierwerten.",
+   "vorschlag": "Hinweis korrigieren: ohne Zahlenvorgaben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#217",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#218",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#219",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#220",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#221",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#222",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "\"Diagonale\" steht in keiner Karte des Themas und wird nur im Tipp umschrieben (Verbindungslinien minus Seiten); R:R5-V182 erklärt das Wort im Text.",
+   "vorschlag": "Erklärung ergänzen: Diagonale = Strecke zwischen zwei nicht benachbarten Ecken",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#227",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#228",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#230",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#232",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#233",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#234",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#235",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#236",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#237",
+   "geschwister": [
+    "T:stochastik.kombinatorik#268"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#238",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#239",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#240",
+   "geschwister": [
+    "T:stochastik.kombinatorik#247"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#241",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#242",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#243",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#244",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#245",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#246",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#248",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#249",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#250",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#251",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#252",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#253",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#254",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#255",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#256",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#257",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#258",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#259",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#260",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#261",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#262",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#263",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#264",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#265",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#266",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#267",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.kombinatorik#269",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V023",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "d"
+   ],
+   "kritisch": false,
+   "beleg": "\"Quersumme\" nicht eingeführt; zusätzlich Weg A und Weg B plus Frage in einem Block (mehr als vier Angaben).",
+   "vorschlag": "Erklärung ergänzen: \"Quersumme = alle Ziffern addiert\" in der Aufgabe",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V024",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V025",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V026",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V171",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V172",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V173",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V174",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V175",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V176",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V177",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V178",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V179",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V180",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V181",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V182",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V183",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V184",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V136",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V137",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V138",
+   "geschwister": [],
+   "etappe": "systematisch",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V139",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V140",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V141",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V142",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V143",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V144",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V145",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V146",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V147",
+   "geschwister": [],
+   "etappe": "baumdiagramm",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V148",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V149",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V150",
+   "geschwister": [],
+   "etappe": "bedingungen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V151",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V152",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V153",
+   "geschwister": [],
+   "etappe": "grenzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V154",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V155",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V156",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-flug_toronto:c",
+   "geschwister": [],
+   "etappe": "zaehlprinzip",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-schatzsuche:c",
+   "geschwister": [],
+   "etappe": "reihenfolgen",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

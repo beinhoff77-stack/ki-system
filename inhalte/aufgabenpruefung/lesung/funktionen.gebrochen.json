@@ -1,0 +1,2335 @@
+{
+ "thema": "funktionen.gebrochen",
+ "klasse": 8,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 222,
+ "aufgaben_abgedeckt": 240,
+ "eintraege": [
+  {
+   "schluessel": "T:funktionen.gebrochen#0",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#1",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#2",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#3",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#4",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#5",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#6",
+   "geschwister": [
+    "T:funktionen.gebrochen#19"
+   ],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#7",
+   "geschwister": [
+    "T:funktionen.gebrochen#15"
+   ],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#8",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#9",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#10",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#11",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#12",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#13",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Etappe Definitionsmenge, verlangt aber die Gleichung 180/(n − 2) = 15 zu lösen (Soll 14); Gleichungen lösen steht erst in der Etappe Achsenpunkte.",
+   "vorschlag": "In Etappe Achsenpunkte/Sach verschieben oder Erklärung ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#14",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#16",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#17",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#18",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "korrektur",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Welche Zahl ist ausgeschlossen?“ bei Kosten pro Teilnehmer: Sachlage schließt auch negative und gebrochene x aus; gemeint ist nur der Nenner (Soll 0).",
+   "vorschlag": "Hinweis korrigieren: „Für welche Zahl wird der Nenner 0?“",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#20",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#21",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#22",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#23",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#24",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#25",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "sicherung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Welche Zahl ist ausgeschlossen?“ bei Personenzahl x: Soll −2 (Nenner 0); ein Kind kann „0 Personen“ meinen, weil −2 als Personenzahl ohnehin nicht vorkommt.",
+   "vorschlag": "Hinweis korrigieren: „Für welche Zahl wird der Nenner 0?“",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#26",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "sicherung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Welches v ist ausgeschlossen?“: Soll 0 (Nenner); negative v sind im Sachbezug ebenfalls ausgeschlossen. Frage trifft nur den Nenner, wenn so gesagt.",
+   "vorschlag": "Hinweis korrigieren: „Für welches v wird der Nenner 0?“",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#27",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#28",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#29",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#30",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#31",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#32",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#33",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#34",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#35",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#36",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#37",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#38",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#39",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "kritisch": false,
+   "beleg": "Nenner x² − 4 (Soll ℚ \\ {−2; 2}) braucht die binomische Formel (nur im Tipp) und zwei Lücken; die Karten zeigen nur lineare Nenner.",
+   "vorschlag": "In Pool bonus verschieben oder Erklärung ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#40",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#41",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#42",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#43",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#44",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#45",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#46",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#47",
+   "geschwister": [],
+   "etappe": "definitionsmenge",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#48",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#49",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#50",
+   "geschwister": [
+    "T:funktionen.gebrochen#56"
+   ],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#51",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp „Welche Zahl wird hinter dem Bruch addiert?“ passt nicht zu 5/x (dort steht keine Zahl); Kind kann 5 raten. Soll 0.",
+   "vorschlag": "Hinweis korrigieren: Tipp „Was bleibt für große x übrig?“",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#52",
+   "geschwister": [
+    "T:funktionen.gebrochen#55",
+    "T:funktionen.gebrochen#58"
+   ],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#53",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#54",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#57",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#59",
+   "geschwister": [
+    "T:funktionen.gebrochen#62",
+    "T:funktionen.gebrochen#67",
+    "T:funktionen.gebrochen#70"
+   ],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#60",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Etappe Asymptoten, verlangt aber f(x) = 2 zu lösen (4/(x − 1) = −1, Soll −3); diese Technik kommt erst in Etappe 3.",
+   "vorschlag": "In Etappe Achsenpunkte verschieben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#61",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#63",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#64",
+   "geschwister": [
+    "T:funktionen.gebrochen#69",
+    "T:funktionen.gebrochen#80"
+   ],
+   "etappe": "asymptoten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#65",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#66",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#68",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#71",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#72",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#73",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#74",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#75",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#76",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Etappe Asymptoten fragt die Nullstelle (Soll 0); Wort und Verfahren stehen erst in Etappe Achsenpunkte (Karte folgt später).",
+   "vorschlag": "In Etappe Achsenpunkte verschieben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#77",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#78",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#79",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#81",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#82",
+   "geschwister": [
+    "T:funktionen.gebrochen#90"
+   ],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#83",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#84",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#85",
+   "geschwister": [
+    "T:funktionen.gebrochen#105"
+   ],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#86",
+   "geschwister": [
+    "T:funktionen.gebrochen#109"
+   ],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#87",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#88",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#89",
+   "geschwister": [
+    "T:funktionen.gebrochen#95",
+    "T:funktionen.gebrochen#100"
+   ],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#91",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#92",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#93",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Einheit „hl“ (Hektoliter) ohne Erklärung; Soll 50 hl.",
+   "vorschlag": "Hinweis korrigieren: Einheit in Liter oder erklären",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#94",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#96",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#97",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#98",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#99",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#101",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#102",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#103",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#104",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#106",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#107",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#108",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Einheit „FE“ (Flächeneinheit) ist unbekannt; Soll 4 FE.",
+   "vorschlag": "Hinweis korrigieren: Einheit ausschreiben oder erklären",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#110",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#111",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#112",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#113",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#114",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#115",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#116",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#117",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#118",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#119",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#120",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#121",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#122",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#123",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "„Ab wie vielen Heften macht sie Gewinn?“ Soll 161; der Tipp „Bei der Nullstelle ist der Gewinn genau 0“ führt auf 160 (mein Durchgang: 160). Kind mit richtigem Ansatz bekommt „falsch“.",
+   "vorschlag": "Hinweis korrigieren: „kleinste Heftzahl mit Gewinn größer 0“ oder Frage auf Nullstelle umstellen; Tipp anpassen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#124",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#125",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#126",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#127",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#128",
+   "geschwister": [],
+   "etappe": "achsenpunkte",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#129",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#130",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#131",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#132",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#133",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#134",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#135",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#136",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#137",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#138",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#139",
+   "geschwister": [
+    "T:funktionen.gebrochen#153"
+   ],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#140",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#141",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#142",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#143",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#144",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#145",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#146",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#147",
+   "geschwister": [
+    "T:funktionen.gebrochen#154"
+   ],
+   "etappe": "parameter",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#148",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#149",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#150",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#151",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "sicherung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Option „im 2. und 4. Feld“: Felder/Quadranten und ihre Nummerierung stehen in keiner Karte; die Grafik hilft, die Zählung nicht. Soll (2).",
+   "vorschlag": "Erklärung ergänzen: „2. und 4. Quadrant: links oben und rechts unten“ im Text",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#152",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#155",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#156",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#157",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Option „im 2. und 4. Feld“ ohne Erklärung der Nummerierung (Feld statt Quadrant). Soll (2).",
+   "vorschlag": "Erklärung ergänzen: Lage der Felder im Text beschreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#158",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#159",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Option „im 2. und 4. Feld statt im 1. und 3.“ ohne Erklärung der Nummerierung. Soll (1).",
+   "vorschlag": "Erklärung ergänzen: Lage der Felder im Text beschreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#160",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#161",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#162",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„punktsymmetrisch“ und Symmetriezentrum stehen in keiner Karte; Soll b = 2, c = 3 folgt nur daraus.",
+   "vorschlag": "Erklärung ergänzen: ein Satz „Die Asymptoten kreuzen sich im Symmetriezentrum“",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#163",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#164",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#165",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#166",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#167",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#168",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#169",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#170",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#171",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#172",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#173",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#174",
+   "geschwister": [],
+   "etappe": "parameter",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#175",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#176",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#177",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#178",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#179",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#180",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#181",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#182",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#183",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#184",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#185",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#186",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#187",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#188",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#189",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#190",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#191",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#192",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#193",
+   "geschwister": [
+    "T:funktionen.gebrochen#200"
+   ],
+   "etappe": "beurteilen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#194",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#195",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#196",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#197",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#198",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#199",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#201",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#202",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#203",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#204",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#205",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#206",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#207",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#208",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#209",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#210",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#211",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#212",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#213",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#214",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„2. und 4. Quadranten“ ohne Erklärung der Nummerierung; andere Aufgaben sagen „Feld“ statt Quadrant. Soll (2) a < 0.",
+   "vorschlag": "Erklärung ergänzen oder einheitlich „links oben und rechts unten“ schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#215",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#216",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#217",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#218",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#219",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#220",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#221",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#222",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#223",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#224",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#225",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "c"
+   ],
+   "kritisch": false,
+   "beleg": "Term hier a/(x − b) + c, die Karte lehrt a/(x + b) + c; Asymptote ist hier x = +b statt x = −b. Soll 3; 1; 2.",
+   "vorschlag": "Hinweis korrigieren: Form wie in der Karte (x + b) wählen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#226",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#227",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#228",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#229",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#230",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#231",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#232",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#233",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#234",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#235",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#236",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#237",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#238",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-schuelerzeitung:c",
+   "geschwister": [],
+   "etappe": "asymptoten",
+   "pool": "expedition",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "e"
+   ],
+   "kritisch": false,
+   "beleg": "Graph zeigt k(x) ohne Term; „0,60 €“ in Option (1) ist nicht ablesbar, der Term 180/x steht nur im Tipp. Ich löste (1) durch Ausschluss; Soll (1).",
+   "vorschlag": "Hinweis korrigieren: Term oder Grenzwert im Text nennen",
+   "sichtbar_geprueft": true
+  }
+ ]
+}

@@ -634,58 +634,58 @@
    "lernkarte": "vorteil",
    "pool": "test",
    "stufe": 3,
-   "typ": "transfer",
+   "typ": "begruenden",
    "form": null,
    "antwortform": "zahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "bekanntes_produkt_wiederverwenden",
-   "bauplan": "e",
+   "idee": "umformungen_fuer_jede_zahl_beurteilen",
+   "bauplan": "f",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird ein Produkt mit kleinen Zahlen geschickt ausgerechnet; hier ist ein Teilprodukt mit großen Zahlen schon gegeben, und nur wer erkennt, dass Tauschen und Zusammenfassen den Wert nicht ändern, kann es wiederverwenden. Warum kein Schema: Kein geübtes Rechne-geschickt-Format; der direkte Weg (von links ausrechnen) ist lang, der kurze Weg ist die Einsicht (25 · 4) · (37 · 48). Ersetzt die frühere Test-Aufgabe mit 4 600 : 23 und Faktorpaaren (Blindlösung Welle 1: zu schwer).",
+   "abgrenzung": "Dort wird eine Gleichung mit festen Zahlen beurteilt, die man ausrechnen kann; hier steht □ für viele Zahlen, also hilft nur die Regel (tauschen und zusammenfassen nur bei plus und mal), und das glatte Paar in C muss man selbst finden (8 und 125 stehen getrennt). Anders als 034 (eine richtige Zeile unter vier festen Rechnungen wählen) wird jede Umformung für alle □ beurteilt und gezählt; anders als 032 werden keine zwei Produkte verglichen. Warum kein Schema: kein Rechne-geschickt- und kein Bestandsformat; ausrechnen geht nicht, weil □ nicht festliegt.",
    "regel": "rr.tauschen",
    "regel_name": "Tauschen, Klammern, Zusammenfassen",
    "fehlbilder": [
     {
-     "antwort": 1876,
-     "rechnung": "1776 + 100",
+     "antwort": 3,
+     "rechnung": "2 + 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "25 · 4 = 100 richtig zusammengefasst, die 100 aber zu 1 776 addiert statt malgenommen: 1 776 + 100"
+     "beschreibung": "Zeile D mitgezählt: geteilt und mal wie zweimal mal zusammengefasst"
     },
     {
-     "antwort": 44400,
-     "rechnung": "1776 * 25",
+     "antwort": 1,
+     "rechnung": "2 - 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur mit 25 malgenommen und die 4 vergessen: 1 776 · 25"
+     "beschreibung": "Zeile C nicht erkannt, weil das glatte Paar 8 und 125 nicht nebeneinander steht"
     },
     {
-     "antwort": 51504,
-     "rechnung": "1776 * (25 + 4)",
+     "antwort": 4,
+     "rechnung": "2 + 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die 25 und die 4 addiert statt malgenommen: 1 776 · (25 + 4)"
+     "beschreibung": "Alle Umformungen für richtig gehalten, weil überall glatte Zahlen entstehen"
     }
    ],
    "ersetzt_test": true,
-   "loesung_rechnung": "100 * 1776",
+   "loesung_rechnung": "1 + 1",
    "aufgabe": {
     "l": "vorteil",
     "t": "gesetze",
     "p": "test",
     "s": 3,
-    "g": "transfer",
+    "g": "begruenden",
     "y": "zahl",
     "f": {
-     "text": "Ein Kind hat schon ausgerechnet: 37 · 48 = 1 776. Welchen Wert hat 25 · 37 · 4 · 48?"
+     "text": "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um und glaubt, der Wert bleibe jedes Mal gleich. A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. Bei wie vielen der vier Umformungen bleibt der Wert für jede dieser Zahlen □ wirklich gleich?"
     },
     "o": {
-     "wert": 177600
+     "wert": 2
     },
-    "c": "100 * 1776",
-    "w": "Bei mal darf man tauschen und zusammenfassen, der Wert bleibt gleich: 25 · 37 · 4 · 48 = (25 · 4) · (37 · 48). 25 · 4 = 100 ist glatt, und 37 · 48 = 1 776 ist schon bekannt. Also ist der Wert 100 · 1 776 = 177 600. Ausrechnen von links (25 · 37 = 925, dann · 4, dann · 48) wäre mühsam."
+    "c": "1 + 1",
+    "w": "Tauschen und zusammenfassen darf man nur bei plus und mal. A: Nur mal; die 25 wird zur 4 getauscht, 4 · 25 = 100, der Wert bleibt gleich. C: Nur mal; 8, 125 und 3 werden nach vorn getauscht und zusammengefasst: 8 · 125 = 1 000 und 1 000 · 3 = 3 000, der Wert bleibt gleich. B: Bei minus wird zusammengefasst; mit □ = 200 ist links 200 − 75 − 25 = 100, rechts 200 − 50 = 150. D: Geteilt und mal werden zusammengefasst; mit □ = 200 ist links 200 : 25 · 4 = 32, rechts 200 : 100 = 2. Also bleibt der Wert nur bei A und C gleich: 2 Umformungen."
    }
   },
   {

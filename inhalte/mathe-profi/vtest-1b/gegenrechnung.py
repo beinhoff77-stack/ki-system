@@ -216,9 +216,11 @@ NEU.update({
     "Die Gleichung 6/(2x − a) + 4/(x + 3) = 2 hat die Definitionsmenge": lambda: next(a for a in range(-50, 51) if {F(a, 2), F(-3)} == {F(7), F(-3)}),
     "Zwei Rechtecke sind gleich lang": lambda: [len({F(0), F(3)}), 3, next(x for x in range(4, 100) if F(36, x) == F(24, x - 3))],
     "Ein Term wird so beschrieben: 5 geteilt durch": lambda: (lambda nst: [sum(1 for z in nst if z.denominator == 1), len(nst)])({F(-3, 2), F(0), F(6)}),
-    "In der Gleichung a/(x + 5) = 7/(x − 2)": _e20_kreuz_test,
-    "p und q sind beliebige Zahlen mit p ≠ −q": _e20_pq,
-    "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x)": lambda: _e20_c(4),
+    # Nachbesserung Welle 1, Runde 2 (028, 030, 033): durchprobieren auf dem Raster mit Nennerprüfung
+    "In der Gleichung □/(x − 2) = 6/(x + 2) fehlt": lambda: [[z for z in range(-30, 31) if F(z, 4 - 2) == F(6, 4 + 2)][0],
+                                                          [x for x in _e20_q() if x not in (2, -2) and F(3) / (x - 2) == F(6) / (x + 2)][0]],
+    "Teilt man 12 durch eine gedachte Zahl": lambda: [x for x in _e20_q() if x not in (0, -4) and F(12) / x == F(20) / (x + 4)][0],
+    "In der Gleichung (x + 6)/(x − 3) = c/(x − 3)": lambda: [c for c in range(1, 21) if not [x for x in _e20_q() if x != 3 and (x + 6) / (x - 3) == F(c) / (x - 3)]][0],
     # Nachbesserung Welle 1 (032): zwei Gleichungen, Lösungsmengen auf dem Raster mit Nennerprüfung
     "Gegeben sind die Gleichungen A: x/(x − 5)": lambda: [len([x for x in _e20_q() if x != 5 and x / (x - 5) == F(5) / (x - 5) + 2]),
                                                       [x for x in _e20_q() if x != 5 and x / (x - 5) == F(3) / (x - 5) + 2][0]],
@@ -228,9 +230,13 @@ NEU.update({
     "Lena löst 5/(x + 3) + 2/x": lambda: [3, sum(1 for x in _e20_q() if x not in (0, -3) and F(5) / (x + 3) + F(2) / x == (x - 12) / (x * x + 3 * x))],
     "Die Gleichung 5/(x + 4) = 2/(x − 1) hat die Definitionsmenge": lambda: [next(q for q in range(-10, 11) if F(-4) + q == 0), len({F(-4)})],
     # Nachbesserung Welle 1 (037): Zucker z in Gramm durchprobieren, bis Mehl : Zucker = 5 : 2 im ganzen Teig
-    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2": lambda: next(z for z in range(0, 2001) if 400 * 2 == 5 * (100 + z)),
+    # Nachbesserung Welle 1, Runde 2 (037): Alis und Beas Gleichung je durchprobieren, fertiger Teig = Mehl + ganzer Zucker
+    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2": lambda: (lambda ali, bea: [ali, bea, 400 + 100 + bea])(
+        next(x for x in range(0, 2001) if F(5, 2) == F(400, x or 1) and x), next(x for x in range(0, 2001) if F(5, 2) == F(400, 100 + x))),
     "Mia ist 6 Jahre alt": lambda: [10 + (9 - 6), F(9, 6) * 10],
-    "Eine Schorle enthält Saft und Wasser im Verhältnis 1 : 3": lambda: [next(w for w in range(1, 100) if 2 * (1 + w) == 2 * 2 * (1 + 3))],
+    # Nachbesserung Welle 1, Runde 3 (039): Wasser in ml dazugießen, bis Saft : ganze Schorle = 1 : 8
+    "Eine Schorle besteht aus 200 ml Saft und 600 ml Wasser": lambda: (lambda w: [200 + 600 + w, w, F(600 + w, 200)])(
+        next(w for w in range(0, 5001) if F(200, 200 + 600 + w) == F(1, 8))),
     "Für zwei positive Zahlen a und b gilt a : b = 4 : 5": lambda: (F(50) - 40) / 40 * 100,
 })
 

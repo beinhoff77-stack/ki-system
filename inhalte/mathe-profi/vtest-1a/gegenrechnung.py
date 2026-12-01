@@ -167,13 +167,12 @@ wahl("030", "Es benennt den Term nach dem Rechenzeichen, das ganz rechts",
 wahl("026", "Setzt man den ganzen Term in eine Klammer", all(namen[letzter_schritt("(" + t + ") · 2")] == "Produkt" for t in ("20 − 5 + 3", "7 + 3 · 5", "8 : 2", "4 · 6 − 1"))
      and namen[letzter_schritt("2 · 3 + 4")] == "Summe" and namen[letzter_schritt("7 + 3 · 5")] == "Summe")
 # vorteil
-# 031 (Nachbesserung Welle 1): Wert von 25 · 37 · 4 · 48 aus 37 · 48 = 1 776; hier ganz ausgerechnet (von links) und gegen den Umweg geprüft
-assert 37 * 48 == 1776
-_w031 = 1
-for _f in (25, 37, 4, 48):
-    _w031 *= _f
-assert _w031 == (25 * 4) * 1776
-zahl("031", _w031)
+# 031 (Nachbesserung Welle 1, Runde 2): die vier Umformungen aus dem Fragetext lesen und für □ = 200, 300, …, 9 900 auswerten
+_t031 = Q["031"]["f"]["text"]
+_zeilen031 = re.findall(r"\b[ABCD]: ([^.]+?) = ([^.]+?)\.", _t031)
+assert len(_zeilen031) == 4, _zeilen031
+_n031 = sum(all(term(l.replace("□", str(q))) == term(r.replace("□", str(q))) for q in range(200, 10000, 100)) for l, r in _zeilen031)
+zahl("031", _n031)
 wahl("032", "Die Produkte sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
 zahl("033", (748362 - 199997) - (748362 - 200000 - 3))
 wahl_genau("034", lambda o: term(o.split(" = ")[0]) == term(o.split(" = ")[1]))

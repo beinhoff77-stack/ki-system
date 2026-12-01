@@ -171,6 +171,12 @@ def teil2(paare):
         assert zahl(pg, f"select count(*) from schule.aufgabe where id in ({', '.join(map(str, ids.values()))})") == 0, 'Live-Kennnummer im Nachbau schon belegt'
         pg.sql('alter table schule.aufgabe disable trigger aufgabe_schutz;\n' + ''.join(f'update schule.aufgabe set id = {ids[k]} where id = {nb[k]};\n' for k in ids)
                + "alter table schule.aufgabe enable trigger aufgabe_schutz;\nselect setval(pg_get_serial_sequence('schule.aufgabe', 'id'), (select max(id) from schule.aufgabe));\n")
+        # Live-Altzustand (Probelauf 02.12.): auf dem Platz des Vorgängers von BB6-58 (Einheit 94) liegt eine zweite freigegebene Aufgabe mit anderem Vorrat,
+        # anderer Lernkarte und anderem Inhalt (live: id 30575, test, zylinder_oberflaeche) – das Paket muss trotzdem laufen
+        platz58 = zahl(pg, f"select reihenfolge from schule.aufgabe where id = {ids['BB6-58']}")
+        pg.sql("insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, loesung, tipp, loesungsweg, reihenfolge, pool, freigegeben, stufe) values "
+               f"(94, 'zylinder_oberflaeche', 'zahl', '{{\"text\": \"Ein Becher ohne Deckel (Nachbau)\"}}', '{{\"wert\": 1}}', null, 'w', {platz58}, 'test', true, 2);")
+        assert zahl(pg, f"select count(*) from schule.aufgabe where einheit_id = 94 and reihenfolge = {platz58} and freigegeben") == 2
         probe, einsp = PAKETE[0].read_text(encoding='utf-8'), PAKETE[1].read_text(encoding='utf-8')
         assert probe == B.paket(paare, True) and einsp == B.paket(paare, False)
         vor = {t: sig(pg, t) for t in TABELLEN}
@@ -196,13 +202,17 @@ def teil2(paare):
         aus = 'alter table schule.aufgabe disable trigger aufgabe_schutz;\n'
         for satz, erw in ((aus + f"update schule.aufgabe set tipp = coalesce(tipp, '') || ' ' where id = {ids['BB6-24']};\n", 'abweichend: Tipp'),
                           (aus + f"update schule.aufgabe set freigegeben = false where id = {ids['BB6-24']};\n", 'BB6-24'),
+                          ("insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antworten, loesung, tipp, loesungsweg, reihenfolge, pool, freigegeben, stufe) "
+                           f"select einheit_id, variante_gruppe, antworttyp, frage, antworten, loesung, tipp, loesungsweg, reihenfolge, pool, true, stufe from schule.aufgabe where id = {ids['BB6-58']};\n",
+                           'BB6-58: 2 alte'),
                           (f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ((select min(id) from schule.aufgabe a where a.id not in "
                            f"({', '.join(map(str, ids.values()))})), 'VT9Z-9995', {ids['BB6-24']}, false);\n", 'steht in schule.aufgabe_vtest')):
             for paket_ in (einsp, probe):
                 out = pg.sql(satz + ein(paket_), erwartet_fehler=erw)
                 assert 'BB6 ABBRUCH' in out, (erw, out[-500:])
         nichts_geaendert('Negativfälle')
-        print('Negativfälle: Kennnummern vertauscht, Tipp des Test-Vorgängers geändert, Test-Vorgänger gesperrt, Vorgänger in aufgabe_vtest -> Abbruch')
+        print('Negativfälle: Kennnummern vertauscht, Tipp des Test-Vorgängers geändert, Test-Vorgänger gesperrt, Vorgänger von BB6-58 mit gleichem Inhalt doppelt auf seinem Platz, '
+              'Vorgänger in aufgabe_vtest -> Abbruch; zweite Aufgabe anderen Vorrats/anderer Lernkarte auf demselben Platz (Live-Altzustand Einheit 94) -> läuft')
         q_test = ("\\pset tuples_only on\nselect string_agg(einheit_id || '/' || variante_gruppe || ':' || n, ',' order by einheit_id, variante_gruppe) from "
                   "(select einheit_id, variante_gruppe, count(*) n from schule.aufgabe where pool = 'test' and freigegeben group by 1, 2) q;")
         test_vor = pg.sql(q_test).strip()

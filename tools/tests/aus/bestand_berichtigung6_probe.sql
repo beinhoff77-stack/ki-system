@@ -1,7 +1,7 @@
 -- Bestands-Berichtigung 6 (PROBELAUF (rollt am Ende ALLES zurück)): 47 Paare (alte Aufgabe -> berichtigte neue), 0 Regeln, 99 Fehlbilder, 8 Einheiten.
 -- Gleiches Verfahren wie Bestands-Berichtigung 1 bis 3 (tools/bestand_berichtigung6_sql.py; Paket von tools/bestand_berichtigung3_sql.py übernommen). Alle 47 Paare sind Pflicht, keins wird übersprungen.
 -- Inhaltsprobe je Paar: die über Einheit, Vorrat, Lernkarte, Antworttyp, Frage-JSON, Antworten, Lösung (Runden-Aufgaben: Platz) erkannte alte Aufgabe muss
--- auch Tipp, Lösungsweg und genau die alten Fehlbilder haben, ihr Platz darf nicht doppelt belegt sein; Gegenprobe Einheit/Stufe/Vorrat/Antworttyp/Teilfähigkeit und Kennnummer.
+-- auch Tipp, Lösungsweg und genau die alten Fehlbilder haben, ihr Platz darf nicht mit gleichem Vorrat, Lernkarte und Inhalt doppelt belegt sein (BB6); Gegenprobe Einheit/Stufe/Vorrat/Antworttyp/Teilfähigkeit und Kennnummer.
 -- Kennnummer-Probe je Paar vor der Erkennung: die Zeile mit der live gelesenen Kennnummer muss da sein und den erwarteten Stand haben.
 -- ALLE ODER KEINS (Urteil 1264): ein offener Verweis (Mischkarte, laufende Testsitzung, falscher 1. Anlauf ohne Folgeversuch) auf eine alte Aufgabe
 -- bricht den GANZEN Lauf ab (Meldung nennt Paar und Verweis); „zurueckgestellt“ im Bericht ist darum immer []. statement_timeout 170 s (wie Bestands-Berichtigung 3:
@@ -191,7 +191,10 @@ begin
                or exists (select 1 from jsonb_array_elements(zw.fb_alt) y where not exists (select 1 from schule.aufgabe_fehlbild x where x.aufgabe_id = alt.id
                  and x.nr = (y->>'nr')::smallint and (x.art, x.luecke, x.wert, x.beschreibung, x.fehlbild, x.regel)
                  is not distinct from (y->>'art', (y->>'luecke')::smallint, y->>'wert', y->>'text', y->>'fehlbild', y->>'regel'))) then 'alte Fehlbilder' end,
-        case when exists (select 1 from schule.aufgabe x where x.einheit_id = alt.einheit_id and x.reihenfolge = alt.reihenfolge and x.id <> alt.id) then 'alter Platz doppelt belegt' end);
+        case when exists (select 1 from schule.aufgabe x where x.einheit_id = alt.einheit_id and x.reihenfolge = alt.reihenfolge and x.id <> alt.id
+          and x.pool is not distinct from alt.pool and x.variante_gruppe is not distinct from alt.variante_gruppe and x.antworttyp is not distinct from alt.antworttyp
+          and x.frage is not distinct from alt.frage and x.antworten is not distinct from alt.antworten and x.loesung is not distinct from alt.loesung)
+          then 'alter Platz doppelt belegt mit gleichem Inhalt (Erkennung mehrdeutig)' end);
       if d <> '' then fehler := fehler || format('%s: alte Aufgabe %s (%s) über den Inhalt erkannt, aber abweichend: %s', z.bb, alt.id, zw.vorgaenger, d); continue; end if;
       if exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = alt.id or k.ersetzt_test = alt.id) then
         fehler := fehler || format('%s: alte Aufgabe %s (%s) steht in schule.aufgabe_vtest (als neue Verstehens-Aufgabe oder als ersetzte Test-Aufgabe) – nicht sperren, erst klären', z.bb, alt.id, zw.vorgaenger); continue; end if;

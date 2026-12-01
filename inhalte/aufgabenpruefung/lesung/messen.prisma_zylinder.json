@@ -1,0 +1,2824 @@
+{
+ "thema": "messen.prisma_zylinder",
+ "klasse": 8,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2318ae2f8504bee36dd2110d111b708d9",
+ "vorlagen_gelesen": 262,
+ "aufgaben_abgedeckt": 347,
+ "eintraege": [
+  {
+   "schluessel": "T:messen.prisma_zylinder#0",
+   "geschwister": [
+    "T:messen.prisma_zylinder#4"
+   ],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#1",
+   "geschwister": [
+    "T:messen.prisma_zylinder#28",
+    "T:messen.prisma_zylinder#30"
+   ],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#2",
+   "geschwister": [
+    "T:messen.prisma_zylinder#6"
+   ],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#3",
+   "geschwister": [
+    "T:messen.prisma_zylinder#11",
+    "T:messen.prisma_zylinder#32",
+    "T:messen.prisma_zylinder#37"
+   ],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#5",
+   "geschwister": [
+    "T:messen.prisma_zylinder#29",
+    "T:messen.prisma_zylinder#34",
+    "T:messen.prisma_zylinder#36"
+   ],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#7",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#8",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#9",
+   "geschwister": [
+    "T:messen.prisma_zylinder#27",
+    "T:messen.prisma_zylinder#35"
+   ],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#10",
+   "geschwister": [
+    "T:messen.prisma_zylinder#33"
+   ],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Querschnitt“ steht in der Etappe prisma_volumen noch nicht auf der Karte (erst in prisma_umstellen erklärt); gemeint ist die Grundfläche. Lösbar, wenn das Kind das Wort kennt.",
+   "vorschlag": "Erklärung ergänzen: „Querschnitt (= Grundfläche des Prismas)“ in die Aufgabe.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#12",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#13",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Querschnitt“ steht in der Etappe prisma_volumen noch nicht auf der Karte (erst in prisma_umstellen erklärt); gemeint ist die Grundfläche. Lösbar, wenn das Kind das Wort kennt.",
+   "vorschlag": "Erklärung ergänzen: „Querschnitt (= Grundfläche des Prismas)“ in die Aufgabe.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#14",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#15",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#16",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#17",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#18",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "„h_D“ (Dreieckshöhe) steht nicht auf den Karten; Tipp „Erst die Dreiecksfläche, dann mal Körperhöhe“ gibt Option 2 fast wörtlich wieder. Soll Option 2.",
+   "vorschlag": "Erklärung ergänzen: „h_D = Höhe des Dreiecks“ in die Aufgabe; Tipp ändern.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#19",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#20",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#21",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#22",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#23",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "d"
+   ],
+   "kritisch": false,
+   "beleg": "Wort „Querschnitt“ in der Etappe noch unerklärt; dazu sechs Angaben (60, 40, 30, 2 m, Beine 50 cm, 35 kg), zwei davon Köder. Soll 300 l.",
+   "vorschlag": "Erklärung ergänzen: „Querschnitt = Grundfläche“; Beine und Gewicht streichen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#24",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#25",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#26",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#31",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "korrektur",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Querschnitt“ steht in der Etappe prisma_volumen noch nicht auf der Karte (erst in prisma_umstellen erklärt); gemeint ist die Grundfläche. Lösbar, wenn das Kind das Wort kennt.",
+   "vorschlag": "Erklärung ergänzen: „Querschnitt (= Grundfläche des Prismas)“ in die Aufgabe.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#38",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#39",
+   "geschwister": [
+    "T:messen.prisma_zylinder#43"
+   ],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#40",
+   "geschwister": [
+    "T:messen.prisma_zylinder#53",
+    "T:messen.prisma_zylinder#69",
+    "T:messen.prisma_zylinder#73"
+   ],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#41",
+   "geschwister": [
+    "T:messen.prisma_zylinder#48"
+   ],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#42",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#44",
+   "geschwister": [
+    "T:messen.prisma_zylinder#64",
+    "T:messen.prisma_zylinder#72"
+   ],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#45",
+   "geschwister": [
+    "T:messen.prisma_zylinder#65",
+    "T:messen.prisma_zylinder#71"
+   ],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#46",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#47",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#49",
+   "geschwister": [
+    "T:messen.prisma_zylinder#66"
+   ],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#50",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#51",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#52",
+   "geschwister": [
+    "T:messen.prisma_zylinder#67",
+    "T:messen.prisma_zylinder#68"
+   ],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "e"
+   ],
+   "kritisch": false,
+   "beleg": "Netzbild zeigt drei gleich breite Rechtecke (15/18/..), die Dreiecke hängen an den 15-cm-Flächen statt an der 18-cm-Seite (g = 18). Text reicht zur Lösung. Soll 1176 cm².",
+   "vorschlag": "Hinweis korrigieren: Netz maßstäblich zeichnen, Dreiecke an die 18-cm-Fläche.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#54",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#55",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#56",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#57",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#58",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#59",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#60",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "kritisch": false,
+   "beleg": "Fünf Maße (6, 5,2, 20, 200 g, 3,49 €) in einem Text, zwei davon Köder, in der Etappe prisma_oberflaeche. Soll 391 cm² (Toleranz 1) stimmt.",
+   "vorschlag": "neu schreiben: Gewicht und Preis streichen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#61",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#62",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#63",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#70",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#74",
+   "geschwister": [
+    "T:messen.prisma_zylinder#80"
+   ],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#75",
+   "geschwister": [
+    "T:messen.prisma_zylinder#83",
+    "T:messen.prisma_zylinder#108",
+    "T:messen.prisma_zylinder#113"
+   ],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#76",
+   "geschwister": [
+    "T:messen.prisma_zylinder#78"
+   ],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#77",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#79",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#81",
+   "geschwister": [
+    "T:messen.prisma_zylinder#104",
+    "T:messen.prisma_zylinder#109",
+    "T:messen.prisma_zylinder#112"
+   ],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#82",
+   "geschwister": [
+    "T:messen.prisma_zylinder#106"
+   ],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#84",
+   "geschwister": [
+    "T:messen.prisma_zylinder#111"
+   ],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#85",
+   "geschwister": [
+    "T:messen.prisma_zylinder#95"
+   ],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#86",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#87",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#88",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#89",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#90",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#91",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#92",
+   "geschwister": [
+    "T:messen.prisma_zylinder#105",
+    "T:messen.prisma_zylinder#107",
+    "T:messen.prisma_zylinder#110"
+   ],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#93",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#94",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#96",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#97",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#98",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#99",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#100",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#101",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#102",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#103",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#114",
+   "geschwister": [
+    "T:messen.prisma_zylinder#130"
+   ],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#115",
+   "geschwister": [
+    "T:messen.prisma_zylinder#148",
+    "T:messen.prisma_zylinder#152"
+   ],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#116",
+   "geschwister": [
+    "T:messen.prisma_zylinder#120"
+   ],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#117",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#118",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#119",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#121",
+   "geschwister": [
+    "T:messen.prisma_zylinder#134",
+    "T:messen.prisma_zylinder#150"
+   ],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#122",
+   "geschwister": [
+    "T:messen.prisma_zylinder#149"
+   ],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#123",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#124",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#125",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#126",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#127",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#128",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#129",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#131",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp „Ein Zylinder ist wie ein Prisma mit Kreis als Grundfläche“ gibt Option 1 fast wörtlich wieder; die Frage ist reine Wiedergabe der Karte. Soll Option 1.",
+   "vorschlag": "Hinweis korrigieren: Tipp auf die Formel der Karte verweisen, ohne die Option zu nennen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#132",
+   "geschwister": [
+    "T:messen.prisma_zylinder#153"
+   ],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#133",
+   "geschwister": [
+    "T:messen.prisma_zylinder#146",
+    "T:messen.prisma_zylinder#151",
+    "T:messen.prisma_zylinder#155"
+   ],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#135",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#136",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#137",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#138",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#139",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#140",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#141",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#142",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#143",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#144",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#145",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#147",
+   "geschwister": [
+    "T:messen.prisma_zylinder#154"
+   ],
+   "etappe": "zylinder_volumen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#156",
+   "geschwister": [
+    "T:messen.prisma_zylinder#163"
+   ],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#157",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#158",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#159",
+   "geschwister": [
+    "T:messen.prisma_zylinder#174",
+    "T:messen.prisma_zylinder#191",
+    "T:messen.prisma_zylinder#194",
+    "T:messen.prisma_zylinder#195"
+   ],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#160",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#161",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#162",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#164",
+   "geschwister": [
+    "T:messen.prisma_zylinder#188"
+   ],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#165",
+   "geschwister": [
+    "T:messen.prisma_zylinder#186",
+    "T:messen.prisma_zylinder#190",
+    "T:messen.prisma_zylinder#192"
+   ],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#166",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#167",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#168",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#169",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#170",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#171",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#172",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#173",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#175",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#176",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#177",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#178",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#179",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#180",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#181",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Text nennt kein π. Wer mit 3,14 rechnet, erhält 5652 statt Soll 5655 (Toleranz 1): falsch. Tipp nennt keine π-Taste. Andere Rohr-Aufgaben haben Toleranz 4.",
+   "vorschlag": "Hinweis korrigieren: „Rechne mit der π-Taste“ ergänzen oder Toleranz auf 4 weiten.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#182",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#183",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#184",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#185",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#187",
+   "geschwister": [
+    "T:messen.prisma_zylinder#189"
+   ],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#193",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#196",
+   "geschwister": [
+    "T:messen.prisma_zylinder#201"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#197",
+   "geschwister": [
+    "T:messen.prisma_zylinder#224"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#198",
+   "geschwister": [
+    "T:messen.prisma_zylinder#207"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#199",
+   "geschwister": [
+    "T:messen.prisma_zylinder#218"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#200",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Sein Wasser wird in einen Quader gegossen“: ob der Trog voll ist, steht nicht da. Soll rechnet mit dem ganzen Trogvolumen (24,5 cm).",
+   "vorschlag": "Hinweis korrigieren: „Der volle Trog“ schreiben.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#202",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#203",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#204",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#205",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#206",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#208",
+   "geschwister": [
+    "T:messen.prisma_zylinder#219"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#209",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#210",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#211",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#212",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#213",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#214",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#215",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#216",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#217",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#220",
+   "geschwister": [
+    "T:messen.prisma_zylinder#225"
+   ],
+   "etappe": "sach",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#221",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#222",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#223",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#226",
+   "geschwister": [
+    "T:messen.prisma_zylinder#227"
+   ],
+   "etappe": "sach",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#228",
+   "geschwister": [
+    "T:messen.prisma_zylinder#255",
+    "T:messen.prisma_zylinder#261"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#229",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#230",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#231",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#232",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#233",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#234",
+   "geschwister": [
+    "T:messen.prisma_zylinder#244",
+    "T:messen.prisma_zylinder#258"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#235",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#236",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#237",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#238",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#239",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#240",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#241",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#242",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#243",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#245",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#246",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#247",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#248",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#249",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#250",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#251",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#252",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#253",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#254",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#256",
+   "geschwister": [
+    "T:messen.prisma_zylinder#264",
+    "T:messen.prisma_zylinder#265"
+   ],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#257",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#259",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#260",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#262",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#263",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#266",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#267",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#268",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#269",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#270",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#271",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#272",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„h_D = 4 cm“ ohne Erklärung der Bezeichnung (Dreieckshöhe); sonst eindeutig. Soll 120 cm³.",
+   "vorschlag": "Erklärung ergänzen: „h_D = Höhe des Dreiecks“.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#273",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#274",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#275",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#276",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#277",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#278",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#279",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Höhenunterschied der Endflächen senkrecht gemessen 250 m“ klingt nach Steigung, nicht nach Abstand der Endflächen; Soll rechnet 40 · 250. Sachlage kaum vorstellbar.",
+   "vorschlag": "neu schreiben: Länge/Abstand der Endflächen nennen, Sachlage prüfen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#280",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#281",
+   "geschwister": [
+    "T:messen.prisma_zylinder#282",
+    "T:messen.prisma_zylinder#283"
+   ],
+   "etappe": "cavalieri",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#284",
+   "geschwister": [
+    "T:messen.prisma_zylinder#285",
+    "T:messen.prisma_zylinder#286",
+    "T:messen.prisma_zylinder#287",
+    "T:messen.prisma_zylinder#288",
+    "T:messen.prisma_zylinder#289"
+   ],
+   "etappe": "cavalieri",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#290",
+   "geschwister": [
+    "T:messen.prisma_zylinder#291",
+    "T:messen.prisma_zylinder#292"
+   ],
+   "etappe": "cavalieri",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#293",
+   "geschwister": [
+    "T:messen.prisma_zylinder#294"
+   ],
+   "etappe": "cavalieri",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#295",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#296",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#297",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#298",
+   "geschwister": [],
+   "etappe": "cavalieri",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V058",
+   "geschwister": [
+    "B:BB1-T08"
+   ],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Kathete“ fehlt auf den Karten (Pythagoras erst Klasse 9); die Aufgaben des Themas sagen sonst „Seite am rechten Winkel“. Soll 6 cm stimmt.",
+   "vorschlag": "Erklärung ergänzen: „Kathete = Seite am rechten Winkel“.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V059",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V055",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V056",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V057",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V058",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V059",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V060",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V061",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V062",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V063",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V064",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V065",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V066",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V067",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V068",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V069",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V070",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V071",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V072",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V073",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V074",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V075",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V142",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V143",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Katheten 6 cm und 5 cm“: Wort steht nicht auf den Karten; sonst „Seite am rechten Winkel“. Soll 120 cm³ stimmt.",
+   "vorschlag": "Erklärung ergänzen: „Katheten = Seiten am rechten Winkel“.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V144",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V145",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V146",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V147",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V148",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V149",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V150",
+   "geschwister": [],
+   "etappe": "prisma_umstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V151",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V152",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V153",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V154",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V155",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V156",
+   "geschwister": [],
+   "etappe": "zylinder_oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V157",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V158",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V159",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V160",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V161",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V162",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-pool:b",
+   "geschwister": [],
+   "etappe": "zylinder_volumen",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-zelt:b",
+   "geschwister": [],
+   "etappe": "prisma_volumen",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-zelt:c",
+   "geschwister": [],
+   "etappe": "prisma_oberflaeche",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

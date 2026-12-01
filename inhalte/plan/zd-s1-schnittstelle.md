@@ -11,6 +11,54 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 - Über der Landkarte und in der Lehrer-Übersicht steht ein voraussichtliches Fertig-Datum mit Lage. Es rechnet sich nach jeder Landung neu.
 - Nichts ist fest verdrahtet: keine Daten, Klassen oder Kinder im Code. Die App rechnet nichts selbst.
 
+## ZD-S2: Ab dem Setzen zählen (für den App-Helfer)
+
+Paket `supabase/migrations/20261215_zd_s2_start_tag.sql` (Probe `tools/tests/aus/zd_s2_probe.sql`, Test `tools/tests/zd_s2_test.py`), nicht eingespielt.
+Setzt ZD-S1 Fassung 7 voraus.
+
+**Regel des Nutzers:** Das Tempo eines Ziels zählt erst ab dem Tag, an dem das Ziel gesetzt wurde. Der bisherige Durchschnitt zählt nicht. Am Starttag stehen nur das Zieldatum und der Bedarf je Lerntag.
+
+**Neue Felder in `ziel`** (Kind- und Lehrer-Feld; Konto, Übersicht, Lesen, Pflegen, Vorschau):
+
+| Feld | Bedeutung |
+|---|---|
+| `start_tag` | Tag des Setzens bzw. des ausdrücklichen Neubeginns (Zone des Kindes) |
+| `seit_start` `{lerntage, landungen, tage_ohne_pause}` | Lerntage, eigene Landungen und Tage ohne Pause von `start_tag` bis heute |
+| `soll_ist.start_offen` | offene Etappen beim Start (bei der ersten Pflege festgehalten) |
+| `soll_ist.soll_bis_heute` | Etappen, die bei gleichmäßigem Tempo bis gestern hätten wegfallen sollen: `start_offen` × (Tage ohne Pause von Start bis gestern) ÷ (Tage ohne Pause von Start bis Zieldatum) |
+| `soll_ist.ist_bis_heute` | tatsächlich weggefallene offene Etappen (`start_offen` − `offene_etappen`) |
+| `soll_ist.differenz` | Ist − Soll; > 0 = vor dem Plan |
+| `soll_ist.tage_ohne_pause_gesamt`, `tage_ohne_pause_vergangen` | die beiden Tageszahlen der Rechnung |
+
+**Neue Lage:** `lage = 'gestartet'` mit `grund = 'seit_start_zu_wenig'`.
+- Bedingung: Seit dem Start gibt es weniger als `mindest_lerntage` Lerntage, oder bei Tempo je Woche weniger als 7 Tage ohne Pause.
+- Dann gibt es kein `prognose_datum` und kein `tage_abstand`. Geliefert werden `zieldatum`, `offene_etappen`, `verbleibende_lerntage`, `noetig_je_lerntag`, `seit_start` und `soll_ist`.
+- Anzeige z. B.: „Ziel gestartet am … – nötig 1,6 Etappen je Lerntag“. Neutral, nicht als „hinterher“.
+- `grund = 'noch_kein_lerntag'` gibt es nicht mehr (fällt unter `gestartet`).
+- `hinterher` bleibt bei `keine_lerntage_mehr` (Zieldatum vorbei oder nur Pausen) und bei `keine_landung` (genug Grundlage seit dem Start, aber keine eigene Landung).
+
+**Tempo** (beide Arten) nur ab `start_tag`:
+- `lerntag`: die letzten n Lerntage, nur solche ab Start.
+- `woche`: Fenster von max(Start, heute − n Wochen) bis heute, ohne Pausen.
+- `tempo.von` liegt nie vor `start_tag`. Landungen vor dem Start zählen nie zum Tempo; welche Etappen schon gelandet sind (Stand), bleibt unverändert.
+
+**Setzen:**
+- Ein neues Ziel beginnt immer heute.
+- Ändern (`ziel_id`) behält den Starttag. Nur mit `neu_zaehlen: true` beginnt die Zählung heute neu (`start_offen` neu).
+- Die Antwort hat `neu_gezaehlt`.
+- Edge-Funktion: `neu_zaehlen?` bei `schule_ziel_setzen` und `schule_ziel_vorschau` ergänzen.
+
+**Vorschau:**
+- Gleiche Regel wie Setzen: Ein neues Ziel startet heute, ist also `gestartet` ohne Prognose.
+- Neu: `tempo_bisher: {lerntag, woche}`. Das ist das Tempo der letzten Lerntage bzw. Wochen ohne Starttag, nur als Information für den Leiter (getrennt anzeigen, z. B. „bisher etwa 1,2 je Lerntag“). Es geht in nichts ein.
+- Dazu `neu_gezaehlt`.
+
+**Lesen:** `verlauf[]` enthält `start_tag` und `start_offen`.
+
+**Vorhandene Ziele beim Einspielen:**
+- `start_tag` = Tag von `am` (Setzen) in der Zone des Kindes.
+- `start_offen` wird bei der Pflege am Ende des Pakets festgehalten. Für diese Ziele beginnt `soll_ist` also beim Einspielen, nicht beim Setzen.
+
 ## 0e. Änderungen gegenüber Fassung 6 (für den App-Helfer)
 
 - **Keine Feldänderung.** Die Zeitzone des Kindes wird je Vorgang (Vorschau, Lesen, Setzen, Pflegen) EINMAL gelesen und zusammen mit dem Zeitpunkt weitergereicht: an Eingabeprüfung, Formulargrenzen, Kalender, Landungsdaten und Tagesvergleich.

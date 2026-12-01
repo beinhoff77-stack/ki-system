@@ -15,9 +15,8 @@ Erzeugt
   tools/tests/aus/kl7l_probe.sql                     Probelauf: macht alles, vergleicht, endet IMMER mit „KL7-L PROBELAUF bestanden – {…}“ (oder ABBRUCH)
 Aufruf:  python3 -I tools/kl7l_sql.py               -> schreibt die Dateien, druckt md5
          python3 -I tools/kl7l_sql.py --pruefen     -> schreibt nichts; Rückgabe 1, wenn eine Datei nicht dem Stand entspricht
-         python3 -I tools/kl7l_sql.py --erlauben gym_ring,wieder_offen --aus DATEI
-                                                    -> Einspiel-Variante NACH einer Entscheidung des Nutzers (die strenge Fassung bricht ab, wenn sich
-                                                       Gym-Zahlen ändern oder ein geschaffter Flug wieder offen würde); nicht im Repo.
+Erlaubnis (Entscheidung des Nutzers nach dem Live-Probelauf): Gym Klasse 7 je Lernendem höchstens +1 Etappe (gelandet höchstens +1), Pflichtzahl gleich;
+„wieder offen“ bleibt verboten.
 """
 import hashlib
 import json
@@ -89,13 +88,11 @@ def daten():
     return out, n_auf, n_fb, weg_alle
 
 
-def paket(probe, erlauben=()):
+def paket(probe):
     et, n_auf, n_fb, weg = daten()
     js = json.dumps({'etappen': et}, ensure_ascii=False, separators=(',', ':'))
     assert '$kj$' not in js and '$kl7$' not in js
-    gym_ok = 'gym_ring' in erlauben
-    wo_ok = 'wieder_offen' in erlauben
-    titel = 'Probelauf – rollt am Ende ALLES zurück' if probe else ('Einspielen' + (f' (erlaubt nach Entscheidung: {", ".join(sorted(erlauben))})' if erlauben else ''))
+    titel = 'Probelauf – rollt am Ende ALLES zurück' if probe else 'Einspielen'
     s = f"""-- KL7-L: drei neue Etappen (RS-Lücken Kl. 7) in die geteilten Themen 44 und 46 ({titel}).
 -- Erzeugt von tools/kl7l_sql.py aus dem Schreiber-Stand {SCHREIBER_COMMIT} (inhalte/themen, inhalte/kann, inhalte/plan/luecken-kl7-rs-fehlbilder.json,
 -- inhalte/plan/regelbezug-lernkarten.json) – nicht von Hand ändern. Test: tools/tests/kl7l_test.py (Nachbau).
@@ -118,19 +115,19 @@ def paket(probe, erlauben=()):
 -- JE KIND vorher/nachher (Bericht): Gruppe; je Teil Stufe, Etappen, gelandet, Route-Status; Schuljahr Klasse 7 (gym_by, rs_by: Etappen gesamt/
 --   gelandet, Pflicht gesamt/gelandet) aus schule.schuljahr_fluege_alle; Ziel (schule.ziel_rechnen, ZD-S1, falls eingespielt); nachbessern (NB-S)
 --   und thema_stufe aller ANDEREN Flüge müssen gleich bleiben. „wieder offen“ = Teil vorher komplett/wiederholung oder Ort fertig, nachher nicht.
--- STRENG (Einspielen ohne Erlaubnis): Abbruch, wenn ein geschaffter Flug wieder offen würde oder sich eine Gym-Zahl im Schuljahr ändert –
---   beides ist eine Entscheidung des Nutzers (Probelauf zeigt es; danach Variante mit --erlauben erzeugen).
+-- ENTSCHEIDUNG DES NUTZERS (nach dem Live-Probelauf d4743bfe): Gym Klasse 7 darf sich ändern, aber NUR so: je Lernendem Etappen gesamt höchstens
+--   +1 (seite_winkel als Kür in 44 Teil 1), gelandet höchstens +1 (nur ein fertiger Flug zählt mit allen Etappen), Pflicht gesamt und Pflicht gelandet
+--   unverändert. Jede andere Gym-Änderung = Abbruch. „Wieder offen“ = Abbruch. Die Probe prüft genau denselben Weg: sie meldet „PROBELAUF bestanden“
+--   nur, wenn das Einspielen durchliefe, sonst „PROBELAUF NICHT bestanden“ mit vollem Bericht.
 -- Zustand: keine der drei Etappen da -> einspielen; alle drei vollständig da -> „schon eingespielt, nichts geändert“; sonst Abbruch.
 -- Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 300 s.
 do $kl7$
 declare
   v_d constant jsonb := $kj${js}$kj$::jsonb;
   v_probe constant boolean := {'true' if probe else 'false'};
-  v_gym_ok constant boolean := {'true' if gym_ok else 'false'};
-  v_wo_ok constant boolean := {'true' if wo_ok else 'false'};
   x jsonb; a jsonb; f jsonb; r record; fehler text[] := '{{}}'; v_th bigint; v_e bigint; v_n int; v_da int := 0; v_zustand text;
   v_inh jsonb; v_pos int; v_status text; v_max int; v_id bigint; v_land bigint; v_c int; v_b jsonb; v_v jsonb; v_liste jsonb; v_k text;
-  v_vor jsonb; v_nach jsonb; v_kinder jsonb := '[]'::jsonb; v_wo jsonb := '[]'::jsonb; v_gym jsonb := '[]'::jsonb; v_kurz jsonb; v_n_fb int := 0; v_n_rg int := 0;
+  v_vor jsonb; v_nach jsonb; v_kinder jsonb := '[]'::jsonb; v_wo jsonb := '[]'::jsonb; v_gym jsonb := '[]'::jsonb; v_gym_zu jsonb := '[]'::jsonb; v_stop text[] := '{{}}'; v_kurz jsonb; v_n_fb int := 0; v_n_rg int := 0;
   v_n_lz int; v_ab_vor int; v_ab_nach int; v_befund text[] := '{{}}'; v_lehrplan jsonb := '[]'::jsonb; v_zu record;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '300s', true);
@@ -367,7 +364,15 @@ begin
         v_wo := v_wo || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th', 'vorher', v_b, 'nachher', f); end if;
     end loop;
     if v_v->'sj7'->'gym_by' is distinct from x->'sj7'->'gym_by' then
-      v_gym := v_gym || jsonb_build_object('kind', x->'l', 'vorher', v_v->'sj7'->'gym_by', 'nachher', x->'sj7'->'gym_by'); end if;
+      v_gym := v_gym || jsonb_build_object('kind', x->'l', 'vorher', v_v->'sj7'->'gym_by', 'nachher', x->'sj7'->'gym_by');
+      -- erlaubt (Entscheidung des Nutzers): Etappen +0/+1, gelandet +0/+1, Pflicht und Pflicht gelandet gleich
+      if not (coalesce((x#>>'{{sj7,gym_by,etappen}}')::int, 0) - coalesce((v_v#>>'{{sj7,gym_by,etappen}}')::int, 0) between 0 and 1
+              and coalesce((x#>>'{{sj7,gym_by,gelandet}}')::int, 0) - coalesce((v_v#>>'{{sj7,gym_by,gelandet}}')::int, 0) between 0 and 1
+              and (x#>'{{sj7,gym_by,pflicht}}') is not distinct from (v_v#>'{{sj7,gym_by,pflicht}}')
+              and (x#>'{{sj7,gym_by,pflicht_gelandet}}') is not distinct from (v_v#>'{{sj7,gym_by,pflicht_gelandet}}')) then
+        v_gym_zu := v_gym_zu || jsonb_build_object('kind', x->'l', 'vorher', v_v->'sj7'->'gym_by', 'nachher', x->'sj7'->'gym_by');
+      end if;
+    end if;
     v_kinder := v_kinder || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teile_vorher', v_v->'teile', 'teile_nachher', x->'teile',
                   'kl7_vorher', v_v->'sj7', 'kl7_nachher', x->'sj7', 'ziel_vorher', v_v->'ziel', 'ziel_nachher', x->'ziel');
   end loop;
@@ -375,16 +380,18 @@ begin
   v_kurz := jsonb_build_object('zustand', case v_zustand when 'alt' then 'eingespielt' else 'schon eingespielt, nichts geändert' end,
     'schreiber_commit', '{SCHREIBER_COMMIT}', 'einheiten', (select jsonb_object_agg(lz, jsonb_build_object('thema', th, 'einheit', e)) from kl_ziel),
     'aufgaben', (select count(*) from kl_neu), 'regeln_neu', v_n_rg, 'fehlbilder_neu', v_n_fb, 'lernziel_zeilen_neu', v_n_lz,
-    'wieder_offen', jsonb_array_length(v_wo), 'gym_klasse7_geaendert', jsonb_array_length(v_gym), 'vorpruefung', to_jsonb(v_befund),
+    'wieder_offen', jsonb_array_length(v_wo), 'gym_klasse7_geaendert', jsonb_array_length(v_gym), 'gym_ausserhalb_erlaubnis', jsonb_array_length(v_gym_zu), 'vorpruefung', to_jsonb(v_befund),
     'zuordnungen_der_teile', (select jsonb_object_agg(q.th, q.z) from (select z0.thema_id th, jsonb_agg(jsonb_build_object('eintrag', z0.eintrag_id, 'bezug', z0.bezug, 'pruefstatus', z0.pruefstatus, 'etappen', z0.etappen) order by z0.eintrag_id) z
                                from schule.zuordnung z0 where z0.thema_id in (select th from kl_ziel) group by z0.thema_id) q));
+  if jsonb_array_length(v_wo) > 0 then v_stop := v_stop || format('ein geschaffter Flug würde wieder offen: %s', v_wo); end if;
+  if jsonb_array_length(v_gym_zu) > 0 then v_stop := v_stop || format('Gym Klasse 7 ändert sich mehr als erlaubt (+1 Etappe, Pflicht gleich): %s', v_gym_zu); end if;
+  if cardinality(v_befund) > 0 then v_stop := v_stop || format('Vorprüfung: %s', array_to_string(v_befund, ' | ')); end if;
   if v_probe then
-    raise exception 'KL7-L PROBELAUF bestanden – % – Lehrplan: % – wieder offen: % – Gym Klasse 7: % – je Kind: % – ALLES zurückgerollt (nichts eingespielt)', v_kurz::text, v_lehrplan::text, v_wo::text, v_gym::text, v_kinder::text;
+    raise exception 'KL7-L PROBELAUF % – % – Lehrplan: % – wieder offen: % – Gym Klasse 7: % – je Kind: % – ALLES zurückgerollt (nichts eingespielt)',
+      case when cardinality(v_stop) = 0 then 'bestanden' else 'NICHT bestanden (Einspielen würde abbrechen: ' || array_to_string(v_stop, ' | ') || ')' end,
+      v_kurz::text, v_lehrplan::text, v_wo::text, v_gym::text, v_kinder::text;
   end if;
-  if jsonb_array_length(v_wo) > 0 and not v_wo_ok then
-    raise exception 'KL7-L ABBRUCH – nichts geändert, Entscheidung des Nutzers nötig: ein geschaffter Flug würde wieder offen: %', v_wo::text; end if;
-  if jsonb_array_length(v_gym) > 0 and not v_gym_ok then
-    raise exception 'KL7-L ABBRUCH – nichts geändert, Entscheidung des Nutzers nötig: Gym-Zahlen Klasse 7 ändern sich: %', v_gym::text; end if;
+  if cardinality(v_stop) > 0 then raise exception 'KL7-L ABBRUCH – nichts geändert: %', array_to_string(v_stop, ' | '); end if;
   if v_zustand = 'neu' then raise notice 'KL7-L schon eingespielt, nichts geändert – %', v_kurz::text;
   else raise notice 'KL7-L eingespielt – % – wieder offen: % – Gym Klasse 7: % – je Kind: %', v_kurz::text, v_wo::text, v_gym::text, v_kinder::text; end if;
 end $kl7$;
@@ -505,14 +512,6 @@ def dateien():
 
 
 def main(argv):
-    if '--erlauben' in argv:
-        erl = set(argv[argv.index('--erlauben') + 1].split(','))
-        assert erl <= {'gym_ring', 'wieder_offen'}, erl
-        ziel = Path(argv[argv.index('--aus') + 1])
-        t = paket(False, erl)
-        ziel.write_text(t, encoding='utf-8')
-        print(f'{ziel}  {len(t.encode())} Bytes  md5 {md5(t)}')
-        return 0
     pruefen = '--pruefen' in argv
     falsch = 0
     for pfad, inhalt in dateien().items():

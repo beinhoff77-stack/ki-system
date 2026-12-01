@@ -120,7 +120,8 @@ create function schule.schuljahr_fluege_alle(p_l bigint, p_voll boolean default 
          coalesce(jsonb_array_length(e.inhalt#>array['bewertung', 'pflicht_je_schulart', case sa when 'gym_by' then 'gym_by' else 'rs_I' end]), 0),
          (select count(*)::int from schule.karte_stand k where k.lernender_id = p_l and k.einheit_id = e.id and k.sitzt
              and e.inhalt#>array['bewertung', 'pflicht_je_schulart', case sa when 'gym_by' then 'gym_by' else 'rs_I' end] ? k.lernziel)
-    from unnest(array['gym_by', 'rs_by']) sa, schule.thema t join schule.einheit e on e.id = schule.thema_einheit(t.id);
+    from unnest(array['gym_by', 'rs_by']) sa, schule.thema t join schule.einheit e on e.id = schule.thema_einheit(t.id)
+   where sa <> 'gym_by' or coalesce(jsonb_array_length(e.inhalt#>'{bewertung,pflicht_je_schulart,gym_by}'), 1) > 0;   -- Teil ohne Gym-Pflicht = Zusatz (wie live 46 Teil 2)
 $f$;
 create function schule.nachbessern(p_l bigint) returns jsonb language sql stable set search_path to '' as $f$
   select coalesce(jsonb_agg(k.lernziel order by k.lernziel), '[]') from schule.karte_stand k where k.lernender_id = p_l and not k.sitzt and k.sitzt_am is not null $f$;
@@ -203,8 +204,6 @@ def teil2(probe, einsp, et):
     bindir = T.pg_bin()
     if not bindir:
         print('Teil 2 übersprungen: kein lokales PostgreSQL'); return
-    erlaubt = K.paket(False, {'gym_ring', 'wieder_offen'})
-    nur_gym = K.paket(False, {'gym_ring'})
     pg = T.PG(bindir)
     try:
         pg.sql(nachbau())
@@ -217,20 +216,19 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         pg.sql(daten(et))
         z0 = w(pg, ZAEHLEN)
         # Probelauf (wie der Projektleiter und direkt): bestanden, nichts geändert, Befunde ausgewiesen
-        out = pg.paket(probe, 'KL7-L PROBELAUF bestanden')
-        pg.sql(probe, 'KL7-L PROBELAUF bestanden')
+        out = pg.paket(probe, 'KL7-L PROBELAUF NICHT bestanden (Einspielen würde abbrechen: ein geschaffter Flug würde wieder offen')
+        pg.sql(probe, 'KL7-L PROBELAUF NICHT bestanden')
         assert w(pg, ZAEHLEN) == z0
         m = fehler(out)
         assert '"zustand": "eingespielt"' in m and '"aufgaben": 90' in m and '"wieder_offen": 1' in m, m[:1500]
         assert '"gym_klasse7_geaendert": 3' in m, m[:1500]
         assert '"was": "keine Zuordnung zu diesem Teil – nichts geändert"' in m and '"Etappenliste leer (unbekannt) – nichts zu tun"' in m \
             and '"Etappe wird hinter vektor_koordinaten ergänzt"' in m and '"vorpruefung": []' in m, m[:3000]
-        wo = json.loads(m[m.index('wieder offen: ') + len('wieder offen: '):m.index(' – Gym Klasse 7:')])
+        wo = json.loads(m[m.rindex(' – wieder offen: ') + len(' – wieder offen: '):m.rindex(' – Gym Klasse 7:')])
         assert len(wo) == 1 and wo[0]['kind'] == 2 and wo[0]['teil'] == 146 and wo[0]['vorher']['stufe'] == 'komplett' and wo[0]['nachher']['pflicht_offen'] == 2, wo
         print('Probelauf: rollt zurück; weist Kind 2 (RS, 46 Teil 2 geschafft) als „wieder offen“ (2 neue Pflicht-Etappen) und die Gym-Zahl Klasse 7 aller Kinder aus')
         # streng: Abbruch, nichts geändert
-        out = pg.paket(einsp, 'Entscheidung des Nutzers nötig: ein geschaffter Flug würde wieder offen')
-        out = pg.paket(nur_gym, 'Entscheidung des Nutzers nötig: ein geschaffter Flug würde wieder offen')
+        out = pg.paket(einsp, 'KL7-L ABBRUCH – nichts geändert: ein geschaffter Flug würde wieder offen')
         assert w(pg, ZAEHLEN) == z0
         # Negativfälle (jeweils in einer Transaktion, die abbricht)
         for vor, meldung in (
@@ -238,21 +236,36 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
                 ("insert into schule.reise_stadt (art, land_id, name, breite, laenge, geonames_id, reihenfolge) values ('reserve', 1, 'x', 0, 0, 202217, 99);", 'schon vergeben'),
                 ("update schule.einheit set status = 'geprueft' where id = 154; update schule.einheit set inhalt = jsonb_set(inhalt, '{etappen}', (inhalt->'etappen') || '[{\"lernziel\": \"verketten\"}]') where id = 154; update schule.einheit set status = 'freigegeben' where id = 154;", 'Teilstand'),
                 ("update schule.einheit set inhalt = inhalt #- '{bewertung,pflicht_je_schulart}', status = 'geprueft' where id = 57;", 'keine Pflicht je Gruppe')):
-            o = pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${erlaubt}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH – nichts geändert')
+            o = pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${einsp}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH – nichts geändert')
             assert meldung in fehler(o), (meldung, fehler(o)[:400])
         assert w(pg, ZAEHLEN) == z0
         # alle Befunde in EINEM Lauf: Probe besteht und nennt beide, Einspielen bricht mit beiden ab
         vor = ("insert into schule.testsitzung (lernender_id, einheit_id, status) values (3, 57, 'laeuft');"
                "insert into schule.reise_stadt (art, land_id, name, breite, laenge, geonames_id, reihenfolge) values ('reserve', 1, 'x', 0, 0, 202217, 99);")
-        o = fehler(pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L PROBELAUF bestanden'))
+        o = fehler(pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L PROBELAUF NICHT bestanden'))
         assert 'offene Test-Sitzung' in o and 'Muhanga (Gitarama)' in o and '"wieder_offen": 1' in o, o[:2500]
-        o = fehler(pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${erlaubt}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH'))
+        o = fehler(pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${einsp}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH'))
         assert 'offene Test-Sitzung' in o and 'Muhanga (Gitarama)' in o, o[:1500]
         assert w(pg, ZAEHLEN) == z0
-        print('Streng: Abbruch „Entscheidung nötig“; Abbruch bei offener Test-Sitzung, belegter Stadt, Teilstand, fehlender Pflicht je Gruppe – nichts geändert')
+        # Kind 2 hat 46 Teil 2 nicht ganz geschafft (wie live: wieder offen 0) -> Probe besteht, Gym +1 erlaubt
+        pg.sql("update schule.karte_stand set sitzt = false where lernender_id = 2 and lernziel = 'vektor_koordinaten'; update schule.route set status = 'offen' where lernender_id = 2;")
+        z0 = w(pg, ZAEHLEN)
+        m = fehler(pg.paket(probe, 'KL7-L PROBELAUF bestanden'))
+        assert '"wieder_offen": 0' in m and '"gym_klasse7_geaendert": 3' in m and '"gym_ausserhalb_erlaubnis": 0' in m, m[:1500]
+        # Gym-Änderung größer als erlaubt (Attrappe zählt Gym doppelt) -> Probe NICHT bestanden, Einspielen bricht ab
+        doppelt = ("create or replace function pg_temp.x() returns void language sql as $$ select null::void $$;"
+                   "alter function schule.schuljahr_fluege_alle(bigint, boolean) rename to schuljahr_fluege_alle_1;"
+                   "create function schule.schuljahr_fluege_alle(p_l bigint, p_voll boolean default false) returns table (schulart text, klasse int, thema_id bigint, mit_einheit boolean, "
+                   "pflicht boolean, etappen int, gelandet int, etappen_pflicht int, gelandet_pflicht int) language sql stable set search_path to '' as $f$ "
+                   "select schulart, klasse, thema_id, mit_einheit, pflicht, case when schulart = 'gym_by' then etappen * 2 else etappen end, gelandet, etappen_pflicht, gelandet_pflicht "
+                   "from schule.schuljahr_fluege_alle_1(p_l, p_voll) $f$;")
+        pg.sql(doppelt + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;', 'Gym Klasse 7 ändert sich mehr als erlaubt')
+        pg.sql(doppelt + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${einsp}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH – nichts geändert: Gym Klasse 7 ändert sich mehr als erlaubt')
+        assert w(pg, ZAEHLEN) == z0
+        print('Wieder offen -> Probe NICHT bestanden und Einspielen Abbruch; Gym +1 erlaubt (Probe bestanden), Gym mehr -> Abbruch; Abbruch bei offener Test-Sitzung, belegter Stadt, Teilstand, fehlender Pflicht je Gruppe – nichts geändert')
         # nach Entscheidung (Variante mit Erlaubnis): eingespielt
         alt_fb = w(pg, "select md5(string_agg(x::text, '|' order by aufgabe_id, nr)) from schule.aufgabe_fehlbild x;")
-        out = pg.paket(erlaubt)
+        out = pg.paket(einsp)
         assert 'KL7-L eingespielt' in out, out[-800:]
         n_fb = sum(len(a['fb']) for e in et for a in e['aufgaben'])
         assert w(pg, "select count(*) from schule.aufgabe where id > 100;") == '90'
@@ -279,8 +292,6 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         print(f'Einspielen (nach Entscheidung): 90 Aufgaben, {n_fb} Fehlbilder, 90 Regeln, Etappen an der Stelle, Pflicht je Gruppe (Gym nie), Städte nachgerückt, '
               'Lehrplan-Einträge, neue Pflicht-Zeilen je Kind, bestehende Zeilen gleich')
         z1 = w(pg, ZAEHLEN)
-        out = pg.paket(erlaubt)
-        assert 'KL7-L schon eingespielt, nichts geändert' in out and w(pg, ZAEHLEN) == z1, out[-600:]
         out = pg.paket(einsp)
         assert 'KL7-L schon eingespielt, nichts geändert' in out and w(pg, ZAEHLEN) == z1
         pg.paket(probe, '"zustand": "schon eingespielt, nichts geändert"')

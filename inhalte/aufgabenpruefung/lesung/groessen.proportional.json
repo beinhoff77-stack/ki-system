@@ -1,0 +1,2873 @@
+{
+ "thema": "groessen.proportional",
+ "klasse": 5,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 264,
+ "aufgaben_abgedeckt": 362,
+ "eintraege": [
+  {
+   "schluessel": "T:groessen.proportional#0",
+   "geschwister": [
+    "T:groessen.proportional#5"
+   ],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#1",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#2",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#3",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#4",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#6",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#7",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#8",
+   "geschwister": [
+    "T:groessen.proportional#17"
+   ],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#9",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#10",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#11",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#12",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#13",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Option „Anzahl der Kerzen → Brenndauer der Kerzen“ lässt sich auch als Gesamtbrenndauer lesen (dann proportional); zweite Lesart neben dem Hahn. Soll: Hahn.",
+   "vorschlag": "Optionstext präzisieren („Brenndauer jeder einzelnen Kerze“)."
+  },
+  {
+   "schluessel": "T:groessen.proportional#14",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#15",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#16",
+   "geschwister": [
+    "T:groessen.proportional#32"
+   ],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#18",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "g"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp fragt „Was kostet nichts? Gibt es einen festen Betrag?“ – Aufgabe handelt von Keksen je Packung, nicht von Preisen; Soll (48 Kekse) stimmt.",
+   "vorschlag": "Hinweis korrigieren (auf Kekse/Packungen beziehen)."
+  },
+  {
+   "schluessel": "T:groessen.proportional#19",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#20",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#21",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#22",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Falsche Optionen „jede Stunde fehlen 2 cm“ und „nach 5 Stunden sind es 10 cm“ sind für sich wahre Aussagen (Vorgabe 10); Soll [1] stimmt.",
+   "vorschlag": "Falsche Optionen ohne wahre Begründung neu formulieren."
+  },
+  {
+   "schluessel": "T:groessen.proportional#23",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#24",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#25",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#26",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp „Denk an das Quadrat“: im Aufgabentext kommt kein Quadrat vor; er verweist auf frühere Aufgaben und weist nur auf Option 3 (0→0, 1→1, 2→4).",
+   "vorschlag": "Hinweis korrigieren."
+  },
+  {
+   "schluessel": "T:groessen.proportional#27",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#28",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#29",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#30",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#31",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#33",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#34",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#35",
+   "geschwister": [
+    "T:groessen.proportional#37"
+   ],
+   "etappe": "erkennen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#36",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#38",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#39",
+   "geschwister": [
+    "T:groessen.proportional#152",
+    "T:groessen.proportional#155",
+    "T:groessen.proportional#160"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#40",
+   "geschwister": [
+    "T:groessen.proportional#67",
+    "T:groessen.proportional#159"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#41",
+   "geschwister": [
+    "T:groessen.proportional#148",
+    "T:groessen.proportional#150",
+    "T:groessen.proportional#179",
+    "T:groessen.proportional#187",
+    "T:groessen.proportional#188"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#42",
+   "geschwister": [
+    "T:groessen.proportional#73"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#43",
+   "geschwister": [
+    "T:groessen.proportional#166",
+    "T:groessen.proportional#181"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#44",
+   "geschwister": [
+    "T:groessen.proportional#49"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#45",
+   "geschwister": [
+    "T:groessen.proportional#50",
+    "T:groessen.proportional#158",
+    "T:groessen.proportional#164"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "18 kg → 12 kg ist kein ganzer Faktor; Tipp „kleinere Menge, die in beiden steckt“, Soll-Weg über 3 kg. Zwischenmenge steht erst in Etappe geschickt; Karte vervielfachen: nur mal/geteilt.",
+   "vorschlag": "Hinweis korrigieren oder Aufgabe in Etappe „geschickt“ verschieben."
+  },
+  {
+   "schluessel": "T:groessen.proportional#46",
+   "geschwister": [
+    "T:groessen.proportional#168",
+    "T:groessen.proportional#182",
+    "T:groessen.proportional#186"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#47",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#48",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#51",
+   "geschwister": [
+    "T:groessen.proportional#154",
+    "T:groessen.proportional#184"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#52",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Zwei Fragen im Text: „Was kosten 8 Hefte?“ und „Mit welcher Zahl … malnehmen?“; die Optionen (12/2/8/4) passen nur zur zweiten. Soll [1] = 2.",
+   "vorschlag": "Erste Frage streichen (neu schreiben)."
+  },
+  {
+   "schluessel": "T:groessen.proportional#53",
+   "geschwister": [
+    "T:groessen.proportional#65"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#54",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#55",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#56",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#57",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "20 → 35 Waggons kein ganzer Faktor; Tipp „Zwischenzahl, die in 20 und 35 passt“, Soll-Weg über 5 Waggons. Zwischenmenge erst in Etappe geschickt, nicht in Karte vervielfachen.",
+   "vorschlag": "Hinweis korrigieren oder in Etappe „geschickt“ verschieben."
+  },
+  {
+   "schluessel": "T:groessen.proportional#58",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#59",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#60",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#61",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#62",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#63",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#64",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "„Es wird vergrößert, sodass es 10 cm breit wird“: dass die Höhe im gleichen Verhältnis wächst, steht nicht da. Soll 15 cm.",
+   "vorschlag": "Hinweis korrigieren („maßstabsgetreu“)."
+  },
+  {
+   "schluessel": "T:groessen.proportional#66",
+   "geschwister": [
+    "T:groessen.proportional#70"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#68",
+   "geschwister": [
+    "T:groessen.proportional#151"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#69",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#71",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#72",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#74",
+   "geschwister": [
+    "T:groessen.proportional#156",
+    "T:groessen.proportional#180",
+    "T:groessen.proportional#183"
+   ],
+   "etappe": "vervielfachen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#75",
+   "geschwister": [
+    "T:groessen.proportional#81",
+    "T:groessen.proportional#100",
+    "T:groessen.proportional#101",
+    "T:groessen.proportional#102",
+    "T:groessen.proportional#103",
+    "T:groessen.proportional#105",
+    "T:groessen.proportional#107",
+    "T:groessen.proportional#109"
+   ],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#76",
+   "geschwister": [
+    "T:groessen.proportional#78",
+    "T:groessen.proportional#80",
+    "T:groessen.proportional#82",
+    "T:groessen.proportional#85"
+   ],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#77",
+   "geschwister": [
+    "T:groessen.proportional#88",
+    "T:groessen.proportional#90",
+    "T:groessen.proportional#104",
+    "T:groessen.proportional#106",
+    "T:groessen.proportional#108"
+   ],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#79",
+   "geschwister": [
+    "T:groessen.proportional#83"
+   ],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#84",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#86",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#87",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#89",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#91",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#92",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#93",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#94",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#95",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#96",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#97",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#98",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Bonus: Lösung nur über a·a = 144 (Soll-Weg k·k = 16); für Klasse 5 sehr schwer, Tipp („alles mit dem Wert zu 1 ausdrücken“) hilft wenig. Soll 12 stimmt.",
+   "vorschlag": "Als Bonus belassen oder vereinfachen."
+  },
+  {
+   "schluessel": "T:groessen.proportional#99",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#110",
+   "geschwister": [
+    "T:groessen.proportional#122",
+    "T:groessen.proportional#144"
+   ],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#111",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#112",
+   "geschwister": [
+    "T:groessen.proportional#116",
+    "T:groessen.proportional#123",
+    "T:groessen.proportional#138"
+   ],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#113",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#114",
+   "geschwister": [
+    "T:groessen.proportional#145"
+   ],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#115",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#117",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#118",
+   "geschwister": [
+    "T:groessen.proportional#126",
+    "T:groessen.proportional#146"
+   ],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#119",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#120",
+   "geschwister": [
+    "T:groessen.proportional#142"
+   ],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#121",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#124",
+   "geschwister": [
+    "T:groessen.proportional#140"
+   ],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#125",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#127",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#128",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#129",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#130",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#131",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#132",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#133",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#134",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#135",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#136",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#137",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#139",
+   "geschwister": [
+    "T:groessen.proportional#147"
+   ],
+   "etappe": "einheit",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#141",
+   "geschwister": [
+    "T:groessen.proportional#143"
+   ],
+   "etappe": "einheit",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#149",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#153",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#157",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#161",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#162",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#163",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#165",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#167",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#169",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#170",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#171",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#172",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#173",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "c",
+    "j"
+   ],
+   "kritisch": true,
+   "sichtbar_geprueft": true,
+   "beleg": "Soll [1]: „Nein, man kann auch über eine andere Zwischenmenge rechnen“. Karte Dreisatz sagt „Erst auf 1 Stück schließen“; Zwischenmenge folgt erst in Etappe geschickt (Tipp verweist darauf).",
+   "vorschlag": "Neu schreiben oder in Etappe „geschickt“ verschieben."
+  },
+  {
+   "schluessel": "T:groessen.proportional#174",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#175",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#176",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#177",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#178",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "bonus",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f",
+    "g",
+    "i"
+   ],
+   "kritisch": true,
+   "sichtbar_geprueft": true,
+   "beleg": "Soll 8 („mindestens“, letzte Kanne halb). Der Tipp („Kannen für 2 Eimer? Für 10?“) führt auf 7,5; ganze Kannen sind nicht verlangt; 7,5 wird als falsch gewertet (kein Toleranzwert).",
+   "vorschlag": "Neu schreiben: „ganze Kannen“ nennen oder 7,5 zulassen."
+  },
+  {
+   "schluessel": "T:groessen.proportional#185",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "sicherung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "„In 5 Stunden fährt ein Radfahrer 75 km. In 4 Stunden fährt ein Radfahrer …“: gleicher Fahrer/gleiches Tempo nicht gesagt. Soll 60.",
+   "vorschlag": "Hinweis korrigieren („immer gleich schnell“)."
+  },
+  {
+   "schluessel": "T:groessen.proportional#189",
+   "geschwister": [
+    "T:groessen.proportional#204",
+    "T:groessen.proportional#207",
+    "T:groessen.proportional#230"
+   ],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#190",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#191",
+   "geschwister": [
+    "T:groessen.proportional#224",
+    "T:groessen.proportional#226"
+   ],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#192",
+   "geschwister": [
+    "T:groessen.proportional#225",
+    "T:groessen.proportional#228"
+   ],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#193",
+   "geschwister": [
+    "T:groessen.proportional#197",
+    "T:groessen.proportional#222"
+   ],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#194",
+   "geschwister": [
+    "T:groessen.proportional#198"
+   ],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#195",
+   "geschwister": [
+    "T:groessen.proportional#229"
+   ],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#196",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#199",
+   "geschwister": [
+    "T:groessen.proportional#221",
+    "T:groessen.proportional#223"
+   ],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#200",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#201",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#202",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#203",
+   "geschwister": [
+    "T:groessen.proportional#205"
+   ],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#206",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#208",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#209",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#210",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#211",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#212",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#213",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#214",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#215",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#216",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#217",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#218",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#219",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "bonus",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "g"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp „Kann man 42 aus 30 und 18 zusammensetzen?“: 30+18 = 48; der Soll-Weg nutzt 30 + 12 (Unterschied 45 − 27 = 18 €). Tipp führt in die Irre.",
+   "vorschlag": "Hinweis korrigieren („42 = 30 + 12“)."
+  },
+  {
+   "schluessel": "T:groessen.proportional#220",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#227",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#231",
+   "geschwister": [
+    "T:groessen.proportional#233"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#232",
+   "geschwister": [
+    "T:groessen.proportional#266"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#234",
+   "geschwister": [
+    "T:groessen.proportional#240"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#235",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#236",
+   "geschwister": [
+    "T:groessen.proportional#245",
+    "T:groessen.proportional#247",
+    "T:groessen.proportional#261"
+   ],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#237",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#238",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#239",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#241",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#242",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#243",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#244",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#246",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#248",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#249",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#250",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#251",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#252",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#253",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#254",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#255",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#256",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#257",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#258",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#259",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Bonus: Einholen mit 4 Minuten Vorsprung, zwei Tempi vergleichen; für Klasse 5 sehr schwer, gleicher Weg/gleichbleibendes Tempo nur still angenommen. Soll 12 stimmt.",
+   "vorschlag": "Als Bonus belassen oder Modell nennen."
+  },
+  {
+   "schluessel": "T:groessen.proportional#260",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#262",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#263",
+   "geschwister": [
+    "T:groessen.proportional#265",
+    "T:groessen.proportional#267",
+    "T:groessen.proportional#269"
+   ],
+   "etappe": "sach",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#264",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#268",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#270",
+   "geschwister": [
+    "T:groessen.proportional#274",
+    "T:groessen.proportional#299",
+    "T:groessen.proportional#300"
+   ],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#271",
+   "geschwister": [
+    "T:groessen.proportional#275",
+    "T:groessen.proportional#293",
+    "T:groessen.proportional#294",
+    "T:groessen.proportional#297",
+    "T:groessen.proportional#298",
+    "T:groessen.proportional#302"
+   ],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#272",
+   "geschwister": [
+    "T:groessen.proportional#278",
+    "T:groessen.proportional#295",
+    "T:groessen.proportional#301"
+   ],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#273",
+   "geschwister": [
+    "T:groessen.proportional#276"
+   ],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#277",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#279",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#280",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#281",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#282",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#283",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#284",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#285",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#286",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#287",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#288",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#289",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#290",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#291",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.proportional#292",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "„Ein leeres Becken mit 200 l“: unklar, ob 200 l Inhalt oder Fassungsvermögen (leer widerspricht Inhalt). Soll 40 min.",
+   "vorschlag": "Hinweis korrigieren („fasst 200 l“)."
+  },
+  {
+   "schluessel": "T:groessen.proportional#296",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V201",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V202",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V203",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V204",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V205",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V206",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V207",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V208",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V209",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V210",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-01",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-02",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-03",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-04",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-05",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-06",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-07",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-08",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-09",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-10",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-11",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-12",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-13",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-B1",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Felder nur „Zahl 1 von 2 / Zahl 2 von 2“; was Zahl 1 und Zahl 2 ist, ergibt sich nur aus der Satzfolge; die Prüfung nimmt $1 als Anzahl/Menge.",
+   "vorschlag": "Feldbeschriftung ergänzen („Anzahl“, „Preis“)."
+  },
+  {
+   "schluessel": "R:G2T2-B2",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-B3",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-B4",
+   "geschwister": [],
+   "etappe": "pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-B5",
+   "geschwister": [],
+   "etappe": "vervielfachen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-01",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-02",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-03",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-04",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-05",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-06",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-07",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-08",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-09",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-10",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-11",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-12",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-13",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-14",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-15",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-B1",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Felder nur „Zahl 1 von 2 / Zahl 2 von 2“; was Zahl 1 und Zahl 2 ist, ergibt sich nur aus der Satzfolge; die Prüfung nimmt $1 als Anzahl/Menge.",
+   "vorschlag": "Feldbeschriftung ergänzen („Anzahl“, „Preis“)."
+  },
+  {
+   "schluessel": "R:G2-B2",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Felder nur „Zahl 1 von 2 / Zahl 2 von 2“; was Zahl 1 und Zahl 2 ist, ergibt sich nur aus der Satzfolge; die Prüfung nimmt $1 als Anzahl/Menge.",
+   "vorschlag": "Feldbeschriftung ergänzen („Anzahl“, „Preis“)."
+  },
+  {
+   "schluessel": "R:G2-B3",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Felder nur „Zahl 1 von 2 / Zahl 2 von 2“; was Zahl 1 und Zahl 2 ist, ergibt sich nur aus der Satzfolge; die Prüfung nimmt $1 als Anzahl/Menge.",
+   "vorschlag": "Feldbeschriftung ergänzen („Anzahl“, „Preis“)."
+  },
+  {
+   "schluessel": "R:G2-B4",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-B5",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2T2-V01",
+   "geschwister": [],
+   "etappe": "erkennen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-V01",
+   "geschwister": [],
+   "etappe": "geschickt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-V02",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-V03",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-V04",
+   "geschwister": [],
+   "etappe": "aenderung",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-V05",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G2-V07",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-aquarium:d",
+   "geschwister": [],
+   "etappe": "einheit",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-flug_toronto:d",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-zeltplatz:c",
+   "geschwister": [],
+   "etappe": "dreisatz",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-saftbar:d",
+   "geschwister": [],
+   "etappe": "sach",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, '..');
 let browser, server, origin;
 // Release-Nachstellung für den Service-Worker-Test: 'alt' = Dateien wie im Repo, 'neu' = alle ?v=0.96.0 → ?v=9.9.9, Cache-Name neu, lernen.js mit Marke
 let release = 'alt'; const abrufe = []; let flaggenFehler = null; // App-13: null | 429 | 503 | 'abbruch' für karte/flaggen/
+let n1Skript = null; // N1: { pfad, schritte: ['halten' | Zahl | 'abbruch' | 'ok', …], gehalten: [] } – je Anfrage auf pfad der nächste Schritt
 let karteStatus = null; let flaggeInhalt = null; // App-18: Status für karte/kontinent-1.json (Zahl | 'abbruch'); eigener Inhalt für flaggen/de.svg (mit max-age=600)
 const VERSION = (fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/lernen\.js\?v=([\w.-]+)/) || [])[1];
 const CACHE_NR = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/CACHE_PREFIX \+ '(v\d+)'/) || [])[1];
@@ -18,6 +19,9 @@ before(async () => {
   server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://localhost'); const name = u.pathname;
     abrufe.push(name + u.search);
+    if (n1Skript && name === n1Skript.pfad && n1Skript.schritte.length) { const x = n1Skript.schritte.shift();
+      if (x === 'halten') { n1Skript.gehalten.push(res); return; } if (x === 'abbruch') { n1Skript.schritte.unshift(x); req.socket.destroy(); return; } // bleibt (der Browser wiederholt abgebrochene GETs)
+      if (typeof x === 'number') { res.writeHead(x, { 'Content-Type': 'text/plain' }); res.end('weg'); return; } }
     if (karteStatus && name === '/karte/kontinent-1.json') { if (karteStatus === 'abbruch') { req.socket.destroy(); return; } res.writeHead(karteStatus, { 'Content-Type': 'text/plain' }); res.end('weg'); return; }
     if (flaggeInhalt && name === '/karte/flaggen/de.svg' && !flaggenFehler) { res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'max-age=600' }); res.end(flaggeInhalt); return; }
     if (flaggenFehler && name.startsWith('/karte/flaggen/')) { if (flaggenFehler === 'abbruch') { req.socket.destroy(); return; } res.writeHead(flaggenFehler, { 'Content-Type': 'text/plain' }); res.end('Too Many Requests'); return; }
@@ -397,4 +401,26 @@ test('App-18/2: Flagge A geladen, Server auf B, neue Worker-Version → B im neu
   const p2 = await context.newPage(); await p2.goto(origin + '/'); await p2.waitForFunction(() => !!navigator.serviceWorker.controller && typeof lernRkFlagge === 'function');
   const titel = await p2.evaluate(() => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = () => fetch(lernRkFlagge('de')).then((r) => r.text()).then(ok); i.src = lernRkFlagge('de'); }));
   assert.match(titel, /<title>B</, 'neuer Release-Cache bekommt die aktuelle Flagge (nicht den alten Inhalt aus dem HTTP-Cache)');
+});
+
+// N1 (Gegenprüfung 1303): überlappende Abrufe – der erste hängt beim Server, der zweite bekommt 404/410, danach liefert der erste seine alte 200;
+// ein dritter Abruf mit 503 bzw. Abbruch darf den gelöschten Inhalt NICHT wieder aus dem Cache bekommen. Für karte/ und daten/.
+test('N1: überlappende Abrufe karte/ und daten/ – ältere 200 nach jüngerer 404/410 schreibt nicht mehr in den Cache; danach 503/Abbruch ohne alten Inhalt', async (t) => {
+  const context = await browser.newContext({ serviceWorkers: 'allow' }); t.after(async () => { n1Skript = null; await context.close(); });
+  await context.route('https://cdnjs.cloudflare.com/**', (r) => r.abort());
+  const page = await context.newPage(); await page.goto(origin + '/'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  const ergebnis = [];
+  for (const pfad of ['/karte/kontinent-1.json', '/daten/jugendwoerter.json']) for (const [weg, danach] of [[404, 503], [410, 'abbruch'], [410, 503], [404, 'abbruch']]) {
+    n1Skript = null; const hole = () => page.evaluate((u) => fetch(u).then((r) => r.status, () => 'fehler'), pfad.slice(1));
+    assert.equal(await hole(), 200, 'erst geladen (im Cache)');
+    n1Skript = { pfad, schritte: ['halten', weg, danach], gehalten: [] };
+    const erster = hole();
+    for (let i = 0; i < 200 && !n1Skript.gehalten.length; i++) await new Promise((r) => setTimeout(r, 10)); assert.equal(n1Skript.gehalten.length, 1, 'erster hängt');
+    assert.equal(await hole(), weg, 'zweiter: Löschmeldung');
+    const res = n1Skript.gehalten.shift(); res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(fs.readFileSync(path.join(root, pfad)));
+    assert.equal(await erster, 200, 'erster bekommt seine 200');
+    await page.waitForTimeout(150);
+    const r = await hole(); ergebnis.push(`${pfad} ${weg}→${danach}: ${r}`);
+  }
+  assert.deepEqual(ergebnis.filter((x) => / 200$/.test(x)), [], ergebnis.join(' | '));
 });

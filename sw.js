@@ -13,8 +13,13 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
-// App-18: noch laufendes Speichern je Adresse (Netz zuerst) – ein Löschen nach 404/410 wartet darauf, sonst schriebe das ältere Speichern den Eintrag wieder hinein
-const offenesSpeichern = new Map();
+// App-18/N1 (Gegenprüfung 1303): karte/ und daten/ (Netz zuerst) – Reihenfolge je Adresse ab ANFRAGESTART. Jeder Abruf bekommt beim Start eine Nummer;
+// Speichern (200) und Löschen (404/410) laufen je Adresse nacheinander und gelten nur, wenn kein JÜNGERER Abruf schon etwas eingetragen hat.
+// So schreibt ein älterer, beim Server hängender Abruf seine alte 200 nach einer jüngeren Löschmeldung nicht mehr in den Cache.
+let abrufNr = 0; const zuletztEingetragen = new Map(); const reihe = new Map();
+const nacheinander = (href, f) => { const p = (reihe.get(href) || Promise.resolve()).then(f, f); const q = p.catch(() => null); reihe.set(href, q);
+  q.then(() => { if (reihe.get(href) === q) reihe.delete(href); }); return p; };
+const eintragen = (href, nr, f) => nacheinander(href, async () => { if ((zuletztEingetragen.get(href) || 0) > nr) return false; zuletztEingetragen.set(href, nr); await f(); return true; });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   url.hash = ''; // Hash-Routen gehören zur gleichen App-Hülle.
@@ -47,18 +52,19 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   // Netz zuerst, bei Ausfall aus dem Cache (so kommen neue Versionen sofort an).
+  const nr = ++abrufNr; // N1: Nummer ab Anfragestart (nur für karte/ und daten/ von Bedeutung)
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' }).then(async (r) => {
-      if (r.ok) { const kopie = r.clone(); const p = caches.open(CACHE).then((c) => c.put(e.request, kopie)); offenesSpeichern.set(url.href, p);
-        e.waitUntil(p.finally(() => { if (offenesSpeichern.get(url.href) === p) offenesSpeichern.delete(url.href); })); return r; }
+      if (r.ok) { const kopie = r.clone(); e.waitUntil(eintragen(url.href, nr, async () => (await caches.open(CACHE)).put(e.request, kopie)).catch(() => null)); return r; }
       // RU-App (Werkstatt 1093): daten/ – Datei entfernt (404/410) → Eintrag löschen. App-13: karte/ und daten/ – jede andere Fehlantwort (429, 5xx, übrige 4xx)
       // → gespeicherte Fassung, falls da (vorher gingen 4xx und bei karte/ auch 5xx unverändert durch). Hülle wie bisher.
       // App-18 (Gegenprüfung 1296/1): entfernte Datei (404/410) → gespeicherten Eintrag löschen – für daten/ UND karte/ (sonst kam nach 404 bei 503
       // oder Netzabbruch wieder die alte Fassung)
-      if ((karte || daten) && (r.status === 404 || r.status === 410)) { await offenesSpeichern.get(url.href)?.catch(() => null); await (await caches.open(CACHE)).delete(e.request); return r; } // erst ein noch laufendes Speichern abwarten (sonst käme die alte Fassung danach wieder)
-      if (karte || daten) return (await (await caches.open(CACHE)).match(e.request)) || r;
+      if ((karte || daten) && (r.status === 404 || r.status === 410)) { await eintragen(url.href, nr, async () => { await (await caches.open(CACHE)).delete(e.request); }); return r; } // N1: in der Reihe je Adresse; ältere Speicherungen danach zählen nicht mehr
+      if (karte || daten) { await reihe.get(url.href); return (await (await caches.open(CACHE)).match(e.request)) || r; } // erst laufende Einträge dieser Adresse abwarten
       return r;
     }).catch(async () => {
+      if (karte) await reihe.get(url.href);
       const cache = await caches.open(CACHE);
       return await cache.match(e.request) || (e.request.mode === 'navigate' ? await cache.match(new URL('./index.html', self.registration.scope).href) : null) || Response.error();
     })

@@ -9162,3 +9162,59 @@ test('App-21: lernAntwortFuerServer – Zahl, Mehrzahl, Kästchen, Term; Strich 
   for (const m of r.mitte) { assert.equal(m, '3-4'); assert.ok(!/^-?\d+(,\d+)?$/.test(m), 'kein stilles Gültig: ' + m); }
   assert.deepEqual(r.text, { wert: 'A–B' }); assert.deepEqual(r.auswahl, { index: 2 }); assert.equal(r.leer, null);
 });
+
+// ---------- Gegenprüfung 1303 (N2–N5) ----------
+test('1303/N2: Hauptklasse 5, ausdrückliche Wahl Gymnasium 8 (keine Server-Daten zu Klasse 8) → „Mein Weg“ kennzeichnet GYM 8 als „eingestuft“; ohne Wahl keine Kennzeichnung', async (t) => {
+  const mitStufe = (stufen) => { const f = kjServer({ sj: KJ_SJ(5), nb: [] }); const g = (a, e, d) => { const r = f(a, e, d); if (stufen && a === 'schule_uebersicht' && r) r.lernende = r.lernende.map((l) => (l.id === 1 ? { ...l, stufen } : l)); return r; }; return rkServer({ basis: g }).anpassen; };
+  for (const [stufen, soll] of [[{ gym_by: 8 }, true], [null, false]]) {
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: mitStufe(stufen) }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini').first().waitFor();
+    const gym = page.locator('.lr-mini').first(); const text = await gym.innerText(); const aria = await gym.getAttribute('aria-label');
+    if (soll) { assert.match(text, /GYM 8\s*eingestuft/, text); assert.match(aria, /\(eingestuft\)/, aria); assert.equal(await gym.evaluate((x) => x.classList.contains('lr-mini-eingestuft')), true); }
+    else { assert.doesNotMatch(text, /eingestuft/, text); assert.doesNotMatch(aria, /eingestuft/); }
+    await page.close();
+  }
+});
+
+test('1303/N3: Schuljahresblatt – Nachbarklassen ohne Pflicht-Etappen zeigen „–“ (sichtbar und Vorlesetext), 0/0 ist nie „geschafft“', async (t) => {
+  const sj = KJ_SJ(8); sj.klassen[0] = { ...sj.klassen[0], prozent: 0, fluege: { gesamt: 0, fertig: 0, offen: 0 }, etappen: { gesamt: 0, gelandet: 0, offen: 0 } };
+  sj.klassen[2] = { ...sj.klassen[2], prozent: 0, fluege: { gesamt: 0, fertig: 0, offen: 0 }, etappen: { gesamt: 0, gelandet: 0, offen: 0 } };
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: rkServer({ basis: kjServer({ sj, nb: [] }) }).anpassen }); await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#/reise/1'); await page.locator('.rk-sj-zeile').first().click(); await page.locator('.lr-sj-blatt .lr-sj-karte').waitFor();
+  const nachbarn = page.locator('.lr-sj-blatt .lr-sj-nachbar'); assert.equal(await nachbarn.count(), 2);
+  for (let i = 0; i < 2; i++) {
+    const n = nachbarn.nth(i); const t2 = await n.innerText(); const aria = await n.locator('.lr-sj-balken').getAttribute('aria-label');
+    assert.doesNotMatch(t2, /0 %/, t2); assert.match(await n.locator('b').last().innerText(), /^–$/); assert.equal(aria, 'keine Pflicht-Etappen');
+    assert.doesNotMatch(t2, /geschafft/, '0/0 ist nicht geschafft: ' + t2);
+  }
+  assert.match(await nachbarn.first().innerText(), /Klasse 7: noch 0 Flüge · 0 Etappen/);
+});
+
+const N_STRICHE = ['−', '–', '—', '‐', '‑', '‒', '﹣', '－'];
+test('1303/N4: freies Termfeld „□x + □“ – „<strich>4x+2“ wird für alle acht Strich-Varianten gelesen (−4 und 2), das Feld zeigt weiter das Getippte', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernAufgabe === 'function');
+  const r = await page.evaluate((striche) => striche.map((s) => {
+    const a = lernAufgabe({ id: 9, antworttyp: 'luecken', frage: { text: 'Aufgabe', schablone: '□x + □' } }, null, { tasten: true }); document.body.append(a.node);
+    const i = a.node.querySelector('input.lern-term'); i.value = s + '4x+2'; i.dispatchEvent(new Event('input'));
+    const w = a.antwort(); const out = { feld: i.value, werte: w?.werte?.map((x) => Number(lernStrichMinus(String(x)))) ?? null, fehler: a.fehlerText(), gesendet: lernAntwortFuerServer(w, 'luecken') };
+    a.node.remove(); return out; }), N_STRICHE);
+  r.forEach((x, k) => { assert.deepEqual(x.werte, [-4, 2], `${N_STRICHE[k].codePointAt(0).toString(16)}: ${JSON.stringify(x)}`); assert.equal(x.fehler, null); assert.equal(x.feld, N_STRICHE[k] + '4x+2');
+    assert.ok(x.gesendet.werte.every((v) => !/[−–—‐‑‒﹣－]/.test(String(v))), JSON.stringify(x.gesendet)); });
+});
+
+test('1303/N5: Nachbessern bei Folge 1 ohne karte.sitzt – erst Stand neu laden (schule_konto), die Folge kommt vom Server; nie lokal weiterzählen', async (t) => {
+  const nb = structuredClone(KJ_NB); nb[0].folge = 1;
+  const antw = (aktion, e) => { if (aktion !== 'schule_uebung_pruefen' || !e) return e; return { ok: true, format_ok: true, richtig: true, loesung: { wert: 2000 }, loesungsweg: 'So.', karte: { ...(e.karte || {}), folge: undefined, sitzt: undefined, neu_sitzt: undefined }, sterne: 10 }; };
+  const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ nb, basis: antw }) });
+  await page.setViewportSize({ width: 390, height: 844 }); await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.locator('.lr-nb-leiste').waitFor(); await page.waitForTimeout(300);
+  assert.match(await page.locator('.lr-nb-leiste').innerText(), /1 von 3 in Folge/);
+  const konto0 = calls.filter((c) => c.aktion === 'schule_konto').length;
+  nb[0].folge = 0; // der Server hat die Antwort nicht gezählt (z. B. Tipp) – lokal geraten wäre „2 von 3“
+  await page.locator('.lr-bordkarte input').first().fill('7'); await page.getByRole('button', { name: 'Prüfen' }).click();
+  for (let i = 0; i < 100 && calls.filter((c) => c.aktion === 'schule_konto').length === konto0; i++) await page.waitForTimeout(30);
+  await page.waitForTimeout(400);
+  assert.ok(calls.filter((c) => c.aktion === 'schule_konto').length > konto0, 'Stand neu geladen');
+  assert.match(await page.locator('.lr-nb-leiste').innerText(), /0 von 3 in Folge/, 'Folge vom Server, nicht lokal gezählt');
+  assert.equal(await page.locator('.lr-nb-fertig').count(), 0); assert.match(await page.locator('main').innerText(), /AN BORD/, 'Rückmeldung bleibt stehen');
+});

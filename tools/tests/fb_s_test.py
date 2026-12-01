@@ -22,7 +22,7 @@ import fb_nachbau as NB  # noqa: E402
 import regelbezug_sql_test as T  # noqa: E402
 
 AUS = WURZEL / 'tools/tests/aus'
-IN_ARBEIT = ('vtest_s_', 'vtest_w1_', 'vtest_w2_', 'vtest_w3_', 'rollend_formeln_', 'rb_nachtrag_formeln')   # Pakete von Schritten in Arbeit (nicht eingespielt): eigene Tests vtest_s_test.py, vtest_w1_test.py
+IN_ARBEIT = ('nb_s2_', 'vtest_s_', 'vtest_w1_', 'vtest_w2_', 'vtest_w3_', 'rollend_formeln_', 'rb_nachtrag_formeln')   # Pakete von Schritten in Arbeit (nicht eingespielt): eigene Tests vtest_s_test.py, vtest_w1_test.py
 W = 'schule.wdh_aufgabe_waehlen(bigint, bigint, text, boolean)'
 M = 'schule.mischkarten(bigint, bigint, integer)'
 

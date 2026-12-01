@@ -1,47 +1,40 @@
-# Bestands-Berichtigung 4 – 13 Aufgaben, Klasse 8 (NICHTS eingespielt; Kennnummern eingetragen, Pakete gebaut)
+# Bestands-Berichtigung 4 – Klasse 8, zweite Fassung nach der Blindlösung (NICHTS eingespielt)
 
-Stand 01.12.2026. Nur mit dem ausdrücklichen Satz des Nutzers einspielen. Gleiches Verfahren wie `bestand-berichtigung-3` (Teil 1):
-freigegebene Aufgaben sind unveränderlich, also je Paar neue berichtigte Aufgabe einfügen (gleiche Einheit, Lernkarte, **Vorrat**, Stufe, Typ,
-Antworttyp, Teilfähigkeit), Fehlbilder schreiben, alte Aufgabe sperren (`freigegeben = false`). Versuche, Karten-Stände und Sterne bleiben unberührt.
-Alle 13 Paare sind Pflicht (alle oder keins).
+Stand 01.12.2026. Nur mit dem ausdrücklichen Satz des Nutzers einspielen. Verfahren wie `bestand-berichtigung-3` (Teil 1): freigegebene Aufgaben sind
+unveränderlich; je Paar wird die berichtigte Aufgabe NEU eingefügt (gleiche Einheit, Lernkarte, **Vorrat**, Stufe, Typ, Antworttyp, Teilfähigkeit), Fehlbilder
+geschrieben, die alte gesperrt. **Neu in der zweiten Fassung:** zwei Aufgaben werden **nur gesperrt, ohne Ersatz** (BB4-11, BB4-12). Versuche, Karten-Stände
+und Sterne bleiben unberührt. Alles oder nichts: 11 Paare + 2 nur-Sperren.
 
-Quelle der Funde: `../lesepruefung-bestand-2-kind2.md` (nur die echten Mängel aus dem Auftrag; alle Grenzfälle und die 38 Fälle
-`funktionen.linear` „Tippe den Term ein“ bleiben liegen – Letzteres war ein Fehlalarm). Jeder Fund ist an Aufgabe und Erklärung der Lernkarte nachgelesen
-und nachgerechnet (`nachrechnen.py`).
+Quelle: `../lesepruefung-bestand-2-kind2.md` (echte Mängel); zweite Fassung nach der Blindlösung durch einen getrennten Leser (01.12., Rückmeldung des
+Projektleiters). Der Probelauf der ersten Fassung an der echten Datenbank war bestanden; sie wird durch diese Fassung ersetzt.
 
-## Ablauf (Kennnummern zuerst)
-1. **Kennnummern lesen** an der echten Datenbank: `kennnummern_lesen.sql` (nur SELECT). Je Paar eine Zeile; eintragen nur, wenn `treffer = 1`,
-   `freigegeben`, `tipp_gleich`, `weg_gleich`, `fehlbilder_gleich` alle `true` sind, `vorrat` der Spalte „Vorrat“ unten gleicht und `in_aufgabe_vtest`
-   nur bei BB4-03 `true` ist (VT1B-170, siehe unten). **Erledigt 01.12.:** vom Projektleiter gelesen und in `kennnummern.json` eingetragen
-   (16424, 16442, 16393, 16388, 16407, 16403, 16491, 16437, 37182, 33829, 36561, 36185, 17366).
-2. `python3 -I inhalte/mathe-profi/bestand-berichtigung-4/bauen.py`, dann `python3 -I tools/bestand_berichtigung4_sql.py --pakete` und
-   `python3 -I tools/tests/bestand_berichtigung4_test.py` – **erledigt**, Pakete gebaut:
+## Ablauf
+1. Kennnummern: am 01.12. vom Projektleiter an der echten Datenbank gelesen, in `kennnummern.json` (13, auch für die zwei nur-Sperren). `kennnummern_lesen.sql`
+   (nur SELECT) liefert je Aufgabe treffer, kennnummer, freigegeben, tipp/weg/fehlbilder_gleich, vorrat, in_aufgabe_vtest (nur BB4-03 true) und die Eintragszeile.
+2. `bauen.py` → `tools/bestand_berichtigung4_sql.py --pakete` → `tools/tests/bestand_berichtigung4_test.py` – erledigt:
 
    | Datei | Bytes | md5 |
    |---|---|---|
-   | `tools/tests/aus/bestand_berichtigung4_probe.sql` | 70148 | `d0b7741c63ebd53cb996bab172a87892` |
-   | `tools/tests/aus/bestand_berichtigung4_einspielen.sql` | 70069 | `7470aace4c24acab5ba6bf906105fd1d` |
-   | `inhalte/mathe-profi/bestand-berichtigung-4/abbildung.json` | 6922 | `84ca5b4019fc51415fc0c1f6457231ca` |
-   | `inhalte/mathe-profi/bestand-berichtigung-4/kennnummern_lesen.sql` | 8976 | `04f5cd3a42cb9c30d0d8d5446c3ab9e3` |
-3. Probelauf `tools/tests/aus/bestand_berichtigung4_probe.sql` → nur `PROBELAUF bestanden, ALLES zurückgerollt …` zählt; dann
-   `tools/tests/aus/bestand_berichtigung4_einspielen.sql`; dann Nachkontrolle (zweiter Lauf: `schon_berichtigt` 13, `vtest_umgehaengt` 0, schreibt nichts).
-
-**Jetziger Stand: mit den 13 eingetragenen Kennnummern gebaut** (Kennnummer-Probe aktiv). Ein Paket „ohne Kennnummern“ gibt es nicht auf der Platte;
-der Schalter `--ohne-kennnummern` baut nur im Speicher für Übersicht und Test.
+   | `tools/tests/aus/bestand_berichtigung4_probe.sql` | 78322 | `ec0259a025b0d3483dd38d56434659a7` |
+   | `tools/tests/aus/bestand_berichtigung4_einspielen.sql` | 78243 | `d515c03c550ccc9bb597a91d4b09e140` |
+   | `inhalte/mathe-profi/bestand-berichtigung-4/abbildung.json` | 5940 | `ded6f1e582d5213f1ac6cc5ca9b09be4` |
+   | `inhalte/mathe-profi/bestand-berichtigung-4/kennnummern_lesen.sql` | 9018 | `8bf09a4acca912be190831cdc0456879` |
+3. Probelauf → nur `PROBELAUF bestanden, ALLES zurückgerollt …` zählt; dann Einspielen; dann zweiter Lauf (schreibt nichts).
 
 ## Betrieb
-- Paket = das BB3-Paket (`tools/bestand_berichtigung3_sql.py`, nur importiert, unverändert) unter dem Namen BB4: gleiche Voraussetzungen (RB-S, FT-S, NF-S,
-  **VTEST-S** mit den drei md5-Werten aus `bestand-berichtigung-3/README.md`, Tabelle `schule.aufgabe_vtest`), Inhaltsprobe, Kennnummer-Probe, Lernpause,
-  alle oder keins (offener Verweis bricht ab), `statement_timeout` 170 s, `lock_timeout` 3 s, Zählprüfungen.
-- **Erwarteter Bericht am Live-Stand:** `neu_eingefuegt` 13, `alte_gesperrt` 13, `schon_berichtigt` 0, `regeln_neu` 0, `fehlbilder_neu` 39,
-  `einheiten_geaendert` 3 (16, 27, 40), `zurueckgestellt` [], `sollantworten_richtig` 13, `fehlantworten_gueltig_und_falsch` 39,
-  `schreibzeilen_je_tabelle` {aufgabe 26, aufgabe_fehlbild 39, einheit 3, aufgabe_vtest 1, aufgabe_regel 0}, `vtest_umgehaengt` 1,
-  `vt1b_170_ersetzt_test` {vorher 16393, nachher = neue id von A4-V040}, `lernkarten_regeln_gleich` true, `fingerabdruck_unberuehrter_zeilen_gleich` true,
-  `kennnummern_geprueft` true, `alte_ids` = die 13 Kennnummern, `fehler` 0.
-- **Vorrat:** Jede neue Aufgabe kommt in den Vorrat der alten (Spalte unten, je Paar Vorrat alt = neu; geprüft in `bauen.py`, im Erzeuger und im Test).
-  Das Paket prüft (aus BB1), dass die Zahl freigegebener Aufgaben je Einheit/Lernkarte/Vorrat und die Lernkarten-Regeln gleich bleiben. **BB4-03** ist im
-  Bestand die einzige Test-Aufgabe der Etappe `umdrehen` (laut Gegenprüfung u. a. Datenbank-id 16393): Nach dem Einspielen ist genau die berichtigte
-  Fassung die eine freigegebene Test-Aufgabe (am Nachbau geprüft: vorher 1, nachher 1, nachher die neue).
+- Paket-Datei = **zwei Blöcke in einer Transaktion**: zuerst `do $bb4s$` (nur sperren), dann `do $bb4$` (das BB3-Paket unter dem Namen BB4,
+  `tools/bestand_berichtigung3_sql.py` nur importiert). Der Probelauf endet im zweiten Block mit der Ausnahme und rollt beide zurück.
+- Voraussetzungen wie BB3 (RB-S, FT-S, NF-S, VTEST-S mit den md5-Werten aus `bestand-berichtigung-3/README.md`, `schule.aufgabe_vtest`), Lernpause,
+  alle oder keins, `statement_timeout` 170 s, `lock_timeout` 3 s.
+- **Erwarteter Bericht am Live-Stand:** `neu_eingefuegt` 11, `alte_gesperrt` 11, `schon_berichtigt` 0, `zurueckgestellt` [], `regeln_neu` 0,
+  `fehlbilder_neu` 33, `einheiten_geaendert` 3 (16, 27, 40), `sollantworten_richtig` 11, `fehlantworten_gueltig_und_falsch` 33,
+  `schreibzeilen_je_tabelle` {aufgabe 24 (11 neu + 11 gesperrt + 2 nur gesperrt), aufgabe_fehlbild 33, einheit 3, aufgabe_vtest 1, aufgabe_regel 0},
+  `nur_sperren` {gesperrt 2, schon_gesperrt 0, ids {BB4-11: 36561, BB4-12: 36185}, einheiten [16, 27], vorrat: je Etappe freigegeben n → n − 1,
+  Lernkarten-Regeln}, `vtest_umgehaengt` 1, `vt1b_170_ersetzt_test` {vorher 16393, nachher = neue id von A4-V040}, `lernkarten_regeln_gleich` true,
+  `fingerabdruck_unberuehrter_zeilen_gleich` true, `kennnummern_geprueft` true, `alte_ids` = die 11 Kennnummern der Paare, `fehler` 0.
+  Zweiter Lauf: `schon_berichtigt` 11, `nur_sperren.gesperrt` 0 / `schon_gesperrt` 2, `vtest_umgehaengt` 0.
+- **Vorrat der Paare:** Jede neue Aufgabe kommt in den Vorrat der alten; das Paket prüft, dass die Zahl freigegebener Aufgaben je Einheit/Lernkarte/Vorrat und
+  die Lernkarten-Regeln gleich bleiben. BB4-03 ist die einzige reguläre Test-Aufgabe der Etappe umdrehen und bleibt „test“.
 - **VTEST-W3 und BB4-03 (Entscheidung des Nutzers 01.12.):** W3 ist live; in `schule.aufgabe_vtest` steht VT1B-170 (aufgabe_id 52098) mit
   `ersetzt_test` = 16393 (Vorgänger von BB4-03). BB4-03 bleibt im Paket. **Nur für dieses eine Paar** erlaubt das Paket den Verweis und hängt ihn um:
   - vorher geprüft (Schritt 1c): die Zeile VT1B-170 gibt es genau einmal, `aufgabe_id` 52098, `ersetzt_test` = alte Aufgabe; kein weiterer Verweis auf die
@@ -60,70 +53,96 @@ der Schalter `--ohne-kennnummern` baut nur im Speicher für Übersicht und Test.
   - **Test** (`bestand_berichtigung4_test.py`, Nachbau mit W3 nachgestellt, ids wie live): Flugtest über `test_starten_intern` für die Etappe umdrehen –
     vorher bisheriger Modus [16393], Verstehens-Modus [52098]; nachher bisheriger Modus [neue id], Verstehens-Modus [52098]; je genau eine.
 
-## Paare
-Vorgänger sind alle Themen-Aufgaben (`inhalte/themen/<thema>.json`, Index in `aufgaben[]`). Kennung und Platz vergibt der Erzeuger im Anschluss an
-BB1–BB3 (Stand der Übersicht `python3 -I tools/bestand_berichtigung4_sql.py --ohne-kennnummern`; endgültig in `abbildung.json`).
+## Nur sperren ohne Ersatz (BB4-11, BB4-12)
+Entscheidung nach der Blindlösung: Beide Aufgaben prüfen nicht die Fähigkeit ihrer Etappe (BB4-11 steht unter „intervall“, verlangt aber die Sachaufgabe;
+BB4-12 steht unter „graph_lesen“, hat keinen Graphen und verlangt gleichmäßiges Weiterrechnen, das die Karten nicht lehren). Sie werden gesperrt, ohne Ersatz.
 
-| Paar | Kennung neu | Platz neu | Vorgänger | Lernkarte | Vorrat alt = neu | was war falsch | was ist geändert |
+**Vorratsnachweis aus dem Bestand** (`bauen.py`: Übungen der Etappe aus der Themen-Datei plus eingespielte Runden-Pakete; BB1–BB4 tauschen 1:1 und ändern
+Zahl, Stufe und Typ nicht). Die Lernkarten-Regeln der Datenbank (`karte_ziel` = min(6, max(2, Übungen)), `karte_typen_noetig` = min(2, Typen),
+`karte_schwer_noetig` = es gibt Stufe 3, `karte_anwenden_noetig` = es gibt einkleidung/transfer/pruefung) bleiben gleich:
+
+| Nur sperren | Vorgänger | Etappe | Übungen (freigegeben) | Stufe 3 danach | anwenden danach | Typen danach | Lernkarten-Regeln danach |
 |---|---|---|---|---|---|---|---|
-| BB4-01 | `A4-V038` | 27/90647 | gleichungen.ungleichungen [48] | umdrehen | uebung | „12 > 6“ und „−12 < −6“ beide wahr | „−12 < −6“ → „−12 > −6“ (Vorzeichen des Faktors vergessen), „12 = 6“ → „−6 > −3“ (Zahlen nicht malgenommen) |
-| BB4-02 | `A4-V039` | 27/90648 | gleichungen.ungleichungen [53] | umdrehen | uebung | „−1 > −9“ und „1 < 9“ beide wahr | „1 < 9“ → „1 > 9“ (nicht malgenommen), „−1 = −9“ → „−1 > 9“ (nur links malgenommen; bei (−1) fiele „Vorzeichen vergessen“ mit „nicht malgenommen“ zusammen) |
-| BB4-03 | `A4-V040` | 27/90649 | gleichungen.ungleichungen [61] | umdrehen | **test** | „−10 > −25“ und „10 < 25“ beide wahr | „−10 = −25“ → „2 > 5“, „10 < 25“ → „10 > 25“ |
-| BB4-04 | `A4-V041` | 27/90650 | gleichungen.ungleichungen [62] | umdrehen | korrektur | „−4 > −6“ und „4 < 6“ beide wahr | „−4 = −6“ → „2 > 3“, „4 < 6“ → „4 > 6“ |
-| BB4-05 | `A4-V042` | 27/90651 | gleichungen.ungleichungen [64] | umdrehen | korrektur | „2 > 0“ und „−2 < 0“ beide wahr | „−2 < 0“ → „−2 > 0“, „2 = 0“ → „−8 > 0“ |
-| BB4-06 | `A4-V043` | 27/90652 | gleichungen.ungleichungen [66] | umdrehen | sicherung | „−15 > −45“ und „15 < 45“ beide wahr | „−15 = −45“ → „3 > 9“, „15 < 45“ → „15 > 45“ |
-| BB4-07 | `A4-V044` | 27/90653 | gleichungen.ungleichungen [69] | umdrehen | sicherung | „4 > −1“ und „−4 < 1“ beide wahr | „−4 < 1“ → „−4 > 1“, „4 = −1“ → „−12 > 3“ |
-| BB4-08 | `A4-V045` | 27/90654 | gleichungen.ungleichungen [77] | umdrehen | uebung | „3 > −4“ und „−3 < 4“ beide wahr | „3 = −4“ → „−9 > 12“, „−3 < 4“ → „−3 > 4“ |
-| BB4-09 | `F1-V021` | 16/90744 | funktionen.grundbegriffe [83] | mengen | uebung | „mindestens 2 €“ ist auch wahr (Taxi) | Option 1 → „Falsch: Der Preis ist immer 6 €, weil 4 € + 2 € = 6 € sind.“ |
-| BB4-10 | `A4-V046` | 27/90655 | gleichungen.ungleichungen [311] | sachaufgabe | uebung | 32,7 exakt, Text verlangt „abrunden“; Toleranz 0,1 nahm 32,8 an (73 + 328 = 401 kg) | Rundungssatz gestrichen, Toleranz gestrichen (Wert 32,7 gleich), Lösungsweg führt k ein |
-| BB4-11 | `A4-V047` | 27/90656 | gleichungen.ungleichungen [184] | intervall | uebung | Zahl der Nächte fehlt; Tipp „mitfahren“ | „übernachtet für eine Nacht: 18 € pro Person“; Tipp „Kann eine halbe Person übernachten?“; Lösungsweg mit x und 370 : 18 ≈ 20,6 |
-| BB4-12 | `F1-V022` | 16/90745 | funktionen.grundbegriffe [254] | graph_lesen | uebung | „Der Graph … zeigt“ ohne Grafik, Störangaben 9 Uhr/450 m, Rate nach 3 h offen | Ohne Graph-Verweis, ohne Störangaben; „Ab 2 h geht sie gleichmäßig weiter, in jeder Stunde gleich viele km“ (Rate aus 8 km/11 km bestimmt) |
-| BB4-13 | `A4-V048` | 40/90502 | zahlen.intervalle [57] | schreiben | uebung | richtige Option sagt „die Klammer an einer Grenze“, falsch sind beide | „Falsch: beide Klammern zeigen nach außen, richtig ist [−9; 6].“; Lösungsweg erklärt beide Grenzen |
+| BB4-11 | gleichungen.ungleichungen [184] | intervall | 35 → 34 (davon Runden 5) | 13 | 5 | 12 | karte_ziel=6, karte_typen_noetig=2, karte_schwer_noetig=True, karte_anwenden_noetig=True (vorher gleich) |
+| BB4-12 | funktionen.grundbegriffe [254] | graph_lesen | 36 → 35 (davon Runden 6) | 11 | 5 | 13 | karte_ziel=6, karte_typen_noetig=2, karte_schwer_noetig=True, karte_anwenden_noetig=True (vorher gleich) |
 
-Lösung, Stufe, Typ, Antworttyp, Vorrat, Lernkarte, Teilfähigkeit sind bei allen 13 wie beim Vorgänger; bei den Auswahl-Aufgaben steht die richtige
-Option auf demselben Platz. Einzige Ausnahme in der Lösung: BB4-10 verliert die Toleranz (Wert bleibt 32,7).
+Das Paket prüft das live (Block `$bb4s$`): Inhalt + Kennnummer + Tipp/Lösungsweg + keine Fehlbilder + Gegenprobe, nicht in `aufgabe_vtest`, kein offener
+Verweis; danach Lernkarten-Regeln vorher = nachher und Übungen je Etappe genau um 1 weniger (sonst Abbruch „Vorrat trägt das Sperren nicht“), Einheitszeile
+gleich, übrige Zeilen von aufgabe/aufgabe_regel/aufgabe_fehlbild/aufgabe_vtest unverändert. Am Nachbau (Vorrat wie im Repo): 35 → 34 und 36 → 35.
+**Lesefall für später:** Die Karte graph_lesen verliert mit BB4-12 ihre Aufgabe ohne Graph; die übrigen „Ein Graph zeigt …“-Aufgaben ohne Grafik
+(Grenzfälle im Bericht) bleiben.
 
-## Inhaltliche Entscheidungen
-- **Auftragspunkt 1 (umdrehen):** Gesucht war auch nach weiteren gleich gebauten Aufgaben. Im ganzen Thema gibt es genau acht „Was stimmt dann?“-Aufgaben,
-  alle in der Karte umdrehen; `nachrechnen.py` liest jede Auswahl-Aufgabe des Themas, deren Optionen reine Zahlvergleiche sind: genau die acht gemeldeten
-  haben ≠ 1 wahre Option (je zwei), keine weitere. Neue falsche Optionen aus drei Fehlwegen, die für a < b und negativen Faktor nie wahr werden: Ergebnis
-  richtig, Zeichen nicht umgedreht (blieb aus dem Vorgänger); Vorzeichen des Faktors vergessen, aber umgedreht; Zahlen nicht mitgerechnet, nur das Zeichen
-  umgedreht. Die Option „… = …“ fiel weg (kein echter Denkfehler). Der Lösungsweg nennt jetzt die drei falschen Aussagen.
-- **Keine neuen Tipps** in test/korrektur/sicherung (bestätigt): Im ganzen Bestand haben diese Vorräte nie einen Tipp; BB4-03 bis -07 bleiben ohne.
-  **Bewusste Abweichung von BB3** (dort war ein Tipp Pflicht): `bauen.py` verlangt einen Tipp nur, wo der Vorgänger einen hatte, und verbietet neue.
-- **BB4-09:** „immer 6 €“ statt einer zweiten Untergrenze – jede Untergrenze unter 4 € wäre wieder wahr.
-- **BB4-10:** Fehlbild 32 = auf ganze kg abgerundet (die Karte sachaufgabe sagt „bei höchstens wird abgerundet“, das gilt aber für Stückzahlen).
-- **BB4-12** (bestätigt): Keine Grafik beigelegt (wie BB3-17 bis -19). **Lesefall für später:** Die Karte graph_lesen hat damit eine Aufgabe ohne Graph.
-- **BB4-10** (bestätigt): Die Toleranz entfällt; der Wert 32,7 bleibt.
-- Präfixe nach der Hauptrunde des Themas: A4 (gleichungen.ungleichungen, zahlen.intervalle), F1 (funktionen.grundbegriffe).
+## Paare und nur-Sperren
+| Paar | Kennung neu | Platz | Vorgänger | Lernkarte | Vorrat alt = neu | Art | Änderung |
+|---|---|---|---|---|---|---|---|
+| BB4-01 | `A4-V038` | 27/90647 | gleichungen.ungleichungen [48] | umdrehen | uebung = uebung | neu + sperren | Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr). |
+| BB4-02 | `A4-V039` | 27/90648 | gleichungen.ungleichungen [53] | umdrehen | uebung = uebung | neu + sperren | Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr). |
+| BB4-03 | `A4-V040` | 27/90649 | gleichungen.ungleichungen [61] | umdrehen | test = test | neu + sperren | Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr). |
+| BB4-04 | `A4-V041` | 27/90650 | gleichungen.ungleichungen [62] | umdrehen | korrektur = korrektur | neu + sperren | Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr). |
+| BB4-05 | `A4-V042` | 27/90651 | gleichungen.ungleichungen [64] | umdrehen | korrektur = korrektur | neu + sperren | Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr). |
+| BB4-06 | `A4-V043` | 27/90652 | gleichungen.ungleichungen [66] | umdrehen | sicherung = sicherung | neu + sperren | Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr). |
+| BB4-07 | `A4-V044` | 27/90653 | gleichungen.ungleichungen [69] | umdrehen | sicherung = sicherung | neu + sperren | Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr). |
+| BB4-08 | `A4-V045` | 27/90654 | gleichungen.ungleichungen [77] | umdrehen | uebung = uebung | neu + sperren | Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr). |
+| BB4-09 | `F1-V021` | 16/90744 | funktionen.grundbegriffe [83] | mengen | uebung = uebung | neu + sperren | Text: „Den Grundpreis zahlt man bei jeder Fahrt, auch bei einer sehr kurzen.“ Vier gleich gebaute, etwa gleich lange Optionen (je ein Urteil über den Preis, keine Begründung); „mindestens 2 €“ ersetzt durch „immer genau 6 €“ (4 € + 2 € als fester Preis). |
+| BB4-10 | `A4-V046` | 27/90655 | gleichungen.ungleichungen [311] | sachaufgabe | uebung = uebung | neu + sperren | Rundungssatz durch „Gib das Gewicht auf eine Nachkommastelle genau an.“ ersetzt (ohne „abrunden“), Toleranz gestrichen (Lösung 32,7 kg genau); Lösungsweg führt k ein. |
+| BB4-13 | `A4-V047` | 40/90502 | zahlen.intervalle [57] | schreiben | uebung = uebung | neu + sperren | Vier gleich gebaute Optionen („Falsch: richtig ist …“ bzw. „Richtig: es bleibt …“, je eine Schreibweise, keine Begründung); der Lösungsweg erklärt beide Grenzen (beide Klammern zeigen nach außen). |
+| BB4-11 | – | – | gleichungen.ungleichungen [184] | intervall | uebung | **nur sperren** | Steht unter der Etappe intervall, verlangt aber kein Intervall, sondern die Sachaufgaben-Fähigkeit (größte ganze Personenzahl); dazu fehlte die Zahl der Nächte, und der Tipp sprach von „mitfahren“ (Blindlösung, zweite Fassung). Vorrat: Übungen 35 → 34 |
+| BB4-12 | – | – | funktionen.grundbegriffe [254] | graph_lesen | uebung | **nur sperren** | Steht unter graph_lesen, hat aber keinen Graphen und prüft gleichmäßiges Weiterrechnen, das die Karten nicht lehren; dazu Störangaben (Blindlösung, zweite Fassung). Vorrat: Übungen 36 → 35 |
 
-## Prüftabelle (Vorgaben 1–17, je Aufgabe)
-✓ = erfüllt; – = trifft nicht zu; Zweifel ausgeschrieben. 15–17 (Bauart, Schema) ändern sich durch eine Berichtigung nicht.
+## Auftragspunkt 1 (umdrehen), zweite Fassung
+Die Blindlösung fand die erste Fassung eindeutig, aber ohne die Regel lösbar (nur die richtige Option war als Aussage wahr). Jetzt:
+- Frage nach dem **Ergebnis** der Umformung: „Es gilt a < b. Multipliziere beide Seiten mit (k). / Teile beide Seiten durch (k). Welche Ungleichung kommt
+  heraus?“ („kommt heraus“ wie im Fehler-Satz der Karte; kein „stimmt“).
+- Optionen: Ergebnis (Zeichen umgedreht); beide Seiten richtig gerechnet, Zeichen nicht umgedreht (als Aussage falsch); Minus des Faktors übersehen, darum
+  nicht umgedreht (als Aussage wahr); nur eine Seite gerechnet bzw. die Ausgangsungleichung (als Aussage wahr). Keine Option ist nur eine andere
+  Schreibweise des Ergebnisses (etwa „6 < 12“). Je Aufgabe sind 3 Optionen als Zahlenaussage wahr, genau eine ist das Ergebnis.
+- **Malnehmen ist durch die Karte gedeckt** (an der Karte geprüft): Die Regel der Etappe nennt nur das Teilen, aber der Titel „Mal negative Zahl: Zeichen
+  umdrehen“, der erste Schritt („Mal (−1) … Die Reihenfolge kippt.“) und das Merke des Themas („Mal oder geteilt durch eine negative Zahl dreht das Zeichen
+  um.“) nennen das Malnehmen. Darum kein Zusatzsatz in der Aufgabe.
+- **BB4-03 (Test)** ist jetzt die anspruchsvollste der Gruppe: Teilen durch (−4) mit negativem Startwert und Ergebnis mit gemischten Vorzeichen
+  (−12 < 8 → 3 > −2); vorher 2 < 5 mal (−5).
+- Tipp nur bei den drei Übungen, die schon einen hatten; der alte („vergleiche sie auf dem Zahlenstrahl“) führte zum bloßen Vergleichen, jetzt als Frage
+  nach dem Zeichen. test/korrektur/sicherung bleiben ohne Tipp.
 
-| Paar | 1 Wörter | 2 Karte | 3 Variable | 4 Darstellung | 5 Angaben | 6 Sachlage | 7 Bereich | 8 Modell | 9 Frage | 10 genau eine | 11 allgemein | 12 Fehlbilder | 13 Verrat | 14 Stufe |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BB4-01…08 | ✓ | ✓ | – | ✓ | ✓ | – | – | – | ✓ | ✓ (nachgerechnet) | ✓ | ✓ | ✓ | ✓ (BB4-03: Test ist Stufe 2 „erkennen“ – nicht die anspruchsvollste der Etappe; vorbestehend, nicht im Auftrag) |
-| BB4-09 | ✓ | ✓ | ✓ (x nur im Lösungsweg mit Formel) | – | ✓ | ✓ | ✓ (x ≥ 0 im Lösungsweg) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| BB4-10 | ✓ | ✓ | ✓ (k im Lösungsweg eingeführt) | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |
-| BB4-11 | ✓ | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ (eine Nacht) | ✓ | – | ✓ | ✓ | Tipp „halbe Person“ deutet das Abrunden an (wie beim Vorgänger) | ✓ |
-| BB4-12 | ✓ | Zweifel: Karte graph_lesen, aber kein Graph mehr | – | ✓ (Verweis gestrichen) | ✓ | ✓ | – | ✓ (ab 2 h gleichmäßig) | ✓ | – | ✓ | ✓ | ✓ | ✓ |
-| BB4-13 | ✓ („nach außen/innen“ aus der Karte) | ✓ | – | – | ✓ | – | – | – | ✓ | ✓ (nachgerechnet) | ✓ | ✓ | ✓ | ✓ |
+Nachweis (`nachrechnen.py --tabelle`):
 
-Offene Zweifel: BB4-12 (Lernziel „am Graphen ablesen“ ohne Graph), BB4-03 (Test der Etappe bleibt eine Stufe-2-Erkennungsaufgabe).
-**Vorgabe 20 (Blindlösung durch einen zweiten Leser) steht für alle 13 aus** – der Projektleiter macht sie mit einem getrennten Leser (Eingabe außerhalb des Repos: `blind-bb4/blind.json`, Optionen gemischt mit Seed 20261201; Soll in `blind-bb4/soll.json`).
+| Paar | Vorrat | Aufgabe | Ergebnis (= Lösung) | als Aussage wahr | als Aussage falsch |
+|---|---|---|---|---|---|
+| BB4-01 | uebung | Es gilt −6 < −3. Multipliziere beide Seiten mit (−2). | 12 > 6 | 12 > 6, −12 < −6, 12 > −3 | 12 < 6 |
+| BB4-02 | uebung | Es gilt 1 < 9. Multipliziere beide Seiten mit (−1). | −1 > −9 | −1 > −9, 1 > −9, 1 < 9 | −1 < −9 |
+| BB4-03 | test | Es gilt −12 < 8. Teile beide Seiten durch (−4). | 3 > −2 | 3 > −2, −3 < 2, 3 < 8 | 3 < −2 |
+| BB4-04 | korrektur | Es gilt 2 < 3. Multipliziere beide Seiten mit (−2). | −4 > −6 | −4 > −6, 2 > −6, 4 < 6 | −4 < −6 |
+| BB4-05 | korrektur | Es gilt −8 < 0. Teile beide Seiten durch (−4). | 2 > 0 | 2 > 0, −2 < 0, −8 < 0 | 2 < 0 |
+| BB4-06 | sicherung | Es gilt 3 < 9. Multipliziere beide Seiten mit (−5). | −15 > −45 | 3 > −45, 15 < 45, −15 > −45 | −15 < −45 |
+| BB4-07 | sicherung | Es gilt −12 < 3. Teile beide Seiten durch (−3). | 4 > −1 | −4 < 1, 4 > −1, 4 > 3 | 4 < −1 |
+| BB4-08 | uebung | Es gilt −9 < 12. Teile beide Seiten durch (−3). | 3 > −4 | 3 < 12, −3 < 4, 3 > −4 | 3 < −4 |
+11 Aufgaben, 40 Auswahl-Optionen einzeln nachgerechnet; 0 Abweichungen
+
+## Weitere Änderungen der zweiten Fassung
+- **BB4-09:** Text „Den Grundpreis zahlt man bei jeder Fahrt, auch bei einer sehr kurzen.“; vier gleich gebaute Optionen („Falsch: Er liegt immer zwischen
+  0 € und 4 €.“ / „Falsch: Er beträgt immer genau 6 €.“ / „Falsch: Er beträgt immer mindestens 4 €.“ / „Richtig: Auch 1 € oder 2 € sind möglich.“),
+  Längen 44/35/40/40 Zeichen – die richtige ist nicht mehr die längste.
+- **BB4-10:** „Gib das Gewicht auf eine Nachkommastelle genau an.“ (ohne „abrunden“); Antwortprobe am Nachbau: 32,7 richtig, 32 und 32,8 falsch;
+  keine Toleranz.
+- **BB4-13:** „Falsch: richtig ist [−9; 6[.“ / „Falsch: richtig ist ]−9; 6].“ / „Falsch: richtig ist [−9; 6].“ / „Richtig: es bleibt ]−9; 6[.“ – gleich
+  gebaut, je eine Schreibweise, 28/28/28/27 Zeichen; der Lösungsweg erklärt beide Grenzen.
+
+## Entscheidungen (bestätigt)
+- Keine Tipps bei test/korrektur/sicherung – **bewusste Abweichung von BB3** (dort Tipp Pflicht); `bauen.py` verlangt einen Tipp nur, wo der Vorgänger einen
+  hatte, und verbietet neue.
+- BB4-10: Toleranz entfällt (Wert 32,7 bleibt).
+- BB4-12: statt der ersten Fassung (ohne Grafik) jetzt nur gesperrt.
+- VT1B-170: siehe Betrieb.
+
+## Prüfungen
+`bauen.py` OK (auch `--pruefen`); `nachrechnen.py` 0 Abweichungen (40 Optionen; je umdrehen-Aufgabe genau ein Ergebnis, ≥ 2 wahre Aussagen);
+`pruefen-aufgabentexte.py bestand-berichtigung-4/vorschlag.json` 0 auffällig; `--pakete --pruefen` OK; `tools/tests/bestand_berichtigung4_test.py` OK
+(Teil 2 am Nachbau: Lese-SQL, Probe ohne/mit Kennnummern, Negativfälle für Paare, VT1B-170 und nur-Sperren – Tipp anders, Verweis in aufgabe_vtest, offene
+Mischkarte, Vorrat trägt nicht –, Einspielen, Flugtest beider Modi, Antwortprobe BB4-10, zweiter Lauf); `bestand_berichtigung3_test.py` OK.
+**Vorgabe 20:** Blindlösung der zweiten Fassung steht aus – Eingabe `/home/claude/arbeit/blind-bb4-v2/blind.json` (11 Aufgaben, Optionen gemischt, Seed
+20261201), Soll in `soll.json` (außerhalb des Repos).
 
 ## Dateien
-- `inhalt.py` – die neuen Texte, Optionen, Lösungswege, Fehlbilder (mit Rechnung) und die Nachrechnung je Paar (Auftragspunkt 1 aus einer Vorlage).
-- `bauen.py` – baut `vorschlag.json` und prüft (wie BB3): Vorrat/Lernkarte/Stufe/Typ/Antworttyp/Teilfähigkeit wie beim Vorgänger, Lösung gleich (Ausnahme
-  BB4-10 nur Toleranz), Nachrechnung, Fehlbilder übernehmbar, `pruefen-aufgabentexte.py` ohne Treffer, verbotene Wörter (`weg`), alter Text genau einmal im
-  Bestand, neue Frage nirgends, kein neuer Tipp, `nachrechnen.py`. `--woerter` listet neue Wörter je Paar.
-- `nachrechnen.py` – rechnet jede Option und jede Lösung unabhängig nach (eigener Vergleichs-Leser, Taxi über viele Strecken, Intervalle an Probezahlen),
-  sucht im ganzen Thema weitere Aufgaben mit ≠ 1 wahrer Option. Ende „0 Abweichungen“.
-- `kennnummern.json` – die 13 live gelesenen Kennnummern, `kennnummern_lesen.sql` (nur SELECT), `vorschlag.json`, `abbildung.json`.
-- Paket: `tools/bestand_berichtigung4_sql.py` (importiert BB1 und BB3, ändert sie nicht; Ausnahme VT1B-170 in `vtest_umhaengen`),
-  `tools/tests/aus/bestand_berichtigung4_{probe,einspielen}.sql`, Test `tools/tests/bestand_berichtigung4_test.py`.
-
-## Nicht geprüft (nur an der echten Datenbank sichtbar)
-- Ob Tipp und Lösungsweg der 13 Vorgänger live exakt dem erwarteten Stand gleichen (prüft der Probelauf über die Kennnummer-Probe).
-- Ob BB3 live eingespielt ist: Kennungen und Plätze sind gegen `bestand-berichtigung-3/abbildung.json` frei gewählt (der Nachbau spielt BB3 vorher ein).
-- Anzeige in der App (Option „Falsch: Der Preis ist immer 6 €, …“ ist die längste; keine neue Grafik).
+`inhalt.py` (Texte; `SPERREN`), `bauen.py` (vorschlag.json mit `aufgaben` und `nur_sperren` samt Vorratsnachweis), `nachrechnen.py`, `kennnummern.json`,
+`kennnummern_lesen.sql`, `vorschlag.json`, `abbildung.json`; `tools/bestand_berichtigung4_sql.py` (Paket; `sperren_sql`, `nur_sperren`, `vtest_umhaengen`),
+`tools/tests/bestand_berichtigung4_test.py`, `tools/tests/aus/bestand_berichtigung4_{probe,einspielen}.sql`.

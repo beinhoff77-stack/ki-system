@@ -2,7 +2,7 @@
  "stand": "2026-12-01",
  "paket": "bestand-berichtigung-4",
  "hinweis": "VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-3/vorschlag.json; ersetzt.live = Gegenprobe (Einheit, Stufe, Vorrat, Antworttyp, Teilfähigkeit aus dem Bestand; id = Kennnummer, vom Projektleiter mit kennnummern_lesen.sql an der echten Datenbank gelesen und in kennnummern.json eingetragen, bis dahin null). Die Kennungen BB4-* sind Platzhalter; die endgültigen vergibt tools/bestand_berichtigung4_sql.py (abbildung.json, erst mit eingetragenen Kennnummern). pool_alt = pool_neu je Paar.",
- "anzahl": 13,
+ "anzahl": 11,
  "aufgaben": [
   {
    "kennung": "BB4-01",
@@ -38,8 +38,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).",
-   "aenderung": "Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 1,
@@ -53,17 +53,17 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "−12 > −6",
+     "antwort": "−12 < −6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit 2 statt mit (−2) gerechnet (−12 und −6) und das Zeichen trotzdem umgedreht",
+     "beschreibung": "das Minus übersehen: mal 2 statt mal (−2) gerechnet (−12 und −6) und darum das Zeichen nicht umgedreht",
      "index": 1
     },
     {
-     "antwort": "−6 > −3",
+     "antwort": "12 > −3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen −6 und −3 nicht malgenommen, nur das Zeichen umgedreht",
+     "beschreibung": "nur die linke Seite gerechnet (−6 · (−2) = 12), die −3 rechts nicht, und das Zeichen umgedreht",
      "index": 2
     },
     {
@@ -85,7 +85,8 @@
     ]
    ],
    "weg": [
-    "12 = 6"
+    "12 = 6",
+    "was stimmt"
    ],
    "aufgabe": {
     "l": "umdrehen",
@@ -94,19 +95,19 @@
     "s": 1,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt −6 < −3. Multipliziere beide Seiten mit (−2). Was stimmt dann?"
+     "text": "Es gilt −6 < −3. Multipliziere beide Seiten mit (−2). Welche Ungleichung kommt heraus?"
     },
     "a": [
      "12 > 6",
-     "−12 > −6",
-     "−6 > −3",
+     "−12 < −6",
+     "12 > −3",
      "12 < 6"
     ],
     "o": {
      "index": 0
     },
-    "w": "−6 → 12 und −3 → 6. 12 liegt rechts von 6 auf dem Zahlenstrahl, also 12 > 6. Das Zeichen hat sich umgedreht. Die anderen drei Aussagen sind falsch: −12 > −6, −6 > −3 und 12 < 6.",
-    "h": "Rechne beide Zahlen aus und vergleiche sie auf dem Zahlenstrahl.",
+    "w": "−6 · (−2) = 12 und −3 · (−2) = 6. Mal eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt 12 > 6 heraus.",
+    "h": "Rechne beide Seiten aus. Was passiert mit dem Zeichen, wenn du mit einer negativen Zahl malnimmst?",
     "g": "erkennen"
    }
   },
@@ -144,8 +145,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).",
-   "aenderung": "Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 1,
@@ -159,10 +160,10 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "1 > 9",
+     "antwort": "1 > −9",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen 1 und 9 nicht malgenommen, nur das Zeichen umgedreht",
+     "beschreibung": "nur die rechte Seite gerechnet (9 · (−1) = −9), die 1 links nicht, und das Zeichen umgedreht",
      "index": 1
     },
     {
@@ -173,10 +174,10 @@
      "index": 2
     },
     {
-     "antwort": "−1 > 9",
+     "antwort": "1 < 9",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur die linke Seite mit (−1) gerechnet, die 9 rechts nicht, und das Zeichen umgedreht",
+     "beschreibung": "das Minus übersehen: mal 1 statt mal (−1) gerechnet (1 und 9) und darum das Zeichen nicht umgedreht",
      "index": 3
     }
    ],
@@ -191,7 +192,8 @@
     ]
    ],
    "weg": [
-    "−1 = −9"
+    "−1 = −9",
+    "was stimmt"
    ],
    "aufgabe": {
     "l": "umdrehen",
@@ -200,19 +202,19 @@
     "s": 1,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt 1 < 9. Multipliziere beide Seiten mit (−1). Was stimmt dann?"
+     "text": "Es gilt 1 < 9. Multipliziere beide Seiten mit (−1). Welche Ungleichung kommt heraus?"
     },
     "a": [
      "−1 > −9",
-     "1 > 9",
+     "1 > −9",
      "−1 < −9",
-     "−1 > 9"
+     "1 < 9"
     ],
     "o": {
      "index": 0
     },
-    "w": "1 → −1 und 9 → −9. −1 liegt rechts von −9 auf dem Zahlenstrahl, also −1 > −9. Das Zeichen hat sich umgedreht. Die anderen drei Aussagen sind falsch: 1 > 9, −1 < −9 und −1 > 9.",
-    "h": "Rechne beide Zahlen aus und vergleiche sie auf dem Zahlenstrahl.",
+    "w": "1 · (−1) = −1 und 9 · (−1) = −9. Mal eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt −1 > −9 heraus.",
+    "h": "Rechne beide Seiten aus. Was passiert mit dem Zeichen, wenn du mit einer negativen Zahl malnimmst?",
     "g": "erkennen"
    }
   },
@@ -250,8 +252,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).",
-   "aenderung": "Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr). Als Test-Aufgabe nicht die anspruchsvollste der Etappe (2 < 5 mal (−5)).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -265,39 +267,40 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "2 > 5",
+     "antwort": "3 < −2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen 2 und 5 nicht malgenommen, nur das Zeichen umgedreht",
+     "beschreibung": "richtig gerechnet (−12 : (−4) = 3, 8 : (−4) = −2), aber das Zeichen < nicht umgedreht",
      "index": 1
     },
     {
-     "antwort": "10 > 25",
+     "antwort": "−3 < 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit 5 statt mit (−5) gerechnet (10 und 25) und das Zeichen trotzdem umgedreht",
+     "beschreibung": "das Minus übersehen: durch 4 statt durch (−4) gerechnet (−3 und 2) und darum das Zeichen nicht umgedreht",
      "index": 2
     },
     {
-     "antwort": "−10 < −25",
+     "antwort": "3 < 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "richtig gerechnet (2 · (−5) = −10, 5 · (−5) = −25), aber das Zeichen < nicht umgedreht",
+     "beschreibung": "nur die linke Seite gerechnet (−12 : (−4) = 3), die 8 rechts nicht, Zeichen nicht umgedreht",
      "index": 3
     }
    ],
    "nachrechnung": [
     [
-     "(2) * (-5)",
-     -10
+     "(-12) / (-4)",
+     3.0
     ],
     [
-     "(5) * (-5)",
-     -25
+     "(8) / (-4)",
+     -2.0
     ]
    ],
    "weg": [
-    "−10 = −25"
+    "3 = −2",
+    "was stimmt"
    ],
    "aufgabe": {
     "l": "umdrehen",
@@ -306,18 +309,18 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt 2 < 5. Multipliziere beide Seiten mit (−5). Was stimmt dann?"
+     "text": "Es gilt −12 < 8. Teile beide Seiten durch (−4). Welche Ungleichung kommt heraus?"
     },
     "a": [
-     "−10 > −25",
-     "2 > 5",
-     "10 > 25",
-     "−10 < −25"
+     "3 > −2",
+     "3 < −2",
+     "−3 < 2",
+     "3 < 8"
     ],
     "o": {
      "index": 0
     },
-    "w": "2 → −10 und 5 → −25. −10 liegt rechts von −25 auf dem Zahlenstrahl, also −10 > −25. Das Zeichen hat sich umgedreht. Die anderen drei Aussagen sind falsch: 2 > 5, 10 > 25 und −10 < −25."
+    "w": "−12 : (−4) = 3 und 8 : (−4) = −2. Teilen durch eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt 3 > −2 heraus."
    }
   },
   {
@@ -354,8 +357,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).",
-   "aenderung": "Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -376,17 +379,17 @@
      "index": 0
     },
     {
-     "antwort": "2 > 3",
+     "antwort": "2 > −6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen 2 und 3 nicht malgenommen, nur das Zeichen umgedreht",
+     "beschreibung": "nur die rechte Seite gerechnet (3 · (−2) = −6), die 2 links nicht, und das Zeichen umgedreht",
      "index": 2
     },
     {
-     "antwort": "4 > 6",
+     "antwort": "4 < 6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit 2 statt mit (−2) gerechnet (4 und 6) und das Zeichen trotzdem umgedreht",
+     "beschreibung": "das Minus übersehen: mal 2 statt mal (−2) gerechnet (4 und 6) und darum das Zeichen nicht umgedreht",
      "index": 3
     }
    ],
@@ -401,7 +404,8 @@
     ]
    ],
    "weg": [
-    "−4 = −6"
+    "−4 = −6",
+    "was stimmt"
    ],
    "aufgabe": {
     "l": "umdrehen",
@@ -410,18 +414,18 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt 2 < 3. Multipliziere beide Seiten mit (−2). Was stimmt dann?"
+     "text": "Es gilt 2 < 3. Multipliziere beide Seiten mit (−2). Welche Ungleichung kommt heraus?"
     },
     "a": [
      "−4 < −6",
      "−4 > −6",
-     "2 > 3",
-     "4 > 6"
+     "2 > −6",
+     "4 < 6"
     ],
     "o": {
      "index": 1
     },
-    "w": "2 → −4 und 3 → −6. −4 liegt rechts von −6 auf dem Zahlenstrahl, also −4 > −6. Das Zeichen hat sich umgedreht. Die anderen drei Aussagen sind falsch: −4 < −6, 2 > 3 und 4 > 6."
+    "w": "2 · (−2) = −4 und 3 · (−2) = −6. Mal eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt −4 > −6 heraus."
    }
   },
   {
@@ -458,8 +462,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).",
-   "aenderung": "Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -473,24 +477,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
+     "antwort": "−2 < 0",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Minus übersehen: durch 4 statt durch (−4) gerechnet (−2 und 0) und darum das Zeichen nicht umgedreht",
+     "index": 1
+    },
+    {
      "antwort": "2 < 0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "richtig gerechnet (−8 : (−4) = 2, 0 : (−4) = 0), aber das Zeichen < nicht umgedreht",
-     "index": 1
-    },
-    {
-     "antwort": "−2 > 0",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "durch 4 statt durch (−4) gerechnet (−2 und 0) und das Zeichen trotzdem umgedreht",
      "index": 2
     },
     {
-     "antwort": "−8 > 0",
+     "antwort": "−8 < 0",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen −8 und 0 nicht geteilt, nur das Zeichen umgedreht",
+     "beschreibung": "nur die rechte Seite gerechnet (0 : (−4) = 0), die −8 links nicht, Zeichen nicht umgedreht",
      "index": 3
     }
    ],
@@ -505,7 +509,8 @@
     ]
    ],
    "weg": [
-    "2 = 0"
+    "2 = 0",
+    "was stimmt"
    ],
    "aufgabe": {
     "l": "umdrehen",
@@ -514,18 +519,18 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt −8 < 0. Teile beide Seiten durch (−4). Was stimmt dann?"
+     "text": "Es gilt −8 < 0. Teile beide Seiten durch (−4). Welche Ungleichung kommt heraus?"
     },
     "a": [
      "2 > 0",
+     "−2 < 0",
      "2 < 0",
-     "−2 > 0",
-     "−8 > 0"
+     "−8 < 0"
     ],
     "o": {
      "index": 0
     },
-    "w": "−8 → 2 und 0 → 0. 2 liegt rechts von 0 auf dem Zahlenstrahl, also 2 > 0. Das Zeichen hat sich umgedreht. Die anderen drei Aussagen sind falsch: 2 < 0, −2 > 0 und −8 > 0."
+    "w": "−8 : (−4) = 2 und 0 : (−4) = 0. Teilen durch eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt 2 > 0 heraus."
    }
   },
   {
@@ -562,8 +567,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).",
-   "aenderung": "Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -577,17 +582,17 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "3 > 9",
+     "antwort": "3 > −45",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen 3 und 9 nicht malgenommen, nur das Zeichen umgedreht",
+     "beschreibung": "nur die rechte Seite gerechnet (9 · (−5) = −45), die 3 links nicht, und das Zeichen umgedreht",
      "index": 0
     },
     {
-     "antwort": "15 > 45",
+     "antwort": "15 < 45",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "mit 5 statt mit (−5) gerechnet (15 und 45) und das Zeichen trotzdem umgedreht",
+     "beschreibung": "das Minus übersehen: mal 5 statt mal (−5) gerechnet (15 und 45) und darum das Zeichen nicht umgedreht",
      "index": 1
     },
     {
@@ -609,7 +614,8 @@
     ]
    ],
    "weg": [
-    "−15 = −45"
+    "−15 = −45",
+    "was stimmt"
    ],
    "aufgabe": {
     "l": "umdrehen",
@@ -618,18 +624,18 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt 3 < 9. Multipliziere beide Seiten mit (−5). Was stimmt dann?"
+     "text": "Es gilt 3 < 9. Multipliziere beide Seiten mit (−5). Welche Ungleichung kommt heraus?"
     },
     "a": [
-     "3 > 9",
-     "15 > 45",
+     "3 > −45",
+     "15 < 45",
      "−15 > −45",
      "−15 < −45"
     ],
     "o": {
      "index": 2
     },
-    "w": "3 → −15 und 9 → −45. −15 liegt rechts von −45 auf dem Zahlenstrahl, also −15 > −45. Das Zeichen hat sich umgedreht. Die anderen drei Aussagen sind falsch: 3 > 9, 15 > 45 und −15 < −45."
+    "w": "3 · (−5) = −15 und 9 · (−5) = −45. Mal eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt −15 > −45 heraus."
    }
   },
   {
@@ -666,8 +672,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).",
-   "aenderung": "Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 2,
@@ -681,24 +687,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "−4 > 1",
+     "antwort": "−4 < 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "durch 3 statt durch (−3) gerechnet (−4 und 1) und das Zeichen trotzdem umgedreht",
+     "beschreibung": "das Minus übersehen: durch 3 statt durch (−3) gerechnet (−4 und 1) und darum das Zeichen nicht umgedreht",
      "index": 0
+    },
+    {
+     "antwort": "4 > 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die linke Seite gerechnet (−12 : (−3) = 4), die 3 rechts nicht, und das Zeichen umgedreht",
+     "index": 2
     },
     {
      "antwort": "4 < −1",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "richtig gerechnet (−12 : (−3) = 4, 3 : (−3) = −1), aber das Zeichen < nicht umgedreht",
-     "index": 2
-    },
-    {
-     "antwort": "−12 > 3",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen −12 und 3 nicht geteilt, nur das Zeichen umgedreht",
      "index": 3
     }
    ],
@@ -713,7 +719,8 @@
     ]
    ],
    "weg": [
-    "4 = −1"
+    "4 = −1",
+    "was stimmt"
    ],
    "aufgabe": {
     "l": "umdrehen",
@@ -722,18 +729,18 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt −12 < 3. Teile beide Seiten durch (−3). Was stimmt dann?"
+     "text": "Es gilt −12 < 3. Teile beide Seiten durch (−3). Welche Ungleichung kommt heraus?"
     },
     "a": [
-     "−4 > 1",
+     "−4 < 1",
      "4 > −1",
-     "4 < −1",
-     "−12 > 3"
+     "4 > 3",
+     "4 < −1"
     ],
     "o": {
      "index": 1
     },
-    "w": "−12 → 4 und 3 → −1. 4 liegt rechts von −1 auf dem Zahlenstrahl, also 4 > −1. Das Zeichen hat sich umgedreht. Die anderen drei Aussagen sind falsch: −4 > 1, 4 < −1 und −12 > 3."
+    "w": "−12 : (−3) = 4 und 3 : (−3) = −1. Teilen durch eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt 4 > −1 heraus."
    }
   },
   {
@@ -770,8 +777,8 @@
      "teilfaehigkeit": "umdrehen"
     }
    },
-   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).",
-   "aenderung": "Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.",
+   "grund": "Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).",
+   "aenderung": "Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "umdrehen",
    "stufe": 1,
@@ -792,17 +799,17 @@
      "index": 0
     },
     {
-     "antwort": "−9 > 12",
+     "antwort": "3 < 12",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen −9 und 12 nicht geteilt, nur das Zeichen umgedreht",
+     "beschreibung": "nur die linke Seite gerechnet (−9 : (−3) = 3), die 12 rechts nicht, Zeichen nicht umgedreht",
      "index": 1
     },
     {
-     "antwort": "−3 > 4",
+     "antwort": "−3 < 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "durch 3 statt durch (−3) gerechnet (−3 und 4) und das Zeichen trotzdem umgedreht",
+     "beschreibung": "das Minus übersehen: durch 3 statt durch (−3) gerechnet (−3 und 4) und darum das Zeichen nicht umgedreht",
      "index": 2
     }
    ],
@@ -817,7 +824,8 @@
     ]
    ],
    "weg": [
-    "3 = −4"
+    "3 = −4",
+    "was stimmt"
    ],
    "aufgabe": {
     "l": "umdrehen",
@@ -826,19 +834,19 @@
     "s": 1,
     "y": "auswahl",
     "f": {
-     "text": "Es gilt −9 < 12. Teile beide Seiten durch (−3). Was stimmt dann?"
+     "text": "Es gilt −9 < 12. Teile beide Seiten durch (−3). Welche Ungleichung kommt heraus?"
     },
     "a": [
      "3 < −4",
-     "−9 > 12",
-     "−3 > 4",
+     "3 < 12",
+     "−3 < 4",
      "3 > −4"
     ],
     "o": {
      "index": 3
     },
-    "w": "−9 → 3 und 12 → −4. 3 liegt rechts von −4 auf dem Zahlenstrahl, also 3 > −4. Das Zeichen hat sich umgedreht. Die anderen drei Aussagen sind falsch: 3 < −4, −9 > 12 und −3 > 4.",
-    "h": "Rechne beide Zahlen aus und vergleiche sie auf dem Zahlenstrahl.",
+    "w": "−9 : (−3) = 3 und 12 : (−3) = −4. Teilen durch eine negative Zahl dreht das Zeichen um: aus < wird >. Es kommt 3 > −4 heraus.",
+    "h": "Rechne beide Seiten aus. Was passiert mit dem Zeichen, wenn du durch eine negative Zahl teilst?",
     "g": "erkennen"
    }
   },
@@ -876,8 +884,8 @@
      "teilfaehigkeit": "mengen"
     }
    },
-   "grund": "Zwei Optionen sind wahr: „mindestens 2 €“ stimmt auch (der Preis ist sogar mindestens 4 €); Vorgabe 10.",
-   "aenderung": "Option 1 durch einen echten Fehlweg ersetzt (Grundpreis und Kilometerpreis zu einem festen Preis 6 € zusammengezählt).",
+   "grund": "Zwei Optionen sind wahr: „mindestens 2 €“ stimmt auch (der Preis ist sogar mindestens 4 €); Vorgabe 10. Nach der ersten Fassung: die richtige Option war die längste, und der Text sagte nicht, dass der Grundpreis auch bei sehr kurzer Fahrt anfällt.",
+   "aenderung": "Text: „Den Grundpreis zahlt man bei jeder Fahrt, auch bei einer sehr kurzen.“ Vier gleich gebaute, etwa gleich lange Optionen (je ein Urteil über den Preis, keine Begründung); „mindestens 2 €“ ersetzt durch „immer genau 6 €“ (4 € + 2 € als fester Preis).",
    "thema": "funktionen.grundbegriffe",
    "lernkarte": "mengen",
    "stufe": 3,
@@ -891,21 +899,21 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Falsch: Der Preis liegt immer zwischen 0 € und 4 €.",
+     "antwort": "Falsch: Er liegt immer zwischen 0 € und 4 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "den Grundpreis 4 € als höchsten statt als kleinsten Preis genommen",
      "index": 0
     },
     {
-     "antwort": "Falsch: Der Preis ist immer 6 €, weil 4 € + 2 € = 6 € sind.",
+     "antwort": "Falsch: Er beträgt immer genau 6 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Grundpreis und Kilometerpreis zu einem festen Preis zusammengezählt, als ob jede Fahrt genau 1 km lang wäre",
+     "beschreibung": "Grundpreis und Kilometerpreis zu einem festen Preis 4 € + 2 € = 6 € zusammengezählt, als ob jede Fahrt genau 1 km lang wäre",
      "index": 1
     },
     {
-     "antwort": "Richtig.",
+     "antwort": "Richtig: Auch 1 € oder 2 € sind möglich.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "übersehen, dass der Grundpreis immer anfällt; weniger als 4 € kommt nie heraus",
@@ -937,18 +945,18 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Ein Taxi kostet 4 € Grundpreis und 2 € pro km. Jemand sagt über die Wertemenge von Strecke → Preis: „Der Preis kann jeden Betrag ab 0 € annehmen.“ Was stimmt?"
+     "text": "Ein Taxi kostet 4 € Grundpreis und 2 € pro km. Den Grundpreis zahlt man bei jeder Fahrt, auch bei einer sehr kurzen. Jemand sagt über die Wertemenge von Strecke → Preis: „Der Preis kann jeden Betrag ab 0 € annehmen.“ Was stimmt?"
     },
     "a": [
-     "Falsch: Der Preis liegt immer zwischen 0 € und 4 €.",
-     "Falsch: Der Preis ist immer 6 €, weil 4 € + 2 € = 6 € sind.",
-     "Falsch: Der Preis ist mindestens 4 €, weil der Grundpreis immer anfällt.",
-     "Richtig."
+     "Falsch: Er liegt immer zwischen 0 € und 4 €.",
+     "Falsch: Er beträgt immer genau 6 €.",
+     "Falsch: Er beträgt immer mindestens 4 €.",
+     "Richtig: Auch 1 € oder 2 € sind möglich."
     ],
     "o": {
      "index": 2
     },
-    "w": "Gegeben: Preis = 4 + 2x, x ≥ 0. Gesucht: richtige Wertemenge. Ansatz: Kleinsten Preis bestimmen. Rechnung: Bei x = 0: 4 €; mit jedem km wird es teurer. Antwort: Die Wertemenge enthält nur Beträge ab 4 €; die Aussage ist falsch.",
+    "w": "Gegeben: Preis = 4 + 2x bei x km, der Grundpreis fällt bei jeder Fahrt an. Gesucht: richtige Wertemenge. Ansatz: Kleinsten Preis bestimmen. Rechnung: Bei einer sehr kurzen Fahrt kostet es fast genau 4 €; mit jedem km wird es teurer. Antwort: Der Preis ist mindestens 4 €; die Aussage ist falsch.",
     "h": "Was kostet die kürzeste mögliche Fahrt?"
    }
   },
@@ -984,7 +992,7 @@
     }
    },
    "grund": "32,7 ist exakt, der Text verlangt trotzdem „abrunden“, und die Toleranz 0,1 nimmt auch 32,8 an, obwohl 73 + 10 · 32,8 = 401 kg zu schwer ist.",
-   "aenderung": "Rundungssatz gestrichen, Toleranz gestrichen (Lösung 32,7 kg genau); Lösungsweg führt k ein.",
+   "aenderung": "Rundungssatz durch „Gib das Gewicht auf eine Nachkommastelle genau an.“ ersetzt (ohne „abrunden“), Toleranz gestrichen (Lösung 32,7 kg genau); Lösungsweg führt k ein.",
    "thema": "gleichungen.ungleichungen",
    "lernkarte": "sachaufgabe",
    "stufe": 2,
@@ -1031,7 +1039,6 @@
    ],
    "weg": [
     "abrunden",
-    "nachkommastelle",
     "toleranz"
    ],
    "aufgabe": {
@@ -1042,7 +1049,7 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "Ein Aufzug trägt höchstens 400 kg. Eine Person (73 kg) will 10 gleich schwere Kisten mitnehmen. Wie schwer darf eine Kiste höchstens sein?"
+     "text": "Ein Aufzug trägt höchstens 400 kg. Eine Person (73 kg) will 10 gleich schwere Kisten mitnehmen. Wie schwer darf eine Kiste höchstens sein? Gib das Gewicht auf eine Nachkommastelle genau an."
     },
     "o": {
      "wert": 32.7,
@@ -1053,212 +1060,6 @@
     "h": "Gesucht ist diesmal das Gewicht einer Kiste, nicht die Anzahl."
    },
    "loesung_geaendert": "Toleranz 0,1 gestrichen: Sie nahm 32,8 kg an, das ist zu schwer (73 + 328 = 401 > 400). Der Wert 32,7 bleibt."
-  },
-  {
-   "kennung": "BB4-11",
-   "gruppe": "4",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/gleichungen.ungleichungen.json",
-    "index_in_datei": 184,
-    "thema": "gleichungen.ungleichungen",
-    "einheit_id": 27,
-    "lernkarte": "intervall",
-    "pool": "uebung",
-    "stufe": 3,
-    "alter_fragetext": "Eine Jugendgruppe übernachtet: 18 € pro Person und Nacht, dazu einmal 40 € Endreinigung. Es stehen 410 € zur Verfügung. Wie viele Personen können höchstens übernachten?",
-    "alte_frage_json": {
-     "text": "Eine Jugendgruppe übernachtet: 18 € pro Person und Nacht, dazu einmal 40 € Endreinigung. Es stehen 410 € zur Verfügung. Wie viele Personen können höchstens übernachten?"
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 20
-    },
-    "live": {
-     "id": 36561,
-     "einheit_id": 27,
-     "stufe": 3,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "intervall"
-    }
-   },
-   "grund": "„18 € pro Person und Nacht“, aber die Zahl der Nächte fehlt (der Lösungsweg rechnet mit einer Nacht); der Tipp spricht von „mitfahren“.",
-   "aenderung": "„für eine Nacht“ in den Text, Preis „18 € pro Person“; Tipp auf „übernachten“; Lösungsweg führt x ein und rechnet 370 : 18 ≈ 20,6.",
-   "thema": "gleichungen.ungleichungen",
-   "lernkarte": "intervall",
-   "stufe": 3,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 21,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "aufgerundet: 370 : 18 ≈ 20,6 → 21; 21 Personen kosten 40 + 378 = 418 €",
-     "c": "21"
-    },
-    {
-     "antwort": 22,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Endreinigung vergessen: 410 : 18 ≈ 22,8, abgerundet",
-     "c": "410 // 18"
-    },
-    {
-     "antwort": 25,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Endreinigung dazugezählt statt abgezogen: (410 + 40) : 18",
-     "c": "(410 + 40) / 18"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "40 + 18 * 20",
-     400
-    ],
-    [
-     "40 + 18 * 21",
-     418
-    ],
-    [
-     "(410 - 40) // 18",
-     20
-    ]
-   ],
-   "weg": [
-    "mitfahren",
-    "und nacht"
-   ],
-   "aufgabe": {
-    "l": "intervall",
-    "t": "intervall",
-    "p": "uebung",
-    "s": 3,
-    "g": "transfer",
-    "y": "zahl",
-    "f": {
-     "text": "Eine Jugendgruppe übernachtet für eine Nacht: 18 € pro Person, dazu einmal 40 € Endreinigung. Es stehen 410 € zur Verfügung. Wie viele Personen können höchstens übernachten?"
-    },
-    "o": {
-     "wert": 20
-    },
-    "c": "(410 - 40) // 18",
-    "w": "Gegeben: x Personen, 40 + 18x ≤ 410. Gesucht: größte Personenzahl. Ansatz: Umformen und auf ganze Personen abrunden. Rechnung: 18x ≤ 370, also x ≤ 370 : 18 ≈ 20,6. Antwort: Höchstens 20 Personen.",
-    "h": "Kann eine halbe Person übernachten?"
-   }
-  },
-  {
-   "kennung": "BB4-12",
-   "gruppe": "5",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/funktionen.grundbegriffe.json",
-    "index_in_datei": 254,
-    "thema": "funktionen.grundbegriffe",
-    "einheit_id": 16,
-    "lernkarte": "graph_lesen",
-    "pool": "uebung",
-    "stufe": 3,
-    "alter_fragetext": "Der Graph einer Wanderung zeigt: nach 2 h 8 km, nach 3 h 11 km, danach geht es gleichmäßig weiter. Die Wanderung beginnt um 9 Uhr auf 450 m Höhe. Wie viele km sind es nach 5 h?",
-    "alte_frage_json": {
-     "text": "Der Graph einer Wanderung zeigt: nach 2 h 8 km, nach 3 h 11 km, danach geht es gleichmäßig weiter. Die Wanderung beginnt um 9 Uhr auf 450 m Höhe. Wie viele km sind es nach 5 h?"
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 17,
-     "einheit": "km"
-    },
-    "live": {
-     "id": 36185,
-     "einheit_id": 16,
-     "stufe": 3,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "graph_lesen"
-    }
-   },
-   "grund": "„Der Graph … zeigt“ ohne Grafik (R2/Vorgabe 4), zwei Störangaben (9 Uhr, 450 m) und „danach geht es gleichmäßig weiter“ ohne Rate.",
-   "aenderung": "Ohne Graph-Verweis; „ab 2 h gleichmäßig, in jeder Stunde gleich viele km“, so ist die Rate aus den zwei Angaben bestimmt; Störangaben gestrichen.",
-   "thema": "funktionen.grundbegriffe",
-   "lernkarte": "graph_lesen",
-   "stufe": 3,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 20,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "mit dem Tempo der ersten 2 Stunden gerechnet: 8 : 2 · 5",
-     "c": "8 / 2 * 5"
-    },
-    {
-     "antwort": 14,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur eine Stunde weitergerechnet: 11 + 3",
-     "c": "11 + 3"
-    },
-    {
-     "antwort": 23,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "von 8 km aus fünf statt drei Stunden weitergerechnet: 8 + 5 · 3",
-     "c": "8 + 5 * 3"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "11 - 8",
-     3
-    ],
-    [
-     "8 + 3 * 3",
-     17
-    ],
-    [
-     "11 + 2 * (11 - 8)",
-     17
-    ]
-   ],
-   "weg": [
-    "graph",
-    "9 uhr",
-    "450 m",
-    "danach"
-   ],
-   "aufgabe": {
-    "l": "graph_lesen",
-    "t": "graph_lesen",
-    "p": "uebung",
-    "s": 3,
-    "g": "verknuepfen",
-    "y": "zahl",
-    "f": {
-     "text": "Eine Wanderin hat nach 2 h 8 km geschafft und nach 3 h 11 km. Ab 2 h geht sie gleichmäßig weiter, in jeder Stunde gleich viele km. Wie viele km hat sie nach 5 h geschafft?"
-    },
-    "o": {
-     "wert": 17,
-     "einheit": "km"
-    },
-    "c": "11 + 2 * (11 - 8)",
-    "w": "Gegeben: 2 h → 8 km, 3 h → 11 km, ab 2 h gleichmäßig. Gesucht: Weg nach 5 h. Ansatz: km pro Stunde bestimmen, fortsetzen. Rechnung: 11 − 8 = 3 km pro Stunde; 11 + 2 · 3 = 17. Antwort: Nach 5 h sind es 17 km.",
-    "h": "Wie viele km schafft sie in einer Stunde?"
-   }
   },
   {
    "kennung": "BB4-13",
@@ -1294,8 +1095,8 @@
      "teilfaehigkeit": "schreiben"
     }
    },
-   "grund": "Die richtige Option sagt, die Klammer „an einer Grenze“ sei falsch; bei ]−9; 6[ statt [−9; 6] sind aber beide Klammern falsch.",
-   "aenderung": "Richtige Option: „beide Klammern zeigen nach außen“ (Wörter der Karte); Lösungsweg erklärt beide Grenzen.",
+   "grund": "Die richtige Option sagt, die Klammer „an einer Grenze“ sei falsch; bei ]−9; 6[ statt [−9; 6] sind aber beide Klammern falsch. Nach der ersten Fassung: die richtige Option war die längste und die einzige mit Begründung.",
+   "aenderung": "Vier gleich gebaute Optionen („Falsch: richtig ist …“ bzw. „Richtig: es bleibt …“, je eine Schreibweise, keine Begründung); der Lösungsweg erklärt beide Grenzen (beide Klammern zeigen nach außen).",
    "thema": "zahlen.intervalle",
    "lernkarte": "schreiben",
    "stufe": 3,
@@ -1323,7 +1124,7 @@
      "index": 1
     },
     {
-     "antwort": "Richtig.",
+     "antwort": "Richtig: es bleibt ]−9; 6[.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "≤ wie < gelesen: die Grenzen −9 und 6 ausgeschlossen",
@@ -1356,8 +1157,8 @@
     "a": [
      "Falsch: richtig ist [−9; 6[.",
      "Falsch: richtig ist ]−9; 6].",
-     "Falsch: beide Klammern zeigen nach außen, richtig ist [−9; 6].",
-     "Richtig."
+     "Falsch: richtig ist [−9; 6].",
+     "Richtig: es bleibt ]−9; 6[."
     ],
     "o": {
      "index": 2
@@ -1365,6 +1166,115 @@
     "w": "−9 ≤ x ≤ 6: Beide Grenzen gehören dazu, also zeigen beide Klammern nach innen: [−9; 6]. Bei ]−9; 6[ zeigen beide nach außen.",
     "h": "Übersetze selbst und vergleiche Klammer für Klammer.",
     "g": "fehler"
+   }
+  }
+ ],
+ "nur_sperren": [
+  {
+   "kennung": "BB4-11",
+   "gruppe": "4",
+   "art": "nur_sperren",
+   "grund": "Steht unter der Etappe intervall, verlangt aber kein Intervall, sondern die Sachaufgaben-Fähigkeit (größte ganze Personenzahl); dazu fehlte die Zahl der Nächte, und der Tipp sprach von „mitfahren“ (Blindlösung, zweite Fassung).",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "intervall",
+   "pool": "uebung",
+   "ersetzt": {
+    "datei": "inhalte/themen/gleichungen.ungleichungen.json",
+    "index_in_datei": 184,
+    "einheit_id": 27,
+    "alte_frage_json": {
+     "text": "Eine Jugendgruppe übernachtet: 18 € pro Person und Nacht, dazu einmal 40 € Endreinigung. Es stehen 410 € zur Verfügung. Wie viele Personen können höchstens übernachten?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 20
+    },
+    "soll_alt": {
+     "tipp": "Kann eine halbe Person mitfahren?",
+     "loesungsweg": "Gegeben: 40 + 18x ≤ 410. Gesucht: größte Personenzahl. Ansatz: Umformen und auf ganze Personen abrunden. Rechnung: 18x ≤ 370 ⇒ x ≤ 20,6. Antwort: Höchstens 20 Personen."
+    },
+    "live": {
+     "id": 36561,
+     "einheit_id": 27,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "intervall"
+    }
+   },
+   "vorrat": {
+    "uebung_vorher": 35,
+    "uebung_nachher": 34,
+    "davon_runden": 5,
+    "stufe3_nachher": 13,
+    "anwenden_nachher": 5,
+    "typen_nachher": 12,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
+   }
+  },
+  {
+   "kennung": "BB4-12",
+   "gruppe": "5",
+   "art": "nur_sperren",
+   "grund": "Steht unter graph_lesen, hat aber keinen Graphen und prüft gleichmäßiges Weiterrechnen, das die Karten nicht lehren; dazu Störangaben (Blindlösung, zweite Fassung).",
+   "thema": "funktionen.grundbegriffe",
+   "lernkarte": "graph_lesen",
+   "pool": "uebung",
+   "ersetzt": {
+    "datei": "inhalte/themen/funktionen.grundbegriffe.json",
+    "index_in_datei": 254,
+    "einheit_id": 16,
+    "alte_frage_json": {
+     "text": "Der Graph einer Wanderung zeigt: nach 2 h 8 km, nach 3 h 11 km, danach geht es gleichmäßig weiter. Die Wanderung beginnt um 9 Uhr auf 450 m Höhe. Wie viele km sind es nach 5 h?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 17,
+     "einheit": "km"
+    },
+    "soll_alt": {
+     "tipp": "Wie viele km schafft man in einer Stunde?",
+     "loesungsweg": "Gegeben: 2 h → 8 km, 3 h → 11 km; Uhrzeit und Höhe spielen keine Rolle. Gesucht: Weg nach 5 h. Ansatz: km pro Stunde ablesen, fortsetzen. Rechnung: 3 km pro Stunde; 11 + 2 · 3 = 17. Antwort: Nach 5 h sind es 17 km."
+    },
+    "live": {
+     "id": 36185,
+     "einheit_id": 16,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "graph_lesen"
+    }
+   },
+   "vorrat": {
+    "uebung_vorher": 36,
+    "uebung_nachher": 35,
+    "davon_runden": 6,
+    "stufe3_nachher": 11,
+    "anwenden_nachher": 5,
+    "typen_nachher": 13,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
    }
   }
  ]

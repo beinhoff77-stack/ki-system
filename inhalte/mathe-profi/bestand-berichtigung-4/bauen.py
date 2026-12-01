@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Bestands-Berichtigung 4: baut vorschlag.json (13 Paare) und prüft alles (nur LESEND; keine Quelldatei wird geändert).
 
+Zweite Fassung (nach der Blindlösung): 11 Paare (neu + sperren) und 2 nur-Sperren-Fälle (BB4-11, BB4-12; Liste nur_sperren mit Vorratsnachweis).
+
 Aufruf:  python3 -I inhalte/mathe-profi/bestand-berichtigung-4/bauen.py            -> schreibt vorschlag.json, prüft alles, meldet OK
          python3 -I inhalte/mathe-profi/bestand-berichtigung-4/bauen.py --pruefen  -> prüft nur (vorschlag.json muss dem Neuaufbau gleichen)
          python3 -I inhalte/mathe-profi/bestand-berichtigung-4/bauen.py --woerter  -> listet je Paar die Wörter des neuen Textes, die weder im
@@ -54,13 +56,14 @@ def fb(antwort, beschreibung, **mehr):
 
 
 def bauen():
-    P = modul('bb4_inhalt', HIER / 'inhalt.py').PAARE
+    M = modul('bb4_inhalt', HIER / 'inhalt.py')
+    P = M.PAARE
     kn = lesen(HIER / 'kennnummern.json')['kennnummern']
     plan = lesen(WURZEL / 'inhalte/plan/rollend-einheiten.json')['einheiten']
     assert len(P) == len({json.dumps(x['q']) for x in P}), 'Vorgänger doppelt'
     out = []
     for n, x in enumerate(P, 1):
-        k = f'BB4-{n:02d}'
+        k = x.get('bb', f'BB4-{n:02d}')
         assert x['q'][0] == 'th', (k, 'nur Themen-Aufgaben in diesem Paket')
         _, thema, idx = x['q']
         datei = f'inhalte/themen/{thema}.json'
@@ -94,12 +97,46 @@ def bauen():
              'fehlbilder': fbs, 'nachrechnung': [list(t) for t in x['r']], 'weg': list(x['weg']), 'aufgabe': neu}
         if 'o' in x: v['loesung_geaendert'] = x['o_grund']
         out.append(v)
+    sperren = []
+    for x in M.SPERREN:
+        k, (_, thema, idx) = x['bb'], x['q']
+        datei = f'inhalte/themen/{thema}.json'
+        alt = lesen(WURZEL / datei)['aufgaben'][idx]
+        live = {'id': kn.get(k), 'einheit_id': plan[thema]['id'], 'stufe': alt['s'], 'pool': alt['p'], 'antworttyp': alt['y']}
+        if alt.get('t') is not None: live['teilfaehigkeit'] = alt['t']
+        sperren.append({'kennung': k, 'gruppe': x['gruppe'], 'art': 'nur_sperren', 'grund': x['grund'], 'thema': thema, 'lernkarte': alt['l'], 'pool': alt['p'],
+                        'ersetzt': {'datei': datei, 'index_in_datei': idx, 'einheit_id': plan[thema]['id'], 'alte_frage_json': alt['f'],
+                                    'alte_antworten': alt.get('a'), 'alte_loesung': alt['o'], 'soll_alt': {'tipp': alt.get('h'), 'loesungsweg': alt.get('w')},
+                                    'live': live},
+                        'vorrat': vorrat(thema, plan[thema]['id'], alt['l'], [idx])})
+    out.sort(key=lambda v: v['kennung'])
     return {'stand': STAND, 'paket': 'bestand-berichtigung-4',
             'hinweis': 'VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-3/vorschlag.json; ersetzt.live = Gegenprobe '
                        '(Einheit, Stufe, Vorrat, Antworttyp, Teilfähigkeit aus dem Bestand; id = Kennnummer, vom Projektleiter mit kennnummern_lesen.sql an der '
                        'echten Datenbank gelesen und in kennnummern.json eingetragen, bis dahin null). Die Kennungen BB4-* sind Platzhalter; die endgültigen '
                        'vergibt tools/bestand_berichtigung4_sql.py (abbildung.json, erst mit eingetragenen Kennnummern). pool_alt = pool_neu je Paar.',
-            'anzahl': len(out), 'aufgaben': out}
+            'anzahl': len(out), 'aufgaben': out, 'nur_sperren': sperren}
+
+
+def karte(rows):
+    """Lernkarten-Regeln wie in der Datenbank (karte_ziel, karte_typen_noetig, karte_schwer_noetig, karte_anwenden_noetig) über die freigegebenen Übungen."""
+    return {'karte_ziel': min(6, max(2, len(rows))), 'karte_typen_noetig': min(2, len({r.get('g') for r in rows if r.get('g')})),
+            'karte_schwer_noetig': any(r['s'] == 3 for r in rows),
+            'karte_anwenden_noetig': any(r.get('g') in ('einkleidung', 'transfer', 'pruefung') and r.get('zaehlt') != 'nein' for r in rows)}
+
+
+def vorrat(thema, e, l, weg_idx):
+    """Vorratsnachweis aus dem Bestand im Repo: Übungen der Etappe (Themen-Datei + eingespielte Runden-Pakete; die Paare von BB1–BB4 tauschen 1:1 und
+    ändern Zahl, Stufe und Typ nicht) vorher und nach dem Sperren der Aufgaben weg_idx (Index in der Themen-Datei)."""
+    th = [dict(a) for i, a in enumerate(lesen(WURZEL / f'inhalte/themen/{thema}.json')['aufgaben']) if a['l'] == l and a['p'] == 'uebung']
+    nach_th = [a for i, a in enumerate(lesen(WURZEL / f'inhalte/themen/{thema}.json')['aufgaben']) if a['l'] == l and a['p'] == 'uebung' and i not in weg_idx]
+    aus, _ = R.eingespielt()
+    ro = [r for (ee, _), r in aus.items() if ee == e and r.get('l') == l and r.get('p') == 'uebung']
+    vor, nach = karte(th + ro), karte(nach_th + ro)
+    return {'uebung_vorher': len(th) + len(ro), 'uebung_nachher': len(nach_th) + len(ro), 'davon_runden': len(ro),
+            'stufe3_nachher': sum(1 for r in nach_th + ro if r['s'] == 3),
+            'anwenden_nachher': sum(1 for r in nach_th + ro if r.get('g') in ('einkleidung', 'transfer', 'pruefung')),
+            'typen_nachher': len({r.get('g') for r in nach_th + ro if r.get('g')}), 'karte_vorher': vor, 'karte_nachher': nach}
 
 
 def wert(x):
@@ -156,6 +193,12 @@ def pruefen(vs):
             if w.lower() in sicht: F(f'{k}: „{w}“ steht noch in Text/Optionen/Hinweis/Lösungsweg/Fehlbild')
         if not a.get('w') or (alt.get('h') and not a.get('h')): F(f'{k}: Lösungsweg fehlt oder Hinweis gestrichen')
         if a.get('h') and not alt.get('h'): F(f'{k}: neuer Hinweis in Vorrat {a["p"]} (Bestand: test/korrektur/sicherung ohne Hinweis)')
+    for v in vs['nur_sperren']:
+        k, er = v['kennung'], v['ersetzt']
+        alt_t = json.dumps(er['alte_frage_json']['text'], ensure_ascii=False)
+        if alles.count(alt_t) != 1: F(f'{k}: alter Text {alles.count(alt_t)}× im Bestand (erwartet 1)')
+        vr = v['vorrat']
+        if vr['karte_vorher'] != vr['karte_nachher'] or vr['uebung_nachher'] < 6: F(f'{k}: Vorrat trägt das Sperren nicht: {vr}')
     for m in NR.pruefen(vs):
         F(f'nachrechnen: {m}')
     return fehler
@@ -184,12 +227,17 @@ def main():
         if not ziel.exists() or ziel.read_text(encoding='utf-8') != text: print('vorschlag.json nicht auf dem Stand'); sys.exit(1)
     else:
         ziel.write_text(text, encoding='utf-8')
-    g = {x: sum(1 for v in vs['aufgaben'] if v['gruppe'] == x) for x in GRUPPEN}
-    print(f'{len(vs["aufgaben"])} Vorschläge geprüft (Auftragspunkte {", ".join(f"{x}: {g[x]}" for x in GRUPPEN)}; Nachrechnung, genau eine wahre Option, '
+    g = {x: sum(1 for v in vs['aufgaben'] + vs['nur_sperren'] if v['gruppe'] == x) for x in GRUPPEN}
+    print(f'{len(vs["aufgaben"])} Paare und {len(vs["nur_sperren"])} nur-Sperren geprüft (Auftragspunkte {", ".join(f"{x}: {g[x]}" for x in GRUPPEN)}; Nachrechnung, genau eine wahre Option, '
           f'Fehlbilder, Typ/Stufe, R1/R2/H, Wörter, alter Text 1× / neue Frage 0× im Bestand, Vorrat alt = neu); '
-          f'Kennnummern eingetragen: {sum(1 for v in vs["aufgaben"] if v["ersetzt"]["live"]["id"] is not None)} von {len(vs["aufgaben"])}')
+          f'Kennnummern eingetragen: {sum(1 for v in vs["aufgaben"] + vs["nur_sperren"] if v["ersetzt"]["live"]["id"] is not None)} von '
+          f'{len(vs["aufgaben"]) + len(vs["nur_sperren"])}')
     for v in vs['aufgaben']:
         print(f'  {v["kennung"]}  {v["thema"]} [{v["ersetzt"]["index_in_datei"]}]  {v["lernkarte"]:12} Vorrat alt {v["pool_alt"]:9} = neu {v["pool_neu"]}')
+    for v in vs['nur_sperren']:
+        vr = v['vorrat']
+        print(f'  {v["kennung"]}  {v["thema"]} [{v["ersetzt"]["index_in_datei"]}]  {v["lernkarte"]:12} NUR SPERREN; Übungen {vr["uebung_vorher"]} -> {vr["uebung_nachher"]}, '
+              f'Stufe 3 danach {vr["stufe3_nachher"]}, anwenden danach {vr["anwenden_nachher"]}, Typen danach {vr["typen_nachher"]}; Lernkarten-Regeln gleich')
     print('OK')
 
 

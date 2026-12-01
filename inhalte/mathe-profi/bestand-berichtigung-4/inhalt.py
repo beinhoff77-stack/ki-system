@@ -14,6 +14,9 @@ Je Paar:
   r      Nachrechnung (Ausdruck, Wert): Lösung, Zwischenergebnisse im Text/Lösungsweg und Sachlage
   weg    Wörter, die im neuen Text, Hinweis, Lösungsweg, in Optionen und Fehlbildern NICHT mehr stehen dürfen
   um     nur Auftragspunkt 1: (a, b, faktor, art) der Vorlage „Es gilt a < b. Multipliziere/Teile …“ – nachrechnen.py rechnet daraus jede Option nach
+  bb     Arbeitskennung, wo sie nicht der laufenden Nummer folgt (BB4-11 und BB4-12 sind nur-Sperren-Fälle, Liste SPERREN unten)
+
+Zweite Fassung nach der Blindlösung (01.12.): Auftragspunkt 1 neu gebaut, BB4-03 anspruchsvoller, BB4-09/-10/-13 angepasst, BB4-11/-12 nur sperren.
 """
 
 
@@ -24,59 +27,85 @@ def z(x):
     return f'−{-x}' if x < 0 else str(x)
 
 
-def umdrehen(idx, a, b, k, art, plan):
-    """Auftragspunkt 1. plan = Liste der vier Optionsarten in der Reihenfolge des Vorgängers (die richtige bleibt auf ihrem Platz):
-       K richtig (Ergebnisse, Zeichen umgedreht)        A Ergebnisse richtig, Zeichen NICHT umgedreht
-       B mit |k| statt k gerechnet, Zeichen umgedreht    F Zahlen nicht mitgerechnet, nur das Zeichen umgedreht
-       L nur die linke Seite gerechnet, Zeichen umgedreht (nur dort, wo B und F zusammenfallen: k = −1)"""
+def umdrehen(idx, a, b, k, art, plan, grund_zusatz='', tipp=False):
+    """Auftragspunkt 1, zweite Fassung (nach der Blindlösung). Gefragt ist nach dem ERGEBNIS der Umformung („Welche Ungleichung kommt heraus?“).
+    plan = vier Optionsarten in der Reihenfolge der Optionen (K bleibt auf dem Platz der richtigen Option des Vorgängers):
+       K  Ergebnis: beide Seiten gerechnet, Zeichen umgedreht (als Aussage wahr)
+       A  beide Seiten richtig gerechnet, Zeichen NICHT umgedreht (als Aussage falsch)
+       C  das Minus des Faktors übersehen: mit |k| gerechnet und darum nicht umgedreht (als Aussage immer wahr, entsteht aber nicht)
+       D  nur eine Seite gerechnet (die erste wahre von: links/umgedreht, rechts/umgedreht, links/nicht umgedreht, rechts/nicht umgedreht);
+          gibt es keine wahre, dann O = Ausgangsungleichung unverändert abgeschrieben (als Aussage wahr)
+    Mindestens zwei Optionen sind als Zahlenaussage wahr (K, C, meist D); genau eine ist das Ergebnis der verlangten Umformung."""
     rech = (lambda x, f: x * f) if art == 'mal' else (lambda x, f: x / f)
     p, q = rech(a, k), rech(b, k)
-    pb, qb = rech(a, -k), rech(b, -k)
-    opt = {'K': f'{z(p)} > {z(q)}', 'A': f'{z(p)} < {z(q)}', 'B': f'{z(pb)} > {z(qb)}', 'F': f'{z(a)} > {z(b)}', 'L': f'{z(p)} > {z(b)}'}
+    pc, qc = rech(a, -k), rech(b, -k)
     zeichen = '·' if art == 'mal' else ':'
+    wie = 'mal' if art == 'mal' else 'durch'
+    opt = {'K': f'{z(p)} > {z(q)}', 'A': f'{z(p)} < {z(q)}', 'C': f'{z(pc)} < {z(qc)}'}
+    kand = [(f'{z(p)} > {z(b)}', p > b, f'nur die linke Seite gerechnet ({z(a)} {zeichen} ({z(k)}) = {z(p)}), die {z(b)} rechts nicht, und das Zeichen umgedreht'),
+            (f'{z(a)} > {z(q)}', a > q, f'nur die rechte Seite gerechnet ({z(b)} {zeichen} ({z(k)}) = {z(q)}), die {z(a)} links nicht, und das Zeichen umgedreht'),
+            (f'{z(p)} < {z(b)}', p < b, f'nur die linke Seite gerechnet ({z(a)} {zeichen} ({z(k)}) = {z(p)}), die {z(b)} rechts nicht, Zeichen nicht umgedreht'),
+            (f'{z(a)} < {z(q)}', a < q, f'nur die rechte Seite gerechnet ({z(b)} {zeichen} ({z(k)}) = {z(q)}), die {z(a)} links nicht, Zeichen nicht umgedreht'),
+            (f'{z(a)} < {z(b)}', True, 'nichts gerechnet, die Ausgangsungleichung abgeschrieben')]
+    d_opt, _, d_fb = next(x for x in kand if x[1] and x[0] not in opt.values() and x[0] != f'{z(q)} < {z(p)}')
+    opt['D'] = d_opt
     fbtext = {'A': f'richtig gerechnet ({z(a)} {zeichen} ({z(k)}) = {z(p)}, {z(b)} {zeichen} ({z(k)}) = {z(q)}), aber das Zeichen < nicht umgedreht',
-              'B': f'{"mit" if art == "mal" else "durch"} {z(-k)} statt {"mit" if art == "mal" else "durch"} ({z(k)}) gerechnet '
-                   f'({z(pb)} und {z(qb)}) und das Zeichen trotzdem umgedreht',
-              'F': f'die Zahlen {z(a)} und {z(b)} nicht {"malgenommen" if art == "mal" else "geteilt"}, nur das Zeichen umgedreht',
-              'L': f'nur die linke Seite {"mit" if art == "mal" else "durch"} ({z(k)}) gerechnet, die {z(b)} rechts nicht, und das Zeichen umgedreht'}
-    falsch = [opt[t] for t in plan if t != 'K']
-    w = (f'{z(a)} → {z(p)} und {z(b)} → {z(q)}. {z(p)} liegt rechts von {z(q)} auf dem Zahlenstrahl, also {z(p)} > {z(q)}. Das Zeichen hat sich umgedreht. '
-         f'Die anderen drei Aussagen sind falsch: {", ".join(falsch[:-1])} und {falsch[-1]}.')
+              'C': f'das Minus übersehen: {wie} {z(-k)} statt {wie} ({z(k)}) gerechnet ({z(pc)} und {z(qc)}) und darum das Zeichen nicht umgedreht',
+              'D': d_fb}
+    tun = f'Multipliziere beide Seiten mit ({z(k)}).' if art == 'mal' else f'Teile beide Seiten durch ({z(k)}).'
+    text = f'Es gilt {z(a)} < {z(b)}. {tun} Welche Ungleichung kommt heraus?'
+    regel = 'Mal eine negative Zahl' if art == 'mal' else 'Teilen durch eine negative Zahl'
+    w = (f'{z(a)} {zeichen} ({z(k)}) = {z(p)} und {z(b)} {zeichen} ({z(k)}) = {z(q)}. {regel} dreht das Zeichen um: aus < wird >. '
+         f'Es kommt {z(p)} > {z(q)} heraus.')
     r = [(f'({a}) * ({k})' if art == 'mal' else f'({a}) / ({k})', p), (f'({b}) * ({k})' if art == 'mal' else f'({b}) / ({k})', q)]
     d = dict(q=('th', 'gleichungen.ungleichungen', idx), gruppe='1', um=(a, b, k, art),
-             grund='Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10: genau eine richtige Option).',
-             aenderung='Die wahre falsche Option und die Option mit „=“ durch zwei echte Fehlwege ersetzt (Vorzeichen des Faktors vergessen, '
-                       'Zahlen nicht mitgerechnet); jede falsche Option ist jetzt eine falsche Aussage. Lösungsweg nennt die drei falschen.',
-             a=[opt[t] for t in plan], w=w, r=r, weg=(f'{z(p)} = {z(q)}',),
+             grund='Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).'
+                   + grund_zusatz,
+             aenderung='Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; '
+                       'Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).',
+             text=text, a=[opt[t] for t in plan], w=w, r=r, weg=(f'{z(p)} = {z(q)}', 'was stimmt'),
              fb=[(i, fbtext[t]) for i, t in enumerate(plan) if t != 'K'])
+    if tipp:   # nur wo der Vorgänger einen Tipp hatte (Übung); der alte („vergleiche auf dem Zahlenstrahl“) führte zum bloßen Vergleichen
+        d['h'] = ('Rechne beide Seiten aus. Was passiert mit dem Zeichen, wenn du mit einer negativen Zahl malnimmst?' if art == 'mal' else
+                  'Rechne beide Seiten aus. Was passiert mit dem Zeichen, wenn du durch eine negative Zahl teilst?')
     return d
 
 
 PAARE = [
     # ===================================================================== 1: gleichungen.ungleichungen, Karte umdrehen (8)
-    umdrehen(48, -6, -3, -2, 'mal', 'KBFA'),
-    umdrehen(53, 1, 9, -1, 'mal', 'KFAL'),
-    umdrehen(61, 2, 5, -5, 'mal', 'KFBA'),            # Pool test (einzige reguläre Test-Aufgabe der Etappe)
-    umdrehen(62, 2, 3, -2, 'mal', 'AKFB'),
-    umdrehen(64, -8, 0, -4, 'teile', 'KABF'),
-    umdrehen(66, 3, 9, -5, 'mal', 'FBKA'),
-    umdrehen(69, -12, 3, -3, 'teile', 'BKAF'),
-    umdrehen(77, -9, 12, -3, 'teile', 'AFBK'),
+    umdrehen(48, -6, -3, -2, 'mal', 'KCDA', tipp=True),
+    umdrehen(53, 1, 9, -1, 'mal', 'KDAC', tipp=True),
+    # Pool test (einzige reguläre Test-Aufgabe der Etappe): nach der Blindlösung die anspruchsvollste der Gruppe – Teilen durch eine negative Zahl,
+    # negativer Startwert links, Ergebnis mit gemischten Vorzeichen (vorher: 2 < 5 mal (−5))
+    umdrehen(61, -12, 8, -4, 'teile', 'KACD', grund_zusatz=' Als Test-Aufgabe nicht die anspruchsvollste der Etappe (2 < 5 mal (−5)).'),
+    umdrehen(62, 2, 3, -2, 'mal', 'AKDC'),
+    umdrehen(64, -8, 0, -4, 'teile', 'KCAD'),
+    umdrehen(66, 3, 9, -5, 'mal', 'DCKA'),
+    umdrehen(69, -12, 3, -3, 'teile', 'CKDA'),
+    umdrehen(77, -9, 12, -3, 'teile', 'ADCK', tipp=True),
     # ===================================================================== 2: funktionen.grundbegriffe [83]
     dict(q=('th', 'funktionen.grundbegriffe', 83), gruppe='2', weg=('mindestens 2 €',),
-         grund='Zwei Optionen sind wahr: „mindestens 2 €“ stimmt auch (der Preis ist sogar mindestens 4 €); Vorgabe 10.',
-         aenderung='Option 1 durch einen echten Fehlweg ersetzt (Grundpreis und Kilometerpreis zu einem festen Preis 6 € zusammengezählt).',
-         a=['Falsch: Der Preis liegt immer zwischen 0 € und 4 €.', 'Falsch: Der Preis ist immer 6 €, weil 4 € + 2 € = 6 € sind.',
-            'Falsch: Der Preis ist mindestens 4 €, weil der Grundpreis immer anfällt.', 'Richtig.'],
+         grund='Zwei Optionen sind wahr: „mindestens 2 €“ stimmt auch (der Preis ist sogar mindestens 4 €); Vorgabe 10. Nach der ersten Fassung: '
+               'die richtige Option war die längste, und der Text sagte nicht, dass der Grundpreis auch bei sehr kurzer Fahrt anfällt.',
+         aenderung='Text: „Den Grundpreis zahlt man bei jeder Fahrt, auch bei einer sehr kurzen.“ Vier gleich gebaute, etwa gleich lange Optionen '
+                   '(je ein Urteil über den Preis, keine Begründung); „mindestens 2 €“ ersetzt durch „immer genau 6 €“ (4 € + 2 € als fester Preis).',
+         text='Ein Taxi kostet 4 € Grundpreis und 2 € pro km. Den Grundpreis zahlt man bei jeder Fahrt, auch bei einer sehr kurzen. '
+              'Jemand sagt über die Wertemenge von Strecke → Preis: „Der Preis kann jeden Betrag ab 0 € annehmen.“ Was stimmt?',
+         a=['Falsch: Er liegt immer zwischen 0 € und 4 €.', 'Falsch: Er beträgt immer genau 6 €.', 'Falsch: Er beträgt immer mindestens 4 €.',
+            'Richtig: Auch 1 € oder 2 € sind möglich.'],
+         w='Gegeben: Preis = 4 + 2x bei x km, der Grundpreis fällt bei jeder Fahrt an. Gesucht: richtige Wertemenge. Ansatz: Kleinsten Preis bestimmen. '
+           'Rechnung: Bei einer sehr kurzen Fahrt kostet es fast genau 4 €; mit jedem km wird es teurer. Antwort: Der Preis ist mindestens 4 €; '
+           'die Aussage ist falsch.',
          fb=[(0, 'den Grundpreis 4 € als höchsten statt als kleinsten Preis genommen'),
-             (1, 'Grundpreis und Kilometerpreis zu einem festen Preis zusammengezählt, als ob jede Fahrt genau 1 km lang wäre'),
+             (1, 'Grundpreis und Kilometerpreis zu einem festen Preis 4 € + 2 € = 6 € zusammengezählt, als ob jede Fahrt genau 1 km lang wäre'),
              (3, 'übersehen, dass der Grundpreis immer anfällt; weniger als 4 € kommt nie heraus')],
          r=[('4 + 2 * 0', 4), ('4 + 2 * 1', 6), ('4 + 2 * 1/2', 5)]),
     # ===================================================================== 3: gleichungen.ungleichungen [311]
-    dict(q=('th', 'gleichungen.ungleichungen', 311), gruppe='3', weg=('abrunden', 'nachkommastelle', 'toleranz'),
+    dict(q=('th', 'gleichungen.ungleichungen', 311), gruppe='3', weg=('abrunden', 'toleranz'),
          grund='32,7 ist exakt, der Text verlangt trotzdem „abrunden“, und die Toleranz 0,1 nimmt auch 32,8 an, obwohl 73 + 10 · 32,8 = 401 kg zu schwer ist.',
-         aenderung='Rundungssatz gestrichen, Toleranz gestrichen (Lösung 32,7 kg genau); Lösungsweg führt k ein.',
-         text='Ein Aufzug trägt höchstens 400 kg. Eine Person (73 kg) will 10 gleich schwere Kisten mitnehmen. Wie schwer darf eine Kiste höchstens sein?',
+         aenderung='Rundungssatz durch „Gib das Gewicht auf eine Nachkommastelle genau an.“ ersetzt (ohne „abrunden“), Toleranz gestrichen (Lösung 32,7 kg genau); Lösungsweg führt k ein.',
+         text='Ein Aufzug trägt höchstens 400 kg. Eine Person (73 kg) will 10 gleich schwere Kisten mitnehmen. Wie schwer darf eine Kiste höchstens sein? '
+              'Gib das Gewicht auf eine Nachkommastelle genau an.',
          o={'wert': 32.7, 'einheit': 'kg'}, c='(400 - 73) / 10',
          o_grund='Toleranz 0,1 gestrichen: Sie nahm 32,8 kg an, das ist zu schwer (73 + 328 = 401 > 400). Der Wert 32,7 bleibt.',
          w='Eine Kiste wiegt k kg. Gegeben: 73 + 10k ≤ 400. Gesucht: größtes k. Rechnung: 10k ≤ 327, also k ≤ 32,7. '
@@ -85,40 +114,27 @@ PAARE = [
              (40, 'die Person vergessen: 400 : 10', '400 / 10'),
              (47.3, 'das Gewicht der Person dazugezählt statt abgezogen: (400 + 73) : 10', '(400 + 73) / 10')],
          r=[('73 + 10 * 32.7', 400), ('73 + 10 * 32.8', 401)]),
-    # ===================================================================== 4: gleichungen.ungleichungen [184]
-    dict(q=('th', 'gleichungen.ungleichungen', 184), gruppe='4', weg=('mitfahren', 'und nacht'),
-         grund='„18 € pro Person und Nacht“, aber die Zahl der Nächte fehlt (der Lösungsweg rechnet mit einer Nacht); der Tipp spricht von „mitfahren“.',
-         aenderung='„für eine Nacht“ in den Text, Preis „18 € pro Person“; Tipp auf „übernachten“; Lösungsweg führt x ein und rechnet 370 : 18 ≈ 20,6.',
-         text='Eine Jugendgruppe übernachtet für eine Nacht: 18 € pro Person, dazu einmal 40 € Endreinigung. Es stehen 410 € zur Verfügung. '
-              'Wie viele Personen können höchstens übernachten?',
-         h='Kann eine halbe Person übernachten?',
-         w='Gegeben: x Personen, 40 + 18x ≤ 410. Gesucht: größte Personenzahl. Ansatz: Umformen und auf ganze Personen abrunden. '
-           'Rechnung: 18x ≤ 370, also x ≤ 370 : 18 ≈ 20,6. Antwort: Höchstens 20 Personen.',
-         fb=[(21, 'aufgerundet: 370 : 18 ≈ 20,6 → 21; 21 Personen kosten 40 + 378 = 418 €', '21'),
-             (22, 'die Endreinigung vergessen: 410 : 18 ≈ 22,8, abgerundet', '410 // 18'),
-             (25, 'die Endreinigung dazugezählt statt abgezogen: (410 + 40) : 18', '(410 + 40) / 18')],
-         r=[('40 + 18 * 20', 400), ('40 + 18 * 21', 418), ('(410 - 40) // 18', 20)]),
-    # ===================================================================== 5: funktionen.grundbegriffe [254]
-    dict(q=('th', 'funktionen.grundbegriffe', 254), gruppe='5', weg=('graph', '9 uhr', '450 m', 'danach'),
-         grund='„Der Graph … zeigt“ ohne Grafik (R2/Vorgabe 4), zwei Störangaben (9 Uhr, 450 m) und „danach geht es gleichmäßig weiter“ ohne Rate.',
-         aenderung='Ohne Graph-Verweis; „ab 2 h gleichmäßig, in jeder Stunde gleich viele km“, so ist die Rate aus den zwei Angaben bestimmt; Störangaben gestrichen.',
-         text='Eine Wanderin hat nach 2 h 8 km geschafft und nach 3 h 11 km. Ab 2 h geht sie gleichmäßig weiter, in jeder Stunde gleich viele km. '
-              'Wie viele km hat sie nach 5 h geschafft?',
-         h='Wie viele km schafft sie in einer Stunde?',
-         w='Gegeben: 2 h → 8 km, 3 h → 11 km, ab 2 h gleichmäßig. Gesucht: Weg nach 5 h. Ansatz: km pro Stunde bestimmen, fortsetzen. '
-           'Rechnung: 11 − 8 = 3 km pro Stunde; 11 + 2 · 3 = 17. Antwort: Nach 5 h sind es 17 km.',
-         fb=[(20, 'mit dem Tempo der ersten 2 Stunden gerechnet: 8 : 2 · 5', '8 / 2 * 5'),
-             (14, 'nur eine Stunde weitergerechnet: 11 + 3', '11 + 3'),
-             (23, 'von 8 km aus fünf statt drei Stunden weitergerechnet: 8 + 5 · 3', '8 + 5 * 3')],
-         r=[('11 - 8', 3), ('8 + 3 * 3', 17), ('11 + 2 * (11 - 8)', 17)]),
     # ===================================================================== 6: zahlen.intervalle [57]
-    dict(q=('th', 'zahlen.intervalle', 57), gruppe='6', weg=('an einer grenze', 'falsche richtung'),
-         grund='Die richtige Option sagt, die Klammer „an einer Grenze“ sei falsch; bei ]−9; 6[ statt [−9; 6] sind aber beide Klammern falsch.',
-         aenderung='Richtige Option: „beide Klammern zeigen nach außen“ (Wörter der Karte); Lösungsweg erklärt beide Grenzen.',
-         a=['Falsch: richtig ist [−9; 6[.', 'Falsch: richtig ist ]−9; 6].', 'Falsch: beide Klammern zeigen nach außen, richtig ist [−9; 6].', 'Richtig.'],
+    dict(q=('th', 'zahlen.intervalle', 57), gruppe='6', bb='BB4-13', weg=('an einer grenze', 'falsche richtung'),
+         grund='Die richtige Option sagt, die Klammer „an einer Grenze“ sei falsch; bei ]−9; 6[ statt [−9; 6] sind aber beide Klammern falsch. Nach der '
+               'ersten Fassung: die richtige Option war die längste und die einzige mit Begründung.',
+         aenderung='Vier gleich gebaute Optionen („Falsch: richtig ist …“ bzw. „Richtig: es bleibt …“, je eine Schreibweise, keine Begründung); '
+                   'der Lösungsweg erklärt beide Grenzen (beide Klammern zeigen nach außen).',
+         a=['Falsch: richtig ist [−9; 6[.', 'Falsch: richtig ist ]−9; 6].', 'Falsch: richtig ist [−9; 6].', 'Richtig: es bleibt ]−9; 6[.'],
          w='−9 ≤ x ≤ 6: Beide Grenzen gehören dazu, also zeigen beide Klammern nach innen: [−9; 6]. Bei ]−9; 6[ zeigen beide nach außen.',
          fb=[(0, 'nur die Klammer bei −9 berichtigt; die Klammer bei 6 zeigt weiter nach außen, obwohl 6 dazugehört'),
              (1, 'nur die Klammer bei 6 berichtigt; die Klammer bei −9 zeigt weiter nach außen, obwohl −9 dazugehört'),
              (3, '≤ wie < gelesen: die Grenzen −9 und 6 ausgeschlossen')],
          r=[('-9', -9), ('6', 6)]),
+]
+
+# Nur SPERREN, ohne Ersatz (Entscheidung nach der Blindlösung): die Aufgabe prüft nicht die Fähigkeit ihrer Etappe. Der Vorrat der Etappe trägt das
+# (Nachweis in bauen.py aus dem Bestand, im Paket an der Datenbank: Lernkarten-Regeln vorher = nachher).
+SPERREN = [
+    dict(q=('th', 'gleichungen.ungleichungen', 184), gruppe='4', bb='BB4-11',
+         grund='Steht unter der Etappe intervall, verlangt aber kein Intervall, sondern die Sachaufgaben-Fähigkeit (größte ganze Personenzahl); dazu fehlte die '
+               'Zahl der Nächte, und der Tipp sprach von „mitfahren“ (Blindlösung, zweite Fassung).'),
+    dict(q=('th', 'funktionen.grundbegriffe', 254), gruppe='5', bb='BB4-12',
+         grund='Steht unter graph_lesen, hat aber keinen Graphen und prüft gleichmäßiges Weiterrechnen, das die Karten nicht lehren; dazu Störangaben '
+               '(Blindlösung, zweite Fassung).'),
 ]

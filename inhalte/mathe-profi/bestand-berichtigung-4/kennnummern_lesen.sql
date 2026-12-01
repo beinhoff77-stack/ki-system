@@ -1,4 +1,4 @@
--- Bestands-Berichtigung 4: Kennnummern der 13 Vorgänger an der echten Datenbank LESEN (nur SELECT, schreibt nichts).
+-- Bestands-Berichtigung 4: Kennnummern der 13 Vorgänger (11 Paare, 2 nur sperren: BB4-11, BB4-12) an der echten Datenbank LESEN (nur SELECT, schreibt nichts).
 -- Erzeugt mit tools/bestand_berichtigung4_sql.py --kennnummern-sql --schreiben. Ergebnis je Paar eine Zeile:
 --   treffer = Zahl der Aufgaben mit genau diesem Inhalt (Einheit, Vorrat, Lernkarte, Antworttyp, Frage-JSON, Antworten, Lösung) – erwartet 1;
 --   kennnummer = schule.aufgabe.id; freigegeben (erwartet true); tipp_gleich, weg_gleich, fehlbilder_gleich (= keine Fehlbilder; erwartet true);

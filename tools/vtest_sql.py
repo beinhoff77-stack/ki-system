@@ -22,7 +22,9 @@ Zustände je Gruppe: neu (keine der neuen Aufgaben da) | fertig (alle da und gle
 """
 import hashlib
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -50,6 +52,13 @@ WELLEN = {'1': [('1a', ['zahlen.potenzen_basis', 'zahlen.rechengesetze'], True),
 # Lieferung (die Prüfung ⌈n/2⌉ und „nie RR/VVV“ läuft trotzdem). VORLÄUFIG – der Eintrag gehört in auswahl.json; steht er dort, gilt er (dieser hier wird ignoriert).
 AUSWAHL_NACHTRAG = {'gleichungen.ungleichungen': '1b', 'zahlen.intervalle': '1b', 'bruch.prozent_grundwert': '1b'}
 # Abgrenzung je Welle: Einheiten, Zahl der Aufgaben, ausgeschlossene Kennungen (in den Vorrat gelegt, dürfen nie im Paket stehen)
+# Eingespielte Wellen: ihre Pakete sind eingefroren und werden nur noch aus dem Inhaltsstand gebaut, aus dem sie eingespielt wurden (Commit in der Kopfzeile).
+# `--welle N --pakete` schreibt dann nichts; `--pakete --pruefen` baut in einem Abzug dieses Stands (inhalte/ des Commits, tools/ und supabase/ von jetzt) und vergleicht.
+# Spätere Änderungen an Aufgaben einer eingespielten Welle gehen nur über ein Austausch-Paket (--austausch).
+EINGEFROREN = {'1': '2b6ffef5779669082ba82724ed2326e88e056ea1', '2': '16fee7c3f275'}
+# Austausch-Pakete: Kennung -> schule.aufgabe.id live (vom Projektleiter aus schule.aufgabe_vtest gelesen, 01.12.2026); das Paket prüft die Zuordnung.
+AUSTAUSCH = {'w1': dict(welle='1', ids={'VT1A-031': 51153, 'VT1A-051': 51128, 'VT1B-027': 51168, 'VT1B-032': 51163, 'VT1B-037': 51173,
+                                       'VT2-098': 51203, 'VT2-038': 51218})}
 WELLE_SOLL = {'1': dict(einheiten=[1, 3, 20, 41, 44], aufgaben=125, ohne=[]),
               '2': dict(einheiten=[4, 21, 34, 39, 47, 48, 112], aufgaben=135, ohne=[f'VT1A-{i}' for i in range(131, 136)]),
               '3': dict(einheiten=[6, 27, 40, 50, 51, 55], aufgaben=105, ohne=[])}
@@ -459,6 +468,7 @@ def quelle_commit(kontexte):
     """Jüngster Commit, der eine der Quelldateien der Welle berührt (die JSON-Dateien der Einheiten; bei Runde 1a mit zahlen.rechengesetze auch der Katalog-Vorschlag)."""
     dateien = [str(p.relative_to(WURZEL)) for k, nur in kontexte for p in sorted(k['ordner'].glob('*.json')) if nur is None or p.stem in nur]
     if any(k['runde'] == '1a' and 'zahlen.rechengesetze' in (nur or []) for k, nur in kontexte): dateien.append(str(KATALOG_QUELLE.relative_to(WURZEL)))
+    if os.environ.get('VTEST_INHALT_COMMIT'): return os.environ['VTEST_INHALT_COMMIT'][:12]   # Abzug eines eingefrorenen Stands (ohne git)
     r = subprocess.run(['git', 'log', '-1', '--format=%H', '--', *dateien], cwd=WURZEL, capture_output=True, text=True)
     h = r.stdout.strip()[:12] or None
     lokal = subprocess.run(['git', 'status', '--porcelain', '--', *dateien], cwd=WURZEL, capture_output=True, text=True).stdout.split('\n')
@@ -577,14 +587,251 @@ def schreiben(out, argv, extra=()):
         print(f'| `tools/tests/aus/{nm}` | {len(t.encode("utf-8"))} | `{md5(t)}` |')
 
 
+def abzug(commit, *args):
+    """Führt dieses Werkzeug in einem Abzug aus: inhalte/ aus `commit`, tools/ und supabase/ von jetzt, Pakete von jetzt. Rückgabe: stdout. Kein git nötig."""
+    with tempfile.TemporaryDirectory() as d:
+        arch = subprocess.run(['git', 'archive', commit, 'inhalte'], cwd=WURZEL, capture_output=True, check=True).stdout
+        subprocess.run(['tar', '-x', '-C', d], input=arch, check=True)
+        for x in ('tools', 'supabase'):
+            shutil.copytree(WURZEL / x, Path(d) / x, ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copyfile(KATALOG, Path(d) / KATALOG.relative_to(WURZEL))   # erzeugte Datei (Ausgabe der Welle 1), nicht Inhalt: Stand von jetzt vergleichen
+        env = {**os.environ, 'VTEST_INHALT_COMMIT': subprocess.run(['git', 'rev-parse', commit], cwd=WURZEL, capture_output=True, text=True, check=True).stdout.strip(),
+               'VTEST_ROH': '1'}
+        p = subprocess.run([sys.executable, '-I', str(Path(d) / 'tools/vtest_sql.py'), *args], capture_output=True, text=True, env=env)
+        if p.returncode != 0: raise SystemExit(f'Abzug {commit[:12]} {args}: {p.stderr[-800:]}')
+        return p.stdout
+
+
+def items_json(gruppen):
+    """Vergleichbare Form aller Aufgaben einer Welle (Kennung -> Inhalt, Platz, Regel, Fehlbilder, Schema)."""
+    return {it['k']: dict(gk=g['gk'], e=g['e'], l=g['l'], pool=it['pool'], row=it['row'], nr=it['nr'], regel=it['regel'], fb=it['fb'], schema=it['schema'])
+            for g in gruppen for it in g['items']}
+
+
+PLATZ_VERSATZ = 100   # Platz der berichtigten Test-Aufgabe = alter Platz + 100 (im selben 1000er-Block der Runde; das Paket prüft, dass er frei ist)
+
+
+def zeilen_sql(items, ids, verschiebe=0):
+    """VALUES-Zeilen (k, id, e, l, pool, nrow, nr, nf, na, regel, fb, schema, regel_spaeter) – Spalten wie vt_n des Einspiel-Pakets, damit SOLL/FB_VGL gelten."""
+    out = []
+    for k in sorted(items):
+        x = items[k]
+        row = dict(x['row'])
+        nr = x['nr'] + verschiebe
+        if verschiebe: row['r'] = nr
+        out.append(f"    ({q(k)}, {ids[k] if ids else 'null::bigint'}, {x['e']}, {q(x['l'])}, {q(x['pool'])}, {j(row)}, {nr}, {j(row['f'])}, {jn(row.get('a'))}, {q(x['regel'])}, {j(x['fb'])}, "
+                   f"{'true' if x['schema'] else 'false'}, null::text)")
+    return (',' + chr(10)).join(out)
+
+
+def austausch_paket(name, probe=False, ids=None):
+    """Berichtigung eingespielter Verstehens-Test-Aufgaben nach dem Muster der Bestands-Berichtigung (inhalte/mathe-profi/bestand-berichtigung-3/README.md):
+    je Kennung die berichtigte Aufgabe NEU einfügen, Fehlbilder und Regel schreiben, die alte sperren (freigegeben = false), nichts löschen, Versuche unberührt;
+    das Kennzeichen schule.aufgabe_vtest (Kennung eindeutig) wird auf die neue Aufgabe umgehängt. ids: nur für den lokalen Test (Nachbau hat andere ids)."""
+    cfg = {**AUSTAUSCH[name], 'ids': ids or AUSTAUSCH[name]['ids']}
+    nr = cfg['welle']
+    gruppen, kontexte = welle_daten(nr, [])
+    jetzt = items_json(gruppen)
+    vorher = json.loads(abzug(EINGEFROREN[nr], '--welle', nr, '--items-json'))
+    anders = sorted(k for k in jetzt if jetzt[k] != vorher.get(k))
+    if sorted(set(jetzt) ^ set(vorher)): raise SystemExit(f'Austausch {name}: Kennungen hinzugekommen/weggefallen: {sorted(set(jetzt) ^ set(vorher))}')
+    if anders != sorted(cfg['ids']): raise SystemExit(f'Austausch {name}: geändert sind {anders}, im Paket vorgesehen {sorted(cfg["ids"])}')
+    for k in anders:
+        a, b = jetzt[k], vorher[k]
+        for f in ('gk', 'e', 'l', 'pool', 'nr'):
+            if a[f] != b[f]: raise SystemExit(f'{k}: {f} hat sich geändert ({b[f]} -> {a[f]})')
+        if a['pool'] != 'test' or a['schema'] or b['schema']: raise SystemExit(f'{k}: Austausch nur für Test-Aufgaben ohne Schema vorgesehen')
+        for f in ('s', 'l', 't', 'p'):   # Typ (g), Form und Antworttyp (y) dürfen sich mit der Neufassung ändern (Bericht der Schreiber); Stufe, Lernkarte, Teilfähigkeit, Pool nicht
+            if a['row'].get(f) != b['row'].get(f): raise SystemExit(f'{k}: {f} hat sich geändert ({b["row"].get(f)} -> {a["row"].get(f)}) – gleiche Stufe/Lernkarte/Teilfähigkeit verlangt')
+    quelle = quelle_commit(kontexte)
+    n = len(anders)
+    n_fb = sum(len(jetzt[k]['fb']) for k in anders)
+    n_rg = sum(1 for k in anders if jetzt[k]['regel'])
+    alt_sql = zeilen_sql({k: vorher[k] for k in anders}, cfg['ids'])
+    neu_sql = zeilen_sql({k: jetzt[k] for k in anders}, None, PLATZ_VERSATZ)
+    kz = f'VTA{nr}'
+    vs = vtest_s_md5()
+    vs_pruef = '\n     or '.join(f"md5((select prosrc from pg_proc where oid = to_regprocedure({q(f)}))) is distinct from '{m}'" for f, m in sorted(vs.items()))
+    ende = ("  raise exception '%', v_kurz || ' | PROBELAUF bestanden, ALLES zurückgerollt (nichts eingespielt) | Einzelheiten: ' || v_bericht::text;\n" if probe
+            else "  raise notice '%', v_kurz || ' | eingespielt | Einzelheiten: ' || v_bericht::text;\n")
+    soll_alt = SOLL('za')
+    return f"""-- {kz} Berichtigung von {n} eingespielten Verstehens-Test-Aufgaben der Welle {nr} ({'PROBELAUF (rollt am Ende ALLES zurück)' if probe else 'Einspielen'}): {', '.join(anders)}.
+-- Erzeugt mit tools/vtest_sql.py --austausch {name} (Inhalts-Commit {quelle}; eingespielter Stand {EINGEFROREN[nr][:12]}). NICHT ohne den Satz des Nutzers ausführen.
+-- Grund: inhalte/mathe-profi/vtest-1/bericht-welle1-nachbesserung.md. Verfahren wie Bestands-Berichtigung (inhalte/mathe-profi/bestand-berichtigung-3/README.md):
+-- freigegebene Aufgaben sind unveränderlich – je Kennung die berichtigte Aufgabe NEU einfügen (gleiche Einheit, Etappe, Pool test, Stufe, Typ, Teilfähigkeit;
+-- Antworttyp wie die Neufassung; Platz = alter Platz + {PLATZ_VERSATZ}), Fehlbilder und Regel schreiben, die alte Aufgabe sperren (freigegeben = false;
+-- dafür je Einheit kurz Status 'geprueft' und zurück, Einheitszeile danach gleich). Keine Zeile wird gelöscht; Versuche, Sitzungen, Lernstände bleiben.
+-- Kennzeichen schule.aufgabe_vtest: Die Kennung ist eindeutig (aufgabe_vtest_kennung_key), eine zweite Zeile mit derselben Kennung geht nicht. Die Zeile der Kennung
+-- wird darum auf die neue Aufgabe UMGEHÄNGT (nur aufgabe_id; kennung, ersetzt_test, schema, am bleiben). Die gesperrte alte Aufgabe hat danach kein Kennzeichen;
+-- sie wird in keinem Modus gezogen (alle Auswahlen verlangen a.freigegeben), und je Etappe bleibt genau eine ersetzende Test-Aufgabe (die neue).
+-- VORAUSSETZUNG: RB-S, FT-S, VTEST-S, Welle {nr} eingespielt. Kennnummern-Probe: je Kennung genau die genannte alte id mit dem eingespielten Inhalt
+-- (alle Felder, Regel, Fehlbilder, Kennzeichen). Alle oder keins: ein offener Verweis auf eine alte Aufgabe (laufende Testsitzung, falscher 1. Anlauf ohne
+-- Folgeversuch, offene Mischkarte) bricht ab. Zustände: alle alt -> berichtigen; alle schon berichtigt -> nichts; gemischt -> Abbruch.
+-- Selbstprüfung: {n} neu = {n} gesperrt = {n} umgehängt, Soll-Vergleich, Antwortprobe (Soll-Antwort richtig, jedes Fehlbild erkannt), je Etappe genau eine
+-- freigegebene ersetzende Test-Aufgabe, Fingerabdruck aller übrigen Zeilen, Schreib-Prüfung (xmin) über das Schema ohne versuch.
+-- LERNPAUSE: ja (Minuten), wie bei der Bestands-Berichtigung. Ein Aufruf, eine Transaktion, kein BEGIN/COMMIT.
+select set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
+do $vta$
+declare z record; za record; neu schule.aufgabe; fehler text[] := '{{}}'; gef text[]; f jsonb; v jsonb; b jsonb; cnt bigint; tr record; v_vor jsonb; v_nach jsonb;
+  n_alt int := 0; n_fertig int := 0; n_ins int := 0; n_gesperrt int := 0; n_um int := 0; n_fb_neu int := 0; n_rg_neu int := 0; n_soll_ok int := 0; n_fb_ok int := 0; id_neu bigint;
+  vt_vor jsonb; fp_vor text[]; fp_nach text[]; erw jsonb; audit jsonb := '{{}}'; tab text; xid_ xid := pg_current_xact_id()::xid; v_kurz text; v_bericht jsonb;
+begin
+  if to_regclass('schule.aufgabe_vtest') is null or to_regclass('schule.aufgabe_fehlbild') is null or to_regclass('schule.aufgabe_regel') is null
+     or to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)') is null or to_regprocedure('schule.fehlbild_probeantwort(schule.aufgabe, text, integer, text)') is null
+     or to_regprocedure('schule.aufgaben_einfuegen(bigint, jsonb)') is null
+     or {vs_pruef} then
+    raise exception '{kz} ABBRUCH: erst RB-S, FT-S und VTEST-S einspielen (Tabellen und Funktionstexte exakt im Stand von VTEST-S)'; end if;
+  create temp table vt_a on commit drop as select x.* from (values
+{alt_sql}
+  ) x(k, id, e, l, pool, nrow, nr, nf, na, regel, fb, schema, regel_spaeter);
+  create temp table vt_x on commit drop as select x.*, null::bigint alt_id, null::text zustand from (values
+{neu_sql}
+  ) x(k, id, e, l, pool, nrow, nr, nf, na, regel, fb, schema, regel_spaeter);
+  update vt_x x set alt_id = va.id from vt_a va where va.k = x.k;
+  -- 1. Kennnummern-Probe und Zustand je Kennung
+  for za in select * from vt_a order by k collate "C" loop
+    select * into z from vt_x where k = za.k;
+    select * into neu from schule.aufgabe where id = za.id;
+    if neu.id is null then fehler := fehler || format('%s: alte Aufgabe %s fehlt', za.k, za.id); continue; end if;
+    if (neu.einheit_id, neu.variante_gruppe, neu.pool) is distinct from (za.e, za.l, za.pool) then
+      fehler := fehler || format('%s: Aufgabe %s hat Einheit/Etappe/Pool %s/%s/%s, erwartet %s/%s/%s', za.k, za.id, neu.einheit_id, neu.variante_gruppe, neu.pool, za.e, za.l, za.pool); continue; end if;
+    if (select ei.status from schule.einheit ei where ei.id = za.e) is distinct from 'freigegeben' then fehler := fehler || format('%s: Einheit %s nicht freigegeben', za.k, za.e); continue; end if;
+    -- Inhalt der alten Aufgabe = eingespielter Stand (alle Felder außer freigegeben; Regel, Fehlbilder)
+    neu.freigegeben := true;
+    if {soll_alt.replace('neu.', 'neu.')} or {FB_VGL.replace('@', 'za')} then
+      fehler := fehler || format('%s: Aufgabe %s hat nicht den eingespielten Inhalt (Kennnummer oder Stand falsch)', za.k, za.id); continue; end if;
+    select count(*), min(x.id) into cnt, id_neu from schule.aufgabe x where x.einheit_id = z.e and x.frage is not distinct from z.nf and x.antworten is not distinct from z.na;
+    if (select k.aufgabe_id from schule.aufgabe_vtest k where k.kennung = za.k) is not distinct from za.id
+       and (select x.freigegeben from schule.aufgabe x where x.id = za.id) and cnt = 0 then
+      if (select k.ersetzt_test from schule.aufgabe_vtest k where k.kennung = za.k) is null or (select k.schema from schule.aufgabe_vtest k where k.kennung = za.k) then
+        fehler := fehler || format('%s: Kennzeichen ohne ersetzt_test oder als Schema', za.k); continue; end if;
+      if exists (select 1 from schule.aufgabe x where x.einheit_id = z.e and x.reihenfolge = z.nr) then
+        fehler := fehler || format('%s: Platz %s in Einheit %s ist schon belegt', za.k, z.nr, z.e); continue; end if;
+      update vt_x set zustand = 'alt' where k = za.k; n_alt := n_alt + 1;
+    elsif cnt = 1 and (select k.aufgabe_id from schule.aufgabe_vtest k where k.kennung = za.k) is not distinct from id_neu
+          and not (select x.freigegeben from schule.aufgabe x where x.id = za.id) then
+      update vt_x set zustand = 'fertig', id = id_neu where k = za.k; n_fertig := n_fertig + 1;
+    else
+      fehler := fehler || format('%s: Zwischenstand (Kennzeichen auf %s, alte freigegeben %s, neue %s-mal da) – nicht von diesem Paket', za.k,
+        (select k.aufgabe_id from schule.aufgabe_vtest k where k.kennung = za.k), (select x.freigegeben from schule.aufgabe x where x.id = za.id), cnt);
+    end if;
+  end loop;
+  if n_alt > 0 and n_fertig > 0 then fehler := fehler || format('Mischstand: %s alt, %s schon berichtigt', n_alt, n_fertig); end if;
+  if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, nichts geändert (% Befunde): %', array_length(fehler, 1), array_to_string(fehler, ' | '); end if;
+  -- 2. Berichtigen (nur im Zustand alt)
+  if n_alt > 0 then
+    perform 1 from schule.einheit where id in (select e from vt_x) order by id for no key update;
+    perform pg_advisory_xact_lock(hashtext('schule_test'), x.id::int) from (select l.id from schule.lernender l order by l.id) x;   -- Test-Start-Sperre aller Kinder
+    for z in select * from vt_x order by k collate "C" loop
+      gef := '{{}}';
+      if exists (select 1 from schule.misch_ausgabe m where m.aufgabe_id = z.alt_id and m.eingeloest_am is null and m.verfallen_am is null and m.ausgegeben_am > now() - interval '24 hours') then gef := gef || 'offene Mischkarte'::text; end if;
+      if exists (select 1 from schule.testsitzung s where z.alt_id = any(s.aufgaben) and s.status is distinct from 'abgeschlossen' and s.abgeschlossen_am is null) then gef := gef || 'laufende Testsitzung'::text; end if;
+      if exists (select 1 from schule.versuch v where v.aufgabe_id = z.alt_id and v.anlauf = 1 and not v.richtig and v.testsitzung_id is null and v.am > now() - interval '2 hours'
+           and not exists (select 1 from schule.versuch w where w.lernender_id = v.lernender_id and w.aufgabe_id = v.aufgabe_id and w.am > v.am)) then gef := gef || 'falscher 1. Anlauf ohne Folgeversuch'::text; end if;
+      if array_length(gef, 1) > 0 then fehler := fehler || format('%s (alte Aufgabe %s): %s', z.k, z.alt_id, array_to_string(gef, ', ')); end if;
+    end loop;
+    if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, nichts geändert – offener Verweis (Lernpause einhalten, dann neu): %', array_to_string(fehler, ' | '); end if;
+    select jsonb_object_agg(k.kennung, jsonb_build_array(k.ersetzt_test, k.schema, k.am)) into vt_vor from schule.aufgabe_vtest k where k.kennung in (select k from vt_x);
+    fp_vor := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x where x.id not in (select alt_id from vt_x)),
+                    (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x),
+                    (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
+                    (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x where x.kennung not in (select k from vt_x)),
+                    (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x)];
+    -- 2a. neue Aufgaben, Fehlbilder, Regel (Abbildung wie das Einspiel-Paket: schule.aufgaben_einfuegen)
+    for z in select * from vt_x order by k collate "C" loop
+      cnt := schule.aufgaben_einfuegen(z.e, jsonb_build_array(z.nrow));
+      if cnt <> 1 then fehler := fehler || format('%s: %s statt 1 Aufgabe eingefügt', z.k, cnt); continue; end if;
+      select * into neu from schule.aufgabe x where x.einheit_id = z.e and x.frage is not distinct from z.nf and x.antworten is not distinct from z.na;
+      update vt_x set id = neu.id where k = z.k; z.id := neu.id; n_ins := n_ins + 1;
+      if {SOLL('z')} then fehler := fehler || format('%s: eingefügte Aufgabe %s hat nicht die Werte des Pakets', z.k, neu.id); continue; end if;
+      if z.regel is not null then insert into schule.aufgabe_regel (aufgabe_id, regel) values (neu.id, z.regel); n_rg_neu := n_rg_neu + 1; end if;
+      for f in select * from jsonb_array_elements(z.fb) loop
+        insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung, fehlbild, regel)
+        values (neu.id, (f->>'nr')::smallint, f->>'art', (f->>'luecke')::smallint, f->>'wert', f->>'text', f->>'fehlbild', f->>'regel');
+        n_fb_neu := n_fb_neu + 1;
+      end loop;
+      -- Kennzeichen umhängen (Kennung eindeutig; siehe Kopf)
+      update schule.aufgabe_vtest set aufgabe_id = neu.id where kennung = z.k and aufgabe_id = z.alt_id;
+      get diagnostics cnt = row_count; n_um := n_um + cnt;
+    end loop;
+    if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler, ' | '); end if;
+    -- 2b. alte sperren (je Einheit kurz 'geprueft')
+    for tr in select distinct e from vt_x order by e loop
+      select to_jsonb(x) into v_vor from schule.einheit x where x.id = tr.e;
+      update schule.einheit set status = 'geprueft' where id = tr.e;
+      update schule.aufgabe set freigegeben = false where id in (select alt_id from vt_x where e = tr.e) and freigegeben;
+      get diagnostics cnt = row_count; n_gesperrt := n_gesperrt + cnt;
+      update schule.einheit set status = 'freigegeben' where id = tr.e;
+      select to_jsonb(x) into v_nach from schule.einheit x where x.id = tr.e;
+      if v_nach is distinct from v_vor then fehler := fehler || format('Einheit %s hat sich durch den Statuswechsel verändert', tr.e); end if;
+    end loop;
+    fp_nach := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x where x.id not in (select alt_id from vt_x) and x.id not in (select id from vt_x)),
+                     (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id, x.nr), '')) from schule.aufgabe_fehlbild x where x.aufgabe_id not in (select id from vt_x)),
+                     (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x where x.aufgabe_id not in (select id from vt_x)),
+                     (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x where x.kennung not in (select k from vt_x)),
+                     (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x)];
+    if fp_nach is distinct from fp_vor then fehler := fehler || 'Fingerabdruck der übrigen Zeilen (aufgabe, aufgabe_fehlbild, aufgabe_regel, aufgabe_vtest, einheit) hat sich geändert'::text; end if;
+    if (select jsonb_object_agg(k.kennung, jsonb_build_array(k.ersetzt_test, k.schema, k.am)) from schule.aufgabe_vtest k where k.kennung in (select k from vt_x)) is distinct from vt_vor then
+      fehler := fehler || 'Kennzeichen: ersetzt_test/schema/am verändert (nur aufgabe_id darf umgehängt werden)'::text; end if;
+    if exists (select 1 from vt_x x join schule.aufgabe ax on ax.id = x.alt_id where ax.freigegeben) then fehler := fehler || 'eine alte Aufgabe ist nicht gesperrt'::text; end if;
+    if (n_ins, n_gesperrt, n_um) is distinct from ({n}, {n}, {n}) then fehler := fehler || format('neu %s, gesperrt %s, umgehängt %s – Soll je {n}', n_ins, n_gesperrt, n_um); end if;
+    erw := jsonb_build_object('aufgabe', n_ins + n_gesperrt, 'aufgabe_fehlbild', n_fb_neu, 'aufgabe_regel', n_rg_neu, 'aufgabe_vtest', n_um, 'einheit', (select count(distinct e) from vt_x));
+    for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' and cl.relname <> 'versuch' order by 1 loop
+      execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using xid_;
+      if cnt > 0 or erw ? tab then audit := audit || jsonb_build_object(tab, cnt); end if;
+      if cnt <> coalesce((erw->>tab)::int, 0) then fehler := fehler || format('Tabelle schule.%s: %s geschriebene Zeilen, erwartet %s', tab, cnt, coalesce((erw->>tab)::int, 0)); end if;
+    end loop;
+  end if;
+  -- 3. Nachprüfung (immer): neue Aufgabe = Soll, Kennzeichen, je Etappe genau eine freigegebene ersetzende Test-Aufgabe, Antwortprobe
+  for z in select * from vt_x order by k collate "C" loop
+    select * into neu from schule.aufgabe where id = z.id;
+    if neu.id is null or {SOLL('z')} then fehler := fehler || format('%s: neue Aufgabe %s weicht vom Soll ab', z.k, z.id); continue; end if;
+    if {FB_VGL.replace('@', 'z')} then fehler := fehler || format('%s: Regel/Fehlbilder weichen ab', z.k); continue; end if;
+    if (select row(k.aufgabe_id, k.schema)::text from schule.aufgabe_vtest k where k.kennung = z.k) is distinct from row(z.id, z.schema)::text then
+      fehler := fehler || format('%s: Kennzeichen zeigt nicht auf die neue Aufgabe', z.k); end if;
+    if (select count(*) from schule.aufgabe x join schule.aufgabe_vtest k on k.aufgabe_id = x.id where x.einheit_id = z.e and x.variante_gruppe = z.l and x.pool = 'test'
+          and x.freigegeben and k.ersetzt_test is not null) <> 1 then fehler := fehler || format('%s: Etappe hat nicht genau eine freigegebene ersetzende Test-Aufgabe', z.k); end if;
+    v := case z.nrow->>'y' when 'zahl' then jsonb_build_object('wert', replace(z.nrow->'o'->>'wert', '.', ',')) when 'luecken' then jsonb_build_object('werte', z.nrow->'o'->'werte')
+                  when 'auswahl' then jsonb_build_object('index', z.nrow->'o'->'index') end;
+    b := schule.antwort_bewerten(neu, v);
+    if coalesce((b->>'format_ok')::boolean, false) and coalesce((b->>'richtig')::boolean, false) then n_soll_ok := n_soll_ok + 1;
+    else fehler := fehler || format('%s: die Soll-Antwort %s wird nicht als richtig bewertet (%s)', z.k, v, b); end if;
+    for f in select * from jsonb_array_elements(z.fb) loop
+      v := schule.fehlbild_probeantwort(neu, f->>'art', (f->>'luecke')::int, f->>'wert');
+      b := schule.antwort_bewerten(neu, v);
+      if not coalesce((b->>'format_ok')::boolean, false) or coalesce((b->>'richtig')::boolean, true) or schule.fehlbild_finden(neu, v) is distinct from (f->>'nr')::smallint then
+        fehler := fehler || format('%s: Fehlbild %s – Antwort %s nicht gültig/falsch/erkannt', z.k, f->>'nr', v); continue; end if;
+      n_fb_ok := n_fb_ok + 1;
+    end loop;
+  end loop;
+  if n_soll_ok <> {n} or n_fb_ok <> {n_fb} then fehler := fehler || format('Antwortprobe %s/%s, Soll {n}/{n_fb}', n_soll_ok, n_fb_ok); end if;
+  if array_length(fehler, 1) > 0 then raise exception '{kz} ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler, ' | '); end if;
+  v_kurz := format('{kz} BERICHT: %s | neu eingefügt %s, alte gesperrt %s, Kennzeichen umgehängt %s, Fehlbilder neu %s, Regeln neu %s',
+    case when n_alt > 0 then 'alt -> berichtigt' else 'schon berichtigt, nichts geändert' end, n_ins, n_gesperrt, n_um, n_fb_neu, n_rg_neu);
+  v_bericht := jsonb_build_object('neu_ids', (select jsonb_object_agg(k, id) from vt_x), 'alte_ids', (select jsonb_object_agg(k, alt_id) from vt_x),
+    'sollantworten_richtig', n_soll_ok, 'fehlantworten_erkannt', n_fb_ok, 'versuche_an_alten_aufgaben', (select count(*) from schule.versuch x where x.aufgabe_id in (select alt_id from vt_x)),
+    'schreibzeilen_je_tabelle', audit, 'soll', jsonb_build_object('aufgaben', {n}, 'fehlbilder', {n_fb}, 'regeln', {n_rg}), 'fehler', 0);
+{ende}end $vta$;
+"""
+
+
 def main():
     argv = sys.argv[1:]
+    if '--austausch' in argv:
+        name = argv[argv.index('--austausch') + 1]
+        if name not in AUSTAUSCH: raise SystemExit(f'Austausch {name} unbekannt (bekannt: {", ".join(AUSTAUSCH)})')
+        out = [(f'vtest_{name}_austausch_probe.sql', austausch_paket(name, True)), (f'vtest_{name}_austausch.sql', austausch_paket(name, False))]
+        schreiben(out, argv); return
     if '--welle' in argv:
         i = argv.index('--welle')
         nr = argv[i + 1]
         if nr not in WELLEN: raise SystemExit(f'Welle {nr} unbekannt')
         rest = argv[:i] + argv[i + 2:]
+        if nr in EINGEFROREN and '--pakete' in argv and not os.environ.get('VTEST_ROH'):
+            if '--pruefen' not in argv: raise SystemExit(f'Welle {nr} ist eingespielt, ihre Pakete sind eingefroren (Stand {EINGEFROREN[nr][:12]}); Änderungen nur über --austausch')
+            print(abzug(EINGEFROREN[nr], '--welle', nr, '--pakete', '--pruefen'), end=''); return
         gruppen, kontexte = welle_daten(nr, rest)
+        if '--items-json' in argv: print(json.dumps(items_json(gruppen), ensure_ascii=False, sort_keys=True)); return
         if '--pakete' in argv: schreiben(welle_pakete(nr, gruppen, kontexte), argv, [(KATALOG, katalog(quelle_commit(kontexte)))] if nr == '1' else []); return
         print(f'Welle {nr} (Inhalts-Commit {quelle_commit(kontexte)}):'); uebersicht(gruppen); return
     k = P.kontext(**P.optionen(argv))

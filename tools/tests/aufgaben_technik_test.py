@@ -75,6 +75,21 @@ def test_regeln():
     print('Regeln T1–T6 an gebauten Aufgaben: ok')
 
 
+def test_t7():
+    Z = lambda text, wert, tol, c, w='', h=None: {'y': 'zahl', 'p': 'uebung', 'f': {'text': text}, 'o': {'wert': wert, 'toleranz': tol}, 'c': c, 'w': w, **({'h': h} if h else {})}
+    t = Z('Radius 59 cm. Umfang? Runde auf eine Nachkommastelle.', 370.7, 0.1, 'round(2 * 3.141592653589793 * 59, 1)', h='Rechne mit der π-Taste.')
+    assert regeln(t) == ['T7_PI']
+    assert regeln(Z('Rechne mit der π-Taste. Radius 59 cm. Umfang?', 370.7, 0.1, 'round(2 * 3.141592653589793 * 59, 1)')) == ['T7_PI_TASTE']
+    assert regeln(Z('Radius 59 cm. Umfang?', 370.7, 0.5, 'round(2 * 3.141592653589793 * 59, 1)')) == []          # Toleranz reicht
+    assert regeln(Z('Radius 1 cm. Umfang?', 6.3, 0.1, 'round(2 * 3.141592653589793 * 1, 1)')) == []                # 3,14 ergibt dasselbe
+    assert regeln(Z('Bogenmaß 4,9 in Grad?', 280.7, 0.1, 'round(4.9 * 180 / 3.141592653590, 1)')) == ['T7_PI']      # π im Nenner
+    assert regeln(Z('Kugel r = 10. Volumen?', 4188.8, 0.1, 'round(942.4777960769379 * 4 / 3 * 100 / 22.5, 1)')) == []  # keine π-Zahl, kein π im Weg
+    assert regeln(Z('Zylinder r = 5, h = 12. V?', 942.5, 0.1, 'round(942.477796076938, 1)', 'V = π · 5² · 12 ≈ 942,5')) == ['T7_PI']   # Skalierung
+    assert regeln(Z('Fläche 28π, r?', 14, 0, '28 / 2', '2πr = 28π → r = 14')) == []                                   # bloße Zahl: nicht entscheidbar
+    assert regeln(Z('Kreis', 100.5, 0.1, 'round(100.53096491487338, 1)', 'A = π² · …')) == []                          # π²: nicht entscheidbar
+    print('T7_PI an gebauten Aufgaben: ok')
+
+
 def test_bestand():
     import aufgaben_register as AR
     z = AR.lade(mit_aufgabe=True)
@@ -86,10 +101,13 @@ def test_bestand():
         assert f'T:gleichungen.ungleichungen#{i}' in t2, i
     lin = [x for x in z if x['thema'] == 'funktionen.linear' and x['antwortform'] == 'luecken' and T.ist_term_vorlage(x['schablone'])]
     assert lin and not any(T.hinweis_sichtbar(x['_a']) for x in lin)
+    t7 = {t['schluessel'] for t in tr if t['regel'] == 'T7_PI'}
+    assert {'T:messen.kreisberechnung#8', 'T:messen.kreisberechnung#14'} <= t7, sorted(t7)[:5]
     print(f'Bestand: T3 trifft [311], T2 trifft die Karte umdrehen ({len(t2)} Treffer), {len(lin)} Term-Vorlagen in funktionen.linear ohne sichtbaren Hinweis')
 
 
 if __name__ == '__main__':
     test_regeln()
+    test_t7()
     test_bestand()
     print('OK')

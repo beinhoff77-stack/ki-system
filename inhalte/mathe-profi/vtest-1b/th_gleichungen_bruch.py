@@ -316,36 +316,37 @@ neu(T, "verhaeltnis", "korrektur", "einkleidung", L(
     {0: [(15, "auch beim Alter das Verhältnis beibehalten; beim Älterwerden bleibt aber der Altersunterschied gleich", "10 * 3 / 2")],
      1: [(13, "beim Rezept den Unterschied 3 beibehalten statt das Verhältnis", "10 + 3")]}),
     form="bruecke", lp=LP, idee="additiv_oder_multiplikativ_modell")
-# Korrektur (Stufe 2), Runde 3 der Nachbesserung Welle 1 (Blindlösung Runde 2): bisher „Saftanteil halbieren“ ohne Mengen und mit dem Wort „Anteil“ – abstrakter als der Test.
-# Jetzt mit Mengen: Saft zur ganzen Schorle (1 : 8) vom Verhältnis Saft zu Wasser unterscheiden; Weg über die Verhältnisgleichung 1 : 8 = 200 : x.
+# Korrektur (Stufe 2), Runden 3 und 4 der Nachbesserung Welle 1: erst „Saftanteil halbieren“ ohne Mengen (abstrakter als der Test), dann „1 ml Saft in je 8 ml“ (zweite Lesart, drei Lücken).
+# Jetzt: Bedingung ausdrücklich „Saft : ganze Schorle = 1 : 8“, zwei Lücken; das Wasser muss man erst aus der ganzen Schorle ausrechnen (Teil : Ganzes gegen Teil : Teil).
 neu(T, "verhaeltnis", "korrektur", "darstellung", L(
-    "Eine Schorle besteht aus 200 ml Saft und 600 ml Wasser. Es wird nur Wasser dazugegossen, bis in je 8 ml der Schorle genau 1 ml Saft ist. "
-    "Wie viel ml Schorle sind es dann, wie viel ml Wasser wurden dazugegossen, und in welchem Verhältnis stehen Saft und Wasser danach?",
-    "ganze Schorle: □ ml; dazugegossen: □ ml; Saft : Wasser = 1 : □", [1600, 800, 7], ["200 * 8", "200 * 8 - 200 - 600", "(200 * 8 - 200) / 200"],
-    [next(g for g in range(1, 5001) if 1 * g == 8 * 200), next(w for w in range(0, 5001) if 8 * 200 == 1 * (200 + 600 + w)),
-     next(k for k in range(1, 50) if F(200, 200 * 8 - 200) == F(1, k))],
-    "1 ml Saft auf 8 ml Schorle heißt Saft : ganze Schorle = 1 : 8. Mit 200 ml Saft: 1 : 8 = 200 : x, also 1 · x = 8 · 200 und x = 1 600 ml Schorle. "
-    "Darin sind 200 ml Saft und 1 400 ml Wasser; vorher waren es 600 ml Wasser, also wurden 800 ml dazugegossen. Saft : Wasser = 200 : 1 400 = 1 : 7. "
-    "Das Verhältnis 1 : 8 vergleicht den Saft mit der ganzen Schorle, das Verhältnis 1 : 7 den Saft mit dem Wasser.",
-    {0: [(1800, "1 : 8 als Saft : Wasser gelesen: 1 600 ml Wasser, dazu 200 ml Saft, also 1 600 + 200", "1600 + 200")],
+    "Eine Schorle besteht aus 200 ml Saft und 600 ml Wasser. Es wird nur Wasser dazugegossen. Am Ende soll gelten: Saft : ganze Schorle = 1 : 8. "
+    "Wie viel ml sind es dann in der ganzen Schorle, und wie viel ml Wasser wurden dazugegossen?",
+    "ganze Schorle: □ ml; dazugegossenes Wasser: □ ml", [1600, 800], ["200 * 8", "200 * 8 - 200 - 600"],
+    [next(g for g in range(1, 5001) if 1 * g == 8 * 200), next(w for w in range(0, 5001) if 8 * 200 == 1 * (200 + 600 + w))],
+    "Saft : ganze Schorle = 1 : 8 = 200 : x. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · x = 8 · 200, also x = 1 600 ml Schorle. "
+    "Darin sind 200 ml Saft, also 1 600 − 200 = 1 400 ml Wasser. Vorher waren es 600 ml Wasser, dazugegossen wurden 1 400 − 600 = 800 ml. "
+    "Saft und Wasser stehen danach im Verhältnis 200 : 1 400 = 1 : 7, nicht 1 : 8: Die 8 bezieht sich auf die ganze Schorle.",
+    {0: [(1800, "1 : 8 als Saft : Wasser gelesen: 1 600 ml Wasser, dazu 200 ml Saft, also 1 600 + 200", "1600 + 200"),
+         (1400, "das Wasser verdoppelt: 200 + 1 200", "200 + 1200")],
      1: [(1000, "1 : 8 als Saft : Wasser gelesen: 1 600 ml Wasser nötig, also 1 600 − 600", "1600 - 600"),
-         (600, "das Wasser einfach verdoppelt: 600 ml dazu", "600")],
-     2: [(8, "das Verhältnis Saft : ganze Schorle als Saft : Wasser übernommen", "8"),
-         (6, "das Wasser verdoppelt: 1 200 ml Wasser und 1 200 : 200 = 6 Teile Wasser auf 1 Teil Saft", "1200 / 200")]}),
+         (1400, "das ganze Wasser in der Schorle genannt statt nur das dazugegossene: 1 600 − 200", "1600 - 200"),
+         (600, "das Wasser einfach verdoppelt: 600 ml dazu", "600")]}),
     form="bruecke", lp=LP, idee="saft_zur_ganzen_schorle")
-# Sicherung 1 (Stufe 3): umgekehrtes Verhältnis bei gleicher Strecke
+# Sicherung (Stufe 3), Runde 4 der Nachbesserung Welle 1 (Blindlösung: allgemeine a, b schwerer als der Test): jetzt mit festen Zahlen.
+# Zu beiden Gliedern dasselbe addieren ändert das Verhältnis; entschieden wird mit dem Kreuzprodukt der Karte.
 neu(T, "verhaeltnis", "sicherung", "begruenden", W(
-    "Für zwei positive Zahlen a und b gilt a : b = 3 : 5. Zu beiden Zahlen wird 10 addiert. Welche Aussage über den Wert des neuen Verhältnisses, also den Bruch (a + 10)/(b + 10), stimmt?",
-    "Er ist größer als 3/5, denn die 10 ist bei der kleineren Zahl a ein größerer Teil als bei b.",
-    [("Er ist gleich 3/5, denn wenn man zu Zähler und Nenner dasselbe addiert, bleibt ein Bruch gleich.",
-      "geglaubt, Addieren verändere ein Verhältnis nicht; gleich bleibt es beim Malnehmen beider Zahlen mit derselben Zahl"),
-     ("Er ist kleiner als 3/5, denn b wächst durch die 10 stärker als a.",
-      "übersehen, dass beide Zahlen um genau gleich viel wachsen; für a ist das aber ein größerer Teil"),
-     ("Ob er größer oder kleiner als 3/5 ist, hängt von den Zahlen a und b ab, denn bei großen Zahlen wird der Bruch kleiner und bei kleinen größer.",
-      "geglaubt, man brauche die Zahlen selbst; für jede Wahl mit a : b = 3 : 5 wird der Bruch größer")],
-    "Bei a : b = 3 : 5 ist a die kleinere Zahl. Addiert man 10, wächst a um einen größeren Teil seiner selbst als b; das Verhältnis rückt näher an 1. Rechnung: (a + 10)/(b + 10) > a/b, "
-    "weil b(a + 10) > a(b + 10) gleichwertig zu 10b > 10a ist, und das gilt wegen b > a. Beispiel: a = 3, b = 5 gibt 13/15 > 9/15; a = 30, b = 50 gibt 40/60 = 2/3 > 3/5.",
-    lambda: all(F(3 * t + 10, 5 * t + 10) > F(3, 5) for t in (F(1, 4), 1, 2, 10, 100)), pos=0),
+    "Für einen Brei nimmt man Haferflocken und Milch im Verhältnis 3 : 5, also 3 Becher Haferflocken auf 5 Becher Milch. "
+    "Tom nimmt von beidem je 1 Becher mehr, also 4 Becher Haferflocken und 6 Becher Milch. Welche Aussage über Toms Brei stimmt?",
+    "Er hat im Verhältnis mehr Haferflocken, denn 4 · 5 = 20 ist größer als 6 · 3 = 18.",
+    [("Er hat dasselbe Verhältnis, denn zu beiden Zahlen ist gleich viel dazugekommen.",
+      "geglaubt, Addieren derselben Zahl ändere ein Verhältnis nicht; gleich bliebe es beim Malnehmen beider Zahlen mit derselben Zahl (6 : 10)"),
+     ("Er hat im Verhältnis weniger Haferflocken, denn 4 · 6 = 24 ist größer als 3 · 5 = 15.",
+      "die Zahlen falsch über Kreuz verbunden: verglichen werden 4 · 5 und 6 · 3, nicht 4 · 6 und 3 · 5"),
+     ("Das hängt davon ab, wie groß ein Becher ist, denn bei großen Bechern fällt ein Becher mehr weniger ins Gewicht.",
+      "geglaubt, die Bechergröße spiele eine Rolle; beide Zutaten werden mit demselben Becher gemessen, es zählen nur 4 : 6 und 3 : 5")],
+    "4 : 6 und 3 : 5 vergleicht man wie bei einer Verhältnisgleichung über Kreuz: 4 · 5 = 20 und 6 · 3 = 18. Weil 20 größer ist als 18, ist 4 : 6 größer als 3 : 5, "
+    "also hat Toms Brei im Verhältnis mehr Haferflocken. Als Brüche: 4/6 = 20/30 und 3/5 = 18/30. Gleich bliebe das Verhältnis nur, wenn man beide Zahlen mit derselben Zahl malnimmt, etwa 6 : 10.",
+    lambda: F(4, 6) > F(3, 5) and 4 * 5 > 6 * 3 and F(4, 6) != F(3, 5) and F(6, 10) == F(3, 5), pos=0),
     lp=LP, idee="zuwachs_verhaeltnis")
 # Sicherung 2: unverändert aus der vorigen Fassung (Schema-Aufgabe des Lernziels, siehe korrektur-nach-vorpruefung-w1.md)
 neu(T, "verhaeltnis", "sicherung", "darstellung", Z(

@@ -87,7 +87,9 @@ def teil1():
         assert 'savepoint' not in t.lower() and 'exception when' not in t.lower() and len(t.encode('utf-8')) < 1_500_000, n
     assert 'insert into schule.aufgabe_fehlbild' not in (WURZEL / 'tools/tests/aus/rb_nachtrag_r15.sql').read_text(encoding='utf-8')
     for rl in ('13,14', '14,13', '1,2,3,4,14', '13,15', '14,15,13', 'alle'):
-        lesen = ','.join(str(r) for r in sorted(R.FEHLBILD_NUR_LESEN_RUNDEN) if r in (range(1, 16) if rl == 'alle' else [int(x) for x in rl.split(',')]))
+        # „alle“ = alle Runden des Werkzeugs (rollend_sql.optionen), seit rollend-formeln auch Runde 50 (Nur-Lesen) – die Meldung nennt dann 14,15,50
+        lesen = ','.join(str(r) for r in sorted(R.FEHLBILD_NUR_LESEN_RUNDEN) if r in (R.rollend_sql.optionen(['--runden', 'alle'])[0] if rl == 'alle' else [int(x) for x in rl.split(',')]))
+        if rl == 'alle': assert lesen == '14,15,50', lesen
         rc, out, err = py('tools/regelbezug_sql.py', '--runden', rl, '--sql')
         assert rc == 1 and out == '' and err.startswith(f'ABBRUCH: Runde {lesen} darf nur lesend verglichen werden') and 'getrennt erzeugen' in err, (rl, rc, err[:300])
         rc, out, err = py('tools/regelbezug_sql.py', '--runden', rl, '--sql', '--probe')

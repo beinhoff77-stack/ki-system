@@ -1,0 +1,71 @@
+{
+ "hinweis": "Kennnummern (schule.aufgabe.id) der 36 Vorgänger (32 Paare + 4 nur sperren), vom Projektleiter an der echten Datenbank mit den Abfragen in kennnummern_lesen/ gelesen (2026-12-01). schon_gesperrt: sechs Vorgänger der ersten Fassung, live schon freigegeben = false (Übung, Einheit 29) – entfallen. einheiten: Einheiten, die in inhalte/plan/rollend-einheiten.json fehlen (funktionen.gebrochen: id 15, live gelesen) bzw. ohne max_r sind (Platz der neuen Aufgaben dann ab 90 001). einheiten_live: vom Projektleiter gemeldete Einheit der Vorgänger in geteilten Themen bzw. außerhalb des Plans; bauen.py prüft die aus Thema und Lernkarte bestimmte Einheit dagegen.",
+ "einheiten": {
+  "funktionen.gebrochen": {
+   "id": 15,
+   "max_r": 0
+  },
+  "gleichungen.formeln": {
+   "max_r": 0
+  }
+ },
+ "kennnummern": {
+  "BB5-01": 36103,
+  "BB5-02": 27499,
+  "BB5-03": 16127,
+  "BB5-04": 33933,
+  "BB5-05": 36704,
+  "BB5-06": 16541,
+  "BB5-07": 16584,
+  "BB5-08": 16646,
+  "BB5-09": 16617,
+  "BB5-10": 36807,
+  "BB5-11": 36791,
+  "BB5-12": 36808,
+  "BB5-13": 36782,
+  "BB5-14": 36801,
+  "BB5-15": 33870,
+  "BB5-16": 16806,
+  "BB5-17": 16680,
+  "BB5-18": 16764,
+  "BB5-19": 16690,
+  "BB5-20": 16684,
+  "BB5-21": 16685,
+  "BB5-23": 4721,
+  "BB5-24": 16736,
+  "BB5-25": 4617,
+  "BB5-28": 16759,
+  "BB5-29": 16665,
+  "BB5-30": 16719,
+  "BB5-33": 16792,
+  "BB5-35": 16786,
+  "BB5-36": 36700,
+  "BB5-37": 36745,
+  "BB5-38": 11921,
+  "BB5-39": 33926,
+  "BB5-40": 37204,
+  "BB5-41": 19544,
+  "BB5-42": 33932
+ },
+ "schon_gesperrt": {
+  "BB5-22": 16712,
+  "BB5-26": 4604,
+  "BB5-27": 16773,
+  "BB5-31": 16758,
+  "BB5-32": 16688,
+  "BB5-34": 16790
+ },
+ "einheiten_live": {
+  "BB5-01": 15,
+  "BB5-04": 67,
+  "BB5-10": 31,
+  "BB5-11": 31,
+  "BB5-12": 309,
+  "BB5-13": 309,
+  "BB5-14": 309,
+  "BB5-37": 94,
+  "BB5-38": 304,
+  "BB5-39": 67,
+  "BB5-42": 67
+ }
+}

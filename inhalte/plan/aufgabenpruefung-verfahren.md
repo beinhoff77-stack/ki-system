@@ -11,6 +11,15 @@ Stand 01.12. Grundlage für die umgestellte Aufgabenprüfung. Die Werkzeuge lese
    Abfrage 1 als CSV an `--abgleich-themen DATEI.csv` (je Thema Zahl und Hash-Summe gleich/verschieden),
    für abweichende Themen Abfrage 2 (Filter in der letzten Zeile) als CSV an `--abgleich DATEI.csv` (welche Aufgabe nur im Register / nur in der Datenbank).
    Erst wenn ein Thema gleich ist, gelten Prüfergebnisse aus den Dateien auch für die App.
+   **In Stücken** (SQL nur als Text bis 4 kB, Ergebnis begrenzt): `tools/aufgaben_register_abgleich_kurz.sql`. Abfrage 1 liefert eine kurze
+   JSON-Zeile je Thema (`{"t","n","f","s"}`, s = erste 16 Zeichen der Hash-Summe); alle Zeilen in eine Datei unter `/home/claude/arbeit/`
+   (z. B. `abgleich-themen.jsonl`, eine JSON-Zeile je Ergebniszeile) und `--abgleich-themen DATEI`. Abfrage 2 je abweichendem Thema seitenweise
+   (`where t = '…'`, `offset 0, 400, 800 …` bis leer); ALLE Seiten eines Themas in dieselbe Datei, dann `--abgleich DATEI` (vergleicht nur die
+   Themen, die in der Datei stehen; Hash über die ersten 12 Zeichen).
+   **Im Server** (ohne Ergebnis-Mengen im Kontext): `python3 -I tools/aufgaben_register.py --hashdatei` schreibt
+   `inhalte/aufgabenpruefung/register-hashes.txt` (je Aufgabe Hash 12, Thema, Quelle, Frage-Hash 12; keine Inhalte). Datei per `net.http_get`
+   (raw.githubusercontent, Zweig lernen-app) holen, die id der Antwort in die letzte Zeile von `tools/aufgaben_register_abgleich_server.sql`
+   setzen, Ergebniszeile in eine Datei legen und `--server-ergebnis DATEI` lesen; ids je Thema mit `tools/aufgaben_register_abgleich_server_ids.sql`.
 3. **Technikprüfung** – `python3 -I tools/aufgaben_technik.py --schreiben` (alle Aufgaben, etwa 30 s).
    FEHLER sind maschinell sicher; LESEFALL und HINWEIS gehen an einen Leser (Schritt 4).
 4. **Kinderansicht** – `node tools/kinderansicht.cjs --thema T [--je-vorlage] [--fotos]` oder `--liste schluessel.txt`
@@ -20,11 +29,16 @@ Stand 01.12. Grundlage für die umgestellte Aufgabenprüfung. Die Werkzeuge lese
    Termfeld und keinen Feldhinweis).
 5. **Blindlösung** – ein zweiter Leser bekommt nur `blind.jsonl` (und die Lernkarte), löst, nennt Antwort, unbekannte Wörter, zweite Lesarten.
    Danach `python3 -I tools/aufgaben_register.py --soll-blatt blind.jsonl > soll.jsonl` legt Soll, Tipp, Lösungsweg, Rechnung und Grafikwerte daneben.
-6. **Prüfstand fortschreiben** – je geprüfte Aufgabe eine Zeile:
+6. **Lesungen übernehmen** – `python3 -I tools/aufgaben_register.py --lesungen-importieren` liest `inhalte/aufgabenpruefung/lesung/*.json`
+   (idempotent) und schreibt je gelesener Aufgabe einen Eintrag der Prüfart kinderansicht (abdeckung „einzeln“), je Geschwister einen mit
+   abdeckung „vorlage“ (vorlage_von). Hash = Inhalt im Stand der Lesung (stand_commit). Ergebnis: ok → ok; grenzfall und mangel → mangel (normal);
+   mangel + kritisch → fehler (kritisch, nicht bestätigt). Gemeldet und nicht übernommen: Schlüssel, die nicht im Register stehen, und Etappe
+   (bei Gelesenen auch Pool), die nicht zum Register passt; nur gemeldet: Zitate im Beleg, die nicht wörtlich in der Aufgabe stehen.
+7. **Prüfstand fortschreiben** – je geprüfte Aufgabe eine Zeile:
    `python3 -I tools/aufgaben_register.py --eintragen SCHLÜSSEL PRÜFART ERGEBNIS [--schwere kritisch|normal] [--bestaetigt] [--pruefer NAME] [--beleg TEXT]`
    (Prüfart technik | kinderansicht | blindloesung | gegenpruefung; Ergebnis ok | mangel | fehler | behoben). Der Eintrag trägt den aktuellen
    Hash: ändert sich die Aufgabe, gilt sie für diese Prüfart wieder als ungeprüft.
-7. **Kennzahlen** – `python3 -I tools/aufgaben_kennzahlen.py --schreiben`; vor einer Sperrung
+8. **Kennzahlen** – `python3 -I tools/aufgaben_kennzahlen.py --schreiben`; vor einer Sperrung
    `--sperren liste.txt` („was wäre, wenn“: welche Etappen würden unvollständig).
 
 ## Dateien
@@ -33,6 +47,8 @@ Stand 01.12. Grundlage für die umgestellte Aufgabenprüfung. Die Werkzeuge lese
 |---|---|---|
 | `tools/aufgaben_register.py` | Register, Hash, Abgleich, Export für die Kinderansicht, Soll-Blatt, Prüfstand-Eintrag | ja |
 | `tools/aufgaben_register_abgleich.sql` | zwei SELECT-Abfragen für die Datenbank (Hash in derselben Normalform) | ja |
+| `tools/aufgaben_register_abgleich_kurz.sql` | dieselben Abfragen in Stücken (< 4 kB, JSON-Zeilen, seitenweise) | ja |
+| `inhalte/aufgabenpruefung/lesung/*.json` | Lesungen an der Kinderansicht (Quelle für den Prüfstand) | ja |
 | `tools/aufgaben_technik.py` | Technikprüfung (Regeln T1–T6, ruft die bestehenden Prüfer auf) | ja |
 | `tools/kinderansicht.cjs` | Kinderansicht mit dem echten Render-Code (`lernAufgabe` in `lernen.js`) | ja |
 | `tools/aufgaben_kennzahlen.py` | Kennzahlen je Thema, „was wäre, wenn“ | ja |
@@ -58,9 +74,9 @@ Python bildet sie nach; der Test spielt alle Aufgaben in ein lokales Postgres un
 
 ## Kennzahlen
 
-1. **Geprüft / auswählbar** je Pool und Prüfart. Auswählbar = Freigabe „ja“ (Verstehens-Modus: auch vtest, ohne die ersetzte alte Test-Aufgabe),
+1. **Geprüft / auswählbar** je Pool und Prüfart (Kinderansicht gesamt und davon einzeln gelesen; der Rest ist über die gelesene Vorlage abgedeckt). Auswählbar = Freigabe „ja“ (Verstehens-Modus: auch vtest, ohne die ersetzte alte Test-Aufgabe),
    nicht gesperrt. Technik = keine FEHLER-Meldung; Kinderansicht und Blindlösung = Prüfstand-Eintrag ok/mangel (nicht kritisch) auf den aktuellen Hash.
-2. **Offene bestätigte kritische Fehler** (Prüfstand: fehler + kritisch + bestätigt, ohne späteres „behoben“); daneben die maschinell sicheren
+2. **Offene bestätigte kritische Fehler**, daneben kritische Befunde der Leser (unbestätigt) (Prüfstand: fehler + kritisch + bestätigt, ohne späteres „behoben“); daneben die maschinell sicheren
    Technik-FEHLER (unbestätigt).
 3. **Etappen mit vollständigem Vorrat / alle Etappen**: ≥ 6 zählende Übungen mit ≥ 2 Typen (und, wenn die Etappe Stufe 3 hat, ≥ 1 davon),
    je ≥ 1 Test, Korrektur, Sicherung – jeweils auswählbar und ohne offenen kritischen Fehler. Dieselbe Rechnung mit Sperrliste.
@@ -71,7 +87,7 @@ Python bildet sie nach; der Test spielt alle Aufgaben in ein lokales Postgres un
 |---|---|
 | Sollindex außerhalb, Lücken ≠ Sollwerte, doppelte Optionen (T1) | Verweis auf Abbildung/Tabelle/Graph ohne Grafik (T4) – Wörter, kein Verständnis |
 | Zahlenaussagen: nicht genau eine wahre Option, nur wenn alle Optionen vollständig verstanden sind und die Frage sicher nach der Wahrheit fragt (T2) | Hinweis/Tipp enthält Soll oder Wortlaut der richtigen Option (T6) – kann gewollt sein; „sichtbar“ sagt, ob das Kind ihn überhaupt sieht |
-| Toleranz bei Grenze/Rundungsrichtung (T3) | Soll mit vielen Nachkommastellen ohne Toleranz (T5_STELLEN) |
+| Toleranz bei Grenze/Rundungsrichtung (T3); Soll mit exaktem π, mit 3,14 außerhalb der Toleranz und kein Hinweis auf die π-Taste im Text (T7_PI) | Soll mit vielen Nachkommastellen ohne Toleranz (T5_STELLEN); π-Abweichung, obwohl der Text die π-Taste verlangt (T7_PI_TASTE) |
 | Lücken-Soll keine ganze Zahl; Text-Soll mit Leerraum; Term-Eingabe mit dem echten Lese-Code der App nicht lesbar (T5) | Meldungen von pruefen-aufgabentexte (R1, R2), vorrat_pruefen (i–iv), vtest_pruefen-Hinweise |
 | Fehler von inhalt_pruefen und vtest_pruefen | Verständlichkeit, zweite Lesart, Sachlage, Fachwörter – nur Blindlösung |
 

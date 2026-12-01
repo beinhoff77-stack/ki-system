@@ -66,6 +66,15 @@ def test_register():
         f.write_text(json.dumps({**e, 'pruefart': 'raten'}) + '\n', encoding='utf-8')
         try: AR.pruefstand_lesen(f); raise AssertionError('ungültige Prüfart angenommen')
         except SystemExit: pass
+    # Lesungen: Import idempotent (zweiter Lauf auf den geschriebenen Prüfstand bringt nichts Neues)
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / 'p.jsonl'
+        neu, _ = AR.lesungen_importieren(z, pfad=f)
+        assert neu and all(e['pruefart'] == 'kinderansicht' and e['abdeckung'] in ('einzeln', 'vorlage') for e in neu)
+        f.write_text(''.join(json.dumps(e, ensure_ascii=False) + '\n' for e in neu), encoding='utf-8')
+        assert len(AR.pruefstand_lesen(f)) == len(neu)
+        neu2, _ = AR.lesungen_importieren(z, pfad=f)
+        assert neu2 == []
     print(f'Register: {len(z)} Aufgaben, Quellen {q}, {len(bb)} Berichtigungen mit Vorgänger')
     return z
 
@@ -92,7 +101,8 @@ def test_postgres(z):
         themen = sorted({x['thema'] for x in z if x['quelle'] != 'expedition'})
         tid = {t: i + 1 for i, t in enumerate(themen)}
         geteilt = 'funktionen.linear'
-        teile = [f"({tid[t]}, '{t}', {tid[t] if t == geteilt else 'null'})" for t in themen] + [f"(9999, '{geteilt}_teil2', {tid[geteilt]})"]
+        stamm = lambda t: tid.get(re.sub(r'_teil\d+$', '', t)) if re.search(r'_teil\d+$', t) else (tid[t] if t == geteilt else None)   # TL-S: teil_stamm
+        teile = [f"({tid[t]}, '{t}', {stamm(t) or 'null'})" for t in themen] + [f"(9999, '{geteilt}_teil2', {tid[geteilt]})"]
         sql = SCHEMA + 'insert into schule.thema values ' + ', '.join(teile) + ';\n'
         sql += 'insert into schule.einheit (thema_id, status) select id, \'freigegeben\' from schule.thema order by id;\n'
         sql += "insert into schule.einheit (thema_id, status) values (1, 'ersetzt');\n"   # alte Einheit: darf nicht zählen
@@ -142,6 +152,38 @@ insert into schule.aufgabe (einheit_id, pool, frage) values ((select id from sch
             frei = [x['hash'] for x in z if AR.gruppe(x) == g and x['freigabe'] != 'nein_ersetzt']
             assert t1[g]['hash_summe_frei'] == AR.summe(frei), g
         print(f'Postgres: {len(z)} Aufgaben eingespielt; Abfrage 2 – alle Einzel-Hashes gleich; Abfrage 1 – {len(zf)} Gruppen, Zahl und Hash-Summen gleich')
+        # Kurzfassung (aufgaben_register_abgleich_kurz.sql): je Abfrage < 4 kB; Ergebnis als JSON-Zeilen wie der Projektleiter es ablegt
+        kurz = (WURZEL / 'tools/aufgaben_register_abgleich_kurz.sql').read_text(encoding='utf-8')
+        k1, k2 = [x.strip() + ';' for x in re.split(r';\s*\n', kurz) if 'select' in x][:2]
+        assert len(k1.encode()) < 4000 and len(k2.encode()) < 4000
+
+        def jsonzeilen(q):
+            f = Path(pg.dir) / 'q.sql'
+            f.write_text(q, encoding='utf-8'); os.chmod(f, 0o644)
+            p = subprocess.run([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '-t', '-A', '-f', str(f)], capture_output=True, text=True)
+            assert p.returncode == 0, p.stderr[-2000:]
+            return [x for x in p.stdout.splitlines() if x.strip()]
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f1 = Path(d) / 'themen.jsonl'
+            zl = jsonzeilen(k1)
+            assert max(len(x) for x in zl) < 120, max(len(x) for x in zl)
+            f1.write_text('\n'.join(zl) + '\n', encoding='utf-8')
+            t1k = {r['thema']: r for r in AR.lies_csv(f1)}
+            assert set(t1k) == set(zf)
+            assert all(int(t1k[g]['anzahl']) == v['anzahl'] and v['hash_summe'].startswith(t1k[g]['hash_summe']) for g, v in zf.items())
+            # Abfrage 2 seitenweise für ein Thema, alle Seiten in eine Datei
+            f2 = Path(d) / 'thema.jsonl'; seiten = []
+            for off in range(0, 5000, 400):
+                q = k2.replace('offset 0;', f'offset {off};')
+                zl = jsonzeilen(q)
+                if not zl: break
+                seiten += zl
+            f2.write_text('\n'.join(seiten) + '\n', encoding='utf-8')
+            beide, nur_reg, nur_db = AR.abgleich(z, AR.lies_csv(f2))
+            n_lin = sum(1 for x in z if AR.gruppe(x) == 'funktionen.linear')
+            assert beide == n_lin and not nur_reg and not nur_db, (beide, n_lin, len(nur_reg), len(nur_db))
+        print(f'Kurzfassung: Abfrage 1 als JSON-Zeilen gleich; Abfrage 2 in {len(seiten) // 400 + 1} Seiten für funktionen.linear ({n_lin} Aufgaben) gleich')
         # Gegenprobe: eine Aufgabe in der Datenbank geändert (Toleranz) -> genau eine Abweichung in beiden Richtungen
         pg.sql("update schule.aufgabe set loesung = loesung || '{\"toleranz\": 0.5}' where id = (select min(id) from schule.aufgabe where loesung ? 'wert');")
         beide, nur_reg, nur_db = AR.abgleich(z, csvsql(a2))
@@ -150,6 +192,38 @@ insert into schule.aufgabe (einheit_id, pool, frage) values ((select id from sch
         anders = [g for g, s in zf.items() if t1[g]['hash_summe'] != s['hash_summe']]
         assert len(anders) == 1, anders
         print(f'Gegenprobe: geänderte Lösung erkannt ({nur_reg[0]["schluessel"]}, Gruppe {anders[0]})')
+        # Server-Abgleich (aufgaben_register_abgleich_server.sql): Hash-Datei liegt in net._http_response wie nach net.http_get
+        hd = AR.hash_zeilen(z)
+        assert '$hd$' not in hd
+        pg.sql("create schema net; create table net._http_response (id bigint primary key, status_code int, content text);"
+               f"insert into net._http_response values (7, 200, $hd${hd}$hd$);")
+        # dazu: eine Aufgabe nur in der Datenbank (frei), eine gesperrte nur in der Datenbank, eine Register-Aufgabe gelöscht
+        pg.sql("insert into schule.aufgabe (einheit_id, pool, frage, freigegeben) select einheit_id, 'uebung', '{\"text\": \"nur DB\"}', true from schule.aufgabe "
+               "where einheit_id is not null order by id limit 1;"
+               "insert into schule.aufgabe (einheit_id, pool, frage, freigegeben) select einheit_id, 'uebung', '{\"text\": \"nur DB alt\"}', false from schule.aufgabe "
+               "where einheit_id is not null order by id limit 1;"
+               "delete from schule.aufgabe where id = (select max(id) from schule.aufgabe where expedition_id is null and pool = 'sicherung');")
+        srv = (WURZEL / 'tools/aufgaben_register_abgleich_server.sql').read_text(encoding='utf-8')
+        assert len(srv.encode()) < 4000
+        roh = jsonzeilen(srv.replace('select 0::bigint as id', 'select 7::bigint as id'))[0]
+        r = AR.server_ergebnis(json.loads(roh))
+        g = r['g']
+        assert g[0] == len(z), g                                    # register
+        assert g[3] == len(z) - 2, g                                # gemeinsam: minus geänderte Lösung, minus gelöschte
+        assert g[4] == 3 and g[5] == 2 and g[6] == 2, g            # nur_db: geänderte + 2 neue; davon frei: geänderte + „nur DB“; nur_register 2
+        assert sorted(x[4] for x in r['a']) == [0, 1], r['a']      # k: „nur DB“ unbekannt, die geänderte mit bekannter Frage
+        assert len(roh.encode()) < 6000, len(roh)
+        assert len(r['j']) + len(r['q']) == len(zf)
+        assert all(v[0] == zf[('expedition:' + t[2:]) if t.startswith('x:') else t]['anzahl'] for t, v in r['j'].items())
+        assert r['a'][0][1] == 'uebung' and r['a'][0][2] == 'freigegeben'
+        th = [t for t, v in r['j'].items() if v[5]]
+        ids = (WURZEL / 'tools/aufgaben_register_abgleich_server_ids.sql').read_text(encoding='utf-8')
+        gefunden = []
+        for t in th:
+            q = ids.replace("select 0::bigint as id, 'funktionen.linear'::text as t, 0 as o", f"select 7::bigint as id, '{t}'::text as t, 0 as o")
+            gefunden += json.loads(jsonzeilen(q)[0])
+        assert len(gefunden) == 2, gefunden
+        print(f'Server-Abgleich: Summen {g}, Ergebnis {len(roh)} Bytes, ids-Abfrage findet beide freigegebenen Fremdaufgaben')
     finally:
         pg.ende()
 

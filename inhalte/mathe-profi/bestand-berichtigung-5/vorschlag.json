@@ -1,0 +1,4125 @@
+{
+ "stand": "2026-12-02",
+ "paket": "bestand-berichtigung-5",
+ "hinweis": "VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-3/vorschlag.json; ersetzt.live = Gegenprobe (Einheit, Stufe, Vorrat, Antworttyp, Teilfähigkeit aus dem Bestand; id = Kennnummer, vom Projektleiter mit kennnummern_lesen.sql an der echten Datenbank gelesen und in kennnummern.json eingetragen, bis dahin null). Die Kennungen BB5-* sind Platzhalter; die endgültigen vergibt tools/bestand_berichtigung5_sql.py (abbildung.json, erst mit eingetragenen Kennnummern). pool_alt = pool_neu je Paar.",
+ "anzahl": 32,
+ "aufgaben": [
+  {
+   "kennung": "BB5-01",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:funktionen.gebrochen#123",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/funktionen.gebrochen.json",
+    "index_in_datei": 123,
+    "thema": "funktionen.gebrochen",
+    "einheit_thema": "funktionen.gebrochen",
+    "einheit_id": 15,
+    "lernkarte": "achsenpunkte",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Eine Schülerzeitung mit 24 Seiten macht pro Heft den Gewinn g(x) = 1,5 − 240/x Euro (x verkaufte Hefte). Ab wie vielen verkauften Heften macht sie Gewinn?",
+    "alte_frage_json": {
+     "text": "Eine Schülerzeitung mit 24 Seiten macht pro Heft den Gewinn g(x) = 1,5 − 240/x Euro (x verkaufte Hefte). Ab wie vielen verkauften Heften macht sie Gewinn?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 161
+    },
+    "live": {
+     "id": 36103,
+     "einheit_id": 15,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "achsenpunkte"
+    }
+   },
+   "grund": "Text fragte nach „Gewinn“ (Soll 161), der Tipp nach „genau 0“; die Etappe achsenpunkte übt die Nullstelle, eine Ungleichung kommt in der Erklärung nicht vor (Blindlösung: 160 ist eine zweite, naheliegende Antwort).",
+   "aenderung": "Zweite Fassung: Frage nach der Heftzahl, bei der der Gewinn genau 0 ist (Nullstelle, Soll 160); Tipp und Lösungsweg dazu.",
+   "thema": "funktionen.gebrochen",
+   "einheit_thema": "funktionen.gebrochen",
+   "lernkarte": "achsenpunkte",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 360,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal statt geteilt: 240 · 1,5",
+     "c": "240 * 1.5"
+    },
+    {
+     "antwort": 0.00625,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "umgekehrt geteilt: 1,5 : 240",
+     "c": "1.5 / 240"
+    },
+    {
+     "antwort": 161,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die erste Heftzahl mit Gewinn genommen statt der Nullstelle",
+     "c": "161"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "1.5 - 240 / 160",
+     0
+    ]
+   ],
+   "weg": [
+    "ab wie vielen"
+   ],
+   "aufgabe": {
+    "l": "achsenpunkte",
+    "t": "achsenpunkte",
+    "p": "uebung",
+    "s": 3,
+    "g": "pruefung",
+    "y": "zahl",
+    "f": {
+     "text": "Eine Schülerzeitung mit 24 Seiten macht pro Heft den Gewinn g(x) = 1,5 − 240/x Euro (x verkaufte Hefte). Bei wie vielen verkauften Heften ist der Gewinn genau 0?"
+    },
+    "o": {
+     "wert": 160
+    },
+    "c": "240 / 1.5",
+    "w": "Gegeben: g(x) = 1,5 − 240/x; die Seitenzahl spielt keine Rolle. Gesucht: x mit g(x) = 0. Ansatz: Nullstelle. Rechnung: 1,5 − 240/x = 0 ⇒ 240/x = 1,5 ⇒ x = 240 : 1,5 = 160. Antwort: Bei 160 Heften ist der Gewinn genau 0.",
+    "h": "Wo hat g eine Nullstelle?"
+   },
+   "loesung_geaendert": "Neue Frage (Nullstelle statt „Gewinn“): Soll 160."
+  },
+  {
+   "kennung": "BB5-02",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:gleichungen.einfach#146",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.einfach.json",
+    "index_in_datei": 146,
+    "thema": "gleichungen.einfach",
+    "einheit_thema": "gleichungen.einfach",
+    "einheit_id": 6,
+    "lernkarte": "ohne_loesung",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Für welche Zahl a hat die Gleichung a · x = 7 keine Lösung?",
+    "alte_frage_json": {
+     "text": "Für welche Zahl a hat die Gleichung a · x = 7 keine Lösung?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 0
+    },
+    "live": {
+     "id": 27499,
+     "einheit_id": 6,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "loesbarkeit"
+    }
+   },
+   "grund": "In ℕ (Thema der Etappe) hat a · x = 7 nicht nur für a = 0 keine Lösung, sondern auch für a = 2, 3, 4, 5, 6, 8, … – die Frage hatte keine eindeutige Antwort.",
+   "aenderung": "Endlicher Zahlenbereich für a (0 bis 7) und Frage nach der Anzahl: „Für wie viele …“; Lösung 6 (0, 2, 3, 4, 5, 6) – neue Lösung.",
+   "thema": "gleichungen.einfach",
+   "einheit_thema": "gleichungen.einfach",
+   "lernkarte": "ohne_loesung",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur a = 0 gesehen, nicht die Zahlen, bei denen 7 : a nicht aufgeht",
+     "c": "1"
+    },
+    {
+     "antwort": 5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "a = 0 vergessen: nur 2, 3, 4, 5, 6 gezählt",
+     "c": "5"
+    },
+    {
+     "antwort": 7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "a = 1 übersehen: 1 · 7 = 7 ist eine Lösung",
+     "c": "7"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "7 / 7",
+     1
+    ],
+    [
+     "7 / 1",
+     7
+    ]
+   ],
+   "weg": [
+    "für welche zahl a"
+   ],
+   "aufgabe": {
+    "l": "ohne_loesung",
+    "t": "loesbarkeit",
+    "p": "uebung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Für wie viele der Zahlen a = 0, 1, 2, 3, 4, 5, 6, 7 hat die Gleichung a · x = 7 in ℕ keine Lösung?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "c": "6",
+    "w": "a = 1 (x = 7) und a = 7 (x = 1) gehen. a = 0: 0 · x ist immer 0, nie 7. a = 2 bis 6: 7 : a geht nicht ohne Rest auf. Keine Lösung also für a = 0, 2, 3, 4, 5, 6: das sind 6 Zahlen.",
+    "h": "Geht 7 : a ohne Rest auf? Denk auch an a = 0.",
+    "g": "parameter"
+   },
+   "loesung_geaendert": "Neue Frage mit eindeutiger Antwort (alte: mehrdeutig in ℕ)."
+  },
+  {
+   "kennung": "BB5-03",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:gleichungen.formeln#2",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.formeln.json",
+    "index_in_datei": 2,
+    "thema": "gleichungen.formeln",
+    "einheit_thema": "gleichungen.formeln",
+    "einheit_id": 21,
+    "lernkarte": "ein_schritt",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Ein Rechteck hat A = 20 cm² und a = 4 cm. Jemand rechnet b = a : A = 0,2 cm. Welche Probe zeigt den Fehler?",
+    "alte_frage_json": {
+     "text": "Ein Rechteck hat A = 20 cm² und a = 4 cm. Jemand rechnet b = a : A = 0,2 cm. Welche Probe zeigt den Fehler?"
+    },
+    "alte_antworten": [
+     "0,2 ist kleiner als 4",
+     "Die Einheit cm stimmt nicht",
+     "20 : 4 = 5 ist größer als 0,2",
+     "4 · 0,2 = 0,8 und nicht 20"
+    ],
+    "alte_loesung": {
+     "index": 3
+    },
+    "live": {
+     "id": 16127,
+     "einheit_id": 21,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "ein_schritt"
+    }
+   },
+   "grund": "Option „20 : 4 = 5 ist größer als 0,2“ zeigt den Fehler ebenfalls (richtig ist 5) – zwei richtige Optionen. Blindlösung der ersten Fassung: „Die Einheit cm stimmt nicht“ ist ebenfalls vertretbar (a : A hat die Einheit 1/cm), und die richtige Option war die einzige mit Rechnung.",
+   "aenderung": "Optionen: zwei Rechnungen mit falschem Schluss („…, also passt es“) wie in den Schwesteraufgaben, ein Größenvergleich, die richtige Probe; keine Einheiten-Option mehr.",
+   "thema": "gleichungen.formeln",
+   "einheit_thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "stufe": 3,
+   "antwortform": "auswahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": "0,2 ist kleiner als 4, also ist b falsch",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "zwei Zahlen verglichen, statt das Ergebnis in die Formel einzusetzen; b darf kleiner als a sein",
+     "index": 0
+    },
+    {
+     "antwort": "0,2 · 20 = 4, also passt es",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Probe mit der falschen Formel gemacht (b · A statt a · b)",
+     "index": 1
+    },
+    {
+     "antwort": "20 : 4 = 5 ist größer, also passt es",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "richtig gerechnet, aber falsch geschlossen: 5 ≠ 0,2, also passt es gerade nicht",
+     "index": 2
+    }
+   ],
+   "nachrechnung": [
+    [
+     "4 * 0.2",
+     "0.8"
+    ],
+    [
+     "20 / 4",
+     5
+    ]
+   ],
+   "weg": [
+    "ist größer als 0,2"
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Rechteck hat A = 20 cm² und a = 4 cm. Jemand rechnet b = a : A = 0,2 cm. Welche Probe zeigt den Fehler?"
+    },
+    "a": [
+     "0,2 ist kleiner als 4, also ist b falsch",
+     "0,2 · 20 = 4, also passt es",
+     "20 : 4 = 5 ist größer, also passt es",
+     "4 · 0,2 = 0,8 und nicht 20"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Probe in A = a · b: 4 · 0,2 = 0,8 ≠ 20. Richtig: b = A : a = 5 cm.",
+    "h": "Setze das Ergebnis in die ursprüngliche Formel ein.",
+    "g": "fehler"
+   }
+  },
+  {
+   "kennung": "BB5-04",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:groessen.proportional#178",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/groessen.proportional.json",
+    "index_in_datei": 178,
+    "thema": "groessen.proportional",
+    "einheit_thema": "groessen.proportional",
+    "einheit_id": 67,
+    "lernkarte": "dreisatz",
+    "pool": "bonus",
+    "stufe": 3,
+    "alter_fragetext": "Mit 3 gleichen Kannen kann man 4 gleiche Eimer genau füllen. Wie viele Kannen braucht man mindestens, um 10 Eimer zu füllen?",
+    "alte_frage_json": {
+     "text": "Mit 3 gleichen Kannen kann man 4 gleiche Eimer genau füllen. Wie viele Kannen braucht man mindestens, um 10 Eimer zu füllen?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 8
+    },
+    "live": {
+     "id": 33933,
+     "einheit_id": 67,
+     "stufe": 3,
+     "pool": "bonus",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "dreisatz"
+    }
+   },
+   "grund": "Soll 8 (die letzte Kanne halb), aber der Text sagt nicht, dass nur ganze Kannen zählen; der Tipp führt auf 7,5, und 7,5 wird als falsch gewertet.",
+   "aenderung": "Satz „Man holt nur ganze Kannen.“ in den Text; Tipp führt erst auf die genaue Zahl, dann auf ganze Kannen.",
+   "thema": "groessen.proportional",
+   "einheit_thema": "groessen.proportional",
+   "lernkarte": "dreisatz",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "bonus",
+   "pool_neu": "bonus",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 7.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht aufgerundet, obwohl man nur ganze Kannen holt",
+     "c": "30 / 4"
+    },
+    {
+     "antwort": 7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "abgerundet: 7 Kannen reichen nur für 9 ganze Eimer",
+     "c": "7"
+    },
+    {
+     "antwort": 14,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Kannen und Eimer vertauscht: 10 · 4 : 3 ≈ 13,3, aufgerundet",
+     "c": "14"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "30 / 4",
+     "7.5"
+    ],
+    [
+     "7 * 4 / 3",
+     "28/3"
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "dreisatz",
+    "t": "dreisatz",
+    "p": "bonus",
+    "s": 3,
+    "g": "knobel",
+    "y": "zahl",
+    "f": {
+     "text": "Mit 3 gleichen Kannen kann man 4 gleiche Eimer genau füllen. Man holt nur ganze Kannen. Wie viele Kannen braucht man mindestens, um 10 Eimer zu füllen?"
+    },
+    "o": {
+     "wert": 8
+    },
+    "c": "8",
+    "w": "1 Eimer braucht 3 : 4 einer Kanne, 10 Eimer brauchen 30 : 4 = 7,5 Kannen. Mit ganzen Kannen braucht man also 8 Kannen (die letzte wird nur halb leer).",
+    "h": "Wie viele Kannen brauchen 10 Eimer genau? Denk dann an die ganzen Kannen."
+   }
+  },
+  {
+   "kennung": "BB5-05",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:messen.kreisberechnung#196",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 196,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "sektor",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Stück A stammt aus einer Torte mit 26 cm Durchmesser und hat 60°. Stück B stammt aus einer Torte mit 20 cm Durchmesser und hat 90°. Welches Stück ist größer?",
+    "alte_frage_json": {
+     "text": "Stück A stammt aus einer Torte mit 26 cm Durchmesser und hat 60°. Stück B stammt aus einer Torte mit 20 cm Durchmesser und hat 90°. Welches Stück ist größer?"
+    },
+    "alte_antworten": [
+     "Stück B ist größer, weil 90° mehr ist als 60°.",
+     "Stück A ist größer.",
+     "Das kann man ohne Höhe der Torte nicht sagen.",
+     "Beide sind gleich groß."
+    ],
+    "alte_loesung": {
+     "index": 1
+    },
+    "live": {
+     "id": 36704,
+     "einheit_id": 29,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "sektor"
+    }
+   },
+   "grund": "„Welches Stück ist größer?“ ohne Angabe, dass die Torten gleich hoch sind; die Option „ohne Höhe nicht sagen“ war vertretbar.",
+   "aenderung": "Satz „Beide Torten sind gleich hoch.“ in den Text; die Option zur Höhe ist damit ein echter Fehlweg.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "stufe": 3,
+   "antwortform": "auswahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": "Stück B ist größer, weil 90° mehr ist als 60°.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Winkel verglichen, den Radius nicht beachtet",
+     "index": 0
+    },
+    {
+     "antwort": "Das kann man ohne Höhe der Torte nicht sagen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "übersehen, dass beide Torten gleich hoch sind",
+     "index": 2
+    },
+    {
+     "antwort": "Beide sind gleich groß.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Winkel und Durchmesser nur grob gegeneinander aufgerechnet, nicht die Flächen",
+     "index": 3
+    }
+   ],
+   "nachrechnung": [
+    [
+     "169 / 6",
+     "169/6"
+    ],
+    [
+     "100 / 4",
+     25
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "uebung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Stück A stammt aus einer Torte mit 26 cm Durchmesser und hat 60°. Stück B stammt aus einer Torte mit 20 cm Durchmesser und hat 90°. Beide Torten sind gleich hoch. Welches Stück ist größer?"
+    },
+    "a": [
+     "Stück B ist größer, weil 90° mehr ist als 60°.",
+     "Stück A ist größer.",
+     "Das kann man ohne Höhe der Torte nicht sagen.",
+     "Beide sind gleich groß."
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Gegeben: A: r = 13 cm, 60°. B: r = 10 cm, 90°, beide Torten gleich hoch. Gesucht: größeres Stück. Ansatz: Bei gleicher Höhe reicht der Vergleich der Flächen α/360° · π · r². Rechnung: A: 1/6 · π · 169 ≈ 88,5 cm². B: 1/4 · π · 100 ≈ 78,5 cm². Antwort: Stück A ist größer.",
+    "h": "Berechne beide Flächen; der Winkel allein entscheidet nicht."
+   }
+  },
+  {
+   "kennung": "BB5-06",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "Geschwister (Test, gleicher Fehler) – zweite Fassung nach der Blindlösung",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 56,
+    "thema": "messen.koerper_darstellung",
+    "einheit_thema": "messen.koerper_darstellung",
+    "einheit_id": 28,
+    "lernkarte": "netz",
+    "pool": "test",
+    "stufe": 2,
+    "alter_fragetext": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_0_3": [
+        0,
+        3
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_1_3": [
+        1,
+        3
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_2_3": [
+        2,
+        3
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_0_3"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_0_3",
+        "_1_3"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_1_3"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_1_3",
+        "_2_3"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_2",
+        "_2_3"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": [
+     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen.",
+     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
+     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen."
+    ],
+    "alte_loesung": {
+     "index": 0
+    },
+    "live": {
+     "id": 16541,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "test",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "grund": "Würfelnetz mit 2 × 2-Block: auch „überlappen …“ stimmte. Blindlösung: Die Etappe „Netze von Prismen“ lehrt zwei Grundflächen plus Streifen; Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, und das Muster der Optionen war lernbar.",
+   "aenderung": "Neue Test-Aufgabe zur Karte: Netz eines Dreiecksprismas beurteilen (zwei gleiche Grundflächen, Streifen so lang wie der Umfang); vier gleich gebaute Optionen mit Begründung, genau eine stimmt.",
+   "thema": "messen.koerper_darstellung",
+   "einheit_thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "stufe": 2,
+   "antwortform": "auswahl",
+   "pool_alt": "test",
+   "pool_neu": "test",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": "Ja, denn es sind zwei Dreiecke und drei Rechtecke da.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Teile gezählt, nicht geprüft, ob der Streifen zur Grundfläche passt",
+     "index": 0
+    },
+    {
+     "antwort": "Nein, denn die Rechtecke müssten 5 cm hoch sein, nicht 10 cm.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Höhe des Prismas mit einer Dreiecksseite verwechselt; die Rechtecke sind so hoch wie das Prisma",
+     "index": 1
+    },
+    {
+     "antwort": "Nein, denn ein Prisma hat immer vier Rechtecke im Streifen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "an einen Quader gedacht: ein Dreiecksprisma hat drei Rechtecke im Streifen",
+     "index": 3
+    }
+   ],
+   "nachrechnung": [
+    [
+     "3 + 4 + 5",
+     12
+    ],
+    [
+     "3 + 4 + 6",
+     13
+    ]
+   ],
+   "weg": [
+    "würfel"
+   ],
+   "aufgabe": {
+    "l": "netz",
+    "t": "netz",
+    "p": "test",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Das Netz eines Prismas soll aus zwei Dreiecken mit den Seiten 3 cm, 4 cm und 5 cm und einem Streifen aus drei Rechtecken bestehen. Die Rechtecke sind 3 cm, 4 cm und 6 cm breit und je 10 cm hoch. Lässt sich daraus das Prisma falten?"
+    },
+    "a": [
+     "Ja, denn es sind zwei Dreiecke und drei Rechtecke da.",
+     "Nein, denn die Rechtecke müssten 5 cm hoch sein, nicht 10 cm.",
+     "Nein, denn der Streifen ist 13 cm lang, der Umfang 12 cm.",
+     "Nein, denn ein Prisma hat immer vier Rechtecke im Streifen."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Der Streifen muss genau einmal um die Grundfläche reichen, also so lang sein wie ihr Umfang: 3 + 4 + 5 = 12 cm. Die Rechtecke sind zusammen 3 + 4 + 6 = 13 cm breit; das 6-cm-Rechteck müsste 5 cm breit sein. Darum lässt sich das Prisma nicht falten."
+   },
+   "loesung_geaendert": "Neue Test-Aufgabe zur Karte der Etappe (Prisma statt Würfel); richtige Option auf Platz 2."
+  },
+  {
+   "kennung": "BB5-10",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:stochastik.grundbegriffe#66",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/stochastik.grundbegriffe.json",
+    "index_in_datei": 66,
+    "thema": "stochastik.grundbegriffe",
+    "einheit_thema": "stochastik.grundbegriffe",
+    "einheit_id": 31,
+    "lernkarte": "rel_haeufigkeit",
+    "pool": "sicherung",
+    "stufe": 2,
+    "alter_fragetext": "Ein Kronkorken wurde 200-mal geworfen und landete 74-mal auf dem Rücken. Wie groß ist die relative Häufigkeit für „Rücken“?",
+    "alte_frage_json": {
+     "text": "Ein Kronkorken wurde 200-mal geworfen und landete 74-mal auf dem Rücken. Wie groß ist die relative Häufigkeit für „Rücken“?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 0.37
+    },
+    "live": {
+     "id": 36807,
+     "einheit_id": 31,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "rel_haeufigkeit"
+    }
+   },
+   "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
+   "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe",
+   "lernkarte": "rel_haeufigkeit",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 37,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "als Prozentzahl statt als Dezimalzahl angegeben",
+     "c": "37"
+    },
+    {
+     "antwort": 0.63,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die andere Seite genommen: 126 : 200",
+     "c": "126 / 200"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "74 / 200",
+     "0.37"
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "rel_haeufigkeit",
+    "t": "rel_haeufigkeit",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kronkorken wurde 200-mal geworfen und landete 74-mal auf dem Rücken. Wie groß ist die relative Häufigkeit für „Rücken“? Gib sie als Dezimalzahl an."
+    },
+    "o": {
+     "wert": 0.37
+    },
+    "c": "74 / 200",
+    "w": "Gegeben: 200 Würfe, 74-mal Rücken. Gesucht: relative Häufigkeit. Ansatz: 74 : 200. Rechnung: 0,37. Antwort: Die relative Häufigkeit ist 0,37."
+   }
+  },
+  {
+   "kennung": "BB5-11",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:stochastik.grundbegriffe#77",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/stochastik.grundbegriffe.json",
+    "index_in_datei": 77,
+    "thema": "stochastik.grundbegriffe",
+    "einheit_thema": "stochastik.grundbegriffe",
+    "einheit_id": 31,
+    "lernkarte": "rel_haeufigkeit",
+    "pool": "uebung",
+    "stufe": 1,
+    "alter_fragetext": "Bei einer Verkehrszählung fuhren in einer Stunde 80 Fahrzeuge vorbei, 20 davon waren Lkw. Wie groß ist die relative Häufigkeit der Lkw?",
+    "alte_frage_json": {
+     "text": "Bei einer Verkehrszählung fuhren in einer Stunde 80 Fahrzeuge vorbei, 20 davon waren Lkw. Wie groß ist die relative Häufigkeit der Lkw?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 0.25
+    },
+    "live": {
+     "id": 36791,
+     "einheit_id": 31,
+     "stufe": 1,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "rel_haeufigkeit"
+    }
+   },
+   "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
+   "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe",
+   "lernkarte": "rel_haeufigkeit",
+   "stufe": 1,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 25,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "als Prozentzahl statt als Dezimalzahl angegeben",
+     "c": "25"
+    },
+    {
+     "antwort": 4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "umgekehrt geteilt: alle : günstige",
+     "c": "80 / 20"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "20 / 80",
+     "0.25"
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "rel_haeufigkeit",
+    "t": "rel_haeufigkeit",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Bei einer Verkehrszählung fuhren in einer Stunde 80 Fahrzeuge vorbei, 20 davon waren Lkw. Wie groß ist die relative Häufigkeit der Lkw? Gib sie als Dezimalzahl an."
+    },
+    "o": {
+     "wert": 0.25
+    },
+    "c": "20 / 80",
+    "w": "Gegeben: 80 Fahrzeuge, 20 Lkw. Gesucht: relative Häufigkeit. Ansatz: Anteil = absolute Häufigkeit : Anzahl. Rechnung: 20 : 80 = 0,25. Antwort: Die relative Häufigkeit der Lkw ist 0,25.",
+    "h": "Teile die Zahl der Lkw durch alle Fahrzeuge."
+   }
+  },
+  {
+   "kennung": "BB5-12",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:stochastik.grundbegriffe#116",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/stochastik.grundbegriffe.json",
+    "index_in_datei": 116,
+    "thema": "stochastik.grundbegriffe",
+    "einheit_thema": "stochastik.grundbegriffe_teil2",
+    "einheit_id": 309,
+    "lernkarte": "laplace",
+    "pool": "uebung",
+    "stufe": 1,
+    "alter_fragetext": "Bei einer Tombola gibt es 200 Lose, 40 davon gewinnen. Wie groß ist die Wahrscheinlichkeit, mit einem gekauften Los zu gewinnen?",
+    "alte_frage_json": {
+     "text": "Bei einer Tombola gibt es 200 Lose, 40 davon gewinnen. Wie groß ist die Wahrscheinlichkeit, mit einem gekauften Los zu gewinnen?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 0.2
+    },
+    "live": {
+     "id": 36808,
+     "einheit_id": 309,
+     "stufe": 1,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "laplace"
+    }
+   },
+   "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
+   "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe_teil2",
+   "lernkarte": "laplace",
+   "stufe": 1,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 20,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "als Prozentzahl statt als Dezimalzahl angegeben",
+     "c": "20"
+    },
+    {
+     "antwort": 5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "umgekehrt geteilt: alle : günstige",
+     "c": "200 / 40"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "40 / 200",
+     "0.2"
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "laplace",
+    "t": "laplace",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Bei einer Tombola gibt es 200 Lose, 40 davon gewinnen. Wie groß ist die Wahrscheinlichkeit, mit einem gekauften Los zu gewinnen? Gib sie als Dezimalzahl an."
+    },
+    "o": {
+     "wert": 0.2
+    },
+    "c": "40 / 200",
+    "w": "Gegeben: 200 Lose, 40 Gewinne. Gesucht: Gewinnwahrscheinlichkeit. Ansatz: P = günstige : alle. Rechnung: 40 : 200 = 0,2. Antwort: Sie beträgt 0,2.",
+    "h": "Wie viele Lose sind günstig, wie viele möglich?"
+   }
+  },
+  {
+   "kennung": "BB5-13",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:stochastik.grundbegriffe#147",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/stochastik.grundbegriffe.json",
+    "index_in_datei": 147,
+    "thema": "stochastik.grundbegriffe",
+    "einheit_thema": "stochastik.grundbegriffe_teil2",
+    "einheit_id": 309,
+    "lernkarte": "laplace_pruefen",
+    "pool": "sicherung",
+    "stufe": 2,
+    "alter_fragetext": "Auf dem Schulfest wird ein Rad mit 8 gleich großen Feldern gedreht, 2 Felder gewinnen. Wie groß ist die Gewinnwahrscheinlichkeit?",
+    "alte_frage_json": {
+     "text": "Auf dem Schulfest wird ein Rad mit 8 gleich großen Feldern gedreht, 2 Felder gewinnen. Wie groß ist die Gewinnwahrscheinlichkeit?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 0.25
+    },
+    "live": {
+     "id": 36782,
+     "einheit_id": 309,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "laplace_pruefen"
+    }
+   },
+   "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
+   "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe_teil2",
+   "lernkarte": "laplace_pruefen",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 25,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "als Prozentzahl statt als Dezimalzahl angegeben",
+     "c": "25"
+    },
+    {
+     "antwort": 4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "umgekehrt geteilt: alle : günstige",
+     "c": "8 / 2"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "2 / 8",
+     "0.25"
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "laplace_pruefen",
+    "t": "laplace_pruefen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Auf dem Schulfest wird ein Rad mit 8 gleich großen Feldern gedreht, 2 Felder gewinnen. Wie groß ist die Gewinnwahrscheinlichkeit? Gib sie als Dezimalzahl an."
+    },
+    "o": {
+     "wert": 0.25
+    },
+    "c": "2 / 8",
+    "w": "Gegeben: 8 gleiche Felder, 2 Gewinne. Gesucht: P(Gewinn). Ansatz: 2 : 8. Rechnung: 0,25. Antwort: Sie beträgt 0,25."
+   }
+  },
+  {
+   "kennung": "BB5-14",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:stochastik.grundbegriffe#161",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/stochastik.grundbegriffe.json",
+    "index_in_datei": 161,
+    "thema": "stochastik.grundbegriffe",
+    "einheit_thema": "stochastik.grundbegriffe_teil2",
+    "einheit_id": 309,
+    "lernkarte": "laplace_pruefen",
+    "pool": "uebung",
+    "stufe": 2,
+    "alter_fragetext": "Ein Glücksrad auf dem Schulfest hat ein Gewinnfeld mit 45° und ein Nietenfeld mit 315°. Wie groß ist die Gewinnwahrscheinlichkeit?",
+    "alte_frage_json": {
+     "text": "Ein Glücksrad auf dem Schulfest hat ein Gewinnfeld mit 45° und ein Nietenfeld mit 315°. Wie groß ist die Gewinnwahrscheinlichkeit?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 0.125
+    },
+    "live": {
+     "id": 36801,
+     "einheit_id": 309,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "laplace_pruefen"
+    }
+   },
+   "grund": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); 37 % o. Ä. wird als falsch gewertet. Die Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "aenderung": "Satz „Gib sie als Dezimalzahl an.“ in den Text (wie in den Schwesteraufgaben).",
+   "thema": "stochastik.grundbegriffe",
+   "einheit_thema": "stochastik.grundbegriffe_teil2",
+   "lernkarte": "laplace_pruefen",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 12.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "als Prozentzahl statt als Dezimalzahl angegeben",
+     "c": "12.5"
+    },
+    {
+     "antwort": 8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "umgekehrt geteilt: alle : günstige",
+     "c": "360 / 45"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "45 / 360",
+     "0.125"
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "laplace_pruefen",
+    "t": "laplace_pruefen",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Glücksrad auf dem Schulfest hat ein Gewinnfeld mit 45° und ein Nietenfeld mit 315°. Wie groß ist die Gewinnwahrscheinlichkeit? Gib sie als Dezimalzahl an."
+    },
+    "o": {
+     "wert": 0.125
+    },
+    "c": "45 / 360",
+    "w": "Gegeben: Gewinnfeld 45° von 360°. Gesucht: P(Gewinn). Ansatz: Anteil des Winkels am Vollkreis. Rechnung: 45 : 360 = 0,125. Antwort: Die Gewinnwahrscheinlichkeit ist 0,125.",
+    "h": "Welcher Teil des ganzen Kreises ist das Gewinnfeld?"
+   }
+  },
+  {
+   "kennung": "BB5-15",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "T:groessen.einheiten#308",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/groessen.einheiten.json",
+    "index_in_datei": 308,
+    "thema": "groessen.einheiten",
+    "einheit_thema": "groessen.einheiten",
+    "einheit_id": 50,
+    "lernkarte": "verstehen",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Ein Kind sagt: „Bis zum Kino sind es 2,5 km, das ist ein Fußweg von etwa einer halben Stunde.“ Wie viele Meter geht man dann etwa pro Minute?",
+    "alte_frage_json": {
+     "text": "Ein Kind sagt: „Bis zum Kino sind es 2,5 km, das ist ein Fußweg von etwa einer halben Stunde.“ Wie viele Meter geht man dann etwa pro Minute?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 83,
+     "toleranz": 1
+    },
+    "live": {
+     "id": 33870,
+     "einheit_id": 50,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "verstehen"
+    }
+   },
+   "grund": "„etwa eine halbe Stunde“, „etwa pro Minute“, aber Toleranz 1 (82–84): ein Kind mit gerundetem 80 oder 85 bekommt „falsch“.",
+   "aenderung": "Toleranz 5 (78–88); Satz „Gib eine ganze Zahl an.“ (die neue Fassung braucht einen anderen Text, siehe README); der Lösungsweg nennt den Bereich.",
+   "thema": "groessen.einheiten",
+   "einheit_thema": "groessen.einheiten",
+   "lernkarte": "verstehen",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 250 m statt 2 500 m gerechnet: 250 : 30 ≈ 8",
+     "c": "8"
+    },
+    {
+     "antwort": 42,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 60 statt 30 Minuten gerechnet: 2 500 : 60 ≈ 42",
+     "c": "42"
+    },
+    {
+     "antwort": 0.08,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "in km gerechnet: 2,5 : 30 ≈ 0,08",
+     "c": "0.08"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "2500 / 30",
+     "250/3"
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kind sagt: „Bis zum Kino sind es 2,5 km, das ist ein Fußweg von etwa einer halben Stunde.“ Wie viele Meter geht man dann etwa pro Minute? Gib eine ganze Zahl an."
+    },
+    "o": {
+     "wert": 83,
+     "toleranz": 5
+    },
+    "c": "round(2500 / 30)",
+    "w": "2,5 km = 2 500 m in etwa 30 min: 2 500 : 30 ≈ 83 m pro Minute – das passt zu einem zügigen Fußgänger. Weil die Zeit nur „etwa“ stimmt, zählen Antworten von 78 bis 88.",
+    "h": "Rechne in m und min."
+   },
+   "loesung_geaendert": "Toleranz 1 -> 5 (Angaben sind „etwa“); Wert 83 bleibt."
+  },
+  {
+   "kennung": "BB5-16",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "T:messen.kreisberechnung#8",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 8,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "umfang",
+    "pool": "uebung",
+    "stufe": 2,
+    "alter_fragetext": "Ein runder Esstisch hat den Radius 59 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein runder Esstisch hat den Radius 59 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 370.7,
+     "einheit": "cm",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16806,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "umfang"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 370,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (370,7) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 185.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "π · r gerechnet statt 2 · π · r",
+     "c": "185.4"
+    },
+    {
+     "antwort": 10935.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Fläche π · r² statt des Umfangs berechnet",
+     "c": "10935.9"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "370.7",
+     370.7
+    ]
+   ],
+   "weg": [
+    "π-Taste und runde"
+   ],
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "uebung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein runder Esstisch hat den Radius 59 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 370.7,
+     "einheit": "cm",
+     "toleranz": 0.2
+    },
+    "c": "round(2 * 3.141592653589793 * 59, 1)",
+    "w": "u = 2 · π · 59 ≈ 370,7 cm. Mit π ≈ 3,14 gerechnet: ≈ 370,5; auch das zählt als richtig.",
+    "h": "Runde erst am Ende.",
+    "g": "einkleidung"
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.2: mit π ≈ 3,14 ergibt sich 370,5; Wert 370,7 bleibt.",
+   "pi": {
+    "ausdruck": "2*PI*59",
+    "stellen": 1,
+    "fehl": [
+     "PI*59",
+     "PI*59**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-17",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "T:messen.kreisberechnung#14",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 14,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "umfang",
+    "pool": "test",
+    "stufe": 2,
+    "alter_fragetext": "Ein runder Esstisch hat den Radius 70,5 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein runder Esstisch hat den Radius 70,5 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 443,
+     "einheit": "cm",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16680,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "test",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "umfang"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 442,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (443,0) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "test",
+   "pool_neu": "test",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 221.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "π · r gerechnet statt 2 · π · r",
+     "c": "221.5"
+    },
+    {
+     "antwort": 15614.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Fläche π · r² statt des Umfangs berechnet",
+     "c": "15614.5"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "443",
+     443
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "test",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein runder Esstisch hat den Radius 70,5 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 443,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(2 * 3.141592653589793 * (141/2), 1)",
+    "w": "u = 2 · π · 70,5 ≈ 443,0 cm. Mit π ≈ 3,14 gerechnet: ≈ 442,7; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 442,7; Wert 443,0 bleibt.",
+   "pi": {
+    "ausdruck": "2*PI*70.5",
+    "stellen": 1,
+    "fehl": [
+     "PI*70.5",
+     "PI*70.5**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-18",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "Geschwister von #8",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 18,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "umfang",
+    "pool": "sicherung",
+    "stufe": 2,
+    "alter_fragetext": "Ein runder Esstisch hat den Radius 74 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein runder Esstisch hat den Radius 74 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 465,
+     "einheit": "cm",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16764,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "umfang"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 464,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (465,0) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 232.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "π · r gerechnet statt 2 · π · r",
+     "c": "232.5"
+    },
+    {
+     "antwort": 17203.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Fläche π · r² statt des Umfangs berechnet",
+     "c": "17203.4"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "465",
+     465
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein runder Esstisch hat den Radius 74 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 465,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(2 * 3.141592653589793 * 74, 1)",
+    "w": "u = 2 · π · 74 ≈ 465,0 cm. Mit π ≈ 3,14 gerechnet: ≈ 464,7; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 464,7; Wert 465,0 bleibt.",
+   "pi": {
+    "ausdruck": "2*PI*74",
+    "stellen": 1,
+    "fehl": [
+     "PI*74",
+     "PI*74**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-19",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "T:messen.kreisberechnung#33",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 33,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "flaeche",
+    "pool": "uebung",
+    "stufe": 1,
+    "alter_fragetext": "Ein Kreis hat den Durchmesser 30 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Kreis hat den Durchmesser 30 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 706.9,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16690,
+     "einheit_id": 29,
+     "stufe": 1,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "flaeche"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 außerhalb der Toleranz; dazu (Blindlösung) gleich dem Beispiel der Erklärung (d = 30 cm, 706,9 cm²) – abschreibbar.",
+   "aenderung": "Durchmesser 26 cm statt 30 cm (neue Lösung 530,9 cm²); π-Satz, Toleranz und Fehlbilder neu.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "stufe": 1,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 2123.7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Durchmesser statt des Radius quadriert: π · d²",
+     "c": "2123.7"
+    },
+    {
+     "antwort": 81.7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang π · d statt der Fläche berechnet",
+     "c": "81.7"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "530.9",
+     530.9
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "uebung",
+    "s": 1,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreis hat den Durchmesser 26 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 530.9,
+     "einheit": "cm²",
+     "toleranz": 0.3
+    },
+    "c": "round(3.141592653589793 * 13  **  2, 1)",
+    "w": "r = 26 : 2 = 13 cm. A = π · 13² ≈ 530,9 cm². Mit π ≈ 3,14 gerechnet: ≈ 530,7; auch das zählt als richtig.",
+    "h": "Zuerst den Radius bestimmen.",
+    "g": "direkt"
+   },
+   "loesung_geaendert": "Neue Zahlen, neue Lösung 530,9; Toleranz 0.3 (π und 3,14).",
+   "pi": {
+    "ausdruck": "PI*13**2",
+    "stellen": 1,
+    "fehl": [
+     "PI*26**2",
+     "PI*26"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-20",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "Geschwister von #33",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 46,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "flaeche",
+    "pool": "korrektur",
+    "stufe": 2,
+    "alter_fragetext": "Ein Kreis hat den Durchmesser 42 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Kreis hat den Durchmesser 42 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 1385.4,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16684,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "flaeche"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 1384,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (1385,4) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,7 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "korrektur",
+   "pool_neu": "korrektur",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 5541.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Durchmesser statt des Radius quadriert: π · d²",
+     "c": "5541.8"
+    },
+    {
+     "antwort": 131.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang π · d statt der Fläche berechnet",
+     "c": "131.9"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "1385.4",
+     1385.4
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreis hat den Durchmesser 42 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 1385.4,
+     "einheit": "cm²",
+     "toleranz": 0.7
+    },
+    "c": "round(3.141592653589793 * (42 / 2) ** 2, 1)",
+    "w": "r = 42 : 2 = 21 cm. A = π · 21² ≈ 1385,4 cm². Mit π ≈ 3,14 gerechnet: ≈ 1384,7; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.7: mit π ≈ 3,14 ergibt sich 1384,7; Wert 1385,4 bleibt.",
+   "pi": {
+    "ausdruck": "PI*21**2",
+    "stellen": 1,
+    "fehl": [
+     "PI*42**2",
+     "PI*42"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-21",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "Geschwister von #33",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 47,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "flaeche",
+    "pool": "korrektur",
+    "stufe": 2,
+    "alter_fragetext": "Ein Kreis hat den Durchmesser 56 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Kreis hat den Durchmesser 56 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 2463,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16685,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "flaeche"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 2461,8 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (2463,0) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 1,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "korrektur",
+   "pool_neu": "korrektur",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 9852.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Durchmesser statt des Radius quadriert: π · d²",
+     "c": "9852.0"
+    },
+    {
+     "antwort": 175.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang π · d statt der Fläche berechnet",
+     "c": "175.9"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "2463",
+     2463
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreis hat den Durchmesser 56 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 2463,
+     "einheit": "cm²",
+     "toleranz": 1.3
+    },
+    "c": "round(3.141592653589793 * (56 / 2) ** 2, 1)",
+    "w": "r = 56 : 2 = 28 cm. A = π · 28² ≈ 2463,0 cm². Mit π ≈ 3,14 gerechnet: ≈ 2461,8; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 1.3: mit π ≈ 3,14 ergibt sich 2461,8; Wert 2463,0 bleibt.",
+   "pi": {
+    "ausdruck": "PI*28**2",
+    "stellen": 1,
+    "fehl": [
+     "PI*56**2",
+     "PI*56"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-23",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "Geschwister von #33/#45",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 41,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "flaeche",
+    "pool": "uebung",
+    "stufe": 1,
+    "alter_fragetext": "Berechne den Flächeninhalt eines Kreises mit r = 17 cm. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Berechne den Flächeninhalt eines Kreises mit r = 17 cm. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 907.9,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 4721,
+     "einheit_id": 29,
+     "stufe": 1,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "flaeche"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 907,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (907,9) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,5 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "stufe": 1,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 106.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang 2 · π · r statt der Fläche berechnet",
+     "c": "106.8"
+    },
+    {
+     "antwort": 3631.7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit dem Durchmesser statt dem Radius gerechnet: π · d²",
+     "c": "3631.7"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "907.9",
+     907.9
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "uebung",
+    "s": 1,
+    "y": "zahl",
+    "f": {
+     "text": "Berechne den Flächeninhalt eines Kreises mit r = 17 cm. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 907.9,
+     "einheit": "cm²",
+     "toleranz": 0.5
+    },
+    "c": "round(3.141592653589793 * 17 ** 2, 1)",
+    "w": "A = π · 17² = π · 289 ≈ 907,9 cm². Mit π ≈ 3,14 gerechnet: ≈ 907,5; auch das zählt als richtig.",
+    "h": "Erst r² berechnen, dann mal π.",
+    "g": "direkt"
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.5: mit π ≈ 3,14 ergibt sich 907,5; Wert 907,9 bleibt.",
+   "pi": {
+    "ausdruck": "PI*17**2",
+    "stellen": 1,
+    "fehl": [
+     "2*PI*17",
+     "PI*34**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-24",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "T:messen.kreisberechnung#45",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 45,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "flaeche",
+    "pool": "test",
+    "stufe": 2,
+    "alter_fragetext": "Berechne den Flächeninhalt eines Kreises mit r = 12,7 cm. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Berechne den Flächeninhalt eines Kreises mit r = 12,7 cm. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 506.7,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16736,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "test",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "flaeche"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 506,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (506,7) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "test",
+   "pool_neu": "test",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 79.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang 2 · π · r statt der Fläche berechnet",
+     "c": "79.8"
+    },
+    {
+     "antwort": 2026.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit dem Durchmesser statt dem Radius gerechnet: π · d²",
+     "c": "2026.8"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "506.7",
+     506.7
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "test",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Berechne den Flächeninhalt eines Kreises mit r = 12,7 cm. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 506.7,
+     "einheit": "cm²",
+     "toleranz": 0.3
+    },
+    "c": "round(3.141592653589793 * (127/10) ** 2, 1)",
+    "w": "A = π · 12,7² = π · 161,29 ≈ 506,7 cm². Mit π ≈ 3,14 gerechnet: ≈ 506,5; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 506,5; Wert 506,7 bleibt.",
+   "pi": {
+    "ausdruck": "PI*12.7**2",
+    "stellen": 1,
+    "fehl": [
+     "2*PI*12.7",
+     "PI*25.4**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-25",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "Geschwister von #33/#45",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 50,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "flaeche",
+    "pool": "sicherung",
+    "stufe": 2,
+    "alter_fragetext": "Berechne den Flächeninhalt eines Kreises mit r = 26 cm. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Berechne den Flächeninhalt eines Kreises mit r = 26 cm. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 2123.7,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 4617,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "flaeche"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 2122,6 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (2123,7) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 1,1 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 163.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang 2 · π · r statt der Fläche berechnet",
+     "c": "163.4"
+    },
+    {
+     "antwort": 8494.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit dem Durchmesser statt dem Radius gerechnet: π · d²",
+     "c": "8494.9"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "2123.7",
+     2123.7
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Berechne den Flächeninhalt eines Kreises mit r = 26 cm. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 2123.7,
+     "einheit": "cm²",
+     "toleranz": 1.1
+    },
+    "c": "round(3.141592653589793 * 26 ** 2, 1)",
+    "w": "A = π · 26² = π · 676 ≈ 2123,7 cm². Mit π ≈ 3,14 gerechnet: ≈ 2122,6; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 1.1: mit π ≈ 3,14 ergibt sich 2122,6; Wert 2123,7 bleibt.",
+   "pi": {
+    "ausdruck": "PI*26**2",
+    "stellen": 1,
+    "fehl": [
+     "2*PI*26",
+     "PI*52**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-28",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "π-Prüfung (rechnerisch)",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 172,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "sektor",
+    "pool": "korrektur",
+    "stufe": 2,
+    "alter_fragetext": "Ein Kreisausschnitt hat r = 11 cm und α = 300°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Kreisausschnitt hat r = 11 cm und α = 300°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 316.8,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16759,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "sektor"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 316,6 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (316,8) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "korrektur",
+   "pool_neu": "korrektur",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 380.1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Anteil vergessen: die ganze Kreisfläche π · r²",
+     "c": "380.1"
+    },
+    {
+     "antwort": 57.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Anteil vom Umfang statt von der Fläche genommen",
+     "c": "57.6"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "316.8",
+     316.8
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreisausschnitt hat r = 11 cm und α = 300°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 316.8,
+     "einheit": "cm²",
+     "toleranz": 0.2
+    },
+    "c": "round(300 / 360 * 3.141592653589793 * 11 ** 2, 1)",
+    "w": "A = 300/360 · π · 11² ≈ 316,8 cm². Mit π ≈ 3,14 gerechnet: ≈ 316,6; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.2: mit π ≈ 3,14 ergibt sich 316,6; Wert 316,8 bleibt.",
+   "pi": {
+    "ausdruck": "300/360*PI*11**2",
+    "stellen": 1,
+    "fehl": [
+     "PI*11**2",
+     "300/360*2*PI*11"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-29",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "π-Prüfung (rechnerisch)",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 178,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "sektor",
+    "pool": "sicherung",
+    "stufe": 2,
+    "alter_fragetext": "Ein Kreisausschnitt hat r = 14 cm und α = 180°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Kreisausschnitt hat r = 14 cm und α = 180°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 307.9,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16665,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "sektor"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 307,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (307,9) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 615.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Anteil vergessen: die ganze Kreisfläche π · r²",
+     "c": "615.8"
+    },
+    {
+     "antwort": 44.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Anteil vom Umfang statt von der Fläche genommen",
+     "c": "44.0"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "307.9",
+     307.9
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreisausschnitt hat r = 14 cm und α = 180°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 307.9,
+     "einheit": "cm²",
+     "toleranz": 0.2
+    },
+    "c": "round(180 / 360 * 3.141592653589793 * 14 ** 2, 1)",
+    "w": "A = 180/360 · π · 14² ≈ 307,9 cm². Mit π ≈ 3,14 gerechnet: ≈ 307,7; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.2: mit π ≈ 3,14 ergibt sich 307,7; Wert 307,9 bleibt.",
+   "pi": {
+    "ausdruck": "180/360*PI*14**2",
+    "stellen": 1,
+    "fehl": [
+     "PI*14**2",
+     "180/360*2*PI*14"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-30",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "T:messen.kreisberechnung#165",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 165,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "sektor",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Ein Scheibenwischer ist 55 cm lang und überstreicht 120°. Die inneren 12 cm wischen nicht. Wie groß ist die gewischte Fläche? Runde auf ganze cm².",
+    "alte_frage_json": {
+     "text": "Ein Scheibenwischer ist 55 cm lang und überstreicht 120°. Die inneren 12 cm wischen nicht. Wie groß ist die gewischte Fläche? Runde auf ganze cm²."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 3017,
+     "einheit": "cm²",
+     "toleranz": 1
+    },
+    "live": {
+     "id": 16719,
+     "einheit_id": 29,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "sektor"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 außerhalb der Toleranz; Tipp nannte den Kreisring (Folge-Etappe) und den Ansatz; dazu (Blindlösung) zweite Lesart beim Radius (55 cm ab der inneren Grenze, also 67 cm).",
+   "aenderung": "Text: Länge vom Drehpunkt bis zur Spitze (55 cm), Wischblatt ab 12 cm – Weg „großer minus kleiner Ausschnitt“ mit dem Stoff der Etappe; π-Satz, Toleranz 2; Tipp als Frage ohne Formel.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "sektor",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 3168,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den kleinen Ausschnitt (12 cm) nicht abgezogen",
+     "c": "3168"
+    },
+    {
+     "antwort": 1936,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mit 55 − 12 = 43 cm als Radius gerechnet",
+     "c": "1936"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "3017",
+     3017
+    ]
+   ],
+   "weg": [
+    "π-Taste und runde"
+   ],
+   "aufgabe": {
+    "l": "sektor",
+    "t": "sektor",
+    "p": "uebung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Scheibenwischer dreht sich um 120°. Vom Drehpunkt bis zur Spitze ist er 55 cm lang. Das Wischblatt beginnt erst 12 cm vom Drehpunkt entfernt, nur das Wischblatt wischt. Wie groß ist die gewischte Fläche? Runde auf ganze cm². Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 3017,
+     "einheit": "cm²",
+     "toleranz": 2
+    },
+    "c": "round(120 / 360 * 3.141592653589793 * (55 ** 2 - 12 ** 2), 0)",
+    "w": "Großer Ausschnitt bis zur Spitze: 120/360 · π · 55². Davon der kleine Ausschnitt bis zum Beginn des Wischblatts abziehen: 120/360 · π · 12². Gewischt: 120/360 · π · (55² − 12²) = 120/360 · π · 2881 ≈ 3017 cm². Mit π ≈ 3,14 gerechnet: ≈ 3015; auch das zählt als richtig.",
+    "h": "Welcher Ausschnitt wird nicht gewischt?",
+    "g": "transfer"
+   },
+   "loesung_geaendert": "Toleranz 1 -> 2: mit π ≈ 3,14 ergibt sich 3015; Wert 3017 bleibt.",
+   "pi": {
+    "ausdruck": "120/360*PI*(55**2-12**2)",
+    "stellen": 0,
+    "fehl": [
+     "120/360*PI*55**2",
+     "120/360*PI*(55-12)**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-33",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "Geschwister von #200",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 207,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "zusammengesetzt",
+    "pool": "uebung",
+    "stufe": 1,
+    "alter_fragetext": "Ein Kreisring hat den Außenradius 13 cm und den Innenradius 5 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Kreisring hat den Außenradius 13 cm und den Innenradius 5 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "_P": [
+        13,
+        0
+       ],
+       "_Q": [
+        0,
+        5
+       ]
+      },
+      "linien": [
+       [
+        "M",
+        "_P",
+        "R = 13 cm"
+       ],
+       [
+        "M",
+        "_Q",
+        "r = 5 cm"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 13
+       },
+       {
+        "m": "M",
+        "r": 5
+       }
+      ]
+     }
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 452.4,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16792,
+     "einheit_id": 29,
+     "stufe": 1,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 452,2 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (452,4) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "stufe": 1,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 201.1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "(R − r)² statt R² − r² gerechnet",
+     "c": "201.1"
+    },
+    {
+     "antwort": 530.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den inneren Kreis nicht abgezogen",
+     "c": "530.9"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "452.4",
+     452.4
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "uebung",
+    "s": 1,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreisring hat den Außenradius 13 cm und den Innenradius 5 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "_P": [
+        13,
+        0
+       ],
+       "_Q": [
+        0,
+        5
+       ]
+      },
+      "linien": [
+       [
+        "M",
+        "_P",
+        "R = 13 cm"
+       ],
+       [
+        "M",
+        "_Q",
+        "r = 5 cm"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 13
+       },
+       {
+        "m": "M",
+        "r": 5
+       }
+      ]
+     }
+    },
+    "o": {
+     "wert": 452.4,
+     "einheit": "cm²",
+     "toleranz": 0.3
+    },
+    "c": "round(3.141592653589793 * (13 ** 2 - 5 ** 2), 1)",
+    "w": "A = π · (13² − 5²) = π · 144 ≈ 452,4 cm². Mit π ≈ 3,14 gerechnet: ≈ 452,2; auch das zählt als richtig.",
+    "h": "Großer Kreis minus kleiner Kreis.",
+    "g": "direkt"
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 452,2; Wert 452,4 bleibt.",
+   "pi": {
+    "ausdruck": "PI*(13**2-5**2)",
+    "stellen": 1,
+    "fehl": [
+     "PI*(13-5)**2",
+     "PI*13**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-35",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "Geschwister von #200",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 211,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "zusammengesetzt",
+    "pool": "uebung",
+    "stufe": 1,
+    "alter_fragetext": "Ein Kreisring hat den Außenradius 14 cm und den Innenradius 2 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Kreisring hat den Außenradius 14 cm und den Innenradius 2 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "_P": [
+        14,
+        0
+       ],
+       "_Q": [
+        0,
+        2
+       ]
+      },
+      "linien": [
+       [
+        "M",
+        "_P",
+        "R = 14 cm"
+       ],
+       [
+        "M",
+        "_Q",
+        "r = 2 cm"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 14
+       },
+       {
+        "m": "M",
+        "r": 2
+       }
+      ]
+     }
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 603.2,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16786,
+     "einheit_id": 29,
+     "stufe": 1,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 602,9 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (603,2) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,4 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "stufe": 1,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 452.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "(R − r)² statt R² − r² gerechnet",
+     "c": "452.4"
+    },
+    {
+     "antwort": 615.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den inneren Kreis nicht abgezogen",
+     "c": "615.8"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "603.2",
+     603.2
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "uebung",
+    "s": 1,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreisring hat den Außenradius 14 cm und den Innenradius 2 cm. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "_P": [
+        14,
+        0
+       ],
+       "_Q": [
+        0,
+        2
+       ]
+      },
+      "linien": [
+       [
+        "M",
+        "_P",
+        "R = 14 cm"
+       ],
+       [
+        "M",
+        "_Q",
+        "r = 2 cm"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 14
+       },
+       {
+        "m": "M",
+        "r": 2
+       }
+      ]
+     }
+    },
+    "o": {
+     "wert": 603.2,
+     "einheit": "cm²",
+     "toleranz": 0.4
+    },
+    "c": "round(3.141592653589793 * (14 ** 2 - 2 ** 2), 1)",
+    "w": "A = π · (14² − 2²) = π · 192 ≈ 603,2 cm². Mit π ≈ 3,14 gerechnet: ≈ 602,9; auch das zählt als richtig.",
+    "h": "Großer Kreis minus kleiner Kreis.",
+    "g": "direkt"
+   },
+   "loesung_geaendert": "Toleranz 0.1 -> 0.4: mit π ≈ 3,14 ergibt sich 602,9; Wert 603,2 bleibt.",
+   "pi": {
+    "ausdruck": "PI*(14**2-2**2)",
+    "stellen": 1,
+    "fehl": [
+     "PI*(14-2)**2",
+     "PI*14**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-36",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "T:messen.kreisberechnung#225",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 225,
+    "thema": "messen.kreisberechnung",
+    "einheit_thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "zusammengesetzt",
+    "pool": "sicherung",
+    "stufe": 2,
+    "alter_fragetext": "Ein Stadionrasen besteht aus einem Rechteck (100 m × 64 m) und zwei Halbkreisen an den 64-m-Seiten. Wie groß ist die Rasenfläche? Runde auf ganze m².",
+    "alte_frage_json": {
+     "text": "Ein Stadionrasen besteht aus einem Rechteck (100 m × 64 m) und zwei Halbkreisen an den 64-m-Seiten. Wie groß ist die Rasenfläche? Runde auf ganze m²."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 9617,
+     "einheit": "m²",
+     "toleranz": 1
+    },
+    "live": {
+     "id": 36700,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 9615 heraus, die Toleranz 1 lässt nur das Ergebnis mit exaktem π (9617) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.kreisberechnung",
+   "einheit_thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 8008,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur einen Halbkreis gezählt",
+     "c": "8008"
+    },
+    {
+     "antwort": 19268,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Breite 64 m als Radius genommen",
+     "c": "19268"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "9617",
+     9617
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Stadionrasen besteht aus einem Rechteck (100 m × 64 m) und zwei Halbkreisen an den 64-m-Seiten. Wie groß ist die Rasenfläche? Runde auf ganze m². Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 9617,
+     "einheit": "m²",
+     "toleranz": 2
+    },
+    "c": "round(100 * 64 + 3.141592653589793 * 32**2)",
+    "w": "Gegeben: Rechteck 100 m × 64 m, zwei Halbkreise mit r = 32 m. Gesucht: Rasenfläche. Ansatz: Rechteck + ganzer Kreis. Rechnung: 6 400 + π · 1 024 ≈ 6 400 + 3 217 = 9 617 m². Antwort: Der Rasen hat etwa 9 617 m². Mit π ≈ 3,14 gerechnet: ≈ 9615; auch das zählt als richtig."
+   },
+   "loesung_geaendert": "Toleranz 1 -> 2: mit π ≈ 3,14 ergibt sich 9615; Wert 9617 bleibt.",
+   "pi": {
+    "ausdruck": "100*64+PI*32**2",
+    "stellen": 0,
+    "fehl": [
+     "100*64+PI*32**2/2",
+     "100*64+PI*64**2"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-37",
+   "gruppe": "toleranz",
+   "art": "toleranz",
+   "quelle": "T:messen.prisma_zylinder#181",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.prisma_zylinder.json",
+    "index_in_datei": 181,
+    "thema": "messen.prisma_zylinder",
+    "einheit_thema": "messen.prisma_zylinder",
+    "einheit_id": 94,
+    "lernkarte": "zylinder_oberflaeche",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Ein Rohr ist 2 m lang, innen hat es 4 cm, außen 5 cm Radius. Wie viel cm³ Material hat es? Runde auf ganze cm³.",
+    "alte_frage_json": {
+     "text": "Ein Rohr ist 2 m lang, innen hat es 4 cm, außen 5 cm Radius. Wie viel cm³ Material hat es? Runde auf ganze cm³."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 5655,
+     "einheit": "cm³",
+     "toleranz": 1
+    },
+    "live": {
+     "id": 36745,
+     "einheit_id": 94,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zylinder_oberflaeche"
+    }
+   },
+   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 5652 heraus, die Toleranz 1 lässt nur das Ergebnis mit exaktem π (5655) gelten; der Text nennt nicht, womit gerechnet wird.",
+   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 3 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "thema": "messen.prisma_zylinder",
+   "einheit_thema": "messen.prisma_zylinder",
+   "lernkarte": "zylinder_oberflaeche",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 628,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "(R − r)² statt R² − r² gerechnet",
+     "c": "628"
+    },
+    {
+     "antwort": 15708,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das innere Loch nicht abgezogen",
+     "c": "15708"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "5655",
+     5655
+    ]
+   ],
+   "weg": [],
+   "aufgabe": {
+    "l": "zylinder_oberflaeche",
+    "t": "zylinder_oberflaeche",
+    "p": "uebung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Rohr ist 2 m lang, innen hat es 4 cm, außen 5 cm Radius. Wie viel cm³ Material hat es? Runde auf ganze cm³. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 5655,
+     "einheit": "cm³",
+     "toleranz": 3
+    },
+    "c": "round(3.14159265 * (25 - 16) * 200)",
+    "w": "Querschnitt ist ein Kreisring: π · (25 − 16) = 9π cm². Mal 200 cm Länge: 1 800π ≈ 5 655 cm³. Mit π ≈ 3,14 gerechnet: ≈ 5652; auch das zählt als richtig.",
+    "h": "Welche Form hat der Querschnitt?"
+   },
+   "loesung_geaendert": "Toleranz 1 -> 3: mit π ≈ 3,14 ergibt sich 5652; Wert 5655 bleibt.",
+   "pi": {
+    "ausdruck": "PI*(25-16)*200",
+    "stellen": 0,
+    "fehl": [
+     "PI*(5-4)**2*200",
+     "PI*25*200"
+    ]
+   }
+  },
+  {
+   "kennung": "BB5-38",
+   "gruppe": "tipp",
+   "art": "tipp",
+   "quelle": "T:groessen.proportional#18",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/groessen.proportional.json",
+    "index_in_datei": 18,
+    "thema": "groessen.proportional",
+    "einheit_thema": "groessen.proportional_teil2",
+    "einheit_id": 304,
+    "lernkarte": "erkennen",
+    "pool": "uebung",
+    "stufe": 2,
+    "alter_fragetext": "Eine Packung enthält 16 Kekse. Ist „Anzahl Packungen → Anzahl Kekse“ proportional, und was gilt für 3 Packungen?",
+    "alte_frage_json": {
+     "text": "Eine Packung enthält 16 Kekse. Ist „Anzahl Packungen → Anzahl Kekse“ proportional, und was gilt für 3 Packungen?"
+    },
+    "alte_antworten": [
+     "Ja; 3 Packungen: 19 Kekse",
+     "Ja; 3 Packungen: 48 Kekse",
+     "Nein, das kann man nicht wissen"
+    ],
+    "alte_loesung": {
+     "index": 1
+    },
+    "live": {
+     "id": 11921,
+     "einheit_id": 304,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "begriff"
+    }
+   },
+   "grund": "Der Tipp fragt nach Kosten und einem festen Betrag; die Aufgabe handelt von Keksen je Packung.",
+   "aenderung": "Tipp auf Packungen und Kekse bezogen; Text minimal: „Jede Packung“ statt „Eine Packung“.",
+   "thema": "groessen.proportional",
+   "einheit_thema": "groessen.proportional_teil2",
+   "lernkarte": "erkennen",
+   "stufe": 2,
+   "antwortform": "auswahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": "Ja; 3 Packungen: 19 Kekse",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "16 + 3 gerechnet statt 3 · 16",
+     "index": 0
+    },
+    {
+     "antwort": "Nein, das kann man nicht wissen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht erkannt, dass jede Packung gleich viele Kekse bringt",
+     "index": 2
+    }
+   ],
+   "nachrechnung": [
+    [
+     "3 * 16",
+     48
+    ]
+   ],
+   "weg": [
+    "was kostet nichts"
+   ],
+   "aufgabe": {
+    "l": "erkennen",
+    "t": "begriff",
+    "p": "uebung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Jede Packung enthält 16 Kekse. Ist „Anzahl Packungen → Anzahl Kekse“ proportional, und was gilt für 3 Packungen?"
+    },
+    "a": [
+     "Ja; 3 Packungen: 19 Kekse",
+     "Ja; 3 Packungen: 48 Kekse",
+     "Nein, das kann man nicht wissen"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Jedes Stück bringt gleich viel, und 0 Stück ergeben 0: proportional. 3 · 16 = 48 Kekse.",
+    "h": "Frag dich: Wie viele Kekse sind in 0 Packungen? Kommt mit jeder Packung gleich viel dazu?",
+    "g": "umkehr"
+   }
+  },
+  {
+   "kennung": "BB5-39",
+   "gruppe": "tipp",
+   "art": "tipp",
+   "quelle": "T:groessen.proportional#219",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/groessen.proportional.json",
+    "index_in_datei": 219,
+    "thema": "groessen.proportional",
+    "einheit_thema": "groessen.proportional",
+    "einheit_id": 67,
+    "lernkarte": "geschickt",
+    "pool": "bonus",
+    "stufe": 3,
+    "alter_fragetext": "Für 18 Stück zahlt man 27 €, für 30 Stück 45 €. Was kosten 42 Stück? Es geht ohne den Preis für 1 Stück.",
+    "alte_frage_json": {
+     "text": "Für 18 Stück zahlt man 27 €, für 30 Stück 45 €. Was kosten 42 Stück? Es geht ohne den Preis für 1 Stück."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 63,
+     "einheit": "€"
+    },
+    "live": {
+     "id": 33926,
+     "einheit_id": 67,
+     "stufe": 3,
+     "pool": "bonus",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "dreisatz"
+    }
+   },
+   "grund": "Der Tipp „42 aus 30 und 18 zusammensetzen“ führt in die Irre (30 + 18 = 48); der Weg geht über 30 + 12.",
+   "aenderung": "Tipp: „Wie viele Stück mehr sind 30 als 18 – und wie viel kosten sie mehr?“; Text minimal: „Rechne ohne …“.",
+   "thema": "groessen.proportional",
+   "einheit_thema": "groessen.proportional",
+   "lernkarte": "geschickt",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "bonus",
+   "pool_neu": "bonus",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 72,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Preise für 30 und 18 Stück addiert, obwohl 30 + 18 = 48 ist",
+     "c": "45 + 27"
+    },
+    {
+     "antwort": 18,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Unterschied 45 € − 27 € angegeben",
+     "c": "45 - 27"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "45 + (45 - 27)",
+     63
+    ],
+    [
+     "42 * 27 / 18",
+     63
+    ]
+   ],
+   "weg": [
+    "aus 30 und 18"
+   ],
+   "aufgabe": {
+    "l": "geschickt",
+    "t": "dreisatz",
+    "p": "bonus",
+    "s": 3,
+    "g": "knobel",
+    "y": "zahl",
+    "f": {
+     "text": "Für 18 Stück zahlt man 27 €, für 30 Stück 45 €. Was kosten 42 Stück? Rechne ohne den Preis für 1 Stück."
+    },
+    "o": {
+     "wert": 63,
+     "einheit": "€"
+    },
+    "c": "45 + (45 - 27)",
+    "w": "12 Stück kosten den Unterschied 45 € − 27 € = 18 €. 42 = 30 + 12, also 45 € + 18 € = 63 €.",
+    "h": "Wie viele Stück mehr sind 30 als 18 – und wie viel kosten sie mehr?"
+   }
+  },
+  {
+   "kennung": "BB5-40",
+   "gruppe": "tipp",
+   "art": "tipp",
+   "quelle": "T:gleichungen.formeln#82",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.formeln.json",
+    "index_in_datei": 82,
+    "thema": "gleichungen.formeln",
+    "einheit_thema": "gleichungen.formeln",
+    "einheit_id": 21,
+    "lernkarte": "pruefen",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Die Formel W = G · p : 100 wird nach p umgestellt: p = 100 · W : G. Stimmt das, und welches p ergibt sich für W = 18 und G = 240?",
+    "alte_frage_json": {
+     "text": "Die Formel W = G · p : 100 wird nach p umgestellt: p = 100 · W : G. Stimmt das, und welches p ergibt sich für W = 18 und G = 240?"
+    },
+    "alte_antworten": [
+     "Nein, p = G : W · 100; p ≈ 1 333",
+     "Nein, p = W : (100 · G); p = 0,00075",
+     "Ja; p = 7,5",
+     "Ja; p = 0,075"
+    ],
+    "alte_loesung": {
+     "index": 2
+    },
+    "live": {
+     "id": 37204,
+     "einheit_id": 21,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "pruefen"
+    }
+   },
+   "grund": "Der Tipp „Prüfe mit der Probe: 240 · 7,5 : 100 = ?“ nennt das Ergebnis p = 7,5 und damit die richtige Option.",
+   "aenderung": "Tipp ohne die Zahl 7,5; Text minimal: „Jemand stellt … um“.",
+   "thema": "gleichungen.formeln",
+   "einheit_thema": "gleichungen.formeln",
+   "lernkarte": "pruefen",
+   "stufe": 3,
+   "antwortform": "auswahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": "Nein, p = G : W · 100; p ≈ 1 333",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "G und W vertauscht",
+     "index": 0
+    },
+    {
+     "antwort": "Nein, p = W : (100 · G); p = 0,00075",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die 100 in den Nenner gestellt",
+     "index": 1
+    },
+    {
+     "antwort": "Ja; p = 0,075",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "mal 100 vergessen: 18 : 240 = 0,075",
+     "index": 3
+    }
+   ],
+   "nachrechnung": [
+    [
+     "100 * 18 / 240",
+     "7.5"
+    ],
+    [
+     "240 * 7.5 / 100",
+     18
+    ]
+   ],
+   "weg": [
+    "7,5 : 100 = ?"
+   ],
+   "aufgabe": {
+    "l": "pruefen",
+    "t": "pruefen",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "auswahl",
+    "f": {
+     "text": "Jemand stellt die Formel W = G · p : 100 nach p um: p = 100 · W : G. Stimmt das, und welches p ergibt sich für W = 18 und G = 240?"
+    },
+    "a": [
+     "Nein, p = G : W · 100; p ≈ 1 333",
+     "Nein, p = W : (100 · G); p = 0,00075",
+     "Ja; p = 7,5",
+     "Ja; p = 0,075"
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Mal 100, dann durch G: p = 100 · W : G. Mit den Zahlen: 1 800 : 240 = 7,5 (Prozent).",
+    "h": "Setze W = 18 und G = 240 in die umgestellte Formel ein. Mach dann die Probe in W = G · p : 100."
+   }
+  },
+  {
+   "kennung": "BB5-41",
+   "gruppe": "tipp",
+   "art": "tipp",
+   "quelle": "T:stochastik.kombinatorik#200",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/stochastik.kombinatorik.json",
+    "index_in_datei": 200,
+    "thema": "stochastik.kombinatorik",
+    "einheit_thema": "stochastik.kombinatorik",
+    "einheit_id": 53,
+    "lernkarte": "grenzen",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Bei einem Turnier spielt jede Mannschaft genau einmal gegen jede andere. Es gibt 6 Spiele. Wie viele Mannschaften sind es?",
+    "alte_frage_json": {
+     "text": "Bei einem Turnier spielt jede Mannschaft genau einmal gegen jede andere. Es gibt 6 Spiele. Wie viele Mannschaften sind es?"
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 4
+    },
+    "live": {
+     "id": 19544,
+     "einheit_id": 53,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "grenzen"
+    }
+   },
+   "grund": "Der Tipp „3 Mannschaften → 3 Spiele, 4 → 6, 5 → 10“ nennt die Antwort (6 Spiele gehören zu 4 Mannschaften).",
+   "aenderung": "Tipp ohne Zahlen; Text minimal: „Insgesamt gibt es 6 Spiele.“",
+   "thema": "stochastik.kombinatorik",
+   "einheit_thema": "stochastik.kombinatorik",
+   "lernkarte": "grenzen",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Spiele und Mannschaften verwechselt",
+     "c": "6"
+    },
+    {
+     "antwort": 3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "6 : 2 gerechnet",
+     "c": "6 / 2"
+    },
+    {
+     "antwort": 12,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "jedes Spiel doppelt gezählt: 4 · 3",
+     "c": "4 * 3"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "4 * 3 / 2",
+     6
+    ]
+   ],
+   "weg": [
+    "4 → 6"
+   ],
+   "aufgabe": {
+    "l": "grenzen",
+    "t": "grenzen",
+    "p": "uebung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Bei einem Turnier spielt jede Mannschaft genau einmal gegen jede andere. Insgesamt gibt es 6 Spiele. Wie viele Mannschaften sind es?"
+    },
+    "o": {
+     "wert": 4
+    },
+    "c": "4",
+    "w": "Probieren: Bei 4 Mannschaften gibt es 4 · 3 : 2 = 6 Spiele.",
+    "h": "Rechne für kleine Mannschaftszahlen aus, wie viele Spiele es gibt.",
+    "g": "rueckwaerts"
+   }
+  }
+ ],
+ "nur_sperren": [
+  {
+   "kennung": "BB5-07",
+   "gruppe": "sperren",
+   "art": "nur_sperren",
+   "quelle": "T:messen.koerper_darstellung#57 (zweite Fassung: nur sperren)",
+   "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
+   "thema": "messen.koerper_darstellung",
+   "einheit_thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "korrektur",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 57,
+    "einheit_id": 28,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_3_0": [
+        3,
+        0
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_3_2": [
+        3,
+        2
+       ],
+       "_4_1": [
+        4,
+        1
+       ],
+       "_4_2": [
+        4,
+        2
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_0",
+        "_3_0"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_3_0",
+        "_3_1"
+       ],
+       [
+        "_3_1",
+        "_3_2"
+       ],
+       [
+        "_3_1",
+        "_4_1"
+       ],
+       [
+        "_3_2",
+        "_4_2"
+       ],
+       [
+        "_4_1",
+        "_4_2"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": [
+     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
+     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen.",
+     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen."
+    ],
+    "alte_loesung": {
+     "index": 3
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": 16584,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "korrektur",
+    "anzahl_vorher": 4,
+    "anzahl_nachher": 3,
+    "davon_runden": 0,
+    "mindest": 2,
+    "gesperrt_in_dieser_etappe": 1,
+    "stufe3_nachher": 0,
+    "anwenden_nachher": 0,
+    "typen_nachher": 0,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
+   }
+  },
+  {
+   "kennung": "BB5-08",
+   "gruppe": "sperren",
+   "art": "nur_sperren",
+   "quelle": "T:messen.koerper_darstellung#62 (zweite Fassung: nur sperren)",
+   "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
+   "thema": "messen.koerper_darstellung",
+   "einheit_thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "sicherung",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 62,
+    "einheit_id": 28,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_3_0": [
+        3,
+        0
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_4_0": [
+        4,
+        0
+       ],
+       "_4_1": [
+        4,
+        1
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_0",
+        "_3_0"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_3_0",
+        "_3_1"
+       ],
+       [
+        "_3_0",
+        "_4_0"
+       ],
+       [
+        "_3_1",
+        "_4_1"
+       ],
+       [
+        "_4_0",
+        "_4_1"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": [
+     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen.",
+     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen.",
+     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben."
+    ],
+    "alte_loesung": {
+     "index": 2
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": 16646,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "sicherung",
+    "anzahl_vorher": 8,
+    "anzahl_nachher": 6,
+    "davon_runden": 0,
+    "mindest": 5,
+    "gesperrt_in_dieser_etappe": 2,
+    "stufe3_nachher": 0,
+    "anwenden_nachher": 0,
+    "typen_nachher": 0,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
+   }
+  },
+  {
+   "kennung": "BB5-09",
+   "gruppe": "sperren",
+   "art": "nur_sperren",
+   "quelle": "T:messen.koerper_darstellung#63 (zweite Fassung: nur sperren)",
+   "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
+   "thema": "messen.koerper_darstellung",
+   "einheit_thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "sicherung",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 63,
+    "einheit_id": 28,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_1_3": [
+        1,
+        3
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_2_3": [
+        2,
+        3
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_3_2": [
+        3,
+        2
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_1_3"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_1_3",
+        "_2_3"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_2_3"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_3_1",
+        "_3_2"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": [
+     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen.",
+     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
+     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen."
+    ],
+    "alte_loesung": {
+     "index": 0
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": 16617,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "sicherung",
+    "anzahl_vorher": 8,
+    "anzahl_nachher": 6,
+    "davon_runden": 0,
+    "mindest": 5,
+    "gesperrt_in_dieser_etappe": 2,
+    "stufe3_nachher": 0,
+    "anwenden_nachher": 0,
+    "typen_nachher": 0,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
+   }
+  },
+  {
+   "kennung": "BB5-42",
+   "gruppe": "sperren",
+   "art": "nur_sperren",
+   "quelle": "T:groessen.proportional#173",
+   "grund": "Soll „Man kann auch über eine andere Zwischenmenge rechnen“ widerspricht der Regel der Etappe dreisatz („Erst auf 1 Stück schließen“); die Zwischenmenge lehrt erst die Etappe „geschickt“. Umschreiben in derselben Etappe ginge nur als Wiedergabe der Regel.",
+   "thema": "groessen.proportional",
+   "einheit_thema": "groessen.proportional",
+   "lernkarte": "dreisatz",
+   "pool": "uebung",
+   "ersetzt": {
+    "datei": "inhalte/themen/groessen.proportional.json",
+    "index_in_datei": 173,
+    "einheit_id": 67,
+    "alte_frage_json": {
+     "text": "Stimmt die Aussage? „Beim Dreisatz muss man immer über 1 Stück rechnen.“"
+    },
+    "alte_antworten": [
+     "Ja, sonst ist es falsch.",
+     "Nein: Man kann auch über eine andere Zwischenmenge rechnen, die in beide Zahlen passt.",
+     "Nein: Man rechnet immer über 10.",
+     "Ja, sonst kommt Komma heraus."
+    ],
+    "alte_loesung": {
+     "index": 1
+    },
+    "soll_alt": {
+     "tipp": "Denk an „Rechne geschickt“.",
+     "loesungsweg": "Beispiel: 6 → 9 Stück geht über 3 Stück. Das Ergebnis ist dasselbe."
+    },
+    "live": {
+     "id": 33932,
+     "einheit_id": 67,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "dreisatz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "uebung",
+    "anzahl_vorher": 36,
+    "anzahl_nachher": 35,
+    "davon_runden": 7,
+    "mindest": 6,
+    "gesperrt_in_dieser_etappe": 1,
+    "stufe3_nachher": 8,
+    "anwenden_nachher": 5,
+    "typen_nachher": 12,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
+   }
+  }
+ ],
+ "entfallen": [
+  {
+   "bb": "BB5-22",
+   "quelle": "Geschwister von #33/#45",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 34,
+   "kennnummer_live": 16712,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-26",
+   "quelle": "Geschwister von #33/#45",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 59,
+   "kennnummer_live": 4604,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-27",
+   "quelle": "π-Prüfung (rechnerisch)",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 161,
+   "kennnummer_live": 16773,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-31",
+   "quelle": "T:messen.kreisberechnung#200",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 200,
+   "kennnummer_live": 16758,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-32",
+   "quelle": "Geschwister von #200",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 202,
+   "kennnummer_live": 16688,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB5-34",
+   "quelle": "Geschwister von #200",
+   "thema": "messen.kreisberechnung",
+   "index_in_datei": 209,
+   "kennnummer_live": 16790,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  }
+ ]
+}

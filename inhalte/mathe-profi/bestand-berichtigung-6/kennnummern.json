@@ -1,0 +1,9 @@
+{
+ "hinweis": "Kennnummern (schule.aufgabe.id) der Vorgänger, an der echten Datenbank mit den Abfragen in kennnummern_lesen/ zu lesen. NOCH NICHT EINGETRAGEN (null). Feld einheiten: Themen, die in inhalte/plan/rollend-einheiten.json fehlen (id an der Datenbank zu lesen; die Lese-Abfrage liefert sie in der Spalte einheit).",
+ "einheiten": {
+  "funktionen.trig": {"id": null, "max_r": 0},
+  "stochastik.mehrstufig": {"id": null, "max_r": 0},
+  "zahlen.schranken": {"id": null, "max_r": 0}
+ },
+ "kennnummern": {}
+}

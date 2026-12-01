@@ -36,6 +36,13 @@ Eigene Regeln
   T5_STELLEN       LESEFALL Zahl-Soll mit mehr als 3 Nachkommastellen und ohne Toleranz.
   T6_TIPP_SOLL     LESEFALL Hinweis im Feld oder Tipp enthält den Sollwert (Zahl, die im Aufgabentext und in den Optionen nicht vorkommt) oder den
                             Wortlaut der richtigen Option; „sichtbar“ sagt, ob/wann das Kind den Text in der App sieht.
+  T7_PI            FEHLER   Soll mit exaktem π gerechnet; mit π ≈ 3,14 (wie die Lernkarten lehren) landet das Kind außerhalb der Toleranz
+                            (Lücken: anderer Wert). Der Aufgabentext sagt nicht, dass mit der π-Taste zu rechnen ist.
+  T7_PI_TASTE      LESEFALL dasselbe, aber der Aufgabentext verlangt die π-Taste/den Taschenrechner (wer der Anweisung folgt, liegt richtig).
+                            Entscheidbar nur, wo die π-Potenz sicher ist: (a) die Rechnung c enthält π als Zahl (3,14159…) -> π dort durch 3,14
+                            ersetzen und c mit derselben Rundung neu rechnen (jede Potenz von π, auch im Nenner); (b) c ist nur die fertige Zahl
+                            (round(x, n)) und der Lösungsweg enthält genau ein π als Faktor (nicht 28π, nicht π², nicht „: π“/„/π“) ->
+                            Soll_3,14 = round(x · 3,14/π, n). Alle anderen Aufgaben mit π zählen als „nicht entscheidbar“.
 Bestehende Prüfer (aufgerufen, nicht nachgebaut; Meldungen übernommen)
   IP_FEHLER/IP_WARN  tools/inhalt_pruefen.py (Themen und Expeditionen; nur Meldungen, die eine Aufgabe nennen – die übrigen als Schlüssel <thema>)
   VP_i … VP_iv       tools/vorrat_pruefen.py – Standardumfang nur rollend-1 … rollend-4 und fachwoerter; hier über ALLE rollend-* und fachwoerter
@@ -60,7 +67,8 @@ import aufgaben_register as AR  # noqa: E402
 AUS = WURZEL / 'inhalte/aufgabenpruefung/erzeugt'
 LAUF = WURZEL / 'inhalte/aufgabenpruefung/technik-lauf.md'
 ART = {'T1_INDEX': 'FEHLER', 'T1_LUECKEN': 'FEHLER', 'T1_DOPPELT': 'FEHLER', 'T2_AUSSAGEN': 'FEHLER', 'T2_SOLL': 'FEHLER', 'T3_TOLERANZ': 'FEHLER',
-       'T4_VERWEIS': 'LESEFALL', 'T5_GANZZAHL': 'FEHLER', 'T5_TEXT': 'FEHLER', 'T5_TERM': 'FEHLER', 'T5_STELLEN': 'LESEFALL', 'T6_TIPP_SOLL': 'LESEFALL'}
+       'T4_VERWEIS': 'LESEFALL', 'T5_GANZZAHL': 'FEHLER', 'T5_TEXT': 'FEHLER', 'T5_TERM': 'FEHLER', 'T5_STELLEN': 'LESEFALL', 'T6_TIPP_SOLL': 'LESEFALL',
+       'T7_PI': 'FEHLER', 'T7_PI_TASTE': 'LESEFALL'}
 
 
 # ---------- Sichtbarkeit in der App (Spiegel von lernAufgabe in lernen.js; Gegenprobe in tools/tests/kinderansicht_test.cjs) ----------
@@ -269,6 +277,61 @@ def _f(x):
     except (ValueError, ZeroDivisionError): return None
 
 
+# ---------- T7: π mit 3,14 ----------
+PI_ZAHL = re.compile(r'(?<![\d.])3\.14159\d*(?!\d)|\bmath\.pi\b|\bpi\b')
+RUNDE = re.compile(r'^\s*round\(\s*(-?\d+(?:\.\d+)?)\s*(?:,\s*(\d+)\s*)?\)\s*$|^\s*(-?\d+(?:\.\d+)?)\s*$')
+TASTE = re.compile(r'π-Taste|Pi-Taste|Taschenrechner|exakte[nm]? (Wert|π)|genaue[nm]? Wert von π', re.I)
+DREI14 = re.compile(r'3,14|π\s*≈|π\s*=\s*3', re.I)
+
+
+def pi_vorgabe(text):
+    if TASTE.search(text): return 'π-Taste'
+    if DREI14.search(text): return '3,14'
+    return 'nichts'
+
+
+def t7(a):
+    """-> (Status, Treffer oder None); Status: kein_pi | entscheidbar | nicht."""
+    y, o, f = a.get('y'), a.get('o') or {}, a.get('f') or {}
+    if y not in ('zahl', 'luecken'): return 'kein_pi', None
+    c = a.get('c'); w = str(a.get('w') or '')
+    cs = c if isinstance(c, list) else [c] if c is not None else []
+    hat_c = any(PI_ZAHL.search(str(x)) for x in cs)
+    if not hat_c and 'π' not in w and not re.search(r'\bpi\b', w): return 'kein_pi', None
+    import inhalt_pruefen as IP
+    soll = [zahl(v) for v in (o.get('werte') or [])] if y == 'luecken' else [zahl(o.get('wert'))]
+    if any(v is None for v in soll) or not cs: return 'nicht', None
+    tol = zahl(o.get('toleranz')) or Fraction(0) if y == 'zahl' else Fraction(0)
+    ist = []
+    if hat_c:
+        try:
+            ist = [IP.rechne(PI_ZAHL.sub('3.14', str(x))) for x in cs]
+        except Exception:  # noqa: BLE001
+            return 'nicht', None
+        weg = 'c mit 3,14'
+    else:
+        if y != 'zahl' or len(cs) != 1: return 'nicht', None
+        m = RUNDE.match(str(cs[0]))
+        if not m or not m.group(1): return 'nicht', None     # nur round(x, n): eine bloße Zahl kann ein π-freies Ergebnis sein (π gekürzt)
+        x, n = Fraction(m.group(1) or m.group(3)), m.group(2)
+        pis = [mm.start() for mm in re.finditer('π', w)]
+        if len(pis) != 1: return 'nicht', None
+        i = pis[0]
+        vor, nach = w[max(0, i - 3):i], w[i + 1:i + 3]
+        if re.search(r'\d\s?$|[:/]\s?$', vor) or re.match(r'\s?[²³/^]', nach): return 'nicht', None
+        import math
+        v = x * Fraction(314, 100) / Fraction(math.pi)
+        ist = [Fraction(str(round(float(v), int(n)))) if m.group(1) and n is not None else (Fraction(round(float(v))) if m.group(1) else v)]
+        weg = 'Soll · 3,14/π'
+    ab = [abs(s_ - i_) for s_, i_ in zip(soll, ist)]
+    if not any(d > tol and d > Fraction(1, 10 ** 9) for d in ab): return 'entscheidbar', None
+    vg = pi_vorgabe(str(f.get('text', '')))
+    tipp = ' (Tipp nennt π-Taste – erst nach Knopfdruck)' if a.get('h') and TASTE.search(str(a['h'])) else ''
+    regel = 'T7_PI_TASTE' if vg == 'π-Taste' else 'T7_PI'
+    s_txt = ', '.join(f'{float(v):g}' for v in soll); i_txt = ', '.join(f'{float(v):.6g}' for v in ist)
+    return 'entscheidbar', (regel, f'Soll {s_txt}, mit π ≈ 3,14: {i_txt} ({weg}); Toleranz {o.get("toleranz", 0)}; Text sagt: {vg}{tipp}', vg)
+
+
 # ---------- T6 ----------
 def t6(a, VP):
     f, o, y = a.get('f') or {}, a.get('o') or {}, a.get('y')
@@ -412,6 +475,10 @@ def pruefe(zeilen, mit_bestehenden=True):
             if len(st_) == 2 and len(st_[1]) > 3 and 'e' not in st_[1]: T(z, 'T5_STELLEN', f'Soll {o["wert"]} ohne Toleranz')
         # T6
         for beleg, sicht in t6(a, VP): T(z, 'T6_TIPP_SOLL', beleg, sichtbar=sicht)
+        # T7
+        st7, tr7 = t7(a)
+        if st7 != 'kein_pi': zaehl['T7_' + st7] += 1
+        if tr7: T(z, tr7[0], tr7[1], text_vorgabe=tr7[2])
     zaehl['T5_term_vorlagen'] = len(terme)
     for (z, s, w), r in zip(terme, term_pruefen([(s, w) for _, s, w in terme])):
         ist = [_f(x) for x in r['werte']] if r['werte'] else None
@@ -437,12 +504,13 @@ def bericht(zeilen, treffer, zaehl):
     for r in sorted(je):
         art = Counter(t['art'] for t in treffer if t['regel'] == r).most_common(1)[0][0]
         L.append(f'| {r} | {art} | {je[r]} | {len(auf[r])} |')
-    for r in ('T1_INDEX', 'T1_LUECKEN', 'T1_DOPPELT', 'T2_AUSSAGEN', 'T2_SOLL', 'T3_TOLERANZ', 'T4_VERWEIS', 'T5_GANZZAHL', 'T5_TEXT', 'T5_TERM', 'T5_STELLEN', 'T6_TIPP_SOLL'):
+    for r in ('T1_INDEX', 'T1_LUECKEN', 'T1_DOPPELT', 'T2_AUSSAGEN', 'T2_SOLL', 'T3_TOLERANZ', 'T4_VERWEIS', 'T5_GANZZAHL', 'T5_TEXT', 'T5_TERM', 'T5_STELLEN', 'T6_TIPP_SOLL', 'T7_PI', 'T7_PI_TASTE'):
         if r not in je: L.append(f'| {r} | {ART[r]} | 0 | 0 |')
     L += ['', 'Zählwerte: ' + ', '.join(f'{k} {v}' for k, v in sorted(zaehl.items())), '']
     sicht = Counter(t.get('sichtbar') for t in treffer if t['regel'] == 'T6_TIPP_SOLL')
     L += [f'T6 nach Sichtbarkeit: ' + ', '.join(f'{k}: {v}' for k, v in sicht.most_common()), '']
-    for r, titel in (('T2', 'Regel 2 – Zahlenaussagen in Auswahl-Aufgaben (vollständig)'), ('T3', 'Regel 3 – Toleranz bei Grenze/Rundungsrichtung (vollständig)')):
+    for r, titel in (('T2', 'Regel 2 – Zahlenaussagen in Auswahl-Aufgaben (vollständig)'), ('T3', 'Regel 3 – Toleranz bei Grenze/Rundungsrichtung (vollständig)'),
+                     ('T7', 'Regel 7 – Soll mit exaktem π, Kind rechnet mit 3,14 (vollständig; „Text sagt“ = Vorgabe im Aufgabentext)')):
         L += [f'## {titel}', '', '| Schlüssel | Lernziel | Pool | Regel | Beleg |', '|---|---|---|---|---|']
         for t in sorted((t for t in treffer if t['regel'].startswith(r + '_')), key=lambda t: t['schluessel']):
             z = reg.get(t['schluessel'], {})

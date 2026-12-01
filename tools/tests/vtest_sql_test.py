@@ -110,7 +110,8 @@ def teil1():
     namen = subprocess.run(['git', 'ls-tree', '--name-only', 'origin/lernen-app', 'tools/tests/aus/'], cwd=WURZEL, capture_output=True, text=True, check=True).stdout.split()
     assert len(namen) >= 40, namen
     for n in namen:
-        if Path(n).name.startswith(('advent_s_', 'vtest_s_')):   # ADVENT-S (Urteil 1215) und VTEST-S (Urteil 1231): noch nicht eingespielt, direkt nachgebessert (eigene Tests)
+        if Path(n).name.startswith(('advent_s_', 'vtest_s_', 'vtest_w1_austausch')):   # ADVENT-S (Urteil 1215), VTEST-S (Urteil 1231), Austausch Welle 1 (Werkstatt 1300, nur Probe gelaufen):
+            # noch nicht eingespielt, direkt nachgebessert (eigene Tests)
             continue
         soll = hashlib.md5(subprocess.run(['git', 'show', f'origin/lernen-app:{n}'], cwd=WURZEL, capture_output=True, check=True).stdout).hexdigest()
         ist = hashlib.md5((WURZEL / n).read_bytes()).hexdigest()

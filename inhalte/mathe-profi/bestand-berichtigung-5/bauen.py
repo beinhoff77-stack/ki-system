@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-#!/usr/bin/env python3
 """Bestands-Berichtigung 5: baut vorschlag.json (Paare und nur-Sperren) und prüft alles (nur LESEND; keine Quelldatei wird geändert).
 
 Aufruf:  python3 -I inhalte/mathe-profi/bestand-berichtigung-5/bauen.py [--pruefen | --woerter]
@@ -55,10 +54,26 @@ def plan_lesen():
     return plan
 
 
+def einheit_thema(plan, thema, l):
+    """Planeintrag (Einheit) einer Lernkarte. Geteilte Themen: eine Themen-Datei verteilt ihre Lernkarten auf mehrere Einheiten
+    (rollend-einheiten.json: X und X_teil2/_teil3 mit eigener id und eigener Liste lz; regelbezug-lernkarten.json, Feld teile: X_teilN -> X).
+    Maßgeblich ist der Eintrag, dessen lz die Lernkarte enthält – genau einer. Einheiten ohne lz (nicht im Plan, z. B. funktionen.gebrochen): das Thema."""
+    teile = lesen(WURZEL / 'inhalte/plan/regelbezug-lernkarten.json')['teile']
+    kand = [thema] + sorted(k for k, v in teile.items() if v == thema)
+    mit_lz = [k for k in kand if plan.get(k, {}).get('lz') is not None]
+    if not mit_lz: return thema
+    treffer = [k for k in mit_lz if l in plan[k]['lz']]
+    assert len(treffer) == 1, (thema, l, 'Lernkarte in', treffer, 'von', mit_lz)
+    return treffer[0]
+
+
 def bauen():
     M = modul('bb5_inhalt', HIER / 'inhalt.py')
     P = M.PAARE
     kn = lesen(HIER / 'kennnummern.json')['kennnummern']
+    kn_e = lesen(HIER / 'kennnummern.json').get('schon_gesperrt', {})
+    ein_live = lesen(HIER / 'kennnummern.json').get('einheiten_live', {})
+    assert not set(kn) & {x['bb'] for x in M.ENTFALLEN}, 'entfallener Vorgänger mit Kennnummer'
     plan = plan_lesen()
     assert len(P) == len({json.dumps(x['q']) for x in P}), 'Vorgänger doppelt'
     out = []
@@ -87,14 +102,16 @@ def bauen():
         geaendert = {f for f in set(alt) | set(neu) if alt.get(f) != neu.get(f)}
         assert geaendert and geaendert <= {'f', 'h', 'w', 'a', 'o', 'c'}, (k, geaendert)
         assert alt['f'] != neu['f'] or alt.get('a') != neu.get('a'), k
-        live = {'id': kn.get(k), 'einheit_id': plan[thema]['id'], 'stufe': alt['s'], 'pool': alt['p'], 'antworttyp': alt['y']}
+        et = einheit_thema(plan, thema, alt['l'])
+        live = {'id': kn.get(k), 'einheit_id': plan[et]['id'], 'stufe': alt['s'], 'pool': alt['p'], 'antworttyp': alt['y']}
         if alt.get('t') is not None: live['teilfaehigkeit'] = alt['t']
         assert live['id'] is None or isinstance(live['id'], int), (k, 'Kennnummer muss eine ganze Zahl oder null sein')
-        ers = {'kennung': None, 'datei': datei, 'index_in_datei': idx, 'thema': thema, 'einheit_id': plan[thema]['id'], 'lernkarte': alt['l'],
+        assert ein_live.get(k, live['einheit_id']) == live['einheit_id'], (k, 'Einheit live', ein_live.get(k), '≠ bestimmt', live['einheit_id'])
+        ers = {'kennung': None, 'datei': datei, 'index_in_datei': idx, 'thema': thema, 'einheit_thema': et, 'einheit_id': plan[et]['id'], 'lernkarte': alt['l'],
                'pool': alt['p'], 'stufe': alt['s'], 'alter_fragetext': alt['f']['text'], 'alte_frage_json': alt['f'], 'alte_antworten': alt.get('a'),
                'alte_loesung': alt['o'], 'live': live}
         v = {'kennung': k, 'gruppe': x['art'], 'art': x['art'], 'quelle': x['quelle'], 'ersetzt': ers, 'grund': x['grund'], 'aenderung': x['aenderung'],
-             'thema': thema, 'lernkarte': alt['l'], 'stufe': alt['s'], 'antwortform': alt['y'], 'pool_alt': alt['p'], 'pool_neu': neu['p'],
+             'thema': thema, 'einheit_thema': et, 'lernkarte': alt['l'], 'stufe': alt['s'], 'antwortform': alt['y'], 'pool_alt': alt['p'], 'pool_neu': neu['p'],
              'typ': None, 'form': None, 'regel': None, 'regel_name': None, 'zaehlt': 'ja',
              'fehlbilder': fbs, 'nachrechnung': [list(t) for t in x['r']], 'weg': list(x['weg']), 'aufgabe': neu}
         if 'o' in x: v['loesung_geaendert'] = x['o_grund']
@@ -105,13 +122,15 @@ def bauen():
         k, (_, thema, idx) = x['bb'], x['q']
         datei = f'inhalte/themen/{thema}.json'
         alt = lesen(WURZEL / datei)['aufgaben'][idx]
-        live = {'id': kn.get(k), 'einheit_id': plan[thema]['id'], 'stufe': alt['s'], 'pool': alt['p'], 'antworttyp': alt['y']}
+        et = einheit_thema(plan, thema, alt['l'])
+        live = {'id': kn.get(k), 'einheit_id': plan[et]['id'], 'stufe': alt['s'], 'pool': alt['p'], 'antworttyp': alt['y']}
         if alt.get('t') is not None: live['teilfaehigkeit'] = alt['t']
-        sperren.append({'kennung': k, 'gruppe': 'sperren', 'art': 'nur_sperren', 'quelle': x['quelle'], 'grund': x['grund'], 'thema': thema, 'lernkarte': alt['l'], 'pool': alt['p'],
-                        'ersetzt': {'datei': datei, 'index_in_datei': idx, 'einheit_id': plan[thema]['id'], 'alte_frage_json': alt['f'],
+        assert ein_live.get(k, live['einheit_id']) == live['einheit_id'], (k, 'Einheit live', ein_live.get(k), '≠ bestimmt', live['einheit_id'])
+        sperren.append({'kennung': k, 'gruppe': 'sperren', 'art': 'nur_sperren', 'quelle': x['quelle'], 'grund': x['grund'], 'thema': thema, 'einheit_thema': et, 'lernkarte': alt['l'], 'pool': alt['p'],
+                        'ersetzt': {'datei': datei, 'index_in_datei': idx, 'einheit_id': plan[et]['id'], 'alte_frage_json': alt['f'],
                                     'alte_antworten': alt.get('a'), 'alte_loesung': alt['o'], 'soll_alt': {'tipp': alt.get('h'), 'loesungsweg': alt.get('w')},
                                     'live': live},
-                        'vorrat': vorrat(thema, plan[thema]['id'], alt['l'], alt['p'],
+                        'vorrat': vorrat(thema, plan[et]['id'], alt['l'], alt['p'],
                                          [y['q'][2] for y in M.SPERREN if y['q'][1] == thema and _lesen_alt(y)['l'] == alt['l'] and _lesen_alt(y)['p'] == alt['p']])})
     out.sort(key=lambda v: v['kennung'])
     return {'stand': STAND, 'paket': 'bestand-berichtigung-5',
@@ -119,7 +138,8 @@ def bauen():
                        '(Einheit, Stufe, Vorrat, Antworttyp, Teilfähigkeit aus dem Bestand; id = Kennnummer, vom Projektleiter mit kennnummern_lesen.sql an der '
                        'echten Datenbank gelesen und in kennnummern.json eingetragen, bis dahin null). Die Kennungen BB5-* sind Platzhalter; die endgültigen '
                        'vergibt tools/bestand_berichtigung5_sql.py (abbildung.json, erst mit eingetragenen Kennnummern). pool_alt = pool_neu je Paar.',
-            'anzahl': len(out), 'aufgaben': out, 'nur_sperren': sperren}
+            'anzahl': len(out), 'aufgaben': out, 'nur_sperren': sperren,
+            'entfallen': [{**x, 'kennnummer_live': kn_e.get(x['bb'], x['kennnummer_live'])} for x in M.ENTFALLEN]}
 
 
 def karte(rows):
@@ -129,7 +149,7 @@ def karte(rows):
             'karte_anwenden_noetig': any(r.get('g') in ('einkleidung', 'transfer', 'pruefung') and r.get('zaehlt') != 'nein' for r in rows)}
 
 
-MINDEST = {'uebung': 6, 'sicherung': 5, 'korrektur': 1}   # uebung: karte_ziel voll; sicherung: größte Nachtest-Menge (nachtest_min_aufgaben 5); korrektur: 1
+MINDEST = {'uebung': 6, 'sicherung': 5, 'korrektur': 2}   # uebung: karte_ziel voll; sicherung: größte Nachtest-Menge (nachtest_min_aufgaben 5); korrektur: 2 (Vorgabe Projektleiter)
 
 
 def _lesen_alt(y):

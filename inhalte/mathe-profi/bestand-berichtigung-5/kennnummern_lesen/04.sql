@@ -2,12 +2,6 @@
 -- freigegeben (true), tipp_gleich/weg_gleich (md5, true), keine_fehlbilder (true), vorrat, in_aufgabe_vtest (false), eintrag für kennnummern.json.
 -- Suche über Einheit (null = alle), Vorrat, Lernkarte, Antworttyp, md5(Fragetext), md5(Antworten), Lösung; exakte Gleichheit prüft der Probelauf.
 with p(bb, e, pool, l, y, mt, ma, lo, mh, mw) as (values
-('BB5-36', 29::bigint, 'sicherung', 'zusammengesetzt', 'zahl', '0978597f9fdc97283e50d3794a9ea4c6', null, '9617', 'd41d8cd98f00b204e9800998ecf8427e', 'fac97d3d47975c2df4821e01ebf52b59'),
-('BB5-37', 94::bigint, 'uebung', 'zylinder_oberflaeche', 'zahl', 'f9e81b63bc2e98a2ada43fc233ce7302', null, '5655', 'b8d37f4f17ddc7e70134ab6ae2eb9ed9', '9d2dc7ab5212092cbc03d50bac47ea7a'),
-('BB5-38', 67::bigint, 'uebung', 'erkennen', 'auswahl', 'e1053c90df2bbdfc3399d7898ce33ea9', '42bd95aae92ef14c56b1cce647b77651', '1', '1ce68275bc5a993847cfe25b05c3a804', '7bc81e18ff4d1f12b27ce3df2866c7b1'),
-('BB5-39', 67::bigint, 'bonus', 'geschickt', 'zahl', '6722179dcf60a1bd7ca4690a2ad38221', null, '63', '7ac77fbc2b95a3807249ffdec0a5f725', '2f8d3a262eb8fbc16837edfd539724c7'),
-('BB5-40', 21::bigint, 'uebung', 'pruefen', 'auswahl', '631f63bd616da37b89d4cfec1e3dd5b6', '9b9fed17d06ede077c81a7719029552d', '2', '6f2d50e0197c2b3ff3d6783dce57939e', 'c1b0d9743cfceae8bf205fcb2002deff'),
-('BB5-41', 53::bigint, 'uebung', 'grenzen', 'zahl', '33db3dcb3a870dbded6bdb33cd43208d', null, '4', '66220fe2db5ad9c95cbb65977498b274', '047105229ad36057cc9536336c56f5fe'),
 ('BB5-42', 67::bigint, 'uebung', 'dreisatz', 'auswahl', '322b31e0049958821f34129ecc23e52f', 'e36eb71da87e62c4ea2059f1e59dc20a', '1', '3cb95a5d806cd9131ef7368d9cdd7aab', '6f4a381e022700203b7f46b375050699')
 ), t as (
   select p.bb, x.id, x.einheit_id, x.freigegeben, md5(coalesce(x.tipp, '')) = p.mh as tipp_gleich, md5(coalesce(x.loesungsweg, '')) = p.mw as weg_gleich,

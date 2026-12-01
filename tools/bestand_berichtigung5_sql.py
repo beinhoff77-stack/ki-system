@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Einspiel-Paket für Bestands-Berichtigung 5 (inhalte/mathe-profi/bestand-berichtigung-5/vorschlag.json: 41 Paare, 1 nur sperren).
+"""Einspiel-Paket für Bestands-Berichtigung 5 (inhalte/mathe-profi/bestand-berichtigung-5/vorschlag.json: 32 Paare, 4 nur sperren;
+sechs Vorgänger der ersten Fassung sind live schon gesperrt und entfallen, vorschlag.json Feld entfallen).
 
 Aufruf:  python3 -I tools/bestand_berichtigung5_sql.py [--ohne-kennnummern]        -> Übersicht (BB5-… -> endgültige Kennung, Platz, Vorrat alt = neu)
          python3 -I tools/bestand_berichtigung5_sql.py --kennnummern-sql --schreiben -> schreibt die Lese-Abfragen kennnummern_lesen/NN.sql (je ≤ 4 kB, nur
@@ -15,6 +16,9 @@ Verfahren wie BB4 (Paket von tools/bestand_berichtigung3_sql.py unter dem Namen 
 von BB4: kein Vorgänger darf in schule.aufgabe_vtest stehen. Dazu:
   * Kennungen und Plätze setzen BB1–BB4 fort; Einheiten, die in inhalte/plan/rollend-einheiten.json fehlen (funktionen.gebrochen) oder kein max_r haben
     (gleichungen.formeln), kommen aus kennnummern.json (Feld einheiten); Plätze dann ab max_r 0 + 90000.
+  * Einheit je Lernkarte, nicht je Thema: geteilte Themen (stochastik.grundbegriffe -> Einheiten 31 und 309, groessen.proportional -> 67 und 304)
+    verteilen ihre Lernkarten auf Teil-Einheiten (rollend-einheiten.json X_teil2 mit eigener id und lz); bauen.py bestimmt den Planeintrag
+    (Feld einheit_thema), Platz und Kennungs-Schema richten sich danach.
   * Art toleranz: neue Lösung mit anderer Toleranz (Wert gleich); Art berichtigt BB5-02: neue Lösung (neue Frage). Erkennung der alten Aufgabe über die
     alte Lösung, der neuen über Frage und Antworten – darum hat jede neue Fassung einen anderen Text (auch bei nur-Tipp- und Toleranz-Fällen).
 """
@@ -35,8 +39,10 @@ AUS = WURZEL / 'tools/tests/aus'
 STAND = '2026-12-02'
 PRAEFIX_THEMEN = {'funktionen.gebrochen': 'FGB', 'gleichungen.einfach': 'A1', 'gleichungen.formeln': 'RFO', 'groessen.einheiten': 'G1',
                   'groessen.proportional': 'G2', 'messen.koerper_darstellung': 'K5A', 'messen.kreisberechnung': 'K9B', 'messen.prisma_zylinder': 'K8',
-                  'stochastik.grundbegriffe': 'K8', 'stochastik.kombinatorik': 'K5A'}
-N_PAARE = 38
+                  'stochastik.grundbegriffe': 'K8', 'stochastik.kombinatorik': 'K5A',
+                  # geteilte Themen: Teil-Einheit mit eigenem Schema (Runde 9 für Einheit 309; Runde 2, Teil 2 für Einheit 304)
+                  'stochastik.grundbegriffe_teil2': 'K9A', 'groessen.proportional_teil2': 'G2T2'}
+N_PAARE = 32
 N_SPERREN = 4
 FRUEHER = (B1.BB, B3.BB2, B3.BB, WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-4')   # abbildung.json von BB1–BB4
 
@@ -72,7 +78,10 @@ def daten(ohne_kennnummern=False, live_ids=None):
 
     def lesen_mit_plan(pfad):
         if str(pfad).endswith('rollend-einheiten.json'): return {'einheiten': plan_voll}
-        if Path(pfad) == BB / 'vorschlag.json': return vorschlag_lesen()
+        if Path(pfad) == BB / 'vorschlag.json':
+            vs = vorschlag_lesen()                           # B1 sucht Einheit, max_r und Schema über v['thema']: hier der Planeintrag der Einheit
+            for v in vs['aufgaben']: v['thema'] = v['einheit_thema']
+            return vs
         return alt_lesen(pfad)
     try:
         B1.BB = BB
@@ -157,7 +166,7 @@ def sperren_sql(sp):
 -- Je Aufgabe: Erkennung über den Inhalt (genau 1), Kennnummer gleich, Tipp/Lösungsweg wie erwartet, keine Fehlbilder, Gegenprobe Einheit/Stufe/Vorrat/Antworttyp/
 -- Teilfähigkeit, nicht in schule.aufgabe_vtest; offener Verweis (Mischkarte, laufende Testsitzung, falscher 1. Anlauf ohne Folgeversuch) = Abbruch (alle oder keins).
 -- VORRAT: Lernkarten-Regeln (karte_ziel, karte_typen_noetig, karte_schwer_noetig, karte_anwenden_noetig) vorher = nachher, je Etappe/Vorrat genau um die
--- Zahl der Sperrungen weniger und danach mindestens: Übung 6 (karte_ziel voll), Sicherung 5 (größte Nachtest-Menge), Korrektur 1;
+-- Zahl der Sperrungen weniger und danach mindestens: Übung 6 (karte_ziel voll), Sicherung 5 (größte Nachtest-Menge), Korrektur 2;
 -- Einheitszeile nach dem Statuswechsel gleich; alle übrigen Zeilen von aufgabe, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest unverändert. Schon gesperrt = fertig.
 do $bb5s$
 declare z record; a schule.aufgabe; fehler text[] := '{{}}'; gef text[]; d text; cnt bigint; n_sp int := 0; n_fertig int := 0; kk record; wert text; trg text; fn text;
@@ -225,10 +234,10 @@ begin
      where e = kk.e and l = kk.l and pool = kk.pool;
   end loop;
   if exists (select 1 from bb5s_v where karte_vor is distinct from karte_nach or frei_nach <> frei_vor - n
-               or frei_nach < case pool when 'uebung' then 6 when 'sicherung' then 5 when 'korrektur' then 1 else 0 end) then
+               or frei_nach < case pool when 'uebung' then 6 when 'sicherung' then 5 when 'korrektur' then 2 else 0 end) then
     fehler := fehler || ('Vorrat trägt das Sperren nicht (Lernkarten-Regeln oder Zahl ändern sich anders als erwartet): ' || (select string_agg(format('Einheit %s/%s/%s: %s -> %s (freigegeben %s -> %s)',
       e, l, pool, karte_vor, karte_nach, frei_vor, frei_nach), ' | ') from bb5s_v where karte_vor is distinct from karte_nach or frei_nach <> frei_vor - n
-      or frei_nach < case pool when 'uebung' then 6 when 'sicherung' then 5 when 'korrektur' then 1 else 0 end)); end if;
+      or frei_nach < case pool when 'uebung' then 6 when 'sicherung' then 5 when 'korrektur' then 2 else 0 end)); end if;
   fp_nach := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x where x.id not in (select alt_id from bb5s_p)),
                    (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x),
                    (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
@@ -251,7 +260,7 @@ def vorschlag_lesen():
     for v in vs['aufgaben'] + vs['nur_sperren']:
         er = v['ersetzt']
         if er['einheit_id'] is None:
-            er['einheit_id'] = er['live']['einheit_id'] = plan[v['thema']].get('id')
+            er['einheit_id'] = er['live']['einheit_id'] = plan[v.get('einheit_thema', v['thema'])].get('id')
     return vs
 
 

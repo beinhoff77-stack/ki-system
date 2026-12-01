@@ -1,6 +1,6 @@
 # SJ-S3 „Prozent überall“ – Schnittstelle für die App
 
-Stand 01.12.2026 · Zweig `helfer-sj2` · Migration `supabase/migrations/20261201_sj_s3_prozent_alle.sql` (nicht eingespielt)
+Stand 01.12.2026, Fassung 2 (nach Urteil 1314: Basisquelle auch für IB) · Zweig `helfer-sj2` · Migration `supabase/migrations/20261201_sj_s3_prozent_alle.sql` (nicht eingespielt)
 Pakete: `tools/tests/aus/sj_s3_probe.sql`, `tools/tests/aus/sj_s3_einspielen.sql` (= Migration), Lese-Abfragen `sj_s3_md5_lesen.sql`,
 `sj_s3_plausi.sql`. Erzeuger: `tools/tests/sj_s3_einspielen.py`, Test: `tools/tests/sj_s3_test.py`.
 
@@ -52,13 +52,24 @@ schuljahr_stand.schularten = {
 | `klasse` | Klasse 5–10 (IB: MYP-Jahr + 5) |
 | `myp_jahr` | nur IB: `klasse − 5`, sonst `null` |
 | `haupt` | `klasse = Klasse des Kindes` (in jeder Schulart dieselbe Zahl; `null`, wenn keine Klasse gesetzt) |
-| `fluege` `{gesamt, fertig, offen}` | Pflicht-Flüge der Klasse **mit Inhalt** (Nenner-Flüge) |
+| `fluege` `{gesamt, fertig, offen}` | Pflicht-Flüge der Klasse **mit Inhalt** (Nenner-Flüge des Hauptrings) |
 | `etappen` `{gesamt, gelandet, offen}` | alle Etappen dieser Flüge / davon gelandet |
 | `prozent` | `round(100 · gelandet ÷ gesamt)`; **`null`, wenn `etappen.gesamt = 0`** |
-| `etappen_pflicht`, `prozent_pflicht`, `kuer` | nur Pflicht-Etappen der Gruppe dieser Schulart / Kür (SJ-S 2, vorbereitet; App nutzt `etappen`) |
+| `etappen_pflicht`, `prozent_pflicht`, `kuer` | **getrennte Pflichtkennzahl**: nur die Etappen der Pflichtliste der Gruppe dieser Schulart / Kür (nicht für den Ring) |
 | `ring` `{kann, wdh, an}` | Etappen in „kann er“, in Wiederholung, sonst gelandet |
 | `zusatz` | übrige Flüge mit Inhalt (zählen nicht), wie bisher |
-| `lehrplan` `{fluege, ohne_inhalt, pflicht, pflicht_ohne_inhalt}` | **nur in `schularten`**: `fluege` = Lehrplan-Menge = **die heutige App-Zahl** (alle Themen mit `thema_jahrgang[sa]` = Klasse); `ohne_inhalt` = davon ohne Einheit; `pflicht` = Pflicht-Themen (auch ohne Inhalt) |
+| `lehrplan` `{fluege, ohne_inhalt, ohne_basisquelle, pflicht, pflicht_ohne_inhalt}` | **nur in `schularten`**: `fluege` = Lehrplan-Menge = **die heutige App-Zahl** (alle Themen mit `thema_jahrgang[sa]` = Klasse); `ohne_inhalt` = davon ohne Einheit (geprüft/freigegeben); `ohne_basisquelle` = davon ohne aktive Basis-Lehrplanquelle dieser Schulart (nur `klasse_fest`; zählen als Zusatz); `pflicht` = Pflicht-Themen (auch ohne Inhalt) |
+
+**Die zwei Kennzahlen (nicht verwechseln):**
+- **Hauptring** = `etappen` / `prozent`: alle Etappen der Pflicht-Flüge. Fertiger Flug (Stufe des Kindes `komplett` oder `wiederholung`)
+  zählt vollständig; unfertiger Flug zählt `thema_stufe.gelandet` des Kindes (höchstens alle Etappen). Diese Zahl zeigen Ringe und Kacheln.
+- **Pflichtkennzahl** = `etappen_pflicht` / `prozent_pflicht`: nur die Pflichtliste der Gruppe (`einheit.inhalt.bewertung.pflicht_je_schulart`
+  der Gruppe, sonst der Schulart, sonst `lernziele_pflicht`, sonst alle). Gruppe: eigene Schulart = Gruppe des Kindes; fremde = `gym_by`,
+  `rs_I`, `myp_standard`. Nur für Erklärungen/Lehreransicht, nicht für den Ring.
+
+**`lehrplan.fluege` und `fluege.gesamt` dürfen auseinanderlaufen** – nachvollziehbar über
+`lehrplan.fluege = fluege.gesamt + zusatz.fluege.gesamt + lehrplan.ohne_inhalt`. Bei IB ist der Unterschied oft groß, weil viele Themen
+ein MYP-Jahr nur über `klasse_fest` haben (`lehrplan.ohne_basisquelle`); diese zählen als Zusatz.
 
 ### Beispiel (erfundene Zahlen, Kind 1: Gymnasium Klasse 8)
 
@@ -80,24 +91,35 @@ schuljahr_stand.schularten = {
 }
 ```
 
-**Rechnung Schritt für Schritt (Realschule Klasse 8 im Beispiel):**
+**Rechnung Schritt für Schritt (Kind der Klasse 8, Gymnasium; Realschule Klasse 8 im Beispiel):**
 1. Lehrplan-Menge: alle Mathe-Themen mit `thema_jahrgang.rs_by = 8` → 10 Themen (= heutige App-Zahl „x/10 Flüge“).
 2. Pflicht in dieser Schulart: Thema hat eine aktive Basis-Lehrplanquelle der Realschule (nicht nur `klasse_fest`) und ist nicht
-   Zusatz der Gruppe `rs_I` (`thema.zusatz`) → 9 Themen; 1 Thema ist nur über `klasse_fest` eingeordnet → `zusatz`.
-3. Mit Inhalt (freigegebene/geprüfte Einheit): 2 der 9 haben noch keine → **7 Nenner-Flüge** (`fluege.gesamt`).
+   Zusatz der Gruppe `rs_I` (`thema.zusatz`) → 9 Themen; 1 Thema ist nur über `klasse_fest` eingeordnet → `lehrplan.ohne_basisquelle = 1`, zählt als `zusatz`.
+3. Mit Inhalt (Einheit geprüft oder freigegeben): 2 der 9 haben noch keine → **7 Nenner-Flüge** (`fluege.gesamt`).
+   Kontrolle: 10 = 7 (`fluege`) + 1 (`zusatz`) + 2 (`ohne_inhalt`).
 4. Etappen je Flug = alle Etappen der Einheit: 6 + 5 + 8 + 4 + 7 + 6 + 5 = **41**.
 5. Gelandet je Flug (Stufe des Kindes aus `thema_stufe`, gleich in jeder Schulart):
    Flug A in Wiederholung → alle 6; Flug B „kann er“ → alle 5; Flug C: 3 Pflicht-Etappen sitzen → 3; die übrigen 4 Flüge: 0. Summe **14**.
 6. `prozent = round(100 · 14 / 41) = round(34,1) = 34`; `fluege.fertig = 2` (A, B).
 Dass das Kind im Gymnasium geführt wird und Flug C über die Gymnasium-Linie gelernt hat, spielt keine Rolle: gelandet ist gelandet.
 
+**Dasselbe Kind, IB MYP-Jahr 3 (= Klasse 8), erfunden:** 25 Themen mit MYP-Jahr 3 (`lehrplan.fluege`, heutige App-Zahl). Nur 16 haben eine
+MYP-Basisquelle (`ohne_basisquelle = 9` → Zusatz), alle 16 mit Inhalt, 120 Etappen; gelandet 11 → **9 %** (`fluege` 16, `zusatz` 9).
+Nach der früheren IB-Ausnahme wären es 25 Flüge mit 174 Etappen und 38 gelandeten gewesen (22 %) – das war zu hoch, weil die 9
+`klasse_fest`-Themen mitzählten.
+
 ## 3. Regeln (entschieden, mit Begründung)
 
 1. **Klasse eines Flugs in einer Schulart** = `thema_jahrgang(t)[sa]` (IB + 5) – dieselbe Quelle wie Lehrplan-Matrix, `schuljahr_stand` und
    die heutige App-Zahl. Ein Thema, das in mehreren Schularten vorkommt, zählt in jeder mit seinen Etappen.
-2. **Pflicht-Flug** (Nenner) = wie bisher je Schulart: Basis-Lehrplanquelle dieser Schulart (IB: jedes Thema mit MYP-Jahr, es gibt keine
-   bayerische Basisquelle), nicht Zusatz der Gruppe, **mit Inhalt** (Einheit `geprueft`/`freigegeben`). Themen ohne Inhalt haben keine
-   Etappen und können nicht in den Nenner; sie stehen in `lehrplan.ohne_inhalt`, damit die App „2 Flüge noch ohne Inhalt“ zeigen kann.
+2. **Pflicht-Flug** (Nenner) = aktive Basis-Lehrplanquelle **dieser** Schulart (`quelle.aktiv`, `rolle = 'basis'`, Eintrag nicht archiviert) –
+   **auch für IB** (Urteil 1314, Maßstab „am echten Lehrplan“): eine gesetzte Klassenstufe allein (`thema.klasse_fest`) ist keine
+   Pflichtzuordnung, solche Themen zählen als Zusatz (`lehrplan.ohne_basisquelle`). Nicht Zusatz der Gruppe (`thema.zusatz`).
+   **Mit Inhalt** = es gibt eine Einheit im Status `geprueft` oder `freigegeben` (neueste Version; `schule.thema_einheit`). Genau diese
+   Einheiten zeigt die App Kindern (`lernStandModell` blendet nur `entwurf` aus). Themen ohne solche Einheit haben keine Etappen und können
+   nicht in den Nenner; sie stehen in `lehrplan.ohne_inhalt`.
+   *Ausnahme `klassen`:* Das alte Feld behält seine Regel (IB: jedes Thema mit MYP-Jahr ist Pflicht), damit die laufende App unverändert
+   bleibt. Für ein Kind der Schulart IB weichen `klassen` und `schularten.ib_myp` deshalb ab; für alle anderen sind sie gleich (geprüft).
 3. **Gruppe** (Wahlpflichtfächergruppe/Zweig): eigene Schulart = Gruppe des Kindes (`kind_gruppe`, unverändert). Fremde Schulart =
    Standard-Gruppe: Realschule **`rs_I`** (mathematisch-naturwissenschaftlicher Zweig, umfasst den meisten Mathe-Stoff; gleiche Vorgabe wie
    `kind_zweig` ohne Zweig und `lernKindGruppe` in der App), IB **`myp_standard`**, Gymnasium `gym_by`. Die Gruppe steht in `schularten[sa].gruppe`.
@@ -109,7 +131,7 @@ Dass das Kind im Gymnasium geführt wird und Flug C über die Gymnasium-Linie ge
    Sonst gelandet = `thema_stufe.gelandet` (höchstens alle) – wie bisher.
 6. **Zusatz-Flüge** zählen nicht (stehen in `zusatz`), auch wenn eingeplant. Ob ein Flug eingeplant ist, spielt für den Nenner keine Rolle.
 7. **Klasse ohne Pflicht-Etappen**: `prozent = null` → Anzeige „–“, nie „0 %“ und nie „geschafft“ (0/0 ist nicht geschafft).
-8. **MYP**: MYP-Jahr 1–5 = Klasse 6–10 (`myp_jahr` mitgeliefert).
+8. **MYP**: MYP-Jahr 1–5 = Klasse 6–10 (`myp_jahr` mitgeliefert); Pflicht nur mit MYP-Basisquelle (Regel 2).
 
 ## 4. Anzeige-Regeln für die App
 
@@ -175,4 +197,5 @@ Echte Zahl: Meldung des Probelaufs („Laufzeit schuljahr_stand je Abruf: vorher
 3. **Gelandet bei nicht fertigen Flügen** = `thema_stufe.gelandet` (sitzende Etappen der Pflichtliste der eigenen Gruppe; bisherige Regel,
    damit `klassen` gleich bleibt). Gelandete Kür-Etappen zählen erst, wenn der Flug fertig ist. So lassen oder überall alle gelandeten Etappen zählen
    (würde auch `klassen` ändern)?
-4. Themen nur über `klasse_fest` eingeordnet (ohne Basis-Lehrplanquelle der Schulart) zählen als Zusatz (wie bisher). Richtig so?
+4. ~~klasse_fest ohne Basisquelle~~ entschieden (Urteil 1314): Zusatz, in allen Schularten einschließlich IB.
+5. Soll das alte Feld `klassen` für IB-Kinder später auf dieselbe Regel umgestellt werden (eigene App-Änderung)? Heute betrifft das kein Kind.

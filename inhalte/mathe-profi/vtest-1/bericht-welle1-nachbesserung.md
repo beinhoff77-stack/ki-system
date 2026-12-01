@@ -1,6 +1,6 @@
-# Welle 1: Nachbesserung der Test-Aufgaben (Endstand nach Runde 6)
+# Welle 1: Nachbesserung der Test-Aufgaben (Endstand nach Runde 7)
 
-Stand 01.12.2026, Zweig `schreiber-w1-fix3` (Runde 5 auf `lernen-app` 32fcfdf6, Runde 6 nach Übernahme von `lernen-app` 143fbbc9; Runden 2 bis 4 auf `schreiber-w1-fix2`). Nicht eingespielt; SQL-Pakete (`tools/tests/aus/`) nicht gebaut oder geändert.
+Stand 01.12.2026, Zweig `schreiber-w1-fix3` (Runde 5 auf `lernen-app` 32fcfdf6, Runde 6 nach Übernahme von `lernen-app` 143fbbc9, Runde 7 nach Übernahme von 4758c92e; Runden 2 bis 4 auf `schreiber-w1-fix2`). Nicht eingespielt; SQL-Pakete (`tools/tests/aus/`) nicht gebaut oder geändert.
 
 ## Herkunft
 
@@ -10,6 +10,7 @@ Stand 01.12.2026, Zweig `schreiber-w1-fix3` (Runde 5 auf `lernen-app` 32fcfdf6, 
 - **Runde 4:** Die Blindlösung der Etappe verhaeltnis (Stand 89ac7802) zeigte zweierlei. VT1B-039 hatte eine zweite Lesart und drei Lücken. VT1B-040 (allgemeine a, b) stufte der Leser als schwerste Aufgabe der Etappe ein, vor dem Test 037. Beide sind in Runde 4 überarbeitet.
 - **Runde 5:** Die Gegenprüfung 1307 zum Austausch-Paket der zwölf Kennungen bestätigte Technik, Sollantworten und Probelauf. Ihr Urteil lautete trotzdem NEIN, weil drei Tests nicht zu den anspruchsvollsten ihrer Etappe gehörten (VT2-098, VT1B-037, VT1A-031) und der Bericht die Blindlösung von 039 und 040 noch als offen führte. In Runde 5 sind nur diese drei Tests geändert; die übrigen neun der zwölf Kennungen bleiben, wie sie sind.
 - **Runde 6:** Die Blindlösung der Runde 5 fand keine Mängel: 037 auf Rang 1 von 7, 098 auf Rang 2, 031 auf Rang 2. Bei 031 gab es aber einen Grenzfall: Die richtige Möglichkeit nannte als einzige „plus und mal“, gab die Regel der Karte fast wörtlich wieder und war verschachtelt („ändert den Wert nur bei plus und mal nicht“). Außerdem ist die Live-id 48579 eine andere Übung als in Runde 5 angenommen (Mehl : Zucker 5 : 2 → 5 : 4). Deshalb wurden in Runde 6 die Möglichkeiten von 031 neu gefasst und der Zusammenhang von 037 gewechselt (Murmeln statt Mehl/Zucker).
+- **Runde 7:** Die Gegenprüfung 1313 hält VT2-098 für tragfähig und VT1B-037 für vertretbar; beide werden nicht mehr geändert. Offen blieb VT1A-031: Der Stamm verriet die Einordnung (A und C gegen B und D), und die einzige Möglichkeit, die A und C als reine Malrechnungen benennt, ließ sich an den sichtbaren Rechenzeichen wählen. Verlangt waren zwei Möglichkeiten mit derselben Einordnung, die sich erst an der rechnerischen Wirkung bei B und D unterscheiden.
 
 ## Gegenüber dem eingespielten Stand geänderte Kennungen (12)
 
@@ -50,39 +51,40 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 
 ## Je Aufgabe (Endstand)
 
-### VT1A-031 (zahlen.rechengesetze, vorteil, test) – Runden 5 und 6
+### VT1A-031 (zahlen.rechengesetze, vorteil, test) – Runden 5 bis 7
 
 - **Verlauf:**
   - vor Runde 1: □ · 23 · △ = 4 600 (zu schwer);
   - Runde 1: 25 · 37 · 4 · 48 mit gegebenem 37 · 48 (zu nah an der Karte);
-  - Runde 2: „Bei wie vielen der vier Umformungen A–D bleibt der Wert für jede Zahl □ gleich?“ (Zahl 2). Laut Gegenprüfung 1307 genügt Einsetzen von 200;
-  - Runde 5: Die Zeilen, die den Wert erhalten, stehen im Text; gefragt ist die Regel. Blindlösung: Grenzfall, weil die richtige Möglichkeit als einzige „plus und mal“ nennt, die Karten-Regel fast wörtlich wiedergibt und verschachtelt ist.
-- **Wortlaut alt (Runde 5):** Text wie unten, aber mit der Frage „Welche Regel erklärt alle vier Zeilen richtig?“. Möglichkeiten:
-  - „Zusammenfassen klappt immer dann, wenn dabei eine glatte Zahl entsteht: …“
-  - **„Tauschen und zusammenfassen ändert den Wert nur bei plus und mal nicht: A und C haben nur mal, B fasst bei minus und D bei geteilt zusammen.“**
-  - „Zusammenfassen klappt nur bei Zahlen, die direkt nebeneinander stehen: …“
-  - „Zusammenfassen klappt nur, wenn □ ganz vorn steht: …“
-- **Wortlaut neu (Runde 6, Auswahl, begruenden, Platz der richtigen Möglichkeit fest auf B):** „□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um. A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Begründung passt zu allen vier Zeilen?“
-  - A: „Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.“ (94 Zeichen)
-  - **B (richtig):** „Bei B wird bei minus zusammengefasst und bei D bei geteilt; A und C haben nur Malzeichen.“ (89)
-  - C: „Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.“ (88)
-  - D: „Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst.“ (86)
-- **Warum die richtige Möglichkeit nicht mehr am Wortlaut erkennbar ist:**
-  - Alle vier Möglichkeiten sind gleich gebaut (Grund für B, Grund für D; dann eine Aussage über A und C) und ähnlich lang.
-  - Zwei Möglichkeiten nennen Rechenarten (B und D).
-  - Keine gibt den Merksatz der Karte wieder, und es gibt kein „nur … nicht“.
-  - Jede Möglichkeit macht prüfbare Aussagen über die Zeilen. Man muss B und D wirklich ansehen:
-    - 25 · 4 = 100 ist glatt, das widerlegt A;
-    - 75 und 25 stehen nebeneinander, 8 und 125 nicht, das widerlegt C;
-    - in B und D bleibt die Reihenfolge, in A wird getauscht, das widerlegt D.
-  - Welche Rechenart beim Zusammenfassen den Wert ändert, sagt nur die Regel der Karte. Einsetzen liefert nur, was der Text schon sagt.
-- **Lösung:** B. Belege mit □ = 200: bei B links 100, rechts 150; bei D links 32, rechts 2. A und C enthalten nur Malzeichen.
-- **Vergleich mit den zwei härtesten Übungen der Etappe** (`inhalte/themen/zahlen.rechengesetze.json`):
-  - „Rechne geschickt: 1 + 2 + … + 20“: einen Trick auf eine Rechnung anwenden.
-  - „Welche Gleichung ist falsch? …“: eine Gleichung mit festen Zahlen; das geht auch durch Ausrechnen.
+  - Runde 2: Zählfrage „bei wie vielen …“ (durch Einsetzen lösbar);
+  - Runde 5: Die Regel war zu wählen; die richtige Möglichkeit gab die Karten-Regel fast wörtlich wieder;
+  - Runde 6: Begründung an den Zeilen; der Stamm verriet aber die Einordnung, und die richtige Möglichkeit war an den Rechenzeichen erkennbar (Gegenprüfung 1313).
+- **Wortlaut alt (Runde 6):** Stamm mit dem Satz „Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Begründung passt zu allen vier Zeilen?“. Möglichkeiten:
+  - „Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.“
+  - **„Bei B wird bei minus zusammengefasst und bei D bei geteilt; A und C haben nur Malzeichen.“**
+  - „Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.“
+  - „Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst.“
+- **Wortlaut neu (Runde 7, Auswahl, begruenden, richtige Möglichkeit fest an zweiter Stelle):** „□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um und glaubt, der Wert bleibe jedes Mal gleich. A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. Welche Aussage über die vier Umformungen stimmt für jede dieser Zahlen □?“
+  1. „Gleich bleiben dabei nur A und C; bei B zieht man rechts 100 zu viel ab, und bei D ist links 4-mal so viel wie rechts.“ (118 Zeichen)
+  2. **richtig:** „Gleich bleiben dabei nur A und C; bei B zieht man rechts 50 statt 100 ab, und bei D ist links 16-mal so viel wie rechts.“ (120)
+  3. „Gleich bleiben dabei nur A, C und D; bei D wird 25 · 4 nur zu 100 zusammengefasst, und bei B zieht man rechts 100 zu viel ab.“ (125)
+  4. „Gleich bleiben dabei nur A, B und C; bei B wird 75 − 25 nur früher gerechnet, und bei D ist links 4-mal so viel wie rechts.“ (123)
 
-  Der Test verlangt mehr: vier Zeilen mit vier Rechenarten, vier gleich gebaute Begründungen, jede an bestimmten Zeilen zu prüfen.
-- **Abgrenzung:** 032 vergleicht zwei Produkte; 034 (Schema) wählt eine richtige Zeile unter festen Rechnungen.
+  In der App stehen die Möglichkeiten ohne Buchstaben; die Nummern hier dienen nur dem Bericht, damit sie nicht mit den Zeilen A–D verwechselt werden.
+- **Bau:**
+  - Der Stamm nennt die Einordnung nicht mehr.
+  - Möglichkeit 1 und 2 haben dieselbe, richtige Einordnung (A und C) und unterscheiden sich erst an der Wirkung:
+    - Bei B werden links 75 + 25 = 100 abgezogen, rechts nur 75 − 25 = 50; rechts kommt also für jedes □ 50 mehr heraus. „100 zu viel abgezogen“ ist falsch.
+    - Bei D ist links □ : 25 · 4 = 4/25 von □, rechts □ : 100 = 1/100 von □; links ist also 16-mal so viel. „4-mal“ ist falsch, das wäre der Fehler, nur die 4 zu sehen.
+  - Möglichkeit 3 ordnet D falsch ein (geteilt und mal wie zweimal mal), Möglichkeit 4 ordnet B falsch ein (bei minus zusammengefasst wie bei plus). Ihre Wirkungs-Aussagen sind ebenfalls falsch.
+  - Alle vier Möglichkeiten sind gleich gebaut (Einordnung; Aussage zu B oder D; Aussage zu D oder B) und ähnlich lang; keine gibt den Merksatz der Karte wieder.
+- **Lösung:** Möglichkeit 2. Mit □ = 200 ist bei B links 100, rechts 150; bei D links 32, rechts 2. Bei jedem □ werden links 100 abgezogen, rechts 50, und links steht 4/25 von □, rechts 1/100 von □ (16-mal so viel).
+- **Vergleich mit den zwei härtesten Übungen der Etappe:**
+  - „Rechne geschickt: 1 + 2 + … + 20“: ein Trick für eine Rechnung.
+  - „Welche Gleichung ist falsch? …“: eine Gleichung mit festen Zahlen.
+
+  Der Test verlangt mehr: Einordnung aller vier Umformungen für alle □ und dazu die rechnerische Wirkung der beiden falschen.
+- **Abgrenzung:** 032 vergleicht zwei Produkte; 033 bestimmt die Wirkung eines falschen Ausgleichs bei minus (um 6 zu klein); 034 (Schema) wählt eine richtige Zeile unter festen Rechnungen. 031 und 033 teilen die Frage nach der Wirkung, aber 033 betrifft nur eine Umformung mit Ausgleich.
 
 ### VT1A-051 (zahlen.rechengesetze, sach, test) – Runde 1
 
@@ -191,7 +193,7 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 
 ## Gegenrechnung und Prüfungen (Endstand)
 
-- `vtest-1a/gegenrechnung.py`: 031 liest die Zeilen A–D aus dem Fragetext und wertet sie für □ = 200 … 9 900 aus (A und C gleich, B und D nicht). Seit Runde 6 werden die Behauptungen jeder Möglichkeit an den Zeilen nachgeprüft: Rechenzeichen, glatte Zahlen, Nachbarschaft der Zahlen, getauschte Reihenfolge. Nur bei der gespeicherten Möglichkeit stimmen alle (`wahl_genau`). 051 probiert die Einnahmen durch. Ergebnis: 195 Sollantworten, **0 Abweichungen**.
+- `vtest-1a/gegenrechnung.py`: 031 liest die Zeilen A–D aus dem Fragetext und wertet sie für □ = 200 … 9 900 aus (A und C gleich, B und D nicht). Seit Runde 7 wird jede Möglichkeit zerlegt in die Einordnung („Gleich bleiben dabei nur …“) und zwei Wirkungs-Aussagen. Jede Aussage wird für □ = 200 … 9 900 nachgerechnet: was bei B rechts und links abgezogen wird, ob rechts um 100 weniger herauskommt, welches Vielfache D links von rechts ist, ob B oder D den Wert erhält. Nur bei der gespeicherten Möglichkeit stimmen alle (`wahl_genau`); Möglichkeit 1 hat die richtige Einordnung, aber beide Wirkungen falsch. 051 probiert die Einnahmen durch. Ergebnis: 195 Sollantworten, **0 Abweichungen**.
 - `vtest-1b/gegenrechnung.py`: 037 probiert die blauen Murmeln vorher durch (rot = 3 · blau, danach 2 : 1). Die Schlüssel für 027, 028, 030, 032, 033 und 039 bleiben aus den Runden 1 bis 4. Ergebnis: 211 Aufgaben, davon 137 ganz neu berechnet, **0 Abweichungen**.
 - `vtest-2/gegenrechnung.py`: 098 geht alle Abschnitte d = z/n (auch Bruchteile) durch, baut den Strahl ab 340 Strich für Strich auf, nimmt den größten d, bei dem 400 und 520 auf Strichen und mindestens 3 Striche zwischen 340 und 400 liegen, und zählt die Abschnitte bis 520. 038 setzt alle Paare ein. Ergebnis: **0 Abweichungen**.
 - `bauen.py` in vtest-1a, vtest-1b und vtest-2: jeweils „OK“, `tools/vorrat_pruefen.py` (1b) 0 Meldungen. Bei 031 haben die festen Prüfungen in 1a in Runde 5 zweimal angeschlagen: Das Regelwort „darf“ stand nur in falschen Möglichkeiten, und die Lage der richtigen Antwort war ungleich verteilt; die Lage ist seitdem fest auf B. In Runde 6 schlugen sie erneut an: erst wegen gleichen Urteils (gemeinsamer Anfang vor „, weil“), dann wegen eines Zwillingspaars, das die richtige Möglichkeit enthielt. Beides ist durch Umformulieren behoben.
@@ -211,7 +213,8 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 
   Die Reihenfolge laut Leser war 037 > 041 > 039 > 040 > 038; der Test war nach Schritten die anspruchsvollste Aufgabe.
 - **Runde 5:** Für den getrennten Leser liegen die Dateien `/home/claude/arbeit/blind-w1fix5/` a.json (Etappe vorteil, VT1A-031 bis 035), b.json (verhaeltnis, VT1B-037 bis 041) und c.json (strahl_eintragen, VT2-095 bis 099) bereit. Dazu kommt auftrag.json: Die Aufgaben sollen gelöst und in die Etappe eingeordnet werden, im Vergleich mit den zwei härtesten Übungen je Etappe. Ergebnis: keine Mängel. 037 Rang 1 von 7, 098 Rang 2 von 7 (knapp hinter der Übung 34650), 031 Rang 2 von 7 mit Grenzfall (richtige Möglichkeit am Wortlaut der Karte erkennbar). Daraus folgt Runde 6.
-- **Runde 6:** Die Eingaben für den getrennten Leser liegen in `/home/claude/arbeit/blind-w1fix6/` (a.json: VT1A-031; b.json: VT1B-037). Die Blindlösung steht noch aus.
+- **Runde 6:** Eingaben in `/home/claude/arbeit/blind-w1fix6/` (a.json: VT1A-031; b.json: VT1B-037). Danach folgte die Gegenprüfung 1313 (siehe Herkunft).
+- **Runde 7:** Die Eingabe für den getrennten Leser liegt in `/home/claude/arbeit/blind-w1fix7/a.json` (ganze Etappe vorteil, VT1A-031 bis 035, damit der Leser einordnen kann). Die Blindlösung steht noch aus.
 
 ### Bekannte Grenzfälle außerhalb der zwölf Kennungen (nur vermerkt)
 
@@ -223,6 +226,7 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 
 ## Offen
 
-1. Die Blindlösung der Runde-6-Fassungen von VT1A-031 und VT1B-037 steht noch aus (Eingaben in blind-w1fix6).
-2. Die Grenzfälle außerhalb der zwölf Kennungen (VT2-096, -097, -099, VT1B-038) sind oben vermerkt und nicht bearbeitet.
-3. Nähe unter Geschwistern bei verschiedenem Zugang: 031 und 034 (beide beurteilen Umformungen; 034 wählt eine Zeile, 031 eine Begründung), 051 und 054, 098 und 097 (Striche statt Abschnitte), 037 und 040 (zu beiden Sorten kommt etwas dazu; 040 vergleicht nur, 037 stellt eine Gleichung auf).
+1. Die Blindlösung der Runde-7-Fassung von VT1A-031 steht noch aus (Eingabe in blind-w1fix7).
+2. Bei 031 lässt sich die Wirkung bei B und D auch durch Einsetzen einer Zahl ablesen (□ = 200: 100 gegen 150, 32 gegen 2). Weil beide Seiten mit □ gleichmäßig wachsen, gilt der Befund dann für jedes □. Die Möglichkeiten zwingen aber dazu, die Wirkung genau zu bestimmen (50 statt 100; 16-mal statt 4-mal), statt nur Gleich oder Ungleich festzustellen.
+3. Die Grenzfälle außerhalb der zwölf Kennungen (VT2-096, -097, -099, VT1B-038) sind oben vermerkt und nicht bearbeitet.
+4. Nähe unter Geschwistern bei verschiedenem Zugang: 031 und 033 (Wirkung einer falschen Umformung), 031 und 034, 051 und 054, 098 und 097, 037 und 040.

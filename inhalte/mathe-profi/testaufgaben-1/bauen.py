@@ -103,14 +103,15 @@ AUFGABEN = [
     dict(bb='BBT1-04', thema='messen.kreisberechnung', idx=45, einheit=29, alt_live=16736, g='verknuepfen',
          f={'text': 'Ein Kreis hat den Umfang 31,4 cm. Ein Quadrat hat denselben Flächeninhalt wie dieser Kreis. Wie lang ist eine Seite des Quadrats? '
                     'Runde auf eine Nachkommastelle. ' + PI_SATZ},
-         o={'wert': 8.9, 'einheit': 'cm', 'toleranz': 0.1}, c='round(8.857776461700, 1)',
+         o={'wert': 8.9, 'einheit': 'cm'}, c='round(8.857776461700, 1)', runden=1,
          w='r = u : (2 · π) = 31,4 : (2 · π) ≈ 5 cm (mit 3,14 genau 5 cm). A = π · 5² ≈ 78,5 cm². Die Quadratseite s erfüllt s · s ≈ 78,5: '
            '8,8 · 8,8 = 77,44 und 8,9 · 8,9 = 79,21; 78,5 liegt näher an 79,21, also s ≈ 8,9 cm.',
          loesung_pruefen='round(sqrt(PI * (31.4 / (2 * PI)) ** 2), 1)',
          wege=['sqrt(PI * (31.4 / (2 * PI)) ** 2)', 'sqrt(PI * R(31.4 / (2 * PI), 2) ** 2)', 'sqrt(R(PI * R(31.4 / (2 * PI), 2) ** 2, 1))'],
          fb=[(7.9, 'gleichen Umfang statt gleicher Fläche genommen: 31,4 : 4', '31.4 / 4'),
              (19.6, 'die Fläche durch 4 geteilt statt die Seite gesucht', '78.5 / 4'),
-             (17.7, 'den Durchmesser 10 cm als Radius genommen', '17.7'), (78.5, 'die Fläche statt der Seite angegeben (Wurzel vergessen)', '78.5')],
+             (17.7, 'den Durchmesser 10 cm als Radius genommen', '17.7'), (78.5, 'die Fläche statt der Seite angegeben (Wurzel vergessen)', '78.5'),
+             (8.8, 'abgeschnitten statt gerundet (8,85… -> 8,8)', '8.8'), (9.0, 'auf ganze Zentimeter gerundet statt auf eine Nachkommastelle', '9.0')],
          vergleich=[('T:messen.kreisberechnung#58', 'Radius eines Kreises mit der Fläche eines Quadrats (Fläche → r durch Probieren)'),
                     ('T:messen.kreisberechnung#40', '20 m Zaun als Quadrat oder Kreis: Flächenunterschied (Umfang → r → A)')],
          warum='Vier Schritte: Umfang → Radius (Etappe umfang), Fläche (diese Etappe), gleiche Fläche als Quadrat, Seite durch Probieren wie in #58. #58 geht von '
@@ -138,7 +139,9 @@ def pruefen():
         d = stellen(x['o'])
         for w in x.get('wege', []):
             for p in (math.pi, 3.14):
-                for v in ((ev(w, p), round(ev(w, p), d)) if d else (round(ev(w, p)),)):   # ganze Zahlen: nur gerundet (der Text verlangt ganze Einheiten)
+                if 'runden' in x: werte = (round(ev(w, p), x['runden']),)        # ohne Toleranz: jeder Weg muss auf genau den Sollwert runden (Gegenprüfung 1313)
+                else: werte = (ev(w, p), round(ev(w, p), d)) if d else (round(ev(w, p)),)   # ganze Zahlen: nur gerundet (der Text verlangt ganze Einheiten)
+                for v in werte:
                     if abs(v - soll) > T + 1e-9: F(f'{k}: Weg {w} mit π = {p} gibt {v} – außerhalb der Toleranz {T}')
         if 'kreis' in x['thema'] and x.get('pi_satz', True) and PI_SATZ not in x['f']['text']: F(f'{k}: π-Satz fehlt')
         if not x.get('pi_satz', True) and PI_SATZ in x['f']['text']: F(f'{k}: π-Satz soll fehlen (π kürzt sich)')

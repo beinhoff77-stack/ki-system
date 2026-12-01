@@ -533,6 +533,20 @@
      "regel_des_fehlbilds": null,
      "beschreibung": "die Fläche statt der Seite angegeben (Wurzel vergessen)",
      "c": "78.5"
+    },
+    {
+     "antwort": 8.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "abgeschnitten statt gerundet (8,85… -> 8,8)",
+     "c": "8.8"
+    },
+    {
+     "antwort": 9.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "auf ganze Zentimeter gerundet statt auf eine Nachkommastelle",
+     "c": "9.0"
     }
    ],
    "nachrechnung": [
@@ -564,8 +578,7 @@
     },
     "o": {
      "wert": 8.9,
-     "einheit": "cm",
-     "toleranz": 0.1
+     "einheit": "cm"
     },
     "w": "r = u : (2 · π) = 31,4 : (2 · π) ≈ 5 cm (mit 3,14 genau 5 cm). A = π · 5² ≈ 78,5 cm². Die Quadratseite s erfüllt s · s ≈ 78,5: 8,8 · 8,8 = 77,44 und 8,9 · 8,9 = 79,21; 78,5 liegt näher an 79,21, also s ≈ 8,9 cm.",
     "c": "round(8.857776461700, 1)"

@@ -462,3 +462,23 @@ test('Kreisring-Beispiel (Werkstatt 1156, Empfehlung): R = 5 cm, r = 2 cm – Ra
   assert.equal((Math.PI * (25 - 4)).toFixed(2), '65.97'); assert.equal((2 * Math.PI * 7).toFixed(2), '43.98');
   assert.ok(!JSON.stringify(D.tafeln).includes('50,27'), 'altes Beispiel nirgends mehr');
 });
+
+// ---------- App-20 (0.98.0): Regelbezug der Etappen (daten/regelbezug.json) ----------
+test('App-20: daten/regelbezug.json passt zum Bau; jede Kennung führt auf ein Blatt des Universums; „keine Regel“ hat keinen Eintrag; Rückfall über das Grundthema', () => {
+  const { bauenBezug, ZIEL_BEZUG } = require(path.join(root, 'tools', 'regeln_bauen.cjs'));
+  const bezug = bauenBezug(D); assert.equal(fs.readFileSync(ZIEL_BEZUG, 'utf8'), bezug.text, 'node tools/regeln_bauen.cjs ausführen');
+  const B = JSON.parse(bezug.text); const LK = JSON.parse(fs.readFileSync(path.join(root, 'inhalte/plan/regelbezug-lernkarten.json'), 'utf8'));
+  const sichten = L.ruSichten(I, (h) => '#/regeln/1-' + h, { klasse: 5, frage: '', bis: 'alle' }, 'kind');
+  const uni = sichten.seite('universum');
+  for (const [k, r] of Object.entries(B.regeln)) { assert.match(r.h, /^(r\d+|idee-[a-z]+-\d+)$/, k); assert.notEqual(sichten.seite(r.h), uni, `${k} → ${r.h}: eigenes Blatt`); }
+  let ohne = 0, mit = 0;
+  for (const t of Object.values(LK.themen)) for (const [lz, z] of Object.entries(t.lernkarten)) {
+    if (!z.regel) { ohne++; assert.equal(B.karten[t.thema_id]?.[lz], undefined, `${t.thema_id}/${lz}: keine Regel, kein Verweis`); }
+    else { mit++; assert.equal(B.karten[t.thema_id][lz], z.regel); assert.ok(B.etappen[z.regel].some((x) => x[0] === t.thema_id && x[2] === lz)); }
+  }
+  assert.equal(ohne, 18); assert.equal(mit, bezug.zahlen.mit);
+  const R = new Function(fs.readFileSync(path.join(root, 'lernen-regeln.js'), 'utf8') + '\nreturn { ruRegelDerEtappe };')();
+  const [t0, lz0] = [Object.keys(B.karten)[0], Object.keys(B.karten[Object.keys(B.karten)[0]])[0]];
+  assert.equal(R.ruRegelDerEtappe(B, [99999, Number(t0)], lz0).kennung, B.karten[t0][lz0], 'Teil-Thema ohne eigenen Eintrag → Grundthema');
+  assert.equal(R.ruRegelDerEtappe(B, [Number(t0)], 'gibt-es-nicht'), null);
+});

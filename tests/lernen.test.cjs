@@ -6233,9 +6233,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.97.2') && huelle.includes('./lernen-regeln.css?v=0.97.2'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.0') && huelle.includes('./lernen-regeln.css?v=0.99.0'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.97.2', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.0', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -9219,6 +9219,68 @@ test('1303/N5: Nachbessern bei Folge 1 ohne karte.sitzt – erst Stand neu laden
   assert.equal(await page.locator('.lr-nb-fertig').count(), 0); assert.match(await page.locator('main').innerText(), /AN BORD/, 'Rückmeldung bleibt stehen');
 });
 
+// ---------- App-20 (0.98.0): Regel-Universum ↔ Erklärungen (nur freiwillig) ----------
+// Test-Regelbezug (statt der echten Datei, deren Themennummern die Testdaten nicht kennen): Einheit 1 = Thema 1, „stellenwert“ → Rechenregel 1, „strahl“ ohne Regel
+const APP20_BEZUG = { regeln: { 'rr.stellenwert': { name: 'Stellenwert', h: 'r1' } }, karten: { 1: { stellenwert: 'rr.stellenwert', binomisch: 'rr.stellenwert' } },
+  etappen: { 'rr.stellenwert': [[1, 1, 'stellenwert', 'Welchen Wert hat eine Ziffer?'], [1, 3, 'binomisch', 'Binomische Formeln'], [5, 2, 'komma', 'Komma verschieben'], [6, 1, 'gross', 'Große Zahlen'],
+    [7, 1, 'a', 'Etappe A'], [7, 2, 'b', 'Etappe B'], [7, 3, 'c', 'Etappe C'], [7, 4, 'd', 'Etappe D'], [9, 1, 'weit', 'Weit weg (Klasse 9)']] },
+  themen: { 1: { titel: 'Natürliche Zahlen', ort: 'Rom', kl: { gym_by: 5 } }, 5: { titel: 'Dezimalzahlen', ort: 'Paris', kl: { gym_by: 6 } }, 6: { titel: 'Große Zahlen', ort: 'Wien', kl: { gym_by: 4 } },
+    7: { titel: 'Sammelflug', ort: 'Bern', kl: { gym_by: 5 } }, 9: { titel: 'Später', ort: 'Oslo', kl: { gym_by: 9 } } } };
+const app20Setup = async (t, opt = {}) => {
+  const anpassen = (a, e) => { if (a === 'schule_uebersicht' && e?.einheiten) return { ...e, einheiten: e.einheiten.map((x) => (x.id === 1 ? { ...x, thema_id: 1 } : x)) }; return e; };
+  const r = await setup(t, { gestaltung: 'tag', anpassen, ...opt });
+  await r.page.route('**/daten/regelbezug.json*', (x) => x.fulfill({ contentType: 'application/json', body: JSON.stringify(APP20_BEZUG) }));
+  return r;
+};
+test('App-20 Schritt 1: Erklärung mit Link „Dazu im Regel-Universum: Stellenwert“ (Etappe ohne Regel: kein Link); Blatt über der Seite ohne Adresswechsel; Zurück-Knopf, Zurück-Taste und Escape führen zur Erklärung bzw. Aufgabe mit Eingabe zurück; keine Messung', async (t) => {
+  const { page, calls } = await app20Setup(t);
+  await page.goto(origin + '/#/lerneinheit/1-1-erklaeren-1');
+  const link = page.locator('.lr-lernkarte .lr-ru-bezug-link'); await link.waitFor();
+  assert.equal((await page.locator('.lr-lernkarte .lr-ru-bezug').innerText()).trim(), 'Dazu im Regel-Universum: Stellenwert ›');
+  await page.locator('.lr-lernkarte .lr-ru-bezug').scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(root, 'test-results/app20-link-390.png') });
+  const adresse = await page.evaluate(() => location.hash); const n0 = calls.length;
+  await link.click(); const blatt = page.locator('.ru-blatt'); await blatt.waitFor();
+  assert.match(await blatt.locator('.ru-seite').innerText(), /Stellenwert/); assert.equal(await page.evaluate(() => location.hash), adresse, 'kein Adresswechsel');
+  await page.screenshot({ path: path.join(root, 'test-results/app20-blatt-390.png') });
+  // im Blatt weiterblättern bleibt im Blatt (Brotkrumen → Universum)
+  await blatt.locator('.ru-pfad a').first().click(); await blatt.locator('.ru-universum').waitFor(); assert.equal(await page.evaluate(() => location.hash), adresse);
+  await blatt.getByRole('button', { name: '‹ Zurück zur Erklärung' }).click(); await blatt.waitFor({ state: 'detached' });
+  assert.equal(await page.evaluate(() => location.hash), adresse); await page.locator('.lr-lernkarte h3', { hasText: 'Welchen Wert hat eine Ziffer?' }).waitFor();
+  assert.deepEqual(calls.slice(n0).map((c) => c.aktion).filter((a) => a && !['schule_konto', 'schule_uebersicht'].includes(a)), [], 'keine neue Serverabfrage, keine Messung');
+  // Zurück-Taste schließt das Blatt, die Seite bleibt
+  await link.click(); await blatt.waitFor(); await page.goBack(); await blatt.waitFor({ state: 'detached' }); assert.equal(await page.evaluate(() => location.hash), adresse);
+  await link.click(); await blatt.waitFor(); await page.keyboard.press('Escape'); await blatt.waitFor({ state: 'detached' });
+  // Etappe ohne Regel: kein Link
+  await page.getByRole('button', { name: /Nächste Etappe/ }).click(); await page.locator('.lr-lernkarte h3', { hasText: 'Zahlenstrahl' }).waitFor(); await page.waitForTimeout(200);
+  assert.equal(await page.locator('.lr-lernkarte .lr-ru-bezug-link').count(), 0);
+  // Üben: Eingabe bleibt stehen
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); const feld = page.getByRole('textbox', { name: 'Antwort' }); await feld.fill('2 000');
+  await page.getByRole('button', { name: 'Erklärung ansehen' }).click(); const l2 = page.locator('.lr-nochmal .lr-ru-bezug-link'); await l2.waitFor();
+  await l2.click(); await blatt.waitFor(); await blatt.getByRole('button', { name: '‹ Zurück zur Aufgabe' }).click(); await blatt.waitFor({ state: 'detached' });
+  assert.equal(await feld.inputValue(), '2 000', 'Aufgabenzustand bleibt'); assert.equal(await page.locator('.lr-nochmal').isVisible(), true);
+});
+test('App-20 Schritt 2: Regelblatt „Kommt bei dir vor in“ – Etappen der Klasse ± 1 mit Stand aus der geladenen Reisekarte, antippbar zur Erklärung; ohne Karte ohne Stand; bis 6, Rest aufklappbar', async (t) => {
+  const { page } = await app20Setup(t, { rolle: 'kind' });
+  await page.goto(origin + '/#/regeln/1-r1'); const sek = page.locator('.ru-vorkommen'); await sek.waitFor();
+  const titel = await sek.locator('.ru-vk-titel').allInnerTexts();
+  assert.ok(!titel.includes('Weit weg (Klasse 9)'), 'nur Klasse ± 1'); assert.equal(titel.length, 8);
+  assert.equal(await sek.locator(':scope > .ru-vk-liste > li').count(), 6); assert.equal(await sek.locator('details.ru-vk-mehr summary').innerText(), 'Noch 2 Etappen');
+  assert.equal(await sek.locator('.ru-vk-stand').count(), 0, 'Reisekarte nicht geladen → ohne Stand');
+  // Reisekarte in dieser Sitzung geladen (hier gesetzt wie von schule_reise_karte): Stand je Etappe
+  await page.evaluate(() => { lernReiseKarteAlt.set(1, { kontinente: [{ fluege: [{ thema_id: 1, land: 'Italien', staedte: [{ nr: 1, lernziel: 'stellenwert', name: 'Rom', stand: 'gelandet' }, { nr: 3, lernziel: 'binomisch', name: 'Mailand', stand: 'begonnen' }] },
+    { thema_id: 5, staedte: [{ nr: 2, lernziel: 'komma', name: 'Paris', stand: 'offen' }] }] }] }); location.hash = '#/regeln/1-universum'; });
+  await page.locator('.ru-universum').waitFor(); await page.evaluate(() => { location.hash = '#/regeln/1-r1'; }); await sek.waitFor();
+  const zeilen = await sek.locator(':scope > .ru-vk-liste > li').allInnerTexts();
+  assert.match(zeilen[0], /Welchen Wert hat eine Ziffer\?[\s\S]*Rom · Natürliche Zahlen · Klasse 5[\s\S]*sitzt/); assert.match(zeilen[1], /Binomische Formeln[\s\S]*Mailand[\s\S]*offen/);
+  assert.match((await sek.locator('li').allTextContents()).find((z) => z.includes('Komma')), /Paris · Dezimalzahlen · Klasse 6noch nicht dran/);
+  assert.doesNotMatch(zeilen[2], /sitzt|offen|noch nicht dran/, 'Flug nicht auf der Karte des Kindes: ohne Stand');
+  await page.screenshot({ path: path.join(root, 'test-results/app20-vorkommen-390.png'), fullPage: true });
+  assert.equal(await sek.locator('a.ru-vk-ziel').count(), 2, 'nur Flüge des Kindes (Einheit 1) antippbar');
+  await sek.locator('a.ru-vk-ziel', { hasText: 'Binomische Formeln' }).click(); await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3$/);
+  await page.locator('.lr-lernkarte h3', { hasText: 'Binomische Formeln' }).waitFor();
+  await page.goBack(); await sek.waitFor(); // zurück zum Regelblatt
+});
+
 // ---------- Gegenprüfung 1308 ----------
 // P1: erste Antwort ohne sitzt → Konto neu geladen (neue Liste, neue Objekte), nächste Antwort sitzt = true → der Weiter-Knopf zeigt die NÄCHSTE offene Etappe
 const p1Lauf = async (t, nb) => {
@@ -9256,4 +9318,244 @@ test('1308/Zusatz: Hauptring im Schuljahresblatt hat einen eigenen Vorlesetext (
     await page.goto(origin + '/#/reise/1'); await page.locator('.rk-sj-zeile').first().click(); await page.locator('.lr-sj-blatt .lr-sj-karte').waitFor();
     assert.equal(await page.locator('.lr-sj-blatt .lr-sj-ring').getAttribute('aria-label'), soll); await page.close();
   }
+});
+
+// ---------- App-22 (0.98.0): Formel-Ansicht im Regel-Universum ----------
+test('App-22/1: Gebiet „Fläche und Raum“ – Unter-Tafeln als eigene Kacheln (kein Textlink), führen zur richtigen Adresse; „Formeln auf einen Blick“ mit zwei Knöpfen zu den Einzelansichten', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'tag', rolle: 'kind' });
+  await page.goto(origin + '/#/regeln/1-gebiet-fur'); const blick = page.locator('.ru-blick'); await blick.waitFor();
+  assert.equal(await blick.locator('.ru-blick-unter').count(), 0, 'kein Textlink mehr');
+  const hrefs = await blick.locator('a.ru-blick-k').evaluateAll((xs) => xs.map((x) => [x.querySelector('b').textContent, x.getAttribute('href')]));
+  for (const [titel, ziel] of [['Flächen und Umfänge im Einzelnen', '#/regeln/1-tafel-formeln-flaechen'], ['Körper im Einzelnen', '#/regeln/1-tafel-formeln-koerper']]) {
+    assert.ok(hrefs.some(([b, h]) => b === titel && h === ziel), `${titel} → ${ziel}: ${JSON.stringify(hrefs)}`);
+    const k = blick.locator('a.ru-blick-k', { hasText: titel }); assert.equal(await k.locator('svg').count() >= 1, true, 'Symbol'); assert.ok((await k.locator('small').innerText()).length > 10, 'Beschreibung');
+  }
+  await blick.locator('a.ru-blick-k', { hasText: 'Körper im Einzelnen' }).click(); await page.waitForURL(/#\/regeln\/1-tafel-formeln-koerper$/); await page.locator('#ru-tf-prisma').waitFor();
+  await page.goto(origin + '/#/regeln/1-tafel-formeln'); const kn = page.locator('.ru-tafel-einzeln a.ru-tafel-einzeln-k'); await kn.first().waitFor();
+  assert.deepEqual(await kn.evaluateAll((xs) => xs.map((x) => x.getAttribute('href'))), ['#/regeln/1-tafel-formeln-flaechen', '#/regeln/1-tafel-formeln-koerper']);
+  const tab = await page.locator('.ru-tafel-matrix').first().boundingBox(), knb = await kn.first().boundingBox(); assert.ok(knb.y < tab.y, 'Knöpfe über der Tabelle');
+});
+test('App-22/2: Figurenkarten (Flächen und Körper) bei 360/400/820/1280, hell und dunkel – Titel bricht nie im Wort, keine doppelte Bezeichnung ohne Figur, Zeichnung schmal ≥ 40 % der Karte', async (t) => {
+  const fs2 = require('node:fs'); const ordner = path.join(root, 'test-results/app22'); fs2.mkdirSync(ordner, { recursive: true });
+  for (const g of ['tag', 'nacht']) {
+    const { page } = await setup(t, { gestaltung: g, rolle: 'kind' });
+    for (const b of [360, 400, 820, 1280]) {
+      await page.setViewportSize({ width: b, height: 900 });
+      for (const tafel of ['formeln-flaechen', 'formeln-koerper']) {
+        await page.goto(origin + '/#/regeln/1-tafel-' + tafel); await page.locator('.ru-tafel-figur').first().waitFor(); await page.waitForTimeout(100);
+        await page.addStyleTag({ content: '.ru .ru-kopf { position: static !important; }' }); // nur für die Fotos: die klebende Kopfzeile verdeckt sonst Teile der Karte
+        const r = await page.evaluate(() => [...document.querySelectorAll('.ru-tafel-figur')].map((sec) => {
+          const h = sec.querySelector('.ru-tafel-figur-titel'); const woerter = []; const tn = h.firstChild; let i = 0;
+          for (const w of tn.textContent.split(' ')) { const rg = document.createRange(); rg.setStart(tn, i); rg.setEnd(tn, i + w.length); woerter.push([w, [...rg.getClientRects()].filter((x) => x.width > 0).length]); i += w.length + 1; }
+          const dts = [...sec.querySelectorAll('.ru-tafel-bez > div')].map((d) => [d.querySelector('dt').textContent, !!d.querySelector('.ru-tafel-bez-fig')]);
+          const doppelt = dts.filter(([z], k) => dts.findIndex(([y]) => y === z) !== k || dts.filter(([y]) => y === z).length > 1).filter(([, fig]) => !fig).map(([z]) => z);
+          const bild = sec.querySelector('.ru-tafel-bild svg').getBoundingClientRect().width, karte = sec.getBoundingClientRect().width;
+          return { id: sec.id, name: h.textContent, imWort: woerter.filter(([, n]) => n > 1).map(([w]) => w), doppelt, anteil: bild / karte, titelBreite: h.getBoundingClientRect().width / (karte - 28) };
+        }));
+        for (const x of r) {
+          assert.deepEqual(x.imWort, [], `${g} ${b}px ${x.name}: Umbruch im Wort`); assert.deepEqual(x.doppelt, [], `${g} ${b}px ${x.name}: doppelte Bezeichnung ohne Figur`);
+          if (b <= 400) { assert.ok(x.anteil >= 0.4, `${g} ${b}px ${x.name}: Zeichnung ${Math.round(x.anteil * 100)} %`); assert.ok(x.titelBreite > 0.9, `${g} ${b}px ${x.name}: Titel volle Breite`); }
+        }
+        for (const a of (tafel === 'formeln-flaechen' ? ['drachen', 'ausschnitt', 'trapez'] : ['prisma', 'kegel'])) {
+          const sec = page.locator('#ru-tf-' + a); await sec.scrollIntoViewIfNeeded(); await sec.screenshot({ path: path.join(ordner, `${a}-${b}-${g === 'tag' ? 'hell' : 'dunkel'}.png`) });
+        }
+      }
+      if (b === 400) { await page.goto(origin + '/#/regeln/1-gebiet-fur'); await page.locator('.ru-blick').waitFor(); await page.locator('.ru-blick').screenshot({ path: path.join(ordner, `gebiet-auf-einen-blick-400-${g === 'tag' ? 'hell' : 'dunkel'}.png`) });
+        await page.goto(origin + '/#/regeln/1-tafel-formeln'); await page.locator('.ru-tafel-einzeln').waitFor(); await page.screenshot({ path: path.join(ordner, `formeln-knoepfe-400-${g === 'tag' ? 'hell' : 'dunkel'}.png`) }); }
+    }
+    await page.goto(origin + '/#/regeln/1-tafel-formeln-flaechen');
+    await page.locator('#ru-tf-drachen').waitFor();
+    const bez = await page.locator('#ru-tf-drachen .ru-tafel-bez > div').allInnerTexts();
+    assert.ok(bez.some((x) => /^a\s+erste Seitenlänge \(Drachenviereck\)/.test(x)) && bez.some((x) => /^a\s+Seitenlänge \(Raute\)/.test(x)), JSON.stringify(bez));
+    await page.close();
+  }
+});
+
+// ---------- App-23 (0.98.0): „Prozent überall“ – schuljahr_stand.schularten (SJ-S3), rückwärtskompatibel ----------
+const A23_BAU = (klasse, prozent, ff, fg, eg, haupt = false, extra = {}) => ({ klasse, myp_jahr: extra.myp ?? null, haupt, prozent, fluege: { gesamt: fg, fertig: ff, offen: fg - ff },
+  etappen: { gesamt: eg, gelandet: prozent === null ? 0 : Math.round((prozent * eg) / 100), offen: 0 }, ring: { kann: 0, wdh: 0, an: 0 }, lehrplan: { fluege: fg + 1, ohne_inhalt: 1, pflicht: fg, pflicht_ohne_inhalt: 0 } });
+const A23_SJ = () => { const sj = KJ_SJ(5); sj.schularten = {
+  gym_by: { eigen: true, gruppe: 'gym_by', klassen: [A23_BAU(5, 26, 2, 15, 112, true), A23_BAU(6, 0, 0, 11, 82), A23_BAU(7, 5, 0, 12, 70), A23_BAU(8, 0, 0, 14, 90), A23_BAU(9, 0, 0, 12, 80), A23_BAU(10, null, 0, 0, 0)] },
+  rs_by: { eigen: false, gruppe: 'rs_I', klassen: [A23_BAU(5, 40, 3, 9, 60, true), A23_BAU(6, null, 0, 0, 0), A23_BAU(7, 12, 1, 8, 50), A23_BAU(8, 100, 0, 0, 0), A23_BAU(9, 0, 0, 9, 55), A23_BAU(10, 0, 0, 7, 40)] },
+  ib_myp: { eigen: false, gruppe: 'myp_standard', klassen: [6, 7, 8, 9, 10].map((k, i) => A23_BAU(k, i === 0 ? 31 : 0, i === 0 ? 2 : 0, 8, 50, false, { myp: k - 5 })) } };
+  return sj; };
+test('App-23: mit schularten zeigt jeder Ring und jede Kopfkachel die Etappen-Prozentzahl seiner Schulart (null → „–“, 0/0 nie ✓), Lehrer-Kachel „andere Schularten“ mit Prozent; ohne Feld bleibt die bisherige Anzeige', async (t) => {
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ sj: A23_SJ() }) }); await page.setViewportSize({ width: 400, height: 900 });
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor();
+    const minis = await page.locator('.lr-mini').allInnerTexts(); const rs = minis.find((x) => /^RS/.test(x.trim())) || '';
+    assert.match(minis.find((x) => /^GYM/.test(x.trim())), /26 % · 2\/15 Pflichtflüge/); assert.match(rs, /40 % · 3\/9 Pflichtflüge/, JSON.stringify(minis));
+    const ringe = Object.fromEntries(await page.locator('.lr-lp-halt').evaluateAll((as) => as.map((a) => [a.getAttribute('aria-label').replace(/ – deine Stufe$/, ''), a.querySelector('.lr-lp-wert')?.textContent || ''])));
+    const rk = (re) => Object.entries(ringe).find(([l]) => re.test(l)) || ['', ''];
+    assert.match(rk(/^Realschule Klasse 7/)[0], /12 Prozent der Etappen, 1 von 8 Pflichtflügen gelandet/); assert.equal(rk(/^Realschule Klasse 7/)[1], '12%');
+    assert.match(rk(/^Realschule Klasse 6/)[0], /keine Pflicht-Etappen/); assert.equal(rk(/^Realschule Klasse 6/)[1], '–');
+    assert.equal(rk(/^Realschule Klasse 8/)[1], '–', '0/0 mit prozent 100 vom Server: kein ✓, „–“');
+    assert.equal(rk(/^Gymnasium Klasse 10/)[1], '–'); assert.equal(rk(/^Gymnasium Klasse 7/)[1], '5%');
+    assert.match(rk(/^IB MYP-Jahr 1/)[0], /31 Prozent der Etappen, 2 von 8 Pflichtflügen gelandet/); assert.equal(rk(/^IB MYP-Jahr 1/)[1], '31%');
+    assert.match(await page.locator('.lr-mass-erkl').innerText(), /im Lehrplan der jeweiligen Schulart/);
+    await page.screenshot({ path: path.join(root, 'test-results/app23-stand-400-mit-feld.png'), fullPage: true });
+    await page.goto(origin + '/#/lernen'); const a = page.locator('.lst-kind', { hasText: 'Kind A' }); await a.waitFor();
+    await a.locator('.lst-z-schuljahr').getByText('andere Schularten').click();
+    assert.equal(await a.locator('.lst-schularten p').innerText(), 'Realschule Kl. 5: 40 % · 3/9 Pflichtflüge · IB MYP: ab Kl. 6');
+    await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ sj: KJ_SJ(5) }) }); await page.setViewportSize({ width: 400, height: 900 }); // ohne Feld: wie bisher
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor();
+    const rs = (await page.locator('.lr-mini').allInnerTexts()).find((x) => /^RS/.test(x.trim())) || ''; assert.doesNotMatch(rs, /%/); assert.match(rs, /Flüge/);
+    const r7 = await page.locator('.lr-lp-halt').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label')).find((l) => /^Realschule Klasse 7/.test(l)));
+    assert.match(r7, /von \d+ Flügen gelandet/); assert.doesNotMatch(await page.locator('.lr-mass-erkl').innerText(), /jeweiligen Schulart/);
+    await page.screenshot({ path: path.join(root, 'test-results/app23-stand-400-ohne-feld.png'), fullPage: true }); await page.close(); }
+});
+
+// ---------- App-24 (0.99.0): Zieldatum je Kind (ZD-S1) ----------
+// Beispiel-Daten (erfunden) im Format von inhalte/plan/zd-s1-schnittstelle.md, Abschnitt 3
+const ZD_ZIEL = (lage, mehr = {}) => {
+  const p = { hinterher: ['2027-02-12', 12, 3.7], im_plan: ['2027-01-29', -2, 1.3], schneller: ['2027-01-12', -19, 1.1], geschafft: [null, null, null], keine_prognose: [null, null, 1.6] }[lage];
+  return { ziel_id: 12, titel: 'Klasse 5 fertig', status: lage === 'geschafft' ? 'erreicht' : 'aktiv', zieldatum: '2027-01-31', tempo_art: 'lerntag', prognose_datum: p[0], tage_abstand: p[1], lage,
+    grund: lage === 'keine_prognose' ? 'zu_wenig_lerntage' : null, geschafft_am: lage === 'geschafft' ? '2026-11-28' : null, offene_etappen: lage === 'geschafft' ? 0 : 46,
+    verbleibende_lerntage: 35.7, noetig_je_lerntag: p[2], tempo: { etappen_je_lerntag: lage === 'keine_prognose' ? null : 1.4, etappen_je_woche: 7, landungen: 14, lerntage: 10 },
+    kalender: { lerntage_woche: 5, schwelle_tage: 5, mindest_lerntage: 3, pausen: [] },
+    bedingungen: [{ schulart: 'gym_by', klasse: 5, myp_jahr: null, soll_prozent: 100, ist_prozent: lage === 'geschafft' ? 100 : 74, etappen_fehlen: 29, ohne_pflicht: false, erfuellt: lage === 'geschafft' },
+      { schulart: 'rs_by', klasse: 5, myp_jahr: null, soll_prozent: 80, ist_prozent: 85, etappen_fehlen: 0, ohne_pflicht: false, erfuellt: true }],
+    bedingungen_erfuellt: 1, bedingungen_gesamt: 2, alle_erfuellt: lage === 'geschafft', heute: '2026-12-01',
+    prognosen: { lerntag: { prognose_datum: p[0], tage_abstand: p[1], lage }, woche: { prognose_datum: p[0] ? '2027-02-15' : null, tage_abstand: 15, lage: 'hinterher' } }, ...mehr };
+};
+// Server mit ZD-S1 nachstellen: ziel in schule_konto und schule_uebersicht.lernende[]; ziel === undefined → Feld fehlt ganz (Server alt)
+const zdServer = (ziel, { vorschau = null, aktionenFehlen = false } = {}) => {
+  const rk = rkServer(); const aufrufe = [];
+  const f = (a, e, d) => {
+    if (a.startsWith('schule_ziel_')) { aufrufe.push({ a, d }); if (aktionenFehlen) return null; if (a === 'schule_ziel_vorschau') return { ok: true, vorschau: true, ziel: vorschau || ZD_ZIEL('hinterher') };
+      if (a === 'schule_ziel_lesen') return { ok: true, ziel, verlauf: [...(ziel ? [{ id: 12, titel: ziel.titel, status: ziel.status, zieldatum: ziel.zieldatum }] : []), { id: 7, titel: 'Klasse 4 fertig', status: 'erreicht', zieldatum: '2026-09-30', erreicht_am: '2026-09-20' }], pausen: [] };
+      return { ok: true, ziel_id: 12, ziel }; }
+    const r = rk.anpassen(a, e, d); if (ziel === undefined || !r) return r;
+    if (a === 'schule_konto') { const z = ziel ? { ...ziel } : null; if (z) delete z.prognosen; return { ...r, ziel: z }; }
+    if (a === 'schule_uebersicht') return { ...r, lernende: (r.lernende || []).map((l) => (l.id === 1 ? { ...l, ziel } : l)) };
+    return r; };
+  f.neueAktionen = true; f.aufrufe = aufrufe; return f;
+};
+const ZD_FOTOS = '/home/claude/arbeit/zd-fotos';
+test('App-24 Kind: Datumsstempel über der Karte je Lage (Wort UND Form, nie nur Farbe), Zeile „Etappen je Lerntag“; ohne Ziel oder ohne Feld nichts; Karte unverändert', async (t) => {
+  require('node:fs').mkdirSync(ZD_FOTOS, { recursive: true });
+  const erwartet = { hinterher: ['VERSPÄTET', '12. FEB', /^3,7 Etappen\/Lerntag\nZiel 31\.01\. · du: 1,4$/], im_plan: ['IM PLAN', '29. JAN', /^1,3 Etappen\/Lerntag\nZiel 31\.01\. · du: 1,4$/],
+    schneller: ['FRÜHER DA', '12. JAN', /^1,1 Etappen\/Lerntag/], geschafft: ['GESCHAFFT', '28. NOV', /^Ziel geschafft\nam 28\.11\.2026$/], keine_prognose: ['', '31. JAN', /^1,6 Etappen\/Lerntag\nZiel 31\.01\.$/],
+    hinterher_ohne_tempo: ['VERSPÄTET', '31. JAN', /^3,7 Etappen\/Lerntag\nZiel 31\.01\. · zurzeit kein Tempo$/] };
+  for (const [fall, [wort, datum, zeile]] of Object.entries(erwartet)) for (const g of fall === 'hinterher' ? ['tag', 'nacht', 'alt'] : ['tag']) {
+    const lage = fall === 'hinterher_ohne_tempo' ? 'hinterher' : fall;
+    const ziel = fall === 'hinterher_ohne_tempo' ? ZD_ZIEL('hinterher', { prognose_datum: null, tage_abstand: null, grund: 'keine_landung', tempo: { etappen_je_lerntag: null } }) : ZD_ZIEL(lage);
+    const { page } = await setup(t, { gestaltung: g, anpassen: zdServer(ziel) }); await page.setViewportSize({ width: 400, height: 860 });
+    if (g === 'alt') page._ohneKarte = true;
+    await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
+    assert.equal(await zd.locator('.zd-wort').innerText(), wort, lage); assert.equal(await zd.locator('.zd-datum').innerText(), datum, lage);
+    assert.match((await zd.locator('.zd-text').innerText()).replace(/\n+/g, '\n').trim(), zeile, fall); assert.match(await zd.getAttribute('aria-label'), /Ziel/);
+    if (g !== 'alt') { assert.equal(await page.locator('.rk-karte').count(), 1); const s = await zd.boundingBox(), k = await page.locator('.rk-karte').boundingBox(); assert.ok(s.y + s.height <= k.y + 1, 'Stempel über der Karte, nicht darin'); }
+    assert.match(await zd.getAttribute('aria-label'), lage === 'geschafft' ? /geschafft/ : /Ziel 31\. Januar/);
+    const sb = await zd.boundingBox(); assert.ok(sb.height <= 90, `${fall}: kompakt (${Math.round(sb.height)} px hoch)`);
+    await page.screenshot({ path: `${ZD_FOTOS}/kind-start-${fall}-${{ tag: 'hell', nacht: 'dunkel', alt: 'alte-gestaltung' }[g]}-400.png`, fullPage: false });
+    await page.close();
+  }
+  // Formen unterscheiden sich (nicht nur Farbe)
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('schneller')) }); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor();
+    assert.equal(await page.locator('.lr-zd-stempel').evaluate((x) => getComputedStyle(x).borderTopStyle), 'double'); await page.close(); }
+  for (const ziel of [null, undefined]) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ziel) }); await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte').waitFor(); await page.waitForTimeout(300);
+    assert.equal(await page.locator('.lr-zd').count(), 0, `ziel ${ziel}: nichts`); await page.close(); }
+});
+test('App-24 Kind: neues Datum nach einer Landung → Stempel-Animation (nur bei Änderung, nicht bei reduzierter Bewegung)', async (t) => {
+  let ziel = ZD_ZIEL('hinterher'); const srv = zdServer(undefined); const f = (a, e, d) => { const r = srv(a, e, d); return a === 'schule_konto' && r ? { ...r, ziel } : r; }; f.neueAktionen = true;
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: f }); await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd').waitFor();
+  assert.equal(await page.locator('.lr-zd-stempel.zd-neu').count(), 0, 'erstes Zeigen ohne Animation');
+  ziel = ZD_ZIEL('im_plan'); await page.evaluate(() => { lernVergessen(1); render(); }); await page.locator('.lr-zd[data-lage="im_plan"]').waitFor();
+  assert.equal(await page.locator('.lr-zd-stempel.zd-neu').count(), 1, 'Datum geändert → Animation');
+  await page.emulateMedia({ reducedMotion: 'reduce' }); assert.equal(await page.locator('.lr-zd-stempel').evaluate((x) => getComputedStyle(x).animationName), 'none');
+});
+test('App-24 Kind: „Mein Weg → Stand“ mit Ziel-Block über den Stand-Inhalten (Ankunft, Lage, Zahlen, Bedingungen als Balken); ohne Ziel nichts', async (t) => {
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.setViewportSize({ width: 400, height: 900 });
+    await page.goto(origin + '/#/weg/1-stand'); const b = page.locator('.lr-zd-weg'); await b.waitFor(); await page.waitForTimeout(200);
+    const txt = await b.innerText(); assert.match(txt, /Ankunft voraussichtlich\s*12\.02\.2027/); assert.match(txt, /VERSPÄTET/); assert.match(txt, /Zieldatum 31\.01\.2027 · 12 Tage hinterher/);
+    assert.match(txt, /3,7\s*nötig je Lerntag/); assert.match(txt, /1,4\s*schaffst du gerade/); assert.match(txt, /Gymnasium Kl\. 5: 74 % von 100 %/); assert.match(txt, /Realschule Kl\. 5: 85 % von 80 % ✓/);
+    const bb = await b.boundingBox(), mini = await page.locator('.lr-mini3').boundingBox(); assert.ok(bb.y < mini.y, 'über den Stand-Inhalten');
+    await page.screenshot({ path: `${ZD_FOTOS}/kind-mein-weg-stand-hinterher-hell-400.png`, fullPage: true }); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(null) }); await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor(); assert.equal(await page.locator('.lr-zd-weg').count(), 0); await page.close(); }
+});
+test('App-24 Lehrer: Zeile im Überblick, „ändern“ klappt die Maske mit Live-Vorschau auf, Speichern schickt Einzel-Bedingungen; ohne Ziel „Ziel setzen“; Server ohne Aktionen → freundliche Meldung; Server ohne Feld → nichts', async (t) => {
+  { const srv = zdServer(ZD_ZIEL('hinterher'), { vorschau: ZD_ZIEL('im_plan') }); const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 400, height: 900 });
+    await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lr-zd-zeile'); await z.waitFor(); await page.waitForTimeout(300);
+    assert.equal((await z.innerText()).trim(), 'Ziel 31.01. · vsl. 12.02. (+12 T.) · 3,7 je Lerntag · ändern');
+    { const h = await z.evaluate((x) => { const r = x.getBoundingClientRect(); return Math.round(r.height / parseFloat(getComputedStyle(x).lineHeight)); }); assert.equal(h, 1, 'einzeilig auf 400 px'); }
+    await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-zeile-400.png` });
+    await z.getByRole('button', { name: 'ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.waitFor();
+    await m.locator('.lr-zd-v-kopf').waitFor(); assert.match(await m.locator('.lr-zd-vorschau').innerText(), /voraussichtlich 29\.01\.2027 · im Plan[\s\S]*1,3 Etappen je Lerntag nötig · schafft gerade 1,4[\s\S]*nach Wochen: 15\.02\./);
+    assert.equal(await m.locator('.lr-zd-summe').innerText(), 'Zusammen: 46 Etappen offen');
+    assert.deepEqual(await m.locator('.lr-zd-bed').evaluateAll((rs) => rs.map((r) => !r.querySelector('.lr-zd-bed-ok').hidden)), [false, true], 'nur „✓ erfüllt“ an der Zeile');
+    assert.equal(await m.locator('details.lr-zd-kurz').evaluate((d) => d.open), false, 'Mehrere Klassen: zugeklappt');
+    assert.equal(await m.locator('input[type="date"]').getAttribute('lang'), 'de');
+    await m.locator('summary', { hasText: 'Frühere Ziele' }).click(); assert.match(await m.locator('.lr-zd-verlauf').innerText(), /Klasse 4 fertig · Zieldatum 30\.09\.2026 · erreicht · 20\.09\.2026/);
+    const vor = srv.aufrufe.filter((x) => x.a === 'schule_ziel_vorschau'); assert.ok(vor.length >= 1); assert.equal(vor.at(-1).d.ziel_id, 12);
+    await page.setViewportSize({ width: 400, height: 2600 }); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-maske-vorschau-400.png` }); await page.setViewportSize({ width: 400, height: 900 }); // hoch, damit der klebende App-Kopf nichts verdeckt
+    // Komfort: Klasse 6–8 → drei Zeilen
+    await m.locator('summary', { hasText: 'Mehrere Klassen' }).click(); await m.getByLabel('Klasse von').fill('6'); await m.getByLabel('Klasse bis').fill('8'); await m.getByRole('button', { name: 'Zeilen erzeugen' }).click();
+    assert.equal(await m.locator('.lr-zd-bed').count(), 5); await page.waitForTimeout(600);
+    await m.getByRole('button', { name: 'Speichern' }).click(); await m.waitFor({ state: 'detached' });
+    const s = srv.aufrufe.find((x) => x.a === 'schule_ziel_setzen'); assert.equal(s.d.ziel_id, 12); assert.equal(s.d.bedingungen.length, 5);
+    assert.deepEqual(s.d.bedingungen.slice(2).map((b) => b.klasse), [6, 7, 8]); await page.close(); }
+  { const { page } = await setup(t, { anpassen: zdServer(null) }); await page.setViewportSize({ width: 400, height: 900 }); await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lr-zd-zeile'); await z.waitFor(); await page.waitForTimeout(300);
+    assert.equal((await z.innerText()).trim(), 'Ziel setzen'); await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-ohne-ziel-400.png` }); await page.close(); }
+  { const srv = zdServer(null, { aktionenFehlen: true }); const { page } = await setup(t, { anpassen: srv }); await page.route('**/functions/v1/lernen-api/**', async (r) => { const b = JSON.parse(r.request().postData() || '{}');
+      if (String(b.aktion).startsWith('schule_ziel_')) await r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: `Unbekannte Aktion "${b.aktion}"` }) }); else await r.fallback(); });
+    await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-zeile').waitFor(); await page.getByRole('button', { name: 'Ziel setzen' }).click();
+    const m = page.locator('.lr-zd-maske'); await m.locator('input[type="date"]').fill('2027-03-01'); await page.getByText('noch nicht verfügbar').first().waitFor(); await page.close(); }
+  { const { page } = await setup(t, { anpassen: zdServer(undefined) }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lw-ue, .card').first().waitFor(); await page.waitForTimeout(400);
+    assert.equal(await page.locator('.lr-zd-lehrer').count(), 0, 'Feld fehlt: nichts'); await page.close(); }
+});
+
+test('App-24 Lehrer: erreichtes Ziel – Zeile „geschafft am … · wieder offen: n · ablegen · neues Ziel“; Ablegen mit Rückfrage, danach verschwindet der Stempel beim Kind (kein alter Stand)', async (t) => {
+  let ziel = ZD_ZIEL('geschafft', { wieder_offen: 3 }); const srv0 = zdServer(undefined);
+  const f = (a, e, d) => { if (a === 'schule_ziel_abloesen') { f.aufrufe.push(a); ziel = null; return { ok: true, abgeloest: 12 }; } const r = srv0(a, e, d); if (!r) return r;
+    if (a === 'schule_konto') { const z = ziel ? { ...ziel } : null; if (z) { delete z.prognosen; delete z.wieder_offen; } return { ...r, ziel: z }; }
+    if (a === 'schule_uebersicht') return { ...r, lernende: (r.lernende || []).map((l) => (l.id === 1 ? { ...l, ziel } : l)) }; return r; };
+  f.neueAktionen = true; f.aufrufe = [];
+  const { page } = await setup(t, { anpassen: f }); await page.setViewportSize({ width: 400, height: 900 });
+  await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd[data-lage="geschafft"]').waitFor();
+  await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lr-zd-zeile'); await z.waitFor(); await page.waitForTimeout(200);
+  assert.equal((await z.innerText()).trim(), 'Ziel 31.01. · geschafft am 28.11. · wieder offen: 3 · ablegen · neues Ziel');
+  let frage = ''; page.once('dialog', (dl) => { frage = dl.message(); dl.accept(); });
+  await z.getByRole('button', { name: 'ablegen' }).click(); await page.getByText('Ziel setzen').waitFor();
+  assert.match(frage, /verschwinden bei den Kindern/); assert.deepEqual(f.aufrufe, ['schule_ziel_abloesen']);
+  await page.goto(origin + '/#/reise/1'); await page.locator('.lr-kopf').first().waitFor(); await page.waitForTimeout(300); // Standard-Gestaltung der Tests (alt): Stempel unter dem Kopf
+  assert.equal(await page.locator('.lr-zd').count(), 0, 'nach dem Ablegen kein Stempel (Kurzspeicher verworfen)');
+});
+test('Klärung 0.98.0: „Für Eltern“-Kästen der Formel-Karten sieht das Kind (eigener Zugang) nicht, Eltern in der Kinderansicht schon', async (t) => {
+  { const { page } = await setup(t, { lernSeite: true, rolle: 'kind' }); await page.goto(origin + '/lernen/');
+    await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/);
+    await page.goto(origin + '/lernen/#/regeln/1-tafel-formeln-flaechen'); await page.locator('#ru-tf-drachen').waitFor();
+    assert.equal(await page.locator('.ru-tafel-erw').count(), 0, 'Kind: keine „Für Eltern“-Kästen'); assert.equal(await page.locator('.ru-ae').count(), 0, 'Kind: kein „Ändern lassen“'); await page.close(); }
+  { const { page } = await setup(t, {}); await page.goto(origin + '/#/regeln/1-tafel-formeln-flaechen'); await page.locator('#ru-tf-drachen').waitFor();
+    assert.ok(await page.locator('.ru-tafel-erw').count() > 0, 'Eltern in der Kinderansicht: sichtbar'); await page.close(); }
+});
+test('App-24 (ZD-S1 Fassung 3): schule_ziel_pflegen beim Öffnen der Reisekarte mit Ziel und nach einer Landung; ohne Ziel kein Aufruf; neues Ziel aus der Antwort ersetzt nur den Stempel; keine_lerntage_mehr', async (t) => {
+  { let pflegeZiel = ZD_ZIEL('geschafft'); const srv = zdServer(ZD_ZIEL('im_plan')); const f = (a, e, d) => { if (a === 'schule_ziel_pflegen') { srv.aufrufe.push({ a, d }); return { ok: true, ziel: pflegeZiel }; } return srv(a, e, d); };
+    f.neueAktionen = true; const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: f });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd[data-lage="geschafft"]').waitFor(); // erst „im Plan“, dann aus der Pflege-Antwort „geschafft“
+    assert.equal(srv.aufrufe.filter((x) => x.a === 'schule_ziel_pflegen').length, 1); assert.equal(await page.locator('.rk-karte').count(), 1);
+    assert.equal(calls.filter((c) => c.aktion === 'schule_konto').length, 1, 'kein Neuladen der Ansicht durch die Pflege'); await page.close(); }
+  { const srv = zdServer(null); const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv }); await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte').waitFor(); await page.waitForTimeout(400);
+    assert.equal(srv.aufrufe.filter((x) => x.a === 'schule_ziel_pflegen').length, 0, 'ohne Ziel kein Aufruf'); await page.close(); }
+  { const srv = zdServer(ZD_ZIEL('hinterher')); const f = (a, e, d) => { const r = srv(a, e, d);
+      if (a === 'schule_uebung_pruefen' && e) return { ok: true, format_ok: true, richtig: true, loesung: { wert: 2000 }, loesungsweg: 'So.', sterne: 10, karte: { ...(e.karte || {}), sitzt: true, fertig: true } }; return r; };
+    f.neueAktionen = true; const { page } = await setup(t, { gestaltung: 'tag', anpassen: f });
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByRole('textbox', { name: 'Antwort' }).fill('2 000'); await page.getByRole('button', { name: 'Prüfen' }).click();
+    for (let i = 0; i < 60 && !srv.aufrufe.some((x) => x.a === 'schule_ziel_pflegen'); i++) await page.waitForTimeout(50);
+    assert.ok(srv.aufrufe.some((x) => x.a === 'schule_ziel_pflegen' && x.d.lernender_id === 1), 'nach der Landung gepflegt'); await page.close(); }
+  { const z = ZD_ZIEL('hinterher', { prognose_datum: null, tage_abstand: null, grund: 'keine_lerntage_mehr', noetig_je_lerntag: null });
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor();
+    assert.match((await zd.locator('.zd-text').innerText()).replace(/\n+/g, '\n'), /Ziel\nZiel 31\.01\. · keine Lerntage mehr/); assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET'); await page.close(); }
+});
+test('App-24 Lehrer: Hintergrund-Neuladen („lern-frisch“) schließt die offene Ziel-Maske nicht und verwirft keine Eingaben; nach „Abbrechen“ wird nachgeladen', async (t) => {
+  const srv = zdServer(ZD_ZIEL('hinterher')); const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 400, height: 900 });
+  await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-zeile').waitFor(); await page.waitForTimeout(300);
+  await page.locator('.lr-zd-aendern').click(); const m = page.locator('.lr-zd-maske'); await m.waitFor();
+  await m.getByRole('button', { name: '+ Bedingung' }).click(); await m.getByLabel('Mindest-Prozent').last().fill('55'); await m.getByLabel('Titel (frei)').fill('Neuer Titel');
+  await page.evaluate(() => document.querySelector('.lern-ueberblick-karten, main').setAttribute('data-alt', '1')); await page.evaluate(() => document.querySelector('.lr-zd-lehrer').setAttribute('data-alt', '1'));
+  await page.evaluate(() => dispatchEvent(new CustomEvent('lern-frisch', { detail: { aktion: 'schule_uebersicht' } }))); await page.waitForTimeout(600);
+  assert.equal(await m.count(), 1, 'Maske bleibt offen'); assert.equal(await m.locator('.lr-zd-bed').count(), 3); assert.equal(await m.getByLabel('Mindest-Prozent').last().inputValue(), '55');
+  assert.equal(await m.getByLabel('Titel (frei)').inputValue(), 'Neuer Titel');
+  await m.getByRole('button', { name: 'Abbrechen' }).click(); await m.waitFor({ state: 'detached' }); await page.locator('.lr-zd-zeile').waitFor();
+  await page.locator('.lr-zd-lehrer:not([data-alt])').waitFor(); // Überblick neu gezeichnet: das aufgeschobene Neuladen ist nachgeholt
 });

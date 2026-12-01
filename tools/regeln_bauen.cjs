@@ -137,13 +137,52 @@ function bauen() {
   return { text: text + '\n', zahlen };
 }
 
+// App-20 (0.98.0): Regelbezug der Etappen für die App – klein und getrennt von regeln-universum.json, weil die Erklärung einer Etappe ihn braucht,
+// ohne das ganze Universum zu laden. Quellen (nur gelesen): inhalte/plan/regelbezug-lernkarten.json (Hauptregel je Thema und Lernkarte, Festlegungen
+// aus regelbezug-festlegungen.json sind dort schon eingearbeitet; regel null = keine Regel, kein Verweis), kennungen.json (Kennung → Rechenregel/Idee),
+// inhalte/themenliste.json (Thema: Titel, Ort, Klassen), inhalte/themen/<thema>.json (Etappen: Reihenfolge = Nummer, Titel).
+// Ergebnis daten/regelbezug.json: regeln {kennung: {name, h}} (h = Adresse im Universum ohne Präfix: r<n> | idee-<gebiet>-<n>),
+// karten {thema_id: {lernziel: kennung}}, etappen {kennung: [[thema_id, nr, lernziel, titel], …]}, themen {thema_id: {titel, ort, kl}}.
+// Geteilte Themen (<thema>_teilN) stehen unter dem Grundthema; die App schlägt über teil_stamm nach.
+const ZIEL_BEZUG = path.join(repo, 'daten', 'regelbezug.json');
+function bauenBezug(D = JSON.parse(bauen().text)) {
+  const lk = json('inhalte', 'plan', 'regelbezug-lernkarten.json');
+  const ken = json('inhalte', 'mathe-profi', 'regeln-uebersicht', 'kennungen.json').kennungen;
+  const liste = Object.fromEntries(json('inhalte', 'themenliste.json').map((t) => [t.thema_schluessel, t]));
+  const rNachKennung = Object.fromEntries(Object.entries(D.lehrer).map(([id, L]) => [L.kennung, id]));
+  const gebiet = Object.fromEntries(D.planeten.map((p) => [p.name, p]));
+  const regeln = {};
+  for (const k of ken) {
+    if (k.art === 'rechenregel') { const id = rNachKennung[k.kennung]; assert.ok(id, 'Rechenregel ohne Leiter: ' + k.kennung); regeln[k.kennung] = { name: D.regeln.find((r) => r.id === id).name, h: id.toLowerCase() }; }
+    else { const p = gebiet[k.ort]; assert.ok(p, 'Gebiet fehlt: ' + k.ort); const id = `I-${p.kuerzel}-${k.nr_in_der_uebersicht}`;
+      const i = p.ideen.find((x) => x.id === id); assert.ok(i, 'Idee fehlt: ' + id); regeln[k.kennung] = { name: i.kurz, h: 'idee-' + id.slice(2) }; }
+  }
+  const karten = {}, etappen = {}, themen = {}; let mit = 0, ohne = 0;
+  for (const [schl, t] of Object.entries(lk.themen)) {
+    const tl = liste[schl]; assert.ok(tl && tl.thema_id === t.thema_id, 'Thema fehlt in der Themenliste: ' + schl);
+    const et = json('inhalte', 'themen', schl + '.json').inhalt.etappen;
+    for (const [lz, z] of Object.entries(t.lernkarten)) {
+      if (!z.regel) { ohne++; continue; }
+      assert.ok(regeln[z.regel], `${schl}/${lz}: unbekannte Kennung ${z.regel}`);
+      const nr = et.findIndex((e) => e.lernziel === lz) + 1; assert.ok(nr > 0, `${schl}/${lz}: Etappe fehlt`);
+      (karten[t.thema_id] ||= {})[lz] = z.regel; (etappen[z.regel] ||= []).push([t.thema_id, nr, lz, et[nr - 1].titel]);
+      themen[t.thema_id] ||= { titel: tl.titel, ort: tl.ort, kl: tl.klasse }; mit++;
+    }
+  }
+  const daten = { hinweis: 'Erzeugt mit tools/regeln_bauen.cjs aus inhalte/plan/regelbezug-lernkarten.json – nicht von Hand ändern.', regeln, karten, etappen, themen };
+  return { text: JSON.stringify(daten) + '\n', zahlen: { mit, ohne, regeln: Object.keys(etappen).length, themen: Object.keys(themen).length } };
+}
+
 if (require.main === module) {
-  const { text, zahlen } = bauen();
+  const { text, zahlen } = bauen(); const bezug = bauenBezug(JSON.parse(text));
   if (process.argv.includes('--pruefen')) {
     const da = fs.existsSync(ZIEL) ? fs.readFileSync(ZIEL, 'utf8') : '';
     if (da !== text) { console.error('daten/regeln-universum.json passt nicht zum Bau – bitte node tools/regeln_bauen.cjs ausführen'); process.exit(1); }
-  } else fs.writeFileSync(ZIEL, text);
+    const db = fs.existsSync(ZIEL_BEZUG) ? fs.readFileSync(ZIEL_BEZUG, 'utf8') : '';
+    if (db !== bezug.text) { console.error('daten/regelbezug.json passt nicht zum Bau – bitte node tools/regeln_bauen.cjs ausführen'); process.exit(1); }
+  } else { fs.writeFileSync(ZIEL, text); fs.writeFileSync(ZIEL_BEZUG, bezug.text); }
   console.log(JSON.stringify(zahlen), Math.round(text.length / 1024) + ' kB');
+  console.log('Regelbezug:', JSON.stringify(bezug.zahlen), Math.round(bezug.text.length / 1024) + ' kB');
   console.log('OK');
 }
-module.exports = { bauen, ZIEL };
+module.exports = { bauen, ZIEL, bauenBezug, ZIEL_BEZUG };

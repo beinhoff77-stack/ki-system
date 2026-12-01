@@ -499,7 +499,7 @@ function lernKnobel(ziel, a, ctx, { ortCode = '', zurueck, titel = 'KNOBEL-BORDK
     if (!w) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, auf.fehlerText() || 'Bitte erst antworten.')); return; }
     lernBeschaeftigt(pruefen, true);
     try {
-      const r = await lernCall('schule_uebung_pruefen', { lernender_id: ctx.kind, aufgabe_id: a.id, antwort: w, client_id: cid });
+      const r = await lernCall('schule_uebung_pruefen', { lernender_id: ctx.kind, aufgabe_id: a.id, antwort: lernAntwortFuerServer(w, a.antworttyp), client_id: cid });
       if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis || 'Bitte prüfe die Eingabe.')); lernBeschaeftigt(pruefen, false); return; }
       a.versuche = (a.versuche || 0) + 1; if (r.richtig) a.geloest = true;
       auf.zeigeLoesung?.(r.loesung); pruefen.remove(); tipp?.remove(); nachPruefen?.(weiter);
@@ -876,7 +876,7 @@ async function viewExpedition(arg) {
       if (!w) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, auf.fehlerText() || 'Bitte erst antworten.')); return; }
       lernBeschaeftigt(pruefen, true);
       try {
-        const r = await lernCall('schule_uebung_pruefen', { lernender_id: kind.id, aufgabe_id: t.id, antwort: w, client_id: cid + '-' + anlauf, hilfe, ...(zweiteChance ? { anlauf } : {}) });
+        const r = await lernCall('schule_uebung_pruefen', { lernender_id: kind.id, aufgabe_id: t.id, antwort: lernAntwortFuerServer(w, t.antworttyp), client_id: cid + '-' + anlauf, hilfe, ...(zweiteChance ? { anlauf } : {}) });
         if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis || 'Bitte prüfe die Eingabe.')); lernBeschaeftigt(pruefen, false); return; }
         if (r.nochmal) { anlauf = 2; lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, 'Noch nicht – schau noch einmal hin. Du hast einen zweiten Versuch.')); lernBeschaeftigt(pruefen, false); return; }
         // Teil erledigt: Lösung zeigen; der nächste Teil nennt seine Werte selbst – ein Fehler hier blockiert nichts
@@ -3534,6 +3534,16 @@ function lernVorlageFuellen(schablone, werte) {
 
 // App-19: auch „Tippe den Term ein …“ (ohne „ganzen“) – gehört zur freien Term-Eingabe, nicht zu Kästchen
 const LERN_HINWEIS_GANZER_TERM = /^\s*tipp(e|t)?\s+(den|die|das)\s+(ganzen?\s+)?(term|ausdruck|gleichung)/i;
+// App-21: Striche vereinheitlichen, bevor eine getippte Antwort an den Server geht. iPad/Mac-Tastaturen setzen gern „–“ (U+2013)
+// statt „-“; die Serverregel nimmt nur '-' und U+2212. Alle Strich-Varianten (−, –, —, ‐, ‑, ‒, ﹣, －) → '-'. Nur Zahl-, Mehrzahl- und
+// Lückenantworten (Kästchen und Term); Text- und Auswahlantworten bleiben unberührt. Das Feld zeigt weiter, was getippt wurde.
+// Ein Strich mitten in der Zahl („3–4“) wird „3-4“ und bleibt damit ungültig (keine stille Zahl).
+const LERN_STRICHE = /[\u2212\u2013\u2014\u2010\u2011\u2012\ufe63\uff0d]/g;
+const lernStrichMinus = (x) => (typeof x === 'string' ? x.replace(LERN_STRICHE, '-') : x);
+const lernAntwortFuerServer = (w, typ) => {
+  if (!w || !['zahl', 'bedingung', 'luecken'].includes(typ)) return w;
+  return { ...w, ...('wert' in w ? { wert: lernStrichMinus(w.wert) } : {}), ...(Array.isArray(w.werte) ? { werte: w.werte.map(lernStrichMinus) } : {}) };
+};
 // Liefert { node, antwort(), sperren() }; antwort() ist null, solange nichts eingegeben ist.
 function lernAufgabe(a, vorher, opts = {}) {
   const f = a.frage || {};
@@ -4983,7 +4993,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
         if (!w) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, auf.fehlerText() || 'Bitte erst antworten.')); return; }
         lernBeschaeftigt(pruefen, true);
         try {
-          const r = await lernCall('schule_uebung_pruefen', { lernender_id: ctx.kind, aufgabe_id: a.id, antwort: w, client_id: cid, hilfe, ...(zweiteChance ? { anlauf } : {}), ...(a.misch ? { misch: true, aktuell_einheit: ctx.einheit, aktuell_lernziel: e.lernziel } : {}) }); // H10: Server prüft die Mischkarte
+          const r = await lernCall('schule_uebung_pruefen', { lernender_id: ctx.kind, aufgabe_id: a.id, antwort: lernAntwortFuerServer(w, a.antworttyp), client_id: cid, hilfe, ...(zweiteChance ? { anlauf } : {}), ...(a.misch ? { misch: true, aktuell_einheit: ctx.einheit, aktuell_lernziel: e.lernziel } : {}) }); // H10: Server prüft die Mischkarte
           if (!ctx.live()) return;
           if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, r.hinweis)); lernBeschaeftigt(pruefen, false); return; }
           if (r.nochmal) { // 1. Fehler: keine Lösung, nur ein Hinweis – die Eingabe bleibt änderbar
@@ -5688,7 +5698,7 @@ function lernTestLauf(ctx, box, t) {
       const w = auf.antwort();
       if (!w && auf.fehlerText()) { lernErsetze(meldung, el('p', { class: 'lern-hinweis' }, auf.fehlerText())); return null; }
       if (!w) return gesendet.has(a.id);
-      const r = await lernCall('schule_test_antwort', { lernender_id: ctx.kind, sitzung_id: t.sitzung_id, aufgabe_id: a.id, antwort: w, client_id: lernCid() });
+      const r = await lernCall('schule_test_antwort', { lernender_id: ctx.kind, sitzung_id: t.sitzung_id, aufgabe_id: a.id, antwort: lernAntwortFuerServer(w, a.antworttyp), client_id: lernCid() });
       if (!r.format_ok) { lernErsetze(meldung, el('p', { class: 'lern-hinweis' }, r.hinweis)); return null; }
       antworten.set(a.id, w); gesendet.add(a.id); return true;
     };
@@ -8075,7 +8085,7 @@ async function viewWiederholen(arg) {
       if (!w) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, auf.fehlerText() || 'Bitte erst antworten.')); return; }
       lernBeschaeftigt(pruefen, true);
       try {
-        const x = await lernCall('schule_uebung_pruefen', { lernender_id: kind.id, aufgabe_id: a.id, antwort: w, client_id: cid, hilfe: 0 });
+        const x = await lernCall('schule_uebung_pruefen', { lernender_id: kind.id, aufgabe_id: a.id, antwort: lernAntwortFuerServer(w, a.antworttyp), client_id: cid, hilfe: 0 });
         if (!x.format_ok) { lernErsetze(meldung, el('p', { class: 'lr-hinweis' }, x.hinweis)); lernBeschaeftigt(pruefen, false); return; }
         auf.sperren(); a.loesung = x.loesung; if (x.richtig) richtig++; auf.zeigeLoesung(x.loesung);
         const plus = typeof x.wiederholung?.sterne === 'number' ? x.wiederholung.sterne : typeof x.sterne === 'number' ? x.sterne : 0; // Sterne nur aus der Antwort des Servers

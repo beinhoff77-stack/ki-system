@@ -9129,3 +9129,36 @@ test('App-19: Lücken-Schablonen – Einheiten/Wörter, Polynome mit festem Ante
   for (const x of terme) { assert.equal(x.term, true, x.schablone); assert.deepEqual(x.richtig, x.soll, x.schablone); assert.notDeepEqual(x.falsch, x.soll, x.schablone); }
   assert.equal(r.find((x) => x.schablone === '□x − □').richtig.join(','), '3,6', 'T:terme.bruchterme#131: 3 und 6 in Kästchen');
 });
+
+// ---------- App-21: Strich-Varianten (iPad „–4“) gehen als „-4“ an den Server ----------
+const APP21_STRICHE = ['−', '–', '—', '‐', '‑', '‒', '﹣', '－'];
+test('App-21: jede Strich-Variante vor der Zahl wird beim Senden zu „-“ (Üben, echte Eingabe); Feld zeigt weiter das Getippte', async (t) => {
+  const { page, calls } = await setup(t);
+  const gesendet = [];
+  for (const s of APP21_STRICHE) {
+    await page.goto(origin + '/#/info'); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    const feld = page.getByRole('textbox', { name: 'Antwort' }); await feld.fill(s + '4');
+    const vorher = calls.length;
+    await page.getByRole('button', { name: 'Prüfen' }).click();
+    for (let i = 0; i < 100 && !calls.slice(vorher).some((c) => c.aktion === 'schule_uebung_pruefen'); i++) await page.waitForTimeout(30);
+    gesendet.push(calls.slice(vorher).find((c) => c.aktion === 'schule_uebung_pruefen')?.daten.antwort);
+    assert.equal(await feld.inputValue(), s + '4', 'Anzeige bleibt wie getippt');
+  }
+  assert.deepEqual(gesendet, APP21_STRICHE.map(() => ({ wert: '-4' })));
+});
+
+test('App-21: lernAntwortFuerServer – Zahl, Mehrzahl, Kästchen, Term; Strich in der Mitte bleibt ungültig; Text/Auswahl unberührt', async (t) => {
+  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernAntwortFuerServer === 'function');
+  const r = await page.evaluate((striche) => ({
+    zahl: striche.map((s) => lernAntwortFuerServer({ wert: s + '4' }, 'zahl')),
+    mehr: striche.map((s) => lernAntwortFuerServer({ werte: [s + '4', '2', s + '1,5'] }, 'bedingung')),
+    luecke: striche.map((s) => lernAntwortFuerServer({ werte: [s + '3', '6'] }, 'luecken')),
+    mitte: striche.map((s) => lernAntwortFuerServer({ wert: '3' + s + '4' }, 'zahl').wert),
+    text: lernAntwortFuerServer({ wert: 'A–B' }, 'text'), auswahl: lernAntwortFuerServer({ index: 2 }, 'auswahl'), leer: lernAntwortFuerServer(null, 'zahl'),
+  }), APP21_STRICHE);
+  assert.deepEqual(r.zahl, APP21_STRICHE.map(() => ({ wert: '-4' })));
+  assert.deepEqual(r.mehr, APP21_STRICHE.map(() => ({ werte: ['-4', '2', '-1,5'] })));
+  assert.deepEqual(r.luecke, APP21_STRICHE.map(() => ({ werte: ['-3', '6'] })));
+  for (const m of r.mitte) { assert.equal(m, '3-4'); assert.ok(!/^-?\d+(,\d+)?$/.test(m), 'kein stilles Gültig: ' + m); }
+  assert.deepEqual(r.text, { wert: 'A–B' }); assert.deepEqual(r.auswahl, { index: 2 }); assert.equal(r.leer, null);
+});

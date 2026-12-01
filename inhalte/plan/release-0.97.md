@@ -106,8 +106,8 @@ Hinweise:
 - Eltern-/Lehrer-Startseite: „x % der Etappen von Klasse k gelandet“ (aus `schuljahr_stand`); fehlt er, „f/n Flüge von Klasse k gelandet“; andere Schularten als Flüge.
 
 
-### Nachträge zu 0.97.1: App-17 + App-18 (Entscheidung des Nutzers: erst diese Punkte beheben, dann 0.97.1 live)
-- Version bleibt 0.97.1 / Cache `v191` (noch nicht live). Release-Test: `RELEASE_CACHE_VORHER=v190 node --test tests/lernen-tempo.test.cjs`.
+## 6. Release 0.97.2: App-17 + App-18 (vorbereitet auf `helfer-app-fix6`, nicht live)
+- 0.97.1 / `v191` ist live (main 6377bfbf). Deshalb neue Fassung: 0.97.1 → 0.97.2 an allen Stellen (`index.html` 21, `lernen/index.html` 6, `sw.js` `HUELLE` 24, beide `APP_VERSION`), Cache `v191` → `v192`. Release-Test: `RELEASE_CACHE_VORHER=v191 node --test tests/lernen-tempo.test.cjs`.
 - App-17 (Gegenprüfung 1293/1): „Sitzt wieder!“ nur, wenn der Server die Nachbessern-Etappe als sitzend bestätigt (`karte.sitzt`); Folge erfüllt ohne Bestätigung → Karte bleibt, „Fast geschafft – die Etappe sitzt noch nicht ganz“, keine Advent-Abfrage; Status fehlt → Stand neu laden.
 - App-18 (Gegenprüfung 1296): Service Worker – entfernte `karte/`-Dateien (404/410) löschen den gespeicherten Eintrag; Flaggen (nur `*.svg`) beim Fehltreffer mit HTTP-Revalidierung. „Mein Weg“ zeigt die Hauptklasse wie die Reisekarte („Mein Schuljahr: Klasse 5 · 26 %“), eine eigene Einstufung ist als „eingestuft“ gekennzeichnet; ohne Pflicht-Etappen überall „–“; Pflichtflüge (Server) und Flüge (alle) getrennt beschriftet.
 - Live-Prüfung zusätzlich: Nachbessern bis 3 von 3 – nur mit Bestätigung des Servers „Sitzt wieder!“; „Mein Weg“ und Reisekarte zeigen dieselbe Klassenzahl.

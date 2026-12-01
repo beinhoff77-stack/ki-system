@@ -1,9 +1,26 @@
 {
- "hinweis": "Kennnummern (schule.aufgabe.id) der Vorgänger, an der echten Datenbank mit den Abfragen in kennnummern_lesen/ zu lesen. NOCH NICHT EINGETRAGEN (null). Feld einheiten: Themen, die in inhalte/plan/rollend-einheiten.json fehlen (id an der Datenbank zu lesen; die Lese-Abfrage liefert sie in der Spalte einheit).",
+ "hinweis": "Kennnummern (schule.aufgabe.id) der 47 Vorgänger, vom Projektleiter mit kennnummern_lesen/01–08.sql an der echten Datenbank gelesen (alle treffer = 1, tipp/weg gleich, keine Fehlbilder, nicht in aufgabe_vtest). schon_gesperrt: 19 Vorgänger mit treffer_frei = 0 – entfallen. einheiten: Themen außerhalb von inhalte/plan/rollend-einheiten.json, Einheit aus der Spalte einheit (funktionen.trig = BB6-56, stochastik.mehrstufig = BB6-61, zahlen.schranken = BB6-64/-65); max_r unbekannt, Plätze ab 90 001. einheiten_live / vorrat_live: gemeldete Einheit und Live-Vorrat (freigegeben/gesamt der Etappe).",
  "einheiten": {
-  "funktionen.trig": {"id": null, "max_r": 0},
-  "stochastik.mehrstufig": {"id": null, "max_r": 0},
-  "zahlen.schranken": {"id": null, "max_r": 0}
+  "funktionen.trig": {"id": 62, "max_r": 0},
+  "stochastik.mehrstufig": {"id": 66, "max_r": 0},
+  "zahlen.schranken": {"id": 91, "max_r": 0}
  },
- "kennnummern": {}
+ "kennnummern": {
+  "BB6-02": 15325, "BB6-06": 15268, "BB6-08": 15247, "BB6-09": 15263, "BB6-10": 15284, "BB6-11": 10908, "BB6-12": 10868, "BB6-13": 10948, "BB6-14": 10877,
+  "BB6-20": 10809, "BB6-21": 10912, "BB6-22": 15280, "BB6-23": 15245, "BB6-24": 10785, "BB6-25": 15287, "BB6-26": 10830, "BB6-27": 10871,
+  "BB6-28": 15240, "BB6-29": 10861, "BB6-30": 10930, "BB6-31": 10913, "BB6-35": 15246, "BB6-36": 15270, "BB6-38": 15301, "BB6-40": 15276,
+  "BB6-41": 10915, "BB6-42": 15306, "BB6-43": 10901, "BB6-44": 15265, "BB6-45": 15302, "BB6-46": 15295, "BB6-47": 15327, "BB6-48": 15236,
+  "BB6-49": 10895, "BB6-50": 15314, "BB6-54": 15249, "BB6-55": 25927, "BB6-59": 25944,
+  "BB6-56": 15056, "BB6-57": 30508, "BB6-58": 30544, "BB6-60": 32693, "BB6-61": 26119, "BB6-62": 34378, "BB6-63": 29069, "BB6-64": 31501, "BB6-65": 31499
+ },
+ "schon_gesperrt": {"BB6-01": 15235, "BB6-03": 15332, "BB6-04": 10866, "BB6-05": 15242, "BB6-07": 10914, "BB6-15": 15321, "BB6-16": 10788, "BB6-17": 15252,
+  "BB6-18": 15323, "BB6-19": 15342, "BB6-32": 15336, "BB6-33": 15339, "BB6-34": 15255, "BB6-37": 15278, "BB6-39": 10780, "BB6-51": 15307,
+  "BB6-52": 15334, "BB6-53": 10840, "BB6-66": 31544},
+ "einheiten_live": {"BB6-02": 65, "BB6-24": 65, "BB6-55": 65, "BB6-59": 65, "BB6-56": 62, "BB6-57": 94, "BB6-58": 94, "BB6-60": 310, "BB6-61": 66, "BB6-62": 37,
+  "BB6-63": 38, "BB6-64": 91, "BB6-65": 91},
+ "vorrat_live": {"65/kegel_volumen/uebung": [21, 33], "65/kegel_volumen/korrektur": [3, 3], "65/kegel_volumen/sicherung": [6, 6],
+  "65/kegel_mantel/uebung": [24, 33], "65/kegel_mantel/test": [1, 1], "65/kegel_mantel/korrektur": [3, 3], "65/kegel_mantel/sicherung": [6, 6],
+  "65/kugel/uebung": [24, 33], "65/kugel/korrektur": [3, 3], "65/kugel/sicherung": [6, 6], "65/sachkontext/uebung": [22, 30],
+  "62/bogenmass/uebung": [22, 35], "94/zylinder_volumen/uebung": [35, 35], "94/sach/uebung": [26, 26], "310/rotation/uebung": [29, 36],
+  "66/gegenereignis/uebung": [19, 30], "37/anwendung/bonus": [2, 2], "38/seite/uebung": [31, 38], "91/produkt/uebung": [20, 43]}
 }

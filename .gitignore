@@ -4,3 +4,6 @@ test-results/
 __pycache__/
 tools/karte/quellen/
 tools/karte/node_modules
+
+# Aufgabenprüfung: erzeugte Dateien (tools/aufgaben_register.py, aufgaben_technik.py, kinderansicht.cjs)
+inhalte/aufgabenpruefung/erzeugt/

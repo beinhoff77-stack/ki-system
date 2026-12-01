@@ -1,0 +1,2703 @@
+{
+ "hinweis": "Erzeugt von tools/aufgaben_register.py --schreiben. Hash-Summe = md5 der sortierten Einzel-Hashes, mit Komma verbunden (Normalform siehe Kopf von tools/aufgaben_register.py und tools/aufgaben_register_abgleich.sql).",
+ "gesamt": 29782,
+ "je_quelle": {
+  "berichtigung": 88,
+  "expedition": 90,
+  "fachwoerter": 13,
+  "rollend": 2488,
+  "thema": 26458,
+  "vtest": 645
+ },
+ "themen": {
+  "abbildungen.aehnlichkeit": {
+   "anzahl": 357,
+   "je_quelle": {
+    "berichtigung": 3,
+    "rollend": 27,
+    "thema": 327
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 27,
+    "sicherung": 54,
+    "test": 9,
+    "uebung": 251
+   },
+   "je_freigabe": {
+    "ja": 354,
+    "nein_ersetzt": 3
+   },
+   "hash_summe": "45ecfe7b40356570cf0a702237b31d1c",
+   "hash_summe_je_quelle": {
+    "berichtigung": "77aaf354a2f34546913fa68b84795e75",
+    "rollend": "2d969941dde90e719d39819bd546d7c5",
+    "thema": "b70029e2f02ad7bd824467f4b04ee3fa"
+   }
+  },
+  "abbildungen.determinanten2": {
+   "anzahl": 259,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 18,
+    "thema": 240
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 187
+   },
+   "je_freigabe": {
+    "ja": 258,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "d53d98713f714499323d1034f7adefc6",
+   "hash_summe_je_quelle": {
+    "berichtigung": "1a0c449ac307cbd8e39ae90ce75a1d99",
+    "rollend": "b5f39f85a5b7f9c841dae76dfbd7f8b8",
+    "thema": "cb6f20e405699078fef876d7d748fea4"
+   }
+  },
+  "abbildungen.kongruenz": {
+   "anzahl": 472,
+   "je_quelle": {
+    "rollend": 67,
+    "thema": 405
+   },
+   "je_pool": {
+    "bonus": 20,
+    "korrektur": 36,
+    "sicherung": 81,
+    "test": 12,
+    "uebung": 323
+   },
+   "je_freigabe": {
+    "ja": 472
+   },
+   "hash_summe": "415026541ace3fc850fe8f1fc12b9914",
+   "hash_summe_je_quelle": {
+    "rollend": "e34bcc3d569c95f281bbec332125dea0",
+    "thema": "8baa7228e3e9ca9fec17521d4a49d51f"
+   }
+  },
+  "abbildungen.kongruenz_teil3": {
+   "anzahl": 16,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 15
+   },
+   "je_pool": {
+    "uebung": 16
+   },
+   "je_freigabe": {
+    "ja": 15,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "7073c67710bcadfb3e6245846beb9920",
+   "hash_summe_je_quelle": {
+    "berichtigung": "a4d9d0607fb97629d8a19258cba8dec9",
+    "rollend": "95a03fb68f8e2bab3106d81a5b2c78cf"
+   }
+  },
+  "abbildungen.matrizen": {
+   "anzahl": 263,
+   "je_quelle": {
+    "thema": 263
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 21,
+    "sicherung": 42,
+    "test": 7,
+    "uebung": 179
+   },
+   "je_freigabe": {
+    "ja": 263
+   },
+   "hash_summe": "1aa60902ea87cf7769546c9d77a0e3af",
+   "hash_summe_je_quelle": {
+    "thema": "1aa60902ea87cf7769546c9d77a0e3af"
+   }
+  },
+  "abbildungen.vektoren": {
+   "anzahl": 235,
+   "je_quelle": {
+    "thema": 235
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 163
+   },
+   "je_freigabe": {
+    "ja": 235
+   },
+   "hash_summe": "30c6e30293cb5b2c0dd39c7ee260d1a0",
+   "hash_summe_je_quelle": {
+    "thema": "30c6e30293cb5b2c0dd39c7ee260d1a0"
+   }
+  },
+  "bruch.brueche": {
+   "anzahl": 588,
+   "je_quelle": {
+    "rollend": 42,
+    "thema": 546
+   },
+   "je_pool": {
+    "bonus": 28,
+    "korrektur": 42,
+    "sicherung": 84,
+    "test": 14,
+    "uebung": 420
+   },
+   "je_freigabe": {
+    "ja": 588
+   },
+   "hash_summe": "66916ee0aec506a0233dd51196757923",
+   "hash_summe_je_quelle": {
+    "rollend": "b4d04be66b611824b30ac66672ef10e9",
+    "thema": "fc8763f3e7951e4b5c8764715bf4cd24"
+   }
+  },
+  "bruch.dezimal": {
+   "anzahl": 380,
+   "je_quelle": {
+    "rollend": 48,
+    "thema": 332
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 24,
+    "sicherung": 48,
+    "test": 8,
+    "uebung": 284
+   },
+   "je_freigabe": {
+    "ja": 380
+   },
+   "hash_summe": "31c005ff14a636e1eec55d8d1fbcb985",
+   "hash_summe_je_quelle": {
+    "rollend": "fdbcfec81dc480bfd02230e8efbb5dcf",
+    "thema": "c5ff1c39700b5238694f99486221838a"
+   }
+  },
+  "bruch.prozent": {
+   "anzahl": 309,
+   "je_quelle": {
+    "berichtigung": 3,
+    "rollend": 36,
+    "thema": 249,
+    "vtest": 21
+   },
+   "je_pool": {
+    "bonus": 13,
+    "korrektur": 27,
+    "sicherung": 45,
+    "test": 9,
+    "uebung": 215
+   },
+   "je_freigabe": {
+    "ja": 285,
+    "nein_ersetzt": 3,
+    "verstehensmodus": 21
+   },
+   "hash_summe": "264e2aa1f5f040d23ce423ec949d08b9",
+   "hash_summe_je_quelle": {
+    "berichtigung": "800b59dca8e9dd402ce17f08148fff73",
+    "rollend": "8fc25b92ac97d606aa3ad1424ed490f7",
+    "thema": "08fd263a3c679760809e13abf234587d",
+    "vtest": "c877b80598612da66e159c343e65d3f1"
+   }
+  },
+  "bruch.prozent_grundwert": {
+   "anzahl": 361,
+   "je_quelle": {
+    "rollend": 52,
+    "thema": 289,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 32,
+    "sicherung": 56,
+    "test": 12,
+    "uebung": 245
+   },
+   "je_freigabe": {
+    "ja": 341,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "b0c8963db209f0ccf36e8686f443d40d",
+   "hash_summe_je_quelle": {
+    "rollend": "c4cb9009ad862fde99a1d4f5d877f366",
+    "thema": "ee875053ddddef3b6ec34be4b3750159",
+    "vtest": "e39db1071a07bb53c5c4163500766431"
+   }
+  },
+  "bruch.rechnen": {
+   "anzahl": 534,
+   "je_quelle": {
+    "rollend": 36,
+    "thema": 498
+   },
+   "je_pool": {
+    "bonus": 24,
+    "korrektur": 36,
+    "sicherung": 72,
+    "test": 12,
+    "uebung": 390
+   },
+   "je_freigabe": {
+    "ja": 534
+   },
+   "hash_summe": "9230df3b8b4cedcef59c1b0b572ef6f1",
+   "hash_summe_je_quelle": {
+    "rollend": "8c35e603820c0d9eb56b34b3db7e7b1c",
+    "thema": "f09d69b8d9047b7711471b7bc93ce8db"
+   }
+  },
+  "daten.boxplot": {
+   "anzahl": 277,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 18,
+    "thema": 258
+   },
+   "je_pool": {
+    "bonus": 15,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 202
+   },
+   "je_freigabe": {
+    "ja": 276,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "901db42f1a5c81dc39d4e9cf7398343f",
+   "hash_summe_je_quelle": {
+    "berichtigung": "ea67766f1eb0b8f2562444314e01009d",
+    "rollend": "93f734e77c44c6254eaa9261daf5abad",
+    "thema": "00c8db9a1e10e0be976c2f3ea3b4ca9e"
+   }
+  },
+  "daten.darstellen": {
+   "anzahl": 306,
+   "je_quelle": {
+    "rollend": 40,
+    "thema": 245,
+    "vtest": 21
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 27,
+    "sicherung": 45,
+    "test": 9,
+    "uebung": 213
+   },
+   "je_freigabe": {
+    "ja": 285,
+    "verstehensmodus": 21
+   },
+   "hash_summe": "994c0510c73b6188f13e954f341e9374",
+   "hash_summe_je_quelle": {
+    "rollend": "a22e4e076e8869d6699935758256e1ef",
+    "thema": "b925fafdbec5438f32a0522975679329",
+    "vtest": "7b2e7b347683620c73c6412b40512e41"
+   }
+  },
+  "daten.kennwerte": {
+   "anzahl": 146,
+   "je_quelle": {
+    "rollend": 9,
+    "thema": 123,
+    "vtest": 14
+   },
+   "je_pool": {
+    "bonus": 6,
+    "korrektur": 15,
+    "sicherung": 24,
+    "test": 5,
+    "uebung": 96
+   },
+   "je_freigabe": {
+    "ja": 132,
+    "verstehensmodus": 14
+   },
+   "hash_summe": "cc8d845b7cf182dc9188ae0554198d68",
+   "hash_summe_je_quelle": {
+    "rollend": "4b127cf5482e65194a918b44d0c80ef8",
+    "thema": "7aa0fbfa65681b32ba73712f3715bb4c",
+    "vtest": "f622af6bfdca3cd831b79cb5ba600fe7"
+   }
+  },
+  "daten.normalverteilung": {
+   "anzahl": 178,
+   "je_quelle": {
+    "thema": 178
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 118
+   },
+   "je_freigabe": {
+    "ja": 178
+   },
+   "hash_summe": "222bd7ee04f3e95a5d873b6b7a379aa6",
+   "hash_summe_je_quelle": {
+    "thema": "222bd7ee04f3e95a5d873b6b7a379aa6"
+   }
+  },
+  "daten.standardabweichung": {
+   "anzahl": 181,
+   "je_quelle": {
+    "thema": 181
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 121
+   },
+   "je_freigabe": {
+    "ja": 181
+   },
+   "hash_summe": "b941f9d5275b1821e317f4b0cd58ca0e",
+   "hash_summe_je_quelle": {
+    "thema": "b941f9d5275b1821e317f4b0cd58ca0e"
+   }
+  },
+  "daten.stichproben": {
+   "anzahl": 203,
+   "je_quelle": {
+    "rollend": 15,
+    "thema": 188
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 143
+   },
+   "je_freigabe": {
+    "ja": 203
+   },
+   "hash_summe": "945d476d07717ae60ce89e885081f564",
+   "hash_summe_je_quelle": {
+    "rollend": "91cbb361e87e23ae6f494b6bd1e502e7",
+    "thema": "a3f2787b4fad852079fb306bdad2e396"
+   }
+  },
+  "daten.zweidimensional": {
+   "anzahl": 184,
+   "je_quelle": {
+    "thema": 184
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 124
+   },
+   "je_freigabe": {
+    "ja": 184
+   },
+   "hash_summe": "6953425dc82a4459da9580a0205af728",
+   "hash_summe_je_quelle": {
+    "thema": "6953425dc82a4459da9580a0205af728"
+   }
+  },
+  "expedition:5-aquarium": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "2cc3075fb1c409b630a948476912c22e",
+   "hash_summe_je_quelle": {
+    "expedition": "2cc3075fb1c409b630a948476912c22e"
+   }
+  },
+  "expedition:5-flug_toronto": {
+   "anzahl": 5,
+   "je_quelle": {
+    "expedition": 5
+   },
+   "je_pool": {
+    "expedition": 5
+   },
+   "je_freigabe": {
+    "ja": 5
+   },
+   "hash_summe": "67b1ce2882d19996e97423ec307e593d",
+   "hash_summe_je_quelle": {
+    "expedition": "67b1ce2882d19996e97423ec307e593d"
+   }
+  },
+  "expedition:5-kettennachricht": {
+   "anzahl": 5,
+   "je_quelle": {
+    "expedition": 5
+   },
+   "je_pool": {
+    "expedition": 5
+   },
+   "je_freigabe": {
+    "ja": 5
+   },
+   "hash_summe": "45980e7e2a5fd645eed57bd6426a9605",
+   "hash_summe_je_quelle": {
+    "expedition": "45980e7e2a5fd645eed57bd6426a9605"
+   }
+  },
+  "expedition:5-oase": {
+   "anzahl": 5,
+   "je_quelle": {
+    "expedition": 5
+   },
+   "je_pool": {
+    "expedition": 5
+   },
+   "je_freigabe": {
+    "ja": 5
+   },
+   "hash_summe": "937970b9866dc8df4b79505409899800",
+   "hash_summe_je_quelle": {
+    "expedition": "937970b9866dc8df4b79505409899800"
+   }
+  },
+  "expedition:5-pyramide": {
+   "anzahl": 5,
+   "je_quelle": {
+    "expedition": 5
+   },
+   "je_pool": {
+    "expedition": 5
+   },
+   "je_freigabe": {
+    "ja": 5
+   },
+   "hash_summe": "fa22afcd2ee376900a5671a8ca0398a9",
+   "hash_summe_je_quelle": {
+    "expedition": "fa22afcd2ee376900a5671a8ca0398a9"
+   }
+  },
+  "expedition:5-roemerstrasse": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "f5053f358041e0d106e0940ec7076960",
+   "hash_summe_je_quelle": {
+    "expedition": "f5053f358041e0d106e0940ec7076960"
+   }
+  },
+  "expedition:5-schatzsuche": {
+   "anzahl": 5,
+   "je_quelle": {
+    "expedition": 5
+   },
+   "je_pool": {
+    "expedition": 5
+   },
+   "je_freigabe": {
+    "ja": 5
+   },
+   "hash_summe": "af3f082f0deba42f3d67184b6d250b14",
+   "hash_summe_je_quelle": {
+    "expedition": "af3f082f0deba42f3d67184b6d250b14"
+   }
+  },
+  "expedition:5-uhrturm": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "e7e536e54c2103137028b53deb303b32",
+   "hash_summe_je_quelle": {
+    "expedition": "e7e536e54c2103137028b53deb303b32"
+   }
+  },
+  "expedition:5-wetterstation": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "b33db81fbde3683874ec77daf76948be",
+   "hash_summe_je_quelle": {
+    "expedition": "b33db81fbde3683874ec77daf76948be"
+   }
+  },
+  "expedition:5-zeltplatz": {
+   "anzahl": 5,
+   "je_quelle": {
+    "expedition": 5
+   },
+   "je_pool": {
+    "expedition": 5
+   },
+   "je_freigabe": {
+    "ja": 5
+   },
+   "hash_summe": "85f6a6ee9f8d3d5a9a30accee6dfbdd0",
+   "hash_summe_je_quelle": {
+    "expedition": "85f6a6ee9f8d3d5a9a30accee6dfbdd0"
+   }
+  },
+  "expedition:8-garten": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "4aeffad536e62e2c837cfe6aa8a3b3f8",
+   "hash_summe_je_quelle": {
+    "expedition": "4aeffad536e62e2c837cfe6aa8a3b3f8"
+   }
+  },
+  "expedition:8-handytarif": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "88e109d8d2984a57f826be111516242f",
+   "hash_summe_je_quelle": {
+    "expedition": "88e109d8d2984a57f826be111516242f"
+   }
+  },
+  "expedition:8-kerzen": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "a003508f1ee33fd506b5acab4f323346",
+   "hash_summe_je_quelle": {
+    "expedition": "a003508f1ee33fd506b5acab4f323346"
+   }
+  },
+  "expedition:8-klassenfahrt": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "3f9ceca670891b868fa81c59d04f2480",
+   "hash_summe_je_quelle": {
+    "expedition": "3f9ceca670891b868fa81c59d04f2480"
+   }
+  },
+  "expedition:8-pool": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "7b0763daa70db0948b70ef6193fcafb4",
+   "hash_summe_je_quelle": {
+    "expedition": "7b0763daa70db0948b70ef6193fcafb4"
+   }
+  },
+  "expedition:8-radtour": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "20380e09c172759db9a7680343175a25",
+   "hash_summe_je_quelle": {
+    "expedition": "20380e09c172759db9a7680343175a25"
+   }
+  },
+  "expedition:8-roller": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "1e58528e5ca057572c98e378861235bf",
+   "hash_summe_je_quelle": {
+    "expedition": "1e58528e5ca057572c98e378861235bf"
+   }
+  },
+  "expedition:8-saftbar": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "ce618c92ff83298c81321075b8e9a207",
+   "hash_summe_je_quelle": {
+    "expedition": "ce618c92ff83298c81321075b8e9a207"
+   }
+  },
+  "expedition:8-schuelerzeitung": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "535f86fedb585e775484a1397e4481e3",
+   "hash_summe_je_quelle": {
+    "expedition": "535f86fedb585e775484a1397e4481e3"
+   }
+  },
+  "expedition:8-schulfest": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "f275368b3756984d07064aa337a3fc87",
+   "hash_summe_je_quelle": {
+    "expedition": "f275368b3756984d07064aa337a3fc87"
+   }
+  },
+  "expedition:8-zelt": {
+   "anzahl": 4,
+   "je_quelle": {
+    "expedition": 4
+   },
+   "je_pool": {
+    "expedition": 4
+   },
+   "je_freigabe": {
+    "ja": 4
+   },
+   "hash_summe": "7ad5beda3f1873ab6a4413c7ac75a082",
+   "hash_summe_je_quelle": {
+    "expedition": "7ad5beda3f1873ab6a4413c7ac75a082"
+   }
+  },
+  "finanzen.zinsen": {
+   "anzahl": 333,
+   "je_quelle": {
+    "rollend": 24,
+    "thema": 281,
+    "vtest": 28
+   },
+   "je_pool": {
+    "bonus": 17,
+    "korrektur": 36,
+    "sicherung": 60,
+    "test": 12,
+    "uebung": 208
+   },
+   "je_freigabe": {
+    "ja": 305,
+    "verstehensmodus": 28
+   },
+   "hash_summe": "a8389e67e89032a582f285d7a130ea27",
+   "hash_summe_je_quelle": {
+    "rollend": "412e9a76b8022be4041008b90e5290d6",
+    "thema": "41962d5b6449a030fea27bb9a55c1b42",
+    "vtest": "2a4e6b85a68915a88ce2faed8cbb80de"
+   }
+  },
+  "finanzen.zinseszins": {
+   "anzahl": 189,
+   "je_quelle": {
+    "thema": 189
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 129
+   },
+   "je_freigabe": {
+    "ja": 189
+   },
+   "hash_summe": "d15920a1084854d4c5dd8e259351d76c",
+   "hash_summe_je_quelle": {
+    "thema": "d15920a1084854d4c5dd8e259351d76c"
+   }
+  },
+  "funktionen.betrag": {
+   "anzahl": 174,
+   "je_quelle": {
+    "thema": 174
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 114
+   },
+   "je_freigabe": {
+    "ja": 174
+   },
+   "hash_summe": "92e00da7e1115395f98a0e9a13a7b065",
+   "hash_summe_je_quelle": {
+    "thema": "92e00da7e1115395f98a0e9a13a7b065"
+   }
+  },
+  "funktionen.exponential_log": {
+   "anzahl": 280,
+   "je_quelle": {
+    "thema": 280
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 21,
+    "sicherung": 42,
+    "test": 7,
+    "uebung": 196
+   },
+   "je_freigabe": {
+    "ja": 280
+   },
+   "hash_summe": "ab1c6172afc2491c608d55f583b4f65f",
+   "hash_summe_je_quelle": {
+    "thema": "ab1c6172afc2491c608d55f583b4f65f"
+   }
+  },
+  "funktionen.folgen": {
+   "anzahl": 182,
+   "je_quelle": {
+    "thema": 182
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 122
+   },
+   "je_freigabe": {
+    "ja": 182
+   },
+   "hash_summe": "7ffb2af61ccaf388f42ebb365cb5e4c0",
+   "hash_summe_je_quelle": {
+    "thema": "7ffb2af61ccaf388f42ebb365cb5e4c0"
+   }
+  },
+  "funktionen.ganzrational": {
+   "anzahl": 298,
+   "je_quelle": {
+    "thema": 298
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 21,
+    "sicherung": 42,
+    "test": 7,
+    "uebung": 214
+   },
+   "je_freigabe": {
+    "ja": 298
+   },
+   "hash_summe": "b61d2c38848b4fe800e4eb4e09454d5d",
+   "hash_summe_je_quelle": {
+    "thema": "b61d2c38848b4fe800e4eb4e09454d5d"
+   }
+  },
+  "funktionen.gebrochen": {
+   "anzahl": 239,
+   "je_quelle": {
+    "thema": 239
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 20,
+    "sicherung": 40,
+    "test": 5,
+    "uebung": 164
+   },
+   "je_freigabe": {
+    "ja": 239
+   },
+   "hash_summe": "9fd9165fb96690b55494d277da057381",
+   "hash_summe_je_quelle": {
+    "thema": "9fd9165fb96690b55494d277da057381"
+   }
+  },
+  "funktionen.grundbegriffe": {
+   "anzahl": 487,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 58,
+    "thema": 393,
+    "vtest": 35
+   },
+   "je_pool": {
+    "bonus": 18,
+    "korrektur": 50,
+    "sicherung": 85,
+    "test": 14,
+    "uebung": 320
+   },
+   "je_freigabe": {
+    "ja": 451,
+    "nein_ersetzt": 1,
+    "verstehensmodus": 35
+   },
+   "hash_summe": "43c33b68c5a4d0af3fe6601228caa524",
+   "hash_summe_je_quelle": {
+    "berichtigung": "dafcf5cef885d777fdc5d633f440f0c8",
+    "rollend": "5a6464850be335f9d17c3bf700db9379",
+    "thema": "0031f3fd073a5a47f1215994720a422e",
+    "vtest": "947e3fed211f6e1ad7a8424397dd22dc"
+   }
+  },
+  "funktionen.linear": {
+   "anzahl": 514,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 68,
+    "thema": 445
+   },
+   "je_pool": {
+    "bonus": 22,
+    "korrektur": 39,
+    "sicherung": 80,
+    "test": 11,
+    "uebung": 362
+   },
+   "je_freigabe": {
+    "ja": 513,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "79b595ddd8fc034633ecd1a93c457535",
+   "hash_summe_je_quelle": {
+    "berichtigung": "128ade9a2b81303645d324f250859adc",
+    "rollend": "ca51b86b7367cbb03e43d0905077eaf7",
+    "thema": "e8924d38d29f3414da9aa7c632089a8a"
+   }
+  },
+  "funktionen.potenz": {
+   "anzahl": 375,
+   "je_quelle": {
+    "thema": 375
+   },
+   "je_pool": {
+    "bonus": 20,
+    "korrektur": 30,
+    "sicherung": 60,
+    "test": 10,
+    "uebung": 255
+   },
+   "je_freigabe": {
+    "ja": 375
+   },
+   "hash_summe": "72593eb81b4c822aca8c799c95fd46e3",
+   "hash_summe_je_quelle": {
+    "thema": "72593eb81b4c822aca8c799c95fd46e3"
+   }
+  },
+  "funktionen.quadratisch": {
+   "anzahl": 381,
+   "je_quelle": {
+    "rollend": 41,
+    "thema": 340
+   },
+   "je_pool": {
+    "bonus": 18,
+    "korrektur": 27,
+    "sicherung": 54,
+    "test": 9,
+    "uebung": 273
+   },
+   "je_freigabe": {
+    "ja": 381
+   },
+   "hash_summe": "e817c245c6990e13ae072b5935b9eddf",
+   "hash_summe_je_quelle": {
+    "rollend": "4c73790d7fcef91985045f565a39edc5",
+    "thema": "3b4d97086390aabe25ed83ed8179e191"
+   }
+  },
+  "funktionen.reihen": {
+   "anzahl": 287,
+   "je_quelle": {
+    "thema": 287
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 24,
+    "sicherung": 48,
+    "test": 8,
+    "uebung": 191
+   },
+   "je_freigabe": {
+    "ja": 287
+   },
+   "hash_summe": "c3c4ac6afe5b7c3943dc52ab264a8e36",
+   "hash_summe_je_quelle": {
+    "thema": "c3c4ac6afe5b7c3943dc52ab264a8e36"
+   }
+  },
+  "funktionen.scharen": {
+   "anzahl": 224,
+   "je_quelle": {
+    "thema": 224
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 152
+   },
+   "je_freigabe": {
+    "ja": 224
+   },
+   "hash_summe": "f5146caacac3e269273e5a27131b06da",
+   "hash_summe_je_quelle": {
+    "thema": "f5146caacac3e269273e5a27131b06da"
+   }
+  },
+  "funktionen.transformation": {
+   "anzahl": 222,
+   "je_quelle": {
+    "thema": 222
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 150
+   },
+   "je_freigabe": {
+    "ja": 222
+   },
+   "hash_summe": "74dc82434a188df8c14884215ea9a910",
+   "hash_summe_je_quelle": {
+    "thema": "74dc82434a188df8c14884215ea9a910"
+   }
+  },
+  "funktionen.trig": {
+   "anzahl": 371,
+   "je_quelle": {
+    "thema": 371
+   },
+   "je_pool": {
+    "bonus": 17,
+    "korrektur": 24,
+    "sicherung": 48,
+    "test": 8,
+    "uebung": 274
+   },
+   "je_freigabe": {
+    "ja": 371
+   },
+   "hash_summe": "9945593d765dbaf4bd702e6cee3d2973",
+   "hash_summe_je_quelle": {
+    "thema": "9945593d765dbaf4bd702e6cee3d2973"
+   }
+  },
+  "funktionen.umkehr": {
+   "anzahl": 227,
+   "je_quelle": {
+    "thema": 227
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 155
+   },
+   "je_freigabe": {
+    "ja": 227
+   },
+   "hash_summe": "de3134265356341283029a0b1bf70fd3",
+   "hash_summe_je_quelle": {
+    "thema": "de3134265356341283029a0b1bf70fd3"
+   }
+  },
+  "geometrie.grundbegriffe": {
+   "anzahl": 346,
+   "je_quelle": {
+    "rollend": 47,
+    "thema": 279,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 29,
+    "sicherung": 50,
+    "test": 11,
+    "uebung": 242
+   },
+   "je_freigabe": {
+    "ja": 326,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "2898f7688001c770ab04b48e0cd2206e",
+   "hash_summe_je_quelle": {
+    "rollend": "8f4fe7d6f4b8723c63cb4bd61d880cea",
+    "thema": "63a8ee77827007c4ed504ad2417a5640",
+    "vtest": "1735412b9072429561d6f1efbc5751f9"
+   }
+  },
+  "geometrie.konstruktion": {
+   "anzahl": 288,
+   "je_quelle": {
+    "rollend": 44,
+    "thema": 244
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 21,
+    "sicherung": 48,
+    "test": 7,
+    "uebung": 200
+   },
+   "je_freigabe": {
+    "ja": 288
+   },
+   "hash_summe": "633c27e714b8d18e27758a0660550d5f",
+   "hash_summe_je_quelle": {
+    "rollend": "c6526afc7b996cb1fc61ce38b40cf692",
+    "thema": "a82feaef55cf99d3319463fd97e3b36f"
+   }
+  },
+  "geometrie.konstruktion_teil2": {
+   "anzahl": 11,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 10
+   },
+   "je_pool": {
+    "uebung": 11
+   },
+   "je_freigabe": {
+    "ja": 10,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "90ee375eb590aaebc6a2b3ccd0cb852e",
+   "hash_summe_je_quelle": {
+    "berichtigung": "fae935f07e21dfb29b32d8c8924654f7",
+    "rollend": "618ff3da3c449e8a95b6107a38dd67f9"
+   }
+  },
+  "geometrie.kreis": {
+   "anzahl": 256,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 18,
+    "thema": 216,
+    "vtest": 21
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 27,
+    "sicherung": 45,
+    "test": 9,
+    "uebung": 163
+   },
+   "je_freigabe": {
+    "ja": 234,
+    "nein_ersetzt": 1,
+    "verstehensmodus": 21
+   },
+   "hash_summe": "5ba36e4443f5839b8f6071e9fb8605e9",
+   "hash_summe_je_quelle": {
+    "berichtigung": "c1c3bccc6559ebd7accbe549fddda8e3",
+    "rollend": "dab3c78b0f879996adf9b382eaedfc54",
+    "thema": "8e418533882f400bf7bb0068dbed5c6a",
+    "vtest": "09cac1d40d339b338e649a166273f118"
+   }
+  },
+  "geometrie.ortslinien": {
+   "anzahl": 278,
+   "je_quelle": {
+    "rollend": 27,
+    "thema": 236,
+    "vtest": 15
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 24,
+    "sicherung": 42,
+    "test": 9,
+    "uebung": 191
+   },
+   "je_freigabe": {
+    "ja": 263,
+    "verstehensmodus": 15
+   },
+   "hash_summe": "95a63de9f28d263cfbb921f40edbaff2",
+   "hash_summe_je_quelle": {
+    "rollend": "80bd7fbe2e4ab3350bd4fd363911584c",
+    "thema": "799dfe49b2c374900692939c1a978b0c",
+    "vtest": "576eab1c4e420a5d973bad8a30306c06"
+   }
+  },
+  "geometrie.winkel": {
+   "anzahl": 357,
+   "je_quelle": {
+    "berichtigung": 2,
+    "rollend": 48,
+    "thema": 279,
+    "vtest": 28
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 33,
+    "sicherung": 54,
+    "test": 11,
+    "uebung": 245
+   },
+   "je_freigabe": {
+    "ja": 327,
+    "nein_ersetzt": 2,
+    "verstehensmodus": 28
+   },
+   "hash_summe": "2e896e8a3f108dc5b1840db8fb220ff9",
+   "hash_summe_je_quelle": {
+    "berichtigung": "676add7a9a2b2497a9309df42faeefde",
+    "rollend": "7e80576a096db92f6da14b1e30b68879",
+    "thema": "2a99fbba27ba4ddeec6d1297cc982d49",
+    "vtest": "7610e4a071a4fe8c7fba1dc4734ed5b5"
+   }
+  },
+  "geometrie.winkelsaetze": {
+   "anzahl": 370,
+   "je_quelle": {
+    "rollend": 55,
+    "thema": 315
+   },
+   "je_pool": {
+    "bonus": 20,
+    "korrektur": 27,
+    "sicherung": 54,
+    "test": 9,
+    "uebung": 260
+   },
+   "je_freigabe": {
+    "ja": 370
+   },
+   "hash_summe": "4bd514f93c57118e846269903f09cf28",
+   "hash_summe_je_quelle": {
+    "rollend": "342a731304d650be47bd496fceeb87d2",
+    "thema": "ce79dfa3d095b2cff1fe0a3573e98350"
+   }
+  },
+  "gleichungen.bruch": {
+   "anzahl": 404,
+   "je_quelle": {
+    "berichtigung": 19,
+    "rollend": 40,
+    "thema": 325,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 38,
+    "sicherung": 69,
+    "test": 11,
+    "uebung": 272
+   },
+   "je_freigabe": {
+    "ja": 365,
+    "nein_ersetzt": 19,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "bff317829a7cff351944ec1512f45b66",
+   "hash_summe_je_quelle": {
+    "berichtigung": "69300fa2b963f08e5c1c45f9bbc73f03",
+    "rollend": "fb7773021ea01001fdb4b6c7541c74d5",
+    "thema": "36e29ab559febeddec8e98706d3e4195",
+    "vtest": "7abfb93d28155594b64cae00b73f9b01"
+   }
+  },
+  "gleichungen.einfach": {
+   "anzahl": 225,
+   "je_quelle": {
+    "rollend": 26,
+    "thema": 184,
+    "vtest": 15
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 21,
+    "sicherung": 42,
+    "test": 8,
+    "uebung": 144
+   },
+   "je_freigabe": {
+    "ja": 210,
+    "verstehensmodus": 15
+   },
+   "hash_summe": "9ead893ffaea2ca6a29dfb3ea1f07681",
+   "hash_summe_je_quelle": {
+    "rollend": "2a25a0ac3bd95070c140dc995483bf29",
+    "thema": "0c3ed04b2ff67228426605a3aaebc165",
+    "vtest": "8e0e6710755834c72e4c0c6ddec7da84"
+   }
+  },
+  "gleichungen.exponential": {
+   "anzahl": 263,
+   "je_quelle": {
+    "thema": 263
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 189
+   },
+   "je_freigabe": {
+    "ja": 263
+   },
+   "hash_summe": "321b34637c112cc2e8d8f56c7c374202",
+   "hash_summe_je_quelle": {
+    "thema": "321b34637c112cc2e8d8f56c7c374202"
+   }
+  },
+  "gleichungen.formeln": {
+   "anzahl": 266,
+   "je_quelle": {
+    "rollend": 40,
+    "thema": 211,
+    "vtest": 15
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 24,
+    "sicherung": 42,
+    "test": 8,
+    "uebung": 182
+   },
+   "je_freigabe": {
+    "ja": 251,
+    "verstehensmodus": 15
+   },
+   "hash_summe": "e8b0cb865bb490faf9efae3fce502d16",
+   "hash_summe_je_quelle": {
+    "rollend": "3b3d492146460ca3eb6da6c5e23e3e9a",
+    "thema": "1b95532b6ab92633be3ecea8fd2a8c97",
+    "vtest": "2066ae21605d63e7be4f458d625242ef"
+   }
+  },
+  "gleichungen.lgs2": {
+   "anzahl": 444,
+   "je_quelle": {
+    "rollend": 40,
+    "thema": 404
+   },
+   "je_pool": {
+    "bonus": 18,
+    "korrektur": 34,
+    "sicherung": 68,
+    "test": 9,
+    "uebung": 315
+   },
+   "je_freigabe": {
+    "ja": 444
+   },
+   "hash_summe": "e6081aca50da60c39681ab1ef7bd88ca",
+   "hash_summe_je_quelle": {
+    "rollend": "abec998014ea4da5778226831650dcfd",
+    "thema": "81759abecab30bd26667c6d37f4039c7"
+   }
+  },
+  "gleichungen.lgs3": {
+   "anzahl": 259,
+   "je_quelle": {
+    "thema": 259
+   },
+   "je_pool": {
+    "bonus": 11,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 188
+   },
+   "je_freigabe": {
+    "ja": 259
+   },
+   "hash_summe": "3315afce55a603b5bd74297e856a268f",
+   "hash_summe_je_quelle": {
+    "thema": "3315afce55a603b5bd74297e856a268f"
+   }
+  },
+  "gleichungen.linear": {
+   "anzahl": 295,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 51,
+    "thema": 243
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 223
+   },
+   "je_freigabe": {
+    "ja": 294,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "6fc36a7e3503e980501649883153bd37",
+   "hash_summe_je_quelle": {
+    "berichtigung": "9671ea4da3443f9fa8789108522d2380",
+    "rollend": "2e2ec7d8c8ad7054f277d748baf0e21e",
+    "thema": "acc8a89b37fc7ad02a99fdefba501987"
+   }
+  },
+  "gleichungen.polynom": {
+   "anzahl": 211,
+   "je_quelle": {
+    "thema": 211
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 151
+   },
+   "je_freigabe": {
+    "ja": 211
+   },
+   "hash_summe": "1b4ed6f74b9c6ad26d4badda51332f7a",
+   "hash_summe_je_quelle": {
+    "thema": "1b4ed6f74b9c6ad26d4badda51332f7a"
+   }
+  },
+  "gleichungen.potenz": {
+   "anzahl": 252,
+   "je_quelle": {
+    "thema": 252
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 180
+   },
+   "je_freigabe": {
+    "ja": 252
+   },
+   "hash_summe": "15ba5dc6e76470958f5edf08d81d32f1",
+   "hash_summe_je_quelle": {
+    "thema": "15ba5dc6e76470958f5edf08d81d32f1"
+   }
+  },
+  "gleichungen.quadratisch": {
+   "anzahl": 363,
+   "je_quelle": {
+    "rollend": 38,
+    "thema": 325
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 24,
+    "sicherung": 48,
+    "test": 8,
+    "uebung": 267
+   },
+   "je_freigabe": {
+    "ja": 363
+   },
+   "hash_summe": "4ae7ecbe45b12edd4508d54352b4bec7",
+   "hash_summe_je_quelle": {
+    "rollend": "e53672f22268098b1a759942b6a104e5",
+    "thema": "bdf62138f1d62df8544316584839f924"
+   }
+  },
+  "gleichungen.reinquadratisch": {
+   "anzahl": 239,
+   "je_quelle": {
+    "thema": 239
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 167
+   },
+   "je_freigabe": {
+    "ja": 239
+   },
+   "hash_summe": "999b3585b9558c210f9c8667f5d6a38d",
+   "hash_summe_je_quelle": {
+    "thema": "999b3585b9558c210f9c8667f5d6a38d"
+   }
+  },
+  "gleichungen.trig": {
+   "anzahl": 250,
+   "je_quelle": {
+    "thema": 250
+   },
+   "je_pool": {
+    "bonus": 11,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 179
+   },
+   "je_freigabe": {
+    "ja": 250
+   },
+   "hash_summe": "b8ef3e7f52a2ad45c7f34d53f04756d2",
+   "hash_summe_je_quelle": {
+    "thema": "b8ef3e7f52a2ad45c7f34d53f04756d2"
+   }
+  },
+  "gleichungen.ungleichungen": {
+   "anzahl": 375,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 37,
+    "thema": 317,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 35,
+    "sicherung": 62,
+    "test": 11,
+    "uebung": 253
+   },
+   "je_freigabe": {
+    "ja": 354,
+    "nein_ersetzt": 1,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "e6383efa82dabffe6f9b16ab73a3be61",
+   "hash_summe_je_quelle": {
+    "berichtigung": "6eb02b8590e919ed543410b4373f3e39",
+    "rollend": "a57b094178e29d3da0bcc58539f3c8aa",
+    "thema": "b15a413077d7808db85831fc3c5b9845",
+    "vtest": "0a2b6989759dc8d9769232b2eda29b3b"
+   }
+  },
+  "gleichungen.wurzel": {
+   "anzahl": 245,
+   "je_quelle": {
+    "rollend": 18,
+    "thema": 227
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 173
+   },
+   "je_freigabe": {
+    "ja": 245
+   },
+   "hash_summe": "fb3814064f595acc8fed3cb223f3b936",
+   "hash_summe_je_quelle": {
+    "rollend": "fe5706f6c6fdb2ccf63fb121da2a458c",
+    "thema": "549fd5787eff177e24dfbae32b3712ce"
+   }
+  },
+  "groessen.einheiten": {
+   "anzahl": 393,
+   "je_quelle": {
+    "rollend": 52,
+    "thema": 321,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 32,
+    "sicherung": 56,
+    "test": 12,
+    "uebung": 277
+   },
+   "je_freigabe": {
+    "ja": 373,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "543af8f929daa967f62e596538653270",
+   "hash_summe_je_quelle": {
+    "rollend": "4be2481346cc3eb6bc014cbc3388c83f",
+    "thema": "0b82b2f1483a5a0b6431aa93f2972a5e",
+    "vtest": "f3d3f98c239965bf4dc04671ba2abb03"
+   }
+  },
+  "groessen.indirekt": {
+   "anzahl": 331,
+   "je_quelle": {
+    "rollend": 22,
+    "thema": 309
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 24,
+    "sicherung": 48,
+    "test": 7,
+    "uebung": 236
+   },
+   "je_freigabe": {
+    "ja": 331
+   },
+   "hash_summe": "ded386312292bbee03c6ca3fa280a630",
+   "hash_summe_je_quelle": {
+    "rollend": "8dd3f82b98464399b6c28b70c998cb53",
+    "thema": "664ae04f6669d13967dc8fd2ff851eb3"
+   }
+  },
+  "groessen.proportional": {
+   "anzahl": 358,
+   "je_quelle": {
+    "rollend": 55,
+    "thema": 303
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 24,
+    "sicherung": 48,
+    "test": 8,
+    "uebung": 262
+   },
+   "je_freigabe": {
+    "ja": 358
+   },
+   "hash_summe": "60abb4e04c53c2be5bf9742723ccfff1",
+   "hash_summe_je_quelle": {
+    "rollend": "78f34991894c02960e251cbc8c043350",
+    "thema": "670193c691db819e4e999d3f4f709b7a"
+   }
+  },
+  "groessen.proportional_teil2": {
+   "anzahl": 9,
+   "je_quelle": {
+    "rollend": 9
+   },
+   "je_pool": {
+    "uebung": 9
+   },
+   "je_freigabe": {
+    "ja": 9
+   },
+   "hash_summe": "cb4b5fcc6d6232abefc985589720de4f",
+   "hash_summe_je_quelle": {
+    "rollend": "cb4b5fcc6d6232abefc985589720de4f"
+   }
+  },
+  "groessen.verhaeltnisse": {
+   "anzahl": 230,
+   "je_quelle": {
+    "thema": 230
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 158
+   },
+   "je_freigabe": {
+    "ja": 230
+   },
+   "hash_summe": "056ed3332d015199d396eddfc2cccd5d",
+   "hash_summe_je_quelle": {
+    "thema": "056ed3332d015199d396eddfc2cccd5d"
+   }
+  },
+  "mengen.grundbegriffe": {
+   "anzahl": 194,
+   "je_quelle": {
+    "thema": 194
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 134
+   },
+   "je_freigabe": {
+    "ja": 194
+   },
+   "hash_summe": "597052ef84b2a21fdc64e43ecec06efe",
+   "hash_summe_je_quelle": {
+    "thema": "597052ef84b2a21fdc64e43ecec06efe"
+   }
+  },
+  "messen.flaechen": {
+   "anzahl": 349,
+   "je_quelle": {
+    "rollend": 46,
+    "thema": 283,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 29,
+    "sicherung": 50,
+    "test": 11,
+    "uebung": 245
+   },
+   "je_freigabe": {
+    "ja": 329,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "160f276720868e426d5dd1824518592d",
+   "hash_summe_je_quelle": {
+    "rollend": "de98d0e25bde7ab492d0db5a84ef751f",
+    "thema": "20dbb26253a512dc8d1147defed1290b",
+    "vtest": "3a2c7b7491c7a4f5badc01d0ba8e73ef"
+   }
+  },
+  "messen.flaechen_vielecke": {
+   "anzahl": 313,
+   "je_quelle": {
+    "rollend": 48,
+    "thema": 237,
+    "vtest": 28
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 36,
+    "sicherung": 60,
+    "test": 12,
+    "uebung": 191
+   },
+   "je_freigabe": {
+    "ja": 285,
+    "verstehensmodus": 28
+   },
+   "hash_summe": "a9ccfc2e07a3ad3f611e0c5ba4e92303",
+   "hash_summe_je_quelle": {
+    "rollend": "7b77c3d743cfa87b900e398f0d69ce2b",
+    "thema": "ed3ec625255c46ee84d8da5199cb2dd5",
+    "vtest": "609c79292c5cecd62fa127eb887d9dac"
+   }
+  },
+  "messen.koerper_berechnung": {
+   "anzahl": 228,
+   "je_quelle": {
+    "rollend": 30,
+    "thema": 198
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 168
+   },
+   "je_freigabe": {
+    "ja": 228
+   },
+   "hash_summe": "c700bf2c4dfd0f27faf2afefb4393a13",
+   "hash_summe_je_quelle": {
+    "rollend": "e523870d01b06301059e7206a0ba6186",
+    "thema": "fafd2f580de9a6805407dafaadc23db1"
+   }
+  },
+  "messen.koerper_darstellung": {
+   "anzahl": 303,
+   "je_quelle": {
+    "berichtigung": 2,
+    "rollend": 33,
+    "thema": 268
+   },
+   "je_pool": {
+    "bonus": 13,
+    "korrektur": 24,
+    "sicherung": 48,
+    "test": 6,
+    "uebung": 212
+   },
+   "je_freigabe": {
+    "ja": 301,
+    "nein_ersetzt": 2
+   },
+   "hash_summe": "78a3432e72de35b48478bd7a8c262567",
+   "hash_summe_je_quelle": {
+    "berichtigung": "86252a61106adb9ae9f97063f49ec059",
+    "rollend": "b04fd5bf9d51922a6fc3d997fb89a877",
+    "thema": "7a39ac1fccc6ecc922569af9a008d1fb"
+   }
+  },
+  "messen.kreisberechnung": {
+   "anzahl": 271,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 18,
+    "thema": 252
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 23,
+    "sicherung": 47,
+    "test": 6,
+    "uebung": 183
+   },
+   "je_freigabe": {
+    "ja": 270,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "bb34a7abb2cd4544203260560632e014",
+   "hash_summe_je_quelle": {
+    "berichtigung": "ac741a166984915c5b8019d49702507d",
+    "rollend": "1f7da6e1519287215a2c1a6ebec00402",
+    "thema": "6243fe1fac0716b9b8d94dbb220ea677"
+   }
+  },
+  "messen.prisma_zylinder": {
+   "anzahl": 344,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 44,
+    "thema": 299
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 26,
+    "sicherung": 60,
+    "test": 8,
+    "uebung": 234
+   },
+   "je_freigabe": {
+    "ja": 343,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "e0735b40b22c953609d6c6b57d9a6aa4",
+   "hash_summe_je_quelle": {
+    "berichtigung": "d4653f042a4f687004d352186ad6ebed",
+    "rollend": "ff4c53f331888b75293317ff6ab14c90",
+    "thema": "6ba247514044c02654c5dbde7967e835"
+   }
+  },
+  "messen.prisma_zylinder_teil2": {
+   "anzahl": 3,
+   "je_quelle": {
+    "rollend": 3
+   },
+   "je_pool": {
+    "uebung": 3
+   },
+   "je_freigabe": {
+    "ja": 3
+   },
+   "hash_summe": "4c4d11b21f50a2743981f180c54aa2cd",
+   "hash_summe_je_quelle": {
+    "rollend": "4c4d11b21f50a2743981f180c54aa2cd"
+   }
+  },
+  "messen.volumen": {
+   "anzahl": 292,
+   "je_quelle": {
+    "rollend": 42,
+    "thema": 222,
+    "vtest": 28
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 33,
+    "sicherung": 54,
+    "test": 11,
+    "uebung": 180
+   },
+   "je_freigabe": {
+    "ja": 264,
+    "verstehensmodus": 28
+   },
+   "hash_summe": "e7afc303cd9a68cca7af3d943cfced63",
+   "hash_summe_je_quelle": {
+    "rollend": "219833b4400ee94ca59c79ceb1d1c14e",
+    "thema": "d2f49eb725dcb9c2948f0b3efdc8fa26",
+    "vtest": "8b4883d12b037e35262f5cb8c9d8cd0f"
+   }
+  },
+  "raum.pyramide_kegel_kugel": {
+   "anzahl": 314,
+   "je_quelle": {
+    "rollend": 21,
+    "thema": 293
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 21,
+    "sicherung": 42,
+    "test": 7,
+    "uebung": 230
+   },
+   "je_freigabe": {
+    "ja": 314
+   },
+   "hash_summe": "d8989e0146b08403c639193f48aa055f",
+   "hash_summe_je_quelle": {
+    "rollend": "0efc299fc8be87eeac3cf7ed26fe45f4",
+    "thema": "836d27c78d44d15313c76f38d7c6cc5b"
+   }
+  },
+  "raum.schraegbilder": {
+   "anzahl": 284,
+   "je_quelle": {
+    "rollend": 12,
+    "thema": 272
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 24,
+    "sicherung": 60,
+    "test": 8,
+    "uebung": 182
+   },
+   "je_freigabe": {
+    "ja": 284
+   },
+   "hash_summe": "77f8badeba52455c85130f1d7aa1003c",
+   "hash_summe_je_quelle": {
+    "rollend": "aedad09387b9676e15faa6cefbd20303",
+    "thema": "20e7cef2cdf20bfb56bde4d2aea4f732"
+   }
+  },
+  "raum.schraegbilder_teil2": {
+   "anzahl": 33,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 32
+   },
+   "je_pool": {
+    "uebung": 33
+   },
+   "je_freigabe": {
+    "ja": 32,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "c3c7213b33d38bac4241607f447c49f4",
+   "hash_summe_je_quelle": {
+    "berichtigung": "d2ab1bf54887802f666f1092f610cc69",
+    "rollend": "5cf3271775333aac6a9e6f43076e50ed"
+   }
+  },
+  "sonder.graphentheorie": {
+   "anzahl": 181,
+   "je_quelle": {
+    "thema": 181
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 121
+   },
+   "je_freigabe": {
+    "ja": 181
+   },
+   "hash_summe": "ad2e286300625b39a9fa942ae6f6b4ca",
+   "hash_summe_je_quelle": {
+    "thema": "ad2e286300625b39a9fa942ae6f6b4ca"
+   }
+  },
+  "sonder.logik": {
+   "anzahl": 174,
+   "je_quelle": {
+    "thema": 174
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 114
+   },
+   "je_freigabe": {
+    "ja": 174
+   },
+   "hash_summe": "129b95958884d897a90e5dd6d1473652",
+   "hash_summe_je_quelle": {
+    "thema": "129b95958884d897a90e5dd6d1473652"
+   }
+  },
+  "sonder.optimierung": {
+   "anzahl": 183,
+   "je_quelle": {
+    "thema": 183
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 123
+   },
+   "je_freigabe": {
+    "ja": 183
+   },
+   "hash_summe": "41428389e68024e938d16f6ed14d0892",
+   "hash_summe_je_quelle": {
+    "thema": "41428389e68024e938d16f6ed14d0892"
+   }
+  },
+  "stochastik.bedingt": {
+   "anzahl": 214,
+   "je_quelle": {
+    "thema": 214
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 142
+   },
+   "je_freigabe": {
+    "ja": 214
+   },
+   "hash_summe": "178110910f262e6b7bfb8faf1cf0231a",
+   "hash_summe_je_quelle": {
+    "thema": "178110910f262e6b7bfb8faf1cf0231a"
+   }
+  },
+  "stochastik.grundbegriffe": {
+   "anzahl": 298,
+   "je_quelle": {
+    "rollend": 27,
+    "thema": 271
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 24,
+    "sicherung": 51,
+    "test": 7,
+    "uebung": 204
+   },
+   "je_freigabe": {
+    "ja": 298
+   },
+   "hash_summe": "0b3d293efa3bb1f61d40fad84d272aa9",
+   "hash_summe_je_quelle": {
+    "rollend": "2afc51c7cffd8d1914af9da2364ca8aa",
+    "thema": "b58b68060f78f278ea361655deb65efa"
+   }
+  },
+  "stochastik.grundbegriffe_teil2": {
+   "anzahl": 12,
+   "je_quelle": {
+    "rollend": 12
+   },
+   "je_pool": {
+    "uebung": 12
+   },
+   "je_freigabe": {
+    "ja": 12
+   },
+   "hash_summe": "048e5b2711d71fbbf6cf78f97709c4d8",
+   "hash_summe_je_quelle": {
+    "rollend": "048e5b2711d71fbbf6cf78f97709c4d8"
+   }
+  },
+  "stochastik.kombinatorik": {
+   "anzahl": 309,
+   "je_quelle": {
+    "rollend": 39,
+    "thema": 270
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 21,
+    "sicherung": 42,
+    "test": 7,
+    "uebung": 225
+   },
+   "je_freigabe": {
+    "ja": 309
+   },
+   "hash_summe": "8966d84437e94a3ce7a8f9b24c678266",
+   "hash_summe_je_quelle": {
+    "rollend": "6cfbbf4f0d61538ffa580625d4a984e9",
+    "thema": "4a6e0ff88bd2d892c1297785a30f464a"
+   }
+  },
+  "stochastik.mehrstufig": {
+   "anzahl": 363,
+   "je_quelle": {
+    "thema": 363
+   },
+   "je_pool": {
+    "bonus": 18,
+    "korrektur": 27,
+    "sicherung": 54,
+    "test": 9,
+    "uebung": 255
+   },
+   "je_freigabe": {
+    "ja": 363
+   },
+   "hash_summe": "fae708feb9bf94d086090d5f62a3416c",
+   "hash_summe_je_quelle": {
+    "thema": "fae708feb9bf94d086090d5f62a3416c"
+   }
+  },
+  "stochastik.simulation": {
+   "anzahl": 245,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 18,
+    "thema": 226
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 173
+   },
+   "je_freigabe": {
+    "ja": 244,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "4d860680697f3b3d5884708345c02d78",
+   "hash_summe_je_quelle": {
+    "berichtigung": "53ac89abfe652b045d4337050bc0e696",
+    "rollend": "d2e7ab51ffed7a11ddaac673785925d9",
+    "thema": "b1d6dbfa5c90c059a61535ca725f539a"
+   }
+  },
+  "stochastik.verknuepft": {
+   "anzahl": 478,
+   "je_quelle": {
+    "berichtigung": 4,
+    "rollend": 48,
+    "thema": 426
+   },
+   "je_pool": {
+    "bonus": 22,
+    "korrektur": 33,
+    "sicherung": 66,
+    "test": 11,
+    "uebung": 346
+   },
+   "je_freigabe": {
+    "ja": 474,
+    "nein_ersetzt": 4
+   },
+   "hash_summe": "fd48035098f2734a0831c7e245fa9469",
+   "hash_summe_je_quelle": {
+    "berichtigung": "dd5cf9d0d27e00f09b83df9226418ec2",
+    "rollend": "61b4cbc4b2781f212e84d9d37a862006",
+    "thema": "68a068f7790df25ff856fe7c4a4d366a"
+   }
+  },
+  "terme.aufstellen": {
+   "anzahl": 253,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 36,
+    "thema": 216
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 181
+   },
+   "je_freigabe": {
+    "ja": 252,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "59789529503477cbc5d8f8e9d63b3438",
+   "hash_summe_je_quelle": {
+    "berichtigung": "51efc437ed95c49bbc4e9e62e8064f30",
+    "rollend": "c0086ef37e9a99702a14811abd3f278d",
+    "thema": "d203bdc0c279210f848d64524cfc0723"
+   }
+  },
+  "terme.bruchterme": {
+   "anzahl": 421,
+   "je_quelle": {
+    "berichtigung": 32,
+    "rollend": 39,
+    "thema": 330,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 39,
+    "sicherung": 72,
+    "test": 11,
+    "uebung": 285
+   },
+   "je_freigabe": {
+    "ja": 369,
+    "nein_ersetzt": 32,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "5164b90df7ed8212f845b5a904f33bb2",
+   "hash_summe_je_quelle": {
+    "berichtigung": "0b10e6baa50e5e798ccc109c086958cd",
+    "rollend": "7f142524dde4c4440dbc69b8726ea47b",
+    "thema": "d44d185f8ef28ee0c0f453c4859c66b1",
+    "vtest": "2caf869199d84080e1b07511340c26d9"
+   }
+  },
+  "terme.potenzgesetze": {
+   "anzahl": 137,
+   "je_quelle": {
+    "rollend": 9,
+    "thema": 114,
+    "vtest": 14
+   },
+   "je_pool": {
+    "bonus": 6,
+    "korrektur": 15,
+    "sicherung": 29,
+    "test": 5,
+    "uebung": 82
+   },
+   "je_freigabe": {
+    "ja": 123,
+    "verstehensmodus": 14
+   },
+   "hash_summe": "993ba7c67bd9270376f86c874409212b",
+   "hash_summe_je_quelle": {
+    "rollend": "26473e34581d5de8c7e3ffa35247e697",
+    "thema": "8d0582766a9298e8a7a20ad8490d9e72",
+    "vtest": "04d394c3761cb5922c63e160b234663c"
+   }
+  },
+  "terme.potenzgesetze_ganzzahlig": {
+   "anzahl": 225,
+   "je_quelle": {
+    "rollend": 33,
+    "thema": 177,
+    "vtest": 15
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 22,
+    "sicherung": 40,
+    "test": 8,
+    "uebung": 145
+   },
+   "je_freigabe": {
+    "ja": 210,
+    "verstehensmodus": 15
+   },
+   "hash_summe": "6c33dfd8685a6babd9db6482c491cb0e",
+   "hash_summe_je_quelle": {
+    "rollend": "4d477fdaf640f6707480ef76a3060dc8",
+    "thema": "7621e2f53e9c76269a626acc7b436917",
+    "vtest": "af4461a18a892de78579985674b2b920"
+   }
+  },
+  "terme.potenzgesetze_natuerlich": {
+   "anzahl": 258,
+   "je_quelle": {
+    "rollend": 32,
+    "thema": 226
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 198
+   },
+   "je_freigabe": {
+    "ja": 258
+   },
+   "hash_summe": "b5b79fc4656a91f50214a4a5e741bb04",
+   "hash_summe_je_quelle": {
+    "rollend": "ab7a8455d585de6dccd682864830fb6a",
+    "thema": "76f22d1cb725883db7d7dfee61c91edc"
+   }
+  },
+  "terme.quadratische_extreme": {
+   "anzahl": 222,
+   "je_quelle": {
+    "rollend": 26,
+    "thema": 196
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 162
+   },
+   "je_freigabe": {
+    "ja": 222
+   },
+   "hash_summe": "53abe07d5c8d3808e30d7e442a24a822",
+   "hash_summe_je_quelle": {
+    "rollend": "9e8cb747ca40c6c44a027d4c72fea898",
+    "thema": "40ea566950059e6f4383565d35f73378"
+   }
+  },
+  "terme.umformen": {
+   "anzahl": 354,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 43,
+    "thema": 295,
+    "vtest": 15
+   },
+   "je_pool": {
+    "bonus": 16,
+    "korrektur": 33,
+    "sicherung": 60,
+    "test": 12,
+    "uebung": 233
+   },
+   "je_freigabe": {
+    "ja": 338,
+    "nein_ersetzt": 1,
+    "verstehensmodus": 15
+   },
+   "hash_summe": "1c88ffd6b55a49cf9a5433aa8b4fcb72",
+   "hash_summe_je_quelle": {
+    "berichtigung": "91d018227645c71952f949f2eedf7d5b",
+    "rollend": "6b4c1d4846b807327f8f0ff15a166510",
+    "thema": "8effd527fb53e666f9b645fac62c9bad",
+    "vtest": "e2714b6a6f3b49345d345afe9461dda3"
+   }
+  },
+  "terme.umformen_teil2": {
+   "anzahl": 49,
+   "je_quelle": {
+    "rollend": 35,
+    "vtest": 14
+   },
+   "je_pool": {
+    "korrektur": 6,
+    "sicherung": 6,
+    "test": 2,
+    "uebung": 35
+   },
+   "je_freigabe": {
+    "ja": 35,
+    "verstehensmodus": 14
+   },
+   "hash_summe": "838dca1eed46c02b6f53ad87760750a9",
+   "hash_summe_je_quelle": {
+    "rollend": "ac0466d1b056cfc4af52e30b394fa4f7",
+    "vtest": "1fbf6964fd5e9ff3ee5c3a04219a62e9"
+   }
+  },
+  "trigo.allgemein": {
+   "anzahl": 356,
+   "je_quelle": {
+    "thema": 356
+   },
+   "je_pool": {
+    "bonus": 18,
+    "korrektur": 27,
+    "sicherung": 54,
+    "test": 9,
+    "uebung": 248
+   },
+   "je_freigabe": {
+    "ja": 356
+   },
+   "hash_summe": "10a49d1c5640b96263dc81952e4d582b",
+   "hash_summe_je_quelle": {
+    "thema": "10a49d1c5640b96263dc81952e4d582b"
+   }
+  },
+  "trigo.pythagoras": {
+   "anzahl": 283,
+   "je_quelle": {
+    "rollend": 30,
+    "thema": 253
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 211
+   },
+   "je_freigabe": {
+    "ja": 283
+   },
+   "hash_summe": "642ddfea6375d27a006e98849253cbb7",
+   "hash_summe_je_quelle": {
+    "rollend": "c7df0e34639db758ecabbb4d130de853",
+    "thema": "6a646fdcd0f87fe8b4abda28f9eb35e6"
+   }
+  },
+  "trigo.rechtwinklig": {
+   "anzahl": 321,
+   "je_quelle": {
+    "rollend": 34,
+    "thema": 287
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 21,
+    "sicherung": 42,
+    "test": 7,
+    "uebung": 237
+   },
+   "je_freigabe": {
+    "ja": 321
+   },
+   "hash_summe": "dc8cc6de886dd1b1b58e5928723bfd37",
+   "hash_summe_je_quelle": {
+    "rollend": "a429342d592966a189e2bea1bbd3af47",
+    "thema": "133747d46a6b8562412cdef1d4ea18c2"
+   }
+  },
+  "zahlen.ganz": {
+   "anzahl": 557,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 61,
+    "thema": 465,
+    "vtest": 30
+   },
+   "je_pool": {
+    "bonus": 23,
+    "korrektur": 45,
+    "sicherung": 78,
+    "test": 17,
+    "uebung": 394
+   },
+   "je_freigabe": {
+    "ja": 526,
+    "nein_ersetzt": 1,
+    "verstehensmodus": 30
+   },
+   "hash_summe": "24d339219ecbaf5a07fcd8149e302d84",
+   "hash_summe_je_quelle": {
+    "berichtigung": "b30b7e0fa4fdb098fc9903aed8b47a1a",
+    "rollend": "b9eb522b437e4ca4ac111a4ffa781576",
+    "thema": "0a64b297ff623778e368aebce7b20d57",
+    "vtest": "0eaaaef5c7ad1f8a8331bc624141d2ef"
+   }
+  },
+  "zahlen.intervalle": {
+   "anzahl": 213,
+   "je_quelle": {
+    "rollend": 18,
+    "thema": 185,
+    "vtest": 10
+   },
+   "je_pool": {
+    "bonus": 8,
+    "korrektur": 20,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 143
+   },
+   "je_freigabe": {
+    "ja": 203,
+    "verstehensmodus": 10
+   },
+   "hash_summe": "423553515b2818e731d583fb3c2720cf",
+   "hash_summe_je_quelle": {
+    "rollend": "4b95b14b2f5acd6456fe1858cc866571",
+    "thema": "190a608c0ac8a516cfa0b180c45af5f3",
+    "vtest": "abb981dcac0f7a0f4f48be8336413160"
+   }
+  },
+  "zahlen.natuerlich": {
+   "anzahl": 581,
+   "je_quelle": {
+    "berichtigung": 2,
+    "rollend": 72,
+    "thema": 472,
+    "vtest": 35
+   },
+   "je_pool": {
+    "bonus": 25,
+    "korrektur": 53,
+    "sicherung": 93,
+    "test": 20,
+    "uebung": 390
+   },
+   "je_freigabe": {
+    "ja": 544,
+    "nein_ersetzt": 2,
+    "verstehensmodus": 35
+   },
+   "hash_summe": "cc993a39320d2f17c9cd94d9de098df3",
+   "hash_summe_je_quelle": {
+    "berichtigung": "3d81013e62e98e14a9de9da6b676328b",
+    "rollend": "b19fa93b7394b554e8a56f3d597c2c1f",
+    "thema": "fe7c942417dec45dcc425c43a4608e43",
+    "vtest": "81e2e52ce07ef5a0772d1d18549a907b"
+   }
+  },
+  "zahlen.potenzen_basis": {
+   "anzahl": 327,
+   "je_quelle": {
+    "rollend": 38,
+    "thema": 269,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 29,
+    "sicherung": 50,
+    "test": 11,
+    "uebung": 223
+   },
+   "je_freigabe": {
+    "ja": 307,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "7f01c9f99df3bb0c200c48eebcadae44",
+   "hash_summe_je_quelle": {
+    "rollend": "fd664f3f92e0c6eb23e922ec089fc25b",
+    "thema": "07db1ddc49d2809effc87d3ec4a8b258",
+    "vtest": "acca3a725ad1990b02b3942b22bb3c58"
+   }
+  },
+  "zahlen.potenzen_zehner": {
+   "anzahl": 323,
+   "je_quelle": {
+    "rollend": 21,
+    "thema": 274,
+    "vtest": 28
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 33,
+    "sicherung": 54,
+    "test": 11,
+    "uebung": 211
+   },
+   "je_freigabe": {
+    "ja": 295,
+    "verstehensmodus": 28
+   },
+   "hash_summe": "aa0263f67601263b89607cfb88fa3b7a",
+   "hash_summe_je_quelle": {
+    "rollend": "8e16bd3a5786c267a92597e6fa7a7b7b",
+    "thema": "06665658d4687860f75c68a60bf55866",
+    "vtest": "e421139be00d05e253a82e33805f0472"
+   }
+  },
+  "zahlen.rationale_exponenten": {
+   "anzahl": 261,
+   "je_quelle": {
+    "thema": 261
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 189
+   },
+   "je_freigabe": {
+    "ja": 261
+   },
+   "hash_summe": "3ca7cd038bad283f09b1b6b15e9c1220",
+   "hash_summe_je_quelle": {
+    "thema": "3ca7cd038bad283f09b1b6b15e9c1220"
+   }
+  },
+  "zahlen.rechengesetze": {
+   "anzahl": 676,
+   "je_quelle": {
+    "berichtigung": 4,
+    "fachwoerter": 13,
+    "rollend": 76,
+    "thema": 548,
+    "vtest": 35
+   },
+   "je_pool": {
+    "bonus": 29,
+    "korrektur": 56,
+    "sicherung": 98,
+    "test": 21,
+    "uebung": 472
+   },
+   "je_freigabe": {
+    "ja": 637,
+    "nein_ersetzt": 4,
+    "verstehensmodus": 35
+   },
+   "hash_summe": "a9ee3db7b747727ed5828e43551038bc",
+   "hash_summe_je_quelle": {
+    "berichtigung": "40f2e97e5c8d7bf45a43f79a67568eb9",
+    "fachwoerter": "076d4e452197c95c5c9a08f693c9af2f",
+    "rollend": "930688993fab8f2b20f15d26fc6eab5e",
+    "thema": "289b2b3337eac660466edf0f3d6225dd",
+    "vtest": "4cb5618af67facf34b79aad4358f1ac7"
+   }
+  },
+  "zahlen.reell": {
+   "anzahl": 353,
+   "je_quelle": {
+    "rollend": 38,
+    "thema": 315
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 24,
+    "sicherung": 48,
+    "test": 8,
+    "uebung": 259
+   },
+   "je_freigabe": {
+    "ja": 353
+   },
+   "hash_summe": "8585f1bfdb94fcd25c27c7ffda4b5ea9",
+   "hash_summe_je_quelle": {
+    "rollend": "f6cda9b48e1754118d82d4d65edeeedb",
+    "thema": "2bf963101ed4507195a986bd1c38f304"
+   }
+  },
+  "zahlen.schranken": {
+   "anzahl": 180,
+   "je_quelle": {
+    "thema": 180
+   },
+   "je_pool": {
+    "bonus": 10,
+    "korrektur": 15,
+    "sicherung": 30,
+    "test": 5,
+    "uebung": 120
+   },
+   "je_freigabe": {
+    "ja": 180
+   },
+   "hash_summe": "5976b4d702daa93331b9ae1d892b40d0",
+   "hash_summe_je_quelle": {
+    "thema": "5976b4d702daa93331b9ae1d892b40d0"
+   }
+  },
+  "zahlen.teilbarkeit": {
+   "anzahl": 309,
+   "je_quelle": {
+    "rollend": 50,
+    "thema": 239,
+    "vtest": 20
+   },
+   "je_pool": {
+    "bonus": 14,
+    "korrektur": 29,
+    "sicherung": 50,
+    "test": 11,
+    "uebung": 205
+   },
+   "je_freigabe": {
+    "ja": 289,
+    "verstehensmodus": 20
+   },
+   "hash_summe": "52e41b183778622cd008896d2d42d18b",
+   "hash_summe_je_quelle": {
+    "rollend": "226c32706e0fe50f61bc65fea4bdb6be",
+    "thema": "b94e6b645fc8d61b4d9e06dbb10570cc",
+    "vtest": "70746aa4cdc90df794c300dbdd87bd7d"
+   }
+  },
+  "zahlen.wurzeln_basis": {
+   "anzahl": 298,
+   "je_quelle": {
+    "berichtigung": 1,
+    "rollend": 33,
+    "thema": 264
+   },
+   "je_pool": {
+    "bonus": 12,
+    "korrektur": 18,
+    "sicherung": 36,
+    "test": 6,
+    "uebung": 226
+   },
+   "je_freigabe": {
+    "ja": 297,
+    "nein_ersetzt": 1
+   },
+   "hash_summe": "d1131ba6a92d842ab0588b94180b8e92",
+   "hash_summe_je_quelle": {
+    "berichtigung": "d16685777115d82337a82811c360cf56",
+    "rollend": "2a65b619e057739e71fca42fe4a06844",
+    "thema": "12fac644c050d0867b2ec60dfc61a8fb"
+   }
+  }
+ }
+}

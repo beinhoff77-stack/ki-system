@@ -112,7 +112,10 @@ end $f$;
 --   hinter dem Anker (verketten/mittelpunkt wie vektor_koordinaten, seite_winkel wie konstruierbar); gym_by nie (Kür). Einheit dafür kurz
 --   'geprueft' und wieder wie vorher (wie TL-S und das LK-Einspiel). Aufgaben: schule.aufgaben_einfuegen (Plätze hinter der größten Reihenfolge).
 --   Regel (Karten-Regel) und Fehlbilder (RB-S, jedes an der Datenbank nachgeprüft). Kann-Satz an den Teil. Lehrplan-Zuordnung: Etappe in
---   zuordnung.etappen der genannten RS-Einträge (871/909 bzw. 876/953) hinter dem Anker. Stadt im Land des Teils, folgende Städte rücken nach;
+--   zuordnung.etappen der genannten RS-Einträge (871/909 bzw. 876/953) NUR, wenn am Teil eine Liste mit dem Anker steht; Liste leer (null =
+--   unbekannt) oder keine Zeile -> nichts (keine Zuordnung wird erfunden), nur im Bericht „Lehrplan“. zuordnung.etappen wirkt nur auf die Anzeige
+--   der Lehrplan-Matrix (thema_lage_klasse); Pflicht je Kind = bewertung.pflicht_je_schulart, Pflicht-Flug im Schuljahr = irgendeine Zuordnung
+--   des Teils zu einer aktiven Basis-Quelle der Schulart (Etappenliste egal). Stadt im Land des Teils, folgende Städte rücken nach;
 --   danach keine Meldung in reise_abweichung für die Teile. Pflicht-Zeilen je Kind: schule.pflicht_abgleichen (nur neue Zeilen).
 -- SCHUTZ: kein DROP, kein DELETE; bestehende Aufgaben, Fehlbilder, Regeln, Karten, Lernziel-Zeilen, Sterne, Plan, Tests, Versuche, Themen, Orte,
 --   Länder, übrige Einheiten und Städte (bis auf die Reihenfolge-Nummer) Zeile für Zeile gleich (Prüfsummen vorher/nachher, sonst Abbruch);
@@ -133,7 +136,7 @@ declare
   x jsonb; a jsonb; f jsonb; r record; fehler text[] := '{}'; v_th bigint; v_e bigint; v_n int; v_da int := 0; v_zustand text;
   v_inh jsonb; v_pos int; v_status text; v_max int; v_id bigint; v_land bigint; v_c int; v_b jsonb; v_v jsonb; v_liste jsonb; v_k text;
   v_vor jsonb; v_nach jsonb; v_kinder jsonb := '[]'::jsonb; v_wo jsonb := '[]'::jsonb; v_gym jsonb := '[]'::jsonb; v_kurz jsonb; v_n_fb int := 0; v_n_rg int := 0;
-  v_n_lz int; v_ab_vor int; v_ab_nach int;
+  v_n_lz int; v_ab_vor int; v_ab_nach int; v_befund text[] := '{}'; v_lehrplan jsonb := '[]'::jsonb; v_zu record;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '300s', true);
   -- 0. Vorbedingungen
@@ -145,7 +148,7 @@ begin
      or not exists (select 1 from information_schema.columns where table_schema = 'schule' and table_name = 'thema' and column_name = 'teil_stamm')
      or not exists (select 1 from information_schema.columns where table_schema = 'schule' and table_name = 'zuordnung' and column_name = 'etappen') then
     raise exception 'KL7-L ABBRUCH – nichts geändert: Voraussetzung fehlt (TL-S, LK-S, RB-S, RD-S, aufgaben_einfuegen, pflicht_abgleichen)'; end if;
-  create temp table if not exists kl_ziel (nr int primary key, lz text, anker text, bezug text, th bigint, e bigint, land bigint, x jsonb) on commit drop;
+  create temp table if not exists kl_ziel (nr int primary key, lz text, anker text, bezug text, th bigint, e bigint, land bigint, x jsonb, ohne_stadt boolean not null default false, ohne_kann boolean not null default false) on commit drop;
   create temp table if not exists kl_neu (id bigint primary key, nr int, lz text, x jsonb) on commit drop;
   create temp table if not exists kl_vor (k text primary key, v text) on commit drop;
   truncate kl_ziel; truncate kl_neu; truncate kl_vor;   -- nur die Hilfstabellen dieser Sitzung
@@ -166,24 +169,41 @@ begin
     insert into kl_ziel values ((x->>'nr')::int, x->>'lz', x->>'anker', x->>'bezug', v_th, v_e, v_land, x);
     if exists (select 1 from jsonb_array_elements(coalesce(v_inh->'etappen', '[]'::jsonb)) q where q->>'lernziel' = x->>'lz') then v_da := v_da + 1; end if;
   end loop;
-  if cardinality(fehler) > 0 then raise exception 'KL7-L ABBRUCH – nichts geändert: %', array_to_string(fehler, ' | '); end if;
   v_zustand := case v_da when 0 then 'alt' when 3 then 'neu' else 'teil' end;
-  if v_zustand = 'teil' then raise exception 'KL7-L ABBRUCH – nichts geändert: Teilstand (% von 3 Etappen schon in den Einheiten)', v_da; end if;
+  -- Vorprüfungen sammeln (die Probe meldet ALLE Befunde in einem Lauf; das Einspielen bricht bei einem Befund ab)
+  if v_zustand = 'teil' then fehler := fehler || format('Teilstand (%s von 3 Etappen schon in den Einheiten)', v_da); end if;
   if exists (select 1 from schule.testsitzung s where s.einheit_id in (select e from kl_ziel) and s.status is distinct from 'abgeschlossen' and s.abgeschlossen_am is null) then
-    raise exception 'KL7-L ABBRUCH – nichts geändert: offene Test-Sitzung in Einheit % – erst abschließen lassen',
-      (select string_agg(distinct s.einheit_id::text, ', ') from schule.testsitzung s where s.einheit_id in (select e from kl_ziel) and s.status is distinct from 'abgeschlossen' and s.abgeschlossen_am is null); end if;
-  if v_zustand = 'alt' then
-    for r in select * from kl_ziel loop
+    v_befund := v_befund || format('offene Test-Sitzung in Einheit %s – vor dem Einspielen abschließen lassen',
+      (select string_agg(distinct s.einheit_id::text, ', ') from schule.testsitzung s where s.einheit_id in (select e from kl_ziel) and s.status is distinct from 'abgeschlossen' and s.abgeschlossen_am is null)); end if;
+  for r in select * from kl_ziel order by nr loop
+    if v_zustand = 'alt' then
       if exists (select 1 from schule.reise_stadt s where s.geonames_id = (r.x#>>'{stadt,g}')::bigint or (s.thema_id = r.th and s.lernziel = r.lz)) then
-        fehler := fehler || format('%s: Stadt %s (GeoNames %s) oder Stadt der Etappe schon vergeben', r.lz, r.x#>>'{stadt,name}', r.x#>>'{stadt,g}'); end if;
-      if exists (select 1 from schule.etappe_text t where t.thema_id = r.th and t.lernziel = r.lz) then fehler := fehler || format('%s: Kann-Satz schon da', r.lz); end if;
-      for v_k in select jsonb_array_elements_text(r.x->'zuordnung') loop
-        select count(*) into v_n from schule.zuordnung z where z.eintrag_id = v_k::bigint and z.thema_id = r.th and r.bezug = any(z.etappen) and not r.lz = any(z.etappen);
-        if v_n <> 1 then fehler := fehler || format('%s: Lehrplan-Eintrag %s am Teil %s mit %s: %s Zeilen', r.lz, v_k, r.th, r.bezug, v_n); end if;
+        v_befund := v_befund || format('%s: Stadt %s (GeoNames %s) oder Stadt der Etappe schon vergeben', r.lz, r.x#>>'{stadt,name}', r.x#>>'{stadt,g}');
+        update kl_ziel set ohne_stadt = true where nr = r.nr; end if;
+      if exists (select 1 from schule.etappe_text t where t.thema_id = r.th and t.lernziel = r.lz) then
+        v_befund := v_befund || format('%s: Kann-Satz schon da', r.lz); update kl_ziel set ohne_kann = true where nr = r.nr; end if;
+    end if;
+    -- Lehrplan-Zuordnung: nur Auskunft und Ergänzen einer vorhandenen Liste; nie eine neue Zuordnung, nie Abbruch
+    for v_k in select jsonb_array_elements_text(r.x->'zuordnung') loop
+      if not exists (select 1 from schule.zuordnung z where z.eintrag_id = v_k::bigint and z.thema_id = r.th) then
+        v_lehrplan := v_lehrplan || jsonb_build_object('etappe', r.lz, 'eintrag', v_k::bigint, 'teil', r.th, 'was', 'keine Zuordnung zu diesem Teil – nichts geändert',
+                        'andere_themen', (select coalesce(jsonb_agg(jsonb_build_object('thema', z.thema_id, 'etappen', z.etappen, 'pruefstatus', z.pruefstatus) order by z.thema_id), '[]'::jsonb)
+                                            from schule.zuordnung z where z.eintrag_id = v_k::bigint));
+      end if;
+      for v_zu in select z.* from schule.zuordnung z where z.eintrag_id = v_k::bigint and z.thema_id = r.th order by z.id loop
+        v_lehrplan := v_lehrplan || jsonb_build_object('etappe', r.lz, 'eintrag', v_k::bigint, 'teil', r.th, 'zeile', v_zu.id,
+                        'was', case when v_zu.etappen is null then 'Etappenliste leer (unbekannt) – nichts zu tun'
+                                    when r.lz = any(v_zu.etappen) then 'Etappe schon in der Liste'
+                                    when r.bezug = any(v_zu.etappen) or r.anker = any(v_zu.etappen) then 'Etappe wird hinter ' || r.anker || ' ergänzt'
+                                    else 'Liste ohne ' || r.bezug || ' – nichts geändert' end,
+                        'etappen', v_zu.etappen);
       end loop;
     end loop;
-    if cardinality(fehler) > 0 then raise exception 'KL7-L ABBRUCH – nichts geändert: %', array_to_string(fehler, ' | '); end if;
-  end if;
+  end loop;
+  if cardinality(fehler) > 0 then
+    raise exception 'KL7-L ABBRUCH – nichts geändert: % | weitere Befunde: % | Lehrplan: %', array_to_string(fehler, ' | '), array_to_string(v_befund, ' | '), v_lehrplan::text; end if;
+  if cardinality(v_befund) > 0 and not v_probe then
+    raise exception 'KL7-L ABBRUCH – nichts geändert: % | Lehrplan: %', array_to_string(v_befund, ' | '), v_lehrplan::text; end if;
 
   -- 2. Stand vorher (Prüfsummen und je Kind)
   if v_zustand = 'neu' then
@@ -196,7 +216,7 @@ begin
     on conflict (k) do nothing;
   insert into kl_vor select 'einheit:' || e.id, (to_jsonb(e) - 'inhalt')::text from schule.einheit e where e.id in (select e from kl_ziel)
     on conflict (k) do nothing;
-  select count(*) into v_ab_vor from schule.reise_abweichung;
+  select count(*) into v_ab_vor from schule.reise_abweichung w where w.thema_id not in (select z.th from kl_ziel z where z.ohne_stadt);
 
   -- 3. Einspielen
   if v_zustand = 'alt' then
@@ -236,15 +256,14 @@ begin
       if v_n <> jsonb_array_length(r.x->'aufgaben') then
         raise exception 'KL7-L ABBRUCH – nichts geändert: % von % Aufgaben eingefügt (%)', v_n, jsonb_array_length(r.x->'aufgaben'), r.lz; end if;
       -- Kann-Satz
-      insert into schule.etappe_text (thema_id, lernziel, kann, geaendert_am) values (r.th, r.lz, r.x->>'kann', now());
-      -- Lehrplan-Zuordnung (nur die genannten RS-Einträge)
+      if not r.ohne_kann then insert into schule.etappe_text (thema_id, lernziel, kann, geaendert_am) values (r.th, r.lz, r.x->>'kann', now()); end if;
+      -- Lehrplan-Zuordnung (nur die genannten RS-Einträge, nur vorhandene Listen mit dem Anker; Liste leer = unbekannt: nichts)
       for v_k in select jsonb_array_elements_text(r.x->'zuordnung') loop
         update schule.zuordnung z set etappen = z.etappen[1:array_position(z.etappen, r.anker)] || r.lz || z.etappen[array_position(z.etappen, r.anker) + 1:]
          where z.eintrag_id = v_k::bigint and z.thema_id = r.th and r.anker = any(z.etappen) and not r.lz = any(z.etappen);
-        get diagnostics v_n = row_count;
-        if v_n <> 1 then raise exception 'KL7-L ABBRUCH – nichts geändert: Lehrplan-Eintrag % (%): % Zeilen', v_k, r.lz, v_n; end if;
       end loop;
       -- Stadt: Platz = Platz der Etappe in der Einheit; folgende Städte des Landes rücken nach (zweistufig wegen der eindeutigen Reihenfolge)
+      continue when r.ohne_stadt;   -- nur in der Probe möglich (Befund)
       v_pos := (select o from schule.einheit e, jsonb_array_elements(e.inhalt->'etappen') with ordinality q(v, o) where e.id = r.e and v->>'lernziel' = r.lz);
       update schule.reise_stadt set reihenfolge = reihenfolge + 1000 where land_id = r.land and art = 'etappe' and reihenfolge >= v_pos;
       update schule.reise_stadt set reihenfolge = reihenfolge - 999 where land_id = r.land and art = 'etappe' and reihenfolge >= 1000;
@@ -310,14 +329,15 @@ begin
       if (v_liste ? r.lz) is distinct from (v_k <> 'gym_by' and v_liste ? r.bezug) then
         fehler := fehler || format('%s: Pflicht in %s %s', r.lz, v_k, case when v_liste ? r.lz then 'gesetzt, soll nicht' else 'fehlt' end); end if;
     end loop;
-    if (select t.kann from schule.etappe_text t where t.thema_id = r.th and t.lernziel = r.lz) is distinct from r.x->>'kann' then fehler := fehler || format('%s: Kann-Satz fehlt/anders', r.lz); end if;
-    if not exists (select 1 from schule.reise_stadt s where s.thema_id = r.th and s.lernziel = r.lz and s.geonames_id = (r.x#>>'{stadt,g}')::bigint and s.land_id = r.land) then
+    if not r.ohne_kann and (select t.kann from schule.etappe_text t where t.thema_id = r.th and t.lernziel = r.lz) is distinct from r.x->>'kann' then fehler := fehler || format('%s: Kann-Satz fehlt/anders', r.lz); end if;
+    if not r.ohne_stadt and not exists (select 1 from schule.reise_stadt s where s.thema_id = r.th and s.lernziel = r.lz and s.geonames_id = (r.x#>>'{stadt,g}')::bigint and s.land_id = r.land) then
       fehler := fehler || format('%s: Stadt fehlt', r.lz); end if;
     for v_k in select jsonb_array_elements_text(r.x->'zuordnung') loop
-      if not exists (select 1 from schule.zuordnung z where z.eintrag_id = v_k::bigint and z.thema_id = r.th and r.lz = any(z.etappen)) then
-        fehler := fehler || format('%s: Lehrplan-Eintrag %s ohne die Etappe', r.lz, v_k); end if;
+      if exists (select 1 from schule.zuordnung z where z.eintrag_id = v_k::bigint and z.thema_id = r.th and z.etappen is not null and r.bezug = any(z.etappen) and not r.lz = any(z.etappen)) then
+        fehler := fehler || format('%s: Lehrplan-Eintrag %s: Liste mit %s, aber ohne die Etappe', r.lz, v_k, r.bezug); end if;
     end loop;
-    if exists (select 1 from schule.reise_abweichung w where w.thema_id = r.th) then
+    if not exists (select 1 from kl_ziel z where z.th = r.th and z.ohne_stadt)    -- Stadt übersprungen (nur Probe, Befund): Reise des Teils nicht prüfbar
+       and exists (select 1 from schule.reise_abweichung w where w.thema_id = r.th) then
       fehler := fehler || format('Teil %s: reise_abweichung %s', r.th, (select string_agg(w.art || ':' || coalesce(w.lernziel, ''), ', ') from schule.reise_abweichung w where w.thema_id = r.th)); end if;
   end loop;
   if cardinality(fehler) > 0 then raise exception 'KL7-L ABBRUCH – nichts geändert (% Befunde): %', cardinality(fehler), array_to_string(fehler[1:30], ' | '); end if;
@@ -337,7 +357,7 @@ begin
        is distinct from (select v::jsonb from kl_vor where k = 'inhalt:' || r.e) then
       raise exception 'KL7-L ABBRUCH – nichts geändert: Inhalt der Einheit % ist nicht „alter Inhalt + neue Etappen“', r.e; end if;
   end loop;
-  select count(*) into v_ab_nach from schule.reise_abweichung;
+  select count(*) into v_ab_nach from schule.reise_abweichung w where w.thema_id not in (select z.th from kl_ziel z where z.ohne_stadt);
   if v_ab_nach <> v_ab_vor then raise exception 'KL7-L ABBRUCH – nichts geändert: reise_abweichung vorher %, nachher %', v_ab_vor, v_ab_nach; end if;
   v_nach := pg_temp.kl_kinder();
   for x in select jsonb_array_elements(v_nach) loop
@@ -360,9 +380,11 @@ begin
   v_kurz := jsonb_build_object('zustand', case v_zustand when 'alt' then 'eingespielt' else 'schon eingespielt, nichts geändert' end,
     'schreiber_commit', '8d345dd4', 'einheiten', (select jsonb_object_agg(lz, jsonb_build_object('thema', th, 'einheit', e)) from kl_ziel),
     'aufgaben', (select count(*) from kl_neu), 'regeln_neu', v_n_rg, 'fehlbilder_neu', v_n_fb, 'lernziel_zeilen_neu', v_n_lz,
-    'wieder_offen', jsonb_array_length(v_wo), 'gym_klasse7_geaendert', jsonb_array_length(v_gym));
+    'wieder_offen', jsonb_array_length(v_wo), 'gym_klasse7_geaendert', jsonb_array_length(v_gym), 'vorpruefung', to_jsonb(v_befund),
+    'zuordnungen_der_teile', (select jsonb_object_agg(q.th, q.z) from (select z0.thema_id th, jsonb_agg(jsonb_build_object('eintrag', z0.eintrag_id, 'bezug', z0.bezug, 'pruefstatus', z0.pruefstatus, 'etappen', z0.etappen) order by z0.eintrag_id) z
+                               from schule.zuordnung z0 where z0.thema_id in (select th from kl_ziel) group by z0.thema_id) q));
   if v_probe then
-    raise exception 'KL7-L PROBELAUF bestanden – % – wieder offen: % – Gym Klasse 7: % – je Kind: % – ALLES zurückgerollt (nichts eingespielt)', v_kurz::text, v_wo::text, v_gym::text, v_kinder::text;
+    raise exception 'KL7-L PROBELAUF bestanden – % – Lehrplan: % – wieder offen: % – Gym Klasse 7: % – je Kind: % – ALLES zurückgerollt (nichts eingespielt)', v_kurz::text, v_lehrplan::text, v_wo::text, v_gym::text, v_kinder::text;
   end if;
   if jsonb_array_length(v_wo) > 0 and not v_wo_ok then
     raise exception 'KL7-L ABBRUCH – nichts geändert, Entscheidung des Nutzers nötig: ein geschaffter Flug würde wieder offen: %', v_wo::text; end if;

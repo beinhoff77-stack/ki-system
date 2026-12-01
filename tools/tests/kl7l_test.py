@@ -45,7 +45,7 @@ def teil1():
         assert K.SCHREIBER_COMMIT in t
     # alte Aufgaben der beiden Themen-Dateien unverändert (neue nur hinten)
     for schl in K.SCHLUESSEL.values():
-        alt = json.loads(subprocess.run(['git', 'show', f'origin/lernen-app:inhalte/themen/{schl}.json'], capture_output=True, cwd=str(WURZEL), check=True).stdout)
+        alt = json.loads(subprocess.run(['git', 'show', f'0f7ac6d7^:inhalte/themen/{schl}.json'], capture_output=True, cwd=str(WURZEL), check=True).stdout)
         neu = json.loads((WURZEL / 'inhalte/themen' / f'{schl}.json').read_text(encoding='utf-8'))
         assert neu['aufgaben'][:len(alt['aufgaben'])] == alt['aufgaben'], schl
         assert {a['l'] for a in neu['aufgaben'][len(alt['aufgaben']):]} <= {'verketten', 'mittelpunkt', 'seite_winkel'}
@@ -89,7 +89,7 @@ create table schule.route (id bigserial primary key, lernender_id bigint, block_
 create table schule.sterne (id bigserial primary key, lernender_id bigint, menge int, grund text, bezug text);
 create table schule.testsitzung (id bigserial primary key, lernender_id bigint, einheit_id bigint, status text, abgeschlossen_am timestamptz);
 create table schule.etappe_text (thema_id bigint not null references schule.thema(id), lernziel text not null, kann text, geaendert_am timestamptz not null default now(), primary key (thema_id, lernziel));
-create table schule.zuordnung (id bigserial primary key, eintrag_id bigint, thema_id bigint, bezug text default 'haupt', etappen text[], rolle text);
+create table schule.zuordnung (id bigserial primary key, eintrag_id bigint, thema_id bigint, bezug text default 'haupt', pruefstatus text default 'geprueft', etappen text[], rolle text);
 create table schule.reise_land (id bigint primary key, art text not null, thema_id bigint unique, name text);
 alter table schule.reise_land add constraint reise_land_id_thema unique (id, thema_id);
 create table schule.reise_stadt (id bigint generated always as identity primary key, art text not null, land_id bigint not null references schule.reise_land(id), thema_id bigint,
@@ -166,8 +166,9 @@ select setval(pg_get_serial_sequence('schule.aufgabe', 'id'), 100);
 insert into schule.aufgabe_regel values (11, 'id.geometrie.deckungsgleich');
 insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung) values (11, 1, 'zahl', null, '4', 'eins zu viel');
 insert into schule.etappe_text values (44, 'konstruierbar', 'alt', '2026-11-20'), (146, 'vektor_koordinaten', 'alt', '2026-11-20');
-insert into schule.zuordnung (eintrag_id, thema_id, etappen) values (871, 146, '{{verschiebung,gegenvektor,vektor_koordinaten}}'), (909, 146, '{{vektor_koordinaten}}'),
-  (120, 146, '{{verschiebung}}'), (876, 44, '{{gleichschenklig,konstruierbar,planfigur}}'), (953, 44, '{{konstruierbar}}'), (145, 44, '{{kongruenzsatz,konstruierbar}}');
+-- wie live gemeldet: 871 nur am Stamm-Thema 46 ohne Liste; 909 am Teil mit Liste; 876 mit Liste; 953 am Teil ohne Liste (unbekannt)
+insert into schule.zuordnung (eintrag_id, thema_id, etappen) values (871, 46, null), (909, 146, '{{verschiebung,vektor_koordinaten}}'),
+  (120, 146, '{{verschiebung}}'), (876, 44, '{{konstruierbar}}'), (953, 44, null), (145, 44, '{{kongruenzsatz,konstruierbar}}');
 insert into schule.reise_land values (1, 'flug', 44, 'Ruanda'), (2, 'flug', 146, 'Algerien'), (3, 'flug', 46, 'Marokko'), (4, 'flug', 10, 'Anders');
 insert into schule.reise_stadt (art, land_id, thema_id, einheit_id, lernziel, name, breite, laenge, geonames_id, reihenfolge) values
 """ + ',\n'.join(f"  ('etappe', 1, 44, 57, '{lz}', 'S44-{i}', 0, 0, {9000 + i}, {i})" for i, lz in enumerate(t1, 1)) + ',\n' \
@@ -222,6 +223,8 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         m = fehler(out)
         assert '"zustand": "eingespielt"' in m and '"aufgaben": 90' in m and '"wieder_offen": 1' in m, m[:1500]
         assert '"gym_klasse7_geaendert": 3' in m, m[:1500]
+        assert '"was": "keine Zuordnung zu diesem Teil – nichts geändert"' in m and '"Etappenliste leer (unbekannt) – nichts zu tun"' in m \
+            and '"Etappe wird hinter vektor_koordinaten ergänzt"' in m and '"vorpruefung": []' in m, m[:3000]
         wo = json.loads(m[m.index('wieder offen: ') + len('wieder offen: '):m.index(' – Gym Klasse 7:')])
         assert len(wo) == 1 and wo[0]['kind'] == 2 and wo[0]['teil'] == 146 and wo[0]['vorher']['stufe'] == 'komplett' and wo[0]['nachher']['pflicht_offen'] == 2, wo
         print('Probelauf: rollt zurück; weist Kind 2 (RS, 46 Teil 2 geschafft) als „wieder offen“ (2 neue Pflicht-Etappen) und die Gym-Zahl Klasse 7 aller Kinder aus')
@@ -233,13 +236,20 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         for vor, meldung in (
                 ("insert into schule.testsitzung (lernender_id, einheit_id, status) values (3, 57, 'laeuft');", 'offene Test-Sitzung'),
                 ("insert into schule.reise_stadt (art, land_id, name, breite, laenge, geonames_id, reihenfolge) values ('reserve', 1, 'x', 0, 0, 202217, 99);", 'schon vergeben'),
-                ("update schule.zuordnung set etappen = '{verschiebung}' where eintrag_id = 909;", 'Lehrplan-Eintrag 909'),
                 ("update schule.einheit set status = 'geprueft' where id = 154; update schule.einheit set inhalt = jsonb_set(inhalt, '{etappen}', (inhalt->'etappen') || '[{\"lernziel\": \"verketten\"}]') where id = 154; update schule.einheit set status = 'freigegeben' where id = 154;", 'Teilstand'),
                 ("update schule.einheit set inhalt = inhalt #- '{bewertung,pflicht_je_schulart}', status = 'geprueft' where id = 57;", 'keine Pflicht je Gruppe')):
             o = pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${erlaubt}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH – nichts geändert')
             assert meldung in fehler(o), (meldung, fehler(o)[:400])
         assert w(pg, ZAEHLEN) == z0
-        print('Streng: Abbruch „Entscheidung nötig“; Abbruch bei offener Test-Sitzung, belegter Stadt, fehlendem Lehrplan-Eintrag, Teilstand, fehlender Pflicht je Gruppe – nichts geändert')
+        # alle Befunde in EINEM Lauf: Probe besteht und nennt beide, Einspielen bricht mit beiden ab
+        vor = ("insert into schule.testsitzung (lernender_id, einheit_id, status) values (3, 57, 'laeuft');"
+               "insert into schule.reise_stadt (art, land_id, name, breite, laenge, geonames_id, reihenfolge) values ('reserve', 1, 'x', 0, 0, 202217, 99);")
+        o = fehler(pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L PROBELAUF bestanden'))
+        assert 'offene Test-Sitzung' in o and 'Muhanga (Gitarama)' in o and '"wieder_offen": 1' in o, o[:2500]
+        o = fehler(pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${erlaubt}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH'))
+        assert 'offene Test-Sitzung' in o and 'Muhanga (Gitarama)' in o, o[:1500]
+        assert w(pg, ZAEHLEN) == z0
+        print('Streng: Abbruch „Entscheidung nötig“; Abbruch bei offener Test-Sitzung, belegter Stadt, Teilstand, fehlender Pflicht je Gruppe – nichts geändert')
         # nach Entscheidung (Variante mit Erlaubnis): eingespielt
         alt_fb = w(pg, "select md5(string_agg(x::text, '|' order by aufgabe_id, nr)) from schule.aufgabe_fehlbild x;")
         out = pg.paket(erlaubt)
@@ -260,8 +270,8 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         assert w(pg, "select string_agg(lernziel || ':' || reihenfolge || ':' || coalesce(array_to_string(kuer_vorschlag, '+'), '-'), ',' order by reihenfolge) from schule.reise_stadt where land_id = 1;") \
             == 'gleichschenklig:1:-,kongruenzsatz:2:-,konstruierbar:3:-,seite_winkel:4:gym_by,planfigur:5:-,satz_kehrsatz:6:-'
         assert w(pg, "select count(*) from schule.reise_abweichung where thema_id in (44, 146);") == "0"
-        assert w(pg, "select string_agg(eintrag_id || ':' || array_to_string(etappen, '+'), ',' order by eintrag_id) from schule.zuordnung;") == \
-            '120:verschiebung,145:kongruenzsatz+konstruierbar,871:verschiebung+gegenvektor+vektor_koordinaten+verketten+mittelpunkt,876:gleichschenklig+konstruierbar+seite_winkel+planfigur,909:vektor_koordinaten+verketten+mittelpunkt,953:konstruierbar+seite_winkel'
+        assert w(pg, "select string_agg(eintrag_id || ':' || coalesce(array_to_string(etappen, '+'), ''), ',' order by eintrag_id) from schule.zuordnung;") == \
+            '120:verschiebung,145:kongruenzsatz+konstruierbar,871:,876:konstruierbar+seite_winkel,909:verschiebung+vektor_koordinaten+verketten+mittelpunkt,953:'
         assert w(pg, "select string_agg(lernender_id || ':' || lernziel || ':' || pflicht, ',' order by lernender_id, lernziel) from schule.lernziel_stand where lernziel in ('verketten', 'mittelpunkt', 'seite_winkel');") \
             == '1:seite_winkel:false,2:mittelpunkt:true,2:verketten:true,3:seite_winkel:true'
         assert w(pg, "select status from schule.lernziel_stand where lernender_id = 3 and lernziel = 'kongruenzsatz';") == 'fehler'

@@ -34,10 +34,12 @@ self.addEventListener('fetch', (e) => {
   }
   // App-13 (Befund Flaggen als „?“): Flaggen (karte/flaggen/*.svg) ändern sich nicht – CACHE ZUERST. Beim Zoomen/Neuzeichnen entstehen die Pin-Bilder neu;
   // mit „Netz zuerst“ ging jedes davon als bedingte Anfrage ans Netz, und eine Fehlantwort (429/503/Abbruch) ersetzte das schon geladene Bild.
-  const flagge = karte && url.pathname.startsWith(new URL('karte/flaggen/', self.registration.scope).pathname);
+  // App-18 (Gegenprüfung 1296/2): nur *.svg; beim Fehltreffer (z. B. erster Abruf in einem neuen Release-Cache) mit HTTP-Revalidierung laden
+  // (cache: 'no-cache'), sonst käme ohne Serverkontakt die alte Fassung aus dem HTTP-Cache des Browsers in den neuen Cache. Treffer: ohne Netz.
+  const flagge = karte && url.pathname.startsWith(new URL('karte/flaggen/', self.registration.scope).pathname) && url.pathname.endsWith('.svg');
   if (flagge) {
     e.respondWith(caches.open(CACHE).then(async (c) => { const treffer = await c.match(e.request); if (treffer) return treffer;
-      const r = await fetch(e.request).catch(() => Response.error());
+      const r = await fetch(e.request, { cache: 'no-cache' }).catch(() => Response.error());
       if (r.ok) { const kopie = r.clone(); e.waitUntil(c.put(e.request, kopie)); }
       return r; }));
     return;
@@ -48,7 +50,9 @@ self.addEventListener('fetch', (e) => {
       if (r.ok) { const kopie = r.clone(); e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, kopie))); return r; }
       // RU-App (Werkstatt 1093): daten/ – Datei entfernt (404/410) → Eintrag löschen. App-13: karte/ und daten/ – jede andere Fehlantwort (429, 5xx, übrige 4xx)
       // → gespeicherte Fassung, falls da (vorher gingen 4xx und bei karte/ auch 5xx unverändert durch). Hülle wie bisher.
-      if ((karte || daten) && (r.status === 404 || r.status === 410)) { if (daten) await (await caches.open(CACHE)).delete(e.request); return r; }
+      // App-18 (Gegenprüfung 1296/1): entfernte Datei (404/410) → gespeicherten Eintrag löschen – für daten/ UND karte/ (sonst kam nach 404 bei 503
+      // oder Netzabbruch wieder die alte Fassung)
+      if ((karte || daten) && (r.status === 404 || r.status === 410)) { await (await caches.open(CACHE)).delete(e.request); return r; }
       if (karte || daten) return (await (await caches.open(CACHE)).match(e.request)) || r;
       return r;
     }).catch(async () => {

@@ -11,12 +11,15 @@ const root = path.resolve(__dirname, '..');
 let browser, server, origin;
 // Release-Nachstellung für den Service-Worker-Test: 'alt' = Dateien wie im Repo, 'neu' = alle ?v=0.96.0 → ?v=9.9.9, Cache-Name neu, lernen.js mit Marke
 let release = 'alt'; const abrufe = []; let flaggenFehler = null; // App-13: null | 429 | 503 | 'abbruch' für karte/flaggen/
+let karteStatus = null; let flaggeInhalt = null; // App-18: Status für karte/kontinent-1.json (Zahl | 'abbruch'); eigener Inhalt für flaggen/de.svg (mit max-age=600)
 const VERSION = (fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/lernen\.js\?v=([\w.-]+)/) || [])[1];
 const CACHE_NR = (fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/CACHE_PREFIX \+ '(v\d+)'/) || [])[1];
 before(async () => {
   server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://localhost'); const name = u.pathname;
     abrufe.push(name + u.search);
+    if (karteStatus && name === '/karte/kontinent-1.json') { if (karteStatus === 'abbruch') { req.socket.destroy(); return; } res.writeHead(karteStatus, { 'Content-Type': 'text/plain' }); res.end('weg'); return; }
+    if (flaggeInhalt && name === '/karte/flaggen/de.svg' && !flaggenFehler) { res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'max-age=600' }); res.end(flaggeInhalt); return; }
     if (flaggenFehler && name.startsWith('/karte/flaggen/')) { if (flaggenFehler === 'abbruch') { req.socket.destroy(); return; } res.writeHead(flaggenFehler, { 'Content-Type': 'text/plain' }); res.end('Too Many Requests'); return; }
     const file = path.join(root, name.endsWith('/') ? name + 'index.html' : name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
@@ -363,4 +366,35 @@ test('App-13: Flaggen – Cache zuerst im Service Worker; nach erstem Laden bei 
   // nie geladen + Fehler → Platzhalter (kein kaputtes Bild); Netz wieder da → nächstes Bild lädt
   flaggenFehler = 429; const p = await bild('fr'); assert.equal(p.fehlt, 'fr.svg'); assert.match(p.src, /^data:image\/svg/);
   flaggenFehler = null; assert.ok((await bild('fr')).breite > 0, 'neuer Versuch beim nächsten Zeichnen');
+});
+
+// App-18 (Gegenprüfung 1296/1): entfernte Kartendatei – 200 → 404 → 503 bzw. 200 → 410 → Netzabbruch liefert nie wieder den alten Inhalt
+test('App-18/1: karte/-Datei entfernt – 200 → 404 → 503 und 200 → 410 → Abbruch: nach 404/410 kein alter Inhalt mehr aus dem Cache', async (t) => {
+  karteStatus = null;
+  const context = await browser.newContext({ serviceWorkers: 'allow' }); t.after(async () => { karteStatus = null; await context.close(); });
+  await context.route('https://cdnjs.cloudflare.com/**', (r) => r.abort());
+  const page = await context.newPage(); await page.goto(origin + '/'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  const hole = () => page.evaluate(() => fetch('karte/kontinent-1.json').then((r) => r.status, () => 'fehler'));
+  for (const [weg, danach] of [[404, 503], [410, 'abbruch']]) {
+    karteStatus = null; assert.equal(await hole(), 200, 'erst geladen');
+    karteStatus = weg; assert.equal(await hole(), weg, `${weg} durchgereicht`);
+    karteStatus = danach; const r = await hole(); assert.notEqual(r, 200, `${weg} → ${danach}: kein alter Inhalt (${r})`);
+  }
+});
+// App-18 (Gegenprüfung 1296/2): Flagge über den Versionswechsel – neuer Worker-Cache lädt mit Revalidierung (nicht aus dem HTTP-Cache des Browsers)
+test('App-18/2: Flagge A geladen, Server auf B, neue Worker-Version → B im neuen Cache; innerhalb eines Releases Cachetreffer ohne Netz', async (t) => {
+  release = 'alt'; flaggeInhalt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><title>A</title></svg>';
+  const context = await browser.newContext({ serviceWorkers: 'allow' }); t.after(async () => { release = 'alt'; flaggeInhalt = null; await context.close(); });
+  // KEIN context.route: Playwright schaltet bei abgefangenen Anfragen den HTTP-Cache des Browsers ab – genau der ist hier das Thema
+  const page = await context.newPage(); await page.goto(origin + '/'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller && typeof lernRkFlagge === 'function');
+  const inhalt = () => page.evaluate(() => fetch(lernRkFlagge('de')).then((r) => r.text()));
+  assert.match(await inhalt(), /<title>A</);
+  const n0 = abrufe.filter((a) => a === '/karte/flaggen/de.svg').length; assert.match(await inhalt(), /<title>A</); assert.equal(abrufe.filter((a) => a === '/karte/flaggen/de.svg').length, n0, 'Cachetreffer ohne Netz');
+  flaggeInhalt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><title>B</title></svg>'; release = 'neu';
+  await page.reload(); await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); });
+  for (let i = 0; i < 100; i++) { const k = await page.evaluate(() => caches.keys()); if (k.length === 1 && k[0].endsWith(':v999')) break; await page.waitForTimeout(150); }
+  // neue Seite (kein Neuladen – das würde Unterressourcen ggf. selbst revalidieren); die Flagge als Bild wie in der Karte
+  const p2 = await context.newPage(); await p2.goto(origin + '/'); await p2.waitForFunction(() => !!navigator.serviceWorker.controller && typeof lernRkFlagge === 'function');
+  const titel = await p2.evaluate(() => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = () => fetch(lernRkFlagge('de')).then((r) => r.text()).then(ok); i.src = lernRkFlagge('de'); }));
+  assert.match(titel, /<title>B</, 'neuer Release-Cache bekommt die aktuelle Flagge (nicht den alten Inhalt aus dem HTTP-Cache)');
 });

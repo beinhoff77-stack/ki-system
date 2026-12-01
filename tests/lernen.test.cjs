@@ -6241,10 +6241,10 @@ test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste;
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
     if (antwort === 200) return ['netz-200', true];
     if (antwort === 'abbruch') return [mitCache ? 'gespeichert' : 'Response.error', mitCache];
-    if (art === 'daten' && (antwort === 404 || antwort === 410)) return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg
+    if ((art === 'daten' || art === 'karte') && (antwort === 404 || antwort === 410)) return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg (App-18: auch karte/)
     // App-13: karte/ und daten/ – 429 und 5xx (jede Fehlantwort außer 404/410) → gespeicherte Fassung, falls da; nie eine Fehlantwort speichern
     if ((art === 'daten' || art === 'karte') && (antwort === 503 || antwort === 429)) return [mitCache ? 'gespeichert' : 'netz-' + antwort, mitCache];
-    return ['netz-' + antwort, mitCache]; // Hülle; karte/ 404/410: durchreichen
+    return ['netz-' + antwort, mitCache]; // Hülle
   };
   let faelle = 0;
   for (const [art, url] of Object.entries(PFADE)) for (const antwort of [200, 503, 429, 404, 410, 'abbruch']) for (const mitCache of [true, false]) {
@@ -9035,16 +9035,16 @@ test('App-14: „Mein Weg“ › Stand zeigt für die eigene Schulart dieselbe E
   const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer() });
   await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor();
   const minis = await page.locator('.lr-mini').allInnerTexts();
-  const gym = minis.find((x) => /^GYM/.test(x.trim())) || ''; assert.match(gym, /26 % · \d+\/\d+ Flüge/, JSON.stringify(minis));
+  const gym = minis.find((x) => /^GYM/.test(x.trim())) || ''; assert.match(gym, /26 % · \d+\/\d+ Pflichtflüge/, JSON.stringify(minis));
   for (const x of minis.filter((x) => x !== gym)) assert.doesNotMatch(x, /%/, `andere Linie ohne Prozent: ${x}`);
   const ringe = await page.locator('.lr-lp-halt').evaluateAll((as) => as.map((a) => [a.getAttribute('aria-label'), a.querySelector('.lr-lp-wert')?.textContent || '']));
   const gym5 = ringe.find(([l]) => /Gymnasium.*5|Klasse 5/.test(l) && /deine Stufe/.test(l)); assert.ok(gym5, JSON.stringify(ringe.slice(0, 4)));
-  assert.equal(gym5[1], '26%', 'Ring der eigenen Klasse = Etappen-Prozent'); assert.match(gym5[0], /26 Prozent der Etappen, \d+ von \d+ Flügen gelandet/);
+  assert.equal(gym5[1], '26%', 'Ring der eigenen Klasse = Etappen-Prozent'); assert.match(gym5[0], /26 Prozent der Etappen, \d+ von \d+ Pflichtflügen gelandet/);
   const fremd = ringe.filter(([l]) => !/Gymnasium/.test(l)); assert.ok(fremd.length && fremd.every(([, w]) => !/%/.test(w)), 'andere Linien: kein Prozent');
   assert.match(await page.locator('.lr-mass-erkl').innerText(), /Prozent = gelandete Etappen/);
   // Klassen-Detail
   await page.goto(origin + '/#/weg/1-stand-gym_by-5'); await page.locator('.lr-pass-karte').waitFor();
-  assert.match(await page.locator('.lr-pass-karte .lr-fortschritt').innerText(), /26 % der Etappen · \d+ von \d+ Flügen gelandet/);
+  assert.match(await page.locator('.lr-pass-karte .lr-fortschritt').innerText(), /26 % der Etappen · \d+ von \d+ Pflichtflügen gelandet/);
   // Reisepass
   await page.goto(origin + '/#/reisepass/1'); await page.locator('.lr-pass-gelandet').waitFor();
   assert.match(await page.locator('.lr-pass-gelandet').innerText(), /✈ \d+ Flüge? gelandet · Einen Stempel gibt es, wenn alle Flüge eines Ortes geschafft sind\./);
@@ -9075,4 +9075,26 @@ test('App-17: Nachbessern – Folge 3 + sitzt false: Karte bleibt, keine Feier, 
     assert.doesNotMatch(r.text, /\+\d+ Sterne/, 'keine Extra-Sterne in der Bestätigung'); await r.page.close(); }
   { const karte = { folge: 3, neu_sitzt: undefined }; const r = await lauf({ ...karte, sitzt: undefined });
     assert.equal(r.fertig, 0, 'nicht raten'); assert.ok(r.konto >= 1, 'Stand neu geladen (schule_konto)'); assert.equal(r.advent, 0); await r.page.close(); }
+});
+
+// ---------- App-18 (Gegenprüfung 1296/3/4) ----------
+test('App-18/3: eigene Einstufung (Gymnasium 6) – Reisekarte und „Mein Weg“ zeigen dieselbe Hauptklasse (Klasse 5 · 26 %), die gewählte Stufe ist als „eingestuft“ gekennzeichnet; Prozent ohne Pflicht-Etappen überall „–“; Flugbrüche mit Einheit', async (t) => {
+  const mitStufe = (sj, stufe = true) => { const f = kjServer({ sj, nb: [] }); const g = (a, e, d) => { const r = f(a, e, d); if (stufe && a === 'schule_uebersicht' && r) r.lernende = r.lernende.map((l) => (l.id === 1 ? { ...l, stufen: { gym_by: 6 } } : l)); return r; }; return rkServer({ basis: g }).anpassen; };
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: mitStufe(KJ_SJ(5)) }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk-schwebe .rk-sj-zeile').first().waitFor();
+    const reise = (await page.locator('.rk-sj-zeile').first().innerText()).replace(/\s*›\s*$/, '').trim(); assert.match(reise, /^Klasse 5 · 26 %$/);
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-sj-hauptzeile').waitFor();
+    assert.match(await page.locator('.lr-sj-hauptzeile').innerText(), /^Mein Schuljahr: Klasse 5 · 26 % · 2 von 15 Pflichtflügen gelandet$/, 'dieselbe Hauptklasse wie die Reisekarte');
+    const gym = page.locator('.lr-mini').first(); assert.match(await gym.innerText(), /GYM 6\s*eingestuft[\s\S]*0 % · 0\/11 Pflichtflüge/);
+    await page.goto(origin + '/#/weg/1-stand-gym_by-6'); await page.locator('.lr-pass-karte').waitFor();
+    assert.match(await page.locator('.lr-pass-karte .lr-fortschritt').innerText(), /0 % der Etappen · 0 von 11 Pflichtflügen gelandet/);
+    const kont = await page.locator('.lr-kontzeile small').allInnerTexts(); assert.ok(kont.filter((x) => /\d+\/\d+/.test(x)).every((x) => /\d+\/\d+ Flüge$/.test(x)), JSON.stringify(kont));
+    await page.close(); }
+  { const sj = KJ_SJ(5); sj.klassen[0] = { ...sj.klassen[0], prozent: null, etappen: { gesamt: 0, gelandet: 0, offen: 0 } };
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: mitStufe(sj, false) }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk-sj-zeile').first().waitFor();
+    assert.match((await page.locator('.rk-sj-zeile').first().innerText()).trim(), /^Klasse 5 · –/, 'Reisekarte ohne Nenner: –');
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-sj-hauptzeile').waitFor();
+    assert.match(await page.locator('.lr-sj-hauptzeile').innerText(), /Klasse 5 · –/); assert.match(await page.locator('.lr-mini').first().innerText(), /– · 2\/15 Pflichtflüge/);
+    await page.close(); }
 });

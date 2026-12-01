@@ -101,12 +101,7 @@ def technik():
             st, t = AT.t7(a)
             if t and t[0] == 'T7_PI': t7.add((th, i))
             if st == 'nicht': t7_nicht.add((th, i))
-    import subprocess
-    out = subprocess.run([sys.executable, '-I', str(WURZEL / 'tools/aufgaben_technik.py'), '--ohne-bestehende', '--regel', 'T3_TOLERANZ'],
-                         capture_output=True, text=True, cwd=str(WURZEL)).stdout
-    for z in out.splitlines():
-        s = json.loads(z)['schluessel']
-        if s.startswith('T:'): t3.add((s[2:].split('#')[0], int(s.split('#')[1])))
+            if a.get('y') == 'zahl' and AT.t3(a): t3.add((th, i))         # T3 direkt über die Regel (der Gesamtlauf hängt an node/T5)
     return t7, t3, t7_nicht
 
 

@@ -6,6 +6,8 @@ Aufruf:  python3 -I tools/aufgaben_technik.py                 -> Zahlen je Regel
                                                                  inhalte/aufgabenpruefung/technik-lauf.md (Zahlen je Regel, Treffer T2 und T3 vollständig)
          python3 -I tools/aufgaben_technik.py --regel T2      -> nur die Treffer einer Regel (Präfix) ausgeben
          --ohne-bestehende                                    -> nur die eigenen Regeln T1–T6 (schneller, für Tests)
+         --mit-gesperrten                                     -> auch live gesperrte Aufgaben prüfen (Vorgabe: auslassen, Zahl wird ausgewiesen;
+                                                                 Live-Stand aus inhalte/aufgabenpruefung/freigabe-stand.json)
 
 Jeder Treffer: {schluessel, regel, art, beleg[, sichtbar]}. art: FEHLER (sicher falsch) | LESEFALL (von Hand lesen, kann gewollt sein) |
 HINWEIS (Meldung eines bestehenden Prüfers, der selbst nur Hinweise gibt).
@@ -533,8 +535,14 @@ def bericht(zeilen, treffer, zaehl):
 
 
 def main(argv):
-    zeilen = AR.lade(mit_aufgabe=True)
+    alle = AR.lade(mit_aufgabe=True)
+    mit = '--mit-gesperrten' in argv
+    zeilen = AR.ohne_gesperrte(alle, mit, 'Technikprüfung: ')
     treffer, zaehl = pruefe(zeilen, mit_bestehenden='--ohne-bestehende' not in argv)
+    if not mit:        # die bestehenden Prüfer lesen ganze Dateien: ihre Meldungen zu live gesperrten Aufgaben ebenfalls weglassen
+        raus = {z['schluessel'] for z in alle} - {z['schluessel'] for z in zeilen}
+        vor = len(treffer); treffer = [t for t in treffer if t['schluessel'] not in raus]
+        zaehl['live_gesperrt_ausgelassen'] = len(raus); zaehl['treffer_zu_gesperrten_weggelassen'] = vor - len(treffer)
     if '--regel' in argv:
         p = argv[argv.index('--regel') + 1]
         for t in treffer:

@@ -1,0 +1,2779 @@
+{
+ "stand": "2026-12-02",
+ "auftrag": "EE1",
+ "fassung": 2,
+ "hinweis": "VORSCHLAG – keine Themen-Datei geändert. Der Nutzer entscheidet je Wortlaut. Erzeugt von tools/erklaerung_vorschlag.py.",
+ "zahlen": {
+  "etappen": 33,
+  "auswahl_lesung_vorlagen": 100,
+  "auswahl_lesung_aufgaben": 132,
+  "vorlagen_erledigt": 40,
+  "aufgaben_erledigt": 58,
+  "vorlagen_teilweise": 9,
+  "aufgaben_teilweise": 20,
+  "vorlagen_einzeln": 51,
+  "im_bestand_gestuetzt": 216
+ },
+ "ergaenzungen": [
+  {
+   "thema": "messen.koerper_berechnung",
+   "etappe": "oberflaeche",
+   "etappe_titel": "Oberflächeninhalt des Quaders",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "Buchstaben a, b, c in der Formel des Tipps (die Karte nennt nur a für die Würfelkante)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "a, b, c",
+    "Länge, Breite und Höhe des Quaders. Damit ist O = 2 · a · b + 2 · a · c + 2 · b · c."
+   ],
+   "vorlagen_erledigt": 2,
+   "aufgaben_erledigt": 10,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 10,
+   "im_bestand": {
+    "suchmuster": "2ab|2 · a · b",
+    "aufgaben": 6,
+    "schluessel": [
+     "T:messen.koerper_berechnung#38",
+     "T:messen.koerper_berechnung#40",
+     "T:messen.koerper_berechnung#42",
+     "T:messen.koerper_berechnung#46",
+     "T:messen.koerper_berechnung#47",
+     "T:messen.koerper_berechnung#55"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:messen.koerper_berechnung#38",
+     "pool": "uebung",
+     "ergebnis": "mangel",
+     "kategorie": [
+      "a"
+     ],
+     "geschwister": [
+      "T:messen.koerper_berechnung#40",
+      "T:messen.koerper_berechnung#46",
+      "T:messen.koerper_berechnung#55"
+     ],
+     "aufgaben": 4,
+     "beleg": "Tipp „O = 2ab + 2ac + 2bc.“: a, b, c sind nirgends erklärt; die Karte nennt nur a für die Würfelkante. Soll 304 m² stimmt."
+    },
+    {
+     "schluessel": "T:messen.koerper_berechnung#42",
+     "pool": "uebung",
+     "ergebnis": "mangel",
+     "kategorie": [
+      "a"
+     ],
+     "geschwister": [
+      "T:messen.koerper_berechnung#47",
+      "T:messen.koerper_berechnung#66",
+      "T:messen.koerper_berechnung#69",
+      "T:messen.koerper_berechnung#71",
+      "T:messen.koerper_berechnung#73"
+     ],
+     "aufgaben": 6,
+     "beleg": "Tipp „O = 2ab + 2ac + 2bc.“: a, b, c sind nirgends erklärt; die Karte nennt nur a für die Würfelkante. Soll 458 cm² stimmt."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "T:messen.koerper_berechnung#63",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "h"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Tipp „Malnehmen aller drei Kanten ergibt das Volumen“: Volumen steht auf keiner Karte dieses Themas, und der Tipp verrät den Inhalt von Option 0 (Soll [0]).",
+     "grund": "Tipp verrät Option 0 und spricht vom Volumen (eigenes Thema): Tipp korrigieren"
+    }
+   ],
+   "rang": 1
+  },
+  {
+   "thema": "groessen.einheiten",
+   "etappe": "masse",
+   "etappe_titel": "Massen umrechnen",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "Einheit mg (Milligramm) – die Einheitentafel der Karte endet bei g",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "mg",
+    "Milligramm: 1 g = 1 000 mg. So wiegt man sehr Leichtes, etwa eine Tablette."
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 5,
+   "vorlagen_teilweise": 1,
+   "aufgaben_teilweise": 1,
+   "aufgaben_betroffen": 6,
+   "im_bestand": {
+    "suchmuster": "\\bmg\\b",
+    "aufgaben": 9,
+    "schluessel": [
+     "T:groessen.einheiten#90",
+     "T:groessen.einheiten#97",
+     "T:groessen.einheiten#99",
+     "T:groessen.einheiten#103",
+     "T:groessen.einheiten#113",
+     "T:groessen.einheiten#116",
+     "T:groessen.einheiten#117",
+     "T:groessen.einheiten#119",
+     "T:groessen.einheiten#121"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:groessen.einheiten#90",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "g"
+     ],
+     "geschwister": [
+      "T:groessen.einheiten#97",
+      "T:groessen.einheiten#99",
+      "T:groessen.einheiten#119",
+      "T:groessen.einheiten#121"
+     ],
+     "aufgaben": 5,
+     "beleg": "Tipp \"Einheitentafel\" passt nicht: Tafel der Karte enthält kein mg; mg nicht eingeführt."
+    }
+   ],
+   "teilweise": [
+    {
+     "schluessel": "T:groessen.einheiten#103",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "mg steht auf keiner Karte (Tafel nur kg…1 g); Antwort 4,5 g ist eine Dezimalzahl vor der Etappe Kommaschreibweise.",
+     "grund": "Ergebnis 4,5 g ist eine Dezimalzahl vor der Etappe Kommaschreibweise: Zahlen so wählen, dass eine ganze Zahl herauskommt"
+    }
+   ],
+   "einzeln": [
+    {
+     "schluessel": "T:groessen.einheiten#94",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Option \"2,08 kg\" verlangt Kommaschreibweise von Massen (Etappe kommaschreibweise folgt erst); mit Lesart 2 kg 8 g ergäbe sich ein Gleichstand.",
+     "grund": "Option 2,08 kg verlangt die Kommaschreibweise (spätere Etappe): Option in diese Etappe verschieben bzw. ersetzen"
+    },
+    {
+     "schluessel": "T:groessen.einheiten#106",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Rechnung mit \"2,75 kg\" und Umschreibung kg/g vor der Etappe Kommaschreibweise; Optionen 2,250 und 2,075 verlangen genau diese Regel.",
+     "grund": "Rechnen mit 2,75 kg verlangt die Kommaschreibweise (spätere Etappe): Aufgabe verschieben"
+    }
+   ],
+   "rang": 2
+  },
+  {
+   "thema": "stochastik.kombinatorik",
+   "etappe": "baumdiagramm",
+   "etappe_titel": "Mit dem Baumdiagramm zählen",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "„mit/ohne Zurücklegen“ (nur im Tipp erklärt)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "mit Zurücklegen",
+    "die gezogene Kugel kommt zurück. Ohne Zurücklegen bleibt sie draußen: Beim nächsten Zug ist eine Kugel weniger da."
+   ],
+   "vorlagen_erledigt": 2,
+   "aufgaben_erledigt": 2,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 2,
+   "im_bestand": {
+    "suchmuster": "Zurücklegen",
+    "aufgaben": 12,
+    "schluessel": [
+     "T:stochastik.kombinatorik#117",
+     "T:stochastik.kombinatorik#120",
+     "T:stochastik.kombinatorik#126",
+     "T:stochastik.kombinatorik#139",
+     "T:stochastik.kombinatorik#144",
+     "T:stochastik.kombinatorik#145",
+     "T:stochastik.kombinatorik#147",
+     "T:stochastik.kombinatorik#148",
+     "T:stochastik.kombinatorik#149",
+     "T:stochastik.kombinatorik#150",
+     "T:stochastik.kombinatorik#151",
+     "T:stochastik.kombinatorik#152"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:stochastik.kombinatorik#117",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "\"mit/ohne Zurücklegen\" ist auf den Karten nicht erklärt; der Tipp erklärt es erst nach Knopfdruck. Gleiches gilt für die Geschwister-Vorlagen #120, #126, #144–#152."
+    },
+    {
+     "schluessel": "T:stochastik.kombinatorik#139",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "\"mit/ohne Zurücklegen\" ist auf den Karten nicht erklärt; der Tipp erklärt es erst nach Knopfdruck. Gleiches gilt für die Geschwister-Vorlagen #120, #126, #144–#152."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 3
+  },
+  {
+   "thema": "stochastik.kombinatorik",
+   "etappe": "grenzen",
+   "etappe_titel": "Wann passt das Zählprinzip?",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "Wort Diagonale (nur im Tipp umschrieben)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Diagonale",
+    "eine Strecke von einer Ecke zu einer anderen, die nicht direkt daneben liegt"
+   ],
+   "vorlagen_erledigt": 2,
+   "aufgaben_erledigt": 2,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 2,
+   "im_bestand": {
+    "suchmuster": "Diagonale",
+    "aufgaben": 3,
+    "schluessel": [
+     "T:stochastik.kombinatorik#207",
+     "T:stochastik.kombinatorik#222",
+     "R:R5-V182"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:stochastik.kombinatorik#207",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "\"Diagonale\" steht in keiner Karte des Themas und wird nur im Tipp umschrieben (Verbindungslinien minus Seiten); R:R5-V182 erklärt das Wort im Text."
+    },
+    {
+     "schluessel": "T:stochastik.kombinatorik#222",
+     "pool": "bonus",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "\"Diagonale\" steht in keiner Karte des Themas und wird nur im Tipp umschrieben (Verbindungslinien minus Seiten); R:R5-V182 erklärt das Wort im Text."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 4
+  },
+  {
+   "thema": "messen.koerper_berechnung",
+   "etappe": "zusammengesetzt",
+   "etappe_titel": "Zusammengesetzte Körper",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "Herausschneiden/Durchbohren (die Karte zeigt nur Zusammenkleben)",
+   "ort": "regel",
+   "neuer_wortlaut": "Wird etwas herausgesägt oder durchgebohrt, fallen außen Flächen weg und innen kommen neue dazu: Zähle beide.",
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 1,
+   "aufgaben_teilweise": 1,
+   "aufgaben_betroffen": 2,
+   "im_bestand": {
+    "suchmuster": "herausgesägt|gebohrt|herausgeschnitten|Loch",
+    "aufgaben": 2,
+    "schluessel": [
+     "R:R14-V094",
+     "R:R14-V096"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "R:R14-V096",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j",
+      "k"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Ecke herausgesägt, gefragt ist die Änderung (Soll 0): Karte lehrt nur Zusammenkleben; Ergebnis 0 überrascht und ist ohne Zeichnung schwer vorstellbar."
+    }
+   ],
+   "teilweise": [
+    {
+     "schluessel": "R:R14-V094",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j",
+      "k"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Würfel mit durchgebohrtem Loch: Die Karte zusammengesetzt lehrt nur Zusammenkleben/Berührflächen; sehr schwer, der Weg steht im Tipp. Soll 256 cm².",
+     "grund": "Weg jetzt erklärt, die Aufgabe bleibt sehr schwer: in den Vorrat bonus verschieben"
+    }
+   ],
+   "einzeln": [
+    {
+     "schluessel": "R:K6-V194",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "d"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Ein Block mit Aufbau, Weg A, Weg B und „Alles liegt auf einer Ebene“ (unklar, ob Tisch gemeint); Foto zeigt einen dichten Absatz. Soll 88 cm².",
+     "grund": "überladen: Weg A, Weg B und „Ebene“ in einem Absatz – kürzen"
+    }
+   ],
+   "rang": 5
+  },
+  {
+   "thema": "stochastik.kombinatorik",
+   "etappe": "systematisch",
+   "etappe_titel": "Alle Möglichkeiten systematisch finden",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "Wort Quersumme",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Quersumme",
+    "alle Ziffern einer Zahl zusammengezählt: 352 hat die Quersumme 3 + 5 + 2 = 10"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 1,
+   "aufgaben_teilweise": 1,
+   "aufgaben_betroffen": 2,
+   "im_bestand": {
+    "suchmuster": "Quersumme",
+    "aufgaben": 2,
+    "schluessel": [
+     "T:stochastik.kombinatorik#24",
+     "R:S3-V023"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:stochastik.kombinatorik#24",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "\"Quersumme\" kommt auf keiner Karte des Themas vor und wird in Text und Tipp nicht erklärt."
+    }
+   ],
+   "teilweise": [
+    {
+     "schluessel": "R:S3-V023",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "d"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "\"Quersumme\" nicht eingeführt; zusätzlich Weg A und Weg B plus Frage in einem Block (mehr als vier Angaben).",
+     "grund": "zusätzlich überladen (Weg A, Weg B und Frage in einem Block): kürzen"
+    }
+   ],
+   "einzeln": [],
+   "rang": 6
+  },
+  {
+   "thema": "gleichungen.einfach",
+   "etappe": "probe",
+   "etappe_titel": "Probe machen und Fehler finden",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "zweiter Buchstabe a neben x (Platzhalter für eine Zahl)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "a",
+    "ein Buchstabe wie x: Er steht für eine Zahl, die du erst herausfindest"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "[+·−] a\\b|\\ba =",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:gleichungen.einfach#94"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:gleichungen.einfach#94",
+     "pool": "bonus",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "a"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Neben x taucht der Buchstabe a auf (\"3 · x + a = 29\"), ohne zu sagen, dass es eine zweite unbekannte Zahl ist."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "R:A1-V01",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "d"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Fünf Lücken ①–⑤ in einem Block mit mehr als vier Zahlenangaben und dem Satz \"Pro Schritt wächst der Wert um 4\"; lösbar, aber dicht.",
+     "grund": "überladen: fünf Lücken in einem Block – neu schreiben mit weniger Lücken"
+    }
+   ],
+   "rang": 7
+  },
+  {
+   "thema": "groessen.einheiten",
+   "etappe": "massstab",
+   "etappe_titel": "Maßstab auf Karten und Plänen",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "Wort Grundriss",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Grundriss",
+    "die Zeichnung eines Zimmers oder Hauses von oben, wie ein Bauplan"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "Grundriss",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:groessen.einheiten#262"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:groessen.einheiten#262",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "\"Grundriss\" ist auf keiner Karte eingeführt; \"Zeichne\" verlangt nichts, gefragt sind nur zwei Längen."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "X:5-oase:b",
+     "pool": "expedition",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "d"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Koordinatenschreibweise \"(−3 | 2)\" mit negativer Zahl steht im Text, wird für die Antwort nicht gebraucht (8 cm gegeben); Bordkarte allein ohne Grafik.",
+     "grund": "überladen: Koordinaten (−3 | 2) im Text, für die Antwort nicht gebraucht – streichen oder Grafik beilegen"
+    }
+   ],
+   "rang": 8
+  },
+  {
+   "thema": "messen.flaechen",
+   "etappe": "einheiten",
+   "etappe_titel": "Flächeneinheiten umrechnen",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "Wort Ar (die Karte nennt nur das Zeichen a)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Ar, Hektar",
+    "die Namen zu a und ha: 1 a = 100 m², 1 ha = 100 a"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "\\bAr\\b|Hektar",
+    "aufgaben": 1,
+    "schluessel": [
+     "R:R5-V137"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "R:R5-V137",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Text und Tipp sagen \"Ar\"; die Karte führt nur das Zeichen a (und ha) ein, nicht das Wort Ar."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 9
+  },
+  {
+   "thema": "stochastik.kombinatorik",
+   "etappe": "bedingungen",
+   "etappe_titel": "Zählen mit Bedingungen",
+   "klasse_lesung": 5,
+   "rang_gruppe": "1 Kind 1 (Klasse 5)",
+   "quelle": "Lesung",
+   "fehlt": "Wort Quersumme",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Quersumme",
+    "alle Ziffern einer Zahl zusammengezählt: 352 hat die Quersumme 3 + 5 + 2 = 10"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "Quersumme",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:stochastik.kombinatorik#177"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:stochastik.kombinatorik#177",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "\"Quersumme\" kommt auf keiner Karte des Themas vor und wird in Text und Tipp nicht erklärt."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 10
+  },
+  {
+   "thema": "messen.kreisberechnung",
+   "etappe": "zusammengesetzt",
+   "etappe_titel": "Kreisring und Kreisabschnitt",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Wort Sehne",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Sehne",
+    "eine Strecke zwischen zwei Punkten auf dem Kreisrand"
+   ],
+   "vorlagen_erledigt": 0,
+   "aufgaben_erledigt": 0,
+   "vorlagen_teilweise": 1,
+   "aufgaben_teilweise": 12,
+   "aufgaben_betroffen": 12,
+   "im_bestand": {
+    "suchmuster": "Sehne",
+    "aufgaben": 12,
+    "schluessel": [
+     "T:messen.kreisberechnung#201",
+     "T:messen.kreisberechnung#208",
+     "T:messen.kreisberechnung#214",
+     "T:messen.kreisberechnung#215",
+     "T:messen.kreisberechnung#216",
+     "T:messen.kreisberechnung#217",
+     "T:messen.kreisberechnung#219",
+     "T:messen.kreisberechnung#220",
+     "T:messen.kreisberechnung#221",
+     "T:messen.kreisberechnung#222",
+     "T:messen.kreisberechnung#223",
+     "T:messen.kreisberechnung#224"
+    ]
+   },
+   "erledigt": [],
+   "teilweise": [
+    {
+     "schluessel": "T:messen.kreisberechnung#201",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "e",
+      "b"
+     ],
+     "geschwister": [
+      "T:messen.kreisberechnung#208",
+      "T:messen.kreisberechnung#214",
+      "T:messen.kreisberechnung#215",
+      "T:messen.kreisberechnung#216",
+      "T:messen.kreisberechnung#217",
+      "T:messen.kreisberechnung#219",
+      "T:messen.kreisberechnung#220",
+      "T:messen.kreisberechnung#221",
+      "T:messen.kreisberechnung#222",
+      "T:messen.kreisberechnung#223",
+      "T:messen.kreisberechnung#224"
+     ],
+     "aufgaben": 12,
+     "beleg": "Text „Viertelkreis“, das Bild zeigt einen ganzen Kreis mit Dreieck M-A-B; „Sehne“ steht nicht auf den Karten. Soll 55,9 cm² stimmt.",
+     "grund": "Bild zeigt einen ganzen Kreis statt des Viertelkreises: Grafik berichtigen"
+    }
+   ],
+   "einzeln": [],
+   "rang": 11
+  },
+  {
+   "thema": "messen.prisma_zylinder",
+   "etappe": "prisma_volumen",
+   "etappe_titel": "Volumen eines Prismas",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Wörter Querschnitt (erst in prisma_umstellen erklärt) und Kathete",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    [
+     "Querschnitt",
+     "die Fläche, die man sieht, wenn man das Prisma quer durchschneidet; beim geraden Prisma so groß wie die Grundfläche G"
+    ],
+    [
+     "Katheten",
+     "die beiden Seiten am rechten Winkel eines Dreiecks"
+    ]
+   ],
+   "vorlagen_erledigt": 5,
+   "aufgaben_erledigt": 7,
+   "vorlagen_teilweise": 1,
+   "aufgaben_teilweise": 1,
+   "aufgaben_betroffen": 8,
+   "im_bestand": {
+    "suchmuster": "Querschnitt|Kathete",
+    "aufgaben": 8,
+    "schluessel": [
+     "T:messen.prisma_zylinder#10",
+     "T:messen.prisma_zylinder#13",
+     "T:messen.prisma_zylinder#23",
+     "T:messen.prisma_zylinder#31",
+     "T:messen.prisma_zylinder#33",
+     "R:R14-V056",
+     "R:K8-V143",
+     "B:BB1-T08"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:messen.prisma_zylinder#10",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [
+      "T:messen.prisma_zylinder#33"
+     ],
+     "aufgaben": 2,
+     "beleg": "„Querschnitt“ steht in der Etappe prisma_volumen noch nicht auf der Karte (erst in prisma_umstellen erklärt); gemeint ist die Grundfläche. Lösbar, wenn das Kind das Wort kennt."
+    },
+    {
+     "schluessel": "T:messen.prisma_zylinder#13",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„Querschnitt“ steht in der Etappe prisma_volumen noch nicht auf der Karte (erst in prisma_umstellen erklärt); gemeint ist die Grundfläche. Lösbar, wenn das Kind das Wort kennt."
+    },
+    {
+     "schluessel": "T:messen.prisma_zylinder#31",
+     "pool": "korrektur",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„Querschnitt“ steht in der Etappe prisma_volumen noch nicht auf der Karte (erst in prisma_umstellen erklärt); gemeint ist die Grundfläche. Lösbar, wenn das Kind das Wort kennt."
+    },
+    {
+     "schluessel": "R:S3-V058",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [
+      "B:BB1-T08"
+     ],
+     "aufgaben": 2,
+     "beleg": "„Kathete“ fehlt auf den Karten (Pythagoras erst Klasse 9); die Aufgaben des Themas sagen sonst „Seite am rechten Winkel“. Soll 6 cm stimmt."
+    },
+    {
+     "schluessel": "R:K8-V143",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„Katheten 6 cm und 5 cm“: Wort steht nicht auf den Karten; sonst „Seite am rechten Winkel“. Soll 120 cm³ stimmt."
+    }
+   ],
+   "teilweise": [
+    {
+     "schluessel": "T:messen.prisma_zylinder#23",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "d"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Wort „Querschnitt“ in der Etappe noch unerklärt; dazu sechs Angaben (60, 40, 30, 2 m, Beine 50 cm, 35 kg), zwei davon Köder. Soll 300 l.",
+     "grund": "zusätzlich überladen: Beine und Gewicht streichen"
+    }
+   ],
+   "einzeln": [
+    {
+     "schluessel": "T:messen.prisma_zylinder#18",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "h"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„h_D“ (Dreieckshöhe) steht nicht auf den Karten; Tipp „Erst die Dreiecksfläche, dann mal Körperhöhe“ gibt Option 2 fast wörtlich wieder. Soll Option 2.",
+     "grund": "drittes Zeichen h_D, und der Tipp nennt Option 2 fast wörtlich: Text und Tipp korrigieren"
+    }
+   ],
+   "rang": 12
+  },
+  {
+   "thema": "messen.koerper_darstellung",
+   "etappe": "netz",
+   "etappe_titel": "Netze von Prismen",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Wörter Kathete/Hypotenuse (Pythagoras erst Klasse 9)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Katheten",
+    "die beiden Seiten am rechten Winkel; die Seite gegenüber heißt Hypotenuse"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 5,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 5,
+   "im_bestand": {
+    "suchmuster": "Kathete|Hypotenuse",
+    "aufgaben": 7,
+    "schluessel": [
+     "T:messen.koerper_darstellung#48",
+     "T:messen.koerper_darstellung#59",
+     "T:messen.koerper_darstellung#61",
+     "T:messen.koerper_darstellung#64",
+     "T:messen.koerper_darstellung#65",
+     "T:messen.koerper_darstellung#66",
+     "T:messen.koerper_darstellung#69"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:messen.koerper_darstellung#48",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [
+      "T:messen.koerper_darstellung#64",
+      "T:messen.koerper_darstellung#65",
+      "T:messen.koerper_darstellung#66",
+      "T:messen.koerper_darstellung#69"
+     ],
+     "aufgaben": 5,
+     "beleg": "„Katheten/Hypotenuse“ sind in Klasse 8 und auf den Karten nicht eingeführt. Die Maße 9, 12, 15 stehen dabei, die Rechnung braucht die Wörter nicht."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 13
+  },
+  {
+   "thema": "funktionen.gebrochen",
+   "etappe": "parameter",
+   "etappe_titel": "Verschieben: Einfluss von b und c",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Nummerierung der Felder/Quadranten; Wort punktsymmetrisch/Symmetriezentrum",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    [
+     "1. bis 4. Feld",
+     "die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, 3. links unten, 4. rechts unten"
+    ],
+    [
+     "punktsymmetrisch",
+     "nach einer halben Drehung um einen Punkt sieht der Graph gleich aus. Dieser Punkt heißt Symmetriezentrum; hier ist es der Schnittpunkt der Asymptoten."
+    ]
+   ],
+   "vorlagen_erledigt": 4,
+   "aufgaben_erledigt": 4,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 4,
+   "im_bestand": {
+    "suchmuster": "\\d\\. (und \\d\\. )?(Feld|Quadrant)|punktsymmetrisch|Symmetriezentrum",
+    "aufgaben": 6,
+    "schluessel": [
+     "T:funktionen.gebrochen#136",
+     "T:funktionen.gebrochen#145",
+     "T:funktionen.gebrochen#151",
+     "T:funktionen.gebrochen#157",
+     "T:funktionen.gebrochen#159",
+     "T:funktionen.gebrochen#162"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:funktionen.gebrochen#151",
+     "pool": "sicherung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Option „im 2. und 4. Feld“: Felder/Quadranten und ihre Nummerierung stehen in keiner Karte; die Grafik hilft, die Zählung nicht. Soll (2)."
+    },
+    {
+     "schluessel": "T:funktionen.gebrochen#157",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Option „im 2. und 4. Feld“ ohne Erklärung der Nummerierung (Feld statt Quadrant). Soll (2)."
+    },
+    {
+     "schluessel": "T:funktionen.gebrochen#159",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Option „im 2. und 4. Feld statt im 1. und 3.“ ohne Erklärung der Nummerierung. Soll (1)."
+    },
+    {
+     "schluessel": "T:funktionen.gebrochen#162",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„punktsymmetrisch“ und Symmetriezentrum stehen in keiner Karte; Soll b = 2, c = 3 folgt nur daraus."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 14
+  },
+  {
+   "thema": "gleichungen.formeln",
+   "etappe": "ein_schritt",
+   "etappe_titel": "Formeln in einem Schritt umstellen",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Wort Probe (erst in Etappe 3 erklärt)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Probe",
+    "die gefundene Zahl einsetzen und nachrechnen, ob die Formel dann stimmt"
+   ],
+   "vorlagen_erledigt": 0,
+   "aufgaben_erledigt": 0,
+   "vorlagen_teilweise": 4,
+   "aufgaben_teilweise": 4,
+   "aufgaben_betroffen": 4,
+   "im_bestand": {
+    "suchmuster": "Probe",
+    "aufgaben": 6,
+    "schluessel": [
+     "T:gleichungen.formeln#2",
+     "T:gleichungen.formeln#5",
+     "T:gleichungen.formeln#15",
+     "T:gleichungen.formeln#23",
+     "T:gleichungen.formeln#27",
+     "R:RFO-V008"
+    ]
+   },
+   "erledigt": [],
+   "teilweise": [
+    {
+     "schluessel": "T:gleichungen.formeln#5",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Formel U = R · I steht nicht im Text; „Probe“ ist noch nicht eingeführt (erst Etappe 3, nur der Tipp erklärt sie). Ω, V, A ohne Erklärung. Soll (2).",
+     "grund": "Formel U = R · I (Physik) muss im Text stehen"
+    },
+    {
+     "schluessel": "T:gleichungen.formeln#15",
+     "pool": "korrektur",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Formel U = R · I steht nicht im Text; „Probe“ in dieser Etappe noch nicht eingeführt. Soll (1).",
+     "grund": "Formel U = R · I (Physik) muss im Text stehen"
+    },
+    {
+     "schluessel": "T:gleichungen.formeln#27",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Formel U = R · I steht nicht im Text; „Probe“ in dieser Etappe noch nicht eingeführt. Soll (4).",
+     "grund": "Formel U = R · I (Physik) muss im Text stehen"
+    },
+    {
+     "schluessel": "T:gleichungen.formeln#23",
+     "pool": "sicherung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Dichte ρ und die Formel ρ = m : V stehen nicht im Text; nur die Einheit g/cm³ deutet es an. „Probe“ noch nicht eingeführt. Soll (2).",
+     "grund": "Formel ρ = m : V muss im Text stehen"
+    }
+   ],
+   "einzeln": [
+    {
+     "schluessel": "T:gleichungen.formeln#2",
+     "pool": "uebung",
+     "ergebnis": "mangel",
+     "kategorie": [
+      "i",
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Option (3) „20 : 4 = 5 ist größer als 0,2“ zeigt den Fehler ebenfalls (richtig wäre 5) – Soll nennt nur (4). Kind mit richtigem Denken wählt (3) und bekommt „falsch“. „Probe“ erst in Etappe 3.",
+     "grund": "schon berichtigt (BB5-03)"
+    },
+    {
+     "schluessel": "T:gleichungen.formeln#7",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "k"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Formel mit 1/f, 1/g, 1/b als Umstellungsziel „1/b“; die Karte zeigt nur einfache Formeln. Soll (2).",
+     "grund": "1/b als Umstellungsziel geht über die Karte hinaus: in den Vorrat bonus"
+    }
+   ],
+   "rang": 15
+  },
+  {
+   "thema": "messen.kreisberechnung",
+   "etappe": "sektor",
+   "etappe_titel": "Kreisausschnitt: Bogen und Fläche",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Wörter Kreissektor (die Karte sagt Kreisausschnitt) und Kreisdiagramm",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    [
+     "Kreissektor",
+     "ein anderes Wort für Kreisausschnitt"
+    ],
+    [
+     "Kreisdiagramm",
+     "ein Kreis, der in Ausschnitte geteilt ist; jeder Ausschnitt zeigt einen Anteil"
+    ]
+   ],
+   "vorlagen_erledigt": 3,
+   "aufgaben_erledigt": 3,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 3,
+   "im_bestand": {
+    "suchmuster": "Kreissektor|Kreisdiagramm",
+    "aufgaben": 3,
+    "schluessel": [
+     "T:messen.kreisberechnung#189",
+     "R:K9B-V080",
+     "R:K9B-V081"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "R:K9B-V080",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„Kreissektor“ statt „Kreisausschnitt“ der Karte, nicht erklärt; sonst lösbar. Soll 1535 cm² stimmt."
+    },
+    {
+     "schluessel": "R:K9B-V081",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„Kreissektor“ statt „Kreisausschnitt“ der Karte, nicht erklärt; sonst lösbar. Soll 9 (·π) stimmt."
+    },
+    {
+     "schluessel": "T:messen.kreisberechnung#189",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Text „Wie groß ist die Kreisfläche... Kreisdiagramm“: „Kreisdiagramm“ steht nicht auf den Karten und es liegt kein Bild bei; die 15 % stehen im Text. Soll 54°."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "R:K9B-V079",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„Kreissektor“ statt „Kreisausschnitt“ der Karte, nicht erklärt. Aufgabe ist nein_ersetzt (Nachfolger B:BB3-60 sagt Kreisausschnitt).",
+     "grund": "schon ersetzt (B:BB3-60 sagt Kreisausschnitt)"
+    },
+    {
+     "schluessel": "T:messen.kreisberechnung#165",
+     "pool": "uebung",
+     "ergebnis": "mangel",
+     "kategorie": [
+      "b",
+      "f",
+      "g",
+      "i",
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Mit π ≈ 3,14 gibt 3015 statt Soll 3017 (Toleranz 1): falsch. Zudem Tipp „Ausschnitt eines Kreisrings: Anteil·π·(R²−r²)“: Kreisring ist erst die Etappe danach, Tipp nennt den Ansatz.",
+     "grund": "schon berichtigt (BB5-30)"
+    }
+   ],
+   "rang": 16
+  },
+  {
+   "thema": "gleichungen.formeln",
+   "etappe": "geometrie",
+   "etappe_titel": "Fehlende Maße aus Formeln",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Trapezformel (die Karte nennt nur das Dreieck)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "Trapez",
+    "ein Viereck mit zwei parallelen Seiten a und c. Fläche: A = (a + c) · h : 2"
+   ],
+   "vorlagen_erledigt": 2,
+   "aufgaben_erledigt": 2,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 2,
+   "im_bestand": {
+    "suchmuster": "Trapez",
+    "aufgaben": 3,
+    "schluessel": [
+     "T:gleichungen.formeln#170",
+     "T:gleichungen.formeln#171",
+     "T:gleichungen.formeln#185"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:gleichungen.formeln#170",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Trapezformel A = (a + c) · h : 2 steht nur im Tipp; die Karte der Etappe nennt nur die Dreiecksformel. Soll 8 cm."
+    },
+    {
+     "schluessel": "T:gleichungen.formeln#171",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Trapezformel steht nicht im Text; die Karte nennt nur die Dreiecksformel. Zusätzlich Ansatz c = 2a nötig. Soll 6 cm."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 17
+  },
+  {
+   "thema": "funktionen.gebrochen",
+   "etappe": "achsenpunkte",
+   "etappe_titel": "Schnittpunkte mit den Achsen",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Einheiten FE (Flächeneinheiten) und hl (Hektoliter)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    [
+     "FE",
+     "Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche."
+    ],
+    [
+     "hl",
+     "Hektoliter: 1 hl = 100 l"
+    ]
+   ],
+   "vorlagen_erledigt": 2,
+   "aufgaben_erledigt": 2,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 2,
+   "im_bestand": {
+    "suchmuster": "\\bFE\\b|\\bhl\\b",
+    "aufgaben": 2,
+    "schluessel": [
+     "T:funktionen.gebrochen#93",
+     "T:funktionen.gebrochen#108"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:funktionen.gebrochen#108",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Einheit „FE“ (Flächeneinheit) ist unbekannt; Soll 4 FE."
+    },
+    {
+     "schluessel": "T:funktionen.gebrochen#93",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Einheit „hl“ (Hektoliter) ohne Erklärung; Soll 50 hl."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 18
+  },
+  {
+   "thema": "stochastik.grundbegriffe",
+   "etappe": "begriffe",
+   "etappe_titel": "Ergebnis, Ergebnisraum, Ereignis",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Ziehen ohne Zurücklegen (nur im Tipp)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "ohne Zurücklegen",
+    "was gezogen ist, bleibt draußen. Beim zweiten Zug ist eins weniger da: aus 7 Kugeln erst 7, dann 6 Möglichkeiten."
+   ],
+   "vorlagen_erledigt": 2,
+   "aufgaben_erledigt": 2,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 2,
+   "im_bestand": {
+    "suchmuster": "Zurücklegen|zurückgelegt",
+    "aufgaben": 2,
+    "schluessel": [
+     "T:stochastik.grundbegriffe#37",
+     "R:R14-V076"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:stochastik.grundbegriffe#37",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Ziehen ohne Zurücklegen (7 · 6) steht nicht in der Karte begriffe (nur Münzen, Würfel). Nur der Tipp deutet den Weg an. Soll 42 stimmt."
+    },
+    {
+     "schluessel": "R:R14-V076",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Ziehen ohne Zurücklegen (5 · 4) steht nicht in der Karte begriffe; nur der Tipp führt zum Weg. Soll 20 stimmt."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "T:stochastik.grundbegriffe#38",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j",
+      "k"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Becher mit zwei Sorten, Reihenfolge egal (6 · 5 : 2): Halbieren der Paare wird in begriffe nicht behandelt, nur im Lösungsweg. Soll 15 stimmt.",
+     "grund": "Reihenfolge egal (Paare halbieren) – Stoff der Kombinatorik: in den Vorrat bonus oder sperren"
+    }
+   ],
+   "rang": 19
+  },
+  {
+   "thema": "funktionen.gebrochen",
+   "etappe": "asymptoten",
+   "etappe_titel": "Asymptoten bestimmen",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Form a/(x − b) + c (die Karte zeigt nur x + b)",
+   "ort": "regel",
+   "neuer_wortlaut": "Steht im Nenner x − 3, liegt die senkrechte Asymptote bei x = 3.",
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "/\\(x − \\d",
+    "aufgaben": 15,
+    "schluessel": [
+     "T:funktionen.gebrochen#50",
+     "T:funktionen.gebrochen#53",
+     "T:funktionen.gebrochen#54",
+     "T:funktionen.gebrochen#56",
+     "T:funktionen.gebrochen#60",
+     "T:funktionen.gebrochen#64",
+     "T:funktionen.gebrochen#68",
+     "T:funktionen.gebrochen#69",
+     "T:funktionen.gebrochen#72",
+     "T:funktionen.gebrochen#78",
+     "T:funktionen.gebrochen#79",
+     "T:funktionen.gebrochen#80",
+     "T:funktionen.gebrochen#230",
+     "T:funktionen.gebrochen#237",
+     "T:funktionen.gebrochen#238"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:funktionen.gebrochen#225",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "c"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Term hier a/(x − b) + c, die Karte lehrt a/(x + b) + c; Asymptote ist hier x = +b statt x = −b. Soll 3; 1; 2."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "T:funktionen.gebrochen#60",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Etappe Asymptoten, verlangt aber f(x) = 2 zu lösen (4/(x − 1) = −1, Soll −3); diese Technik kommt erst in Etappe 3.",
+     "grund": "verlangt f(x) = 2 zu lösen (Stoff der Etappe Achsenpunkte): verschieben"
+    },
+    {
+     "schluessel": "T:funktionen.gebrochen#76",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Etappe Asymptoten fragt die Nullstelle (Soll 0); Wort und Verfahren stehen erst in Etappe Achsenpunkte (Karte folgt später).",
+     "grund": "fragt die Nullstelle (Stoff der Etappe Achsenpunkte): verschieben"
+    }
+   ],
+   "rang": 20
+  },
+  {
+   "thema": "messen.kreisberechnung",
+   "etappe": "flaeche",
+   "etappe_titel": "Flächeninhalt eines Kreises",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Schreibweise „36π“ (erst in der Etappe exakt)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "36π",
+    "heißt 36 · π. So schreibt man das genaue Ergebnis, ohne π auszurechnen."
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "\\dπ",
+    "aufgaben": 2,
+    "schluessel": [
+     "T:messen.kreisberechnung#60",
+     "T:messen.kreisberechnung#70"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:messen.kreisberechnung#60",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b",
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„36π cm²“ steht in der Etappe flaeche; die Schreibweise 6π/9π lehrt erst die Etappe exakt danach. Soll 6 cm, Weg rechnet r² = 36 aus."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "R:K9B-V071",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "d"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Text mit r, π, Weg A, Weg B (r = 1 → 3,14 cm², Längenfaktor 10, „passender Flächenfaktor“): mehr als vier Angaben in einem Block. Soll 314 cm².",
+     "grund": "überladen (Weg A und B in einem Block): Weg B kürzen"
+    }
+   ],
+   "rang": 21
+  },
+  {
+   "thema": "funktionen.gebrochen",
+   "etappe": "beurteilen",
+   "etappe_titel": "Aussagen über Hyperbeln prüfen",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Nummerierung der Felder/Quadranten",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "1. bis 4. Feld",
+    "die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, 3. links unten, 4. rechts unten"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "\\d\\. (und \\d\\. )?(Feld|Quadrant)",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:funktionen.gebrochen#214"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:funktionen.gebrochen#214",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„2. und 4. Quadranten“ ohne Erklärung der Nummerierung; andere Aufgaben sagen „Feld“ statt Quadrant. Soll (2) a < 0."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 22
+  },
+  {
+   "thema": "gleichungen.lgs2",
+   "etappe": "grafisch",
+   "etappe_titel": "Gleichungssystem grafisch lösen",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Einheit FE (Flächeneinheiten)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "FE",
+    "Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche."
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "\\bFE\\b",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:gleichungen.lgs2#370"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:gleichungen.lgs2#370",
+     "pool": "bonus",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Einheit „FE“ nicht erklärt; Dreieck aus zwei Geraden und x-Achse nicht eingeführt. Soll 12 FE stimmt (Ecken (0|0), (6|0), (2|4)). Bekannter Fall."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "T:gleichungen.lgs2#52",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Genaues Rechnen mit Bruchantwort x = [ ]/[ ] in Etappe grafisch; Gleichsetzen kommt erst später. Soll 5/6 stimmt.",
+     "grund": "genaues Rechnen mit Bruch (Stoff von gleichsetzen): verschieben"
+    }
+   ],
+   "rang": 23
+  },
+  {
+   "thema": "groessen.indirekt",
+   "etappe": "graph",
+   "etappe_titel": "Der Graph: eine Hyperbel",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Einheit FE (Flächeneinheiten)",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "FE",
+    "Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche."
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "\\bFE\\b",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:groessen.indirekt#200"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:groessen.indirekt#200",
+     "pool": "bonus",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Einheit „FE“ (Flächeneinheit) ist unbekannt; Soll 16 FE. Das Kind sieht die Abkürzung neben dem Eingabefeld."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "T:groessen.indirekt#195",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "j"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Etappe Graph, aber weder Graph noch Hyperbel vorkommend; Aufrunden auf ganze Reihen (Soll 10) steht in keiner Karte.",
+     "grund": "kein Graph, Aufrunden auf ganze Reihen: in die Etappe Sachaufgaben verschieben"
+    },
+    {
+     "schluessel": "R:S3-V060",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "d"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Über 100 Wörter, zwei Wege, Auftrag „Zeichne auf kariertem Papier“ ist in der App nicht ausführbar. Soll 3 stimmt (a = 6, b = 3).",
+     "grund": "überladen (über 100 Wörter, Zeichenauftrag): neu schreiben"
+    }
+   ],
+   "rang": 24
+  },
+  {
+   "thema": "groessen.indirekt",
+   "etappe": "produkt",
+   "etappe_titel": "Produktgleichheit prüfen",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Tabellenkalkulation: Zelle und Formel",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "=120/A2",
+    "eine Formel in der Tabellenkalkulation: Die Zelle rechnet 120 geteilt durch die Zahl, die in Zelle A2 steht"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "=\\d+/A\\d|Tabellenkalkulation",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:groessen.indirekt#93"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:groessen.indirekt#93",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Tabellenkalkulation, Zellen A2/B2 und Formelschreibweise =120/A2 stehen in keiner Karte des Themas. Soll (4) =120/A2 stimmt; ob das Kind die Schreibweise kennt, ist offen."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "T:groessen.indirekt#94",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "a",
+      "k"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Variable b steht nur im Tipp; die Lösung braucht 2b · b = 18, also b · b = 9 (Soll 3 cm). Quadratwurzel/solche Gleichung ist in keiner Karte des Themas.",
+     "grund": "braucht b · b = 9 (Wurzel, auf keiner Karte): Zahlen so wählen, dass es ohne Wurzel geht"
+    }
+   ],
+   "rang": 25
+  },
+  {
+   "thema": "groessen.indirekt",
+   "etappe": "unterscheiden",
+   "etappe_titel": "Direkt, indirekt oder keins von beiden?",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Tabellenkalkulation: Zelle und Formel",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "=120/A2",
+    "eine Formel in der Tabellenkalkulation: Die Zelle rechnet 120 geteilt durch die Zahl, die in Zelle A2 steht"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "=\\d+/A\\d|Tabellenkalkulation",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:groessen.indirekt#296"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:groessen.indirekt#296",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Tabellenkalkulation, Formeln =36/A2 und =A2*B2, „nach unten kopiert“ sind in keiner Karte eingeführt. Soll (4) überall 36 stimmt."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [
+    {
+     "schluessel": "T:groessen.indirekt#245",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "k"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "Zuordnung x → 1/y als direkt proportional (Soll 3): Kehrwert-Abstraktion, die keine Karte des Themas vorbereitet.",
+     "grund": "Kehrwert x → 1/y: zu schwer für eine Übung, in den Vorrat bonus"
+    }
+   ],
+   "rang": 26
+  },
+  {
+   "thema": "messen.prisma_zylinder",
+   "etappe": "cavalieri",
+   "etappe_titel": "Schiefe Körper und Cavalieri",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "Lesung",
+   "fehlt": "Zeichen h_D",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "h_D",
+    "die Höhe im Dreieck (D wie Dreieck), nicht die Körperhöhe h"
+   ],
+   "vorlagen_erledigt": 1,
+   "aufgaben_erledigt": 1,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 1,
+   "im_bestand": {
+    "suchmuster": "h_D",
+    "aufgaben": 1,
+    "schluessel": [
+     "T:messen.prisma_zylinder#272"
+    ]
+   },
+   "erledigt": [
+    {
+     "schluessel": "T:messen.prisma_zylinder#272",
+     "pool": "uebung",
+     "ergebnis": "grenzfall",
+     "kategorie": [
+      "b"
+     ],
+     "geschwister": [],
+     "aufgaben": 1,
+     "beleg": "„h_D = 4 cm“ ohne Erklärung der Bezeichnung (Dreieckshöhe); sonst eindeutig. Soll 120 cm³."
+    }
+   ],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 27
+  },
+  {
+   "thema": "gleichungen.ungleichungen",
+   "etappe": "umdrehen",
+   "etappe_titel": "Mal negative Zahl: Zeichen umdrehen",
+   "klasse_lesung": 8,
+   "rang_gruppe": "2 Kind 2 (Klasse 8)",
+   "quelle": "BB4 README (Auftragspunkt 1, dritte Fassung)",
+   "fehlt": "Richtung > → < (die Karte nennt nur „aus < wird >, aus ≤ wird ≥“; BB4)",
+   "ort": "woerter_ersetzen",
+   "neuer_wortlaut": [
+    "Zeichen umdrehen",
+    "aus < wird >, aus > wird <, aus ≤ wird ≥, aus ≥ wird ≤"
+   ],
+   "vorlagen_erledigt": 0,
+   "aufgaben_erledigt": 0,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 0,
+   "im_bestand": {
+    "suchmuster": "[>≥]",
+    "aufgaben": 44,
+    "schluessel": [
+     "T:gleichungen.ungleichungen#47",
+     "T:gleichungen.ungleichungen#48",
+     "T:gleichungen.ungleichungen#49",
+     "T:gleichungen.ungleichungen#50",
+     "T:gleichungen.ungleichungen#51",
+     "T:gleichungen.ungleichungen#52",
+     "T:gleichungen.ungleichungen#53",
+     "T:gleichungen.ungleichungen#54",
+     "T:gleichungen.ungleichungen#55",
+     "T:gleichungen.ungleichungen#56",
+     "T:gleichungen.ungleichungen#57",
+     "T:gleichungen.ungleichungen#59",
+     "T:gleichungen.ungleichungen#60",
+     "T:gleichungen.ungleichungen#61",
+     "T:gleichungen.ungleichungen#62",
+     "T:gleichungen.ungleichungen#63",
+     "T:gleichungen.ungleichungen#64",
+     "T:gleichungen.ungleichungen#66",
+     "T:gleichungen.ungleichungen#67",
+     "T:gleichungen.ungleichungen#68",
+     "T:gleichungen.ungleichungen#69",
+     "T:gleichungen.ungleichungen#70",
+     "T:gleichungen.ungleichungen#71",
+     "T:gleichungen.ungleichungen#74",
+     "T:gleichungen.ungleichungen#75",
+     "T:gleichungen.ungleichungen#76",
+     "T:gleichungen.ungleichungen#77",
+     "T:gleichungen.ungleichungen#78",
+     "T:gleichungen.ungleichungen#79",
+     "T:gleichungen.ungleichungen#80",
+     "T:gleichungen.ungleichungen#81",
+     "T:gleichungen.ungleichungen#84",
+     "T:gleichungen.ungleichungen#86",
+     "T:gleichungen.ungleichungen#87",
+     "T:gleichungen.ungleichungen#89",
+     "T:gleichungen.ungleichungen#91",
+     "T:gleichungen.ungleichungen#92",
+     "T:gleichungen.ungleichungen#93",
+     "R:A4-02",
+     "R:A4-05",
+     "R:A4-B2",
+     "R:A4-B5",
+     "R:A4-V10",
+     "R:A4-V32"
+    ]
+   },
+   "erledigt": [],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 28
+  },
+  {
+   "thema": "funktionen.trig",
+   "etappe": "bogenmass",
+   "etappe_titel": "Gradmaß und Bogenmaß",
+   "klasse_lesung": null,
+   "rang_gruppe": "3 übrige Themen",
+   "quelle": "BB6 Blindlösung",
+   "fehlt": "Umrechnung Bogenmaß → Grad (die Karte zeigt nur Grad → Bogenmaß)",
+   "ort": "regel",
+   "neuer_wortlaut": "Zurück geht es umgekehrt: Grad = Bogenmaß · 180° : π.",
+   "vorlagen_erledigt": 0,
+   "aufgaben_erledigt": 0,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 0,
+   "im_bestand": {
+    "suchmuster": "[Ww]ie viel Grad|in Grad|Gradmaß",
+    "aufgaben": 22,
+    "schluessel": [
+     "T:funktionen.trig#0",
+     "T:funktionen.trig#1",
+     "T:funktionen.trig#3",
+     "T:funktionen.trig#4",
+     "T:funktionen.trig#5",
+     "T:funktionen.trig#6",
+     "T:funktionen.trig#7",
+     "T:funktionen.trig#11",
+     "T:funktionen.trig#13",
+     "T:funktionen.trig#17",
+     "T:funktionen.trig#21",
+     "T:funktionen.trig#23",
+     "T:funktionen.trig#34",
+     "T:funktionen.trig#35",
+     "T:funktionen.trig#36",
+     "T:funktionen.trig#37",
+     "T:funktionen.trig#38",
+     "T:funktionen.trig#39",
+     "T:funktionen.trig#40",
+     "T:funktionen.trig#41",
+     "T:funktionen.trig#42",
+     "T:funktionen.trig#43"
+    ]
+   },
+   "erledigt": [],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 29
+  },
+  {
+   "thema": "raum.pyramide_kegel_kugel",
+   "etappe": "kugel",
+   "etappe_titel": "Volumen und Oberfläche der Kugel",
+   "klasse_lesung": null,
+   "rang_gruppe": "3 übrige Themen",
+   "quelle": "BB6 README",
+   "fehlt": "womit gerechnet wird (π-Taste oder 3,14); in den BB6-Aufgaben steht es jetzt im Text",
+   "ort": "woerter",
+   "neuer_wortlaut": [
+    "π",
+    "die Kreiszahl. Rechne mit der π-Taste oder mit 3,14."
+   ],
+   "vorlagen_erledigt": 0,
+   "aufgaben_erledigt": 0,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 0,
+   "im_bestand": {
+    "suchmuster": "π",
+    "aufgaben": 19,
+    "schluessel": [
+     "T:raum.pyramide_kegel_kugel#167",
+     "T:raum.pyramide_kegel_kugel#168",
+     "T:raum.pyramide_kegel_kugel#169",
+     "T:raum.pyramide_kegel_kugel#173",
+     "T:raum.pyramide_kegel_kugel#174",
+     "T:raum.pyramide_kegel_kugel#176",
+     "T:raum.pyramide_kegel_kugel#178",
+     "T:raum.pyramide_kegel_kugel#179",
+     "T:raum.pyramide_kegel_kugel#180",
+     "T:raum.pyramide_kegel_kugel#181",
+     "T:raum.pyramide_kegel_kugel#184",
+     "T:raum.pyramide_kegel_kugel#186",
+     "T:raum.pyramide_kegel_kugel#187",
+     "T:raum.pyramide_kegel_kugel#188",
+     "T:raum.pyramide_kegel_kugel#190",
+     "T:raum.pyramide_kegel_kugel#193",
+     "R:K9B-V097",
+     "R:K9B-V098",
+     "R:K9B-V099"
+    ]
+   },
+   "erledigt": [],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 30
+  },
+  {
+   "thema": "raum.pyramide_kegel_kugel",
+   "etappe": "kegel_mantel",
+   "etappe_titel": "Mantel und Oberfläche des Kegels",
+   "klasse_lesung": null,
+   "rang_gruppe": "3 übrige Themen",
+   "quelle": "BB6 Blindlösung",
+   "fehlt": "Oberflächenformel des Kegels (steht nur im Merke)",
+   "ort": "regel",
+   "neuer_wortlaut": "Oberfläche: O = π · r² + π · r · s, also Boden plus Mantel.",
+   "vorlagen_erledigt": 0,
+   "aufgaben_erledigt": 0,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 0,
+   "im_bestand": {
+    "suchmuster": "Oberfläche",
+    "aufgaben": 9,
+    "schluessel": [
+     "T:raum.pyramide_kegel_kugel#125",
+     "T:raum.pyramide_kegel_kugel#127",
+     "T:raum.pyramide_kegel_kugel#143",
+     "T:raum.pyramide_kegel_kugel#144",
+     "T:raum.pyramide_kegel_kugel#145",
+     "T:raum.pyramide_kegel_kugel#149",
+     "T:raum.pyramide_kegel_kugel#156",
+     "T:raum.pyramide_kegel_kugel#159",
+     "R:K9B-V096"
+    ]
+   },
+   "erledigt": [],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 31
+  },
+  {
+   "thema": "trigo.rechtwinklig",
+   "etappe": "seite",
+   "etappe_titel": "Seitenlängen berechnen",
+   "klasse_lesung": null,
+   "rang_gruppe": "3 übrige Themen",
+   "quelle": "BB6 Blindlösung",
+   "fehlt": "Hypotenuse gesucht (die Karte übt nur „Kathete gesucht“)",
+   "ort": "schritte",
+   "neuer_wortlaut": "Ist die Hypotenuse gesucht, teilst du: c = a : sin α.",
+   "vorlagen_erledigt": 0,
+   "aufgaben_erledigt": 0,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 0,
+   "im_bestand": {
+    "suchmuster": ": (sin|cos)",
+    "aufgaben": 9,
+    "schluessel": [
+     "T:trigo.rechtwinklig#95",
+     "T:trigo.rechtwinklig#112",
+     "T:trigo.rechtwinklig#116",
+     "T:trigo.rechtwinklig#117",
+     "T:trigo.rechtwinklig#118",
+     "T:trigo.rechtwinklig#121",
+     "T:trigo.rechtwinklig#123",
+     "R:K9B-V052",
+     "R:R15-V185"
+    ]
+   },
+   "erledigt": [],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 32
+  },
+  {
+   "thema": "zahlen.schranken",
+   "etappe": "produkt",
+   "etappe_titel": "Schranken bei Produkten und Quotienten",
+   "klasse_lesung": null,
+   "rang_gruppe": "3 übrige Themen",
+   "quelle": "BB6 Blindlösung",
+   "fehlt": "kleinster Quotient (die Karte nennt nur den größten)",
+   "ort": "regel",
+   "neuer_wortlaut": "Kleinster Quotient: untere : obere.",
+   "vorlagen_erledigt": 0,
+   "aufgaben_erledigt": 0,
+   "vorlagen_teilweise": 0,
+   "aufgaben_teilweise": 0,
+   "aufgaben_betroffen": 0,
+   "im_bestand": {
+    "suchmuster": "mindestens",
+    "aufgaben": 3,
+    "schluessel": [
+     "T:zahlen.schranken#114",
+     "T:zahlen.schranken#126",
+     "T:zahlen.schranken#140"
+    ]
+   },
+   "erledigt": [],
+   "teilweise": [],
+   "einzeln": [],
+   "rang": 33
+  }
+ ],
+ "ueber_erklaerung_nicht_loesbar": [
+  {
+   "schluessel": "R:A1-V06",
+   "thema": "gleichungen.einfach",
+   "etappe": "ohne_loesung",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "b",
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Gerade, Koordinatensystem, Steigung – Stoff einer höheren Klasse: sperren oder ohne Geradenbild neu schreiben"
+  },
+  {
+   "schluessel": "T:groessen.proportional#173",
+   "thema": "groessen.proportional",
+   "etappe": "dreisatz",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "c",
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "schon gesperrt (BB5-42)"
+  },
+  {
+   "schluessel": "T:groessen.proportional#45",
+   "thema": "groessen.proportional",
+   "etappe": "vervielfachen",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 4,
+   "grund": "Zwischenmenge ist Stoff der Etappe „geschickt“; eine Ergänzung nähme sie vorweg: verschieben"
+  },
+  {
+   "schluessel": "T:groessen.proportional#57",
+   "thema": "groessen.proportional",
+   "etappe": "vervielfachen",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Zwischenmenge ist Stoff der Etappe „geschickt“: verschieben"
+  },
+  {
+   "schluessel": "R:R14-V136",
+   "thema": "groessen.proportional_teil2",
+   "etappe": "erkennen",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Schluss auf 1 Sekunde ist Stoff der Etappe „einheit“: verschieben"
+  },
+  {
+   "schluessel": "R:R14-V138",
+   "thema": "groessen.proportional_teil2",
+   "etappe": "erkennen",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "d",
+    "k"
+   ],
+   "aufgaben": 1,
+   "grund": "überladen (sechs Zahlen, zwei unnötig) und dreischrittig: kürzen"
+  },
+  {
+   "schluessel": "R:R14-V140",
+   "thema": "groessen.proportional_teil2",
+   "etappe": "vervielfachen",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Schluss auf die Einheit mit Zeitumrechnung (Etappe „einheit“): verschieben"
+  },
+  {
+   "schluessel": "R:R14-V087",
+   "thema": "messen.koerper_berechnung",
+   "etappe": "quader",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "Entscheidung Nutzer: in die Volumen-Etappe (messen.volumen) verschieben – dort neu einfügen, hier sperren; Formel nicht vorziehen"
+  },
+  {
+   "schluessel": "R:K6-V185",
+   "thema": "messen.koerper_berechnung",
+   "etappe": "quader",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "Entscheidung Nutzer: in die Volumen-Etappe (messen.volumen) verschieben – dort neu einfügen, hier sperren; Formel nicht vorziehen"
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#155",
+   "thema": "gleichungen.formeln",
+   "etappe": "einsetzen",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "Entscheidung Nutzer: Physikformel ρ = m : V in den Aufgabentext (nicht ins Wörterbuch der Mathe-Karte)"
+  },
+  {
+   "schluessel": "T:groessen.indirekt#268",
+   "thema": "groessen.indirekt",
+   "etappe": "sach",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "Entscheidung Nutzer: Zahnrad-Regel (Zähne · Umdrehungen gleich) in den Aufgabentext"
+  },
+  {
+   "schluessel": "T:groessen.indirekt#284",
+   "thema": "groessen.indirekt",
+   "etappe": "sach",
+   "klasse": 8,
+   "pool": "bonus",
+   "kategorie": [
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "Entscheidung Nutzer: Zahnrad-Regel (Zähne · Umdrehungen gleich) in den Aufgabentext"
+  },
+  {
+   "schluessel": "T:groessen.indirekt#261",
+   "thema": "groessen.indirekt",
+   "etappe": "sach",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "Entscheidung Nutzer: Hebelgesetz (Gewicht · Abstand gleich) in den Aufgabentext"
+  },
+  {
+   "schluessel": "R:K6-V198",
+   "thema": "messen.koerper_berechnung",
+   "etappe": "verstehen",
+   "klasse": 5,
+   "pool": "uebung",
+   "kategorie": [
+    "d"
+   ],
+   "aufgaben": 1,
+   "grund": "Foto ohne Zeilenumbrüche: Zeilen untereinander setzen"
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#13",
+   "thema": "funktionen.gebrochen",
+   "etappe": "definitionsmenge",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Gleichung lösen ist Stoff der Etappe Achsenpunkte: verschieben"
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#39",
+   "thema": "funktionen.gebrochen",
+   "etappe": "definitionsmenge",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "k"
+   ],
+   "aufgaben": 1,
+   "grund": "quadratischer Nenner (binomische Formel): in den Vorrat bonus"
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#63",
+   "thema": "gleichungen.formeln",
+   "etappe": "zwei_schritte",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "k"
+   ],
+   "aufgaben": 1,
+   "grund": "x auf beiden Seiten und Ausklammern: in den Vorrat bonus"
+  },
+  {
+   "schluessel": "T:gleichungen.lgs2#85",
+   "thema": "gleichungen.lgs2",
+   "etappe": "einsetzen",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Anzahl der Lösungen ist Stoff der Etappe Lösbarkeit: verschieben"
+  },
+  {
+   "schluessel": "T:gleichungen.lgs2#117",
+   "thema": "gleichungen.lgs2",
+   "etappe": "einsetzen",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Parameter und „keine Lösung“ (Etappe Lösbarkeit): verschieben"
+  },
+  {
+   "schluessel": "T:gleichungen.lgs2#174",
+   "thema": "gleichungen.lgs2",
+   "etappe": "gleichsetzen",
+   "klasse": 8,
+   "pool": "bonus",
+   "kategorie": [
+    "k",
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "Zeigerwinkel nur im Tipp, Toleranz lässt 16,3 zu: Angaben in den Text, Toleranz prüfen"
+  },
+  {
+   "schluessel": "T:gleichungen.lgs2#283",
+   "thema": "gleichungen.lgs2",
+   "etappe": "loesbarkeit",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "j",
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "System aus drei Gleichungen: sperren oder bonus"
+  },
+  {
+   "schluessel": "T:gleichungen.lgs2#36",
+   "thema": "gleichungen.lgs2",
+   "etappe": "pruefen",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Zählaufgabe über Zahlenpaare: bonus"
+  },
+  {
+   "schluessel": "T:gleichungen.lgs2#260",
+   "thema": "gleichungen.lgs2",
+   "etappe": "verfahren",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "dritte Gleichung mit Parameter: bonus"
+  },
+  {
+   "schluessel": "T:groessen.indirekt#161",
+   "thema": "groessen.indirekt",
+   "etappe": "dreisatz",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "beide Größen direkt proportional in der Etappe indirekt/Dreisatz: in die Etappe unterscheiden verschieben"
+  },
+  {
+   "schluessel": "T:groessen.indirekt#32",
+   "thema": "groessen.indirekt",
+   "etappe": "erkennen",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "i",
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "zwei richtige Optionen (falsch gewertet): neu schreiben"
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#60",
+   "thema": "messen.prisma_zylinder",
+   "etappe": "prisma_oberflaeche",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "d"
+   ],
+   "aufgaben": 1,
+   "grund": "überladen (Gewicht und Preis als Köder): streichen"
+  },
+  {
+   "schluessel": "R:K9B-V068",
+   "thema": "messen.kreisberechnung",
+   "etappe": "umfang",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "d"
+   ],
+   "aufgaben": 1,
+   "grund": "überladen (Weg A und B): Weg B kürzen"
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#167",
+   "thema": "stochastik.grundbegriffe",
+   "etappe": "gegenereignis",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "j",
+    "k"
+   ],
+   "aufgaben": 1,
+   "grund": "dreimal würfeln (mehrstufig) ist Stoff von „darstellen“: verschieben"
+  },
+  {
+   "schluessel": "R:K9A-V120",
+   "thema": "stochastik.grundbegriffe_teil2",
+   "etappe": "gegenereignis",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "g",
+    "j",
+    "k"
+   ],
+   "aufgaben": 1,
+   "grund": "(5/6)³ auf keiner Karte; in BB5 bewusst nicht aufgenommen: neu schreiben oder sperren"
+  },
+  {
+   "schluessel": "R:K9A-V113",
+   "thema": "stochastik.grundbegriffe_teil2",
+   "etappe": "laplace",
+   "klasse": 8,
+   "pool": "uebung",
+   "kategorie": [
+    "b",
+    "j"
+   ],
+   "aufgaben": 1,
+   "grund": "Additionssatz und Gegenereignis vor ihrer Etappe: in die Etappe Gegenereignis verschieben"
+  },
+  {
+   "schluessel": "X:8-schulfest:a",
+   "thema": "stochastik.grundbegriffe_teil2",
+   "etappe": "laplace",
+   "klasse": 8,
+   "pool": "expedition",
+   "kategorie": [
+    "e",
+    "b"
+   ],
+   "aufgaben": 1,
+   "grund": "Legende G/N unerklärt und Farben ohne Bezug: Legende im Text ergänzen"
+  },
+  {
+   "schluessel": null,
+   "quelle": "BB5 README",
+   "etappe": "messen.koerper_darstellung/netz",
+   "aufgaben": "#47, #49, #55, #58, #70; #51, #52, #74",
+   "grund": "Würfelnetz-Aufgaben in der Etappe „Netze von Prismen“: Die Regeln für Würfelnetze passen nicht in einen Satz und gehören nicht zum Lernziel der Etappe. Entscheidung Nutzer: alle acht sperren (eigene Etappe später); Vorratsnachweis an den Live-Zahlen (inhalte/plan/erklaerung-ergaenzungen/wuerfelnetze_lesen.sql)."
+  },
+  {
+   "schluessel": null,
+   "quelle": "BB6 Blindlösung",
+   "etappe": "raum.pyramide_kegel_kugel/kegel_mantel",
+   "aufgaben": "BB6-59 (#150)",
+   "grund": "r aus dem Umfang (u = 2πr) und Pythagoras: Transfer-Aufgabe; die Kegel-Karte würde mit einem zweiten Satz überladen. Bleibt Stufe-3-Aufgabe."
+  }
+ ],
+ "einzelkorrekturen_bei_ergaenzten_etappen": [
+  {
+   "schluessel": "T:messen.koerper_berechnung#63",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "h"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Tipp „Malnehmen aller drei Kanten ergibt das Volumen“: Volumen steht auf keiner Karte dieses Themas, und der Tipp verrät den Inhalt von Option 0 (Soll [0]).",
+   "grund": "Tipp verrät Option 0 und spricht vom Volumen (eigenes Thema): Tipp korrigieren",
+   "thema": "messen.koerper_berechnung",
+   "etappe": "oberflaeche"
+  },
+  {
+   "schluessel": "T:groessen.einheiten#94",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Option \"2,08 kg\" verlangt Kommaschreibweise von Massen (Etappe kommaschreibweise folgt erst); mit Lesart 2 kg 8 g ergäbe sich ein Gleichstand.",
+   "grund": "Option 2,08 kg verlangt die Kommaschreibweise (spätere Etappe): Option in diese Etappe verschieben bzw. ersetzen",
+   "thema": "groessen.einheiten",
+   "etappe": "masse"
+  },
+  {
+   "schluessel": "T:groessen.einheiten#106",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Rechnung mit \"2,75 kg\" und Umschreibung kg/g vor der Etappe Kommaschreibweise; Optionen 2,250 und 2,075 verlangen genau diese Regel.",
+   "grund": "Rechnen mit 2,75 kg verlangt die Kommaschreibweise (spätere Etappe): Aufgabe verschieben",
+   "thema": "groessen.einheiten",
+   "etappe": "masse"
+  },
+  {
+   "schluessel": "R:K6-V194",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Ein Block mit Aufbau, Weg A, Weg B und „Alles liegt auf einer Ebene“ (unklar, ob Tisch gemeint); Foto zeigt einen dichten Absatz. Soll 88 cm².",
+   "grund": "überladen: Weg A, Weg B und „Ebene“ in einem Absatz – kürzen",
+   "thema": "messen.koerper_berechnung",
+   "etappe": "zusammengesetzt"
+  },
+  {
+   "schluessel": "R:A1-V01",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Fünf Lücken ①–⑤ in einem Block mit mehr als vier Zahlenangaben und dem Satz \"Pro Schritt wächst der Wert um 4\"; lösbar, aber dicht.",
+   "grund": "überladen: fünf Lücken in einem Block – neu schreiben mit weniger Lücken",
+   "thema": "gleichungen.einfach",
+   "etappe": "probe"
+  },
+  {
+   "schluessel": "X:5-oase:b",
+   "pool": "expedition",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "d"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Koordinatenschreibweise \"(−3 | 2)\" mit negativer Zahl steht im Text, wird für die Antwort nicht gebraucht (8 cm gegeben); Bordkarte allein ohne Grafik.",
+   "grund": "überladen: Koordinaten (−3 | 2) im Text, für die Antwort nicht gebraucht – streichen oder Grafik beilegen",
+   "thema": "groessen.einheiten",
+   "etappe": "massstab"
+  },
+  {
+   "schluessel": "T:messen.prisma_zylinder#18",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "h"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "„h_D“ (Dreieckshöhe) steht nicht auf den Karten; Tipp „Erst die Dreiecksfläche, dann mal Körperhöhe“ gibt Option 2 fast wörtlich wieder. Soll Option 2.",
+   "grund": "drittes Zeichen h_D, und der Tipp nennt Option 2 fast wörtlich: Text und Tipp korrigieren",
+   "thema": "messen.prisma_zylinder",
+   "etappe": "prisma_volumen"
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#2",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i",
+    "b"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Option (3) „20 : 4 = 5 ist größer als 0,2“ zeigt den Fehler ebenfalls (richtig wäre 5) – Soll nennt nur (4). Kind mit richtigem Denken wählt (3) und bekommt „falsch“. „Probe“ erst in Etappe 3.",
+   "grund": "schon berichtigt (BB5-03)",
+   "thema": "gleichungen.formeln",
+   "etappe": "ein_schritt"
+  },
+  {
+   "schluessel": "T:gleichungen.formeln#7",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Formel mit 1/f, 1/g, 1/b als Umstellungsziel „1/b“; die Karte zeigt nur einfache Formeln. Soll (2).",
+   "grund": "1/b als Umstellungsziel geht über die Karte hinaus: in den Vorrat bonus",
+   "thema": "gleichungen.formeln",
+   "etappe": "ein_schritt"
+  },
+  {
+   "schluessel": "R:K9B-V079",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "„Kreissektor“ statt „Kreisausschnitt“ der Karte, nicht erklärt. Aufgabe ist nein_ersetzt (Nachfolger B:BB3-60 sagt Kreisausschnitt).",
+   "grund": "schon ersetzt (B:BB3-60 sagt Kreisausschnitt)",
+   "thema": "messen.kreisberechnung",
+   "etappe": "sektor"
+  },
+  {
+   "schluessel": "T:messen.kreisberechnung#165",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "b",
+    "f",
+    "g",
+    "i",
+    "j"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Mit π ≈ 3,14 gibt 3015 statt Soll 3017 (Toleranz 1): falsch. Zudem Tipp „Ausschnitt eines Kreisrings: Anteil·π·(R²−r²)“: Kreisring ist erst die Etappe danach, Tipp nennt den Ansatz.",
+   "grund": "schon berichtigt (BB5-30)",
+   "thema": "messen.kreisberechnung",
+   "etappe": "sektor"
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#38",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j",
+    "k"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Becher mit zwei Sorten, Reihenfolge egal (6 · 5 : 2): Halbieren der Paare wird in begriffe nicht behandelt, nur im Lösungsweg. Soll 15 stimmt.",
+   "grund": "Reihenfolge egal (Paare halbieren) – Stoff der Kombinatorik: in den Vorrat bonus oder sperren",
+   "thema": "stochastik.grundbegriffe",
+   "etappe": "begriffe"
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#60",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Etappe Asymptoten, verlangt aber f(x) = 2 zu lösen (4/(x − 1) = −1, Soll −3); diese Technik kommt erst in Etappe 3.",
+   "grund": "verlangt f(x) = 2 zu lösen (Stoff der Etappe Achsenpunkte): verschieben",
+   "thema": "funktionen.gebrochen",
+   "etappe": "asymptoten"
+  },
+  {
+   "schluessel": "T:funktionen.gebrochen#76",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "j"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Etappe Asymptoten fragt die Nullstelle (Soll 0); Wort und Verfahren stehen erst in Etappe Achsenpunkte (Karte folgt später).",
+   "grund": "fragt die Nullstelle (Stoff der Etappe Achsenpunkte): verschieben",
+   "thema": "funktionen.gebrochen",
+   "etappe": "asymptoten"
+  },
+  {
+   "schluessel": "R:K9B-V071",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Text mit r, π, Weg A, Weg B (r = 1 → 3,14 cm², Längenfaktor 10, „passender Flächenfaktor“): mehr als vier Angaben in einem Block. Soll 314 cm².",
+   "grund": "überladen (Weg A und B in einem Block): Weg B kürzen",
+   "thema": "messen.kreisberechnung",
+   "etappe": "flaeche"
+  },
+  {
+   "schluessel": "T:gleichungen.lgs2#52",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Genaues Rechnen mit Bruchantwort x = [ ]/[ ] in Etappe grafisch; Gleichsetzen kommt erst später. Soll 5/6 stimmt.",
+   "grund": "genaues Rechnen mit Bruch (Stoff von gleichsetzen): verschieben",
+   "thema": "gleichungen.lgs2",
+   "etappe": "grafisch"
+  },
+  {
+   "schluessel": "T:groessen.indirekt#195",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Etappe Graph, aber weder Graph noch Hyperbel vorkommend; Aufrunden auf ganze Reihen (Soll 10) steht in keiner Karte.",
+   "grund": "kein Graph, Aufrunden auf ganze Reihen: in die Etappe Sachaufgaben verschieben",
+   "thema": "groessen.indirekt",
+   "etappe": "graph"
+  },
+  {
+   "schluessel": "R:S3-V060",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Über 100 Wörter, zwei Wege, Auftrag „Zeichne auf kariertem Papier“ ist in der App nicht ausführbar. Soll 3 stimmt (a = 6, b = 3).",
+   "grund": "überladen (über 100 Wörter, Zeichenauftrag): neu schreiben",
+   "thema": "groessen.indirekt",
+   "etappe": "graph"
+  },
+  {
+   "schluessel": "T:groessen.indirekt#94",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "a",
+    "k"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Variable b steht nur im Tipp; die Lösung braucht 2b · b = 18, also b · b = 9 (Soll 3 cm). Quadratwurzel/solche Gleichung ist in keiner Karte des Themas.",
+   "grund": "braucht b · b = 9 (Wurzel, auf keiner Karte): Zahlen so wählen, dass es ohne Wurzel geht",
+   "thema": "groessen.indirekt",
+   "etappe": "produkt"
+  },
+  {
+   "schluessel": "T:groessen.indirekt#245",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "geschwister": [],
+   "aufgaben": 1,
+   "beleg": "Zuordnung x → 1/y als direkt proportional (Soll 3): Kehrwert-Abstraktion, die keine Karte des Themas vorbereitet.",
+   "grund": "Kehrwert x → 1/y: zu schwer für eine Übung, in den Vorrat bonus",
+   "thema": "groessen.indirekt",
+   "etappe": "unterscheiden"
+  }
+ ]
+}

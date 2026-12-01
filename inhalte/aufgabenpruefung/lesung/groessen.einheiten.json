@@ -1,0 +1,3268 @@
+{
+ "thema": "groessen.einheiten",
+ "klasse": 5,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 301,
+ "aufgaben_abgedeckt": 402,
+ "eintraege": [
+  {
+   "schluessel": "T:groessen.einheiten#0",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#1",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#2",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#3",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#4",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#5",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#6",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#7",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#8",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#9",
+   "geschwister": [
+    "T:groessen.einheiten#12"
+   ],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#10",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#11",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#13",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#14",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#15",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#16",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#17",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#18",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#19",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#20",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#21",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#22",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#23",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#24",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#25",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#26",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#27",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#28",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#29",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#30",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#31",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#32",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#33",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#34",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#35",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#36",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#37",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#38",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#39",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#40",
+   "geschwister": [
+    "T:groessen.einheiten#46"
+   ],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#41",
+   "geschwister": [
+    "T:groessen.einheiten#81"
+   ],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#42",
+   "geschwister": [
+    "T:groessen.einheiten#49",
+    "T:groessen.einheiten#56"
+   ],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#43",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"9 m 86 cm\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#44",
+   "geschwister": [
+    "T:groessen.einheiten#47",
+    "T:groessen.einheiten#59",
+    "T:groessen.einheiten#78"
+   ],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#45",
+   "geschwister": [
+    "T:groessen.einheiten#48"
+   ],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"21 cm 5 mm\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#50",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#51",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"6 dm 26 mm\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#52",
+   "geschwister": [
+    "T:groessen.einheiten#198"
+   ],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#53",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#54",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#55",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#57",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#58",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#60",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#61",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#62",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#63",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#64",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#65",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#66",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#67",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "\"es bleiben 1 m 10 cm\" kann den Rest der einen Hälfte (Soll 250 cm) oder den Rest des ganzen Bandes meinen (125 cm).",
+   "vorschlag": "neu schreiben: \"Von dieser Hälfte bleiben …\"",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#68",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#69",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#70",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#71",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#72",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#73",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#74",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#75",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#76",
+   "geschwister": [
+    "T:groessen.einheiten#79"
+   ],
+   "etappe": "laenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#77",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#80",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#82",
+   "geschwister": [
+    "T:groessen.einheiten#85",
+    "T:groessen.einheiten#88",
+    "T:groessen.einheiten#91",
+    "T:groessen.einheiten#96",
+    "T:groessen.einheiten#120"
+   ],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#83",
+   "geschwister": [
+    "T:groessen.einheiten#89"
+   ],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#84",
+   "geschwister": [
+    "T:groessen.einheiten#171",
+    "T:groessen.einheiten#181",
+    "T:groessen.einheiten#196"
+   ],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#86",
+   "geschwister": [
+    "T:groessen.einheiten#92",
+    "T:groessen.einheiten#95"
+   ],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#87",
+   "geschwister": [
+    "T:groessen.einheiten#93"
+   ],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"1 kg 69 g\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#90",
+   "geschwister": [
+    "T:groessen.einheiten#97",
+    "T:groessen.einheiten#99",
+    "T:groessen.einheiten#119",
+    "T:groessen.einheiten#121"
+   ],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "g"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp \"Einheitentafel\" passt nicht: Tafel der Karte enthält kein mg; mg nicht eingeführt.",
+   "vorschlag": "Hinweis korrigieren: \"1 g = 1 000 mg\"",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#94",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Option \"2,08 kg\" verlangt Kommaschreibweise von Massen (Etappe kommaschreibweise folgt erst); mit Lesart 2 kg 8 g ergäbe sich ein Gleichstand.",
+   "vorschlag": "Komma-Option in eine spätere Etappe verschieben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#98",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#100",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#101",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#102",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#103",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "mg steht auf keiner Karte (Tafel nur kg…1 g); Antwort 4,5 g ist eine Dezimalzahl vor der Etappe Kommaschreibweise.",
+   "vorschlag": "Erklärung ergänzen (mg) oder Zahlen so wählen, dass ganze Zahl herauskommt",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#104",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#105",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#106",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Rechnung mit \"2,75 kg\" und Umschreibung kg/g vor der Etappe Kommaschreibweise; Optionen 2,250 und 2,075 verlangen genau diese Regel.",
+   "vorschlag": "in Etappe kommaschreibweise/rechnen verschieben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#107",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#108",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#109",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#110",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#111",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#112",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#113",
+   "geschwister": [
+    "T:groessen.einheiten#116",
+    "T:groessen.einheiten#117"
+   ],
+   "etappe": "masse",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#114",
+   "geschwister": [
+    "T:groessen.einheiten#115",
+    "T:groessen.einheiten#118",
+    "T:groessen.einheiten#122"
+   ],
+   "etappe": "masse",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#123",
+   "geschwister": [
+    "T:groessen.einheiten#125",
+    "T:groessen.einheiten#131",
+    "T:groessen.einheiten#137"
+   ],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#124",
+   "geschwister": [
+    "T:groessen.einheiten#127",
+    "T:groessen.einheiten#139",
+    "T:groessen.einheiten#159"
+   ],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#126",
+   "geschwister": [
+    "T:groessen.einheiten#152",
+    "T:groessen.einheiten#153",
+    "T:groessen.einheiten#154",
+    "T:groessen.einheiten#155",
+    "T:groessen.einheiten#156",
+    "T:groessen.einheiten#157"
+   ],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#128",
+   "geschwister": [
+    "T:groessen.einheiten#132",
+    "T:groessen.einheiten#158"
+   ],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"3 min 10 s\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#129",
+   "geschwister": [
+    "T:groessen.einheiten#135"
+   ],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"8 h 45 min\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#130",
+   "geschwister": [
+    "T:groessen.einheiten#136"
+   ],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#133",
+   "geschwister": [
+    "T:groessen.einheiten#140",
+    "T:groessen.einheiten#142"
+   ],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#134",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#138",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#141",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"2 h 20 min\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#143",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#144",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#145",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#146",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#147",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#148",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#149",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#150",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#151",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#160",
+   "geschwister": [
+    "T:groessen.einheiten#161"
+   ],
+   "etappe": "zeit",
+   "pool": "sicherung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"2 h 58 min\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#162",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#163",
+   "geschwister": [
+    "T:groessen.einheiten#165"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#164",
+   "geschwister": [
+    "T:groessen.einheiten#166",
+    "T:groessen.einheiten#195",
+    "T:groessen.einheiten#201"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#167",
+   "geschwister": [
+    "T:groessen.einheiten#174"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#168",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"13 m 8 cm\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#169",
+   "geschwister": [
+    "T:groessen.einheiten#173",
+    "T:groessen.einheiten#179"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#170",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"3 km 3 m\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#172",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#175",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#176",
+   "geschwister": [
+    "T:groessen.einheiten#182"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"4 kg 2 g\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#177",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#178",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#180",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#183",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#184",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#185",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#186",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#187",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#188",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#189",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#190",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#191",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#192",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#193",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#194",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#197",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#199",
+   "geschwister": [
+    "T:groessen.einheiten#202"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#200",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#203",
+   "geschwister": [
+    "T:groessen.einheiten#205",
+    "T:groessen.einheiten#234",
+    "T:groessen.einheiten#239",
+    "T:groessen.einheiten#241"
+   ],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#204",
+   "geschwister": [
+    "T:groessen.einheiten#237",
+    "T:groessen.einheiten#242"
+   ],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#206",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#207",
+   "geschwister": [
+    "T:groessen.einheiten#210",
+    "T:groessen.einheiten#217"
+   ],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#208",
+   "geschwister": [
+    "T:groessen.einheiten#238",
+    "T:groessen.einheiten#243"
+   ],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#209",
+   "geschwister": [
+    "T:groessen.einheiten#212",
+    "T:groessen.einheiten#222"
+   ],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#211",
+   "geschwister": [
+    "T:groessen.einheiten#235",
+    "T:groessen.einheiten#240"
+   ],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#213",
+   "geschwister": [
+    "T:groessen.einheiten#218",
+    "T:groessen.einheiten#220"
+   ],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#214",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#215",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#216",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp \"Probiere dann 10, 11, 12 Flaschen\" nennt die richtige Lösung 11 unter drei Kandidaten.",
+   "vorschlag": "Hinweis korrigieren: Probieren ohne Zahlen anregen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#219",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#221",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#223",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#224",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#225",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#226",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#227",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#228",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#229",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#230",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#231",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#232",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#233",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#236",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#244",
+   "geschwister": [
+    "T:groessen.einheiten#246",
+    "T:groessen.einheiten#249",
+    "T:groessen.einheiten#251",
+    "T:groessen.einheiten#258",
+    "T:groessen.einheiten#260"
+   ],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#245",
+   "geschwister": [
+    "T:groessen.einheiten#255",
+    "T:groessen.einheiten#272",
+    "T:groessen.einheiten#277",
+    "T:groessen.einheiten#281"
+   ],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#247",
+   "geschwister": [
+    "T:groessen.einheiten#252",
+    "T:groessen.einheiten#274",
+    "T:groessen.einheiten#275",
+    "T:groessen.einheiten#280"
+   ],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#248",
+   "geschwister": [
+    "T:groessen.einheiten#256"
+   ],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#250",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#253",
+   "geschwister": [
+    "T:groessen.einheiten#261",
+    "T:groessen.einheiten#273",
+    "T:groessen.einheiten#276",
+    "T:groessen.einheiten#278",
+    "T:groessen.einheiten#279"
+   ],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#254",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#257",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#259",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#262",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "\"Grundriss\" ist auf keiner Karte eingeführt; \"Zeichne\" verlangt nichts, gefragt sind nur zwei Längen.",
+   "vorschlag": "Erklärung ergänzen: Grundriss = Bauplan von oben; \"Zeichne\" streichen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#263",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#264",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#265",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#266",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#267",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#268",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#269",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#270",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#271",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#282",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#283",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#284",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#285",
+   "geschwister": [
+    "T:groessen.einheiten#311",
+    "T:groessen.einheiten#314"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#286",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#287",
+   "geschwister": [
+    "T:groessen.einheiten#298",
+    "T:groessen.einheiten#315",
+    "T:groessen.einheiten#320"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#288",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#289",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#290",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#291",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#292",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#293",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#294",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#295",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#296",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#297",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#299",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#300",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#301",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#302",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#303",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#304",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#305",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#306",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#307",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#308",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i",
+    "f"
+   ],
+   "kritisch": true,
+   "beleg": "\"etwa pro Minute\"; Soll 83 mit Toleranz 1 (82–84). 2 500 m : 30 min ≈ 83; ein Kind mit gerundetem 80 oder 85 bekommt falsch.",
+   "vorschlag": "Toleranz auf etwa ±5 setzen oder \"ungefähr\" streichen und genau fragen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#309",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#310",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp \"Wie viele Tage haben 13 und wie viele 14 Jahre?\" nennt die Lösung 14 als Kandidaten.",
+   "vorschlag": "Hinweis korrigieren: ohne Jahreszahlen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#312",
+   "geschwister": [
+    "T:groessen.einheiten#318"
+   ],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#313",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#316",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#317",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:groessen.einheiten#319",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V185",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V186",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i",
+    "k"
+   ],
+   "kritisch": false,
+   "beleg": "Genau 75 cm − 60 cm = 15 cm; unter den Optionen steht nur 20 cm als Näherung (Soll). Tipp nennt \"Bruchteil mehr\" ohne Bezug.",
+   "vorschlag": "Option 15 cm statt 20 cm oder Frage als Größenordnung formulieren; Tipp neu",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V187",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V188",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V189",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V190",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V191",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V192",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V193",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V194",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V195",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V196",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V197",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V198",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V199",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V200",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-01",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-02",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-03",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-04",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-05",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-06",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-07",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-08",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-09",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-10",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-11",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-12",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-13",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-14",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-B1",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-B2",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-B3",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-B4",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-B5",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V01",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V02",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V03",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V04",
+   "geschwister": [],
+   "etappe": "rechnen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V05",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V06",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V07",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V08",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V09",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V10",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V11",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V12",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V13",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V14",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V15",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V16",
+   "geschwister": [],
+   "etappe": "schaetzen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:G1-V17",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-161",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-162",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-163",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-164",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-165",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-166",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-167",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-168",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-169",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-170",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-171",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-172",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-173",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-174",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-175",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-176",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-177",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-178",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-179",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-180",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-flug_toronto:a",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-flug_toronto:e",
+   "geschwister": [],
+   "etappe": "masse",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-kettennachricht:d",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "expedition",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (z. B. \"3 h 24 min\") ergibt in der App \"Das kann ich nicht lesen\" bzw. \"form\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-oase:b",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "expedition",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "d"
+   ],
+   "kritisch": false,
+   "beleg": "Koordinatenschreibweise \"(−3 | 2)\" mit negativer Zahl steht im Text, wird für die Antwort nicht gebraucht (8 cm gegeben); Bordkarte allein ohne Grafik.",
+   "vorschlag": "Koordinaten aus dem Text streichen oder Grafik beilegen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-roemerstrasse:b",
+   "geschwister": [],
+   "etappe": "laenge",
+   "pool": "expedition",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i",
+    "f"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld (km/m) nicht lesbar, bekannt T5_TERM. Zudem fehlt die Meilenzahl 144: steht nur in Teil a (CXLIV); allein gezeigt nicht lösbar.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-schatzsuche:e",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-uhrturm:b",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-wetterstation:d",
+   "geschwister": [],
+   "etappe": "zeit",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-radtour:a",
+   "geschwister": [],
+   "etappe": "massstab",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

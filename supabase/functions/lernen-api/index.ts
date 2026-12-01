@@ -90,8 +90,8 @@ const AKTIONEN: Record<string, string[]> = {
 
 // Zusatz für GET /hilfe bei Aktionen mit mehreren Aufrufformen (die Parameterliste allein kann „entweder – oder“ nicht ausdrücken)
 const HINWEISE: Record<string, string> = {
-  schule_ziel_setzen: 'Ohne ziel_id: neues Ziel (zieldatum und bedingungen [{schulart, klasse, prozent}] Pflicht; das bisherige wird abgelöst). Mit ziel_id: aktives Ziel ändern (nur angegebene Felder).',
-  schule_ziel_vorschau: 'Wie schule_ziel_setzen, dazu pausen [{von, bis}] nur für die Vorschau; schreibt nichts.',
+  schule_ziel_setzen: 'Ohne ziel_id: neues Ziel (zieldatum und bedingungen [{schulart, klasse, prozent}] Pflicht; das bisherige wird abgelöst). Mit ziel_id: aktives Ziel ändern (nur angegebene Felder); neu_zaehlen: true beginnt die Zählung (Tempo, Soll/Ist) heute neu – Standard beim Ändern: nein, beim neuen Ziel immer.',
+  schule_ziel_vorschau: 'Wie schule_ziel_setzen (auch neu_zaehlen), dazu pausen [{von, bis}] nur für die Vorschau; schreibt nichts. tempo_bisher nur als Information.',
   schule_fehler_abhaken: 'Markieren: lernender_id, versuch_ids. Zurückholen: lernender_id, zurueck = true, markierung_ids (ohne versuch_ids).',
   schule_advent_belegung_setzen: 'Ein Kind: lernender_id. Beide zugleich: lernender_ids [..]. tueren: [{nr, art, variante?, titel?, text?, sterne?, motiv?}]. nur_geschlossene = true überspringt offene Türchen.',
   schule_advent_gutschein_eltern: 'aktion: einloesen | zurueckholen (Gutschein, Tauschkarte) oder erledigt | noch_nicht (Krampus).',

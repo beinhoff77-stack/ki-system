@@ -12,6 +12,18 @@
    "regel": "id.geometrie.deckungsgleich",
    "weitere": [],
    "begruendung": "Spiegeln an einem Punkt ist eine Deckungsabbildung (Ergänzung N-G11 ordnet sie der Idee „Deckungsgleich“ zu), wie die übrigen Abbildungen des Themas."
+  },
+  "verketten": {
+   "regel": "id.geometrie.deckungsgleich",
+   "weitere": [],
+   "begruendung": "Verkettete Verschiebungen sind wieder eine Verschiebung (Deckungsabbildung), wie die übrigen Verschiebungs-Karten des Themas (verschiebung, gegenvektor)."
+  },
+  "mittelpunkt": {
+   "regel": "id.geometrie.abstand",
+   "weitere": [
+    "id.geometrie.deckungsgleich"
+   ],
+   "begruendung": "Der Mittelpunkt ist der Punkt der Strecke, der von beiden Endpunkten gleich weit entfernt ist; die Idee „Gleicher Abstand“ nennt dazu das Fehlbild „halbe Länge statt Mitte“. Berechnet wird mit Vektoren der Verschiebung."
   }
  },
  "bruch.brueche": {

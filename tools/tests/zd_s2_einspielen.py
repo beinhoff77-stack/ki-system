@@ -52,10 +52,16 @@ def zra_neu():
     b = Z1.ZRA_BODY
     b = rep(b, "  v_geschafft_am date; v_jemals boolean",
             "  v_geschafft_am date; v_start date; v_seit_lt int; v_seit_land int; v_seit_frei int; v_start_offen int; v_ges_frei int; v_verg_frei int; v_soll int;\n"
+            "  v_basis_tag date;\n"
             "  v_jemals boolean")
     b = rep(b, "  v_heute := (p_zeit at time zone v_tz)::date;\n",
             "  v_heute := (p_zeit at time zone v_tz)::date;\n"
-            "  v_start := least(coalesce(z.start_tag, v_heute), v_heute);   -- ZD-S2: Tempo zählt erst ab dem Starttag\n")
+            "  v_start := coalesce(z.start_tag, v_heute);   -- ZD-S2: Tempo zählt erst ab dem gespeicherten Starttag (nie zurückdatiert; liegt er nach heute, ist die Zeit seit Start leer)\n")
+    b = rep(b, "  -- Flüge je Bedingung",
+            "  -- ZD-S2: Startphase über die GESAMTE Zeit seit dem Start (nicht über das rollende Fenster); am Starttag selbst immer\n"
+            "  select count(*) into v_seit_lt from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik' and d.datum between v_start and v_heute;\n"
+            "  v_seit_frei := schule.ziel_freie_tage(v_start, v_heute, v_pm);\n"
+            "  -- Flüge je Bedingung")
     b = rep(b, "      v_tl := array(select d.datum from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik' and d.datum <= v_heute\n"
                "                     order by d.datum desc limit z.tempo_lerntage);",
             "      v_tl := array(select d.datum from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik' and d.datum <= v_heute\n"
@@ -64,28 +70,30 @@ def zra_neu():
     b = rep(b, "      v_von := v_heute - 7 * z.tempo_wochen + 1;",
             "      v_von := greatest(v_heute - 7 * z.tempo_wochen + 1, v_start);   -- ZD-S2: Fenster beginnt frühestens am Starttag")
     b = rep(b, "    elsif not v_jemals then v_grund := 'noch_kein_lerntag';\n    elsif v_n_tage < z.mindest_lerntage then v_grund := 'zu_wenig_lerntage';",
-            "    elsif v_n_tage < z.mindest_lerntage\n"
-            f"       or (v_art = 'woche' and v_tage_ohne_pause < {MINDEST_SPANNE_WOCHE}) then v_grund := 'seit_start_zu_wenig';   -- ZD-S2: noch zu wenig Grundlage seit dem Start")
+            "    elsif v_heute <= v_start or v_seit_lt < z.mindest_lerntage\n"
+            f"       or (v_art = 'woche' and v_seit_frei < {MINDEST_SPANNE_WOCHE}) then v_grund := 'seit_start_zu_wenig';   -- ZD-S2: Startphase (gesamte Zeit seit Start)\n"
+            "    elsif v_n_land = 0 and exists (select 1 from schule.karte_stand k where k.lernender_id = p_l and k.sitzt and k.gesetzt_am is null and k.landung_art is not null\n"
+            "                      and (k.landung->>'am')::timestamptz = k.sitzt_am and (k.sitzt_am at time zone v_tz)::date between v_start and v_heute)\n"
+            "      then v_grund := 'keine_landung_im_fenster';   -- ZD-S2: seit Start gelandet, im aktuellen Fenster nicht: kein Tempo, keine Prognose")
     b = rep(b, "                   when v_grund in ('keine_lerntage_mehr', 'zu_wenig_lerntage', 'keine_landung') then 'hinterher'",
             "                   when v_grund = 'seit_start_zu_wenig' then 'gestartet'                    -- ZD-S2: neutral, keine Prognose\n"
-            "                   when v_grund in ('keine_lerntage_mehr', 'keine_landung') then 'hinterher'")
+            "                   when v_grund in ('keine_lerntage_mehr', 'keine_landung', 'keine_landung_im_fenster') then 'hinterher'")
     b = rep(b, "  v_k := v_p->z.tempo_art;\n",
             "  v_k := v_p->z.tempo_art;\n"
             "  -- ZD-S2: seit dem Start und Soll-Ist (gleichmäßiges Tempo über die Tage ohne Pause vom Start bis zum Zieldatum)\n"
-            "  select count(*) into v_seit_lt from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik' and d.datum between v_start and v_heute;\n"
             "  select count(*) into v_seit_land from schule.karte_stand k\n"
             "   where k.lernender_id = p_l and k.sitzt and k.gesetzt_am is null and k.landung_art is not null\n"
             "     and (k.landung->>'am') is not null and (k.landung->>'am')::timestamptz = k.sitzt_am\n"
             "     and (k.sitzt_am at time zone v_tz)::date between v_start and v_heute;\n"
-            "  v_seit_frei := schule.ziel_freie_tage(v_start, v_heute, v_pm);\n"
             "  v_start_offen := coalesce(z.start_offen, v_offen);\n"
-            "  v_ges_frei := schule.ziel_freie_tage(v_start, z.zieldatum, v_pm);\n"
-            "  v_verg_frei := schule.ziel_freie_tage(v_start, least(v_heute - 1, z.zieldatum), v_pm);\n"
+            "  v_basis_tag := case when z.start_offen is null then v_heute else coalesce(z.start_offen_am, v_start) end;   -- Soll/Ist ab dem Tag, an dem start_offen festgehalten wurde\n"
+            "  v_ges_frei := schule.ziel_freie_tage(v_basis_tag, z.zieldatum, v_pm);\n"
+            "  v_verg_frei := schule.ziel_freie_tage(v_basis_tag, least(v_heute - 1, z.zieldatum), v_pm);\n"
             "  v_soll := case when v_ges_frei > 0 then least(v_start_offen, round(v_start_offen::numeric * v_verg_frei / v_ges_frei)::int) end;\n")
     b = rep(b, "    'ziel_id', z.id, 'titel', z.titel, 'status', v_status,",
             "    'ziel_id', z.id, 'titel', z.titel, 'status', v_status, 'start_tag', v_start,\n"
             "    'seit_start', jsonb_build_object('lerntage', v_seit_lt, 'landungen', v_seit_land, 'tage_ohne_pause', v_seit_frei),\n"
-            "    'soll_ist', jsonb_build_object('start_offen', v_start_offen, 'soll_bis_heute', v_soll, 'ist_bis_heute', v_start_offen - v_offen,\n"
+            "    'soll_ist', jsonb_build_object('basis_tag', v_basis_tag, 'start_offen', v_start_offen, 'soll_bis_heute', v_soll, 'ist_bis_heute', v_start_offen - v_offen,\n"
             "                                   'differenz', case when v_soll is not null then (v_start_offen - v_offen) - v_soll end,\n"
             "                                   'tage_ohne_pause_gesamt', v_ges_frei, 'tage_ohne_pause_vergangen', v_verg_frei),")
     b = rep(b, Z1.sq(Z1.REGEL), Z1.sq(Z1.REGEL + REGEL2))
@@ -96,7 +104,7 @@ def zp_neu():
     b = Z1.ZP_BODY
     return rep(b, "  if z.status = 'aktiv' and r->>'status' = 'erreicht' then",
                "  if z.start_offen is null then   -- ZD-S2: offene Etappen beim Start festhalten (erste Pflege nach Setzen/Neubeginn)\n"
-               "    update schule.ziel set start_offen = (r->'soll_ist'->>'start_offen')::int where id = z.id;\n"
+               "    update schule.ziel set start_offen = (r->'soll_ist'->>'start_offen')::int, start_offen_am = (r->>'stand_tag')::date where id = z.id;\n"
                "  end if;\n"
                "  if z.status = 'aktiv' and r->>'status' = 'erreicht' then")
 
@@ -115,7 +123,9 @@ def zs_neu():
     b = rep(b, "      tempo_lerntage = z.tempo_lerntage, tempo_wochen = z.tempo_wochen, mindest_lerntage = z.mindest_lerntage, schwelle_tage = z.schwelle_tage,\n"
                "      geaendert_am = v_zeit, geaendert_von = v_wer",
             "      tempo_lerntage = z.tempo_lerntage, tempo_wochen = z.tempo_wochen, mindest_lerntage = z.mindest_lerntage, schwelle_tage = z.schwelle_tage,\n"
-            "      start_tag = case when v_neu then v_heute else start_tag end, start_offen = case when v_neu then null else start_offen end,   -- ZD-S2\n"
+            "      start_tag = case when v_neu then v_heute else start_tag end,   -- ZD-S2\n"
+            "      start_offen = case when v_neu or bedingungen is distinct from z.bedingungen then null else start_offen end,       -- Soll/Ist-Basis neu bei Neubeginn oder anderem Umfang\n"
+            "      start_offen_am = case when v_neu or bedingungen is distinct from z.bedingungen then null else start_offen_am end,\n"
             "      geaendert_am = v_zeit, geaendert_von = v_wer")
     b = rep(b, "mindest_lerntage, schwelle_tage, wer, am)\n    values (v_l, z.titel, z.zieldatum, z.bedingungen, z.lerntage_woche, z.tempo_art, z.tempo_lerntage, z.tempo_wochen, z.mindest_lerntage, z.schwelle_tage, v_wer, v_zeit)",
             "mindest_lerntage, schwelle_tage, wer, am, start_tag)\n    values (v_l, z.titel, z.zieldatum, z.bedingungen, z.lerntage_woche, z.tempo_art, z.tempo_lerntage, z.tempo_wochen, z.mindest_lerntage, z.schwelle_tage, v_wer, v_zeit, v_heute)")
@@ -128,7 +138,8 @@ def zv_neu():
     b = rep(b, "v_heute date; v_zone text;\n", "v_heute date; v_zone text; v_neu boolean; zb schule.ziel;\n")
     b = rep(b, "  z := schule.ziel_eingabe(v_l, p_daten, v_basis, v_heute);\n  z.id := v_id;\n",
             "  z := schule.ziel_eingabe(v_l, p_daten, v_basis, v_heute);\n" + NEU_ZAEHLEN[1:] + "\n"
-            "  if v_neu then z.start_tag := v_heute; z.start_offen := null; end if;   -- wie Setzen: Zählung beginnt heute\n"
+            "  if v_neu then z.start_tag := v_heute; end if;   -- wie Setzen: Zählung beginnt heute\n"
+            "  if v_neu or z.bedingungen is distinct from v_alt.bedingungen then z.start_offen := null; z.start_offen_am := null; end if;   -- wie Setzen: Soll/Ist-Basis\n"
             "  z.id := v_id;\n"
             "  zb := z; zb.start_tag := date '1900-01-01';   -- nur Information für den Leiter: bisheriges Tempo ohne Starttag (geht in nichts ein)\n")
     b = rep(b, "  return jsonb_build_object('ok', true, 'vorschau', true, 'heute', v_heute, 'spaetestes_zieldatum', (v_heute + interval '5 years')::date,\n",
@@ -141,7 +152,7 @@ def zv_neu():
 
 def zl_neu():
     return rep(Z1.ZL_BODY, "'bedingungen', z.bedingungen, 'erreicht_am', z.erreicht_am,",
-               "'bedingungen', z.bedingungen, 'start_tag', z.start_tag, 'start_offen', z.start_offen, 'erreicht_am', z.erreicht_am,")
+               "'bedingungen', z.bedingungen, 'start_tag', z.start_tag, 'start_offen', z.start_offen, 'start_offen_am', z.start_offen_am, 'erreicht_am', z.erreicht_am,")
 
 
 ALT = {f: Z1.KOERPER[f] for f in GEAENDERT}
@@ -169,11 +180,12 @@ SELBST = r"""
     if r.start_tag is null or v_a is null or v_a->>'start_tag' is null or v_a->'seit_start' is null or v_a->'soll_ist' is null
        or (v_a->>'start_tag')::date <> r.start_tag then
       raise exception 'ZD-S2 ABBRUCH – nichts geändert: Ziel %: Starttag/Felder fehlen', r.id; end if;
-    if v_a->>'lage' = 'hinterher' and coalesce(v_a->>'grund', '') not in ('keine_lerntage_mehr', 'keine_landung', '')
+    if v_a->>'lage' = 'hinterher' and coalesce(v_a->>'grund', '') not in ('keine_lerntage_mehr', 'keine_landung', 'keine_landung_im_fenster', '')
        or (v_a->>'grund' = 'seit_start_zu_wenig') <> (v_a->>'lage' = 'gestartet') then
       raise exception 'ZD-S2 ABBRUCH – nichts geändert: Ziel %: Lage % / Grund % unstimmig', r.id, v_a->>'lage', v_a->>'grund'; end if;
-    if (v_a->'tempo'->>'von')::date < r.start_tag then
-      raise exception 'ZD-S2 ABBRUCH – nichts geändert: Ziel %: Tempo-Fenster beginnt vor dem Starttag', r.id; end if;
+    if (v_a->'tempo'->>'von')::date < r.start_tag
+       or (schule.kind_heute(r.lernender_id) <= r.start_tag and v_a->>'lage' not in ('gestartet', 'geschafft') and v_a->>'grund' is distinct from 'keine_lerntage_mehr') then
+      raise exception 'ZD-S2 ABBRUCH – nichts geändert: Ziel %: Tempo-Fenster vor dem Starttag oder am Starttag nicht neutral', r.id; end if;
     n_z := n_z + 1;
   end loop;
 """
@@ -223,7 +235,10 @@ $zdx$;""" for f in GEAENDERT)
 --   {ZL}: Verlauf mit start_tag, start_offen.
 -- Geändert (prosrc-md5 alt -> neu; neu -> nichts; sonst Abbruch):
 """ + '\n'.join(f"--   {f}  {st[f][0]} -> {st[f][1]}" for f in GEAENDERT) + f"""
--- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s. Danach: alle aktuellen Ziele gepflegt.
+-- Startphase (Gegenprüfung 1337): am Starttag immer neutral; sonst über die GESAMTE Zeit seit dem Start geprüft (nicht im rollenden Fenster);
+--   der gespeicherte Starttag wird nie zurückdatiert. Soll/Ist ab start_offen_am (Tag des Festhaltens; neu bei Neubeginn oder anderen Bedingungen).
+-- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s. Beim Einspielen: alle aktuellen Ziele gepflegt
+-- (beim Zweitlauf nicht).
 do $zd2$
 declare
 {dekl}
@@ -233,9 +248,9 @@ begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   if to_regclass('schule.ziel') is null or to_regclass('schule.ziel_cache') is null then fehler := fehler || text 'ZD-S1 fehlt (schule.ziel / ziel_cache)'; end if;
 {zust}
-  z_sp := case (select count(*) from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'ziel' and c.column_name in ('start_tag', 'start_offen'))
-            when 0 then 'alt' when 2 then 'neu' else 'sonst' end;
-  if z_sp = 'sonst' then fehler := fehler || text 'nur eine der Spalten schule.ziel.start_tag / start_offen vorhanden'; end if;
+  z_sp := case (select count(*) from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'ziel' and c.column_name in ('start_tag', 'start_offen', 'start_offen_am'))
+            when 0 then 'alt' when 3 then 'neu' else 'sonst' end;
+  if z_sp = 'sonst' then fehler := fehler || text 'nur ein Teil der Spalten schule.ziel.start_tag / start_offen / start_offen_am vorhanden'; end if;
   if cardinality(fehler) = 0 then
     n_neu := (select count(*) from unnest(z_f || z_sp) x where x = 'neu');
     n_alt := (select count(*) from unnest(z_f || z_sp) x where x = 'alt');
@@ -247,21 +262,24 @@ begin
   if n_alt = 0 then
     v_kurz := 'schon eingespielt, nichts geändert';
   else
-    execute 'alter table schule.ziel add column start_tag date, add column start_offen integer';
+    execute 'alter table schule.ziel add column start_tag date, add column start_offen integer, add column start_offen_am date';
     execute $zdx$update schule.ziel z set start_tag = (z.am at time zone coalesce(l.zeitzone, 'UTC'))::date
                    from schule.lernender l where l.id = z.lernender_id$zdx$;
     execute 'alter table schule.ziel alter column start_tag set not null';
     execute $zdx$comment on column schule.ziel.start_tag is 'ZD-S2: Tag des Setzens bzw. des ausdrücklichen Neubeginns (Zone des Kindes) – das Tempo zählt erst ab hier'$zdx$;
-    execute $zdx$comment on column schule.ziel.start_offen is 'ZD-S2: offene Etappen beim Start (erste Pflege) – Grundlage für soll_ist'$zdx$;
+    execute $zdx$comment on column schule.ziel.start_offen is 'ZD-S2: offene Etappen beim Festhalten (erste Pflege nach Setzen, Neubeginn oder geänderten Bedingungen) – Grundlage für soll_ist'$zdx$;
+    execute $zdx$comment on column schule.ziel.start_offen_am is 'ZD-S2: Tag, an dem start_offen festgehalten wurde – ab hier läuft das Soll von soll_ist'$zdx$;
 {ersetzen}
     v_kurz := 'eingespielt';
   end if;
   if {nachher} then
     raise exception 'ZD-S2 ABBRUCH – nichts geändert: Änderung nicht vollständig angekommen'; end if;
-  -- alle aktuellen Ziele pflegen: der gepflegte Stand folgt sofort der neuen Regel
-  for r in select z.lernender_id from schule.ziel z where z.status <> 'abgeloest' order by z.lernender_id loop
-    perform schule.ziel_pflegen(r.lernender_id);
-  end loop;
+  -- nur beim Einspielen: alle aktuellen Ziele pflegen (der gepflegte Stand folgt sofort der neuen Regel); beim Zweitlauf nichts schreiben
+  if n_alt > 0 then
+    for r in select z.lernender_id from schule.ziel z where z.status <> 'abgeloest' order by z.lernender_id loop
+      perform schule.ziel_pflegen(r.lernender_id);
+    end loop;
+  end if;
   v_nachher := {ZUSAMMENFASSUNG};
 {SELBST}"""
     if probe:
@@ -269,20 +287,20 @@ begin
         s += ("  raise exception 'ZD-S2 PROBELAUF bestanden – {Änderung: %, Ziele geprüft: %, vorher: %, nachher: %}%  ALLES zurückgerollt (nichts eingespielt)', "
               "case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_z, v_vorher, v_nachher, v_kurz;\n")
     else:
-        s += ("  if n_alt = 0 then raise notice 'ZD-S2 schon eingespielt, nichts geändert (% Ziele gepflegt)', n_z;\n"
+        s += ("  if n_alt = 0 then raise notice 'ZD-S2 schon eingespielt, nichts geändert (Funktionen und Spalten unverändert, keine Ziele neu gepflegt; % Ziele geprüft)', n_z;\n"
               "  else raise notice 'ZD-S2 eingespielt – % Ziele gepflegt; vorher: %; nachher: %', n_z, v_vorher, v_nachher; end if;\n")
     s += 'end $zd2$;\n'
     return s
 
 
 MD5_LESEN = """-- ZD-S2: Stand live gegenlesen (reine SELECT-Abfrage, ändert nichts). Erzeugt von tools/tests/zd_s2_einspielen.py.
--- Vor dem Einspielen erwartet (ZD-S1 Fassung 7): siehe Kopf von zd_s2_einspielen.sql („alt“); start_tag/start_offen: keine Zeile.
+-- Vor dem Einspielen erwartet (ZD-S1 Fassung 7): siehe Kopf von zd_s2_einspielen.sql („alt“); start_tag/start_offen/start_offen_am: keine Zeile.
 select 'funktion' as art, p.oid::regprocedure::text as name, md5(p.prosrc) as md5
   from pg_proc p
  where p.oid in (""" + ', '.join(f"to_regprocedure({sq(f)})" for f in GEAENDERT) + """)
 union all
 select 'spalte', c.column_name, c.data_type from information_schema.columns c
- where c.table_schema = 'schule' and c.table_name = 'ziel' and c.column_name in ('start_tag', 'start_offen')
+ where c.table_schema = 'schule' and c.table_name = 'ziel' and c.column_name in ('start_tag', 'start_offen', 'start_offen_am')
  order by 1, 2;
 """
 

@@ -1385,3 +1385,9 @@ if __name__ == '__main__':
     from _nt_2211 import nt_anhaengen
     nt_anhaengen('geometrie.konstruktion')
 # ---- NT ENDE ----
+
+# ---- LUECKEN-KL7-RS (02.12., Auftrag schreiber-kl7-luecken, siehe _luecken_kl7_rs.py): zuletzt, setzt neue Karten ein und hängt Aufgaben an ----
+if __name__ == '__main__':
+    from _luecken_kl7_rs import anhaengen as _rs_anhaengen
+    _rs_anhaengen('geometrie.konstruktion')
+# ---- LUECKEN-KL7-RS ENDE ----

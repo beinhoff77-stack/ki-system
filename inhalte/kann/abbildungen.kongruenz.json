@@ -13,6 +13,8 @@
   "vierecke_ordnen": "symmetrische Vierecke wie Raute, Drachen und Trapez genau benennen und einordnen",
   "eigenschaften": "sagen, was bei Abbildungen gleich bleibt und welche Abbildung den Umlaufsinn umdreht",
   "vektor_koordinaten": "aus zwei Punkten den Vektor berechnen, Punkte verschieben und die vierte Ecke eines Parallelogramms bestimmen",
-  "vektor_drehen": "Vektoren und Punkte um 90°, −90° und 180° drehen und die neuen Koordinaten berechnen"
+  "vektor_drehen": "Vektoren und Punkte um 90°, −90° und 180° drehen und die neuen Koordinaten berechnen",
+  "verketten": "zwei oder mehr Verschiebungen zu einer einzigen zusammenfassen und den fehlenden Vektor einer Pfeilkette berechnen",
+  "mittelpunkt": "den Mittelpunkt einer Strecke aus den Koordinaten der Endpunkte berechnen und aus Mittelpunkt und einem Endpunkt den anderen Endpunkt finden"
  }
 }

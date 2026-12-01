@@ -2,7 +2,7 @@
  "stand": "2026-12-02",
  "paket": "bestand-berichtigung-5",
  "hinweis": "VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-3/vorschlag.json; ersetzt.live = Gegenprobe (Einheit, Stufe, Vorrat, Antworttyp, Teilfähigkeit aus dem Bestand; id = Kennnummer, vom Projektleiter mit kennnummern_lesen.sql an der echten Datenbank gelesen und in kennnummern.json eingetragen, bis dahin null). Die Kennungen BB5-* sind Platzhalter; die endgültigen vergibt tools/bestand_berichtigung5_sql.py (abbildung.json, erst mit eingetragenen Kennnummern). pool_alt = pool_neu je Paar.",
- "anzahl": 41,
+ "anzahl": 38,
  "aufgaben": [
   {
    "kennung": "BB5-01",
@@ -35,8 +35,8 @@
      "teilfaehigkeit": "achsenpunkte"
     }
    },
-   "grund": "Soll 161 stimmt (bei 160 Heften ist der Gewinn genau 0), aber Frage und Tipp sagen nicht, dass „Gewinn“ größer als 0 heißt; der Tipp führt auf 160.",
-   "aenderung": "Frage: „…, also g(x) größer als 0 ist?“; Tipp: Nullstelle und dann „größer als 0“; Lösungsweg erklärt 160 → 161.",
+   "grund": "Text fragte nach „Gewinn“ (Soll 161), der Tipp nach „genau 0“; die Etappe achsenpunkte übt die Nullstelle, eine Ungleichung kommt in der Erklärung nicht vor (Blindlösung: 160 ist eine zweite, naheliegende Antwort).",
+   "aenderung": "Zweite Fassung: Frage nach der Heftzahl, bei der der Gewinn genau 0 ist (Nullstelle, Soll 160); Tipp und Lösungsweg dazu.",
    "thema": "funktionen.gebrochen",
    "lernkarte": "achsenpunkte",
    "stufe": 3,
@@ -50,31 +50,36 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": 160,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Nullstelle genommen: bei 160 Heften ist der Gewinn genau 0, noch nicht größer",
-     "c": "240 / 1.5"
-    },
-    {
      "antwort": 360,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "mal statt geteilt: 240 · 1,5",
      "c": "240 * 1.5"
+    },
+    {
+     "antwort": 0.00625,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "umgekehrt geteilt: 1,5 : 240",
+     "c": "1.5 / 240"
+    },
+    {
+     "antwort": 161,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die erste Heftzahl mit Gewinn genommen statt der Nullstelle",
+     "c": "161"
     }
    ],
    "nachrechnung": [
     [
      "1.5 - 240 / 160",
      0
-    ],
-    [
-     "240 / 1.5 + 1",
-     161
     ]
    ],
-   "weg": [],
+   "weg": [
+    "ab wie vielen"
+   ],
    "aufgabe": {
     "l": "achsenpunkte",
     "t": "achsenpunkte",
@@ -83,15 +88,16 @@
     "g": "pruefung",
     "y": "zahl",
     "f": {
-     "text": "Eine Schülerzeitung mit 24 Seiten macht pro Heft den Gewinn g(x) = 1,5 − 240/x Euro (x verkaufte Hefte). Ab wie vielen verkauften Heften macht sie Gewinn, also ist g(x) größer als 0?"
+     "text": "Eine Schülerzeitung mit 24 Seiten macht pro Heft den Gewinn g(x) = 1,5 − 240/x Euro (x verkaufte Hefte). Bei wie vielen verkauften Heften ist der Gewinn genau 0?"
     },
     "o": {
-     "wert": 161
+     "wert": 160
     },
-    "c": "240 / 1.5 + 1",
-    "w": "Gegeben: g(x) > 0; die Seitenzahl spielt keine Rolle. Gesucht: kleinste Heftzahl mit Gewinn. Ansatz: Nullstelle, dann die nächste ganze Zahl. Rechnung: 1,5 − 240/x = 0 ⇒ x = 240 : 1,5 = 160. Bei 160 Heften ist der Gewinn genau 0, bei 161 Heften größer als 0. Antwort: Ab 161 Heften.",
-    "h": "Bei der Nullstelle ist der Gewinn genau 0. Ab welcher Heftzahl ist er größer als 0?"
-   }
+    "c": "240 / 1.5",
+    "w": "Gegeben: g(x) = 1,5 − 240/x; die Seitenzahl spielt keine Rolle. Gesucht: x mit g(x) = 0. Ansatz: Nullstelle. Rechnung: 1,5 − 240/x = 0 ⇒ 240/x = 1,5 ⇒ x = 240 : 1,5 = 160. Antwort: Bei 160 Heften ist der Gewinn genau 0.",
+    "h": "Wo hat g eine Nullstelle?"
+   },
+   "loesung_geaendert": "Neue Frage (Nullstelle statt „Gewinn“): Soll 160."
   },
   {
    "kennung": "BB5-02",
@@ -228,8 +234,8 @@
      "teilfaehigkeit": "ein_schritt"
     }
    },
-   "grund": "Option „20 : 4 = 5 ist größer als 0,2“ zeigt den Fehler ebenfalls (richtig ist 5) – zwei richtige Optionen.",
-   "aenderung": "Diese Option wie in den Schwesteraufgaben mit falschem Schluss: „20 : 4 = 5 ist größer, also passt es“.",
+   "grund": "Option „20 : 4 = 5 ist größer als 0,2“ zeigt den Fehler ebenfalls (richtig ist 5) – zwei richtige Optionen. Blindlösung der ersten Fassung: „Die Einheit cm stimmt nicht“ ist ebenfalls vertretbar (a : A hat die Einheit 1/cm), und die richtige Option war die einzige mit Rechnung.",
+   "aenderung": "Optionen: zwei Rechnungen mit falschem Schluss („…, also passt es“) wie in den Schwesteraufgaben, ein Größenvergleich, die richtige Probe; keine Einheiten-Option mehr.",
    "thema": "gleichungen.formeln",
    "lernkarte": "ein_schritt",
    "stufe": 3,
@@ -243,17 +249,17 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "0,2 ist kleiner als 4",
+     "antwort": "0,2 ist kleiner als 4, also ist b falsch",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "zwei Zahlen verglichen, statt das Ergebnis in die Formel einzusetzen",
+     "beschreibung": "zwei Zahlen verglichen, statt das Ergebnis in die Formel einzusetzen; b darf kleiner als a sein",
      "index": 0
     },
     {
-     "antwort": "Die Einheit cm stimmt nicht",
+     "antwort": "0,2 · 20 = 4, also passt es",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Einheit geprüft; cm ist für eine Seitenlänge richtig",
+     "beschreibung": "die Probe mit der falschen Formel gemacht (b · A statt a · b)",
      "index": 1
     },
     {
@@ -287,8 +293,8 @@
      "text": "Ein Rechteck hat A = 20 cm² und a = 4 cm. Jemand rechnet b = a : A = 0,2 cm. Welche Probe zeigt den Fehler?"
     },
     "a": [
-     "0,2 ist kleiner als 4",
-     "Die Einheit cm stimmt nicht",
+     "0,2 ist kleiner als 4, also ist b falsch",
+     "0,2 · 20 = 4, also passt es",
      "20 : 4 = 5 ist größer, also passt es",
      "4 · 0,2 = 0,8 und nicht 20"
     ],
@@ -506,7 +512,7 @@
    "kennung": "BB5-06",
    "gruppe": "berichtigt",
    "art": "berichtigt",
-   "quelle": "Geschwister (Test, gleicher Fehler, rechnerisch gefunden)",
+   "quelle": "Geschwister (Test, gleicher Fehler) – zweite Fassung nach der Blindlösung",
    "ersetzt": {
     "kennung": null,
     "datei": "inhalte/themen/messen.koerper_darstellung.json",
@@ -661,8 +667,8 @@
      "teilfaehigkeit": "netz"
     }
    },
-   "grund": "Das Netz enthält einen 2 × 2-Block und ist darum kein Würfelnetz; die Option „überlappen zwei Quadrate …“ stimmt dann ebenfalls (jedes ungültige Netz überlappt) – zwei richtige Optionen.",
-   "aenderung": "„überlappen“ ersetzt durch den Fehlweg „muss die Form eines Kreuzes haben“; die richtige Option klarer: „2 × 2-Quadrat; an einer Würfelecke treffen sich nur drei Flächen“.",
+   "grund": "Würfelnetz mit 2 × 2-Block: auch „überlappen …“ stimmte. Blindlösung: Die Etappe „Netze von Prismen“ lehrt zwei Grundflächen plus Streifen; Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, und das Muster der Optionen war lernbar.",
+   "aenderung": "Neue Test-Aufgabe zur Karte: Netz eines Dreiecksprismas beurteilen (zwei gleiche Grundflächen, Streifen so lang wie der Umfang); vier gleich gebaute Optionen mit Begründung, genau eine stimmt.",
    "thema": "messen.koerper_darstellung",
    "lernkarte": "netz",
    "stufe": 2,
@@ -676,35 +682,39 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
+     "antwort": "Ja, denn es sind zwei Dreiecke und drei Rechtecke da.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, jedes Würfelnetz brauche vier Quadrate in einer Reihe",
+     "beschreibung": "nur die Teile gezählt, nicht geprüft, ob der Streifen zur Grundfläche passt",
+     "index": 0
+    },
+    {
+     "antwort": "Nein, denn die Rechtecke müssten 5 cm hoch sein, nicht 10 cm.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Höhe des Prismas mit einer Dreiecksseite verwechselt; die Rechtecke sind so hoch wie das Prisma",
      "index": 1
     },
     {
-     "antwort": "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "antwort": "Nein, denn ein Prisma hat immer vier Rechtecke im Streifen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den 2 × 2-Block übersehen",
-     "index": 2
-    },
-    {
-     "antwort": "Nein, ein Würfelnetz muss die Form eines Kreuzes haben.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, nur das Kreuz sei ein Würfelnetz",
+     "beschreibung": "an einen Quader gedacht: ein Dreiecksprisma hat drei Rechtecke im Streifen",
      "index": 3
     }
    ],
    "nachrechnung": [
     [
-     "3",
-     3
+     "3 + 4 + 5",
+     12
+    ],
+    [
+     "3 + 4 + 6",
+     13
     ]
    ],
    "weg": [
-    "um eine ecke herum"
+    "würfel"
    ],
    "aufgabe": {
     "l": "netz",
@@ -713,1234 +723,20 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "_0_0": [
-        0,
-        0
-       ],
-       "_0_1": [
-        0,
-        1
-       ],
-       "_1_0": [
-        1,
-        0
-       ],
-       "_0_2": [
-        0,
-        2
-       ],
-       "_1_1": [
-        1,
-        1
-       ],
-       "_0_3": [
-        0,
-        3
-       ],
-       "_1_2": [
-        1,
-        2
-       ],
-       "_1_3": [
-        1,
-        3
-       ],
-       "_2_0": [
-        2,
-        0
-       ],
-       "_2_1": [
-        2,
-        1
-       ],
-       "_2_2": [
-        2,
-        2
-       ],
-       "_2_3": [
-        2,
-        3
-       ]
-      },
-      "linien": [
-       [
-        "_0_0",
-        "_0_1"
-       ],
-       [
-        "_0_0",
-        "_1_0"
-       ],
-       [
-        "_0_1",
-        "_0_2"
-       ],
-       [
-        "_0_1",
-        "_1_1"
-       ],
-       [
-        "_0_2",
-        "_0_3"
-       ],
-       [
-        "_0_2",
-        "_1_2"
-       ],
-       [
-        "_0_3",
-        "_1_3"
-       ],
-       [
-        "_1_0",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_2_0"
-       ],
-       [
-        "_1_1",
-        "_1_2"
-       ],
-       [
-        "_1_1",
-        "_2_1"
-       ],
-       [
-        "_1_2",
-        "_1_3"
-       ],
-       [
-        "_1_2",
-        "_2_2"
-       ],
-       [
-        "_1_3",
-        "_2_3"
-       ],
-       [
-        "_2_0",
-        "_2_1"
-       ],
-       [
-        "_2_1",
-        "_2_2"
-       ],
-       [
-        "_2_2",
-        "_2_3"
-       ]
-      ]
-     }
+     "text": "Das Netz eines Prismas soll aus zwei Dreiecken mit den Seiten 3 cm, 4 cm und 5 cm und einem Streifen aus drei Rechtecken bestehen. Die Rechtecke sind 3 cm, 4 cm und 6 cm breit und je 10 cm hoch. Lässt sich daraus das Prisma falten?"
     },
     "a": [
-     "Nein, vier Quadrate bilden ein 2 × 2-Quadrat; an einer Würfelecke treffen sich aber nur drei Flächen.",
-     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
-     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "Nein, ein Würfelnetz muss die Form eines Kreuzes haben."
+     "Ja, denn es sind zwei Dreiecke und drei Rechtecke da.",
+     "Nein, denn die Rechtecke müssten 5 cm hoch sein, nicht 10 cm.",
+     "Nein, denn der Streifen ist 13 cm lang, der Umfang 12 cm.",
+     "Nein, denn ein Prisma hat immer vier Rechtecke im Streifen."
     ],
     "o": {
-     "index": 0
+     "index": 2
     },
-    "w": "Nein, vier Quadrate bilden ein 2 × 2-Quadrat. Beim Falten müssten sie sich alle an einer Würfelecke treffen, dort treffen sich aber nur drei Flächen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
-   }
-  },
-  {
-   "kennung": "BB5-07",
-   "gruppe": "berichtigt",
-   "art": "berichtigt",
-   "quelle": "T:messen.koerper_darstellung#57",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.koerper_darstellung.json",
-    "index_in_datei": 57,
-    "thema": "messen.koerper_darstellung",
-    "einheit_id": 28,
-    "lernkarte": "netz",
-    "pool": "korrektur",
-    "stufe": 2,
-    "alter_fragetext": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-    "alte_frage_json": {
-     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "_0_0": [
-        0,
-        0
-       ],
-       "_0_1": [
-        0,
-        1
-       ],
-       "_1_0": [
-        1,
-        0
-       ],
-       "_1_1": [
-        1,
-        1
-       ],
-       "_2_0": [
-        2,
-        0
-       ],
-       "_1_2": [
-        1,
-        2
-       ],
-       "_2_1": [
-        2,
-        1
-       ],
-       "_2_2": [
-        2,
-        2
-       ],
-       "_3_0": [
-        3,
-        0
-       ],
-       "_3_1": [
-        3,
-        1
-       ],
-       "_3_2": [
-        3,
-        2
-       ],
-       "_4_1": [
-        4,
-        1
-       ],
-       "_4_2": [
-        4,
-        2
-       ]
-      },
-      "linien": [
-       [
-        "_0_0",
-        "_0_1"
-       ],
-       [
-        "_0_0",
-        "_1_0"
-       ],
-       [
-        "_0_1",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_2_0"
-       ],
-       [
-        "_1_1",
-        "_1_2"
-       ],
-       [
-        "_1_1",
-        "_2_1"
-       ],
-       [
-        "_1_2",
-        "_2_2"
-       ],
-       [
-        "_2_0",
-        "_2_1"
-       ],
-       [
-        "_2_0",
-        "_3_0"
-       ],
-       [
-        "_2_1",
-        "_2_2"
-       ],
-       [
-        "_2_1",
-        "_3_1"
-       ],
-       [
-        "_2_2",
-        "_3_2"
-       ],
-       [
-        "_3_0",
-        "_3_1"
-       ],
-       [
-        "_3_1",
-        "_3_2"
-       ],
-       [
-        "_3_1",
-        "_4_1"
-       ],
-       [
-        "_3_2",
-        "_4_2"
-       ],
-       [
-        "_4_1",
-        "_4_2"
-       ]
-      ]
-     }
-    },
-    "alte_antworten": [
-     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
-     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen.",
-     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen."
-    ],
-    "alte_loesung": {
-     "index": 3
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 28,
-     "stufe": 2,
-     "pool": "korrektur",
-     "antworttyp": "auswahl",
-     "teilfaehigkeit": "netz"
-    }
+    "w": "Der Streifen muss genau einmal um die Grundfläche reichen, also so lang sein wie ihr Umfang: 3 + 4 + 5 = 12 cm. Die Rechtecke sind zusammen 3 + 4 + 6 = 13 cm breit; das 6-cm-Rechteck müsste 5 cm breit sein. Darum lässt sich das Prisma nicht falten."
    },
-   "grund": "Das Netz enthält einen 2 × 2-Block und ist darum kein Würfelnetz; die Option „überlappen zwei Quadrate …“ stimmt dann ebenfalls (jedes ungültige Netz überlappt) – zwei richtige Optionen.",
-   "aenderung": "„überlappen“ ersetzt durch den Fehlweg „muss die Form eines Kreuzes haben“; die richtige Option klarer: „2 × 2-Quadrat; an einer Würfelecke treffen sich nur drei Flächen“.",
-   "thema": "messen.koerper_darstellung",
-   "lernkarte": "netz",
-   "stufe": 2,
-   "antwortform": "auswahl",
-   "pool_alt": "korrektur",
-   "pool_neu": "korrektur",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den 2 × 2-Block übersehen",
-     "index": 0
-    },
-    {
-     "antwort": "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, jedes Würfelnetz brauche vier Quadrate in einer Reihe",
-     "index": 1
-    },
-    {
-     "antwort": "Nein, ein Würfelnetz muss die Form eines Kreuzes haben.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, nur das Kreuz sei ein Würfelnetz",
-     "index": 2
-    }
-   ],
-   "nachrechnung": [
-    [
-     "3",
-     3
-    ]
-   ],
-   "weg": [
-    "um eine ecke herum"
-   ],
-   "aufgabe": {
-    "l": "netz",
-    "t": "netz",
-    "p": "korrektur",
-    "s": 2,
-    "y": "auswahl",
-    "f": {
-     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "_0_0": [
-        0,
-        0
-       ],
-       "_0_1": [
-        0,
-        1
-       ],
-       "_1_0": [
-        1,
-        0
-       ],
-       "_1_1": [
-        1,
-        1
-       ],
-       "_2_0": [
-        2,
-        0
-       ],
-       "_1_2": [
-        1,
-        2
-       ],
-       "_2_1": [
-        2,
-        1
-       ],
-       "_2_2": [
-        2,
-        2
-       ],
-       "_3_0": [
-        3,
-        0
-       ],
-       "_3_1": [
-        3,
-        1
-       ],
-       "_3_2": [
-        3,
-        2
-       ],
-       "_4_1": [
-        4,
-        1
-       ],
-       "_4_2": [
-        4,
-        2
-       ]
-      },
-      "linien": [
-       [
-        "_0_0",
-        "_0_1"
-       ],
-       [
-        "_0_0",
-        "_1_0"
-       ],
-       [
-        "_0_1",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_2_0"
-       ],
-       [
-        "_1_1",
-        "_1_2"
-       ],
-       [
-        "_1_1",
-        "_2_1"
-       ],
-       [
-        "_1_2",
-        "_2_2"
-       ],
-       [
-        "_2_0",
-        "_2_1"
-       ],
-       [
-        "_2_0",
-        "_3_0"
-       ],
-       [
-        "_2_1",
-        "_2_2"
-       ],
-       [
-        "_2_1",
-        "_3_1"
-       ],
-       [
-        "_2_2",
-        "_3_2"
-       ],
-       [
-        "_3_0",
-        "_3_1"
-       ],
-       [
-        "_3_1",
-        "_3_2"
-       ],
-       [
-        "_3_1",
-        "_4_1"
-       ],
-       [
-        "_3_2",
-        "_4_2"
-       ],
-       [
-        "_4_1",
-        "_4_2"
-       ]
-      ]
-     }
-    },
-    "a": [
-     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
-     "Nein, ein Würfelnetz muss die Form eines Kreuzes haben.",
-     "Nein, vier Quadrate bilden ein 2 × 2-Quadrat; an einer Würfelecke treffen sich aber nur drei Flächen."
-    ],
-    "o": {
-     "index": 3
-    },
-    "w": "Nein, vier Quadrate bilden ein 2 × 2-Quadrat. Beim Falten müssten sie sich alle an einer Würfelecke treffen, dort treffen sich aber nur drei Flächen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
-   }
-  },
-  {
-   "kennung": "BB5-08",
-   "gruppe": "berichtigt",
-   "art": "berichtigt",
-   "quelle": "T:messen.koerper_darstellung#62",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.koerper_darstellung.json",
-    "index_in_datei": 62,
-    "thema": "messen.koerper_darstellung",
-    "einheit_id": 28,
-    "lernkarte": "netz",
-    "pool": "sicherung",
-    "stufe": 2,
-    "alter_fragetext": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-    "alte_frage_json": {
-     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "_0_0": [
-        0,
-        0
-       ],
-       "_0_1": [
-        0,
-        1
-       ],
-       "_1_0": [
-        1,
-        0
-       ],
-       "_0_2": [
-        0,
-        2
-       ],
-       "_1_1": [
-        1,
-        1
-       ],
-       "_1_2": [
-        1,
-        2
-       ],
-       "_2_0": [
-        2,
-        0
-       ],
-       "_2_1": [
-        2,
-        1
-       ],
-       "_2_2": [
-        2,
-        2
-       ],
-       "_3_0": [
-        3,
-        0
-       ],
-       "_3_1": [
-        3,
-        1
-       ],
-       "_4_0": [
-        4,
-        0
-       ],
-       "_4_1": [
-        4,
-        1
-       ]
-      },
-      "linien": [
-       [
-        "_0_0",
-        "_0_1"
-       ],
-       [
-        "_0_0",
-        "_1_0"
-       ],
-       [
-        "_0_1",
-        "_0_2"
-       ],
-       [
-        "_0_1",
-        "_1_1"
-       ],
-       [
-        "_0_2",
-        "_1_2"
-       ],
-       [
-        "_1_0",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_2_0"
-       ],
-       [
-        "_1_1",
-        "_1_2"
-       ],
-       [
-        "_1_1",
-        "_2_1"
-       ],
-       [
-        "_1_2",
-        "_2_2"
-       ],
-       [
-        "_2_0",
-        "_2_1"
-       ],
-       [
-        "_2_0",
-        "_3_0"
-       ],
-       [
-        "_2_1",
-        "_2_2"
-       ],
-       [
-        "_2_1",
-        "_3_1"
-       ],
-       [
-        "_3_0",
-        "_3_1"
-       ],
-       [
-        "_3_0",
-        "_4_0"
-       ],
-       [
-        "_3_1",
-        "_4_1"
-       ],
-       [
-        "_4_0",
-        "_4_1"
-       ]
-      ]
-     }
-    },
-    "alte_antworten": [
-     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen.",
-     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen.",
-     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben."
-    ],
-    "alte_loesung": {
-     "index": 2
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 28,
-     "stufe": 2,
-     "pool": "sicherung",
-     "antworttyp": "auswahl",
-     "teilfaehigkeit": "netz"
-    }
-   },
-   "grund": "Das Netz enthält einen 2 × 2-Block und ist darum kein Würfelnetz; die Option „überlappen zwei Quadrate …“ stimmt dann ebenfalls (jedes ungültige Netz überlappt) – zwei richtige Optionen.",
-   "aenderung": "„überlappen“ ersetzt durch den Fehlweg „muss die Form eines Kreuzes haben“; die richtige Option klarer: „2 × 2-Quadrat; an einer Würfelecke treffen sich nur drei Flächen“.",
-   "thema": "messen.koerper_darstellung",
-   "lernkarte": "netz",
-   "stufe": 2,
-   "antwortform": "auswahl",
-   "pool_alt": "sicherung",
-   "pool_neu": "sicherung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": "Nein, ein Würfelnetz muss die Form eines Kreuzes haben.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, nur das Kreuz sei ein Würfelnetz",
-     "index": 0
-    },
-    {
-     "antwort": "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den 2 × 2-Block übersehen",
-     "index": 1
-    },
-    {
-     "antwort": "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, jedes Würfelnetz brauche vier Quadrate in einer Reihe",
-     "index": 3
-    }
-   ],
-   "nachrechnung": [
-    [
-     "3",
-     3
-    ]
-   ],
-   "weg": [
-    "um eine ecke herum"
-   ],
-   "aufgabe": {
-    "l": "netz",
-    "t": "netz",
-    "p": "sicherung",
-    "s": 2,
-    "y": "auswahl",
-    "f": {
-     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "_0_0": [
-        0,
-        0
-       ],
-       "_0_1": [
-        0,
-        1
-       ],
-       "_1_0": [
-        1,
-        0
-       ],
-       "_0_2": [
-        0,
-        2
-       ],
-       "_1_1": [
-        1,
-        1
-       ],
-       "_1_2": [
-        1,
-        2
-       ],
-       "_2_0": [
-        2,
-        0
-       ],
-       "_2_1": [
-        2,
-        1
-       ],
-       "_2_2": [
-        2,
-        2
-       ],
-       "_3_0": [
-        3,
-        0
-       ],
-       "_3_1": [
-        3,
-        1
-       ],
-       "_4_0": [
-        4,
-        0
-       ],
-       "_4_1": [
-        4,
-        1
-       ]
-      },
-      "linien": [
-       [
-        "_0_0",
-        "_0_1"
-       ],
-       [
-        "_0_0",
-        "_1_0"
-       ],
-       [
-        "_0_1",
-        "_0_2"
-       ],
-       [
-        "_0_1",
-        "_1_1"
-       ],
-       [
-        "_0_2",
-        "_1_2"
-       ],
-       [
-        "_1_0",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_2_0"
-       ],
-       [
-        "_1_1",
-        "_1_2"
-       ],
-       [
-        "_1_1",
-        "_2_1"
-       ],
-       [
-        "_1_2",
-        "_2_2"
-       ],
-       [
-        "_2_0",
-        "_2_1"
-       ],
-       [
-        "_2_0",
-        "_3_0"
-       ],
-       [
-        "_2_1",
-        "_2_2"
-       ],
-       [
-        "_2_1",
-        "_3_1"
-       ],
-       [
-        "_3_0",
-        "_3_1"
-       ],
-       [
-        "_3_0",
-        "_4_0"
-       ],
-       [
-        "_3_1",
-        "_4_1"
-       ],
-       [
-        "_4_0",
-        "_4_1"
-       ]
-      ]
-     }
-    },
-    "a": [
-     "Nein, ein Würfelnetz muss die Form eines Kreuzes haben.",
-     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "Nein, vier Quadrate bilden ein 2 × 2-Quadrat; an einer Würfelecke treffen sich aber nur drei Flächen.",
-     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben."
-    ],
-    "o": {
-     "index": 2
-    },
-    "w": "Nein, vier Quadrate bilden ein 2 × 2-Quadrat. Beim Falten müssten sie sich alle an einer Würfelecke treffen, dort treffen sich aber nur drei Flächen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
-   }
-  },
-  {
-   "kennung": "BB5-09",
-   "gruppe": "berichtigt",
-   "art": "berichtigt",
-   "quelle": "T:messen.koerper_darstellung#63",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/messen.koerper_darstellung.json",
-    "index_in_datei": 63,
-    "thema": "messen.koerper_darstellung",
-    "einheit_id": 28,
-    "lernkarte": "netz",
-    "pool": "sicherung",
-    "stufe": 2,
-    "alter_fragetext": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-    "alte_frage_json": {
-     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "_0_0": [
-        0,
-        0
-       ],
-       "_0_1": [
-        0,
-        1
-       ],
-       "_1_0": [
-        1,
-        0
-       ],
-       "_0_2": [
-        0,
-        2
-       ],
-       "_1_1": [
-        1,
-        1
-       ],
-       "_1_2": [
-        1,
-        2
-       ],
-       "_2_0": [
-        2,
-        0
-       ],
-       "_2_1": [
-        2,
-        1
-       ],
-       "_1_3": [
-        1,
-        3
-       ],
-       "_2_2": [
-        2,
-        2
-       ],
-       "_2_3": [
-        2,
-        3
-       ],
-       "_3_1": [
-        3,
-        1
-       ],
-       "_3_2": [
-        3,
-        2
-       ]
-      },
-      "linien": [
-       [
-        "_0_0",
-        "_0_1"
-       ],
-       [
-        "_0_0",
-        "_1_0"
-       ],
-       [
-        "_0_1",
-        "_0_2"
-       ],
-       [
-        "_0_1",
-        "_1_1"
-       ],
-       [
-        "_0_2",
-        "_1_2"
-       ],
-       [
-        "_1_0",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_2_0"
-       ],
-       [
-        "_1_1",
-        "_1_2"
-       ],
-       [
-        "_1_1",
-        "_2_1"
-       ],
-       [
-        "_1_2",
-        "_1_3"
-       ],
-       [
-        "_1_2",
-        "_2_2"
-       ],
-       [
-        "_1_3",
-        "_2_3"
-       ],
-       [
-        "_2_0",
-        "_2_1"
-       ],
-       [
-        "_2_1",
-        "_2_2"
-       ],
-       [
-        "_2_1",
-        "_3_1"
-       ],
-       [
-        "_2_2",
-        "_2_3"
-       ],
-       [
-        "_2_2",
-        "_3_2"
-       ],
-       [
-        "_3_1",
-        "_3_2"
-       ]
-      ]
-     }
-    },
-    "alte_antworten": [
-     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen.",
-     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
-     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen."
-    ],
-    "alte_loesung": {
-     "index": 0
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 28,
-     "stufe": 2,
-     "pool": "sicherung",
-     "antworttyp": "auswahl",
-     "teilfaehigkeit": "netz"
-    }
-   },
-   "grund": "Das Netz enthält einen 2 × 2-Block und ist darum kein Würfelnetz; die Option „überlappen zwei Quadrate …“ stimmt dann ebenfalls (jedes ungültige Netz überlappt) – zwei richtige Optionen.",
-   "aenderung": "„überlappen“ ersetzt durch den Fehlweg „muss die Form eines Kreuzes haben“; die richtige Option klarer: „2 × 2-Quadrat; an einer Würfelecke treffen sich nur drei Flächen“.",
-   "thema": "messen.koerper_darstellung",
-   "lernkarte": "netz",
-   "stufe": 2,
-   "antwortform": "auswahl",
-   "pool_alt": "sicherung",
-   "pool_neu": "sicherung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den 2 × 2-Block übersehen",
-     "index": 1
-    },
-    {
-     "antwort": "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, jedes Würfelnetz brauche vier Quadrate in einer Reihe",
-     "index": 2
-    },
-    {
-     "antwort": "Nein, ein Würfelnetz muss die Form eines Kreuzes haben.",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "geglaubt, nur das Kreuz sei ein Würfelnetz",
-     "index": 3
-    }
-   ],
-   "nachrechnung": [
-    [
-     "3",
-     3
-    ]
-   ],
-   "weg": [
-    "um eine ecke herum"
-   ],
-   "aufgabe": {
-    "l": "netz",
-    "t": "netz",
-    "p": "sicherung",
-    "s": 2,
-    "y": "auswahl",
-    "f": {
-     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "_0_0": [
-        0,
-        0
-       ],
-       "_0_1": [
-        0,
-        1
-       ],
-       "_1_0": [
-        1,
-        0
-       ],
-       "_0_2": [
-        0,
-        2
-       ],
-       "_1_1": [
-        1,
-        1
-       ],
-       "_1_2": [
-        1,
-        2
-       ],
-       "_2_0": [
-        2,
-        0
-       ],
-       "_2_1": [
-        2,
-        1
-       ],
-       "_1_3": [
-        1,
-        3
-       ],
-       "_2_2": [
-        2,
-        2
-       ],
-       "_2_3": [
-        2,
-        3
-       ],
-       "_3_1": [
-        3,
-        1
-       ],
-       "_3_2": [
-        3,
-        2
-       ]
-      },
-      "linien": [
-       [
-        "_0_0",
-        "_0_1"
-       ],
-       [
-        "_0_0",
-        "_1_0"
-       ],
-       [
-        "_0_1",
-        "_0_2"
-       ],
-       [
-        "_0_1",
-        "_1_1"
-       ],
-       [
-        "_0_2",
-        "_1_2"
-       ],
-       [
-        "_1_0",
-        "_1_1"
-       ],
-       [
-        "_1_0",
-        "_2_0"
-       ],
-       [
-        "_1_1",
-        "_1_2"
-       ],
-       [
-        "_1_1",
-        "_2_1"
-       ],
-       [
-        "_1_2",
-        "_1_3"
-       ],
-       [
-        "_1_2",
-        "_2_2"
-       ],
-       [
-        "_1_3",
-        "_2_3"
-       ],
-       [
-        "_2_0",
-        "_2_1"
-       ],
-       [
-        "_2_1",
-        "_2_2"
-       ],
-       [
-        "_2_1",
-        "_3_1"
-       ],
-       [
-        "_2_2",
-        "_2_3"
-       ],
-       [
-        "_2_2",
-        "_3_2"
-       ],
-       [
-        "_3_1",
-        "_3_2"
-       ]
-      ]
-     }
-    },
-    "a": [
-     "Nein, vier Quadrate bilden ein 2 × 2-Quadrat; an einer Würfelecke treffen sich aber nur drei Flächen.",
-     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
-     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
-     "Nein, ein Würfelnetz muss die Form eines Kreuzes haben."
-    ],
-    "o": {
-     "index": 0
-    },
-    "w": "Nein, vier Quadrate bilden ein 2 × 2-Quadrat. Beim Falten müssten sie sich alle an einer Würfelecke treffen, dort treffen sich aber nur drei Flächen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
-   }
+   "loesung_geaendert": "Neue Test-Aufgabe zur Karte der Etappe (Prisma statt Würfel); richtige Option auf Platz 2."
   },
   {
    "kennung": "BB5-10",
@@ -2752,8 +1548,8 @@
   },
   {
    "kennung": "BB5-19",
-   "gruppe": "toleranz",
-   "art": "toleranz",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
    "quelle": "T:messen.kreisberechnung#33",
    "ersetzt": {
     "kennung": null,
@@ -2783,8 +1579,8 @@
      "teilfaehigkeit": "flaeche"
     }
    },
-   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 706,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (706,9) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,4 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "grund": "Mit π ≈ 3,14 außerhalb der Toleranz; dazu (Blindlösung) gleich dem Beispiel der Erklärung (d = 30 cm, 706,9 cm²) – abschreibbar.",
+   "aenderung": "Durchmesser 26 cm statt 30 cm (neue Lösung 530,9 cm²); π-Satz, Toleranz und Fehlbilder neu.",
    "thema": "messen.kreisberechnung",
    "lernkarte": "flaeche",
    "stufe": 1,
@@ -2798,24 +1594,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": 2827.4,
+     "antwort": 2123.7,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "den Durchmesser statt des Radius quadriert: π · d²",
-     "c": "2827.4"
+     "c": "2123.7"
     },
     {
-     "antwort": 94.2,
+     "antwort": 81.7,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "den Umfang π · d statt der Fläche berechnet",
-     "c": "94.2"
+     "c": "81.7"
     }
    ],
    "nachrechnung": [
     [
-     "706.9",
-     706.9
+     "530.9",
+     530.9
     ]
    ],
    "weg": [],
@@ -2826,25 +1622,25 @@
     "s": 1,
     "y": "zahl",
     "f": {
-     "text": "Ein Kreis hat den Durchmesser 30 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+     "text": "Ein Kreis hat den Durchmesser 26 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
     },
     "o": {
-     "wert": 706.9,
+     "wert": 530.9,
      "einheit": "cm²",
-     "toleranz": 0.4
+     "toleranz": 0.3
     },
-    "c": "round(3.141592653589793 * (30 / 2) ** 2, 1)",
-    "w": "r = 30 : 2 = 15 cm. A = π · 15² ≈ 706,9 cm². Mit π ≈ 3,14 gerechnet: ≈ 706,5; auch das zählt als richtig.",
+    "c": "round(3.141592653589793 * 13  **  2, 1)",
+    "w": "r = 26 : 2 = 13 cm. A = π · 13² ≈ 530,9 cm². Mit π ≈ 3,14 gerechnet: ≈ 530,7; auch das zählt als richtig.",
     "h": "Zuerst den Radius bestimmen.",
     "g": "direkt"
    },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.4: mit π ≈ 3,14 ergibt sich 706,5; Wert 706,9 bleibt.",
+   "loesung_geaendert": "Neue Zahlen, neue Lösung 530,9; Toleranz 0.3 (π und 3,14).",
    "pi": {
-    "ausdruck": "PI*15**2",
+    "ausdruck": "PI*13**2",
     "stellen": 1,
     "fehl": [
-     "PI*30**2",
-     "PI*30"
+     "PI*26**2",
+     "PI*26"
     ]
    }
   },
@@ -3846,8 +2642,8 @@
      "teilfaehigkeit": "sektor"
     }
    },
-   "grund": "Mit π ≈ 3,14 (so lehrt es die Karte) kommt 3015 heraus, die Toleranz 1 lässt nur das Ergebnis mit exaktem π (3017) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 2 (exaktes π und 3,14 richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "grund": "Mit π ≈ 3,14 außerhalb der Toleranz; Tipp nannte den Kreisring (Folge-Etappe) und den Ansatz; dazu (Blindlösung) zweite Lesart beim Radius (55 cm ab der inneren Grenze, also 67 cm).",
+   "aenderung": "Text: Länge vom Drehpunkt bis zur Spitze (55 cm), Wischblatt ab 12 cm – Weg „großer minus kleiner Ausschnitt“ mit dem Stoff der Etappe; π-Satz, Toleranz 2; Tipp als Frage ohne Formel.",
    "thema": "messen.kreisberechnung",
    "lernkarte": "sektor",
    "stufe": 3,
@@ -3864,14 +2660,14 @@
      "antwort": 3168,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die inneren 12 cm nicht abgezogen",
+     "beschreibung": "den kleinen Ausschnitt (12 cm) nicht abgezogen",
      "c": "3168"
     },
     {
      "antwort": 1936,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "(R − r)² statt R² − r² gerechnet",
+     "beschreibung": "mit 55 − 12 = 43 cm als Radius gerechnet",
      "c": "1936"
     }
    ],
@@ -3891,7 +2687,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Scheibenwischer ist 55 cm lang und überstreicht 120°. Die inneren 12 cm wischen nicht. Wie groß ist die gewischte Fläche? Runde auf ganze cm². Rechne mit der π-Taste oder mit 3,14."
+     "text": "Ein Scheibenwischer dreht sich um 120°. Vom Drehpunkt bis zur Spitze ist er 55 cm lang. Das Wischblatt beginnt erst 12 cm vom Drehpunkt entfernt, nur das Wischblatt wischt. Wie groß ist die gewischte Fläche? Runde auf ganze cm². Rechne mit der π-Taste oder mit 3,14."
     },
     "o": {
      "wert": 3017,
@@ -3899,8 +2695,8 @@
      "toleranz": 2
     },
     "c": "round(120 / 360 * 3.141592653589793 * (55 ** 2 - 12 ** 2), 0)",
-    "w": "Gewischt wird ein Ausschnitt aus einem Kreisring: 120/360 · π · (55² − 12²) = 120/360 · π · 2881 ≈ 3017 cm². Mit π ≈ 3,14 gerechnet: ≈ 3015; auch das zählt als richtig.",
-    "h": "Welche Fläche überstreicht der Wischer – und welcher Teil davon wird nicht gewischt?",
+    "w": "Großer Ausschnitt bis zur Spitze: 120/360 · π · 55². Davon der kleine Ausschnitt bis zum Beginn des Wischblatts abziehen: 120/360 · π · 12². Gewischt: 120/360 · π · (55² − 12²) = 120/360 · π · 2881 ≈ 3017 cm². Mit π ≈ 3,14 gerechnet: ≈ 3015; auch das zählt als richtig.",
+    "h": "Welcher Ausschnitt wird nicht gewischt?",
     "g": "transfer"
    },
    "loesung_geaendert": "Toleranz 1 -> 2: mit π ≈ 3,14 ergibt sich 3015; Wert 3017 bleibt.",
@@ -5377,6 +4173,585 @@
  ],
  "nur_sperren": [
   {
+   "kennung": "BB5-07",
+   "gruppe": "sperren",
+   "art": "nur_sperren",
+   "quelle": "T:messen.koerper_darstellung#57 (zweite Fassung: nur sperren)",
+   "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "korrektur",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 57,
+    "einheit_id": 28,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_3_0": [
+        3,
+        0
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_3_2": [
+        3,
+        2
+       ],
+       "_4_1": [
+        4,
+        1
+       ],
+       "_4_2": [
+        4,
+        2
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_0",
+        "_3_0"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_3_0",
+        "_3_1"
+       ],
+       [
+        "_3_1",
+        "_3_2"
+       ],
+       [
+        "_3_1",
+        "_4_1"
+       ],
+       [
+        "_3_2",
+        "_4_2"
+       ],
+       [
+        "_4_1",
+        "_4_2"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": [
+     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
+     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen.",
+     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen."
+    ],
+    "alte_loesung": {
+     "index": 3
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": null,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "korrektur",
+    "anzahl_vorher": 4,
+    "anzahl_nachher": 3,
+    "davon_runden": 0,
+    "mindest": 1,
+    "gesperrt_in_dieser_etappe": 1,
+    "stufe3_nachher": 0,
+    "anwenden_nachher": 0,
+    "typen_nachher": 0,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
+   }
+  },
+  {
+   "kennung": "BB5-08",
+   "gruppe": "sperren",
+   "art": "nur_sperren",
+   "quelle": "T:messen.koerper_darstellung#62 (zweite Fassung: nur sperren)",
+   "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "sicherung",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 62,
+    "einheit_id": 28,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_3_0": [
+        3,
+        0
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_4_0": [
+        4,
+        0
+       ],
+       "_4_1": [
+        4,
+        1
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_0",
+        "_3_0"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_3_0",
+        "_3_1"
+       ],
+       [
+        "_3_0",
+        "_4_0"
+       ],
+       [
+        "_3_1",
+        "_4_1"
+       ],
+       [
+        "_4_0",
+        "_4_1"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": [
+     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen.",
+     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen.",
+     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben."
+    ],
+    "alte_loesung": {
+     "index": 2
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": null,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "sicherung",
+    "anzahl_vorher": 8,
+    "anzahl_nachher": 6,
+    "davon_runden": 0,
+    "mindest": 5,
+    "gesperrt_in_dieser_etappe": 2,
+    "stufe3_nachher": 0,
+    "anwenden_nachher": 0,
+    "typen_nachher": 0,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
+   }
+  },
+  {
+   "kennung": "BB5-09",
+   "gruppe": "sperren",
+   "art": "nur_sperren",
+   "quelle": "T:messen.koerper_darstellung#63 (zweite Fassung: nur sperren)",
+   "grund": "Würfelnetz mit 2 × 2-Block; die Etappe „Netze von Prismen“ lehrt nur zwei Grundflächen und einen Streifen – Würfelnetz-Regeln, 2 × 2-Block und Würfelecke stehen nicht auf der Karte, das Muster der Optionen ist lernbar (Blindlösung). Der Vorrat der Etappe trägt die Sperrung.",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "sicherung",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 63,
+    "einheit_id": 28,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_1_3": [
+        1,
+        3
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_2_3": [
+        2,
+        3
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_3_2": [
+        3,
+        2
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_1_3"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_1_3",
+        "_2_3"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_2_3"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_3_1",
+        "_3_2"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": [
+     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen.",
+     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
+     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen."
+    ],
+    "alte_loesung": {
+     "index": 0
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": null,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "sicherung",
+    "anzahl_vorher": 8,
+    "anzahl_nachher": 6,
+    "davon_runden": 0,
+    "mindest": 5,
+    "gesperrt_in_dieser_etappe": 2,
+    "stufe3_nachher": 0,
+    "anwenden_nachher": 0,
+    "typen_nachher": 0,
+    "karte_vorher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    },
+    "karte_nachher": {
+     "karte_ziel": 6,
+     "karte_typen_noetig": 2,
+     "karte_schwer_noetig": true,
+     "karte_anwenden_noetig": true
+    }
+   }
+  },
+  {
    "kennung": "BB5-42",
    "gruppe": "sperren",
    "art": "nur_sperren",
@@ -5415,9 +4790,12 @@
     }
    },
    "vorrat": {
-    "uebung_vorher": 36,
-    "uebung_nachher": 35,
+    "vorrat": "uebung",
+    "anzahl_vorher": 36,
+    "anzahl_nachher": 35,
     "davon_runden": 7,
+    "mindest": 6,
+    "gesperrt_in_dieser_etappe": 1,
     "stufe3_nachher": 8,
     "anwenden_nachher": 5,
     "typen_nachher": 12,

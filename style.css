@@ -6364,3 +6364,21 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .lr-zd-maske .lr-zd-bed > span, .lr-zd-maske .lr-zd-komfort > span, .lr-zd-maske label { white-space: nowrap; flex: 0 0 auto; }
 .lr-zd-maske label > select, .lr-zd-maske label > input { white-space: normal; }
 .lr-zd-maske .lr-zd-bed select, .lr-zd-maske .lr-zd-komfort select { max-width: none; flex: 1 1 auto; }
+/* App-24 Rückmeldung: Text neben dem Stempel kompakt; Summenzeile und „✓ erfüllt“ in der Maske */
+.lr-zd { gap: 10px; margin: 4px 12px 6px; }
+.lr-zd .zd-zeile { font-size: 14px; line-height: 1.25; }
+.lr-zd .zd-zeile b { font-size: 16px; }
+.lr-zd .zd-klein { font-size: 12px; line-height: 1.25; }
+.lr-zd-stempel { min-width: 82px; padding: 4px 8px 3px; }
+.lr-zd-stempel .zd-datum { font-size: 19px; }
+.lr-zd-maske .lr-zd-summe { margin: 0; font-weight: 700; font-size: 15px; }
+.lr-zd-maske .lr-zd-summe:empty { display: none; }
+.lr-zd-maske .lr-zd-bed-ok { font-size: 12px; color: #1F7A45; font-weight: 600; white-space: nowrap; }
+.lr-zd-maske .lr-zd-bed-ok[hidden] { display: none; }
+.lr-zd-maske .lr-zd-verlauf summary { cursor: pointer; font-size: 13px; }
+.lr-zd-maske .lr-zd-verlauf ul { margin: 4px 0 0; padding-left: 18px; }
+.lr-zd-lehrer .lr-zd-zeile { white-space: normal; }
+.lr-zd-maske .lr-zd-bed { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.4em 3.8em auto auto; gap: 4px 6px; align-items: center; }
+.lr-zd-maske .lr-zd-bed select { width: 100%; min-width: 0; }
+.lr-zd-maske .lr-zd-bed .lr-zd-zahl { width: 100%; }
+.lr-zd-maske .lr-zd-bed .lr-zd-bed-ok { grid-column: 1 / -1; margin-top: -2px; }

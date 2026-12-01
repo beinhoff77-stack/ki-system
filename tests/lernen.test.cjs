@@ -9422,7 +9422,9 @@ const ZD_ZIEL = (lage, mehr = {}) => {
 const zdServer = (ziel, { vorschau = null, aktionenFehlen = false } = {}) => {
   const rk = rkServer(); const aufrufe = [];
   const f = (a, e, d) => {
-    if (a.startsWith('schule_ziel_')) { aufrufe.push({ a, d }); if (aktionenFehlen) return null; if (a === 'schule_ziel_vorschau') return { ok: true, vorschau: true, ziel: vorschau || ZD_ZIEL('hinterher') }; return { ok: true, ziel_id: 12, ziel }; }
+    if (a.startsWith('schule_ziel_')) { aufrufe.push({ a, d }); if (aktionenFehlen) return null; if (a === 'schule_ziel_vorschau') return { ok: true, vorschau: true, ziel: vorschau || ZD_ZIEL('hinterher') };
+      if (a === 'schule_ziel_lesen') return { ok: true, ziel, verlauf: [...(ziel ? [{ id: 12, titel: ziel.titel, status: ziel.status, zieldatum: ziel.zieldatum }] : []), { id: 7, titel: 'Klasse 4 fertig', status: 'erreicht', zieldatum: '2026-09-30', erreicht_am: '2026-09-20' }], pausen: [] };
+      return { ok: true, ziel_id: 12, ziel }; }
     const r = rk.anpassen(a, e, d); if (ziel === undefined || !r) return r;
     if (a === 'schule_konto') { const z = ziel ? { ...ziel } : null; if (z) delete z.prognosen; return { ...r, ziel: z }; }
     if (a === 'schule_uebersicht') return { ...r, lernende: (r.lernende || []).map((l) => (l.id === 1 ? { ...l, ziel } : l)) };
@@ -9432,16 +9434,21 @@ const zdServer = (ziel, { vorschau = null, aktionenFehlen = false } = {}) => {
 const ZD_FOTOS = '/home/claude/arbeit/zd-fotos';
 test('App-24 Kind: Datumsstempel über der Karte je Lage (Wort UND Form, nie nur Farbe), Zeile „Etappen je Lerntag“; ohne Ziel oder ohne Feld nichts; Karte unverändert', async (t) => {
   require('node:fs').mkdirSync(ZD_FOTOS, { recursive: true });
-  const erwartet = { hinterher: ['VERSPÄTET', '12. FEB', /3,7 Etappen je Lerntag bis 31\.01\./], im_plan: ['IM PLAN', '29. JAN', /1,3 Etappen je Lerntag/], schneller: ['FRÜHER DA', '12. JAN', /1,1 Etappen je Lerntag/],
-    geschafft: ['GESCHAFFT', '28. NOV', /Ziel geschafft am 28\.11\.2026/], keine_prognose: ['', '31. JAN', /1,6 Etappen je Lerntag/] };
-  for (const [lage, [wort, datum, zeile]] of Object.entries(erwartet)) for (const g of lage === 'hinterher' ? ['tag', 'nacht', 'alt'] : ['tag']) {
-    const { page } = await setup(t, { gestaltung: g, anpassen: zdServer(ZD_ZIEL(lage)) }); await page.setViewportSize({ width: 400, height: 860 });
+  const erwartet = { hinterher: ['VERSPÄTET', '12. FEB', /^3,7 Etappen\/Lerntag\nZiel 31\.01\. · du: 1,4$/], im_plan: ['IM PLAN', '29. JAN', /^1,3 Etappen\/Lerntag\nZiel 31\.01\. · du: 1,4$/],
+    schneller: ['FRÜHER DA', '12. JAN', /^1,1 Etappen\/Lerntag/], geschafft: ['GESCHAFFT', '28. NOV', /^Ziel geschafft\nam 28\.11\.2026$/], keine_prognose: ['', '31. JAN', /^1,6 Etappen\/Lerntag\nZiel 31\.01\.$/],
+    hinterher_ohne_tempo: ['VERSPÄTET', '31. JAN', /^3,7 Etappen\/Lerntag\nZiel 31\.01\. · zurzeit kein Tempo$/] };
+  for (const [fall, [wort, datum, zeile]] of Object.entries(erwartet)) for (const g of fall === 'hinterher' ? ['tag', 'nacht', 'alt'] : ['tag']) {
+    const lage = fall === 'hinterher_ohne_tempo' ? 'hinterher' : fall;
+    const ziel = fall === 'hinterher_ohne_tempo' ? ZD_ZIEL('hinterher', { prognose_datum: null, tage_abstand: null, grund: 'keine_landung', tempo: { etappen_je_lerntag: null } }) : ZD_ZIEL(lage);
+    const { page } = await setup(t, { gestaltung: g, anpassen: zdServer(ziel) }); await page.setViewportSize({ width: 400, height: 860 });
     if (g === 'alt') page._ohneKarte = true;
     await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
     assert.equal(await zd.locator('.zd-wort').innerText(), wort, lage); assert.equal(await zd.locator('.zd-datum').innerText(), datum, lage);
-    assert.match(await zd.locator('.zd-text').innerText(), zeile, lage); assert.match(await zd.getAttribute('aria-label'), /Ziel/);
+    assert.match((await zd.locator('.zd-text').innerText()).replace(/\n+/g, '\n').trim(), zeile, fall); assert.match(await zd.getAttribute('aria-label'), /Ziel/);
     if (g !== 'alt') { assert.equal(await page.locator('.rk-karte').count(), 1); const s = await zd.boundingBox(), k = await page.locator('.rk-karte').boundingBox(); assert.ok(s.y + s.height <= k.y + 1, 'Stempel über der Karte, nicht darin'); }
-    await page.screenshot({ path: `${ZD_FOTOS}/kind-start-${lage}-${{ tag: 'hell', nacht: 'dunkel', alt: 'alte-gestaltung' }[g]}-400.png`, fullPage: false });
+    assert.match(await zd.getAttribute('aria-label'), lage === 'geschafft' ? /geschafft/ : /Ziel 31\. Januar/);
+    const sb = await zd.boundingBox(); assert.ok(sb.height <= 90, `${fall}: kompakt (${Math.round(sb.height)} px hoch)`);
+    await page.screenshot({ path: `${ZD_FOTOS}/kind-start-${fall}-${{ tag: 'hell', nacht: 'dunkel', alt: 'alte-gestaltung' }[g]}-400.png`, fullPage: false });
     await page.close();
   }
   // Formen unterscheiden sich (nicht nur Farbe)
@@ -9470,15 +9477,21 @@ test('App-24 Kind: „Mein Weg → Stand“ mit Ziel-Block über den Stand-Inhal
 test('App-24 Lehrer: Zeile im Überblick, „ändern“ klappt die Maske mit Live-Vorschau auf, Speichern schickt Einzel-Bedingungen; ohne Ziel „Ziel setzen“; Server ohne Aktionen → freundliche Meldung; Server ohne Feld → nichts', async (t) => {
   { const srv = zdServer(ZD_ZIEL('hinterher'), { vorschau: ZD_ZIEL('im_plan') }); const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 400, height: 900 });
     await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lr-zd-zeile'); await z.waitFor(); await page.waitForTimeout(300);
-    assert.equal((await z.innerText()).trim(), 'Ziel 31.01.2027 · voraussichtlich 12.02. · 12 Tage hinterher · nötig 3,7 je Lerntag · (nach Wochen: 15.02.) · ändern');
+    assert.equal((await z.innerText()).trim(), 'Ziel 31.01. · vsl. 12.02. (+12 T.) · 3,7 je Lerntag · ändern');
+    { const h = await z.evaluate((x) => { const r = x.getBoundingClientRect(); return Math.round(r.height / parseFloat(getComputedStyle(x).lineHeight)); }); assert.equal(h, 1, 'einzeilig auf 400 px'); }
     await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-zeile-400.png` });
     await z.getByRole('button', { name: 'ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.waitFor();
-    await m.locator('.lr-zd-v-kopf').waitFor(); assert.match(await m.locator('.lr-zd-vorschau').innerText(), /voraussichtlich 29\.01\.2027 · im Plan[\s\S]*1,3 Etappen je Lerntag nötig · schafft gerade 1,4/);
+    await m.locator('.lr-zd-v-kopf').waitFor(); assert.match(await m.locator('.lr-zd-vorschau').innerText(), /voraussichtlich 29\.01\.2027 · im Plan[\s\S]*1,3 Etappen je Lerntag nötig · schafft gerade 1,4[\s\S]*nach Wochen: 15\.02\./);
+    assert.equal(await m.locator('.lr-zd-summe').innerText(), 'Zusammen: 46 Etappen offen');
+    assert.deepEqual(await m.locator('.lr-zd-bed').evaluateAll((rs) => rs.map((r) => !r.querySelector('.lr-zd-bed-ok').hidden)), [false, true], 'nur „✓ erfüllt“ an der Zeile');
+    assert.equal(await m.locator('details.lr-zd-kurz').evaluate((d) => d.open), false, 'Mehrere Klassen: zugeklappt');
+    assert.equal(await m.locator('input[type="date"]').getAttribute('lang'), 'de');
+    await m.locator('summary', { hasText: 'Frühere Ziele' }).click(); assert.match(await m.locator('.lr-zd-verlauf').innerText(), /Klasse 4 fertig · Zieldatum 30\.09\.2026 · erreicht · 20\.09\.2026/);
     const vor = srv.aufrufe.filter((x) => x.a === 'schule_ziel_vorschau'); assert.ok(vor.length >= 1); assert.equal(vor.at(-1).d.ziel_id, 12);
+    await page.setViewportSize({ width: 400, height: 2600 }); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-maske-vorschau-400.png` }); await page.setViewportSize({ width: 400, height: 900 }); // hoch, damit der klebende App-Kopf nichts verdeckt
     // Komfort: Klasse 6–8 → drei Zeilen
     await m.locator('summary', { hasText: 'Mehrere Klassen' }).click(); await m.getByLabel('Klasse von').fill('6'); await m.getByLabel('Klasse bis').fill('8'); await m.getByRole('button', { name: 'Zeilen erzeugen' }).click();
     assert.equal(await m.locator('.lr-zd-bed').count(), 5); await page.waitForTimeout(600);
-    await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-maske-vorschau-400.png`, fullPage: true });
     await m.getByRole('button', { name: 'Speichern' }).click(); await m.waitFor({ state: 'detached' });
     const s = srv.aufrufe.find((x) => x.a === 'schule_ziel_setzen'); assert.equal(s.d.ziel_id, 12); assert.equal(s.d.bedingungen.length, 5);
     assert.deepEqual(s.d.bedingungen.slice(2).map((b) => b.klasse), [6, 7, 8]); await page.close(); }
@@ -9490,4 +9503,29 @@ test('App-24 Lehrer: Zeile im Überblick, „ändern“ klappt die Maske mit Liv
     const m = page.locator('.lr-zd-maske'); await m.locator('input[type="date"]').fill('2027-03-01'); await page.getByText('noch nicht verfügbar').first().waitFor(); await page.close(); }
   { const { page } = await setup(t, { anpassen: zdServer(undefined) }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lw-ue, .card').first().waitFor(); await page.waitForTimeout(400);
     assert.equal(await page.locator('.lr-zd-lehrer').count(), 0, 'Feld fehlt: nichts'); await page.close(); }
+});
+
+test('App-24 Lehrer: erreichtes Ziel – Zeile „geschafft am … · wieder offen: n · ablegen · neues Ziel“; Ablegen mit Rückfrage, danach verschwindet der Stempel beim Kind (kein alter Stand)', async (t) => {
+  let ziel = ZD_ZIEL('geschafft', { wieder_offen: 3 }); const srv0 = zdServer(undefined);
+  const f = (a, e, d) => { if (a === 'schule_ziel_abloesen') { f.aufrufe.push(a); ziel = null; return { ok: true, abgeloest: 12 }; } const r = srv0(a, e, d); if (!r) return r;
+    if (a === 'schule_konto') { const z = ziel ? { ...ziel } : null; if (z) { delete z.prognosen; delete z.wieder_offen; } return { ...r, ziel: z }; }
+    if (a === 'schule_uebersicht') return { ...r, lernende: (r.lernende || []).map((l) => (l.id === 1 ? { ...l, ziel } : l)) }; return r; };
+  f.neueAktionen = true; f.aufrufe = [];
+  const { page } = await setup(t, { anpassen: f }); await page.setViewportSize({ width: 400, height: 900 });
+  await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd[data-lage="geschafft"]').waitFor();
+  await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lr-zd-zeile'); await z.waitFor(); await page.waitForTimeout(200);
+  assert.equal((await z.innerText()).trim(), 'Ziel 31.01. · geschafft am 28.11. · wieder offen: 3 · ablegen · neues Ziel');
+  let frage = ''; page.once('dialog', (dl) => { frage = dl.message(); dl.accept(); });
+  await z.getByRole('button', { name: 'ablegen' }).click(); await page.getByText('Ziel setzen').waitFor();
+  assert.match(frage, /verschwinden bei den Kindern/); assert.deepEqual(f.aufrufe, ['schule_ziel_abloesen']);
+  await page.goto(origin + '/#/reise/1'); await page.locator('.lr-kopf').first().waitFor(); await page.waitForTimeout(300); // Standard-Gestaltung der Tests (alt): Stempel unter dem Kopf
+  assert.equal(await page.locator('.lr-zd').count(), 0, 'nach dem Ablegen kein Stempel (Kurzspeicher verworfen)');
+});
+test('Klärung 0.98.0: „Für Eltern“-Kästen der Formel-Karten sieht das Kind (eigener Zugang) nicht, Eltern in der Kinderansicht schon', async (t) => {
+  { const { page } = await setup(t, { lernSeite: true, rolle: 'kind' }); await page.goto(origin + '/lernen/');
+    await page.getByLabel('Lern-Code').fill('ABCD-EFGH-JKLM'); await page.getByRole('button', { name: 'Anmelden' }).click(); await page.waitForURL(/#\/reise\/1$/);
+    await page.goto(origin + '/lernen/#/regeln/1-tafel-formeln-flaechen'); await page.locator('#ru-tf-drachen').waitFor();
+    assert.equal(await page.locator('.ru-tafel-erw').count(), 0, 'Kind: keine „Für Eltern“-Kästen'); assert.equal(await page.locator('.ru-ae').count(), 0, 'Kind: kein „Ändern lassen“'); await page.close(); }
+  { const { page } = await setup(t, {}); await page.goto(origin + '/#/regeln/1-tafel-formeln-flaechen'); await page.locator('#ru-tf-drachen').waitFor();
+    assert.ok(await page.locator('.ru-tafel-erw').count() > 0, 'Eltern in der Kinderansicht: sichtbar'); await page.close(); }
 });

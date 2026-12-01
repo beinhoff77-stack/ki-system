@@ -507,11 +507,14 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
   // Startseite: kleines Tafel-Zeichen mit Zahl in der Zeile des Gebiets (ausgeschrieben für Screenreader und als Titel) – die Zeile bleibt einzeilig, alle Gebiete im ersten Bildschirm
   const blickHinweis = (name) => { const n = blickZahl(name); const w = `${n} ${n === 1 ? 'Übersicht' : 'Übersichten'}`; return n ? ` <span class="ru-blick-hinweis" title="${w}">${TAFEL_SYM}${n}<span class="ru-unsichtbar"> ${n === 1 ? 'Übersicht' : 'Übersichten'}</span></span>` : ''; };
   const gebietFarbe = (name) => (PLANET[name] ? PLANET[name].kuerzel : 'sonne');
+  const unterTitel = (u) => u.titel.replace(/^Formeln: /, '') + ' im Einzelnen'; // „Flächen und Umfänge im Einzelnen“, „Körper im Einzelnen“
   function aufEinenBlick(name) {
     const tl = blickTafeln(name), so = blickSonst(name); if (!tl.length && !so.length) return '';
     const karte = (href, t, titel, klein, chip) => `<a class="ru-blick-k" href="${href}">${t.ikon}<span class="ru-blick-t"><b>${esc(titel)}</b><small>${klein}</small>${chip ? `<span class="ru-tafel-chip">${esc(chip)}</span>` : ''}</span><span class="ru-tafel-pf" aria-hidden="true">›</span></a>`;
     const eintraege = tl.map((t) => { const unter = I.TAFELN.filter((u) => u.unter === t.id && (u.gebiete || []).includes(name));
-      return `<li class="ru-blick-e">${karte(Z(adr.tafel(t.id)), t, t.titel, esc(t.kurz), t.chip)}${unter.length ? `<p class="ru-blick-unter">${unter.map((u) => `<a href="${Z(adr.tafel(u.id))}">${esc(u.titel.replace(/^Formeln: /, ''))} im Einzelnen ›</a>`).join('')}</p>` : ''}</li>`; });
+      // App-22: Unter-Tafeln (tafel.unter) bekommen im Gebiet eine eigene Kachel wie ihre Ober-Tafel (Symbol, Titel, eine Zeile Beschreibung) statt eines Textlinks
+      return [`<li class="ru-blick-e">${karte(Z(adr.tafel(t.id)), t, t.titel, esc(t.kurz), t.chip)}</li>`,
+        ...unter.map((u) => `<li class="ru-blick-e ru-blick-e-unter">${karte(Z(adr.tafel(u.id)), u, unterTitel(u), esc((TAFEL_SICHT[u.id] || [])[1] || u.kurz), u.chip)}</li>`)].join(''); });
     if (so.length) { const f = TAFEL.formeln, ziel = so.length === 1 ? adr.tafel('formeln', 'so-' + so[0].gesetz.toLowerCase()) : adr.tafel('formeln', 'sonst');
       eintraege.push(`<li class="ru-blick-e">${karte(Z(ziel), f, f.titel + ' · Was man sonst noch braucht', so.map((z) => esc(GESETZ[z.gesetz].name)).join(' · '), '')}</li>`); }
     return `<section class="ru-blick" data-gebiet="${esc(gebietFarbe(name))}" aria-labelledby="ru-blick-kopf"><h2 class="ru-ueber" id="ru-blick-kopf">${TAFEL_SYM}Auf einen Blick</h2><ul class="ru-blick-liste">${eintraege.join('')}</ul></section>`;
@@ -596,10 +599,19 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
     for (const f of k.zeilen) { if (ohneMantel && /^Mantel/.test(teilName(f))) continue; const i = sp.findIndex(([, re]) => re.test(teilName(f))); zellen[i].push(formelHtml(f, formelLabel(f, k, sp[i][0]))); }
     return zellen.map((z) => (z.length ? z.join('') : '<span class="ru-tafel-leer" aria-label="keine Formel auf der Tafel">–</span>'));
   }
+  // App-22: jeder Buchstabe nur einmal ohne Zuordnung. Gleicher Buchstabe mit anderem Namen in DERSELBEN Figur (z. B. M: Mantelflächeninhalt/Mantelfläche)
+  // → einmal (erster Name). In VERSCHIEDENEN Figuren einer Karte (Drachenviereck und Raute: a) → je Figur eine Zeile mit Zusatz „(Raute)“.
+  function bezeichnungsListe(k) {
+    const liste = [];
+    for (const f of [...k.zeilen, ...k.zusatz]) for (const g of [f.ergebnis, ...(f.groessen || [])]) {
+      const figur = f.figur || k.name, gleich = liste.filter((x) => x.g.zeichen === g.zeichen);
+      if (gleich.some((x) => x.g.name === g.name || x.figur === figur)) continue;
+      liste.push({ g, figur });
+    }
+    return liste.map((x) => ({ ...x, zusatz: liste.some((y) => y !== x && y.g.zeichen === x.g.zeichen) && x.figur !== k.name ? x.figur : null }));
+  }
   function bezeichnungen(k) {
-    const seen = new Map();
-    for (const f of [...k.zeilen, ...k.zusatz]) for (const g of [f.ergebnis, ...(f.groessen || [])]) { const key = g.zeichen + '|' + g.name; if (![...seen.keys()].some((x) => x === key)) seen.set(key, g); }
-    return `<dl class="ru-tafel-bez">${[...seen.values()].map((g) => `<div><dt>${esc(g.zeichen)}</dt><dd>${esc(g.name)}${g.einheit ? ` <span class="ru-leise">(in ${esc(g.einheit)})</span>` : ''}</dd></div>`).join('')}</dl>`;
+    return `<dl class="ru-tafel-bez">${bezeichnungsListe(k).map(({ g, zusatz }) => `<div><dt>${esc(g.zeichen)}</dt><dd>${esc(g.name)}${zusatz ? ` <span class="ru-tafel-bez-fig">(${esc(zusatz)})</span>` : ''}${g.einheit ? ` <span class="ru-leise">(in ${esc(g.einheit)})</span>` : ''}</dd></div>`).join('')}</dl>`;
   }
   const bedingungen = (liste, k) => { const b = liste.filter((f) => f.bedingung && f.bedingung !== '–'); return b.length ? `<ul class="ru-tafel-liste ru-tafel-bed">${b.map((f) => `<li><b>${esc(teilName(f))}${f.figur !== k.name ? ' (' + esc(f.figur) + ')' : ''}:</b> ${nb(f.bedingung)}</li>`).join('')}</ul>` : ''; };
   const beispiele = (liste) => `<ul class="ru-tafel-liste ru-tafel-bsp-liste">${liste.filter((f) => f.beispiel).map((f) => `<li><span class="ru-rechnung">${nb(f.beispiel.rechnung)}</span>${f.beispiel.hilfe ? ` <small>${nb(f.beispiel.hilfe)}</small>` : ''}</li>`).join('')}</ul>`;
@@ -632,7 +644,9 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
   function tafelFormeln(t) {
     const F = TAFEL['formeln-flaechen'], K = TAFEL['formeln-koerper'];
     const legende = (q) => (q && q.groessenarten ? `<p class="ru-tafel-hinweis">${Object.entries(q.groessenarten).filter(([k]) => k !== 'Winkel').map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(' · ')}. Tippe auf eine Zeile für Bezeichnungen und Bedingungen.</p>` : '');
-    return `${F ? tfKarte(t, 'flaechen', 'Ebene Figuren', `${formelMatrix(F, 'Figur')}${legende(F)}<p class="ru-tafel-weiter"><a class="ru-tafel-warum" href="${Z(adr.tafel(F.id))}">Alle Figuren mit Beispielen ›</a></p>`, { klasse: 'ru-tafel-erste' }) : ''}
+    // App-22: zwei deutliche Knöpfe zu den Einzelansichten über der Tabelle
+    const einzeln = [F, K].filter(Boolean).map((q) => `<a class="ru-tafel-einzeln-k" href="${Z(adr.tafel(q.id))}">${q.ikon}<span><b>${esc(unterTitel(q))}</b><small>${esc((TAFEL_SICHT[q.id] || [])[1] || q.kurz)}</small></span><span class="ru-tafel-pf" aria-hidden="true">›</span></a>`).join('');
+    return `${einzeln ? `<nav class="ru-tafel-einzeln" aria-label="Einzelansichten">${einzeln}</nav>` : ''}${F ? tfKarte(t, 'flaechen', 'Ebene Figuren', `${formelMatrix(F, 'Figur')}${legende(F)}<p class="ru-tafel-weiter"><a class="ru-tafel-warum" href="${Z(adr.tafel(F.id))}">Alle Figuren mit Beispielen ›</a></p>`, { klasse: 'ru-tafel-erste' }) : ''}
       ${K ? tfKarte(t, 'koerper', 'Körper', `${formelMatrix(K, 'Körper')}<p class="ru-tafel-hinweis">Volumen in cm³, Oberfläche und Mantel in cm². G ist der Flächeninhalt der Grundfläche, M der Mantelflächeninhalt des Körpers.</p><p class="ru-tafel-weiter"><a class="ru-tafel-warum" href="${Z(adr.tafel(K.id))}">Alle Körper mit Beispielen ›</a></p>`) : ''}
       ${tfKarte(t, 'sonst', 'Was man sonst noch braucht', matrix(['Wofür', 'Formel oder Regel'], (t.sonst || []).map(sonstZeile).filter(Boolean), { titel: 'Weitere Formeln', klasse: 'ru-tafel-sonst' }))}`;
   }
@@ -640,7 +654,7 @@ function ruSichten(I, ziel, zustand, ansicht = 'kind') {
   function tafelFormelKarten(t) {
     const sp = SPALTEN[t.id];
     return `<div class="ru-tafel-figuren">${t.karten.map((k) => { const zellen = karteSpalten(t, k);
-      return `<section class="ru-tafel-figur" id="ru-tf-${k.anker}"${dkl(k.kl)}><div class="ru-tafel-bild">${k.bild}</div><div class="ru-tafel-figur-kt">${aeKopf(`<h2 class="ru-tafel-h2">${esc(k.name)}</h2>`, tfAe(t, k.anker, k.name, 'Karte'))}${tfKl(k.kl)}</div>
+      return `<section class="ru-tafel-figur" id="ru-tf-${k.anker}"${dkl(k.kl)}><div class="ru-tafel-bild">${k.bild}</div><div class="ru-tafel-figur-kt"><h2 class="ru-tafel-h2 ru-tafel-figur-titel" lang="de">${esc(k.name)}</h2>${tfKl(k.kl)}${(() => { const kn = tfAe(t, k.anker, k.name, 'Karte'); return kn ? `<div class="ru-ae-kopf ru-tafel-figur-ae">${kn}</div>` : ''; })()}</div>
         <dl class="ru-tafel-fdl">${sp.map(([s], i) => `<dt>${s}</dt><dd>${zellen[i]}</dd>`).join('')}</dl>
         ${tfH3('Bezeichnungen')}${bezeichnungen(k)}${bedingungen(k.zeilen, k)}${tfMehr('Beispiele', beispiele(k.zeilen) + zusatzHtml(k))}${tfRegeln(karteKenn(k))}${karteErw(k)}</section>`; }).join('')}</div>`;
   }
@@ -827,11 +841,12 @@ async function viewRegeln(arg) {
   const schluessel = istKind ? 'kind:' + k.kindId : 'eltern'; // Eltern: Liste, Blatt und Kinderansicht teilen Kopf und Suchfeld
   const weiter = ruAktiv && ruAktiv.schluessel === schluessel && ruAktiv.wurzel.isConnected;
   if (!weiter && !ruDaten) loading('Regel-Universum wird geladen …');
-  const kindP = istKind && !weiter ? lernLadeKind(k.kindId, { still: true }).then((d) => d?.kind || null).catch(() => null) : Promise.resolve(null);
-  let I; try { I = await ruDatenHolen(); } catch (err) { if (live()) ruFehler(err, istKind ? (await kindP) || { id: k.kindId } : null); return; }
-  const kind = await kindP;
+  const kindP = istKind && !weiter ? lernLadeKind(k.kindId, { still: true }).catch(() => null) : Promise.resolve(null);
+  const bezugP = istKind ? ruBezugHolen().catch(() => null) : Promise.resolve(null); // App-20: „Kommt bei dir vor in“ (fehlt die Datei: ohne Abschnitt)
+  let I; try { I = await ruDatenHolen(); } catch (err) { if (live()) ruFehler(err, istKind ? (await kindP)?.kind || { id: k.kindId } : null); return; }
+  const d = await kindP; const kind = d?.kind || null; await bezugP;
   if (!live()) return;
-  if (!weiter) ruAktiv = ruAufbauen(I, k, kind || (istKind ? { id: k.kindId } : null), schluessel);
+  if (!weiter) { ruAktiv = ruAufbauen(I, k, kind || (istKind ? { id: k.kindId } : null), schluessel); ruAktiv.d = d; }
   ruZeigen(k.h);
 }
 // Daten nicht geladen (kein Netz, Serverfehler): verständliche Meldung mit „Noch einmal versuchen“; beim Kind im eigenen Rahmen (Menü bleibt)
@@ -843,10 +858,11 @@ function ruFehler(err, kind) {
     el('p', { class: 'small muted' }, String(err?.message || err)));
   lernErsetze(main, kind ? lernRahmen(kind, 'regeln', box) : box);
 }
+const ruGestaltung = (kind) => (kind ? (lernGestaltung(kind) === 'tag' ? 'hell' : lernGestaltung(kind) === 'nacht' ? 'nacht' : matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'hell')
+  : matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'hell');
 function ruAufbauen(I, k, kind, schluessel) {
   const ziel = (h) => (h === 'liste' ? '#/regeln' : h.startsWith('lehrer-') ? '#/regeln/' + h : '#/regeln/' + k.praefix + h);
-  const g = kind ? (lernGestaltung(kind) === 'tag' ? 'hell' : lernGestaltung(kind) === 'nacht' ? 'nacht' : matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'hell')
-    : matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'hell';
+  const g = ruGestaltung(kind);
   // Rolle wie in der übrigen App (lernRolle): Ist ein Kind angemeldet, gibt es nie „Ändern lassen“. Öffnet ein angemeldeter Erwachsener
   // in der Eltern-App die Universum-Ansicht eines Kindes (#/regeln/<id>-…), sieht er den Knopf – wie auf den Flugseiten (leitung). Entscheidung des Nutzers 27.11.
   const alsKind = typeof lernRolle !== 'function' || lernRolle() === 'kind';
@@ -921,6 +937,7 @@ function ruZeigen(h) {
   const gm = h.match(/^gebiet-([a-z]+)$/);
   if (gm) ruZustand.gebiet = (ruAktiv.sichten.gebietName || (() => null))(gm[1]); else if (h === 'sonne') ruZustand.gebiet = 'Sonne'; else if (!h.startsWith('tafel-')) ruZustand.gebiet = null;
   seite.innerHTML = sichten.seite(h);
+  ruVorkommenEinsetzen(seite, h, ruAktiv.d);
   const e = ruEbene(h), vorher = ruLetzte;
   ruAktiv.wurzel.classList.toggle('ru-weltraum', e <= 1 && h !== 'liste');
   if (vorher.h && e !== vorher.e && !matchMedia('(prefers-reduced-motion: reduce)').matches && seite.animate)
@@ -932,4 +949,102 @@ function ruZeigen(h) {
   if (anker && ruTafelSprung(seite, anker)) { ruLetzte = { h, e }; return; }
   if (!(h.startsWith('klassen') && vorher.h.startsWith('klassen')) && h !== 'suche') scrollTo(0, 0);
   ruLetzte = { h, e };
+}
+
+// ===================== App-20 (0.98.0): Regel-Universum ↔ Erklärungen – nur freiwillig, keine Messung, keine neue Serverabfrage =====================
+// Daten: daten/regelbezug.json (tools/regeln_bauen.cjs aus inhalte/plan/regelbezug-lernkarten.json): Hauptregel je Thema und Lernkarte.
+// Schritt 1: unter der Erklärung einer Etappe ein leiser Link „Dazu im Regel-Universum: <Regel>“. Er öffnet das Blatt der Regel ÜBER der Seite
+//   (kein Wechsel der Adresse) – „‹ Zurück“, die Zurück-Taste oder Escape schließen es; Erklärung bzw. Aufgabe samt Eingabe bleiben, wie sie waren.
+//   Etappen ohne Regel (auch „keine Regel“ der Redaktion) bekommen keinen Link.
+// Schritt 2: auf dem Blatt einer Rechenregel oder Idee (Kinderansicht) „Kommt bei dir vor in“: Etappen mit dieser Hauptregel in der Klasse des Kindes ± 1,
+//   Stand aus der schon geladenen Reisekarte (staedte[].stand) – ist sie in dieser Sitzung nicht geladen, steht die Liste ohne Stand da. Antippen
+//   öffnet die Erklärung der Etappe, wenn der Flug zu den Flügen des Kindes gehört (sonst ohne Link). Bis 6 Einträge, der Rest aufklappbar.
+let ruBezug = null, ruBezugP = null;
+const ruBezugUrl = () => (typeof LERN_SEITE !== 'undefined' && LERN_SEITE ? '../' : '') + 'daten/regelbezug.json?v=' + APP_VERSION;
+function ruBezugHolen() {
+  if (ruBezug) return Promise.resolve(ruBezug);
+  if (!ruBezugP) ruBezugP = fetch(ruBezugUrl()).then((r) => { if (!r.ok) throw new Error('Regelbezug nicht erreichbar (' + r.status + ')'); return r.json(); })
+    .then((d) => (ruBezug = d)).finally(() => { ruBezugP = null; });
+  return ruBezugP;
+}
+// Hauptregel einer Etappe: erst das Thema selbst, dann das Grundthema (geteilte Themen, teil_stamm)
+function ruRegelDerEtappe(B, themen, lernziel) {
+  for (const t of themen) { const k = t && B?.karten?.[t]?.[lernziel]; if (k && B.regeln[k]) return { kennung: k, ...B.regeln[k] }; }
+  return null;
+}
+// Schritt 1: Platzhalter, der sich füllt, sobald die kleine Datei da ist (sonst bleibt er leer – nichts drängt sich auf)
+function ruErklLink({ themen, lernziel, kind = null, zurueck = 'Zurück' }) {
+  const box = el('p', { class: 'lr-ru-bezug', hidden: true });
+  ruBezugHolen().then((B) => {
+    const r = ruRegelDerEtappe(B, themen, lernziel); if (!r) return;
+    lernErsetze(box, el('span', { class: 'lr-ru-bezug-vor' }, 'Dazu im Regel-Universum: '),
+      el('button', { type: 'button', class: 'lr-textlink lr-ru-bezug-link', onclick: (ev) => ruBlattOeffnen(r.h, { kind, zurueck, vorher: ev.currentTarget }) }, r.name + ' ›'));
+    box.hidden = false; box.dataset.kennung = r.kennung;
+  }).catch(() => null);
+  return box;
+}
+// Blatt über der Seite: Universum-Seiten im eigenen Rahmen, interne Verweise bleiben im Blatt (#ru-blatt:<adresse>), kein Adresswechsel
+async function ruBlattOeffnen(h, { kind = null, zurueck = 'Zurück', vorher = null } = {}) {
+  let I; try { I = await ruDatenHolen(); } catch { return; }
+  document.querySelectorAll('.ru-blatt').forEach((x) => x.remove());
+  const sichten = ruSichten(I, (x) => '#ru-blatt:' + x, { ...ruZustand }, 'kind');
+  const seite = el('div', { class: 'ru-seite' });
+  let offen = true;
+  const entfernen = () => { if (!offen) return; offen = false; removeEventListener('popstate', beiZurueck); blatt.remove(); vorher?.focus?.({ preventScroll: true }); };
+  const beiZurueck = () => entfernen();
+  const schliessen = () => { if (history.state?.ruBlatt) history.back(); else entfernen(); };
+  const knopf = el('button', { type: 'button', class: 'lr-knopf-zweit lr-knopf-klein ru-blatt-zu' }, '‹ ' + zurueck);
+  knopf.addEventListener('click', schliessen);
+  const wurzel = el('div', { class: 'ru ru-im-kind ru-blatt-innen', 'data-ru-g': ruGestaltung(kind) }, el('div', { class: 'ru-blatt-kopf' }, knopf), seite);
+  wurzel.insertAdjacentHTML('afterbegin', RU_DEFS);
+  const blatt = el('div', { class: 'ru-blatt', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Regel-Universum' }, wurzel);
+  const zeigen = (x) => { seite.innerHTML = sichten.seite(x); if (seite.querySelector('.ru-tafel-seite')) ruTafelFilter(seite); wurzel.scrollTop = 0; blatt.scrollTop = 0; };
+  seite.addEventListener('click', (ev) => {
+    if (ruTafelKlick(ev.target, seite)) return;
+    const a = ev.target.closest('a[href]'); if (!a) return;
+    const ziel = a.getAttribute('href'); ev.preventDefault(); // nichts im Blatt verlässt die Seite
+    if (ziel.startsWith('#ru-blatt:')) zeigen(ziel.slice(10));
+  });
+  blatt.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') schliessen(); });
+  addEventListener('hashchange', entfernen, { once: true });
+  addEventListener('popstate', beiZurueck);
+  try { history.pushState({ ruBlatt: true }, '', location.href); } catch { /* ohne Verlauf: nur der Knopf schließt */ }
+  document.body.append(blatt); zeigen(h); knopf.focus({ preventScroll: true });
+  return blatt;
+}
+// Schritt 2: Abschnitt „Kommt bei dir vor in“ (nur Kinderansicht mit Lernstand des Kindes, nur Rechenregel- und Ideen-Blätter)
+function ruVorkommen(B, kennung, d) {
+  const kind = d?.kind; if (!B || !kind?.id) return null;
+  const sa = kind.schulart || 'gym_by';
+  const kl0 = Number(kind.stufen?.[sa]) || (sa === 'ib_myp' ? Number(kind.klasse) - 5 : Number(kind.klasse)) || null;
+  const karte = typeof lernReiseKarteAlt !== 'undefined' ? lernReiseKarteAlt.get(Number(kind.id)) : null;
+  const fluege = karte ? (karte.kontinente || []).flatMap((ko) => ko.fluege || []) : [];
+  const zeilen = (B.etappen[kennung] || []).map(([t, nr, lz, titel]) => {
+    const th = B.themen[t] || {}; const kl = Number(th.kl?.[sa]) || null;
+    const fs = fluege.filter((f) => Number(f.thema_id) === t || Number(f.teil_stamm) === t);
+    const hit = fs.map((f) => ({ f, c: (f.staedte || []).find((c) => c.lernziel === lz) })).find((x) => x.c) || null;
+    const themaE = hit ? Number(hit.f.thema_id) : t; const nrE = hit ? Number(hit.c.nr) : (fs.length > 1 ? null : nr);
+    const e = (d.mit || []).find((x) => Number(x.thema_id) === themaE) || null;
+    let stand = null;
+    if (karte && hit) stand = ['gelandet', 'sicher'].includes(hit.c.stand) ? 'sitzt' : ['begonnen', 'wieder_offen'].includes(hit.c.stand) ? 'offen'
+      : e && (e.gruppe === 'jetzt' || e.fertig > 0 || e.laeuft) ? 'offen' : 'noch nicht dran';
+    return { t, lz, titel, kl, ort: hit?.c?.name || th.ort || '', flug: th.titel || '', stand, href: e && nrE ? `#/lerneinheit/${kind.id}-${e.id}-erklaeren-${nrE}` : null };
+  }).filter((z) => !kl0 || (z.kl && Math.abs(z.kl - kl0) <= 1))
+    .sort((a, b) => Math.abs(a.kl - kl0) - Math.abs(b.kl - kl0) || a.kl - b.kl);
+  if (!zeilen.length) return null;
+  const KLASSE = (k) => (sa === 'ib_myp' ? 'MYP-Jahr ' + k : 'Klasse ' + k);
+  const zeile = (z) => { const inhalt = [el('b', { class: 'ru-vk-titel' }, z.titel), el('small', { class: 'ru-vk-wo' }, [z.ort, z.flug, z.kl ? KLASSE(z.kl) : ''].filter(Boolean).join(' · ')),
+    z.stand ? el('span', { class: 'ru-vk-stand ru-vk-' + z.stand.replace(/ /g, '-') }, z.stand) : null];
+    return el('li', {}, z.href ? el('a', { class: 'ru-vk-ziel', href: z.href }, ...inhalt) : el('span', { class: 'ru-vk-ziel ru-vk-ohne' }, ...inhalt)); };
+  const erste = zeilen.slice(0, 6), rest = zeilen.slice(6);
+  return el('section', { class: 'ru-vorkommen', 'aria-label': 'Kommt bei dir vor in' }, el('h2', { class: 'ru-ueber' }, 'Kommt bei dir vor in'),
+    el('ul', { class: 'ru-vk-liste' }, ...erste.map(zeile)),
+    rest.length ? el('details', { class: 'ru-vk-mehr' }, el('summary', {}, `Noch ${rest.length} ${rest.length === 1 ? 'Etappe' : 'Etappen'}`), el('ul', { class: 'ru-vk-liste' }, ...rest.map(zeile))) : null);
+}
+function ruVorkommenEinsetzen(seite, h, d) {
+  if (!d || !ruBezug || !/^(r\d+|idee-[a-z]+-\d+)$/.test(h)) return;
+  const kennung = Object.keys(ruBezug.regeln).find((k) => ruBezug.regeln[k].h === h); if (!kennung) return;
+  const box = ruVorkommen(ruBezug, kennung, d); if (!box) return;
+  const ort = seite.firstElementChild || seite; const blaettern = ort.querySelector(':scope > .ru-blaettern');
+  if (blaettern) blaettern.before(box); else ort.append(box);
 }

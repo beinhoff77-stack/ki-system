@@ -66,6 +66,15 @@ def test_register():
         f.write_text(json.dumps({**e, 'pruefart': 'raten'}) + '\n', encoding='utf-8')
         try: AR.pruefstand_lesen(f); raise AssertionError('ungültige Prüfart angenommen')
         except SystemExit: pass
+    # Lesungen: Import idempotent (zweiter Lauf auf den geschriebenen Prüfstand bringt nichts Neues)
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / 'p.jsonl'
+        neu, _ = AR.lesungen_importieren(z, pfad=f)
+        assert neu and all(e['pruefart'] == 'kinderansicht' and e['abdeckung'] in ('einzeln', 'vorlage') for e in neu)
+        f.write_text(''.join(json.dumps(e, ensure_ascii=False) + '\n' for e in neu), encoding='utf-8')
+        assert len(AR.pruefstand_lesen(f)) == len(neu)
+        neu2, _ = AR.lesungen_importieren(z, pfad=f)
+        assert neu2 == []
     print(f'Register: {len(z)} Aufgaben, Quellen {q}, {len(bb)} Berichtigungen mit Vorgänger')
     return z
 
@@ -142,6 +151,38 @@ insert into schule.aufgabe (einheit_id, pool, frage) values ((select id from sch
             frei = [x['hash'] for x in z if AR.gruppe(x) == g and x['freigabe'] != 'nein_ersetzt']
             assert t1[g]['hash_summe_frei'] == AR.summe(frei), g
         print(f'Postgres: {len(z)} Aufgaben eingespielt; Abfrage 2 – alle Einzel-Hashes gleich; Abfrage 1 – {len(zf)} Gruppen, Zahl und Hash-Summen gleich')
+        # Kurzfassung (aufgaben_register_abgleich_kurz.sql): je Abfrage < 4 kB; Ergebnis als JSON-Zeilen wie der Projektleiter es ablegt
+        kurz = (WURZEL / 'tools/aufgaben_register_abgleich_kurz.sql').read_text(encoding='utf-8')
+        k1, k2 = [x.strip() + ';' for x in re.split(r';\s*\n', kurz) if 'select' in x][:2]
+        assert len(k1.encode()) < 4000 and len(k2.encode()) < 4000
+
+        def jsonzeilen(q):
+            f = Path(pg.dir) / 'q.sql'
+            f.write_text(q, encoding='utf-8'); os.chmod(f, 0o644)
+            p = subprocess.run([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '-t', '-A', '-f', str(f)], capture_output=True, text=True)
+            assert p.returncode == 0, p.stderr[-2000:]
+            return [x for x in p.stdout.splitlines() if x.strip()]
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f1 = Path(d) / 'themen.jsonl'
+            zl = jsonzeilen(k1)
+            assert max(len(x) for x in zl) < 120, max(len(x) for x in zl)
+            f1.write_text('\n'.join(zl) + '\n', encoding='utf-8')
+            t1k = {r['thema']: r for r in AR.lies_csv(f1)}
+            assert set(t1k) == set(zf)
+            assert all(int(t1k[g]['anzahl']) == v['anzahl'] and v['hash_summe'].startswith(t1k[g]['hash_summe']) for g, v in zf.items())
+            # Abfrage 2 seitenweise für ein Thema, alle Seiten in eine Datei
+            f2 = Path(d) / 'thema.jsonl'; seiten = []
+            for off in range(0, 5000, 400):
+                q = k2.replace('offset 0;', f'offset {off};')
+                zl = jsonzeilen(q)
+                if not zl: break
+                seiten += zl
+            f2.write_text('\n'.join(seiten) + '\n', encoding='utf-8')
+            beide, nur_reg, nur_db = AR.abgleich(z, AR.lies_csv(f2))
+            n_lin = sum(1 for x in z if AR.gruppe(x) == 'funktionen.linear')
+            assert beide == n_lin and not nur_reg and not nur_db, (beide, n_lin, len(nur_reg), len(nur_db))
+        print(f'Kurzfassung: Abfrage 1 als JSON-Zeilen gleich; Abfrage 2 in {len(seiten) // 400 + 1} Seiten für funktionen.linear ({n_lin} Aufgaben) gleich')
         # Gegenprobe: eine Aufgabe in der Datenbank geändert (Toleranz) -> genau eine Abweichung in beiden Richtungen
         pg.sql("update schule.aufgabe set loesung = loesung || '{\"toleranz\": 0.5}' where id = (select min(id) from schule.aufgabe where loesung ? 'wert');")
         beide, nur_reg, nur_db = AR.abgleich(z, csvsql(a2))

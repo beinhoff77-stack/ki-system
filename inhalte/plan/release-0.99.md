@@ -1,6 +1,6 @@
 # Release 0.99.0 – Zieldatum je Kind (App-24, vorbereitet auf `helfer-app-zd`, NICHT live)
 
-Grundlage: `helfer-app-098` (0.98.0 / `v193`, enthält App-20/22/23) mit `lernen-app` 72613545 (ZD-S1 Fassung 2, Serverteil nicht eingespielt). Live nur nach „Live“ des Nutzers.
+Grundlage: `helfer-app-098` (0.98.0 / `v193`, enthält App-20/22/23) mit `lernen-app` 079f3051 (ZD-S1 Fassung 3a, Serverteil nicht eingespielt). Live nur nach „Live“ des Nutzers.
 
 ## Versionssprung 0.98.0 → 0.99.0, Cache `v193` → `v194`
 `index.html` 21 · `lernen/index.html` 6 · `app.js`, `lernen/schule.js` je 1 · `sw.js` `HUELLE` 24 + Cache-Name · `tests/lernen.test.cjs` 2 feste Versionsadressen.
@@ -14,3 +14,4 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 - **Ohne Server-Teil:** fehlt das Feld `ziel`, zeigt die App nichts (auch keine Lehrer-Zeile); fehlen die Aktionen, meldet die Maske „noch nicht verfügbar“.
 - **Caches:** `schule_ziel_setzen`/`_abloesen` sind Schreibaufrufe – die App verwirft dabei Konto- und Übersichts-Speicher (nur im Arbeitsspeicher, höchstens 15 s; nichts dauerhaft im Gerät). `schule_ziel_vorschau` gilt als Lesen.
 - **Datumsfeld:** `input type=date` mit `lang="de"`; die Anzeige im Feld folgt trotzdem der Sprache des Browsers (Chromium), alle übrigen Texte sind TT.MM.JJJJ.
+- **ZD-S1 Fassung 3:** `schule_ziel_pflegen` (einziger schreibender Zeitpunkt für „erreicht“) ruft die App nach jeder Antwort, in der eine Etappe neu sitzt, und beim Öffnen der Reisekarte mit Ziel – am Kurzspeicher vorbei (kein Neuladen der Ansicht); liefert sie ein anderes Ziel, wird nur der Stempel ersetzt; Fehler (Server alt) still. `grund` `keine_lerntage_mehr` → „keine Lerntage mehr“. Zieldatum im Formular höchstens 5 Jahre voraus. Edge-Funktion: `schule_ziel_pflegen: ['lernender_id']`.

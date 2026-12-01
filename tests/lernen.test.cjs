@@ -9529,3 +9529,21 @@ test('Klärung 0.98.0: „Für Eltern“-Kästen der Formel-Karten sieht das Kin
   { const { page } = await setup(t, {}); await page.goto(origin + '/#/regeln/1-tafel-formeln-flaechen'); await page.locator('#ru-tf-drachen').waitFor();
     assert.ok(await page.locator('.ru-tafel-erw').count() > 0, 'Eltern in der Kinderansicht: sichtbar'); await page.close(); }
 });
+test('App-24 (ZD-S1 Fassung 3): schule_ziel_pflegen beim Öffnen der Reisekarte mit Ziel und nach einer Landung; ohne Ziel kein Aufruf; neues Ziel aus der Antwort ersetzt nur den Stempel; keine_lerntage_mehr', async (t) => {
+  { let pflegeZiel = ZD_ZIEL('geschafft'); const srv = zdServer(ZD_ZIEL('im_plan')); const f = (a, e, d) => { if (a === 'schule_ziel_pflegen') { srv.aufrufe.push({ a, d }); return { ok: true, ziel: pflegeZiel }; } return srv(a, e, d); };
+    f.neueAktionen = true; const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: f });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd[data-lage="geschafft"]').waitFor(); // erst „im Plan“, dann aus der Pflege-Antwort „geschafft“
+    assert.equal(srv.aufrufe.filter((x) => x.a === 'schule_ziel_pflegen').length, 1); assert.equal(await page.locator('.rk-karte').count(), 1);
+    assert.equal(calls.filter((c) => c.aktion === 'schule_konto').length, 1, 'kein Neuladen der Ansicht durch die Pflege'); await page.close(); }
+  { const srv = zdServer(null); const { page } = await setup(t, { gestaltung: 'tag', anpassen: srv }); await page.goto(origin + '/#/reise/1'); await page.locator('.rk-karte').waitFor(); await page.waitForTimeout(400);
+    assert.equal(srv.aufrufe.filter((x) => x.a === 'schule_ziel_pflegen').length, 0, 'ohne Ziel kein Aufruf'); await page.close(); }
+  { const srv = zdServer(ZD_ZIEL('hinterher')); const f = (a, e, d) => { const r = srv(a, e, d);
+      if (a === 'schule_uebung_pruefen' && e) return { ok: true, format_ok: true, richtig: true, loesung: { wert: 2000 }, loesungsweg: 'So.', sterne: 10, karte: { ...(e.karte || {}), sitzt: true, fertig: true } }; return r; };
+    f.neueAktionen = true; const { page } = await setup(t, { gestaltung: 'tag', anpassen: f });
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByRole('textbox', { name: 'Antwort' }).fill('2 000'); await page.getByRole('button', { name: 'Prüfen' }).click();
+    for (let i = 0; i < 60 && !srv.aufrufe.some((x) => x.a === 'schule_ziel_pflegen'); i++) await page.waitForTimeout(50);
+    assert.ok(srv.aufrufe.some((x) => x.a === 'schule_ziel_pflegen' && x.d.lernender_id === 1), 'nach der Landung gepflegt'); await page.close(); }
+  { const z = ZD_ZIEL('hinterher', { prognose_datum: null, tage_abstand: null, grund: 'keine_lerntage_mehr', noetig_je_lerntag: null });
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor();
+    assert.match((await zd.locator('.zd-text').innerText()).replace(/\n+/g, '\n'), /Ziel\nZiel 31\.01\. · keine Lerntage mehr/); assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET'); await page.close(); }
+});

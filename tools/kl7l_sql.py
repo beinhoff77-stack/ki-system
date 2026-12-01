@@ -29,7 +29,7 @@ import regelbezug_sql as R  # noqa: E402
 
 AUS = WURZEL / 'tools/tests/aus'
 MIGRATION = WURZEL / 'supabase/migrations/20261215_kl7l_neue_etappen.sql'
-SCHREIBER_COMMIT = '8d345dd4'
+SCHREIBER_COMMIT = '8d345dd4 + Nacharbeit 1339'
 GRUPPEN = ('gym_by', 'rs_I', 'rs_II_III', 'myp_standard', 'myp_extended')
 
 # (Stamm-Thema, Teil, Lernziel, Anker = Etappe davor, Bezug = Pflicht wie diese Etappe, Lehrplan-Einträge wie der Bezug (nur RS), Stadt)
@@ -43,6 +43,8 @@ ETAPPEN = [
      {'name': 'Muhanga (Gitarama)', 'b': -2.074, 'l': 29.757, 'g': 202217, 'gn': 'Gitarama'}),
 ]
 SCHLUESSEL = {46: 'abbildungen.kongruenz', 44: 'geometrie.konstruktion'}
+# Gegenprüfung 1339: Regel-Link nur, wenn er fachlich trägt. seite_winkel (Seiten-Winkel-Beziehung) passt nicht zu id.geometrie.deckungsgleich -> keine Aufgaben-Regel.
+OHNE_REGEL = {'seite_winkel'}
 
 
 def md5(s):
@@ -65,8 +67,8 @@ def daten():
         assert kat.index(lz) == kat.index(anker) + 1, (lz, anker)
         assert lz in inh['bewertung']['lernziele_vertiefung'] and lz not in inh['bewertung']['lernziele_pflicht']
         kann = json.loads((WURZEL / 'inhalte/kann' / f'{schl}.json').read_text(encoding='utf-8'))['etappen'][lz]
-        regel = regeln['themen'][schl]['lernkarten'][lz]['regel']
-        assert regel and R.KENNUNG.match(regel), (lz, regel)
+        regel = None if lz in OHNE_REGEL else regeln['themen'][schl]['lernkarten'][lz]['regel']
+        assert regel is None or R.KENNUNG.match(regel), (lz, regel)
         aufgaben = []
         for i, a in enumerate(d['aufgaben']):
             if a['l'] != lz: continue
@@ -115,10 +117,12 @@ def paket(probe):
 -- JE KIND vorher/nachher (Bericht): Gruppe; je Teil Stufe, Etappen, gelandet, Route-Status; Schuljahr Klasse 7 (gym_by, rs_by: Etappen gesamt/
 --   gelandet, Pflicht gesamt/gelandet) aus schule.schuljahr_fluege_alle; Ziel (schule.ziel_rechnen, ZD-S1, falls eingespielt); nachbessern (NB-S)
 --   und thema_stufe aller ANDEREN Flüge müssen gleich bleiben. „wieder offen“ = Teil vorher komplett/wiederholung oder Ort fertig, nachher nicht.
--- ENTSCHEIDUNG DES NUTZERS (nach dem Live-Probelauf d4743bfe): Gym Klasse 7 darf sich ändern, aber NUR so: je Lernendem Etappen gesamt höchstens
---   +1 (seite_winkel als Kür in 44 Teil 1), gelandet höchstens +1 (nur ein fertiger Flug zählt mit allen Etappen), Pflicht gesamt und Pflicht gelandet
---   unverändert. Jede andere Gym-Änderung = Abbruch. „Wieder offen“ = Abbruch. Die Probe prüft genau denselben Weg: sie meldet „PROBELAUF bestanden“
+-- ENTSCHEIDUNG DES NUTZERS (nach dem Live-Probelauf d4743bfe, Gegenprüfung 1339): Gym Klasse 7 ändert sich je Lernendem GENAU so: Ersteinspielen
+--   Etappen gesamt +1 (seite_winkel als Kür in 44 Teil 1), gelandet, Pflicht gesamt und Pflicht gelandet unverändert; Zweitlauf alles unverändert. Jede andere Gym-Änderung = Abbruch. „Wieder offen“ = Abbruch. Die Probe prüft genau denselben Weg: sie meldet „PROBELAUF bestanden“
 --   nur, wenn das Einspielen durchliefe, sonst „PROBELAUF NICHT bestanden“ mit vollem Bericht.
+-- REGEL: Karten-Regel als Aufgaben-Regel nur für verketten (deckungsgleich) und mittelpunkt (abstand); seite_winkel ohne (passt fachlich nicht, 1339).
+-- ZIEL: nach dem Ersteinspielen schule.ziel_pflegen je Lernendem mit Ziel (falls ZD-S1 eingespielt), damit das gespeicherte Zieldatum die neuen Etappen kennt.
+-- DANACH: VTEST-S2-Probe erneut laufen lassen (Vergleich der Auswahl mit den neuen Etappen).
 -- Zustand: keine der drei Etappen da -> einspielen; alle drei vollständig da -> „schon eingespielt, nichts geändert“; sonst Abbruch.
 -- Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 300 s.
 do $kl7$
@@ -127,7 +131,7 @@ declare
   v_probe constant boolean := {'true' if probe else 'false'};
   x jsonb; a jsonb; f jsonb; r record; fehler text[] := '{{}}'; v_th bigint; v_e bigint; v_n int; v_da int := 0; v_zustand text;
   v_inh jsonb; v_pos int; v_status text; v_max int; v_id bigint; v_land bigint; v_c int; v_b jsonb; v_v jsonb; v_liste jsonb; v_k text;
-  v_vor jsonb; v_nach jsonb; v_kinder jsonb := '[]'::jsonb; v_wo jsonb := '[]'::jsonb; v_gym jsonb := '[]'::jsonb; v_gym_zu jsonb := '[]'::jsonb; v_stop text[] := '{{}}'; v_kurz jsonb; v_n_fb int := 0; v_n_rg int := 0;
+  v_vor jsonb; v_nach jsonb; v_kinder jsonb := '[]'::jsonb; v_wo jsonb := '[]'::jsonb; v_gym jsonb := '[]'::jsonb; v_gym_zu jsonb := '[]'::jsonb; v_stop text[] := '{{}}'; v_ziel jsonb := '[]'::jsonb; v_kurz jsonb; v_n_fb int := 0; v_n_rg int := 0;
   v_n_lz int; v_ab_vor int; v_ab_nach int; v_befund text[] := '{{}}'; v_lehrplan jsonb := '[]'::jsonb; v_zu record;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '300s', true);
@@ -275,7 +279,7 @@ begin
                                     and t.id not in (select id from kl_neu)) then
     raise exception 'KL7-L ABBRUCH – nichts geändert: weitere Aufgaben an den neuen Etappen'; end if;
   for r in select n.*, z.x zx, t as t from kl_neu n join kl_ziel z on z.nr = n.nr join schule.aufgabe t on t.id = n.id loop
-    if v_zustand = 'alt' then
+    if v_zustand = 'alt' and r.zx->>'regel' is not null then
       insert into schule.aufgabe_regel (aufgabe_id, regel) values (r.id, r.zx->>'regel');
       v_n_rg := v_n_rg + 1;
     end if;
@@ -364,14 +368,15 @@ begin
         v_wo := v_wo || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th', 'vorher', v_b, 'nachher', f); end if;
     end loop;
     if v_v->'sj7'->'gym_by' is distinct from x->'sj7'->'gym_by' then
-      v_gym := v_gym || jsonb_build_object('kind', x->'l', 'vorher', v_v->'sj7'->'gym_by', 'nachher', x->'sj7'->'gym_by');
-      -- erlaubt (Entscheidung des Nutzers): Etappen +0/+1, gelandet +0/+1, Pflicht und Pflicht gelandet gleich
-      if not (coalesce((x#>>'{{sj7,gym_by,etappen}}')::int, 0) - coalesce((v_v#>>'{{sj7,gym_by,etappen}}')::int, 0) between 0 and 1
-              and coalesce((x#>>'{{sj7,gym_by,gelandet}}')::int, 0) - coalesce((v_v#>>'{{sj7,gym_by,gelandet}}')::int, 0) between 0 and 1
-              and (x#>'{{sj7,gym_by,pflicht}}') is not distinct from (v_v#>'{{sj7,gym_by,pflicht}}')
-              and (x#>'{{sj7,gym_by,pflicht_gelandet}}') is not distinct from (v_v#>'{{sj7,gym_by,pflicht_gelandet}}')) then
-        v_gym_zu := v_gym_zu || jsonb_build_object('kind', x->'l', 'vorher', v_v->'sj7'->'gym_by', 'nachher', x->'sj7'->'gym_by');
-      end if;
+      v_gym := v_gym || jsonb_build_object('kind', x->'l', 'vorher', v_v->'sj7'->'gym_by', 'nachher', x->'sj7'->'gym_by'); end if;
+    -- Entscheidung des Nutzers / Gegenprüfung 1339: GENAU diese Deltas je Lernendem – Ersteinspielen: Etappen +1, gelandet 0, Pflicht 0, Pflicht gelandet 0;
+    -- Zweitlauf: alles 0. Gilt für ALLE Lernenden (Gym-Zahlen werden für jedes Kind gerechnet); fehlt die Zählung, ist das ebenfalls ein Befund.
+    if to_regprocedure('schule.schuljahr_fluege_alle(bigint, boolean)') is not null
+       and ((x#>>'{{sj7,gym_by,etappen}}')::int - (v_v#>>'{{sj7,gym_by,etappen}}')::int, (x#>>'{{sj7,gym_by,gelandet}}')::int - (v_v#>>'{{sj7,gym_by,gelandet}}')::int,
+            (x#>>'{{sj7,gym_by,pflicht}}')::int - (v_v#>>'{{sj7,gym_by,pflicht}}')::int, (x#>>'{{sj7,gym_by,pflicht_gelandet}}')::int - (v_v#>>'{{sj7,gym_by,pflicht_gelandet}}')::int)
+           is distinct from (case when v_zustand = 'alt' then 1 else 0 end, 0, 0, 0) then
+      v_gym_zu := v_gym_zu || jsonb_build_object('kind', x->'l', 'soll', case when v_zustand = 'alt' then '+1 Etappe, gelandet/Pflicht/Pflicht gelandet gleich' else 'alles gleich' end,
+                                                 'vorher', v_v->'sj7'->'gym_by', 'nachher', x->'sj7'->'gym_by');
     end if;
     v_kinder := v_kinder || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teile_vorher', v_v->'teile', 'teile_nachher', x->'teile',
                   'kl7_vorher', v_v->'sj7', 'kl7_nachher', x->'sj7', 'ziel_vorher', v_v->'ziel', 'ziel_nachher', x->'ziel');
@@ -384,7 +389,7 @@ begin
     'zuordnungen_der_teile', (select jsonb_object_agg(q.th, q.z) from (select z0.thema_id th, jsonb_agg(jsonb_build_object('eintrag', z0.eintrag_id, 'bezug', z0.bezug, 'pruefstatus', z0.pruefstatus, 'etappen', z0.etappen) order by z0.eintrag_id) z
                                from schule.zuordnung z0 where z0.thema_id in (select th from kl_ziel) group by z0.thema_id) q));
   if jsonb_array_length(v_wo) > 0 then v_stop := v_stop || format('ein geschaffter Flug würde wieder offen: %s', v_wo); end if;
-  if jsonb_array_length(v_gym_zu) > 0 then v_stop := v_stop || format('Gym Klasse 7 ändert sich mehr als erlaubt (+1 Etappe, Pflicht gleich): %s', v_gym_zu); end if;
+  if jsonb_array_length(v_gym_zu) > 0 then v_stop := v_stop || format('Gym Klasse 7 nicht genau wie erlaubt (Ersteinspielen +1 Etappe, sonst gleich): %s', v_gym_zu); end if;
   if cardinality(v_befund) > 0 then v_stop := v_stop || format('Vorprüfung: %s', array_to_string(v_befund, ' | ')); end if;
   if v_probe then
     raise exception 'KL7-L PROBELAUF % – % – Lehrplan: % – wieder offen: % – Gym Klasse 7: % – je Kind: % – ALLES zurückgerollt (nichts eingespielt)',
@@ -392,8 +397,14 @@ begin
       v_kurz::text, v_lehrplan::text, v_wo::text, v_gym::text, v_kinder::text;
   end if;
   if cardinality(v_stop) > 0 then raise exception 'KL7-L ABBRUCH – nichts geändert: %', array_to_string(v_stop, ' | '); end if;
+  -- Zieldatum (ZD-S1/S2): gespeichertes Ziel-Feld für Lernende mit Ziel neu pflegen (wie ZD-S2 beim Einspielen); nur beim Ersteinspielen
+  if v_zustand = 'alt' and to_regprocedure('schule.ziel_pflegen(bigint, timestamp with time zone)') is not null and to_regclass('schule.ziel') is not null then
+    for r in select distinct z.lernender_id from schule.ziel z where z.status <> 'abgeloest' order by 1 loop
+      v_ziel := v_ziel || jsonb_build_object('kind', r.lernender_id, 'ziel', schule.ziel_pflegen(r.lernender_id) - 'verlauf');
+    end loop;
+  end if;
   if v_zustand = 'neu' then raise notice 'KL7-L schon eingespielt, nichts geändert – %', v_kurz::text;
-  else raise notice 'KL7-L eingespielt – % – wieder offen: % – Gym Klasse 7: % – je Kind: %', v_kurz::text, v_wo::text, v_gym::text, v_kinder::text; end if;
+  else raise notice 'KL7-L eingespielt – % – Ziel gepflegt: % – wieder offen: % – Gym Klasse 7: % – je Kind: %', v_kurz::text, v_ziel::text, v_wo::text, v_gym::text, v_kinder::text; end if;
 end $kl7$;
 """
     return HILFEN + s

@@ -1,35 +1,30 @@
--- ZD-S2 „Ab dem Setzen zählen“: Tempo eines Ziels erst ab dem Starttag, neutrale Lage 'gestartet', seit_start und soll_ist (Einspielen).
+-- ZD-S2 „Ab dem Setzen zählen“: Tempo eines Ziels erst ab dem Starttag, neutrale Lage 'gestartet', seit_start (Einspielen).
 -- Erzeugt von tools/tests/zd_s2_einspielen.py – nicht von Hand ändern. Test: tools/tests/zd_s2_test.py. Schnittstelle: inhalte/plan/zd-s1-schnittstelle.md (Abschnitt ZD-S2).
 -- Voraussetzung: ZD-S1 Fassung 7 (live). WAS:
---   schule.ziel: neue Spalten start_tag (date, Tag des Setzens bzw. des ausdrücklichen Neubeginns, Zone des Kindes) und start_offen (offene Etappen
---   beim Start, von der ersten Pflege festgehalten). Vorhandene Ziele: start_tag = Tag von „am“ (Setzen) in der Zone des Kindes; start_offen beim
---   Pflegen am Ende dieses Pakets.
+--   schule.ziel: neue Spalte start_tag (date, Tag des Setzens bzw. des ausdrücklichen Neubeginns, Zone des Kindes). Vorhandene Ziele:
+--   start_tag = Tag von „am“ (Setzen) in der Zone des Kindes. Ein Soll/Ist gibt es in dieser Fassung nicht (eigener späterer Schritt).
 --   schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text): Tempo nur aus Lerntagen/Landungen ab dem Starttag; zu wenig Grundlage seit dem Start (< mindest_lerntage Lerntage, bei „woche“
---     zusätzlich < 7 Tage ohne Pause) -> keine Prognose, Lage 'gestartet' (Grund 'seit_start_zu_wenig'); neue Felder start_tag, seit_start, soll_ist.
---   schule.ziel_pflegen(bigint, timestamp with time zone): hält start_offen bei der ersten Pflege fest.
+--     zusätzlich < 7 Tage ohne Pause) -> keine Prognose, Lage 'gestartet' (Grund 'seit_start_zu_wenig'); neue Felder start_tag, seit_start, keine_lerntage_bis_ziel.
 --   api.schule_ziel_setzen(text, jsonb): neues Ziel -> start_tag = heute; Ändern zählt nur mit neu_zaehlen = true neu (Standard: nicht).
 --   api.schule_ziel_vorschau(text, jsonb): Vorschau nach derselben Regel; tempo_bisher (letzte Wochen/Lerntage ohne Starttag) nur als Information für den Leiter.
---   api.schule_ziel_lesen(text, jsonb): Verlauf mit start_tag, start_offen.
+--   api.schule_ziel_lesen(text, jsonb): Verlauf mit start_tag.
 -- Geändert (prosrc-md5 alt -> neu; neu -> nichts; sonst Abbruch):
---   schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)  d985af23785c57ef9e09aac2806fa9fb -> 14d370cfb8e6e351bc20e106023a717a
---   schule.ziel_pflegen(bigint, timestamp with time zone)  c0903f828b895f3e65dc7ecfbe63dd79 -> 5bc92f63085059bc3ec6f6e4e72c8e8d
---   api.schule_ziel_setzen(text, jsonb)  75e092086e65513d5f201cfca504b0af -> 8018e69c6d5145f07a97c04ad9ee75bd
---   api.schule_ziel_vorschau(text, jsonb)  0bee33fe19f84dda84dccf44aa529295 -> 9d758e46ebee6e520e1bb65e348393f5
---   api.schule_ziel_lesen(text, jsonb)  b16cace1d80bc35456848e71eae70869 -> ebf0991d5969e14fb98a3eed682c1ee3
+--   schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)  d985af23785c57ef9e09aac2806fa9fb -> 3b8c275fba7d7ab598ec3d699505879b
+--   api.schule_ziel_setzen(text, jsonb)  75e092086e65513d5f201cfca504b0af -> fe12ccf1de593abd64e3a3caaf905c89
+--   api.schule_ziel_vorschau(text, jsonb)  0bee33fe19f84dda84dccf44aa529295 -> ba2aa129dff2da250ac44e701fcbeed7
+--   api.schule_ziel_lesen(text, jsonb)  b16cace1d80bc35456848e71eae70869 -> aa58c0ec52169d20aeff0315f816b6ee
 -- Startphase (Gegenprüfung 1337): am Starttag immer neutral; sonst über die GESAMTE Zeit seit dem Start geprüft (nicht im rollenden Fenster);
---   der gespeicherte Starttag wird nie zurückdatiert. Soll/Ist ab start_offen_am (Tag des Festhaltens; neu bei Neubeginn oder anderen Bedingungen).
+--   der gespeicherte Starttag wird nie zurückdatiert.
 -- Gegenprüfung 1339: Am Starttag ist ein offenes Ziel ausnahmslos neutral ('gestartet'), auch wenn bis zum Zieldatum nur Pausen liegen
 --   (dann noetig_je_lerntag null und keine_lerntage_bis_ziel = true); ab dem Tag danach 'hinterher' (keine_lerntage_mehr); erreicht bleibt 'geschafft'.
---   Neue Spalte start_umfang (Umfang in Etappen beim Festhalten): neue/entfallene Etappen der Inhalte verschieben die Soll/Ist-Basis, nicht das Ist.
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s. Beim Einspielen: alle aktuellen Ziele gepflegt
 -- (beim Zweitlauf nicht).
 do $zd2$
 declare
-  m_alt_0 constant text := 'd985af23785c57ef9e09aac2806fa9fb'; m_neu_0 constant text := '14d370cfb8e6e351bc20e106023a717a';
-  m_alt_1 constant text := 'c0903f828b895f3e65dc7ecfbe63dd79'; m_neu_1 constant text := '5bc92f63085059bc3ec6f6e4e72c8e8d';
-  m_alt_2 constant text := '75e092086e65513d5f201cfca504b0af'; m_neu_2 constant text := '8018e69c6d5145f07a97c04ad9ee75bd';
-  m_alt_3 constant text := '0bee33fe19f84dda84dccf44aa529295'; m_neu_3 constant text := '9d758e46ebee6e520e1bb65e348393f5';
-  m_alt_4 constant text := 'b16cace1d80bc35456848e71eae70869'; m_neu_4 constant text := 'ebf0991d5969e14fb98a3eed682c1ee3';
+  m_alt_0 constant text := 'd985af23785c57ef9e09aac2806fa9fb'; m_neu_0 constant text := '3b8c275fba7d7ab598ec3d699505879b';
+  m_alt_1 constant text := '75e092086e65513d5f201cfca504b0af'; m_neu_1 constant text := 'fe12ccf1de593abd64e3a3caaf905c89';
+  m_alt_2 constant text := '0bee33fe19f84dda84dccf44aa529295'; m_neu_2 constant text := 'ba2aa129dff2da250ac44e701fcbeed7';
+  m_alt_3 constant text := 'b16cace1d80bc35456848e71eae70869'; m_neu_3 constant text := 'aa58c0ec52169d20aeff0315f816b6ee';
   fehler text[] := '{}'; z_f text[] := '{}'; z_sp text; d text; r record; n_neu int; n_alt int; n_z int := 0; v_a jsonb; v_l bigint; v_kurz text := '';
   v_vorher jsonb; v_nachher jsonb;
 begin
@@ -38,21 +33,17 @@ begin
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)');
   z_f := z_f || case when d = m_alt_0 then 'alt' when d = m_neu_0 then 'neu' else 'sonst' end;
   if d is null or (d <> m_alt_0 and d <> m_neu_0) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)', d, m_alt_0, m_neu_0); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_pflegen(bigint, timestamp with time zone)');
-  z_f := z_f || case when d = m_alt_1 then 'alt' when d = m_neu_1 then 'neu' else 'sonst' end;
-  if d is null or (d <> m_alt_1 and d <> m_neu_1) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'schule.ziel_pflegen(bigint, timestamp with time zone)', d, m_alt_1, m_neu_1); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_ziel_setzen(text, jsonb)');
-  z_f := z_f || case when d = m_alt_2 then 'alt' when d = m_neu_2 then 'neu' else 'sonst' end;
-  if d is null or (d <> m_alt_2 and d <> m_neu_2) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'api.schule_ziel_setzen(text, jsonb)', d, m_alt_2, m_neu_2); end if;
+  z_f := z_f || case when d = m_alt_1 then 'alt' when d = m_neu_1 then 'neu' else 'sonst' end;
+  if d is null or (d <> m_alt_1 and d <> m_neu_1) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'api.schule_ziel_setzen(text, jsonb)', d, m_alt_1, m_neu_1); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_ziel_vorschau(text, jsonb)');
-  z_f := z_f || case when d = m_alt_3 then 'alt' when d = m_neu_3 then 'neu' else 'sonst' end;
-  if d is null or (d <> m_alt_3 and d <> m_neu_3) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'api.schule_ziel_vorschau(text, jsonb)', d, m_alt_3, m_neu_3); end if;
+  z_f := z_f || case when d = m_alt_2 then 'alt' when d = m_neu_2 then 'neu' else 'sonst' end;
+  if d is null or (d <> m_alt_2 and d <> m_neu_2) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'api.schule_ziel_vorschau(text, jsonb)', d, m_alt_2, m_neu_2); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('api.schule_ziel_lesen(text, jsonb)');
-  z_f := z_f || case when d = m_alt_4 then 'alt' when d = m_neu_4 then 'neu' else 'sonst' end;
-  if d is null or (d <> m_alt_4 and d <> m_neu_4) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'api.schule_ziel_lesen(text, jsonb)', d, m_alt_4, m_neu_4); end if;
-  z_sp := case (select count(*) from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'ziel' and c.column_name in ('start_tag', 'start_offen', 'start_offen_am', 'start_umfang'))
-            when 0 then 'alt' when 4 then 'neu' else 'sonst' end;
-  if z_sp = 'sonst' then fehler := fehler || text 'nur ein Teil der Spalten schule.ziel.start_tag / start_offen / start_offen_am / start_umfang vorhanden'; end if;
+  z_f := z_f || case when d = m_alt_3 then 'alt' when d = m_neu_3 then 'neu' else 'sonst' end;
+  if d is null or (d <> m_alt_3 and d <> m_neu_3) then fehler := fehler || format('%s hat nicht den geprüften Stand (md5 %s, erwartet %s oder %s)', 'api.schule_ziel_lesen(text, jsonb)', d, m_alt_3, m_neu_3); end if;
+  z_sp := case (select count(*) from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'ziel' and c.column_name = 'start_tag')
+            when 0 then 'alt' when 1 then 'neu' else 'sonst' end;
   if cardinality(fehler) = 0 then
     n_neu := (select count(*) from unnest(z_f || z_sp) x where x = 'neu');
     n_alt := (select count(*) from unnest(z_f || z_sp) x where x = 'alt');
@@ -66,14 +57,11 @@ begin
   if n_alt = 0 then
     v_kurz := 'schon eingespielt, nichts geändert';
   else
-    execute 'alter table schule.ziel add column start_tag date, add column start_offen integer, add column start_offen_am date, add column start_umfang integer';
+    execute 'alter table schule.ziel add column start_tag date';
     execute $zdx$update schule.ziel z set start_tag = (z.am at time zone coalesce(l.zeitzone, 'UTC'))::date
                    from schule.lernender l where l.id = z.lernender_id$zdx$;
     execute 'alter table schule.ziel alter column start_tag set not null';
     execute $zdx$comment on column schule.ziel.start_tag is 'ZD-S2: Tag des Setzens bzw. des ausdrücklichen Neubeginns (Zone des Kindes) – das Tempo zählt erst ab hier'$zdx$;
-    execute $zdx$comment on column schule.ziel.start_offen is 'ZD-S2: offene Etappen beim Festhalten (erste Pflege nach Setzen, Neubeginn oder geänderten Bedingungen) – Grundlage für soll_ist'$zdx$;
-    execute $zdx$comment on column schule.ziel.start_offen_am is 'ZD-S2: Tag, an dem start_offen festgehalten wurde – ab hier läuft das Soll von soll_ist'$zdx$;
-    execute $zdx$comment on column schule.ziel.start_umfang is 'ZD-S2: Umfang des Ziels in Etappen beim Festhalten von start_offen – neue/entfallene Etappen danach verschieben die Soll/Ist-Basis, nicht das Ist'$zdx$;
     execute $zdx$create or replace function schule.ziel_rechnen_aus(p_l bigint, z schule.ziel, p_pausen jsonb, p_zeit timestamp with time zone, p_zone text)
  returns jsonb language plpgsql stable set search_path to ''
 as $function$
@@ -81,8 +69,7 @@ declare v_heute date; v_tz text; v_b jsonb; v_voll int := 0; v_teil int := 0; v_
   v_erreicht int; v_gesamt int; v_ohne int; v_frei int; v_verbl numeric; v_noetig_lt numeric; v_art text; v_p jsonb := '{}'::jsonb; v_tl date[];
   v_n_tage int; v_n_land int; v_von date; v_tage_ohne_pause int; v_je_lt numeric; v_je_wo numeric; v_schritte int; v_prog date; v_abstand int;
   v_lage text; v_grund text; v_k jsonb; v_pm datemultirange; v_n numeric := z.lerntage_woche::numeric / 7; v_status text; v_gesichert boolean;
-  v_geschafft_am date; v_start date; v_seit_lt int; v_seit_land int; v_seit_frei int; v_start_offen int; v_ges_frei int; v_verg_frei int; v_soll int;
-  v_basis_tag date; v_umfang int; v_umfang_diff int; v_offen_basis int;
+  v_geschafft_am date; v_start date; v_seit_lt int; v_seit_land int; v_seit_frei int;
   v_jemals boolean := exists (select 1 from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik');
 begin
   if z.zieldatum is null or z.bedingungen is null then return null; end if;
@@ -115,13 +102,8 @@ begin
          (select coalesce(jsonb_agg(jsonb_build_object('schulart', bd.sa, 'klasse', bd.kl, 'myp_jahr', case when bd.sa = 'ib_myp' then bd.kl - 5 end,
                     'soll_prozent', bd.soll, 'ist_prozent', case when bd.e > 0 then round(100.0 * bd.g / bd.e)::int end,
                     'fluege', bd.n, 'etappen_gesamt', bd.e, 'etappen_gelandet', bd.g, 'etappen_ziel', bd.ziel_et, 'etappen_fehlen', bd.fehlt,
-                    'ohne_pflicht', bd.e = 0, 'erfuellt', bd.fehlt = 0) order by bd.nr), '[]'::jsonb) from bd),
-         -- ZD-S2: Umfang des Ziels (Etappen der Flüge aller 100-%-Bedingungen, ein Flug einmal, + Ziel-Etappen der Teil-Bedingungen) –
-         -- ändert sich nur durch neue/entfallene Etappen, nicht durch Landungen; hält soll_ist bei Inhaltsänderungen stimmig
-         (select coalesce((select sum(t.etappen) from (select distinct on (x.thema_id) x.thema_id, x.etappen from x
-                            where x.thema_id in (select bt.thema_id from bt join b on b.nr = bt.nr where b.soll = 100) order by x.thema_id) t), 0)
-               + coalesce((select sum(bd.ziel_et) from bd where bd.soll < 100), 0))::int
-    into v_voll, v_teil, v_rest, v_b, v_umfang;
+                    'ohne_pflicht', bd.e = 0, 'erfuellt', bd.fehlt = 0) order by bd.nr), '[]'::jsonb) from bd)
+    into v_voll, v_teil, v_rest, v_b;
   v_offen := v_voll + least(v_teil, v_rest);
   v_gesamt := jsonb_array_length(v_b);
   select count(*) filter (where (j->>'erfuellt')::boolean), count(*) filter (where (j->>'ohne_pflicht')::boolean) into v_erreicht, v_ohne
@@ -184,25 +166,14 @@ begin
       'tage_ohne_pause_noetig', v_schritte));
   end loop;
   v_k := v_p->z.tempo_art;
-  -- ZD-S2: seit dem Start und Soll-Ist (gleichmäßiges Tempo über die Tage ohne Pause vom Start bis zum Zieldatum)
+  -- ZD-S2: eigene Landungen seit dem Start (ein Soll/Ist gibt es in dieser Fassung nicht)
   select count(*) into v_seit_land from schule.karte_stand k
    where k.lernender_id = p_l and k.sitzt and k.gesetzt_am is null and k.landung_art is not null
      and (k.landung->>'am') is not null and (k.landung->>'am')::timestamptz = k.sitzt_am
      and (k.sitzt_am at time zone v_tz)::date between v_start and v_heute;
-  v_start_offen := coalesce(z.start_offen, v_offen);
-  v_umfang_diff := case when z.start_offen is null then 0 else v_umfang - coalesce(z.start_umfang, v_umfang) end;   -- neue (+) / entfallene (−) Etappen seit der Basis
-  v_offen_basis := greatest(0, v_start_offen + v_umfang_diff);   -- Basis, mitgezogen um die Umfangsänderung
-  v_basis_tag := case when z.start_offen is null then v_heute else coalesce(z.start_offen_am, v_start) end;   -- Soll/Ist ab dem Tag, an dem start_offen festgehalten wurde
-  v_ges_frei := schule.ziel_freie_tage(v_basis_tag, z.zieldatum, v_pm);
-  v_verg_frei := schule.ziel_freie_tage(v_basis_tag, least(v_heute - 1, z.zieldatum), v_pm);
-  v_soll := case when v_ges_frei > 0 then least(v_offen_basis, round(v_offen_basis::numeric * v_verg_frei / v_ges_frei)::int) end;
   return jsonb_build_object(
     'ziel_id', z.id, 'titel', z.titel, 'status', v_status, 'start_tag', v_start,
-    'seit_start', jsonb_build_object('lerntage', v_seit_lt, 'landungen', v_seit_land, 'tage_ohne_pause', v_seit_frei),
-    'soll_ist', jsonb_build_object('basis_tag', v_basis_tag, 'start_offen', v_start_offen, 'umfang_aenderung', v_umfang_diff, 'umfang', v_umfang,
-                                   'soll_bis_heute', v_soll, 'ist_bis_heute', v_offen_basis - v_offen,
-                                   'differenz', case when v_soll is not null then (v_offen_basis - v_offen) - v_soll end,
-                                   'tage_ohne_pause_gesamt', v_ges_frei, 'tage_ohne_pause_vergangen', v_verg_frei), 'erreicht_gesichert', v_gesichert, 'zieldatum', z.zieldatum, 'tempo_art', z.tempo_art,
+    'seit_start', jsonb_build_object('lerntage', v_seit_lt, 'landungen', v_seit_land, 'tage_ohne_pause', v_seit_frei), 'erreicht_gesichert', v_gesichert, 'zieldatum', z.zieldatum, 'tempo_art', z.tempo_art,
     'prognose_datum', v_k->'prognose_datum', 'tage_abstand', v_k->'tage_abstand', 'lage', v_k->'lage', 'grund', v_k->'grund', 'tempo', v_k->'tempo',
     'geschafft_am', v_geschafft_am,
     'offene_etappen', v_offen, 'wieder_offen', case when v_status = 'erreicht' then v_offen else 0 end,
@@ -214,33 +185,7 @@ begin
     'bedingungen', v_b, 'bedingungen_erfuellt', v_erreicht, 'bedingungen_gesamt', v_gesamt, 'bedingungen_ohne_pflicht', v_ohne,
     'alle_erfuellt', v_offen = 0, 'heute', v_heute, 'gerechnet_am', p_zeit, 'stand_tag', v_heute,
     'prognosen', v_p,
-    'regel', 'Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle (aufgerundet) abzüglich der offenen Etappen ihrer Flüge, die schon in den 100-%-Bedingungen stehen; diese Reste werden addiert, höchstens bis zu den übrigen offenen Etappen ihrer Flüge. Kalender: jeder Tag außerhalb der Pausen zählt als n/7 Lerntag (n = Lerntage je Woche). verbleibende_lerntage = Tage ohne Pause von heute bis zum Zieldatum × n/7; noetig_je_lerntag = offene Etappen ÷ verbleibende_lerntage. Tempo ''lerntag'' = eigene Landungen an den letzten Lerntagen (Tage mit Versuch) ÷ Zahl dieser Lerntage; Tempo ''woche'' = eigene Landungen der letzten Kalenderwochen ÷ (Tage ohne Pause ÷ 7). Prognose = der Tag ohne Pause (ab heute), an dem die offenen Etappen bei diesem Tempo gelandet sind. Keine Tage ohne Pause mehr bis zum Zieldatum: hinterher ohne Prognose. Ohne Tempo bei einem Kind, das schon gelernt hat: hinterher ohne Prognose. Erreicht: geschafft, keine Prognose. ZD-S2: Das Tempo zählt erst ab dem Starttag (Tag des Setzens bzw. des ausdrücklichen Neubeginns, Zone des Kindes): Lerntage und eigene Landungen vor dem Starttag zählen nicht. Solange seit dem Start weniger als mindest_lerntage Lerntage liegen (bei Tempo je Woche zusätzlich weniger als 7 Tage ohne Pause), gibt es keine Prognose und die neutrale Lage ''gestartet''. soll_ist: Etappen, die seit dem Start bei gleichmäßigem Tempo (Tage ohne Pause vom Start bis zum Zieldatum) bis gestern hätten wegfallen sollen, gegen die tatsächlich weggefallenen offenen Etappen.');
-end
-$function$
-$zdx$;
-    execute $zdx$create or replace function schule.ziel_pflegen(p_l bigint, p_zeit timestamp with time zone default null)
- returns jsonb language plpgsql volatile set search_path to ''
-as $function$
-declare z schule.ziel; r jsonb; v_zeit timestamptz; v_tz text;
-begin
-  select coalesce(l.zeitzone, 'UTC') into v_tz from schule.lernender l where l.id = p_l for update;
-  v_zeit := coalesce(p_zeit, clock_timestamp());   -- fachlicher Zeitpunkt NACH Erwerb der Sperre (oder der des aufrufenden Vorgangs, z. B. Setzen)
-  select * into z from schule.ziel where lernender_id = p_l and status <> 'abgeloest';
-  if not found then return null; end if;
-  r := schule.ziel_rechnen_aus(p_l, z, null, v_zeit, v_tz);   -- Zone unter der Sperre gelesen
-  if z.start_offen is null then   -- ZD-S2: offene Etappen beim Start festhalten (erste Pflege nach Setzen/Neubeginn)
-    update schule.ziel set start_offen = (r->'soll_ist'->>'start_offen')::int, start_offen_am = (r->>'stand_tag')::date,
-                           start_umfang = (r->'soll_ist'->>'umfang')::int where id = z.id;
-  end if;
-  if z.status = 'aktiv' and r->>'status' = 'erreicht' then
-    update schule.ziel set status = 'erreicht', erreicht_am = (r->>'geschafft_am')::date where id = z.id and status = 'aktiv';
-    r := r || jsonb_build_object('erreicht_gesichert', true);
-  end if;
-  insert into schule.ziel_cache (lernender_id, ziel_id, ergebnis, gerechnet_am, stand_tag)
-  values (p_l, z.id, r - 'gerechnet_am' - 'stand_tag', (r->>'gerechnet_am')::timestamptz, (r->>'stand_tag')::date)
-    on conflict (lernender_id) do update set ziel_id = excluded.ziel_id, ergebnis = excluded.ergebnis, gerechnet_am = excluded.gerechnet_am, stand_tag = excluded.stand_tag;
-  -- stand_heute: Regel wie im Abruf – stand_tag = Ortsdatum beim Ausliefern (Kalendertag, nicht Aktualität)
-  return r || jsonb_build_object('stand_heute', (r->>'stand_tag')::date = (clock_timestamp() at time zone coalesce(v_tz, 'UTC'))::date);
+    'regel', 'Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle (aufgerundet) abzüglich der offenen Etappen ihrer Flüge, die schon in den 100-%-Bedingungen stehen; diese Reste werden addiert, höchstens bis zu den übrigen offenen Etappen ihrer Flüge. Kalender: jeder Tag außerhalb der Pausen zählt als n/7 Lerntag (n = Lerntage je Woche). verbleibende_lerntage = Tage ohne Pause von heute bis zum Zieldatum × n/7; noetig_je_lerntag = offene Etappen ÷ verbleibende_lerntage. Tempo ''lerntag'' = eigene Landungen an den letzten Lerntagen (Tage mit Versuch) ÷ Zahl dieser Lerntage; Tempo ''woche'' = eigene Landungen der letzten Kalenderwochen ÷ (Tage ohne Pause ÷ 7). Prognose = der Tag ohne Pause (ab heute), an dem die offenen Etappen bei diesem Tempo gelandet sind. Keine Tage ohne Pause mehr bis zum Zieldatum: hinterher ohne Prognose. Ohne Tempo bei einem Kind, das schon gelernt hat: hinterher ohne Prognose. Erreicht: geschafft, keine Prognose. ZD-S2: Das Tempo zählt erst ab dem Starttag (Tag des Setzens bzw. des ausdrücklichen Neubeginns, Zone des Kindes): Lerntage und eigene Landungen vor dem Starttag zählen nicht. Solange seit dem Start weniger als mindest_lerntage Lerntage liegen (bei Tempo je Woche zusätzlich weniger als 7 Tage ohne Pause), gibt es keine Prognose und die neutrale Lage ''gestartet''.');
 end
 $function$
 $zdx$;
@@ -276,9 +221,6 @@ begin
     update schule.ziel set zieldatum = z.zieldatum, bedingungen = z.bedingungen, titel = z.titel, lerntage_woche = z.lerntage_woche, tempo_art = z.tempo_art,
       tempo_lerntage = z.tempo_lerntage, tempo_wochen = z.tempo_wochen, mindest_lerntage = z.mindest_lerntage, schwelle_tage = z.schwelle_tage,
       start_tag = case when v_neu then v_heute else start_tag end,   -- ZD-S2
-      start_offen = case when v_neu or bedingungen is distinct from z.bedingungen then null else start_offen end,       -- Soll/Ist-Basis neu bei Neubeginn oder anderem Umfang
-      start_offen_am = case when v_neu or bedingungen is distinct from z.bedingungen then null else start_offen_am end,
-      start_umfang = case when v_neu or bedingungen is distinct from z.bedingungen then null else start_umfang end,
       geaendert_am = v_zeit, geaendert_von = v_wer
      where id = v_id;
   else                       -- neues Ziel: das bisherige (aktiv oder erreicht) wird abgelöst, nicht gelöscht
@@ -329,7 +271,6 @@ begin
     raise exception 'neu_zaehlen: true oder false' using errcode = 'P0001'; end if;
   v_neu := v_id is null or coalesce((p_daten->>'neu_zaehlen')::boolean, false);   -- ZD-S2: neues Ziel zählt immer neu; Ändern nur auf Wunsch
   if v_neu then z.start_tag := v_heute; end if;   -- wie Setzen: Zählung beginnt heute
-  if v_neu or z.bedingungen is distinct from v_alt.bedingungen then z.start_offen := null; z.start_offen_am := null; z.start_umfang := null; end if;   -- wie Setzen: Soll/Ist-Basis
   z.id := v_id;
   zb := z; zb.start_tag := date '1900-01-01';   -- nur Information für den Leiter: bisheriges Tempo ohne Starttag (geht in nichts ein)
   return jsonb_build_object('ok', true, 'vorschau', true, 'heute', v_heute, 'spaetestes_zieldatum', (v_heute + interval '5 years')::date,
@@ -357,7 +298,7 @@ begin
     'heute', v_heute, 'spaetestes_zieldatum', (v_heute + interval '5 years')::date,   -- Grenzen für das Zieldatum (Setzen prüft mit seinem eigenen Zeitpunkt)
     'ziel', schule.ziel_abruf(v_l, v_zeit, v_zone),
     'verlauf', (select coalesce(jsonb_agg(jsonb_build_object('ziel_id', z.id, 'titel', z.titel, 'status', z.status, 'zieldatum', z.zieldatum,
-                  'bedingungen', z.bedingungen, 'start_tag', z.start_tag, 'start_offen', z.start_offen, 'start_offen_am', z.start_offen_am, 'start_umfang', z.start_umfang, 'erreicht_am', z.erreicht_am, 'abgeloest_am', z.abgeloest_am, 'lerntage_woche', z.lerntage_woche,
+                  'bedingungen', z.bedingungen, 'start_tag', z.start_tag, 'erreicht_am', z.erreicht_am, 'abgeloest_am', z.abgeloest_am, 'lerntage_woche', z.lerntage_woche,
                   'tempo_art', z.tempo_art, 'tempo_lerntage', z.tempo_lerntage, 'tempo_wochen', z.tempo_wochen, 'mindest_lerntage', z.mindest_lerntage,
                   'schwelle_tage', z.schwelle_tage, 'am', z.am, 'geaendert_am', z.geaendert_am) order by z.id desc), '[]'::jsonb)
                   from schule.ziel z where z.lernender_id = v_l),
@@ -370,10 +311,9 @@ $zdx$;
     v_kurz := 'eingespielt';
   end if;
   if (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)')) is distinct from m_neu_0
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_pflegen(bigint, timestamp with time zone)')) is distinct from m_neu_1
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_setzen(text, jsonb)')) is distinct from m_neu_2
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_vorschau(text, jsonb)')) is distinct from m_neu_3
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_lesen(text, jsonb)')) is distinct from m_neu_4 then
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_setzen(text, jsonb)')) is distinct from m_neu_1
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_vorschau(text, jsonb)')) is distinct from m_neu_2
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_ziel_lesen(text, jsonb)')) is distinct from m_neu_3 then
     raise exception 'ZD-S2 ABBRUCH – nichts geändert: Änderung nicht vollständig angekommen'; end if;
   -- nur beim Einspielen: alle aktuellen Ziele pflegen (der gepflegte Stand folgt sofort der neuen Regel); beim Zweitlauf nichts schreiben
   if n_alt > 0 then
@@ -388,7 +328,7 @@ $zdx$;
   -- ---------- Selbstprüfung (beide Pakete): jedes aktuelle Ziel hat start_tag, ist gepflegt und folgt der neuen Regel ----------
   for r in select z.* , coalesce(l.zeitzone, 'UTC') tz from schule.ziel z join schule.lernender l on l.id = z.lernender_id where z.status <> 'abgeloest' loop
     v_a := schule.ziel_abruf(r.lernender_id);
-    if r.start_tag is null or v_a is null or v_a->>'start_tag' is null or v_a->'seit_start' is null or v_a->'soll_ist' is null
+    if r.start_tag is null or v_a is null or v_a->>'start_tag' is null or v_a->'seit_start' is null or v_a ? 'soll_ist'
        or (v_a->>'start_tag')::date <> r.start_tag then
       raise exception 'ZD-S2 ABBRUCH – nichts geändert: Ziel %: Starttag/Felder fehlen', r.id; end if;
     if v_a->>'lage' = 'hinterher' and coalesce(v_a->>'grund', '') not in ('keine_lerntage_mehr', 'keine_landung', 'keine_landung_im_fenster', '')

@@ -1,6 +1,6 @@
 # ZD-S1 „Zieldatum je Kind“ – Schnittstelle für die App
 
-Stand 01.12.2026, Fassung 6 (nach Gegenprüfung Werkstatt 1326; davor 1324, 1322, 1319) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
+Stand 01.12.2026, Fassung 7 (nach Gegenprüfung Werkstatt 1328; davor 1326, 1324, 1322, 1319) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
 Pakete: `tools/tests/aus/zd_s1_probe.sql`, `tools/tests/aus/zd_s1_einspielen.sql` (= Migration), `zd_s1_md5_lesen.sql` (nur SELECT).
 Erzeuger: `tools/tests/zd_s1_einspielen.py` · Test: `tools/tests/zd_s1_test.py`.
 Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `schuljahr_stand` und `schuljahr_fluege_alle`, sonst Abbruch).
@@ -10,6 +10,12 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 - Ein Ziel hat ein Zieldatum und Bedingungen. Bedingung = Schulart, Klasse und Mindest-Prozent. Erfüllt sein müssen ALLE (UND).
 - Über der Landkarte und in der Lehrer-Übersicht steht ein voraussichtliches Fertig-Datum mit Lage. Es rechnet sich nach jeder Landung neu.
 - Nichts ist fest verdrahtet: keine Daten, Klassen oder Kinder im Code. Die App rechnet nichts selbst.
+
+## 0e. Änderungen gegenüber Fassung 6 (für den App-Helfer)
+
+- **Keine Feldänderung.** Die Zeitzone des Kindes wird je Vorgang (Vorschau, Lesen, Setzen, Pflegen) EINMAL gelesen und zusammen mit dem Zeitpunkt weitergereicht: an Eingabeprüfung, Formulargrenzen, Kalender, Landungsdaten und Tagesvergleich.
+  - Ändert sich die Zone während einer Vorschau oder eines Lesens, entspricht die Antwort vollständig dem alten oder vollständig dem neuen Ortstag.
+- **Beim expliziten Lesen** (`schule_ziel_lesen`) bekommt `ziel_abruf` Zeitpunkt und Zeitzone vom Aufrufbeginn. Die ganze Antwort (Ziel, Verlauf, Pausen) ist eine Anweisung, also ein Snapshot.
 
 ## 0d. Änderungen gegenüber Fassung 5 (für den App-Helfer)
 
@@ -58,7 +64,7 @@ Die Gegenprüfung 1322 hat gezeigt, dass ein Fingerabdruck als Gültigkeitsbewei
   - Setzen und Ändern rechnen schon selbst. Ablösen braucht keine Pflege: Das Feld ist sofort null.
 - **Folge:** Inhalts- oder Lehrplan-Änderungen und Pausen wirken bis zur nächsten Pflege nicht. Ohne weiteren Auslöser (Landung, Setzen, Lehrer-Übersicht, Pausen-Änderung) greifen sie beim ersten Öffnen der Karte an einem späteren Ortstag. Ein am selben Ortstag schon gepflegtes Ziel wird beim Wiederöffnen nicht neu gerechnet. Bis dahin ist der Stand mit `gerechnet_am` benannt.
 - `stand_heute` sagt nur etwas über den Kalendertag der Rechnung.
-- `schule_ziel_vorschau` liefert wie bisher eine frische Rechnung, dazu `gerechnet_am`, `stand_tag` und `stand_heute` = true.
+- `schule_ziel_vorschau` liefert eine frische Rechnung, dazu `gerechnet_am` und `stand_tag`. `stand_heute` folgt seit Fassung 6 derselben Regel wie in der Pflege (`stand_tag` = Ortsdatum beim Ausliefern) und ist nicht mehr fest true.
 - Alle übrigen Felder, Aktionen und Regeln sind unverändert.
 
 ## 0a. Änderung 3 → 3a (nur Server, für die App ohne Folgen; in Fassung 4 überholt)

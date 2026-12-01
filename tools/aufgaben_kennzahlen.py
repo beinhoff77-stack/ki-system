@@ -11,7 +11,8 @@ Aufruf:  python3 -I tools/aufgaben_kennzahlen.py                       -> Tabell
          --json                                                        -> Kennzahlen als JSON statt Markdown
 
 Begriffe
-  auswählbar   Aufgabe, die die App für ihre Rolle (Pool) ziehen kann: freigabe laut Register „ja“ (im Verstehens-Modus auch „verstehensmodus“,
+  auswählbar   Mit Live-Stand (freigabe-stand.json): live „aktiv“ (mindestens eine passende Live-Zeile freigegeben); gesperrt, fehlt, unbekannt
+               zählen nicht (Zahlen stehen im Kopf). Ohne Live-Stand: Aufgabe, die die App für ihre Rolle (Pool) ziehen kann: freigabe laut Register „ja“ (im Verstehens-Modus auch „verstehensmodus“,
                ohne die ersetzte alte Test-Aufgabe), nicht in der Sperrliste. Pools: uebung, test, korrektur, sicherung, bonus, expedition.
   geprüft      je Prüfart:
                technik       die Technikprüfung lief über die Aufgabe (immer alle) und meldet keinen FEHLER (Lesefälle zählen nicht dagegen);
@@ -94,13 +95,19 @@ def kritisch_unbestaetigt(zeilen, eintraege):
     return set(offen)
 
 
-def auswaehlbar(zeilen, modus='bisher'):
+def auswaehlbar(zeilen, modus='bisher', live=None):
+    """live: schluessel -> Live-Stand (aktiv/gesperrt/fehlt/unbekannt) aus freigabe-stand.json; dann zählt nur „aktiv“ statt der Freigabe laut Datei
+    (vtest weiter nur im Verstehens-Modus)."""
     frei = {'ja', 'verstehensmodus'} if modus == 'verstehen' else {'ja'}
+    if live:
+        frei_ok = lambda z: live.get(z['schluessel'], 'aktiv') == 'aktiv' and (modus == 'verstehen' or z['quelle'] != 'vtest')
+    else:
+        frei_ok = lambda z: z['freigabe'] in frei
     raus = set()
     if modus == 'verstehen':      # die neue Verstehens-Test-Aufgabe ersetzt die alte Test-Aufgabe ihres Lernziels
         ersetzt = {(basis(z['thema']), z['lernziel']) for z in zeilen if z['quelle'] == 'vtest' and z['ersetzt_test']}
         raus = {z['schluessel'] for z in zeilen if z['pool'] == 'test' and z['quelle'] != 'vtest' and (basis(z['thema']), z['lernziel']) in ersetzt}
-    return {z['schluessel'] for z in zeilen if z['freigabe'] in frei and z['schluessel'] not in raus}
+    return {z['schluessel'] for z in zeilen if frei_ok(z) and z['schluessel'] not in raus}
 
 
 def etappen_stand(zeilen, nutzbar):
@@ -124,8 +131,8 @@ def etappen_stand(zeilen, nutzbar):
     return out
 
 
-def kennzahlen(zeilen, eintraege, tfehler, sperre=frozenset(), modus='bisher'):
-    ausw = auswaehlbar(zeilen, modus) - set(sperre)
+def kennzahlen(zeilen, eintraege, tfehler, sperre=frozenset(), modus='bisher', live=None):
+    ausw = auswaehlbar(zeilen, modus, live) - set(sperre)
     geprueft, offen = pruefstand_auswerten(zeilen, eintraege)
     geprueft['technik'] = {z['schluessel'] for z in zeilen} - tfehler
     kunb = kritisch_unbestaetigt(zeilen, eintraege)
@@ -180,9 +187,9 @@ def markdown(je, titel):
     return '\n'.join(L) + '\n'
 
 
-def was_waere(zeilen, eintraege, tfehler, sperre, modus):
-    _, vor = kennzahlen(zeilen, eintraege, tfehler, frozenset(), modus)
-    _, nach = kennzahlen(zeilen, eintraege, tfehler, frozenset(sperre), modus)
+def was_waere(zeilen, eintraege, tfehler, sperre, modus, live=None):
+    _, vor = kennzahlen(zeilen, eintraege, tfehler, frozenset(), modus, live)
+    _, nach = kennzahlen(zeilen, eintraege, tfehler, frozenset(sperre), modus, live)
     kippt = [(et, nach[et][1]) for et in vor if vor[et][0] and not nach[et][0]]
     L = [f'# Was wäre, wenn {len(sperre)} Aufgaben gesperrt würden', '',
          f'Etappen vollständig vorher: {sum(v for v, _ in vor.values())} von {len(vor)}; nachher: {sum(v for v, _ in nach.values())} von {len(nach)}; '
@@ -198,7 +205,11 @@ def main(argv):
     zeilen = AR.lade(mit_aufgabe=False)
     eintraege = AR.pruefstand_lesen()
     modus = argv[argv.index('--modus') + 1] if '--modus' in argv else 'bisher'
-    tfehler = technik_fehler() & {z['schluessel'] for z in zeilen}     # Meldungen ohne Aufgabe (z. B. Kopf einer Expedition) zählen hier nicht
+    tfehler = technik_fehler() & {z['schluessel'] for z in zeilen}
+    live = AR.live_stand(zeilen)
+    lz = Counter(live.values())
+    hinweis_live = (f'Live-Stand: {dict(sorted(lz.items()))} (inhalte/aufgabenpruefung/freigabe-stand.json) – auswählbar = live aktiv'
+                    if live else 'Live-Stand fehlt: auswählbar = Freigabe laut Datei')     # Meldungen ohne Aufgabe (z. B. Kopf einer Expedition) zählen hier nicht
     if '--sperren' in argv or '--sperren-technik' in argv:
         if '--sperren-technik' in argv: sperre = set(tfehler)
         else:
@@ -207,11 +218,11 @@ def main(argv):
         bekannt = {z['schluessel'] for z in zeilen}
         fremd = sorted(sperre - bekannt)
         if fremd: raise SystemExit(f'nicht im Register: {fremd[:10]}')
-        text, _ = was_waere(zeilen, eintraege, tfehler, sperre, modus)
+        text, _ = was_waere(zeilen, eintraege, tfehler, sperre, modus, live)
         print(text); return 0
-    je, _ = kennzahlen(zeilen, eintraege, tfehler, frozenset(), modus)
+    je, _ = kennzahlen(zeilen, eintraege, tfehler, frozenset(), modus, live)
     if '--json' in argv: print(json.dumps(je, ensure_ascii=False, indent=1)); return 0
-    text = markdown(je, f'Kennzahlen der Aufgabenprüfung je Thema (Modus {modus})')
+    text = markdown(je, f'Kennzahlen der Aufgabenprüfung je Thema (Modus {modus})').replace('\n\n', '\n\n' + hinweis_live + '\n\n', 1)
     print(text)
     if '--schreiben' in argv: AUS.write_text(text, encoding='utf-8')
     return 0

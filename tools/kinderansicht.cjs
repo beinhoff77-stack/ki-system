@@ -8,6 +8,7 @@
 // Optionen: --aus VERZEICHNIS (Vorgabe inhalte/aufgabenpruefung/erzeugt/kinderansicht)  --fotos (Bildschirmfoto je Aufgabe)
 //           --modus uebung|test (Vorgabe: je Pool – Übung/Bonus/Expedition mit Tastenfeld wie im Flug, Test-Vorräte ohne)
 //           --stellen (Zahlfelder als Stellenwert-Kacheln wie in Klasse 5/6)
+//           --mit-gesperrten (bei --thema: auch live gesperrte Aufgaben; Vorgabe: auslassen, die Zahl steht auf stderr; --schluessel/--liste filtern nie)
 // Browser: PW_TEST_EXECUTABLE=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome (wie die Tests); node_modules mit playwright im Repo-Wurzelordner.
 //
 // Ausgabe <aus>/blind.jsonl – je Aufgabe eine Zeile, OHNE Lösung und Lösungsweg (für den Blindleser):
@@ -33,6 +34,7 @@ function argumente(argv) {
     else if (a === '--liste') o.schluessel = fs.readFileSync(w(), 'utf8').split('\n').map((s) => s.trim()).filter((s) => s && !s.startsWith('#'));
     else if (a === '--thema') o.thema = w(); else if (a === '--lernziel') o.lernziel = w(); else if (a === '--quelle') o.quelle = w();
     else if (a === '--pool') o.pool = w(); else if (a === '--grenze') o.grenze = Number(w()); else if (a === '--je-vorlage') o.jeVorlage = true;
+    else if (a === '--mit-gesperrten') o.mitGesperrten = true;
     else if (a === '--aus') o.aus = w(); else if (a === '--fotos') o.fotos = true; else if (a === '--modus') o.modus = w(); else if (a === '--stellen') o.stellen = true;
     else throw new Error(`unbekannte Option ${a}`);
   }
@@ -40,7 +42,7 @@ function argumente(argv) {
 }
 
 function exportiere(o) {
-  const spec = o.schluessel ? { schluessel: o.schluessel } : { thema: o.thema, lernziel: o.lernziel, quelle: o.quelle, pool: o.pool, je_vorlage: o.jeVorlage, grenze: o.grenze };
+  const spec = o.schluessel ? { schluessel: o.schluessel } : { thema: o.thema, lernziel: o.lernziel, quelle: o.quelle, pool: o.pool, je_vorlage: o.jeVorlage, grenze: o.grenze, mit_gesperrten: !!o.mitGesperrten };
   const out = execFileSync('python3', ['-I', path.join(WURZEL, 'tools/aufgaben_register.py'), '--export'], { input: JSON.stringify(spec), encoding: 'utf8', maxBuffer: 1 << 30 });
   return JSON.parse(out);
 }

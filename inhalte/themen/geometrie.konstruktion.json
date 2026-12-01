@@ -622,6 +622,9 @@
         ]
        ]
       }
+     },
+     {
+      "text": "Hier ist α über 90°. Ein solcher Winkel ist immer der größte im Dreieck."
      }
     ],
     "fehler": "Nicht den Winkel an der längsten Seite nehmen: β und γ liegen an a. Gegenüber von a liegt nur α, die Ecke, die a nicht berührt.",
@@ -7770,8 +7773,8 @@
     "text": "Ein dreieckiges Segel hat zwei Kanten von je 4 m und eine Kante von 3 m. Welche zwei Winkel des Segels sind gleich groß?"
    },
    "a": [
-    "die beiden Winkel an der 3-m-Kante",
-    "die beiden Winkel an einer der 4-m-Kanten",
+    "die beiden Winkel an den Enden der 3-m-Kante",
+    "der Winkel zwischen den beiden 4-m-Kanten und einer der beiden anderen Winkel",
     "alle drei Winkel",
     "keine zwei Winkel"
    ],
@@ -7855,7 +7858,7 @@
    "g": "parameter",
    "y": "zahl",
    "f": {
-    "text": "Im Dreieck ABC ist a = 7 cm, b = 4 cm und c = x cm, wobei x eine ganze Zahl ist. γ soll größer sein als jeder der beiden anderen Winkel. Wie viele Werte kann x haben?"
+    "text": "Im Dreieck ABC ist a = 7 cm, b = 4 cm und c = x cm, wobei x eine ganze Zahl ist. γ soll größer sein als jeder der beiden anderen Winkel. Zur Erinnerung: In jedem Dreieck sind zwei Seiten zusammen länger als die dritte. Wie viele Werte kann x haben?"
    },
    "o": {
     "wert": 3
@@ -7921,7 +7924,7 @@
     "Nein: Die längste Seite liegt immer am rechten Winkel.",
     "Nur, wenn das Dreieck gleichschenklig ist.",
     "Ja: Die beiden anderen Winkel sind zusammen 90°, also ist jeder kleiner als 90°.",
-    "Nein: Das hängt von den Seitenlängen ab."
+    "Nur, wenn alle Seitenlängen ganze Zahlen sind."
    ],
    "o": {
     "index": 2
@@ -7976,15 +7979,15 @@
    "g": "knobel",
    "y": "zahl",
    "f": {
-    "text": "Ein Dreieck hat ganzzahlige Seitenlängen (in cm), den Umfang 12 cm, und seine drei Winkel sind verschieden groß. Wie lang ist seine längste Seite?"
+    "text": "Ein Dreieck hat ganzzahlige Seitenlängen (in cm) und den Umfang 12 cm. Keine zwei seiner Winkel sind gleich groß. Zur Erinnerung: In jedem Dreieck sind zwei Seiten zusammen länger als die dritte. Wie lang ist seine längste Seite?"
    },
    "o": {
     "wert": 5,
     "einheit": "cm"
    },
    "c": "12 - 3 - 4",
-   "w": "Verschiedene Winkel heißt verschiedene Seiten. Die längste Seite muss kürzer sein als die beiden anderen zusammen, also kürzer als 6 cm. Mögliche Seiten mit Umfang 12: 2, 5, 5 · 3, 4, 5 · 4, 4, 4. Nur 3, 4, 5 hat drei verschiedene Seiten. Die längste ist 5 cm.",
-   "h": "Verschiedene Winkel – was heißt das für die Seiten? Und wie lang darf die längste Seite höchstens sein?"
+   "w": "Keine zwei gleichen Winkel heißt: keine zwei gleich langen Seiten. Die längste Seite muss kürzer sein als die beiden anderen zusammen, also kürzer als 6 cm. Mögliche Seiten mit Umfang 12: 2, 5, 5 · 3, 4, 5 · 4, 4, 4. Nur 3, 4, 5 hat drei verschiedene Seiten. Die längste ist 5 cm.",
+   "h": "Was heißt „keine zwei gleichen Winkel“ für die Seiten? Und wie lang darf die längste Seite höchstens sein?"
   },
   {
    "l": "seite_winkel",

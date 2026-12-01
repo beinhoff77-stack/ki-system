@@ -2396,6 +2396,9 @@
      },
      {
       "text": "Probe: Auch w + v ergibt (5 | −3). Die Reihenfolge ist egal."
+     },
+     {
+      "text": "Rückwärts: w = (5 | −3) − (3 | 1) = ⟦(2 | −4)⟧."
      }
     ],
     "fehler": "Nicht über Kreuz rechnen: 3 + (−4) und 1 + 2 mischt rechts und oben. Der Roboter käme bei (−1 | 3) an statt bei (5 | −3).",
@@ -2541,7 +2544,7 @@
       }
      },
      {
-      "text": "Probe: A nach M ist (4 | 2), M nach B auch.",
+      "text": "Von A nach M ist der Vektor (4 | 2), von M nach B auch.",
       "bild": {
        "strecken": [
         [
@@ -2585,6 +2588,9 @@
         ]
        ]
       }
+     },
+     {
+      "text": "Rückwärts: Kennst du A und M, gehe denselben Schritt von M noch einmal: ⟦B⟧."
      }
     ],
     "fehler": "Nicht abziehen: (6 − (−2)) : 2 = 4 ist nur der halbe Weg. Der Treffpunkt liegt bei x = 2, nicht bei x = 4.",
@@ -17346,7 +17352,7 @@
    "g": "verknuepfen",
    "y": "luecken",
    "f": {
-    "text": "ABCD ist ein Parallelogramm. Der Vektor von A nach B ist (5 | 1), der Vektor von A nach D ist (2 | 4). Welcher Vektor führt von A nach C?",
+    "text": "ABCD ist ein Parallelogramm. Zur Erinnerung: Gegenüberliegende Seiten eines Parallelogramms sind gleich lang und parallel. Der Vektor von A nach B ist (5 | 1), der Vektor von A nach D ist (2 | 4). Welcher Vektor führt von A nach C?",
     "schablone": "(□ | □)",
     "hinweis": "Trage die erste und die zweite Zahl des Vektors ein."
    },
@@ -17489,14 +17495,14 @@
    "g": "knobel",
    "y": "zahl",
    "f": {
-    "text": "Ein Roboter kann nur zwei Fahrten: a = (2 | 1) und b = (1 | 3). Beide darf er beliebig oft und in beliebiger Reihenfolge fahren. Er startet bei (0 | 0) und kommt genau bei (11 | 13) an. Wie viele Fahrten macht er insgesamt?"
+    "text": "Ein Roboter macht genau 7 Fahrten. Jede Fahrt ist entweder a = (2 | 1) oder b = (1 | 3). Er startet bei (0 | 0) und kommt bei (11 | 13) an. Wie oft ist er die Fahrt b gefahren?"
    },
    "o": {
-    "wert": 7
+    "wert": 3
    },
-   "c": "4 + 3",
-   "w": "Fährt er m-mal a und n-mal b, gilt 2m + n = 11 und m + 3n = 13. Aus der ersten Gleichung: n = 11 − 2m. Eingesetzt: m + 33 − 6m = 13, also m = 4 und n = 3. Probe: 4 · (2 | 1) + 3 · (1 | 3) = (8 + 3 | 4 + 9) = (11 | 13). Zusammen 4 + 3 = 7 Fahrten.",
-   "h": "Die Reihenfolge ist egal. Es kommt nur darauf an, wie oft a und wie oft b gefahren wird."
+   "c": "7 - (11 - 7)",
+   "w": "Wären alle 7 Fahrten b, käme er bei x = 7 an. Jede Fahrt a statt b bringt 1 mehr nach rechts (2 statt 1). Für x = 11 braucht er 11 − 7 = 4 Fahrten a, also 7 − 4 = 3 Fahrten b. Probe: 4 · (2 | 1) + 3 · (1 | 3) = (8 + 3 | 4 + 9) = (11 | 13).",
+   "h": "Stell dir vor, alle Fahrten wären b. Was ändert sich, wenn du eine davon durch a ersetzt?"
   },
   {
    "l": "verketten",

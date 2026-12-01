@@ -220,6 +220,7 @@ def karte_verketten():
             {'text': f'Also ist v + w = ⟦{V(s)}⟧. Ein Pfeil ersetzt beide Fahrten.',
              'bild': {'pfeile': bild['pfeile'] + [[0, 0, 5, -3, 'v + w']]}},
             {'text': 'Probe: Auch w + v ergibt (5 | −3). Die Reihenfolge ist egal.'},
+            {'text': 'Rückwärts: w = (5 | −3) − (3 | 1) = ⟦(2 | −4)⟧.'},
         ],
         'fehler': 'Nicht über Kreuz rechnen: 3 + (−4) und 1 + 2 mischt rechts und oben. Der Roboter käme bei (−1 | 3) an statt bei (5 | −3).',
         'fehler_bild': {'pfeile': bild['pfeile'] + [[0, 0, -1, 3, 'falsch']]},
@@ -343,7 +344,8 @@ def karte_verketten():
                          'Beispiel: (3 | 1) + (2 | −4) = (5 | −3) = (2 | −4) + (3 | 1).',
                          'Probiere es mit zwei Vektoren aus und denke an die Regel für Plus.'))
     ab, ad = (5, 1), (2, 4)
-    U(3, 'verknuepfen', L(f'ABCD ist ein Parallelogramm. Der Vektor von A nach B ist {V(ab)}, der Vektor von A nach D ist {V(ad)}. Welcher Vektor führt von A nach C?',
+    U(3, 'verknuepfen', L(f'ABCD ist ein Parallelogramm. Zur Erinnerung: Gegenüberliegende Seiten eines Parallelogramms sind gleich lang und parallel. '
+                          f'Der Vektor von A nach B ist {V(ab)}, der Vektor von A nach D ist {V(ad)}. Welcher Vektor führt von A nach C?',
                           '(□ | □)', add(ab, ad), [f'{cz(ab[0])} + {cz(ad[0])}', f'{cz(ab[1])} + {cz(ad[1])}'],
                           f'Im Parallelogramm ist der Vektor von B nach C gleich dem von A nach D: {V(ad)}. Von A nach C: erst A → B, dann B → C. '
                           f'{V(ab)} + {V(ad)} = {V(add(ab, ad))}.',
@@ -393,11 +395,12 @@ def karte_verketten():
         'Erste Zahlen: 1 − 3 + 5 − 7 = −4. Zweite Zahlen: 2 − 4 + 6 − 8 = −4. Er steht bei (−4 | −4).',
         'Schreibe jede Fahrt als Vektor. Addiere dann getrennt die ersten und die zweiten Zahlen – vielleicht paarweise.', HP)))
     aufg.append(('bonus', 3, 'knobel', Z(
-        'Ein Roboter kann nur zwei Fahrten: a = (2 | 1) und b = (1 | 3). Beide darf er beliebig oft und in beliebiger Reihenfolge fahren. '
-        'Er startet bei (0 | 0) und kommt genau bei (11 | 13) an. Wie viele Fahrten macht er insgesamt?', 7, '4 + 3',
-        'Fährt er m-mal a und n-mal b, gilt 2m + n = 11 und m + 3n = 13. Aus der ersten Gleichung: n = 11 − 2m. Eingesetzt: m + 33 − 6m = 13, also m = 4 '
-        'und n = 3. Probe: 4 · (2 | 1) + 3 · (1 | 3) = (8 + 3 | 4 + 9) = (11 | 13). Zusammen 4 + 3 = 7 Fahrten.',
-        'Die Reihenfolge ist egal. Es kommt nur darauf an, wie oft a und wie oft b gefahren wird.')))
+        'Ein Roboter macht genau 7 Fahrten. Jede Fahrt ist entweder a = (2 | 1) oder b = (1 | 3). Er startet bei (0 | 0) und kommt bei (11 | 13) an. '
+        'Wie oft ist er die Fahrt b gefahren?', 3, '7 - (11 - 7)',
+        'Wären alle 7 Fahrten b, käme er bei x = 7 an. Jede Fahrt a statt b bringt 1 mehr nach rechts (2 statt 1). Für x = 11 braucht er 11 − 7 = 4 Fahrten a, '
+        'also 7 − 4 = 3 Fahrten b. Probe: 4 · (2 | 1) + 3 · (1 | 3) = (8 + 3 | 4 + 9) = (11 | 13).',
+        'Stell dir vor, alle Fahrten wären b. Was ändert sich, wenn du eine davon durch a ersetzt?',
+        fb=[(4, '11 - 7', 'die Zahl der Fahrten a angegeben'), (7, '7', 'alle Fahrten als b gezählt')])))
     # ---- Test, Korrektur, Sicherung (ohne Tipp)
     v_t, ges_t = (-2, 7), (3, -1)
     aufg.append(('test', 2, None, L(f'Ein Punkt wird erst mit v = {V(v_t)} und dann mit einem Vektor w verschoben. Insgesamt wandert er um {V(ges_t)}. Berechne w.',
@@ -461,9 +464,10 @@ def karte_mittelpunkt():
              'bild': {'strecken': [[-2, 0, 6, 0, 'gestrichelt']], 'punkte': bild['punkte'] + [{'x': 2, 'y': 0, 'name': 'x = 2'}]}},
             {'text': f'y-Wert: (1 + 5) : 2 = 3. Also ist ⟦{P("M", m0)}⟧.',
              'bild': {'strecken': bild['strecken'], 'punkte': bild['punkte'] + [{'x': 2, 'y': 3, 'name': 'M'}]}},
-            {'text': 'Probe: A nach M ist (4 | 2), M nach B auch.',
+            {'text': 'Von A nach M ist der Vektor (4 | 2), von M nach B auch.',
              'bild': {'strecken': bild['strecken'], 'punkte': bild['punkte'] + [{'x': 2, 'y': 3, 'name': 'M'}],
                       'pfeile': [[-2, 1, 2, 3, '(4 | 2)'], [2, 3, 6, 5, '(4 | 2)']]}},
+            {'text': 'Rückwärts: Kennst du A und M, gehe denselben Schritt von M noch einmal: ⟦B⟧.'},
         ],
         'fehler': 'Nicht abziehen: (6 − (−2)) : 2 = 4 ist nur der halbe Weg. Der Treffpunkt liegt bei x = 2, nicht bei x = 4.',
         'fehler_bild': {'strecken': bild['strecken'], 'punkte': bild['punkte'] + [{'x': 2, 'y': 3, 'name': 'M'}, {'x': 4, 'y': 2, 'name': 'falsch'}]},
@@ -734,6 +738,7 @@ def karte_seite_winkel():
              'bild': {'winkel': [['A', 'B', 'C', 'α'], ['C', 'A', 'B', 'γ']]}},
             {'text': 'Winkel wie Seiten geordnet: γ < β < α, denn c < b < a.',
              'bild': {'winkel': [['A', 'B', 'C', 'α'], ['B', 'C', 'A', 'β'], ['C', 'A', 'B', 'γ']]}},
+            {'text': 'Hier ist α über 90°. Ein solcher Winkel ist immer der größte im Dreieck.'},
         ],
         'fehler': 'Nicht den Winkel an der längsten Seite nehmen: β und γ liegen an a. Gegenüber von a liegt nur α, die Ecke, die a nicht berührt.',
         'fehler_bild': {'winkel': [['B', 'C', 'A', 'an a'], ['C', 'A', 'B', 'an a'], ['A', 'B', 'C', 'gegenüber']]},
@@ -816,8 +821,8 @@ def karte_seite_winkel():
                           'Ordne zuerst die Seiten. Jeder Winkel gehört zu der Seite, die ihm gegenüber liegt.',
                           grafik=figur(pk8, linien=[['B', 'C', 'a = 5 cm'], ['C', 'A', 'b = 7 cm'], ['A', 'B', 'c = 4 cm']])))
     U(2, 'einkleidung', A('Ein dreieckiges Segel hat zwei Kanten von je 4 m und eine Kante von 3 m. Welche zwei Winkel des Segels sind gleich groß?',
-                          'die beiden Winkel an der 3-m-Kante',
-                          [('die beiden Winkel an einer der 4-m-Kanten', 'Winkel an der Seite statt gegenüber gewählt'),
+                          'die beiden Winkel an den Enden der 3-m-Kante',
+                          [('der Winkel zwischen den beiden 4-m-Kanten und einer der beiden anderen Winkel', 'Winkel an der Seite statt gegenüber gewählt'),
                            ('alle drei Winkel', 'nur bei drei gleich langen Kanten'),
                            ('keine zwei Winkel', 'gleich lange Seiten übersehen')],
                           'Den beiden 4-m-Kanten liegen gleich große Winkel gegenüber. Diese Winkel sitzen an den Enden der 3-m-Kante.',
@@ -847,6 +852,7 @@ def karte_seite_winkel():
                      'Welche Ecke berührt die Seite c nicht?'))
     n13 = len([x for x in range(1, 20) if x > 7 and x < 7 + 4])
     U(3, 'parameter', Z('Im Dreieck ABC ist a = 7 cm, b = 4 cm und c = x cm, wobei x eine ganze Zahl ist. γ soll größer sein als jeder der beiden anderen Winkel. '
+                        'Zur Erinnerung: In jedem Dreieck sind zwei Seiten zusammen länger als die dritte. '
                         'Wie viele Werte kann x haben?', n13, '(7 + 4 - 1) - 7',
                         'γ ist größer als α und β genau dann, wenn c länger als a und b ist: x > 7. Damit es ein Dreieck gibt, muss x < 7 + 4 = 11 sein. '
                         'Also x = 8, 9 oder 10: 3 Werte.',
@@ -869,7 +875,7 @@ def karte_seite_winkel():
                          'Ja: Die beiden anderen Winkel sind zusammen 90°, also ist jeder kleiner als 90°.',
                          [('Nein: Die längste Seite liegt immer am rechten Winkel.', 'an und gegenüber verwechselt'),
                           ('Nur, wenn das Dreieck gleichschenklig ist.', 'unnötige Bedingung'),
-                          ('Nein: Das hängt von den Seitenlängen ab.', 'Seiten-Winkel-Beziehung nicht genutzt')],
+                          ('Nur, wenn alle Seitenlängen ganze Zahlen sind.', 'unnötige Bedingung')],
                          '180° − 90° = 90° bleiben für die beiden anderen Winkel, jeder ist also kleiner als 90°. Der rechte Winkel ist der größte, '
                          'ihm liegt deshalb die längste Seite gegenüber.',
                          'Wie groß können die beiden anderen Winkel höchstens sein?'))
@@ -888,11 +894,12 @@ def karte_seite_winkel():
                            (89, '90 - 1', 'nur geprüft, dass β ein spitzer Winkel ist')]))
     # ---- Knobel
     aufg.append(('bonus', 3, 'knobel', Z(
-        'Ein Dreieck hat ganzzahlige Seitenlängen (in cm), den Umfang 12 cm, und seine drei Winkel sind verschieden groß. Wie lang ist seine längste Seite?',
+        'Ein Dreieck hat ganzzahlige Seitenlängen (in cm) und den Umfang 12 cm. Keine zwei seiner Winkel sind gleich groß. '
+        'Zur Erinnerung: In jedem Dreieck sind zwei Seiten zusammen länger als die dritte. Wie lang ist seine längste Seite?',
         5, '12 - 3 - 4',
-        'Verschiedene Winkel heißt verschiedene Seiten. Die längste Seite muss kürzer sein als die beiden anderen zusammen, also kürzer als 6 cm. '
+        'Keine zwei gleichen Winkel heißt: keine zwei gleich langen Seiten. Die längste Seite muss kürzer sein als die beiden anderen zusammen, also kürzer als 6 cm. '
         'Mögliche Seiten mit Umfang 12: 2, 5, 5 · 3, 4, 5 · 4, 4, 4. Nur 3, 4, 5 hat drei verschiedene Seiten. Die längste ist 5 cm.',
-        'Verschiedene Winkel – was heißt das für die Seiten? Und wie lang darf die längste Seite höchstens sein?', einheit='cm')))
+        'Was heißt „keine zwei gleichen Winkel“ für die Seiten? Und wie lang darf die längste Seite höchstens sein?', einheit='cm')))
     aufg.append(('bonus', 3, 'knobel', Z(
         'In einem Dreieck gilt a < b < c und β = 50°. Alle Winkel sind Vielfache von 10°. Wie viele verschiedene Möglichkeiten gibt es für die drei Winkel?',
         4, '4',

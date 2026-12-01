@@ -23,13 +23,13 @@
 --   neu schule.ziel_eingabe(bigint, jsonb, schule.ziel)  md5 beaa8545a2c2129392918f3e65ad3f32
 --   neu schule.ziel_freie_tage(date, date, datemultirange)  md5 8b5ecf48302a5ca84f6b652742e0da1a
 --   neu schule.ziel_nter_freier_tag(date, integer, datemultirange, date)  md5 b3ec98659376b1d4361e38ae01c09723
---   neu schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)  md5 7d6517f84c827634ca06daa35fc4d9da
---   neu schule.ziel_rechnen(bigint)  md5 983c51ad20f20e29fc102e9537908711
---   neu schule.ziel_abruf(bigint)  md5 ba668f91a9b43555dbcf87367371b3b9
---   neu schule.ziel_pflegen(bigint)  md5 9365fc0b9c7363f89077aa344aa759be
+--   neu schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone)  md5 1890f81e8c3120ca5d0a458dd5f64239
+--   neu schule.ziel_rechnen(bigint)  md5 48298b0e2c01ceb342bd9b6857a53a04
+--   neu schule.ziel_abruf(bigint)  md5 340fc7cefa8b0ff1820910b64683a121
+--   neu schule.ziel_pflegen(bigint)  md5 bc0ef49e0386b8bcc8a78138f5e47b8d
 --   neu api.schule_ziel_setzen(text, jsonb)  md5 3f6abba9b35bcdc9abe60bdd77964efe
---   neu api.schule_ziel_vorschau(text, jsonb)  md5 ffb8c9f5f5f37829fb57840c1ede2f6c
---   neu api.schule_ziel_lesen(text, jsonb)  md5 ad59e31cfb3fba5580ec5b93eb6ebb08
+--   neu api.schule_ziel_vorschau(text, jsonb)  md5 95608f87e8a6b9db1a80742042b5dc48
+--   neu api.schule_ziel_lesen(text, jsonb)  md5 470c810ed5aaa0cc4b5c5d9bc19a52d1
 --   neu api.schule_ziel_abloesen(text, jsonb)  md5 1af78d6d170a904059f4e50b78d6a255
 --   neu api.schule_ziel_pflegen(text, jsonb)  md5 08de8321e97c90f90804ea2fb9c6aa75
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s. Zweiter Lauf: „ZD-S1 schon eingespielt, nichts geändert“.
@@ -38,13 +38,13 @@ declare
   m_0 constant text := 'beaa8545a2c2129392918f3e65ad3f32';
   m_1 constant text := '8b5ecf48302a5ca84f6b652742e0da1a';
   m_2 constant text := 'b3ec98659376b1d4361e38ae01c09723';
-  m_3 constant text := '7d6517f84c827634ca06daa35fc4d9da';
-  m_4 constant text := '983c51ad20f20e29fc102e9537908711';
-  m_5 constant text := 'ba668f91a9b43555dbcf87367371b3b9';
-  m_6 constant text := '9365fc0b9c7363f89077aa344aa759be';
+  m_3 constant text := '1890f81e8c3120ca5d0a458dd5f64239';
+  m_4 constant text := '48298b0e2c01ceb342bd9b6857a53a04';
+  m_5 constant text := '340fc7cefa8b0ff1820910b64683a121';
+  m_6 constant text := 'bc0ef49e0386b8bcc8a78138f5e47b8d';
   m_7 constant text := '3f6abba9b35bcdc9abe60bdd77964efe';
-  m_8 constant text := 'ffb8c9f5f5f37829fb57840c1ede2f6c';
-  m_9 constant text := 'ad59e31cfb3fba5580ec5b93eb6ebb08';
+  m_8 constant text := '95608f87e8a6b9db1a80742042b5dc48';
+  m_9 constant text := '470c810ed5aaa0cc4b5c5d9bc19a52d1';
   m_10 constant text := '1af78d6d170a904059f4e50b78d6a255';
   m_11 constant text := '08de8321e97c90f90804ea2fb9c6aa75';
   m_sj_ss constant text := '52a104c072e07a63574a44decffd1636'; m_sj_fa constant text := 'e5ff98bd35da2c80bdc15d3615c1f86d';
@@ -52,7 +52,7 @@ declare
   ue_anker constant text := '''schuljahr_stand'', schule.schuljahr_stand(l.id), /* SJ-S */'; ue_neu constant text := '''schuljahr_stand'', schule.schuljahr_stand(l.id), /* SJ-S */ ''ziel'', case when v_leiter then schule.ziel_abruf(l.id) else schule.ziel_abruf(l.id) - ''prognosen'' - ''wieder_offen'' end, /* ZD-S1 */';
   fehler text[] := '{}'; z_f text[] := '{}'; z_tab text; z_ko text; z_ue text; d text; r record; n_neu int; n_alt int; n_l int := 0; n_z int := 0;
   v_ko_alt text; v_ue_alt text; v_ko_neu text; v_ue_neu text; v_ue_kind text; v_ko_src text; v_ue_src text; v_a jsonb; v_n jsonb; v_z jsonb; v_s jsonb; v_vergl text := '';
-  t timestamptz; v_ms_alt float8[] := '{}'; v_ms_neu float8[] := '{}'; v_kurz text;
+  t timestamptz; v_ms_alt float8[] := '{}'; v_ms_neu float8[] := '{}'; v_ms_pflege float8[] := '{}'; v_kurz text; i int; n_gefuellt int := 0;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   -- Vorbedingungen
@@ -84,9 +84,9 @@ begin
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_nter_freier_tag(date, integer, datemultirange, date)');
   z_f := z_f || case when d is null then 'alt' when d = m_2 then 'neu' else 'sonst' end;
   if d is not null and d <> m_2 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_nter_freier_tag(date, integer, datemultirange, date)', d); end if;
-  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)');
+  select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone)');
   z_f := z_f || case when d is null then 'alt' when d = m_3 then 'neu' else 'sonst' end;
-  if d is not null and d <> m_3 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)', d); end if;
+  if d is not null and d <> m_3 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone)', d); end if;
   select md5(p.prosrc) into d from pg_proc p where p.oid = to_regprocedure('schule.ziel_rechnen(bigint)');
   z_f := z_f || case when d is null then 'alt' when d = m_4 then 'neu' else 'sonst' end;
   if d is not null and d <> m_4 then fehler := fehler || format('%s ist vorhanden, aber nicht im neuen Stand (md5 %s)', 'schule.ziel_rechnen(bigint)', d); end if;
@@ -284,10 +284,10 @@ $function$
 $zdx$;
     execute $zdx$revoke all on function schule.ziel_nter_freier_tag(date, integer, datemultirange, date) from public$zdx$;
     execute $zdx$comment on function schule.ziel_nter_freier_tag(date, integer, datemultirange, date) is 'ZD-S1: n-ter Tag ohne Pause ab einem Tag (Schleife über die Pausen-Bereiche), null nach p_max'$zdx$;
-    execute $zdx$create function schule.ziel_rechnen_aus(p_l bigint, z schule.ziel, p_pausen jsonb)
+    execute $zdx$create function schule.ziel_rechnen_aus(p_l bigint, z schule.ziel, p_pausen jsonb, p_zeit timestamp with time zone)
  returns jsonb language plpgsql stable set search_path to ''
 as $function$
-declare v_heute date := schule.kind_heute(p_l); v_tz text; v_b jsonb; v_voll int := 0; v_teil int := 0; v_rest int := 0; v_offen int;
+declare v_heute date; v_tz text; v_b jsonb; v_voll int := 0; v_teil int := 0; v_rest int := 0; v_offen int;
   v_erreicht int; v_gesamt int; v_ohne int; v_frei int; v_verbl numeric; v_noetig_lt numeric; v_art text; v_p jsonb := '{}'::jsonb; v_tl date[];
   v_n_tage int; v_n_land int; v_von date; v_tage_ohne_pause int; v_je_lt numeric; v_je_wo numeric; v_schritte int; v_prog date; v_abstand int;
   v_lage text; v_grund text; v_k jsonb; v_pm datemultirange; v_n numeric := z.lerntage_woche::numeric / 7; v_status text; v_gesichert boolean;
@@ -295,6 +295,8 @@ declare v_heute date := schule.kind_heute(p_l); v_tz text; v_b jsonb; v_voll int
 begin
   if z.zieldatum is null or z.bedingungen is null then return null; end if;
   select coalesce(l.zeitzone, 'UTC') into v_tz from schule.lernender l where l.id = p_l;
+  v_tz := coalesce(v_tz, 'UTC');
+  v_heute := (p_zeit at time zone v_tz)::date;
   v_pm := case when p_pausen is null
                then (select coalesce(range_agg(daterange(p.von, p.bis, '[]')), '{}'::datemultirange) from schule.pause p where p.lernender_id = p_l and p.geloescht_am is null)
                else (select coalesce(range_agg(daterange((x->>'von')::date, (x->>'bis')::date, '[]')), '{}'::datemultirange) from jsonb_array_elements(p_pausen) x) end;
@@ -387,18 +389,18 @@ begin
                                    'pausen', (select coalesce(jsonb_agg(jsonb_build_object('von', lower(r), 'bis', upper(r) - 1) order by lower(r)), '[]'::jsonb)
                                                 from unnest(v_pm) r where upper(r) - 1 >= v_heute)),
     'bedingungen', v_b, 'bedingungen_erfuellt', v_erreicht, 'bedingungen_gesamt', v_gesamt, 'bedingungen_ohne_pflicht', v_ohne,
-    'alle_erfuellt', v_offen = 0, 'heute', v_heute, 'gerechnet_am', now(), 'stand_tag', v_heute,
+    'alle_erfuellt', v_offen = 0, 'heute', v_heute, 'gerechnet_am', p_zeit, 'stand_tag', v_heute,
     'prognosen', v_p,
     'regel', 'Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle (aufgerundet) abzüglich der offenen Etappen ihrer Flüge, die schon in den 100-%-Bedingungen stehen; diese Reste werden addiert, höchstens bis zu den übrigen offenen Etappen ihrer Flüge. Kalender: jeder Tag außerhalb der Pausen zählt als n/7 Lerntag (n = Lerntage je Woche). verbleibende_lerntage = Tage ohne Pause von heute bis zum Zieldatum × n/7; noetig_je_lerntag = offene Etappen ÷ verbleibende_lerntage. Tempo ''lerntag'' = eigene Landungen an den letzten Lerntagen (Tage mit Versuch) ÷ Zahl dieser Lerntage; Tempo ''woche'' = eigene Landungen der letzten Kalenderwochen ÷ (Tage ohne Pause ÷ 7). Prognose = der Tag ohne Pause (ab heute), an dem die offenen Etappen bei diesem Tempo gelandet sind. Keine Tage ohne Pause mehr bis zum Zieldatum: hinterher ohne Prognose. Ohne Tempo bei einem Kind, das schon gelernt hat: hinterher ohne Prognose. Erreicht: geschafft, keine Prognose.');
 end
 $function$
 $zdx$;
-    execute $zdx$revoke all on function schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb) from public$zdx$;
-    execute $zdx$comment on function schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb) is 'ZD-S1: Feld ziel aus einem Ziel-Datensatz rechnen – nur lesen; für Abruf, Pflege und Vorschau'$zdx$;
+    execute $zdx$revoke all on function schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone) from public$zdx$;
+    execute $zdx$comment on function schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone) is 'ZD-S1: Feld ziel aus einem Ziel-Datensatz rechnen – nur lesen; für Abruf, Pflege und Vorschau'$zdx$;
     execute $zdx$create function schule.ziel_rechnen(p_l bigint)
  returns jsonb language sql stable set search_path to ''
 as $function$
-  select schule.ziel_rechnen_aus(p_l, z, null) from schule.ziel z where z.lernender_id = p_l and z.status <> 'abgeloest';
+  select schule.ziel_rechnen_aus(p_l, z, null, clock_timestamp()) from schule.ziel z where z.lernender_id = p_l and z.status <> 'abgeloest';
 $function$
 $zdx$;
     execute $zdx$revoke all on function schule.ziel_rechnen(bigint) from public$zdx$;
@@ -407,11 +409,13 @@ $zdx$;
  returns jsonb language sql stable set search_path to ''
 as $function$
   select case when c.ziel_id is not null
-              then c.ergebnis || jsonb_build_object('gerechnet_am', c.gerechnet_am, 'stand_tag', c.stand_tag, 'stand_heute', c.stand_tag = schule.kind_heute(p_l))
+              then c.ergebnis || jsonb_build_object('gerechnet_am', c.gerechnet_am, 'stand_tag', c.stand_tag,
+                                                    'stand_heute', c.stand_tag = (clock_timestamp() at time zone coalesce(l.zeitzone, 'UTC'))::date)
               else jsonb_build_object('ziel_id', z.id, 'titel', z.titel, 'status', z.status, 'erreicht_gesichert', z.status = 'erreicht', 'zieldatum', z.zieldatum,
                                       'tempo_art', z.tempo_art, 'lage', 'wird_berechnet', 'geschafft_am', z.erreicht_am, 'bedingungen_gesamt', jsonb_array_length(z.bedingungen),
                                       'gerechnet_am', null, 'stand_tag', null, 'stand_heute', false) end
-    from schule.ziel z left join schule.ziel_cache c on c.lernender_id = z.lernender_id and c.ziel_id = z.id
+    from schule.ziel z join schule.lernender l on l.id = z.lernender_id
+    left join schule.ziel_cache c on c.lernender_id = z.lernender_id and c.ziel_id = z.id
    where z.lernender_id = p_l and z.status <> 'abgeloest';
 $function$
 $zdx$;
@@ -420,12 +424,13 @@ $zdx$;
     execute $zdx$create function schule.ziel_pflegen(p_l bigint)
  returns jsonb language plpgsql volatile set search_path to ''
 as $function$
-declare z schule.ziel; r jsonb;
+declare z schule.ziel; r jsonb; v_zeit timestamptz; v_tz text;
 begin
-  perform 1 from schule.lernender where id = p_l for update;
+  select coalesce(l.zeitzone, 'UTC') into v_tz from schule.lernender l where l.id = p_l for update;
+  v_zeit := clock_timestamp();   -- Rechenzeitpunkt NACH Erwerb der Sperre: eindeutig und in Sperr-Reihenfolge steigend
   select * into z from schule.ziel where lernender_id = p_l and status <> 'abgeloest';
   if not found then return null; end if;
-  r := schule.ziel_rechnen_aus(p_l, z, null);
+  r := schule.ziel_rechnen_aus(p_l, z, null, v_zeit);
   if z.status = 'aktiv' and r->>'status' = 'erreicht' then
     update schule.ziel set status = 'erreicht', erreicht_am = (r->>'geschafft_am')::date where id = z.id and status = 'aktiv';
     r := r || jsonb_build_object('erreicht_gesichert', true);
@@ -433,7 +438,7 @@ begin
   insert into schule.ziel_cache (lernender_id, ziel_id, ergebnis, gerechnet_am, stand_tag)
   values (p_l, z.id, r - 'gerechnet_am' - 'stand_tag', (r->>'gerechnet_am')::timestamptz, (r->>'stand_tag')::date)
     on conflict (lernender_id) do update set ziel_id = excluded.ziel_id, ergebnis = excluded.ergebnis, gerechnet_am = excluded.gerechnet_am, stand_tag = excluded.stand_tag;
-  return r || jsonb_build_object('stand_heute', true);
+  return r || jsonb_build_object('stand_heute', (r->>'stand_tag')::date = (clock_timestamp() at time zone coalesce(v_tz, 'UTC'))::date);
 end
 $function$
 $zdx$;
@@ -511,7 +516,8 @@ begin
   end if;
   z := schule.ziel_eingabe(v_l, p_daten, v_basis);
   z.id := v_id;
-  return jsonb_build_object('ok', true, 'vorschau', true, 'ziel', schule.ziel_rechnen_aus(v_l, z, v_p) || jsonb_build_object('stand_heute', true));
+  return jsonb_build_object('ok', true, 'vorschau', true, 'heute', schule.kind_heute(v_l), 'spaetestes_zieldatum', (schule.kind_heute(v_l) + interval '5 years')::date,
+    'ziel', schule.ziel_rechnen_aus(v_l, z, v_p, clock_timestamp()) || jsonb_build_object('stand_heute', true));
 end
 $function$
 $zdx$;
@@ -527,6 +533,7 @@ begin
   if v_l is null or not exists (select 1 from schule.lernender l where l.id = v_l) then raise exception 'Kind nicht gefunden' using errcode = 'P0001'; end if;
   v_wer := 'tn:' || schule.zugriff(p_schluessel, v_l);
   return jsonb_build_object('ok', true,
+    'heute', schule.kind_heute(v_l), 'spaetestes_zieldatum', (schule.kind_heute(v_l) + interval '5 years')::date,   -- Grenzen für das Zieldatum (wie schule.ziel_eingabe)
     'ziel', schule.ziel_abruf(v_l),
     'verlauf', (select coalesce(jsonb_agg(jsonb_build_object('ziel_id', z.id, 'titel', z.titel, 'status', z.status, 'zieldatum', z.zieldatum,
                   'bedingungen', z.bedingungen, 'erreicht_am', z.erreicht_am, 'abgeloest_am', z.abgeloest_am, 'lerntage_woche', z.lerntage_woche,
@@ -573,9 +580,9 @@ $zdx$;
     execute $zdx$revoke all on function api.schule_ziel_pflegen(text, jsonb) from public$zdx$;
     execute $zdx$comment on function api.schule_ziel_pflegen(text, jsonb) is 'ZD-S1: Feld ziel pflegen (Kind für sich selbst nach einer Landung, Eltern/Lehrer) – hält „erreicht“ fest und legt den Cache ab'$zdx$;
     if exists (select 1 from pg_roles where rolname = 'anon') then
-      execute 'revoke all on function schule.ziel_eingabe(bigint, jsonb, schule.ziel), schule.ziel_freie_tage(date, date, datemultirange), schule.ziel_nter_freier_tag(date, integer, datemultirange, date), schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb), schule.ziel_rechnen(bigint), schule.ziel_abruf(bigint), schule.ziel_pflegen(bigint), api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) from anon'; end if;
+      execute 'revoke all on function schule.ziel_eingabe(bigint, jsonb, schule.ziel), schule.ziel_freie_tage(date, date, datemultirange), schule.ziel_nter_freier_tag(date, integer, datemultirange, date), schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone), schule.ziel_rechnen(bigint), schule.ziel_abruf(bigint), schule.ziel_pflegen(bigint), api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) from anon'; end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then
-      execute 'revoke all on function schule.ziel_eingabe(bigint, jsonb, schule.ziel), schule.ziel_freie_tage(date, date, datemultirange), schule.ziel_nter_freier_tag(date, integer, datemultirange, date), schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb), schule.ziel_rechnen(bigint), schule.ziel_abruf(bigint), schule.ziel_pflegen(bigint), api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) from authenticated'; end if;
+      execute 'revoke all on function schule.ziel_eingabe(bigint, jsonb, schule.ziel), schule.ziel_freie_tage(date, date, datemultirange), schule.ziel_nter_freier_tag(date, integer, datemultirange, date), schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone), schule.ziel_rechnen(bigint), schule.ziel_abruf(bigint), schule.ziel_pflegen(bigint), api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) from authenticated'; end if;
     if exists (select 1 from pg_roles where rolname = 'council_mcp') then
       execute 'grant execute on function api.schule_ziel_setzen(text, jsonb), api.schule_ziel_vorschau(text, jsonb), api.schule_ziel_lesen(text, jsonb), api.schule_ziel_abloesen(text, jsonb), api.schule_ziel_pflegen(text, jsonb) to council_mcp'; end if;
     execute replace(v_ko_alt, ko_anker, ko_neu);
@@ -589,7 +596,7 @@ $zdx$;
   if (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)')) is distinct from m_0
      or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_freie_tage(date, date, datemultirange)')) is distinct from m_1
      or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_nter_freier_tag(date, integer, datemultirange, date)')) is distinct from m_2
-     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)')) is distinct from m_3
+     or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone)')) is distinct from m_3
      or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_rechnen(bigint)')) is distinct from m_4
      or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_abruf(bigint)')) is distinct from m_5
      or (select md5(prosrc) from pg_proc where oid = to_regprocedure('schule.ziel_pflegen(bigint)')) is distinct from m_6
@@ -652,9 +659,10 @@ $zdx$;
     v_s := schule.ziel_pflegen(r.id);   -- eigene Anweisung: der folgende Abruf sieht das Abgelegte
     if (v_s->>'zieldatum')::date <> (v_z->>'zieldatum')::date + 1 or (schule.ziel_abruf(r.id)->>'zieldatum')::date <> (v_z->>'zieldatum')::date + 1 then
       raise exception 'ZD-S1 PROBELAUF ABBRUCH (5): Lernender %: Pflege nimmt die Zieländerung nicht auf', r.id; end if;
-    -- (6) Ablösen: Feld sofort null, Verlauf bleibt
-    update schule.ziel set status = 'abgeloest', abgeloest_am = now() where lernender_id = r.id and status <> 'abgeloest';
-    if schule.ziel_abruf(r.id) is not null then raise exception 'ZD-S1 PROBELAUF ABBRUCH (6): Lernender %: nach Ablösen noch ein Feld ziel', r.id; end if;
+    -- Pflegezeit getrennt messen (5 Mal)
+    for i in 1 .. 5 loop
+      t := clock_timestamp(); v_s := schule.ziel_pflegen(r.id); v_ms_pflege := v_ms_pflege || extract(epoch from clock_timestamp() - t) * 1000;
+    end loop;
     n_z := n_z + 1;
   end loop;
 
@@ -672,14 +680,25 @@ $zdx$;
   v_ue_neu := replace(replace(replace(v_ue_neu, 'v_tn := schule.wer_tn(p_schluessel);', 'v_tn := null;'), 'v_leiter := schule.ist_leiter(p_schluessel);', 'v_leiter := true;'),
                       'schule.sieht(p_schluessel, l.id)', 'true');
   v_vergl := '';
+  if n_z = 0 then raise exception 'ZD-S1 PROBELAUF ABBRUCH: kein Lernender mit Klasse – Vergleich mit aktivem Ziel nicht möglich'; end if;
   if position('p_schluessel' in replace(substr(v_ko_alt, position('$function$' in v_ko_alt)), 'p_schluessel text', '')) = 0 then
     execute v_ko_alt; execute v_ko_neu;
     for r in select l.id from schule.lernender l order by l.id loop
       v_a := pg_temp.zd_konto_neu('-', jsonb_build_object('lernender_id', r.id));      -- erster Aufruf (einmalige Nebenwirkungen des Kontos)
-      t := clock_timestamp(); v_a := pg_temp.zd_konto_alt('-', jsonb_build_object('lernender_id', r.id));
-      v_ms_alt := v_ms_alt || extract(epoch from clock_timestamp() - t) * 1000;
-      t := clock_timestamp(); v_n := pg_temp.zd_konto_neu('-', jsonb_build_object('lernender_id', r.id));
-      v_ms_neu := v_ms_neu || extract(epoch from clock_timestamp() - t) * 1000;
+      for i in 1 .. 5 loop   -- je Kind 5 Paare vorher/nachher, Probe-Ziele aktiv
+        t := clock_timestamp(); v_a := pg_temp.zd_konto_alt('-', jsonb_build_object('lernender_id', r.id));
+        v_ms_alt := v_ms_alt || extract(epoch from clock_timestamp() - t) * 1000;
+        t := clock_timestamp(); v_n := pg_temp.zd_konto_neu('-', jsonb_build_object('lernender_id', r.id));
+        v_ms_neu := v_ms_neu || extract(epoch from clock_timestamp() - t) * 1000;
+      end loop;
+      -- mit Probe-Ziel: gefülltes Kind-Feld mit der Ziel-ID, ohne Lehrer-Felder
+      if exists (select 1 from schule.ziel z where z.lernender_id = r.id and z.status <> 'abgeloest') then
+        if v_n->'ziel' is null or v_n->'ziel' = 'null'::jsonb
+           or (v_n->'ziel'->>'ziel_id')::bigint is distinct from (select z.id from schule.ziel z where z.lernender_id = r.id and z.status <> 'abgeloest')
+           or (v_n->'ziel') ? 'prognosen' or (v_n->'ziel') ? 'wieder_offen' then
+          raise exception 'ZD-S1 PROBELAUF ABBRUCH: Lernender %: Konto ohne gefülltes Kind-Feld ziel', r.id; end if;
+        n_gefuellt := n_gefuellt + 1;
+      end if;
       if (v_n - 'ziel')::text is distinct from v_a::text or (v_n->'ziel')::text is distinct from coalesce(schule.ziel_abruf(r.id) - 'prognosen' - 'wieder_offen', 'null'::jsonb)::text then
         raise exception 'ZD-S1 ABBRUCH – nichts geändert: Lernender %: Konto-Abruf vorher ≠ nachher (ohne ziel)', r.id; end if;
     end loop;
@@ -691,6 +710,11 @@ $zdx$;
     execute v_ue_alt; execute v_ue_neu;
     v_a := pg_temp.zd_ueb_neu('-', '{}'::jsonb);
     v_a := pg_temp.zd_ueb_alt('-', '{}'::jsonb); v_n := pg_temp.zd_ueb_neu('-', '{}'::jsonb);
+    -- Leiter-Sicht: bei jedem Kind mit Probe-Ziel ein gefülltes Feld mit prognosen und wieder_offen
+    if exists (select 1 from jsonb_array_elements(v_n->'lernende') b
+                where exists (select 1 from schule.ziel z where z.lernender_id = (b->>'id')::bigint and z.status <> 'abgeloest')
+                  and (b->'ziel' = 'null'::jsonb or not ((b->'ziel') ? 'prognosen') or not ((b->'ziel') ? 'wieder_offen') or not ((b->'ziel') ? 'ziel_id'))) then
+      raise exception 'ZD-S1 ABBRUCH – nichts geändert: Übersicht (Leiter) ohne volles Feld ziel'; end if;
     if jsonb_array_length(coalesce(v_a->'lernende', '[]')) <> jsonb_array_length(coalesce(v_n->'lernende', '[]'))
        or (v_n - 'lernende')::text is distinct from (v_a - 'lernende')::text
        or exists (select 1 from jsonb_array_elements(v_a->'lernende') with ordinality a(j, o) join jsonb_array_elements(v_n->'lernende') with ordinality b(j, o) using (o)
@@ -700,6 +724,10 @@ $zdx$;
     execute v_ue_kind;
     v_n := pg_temp.zd_ueb_kind('-', '{}'::jsonb);
     if exists (select 1 from jsonb_array_elements(v_n->'lernende') b
+                where exists (select 1 from schule.ziel z where z.lernender_id = (b->>'id')::bigint and z.status <> 'abgeloest')
+                  and (b->'ziel' = 'null'::jsonb or not ((b->'ziel') ? 'ziel_id'))) then
+      raise exception 'ZD-S1 ABBRUCH – nichts geändert: Übersicht (Kind) ohne gefülltes Feld ziel'; end if;
+    if exists (select 1 from jsonb_array_elements(v_n->'lernende') b
                 where (b->'ziel')::text is distinct from coalesce(schule.ziel_abruf((b->>'id')::bigint) - 'prognosen' - 'wieder_offen', 'null'::jsonb)::text
                    or (b->'ziel') ? 'prognosen' or (b->'ziel') ? 'wieder_offen') then
       raise exception 'ZD-S1 ABBRUCH – nichts geändert: Übersicht in der Kind-Sicht mit Lehrer-Feldern'; end if;
@@ -707,5 +735,14 @@ $zdx$;
   else
     v_vergl := v_vergl || '; Übersicht: nur Textvergleich';
   end if;
-  raise exception 'ZD-S1 PROBELAUF bestanden – Änderung % – % Lernende geprüft, % Probe-Ziele (Ist-Prozent = schuljahr_stand, offene Etappen in den Grenzen, Cache) – % – Konto je Abruf (Probe-Ziele, ohne Cache-Treffer beim ersten Mal) vorher Mittel % ms, nachher Mittel % ms – md5 schule_konto % → %, schule_uebersicht % → % – ALLES zurückgerollt (nichts eingespielt)', case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_l, n_z, v_vergl, round((select avg(x) from unnest(v_ms_alt) x)::numeric, 1), round((select avg(x) from unnest(v_ms_neu) x)::numeric, 1), md5(v_ko_src), (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_konto(text, jsonb)')), md5(v_ue_src), (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_uebersicht(text, jsonb)'));
+
+  -- ---------- (6) erst nach den Vergleichen: Probe-Ziele ablösen – Feld sofort null in Abruf und Konto ----------
+  for r in select z.lernender_id id from schule.ziel z where z.status <> 'abgeloest' and z.wer = 'ZD-S1 Probe' loop
+    update schule.ziel set status = 'abgeloest', abgeloest_am = now() where lernender_id = r.id and status <> 'abgeloest';
+    if schule.ziel_abruf(r.id) is not null then raise exception 'ZD-S1 PROBELAUF ABBRUCH (6): Lernender %: nach Ablösen noch ein Feld ziel', r.id; end if;
+    if position('p_schluessel' in replace(substr(v_ko_alt, position('$function$' in v_ko_alt)), 'p_schluessel text', '')) = 0
+       and pg_temp.zd_konto_neu('-', jsonb_build_object('lernender_id', r.id))->'ziel' <> 'null'::jsonb then
+      raise exception 'ZD-S1 PROBELAUF ABBRUCH (6): Lernender %: Konto nach Ablösen nicht null', r.id; end if;
+  end loop;
+  raise exception 'ZD-S1 PROBELAUF bestanden – Änderung % – % Lernende geprüft, % Probe-Ziele (Ist-Prozent = schuljahr_stand, offene Etappen in den Grenzen, gepflegt = abgerufen) – % – % Konten mit gefülltem Kind-Feld – Konto je Abruf mit aktivem Probe-Ziel (je Kind 5 Paare) vorher Mittel % ms (höchstens % ms), nachher Mittel % ms (höchstens % ms); Pflege getrennt Mittel % ms (höchstens % ms) – md5 schule_konto % → %, schule_uebersicht % → % – ALLES zurückgerollt (nichts eingespielt)', case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_l, n_z, v_vergl, n_gefuellt, round((select avg(x) from unnest(v_ms_alt) x)::numeric, 1), round((select max(x) from unnest(v_ms_alt) x)::numeric, 1), round((select avg(x) from unnest(v_ms_neu) x)::numeric, 1), round((select max(x) from unnest(v_ms_neu) x)::numeric, 1), round((select avg(x) from unnest(v_ms_pflege) x)::numeric, 1), round((select max(x) from unnest(v_ms_pflege) x)::numeric, 1), md5(v_ko_src), (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_konto(text, jsonb)')), md5(v_ue_src), (select md5(prosrc) from pg_proc where oid = to_regprocedure('api.schule_uebersicht(text, jsonb)'));
 end $zd1$;

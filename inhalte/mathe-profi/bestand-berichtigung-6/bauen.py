@@ -107,6 +107,9 @@ def bauen():
         if alt.get('t') is not None: live['teilfaehigkeit'] = alt['t']
         assert live['id'] is None or isinstance(live['id'], int), (k, 'Kennnummer muss eine ganze Zahl oder null sein')
         assert ein_live.get(k, live['einheit_id']) == live['einheit_id'], (k, 'Einheit live', ein_live.get(k), '≠ bestimmt', live['einheit_id'])
+        vl = lesen(HIER / 'kennnummern.json').get('vorrat_live')
+        if vl and live['id'] is not None:
+            assert f"{live['einheit_id']}/{alt['l']}/{alt['p']}" in vl, (k, 'Etappe/Vorrat nicht in der Live-Meldung', live['einheit_id'], alt['l'], alt['p'])
         ers = {'kennung': None, 'datei': datei, 'index_in_datei': idx, 'thema': thema, 'einheit_thema': et, 'einheit_id': plan[et]['id'], 'lernkarte': alt['l'],
                'pool': alt['p'], 'stufe': alt['s'], 'alter_fragetext': alt['f']['text'], 'alte_frage_json': alt['f'], 'alte_antworten': alt.get('a'),
                'alte_loesung': alt['o'], 'live': live}

@@ -127,7 +127,7 @@ def kegel_familie(idx):
     m = re.fullmatch(r'round\(4 \* PI \* ([\d.]+) \*\* 2, 1\)', c)
     if m:                                                   # Kugeloberfläche
         r = _num(m.group(1))
-        return (f'4*PI*{r}**2', [f'4*R(PI*{r}**2,{Z})'],
+        return (f'4*PI*{r}**2', [f'4*R(PI*{r}**2,{Z})', f'R(4*PI,{Z})*{r}**2'],                  # 4π ≈ 12,57 (Blindlösung)
                 [(f'4*PI*{2 * r}**2', 'den Durchmesser statt des Radius genommen') if dg else (f'4*PI*{r}', 'den Radius nicht quadriert'),
                  (f'PI*{r}**2', 'nur die Kreisfläche (Faktor 4 vergessen)')])
     raise SystemExit(f'{TH} #{idx}: Rechnung {c} keiner Familie zugeordnet')
@@ -231,20 +231,63 @@ PAARE += [
                'Text: „so, dass die Leiter sicher reicht“ (bisher nur im Tipp); Toleranz gestrichen.', richtung='auf'),
 ] + [
     grenz_paar('zahlen.schranken', i,
-               _A('zahlen.schranken', i)['f']['text'].replace('(auf zwei Nachkommastellen)', 'Runde auf zwei Nachkommastellen.'),
+               _A('zahlen.schranken', i)['f']['text'].replace('(auf zwei Nachkommastellen)',
+                                                              'Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.'),
                [f'{a}/{l}'], 2, fb,
-               'Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten.',
-               'Rundungsangabe als Satz (neue Fassung braucht anderen Text); Toleranz gestrichen.')
-    for i, a, l, fb in ((114, 76.5, 9.5, [(8.56, 'mit den gerundeten Werten 77 : 9 gerechnet'), (9.12, 'größte Fläche durch kleinste Länge: 77,5 : 8,5')]),
-                        (126, 80.5, 6.5, [(13.5, 'mit den gerundeten Werten 81 : 6 gerechnet'), (14.82, 'größte Fläche durch kleinste Länge: 81,5 : 5,5')]),
-                        (140, 51.5, 9.5, [(5.78, 'mit den gerundeten Werten 52 : 9 gerechnet'), (6.18, 'größte Fläche durch kleinste Länge: 52,5 : 8,5')]))
+               'Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten. Blindlösung: die Rundungsrichtung war '
+               'nicht erkennbar (wer bei „mindestens“ aufrundet, liegt über der Schranke).',
+               'Text: „Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.“ (Richtung begründbar: abrunden); '
+               'Toleranz gestrichen; Fehlbild „aufgerundet“.', richtung='ab')
+    for i, a, l, fb in ((114, 76.5, 9.5, [(8.06, 'aufgerundet – über der kleinsten möglichen Breite 8,052…'), (8.56, 'mit den gerundeten Werten 77 : 9 gerechnet'),
+                                          (9.12, 'größte Fläche durch kleinste Länge: 77,5 : 8,5')]),
+                        (126, 80.5, 6.5, [(12.39, 'aufgerundet – über der kleinsten möglichen Breite 12,384…'), (13.5, 'mit den gerundeten Werten 81 : 6 gerechnet'),
+                                          (14.82, 'größte Fläche durch kleinste Länge: 81,5 : 5,5')]),
+                        (140, 51.5, 9.5, [(5.43, 'aufgerundet – über der kleinsten möglichen Breite 5,421…'), (5.78, 'mit den gerundeten Werten 52 : 9 gerechnet'),
+                                          (6.18, 'größte Fläche durch kleinste Länge: 52,5 : 8,5')]))
 ]
 
 # Arbeitskennungen BB6-01 … in der Reihenfolge der Liste
 for _n, _p in enumerate(PAARE, 1):
     _p['bb'] = f'BB6-{_n:02d}'
 SPERREN = []
-ENTFALLEN = []
+
+
+def neue_zahlen(bb, text, ausdruck, wege, fehl, w, c, grund):
+    """Stufe 2 (Vorgabe Projektleiter: Toleranz unter ±5): neue Zahlen für einen π-Fall; Art berichtigt, neue Lösung mit π-Taste."""
+    i = next(n for n, x in enumerate(PAARE) if x['bb'] == bb)
+    x = PAARE[i]
+    alt = _thema(x['q'][1])[x['q'][2]]
+    d = x['pi']['stellen']
+    soll = round(ev(ausdruck, math.pi), d)
+    werte = [v for e in [ausdruck] + wege for p in (math.pi, 3.14) for v in (ev(e, p), round(ev(e, p), d))]
+    T = toleranz(soll, werte, d)
+    assert T <= 5, (bb, T)
+    r3 = round(ev(ausdruck, 3.14), d)
+    o = dict(alt['o']); o['wert'] = soll; o['toleranz'] = T
+    x.update(art='berichtigt', text=text + ' ' + PI_SATZ, o=o, c=c, grund=grund,
+             aenderung=f'Neue Zahlen (Toleranz sonst über ±5), Lösung {komma(soll, d)}, Toleranz {komma(T, d)}; π-Satz in den Text; Fehlbilder neu.',
+             o_grund=f'Neue Zahlen, neue Lösung {komma(soll, d)} (π-Taste); Toleranz {komma(T, d)} (3,14: {komma(r3, d)}).',
+             w=w + f' Mit π ≈ 3,14 gerechnet: ≈ {komma(r3, d)}; auch das zählt als richtig.',
+             fb=[(round(ev(e, math.pi), d), s, zahl_txt(round(ev(e, math.pi), d), d)) for e, s in fehl], r=[(str(soll), soll)],
+             pi=dict(ausdruck=ausdruck, wege=list(wege), stellen=d, fehl=[e for e, _ in fehl]))
+
+
+neue_zahlen('BB6-46', 'Eine Kugel hat 24 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle.', '4*PI*12**3/3',
+            [f'R(4*PI/3,{Z})*12**3', f'R(PI*12**3,{Z})*4/3'],
+            [('4*PI*24**3/3', 'den Durchmesser statt des Radius genommen'), ('4*PI*12**2', 'die Oberflächenformel statt der Volumenformel')],
+            'r = 12 cm; V = ⁴⁄₃ · π · 12³ ≈ 7 238,2 cm³.', 'round(4 * 3.141592653590 * 12 ** 3 / 3, 1)',
+            'Kugel mit 60 cm Durchmesser: mit π ≈ 3,14 kommt 113 040,0 statt 113 097,3 heraus; die Toleranz müsste ±57,3 sein (Vorgabe: unter ±5). '
+            'Neue Zahlen (d = 24 cm): Toleranz ±3,7.')
+
+# Stufe 2: live schon gesperrt (treffer_frei = 0 in kennnummern_lesen, Auskunft des Projektleiters) – entfallen wie in BB5: keine neue Fassung, nichts sperren.
+_SCHON_GESPERRT = {'BB6-01': 15235, 'BB6-03': 15332, 'BB6-04': 10866, 'BB6-05': 15242, 'BB6-07': 10914, 'BB6-15': 15321, 'BB6-16': 10788, 'BB6-17': 15252,
+                   'BB6-18': 15323, 'BB6-19': 15342, 'BB6-32': 15336, 'BB6-33': 15339, 'BB6-34': 15255, 'BB6-37': 15278, 'BB6-39': 10780, 'BB6-51': 15307,
+                   'BB6-52': 15334, 'BB6-53': 10840, 'BB6-66': 31544}
+ENTFALLEN = [dict(bb=_p['bb'], quelle=_p['quelle'], thema=_p['q'][1], index_in_datei=_p['q'][2], kennnummer_live=_SCHON_GESPERRT[_p['bb']],
+                  art_vorher=_p['art'], grund='schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)')
+             for _p in PAARE if _p['bb'] in _SCHON_GESPERRT]
+assert len(ENTFALLEN) == 19
+PAARE = [_p for _p in PAARE if _p['bb'] not in _SCHON_GESPERRT]
 
 # T7-„nicht entscheidbar“ (c ist nur die Zahl, π im Lösungsweg) in den Themen dieses Pakets und den übrigen Klasse-8–10-Themen mit π: von Hand
 # nachgerechnet (Ausdruck mit PI, Stellen). nachrechnen.py prüft: π-Taste = Soll, 3,14 in der alten Toleranz – sonst gehört die Aufgabe ins Paket.

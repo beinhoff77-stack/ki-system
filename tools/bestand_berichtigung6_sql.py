@@ -46,7 +46,8 @@ def fremde_kennungen():
     """Kennungen, die schon vergeben sind: Runden (Repo), BB1, BB2, BB3, vtest-Ordner."""
     k = B3.fremde_kennungen()
     for p in FRUEHER[2:]:
-        k |= {a['kennung_neu'] for a in json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))['aufgaben']}
+        ab_ = json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))
+        k |= {a['kennung_neu'] for a in ab_['aufgaben'] + ab_.get('ausgesetzt', [])}
     return k
 
 
@@ -54,8 +55,11 @@ def fremde_plaetze():
     """(Einheit, Platz) von BB1–BB3 und Plätze („r“) aller übrigen Pakete in tools/tests/aus (ohne die eigenen)."""
     ep = set()
     for p in FRUEHER:
-        ep |= {(a['einheit_id'], a['platz_neu']) for a in json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))['aufgaben']}
+        ab_ = json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))
+        ep |= {(a['einheit_id'], a['platz_neu']) for a in ab_['aufgaben'] + ab_.get('ausgesetzt', [])}
     nur_r = set()
+    for p in FRUEHER:                                   # Plätze ausgesetzter Paare früherer Pakete bleiben belegt (BB4 fünfte, BB5 vierte Fassung)
+        nur_r |= {a['platz_neu'] for a in json.loads((p / 'abbildung.json').read_text(encoding='utf-8')).get('ausgesetzt', [])}
     for p in sorted(AUS.glob('*.sql')):
         if p.name.startswith('bestand_berichtigung6_'): continue
         nur_r |= {int(x) for x in re.findall(r'"r": (\d+)', p.read_text(encoding='utf-8'))}

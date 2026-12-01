@@ -15726,7 +15726,6 @@ cdfca941c889	gleichungen.ungleichungen	t	9ec74aeab5fe	pruefen	uebung
 cf437d982cea	gleichungen.ungleichungen	t	4eaca845aff7	pruefen	korrektur
 d38769731f45	gleichungen.ungleichungen	t	8f983bfc0bc9	umformen	uebung
 d4687f05fde7	gleichungen.ungleichungen	t	ee4651355d5b	klammern	uebung
-d4fb70869a2e	gleichungen.ungleichungen	b	d214f419929b	umdrehen	test
 d59dc390d0db	gleichungen.ungleichungen	v	62f7cc207a52	pruefen	sicherung
 d69ccbe36bd8	gleichungen.ungleichungen	v	1cea8019b04a	intervall	test
 d7afbf4052bd	gleichungen.ungleichungen	t	9b07cba5315f	klammern	uebung
@@ -18686,7 +18685,6 @@ b9b41795a389	messen.koerper_darstellung	t	f8b7a7073314	ansichten	uebung
 bb672c41dfd7	messen.koerper_darstellung	r	225d921033f6	ansichten	uebung
 bbe59e716119	messen.koerper_darstellung	t	e334fda16cc2	schraegbild	uebung
 bbf7a8ea7fdd	messen.koerper_darstellung	t	90e6757486c5	schraegbild	sicherung
-bc1bf0f8fcab	messen.koerper_darstellung	b	ee346908f111	netz	test
 bca6a805ae27	messen.koerper_darstellung	t	dc1ada477a90	beurteilen	uebung
 c03126245fb4	messen.koerper_darstellung	t	336c9754392c	prisma	uebung
 c0ce4af9fa51	messen.koerper_darstellung	t	24be6b7879ff	zylinder	sicherung
@@ -18849,7 +18847,6 @@ fe6408d9a2c3	messen.koerper_darstellung	t	dbacd016675f	prisma	uebung
 5238613f9781	messen.kreisberechnung	t	42458452eb12	umfang	bonus
 549ac183ecfc	messen.kreisberechnung	t	a88c0f8f783e	sektor	uebung
 54e989a1dabb	messen.kreisberechnung	t	7eeb1b18f111	umfang	uebung
-561e28060d2c	messen.kreisberechnung	b	7a19ed938d67	umfang	test
 57c583f1845c	messen.kreisberechnung	t	ba55c7ab3d48	zusammengesetzt	sicherung
 57cfc67203f6	messen.kreisberechnung	t	971f0d8fb268	exakt	uebung
 57e026035f25	messen.kreisberechnung	t	d933ac647b0a	umfang	uebung
@@ -18873,7 +18870,6 @@ fe6408d9a2c3	messen.koerper_darstellung	t	dbacd016675f	prisma	uebung
 68e6bc7575de	messen.kreisberechnung	t	83f8410a46c9	exakt	uebung
 6902e12662c7	messen.kreisberechnung	t	8fd7613bcf7d	exakt	uebung
 6ad287068253	messen.kreisberechnung	t	ac55969b896b	zusammengesetzt	uebung
-6bebf125af47	messen.kreisberechnung	b	020d9d8b2bcb	flaeche	test
 6c09a6a57a02	messen.kreisberechnung	t	525173195ac1	umfang	uebung
 6c1918880433	messen.kreisberechnung	t	c90ba1da8c37	flaeche	uebung
 6cb45836ebda	messen.kreisberechnung	t	9d2cad4bbc3e	flaeche	uebung

@@ -279,8 +279,12 @@ def lade(mit_aufgabe=False):
         d = _json(p)
         abb = {}
         pa = p.parent / 'abbildung.json'
-        if pa.exists(): abb = {x['bb']: x for x in _json(pa).get('aufgaben', [])}
+        ausgesetzt = set()
+        if pa.exists():
+            abb = {x['bb']: x for x in _json(pa).get('aufgaben', [])}
+            ausgesetzt = {x['bb'] for x in _json(pa).get('ausgesetzt', [])}    # aus dem Paket genommen (BB4 fünfte, BB5 vierte Fassung): Vorgänger bleibt aktiv
         for i, e in enumerate((d.get('aufgaben') or []) + [dict(x, _nur_sperren=True) for x in d.get('nur_sperren') or []]):
+            if e['kennung'] in ausgesetzt: continue
             a = e.get('aufgabe'); alt = e.get('ersetzt') or {}
             vor = None
             if alt.get('kennung'): vor = nach_kennung.get(alt['kennung'])

@@ -1,4 +1,28 @@
-# Bestands-Berichtigung 5 – Lesung an der Kinderansicht, dritte Fassung (Kennnummern eingetragen, Pakete gebaut; NICHTS eingespielt)
+# Bestands-Berichtigung 5 – vierte Fassung (NICHTS eingespielt)
+
+**Vierte Fassung (02.12.2026, Gegenprüfung 1307):** Die drei Test-Aufgaben **BB5-06** (Prismennetz, aus den Optionen mit zwei Additionen entscheidbar),
+**BB5-17** und **BB5-24** (Kreis, direkte Formelanwendung) sind **ausgesetzt** – die Test-Aufgabe muss zu den anspruchsvollsten ihrer Etappe gehören; sie
+kommen in das Paket BBT1. Die alten Test-Aufgaben (16541, 16680, 16736) bleiben freigegeben, die Testplätze ändern sich nicht. Das Paket hat jetzt
+**29 Paare + 4 nur sperren**. Sonst nichts geändert: Inhalt, Kennungen und Plätze der übrigen Paare wie in der dritten Fassung; Kennung und Platz der drei
+ausgesetzten bleiben reserviert (`abbildung.json`, Feld `ausgesetzt`; BB6 und spätere Pakete weichen ihnen aus). `kennnummern_lesen/01–03.sql` neu erzeugt
+(ohne die drei; nur zum Nachlesen).
+
+| Datei | Bytes | md5 |
+|---|---|---|
+| `tools/tests/aus/bestand_berichtigung5_probe.sql` | 109926 | `c2f5140a34c8b8422ebc8a63954f2b86` |
+| `tools/tests/aus/bestand_berichtigung5_einspielen.sql` | 109847 | `1aa0645b616eae39c315c138b1538220` |
+
+**Erwarteter Bericht am Live-Stand (vierte Fassung):** `paare` 29, `neu_eingefuegt` 29, `alte_gesperrt` 29, `schon_berichtigt` 0, `regeln_neu` 0,
+`fehlbilder_neu` 66, `einheiten_geaendert` 11, `zurueckgestellt` [], `sollantworten_richtig` 29, `fehlantworten_gueltig_und_falsch` 66,
+`schreibzeilen_je_tabelle` {aufgabe 62 (29 neu + 29 gesperrt + 4 nur gesperrt), aufgabe_fehlbild 66, aufgabe_regel 0, einheit 12},
+`nur_sperren` {gesperrt 4, schon_gesperrt 0, ids BB5-07 16584 / -08 16646 / -09 16617 / -42 33932, einheiten [28, 67]}, `kennnummern_geprueft` true,
+`alte_ids` = die 29 Kennnummern, `fehler` 0. Zweiter Lauf: `schon_berichtigt` 29, `schon_gesperrt` 4.
+
+Alles Folgende beschreibt die dritte Fassung und gilt sonst unverändert.
+
+---
+
+## Dritte Fassung: Bestands-Berichtigung 5 – Lesung an der Kinderansicht, dritte Fassung (Kennnummern eingetragen, Pakete gebaut; NICHTS eingespielt)
 
 Stand 02.12.2026. Nur mit dem ausdrücklichen Satz des Nutzers einspielen. Verfahren wie `bestand-berichtigung-4`: freigegebene Aufgaben sind unveränderlich;
 je Paar die berichtigte Aufgabe NEU einfügen (gleiche Einheit, Lernkarte, **Vorrat**, Stufe, Typ, Antworttyp, Teilfähigkeit), Fehlbilder schreiben, die alte

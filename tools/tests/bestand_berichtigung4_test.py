@@ -1,5 +1,9 @@
 """Test für Bestands-Berichtigung 4 (tools/bestand_berichtigung4_sql.py, inhalte/mathe-profi/bestand-berichtigung-4/).
 
+FÜNFTE FASSUNG (Gegenprüfung 1307): BB4-03 (Test der Etappe umdrehen) ist ausgesetzt – das Paket hat 10 Paare + 2 nur sperren, ohne den Umhänge-Block
+für VT1B-170. Die alte Test-Aufgabe (16393) bleibt freigegeben und bleibt ersetzt_test von VT1B-170; aufgabe_vtest bleibt ganz unverändert. Die Beschreibung
+unten nennt noch die vierte Fassung; wo sie von BB4-03 spricht, gilt jetzt: unverändert, Test-Auswahl vorher = nachher.
+
 Teil 1 (immer): vorschlag.json auf dem Stand (bauen.py --pruefen), nachrechnen.py 0 Abweichungen, pruefen-aufgabentexte 0 auffällig; 13 Pflichtpaare
   (Auftragspunkte 1: 8, 2–6: je 1); Vorrat alt = neu je Paar, BB4-03 ist die einzige Test-Aufgabe ihrer Etappe im Bestand und bleibt „test“;
   --sql/--pakete brechen ohne Kennnummern ab; Kennungen eindeutig und frei (Runden, BB1–BB3, vtest), Plätze eindeutig und frei (eingespielte Runden,
@@ -33,9 +37,10 @@ import regelbezug_sql_test as T  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
 
 AUS = WURZEL / 'tools/tests/aus'
-N, N_FB, N_REGEL, N_EINHEIT, N_SP = 11, 33, 0, 3, 2
-GRUPPEN = {'1': 8, '2': 1, '3': 1, '6': 1}
-BBS = [f'BB4-{i:02d}' for i in range(1, 11)] + ['BB4-13']
+N, N_FB, N_REGEL, N_EINHEIT, N_SP = 10, 30, 0, 3, 2
+GRUPPEN = {'1': 7, '2': 1, '3': 1, '6': 1}
+BBS = [f'BB4-{i:02d}' for i in range(1, 11) if i != 3] + ['BB4-13']
+KN03 = json.loads((B.BB / 'kennnummern.json').read_text(encoding='utf-8'))['kennnummern']['BB4-03']      # alte Test-Aufgabe, bleibt (ausgesetzt)
 SPERR = ['BB4-11', 'BB4-12']
 POOL = {'BB4-01': 'uebung', 'BB4-02': 'uebung', 'BB4-03': 'test', 'BB4-04': 'korrektur', 'BB4-05': 'korrektur', 'BB4-06': 'sicherung',
         'BB4-07': 'sicherung', 'BB4-08': 'uebung', 'BB4-09': 'uebung', 'BB4-10': 'uebung', 'BB4-11': 'uebung', 'BB4-12': 'uebung', 'BB4-13': 'uebung'}
@@ -75,9 +80,10 @@ def teil1():
         assert p['row']['s'] == p['s'] == alt['s'] and p['row']['l'] == p['l'] == alt['l'] and p['row'].get('t') == alt.get('t'), p['bb']
         assert p['ao'] == alt['o'] and (p['row']['o'] == alt['o'] or p['bb'] == 'BB4-10'), p['bb']
         assert p['nf'] != p['af'] or p['na'] != p['aa'], p['bb']
-    assert paare[9]['row']['o'] == {'wert': 32.7, 'einheit': 'kg'} and paare[9]['ao'].get('toleranz') == 0.1
+    p10 = next(p for p in paare if p['bb'] == 'BB4-10')
+    assert p10['row']['o'] == {'wert': 32.7, 'einheit': 'kg'} and p10['ao'].get('toleranz') == 0.1
     th = json.loads((WURZEL / 'inhalte/themen/gleichungen.ungleichungen.json').read_text(encoding='utf-8'))['aufgaben']
-    assert [i for i, a in enumerate(th) if a['l'] == 'umdrehen' and a['p'] == 'test'] == [61] and paare[2]['alt_idx'] == 61, 'BB4-03 ist die einzige Test-Aufgabe der Etappe'
+    assert [i for i, a in enumerate(th) if a['l'] == 'umdrehen' and a['p'] == 'test'] == [61] and 'BB4-03' not in [p['bb'] for p in paare] and B.AUSGESETZT == ('BB4-03',)
     ks = [p['kennung'] for p in paare]
     assert len(set(ks)) == N and not set(ks) & B.fremde_kennungen(), 'Kennungen nicht eindeutig oder schon vergeben'
     texte = '\n'.join(f.read_text(encoding='utf-8') for f in (WURZEL / 'inhalte').rglob('*.json') if 'bestand-berichtigung-4' not in str(f))
@@ -103,10 +109,11 @@ def teil1():
         assert not re.search(r'^\s*(begin|commit|rollback)\s*;', t, re.M | re.I) and not re.search(r'^\s*\\', t, re.M)
         assert t.startswith('-- Bestands-Berichtigung 4 (') and "set_config('statement_timeout', '170s', true)" in t and 'erst VTEST-S einspielen' in t
         assert 'bb3' not in t.lower() and 'bb1' not in t.lower() and 'steht in schule.aufgabe_vtest' in t and 'VORRAT: Jede neue Aufgabe' in t
+        assert 'VT1B-170' not in t and 'vtest_umgehaengt' not in t and 'BB4-03' not in t, 'fünfte Fassung: kein Umhänge-Block, kein BB4-03'
         assert t.count('do $bb4s$') == 1 and t.index('do $bb4s$') < t.index('do $bb4$') and t.index('set_config') < t.index('do $bb4s$')
         for m in ('fd87f0545441a31dd83d309d8dc73867', 'fe77413f22a7575844100f0ff0b38d29', 'a0c9666e3ce1bb5bc8426a38c3192155'):
             assert f"is distinct from '{m}'" in t
-    print(f'Teil 1: {N} Pflichtpaare und {N_SP} nur-Sperren (Vorrat trägt: Lernkarten-Regeln gleich, je ≥ 6 Übungen bleiben) ({", ".join(f"{g}: {n}" for g, n in GRUPPEN.items())}), {N_FB} Fehlbilder; Vorrat alt = neu (BB4-03 test); Erzeuger bricht ohne '
+    print(f'Teil 1: {N} Pflichtpaare und {N_SP} nur-Sperren (Vorrat trägt: Lernkarten-Regeln gleich, je ≥ 6 Übungen bleiben) ({", ".join(f"{g}: {n}" for g, n in GRUPPEN.items())}), {N_FB} Fehlbilder; Vorrat alt = neu (BB4-03 ausgesetzt); Erzeuger bricht ohne '
           f'Kennnummern ab; Kennungen {ks[0]} … {ks[-1]} frei, Plätze frei; kennnummern_lesen.sql auf dem Stand und nur lesend; Kennnummern '
           f'{"eingetragen, Pakete auf dem Stand" if eingetragen else "noch nicht eingetragen, keine Paket-Dateien"}; BB1–BB3 unberührt')
     return paare
@@ -126,7 +133,7 @@ def aufbauen(pg, paare):
     assert 'BB3 eingespielt' in out and '"neu_eingefuegt": 60' in out, out[-800:]
     alle = paare + B.sperren_daten()
     kn = {p['bb']: p['live']['id'] for p in alle}
-    belegt = ', '.join(str(i) for i in list(kn.values()) + [B.VT['aufgabe_id']])
+    belegt = ', '.join(str(i) for i in list(kn.values()) + [B.VT['aufgabe_id'], KN03])
     assert zahl(pg, f'select count(*) from schule.aufgabe where id in ({belegt})') == 0, 'Kennnummer im Nachbau schon belegt'
     satz = 'alter table schule.aufgabe disable trigger aufgabe_schutz;\n'
     for i, p in enumerate(alle):
@@ -136,6 +143,11 @@ def aufbauen(pg, paare):
         pg.sql(f"select schule.aufgaben_einfuegen({p['e']}, $j${json.dumps([row], ensure_ascii=False)}$j$::jsonb);")
         assert zahl(pg, f'select count(*) from schule.aufgabe where id = {T1.altid(p)} and freigegeben') == 1, p['bb']
         satz += f"update schule.aufgabe set id = {kn[p['bb']]} where id = {T1.altid(p)};\n"
+    # die alte Test-Aufgabe der Etappe umdrehen (Vorgänger des ausgesetzten BB4-03) bleibt live freigegeben: wie live mit id KN03
+    d = json.loads((WURZEL / 'inhalte/themen/gleichungen.ungleichungen.json').read_text(encoding='utf-8'))['aufgaben'][61]
+    row = {f: d[f] for f in B1.FELDER if d.get(f) is not None}; row['r'] = 72100
+    pg.sql(f"select schule.aufgaben_einfuegen(27, $j${json.dumps([row], ensure_ascii=False)}$j$::jsonb);")
+    satz += f"update schule.aufgabe set id = {KN03} where einheit_id = 27 and reihenfolge = 72100;\n"
     # Vorrat der beiden Etappen mit nur-Sperren wie live: alle Übungen der Karte aus der Themen-Datei (außer dem Vorgänger, der schon steht)
     for th, e, l, ohne in (('gleichungen.ungleichungen', 27, 'intervall', 184), ('funktionen.grundbegriffe', 16, 'graph_lesen', 254)):
         rows = []
@@ -151,7 +163,7 @@ def aufbauen(pg, paare):
     satz += (f"update schule.aufgabe set id = {B.VT['aufgabe_id']} where einheit_id = 27 and reihenfolge = {vt_row['r']};\n"
              "alter table schule.aufgabe enable trigger aufgabe_schutz;\n"
              "select setval(pg_get_serial_sequence('schule.aufgabe', 'id'), (select max(id) from schule.aufgabe));\n"
-             f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ({B.VT['aufgabe_id']}, '{B.VT['kennung']}', {kn['BB4-03']}, false);\n")
+             f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ({B.VT['aufgabe_id']}, '{B.VT['kennung']}', {KN03}, false);\n")
     pg.sql(satz)
     # ein Kind hat eine alte Aufgabe schon in der Übung gesehen: Versuch bleibt unberührt
     pg.sql(f"select schule.uebung_pruefen_wd(2, jsonb_build_object('aufgabe_id', {kn['BB4-01']}, 'client_id', 'bb4-t1', 'antwort', "
@@ -177,7 +189,7 @@ def kennnummern_lesen(pg, vtest_03=True):
     for z in out.strip().splitlines():
         bb, treffer, kid, frei, tipp, weg, fbs, vorrat, vt, eintrag = z.split('|')
         assert (treffer, frei, tipp, weg, fbs) == ('1', 't', 't', 't', 't'), z
-        assert vorrat == POOL[bb] and vt == ('t' if vtest_03 and bb == 'BB4-03' else 'f'), z
+        assert vorrat == POOL[bb] and vt == 'f', z
         assert eintrag == f'"{bb}": {kid},', z
         ids[bb] = int(kid)
     assert len(ids) == N + N_SP and len(set(ids.values())) == N + N_SP
@@ -207,9 +219,9 @@ def teil2(paare):
         assert (probe, einsp) == tuple((AUS / f'bestand_berichtigung4_{n}.sql').read_text(encoding='utf-8') for n in ('probe', 'einspielen')), 'Paket-Dateien ≠ Neubau'
         assert 'OHNE KENNNUMMERN' not in einsp and 'bb4.ohne_kennnummern' not in einsp and "if zw.live ? 'id' then" in einsp
         print(f'Kennnummern am Nachbau gelesen (kennnummern_lesen.sql): {N + N_SP} × 1 Treffer = kennnummern.json, Tipp/Lösungsweg gleich, keine Fehlbilder, Vorrat wie erwartet, '
-              'in aufgabe_vtest nur BB4-03 (VT1B-170)')
+              'kein Vorgänger in aufgabe_vtest')
         # Test-Auswahl VOR dem Paket: bisheriger Modus = alter Vorgänger, Verstehens-Modus = VT1B-170
-        assert flugtest_umdrehen(pg, 0) == [ids['BB4-03']] and flugtest_umdrehen(pg, 1) == [B.VT['aufgabe_id']], 'Test-Auswahl vorher'
+        assert flugtest_umdrehen(pg, 0) == [KN03] and flugtest_umdrehen(pg, 1) == [B.VT['aufgabe_id']], 'Test-Auswahl vorher'
         vor = {t: sig(pg, t) for t in TABELLEN}
         vt_rest_vor = pg.sql(VT_REST).strip()
         vt_vor = pg.sql("\\pset tuples_only on\nselect to_jsonb(k)::text from schule.aufgabe_vtest k where kennung = 'VT1B-170';").strip()
@@ -223,8 +235,7 @@ def teil2(paare):
 
         soll = (f'"neu_eingefuegt": {N}', f'"alte_gesperrt": {N}', f'"regeln_neu": {N_REGEL}', f'"fehlbilder_neu": {N_FB}', f'"einheiten_geaendert": {N_EINHEIT}',
                 '"zurueckgestellt": []', f'"sollantworten_richtig": {N}', f'"fehlantworten_gueltig_und_falsch": {N_FB}', '"lernkarten_regeln_gleich": true',
-                '"fingerabdruck_unberuehrter_zeilen_gleich": true', '"fehler": 0', '"vtest_umgehaengt": 1', '"aufgabe_vtest": 1',
-                f'"vt1b_170_ersetzt_test": {{"vorher": {ids["BB4-03"]}, "nachher": ', '"gesperrt": 2', '"schon_gesperrt": 0',
+                '"fingerabdruck_unberuehrter_zeilen_gleich": true', '"fehler": 0', '"gesperrt": 2', '"schon_gesperrt": 0',
                 f'"aufgabe": {2 * N + N_SP}', f'"aufgabe_fehlbild": {N_FB}', '"einheit": 3')
         out = pg.paket(probe_o, erwartet_fehler='PROBELAUF bestanden')
         for s_ in soll + ('"kennnummern_geprueft": false',):
@@ -240,22 +251,19 @@ def teil2(paare):
             assert s_ in out, (s_, out[:2500])
         nichts_geaendert('Probelauf')
         print(f'Probelauf ohne Kennnummern (alte_ids = kennnummern_lesen.sql, Einspielen verweigert) und mit Kennnummern bestanden: {N} neu / {N} gesperrt / '
-              f'{N_FB} Fehlbilder / {N_EINHEIT} Einheiten / aufgabe_vtest 1 Zeile umgehängt; Lernkarten-Regeln und freigegebene Zahl je Vorrat gleich')
+              f'{N_FB} Fehlbilder / {N_EINHEIT} Einheiten / aufgabe_vtest unverändert; Lernkarten-Regeln und freigegebene Zahl je Vorrat gleich')
         # Negativfälle
         falsch = dict(ids); falsch['BB4-01'], falsch['BB4-02'] = ids['BB4-02'], ids['BB4-01']
         out = pg.paket(B.paket(B.daten(live_ids=falsch), False), erwartet_fehler='hat nicht den erwarteten Stand')
         assert 'BB4-01' in out and 'BB4-02' in out
         pg.sql(f"alter table schule.aufgabe disable trigger aufgabe_schutz;\nupdate schule.aufgabe set loesungsweg = loesungsweg || ' ' where id = {ids['BB4-09']};\n" + ein(einsp),
                erwartet_fehler='abweichend: Lösungsweg')
-        fremd = f"(select min(id) from schule.aufgabe a where not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id) and a.id not in ({', '.join(map(str, ids.values()))}, 52098))"
+        fremd = f"(select min(id) from schule.aufgabe a where not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id) and a.id not in ({', '.join(map(str, ids.values()))}, 52098, {KN03}))"
         faelle = (  # (Satz vor dem Paket, erwartete Meldung)
             # strenge Regel für die anderen zwölf: Vorgänger von BB4-05 als ersetzt_test einer fremden Zeile
             (f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ({fremd}, 'VT9Z-9998', {ids['BB4-05']}, false);\n", 'BB4-05: alte Aufgabe'),
-            # BB4-03: ein ZWEITER Verweis auf den Vorgänger (andere Kennung) ist nicht erlaubt
-            (f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ({fremd}, 'VT9Z-9998', {ids['BB4-03']}, false);\n", 'BB4-03: alte Aufgabe'),
-            # BB4-03: VT1B-170 zeigt auf etwas anderes / fehlt
-            (f"update schule.aufgabe_vtest set ersetzt_test = {ids['BB4-04']} where kennung = 'VT1B-170';\n", 'VT1B-170.ersetzt_test ist'),
-            ("delete from schule.aufgabe_vtest where kennung = 'VT1B-170';\n", 'nicht genau einmal wie erwartet'),
+            # fünfte Fassung: auch ein Verweis wie VT1B-170 auf einen der zehn Vorgänger ist nicht erlaubt (keine Ausnahme mehr)
+            (f"update schule.aufgabe_vtest set ersetzt_test = {ids['BB4-04']} where kennung = 'VT1B-170';\n", 'BB4-04: alte Aufgabe'),
             # nur sperren: Tipp anders, Verweis in aufgabe_vtest, offene Mischkarte, Vorrat trägt nicht (alle anderen Stufe-3-Übungen von graph_lesen gesperrt)
             (f"alter table schule.aufgabe disable trigger aufgabe_schutz;\nupdate schule.aufgabe set tipp = coalesce(tipp, '') || ' ' where id = {ids['BB4-11']};\n", 'BB4-11: alte Aufgabe'),
             (f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ({fremd}, 'VT9Z-9997', {ids['BB4-12']}, false);\n", 'steht in schule.aufgabe_vtest'),
@@ -269,56 +277,49 @@ def teil2(paare):
                 assert 'BB4 ABBRUCH' in out, (satz, out[-600:])
         nichts_geaendert('Negativfälle')
         print('Negativfälle nur-Sperren: Tipp anders, Verweis in aufgabe_vtest, offene Mischkarte, Vorrat trägt nicht -> Abbruch')
-        print('Negativfälle: Kennnummern vertauscht, Lösungsweg geändert, Vorgänger eines anderen Paars in aufgabe_vtest (strenge Regel), zweiter Verweis auf den '
-              'Vorgänger von BB4-03, VT1B-170 mit anderem ersetzt_test oder fehlend -> Abbruch (Einspielen und Probe), nichts geblieben')
+        print('Negativfälle: Kennnummern vertauscht, Lösungsweg geändert, Vorgänger eines Paars in aufgabe_vtest (strenge Regel, auch über VT1B-170) '
+              '-> Abbruch (Einspielen und Probe), nichts geblieben')
         # Einspielen
         frei_int = zahl(pg, "select count(*) from schule.aufgabe where einheit_id = 27 and variante_gruppe = 'intervall' and pool = 'uebung' and freigegeben")
         frei_gl = zahl(pg, "select count(*) from schule.aufgabe where einheit_id = 16 and variante_gruppe = 'graph_lesen' and pool = 'uebung' and freigegeben")
         assert frei_int >= 7 and frei_gl >= 7, (frei_int, frei_gl)
         regulaer = ("\\pset tuples_only on\nselect coalesce(string_agg(a.id::text, ','), '') from schule.aufgabe a where einheit_id = 27 and variante_gruppe = 'umdrehen' "
                     "and pool = 'test' and freigegeben and not exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = a.id);")
-        assert pg.sql(regulaer).strip() == str(ids['BB4-03'])
+        assert pg.sql(regulaer).strip() == str(KN03)
         out = pg.paket(einsp)
         assert 'BB4 eingespielt' in out and all(s_ in out for s_ in soll), out[-1500:]
-        assert {t: sig(pg, t) for t in TABELLEN if t != 'aufgabe_vtest'} == {t: v for t, v in vor.items() if t != 'aufgabe_vtest'}, 'Versuche/Karten/Sterne/Einheiten verändert'
-        neu03 = zahl(pg, f"select id from schule.aufgabe where einheit_id = 27 and reihenfolge = {pk[2]['nr']}")
-        assert pg.sql(regulaer).strip() == str(neu03), 'reguläre Test-Aufgabe der Etappe ist nicht genau die berichtigte'
-        vt_nach = json.loads(pg.sql("\\pset tuples_only on\nselect to_jsonb(k)::text from schule.aufgabe_vtest k where kennung = 'VT1B-170';").strip())
-        vt_v = json.loads(vt_vor)
-        assert vt_v['ersetzt_test'] == ids['BB4-03'] and vt_nach['ersetzt_test'] == neu03 and {k: v for k, v in vt_nach.items() if k != 'ersetzt_test'} == {k: v for k, v in vt_v.items() if k != 'ersetzt_test'}
-        assert zahl(pg, f"select count(*) from schule.aufgabe_vtest where aufgabe_id in ({neu03}, {ids['BB4-03']}) or ersetzt_test = {ids['BB4-03']}") == 0
-        assert pg.sql(VT_REST).strip() == vt_rest_vor, 'aufgabe_vtest außer VT1B-170 verändert'
-        # Test-Auswahl NACH dem Paket: bisheriger Modus = die berichtigte Aufgabe, Verstehens-Modus = weiter VT1B-170 (je genau eine)
-        assert flugtest_umdrehen(pg, 0) == [neu03] and flugtest_umdrehen(pg, 1) == [B.VT['aufgabe_id']], 'Test-Auswahl nachher'
+        assert {t: sig(pg, t) for t in TABELLEN} == vor, 'Versuche/Karten/Sterne/Einheiten/aufgabe_vtest verändert'
+        assert pg.sql(regulaer).strip() == str(KN03), 'die alte Test-Aufgabe der Etappe umdrehen muss bleiben (BB4-03 ausgesetzt)'
+        assert pg.sql("\\pset tuples_only on\nselect to_jsonb(k)::text from schule.aufgabe_vtest k where kennung = 'VT1B-170';").strip() == vt_vor
+        assert pg.sql(VT_REST).strip() == vt_rest_vor
+        assert flugtest_umdrehen(pg, 0) == [KN03] and flugtest_umdrehen(pg, 1) == [B.VT['aufgabe_id']], 'Test-Auswahl nachher'
         for p in pk:
             nid = f"(select id from schule.aufgabe where einheit_id = {p['e']} and reihenfolge = {p['nr']})"
             assert zahl(pg, f"select count(*) from schule.aufgabe where id = {nid} and freigegeben and pool = '{POOL[p['bb']]}' and stufe = {p['s']} "
                             f"and variante_gruppe = '{p['l']}' and frage = $j${json.dumps(p['nf'], ensure_ascii=False)}$j$::jsonb") == 1, p['bb']
             assert zahl(pg, f"select count(*) from schule.aufgabe where id = {ids[p['bb']]} and not freigegeben and pool = '{POOL[p['bb']]}'") == 1, p['bb']
             assert zahl(pg, f"select count(*) from schule.aufgabe_fehlbild where aufgabe_id = {nid}") == len(p['fb']), p['bb']
-        nt = pg.sql("\\pset tuples_only on\nselect antworten::text from schule.aufgabe where einheit_id = 27 and variante_gruppe = 'umdrehen' and pool = 'test' and freigegeben and antworten is not null;").strip()
-        assert json.loads(nt) == pk[2]['na'], ('Test-Aufgabe der Etappe ist nicht die berichtigte', nt)
-        lo = pg.sql(f"\\pset tuples_only on\nselect loesung::text from schule.aufgabe where einheit_id = 27 and reihenfolge = {pk[9]['nr']};").strip()
+        lo = pg.sql(f"\\pset tuples_only on\nselect loesung::text from schule.aufgabe where einheit_id = 27 and reihenfolge = {next(p for p in pk if p['bb'] == 'BB4-10')['nr']};").strip()
         assert json.loads(lo) == {'wert': 32.7, 'einheit': 'kg'}, lo
         for k_ in SPERR:   # nur gesperrt, kein Ersatz
             assert zahl(pg, f"select count(*) from schule.aufgabe where id = {ids[k_]} and not freigegeben") == 1, k_
         for e_, l_, n_vor in ((27, 'intervall', frei_int), (16, 'graph_lesen', frei_gl)):
             assert zahl(pg, f"select count(*) from schule.aufgabe where einheit_id = {e_} and variante_gruppe = '{l_}' and pool = 'uebung' and freigegeben") == n_vor - 1, l_
         # Antwortprobe BB4-10: 32,7 richtig, 32 und 32,8 falsch
-        n10 = f"(select x from schule.aufgabe x where einheit_id = 27 and reihenfolge = {pk[9]['nr']})"
+        n10 = f"(select x from schule.aufgabe x where einheit_id = 27 and reihenfolge = {next(p for p in pk if p['bb'] == 'BB4-10')['nr']})"
         for eingabe, soll_r in (('32,7', 'true'), ('32', 'false'), ('32,8', 'false')):
             r_ = pg.sql(f"\\pset tuples_only on\nselect (schule.antwort_bewerten({n10}, jsonb_build_object('wert', '{eingabe}')))->>'richtig';").strip()
             assert r_ == soll_r, (eingabe, r_)
         nach = {t: sig(pg, t) for t in TABELLEN}
         out = pg.paket(einsp)
-        assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {N}' in out and '"vtest_umgehaengt": 0' in out and '"gesperrt": 0' in out and '"schon_gesperrt": 2' in out, out[-1500:]
+        assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {N}' in out and '"gesperrt": 0' in out and '"schon_gesperrt": 2' in out, out[-1500:]
         out = pg.sql(ERLAUBT + ein(einsp_o))
         assert f'"schon_berichtigt": {N}' in out, out[-1500:]
         assert {t: sig(pg, t) for t in TABELLEN} == nach, 'zweiter Lauf hat etwas verändert'
         print(f'Einspielen: {N} neu im selben Vorrat, {N} gesperrt, {N_FB} Fehlbilder; nur gesperrt BB4-11/-12 (Übungen {frei_int} -> {frei_int - 1} bzw. '
-              f'{frei_gl} -> {frei_gl - 1}, Lernkarten-Regeln gleich); Antwortprobe BB4-10 (32,7 richtig, 32 und 32,8 falsch); Einheit 27/umdrehen/test: vorher und nachher genau eine freigegebene, '
-              'nachher die berichtigte; VT1B-170.ersetzt_test alt -> neu (sonst Spalte für Spalte gleich, übrige aufgabe_vtest unverändert); Flugtest: bisheriger Modus '
-              'zieht genau die berichtigte, Verstehens-Modus genau VT1B-170 (vorher: alter Vorgänger bzw. VT1B-170); BB4-10 ohne Toleranz; Versuche/Karten/Sterne '
+              f'{frei_gl} -> {frei_gl - 1}, Lernkarten-Regeln gleich); Antwortprobe BB4-10 (32,7 richtig, 32 und 32,8 falsch); Einheit 27/umdrehen/test: vorher und nachher genau die alte '
+              'Test-Aufgabe (BB4-03 ausgesetzt); aufgabe_vtest samt VT1B-170 unverändert; Flugtest vorher = nachher (bisheriger Modus die alte Test-Aufgabe, '
+              'Verstehens-Modus VT1B-170); BB4-10 ohne Toleranz; Versuche/Karten/Sterne '
               'byteidentisch; zweiter Lauf (mit und ohne Kennnummern): schon berichtigt, nichts verändert')
         print('Teil 2 (lokaler Nachbau) bestanden')
     finally:

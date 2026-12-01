@@ -42,7 +42,7 @@ def teil1():
         assert not any(it['schema'] and it['pool'] == 'test' for it in g['items']), g['gk']
     # Welle 1 ist eingespielt und eingefroren: Zahlen und Inhalts-Commit aus dem eingespielten Stand (die heutigen Quellen enthalten die Berichtigung --austausch w1)
     alt = json.loads(W.abzug(W.EINGEFROREN['1'], '--welle', '1', '--items-json'))
-    assert sorted(k for k, x in W.items_json(gruppen).items() if x != alt[k]) == sorted(W.AUSTAUSCH['w1']['ids'])
+    assert sorted(k for k, x in W.items_json(gruppen).items() if x != alt[k]) == sorted(W.AUSTAUSCH['w1']['kennungen'])
     n_fb = sum(len(x['fb']) for x in alt.values())
     n_rg = sum(1 for x in alt.values() if x['regel'])
     quelle = W.EINGEFROREN['1'][:12]

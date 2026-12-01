@@ -26,21 +26,26 @@ Setzt ZD-S1 Fassung 7 voraus.
 | `seit_start` `{lerntage, landungen, tage_ohne_pause}` | Lerntage, eigene Landungen und Tage ohne Pause von `start_tag` bis heute |
 | `soll_ist.basis_tag` | Tag, ab dem Soll/Ist läuft: Tag, an dem `start_offen` festgehalten wurde – beim Setzen = Starttag; neu bei `neu_zaehlen` oder geänderten Bedingungen; bei den vorhandenen Zielen = Tag des Einspielens |
 | `soll_ist.start_offen` | offene Etappen am `basis_tag` |
-| `soll_ist.soll_bis_heute` | Etappen, die bei gleichmäßigem Tempo bis gestern hätten wegfallen sollen: `start_offen` × (Tage ohne Pause von `basis_tag` bis gestern) ÷ (Tage ohne Pause von `basis_tag` bis Zieldatum) |
-| `soll_ist.ist_bis_heute` | tatsächlich weggefallene offene Etappen (`start_offen` − `offene_etappen`) |
+| `soll_ist.umfang` | Umfang des Ziels heute in Etappen (alle Etappen der Flüge der 100-%-Bedingungen, je Flug einmal, + Ziel-Etappen der Teil-Bedingungen) |
+| `soll_ist.umfang_aenderung` | Umfang heute − Umfang am `basis_tag` (neue Etappen +, entfallene −; z. B. durch eine Inhaltsänderung) |
+| `soll_ist.soll_bis_heute` | Etappen, die bei gleichmäßigem Tempo bis gestern hätten wegfallen sollen: (`start_offen` + `umfang_aenderung`) × (Tage ohne Pause von `basis_tag` bis gestern) ÷ (Tage ohne Pause von `basis_tag` bis Zieldatum) |
+| `soll_ist.ist_bis_heute` | tatsächlich weggefallene offene Etappen (`start_offen` + `umfang_aenderung` − `offene_etappen`) – neue Etappen in den Inhalten senken das Ist also nicht |
 | `soll_ist.differenz` | Ist − Soll; > 0 = vor dem Plan |
+| `keine_lerntage_bis_ziel` | true, wenn von heute bis zum Zieldatum kein Tag ohne Pause liegt (Zieldatum vorbei oder nur Pausen); dann `noetig_je_lerntag` = null (nicht berechenbar, nicht 0) |
 | `soll_ist.tage_ohne_pause_gesamt`, `tage_ohne_pause_vergangen` | die beiden Tageszahlen der Rechnung |
 
 **Neue Lage:** `lage = 'gestartet'` mit `grund = 'seit_start_zu_wenig'`.
 - Bedingung (geprüft über die GESAMTE Zeit seit dem Start, nicht im rollenden Fenster):
-  - am lokalen Starttag immer, unabhängig von Mindestzahl und Landungen;
+  - am lokalen Starttag ausnahmslos (einzige Ausnahme: das Ziel ist schon erreicht → `geschafft`), unabhängig von Mindestzahl, Landungen und Pausen – auch wenn bis zum Zieldatum nur Pausen liegen;
   - sonst, solange seit dem Start weniger als `mindest_lerntage` Lerntage liegen oder bei Tempo je Woche weniger als 7 Tage ohne Pause.
 - Der gespeicherte `start_tag` wird unverändert ausgegeben. Liegt er nach dem heutigen Ortsdatum (Zeitzone nach Westen gewechselt), ist die Zeit seit dem Start leer und die Lage neutral.
-- Dann gibt es kein `prognose_datum` und kein `tage_abstand`. Geliefert werden `zieldatum`, `offene_etappen`, `verbleibende_lerntage`, `noetig_je_lerntag`, `seit_start` und `soll_ist`.
+- Dann gibt es kein `prognose_datum` und kein `tage_abstand`. Geliefert werden `zieldatum`, `offene_etappen`, `verbleibende_lerntage`, `noetig_je_lerntag`, `keine_lerntage_bis_ziel`, `seit_start` und `soll_ist`.
 - Anzeige z. B.: „Ziel gestartet am … – nötig 1,6 Etappen je Lerntag“. Neutral, nicht als „hinterher“.
+- Ist `keine_lerntage_bis_ziel` true (am Starttag nur Pausen bis zum Zieldatum), ist `noetig_je_lerntag` null: keinen Bedarf anzeigen und nicht „0“ sagen, sondern z. B. „Ziel gestartet am … – bis zum Zieldatum sind keine Lerntage eingeplant (nur Pause)“.
+- **Vorlesetext der App:** Bei `gestartet` nie „hinterher“ vorlesen. Den Bedarf nur vorlesen, wenn `noetig_je_lerntag` nicht null ist; sonst bei `keine_lerntage_bis_ziel` den Satz „bis zum Zieldatum sind keine Lerntage eingeplant“.
 - `grund = 'noch_kein_lerntag'` gibt es nicht mehr (fällt unter `gestartet`).
 - `hinterher` ohne Prognose bleibt bei:
-  - `keine_lerntage_mehr` (Zieldatum vorbei oder nur Pausen);
+  - `keine_lerntage_mehr` (Zieldatum vorbei oder nur Pausen) – erst ab dem Tag nach dem Start; `keine_lerntage_bis_ziel` ist dann true, `noetig_je_lerntag` null;
   - `keine_landung` (Startphase vorbei, seit dem Start keine eigene Landung);
   - neu: `keine_landung_im_fenster` (Startphase vorbei, seit dem Start gelandet, aber im aktuellen Tempo-Fenster nicht).
 
@@ -60,9 +65,11 @@ Setzt ZD-S1 Fassung 7 voraus.
 - Neu: `tempo_bisher: {lerntag, woche}`. Das ist das Tempo der letzten Lerntage bzw. Wochen ohne Starttag, nur als Information für den Leiter (getrennt anzeigen, z. B. „bisher etwa 1,2 je Lerntag“). Es geht in nichts ein.
 - Dazu `neu_gezaehlt`.
 
-**Lesen:** `verlauf[]` enthält `start_tag` und `start_offen`.
+**Lesen:** `verlauf[]` enthält `start_tag`, `start_offen`, `start_offen_am` und `start_umfang`.
 
 **Soll/Ist bei geänderten Bedingungen:** Ändert der Leiter die Bedingungen (ohne `neu_zaehlen`), bleibt der Starttag für das Tempo. Die Soll/Ist-Basis (`start_offen`, `basis_tag`) wird aber neu festgehalten, damit die Differenz nicht aus dem geänderten Umfang stammt. Ändern nur des Zieldatums lässt die Basis stehen.
+
+**Soll/Ist bei geänderten Inhalten:** Bekommt ein Flug neue Etappen (oder verliert welche, z. B. durch eine Inhaltsänderung wie KL7-L), ändert sich `offene_etappen` ohne Zutun des Kindes. Die Pflege hält deshalb mit `start_offen` auch den Umfang fest (Spalte `start_umfang`); die Differenz `umfang_aenderung` wird der Basis zugeschlagen. Ergebnis: Das Ist bleibt, das Soll wächst anteilig mit, `start_offen` und `basis_tag` bleiben stehen. Die Reihenfolge der Einspielung von KL7-L und ZD-S2 ist damit gleichgültig.
 
 **Zweitlauf des Pakets:** Funktionen und Spalten unverändert, keine Ziele neu gepflegt.
 

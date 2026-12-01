@@ -110,7 +110,31 @@ def test_bestand():
     print(f'Bestand: T3 trifft [311], T2 trifft die Karte umdrehen ({len(t2)} Treffer), {len(lin)} Term-Vorlagen in funktionen.linear ohne sichtbaren Hinweis')
 
 
+def test_term_js_abhaengigkeiten():
+    """Gegenprüfung 1308/P2: der echte Lese-Code (Term-Block aus lernen.js) läuft mit seinen Abhängigkeiten; Sonderstriche werden gelesen;
+    fehlt eine Abhängigkeit in lernen.js, bricht der Lauf mit klarer Meldung ab (kein stiller ReferenceError)."""
+    import tempfile
+    r = T.term_pruefen([('□x + □', [3, 5]), ('□x + □', [-4, 2])])
+    assert [[float(str(v).replace('−', '-')) for v in x['werte']] for x in r] == [[3, 5], [-4, 2]], r
+    quelle = (WURZEL / 'lernen.js').read_text(encoding='utf-8')
+    for name in ('LERN_STRICHE', 'lernStrichMinus'):
+        zeilen = [z for z in quelle.split('\n') if not z.startswith(f'const {name} = ')]
+        assert len(zeilen) < len(quelle.split('\n')), name
+        with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as f: f.write('\n'.join(zeilen))
+        try: T.term_pruefen([('□x + □', [3, 5])], quelle=f.name); raise AssertionError('ohne ' + name + ' hätte der Lauf abbrechen müssen')
+        except SystemExit as e: assert f'Abhängigkeit des Term-Blocks fehlt in lernen.js: {name}' in str(e), str(e)
+        finally: Path(f.name).unlink()
+    # künftige neue Abhängigkeit im Block (hier: eine unbekannte Funktion) → Meldung mit Hinweis auf ABH
+    neu = quelle.replace('const lernTermNorm = (t) => ', 'const lernTermNorm = (t) => kuenftigNoetig(t) || ', 1)
+    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as f: f.write(neu)
+    try: T.term_pruefen([('□x + □', [3, 5])], quelle=f.name); raise AssertionError('unbekannte Abhängigkeit hätte abbrechen müssen')
+    except SystemExit as e: assert 'kuenftigNoetig' in str(e) and 'ABH' in str(e), str(e)
+    finally: Path(f.name).unlink()
+    print('Term-Block: Abhängigkeiten aus lernen.js geladen, fehlende melden sich klar')
+
+
 if __name__ == '__main__':
+    test_term_js_abhaengigkeiten()
     test_regeln()
     test_t7()
     test_bestand()

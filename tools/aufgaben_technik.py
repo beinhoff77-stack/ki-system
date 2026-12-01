@@ -258,19 +258,24 @@ const fs = require('node:fs');
 const q = fs.readFileSync(process.argv[1], 'utf8');
 const a = q.indexOf('const lernTermNorm = '); const b = q.indexOf('const LERN_HINWEIS_GANZER_TERM');
 if (a < 0 || b < 0) throw new Error('Term-Block in lernen.js nicht gefunden');
-const T = new Function(q.slice(a, b) + '\nreturn { lernTermWerte, lernVorlageFuellen, lernZahlText, lernIstTermVorlage };')();
+// Gegenprüfung 1308/P2: Definitionen, die der Term-Block braucht, aber außerhalb steht (N4: Strich-Vereinheitlichung) – aus lernen.js gelesen, nicht kopiert.
+// Jede Abhängigkeit ist eine einzeilige Konstante „const NAME = …;“. Fehlt eine (oder braucht der Block künftig eine weitere), bricht der Lauf mit klarer Meldung ab.
+const ABH = ['LERN_STRICHE', 'lernStrichMinus'];
+const abh = ABH.map((n) => { const m = q.match(new RegExp('^const ' + n + ' = .*$', 'm')); if (!m) throw new Error('Abhängigkeit des Term-Blocks fehlt in lernen.js: ' + n); return m[0]; });
+const T = new Function(abh.join('\n') + '\n' + q.slice(a, b) + '\nreturn { lernTermWerte, lernVorlageFuellen, lernZahlText, lernIstTermVorlage };')();
 const ein = JSON.parse(fs.readFileSync(0, 'utf8'));
-const aus = ein.map(([s, w]) => { const getippt = T.lernVorlageFuellen(s, w.map(T.lernZahlText)); const r = T.lernTermWerte(s, getippt);
-  return { vorlage: T.lernIstTermVorlage(s), getippt, werte: r.werte || null, fehler: r.fehler || null }; });
+const lauf = (f) => { try { return f(); } catch (e) { if (e instanceof ReferenceError) throw new Error('Term-Block aus lernen.js braucht eine Definition, die nicht mitgeladen ist (' + e.message + ') – in TERM_JS (tools/aufgaben_technik.py) unter ABH ergänzen'); throw e; } };
+const aus = lauf(() => ein.map(([s, w]) => { const getippt = T.lernVorlageFuellen(s, w.map(T.lernZahlText)); const r = T.lernTermWerte(s, getippt);
+  return { vorlage: T.lernIstTermVorlage(s), getippt, werte: r.werte || null, fehler: r.fehler || null }; }));
 process.stdout.write(JSON.stringify(aus));
 """
 
 
-def term_pruefen(liste):
-    """liste: [(schablone, werte)] -> Ergebnis des echten App-Codes je Eintrag."""
+def term_pruefen(liste, quelle=None):
+    """liste: [(schablone, werte)] -> Ergebnis des echten App-Codes je Eintrag. quelle: anderer Pfad statt lernen.js (nur Tests)."""
     if not liste: return []
-    p = subprocess.run(['node', '-e', TERM_JS, str(WURZEL / 'lernen.js')], input=json.dumps(liste, ensure_ascii=False), capture_output=True, text=True)
-    if p.returncode != 0: raise SystemExit('node (Term-Lesen) fehlgeschlagen: ' + p.stderr[-500:])
+    p = subprocess.run(['node', '-e', TERM_JS, str(quelle or (WURZEL / 'lernen.js'))], input=json.dumps(liste, ensure_ascii=False), capture_output=True, text=True)
+    if p.returncode != 0: raise SystemExit('node (Term-Lesen) fehlgeschlagen: ' + next((z[7:] for z in p.stderr.splitlines() if z.startswith('Error: ')), p.stderr[-500:]))
     return json.loads(p.stdout)
 
 

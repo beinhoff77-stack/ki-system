@@ -6233,9 +6233,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.97.2') && huelle.includes('./lernen-regeln.css?v=0.97.2'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.98.0') && huelle.includes('./lernen-regeln.css?v=0.98.0'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.97.2', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.98.0', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -9217,4 +9217,66 @@ test('1303/N5: Nachbessern bei Folge 1 ohne karte.sitzt – erst Stand neu laden
   assert.ok(calls.filter((c) => c.aktion === 'schule_konto').length > konto0, 'Stand neu geladen');
   assert.match(await page.locator('.lr-nb-leiste').innerText(), /0 von 3 in Folge/, 'Folge vom Server, nicht lokal gezählt');
   assert.equal(await page.locator('.lr-nb-fertig').count(), 0); assert.match(await page.locator('main').innerText(), /AN BORD/, 'Rückmeldung bleibt stehen');
+});
+
+// ---------- App-20 (0.98.0): Regel-Universum ↔ Erklärungen (nur freiwillig) ----------
+// Test-Regelbezug (statt der echten Datei, deren Themennummern die Testdaten nicht kennen): Einheit 1 = Thema 1, „stellenwert“ → Rechenregel 1, „strahl“ ohne Regel
+const APP20_BEZUG = { regeln: { 'rr.stellenwert': { name: 'Stellenwert', h: 'r1' } }, karten: { 1: { stellenwert: 'rr.stellenwert', binomisch: 'rr.stellenwert' } },
+  etappen: { 'rr.stellenwert': [[1, 1, 'stellenwert', 'Welchen Wert hat eine Ziffer?'], [1, 3, 'binomisch', 'Binomische Formeln'], [5, 2, 'komma', 'Komma verschieben'], [6, 1, 'gross', 'Große Zahlen'],
+    [7, 1, 'a', 'Etappe A'], [7, 2, 'b', 'Etappe B'], [7, 3, 'c', 'Etappe C'], [7, 4, 'd', 'Etappe D'], [9, 1, 'weit', 'Weit weg (Klasse 9)']] },
+  themen: { 1: { titel: 'Natürliche Zahlen', ort: 'Rom', kl: { gym_by: 5 } }, 5: { titel: 'Dezimalzahlen', ort: 'Paris', kl: { gym_by: 6 } }, 6: { titel: 'Große Zahlen', ort: 'Wien', kl: { gym_by: 4 } },
+    7: { titel: 'Sammelflug', ort: 'Bern', kl: { gym_by: 5 } }, 9: { titel: 'Später', ort: 'Oslo', kl: { gym_by: 9 } } } };
+const app20Setup = async (t, opt = {}) => {
+  const anpassen = (a, e) => { if (a === 'schule_uebersicht' && e?.einheiten) return { ...e, einheiten: e.einheiten.map((x) => (x.id === 1 ? { ...x, thema_id: 1 } : x)) }; return e; };
+  const r = await setup(t, { gestaltung: 'tag', anpassen, ...opt });
+  await r.page.route('**/daten/regelbezug.json*', (x) => x.fulfill({ contentType: 'application/json', body: JSON.stringify(APP20_BEZUG) }));
+  return r;
+};
+test('App-20 Schritt 1: Erklärung mit Link „Dazu im Regel-Universum: Stellenwert“ (Etappe ohne Regel: kein Link); Blatt über der Seite ohne Adresswechsel; Zurück-Knopf, Zurück-Taste und Escape führen zur Erklärung bzw. Aufgabe mit Eingabe zurück; keine Messung', async (t) => {
+  const { page, calls } = await app20Setup(t);
+  await page.goto(origin + '/#/lerneinheit/1-1-erklaeren-1');
+  const link = page.locator('.lr-lernkarte .lr-ru-bezug-link'); await link.waitFor();
+  assert.equal((await page.locator('.lr-lernkarte .lr-ru-bezug').innerText()).trim(), 'Dazu im Regel-Universum: Stellenwert ›');
+  await page.locator('.lr-lernkarte .lr-ru-bezug').scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(root, 'test-results/app20-link-390.png') });
+  const adresse = await page.evaluate(() => location.hash); const n0 = calls.length;
+  await link.click(); const blatt = page.locator('.ru-blatt'); await blatt.waitFor();
+  assert.match(await blatt.locator('.ru-seite').innerText(), /Stellenwert/); assert.equal(await page.evaluate(() => location.hash), adresse, 'kein Adresswechsel');
+  await page.screenshot({ path: path.join(root, 'test-results/app20-blatt-390.png') });
+  // im Blatt weiterblättern bleibt im Blatt (Brotkrumen → Universum)
+  await blatt.locator('.ru-pfad a').first().click(); await blatt.locator('.ru-universum').waitFor(); assert.equal(await page.evaluate(() => location.hash), adresse);
+  await blatt.getByRole('button', { name: '‹ Zurück zur Erklärung' }).click(); await blatt.waitFor({ state: 'detached' });
+  assert.equal(await page.evaluate(() => location.hash), adresse); await page.locator('.lr-lernkarte h3', { hasText: 'Welchen Wert hat eine Ziffer?' }).waitFor();
+  assert.deepEqual(calls.slice(n0).map((c) => c.aktion).filter((a) => a && !['schule_konto', 'schule_uebersicht'].includes(a)), [], 'keine neue Serverabfrage, keine Messung');
+  // Zurück-Taste schließt das Blatt, die Seite bleibt
+  await link.click(); await blatt.waitFor(); await page.goBack(); await blatt.waitFor({ state: 'detached' }); assert.equal(await page.evaluate(() => location.hash), adresse);
+  await link.click(); await blatt.waitFor(); await page.keyboard.press('Escape'); await blatt.waitFor({ state: 'detached' });
+  // Etappe ohne Regel: kein Link
+  await page.getByRole('button', { name: /Nächste Etappe/ }).click(); await page.locator('.lr-lernkarte h3', { hasText: 'Zahlenstrahl' }).waitFor(); await page.waitForTimeout(200);
+  assert.equal(await page.locator('.lr-lernkarte .lr-ru-bezug-link').count(), 0);
+  // Üben: Eingabe bleibt stehen
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); const feld = page.getByRole('textbox', { name: 'Antwort' }); await feld.fill('2 000');
+  await page.getByRole('button', { name: 'Erklärung ansehen' }).click(); const l2 = page.locator('.lr-nochmal .lr-ru-bezug-link'); await l2.waitFor();
+  await l2.click(); await blatt.waitFor(); await blatt.getByRole('button', { name: '‹ Zurück zur Aufgabe' }).click(); await blatt.waitFor({ state: 'detached' });
+  assert.equal(await feld.inputValue(), '2 000', 'Aufgabenzustand bleibt'); assert.equal(await page.locator('.lr-nochmal').isVisible(), true);
+});
+test('App-20 Schritt 2: Regelblatt „Kommt bei dir vor in“ – Etappen der Klasse ± 1 mit Stand aus der geladenen Reisekarte, antippbar zur Erklärung; ohne Karte ohne Stand; bis 6, Rest aufklappbar', async (t) => {
+  const { page } = await app20Setup(t, { rolle: 'kind' });
+  await page.goto(origin + '/#/regeln/1-r1'); const sek = page.locator('.ru-vorkommen'); await sek.waitFor();
+  const titel = await sek.locator('.ru-vk-titel').allInnerTexts();
+  assert.ok(!titel.includes('Weit weg (Klasse 9)'), 'nur Klasse ± 1'); assert.equal(titel.length, 8);
+  assert.equal(await sek.locator(':scope > .ru-vk-liste > li').count(), 6); assert.equal(await sek.locator('details.ru-vk-mehr summary').innerText(), 'Noch 2 Etappen');
+  assert.equal(await sek.locator('.ru-vk-stand').count(), 0, 'Reisekarte nicht geladen → ohne Stand');
+  // Reisekarte in dieser Sitzung geladen (hier gesetzt wie von schule_reise_karte): Stand je Etappe
+  await page.evaluate(() => { lernReiseKarteAlt.set(1, { kontinente: [{ fluege: [{ thema_id: 1, land: 'Italien', staedte: [{ nr: 1, lernziel: 'stellenwert', name: 'Rom', stand: 'gelandet' }, { nr: 3, lernziel: 'binomisch', name: 'Mailand', stand: 'begonnen' }] },
+    { thema_id: 5, staedte: [{ nr: 2, lernziel: 'komma', name: 'Paris', stand: 'offen' }] }] }] }); location.hash = '#/regeln/1-universum'; });
+  await page.locator('.ru-universum').waitFor(); await page.evaluate(() => { location.hash = '#/regeln/1-r1'; }); await sek.waitFor();
+  const zeilen = await sek.locator(':scope > .ru-vk-liste > li').allInnerTexts();
+  assert.match(zeilen[0], /Welchen Wert hat eine Ziffer\?[\s\S]*Rom · Natürliche Zahlen · Klasse 5[\s\S]*sitzt/); assert.match(zeilen[1], /Binomische Formeln[\s\S]*Mailand[\s\S]*offen/);
+  assert.match((await sek.locator('li').allTextContents()).find((z) => z.includes('Komma')), /Paris · Dezimalzahlen · Klasse 6noch nicht dran/);
+  assert.doesNotMatch(zeilen[2], /sitzt|offen|noch nicht dran/, 'Flug nicht auf der Karte des Kindes: ohne Stand');
+  await page.screenshot({ path: path.join(root, 'test-results/app20-vorkommen-390.png'), fullPage: true });
+  assert.equal(await sek.locator('a.ru-vk-ziel').count(), 2, 'nur Flüge des Kindes (Einheit 1) antippbar');
+  await sek.locator('a.ru-vk-ziel', { hasText: 'Binomische Formeln' }).click(); await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3$/);
+  await page.locator('.lr-lernkarte h3', { hasText: 'Binomische Formeln' }).waitFor();
+  await page.goBack(); await sek.waitFor(); // zurück zum Regelblatt
 });

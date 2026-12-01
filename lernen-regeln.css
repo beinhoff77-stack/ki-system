@@ -753,3 +753,24 @@
   .ru .ru-tafel-matrix th.ru-tafel-fest { max-width: 16em; }
 }
 .ru .ru-tafel-auf, .ru .ru-tafel-zk-text { min-width: 0; }
+
+/* App-20 (0.98.0): Regel-Universum ↔ Erklärungen – leiser Link unter der Erklärung, Blatt über der Seite, „Kommt bei dir vor in“ */
+.lr-ru-bezug { margin: 10px 0 0; font-size: 14px; color: var(--lr-leise, #5B6660); }
+.lr-ru-bezug .lr-ru-bezug-link { font-size: 14px; padding: 2px 0; }
+.ru-blatt { position: fixed; inset: 0; z-index: 70; background: #0007; display: flex; align-items: flex-end; justify-content: center; }
+.ru-blatt .ru.ru-blatt-innen { background: var(--ru-bg); }
+.ru-blatt .ru-blatt-innen { width: 100%; max-width: 760px; max-height: 92dvh; overflow: auto; box-sizing: border-box; border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain; }
+.ru-blatt .ru-blatt-kopf { position: sticky; top: 0; z-index: 2; display: flex; padding: 10px 14px; background: var(--ru-bg); border-bottom: 1px solid var(--ru-linie); }
+.ru-blatt .ru-blatt-zu { min-height: 44px; }
+.ru-blatt .ru-seite { padding: 6px 16px 28px; }
+.ru .ru-vorkommen { margin: 22px 0 8px; }
+.ru .ru-vk-liste { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.ru .ru-vk-ziel { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border: 1px solid var(--ru-linie); border-radius: 12px; background: var(--ru-flaeche); color: var(--ru-text); text-decoration: none; }
+.ru a.ru-vk-ziel:hover, .ru a.ru-vk-ziel:focus-visible { border-color: var(--ru-akzent-tief); }
+.ru .ru-vk-titel { grid-column: 1; }
+.ru .ru-vk-wo { grid-column: 1; color: var(--ru-leise); font-size: 14px; }
+.ru .ru-vk-stand { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--ru-flaeche2); color: var(--ru-leise); white-space: nowrap; }
+.ru .ru-vk-sitzt { background: #2E7D4F; color: #fff; }
+.ru .ru-vk-offen { background: var(--ru-akzent); color: #11161D; }
+.ru .ru-vk-mehr { margin-top: 8px; }
+.ru .ru-vk-mehr summary { cursor: pointer; color: var(--ru-leise); font-size: 15px; padding: 6px 0; }

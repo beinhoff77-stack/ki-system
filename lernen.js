@@ -4797,6 +4797,10 @@ function lernTestTeil(ctx, etappen) {
   return el('p', { class: 'lr-gesperrt' }, lernIcon('M6 11h12v10H6z|M9 11V8a3 3 0 0 1 6 0v3', 20), `Der Test kommt, wenn alle Etappen sitzen (noch ${offen}).`);
 }
 
+// App-20 (0.98.0): „Dazu im Regel-Universum: <Regel>“ unter der Erklärung – Thema der Einheit, bei geteilten Flügen auch das Grundthema (teil_stamm der Karte)
+const lernRuBezug = (ctx, e, zurueck) => { if (typeof ruErklLink !== 'function' || !e?.lernziel) return null;
+  const th = Number(ctx.ort?.thema_id) || lernEinheitThema.get(Number(ctx.einheit)) || null;
+  return ruErklLink({ themen: [th, Number(ctx.rkFlug?.teil_stamm) || null], lernziel: e.lernziel, kind: ctx.kindObj, zurueck }); };
 function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {}) {
   const { daten, kindObj: kind } = ctx;
   const neu = lernNeu(kind); const ortCode = String(ctx.ort.stadt || 'Thema').toUpperCase();
@@ -4859,6 +4863,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
       el('article', { class: 'lr-karte-box lr-lernkarte' },
         el('div', { class: 'lr-lernkarte-kopf' }, el('h3', {}, `${e.nr} · ${ctx.stadtVon?.(e) ? ctx.stadtVon?.(e) + ' · ' : ''}${e.titel}`), el('span', { class: 'lr-lk-status' }, lernPunkte(e), el('small', {}, lernKartenStatus(e)))),
         e.regel ? lernErklaerung(e, { kurzGesagt: kurzOben }) : el('p', { class: 'lr-leise' }, 'Für diese Etappe gibt es noch keine Erklärung.'),
+        e.regel ? lernRuBezug(ctx, e, 'Zurück zur Erklärung') : null, // App-20: freiwilliger Link ins Regel-Universum (Blatt über der Seite)
         e.aufgaben.length ? el('button', { type: 'button', class: 'lr-knopf lr-dazu', onclick: () => { erklGesehen.add(e.lernziel); zeige('ueben', { karte: e }); } }, 'Jetzt du ›') : null,
         ctx.leitung ? lernAendern({ einheit_id: ctx.einheit, lernziel: e.lernziel, lernender_id: ctx.kind }, { bezug: 'erklaerung', wo: `Erklärung „${e.titel}“` }) : null),
       naechste ? el('button', { type: 'button', class: 'lr-knopf-zweit lr-naechste-karte', onclick: () => { offeneKarte = naechste; adresse(naechste, true); zeichneErklaeren(); window.scrollTo(0, 0); } }, `Nächste Etappe: ${naechste.titel} ›`) : null);
@@ -4991,7 +4996,7 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
       } }, 'Erklärung ansehen') : null;
       const neuHier = false;
       erklGesehen.add(e.lernziel);
-      const erklBox = el('div', { class: 'lr-karte-box lr-nochmal' + (breit ? ' lr-seite-links' : ''), hidden: true }, e.regel ? lernErklaerung(e, { kurz: true }) : null);
+      const erklBox = el('div', { class: 'lr-karte-box lr-nochmal' + (breit ? ' lr-seite-links' : ''), hidden: true }, e.regel ? lernErklaerung(e, { kurz: true }) : null, e.regel ? lernRuBezug(ctx, e, 'Zurück zur Aufgabe') : null);
       flaeche.classList.remove('lr-zweispaltig');
       const pruefen = el('button', { type: 'button', class: 'lr-knopf' }, 'Prüfen');
       auf.node.addEventListener('input', () => { if (anlauf === 1 && !pruefen.disabled && pruefen.isConnected) lernErsetze(meldung); });

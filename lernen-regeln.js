@@ -827,11 +827,12 @@ async function viewRegeln(arg) {
   const schluessel = istKind ? 'kind:' + k.kindId : 'eltern'; // Eltern: Liste, Blatt und Kinderansicht teilen Kopf und Suchfeld
   const weiter = ruAktiv && ruAktiv.schluessel === schluessel && ruAktiv.wurzel.isConnected;
   if (!weiter && !ruDaten) loading('Regel-Universum wird geladen …');
-  const kindP = istKind && !weiter ? lernLadeKind(k.kindId, { still: true }).then((d) => d?.kind || null).catch(() => null) : Promise.resolve(null);
-  let I; try { I = await ruDatenHolen(); } catch (err) { if (live()) ruFehler(err, istKind ? (await kindP) || { id: k.kindId } : null); return; }
-  const kind = await kindP;
+  const kindP = istKind && !weiter ? lernLadeKind(k.kindId, { still: true }).catch(() => null) : Promise.resolve(null);
+  const bezugP = istKind ? ruBezugHolen().catch(() => null) : Promise.resolve(null); // App-20: „Kommt bei dir vor in“ (fehlt die Datei: ohne Abschnitt)
+  let I; try { I = await ruDatenHolen(); } catch (err) { if (live()) ruFehler(err, istKind ? (await kindP)?.kind || { id: k.kindId } : null); return; }
+  const d = await kindP; const kind = d?.kind || null; await bezugP;
   if (!live()) return;
-  if (!weiter) ruAktiv = ruAufbauen(I, k, kind || (istKind ? { id: k.kindId } : null), schluessel);
+  if (!weiter) { ruAktiv = ruAufbauen(I, k, kind || (istKind ? { id: k.kindId } : null), schluessel); ruAktiv.d = d; }
   ruZeigen(k.h);
 }
 // Daten nicht geladen (kein Netz, Serverfehler): verständliche Meldung mit „Noch einmal versuchen“; beim Kind im eigenen Rahmen (Menü bleibt)
@@ -843,10 +844,11 @@ function ruFehler(err, kind) {
     el('p', { class: 'small muted' }, String(err?.message || err)));
   lernErsetze(main, kind ? lernRahmen(kind, 'regeln', box) : box);
 }
+const ruGestaltung = (kind) => (kind ? (lernGestaltung(kind) === 'tag' ? 'hell' : lernGestaltung(kind) === 'nacht' ? 'nacht' : matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'hell')
+  : matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'hell');
 function ruAufbauen(I, k, kind, schluessel) {
   const ziel = (h) => (h === 'liste' ? '#/regeln' : h.startsWith('lehrer-') ? '#/regeln/' + h : '#/regeln/' + k.praefix + h);
-  const g = kind ? (lernGestaltung(kind) === 'tag' ? 'hell' : lernGestaltung(kind) === 'nacht' ? 'nacht' : matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'hell')
-    : matchMedia('(prefers-color-scheme: dark)').matches ? 'nacht' : 'hell';
+  const g = ruGestaltung(kind);
   // Rolle wie in der übrigen App (lernRolle): Ist ein Kind angemeldet, gibt es nie „Ändern lassen“. Öffnet ein angemeldeter Erwachsener
   // in der Eltern-App die Universum-Ansicht eines Kindes (#/regeln/<id>-…), sieht er den Knopf – wie auf den Flugseiten (leitung). Entscheidung des Nutzers 27.11.
   const alsKind = typeof lernRolle !== 'function' || lernRolle() === 'kind';
@@ -921,6 +923,7 @@ function ruZeigen(h) {
   const gm = h.match(/^gebiet-([a-z]+)$/);
   if (gm) ruZustand.gebiet = (ruAktiv.sichten.gebietName || (() => null))(gm[1]); else if (h === 'sonne') ruZustand.gebiet = 'Sonne'; else if (!h.startsWith('tafel-')) ruZustand.gebiet = null;
   seite.innerHTML = sichten.seite(h);
+  ruVorkommenEinsetzen(seite, h, ruAktiv.d);
   const e = ruEbene(h), vorher = ruLetzte;
   ruAktiv.wurzel.classList.toggle('ru-weltraum', e <= 1 && h !== 'liste');
   if (vorher.h && e !== vorher.e && !matchMedia('(prefers-reduced-motion: reduce)').matches && seite.animate)
@@ -932,4 +935,102 @@ function ruZeigen(h) {
   if (anker && ruTafelSprung(seite, anker)) { ruLetzte = { h, e }; return; }
   if (!(h.startsWith('klassen') && vorher.h.startsWith('klassen')) && h !== 'suche') scrollTo(0, 0);
   ruLetzte = { h, e };
+}
+
+// ===================== App-20 (0.98.0): Regel-Universum ↔ Erklärungen – nur freiwillig, keine Messung, keine neue Serverabfrage =====================
+// Daten: daten/regelbezug.json (tools/regeln_bauen.cjs aus inhalte/plan/regelbezug-lernkarten.json): Hauptregel je Thema und Lernkarte.
+// Schritt 1: unter der Erklärung einer Etappe ein leiser Link „Dazu im Regel-Universum: <Regel>“. Er öffnet das Blatt der Regel ÜBER der Seite
+//   (kein Wechsel der Adresse) – „‹ Zurück“, die Zurück-Taste oder Escape schließen es; Erklärung bzw. Aufgabe samt Eingabe bleiben, wie sie waren.
+//   Etappen ohne Regel (auch „keine Regel“ der Redaktion) bekommen keinen Link.
+// Schritt 2: auf dem Blatt einer Rechenregel oder Idee (Kinderansicht) „Kommt bei dir vor in“: Etappen mit dieser Hauptregel in der Klasse des Kindes ± 1,
+//   Stand aus der schon geladenen Reisekarte (staedte[].stand) – ist sie in dieser Sitzung nicht geladen, steht die Liste ohne Stand da. Antippen
+//   öffnet die Erklärung der Etappe, wenn der Flug zu den Flügen des Kindes gehört (sonst ohne Link). Bis 6 Einträge, der Rest aufklappbar.
+let ruBezug = null, ruBezugP = null;
+const ruBezugUrl = () => (typeof LERN_SEITE !== 'undefined' && LERN_SEITE ? '../' : '') + 'daten/regelbezug.json?v=' + APP_VERSION;
+function ruBezugHolen() {
+  if (ruBezug) return Promise.resolve(ruBezug);
+  if (!ruBezugP) ruBezugP = fetch(ruBezugUrl()).then((r) => { if (!r.ok) throw new Error('Regelbezug nicht erreichbar (' + r.status + ')'); return r.json(); })
+    .then((d) => (ruBezug = d)).finally(() => { ruBezugP = null; });
+  return ruBezugP;
+}
+// Hauptregel einer Etappe: erst das Thema selbst, dann das Grundthema (geteilte Themen, teil_stamm)
+function ruRegelDerEtappe(B, themen, lernziel) {
+  for (const t of themen) { const k = t && B?.karten?.[t]?.[lernziel]; if (k && B.regeln[k]) return { kennung: k, ...B.regeln[k] }; }
+  return null;
+}
+// Schritt 1: Platzhalter, der sich füllt, sobald die kleine Datei da ist (sonst bleibt er leer – nichts drängt sich auf)
+function ruErklLink({ themen, lernziel, kind = null, zurueck = 'Zurück' }) {
+  const box = el('p', { class: 'lr-ru-bezug', hidden: true });
+  ruBezugHolen().then((B) => {
+    const r = ruRegelDerEtappe(B, themen, lernziel); if (!r) return;
+    lernErsetze(box, el('span', { class: 'lr-ru-bezug-vor' }, 'Dazu im Regel-Universum: '),
+      el('button', { type: 'button', class: 'lr-textlink lr-ru-bezug-link', onclick: (ev) => ruBlattOeffnen(r.h, { kind, zurueck, vorher: ev.currentTarget }) }, r.name + ' ›'));
+    box.hidden = false; box.dataset.kennung = r.kennung;
+  }).catch(() => null);
+  return box;
+}
+// Blatt über der Seite: Universum-Seiten im eigenen Rahmen, interne Verweise bleiben im Blatt (#ru-blatt:<adresse>), kein Adresswechsel
+async function ruBlattOeffnen(h, { kind = null, zurueck = 'Zurück', vorher = null } = {}) {
+  let I; try { I = await ruDatenHolen(); } catch { return; }
+  document.querySelectorAll('.ru-blatt').forEach((x) => x.remove());
+  const sichten = ruSichten(I, (x) => '#ru-blatt:' + x, { ...ruZustand }, 'kind');
+  const seite = el('div', { class: 'ru-seite' });
+  let offen = true;
+  const entfernen = () => { if (!offen) return; offen = false; removeEventListener('popstate', beiZurueck); blatt.remove(); vorher?.focus?.({ preventScroll: true }); };
+  const beiZurueck = () => entfernen();
+  const schliessen = () => { if (history.state?.ruBlatt) history.back(); else entfernen(); };
+  const knopf = el('button', { type: 'button', class: 'lr-knopf-zweit lr-knopf-klein ru-blatt-zu' }, '‹ ' + zurueck);
+  knopf.addEventListener('click', schliessen);
+  const wurzel = el('div', { class: 'ru ru-im-kind ru-blatt-innen', 'data-ru-g': ruGestaltung(kind) }, el('div', { class: 'ru-blatt-kopf' }, knopf), seite);
+  wurzel.insertAdjacentHTML('afterbegin', RU_DEFS);
+  const blatt = el('div', { class: 'ru-blatt', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Regel-Universum' }, wurzel);
+  const zeigen = (x) => { seite.innerHTML = sichten.seite(x); if (seite.querySelector('.ru-tafel-seite')) ruTafelFilter(seite); wurzel.scrollTop = 0; blatt.scrollTop = 0; };
+  seite.addEventListener('click', (ev) => {
+    if (ruTafelKlick(ev.target, seite)) return;
+    const a = ev.target.closest('a[href]'); if (!a) return;
+    const ziel = a.getAttribute('href'); ev.preventDefault(); // nichts im Blatt verlässt die Seite
+    if (ziel.startsWith('#ru-blatt:')) zeigen(ziel.slice(10));
+  });
+  blatt.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') schliessen(); });
+  addEventListener('hashchange', entfernen, { once: true });
+  addEventListener('popstate', beiZurueck);
+  try { history.pushState({ ruBlatt: true }, '', location.href); } catch { /* ohne Verlauf: nur der Knopf schließt */ }
+  document.body.append(blatt); zeigen(h); knopf.focus({ preventScroll: true });
+  return blatt;
+}
+// Schritt 2: Abschnitt „Kommt bei dir vor in“ (nur Kinderansicht mit Lernstand des Kindes, nur Rechenregel- und Ideen-Blätter)
+function ruVorkommen(B, kennung, d) {
+  const kind = d?.kind; if (!B || !kind?.id) return null;
+  const sa = kind.schulart || 'gym_by';
+  const kl0 = Number(kind.stufen?.[sa]) || (sa === 'ib_myp' ? Number(kind.klasse) - 5 : Number(kind.klasse)) || null;
+  const karte = typeof lernReiseKarteAlt !== 'undefined' ? lernReiseKarteAlt.get(Number(kind.id)) : null;
+  const fluege = karte ? (karte.kontinente || []).flatMap((ko) => ko.fluege || []) : [];
+  const zeilen = (B.etappen[kennung] || []).map(([t, nr, lz, titel]) => {
+    const th = B.themen[t] || {}; const kl = Number(th.kl?.[sa]) || null;
+    const fs = fluege.filter((f) => Number(f.thema_id) === t || Number(f.teil_stamm) === t);
+    const hit = fs.map((f) => ({ f, c: (f.staedte || []).find((c) => c.lernziel === lz) })).find((x) => x.c) || null;
+    const themaE = hit ? Number(hit.f.thema_id) : t; const nrE = hit ? Number(hit.c.nr) : (fs.length > 1 ? null : nr);
+    const e = (d.mit || []).find((x) => Number(x.thema_id) === themaE) || null;
+    let stand = null;
+    if (karte && hit) stand = ['gelandet', 'sicher'].includes(hit.c.stand) ? 'sitzt' : ['begonnen', 'wieder_offen'].includes(hit.c.stand) ? 'offen'
+      : e && (e.gruppe === 'jetzt' || e.fertig > 0 || e.laeuft) ? 'offen' : 'noch nicht dran';
+    return { t, lz, titel, kl, ort: hit?.c?.name || th.ort || '', flug: th.titel || '', stand, href: e && nrE ? `#/lerneinheit/${kind.id}-${e.id}-erklaeren-${nrE}` : null };
+  }).filter((z) => !kl0 || (z.kl && Math.abs(z.kl - kl0) <= 1))
+    .sort((a, b) => Math.abs(a.kl - kl0) - Math.abs(b.kl - kl0) || a.kl - b.kl);
+  if (!zeilen.length) return null;
+  const KLASSE = (k) => (sa === 'ib_myp' ? 'MYP-Jahr ' + k : 'Klasse ' + k);
+  const zeile = (z) => { const inhalt = [el('b', { class: 'ru-vk-titel' }, z.titel), el('small', { class: 'ru-vk-wo' }, [z.ort, z.flug, z.kl ? KLASSE(z.kl) : ''].filter(Boolean).join(' · ')),
+    z.stand ? el('span', { class: 'ru-vk-stand ru-vk-' + z.stand.replace(/ /g, '-') }, z.stand) : null];
+    return el('li', {}, z.href ? el('a', { class: 'ru-vk-ziel', href: z.href }, ...inhalt) : el('span', { class: 'ru-vk-ziel ru-vk-ohne' }, ...inhalt)); };
+  const erste = zeilen.slice(0, 6), rest = zeilen.slice(6);
+  return el('section', { class: 'ru-vorkommen', 'aria-label': 'Kommt bei dir vor in' }, el('h2', { class: 'ru-ueber' }, 'Kommt bei dir vor in'),
+    el('ul', { class: 'ru-vk-liste' }, ...erste.map(zeile)),
+    rest.length ? el('details', { class: 'ru-vk-mehr' }, el('summary', {}, `Noch ${rest.length} ${rest.length === 1 ? 'Etappe' : 'Etappen'}`), el('ul', { class: 'ru-vk-liste' }, ...rest.map(zeile))) : null);
+}
+function ruVorkommenEinsetzen(seite, h, d) {
+  if (!d || !ruBezug || !/^(r\d+|idee-[a-z]+-\d+)$/.test(h)) return;
+  const kennung = Object.keys(ruBezug.regeln).find((k) => ruBezug.regeln[k].h === h); if (!kennung) return;
+  const box = ruVorkommen(ruBezug, kennung, d); if (!box) return;
+  const ort = seite.firstElementChild || seite; const blaettern = ort.querySelector(':scope > .ru-blaettern');
+  if (blaettern) blaettern.before(box); else ort.append(box);
 }

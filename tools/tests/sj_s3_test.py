@@ -157,8 +157,8 @@ def daten(seed=7, n_themen=170):
     z = []
     q = {}
     qid = 0
-    for sa in ('gym_by', 'rs_by'):
-        for j in range(5, 11):
+    for sa in ('gym_by', 'rs_by', 'ib_myp'):
+        for j in (range(1, 6) if sa == 'ib_myp' else range(5, 11)):
             qid += 1; q[(sa, j)] = qid
             z.append(f"insert into schule.quelle values ({qid}, true, 'basis', '{sa}', {j});")
     qid += 1; z.append(f"insert into schule.quelle values ({qid}, true, 'ergaenzung', 'rs_by', 9);"); q_erg = qid
@@ -178,6 +178,8 @@ def daten(seed=7, n_themen=170):
         z.append(f"insert into schule.thema values ({t}, 'Mathematik', 'Thema {t}', {zus}, {sq(json.dumps(kf)) if kf else 'null'});")
         z.append(f"insert into schule.block values ({t}, 'Ort {t}'); insert into schule.block_thema values ({t}, {t});")
         eid += 1; z.append(f"insert into schule.eintrag values ({eid}, {q[('gym_by', g)]}, {str(t % 29 == 0).lower()}); insert into schule.zuordnung values ({eid}, {t});")
+        if m is not None and t % 4 != 0:                               # MYP-Basisquelle nur für einen Teil (Rest: nur klasse_fest -> Zusatz)
+            eid += 1; z.append(f"insert into schule.eintrag values ({eid}, {q[('ib_myp', m)]}); insert into schule.zuordnung values ({eid}, {t});")
         if r_basis:
             eid += 1; z.append(f"insert into schule.eintrag values ({eid}, {q[('rs_by', r)]}); insert into schule.zuordnung values ({eid}, {t});")
         if t % 19 == 0:
@@ -301,7 +303,8 @@ select t.id, coalesce(t.zusatz::text, ''), schule.thema_jahrgang(t.id)::text, co
         tid, zus, jg, e, n, basis = z.split('|')
         themen.append((int(tid), zus.strip('{}').split(',') if zus else [], json.loads(jg), bool(e), int(n), basis.split(',') if basis else []))
     gruppe = {(1, 'gym_by'): 'gym_by', (1, 'rs_by'): 'rs_I', (1, 'ib_myp'): 'myp_standard', (3, 'rs_by'): 'rs_II_III', (3, 'gym_by'): 'gym_by', (3, 'ib_myp'): 'myp_standard'}
-    for l in (1, 3):
+    gruppe.update({(4, 'ib_myp'): 'myp_standard', (4, 'gym_by'): 'gym_by', (4, 'rs_by'): 'rs_I'})
+    for l in (1, 3, 4):
         for sa in ('gym_by', 'rs_by', 'ib_myp'):
             sj = neu[l]['schularten'][sa]
             assert sj['gruppe'] == gruppe[(l, sa)] and sj['eigen'] == (sa == neu[l]['schulart'])
@@ -310,10 +313,11 @@ select t.id, coalesce(t.zusatz::text, ''), schule.thema_jahrgang(t.id)::text, co
             for kl, k in ks.items():
                 plus = 5 if sa == 'ib_myp' else 0
                 alle = [t for t in themen if sa in t[2] and t[2][sa] is not None and t[2][sa] + plus == kl]
-                pfl = [t for t in alle if (sa == 'ib_myp' or sa in t[5]) and gruppe[(l, sa)] not in t[1]]
+                pfl = [t for t in alle if sa in t[5] and gruppe[(l, sa)] not in t[1]]     # Basisquelle auch für IB (Urteil 1314)
                 mit = [t for t in pfl if t[3]]
                 assert k['lehrplan']['fluege'] == len(alle) and k['lehrplan']['pflicht'] == len(pfl), (l, sa, kl, k['lehrplan'], len(alle), len(pfl))
                 assert k['lehrplan']['ohne_inhalt'] == sum(1 for t in alle if not t[3])
+                assert k['lehrplan']['ohne_basisquelle'] == sum(1 for t in alle if sa not in t[5])
                 assert k['fluege']['gesamt'] == len(mit), (l, sa, kl, k['fluege'], len(mit))
                 assert k['etappen']['gesamt'] == sum(t[4] or 1 for t in mit), (l, sa, kl)
                 assert k['zusatz']['fluege']['gesamt'] == sum(1 for t in alle if t[3]) - len(mit)
@@ -334,16 +338,21 @@ select t.id, coalesce(t.zusatz::text, ''), schule.thema_jahrgang(t.id)::text, co
           ' Pflicht = Basis-Quelle der Schulart ohne Zusatz der Gruppe, Inhalt nötig, prozent null ohne Etappen, fertig = alle Etappen in jeder Schulart, MYP')
 
 
+def k_lp(neu, l, sa, kl):
+    return next(k for k in neu[l]['schularten'][sa]['klassen'] if k['klasse'] == int(kl))['lehrplan']
+
+
 def plausi(pg, neu):
     sql = (AUS / 'sj_s3_plausi.sql').read_text(encoding='utf-8')
     for l in (1, 3, 4):
         r = text(pg, sql.replace('select 0::bigint as kind', f'select {l}::bigint as kind')).split('\n')
         for z in r:
-            sa, gr, kl, myp, app, ohne, pf, fe, zus, eg, el, pz, heute = z.split('|')
+            sa, gr, kl, myp, app, ohne, ohne_b, pf, fe, zus, eg, el, pz, heute = z.split('|')
+            assert int(ohne_b) == k_lp(neu, l, sa, kl)['ohne_basisquelle']
             k = next(k for k in neu[l]['schularten'][sa]['klassen'] if k['klasse'] == int(kl))
             assert int(app) == k['lehrplan']['fluege'] and int(pf) == k['fluege']['gesamt'] and int(fe) == k['fluege']['fertig']
             assert int(eg) == k['etappen']['gesamt'] and int(el) == k['etappen']['gelandet'] and (pz or None) == (str(k['prozent']) if k['prozent'] is not None else None)
-            if heute: assert int(heute) == k['prozent']
+            if heute and sa != 'ib_myp': assert int(heute) == k['prozent']
     print('Plausi-SELECT bestanden: gleiche Zahlen wie das neue Feld (Kind 1, Testkind, IB-Kind)')
 
 
@@ -380,9 +389,16 @@ def teil2(probe, einsp):
             rest = {k: v for k, v in neu[l].items() if k != 'schularten'}
             assert rest == vorher[l]
             eig = {k['klasse']: {a: b for a, b in k.items() if a != 'lehrplan'} for k in neu[l]['schularten'][neu[l]['schulart']]['klassen']}
+            if neu[l]['schulart'] == 'ib_myp':      # IB: neues Feld verlangt die MYP-Basisquelle, klassen behält die alte Regel -> darf abweichen
+                assert any(eig[k['klasse']] != k for k in vorher[l]['klassen']), 'Nachbau soll für IB einen Unterschied zeigen'
+                for k in vorher[l]['klassen']:      # Summe Pflicht + Zusatz (alle Flüge mit Inhalt) bleibt gleich
+                    e = eig[k['klasse']]
+                    assert e['fluege']['gesamt'] + e['zusatz']['fluege']['gesamt'] == k['fluege']['gesamt'] + k['zusatz']['fluege']['gesamt']
+                    assert e['fluege']['gesamt'] <= k['fluege']['gesamt']
+                continue
             for k in vorher[l]['klassen']:
                 assert eig[k['klasse']] == k, (l, k['klasse'])
-        print('Einspielen bestanden: klassen und alle übrigen Felder unverändert, eigene Schulart im neuen Feld = klassen')
+        print('Einspielen bestanden: klassen und alle übrigen Felder unverändert, eigene Schulart im neuen Feld = klassen (IB-Kind: neues Feld mit MYP-Basisquelle, Abweichung nachvollziehbar)')
         ms_neu = messen(pg, 'schule.schuljahr_stand({l})')
         ms_voll = messen(pg, "(select jsonb_agg(x) from schule.schuljahr_fluege_alle({l}, true) x)")
         ms_schnell = messen(pg, "(select jsonb_agg(x) from schule.schuljahr_fluege_alle({l}, false) x)")

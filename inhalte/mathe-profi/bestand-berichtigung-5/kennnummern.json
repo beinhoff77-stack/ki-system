@@ -1,0 +1,56 @@
+{
+ "hinweis": "Kennnummern (schule.aufgabe.id) der 42 Vorgänger (41 Paare + 1 nur sperren), an der echten Datenbank mit den Abfragen in kennnummern_lesen/ gelesen. NOCH NICHT EINGETRAGEN (null). Feld einheiten: Einheiten, die in inhalte/plan/rollend-einheiten.json fehlen (funktionen.gebrochen: id an der Datenbank zu lesen) bzw. ohne max_r sind (Platz der neuen Aufgaben dann ab 90 001).",
+ "einheiten": {
+  "funktionen.gebrochen": {
+   "id": null,
+   "max_r": 0
+  },
+  "gleichungen.formeln": {
+   "max_r": 0
+  }
+ },
+ "kennnummern": {
+  "BB5-01": null,
+  "BB5-02": null,
+  "BB5-03": null,
+  "BB5-04": null,
+  "BB5-05": null,
+  "BB5-06": null,
+  "BB5-07": null,
+  "BB5-08": null,
+  "BB5-09": null,
+  "BB5-10": null,
+  "BB5-11": null,
+  "BB5-12": null,
+  "BB5-13": null,
+  "BB5-14": null,
+  "BB5-15": null,
+  "BB5-16": null,
+  "BB5-17": null,
+  "BB5-18": null,
+  "BB5-19": null,
+  "BB5-20": null,
+  "BB5-21": null,
+  "BB5-22": null,
+  "BB5-23": null,
+  "BB5-24": null,
+  "BB5-25": null,
+  "BB5-26": null,
+  "BB5-27": null,
+  "BB5-28": null,
+  "BB5-29": null,
+  "BB5-30": null,
+  "BB5-31": null,
+  "BB5-32": null,
+  "BB5-33": null,
+  "BB5-34": null,
+  "BB5-35": null,
+  "BB5-36": null,
+  "BB5-37": null,
+  "BB5-38": null,
+  "BB5-39": null,
+  "BB5-40": null,
+  "BB5-41": null,
+  "BB5-42": null
+ }
+}

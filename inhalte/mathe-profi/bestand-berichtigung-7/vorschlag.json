@@ -1166,7 +1166,7 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Ein Quader ist 9 cm lang und 6 cm breit. Sein Volumen ist 270 cm³. Wie viele Zentimeter Draht braucht man für ein Kantenmodell dieses Quaders?"
+     "text": "Ein Quader ist 9 cm lang und 6 cm breit. Sein Volumen ist 270 cm³. Für ein Kantenmodell biegt man aus Draht alle 12 Kanten des Quaders. Wie viele Zentimeter Draht braucht man?"
     },
     "o": {
      "wert": 80,
@@ -1590,6 +1590,7 @@
    "stufe": 3,
    "antwortform": "auswahl",
    "geaendert": [
+    "a",
     "f"
    ],
    "ersetzt": {
@@ -1625,10 +1626,10 @@
    },
    "fehlbilder": [
     {
-     "antwort": "Die Einheit A stimmt nicht",
+     "antwort": "9 · 0,33 ergibt etwa 3, also passt es",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Einheit statt Probe",
+     "beschreibung": "falsche Probe (U · I statt R · I) und falscher Schluss",
      "index": 0
     },
     {
@@ -1653,10 +1654,10 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "An einem Widerstand R = 3 Ω liegt U = 9 V. Es gilt U = R · I. Jemand rechnet I = R : U = 0,33 A. Welche Probe zeigt den Fehler?"
+     "text": "An einem Widerstand R = 3 Ω (Ohm) liegt die Spannung U = 9 V (Volt). Es gilt U = R · I, dabei ist I die Stromstärke in A (Ampere). Jemand rechnet I = R : U = 0,33 A. Welche Probe zeigt den Fehler?"
     },
     "a": [
-     "Die Einheit A stimmt nicht",
+     "9 · 0,33 ergibt etwa 3, also passt es",
      "3 · 0,33 ergibt etwa 1, nicht 9",
      "9 : 3 = 3 ist größer, also passt es",
      "0,33 A ist zu klein für eine Stromstärke"
@@ -1680,6 +1681,7 @@
    "stufe": 2,
    "antwortform": "auswahl",
    "geaendert": [
+    "a",
     "f"
    ],
    "ersetzt": {
@@ -1722,10 +1724,10 @@
      "index": 1
     },
     {
-     "antwort": "Die Einheit A stimmt nicht",
+     "antwort": "24 · 0,25 ergibt 6, also passt es",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Einheit statt Probe",
+     "beschreibung": "falsche Probe (U · I statt R · I) und falscher Schluss",
      "index": 2
     },
     {
@@ -1743,12 +1745,12 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "An einem Widerstand R = 6 Ω liegt U = 24 V. Es gilt U = R · I. Jemand rechnet I = R : U = 0,25 A. Welche Probe zeigt den Fehler?"
+     "text": "An einem Widerstand R = 6 Ω (Ohm) liegt die Spannung U = 24 V (Volt). Es gilt U = R · I, dabei ist I die Stromstärke in A (Ampere). Jemand rechnet I = R : U = 0,25 A. Welche Probe zeigt den Fehler?"
     },
     "a": [
-     "6 · 0,25 ergibt etwa 1,5, nicht 24",
+     "6 · 0,25 ergibt 1,5, nicht 24",
      "24 : 6 = 4 ist größer, also passt es",
-     "Die Einheit A stimmt nicht",
+     "24 · 0,25 ergibt 6, also passt es",
      "0,25 A ist zu klein für eine Stromstärke"
     ],
     "o": {
@@ -1768,6 +1770,7 @@
    "stufe": 3,
    "antwortform": "auswahl",
    "geaendert": [
+    "a",
     "f"
    ],
    "ersetzt": {
@@ -1803,10 +1806,10 @@
    },
    "fehlbilder": [
     {
-     "antwort": "Die Einheit A stimmt nicht",
+     "antwort": "200 · 0,05 ergibt 10, also passt es",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Einheit statt Probe",
+     "beschreibung": "falsche Probe (U · I statt R · I) und falscher Schluss",
      "index": 0
     },
     {
@@ -1831,10 +1834,10 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "An einem Widerstand R = 10 Ω liegt die Spannung U = 200 V. Es gilt U = R · I. Jemand rechnet I = R : U = 0,05 A. Welche Probe zeigt den Fehler?"
+     "text": "An einem Widerstand R = 10 Ω (Ohm) liegt die Spannung U = 200 V (Volt). Es gilt U = R · I, dabei ist I die Stromstärke in A (Ampere). Jemand rechnet I = R : U = 0,05 A. Welche Probe zeigt den Fehler?"
     },
     "a": [
-     "Die Einheit A stimmt nicht",
+     "200 · 0,05 ergibt 10, also passt es",
      "200 : 10 = 20 ist größer, also passt es",
      "0,05 A ist zu klein für eine Stromstärke",
      "R · I = 10 · 0,05 = 0,5, nicht 200"
@@ -1858,6 +1861,7 @@
    "stufe": 2,
    "antwortform": "auswahl",
    "geaendert": [
+    "a",
     "f"
    ],
    "ersetzt": {
@@ -1900,10 +1904,10 @@
      "index": 0
     },
     {
-     "antwort": "Die Einheit g stimmt nicht",
+     "antwort": "2,5 · 10 = 25, also passt es",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Einheit statt Probe",
+     "beschreibung": "falsche Probe (ρ · m statt ρ · V) und falscher Schluss",
      "index": 2
     },
     {
@@ -1921,12 +1925,12 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Stoff hat ρ = 2,5 g/cm³, ein Stück wiegt m = 10 g. Es gilt ρ = m : V. Jemand rechnet V = ρ : m = 0,25 cm³. Welche Probe zeigt den Fehler?"
+     "text": "Ein Stoff hat die Dichte ρ = 2,5 g/cm³, ein Stück davon wiegt m = 10 g. Es gilt ρ = m : V, dabei ist V das Volumen in cm³. Jemand rechnet V = ρ : m = 0,25 cm³. Welche Probe zeigt den Fehler?"
     },
     "a": [
      "0,25 ist kleiner als 1",
      "2,5 · 0,25 = 0,625, nicht 10",
-     "Die Einheit g stimmt nicht",
+     "2,5 · 10 = 25, also passt es",
      "10 : 2,5 = 4, also passt es"
     ],
     "o": {
@@ -2080,21 +2084,14 @@
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "die x-Koordinate des Scheitels ohne Vorzeichenwechsel eingesetzt",
-     "luecke": 2
+     "luecke": 1
     },
     {
      "antwort": 1,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "das Vorzeichen der y-Koordinate vertauscht",
-     "luecke": 3
-    },
-    {
-     "antwort": -1,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "a negativ genommen (wäre nach unten geöffnet)",
-     "luecke": 1
+     "luecke": 2
     }
    ],
    "aufgabe": {
@@ -2105,19 +2102,17 @@
     "y": "luecken",
     "f": {
      "text": "Normalparabel, Scheitel S(−4 | −1), nach oben geöffnet. Gib die Gleichung in Scheitelform an.",
-     "schablone": "□(x + □)² + □",
-     "hinweis": "In ein Kästchen darf auch eine negative Zahl."
+     "schablone": "(x + □)² + □",
+     "hinweis": "Achte auf die Vorzeichen in der Schablone."
     },
     "o": {
      "werte": [
-      1,
       4,
       -1
      ]
     },
-    "w": "a = 1 (Normalparabel, nach oben geöffnet). Scheitel S(−4 | −1): y = (x + 4)² − 1. In die Kästchen: 1, 4 und −1.",
+    "w": "Normalparabel mit Scheitel S(−4 | −1): y = (x + 4)² − 1, denn x + 4 = x − (−4). In die Kästchen: 4 und −1.",
     "c": [
-     "1",
      "4",
      "-1"
     ]

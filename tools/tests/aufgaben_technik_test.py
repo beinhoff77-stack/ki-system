@@ -59,9 +59,13 @@ def test_regeln():
     assert regeln(L('x = □', [2.5])) == ['T5_GANZZAHL']
     assert regeln(L('□x + □', [2, -1])) == []
     assert regeln(L('□x² + □x + □', [1, 0, -4])) == []
-    assert regeln(L('x² + □x + □', [3, 2])) == ['T5_TERM']            # App liest drei Zahlen aus dem Term, Schablone hat zwei Lücken
-    assert regeln(L('□ cm bis □ cm', [4, 5])) == ['T5_TERM']          # App hält „cm“ für einen Term und kann die Eingabe nie lesen
-    assert regeln(L('(x + □)²', [3])) == ['T5_TERM']
+    # App-19: fester Anteil, Einheiten, Klammerformen und „− □“ sind Kästchen (kein Termfeld) – mit dem Soll lösbar, also kein T5_TERM
+    assert regeln(L('x² + □x + □', [3, 2])) == []
+    assert regeln(L('□ cm bis □ cm', [4, 5])) == []
+    assert regeln(L('(x + □)²', [3])) == []
+    assert regeln(L('□x − □', [3, 6])) == []
+    assert not any(T.ist_term_vorlage(s) for s in ('x² + □x + □', '□ cm bis □ cm', '(x + □)²', '□x − □', '□(x − □)² + □', '□ und □'))
+    assert all(T.ist_term_vorlage(s) for s in ('□x + □', '□x² + □x + □', '□b(□a + □)', '□(□x + □)', '□ab'))
     assert regeln({'y': 'text', 'p': 'uebung', 'f': {'text': 't'}, 'o': {'text': 'A B'}}) == ['T5_TEXT']
     assert regeln({'y': 'zahl', 'p': 'uebung', 'f': {'text': 't'}, 'o': {'wert': 0.33333}}) == ['T5_STELLEN']
     # T6 mit Sichtbarkeit

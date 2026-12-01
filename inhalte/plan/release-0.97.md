@@ -7,13 +7,13 @@ Live geht nur, was der Nutzer mit „Live“ freigibt; Merge auf `main` erst dan
 
 ## 0. Reihenfolge (Klartext)
 
-Entscheidung des Nutzers: **Kartendekoration zuerst nur fürs Testkind; für alle erst nach seiner Probe am echten Handy.**
+Entscheidung des Nutzers (zuerst): Kartendekoration nur fürs Testkind. **Geltender Stand ab 0.97.1: `LERN_ADVENT.karte = true` – Schmuck für alle** (Abschnitt App-15).
 
 1. **Live 0.97** (dieses Release, `LERN_ADVENT.karte = 'test'`, Server-Schalter `advent_aktiv` noch `0`).
 2. **Testkind-Belegung**: Probe-Türen auf der Eltern-Seite setzen (Abschnitt „Pilot mit dem Testkind“).
 3. **`advent_aktiv = 2`** (nur das Testkind); danach die Pilotseite vollständig neu laden.
 4. **Pilot am Testkind**: Etappe schaffen → Tür nach der Etappe → Kalender (eine Seite mit „Meine Gutscheine“) → Gutschein einlösen; Karte ziehen und zoomen: der Rahmenschmuck (Tannengehänge oben) bleibt stehen, die Karte läuft flüssig darunter; Zoom-Knöpfe, ⓘ und Pins am oberen Rand bleiben bedienbar.
-5. **Advent für alle**: `advent_aktiv = 1` (Kalender, Türchen, Gutscheine für beide Kinder; Kartendekoration weiter nur Testkind).
+5. **Advent für alle**: `advent_aktiv = 1` (Kalender, Türchen, Gutscheine für beide Kinder; die Kartendekoration gilt seit 0.97.1 schon für alle).
 6. **Dekoration für alle**: erst nach der Probe des Nutzers am echten Handy – `LERN_ADVENT.karte = true`, Release mit Versionssprung.
    Die Handy-Probe prüft: Ziehen UND Zwei-Finger-Zoom flüssig (Ziel der Bildrate: ≥ 95 % der Karte ohne Schmuck; im Testrechner ohne Grafikkarte gemessen 85–99 %, siehe ADV 14), und oben bleibt alles bedienbar – Zoom-Knöpfe, ⓘ, Regel-Universum und Pins, die unter das Tannengehänge geraten.
 
@@ -39,7 +39,7 @@ Hinweise:
 |---|---|---|---|
 | `LERN_TEST_MISCHEN` | `lernen.js` | `true` | laut Urteil 1230 erst nach „Mischen“ live; sonst auf `false` |
 | `LERN_MISCHEN_ZAHLENFOLGE_BEHALTEN` | `lernen.js` | `false` | offene Frage an den Nutzer |
-| `LERN_ADVENT.karte` | `lernen.js` | `'test'` | `true` = Rahmenschmuck der Reisekarte für alle, `false` = gar nicht, `'test'` = nur für Testkinder (`ist_test`), reguläre Kinder ohne Schmuck. Ausgeliefert wird `'test'` (Urteil 1246; Entscheidung des Nutzers: zuerst nur das Testkind). Unabhängig vom Server-Schalter. Der ausgelieferte Wert ist die **Obergrenze** (Urteil 1261): ein Gerät kann nur einschränken (localStorage `lern.advent.karte` = `aus`), nie erweitern; andere Werte werden ignoriert |
+| `LERN_ADVENT.karte` | `lernen.js` | `true` (seit 0.97.1; vorher `'test'`) | `true` = Rahmenschmuck der Reisekarte für alle, `false` = gar nicht, `'test'` = nur für Testkinder (`ist_test`), reguläre Kinder ohne Schmuck. Ausgeliefert wird `'test'` (Urteil 1246; Entscheidung des Nutzers: zuerst nur das Testkind). Unabhängig vom Server-Schalter. Der ausgelieferte Wert ist die **Obergrenze** (Urteil 1261): ein Gerät kann nur einschränken (localStorage `lern.advent.karte` = `aus`), nie erweitern; andere Werte werden ignoriert |
 | Server-Schalter Advent | Datenbank | – | ADVENT-S (helfer-advent-s2) muss vor oder mit der App eingespielt sein (`erwartet_nr`, `schon_offen`, `andere_tuer`) |
 
 ### Rahmenschmuck statt mitlaufender Kartenebene (Zusatz „Rahmenschmuck“)
@@ -49,7 +49,7 @@ Hinweise:
 
 ### Kartenschmuck getrennt vom Server-Schalter
 - Die Dekoration der Reisekarte hängt nur am Gerätedatum (1.12.–6.1.) und an `LERN_ADVENT.karte` – **nicht** am Server-Schalter `advent_aktiv`. Auch Kinder mit `advent_aktiv = 0` sehen sie.
-- Ausgeliefert wird vorerst `LERN_ADVENT.karte = 'test'`: nur das Testkind sieht die Dekoration. Für alle: `true`; gar nicht: `false` (je eine Zeile in `lernen.js`, Release mit Versionssprung). Einzelgerät abschalten: localStorage `lern.advent.karte = aus`.
+- Ausgeliefert wird seit 0.97.1 `LERN_ADVENT.karte = true`: alle Lernenden sehen die Dekoration (vorher `'test'`, nur das Testkind). Gar nicht: `false` (eine Zeile in `lernen.js`, Release mit Versionssprung). Einzelgerät abschalten: localStorage `lern.advent.karte = aus`.
 
 ### Pilot mit dem Testkind (Server-Schalter `advent_aktiv = 2`)
 - Eltern-Seite „Adventskalender“ (`#/adventeltern`) → Testkind → Probe-Türen belegen (nur geschlossene Türen; `schule_advent_belegung_setzen`, `lernender_id` = Testkind):
@@ -74,7 +74,7 @@ Hinweise:
 ## 4. Nach dem Live-Gang am Testkind
 
 - Neu laden: Die App meldet 0.97.0, und die alte Hülle ist weg (Service Worker mit neuem Cache-Namen).
-- Advent: Türchen nach einer Etappe, Kalender, „Meine Gutscheine“; auf der Reisekarte (nur Testkind) hängt das Tannengehänge oben fest am Rahmen und bewegt sich beim Ziehen nicht mit.
+- Advent: Türchen nach einer Etappe, Kalender, „Meine Gutscheine“; auf der Reisekarte (seit 0.97.1 bei allen Lernenden) hängt das Tannengehänge oben fest am Rahmen und bewegt sich beim Ziehen nicht mit.
 - Test mit Auswahl-Bordkarten: Reihenfolge gemischt (falls eingeschaltet), Antworten und Ergebnis stimmen.
 
 ## 5. Release 0.97.1 (App-9, vorbereitet auf `helfer-app-fix6`, nicht live)
@@ -104,3 +104,12 @@ Hinweise:
 - Andere Linien (Realschule, IB MYP bzw. jede Schulart außer der des Kindes): `schuljahr_stand` liefert dafür keine Etappen – dort steht kein Prozent, sondern „f/n Flüge gelandet“. Für eine Etappen-Zahl auch dort müsste der Server `schuljahr_stand` je Schulart liefern (z. B. `schularten: { gym_by: {klassen…}, rs_by: …, ib_myp: … }`).
 - Reisepass: „✈ n Flüge gelandet“ neben den Stempeln, mit Hinweis, wofür es einen Stempel gibt.
 - Eltern-/Lehrer-Startseite: „x % der Etappen von Klasse k gelandet“ (aus `schuljahr_stand`); fehlt er, „f/n Flüge von Klasse k gelandet“; andere Schularten als Flüge.
+
+
+## 6. Release 0.97.2: App-17 + App-18 (vorbereitet auf `helfer-app-fix6`, nicht live)
+- 0.97.1 / `v191` ist live (main 6377bfbf). Deshalb neue Fassung: 0.97.1 → 0.97.2 an allen Stellen (`index.html` 21, `lernen/index.html` 6, `sw.js` `HUELLE` 24, beide `APP_VERSION`), Cache `v191` → `v192`. Release-Test: `RELEASE_CACHE_VORHER=v191 node --test tests/lernen-tempo.test.cjs`.
+- App-17 (Gegenprüfung 1293/1): „Sitzt wieder!“ nur, wenn der Server die Nachbessern-Etappe als sitzend bestätigt (`karte.sitzt`); Folge erfüllt ohne Bestätigung → Karte bleibt, „Fast geschafft – die Etappe sitzt noch nicht ganz“, keine Advent-Abfrage; Status fehlt → Stand neu laden.
+- App-18 (Gegenprüfung 1296): Service Worker – entfernte `karte/`-Dateien (404/410) löschen den gespeicherten Eintrag; Flaggen (nur `*.svg`) beim Fehltreffer mit HTTP-Revalidierung. „Mein Weg“ zeigt die Hauptklasse wie die Reisekarte („Mein Schuljahr: Klasse 5 · 26 %“), eine eigene Einstufung ist als „eingestuft“ gekennzeichnet; ohne Pflicht-Etappen überall „–“; Pflichtflüge (Server) und Flüge (alle) getrennt beschriftet.
+- App-19 (Technikprüfung T5_TERM): Lücken-Aufgaben bekommen nur noch dann das freie Termfeld, wenn jedes □ ein Koeffizient direkt vor einer Variablen ist und kein „−“ direkt vor einem □ steht (`lernIstTermVorlage`, Spiegel `tools/aufgaben_technik.py`). Damit werden 111 Aufgaben (32 Schablonen: Einheiten, „und/bis/oder“, Polynome mit festem Anteil, Klammerformen, „□x − □“) wieder Kästchen und mit dem Soll lösbar; die 376 echten Term-Aufgaben (19 Schablonen) bleiben Termfeld. Hinweis „Tippe den Term ein …“ erscheint bei Kästchen nicht mehr (11 Aufgaben). Technikprüfung: T5_TERM 111 → 0.
+- App-21: Vor dem Senden einer Zahl-, Mehrzahl- oder Lückenantwort (Kästchen und Term) werden alle Strich-Varianten (−, –, —, ‐, ‑, ‒, ﹣, －) zu „-“ (`lernAntwortFuerServer`): iPad-„–4“ kommt als „-4“ an. Gilt für Knobel-Bordkarte, Expedition, Üben/Check-in/Korrektur/Nachbessern (Lernseite), Test und Wiederholen; das Feld zeigt weiter das Getippte; „3–4“ bleibt ungültig. Keine Serveränderung.
+- Live-Prüfung zusätzlich: Nachbessern bis 3 von 3 – nur mit Bestätigung des Servers „Sitzt wieder!“; „Mein Weg“ und Reisekarte zeigen dieselbe Klassenzahl.

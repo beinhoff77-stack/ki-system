@@ -4,6 +4,7 @@
 //     Hinweis „Tippe (den ganzen) Term ein …“ zeigen in der App genau EIN Termfeld, keine Lücken-Kästchen und keinen sichtbaren Feldhinweis.
 //  2. Die Sichtbarkeitsregel in tools/aufgaben_technik.py (hinweis_sichtbar, ist_term_vorlage; Grundlage von T6 und T5_TERM) stimmt an einer
 //     Stichprobe aller Vorlagen mit Feldhinweis mit dem echten Render-Code überein.
+//  2b. App-19: dieselbe Regel für JEDE Lücken-Schablone des Registers (Termfeld ja/nein, Kästchenzahl).
 //  3. Die Blind-Datei enthält keine Lösung; das Soll-Blatt legt Soll, Tipp und Lösungsweg zu denselben Schlüsseln daneben.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -54,6 +55,24 @@ print(json.dumps(out))`);
     arten.add(soll.k.slice(0, 3).join('/'));
   });
   assert.ok(arten.size >= 4, [...arten].join(', '));
+});
+
+test('App-19 (T5_TERM): je Lücken-Schablone (alle) Python ist_term_vorlage = App (Termfeld ja/nein); Kästchenzahl = Zahl der □', async () => {
+  const liste = py(`import aufgaben_register as AR, aufgaben_technik as T
+seen = {}; out = []
+for x in AR.lade(True):
+    a = x['_a']; f = a.get('f') or {}
+    if a.get('y') != 'luecken' or not f.get('schablone') or f['schablone'] in seen: continue
+    seen[f['schablone']] = 1; out.append({'schluessel': x['schluessel'], 'schablone': f['schablone'], 'term': T.ist_term_vorlage(f['schablone'])})
+print(json.dumps(out))`);
+  assert.ok(liste.length >= 51, String(liste.length));
+  const sicht = await K.ansehen(K.exportiere({ schluessel: liste.map((x) => x.schluessel) }));
+  sicht.forEach((x, i) => {
+    const soll = liste[i];
+    assert.equal(x.seitenfehler, undefined, x.schluessel);
+    assert.equal(x.sicht.felder.some((f) => f.art === 'term'), soll.term, `${soll.schablone}: Termfeld`);
+    if (!soll.term) assert.equal(x.sicht.felder.length, (soll.schablone.match(/□/g) || []).length, `${soll.schablone}: Kästchen`);
+  });
 });
 
 test('Blind-Datei ohne Lösung; Soll-Blatt legt Soll, Tipp, Lösungsweg daneben', async () => {

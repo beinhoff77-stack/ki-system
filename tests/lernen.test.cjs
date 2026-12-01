@@ -6233,18 +6233,18 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.97.1') && huelle.includes('./lernen-regeln.css?v=0.97.1'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.97.2') && huelle.includes('./lernen-regeln.css?v=0.97.2'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.97.1', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.97.2', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
     if (antwort === 200) return ['netz-200', true];
     if (antwort === 'abbruch') return [mitCache ? 'gespeichert' : 'Response.error', mitCache];
-    if (art === 'daten' && (antwort === 404 || antwort === 410)) return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg
+    if ((art === 'daten' || art === 'karte') && (antwort === 404 || antwort === 410)) return ['netz-' + antwort, false]; // 404/410: durchreichen, Eintrag weg (App-18: auch karte/)
     // App-13: karte/ und daten/ – 429 und 5xx (jede Fehlantwort außer 404/410) → gespeicherte Fassung, falls da; nie eine Fehlantwort speichern
     if ((art === 'daten' || art === 'karte') && (antwort === 503 || antwort === 429)) return [mitCache ? 'gespeichert' : 'netz-' + antwort, mitCache];
-    return ['netz-' + antwort, mitCache]; // Hülle; karte/ 404/410: durchreichen
+    return ['netz-' + antwort, mitCache]; // Hülle
   };
   let faelle = 0;
   for (const [art, url] of Object.entries(PFADE)) for (const antwort of [200, 503, 429, 404, 410, 'abbruch']) for (const mitCache of [true, false]) {
@@ -9035,16 +9035,16 @@ test('App-14: „Mein Weg“ › Stand zeigt für die eigene Schulart dieselbe E
   const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer() });
   await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor();
   const minis = await page.locator('.lr-mini').allInnerTexts();
-  const gym = minis.find((x) => /^GYM/.test(x.trim())) || ''; assert.match(gym, /26 % · \d+\/\d+ Flüge/, JSON.stringify(minis));
+  const gym = minis.find((x) => /^GYM/.test(x.trim())) || ''; assert.match(gym, /26 % · \d+\/\d+ Pflichtflüge/, JSON.stringify(minis));
   for (const x of minis.filter((x) => x !== gym)) assert.doesNotMatch(x, /%/, `andere Linie ohne Prozent: ${x}`);
   const ringe = await page.locator('.lr-lp-halt').evaluateAll((as) => as.map((a) => [a.getAttribute('aria-label'), a.querySelector('.lr-lp-wert')?.textContent || '']));
   const gym5 = ringe.find(([l]) => /Gymnasium.*5|Klasse 5/.test(l) && /deine Stufe/.test(l)); assert.ok(gym5, JSON.stringify(ringe.slice(0, 4)));
-  assert.equal(gym5[1], '26%', 'Ring der eigenen Klasse = Etappen-Prozent'); assert.match(gym5[0], /26 Prozent der Etappen, \d+ von \d+ Flügen gelandet/);
+  assert.equal(gym5[1], '26%', 'Ring der eigenen Klasse = Etappen-Prozent'); assert.match(gym5[0], /26 Prozent der Etappen, \d+ von \d+ Pflichtflügen gelandet/);
   const fremd = ringe.filter(([l]) => !/Gymnasium/.test(l)); assert.ok(fremd.length && fremd.every(([, w]) => !/%/.test(w)), 'andere Linien: kein Prozent');
   assert.match(await page.locator('.lr-mass-erkl').innerText(), /Prozent = gelandete Etappen/);
   // Klassen-Detail
   await page.goto(origin + '/#/weg/1-stand-gym_by-5'); await page.locator('.lr-pass-karte').waitFor();
-  assert.match(await page.locator('.lr-pass-karte .lr-fortschritt').innerText(), /26 % der Etappen · \d+ von \d+ Flügen gelandet/);
+  assert.match(await page.locator('.lr-pass-karte .lr-fortschritt').innerText(), /26 % der Etappen · \d+ von \d+ Pflichtflügen gelandet/);
   // Reisepass
   await page.goto(origin + '/#/reisepass/1'); await page.locator('.lr-pass-gelandet').waitFor();
   assert.match(await page.locator('.lr-pass-gelandet').innerText(), /✈ \d+ Flüge? gelandet · Einen Stempel gibt es, wenn alle Flüge eines Ortes geschafft sind\./);
@@ -9052,4 +9052,113 @@ test('App-14: „Mein Weg“ › Stand zeigt für die eigene Schulart dieselbe E
   await page.goto(origin + '/#/lernen'); await page.locator('.lst').first().waitFor(); await page.waitForTimeout(300);
   const txt = await page.locator('main').innerText();
   assert.match(txt, /26 % der Etappen von Klasse 5 gelandet/); assert.doesNotMatch(txt, /\d+ % von Klasse \d+ gelandet/, 'kein unbeschriftetes Prozent');
+});
+
+// ---------- App-17 (Gegenprüfung 1293/1): Nachbessern endet nur mit karte.sitzt = true vom Server ----------
+test('App-17: Nachbessern – Folge 3 + sitzt false: Karte bleibt, keine Feier, keine Advent-Abfrage, Erklärung; sitzt true: genau eine Bestätigung, Advent frisch; Status fehlt: Stand neu laden', async (t) => {
+  const lauf = async (karte) => {
+    const nb = (aktion, e) => { if (aktion !== 'schule_uebung_pruefen' || !e) return e; return { ok: true, format_ok: true, richtig: true, loesung: { wert: 2000 }, loesungsweg: 'So.', karte: { ...(e.karte || {}), ...karte }, sterne: 10 }; };
+    const adv = advServer({ offen: [1, 2, 3, 4, 5, 6] }); const kombi = (a, e, d) => adv(a, nb(a, e, d), d); kombi.neueAktionen = false;
+    const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ basis: kombi }), advent: 'an' }); await advFehlerRoute(page, adv);
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.locator('.lr-nb-leiste').waitFor(); await page.waitForTimeout(400);
+    const stand0 = adv.st.aufrufe.filter((x) => x.aktion === 'schule_advent_stand').length; const konto0 = calls.filter((c) => c.aktion === 'schule_konto').length;
+    await page.locator('.lr-bordkarte input').first().fill('7'); await page.getByRole('button', { name: 'Prüfen' }).click(); await page.waitForTimeout(1200);
+    return { page, fertig: await page.locator('.lr-nb-fertig').count(), titel: await page.locator('.lr-ab-titel').allTextContents(), leiste: await page.locator('.lr-nb-leiste').count() ? await page.locator('.lr-nb-leiste').innerText() : '',
+      text: await page.locator('main').innerText(), advent: adv.st.aufrufe.filter((x) => x.aktion === 'schule_advent_stand').length - stand0, konto: calls.filter((c) => c.aktion === 'schule_konto').length - konto0 };
+  };
+  { const r = await lauf({ folge: 3, neu_sitzt: false, sitzt: false });
+    assert.equal(r.fertig, 0, 'keine Feier'); assert.equal(r.advent, 0, 'keine Advent-Abfrage'); assert.match(r.leiste, /3 von 3 in Folge\s*· fast geschafft – sitzt noch nicht ganz/); assert.match(r.text, /Fast geschafft – die Etappe sitzt noch nicht ganz/);
+    assert.equal(await r.page.locator('.lr-bordkarte, .lr-weiter').count() > 0, true, 'Karte bleibt'); await r.page.close(); }
+  { const r = await lauf({ folge: 3, neu_sitzt: true, sitzt: true });
+    assert.equal(r.fertig, 1); assert.deepEqual(r.titel.filter((x) => x === 'Sitzt wieder!'), ['Sitzt wieder!'], 'genau eine Bestätigung'); assert.ok(r.advent >= 1, 'Advent frisch abgefragt');
+    assert.doesNotMatch(r.text, /\+\d+ Sterne/, 'keine Extra-Sterne in der Bestätigung'); await r.page.close(); }
+  { const karte = { folge: 3, neu_sitzt: undefined }; const r = await lauf({ ...karte, sitzt: undefined });
+    assert.equal(r.fertig, 0, 'nicht raten'); assert.ok(r.konto >= 1, 'Stand neu geladen (schule_konto)'); assert.equal(r.advent, 0); await r.page.close(); }
+});
+
+// ---------- App-18 (Gegenprüfung 1296/3/4) ----------
+test('App-18/3: eigene Einstufung (Gymnasium 6) – Reisekarte und „Mein Weg“ zeigen dieselbe Hauptklasse (Klasse 5 · 26 %), die gewählte Stufe ist als „eingestuft“ gekennzeichnet; Prozent ohne Pflicht-Etappen überall „–“; Flugbrüche mit Einheit', async (t) => {
+  const mitStufe = (sj, stufe = true) => { const f = kjServer({ sj, nb: [] }); const g = (a, e, d) => { const r = f(a, e, d); if (stufe && a === 'schule_uebersicht' && r) r.lernende = r.lernende.map((l) => (l.id === 1 ? { ...l, stufen: { gym_by: 6 } } : l)); return r; }; return rkServer({ basis: g }).anpassen; };
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: mitStufe(KJ_SJ(5)) }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk-schwebe .rk-sj-zeile').first().waitFor();
+    const reise = (await page.locator('.rk-sj-zeile').first().innerText()).replace(/\s*›\s*$/, '').trim(); assert.match(reise, /^Klasse 5 · 26 %$/);
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-sj-hauptzeile').waitFor();
+    assert.match(await page.locator('.lr-sj-hauptzeile').innerText(), /^Mein Schuljahr: Klasse 5 · 26 % · 2 von 15 Pflichtflügen gelandet$/, 'dieselbe Hauptklasse wie die Reisekarte');
+    const gym = page.locator('.lr-mini').first(); assert.match(await gym.innerText(), /GYM 6\s*eingestuft[\s\S]*0 % · 0\/11 Pflichtflüge/);
+    await page.goto(origin + '/#/weg/1-stand-gym_by-6'); await page.locator('.lr-pass-karte').waitFor();
+    assert.match(await page.locator('.lr-pass-karte .lr-fortschritt').innerText(), /0 % der Etappen · 0 von 11 Pflichtflügen gelandet/);
+    const kont = await page.locator('.lr-kontzeile small').allInnerTexts(); assert.ok(kont.filter((x) => /\d+\/\d+/.test(x)).every((x) => /\d+\/\d+ Flüge$/.test(x)), JSON.stringify(kont));
+    await page.close(); }
+  { const sj = KJ_SJ(5); sj.klassen[0] = { ...sj.klassen[0], prozent: null, etappen: { gesamt: 0, gelandet: 0, offen: 0 } };
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: mitStufe(sj, false) }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk-sj-zeile').first().waitFor();
+    assert.match((await page.locator('.rk-sj-zeile').first().innerText()).trim(), /^Klasse 5 · –/, 'Reisekarte ohne Nenner: –');
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-sj-hauptzeile').waitFor();
+    assert.match(await page.locator('.lr-sj-hauptzeile').innerText(), /Klasse 5 · –/); assert.match(await page.locator('.lr-mini').first().innerText(), /– · 2\/15 Pflichtflüge/);
+    await page.close(); }
+});
+
+// ---------- App-19 (Technikprüfung T5_TERM): Term-Vorlage nur bei Koeffizient-Kästchen und ohne „− □“ ----------
+test('App-19: Lücken-Schablonen – Einheiten/Wörter, Polynome mit festem Anteil, Klammerformen und „□x − □“ sind Kästchen und mit den Sollzahlen lösbar; echte Term-Vorlagen (je Schablone) bleiben Termfeld; „Tippe den Term ein …“ nie bei Kästchen', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernAufgabe === 'function');
+  const r = await page.evaluate(() => {
+    const zahl = (n) => String(n).replace('-', '−');
+    const probe = (schablone, soll, hinweis = null) => {
+      const bau = () => { const a = lernAufgabe({ id: 9, antworttyp: 'luecken', frage: { text: 'Aufgabe', schablone, ...(hinweis ? { hinweis } : {}) } }, null, { tasten: true }); document.body.append(a.node); return a; };
+      const a1 = bau(); const term = !!a1.node.querySelector('input.lern-term'); const kaesten = a1.node.querySelectorAll('input.lern-luecke').length;
+      const setze = (a, werte) => { if (term) { const i = a.node.querySelector('input.lern-term'); i.value = lernVorlageFuellen(schablone, werte.map(zahl)); i.dispatchEvent(new Event('input')); }
+        else a.node.querySelectorAll('input.lern-luecke').forEach((i, k) => { i.value = zahl(werte[k]); i.dispatchEvent(new Event('input')); }); return a.antwort()?.werte?.map((x) => Number(String(x).replace('−', '-'))) ?? null; };
+      const richtig = setze(a1, soll); const a2 = bau(); const falsch = setze(a2, soll.map((v, i) => (i === 0 ? v + 1 : v)));
+      const hinweisSichtbar = !!hinweis && a1.node.textContent.includes(hinweis); a1.node.remove(); a2.node.remove();
+      return { schablone, term, kaesten, richtig, falsch, soll, hinweisSichtbar };
+    };
+    return [
+      // werden Kästchen (vorher Termfeld, nicht lösbar)
+      probe('□ h □ min', [8, 45]), probe('□ und □', [12, 20]), probe('□ cm und □ cm', [4, 5]), probe('□ min bis □ min', [27, 33]), probe('□-mal u und □-mal w', [5, 3]),
+      probe('x² + □x + □', [10, 24], 'Tippe den Term ein, z. B. x² + 4x + 4.'), probe('x³ + □x² + □x + □', [3, -1, -3]),
+      probe('(x + □)²', [5]), probe('□(x − □)', [2, 4], 'Tippe den Term ein, z. B. 3x + 5 oder 2(x − 1).'), probe('□(x − □)² + □', [1, -4, -1], 'Tippe den Term ein, z. B. −2(x + 3)² + 1.'),
+      probe('(x − □)(x − □)(x − □)', [-1, 1, 2]), probe('x(□x + □)', [1, 7]), probe('□x − □', [3, 6]),
+      // bleiben Termfeld
+      probe('□x + □', [3, 5], 'Tippe den ganzen Term ein, z. B. 3x − 2.'), probe('□x² + □x + □', [2, -3, 1]), probe('□b(□a + □)', [2, 3, 1]), probe('□ab', [4]), probe('□x(□x + □)', [2, 1, 3]),
+      probe('□n + □', [2, -1]), probe('□x + □y', [3, 2]), probe('□x³ + □x² + □x + □', [1, 0, -2, 5]), probe('□a² + □a', [3, 2]), probe('□(□x + □)', [2, 3, 1]),
+    ];
+  });
+  const kaesten = r.slice(0, 13), terme = r.slice(13);
+  for (const x of kaesten) { assert.equal(x.term, false, x.schablone); assert.equal(x.kaesten, x.soll.length, x.schablone); assert.deepEqual(x.richtig, x.soll, x.schablone); assert.notDeepEqual(x.falsch, x.soll, x.schablone); assert.equal(x.hinweisSichtbar, false, `${x.schablone}: kein Term-Hinweis bei Kästchen`); }
+  for (const x of terme) { assert.equal(x.term, true, x.schablone); assert.deepEqual(x.richtig, x.soll, x.schablone); assert.notDeepEqual(x.falsch, x.soll, x.schablone); }
+  assert.equal(r.find((x) => x.schablone === '□x − □').richtig.join(','), '3,6', 'T:terme.bruchterme#131: 3 und 6 in Kästchen');
+});
+
+// ---------- App-21: Strich-Varianten (iPad „–4“) gehen als „-4“ an den Server ----------
+const APP21_STRICHE = ['−', '–', '—', '‐', '‑', '‒', '﹣', '－'];
+test('App-21: jede Strich-Variante vor der Zahl wird beim Senden zu „-“ (Üben, echte Eingabe); Feld zeigt weiter das Getippte', async (t) => {
+  const { page, calls } = await setup(t);
+  const gesendet = [];
+  for (const s of APP21_STRICHE) {
+    await page.goto(origin + '/#/info'); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    const feld = page.getByRole('textbox', { name: 'Antwort' }); await feld.fill(s + '4');
+    const vorher = calls.length;
+    await page.getByRole('button', { name: 'Prüfen' }).click();
+    for (let i = 0; i < 100 && !calls.slice(vorher).some((c) => c.aktion === 'schule_uebung_pruefen'); i++) await page.waitForTimeout(30);
+    gesendet.push(calls.slice(vorher).find((c) => c.aktion === 'schule_uebung_pruefen')?.daten.antwort);
+    assert.equal(await feld.inputValue(), s + '4', 'Anzeige bleibt wie getippt');
+  }
+  assert.deepEqual(gesendet, APP21_STRICHE.map(() => ({ wert: '-4' })));
+});
+
+test('App-21: lernAntwortFuerServer – Zahl, Mehrzahl, Kästchen, Term; Strich in der Mitte bleibt ungültig; Text/Auswahl unberührt', async (t) => {
+  const { page } = await setup(t); await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernAntwortFuerServer === 'function');
+  const r = await page.evaluate((striche) => ({
+    zahl: striche.map((s) => lernAntwortFuerServer({ wert: s + '4' }, 'zahl')),
+    mehr: striche.map((s) => lernAntwortFuerServer({ werte: [s + '4', '2', s + '1,5'] }, 'bedingung')),
+    luecke: striche.map((s) => lernAntwortFuerServer({ werte: [s + '3', '6'] }, 'luecken')),
+    mitte: striche.map((s) => lernAntwortFuerServer({ wert: '3' + s + '4' }, 'zahl').wert),
+    text: lernAntwortFuerServer({ wert: 'A–B' }, 'text'), auswahl: lernAntwortFuerServer({ index: 2 }, 'auswahl'), leer: lernAntwortFuerServer(null, 'zahl'),
+  }), APP21_STRICHE);
+  assert.deepEqual(r.zahl, APP21_STRICHE.map(() => ({ wert: '-4' })));
+  assert.deepEqual(r.mehr, APP21_STRICHE.map(() => ({ werte: ['-4', '2', '-1,5'] })));
+  assert.deepEqual(r.luecke, APP21_STRICHE.map(() => ({ werte: ['-3', '6'] })));
+  for (const m of r.mitte) { assert.equal(m, '3-4'); assert.ok(!/^-?\d+(,\d+)?$/.test(m), 'kein stilles Gültig: ' + m); }
+  assert.deepEqual(r.text, { wert: 'A–B' }); assert.deepEqual(r.auswahl, { index: 2 }); assert.equal(r.leer, null);
 });

@@ -1,0 +1,18 @@
+{
+ "hinweis": "Kennnummern (schule.aufgabe.id) der 13 Vorgänger, vom Projektleiter am 01.12.2026 an der echten Datenbank gelesen (je 1 Treffer, freigegeben, keine Fehlbilder). Die exakte Gleichheit von Tipp und Lösungsweg prüft der Probelauf (Kennnummer-Probe).",
+ "kennnummern": {
+  "BB4-01": 16424,
+  "BB4-02": 16442,
+  "BB4-03": 16393,
+  "BB4-04": 16388,
+  "BB4-05": 16407,
+  "BB4-06": 16403,
+  "BB4-07": 16491,
+  "BB4-08": 16437,
+  "BB4-09": 37182,
+  "BB4-10": 33829,
+  "BB4-11": 36561,
+  "BB4-12": 36185,
+  "BB4-13": 17366
+ }
+}

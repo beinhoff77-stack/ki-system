@@ -6393,7 +6393,8 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .lr-zd-lehrer .lr-zd-meldung { margin: 0; }
 .lr-zd-lehrer .lr-zd-maske { padding: 10px 8px; margin-left: -6px; margin-right: -6px; } .lr-zd-lehrer .lr-zd-maske .lr-zd-bed { gap: 4px; grid-template-columns: minmax(0, 1fr) auto 3.2em 3.6em auto auto; }
 .lr-zd-lehrer .lr-zd-maske { max-width: 680px; } /* 0.99.1: auf breiten Bildschirmen nicht über die ganze Karte strecken */
-.lr-zd-maske .lr-zd-bed { grid-template-columns: minmax(0, 14em) auto 3.4em 3.8em auto auto; justify-content: start; } /* 0.99.1: Schulart-Feld nicht über die ganze Breite */
+.lr-zd-maske .lr-zd-bed, .lr-zd-lehrer .lr-zd-maske .lr-zd-bed { grid-template-columns: minmax(0, 14em) auto 3.4em 3.8em auto auto; justify-content: start; } /* 0.99.1: Schulart-Feld nicht über die ganze Breite (1347: auch gegen die Lehrer-Regel davor) */
+.lr-zd-maske .lr-zd-bed > :first-child { width: 100%; max-width: 14em; box-sizing: border-box; }
 /* 0.99.1 / ZD-S2: neutrale Anzeige (gestartet, unbekannte Lage) */
 .lr-zd[data-lage="gestartet"], .lr-zd.lr-zd-neutral { --zd-f: #6B7280; }
 .lr-abflug-nacht .lr-zd.lr-zd-neutral { --zd-f: #A9B3C1; }

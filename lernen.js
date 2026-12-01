@@ -8197,14 +8197,18 @@ const lernZdBisher = (tb, art) => { const x = tb?.[art || 'woche'] ?? tb?.woche 
 const LERN_ZD_KEINE_LT = 'bis zum Zieldatum sind keine Lerntage eingeplant';
 const lernZdSeitStart = (z) => (z?.seit_start && Number.isFinite(Number(z.seit_start.landungen)) ? `seit Start: ${Number(z.seit_start.landungen)} gelandet` : null);
 const lernZdStempelDatum = (z) => (z.lage === 'geschafft' ? z.geschafft_am || z.zieldatum : z.prognose_datum || z.zieldatum);
+const lernZdKalender = (z) => z?.grund === 'keine_lerntage_mehr' || (!!z?.keine_lerntage_bis_ziel && !z?.prognose_datum); // leerer Kalender bis zum Ziel (kein Tempo-Problem)
+const lernZdVorbei = (z) => !!z?.zieldatum && String(z.zieldatum).slice(0, 10) < String(z.heute || lernGeraetTag()).slice(0, 10);
 const lernZdVorlesen = (z) => {
   if (lernZdNeutral(z)) return [`Ziel ${lernZdSprech(z.zieldatum)}.`, lernZdZahl(z.noetig_je_lerntag) ? `Nötig ${lernZdZahl(z.noetig_je_lerntag)} Etappen je Lerntag.` : z.keine_lerntage_bis_ziel ? 'Bis zum Zieldatum sind keine Lerntage eingeplant.' : '',
     z.seit_start ? `Seit dem Start ${Number(z.seit_start.landungen) || 0} gelandet.` : ''].filter(Boolean).join(' ');
   const [, satz] = LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose; const n = lernZdZahl(z.noetig_je_lerntag), t = lernZdTempo(z);
   if (z.lage === 'geschafft') return `Ziel geschafft am ${lernZdSprech(z.geschafft_am || z.zieldatum)}.`;
   if (z.lage === 'wird_berechnet') return `Ziel ${lernZdSprech(z.zieldatum)}. Wird berechnet.`;
-  return [`Ziel ${lernZdSprech(z.zieldatum)}.`, z.prognose_datum ? `Voraussichtlich fertig am ${lernZdSprech(z.prognose_datum)}, ${satz}.` : z.lage === 'hinterher' ? 'Hinterher, zurzeit kein Tempo.' : 'Noch keine Prognose.',
-    z.offene_etappen !== undefined && z.offene_etappen !== null ? `Noch ${z.offene_etappen} Etappen` + (n ? `, nötig ${n} je Lerntag` : '') + (t ? `, zurzeit ${t}.` : '.') : ''].filter(Boolean).join(' ');
+  // Gegenprüfung 1347: „hinterher“ ohne Prognose – Kalendergrund (keine Lerntage mehr / Zieldatum vorbei) getrennt vom fehlenden Tempo vorlesen
+  const ohneProg = z.lage !== 'hinterher' ? 'Noch keine Prognose.' : lernZdKalender(z) ? (lernZdVorbei(z) ? 'Hinterher. Das Zieldatum ist vorbei.' : 'Hinterher. Bis zum Zieldatum sind keine Lerntage mehr eingeplant.') : 'Hinterher, zurzeit kein Tempo.';
+  return [`Ziel ${lernZdSprech(z.zieldatum)}.`, z.prognose_datum ? `Voraussichtlich fertig am ${lernZdSprech(z.prognose_datum)}, ${satz}.` : ohneProg,
+    z.offene_etappen !== undefined && z.offene_etappen !== null ? `Noch ${z.offene_etappen} Etappen` + (n ? `, nötig ${n} je Lerntag` : '') + (t ? `, zurzeit ${t} je Lerntag.` : '.') : ''].filter(Boolean).join(' ');
 };
 let lernZdAufgeschoben = false; // App-24: Hintergrund-Neuladen des Überblicks, während die Ziel-Maske offen war
 const lernZdLetzt = new Map(); // je Kind das zuletzt gezeigte Stempel-Datum (Animation, wenn es sich nach einer Landung ändert)
@@ -8227,7 +8231,7 @@ function lernZdStempel(z, kindId = null) {
   const zeilen = z.lage === 'geschafft' ? [el('p', { class: 'zd-zeile' }, 'Ziel geschafft'), el('p', { class: 'zd-klein' }, `am ${lernZdLang(z.geschafft_am || z.zieldatum)}`)]
     : z.lage === 'wird_berechnet' ? [el('p', { class: 'zd-zeile' }, 'Ziel wird berechnet …'), el('p', { class: 'zd-klein' }, `Ziel ${lernZdKurz(z.zieldatum)}`)]
     : [el('p', { class: 'zd-zeile' }, ...(n ? [el('b', {}, n), ' Etappen/Lerntag'] : [ohne ? 'Noch keine Prognose' : 'Ziel'])),
-      el('p', { class: 'zd-klein' }, [`Ziel ${lernZdKurz(z.zieldatum)}`, z.grund === 'keine_lerntage_mehr' ? 'keine Lerntage mehr' : t ? `du: ${t}` : ohneTempo ? 'zurzeit kein Tempo' : null].filter(Boolean).join(' · '))];
+      el('p', { class: 'zd-klein' }, [`Ziel ${lernZdKurz(z.zieldatum)}`, lernZdKalender(z) ? 'keine Lerntage mehr' : t ? `du: ${t}` : ohneTempo ? 'zurzeit kein Tempo' : null].filter(Boolean).join(' · '))];
   return el('section', { class: 'lr-zd', role: 'img', 'aria-label': lernZdVorlesen(z), 'data-lage': z.lage || 'keine_prognose' }, stempel, el('div', { class: 'zd-text' }, ...zeilen));
 }
 function lernZdStempelNeutral(z, kindId) {
@@ -8248,8 +8252,9 @@ function lernZdEinsetzen(wurzel, d) {
   // Antippen klappt die zweite Zeile auf/zu; Zieh-/Zoom-Gesten werden nur auf der eigenen kleinen Fläche abgefangen.
   const karte = wurzel.querySelector('.rk-karte');
   if (karte) {
-    s.classList.add('lr-zd-auf-karte'); s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', 'false');
-    const umschalten = () => { const auf = !s.classList.contains('offen'); s.classList.toggle('offen', auf); s.setAttribute('aria-expanded', String(auf)); };
+    s.classList.add('lr-zd-auf-karte'); const details = !!s.querySelector('.zd-klein'); // 1347 (b): nur mit Detailzeile auf-/zuklappbar
+    if (details) { s.setAttribute('role', 'button'); s.tabIndex = 0; s.setAttribute('aria-expanded', 'false'); }
+    const umschalten = () => { if (!details) return; const auf = !s.classList.contains('offen'); s.classList.toggle('offen', auf); s.setAttribute('aria-expanded', String(auf)); };
     s.addEventListener('click', (ev) => { ev.stopPropagation(); umschalten(); });
     s.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); umschalten(); } });
     for (const art of ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'wheel', 'dblclick', 'mousedown']) s.addEventListener(art, (ev) => ev.stopPropagation(), { passive: true });

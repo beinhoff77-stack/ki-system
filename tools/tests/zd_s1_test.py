@@ -429,6 +429,52 @@ def zeitpunkt(pg):
           'Ortsdatum aus Rechenzeitpunkt und Zeitzone (UTC+14 / UTC−12), stand_heute abgeleitet, heute/spaetestes_zieldatum in Lesen und Vorschau')
 
 
+def mitternacht(pg):
+    """Gegenprüfung 1326: Transaktionsbeginn vor, wirksamer Zeitpunkt nach der lokalen Mitternacht des Kindes (Zeitzone mit Sekunden-Versatz so
+    gewählt, dass now() = 23:59:57 Ortszeit). Setzen und Vorschau nehmen EINEN Zeitpunkt: Vorabend abgewiesen, neue obere Grenze angenommen,
+    Vorschau.heute = ziel.heute = ziel.stand_tag."""
+    out = pg.sql("""do $mn$
+declare off int; tz text; d0 date; d1 date; r jsonb; v jsonb; b jsonb := '[{"schulart": "rs_by", "klasse": 7, "prozent": 100}]';
+begin
+  off := 86397 - floor(extract(epoch from (now() at time zone 'UTC')::time))::int;
+  off := ((off % 86400) + 86400) % 86400;
+  if off > 43200 then off := off - 86400; end if;
+  tz := 'ZZZ' || case when off >= 0 then '-' else '+' end || to_char(make_interval(secs => abs(off)), 'HH24:MI:SS');
+  update schule.lernender set zeitzone = tz where id = 3;
+  d0 := (now() at time zone tz)::date;
+  perform pg_sleep(4);
+  d1 := (clock_timestamp() at time zone tz)::date;
+  if d1 <> d0 + 1 then raise exception 'Testaufbau: kein Mitternachtswechsel (% / %)', d0, d1; end if;
+  begin   -- Vorabend als neues Zieldatum: abgewiesen
+    perform api.schule_ziel_setzen('leiter', jsonb_build_object('lernender_id', 3, 'zieldatum', d0, 'bedingungen', b));
+    raise exception 'Vorabend nicht abgewiesen';
+  exception when others then
+    if sqlerrm not like '%zwischen heute und 5 Jahren%' then raise; end if;
+  end;
+  r := api.schule_ziel_setzen('leiter', jsonb_build_object('lernender_id', 3, 'zieldatum', (d1 + interval '5 years')::date, 'bedingungen', b));
+  if (r->>'heute')::date <> d1 or (r->'ziel'->>'heute')::date <> d1 or (r->'ziel'->>'stand_tag')::date <> d1
+     or (r->>'spaetestes_zieldatum')::date <> (d1 + interval '5 years')::date or (r->'ziel'->>'zieldatum')::date <> (d1 + interval '5 years')::date then
+    raise exception 'Setzen: Zeitpunkte uneinheitlich: %', r; end if;
+  v := api.schule_ziel_vorschau('leiter', jsonb_build_object('lernender_id', 3, 'zieldatum', d1, 'bedingungen', b));
+  if (v->>'heute')::date <> d1 or (v->'ziel'->>'heute')::date <> d1 or (v->'ziel'->>'stand_tag')::date <> d1
+     or (v->>'spaetestes_zieldatum')::date <> (d1 + interval '5 years')::date or not (v->'ziel'->>'stand_heute')::boolean then
+    raise exception 'Vorschau: Zeitpunkte uneinheitlich: %', v; end if;
+  begin
+    perform api.schule_ziel_vorschau('leiter', jsonb_build_object('lernender_id', 3, 'zieldatum', d0, 'bedingungen', b));
+    raise exception 'Vorschau: Vorabend nicht abgewiesen';
+  exception when others then
+    if sqlerrm not like '%zwischen heute und 5 Jahren%' then raise; end if;
+  end;
+  r := api.schule_ziel_lesen('leiter', '{"lernender_id": 3}');
+  if (r->>'heute')::date <> d1 or not (r->'ziel'->>'stand_heute')::boolean then raise exception 'Lesen: %', r->>'heute'; end if;
+  update schule.lernender set zeitzone = 'Europe/Berlin' where id = 3;
+  raise notice 'MITTERNACHT ok: Transaktionsbeginn % (Ortsdatum), wirksam %', d0, d1;
+end $mn$;""")
+    assert 'MITTERNACHT ok' in out, out
+    print('Mitternacht bestanden: Beginn vor, Zeitpunkt nach lokaler Mitternacht – Vorabend abgewiesen (Setzen und Vorschau), neue obere Grenze angenommen,'
+          ' Vorschau.heute = ziel.heute = ziel.stand_tag, Lesen-Grenzen vom selben Zeitpunkt')
+
+
 def fall_a(pg):
     """Gegenprüfung 1322 (A): eine Berichtigung der Aufgabenzuordnung (aufgabe.variante_gruppe) ändert karte_sicher -> thema_stufe komplett ->
     Prozent und Erreichen. Ohne Fingerabdruck: der Abruf zeigt den gepflegten Stand (mit gerechnet_am), die nächste Pflege das neue Ergebnis."""
@@ -636,6 +682,7 @@ def teil2(probe, einsp):
         nur_lesen(pg)
         parallel(pg)
         zeitpunkt(pg)
+        mitternacht(pg)
         fall_a(pg)
         berichtigung(pg)
         laufzeit(pg)

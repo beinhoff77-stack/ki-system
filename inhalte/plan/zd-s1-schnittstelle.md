@@ -1,6 +1,6 @@
 # ZD-S1 „Zieldatum je Kind“ – Schnittstelle für die App
 
-Stand 01.12.2026, Fassung 5 (nach Gegenprüfung Werkstatt 1324; davor 1322, 1319) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
+Stand 01.12.2026, Fassung 6 (nach Gegenprüfung Werkstatt 1326; davor 1324, 1322, 1319) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
 Pakete: `tools/tests/aus/zd_s1_probe.sql`, `tools/tests/aus/zd_s1_einspielen.sql` (= Migration), `zd_s1_md5_lesen.sql` (nur SELECT).
 Erzeuger: `tools/tests/zd_s1_einspielen.py` · Test: `tools/tests/zd_s1_test.py`.
 Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `schuljahr_stand` und `schuljahr_fluege_alle`, sonst Abbruch).
@@ -11,6 +11,17 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 - Über der Landkarte und in der Lehrer-Übersicht steht ein voraussichtliches Fertig-Datum mit Lage. Es rechnet sich nach jeder Landung neu.
 - Nichts ist fest verdrahtet: keine Daten, Klassen oder Kinder im Code. Die App rechnet nichts selbst.
 
+## 0d. Änderungen gegenüber Fassung 5 (für den App-Helfer)
+
+- **Ein fachlicher Zeitpunkt je Vorgang:**
+  - Setzen: nach der Sperre.
+  - Vorschau und Lesen: beim Aufruf.
+  - Daraus kommen, in der Zeitzone des Kindes: die Prüfung des Zieldatums, die zurückgegebenen Grenzen `heute`/`spaetestes_zieldatum` sowie `ziel.heute` und `ziel.stand_tag`. Beim Setzen gehören dazu auch die erste Rechnung, `am`, `geaendert_am` und `abgeloest_am`.
+  - Vorher konnten Prüfung (Transaktionsbeginn) und Rechnung um Mitternacht verschiedene Ortstage haben.
+- **Neu:** Die Antwort von `schule_ziel_setzen` enthält ebenfalls `heute` und `spaetestes_zieldatum`, aus demselben Zeitpunkt wie die Prüfung.
+- **`stand_heute`** wird in Pflege, Vorschau und Abruf nach derselben Regel gebildet: `stand_tag` = Ortsdatum beim Ausliefern der Antwort. Die Vorschau setzt es nicht mehr fest auf true.
+- Feldnamen sonst unverändert.
+
 ## 0c. Änderungen gegenüber Fassung 4 (für den App-Helfer)
 
 **Neue Felder**
@@ -19,7 +30,8 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 
 **Geänderte Bedeutung**
 - `gerechnet_am` ist jetzt der Zeitpunkt der Rechnung **nach** Erwerb der Sperre, nicht mehr der Transaktionsbeginn.
-  - Damit ist er eindeutig und steigt in der Reihenfolge der Pflegen.
+  - Damit ist die frühere Vertauschung behoben: Eine ältere Transaktion, die nach einer jüngeren pflegt, legt nicht mehr mit früherem Zeitpunkt ab.
+  - Die Systemuhr ist kein garantierter Versionszähler. Welches Ergebnis zuletzt abgelegt wurde, entscheidet die Sperre, nicht der Zeitstempel.
   - `stand_tag` und `heute` im Ergebnis sowie alle Datumsrechnungen folgen aus diesem Zeitpunkt in der Zeitzone des Kindes.
 - `stand_heute` wird abgeleitet (`stand_tag` = Ortsdatum jetzt), auch in der Antwort der Pflege. Es sagt nur etwas über den Kalendertag, nicht darüber, ob seit der Rechnung etwas geändert wurde.
 

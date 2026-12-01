@@ -219,6 +219,9 @@ NICHT_BB = [  # Befunde aus BB5/BB6, die keine Erklärung löst
 KLASSE_ZUSATZ = {'gleichungen.ungleichungen': 8}     # Entscheidung Projektleiter (zweite Fassung): gehört zu Kind 2, obwohl nicht in den Lesungen
 
 
+# Reihenfolge der Etappen im EE1-Einspiel-Paket (zweite Fassung, md5 einspielen f285b3d9…); bestimmt EE1-01 … EE1-33
+RANG_EE1 = [('messen.koerper_berechnung', 'oberflaeche'), ('groessen.einheiten', 'masse'), ('stochastik.kombinatorik', 'baumdiagramm'), ('stochastik.kombinatorik', 'grenzen'), ('messen.koerper_berechnung', 'zusammengesetzt'), ('stochastik.kombinatorik', 'systematisch'), ('gleichungen.einfach', 'probe'), ('groessen.einheiten', 'massstab'), ('messen.flaechen', 'einheiten'), ('stochastik.kombinatorik', 'bedingungen'), ('messen.kreisberechnung', 'zusammengesetzt'), ('messen.prisma_zylinder', 'prisma_volumen'), ('messen.koerper_darstellung', 'netz'), ('funktionen.gebrochen', 'parameter'), ('gleichungen.formeln', 'ein_schritt'), ('messen.kreisberechnung', 'sektor'), ('gleichungen.formeln', 'geometrie'), ('funktionen.gebrochen', 'achsenpunkte'), ('stochastik.grundbegriffe', 'begriffe'), ('funktionen.gebrochen', 'asymptoten'), ('messen.kreisberechnung', 'flaeche'), ('funktionen.gebrochen', 'beurteilen'), ('gleichungen.lgs2', 'grafisch'), ('groessen.indirekt', 'graph'), ('groessen.indirekt', 'produkt'), ('groessen.indirekt', 'unterscheiden'), ('messen.prisma_zylinder', 'cavalieri'), ('gleichungen.ungleichungen', 'umdrehen'), ('funktionen.trig', 'bogenmass'), ('raum.pyramide_kegel_kugel', 'kugel'), ('raum.pyramide_kegel_kugel', 'kegel_mantel'), ('trigo.rechtwinklig', 'seite'), ('zahlen.schranken', 'produkt')]
+
 def lesen(p):
     return json.loads(Path(p).read_text(encoding='utf-8'))
 
@@ -316,6 +319,10 @@ def bauen():
     fehlen = sorted(set(sel) - set(gesehen))
     if fehlen: fehler.append(f'Auswahl ohne Zuordnung: {fehlen}')
     out.sort(key=lambda x: (x['rang_gruppe'], -x['aufgaben_betroffen'], -x['im_bestand']['aufgaben'], x['thema'], x['etappe']))
+    # Rang (= Nummer EE1-NN im Einspiel-Paket) ist seit dem Paket fest: im_bestand ändert sich mit dem Register (z. B. nach BB6), die Nummern nicht
+    # (Gegenprüfung 1314). Etappen außerhalb der festen Liste kämen danach.
+    fest = {e: i for i, e in enumerate(RANG_EE1)}
+    out.sort(key=lambda x: (fest.get((x['thema'], x['etappe']), len(fest)), x['rang_gruppe']))
     for i, x in enumerate(out, 1): x['rang'] = i
     nicht = [{'schluessel': k, 'thema': sel[k][0], 'etappe': sel[k][2]['etappe'], 'klasse': sel[k][1], 'pool': sel[k][2]['pool'],
               'kategorie': sel[k][2]['kategorie'], 'aufgaben': 1 + len(sel[k][2]['geschwister']), 'grund': g} for k, g in NICHT.items()]

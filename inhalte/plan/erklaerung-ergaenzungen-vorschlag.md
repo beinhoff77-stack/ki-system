@@ -2,7 +2,7 @@
 
 VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer entscheidet je Wortlaut. Maschinenlesbar: `erklaerung-ergaenzungen-vorschlag.json` (erzeugt von `tools/erklaerung_vorschlag.py`). Einspiel-Paket (Datenbank, schule.einheit.inhalt): `tools/tests/aus/erklaerung_ee1_{probe,einspielen}.sql` aus `tools/erklaerung_sql.py`; danach dieselben Ergänzungen in die Themen-Dateien (`python3 -I tools/erklaerung_sql.py --themen`).
 
-**Zahlen:** 33 Etappen. Auswahl der Lesung: 100 Vorlagen (132 Aufgaben). Damit erledigt: 40 Vorlagen (58 Aufgaben); teilweise (Rest einzeln): 9 (20 Aufgaben); einzeln bzw. über die Erklärung nicht lösbar: 51 Vorlagen. Im Bestand stützen die Ergänzungen zusätzlich 216 freigegebene Aufgaben, die das Wort/Zeichen enthalten.
+**Zahlen:** 33 Etappen. Auswahl der Lesung: 100 Vorlagen (132 Aufgaben). Damit erledigt: 40 Vorlagen (58 Aufgaben); teilweise (Rest einzeln): 9 (20 Aufgaben); einzeln bzw. über die Erklärung nicht lösbar: 51 Vorlagen. Im Bestand stützen die Ergänzungen zusätzlich 224 freigegebene Aufgaben, die das Wort/Zeichen enthalten.
 
 | Rang | Gruppe | Etappe | fehlt | neuer Wortlaut | erledigt (Aufgaben) | teilweise | im Bestand |
 |---|---|---|---|---|---|---|---|
@@ -35,10 +35,10 @@ VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer e
 | 27 | 2 Kind 2 (Klasse 8) | messen.prisma_zylinder / cavalieri | Zeichen h_D | Wörterbuch: „h_D“ – die Höhe im Dreieck (D wie Dreieck), nicht die Körperhöhe h | T:messen.prisma_zylinder#272 (1) | – | 1 |
 | 28 | 2 Kind 2 (Klasse 8) | gleichungen.ungleichungen / umdrehen | Richtung > → < (die Karte nennt nur „aus < wird >, aus ≤ wird ≥“; BB4) | Wörterbuch: „Zeichen umdrehen“ – aus < wird >, aus > wird <, aus ≤ wird ≥, aus ≥ wird ≤ (ersetzt den Eintrag) | – (0) | – | 44 |
 | 29 | 3 übrige Themen | funktionen.trig / bogenmass | Umrechnung Bogenmaß → Grad (die Karte zeigt nur Grad → Bogenmaß) | Regel, Satz dazu: „Zurück geht es umgekehrt: Grad = Bogenmaß · 180° : π.“ | – (0) | – | 22 |
-| 30 | 3 übrige Themen | raum.pyramide_kegel_kugel / kugel | womit gerechnet wird (π-Taste oder 3,14); in den BB6-Aufgaben steht es jetzt im Text | Wörterbuch: „π“ – die Kreiszahl. Rechne mit der π-Taste oder mit 3,14. | – (0) | – | 19 |
+| 30 | 3 übrige Themen | raum.pyramide_kegel_kugel / kugel | womit gerechnet wird (π-Taste oder 3,14); in den BB6-Aufgaben steht es jetzt im Text | Wörterbuch: „π“ – die Kreiszahl. Rechne mit der π-Taste oder mit 3,14. | – (0) | – | 29 |
 | 31 | 3 übrige Themen | raum.pyramide_kegel_kugel / kegel_mantel | Oberflächenformel des Kegels (steht nur im Merke) | Regel, Satz dazu: „Oberfläche: O = π · r² + π · r · s, also Boden plus Mantel.“ | – (0) | – | 9 |
 | 32 | 3 übrige Themen | trigo.rechtwinklig / seite | Hypotenuse gesucht (die Karte übt nur „Kathete gesucht“) | Schritt dazu: „Ist die Hypotenuse gesucht, teilst du: c = a : sin α.“ | – (0) | – | 9 |
-| 33 | 3 übrige Themen | zahlen.schranken / produkt | kleinster Quotient (die Karte nennt nur den größten) | Regel, Satz dazu: „Kleinster Quotient: untere : obere.“ | – (0) | – | 3 |
+| 33 | 3 übrige Themen | zahlen.schranken / produkt | kleinster Quotient (die Karte nennt nur den größten) | Regel, Satz dazu: „Kleinster Quotient: untere : obere.“ | – (0) | – | 1 |
 
 ## Über die Erklärung nicht lösbar
 

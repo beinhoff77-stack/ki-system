@@ -231,13 +231,18 @@ PAARE += [
                'Text: „so, dass die Leiter sicher reicht“ (bisher nur im Tipp); Toleranz gestrichen.', richtung='auf'),
 ] + [
     grenz_paar('zahlen.schranken', i,
-               _A('zahlen.schranken', i)['f']['text'].replace('(auf zwei Nachkommastellen)',
-                                                              'Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.'),
-               [f'{a}/{l}'], 2, fb,
+               _A('zahlen.schranken', i)['f']['text'].replace('Wie breit ist es mindestens? (auf zwei Nachkommastellen)',
+                                                              'Was ist die größte Breite mit zwei Nachkommastellen, die du als Untergrenze garantieren kannst?'),
+               [f'{a}/{l}'], 2, [(round(math.floor(round(a / l * 100, 9)) / 100 - 0.01, 2), 'zu vorsichtig – auch eine Untergrenze, aber nicht die größte')] + fb,
                'Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten. Blindlösung: die Rundungsrichtung war '
                'nicht erkennbar (wer bei „mindestens“ aufrundet, liegt über der Schranke).',
                'Text: „Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.“ (Richtung begründbar: abrunden); '
-               'Toleranz gestrichen; Fehlbild „aufgerundet“.', richtung='ab')
+               'Toleranz gestrichen; Fehlbild „aufgerundet“. Gegenprüfung 1314: „eine Breite …, die das Rechteck sicher mindestens hat“ ließ auch '
+               'kleinere Untergrenzen zu – jetzt die GRÖSSTE garantierte Untergrenze; Fehlbild „zu vorsichtig“.', richtung='ab',
+               w=(f'Breite = Fläche : Länge. Die Fläche ist mindestens {komma(a, 1)} cm². Die Länge ist kleiner als {komma(l, 1)} cm ({komma(l, 1)} cm würde '
+                  f'schon aufgerundet) – diese Grenze wird nicht erreicht. Also ist die Breite immer größer als {komma(a, 1)} : {komma(l, 1)} = '
+                  f'{komma(math.floor(a / l * 1000) / 1000, 3)}… cm. Die größte Zahl mit zwei Nachkommastellen, die darunter bleibt, ist '
+                  f'{komma(math.floor(round(a / l * 100, 9)) / 100, 2)} cm.'))
     for i, a, l, fb in ((114, 76.5, 9.5, [(8.06, 'aufgerundet – über der kleinsten möglichen Breite 8,052…'), (8.56, 'mit den gerundeten Werten 77 : 9 gerechnet'),
                                           (9.12, 'größte Fläche durch kleinste Länge: 77,5 : 8,5')]),
                         (126, 80.5, 6.5, [(12.39, 'aufgerundet – über der kleinsten möglichen Breite 12,384…'), (13.5, 'mit den gerundeten Werten 81 : 6 gerechnet'),

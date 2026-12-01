@@ -39,6 +39,12 @@ TYP_STUFE = {1: ('direkt', 'erkennen'), 2: ('mehrschritt', 'einkleidung', 'umkeh
 GRUPPEN = '123456'
 
 
+
+def aufgabenquelle(f):
+    """Datei mit echten Aufgaben (Themen, Runden, vtest …), nicht der Vorschlag/Bericht eines Berichtigungs- oder Testaufgaben-Pakets."""
+    teile = f.relative_to(WURZEL / 'inhalte').parts
+    return not (len(teile) > 2 and teile[0] == 'mathe-profi' and re.fullmatch(r'bestand-berichtigung-\d+|testaufgaben-\d+', teile[1]))
+
 def lesen(p):
     return json.loads(Path(p).read_text(encoding='utf-8'))
 
@@ -150,6 +156,9 @@ def pruefen(vs):
     NR = modul('bb4_nachrechnen', HIER / 'nachrechnen.py')
     texte = [f.read_text(encoding='utf-8') for f in sorted((WURZEL / 'inhalte').rglob('*.json')) if HIER not in f.parents]
     alles = '\n'.join(texte)
+    # „alter Text genau einmal“ zählt nur in Aufgabenquellen (Themen-, Runden-, vtest-Dateien …), nicht in Vorschlags-/Berichtsdateien anderer Pakete
+    # (z. B. inhalte/mathe-profi/testaufgaben-1/vorschlag.json dokumentiert den Vorgängertext von BB4-03; Gegenprüfung 1312)
+    quellen = '\n'.join(f.read_text(encoding='utf-8') for f in sorted((WURZEL / 'inhalte').rglob('*.json')) if HIER not in f.parents and aufgabenquelle(f))
     for v in vs['aufgaben']:
         k, a, er = v['kennung'], v['aufgabe'], v['ersetzt']
         alt = lesen(WURZEL / er['datei'])['aufgaben'][er['index_in_datei']]
@@ -182,7 +191,7 @@ def pruefen(vs):
         gut, weg = R.fehlbilder(v, row)
         if weg or len(gut) != len(v['fehlbilder']): F(f'{k}: Fehlbilder nicht übernehmbar: {dict(weg)}')
         alt_t = json.dumps(er['alter_fragetext'], ensure_ascii=False)
-        if alles.count(alt_t) != 1: F(f'{k}: alter Text {alles.count(alt_t)}× im Bestand (erwartet 1)')
+        if quellen.count(alt_t) != 1: F(f'{k}: alter Text {quellen.count(alt_t)}× in den Aufgabenquellen (erwartet 1)')
         if a['f']['text'] != er['alter_fragetext']:
             if alles.count(json.dumps(a['f']['text'], ensure_ascii=False)): F(f'{k}: neuer Text steht schon im Bestand')
         elif alles.count(json.dumps(a['a'], ensure_ascii=False)): F(f'{k}: Text gleich und neue Optionen stehen schon im Bestand')
@@ -196,7 +205,7 @@ def pruefen(vs):
     for v in vs['nur_sperren']:
         k, er = v['kennung'], v['ersetzt']
         alt_t = json.dumps(er['alte_frage_json']['text'], ensure_ascii=False)
-        if alles.count(alt_t) != 1: F(f'{k}: alter Text {alles.count(alt_t)}× im Bestand (erwartet 1)')
+        if quellen.count(alt_t) != 1: F(f'{k}: alter Text {quellen.count(alt_t)}× in den Aufgabenquellen (erwartet 1)')
         vr = v['vorrat']
         if vr['karte_vorher'] != vr['karte_nachher'] or vr['uebung_nachher'] < 6: F(f'{k}: Vorrat trägt das Sperren nicht: {vr}')
     for m in NR.pruefen(vs):

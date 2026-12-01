@@ -4,7 +4,8 @@ Erzeugt ein SQL, das die Funktionen aus der Migration BD-S1 NUR in pg_temp anleg
 dieselben Antworten bewertet und je Aufgabe eine Prüfsumme liefert. Dieselben Prüfsummen rechnet dieses Skript mit
 tools/bedingung.py. Stimmen alle Zeilen überein, liefern beide Fassungen für alle Fälle dasselbe.
 
-Aufruf:  python3 -I tools/tests/bedingung_sql_test.py sql  [alles]  > lauf.sql     (SQL für die Datenbank)
+Aufruf:  python3 -I tools/tests/bedingung_sql_test.py                              (Selbsttest: Referenz, und mit lokalem Postgres der Vergleich)
+         python3 -I tools/tests/bedingung_sql_test.py sql  [alles]  > lauf.sql     (SQL für die Datenbank)
          python3 -I tools/tests/bedingung_sql_test.py soll [alles]                 (Soll-Zeilen der Referenz)
 Zeilen:  aufgabe <id> <Anzahl> <Prüfsumme>   Bewertung aller Fälle der Aufgabe und von N Antworten aus einem festen Vorrat
          form <Anzahl> <Prüfsumme>            Urteil „zulässig oder nicht“ für alle Aufgaben und alle unzulässigen Fälle
@@ -160,5 +161,37 @@ zeilen as (
 select string_agg(z, E'\\n' order by o) as ergebnis from zeilen;""")
 
 
+def selbsttest():
+    """Ohne Argument: Soll der Referenz bilden und – wenn ein lokales Postgres da ist – das SQL in einer leeren Wegwerf-Datenbank laufen lassen und
+    Zeile für Zeile vergleichen (Zeile „zeit“ ausgenommen). Ohne Postgres: klar übersprungen (Rückgabe 0)."""
+    import contextlib
+    import io
+    def lauf(*args):
+        alt, sys.argv = sys.argv, [sys.argv[0], *args]
+        try:
+            puffer = io.StringIO()
+            with contextlib.redirect_stdout(puffer): main()
+            return puffer.getvalue()
+        finally:
+            sys.argv = alt
+    soll = [z for z in lauf('soll').splitlines() if z.strip()]
+    print(f'Referenz: {len(soll)} Soll-Zeilen (Auswahl)')
+    sys.path.insert(0, str(HIER))
+    import regelbezug_sql_test as T
+    b = T.pg_bin()
+    if not b:
+        print('Datenbank-Vergleich übersprungen (kein lokales Postgres) – Aufruf mit „sql“ für die echte Datenbank'); print('OK'); return
+    pg = T.PG(b)
+    try:
+        ist = pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + lauf('sql')).strip().splitlines()
+    finally:
+        pg.ende()
+    ist = [z for z in ist if z.strip() and not z.startswith('zeit ')]
+    assert ist == soll, ('Abweichung Datenbank-Fassung / Referenz', [x for x in zip(ist, soll) if x[0] != x[1]][:5], len(ist), len(soll))
+    print(f'Datenbank-Fassung (pg_temp, lokales Postgres) = Referenz: {len(ist)} Zeilen gleich')
+    print('OK')
+
+
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) < 2: selbsttest()
+    else: main()

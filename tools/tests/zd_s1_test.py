@@ -208,7 +208,7 @@ def nachrechnen(pg, l):
 
 
 def pruefen_gegen(pg, l):
-    z = j(pg, f"select schule.ziel_abruf({l});")
+    z = j(pg, f"select schule.ziel_pflegen({l});")                     # frisch rechnen (der Abruf liefert nur den gepflegten Stand)
     n = nachrechnen(pg, l)
     assert z['offene_etappen'] == n['offen'], (l, z['offene_etappen'], n['offen'])
     for a, b in zip(z['bedingungen'], n['bed']):
@@ -252,18 +252,18 @@ def regeln(pg):
     for l in (1, 2, 3, 4, 6):
         z = pruefen_gegen(pg, l)
         lagen[l] = (z['lage'], z['offene_etappen'], z['prognose_datum'], z['noetig_je_lerntag'], z['tempo'])
-    z4 = j(pg, 'select schule.ziel_abruf(4)')
+    z4 = j(pg, 'select schule.ziel_pflegen(4)')
     assert z4['lage'] == 'hinterher' and z4['grund'] == 'keine_lerntage_mehr' and z4['prognose_datum'] is None
     assert all(z4['prognosen'][a]['grund'] == 'keine_lerntage_mehr' and z4['prognosen'][a]['prognose_datum'] is None for a in ('lerntag', 'woche'))
-    assert j(pg, 'select schule.ziel_abruf(4)')['noetig_je_lerntag'] is None
+    assert j(pg, 'select schule.ziel_pflegen(4)')['noetig_je_lerntag'] is None
     # Kind 6: schon gelernt, aber zu wenige Lerntage -> hinterher ohne Prognose-Datum (Entscheidung 4)
-    assert lagen[6][0] == 'hinterher' and j(pg, 'select schule.ziel_abruf(6)')['grund'] == 'zu_wenig_lerntage' and lagen[6][2] is None
+    assert lagen[6][0] == 'hinterher' and j(pg, 'select schule.ziel_pflegen(6)')['grund'] == 'zu_wenig_lerntage' and lagen[6][2] is None
     # ganz neues Kind ohne Lerntag: keine Prognose
     pg.sql("insert into schule.lernender (id, schulart, klasse) values (7, 'rs_by', 6);")
     setzen(pg, 'leiter', {'lernender_id': 7, 'zieldatum': (h + dt.timedelta(90)).isoformat(), 'bedingungen': [{'schulart': 'rs_by', 'klasse': 6, 'prozent': 100}]})
     z7 = pruefen_gegen(pg, 7)
     assert z7['lage'] == 'keine_prognose' and z7['grund'] == 'noch_kein_lerntag' and z7['tempo_art'] == 'woche' and z7['wieder_offen'] == 0
-    z1 = j(pg, 'select schule.ziel_abruf(1)')
+    z1 = j(pg, 'select schule.ziel_pflegen(1)')
     assert z1['status'] == 'aktiv' and z1['offene_etappen_teile']['voll'] + z1['offene_etappen_teile']['teilweise'] == z1['offene_etappen']
     # Bedingung erfüllt -> geschafft; Ziel ohne Pflicht-Etappen (Klasse ohne Flüge) gilt als erfüllt
     setzen(pg, 'leiter', {'lernender_id': 5, 'titel': 'Klasse 5 anfangen', 'zieldatum': (h + dt.timedelta(10)).isoformat(), 'bedingungen': [{'schulart': 'gym_by', 'klasse': 5, 'prozent': 1}]})
@@ -274,7 +274,7 @@ def regeln(pg):
         assert text(pg, "select status, erreicht_am from schule.ziel where lernender_id = 5 and status <> 'abgeloest';") == f'erreicht|{h}'
         # erreicht bleibt „geschafft“, auch wenn danach Etappen wieder offen sind; Ändern geht nicht mehr, nur ein neues Ziel
         pg.sql("update schule.karte_stand set sitzt = false where lernender_id = 5;")
-        z5b = j(pg, 'select schule.ziel_abruf(5)')
+        z5b = j(pg, 'select schule.ziel_pflegen(5)')
         assert z5b['lage'] == 'geschafft' and z5b['geschafft_am'] == h.isoformat() and z5b['offene_etappen'] > 0 and z5b['prognose_datum'] is None
         assert all(z5b['prognosen'][a]['prognose_datum'] is None for a in ('lerntag', 'woche')) and z5b['noetig_je_lerntag'] is None
         assert z5b['wieder_offen'] == z5b['offene_etappen'] > 0                                       # Lehrer-Feld: wieder offen
@@ -293,20 +293,20 @@ def regeln(pg):
         assert r['abgeloest'] is None and r['ziel']['status'] == 'aktiv' and r['ziel']['titel'] == 'Nächstes Ziel'
         assert text(pg, f"select status, erreicht_am from schule.ziel where id = {z5['ziel_id']};") == f'abgeloest|{h}'
     # Lage-Schwelle: Zieldatum = Prognose ± 5 -> im_plan; ± 6 -> schneller/hinterher (Standard 5)
-    p = j(pg, 'select schule.ziel_abruf(1)')['prognosen']['lerntag']['prognose_datum']
+    p = j(pg, 'select schule.ziel_pflegen(1)')['prognosen']['lerntag']['prognose_datum']
     if p:
         pd = dt.date.fromisoformat(p)
         for verschub, erwartet in ((0, 'im_plan'), (5, 'im_plan'), (-5, 'im_plan'), (6, 'schneller'), (-6, 'hinterher')):
             if pd + dt.timedelta(verschub) < h: continue
             setzen(pg, 'leiter', {'lernender_id': 1, 'ziel_id': z1['ziel_id'], 'zieldatum': (pd + dt.timedelta(verschub)).isoformat()})
-            z = j(pg, 'select schule.ziel_abruf(1)')
+            z = j(pg, 'select schule.ziel_pflegen(1)')
             if float(z['verbleibende_lerntage']) > 0:
                 assert z['lage'] == erwartet, (verschub, z['lage'], z['tage_abstand'])
     # Pause wirkt: neue Pause in der Prognose-Zeit verschiebt die Prognose (lerntag) nach hinten
-    vor = j(pg, 'select schule.ziel_abruf(2)')['prognosen']['lerntag']['prognose_datum']
+    vor = j(pg, 'select schule.ziel_pflegen(2)')['prognosen']['lerntag']['prognose_datum']
     if vor:
         pg.sql(f"insert into schule.pause (lernender_id, von, bis) values (2, '{h}', '{dt.date.fromisoformat(vor)}');")
-        nach = j(pg, 'select schule.ziel_abruf(2)')['prognosen']['lerntag']['prognose_datum']
+        nach = j(pg, 'select schule.ziel_pflegen(2)')['prognosen']['lerntag']['prognose_datum']
         assert nach is None or nach > vor, (vor, nach)
         pruefen_gegen(pg, 2)
     print('Regeln bestanden (unabhängig nachgerechnet):', {l: v[:2] for l, v in lagen.items()})
@@ -349,7 +349,7 @@ def rechte(pg):
     v = j(pg, "select api.schule_ziel_vorschau('leiter', " + E.sq(json.dumps(neu)) + "::jsonb);")['ziel']
     assert text(pg, "select count(*), coalesce(max(xmin::text), '') from schule.ziel; ") + text(pg, "select md5(string_agg(c::text, ';' order by c.lernender_id)) from schule.ziel_cache c;") == vor
     gespeichert = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps(neu)) + "::jsonb);")['ziel']
-    ohne = lambda x: {k: w for k, w in x.items() if k not in ('berechnet_am', 'ziel_id', 'erreicht_gesichert')}  # noqa: E731
+    ohne = lambda x: {k: w for k, w in x.items() if k not in ('gerechnet_am', 'ziel_id', 'erreicht_gesichert')}  # noqa: E731
     assert ohne(v) == ohne(gespeichert), [k for k in v if v.get(k) != gespeichert.get(k)]
     assert v['noetig_je_lerntag'] is None or float(v['noetig_je_lerntag']) > 0
     aend = {'lernender_id': 3, 'ziel_id': gespeichert['ziel_id'], 'zieldatum': (h + dt.timedelta(20)).isoformat()}
@@ -384,49 +384,55 @@ def rechte(pg):
     print('Rechte und Eingaben bestanden: Vorschau = Speichern (neu, Änderung, schon erfüllt), erreichtes Ziel auch in der Vorschau nicht änderbar, nur Pausen -> keine_lerntage_mehr, Übersicht Kind-Sicht, Pflegen nur für sich; Kind kann nicht schreiben/lesen/ablösen/Vorschau, 17 fehlerhafte Eingaben abgewiesen, ein aktuelles Ziel je Kind (Index), Verlauf, Konto nur eingestellte Prognose, Übersicht beide, Ablösen')
 
 
-def fingerabdruck(pg):
-    """Punkt 2: jede rechenrelevante Änderung ändert den Fingerabdruck (auch Tausch, Quellenwechsel, block_thema, Lerntag-Tausch)."""
-    fa = lambda: text(pg, 'select schule.ziel_fingerabdruck(1);')  # noqa: E731
-    faelle = [
-        ('Zuordnungen tauschen', "with a as (select thema_id t, eintrag_id e from schule.zuordnung order by thema_id, eintrag_id limit 2) "
-         "update schule.zuordnung z set eintrag_id = case when z.eintrag_id = (select min(e) from a) then (select max(e) from a) else (select min(e) from a) end "
-         "where (z.thema_id, z.eintrag_id) in (select t, e from a);"),
-        ('Quelle eines Eintrags', "update schule.eintrag set quelle_id = quelle_id where id = (select min(id) from schule.eintrag);"),
-        ('block_thema neu', "insert into schule.block_thema values (1, 2) on conflict do nothing;"),
-        ('Lerntag getauscht (Anzahl und letzter Tag gleich)', "update schule.lerntag set datum = datum - 100 where lernender_id = 1 and datum = (select min(datum) from schule.lerntag where lernender_id = 1);"),
-        ('Einheit geändert (ohne neue Version)', "update schule.einheit set inhalt = inhalt where id = (select min(id) from schule.einheit);"),
-        ('Thema geändert', "update schule.thema set zusatz = zusatz where id = 3;"),
-        ('Quelle geändert', "update schule.quelle set aktiv = aktiv where id = 1;"),
-        ('Karte wdh_stufe', "update schule.karte_stand set wdh_stufe = wdh_stufe + 1 where (lernender_id, einheit_id, lernziel) in (select lernender_id, einheit_id, lernziel from schule.karte_stand where lernender_id = 1 and sitzt limit 1);"),
-        ('Testsitzung', "insert into schule.testsitzung (lernender_id, einheit_id, status, art) values (1, 1, 'laeuft', 'blocktest');"),
-        ('Pause', "insert into schule.pause (lernender_id, von, bis) values (1, current_date + 400, current_date + 401);"),
-    ]
-    for name, sql in faelle:
-        a = fa(); pg.sql(sql); b = fa()
-        assert a != b, name
-    a = fa()
-    pg.sql("update schule.karte_stand set richtig = richtig + 1, zuletzt = now() where lernender_id = 1;")   # Antwort ohne Wirkung auf die Rechnung
-    assert fa() == a, 'eine Antwort ohne Landung macht den Cache nicht ungültig'
-    ms = messen(pg, "to_jsonb(schule.ziel_fingerabdruck(1))")
-    print(f'Fingerabdruck bestanden: {len(faelle)} Änderungsarten erkannt, Antwort ohne Landung nicht; Laufzeit {ms} ms')
-    return ms
+def fall_a(pg):
+    """Gegenprüfung 1322 (A): eine Berichtigung der Aufgabenzuordnung (aufgabe.variante_gruppe) ändert karte_sicher -> thema_stufe komplett ->
+    Prozent und Erreichen. Ohne Fingerabdruck: der Abruf zeigt den gepflegten Stand (mit gerechnet_am), die nächste Pflege das neue Ergebnis."""
+    h = dt.date.fromisoformat(text(pg, 'select schule.kind_heute(1);'))
+    t, e = 12, 12                                                    # Thema 12: Gym Kl. 5, 8 Etappen, Pflichtliste = erste 7 (Nachbau)
+    lz = json.loads(text(pg, f"select jsonb_agg(x->>'lernziel') from schule.einheit, jsonb_array_elements(inhalt->'etappen') x where id = {e};"))
+    pfl = lz[:-1]
+    assert text(pg, f"select (schule.thema_jahrgang({t})->>'gym_by')::int;") == '5' and len(lz) == 8
+    pg.sql("insert into schule.lernender (id, schulart, klasse) values (9, 'gym_by', 5);")
+    pg.sql("".join(f"insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, misch_ok_am) values (9, {e}, '{x}', true, now() - interval '10 days', 4, now());\n" for x in pfl))
+    pg.sql("insert into schule.testsitzung (id, lernender_id, einheit_id, status, art, ergebnis, abgeschlossen_am) values (900, 9, 12, 'abgeschlossen', 'nachtest', 'bestanden', now() - interval '1 day');")
+    pg.sql("".join(f"insert into schule.aufgabe (id, einheit_id, variante_gruppe) values ({900 + i}, {e}, '{x if i else 'falsch_zugeordnet'}');\n"
+                   f"insert into schule.versuch (lernender_id, aufgabe_id, testsitzung_id, richtig, am) values (9, {900 + i}, 900, true, now() - interval '1 day');\n" for i, x in enumerate(pfl)))
+    ges = j(pg, "select schule.schuljahr_stand(9);")['schularten']['gym_by']['klassen']
+    E_ = next(k for k in ges if k['klasse'] == 5)['etappen']['gesamt']
+    soll = 800 // E_
+    assert soll * E_ > 700 and soll >= 1, (E_, soll)                 # genau 8 gelandete Etappen erfüllen die Bedingung
+    setzen(pg, 'leiter', {'lernender_id': 9, 'zieldatum': (h + dt.timedelta(30)).isoformat(), 'bedingungen': [{'schulart': 'gym_by', 'klasse': 5, 'prozent': soll}]})
+    z0 = j(pg, 'select schule.ziel_abruf(9);')
+    assert z0['status'] == 'aktiv' and z0['bedingungen'][0]['etappen_gelandet'] == 7 and z0['offene_etappen'] == 1, z0['bedingungen']
+    pg.sql(f"update schule.aufgabe set variante_gruppe = '{pfl[0]}' where id = 900;")      # Berichtigung der Aufgabenzuordnung
+    z1 = j(pg, 'select schule.ziel_abruf(9);')
+    assert z1 == z0 and z1['gerechnet_am'] == z0['gerechnet_am'], 'Abruf zeigt den gepflegten Stand, ausgewiesen mit gerechnet_am'
+    z2 = j(pg, "select api.schule_ziel_pflegen('kind:9', '{\"lernender_id\": 9}');")['ziel']
+    assert z2['status'] == 'erreicht' and z2['lage'] == 'geschafft' and z2['erreicht_gesichert'] and z2['bedingungen'][0]['etappen_gelandet'] == 8
+    assert j(pg, 'select schule.ziel_abruf(9);')['status'] == 'erreicht' and j(pg, 'select schule.ziel_abruf(9);')['gerechnet_am'] > z0['gerechnet_am']
+    print(f'Fall A bestanden: Berichtigung aufgabe.variante_gruppe -> karte_sicher -> komplett -> 8/8 Etappen -> Ziel erreicht (beim nächsten Pflegen; Abruf bis dahin „Stand von gerechnet_am“)')
 
 
 def nur_lesen(pg):
-    """Punkt 4: Konto/Übersicht in einer schreibgeschützten Transaktion – kein Schreibversuch, Ergebnis in sich stimmig."""
+    """Konto/Übersicht in einer schreibgeschützten Transaktion – kein Schreibversuch, kein Rechnen, Ergebnis in sich stimmig."""
     h = dt.date.fromisoformat(text(pg, 'select schule.kind_heute(1);'))
     setzen(pg, 'leiter', {'lernender_id': 1, 'zieldatum': (h + dt.timedelta(30)).isoformat(), 'bedingungen': [{'schulart': 'gym_by', 'klasse': 9, 'prozent': 100}]})
-    # Ziel direkt auf erfüllbar umstellen (ohne Pflege) -> Cache passt nicht mehr
     pg.sql("update schule.ziel set bedingungen = '[{\"schulart\": \"gym_by\", \"klasse\": 5, \"prozent\": 1}]', geaendert_am = now() where lernender_id = 1 and status = 'aktiv';")
     out = text(pg, "set transaction read only;\nselect api.schule_konto('kind:1', '{\"lernender_id\": 1}')->'ziel';")   # psql -1: eine Transaktion
     k = json.loads([z for z in out.split('\n') if z.startswith('{')][-1])
-    assert k['status'] == 'erreicht' and k['lage'] == 'geschafft' and k['erreicht_gesichert'] is False and k['prognose_datum'] is None
-    assert text(pg, "select status from schule.ziel where lernender_id = 1 and status <> 'abgeloest';") == 'aktiv'
+    assert k['status'] == 'aktiv' and k['bedingungen'][0]['klasse'] == 9 and k['gerechnet_am'] and k['stand_heute'] is True   # gepflegter Stand, ausgewiesen
     pg.sql("set transaction read only;\nselect schule.ziel_pflegen(1);", 'read-only transaction')   # Pflege nur schreibfähig
     k2 = j(pg, "select api.schule_ziel_pflegen('kind:1', '{\"lernender_id\": 1}');")['ziel']
     assert k2['status'] == 'erreicht' and k2['erreicht_gesichert'] is True
     assert text(pg, "select status from schule.ziel where lernender_id = 1 and status <> 'abgeloest';") == 'erreicht'
-    print('Nur-Lese-Abruf bestanden: Konto in schreibgeschützter Transaktion stimmig (erreicht, nicht gesichert), Pflege hält erreicht fest')
+    # ohne gepflegtes Ergebnis (Ziel direkt angelegt): Grunddaten mit lage wird_berechnet
+    pg.sql("update schule.ziel set status = 'abgeloest', abgeloest_am = now() where lernender_id = 7 and status <> 'abgeloest';")
+    pg.sql(f"insert into schule.ziel (lernender_id, zieldatum, bedingungen, wer) values (7, '{h + dt.timedelta(20)}', '[{{\"schulart\": \"rs_by\", \"klasse\": 6, \"prozent\": 100}}]', 'test');")
+    out = text(pg, "set transaction read only;\nselect api.schule_konto('kind:7', '{\"lernender_id\": 7}')->'ziel';")
+    k7 = json.loads([z for z in out.split('\n') if z.startswith('{')][-1])
+    assert k7['lage'] == 'wird_berechnet' and k7['gerechnet_am'] is None and k7['stand_heute'] is False and 'prognosen' not in k7
+    print('Nur-Lese-Abruf bestanden: Konto in schreibgeschützter Transaktion liefert den gepflegten Stand (gerechnet_am), rechnet und schreibt nicht;'
+          ' ohne Ergebnis lage wird_berechnet; Pflege hält erreicht fest')
 
 
 def parallel(pg):
@@ -464,6 +470,19 @@ def parallel(pg):
     for b in bs:
         assert b.wait(60) == 0, b.stderr
     assert text(pg, "select status || '|' || erreicht_am from schule.ziel where lernender_id = 2 and status <> 'abgeloest';") == f'erreicht|{h}'
+    # (B) Rechnung in einem Snapshot: eine parallele, noch nicht festgeschriebene Änderung (Landungen) fließt weder halb noch unter
+    #     falscher Kennzeichnung ein – die Pflege rechnet den alten Stand, der Abruf zeigt ihn mit gerechnet_am, die nächste Pflege den neuen
+    setzen(pg, 'leiter', {'lernender_id': 1, 'zieldatum': (h + dt.timedelta(60)).isoformat(), 'bedingungen': [{'schulart': 'gym_by', 'klasse': 7, 'prozent': 100}]})
+    o0 = j(pg, 'select schule.ziel_rechnen(1);')['offene_etappen']
+    a = hintergrund("begin;\nupdate schule.karte_stand set sitzt = true, sitzt_am = now(), landung_art = 'direkt', landung = jsonb_build_object('am', now()) "
+                    "where lernender_id = 1 and not sitzt;\nselect pg_sleep(2);\ncommit;")
+    time.sleep(0.7)
+    r1 = j(pg, 'select schule.ziel_pflegen(1);')
+    assert a.wait(30) == 0, a.stderr
+    assert r1['offene_etappen'] == o0, (r1['offene_etappen'], o0)
+    assert j(pg, 'select schule.ziel_abruf(1);')['gerechnet_am'] == r1['gerechnet_am']
+    r2 = j(pg, 'select schule.ziel_pflegen(1);')
+    assert r2['offene_etappen'] == j(pg, 'select schule.ziel_rechnen(1);')['offene_etappen'] < o0 and r2['gerechnet_am'] > r1['gerechnet_am']
     # (d) Ändern des aktiven Ziels wirkt beim nächsten Abruf
     setzen(pg, 'leiter', {'lernender_id': 3, 'zieldatum': (h + dt.timedelta(40)).isoformat(), 'bedingungen': [schwer]})
     zid3 = text(pg, "select id from schule.ziel where lernender_id = 3 and status = 'aktiv';")
@@ -477,7 +496,7 @@ def parallel(pg):
     assert next(x for x in j(pg, "select api.schule_uebersicht('leiter', '{}');")['lernende'] if x['id'] == 3)['ziel'] is None
     assert j(pg, "select api.schule_ziel_lesen('leiter', '{\"lernender_id\": 3}');")['verlauf'][0]['status'] == 'abgeloest'
     print('Parallel bestanden: Verschärfen während Pflege (kein falsches erreicht), Ablösen während Pflege (kein Reaktivieren), 3 Pflegen gleichzeitig;'
-          ' Ändern wirkt beim nächsten Abruf; Ablösen aktiv -> Anzeige sofort null')
+          ' Fall B (paralleler Commit: alter Stand mit gerechnet_am, nächste Pflege neu); Ändern wirkt beim nächsten Abruf; Ablösen aktiv -> Anzeige sofort null')
 
 
 TRIGGER_LISTE = """select coalesce(string_agg(cl.relname || ':' || g.tgname, ',' order by cl.relname collate "C", g.tgname collate "C"), '')
@@ -488,7 +507,6 @@ def berichtigung(pg):
     """Ein Inhalts-/Berichtigungspaket nach ZD-S1 (Muster tools/erklaerung_sql.py, bestand_berichtigung*_sql.py, vtest_sql.py): Einheit kurz auf
     geprueft und zurück, dann Schreibprüfung per xmin über ALLE Tabellen des Schemas schule – nur einheit darf geschrieben sein."""
     zid = text(pg, 'select min(id) from schule.einheit;')
-    fa = text(pg, 'select schule.ziel_fingerabdruck(1);')
     pg.sql(f"""do $bb$
 declare tab text; cnt bigint; audit jsonb := '{{}}'::jsonb; xid_ xid := pg_current_xact_id()::xid;
 begin
@@ -502,7 +520,6 @@ begin
   end loop;
   if audit is distinct from jsonb_build_object('einheit', 1) then raise exception 'Schreibprüfung: % (erwartet nur einheit)', audit; end if;
 end $bb$;""")
-    assert text(pg, 'select schule.ziel_fingerabdruck(1);') != fa, 'Einheit geändert -> Fingerabdruck neu'
     print('Berichtigungspaket nach ZD-S1 bestanden: Schreibprüfung über alle schule-Tabellen sieht nur einheit (kein Trigger, Lese-Abrufe schreiben nicht)')
 
 
@@ -524,7 +541,8 @@ def laufzeit(pg):
             'konto_ohne_ziel_teil': messen(pg, f"api.schule_konto('leiter', '{{\"lernender_id\": {l}}}') - 'ziel'"),
             'konto_cache': messen(pg, f"api.schule_konto('leiter', '{{\"lernender_id\": {l}}}')"),
             'rechnen': messen(pg, f"schule.ziel_rechnen({l})"),
-            'fingerabdruck': messen(pg, f"to_jsonb(schule.ziel_fingerabdruck({l}))"),
+            'abruf': messen(pg, f"schule.ziel_abruf({l})"),
+            'pflegen': messen(pg, f"schule.ziel_pflegen({l})"),
         }
     print('Laufzeit Nachbau (ms, Mittel aus 5):', res)
     return res
@@ -572,7 +590,7 @@ def teil2(probe, einsp):
         rechte(pg)
         nur_lesen(pg)
         parallel(pg)
-        fp_ms = fingerabdruck(pg)
+        fall_a(pg)
         berichtigung(pg)
         laufzeit(pg)
         # Cache: eine neue Landung macht den Cache ungültig, offene Etappen sinken oder bleiben
@@ -580,10 +598,10 @@ def teil2(probe, einsp):
         pg.sql("""update schule.karte_stand k set sitzt = true, sitzt_am = now(), landung_art = 'direkt', landung = jsonb_build_object('am', now())
                   where (k.lernender_id, k.einheit_id, k.lernziel) in (select lernender_id, einheit_id, lernziel from schule.karte_stand where lernender_id = 1 and not sitzt limit 1);""")
         nach = j(pg, 'select schule.ziel_pflegen(1)')
-        assert nach['berechnet_am'] != vor['berechnet_am'] and nach['offene_etappen'] <= vor['offene_etappen']
+        assert nach['gerechnet_am'] != vor['gerechnet_am'] and nach['offene_etappen'] <= vor['offene_etappen']
         assert j(pg, 'select schule.ziel_abruf(1)') == nach
         pruefen_gegen(pg, 1)
-        print('Cache bestanden: neue Landung -> neu gerechnet')
+        print('Pflege bestanden: neue Landung -> beim nächsten Pflegen neu gerechnet, Abruf liefert das Gepflegte')
     finally:
         pg.ende()
     for name, vorb, meldung in [

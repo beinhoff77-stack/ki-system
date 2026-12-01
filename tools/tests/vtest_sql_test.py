@@ -107,7 +107,7 @@ def teil1():
     try: W.daten(k); raise AssertionError('W1 hätte abbrechen müssen')
     except SystemExit as ex: assert 'V2' in str(ex)
     # bestehende Pakete byteidentisch zu origin/lernen-app
-    namen = subprocess.run(['git', 'ls-tree', '--name-only', 'origin/lernen-app', 'tools/tests/aus/'], cwd=WURZEL, capture_output=True, text=True, check=True).stdout.split()
+    namen = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'origin/lernen-app', 'tools/tests/aus/'], cwd=WURZEL, capture_output=True, text=True, check=True).stdout.split()
     assert len(namen) >= 40, namen
     for n in namen:
         if Path(n).name.startswith(('advent_s_', 'vtest_s_', 'vtest_w1_austausch')):   # ADVENT-S (Urteil 1215), VTEST-S (Urteil 1231), Austausch Welle 1 (Werkstatt 1300, nur Probe gelaufen):

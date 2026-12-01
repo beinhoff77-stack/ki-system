@@ -1,0 +1,2624 @@
+{
+ "thema": "messen.koerper_darstellung",
+ "klasse": 8,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2318ae2f8504bee36dd2110d111b708d9",
+ "vorlagen_gelesen": 251,
+ "aufgaben_abgedeckt": 304,
+ "eintraege": [
+  {
+   "schluessel": "T:messen.koerper_darstellung#0",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#1",
+   "geschwister": [
+    "T:messen.koerper_darstellung#5",
+    "T:messen.koerper_darstellung#16",
+    "T:messen.koerper_darstellung#17",
+    "T:messen.koerper_darstellung#21",
+    "T:messen.koerper_darstellung#24",
+    "T:messen.koerper_darstellung#29"
+   ],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#2",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#3",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#4",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#6",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#7",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#8",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#9",
+   "geschwister": [
+    "T:messen.koerper_darstellung#14",
+    "T:messen.koerper_darstellung#23",
+    "T:messen.koerper_darstellung#27",
+    "T:messen.koerper_darstellung#30"
+   ],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#10",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#11",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#12",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#13",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#15",
+   "geschwister": [
+    "T:messen.koerper_darstellung#19",
+    "T:messen.koerper_darstellung#20",
+    "T:messen.koerper_darstellung#22"
+   ],
+   "etappe": "prisma",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#18",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#25",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#26",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#28",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#31",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#32",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#33",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#34",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#35",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#36",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#37",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#38",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#39",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#40",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#41",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#42",
+   "geschwister": [
+    "T:messen.koerper_darstellung#45"
+   ],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#43",
+   "geschwister": [
+    "T:messen.koerper_darstellung#46"
+   ],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#44",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#47",
+   "geschwister": [
+    "T:messen.koerper_darstellung#70"
+   ],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#48",
+   "geschwister": [
+    "T:messen.koerper_darstellung#64",
+    "T:messen.koerper_darstellung#65",
+    "T:messen.koerper_darstellung#66",
+    "T:messen.koerper_darstellung#69"
+   ],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "„Katheten/Hypotenuse“ sind in Klasse 8 und auf den Karten nicht eingeführt. Die Maße 9, 12, 15 stehen dabei, die Rechnung braucht die Wörter nicht.",
+   "vorschlag": "Wörter weglassen: „Dreieck mit den Seiten 9, 12 und 15 cm, rechter Winkel“.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#49",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#50",
+   "geschwister": [
+    "T:messen.koerper_darstellung#71"
+   ],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#51",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#52",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#53",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#54",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#55",
+   "geschwister": [
+    "T:messen.koerper_darstellung#56"
+   ],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#57",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "korrektur",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Netz mit 2x2-Block: Option „überlappen zwei Quadrate…“ stimmt ebenfalls (jedes ungültige Netz überlappt), Soll nennt nur „vier Quadrate bilden einen Block“.",
+   "vorschlag": "Distraktor „überlappen“ bei Block-Netzen ersetzen oder beide Gründe als eine Option fassen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#58",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#59",
+   "geschwister": [
+    "T:messen.koerper_darstellung#61"
+   ],
+   "etappe": "netz",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#60",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#62",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "sicherung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Netz mit 2x2-Block: Option „überlappen zwei Quadrate…“ stimmt ebenfalls, Soll nennt nur „Block“. Wortlaut „um eine Ecke herum“ ist zudem schwer zu deuten.",
+   "vorschlag": "Distraktor „überlappen“ bei Block-Netzen ersetzen; Block-Option klarer formulieren.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#63",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "sicherung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Kreuz-Netz mit 2x2-Block: „überlappen“ stimmt ebenfalls, Soll nennt nur „Block“; „um eine Ecke herum“ schwer zu deuten.",
+   "vorschlag": "Distraktor „überlappen“ bei Block-Netzen ersetzen; Block-Option klarer formulieren.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#67",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#68",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#72",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#73",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#74",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#75",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#76",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#77",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#78",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#79",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#80",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#81",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#82",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#83",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#84",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#85",
+   "geschwister": [
+    "T:messen.koerper_darstellung#88",
+    "T:messen.koerper_darstellung#90",
+    "T:messen.koerper_darstellung#97",
+    "T:messen.koerper_darstellung#98",
+    "T:messen.koerper_darstellung#111",
+    "T:messen.koerper_darstellung#113"
+   ],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#86",
+   "geschwister": [
+    "T:messen.koerper_darstellung#93"
+   ],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#87",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#89",
+   "geschwister": [
+    "T:messen.koerper_darstellung#100",
+    "T:messen.koerper_darstellung#104"
+   ],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#91",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#92",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#94",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#95",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#96",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#99",
+   "geschwister": [
+    "T:messen.koerper_darstellung#102",
+    "T:messen.koerper_darstellung#103",
+    "T:messen.koerper_darstellung#105",
+    "T:messen.koerper_darstellung#106",
+    "T:messen.koerper_darstellung#107"
+   ],
+   "etappe": "zylinder",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#101",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#108",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#109",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#110",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#112",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#114",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#115",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#116",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#117",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#118",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#119",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#120",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#121",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#122",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Option 3 nennt π · 8 · 12 ≈ 301 cm²; genau gerechnet sind es 301,6, also ≈ 302 cm². Die Auswahl bleibt eindeutig, die Rundung ist unsauber.",
+   "vorschlag": "Im Option-Text „≈ 302 cm²“ oder „etwa 300 cm²“ schreiben.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#123",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#124",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#125",
+   "geschwister": [
+    "T:messen.koerper_darstellung#131",
+    "T:messen.koerper_darstellung#134",
+    "T:messen.koerper_darstellung#173",
+    "T:messen.koerper_darstellung#174"
+   ],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#126",
+   "geschwister": [
+    "T:messen.koerper_darstellung#135",
+    "T:messen.koerper_darstellung#149",
+    "T:messen.koerper_darstellung#165",
+    "T:messen.koerper_darstellung#172",
+    "T:messen.koerper_darstellung#175"
+   ],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "e"
+   ],
+   "kritisch": false,
+   "beleg": "Im Bild liegt „2 cm“ (Höhe) auf dem Eckpunkt C und der gestrichelten Kante; die Zuordnung zu den Kanten ist unklar. Lösbar, da beide Zahlen gleich sind.",
+   "vorschlag": "Beschriftungen von Kante und Eckpunkt trennen.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#127",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "e"
+   ],
+   "kritisch": false,
+   "beleg": "Zwei Beschriftungen „4 cm“ (Höhe und gezeichnete Tiefe), eine überdeckt Punkt C; Zuordnung zu den Kanten unklar. Ergebnis hier nicht betroffen, da beide Maße 4 cm sind.",
+   "vorschlag": "Beschriftungen an die Kanten rücken, Eckpunkte freihalten.",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#128",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#129",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#130",
+   "geschwister": [
+    "T:messen.koerper_darstellung#132",
+    "T:messen.koerper_darstellung#144"
+   ],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#133",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#136",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#137",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#138",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#139",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#140",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#141",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#142",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#143",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#145",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#146",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#147",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#148",
+   "geschwister": [
+    "T:messen.koerper_darstellung#167",
+    "T:messen.koerper_darstellung#168",
+    "T:messen.koerper_darstellung#170",
+    "T:messen.koerper_darstellung#171"
+   ],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#150",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#151",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#152",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#153",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#154",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#155",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#156",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#157",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#158",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#159",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#160",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#161",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#162",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#163",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#164",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#166",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#169",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#176",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#177",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#178",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#179",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#180",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#181",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#182",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#183",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#184",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#185",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#186",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#187",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#188",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#189",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#190",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#191",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#192",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#193",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#194",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#195",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#196",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#197",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#198",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#199",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#200",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#201",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#202",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#203",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#204",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#205",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#206",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#207",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#208",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#209",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#210",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#211",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#212",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#213",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#214",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#215",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#216",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#217",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#218",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#219",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#220",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#221",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#222",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#223",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#224",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#225",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#226",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#227",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#228",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#229",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#230",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#231",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#232",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#233",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#234",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#235",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#236",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#237",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#238",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#239",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#240",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#241",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#242",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#243",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#244",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#245",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#246",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#247",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#248",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#249",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#250",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#251",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#252",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#253",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#254",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#255",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#256",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#257",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#258",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#259",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#260",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#261",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#262",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#263",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#264",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#265",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#266",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_darstellung#267",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V027",
+   "geschwister": [
+    "B:BB1-T07"
+   ],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V028",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V029",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V147",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V148",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V149",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V150",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V151",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V152",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V153",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V154",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V155",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V156",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V157",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V158",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V157",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V158",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V159",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V160",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V161",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V162",
+   "geschwister": [],
+   "etappe": "netz",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V163",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V164",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V165",
+   "geschwister": [],
+   "etappe": "zylinder",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V166",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V167",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V168",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V169",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V170",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V171",
+   "geschwister": [],
+   "etappe": "ansichten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V172",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V173",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K5A-V174",
+   "geschwister": [],
+   "etappe": "beurteilen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "B:BB3-54",
+   "geschwister": [],
+   "etappe": "schraegbild",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:8-zelt:a",
+   "geschwister": [],
+   "etappe": "prisma",
+   "pool": "expedition",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "Die Form des Zelts steht in der Kinderansicht nicht; der Tipp fragt „Welcher Körper ist das?“. Lösbar nur, wenn die Szene der Expedition das Dreiecksprisma nennt.",
+   "vorschlag": "Form im Aufgabentext nennen: „Das Zelt ist ein dreiseitiges Prisma.“",
+   "sichtbar_geprueft": true
+  }
+ ]
+}

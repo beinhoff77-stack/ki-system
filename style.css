@@ -6332,10 +6332,6 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .lr-zd-weg .zd-bed-ok .zd-bed-balken i { background: #1F7A45; }
 .lr-abflug-nacht .lr-zd-weg.zd-schneller { --zd-f: #5BD08B; } .lr-abflug-nacht .lr-zd-weg.zd-plan, .lr-abflug-nacht .lr-zd-weg { --zd-f: #7FB2F0; } .lr-abflug-nacht .lr-zd-weg.zd-hinterher { --zd-f: #FF9A5C; } .lr-abflug-nacht .lr-zd-weg.zd-geschafft { --zd-f: #D4A2F5; } .lr-abflug-nacht .lr-zd-weg.zd-ohne { --zd-f: #A9B3C1; }
 /* Lehrer */
-.lr-zd-lehrer { margin: 0 0 8px; }
-.lr-zd-lehrer .lr-zd-zeile { margin: 0; font-size: 13px; }
-.lr-zd-lehrer.zd-hinterher .lr-zd-zeile::before { content: "● "; color: #C0521A; } .lr-zd-lehrer.zd-schneller .lr-zd-zeile::before { content: "● "; color: #1F7A45; }
-.lr-zd-lehrer .lr-zd-aendern { font-size: 13px; min-height: 0; display: inline; }
 .lr-zd-maske { display: grid; gap: 10px; margin-top: 8px; }
 .lr-zd-maske h3 { margin: 0; }
 .lr-zd-maske .lr-zd-reihe, .lr-zd-maske .lr-zd-bed, .lr-zd-maske .lr-zd-komfort, .lr-zd-maske .lr-zd-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
@@ -6377,8 +6373,22 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .lr-zd-maske .lr-zd-bed-ok[hidden] { display: none; }
 .lr-zd-maske .lr-zd-verlauf summary { cursor: pointer; font-size: 13px; }
 .lr-zd-maske .lr-zd-verlauf ul { margin: 4px 0 0; padding-left: 18px; }
-.lr-zd-lehrer .lr-zd-zeile { white-space: normal; }
 .lr-zd-maske .lr-zd-bed { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.4em 3.8em auto auto; gap: 4px 6px; align-items: center; }
 .lr-zd-maske .lr-zd-bed select { width: 100%; min-width: 0; }
 .lr-zd-maske .lr-zd-bed .lr-zd-zahl { width: 100%; }
 .lr-zd-maske .lr-zd-bed .lr-zd-bed-ok { grid-column: 1 / -1; margin-top: -2px; }
+/* App-24 Rückmeldung: Lehrer-Karte „ZIEL“ am Ende des Überblicks, im Stil der anderen Überblick-Karten */
+.lw-ue-karte.lr-zd-lehrer { grid-column: 1 / -1; --zd-f: #2E5E9E; }
+.lr-zd-lehrer.zd-schneller { --zd-f: #1F7A45; } .lr-zd-lehrer.zd-hinterher { --zd-f: #C0521A; } .lr-zd-lehrer.zd-geschafft { --zd-f: #7A3FA0; } .lr-zd-lehrer.zd-ohne { --zd-f: #6B7280; }
+.lr-zd-lehrer.zd-schneller, .lr-zd-lehrer.zd-hinterher, .lr-zd-lehrer.zd-geschafft { border-left: 4px solid var(--zd-f); }
+.lr-zd-lehrer .lr-zd-kopf { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.lr-zd-lehrer .lr-zd-kopf small { color: #5F6B66; font-size: 13px; }
+.lr-zd-lehrer .lr-zd-prog { margin: 0; font-size: 14px; }
+.lr-zd-lehrer .lr-zd-lage { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--zd-f); border: 1.5px solid var(--zd-f); border-radius: 5px; padding: 1px 6px; vertical-align: 1px; }
+.lr-zd-lehrer .lr-zd-wieder { margin: 0; color: #C0521A; }
+.lr-zd-lehrer .lr-zd-satz { margin: 0; font-size: 14px; color: #3F4A45; }
+.lr-zd-lehrer .lr-zd-knopfzeile { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.lr-zd-lehrer .lr-zd-knopfzeile .lw-ue-knopf { margin-top: 0; }
+.lr-zd-lehrer .lr-zd-maske { margin-top: 4px; box-shadow: none; border: 1px solid #E4DED1; }
+.lr-zd-lehrer .lr-zd-meldung { margin: 0; }
+.lr-zd-lehrer .lr-zd-maske { padding: 10px 8px; margin-left: -6px; margin-right: -6px; } .lr-zd-lehrer .lr-zd-maske .lr-zd-bed { gap: 4px; grid-template-columns: minmax(0, 1fr) auto 3.2em 3.6em auto auto; }

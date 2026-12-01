@@ -22,6 +22,9 @@ schule.aufgabe_vtest) mit dem Namen BB4. Hier kommt dazu:
   * Kennungen und Plätze setzen die Vergabe von BB1, BB2 und BB3 fort (frei gegenüber Runden, BB1–BB3, vtest-Ordnern und allen „r“ der übrigen Pakete).
   * Vorrat (Pool) der neuen Aufgabe = Vorrat der alten, je Paar geprüft (BB4-03 ist die einzige reguläre Test-Aufgabe ihrer Etappe: bleibt „test“).
     Das Paket prüft zusätzlich (aus BB1), dass die Zahl freigegebener Aufgaben je Einheit/Lernkarte/Vorrat und die Lernkarten-Regeln gleich bleiben.
+  * Einzige Ausnahme von „kein Vorgänger in schule.aufgabe_vtest“ (Entscheidung des Nutzers): BB4-03. VT1B-170 (aufgabe_id 52098, VTEST-W3, live) hat
+    ersetzt_test = Vorgänger von BB4-03; das Paket prüft die Zeile und hängt ersetzt_test auf die neue Aufgabe um (genau 1 Zeile; Fingerabdruck über
+    aufgabe_vtest ohne diese Zeile; Schreibprüfung 1 Zeile). Alle anderen Paare: strenge BB3-Regel.
   * BB4-10: neue Lösung ohne Toleranz (Wert gleich); die Erkennung der alten Aufgabe nutzt die alte Lösung (mit Toleranz), die neue wird mit ihrer Lösung geprüft.
 """
 import hashlib
@@ -42,6 +45,9 @@ STAND = '2026-12-01'
 PRAEFIX_THEMEN = {'gleichungen.ungleichungen': 'A4', 'zahlen.intervalle': 'A4', 'funktionen.grundbegriffe': 'F1'}
 N_PAARE = 13
 FRUEHER = (B1.BB, B3.BB2, B3.BB)          # abbildung.json von BB1, BB2, BB3
+# Einzige Ausnahme von „kein Vorgänger in schule.aufgabe_vtest“ (Entscheidung des Nutzers 01.12.): VTEST-W3 ist live, VT1B-170 (aufgabe_id 52098) hat
+# ersetzt_test = Vorgänger von BB4-03 (16393). Das Paket hängt diesen einen Verweis auf die neue berichtigte Test-Aufgabe um; sonst bleibt aufgabe_vtest unverändert.
+VT = {'bb': 'BB4-03', 'kennung': 'VT1B-170', 'aufgabe_id': 52098}
 
 
 def md5(s):
@@ -160,11 +166,65 @@ def paket(paare, probe=False):
                 f'statement_timeout 170 s (wie Bestands-Berichtigung 3:\n-- Fingerabdruck über die ganzen Tabellen; dort lief der Live-Probelauf mit 60 Paaren unter 120 s; hier {len(paare)} Paare)')
     t = ersetze(t, 'Gleiches Verfahren wie Bestands-Berichtigung 1/2 (tools/bestand_berichtigung4_sql.py)',
                 'Gleiches Verfahren wie Bestands-Berichtigung 1 bis 3 (tools/bestand_berichtigung4_sql.py; Paket von tools/bestand_berichtigung3_sql.py übernommen)')
+    t = vtest_umhaengen(t)
     vor = ('-- VORRAT: Jede neue Aufgabe kommt in denselben Vorrat wie die alte (Pool alt = Pool neu, auch „test“); das Paket prüft, dass die Zahl freigegebener\n'
            '-- Aufgaben je Einheit/Lernkarte/Vorrat gleich bleibt – die einzige reguläre Test-Aufgabe einer Etappe wird so durch ihre berichtigte Fassung ersetzt.\n'
            '-- VORAUSSETZUNG:')
     t = ersetze(t, '-- VORAUSSETZUNG:', vor)
     assert 'BB3' not in t and 'bb3' not in t and 'BB1' not in t and 'bb1' not in t and t.count('$bb4$') == 2 and 'Teil 1' not in t
+    return t
+
+
+def vtest_umhaengen(t):
+    """Ausnahme für genau ein Paar (VT): Verweis VT1B-170.ersetzt_test erlaubt, geprüft und auf die neue Aufgabe umgehängt; alle anderen Paare streng."""
+    bb, kg, vid = VT['bb'], VT['kennung'], VT['aufgabe_id']
+    t = ersetze(t, "-- Keiner der Vorgänger darf in schule.aufgabe_vtest stehen (aufgabe_id oder ersetzt_test); aufgabe_vtest ist im Fingerabdruck (unverändert) und in der Schreibprüfung.",
+                f"-- Kein Vorgänger darf in schule.aufgabe_vtest stehen (aufgabe_id oder ersetzt_test) – mit GENAU EINER Ausnahme (Entscheidung des Nutzers): {bb}. Die Zeile\n"
+                f"-- {kg} (aufgabe_id {vid}) muss vorher ersetzt_test = alter Vorgänger von {bb} haben; das Paket setzt ersetzt_test auf die neue berichtigte Aufgabe\n"
+                f"-- (genau 1 Zeile, sonst nichts in aufgabe_vtest; die neue Aufgabe selbst kommt nicht in aufgabe_vtest). Fingerabdruck über aufgabe_vtest ohne diese Zeile,\n"
+                f"-- die Zeile selbst Spalte für Spalte (nur ersetzt_test anders); Schreibprüfung erwartet in aufgabe_vtest genau diese 1 Zeile (zweiter Lauf: 0).")
+    t = ersetze(t, "-- (3) in KEINER Tabelle des Schemas schule steht eine von dieser Transaktion geschriebene Zeile (xmin) außer aufgabe (neu + gesperrt), aufgabe_regel, aufgabe_fehlbild, einheit;",
+                f"-- (3) in KEINER Tabelle des Schemas schule steht eine von dieser Transaktion geschriebene Zeile (xmin) außer aufgabe (neu + gesperrt), aufgabe_regel, aufgabe_fehlbild, einheit\n"
+                f"--     und der einen Zeile {kg} in aufgabe_vtest;")
+    t = ersetze(t, 'declare n_soll_regel int;', 'declare vt_vor jsonb; vt_nach jsonb; n_vt int := 0; zv record; n_soll_regel int;')
+    t = ersetze(t, "      if exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = alt.id or k.ersetzt_test = alt.id) then\n",
+                f"      if exists (select 1 from schule.aufgabe_vtest k where (k.aufgabe_id = alt.id or k.ersetzt_test = alt.id)\n"
+                f"                   and not (z.bb = '{bb}' and k.kennung = '{kg}' and k.aufgabe_id = {vid} and k.ersetzt_test = alt.id)) then   -- einzige erlaubte Ausnahme\n")
+    pruef = (f"  -- 1c. VTEST-Verweis (nur {bb}): {kg} (aufgabe_id {vid}) muss genau einmal da sein; ersetzt_test = alte Aufgabe (Zustand neu) bzw. = neue Aufgabe (fertig)\n"
+             f"  select to_jsonb(k) into vt_vor from schule.aufgabe_vtest k where k.kennung = '{kg}';\n"
+             f"  select * into zv from bb4_p where bb = '{bb}';\n"
+             f"  if vt_vor is null or (vt_vor->>'aufgabe_id')::bigint is distinct from {vid}\n"
+             f"     or (select count(*) from schule.aufgabe_vtest k where k.kennung = '{kg}' or k.aufgabe_id = {vid}) <> 1 then\n"
+             f"    fehler := fehler || format('{bb}: Zeile {kg} (aufgabe_id {vid}) in schule.aufgabe_vtest nicht genau einmal wie erwartet (gefunden %s)', coalesce(vt_vor::text, 'keine'));\n"
+             f"  elsif zv.zustand = 'neu' and (vt_vor->>'ersetzt_test')::bigint is distinct from zv.alt_id then\n"
+             f"    fehler := fehler || format('{bb}: {kg}.ersetzt_test ist %s, erwartet die alte Aufgabe %s', vt_vor->>'ersetzt_test', zv.alt_id);\n"
+             f"  elsif zv.zustand = 'fertig' and (vt_vor->>'ersetzt_test')::bigint is distinct from zv.neu_id then\n"
+             f"    fehler := fehler || format('{bb}: schon berichtigt, aber {kg}.ersetzt_test ist %s statt der neuen Aufgabe %s', vt_vor->>'ersetzt_test', zv.neu_id);\n"
+             f"  elsif zv.zustand = 'fertig' and exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = zv.neu_id or k.aufgabe_id = zv.alt_id or k.ersetzt_test = zv.alt_id) then\n"
+             f"    fehler := fehler || format('{bb}: neue (%s) oder alte (%s) Aufgabe steht zusätzlich in schule.aufgabe_vtest', zv.neu_id, zv.alt_id);\n"
+             f"  end if;\n")
+    anker = "  -- 1b. Einheitszeilen der zu ändernden Paare sperren"
+    t = ersetze(t, "  if array_length(fehler, 1) > 0 then raise exception 'BB4 ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler[1:40], ' | '); end if;\n" + anker,
+                pruef + "  if array_length(fehler, 1) > 0 then raise exception 'BB4 ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler[1:40], ' | '); end if;\n" + anker)
+    t = ersetze(t, "(select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x)];",
+                f"(select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_vtest x where x.kennung is distinct from '{kg}')];", 2)
+    um = (f"  -- 5b. VTEST-Verweis umhängen (nur {bb}, nur wenn eben berichtigt): {kg}.ersetzt_test alte -> neue Aufgabe, genau 1 Zeile, sonst Spalte für Spalte gleich\n"
+          f"  select * into zv from bb4_p where bb = '{bb}';\n"
+          f"  if zv.zustand = 'neu' then\n"
+          f"    update schule.aufgabe_vtest set ersetzt_test = zv.neu_id where kennung = '{kg}' and aufgabe_id = {vid} and ersetzt_test = zv.alt_id;\n"
+          f"    get diagnostics n_vt = row_count;\n"
+          f"    select to_jsonb(k) into vt_nach from schule.aufgabe_vtest k where k.kennung = '{kg}';\n"
+          f"    if n_vt <> 1 or (vt_nach - 'ersetzt_test') is distinct from (vt_vor - 'ersetzt_test') or (vt_nach->>'ersetzt_test')::bigint is distinct from zv.neu_id then\n"
+          f"      fehler := fehler || format('{bb}: {kg} nicht wie erwartet umgehängt (%s Zeilen; vorher %s, nachher %s)', n_vt, vt_vor::text, coalesce(vt_nach::text, 'keine')); end if;\n"
+          f"    if exists (select 1 from schule.aufgabe_vtest k where k.aufgabe_id = zv.neu_id or k.aufgabe_id = zv.alt_id or k.ersetzt_test = zv.alt_id) then\n"
+          f"      fehler := fehler || format('{bb}: nach dem Umhängen steht die neue (%s) oder alte (%s) Aufgabe noch in schule.aufgabe_vtest', zv.neu_id, zv.alt_id); end if;\n"
+          f"  end if;\n")
+    t = ersetze(t, "  update bb4_a set nach = (select to_jsonb(x) - 'freigegeben' from schule.aufgabe x where x.id = bb4_a.id);\n",
+                um + "  update bb4_a set nach = (select to_jsonb(x) - 'freigegeben' from schule.aufgabe x where x.id = bb4_a.id);\n")
+    t = ersetze(t, "'einheit', (select count(*) from bb4_e));", "'einheit', (select count(*) from bb4_e), 'aufgabe_vtest', n_vt);")
+    t = ersetze(t, "    'kennnummern_geprueft', ",
+                f"    'vtest_umgehaengt', n_vt, 'vt1b_170_ersetzt_test', jsonb_build_object('vorher', vt_vor->'ersetzt_test', 'nachher', "
+                f"(select to_jsonb(k.ersetzt_test) from schule.aufgabe_vtest k where k.kennung = '{kg}')),\n    'kennnummern_geprueft', ")
     return t
 
 
@@ -177,10 +237,10 @@ def kennnummern_sql(paare):
 -- Erzeugt mit tools/bestand_berichtigung4_sql.py --kennnummern-sql --schreiben. Ergebnis je Paar eine Zeile:
 --   treffer = Zahl der Aufgaben mit genau diesem Inhalt (Einheit, Vorrat, Lernkarte, Antworttyp, Frage-JSON, Antworten, Lösung) – erwartet 1;
 --   kennnummer = schule.aufgabe.id; freigegeben (erwartet true); tipp_gleich, weg_gleich, fehlbilder_gleich (= keine Fehlbilder; erwartet true);
---   vorrat = Pool der alten Aufgabe (die neue kommt in denselben); in_aufgabe_vtest (erwartet false: steht die alte Aufgabe in schule.aufgabe_vtest,
---   als aufgabe_id oder als ersetzt_test, bricht das Paket ab – betrifft möglich BB4-03, falls VTEST-W3 schon eingespielt ist);
+--   vorrat = Pool der alten Aufgabe (die neue kommt in denselben); in_aufgabe_vtest = die alte Aufgabe steht in schule.aufgabe_vtest (aufgabe_id oder
+--   ersetzt_test): erwartet false, NUR bei BB4-03 true (VTEST-W3 live: VT1B-170 ersetzt sie; das Paket hängt diesen Verweis um, Entscheidung des Nutzers);
 --   eintrag = Zeile für kennnummern.json.
--- Nur Zeilen mit treffer = 1, freigegeben, allen drei Gleich-Spalten true und in_aufgabe_vtest false eintragen; sonst die Zeile an den Helfer geben.
+-- Nur Zeilen mit treffer = 1, freigegeben, allen drei Gleich-Spalten true und in_aufgabe_vtest wie oben eintragen; sonst die Zeile an den Helfer geben.
 with p(bb, e, pool, l, y, af, aa, ao, soll) as (values
 {werte}
 ), t as (

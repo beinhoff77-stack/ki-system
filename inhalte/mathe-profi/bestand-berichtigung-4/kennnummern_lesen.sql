@@ -2,10 +2,10 @@
 -- Erzeugt mit tools/bestand_berichtigung4_sql.py --kennnummern-sql --schreiben. Ergebnis je Paar eine Zeile:
 --   treffer = Zahl der Aufgaben mit genau diesem Inhalt (Einheit, Vorrat, Lernkarte, Antworttyp, Frage-JSON, Antworten, Lösung) – erwartet 1;
 --   kennnummer = schule.aufgabe.id; freigegeben (erwartet true); tipp_gleich, weg_gleich, fehlbilder_gleich (= keine Fehlbilder; erwartet true);
---   vorrat = Pool der alten Aufgabe (die neue kommt in denselben); in_aufgabe_vtest (erwartet false: steht die alte Aufgabe in schule.aufgabe_vtest,
---   als aufgabe_id oder als ersetzt_test, bricht das Paket ab – betrifft möglich BB4-03, falls VTEST-W3 schon eingespielt ist);
+--   vorrat = Pool der alten Aufgabe (die neue kommt in denselben); in_aufgabe_vtest = die alte Aufgabe steht in schule.aufgabe_vtest (aufgabe_id oder
+--   ersetzt_test): erwartet false, NUR bei BB4-03 true (VTEST-W3 live: VT1B-170 ersetzt sie; das Paket hängt diesen Verweis um, Entscheidung des Nutzers);
 --   eintrag = Zeile für kennnummern.json.
--- Nur Zeilen mit treffer = 1, freigegeben, allen drei Gleich-Spalten true und in_aufgabe_vtest false eintragen; sonst die Zeile an den Helfer geben.
+-- Nur Zeilen mit treffer = 1, freigegeben, allen drei Gleich-Spalten true und in_aufgabe_vtest wie oben eintragen; sonst die Zeile an den Helfer geben.
 with p(bb, e, pool, l, y, af, aa, ao, soll) as (values
   ('BB4-01', 27, 'uebung', 'umdrehen', 'auswahl', $bbj${"text": "Es gilt −6 < −3. Multipliziere beide Seiten mit (−2). Was stimmt dann?"}$bbj$::jsonb, $bbj$["12 > 6", "−12 < −6", "12 = 6", "12 < 6"]$bbj$::jsonb, $bbj${"index": 0}$bbj$::jsonb, $bbj${"tipp": "Rechne beide Zahlen aus und vergleiche sie auf dem Zahlenstrahl.", "loesungsweg": "−6 → 12 und −3 → 6. 12 liegt rechts von 6 auf dem Zahlenstrahl, also 12 > 6. Das Zeichen hat sich umgedreht."}$bbj$::jsonb),
   ('BB4-02', 27, 'uebung', 'umdrehen', 'auswahl', $bbj${"text": "Es gilt 1 < 9. Multipliziere beide Seiten mit (−1). Was stimmt dann?"}$bbj$::jsonb, $bbj$["−1 > −9", "1 < 9", "−1 < −9", "−1 = −9"]$bbj$::jsonb, $bbj${"index": 0}$bbj$::jsonb, $bbj${"tipp": "Rechne beide Zahlen aus und vergleiche sie auf dem Zahlenstrahl.", "loesungsweg": "1 → −1 und 9 → −9. −1 liegt rechts von −9 auf dem Zahlenstrahl, also −1 > −9. Das Zeichen hat sich umgedreht."}$bbj$::jsonb),

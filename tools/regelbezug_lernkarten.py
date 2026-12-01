@@ -11,6 +11,11 @@ Regeln (in dieser Reihenfolge; die erste, die greift, entscheidet):
   quelle „thema“:    sonst, wenn das Thema in der Themenliste („themen“) GENAU EINER Kennung in kennungen.json steht und keine Aufgabe
                      dieser Lernkarte eine ANDERE Regel trägt -> diese Regel als Hauptregel, keine weiteren.
   quelle „offen“:    sonst. Keine Regel; die Lernkarte steht in „redaktion“ mit dem Grund und den Kandidaten (nur zur Ansicht, nicht zu verwenden).
+  quelle „redaktion“: Eine Lernkarte, die nach den drei Regeln oben „offen“ wäre, kann in inhalte/plan/regelbezug-festlegungen.json festgelegt werden:
+                     {thema: {lernkarte: {regel, weitere, begruendung}}}. regel = Kennung, oder null = ausdrücklich „keine Regel“ (reine Arbeitsweise; die App zeigt
+                     dann keinen Verweis; im Eintrag steht keine_regel: true). weitere: höchstens zwei Kennungen. begruendung: ein Satz, Pflicht.
+                     Die Festlegung gilt NUR für Karten, die sonst offen wären; sie überschreibt nie eine Zuordnung aus Aufgaben oder Thema (trifft sie eine
+                     Karte, die inzwischen eine Regel hat, wird sie ignoriert und auf stderr gemeldet). Eine festgelegte Karte steht nicht mehr in „redaktion“.
 Lernkarten des Bestands: inhalte/themen/<thema>.json -> inhalt.etappen[].lernziel. Ein geteiltes Thema (Datenbank: <thema>_teilN) hat
 dieselben Lernkarten-Namen wie das Grundthema: nachschlagen unter dem Grundthema (Feld „teile“ listet die bekannten Teile).
 
@@ -29,6 +34,7 @@ WURZEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WURZEL / 'tools'))
 import rollend_sql as RS  # noqa: E402  (Rundennummer auch für Ordner mit Namen, z. B. rollend-formeln)
 ZIEL = WURZEL / 'inhalte/plan/regelbezug-lernkarten.json'
+FESTLEGUNGEN = WURZEL / 'inhalte/plan/regelbezug-festlegungen.json'
 KLASSEN = (5, 8)   # die Jahrgänge, die gerade gelernt werden (Auszählung getrennt); Klasse nach gym_by
 
 
@@ -67,7 +73,27 @@ def entscheiden(c, tr):
     return e, grund
 
 
-def bauen():
+def festlegung_pruefen(f, gueltig, themen):
+    """Prüft die Datei der Festlegungen {thema: {lernkarte: {regel, weitere, begruendung}}}; Fehler -> SystemExit. Gibt f zurück."""
+    for t, lks in f.items():
+        if t.startswith('_'): continue   # Kommentarfelder
+        if t not in themen: raise SystemExit(f'Festlegung: Thema {t} gibt es nicht')
+        vorhanden = [x['lernziel'] for x in themen[t]['inhalt'].get('etappen', [])]
+        for l, e in lks.items():
+            w = f'Festlegung {t}/{l}'
+            if l not in vorhanden: raise SystemExit(f'{w}: Lernkarte gibt es nicht')
+            if set(e) - {'regel', 'weitere', 'begruendung'} or not {'regel', 'begruendung'} <= set(e): raise SystemExit(f'{w}: erlaubt sind genau regel, weitere, begruendung')
+            if e['regel'] is not None and e['regel'] not in gueltig: raise SystemExit(f'{w}: Regel {e["regel"]} steht nicht in kennungen.json')
+            weitere = e.get('weitere') or []
+            if e['regel'] is None and weitere: raise SystemExit(f'{w}: „keine Regel“ (regel null) hat keine weiteren')
+            if len(weitere) > 2 or len(set(weitere)) != len(weitere) or e['regel'] in weitere or any(r not in gueltig for r in weitere):
+                raise SystemExit(f'{w}: weitere = höchstens zwei verschiedene gültige Kennungen, nicht die Hauptregel')
+            if not isinstance(e['begruendung'], str) or len(e['begruendung'].strip()) < 10: raise SystemExit(f'{w}: begruendung fehlt')
+    return f
+
+
+def bauen(festlegungen=None):
+    """festlegungen: Inhalt von regelbezug-festlegungen.json; None = Datei lesen (fehlt sie: keine)."""
     kenn = json.loads((WURZEL / 'inhalte/mathe-profi/regeln-uebersicht/kennungen.json').read_text(encoding='utf-8'))
     gueltig = {k['kennung'] for k in kenn['kennungen']}
     thema_regeln = defaultdict(set)
@@ -78,6 +104,9 @@ def bauen():
     for p in sorted(glob.glob(str(WURZEL / 'inhalte/themen/*.json'))):
         d = json.loads(Path(p).read_text(encoding='utf-8'))
         themen[d['thema_schluessel']] = d
+    if festlegungen is None:
+        festlegungen = json.loads(FESTLEGUNGEN.read_text(encoding='utf-8')) if FESTLEGUNGEN.exists() else {}
+    festlegung_pruefen(festlegungen, gueltig, themen)
     # Regeln der neuen Aufgaben je (Grundthema, Lernkarte)
     aufg_alle, aufg_fest = defaultdict(Counter), defaultdict(Counter)   # Regel oder None; fest = nur Runden bis GRUNDSTAND_BIS
     for p in sorted(glob.glob(str(WURZEL / 'inhalte/mathe-profi/rollend-*/*.json'))):
@@ -91,7 +120,7 @@ def bauen():
 
     eintraege, redaktion = {}, []
     zahl = {'gesamt': Counter(), 'klasse5': Counter(), 'klasse8': Counter(), 'rest': Counter()}
-    unbekannt = []
+    unbekannt, ueberholt = [], []
     for (t, l), c in aufg_alle.items():
         if t not in themen or l not in [x['lernziel'] for x in themen[t]['inhalt'].get('etappen', [])]:
             unbekannt.append(f'{t}/{l}')
@@ -109,6 +138,12 @@ def bauen():
                 # Eine eingespielte Zuordnung bleibt unverändert (Auflage 1209): Aufgaben späterer Runden ändern weder Hauptregel noch weitere Regeln dieser Karte,
                 # auch wenn sie eine andere (Teil-)Regel tragen; sie zählen nur für Karten, die bis dahin offen waren.
                 e, grund = fest, None
+            fl = (festlegungen.get(t) or {}).get(l)
+            if fl is not None and e['quelle'] != 'offen':
+                ueberholt.append(f'{t}/{l}')   # hat inzwischen eine Regel aus Aufgaben/Thema: Festlegung wirkt nicht
+            elif fl is not None:
+                e = {'regel': fl['regel'], 'weitere': list(fl.get('weitere') or []), 'quelle': 'redaktion', 'begruendung': fl['begruendung'].strip()}
+                if fl['regel'] is None: e['keine_regel'] = True
             if e['quelle'] == 'offen':
                 redaktion.append({'thema': t, 'lernkarte': l, 'grund': grund, 'kandidaten': sorted(set(tr) | set(r for r in aufg_alle.get((t, l), Counter()) if r))})
             lks[l] = e
@@ -119,12 +154,14 @@ def bauen():
         'hinweis': 'Je Thema und Lernkarte (Etappe, lernziel): Hauptregel (Kennung aus kennungen.json) und bis zu zwei weitere. quelle: aufgaben | thema | offen '
                    '(offen = keine Regel, siehe redaktion). Geteilte Themen (<thema>_teilN) unter dem Grundthema nachschlagen.',
         'regeln_fuer_die_zuordnung': 'aufgaben: mindestens 2 neue Aufgaben der Lernkarte mit Regel und die häufigste hat mindestens 2/3; '
-                                     'thema: das Thema steht in der Themenliste genau einer Kennung und keine Aufgabe der Lernkarte widerspricht; sonst offen.',
+                                     'thema: das Thema steht in der Themenliste genau einer Kennung und keine Aufgabe der Lernkarte widerspricht; sonst offen. '
+                                     'redaktion: offene Karte, in regelbezug-festlegungen.json festgelegt (regel null + keine_regel = ausdrücklich keine Regel, kein Verweis).',
         'teile': teile,
         'themen': eintraege,
         'redaktion': redaktion,
     }
-    zahlen = {g: {'lernkarten': sum(c.values()), 'aufgaben': c['aufgaben'], 'thema': c['thema'], 'offen': c['offen']} for g, c in zahl.items()}
+    zahlen = {g: {'lernkarten': sum(c.values()), 'aufgaben': c['aufgaben'], 'thema': c['thema'], 'redaktion': c['redaktion'], 'offen': c['offen']} for g, c in zahl.items()}
+    if ueberholt: print('Festlegung wirkt nicht (Karte hat inzwischen eine Regel aus Aufgaben/Thema), bitte aus regelbezug-festlegungen.json nehmen:', ', '.join(ueberholt), file=sys.stderr)
     return out, zahlen, unbekannt
 
 
@@ -141,7 +178,7 @@ def main():
         print('OK'); return
     ZIEL.write_text(text, encoding='utf-8')
     for g, z in zahlen.items():
-        print(f'{g:8} Lernkarten {z["lernkarten"]:4}: aus Aufgaben {z["aufgaben"]:4}, aus Thema {z["thema"]:4}, offen {z["offen"]:4}')
+        print(f'{g:8} Lernkarten {z["lernkarten"]:4}: aus Aufgaben {z["aufgaben"]:4}, aus Thema {z["thema"]:4}, Redaktion {z["redaktion"]:4}, offen {z["offen"]:4}')
     print(f'geschrieben: {ZIEL.relative_to(WURZEL)} ({len(out["redaktion"])} Lernkarten zur Redaktion)')
 
 

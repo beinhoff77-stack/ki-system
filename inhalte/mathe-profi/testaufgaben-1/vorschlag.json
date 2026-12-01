@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02",
+ "stand": "2026-12-01",
  "paket": "testaufgaben-1",
  "hinweis": "Stufe 1 – VORSCHLAG, nichts eingespielt. Vier neue Test-Aufgaben ersetzen 1:1 die alten (Vorrat test, Stufe 3, Antwort Zahl). Kennnummern der alten aus BB4/BB5 (live gelesen), Gegenprobe mit kennnummern_lesen/.",
  "aufgaben": [
@@ -15,7 +15,7 @@
    "pool_alt": "test",
    "pool_neu": "test",
    "grund": "Die alte Test-Aufgabe gehört nicht zu den anspruchsvollsten der Etappe (Gegenprüfung 1307).",
-   "aenderung": "Zwei Ungleichungen mit je einem Umdrehen (Teilen durch −2 und durch −4), danach die Lösungsmengen schneiden und die ganzen Zahlen mit einer eingeschlossenen und einer ausgeschlossenen Grenze zählen. #84 und #60 verlangen je ein Umdrehen, #86 zwei strikte Grenzen eines Terms. Nichts aus späteren Etappen: „zugleich“ und das Zählen ganzer Lösungen kommen in der Etappe schon vor (#86). Zahlantwort, nicht ratbar.",
+   "aenderung": "Zwei Ungleichungen mit je einem Umdrehen (Teilen durch −2 und durch −4), danach die Lösungsmengen schneiden und die ganzen Zahlen zwischen zwei ausgeschlossenen Grenzen zählen – die Anzahl (6) ist NICHT die Differenz der Grenzen (7), wer nur die Grenzen abzieht, liegt falsch; wer nicht umdreht, findet keine Zahl (0). #84 und #60 verlangen je ein Umdrehen, #86 zwei strikte Grenzen eines Terms. Nichts aus späteren Etappen: „zugleich“ und das Zählen ganzer Lösungen kommen in der Etappe schon vor (#86). Zahlantwort, nicht ratbar.",
    "ersetzt": {
     "kennung": null,
     "datei": "inhalte/themen/gleichungen.ungleichungen.json",
@@ -50,24 +50,31 @@
    },
    "fehlbilder": [
     {
-     "antwort": 6,
+     "antwort": 7,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Grenze −4 nicht mitgezählt (≥ wie > gelesen)",
-     "c": "6"
+     "beschreibung": "eine Grenze mitgezählt – oder einfach die Differenz der Grenzen 3 − (−4) genommen",
+     "c": "3 - (-4)"
     },
     {
      "antwort": 8,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Grenze 3 mitgezählt (< wie ≤ gelesen)",
-     "c": "8"
+     "beschreibung": "beide Grenzen mitgezählt (< wie ≤ gelesen)",
+     "c": "3 - (-4) + 1"
+    },
+    {
+     "antwort": 0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht umgedreht: x > 3 und x < −4 – dann passt keine Zahl",
+     "c": "0"
     }
    ],
    "nachrechnung": [
     [
-     "sum(1 for x in range(-50, 50) if -2*x + 7 > 1 and 5 - 4*x <= 21)",
-     7
+     "sum(1 for x in range(-50, 50) if -2*x + 7 > 1 and 5 - 4*x < 21)",
+     6
     ]
    ],
    "vergleich": [
@@ -96,13 +103,13 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Für wie viele ganze Zahlen x gilt zugleich −2x + 7 > 1 und 5 − 4x ≤ 21?"
+     "text": "Für wie viele ganze Zahlen x gilt zugleich −2x + 7 > 1 und 5 − 4x < 21?"
     },
     "o": {
-     "wert": 7
+     "wert": 6
     },
-    "w": "Erste Ungleichung: −2x + 7 > 1 ⇒ −2x > −6 ⇒ x < 3 (durch −2 geteilt, Zeichen umgedreht). Zweite: 5 − 4x ≤ 21 ⇒ −4x ≤ 16 ⇒ x ≥ −4 (durch −4 geteilt, Zeichen umgedreht). Beides zugleich: −4 ≤ x < 3, also −4, −3, −2, −1, 0, 1, 2. Das sind 7 ganze Zahlen.",
-    "c": "3 - (-4)"
+    "w": "Erste Ungleichung: −2x + 7 > 1 ⇒ −2x > −6 ⇒ x < 3 (durch −2 geteilt, Zeichen umgedreht). Zweite: 5 − 4x < 21 ⇒ −4x < 16 ⇒ x > −4 (durch −4 geteilt, Zeichen umgedreht). Beides zugleich: −4 < x < 3. Beide Grenzen gehören nicht dazu, also −3, −2, −1, 0, 1, 2. Das sind 6 ganze Zahlen.",
+    "c": "2 - (-3) + 1"
    }
   },
   {
@@ -117,7 +124,7 @@
    "pool_alt": "test",
    "pool_neu": "test",
    "grund": "Die alte Test-Aufgabe gehört nicht zu den anspruchsvollsten der Etappe (Gegenprüfung 1307).",
-   "aenderung": "Eigene Netzentscheidung: Alle drei Dreiecke haben den Umfang des Streifens (16 cm) – der Umfangsvergleich allein entscheidet nicht; erst die Seiten müssen zu den Rechtecken passen. Danach die Netzfläche aus Streifen und zwei Grundflächen (Regel der Karte). #50 ist eine Rückwärtsrechnung am Quader ohne Entscheidung, #80 eine Rechnung mit Zuschlag, #48 die reine Flächenrechnung am Dreiecksprisma. Flächen der Dreiecke sind angegeben (keine Höhe zu berechnen). Zahlantwort; jeder Fehlweg (falsches Dreieck, ein Dreieck, nur Streifen) gibt eine andere Zahl.",
+   "aenderung": "Erst eine eigene Netzentscheidung, dann die Rückwärtsrechnung von #50. Die Seiten des passenden Dreiecks stehen nicht da: von jedem Dreieck sind nur zwei Seiten und der Umfang gegeben, die dritte Seite ist zu berechnen. Bloßes Zahlenvergleichen führt in die Irre (A und C enthalten je zwei Streifenbreiten), der Umfangsvergleich allein auch (B und C haben 36 cm wie der Streifen); erst „jede Rechteckbreite = eine Dreiecksseite“ entscheidet. Danach wie #50 rückwärts: (468 − 2 · 54) : 36 = 10. #80 ist eine Rechnung mit Zuschlag, #48 die Vorwärtsrechnung am Dreiecksprisma. Flächen der Dreiecke sind angegeben (keine Höhe zu berechnen). Jeder Fehlweg (A, B, ein Dreieck, keins, Volumen) gibt eine andere Zahl.",
    "ersetzt": {
     "kennung": null,
     "datei": "inhalte/themen/messen.koerper_darstellung.json",
@@ -275,38 +282,45 @@
    },
    "fehlbilder": [
     {
-     "antwort": 166.6,
+     "antwort": 10.77,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Dreieck 4/6/6 genommen: nur der Umfang passt",
-     "c": "144 + 2 * 11.3"
+     "beschreibung": "Dreieck A genommen (zwei Seiten passen, die dritte nicht)",
+     "c": "(468 - 2 * 40.2) / 36"
     },
     {
-     "antwort": 163.6,
+     "antwort": 10.55,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Dreieck 4/5/7 genommen: nur der Umfang passt",
-     "c": "144 + 2 * 9.8"
+     "beschreibung": "Dreieck B genommen (nur der Umfang passt)",
+     "c": "(468 - 2 * 44.1) / 36"
     },
     {
-     "antwort": 156,
+     "antwort": 11.5,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur ein Dreieck gezählt",
-     "c": "144 + 12"
+     "beschreibung": "nur ein Dreieck abgezogen",
+     "c": "(468 - 54) / 36"
     },
     {
-     "antwort": 144,
+     "antwort": 13,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "nur den Streifen gezählt",
-     "c": "144"
+     "beschreibung": "die Dreiecke nicht abgezogen",
+     "c": "468 / 36"
+    },
+    {
+     "antwort": 8.7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Netzfläche wie ein Volumen durch die Grundfläche geteilt",
+     "c": "468 / 54"
     }
    ],
    "nachrechnung": [
     [
-     "(5 + 5 + 6) * 9 + 2 * 12",
-     168
+     "(468 - 2 * 54) / (9 + 12 + 15)",
+     10
     ]
    ],
    "vergleich": [
@@ -332,14 +346,14 @@
     "g": "pruefung",
     "y": "zahl",
     "f": {
-     "text": "Ein Streifen aus drei Rechtecken (5 cm, 5 cm und 6 cm breit, alle 9 cm hoch) soll mit zwei gleichen Dreiecken zu einem Prisma gefaltet werden. Zur Wahl stehen Dreiecke mit den Seiten 4 cm, 6 cm, 6 cm (Fläche etwa 11,3 cm²), 5 cm, 5 cm, 6 cm (Fläche 12 cm²) und 4 cm, 5 cm, 7 cm (Fläche etwa 9,8 cm²). Wie groß ist die Fläche des Netzes, das sich falten lässt (in cm²)?"
+     "text": "Ein Prisma wird aus einem Streifen aus drei Rechtecken und zwei gleichen Dreiecken gefaltet. Die Rechtecke sind 9 cm, 12 cm und 15 cm breit und alle gleich hoch. Zur Wahl stehen drei Dreiecke: Bei Dreieck A sind zwei Seiten 9 cm und 12 cm lang, der Umfang ist 30 cm (Fläche etwa 40,2 cm²). Bei Dreieck B sind zwei Seiten 6 cm und 15 cm lang, der Umfang ist 36 cm (Fläche etwa 44,1 cm²). Bei Dreieck C sind zwei Seiten 9 cm und 15 cm lang, der Umfang ist 36 cm (Fläche 54 cm²). Mit dem passenden Dreieck hat das ganze Netz die Fläche 468 cm². Wie hoch sind die Rechtecke (in cm)?"
     },
     "o": {
-     "wert": 168,
-     "einheit": "cm²"
+     "wert": 10,
+     "einheit": "cm"
     },
-    "w": "Alle drei Dreiecke haben den Umfang 16 cm – so lang ist auch der Streifen. Das reicht aber nicht: Jedes Rechteck wird an eine Dreiecksseite geklappt, also müssen die Seiten genau 5 cm, 5 cm und 6 cm sein. Das passt nur beim Dreieck 5 cm, 5 cm, 6 cm. Streifen: 16 cm · 9 cm = 144 cm². Zwei Dreiecke: 2 · 12 cm² = 24 cm². Netz: 144 cm² + 24 cm² = 168 cm².",
-    "c": "(5 + 5 + 6) * 9 + 2 * 12"
+    "w": "Beim Falten kommt jedes Rechteck an eine Dreiecksseite: Das Dreieck braucht genau die Seiten 9 cm, 12 cm und 15 cm. Dritte Seiten: A 30 − 9 − 12 = 9 cm (9, 9, 12 – passt nicht), B 36 − 6 − 15 = 15 cm (6, 15, 15 – passt nicht, obwohl der Umfang 36 cm gleich der Streifenlänge ist), C 36 − 9 − 15 = 12 cm (9, 12, 15 – passt). Zwei Dreiecke C: 2 · 54 cm² = 108 cm². Für den Streifen bleiben 468 cm² − 108 cm² = 360 cm². Der Streifen ist 9 + 12 + 15 = 36 cm lang, also ist er 360 : 36 = 10 cm hoch.",
+    "c": "(468 - 2 * 54) / (9 + 12 + 15)"
    }
   },
   {
@@ -354,7 +368,7 @@
    "pool_alt": "test",
    "pool_neu": "test",
    "grund": "Die alte Test-Aufgabe gehört nicht zu den anspruchsvollsten der Etappe (Gegenprüfung 1307).",
-   "aenderung": "Zwei Räder auf derselben Strecke: erst die Strecke aus dem bekannten Rad, dann rückwärts Umfang und Durchmesser des zweiten (oder über die Proportionalität u ~ d, die die Etappe lehrt, R:K9B-V068). #13 rechnet rückwärts für ein Rad, #30 vorwärts mit einer Differenz. Ergebnis mit π-Taste und mit 3,14 genau 50 – Toleranz 0.",
+   "aenderung": "Zwei Räder auf derselben Strecke: erst die Strecke aus dem bekannten Rad, dann rückwärts Umfang und Durchmesser des zweiten (oder über die Proportionalität u ~ d, die die Etappe lehrt, R:K9B-V068). #13 rechnet rückwärts für ein Rad, #30 vorwärts mit einer Differenz. Ergebnis mit π-Taste und mit 3,14 genau 50 – Toleranz 0; π kürzt sich, darum kein π-Satz (Blindlösung).",
    "ersetzt": {
     "kennung": null,
     "datei": "inhalte/themen/messen.kreisberechnung.json",
@@ -405,6 +419,13 @@
      "regel_des_fehlbilds": null,
      "beschreibung": "den Radius statt des Durchmessers angegeben",
      "c": "25"
+    },
+    {
+     "antwort": 219.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Umfang des Fahrradrads berechnet",
+     "c": "219.9"
     }
    ],
    "nachrechnung": [
@@ -432,7 +453,7 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Ein Fahrrad mit 70 cm Raddurchmesser zieht einen Kinderanhänger. Auf derselben Strecke macht ein Rad des Fahrrads 500 Umdrehungen, ein Rad des Anhängers 700 Umdrehungen. Welchen Durchmesser hat ein Anhängerrad? Runde auf ganze Zentimeter. Rechne mit der π-Taste oder mit 3,14."
+     "text": "Ein Fahrrad mit 70 cm Raddurchmesser zieht einen Kinderanhänger. Auf derselben Strecke macht ein Rad des Fahrrads 500 Umdrehungen, ein Rad des Anhängers 700 Umdrehungen. Welchen Durchmesser hat ein Anhängerrad? Runde auf ganze Zentimeter."
     },
     "o": {
      "wert": 50,
@@ -505,6 +526,13 @@
      "regel_des_fehlbilds": null,
      "beschreibung": "den Durchmesser 10 cm als Radius genommen",
      "c": "17.7"
+    },
+    {
+     "antwort": 78.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Fläche statt der Seite angegeben (Wurzel vergessen)",
+     "c": "78.5"
     }
    ],
    "nachrechnung": [

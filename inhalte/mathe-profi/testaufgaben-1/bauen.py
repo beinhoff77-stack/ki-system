@@ -2,7 +2,7 @@
 """Paket BBT1 (Testaufgaben), Stufe 1: vier neue Test-Aufgaben, die die zu leichten alten ersetzen (Gegenprüfung 1307). Nur lesend; schreibt
 vorschlag.json, kennnummern_lesen/*.sql und (mit --blind ORDNER) blind.json/soll.json.
 
-Aufruf:  python3 -I inhalte/mathe-profi/testaufgaben-1/bauen.py [--pruefen] [--blind ORDNER]
+Aufruf:  python3 -I inhalte/mathe-profi/testaufgaben-1/bauen.py [--pruefen] [--blind ORDNER [--nur BBT1-01,BBT1-02]]
 
 Maßstab (Projektleiter): Die Test-Aufgabe gehört zu den anspruchsvollsten der Etappe – gemessen an ALLEN freigegebenen Übungs-/Sicherungsaufgaben –, bleibt
 aber innerhalb dessen, was die Etappe und die früheren Etappen des Themas lehren (keine Technik einer späteren Etappe). Zahl-Antwort mit eigenem Ansatz,
@@ -25,7 +25,7 @@ sys.path.insert(0, str(WURZEL / 'tools'))
 import inhalt_pruefen as IP  # noqa: E402
 
 PI_SATZ = 'Rechne mit der π-Taste oder mit 3,14.'
-STAND = '2026-12-02'
+STAND = '2026-12-01'
 
 
 def thema(th):
@@ -43,52 +43,63 @@ def ev(e, pi=math.pi):
 # ---------------------------------------------------------------------------------------------------------------- die vier Aufgaben
 AUFGABEN = [
     dict(bb='BBT1-01', thema='gleichungen.ungleichungen', idx=61, einheit=27, alt_live=16393, g='verknuepfen',
-         f={'text': 'Für wie viele ganze Zahlen x gilt zugleich −2x + 7 > 1 und 5 − 4x ≤ 21?'},
-         o={'wert': 7}, c='3 - (-4)',
-         w='Erste Ungleichung: −2x + 7 > 1 ⇒ −2x > −6 ⇒ x < 3 (durch −2 geteilt, Zeichen umgedreht). Zweite: 5 − 4x ≤ 21 ⇒ −4x ≤ 16 ⇒ x ≥ −4 '
-           '(durch −4 geteilt, Zeichen umgedreht). Beides zugleich: −4 ≤ x < 3, also −4, −3, −2, −1, 0, 1, 2. Das sind 7 ganze Zahlen.',
-         loesung_pruefen='sum(1 for x in range(-50, 50) if -2*x + 7 > 1 and 5 - 4*x <= 21)',
-         fb=[(6, 'die Grenze −4 nicht mitgezählt (≥ wie > gelesen)', '6'), (8, 'die Grenze 3 mitgezählt (< wie ≤ gelesen)', '8')],
+         f={'text': 'Für wie viele ganze Zahlen x gilt zugleich −2x + 7 > 1 und 5 − 4x < 21?'},
+         o={'wert': 6}, c='2 - (-3) + 1',
+         w='Erste Ungleichung: −2x + 7 > 1 ⇒ −2x > −6 ⇒ x < 3 (durch −2 geteilt, Zeichen umgedreht). Zweite: 5 − 4x < 21 ⇒ −4x < 16 ⇒ x > −4 '
+           '(durch −4 geteilt, Zeichen umgedreht). Beides zugleich: −4 < x < 3. Beide Grenzen gehören nicht dazu, also −3, −2, −1, 0, 1, 2. '
+           'Das sind 6 ganze Zahlen.',
+         loesung_pruefen='sum(1 for x in range(-50, 50) if -2*x + 7 > 1 and 5 - 4*x < 21)',
+         fb=[(7, 'eine Grenze mitgezählt – oder einfach die Differenz der Grenzen 3 − (−4) genommen', '3 - (-4)'),
+             (8, 'beide Grenzen mitgezählt (< wie ≤ gelesen)', '3 - (-4) + 1'),
+             (0, 'nicht umgedreht: x > 3 und x < −4 – dann passt keine Zahl', '0')],
          vergleich=[('T:gleichungen.ungleichungen#84', 'live 33794 (laut Gegenprüfung): Parameter a aus der Lösungsmenge – EIN Umdrehen, rückwärts gedacht'),
                     ('T:gleichungen.ungleichungen#60', 'live 33809 (laut Gegenprüfung): x auf beiden Seiten lösen und vier Werte prüfen – EIN Umdrehen, Werte gegeben'),
                     ('T:gleichungen.ungleichungen#86', 'nächste Schwester: ein Term mit zwei Grenzen, beide strikt')],
-         warum='Zwei Ungleichungen mit je einem Umdrehen (Teilen durch −2 und durch −4), danach die Lösungsmengen schneiden und die ganzen Zahlen mit einer '
-               'eingeschlossenen und einer ausgeschlossenen Grenze zählen. #84 und #60 verlangen je ein Umdrehen, #86 zwei strikte Grenzen eines Terms. Nichts '
-               'aus späteren Etappen: „zugleich“ und das Zählen ganzer Lösungen kommen in der Etappe schon vor (#86). Zahlantwort, nicht ratbar.'),
+         warum='Zwei Ungleichungen mit je einem Umdrehen (Teilen durch −2 und durch −4), danach die Lösungsmengen schneiden und die ganzen Zahlen zwischen '
+               'zwei ausgeschlossenen Grenzen zählen – die Anzahl (6) ist NICHT die Differenz der Grenzen (7), wer nur die Grenzen abzieht, liegt falsch; wer '
+               'nicht umdreht, findet keine Zahl (0). #84 und #60 verlangen je ein Umdrehen, #86 zwei strikte Grenzen eines Terms. Nichts aus späteren '
+               'Etappen: „zugleich“ und das Zählen ganzer Lösungen kommen in der Etappe schon vor (#86). Zahlantwort, nicht ratbar.'),
     dict(bb='BBT1-02', thema='messen.koerper_darstellung', idx=56, einheit=28, alt_live=16541, g='pruefung',
-         f={'text': 'Ein Streifen aus drei Rechtecken (5 cm, 5 cm und 6 cm breit, alle 9 cm hoch) soll mit zwei gleichen Dreiecken zu einem Prisma gefaltet '
-                    'werden. Zur Wahl stehen Dreiecke mit den Seiten 4 cm, 6 cm, 6 cm (Fläche etwa 11,3 cm²), 5 cm, 5 cm, 6 cm (Fläche 12 cm²) und 4 cm, '
-                    '5 cm, 7 cm (Fläche etwa 9,8 cm²). Wie groß ist die Fläche des Netzes, das sich falten lässt (in cm²)?'},
-         o={'wert': 168, 'einheit': 'cm²'}, c='(5 + 5 + 6) * 9 + 2 * 12',
-         w='Alle drei Dreiecke haben den Umfang 16 cm – so lang ist auch der Streifen. Das reicht aber nicht: Jedes Rechteck wird an eine Dreiecksseite '
-           'geklappt, also müssen die Seiten genau 5 cm, 5 cm und 6 cm sein. Das passt nur beim Dreieck 5 cm, 5 cm, 6 cm. Streifen: 16 cm · 9 cm = 144 cm². '
-           'Zwei Dreiecke: 2 · 12 cm² = 24 cm². Netz: 144 cm² + 24 cm² = 168 cm².',
-         loesung_pruefen='(5 + 5 + 6) * 9 + 2 * 12',
-         fb=[(166.6, 'das Dreieck 4/6/6 genommen: nur der Umfang passt', '144 + 2 * 11.3'),
-             (163.6, 'das Dreieck 4/5/7 genommen: nur der Umfang passt', '144 + 2 * 9.8'),
-             (156, 'nur ein Dreieck gezählt', '144 + 12'), (144, 'nur den Streifen gezählt', '144')],
+         f={'text': 'Ein Prisma wird aus einem Streifen aus drei Rechtecken und zwei gleichen Dreiecken gefaltet. Die Rechtecke sind 9 cm, 12 cm und '
+                    '15 cm breit und alle gleich hoch. Zur Wahl stehen drei Dreiecke: Bei Dreieck A sind zwei Seiten 9 cm und 12 cm lang, der Umfang ist '
+                    '30 cm (Fläche etwa 40,2 cm²). Bei Dreieck B sind zwei Seiten 6 cm und 15 cm lang, der Umfang ist 36 cm (Fläche etwa 44,1 cm²). '
+                    'Bei Dreieck C sind zwei Seiten 9 cm und 15 cm lang, der Umfang ist 36 cm (Fläche 54 cm²). Mit dem passenden Dreieck hat das ganze '
+                    'Netz die Fläche 468 cm². Wie hoch sind die Rechtecke (in cm)?'},
+         o={'wert': 10, 'einheit': 'cm'}, c='(468 - 2 * 54) / (9 + 12 + 15)',
+         w='Beim Falten kommt jedes Rechteck an eine Dreiecksseite: Das Dreieck braucht genau die Seiten 9 cm, 12 cm und 15 cm. Dritte Seiten: '
+           'A 30 − 9 − 12 = 9 cm (9, 9, 12 – passt nicht), B 36 − 6 − 15 = 15 cm (6, 15, 15 – passt nicht, obwohl der Umfang 36 cm gleich der Streifenlänge '
+           'ist), C 36 − 9 − 15 = 12 cm (9, 12, 15 – passt). Zwei Dreiecke C: 2 · 54 cm² = 108 cm². Für den Streifen bleiben 468 cm² − 108 cm² = 360 cm². '
+           'Der Streifen ist 9 + 12 + 15 = 36 cm lang, also ist er 360 : 36 = 10 cm hoch.',
+         loesung_pruefen='(468 - 2 * 54) / (9 + 12 + 15)',
+         fb=[(10.77, 'Dreieck A genommen (zwei Seiten passen, die dritte nicht)', '(468 - 2 * 40.2) / 36'),
+             (10.55, 'Dreieck B genommen (nur der Umfang passt)', '(468 - 2 * 44.1) / 36'),
+             (11.5, 'nur ein Dreieck abgezogen', '(468 - 54) / 36'),
+             (13, 'die Dreiecke nicht abgezogen', '468 / 36'),
+             (8.7, 'die Netzfläche wie ein Volumen durch die Grundfläche geteilt', '468 / 54')],
          vergleich=[('T:messen.koerper_darstellung#50', 'live 16574 (laut Gegenprüfung): aus der Netzfläche rückwärts die Höhe (442 − 2 · 56) : 30 = 11'),
                     ('T:messen.koerper_darstellung#80', 'Karton für 30 Würfel mit 10 % Zuschlag, auf ganze Bögen'),
                     ('T:messen.koerper_darstellung#48', 'Dreiecksprisma: Netzfläche aus Katheten, Hypotenuse und Höhe')],
-         warum='Eigene Netzentscheidung: Alle drei Dreiecke haben den Umfang des Streifens (16 cm) – der Umfangsvergleich allein entscheidet nicht; erst die '
-               'Seiten müssen zu den Rechtecken passen. Danach die Netzfläche aus Streifen und zwei Grundflächen (Regel der Karte). #50 ist eine Rückwärtsrechnung '
-               'am Quader ohne Entscheidung, #80 eine Rechnung mit Zuschlag, #48 die reine Flächenrechnung am Dreiecksprisma. Flächen der Dreiecke sind '
-               'angegeben (keine Höhe zu berechnen). Zahlantwort; jeder Fehlweg (falsches Dreieck, ein Dreieck, nur Streifen) gibt eine andere Zahl.'),
+         warum='Erst eine eigene Netzentscheidung, dann die Rückwärtsrechnung von #50. Die Seiten des passenden Dreiecks stehen nicht da: von jedem Dreieck sind '
+               'nur zwei Seiten und der Umfang gegeben, die dritte Seite ist zu berechnen. Bloßes Zahlenvergleichen führt in die Irre (A und C enthalten je zwei '
+               'Streifenbreiten), der Umfangsvergleich allein auch (B und C haben 36 cm wie der Streifen); erst „jede Rechteckbreite = eine Dreiecksseite“ '
+               'entscheidet. Danach wie #50 rückwärts: (468 − 2 · 54) : 36 = 10. #80 ist eine Rechnung mit Zuschlag, #48 die Vorwärtsrechnung am '
+               'Dreiecksprisma. Flächen der Dreiecke sind angegeben (keine Höhe zu berechnen). Jeder Fehlweg (A, B, ein Dreieck, keins, Volumen) gibt eine '
+               'andere Zahl.'),
     dict(bb='BBT1-03', thema='messen.kreisberechnung', idx=14, einheit=29, alt_live=16680, g='transfer',
          f={'text': 'Ein Fahrrad mit 70 cm Raddurchmesser zieht einen Kinderanhänger. Auf derselben Strecke macht ein Rad des Fahrrads 500 Umdrehungen, ein '
-                    'Rad des Anhängers 700 Umdrehungen. Welchen Durchmesser hat ein Anhängerrad? Runde auf ganze Zentimeter. ' + PI_SATZ},
-         o={'wert': 50, 'einheit': 'cm'}, c='70 * 500 / 700',
+                    'Rad des Anhängers 700 Umdrehungen. Welchen Durchmesser hat ein Anhängerrad? Runde auf ganze Zentimeter.'},
+         o={'wert': 50, 'einheit': 'cm'}, c='70 * 500 / 700', pi_satz=False,
          w='Strecke: 500 · π · 70 cm ≈ 109 956 cm (mit 3,14: 109 900 cm). Ein Anhängerrad legt pro Umdrehung 109 956 cm : 700 ≈ 157,1 cm zurück – das ist '
            'sein Umfang. d = u : π ≈ 157,1 : π ≈ 50 cm (mit 3,14 ebenso). Kürzer: Der Umfang ist proportional zum Durchmesser, also d = 70 cm · 500 : 700 = 50 cm.',
          loesung_pruefen='round(500 * PI * 70 / 700 / PI)',
          wege=['500 * PI * 70 / 700 / PI', 'R(500 * R(PI * 70, 1) / 700, 2) / PI', '70 * 500 / 700'],
          fb=[(98, 'das Verhältnis falsch herum: 70 · 700 : 500', '70 * 700 / 500'), (157, 'den Umfang statt des Durchmessers angegeben', '157'),
-             (25, 'den Radius statt des Durchmessers angegeben', '25')],
+             (25, 'den Radius statt des Durchmessers angegeben', '25'), (219.9, 'nur den Umfang des Fahrradrads berechnet', '219.9')],
          vergleich=[('T:messen.kreisberechnung#13', 'Riesenrad: aus dem Bogenabstand zweier Gondeln den Durchmesser (rückwärts, ein Rad)'),
                     ('T:messen.kreisberechnung#30', 'Seil um einen Ball, 1 m länger: Abstand (Umfang → Radius, Differenz)')],
          warum='Zwei Räder auf derselben Strecke: erst die Strecke aus dem bekannten Rad, dann rückwärts Umfang und Durchmesser des zweiten (oder über die '
                'Proportionalität u ~ d, die die Etappe lehrt, R:K9B-V068). #13 rechnet rückwärts für ein Rad, #30 vorwärts mit einer Differenz. Ergebnis mit '
-               'π-Taste und mit 3,14 genau 50 – Toleranz 0.'),
+               'π-Taste und mit 3,14 genau 50 – Toleranz 0; π kürzt sich, darum kein π-Satz (Blindlösung).'),
     dict(bb='BBT1-04', thema='messen.kreisberechnung', idx=45, einheit=29, alt_live=16736, g='verknuepfen',
          f={'text': 'Ein Kreis hat den Umfang 31,4 cm. Ein Quadrat hat denselben Flächeninhalt wie dieser Kreis. Wie lang ist eine Seite des Quadrats? '
                     'Runde auf eine Nachkommastelle. ' + PI_SATZ},
@@ -99,7 +110,7 @@ AUFGABEN = [
          wege=['sqrt(PI * (31.4 / (2 * PI)) ** 2)', 'sqrt(PI * R(31.4 / (2 * PI), 2) ** 2)', 'sqrt(R(PI * R(31.4 / (2 * PI), 2) ** 2, 1))'],
          fb=[(7.9, 'gleichen Umfang statt gleicher Fläche genommen: 31,4 : 4', '31.4 / 4'),
              (19.6, 'die Fläche durch 4 geteilt statt die Seite gesucht', '78.5 / 4'),
-             (17.7, 'den Durchmesser 10 cm als Radius genommen', '17.7')],
+             (17.7, 'den Durchmesser 10 cm als Radius genommen', '17.7'), (78.5, 'die Fläche statt der Seite angegeben (Wurzel vergessen)', '78.5')],
          vergleich=[('T:messen.kreisberechnung#58', 'Radius eines Kreises mit der Fläche eines Quadrats (Fläche → r durch Probieren)'),
                     ('T:messen.kreisberechnung#40', '20 m Zaun als Quadrat oder Kreis: Flächenunterschied (Umfang → r → A)')],
          warum='Vier Schritte: Umfang → Radius (Etappe umfang), Fläche (diese Etappe), gleiche Fläche als Quadrat, Seite durch Probieren wie in #58. #58 geht von '
@@ -129,7 +140,8 @@ def pruefen():
             for p in (math.pi, 3.14):
                 for v in ((ev(w, p), round(ev(w, p), d)) if d else (round(ev(w, p)),)):   # ganze Zahlen: nur gerundet (der Text verlangt ganze Einheiten)
                     if abs(v - soll) > T + 1e-9: F(f'{k}: Weg {w} mit π = {p} gibt {v} – außerhalb der Toleranz {T}')
-        if 'kreis' in x['thema'] and PI_SATZ not in x['f']['text']: F(f'{k}: π-Satz fehlt')
+        if 'kreis' in x['thema'] and x.get('pi_satz', True) and PI_SATZ not in x['f']['text']: F(f'{k}: π-Satz fehlt')
+        if not x.get('pi_satz', True) and PI_SATZ in x['f']['text']: F(f'{k}: π-Satz soll fehlen (π kürzt sich)')
         for wert, txt, c in x['fb']:
             if abs(wert - soll) <= T: F(f'{k}: Fehlbild {wert} ({txt}) liegt in der Toleranz')
             if abs(IP.rechne(c) - IP.rechne(str(wert))) > 0.051: F(f'{k}: Fehlbild-Rechnung {c} ≠ {wert}')
@@ -210,7 +222,9 @@ select a.id, a.einheit_id, a.variante_gruppe, a.pool, a.stufe, a.typ, a.antwortt
 def blind(vs, ordner):
     ordner = Path(ordner); ordner.mkdir(parents=True, exist_ok=True)
     auf, soll, erk = [], {}, {}
+    nur = sys.argv[sys.argv.index('--nur') + 1].split(',') if '--nur' in sys.argv else None
     for v in vs['aufgaben']:
+        if nur and v['kennung'] not in nur: continue
         a, th = v['aufgabe'], v['thema']
         d = json.loads((WURZEL / f'inhalte/themen/{th}.json').read_text(encoding='utf-8'))
         et = next(e for e in d['inhalt']['etappen'] if e.get('lernziel') == v['lernkarte'])

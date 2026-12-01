@@ -1,0 +1,1625 @@
+{
+ "thema": "messen.koerper_berechnung",
+ "klasse": 5,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 145,
+ "aufgaben_abgedeckt": 230,
+ "eintraege": [
+  {
+   "schluessel": "T:messen.koerper_berechnung#0",
+   "geschwister": [
+    "T:messen.koerper_berechnung#2"
+   ],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "h"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp „Je 4 Kanten sind gleich lang“ nennt schon die Antwort (Soll 4); der erste Tippsatz („Gegenüberliegende Flächen …“) passt nicht zur Frage nach Kanten.",
+   "vorschlag": "Hinweis korrigieren."
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#1",
+   "geschwister": [
+    "T:messen.koerper_berechnung#3",
+    "T:messen.koerper_berechnung#8",
+    "T:messen.koerper_berechnung#10",
+    "T:messen.koerper_berechnung#17",
+    "T:messen.koerper_berechnung#19",
+    "T:messen.koerper_berechnung#28",
+    "T:messen.koerper_berechnung#29",
+    "T:messen.koerper_berechnung#30",
+    "T:messen.koerper_berechnung#31",
+    "T:messen.koerper_berechnung#32",
+    "T:messen.koerper_berechnung#33",
+    "T:messen.koerper_berechnung#34",
+    "T:messen.koerper_berechnung#35",
+    "T:messen.koerper_berechnung#36",
+    "T:messen.koerper_berechnung#37"
+   ],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#4",
+   "geschwister": [
+    "T:messen.koerper_berechnung#12"
+   ],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#5",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#6",
+   "geschwister": [
+    "T:messen.koerper_berechnung#14",
+    "T:messen.koerper_berechnung#16"
+   ],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#7",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#9",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#11",
+   "geschwister": [
+    "T:messen.koerper_berechnung#22"
+   ],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#13",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#15",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#18",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#20",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#21",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#23",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#24",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#25",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#26",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#27",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#38",
+   "geschwister": [
+    "T:messen.koerper_berechnung#40",
+    "T:messen.koerper_berechnung#46",
+    "T:messen.koerper_berechnung#55"
+   ],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "a"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp „O = 2ab + 2ac + 2bc.“: a, b, c sind nirgends erklärt; die Karte nennt nur a für die Würfelkante. Soll 304 m² stimmt.",
+   "vorschlag": "Hinweis korrigieren (Länge, Breite, Höhe nennen)."
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#39",
+   "geschwister": [
+    "T:messen.koerper_berechnung#51",
+    "T:messen.koerper_berechnung#53"
+   ],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#41",
+   "geschwister": [
+    "T:messen.koerper_berechnung#45",
+    "T:messen.koerper_berechnung#52"
+   ],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#42",
+   "geschwister": [
+    "T:messen.koerper_berechnung#47",
+    "T:messen.koerper_berechnung#66",
+    "T:messen.koerper_berechnung#69",
+    "T:messen.koerper_berechnung#71",
+    "T:messen.koerper_berechnung#73"
+   ],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "a"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp „O = 2ab + 2ac + 2bc.“: a, b, c sind nirgends erklärt; die Karte nennt nur a für die Würfelkante. Soll 458 cm² stimmt.",
+   "vorschlag": "Hinweis korrigieren (Länge, Breite, Höhe nennen)."
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#43",
+   "geschwister": [
+    "T:messen.koerper_berechnung#48"
+   ],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#44",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#49",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#50",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#54",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#56",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#57",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#58",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#59",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#60",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#61",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#62",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#63",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b",
+    "h"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Tipp „Malnehmen aller drei Kanten ergibt das Volumen“: Volumen steht auf keiner Karte dieses Themas, und der Tipp verrät den Inhalt von Option 0 (Soll [0]).",
+   "vorschlag": "Hinweis korrigieren."
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#64",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#65",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#67",
+   "geschwister": [
+    "T:messen.koerper_berechnung#68",
+    "T:messen.koerper_berechnung#70",
+    "T:messen.koerper_berechnung#72",
+    "T:messen.koerper_berechnung#74",
+    "T:messen.koerper_berechnung#75"
+   ],
+   "etappe": "oberflaeche",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#76",
+   "geschwister": [
+    "T:messen.koerper_berechnung#78",
+    "T:messen.koerper_berechnung#80",
+    "T:messen.koerper_berechnung#82",
+    "T:messen.koerper_berechnung#87",
+    "T:messen.koerper_berechnung#94"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#77",
+   "geschwister": [
+    "T:messen.koerper_berechnung#79",
+    "T:messen.koerper_berechnung#84",
+    "T:messen.koerper_berechnung#90",
+    "T:messen.koerper_berechnung#97"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#81",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#83",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#85",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#86",
+   "geschwister": [
+    "T:messen.koerper_berechnung#92"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#88",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#89",
+   "geschwister": [
+    "T:messen.koerper_berechnung#110",
+    "T:messen.koerper_berechnung#111",
+    "T:messen.koerper_berechnung#114",
+    "T:messen.koerper_berechnung#115",
+    "T:messen.koerper_berechnung#116",
+    "T:messen.koerper_berechnung#117"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#91",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#93",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#95",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#96",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#98",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#99",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#100",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#101",
+   "geschwister": [
+    "T:messen.koerper_berechnung#103"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#102",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#104",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#105",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#106",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#107",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#108",
+   "geschwister": [
+    "T:messen.koerper_berechnung#109",
+    "T:messen.koerper_berechnung#112",
+    "T:messen.koerper_berechnung#113"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "test",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Test: „nicht auf der Rückseite“ eines Schranks 8 dm lang, 5 dm breit: welche Fläche die Rückseite ist, steht nicht da (Soll: 8·20; Lesart 5·20 gäbe 460 statt 400 dm²).",
+   "vorschlag": "Rückseite nennen („die 8 dm breite Rückseite“)."
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#118",
+   "geschwister": [
+    "T:messen.koerper_berechnung#120",
+    "T:messen.koerper_berechnung#123",
+    "T:messen.koerper_berechnung#127",
+    "T:messen.koerper_berechnung#129",
+    "T:messen.koerper_berechnung#137"
+   ],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#119",
+   "geschwister": [
+    "T:messen.koerper_berechnung#121",
+    "T:messen.koerper_berechnung#124",
+    "T:messen.koerper_berechnung#126",
+    "T:messen.koerper_berechnung#130",
+    "T:messen.koerper_berechnung#138",
+    "T:messen.koerper_berechnung#149",
+    "T:messen.koerper_berechnung#150",
+    "T:messen.koerper_berechnung#151",
+    "T:messen.koerper_berechnung#152",
+    "T:messen.koerper_berechnung#153",
+    "T:messen.koerper_berechnung#154",
+    "T:messen.koerper_berechnung#155",
+    "T:messen.koerper_berechnung#156",
+    "T:messen.koerper_berechnung#157",
+    "T:messen.koerper_berechnung#158"
+   ],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#122",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#125",
+   "geschwister": [
+    "T:messen.koerper_berechnung#132"
+   ],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#128",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#131",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#133",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#134",
+   "geschwister": [
+    "T:messen.koerper_berechnung#142"
+   ],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#135",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#136",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#139",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "„als 2 · 2-Quadrat auf den Tisch gelegt“: Die Tischfläche kann als nicht zur Oberfläche gelesen werden (12 statt Soll 16 cm²).",
+   "vorschlag": "Hinweis ergänzen („mit der Unterseite“)."
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#140",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#141",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#143",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#144",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#145",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#146",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#147",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#148",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#159",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#160",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#161",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#162",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#163",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#164",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#165",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#166",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#167",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#168",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#169",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#170",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#171",
+   "geschwister": [
+    "T:messen.koerper_berechnung#174",
+    "T:messen.koerper_berechnung#195"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#172",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#173",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#175",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#176",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#177",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#178",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#179",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#180",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#181",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#182",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#183",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#184",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#185",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#186",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#187",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#188",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#189",
+   "geschwister": [
+    "T:messen.koerper_berechnung#193"
+   ],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#190",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#191",
+   "geschwister": [
+    "T:messen.koerper_berechnung#197"
+   ],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#192",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.koerper_berechnung#194",
+   "geschwister": [
+    "T:messen.koerper_berechnung#196"
+   ],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V085",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V086",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V087",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "„Sein Volumen ist 270 cm³“: Die Höhe ergibt sich nur über V = l · b · h; eine Volumenformel steht auf keiner Karte dieses Themas. Soll 80 cm.",
+   "vorschlag": "Formel im Aufgabentext erinnern oder Höhe angeben."
+  },
+  {
+   "schluessel": "R:R14-V088",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V089",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V090",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V091",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V092",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V093",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V094",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j",
+    "k"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Würfel mit durchgebohrtem Loch: Die Karte zusammengesetzt lehrt nur Zusammenkleben/Berührflächen; sehr schwer, der Weg steht im Tipp. Soll 256 cm².",
+   "vorschlag": "Als Bonus belassen oder Erklärung ergänzen."
+  },
+  {
+   "schluessel": "R:R14-V095",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "k"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Treppenmodell aus 6 Würfeln in drei Türmen nur in Worten beschrieben, ohne Bild; sehr schwer für Etappe zusammengesetzt. Soll 96 cm².",
+   "vorschlag": "Skizze beilegen oder als Bonus führen."
+  },
+  {
+   "schluessel": "R:R14-V096",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j",
+    "k"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Ecke herausgesägt, gefragt ist die Änderung (Soll 0): Karte lehrt nur Zusammenkleben; Ergebnis 0 überrascht und ist ohne Zeichnung schwer vorstellbar.",
+   "vorschlag": "Als Bonus belassen oder Erklärung ergänzen."
+  },
+  {
+   "schluessel": "R:R14-V097",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V098",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V099",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V184",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V185",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Frage nach dem Volumen in cm³; die Karten dieses Themas behandeln nur Kanten und Oberfläche, keine Volumenformel. Soll 72 = 6 · 4 · 3.",
+   "vorschlag": "Erklärung ergänzen oder Aufgabe sperren."
+  },
+  {
+   "schluessel": "R:K6-V186",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V187",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V188",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V189",
+   "geschwister": [],
+   "etappe": "oberflaeche",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V190",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V191",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V192",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V193",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V194",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Ein Block mit Aufbau, Weg A, Weg B und „Alles liegt auf einer Ebene“ (unklar, ob Tisch gemeint); Foto zeigt einen dichten Absatz. Soll 88 cm².",
+   "vorschlag": "Kürzen: nur einen Weg, „Ebene“ streichen."
+  },
+  {
+   "schluessel": "R:K6-V195",
+   "geschwister": [],
+   "etappe": "zusammengesetzt",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V196",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V197",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K6-V198",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "d"
+   ],
+   "kritisch": false,
+   "sichtbar_geprueft": true,
+   "beleg": "Foto: Zeile 1 bis Zeile 4 laufen ohne Zeilenumbruch ineinander („… = 24 cm³ Zeile 2: …“); schwer zu lesen. Soll: Zeile 4.",
+   "vorschlag": "Zeilen untereinander setzen (Zeilenumbruch)."
+  },
+  {
+   "schluessel": "X:5-aquarium:a",
+   "geschwister": [],
+   "etappe": "quader",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-aquarium:b",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

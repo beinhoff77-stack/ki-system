@@ -1251,8 +1251,7 @@ const lernSysStufe = (y, n) => (y.sa === 'ib_myp' ? y.label(n) : `${y.kurz} ${n}
 // sonst { pz (null = keine Pflicht-Etappen → „–“), flF/flN (Pflichtflüge laut Server), haupt }. Flüge aus der Übersicht heißen „alle Flüge“.
 function lernEtappenInfo(sj, y, n) {
   if (!sj || !n) return null; const k = y.sa === 'ib_myp' ? n + 5 : n; const r = lernLwRingAusStand(sj, y.sa, k); if (!r) return null;
-  const x = (sj.klassen || []).find((q) => Number(q.klasse) === Number(k)) || {};
-  return { pz: r.pz !== null && r.pz !== undefined && r.alle ? Math.round(Number(r.pz)) : null, flF: r.fertig, flN: r.themen, haupt: !!x.haupt };
+  return { pz: r.pz !== null && r.pz !== undefined && r.alle ? Math.round(Number(r.pz)) : null, flF: r.fertig, flN: r.themen, haupt: r.haupt, lehrplan: r.lehrplan }; // App-23: haupt aus demselben Baustein
 }
 function lernEtappenPz(sj, y, n) { const i = lernEtappenInfo(sj, y, n); return i ? i.pz : null; }
 const lernPzText = (pz) => (pz === null || pz === undefined ? '–' : `${pz} %`); // App-18: fehlender Nenner überall gleich: „–“ statt „0 %“
@@ -1492,7 +1491,8 @@ function lernStandZellen(u, k) {
   const m = lernStandModell(u, k);
   return LERN_SYS.map((y) => { const kl = m.stufe(y.sa); const c = m.zahl(y.sa, kl);
     if (y.sa === 'ib_myp' && !kl) return { y, sa: y.sa, text: '– (ab Kl. 6)', lang: 'noch kein MYP-Jahr', pz: null }; // I-8: kurz in Tabelle und Karten
-    return { y, sa: y.sa, text: y.sa === 'ib_myp' ? y.label(kl) : 'Kl. ' + kl, pz: c.n ? lernPz(c.f, c.n) : null, f: c.f, n: c.n, eigen: y.sa === (k.schulart || 'gym_by') }; });
+    const r = k.schuljahr_stand?.schularten ? lernLwRingAusStand(k.schuljahr_stand, y.sa, y.sa === 'ib_myp' ? kl + 5 : kl) : null; // App-23: Etappen-Prozent je Schulart
+    return { y, sa: y.sa, text: y.sa === 'ib_myp' ? y.label(kl) : 'Kl. ' + kl, pz: c.n ? lernPz(c.f, c.n) : null, f: c.f, n: c.n, eigen: y.sa === (k.schulart || 'gym_by'), ring: r }; });
 }
 // LA-2/LS „Zu tun“: rot (seit 3 Tagen kein Lerntag, Rückreise) → gelb (Fehler offen nach „Was wackelt“; ohne neue Zählung: Etappe wackelt, noch nicht besprochen)
 // → blau (Wunsch einlösen, neue Antwort auf einen Auftrag). Höchstens 4 Zeilen sichtbar, der Rest hinter „n weitere“. Rechts je Zeile das Ziel.
@@ -1578,7 +1578,9 @@ function lernLsSchuljahr(u, k) {
   // App-14: eigene Schulart = Etappen-Prozent (wie Reisekarte und „Mein Weg“); fehlt schuljahr_stand, eindeutig als Flüge beschriftet; andere Schularten = Flüge
   const etappen = ring && ring.pz !== null && ring.pz !== undefined; const pz = etappen ? Math.round(Number(ring.pz)) : z.pz;
   const wo = sa === 'ib_myp' ? (stufe ? y.label(stufe) : 'noch kein MYP-Jahr') : `Klasse ${stufe || k.klasse}`;
-  const andere = zellen.filter((x) => x.sa !== sa).map((x) => (x.lang ? 'IB MYP: ab Kl. 6' : `${x.y.sa === 'ib_myp' ? 'IB' : x.y.name} ${x.text}: ${x.n ? `${x.f}/${x.n} Flüge gelandet` : '–'}`)).join(' · ');
+  // App-23: mit schularten je Schulart Etappen-Prozent und Pflichtflüge (ohne Nenner „–“); sonst wie bisher die Flüge
+  const andere = zellen.filter((x) => x.sa !== sa).map((x) => (x.lang ? 'IB MYP: ab Kl. 6' : `${x.y.sa === 'ib_myp' ? 'IB' : x.y.name} ${x.text}: ${x.ring ? `${lernPzText(x.ring.pz)} · ${x.ring.fertig}/${x.ring.themen} Pflichtflüge`
+    : x.n ? `${x.f}/${x.n} Flüge gelandet` : '–'}`)).join(' · ');
   return [el('span', { class: 'lst-wert' }, pz === null || pz === undefined ? `${wo}: noch keine Themen` : etappen ? [el('b', {}, `${pz} %`), ` der Etappen von ${wo} gelandet`] : [el('b', {}, `${z.f}/${z.n}`), ` Flüge von ${wo} gelandet`]),
     pz === null || pz === undefined ? null : el('span', { class: 'lst-balken lst-sj', 'aria-hidden': 'true' }, el('i', { style: `width:${pz}%` })),
     el('details', { class: 'lst-schularten' }, el('summary', {}, 'andere Schularten'), el('p', {}, andere))];
@@ -5335,7 +5337,9 @@ function lernWegStand(d, merk, tiefer = []) {
     lernMiniLinien(m, (q, k2) => (k2 ? `${basis}-${q.sa}-${k2}` : basis), d.schuljahr),
     el('section', { class: 'lr-karte-box lr-linienbox' }, lernLinienplan(m, (q, n2) => `${basis}-${q.sa}-${n2}`, null, d.schuljahr)),
     lernSjHaupt(d) ? el('p', { class: 'lr-sj-hauptzeile' }, el('b', {}, `Mein Schuljahr: ${lernSjHaupt(d).wo} · ${lernPzText(lernSjHaupt(d).pz)}`), ` · ${lernSjHaupt(d).flF} von ${lernSjHaupt(d).flN} Pflichtflügen gelandet`) : null, // App-18: Hauptklasse wie auf der Reisekarte
-    el('p', { class: 'lr-leise lr-mass-erkl' }, 'Prozent = gelandete Etappen der Klasse (wie auf der Reisekarte). „Pflichtflüge“ zählt der Server je Klasse, „Flüge“ alle Flüge der Klasse. „eingestuft“ = von dir gewählter Klassenstand.'),
+    el('p', { class: 'lr-leise lr-mass-erkl' }, d.schuljahr?.schularten // App-23: mit schularten gilt Prozent in jeder Schulart
+      ? 'Prozent = gelandete Etappen der Pflicht-Flüge dieser Klasse im Lehrplan der jeweiligen Schulart. Ein Flug zählt in jeder Schulart, in der er vorkommt. „eingestuft“ = von dir gewählter Klassenstand.'
+      : 'Prozent = gelandete Etappen der Klasse (wie auf der Reisekarte). „Pflichtflüge“ zählt der Server je Klasse, „Flüge“ alle Flüge der Klasse. „eingestuft“ = von dir gewählter Klassenstand.'),
     el('p', { class: 'lr-leise' }, 'Tippe auf eine Haltestelle – dann siehst du, wie weit du in jedem Kontinent bist.')] : [];
   const merkFehlt = merk === null; // TEMPO: Merkheft kommt noch
   const mm = new Map((merk || []).map((m) => [m.einheit_id, m]));
@@ -6642,11 +6646,18 @@ function lernMxZusatzGruppe(x, gruppe) {
   return !!(z && typeof z === 'object' && z[gruppe]);
 }
 // Ring aus schuljahr_stand (gleiche Zahlen wie „Mein Schuljahr“): null, wenn die Klasse dort fehlt
+// App-23 (SJ-S3 „Prozent überall“, inhalte/plan/sj-s3-schnittstelle.md): liefert der Server schuljahr_stand.schularten, kommt der Baustein aus
+// schularten[sa].klassen – für JEDE Schulart und Klasse 5–10 (IB: MYP-Jahr + 5). Ohne das Feld (Server noch alt) wie bisher: nur die eigene Schulart aus klassen[].
+// Ohne Pflicht-Etappen (etappen.gesamt 0) ist pz null → „–“, nie „0 %“ und nie „geschafft“.
 function lernLwRingAusStand(sj, sa, k) {
-  if (!sj || (sj.schulart && sj.schulart !== sa)) return null; const x = (sj.klassen || []).find((y) => Number(y.klasse) === Number(k)); if (!x) return null;
+  if (!sj) return null; const neu = !!sj.schularten && typeof sj.schularten === 'object';
+  const quelle = neu ? sj.schularten[sa]?.klassen : (sj.schulart && sj.schulart !== sa ? null : sj.klassen);
+  const x = (Array.isArray(quelle) ? quelle : []).find((y) => Number(y.klasse) === Number(k)); if (!x) return null;
   const rg = x.ring || {}; const r = { sa, k, themen: Number(x.fluege?.gesamt) || 0, fertig: Number(x.fluege?.fertig) || 0, alle: Number(x.etappen?.gesamt) || 0,
     kann: Number(rg.kann) || 0, wdh: Number(rg.wdh) || 0, an: Number(rg.an) || 0, ausStand: true };
   r.gelandet = Number(x.etappen?.gelandet) || r.kann + r.wdh + r.an; r.pz = x.prozent ?? (r.alle ? Math.round((100 * r.gelandet) / r.alle) : null);
+  if (neu && !r.alle) r.pz = null; // Regel 7: 0/0 ist kein Prozent
+  r.haupt = !!x.haupt; r.lehrplan = x.lehrplan || null; r.schularten = neu;
   r.text = `${LERN_LW_SA[sa]} ${sa === 'ib_myp' ? k - 5 : k}: ${r.gelandet} von ${r.alle} Etappen gelandet · ${r.fertig}/${r.themen} Themen fertig`;
   return r;
 }

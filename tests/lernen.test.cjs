@@ -9370,3 +9370,37 @@ test('App-22/2: Figurenkarten (Flächen und Körper) bei 360/400/820/1280, hell 
     await page.close();
   }
 });
+
+// ---------- App-23 (0.98.0): „Prozent überall“ – schuljahr_stand.schularten (SJ-S3), rückwärtskompatibel ----------
+const A23_BAU = (klasse, prozent, ff, fg, eg, haupt = false, extra = {}) => ({ klasse, myp_jahr: extra.myp ?? null, haupt, prozent, fluege: { gesamt: fg, fertig: ff, offen: fg - ff },
+  etappen: { gesamt: eg, gelandet: prozent === null ? 0 : Math.round((prozent * eg) / 100), offen: 0 }, ring: { kann: 0, wdh: 0, an: 0 }, lehrplan: { fluege: fg + 1, ohne_inhalt: 1, pflicht: fg, pflicht_ohne_inhalt: 0 } });
+const A23_SJ = () => { const sj = KJ_SJ(5); sj.schularten = {
+  gym_by: { eigen: true, gruppe: 'gym_by', klassen: [A23_BAU(5, 26, 2, 15, 112, true), A23_BAU(6, 0, 0, 11, 82), A23_BAU(7, 5, 0, 12, 70), A23_BAU(8, 0, 0, 14, 90), A23_BAU(9, 0, 0, 12, 80), A23_BAU(10, null, 0, 0, 0)] },
+  rs_by: { eigen: false, gruppe: 'rs_I', klassen: [A23_BAU(5, 40, 3, 9, 60, true), A23_BAU(6, null, 0, 0, 0), A23_BAU(7, 12, 1, 8, 50), A23_BAU(8, 100, 0, 0, 0), A23_BAU(9, 0, 0, 9, 55), A23_BAU(10, 0, 0, 7, 40)] },
+  ib_myp: { eigen: false, gruppe: 'myp_standard', klassen: [6, 7, 8, 9, 10].map((k, i) => A23_BAU(k, i === 0 ? 31 : 0, i === 0 ? 2 : 0, 8, 50, false, { myp: k - 5 })) } };
+  return sj; };
+test('App-23: mit schularten zeigt jeder Ring und jede Kopfkachel die Etappen-Prozentzahl seiner Schulart (null → „–“, 0/0 nie ✓), Lehrer-Kachel „andere Schularten“ mit Prozent; ohne Feld bleibt die bisherige Anzeige', async (t) => {
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ sj: A23_SJ() }) }); await page.setViewportSize({ width: 400, height: 900 });
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor();
+    const minis = await page.locator('.lr-mini').allInnerTexts(); const rs = minis.find((x) => /^RS/.test(x.trim())) || '';
+    assert.match(minis.find((x) => /^GYM/.test(x.trim())), /26 % · 2\/15 Pflichtflüge/); assert.match(rs, /40 % · 3\/9 Pflichtflüge/, JSON.stringify(minis));
+    const ringe = Object.fromEntries(await page.locator('.lr-lp-halt').evaluateAll((as) => as.map((a) => [a.getAttribute('aria-label').replace(/ – deine Stufe$/, ''), a.querySelector('.lr-lp-wert')?.textContent || ''])));
+    const rk = (re) => Object.entries(ringe).find(([l]) => re.test(l)) || ['', ''];
+    assert.match(rk(/^Realschule Klasse 7/)[0], /12 Prozent der Etappen, 1 von 8 Pflichtflügen gelandet/); assert.equal(rk(/^Realschule Klasse 7/)[1], '12%');
+    assert.match(rk(/^Realschule Klasse 6/)[0], /keine Pflicht-Etappen/); assert.equal(rk(/^Realschule Klasse 6/)[1], '–');
+    assert.equal(rk(/^Realschule Klasse 8/)[1], '–', '0/0 mit prozent 100 vom Server: kein ✓, „–“');
+    assert.equal(rk(/^Gymnasium Klasse 10/)[1], '–'); assert.equal(rk(/^Gymnasium Klasse 7/)[1], '5%');
+    assert.match(rk(/^IB MYP-Jahr 1/)[0], /31 Prozent der Etappen, 2 von 8 Pflichtflügen gelandet/); assert.equal(rk(/^IB MYP-Jahr 1/)[1], '31%');
+    assert.match(await page.locator('.lr-mass-erkl').innerText(), /im Lehrplan der jeweiligen Schulart/);
+    await page.screenshot({ path: path.join(root, 'test-results/app23-stand-400-mit-feld.png'), fullPage: true });
+    await page.goto(origin + '/#/lernen'); const a = page.locator('.lst-kind', { hasText: 'Kind A' }); await a.waitFor();
+    await a.locator('.lst-z-schuljahr').getByText('andere Schularten').click();
+    assert.equal(await a.locator('.lst-schularten p').innerText(), 'Realschule Kl. 5: 40 % · 3/9 Pflichtflüge · IB MYP: ab Kl. 6');
+    await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ sj: KJ_SJ(5) }) }); await page.setViewportSize({ width: 400, height: 900 }); // ohne Feld: wie bisher
+    await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor();
+    const rs = (await page.locator('.lr-mini').allInnerTexts()).find((x) => /^RS/.test(x.trim())) || ''; assert.doesNotMatch(rs, /%/); assert.match(rs, /Flüge/);
+    const r7 = await page.locator('.lr-lp-halt').evaluateAll((as) => as.map((a) => a.getAttribute('aria-label')).find((l) => /^Realschule Klasse 7/.test(l)));
+    assert.match(r7, /von \d+ Flügen gelandet/); assert.doesNotMatch(await page.locator('.lr-mass-erkl').innerText(), /jeweiligen Schulart/);
+    await page.screenshot({ path: path.join(root, 'test-results/app23-stand-400-ohne-feld.png'), fullPage: true }); await page.close(); }
+});

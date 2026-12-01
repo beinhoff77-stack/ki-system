@@ -1176,27 +1176,53 @@
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
-   "idee": "anteil_halbieren",
+   "idee": "saft_zur_ganzen_schorle",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "2 * (1 + 3) - 1"
+    "200 * 8",
+    "200 * 8 - 200 - 600",
+    "(200 * 8 - 200) / 200"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 6,
-     "rechnung": "3 * 2",
+     "antwort": 1800,
+     "rechnung": "1600 + 200",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Wasserteile verdoppelt; dann ist der Saftanteil ein Siebtel und nicht die Hälfte von einem Viertel"
+     "beschreibung": "1 : 8 als Saft : Wasser gelesen: 1 600 ml Wasser, dazu 200 ml Saft, also 1 600 + 200"
     },
     {
-     "luecke": 1,
-     "antwort": 8,
-     "rechnung": "2 * (1 + 3)",
+     "luecke": 2,
+     "antwort": 1000,
+     "rechnung": "1600 - 600",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den halbierten Anteil (ein Achtel) bestimmt, aber 8 Teile Wasser statt 8 Teile Schorle genommen"
+     "beschreibung": "1 : 8 als Saft : Wasser gelesen: 1 600 ml Wasser nötig, also 1 600 − 600"
+    },
+    {
+     "luecke": 2,
+     "antwort": 600,
+     "rechnung": "600",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Wasser einfach verdoppelt: 600 ml dazu"
+    },
+    {
+     "luecke": 3,
+     "antwort": 8,
+     "rechnung": "8",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Verhältnis Saft : ganze Schorle als Saft : Wasser übernommen"
+    },
+    {
+     "luecke": 3,
+     "antwort": 6,
+     "rechnung": "1200 / 200",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Wasser verdoppelt: 1 200 ml Wasser und 1 200 : 200 = 6 Teile Wasser auf 1 Teil Saft"
     }
    ],
    "regel": "rr.verhaeltnis",
@@ -1208,19 +1234,23 @@
     "g": "darstellung",
     "y": "luecken",
     "f": {
-     "text": "Eine Schorle enthält Saft und Wasser im Verhältnis 1 : 3. Durch Zugabe von Wasser soll der Anteil des Safts an der ganzen Schorle halbiert werden. In welchem Verhältnis stehen Saft und Wasser danach?",
-     "schablone": "Saft : Wasser = 1 : □",
+     "text": "Eine Schorle besteht aus 200 ml Saft und 600 ml Wasser. Es wird nur Wasser dazugegossen, bis in je 8 ml der Schorle genau 1 ml Saft ist. Wie viel ml Schorle sind es dann, wie viel ml Wasser wurden dazugegossen, und in welchem Verhältnis stehen Saft und Wasser danach?",
+     "schablone": "ganze Schorle: □ ml; dazugegossen: □ ml; Saft : Wasser = 1 : □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
+      1600,
+      800,
       7
      ]
     },
     "c": [
-     "2 * (1 + 3) - 1"
+     "200 * 8",
+     "200 * 8 - 200 - 600",
+     "(200 * 8 - 200) / 200"
     ],
-    "w": "Bei 1 : 3 hat die Schorle 1 + 3 = 4 Teile, der Saftanteil ist 1/4. Halbiert ist er 1/8: Auf 1 Teil Saft kommen dann insgesamt 8 Teile Schorle, also 7 Teile Wasser. Saft : Wasser = 1 : 7. Verdoppelt man nur das Wasser (1 : 6), ist der Saftanteil 1/7, nicht die Hälfte von 1/4."
+    "w": "1 ml Saft auf 8 ml Schorle heißt Saft : ganze Schorle = 1 : 8. Mit 200 ml Saft: 1 : 8 = 200 : x, also 1 · x = 8 · 200 und x = 1 600 ml Schorle. Darin sind 200 ml Saft und 1 400 ml Wasser; vorher waren es 600 ml Wasser, also wurden 800 ml dazugegossen. Saft : Wasser = 200 : 1 400 = 1 : 7. Das Verhältnis 1 : 8 vergleicht den Saft mit der ganzen Schorle, das Verhältnis 1 : 7 den Saft mit dem Wasser."
    }
   },
   {

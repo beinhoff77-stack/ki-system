@@ -1,4 +1,4 @@
-# Welle 1: Nachbesserung der Test-Aufgaben (Endstand nach Runde 2)
+# Welle 1: Nachbesserung der Test-Aufgaben (Endstand nach Runde 3)
 
 Stand 01.12.2026, Zweig `schreiber-w1-fix2` (auf `lernen-app` 20d8c8f2). Nicht eingespielt; SQL-Pakete (`tools/tests/aus/`) nicht gebaut oder geändert.
 
@@ -6,14 +6,15 @@ Stand 01.12.2026, Zweig `schreiber-w1-fix2` (auf `lernen-app` 20d8c8f2). Nicht e
 
 - **Runde 1:** Sechs Befunde stammen aus der Blindlösung der Welle 1: VT1A-031, VT1A-051, VT1B-027, VT1B-032, VT1B-037 und VT2-098. Ein Befund stammt aus dem Pilot am Testkind: VT2-038. Alle sieben waren Test-Aufgaben (Pool `test`).
 - **Runde 2:** Die Gegenprüfung (Werkstatt-Nachricht 1300) befand alle sieben Sollantworten für eindeutig und richtig. Ihr Urteil lautete trotzdem „vor dem Einspielen fachlich nachbessern“. Daraus folgen drei Aufträge: VT1A-031 und VT1B-037 noch einmal neu schreiben, und die Etappen ueber_kreuz und scheinloesung so ordnen, dass der Test die anspruchsvollste Aufgabe ist. Deshalb sind die Geschwister VT1B-028, VT1B-030 und VT1B-033 neu im Umfang. Sie wurden einfacher gemacht; die alten, zu schweren Tests kommen nicht zurück.
+- **Runde 3:** In der Blindlösung der Runde 2 stimmten alle sieben Antworten mit dem Soll überein, und die Reihenfolge der Schwere passte in ueber_kreuz und scheinloesung. In der Etappe verhaeltnis blieb ein Rest: Die Korrektur VT1B-039 (Saftanteil halbieren, ohne Mengen, Wort „Anteil“) war abstrakter als der Test VT1B-037. Darum ist VT1B-039 neu im Umfang.
 
-## Gegenüber dem eingespielten Stand geänderte Kennungen (10)
+## Gegenüber dem eingespielten Stand geänderte Kennungen (11)
 
-Verglichen wurde mit dem eingefrorenen Inhaltsstand der Welle 1 (`tools/vtest_sql.py`, Commit 2b6ffef5). Geändert haben sich genau zehn Kennungen:
+Verglichen wurde mit dem eingefrorenen Inhaltsstand der Welle 1 (`tools/vtest_sql.py`, Commit 2b6ffef5). Geändert haben sich genau elf Kennungen:
 
-VT1A-031, VT1A-051, VT1B-027, VT1B-028, VT1B-030, VT1B-032, VT1B-033, VT1B-037, VT2-038, VT2-098.
+VT1A-031, VT1A-051, VT1B-027, VT1B-028, VT1B-030, VT1B-032, VT1B-033, VT1B-037, VT1B-039, VT2-038, VT2-098.
 
-Pool und Stufe sind bei allen gleich geblieben (Tests Stufe 3; 028 und 033 Korrektur, Stufe 2; 030 Sicherung, Stufe 3). Typ, Form und Antwortform haben sich bei einigen Aufgaben geändert; die Gegenprüfung hat das akzeptiert:
+Pool und Stufe sind bei allen gleich geblieben (Tests Stufe 3; 028, 033 und 039 Korrektur, Stufe 2; 030 Sicherung, Stufe 3). Typ, Form und Antwortform haben sich bei einigen Aufgaben geändert; die Gegenprüfung hat das akzeptiert:
 
 | Kennung | Rolle | Typ alt → neu | Form alt → neu | Antwortform alt → neu |
 |---|---|---|---|---|
@@ -25,6 +26,7 @@ Pool und Stufe sind bei allen gleich geblieben (Tests Stufe 3; 028 und 033 Korre
 | VT1B-032 | test | parameter → transfer | – (gleich) | luecken (gleich) |
 | VT1B-033 | korrektur | umkehr (gleich) | umkehren (gleich) | zahl (gleich) |
 | VT1B-037 | test | transfer (gleich) | – → zwei_wege | zahl → luecken |
+| VT1B-039 | korrektur | darstellung (gleich) | bruecke (gleich) | luecken (gleich) |
 | VT2-038 | test | transfer (gleich) | – (gleich) | luecken (gleich) |
 | VT2-098 | test | transfer (gleich) | – (gleich) | zahl (gleich) |
 
@@ -112,6 +114,14 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 - **Fehlbilder:** 1 000 (Glieder vertauscht); 160 (die 100 in Beas Klammer übersehen); 660 (Alis x als Zugabe gelesen), 460 (Beas x als ganzen Zucker gelesen), 500 (die Zugabe vergessen).
 - **Abgrenzung:** 039 fragt nach dem Anteil am Ganzen (Saftanteil halbieren). Hier geht es um das Verhältnis der Zutaten und die Bedeutung der Unbekannten in zwei Ansätzen.
 
+### VT1B-039 (gleichungen.bruch, verhaeltnis, korrektur) – Runde 3 konkreter
+
+- **Alter Mangel:** Gefragt war „Saft : Wasser = 1 : 3, der Saftanteil soll halbiert werden“, ohne Mengen. Das Wort „Anteil“ ist auf den Karten nicht eingeführt, und die Verhältnisgleichung der Karte wurde nicht gebraucht. Damit war die Aufgabe abstrakter als der Test 037.
+- **Neu (konkrete Mengen, ohne das Wort „Anteil“):** „Eine Schorle besteht aus 200 ml Saft und 600 ml Wasser. Es wird nur Wasser dazugegossen, bis in je 8 ml der Schorle genau 1 ml Saft ist. Wie viel ml Schorle sind es dann, wie viel ml Wasser wurden dazugegossen, und in welchem Verhältnis stehen Saft und Wasser danach?“ Der Kern bleibt: Das Verhältnis Saft zu ganzer Schorle (1 : 8) ist vom Verhältnis Saft zu Wasser (1 : 7) zu unterscheiden. Der naheliegende Weg ist die Verhältnisgleichung 1 : 8 = 200 : x.
+- **Lösung: 1 600 ml; 800 ml; 1 : 7.** 1 · x = 8 · 200, also x = 1 600 ml Schorle. Darin sind 1 400 ml Wasser; dazugegossen wurden 1 400 − 600 = 800 ml. Saft : Wasser = 200 : 1 400 = 1 : 7.
+- **Fehlbilder:** 1 800 und 1 000 (1 : 8 als Saft : Wasser gelesen); 600 und 1 : 6 (Wasser verdoppelt; die Falle 1 : 6 bleibt als Fehlbild); 1 : 8 (Verhältnis zur ganzen Schorle übernommen).
+- **Abgrenzung:** 037 (Test) hat zwei Ansätze mit verschiedener Bedeutung von x beim Teig, beide vergleichen Zutat mit Zutat. 038 unterscheidet additiv und multiplikativ (Alter oder Rezept). 040 lässt zu beiden Zahlen 10 addieren. 041 schreibt ein Verhältnis als Prozent. 039 ist die einzige Aufgabe, die eine Zutat mit dem Ganzen vergleicht. Sie arbeitet wie 037 mit Mengen und einer Verhältnisgleichung, aber mit nur einem Ansatz und ohne den Vergleich zweier Deutungen; sie ist also nicht abstrakter als der Test.
+
 ### VT2-098 (zahlen.natuerlich, strahl_eintragen, test) – Runde 1
 
 - **Alter Mangel:** Die Aufgabe lief auf das kleinste gemeinsame Vielfache hinaus; das ist kein Stoff der Klasse 5.
@@ -129,7 +139,7 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 ## Gegenrechnung und Prüfungen (Endstand)
 
 - `vtest-1a/gegenrechnung.py`: 031 liest die vier Umformungen aus dem Fragetext und wertet sie für □ = 200 … 9 900 aus. 051 probiert die Einnahmen durch. Ergebnis: 195 Sollantworten, **0 Abweichungen**.
-- `vtest-1b/gegenrechnung.py`: neue Schlüssel für 028, 030 und 033 (Durchprobieren auf dem Bruch-Raster mit Nennerprüfung) und für 037 (Alis und Beas Gleichung je durchprobiert); dazu 027 und 032 aus Runde 1. Ergebnis: 211 Aufgaben, davon 137 ganz neu berechnet, **0 Abweichungen**.
+- `vtest-1b/gegenrechnung.py`: neue Schlüssel für 028, 030 und 033 (Durchprobieren auf dem Bruch-Raster mit Nennerprüfung), für 037 (Alis und Beas Gleichung je durchprobiert) und für 039 (Wasser in ml dazugießen, bis Saft : ganze Schorle = 1 : 8); dazu 027 und 032 aus Runde 1. Ergebnis: 211 Aufgaben, davon 137 ganz neu berechnet, **0 Abweichungen**.
 - `vtest-2/gegenrechnung.py`: **0 Abweichungen**; vtest-2 ist in Runde 2 unverändert.
 - `bauen.py` in vtest-1a und vtest-1b: jeweils „OK“, `tools/vorrat_pruefen.py` 0 Meldungen. Bei 033 hat der Doppelungsvergleich in 1b eine erste Zahlenwahl abgelehnt (gleiche Zahlenmenge und gleicher Sollwert wie Bestandsaufgaben). Die Aufgabe hat jetzt andere Zahlen und den Zahlenbereich 1 bis 20 für c.
 - `python3 -I tools/vtest_pruefen.py --runde 1a`, `--runde 1b`, `--runde 2`: jeweils „OK – keine Fehler“.
@@ -137,6 +147,6 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 
 ## Offen
 
-1. Die Blindlösung der Runde-2-Fassungen steht noch aus. Die Eingaben für den getrennten Leser liegen unter `/home/claude/arbeit/blind-w1fix2/` (a.json: VT1A-031; b.json: die Etappen ueber_kreuz, scheinloesung und verhaeltnis im Zusammenhang).
+1. Die Blindlösung der Runde 2 ergab sieben ok. Die Blindlösung der neuen VT1B-039 steht noch aus; die Eingabe für den getrennten Leser liegt in `/home/claude/arbeit/blind-w1fix3/b.json` (die ganze Etappe verhaeltnis: 037 bis 041).
 2. VT1A-031 ist eine Zählaufgabe mit den Antworten 0 bis 4. Raten trifft mit etwa 20 %. Jede der vier Zeilen muss aber richtig beurteilt sein.
 3. Nähe unter Geschwistern bei verschiedenem Zugang: 031 und 034 (Umformungen beurteilen; dort feste Zahlen, eine Zeile wählen), 051 und 054, 098 und 097.

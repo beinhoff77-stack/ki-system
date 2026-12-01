@@ -234,7 +234,9 @@ NEU.update({
     "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2": lambda: (lambda ali, bea: [ali, bea, 400 + 100 + bea])(
         next(x for x in range(0, 2001) if F(5, 2) == F(400, x or 1) and x), next(x for x in range(0, 2001) if F(5, 2) == F(400, 100 + x))),
     "Mia ist 6 Jahre alt": lambda: [10 + (9 - 6), F(9, 6) * 10],
-    "Eine Schorle enthält Saft und Wasser im Verhältnis 1 : 3": lambda: [next(w for w in range(1, 100) if 2 * (1 + w) == 2 * 2 * (1 + 3))],
+    # Nachbesserung Welle 1, Runde 3 (039): Wasser in ml dazugießen, bis Saft : ganze Schorle = 1 : 8
+    "Eine Schorle besteht aus 200 ml Saft und 600 ml Wasser": lambda: (lambda w: [200 + 600 + w, w, F(600 + w, 200)])(
+        next(w for w in range(0, 5001) if F(200, 200 + 600 + w) == F(1, 8))),
     "Für zwei positive Zahlen a und b gilt a : b = 4 : 5": lambda: (F(50) - 40) / 40 * 100,
 })
 

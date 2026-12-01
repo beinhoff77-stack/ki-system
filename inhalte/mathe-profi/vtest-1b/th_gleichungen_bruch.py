@@ -316,15 +316,23 @@ neu(T, "verhaeltnis", "korrektur", "einkleidung", L(
     {0: [(15, "auch beim Alter das Verhältnis beibehalten; beim Älterwerden bleibt aber der Altersunterschied gleich", "10 * 3 / 2")],
      1: [(13, "beim Rezept den Unterschied 3 beibehalten statt das Verhältnis", "10 + 3")]}),
     form="bruecke", lp=LP, idee="additiv_oder_multiplikativ_modell")
-# Korrektur 2: Verhältnis und Anteil – Saftanteil halbieren
+# Korrektur (Stufe 2), Runde 3 der Nachbesserung Welle 1 (Blindlösung Runde 2): bisher „Saftanteil halbieren“ ohne Mengen und mit dem Wort „Anteil“ – abstrakter als der Test.
+# Jetzt mit Mengen: Saft zur ganzen Schorle (1 : 8) vom Verhältnis Saft zu Wasser unterscheiden; Weg über die Verhältnisgleichung 1 : 8 = 200 : x.
 neu(T, "verhaeltnis", "korrektur", "darstellung", L(
-    "Eine Schorle enthält Saft und Wasser im Verhältnis 1 : 3. Durch Zugabe von Wasser soll der Anteil des Safts an der ganzen Schorle halbiert werden. In welchem Verhältnis stehen Saft und Wasser danach?",
-    "Saft : Wasser = 1 : □", [7], ["2 * (1 + 3) - 1"], [next(w for w in range(1, 100) if F(1, 1 + w) == F(1, 2) * F(1, 1 + 3))],
-    "Bei 1 : 3 hat die Schorle 1 + 3 = 4 Teile, der Saftanteil ist 1/4. Halbiert ist er 1/8: Auf 1 Teil Saft kommen dann insgesamt 8 Teile Schorle, also 7 Teile Wasser. Saft : Wasser = 1 : 7. "
-    "Verdoppelt man nur das Wasser (1 : 6), ist der Saftanteil 1/7, nicht die Hälfte von 1/4.",
-    {0: [(6, "die Wasserteile verdoppelt; dann ist der Saftanteil ein Siebtel und nicht die Hälfte von einem Viertel", "3 * 2"),
-         (8, "den halbierten Anteil (ein Achtel) bestimmt, aber 8 Teile Wasser statt 8 Teile Schorle genommen", "2 * (1 + 3)")]}),
-    form="bruecke", lp=LP, idee="anteil_halbieren")
+    "Eine Schorle besteht aus 200 ml Saft und 600 ml Wasser. Es wird nur Wasser dazugegossen, bis in je 8 ml der Schorle genau 1 ml Saft ist. "
+    "Wie viel ml Schorle sind es dann, wie viel ml Wasser wurden dazugegossen, und in welchem Verhältnis stehen Saft und Wasser danach?",
+    "ganze Schorle: □ ml; dazugegossen: □ ml; Saft : Wasser = 1 : □", [1600, 800, 7], ["200 * 8", "200 * 8 - 200 - 600", "(200 * 8 - 200) / 200"],
+    [next(g for g in range(1, 5001) if 1 * g == 8 * 200), next(w for w in range(0, 5001) if 8 * 200 == 1 * (200 + 600 + w)),
+     next(k for k in range(1, 50) if F(200, 200 * 8 - 200) == F(1, k))],
+    "1 ml Saft auf 8 ml Schorle heißt Saft : ganze Schorle = 1 : 8. Mit 200 ml Saft: 1 : 8 = 200 : x, also 1 · x = 8 · 200 und x = 1 600 ml Schorle. "
+    "Darin sind 200 ml Saft und 1 400 ml Wasser; vorher waren es 600 ml Wasser, also wurden 800 ml dazugegossen. Saft : Wasser = 200 : 1 400 = 1 : 7. "
+    "Das Verhältnis 1 : 8 vergleicht den Saft mit der ganzen Schorle, das Verhältnis 1 : 7 den Saft mit dem Wasser.",
+    {0: [(1800, "1 : 8 als Saft : Wasser gelesen: 1 600 ml Wasser, dazu 200 ml Saft, also 1 600 + 200", "1600 + 200")],
+     1: [(1000, "1 : 8 als Saft : Wasser gelesen: 1 600 ml Wasser nötig, also 1 600 − 600", "1600 - 600"),
+         (600, "das Wasser einfach verdoppelt: 600 ml dazu", "600")],
+     2: [(8, "das Verhältnis Saft : ganze Schorle als Saft : Wasser übernommen", "8"),
+         (6, "das Wasser verdoppelt: 1 200 ml Wasser und 1 200 : 200 = 6 Teile Wasser auf 1 Teil Saft", "1200 / 200")]}),
+    form="bruecke", lp=LP, idee="saft_zur_ganzen_schorle")
 # Sicherung 1 (Stufe 3): umgekehrtes Verhältnis bei gleicher Strecke
 neu(T, "verhaeltnis", "sicherung", "begruenden", W(
     "Für zwei positive Zahlen a und b gilt a : b = 3 : 5. Zu beiden Zahlen wird 10 addiert. Welche Aussage über den Wert des neuen Verhältnisses, also den Bruch (a + 10)/(b + 10), stimmt?",

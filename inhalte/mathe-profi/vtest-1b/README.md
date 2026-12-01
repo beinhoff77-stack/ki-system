@@ -102,7 +102,7 @@ Formen insgesamt:
 | `zahlen.intervalle` | VT1B-190 bis VT1B-199 | 10 |
 | `bruch.prozent_grundwert` | VT1B-200 bis VT1B-219 | 20 |
 
-Fehlbilder: 707 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
+Fehlbilder: 710 insgesamt; bei Zahl- und Lückenaufgaben trägt jedes Fehlbild eine ausführbare Rechnung (`rechnung`), bei Auswahl steht die falsche Möglichkeit mit der Beschreibung des Denkfehlers.
 
 ## Denkfiguren je Lernziel (von Hand gruppiert)
 

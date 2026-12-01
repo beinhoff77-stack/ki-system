@@ -1,0 +1,2732 @@
+{
+ "thema": "messen.flaechen",
+ "klasse": 5,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 256,
+ "aufgaben_abgedeckt": 350,
+ "eintraege": [
+  {
+   "schluessel": "T:messen.flaechen#0",
+   "geschwister": [
+    "T:messen.flaechen#2",
+    "T:messen.flaechen#5",
+    "T:messen.flaechen#7",
+    "T:messen.flaechen#13",
+    "T:messen.flaechen#15"
+   ],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#1",
+   "geschwister": [
+    "T:messen.flaechen#3",
+    "T:messen.flaechen#8",
+    "T:messen.flaechen#16",
+    "T:messen.flaechen#31",
+    "T:messen.flaechen#32",
+    "T:messen.flaechen#33"
+   ],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#4",
+   "geschwister": [
+    "T:messen.flaechen#11"
+   ],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#6",
+   "geschwister": [
+    "T:messen.flaechen#14",
+    "T:messen.flaechen#28",
+    "T:messen.flaechen#29",
+    "T:messen.flaechen#30",
+    "T:messen.flaechen#34",
+    "T:messen.flaechen#35",
+    "T:messen.flaechen#36",
+    "T:messen.flaechen#37"
+   ],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#9",
+   "geschwister": [
+    "T:messen.flaechen#17",
+    "T:messen.flaechen#19"
+   ],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#10",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#12",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#18",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#20",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#21",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#22",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#23",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#24",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp \"Probiere: 3 · 4 · 4 = 48, 3 · 5 · 5 = ?\" führt den Wert 5 vor, die Lösung (5 Quadrate breit) steht damit fast im Tipp.",
+   "vorschlag": "Hinweis korrigieren: Vorgehen nennen, keine Probierwerte",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#25",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#26",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#27",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#38",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#39",
+   "geschwister": [
+    "T:messen.flaechen#72",
+    "T:messen.flaechen#78"
+   ],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#40",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#41",
+   "geschwister": [
+    "T:messen.flaechen#77"
+   ],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#42",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#43",
+   "geschwister": [
+    "T:messen.flaechen#46",
+    "T:messen.flaechen#48",
+    "T:messen.flaechen#51",
+    "T:messen.flaechen#56"
+   ],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#44",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#45",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#47",
+   "geschwister": [
+    "T:messen.flaechen#54"
+   ],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#49",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#50",
+   "geschwister": [
+    "T:messen.flaechen#75"
+   ],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#52",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#53",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#55",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#57",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#58",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#59",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#60",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#61",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#62",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#63",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#64",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#65",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#66",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "Frage \"Welche Angabe ist richtig?\" nennt weder Rechteck noch Fläche; \"ergeben\" lässt Summe, Fläche oder Umfang offen. Option 2 (8 m · 3 m = 24 m²) bleibt die einzige passende.",
+   "vorschlag": "neu schreiben: \"Ein Rechteck hat die Seiten …; welcher Flächeninhalt stimmt?\"",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#67",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#68",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#69",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#70",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#71",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#73",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#74",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#76",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#79",
+   "geschwister": [
+    "T:messen.flaechen#124",
+    "T:messen.flaechen#136"
+   ],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#80",
+   "geschwister": [
+    "T:messen.flaechen#118"
+   ],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#81",
+   "geschwister": [
+    "T:messen.flaechen#86"
+   ],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#82",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#83",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#84",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#85",
+   "geschwister": [
+    "T:messen.flaechen#111"
+   ],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#87",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#88",
+   "geschwister": [
+    "T:messen.flaechen#116",
+    "T:messen.flaechen#117"
+   ],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#89",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (\"35 cm² 69 mm²\") ergibt in der App \"Das kann ich nicht lesen\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#90",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#91",
+   "geschwister": [
+    "T:messen.flaechen#150"
+   ],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#92",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#93",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (\"16 a 21 m²\") ergibt in der App \"Das kann ich nicht lesen\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#94",
+   "geschwister": [
+    "T:messen.flaechen#109"
+   ],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#95",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#96",
+   "geschwister": [
+    "T:messen.flaechen#130",
+    "T:messen.flaechen#153",
+    "T:messen.flaechen#154"
+   ],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#97",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#98",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": true,
+   "beleg": "Term-Feld nicht lesbar: richtig getippte Antwort (\"23 dm² 1 cm²\") ergibt in der App \"Das kann ich nicht lesen\"; Aufgabe nicht lösbar. Bekannt: Technikprüfung T5_TERM.",
+   "vorschlag": "sperren; als zwei Zahlenfelder (Lücken mit Einheit im Text) neu schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#99",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#100",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#101",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#102",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#103",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#104",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#105",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#106",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#107",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#108",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#110",
+   "geschwister": [
+    "T:messen.flaechen#112"
+   ],
+   "etappe": "einheiten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#113",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#114",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#115",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#119",
+   "geschwister": [
+    "T:messen.flaechen#134"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#120",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#121",
+   "geschwister": [
+    "T:messen.flaechen#123"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#122",
+   "geschwister": [
+    "T:messen.flaechen#127",
+    "T:messen.flaechen#131",
+    "T:messen.flaechen#137"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#125",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#126",
+   "geschwister": [
+    "T:messen.flaechen#158"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#128",
+   "geschwister": [
+    "T:messen.flaechen#132"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#129",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#133",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#135",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#138",
+   "geschwister": [
+    "T:messen.flaechen#149"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#139",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#140",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#141",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#142",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#143",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#144",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#145",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#146",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#147",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#148",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#151",
+   "geschwister": [
+    "T:messen.flaechen#156"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#152",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#155",
+   "geschwister": [
+    "T:messen.flaechen#157"
+   ],
+   "etappe": "kommaschreibweise",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#159",
+   "geschwister": [
+    "T:messen.flaechen#161",
+    "T:messen.flaechen#192",
+    "T:messen.flaechen#193",
+    "T:messen.flaechen#194",
+    "T:messen.flaechen#195",
+    "T:messen.flaechen#196",
+    "T:messen.flaechen#198",
+    "T:messen.flaechen#200"
+   ],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#160",
+   "geschwister": [
+    "T:messen.flaechen#164",
+    "T:messen.flaechen#169",
+    "T:messen.flaechen#171",
+    "T:messen.flaechen#176",
+    "T:messen.flaechen#178"
+   ],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#162",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#163",
+   "geschwister": [
+    "T:messen.flaechen#165",
+    "T:messen.flaechen#179",
+    "T:messen.flaechen#191"
+   ],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#166",
+   "geschwister": [
+    "T:messen.flaechen#172",
+    "T:messen.flaechen#197",
+    "T:messen.flaechen#199"
+   ],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#167",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#168",
+   "geschwister": [
+    "T:messen.flaechen#175"
+   ],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#170",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#173",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#174",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#177",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#180",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#181",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#182",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#183",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#184",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#185",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#186",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#187",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#188",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#189",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#190",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#201",
+   "geschwister": [
+    "T:messen.flaechen#204",
+    "T:messen.flaechen#234",
+    "T:messen.flaechen#240"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#202",
+   "geschwister": [
+    "T:messen.flaechen#210"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#203",
+   "geschwister": [
+    "T:messen.flaechen#212",
+    "T:messen.flaechen#233",
+    "T:messen.flaechen#235",
+    "T:messen.flaechen#236",
+    "T:messen.flaechen#238",
+    "T:messen.flaechen#239"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#205",
+   "geschwister": [
+    "T:messen.flaechen#211",
+    "T:messen.flaechen#217",
+    "T:messen.flaechen#219"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#206",
+   "geschwister": [
+    "T:messen.flaechen#220",
+    "T:messen.flaechen#237",
+    "T:messen.flaechen#241",
+    "T:messen.flaechen#242"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#207",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#208",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#209",
+   "geschwister": [
+    "T:messen.flaechen#225"
+   ],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#213",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#214",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#215",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#216",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#218",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#221",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#222",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#223",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#224",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#226",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#227",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#228",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#229",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#230",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#231",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#232",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#243",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#244",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#245",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#246",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#247",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "i"
+   ],
+   "kritisch": false,
+   "beleg": "Option 3 \"A = 2 · 6 + 2 · 3 = 18 cm²\" nennt zufällig denselben Wert 18 wie die richtige Option 2 (6 · 3 = 18); falsche Formel, aber richtige Zahl.",
+   "vorschlag": "Zahlen so wählen, dass Umfang und Fläche verschieden sind (z. B. 7 cm und 3 cm)",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#248",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#249",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#250",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#251",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#252",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#253",
+   "geschwister": [
+    "T:messen.flaechen#259"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#254",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#255",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#256",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#257",
+   "geschwister": [
+    "T:messen.flaechen#266"
+   ],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#258",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#260",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#261",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#262",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#263",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#264",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#265",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#267",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#268",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#269",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#270",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#271",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#272",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#273",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#274",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#275",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#276",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#277",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#278",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#279",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#280",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#281",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:messen.flaechen#282",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V133",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V134",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V135",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V136",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V137",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "b"
+   ],
+   "kritisch": false,
+   "beleg": "Text und Tipp sagen \"Ar\"; die Karte führt nur das Zeichen a (und ha) ein, nicht das Wort Ar.",
+   "vorschlag": "Erklärung ergänzen: \"Ar (a)\" oder im Text \"a\" schreiben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V138",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V139",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V140",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V141",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V142",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V143",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V144",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V145",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R5-V146",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-01",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-02",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-03",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-04",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-05",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-06",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-07",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-08",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-09",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-10",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-11",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-12",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-13",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-14",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-15",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-B1",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-B2",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-B3",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-B4",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-B5",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V01",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V03",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V04",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V05",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V02",
+   "geschwister": [],
+   "etappe": "kommaschreibweise",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V06",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V07",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V08",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V09",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V10",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V11",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R1-V12",
+   "geschwister": [],
+   "etappe": "sachaufgaben",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-181",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-182",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-183",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-184",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-185",
+   "geschwister": [],
+   "etappe": "einheitsquadrate",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-186",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-187",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-188",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-189",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-190",
+   "geschwister": [],
+   "etappe": "einheiten",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-191",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-192",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-193",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-194",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-195",
+   "geschwister": [],
+   "etappe": "zerlegen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-196",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-197",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-198",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-199",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "V:VT1A-200",
+   "geschwister": [],
+   "etappe": "verstehen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "X:5-zeltplatz:b",
+   "geschwister": [],
+   "etappe": "rechteck",
+   "pool": "expedition",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

@@ -38,10 +38,12 @@ def wahr(option):
 
 
 def aufgabe_lesen(text):
-    """„Es gilt a < b. Multipliziere beide Seiten mit (k). Welche Ungleichung kommt heraus?“ bzw. „Teile beide Seiten durch (k).“ -> (a, b, k, art)."""
-    m = re.match(r'Es gilt (−?\d+) < (−?\d+)\. (Multipliziere beide Seiten mit|Teile beide Seiten durch) \((−?\d+)\)\. Welche Ungleichung kommt heraus\?$', text)
+    """„Es gilt a < b. …“ bzw. „Es gilt a > b. …“ mit „Multipliziere beide Seiten mit (k).“ oder „Teile beide Seiten durch (k).“ -> (a, rel, b, k, art)."""
+    m = re.match(r'Es gilt (−?\d+) ([<>]) (−?\d+)\. (Multipliziere beide Seiten mit|Teile beide Seiten durch) \((−?\d+)\)\. Welche Ungleichung kommt heraus\?$', text)
     assert m, text
-    return zahl(m.group(1)), zahl(m.group(2)), zahl(m.group(4)), ('mal' if m.group(3).startswith('Multipl') else 'teile')
+    a, rel, b = zahl(m.group(1)), m.group(2), zahl(m.group(3))
+    assert (a < b) if rel == '<' else (a > b), text                 # die Ausgangsungleichung stimmt
+    return a, rel, b, zahl(m.group(5)), ('mal' if m.group(4).startswith('Multipl') else 'teile')
 
 
 def fmt(x):
@@ -59,21 +61,25 @@ NACHWEIS = []
 
 def umdrehen(k, a_neu, o, alt_a):
     fehler = []
-    a, b, f, art = aufgabe_lesen(k['aufgabe']['f']['text'])
+    a, rel0, b, f, art = aufgabe_lesen(k['aufgabe']['f']['text'])
+    um = {'<': '>', '>': '<'}[rel0]
     p, q = (a * f, b * f) if art == 'mal' else (a / f, b / f)
-    ergebnis = [(p, '>', q), (q, '<', p)]                         # das Ergebnis und seine gleichwertige Schreibweise
+    ergebnis = [(p, um, q), (q, rel0, p)]                         # das Ergebnis und seine gleichwertige Schreibweise
     gelesen = [lesen_opt(x) for x in a_neu]
     werte = [wahr(x) for x in a_neu]
     ist_erg = [g in ergebnis for g in gelesen]
     if None in gelesen: fehler.append(f'{k["kennung"]}: Option ist kein Zahlvergleich')
-    if ist_erg.count(True) != 1 or not ist_erg[o['index']] or a_neu[o['index']] != f'{fmt(p)} > {fmt(q)}':
-        fehler.append(f'{k["kennung"]}: Ergebnis {fmt(p)} > {fmt(q)} nicht genau einmal bzw. nicht die Lösung: {a_neu}')
+    if ist_erg.count(True) != 1 or not ist_erg[o['index']] or a_neu[o['index']] != f'{fmt(p)} {um} {fmt(q)}':
+        fehler.append(f'{k["kennung"]}: Ergebnis {fmt(p)} {um} {fmt(q)} nicht genau einmal bzw. nicht die Lösung: {a_neu}')
+    falsch_opt = [i for i in range(len(a_neu)) if i != o['index']]
+    if not any(werte[i] for i in falsch_opt): fehler.append(f'{k["kennung"]}: alle falschen Optionen sind schon als Aussage falsch')
+    if not any(gelesen[i] and gelesen[i][1] == um for i in falsch_opt): fehler.append(f'{k["kennung"]}: die richtige Option ist die einzige mit „{um}“ (Ratemuster)')
     if werte.count(True) < 2: fehler.append(f'{k["kennung"]}: nur {werte.count(True)} Option(en) als Aussage wahr – dann reicht Vergleichen')
     if 'stimmt' in k['aufgabe']['f']['text']: fehler.append(f'{k["kennung"]}: „stimmt“ in der Frage')
     if [wahr(x) for x in alt_a].count(True) != 2: fehler.append(f'{k["kennung"]}: Vorgänger hatte nicht genau zwei wahre Optionen')
     if max(map(len, a_neu)) - min(map(len, a_neu)) > 4: fehler.append(f'{k["kennung"]}: Optionen ungleich lang {a_neu}')
     NACHWEIS.append((k['kennung'], k['aufgabe']['p'], k['aufgabe']['f']['text'].split('. ')[0] + '. ' + k['aufgabe']['f']['text'].split('. ')[1] + '.',
-                     f'{fmt(p)} > {fmt(q)}', [x for x, w in zip(a_neu, werte) if w], [x for x, w in zip(a_neu, werte) if not w]))
+                     f'{fmt(p)} {um} {fmt(q)}', [x for x, w in zip(a_neu, werte) if w], [x for x, w in zip(a_neu, werte) if not w]))
     return fehler
 
 

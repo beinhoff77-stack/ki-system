@@ -27,42 +27,53 @@ def z(x):
     return f'−{-x}' if x < 0 else str(x)
 
 
-def umdrehen(idx, a, b, k, art, plan, grund_zusatz='', tipp=False):
-    """Auftragspunkt 1, zweite Fassung (nach der Blindlösung). Gefragt ist nach dem ERGEBNIS der Umformung („Welche Ungleichung kommt heraus?“).
+def umdrehen(idx, a, b, k, art, plan, grund_zusatz='', tipp=False, rel0='<'):
+    """Auftragspunkt 1 (zweite/dritte Fassung nach den Blindlösungen). Gefragt ist nach dem ERGEBNIS der Umformung („Welche Ungleichung kommt heraus?“).
+    rel0 = Zeichen der Ausgangsungleichung („<“ oder „>“; dritte Fassung: in BB4-05 und BB4-08 „>“, damit „das Ergebnis hat immer >“ kein Ratemuster ist).
     plan = vier Optionsarten in der Reihenfolge der Optionen (K bleibt auf dem Platz der richtigen Option des Vorgängers):
        K  Ergebnis: beide Seiten gerechnet, Zeichen umgedreht (als Aussage wahr)
        A  beide Seiten richtig gerechnet, Zeichen NICHT umgedreht (als Aussage falsch)
        C  das Minus des Faktors übersehen: mit |k| gerechnet und darum nicht umgedreht (als Aussage immer wahr, entsteht aber nicht)
        D  nur eine Seite gerechnet (die erste wahre von: links/umgedreht, rechts/umgedreht, links/nicht umgedreht, rechts/nicht umgedreht);
-          gibt es keine wahre, dann O = Ausgangsungleichung unverändert abgeschrieben (als Aussage wahr)
-    Mindestens zwei Optionen sind als Zahlenaussage wahr (K, C, meist D); genau eine ist das Ergebnis der verlangten Umformung."""
+          gibt es keine wahre, dann die Ausgangsungleichung unverändert (als Aussage wahr)
+       X  Zeichen umgedreht, aber beim Rechnen der LINKEN Seite das Vorzeichen falsch (dritte Fassung)
+       Y  Zeichen umgedreht, aber beim Rechnen der RECHTEN Seite das Vorzeichen falsch (dritte Fassung)
+    nachrechnen.py prüft: genau eine Option ist das Ergebnis, mindestens eine falsche Option ist als Aussage wahr, und mindestens eine falsche Option
+    trägt dasselbe Zeichen wie das Ergebnis."""
+    um = {'<': '>', '>': '<'}[rel0]
+    cmp = {'<': lambda x, y: x < y, '>': lambda x, y: x > y}
     rech = (lambda x, f: x * f) if art == 'mal' else (lambda x, f: x / f)
     p, q = rech(a, k), rech(b, k)
     pc, qc = rech(a, -k), rech(b, -k)
     zeichen = '·' if art == 'mal' else ':'
     wie = 'mal' if art == 'mal' else 'durch'
-    opt = {'K': f'{z(p)} > {z(q)}', 'A': f'{z(p)} < {z(q)}', 'C': f'{z(pc)} < {z(qc)}'}
-    kand = [(f'{z(p)} > {z(b)}', p > b, f'nur die linke Seite gerechnet ({z(a)} {zeichen} ({z(k)}) = {z(p)}), die {z(b)} rechts nicht, und das Zeichen umgedreht'),
-            (f'{z(a)} > {z(q)}', a > q, f'nur die rechte Seite gerechnet ({z(b)} {zeichen} ({z(k)}) = {z(q)}), die {z(a)} links nicht, und das Zeichen umgedreht'),
-            (f'{z(p)} < {z(b)}', p < b, f'nur die linke Seite gerechnet ({z(a)} {zeichen} ({z(k)}) = {z(p)}), die {z(b)} rechts nicht, Zeichen nicht umgedreht'),
-            (f'{z(a)} < {z(q)}', a < q, f'nur die rechte Seite gerechnet ({z(b)} {zeichen} ({z(k)}) = {z(q)}), die {z(a)} links nicht, Zeichen nicht umgedreht'),
-            (f'{z(a)} < {z(b)}', True, 'nichts gerechnet, die Ausgangsungleichung abgeschrieben')]
-    d_opt, _, d_fb = next(x for x in kand if x[1] and x[0] not in opt.values() and x[0] != f'{z(q)} < {z(p)}')
-    opt['D'] = d_opt
-    fbtext = {'A': f'richtig gerechnet ({z(a)} {zeichen} ({z(k)}) = {z(p)}, {z(b)} {zeichen} ({z(k)}) = {z(q)}), aber das Zeichen < nicht umgedreht',
+    opt = {'K': f'{z(p)} {um} {z(q)}', 'A': f'{z(p)} {rel0} {z(q)}', 'C': f'{z(pc)} {rel0} {z(qc)}',
+           'X': f'{z(-p)} {um} {z(q)}', 'Y': f'{z(p)} {um} {z(-q)}'}
+    links, rechts = f'{z(a)} {zeichen} ({z(k)}) = {z(p)}', f'{z(b)} {zeichen} ({z(k)}) = {z(q)}'
+    kand = [(f'{z(p)} {um} {z(b)}', cmp[um](p, b), f'nur die linke Seite gerechnet ({links}), die {z(b)} rechts nicht, und das Zeichen umgedreht'),
+            (f'{z(a)} {um} {z(q)}', cmp[um](a, q), f'nur die rechte Seite gerechnet ({rechts}), die {z(a)} links nicht, und das Zeichen umgedreht'),
+            (f'{z(p)} {rel0} {z(b)}', cmp[rel0](p, b), f'nur die linke Seite gerechnet ({links}), die {z(b)} rechts nicht, Zeichen nicht umgedreht'),
+            (f'{z(a)} {rel0} {z(q)}', cmp[rel0](a, q), f'nur die rechte Seite gerechnet ({rechts}), die {z(a)} links nicht, Zeichen nicht umgedreht'),
+            (f'{z(a)} {rel0} {z(b)}', True, 'nichts gerechnet, die Ausgangsungleichung abgeschrieben')]
+    if 'D' in plan:
+        d_opt, _, d_fb = next(x for x in kand if x[1] and x[0] not in (opt['K'], opt['A'], opt['C']) and x[0] != f'{z(q)} {rel0} {z(p)}')
+        opt['D'] = d_opt
+    fbtext = {'A': f'richtig gerechnet ({links}, {rechts}), aber das Zeichen {rel0} nicht umgedreht',
               'C': f'das Minus übersehen: {wie} {z(-k)} statt {wie} ({z(k)}) gerechnet ({z(pc)} und {z(qc)}) und darum das Zeichen nicht umgedreht',
-              'D': d_fb}
+              'X': f'Zeichen umgedreht, aber links das Vorzeichen falsch: {z(a)} {zeichen} ({z(k)}) als {z(-p)} statt {z(p)} gerechnet',
+              'Y': f'Zeichen umgedreht, aber rechts das Vorzeichen falsch: {z(b)} {zeichen} ({z(k)}) als {z(-q)} statt {z(q)} gerechnet'}
+    if 'D' in plan: fbtext['D'] = d_fb
     tun = f'Multipliziere beide Seiten mit ({z(k)}).' if art == 'mal' else f'Teile beide Seiten durch ({z(k)}).'
-    text = f'Es gilt {z(a)} < {z(b)}. {tun} Welche Ungleichung kommt heraus?'
+    text = f'Es gilt {z(a)} {rel0} {z(b)}. {tun} Welche Ungleichung kommt heraus?'
     regel = 'Mal eine negative Zahl' if art == 'mal' else 'Teilen durch eine negative Zahl'
-    w = (f'{z(a)} {zeichen} ({z(k)}) = {z(p)} und {z(b)} {zeichen} ({z(k)}) = {z(q)}. {regel} dreht das Zeichen um: aus < wird >. '
-         f'Es kommt {z(p)} > {z(q)} heraus.')
+    w = f'{links} und {rechts}. {regel} dreht das Zeichen um: aus {rel0} wird {um}. Es kommt {z(p)} {um} {z(q)} heraus.'
     r = [(f'({a}) * ({k})' if art == 'mal' else f'({a}) / ({k})', p), (f'({b}) * ({k})' if art == 'mal' else f'({b}) / ({k})', q)]
-    d = dict(q=('th', 'gleichungen.ungleichungen', idx), gruppe='1', um=(a, b, k, art),
+    assert len(set(opt[t] for t in plan)) == 4, plan
+    d = dict(q=('th', 'gleichungen.ungleichungen', idx), gruppe='1', um=(a, b, k, art, rel0),
              grund='Zwei Optionen sind wahre Aussagen über Zahlen (Vorgabe 10); nach der ersten Fassung: ohne die Regel lösbar (nur die richtige war wahr).'
                    + grund_zusatz,
              aenderung='Gefragt ist jetzt nach dem Ergebnis der Umformung („Welche Ungleichung kommt heraus?“). Falsche Optionen: Zeichen nicht umgedreht; '
-                       'Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet bzw. Ausgangsungleichung (als Aussage wahr).',
+                       'Minus des Faktors übersehen (als Aussage wahr); nur eine Seite gerechnet, Vorzeichen einer Seite falsch bzw. Ausgangsungleichung.',
              text=text, a=[opt[t] for t in plan], w=w, r=r, weg=(f'{z(p)} = {z(q)}', 'was stimmt'),
              fb=[(i, fbtext[t]) for i, t in enumerate(plan) if t != 'K'])
     if tipp:   # nur wo der Vorgänger einen Tipp hatte (Übung); der alte („vergleiche auf dem Zahlenstrahl“) führte zum bloßen Vergleichen
@@ -77,12 +88,14 @@ PAARE = [
     umdrehen(53, 1, 9, -1, 'mal', 'KDAC', tipp=True),
     # Pool test (einzige reguläre Test-Aufgabe der Etappe): nach der Blindlösung die anspruchsvollste der Gruppe – Teilen durch eine negative Zahl,
     # negativer Startwert links, Ergebnis mit gemischten Vorzeichen (vorher: 2 < 5 mal (−5))
-    umdrehen(61, -12, 8, -4, 'teile', 'KACD', grund_zusatz=' Als Test-Aufgabe nicht die anspruchsvollste der Etappe (2 < 5 mal (−5)).'),
+    umdrehen(61, -12, 8, -4, 'teile', 'KACY', grund_zusatz=' Als Test-Aufgabe nicht die anspruchsvollste der Etappe (2 < 5 mal (−5)).'),
     umdrehen(62, 2, 3, -2, 'mal', 'AKDC'),
-    umdrehen(64, -8, 0, -4, 'teile', 'KCAD'),
+    # dritte Fassung: rechte Seite war 0 und die richtige Option die einzige mit „>“ -> neuer Start mit „>“ (Ergebnis mit „<“), die Lösung ändert sich
+    umdrehen(64, 6, -10, -2, 'teile', 'KACX', rel0='>', grund_zusatz=' Dritte Fassung: richtige Option war die einzige mit „>“, rechte Seite 0 machte sie durchsichtig.'),
     umdrehen(66, 3, 9, -5, 'mal', 'DCKA'),
     umdrehen(69, -12, 3, -3, 'teile', 'CKDA'),
-    umdrehen(77, -9, 12, -3, 'teile', 'ADCK', tipp=True),
+    umdrehen(77, 12, -9, -3, 'teile', 'ACYK', tipp=True, rel0='>',
+             grund_zusatz=' Dritte Fassung: richtige Option war die einzige mit „>“; jetzt Start mit „>“.'),
     # ===================================================================== 2: funktionen.grundbegriffe [83]
     dict(q=('th', 'funktionen.grundbegriffe', 83), gruppe='2', weg=('mindestens 2 €',),
          grund='Zwei Optionen sind wahr: „mindestens 2 €“ stimmt auch (der Preis ist sogar mindestens 4 €); Vorgabe 10. Nach der ersten Fassung: '

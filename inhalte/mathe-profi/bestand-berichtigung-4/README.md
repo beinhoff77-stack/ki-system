@@ -1,4 +1,4 @@
-# Bestands-Berichtigung 4 – Klasse 8, zweite Fassung nach der Blindlösung (NICHTS eingespielt)
+# Bestands-Berichtigung 4 – Klasse 8, dritte Fassung (NICHTS eingespielt)
 
 Stand 01.12.2026. Nur mit dem ausdrücklichen Satz des Nutzers einspielen. Verfahren wie `bestand-berichtigung-3` (Teil 1): freigegebene Aufgaben sind
 unveränderlich; je Paar wird die berichtigte Aufgabe NEU eingefügt (gleiche Einheit, Lernkarte, **Vorrat**, Stufe, Typ, Antworttyp, Teilfähigkeit), Fehlbilder
@@ -6,7 +6,9 @@ geschrieben, die alte gesperrt. **Neu in der zweiten Fassung:** zwei Aufgaben we
 und Sterne bleiben unberührt. Alles oder nichts: 11 Paare + 2 nur-Sperren.
 
 Quelle: `../lesepruefung-bestand-2-kind2.md` (echte Mängel); zweite Fassung nach der Blindlösung durch einen getrennten Leser (01.12., Rückmeldung des
-Projektleiters). Der Probelauf der ersten Fassung an der echten Datenbank war bestanden; sie wird durch diese Fassung ersetzt.
+Projektleiters). Der Probelauf der ersten Fassung an der echten Datenbank war bestanden; sie wird durch diese Fassung ersetzt. Blindlösung der zweiten
+Fassung: 11 von 11 gleich dem Soll (BB4-09 Grenzfall „eher leicht“, bleibt). **Dritte Fassung** (kleine Runde, nur BB4-03, -05, -08): siehe Abschnitt
+„Dritte Fassung“ unten.
 
 ## Ablauf
 1. Kennnummern: am 01.12. vom Projektleiter an der echten Datenbank gelesen, in `kennnummern.json` (13, auch für die zwei nur-Sperren). `kennnummern_lesen.sql`
@@ -15,8 +17,8 @@ Projektleiters). Der Probelauf der ersten Fassung an der echten Datenbank war be
 
    | Datei | Bytes | md5 |
    |---|---|---|
-   | `tools/tests/aus/bestand_berichtigung4_probe.sql` | 78322 | `ec0259a025b0d3483dd38d56434659a7` |
-   | `tools/tests/aus/bestand_berichtigung4_einspielen.sql` | 78243 | `d515c03c550ccc9bb597a91d4b09e140` |
+   | `tools/tests/aus/bestand_berichtigung4_probe.sql` | 78342 | `6c6be2efa5aa7777c4eb8cda0e2302f6` |
+   | `tools/tests/aus/bestand_berichtigung4_einspielen.sql` | 78263 | `6c3ca2ea693e84fdc2f9684990ae3a7b` |
    | `inhalte/mathe-profi/bestand-berichtigung-4/abbildung.json` | 5940 | `ded6f1e582d5213f1ac6cc5ca9b09be4` |
    | `inhalte/mathe-profi/bestand-berichtigung-4/kennnummern_lesen.sql` | 9018 | `8bf09a4acca912be190831cdc0456879` |
 3. Probelauf → nur `PROBELAUF bestanden, ALLES zurückgerollt …` zählt; dann Einspielen; dann zweiter Lauf (schreibt nichts).
@@ -91,7 +93,7 @@ gleich, übrige Zeilen von aufgabe/aufgabe_regel/aufgabe_fehlbild/aufgabe_vtest 
 
 ## Auftragspunkt 1 (umdrehen), zweite Fassung
 Die Blindlösung fand die erste Fassung eindeutig, aber ohne die Regel lösbar (nur die richtige Option war als Aussage wahr). Jetzt:
-- Frage nach dem **Ergebnis** der Umformung: „Es gilt a < b. Multipliziere beide Seiten mit (k). / Teile beide Seiten durch (k). Welche Ungleichung kommt
+- Frage nach dem **Ergebnis** der Umformung: „Es gilt a < b (dritte Fassung: in BB4-05/-08 a > b). Multipliziere beide Seiten mit (k). / Teile beide Seiten durch (k). Welche Ungleichung kommt
   heraus?“ („kommt heraus“ wie im Fehler-Satz der Karte; kein „stimmt“).
 - Optionen: Ergebnis (Zeichen umgedreht); beide Seiten richtig gerechnet, Zeichen nicht umgedreht (als Aussage falsch); Minus des Faktors übersehen, darum
   nicht umgedreht (als Aussage wahr); nur eine Seite gerechnet bzw. die Ausgangsungleichung (als Aussage wahr). Keine Option ist nur eine andere
@@ -104,19 +106,33 @@ Die Blindlösung fand die erste Fassung eindeutig, aber ohne die Regel lösbar (
 - Tipp nur bei den drei Übungen, die schon einen hatten; der alte („vergleiche sie auf dem Zahlenstrahl“) führte zum bloßen Vergleichen, jetzt als Frage
   nach dem Zeichen. test/korrektur/sicherung bleiben ohne Tipp.
 
-Nachweis (`nachrechnen.py --tabelle`):
+### Dritte Fassung (BB4-03, BB4-05, BB4-08)
+Befund: In diesen drei war die richtige Option die einzige mit „>“ – mit dem Muster „nach dem Umdrehen steht >“ ohne Rechnen zu raten.
+- **BB4-03 (Test):** „3 < 8“ (nur links gerechnet) ersetzt durch **„3 > 2“**: Zeichen umgedreht, aber rechts das Vorzeichen falsch (8 : (−4) als 2).
+  Aufgabe und Lösung (3 > −2) unverändert.
+- **BB4-05:** neue Aufgabe (die rechte Seite 0 machte die alte durchsichtig): **„Es gilt 6 > −10. Teile beide Seiten durch (−2).“** → Lösung −3 < 5;
+  Optionen −3 < 5 / −3 > 5 (nicht umgedreht) / 3 > −5 (Minus übersehen) / 3 < 5 (umgedreht, links Vorzeichen falsch).
+- **BB4-08:** Start mit „>“: **„Es gilt 12 > −9. Teile beide Seiten durch (−3).“** → Lösung −4 < 3; Optionen −4 > 3 / 4 > −3 / −4 < −3 (umgedreht, rechts
+  Vorzeichen falsch) / −4 < 3.
+- **Start mit „>“ in zwei der acht (BB4-05, BB4-08)**, damit „das Ergebnis hat immer >“ als Ratemuster entfällt. Von der Karte getragen: Regel „dreht das
+  Zeichen um“ und Merke „Mal oder geteilt durch eine negative Zahl dreht das Zeichen um.“ sind allgemein; die Bestandsaufgaben derselben Etappe üben die
+  Richtung > → < schon (gleichungen.ungleichungen [50] „−x > 2“ → x < −2, [74] „−8x − 5 ≥ 35“ → x ≤ −5). Das Wort „Zeichen umdrehen“ erklärt die Karte nur
+  mit „aus < wird >, aus ≤ wird ≥“ – die Umkehrung ist dasselbe Wort; der Test (BB4-03) bleibt bei „<“, damit dort nichts über die Karte hinausgeht.
+- Neue Prüfungen in `nachrechnen.py`: je Aufgabe trägt mindestens eine falsche Option dasselbe Zeichen wie das Ergebnis, und mindestens eine falsche Option
+  ist als Aussage wahr. Alle acht erfüllen beides; je Aufgabe steht das Ergebnis-Zeichen in 2 Optionen.
+
+Nachweis (`nachrechnen.py --tabelle`, Stand dritte Fassung):
 
 | Paar | Vorrat | Aufgabe | Ergebnis (= Lösung) | als Aussage wahr | als Aussage falsch |
 |---|---|---|---|---|---|
 | BB4-01 | uebung | Es gilt −6 < −3. Multipliziere beide Seiten mit (−2). | 12 > 6 | 12 > 6, −12 < −6, 12 > −3 | 12 < 6 |
 | BB4-02 | uebung | Es gilt 1 < 9. Multipliziere beide Seiten mit (−1). | −1 > −9 | −1 > −9, 1 > −9, 1 < 9 | −1 < −9 |
-| BB4-03 | test | Es gilt −12 < 8. Teile beide Seiten durch (−4). | 3 > −2 | 3 > −2, −3 < 2, 3 < 8 | 3 < −2 |
+| BB4-03 | test | Es gilt −12 < 8. Teile beide Seiten durch (−4). | 3 > −2 | 3 > −2, −3 < 2, 3 > 2 | 3 < −2 |
 | BB4-04 | korrektur | Es gilt 2 < 3. Multipliziere beide Seiten mit (−2). | −4 > −6 | −4 > −6, 2 > −6, 4 < 6 | −4 < −6 |
-| BB4-05 | korrektur | Es gilt −8 < 0. Teile beide Seiten durch (−4). | 2 > 0 | 2 > 0, −2 < 0, −8 < 0 | 2 < 0 |
+| BB4-05 | korrektur | Es gilt 6 > −10. Teile beide Seiten durch (−2). | −3 < 5 | −3 < 5, 3 > −5, 3 < 5 | −3 > 5 |
 | BB4-06 | sicherung | Es gilt 3 < 9. Multipliziere beide Seiten mit (−5). | −15 > −45 | 3 > −45, 15 < 45, −15 > −45 | −15 < −45 |
 | BB4-07 | sicherung | Es gilt −12 < 3. Teile beide Seiten durch (−3). | 4 > −1 | −4 < 1, 4 > −1, 4 > 3 | 4 < −1 |
-| BB4-08 | uebung | Es gilt −9 < 12. Teile beide Seiten durch (−3). | 3 > −4 | 3 < 12, −3 < 4, 3 > −4 | 3 < −4 |
-11 Aufgaben, 40 Auswahl-Optionen einzeln nachgerechnet; 0 Abweichungen
+| BB4-08 | uebung | Es gilt 12 > −9. Teile beide Seiten durch (−3). | −4 < 3 | 4 > −3, −4 < −3, −4 < 3 | −4 > 3 |
 
 ## Weitere Änderungen der zweiten Fassung
 - **BB4-09:** Text „Den Grundpreis zahlt man bei jeder Fahrt, auch bei einer sehr kurzen.“; vier gleich gebaute Optionen („Falsch: Er liegt immer zwischen
@@ -139,8 +155,8 @@ Nachweis (`nachrechnen.py --tabelle`):
 `pruefen-aufgabentexte.py bestand-berichtigung-4/vorschlag.json` 0 auffällig; `--pakete --pruefen` OK; `tools/tests/bestand_berichtigung4_test.py` OK
 (Teil 2 am Nachbau: Lese-SQL, Probe ohne/mit Kennnummern, Negativfälle für Paare, VT1B-170 und nur-Sperren – Tipp anders, Verweis in aufgabe_vtest, offene
 Mischkarte, Vorrat trägt nicht –, Einspielen, Flugtest beider Modi, Antwortprobe BB4-10, zweiter Lauf); `bestand_berichtigung3_test.py` OK.
-**Vorgabe 20:** Blindlösung der zweiten Fassung steht aus – Eingabe `/home/claude/arbeit/blind-bb4-v2/blind.json` (11 Aufgaben, Optionen gemischt, Seed
-20261201), Soll in `soll.json` (außerhalb des Repos).
+**Vorgabe 20:** Blindlösung der zweiten Fassung: 11 von 11 gleich dem Soll. Für die dritte Fassung steht sie für BB4-03, -05, -08 aus – Eingabe
+`/home/claude/arbeit/blind-bb4-v3/blind.json` (mit Feld „rolle“), Soll in `soll.json` (außerhalb des Repos).
 
 ## Dateien
 `inhalt.py` (Texte; `SPERREN`), `bauen.py` (vorschlag.json mit `aufgaben` und `nur_sperren` samt Vorratsnachweis), `nachrechnen.py`, `kennnummern.json`,

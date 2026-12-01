@@ -14,6 +14,9 @@ Aufruf:  python3 -I tools/aufgaben_register.py                      -> Übersich
                                                                        "quelle", "pool", "je_vorlage": true, "grenze": n}
          python3 -I tools/aufgaben_register.py --soll-blatt BLIND.jsonl -> zweiter Schritt der Blindlösung: je Zeile der Kinderansicht Soll, Tipp,
                                                                        Lösungsweg, Rechnung, Grafikwerte, Hash (JSONL nach stdout)
+         python3 -I tools/aufgaben_register.py --hashdatei            -> inhalte/aufgabenpruefung/register-hashes.txt für den Abgleich im Server
+                                                                       (tools/aufgaben_register_abgleich_server.sql); --pruefen-hashdatei: aktuell?
+         python3 -I tools/aufgaben_register.py --server-ergebnis DATEI -> Ergebniszeile des Server-Abgleichs als Tabellen
          python3 -I tools/aufgaben_register.py --eintragen SCHLÜSSEL PRÜFART ERGEBNIS [--schwere kritisch|normal] [--bestaetigt]
                                                [--pruefer NAME] [--beleg TEXT] [--datum JJJJ-MM-TT]
          python3 -I tools/aufgaben_register.py --lesungen-importieren -> übernimmt inhalte/aufgabenpruefung/lesung/*.json als Prüfart
@@ -139,6 +142,12 @@ def geruest(a):
     return re.sub(r'\d+', '#', str(f.get('text', '')) + '|' + _flach(a.get('a', '')) + '|' + _flach(f.get('schablone', '')))
 
 
+def frage_hash(a):
+    """Hash der Erkennung, mit der schule.einheit_abgleichen/aufgaben_einfuegen eine Aufgabe wiederfinden: md5(frage::text ␟ antworten::text)."""
+    return hashlib.md5((jsonb_text(a['f']) if a.get('f') is not None else '').encode('utf-8') + TRENNER.encode() +
+                       (jsonb_text(a['a']) if a.get('a') is not None else '').encode('utf-8')).hexdigest()
+
+
 def vorlage(a):
     return hashlib.md5(geruest(a).encode('utf-8')).hexdigest()[:12]
 
@@ -260,9 +269,10 @@ def lade(mit_aufgabe=False):
 
 # ---------- Ausgaben ----------
 def gruppe(z):
-    """Gruppe für die Zusammenfassung und den Abgleich: Thema (Bestand, Vorrat, Berichtigung) oder expedition:<Schlüssel>."""
+    """Gruppe für die Zusammenfassung und den Abgleich: Thema (Bestand, Vorrat, Berichtigung) oder expedition:<Schlüssel>.
+    Teil-Themen (…_teil2, TL-S) zählen beim Stammthema – wie die Abgleich-Abfragen (thema.teil_stamm)."""
     if z['quelle'] == 'expedition': return 'expedition:' + z['schluessel'].split(':')[1]
-    return z['thema'] or '?'
+    return re.sub(r'_teil\d+$', '', z['thema'] or '?')
 
 
 def zusammenfassung(zeilen):
@@ -506,8 +516,53 @@ def soll_blatt(zeilen, blind_pfad):
     return out
 
 
+HASHDATEI = WURZEL / 'inhalte/aufgabenpruefung/register-hashes.txt'
+QUELLE_KURZ = {'thema': 't', 'rollend': 'r', 'fachwoerter': 'f', 'vtest': 'v', 'berichtigung': 'b', 'expedition': 'x'}
+
+
+def hash_zeilen(zeilen):
+    """register-hashes.txt: je Aufgabe <h 12>\\t<Gruppe>\\t<Quelle kurz>\\t<Frage-Hash 12>; Gruppe wie die Abgleich-Abfragen (Teil-Themen beim
+    Stammthema, Expedition x:<Schlüssel>). Keine Inhalte, nur Hashes; sortiert (Gruppe, Hash)."""
+    out = []
+    for z in zeilen:
+        g = gruppe(z)
+        if g.startswith('expedition:'): g = 'x:' + g.split(':', 1)[1]
+        if not re.fullmatch(r'[a-z0-9_.:-]+', g): raise SystemExit(f'Gruppenname nicht erlaubt: {g!r}')
+        out.append(f'{z["hash"][:12]}\t{g}\t{QUELLE_KURZ[z["quelle"]]}\t{frage_hash(z["_a"])[:12]}')
+    return '\n'.join(sorted(out, key=lambda t: (t.split('\t')[1], t))) + '\n'
+
+
+def server_ergebnis(r):
+    """Ergebniszeile von tools/aufgaben_register_abgleich_server.sql ({"j","q","g","a"} als Zeichenketten) -> Listen."""
+    zahl = lambda x: int(x) if re.fullmatch(r'-?\d+', x) else (None if x == '' else x)
+    j = {}
+    for e in (r.get('j') or '').split():
+        t, v = e.rsplit(':', 1); j[t] = [int(x) for x in v.split(',')]
+    a = [[zahl(x) for x in e.split(',')] for e in (r.get('a') or '').split()]
+    return {'j': j, 'q': (r.get('q') or '').split(), 'g': [int(x) for x in (r.get('g') or '').split(',') if x], 'a': a}
+
+
 def main(argv):
+    if '--server-ergebnis' in argv:
+        t = Path(argv[argv.index('--server-ergebnis') + 1]).read_text(encoding='utf-8').strip()
+        r = json.loads(t); r = r.get('z', r) if isinstance(r, dict) else r
+        e = server_ergebnis(json.loads(r) if isinstance(r, str) else r)
+        k = ('register', 'db', 'db_frei', 'gemeinsam', 'nur_db', 'nur_db_frei', 'nur_register')
+        print('Summen: ' + ', '.join(f'{a} {b}' for a, b in zip(k, e['g'])))
+        print(f'{len(e["q"])} Themen ohne Abweichung; {len(e["j"])} mit Abweichung (nach nur_db_frei):')
+        print('| Thema | ' + ' | '.join(k) + ' |\n|---|' + '---|' * len(k))
+        for t, v in sorted(e['j'].items(), key=lambda kv: -kv[1][5]): print(f'| {t} | ' + ' | '.join(map(str, v)) + ' |')
+        print('\nnur_db_frei nach Einheit/Pool/Status/Platzband/k:\n| einheit_id | pool | status | platzband | Frage bekannt | n |\n|---|---|---|---|---|---|')
+        for x in e['a']: print('| ' + ' | '.join('' if v is None else str(v) for v in x) + ' |')
+        return 0
     zeilen = lade(mit_aufgabe=True)
+    if '--hashdatei' in argv:
+        HASHDATEI.write_text(hash_zeilen(zeilen), encoding='utf-8')
+        print(f'{len(zeilen)} Zeilen -> {_rel(HASHDATEI)}, md5 {hashlib.md5(HASHDATEI.read_bytes()).hexdigest()}')
+        return 0
+    if '--pruefen-hashdatei' in argv:
+        ok = HASHDATEI.exists() and HASHDATEI.read_text(encoding='utf-8') == hash_zeilen(zeilen)
+        print('aktuell' if ok else 'VERALTET: python3 -I tools/aufgaben_register.py --hashdatei'); return 0 if ok else 1
     if '--export' in argv:          # für tools/kinderansicht.cjs: Auswahl als JSON auf stdin, Ausgabe JSON (ohne Lösung)
         spec = json.loads(sys.stdin.read() or '{}')
         print(json.dumps([{'schluessel': z['schluessel'], 'hash': z['hash'], 'thema': z['thema'], 'lernziel': z['lernziel'], 'pool': z['pool'],

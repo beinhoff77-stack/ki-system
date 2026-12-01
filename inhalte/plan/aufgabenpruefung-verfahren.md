@@ -16,6 +16,10 @@ Stand 01.12. Grundlage für die umgestellte Aufgabenprüfung. Die Werkzeuge lese
    (z. B. `abgleich-themen.jsonl`, eine JSON-Zeile je Ergebniszeile) und `--abgleich-themen DATEI`. Abfrage 2 je abweichendem Thema seitenweise
    (`where t = '…'`, `offset 0, 400, 800 …` bis leer); ALLE Seiten eines Themas in dieselbe Datei, dann `--abgleich DATEI` (vergleicht nur die
    Themen, die in der Datei stehen; Hash über die ersten 12 Zeichen).
+   **Im Server** (ohne Ergebnis-Mengen im Kontext): `python3 -I tools/aufgaben_register.py --hashdatei` schreibt
+   `inhalte/aufgabenpruefung/register-hashes.txt` (je Aufgabe Hash 12, Thema, Quelle, Frage-Hash 12; keine Inhalte). Datei per `net.http_get`
+   (raw.githubusercontent, Zweig lernen-app) holen, die id der Antwort in die letzte Zeile von `tools/aufgaben_register_abgleich_server.sql`
+   setzen, Ergebniszeile in eine Datei legen und `--server-ergebnis DATEI` lesen; ids je Thema mit `tools/aufgaben_register_abgleich_server_ids.sql`.
 3. **Technikprüfung** – `python3 -I tools/aufgaben_technik.py --schreiben` (alle Aufgaben, etwa 30 s).
    FEHLER sind maschinell sicher; LESEFALL und HINWEIS gehen an einen Leser (Schritt 4).
 4. **Kinderansicht** – `node tools/kinderansicht.cjs --thema T [--je-vorlage] [--fotos]` oder `--liste schluessel.txt`

@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Tests für tools/aufgaben_register.py und tools/aufgaben_register_abgleich.sql.
+
+Aufruf: python3 -I tools/tests/aufgaben_register_test.py
+  1. jsonb-Textform an Sonderfällen (Schlüsselreihenfolge, Escapes, Zahlen).
+  2. Register: Schlüssel eindeutig, Quellen vollständig, jeder Berichtigungs-Vorgänger gefunden, Vorlagen-Schlüssel wie die Lesprüfung.
+  3. Mit lokalem Postgres (initdb wie tools/tests/regelbezug_sql_test.py; ohne Postgres übersprungen): ALLE Register-Aufgaben so eingespielt,
+     wie die Pakete es tun (json.dumps -> jsonb, Spalten frage/antworten/loesung/tipp/loesungsweg), dann beide Abfragen der SQL-Datei:
+     jeder Einzel-Hash und jede Hash-Summe je Gruppe muss dem Register gleichen; eine geänderte Aufgabe muss als Abweichung erscheinen.
+"""
+import csv
+import io
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(WURZEL / 'tools'))
+sys.path.insert(0, str(WURZEL / 'tools/tests'))
+import aufgaben_register as AR  # noqa: E402
+
+
+def test_jsonb_text():
+    J = AR.jsonb_text
+    assert J({'text': 'a', 'o': 1, 'hinweis': None, 'ab': [1, 2.5]}) == '{"o": 1, "ab": [1, 2.5], "text": "a", "hinweis": null}'
+    assert J({'ä': 1, 'b': 2, 'aa': 3}) == '{"b": 2, "aa": 3, "ä": 1}'     # ä = 2 Bytes
+    assert J('x"\\\n\t\x01 € −') == '"x\\"\\\\\\n\\t\\u0001 € −"'
+    assert J(-0.0) == '0.0' and J(1e-05) == '0.00001' and J(0.1) == '0.1' and J(2.0) == '2.0' and J(-3) == '-3' and J(True) == 'true'
+    assert J([]) == '[]' and J({}) == '{}'
+    print('jsonb-Textform: Sonderfälle ok')
+
+
+def test_register():
+    z = AR.lade(mit_aufgabe=True)
+    q = {}
+    for x in z: q[x['quelle']] = q.get(x['quelle'], 0) + 1
+    assert set(q) == {'thema', 'rollend', 'fachwoerter', 'vtest', 'berichtigung', 'expedition'}, q
+    assert len({x['schluessel'] for x in z}) == len(z)
+    bb = [x for x in z if x['quelle'] == 'berichtigung']
+    assert bb and all(not str(x['ersetzt']).startswith('?') for x in bb), [x['schluessel'] for x in bb if str(x['ersetzt']).startswith('?')]
+    assert sum(1 for x in z if x['freigabe'] == 'nein_ersetzt') == len(bb)
+    # Vorlage = Gerüst der Lesprüfung (Text | Optionen | Schablone, Ziffern -> #)
+    a = {'f': {'text': 'Rechne 12 + 3.', 'schablone': '□ + □'}, 'a': ['15', '9']}
+    assert AR.geruest(a) == 'Rechne # + #.|# / #|□ + □'
+    # gleiche Aufgabe mit anderen Zahlen -> gleiche Vorlage, anderer Hash
+    b = {'f': {'text': 'Rechne 7 + 4.', 'schablone': '□ + □'}, 'a': ['11', '9']}
+    assert AR.vorlage(a) == AR.vorlage(b) and AR.inhalt_hash(a) != AR.inhalt_hash(b)
+    # Hash hängt an jedem Inhaltsfeld
+    basis = {'f': {'text': 't', 'grafik': {'typ': 'tabelle'}}, 'a': ['x'], 'o': {'index': 0}, 'h': 'h', 'w': 'w'}
+    hs = {AR.inhalt_hash(basis)}
+    for k, v in (('f', {'text': 't', 'grafik': {'typ': 'saeulen'}}), ('a', ['y']), ('o', {'index': 1}), ('h', 'H'), ('w', 'W')):
+        hs.add(AR.inhalt_hash({**basis, k: v}))
+    assert len(hs) == 6
+    # Prüfstand: Eintrag trägt den aktuellen Hash; ungültige Zeilen werden abgelehnt
+    import tempfile
+    e = AR.eintrag(z, z[0]['schluessel'], 'kinderansicht', 'ok', pruefer='Test', datum='2026-12-01')
+    assert e['hash'] == z[0]['hash'] and e['bestaetigt'] is False
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / 'p.jsonl'
+        f.write_text(json.dumps(e) + '\n', encoding='utf-8')
+        assert AR.pruefstand_lesen(f) == [e]
+        f.write_text(json.dumps({**e, 'pruefart': 'raten'}) + '\n', encoding='utf-8')
+        try: AR.pruefstand_lesen(f); raise AssertionError('ungültige Prüfart angenommen')
+        except SystemExit: pass
+    print(f'Register: {len(z)} Aufgaben, Quellen {q}, {len(bb)} Berichtigungen mit Vorgänger')
+    return z
+
+
+SCHEMA = """
+create schema schule;
+create table schule.thema (id bigint primary key, schluessel text not null, teil_stamm bigint);
+create table schule.einheit (id bigint generated always as identity primary key, thema_id bigint, status text);
+create table schule.expedition (id bigint generated always as identity primary key, schluessel text unique);
+create table schule.aufgabe (id bigint generated always as identity primary key, einheit_id bigint, thema_id bigint, pool text, variante_gruppe text,
+  reihenfolge int, freigegeben boolean not null default true, antworttyp text, frage jsonb, antworten jsonb, loesung jsonb, tipp text, loesungsweg text,
+  expedition_id bigint, teil text);
+"""
+
+
+def test_postgres(z):
+    import regelbezug_sql_test as RT
+    b = RT.pg_bin()
+    if not b:
+        print('Postgres: nicht vorhanden – übersprungen'); return
+    pg = RT.PG(b)
+    try:
+        # ein Thema geteilt (TL-S): Teil 2 hat eine eigene Einheit, zählt aber zum Ausgangsthema
+        themen = sorted({x['thema'] for x in z if x['quelle'] != 'expedition'})
+        tid = {t: i + 1 for i, t in enumerate(themen)}
+        geteilt = 'funktionen.linear'
+        teile = [f"({tid[t]}, '{t}', {tid[t] if t == geteilt else 'null'})" for t in themen] + [f"(9999, '{geteilt}_teil2', {tid[geteilt]})"]
+        sql = SCHEMA + 'insert into schule.thema values ' + ', '.join(teile) + ';\n'
+        sql += 'insert into schule.einheit (thema_id, status) select id, \'freigegeben\' from schule.thema order by id;\n'
+        sql += "insert into schule.einheit (thema_id, status) values (1, 'ersetzt');\n"   # alte Einheit: darf nicht zählen
+        exps = sorted({x['schluessel'].split(':')[1] for x in z if x['quelle'] == 'expedition'})
+        sql += 'insert into schule.expedition (schluessel) values ' + ', '.join(f"('{e}')" for e in exps) + ';\n'
+        zeilen = []
+        for i, x in enumerate(z):
+            a = x['_a']
+            r = {k: a[k] for k in ('f', 'a', 'o', 'h', 'w') if a.get(k) is not None}   # wie inhalt_sql/rollend_sql: json.dumps der Felder
+            r.update(th=x['thema'], pool=x['pool'], l=x['lernziel'], frei=x['freigabe'] != 'nein_ersetzt', ex=x['schluessel'].split(':')[1] if x['quelle'] == 'expedition' else None,
+                     teil2=(x['thema'] == geteilt and i % 2 == 0))
+            zeilen.append(r)
+        js = json.dumps(zeilen, ensure_ascii=False)
+        assert '$auf$' not in js
+        sql += f"""
+insert into schule.aufgabe (einheit_id, thema_id, pool, variante_gruppe, freigegeben, frage, antworten, loesung, tipp, loesungsweg, expedition_id, teil)
+select case when x->>'ex' is null then (select e.id from schule.einheit e join schule.thema t on t.id = e.thema_id
+         where t.schluessel = case when (x->>'teil2')::boolean then (x->>'th') || '_teil2' else x->>'th' end and e.status <> 'ersetzt') end,
+       null, x->>'pool', x->>'l', (x->>'frei')::boolean, x->'f', case when x ? 'a' then x->'a' end, x->'o', x->>'h', x->>'w',
+       (select id from schule.expedition where schluessel = x->>'ex'), null
+from jsonb_array_elements($auf${js}$auf$::jsonb) x;
+-- eine Aufgabe in einer ersetzten Einheit: darf nirgends zählen
+insert into schule.aufgabe (einheit_id, pool, frage) values ((select id from schule.einheit where status = 'ersetzt'), 'uebung', '{{"text": "alt"}}');
+"""
+        pg.sql(sql)
+        abfr = (WURZEL / 'tools/aufgaben_register_abgleich.sql').read_text(encoding='utf-8')
+        a1, a2 = [s.strip() + ';' for s in re.split(r';\s*\n', abfr) if 'select' in s][:2]
+        a2 = a2.replace("where thema in ('funktionen.linear')   -- anpassen\n", '')
+        assert "thema in ('funktionen.linear')" not in a2
+
+        def csvsql(q):
+            f = Path(pg.dir) / 'q.sql'
+            f.write_text(q, encoding='utf-8'); os.chmod(f, 0o644)
+            p = subprocess.run([f'{pg.bin}/psql', '-h', pg.dir, '-p', pg.port, '-U', 'postgres', '-X', '-q', '--csv', '-f', str(f)], capture_output=True, text=True)
+            assert p.returncode == 0, p.stderr[-2000:]
+            return list(csv.DictReader(io.StringIO(p.stdout)))
+        # Abfrage 2: jeder Einzel-Hash gleich
+        db = csvsql(a2)
+        beide, nur_reg, nur_db = AR.abgleich(z, db)
+        assert beide == len(z) and not nur_reg and not nur_db, (beide, len(nur_reg), len(nur_db), nur_db[:3])
+        # Abfrage 1: Hash-Summe je Gruppe gleich der Zusammenfassung
+        t1 = {r['thema']: r for r in csvsql(a1)}
+        zf = AR.zusammenfassung(z)['themen']
+        assert set(t1) == set(zf), set(t1) ^ set(zf)
+        for g, s in zf.items():
+            assert int(t1[g]['anzahl']) == s['anzahl'] and t1[g]['hash_summe'] == s['hash_summe'], g
+            frei = [x['hash'] for x in z if AR.gruppe(x) == g and x['freigabe'] != 'nein_ersetzt']
+            assert t1[g]['hash_summe_frei'] == AR.summe(frei), g
+        print(f'Postgres: {len(z)} Aufgaben eingespielt; Abfrage 2 – alle Einzel-Hashes gleich; Abfrage 1 – {len(zf)} Gruppen, Zahl und Hash-Summen gleich')
+        # Gegenprobe: eine Aufgabe in der Datenbank geändert (Toleranz) -> genau eine Abweichung in beiden Richtungen
+        pg.sql("update schule.aufgabe set loesung = loesung || '{\"toleranz\": 0.5}' where id = (select min(id) from schule.aufgabe where loesung ? 'wert');")
+        beide, nur_reg, nur_db = AR.abgleich(z, csvsql(a2))
+        assert beide == len(z) - 1 and len(nur_reg) == 1 and len(nur_db) == 1
+        t1 = {r['thema']: r for r in csvsql(a1)}
+        anders = [g for g, s in zf.items() if t1[g]['hash_summe'] != s['hash_summe']]
+        assert len(anders) == 1, anders
+        print(f'Gegenprobe: geänderte Lösung erkannt ({nur_reg[0]["schluessel"]}, Gruppe {anders[0]})')
+    finally:
+        pg.ende()
+
+
+if __name__ == '__main__':
+    test_jsonb_text()
+    z = test_register()
+    test_postgres(z)
+    rc = subprocess.run([sys.executable, '-I', str(WURZEL / 'tools/aufgaben_register.py'), '--pruefen-zusammenfassung'], capture_output=True, text=True)
+    assert rc.returncode == 0, rc.stdout
+    print('Zusammenfassung je Thema aktuell')
+    print('OK')

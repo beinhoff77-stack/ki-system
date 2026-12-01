@@ -6,6 +6,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 let browser, server, origin;
+let swWurzel = null;
 let ruDatenStatus = 0; const ruDatenAbrufe = []; let flaggenStatus = 0; const flaggenAbrufe = []; // App-13: Flaggen-Abrufe am Server zählen, Fehlantworten vorgeben // RU-SW-Test (Werkstatt 1093): 0 = normal
 const root = path.resolve(__dirname, '..');
 // Urteil 1261/7: Inhaltsdateien werden gelesen, wenn sie fertig bereitgestellt sind – zweimal im Abstand von 150 ms gleich und gültiges JSON
@@ -31,8 +32,9 @@ before(async () => {
     const name = new URL(req.url, 'http://localhost').pathname;
     if (name.startsWith('/karte/flaggen/')) { flaggenAbrufe.push(name); if (flaggenStatus) { res.writeHead(flaggenStatus, { 'Content-Type': 'text/plain' }); res.end('Too Many Requests'); return; } }
     if (ruDatenStatus && name === '/daten/regeln-universum.json') { ruDatenAbrufe.push(ruDatenStatus); if (ruDatenStatus !== 200) { res.writeHead(ruDatenStatus); res.end(); return; } } // RU-SW-Test: Server liefert die Regel-Daten nach Vorgabe
-    const file = path.join(root, name.endsWith('/') ? name + 'index.html' : name);
-    if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+    const basis = swWurzel || root; // 1337: wahlweise eine ältere App-Fassung ausliefern (Service-Worker-Wechsel alt → neu)
+    const file = path.join(basis, name.endsWith('/') ? name + 'index.html' : name);
+    if (!file.startsWith(basis + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
     res.setHeader('Content-Type', types[path.extname(file)] || 'text/plain');
     res.end(fs.readFileSync(file));
@@ -9793,4 +9795,78 @@ test('ZD-S2: Lage „gestartet“, unbekannte Lage und fehlendes prognose_datum 
     await page.getByRole('button', { name: 'Ziel ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.locator('.lr-zd-summe:has-text("Zusammen")').waitFor();
     assert.equal(await m.getByLabel('Zählung neu beginnen').count(), 0); await m.getByRole('button', { name: 'Speichern' }).click(); await m.waitFor({ state: 'detached' });
     assert.equal('neu_zaehlen' in srv.aufrufe.find((x) => x.a === 'schule_ziel_setzen').d, false); await page.close(); }
+});
+
+// ---------- 0.99.1 / Gegenprüfung 1337: Tempo 0 (Wochenmodell am ersten Tag) – in der neutralen Lage nirgends ein eigenes Tempo ----------
+const ZD_NULL = /du: 0|zurzeit 0|schafft gerade 0|bisher:? (etwa )?0(?![,\d])/;
+test('1337: Tempo 0 in der neutralen Lage – kein „du: 0“, kein „zurzeit 0“: Kartenstempel (auch aufgeklappt), Vorlesetext, Mein Weg, Lehrer-Karte, Vorschau; Tempo 0 auch sonst nie als Zahl; keine_landung_im_fenster = VERSPÄTET', async (t) => {
+  const null0 = ZD_GESTARTET({ tempo: { etappen_je_lerntag: 0, etappen_je_woche: 0, landungen: 0, lerntage: 1 }, tempo_bisher: { lerntag: 0, woche: { etappen_je_lerntag: 0 } } });
+  for (const [b, h] of [[1920, 940], [390, 844]]) {
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(null0) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
+    await zd.click(); const tx = (await zd.locator('.zd-text p').allTextContents()).join('\n'); const vor = await zd.getAttribute('aria-label');
+    assert.equal(tx, '2,3 Etappen/Lerntag\nseit Start: 3 gelandet'); assert.equal(vor, 'Ziel 31. Januar. Nötig 2,3 Etappen je Lerntag. Seit dem Start 3 gelandet.', 'Vorlesetext ohne eigenes Tempo');
+    assert.doesNotMatch(tx + vor, /du:|zurzeit|schafft/); await page.screenshot({ path: `${ZD_FIX}/1337-tempo0-gestartet-aufgeklappt-${b}x${h}.png` }); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(null0) }); await page.setViewportSize({ width: 400, height: 900 }); await page.goto(origin + '/#/weg/1-stand'); const w = page.locator('.lr-zd-weg'); await w.waitFor();
+    const tx = (await w.innerText()).replace(/\s+/g, ' '); assert.doesNotMatch(tx, ZD_NULL); assert.doesNotMatch(tx, /schafft gerade|zurzeit/); await page.close(); }
+  { const srv = zdServer(null0, { vorschau: null0 }); const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 1366, height: 900 }); await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lr-zd-lehrer'); await k.waitFor(); await page.waitForTimeout(300);
+    const tx = (await k.innerText()).replace(/\s+/g, ' '); assert.doesNotMatch(tx, ZD_NULL); assert.doesNotMatch(tx, /schafft gerade/);
+    await page.getByRole('button', { name: 'Ziel ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.locator('.lr-zd-summe:has-text("Zusammen")').waitFor(); await page.waitForTimeout(200);
+    const vx = (await m.innerText()).replace(/\s+/g, ' '); assert.doesNotMatch(vx, ZD_NULL, 'Vorschau'); assert.doesNotMatch(vx, /schafft gerade/, 'Vorschau ohne eigenes Tempo');
+    await zdFotoGanz(page, `${ZD_FIX}/1337-tempo0-lehrer-maske-1366.png`); await page.close(); }
+  // Tempo 0 außerhalb der neutralen Lage (z. B. ältere Server-Antwort): nie „du: 0“
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('im_plan', { tempo: { etappen_je_lerntag: 0 } })) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click();
+    assert.doesNotMatch((await zd.locator('.zd-text p').allTextContents()).join('\n') + await zd.getAttribute('aria-label'), ZD_NULL); await page.close(); }
+  // neuer Grund keine_landung_im_fenster (Startphase vorbei, im Fenster keine Landung) bleibt „VERSPÄTET“ ohne Datum, „zurzeit kein Tempo“
+  { const z = ZD_ZIEL('hinterher', { prognose_datum: null, tage_abstand: null, grund: 'keine_landung_im_fenster', tempo: { etappen_je_lerntag: 0 }, start_tag: '2026-11-01' });
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click();
+    assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET'); assert.equal((await zd.locator('.zd-text p').allTextContents()).join('\n'), '3,7 Etappen/Lerntag\nZiel 31.01. · zurzeit kein Tempo'); await page.close(); }
+});
+
+test('ZD-S2 Fassung 3: keine_lerntage_bis_ziel (noetig_je_lerntag null) – Stempel nur „ZIEL <Datum>“, Vorlesetext „bis zum Zieldatum sind keine Lerntage eingeplant“, nie „hinterher“, nirgends „0“ oder „null“', async (t) => {
+  const z = ZD_GESTARTET({ noetig_je_lerntag: null, keine_lerntage_bis_ziel: true, verbleibende_lerntage: 0, tempo: { etappen_je_lerntag: 0 } }); const falsch = /\bnull\b|undefined|NaN|hinterher|VERSPÄTET|nötig 0|0 Etappen\/Lerntag/i;
+  for (const [b, h] of [[1920, 940], [390, 844]]) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
+    assert.equal(await zd.locator('.zd-kopf').innerText(), 'ZIEL'); assert.equal(await zd.locator('.zd-datum').innerText(), '31. JAN'); assert.equal(await zd.locator('.zd-text').count(), 0, 'nur der Stempel');
+    assert.equal(await zd.getAttribute('aria-label'), 'Ziel 31. Januar. Bis zum Zieldatum sind keine Lerntage eingeplant. Seit dem Start 3 gelandet.'); await page.screenshot({ path: `${ZD_FIX}/zd-s2-keine-lerntage-bis-ziel-${b}x${h}.png` }); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: 400, height: 900 }); await page.goto(origin + '/#/weg/1-stand'); const w = page.locator('.lr-zd-weg'); await w.waitFor();
+    const tx = (await w.innerText()).replace(/\s+/g, ' '); assert.match(tx, /Bis zum Zieldatum sind keine Lerntage eingeplant/); assert.doesNotMatch(tx, falsch); assert.match(tx, /– nötig je Lerntag/); await page.close(); }
+  { const { page } = await setup(t, { anpassen: zdServer(z, { vorschau: z }) }); await page.setViewportSize({ width: 1366, height: 900 }); await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lr-zd-lehrer'); await k.waitFor(); await page.waitForTimeout(300);
+    const tx = (await k.innerText()).replace(/\s+/g, ' '); assert.match(tx, /Bis zum Zieldatum sind keine Lerntage eingeplant/); assert.doesNotMatch(tx, falsch);
+    await page.getByRole('button', { name: 'Ziel ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.locator('.lr-zd-summe:has-text("Zusammen")').waitFor(); await page.waitForTimeout(200);
+    assert.doesNotMatch((await m.innerText()).replace(/\s+/g, ' '), falsch, 'Vorschau'); await zdFotoGanz(page, `${ZD_FIX}/zd-s2-keine-lerntage-lehrer-1366.png`); await page.close(); }
+});
+// 1337: zwischengespeicherte Altversion (Service Worker) – alte App 0.99.0 + neuer Server, dann Wechsel auf die neue App (+ alter Server)
+const ZD_ALT_STAND = process.env.ZD_ALT_STAND || '27dc61db'; // lernen-app mit 0.99.0 / v194
+test('1337: Service Worker – alte App 0.99.0 (aus dem Cache) mit neuem Server (gestartet, Tempo 0): kein Fehler, Stempel „ZIEL“ ohne VERSPÄTET; danach Wechsel auf 0.99.1 (v195): neutral, kein „du: 0“; neue App mit altem Server: wie bisher', async (t) => {
+  const { execSync } = require('node:child_process'); const alt = `/tmp/zd-alt-app-${ZD_ALT_STAND}`;
+  if (!fs.existsSync(path.join(alt, 'sw.js'))) { fs.mkdirSync(alt, { recursive: true }); execSync(`git -C ${JSON.stringify(root)} archive ${ZD_ALT_STAND} | tar -x -C ${JSON.stringify(alt)}`, { maxBuffer: 1 << 30 }); }
+  assert.match(fs.readFileSync(path.join(alt, 'sw.js'), 'utf8'), /'v194'/, 'Altstand ist 0.99.0');
+  const neuSrv = zdServer(ZD_GESTARTET({ tempo: { etappen_je_lerntag: 0 }, tempo_bisher: { lerntag: 0, woche: 0 } })), altSrv = zdServer(ZD_ZIEL('hinterher'));
+  let aktuell = neuSrv; const f = (a, e, d) => aktuell(a, e, d); f.neueAktionen = true;
+  swWurzel = alt; t.after(() => { swWurzel = null; });
+  const { page } = await setup(t, { gestaltung: 'tag', anpassen: f, sw: true }); await page.setViewportSize({ width: 1366, height: 768 });
+  const cacheNamen = () => page.evaluate(async () => (await caches.keys()).join(','));
+  await page.goto(origin + '/#/reise/1'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await page.locator('.lr-zd').waitFor(); await page.waitForTimeout(400); assert.match(await cacheNamen(), /v194/, 'alte App aus dem Cache');
+  const altTx = (await page.locator('.lr-zd .zd-text').innerText()).replace(/\s+/g, ' ');
+  assert.equal(await page.locator('.lr-zd .zd-kopf').innerText(), 'ZIEL'); assert.equal(await page.locator('.lr-zd .zd-wort').innerText(), '', 'alte App: kein VERSPÄTET');
+  console.log(`# 1337 alte App 0.99.0 + neuer Server (gestartet, Tempo 0): „${altTx}“ · Vorlesen: „${await page.locator('.lr-zd').getAttribute('aria-label')}“`);
+  await page.screenshot({ path: `${ZD_FIX}/1337-sw-alte-app-neuer-server-1366x768.png` });
+  // Server liefert jetzt 0.99.1: der Service Worker holt sich die neue Hülle (skipWaiting/claim), alte Caches werden gelöscht
+  swWurzel = null; await page.reload(); await page.waitForFunction(async () => { const k = await caches.keys(); return k.some((x) => x.endsWith('v195')) && !k.some((x) => x.endsWith('v194')); }, null, { timeout: 15000 });
+  await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
+  assert.equal(await page.evaluate(() => document.getElementById('ver')?.textContent || ''), 'v0.99.1'); assert.equal(await zd.evaluate((x) => x.classList.contains('lr-zd-neutral')), true);
+  await zd.click(); assert.doesNotMatch((await zd.innerText()) + await zd.getAttribute('aria-label'), ZD_NULL); await page.screenshot({ path: `${ZD_FIX}/1337-sw-neue-app-neuer-server-1366x768.png` });
+  // neue App + alter Server (0.99.0-Antwort ohne start_tag/seit_start): Ankunft/VERSPÄTET wie bisher
+  aktuell = altSrv; await page.reload(); const z2 = page.locator('.rk-karte > .lr-zd'); await z2.waitFor(); await page.waitForTimeout(300); await z2.click();
+  assert.equal(await z2.locator('.zd-wort').innerText(), 'VERSPÄTET'); assert.equal((await z2.locator('.zd-text p').allTextContents()).join('\n'), '3,7 Etappen/Lerntag\nZiel 31.01. · du: 1,4');
+  await page.screenshot({ path: `${ZD_FIX}/1337-sw-neue-app-alter-server-1366x768.png` });
+});
+test('1337: breite Karte (2560 und 1920) – Einblendung im Kartenrahmen oben links, Karte gleich groß wie ohne Ziel; Fotos', async (t) => {
+  for (const [b, h] of [[2560, 1300], [1920, 940]]) { const r = {};
+    for (const [name, z] of [['ohne-ziel', null], ['gestartet', ZD_GESTARTET({ tempo: { etappen_je_lerntag: 0 } })], ['hinterher', ZD_ZIEL('hinterher')]]) {
+      const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1'); await page.locator('.rk .rk-pin').first().waitFor(); if (z) { await page.locator('.lr-zd').waitFor(); await page.locator('.lr-zd').click(); } await page.waitForTimeout(400);
+      r[name] = await page.evaluate(() => { const k = document.querySelector('.rk-karte').getBoundingClientRect(); const z = document.querySelector('.lr-zd')?.getBoundingClientRect(); return { w: k.width, h: k.height, links: z ? z.left - k.left : null, imRahmen: !!document.querySelector('.rk-karte > .lr-zd') }; });
+      await page.screenshot({ path: `${ZD_FIX}/1337-breit-${name}-${b}x${h}.png` }); await page.close(); }
+    for (const n of ['gestartet', 'hinterher']) { assert.equal(r[n].imRahmen, true); assert.ok(r[n].links < 30, `${b} ${n}: oben links`); assert.ok(Math.abs(r[n].w - r['ohne-ziel'].w) < 1 && Math.abs(r[n].h - r['ohne-ziel'].h) < 1, `${b} ${n}: Karte gleich groß`); }
+  }
 });

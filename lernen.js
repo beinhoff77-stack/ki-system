@@ -8185,17 +8185,22 @@ const lernZdAbstand = (z) => { const a = Number(z.tage_abstand); if (!Number.isF
 // Datum des Stempels: geschafft → geschafft_am; mit Prognose → prognose_datum; sonst das Zieldatum
 // 0.99.1 / ZD-S2 (Zählung ab dem Start des Ziels): neutrale Anzeige bei lage 'gestartet', bei jeder unbekannten Lage und bei fehlendem prognose_datum
 // ohne „hinterher“-Grund – Stempel „ZIEL <Zieldatum>“ in neutraler Farbe, kein „VERSPÄTET“; daneben nur „X Etappen/Lerntag“ und ggf. „seit Start: N gelandet“.
-const LERN_ZD_HINTERHER_GRUND = ['zu_wenig_lerntage', 'keine_landung', 'keine_lerntage_mehr'];
+const LERN_ZD_HINTERHER_GRUND = ['zu_wenig_lerntage', 'keine_landung', 'keine_landung_im_fenster', 'keine_lerntage_mehr']; // keine_landung_im_fenster: neu nach Gegenprüfung 1337
 const lernZdNeutral = (z) => !!z && (z.lage === 'gestartet' || (!LERN_ZD_LAGE[z.lage] && z.lage !== 'wird_berechnet')
   || (!z.prognose_datum && ['schneller', 'im_plan'].includes(z.lage)) || (!z.prognose_datum && z.lage === 'hinterher' && !LERN_ZD_HINTERHER_GRUND.includes(z.grund)));
 // ZD-S2: tempo_bisher {lerntag, woche} – Zahl oder Tempo-Objekt; nur Information für den Leiter
-const lernZdBisher = (tb, art) => { const x = tb?.[art || 'woche'] ?? tb?.woche ?? tb?.lerntag ?? tb; const n = typeof x === 'number' ? x : x?.etappen_je_lerntag; return lernZdZahl(n); };
+// Gegenprüfung 1337: lernZdZahl liefert die Zeichenkette „0“ (wahr) – Tempo 0 erschien als „du: 0“ / „zurzeit 0“. Eigenes Tempo nur, wenn > 0,
+// und in der neutralen Lage (ZD-S2) gar nicht – Kartenstempel, Vorlesen, Mein Weg, Lehrer-Karte, Vorschau.
+const lernZdTempo = (z) => { if (!z || lernZdNeutral(z)) return null; const t = Number(z.tempo?.etappen_je_lerntag); return Number.isFinite(t) && t > 0 ? lernZdZahl(t) : null; };
+const lernZdBisher = (tb, art) => { const x = tb?.[art || 'woche'] ?? tb?.woche ?? tb?.lerntag ?? tb; const n = Number(typeof x === 'number' ? x : x?.etappen_je_lerntag); return Number.isFinite(n) && n > 0 ? lernZdZahl(n) : null; };
+// ZD-S2 Fassung 3: keine_lerntage_bis_ziel → noetig_je_lerntag null (nicht berechenbar) – nie „0“ oder „null“ zeigen
+const LERN_ZD_KEINE_LT = 'bis zum Zieldatum sind keine Lerntage eingeplant';
 const lernZdSeitStart = (z) => (z?.seit_start && Number.isFinite(Number(z.seit_start.landungen)) ? `seit Start: ${Number(z.seit_start.landungen)} gelandet` : null);
 const lernZdStempelDatum = (z) => (z.lage === 'geschafft' ? z.geschafft_am || z.zieldatum : z.prognose_datum || z.zieldatum);
 const lernZdVorlesen = (z) => {
-  if (lernZdNeutral(z)) return [`Ziel ${lernZdSprech(z.zieldatum)}.`, z.noetig_je_lerntag !== null && z.noetig_je_lerntag !== undefined ? `Nötig ${lernZdZahl(z.noetig_je_lerntag)} Etappen je Lerntag.` : '',
+  if (lernZdNeutral(z)) return [`Ziel ${lernZdSprech(z.zieldatum)}.`, lernZdZahl(z.noetig_je_lerntag) ? `Nötig ${lernZdZahl(z.noetig_je_lerntag)} Etappen je Lerntag.` : z.keine_lerntage_bis_ziel ? 'Bis zum Zieldatum sind keine Lerntage eingeplant.' : '',
     z.seit_start ? `Seit dem Start ${Number(z.seit_start.landungen) || 0} gelandet.` : ''].filter(Boolean).join(' ');
-  const [, satz] = LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose; const n = lernZdZahl(z.noetig_je_lerntag), t = lernZdZahl(z.tempo?.etappen_je_lerntag);
+  const [, satz] = LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose; const n = lernZdZahl(z.noetig_je_lerntag), t = lernZdTempo(z);
   if (z.lage === 'geschafft') return `Ziel geschafft am ${lernZdSprech(z.geschafft_am || z.zieldatum)}.`;
   if (z.lage === 'wird_berechnet') return `Ziel ${lernZdSprech(z.zieldatum)}. Wird berechnet.`;
   return [`Ziel ${lernZdSprech(z.zieldatum)}.`, z.prognose_datum ? `Voraussichtlich fertig am ${lernZdSprech(z.prognose_datum)}, ${satz}.` : z.lage === 'hinterher' ? 'Hinterher, zurzeit kein Tempo.' : 'Noch keine Prognose.',
@@ -8218,7 +8223,7 @@ function lernZdStempel(z, kindId = null) {
     el('span', { class: 'zd-datum' }, x ? `${x.t}. ${LERN_ZD_MON[x.m - 1]}` : '–'), el('span', { class: 'zd-jahr' }, x ? String(x.j) : ''),
     el('span', { class: 'zd-wort' }, ohne ? '' : wort));
   // Rückmeldung des Nutzers: Kurzform – Zeile 1 „3,7 Etappen/Lerntag“, Zeile 2 klein „Ziel 31.01. · du: 1,4“ (ausführlich nur im Vorlesetext)
-  const n = lernZdZahl(z.noetig_je_lerntag), t = lernZdZahl(z.tempo?.etappen_je_lerntag);
+  const n = lernZdZahl(z.noetig_je_lerntag), t = lernZdTempo(z);
   const zeilen = z.lage === 'geschafft' ? [el('p', { class: 'zd-zeile' }, 'Ziel geschafft'), el('p', { class: 'zd-klein' }, `am ${lernZdLang(z.geschafft_am || z.zieldatum)}`)]
     : z.lage === 'wird_berechnet' ? [el('p', { class: 'zd-zeile' }, 'Ziel wird berechnet …'), el('p', { class: 'zd-klein' }, `Ziel ${lernZdKurz(z.zieldatum)}`)]
     : [el('p', { class: 'zd-zeile' }, ...(n ? [el('b', {}, n), ' Etappen/Lerntag'] : [ohne ? 'Noch keine Prognose' : 'Ziel'])),
@@ -8230,6 +8235,7 @@ function lernZdStempelNeutral(z, kindId) {
   const neu = vorher !== undefined && vorher !== z.zieldatum; const n = lernZdZahl(z.noetig_je_lerntag), seit = lernZdSeitStart(z);
   const stempel = el('div', { class: `lr-zd-stempel zd-ohne${neu ? ' zd-neu' : ''}`, 'aria-hidden': 'true' }, el('span', { class: 'zd-kopf' }, 'ZIEL'),
     el('span', { class: 'zd-datum' }, x ? `${x.t}. ${LERN_ZD_MON[x.m - 1]}` : '–'), el('span', { class: 'zd-jahr' }, x ? String(x.j) : ''), el('span', { class: 'zd-wort' }, ''));
+  if (!n && z.keine_lerntage_bis_ziel) return el('section', { class: 'lr-zd lr-zd-neutral', role: 'img', 'aria-label': lernZdVorlesen(z), 'data-lage': z.lage || 'unbekannt' }, stempel); // nur „ZIEL <Datum>“
   return el('section', { class: 'lr-zd lr-zd-neutral', role: 'img', 'aria-label': lernZdVorlesen(z), 'data-lage': z.lage || 'unbekannt' }, stempel,
     el('div', { class: 'zd-text' }, el('p', { class: 'zd-zeile' }, ...(n ? [el('b', {}, n), ' Etappen/Lerntag'] : ['Ziel gesetzt'])), seit ? el('p', { class: 'zd-klein' }, seit) : null));
 }
@@ -8318,12 +8324,13 @@ function lernZdWegBlock(d) {
     return el('section', { class: 'lr-karte-box lr-zd-weg zd-ohne', 'aria-label': 'Mein Ziel' }, el('p', { class: 'lr-ueber' }, 'MEIN ZIEL' + (z.titel ? ' · ' + String(z.titel).toUpperCase() : '')),
       el('div', { class: 'zd-weg-kopf' }, el('div', {}, el('small', {}, 'Zieldatum'), el('b', { class: 'zd-weg-datum' }, lernZdLang(z.zieldatum))), el('span', { class: 'zd-weg-lage' }, z.lage === 'gestartet' ? 'GESTARTET' : 'ZIEL')),
       seit ? el('p', { class: 'zd-weg-ziel' }, seit, z.start_tag ? ` (seit ${lernZdLang(z.start_tag)})` : '') : null,
+      !n && z.keine_lerntage_bis_ziel ? el('p', { class: 'zd-weg-ziel' }, LERN_ZD_KEINE_LT[0].toUpperCase() + LERN_ZD_KEINE_LT.slice(1)) : null,
       el('div', { class: 'zd-weg-zahlen' }, el('div', {}, el('b', {}, n || '–'), el('small', {}, 'nötig je Lerntag')), el('div', {}, el('b', {}, z.offene_etappen ?? '–'), el('small', {}, 'Etappen offen')),
         el('div', {}, el('b', {}, lernZdZahl(z.verbleibende_lerntage) ?? '–'), el('small', {}, 'Lerntage bis zum Ziel')), el('div', {}, el('b', {}, z.kalender?.lerntage_woche ?? '–'), el('small', {}, 'Lerntage pro Woche')))); }
   if (z.lage === 'wird_berechnet') return el('section', { class: 'lr-karte-box lr-zd-weg zd-ohne', 'aria-label': 'Mein Ziel' }, el('p', { class: 'lr-ueber' }, 'MEIN ZIEL' + (z.titel ? ' · ' + String(z.titel).toUpperCase() : '')),
     el('p', { class: 'zd-weg-ziel' }, `Zieldatum ${lernZdLang(z.zieldatum)} · wird berechnet …`));
   const [, satz, klasse] = LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose;
-  const n = lernZdZahl(z.noetig_je_lerntag), t = lernZdZahl(z.tempo?.etappen_je_lerntag), ab = lernZdAbstand(z);
+  const n = lernZdZahl(z.noetig_je_lerntag), t = lernZdTempo(z), ab = lernZdAbstand(z);
   const gross = z.lage === 'geschafft' ? z.geschafft_am || z.zieldatum : z.prognose_datum;
   const bed = (z.bedingungen || []).map((b) => { const ist = b.ohne_pflicht ? null : Number(b.ist_prozent); const soll = Number(b.soll_prozent);
     return el('li', { class: 'zd-bed' + (b.erfuellt ? ' zd-bed-ok' : '') },
@@ -8370,6 +8377,7 @@ function lernZdLehrerKarte(k) {
       return [kopf, el('p', { class: 'lr-zd-prog' }, el('span', { class: 'lr-zd-lage lr-zd-lage-neutral' }, z.lage === 'gestartet' ? 'GESTARTET' : 'ZIEL'), seit ? ' ' + seit : ''),
         el('div', { class: 'lw-ue-werte' }, el('span', {}, el('b', {}, lernZdZahl(z.noetig_je_lerntag) ?? '–'), el('small', {}, 'nötig je Lerntag')), el('span', {}, el('b', {}, z.offene_etappen ?? '–'), el('small', {}, 'Etappen offen')),
           el('span', {}, el('b', {}, lernZdZahl(z.verbleibende_lerntage) ?? '–'), el('small', {}, 'Lerntage bis zum Ziel'))),
+        !lernZdZahl(z.noetig_je_lerntag) && z.keine_lerntage_bis_ziel ? el('p', { class: 'small' }, LERN_ZD_KEINE_LT[0].toUpperCase() + LERN_ZD_KEINE_LT.slice(1)) : null,
         tb ? el('p', { class: 'small lr-zd-bisher' }, `bisher: ${tb} Etappen je Lerntag`) : null]; }
     if (z.lage === 'geschafft') return [kopf, el('p', { class: 'lr-zd-prog' }, el('span', { class: 'lr-zd-lage' }, 'GESCHAFFT'), ` am ${lernZdLang(z.geschafft_am)}`),
       Number(z.wieder_offen) > 0 ? el('p', { class: 'small lr-zd-wieder' }, `wieder offen: ${z.wieder_offen} ${Number(z.wieder_offen) === 1 ? 'Etappe' : 'Etappen'}`) : null];
@@ -8377,7 +8385,7 @@ function lernZdLehrerKarte(k) {
     const prog = z.prognose_datum ? [`voraussichtlich ${lernZdLang(z.prognose_datum)}`, ab ? ` · ${ab}` : ''] : [z.grund === 'keine_lerntage_mehr' ? 'keine Lerntage mehr bis zum Ziel' : z.lage === 'hinterher' ? 'zurzeit kein Tempo' : 'noch keine Prognose'];
     const wert = (b, t) => el('span', {}, el('b', {}, b ?? '–'), el('small', {}, t));
     return [kopf, el('p', { class: 'lr-zd-prog' }, el('span', { class: 'lr-zd-lage' }, z.lage === 'keine_prognose' ? 'OHNE PROGNOSE' : lage[0]), ' ', ...prog),
-      el('div', { class: 'lw-ue-werte' }, wert(lernZdZahl(z.noetig_je_lerntag), 'nötig je Lerntag'), wert(lernZdZahl(z.tempo?.etappen_je_lerntag), 'schafft gerade'), wert(z.offene_etappen, 'Etappen offen'))];
+      el('div', { class: 'lw-ue-werte' }, wert(lernZdZahl(z.noetig_je_lerntag), 'nötig je Lerntag'), wert(lernZdTempo(z), 'schafft gerade'), wert(z.offene_etappen, 'Etappen offen'))];
   };
   const knoepfe = () => el('div', { class: 'lr-zd-knopfzeile' }, ...(!z ? [knopf('Ziel setzen', auf)] : z.status === 'erreicht'
     ? [knopf('Ablegen', () => lernZdAblegen(k, neuLaden, (t) => { meldung.textContent = t; })), knopf('Neues Ziel', auf)] : [knopf('Ziel ändern', auf)]));
@@ -8450,7 +8458,7 @@ function lernZdMaske(k, z, { fertig, abbrechen }) {
       geprueft = schl; angefragt = null; speichern.disabled = false;
       summe.textContent = v.offene_etappen !== undefined && v.offene_etappen !== null ? `Zusammen: ${v.offene_etappen} ${Number(v.offene_etappen) === 1 ? 'Etappe' : 'Etappen'} offen` : '';
       for (const row of zeilen.children) { const b = row.lesen(); row.erfuellt(!!(v.bedingungen || []).find((x) => x.schulart === b.schulart && Number(x.klasse) === b.klasse)?.erfuellt); }
-      const n = lernZdZahl(v.noetig_je_lerntag), t = lernZdZahl(v.tempo?.etappen_je_lerntag);
+      const n = lernZdZahl(v.noetig_je_lerntag), t = lernZdTempo(v);
       lernErsetze(vor, el('p', { class: 'lr-zd-v-kopf ' + (LERN_ZD_LAGE[v.lage] || LERN_ZD_LAGE.keine_prognose)[2] }, el('b', {}, v.prognose_datum ? `voraussichtlich ${lernZdLang(v.prognose_datum)}` : v.lage === 'geschafft' ? 'schon geschafft' : 'noch keine Prognose'),
         ` · ${(LERN_ZD_LAGE[v.lage] || LERN_ZD_LAGE.keine_prognose)[1]}`, lernZdAbstand(v) ? ` (${lernZdAbstand(v)})` : ''),
       el('p', { class: 'small' }, [`${lernZdZahl(v.verbleibende_lerntage) ?? '–'} Lerntage bis zum Ziel`, `${v.offene_etappen ?? '–'} Etappen offen`, n ? `${n} Etappen je Lerntag nötig` : null, t ? `schafft gerade ${t}` : null].filter(Boolean).join(' · ')),

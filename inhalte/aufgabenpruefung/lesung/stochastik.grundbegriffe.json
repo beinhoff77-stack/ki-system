@@ -1,0 +1,2622 @@
+{
+ "thema": "stochastik.grundbegriffe",
+ "klasse": 8,
+ "gelesen_am": "2026-12-01",
+ "stand_commit": "20d8c8f2",
+ "vorlagen_gelesen": 247,
+ "aufgaben_abgedeckt": 298,
+ "eintraege": [
+  {
+   "schluessel": "T:stochastik.grundbegriffe#0",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#1",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#2",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#3",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#4",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#5",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#6",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#7",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#8",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#9",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#10",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#11",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#12",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#13",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#14",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#15",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#16",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#17",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#18",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#19",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#20",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#21",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#22",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#23",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#24",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#25",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#26",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#27",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#28",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#29",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#30",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#31",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#32",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#33",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#34",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#35",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#36",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#37",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Ziehen ohne Zurücklegen (7 · 6) steht nicht in der Karte begriffe (nur Münzen, Würfel). Nur der Tipp deutet den Weg an. Soll 42 stimmt.",
+   "vorschlag": "Erklärung ergänzen: Ziehen ohne Zurücklegen oder Aufgabe nach darstellen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#38",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j",
+    "k"
+   ],
+   "kritisch": false,
+   "beleg": "Becher mit zwei Sorten, Reihenfolge egal (6 · 5 : 2): Halbieren der Paare wird in begriffe nicht behandelt, nur im Lösungsweg. Soll 15 stimmt.",
+   "vorschlag": "sperren oder nach darstellen/Bonus verschieben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#39",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#40",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#41",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#42",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#43",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#47",
+    "T:stochastik.grundbegriffe#49",
+    "T:stochastik.grundbegriffe#69"
+   ],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#44",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#55",
+    "T:stochastik.grundbegriffe#63",
+    "T:stochastik.grundbegriffe#65"
+   ],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#45",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#60",
+    "T:stochastik.grundbegriffe#61",
+    "T:stochastik.grundbegriffe#64",
+    "T:stochastik.grundbegriffe#70"
+   ],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#46",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#68"
+   ],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#48",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#50",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g",
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp nimmt die Antwort vorweg: Die Frage im Tipp enthält die Begründung der richtigen Option, „welcher Anteil“.",
+   "vorschlag": "Hinweis korrigieren: Tipp neutral formulieren",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#51",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#52",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#53",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#54",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#56",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#57",
+    "T:stochastik.grundbegriffe#58",
+    "T:stochastik.grundbegriffe#62"
+   ],
+   "etappe": "rel_haeufigkeit",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#59",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#66",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "sicherung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": true,
+   "beleg": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); keine Einheit am Feld. Soll nimmt nur 0,37; Kind mit 37 % bekommt „falsch“. Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "vorschlag": "Hinweis korrigieren: „Gib sie als Dezimalzahl an.“ ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#67",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#71",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#72",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#73",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#74",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#75",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#76",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#77",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": true,
+   "beleg": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); keine Einheit am Feld. Soll nimmt nur 0,25; Kind mit 25 % bekommt „falsch“. Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "vorschlag": "Hinweis korrigieren: „Gib sie als Dezimalzahl an.“ ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#78",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#79",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#80",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#81",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#82",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#83",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#84",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#85",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#100"
+   ],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#86",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#87",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#88",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#94",
+    "T:stochastik.grundbegriffe#99"
+   ],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#89",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#90",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#108",
+    "T:stochastik.grundbegriffe#110"
+   ],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#91",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#92",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#93",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#95",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#104"
+   ],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#96",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#97",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#98",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#101",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#102",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#103",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#105",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#106",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#107",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#109",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#111",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#112",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#113",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#114",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#115",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#116",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": true,
+   "beleg": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); keine Einheit am Feld. Soll nimmt nur 0,2; Kind mit 20 % oder 1/5 bekommt „falsch“. Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "vorschlag": "Hinweis korrigieren: „Gib sie als Dezimalzahl an.“ ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#117",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#118",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#119",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#120",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#121",
+   "geschwister": [],
+   "etappe": "laplace",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#122",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#123",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#124",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#125",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#126",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#127",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#128",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#129",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#130",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#131",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#132",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#133",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#134",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#135",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#136",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#137",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#138",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#139",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#140",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#141",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#142",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#143",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#144",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#145",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#146",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#151"
+   ],
+   "etappe": "laplace_pruefen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#147",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "sicherung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": true,
+   "beleg": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); keine Einheit am Feld. Soll nimmt nur 0,25; Kind mit 25 % oder 1/4 bekommt „falsch“. Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "vorschlag": "Hinweis korrigieren: „Gib sie als Dezimalzahl an.“ ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#148",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#149",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#150",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#152",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#153",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#154",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#155",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g",
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp nimmt die Antwort vorweg: Die Frage im Tipp enthält die Begründung der richtigen Option, „in gleich große Teile zerlegen“.",
+   "vorschlag": "Hinweis korrigieren: Tipp neutral formulieren",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#156",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#157",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#158",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#159",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#160",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g",
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp nimmt die Antwort vorweg: Die Frage im Tipp enthält die Begründung der richtigen Option, „beide Lagen wirklich gleich wahrscheinlich“.",
+   "vorschlag": "Hinweis korrigieren: Tipp neutral formulieren",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#161",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "mangel",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": true,
+   "beleg": "Weder Text noch Feld nennen die Form (Dezimalzahl, Prozent, Bruch); keine Einheit am Feld. Soll nimmt nur 0,125; Kind mit 12,5 % oder 1/8 bekommt „falsch“. Schwesteraufgaben sagen „als Dezimalzahl“.",
+   "vorschlag": "Hinweis korrigieren: „Gib sie als Dezimalzahl an.“ ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#162",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#163",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#164",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#165",
+   "geschwister": [],
+   "etappe": "laplace_pruefen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#166",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#168",
+    "T:stochastik.grundbegriffe#171",
+    "T:stochastik.grundbegriffe#193"
+   ],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#167",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j",
+    "k"
+   ],
+   "kritisch": false,
+   "beleg": "Dreimal würfeln (216 Ergebnisse, (5/6)³) in Etappe gegenereignis; mehrstufige Versuche kommen erst in darstellen. Option 91/216 verlangt 1 − 125/216. Soll (2) stimmt.",
+   "vorschlag": "sperren oder nach darstellen verschieben",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#169",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#170",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#174",
+    "T:stochastik.grundbegriffe#194"
+   ],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#172",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#182",
+    "T:stochastik.grundbegriffe#183",
+    "T:stochastik.grundbegriffe#195"
+   ],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#173",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#175",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#176",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#177",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#178",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#179",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#180",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#181",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#184",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#187"
+   ],
+   "etappe": "gegenereignis",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#185",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#186",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#188",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#189",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#190",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#191",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#192",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#196",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#197",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#198",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„60 Trockenschäden, 30 Schädlingsschäden und 10 beide“ ergibt 100 Bäume: Kind liest drei getrennte Gruppen, dann bleibt kein Baum ohne Schaden (0). Soll 0,2 meint „60 und 30 inklusive 10“.",
+   "vorschlag": "neu schreiben: „davon 10 mit beiden Schäden“ ergänzen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#199",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#200",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#201",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#202",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#203",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#204",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#205",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#206",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#207",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#208",
+   "geschwister": [],
+   "etappe": "gegenereignis",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#209",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#213",
+    "T:stochastik.grundbegriffe#220"
+   ],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#210",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#211",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#223"
+   ],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#212",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#216",
+    "T:stochastik.grundbegriffe#221",
+    "T:stochastik.grundbegriffe#224",
+    "T:stochastik.grundbegriffe#225",
+    "T:stochastik.grundbegriffe#226",
+    "T:stochastik.grundbegriffe#231",
+    "T:stochastik.grundbegriffe#232",
+    "T:stochastik.grundbegriffe#233",
+    "T:stochastik.grundbegriffe#236"
+   ],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#214",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#228"
+   ],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#215",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "g",
+    "h"
+   ],
+   "kritisch": false,
+   "beleg": "Tipp nimmt die Antwort vorweg: Die Frage im Tipp enthält die Begründung der richtigen Option, „beruht auf mehr Versuchen“.",
+   "vorschlag": "Hinweis korrigieren: Tipp neutral formulieren",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#217",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#218",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#219",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#222",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#230"
+   ],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#227",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#229",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#234",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "sicherung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "„Mit wie vielen Gästen rechnest du?“ lässt offen, ob die kommenden (204) oder die nicht kommenden (36) gemeint sind. Soll 204 stimmt für „kommen“.",
+   "vorschlag": "neu schreiben: „Wie viele Gäste kommen ungefähr?“",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#235",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#237",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#238",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#239",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#240",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#241",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#242",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#243",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#244",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#245",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#246",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#247",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#248",
+   "geschwister": [],
+   "etappe": "grosse_zahlen",
+   "pool": "bonus",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#249",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#250",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#251",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#252",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#253",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#254",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#255",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#256",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#257",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#258",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#259",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "f"
+   ],
+   "kritisch": false,
+   "beleg": "Tafel nicht sichtbar; „Spalte ja 25“, Felder „ja/ja“, „ja/nein“: welches Merkmal Zeile oder Spalte ist, bleibt offen. Mit anderer Lesart passt Option (4). Soll (1).",
+   "vorschlag": "neu schreiben: Tafel zeigen oder Zeilen und Spalten benennen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#260",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#261",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "test",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#262",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#263",
+    "T:stochastik.grundbegriffe#264"
+   ],
+   "etappe": "darstellen",
+   "pool": "korrektur",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "T:stochastik.grundbegriffe#265",
+   "geschwister": [
+    "T:stochastik.grundbegriffe#266",
+    "T:stochastik.grundbegriffe#267",
+    "T:stochastik.grundbegriffe#268",
+    "T:stochastik.grundbegriffe#269",
+    "T:stochastik.grundbegriffe#270"
+   ],
+   "etappe": "darstellen",
+   "pool": "sicherung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V055",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V056",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:S3-V057",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R8-V109",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R8-V110",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R8-V111",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R8-V112",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R8-V113",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R8-V114",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V076",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "grenzfall",
+   "kategorie": [
+    "j"
+   ],
+   "kritisch": false,
+   "beleg": "Ziehen ohne Zurücklegen (5 · 4) steht nicht in der Karte begriffe; nur der Tipp führt zum Weg. Soll 20 stimmt.",
+   "vorschlag": "Erklärung ergänzen: Ziehen ohne Zurücklegen oder Aufgabe nach darstellen",
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V077",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V078",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V079",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V080",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V081",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V082",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V083",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:R14-V084",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V133",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V134",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V135",
+   "geschwister": [],
+   "etappe": "begriffe",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V136",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V137",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V138",
+   "geschwister": [],
+   "etappe": "rel_haeufigkeit",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V139",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V140",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  },
+  {
+   "schluessel": "R:K8-V141",
+   "geschwister": [],
+   "etappe": "darstellen",
+   "pool": "uebung",
+   "ergebnis": "ok",
+   "kategorie": [],
+   "kritisch": false,
+   "sichtbar_geprueft": true
+  }
+ ]
+}

@@ -49,7 +49,7 @@ Aufrufe vom Wurzelordner: `python3 -I inhalte/mathe-profi/vtest-1a/bauen.py`, `p
 | zahlen.potenzen_basis | sach | 3 | 2 | b c d e f | 1 (018) | 5 |
 | zahlen.rechengesetze | klammern | 3 | 2 | e b h f e | 1 (023) | 5 |
 | zahlen.rechengesetze | termaufbau | 0 | 5 | e d c b d | 1 (027) | 5 |
-| zahlen.rechengesetze | vorteil | 3 | 2 | e g b f e | 1 (033) | 5 |
+| zahlen.rechengesetze | vorteil | 3 | 2 | f g b f e | 1 (033) | 5 |
 | zahlen.rechengesetze | verteilen | 2 | 3 | b e d b e | 1 (038) | 5 |
 | zahlen.rechengesetze | umkehraufgabe_mal | 1 | 4 | c d d e f | 1 (043) | 5 |
 | zahlen.rechengesetze | ueberschlag | 2 | 3 | g b a h g | 1 (048) | 5 |

@@ -452,44 +452,44 @@
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
-   "idee": "parameter_keine_loesung",
+   "idee": "fehlender_zaehler_rueckwaerts",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "7",
-    "63 / 7"
+    "12 / 6",
+    "18 / 3"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": -5,
-     "rechnung": "-5",
+     "antwort": 18,
+     "rechnung": "6 * 6 / 2",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die verbotene Zahl −5 als Wert für a genommen"
+     "beschreibung": "jeden Zähler mit dem eigenen Nenner malgenommen: □ · 2 = 6 · 6, also □ = 36 : 2"
     },
     {
      "luecke": 1,
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den rechten Zähler einfach übernommen"
+    },
+    {
+     "luecke": 2,
+     "antwort": -6,
+     "rechnung": "18 / (-3)",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "jeden Zähler mit dem eigenen Nenner malgenommen: 3 · (x − 2) = 6 · (x + 2), also −3x = 18 und x = 18 : (−3)"
+    },
+    {
+     "luecke": 2,
      "antwort": 2,
-     "rechnung": "2",
+     "rechnung": "(12 - 6) / 3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die verbotene Zahl 2 als Wert für a genommen"
-    },
-    {
-     "luecke": 2,
-     "antwort": -12,
-     "rechnung": "-84 / 7",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "über Kreuz falsch zugeordnet: 14(x + 5) = 7(x − 2)"
-    },
-    {
-     "luecke": 2,
-     "antwort": 1,
-     "rechnung": "7 / 7",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahlen 35 und 28 voneinander abgezogen statt addiert, also 7x = 7"
+     "beschreibung": "beim Umstellen 12 − 6 statt 12 + 6 gerechnet: 3x = 6 und x = 6 : 3"
     }
    ],
    "regel": "rr.waage",
@@ -501,21 +501,21 @@
     "g": "umkehr",
     "y": "luecken",
     "f": {
-     "text": "In der Gleichung a/(x + 5) = 7/(x − 2) steht x für eine Bruchzahl, für die kein Nenner 0 wird, und a für eine Bruchzahl ungleich 0 (Bruchzahlen können auch negativ oder ganz sein). Für welche Zahl a ≠ 0 hat die Gleichung keine Lösung? Und welche Lösung hat die Gleichung für a = 14?",
-     "schablone": "keine Lösung für a = □; für a = 14 ist x = □",
+     "text": "In der Gleichung □/(x − 2) = 6/(x + 2) fehlt links der Zähler. Welche Zahl muss dort stehen, damit x = 4 die Lösung ist? Und welche Lösung hat die Gleichung, wenn dort 3 steht?",
+     "schablone": "fehlender Zähler: □; Lösung bei Zähler 3: x = □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      7,
-      9
+      2,
+      6
      ]
     },
     "c": [
-     "7",
-     "63 / 7"
+     "12 / 6",
+     "18 / 3"
     ],
-    "w": "Über Kreuz: a(x − 2) = 7(x + 5), also ax − 2a = 7x + 35 und (a − 7)x = 2a + 35. Für a = 7 steht 0 · x = 49 da: keine Lösung, denn zwei Brüche mit demselben Zähler ungleich 0 und verschiedenen Nennern sind nie gleich. Für jedes andere a ≠ 0 ist x = (2a + 35)/(a − 7) die Lösung; sie ist nie 2 (sonst wäre 2a + 35 = 2a − 14) und für a ≠ 0 auch nie −5. Für a = 14: 14(x − 2) = 7(x + 5), also 14x − 28 = 7x + 35, 7x = 63 und x = 9. Probe: 14/14 = 1 = 7/7. (Für a = 0 gäbe es übrigens auch keine Lösung: links stünde immer 0, rechts nie.)"
+    "w": "Für x = 4 ist rechts 6/(4 + 2) = 6/6 = 1. Links muss dann auch 1 herauskommen: □/(4 − 2) = □/2 = 1, also □ = 2. Über Kreuz geht es ebenso: □ · (4 + 2) = 6 · (4 − 2), also 6 · □ = 12 und □ = 2. Mit Zähler 3: über Kreuz 3 · (x + 2) = 6 · (x − 2), also 3x + 6 = 6x − 12, 18 = 3x und x = 6. Die 6 ist erlaubt (verboten sind 2 und −2). Probe: 3/4 = 6/8."
    }
   },
   {
@@ -583,36 +583,36 @@
    "thema": "gleichungen.bruch",
    "lernkarte": "ueber_kreuz",
    "pool": "sicherung",
-   "typ": "parameter",
-   "form": "umkehren",
+   "typ": "transfer",
+   "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen lösen mit dem Über-Kreuz-Verfahren; hier wird entschieden, wann das Verfahren direkt erlaubt ist, was über Kreuz aus Zählern und Nennern folgt und wann eine solche Gleichung keine Lösung hat.",
-   "idee": "zaehlerverhaeltnis_rueckwaerts",
+   "idee": "zahlenraetsel_ueber_kreuz",
    "antwortform": "zahl",
-   "loesung_rechnung": "10 * 9 / 15",
+   "loesung_rechnung": "48 / 8",
    "fehlbilder": [
     {
-     "antwort": 4,
-     "rechnung": "9 - 5",
+     "antwort": -10,
+     "rechnung": "-80 / 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "additiv gedacht: von 15 auf 10 sind es 5 weniger, also auch 9 − 5"
+     "beschreibung": "jeden Zähler mit dem eigenen Nenner malgenommen: 12x = 20 · (x + 4), also −8x = 80"
     },
     {
-     "antwort": 9,
-     "rechnung": "9",
+     "antwort": -6,
+     "rechnung": "-48 / 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "die Zahl 9 einfach übernommen"
+     "beschreibung": "„um 4 größer“ als x − 4 gelesen: 12 · (x − 4) = 20x, also −48 = 8x"
     },
     {
-     "antwort": 13.5,
-     "rechnung": "9 * 15 / 10",
+     "antwort": 0.5,
+     "rechnung": "4 / 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Verhältnis falsch herum angesetzt: 9 · 15 : 10"
+     "beschreibung": "die 4 nicht mit 12 malgenommen: 12x + 4 = 20x, also 4 = 8x"
     }
    ],
    "regel": "rr.waage",
@@ -621,16 +621,16 @@
     "t": "ueber_kreuz",
     "p": "sicherung",
     "s": 3,
-    "g": "parameter",
+    "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "p und q sind beliebige Zahlen mit p ≠ −q. Für welche Zahl a haben die Gleichungen 10/(x − p) = a/(x + q) und 15/(x − p) = 9/(x + q) für jede Wahl von p und q dieselbe Lösung?"
+     "text": "Teilt man 12 durch eine gedachte Zahl, erhält man dasselbe, wie wenn man 20 durch die um 4 größere Zahl teilt. Welche Zahl ist gedacht?"
     },
     "o": {
      "wert": 6
     },
-    "c": "10 * 9 / 15",
-    "w": "Über Kreuz wird aus 15/(x − p) = 9/(x + q) die Gleichung 15(x + q) = 9(x − p), geteilt durch 3: 5(x + q) = 3(x − p). Es kommt nur auf das Verhältnis 15 : 9 = 5 : 3 der Zähler an, nicht auf p und q. Dieselbe Gleichung entsteht aus 10/(x − p) = a/(x + q) genau dann, wenn 10 : a = 5 : 3 ist, also a = 6. Ausrechnen geht hier nicht, weil p und q nicht bekannt sind. Probe mit p = 3, q = 2: Beide Gleichungen haben die Lösung x = −9,5."
+    "c": "48 / 8",
+    "w": "Die gedachte Zahl heißt x, die um 4 größere x + 4. Dann gilt 12/x = 20/(x + 4); verboten sind 0 und −4. Über Kreuz: 12 · (x + 4) = 20 · x, also 12x + 48 = 20x, 48 = 8x und x = 6. Probe: 12 : 6 = 2 und 20 : 10 = 2."
    }
   },
   {
@@ -782,23 +782,30 @@
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen prüfen einen Kandidaten gegen D; hier wird gesucht, an welchem Schritt eine Scheinlösung entsteht (nahe Bestand: T 180, T 198, T 224, K8-V081 – dort wird nur gelöst bzw. ein Parameter bestimmt), eine Gleichung mit vorgegebener Scheinlösung gebaut und eine Regel über Scheinlösungen an Beispielen geprüft.",
-   "idee": "scheinloesung_konstruieren",
+   "idee": "zaehler_fuer_scheinloesung",
    "antwortform": "zahl",
-   "loesung_rechnung": "9 * 4 - 8",
+   "loesung_rechnung": "3 + 6",
    "fehlbilder": [
     {
-     "antwort": 30,
-     "rechnung": "7 * 4 + 2",
+     "antwort": 3,
+     "rechnung": "3",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "beim Malnehmen den Bruch 2/x nur mit x statt mit x(x − 4) malgenommen: 7 · 4 + 2"
+     "beschreibung": "die verbotene Zahl 3 selbst als c genommen"
     },
     {
-     "antwort": 44,
-     "rechnung": "9 * 4 + 8",
+     "antwort": -3,
+     "rechnung": "3 - 6",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Minuszeichen bei (x − 4) übersehen: 9 · 4 + 8"
+     "beschreibung": "aus x + 6 = c beim Einsetzen 3 − 6 statt 3 + 6 gerechnet"
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Zahl aus dem Zähler x + 6 genommen"
     }
    ],
    "regel": "id.algebra.erlaubte_zahlen",
@@ -810,13 +817,13 @@
     "g": "umkehr",
     "y": "zahl",
     "f": {
-     "text": "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) stehen x und c für Bruchzahlen (auch negativ, ganz oder 0); für x sind nur Zahlen erlaubt, bei denen kein Nenner 0 wird. Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?"
+     "text": "In der Gleichung (x + 6)/(x − 3) = c/(x − 3) steht c für eine der Zahlen 1, 2, 3, …, 20. Für welche Zahl c ergibt das Malnehmen mit (x − 3) genau die verbotene Zahl 3, sodass die Gleichung keine Lösung hat?"
     },
     "o": {
-     "wert": 28
+     "wert": 9
     },
-    "c": "9 * 4 - 8",
-    "w": "Der Hauptnenner ist x² − 4x = x(x − 4); verboten sind 0 und 4. Malnehmen mit x(x − 4) gibt 7x + 2(x − 4) = c, also 9x − 8 = c. Soll der Kandidat (eine errechnete Zahl, die man noch prüfen muss) 4 sein, muss c = 9 · 4 − 8 = 28 sein. Für c = 28 liefert die Rechnung x = 4, und für x = 4 ist der Nenner x − 4 null: Die Gleichung hat keine Lösung, 4 ist eine Scheinlösung."
+    "c": "3 + 6",
+    "w": "Verboten ist x = 3, denn dann ist der Nenner x − 3 null. Malnehmen mit (x − 3) gibt x + 6 = c, also x = c − 6. Soll dabei die 3 herauskommen, muss c = 3 + 6 = 9 sein. Für c = 9 ist die errechnete Zahl 3 eine Scheinlösung, die Gleichung hat keine Lösung (L = { }). Für jedes andere c ist x = c − 6 erlaubt und eine Lösung."
    }
   },
   {
@@ -1014,35 +1021,58 @@
    "lernkarte": "verhaeltnis",
    "pool": "test",
    "typ": "transfer",
-   "form": null,
+   "form": "zwei_wege",
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
-   "idee": "verhaeltnis_der_ganzen_menge",
-   "antwortform": "zahl",
-   "loesung_rechnung": "400 * 2 / 5 - 100",
+   "idee": "zwei_ansaetze_bedeutung_von_x",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "400 * 2 / 5",
+    "400 * 2 / 5 - 100",
+    "400 + 400 * 2 / 5"
+   ],
    "fehlbilder": [
     {
+     "luecke": 1,
+     "antwort": 1000,
+     "rechnung": "400 * 5 / 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Außen- und Innenglieder vertauscht: x = 400 · 5 : 2"
+    },
+    {
+     "luecke": 2,
      "antwort": 160,
      "rechnung": "400 * 2 / 5",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den ganzen Zucker für 400 g Mehl genannt und die 100 g in der Schüssel nicht abgezogen"
+     "beschreibung": "Beas Ansatz wie Alis gelöst, die 100 in der Klammer übersehen: x = 400 · 2 : 5"
     },
     {
-     "antwort": 900,
-     "rechnung": "400 * 5 / 2 - 100",
+     "luecke": 3,
+     "antwort": 660,
+     "rechnung": "400 + 100 + 160",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Außen- und Innenglieder vertauscht (Zucker mit 5 statt mit 2 angesetzt) und dann die 100 g abgezogen"
+     "beschreibung": "Alis x als Zucker gelesen, der noch dazukommt: 400 + 100 + 160"
     },
     {
-     "antwort": 250,
-     "rechnung": "100 * 5 / 2",
+     "luecke": 3,
+     "antwort": 460,
+     "rechnung": "400 + 60",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "das Verhältnis vom Zucker in der Schüssel aus angewendet und die passende Menge Mehl genannt"
+     "beschreibung": "Beas x als ganzen Zucker gelesen: 400 + 60"
+    },
+    {
+     "luecke": 3,
+     "antwort": 500,
+     "rechnung": "400 + 100",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur Mehl und Zucker in der Schüssel gezählt, ohne den Zucker, der dazukommt: 400 + 100"
     }
    ],
    "regel": "rr.verhaeltnis",
@@ -1053,16 +1083,25 @@
     "p": "test",
     "s": 3,
     "g": "transfer",
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker. Wie viel Gramm Zucker muss man noch dazugeben?"
+     "text": "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker; es kommt nur noch Zucker dazu. Ali setzt an: 5 : 2 = 400 : x. Bea setzt an: 5 : 2 = 400 : (100 + x). Beide rechnen richtig weiter. Welche Zahl erhält jeder für x, und wie viel Gramm wiegen Mehl und Zucker zusammen, wenn der Teig fertig ist?",
+     "schablone": "Ali: x = □; Bea: x = □; fertiger Teig: □ g",
+     "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
-     "wert": 60,
-     "einheit": "g"
+     "werte": [
+      160,
+      60,
+      560
+     ]
     },
-    "c": "400 * 2 / 5 - 100",
-    "w": "Das Verhältnis gilt für den ganzen Zucker im Teig, nicht für das, was noch fehlt. Zu 400 g Mehl gehören z g Zucker mit 5 : 2 = 400 : z. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 5 · z = 2 · 400 = 800, also z = 160. In der Schüssel sind schon 100 g, es fehlen also 160 − 100 = 60 g. Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5."
+    "c": [
+     "400 * 2 / 5",
+     "400 * 2 / 5 - 100",
+     "400 + 400 * 2 / 5"
+    ],
+    "w": "Ali: 5 · x = 2 · 400 = 800, also x = 160. Bei Ali ist x der ganze Zucker im fertigen Teig. Bea: 5 · (100 + x) = 800, also 100 + x = 160 und x = 60. Bei Bea ist x der Zucker, der noch dazukommt. Beide Ansätze sind richtig, ihr x bedeutet aber Verschiedenes. Im fertigen Teig sind 400 g Mehl und 160 g Zucker, zusammen 560 g. Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5."
    }
   },
   {

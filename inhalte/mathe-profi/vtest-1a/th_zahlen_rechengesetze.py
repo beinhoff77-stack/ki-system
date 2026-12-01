@@ -1,3 +1,4 @@
+from fractions import Fraction as F
 T = "zahlen.rechengesetze"
 RR, RT, RA, RG = "rr.reihenfolge", "rr.tauschen", "rr.ausmultiplizieren", "rr.gegenrechnung"
 LAGE_053 = 0   # feste Lage der richtigen Option, damit die Lagen der übrigen Aufgaben unverändert bleiben (W1-4)
@@ -112,19 +113,29 @@ neu(T, "termaufbau", "test", "begruenden", W(
     bestand="themen termaufbau „Stimmt die Aussage? Jeder Term mit einer Klammer ist ein Produkt.“; „Jemand sagt: 7 + 3 · 5 ist ein Produkt, weil ein Malzeichen vorkommt.“",
     unterschied="Dort wird eine einzelne Aussage an einem genannten Term bestätigt oder widerlegt; hier gelten die Aussagen für alle Terme, und man muss selbst Gegenbeispiele finden. Warum kein Schema: Es ist kein konkreter Term zu benennen; die richtige Aussage braucht die Begründung über den letzten Rechenschritt, die falschen werden nur durch selbst gesuchte Gegenbeispiele widerlegt. Ersetzt 030 (A2).")
 # ═════════ vorteil ═════════
-# Nachbesserung Welle 1 (Blindlösung): bisher □ · 23 · △ = 4 600 mit Teilen durch 23 und Faktorpaaren von 200 – zu schwer und neben dem Lernziel.
-# Jetzt: ein bekanntes Produkt durch Tauschen und Zusammenfassen wiederverwenden (Wert bleibt gleich, 25 · 4 ist glatt).
-neu(T, "vorteil", "test", "transfer", Z(
-    "Ein Kind hat schon ausgerechnet: 37 · 48 = 1 776. Welchen Wert hat 25 · 37 · 4 · 48?",
-    177600, "100 * 1776", lambda: 25 * 37 * 4 * 48,
-    "Bei mal darf man tauschen und zusammenfassen, der Wert bleibt gleich: 25 · 37 · 4 · 48 = (25 · 4) · (37 · 48). "
-    "25 · 4 = 100 ist glatt, und 37 · 48 = 1 776 ist schon bekannt. Also ist der Wert 100 · 1 776 = 177 600. Ausrechnen von links (25 · 37 = 925, dann · 4, dann · 48) wäre mühsam.",
-    [(1876, "25 · 4 = 100 richtig zusammengefasst, die 100 aber zu 1 776 addiert statt malgenommen: 1 776 + 100", "1776 + 100"),
-     (44400, "Nur mit 25 malgenommen und die 4 vergessen: 1 776 · 25", "1776 * 25"),
-     (51504, "Die 25 und die 4 addiert statt malgenommen: 1 776 · (25 + 4)", "1776 * (25 + 4)")]), regel=RT, idee="bekanntes_produkt_wiederverwenden", bauplan="e", schema=False, alt=None,
-    bestand="themen vorteil „Rechne geschickt: 4 · 13 · 25“; „Rechne geschickt: 125 · 6 · 9 · 8“",
-    unterschied="Dort wird ein Produkt mit kleinen Zahlen geschickt ausgerechnet; hier ist ein Teilprodukt mit großen Zahlen schon gegeben, und nur wer erkennt, dass Tauschen und Zusammenfassen den Wert nicht ändern, kann es wiederverwenden. "
-    "Warum kein Schema: Kein geübtes Rechne-geschickt-Format; der direkte Weg (von links ausrechnen) ist lang, der kurze Weg ist die Einsicht (25 · 4) · (37 · 48). Ersetzt die frühere Test-Aufgabe mit 4 600 : 23 und Faktorpaaren (Blindlösung Welle 1: zu schwer).")
+# Nachbesserung Welle 1, Runde 2 (Gegenprüfung): erst □ · 23 · △ = 4 600 (zu schwer), dann 25 · 37 · 4 · 48 mit gegebenem 37 · 48 (zu nah am Beispiel der Karte).
+# Jetzt: vier Umformungen eines Kindes für jede Zahl □ beurteilen; das glatte Paar ist nicht vorgegeben (8 · 125 steht getrennt), zwei Umformungen nutzen minus oder geteilt.
+def _gilt_031(links, rechts):
+    return all(links(q) == rechts(q) for q in range(200, 5001, 100))
+
+
+neu(T, "vorteil", "test", "begruenden", Z(
+    "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um und glaubt, der Wert bleibe jedes Mal gleich. "
+    "A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. "
+    "Bei wie vielen der vier Umformungen bleibt der Wert für jede dieser Zahlen □ wirklich gleich?",
+    2, "1 + 1", lambda: sum([_gilt_031(lambda q: 4 * q * 25, lambda q: q * 100), _gilt_031(lambda q: q - 75 - 25, lambda q: q - (75 - 25)),
+                             _gilt_031(lambda q: 8 * q * 125 * 3, lambda q: q * 3000), _gilt_031(lambda q: F(q, 25) * 4, lambda q: F(q, 100))]),
+    "Tauschen und zusammenfassen darf man nur bei plus und mal. A: Nur mal; die 25 wird zur 4 getauscht, 4 · 25 = 100, der Wert bleibt gleich. "
+    "C: Nur mal; 8, 125 und 3 werden nach vorn getauscht und zusammengefasst: 8 · 125 = 1 000 und 1 000 · 3 = 3 000, der Wert bleibt gleich. "
+    "B: Bei minus wird zusammengefasst; mit □ = 200 ist links 200 − 75 − 25 = 100, rechts 200 − 50 = 150. "
+    "D: Geteilt und mal werden zusammengefasst; mit □ = 200 ist links 200 : 25 · 4 = 32, rechts 200 : 100 = 2. Also bleibt der Wert nur bei A und C gleich: 2 Umformungen.",
+    [(3, "Zeile D mitgezählt: geteilt und mal wie zweimal mal zusammengefasst", "2 + 1"),
+     (1, "Zeile C nicht erkannt, weil das glatte Paar 8 und 125 nicht nebeneinander steht", "2 - 1"),
+     (4, "Alle Umformungen für richtig gehalten, weil überall glatte Zahlen entstehen", "2 + 2")]), regel=RT, idee="umformungen_fuer_jede_zahl_beurteilen", bauplan="f", schema=False, alt=None,
+    bestand="themen vorteil „Welche Gleichung ist falsch? (69 + 8) + 5 = 69 + (8 + 5) / 69 · 8 = 8 · 69 / 69 − 8 = 8 − 69 …“; „Jemand rechnet 80 : 8 : 2 = 80 : 4 = 20. Was ist falsch?“",
+    unterschied="Dort wird eine Gleichung mit festen Zahlen beurteilt, die man ausrechnen kann; hier steht □ für viele Zahlen, also hilft nur die Regel (tauschen und zusammenfassen nur bei plus und mal), und das glatte Paar in C muss man selbst finden (8 und 125 stehen getrennt). "
+    "Anders als 034 (eine richtige Zeile unter vier festen Rechnungen wählen) wird jede Umformung für alle □ beurteilt und gezählt; anders als 032 werden keine zwei Produkte verglichen. "
+    "Warum kein Schema: kein Rechne-geschickt- und kein Bestandsformat; ausrechnen geht nicht, weil □ nicht festliegt.")
 neu(T, "vorteil", "korrektur", "mehrschritt", W(
     "Ohne die Produkte auszurechnen: Welche Aussage über 36 · 4 375 · 5 und 18 · 4 375 · 10 stimmt?",
     "Die Produkte sind gleich groß.",

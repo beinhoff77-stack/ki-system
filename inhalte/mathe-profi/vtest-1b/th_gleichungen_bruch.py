@@ -35,38 +35,6 @@ def nullstellen_q(*nenner_ausdruecke, nenner=range(1, 7), bis=20):
     return sorted({x for x in kand for a in nenner_ausdruecke if eval(a, {"F": F}, {"x": x}) == 0})
 
 
-def _a_fuer_alle_pq():
-    """a, für das 10/(x − p) = a/(x + q) und 15/(x − p) = 9/(x + q) für alle geprüften Paare p, q dieselbe Lösung haben."""
-    paare = [(p, q) for p in range(-4, 5) for q in range(-4, 5) if p != -q]
-    def loes(z1, z2, p, q):          # z1/(x − p) = z2/(x + q) über Kreuz: z1(x + q) − z2(x − p) = 0, linear
-        f = lambda x: z1 * (x + q) - z2 * (x - p)
-        f0, f1 = f(F(0)), f(F(1))
-        return None if f1 == f0 else -f0 / (f1 - f0)
-    gute = [a for a in range(-30, 31) if all(loes(10, a, p, q) == loes(15, 9, p, q) for p, q in paare)]
-    return gute[0] if len(gute) == 1 else None
-
-
-def _hoechstens_eine():
-    """Für alle a, b, c, d aus −4 … 4 mit a ≠ b, c ≠ d, b ≠ d hat (x + a)/(x + b) = (x + c)/(x + d) höchstens eine Lösung; beide Fälle 0 und 1 kommen vor."""
-    gesehen = set()
-    for a in range(-4, 5):
-        for b in range(-4, 5):
-            for c in range(-4, 5):
-                for d in range(-4, 5):
-                    if a == b or c == d or b == d:
-                        continue
-                    k, m = a + d - b - c, a * d - b * c            # über Kreuz: k · x + m = 0
-                    if k == 0:
-                        n = 0 if m != 0 else None
-                    else:
-                        x = F(-m, k)
-                        n = 0 if x in (-b, -d) else 1
-                    if n is None:
-                        return False
-                    gesehen.add(n)
-    return gesehen == {0, 1}
-
-
 def _aequivalent_fuer_alle_c():
     """Richtige Möglichkeit von „aequivalent_mit_bedingung“: für jedes c gleiche Lösungsmenge; jede falsche scheitert an mindestens einem c."""
     def kand(c):
@@ -173,44 +141,31 @@ neu(T, "definitionsmenge", "sicherung", "umkehr", L(
          (0, "geglaubt, nach dem Malnehmen stehe gar kein Nenner mehr da", "1 - 1")]}),
     lp=LP, idee="umformung_rueckwaerts")
 # ───────── ueber_kreuz ─────────
-def _ohne_loesung_a():
-    """Alle ganzen a ≠ 0 von −50 bis 50, für die a/(x + 5) = 7/(x − 2) in ℚ keine Lösung hat."""
-    r = []
-    for a in [a for a in range(-50, 51) if a != 0]:
-        # über Kreuz: a(x − 2) = 7(x + 5)  ⇔  (a − 7)x = 2a + 35
-        if a == 7:
-            r.append(a)          # 0 · x = 49
-            continue
-        x = F(2 * a + 35, a - 7)
-        v = bruch_gl(f"F({a})/(x+5)", "F(7)/(x-2)", x)
-        if v is None or v[0] != v[1]:
-            r.append(a)
-    return r
-
-
-_A_OHNE = _ohne_loesung_a()
+# Korrektur (Stufe 2), Runde 2 der Nachbesserung Welle 1 (Gegenprüfung): bisher Parameter a mit Fall „keine Lösung“ – schwerer als der Test.
+# Jetzt konkret: ein fehlender Zähler, der eine vorgegebene Lösung liefert (rückwärts über Kreuz), und eine Gleichung zum Lösen.
 neu(T, "ueber_kreuz", "korrektur", "umkehr", L(
-    "In der Gleichung a/(x + 5) = 7/(x − 2) steht x für eine Bruchzahl, für die kein Nenner 0 wird, und a für eine Bruchzahl ungleich 0 (Bruchzahlen können auch negativ oder ganz sein). Für welche Zahl a ≠ 0 hat die Gleichung keine Lösung? "
-    "Und welche Lösung hat die Gleichung für a = 14?",
-    "keine Lösung für a = □; für a = 14 ist x = □", [7, 9], ["7", "63 / 7"], [_A_OHNE[0] if len(_A_OHNE) == 1 else None, loesungen_q("F(14)/(x+5)", "F(7)/(x-2)")[0]],
-    "Über Kreuz: a(x − 2) = 7(x + 5), also ax − 2a = 7x + 35 und (a − 7)x = 2a + 35. Für a = 7 steht 0 · x = 49 da: keine Lösung, denn zwei Brüche mit demselben Zähler ungleich 0 und verschiedenen Nennern sind nie gleich. "
-    "Für jedes andere a ≠ 0 ist x = (2a + 35)/(a − 7) die Lösung; sie ist nie 2 (sonst wäre 2a + 35 = 2a − 14) und für a ≠ 0 auch nie −5. "
-    "Für a = 14: 14(x − 2) = 7(x + 5), also 14x − 28 = 7x + 35, 7x = 63 und x = 9. Probe: 14/14 = 1 = 7/7. (Für a = 0 gäbe es übrigens auch keine Lösung: links stünde immer 0, rechts nie.)",
-    {0: [(-5, "die verbotene Zahl −5 als Wert für a genommen", "-5"),
-         (2, "die verbotene Zahl 2 als Wert für a genommen", "2")],
-     1: [(-12, "über Kreuz falsch zugeordnet: 14(x + 5) = 7(x − 2)", "-84 / 7"),
-         (1, "die Zahlen 35 und 28 voneinander abgezogen statt addiert, also 7x = 7", "7 / 7")]}),
-    lp=LP, idee="parameter_keine_loesung")
-# Korrektur 1: rückwärts – nur das Verhältnis der Zähler zählt
-neu(T, "ueber_kreuz", "sicherung", "parameter", Z(
-    "p und q sind beliebige Zahlen mit p ≠ −q. Für welche Zahl a haben die Gleichungen 10/(x − p) = a/(x + q) und 15/(x − p) = 9/(x + q) für jede Wahl von p und q dieselbe Lösung?",
-    6, "10 * 9 / 15", _a_fuer_alle_pq(),
-    "Über Kreuz wird aus 15/(x − p) = 9/(x + q) die Gleichung 15(x + q) = 9(x − p), geteilt durch 3: 5(x + q) = 3(x − p). Es kommt nur auf das Verhältnis 15 : 9 = 5 : 3 der Zähler an, nicht auf p und q. "
-    "Dieselbe Gleichung entsteht aus 10/(x − p) = a/(x + q) genau dann, wenn 10 : a = 5 : 3 ist, also a = 6. Ausrechnen geht hier nicht, weil p und q nicht bekannt sind. "
-    "Probe mit p = 3, q = 2: Beide Gleichungen haben die Lösung x = −9,5.",
-    [B("9 - 5", "additiv gedacht: von 15 auf 10 sind es 5 weniger, also auch 9 − 5"),
-     B("9", "die Zahl 9 einfach übernommen"),
-     B("9 * 15 / 10", "das Verhältnis falsch herum angesetzt: 9 · 15 : 10")]), form="umkehren", lp=LP, idee="zaehlerverhaeltnis_rueckwaerts")
+    "In der Gleichung □/(x − 2) = 6/(x + 2) fehlt links der Zähler. Welche Zahl muss dort stehen, damit x = 4 die Lösung ist? "
+    "Und welche Lösung hat die Gleichung, wenn dort 3 steht?",
+    "fehlender Zähler: □; Lösung bei Zähler 3: x = □", [2, 6], ["12 / 6", "18 / 3"],
+    [next(z for z in range(-20, 21) if F(z, 4 - 2) == F(6, 4 + 2)), loesungen_q("F(3)/(x-2)", "F(6)/(x+2)")[0]],
+    "Für x = 4 ist rechts 6/(4 + 2) = 6/6 = 1. Links muss dann auch 1 herauskommen: □/(4 − 2) = □/2 = 1, also □ = 2. Über Kreuz geht es ebenso: □ · (4 + 2) = 6 · (4 − 2), also 6 · □ = 12 und □ = 2. "
+    "Mit Zähler 3: über Kreuz 3 · (x + 2) = 6 · (x − 2), also 3x + 6 = 6x − 12, 18 = 3x und x = 6. Die 6 ist erlaubt (verboten sind 2 und −2). Probe: 3/4 = 6/8.",
+    {0: [(18, "jeden Zähler mit dem eigenen Nenner malgenommen: □ · 2 = 6 · 6, also □ = 36 : 2", "6 * 6 / 2"),
+         (6, "den rechten Zähler einfach übernommen", "6")],
+     1: [(-6, "jeden Zähler mit dem eigenen Nenner malgenommen: 3 · (x − 2) = 6 · (x + 2), also −3x = 18 und x = 18 : (−3)", "18 / (-3)"),
+         (2, "beim Umstellen 12 − 6 statt 12 + 6 gerechnet: 3x = 6 und x = 6 : 3", "(12 - 6) / 3")]}),
+    lp=LP, idee="fehlender_zaehler_rueckwaerts")
+# Sicherung (Stufe 3), Runde 2 der Nachbesserung Welle 1 (Gegenprüfung): bisher beliebige p und q – abstrakter als der Test.
+# Jetzt konkret: ein Zahlenrätsel in Worten; man muss die Gleichung mit je einem Bruch auf jeder Seite selbst aufstellen und über Kreuz lösen.
+neu(T, "ueber_kreuz", "sicherung", "transfer", Z(
+    "Teilt man 12 durch eine gedachte Zahl, erhält man dasselbe, wie wenn man 20 durch die um 4 größere Zahl teilt. Welche Zahl ist gedacht?",
+    6, "48 / 8", next(x for x in range(1, 100) if F(12, x) == F(20, x + 4)),
+    "Die gedachte Zahl heißt x, die um 4 größere x + 4. Dann gilt 12/x = 20/(x + 4); verboten sind 0 und −4. Über Kreuz: 12 · (x + 4) = 20 · x, also 12x + 48 = 20x, 48 = 8x und x = 6. "
+    "Probe: 12 : 6 = 2 und 20 : 10 = 2.",
+    [B("-80 / 8", "jeden Zähler mit dem eigenen Nenner malgenommen: 12x = 20 · (x + 4), also −8x = 80"),
+     B("-48 / 8", "„um 4 größer“ als x − 4 gelesen: 12 · (x − 4) = 20x, also −48 = 8x"),
+     B("4 / 8", "die 4 nicht mit 12 malgenommen: 12x + 4 = 20x, also 4 = 8x")]),
+    lp=LP, idee="zahlenraetsel_ueber_kreuz")
 # Korrektur 2: zwei Wege (über Kreuz gegen Kehrwert), wann sind beide erlaubt
 neu(T, "ueber_kreuz", "korrektur", "mehrschritt", W(
     "Ali und Bea lösen 3/(x − 2) = 5/(x + 4). Ali multipliziert über Kreuz. Bea nimmt auf beiden Seiten den Kehrwert (sie vertauscht Zähler und Nenner), erhält (x − 2)/3 = (x + 4)/5 und multipliziert dann beide Seiten mit 15. Welche Aussage über die beiden Wege stimmt?",
@@ -278,23 +233,17 @@ neu(T, "scheinloesung", "test", "transfer", L(
          (-13, "2 · (x − 5) als 2x + 10 ausmultipliziert; aus x = 3 + 2x + 10 folgt x = −3 − 10", "-(3 + 10)"),
          (-7, "aus x = 2x − 7 beim Umstellen das Vorzeichen verloren", "3 - 10")]}),
     lp=LP, idee="zwei_gleichungen_D_entscheidet")
-# Korrektur 1: rückwärts – Zahl c so wählen, dass eine vorgegebene Zahl Scheinlösung wird
-def _c_fuer(schein):
-    """c, für das der einzige Kandidat von 7/(x − 4) + 2/x = c/(x² − 4x) nach dem Malnehmen mit x(x − 4) die Zahl schein ist."""
-    for c in range(-80, 81):
-        # 7x + 2(x − 4) = c  ⇔  9x − 8 = c
-        if F(c + 8, 9) == schein and bruch_gl("F(7)/(x-4) + F(2)/x", f"F({c})/(x*x-4*x)", schein) is None and loesungen_q("F(7)/(x-4) + F(2)/x", f"F({c})/(x*x-4*x)") == []:
-            return c
-
-
+# Korrektur (Stufe 2), Runde 2 der Nachbesserung Welle 1 (Gegenprüfung): bisher Hauptnenner x² − 4x und Parameter c – abstrakter als der Test.
+# Jetzt: gleicher Nenner auf beiden Seiten; die verbotene Zahl 3 soll als errechnete Zahl herauskommen.
 neu(T, "scheinloesung", "korrektur", "umkehr", Z(
-    "In der Gleichung 7/(x − 4) + 2/x = c/(x² − 4x) stehen x und c für Bruchzahlen (auch negativ, ganz oder 0); für x sind nur Zahlen erlaubt, bei denen kein Nenner 0 wird. Für welche Zahl c ist 4 eine Scheinlösung der Gleichung?",
-    28, "9 * 4 - 8", _c_fuer(4),
-    "Der Hauptnenner ist x² − 4x = x(x − 4); verboten sind 0 und 4. Malnehmen mit x(x − 4) gibt 7x + 2(x − 4) = c, also 9x − 8 = c. Soll der Kandidat (eine errechnete Zahl, die man noch prüfen muss) 4 sein, muss c = 9 · 4 − 8 = 28 sein. "
-    "Für c = 28 liefert die Rechnung x = 4, und für x = 4 ist der Nenner x − 4 null: Die Gleichung hat keine Lösung, 4 ist eine Scheinlösung.",
-    [B("7 * 4 + 2", "beim Malnehmen den Bruch 2/x nur mit x statt mit x(x − 4) malgenommen: 7 · 4 + 2"),
-     B("9 * 4 + 8", "das Minuszeichen bei (x − 4) übersehen: 9 · 4 + 8")]),
-    form="umkehren", lp=LP, idee="scheinloesung_konstruieren")
+    "In der Gleichung (x + 6)/(x − 3) = c/(x − 3) steht c für eine der Zahlen 1, 2, 3, …, 20. Für welche Zahl c ergibt das Malnehmen mit (x − 3) genau die verbotene Zahl 3, sodass die Gleichung keine Lösung hat?",
+    9, "3 + 6", (lambda cs: cs[0] if len(cs) == 1 else None)([c for c in range(-10, 21) if loesungen_q("(x+6)/(x-3)", f"F({c})/(x-3)") == []]),
+    "Verboten ist x = 3, denn dann ist der Nenner x − 3 null. Malnehmen mit (x − 3) gibt x + 6 = c, also x = c − 6. Soll dabei die 3 herauskommen, muss c = 3 + 6 = 9 sein. "
+    "Für c = 9 ist die errechnete Zahl 3 eine Scheinlösung, die Gleichung hat keine Lösung (L = { }). Für jedes andere c ist x = c − 6 erlaubt und eine Lösung.",
+    [B("3", "die verbotene Zahl 3 selbst als c genommen"),
+     B("3 - 6", "aus x + 6 = c beim Einsetzen 3 − 6 statt 3 + 6 gerechnet"),
+     B("6", "nur die Zahl aus dem Zähler x + 6 genommen")]),
+    form="umkehren", lp=LP, idee="zaehler_fuer_scheinloesung")
 # Korrektur 2: Zahlenrätsel mit Scheinlösung (Schema-Aufgabe des Lernziels: D, Malnehmen, Kandidat prüfen)
 neu(T, "scheinloesung", "korrektur", "mehrschritt", W(
     "Beim Lösen einer Bruchgleichung, in der x für eine Bruchzahl (auch negativ, ganz oder 0) steht, bei der kein Nenner 0 wird, kann man verschiedene Schritte machen. Bei welchem der folgenden Schritte kann keine Scheinlösung entstehen?",
@@ -339,18 +288,24 @@ neu(T, "scheinloesung", "sicherung", "darstellung", W(
     lambda: _aequivalent_fuer_alle_c(), pos=1),
     lp=LP, idee="aequivalent_mit_bedingung")
 # ───────── verhaeltnis ─────────
-# Test (Stufe 3), Nachbesserung Welle 1 (Blindlösung): bisher Mischung aus zwei Mischungen – die Lernkarte lehrt nur einfache Verhältnisgleichungen.
-# Jetzt: eine einfache Verhältnisgleichung, aber das Verhältnis gilt für die ganze Menge; ein Teil liegt schon in der Schüssel.
-neu(T, "verhaeltnis", "test", "transfer", Z(
-    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker. Wie viel Gramm Zucker muss man noch dazugeben?",
-    60, "400 * 2 / 5 - 100", next(z for z in range(0, 1001) if F(400, 100 + z) == F(5, 2)),
-    "Das Verhältnis gilt für den ganzen Zucker im Teig, nicht für das, was noch fehlt. Zu 400 g Mehl gehören z g Zucker mit 5 : 2 = 400 : z. "
-    "Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 5 · z = 2 · 400 = 800, also z = 160. In der Schüssel sind schon 100 g, es fehlen also 160 − 100 = 60 g. "
-    "Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5.",
-    [B("400 * 2 / 5", "den ganzen Zucker für 400 g Mehl genannt und die 100 g in der Schüssel nicht abgezogen"),
-     B("400 * 5 / 2 - 100", "Außen- und Innenglieder vertauscht (Zucker mit 5 statt mit 2 angesetzt) und dann die 100 g abgezogen"),
-     B("100 * 5 / 2", "das Verhältnis vom Zucker in der Schüssel aus angewendet und die passende Menge Mehl genannt")], einheit="g"),
-    lp=LP, idee="verhaeltnis_der_ganzen_menge")
+# Test (Stufe 3), Nachbesserung Welle 1, Runde 2 (Gegenprüfung): erst Mischung aus zwei Mischungen (zu schwer), dann Teig mit „vorhandenen Zucker abziehen“ (zu nah am Rezept der Karte).
+# Jetzt: zwei richtige Ansätze mit verschiedener Bedeutung von x; man muss beide lösen und an der Bedeutung erkennen, wie schwer der fertige Teig ist.
+neu(T, "verhaeltnis", "test", "transfer", L(
+    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker; es kommt nur noch Zucker dazu. "
+    "Ali setzt an: 5 : 2 = 400 : x. Bea setzt an: 5 : 2 = 400 : (100 + x). Beide rechnen richtig weiter. "
+    "Welche Zahl erhält jeder für x, und wie viel Gramm wiegen Mehl und Zucker zusammen, wenn der Teig fertig ist?",
+    "Ali: x = □; Bea: x = □; fertiger Teig: □ g", [160, 60, 560], ["400 * 2 / 5", "400 * 2 / 5 - 100", "400 + 400 * 2 / 5"],
+    [next(x for x in range(0, 2001) if 5 * x == 2 * 400), next(x for x in range(0, 2001) if 5 * (100 + x) == 2 * 400),
+     400 + next(z for z in range(1, 2001) if 5 * z == 2 * 400)],
+    "Ali: 5 · x = 2 · 400 = 800, also x = 160. Bei Ali ist x der ganze Zucker im fertigen Teig. "
+    "Bea: 5 · (100 + x) = 800, also 100 + x = 160 und x = 60. Bei Bea ist x der Zucker, der noch dazukommt. Beide Ansätze sind richtig, ihr x bedeutet aber Verschiedenes. "
+    "Im fertigen Teig sind 400 g Mehl und 160 g Zucker, zusammen 560 g. Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5.",
+    {0: [(1000, "Außen- und Innenglieder vertauscht: x = 400 · 5 : 2", "400 * 5 / 2")],
+     1: [(160, "Beas Ansatz wie Alis gelöst, die 100 in der Klammer übersehen: x = 400 · 2 : 5", "400 * 2 / 5")],
+     2: [(660, "Alis x als Zucker gelesen, der noch dazukommt: 400 + 100 + 160", "400 + 100 + 160"),
+         (460, "Beas x als ganzen Zucker gelesen: 400 + 60", "400 + 60"),
+         (500, "nur Mehl und Zucker in der Schüssel gezählt, ohne den Zucker, der dazukommt: 400 + 100", "400 + 100")]}),
+    form="zwei_wege", lp=LP, idee="zwei_ansaetze_bedeutung_von_x")
 # Korrektur 1: Modellwahl – additiv (Alter) oder multiplikativ (Rezept)
 neu(T, "verhaeltnis", "korrektur", "einkleidung", L(
     "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. Im Moment stehen also bei beiden Angaben die Zahlen im Verhältnis 2 : 3. "

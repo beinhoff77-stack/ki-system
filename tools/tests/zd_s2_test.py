@@ -62,7 +62,7 @@ def grundzustand(pg):
 
 def katalog(pg):
     return text(pg, ' union all '.join(f"select coalesce((select md5(prosrc) from pg_proc where oid = to_regprocedure('{f}')), 'fehlt')" for f in E.GEAENDERT)
-                + " union all select count(*)::text from information_schema.columns where table_schema = 'schule' and table_name = 'ziel' and column_name in ('start_tag', 'start_offen');")
+                + " union all select count(*)::text from information_schema.columns where table_schema = 'schule' and table_name = 'ziel' and column_name in ('start_tag', 'start_offen', 'start_offen_am');")
 
 
 def kind8(pg, h, start_vor, lerntage_vor_start, lerntage_nach_start, landungen_vor=3, landungen_nach=None, tempo_art='lerntag'):
@@ -122,7 +122,7 @@ def faelle(pg, h):
     frei0 = z['seit_start']['tage_ohne_pause']
     pg.sql(f"insert into schule.pause (lernender_id, von, bis) values (8, '{start + dt.timedelta(1)}', '{start + dt.timedelta(3)}');")
     z2 = j(pg, 'select schule.ziel_pflegen(8);')
-    assert z2['seit_start']['tage_ohne_pause'] == frei0 - 3 and z2['prognosen']['woche']['tempo']['tage_ohne_pause'] == frei0 - 3
+    assert z2['seit_start']['tage_ohne_pause'] == frei0 - 3 and z2['prognosen']['woche']['tempo']['tage_ohne_pause'] == frei0 - 3, (frei0, z2['seit_start'], z2['prognosen']['woche']['tempo'], z['prognosen']['woche']['tempo'])
     # Soll-Ist: start_offen bei der ersten Pflege festgehalten; ist = start_offen - offen
     so = int(text(pg, "select start_offen from schule.ziel where lernender_id = 8 and status <> 'abgeloest';"))
     assert z2['soll_ist']['start_offen'] == so and z2['soll_ist']['ist_bis_heute'] == so - z2['offene_etappen'] and z2['soll_ist']['soll_bis_heute'] is not None
@@ -162,6 +162,61 @@ def faelle(pg, h):
           'zählen nicht; keine Landung trotz Grundlage -> hinterher; Pause nach Start; Ändern ohne/mit Neubeginn; Vorschau mit tempo_bisher; erreicht; abgelaufen')
 
 
+def faelle_1337(pg, h):
+    """Gegenprüfung 1337: drei Fälle (mit der Fassung vor dem Commit rot, jetzt grün). Liefert Liste der Fehlschläge (leer = grün)."""
+    fehl = []
+    pg.sql("insert into schule.lernender (id, schulart, klasse) values (8, 'gym_by', 6) on conflict do nothing;")
+    b6 = [{'schulart': 'gym_by', 'klasse': 6, 'prozent': 100}]
+    lz = json.loads(text(pg, "select jsonb_agg(x->>'lernziel') from schule.einheit, jsonb_array_elements(inhalt->'etappen') x where id = 13;"))
+
+    def neu_kind8():
+        pg.sql("update schule.ziel set status = 'abgeloest', abgeloest_am = now() where lernender_id = 8 and status <> 'abgeloest';")
+        pg.sql("update schule.karte_stand set sitzt = false, landung_art = null, landung = null where lernender_id = 8;")
+        pg.sql("update schule.lerntag set datum = datum - 10000 where lernender_id = 8 and datum > '2000-01-01';")
+        pg.sql("update schule.lernender set zeitzone = 'Europe/Berlin' where id = 8;")
+
+    def landung(d, x):
+        pg.sql(f"insert into schule.lerntag (lernender_id, fach, datum, zeitzone) values (8, 'Mathematik', '{d}', 'Europe/Berlin') on conflict do nothing;")
+        pg.sql(f"""insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, landung_art, landung) values
+                   (8, 13, '{x}', true, '{d} 10:00'::timestamp at time zone 'Europe/Berlin', 'direkt', jsonb_build_object('am', '{d} 10:00'::timestamp at time zone 'Europe/Berlin'))
+                   on conflict (lernender_id, einheit_id, lernziel) do update set sitzt = true, sitzt_am = excluded.sitzt_am, landung_art = 'direkt', landung = excluded.landung;""")
+
+    # Fall 1: Tempo lerntag, mindest_lerntage 1, eigene Landung am Setztag -> am Starttag neutral (gestartet), keine Prognose
+    neu_kind8()
+    landung(h, lz[0])
+    z = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'zieldatum': (h + dt.timedelta(40)).isoformat(), 'bedingungen': b6,
+              'tempo_art': 'lerntag', 'tempo_lerntage': 3, 'mindest_lerntage': 1})) + "::jsonb);")['ziel']
+    if not (z['lage'] == 'gestartet' and z['prognose_datum'] is None and z['seit_start']['landungen'] == 1):
+        fehl.append(f"Fall 1: lage {z['lage']}, prognose {z['prognose_datum']}")
+    # Fall 2: Ziel seit 41 Tagen, drei Lerntage mit drei Landungen seit Start, Wochenfenster 1, letzte Woche ohne Versuch
+    #         -> keine Startphase mehr: hinterher ohne Prognose (Grund keine_landung_im_fenster), nicht gestartet
+    neu_kind8()
+    start = h - dt.timedelta(41)
+    for i in range(3):
+        landung(start + dt.timedelta(i + 1), lz[i])
+    pg.sql("select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'zieldatum': (h + dt.timedelta(40)).isoformat(), 'bedingungen': b6,
+           'tempo_art': 'woche', 'tempo_wochen': 1, 'mindest_lerntage': 3})) + "::jsonb);")
+    pg.sql(f"update schule.ziel set start_tag = '{start}' where lernender_id = 8 and status <> 'abgeloest';")
+    z = j(pg, 'select schule.ziel_pflegen(8);')
+    if not (z['lage'] == 'hinterher' and z['grund'] == 'keine_landung_im_fenster' and z['prognose_datum'] is None and z['seit_start']['landungen'] == 3):
+        fehl.append(f"Fall 2: lage {z['lage']}, grund {z['grund']}")
+    # ... und ohne jede Landung seit Start (genug Lerntage): hinterher / keine_landung bleibt
+    pg.sql("update schule.karte_stand set sitzt = false where lernender_id = 8;")
+    z = j(pg, 'select schule.ziel_pflegen(8);')
+    if not (z['lage'] == 'hinterher' and z['grund'] == 'keine_landung'):
+        fehl.append(f"Fall 2b: lage {z['lage']}, grund {z['grund']}")
+    # Fall 3: Zeitzone nach Westen – gespeicherter Starttag liegt nach dem neuen Ortsdatum: unverändert ausgeben, Zeit davor leer
+    neu_kind8()
+    landung(h - dt.timedelta(1), lz[0])
+    pg.sql("select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'zieldatum': (h + dt.timedelta(40)).isoformat(), 'bedingungen': b6})) + "::jsonb);")
+    pg.sql(f"update schule.ziel set start_tag = '{h + dt.timedelta(1)}' where lernender_id = 8 and status <> 'abgeloest';")   # wie Ortsdatum 1 Tag zurück
+    z = j(pg, 'select schule.ziel_pflegen(8);')
+    if not (z['start_tag'] == (h + dt.timedelta(1)).isoformat() and z['seit_start'] == {'lerntage': 0, 'landungen': 0, 'tage_ohne_pause': 0}
+            and z['lage'] == 'gestartet' and z['tempo']['landungen'] == 0):
+        fehl.append(f"Fall 3: start {z['start_tag']}, seit_start {z['seit_start']}, lage {z['lage']}")
+    return fehl
+
+
 def teil2(probe, einsp):
     bindir = T.pg_bin()
     if not bindir:
@@ -182,23 +237,35 @@ def teil2(probe, einsp):
         out = pg.paket(einsp)
         assert 'ZD-S2 eingespielt – 2 Ziele gepflegt' in out, out
         k1 = katalog(pg).split('\n')
-        assert k1[:5] == [st[f][1] for f in E.GEAENDERT] and k1[5] == '2', k1
+        assert k1[:5] == [st[f][1] for f in E.GEAENDERT] and k1[5] == '3', k1
         for l in (1, 2):
             a = j(pg, f'select schule.ziel_abruf({l});')
             assert a['start_tag'] == (h - dt.timedelta(1)).isoformat() and a['gerechnet_am'] != vorher[l]['gerechnet_am'], a['start_tag']
             assert dt.date.fromisoformat(a['tempo']['von'] or a['start_tag']) >= h - dt.timedelta(1)
-            assert a['lage'] == 'gestartet' or a['grund'] in ('keine_lerntage_mehr', 'keine_landung') or a['prognose_datum'], a
+            assert a['lage'] == 'gestartet' or a['grund'] in ('keine_lerntage_mehr', 'keine_landung', 'keine_landung_im_fenster') or a['prognose_datum'], a
+        cache0 = text(pg, 'select string_agg(gerechnet_am::text, \',\' order by lernender_id) from schule.ziel_cache;')
         out = pg.sql(einsp)
-        assert 'ZD-S2 schon eingespielt, nichts geändert' in out and katalog(pg).split('\n') == k1
+        assert 'ZD-S2 schon eingespielt, nichts geändert (Funktionen und Spalten unverändert, keine Ziele neu gepflegt' in out and katalog(pg).split('\n') == k1
+        assert text(pg, 'select string_agg(gerechnet_am::text, \',\' order by lernender_id) from schule.ziel_cache;') == cache0, 'Zweitlauf pflegt nicht'
         pg.paket(probe, 'ZD-S2 PROBELAUF bestanden – {Änderung: war schon eingespielt')
         print('Einspielen bestanden: 2 vorhandene Ziele mit start_tag = Tag des Setzens, gepflegt nach neuer Regel; zweiter Lauf ändert nichts')
         faelle(pg, h)
+        f = faelle_1337(pg, h)
+        assert not f, f
+        # Nacharbeit (a): Soll/Ist-Basis – beim Ändern der Bedingungen neu festgehalten, mit basis_tag
+        z = j(pg, 'select schule.ziel_abruf(8);')
+        zid = z['ziel_id']
+        r = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'ziel_id': zid, 'bedingungen': [{'schulart': 'gym_by', 'klasse': 5, 'prozent': 100}]})) + "::jsonb);")['ziel']
+        assert r['soll_ist']['basis_tag'] == h.isoformat() and r['soll_ist']['ist_bis_heute'] == 0 and r['start_tag'] == z['start_tag'] and r['neu_gezaehlt'] is False if 'neu_gezaehlt' in r else True
+        assert text(pg, f"select start_offen_am from schule.ziel where id = {zid};") == h.isoformat()
+        print('Gegenprüfung 1337 bestanden: Fall 1 (Starttag neutral trotz Landung, mindest 1), Fall 2 (Startphase über gesamte Zeit seit Start; '
+              'leeres Fenster -> hinterher/keine_landung_im_fenster), Fall 3 (Starttag nicht zurückdatiert); Soll/Ist-Basis bei geänderten Bedingungen neu')
     finally:
         pg.ende()
     for name, vorb, meldung in [
         ('rechnen_aus anderer Stand', "do $x$ declare d text := pg_get_functiondef('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)'::regprocedure); "
          "begin execute replace(d, 'geschafft: keine Prognose', 'geschafft – keine Prognose'); end $x$;", 'hat nicht den geprüften Stand'),
-        ('Spalte allein', "alter table schule.ziel add column start_tag date;", 'nur eine der Spalten')]:
+        ('Spalte allein', "alter table schule.ziel add column start_tag date;", 'nur ein Teil der Spalten')]:
         pg = T.PG(bindir)
         try:
             grundzustand(pg)

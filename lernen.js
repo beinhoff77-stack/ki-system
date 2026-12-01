@@ -1740,9 +1740,9 @@ async function viewKindUeberblick(id) {
   // LZ-App S2: keine doppelten Karten mehr („Lernt es?“, „Wo hakt es?“, „Wo steht es?“, „Was kommt?“ sind in den neuen Karten aufgegangen)
   const l = lernKindLage(u, k, ls);
   const geschafft = lernGeschaffteFluege(u, k, ls).slice(0, 3);
+  const karten = lernUeberblickKarten(k, { u, ls, wk, p, mx, l, geschafft }); const zk = lernZdLehrerKarte(k); if (zk) karten.append(zk); // App-24: Karte „ZIEL“ am Ende (ohne Feld ziel: nichts)
   lernErsetze(main,
-    lernZdLehrerZeile(k), // App-24: Ziel-Zeile (ohne Feld ziel: nichts)
-    lernUeberblickKarten(k, { u, ls, wk, p, mx, l, geschafft }),
+    karten,
     lernExpeditionenKind(u, k)); // LW-3b: Expeditionen stehen im Überblick (nicht mehr unter der Matrix)
 }
 // LW-3 (1a): Überblick-Karten mit Sprüngen – Gerade dran (→ Lehrplan mit dem Thema), Als Nächstes (→ Fahrplan), Zu besprechen (→ Was wackelt),
@@ -8255,25 +8255,36 @@ function lernZdWegBlock(d) {
 // ---------- Lehrer: Zeile im Überblick + Maske ----------
 const LERN_ZD_NICHT_DA = 'Ziele lassen sich noch nicht setzen – die Funktion ist auf dem Server noch nicht verfügbar.';
 const lernZdFehlerText = (err) => (/Unbekannte Aktion/.test(String(err?.message || err)) ? LERN_ZD_NICHT_DA : String(err?.message || err));
-// Kurz und möglichst einzeilig (Rückmeldung des Nutzers): nur die eingestellte Tempo-Art; die zweite Prognose steht in der Vorschau der Maske
-function lernZdLehrerText(z) {
-  if (z.lage === 'geschafft') return [`Ziel ${lernZdKurz(z.zieldatum)}`, `geschafft am ${lernZdKurz(z.geschafft_am)}`, Number(z.wieder_offen) > 0 ? `wieder offen: ${z.wieder_offen}` : null].filter(Boolean);
-  const a = Number(z.tage_abstand); const ab = z.prognose_datum && Number.isFinite(a) ? (a > 0 ? ` (+${a} T.)` : a < 0 ? ` (−${-a} T.)` : '') : '';
-  return [`Ziel ${lernZdKurz(z.zieldatum)}`, z.prognose_datum ? `vsl. ${lernZdKurz(z.prognose_datum)}${ab}` : z.grund === 'keine_lerntage_mehr' ? 'keine Lerntage mehr' : z.lage === 'hinterher' ? 'hinterher, kein Tempo' : 'noch keine Prognose',
-    z.noetig_je_lerntag !== null && z.noetig_je_lerntag !== undefined ? `${lernZdZahl(z.noetig_je_lerntag)} je Lerntag` : null].filter(Boolean);
-}
-function lernZdLehrerZeile(k) {
+// Rückmeldung des Nutzers: statt der kleinen Zeile oben eine normale Überblick-Karte „ZIEL“ (Stil der anderen Karten), ans Ende der Kartenliste gehängt.
+// Zugeklappt: Zieldatum und Titel, voraussichtliches Datum mit Lage (Wort + Farbe), drei Werte wie „DIESE WOCHE“, Knopf „Ziel ändern“.
+// Erreicht: „geschafft am …“, ggf. „wieder offen: n“, Knöpfe „Ablegen“ und „Neues Ziel“. Ohne Ziel: ein Satz und „Ziel setzen“. Die Maske klappt IN der Karte auf.
+function lernZdLehrerKarte(k) {
   if (!k || !('ziel' in k)) return null; // Server ohne ZD-S1: nichts anzeigen
   const z = k.ziel && typeof k.ziel === 'object' ? k.ziel : null;
-  const box = el('div', { class: 'lr-zd-lehrer' + (z ? ' ' + (LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose)[2] : '') });
-  const zu = () => { if (lernZdAufgeschoben) { lernZdAufgeschoben = false; render(); return; } lernErsetze(box, zeile()); }; // aufgeschobenes Neuladen jetzt nachholen
-  const auf = () => { lernErsetze(box, zeile(true), lernZdMaske(k, z, { fertig: () => { lernVergessen(k.id); render(); }, abbrechen: zu })); box.querySelector('.lr-zd-maske input')?.focus(); };
-  const knopf = (offen) => el('button', { type: 'button', class: 'lr-textlink lr-zd-aendern', 'aria-expanded': String(offen), onclick: offen ? zu : auf }, z ? (z.status === 'erreicht' ? 'neues Ziel' : 'ändern') : 'Ziel setzen');
-  const ablegen = () => el('button', { type: 'button', class: 'lr-textlink lr-zd-ablegen-kurz', onclick: () => lernZdAblegen(k, () => { lernVergessen(k.id); render(); }, (t) => { box.querySelector('.lr-zd-zeile')?.after(el('p', { class: 'small lr-zd-meldung' }, t)); }) }, 'ablegen');
-  const zeile = (offen = false) => el('p', { class: 'small muted lr-zd-zeile' }, ...(z ? [lernZdLehrerText(z).join(' · '), ' · '] : []),
-    ...(z?.status === 'erreicht' ? [ablegen(), ' · '] : []), knopf(offen));
-  lernErsetze(box, zeile());
-  return box;
+  const lage = z ? LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose : null;
+  const karte = el('section', { class: 'lw-ue-karte lr-zd-lehrer' + (lage ? ' ' + lage[2] : ''), 'aria-label': 'Ziel' });
+  const neuLaden = () => { lernVergessen(k.id); render(); };
+  const meldung = el('p', { class: 'small lr-zd-meldung', role: 'alert' });
+  const knopf = (text, fn, cls = 'secondary') => el('button', { type: 'button', class: cls + ' lw-ue-knopf', onclick: fn }, text);
+  const zu = () => { if (lernZdAufgeschoben) { lernZdAufgeschoben = false; render(); return; } zeichne(); }; // aufgeschobenes Neuladen jetzt nachholen
+  const auf = () => { zeichne(true); karte.querySelector('.lr-zd-maske input')?.focus(); };
+  const inhalt = () => {
+    if (!z) return [el('p', { class: 'lr-zd-satz' }, 'Noch kein Ziel. Ein Zieldatum mit Bedingungen zeigt dem Kind über der Karte, wann es voraussichtlich ankommt.')];
+    const kopf = el('p', { class: 'lr-zd-kopf' }, el('b', { class: 'lw-ue-titel' }, `Ziel ${lernZdLang(z.zieldatum)}`), z.titel ? el('small', {}, z.titel) : null);
+    if (z.lage === 'geschafft') return [kopf, el('p', { class: 'lr-zd-prog' }, el('span', { class: 'lr-zd-lage' }, 'GESCHAFFT'), ` am ${lernZdLang(z.geschafft_am)}`),
+      Number(z.wieder_offen) > 0 ? el('p', { class: 'small lr-zd-wieder' }, `wieder offen: ${z.wieder_offen} ${Number(z.wieder_offen) === 1 ? 'Etappe' : 'Etappen'}`) : null];
+    const ab = lernZdAbstand(z);
+    const prog = z.prognose_datum ? [`voraussichtlich ${lernZdLang(z.prognose_datum)}`, ab ? ` · ${ab}` : ''] : [z.grund === 'keine_lerntage_mehr' ? 'keine Lerntage mehr bis zum Ziel' : z.lage === 'hinterher' ? 'zurzeit kein Tempo' : 'noch keine Prognose'];
+    const wert = (b, t) => el('span', {}, el('b', {}, b ?? '–'), el('small', {}, t));
+    return [kopf, el('p', { class: 'lr-zd-prog' }, el('span', { class: 'lr-zd-lage' }, z.lage === 'keine_prognose' ? 'OHNE PROGNOSE' : lage[0]), ' ', ...prog),
+      el('div', { class: 'lw-ue-werte' }, wert(lernZdZahl(z.noetig_je_lerntag), 'nötig je Lerntag'), wert(lernZdZahl(z.tempo?.etappen_je_lerntag), 'schafft gerade'), wert(z.offene_etappen, 'Etappen offen'))];
+  };
+  const knoepfe = () => el('div', { class: 'lr-zd-knopfzeile' }, ...(!z ? [knopf('Ziel setzen', auf)] : z.status === 'erreicht'
+    ? [knopf('Ablegen', () => lernZdAblegen(k, neuLaden, (t) => { meldung.textContent = t; })), knopf('Neues Ziel', auf)] : [knopf('Ziel ändern', auf)]));
+  const zeichne = (offen = false) => lernErsetze(karte, el('h3', { class: 'lw-ue-h' }, 'ZIEL'), ...inhalt(),
+    offen ? lernZdMaske(k, z, { fertig: neuLaden, abbrechen: zu }) : knoepfe(), meldung);
+  zeichne();
+  return karte;
 }
 // Bedingungen: Kurzform „Klasse von–bis“ → Einzel-Zeilen (die App klappt auf, der Server bekommt Einzel-Bedingungen)
 const lernZdAufklappen = (sa, von, bis, prozent) => { const a = Math.max(sa === 'ib_myp' ? 6 : 5, Math.min(Number(von), Number(bis))), b = Math.min(10, Math.max(Number(von), Number(bis)));

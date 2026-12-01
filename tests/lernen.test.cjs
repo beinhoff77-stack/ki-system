@@ -9432,6 +9432,7 @@ const zdServer = (ziel, { vorschau = null, aktionenFehlen = false } = {}) => {
   f.neueAktionen = true; f.aufrufe = aufrufe; return f;
 };
 const ZD_FOTOS = '/home/claude/arbeit/zd-fotos';
+const zdFotoGanz = async (page, datei) => { const v = page.viewportSize(); const h = await page.evaluate(() => document.documentElement.scrollHeight); await page.setViewportSize({ width: v.width, height: Math.min(4000, h) }); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(150); await page.screenshot({ path: datei }); await page.setViewportSize(v); };
 test('App-24 Kind: Datumsstempel über der Karte je Lage (Wort UND Form, nie nur Farbe), Zeile „Etappen je Lerntag“; ohne Ziel oder ohne Feld nichts; Karte unverändert', async (t) => {
   require('node:fs').mkdirSync(ZD_FOTOS, { recursive: true });
   const erwartet = { hinterher: ['VERSPÄTET', '12. FEB', /^3,7 Etappen\/Lerntag\nZiel 31\.01\. · du: 1,4$/], im_plan: ['IM PLAN', '29. JAN', /^1,3 Etappen\/Lerntag\nZiel 31\.01\. · du: 1,4$/],
@@ -9474,13 +9475,16 @@ test('App-24 Kind: „Mein Weg → Stand“ mit Ziel-Block über den Stand-Inhal
     await page.screenshot({ path: `${ZD_FOTOS}/kind-mein-weg-stand-hinterher-hell-400.png`, fullPage: true }); await page.close(); }
   { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(null) }); await page.goto(origin + '/#/weg/1-stand'); await page.locator('.lr-mini3').waitFor(); assert.equal(await page.locator('.lr-zd-weg').count(), 0); await page.close(); }
 });
-test('App-24 Lehrer: Zeile im Überblick, „ändern“ klappt die Maske mit Live-Vorschau auf, Speichern schickt Einzel-Bedingungen; ohne Ziel „Ziel setzen“; Server ohne Aktionen → freundliche Meldung; Server ohne Feld → nichts', async (t) => {
+test('App-24 Lehrer: Karte „ZIEL“ am Ende des Überblicks, „Ziel ändern“ klappt die Maske mit Live-Vorschau auf, Speichern schickt Einzel-Bedingungen; ohne Ziel „Ziel setzen“; Server ohne Aktionen → freundliche Meldung; Server ohne Feld → nichts', async (t) => {
   { const srv = zdServer(ZD_ZIEL('hinterher'), { vorschau: ZD_ZIEL('im_plan') }); const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 400, height: 900 });
-    await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lr-zd-zeile'); await z.waitFor(); await page.waitForTimeout(300);
-    assert.equal((await z.innerText()).trim(), 'Ziel 31.01. · vsl. 12.02. (+12 T.) · 3,7 je Lerntag · ändern');
-    { const h = await z.evaluate((x) => { const r = x.getBoundingClientRect(); return Math.round(r.height / parseFloat(getComputedStyle(x).lineHeight)); }); assert.equal(h, 1, 'einzeilig auf 400 px'); }
-    await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-zeile-400.png` });
-    await z.getByRole('button', { name: 'ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.waitFor();
+    await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lw-ue-karte.lr-zd-lehrer'); await z.waitFor(); await page.waitForTimeout(300);
+    assert.equal(await z.evaluate((x) => x === x.parentElement.lastElementChild && x.parentElement.classList.contains('lw-ue')), true, 'letzte Karte des Überblicks');
+    assert.equal(await z.locator('.lw-ue-h').innerText(), 'ZIEL'); const zt = (await z.innerText()).replace(/\s+/g, ' ');
+    assert.match(zt, /Ziel 31\.01\.2027 Klasse 5 fertig/); assert.match(zt, /VERSPÄTET voraussichtlich 12\.02\.2027 · 12 Tage hinterher/);
+    assert.match(zt, /3,7 nötig je Lerntag 1,4 schafft gerade 46 Etappen offen/); assert.equal(await z.locator('.lw-ue-werte > span').count(), 3);
+    assert.equal(await z.locator('button.lw-ue-knopf.secondary').innerText(), 'Ziel ändern'); assert.equal(await page.locator('.lr-zd-zeile').count(), 0, 'keine kleine Zeile mehr oben');
+    await zdFotoGanz(page, `${ZD_FOTOS}/lehrer-ueberblick-zeile-400.png`);
+    await z.getByRole('button', { name: 'Ziel ändern' }).click(); const m = z.locator('.lr-zd-maske'); await m.waitFor();
     await m.locator('.lr-zd-v-kopf').waitFor(); assert.match(await m.locator('.lr-zd-vorschau').innerText(), /voraussichtlich 29\.01\.2027 · im Plan[\s\S]*1,3 Etappen je Lerntag nötig · schafft gerade 1,4[\s\S]*nach Wochen: 15\.02\./);
     assert.equal(await m.locator('.lr-zd-summe').innerText(), 'Zusammen: 46 Etappen offen');
     assert.deepEqual(await m.locator('.lr-zd-bed').evaluateAll((rs) => rs.map((r) => !r.querySelector('.lr-zd-bed-ok').hidden)), [false, true], 'nur „✓ erfüllt“ an der Zeile');
@@ -9488,18 +9492,19 @@ test('App-24 Lehrer: Zeile im Überblick, „ändern“ klappt die Maske mit Liv
     assert.equal(await m.locator('input[type="date"]').getAttribute('lang'), 'de');
     await m.locator('summary', { hasText: 'Frühere Ziele' }).click(); assert.match(await m.locator('.lr-zd-verlauf').innerText(), /Klasse 4 fertig · Zieldatum 30\.09\.2026 · erreicht · 20\.09\.2026/);
     const vor = srv.aufrufe.filter((x) => x.a === 'schule_ziel_vorschau'); assert.ok(vor.length >= 1); assert.equal(vor.at(-1).d.ziel_id, 12);
-    await page.setViewportSize({ width: 400, height: 2600 }); await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-maske-vorschau-400.png` }); await page.setViewportSize({ width: 400, height: 900 }); // hoch, damit der klebende App-Kopf nichts verdeckt
+    await zdFotoGanz(page, `${ZD_FOTOS}/lehrer-ueberblick-maske-vorschau-400.png`);
     // Komfort: Klasse 6–8 → drei Zeilen
     await m.locator('summary', { hasText: 'Mehrere Klassen' }).click(); await m.getByLabel('Klasse von').fill('6'); await m.getByLabel('Klasse bis').fill('8'); await m.getByRole('button', { name: 'Zeilen erzeugen' }).click();
     assert.equal(await m.locator('.lr-zd-bed').count(), 5); await page.waitForTimeout(600);
-    await m.getByRole('button', { name: 'Speichern' }).click(); await m.waitFor({ state: 'detached' });
+    await m.getByRole('button', { name: 'Speichern' }).click(); await m.waitFor({ state: 'detached' }); await page.locator('.lr-zd-lehrer button', { hasText: 'Ziel ändern' }).waitFor(); // zugeklappt
     const s = srv.aufrufe.find((x) => x.a === 'schule_ziel_setzen'); assert.equal(s.d.ziel_id, 12); assert.equal(s.d.bedingungen.length, 5);
     assert.deepEqual(s.d.bedingungen.slice(2).map((b) => b.klasse), [6, 7, 8]); await page.close(); }
-  { const { page } = await setup(t, { anpassen: zdServer(null) }); await page.setViewportSize({ width: 400, height: 900 }); await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lr-zd-zeile'); await z.waitFor(); await page.waitForTimeout(300);
-    assert.equal((await z.innerText()).trim(), 'Ziel setzen'); await page.screenshot({ path: `${ZD_FOTOS}/lehrer-ueberblick-ohne-ziel-400.png` }); await page.close(); }
+  { const { page } = await setup(t, { anpassen: zdServer(null) }); await page.setViewportSize({ width: 400, height: 900 }); await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lw-ue-karte.lr-zd-lehrer'); await z.waitFor(); await page.waitForTimeout(300);
+    assert.match(await z.innerText(), /^ZIEL\s+Noch kein Ziel\./); assert.equal(await z.locator('button.lw-ue-knopf').innerText(), 'Ziel setzen');
+    await zdFotoGanz(page, `${ZD_FOTOS}/lehrer-ueberblick-ohne-ziel-400.png`); await page.close(); }
   { const srv = zdServer(null, { aktionenFehlen: true }); const { page } = await setup(t, { anpassen: srv }); await page.route('**/functions/v1/lernen-api/**', async (r) => { const b = JSON.parse(r.request().postData() || '{}');
       if (String(b.aktion).startsWith('schule_ziel_')) await r.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: `Unbekannte Aktion "${b.aktion}"` }) }); else await r.fallback(); });
-    await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-zeile').waitFor(); await page.getByRole('button', { name: 'Ziel setzen' }).click();
+    await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-lehrer').waitFor(); await page.getByRole('button', { name: 'Ziel setzen' }).click();
     const m = page.locator('.lr-zd-maske'); await m.locator('input[type="date"]').fill('2027-03-01'); await page.getByText('noch nicht verfügbar').first().waitFor(); await page.close(); }
   { const { page } = await setup(t, { anpassen: zdServer(undefined) }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lw-ue, .card').first().waitFor(); await page.waitForTimeout(400);
     assert.equal(await page.locator('.lr-zd-lehrer').count(), 0, 'Feld fehlt: nichts'); await page.close(); }
@@ -9513,10 +9518,11 @@ test('App-24 Lehrer: erreichtes Ziel – Zeile „geschafft am … · wieder off
   f.neueAktionen = true; f.aufrufe = [];
   const { page } = await setup(t, { anpassen: f }); await page.setViewportSize({ width: 400, height: 900 });
   await page.goto(origin + '/#/reise/1'); await page.locator('.lr-zd[data-lage="geschafft"]').waitFor();
-  await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lr-zd-zeile'); await z.waitFor(); await page.waitForTimeout(200);
-  assert.equal((await z.innerText()).trim(), 'Ziel 31.01. · geschafft am 28.11. · wieder offen: 3 · ablegen · neues Ziel');
+  await page.goto(origin + '/#/kind/1-ueberblick'); const z = page.locator('.lw-ue-karte.lr-zd-lehrer'); await z.waitFor(); await page.waitForTimeout(200);
+  const zt = (await z.innerText()).replace(/\s+/g, ' '); assert.match(zt, /GESCHAFFT am 28\.11\.2026/); assert.match(zt, /wieder offen: 3 Etappen/);
+  assert.deepEqual(await z.locator('button.lw-ue-knopf').allInnerTexts(), ['Ablegen', 'Neues Ziel']);
   let frage = ''; page.once('dialog', (dl) => { frage = dl.message(); dl.accept(); });
-  await z.getByRole('button', { name: 'ablegen' }).click(); await page.getByText('Ziel setzen').waitFor();
+  await z.getByRole('button', { name: 'Ablegen' }).click(); await page.getByRole('button', { name: 'Ziel setzen' }).waitFor();
   assert.match(frage, /verschwinden bei den Kindern/); assert.deepEqual(f.aufrufe, ['schule_ziel_abloesen']);
   await page.goto(origin + '/#/reise/1'); await page.locator('.lr-kopf').first().waitFor(); await page.waitForTimeout(300); // Standard-Gestaltung der Tests (alt): Stempel unter dem Kopf
   assert.equal(await page.locator('.lr-zd').count(), 0, 'nach dem Ablegen kein Stempel (Kurzspeicher verworfen)');
@@ -9549,13 +9555,13 @@ test('App-24 (ZD-S1 Fassung 3): schule_ziel_pflegen beim Öffnen der Reisekarte 
 });
 test('App-24 Lehrer: Hintergrund-Neuladen („lern-frisch“) schließt die offene Ziel-Maske nicht und verwirft keine Eingaben; nach „Abbrechen“ wird nachgeladen', async (t) => {
   const srv = zdServer(ZD_ZIEL('hinterher')); const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 400, height: 900 });
-  await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-zeile').waitFor(); await page.waitForTimeout(300);
-  await page.locator('.lr-zd-aendern').click(); const m = page.locator('.lr-zd-maske'); await m.waitFor();
+  await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-lehrer').waitFor(); await page.waitForTimeout(300);
+  await page.getByRole('button', { name: 'Ziel ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.waitFor();
   await m.getByRole('button', { name: '+ Bedingung' }).click(); await m.getByLabel('Mindest-Prozent').last().fill('55'); await m.getByLabel('Titel (frei)').fill('Neuer Titel');
   await page.evaluate(() => document.querySelector('.lern-ueberblick-karten, main').setAttribute('data-alt', '1')); await page.evaluate(() => document.querySelector('.lr-zd-lehrer').setAttribute('data-alt', '1'));
   await page.evaluate(() => dispatchEvent(new CustomEvent('lern-frisch', { detail: { aktion: 'schule_uebersicht' } }))); await page.waitForTimeout(600);
   assert.equal(await m.count(), 1, 'Maske bleibt offen'); assert.equal(await m.locator('.lr-zd-bed').count(), 3); assert.equal(await m.getByLabel('Mindest-Prozent').last().inputValue(), '55');
   assert.equal(await m.getByLabel('Titel (frei)').inputValue(), 'Neuer Titel');
-  await m.getByRole('button', { name: 'Abbrechen' }).click(); await m.waitFor({ state: 'detached' }); await page.locator('.lr-zd-zeile').waitFor();
+  await m.getByRole('button', { name: 'Abbrechen' }).click(); await m.waitFor({ state: 'detached' }); await page.locator('.lr-zd-lehrer').waitFor();
   await page.locator('.lr-zd-lehrer:not([data-alt])').waitFor(); // Überblick neu gezeichnet: das aufgeschobene Neuladen ist nachgeholt
 });

@@ -230,9 +230,8 @@ NEU.update({
     "Lena löst 5/(x + 3) + 2/x": lambda: [3, sum(1 for x in _e20_q() if x not in (0, -3) and F(5) / (x + 3) + F(2) / x == (x - 12) / (x * x + 3 * x))],
     "Die Gleichung 5/(x + 4) = 2/(x − 1) hat die Definitionsmenge": lambda: [next(q for q in range(-10, 11) if F(-4) + q == 0), len({F(-4)})],
     # Nachbesserung Welle 1 (037): Zucker z in Gramm durchprobieren, bis Mehl : Zucker = 5 : 2 im ganzen Teig
-    # Nachbesserung Welle 1, Runde 2 (037): Alis und Beas Gleichung je durchprobieren, fertiger Teig = Mehl + ganzer Zucker
-    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2": lambda: (lambda ali, bea: [ali, bea, 400 + 100 + bea])(
-        next(x for x in range(0, 2001) if F(5, 2) == F(400, x or 1) and x), next(x for x in range(0, 2001) if F(5, 2) == F(400, 100 + x))),
+    # Nachbesserung Welle 1, Runde 5 (037): Zucker vorher in Gramm durchprobieren, Mehl = 3 · Zucker, nach dem Dazugeben 2 : 1
+    "In einer Schüssel liegen Mehl und Zucker im Verhältnis 3 : 1": lambda: next([3 * z, z] for z in range(1, 3001) if F(3 * z + 50, z + 100) == F(2, 1)),
     "Mia ist 6 Jahre alt": lambda: [10 + (9 - 6), F(9, 6) * 10],
     # Nachbesserung Welle 1, Runden 3 und 4 (039): Wasser in ml dazugießen, bis Saft : ganze Schorle = 1 : 8
     "Eine Schorle besteht aus 200 ml Saft und 600 ml Wasser": lambda: (lambda w: [200 + 600 + w, w])(

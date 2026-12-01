@@ -288,24 +288,21 @@ neu(T, "scheinloesung", "sicherung", "darstellung", W(
     lambda: _aequivalent_fuer_alle_c(), pos=1),
     lp=LP, idee="aequivalent_mit_bedingung")
 # ───────── verhaeltnis ─────────
-# Test (Stufe 3), Nachbesserung Welle 1, Runde 2 (Gegenprüfung): erst Mischung aus zwei Mischungen (zu schwer), dann Teig mit „vorhandenen Zucker abziehen“ (zu nah am Rezept der Karte).
-# Jetzt: zwei richtige Ansätze mit verschiedener Bedeutung von x; man muss beide lösen und an der Bedeutung erkennen, wie schwer der fertige Teig ist.
+# Test (Stufe 3), Nachbesserung Welle 1, Runde 5 (Gegenprüfung 1307): vorher waren beide Verhältnisgleichungen vorgegeben.
+# Jetzt muss man aus einer Verhältnisänderung (zu beiden Zutaten kommt etwas dazu) die Verhältnisgleichung selbst aufstellen.
 neu(T, "verhaeltnis", "test", "transfer", L(
-    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker; es kommt nur noch Zucker dazu. "
-    "Ali setzt an: 5 : 2 = 400 : x. Bea setzt an: 5 : 2 = 400 : (100 + x). Beide rechnen richtig weiter. "
-    "Welche Zahl erhält jeder für x, und wie viel Gramm wiegen Mehl und Zucker zusammen, wenn der Teig fertig ist?",
-    "Ali: x = □; Bea: x = □; fertiger Teig: □ g", [160, 60, 560], ["400 * 2 / 5", "400 * 2 / 5 - 100", "400 + 400 * 2 / 5"],
-    [next(x for x in range(0, 2001) if 5 * x == 2 * 400), next(x for x in range(0, 2001) if 5 * (100 + x) == 2 * 400),
-     400 + next(z for z in range(1, 2001) if 5 * z == 2 * 400)],
-    "Ali: 5 · x = 2 · 400 = 800, also x = 160. Bei Ali ist x der ganze Zucker im fertigen Teig. "
-    "Bea: 5 · (100 + x) = 800, also 100 + x = 160 und x = 60. Bei Bea ist x der Zucker, der noch dazukommt. Beide Ansätze sind richtig, ihr x bedeutet aber Verschiedenes. "
-    "Im fertigen Teig sind 400 g Mehl und 160 g Zucker, zusammen 560 g. Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5.",
-    {0: [(1000, "Außen- und Innenglieder vertauscht: x = 400 · 5 : 2", "400 * 5 / 2")],
-     1: [(160, "Beas Ansatz wie Alis gelöst, die 100 in der Klammer übersehen: x = 400 · 2 : 5", "400 * 2 / 5")],
-     2: [(660, "Alis x als Zucker gelesen, der noch dazukommt: 400 + 100 + 160", "400 + 100 + 160"),
-         (460, "Beas x als ganzen Zucker gelesen: 400 + 60", "400 + 60"),
-         (500, "nur Mehl und Zucker in der Schüssel gezählt, ohne den Zucker, der dazukommt: 400 + 100", "400 + 100")]}),
-    form="zwei_wege", lp=LP, idee="zwei_ansaetze_bedeutung_von_x")
+    "In einer Schüssel liegen Mehl und Zucker im Verhältnis 3 : 1. Man gibt 50 g Mehl und 100 g Zucker dazu. Danach stehen Mehl und Zucker im Verhältnis 2 : 1. "
+    "Wie viel Gramm Mehl und wie viel Gramm Zucker lagen vorher in der Schüssel?",
+    "Mehl vorher: □ g; Zucker vorher: □ g", [450, 150], ["3 * (200 - 50)", "200 - 50"],
+    [next(3 * z for z in range(1, 2001) if (3 * z + 50) * 1 == 2 * (z + 100)), next(z for z in range(1, 2001) if (3 * z + 50) * 1 == 2 * (z + 100))],
+    "Vorher sind es z g Zucker und 3 · z g Mehl (Verhältnis 3 : 1). Danach sind es 3z + 50 g Mehl und z + 100 g Zucker im Verhältnis 2 : 1: "
+    "(3z + 50) : (z + 100) = 2 : 1. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · (3z + 50) = 2 · (z + 100), also 3z + 50 = 2z + 200 und z = 150. "
+    "Vorher lagen 150 g Zucker und 450 g Mehl in der Schüssel. Probe: danach 500 g Mehl und 250 g Zucker, 500 : 250 = 2 : 1.",
+    {0: [(600, "die 50 g Mehl vergessen: 3z = 2 · (z + 100) gibt z = 200 und Mehl 3 · 200", "3 * 200"),
+         (500, "das Mehl nach dem Dazugeben genannt: 450 + 50", "450 + 50")],
+     1: [(200, "die 50 g Mehl vergessen: 3z = 2 · (z + 100) gibt z = 200", "200"),
+         (250, "den Zucker nach dem Dazugeben genannt: 150 + 100", "150 + 100")]}),
+    lp=LP, idee="verhaeltnis_aus_aenderung_aufstellen")
 # Korrektur 1: Modellwahl – additiv (Alter) oder multiplikativ (Rezept)
 neu(T, "verhaeltnis", "korrektur", "einkleidung", L(
     "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. Im Moment stehen also bei beiden Angaben die Zahlen im Verhältnis 2 : 3. "

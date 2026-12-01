@@ -167,12 +167,32 @@ wahl("030", "Es benennt den Term nach dem Rechenzeichen, das ganz rechts",
 wahl("026", "Setzt man den ganzen Term in eine Klammer", all(namen[letzter_schritt("(" + t + ") · 2")] == "Produkt" for t in ("20 − 5 + 3", "7 + 3 · 5", "8 : 2", "4 · 6 − 1"))
      and namen[letzter_schritt("2 · 3 + 4")] == "Summe" and namen[letzter_schritt("7 + 3 · 5")] == "Summe")
 # vorteil
-# 031 (Nachbesserung Welle 1, Runde 2): die vier Umformungen aus dem Fragetext lesen und für □ = 200, 300, …, 9 900 auswerten
+# 031 (Nachbesserung Welle 1, Runde 5): Zeilen aus dem Fragetext lesen, für □ = 200 … 9 900 auswerten (A, C gleich; B, D nicht),
+# dann jede angebotene Regel als Vorhersage über die vier Zeilen nachbauen: genau die gespeicherte Regel sagt alle vier richtig voraus.
 _t031 = Q["031"]["f"]["text"]
-_zeilen031 = re.findall(r"\b[ABCD]: ([^.]+?) = ([^.]+?)\.", _t031)
+_zeilen031 = re.findall(r"\b([ABCD]): ([^.]+?) = ([^.]+?)\.", _t031)
 assert len(_zeilen031) == 4, _zeilen031
-_n031 = sum(all(term(l.replace("□", str(q))) == term(r.replace("□", str(q))) for q in range(200, 10000, 100)) for l, r in _zeilen031)
-zahl("031", _n031)
+_ist031 = {z: all(term(l.replace("□", str(q))) == term(r.replace("□", str(q))) for q in range(200, 10000, 100)) for z, l, r in _zeilen031}
+assert _ist031 == {"A": True, "B": False, "C": True, "D": False}, _ist031
+_glatt = lambda n: n in (10, 100, 1000, 10000)
+def _vorhersage031(o, links):
+    zeichen = set(re.findall(r"[+−·:]", links))
+    zahlen = [int(x) for x in re.findall(r"\d+", links.replace(" ", ""))]
+    if o.startswith("Tauschen und zusammenfassen ändert den Wert nur bei plus und mal"):
+        return zeichen <= {"+", "·"}
+    if "glatte Zahl" in o:                       # Wert der zusammengefassten Zahlen glatt (oder glatt mal Rest)?
+        prod = 1
+        for x in zahlen:
+            prod *= x
+        return _glatt(prod) or any(_glatt(x * y) for x in zahlen for y in zahlen if x != y)
+    if "nebeneinander" in o:                     # alle Zahlen ohne □ stehen direkt nebeneinander
+        teile = [t.strip() for t in re.split(r"[+−·:]", links)]
+        i = teile.index("□")
+        return i == 0 or i == len(teile) - 1
+    if "ganz vorn" in o:
+        return links.strip().startswith("□")
+    raise ValueError(o)
+wahl_genau("031", lambda o: all(_vorhersage031(o, l) == _ist031[z] for z, l, r in _zeilen031))
 wahl("032", "Die Produkte sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
 zahl("033", (748362 - 199997) - (748362 - 200000 - 3))
 wahl_genau("034", lambda o: term(o.split(" = ")[0]) == term(o.split(" = ")[1]))

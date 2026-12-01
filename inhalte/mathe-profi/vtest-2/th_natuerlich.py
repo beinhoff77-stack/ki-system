@@ -156,18 +156,21 @@ def bauen():
       'Zur Zahl 30 gehören 3 Abstände von 0 aus, also der Strich bei 30. Lena zählt Striche und beginnt beim Strich 0: 0, 10, 20 – sie landet bei 20. '
       'Weil sie bei jeder Zahl den Strich bei 0 mitzählt, fehlt ihr immer genau ein Abstand: Jeder Eintrag liegt 10 zu weit links.',
       'Die Übungen zählen Abschnitte bei einer einzelnen Zahl; hier wird die Folge einer falschen Zählregel für alle Zahlen beurteilt.')
-    # Nachbesserung Welle 1 (Blindlösung): bisher zwei Teilungen mit gemeinsamen Strichen (läuft auf das kleinste gemeinsame Vielfache hinaus, nicht Stoff Klasse 5).
-    # Jetzt: Abschnittswert aus zwei beschrifteten Strichen mit Strichen dazwischen (Abschnitte, nicht Striche zählen), dann von einem Strich aus eintragen, der nicht der Anfang ist.
-    Z(lz, 'test', 'transfer', None, 3, LP,
-      'Auf einem Zahlenstrahl haben alle Striche den gleichen Abstand. An einem Strich steht 340, an einem Strich weiter rechts steht 400. Zwischen diesen beiden Strichen liegen genau 2 weitere Striche. Wie viele Abschnitte rechts vom Strich mit 400 liegt die Zahl 520?',
-      6, '(520 − 400) : ((400 − 340) : 3)',
-      [(4, '(520 − 400) : ((400 − 340) : 2)', 'die 2 Striche dazwischen als 2 Abschnitte gezählt; dann ist ein Abschnitt 30 statt 20'),
-       (8, '(520 − 400) : ((400 − 340) : 4)', 'alle 4 Striche von 340 bis 400 als Abschnitte gezählt; dann ist ein Abschnitt 15 statt 20'),
-       (9, '(520 − 340) : 20', 'vom Strich mit 340 aus gezählt statt vom Strich mit 400'),
-       (26, '520 : 20', 'von 0 aus gezählt und den Strich mit 400 als Anfang nicht beachtet')],
-      'Zwischen den Strichen mit 340 und 400 liegen 2 weitere Striche, also 3 Abschnitte (Abschnitte zählen, nicht Striche). Ein Abschnitt ist (400 − 340) : 3 = 60 : 3 = 20 wert. '
-      'Vom Strich mit 400 aus: (520 − 400) : 20 = 120 : 20 = 6 Abschnitte. Probe: 400 + 6 · 20 = 520.',
-      'Die Übungen tragen eine Zahl ein, wenn Anfang, Ende und Zahl der Abschnitte genannt sind; hier muss man den Abschnittswert erst aus zwei beschrifteten Strichen erschließen und dabei Abschnitte statt Striche zählen, und der Bezugsstrich ist nicht der Anfang des Strahls.')
+    # Nachbesserung Welle 1, Runde 5 (Gegenprüfung 1307): vorher genügten (400 − 340) : 3 und (520 − 400) : 20.
+    # Jetzt muss man eine zulässige Schrittweite selbst finden (größte, die passt) und dann vom Anfang aus Abschnitte zählen; zwei Lücken trennen beide Schritte.
+    L(lz, 'test', 'parameter', None, 3, LP,
+      'Ein Zahlenstrahl beginnt bei 340 und hat gleich große Abschnitte. Die Zahlen 400 und 520 sollen genau auf einem Strich liegen. Zwischen den Strichen bei 340 und 400 sollen mindestens 3 weitere Striche liegen. '
+      'Ein Abschnitt soll dabei so groß wie möglich sein. Wie groß ist dann ein Abschnitt, und wie viele Abschnitte sind es vom Anfang bis zur 520?',
+      'ein Abschnitt: □; Abschnitte vom Anfang bis zur 520: □', [15, 12], ['(400 − 340) : 4', '(520 − 340) : 15'],
+      [(1, 20, '(400 − 340) : 3', 'die 3 Striche als 3 Abschnitte gezählt; 3 Striche dazwischen sind aber 4 Abschnitte'),
+       (1, 60, '400 − 340', 'die Bedingung mit den Strichen nicht beachtet und nur gesehen, dass 400 und 520 auf einem Strich liegen'),
+       (2, 9, '(520 − 340) : 20', 'mit einem Abschnitt von 20 gezählt (Striche statt Abschnitte)'),
+       (2, 8, '(520 − 400) : 15', 'von 400 aus gezählt statt vom Anfang 340'),
+       (2, 13, '(520 − 340) : 15 + 1', 'Striche statt Abschnitte gezählt und den Anfangsstrich mitgezählt')],
+      'Mindestens 3 Striche zwischen 340 und 400 heißt: mindestens 4 Abschnitte auf diesem Stück. Ein Abschnitt ist also höchstens (400 − 340) : 4 = 60 : 4 = 15. '
+      'Mit 15 liegt 400 auf einem Strich (4 Abschnitte), und auch 520 liegt auf einem Strich, denn 520 − 340 = 180 und 180 : 15 = 12. Also ist ein Abschnitt 15, und vom Anfang bis zur 520 sind es 12 Abschnitte. '
+      'Ein größerer Abschnitt, etwa 20, ließe zwischen 340 und 400 nur 2 Striche.',
+      'Die Übungen tragen eine Zahl ein, wenn Anfang und Abschnitt bekannt sind, oder suchen bei festem Anfang und fester Abschnittszahl das kürzeste Ende; hier muss man aus zwei Bedingungen (Zahlen auf Strichen, Mindestzahl an Strichen) den größten zulässigen Abschnitt bestimmen, dabei Abschnitte statt Striche zählen und dann vom Anfang aus eintragen.')
     A(lz, 'sicherung', 'begruenden', None, 3, LP,
       'Mia zeichnet einen Strahl mit gleich großen Abständen zwischen den Strichen und beschriftet die Striche der Reihe nach mit 0, 10, 100 und 1 000. Welche Aussage über Mias Zahlenstrahl stimmt?',
       ['Er ist falsch beschriftet, denn gleich lange Abschnitte müssen gleich große Unterschiede haben, hier sind es 10, 90 und 900.',

@@ -9053,3 +9053,26 @@ test('App-14: „Mein Weg“ › Stand zeigt für die eigene Schulart dieselbe E
   const txt = await page.locator('main').innerText();
   assert.match(txt, /26 % der Etappen von Klasse 5 gelandet/); assert.doesNotMatch(txt, /\d+ % von Klasse \d+ gelandet/, 'kein unbeschriftetes Prozent');
 });
+
+// ---------- App-17 (Gegenprüfung 1293/1): Nachbessern endet nur mit karte.sitzt = true vom Server ----------
+test('App-17: Nachbessern – Folge 3 + sitzt false: Karte bleibt, keine Feier, keine Advent-Abfrage, Erklärung; sitzt true: genau eine Bestätigung, Advent frisch; Status fehlt: Stand neu laden', async (t) => {
+  const lauf = async (karte) => {
+    const nb = (aktion, e) => { if (aktion !== 'schule_uebung_pruefen' || !e) return e; return { ok: true, format_ok: true, richtig: true, loesung: { wert: 2000 }, loesungsweg: 'So.', karte: { ...(e.karte || {}), ...karte }, sterne: 10 }; };
+    const adv = advServer({ offen: [1, 2, 3, 4, 5, 6] }); const kombi = (a, e, d) => adv(a, nb(a, e, d), d); kombi.neueAktionen = false;
+    const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ basis: kombi }), advent: 'an' }); await advFehlerRoute(page, adv);
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.locator('.lr-nb-leiste').waitFor(); await page.waitForTimeout(400);
+    const stand0 = adv.st.aufrufe.filter((x) => x.aktion === 'schule_advent_stand').length; const konto0 = calls.filter((c) => c.aktion === 'schule_konto').length;
+    await page.locator('.lr-bordkarte input').first().fill('7'); await page.getByRole('button', { name: 'Prüfen' }).click(); await page.waitForTimeout(1200);
+    return { page, fertig: await page.locator('.lr-nb-fertig').count(), titel: await page.locator('.lr-ab-titel').allTextContents(), leiste: await page.locator('.lr-nb-leiste').count() ? await page.locator('.lr-nb-leiste').innerText() : '',
+      text: await page.locator('main').innerText(), advent: adv.st.aufrufe.filter((x) => x.aktion === 'schule_advent_stand').length - stand0, konto: calls.filter((c) => c.aktion === 'schule_konto').length - konto0 };
+  };
+  { const r = await lauf({ folge: 3, neu_sitzt: false, sitzt: false });
+    assert.equal(r.fertig, 0, 'keine Feier'); assert.equal(r.advent, 0, 'keine Advent-Abfrage'); assert.match(r.leiste, /3 von 3 in Folge\s*· fast geschafft – sitzt noch nicht ganz/); assert.match(r.text, /Fast geschafft – die Etappe sitzt noch nicht ganz/);
+    assert.equal(await r.page.locator('.lr-bordkarte, .lr-weiter').count() > 0, true, 'Karte bleibt'); await r.page.close(); }
+  { const r = await lauf({ folge: 3, neu_sitzt: true, sitzt: true });
+    assert.equal(r.fertig, 1); assert.deepEqual(r.titel.filter((x) => x === 'Sitzt wieder!'), ['Sitzt wieder!'], 'genau eine Bestätigung'); assert.ok(r.advent >= 1, 'Advent frisch abgefragt');
+    assert.doesNotMatch(r.text, /\+\d+ Sterne/, 'keine Extra-Sterne in der Bestätigung'); await r.page.close(); }
+  { const karte = { folge: 3, neu_sitzt: undefined }; const r = await lauf({ ...karte, sitzt: undefined });
+    assert.equal(r.fertig, 0, 'nicht raten'); assert.ok(r.konto >= 1, 'Stand neu geladen (schule_konto)'); assert.equal(r.advent, 0); await r.page.close(); }
+});

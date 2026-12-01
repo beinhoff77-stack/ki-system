@@ -4856,7 +4856,8 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
     const nbE = (ctx.konto?.nachbessern || []).find((x) => Number(x.einheit_id) === Number(ctx.einheit) && x.lernziel === e.lernziel) || null;
     const nb = nbE ? { folge: Math.max(0, Number(nbE.folge) || 0), noetig: Number(nbE.folge_noetig) || 3 } : null;
     const nbLeiste = el('div', { class: 'lr-nb-leiste', role: 'status' });
-    const nbZeichnen = () => { if (!nb) return; lernErsetze(nbLeiste, el('b', {}, '↻ NACHBESSERN'), lernNbKreise(Math.min(nb.folge, nb.noetig), nb.noetig), el('span', {}, `${Math.min(nb.folge, nb.noetig)} von ${nb.noetig} in Folge`)); };
+    const nbZeichnen = () => { if (!nb) return; lernErsetze(nbLeiste, el('b', {}, '↻ NACHBESSERN'), lernNbKreise(Math.min(nb.folge, nb.noetig), nb.noetig), el('span', {}, `${Math.min(nb.folge, nb.noetig)} von ${nb.noetig} in Folge`),
+      nb.fastFertig && nb.folge >= nb.noetig ? el('span', { class: 'lr-nb-fast-leiste' }, ' · fast geschafft – sitzt noch nicht ganz') : null); }; // App-17: „3 von 3“ nie ohne Erklärung
     nbZeichnen();
     const mitAufg = etappen.filter((x) => x.aufgaben.length); const pos = mitAufg.indexOf(e);
     const wechsel = (d) => el('button', { type: 'button', class: 'lr-pfeilknopf', 'aria-label': d < 0 ? 'Vorige Etappe' : 'Nächste Etappe', disabled: !mitAufg[pos + d],
@@ -5047,7 +5048,16 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
             if (typeof r.karte?.folge === 'number') nb.folge = r.karte.folge; else if (r.richtig && !hilfe && anlauf !== 2) nb.folge++; else if (!r.richtig) nb.folge = 0;
             nbZeichnen();
             if (!r.richtig) meldung.firstElementChild?.prepend(el('div', { class: 'lr-nb-rueck' }, el('b', {}, 'Kein Problem – neuer Anlauf.'), el('p', {}, `Noch ${nb.noetig} richtige in Folge, dann sitzt die Etappe wieder.`)));
-            if (nb.folge >= nb.noetig || jetztSitzt) { nbFertig(); return; }
+            // App-17 (Gegenprüfung 1293/1): Abschluss nur, wenn der SERVER die Etappe als sitzend bestätigt (karte.sitzt dieser Etappe), nicht schon bei
+            // erfüllter Folge. Folge erfüllt, sitzt = false → Karte bleibt, keine Feier, keine Advent-Abfrage, kurzer Satz. Status fehlt → Stand neu laden.
+            const karteDieser = r.karte && (!r.karte.lernziel || r.karte.lernziel === nbE.lernziel) && (!r.karte.einheit_id || Number(r.karte.einheit_id) === Number(nbE.einheit_id)) ? r.karte : null;
+            const sitztServer = typeof karteDieser?.sitzt === 'boolean' ? karteDieser.sitzt : null;
+            if (sitztServer === true) { nbFertig(); return; }
+            if (nb.folge >= nb.noetig) {
+              if (sitztServer === null) { lernVergessen(ctx.kind); render(); return; } // nicht raten: frischer Stand vom Server
+              nb.fastFertig = true; nbZeichnen();
+              meldung.firstElementChild?.append(el('p', { class: 'lr-nb-fast' }, el('b', {}, 'Fast geschafft – '), 'die Etappe sitzt noch nicht ganz. Übe weiter, dann klappt es.'));
+            }
           }
           if (r.abgelegt) lernAbgelegtZeigen(ctx.kindObj || { id: ctx.kind }, r.abgelegt); // WD-6 über eine Mischkarte
           if (!r.richtig) {

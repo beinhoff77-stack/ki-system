@@ -9279,6 +9279,7 @@ test('App-20 Schritt 2: Regelblatt „Kommt bei dir vor in“ – Etappen der Kl
   await sek.locator('a.ru-vk-ziel', { hasText: 'Binomische Formeln' }).click(); await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3$/);
   await page.locator('.lr-lernkarte h3', { hasText: 'Binomische Formeln' }).waitFor();
   await page.goBack(); await sek.waitFor(); // zurück zum Regelblatt
+});
 
 // ---------- Gegenprüfung 1308 ----------
 // P1: erste Antwort ohne sitzt → Konto neu geladen (neue Liste, neue Objekte), nächste Antwort sitzt = true → der Weiter-Knopf zeigt die NÄCHSTE offene Etappe

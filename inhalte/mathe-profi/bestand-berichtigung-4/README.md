@@ -1,4 +1,35 @@
-# Bestands-Berichtigung 4 – Klasse 8, vierte Fassung (NICHTS eingespielt)
+# Bestands-Berichtigung 4 – Klasse 8, fünfte Fassung (NICHTS eingespielt)
+
+**Fünfte Fassung (02.12.2026, Gegenprüfung 1307):** BB4-03 (Test der Etappe umdrehen) ist **ausgesetzt** – die berichtigte Test-Aufgabe gehört nicht zu den
+anspruchsvollsten der Etappe (direkt vorgegebene Division durch −4; die Übungen 33794 und 33809 verlangen mehr). Sie kommt in das Paket BBT1
+(Testaufgaben). Das Paket hat jetzt **10 Paare + 2 nur sperren**; der Umhänge-Block für VT1B-170 entfällt: Die alte Test-Aufgabe 16393 bleibt freigegeben
+und bleibt `ersetzt_test` von VT1B-170, `schule.aufgabe_vtest` bleibt ganz unverändert, und es gilt wieder die strenge Regel „kein Vorgänger in
+aufgabe_vtest“ für alle zehn Paare. Sonst nichts geändert: Inhalt, Kennungen (A4-V040 bleibt frei) und Plätze der übrigen Paare wie in der vierten Fassung
+(`tools/bestand_berichtigung4_sql.py`, `AUSGESETZT`).
+
+| Datei | Bytes | md5 |
+|---|---|---|
+| `tools/tests/aus/bestand_berichtigung4_probe.sql` | 72703 | `50e8413ecd2a4f1fac4fadd17b03f6aa` |
+| `tools/tests/aus/bestand_berichtigung4_einspielen.sql` | 72624 | `c27c93153547093ef8440b7d9b180fe5` |
+| `inhalte/mathe-profi/bestand-berichtigung-4/abbildung.json` | 5456 | `824eaecdd2a49ed380f4f6948723c6e9` |
+| `inhalte/mathe-profi/bestand-berichtigung-4/kennnummern_lesen.sql` (12 Zeilen, ohne BB4-03) | 8573 | `f84efb2d0695ebf7e9af1e722a01132e` |
+
+**Erwarteter Bericht am Live-Stand (fünfte Fassung):** `paare` 10, `neu_eingefuegt` 10, `alte_gesperrt` 10, `schon_berichtigt` 0, `zurueckgestellt` [],
+`regeln_neu` 0, `fehlbilder_neu` 30, `einheiten_geaendert` 3 (16, 27, 40), `sollantworten_richtig` 10, `fehlantworten_gueltig_und_falsch` 30,
+`schreibzeilen_je_tabelle` {aufgabe 22 (10 neu + 10 gesperrt + 2 nur gesperrt), aufgabe_fehlbild 30, einheit 3, aufgabe_regel 0} – **kein aufgabe_vtest**,
+`nur_sperren` {gesperrt 2, schon_gesperrt 0, ids {BB4-11: 36561, BB4-12: 36185}, einheiten [16, 27], vorrat je Etappe}, `lernkarten_regeln_gleich` true,
+`fingerabdruck_unberuehrter_zeilen_gleich` true, `kennnummern_geprueft` true, `alte_ids` = die 10 Kennnummern, `fehler` 0; kein `vtest_umgehaengt`.
+Zweiter Lauf: `schon_berichtigt` 10, `nur_sperren.gesperrt` 0 / `schon_gesperrt` 2.
+
+**Die zwei reinen Sperrungen (im Paket so, geprüft):**
+- **36185 = BB4-12**, Einheit **16** (funktionen.grundbegriffe), Etappe **graph_lesen**, Übung live 28 → 27 (Repo-Zählung 36 → 35).
+- **36561 = BB4-11**, Einheit **27** (gleichungen.ungleichungen), Etappe **intervall**, Übung live 30 → 29 (Repo-Zählung 35 → 34).
+
+Alles Folgende beschreibt die vierte Fassung (mit BB4-03) und gilt sonst unverändert.
+
+---
+
+## Vierte Fassung
 
 Stand 01.12.2026. Nur mit dem ausdrücklichen Satz des Nutzers einspielen. Verfahren wie `bestand-berichtigung-3` (Teil 1): freigegebene Aufgaben sind
 unveränderlich; je Paar wird die berichtigte Aufgabe NEU eingefügt (gleiche Einheit, Lernkarte, **Vorrat**, Stufe, Typ, Antworttyp, Teilfähigkeit), Fehlbilder

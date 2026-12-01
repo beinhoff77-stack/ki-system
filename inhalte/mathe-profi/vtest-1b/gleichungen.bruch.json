@@ -1021,58 +1021,49 @@
    "lernkarte": "verhaeltnis",
    "pool": "test",
    "typ": "transfer",
-   "form": "zwei_wege",
+   "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M8 4 Bruchterme und Bruchgleichungen (Bruchgleichungen, Definitionsmenge, Verhältnisgleichungen)",
    "abgrenzung": "Die Übungen lösen eine Verhältnisgleichung; hier wird zwischen additivem und multiplikativem Modell gewählt, zwischen Verhältnis und Anteil gewechselt und mit Mischungen und umgekehrten Verhältnissen argumentiert.",
-   "idee": "zwei_ansaetze_bedeutung_von_x",
+   "idee": "verhaeltnis_aus_aenderung_aufstellen",
    "antwortform": "luecken",
    "loesung_rechnung": [
-    "400 * 2 / 5",
-    "400 * 2 / 5 - 100",
-    "400 + 400 * 2 / 5"
+    "3 * (80 - 20)",
+    "80 - 20"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": 1000,
-     "rechnung": "400 * 5 / 2",
+     "antwort": 240,
+     "rechnung": "3 * 80",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Außen- und Innenglieder vertauscht: x = 400 · 5 : 2"
+     "beschreibung": "die 20 roten Murmeln vergessen: 3z = 2 · (z + 40) gibt z = 80 und rot 3 · 80"
+    },
+    {
+     "luecke": 1,
+     "antwort": 200,
+     "rechnung": "180 + 20",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die roten Murmeln nach dem Dazugeben genannt: 180 + 20"
     },
     {
      "luecke": 2,
-     "antwort": 160,
-     "rechnung": "400 * 2 / 5",
+     "antwort": 80,
+     "rechnung": "80",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Beas Ansatz wie Alis gelöst, die 100 in der Klammer übersehen: x = 400 · 2 : 5"
+     "beschreibung": "die 20 roten Murmeln vergessen: 3z = 2 · (z + 40) gibt z = 80"
     },
     {
-     "luecke": 3,
-     "antwort": 660,
-     "rechnung": "400 + 100 + 160",
+     "luecke": 2,
+     "antwort": 100,
+     "rechnung": "60 + 40",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Alis x als Zucker gelesen, der noch dazukommt: 400 + 100 + 160"
-    },
-    {
-     "luecke": 3,
-     "antwort": 460,
-     "rechnung": "400 + 60",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "Beas x als ganzen Zucker gelesen: 400 + 60"
-    },
-    {
-     "luecke": 3,
-     "antwort": 500,
-     "rechnung": "400 + 100",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur Mehl und Zucker in der Schüssel gezählt, ohne den Zucker, der dazukommt: 400 + 100"
+     "beschreibung": "die blauen Murmeln nach dem Dazugeben genannt: 60 + 40"
     }
    ],
    "regel": "rr.verhaeltnis",
@@ -1085,23 +1076,21 @@
     "g": "transfer",
     "y": "luecken",
     "f": {
-     "text": "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker; es kommt nur noch Zucker dazu. Ali setzt an: 5 : 2 = 400 : x. Bea setzt an: 5 : 2 = 400 : (100 + x). Beide rechnen richtig weiter. Welche Zahl erhält jeder für x, und wie viel Gramm wiegen Mehl und Zucker zusammen, wenn der Teig fertig ist?",
-     "schablone": "Ali: x = □; Bea: x = □; fertiger Teig: □ g",
+     "text": "In einem Glas liegen rote und blaue Murmeln im Verhältnis 3 : 1. Es kommen 20 rote und 40 blaue Murmeln dazu. Danach stehen rote und blaue Murmeln im Verhältnis 2 : 1. Wie viele rote und wie viele blaue Murmeln lagen vorher im Glas?",
+     "schablone": "rote vorher: □; blaue vorher: □",
      "hinweis": "Je Lücke eine ganze Zahl (mit Minus, falls negativ)."
     },
     "o": {
      "werte": [
-      160,
-      60,
-      560
+      180,
+      60
      ]
     },
     "c": [
-     "400 * 2 / 5",
-     "400 * 2 / 5 - 100",
-     "400 + 400 * 2 / 5"
+     "3 * (80 - 20)",
+     "80 - 20"
     ],
-    "w": "Ali: 5 · x = 2 · 400 = 800, also x = 160. Bei Ali ist x der ganze Zucker im fertigen Teig. Bea: 5 · (100 + x) = 800, also 100 + x = 160 und x = 60. Bei Bea ist x der Zucker, der noch dazukommt. Beide Ansätze sind richtig, ihr x bedeutet aber Verschiedenes. Im fertigen Teig sind 400 g Mehl und 160 g Zucker, zusammen 560 g. Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5."
+    "w": "Vorher sind es z blaue und 3 · z rote Murmeln (Verhältnis 3 : 1). Danach sind es 3z + 20 rote und z + 40 blaue im Verhältnis 2 : 1: (3z + 20) : (z + 40) = 2 : 1. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · (3z + 20) = 2 · (z + 40), also 3z + 20 = 2z + 80 und z = 60. Vorher lagen 180 rote und 60 blaue Murmeln im Glas. Probe: danach 200 rote und 100 blaue, 200 : 100 = 2 : 1."
    }
   },
   {

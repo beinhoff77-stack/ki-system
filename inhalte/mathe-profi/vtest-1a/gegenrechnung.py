@@ -167,12 +167,37 @@ wahl("030", "Es benennt den Term nach dem Rechenzeichen, das ganz rechts",
 wahl("026", "Setzt man den ganzen Term in eine Klammer", all(namen[letzter_schritt("(" + t + ") · 2")] == "Produkt" for t in ("20 − 5 + 3", "7 + 3 · 5", "8 : 2", "4 · 6 − 1"))
      and namen[letzter_schritt("2 · 3 + 4")] == "Summe" and namen[letzter_schritt("7 + 3 · 5")] == "Summe")
 # vorteil
-# 031 (Nachbesserung Welle 1, Runde 2): die vier Umformungen aus dem Fragetext lesen und für □ = 200, 300, …, 9 900 auswerten
+# 031 (Nachbesserung Welle 1, Runde 5): Zeilen aus dem Fragetext lesen, für □ = 200 … 9 900 auswerten (A, C gleich; B, D nicht),
+# dann jede angebotene Regel als Vorhersage über die vier Zeilen nachbauen: genau die gespeicherte Regel sagt alle vier richtig voraus.
 _t031 = Q["031"]["f"]["text"]
-_zeilen031 = re.findall(r"\b[ABCD]: ([^.]+?) = ([^.]+?)\.", _t031)
+_zeilen031 = re.findall(r"\b([ABCD]): ([^.]+?) = ([^.]+?)\.", _t031)
 assert len(_zeilen031) == 4, _zeilen031
-_n031 = sum(all(term(l.replace("□", str(q))) == term(r.replace("□", str(q))) for q in range(200, 10000, 100)) for l, r in _zeilen031)
-zahl("031", _n031)
+_ist031 = {z: all(term(l.replace("□", str(q))) == term(r.replace("□", str(q))) for q in range(200, 10000, 100)) for z, l, r in _zeilen031}
+assert _ist031 == {"A": True, "B": False, "C": True, "D": False}, _ist031
+# Runde 6: Jede Möglichkeit behauptet Tatsachen über die Zeilen B, D (und A, C). Diese werden aus dem Zeilentext nachgeprüft;
+# nur bei der gespeicherten Möglichkeit stimmen alle Behauptungen.
+_glatt = lambda n: n in (10, 100, 1000, 10000)
+_z031 = {z: (l, r) for z, l, r in _zeilen031}
+def _zahlen(t):
+    return [int(x) for x in re.findall(r"\d+", t.replace(" 000", "000"))]
+def _getauscht(z):
+    l, r = _z031[z]
+    return [x for x in _zahlen(l)] != [x for x in _zahlen(r)][:len(_zahlen(l))] or [t for t in re.split(r"\s*[·:+−]\s*", l)][0] != re.split(r"\s*[·:+−]\s*", r.replace("(", "").replace(")", ""))[0]
+def _nebeneinander(z, x, y):
+    teile = [t.strip() for t in re.split(r"[·:+−]", _z031[z][0])]
+    return abs(teile.index(str(x)) - teile.index(str(y))) == 1
+def _stimmt031(o):
+    if o.startswith("Bei B wird bei minus zusammengefasst"):
+        return ("−" in _z031["B"][0] and "(" in _z031["B"][1] and ":" in _z031["D"][0] and _z031["D"][1].count(":") == 1
+                and all(set(re.findall(r"[+−·:]", _z031[z][0])) == {"·"} for z in "AC"))
+    if "glatte Zahl" in o:
+        return (not _glatt(75 - 25)) and (not _glatt(25 * 4)) and _glatt(4 * 25) and _glatt(8 * 125)
+    if "getrennt" in o:
+        return (not _nebeneinander("B", 75, 25)) and (not _nebeneinander("D", 25, 4)) and _nebeneinander("A", 4, 25) and _nebeneinander("C", 8, 125)
+    if "getauscht" in o:
+        return _getauscht("B") and _getauscht("D") and not _getauscht("A") and not _getauscht("C")
+    raise ValueError(o)
+wahl_genau("031", _stimmt031)
 wahl("032", "Die Produkte sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
 zahl("033", (748362 - 199997) - (748362 - 200000 - 3))
 wahl_genau("034", lambda o: term(o.split(" = ")[0]) == term(o.split(" = ")[1]))

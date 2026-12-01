@@ -17,6 +17,9 @@ Aufruf:  python3 -I tools/aufgaben_register.py                      -> Übersich
          python3 -I tools/aufgaben_register.py --hashdatei            -> inhalte/aufgabenpruefung/register-hashes.txt für den Abgleich im Server
                                                                        (tools/aufgaben_register_abgleich_server.sql); --pruefen-hashdatei: aktuell?
          python3 -I tools/aufgaben_register.py --server-ergebnis DATEI -> Ergebniszeile des Server-Abgleichs als Tabellen
+         python3 -I tools/aufgaben_register.py --freigabe VERZEICHNIS -> Seiten von tools/aufgaben_register_freigabe.sql einlesen, schreibt
+                                                                       inhalte/aufgabenpruefung/freigabe-stand.json (Live-Stand je Repo-Schlüssel)
+         python3 -I tools/aufgaben_register.py --paket-pruefen VORSCHLAG.json -> Vorgänger einer neuen Berichtigung, die live nicht aktiv sind
          python3 -I tools/aufgaben_register.py --eintragen SCHLÜSSEL PRÜFART ERGEBNIS [--schwere kritisch|normal] [--bestaetigt]
                                                [--pruefer NAME] [--beleg TEXT] [--datum JJJJ-MM-TT]
          python3 -I tools/aufgaben_register.py --lesungen-importieren -> übernimmt inhalte/aufgabenpruefung/lesung/*.json als Prüfart
@@ -187,6 +190,48 @@ def _zeile(quelle, datei, index, kennung, thema, a, kopf, **extra):
     return z
 
 
+GEMELDET = []
+PAKET_RX = re.compile(r'\$([a-z_]*)\$(?=\s*[\[{])')
+
+
+def paket_aufgaben():
+    """(Paketdatei, Thema, Kennung, Aufgabe) für jede Aufgabe im JSON der Einspiel-Pakete. Thema: Thema-Text direkt davor, sonst Einheit-Nummer
+    im selben Wertetupel (inhalte/plan/rollend-einheiten.json), sonst eindeutige Lernkarte (inhalte/themen)."""
+    ein = {v['id']: k for k, v in _json(WURZEL / 'inhalte/plan/rollend-einheiten.json')['einheiten'].items()}
+    lz = defaultdict(set)
+    for p in glob.glob(str(WURZEL / 'inhalte/themen/*.json')):
+        d = _json(p)
+        for e in d['inhalt']['etappen']: lz[e['lernziel']].add(d['thema_schluessel'])
+    dateien = sorted(glob.glob(str(WURZEL / 'tools/tests/aus/*einspielen*.sql'))) + [str(WURZEL / 'tools/tests/aus/vtest_w1_austausch.sql')]
+    out = []
+    for f in dateien:
+        if not Path(f).exists(): continue
+        t = Path(f).read_text(encoding='utf-8'); pos = 0; n = 0
+        while True:
+            m = PAKET_RX.search(t, pos)
+            if not m: break
+            tag = m.group(0); end = t.find(tag, m.end())
+            if end < 0: break
+            pos = end + len(tag)
+            try: d = json.loads(t[m.end():end])
+            except ValueError: continue
+            vor = t[max(0, m.start() - 300):m.start()]
+            tupel = vor[vor.rfind('(') + 1:]
+            th = re.findall(r"'([a-z]+\.[a-z0-9_]+)'", tupel)
+            kn = re.findall(r"'([A-Z0-9]+-[A-Z0-9-]+)'", tupel)
+            ids = [ein[int(x)] for x in re.findall(r'(?:^|,)\s*(\d{1,4})\s*(?=,)', tupel) if int(x) in ein]
+            stapel = [d]
+            while stapel:
+                v = stapel.pop(0)
+                if isinstance(v, dict) and 'f' in v and 'y' in v:
+                    n += 1
+                    k = th[-1] if th else ids[0] if len(set(ids)) == 1 else (next(iter(lz[v.get('l')])) if len(lz.get(v.get('l'), ())) == 1 else None)
+                    out.append((f, k, (kn[0] if kn and len(kn) == 1 else None) or f'{n}', v))
+                elif isinstance(v, dict): stapel += list(v.values())
+                elif isinstance(v, list): stapel += v
+    return out
+
+
 def lade(mit_aufgabe=False):
     """Liefert die Registerzeilen (Liste von dict). mit_aufgabe=True: zusätzlich Feld „_a“ = die Aufgabe im Bordkarten-Format."""
     kopf = themen_kopf()
@@ -227,16 +272,20 @@ def lade(mit_aufgabe=False):
     nach_datei = defaultdict(dict)
     for z in zeilen:
         nach_datei[z['datei']][z['index']] = z
-    nach_kennung = {z['kennung']: z for z in zeilen if z['kennung']}
-    for k in (1, 2, 3):
-        p = WURZEL / f'inhalte/mathe-profi/bestand-berichtigung-{k}/vorschlag.json'
-        if not p.exists(): continue
+    bb_pfade = sorted(glob.glob(str(WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-*/vorschlag.json')),
+                      key=lambda x: int(re.search(r'berichtigung-(\d+)', x).group(1)))
+    for p in map(Path, bb_pfade):
+        nach_kennung = {z['kennung']: z for z in zeilen if z['kennung']}      # nach jedem Paket neu: spätere Pakete ersetzen auch BB-Aufgaben
         d = _json(p)
         abb = {}
         pa = p.parent / 'abbildung.json'
-        if pa.exists(): abb = {x['bb']: x for x in _json(pa).get('aufgaben', [])}
-        for i, e in enumerate(d.get('aufgaben') or []):
-            a = e['aufgabe']; alt = e.get('ersetzt') or {}
+        ausgesetzt = set()
+        if pa.exists():
+            abb = {x['bb']: x for x in _json(pa).get('aufgaben', [])}
+            ausgesetzt = {x['bb'] for x in _json(pa).get('ausgesetzt', [])}    # aus dem Paket genommen (BB4 fünfte, BB5 vierte Fassung): Vorgänger bleibt aktiv
+        for i, e in enumerate((d.get('aufgaben') or []) + [dict(x, _nur_sperren=True) for x in d.get('nur_sperren') or []]):
+            if e['kennung'] in ausgesetzt: continue
+            a = e.get('aufgabe'); alt = e.get('ersetzt') or {}
             vor = None
             if alt.get('kennung'): vor = nach_kennung.get(alt['kennung'])
             elif alt.get('datei'):
@@ -247,12 +296,33 @@ def lade(mit_aufgabe=False):
                     treffer = [x for x in kand.values() if x['_f'] == soll_f and x['lernziel'] == e.get('lernkarte')]
                     vor = treffer[0] if len(treffer) == 1 else None
             schl = f'B:{e["kennung"]}'
+            if e.get('_nur_sperren'):               # nur sperren, keine neue Aufgabe
+                if vor: vor['freigabe'] = 'nein_ersetzt'; vor['ersetzt_durch'] = schl + ' (nur sperren)'
+                else: GEMELDET.append(f'{p.parent.name}: {schl} (nur sperren): Vorgänger nicht gefunden')
+                continue
             z = _zeile('berichtigung', _rel(p), i, (abb.get(e['kennung']) or {}).get('kennung_neu') or e['kennung'], e.get('thema'), a, kopf,
                        schluessel=schl, zaehlt=e.get('zaehlt'), form=e.get('form'), ersetzt=vor['schluessel'] if vor else f'?{alt.get("kennung") or alt.get("datei")}#{alt.get("index_in_datei")}',
                        reihenfolge=(abb.get(e['kennung']) or {}).get('platz_neu'))
             if vor:
                 vor['freigabe'] = 'nein_ersetzt'; vor['ersetzt_durch'] = schl
             neu(z, a)
+    # Pakete: Aufgaben, die in einem Einspiel-Paket stehen (tools/tests/aus/*einspielen*.sql, vtest_w1_austausch.sql), aber in keiner Quelldatei mehr
+    # (ältere Fassungen, z. B. Welle 1 vor dem Austausch). Schlüssel P:<Paket>:<Kennung oder laufende Nummer>.
+    bekannt = {z['hash'] for z in zeilen}
+    pa = paket_aufgaben()
+    th_je = {}
+    for _, th, _, a in pa:
+        if th: th_je.setdefault(inhalt_hash(a), th)          # dieselbe Aufgabe in einem anderen Paket mit erkennbarem Thema
+    for pfad, th, kenn, a in pa:
+        h = inhalt_hash(a)
+        th = th or th_je.get(h)
+        if h in bekannt: continue
+        bekannt.add(h)
+        name = Path(pfad).stem.replace('_einspielen', '')
+        schl = f'P:{name}:{kenn}'
+        n = 2
+        while any(x['schluessel'] == schl for x in zeilen[-200:]): schl = f'P:{name}:{kenn}.{n}'; n += 1
+        neu(_zeile('paket', _rel(pfad), 0, kenn, th, a, kopf, schluessel=schl), a)
     # Expeditionen
     for p in sorted(glob.glob(str(WURZEL / 'inhalte/expeditionen/*.json'))):
         d = _json(p)
@@ -461,6 +531,104 @@ def eintrag(zeilen, schl, art, erg, schwere=None, bestaetigt=False, pruefer=None
             'pruefer': pruefer, 'schwere': schwere, 'bestaetigt': bool(bestaetigt), 'beleg': beleg}
 
 
+# ---------- Live-Freigabe (tools/aufgaben_register_freigabe.sql) ----------
+FREIGABE = WURZEL / 'inhalte/aufgabenpruefung/freigabe-stand.json'
+POOL_KURZ = {'u': 'uebung', 't': 'test', 'k': 'korrektur', 's': 'sicherung', 'b': 'bonus', 'x': 'expedition'}
+STATUS_KURZ = {'f': 'freigegeben', 'g': 'geprueft', 'e': 'entwurf', '-': None}
+
+
+def freigabe_seiten_lesen(ordner):
+    """Seiten der Freigabe-Abfrage (je Datei eine oder mehrere JSON-Zeilen, roh oder als {"z": …}). -> (Zeilen, Stand, Zahlen je Art, Dateien)"""
+    zeilen, staende, n, dateien, gesehen = [], set(), {}, [], set()
+    for f in sorted(Path(ordner).iterdir()):
+        if not f.is_file(): continue
+        for t in f.read_text(encoding='utf-8-sig').splitlines():
+            t = t.strip().rstrip(',')
+            if not t.startswith('{'): continue
+            r = json.loads(t)
+            if isinstance(r.get('z'), (dict, str)) and 's' not in r: r = r['z'] if isinstance(r['z'], dict) else json.loads(r['z'])
+            if (r.get('o'), r.get('s')) in gesehen: continue      # dieselbe Seite doppelt abgelegt
+            gesehen.add((r.get('o'), r.get('s')))
+            dateien.append(f.name); staende.add(str(r.get('s'))); n = r.get('n') or n
+            thema = None
+            for teil in (r.get('z') or '').split(';'):
+                if not teil: continue
+                if teil.startswith('#'): thema = teil[1:]; continue
+                k, *v = teil.split(',')
+                if k == 'f':
+                    zeilen.append({'art': 'f', 't': thema, 'pool': POOL_KURZ.get(v[3], v[3]), 'l': v[4], 'n_register': int(v[5]), 'h': v[6]})
+                else:
+                    zeilen.append({'art': k, 't': thema, 'id': int(v[0]), 'einheit': int(v[1]) if v[1] else None, 'einheit_status': STATUS_KURZ.get(v[2], v[2]),
+                                   'pool': POOL_KURZ.get(v[3], v[3]), 'l': v[4], 'r': int(v[5]) if v[5] not in ('', None) else None, 'h': v[6], 'frei': v[7] == '1'})
+    return zeilen, staende, n, dateien
+
+
+def freigabe_auswerten(zeilen, seiten, staende, n, dateien):
+    """Regel: aktiv, wenn mindestens eine passende Live-Zeile (Thema, Hash, Lernkarte, Pool) freigegeben ist; gesperrt, wenn alle passenden gesperrt
+    sind; fehlt, wenn keine Zeile passt und der Inhalt live auch sonst nicht vorkommt; unbekannt, wenn der Inhalt live nur unter anderer Lernkarte/
+    anderem Pool steht oder der volle Hash nicht passt. Nicht gemeldete Register-Aufgaben sind der Normalfall (genau eine freigegebene Zeile)."""
+    vollst = {k: sum(1 for x in seiten if x['art'] == k) for k in 'mvdf'}
+    fehlend = {k: (n or {}).get(k, 0) - vollst[k] for k in 'mvf' if (n or {}).get(k, 0) != vollst[k]}
+    if fehlend: raise SystemExit(f'Seiten unvollständig (Art: fehlende Zeilen): {fehlend} – alle Seiten der Arten m, v, f ablegen')
+    grp = defaultdict(list)
+    for z in zeilen: grp[(gruppe_kurz(z), z['hash'][:12], z['lernziel'] or '', z['pool'] or '')].append(z)
+    m, f, v = defaultdict(list), {}, defaultdict(list)
+    for x in seiten:
+        if x['art'] == 'm': m[(x['t'], x['h'][:12], x['l'], x['pool'])].append(x)
+        elif x['art'] == 'f': f[(x['t'], x['h'], x['l'], x['pool'])] = x
+        elif x['art'] == 'v': v[(x['t'], x['h'][:12])].append(x)
+    auf, je = {}, Counter()
+    for k, zs in grp.items():
+        if k in f:
+            st, ids, frei = ('unbekannt' if v.get(k[:2]) else 'fehlt'), [x['id'] for x in v.get(k[:2], [])], []
+            hw = 'Inhalt live unter anderer Lernkarte/anderem Pool' if v.get(k[:2]) else 'keine Live-Zeile'
+        elif k in m:
+            rows = m[k]; ids = [x['id'] for x in rows]; frei = [x['id'] for x in rows if x['frei']]
+            if any(x['h'] != zs[0]['hash'] for x in rows): st, hw = 'unbekannt', 'voller Hash passt nicht (Kollision der ersten 12 Zeichen?)'
+            else: st, hw = ('aktiv' if frei else 'gesperrt'), (f'{len(rows)} Live-Zeilen, {len(frei)} frei' + (f'; {len(zs)} gleiche Register-Aufgaben' if len(zs) > 1 else ''))
+        else:
+            je['aktiv'] += len(zs); continue
+        for z in zs:
+            je[st] += 1
+            auf[z['schluessel']] = {'status': st, 'ids': ids, 'frei_ids': frei, 'hinweis': hw}
+    hd = HASHDATEI.read_bytes() if HASHDATEI.exists() else b''
+    return {'hinweis': 'Erzeugt von tools/aufgaben_register.py --freigabe aus den Seiten von tools/aufgaben_register_freigabe.sql. Nicht aufgeführte '
+                       'Register-Aufgaben: Normalfall (aktiv, genau eine freigegebene Live-Zeile).',
+            'stand': sorted(staende), 'seiten': dateien, 'basis_hashdatei_md5': hashlib.md5(hd).hexdigest(), 'register': len(zeilen),
+            'je_status': dict(sorted(je.items())), 'zahlen_abfrage': n,
+            'aufgaben': dict(sorted(auf.items())),
+            'reine_db_zeilen': [{k: x[k] for k in ('t', 'id', 'einheit', 'pool', 'l', 'r', 'frei')} for x in seiten if x['art'] == 'd'],
+            'andere_lernkarte_oder_pool': [{k: x[k] for k in ('t', 'id', 'einheit', 'pool', 'l', 'frei')} for x in seiten if x['art'] == 'v']}
+
+
+def gruppe_kurz(z):
+    g = gruppe(z)
+    return 'x:' + g.split(':', 1)[1] if g.startswith('expedition:') else g
+
+
+def live_stand(zeilen=None):
+    """schluessel -> aktiv | gesperrt | fehlt | unbekannt (aus freigabe-stand.json; nicht aufgeführt = aktiv). Ohne Datei: {} (alles ungeprüft)."""
+    if not FREIGABE.exists(): return {}
+    d = json.loads(FREIGABE.read_text(encoding='utf-8'))
+    st = {k: v['status'] for k, v in d['aufgaben'].items()}
+    if zeilen is not None:
+        for z in zeilen: st.setdefault(z['schluessel'], 'aktiv')
+    return st
+
+
+def ohne_gesperrte(zeilen, mit_gesperrten=False, wer='', aus=sys.stderr):
+    """Lässt live gesperrte Aufgaben aus (Vorgabe) und meldet die Zahl; „unbekannt“ bleibt drin und wird gemeldet."""
+    st = live_stand()
+    if not st:
+        print(f'{wer}Freigabe-Stand fehlt (inhalte/aufgabenpruefung/freigabe-stand.json) – nichts ausgelassen', file=aus); return zeilen
+    g = [z for z in zeilen if st.get(z['schluessel']) == 'gesperrt']
+    u = sum(1 for z in zeilen if st.get(z['schluessel']) == 'unbekannt')
+    if mit_gesperrten:
+        print(f'{wer}{len(g)} live gesperrte Aufgaben MIT geprüft (--mit-gesperrten); {u} mit unbekanntem Live-Stand', file=aus); return zeilen
+    print(f'{wer}{len(g)} live gesperrte Aufgaben ausgelassen (--mit-gesperrten: mitprüfen); {u} mit unbekanntem Live-Stand bleiben drin', file=aus)
+    return [z for z in zeilen if st.get(z['schluessel']) != 'gesperrt']
+
+
 def anzeige_zeile(z):
     """Die Aufgabe so, wie die App sie vom Server bekommt (schule.aufgabe_anzeige): ohne Lösung und Lösungsweg; Tipp nur in Übung/Bonus/Expedition."""
     a = z['_a']
@@ -471,7 +639,8 @@ def anzeige_zeile(z):
 
 
 def auswahl(zeilen, spec):
-    """spec: {schluessel: [...]} oder {thema, lernziel, quelle, pool, je_vorlage, grenze}."""
+    """spec: {schluessel: [...]} oder {thema, lernziel, quelle, pool, je_vorlage, grenze}; mit_gesperrten: live Gesperrtes nicht auslassen."""
+    if not spec.get('schluessel'): zeilen = ohne_gesperrte(zeilen, spec.get('mit_gesperrten'), 'Kinderansicht: ')
     if spec.get('schluessel'):
         nach = {z['schluessel']: z for z in zeilen}
         fehlt = [k for k in spec['schluessel'] if k not in nach]
@@ -517,18 +686,20 @@ def soll_blatt(zeilen, blind_pfad):
 
 
 HASHDATEI = WURZEL / 'inhalte/aufgabenpruefung/register-hashes.txt'
-QUELLE_KURZ = {'thema': 't', 'rollend': 'r', 'fachwoerter': 'f', 'vtest': 'v', 'berichtigung': 'b', 'expedition': 'x'}
+QUELLE_KURZ = {'thema': 't', 'rollend': 'r', 'fachwoerter': 'f', 'vtest': 'v', 'berichtigung': 'b', 'expedition': 'x', 'paket': 'p'}
 
 
 def hash_zeilen(zeilen):
-    """register-hashes.txt: je Aufgabe <h 12>\\t<Gruppe>\\t<Quelle kurz>\\t<Frage-Hash 12>; Gruppe wie die Abgleich-Abfragen (Teil-Themen beim
+    """register-hashes.txt: je Aufgabe <h 12>\\t<Gruppe>\\t<Quelle kurz>\\t<Frage-Hash 12>\\t<Lernkarte>\\t<Pool>; Gruppe wie die Abgleich-Abfragen (Teil-Themen beim
     Stammthema, Expedition x:<Schlüssel>). Keine Inhalte, nur Hashes; sortiert (Gruppe, Hash)."""
     out = []
     for z in zeilen:
         g = gruppe(z)
         if g.startswith('expedition:'): g = 'x:' + g.split(':', 1)[1]
         if not re.fullmatch(r'[a-z0-9_.:-]+', g): raise SystemExit(f'Gruppenname nicht erlaubt: {g!r}')
-        out.append(f'{z["hash"][:12]}\t{g}\t{QUELLE_KURZ[z["quelle"]]}\t{frage_hash(z["_a"])[:12]}')
+        if not re.fullmatch(r'[a-z0-9_]*', z['lernziel'] or '') or not re.fullmatch(r'[a-z]*', z['pool'] or ''):
+            raise SystemExit(f'Lernkarte/Pool nicht erlaubt: {z["schluessel"]}')
+        out.append(f'{z["hash"][:12]}\t{g}\t{QUELLE_KURZ[z["quelle"]]}\t{frage_hash(z["_a"])[:12]}\t{z["lernziel"] or ""}\t{z["pool"] or ""}')
     return '\n'.join(sorted(out, key=lambda t: (t.split('\t')[1], t))) + '\n'
 
 
@@ -543,6 +714,43 @@ def server_ergebnis(r):
 
 
 def main(argv):
+    if '--freigabe' in argv:
+        zeilen = lade(mit_aufgabe=True)
+        seiten, staende, n, dateien = freigabe_seiten_lesen(argv[argv.index('--freigabe') + 1])
+        d = freigabe_auswerten(zeilen, seiten, staende, n, dateien)
+        FREIGABE.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        print(f'{len(dateien)} Seiten, Stand {", ".join(d["stand"])} -> {_rel(FREIGABE)}')
+        print('  Register je Live-Status:', d['je_status'])
+        print(f'  reine Datenbank-Zeilen: {len(d["reine_db_zeilen"])} (frei {sum(1 for x in d["reine_db_zeilen"] if x["frei"])}); '
+              f'andere Lernkarte/Pool: {len(d["andere_lernkarte_oder_pool"])}')
+        return 0
+    if '--db-inhalt' in argv:         # Zeilen von tools/aufgaben_register_inhalt_ids.sql: nächste Register-Aufgabe je Datenbank-Zeile
+        zeilen = lade(mit_aufgabe=True)
+        nach_h = {z['hash']: z for z in zeilen}; nach_f = defaultdict(list); nach_t = defaultdict(list)
+        for z in zeilen:
+            nach_f[frage_hash(z['_a'])].append(z); nach_t[str((z['_a'].get('f') or {}).get('text', ''))[:60]].append(z)
+        for t in Path(argv[argv.index('--db-inhalt') + 1]).read_text(encoding='utf-8-sig').splitlines():
+            if not t.strip().startswith('{'): continue
+            r = json.loads(t); r = r.get('z', r) if 'id' not in r else r
+            a = {'f': r.get('f'), 'a': r.get('a'), 'o': r.get('o'), 'h': r.get('h'), 'w': r.get('w')}
+            h, fh = inhalt_hash(a), frage_hash(a)
+            if h in nach_h: wo = f'gleich {nach_h[h]["schluessel"]}'
+            elif nach_f.get(fh): wo = 'gleiche Frage+Antworten wie ' + ', '.join(z['schluessel'] for z in nach_f[fh]) + ' (Lösung/Tipp/Weg anders)'
+            elif nach_t.get(str((r.get('f') or {}).get('text', ''))[:60]): wo = 'gleicher Textanfang wie ' + ', '.join(z['schluessel'] for z in nach_t[str(r['f'].get('text', ''))[:60]])
+            else: wo = 'im Register nicht zu finden'
+            print(f'id {r["id"]} (Einheit {r.get("e")}, {r.get("p")}/{r.get("l")}, Platz {r.get("r")}, frei {r.get("fr")}): {wo}')
+        return 0
+    if '--paket-pruefen' in argv:      # neue Paketauswahl: Vorgänger, die live schon gesperrt sind oder fehlen
+        st = live_stand(lade())
+        if not st: print('Freigabe-Stand fehlt'); return 1
+        v = json.loads(Path(argv[argv.index('--paket-pruefen') + 1]).read_text(encoding='utf-8'))
+        z = {x['schluessel']: x for x in lade(mit_aufgabe=True)}
+        n = 0
+        for e in (v.get('aufgaben') or []) + (v.get('nur_sperren') or []):
+            for zz in z.values():
+                if zz['ersetzt_durch'] and zz['ersetzt_durch'].split(' ')[0] == f'B:{e["kennung"]}' and st.get(zz['schluessel']) != 'aktiv':
+                    n += 1; print(f'{e["kennung"]}: Vorgänger {zz["schluessel"]} live {st.get(zz["schluessel"])}')
+        print(f'{n} Vorgänger nicht aktiv'); return 1 if n else 0
     if '--server-ergebnis' in argv:
         t = Path(argv[argv.index('--server-ergebnis') + 1]).read_text(encoding='utf-8').strip()
         r = json.loads(t); r = r.get('z', r) if isinstance(r, dict) else r

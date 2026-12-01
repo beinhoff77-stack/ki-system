@@ -636,56 +636,60 @@
    "stufe": 3,
    "typ": "begruenden",
    "form": null,
-   "antwortform": "zahl",
+   "antwortform": "auswahl",
    "zaehlt": "ja",
    "lehrplan": "M5 3",
-   "idee": "umformungen_fuer_jede_zahl_beurteilen",
-   "bauplan": "f",
+   "idee": "regel_zu_umformungen_waehlen",
+   "bauplan": "a",
    "schema": "nein",
    "alt_kennung": null,
-   "abgrenzung": "Dort wird eine Gleichung mit festen Zahlen beurteilt, die man ausrechnen kann; hier steht □ für viele Zahlen, also hilft nur die Regel (tauschen und zusammenfassen nur bei plus und mal), und das glatte Paar in C muss man selbst finden (8 und 125 stehen getrennt). Anders als 034 (eine richtige Zeile unter vier festen Rechnungen wählen) wird jede Umformung für alle □ beurteilt und gezählt; anders als 032 werden keine zwei Produkte verglichen. Warum kein Schema: kein Rechne-geschickt- und kein Bestandsformat; ausrechnen geht nicht, weil □ nicht festliegt.",
+   "abgrenzung": "Dort wird eine einzelne Gleichung beurteilt oder geschickt gerechnet; hier ist das Ergebnis der Prüfung gegeben und gefragt ist die Begründung an den vier Zeilen. Alle vier Möglichkeiten sind gleich gebaut und nennen je einen Grund für B und D; jede falsche wird erst an einer bestimmten Zeile widerlegt (glatte Zahl in D, Nachbarn in B und C, Tauschen in A, B und D). Einsetzen einer Zahl liefert nur, was der Text schon sagt; die Regel muss man verstanden haben. Anders als 034 (eine richtige Zeile unter festen Rechnungen wählen) und 032 (zwei Produkte vergleichen). Warum kein Schema: kein Bestandsformat, keine Rechnung als Lösungsweg.",
    "regel": "rr.tauschen",
    "regel_name": "Tauschen, Klammern, Zusammenfassen",
    "fehlbilder": [
     {
-     "antwort": 3,
-     "rechnung": "2 + 1",
+     "index": 0,
+     "antwort": "Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Zeile D mitgezählt: geteilt und mal wie zweimal mal zusammengefasst"
+     "beschreibung": "Die glatte Zahl für den Grund gehalten; bei D ist 25 · 4 = 100 aber glatt, und der Wert ändert sich trotzdem"
     },
     {
-     "antwort": 1,
-     "rechnung": "2 - 1",
+     "index": 2,
+     "antwort": "Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Zeile C nicht erkannt, weil das glatte Paar 8 und 125 nicht nebeneinander steht"
+     "beschreibung": "Gedacht, nur Nachbarn dürften zusammengefasst werden; in B stehen 75 und 25 nebeneinander, in C stehen 8 und 125 getrennt"
     },
     {
-     "antwort": 4,
-     "rechnung": "2 + 2",
+     "index": 3,
+     "antwort": "Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Alle Umformungen für richtig gehalten, weil überall glatte Zahlen entstehen"
+     "beschreibung": "Tauschen und Zusammenfassen verwechselt; in B und D bleibt die Reihenfolge gleich und es wird zusammengefasst, in A wird die 25 zur 4 getauscht"
     }
    ],
    "ersetzt_test": true,
-   "loesung_rechnung": "1 + 1",
    "aufgabe": {
     "l": "vorteil",
     "t": "gesetze",
     "p": "test",
     "s": 3,
     "g": "begruenden",
-    "y": "zahl",
+    "y": "auswahl",
     "f": {
-     "text": "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um und glaubt, der Wert bleibe jedes Mal gleich. A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. Bei wie vielen der vier Umformungen bleibt der Wert für jede dieser Zahlen □ wirklich gleich?"
+     "text": "□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um. A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Begründung passt zu allen vier Zeilen?"
     },
+    "a": [
+     "Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.",
+     "Bei B wird bei minus zusammengefasst und bei D bei geteilt; A und C haben nur Malzeichen.",
+     "Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.",
+     "Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst."
+    ],
     "o": {
-     "wert": 2
+     "index": 1
     },
-    "c": "1 + 1",
-    "w": "Tauschen und zusammenfassen darf man nur bei plus und mal. A: Nur mal; die 25 wird zur 4 getauscht, 4 · 25 = 100, der Wert bleibt gleich. C: Nur mal; 8, 125 und 3 werden nach vorn getauscht und zusammengefasst: 8 · 125 = 1 000 und 1 000 · 3 = 3 000, der Wert bleibt gleich. B: Bei minus wird zusammengefasst; mit □ = 200 ist links 200 − 75 − 25 = 100, rechts 200 − 50 = 150. D: Geteilt und mal werden zusammengefasst; mit □ = 200 ist links 200 : 25 · 4 = 32, rechts 200 : 100 = 2. Also bleibt der Wert nur bei A und C gleich: 2 Umformungen."
+    "w": "Tauschen und zusammenfassen darfst du nur bei plus und mal. A: nur mal, 4 und 25 werden zusammengefasst (100). C: nur mal, 8 · 125 = 1 000 und · 3 gibt 3 000; dass 8 und 125 getrennt stehen, stört nicht, denn bei mal darf man tauschen. B: Bei minus wird zusammengefasst; mit □ = 200 ist links 200 − 75 − 25 = 100, rechts 200 − 50 = 150. D: Geteilt und mal werden zusammengefasst; mit □ = 200 ist links 200 : 25 · 4 = 32, rechts 200 : 100 = 2. Die anderen Begründungen stimmen an den Zeilen nicht: Bei D ist 25 · 4 = 100 glatt; in B stehen 75 und 25 nebeneinander, in C stehen 8 und 125 getrennt; in B und D wird nichts getauscht, in A dagegen schon."
    }
   },
   {

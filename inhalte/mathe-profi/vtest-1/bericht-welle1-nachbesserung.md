@@ -1,6 +1,6 @@
-# Welle 1: Nachbesserung der Test-Aufgaben (Endstand nach Runde 4)
+# Welle 1: Nachbesserung der Test-Aufgaben (Endstand nach Runde 6)
 
-Stand 01.12.2026, Zweig `schreiber-w1-fix2` (auf `lernen-app` 20d8c8f2). Nicht eingespielt; SQL-Pakete (`tools/tests/aus/`) nicht gebaut oder geändert.
+Stand 01.12.2026, Zweig `schreiber-w1-fix3` (Runde 5 auf `lernen-app` 32fcfdf6, Runde 6 nach Übernahme von `lernen-app` 143fbbc9; Runden 2 bis 4 auf `schreiber-w1-fix2`). Nicht eingespielt; SQL-Pakete (`tools/tests/aus/`) nicht gebaut oder geändert.
 
 ## Herkunft
 
@@ -8,6 +8,8 @@ Stand 01.12.2026, Zweig `schreiber-w1-fix2` (auf `lernen-app` 20d8c8f2). Nicht e
 - **Runde 2:** Die Gegenprüfung (Werkstatt-Nachricht 1300) befand alle sieben Sollantworten für eindeutig und richtig. Ihr Urteil lautete trotzdem „vor dem Einspielen fachlich nachbessern“. Daraus folgen drei Aufträge: VT1A-031 und VT1B-037 noch einmal neu schreiben, und die Etappen ueber_kreuz und scheinloesung so ordnen, dass der Test die anspruchsvollste Aufgabe ist. Deshalb sind die Geschwister VT1B-028, VT1B-030 und VT1B-033 neu im Umfang. Sie wurden einfacher gemacht; die alten, zu schweren Tests kommen nicht zurück.
 - **Runde 3:** In der Blindlösung der Runde 2 stimmten alle sieben Antworten mit dem Soll überein, und die Reihenfolge der Schwere passte in ueber_kreuz und scheinloesung. In der Etappe verhaeltnis blieb ein Rest: Die Korrektur VT1B-039 (Saftanteil halbieren, ohne Mengen, Wort „Anteil“) war abstrakter als der Test VT1B-037. Darum ist VT1B-039 neu im Umfang.
 - **Runde 4:** Die Blindlösung der Etappe verhaeltnis (Stand 89ac7802) zeigte zweierlei. VT1B-039 hatte eine zweite Lesart und drei Lücken. VT1B-040 (allgemeine a, b) stufte der Leser als schwerste Aufgabe der Etappe ein, vor dem Test 037. Beide sind in Runde 4 überarbeitet.
+- **Runde 5:** Die Gegenprüfung 1307 zum Austausch-Paket der zwölf Kennungen bestätigte Technik, Sollantworten und Probelauf. Ihr Urteil lautete trotzdem NEIN, weil drei Tests nicht zu den anspruchsvollsten ihrer Etappe gehörten (VT2-098, VT1B-037, VT1A-031) und der Bericht die Blindlösung von 039 und 040 noch als offen führte. In Runde 5 sind nur diese drei Tests geändert; die übrigen neun der zwölf Kennungen bleiben, wie sie sind.
+- **Runde 6:** Die Blindlösung der Runde 5 fand keine Mängel: 037 auf Rang 1 von 7, 098 auf Rang 2, 031 auf Rang 2. Bei 031 gab es aber einen Grenzfall: Die richtige Möglichkeit nannte als einzige „plus und mal“, gab die Regel der Karte fast wörtlich wieder und war verschachtelt („ändert den Wert nur bei plus und mal nicht“). Außerdem ist die Live-id 48579 eine andere Übung als in Runde 5 angenommen (Mehl : Zucker 5 : 2 → 5 : 4). Deshalb wurden in Runde 6 die Möglichkeiten von 031 neu gefasst und der Zusammenhang von 037 gewechselt (Murmeln statt Mehl/Zucker).
 
 ## Gegenüber dem eingespielten Stand geänderte Kennungen (12)
 
@@ -15,22 +17,22 @@ Verglichen wurde mit dem eingefrorenen Inhaltsstand der Welle 1 (`tools/vtest_sq
 
 VT1A-031, VT1A-051, VT1B-027, VT1B-028, VT1B-030, VT1B-032, VT1B-033, VT1B-037, VT1B-039, VT1B-040, VT2-038, VT2-098.
 
-Pool und Stufe sind bei allen gleich geblieben (Tests Stufe 3; 028, 033 und 039 Korrektur, Stufe 2; 030 und 040 Sicherung, Stufe 3). Typ, Form und Antwortform haben sich bei einigen Aufgaben geändert; die Gegenprüfung hat das akzeptiert:
+In Runde 5 wurden von diesen zwölf VT1A-031, VT1B-037 und VT2-098 gegenüber dem Paket der Gegenprüfung 1307 (lernen-app 32fcfdf6) noch einmal geändert, in Runde 6 gegenüber lernen-app 143fbbc9 nur VT1A-031 und VT1B-037. Pool und Stufe sind bei allen gleich geblieben (Tests Stufe 3; 028, 033 und 039 Korrektur, Stufe 2; 030 und 040 Sicherung, Stufe 3). Typ, Form und Antwortform haben sich bei einigen Aufgaben geändert; die Gegenprüfung hat das akzeptiert:
 
 | Kennung | Rolle | Typ alt → neu | Form alt → neu | Antwortform alt → neu |
 |---|---|---|---|---|
-| VT1A-031 | test | parameter → begruenden | umkehren → – | zahl (gleich) |
+| VT1A-031 | test | parameter → begruenden | umkehren → – | zahl → auswahl (Runde 5) |
 | VT1A-051 | test | verknuepfen → rueckwaerts | zwei_wege → umkehren | zahl (gleich) |
 | VT1B-027 | test | begruenden → fehler | – → fehler_detektiv | auswahl → luecken |
 | VT1B-028 | korrektur | umkehr (gleich) | – (gleich) | luecken (gleich) |
 | VT1B-030 | sicherung | parameter → transfer | umkehren → – | zahl (gleich) |
 | VT1B-032 | test | parameter → transfer | – (gleich) | luecken (gleich) |
 | VT1B-033 | korrektur | umkehr (gleich) | umkehren (gleich) | zahl (gleich) |
-| VT1B-037 | test | transfer (gleich) | – → zwei_wege | zahl → luecken |
+| VT1B-037 | test | transfer (gleich) | – (gleich; in Runde 2 bis 4 zwei_wege) | zahl → luecken |
 | VT1B-039 | korrektur | darstellung (gleich) | bruecke (gleich) | luecken (gleich; jetzt 2 Lücken) |
 | VT1B-040 | sicherung | begruenden (gleich) | – (gleich) | auswahl (gleich) |
 | VT2-038 | test | transfer (gleich) | – (gleich) | luecken (gleich) |
-| VT2-098 | test | transfer (gleich) | – (gleich) | zahl (gleich) |
+| VT2-098 | test | transfer → parameter (Runde 5) | – (gleich) | zahl → luecken (Runde 5) |
 
 ## Warum kein Rollentausch (Weg A)
 
@@ -48,21 +50,39 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 
 ## Je Aufgabe (Endstand)
 
-### VT1A-031 (zahlen.rechengesetze, vorteil, test) – Runde 2 neu
+### VT1A-031 (zahlen.rechengesetze, vorteil, test) – Runden 5 und 6
 
-- **Verlauf:** Die Fassung vor Runde 1 (□ · 23 · △ = 4 600, Faktorpaare von 200) war zu schwer und lag neben der Etappe. Die Fassung aus Runde 1 (25 · 37 · 4 · 48 mit gegebenem 37 · 48 = 1 776) war zu nah am Beispiel der Karte (25 · 7 · 4, „25 · 4 = 100“), und das zweite Teilprodukt stand fertig im Text.
-- **Neu (Bauplan f, für jede Zahl beurteilen):** „□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um und glaubt, der Wert bleibe jedes Mal gleich.
-  - A: 4 · □ · 25 = □ · 100.
-  - B: □ − 75 − 25 = □ − (75 − 25).
-  - C: 8 · □ · 125 · 3 = □ · 3 000.
-  - D: □ : 25 · 4 = □ : 100.
+- **Verlauf:**
+  - vor Runde 1: □ · 23 · △ = 4 600 (zu schwer);
+  - Runde 1: 25 · 37 · 4 · 48 mit gegebenem 37 · 48 (zu nah an der Karte);
+  - Runde 2: „Bei wie vielen der vier Umformungen A–D bleibt der Wert für jede Zahl □ gleich?“ (Zahl 2). Laut Gegenprüfung 1307 genügt Einsetzen von 200;
+  - Runde 5: Die Zeilen, die den Wert erhalten, stehen im Text; gefragt ist die Regel. Blindlösung: Grenzfall, weil die richtige Möglichkeit als einzige „plus und mal“ nennt, die Karten-Regel fast wörtlich wiedergibt und verschachtelt ist.
+- **Wortlaut alt (Runde 5):** Text wie unten, aber mit der Frage „Welche Regel erklärt alle vier Zeilen richtig?“. Möglichkeiten:
+  - „Zusammenfassen klappt immer dann, wenn dabei eine glatte Zahl entsteht: …“
+  - **„Tauschen und zusammenfassen ändert den Wert nur bei plus und mal nicht: A und C haben nur mal, B fasst bei minus und D bei geteilt zusammen.“**
+  - „Zusammenfassen klappt nur bei Zahlen, die direkt nebeneinander stehen: …“
+  - „Zusammenfassen klappt nur, wenn □ ganz vorn steht: …“
+- **Wortlaut neu (Runde 6, Auswahl, begruenden, Platz der richtigen Möglichkeit fest auf B):** „□ steht für eine der Zahlen 200, 300, 400, … Ein Kind formt vier Rechnungen um. A: 4 · □ · 25 = □ · 100. B: □ − 75 − 25 = □ − (75 − 25). C: 8 · □ · 125 · 3 = □ · 3 000. D: □ : 25 · 4 = □ : 100. Bei A und C bleibt der Wert für jede Zahl □ gleich, bei B und D nicht. Welche Begründung passt zu allen vier Zeilen?“
+  - A: „Bei B gibt 75 − 25 keine glatte Zahl und bei D gibt 25 · 4 keine; A und C geben glatte Zahlen.“ (94 Zeichen)
+  - **B (richtig):** „Bei B wird bei minus zusammengefasst und bei D bei geteilt; A und C haben nur Malzeichen.“ (89)
+  - C: „Bei B stehen 75 und 25 getrennt und bei D 25 und 4; in A und C stehen sie nebeneinander.“ (88)
+  - D: „Bei B und D wird getauscht, bei minus und bei mal; A und C werden nur zusammengefasst.“ (86)
+- **Warum die richtige Möglichkeit nicht mehr am Wortlaut erkennbar ist:**
+  - Alle vier Möglichkeiten sind gleich gebaut (Grund für B, Grund für D; dann eine Aussage über A und C) und ähnlich lang.
+  - Zwei Möglichkeiten nennen Rechenarten (B und D).
+  - Keine gibt den Merksatz der Karte wieder, und es gibt kein „nur … nicht“.
+  - Jede Möglichkeit macht prüfbare Aussagen über die Zeilen. Man muss B und D wirklich ansehen:
+    - 25 · 4 = 100 ist glatt, das widerlegt A;
+    - 75 und 25 stehen nebeneinander, 8 und 125 nicht, das widerlegt C;
+    - in B und D bleibt die Reihenfolge, in A wird getauscht, das widerlegt D.
+  - Welche Rechenart beim Zusammenfassen den Wert ändert, sagt nur die Regel der Karte. Einsetzen liefert nur, was der Text schon sagt.
+- **Lösung:** B. Belege mit □ = 200: bei B links 100, rechts 150; bei D links 32, rechts 2. A und C enthalten nur Malzeichen.
+- **Vergleich mit den zwei härtesten Übungen der Etappe** (`inhalte/themen/zahlen.rechengesetze.json`):
+  - „Rechne geschickt: 1 + 2 + … + 20“: einen Trick auf eine Rechnung anwenden.
+  - „Welche Gleichung ist falsch? …“: eine Gleichung mit festen Zahlen; das geht auch durch Ausrechnen.
 
-  Bei wie vielen der vier Umformungen bleibt der Wert für jede dieser Zahlen □ wirklich gleich?“
-
-  Ausrechnen geht nicht, weil □ nicht festliegt. Man muss selbst entscheiden, wann Tauschen und Zusammenfassen erlaubt sind (nur bei plus und mal), und in C das glatte Paar 8 · 125 selbst finden, denn es steht getrennt. Kein schriftliches Teilen.
-- **Lösung: 2.** A und C bleiben gleich, weil nur bei mal getauscht und zusammengefasst wird (4 · 25 = 100; 8 · 125 · 3 = 3 000). B ist falsch, weil bei minus zusammengefasst wird: mit □ = 200 ist links 100, rechts 150. D ist falsch, weil geteilt und mal zusammengefasst werden: mit □ = 200 ist links 32, rechts 2.
-- **Fehlbilder:** 3 (D mitgezählt), 1 (C nicht erkannt, weil 8 und 125 getrennt stehen), 4 (alles für richtig gehalten).
-- **Abgrenzung:** 032 vergleicht zwei feste Produkte. 034 (Schema) wählt eine richtige Zeile unter vier festen, ausrechenbaren Rechnungen. Hier wird jede Umformung für alle □ beurteilt, und eine Umformung ist ohne vorgegebenes glattes Paar zu prüfen.
+  Der Test verlangt mehr: vier Zeilen mit vier Rechenarten, vier gleich gebaute Begründungen, jede an bestimmten Zeilen zu prüfen.
+- **Abgrenzung:** 032 vergleicht zwei Produkte; 034 (Schema) wählt eine richtige Zeile unter festen Rechnungen.
 
 ### VT1A-051 (zahlen.rechengesetze, sach, test) – Runde 1
 
@@ -108,13 +128,27 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 - **Fehlbilder:** 3 (verbotene Zahl selbst), −3 (3 − 6 statt 3 + 6), 6 (nur die Zahl aus dem Zähler).
 - **Reihenfolge in der Etappe:** Die Korrektur arbeitet jetzt mit einem einzigen Nenner und einem Schritt. Der Test 032 vergleicht zwei Gleichungen mit Ausmultiplizieren und Prüfung an D.
 
-### VT1B-037 (gleichungen.bruch, verhaeltnis, test) – Runde 2 geschärft
+### VT1B-037 (gleichungen.bruch, verhaeltnis, test) – Runden 5 und 6
 
-- **Verlauf:** Die Fassung vor Runde 1 (Mischung aus zwei Mischungen) war zu schwer. Die Fassung aus Runde 1 (Teig, „vorhandenen Zucker abziehen“) war zu nah am Rezeptbeispiel der Karte; der Blindlöser stufte sie als Grenzfall ein, weil nicht ausdrücklich gesagt war, dass nur noch Zucker dazukommt.
-- **Neu (Form zwei_wege, Lücken):** Mehl : Zucker = 5 : 2. In der Schüssel sind 400 g Mehl und 100 g Zucker; es kommt nur noch Zucker dazu. Ali setzt an: 5 : 2 = 400 : x. Bea setzt an: 5 : 2 = 400 : (100 + x). Beide rechnen richtig. Gefragt: Welche Zahl erhält jeder für x, und wie viel wiegt der fertige Teig? Beide Ansätze sind richtig, aber ihr x bedeutet Verschiedenes (ganzer Zucker oder Zucker, der noch fehlt). Den fertigen Teig bekommt nur richtig, wer die Bedeutung unterscheidet.
-- **Lösung: 160; 60; 560 g.** Ali: 5x = 800, also x = 160. Bea: 5(100 + x) = 800, also x = 60. Teig: 400 + 160 = 560.
-- **Fehlbilder:** 1 000 (Glieder vertauscht); 160 (die 100 in Beas Klammer übersehen); 660 (Alis x als Zugabe gelesen), 460 (Beas x als ganzen Zucker gelesen), 500 (die Zugabe vergessen).
-- **Abgrenzung:** 039 fragt nach dem Anteil am Ganzen (Saftanteil halbieren). Hier geht es um das Verhältnis der Zutaten und die Bedeutung der Unbekannten in zwei Ansätzen.
+- **Verlauf:**
+  - vor Runde 1: Mischung aus zwei Mischungen;
+  - Runde 1: Teig, vorhandenen Zucker abziehen;
+  - Runden 2 bis 4: zwei vorgegebene Ansätze (Ali, Bea). Laut Gegenprüfung 1307 waren damit beide Gleichungen vorgegeben;
+  - Runde 5: „In einer Schüssel liegen Mehl und Zucker im Verhältnis 3 : 1. Man gibt 50 g Mehl und 100 g Zucker dazu. Danach stehen Mehl und Zucker im Verhältnis 2 : 1. …“ (450; 150);
+  - Runde 6: Der Zusammenhang wechselt zu Murmeln, damit die Aufgabe nicht mit der Übung 48579 (ebenfalls Mehl : Zucker) verwechselt wird. Aufbau und Schwierigkeit bleiben gleich.
+- **Berichtigung zur Live-id 48579:** In Runde 5 hatte ich 48579 nach dem Inhalt fälschlich der Übung „Jungen : Mädchen 4 : 5, 2 Jungen dazu, dann 1 : 1“ zugeordnet. Nach Auskunft des Koordinators (aus der Datenbank gelesen) lautet 48579: „In einer Mischung ist das Verhältnis Mehl : Zucker = 5 : 2. Nach dem Zugeben von 120 g Zucker ist das Verhältnis Mehl : Zucker = 5 : 4. Stelle mit m für die Meh…“ (Einheit 20, uebung, verhaeltnis, Lösung 300 g). In `inhalte/themen/gleichungen.bruch.json` habe ich diesen Text nicht gefunden; der Vergleich unten folgt dem gelesenen Wortlaut.
+- **Wortlaut neu (Runde 6, Lücken, transfer):** „In einem Glas liegen rote und blaue Murmeln im Verhältnis 3 : 1. Es kommen 20 rote und 40 blaue Murmeln dazu. Danach stehen rote und blaue Murmeln im Verhältnis 2 : 1. Wie viele rote und wie viele blaue Murmeln lagen vorher im Glas?“ Schablone: „rote vorher: □; blaue vorher: □“.
+- **Lösung: 180; 60.** Vorher z blaue und 3z rote. Danach (3z + 20) : (z + 40) = 2 : 1, also 3z + 20 = 2z + 80 und z = 60. Probe: danach 200 : 100 = 2 : 1.
+- **Fehlbilder:** 240 und 80 (die 20 roten vergessen); 200 und 100 (Anzahlen nach dem Dazugeben genannt).
+- **Vergleich mit den zwei härtesten Übungen der Etappe:**
+  - **48579** (Mehl : Zucker 5 : 2, 120 g Zucker dazu, dann 5 : 4; Lösung 300 g Mehl): Nur eine Zutat ändert sich. Der Text gibt die Unbekannte vor („Stelle mit m … auf“). Das Mehl bleibt gleich, also ist ein Teil 300 : 5 = 60 g, und 120 g Zucker sind 2 Teile; die Übung lässt sich damit auch ohne Gleichung über Teile lösen.
+  - „Zwei Zahlen stehen im Verhältnis 3 : 5. Ihre Differenz ist 14. Wie groß ist die kleinere Zahl?“: ein Schritt über Teile.
+
+  Der Test ist mindestens so schwer wie 48579, eher schwerer:
+  - Beide Sorten ändern sich, also bleibt keine Größe fest, und die Teile-Abkürzung der Übung greift nicht.
+  - Die Unbekannte muss man selbst wählen; danach steht sie auf beiden Seiten der Verhältnisgleichung.
+  - Gefragt sind zwei Anfangsmengen, und die Fehlbilder trennen „vorher“ von „nachher“.
+- **Abgrenzung:** 038 (additiv oder multiplikativ), 039 (Saft zur ganzen Schorle, nur Wasser dazu), 040 (je 1 Becher dazu, Vergleich über Kreuz), 041 (Verhältnis als Prozent). Die Murmeln überschneiden sich mit keinem Geschwister-Zusammenhang.
 
 ### VT1B-039 (gleichungen.bruch, verhaeltnis, korrektur) – Runden 3 und 4
 
@@ -134,12 +168,19 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 - **Ablenker:** „dasselbe Verhältnis, weil gleich viel dazukam“ (Addieren mit Malnehmen verwechselt); „weniger, denn 4 · 6 = 24 > 3 · 5 = 15“ (falsch über Kreuz verbunden); „hängt von der Bechergröße ab“.
 - **Kern und Stufe:** Der Kern (dasselbe addieren erhält ein Verhältnis nicht) und die Stufe 3 (begruenden) bleiben. Die Sicherung der Etappe hat damit weiter Stufe 2 und 3 (041 und 040).
 
-### VT2-098 (zahlen.natuerlich, strahl_eintragen, test) – Runde 1
+### VT2-098 (zahlen.natuerlich, strahl_eintragen, test) – Runde 5
 
-- **Alter Mangel:** Die Aufgabe lief auf das kleinste gemeinsame Vielfache hinaus; das ist kein Stoff der Klasse 5.
-- **Neu:** Striche bei 340 und 400, dazwischen 2 weitere Striche. Gefragt: Wie viele Abschnitte rechts vom Strich mit 400 liegt die 520?
-- **Lösung: 6.** 3 Abschnitte zu je 20; (520 − 400) : 20 = 6.
-- **Fehlbilder:** 4, 8, 9, 26.
+- **Verlauf:** Die Fassung vor Runde 1 (gemeinsame Striche zweier Teilungen, kgV) war kein Stoff der Klasse 5. Die Fassung aus Runde 1 lautete: Striche bei 340 und 400, dazwischen genau 2 Striche; wie viele Abschnitte rechts von 400 liegt die 520? Laut Gegenprüfung 1307 genügen dafür (400 − 340) : 3 = 20 und (520 − 400) : 20 = 6. Die Übung 34650 (nach Inhalt zugeordnet: „Ein Zahlenstrahl beginnt bei 0 und hat 10 gleiche Abschnitte. 360 soll genau auf einem Strich liegen. Der Strahl soll mindestens bis 500 reichen, aber so kurz wie möglich sein. Bei welcher Zahl endet er?“) verlangt dagegen, eine zulässige Schrittweite zu finden und das kleinste Ende zu begründen.
+- **Wortlaut alt (Runde 1):** „Auf einem Zahlenstrahl haben alle Striche den gleichen Abstand. An einem Strich steht 340, an einem Strich weiter rechts steht 400. Zwischen diesen beiden Strichen liegen genau 2 weitere Striche. Wie viele Abschnitte rechts vom Strich mit 400 liegt die Zahl 520?“ (Zahl, 6)
+- **Wortlaut neu (Runde 5, Lücken, Typ parameter):** „Ein Zahlenstrahl beginnt bei 340 und hat gleich große Abschnitte. Die Zahlen 400 und 520 sollen genau auf einem Strich liegen. Zwischen den Strichen bei 340 und 400 sollen mindestens 3 weitere Striche liegen. Ein Abschnitt soll dabei so groß wie möglich sein. Wie groß ist dann ein Abschnitt, und wie viele Abschnitte sind es vom Anfang bis zur 520?“ Schablone: „ein Abschnitt: □; Abschnitte vom Anfang bis zur 520: □“.
+- **Lösung: 15; 12.** Mindestens 3 Striche zwischen 340 und 400 heißt mindestens 4 Abschnitte, also ist ein Abschnitt höchstens 60 : 4 = 15. Mit 15 liegen 400 (4 Abschnitte) und 520 (180 : 15 = 12 Abschnitte) auf Strichen. Das Ergebnis gilt auch, wenn Bruchzahlen als Abschnitt erlaubt wären: Ein Abschnitt ist dann 60 : n mit n mindestens 4, und davon ist 15 der größte.
+- **Antwortform und Wege:** Die erste Lücke zeigt, ob Abschnitte statt Striche gezählt wurden (20) und ob die Strich-Bedingung beachtet wurde (60). Die zweite Lücke zeigt, ob vom Anfang 340 gezählt wurde (8 heißt: von 400 aus gezählt; 13 heißt: Striche mitgezählt; 9 heißt: mit 20 gezählt).
+- **Vergleich mit den zwei härtesten Übungen der Etappe** (`inhalte/themen/zahlen.natuerlich.json`):
+  - Übung 34650 (siehe oben, Lösung 600): eine Bedingung (360 auf einem Strich, Strahl ab 0) und kürzestes Ende.
+  - „Eine Zahl wird verdoppelt und dann um 100 vermindert. Es kommt 500 heraus. Markiere die Zahl.“ (rückwärts).
+
+  Der Test verlangt mehr: Es gibt zwei Bedingungen (Zahlen auf Strichen und Mindestzahl an Strichen), eine Größtwahl, der Anfang ist nicht 0, und Abschnitte müssen gegen Striche gezählt werden.
+- **Abgrenzung:** 095 (zwei Strahlen, Maßstab), 096 (Verdoppeln bei Anfang 300), 097 (Lena zählt Striche: Urteil über eine fremde Regel), 099 (falsch beschrifteter Strahl).
 
 ### VT2-038 (terme.umformen, minusklammer, test) – Runde 1 (Befund aus dem Pilot am Testkind)
 
@@ -150,15 +191,38 @@ Alle alten Tests waren auch als Sicherung zu schwer oder lagen neben der Etappe,
 
 ## Gegenrechnung und Prüfungen (Endstand)
 
-- `vtest-1a/gegenrechnung.py`: 031 liest die vier Umformungen aus dem Fragetext und wertet sie für □ = 200 … 9 900 aus. 051 probiert die Einnahmen durch. Ergebnis: 195 Sollantworten, **0 Abweichungen**.
-- `vtest-1b/gegenrechnung.py`: neue Schlüssel für 028, 030 und 033 (Durchprobieren auf dem Bruch-Raster mit Nennerprüfung), für 037 (Alis und Beas Gleichung je durchprobiert) und für 039 (Wasser in ml dazugießen, bis Saft : ganze Schorle = 1 : 8); dazu 027 und 032 aus Runde 1. Ergebnis: 211 Aufgaben, davon 137 ganz neu berechnet, **0 Abweichungen**.
-- `vtest-2/gegenrechnung.py`: **0 Abweichungen**; vtest-2 ist in Runde 2 unverändert.
-- `bauen.py` in vtest-1a und vtest-1b: jeweils „OK“, `tools/vorrat_pruefen.py` 0 Meldungen. Bei 033 hat der Doppelungsvergleich in 1b eine erste Zahlenwahl abgelehnt (gleiche Zahlenmenge und gleicher Sollwert wie Bestandsaufgaben). Die Aufgabe hat jetzt andere Zahlen und den Zahlenbereich 1 bis 20 für c.
+- `vtest-1a/gegenrechnung.py`: 031 liest die Zeilen A–D aus dem Fragetext und wertet sie für □ = 200 … 9 900 aus (A und C gleich, B und D nicht). Seit Runde 6 werden die Behauptungen jeder Möglichkeit an den Zeilen nachgeprüft: Rechenzeichen, glatte Zahlen, Nachbarschaft der Zahlen, getauschte Reihenfolge. Nur bei der gespeicherten Möglichkeit stimmen alle (`wahl_genau`). 051 probiert die Einnahmen durch. Ergebnis: 195 Sollantworten, **0 Abweichungen**.
+- `vtest-1b/gegenrechnung.py`: 037 probiert die blauen Murmeln vorher durch (rot = 3 · blau, danach 2 : 1). Die Schlüssel für 027, 028, 030, 032, 033 und 039 bleiben aus den Runden 1 bis 4. Ergebnis: 211 Aufgaben, davon 137 ganz neu berechnet, **0 Abweichungen**.
+- `vtest-2/gegenrechnung.py`: 098 geht alle Abschnitte d = z/n (auch Bruchteile) durch, baut den Strahl ab 340 Strich für Strich auf, nimmt den größten d, bei dem 400 und 520 auf Strichen und mindestens 3 Striche zwischen 340 und 400 liegen, und zählt die Abschnitte bis 520. 038 setzt alle Paare ein. Ergebnis: **0 Abweichungen**.
+- `bauen.py` in vtest-1a, vtest-1b und vtest-2: jeweils „OK“, `tools/vorrat_pruefen.py` (1b) 0 Meldungen. Bei 031 haben die festen Prüfungen in 1a in Runde 5 zweimal angeschlagen: Das Regelwort „darf“ stand nur in falschen Möglichkeiten, und die Lage der richtigen Antwort war ungleich verteilt; die Lage ist seitdem fest auf B. In Runde 6 schlugen sie erneut an: erst wegen gleichen Urteils (gemeinsamer Anfang vor „, weil“), dann wegen eines Zwillingspaars, das die richtige Möglichkeit enthielt. Beides ist durch Umformulieren behoben.
 - `python3 -I tools/vtest_pruefen.py --runde 1a`, `--runde 1b`, `--runde 2`: jeweils „OK – keine Fehler“.
-- `pruefen-aufgabentexte.py`: vtest-1a „OK“, `vtest-1b/gleichungen.bruch.json` 0 auffällig.
+- `pruefen-aufgabentexte.py`: vtest-1a, `vtest-1b/gleichungen.bruch.json` und vtest-2 jeweils „OK“.
+- Maschineller Vergleich: Runde 5 änderte gegenüber `lernen-app` 32fcfdf6 nur VT1A-031, VT1B-037 und VT2-098, Runde 6 gegenüber 143fbbc9 nur VT1A-031 und VT1B-037. Gegenüber dem eingespielten Stand (2b6ffef5) sind es weiter die zwölf Kennungen oben.
+
+## Blindlösungen
+
+- **Runde 2** (blind-w1fix2): sieben ok (031, 027, 028, 030, 032, 033, 037); die Reihenfolge der Schwere in ueber_kreuz und scheinloesung stimmte.
+- **Runde 3** (blind-w1fix3, Etappe verhaeltnis): Befund zu 039, daraus Runde 4.
+- **Runde 4** (blind-w1fix4, Etappe verhaeltnis, Stand edf1bffa), hiermit nachgetragen:
+  - 037 ok (160; 60; 560);
+  - 039 ok (1 600; 800; die zweite Lesart ist durch „ganze Schorle“ ausgeschlossen);
+  - 040 Grenzfall: Richtig ist die Möglichkeit mit 4 · 5 = 20 > 6 · 3 = 18. Der Leser merkt an, dass man die richtige Möglichkeit an den Kreuzprodukten erkennen kann und dass die Karte nur die Gleichheit zweier Verhältnisse lehrt, keinen Vergleich;
+  - 038 und 041 Grenzfälle (nicht im Umfang der Nachbesserung).
+
+  Die Reihenfolge laut Leser war 037 > 041 > 039 > 040 > 038; der Test war nach Schritten die anspruchsvollste Aufgabe.
+- **Runde 5:** Für den getrennten Leser liegen die Dateien `/home/claude/arbeit/blind-w1fix5/` a.json (Etappe vorteil, VT1A-031 bis 035), b.json (verhaeltnis, VT1B-037 bis 041) und c.json (strahl_eintragen, VT2-095 bis 099) bereit. Dazu kommt auftrag.json: Die Aufgaben sollen gelöst und in die Etappe eingeordnet werden, im Vergleich mit den zwei härtesten Übungen je Etappe. Ergebnis: keine Mängel. 037 Rang 1 von 7, 098 Rang 2 von 7 (knapp hinter der Übung 34650), 031 Rang 2 von 7 mit Grenzfall (richtige Möglichkeit am Wortlaut der Karte erkennbar). Daraus folgt Runde 6.
+- **Runde 6:** Die Eingaben für den getrennten Leser liegen in `/home/claude/arbeit/blind-w1fix6/` (a.json: VT1A-031; b.json: VT1B-037). Die Blindlösung steht noch aus.
+
+### Bekannte Grenzfälle außerhalb der zwölf Kennungen (nur vermerkt)
+
+- VT2-096: Einsetzen eines Beispiels schließt die falschen Möglichkeiten aus.
+- VT2-097: Die richtige Möglichkeit gibt fast wörtlich den Karten-Fehler wieder.
+- VT2-099: Die richtige Möglichkeit nennt die Differenzen schon; laut Leser die leichteste Aufgabe der Etappe.
+- VT1B-038: „Im Moment“ verrät, dass das Altersverhältnis nicht bleibt.
+- Aus Runde 4: VT1B-040 vergleicht Verhältnisse, die Karte lehrt nur ihre Gleichheit; VT1B-041 lässt sich mit a = 4, b = 5 einsetzen. Laut Leser in Runde 5 inzwischen „ok“.
 
 ## Offen
 
-1. Die Blindlösung der Runde 2 ergab sieben ok, die der Etappe verhaeltnis aus Runde 3 führte zu Runde 4. Die Blindlösung der Runde-4-Fassungen von 039 und 040 steht noch aus; die Eingabe liegt in `/home/claude/arbeit/blind-w1fix4/b.json` (die ganze Etappe verhaeltnis: 037 bis 041). Erwartete Reihenfolge der Schwere: 037 > 040 ≈ 039 > 041 ≈ 038.
-2. VT1A-031 ist eine Zählaufgabe mit den Antworten 0 bis 4. Raten trifft mit etwa 20 %. Jede der vier Zeilen muss aber richtig beurteilt sein.
-3. Nähe unter Geschwistern bei verschiedenem Zugang: 031 und 034 (Umformungen beurteilen; dort feste Zahlen, eine Zeile wählen), 051 und 054, 098 und 097.
+1. Die Blindlösung der Runde-6-Fassungen von VT1A-031 und VT1B-037 steht noch aus (Eingaben in blind-w1fix6).
+2. Die Grenzfälle außerhalb der zwölf Kennungen (VT2-096, -097, -099, VT1B-038) sind oben vermerkt und nicht bearbeitet.
+3. Nähe unter Geschwistern bei verschiedenem Zugang: 031 und 034 (beide beurteilen Umformungen; 034 wählt eine Zeile, 031 eine Begründung), 051 und 054, 098 und 097 (Striche statt Abschnitte), 037 und 040 (zu beiden Sorten kommt etwas dazu; 040 vergleicht nur, 037 stellt eine Gleichung auf).

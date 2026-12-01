@@ -1,6 +1,6 @@
 # Technikprüfung – Lauf über alle Aufgaben
 
-Erzeugt von `tools/aufgaben_technik.py --schreiben` (Regeln: Kopf des Skripts; Verfahren: `inhalte/plan/aufgabenpruefung-verfahren.md`). Register: 29782 Aufgaben. Alle Treffer: `inhalte/aufgabenpruefung/erzeugt/technik.jsonl` (nicht im Repo, erzeugbar).
+Erzeugt von `tools/aufgaben_technik.py --schreiben` (Regeln: Kopf des Skripts; Verfahren: `inhalte/plan/aufgabenpruefung-verfahren.md`). Register: 29885 Aufgaben. Alle Treffer: `inhalte/aufgabenpruefung/erzeugt/technik.jsonl` (nicht im Repo, erzeugbar).
 
 ## Zahlen je Regel
 
@@ -30,7 +30,7 @@ Erzeugt von `tools/aufgaben_technik.py --schreiben` (Regeln: Kopf des Skripts; V
 | T5_TERM | FEHLER | 0 | 0 |
 | T7_PI_TASTE | LESEFALL | 0 | 0 |
 
-Zählwerte: IP_FEHLER_alle 2, IP_WARN_alle 809, T2_entscheidbar 17, T2_keine_auswahl 20630, T2_nicht 9135, T3_mit_toleranz 1098, T5_term_vorlagen 376, T7_entscheidbar 285, T7_nicht 283, VP_standardumfang_dateien 33
+Zählwerte: IP_FEHLER_alle 2, IP_WARN_alle 809, T2_entscheidbar 17, T2_keine_auswahl 20716, T2_nicht 9152, T3_mit_toleranz 1153, T5_term_vorlagen 376, T7_entscheidbar 341, T7_nicht 285, VP_standardumfang_dateien 33, live_gesperrt_ausgelassen 0, treffer_zu_gesperrten_weggelassen 0
 
 T6 nach Sichtbarkeit: nach Knopfdruck: 116, nein (App blendet aus): 90, ja: 15
 

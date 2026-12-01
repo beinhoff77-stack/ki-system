@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Einspiel-Paket für Bestands-Berichtigung 4 (13 berichtigte Themen-Aufgaben, inhalte/mathe-profi/bestand-berichtigung-4/vorschlag.json).
 
+FÜNFTE FASSUNG (Gegenprüfung 1307): BB4-03 ist ausgesetzt (AUSGESETZT) – 10 Paare + 2 nur sperren, kein Umhänge-Block für VT1B-170, strenge
+Regel „kein Vorgänger in aufgabe_vtest“ für alle; Kennung und Platz von BB4-03 bleiben reserviert (abbildung.json, Feld ausgesetzt).
+Die Abschnitte unten zu BB4-03/VT1B-170 beschreiben die vierte Fassung.
+
 Aufruf:  python3 -I tools/bestand_berichtigung4_sql.py [--ohne-kennnummern]        -> Übersicht (BB4-… -> endgültige Kennung, Platz, Vorrat alt = neu, Zählungen)
          python3 -I tools/bestand_berichtigung4_sql.py --kennnummern-sql [--schreiben]
                                                                                   -> kennnummern_lesen.sql nach stdout bzw. in den Ordner (nur SELECT; geht
@@ -43,7 +47,10 @@ BB = WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-4'
 AUS = WURZEL / 'tools/tests/aus'
 STAND = '2026-12-01'
 PRAEFIX_THEMEN = {'gleichungen.ungleichungen': 'A4', 'zahlen.intervalle': 'A4', 'funktionen.grundbegriffe': 'F1'}
-N_PAARE = 11                               # Paare neu + sperren; dazu 2 nur-Sperren-Fälle (BB4-11, BB4-12; zweite Fassung nach der Blindlösung)
+N_PAARE = 11                               # Paare in vorschlag.json; dazu 2 nur-Sperren-Fälle (BB4-11, BB4-12; zweite Fassung nach der Blindlösung)
+RESERVIERT = []                            # von daten() gefüllt: Kennung/Einheit/Platz der ausgesetzten Paare
+AUSGESETZT = ('BB4-03',)                   # fünfte Fassung (Gegenprüfung 1307): Test-Aufgabe nicht anspruchsvoll genug – kommt in das Paket BBT1;
+                                           # damit entfällt auch der Umhänge-Block für VT1B-170. Kennung und Platz von BB4-03 bleiben ungenutzt.
 N_SPERREN = 2
 FRUEHER = (B1.BB, B3.BB2, B3.BB)          # abbildung.json von BB1, BB2, BB3
 # Einzige Ausnahme von „kein Vorgänger in schule.aufgabe_vtest“ (Entscheidung des Nutzers 01.12.): VTEST-W3 ist live, VT1B-170 (aufgabe_id 52098) hat
@@ -113,7 +120,8 @@ def daten(ohne_kennnummern=False, live_ids=None):
         live = dict(v['ersetzt']['live'])
         if live_ids is not None: live['id'] = live_ids.get(p['bb'])
         if live.get('id') is None:
-            fehlt.append(p['bb']); live.pop('id', None)
+            if p['bb'] not in AUSGESETZT: fehlt.append(p['bb'])
+            live.pop('id', None)
         p['live'] = live
         p['gruppe'] = v['gruppe']
         arow = json.loads((WURZEL / p['datei']).read_text(encoding='utf-8'))['aufgaben'][p['alt_idx']]
@@ -127,8 +135,11 @@ def daten(ohne_kennnummern=False, live_ids=None):
         raise SystemExit(f'BB4: {len(fehlt)} von {len(paare)} Kennnummern fehlen ({", ".join(fehlt[:5])}{" …" if len(fehlt) > 5 else ""}). Erst mit '
                          'inhalte/mathe-profi/bestand-berichtigung-4/kennnummern_lesen.sql an der echten Datenbank lesen, in kennnummern.json eintragen und '
                          'bauen.py laufen lassen. (Die Lese-Datei schreibt: --kennnummern-sql --schreiben.)')
-    if not fehlt: assert len({p['live']['id'] for p in paare}) == len(paare), 'Kennnummer doppelt'
-    return paare
+    if not fehlt:
+        ks = [p['live']['id'] for p in paare if p['bb'] not in AUSGESETZT]
+        assert len(set(ks)) == len(ks), 'Kennnummer doppelt'
+    RESERVIERT[:] = [{'bb': p['bb'], 'kennung_neu': p['kennung'], 'einheit_id': p['e'], 'platz_neu': p['nr']} for p in paare if p['bb'] in AUSGESETZT]
+    return [p for p in paare if p['bb'] not in AUSGESETZT]
 
 
 def sperren_daten(ohne_kennnummern=False, live_ids=None):
@@ -250,6 +261,7 @@ def mit_kennnummern(paare):
 
 def abbildung(paare):
     a = B1.abbildung(paare)
+    a['ausgesetzt'] = list(RESERVIERT)     # Kennung und Platz bleiben reserviert (spätere Pakete weichen aus, Plätze stabil)
     a.update(stand=STAND, paket='bestand-berichtigung-4',
              hinweis=a['hinweis'].replace('BB1-', 'BB4-') + ' Kennung und Platz setzen die Vergabe von BB1, BB2 und BB3 fort. vorgaenger_id_live = vom '
                      'Projektleiter an der echten Datenbank gelesene Kennnummer. vorrat = Vorrat der alten UND der neuen Aufgabe.')
@@ -282,7 +294,7 @@ def paket(paare, probe=False, sp=None):
                 f'statement_timeout 170 s (wie Bestands-Berichtigung 3:\n-- Fingerabdruck über die ganzen Tabellen; dort lief der Live-Probelauf mit 60 Paaren unter 120 s; hier {len(paare)} Paare)')
     t = ersetze(t, 'Gleiches Verfahren wie Bestands-Berichtigung 1/2 (tools/bestand_berichtigung4_sql.py)',
                 'Gleiches Verfahren wie Bestands-Berichtigung 1 bis 3 (tools/bestand_berichtigung4_sql.py; Paket von tools/bestand_berichtigung3_sql.py übernommen)')
-    t = vtest_umhaengen(t)
+    if VT['bb'] in {p['bb'] for p in paare}: t = vtest_umhaengen(t)
     vor = ('-- VORRAT: Jede neue Aufgabe kommt in denselben Vorrat wie die alte (Pool alt = Pool neu, auch „test“); das Paket prüft, dass die Zahl freigegebener\n'
            '-- Aufgaben je Einheit/Lernkarte/Vorrat gleich bleibt – die einzige reguläre Test-Aufgabe einer Etappe wird so durch ihre berichtigte Fassung ersetzt.\n'
            '-- VORAUSSETZUNG:')
@@ -349,9 +361,14 @@ def nur_sperren(t, sp):
     """Block „nur sperren“ vor den Paar-Block; Schreibprüfung und Bericht des Paar-Blocks kennen die gesperrten Zeilen."""
     t = ersetze(t, '\ndo $bb4$\n', '\n' + sperren_sql(sp) + 'do $bb4$\n')
     t = ersetze(t, "erw := jsonb_build_object('aufgabe', n_neu_ges * 2,", "erw := jsonb_build_object('aufgabe', n_neu_ges * 2 + (select (x.sb->>'gesperrt')::int from bb4s_bericht x),")
-    t = ersetze(t, "'einheit', (select count(*) from bb4_e), 'aufgabe_vtest', n_vt);",
-                "'einheit', (select count(*) from (select id from bb4_e union select jsonb_array_elements_text(x.sb->'einheiten')::bigint from bb4s_bericht x) u), 'aufgabe_vtest', n_vt);")
-    t = ersetze(t, "    'vtest_umgehaengt', n_vt,", "    'nur_sperren', (select x.sb from bb4s_bericht x), 'vtest_umgehaengt', n_vt,")
+    if 'vtest_umgehaengt' in t:
+        t = ersetze(t, "'einheit', (select count(*) from bb4_e), 'aufgabe_vtest', n_vt);",
+                    "'einheit', (select count(*) from (select id from bb4_e union select jsonb_array_elements_text(x.sb->'einheiten')::bigint from bb4s_bericht x) u), 'aufgabe_vtest', n_vt);")
+        t = ersetze(t, "    'vtest_umgehaengt', n_vt,", "    'nur_sperren', (select x.sb from bb4s_bericht x), 'vtest_umgehaengt', n_vt,")
+    else:
+        t = ersetze(t, "'einheit', (select count(*) from bb4_e));",
+                    "'einheit', (select count(*) from (select id from bb4_e union select jsonb_array_elements_text(x.sb->'einheiten')::bigint from bb4s_bericht x) u));")
+        t = ersetze(t, "    'kennnummern_geprueft', ", "    'nur_sperren', (select x.sb from bb4s_bericht x),\n    'kennnummern_geprueft', ")
     t = ersetze(t, '-- VORRAT: Jede neue Aufgabe', f'-- NUR SPERREN (ohne Ersatz, eigener Block vor dem Paar-Block): {", ".join(x["bb"] for x in sp)}; Bericht unter „nur_sperren“.\n-- VORRAT: Jede neue Aufgabe')
     return t
 

@@ -1,8 +1,8 @@
-# Erklärungs-Ergänzungen – Vorschlag (EE1, Stand 2026-12-02)
+# Erklärungs-Ergänzungen – Vorschlag (EE1, zweite Fassung, Stand 2026-12-02)
 
-VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer entscheidet je Wortlaut. Maschinenlesbar: `erklaerung-ergaenzungen-vorschlag.json` (erzeugt von `tools/erklaerung_vorschlag.py`).
+VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer entscheidet je Wortlaut. Maschinenlesbar: `erklaerung-ergaenzungen-vorschlag.json` (erzeugt von `tools/erklaerung_vorschlag.py`). Einspiel-Paket (Datenbank, schule.einheit.inhalt): `tools/tests/aus/erklaerung_ee1_{probe,einspielen}.sql` aus `tools/erklaerung_sql.py`; danach dieselben Ergänzungen in die Themen-Dateien (`python3 -I tools/erklaerung_sql.py --themen`).
 
-**Zahlen:** 35 Etappen. Auswahl der Lesung: 100 Vorlagen (132 Aufgaben). Damit erledigt: 38 Vorlagen (55 Aufgaben); teilweise (Rest einzeln): 9 (20 Aufgaben); einzeln bzw. über die Erklärung nicht lösbar: 53 Vorlagen. Im Bestand stützen die Ergänzungen zusätzlich 226 freigegebene Aufgaben, die das Wort/Zeichen enthalten.
+**Zahlen:** 33 Etappen. Auswahl der Lesung: 100 Vorlagen (132 Aufgaben). Damit erledigt: 40 Vorlagen (58 Aufgaben); teilweise (Rest einzeln): 9 (20 Aufgaben); einzeln bzw. über die Erklärung nicht lösbar: 51 Vorlagen. Im Bestand stützen die Ergänzungen zusätzlich 216 freigegebene Aufgaben, die das Wort/Zeichen enthalten.
 
 | Rang | Gruppe | Etappe | fehlt | neuer Wortlaut | erledigt (Aufgaben) | teilweise | im Bestand |
 |---|---|---|---|---|---|---|---|
@@ -17,30 +17,28 @@ VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer e
 | 9 | 1 Kind 1 (Klasse 5) | messen.flaechen / einheiten | Wort Ar (die Karte nennt nur das Zeichen a) | Wörterbuch: „Ar, Hektar“ – die Namen zu a und ha: 1 a = 100 m², 1 ha = 100 a | R:R5-V137 (1) | – | 1 |
 | 10 | 1 Kind 1 (Klasse 5) | stochastik.kombinatorik / bedingungen | Wort Quersumme | Wörterbuch: „Quersumme“ – alle Ziffern einer Zahl zusammengezählt: 352 hat die Quersumme 3 + 5 + 2 = 10 | T:stochastik.kombinatorik#177 (1) | – | 1 |
 | 11 | 2 Kind 2 (Klasse 8) | messen.kreisberechnung / zusammengesetzt | Wort Sehne | Wörterbuch: „Sehne“ – eine Strecke zwischen zwei Punkten auf dem Kreisrand | – (0) | T:messen.kreisberechnung#201 | 12 |
-| 12 | 2 Kind 2 (Klasse 8) | messen.koerper_darstellung / netz | Wörter Kathete/Hypotenuse (Pythagoras erst Klasse 9) | Wörterbuch: „Katheten“ – die beiden Seiten am rechten Winkel; die Seite gegenüber heißt Hypotenuse | T:messen.koerper_darstellung#48 (5) | – | 7 |
-| 13 | 2 Kind 2 (Klasse 8) | messen.prisma_zylinder / prisma_volumen | Wort Querschnitt (erst in prisma_umstellen erklärt) | Wörterbuch: „Querschnitt“ – die Fläche, die man sieht, wenn man das Prisma quer durchschneidet; beim geraden Prisma so groß wie die Grundfläche G | T:messen.prisma_zylinder#10, T:messen.prisma_zylinder#13, T:messen.prisma_zylinder#31 (4) | T:messen.prisma_zylinder#23 | 6 |
-| 14 | 2 Kind 2 (Klasse 8) | gleichungen.formeln / ein_schritt | Wort Probe (erst in Etappe 3 erklärt) | Wörterbuch: „Probe“ – die gefundene Zahl einsetzen und nachrechnen, ob die Formel dann stimmt | – (0) | T:gleichungen.formeln#5, T:gleichungen.formeln#15, T:gleichungen.formeln#27, T:gleichungen.formeln#23 | 6 |
-| 15 | 2 Kind 2 (Klasse 8) | funktionen.gebrochen / parameter | Nummerierung der Felder/Quadranten | Wörterbuch: „1. bis 4. Feld“ – die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, 3. links unten, 4. rechts unten | T:funktionen.gebrochen#151, T:funktionen.gebrochen#157, T:funktionen.gebrochen#159 (3) | – | 5 |
-| 16 | 2 Kind 2 (Klasse 8) | gleichungen.formeln / geometrie | Trapezformel (die Karte nennt nur das Dreieck) | Wörterbuch: „Trapez“ – ein Viereck mit zwei parallelen Seiten a und c. Fläche: A = (a + c) · h : 2 | T:gleichungen.formeln#170, T:gleichungen.formeln#171 (2) | – | 3 |
-| 17 | 2 Kind 2 (Klasse 8) | groessen.indirekt / sach | Zahnrad-Regel (nur im Tipp) | Wörterbuch: „Zahnräder“ – Greifen zwei Zahnräder ineinander, ist Zähne mal Umdrehungen bei beiden gleich: indirekt proportional | T:groessen.indirekt#268, T:groessen.indirekt#284 (2) | – | 2 |
-| 18 | 2 Kind 2 (Klasse 8) | messen.kreisberechnung / sektor | Wort Kreissektor (die Karte sagt Kreisausschnitt) | Wörterbuch: „Kreissektor“ – ein anderes Wort für Kreisausschnitt | R:K9B-V080, R:K9B-V081 (2) | – | 2 |
+| 12 | 2 Kind 2 (Klasse 8) | messen.prisma_zylinder / prisma_volumen | Wörter Querschnitt (erst in prisma_umstellen erklärt) und Kathete | Wörterbuch: „Querschnitt“ – die Fläche, die man sieht, wenn man das Prisma quer durchschneidet; beim geraden Prisma so groß wie die Grundfläche G und Wörterbuch: „Katheten“ – die beiden Seiten am rechten Winkel eines Dreiecks | T:messen.prisma_zylinder#10, T:messen.prisma_zylinder#13, T:messen.prisma_zylinder#31, R:S3-V058, R:K8-V143 (7) | T:messen.prisma_zylinder#23 | 8 |
+| 13 | 2 Kind 2 (Klasse 8) | messen.koerper_darstellung / netz | Wörter Kathete/Hypotenuse (Pythagoras erst Klasse 9) | Wörterbuch: „Katheten“ – die beiden Seiten am rechten Winkel; die Seite gegenüber heißt Hypotenuse | T:messen.koerper_darstellung#48 (5) | – | 7 |
+| 14 | 2 Kind 2 (Klasse 8) | funktionen.gebrochen / parameter | Nummerierung der Felder/Quadranten; Wort punktsymmetrisch/Symmetriezentrum | Wörterbuch: „1. bis 4. Feld“ – die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, 3. links unten, 4. rechts unten und Wörterbuch: „punktsymmetrisch“ – nach einer halben Drehung um einen Punkt sieht der Graph gleich aus. Dieser Punkt heißt Symmetriezentrum; hier ist es der Schnittpunkt der Asymptoten. | T:funktionen.gebrochen#151, T:funktionen.gebrochen#157, T:funktionen.gebrochen#159, T:funktionen.gebrochen#162 (4) | – | 6 |
+| 15 | 2 Kind 2 (Klasse 8) | gleichungen.formeln / ein_schritt | Wort Probe (erst in Etappe 3 erklärt) | Wörterbuch: „Probe“ – die gefundene Zahl einsetzen und nachrechnen, ob die Formel dann stimmt | – (0) | T:gleichungen.formeln#5, T:gleichungen.formeln#15, T:gleichungen.formeln#27, T:gleichungen.formeln#23 | 6 |
+| 16 | 2 Kind 2 (Klasse 8) | messen.kreisberechnung / sektor | Wörter Kreissektor (die Karte sagt Kreisausschnitt) und Kreisdiagramm | Wörterbuch: „Kreissektor“ – ein anderes Wort für Kreisausschnitt und Wörterbuch: „Kreisdiagramm“ – ein Kreis, der in Ausschnitte geteilt ist; jeder Ausschnitt zeigt einen Anteil | R:K9B-V080, R:K9B-V081, T:messen.kreisberechnung#189 (3) | – | 3 |
+| 17 | 2 Kind 2 (Klasse 8) | gleichungen.formeln / geometrie | Trapezformel (die Karte nennt nur das Dreieck) | Wörterbuch: „Trapez“ – ein Viereck mit zwei parallelen Seiten a und c. Fläche: A = (a + c) · h : 2 | T:gleichungen.formeln#170, T:gleichungen.formeln#171 (2) | – | 3 |
+| 18 | 2 Kind 2 (Klasse 8) | funktionen.gebrochen / achsenpunkte | Einheiten FE (Flächeneinheiten) und hl (Hektoliter) | Wörterbuch: „FE“ – Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche. und Wörterbuch: „hl“ – Hektoliter: 1 hl = 100 l | T:funktionen.gebrochen#108, T:funktionen.gebrochen#93 (2) | – | 2 |
 | 19 | 2 Kind 2 (Klasse 8) | stochastik.grundbegriffe / begriffe | Ziehen ohne Zurücklegen (nur im Tipp) | Wörterbuch: „ohne Zurücklegen“ – was gezogen ist, bleibt draußen. Beim zweiten Zug ist eins weniger da: aus 7 Kugeln erst 7, dann 6 Möglichkeiten. | T:stochastik.grundbegriffe#37, R:R14-V076 (2) | – | 2 |
 | 20 | 2 Kind 2 (Klasse 8) | funktionen.gebrochen / asymptoten | Form a/(x − b) + c (die Karte zeigt nur x + b) | Regel, Satz dazu: „Steht im Nenner x − 3, liegt die senkrechte Asymptote bei x = 3.“ | T:funktionen.gebrochen#225 (1) | – | 15 |
-| 21 | 2 Kind 2 (Klasse 8) | gleichungen.formeln / einsetzen | Dichteformel ρ = m : V | Wörterbuch: „ρ = m : V“ – Dichte = Masse : Volumen, zum Beispiel in g/cm³ | T:gleichungen.formeln#155 (1) | – | 13 |
-| 22 | 2 Kind 2 (Klasse 8) | messen.kreisberechnung / flaeche | Schreibweise „36π“ (erst in der Etappe exakt) | Wörterbuch: „36π“ – heißt 36 · π. So schreibt man das genaue Ergebnis, ohne π auszurechnen. | T:messen.kreisberechnung#60 (1) | – | 2 |
-| 23 | 2 Kind 2 (Klasse 8) | funktionen.gebrochen / achsenpunkte | Einheit FE (Flächeneinheiten) | Wörterbuch: „FE“ – Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche. | T:funktionen.gebrochen#108 (1) | – | 1 |
-| 24 | 2 Kind 2 (Klasse 8) | funktionen.gebrochen / beurteilen | Nummerierung der Felder/Quadranten | Wörterbuch: „1. bis 4. Feld“ – die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, 3. links unten, 4. rechts unten | T:funktionen.gebrochen#214 (1) | – | 1 |
-| 25 | 2 Kind 2 (Klasse 8) | gleichungen.lgs2 / grafisch | Einheit FE (Flächeneinheiten) | Wörterbuch: „FE“ – Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche. | T:gleichungen.lgs2#370 (1) | – | 1 |
-| 26 | 2 Kind 2 (Klasse 8) | groessen.indirekt / graph | Einheit FE (Flächeneinheiten) | Wörterbuch: „FE“ – Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche. | T:groessen.indirekt#200 (1) | – | 1 |
-| 27 | 2 Kind 2 (Klasse 8) | groessen.indirekt / produkt | Tabellenkalkulation: Zelle und Formel | Wörterbuch: „=120/A2“ – eine Formel in der Tabellenkalkulation: Die Zelle rechnet 120 geteilt durch die Zahl, die in Zelle A2 steht | T:groessen.indirekt#93 (1) | – | 1 |
-| 28 | 2 Kind 2 (Klasse 8) | groessen.indirekt / unterscheiden | Tabellenkalkulation: Zelle und Formel | Wörterbuch: „=120/A2“ – eine Formel in der Tabellenkalkulation: Die Zelle rechnet 120 geteilt durch die Zahl, die in Zelle A2 steht | T:groessen.indirekt#296 (1) | – | 1 |
-| 29 | 2 Kind 2 (Klasse 8) | messen.prisma_zylinder / cavalieri | Zeichen h_D | Wörterbuch: „h_D“ – die Höhe im Dreieck (D wie Dreieck), nicht die Körperhöhe h | T:messen.prisma_zylinder#272 (1) | – | 1 |
-| 30 | 3 übrige Themen | gleichungen.ungleichungen / umdrehen | Richtung > → < (die Karte nennt nur „aus < wird >, aus ≤ wird ≥“; BB4) | Wörterbuch: „Zeichen umdrehen“ – aus < wird >, aus > wird <, aus ≤ wird ≥, aus ≥ wird ≤ (ersetzt den Eintrag) | – (0) | – | 44 |
-| 31 | 3 übrige Themen | funktionen.trig / bogenmass | Umrechnung Bogenmaß → Grad (die Karte zeigt nur Grad → Bogenmaß) | Regel, Satz dazu: „Zurück geht es umgekehrt: Grad = Bogenmaß · 180° : π.“ | – (0) | – | 22 |
-| 32 | 3 übrige Themen | raum.pyramide_kegel_kugel / kugel | womit gerechnet wird (π-Taste oder 3,14); in den BB6-Aufgaben steht es jetzt im Text | Wörterbuch: „π“ – die Kreiszahl. Rechne mit der π-Taste oder mit 3,14. | – (0) | – | 19 |
-| 33 | 3 übrige Themen | raum.pyramide_kegel_kugel / kegel_mantel | Oberflächenformel des Kegels (steht nur im Merke) | Regel, Satz dazu: „Oberfläche: O = π · r² + π · r · s, also Boden plus Mantel.“ | – (0) | – | 9 |
-| 34 | 3 übrige Themen | trigo.rechtwinklig / seite | Hypotenuse gesucht (die Karte übt nur „Kathete gesucht“) | Schritt dazu: „Ist die Hypotenuse gesucht, teilst du: c = a : sin α.“ | – (0) | – | 9 |
-| 35 | 3 übrige Themen | zahlen.schranken / produkt | kleinster Quotient (die Karte nennt nur den größten) | Regel, Satz dazu: „Kleinster Quotient: untere : obere.“ | – (0) | – | 3 |
+| 21 | 2 Kind 2 (Klasse 8) | messen.kreisberechnung / flaeche | Schreibweise „36π“ (erst in der Etappe exakt) | Wörterbuch: „36π“ – heißt 36 · π. So schreibt man das genaue Ergebnis, ohne π auszurechnen. | T:messen.kreisberechnung#60 (1) | – | 2 |
+| 22 | 2 Kind 2 (Klasse 8) | funktionen.gebrochen / beurteilen | Nummerierung der Felder/Quadranten | Wörterbuch: „1. bis 4. Feld“ – die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, 3. links unten, 4. rechts unten | T:funktionen.gebrochen#214 (1) | – | 1 |
+| 23 | 2 Kind 2 (Klasse 8) | gleichungen.lgs2 / grafisch | Einheit FE (Flächeneinheiten) | Wörterbuch: „FE“ – Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche. | T:gleichungen.lgs2#370 (1) | – | 1 |
+| 24 | 2 Kind 2 (Klasse 8) | groessen.indirekt / graph | Einheit FE (Flächeneinheiten) | Wörterbuch: „FE“ – Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche. | T:groessen.indirekt#200 (1) | – | 1 |
+| 25 | 2 Kind 2 (Klasse 8) | groessen.indirekt / produkt | Tabellenkalkulation: Zelle und Formel | Wörterbuch: „=120/A2“ – eine Formel in der Tabellenkalkulation: Die Zelle rechnet 120 geteilt durch die Zahl, die in Zelle A2 steht | T:groessen.indirekt#93 (1) | – | 1 |
+| 26 | 2 Kind 2 (Klasse 8) | groessen.indirekt / unterscheiden | Tabellenkalkulation: Zelle und Formel | Wörterbuch: „=120/A2“ – eine Formel in der Tabellenkalkulation: Die Zelle rechnet 120 geteilt durch die Zahl, die in Zelle A2 steht | T:groessen.indirekt#296 (1) | – | 1 |
+| 27 | 2 Kind 2 (Klasse 8) | messen.prisma_zylinder / cavalieri | Zeichen h_D | Wörterbuch: „h_D“ – die Höhe im Dreieck (D wie Dreieck), nicht die Körperhöhe h | T:messen.prisma_zylinder#272 (1) | – | 1 |
+| 28 | 2 Kind 2 (Klasse 8) | gleichungen.ungleichungen / umdrehen | Richtung > → < (die Karte nennt nur „aus < wird >, aus ≤ wird ≥“; BB4) | Wörterbuch: „Zeichen umdrehen“ – aus < wird >, aus > wird <, aus ≤ wird ≥, aus ≥ wird ≤ (ersetzt den Eintrag) | – (0) | – | 44 |
+| 29 | 3 übrige Themen | funktionen.trig / bogenmass | Umrechnung Bogenmaß → Grad (die Karte zeigt nur Grad → Bogenmaß) | Regel, Satz dazu: „Zurück geht es umgekehrt: Grad = Bogenmaß · 180° : π.“ | – (0) | – | 22 |
+| 30 | 3 übrige Themen | raum.pyramide_kegel_kugel / kugel | womit gerechnet wird (π-Taste oder 3,14); in den BB6-Aufgaben steht es jetzt im Text | Wörterbuch: „π“ – die Kreiszahl. Rechne mit der π-Taste oder mit 3,14. | – (0) | – | 19 |
+| 31 | 3 übrige Themen | raum.pyramide_kegel_kugel / kegel_mantel | Oberflächenformel des Kegels (steht nur im Merke) | Regel, Satz dazu: „Oberfläche: O = π · r² + π · r · s, also Boden plus Mantel.“ | – (0) | – | 9 |
+| 32 | 3 übrige Themen | trigo.rechtwinklig / seite | Hypotenuse gesucht (die Karte übt nur „Kathete gesucht“) | Schritt dazu: „Ist die Hypotenuse gesucht, teilst du: c = a : sin α.“ | – (0) | – | 9 |
+| 33 | 3 übrige Themen | zahlen.schranken / produkt | kleinster Quotient (die Karte nennt nur den größten) | Regel, Satz dazu: „Kleinster Quotient: untere : obere.“ | – (0) | – | 3 |
 
 ## Über die Erklärung nicht lösbar
 
@@ -53,8 +51,12 @@ VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer e
 | R:R14-V136 | groessen.proportional_teil2 / erkennen | Schluss auf 1 Sekunde ist Stoff der Etappe „einheit“: verschieben |
 | R:R14-V138 | groessen.proportional_teil2 / erkennen | überladen (sechs Zahlen, zwei unnötig) und dreischrittig: kürzen |
 | R:R14-V140 | groessen.proportional_teil2 / vervielfachen | Schluss auf die Einheit mit Zeitumrechnung (Etappe „einheit“): verschieben |
-| R:R14-V087 | messen.koerper_berechnung / quader | Volumen ist ein eigenes Thema (messen.volumen); eine Ergänzung nähme es vorweg: Höhe angeben oder sperren |
-| R:K6-V185 | messen.koerper_berechnung / quader | Volumen ist ein eigenes Thema (messen.volumen): sperren oder verschieben |
+| R:R14-V087 | messen.koerper_berechnung / quader | Entscheidung Nutzer: in die Volumen-Etappe (messen.volumen) verschieben – dort neu einfügen, hier sperren; Formel nicht vorziehen |
+| R:K6-V185 | messen.koerper_berechnung / quader | Entscheidung Nutzer: in die Volumen-Etappe (messen.volumen) verschieben – dort neu einfügen, hier sperren; Formel nicht vorziehen |
+| T:gleichungen.formeln#155 | gleichungen.formeln / einsetzen | Entscheidung Nutzer: Physikformel ρ = m : V in den Aufgabentext (nicht ins Wörterbuch der Mathe-Karte) |
+| T:groessen.indirekt#268 | groessen.indirekt / sach | Entscheidung Nutzer: Zahnrad-Regel (Zähne · Umdrehungen gleich) in den Aufgabentext |
+| T:groessen.indirekt#284 | groessen.indirekt / sach | Entscheidung Nutzer: Zahnrad-Regel (Zähne · Umdrehungen gleich) in den Aufgabentext |
+| T:groessen.indirekt#261 | groessen.indirekt / sach | Entscheidung Nutzer: Hebelgesetz (Gewicht · Abstand gleich) in den Aufgabentext |
 | R:K6-V198 | messen.koerper_berechnung / verstehen | Foto ohne Zeilenumbrüche: Zeilen untereinander setzen |
 | T:funktionen.gebrochen#13 | funktionen.gebrochen / definitionsmenge | Gleichung lösen ist Stoff der Etappe Achsenpunkte: verschieben |
 | T:funktionen.gebrochen#39 | funktionen.gebrochen / definitionsmenge | quadratischer Nenner (binomische Formel): in den Vorrat bonus |
@@ -73,7 +75,7 @@ VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer e
 | R:K9A-V120 | stochastik.grundbegriffe_teil2 / gegenereignis | (5/6)³ auf keiner Karte; in BB5 bewusst nicht aufgenommen: neu schreiben oder sperren |
 | R:K9A-V113 | stochastik.grundbegriffe_teil2 / laplace | Additionssatz und Gegenereignis vor ihrer Etappe: in die Etappe Gegenereignis verschieben |
 | X:8-schulfest:a | stochastik.grundbegriffe_teil2 / laplace | Legende G/N unerklärt und Farben ohne Bezug: Legende im Text ergänzen |
-| #47, #49, #55, #58, #70; #51, #52, #74 | messen.koerper_darstellung/netz | Würfelnetz-Aufgaben in der Etappe „Netze von Prismen“: Die Regeln für Würfelnetze (2 × 2-Block, gegenüberliegende Flächen) passen nicht in einen Satz und gehören nicht zum Lernziel der Etappe. Einzeln sperren oder in eine eigene Etappe (Entscheidung offen). |
+| #47, #49, #55, #58, #70; #51, #52, #74 | messen.koerper_darstellung/netz | Würfelnetz-Aufgaben in der Etappe „Netze von Prismen“: Die Regeln für Würfelnetze passen nicht in einen Satz und gehören nicht zum Lernziel der Etappe. Entscheidung Nutzer: alle acht sperren (eigene Etappe später); Vorratsnachweis an den Live-Zahlen (inhalte/plan/erklaerung-ergaenzungen/wuerfelnetze_lesen.sql). |
 | BB6-59 (#150) | raum.pyramide_kegel_kugel/kegel_mantel | r aus dem Umfang (u = 2πr) und Pythagoras: Transfer-Aufgabe; die Kegel-Karte würde mit einem zweiten Satz überladen. Bleibt Stufe-3-Aufgabe. |
 
 ## Einzelkorrektur trotz Ergänzung (in ergänzten Etappen)
@@ -86,21 +88,15 @@ VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer e
 | R:K6-V194 | messen.koerper_berechnung / zusammengesetzt | überladen: Weg A, Weg B und „Ebene“ in einem Absatz – kürzen |
 | R:A1-V01 | gleichungen.einfach / probe | überladen: fünf Lücken in einem Block – neu schreiben mit weniger Lücken |
 | X:5-oase:b | groessen.einheiten / massstab | überladen: Koordinaten (−3 | 2) im Text, für die Antwort nicht gebraucht – streichen oder Grafik beilegen |
-| T:messen.prisma_zylinder#18 | messen.prisma_zylinder / prisma_volumen | zweites Zeichen h_D, und der Tipp nennt Option 2 fast wörtlich: Text und Tipp korrigieren |
-| R:S3-V058 | messen.prisma_zylinder / prisma_volumen | zweites Wort Kathete: im Text „Seite am rechten Winkel“ (wie die übrigen Aufgaben) |
-| R:K8-V143 | messen.prisma_zylinder / prisma_volumen | zweites Wort Kathete: im Text „Seiten am rechten Winkel“ |
+| T:messen.prisma_zylinder#18 | messen.prisma_zylinder / prisma_volumen | drittes Zeichen h_D, und der Tipp nennt Option 2 fast wörtlich: Text und Tipp korrigieren |
 | T:gleichungen.formeln#2 | gleichungen.formeln / ein_schritt | schon berichtigt (BB5-03) |
 | T:gleichungen.formeln#7 | gleichungen.formeln / ein_schritt | 1/b als Umstellungsziel geht über die Karte hinaus: in den Vorrat bonus |
-| T:funktionen.gebrochen#162 | funktionen.gebrochen / parameter | zweites Wort (punktsymmetrisch, Symmetriezentrum): Satz „Die Asymptoten kreuzen sich im Symmetriezentrum“ in den Text |
-| T:groessen.indirekt#261 | groessen.indirekt / sach | Hebelgesetz (Physik): Satz zum Gleichgewicht in den Text, wie in der Wippe-Aufgabe davor |
 | R:K9B-V079 | messen.kreisberechnung / sektor | schon ersetzt (B:BB3-60 sagt Kreisausschnitt) |
 | T:messen.kreisberechnung#165 | messen.kreisberechnung / sektor | schon berichtigt (BB5-30) |
-| T:messen.kreisberechnung#189 | messen.kreisberechnung / sektor | „Kreisdiagramm“ ohne Bild: Wort streichen (die 15 % stehen im Text) |
 | T:stochastik.grundbegriffe#38 | stochastik.grundbegriffe / begriffe | Reihenfolge egal (Paare halbieren) – Stoff der Kombinatorik: in den Vorrat bonus oder sperren |
 | T:funktionen.gebrochen#60 | funktionen.gebrochen / asymptoten | verlangt f(x) = 2 zu lösen (Stoff der Etappe Achsenpunkte): verschieben |
 | T:funktionen.gebrochen#76 | funktionen.gebrochen / asymptoten | fragt die Nullstelle (Stoff der Etappe Achsenpunkte): verschieben |
 | R:K9B-V071 | messen.kreisberechnung / flaeche | überladen (Weg A und B in einem Block): Weg B kürzen |
-| T:funktionen.gebrochen#93 | funktionen.gebrochen / achsenpunkte | zweite Einheit hl: im Text „Hektoliter (1 hl = 100 l)“ oder in Litern |
 | T:gleichungen.lgs2#52 | gleichungen.lgs2 / grafisch | genaues Rechnen mit Bruch (Stoff von gleichsetzen): verschieben |
 | T:groessen.indirekt#195 | groessen.indirekt / graph | kein Graph, Aufrunden auf ganze Reihen: in die Etappe Sachaufgaben verschieben |
 | R:S3-V060 | groessen.indirekt / graph | überladen (über 100 Wörter, Zeichenauftrag): neu schreiben |

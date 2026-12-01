@@ -24,6 +24,17 @@ Feld `entfallen`, `kennnummern.json` Feld `schon_gesperrt`). Damit sind auch die
 - **BB6-24 ist die einzige Test-Aufgabe ihrer Etappe** (Einheit 65, kegel_mantel, Test 1/1): Paar 1:1 im Vorrat test – das Paket prüft, dass die Zahl
   freigegebener Test-Aufgaben je Etappe gleich bleibt; der Test am Nachbau auch.
 
+## Nach dem Live-Probelauf (02.12.): Platz-Regel
+Der erste Live-Probelauf brach ab: „BB6-58: alte Aufgabe 30544 … alter Platz doppelt belegt“. In Einheit 94 liegen auf reihenfolge 105 zwei freigegebene
+Aufgaben – 30544 (uebung, sach, Getränkedose; der Vorgänger) und 30575 (test, zylinder_oberflaeche, Becher ohne Deckel): ein Altzustand.
+**Neue Regel (nur BB6, `tools/bestand_berichtigung6_sql.py::platz_regel`):** Abbruch nur, wenn auf dem Platz der alten Aufgabe eine zweite Aufgabe mit
+gleichem Vorrat, gleicher Lernkarte, gleichem Antworttyp und gleichem Inhalt (Frage, Antworten, Lösung) liegt. Begründung: Bei Themen-Vorgängern ist der Platz
+kein Erkennungsmerkmal – erkannt wird über Einheit, Vorrat, Lernkarte, Antworttyp und Inhalt (genau ein Treffer, sonst Abbruch) und gegengeprüft über die
+Kennnummer; die App ordnet nach reihenfolge, verweist aber über die id (Versuche, Karten, Tests). Nur ein gleicher Inhalt macht die Erkennung mehrdeutig.
+Der neue Platz muss weiterhin frei sein (unverändert). BB3–BB5 bleiben unverändert. Test am Nachbau: zweite Aufgabe mit anderem Vorrat/anderer Lernkarte auf
+dem Platz des Vorgängers von BB6-58 → Probelauf, Einspielen, zweiter Lauf laufen; gleiche Aufgabe doppelt auf demselben Platz → Abbruch.
+`nachrechnen.py` ruft T3 jetzt direkt über `aufgaben_technik.t3` auf (der Gesamtlauf von aufgaben_technik bricht am Stand a4b2275a im Term-Lesen über node ab).
+
 ## Blindlösung (59 ok, 7 Grenzfälle, 0 Mängel) – was getan wurde
 1. **BB6-64/-65** Rundungsrichtung: Text geändert (siehe oben). Neue Blindlösung der drei geänderten Fassungen: `/home/claude/arbeit/blind-bb6-v2/`.
 2. **BB6-63** (Leiter): Der Text trägt die Richtung („Runde auf eine Nachkommastelle so, dass die Leiter sicher reicht.“), Soll 4,2, Fehlbild 4,1

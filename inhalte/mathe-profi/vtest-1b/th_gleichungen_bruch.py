@@ -288,24 +288,22 @@ neu(T, "scheinloesung", "sicherung", "darstellung", W(
     lambda: _aequivalent_fuer_alle_c(), pos=1),
     lp=LP, idee="aequivalent_mit_bedingung")
 # ───────── verhaeltnis ─────────
-# Test (Stufe 3), Nachbesserung Welle 1, Runde 2 (Gegenprüfung): erst Mischung aus zwei Mischungen (zu schwer), dann Teig mit „vorhandenen Zucker abziehen“ (zu nah am Rezept der Karte).
-# Jetzt: zwei richtige Ansätze mit verschiedener Bedeutung von x; man muss beide lösen und an der Bedeutung erkennen, wie schwer der fertige Teig ist.
+# Test (Stufe 3), Nachbesserung Welle 1, Runden 5 und 6 (Gegenprüfung 1307): vorher waren beide Verhältnisgleichungen vorgegeben.
+# Jetzt muss man aus einer Verhältnisänderung (zu beiden Sorten kommt etwas dazu) die Verhältnisgleichung selbst aufstellen.
+# Runde 6: anderer Zusammenhang (Murmeln statt Mehl/Zucker), damit die Aufgabe nicht mit der Übung zu Mehl : Zucker 5 : 2 → 5 : 4 verwechselt wird.
 neu(T, "verhaeltnis", "test", "transfer", L(
-    "Für einen Teig sollen Mehl und Zucker im Verhältnis 5 : 2 stehen. In der Schüssel sind schon 400 g Mehl und 100 g Zucker; es kommt nur noch Zucker dazu. "
-    "Ali setzt an: 5 : 2 = 400 : x. Bea setzt an: 5 : 2 = 400 : (100 + x). Beide rechnen richtig weiter. "
-    "Welche Zahl erhält jeder für x, und wie viel Gramm wiegen Mehl und Zucker zusammen, wenn der Teig fertig ist?",
-    "Ali: x = □; Bea: x = □; fertiger Teig: □ g", [160, 60, 560], ["400 * 2 / 5", "400 * 2 / 5 - 100", "400 + 400 * 2 / 5"],
-    [next(x for x in range(0, 2001) if 5 * x == 2 * 400), next(x for x in range(0, 2001) if 5 * (100 + x) == 2 * 400),
-     400 + next(z for z in range(1, 2001) if 5 * z == 2 * 400)],
-    "Ali: 5 · x = 2 · 400 = 800, also x = 160. Bei Ali ist x der ganze Zucker im fertigen Teig. "
-    "Bea: 5 · (100 + x) = 800, also 100 + x = 160 und x = 60. Bei Bea ist x der Zucker, der noch dazukommt. Beide Ansätze sind richtig, ihr x bedeutet aber Verschiedenes. "
-    "Im fertigen Teig sind 400 g Mehl und 160 g Zucker, zusammen 560 g. Probe: 400 : 160 = 5 : 2, denn 400 · 2 = 800 = 160 · 5.",
-    {0: [(1000, "Außen- und Innenglieder vertauscht: x = 400 · 5 : 2", "400 * 5 / 2")],
-     1: [(160, "Beas Ansatz wie Alis gelöst, die 100 in der Klammer übersehen: x = 400 · 2 : 5", "400 * 2 / 5")],
-     2: [(660, "Alis x als Zucker gelesen, der noch dazukommt: 400 + 100 + 160", "400 + 100 + 160"),
-         (460, "Beas x als ganzen Zucker gelesen: 400 + 60", "400 + 60"),
-         (500, "nur Mehl und Zucker in der Schüssel gezählt, ohne den Zucker, der dazukommt: 400 + 100", "400 + 100")]}),
-    form="zwei_wege", lp=LP, idee="zwei_ansaetze_bedeutung_von_x")
+    "In einem Glas liegen rote und blaue Murmeln im Verhältnis 3 : 1. Es kommen 20 rote und 40 blaue Murmeln dazu. Danach stehen rote und blaue Murmeln im Verhältnis 2 : 1. "
+    "Wie viele rote und wie viele blaue Murmeln lagen vorher im Glas?",
+    "rote vorher: □; blaue vorher: □", [180, 60], ["3 * (80 - 20)", "80 - 20"],
+    [next(3 * z for z in range(1, 2001) if (3 * z + 20) * 1 == 2 * (z + 40)), next(z for z in range(1, 2001) if (3 * z + 20) * 1 == 2 * (z + 40))],
+    "Vorher sind es z blaue und 3 · z rote Murmeln (Verhältnis 3 : 1). Danach sind es 3z + 20 rote und z + 40 blaue im Verhältnis 2 : 1: "
+    "(3z + 20) : (z + 40) = 2 : 1. Außenglieder mal Außenglieder = Innenglieder mal Innenglieder: 1 · (3z + 20) = 2 · (z + 40), also 3z + 20 = 2z + 80 und z = 60. "
+    "Vorher lagen 180 rote und 60 blaue Murmeln im Glas. Probe: danach 200 rote und 100 blaue, 200 : 100 = 2 : 1.",
+    {0: [(240, "die 20 roten Murmeln vergessen: 3z = 2 · (z + 40) gibt z = 80 und rot 3 · 80", "3 * 80"),
+         (200, "die roten Murmeln nach dem Dazugeben genannt: 180 + 20", "180 + 20")],
+     1: [(80, "die 20 roten Murmeln vergessen: 3z = 2 · (z + 40) gibt z = 80", "80"),
+         (100, "die blauen Murmeln nach dem Dazugeben genannt: 60 + 40", "60 + 40")]}),
+    lp=LP, idee="verhaeltnis_aus_aenderung_aufstellen")
 # Korrektur 1: Modellwahl – additiv (Alter) oder multiplikativ (Rezept)
 neu(T, "verhaeltnis", "korrektur", "einkleidung", L(
     "Mia ist 6 Jahre alt, ihr Bruder 9 Jahre. Für einen Kuchen für 6 Personen braucht man 9 Esslöffel Zucker; für jede Person rechnet man gleich viel Zucker. Im Moment stehen also bei beiden Angaben die Zahlen im Verhältnis 2 : 3. "

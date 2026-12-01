@@ -1,0 +1,6063 @@
+{
+ "stand": "2026-12-01",
+ "paket": "bestand-berichtigung-7",
+ "hinweis": "Stufe 1 – VORSCHLAG, nichts eingespielt. Kennnummern: Lese-Abfragen kennnummern_lesen/.",
+ "nicht_geaendert": {
+  "T:funktionen.ganzrational#64": "Hinweis „(auch negativ)“ ist sichtbar (Lückenfelder zeigen f.hinweis) – bleibt",
+  "T:funktionen.ganzrational#66": "Hinweis „Nullstellen aufsteigend“ ist sichtbar; die Kästchen fragen die Nullstellen – bleibt",
+  "T:messen.kreisberechnung#233": "vier ganze Kreise statt vier Viertelkreise (Ecken des Quadrats): nicht dieselbe Vorlage, nur gemeldet"
+ },
+ "nur_sperren": [
+  {
+   "kennung": "BB7-S1",
+   "art": "nur_sperren",
+   "punkt": 1,
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "uebung",
+   "grund": "Würfelnetz-Aufgabe: die Etappe „Netze von Prismen“ lehrt Würfelnetz-Regeln nicht (Entscheidung des Nutzers: nur sperren)",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 47,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_0_3": [
+        0,
+        3
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_1_3": [
+        1,
+        3
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_2_3": [
+        2,
+        3
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_3_2": [
+        3,
+        2
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_0_3"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_0_3",
+        "_1_3"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_1_3"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_1_3",
+        "_2_3"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_2_3"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_3_1",
+        "_3_2"
+       ]
+      ]
+     }
+    },
+    "alte_loesung": {
+     "index": 0
+    },
+    "soll_alt": {
+     "tipp": "Lege ein Quadrat als Boden fest und klappe die anderen in Gedanken hoch.",
+     "loesungsweg": "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": 16543,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "uebung",
+    "live_vorher_nachher": [
+     28,
+     23
+    ],
+    "mit_bb5_eingespielt": null,
+    "mindest": 6
+   }
+  },
+  {
+   "kennung": "BB7-S2",
+   "art": "nur_sperren",
+   "punkt": 1,
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "uebung",
+   "grund": "Würfelnetz-Aufgabe: die Etappe „Netze von Prismen“ lehrt Würfelnetz-Regeln nicht (Entscheidung des Nutzers: nur sperren)",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 51,
+    "alte_frage_json": {
+     "text": "Aus dem Netz wird ein Würfel gefaltet. Welche Fläche liegt der Fläche F gegenüber?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_1": [
+        0,
+        1
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_0_3": [
+        0,
+        3
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_1_3": [
+        1,
+        3
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_3_0": [
+        3,
+        0
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_3_2": [
+        3,
+        2
+       ],
+       "_4_1": [
+        4,
+        1
+       ],
+       "_4_2": [
+        4,
+        2
+       ],
+       "B": [
+        0.5,
+        1.5
+       ],
+       "A": [
+        0.5,
+        2.5
+       ],
+       "C": [
+        1.5,
+        1.5
+       ],
+       "D": [
+        2.5,
+        0.5
+       ],
+       "E": [
+        2.5,
+        1.5
+       ],
+       "F": [
+        3.5,
+        1.5
+       ]
+      },
+      "linien": [
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_0_3"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_0_3",
+        "_1_3"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_1_3"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_0",
+        "_3_0"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_3_0",
+        "_3_1"
+       ],
+       [
+        "_3_1",
+        "_3_2"
+       ],
+       [
+        "_3_1",
+        "_4_1"
+       ],
+       [
+        "_3_2",
+        "_4_2"
+       ],
+       [
+        "_4_1",
+        "_4_2"
+       ]
+      ]
+     }
+    },
+    "alte_loesung": {
+     "index": 0
+    },
+    "soll_alt": {
+     "tipp": "Benachbarte Flächen im Netz liegen nie gegenüber. Suche eine Fläche, die eine Fläche Abstand hat.",
+     "loesungsweg": "Beim Falten liegen F und C gegenüber; alle anderen Flächen grenzen an F an. Tipp: In einer Reihe aus drei Flächen liegen die beiden äußeren einander gegenüber."
+    },
+    "live": {
+     "id": 16650,
+     "einheit_id": 28,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "uebung",
+    "live_vorher_nachher": [
+     28,
+     23
+    ],
+    "mit_bb5_eingespielt": null,
+    "mindest": 6
+   }
+  },
+  {
+   "kennung": "BB7-S3",
+   "art": "nur_sperren",
+   "punkt": 1,
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "uebung",
+   "grund": "Würfelnetz-Aufgabe: die Etappe „Netze von Prismen“ lehrt Würfelnetz-Regeln nicht (Entscheidung des Nutzers: nur sperren)",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 52,
+    "alte_frage_json": {
+     "text": "Aus dem Netz wird ein Spielwürfel gefaltet. Gegenüberliegende Seiten ergeben zusammen 7. Welche Zahl gehört auf das Feld X?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_1": [
+        0,
+        1
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_1_3": [
+        1,
+        3
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_1_4": [
+        1,
+        4
+       ],
+       "_2_3": [
+        2,
+        3
+       ],
+       "_2_4": [
+        2,
+        4
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_3_2": [
+        3,
+        2
+       ],
+       "1": [
+        1.5,
+        1.5
+       ],
+       "2": [
+        0.5,
+        1.5
+       ],
+       "3": [
+        1.5,
+        0.5
+       ],
+       "X": [
+        2.5,
+        1.5
+       ],
+       "_a": [
+        1.5,
+        2.5
+       ],
+       "_b": [
+        1.5,
+        3.5
+       ]
+      },
+      "linien": [
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_1_3"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_1_3",
+        "_1_4"
+       ],
+       [
+        "_1_3",
+        "_2_3"
+       ],
+       [
+        "_1_4",
+        "_2_4"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_2_3"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_2_3",
+        "_2_4"
+       ],
+       [
+        "_3_1",
+        "_3_2"
+       ]
+      ]
+     }
+    },
+    "alte_loesung": {
+     "wert": 5
+    },
+    "soll_alt": {
+     "tipp": "Welches Feld liegt dem X im Würfel gegenüber?",
+     "loesungsweg": "Das Feld X liegt beim Falten der 2 gegenüber (links und rechts vom Mittelfeld 1). Also X = 7 − 2 = 5."
+    },
+    "live": {
+     "id": 25855,
+     "einheit_id": 28,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "uebung",
+    "live_vorher_nachher": [
+     28,
+     23
+    ],
+    "mit_bb5_eingespielt": null,
+    "mindest": 6
+   }
+  },
+  {
+   "kennung": "BB7-S4",
+   "art": "nur_sperren",
+   "punkt": 1,
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "uebung",
+   "grund": "Würfelnetz-Aufgabe: die Etappe „Netze von Prismen“ lehrt Würfelnetz-Regeln nicht (Entscheidung des Nutzers: nur sperren)",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 55,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_2_3": [
+        2,
+        3
+       ],
+       "_3_2": [
+        3,
+        2
+       ],
+       "_3_3": [
+        3,
+        3
+       ],
+       "_4_2": [
+        4,
+        2
+       ],
+       "_4_3": [
+        4,
+        3
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_2_3"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_2_3",
+        "_3_3"
+       ],
+       [
+        "_3_1",
+        "_3_2"
+       ],
+       [
+        "_3_2",
+        "_3_3"
+       ],
+       [
+        "_3_2",
+        "_4_2"
+       ],
+       [
+        "_3_3",
+        "_4_3"
+       ],
+       [
+        "_4_2",
+        "_4_3"
+       ]
+      ]
+     }
+    },
+    "alte_loesung": {
+     "index": 2
+    },
+    "soll_alt": {
+     "tipp": "Lege ein Quadrat als Boden fest und klappe die anderen in Gedanken hoch.",
+     "loesungsweg": "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": 16598,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "uebung",
+    "live_vorher_nachher": [
+     28,
+     23
+    ],
+    "mit_bb5_eingespielt": null,
+    "mindest": 6
+   }
+  },
+  {
+   "kennung": "BB7-S5",
+   "art": "nur_sperren",
+   "punkt": 1,
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "uebung",
+   "grund": "Würfelnetz-Aufgabe: die Etappe „Netze von Prismen“ lehrt Würfelnetz-Regeln nicht (Entscheidung des Nutzers: nur sperren)",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 74,
+    "alte_frage_json": {
+     "text": "Fünf Quadrate eines Würfelnetzes sind gezeichnet. An wie viele verschiedene Stellen kann man das sechste Quadrat anlegen, sodass ein Würfelnetz entsteht?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_3_0": [
+        3,
+        0
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_4_0": [
+        4,
+        0
+       ],
+       "_4_1": [
+        4,
+        1
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_0",
+        "_3_0"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_3_0",
+        "_3_1"
+       ],
+       [
+        "_3_0",
+        "_4_0"
+       ],
+       [
+        "_3_1",
+        "_4_1"
+       ],
+       [
+        "_4_0",
+        "_4_1"
+       ]
+      ]
+     }
+    },
+    "alte_loesung": {
+     "wert": 4
+    },
+    "soll_alt": {
+     "tipp": "Die Viererreihe bildet den Mantel. Oben ist schon ein Deckel. Wo fehlt noch einer?",
+     "loesungsweg": "Es passt nur unter die Viererreihe – an jede der 4 Stellen (Form „1-4-1“). Oben würde es mit dem schon vorhandenen Quadrat dieselbe Würfelfläche bedecken, an den Enden entsteht eine Fünferreihe."
+    },
+    "live": {
+     "id": 25873,
+     "einheit_id": 28,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "uebung",
+    "live_vorher_nachher": [
+     28,
+     23
+    ],
+    "mit_bb5_eingespielt": null,
+    "mindest": 6
+   }
+  },
+  {
+   "kennung": "BB7-S6",
+   "art": "nur_sperren",
+   "punkt": 1,
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "pool": "korrektur",
+   "grund": "Würfelnetz-Aufgabe: die Etappe „Netze von Prismen“ lehrt Würfelnetz-Regeln nicht (Entscheidung des Nutzers: nur sperren)",
+   "ersetzt": {
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 58,
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_1_3": [
+        1,
+        3
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_2_3": [
+        2,
+        3
+       ],
+       "_3_0": [
+        3,
+        0
+       ],
+       "_3_1": [
+        3,
+        1
+       ],
+       "_3_2": [
+        3,
+        2
+       ],
+       "_3_3": [
+        3,
+        3
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_1_3"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_1_3",
+        "_2_3"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_0",
+        "_3_0"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_1",
+        "_3_1"
+       ],
+       [
+        "_2_2",
+        "_2_3"
+       ],
+       [
+        "_2_2",
+        "_3_2"
+       ],
+       [
+        "_2_3",
+        "_3_3"
+       ],
+       [
+        "_3_0",
+        "_3_1"
+       ],
+       [
+        "_3_2",
+        "_3_3"
+       ]
+      ]
+     }
+    },
+    "alte_loesung": {
+     "index": 1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen. Probe: Falte in Gedanken – lege ein Quadrat als Boden fest und klappe die Nachbarn hoch."
+    },
+    "live": {
+     "id": 16656,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "vorrat": {
+    "vorrat": "korrektur",
+    "live_vorher_nachher": [
+     4,
+     3
+    ],
+    "mit_bb5_eingespielt": [
+     3,
+     2
+    ],
+    "mindest": 2
+   }
+  }
+ ],
+ "verschieben": [
+  {
+   "kennung": "BB7-V1",
+   "art": "verschieben",
+   "punkt": 2,
+   "thema_alt": "messen.koerper_berechnung",
+   "lernkarte_alt": "quader",
+   "einheit_alt": 52,
+   "thema_neu": "messen.volumen",
+   "lernkarte_neu": "rueckwaerts",
+   "einheit_neu": 95,
+   "pool": "uebung",
+   "stufe": 3,
+   "warum": "Höhe aus dem Volumen ist die Regel der Volumen-Etappe „Fehlende Kante und Füllhöhe“ (Höhe = Volumen : Grundfläche); das Kantenmodell (12 Kanten, je 4 gleich) kommt aus messen.koerper_berechnung/quader (Klasse 5, früher). Stufe 3 (Anwenden) bleibt: Volumen rückwärts plus Kantensumme; in rueckwaerts gibt es Stufe-3-Übungen. Vorrat uebung wie vorher.",
+   "ersetzt": {
+    "kennung": "R14-V087",
+    "datei": "inhalte/mathe-profi/rollend-14/messen.koerper_berechnung.json",
+    "alte_frage_json": {
+     "text": "Ein Quader ist 9 cm lang und 6 cm breit. Sein Volumen ist 270 cm³. Wie viele Zentimeter Draht braucht man für ein Kantenmodell dieses Quaders?"
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_quader",
+   "form": "anwenden",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 20,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur 3 Kanten gezählt"
+    },
+    {
+     "antwort": 60,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Höhe vergessen"
+    },
+    {
+     "antwort": 5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Höhe angegeben"
+    }
+   ],
+   "aufgabe": {
+    "l": "rueckwaerts",
+    "t": "rueckwaerts",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Quader ist 9 cm lang und 6 cm breit. Sein Volumen ist 270 cm³. Wie viele Zentimeter Draht braucht man für ein Kantenmodell dieses Quaders?"
+    },
+    "o": {
+     "wert": 80,
+     "einheit": "cm"
+    },
+    "c": "4 * (9 + 6 + 270 / (9 * 6))",
+    "h": "Berechne zuerst die fehlende Höhe aus dem Volumen. Danach zählst du alle 12 Kanten.",
+    "w": "Höhe: 270 : (9 · 6) = 270 : 54 = 5 cm. Von jeder Sorte gibt es 4 Kanten: 4 · (9 + 6 + 5) = 4 · 20 = 80 cm."
+   }
+  },
+  {
+   "kennung": "BB7-V2",
+   "art": "verschieben",
+   "punkt": 2,
+   "thema_alt": "messen.koerper_berechnung",
+   "lernkarte_alt": "quader",
+   "einheit_alt": 52,
+   "thema_neu": "messen.volumen",
+   "lernkarte_neu": "quader",
+   "einheit_neu": 95,
+   "pool": "uebung",
+   "stufe": 2,
+   "warum": "V = a · b · c ist die Regel der Volumen-Etappe „Volumen von Quader und Würfel“; die Kanten aus den Netz-Rechtecken ablesen ist eine Brücke (Stufe 2, darstellung) zu den Netzen. Vorrat uebung wie vorher.",
+   "ersetzt": {
+    "kennung": "K6-V185",
+    "datei": "inhalte/mathe-profi/rollend-6/messen.koerper_berechnung.json",
+    "alte_frage_json": {
+     "text": "Das Netz eines Quaders besteht aus sechs Rechtecken: zwei Rechtecke mit 6 cm mal 4 cm, zwei mit 6 cm mal 3 cm und zwei mit 4 cm mal 3 cm. Wie groß ist das Volumen des Quaders in cm³?"
+    }
+   },
+   "regel": "id.flaeche_raum.aus_dem_quader",
+   "form": "bruecke",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": 108,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Oberfläche statt des Volumens berechnet",
+     "c": "2 * (6 * 4 + 6 * 3 + 4 * 3)"
+    },
+    {
+     "antwort": 13,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Kanten addiert",
+     "c": "6 + 4 + 3"
+    },
+    {
+     "antwort": 54,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Summe der drei verschiedenen Rechtecke",
+     "c": "6 * 4 + 6 * 3 + 4 * 3"
+    }
+   ],
+   "aufgabe": {
+    "l": "quader",
+    "t": "quader",
+    "p": "uebung",
+    "s": 2,
+    "g": "darstellung",
+    "y": "zahl",
+    "f": {
+     "text": "Das Netz eines Quaders besteht aus sechs Rechtecken: zwei Rechtecke mit 6 cm mal 4 cm, zwei mit 6 cm mal 3 cm und zwei mit 4 cm mal 3 cm. Wie groß ist das Volumen des Quaders in cm³?"
+    },
+    "o": {
+     "wert": 72,
+     "einheit": "cm³"
+    },
+    "c": "6 * 4 * 3",
+    "h": "Aus den Rechtecken kannst du die drei Kantenlängen des Quaders ablesen.",
+    "w": "Die Kanten sind 6 cm, 4 cm und 3 cm lang. V = 6 · 4 · 3 = 72 cm³."
+   }
+  }
+ ],
+ "aufgaben": [
+  {
+   "kennung": "BB7-01",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "gleichungen.formeln",
+   "lernkarte": "einsetzen",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.formeln.json",
+    "index_in_datei": 155,
+    "einheit_id": null,
+    "alter_fragetext": "Ein Metallwürfel mit 2 cm Kantenlänge wiegt 62,4 g. Welche Dichte hat das Metall?",
+    "alte_frage_json": {
+     "text": "Ein Metallwürfel mit 2 cm Kantenlänge wiegt 62,4 g. Welche Dichte hat das Metall?"
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 7.8,
+     "einheit": "g/cm³"
+    },
+    "soll_alt": {
+     "tipp": "Berechne zuerst das Volumen des Würfels.",
+     "loesungsweg": "V = 2 · 2 · 2 = 8 cm³. ρ = m : V = 62,4 : 8 = 7,8 g/cm³ (z. B. Eisen)."
+    },
+    "live": {
+     "id": null,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "einsetzen"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 31.2,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch die Kantenlänge statt durch das Volumen geteilt",
+     "c": "62.4 / 2"
+    },
+    {
+     "antwort": 15.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "durch die Fläche einer Seite (2 · 2) geteilt",
+     "c": "62.4 / 4"
+    },
+    {
+     "antwort": 0.128,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Volumen durch Masse gerechnet (V : m)",
+     "c": "8 / 62.4"
+    },
+    {
+     "antwort": 499.2,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Masse mal Volumen gerechnet",
+     "c": "62.4 * 8"
+    }
+   ],
+   "aufgabe": {
+    "l": "einsetzen",
+    "t": "einsetzen",
+    "p": "uebung",
+    "s": 3,
+    "g": "rueckwaerts",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Metallwürfel mit 2 cm Kantenlänge wiegt 62,4 g. Die Dichte ist Masse geteilt durch Volumen: ρ = m : V. Welche Dichte hat das Metall?"
+    },
+    "o": {
+     "wert": 7.8,
+     "einheit": "g/cm³"
+    },
+    "c": "624/10 / 2**3",
+    "w": "V = 2 · 2 · 2 = 8 cm³. ρ = m : V = 62,4 : 8 = 7,8 g/cm³ (z. B. Eisen).",
+    "h": "Berechne zuerst das Volumen des Würfels."
+   }
+  },
+  {
+   "kennung": "BB7-02",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "groessen.indirekt",
+   "lernkarte": "sach",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f",
+    "h"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/groessen.indirekt.json",
+    "index_in_datei": 268,
+    "einheit_id": 7,
+    "alter_fragetext": "Zahnrad A hat 40 Zähne und dreht sich 30-mal pro Minute. Es greift in Zahnrad B mit 24 Zähnen. Wie oft dreht sich B pro Minute?",
+    "alte_frage_json": {
+     "text": "Zahnrad A hat 40 Zähne und dreht sich 30-mal pro Minute. Es greift in Zahnrad B mit 24 Zähnen. Wie oft dreht sich B pro Minute?"
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 50
+    },
+    "soll_alt": {
+     "tipp": "Zähnezahl · Umdrehungen ist für beide Räder gleich.",
+     "loesungsweg": "Pro Minute greifen 40 · 30 = 1 200 Zähne ineinander. B: 1 200 : 24 = 50 Umdrehungen. Das kleinere Rad dreht sich schneller."
+    },
+    "live": {
+     "id": null,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "rechnen"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "wie direkt proportional gerechnet (30 · 24 : 40)",
+     "c": "30 * 24 / 40"
+    },
+    {
+     "antwort": 1200,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Zähne pro Minute berechnet",
+     "c": "40 * 30"
+    },
+    {
+     "antwort": 46,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Zahlen addiert und abgezogen",
+     "c": "40 + 30 - 24"
+    }
+   ],
+   "aufgabe": {
+    "l": "sach",
+    "t": "rechnen",
+    "p": "uebung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Zahnrad A hat 40 Zähne und dreht sich 30-mal pro Minute. Es greift in Zahnrad B mit 24 Zähnen. Bei Zahnrädern, die ineinandergreifen, ist Zähnezahl mal Umdrehungen für beide Räder gleich. Wie oft dreht sich B pro Minute?"
+    },
+    "o": {
+     "wert": 50
+    },
+    "c": "40 * 30 / 24",
+    "w": "Pro Minute greifen 40 · 30 = 1 200 Zähne ineinander. B: 1 200 : 24 = 50 Umdrehungen. Das kleinere Rad dreht sich schneller.",
+    "h": "Rechne zuerst aus, wie viele Zähne von A in einer Minute vorbeilaufen.",
+    "g": "transfer"
+   }
+  },
+  {
+   "kennung": "BB7-03",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "groessen.indirekt",
+   "lernkarte": "sach",
+   "pool_alt": "bonus",
+   "pool_neu": "bonus",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/groessen.indirekt.json",
+    "index_in_datei": 284,
+    "einheit_id": 7,
+    "alter_fragetext": "Zahnrad A (36 Zähne) treibt Zahnrad B (24 Zähne), B treibt C (12 Zähne). A dreht sich 10-mal pro Minute. Wie oft dreht sich C pro Minute?",
+    "alte_frage_json": {
+     "text": "Zahnrad A (36 Zähne) treibt Zahnrad B (24 Zähne), B treibt C (12 Zähne). A dreht sich 10-mal pro Minute. Wie oft dreht sich C pro Minute?"
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 30,
+     "einheit": "Umdrehungen"
+    },
+    "soll_alt": {
+     "tipp": "Wie viele Zähne laufen pro Minute an jedem Rad vorbei?",
+     "loesungsweg": "Pro Minute greifen bei A 360 Zähne ein, also auch bei B und C. C: 360 : 12 = 30 Umdrehungen. Das mittlere Rad ändert daran nichts."
+    },
+    "live": {
+     "id": null,
+     "stufe": 3,
+     "pool": "bonus",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "rechnen"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 15,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur bis Rad B gerechnet",
+     "c": "36 * 10 / 24"
+    },
+    {
+     "antwort": 360,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur die Zähne pro Minute berechnet",
+     "c": "36 * 10"
+    },
+    {
+     "antwort": 10,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "gedacht, alle Räder drehen gleich schnell",
+     "c": "10"
+    }
+   ],
+   "aufgabe": {
+    "l": "sach",
+    "t": "rechnen",
+    "p": "bonus",
+    "s": 3,
+    "g": "knobel",
+    "y": "zahl",
+    "f": {
+     "text": "Zahnrad A (36 Zähne) treibt Zahnrad B (24 Zähne), B treibt C (12 Zähne). Bei Zahnrädern, die ineinandergreifen, ist Zähnezahl mal Umdrehungen für beide Räder gleich. A dreht sich 10-mal pro Minute. Wie oft dreht sich C pro Minute?"
+    },
+    "o": {
+     "wert": 30,
+     "einheit": "Umdrehungen"
+    },
+    "c": "36 * 10 / 12",
+    "w": "Pro Minute greifen bei A 360 Zähne ein, also auch bei B und C. C: 360 : 12 = 30 Umdrehungen. Das mittlere Rad ändert daran nichts.",
+    "h": "Wie viele Zähne laufen pro Minute an jedem Rad vorbei?"
+   }
+  },
+  {
+   "kennung": "BB7-04",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "groessen.indirekt",
+   "lernkarte": "sach",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f",
+    "h"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/groessen.indirekt.json",
+    "index_in_datei": 261,
+    "einheit_id": 7,
+    "alter_fragetext": "Kind A (35 kg) sitzt auf einer Wippe 1,6 m vom Drehpunkt entfernt. Kind B sitzt auf der anderen Seite 1,4 m vom Drehpunkt. Wie schwer muss B sein, damit die Wippe im Gleichgewicht ist?",
+    "alte_frage_json": {
+     "text": "Kind A (35 kg) sitzt auf einer Wippe 1,6 m vom Drehpunkt entfernt. Kind B sitzt auf der anderen Seite 1,4 m vom Drehpunkt. Wie schwer muss B sein, damit die Wippe im Gleichgewicht ist?"
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 40,
+     "einheit": "kg"
+    },
+    "soll_alt": {
+     "tipp": "Das Produkt aus Gewicht und Abstand ist auf beiden Seiten gleich.",
+     "loesungsweg": "Gewicht · Abstand gleich: 35 · 1,6 = 56. B: 56 : 1,4 = 40 kg."
+    },
+    "live": {
+     "id": null,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "rechnen"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 30.625,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "wie direkt proportional gerechnet (35 · 1,4 : 1,6)",
+     "c": "35 * 1.4 / 1.6"
+    },
+    {
+     "antwort": 56,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur Gewicht mal Abstand von A berechnet",
+     "c": "35 * 1.6"
+    },
+    {
+     "antwort": 35,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "gleich schwer wie A angenommen",
+     "c": "35"
+    }
+   ],
+   "aufgabe": {
+    "l": "sach",
+    "t": "rechnen",
+    "p": "uebung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Kind A (35 kg) sitzt auf einer Wippe 1,6 m vom Drehpunkt entfernt. Kind B sitzt auf der anderen Seite 1,4 m vom Drehpunkt. Die Wippe ist im Gleichgewicht, wenn Gewicht mal Abstand auf beiden Seiten gleich ist. Wie schwer muss B sein?"
+    },
+    "o": {
+     "wert": 40,
+     "einheit": "kg"
+    },
+    "c": "35 * 1.6 / 1.4",
+    "w": "Gewicht · Abstand gleich: 35 · 1,6 = 56. B: 56 : 1,4 = 40 kg.",
+    "h": "Rechne zuerst Gewicht mal Abstand für Kind A aus.",
+    "g": "transfer"
+   }
+  },
+  {
+   "kennung": "BB7-05",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 3,
+   "antwortform": "auswahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.formeln.json",
+    "index_in_datei": 5,
+    "einheit_id": null,
+    "alter_fragetext": "An einem Widerstand R = 3 Ω liegt U = 9 V. Jemand rechnet I = R : U = 0,33 A. Welche Probe zeigt den Fehler?",
+    "alte_frage_json": {
+     "text": "An einem Widerstand R = 3 Ω liegt U = 9 V. Jemand rechnet I = R : U = 0,33 A. Welche Probe zeigt den Fehler?"
+    },
+    "alt_hash": null,
+    "alte_antworten": [
+     "Die Einheit A stimmt nicht",
+     "3 · 0,33 ergibt etwa 1, nicht 9",
+     "9 : 3 = 3 ist größer, also passt es",
+     "0,33 A ist zu klein für eine Stromstärke"
+    ],
+    "alte_loesung": {
+     "index": 1
+    },
+    "soll_alt": {
+     "tipp": "Setze das Ergebnis in die ursprüngliche Formel ein.",
+     "loesungsweg": "Aus U = R · I: Probe 3 · 0,33 ≈ 1 ≠ 9. Richtig: I = U : R = 3 A."
+    },
+    "live": {
+     "id": null,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "ein_schritt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": "Die Einheit A stimmt nicht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Einheit statt Probe",
+     "index": 0
+    },
+    {
+     "antwort": "9 : 3 = 3 ist größer, also passt es",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Größenvergleich statt Probe („also passt es“)",
+     "index": 2
+    },
+    {
+     "antwort": "0,33 A ist zu klein für eine Stromstärke",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Bauchgefühl statt Probe",
+     "index": 3
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "An einem Widerstand R = 3 Ω liegt U = 9 V. Es gilt U = R · I. Jemand rechnet I = R : U = 0,33 A. Welche Probe zeigt den Fehler?"
+    },
+    "a": [
+     "Die Einheit A stimmt nicht",
+     "3 · 0,33 ergibt etwa 1, nicht 9",
+     "9 : 3 = 3 ist größer, also passt es",
+     "0,33 A ist zu klein für eine Stromstärke"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Aus U = R · I: Probe 3 · 0,33 ≈ 1 ≠ 9. Richtig: I = U : R = 3 A.",
+    "h": "Setze das Ergebnis in die ursprüngliche Formel ein.",
+    "g": "fehler"
+   }
+  },
+  {
+   "kennung": "BB7-06",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "pool_alt": "korrektur",
+   "pool_neu": "korrektur",
+   "stufe": 2,
+   "antwortform": "auswahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.formeln.json",
+    "index_in_datei": 15,
+    "einheit_id": null,
+    "alter_fragetext": "An einem Widerstand R = 6 Ω liegt U = 24 V. Jemand rechnet I = R : U = 0,25 A. Welche Probe zeigt den Fehler?",
+    "alte_frage_json": {
+     "text": "An einem Widerstand R = 6 Ω liegt U = 24 V. Jemand rechnet I = R : U = 0,25 A. Welche Probe zeigt den Fehler?"
+    },
+    "alt_hash": null,
+    "alte_antworten": [
+     "6 · 0,25 ergibt etwa 1,5, nicht 24",
+     "24 : 6 = 4 ist größer, also passt es",
+     "Die Einheit A stimmt nicht",
+     "0,25 A ist zu klein für eine Stromstärke"
+    ],
+    "alte_loesung": {
+     "index": 0
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Aus U = R · I: Probe 6 · 0,25 ≈ 1,5 ≠ 24. Richtig: I = U : R = 4 A."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "ein_schritt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": "24 : 6 = 4 ist größer, also passt es",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Größenvergleich statt Probe („also passt es“)",
+     "index": 1
+    },
+    {
+     "antwort": "Die Einheit A stimmt nicht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Einheit statt Probe",
+     "index": 2
+    },
+    {
+     "antwort": "0,25 A ist zu klein für eine Stromstärke",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Bauchgefühl statt Probe",
+     "index": 3
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "An einem Widerstand R = 6 Ω liegt U = 24 V. Es gilt U = R · I. Jemand rechnet I = R : U = 0,25 A. Welche Probe zeigt den Fehler?"
+    },
+    "a": [
+     "6 · 0,25 ergibt etwa 1,5, nicht 24",
+     "24 : 6 = 4 ist größer, also passt es",
+     "Die Einheit A stimmt nicht",
+     "0,25 A ist zu klein für eine Stromstärke"
+    ],
+    "o": {
+     "index": 0
+    },
+    "w": "Aus U = R · I: Probe 6 · 0,25 ≈ 1,5 ≠ 24. Richtig: I = U : R = 4 A."
+   }
+  },
+  {
+   "kennung": "BB7-07",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 3,
+   "antwortform": "auswahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.formeln.json",
+    "index_in_datei": 27,
+    "einheit_id": null,
+    "alter_fragetext": "An einem Widerstand R = 10 Ω liegt die Spannung U = 200 V. Jemand rechnet I = R : U = 0,05 A. Welche Probe zeigt den Fehler?",
+    "alte_frage_json": {
+     "text": "An einem Widerstand R = 10 Ω liegt die Spannung U = 200 V. Jemand rechnet I = R : U = 0,05 A. Welche Probe zeigt den Fehler?"
+    },
+    "alt_hash": null,
+    "alte_antworten": [
+     "Die Einheit A stimmt nicht",
+     "200 : 10 = 20 ist größer, also passt es",
+     "0,05 A ist zu klein für eine Stromstärke",
+     "R · I = 10 · 0,05 = 0,5, nicht 200"
+    ],
+    "alte_loesung": {
+     "index": 3
+    },
+    "soll_alt": {
+     "tipp": "Setze das Ergebnis in die ursprüngliche Formel ein.",
+     "loesungsweg": "Aus U = R · I: Probe 10 · 0,05 = 0,5 ≠ 200. Die Formel wurde falsch umgestellt. Richtig: I = U : R = 200 : 10 = 20 A."
+    },
+    "live": {
+     "id": null,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "ein_schritt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": "Die Einheit A stimmt nicht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Einheit statt Probe",
+     "index": 0
+    },
+    {
+     "antwort": "200 : 10 = 20 ist größer, also passt es",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Größenvergleich statt Probe („also passt es“)",
+     "index": 1
+    },
+    {
+     "antwort": "0,05 A ist zu klein für eine Stromstärke",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Bauchgefühl statt Probe",
+     "index": 2
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "uebung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "An einem Widerstand R = 10 Ω liegt die Spannung U = 200 V. Es gilt U = R · I. Jemand rechnet I = R : U = 0,05 A. Welche Probe zeigt den Fehler?"
+    },
+    "a": [
+     "Die Einheit A stimmt nicht",
+     "200 : 10 = 20 ist größer, also passt es",
+     "0,05 A ist zu klein für eine Stromstärke",
+     "R · I = 10 · 0,05 = 0,5, nicht 200"
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "Aus U = R · I: Probe 10 · 0,05 = 0,5 ≠ 200. Die Formel wurde falsch umgestellt. Richtig: I = U : R = 200 : 10 = 20 A.",
+    "h": "Setze das Ergebnis in die ursprüngliche Formel ein.",
+    "g": "fehler"
+   }
+  },
+  {
+   "kennung": "BB7-08",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "gleichungen.formeln",
+   "lernkarte": "ein_schritt",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "stufe": 2,
+   "antwortform": "auswahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.formeln.json",
+    "index_in_datei": 23,
+    "einheit_id": null,
+    "alter_fragetext": "Ein Stoff hat ρ = 2,5 g/cm³, ein Stück wiegt m = 10 g. Jemand rechnet V = ρ : m = 0,25 cm³. Welche Probe zeigt den Fehler?",
+    "alte_frage_json": {
+     "text": "Ein Stoff hat ρ = 2,5 g/cm³, ein Stück wiegt m = 10 g. Jemand rechnet V = ρ : m = 0,25 cm³. Welche Probe zeigt den Fehler?"
+    },
+    "alt_hash": null,
+    "alte_antworten": [
+     "0,25 ist kleiner als 1",
+     "2,5 · 0,25 = 0,625, nicht 10",
+     "Die Einheit g stimmt nicht",
+     "10 : 2,5 = 4, also passt es"
+    ],
+    "alte_loesung": {
+     "index": 1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Aus ρ = m : V folgt m = ρ · V. Probe: 2,5 · 0,25 = 0,625 ≠ 10. Richtig: V = m : ρ = 4 cm³."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "ein_schritt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": "0,25 ist kleiner als 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Bauchgefühl statt Probe",
+     "index": 0
+    },
+    {
+     "antwort": "Die Einheit g stimmt nicht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Einheit statt Probe",
+     "index": 2
+    },
+    {
+     "antwort": "10 : 2,5 = 4, also passt es",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Größenvergleich statt Probe („also passt es“)",
+     "index": 3
+    }
+   ],
+   "aufgabe": {
+    "l": "ein_schritt",
+    "t": "ein_schritt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Stoff hat ρ = 2,5 g/cm³, ein Stück wiegt m = 10 g. Es gilt ρ = m : V. Jemand rechnet V = ρ : m = 0,25 cm³. Welche Probe zeigt den Fehler?"
+    },
+    "a": [
+     "0,25 ist kleiner als 1",
+     "2,5 · 0,25 = 0,625, nicht 10",
+     "Die Einheit g stimmt nicht",
+     "10 : 2,5 = 4, also passt es"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Aus ρ = m : V folgt m = ρ · V. Probe: 2,5 · 0,25 = 0,625 ≠ 10. Richtig: V = m : ρ = 4 cm³."
+   }
+  },
+  {
+   "kennung": "BB7-09",
+   "art": "berichtigt",
+   "punkt": 3,
+   "thema": "messen.prisma_zylinder",
+   "lernkarte": "prisma_volumen",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 1,
+   "antwortform": "auswahl",
+   "geaendert": [
+    "f",
+    "h"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.prisma_zylinder.json",
+    "index_in_datei": 18,
+    "einheit_id": 94,
+    "alter_fragetext": "Welche Formel gilt für das Volumen eines geraden Prismas mit dreieckiger Grundfläche (g, h_D) und Körperhöhe h?",
+    "alte_frage_json": {
+     "text": "Welche Formel gilt für das Volumen eines geraden Prismas mit dreieckiger Grundfläche (g, h_D) und Körperhöhe h?"
+    },
+    "alt_hash": null,
+    "alte_antworten": [
+     "V = g · h",
+     "V = g · h_D : 2 · h",
+     "V = g · h_D · h",
+     "V = (g + h_D) · h"
+    ],
+    "alte_loesung": {
+     "index": 1
+    },
+    "soll_alt": {
+     "tipp": "Erst die Dreiecksfläche, dann mal Körperhöhe.",
+     "loesungsweg": "Grundfläche (Dreieck g · h_D : 2) mal Körperhöhe."
+    },
+    "live": {
+     "id": null,
+     "stufe": 1,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "prisma_volumen"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": "V = g · h",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Grundseite statt Grundfläche genommen",
+     "index": 0
+    },
+    {
+     "antwort": "V = g · h_D · h",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beim Dreieck das „: 2“ vergessen",
+     "index": 2
+    },
+    {
+     "antwort": "V = (g + h_D) · h",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Längen addiert statt multipliziert",
+     "index": 3
+    }
+   ],
+   "aufgabe": {
+    "l": "prisma_volumen",
+    "t": "prisma_volumen",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein gerades Prisma hat als Grundfläche ein Dreieck mit der Grundseite g und der Höhe h_D (D wie Dreieck). Die Körperhöhe des Prismas ist h. Welche Formel gilt für das Volumen?"
+    },
+    "a": [
+     "V = g · h",
+     "V = g · h_D : 2 · h",
+     "V = g · h_D · h",
+     "V = (g + h_D) · h"
+    ],
+    "o": {
+     "index": 1
+    },
+    "w": "Grundfläche (Dreieck g · h_D : 2) mal Körperhöhe.",
+    "h": "Das Volumen eines Prismas ist Grundfläche mal Körperhöhe."
+   }
+  },
+  {
+   "kennung": "BB7-10",
+   "art": "berichtigt",
+   "punkt": 4,
+   "thema": "funktionen.quadratisch",
+   "lernkarte": "scheitel",
+   "pool_alt": "korrektur",
+   "pool_neu": "korrektur",
+   "stufe": 2,
+   "antwortform": "luecken",
+   "geaendert": [
+    "c",
+    "f",
+    "o",
+    "w"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/funktionen.quadratisch.json",
+    "index_in_datei": 19,
+    "einheit_id": 19,
+    "alter_fragetext": "Normalparabel, Scheitel S(−4 | −1), nach oben geöffnet. Gib die Gleichung in Scheitelform an.",
+    "alte_frage_json": {
+     "text": "Normalparabel, Scheitel S(−4 | −1), nach oben geöffnet. Gib die Gleichung in Scheitelform an.",
+     "schablone": "□(x − □)² + □",
+     "hinweis": "Tippe den Term ein, z. B. −2(x + 3)² + 1."
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "werte": [
+      1,
+      -4,
+      -1
+     ]
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "a = 1 (nach oben), d = −4, e = −1: y = (x + 4)² − 1."
+    },
+    "live": {
+     "id": 13228,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "luecken",
+     "teilfaehigkeit": "scheitel"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": -4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die x-Koordinate des Scheitels ohne Vorzeichenwechsel eingesetzt",
+     "luecke": 2
+    },
+    {
+     "antwort": 1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Vorzeichen der y-Koordinate vertauscht",
+     "luecke": 3
+    },
+    {
+     "antwort": -1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "a negativ genommen (wäre nach unten geöffnet)",
+     "luecke": 1
+    }
+   ],
+   "aufgabe": {
+    "l": "scheitel",
+    "t": "scheitel",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Normalparabel, Scheitel S(−4 | −1), nach oben geöffnet. Gib die Gleichung in Scheitelform an.",
+     "schablone": "□(x + □)² + □",
+     "hinweis": "In ein Kästchen darf auch eine negative Zahl."
+    },
+    "o": {
+     "werte": [
+      1,
+      4,
+      -1
+     ]
+    },
+    "w": "a = 1 (Normalparabel, nach oben geöffnet). Scheitel S(−4 | −1): y = (x + 4)² − 1. In die Kästchen: 1, 4 und −1.",
+    "c": [
+     "1",
+     "4",
+     "-1"
+    ]
+   }
+  },
+  {
+   "kennung": "BB7-11",
+   "art": "berichtigt",
+   "punkt": 5,
+   "thema": "sonder.graphentheorie",
+   "lernkarte": "verstehen",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 3,
+   "antwortform": "auswahl",
+   "geaendert": [
+    "(nur live: Altfassung)"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/sonder.graphentheorie.json",
+    "index_in_datei": 163,
+    "einheit_id": 86,
+    "alter_fragetext": null,
+    "alte_frage_json": null,
+    "alt_hash": {
+     "md5_fragetext": "16dfbaf9062ce47f98747caae92723e9",
+     "quelle": "git show 2434d843^:inhalte/themen/sonder.graphentheorie.json, aufgaben[163].f.text",
+     "nur_feld_f_anders": true
+    },
+    "alte_antworten": [
+     "Falsch: Es gibt dann gar keinen Eulerweg.",
+     "Richtig.",
+     "Falsch: Mit genau zwei ungeraden Knoten gibt es einen Eulerweg, aber keinen Eulerkreis.",
+     "Falsch: Man braucht dafür genau vier ungerade Knoten."
+    ],
+    "alte_loesung": {
+     "index": 2
+    },
+    "soll_alt": {
+     "tipp": "Wie war die Regel für Eulerkreis und Eulerweg?",
+     "loesungsweg": "Eulerkreis: alle Grade gerade. Zwei ungerade Knoten: nur ein Eulerweg von einem zum anderen."
+    },
+    "live": {
+     "id": 30971,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "verstehen"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": "Falsch: Es gibt dann gar keinen Eulerweg.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Eulerweg und Eulerkreis verwechselt",
+     "index": 0
+    },
+    {
+     "antwort": "Richtig.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Regel für den Eulerkreis nicht beachtet",
+     "index": 1
+    },
+    {
+     "antwort": "Falsch: Man braucht dafür genau vier ungerade Knoten.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "erfundene Bedingung",
+     "index": 3
+    }
+   ],
+   "aufgabe": {
+    "l": "verstehen",
+    "t": "verstehen",
+    "p": "uebung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Kim sagt: „Mein Graph ist zusammenhängend und hat genau zwei Knoten mit ungeradem Grad, also gibt es einen Eulerkreis.“ Stimmt das?"
+    },
+    "a": [
+     "Falsch: Es gibt dann gar keinen Eulerweg.",
+     "Richtig.",
+     "Falsch: Mit genau zwei ungeraden Knoten gibt es einen Eulerweg, aber keinen Eulerkreis.",
+     "Falsch: Man braucht dafür genau vier ungerade Knoten."
+    ],
+    "o": {
+     "index": 2
+    },
+    "w": "Eulerkreis: alle Grade gerade. Zwei ungerade Knoten: nur ein Eulerweg von einem zum anderen.",
+    "h": "Wie war die Regel für Eulerkreis und Eulerweg?",
+    "g": "fehler"
+   }
+  },
+  {
+   "kennung": "BB7-12",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 201,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 14 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 14 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        14,
+        0
+       ],
+       "B": [
+        0,
+        14
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 14 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 14
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 55.9,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": "Viertelkreis minus Dreieck. Im Bild ist das Dreieck markiert; gesucht ist das Stück zwischen Sehne und Bogen.",
+     "loesungsweg": "Viertelkreis π · 14² : 4, Dreieck 14 · 14 : 2 = 98. A ≈ 55,9 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 153.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 14 ** 2 / 4)"
+    },
+    {
+     "antwort": 98.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "14 * 14 / 2"
+    },
+    {
+     "antwort": 517.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 14 ** 2 - 14 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "uebung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 14 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        14,
+        0
+       ],
+       "B": [
+        0,
+        14
+       ],
+       "_1": [
+        13.947,
+        1.22
+       ],
+       "_2": [
+        13.787,
+        2.431
+       ],
+       "_3": [
+        13.523,
+        3.623
+       ],
+       "_4": [
+        13.156,
+        4.788
+       ],
+       "_5": [
+        12.688,
+        5.917
+       ],
+       "_6": [
+        12.124,
+        7.0
+       ],
+       "_7": [
+        11.468,
+        8.03
+       ],
+       "_8": [
+        10.725,
+        8.999
+       ],
+       "_9": [
+        9.899,
+        9.899
+       ],
+       "_10": [
+        8.999,
+        10.725
+       ],
+       "_11": [
+        8.03,
+        11.468
+       ],
+       "_12": [
+        7.0,
+        12.124
+       ],
+       "_13": [
+        5.917,
+        12.688
+       ],
+       "_14": [
+        4.788,
+        13.156
+       ],
+       "_15": [
+        3.623,
+        13.523
+       ],
+       "_16": [
+        2.431,
+        13.787
+       ],
+       "_17": [
+        1.22,
+        13.947
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 14 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 55.9,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 14 ** 2 / 4 - 14 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 14² : 4, Dreieck 14 · 14 : 2 = 98. A ≈ 55,9 cm².",
+    "h": "Viertelkreis minus Dreieck. Im Bild ist das Dreieck markiert; gesucht ist das Stück zwischen Sehne und Bogen.",
+    "g": "mehrschritt"
+   }
+  },
+  {
+   "kennung": "BB7-13",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 208,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 11 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 11 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        11,
+        0
+       ],
+       "B": [
+        0,
+        11
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 11 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 11
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 34.5,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": "Viertelkreis minus Dreieck. Im Bild ist das Dreieck markiert; gesucht ist das Stück zwischen Sehne und Bogen.",
+     "loesungsweg": "Viertelkreis π · 11² : 4, Dreieck 11 · 11 : 2 = 60,5. A ≈ 34,5 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "uebung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 95.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 11 ** 2 / 4)"
+    },
+    {
+     "antwort": 60.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "11 * 11 / 2"
+    },
+    {
+     "antwort": 319.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 11 ** 2 - 11 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "uebung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 11 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        11,
+        0
+       ],
+       "B": [
+        0,
+        11
+       ],
+       "_1": [
+        10.958,
+        0.959
+       ],
+       "_2": [
+        10.833,
+        1.91
+       ],
+       "_3": [
+        10.625,
+        2.847
+       ],
+       "_4": [
+        10.337,
+        3.762
+       ],
+       "_5": [
+        9.969,
+        4.649
+       ],
+       "_6": [
+        9.526,
+        5.5
+       ],
+       "_7": [
+        9.011,
+        6.309
+       ],
+       "_8": [
+        8.426,
+        7.071
+       ],
+       "_9": [
+        7.778,
+        7.778
+       ],
+       "_10": [
+        7.071,
+        8.426
+       ],
+       "_11": [
+        6.309,
+        9.011
+       ],
+       "_12": [
+        5.5,
+        9.526
+       ],
+       "_13": [
+        4.649,
+        9.969
+       ],
+       "_14": [
+        3.762,
+        10.337
+       ],
+       "_15": [
+        2.847,
+        10.625
+       ],
+       "_16": [
+        1.91,
+        10.833
+       ],
+       "_17": [
+        0.959,
+        10.958
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 11 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 34.5,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 11 ** 2 / 4 - 11 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 11² : 4, Dreieck 11 · 11 : 2 = 60,5. A ≈ 34,5 cm².",
+    "h": "Viertelkreis minus Dreieck. Im Bild ist das Dreieck markiert; gesucht ist das Stück zwischen Sehne und Bogen.",
+    "g": "mehrschritt"
+   }
+  },
+  {
+   "kennung": "BB7-14",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "test",
+   "pool_neu": "test",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 214,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 8 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 8 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        8,
+        0
+       ],
+       "B": [
+        0,
+        8
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 8 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 8
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 18.3,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 8² : 4, Dreieck 8 · 8 : 2 = 32. A ≈ 18,3 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "test",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 50.3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 8 ** 2 / 4)"
+    },
+    {
+     "antwort": 32.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "8 * 8 / 2"
+    },
+    {
+     "antwort": 169.1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 8 ** 2 - 8 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "test",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 8 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        8,
+        0
+       ],
+       "B": [
+        0,
+        8
+       ],
+       "_1": [
+        7.97,
+        0.697
+       ],
+       "_2": [
+        7.878,
+        1.389
+       ],
+       "_3": [
+        7.727,
+        2.071
+       ],
+       "_4": [
+        7.518,
+        2.736
+       ],
+       "_5": [
+        7.25,
+        3.381
+       ],
+       "_6": [
+        6.928,
+        4.0
+       ],
+       "_7": [
+        6.553,
+        4.589
+       ],
+       "_8": [
+        6.128,
+        5.142
+       ],
+       "_9": [
+        5.657,
+        5.657
+       ],
+       "_10": [
+        5.142,
+        6.128
+       ],
+       "_11": [
+        4.589,
+        6.553
+       ],
+       "_12": [
+        4.0,
+        6.928
+       ],
+       "_13": [
+        3.381,
+        7.25
+       ],
+       "_14": [
+        2.736,
+        7.518
+       ],
+       "_15": [
+        2.071,
+        7.727
+       ],
+       "_16": [
+        1.389,
+        7.878
+       ],
+       "_17": [
+        0.697,
+        7.97
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 8 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 18.3,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 8 ** 2 / 4 - 8 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 8² : 4, Dreieck 8 · 8 : 2 = 32. A ≈ 18,3 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-15",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "korrektur",
+   "pool_neu": "korrektur",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 215,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 3 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 3 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        3,
+        0
+       ],
+       "B": [
+        0,
+        3
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 3 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 3
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 2.6,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 3² : 4, Dreieck 3 · 3 : 2 = 4,5. A ≈ 2,6 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 7.1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 3 ** 2 / 4)"
+    },
+    {
+     "antwort": 4.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "3 * 3 / 2"
+    },
+    {
+     "antwort": 23.8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 3 ** 2 - 3 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 3 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        3,
+        0
+       ],
+       "B": [
+        0,
+        3
+       ],
+       "_1": [
+        2.989,
+        0.261
+       ],
+       "_2": [
+        2.954,
+        0.521
+       ],
+       "_3": [
+        2.898,
+        0.776
+       ],
+       "_4": [
+        2.819,
+        1.026
+       ],
+       "_5": [
+        2.719,
+        1.268
+       ],
+       "_6": [
+        2.598,
+        1.5
+       ],
+       "_7": [
+        2.457,
+        1.721
+       ],
+       "_8": [
+        2.298,
+        1.928
+       ],
+       "_9": [
+        2.121,
+        2.121
+       ],
+       "_10": [
+        1.928,
+        2.298
+       ],
+       "_11": [
+        1.721,
+        2.457
+       ],
+       "_12": [
+        1.5,
+        2.598
+       ],
+       "_13": [
+        1.268,
+        2.719
+       ],
+       "_14": [
+        1.026,
+        2.819
+       ],
+       "_15": [
+        0.776,
+        2.898
+       ],
+       "_16": [
+        0.521,
+        2.954
+       ],
+       "_17": [
+        0.261,
+        2.989
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 3 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 2.6,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 3 ** 2 / 4 - 3 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 3² : 4, Dreieck 3 · 3 : 2 = 4,5. A ≈ 2,6 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-16",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "korrektur",
+   "pool_neu": "korrektur",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 216,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 15 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 15 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        15,
+        0
+       ],
+       "B": [
+        0,
+        15
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 15 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 15
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 64.2,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 15² : 4, Dreieck 15 · 15 : 2 = 112,5. A ≈ 64,2 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 176.7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 15 ** 2 / 4)"
+    },
+    {
+     "antwort": 112.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "15 * 15 / 2"
+    },
+    {
+     "antwort": 594.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 15 ** 2 - 15 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 15 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        15,
+        0
+       ],
+       "B": [
+        0,
+        15
+       ],
+       "_1": [
+        14.943,
+        1.307
+       ],
+       "_2": [
+        14.772,
+        2.605
+       ],
+       "_3": [
+        14.489,
+        3.882
+       ],
+       "_4": [
+        14.095,
+        5.13
+       ],
+       "_5": [
+        13.595,
+        6.339
+       ],
+       "_6": [
+        12.99,
+        7.5
+       ],
+       "_7": [
+        12.287,
+        8.604
+       ],
+       "_8": [
+        11.491,
+        9.642
+       ],
+       "_9": [
+        10.607,
+        10.607
+       ],
+       "_10": [
+        9.642,
+        11.491
+       ],
+       "_11": [
+        8.604,
+        12.287
+       ],
+       "_12": [
+        7.5,
+        12.99
+       ],
+       "_13": [
+        6.339,
+        13.595
+       ],
+       "_14": [
+        5.13,
+        14.095
+       ],
+       "_15": [
+        3.882,
+        14.489
+       ],
+       "_16": [
+        2.605,
+        14.772
+       ],
+       "_17": [
+        1.307,
+        14.943
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 15 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 64.2,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 15 ** 2 / 4 - 15 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 15² : 4, Dreieck 15 · 15 : 2 = 112,5. A ≈ 64,2 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-17",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "korrektur",
+   "pool_neu": "korrektur",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 217,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 13 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 13 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        13,
+        0
+       ],
+       "B": [
+        0,
+        13
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 13 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 13
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 48.2,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 13² : 4, Dreieck 13 · 13 : 2 = 84,5. A ≈ 48,2 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "korrektur",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 132.7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 13 ** 2 / 4)"
+    },
+    {
+     "antwort": 84.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "13 * 13 / 2"
+    },
+    {
+     "antwort": 446.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 13 ** 2 - 13 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 13 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        13,
+        0
+       ],
+       "B": [
+        0,
+        13
+       ],
+       "_1": [
+        12.951,
+        1.133
+       ],
+       "_2": [
+        12.803,
+        2.257
+       ],
+       "_3": [
+        12.557,
+        3.365
+       ],
+       "_4": [
+        12.216,
+        4.446
+       ],
+       "_5": [
+        11.782,
+        5.494
+       ],
+       "_6": [
+        11.258,
+        6.5
+       ],
+       "_7": [
+        10.649,
+        7.456
+       ],
+       "_8": [
+        9.959,
+        8.356
+       ],
+       "_9": [
+        9.192,
+        9.192
+       ],
+       "_10": [
+        8.356,
+        9.959
+       ],
+       "_11": [
+        7.456,
+        10.649
+       ],
+       "_12": [
+        6.5,
+        11.258
+       ],
+       "_13": [
+        5.494,
+        11.782
+       ],
+       "_14": [
+        4.446,
+        12.216
+       ],
+       "_15": [
+        3.365,
+        12.557
+       ],
+       "_16": [
+        2.257,
+        12.803
+       ],
+       "_17": [
+        1.133,
+        12.951
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 13 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 48.2,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 13 ** 2 / 4 - 13 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 13² : 4, Dreieck 13 · 13 : 2 = 84,5. A ≈ 48,2 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-18",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 219,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 7 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 7 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        7,
+        0
+       ],
+       "B": [
+        0,
+        7
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 7 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 7
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 14,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 7² : 4, Dreieck 7 · 7 : 2 = 24,5. A ≈ 14,0 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 38.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 7 ** 2 / 4)"
+    },
+    {
+     "antwort": 24.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "7 * 7 / 2"
+    },
+    {
+     "antwort": 129.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 7 ** 2 - 7 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 7 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        7,
+        0
+       ],
+       "B": [
+        0,
+        7
+       ],
+       "_1": [
+        6.973,
+        0.61
+       ],
+       "_2": [
+        6.894,
+        1.216
+       ],
+       "_3": [
+        6.761,
+        1.812
+       ],
+       "_4": [
+        6.578,
+        2.394
+       ],
+       "_5": [
+        6.344,
+        2.958
+       ],
+       "_6": [
+        6.062,
+        3.5
+       ],
+       "_7": [
+        5.734,
+        4.015
+       ],
+       "_8": [
+        5.362,
+        4.5
+       ],
+       "_9": [
+        4.95,
+        4.95
+       ],
+       "_10": [
+        4.5,
+        5.362
+       ],
+       "_11": [
+        4.015,
+        5.734
+       ],
+       "_12": [
+        3.5,
+        6.062
+       ],
+       "_13": [
+        2.958,
+        6.344
+       ],
+       "_14": [
+        2.394,
+        6.578
+       ],
+       "_15": [
+        1.812,
+        6.761
+       ],
+       "_16": [
+        1.216,
+        6.894
+       ],
+       "_17": [
+        0.61,
+        6.973
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 7 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 14,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 7 ** 2 / 4 - 7 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 7² : 4, Dreieck 7 · 7 : 2 = 24,5. A ≈ 14,0 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-19",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 220,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 9 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 9 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        9,
+        0
+       ],
+       "B": [
+        0,
+        9
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 9 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 9
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 23.1,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 9² : 4, Dreieck 9 · 9 : 2 = 40,5. A ≈ 23,1 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 63.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 9 ** 2 / 4)"
+    },
+    {
+     "antwort": 40.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "9 * 9 / 2"
+    },
+    {
+     "antwort": 214.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 9 ** 2 - 9 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 9 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        9,
+        0
+       ],
+       "B": [
+        0,
+        9
+       ],
+       "_1": [
+        8.966,
+        0.784
+       ],
+       "_2": [
+        8.863,
+        1.563
+       ],
+       "_3": [
+        8.693,
+        2.329
+       ],
+       "_4": [
+        8.457,
+        3.078
+       ],
+       "_5": [
+        8.157,
+        3.804
+       ],
+       "_6": [
+        7.794,
+        4.5
+       ],
+       "_7": [
+        7.372,
+        5.162
+       ],
+       "_8": [
+        6.894,
+        5.785
+       ],
+       "_9": [
+        6.364,
+        6.364
+       ],
+       "_10": [
+        5.785,
+        6.894
+       ],
+       "_11": [
+        5.162,
+        7.372
+       ],
+       "_12": [
+        4.5,
+        7.794
+       ],
+       "_13": [
+        3.804,
+        8.157
+       ],
+       "_14": [
+        3.078,
+        8.457
+       ],
+       "_15": [
+        2.329,
+        8.693
+       ],
+       "_16": [
+        1.563,
+        8.863
+       ],
+       "_17": [
+        0.784,
+        8.966
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 9 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 23.1,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 9 ** 2 / 4 - 9 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 9² : 4, Dreieck 9 · 9 : 2 = 40,5. A ≈ 23,1 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-20",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 221,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 5 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 5 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        5,
+        0
+       ],
+       "B": [
+        0,
+        5
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 5 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 5
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 7.1,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 5² : 4, Dreieck 5 · 5 : 2 = 12,5. A ≈ 7,1 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 19.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 5 ** 2 / 4)"
+    },
+    {
+     "antwort": 12.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "5 * 5 / 2"
+    },
+    {
+     "antwort": 66.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 5 ** 2 - 5 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 5 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        5,
+        0
+       ],
+       "B": [
+        0,
+        5
+       ],
+       "_1": [
+        4.981,
+        0.436
+       ],
+       "_2": [
+        4.924,
+        0.868
+       ],
+       "_3": [
+        4.83,
+        1.294
+       ],
+       "_4": [
+        4.698,
+        1.71
+       ],
+       "_5": [
+        4.532,
+        2.113
+       ],
+       "_6": [
+        4.33,
+        2.5
+       ],
+       "_7": [
+        4.096,
+        2.868
+       ],
+       "_8": [
+        3.83,
+        3.214
+       ],
+       "_9": [
+        3.536,
+        3.536
+       ],
+       "_10": [
+        3.214,
+        3.83
+       ],
+       "_11": [
+        2.868,
+        4.096
+       ],
+       "_12": [
+        2.5,
+        4.33
+       ],
+       "_13": [
+        2.113,
+        4.532
+       ],
+       "_14": [
+        1.71,
+        4.698
+       ],
+       "_15": [
+        1.294,
+        4.83
+       ],
+       "_16": [
+        0.868,
+        4.924
+       ],
+       "_17": [
+        0.436,
+        4.981
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 5 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 7.1,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 5 ** 2 / 4 - 5 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 5² : 4, Dreieck 5 · 5 : 2 = 12,5. A ≈ 7,1 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-21",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 222,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 12 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 12 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        12,
+        0
+       ],
+       "B": [
+        0,
+        12
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 12 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 12
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 41.1,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 12² : 4, Dreieck 12 · 12 : 2 = 72. A ≈ 41,1 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 113.1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 12 ** 2 / 4)"
+    },
+    {
+     "antwort": 72.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "12 * 12 / 2"
+    },
+    {
+     "antwort": 380.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 12 ** 2 - 12 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 12 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        12,
+        0
+       ],
+       "B": [
+        0,
+        12
+       ],
+       "_1": [
+        11.954,
+        1.046
+       ],
+       "_2": [
+        11.818,
+        2.084
+       ],
+       "_3": [
+        11.591,
+        3.106
+       ],
+       "_4": [
+        11.276,
+        4.104
+       ],
+       "_5": [
+        10.876,
+        5.071
+       ],
+       "_6": [
+        10.392,
+        6.0
+       ],
+       "_7": [
+        9.83,
+        6.883
+       ],
+       "_8": [
+        9.193,
+        7.713
+       ],
+       "_9": [
+        8.485,
+        8.485
+       ],
+       "_10": [
+        7.713,
+        9.193
+       ],
+       "_11": [
+        6.883,
+        9.83
+       ],
+       "_12": [
+        6.0,
+        10.392
+       ],
+       "_13": [
+        5.071,
+        10.876
+       ],
+       "_14": [
+        4.104,
+        11.276
+       ],
+       "_15": [
+        3.106,
+        11.591
+       ],
+       "_16": [
+        2.084,
+        11.818
+       ],
+       "_17": [
+        1.046,
+        11.954
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 12 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 41.1,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 12 ** 2 / 4 - 12 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 12² : 4, Dreieck 12 · 12 : 2 = 72. A ≈ 41,1 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-22",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 223,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 6 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 6 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        6,
+        0
+       ],
+       "B": [
+        0,
+        6
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 6 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 6
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 10.3,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 6² : 4, Dreieck 6 · 6 : 2 = 18. A ≈ 10,3 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 28.3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 6 ** 2 / 4)"
+    },
+    {
+     "antwort": 18.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "6 * 6 / 2"
+    },
+    {
+     "antwort": 95.1,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 6 ** 2 - 6 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 6 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        6,
+        0
+       ],
+       "B": [
+        0,
+        6
+       ],
+       "_1": [
+        5.977,
+        0.523
+       ],
+       "_2": [
+        5.909,
+        1.042
+       ],
+       "_3": [
+        5.796,
+        1.553
+       ],
+       "_4": [
+        5.638,
+        2.052
+       ],
+       "_5": [
+        5.438,
+        2.536
+       ],
+       "_6": [
+        5.196,
+        3.0
+       ],
+       "_7": [
+        4.915,
+        3.441
+       ],
+       "_8": [
+        4.596,
+        3.857
+       ],
+       "_9": [
+        4.243,
+        4.243
+       ],
+       "_10": [
+        3.857,
+        4.596
+       ],
+       "_11": [
+        3.441,
+        4.915
+       ],
+       "_12": [
+        3.0,
+        5.196
+       ],
+       "_13": [
+        2.536,
+        5.438
+       ],
+       "_14": [
+        2.052,
+        5.638
+       ],
+       "_15": [
+        1.553,
+        5.796
+       ],
+       "_16": [
+        1.042,
+        5.909
+       ],
+       "_17": [
+        0.523,
+        5.977
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 6 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 10.3,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 6 ** 2 / 4 - 6 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 6² : 4, Dreieck 6 · 6 : 2 = 18. A ≈ 10,3 cm²."
+   }
+  },
+  {
+   "kennung": "BB7-23",
+   "art": "berichtigt",
+   "punkt": 6,
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "zusammengesetzt",
+   "pool_alt": "sicherung",
+   "pool_neu": "sicherung",
+   "stufe": 2,
+   "antwortform": "zahl",
+   "geaendert": [
+    "f"
+   ],
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 224,
+    "einheit_id": 29,
+    "alter_fragetext": "Ein Viertelkreis hat r = 10 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein Viertelkreis hat r = 10 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        10,
+        0
+       ],
+       "B": [
+        0,
+        10
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 10 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ],
+      "kreise": [
+       {
+        "m": "M",
+        "r": 10
+       }
+      ]
+     }
+    },
+    "alt_hash": null,
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 28.5,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "soll_alt": {
+     "tipp": null,
+     "loesungsweg": "Viertelkreis π · 10² : 4, Dreieck 10 · 10 : 2 = 50. A ≈ 28,5 cm²."
+    },
+    "live": {
+     "id": null,
+     "stufe": 2,
+     "pool": "sicherung",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "zusammengesetzt"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 78.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Viertelkreis berechnet",
+     "c_pi": "R(PI * 10 ** 2 / 4)"
+    },
+    {
+     "antwort": 50.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur das Dreieck berechnet",
+     "c_pi": "10 * 10 / 2"
+    },
+    {
+     "antwort": 264.2,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den ganzen Kreis statt des Viertelkreises genommen (wie im alten Bild)",
+     "c_pi": "R(PI * 10 ** 2 - 10 ** 2 / 2)"
+    }
+   ],
+   "aufgabe": {
+    "l": "zusammengesetzt",
+    "t": "zusammengesetzt",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Viertelkreis hat r = 10 cm. Man schneidet das rechtwinklige Dreieck aus den beiden Radien und der Sehne ab. Wie groß ist der Rest (Kreisabschnitt)? Runde auf eine Nachkommastelle.",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "M": [
+        0,
+        0
+       ],
+       "A": [
+        10,
+        0
+       ],
+       "B": [
+        0,
+        10
+       ],
+       "_1": [
+        9.962,
+        0.872
+       ],
+       "_2": [
+        9.848,
+        1.736
+       ],
+       "_3": [
+        9.659,
+        2.588
+       ],
+       "_4": [
+        9.397,
+        3.42
+       ],
+       "_5": [
+        9.063,
+        4.226
+       ],
+       "_6": [
+        8.66,
+        5.0
+       ],
+       "_7": [
+        8.192,
+        5.736
+       ],
+       "_8": [
+        7.66,
+        6.428
+       ],
+       "_9": [
+        7.071,
+        7.071
+       ],
+       "_10": [
+        6.428,
+        7.66
+       ],
+       "_11": [
+        5.736,
+        8.192
+       ],
+       "_12": [
+        5.0,
+        8.66
+       ],
+       "_13": [
+        4.226,
+        9.063
+       ],
+       "_14": [
+        3.42,
+        9.397
+       ],
+       "_15": [
+        2.588,
+        9.659
+       ],
+       "_16": [
+        1.736,
+        9.848
+       ],
+       "_17": [
+        0.872,
+        9.962
+       ]
+      },
+      "flaeche": [
+       "M",
+       "A",
+       "B"
+      ],
+      "linien": [
+       [
+        "M",
+        "A",
+        "r = 10 cm"
+       ],
+       [
+        "M",
+        "B"
+       ],
+       [
+        "A",
+        "B",
+        "",
+        "gestrichelt"
+       ],
+       [
+        "A",
+        "_1"
+       ],
+       [
+        "_1",
+        "_2"
+       ],
+       [
+        "_2",
+        "_3"
+       ],
+       [
+        "_3",
+        "_4"
+       ],
+       [
+        "_4",
+        "_5"
+       ],
+       [
+        "_5",
+        "_6"
+       ],
+       [
+        "_6",
+        "_7"
+       ],
+       [
+        "_7",
+        "_8"
+       ],
+       [
+        "_8",
+        "_9"
+       ],
+       [
+        "_9",
+        "_10"
+       ],
+       [
+        "_10",
+        "_11"
+       ],
+       [
+        "_11",
+        "_12"
+       ],
+       [
+        "_12",
+        "_13"
+       ],
+       [
+        "_13",
+        "_14"
+       ],
+       [
+        "_14",
+        "_15"
+       ],
+       [
+        "_15",
+        "_16"
+       ],
+       [
+        "_16",
+        "_17"
+       ],
+       [
+        "_17",
+        "B"
+       ]
+      ],
+      "rechter_winkel": [
+       [
+        "M",
+        "A",
+        "B"
+       ]
+      ]
+     }
+    },
+    "o": {
+     "wert": 28.5,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "c": "round(3.141592653589793 * 10 ** 2 / 4 - 10 ** 2 / 2, 1)",
+    "w": "Viertelkreis π · 10² : 4, Dreieck 10 · 10 : 2 = 50. A ≈ 28,5 cm²."
+   }
+  }
+ ]
+}

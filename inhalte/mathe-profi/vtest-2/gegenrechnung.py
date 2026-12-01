@@ -270,11 +270,16 @@ pruefe('VT2-095', [c for c in range(1, 500) if 4 * c == 6 * 50][0])
 waehle('VT2-096', lambda m: m.startswith('Das stimmt nie') and all((2 * (300 + 200 * k) - 300) % 200 != 0 for k in range(200)))
 _l97 = {n - (n // 10 - 1) * 10 for n in range(10, 1001, 10)}
 waehle('VT2-097', lambda m: m.startswith('Jeder ihrer Einträge liegt genau 10 zu weit links') and _l97 == {10})
-# 098 (Nachbesserung Welle 1): Strahl Strich für Strich aufbauen; Abstand so wählen, dass zwischen 340 und 400 genau 2 Striche liegen
-_a98 = [d for d in range(1, 61) if (400 - 340) % d == 0 and len(range(340 + d, 400, d)) == 2]
-assert _a98 == [20]
-_s98 = [400 + k * _a98[0] for k in range(0, 50)]
-pruefe('VT2-098', _s98.index(520))
+# 098 (Nachbesserung Welle 1, Runde 5): alle Abschnitte d (auch Bruchteile) durchgehen, Strahl ab 340 Strich für Strich aufbauen
+_ok98 = []
+for _n in range(1, 241):
+    for _z in range(1, 241):
+        _d = F(_z, _n)
+        _striche = [340 + k * _d for k in range(0, int(F(200) / _d) + 2)]
+        if 400 in _striche and 520 in _striche and sum(1 for x in _striche if 340 < x < 400) >= 3:
+            _ok98.append(_d)
+_d98 = max(_ok98)
+pruefe('VT2-098', [_d98, [340 + k * _d98 for k in range(0, 100)].index(520)])
 waehle('VT2-099', lambda m: m.startswith('Er ist falsch beschriftet') and len({10 - 0, 100 - 10, 1000 - 100}) == 3)
 # runden_regel
 pruefe('VT2-100', sum(1 for n in range(1, 101) if rund(n, 10) == rund(n, 100)))

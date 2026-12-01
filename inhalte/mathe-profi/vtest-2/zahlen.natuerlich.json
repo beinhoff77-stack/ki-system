@@ -831,41 +831,56 @@
    "lernkarte": "strahl_eintragen",
    "pool": "test",
    "ersetzt_test": true,
-   "typ": "transfer",
+   "typ": "parameter",
    "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M5 1 (Natürliche Zahlen)",
    "regel": "id.zahlen.zahlengerade",
-   "abgrenzung": "Die Übungen tragen eine Zahl ein, wenn Anfang, Ende und Zahl der Abschnitte genannt sind; hier muss man den Abschnittswert erst aus zwei beschrifteten Strichen erschließen und dabei Abschnitte statt Striche zählen, und der Bezugsstrich ist nicht der Anfang des Strahls.",
-   "antwortform": "zahl",
-   "loesung_rechnung": "(520 − 400) : ((400 − 340) : 3)",
+   "abgrenzung": "Die Übungen tragen eine Zahl ein, wenn Anfang und Abschnitt bekannt sind, oder suchen bei festem Anfang und fester Abschnittszahl das kürzeste Ende; hier muss man aus zwei Bedingungen (Zahlen auf Strichen, Mindestzahl an Strichen) den größten zulässigen Abschnitt bestimmen, dabei Abschnitte statt Striche zählen und dann vom Anfang aus eintragen.",
+   "antwortform": "luecken",
+   "loesung_rechnung": [
+    "(400 − 340) : 4",
+    "(520 − 340) : 15"
+   ],
    "fehlbilder": [
     {
-     "antwort": 4,
-     "rechnung": "(520 − 400) : ((400 − 340) : 2)",
-     "beschreibung": "die 2 Striche dazwischen als 2 Abschnitte gezählt; dann ist ein Abschnitt 30 statt 20",
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "(400 − 340) : 3",
+     "beschreibung": "die 3 Striche als 3 Abschnitte gezählt; 3 Striche dazwischen sind aber 4 Abschnitte",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 8,
-     "rechnung": "(520 − 400) : ((400 − 340) : 4)",
-     "beschreibung": "alle 4 Striche von 340 bis 400 als Abschnitte gezählt; dann ist ein Abschnitt 15 statt 20",
+     "luecke": 1,
+     "antwort": 60,
+     "rechnung": "400 − 340",
+     "beschreibung": "die Bedingung mit den Strichen nicht beachtet und nur gesehen, dass 400 und 520 auf einem Strich liegen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
+     "luecke": 2,
      "antwort": 9,
      "rechnung": "(520 − 340) : 20",
-     "beschreibung": "vom Strich mit 340 aus gezählt statt vom Strich mit 400",
+     "beschreibung": "mit einem Abschnitt von 20 gezählt (Striche statt Abschnitte)",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 26,
-     "rechnung": "520 : 20",
-     "beschreibung": "von 0 aus gezählt und den Strich mit 400 als Anfang nicht beachtet",
+     "luecke": 2,
+     "antwort": 8,
+     "rechnung": "(520 − 400) : 15",
+     "beschreibung": "von 400 aus gezählt statt vom Anfang 340",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 13,
+     "rechnung": "(520 − 340) : 15 + 1",
+     "beschreibung": "Striche statt Abschnitte gezählt und den Anfangsstrich mitgezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -875,17 +890,22 @@
     "t": "strahl_eintragen",
     "p": "test",
     "s": 3,
-    "g": "transfer",
-    "y": "zahl",
+    "g": "parameter",
+    "y": "luecken",
     "f": {
-     "text": "Auf einem Zahlenstrahl haben alle Striche den gleichen Abstand. An einem Strich steht 340, an einem Strich weiter rechts steht 400. Zwischen diesen beiden Strichen liegen genau 2 weitere Striche. Wie viele Abschnitte rechts vom Strich mit 400 liegt die Zahl 520?"
+     "text": "Ein Zahlenstrahl beginnt bei 340 und hat gleich große Abschnitte. Die Zahlen 400 und 520 sollen genau auf einem Strich liegen. Zwischen den Strichen bei 340 und 400 sollen mindestens 3 weitere Striche liegen. Ein Abschnitt soll dabei so groß wie möglich sein. Wie groß ist dann ein Abschnitt, und wie viele Abschnitte sind es vom Anfang bis zur 520?",
+     "schablone": "ein Abschnitt: □; Abschnitte vom Anfang bis zur 520: □",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
     "o": {
-     "wert": 6
+     "werte": [
+      15,
+      12
+     ]
     },
-    "w": "Zwischen den Strichen mit 340 und 400 liegen 2 weitere Striche, also 3 Abschnitte (Abschnitte zählen, nicht Striche). Ein Abschnitt ist (400 − 340) : 3 = 60 : 3 = 20 wert. Vom Strich mit 400 aus: (520 − 400) : 20 = 120 : 20 = 6 Abschnitte. Probe: 400 + 6 · 20 = 520."
+    "w": "Mindestens 3 Striche zwischen 340 und 400 heißt: mindestens 4 Abschnitte auf diesem Stück. Ein Abschnitt ist also höchstens (400 − 340) : 4 = 60 : 4 = 15. Mit 15 liegt 400 auf einem Strich (4 Abschnitte), und auch 520 liegt auf einem Strich, denn 520 − 340 = 180 und 180 : 15 = 12. Also ist ein Abschnitt 15, und vom Anfang bis zur 520 sind es 12 Abschnitte. Ein größerer Abschnitt, etwa 20, ließe zwischen 340 und 400 nur 2 Striche."
    },
-   "idee": "Abschnittswert aus zwei beschrifteten Strichen, Bezugsstrich nicht der Anfang"
+   "idee": "Größten zulässigen Abschnitt aus Strich-Bedingungen bestimmen, dann vom Anfang zählen"
   },
   {
    "kennung": "VT2-099",

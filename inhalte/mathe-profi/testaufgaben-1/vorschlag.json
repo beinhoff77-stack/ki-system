@@ -1,0 +1,575 @@
+{
+ "stand": "2026-12-01",
+ "paket": "testaufgaben-1",
+ "hinweis": "Stufe 1 – VORSCHLAG, nichts eingespielt. Vier neue Test-Aufgaben ersetzen 1:1 die alten (Vorrat test, Stufe 3, Antwort Zahl). Kennnummern der alten aus BB4/BB5 (live gelesen), Gegenprobe mit kennnummern_lesen/.",
+ "aufgaben": [
+  {
+   "kennung": "BBT1-01",
+   "gruppe": "test",
+   "art": "test",
+   "quelle": "Gegenprüfung 1307 (Test-Aufgabe nicht anspruchsvoll genug)",
+   "thema": "gleichungen.ungleichungen",
+   "lernkarte": "umdrehen",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "test",
+   "pool_neu": "test",
+   "grund": "Die alte Test-Aufgabe gehört nicht zu den anspruchsvollsten der Etappe (Gegenprüfung 1307).",
+   "aenderung": "Zwei Ungleichungen mit je einem Umdrehen (Teilen durch −2 und durch −4), danach die Lösungsmengen schneiden und die ganzen Zahlen zwischen zwei ausgeschlossenen Grenzen zählen – die Anzahl (6) ist NICHT die Differenz der Grenzen (7), wer nur die Grenzen abzieht, liegt falsch; wer nicht umdreht, findet keine Zahl (0). #84 und #60 verlangen je ein Umdrehen, #86 zwei strikte Grenzen eines Terms. Nichts aus späteren Etappen: „zugleich“ und das Zählen ganzer Lösungen kommen in der Etappe schon vor (#86). Zahlantwort, nicht ratbar.",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/gleichungen.ungleichungen.json",
+    "index_in_datei": 61,
+    "thema": "gleichungen.ungleichungen",
+    "einheit_id": 27,
+    "lernkarte": "umdrehen",
+    "pool": "test",
+    "stufe": 2,
+    "antworttyp_alt": "auswahl",
+    "alter_fragetext": "Es gilt 2 < 5. Multipliziere beide Seiten mit (−5). Was stimmt dann?",
+    "alte_frage_json": {
+     "text": "Es gilt 2 < 5. Multipliziere beide Seiten mit (−5). Was stimmt dann?"
+    },
+    "alte_antworten": [
+     "−10 > −25",
+     "−10 = −25",
+     "10 < 25",
+     "−10 < −25"
+    ],
+    "alte_loesung": {
+     "index": 0
+    },
+    "live": {
+     "id": 16393,
+     "einheit_id": 27,
+     "stufe": 2,
+     "pool": "test",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "umdrehen"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "eine Grenze mitgezählt – oder einfach die Differenz der Grenzen 3 − (−4) genommen",
+     "c": "3 - (-4)"
+    },
+    {
+     "antwort": 8,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "beide Grenzen mitgezählt (< wie ≤ gelesen)",
+     "c": "3 - (-4) + 1"
+    },
+    {
+     "antwort": 0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nicht umgedreht: x > 3 und x < −4 – dann passt keine Zahl",
+     "c": "0"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "sum(1 for x in range(-50, 50) if -2*x + 7 > 1 and 5 - 4*x < 21)",
+     6
+    ]
+   ],
+   "vergleich": [
+    {
+     "schluessel": "T:gleichungen.ungleichungen#84",
+     "was": "live 33794 (laut Gegenprüfung): Parameter a aus der Lösungsmenge – EIN Umdrehen, rückwärts gedacht"
+    },
+    {
+     "schluessel": "T:gleichungen.ungleichungen#60",
+     "was": "live 33809 (laut Gegenprüfung): x auf beiden Seiten lösen und vier Werte prüfen – EIN Umdrehen, Werte gegeben"
+    },
+    {
+     "schluessel": "T:gleichungen.ungleichungen#86",
+     "was": "nächste Schwester: ein Term mit zwei Grenzen, beide strikt"
+    }
+   ],
+   "vtest": {
+    "kennung": "VT1B-170",
+    "aufgabe_id": 52098
+   },
+   "aufgabe": {
+    "l": "umdrehen",
+    "t": "umdrehen",
+    "p": "test",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Für wie viele ganze Zahlen x gilt zugleich −2x + 7 > 1 und 5 − 4x < 21?"
+    },
+    "o": {
+     "wert": 6
+    },
+    "w": "Erste Ungleichung: −2x + 7 > 1 ⇒ −2x > −6 ⇒ x < 3 (durch −2 geteilt, Zeichen umgedreht). Zweite: 5 − 4x < 21 ⇒ −4x < 16 ⇒ x > −4 (durch −4 geteilt, Zeichen umgedreht). Beides zugleich: −4 < x < 3. Beide Grenzen gehören nicht dazu, also −3, −2, −1, 0, 1, 2. Das sind 6 ganze Zahlen.",
+    "c": "2 - (-3) + 1"
+   }
+  },
+  {
+   "kennung": "BBT1-02",
+   "gruppe": "test",
+   "art": "test",
+   "quelle": "Gegenprüfung 1307 (Test-Aufgabe nicht anspruchsvoll genug)",
+   "thema": "messen.koerper_darstellung",
+   "lernkarte": "netz",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "test",
+   "pool_neu": "test",
+   "grund": "Die alte Test-Aufgabe gehört nicht zu den anspruchsvollsten der Etappe (Gegenprüfung 1307).",
+   "aenderung": "Erst eine eigene Netzentscheidung, dann die Rückwärtsrechnung von #50. Die Seiten des passenden Dreiecks stehen nicht da: von jedem Dreieck sind nur zwei Seiten und der Umfang gegeben, die dritte Seite ist zu berechnen. Bloßes Zahlenvergleichen führt in die Irre (A und C enthalten je zwei Streifenbreiten), der Umfangsvergleich allein auch (B und C haben 36 cm wie der Streifen); erst „jede Rechteckbreite = eine Dreiecksseite“ entscheidet. Danach wie #50 rückwärts: (468 − 2 · 54) : 36 = 10. #80 ist eine Rechnung mit Zuschlag, #48 die Vorwärtsrechnung am Dreiecksprisma. Flächen der Dreiecke sind angegeben (keine Höhe zu berechnen). Jeder Fehlweg (A, B, ein Dreieck, keins, Volumen) gibt eine andere Zahl.",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.koerper_darstellung.json",
+    "index_in_datei": 56,
+    "thema": "messen.koerper_darstellung",
+    "einheit_id": 28,
+    "lernkarte": "netz",
+    "pool": "test",
+    "stufe": 2,
+    "antworttyp_alt": "auswahl",
+    "alter_fragetext": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+    "alte_frage_json": {
+     "text": "Lässt sich das Netz aus 6 Quadraten zu einem Würfel falten?",
+     "grafik": {
+      "typ": "figur",
+      "punkte": {
+       "_0_0": [
+        0,
+        0
+       ],
+       "_0_1": [
+        0,
+        1
+       ],
+       "_1_0": [
+        1,
+        0
+       ],
+       "_0_2": [
+        0,
+        2
+       ],
+       "_1_1": [
+        1,
+        1
+       ],
+       "_0_3": [
+        0,
+        3
+       ],
+       "_1_2": [
+        1,
+        2
+       ],
+       "_1_3": [
+        1,
+        3
+       ],
+       "_2_0": [
+        2,
+        0
+       ],
+       "_2_1": [
+        2,
+        1
+       ],
+       "_2_2": [
+        2,
+        2
+       ],
+       "_2_3": [
+        2,
+        3
+       ]
+      },
+      "linien": [
+       [
+        "_0_0",
+        "_0_1"
+       ],
+       [
+        "_0_0",
+        "_1_0"
+       ],
+       [
+        "_0_1",
+        "_0_2"
+       ],
+       [
+        "_0_1",
+        "_1_1"
+       ],
+       [
+        "_0_2",
+        "_0_3"
+       ],
+       [
+        "_0_2",
+        "_1_2"
+       ],
+       [
+        "_0_3",
+        "_1_3"
+       ],
+       [
+        "_1_0",
+        "_1_1"
+       ],
+       [
+        "_1_0",
+        "_2_0"
+       ],
+       [
+        "_1_1",
+        "_1_2"
+       ],
+       [
+        "_1_1",
+        "_2_1"
+       ],
+       [
+        "_1_2",
+        "_1_3"
+       ],
+       [
+        "_1_2",
+        "_2_2"
+       ],
+       [
+        "_1_3",
+        "_2_3"
+       ],
+       [
+        "_2_0",
+        "_2_1"
+       ],
+       [
+        "_2_1",
+        "_2_2"
+       ],
+       [
+        "_2_2",
+        "_2_3"
+       ]
+      ]
+     }
+    },
+    "alte_antworten": [
+     "Nein, vier Quadrate bilden einen Block – sie können nicht alle um eine Ecke herum liegen.",
+     "Nein, ein Würfelnetz muss genau vier Quadrate in einer Reihe haben.",
+     "Ja, beim Falten wird jede Würfelfläche genau einmal bedeckt.",
+     "Nein, beim Falten überlappen zwei Quadrate, und eine Würfelfläche bleibt offen."
+    ],
+    "alte_loesung": {
+     "index": 0
+    },
+    "live": {
+     "id": 16541,
+     "einheit_id": 28,
+     "stufe": 2,
+     "pool": "test",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "netz"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 10.77,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Dreieck A genommen (zwei Seiten passen, die dritte nicht)",
+     "c": "(468 - 2 * 40.2) / 36"
+    },
+    {
+     "antwort": 10.55,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Dreieck B genommen (nur der Umfang passt)",
+     "c": "(468 - 2 * 44.1) / 36"
+    },
+    {
+     "antwort": 11.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur ein Dreieck abgezogen",
+     "c": "(468 - 54) / 36"
+    },
+    {
+     "antwort": 13,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Dreiecke nicht abgezogen",
+     "c": "468 / 36"
+    },
+    {
+     "antwort": 8.7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Netzfläche wie ein Volumen durch die Grundfläche geteilt",
+     "c": "468 / 54"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "(468 - 2 * 54) / (9 + 12 + 15)",
+     10
+    ]
+   ],
+   "vergleich": [
+    {
+     "schluessel": "T:messen.koerper_darstellung#50",
+     "was": "live 16574 (laut Gegenprüfung): aus der Netzfläche rückwärts die Höhe (442 − 2 · 56) : 30 = 11"
+    },
+    {
+     "schluessel": "T:messen.koerper_darstellung#80",
+     "was": "Karton für 30 Würfel mit 10 % Zuschlag, auf ganze Bögen"
+    },
+    {
+     "schluessel": "T:messen.koerper_darstellung#48",
+     "was": "Dreiecksprisma: Netzfläche aus Katheten, Hypotenuse und Höhe"
+    }
+   ],
+   "vtest": null,
+   "aufgabe": {
+    "l": "netz",
+    "t": "netz",
+    "p": "test",
+    "s": 3,
+    "g": "pruefung",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Prisma wird aus einem Streifen aus drei Rechtecken und zwei gleichen Dreiecken gefaltet. Die Rechtecke sind 9 cm, 12 cm und 15 cm breit und alle gleich hoch. Zur Wahl stehen drei Dreiecke: Bei Dreieck A sind zwei Seiten 9 cm und 12 cm lang, der Umfang ist 30 cm (Fläche etwa 40,2 cm²). Bei Dreieck B sind zwei Seiten 6 cm und 15 cm lang, der Umfang ist 36 cm (Fläche etwa 44,1 cm²). Bei Dreieck C sind zwei Seiten 9 cm und 15 cm lang, der Umfang ist 36 cm (Fläche 54 cm²). Mit dem passenden Dreieck hat das ganze Netz die Fläche 468 cm². Wie hoch sind die Rechtecke (in cm)?"
+    },
+    "o": {
+     "wert": 10,
+     "einheit": "cm"
+    },
+    "w": "Beim Falten kommt jedes Rechteck an eine Dreiecksseite: Das Dreieck braucht genau die Seiten 9 cm, 12 cm und 15 cm. Dritte Seiten: A 30 − 9 − 12 = 9 cm (9, 9, 12 – passt nicht), B 36 − 6 − 15 = 15 cm (6, 15, 15 – passt nicht, obwohl der Umfang 36 cm gleich der Streifenlänge ist), C 36 − 9 − 15 = 12 cm (9, 12, 15 – passt). Zwei Dreiecke C: 2 · 54 cm² = 108 cm². Für den Streifen bleiben 468 cm² − 108 cm² = 360 cm². Der Streifen ist 9 + 12 + 15 = 36 cm lang, also ist er 360 : 36 = 10 cm hoch.",
+    "c": "(468 - 2 * 54) / (9 + 12 + 15)"
+   }
+  },
+  {
+   "kennung": "BBT1-03",
+   "gruppe": "test",
+   "art": "test",
+   "quelle": "Gegenprüfung 1307 (Test-Aufgabe nicht anspruchsvoll genug)",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "umfang",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "test",
+   "pool_neu": "test",
+   "grund": "Die alte Test-Aufgabe gehört nicht zu den anspruchsvollsten der Etappe (Gegenprüfung 1307).",
+   "aenderung": "Zwei Räder auf derselben Strecke: erst die Strecke aus dem bekannten Rad, dann rückwärts Umfang und Durchmesser des zweiten (oder über die Proportionalität u ~ d, die die Etappe lehrt, R:K9B-V068). #13 rechnet rückwärts für ein Rad, #30 vorwärts mit einer Differenz. Ergebnis mit π-Taste und mit 3,14 genau 50 – Toleranz 0; π kürzt sich, darum kein π-Satz (Blindlösung).",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 14,
+    "thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "umfang",
+    "pool": "test",
+    "stufe": 2,
+    "antworttyp_alt": "zahl",
+    "alter_fragetext": "Ein runder Esstisch hat den Radius 70,5 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Ein runder Esstisch hat den Radius 70,5 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 443,
+     "einheit": "cm",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16680,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "test",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "umfang"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 98,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Verhältnis falsch herum: 70 · 700 : 500",
+     "c": "70 * 700 / 500"
+    },
+    {
+     "antwort": 157,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Umfang statt des Durchmessers angegeben",
+     "c": "157"
+    },
+    {
+     "antwort": 25,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Radius statt des Durchmessers angegeben",
+     "c": "25"
+    },
+    {
+     "antwort": 219.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den Umfang des Fahrradrads berechnet",
+     "c": "219.9"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "round(500 * PI * 70 / 700 / PI)",
+     50
+    ]
+   ],
+   "vergleich": [
+    {
+     "schluessel": "T:messen.kreisberechnung#13",
+     "was": "Riesenrad: aus dem Bogenabstand zweier Gondeln den Durchmesser (rückwärts, ein Rad)"
+    },
+    {
+     "schluessel": "T:messen.kreisberechnung#30",
+     "was": "Seil um einen Ball, 1 m länger: Abstand (Umfang → Radius, Differenz)"
+    }
+   ],
+   "vtest": null,
+   "aufgabe": {
+    "l": "umfang",
+    "t": "umfang",
+    "p": "test",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Fahrrad mit 70 cm Raddurchmesser zieht einen Kinderanhänger. Auf derselben Strecke macht ein Rad des Fahrrads 500 Umdrehungen, ein Rad des Anhängers 700 Umdrehungen. Welchen Durchmesser hat ein Anhängerrad? Runde auf ganze Zentimeter."
+    },
+    "o": {
+     "wert": 50,
+     "einheit": "cm"
+    },
+    "w": "Strecke: 500 · π · 70 cm ≈ 109 956 cm (mit 3,14: 109 900 cm). Ein Anhängerrad legt pro Umdrehung 109 956 cm : 700 ≈ 157,1 cm zurück – das ist sein Umfang. d = u : π ≈ 157,1 : π ≈ 50 cm (mit 3,14 ebenso). Kürzer: Der Umfang ist proportional zum Durchmesser, also d = 70 cm · 500 : 700 = 50 cm.",
+    "c": "70 * 500 / 700"
+   }
+  },
+  {
+   "kennung": "BBT1-04",
+   "gruppe": "test",
+   "art": "test",
+   "quelle": "Gegenprüfung 1307 (Test-Aufgabe nicht anspruchsvoll genug)",
+   "thema": "messen.kreisberechnung",
+   "lernkarte": "flaeche",
+   "stufe": 3,
+   "antwortform": "zahl",
+   "pool_alt": "test",
+   "pool_neu": "test",
+   "grund": "Die alte Test-Aufgabe gehört nicht zu den anspruchsvollsten der Etappe (Gegenprüfung 1307).",
+   "aenderung": "Vier Schritte: Umfang → Radius (Etappe umfang), Fläche (diese Etappe), gleiche Fläche als Quadrat, Seite durch Probieren wie in #58. #58 geht von der Fläche zum Radius, #40 vom Umfang zu zwei Flächen; die Test-Aufgabe verbindet beide Richtungen. Wurzel nur durch Probieren wie in der Etappe.",
+   "ersetzt": {
+    "kennung": null,
+    "datei": "inhalte/themen/messen.kreisberechnung.json",
+    "index_in_datei": 45,
+    "thema": "messen.kreisberechnung",
+    "einheit_id": 29,
+    "lernkarte": "flaeche",
+    "pool": "test",
+    "stufe": 2,
+    "antworttyp_alt": "zahl",
+    "alter_fragetext": "Berechne den Flächeninhalt eines Kreises mit r = 12,7 cm. Runde auf eine Nachkommastelle.",
+    "alte_frage_json": {
+     "text": "Berechne den Flächeninhalt eines Kreises mit r = 12,7 cm. Runde auf eine Nachkommastelle."
+    },
+    "alte_antworten": null,
+    "alte_loesung": {
+     "wert": 506.7,
+     "einheit": "cm²",
+     "toleranz": 0.1
+    },
+    "live": {
+     "id": 16736,
+     "einheit_id": 29,
+     "stufe": 2,
+     "pool": "test",
+     "antworttyp": "zahl",
+     "teilfaehigkeit": "flaeche"
+    }
+   },
+   "fehlbilder": [
+    {
+     "antwort": 7.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "gleichen Umfang statt gleicher Fläche genommen: 31,4 : 4",
+     "c": "31.4 / 4"
+    },
+    {
+     "antwort": 19.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Fläche durch 4 geteilt statt die Seite gesucht",
+     "c": "78.5 / 4"
+    },
+    {
+     "antwort": 17.7,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Durchmesser 10 cm als Radius genommen",
+     "c": "17.7"
+    },
+    {
+     "antwort": 78.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Fläche statt der Seite angegeben (Wurzel vergessen)",
+     "c": "78.5"
+    }
+   ],
+   "nachrechnung": [
+    [
+     "round(sqrt(PI * (31.4 / (2 * PI)) ** 2), 1)",
+     8.9
+    ]
+   ],
+   "vergleich": [
+    {
+     "schluessel": "T:messen.kreisberechnung#58",
+     "was": "Radius eines Kreises mit der Fläche eines Quadrats (Fläche → r durch Probieren)"
+    },
+    {
+     "schluessel": "T:messen.kreisberechnung#40",
+     "was": "20 m Zaun als Quadrat oder Kreis: Flächenunterschied (Umfang → r → A)"
+    }
+   ],
+   "vtest": null,
+   "aufgabe": {
+    "l": "flaeche",
+    "t": "flaeche",
+    "p": "test",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Ein Kreis hat den Umfang 31,4 cm. Ein Quadrat hat denselben Flächeninhalt wie dieser Kreis. Wie lang ist eine Seite des Quadrats? Runde auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+    },
+    "o": {
+     "wert": 8.9,
+     "einheit": "cm",
+     "toleranz": 0.1
+    },
+    "w": "r = u : (2 · π) = 31,4 : (2 · π) ≈ 5 cm (mit 3,14 genau 5 cm). A = π · 5² ≈ 78,5 cm². Die Quadratseite s erfüllt s · s ≈ 78,5: 8,8 · 8,8 = 77,44 und 8,9 · 8,9 = 79,21; 78,5 liegt näher an 79,21, also s ≈ 8,9 cm.",
+    "c": "round(8.857776461700, 1)"
+   }
+  }
+ ]
+}

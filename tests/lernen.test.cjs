@@ -9279,4 +9279,42 @@ test('App-20 Schritt 2: Regelblatt „Kommt bei dir vor in“ – Etappen der Kl
   await sek.locator('a.ru-vk-ziel', { hasText: 'Binomische Formeln' }).click(); await page.waitForURL(/#\/lerneinheit\/1-1-erklaeren-3$/);
   await page.locator('.lr-lernkarte h3', { hasText: 'Binomische Formeln' }).waitFor();
   await page.goBack(); await sek.waitFor(); // zurück zum Regelblatt
+
+// ---------- Gegenprüfung 1308 ----------
+// P1: erste Antwort ohne sitzt → Konto neu geladen (neue Liste, neue Objekte), nächste Antwort sitzt = true → der Weiter-Knopf zeigt die NÄCHSTE offene Etappe
+const p1Lauf = async (t, nb) => {
+  let n = 0;
+  const antw = (aktion, e) => { if (aktion !== 'schule_uebung_pruefen' || !e) return e; n++;
+    if (n === 2) { const i = nb.findIndex((x) => x.lernziel === 'stellenwert'); if (i >= 0) nb.splice(i, 1); } // wie der Server: sitzt → nicht mehr offen
+    return { ok: true, format_ok: true, richtig: true, loesung: { wert: 2000 }, loesungsweg: 'So.', sterne: 10, karte: n === 1 ? { ...(e.karte || {}), folge: undefined, sitzt: undefined, neu_sitzt: undefined } : { ...(e.karte || {}), lernziel: 'stellenwert', einheit_id: 1, folge: 3, sitzt: true, neu_sitzt: true } }; };
+  const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: kjServer({ nb, basis: antw }) });
+  await page.setViewportSize({ width: 390, height: 844 }); await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.locator('.lr-nb-leiste').waitFor(); await page.waitForTimeout(300);
+  const antworten = async () => { const i = page.locator('.lr-bordkarte input[type="text"]').first(); if (await i.count()) await i.fill('7'); else await page.locator('.lr-bordkarte input').first().check();
+    await page.getByRole('button', { name: 'Prüfen' }).click(); };
+  const konto0 = calls.filter((c) => c.aktion === 'schule_konto').length;
+  await antworten();
+  for (let i = 0; i < 100 && calls.filter((c) => c.aktion === 'schule_konto').length === konto0; i++) await page.waitForTimeout(30);
+  await page.waitForTimeout(400); assert.ok(calls.filter((c) => c.aktion === 'schule_konto').length > konto0, 'Konto neu geladen (neue Liste)');
+  await page.getByRole('button', { name: /Neue Bordkarte|Nächste Bordkarte/ }).first().click(); await page.waitForTimeout(200);
+  await antworten(); await page.locator('.lr-nb-fertig').waitFor();
+  return page;
+};
+test('1308/P1a: zwei offene Etappen – nach Konto-Neuladung zeigt „Sitzt wieder!“ den Knopf zur NÄCHSTEN offenen Etappe (Text und Ziel)', async (t) => {
+  const page = await p1Lauf(t, structuredClone(KJ_NB));
+  const knopf = page.locator('.lr-nb-fertig a', { hasText: 'Weiter nachbessern' }); await knopf.waitFor();
+  assert.equal((await knopf.innerText()).replace(/\s+/g, ' ').trim().replace(/\s*›$/, ''), 'Weiter nachbessern: Zahlenstrahl');
+  assert.match(await knopf.getAttribute('href'), /^#\/lerneinheit\/1-1-ueben-2$/, 'Ziel: die nächste offene Etappe, nicht die gerade abgeschlossene');
+});
+test('1308/P1b: letzte offene Etappe – kein „Weiter nachbessern“ auf sich selbst', async (t) => {
+  const page = await p1Lauf(t, structuredClone(KJ_NB).slice(0, 1));
+  assert.equal(await page.locator('.lr-nb-fertig').getByText(/Weiter nachbessern/).count(), 0);
+  assert.equal(await page.locator('.lr-nb-fertig a[href$="-1-ueben-1"]').count(), 0, 'kein Knopf auf die gerade abgeschlossene Etappe');
+});
+test('1308/Zusatz: Hauptring im Schuljahresblatt hat einen eigenen Vorlesetext („keine Pflicht-Etappen“ bzw. Prozent)', async (t) => {
+  for (const [sj, soll] of [[(() => { const x = KJ_SJ(5); x.klassen[0] = { ...x.klassen[0], prozent: null, etappen: { gesamt: 0, gelandet: 0, offen: 0 } }; return x; })(), 'keine Pflicht-Etappen'], [KJ_SJ(5), '26 Prozent']]) {
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: rkServer({ basis: kjServer({ sj, nb: [] }) }).anpassen }); await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.rk-sj-zeile').first().click(); await page.locator('.lr-sj-blatt .lr-sj-karte').waitFor();
+    assert.equal(await page.locator('.lr-sj-blatt .lr-sj-ring').getAttribute('aria-label'), soll); await page.close();
+  }
 });

@@ -9,7 +9,8 @@ Quellen
     „Erklärung ergänzen“ (Kategorien der Lesung: a Buchstabe/Größe nicht erklärt, b Wort/Zeichen/Einheit nicht erklärt, c Form anders als die Karte,
     d überladen, j Stoff einer späteren Etappe; dazu e, f, g, h, i, k als Nebenbefunde).
   * Erklärungs-Befunde aus bestand-berichtigung-4 (umdrehen: „aus > wird <“) und bestand-berichtigung-6 (README).
-Je Etappe (Thema + Lernkarte) EINE Ergänzung (Wörterbucheintrag, ein Satz in Regel/Schritte oder Merke). Jeder Lesungs-Eintrag der Auswahl steht genau
+Je Etappe (Thema + Lernkarte) EINE Ergänzung (Wörterbucheintrag, ein Satz in Regel/Schritte oder Merke); zweite Fassung: zwei Wörterbucheinträge, wo zwei
+Wörter fehlen (Entscheidung Projektleiter); Physikformeln in den Aufgabentext, nicht ins Wörterbuch (Entscheidung Nutzer). Jeder Lesungs-Eintrag der Auswahl steht genau
 einmal: erledigt (die Ergänzung behebt den Befund), teilweise (Ergänzung hilft, ein Rest braucht eine Einzelkorrektur) oder einzeln (über die Erklärung
 nicht lösbar; Grund). Rangfolge: Themen der Lesung Klasse 5 (Kind 1), dann Klasse 8 (Kind 2), dann übrige Themen; innerhalb nach Zahl der betroffenen
 Aufgaben (Vorlagen mit ihren Geschwistern).
@@ -28,6 +29,7 @@ sys.path.insert(0, str(WURZEL / 'tools'))
 LESUNG = WURZEL / 'inhalte/aufgabenpruefung/lesung'
 ZIEL = WURZEL / 'inhalte/plan/erklaerung-ergaenzungen-vorschlag'
 STAND = '2026-12-02'
+FASSUNG = 2
 
 FE = ['FE', 'Flächeneinheiten: So viele Kästchen-Quadrate (1 mal 1) groß ist die Fläche.']
 QUADRANT = ['1. bis 4. Feld', 'die vier Felder (Quadranten) des Koordinatensystems, gegen den Uhrzeigersinn gezählt: 1. rechts oben, 2. links oben, '
@@ -81,10 +83,11 @@ VORSCHLAEGE = [
          fehlt='Wort Diagonale (nur im Tipp umschrieben)', such=r'Diagonale',
          erledigt=['T:stochastik.kombinatorik#207', 'T:stochastik.kombinatorik#222']),
     # ------------------------------------------------------------------ Klasse 8
-    dict(thema='funktionen.gebrochen', etappe='parameter', ort='woerter', neu=QUADRANT,
-         fehlt='Nummerierung der Felder/Quadranten', such=r'\d\. (und \d\. )?(Feld|Quadrant)',
-         erledigt=['T:funktionen.gebrochen#151', 'T:funktionen.gebrochen#157', 'T:funktionen.gebrochen#159'],
-         einzeln={'T:funktionen.gebrochen#162': 'zweites Wort (punktsymmetrisch, Symmetriezentrum): Satz „Die Asymptoten kreuzen sich im Symmetriezentrum“ in den Text'}),
+    dict(thema='funktionen.gebrochen', etappe='parameter', ort='woerter',
+         neu=[QUADRANT, ['punktsymmetrisch', 'nach einer halben Drehung um einen Punkt sieht der Graph gleich aus. Dieser Punkt heißt Symmetriezentrum; '
+                                             'hier ist es der Schnittpunkt der Asymptoten.']],
+         fehlt='Nummerierung der Felder/Quadranten; Wort punktsymmetrisch/Symmetriezentrum', such=r'\d\. (und \d\. )?(Feld|Quadrant)|punktsymmetrisch|Symmetriezentrum',
+         erledigt=['T:funktionen.gebrochen#151', 'T:funktionen.gebrochen#157', 'T:funktionen.gebrochen#159', 'T:funktionen.gebrochen#162']),
     dict(thema='funktionen.gebrochen', etappe='beurteilen', ort='woerter', neu=QUADRANT,
          fehlt='Nummerierung der Felder/Quadranten', such=r'\d\. (und \d\. )?(Feld|Quadrant)',
          erledigt=['T:funktionen.gebrochen#214']),
@@ -94,9 +97,9 @@ VORSCHLAEGE = [
          erledigt=['T:funktionen.gebrochen#225'],
          einzeln={'T:funktionen.gebrochen#60': 'verlangt f(x) = 2 zu lösen (Stoff der Etappe Achsenpunkte): verschieben',
                   'T:funktionen.gebrochen#76': 'fragt die Nullstelle (Stoff der Etappe Achsenpunkte): verschieben'}),
-    dict(thema='funktionen.gebrochen', etappe='achsenpunkte', ort='woerter', neu=FE, fehlt='Einheit FE (Flächeneinheiten)', such=r'\bFE\b',
-         erledigt=['T:funktionen.gebrochen#108'],
-         einzeln={'T:funktionen.gebrochen#93': 'zweite Einheit hl: im Text „Hektoliter (1 hl = 100 l)“ oder in Litern'}),
+    dict(thema='funktionen.gebrochen', etappe='achsenpunkte', ort='woerter', neu=[FE, ['hl', 'Hektoliter: 1 hl = 100 l']],
+         fehlt='Einheiten FE (Flächeneinheiten) und hl (Hektoliter)', such=r'\bFE\b|\bhl\b',
+         erledigt=['T:funktionen.gebrochen#108', 'T:funktionen.gebrochen#93']),
     dict(thema='gleichungen.formeln', etappe='ein_schritt', ort='woerter',
          neu=['Probe', 'die gefundene Zahl einsetzen und nachrechnen, ob die Formel dann stimmt'],
          fehlt='Wort Probe (erst in Etappe 3 erklärt)', such=r'Probe',
@@ -106,9 +109,6 @@ VORSCHLAEGE = [
                     'T:gleichungen.formeln#23': 'Formel ρ = m : V muss im Text stehen'},
          einzeln={'T:gleichungen.formeln#2': 'schon berichtigt (BB5-03)',
                   'T:gleichungen.formeln#7': '1/b als Umstellungsziel geht über die Karte hinaus: in den Vorrat bonus'}),
-    dict(thema='gleichungen.formeln', etappe='einsetzen', ort='woerter', neu=['ρ = m : V', 'Dichte = Masse : Volumen, zum Beispiel in g/cm³'],
-         fehlt='Dichteformel ρ = m : V', such=r'Dichte|ρ',
-         erledigt=['T:gleichungen.formeln#155']),
     dict(thema='gleichungen.formeln', etappe='geometrie', ort='woerter',
          neu=['Trapez', 'ein Viereck mit zwei parallelen Seiten a und c. Fläche: A = (a + c) · h : 2'],
          fehlt='Trapezformel (die Karte nennt nur das Dreieck)', such=r'Trapez',
@@ -126,11 +126,6 @@ VORSCHLAEGE = [
     dict(thema='groessen.indirekt', etappe='unterscheiden', ort='woerter', neu=TABELLE, fehlt='Tabellenkalkulation: Zelle und Formel', such=r'=\d+/A\d|Tabellenkalkulation',
          erledigt=['T:groessen.indirekt#296'],
          einzeln={'T:groessen.indirekt#245': 'Kehrwert x → 1/y: zu schwer für eine Übung, in den Vorrat bonus'}),
-    dict(thema='groessen.indirekt', etappe='sach', ort='woerter',
-         neu=['Zahnräder', 'Greifen zwei Zahnräder ineinander, ist Zähne mal Umdrehungen bei beiden gleich: indirekt proportional'],
-         fehlt='Zahnrad-Regel (nur im Tipp)', such=r'Zahnr',
-         erledigt=['T:groessen.indirekt#268', 'T:groessen.indirekt#284'],
-         einzeln={'T:groessen.indirekt#261': 'Hebelgesetz (Physik): Satz zum Gleichgewicht in den Text, wie in der Wippe-Aufgabe davor'}),
     dict(thema='messen.koerper_darstellung', etappe='netz', ort='woerter',
          neu=['Katheten', 'die beiden Seiten am rechten Winkel; die Seite gegenüber heißt Hypotenuse'],
          fehlt='Wörter Kathete/Hypotenuse (Pythagoras erst Klasse 9)', such=r'Kathete|Hypotenuse',
@@ -139,23 +134,22 @@ VORSCHLAEGE = [
          fehlt='Schreibweise „36π“ (erst in der Etappe exakt)', such=r'\dπ',
          erledigt=['T:messen.kreisberechnung#60'],
          einzeln={'R:K9B-V071': 'überladen (Weg A und B in einem Block): Weg B kürzen'}),
-    dict(thema='messen.kreisberechnung', etappe='sektor', ort='woerter', neu=['Kreissektor', 'ein anderes Wort für Kreisausschnitt'],
-         fehlt='Wort Kreissektor (die Karte sagt Kreisausschnitt)', such=r'Kreissektor',
-         erledigt=['R:K9B-V080', 'R:K9B-V081'],
+    dict(thema='messen.kreisberechnung', etappe='sektor', ort='woerter',
+         neu=[['Kreissektor', 'ein anderes Wort für Kreisausschnitt'], ['Kreisdiagramm', 'ein Kreis, der in Ausschnitte geteilt ist; jeder Ausschnitt zeigt einen Anteil']],
+         fehlt='Wörter Kreissektor (die Karte sagt Kreisausschnitt) und Kreisdiagramm', such=r'Kreissektor|Kreisdiagramm',
+         erledigt=['R:K9B-V080', 'R:K9B-V081', 'T:messen.kreisberechnung#189'],
          einzeln={'R:K9B-V079': 'schon ersetzt (B:BB3-60 sagt Kreisausschnitt)',
-                  'T:messen.kreisberechnung#165': 'schon berichtigt (BB5-30)',
-                  'T:messen.kreisberechnung#189': '„Kreisdiagramm“ ohne Bild: Wort streichen (die 15 % stehen im Text)'}),
+                  'T:messen.kreisberechnung#165': 'schon berichtigt (BB5-30)'}),
     dict(thema='messen.kreisberechnung', etappe='zusammengesetzt', ort='woerter', neu=['Sehne', 'eine Strecke zwischen zwei Punkten auf dem Kreisrand'],
          fehlt='Wort Sehne', such=r'Sehne',
          teilweise={'T:messen.kreisberechnung#201': 'Bild zeigt einen ganzen Kreis statt des Viertelkreises: Grafik berichtigen'}),
     dict(thema='messen.prisma_zylinder', etappe='prisma_volumen', ort='woerter',
-         neu=['Querschnitt', 'die Fläche, die man sieht, wenn man das Prisma quer durchschneidet; beim geraden Prisma so groß wie die Grundfläche G'],
-         fehlt='Wort Querschnitt (erst in prisma_umstellen erklärt)', such=r'Querschnitt',
-         erledigt=['T:messen.prisma_zylinder#10', 'T:messen.prisma_zylinder#13', 'T:messen.prisma_zylinder#31'],
+         neu=[['Querschnitt', 'die Fläche, die man sieht, wenn man das Prisma quer durchschneidet; beim geraden Prisma so groß wie die Grundfläche G'],
+              ['Katheten', 'die beiden Seiten am rechten Winkel eines Dreiecks']],
+         fehlt='Wörter Querschnitt (erst in prisma_umstellen erklärt) und Kathete', such=r'Querschnitt|Kathete',
+         erledigt=['T:messen.prisma_zylinder#10', 'T:messen.prisma_zylinder#13', 'T:messen.prisma_zylinder#31', 'R:S3-V058', 'R:K8-V143'],
          teilweise={'T:messen.prisma_zylinder#23': 'zusätzlich überladen: Beine und Gewicht streichen'},
-         einzeln={'T:messen.prisma_zylinder#18': 'zweites Zeichen h_D, und der Tipp nennt Option 2 fast wörtlich: Text und Tipp korrigieren',
-                  'R:S3-V058': 'zweites Wort Kathete: im Text „Seite am rechten Winkel“ (wie die übrigen Aufgaben)',
-                  'R:K8-V143': 'zweites Wort Kathete: im Text „Seiten am rechten Winkel“'}),
+         einzeln={'T:messen.prisma_zylinder#18': 'drittes Zeichen h_D, und der Tipp nennt Option 2 fast wörtlich: Text und Tipp korrigieren'}),
     dict(thema='messen.prisma_zylinder', etappe='cavalieri', ort='woerter', neu=['h_D', 'die Höhe im Dreieck (D wie Dreieck), nicht die Körperhöhe h'],
          fehlt='Zeichen h_D', such=r'h_D',
          erledigt=['T:messen.prisma_zylinder#272']),
@@ -188,8 +182,12 @@ NICHT = {   # über die Erklärung nicht lösbar (Lesungs-Einträge der Auswahl 
     'R:R14-V136': 'Schluss auf 1 Sekunde ist Stoff der Etappe „einheit“: verschieben',
     'R:R14-V138': 'überladen (sechs Zahlen, zwei unnötig) und dreischrittig: kürzen',
     'R:R14-V140': 'Schluss auf die Einheit mit Zeitumrechnung (Etappe „einheit“): verschieben',
-    'R:R14-V087': 'Volumen ist ein eigenes Thema (messen.volumen); eine Ergänzung nähme es vorweg: Höhe angeben oder sperren',
-    'R:K6-V185': 'Volumen ist ein eigenes Thema (messen.volumen): sperren oder verschieben',
+    'R:R14-V087': 'Entscheidung Nutzer: in die Volumen-Etappe (messen.volumen) verschieben – dort neu einfügen, hier sperren; Formel nicht vorziehen',
+    'R:K6-V185': 'Entscheidung Nutzer: in die Volumen-Etappe (messen.volumen) verschieben – dort neu einfügen, hier sperren; Formel nicht vorziehen',
+    'T:gleichungen.formeln#155': 'Entscheidung Nutzer: Physikformel ρ = m : V in den Aufgabentext (nicht ins Wörterbuch der Mathe-Karte)',
+    'T:groessen.indirekt#268': 'Entscheidung Nutzer: Zahnrad-Regel (Zähne · Umdrehungen gleich) in den Aufgabentext',
+    'T:groessen.indirekt#284': 'Entscheidung Nutzer: Zahnrad-Regel (Zähne · Umdrehungen gleich) in den Aufgabentext',
+    'T:groessen.indirekt#261': 'Entscheidung Nutzer: Hebelgesetz (Gewicht · Abstand gleich) in den Aufgabentext',
     'R:K6-V198': 'Foto ohne Zeilenumbrüche: Zeilen untereinander setzen',
     'T:funktionen.gebrochen#13': 'Gleichung lösen ist Stoff der Etappe Achsenpunkte: verschieben',
     'T:funktionen.gebrochen#39': 'quadratischer Nenner (binomische Formel): in den Vorrat bonus',
@@ -211,13 +209,14 @@ NICHT = {   # über die Erklärung nicht lösbar (Lesungs-Einträge der Auswahl 
 }
 NICHT_BB = [  # Befunde aus BB5/BB6, die keine Erklärung löst
     dict(quelle='BB5 README', etappe='messen.koerper_darstellung/netz', aufgaben='#47, #49, #55, #58, #70; #51, #52, #74',
-         grund='Würfelnetz-Aufgaben in der Etappe „Netze von Prismen“: Die Regeln für Würfelnetze (2 × 2-Block, gegenüberliegende Flächen) passen nicht in einen '
-               'Satz und gehören nicht zum Lernziel der Etappe. Einzeln sperren oder in eine eigene Etappe (Entscheidung offen).'),
+         grund='Würfelnetz-Aufgaben in der Etappe „Netze von Prismen“: Die Regeln für Würfelnetze passen nicht in einen Satz und gehören nicht zum Lernziel '
+               'der Etappe. Entscheidung Nutzer: alle acht sperren (eigene Etappe später); Vorratsnachweis an den Live-Zahlen '
+               '(inhalte/plan/erklaerung-ergaenzungen/wuerfelnetze_lesen.sql).'),
     dict(quelle='BB6 Blindlösung', etappe='raum.pyramide_kegel_kugel/kegel_mantel', aufgaben='BB6-59 (#150)',
          grund='r aus dem Umfang (u = 2πr) und Pythagoras: Transfer-Aufgabe; die Kegel-Karte würde mit einem zweiten Satz überladen. Bleibt Stufe-3-Aufgabe.'),
 ]
 
-KLASSE5 = KLASSE8 = None
+KLASSE_ZUSATZ = {'gleichungen.ungleichungen': 8}     # Entscheidung Projektleiter (zweite Fassung): gehört zu Kind 2, obwohl nicht in den Lesungen
 
 
 def lesen(p):
@@ -235,6 +234,11 @@ def auswahl():
             if set(e['kategorie']) & set('abcdj') or 'Erklärung ergänzen' in e.get('vorschlag', ''):
                 out[e['schluessel']] = (d['thema'], d['klasse'], e)
     return out, klassen
+
+
+def paare_von(neu):
+    """Wörterbuch-Ergänzung: ein Paar [wort, erklärung] oder eine Liste von bis zu zwei Paaren."""
+    return [neu] if isinstance(neu[0], str) else list(neu)
 
 
 def basis(th):
@@ -272,10 +276,13 @@ def bauen():
         alt = json.dumps(inh if v['ort'] == 'merke' else e, ensure_ascii=False)
         if v['ort'] == 'woerter_ersetzen':
             if v['neu'][0] not in [w[0] for w in e.get('woerter') or []]: fehler.append(f'{th}/{et}: zu ersetzendes Wort fehlt')
-            if v['neu'][1] in alt: fehler.append(f'{th}/{et}: Ersatz steht schon da')
+            pass                                        # Ersatz darf schon dastehen (nach --themen)
         elif v['ort'] == 'woerter':
-            if v['neu'][0] in [w[0] for w in e.get('woerter') or []]: fehler.append(f'{th}/{et}: Wort {v["neu"][0]} steht schon im Wörterbuch')
-        elif v['neu'] in alt: fehler.append(f'{th}/{et}: Satz steht schon da')
+            for paar in paare_von(v['neu']):           # schon eingetragen (tools/erklaerung_sql.py --themen) ist kein Fehler; ein anderer Eintrag mit dem Wort schon
+                if paar[0] in [w[0] for w in e.get('woerter') or []] and paar not in (e.get('woerter') or []):
+                    fehler.append(f'{th}/{et}: Wort {paar[0]} steht schon im Wörterbuch')
+            if len(paare_von(v['neu'])) > 2: fehler.append(f'{th}/{et}: mehr als zwei Wörterbucheinträge')
+        elif alt.count(v['neu']) > 1: fehler.append(f'{th}/{et}: Satz steht mehrfach da')
         ids = {}
         for art in ('erledigt', 'teilweise', 'einzeln'):
             for k in (v.get(art) or []):
@@ -292,7 +299,7 @@ def bauen():
         erl = [eintrag(k) for k in v.get('erledigt') or []]
         teil = [eintrag(k, g) for k, g in (v.get('teilweise') or {}).items()]
         einz = [eintrag(k, g) for k, g in (v.get('einzeln') or {}).items()]
-        kl = klassen.get(th) or klassen.get(basis(th))
+        kl = klassen.get(th) or klassen.get(basis(th)) or KLASSE_ZUSATZ.get(th)
         bestand = im_bestand(reg, th, et, v['such'], v.get('mit_weg', False))
         out.append({'thema': th, 'etappe': et, 'etappe_titel': e.get('titel'), 'klasse_lesung': kl,
                     'rang_gruppe': {5: '1 Kind 1 (Klasse 5)', 8: '2 Kind 2 (Klasse 8)'}.get(kl, '3 übrige Themen'),
@@ -318,21 +325,24 @@ def bauen():
             'vorlagen_erledigt': sum(x['vorlagen_erledigt'] for x in out), 'aufgaben_erledigt': sum(x['aufgaben_erledigt'] for x in out),
             'vorlagen_teilweise': sum(x['vorlagen_teilweise'] for x in out), 'aufgaben_teilweise': sum(x['aufgaben_teilweise'] for x in out),
             'vorlagen_einzeln': len(einzeln_alle) + len(NICHT), 'im_bestand_gestuetzt': sum(x['im_bestand']['aufgaben'] for x in out)}
-    return {'stand': STAND, 'auftrag': 'EE1', 'hinweis': 'VORSCHLAG – keine Themen-Datei geändert. Der Nutzer entscheidet je Wortlaut. Erzeugt von tools/erklaerung_vorschlag.py.',
+    return {'stand': STAND, 'auftrag': 'EE1', 'fassung': FASSUNG, 'hinweis': 'VORSCHLAG – keine Themen-Datei geändert. Der Nutzer entscheidet je Wortlaut. Erzeugt von tools/erklaerung_vorschlag.py.',
             'zahlen': zahl, 'ergaenzungen': out, 'ueber_erklaerung_nicht_loesbar': nicht, 'einzelkorrekturen_bei_ergaenzten_etappen': einzeln_alle}, fehler
 
 
 def wortlaut(x):
     n = x['neuer_wortlaut']
-    if isinstance(n, list): return f'Wörterbuch: „{n[0]}“ – {n[1]}' + (' (ersetzt den Eintrag)' if x['ort'] == 'woerter_ersetzen' else '')
+    if isinstance(n, list):
+        return ' und '.join(f'Wörterbuch: „{p[0]}“ – {p[1]}' for p in paare_von(n)) + (' (ersetzt den Eintrag)' if x['ort'] == 'woerter_ersetzen' else '')
     return {'regel': 'Regel, Satz dazu', 'schritte': 'Schritt dazu', 'merke': 'Merke'}[x['ort']] + f': „{n}“'
 
 
 def md(d):
     z = d['zahlen']
-    L = [f'# Erklärungs-Ergänzungen – Vorschlag (EE1, Stand {d["stand"]})', '',
+    L = [f"# Erklärungs-Ergänzungen – Vorschlag (EE1, zweite Fassung, Stand {d['stand']})", "",
          'VORSCHLAG: keine Themen-Datei geändert. Je Etappe eine Ergänzung; der Nutzer entscheidet je Wortlaut. Maschinenlesbar: '
-         '`erklaerung-ergaenzungen-vorschlag.json` (erzeugt von `tools/erklaerung_vorschlag.py`).', '',
+         '`erklaerung-ergaenzungen-vorschlag.json` (erzeugt von `tools/erklaerung_vorschlag.py`). Einspiel-Paket (Datenbank, schule.einheit.inhalt): '
+         '`tools/tests/aus/erklaerung_ee1_{probe,einspielen}.sql` aus `tools/erklaerung_sql.py`; danach dieselben Ergänzungen in die Themen-Dateien '
+         '(`python3 -I tools/erklaerung_sql.py --themen`).', '',
          f'**Zahlen:** {z["etappen"]} Etappen. Auswahl der Lesung: {z["auswahl_lesung_vorlagen"]} Vorlagen ({z["auswahl_lesung_aufgaben"]} Aufgaben). '
          f'Damit erledigt: {z["vorlagen_erledigt"]} Vorlagen ({z["aufgaben_erledigt"]} Aufgaben); teilweise (Rest einzeln): {z["vorlagen_teilweise"]} '
          f'({z["aufgaben_teilweise"]} Aufgaben); einzeln bzw. über die Erklärung nicht lösbar: {z["vorlagen_einzeln"]} Vorlagen. '

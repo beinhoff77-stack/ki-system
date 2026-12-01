@@ -1,0 +1,839 @@
+{
+ "_hinweis": "Redaktionelle Festlegungen für Lernkarten ohne automatische Zuordnung (Format: thema -> lernkarte -> regel, weitere, begruendung). Von Hand gepflegt; tools/regelbezug_lernkarten.py übernimmt sie mit quelle „redaktion“. regel null = ausdrücklich keine Regel. Gilt nur für Karten, die sonst offen wären.",
+ "abbildungen.aehnlichkeit": {
+  "schwerpunkt": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Der Schwerpunkt als Mittelwert der Eckpunkt-Koordinaten (und 2 : 1 auf der Seitenhalbierenden) steht in keiner Regel; „Ähnlich“ würde ein Kind hier nicht weiterbringen. Lücke im Universum."
+  }
+ },
+ "abbildungen.kongruenz": {
+  "punktspiegelung": {
+   "regel": "id.geometrie.deckungsgleich",
+   "weitere": [],
+   "begruendung": "Spiegeln an einem Punkt ist eine Deckungsabbildung (Ergänzung N-G11 ordnet sie der Idee „Deckungsgleich“ zu), wie die übrigen Abbildungen des Themas."
+  }
+ },
+ "bruch.brueche": {
+  "bruchteil_von": {
+   "regel": "id.zahlen.schreibweisen",
+   "weitere": [
+    "rr.verhaeltnis"
+   ],
+   "begruendung": "Ergänzung N-Z15 ordnet „Bruchteil einer Größe“ der Idee Schreibweisen zu; erst durch den Nenner, dann mal Zähler ist auch „erst auf eins, dann auf viele“."
+  },
+  "anteil_bestimmen": {
+   "regel": "id.zahlen.schreibweisen",
+   "weitere": [
+    "rr.kuerzen"
+   ],
+   "begruendung": "Teil durch Ganzes als Bruch schreiben und kürzen: der Anteil als Bruch (eine der Schreibweisen derselben Zahl)."
+  },
+  "ganzes_bestimmen": {
+   "regel": "id.zahlen.schreibweisen",
+   "weitere": [
+    "id.verhaeltnisse.wert_fuer_eins"
+   ],
+   "begruendung": "Ergänzung N-Z16 ordnet „Das Ganze aus dem Teil“ den Schreibweisen zu; rückwärts über „ein Teil“ ist Wert für eins."
+  },
+  "ggt": {
+   "regel": "id.zahlen.bausteine",
+   "weitere": [
+    "rr.kuerzen"
+   ],
+   "begruendung": "Teiler und ggT gehören zu den Bausteinen (Primzahlen, Teiler, Vielfache); der ggT dient dem Kürzen."
+  },
+  "verhaeltnis_kuerzen": {
+   "regel": "rr.kuerzen",
+   "weitere": [
+    "id.verhaeltnisse.groesse"
+   ],
+   "begruendung": "Beide Zahlen durch dieselbe Zahl teilen ist Kürzen; vorher gleiche Einheiten herstellen (Größe)."
+  },
+  "gleichwertig": {
+   "regel": "rr.kuerzen",
+   "weitere": [
+    "rr.verhaeltnis"
+   ],
+   "begruendung": "Beide Zahlen mit derselben Zahl malnehmen oder teilen ist Erweitern und Kürzen; das Ergebnis dient der Verhältnisgleichung."
+  },
+  "gemischte_zahlen": {
+   "regel": "id.zahlen.schreibweisen",
+   "weitere": [],
+   "begruendung": "Ergänzung N-Z13/N-Z14 ordnen die Umwandlung gemischte Zahl / unechter Bruch den Schreibweisen zu."
+  },
+  "kgv": {
+   "regel": "id.zahlen.bausteine",
+   "weitere": [
+    "rr.bruchrechnen"
+   ],
+   "begruendung": "Vielfache und kgV gehören zu den Bausteinen; das kgV liefert den Hauptnenner beim Bruchrechnen."
+  },
+  "vergleichen": {
+   "regel": "rr.kuerzen",
+   "weitere": [
+    "id.zahlen.zahlengerade"
+   ],
+   "begruendung": "Ungleiche Nenner werden durch Erweitern auf den Hauptnenner gebracht; danach entscheidet der Zähler (links ist kleiner)."
+  },
+  "zahlbereiche": {
+   "regel": "id.zahlen.zahlengerade",
+   "weitere": [],
+   "begruendung": "Die Karte lehrt Brüche und negative Brüche am Zahlenstrahl: weiter links ist kleiner."
+  }
+ },
+ "bruch.dezimal": {
+  "stellenwerte": {
+   "regel": "rr.stellenwert",
+   "weitere": [
+    "id.zahlen.buendeln"
+   ],
+   "begruendung": "Der Platz bestimmt den Wert einer Ziffer, auch hinter dem Komma; zehn Hundertstel sind ein Zehntel (Bündeln)."
+  },
+  "vergleichen_ordnen": {
+   "regel": "id.zahlen.zahlengerade",
+   "weitere": [
+    "rr.stellenwert"
+   ],
+   "begruendung": "Ergänzung N-Z17 ordnet das Vergleichen der Idee Zahlengerade zu; Endnullen und Stellen kommen aus dem Stellenwert."
+  },
+  "runden": {
+   "regel": "rr.stellenwert",
+   "weitere": [
+    "id.zahlen.buendeln"
+   ],
+   "begruendung": "Runden heißt auf eine Stelle (Rundungsstelle) schauen; das Regel-Universum führt Runden unter „Bündeln in Zehnern“ (Gesetz Z2, Verweis V-20)."
+  }
+ },
+ "bruch.prozent_grundwert": {
+  "zurueck": {
+   "regel": "id.verhaeltnisse.prozent",
+   "weitere": [
+    "rr.gegenrechnung"
+   ],
+   "begruendung": "Zurück zum Grundwert heißt durch den Prozentfaktor teilen (Ergänzung N-V02 ordnet Prozent zu); Teilen macht das Malnehmen rückgängig."
+  }
+ },
+ "bruch.rechnen": {
+  "dezimal_mal": {
+   "regel": "rr.stellenwert",
+   "weitere": [],
+   "begruendung": "Ohne Komma rechnen und die Nachkommastellen zählen, also das Komma um Stellen verschieben: Stellenwert."
+  },
+  "dezimal_geteilt": {
+   "regel": "rr.stellenwert",
+   "weitere": [
+    "rr.kuerzen"
+   ],
+   "begruendung": "Das Komma bei beiden Zahlen gleich weit verschieben ist Stellenwert-Verschiebung und zugleich Erweitern mit einer Zehnerpotenz."
+  }
+ },
+ "funktionen.betrag": {
+  "betrag": {
+   "regel": "id.zahlen.zahlengerade",
+   "weitere": [],
+   "begruendung": "Betrag = Abstand von 0 auf der Zahlengeraden."
+  },
+  "graph": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [],
+   "begruendung": "Der Knickpunkt S(d | e) und die Öffnungsrichtung werden aus der Gleichung a · |x − d| + e abgelesen."
+  },
+  "stueckweise": {
+   "regel": "id.zahlen.zahlengerade",
+   "weitere": [
+    "rr.minusklammer"
+   ],
+   "begruendung": "Der Betrag gibt je nach Seite von 0 die Zahl oder ihr Gegenteil; der Fehler ist die nicht ganz negierte Klammer."
+  },
+  "gleichung": {
+   "regel": "id.zahlen.zahlengerade",
+   "weitere": [
+    "id.algebra.gleichung_loesen"
+   ],
+   "begruendung": "|x − d| = c heißt „Abstand c von d“ auf der Zahlengeraden; gesucht sind alle Zahlen, die das erfüllen."
+  },
+  "verstehen": {
+   "regel": "id.zahlen.zahlengerade",
+   "weitere": [],
+   "begruendung": "Aussagen über Beträge testet man mit negativen Zahlen auf der Zahlengeraden (Betrag als Abstand)."
+  }
+ },
+ "funktionen.exponential_log": {
+  "werte": {
+   "regel": "rr.potenz",
+   "weitere": [
+    "rr.reihenfolge"
+   ],
+   "begruendung": "Erst b^x (auch negative Hochzahlen), dann mit a malnehmen; der Fehler (5 · 2)³ ist ein Reihenfolge-Fehler."
+  },
+  "faktor": {
+   "regel": "id.verhaeltnisse.prozent",
+   "weitere": [
+    "id.funktionen.wachstum"
+   ],
+   "begruendung": "Zunahme um p % heißt mit 1 + p/100 malnehmen: genau „Prozent als Faktor“."
+  },
+  "linear_oder_exponentiell": {
+   "regel": "id.funktionen.wachstum",
+   "weitere": [],
+   "begruendung": "Gleiche Differenzen gegen gleiche Quotienten ist wörtlich die Regel „Plus gleich viel gibt eine Gerade, mal gleich viel eine steile Kurve“."
+  },
+  "modell": {
+   "regel": "id.funktionen.wachstum",
+   "weitere": [
+    "rr.potenz"
+   ],
+   "begruendung": "Ein Wachstumsmodell a · 2^(t/T) aufstellen heißt „mal gleich viel“ wiederholen."
+  },
+  "graph": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [
+    "id.funktionen.wachstum"
+   ],
+   "begruendung": "Aus der Gleichung a · b^x folgt, ob der Graph steigt oder fällt und wo er die y-Achse trifft."
+  },
+  "punkte": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [],
+   "begruendung": "Verschieben und Strecken des Graphen wirkt in der Gleichung (x − 3 heißt nach rechts), wie bei der Parabel."
+  },
+  "logfunktion": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "id.funktionen.zuordnung"
+   ],
+   "begruendung": "Die Logarithmusfunktion ist die Umkehrung von b^x: „Hoch rechnet hin, … zurück“."
+  }
+ },
+ "funktionen.gebrochen": {
+  "definitionsmenge": {
+   "regel": "id.algebra.erlaubte_zahlen",
+   "weitere": [
+    "id.funktionen.gleichung_form"
+   ],
+   "begruendung": "Die Karte lehrt „Nenner gleich 0 setzen und dieses x streichen“, also genau „Durch null teilen geht nie – prüfe das zuerst“."
+  },
+  "asymptoten": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [
+    "id.algebra.erlaubte_zahlen"
+   ],
+   "begruendung": "Die Asymptoten x = −b und y = c liest man aus der Form a/(x + b) + c ab; die senkrechte ist der verbotene Nenner-Wert."
+  },
+  "achsenpunkte": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [
+    "id.algebra.gleichung_loesen"
+   ],
+   "begruendung": "f(0) einsetzen (zu x gehört y) und Nullstelle (y = 0) auseinanderhalten; wie bei funktionen.grundbegriffe/nullstellen, die Nullstelle selbst ist eine zu lösende Gleichung."
+  },
+  "parameter": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [],
+   "begruendung": "Wie b und c in der Gleichung den Graphen nach rechts/links und oben/unten verschieben, ist der Kern von „Die Gleichung verrät die Form“."
+  },
+  "beurteilen": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [
+    "id.algebra.erlaubte_zahlen"
+   ],
+   "begruendung": "Aussagen über die Hyperbel prüft man an Asymptoten und Definitionsmenge, die aus der Gleichungsform folgen; „nie genau 0“ hängt am verbotenen Nenner."
+  }
+ },
+ "funktionen.grundbegriffe": {
+  "funktionswert": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [
+    "rr.reihenfolge"
+   ],
+   "begruendung": "x einsetzen und das zugehörige y ausrechnen ist die Zuordnung; der Fehler (2 + 3) · 5 statt 2 · 5 + 3 ist ein Reihenfolge-Fehler."
+  },
+  "punkt_graph": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [],
+   "begruendung": "Punktprobe heißt: zu x = 4 das y bestimmen und vergleichen; der Fehler x und y vertauscht ist ein Zuordnungs-Fehlbild."
+  }
+ },
+ "funktionen.linear": {
+  "ablesen": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [
+    "id.funktionen.wachstum"
+   ],
+   "begruendung": "m und t liest man aus der Form y = m · x + t; m ist zugleich der gleichbleibende Zuwachs je Schritt."
+  },
+  "graph_ablesen": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [
+    "id.funktionen.wachstum"
+   ],
+   "begruendung": "Zeichnen und Ablesen verbindet Gleichung und Graph (Ergänzung N-U03 ordnet die Idee „Gleichung und Form“ zu); das Steigungsdreieck ist der gleiche Zuwachs je Schritt."
+  },
+  "schnittpunkte": {
+   "regel": "id.algebra.gleichung_loesen",
+   "weitere": [
+    "rr.waage",
+    "id.funktionen.zuordnung"
+   ],
+   "begruendung": "Schnittpunkt = die x suchen, für die beide Terme gleich sind, also eine Gleichung lösen; das Umformen dabei ist die Waage."
+  }
+ },
+ "funktionen.potenz": {
+  "werte": {
+   "regel": "rr.reihenfolge",
+   "weitere": [
+    "id.funktionen.zuordnung"
+   ],
+   "begruendung": "Erst potenzieren, dann mal a, negative Zahlen in Klammern: Reihenfolge; das Einsetzen selbst ist Zuordnung."
+  },
+  "symmetrie": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [],
+   "begruendung": "Gerader oder ungerader Exponent in der Gleichung verrät die Symmetrie des Graphen."
+  },
+  "verlauf": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [],
+   "begruendung": "Exponent und Vorzeichen von a in der Gleichung bestimmen den Verlauf des Graphen."
+  },
+  "parameter": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [
+    "id.algebra.gleichung_loesen"
+   ],
+   "begruendung": "Ein Punkt (u | v) gehört zum Graphen: einsetzen und nach a auflösen, wie bei der Punktprobe."
+  },
+  "negativ": {
+   "regel": "rr.potenz",
+   "weitere": [
+    "id.funktionen.gleichung_form"
+   ],
+   "begruendung": "x⁻ⁿ ist der Kehrwert 1/xⁿ; der Fehler „negativer Exponent = negatives Ergebnis“ steht bei den Potenz-Fehlbildern."
+  },
+  "umkehrbar": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [],
+   "begruendung": "Umkehrbar heißt: zu jedem y genau ein x; die Karte baut auf „zu jedem x genau ein y“ auf."
+  },
+  "linear": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [
+    "rr.gegenrechnung"
+   ],
+   "begruendung": "x und y vertauschen und nach y auflösen; Umkehren heißt rückwärts rechnen."
+  },
+  "wurzelfunktion": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "id.funktionen.zuordnung"
+   ],
+   "begruendung": "Wurzel kehrt Quadrieren bzw. hoch drei um (nur für x ≥ 0): „Hoch rechnet hin, die Wurzel rechnet zurück“."
+  },
+  "quadratisch": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "rr.gegenrechnung"
+   ],
+   "begruendung": "Umkehrung des Quadrierens ist Wurzelziehen, die Rechenschritte werden rückwärts genommen."
+  },
+  "spiegeln": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [],
+   "begruendung": "Aus P(a | b) wird P′(b | a): x und y werden getauscht, das Spiegeln an y = x ist nur die Zeichnung dazu."
+  }
+ },
+ "funktionen.umkehr": {
+  "umkehrbar": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [],
+   "begruendung": "Wie funktionen.potenz/umkehrbar: umkehrbar heißt, jedes y gehört zu genau einem x."
+  },
+  "werte": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [],
+   "begruendung": "Aus f(a) = b folgt f⁻¹(b) = a: die Zuordnung rückwärts lesen."
+  },
+  "linear": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [
+    "rr.gegenrechnung"
+   ],
+   "begruendung": "x und y vertauschen und nach y auflösen; rückwärts rechnen."
+  },
+  "quadratisch": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "rr.gegenrechnung"
+   ],
+   "begruendung": "Umkehrung von Quadrieren ist Wurzelziehen; die Rechenschritte drehen sich um."
+  },
+  "exp_log": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [],
+   "begruendung": "Der Logarithmus ist die Umkehrung von bˣ und fragt „b hoch wie viel?“ (Fehlbild: Wurzel wie geteilt durch 2 gerechnet)."
+  },
+  "spiegeln": {
+   "regel": "id.funktionen.zuordnung",
+   "weitere": [],
+   "begruendung": "Aus P(a | b) wird P′(b | a): x und y tauschen; wie funktionen.potenz/spiegeln."
+  }
+ },
+ "gleichungen.bruch": {
+  "ueber_kreuz": {
+   "regel": "rr.waage",
+   "weitere": [
+    "id.algebra.erlaubte_zahlen"
+   ],
+   "begruendung": "Über Kreuz multiplizieren heißt beide Seiten mit beiden Nennern malnehmen, also auf beiden Seiten dasselbe tun; verbotene Nenner-Werte vorher bestimmen."
+  },
+  "scheinloesung": {
+   "regel": "id.algebra.erlaubte_zahlen",
+   "weitere": [
+    "id.algebra.gleichung_loesen"
+   ],
+   "begruendung": "Eine Lösung gilt nur, wenn sie in der Definitionsmenge liegt: „Durch null teilen geht nie – prüfe das zuerst“."
+  }
+ },
+ "gleichungen.exponential": {
+  "logarithmus": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [],
+   "begruendung": "Der Logarithmus ist die Hochzahl, die aus b die Zahl x macht: b^y = x ⇔ y = log_b(x)."
+  },
+  "gleiche_basis": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "rr.potenz"
+   ],
+   "begruendung": "Beide Seiten als Potenz derselben Basis schreiben und die Hochzahlen vergleichen; dabei wird mit Potenzen umgegangen."
+  },
+  "mit_log_loesen": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "rr.waage"
+   ],
+   "begruendung": "Mit dem Logarithmus nach der Hochzahl auflösen; vorher die Potenz allein stellen (durch 3 teilen, wie bei der Waage)."
+  },
+  "potenzregel": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "rr.potenz"
+   ],
+   "begruendung": "log_b(a^r) = r · log_b(a): Logarithmus und Potenz gehören zusammen."
+  },
+  "wachstum": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [
+    "id.funktionen.wachstum",
+    "id.verhaeltnisse.prozent"
+   ],
+   "begruendung": "Die Zeit t aus a · q^t = Ziel erhält man mit dem Logarithmus; der Faktor q = 1 + p/100 ist Prozent als Faktor."
+  },
+  "verstehen": {
+   "regel": "id.zahlen.hoch_zurueck",
+   "weitere": [],
+   "begruendung": "Logarithmen gibt es nur von positiven Zahlen, log_b(1) = 0: Aussagen über Hochzahl und Rückfrage."
+  }
+ },
+ "gleichungen.linear": {
+  "klammern": {
+   "regel": "rr.ausmultiplizieren",
+   "weitere": [
+    "rr.minusklammer",
+    "rr.waage"
+   ],
+   "begruendung": "Die Karte lehrt, zuerst die Klammern aufzulösen (jeder Teil wird malgenommen, Minusklammer); danach löst die Waage. Die Aufgaben tendieren zur Waage (5 von 8), die Erklärung zum Ausmultiplizieren."
+  }
+ },
+ "gleichungen.polynom": {
+  "ausklammern": {
+   "regel": "id.algebra.hoeherer_grad",
+   "weitere": [
+    "rr.nullprodukt",
+    "rr.ausmultiplizieren"
+   ],
+   "begruendung": "Fehlt das Zahlglied, klammert man x aus und setzt jeden Faktor 0; nicht durch x teilen, sonst geht eine Lösung verloren."
+  },
+  "nullprodukt": {
+   "regel": "rr.nullprodukt",
+   "weitere": [
+    "id.algebra.hoeherer_grad"
+   ],
+   "begruendung": "Jeden Faktor einzeln gleich 0 setzen ist der Satz vom Nullprodukt."
+  },
+  "substitution": {
+   "regel": "id.algebra.hoeherer_grad",
+   "weitere": [
+    "id.zahlen.hoch_zurueck"
+   ],
+   "begruendung": "Biquadratische Gleichung: z = x² setzen, lösen, dann zurück auf x (Wurzel ziehen, nur z ≥ 0)."
+  },
+  "vielfachheit": {
+   "regel": "rr.nullprodukt",
+   "weitere": [
+    "id.algebra.hoeherer_grad"
+   ],
+   "begruendung": "Nullstellen aus der Produktform lesen: Faktor (x − a) k-mal heißt k-fache Nullstelle."
+  },
+  "verstehen": {
+   "regel": "id.algebra.hoeherer_grad",
+   "weitere": [],
+   "begruendung": "Aussagen über die Lösungszahl bei Grad n; die Regel „Höherer Grad“ gibt den Rahmen."
+  }
+ },
+ "groessen.einheiten": {
+  "kommaschreibweise": {
+   "regel": "id.verhaeltnisse.groesse",
+   "weitere": [
+    "rr.stellenwert"
+   ],
+   "begruendung": "Die Ergänzung zum Regel-Universum (N-V01) ordnet die Kommaschreibweise der Idee „Größe“ zu; die Stellen hinter dem Komma sind Stellenwerte."
+  }
+ },
+ "messen.flaechen": {
+  "sachaufgaben": {
+   "regel": "id.flaeche_raum.auslegen",
+   "weitere": [
+    "id.flaeche_raum.aus_dem_rechteck"
+   ],
+   "begruendung": "Die Frage „Rand oder Fläche?“ ist der Unterschied Umfang gegen Auslegen und Zählen (Fehlbild der Regel: Umfang statt Fläche); gerechnet wird mit Rechteckformeln."
+  }
+ },
+ "messen.koerper_darstellung": {
+  "schraegbild": {
+   "regel": "id.flaeche_raum.haut",
+   "weitere": [],
+   "begruendung": "Das Schrägbild zeigt den Körper im Raum; die Regel „Haut des Körpers“ nennt Netz und Schrägbild ausdrücklich (Ergänzung N-F08)."
+  }
+ },
+ "messen.kreisberechnung": {
+  "umfang": {
+   "regel": "id.flaeche_raum.aus_dem_rechteck",
+   "weitere": [
+    "id.geometrie.aehnlich"
+   ],
+   "begruendung": "Wie die übrigen Kreis-Karten des Themas; Fehlbild „Durchmesser statt Radius“ steht dort. Dass u : d für jeden Kreis gleich (π) ist, ist Ähnlichkeit."
+  }
+ },
+ "messen.prisma_zylinder": {
+  "prisma_umstellen": {
+   "regel": "id.flaeche_raum.aus_dem_quader",
+   "weitere": [
+    "id.flaeche_raum.aus_dem_rechteck"
+   ],
+   "begruendung": "V = G · h wird nach h umgestellt (Grundfläche mal Höhe); die Trapez-Grundfläche kommt aus dem Rechteck."
+  },
+  "zylinder_volumen": {
+   "regel": "id.flaeche_raum.aus_dem_quader",
+   "weitere": [
+    "id.flaeche_raum.aus_dem_rechteck"
+   ],
+   "begruendung": "V = G · h mit der Kreisfläche als Grundfläche; Rohr = Grundfläche außen minus innen."
+  },
+  "verstehen": {
+   "regel": "id.flaeche_raum.aus_dem_quader",
+   "weitere": [],
+   "begruendung": "Gleiche Grundfläche und Höhe geben gleiches Volumen (wie die Nachbarkarte cavalieri)."
+  }
+ },
+ "raum.schraegbilder": {
+  "rotation": {
+   "regel": "id.flaeche_raum.haut",
+   "weitere": [
+    "id.flaeche_raum.aus_dem_quader"
+   ],
+   "begruendung": "Rotationskörper (Zylinder, Kegel, Kugel) im Raum sehen wie die übrigen Karten des Themas; Radius und Höhe führen zu Grundfläche mal Höhe."
+  }
+ },
+ "sonder.graphentheorie": {
+  "grundbegriffe": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Graphen (Knoten, Kanten, Grad, Wege); eine Regel mit anderem Thema würde ins Leere führen. Lücke im Universum."
+  },
+  "euler": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Graphen (Knoten, Kanten, Grad, Wege); eine Regel mit anderem Thema würde ins Leere führen. Lücke im Universum."
+  },
+  "kuerzester": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Graphen (Knoten, Kanten, Grad, Wege); eine Regel mit anderem Thema würde ins Leere führen. Lücke im Universum."
+  },
+  "spannbaum": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Graphen (Knoten, Kanten, Grad, Wege); eine Regel mit anderem Thema würde ins Leere führen. Lücke im Universum."
+  },
+  "verstehen": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Graphen (Knoten, Kanten, Grad, Wege); eine Regel mit anderem Thema würde ins Leere führen. Lücke im Universum."
+  }
+ },
+ "sonder.logik": {
+  "aussagen": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Aussagenlogik (Aussage, Verneinung, Wahrheitstafel); jede vorhandene Regel passte nicht. Lücke im Universum."
+  },
+  "negation": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Aussagenlogik (Aussage, Verneinung, Wahrheitstafel); jede vorhandene Regel passte nicht. Lücke im Universum."
+  },
+  "verknuepfen": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Aussagenlogik (Aussage, Verneinung, Wahrheitstafel); jede vorhandene Regel passte nicht. Lücke im Universum."
+  },
+  "tafel": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Aussagenlogik (Aussage, Verneinung, Wahrheitstafel); jede vorhandene Regel passte nicht. Lücke im Universum."
+  },
+  "folgerung": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Regel-Universum hat keine Regel zu Aussagenlogik (Aussage, Verneinung, Wahrheitstafel); jede vorhandene Regel passte nicht. Lücke im Universum."
+  }
+ },
+ "sonder.optimierung": {
+  "bereich": {
+   "regel": "id.algebra.gleichung_loesen",
+   "weitere": [],
+   "begruendung": "Ein Punkt ist zulässig, wenn er alle Ungleichungen erfüllt: Einsetzen und prüfen, ob die Aussage stimmt (Ungleichungen gehören zu „Gleichung lösen“)."
+  },
+  "aufstellen": {
+   "regel": "id.algebra.gleichung_loesen",
+   "weitere": [],
+   "begruendung": "Bedingungen als Ungleichungen schreiben (höchstens ≤, mindestens ≥); die Regel behandelt Ungleichungen mit Grenzen. Nur grob passend."
+  },
+  "ecken": {
+   "regel": "id.algebra.gleichung_loesen",
+   "weitere": [],
+   "begruendung": "Eckpunkt = Schnitt zweier Randgeraden, ausgerechnet mit einem Gleichungssystem."
+  },
+  "optimum": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Das Optimum an den Ecken finden (Zielfunktion einsetzen und vergleichen) ist eine Arbeitsweise, keine Regel des Universums."
+  },
+  "sach": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Variablen, Bedingungen, Ecken, Vergleich und Antwortsatz sind eine Arbeitsweise (Ansatz, Antwort im Sachzusammenhang), keine Regel des Universums."
+  }
+ },
+ "stochastik.grundbegriffe": {
+  "rel_haeufigkeit": {
+   "regel": "id.daten.anteil",
+   "weitere": [
+    "id.verhaeltnisse.prozent"
+   ],
+   "begruendung": "Relative Häufigkeit ist der Anteil an allen Versuchen (wie laplace/begriffe in diesem Thema); die Angabe in Prozent folgt der Prozent-Regel."
+  }
+ },
+ "stochastik.mehrstufig": {
+  "pfad_mult": {
+   "regel": "id.daten.stufen",
+   "weitere": [
+    "rr.bruchrechnen"
+   ],
+   "begruendung": "Entlang eines Pfades wird multipliziert: „Am Pfad entlang mal“."
+  },
+  "pfad_add": {
+   "regel": "id.daten.stufen",
+   "weitere": [],
+   "begruendung": "Die Pfade eines Ereignisses werden addiert: „Pfade zusammen plus“."
+  },
+  "ohne_zuruecklegen": {
+   "regel": "id.daten.stufen",
+   "weitere": [],
+   "begruendung": "Ergänzung N-D10 ordnet „Ziehen ohne Zurücklegen“ den Stufen zu: Äste der zweiten Stufe ändern sich."
+  },
+  "unabhaengig": {
+   "regel": "id.daten.stufen",
+   "weitere": [
+    "id.daten.anteil"
+   ],
+   "begruendung": "Unabhängig heißt P(A ∩ B) = P(A) · P(B): entlang des Pfades mal."
+  },
+  "gegenereignis": {
+   "regel": "id.daten.anteil",
+   "weitere": [
+    "id.daten.stufen"
+   ],
+   "begruendung": "Mindestens einmal über das Gegenereignis 1 − P(keinmal); wie stochastik.grundbegriffe/gegenereignis und Verweis V-07."
+  },
+  "baum_ergaenzen": {
+   "regel": "id.daten.stufen",
+   "weitere": [
+    "rr.gegenrechnung"
+   ],
+   "begruendung": "Fehlenden Ast aus dem Pfadprodukt durch Teilen finden: Pfade mal, rückwärts rechnen."
+  },
+  "simulation": {
+   "regel": "id.daten.teil_ganzes",
+   "weitere": [
+    "id.daten.anteil"
+   ],
+   "begruendung": "Erwartete Trefferzahl n · p und Schwanken der relativen Häufigkeit (Ergänzung N-D11 ordnet „Vom Teil aufs Ganze“ zu)."
+  },
+  "pi_schaetzen": {
+   "regel": "id.daten.teil_ganzes",
+   "weitere": [
+    "id.daten.anteil"
+   ],
+   "begruendung": "π aus dem Anteil zufälliger Treffer schätzen (Verweis V-08 ordnet Simulation „Vom Teil aufs Ganze“ zu)."
+  },
+  "verstehen": {
+   "regel": "id.daten.stufen",
+   "weitere": [
+    "id.daten.anteil"
+   ],
+   "begruendung": "Aussagen prüfen: entlang des Pfades mal, zwischen Pfaden plus, Ergebnis zwischen 0 und 1."
+  }
+ },
+ "stochastik.verknuepft": {
+  "schnitt": {
+   "regel": "id.daten.anteil",
+   "weitere": [],
+   "begruendung": "Schnittmenge und Überlappung im Venn-Diagramm als Grundlage der Wahrscheinlichkeit (Verweis V-18 ordnet die Karten dem Anteil zu)."
+  },
+  "verknuepfen": {
+   "regel": "id.daten.anteil",
+   "weitere": [],
+   "begruendung": "∩ und ∪ und P = günstige : mögliche; Verweis V-18."
+  },
+  "additionssatz": {
+   "regel": "id.daten.anteil",
+   "weitere": [],
+   "begruendung": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) rechnet Anteile; Verweis V-18 (Gesetz D16)."
+  },
+  "venn": {
+   "regel": "id.daten.anteil",
+   "weitere": [],
+   "begruendung": "Venn-Diagramm zum Zählen von Anteilen; Verweis V-18."
+  },
+  "mengen_verstehen": {
+   "regel": "id.daten.anteil",
+   "weitere": [],
+   "begruendung": "Aussagen über Mengen und ihre Größen prüfen; Verweis V-18."
+  },
+  "vierfeld": {
+   "regel": "id.daten.anteil",
+   "weitere": [],
+   "begruendung": "Vierfeldertafel: Summen von Zeilen und Spalten, Anteile aus Teil und Ganzem; Nachbarkarte tafel_wkeit hat dieselbe Regel."
+  },
+  "verstehen": {
+   "regel": "id.daten.anteil",
+   "weitere": [],
+   "begruendung": "Wahrscheinlichkeiten liegen zwischen 0 und 1, Gegenereignis und Unvereinbarkeit; Verweis V-18."
+  }
+ },
+ "terme.bruchterme": {
+  "termwert": {
+   "regel": "id.algebra.erlaubte_zahlen",
+   "weitere": [
+    "id.algebra.term",
+    "rr.reihenfolge"
+   ],
+   "begruendung": "Zentral ist: einsetzen und merken, dass der Term bei Nenner 0 nicht definiert ist (Fehler der Karte); Zähler und Nenner werden zuerst getrennt berechnet."
+  }
+ },
+ "terme.quadratische_extreme": {
+  "ergaenzen": {
+   "regel": "rr.ausmultiplizieren",
+   "weitere": [
+    "rr.potenz"
+   ],
+   "begruendung": "Zum Binom (x + b : 2)² ergänzen ist die binomische Formel rückwärts; die Aufgaben tendieren zu Potenzen (3 von 5)."
+  },
+  "scheitelform": {
+   "regel": "id.algebra.term",
+   "weitere": [
+    "id.funktionen.gleichung_form"
+   ],
+   "begruendung": "Ergänzen und wieder abziehen: ein gleichwertiger Term mit demselben Wert."
+  },
+  "extremwert": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [
+    "id.algebra.term"
+   ],
+   "begruendung": "Aus der Scheitelform (x + d)² + e das Minimum oder Maximum ablesen."
+  },
+  "mit_faktor": {
+   "regel": "id.funktionen.gleichung_form",
+   "weitere": [
+    "rr.ausmultiplizieren"
+   ],
+   "begruendung": "Faktor vor x² ausklammern; sein Vorzeichen entscheidet über Minimum oder Maximum."
+  }
+ },
+ "terme.umformen": {
+  "gleichungen_binomisch": {
+   "regel": "rr.ausmultiplizieren",
+   "weitere": [
+    "id.algebra.gleichung_loesen"
+   ],
+   "begruendung": "Beide Seiten ausmultiplizieren (binomische Formeln), dann zusammenfassen und lösen; 5 von 8 Aufgaben tragen diese Regel."
+  }
+ },
+ "zahlen.ganz": {
+  "umkehraufgabe": {
+   "regel": "rr.gegenrechnung",
+   "weitere": [
+    "rr.waage",
+    "rr.plusminus"
+   ],
+   "begruendung": "Die Karte lehrt rückwärts rechnen (aus + 7 wird − 7); Fehlbild der Regel „□ + 7 = 3, also □ = 10“ ist genau der Fehler der Karte."
+  }
+ },
+ "zahlen.potenzen_basis": {
+  "quadrat": {
+   "regel": "rr.potenz",
+   "weitere": [],
+   "begruendung": "Quadratzahlen sind „Zahl mal sich selbst“ (hoch 2); Fehler 14² = 28 steht bei den Potenz-Fehlbildern."
+  }
+ },
+ "zahlen.rechengesetze": {
+  "termaufbau": {
+   "regel": "id.algebra.term",
+   "weitere": [
+    "rr.reihenfolge"
+   ],
+   "begruendung": "Terme nach der letzten Rechnung benennen; die Wörter-Tafel ordnet Summe/Differenz/Produkt der Regel „Term und Variable“ zu, die letzte Rechnung folgt der Reihenfolge."
+  }
+ },
+ "zahlen.schranken": {
+  "grenzen": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Schranken (halbe Rundungseinheit, untere ≤ x < obere) stehen in keiner Regel; „Bündeln“ (Runden) trifft nur den Rand. Lücke im Universum."
+  },
+  "messen": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Messgenauigkeit als ± halbe Einheit steht in keiner Regel. Lücke im Universum."
+  },
+  "summe": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Rechnen mit Schranken bei Summen und Differenzen steht in keiner Regel. Lücke im Universum."
+  },
+  "produkt": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Rechnen mit Schranken bei Produkten und Quotienten steht in keiner Regel. Lücke im Universum."
+  },
+  "entscheiden": {
+   "regel": null,
+   "weitere": [],
+   "begruendung": "Entscheiden mit dem ungünstigsten Fall ist eine Arbeitsweise (Abschätzen), keine Regel; die Schranken-Lücke betrifft das ganze Thema."
+  }
+ }
+}

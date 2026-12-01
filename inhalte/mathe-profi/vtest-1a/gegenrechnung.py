@@ -174,29 +174,30 @@ _zeilen031 = re.findall(r"\b([ABCD]): ([^.]+?) = ([^.]+?)\.", _t031)
 assert len(_zeilen031) == 4, _zeilen031
 _ist031 = {z: all(term(l.replace("□", str(q))) == term(r.replace("□", str(q))) for q in range(200, 10000, 100)) for z, l, r in _zeilen031}
 assert _ist031 == {"A": True, "B": False, "C": True, "D": False}, _ist031
-# Runde 6: Jede Möglichkeit behauptet Tatsachen über die Zeilen B, D (und A, C). Diese werden aus dem Zeilentext nachgeprüft;
-# nur bei der gespeicherten Möglichkeit stimmen alle Behauptungen.
-_glatt = lambda n: n in (10, 100, 1000, 10000)
+# Runde 7: Jede Möglichkeit = Einordnung („Gleich bleiben dabei nur …“) + zwei Wirkungs-Aussagen. Beides wird für □ = 200 … 9 900 nachgerechnet.
+_Q031 = range(200, 10000, 100)
+def _seite(z, s_, q):
+    return term(_z031[z][s_].replace("□", str(q)))
 _z031 = {z: (l, r) for z, l, r in _zeilen031}
-def _zahlen(t):
-    return [int(x) for x in re.findall(r"\d+", t.replace(" 000", "000"))]
-def _getauscht(z):
-    l, r = _z031[z]
-    return [x for x in _zahlen(l)] != [x for x in _zahlen(r)][:len(_zahlen(l))] or [t for t in re.split(r"\s*[·:+−]\s*", l)][0] != re.split(r"\s*[·:+−]\s*", r.replace("(", "").replace(")", ""))[0]
-def _nebeneinander(z, x, y):
-    teile = [t.strip() for t in re.split(r"[·:+−]", _z031[z][0])]
-    return abs(teile.index(str(x)) - teile.index(str(y))) == 1
+def _aussage031(t):
+    t = t.strip()
+    m = re.match(r"bei B zieht man rechts (\d+) statt (\d+) ab", t)
+    if m:   # rechts wird X abgezogen, links Y
+        return all(q - _seite("B", 1, q) == int(m.group(1)) and q - _seite("B", 0, q) == int(m.group(2)) for q in _Q031)
+    m = re.match(r"bei B zieht man rechts (\d+) zu viel ab", t)
+    if m:   # rechts kommt um X weniger heraus als links
+        return all(_seite("B", 0, q) - _seite("B", 1, q) == int(m.group(1)) for q in _Q031)
+    m = re.match(r"bei D ist links (\d+)-mal so viel wie rechts", t)
+    if m:
+        return all(_seite("D", 0, q) == int(m.group(1)) * _seite("D", 1, q) for q in _Q031)
+    m = re.match(r"bei ([BD]) wird .* nur (zu 100 zusammengefasst|früher gerechnet)", t)
+    if m:   # behauptet: die Umformung erhält den Wert
+        return _ist031[m.group(1)]
+    raise ValueError(t)
 def _stimmt031(o):
-    if o.startswith("Bei B wird bei minus zusammengefasst"):
-        return ("−" in _z031["B"][0] and "(" in _z031["B"][1] and ":" in _z031["D"][0] and _z031["D"][1].count(":") == 1
-                and all(set(re.findall(r"[+−·:]", _z031[z][0])) == {"·"} for z in "AC"))
-    if "glatte Zahl" in o:
-        return (not _glatt(75 - 25)) and (not _glatt(25 * 4)) and _glatt(4 * 25) and _glatt(8 * 125)
-    if "getrennt" in o:
-        return (not _nebeneinander("B", 75, 25)) and (not _nebeneinander("D", 25, 4)) and _nebeneinander("A", 4, 25) and _nebeneinander("C", 8, 125)
-    if "getauscht" in o:
-        return _getauscht("B") and _getauscht("D") and not _getauscht("A") and not _getauscht("C")
-    raise ValueError(o)
+    m = re.match(r"Gleich bleiben dabei nur ([ABCD, und]+?); (.+), und (.+)\.$", o)
+    einordnung = set(re.findall(r"[ABCD]", m.group(1)))
+    return einordnung == {z for z, v in _ist031.items() if v} and _aussage031(m.group(2)) and _aussage031(m.group(3))
 wahl_genau("031", _stimmt031)
 wahl("032", "Die Produkte sind gleich groß", 36 * 4375 * 5 == 18 * 4375 * 10)
 zahl("033", (748362 - 199997) - (748362 - 200000 - 3))

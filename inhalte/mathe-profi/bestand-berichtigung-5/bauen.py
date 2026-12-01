@@ -71,6 +71,7 @@ def bauen():
         neu = copy.deepcopy(alt)
         if 'text' in x: neu['f']['text'] = x['text']
         neu['f'].update(x.get('fx') or {})
+        for feld in x.get('f_ohne', ()): neu['f'].pop(feld, None)
         for feld in ('h', 'w', 'a', 'c'):
             if feld in x: neu[feld] = x[feld]
         if 'o' in x:
@@ -101,7 +102,7 @@ def bauen():
         out.append(v)
     sperren = []
     for m, x in enumerate(M.SPERREN, len(P) + 1):
-        k, (_, thema, idx) = f'BB5-{m:02d}', x['q']
+        k, (_, thema, idx) = x['bb'], x['q']
         datei = f'inhalte/themen/{thema}.json'
         alt = lesen(WURZEL / datei)['aufgaben'][idx]
         live = {'id': kn.get(k), 'einheit_id': plan[thema]['id'], 'stufe': alt['s'], 'pool': alt['p'], 'antworttyp': alt['y']}
@@ -110,7 +111,8 @@ def bauen():
                         'ersetzt': {'datei': datei, 'index_in_datei': idx, 'einheit_id': plan[thema]['id'], 'alte_frage_json': alt['f'],
                                     'alte_antworten': alt.get('a'), 'alte_loesung': alt['o'], 'soll_alt': {'tipp': alt.get('h'), 'loesungsweg': alt.get('w')},
                                     'live': live},
-                        'vorrat': vorrat(thema, plan[thema]['id'], alt['l'], [idx])})
+                        'vorrat': vorrat(thema, plan[thema]['id'], alt['l'], alt['p'],
+                                         [y['q'][2] for y in M.SPERREN if y['q'][1] == thema and _lesen_alt(y)['l'] == alt['l'] and _lesen_alt(y)['p'] == alt['p']])})
     out.sort(key=lambda v: v['kennung'])
     return {'stand': STAND, 'paket': 'bestand-berichtigung-5',
             'hinweis': 'VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-3/vorschlag.json; ersetzt.live = Gegenprobe '
@@ -127,18 +129,30 @@ def karte(rows):
             'karte_anwenden_noetig': any(r.get('g') in ('einkleidung', 'transfer', 'pruefung') and r.get('zaehlt') != 'nein' for r in rows)}
 
 
-def vorrat(thema, e, l, weg_idx):
-    """Vorratsnachweis aus dem Bestand im Repo: Übungen der Etappe (Themen-Datei + eingespielte Runden-Pakete; die Paare von BB1–BB4 tauschen 1:1 und
-    ändern Zahl, Stufe und Typ nicht) vorher und nach dem Sperren der Aufgaben weg_idx (Index in der Themen-Datei)."""
-    th = [dict(a) for i, a in enumerate(lesen(WURZEL / f'inhalte/themen/{thema}.json')['aufgaben']) if a['l'] == l and a['p'] == 'uebung']
-    nach_th = [a for i, a in enumerate(lesen(WURZEL / f'inhalte/themen/{thema}.json')['aufgaben']) if a['l'] == l and a['p'] == 'uebung' and i not in weg_idx]
+MINDEST = {'uebung': 6, 'sicherung': 5, 'korrektur': 1}   # uebung: karte_ziel voll; sicherung: größte Nachtest-Menge (nachtest_min_aufgaben 5); korrektur: 1
+
+
+def _lesen_alt(y):
+    return lesen(WURZEL / f'inhalte/themen/{y["q"][1]}.json')['aufgaben'][y['q'][2]]
+
+
+def vorrat(thema, e, l, pool, weg_idx):
+    """Vorratsnachweis aus dem Bestand im Repo: Aufgaben der Etappe im Vorrat pool (Themen-Datei + eingespielte Runden-Pakete; die Paare von BB1–BB5
+    tauschen 1:1 und ändern Zahl, Stufe und Typ nicht) vorher und nach dem Sperren ALLER nur-Sperren-Fälle derselben Etappe und desselben Vorrats (weg_idx).
+    Lernkarten-Regeln (nur Übungen) vorher = nachher; Mindestzahl danach: MINDEST[pool]."""
+    A = lesen(WURZEL / f'inhalte/themen/{thema}.json')['aufgaben']
     aus, _ = R.eingespielt()
-    ro = [r for (ee, _), r in aus.items() if ee == e and r.get('l') == l and r.get('p') == 'uebung']
-    vor, nach = karte(th + ro), karte(nach_th + ro)
-    return {'uebung_vorher': len(th) + len(ro), 'uebung_nachher': len(nach_th) + len(ro), 'davon_runden': len(ro),
+    ro = [r for (ee, _), r in aus.items() if ee == e and r.get('l') == l and r.get('p') == pool]
+    th = [a for a in A if a['l'] == l and a['p'] == pool]
+    nach_th = [a for i, a in enumerate(A) if a['l'] == l and a['p'] == pool and i not in weg_idx]
+    ue = [a for a in A if a['l'] == l and a['p'] == 'uebung'] + [r for (ee, _), r in aus.items() if ee == e and r.get('l') == l and r.get('p') == 'uebung']
+    ue_nach = [a for i, a in enumerate(A) if a['l'] == l and a['p'] == 'uebung' and not (pool == 'uebung' and i in weg_idx)] + \
+              [r for (ee, _), r in aus.items() if ee == e and r.get('l') == l and r.get('p') == 'uebung']
+    return {'vorrat': pool, 'anzahl_vorher': len(th) + len(ro), 'anzahl_nachher': len(nach_th) + len(ro), 'davon_runden': len(ro),
+            'mindest': MINDEST[pool], 'gesperrt_in_dieser_etappe': len(weg_idx),
             'stufe3_nachher': sum(1 for r in nach_th + ro if r['s'] == 3),
             'anwenden_nachher': sum(1 for r in nach_th + ro if r.get('g') in ('einkleidung', 'transfer', 'pruefung')),
-            'typen_nachher': len({r.get('g') for r in nach_th + ro if r.get('g')}), 'karte_vorher': vor, 'karte_nachher': nach}
+            'typen_nachher': len({r.get('g') for r in nach_th + ro if r.get('g')}), 'karte_vorher': karte(ue), 'karte_nachher': karte(ue_nach)}
 
 
 def suchschluessel(a):
@@ -220,7 +234,7 @@ def pruefen(vs):
         if alles.count(alt_t) != 1 and not eindeutig(er):
             F(f'{k}: alter Text {alles.count(alt_t)}× im Bestand und nicht eindeutig über Frage/Antworten/Lösung im Thema')
         vr = v['vorrat']
-        if vr['karte_vorher'] != vr['karte_nachher'] or vr['uebung_nachher'] < 6: F(f'{k}: Vorrat trägt das Sperren nicht: {vr}')
+        if vr['karte_vorher'] != vr['karte_nachher'] or vr['anzahl_nachher'] < vr['mindest']: F(f'{k}: Vorrat trägt das Sperren nicht: {vr}')
     for m in NR.pruefen(vs):
         F(f'nachrechnen: {m}')
     return fehler
@@ -258,7 +272,7 @@ def main():
         print(f'  {v["kennung"]}  {v["thema"]} [{v["ersetzt"]["index_in_datei"]}]  {v["lernkarte"]:12} Vorrat alt {v["pool_alt"]:9} = neu {v["pool_neu"]}')
     for v in vs['nur_sperren']:
         vr = v['vorrat']
-        print(f'  {v["kennung"]}  {v["thema"]} [{v["ersetzt"]["index_in_datei"]}]  {v["lernkarte"]:12} NUR SPERREN; Übungen {vr["uebung_vorher"]} -> {vr["uebung_nachher"]}, '
+        print(f'  {v["kennung"]}  {v["thema"]} [{v["ersetzt"]["index_in_datei"]}]  {v["lernkarte"]:12} NUR SPERREN; {vr["vorrat"]} {vr["anzahl_vorher"]} -> {vr["anzahl_nachher"]} (mind. {vr["mindest"]}), '
               f'Stufe 3 danach {vr["stufe3_nachher"]}, anwenden danach {vr["anwenden_nachher"]}, Typen danach {vr["typen_nachher"]}; Lernkarten-Regeln gleich')
     print('OK')
 

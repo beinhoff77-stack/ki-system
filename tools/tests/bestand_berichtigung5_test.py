@@ -8,7 +8,7 @@ Teil 2 (nur mit lokalem Postgres): NACHBAU (NICHT die echte Datenbank) wie im BB
   genau 1 Treffer (Tipp/Lösungsweg gleich, keine Fehlbilder, Vorrat, nicht in aufgabe_vtest, Einheit). Paket ohne Kennnummern: Probelauf meldet dieselben
   Vorgänger, Einspielen verweigert. Paket mit den gelesenen Kennnummern: Probelauf; Negativfälle (Kennnummern vertauscht, Tipp eines Test-Vorgängers geändert,
   Tipp des nur-Sperren-Vorgängers geändert, Vorrat trägt das Sperren nicht, Vorgänger in aufgabe_vtest) -> Abbruch, nichts geblieben; Einspielen (41 neu im
-  selben Vorrat, 41 gesperrt, 1 nur gesperrt, 93 Fehlbilder; Test-Aufgaben je Etappe gleich viele; Antwortprobe: π und 3,14 richtig, Fehlwerte falsch;
+  selben Vorrat, 41 gesperrt, 4 nur gesperrt, 93 Fehlbilder; Test-Aufgaben je Etappe gleich viele; Antwortprobe: π und 3,14 richtig, Fehlwerte falsch;
   BB5-15 78/80/85/88 richtig; BB5-02 Lösung 6); zweiter Lauf = schon berichtigt.
 Aufruf: python3 -I tools/tests/bestand_berichtigung5_test.py   (endet mit OK)
 """
@@ -30,8 +30,9 @@ import regelbezug_sql_test as T  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
 
 AUS = WURZEL / 'tools/tests/aus'
-N, N_FB, N_SP = 41, 93, 1
-ARTEN = {'berichtigt': 14, 'toleranz': 23, 'tipp': 4}
+N, N_FB, N_SP = 38, 85, 4
+ARTEN = {'berichtigt': 12, 'toleranz': 22, 'tipp': 4}
+SPERR = ['BB5-07', 'BB5-08', 'BB5-09', 'BB5-42']
 GEBROCHEN = 900
 sig, zahl = T1.sig, T1.zahl
 PAKETE = [AUS / 'bestand_berichtigung5_probe.sql', AUS / 'bestand_berichtigung5_einspielen.sql', B.BB / 'abbildung.json']
@@ -65,7 +66,9 @@ def teil1():
         alt = json.loads((WURZEL / p['datei']).read_text(encoding='utf-8'))['aufgaben'][p['alt_idx']]
         assert alt['p'] == p['pool'] == p['row']['p'] and p['row']['s'] == alt['s'] and p['row']['l'] == alt['l'], p['bb']
         assert p['nf'] != p['af'] or p['na'] != p['aa'], p['bb']
-    assert sp[0]['vorrat']['karte_vorher'] == sp[0]['vorrat']['karte_nachher'] and sp[0]['vorrat']['uebung_nachher'] >= 6
+    assert [x['bb'] for x in sp] == SPERR
+    for x in sp:
+        assert x['vorrat']['karte_vorher'] == x['vorrat']['karte_nachher'] and x['vorrat']['anzahl_nachher'] >= x['vorrat']['mindest'], x['bb']
     ks = [p['kennung'] for p in paare]
     assert len(set(ks)) == N and not set(ks) & B.fremde_kennungen()
     plaetze = [(p['e'], p['nr']) for p in paare]
@@ -116,12 +119,15 @@ def aufbauen(pg, alle):
         row = {f: d[f] for f in B1.FELDER if d.get(f) is not None}
         row['r'] = 72000 + i
         pg.sql(f"select schule.aufgaben_einfuegen({p['e']}, $j${json.dumps([row], ensure_ascii=False)}$j$::jsonb);")
-    # Übungsvorrat der Etappe dreisatz (Einheit 67) wie im Repo, ohne den nur-Sperren-Vorgänger (steht schon)
-    rows = []
-    for i, d in enumerate(json.loads((WURZEL / 'inhalte/themen/groessen.proportional.json').read_text(encoding='utf-8'))['aufgaben']):
-        if d['l'] == 'dreisatz' and d['p'] == 'uebung' and i != 173:
-            row = {f: d[f] for f in B1.FELDER if d.get(f) is not None}; row['r'] = 74000 + i; rows.append(row)
-    pg.sql(f"select schule.aufgaben_einfuegen(67, $j${json.dumps(rows, ensure_ascii=False)}$j$::jsonb);")
+    # Vorrat der Etappen mit nur-Sperren wie im Repo (ohne die Vorgänger, die schon stehen): dreisatz/Übung (Einheit 67), netz/Korrektur und Sicherung (28)
+    schon = {(p['datei'], p['alt_idx']) for p in alle}
+    for th, e, l, pools in (('groessen.proportional', 67, 'dreisatz', ('uebung',)), ('messen.koerper_darstellung', 28, 'netz', ('korrektur', 'sicherung'))):
+        datei = f'inhalte/themen/{th}.json'
+        rows = []
+        for i, d in enumerate(json.loads((WURZEL / datei).read_text(encoding='utf-8'))['aufgaben']):
+            if d['l'] == l and d['p'] in pools and (datei, i) not in schon:
+                row = {f: d[f] for f in B1.FELDER if d.get(f) is not None}; row['r'] = 74000 + i; rows.append(row)
+        pg.sql(f"select schule.aufgaben_einfuegen({e}, $j${json.dumps(rows, ensure_ascii=False)}$j$::jsonb);")
 
 
 def kennnummern_lesen(pg, erwartet):
@@ -172,7 +178,7 @@ def teil2(paare):
         e_n = len({p['e'] for p in pk} | {x['e'] for x in spk})
         soll = (f'"neu_eingefuegt": {N}', f'"alte_gesperrt": {N}', f'"fehlbilder_neu": {N_FB}', '"zurueckgestellt": []', f'"sollantworten_richtig": {N}',
                 f'"fehlantworten_gueltig_und_falsch": {N_FB}', '"lernkarten_regeln_gleich": true', '"fingerabdruck_unberuehrter_zeilen_gleich": true',
-                '"fehler": 0', '"gesperrt": 1', '"schon_gesperrt": 0', f'"aufgabe": {2 * N + N_SP}', f'"einheit": {e_n}')
+                '"fehler": 0', f'"gesperrt": {N_SP}', '"schon_gesperrt": 0', f'"aufgabe": {2 * N + N_SP}', f'"einheit": {e_n}')
         out = pg.paket(probe_o, erwartet_fehler='PROBELAUF bestanden')
         for s_ in soll + ('"kennnummern_geprueft": false',):
             assert s_ in out, (s_, out[:2500])
@@ -183,7 +189,7 @@ def teil2(paare):
         for s_ in soll + ('"kennnummern_geprueft": true',):
             assert s_ in out, (s_, out[:2500])
         nichts_geaendert('Probelauf')
-        print(f'Probelauf ohne und mit Kennnummern bestanden: {N} neu / {N} gesperrt / 1 nur gesperrt / {N_FB} Fehlbilder / {e_n} Einheiten')
+        print(f'Probelauf ohne und mit Kennnummern bestanden: {N} neu / {N} gesperrt / 4 nur gesperrt / {N_FB} Fehlbilder / {e_n} Einheiten')
         falsch = dict(ids); falsch['BB5-16'], falsch['BB5-17'] = ids['BB5-17'], ids['BB5-16']
         pg.paket(B.paket(B.daten(live_ids=falsch), False, spk), erwartet_fehler='hat nicht den erwarteten Stand')
         aus = 'alter table schule.aufgabe disable trigger aufgabe_schutz;\n'
@@ -191,6 +197,9 @@ def teil2(paare):
                           (aus + f"update schule.aufgabe set tipp = coalesce(tipp, '') || ' ' where id = {ids['BB5-42']};\n", 'BB5-42: alte Aufgabe'),
                           (aus + f"update schule.aufgabe set freigegeben = false where einheit_id = 67 and variante_gruppe = 'dreisatz' and pool = 'uebung' and stufe = 3 "
                                  f"and id <> {ids['BB5-42']};\n", 'Vorrat trägt das Sperren nicht'),
+                          (aus + "update schule.aufgabe set freigegeben = false where id = (select min(id) from schule.aufgabe where einheit_id = 28 and "
+                                 f"variante_gruppe = 'netz' and pool = 'sicherung' and freigegeben and id not in ({ids['BB5-08']}, {ids['BB5-09']}));\n",
+                           'Vorrat trägt das Sperren nicht'),
                           (f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ((select min(id) from schule.aufgabe a where a.id not in "
                            f"({', '.join(map(str, ids.values()))})), 'VT9Z-9996', {ids['BB5-17']}, false);\n", 'steht in schule.aufgabe_vtest')):
             for paket_ in (einsp, probe):
@@ -210,7 +219,9 @@ def teil2(paare):
         for p in pk:
             nid[p['bb']] = zahl(pg, f"select id from schule.aufgabe where einheit_id = {p['e']} and reihenfolge = {p['nr']} and freigegeben and pool = '{p['pool']}'")
             assert zahl(pg, f"select count(*) from schule.aufgabe where id = {ids[p['bb']]} and not freigegeben") == 1, p['bb']
-        assert zahl(pg, f"select count(*) from schule.aufgabe where id = {ids['BB5-42']} and not freigegeben") == 1
+        for k_ in SPERR:
+            assert zahl(pg, f"select count(*) from schule.aufgabe where id = {ids[k_]} and not freigegeben") == 1, k_
+        assert zahl(pg, "select count(*) from schule.aufgabe where einheit_id = 28 and variante_gruppe = 'netz' and pool = 'sicherung' and freigegeben") >= 5
         # Antwortprobe: π-Fälle (exakt π und 3,14 richtig, Fehlbilder falsch), BB5-15, BB5-02
         import math
         n_pi = 0
@@ -228,14 +239,19 @@ def teil2(paare):
             assert bewerte(pg, nid['BB5-15'], x) == r, ('BB5-15', x)
         assert bewerte(pg, nid['BB5-02'], '6') == 'true' and bewerte(pg, nid['BB5-02'], '1') == 'false'
         assert bewerte(pg, nid['BB5-04'], '7,5') == 'false' and bewerte(pg, nid['BB5-04'], '8') == 'true'
+        assert bewerte(pg, nid['BB5-01'], '160') == 'true' and bewerte(pg, nid['BB5-01'], '161') == 'false'
+        # Antworten mit „,0“ und ohne: beide richtig (Soll 443 bzw. 2463 als ganze Zahl gespeichert, Eingabe mit oder ohne Nachkommanull)
+        for k_, xs in (('BB5-17', ('443', '443,0', '442,7')), ('BB5-21', ('2463', '2463,0', '2461,8')), ('BB5-30', ('3017', '3015', '3015,0'))):
+            for x in xs:
+                assert bewerte(pg, nid[k_], x) == 'true', (k_, x)
         nach = {t: sig(pg, t) for t in TABELLEN}
         out = pg.paket(einsp)
-        assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {N}' in out and '"schon_gesperrt": 1' in out, out[-1500:]
+        assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {N}' in out and f'"schon_gesperrt": {N_SP}' in out, out[-1500:]
         out = pg.sql(ERLAUBT + ein(einsp_o))
         assert f'"schon_berichtigt": {N}' in out
         assert {t: sig(pg, t) for t in TABELLEN} == nach, 'zweiter Lauf hat etwas verändert'
-        print(f'Einspielen: {N} neu im selben Vorrat, {N} gesperrt, 1 nur gesperrt, {N_FB} Fehlbilder; Test-Aufgaben je Etappe gleich viele; Antwortprobe '
-              f'{n_pi} π-Fälle (π und 3,14 richtig, Fehlwege falsch), BB5-15 (78–88), BB5-02, BB5-04; zweiter Lauf: schon berichtigt')
+        print(f'Einspielen: {N} neu im selben Vorrat, {N} gesperrt, 4 nur gesperrt, {N_FB} Fehlbilder; Test-Aufgaben je Etappe gleich viele; Antwortprobe '
+              f'{n_pi} π-Fälle (π und 3,14 richtig, Fehlwege falsch, „443“ und „443,0“ beide richtig), BB5-15 (78–88), BB5-01 (160), BB5-02, BB5-04; zweiter Lauf: schon berichtigt')
         print('Teil 2 (lokaler Nachbau) bestanden')
     finally:
         B.EINHEITEN_TEST.clear()

@@ -36,8 +36,8 @@ STAND = '2026-12-02'
 PRAEFIX_THEMEN = {'funktionen.gebrochen': 'FGB', 'gleichungen.einfach': 'A1', 'gleichungen.formeln': 'RFO', 'groessen.einheiten': 'G1',
                   'groessen.proportional': 'G2', 'messen.koerper_darstellung': 'K5A', 'messen.kreisberechnung': 'K9B', 'messen.prisma_zylinder': 'K8',
                   'stochastik.grundbegriffe': 'K8', 'stochastik.kombinatorik': 'K5A'}
-N_PAARE = 41
-N_SPERREN = 1
+N_PAARE = 38
+N_SPERREN = 4
 FRUEHER = (B1.BB, B3.BB2, B3.BB, WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-4')   # abbildung.json von BB1–BB4
 
 def md5(s):
@@ -156,7 +156,8 @@ def sperren_sql(sp):
     return f"""-- NUR SPERREN ohne Ersatz ({len(sp)} Aufgaben: {', '.join(x['bb'] for x in sp)}; Entscheidung nach der Blindlösung). Eigener Block vor dem Paar-Block, gleiche Transaktion.
 -- Je Aufgabe: Erkennung über den Inhalt (genau 1), Kennnummer gleich, Tipp/Lösungsweg wie erwartet, keine Fehlbilder, Gegenprobe Einheit/Stufe/Vorrat/Antworttyp/
 -- Teilfähigkeit, nicht in schule.aufgabe_vtest; offener Verweis (Mischkarte, laufende Testsitzung, falscher 1. Anlauf ohne Folgeversuch) = Abbruch (alle oder keins).
--- VORRAT: Lernkarten-Regeln (karte_ziel, karte_typen_noetig, karte_schwer_noetig, karte_anwenden_noetig) vorher = nachher, Übungen je Etappe genau um 1 weniger;
+-- VORRAT: Lernkarten-Regeln (karte_ziel, karte_typen_noetig, karte_schwer_noetig, karte_anwenden_noetig) vorher = nachher, je Etappe/Vorrat genau um die
+-- Zahl der Sperrungen weniger und danach mindestens: Übung 6 (karte_ziel voll), Sicherung 5 (größte Nachtest-Menge), Korrektur 1;
 -- Einheitszeile nach dem Statuswechsel gleich; alle übrigen Zeilen von aufgabe, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest unverändert. Schon gesperrt = fertig.
 do $bb5s$
 declare z record; a schule.aufgabe; fehler text[] := '{{}}'; gef text[]; d text; cnt bigint; n_sp int := 0; n_fertig int := 0; kk record; wert text; trg text; fn text;
@@ -223,9 +224,11 @@ begin
     update bb5s_v set karte_nach = wert, frei_nach = (select count(*) from schule.aufgabe x where x.einheit_id = kk.e and x.pool = kk.pool and x.variante_gruppe = kk.l and x.freigegeben)
      where e = kk.e and l = kk.l and pool = kk.pool;
   end loop;
-  if exists (select 1 from bb5s_v where karte_vor is distinct from karte_nach or frei_nach <> frei_vor - n) then
+  if exists (select 1 from bb5s_v where karte_vor is distinct from karte_nach or frei_nach <> frei_vor - n
+               or frei_nach < case pool when 'uebung' then 6 when 'sicherung' then 5 when 'korrektur' then 1 else 0 end) then
     fehler := fehler || ('Vorrat trägt das Sperren nicht (Lernkarten-Regeln oder Zahl ändern sich anders als erwartet): ' || (select string_agg(format('Einheit %s/%s/%s: %s -> %s (freigegeben %s -> %s)',
-      e, l, pool, karte_vor, karte_nach, frei_vor, frei_nach), ' | ') from bb5s_v where karte_vor is distinct from karte_nach or frei_nach <> frei_vor - n)); end if;
+      e, l, pool, karte_vor, karte_nach, frei_vor, frei_nach), ' | ') from bb5s_v where karte_vor is distinct from karte_nach or frei_nach <> frei_vor - n
+      or frei_nach < case pool when 'uebung' then 6 when 'sicherung' then 5 when 'korrektur' then 1 else 0 end)); end if;
   fp_nach := array[(select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.aufgabe x where x.id not in (select alt_id from bb5s_p)),
                    (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x),
                    (select md5(coalesce(string_agg(x::text, '|' order by x.aufgabe_id), '')) from schule.aufgabe_regel x),
@@ -394,7 +397,7 @@ def uebersicht(paare):
           f'Einheit-id fehlt: {", ".join(einheiten_fehlen()) or "keine"}')
     for x in sperren_daten(ohne_kennnummern=True):
         print(f'{x["bb"]:7} -> NUR SPERREN  Einheit {x["e"]!s:>4}  Vorrat {x["pool"]:9} {x["l"]:12} {x["datei"].split("/")[-1][:-5]} [{x["alt_idx"]}]  '
-              f'live-id {x["live"].get("id")}  Übungen {x["vorrat"]["uebung_vorher"]} -> {x["vorrat"]["uebung_nachher"]}')
+              f'live-id {x["live"].get("id")}  {x["vorrat"]["vorrat"]} {x["vorrat"]["anzahl_vorher"]} -> {x["vorrat"]["anzahl_nachher"]} (mind. {x["vorrat"]["mindest"]})')
     for p in paare:
         print(f'{p["bb"]:7} -> {p["kennung"]:9} {vs[p["bb"]]["art"]:10} Einheit {p["e"]!s:>4} Platz {p["nr"]:>6}  Vorrat alt {p["pool"]:9} = neu {p["row"]["p"]:9} '
               f'{p["l"]:16} {p["datei"].split("/")[-1][:-5]} [{p["alt_idx"]}]  live-id {p["live"].get("id")}')

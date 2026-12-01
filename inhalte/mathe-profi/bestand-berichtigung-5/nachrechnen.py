@@ -94,8 +94,8 @@ def pruefen(vs):
         elif (th, i) == ('groessen.einheiten', 308):
             for x in (2500 / 30, 83, 80, 85): (None if drin(round(x, 4), a['o']) else E(f'{k}: {x} nicht richtig'))
         elif (th, i) == ('funktionen.gebrochen', 123):
-            x = next(n for n in range(1, 10000) if F(3, 2) - F(240, n) > 0)
-            if x != a['o']['wert'] or F(3, 2) - F(240, 160) != 0: E(f'{k}: kleinste Heftzahl mit Gewinn {x}')
+            x = [n for n in range(1, 10000) if F(3, 2) - F(240, n) == 0]
+            if x != [a['o']['wert']] or 'genau 0' not in a['f']['text']: E(f'{k}: Nullstelle {x}')
         elif (th, i) == ('gleichungen.einfach', 146):
             n = sum(1 for aa in range(0, 8) if not any(aa * x == 7 for x in range(0, 8)))
             if n != a['o']['wert']: E(f'{k}: Anzahl ohne Lösung {n}')
@@ -106,19 +106,19 @@ def pruefen(vs):
             if not A > B or a['a'][a['o']['index']] != 'Stück A ist größer.' or 'gleich hoch' not in a['f']['text']: E(f'{k}: Torten')
         elif (th, i) == ('gleichungen.formeln', 2):
             # Wahrheit der Optionen als Probe für b = 0,2 (falsch; richtig wäre 5): nur „4 · 0,2 = 0,8 und nicht 20“ zeigt den Fehler
-            zeigt = ['0,2 ist kleiner als 4' and False, False, False, 4 * F('0.2') != 20]
-            if a['a'][2] != '20 : 4 = 5 ist größer, also passt es' or zeigt.count(True) != 1 or zeigt.index(True) != a['o']['index']: E(f'{k}: Optionen')
-        elif th == 'messen.koerper_darstellung':
-            z = NZ.zellen(a['f']['grafik'])
-            gueltig, block = NZ.falten(z), NZ.block(z)
-            wahr = []
-            for x in a['a']:
-                if x.startswith('Ja'): wahr.append(gueltig)
-                elif 'Kreuzes' in x or 'vier Quadrate in einer Reihe' in x: wahr.append(False)      # als Regel falsch (es gibt andere Würfelnetze)
-                elif '2 × 2-Quadrat' in x: wahr.append(block and not gueltig)
-                elif 'überlappen' in x: wahr.append(not gueltig)
-                else: wahr.append(None)
-            if wahr.count(True) != 1 or wahr.index(True) != a['o']['index'] or None in wahr: E(f'{k}: Netz-Optionen {wahr}')
+            # Welche Option zeigt den Fehler von b = 0,2 (richtig 5)? Nur die Probe in A = a · b. Die anderen schließen falsch („passt“) oder vergleichen
+            # nur Zahlen (b < a ist erlaubt). Mindestens zwei weitere Optionen enthalten eine Rechnung.
+            zeigt = [F('0.2') < 4 and False, F('0.2') * 20 == 4 and False, F(20, 4) == 5 and False, 4 * F('0.2') != 20]
+            rechnung = sum(1 for x in a['a'] if re.search(r'\d\s*[·:]\s*\d', x))
+            if zeigt.count(True) != 1 or zeigt.index(True) != a['o']['index'] or rechnung < 3 or any('Einheit' in x for x in a['a']): E(f'{k}: Optionen')
+        elif (th, i) == ('messen.koerper_darstellung', 56):
+            u, streifen = 3 + 4 + 5, 3 + 4 + 6
+            wahr = [False,                                          # „Ja“: Streifen passt nicht
+                    False,                                          # Rechteckhöhe = Prismenhöhe, beliebig
+                    streifen == 13 and u == 12 and streifen != u,   # die richtige Begründung
+                    False]                                          # ein Dreiecksprisma hat drei Rechtecke
+            if wahr.count(True) != 1 or wahr.index(True) != a['o']['index'] or 'grafik' in a['f']: E(f'{k}: Prisma-Netz')
+            if max(map(len, a['a'])) - min(map(len, a['a'])) > 10: E(f'{k}: Optionen ungleich lang')
         elif th == 'stochastik.grundbegriffe':
             num, den = {66: (74, 200), 77: (20, 80), 116: (40, 200), 147: (2, 8), 161: (45, 360)}[i]
             if F(num, den) != wert(a['o']['wert']) or not a['f']['text'].endswith('Gib sie als Dezimalzahl an.'): E(f'{k}: Dezimalzahl')
@@ -141,8 +141,9 @@ def pruefen(vs):
         if a['l'] == 'netz' and a['y'] == 'auswahl' and 'grafik' in a['f'] and any('überlappen' in x for x in a['a']):
             z = NZ.zellen(a['f']['grafik'])
             if NZ.block(z) and not NZ.falten(z): netz_soll.add(('messen.koerper_darstellung', i))
-    netz_ist = {key for key in paare if key[0] == 'messen.koerper_darstellung'}
-    if netz_soll != netz_ist: E(f'Netze: rechnerisch {sorted(netz_soll)} ≠ Paket {sorted(netz_ist)}')
+    netz_ist = {key for key in paare if key[0] == 'messen.koerper_darstellung'} | \
+               {(v['thema'], v['ersetzt']['index_in_datei']) for v in vs.get('nur_sperren', []) if v['thema'] == 'messen.koerper_darstellung'}
+    if netz_soll != netz_ist: E(f'Netze: rechnerisch {sorted(netz_soll)} ≠ Paket (Paare + nur sperren) {sorted(netz_ist)}')
     return fehler
 
 

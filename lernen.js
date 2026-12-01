@@ -1722,7 +1722,8 @@ async function viewKind(arg) {
   if (!live()) return;
   if (!k) { route('lernen'); return; }
   // Hintergrund: gemerkte Daten hat sich geändert → Überblick/Was wackelt still neu zeichnen (Lehrplan nicht – dort wird gerade gearbeitet)
-  const frisch = () => { if (!live()) { removeEventListener('lern-frisch', frisch); return; } if (reiter !== 'lehrplan') render(); };
+  // App-24: offene Ziel-Maske nicht wegzeichnen – Neuzeichnen aufschieben, bis sie zu ist (Eingaben bleiben)
+  const frisch = () => { if (!live()) { removeEventListener('lern-frisch', frisch); return; } if (reiter === 'lehrplan') return; if (document.querySelector('.lr-zd-maske')) { lernZdAufgeschoben = true; return; } render(); };
   addEventListener('lern-frisch', frisch);
   // das andere Kind (bzw. die anderen) vorab laden – ohne Testkind
   setTimeout(() => { if (live()) (u.lernende || []).filter((c) => c.id !== id && !c.ist_test).forEach((c) => lernReiterVorladen(c.id, reiter)); }, 300);
@@ -8188,6 +8189,7 @@ const lernZdVorlesen = (z) => {
   return [`Ziel ${lernZdSprech(z.zieldatum)}.`, z.prognose_datum ? `Voraussichtlich fertig am ${lernZdSprech(z.prognose_datum)}, ${satz}.` : z.lage === 'hinterher' ? 'Hinterher, zurzeit kein Tempo.' : 'Noch keine Prognose.',
     z.offene_etappen !== undefined && z.offene_etappen !== null ? `Noch ${z.offene_etappen} Etappen` + (n ? `, nötig ${n} je Lerntag` : '') + (t ? `, zurzeit ${t}.` : '.') : ''].filter(Boolean).join(' ');
 };
+let lernZdAufgeschoben = false; // App-24: Hintergrund-Neuladen des Überblicks, während die Ziel-Maske offen war
 const lernZdLetzt = new Map(); // je Kind das zuletzt gezeigte Stempel-Datum (Animation, wenn es sich nach einer Landung ändert)
 function lernZdStempel(z, kindId = null) {
   if (!z || typeof z !== 'object' || !z.zieldatum) return null;
@@ -8264,7 +8266,7 @@ function lernZdLehrerZeile(k) {
   if (!k || !('ziel' in k)) return null; // Server ohne ZD-S1: nichts anzeigen
   const z = k.ziel && typeof k.ziel === 'object' ? k.ziel : null;
   const box = el('div', { class: 'lr-zd-lehrer' + (z ? ' ' + (LERN_ZD_LAGE[z.lage] || LERN_ZD_LAGE.keine_prognose)[2] : '') });
-  const zu = () => { lernErsetze(box, zeile()); };
+  const zu = () => { if (lernZdAufgeschoben) { lernZdAufgeschoben = false; render(); return; } lernErsetze(box, zeile()); }; // aufgeschobenes Neuladen jetzt nachholen
   const auf = () => { lernErsetze(box, zeile(true), lernZdMaske(k, z, { fertig: () => { lernVergessen(k.id); render(); }, abbrechen: zu })); box.querySelector('.lr-zd-maske input')?.focus(); };
   const knopf = (offen) => el('button', { type: 'button', class: 'lr-textlink lr-zd-aendern', 'aria-expanded': String(offen), onclick: offen ? zu : auf }, z ? (z.status === 'erreicht' ? 'neues Ziel' : 'ändern') : 'Ziel setzen');
   const ablegen = () => el('button', { type: 'button', class: 'lr-textlink lr-zd-ablegen-kurz', onclick: () => lernZdAblegen(k, () => { lernVergessen(k.id); render(); }, (t) => { box.querySelector('.lr-zd-zeile')?.after(el('p', { class: 'small lr-zd-meldung' }, t)); }) }, 'ablegen');

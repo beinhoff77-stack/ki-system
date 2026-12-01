@@ -9547,3 +9547,15 @@ test('App-24 (ZD-S1 Fassung 3): schule_ziel_pflegen beim Öffnen der Reisekarte 
     const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor();
     assert.match((await zd.locator('.zd-text').innerText()).replace(/\n+/g, '\n'), /Ziel\nZiel 31\.01\. · keine Lerntage mehr/); assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET'); await page.close(); }
 });
+test('App-24 Lehrer: Hintergrund-Neuladen („lern-frisch“) schließt die offene Ziel-Maske nicht und verwirft keine Eingaben; nach „Abbrechen“ wird nachgeladen', async (t) => {
+  const srv = zdServer(ZD_ZIEL('hinterher')); const { page } = await setup(t, { anpassen: srv }); await page.setViewportSize({ width: 400, height: 900 });
+  await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-zeile').waitFor(); await page.waitForTimeout(300);
+  await page.locator('.lr-zd-aendern').click(); const m = page.locator('.lr-zd-maske'); await m.waitFor();
+  await m.getByRole('button', { name: '+ Bedingung' }).click(); await m.getByLabel('Mindest-Prozent').last().fill('55'); await m.getByLabel('Titel (frei)').fill('Neuer Titel');
+  await page.evaluate(() => document.querySelector('.lern-ueberblick-karten, main').setAttribute('data-alt', '1')); await page.evaluate(() => document.querySelector('.lr-zd-lehrer').setAttribute('data-alt', '1'));
+  await page.evaluate(() => dispatchEvent(new CustomEvent('lern-frisch', { detail: { aktion: 'schule_uebersicht' } }))); await page.waitForTimeout(600);
+  assert.equal(await m.count(), 1, 'Maske bleibt offen'); assert.equal(await m.locator('.lr-zd-bed').count(), 3); assert.equal(await m.getByLabel('Mindest-Prozent').last().inputValue(), '55');
+  assert.equal(await m.getByLabel('Titel (frei)').inputValue(), 'Neuer Titel');
+  await m.getByRole('button', { name: 'Abbrechen' }).click(); await m.waitFor({ state: 'detached' }); await page.locator('.lr-zd-zeile').waitFor();
+  await page.locator('.lr-zd-lehrer:not([data-alt])').waitFor(); // Überblick neu gezeichnet: das aufgeschobene Neuladen ist nachgeholt
+});

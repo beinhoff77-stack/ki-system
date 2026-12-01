@@ -8500,6 +8500,7 @@ ff706e1be1ac	funktionen.potenz	t	09ac7102c59f	werte	uebung
 7c92c619fa0d	funktionen.quadratisch	t	195ad954b02b	schnittpunkte	sicherung
 7ca3f586167b	funktionen.quadratisch	t	192c50718d7e	punkte	uebung
 7cb930f15415	funktionen.quadratisch	t	576d5cfe9e54	extremwert	bonus
+7ccd06e4098a	funktionen.quadratisch	b	45c7028f2ac2	scheitel	korrektur
 7cfc7ba1db5e	funktionen.quadratisch	t	334277846035	umformen	uebung
 7d183565cbe0	funktionen.quadratisch	t	1e3dd55f161c	punkte	uebung
 7d4fc82a50c5	funktionen.quadratisch	t	e311def17984	bestimmen	uebung
@@ -12084,7 +12085,7 @@ ff294fbd9b20	geometrie.winkelsaetze	t	caedeb4d175a	beweisen	korrektur
 4eff36b4b8cd	gleichungen.bruch	b	576920c174d0	ueber_kreuz	sicherung
 4f47adcff5a6	gleichungen.bruch	t	bc8c2f2a9c53	definitionsmenge	uebung
 5022a5cb9742	gleichungen.bruch	t	8596f1c6e6f0	hauptnenner	korrektur
-50f92bdbb028	gleichungen.bruch	v	7f28d220dea8	verhaeltnis	test
+504dd6444f50	gleichungen.bruch	v	be81d79169ea	verhaeltnis	test
 511db11f06d5	gleichungen.bruch	t	f7e3ae25b4b6	ueber_kreuz	uebung
 512a73efdfd2	gleichungen.bruch	t	6425083b1cb6	ein_bruch	uebung
 51e0572ea57f	gleichungen.bruch	t	20f749470909	hauptnenner	sicherung
@@ -12847,6 +12848,7 @@ ff53f710eabc	gleichungen.exponential	t	8cb722af3abd	verstehen	uebung
 061be27c0b18	gleichungen.formeln	t	ffb750ba6102	pruefen	test
 074eb46e0095	gleichungen.formeln	t	51f76441982d	ein_schritt	bonus
 08b41a911f5e	gleichungen.formeln	r	36cea58cd08e	pruefen	uebung
+0914da0f9cf2	gleichungen.formeln	b	89e3a90835d4	ein_schritt	uebung
 09b134a448ef	gleichungen.formeln	t	4cd8d2411e64	einsetzen	sicherung
 0a57e7fa4392	gleichungen.formeln	t	9a353b19d3d8	zwei_schritte	uebung
 0b8f65d3a511	gleichungen.formeln	t	923d416552ff	ein_schritt	uebung
@@ -12942,6 +12944,7 @@ ff53f710eabc	gleichungen.exponential	t	8cb722af3abd	verstehen	uebung
 69c0a3ce4922	gleichungen.formeln	v	bc8d7f2814f0	ein_schritt	test
 69d78feea7a5	gleichungen.formeln	t	5c21d3aeb14b	geometrie	uebung
 69ef3e0331c4	gleichungen.formeln	t	ce51d0563fe6	geometrie	uebung
+6b77d4510708	gleichungen.formeln	b	674bd174472e	ein_schritt	korrektur
 6b8457ce7af9	gleichungen.formeln	t	ee114544c664	zwei_schritte	sicherung
 6c806a6194f5	gleichungen.formeln	t	61bcbc5812d3	geometrie	uebung
 6d3b28b0873c	gleichungen.formeln	v	8c0adc894dff	geometrie	test
@@ -12986,6 +12989,7 @@ ff53f710eabc	gleichungen.exponential	t	8cb722af3abd	verstehen	uebung
 905a799f6908	gleichungen.formeln	t	fdbd3c8e6cb2	zwei_schritte	uebung
 9095fcfd28c5	gleichungen.formeln	t	c3461dad6fc7	pruefen	uebung
 9106ac835665	gleichungen.formeln	r	3c7c9f75b88d	zwei_schritte	uebung
+91ac576d4c5c	gleichungen.formeln	b	b629851883fa	ein_schritt	uebung
 934ec78b3c80	gleichungen.formeln	v	dc2995143d65	geometrie	korrektur
 93744842bb3d	gleichungen.formeln	t	43419ec25610	ein_schritt	uebung
 941906c9c806	gleichungen.formeln	t	e7ad37b97335	einsetzen	uebung
@@ -13016,6 +13020,7 @@ ae11e1611b1b	gleichungen.formeln	t	6d6740fca91c	zwei_schritte	bonus
 aee753fe0ebe	gleichungen.formeln	t	b1dd509823ee	ein_schritt	bonus
 af1ae40ca2a4	gleichungen.formeln	t	7b499156e105	geometrie	uebung
 af8f4a4c70b1	gleichungen.formeln	t	58249d22447a	pruefen	uebung
+afd44cd0005d	gleichungen.formeln	b	354fb5707846	einsetzen	uebung
 b06bef5e387e	gleichungen.formeln	t	2d15f466b2a3	pruefen	uebung
 b0e02c8040ff	gleichungen.formeln	t	e351020a0b6d	einsetzen	bonus
 b1118ef0afa4	gleichungen.formeln	t	79e7a9bbfd46	geometrie	bonus
@@ -13052,6 +13057,7 @@ cb841ad6875e	gleichungen.formeln	r	5eba3b3d25c9	einsetzen	uebung
 cbc6466b6779	gleichungen.formeln	t	05da30624f0b	pruefen	sicherung
 cc3ed8cc1871	gleichungen.formeln	t	7af5978c112b	geometrie	sicherung
 cc82f536858d	gleichungen.formeln	t	37be33e20fd7	zwei_schritte	uebung
+cca161389053	gleichungen.formeln	b	4fd4f6a2bd62	ein_schritt	sicherung
 cdbe592aaff6	gleichungen.formeln	t	51823006d9d6	pruefen	sicherung
 cf316c577031	gleichungen.formeln	r	409f7a0ffe3d	einsetzen	uebung
 cf71acd3d5e6	gleichungen.formeln	t	a8efd493f734	zwei_schritte	uebung
@@ -16503,6 +16509,7 @@ ffe45011bf7f	groessen.einheiten	t	a5bd31663c17	massstab	uebung
 2ec6884c84b7	groessen.indirekt	t	18b72d9cd70f	dreisatz	sicherung
 2f23eb7e1d9e	groessen.indirekt	t	b3f9df3ab071	graph	korrektur
 2f4de410cd28	groessen.indirekt	t	3a0edf62928e	unterscheiden	uebung
+2f7c0b1758da	groessen.indirekt	b	697149c760b4	sach	bonus
 2fd0a4671f14	groessen.indirekt	t	3c712b8af642	unterscheiden	uebung
 316c015abcd7	groessen.indirekt	t	2ab6508f4a24	dreisatz	uebung
 3207a440cdf3	groessen.indirekt	t	aad6e60a25f4	vervielfachen	uebung
@@ -16686,8 +16693,10 @@ bb69d57f7a05	groessen.indirekt	t	00e4139c8755	dreisatz	uebung
 bbac3f2ad117	groessen.indirekt	t	20618f1b501e	produkt	uebung
 bd3b01147a7d	groessen.indirekt	t	7180e8a3d70e	graph	korrektur
 bdc93642c772	groessen.indirekt	t	b3a368d02113	unterscheiden	korrektur
+bfad89855954	groessen.indirekt	b	d2cc43b14a1e	sach	uebung
 c052975dd087	groessen.indirekt	t	f14af091c2df	unterscheiden	korrektur
 c1c600ef6d89	groessen.indirekt	t	56cee11cec4a	unterscheiden	sicherung
+c1d7576f3725	groessen.indirekt	b	32d65009d553	sach	uebung
 c4cdab7d19e9	groessen.indirekt	t	ec7a3759c14b	unterscheiden	uebung
 c4da85877ba5	groessen.indirekt	t	754944ed63d8	vervielfachen	sicherung
 c55e5bb79301	groessen.indirekt	t	1b75cc1c5d91	dreisatz	uebung
@@ -18789,8 +18798,10 @@ fe6408d9a2c3	messen.koerper_darstellung	t	dbacd016675f	prisma	uebung
 1a94988183d7	messen.kreisberechnung	t	626f6a02f40b	exakt	sicherung
 1bd7e39acf73	messen.kreisberechnung	t	ef57d515c866	sektor	uebung
 1c63c1ea53de	messen.kreisberechnung	t	1744a48a09bf	sektor	uebung
+1d40f3486f60	messen.kreisberechnung	b	fd600d2cc50b	zusammengesetzt	sicherung
 1d8cf6ff9e9e	messen.kreisberechnung	t	c57ef364b5aa	umfang	uebung
 1d98a02021cb	messen.kreisberechnung	t	33c2f7ee2a71	sektor	uebung
+1fe0ddefa753	messen.kreisberechnung	b	8938448c890a	zusammengesetzt	uebung
 20452037624a	messen.kreisberechnung	t	c8b1b966f499	flaeche	uebung
 22896bebeb05	messen.kreisberechnung	t	1da21ffcbfaa	exakt	uebung
 22ea9f52e061	messen.kreisberechnung	t	1198a0621629	flaeche	uebung
@@ -18807,8 +18818,10 @@ fe6408d9a2c3	messen.koerper_darstellung	t	dbacd016675f	prisma	uebung
 2cb14dbf9a2f	messen.kreisberechnung	t	d81d65cb54ab	sektor	uebung
 2d23221306bd	messen.kreisberechnung	t	61aa4adfe7ba	umfang	uebung
 2d843b4b04ab	messen.kreisberechnung	t	c20034cb8bb4	zusammengesetzt	uebung
+2de2ac2a05da	messen.kreisberechnung	b	4abf67a86c37	zusammengesetzt	korrektur
 2ea008bc2f70	messen.kreisberechnung	t	25af4219e44d	verstehen	uebung
 2edd215fecdd	messen.kreisberechnung	t	025bab85566c	exakt	uebung
+2ff1ac9705a3	messen.kreisberechnung	b	8500ab2d78ef	zusammengesetzt	sicherung
 330faa6f04e8	messen.kreisberechnung	t	ce0c9e84a814	zusammengesetzt	korrektur
 337d14b3de0c	messen.kreisberechnung	t	510cdfc9e9f4	sektor	sicherung
 341ba2f96def	messen.kreisberechnung	t	0a8d4f1874bb	flaeche	uebung
@@ -18866,6 +18879,7 @@ fe6408d9a2c3	messen.koerper_darstellung	t	dbacd016675f	prisma	uebung
 62fcefedad47	messen.kreisberechnung	b	cfd610e8b468	sektor	korrektur
 63c0bf4a4ad0	messen.kreisberechnung	t	c8b90c326b86	flaeche	uebung
 642bbdb87f46	messen.kreisberechnung	t	c53f9cb05220	umfang	sicherung
+65a3da40a95f	messen.kreisberechnung	b	89e72b9c7182	zusammengesetzt	sicherung
 6821d8921ff1	messen.kreisberechnung	t	53b3d0a23b30	flaeche	sicherung
 68e6bc7575de	messen.kreisberechnung	t	83f8410a46c9	exakt	uebung
 6902e12662c7	messen.kreisberechnung	t	8fd7613bcf7d	exakt	uebung
@@ -18881,6 +18895,7 @@ fe6408d9a2c3	messen.koerper_darstellung	t	dbacd016675f	prisma	uebung
 7293fcc8a00e	messen.kreisberechnung	t	80f4907681cc	verstehen	uebung
 7332a818b66a	messen.kreisberechnung	t	8bddd7d54994	umfang	uebung
 7363fdd80465	messen.kreisberechnung	t	2b478b3871e8	zusammengesetzt	sicherung
+74d945df3e5e	messen.kreisberechnung	b	7d07d314e2b3	zusammengesetzt	uebung
 75cd86266cd9	messen.kreisberechnung	t	08c022380b49	sektor	test
 7622af888d91	messen.kreisberechnung	t	0babd2d20be1	flaeche	uebung
 77739becef63	messen.kreisberechnung	t	876d0403a1dd	verstehen	sicherung
@@ -18901,6 +18916,7 @@ fe6408d9a2c3	messen.koerper_darstellung	t	dbacd016675f	prisma	uebung
 83b48ca183a7	messen.kreisberechnung	t	6d6643e59458	verstehen	uebung
 845a31953d80	messen.kreisberechnung	t	8e34969e4db5	umfang	uebung
 84b75d502334	messen.kreisberechnung	t	ef97b63b360d	verstehen	uebung
+88bf7832286b	messen.kreisberechnung	b	b19b74b6a404	zusammengesetzt	sicherung
 8952672647ea	messen.kreisberechnung	t	afaad8c581f1	verstehen	uebung
 89b2bc8d59b8	messen.kreisberechnung	t	b827073bb1b3	zusammengesetzt	uebung
 8b44513ec7f3	messen.kreisberechnung	t	f11105a9e2f9	exakt	sicherung
@@ -18912,6 +18928,7 @@ fe6408d9a2c3	messen.koerper_darstellung	t	dbacd016675f	prisma	uebung
 8f09cab852b2	messen.kreisberechnung	t	3c8d5135e378	flaeche	korrektur
 8f55eb4a9e0c	messen.kreisberechnung	r	adeba76db0de	zusammengesetzt	uebung
 9030c514833d	messen.kreisberechnung	t	42e101985089	exakt	uebung
+90fcdc70bc75	messen.kreisberechnung	b	2fa824b88461	zusammengesetzt	test
 91a569c230a9	messen.kreisberechnung	t	bdb2e94e89f7	sektor	uebung
 93a8438195ac	messen.kreisberechnung	t	b7a37e51ec1d	zusammengesetzt	uebung
 9470af4626d5	messen.kreisberechnung	t	692e38a2db21	zusammengesetzt	test
@@ -18983,9 +19000,11 @@ ca8728e47c4c	messen.kreisberechnung	t	510a74ba47e8	umfang	sicherung
 cb6f1991fbfd	messen.kreisberechnung	t	5c9918275913	verstehen	sicherung
 cb87f26788b4	messen.kreisberechnung	t	dc2ef1da2c93	umfang	korrektur
 cbe14764ac29	messen.kreisberechnung	t	056c9d501340	exakt	sicherung
+cc9775ecb522	messen.kreisberechnung	b	6dd848cd13f2	zusammengesetzt	sicherung
 ccb93a35ba2d	messen.kreisberechnung	t	ea2413dc40fd	exakt	korrektur
 ccf8d247b65f	messen.kreisberechnung	t	102e930d15ee	sektor	uebung
 cd66918d4f37	messen.kreisberechnung	b	2c804742f144	sektor	sicherung
+cd8971e2bf9a	messen.kreisberechnung	b	fe847359b983	zusammengesetzt	korrektur
 ce298d73b1c2	messen.kreisberechnung	r	13e429a5786f	flaeche	uebung
 cea38a99d8b6	messen.kreisberechnung	r	6f274862705a	umfang	uebung
 cfe80a16b165	messen.kreisberechnung	t	612efd4a30d2	flaeche	uebung
@@ -19003,7 +19022,9 @@ d54dfec439a1	messen.kreisberechnung	t	37ccc65f23d0	flaeche	uebung
 d5ff77e20b29	messen.kreisberechnung	t	a34cb718ddd9	zusammengesetzt	sicherung
 d633c3055ded	messen.kreisberechnung	t	183a390d238c	verstehen	korrektur
 d9553330f2fe	messen.kreisberechnung	t	dd79816a511b	flaeche	sicherung
+da57d786d2c4	messen.kreisberechnung	b	3f0d5f376637	zusammengesetzt	sicherung
 dbbd42640827	messen.kreisberechnung	t	b3361bdd1277	sektor	korrektur
+dc1ea629d6cc	messen.kreisberechnung	b	4e796fd92564	zusammengesetzt	korrektur
 dc28d0a8c403	messen.kreisberechnung	t	fa6ae4332163	sektor	uebung
 dc4f976601cd	messen.kreisberechnung	r	29fc7ed0a369	verstehen	uebung
 dc6815df2b84	messen.kreisberechnung	t	14765daf21c7	sektor	uebung
@@ -19150,6 +19171,7 @@ ffbfc3ba06f9	messen.kreisberechnung	t	867823db809a	exakt	sicherung
 4a573a8819ea	messen.prisma_zylinder	r	aa43d7187af9	zylinder_oberflaeche	uebung
 4b8919e5dd0f	messen.prisma_zylinder	r	53986f54f258	prisma_volumen	uebung
 4bace809eb68	messen.prisma_zylinder	t	44fc9b5617ec	verstehen	uebung
+4beceb50085d	messen.prisma_zylinder	b	533ca4b9062c	prisma_volumen	uebung
 4c59c67831ca	messen.prisma_zylinder	t	8bfe14fff6d3	verstehen	uebung
 4d1289f1b7c6	messen.prisma_zylinder	t	2dbd4baaeddc	sach	bonus
 4e78da3e79f2	messen.prisma_zylinder	t	3d1d9ce92eb0	prisma_umstellen	uebung
@@ -20465,6 +20487,7 @@ ff6b41dfdb51	raum.schraegbilder	t	6a568a99c33c	lage	uebung
 8cbdadb370f8	sonder.graphentheorie	t	35e6fbe02794	grundbegriffe	uebung
 9107c7b6598e	sonder.graphentheorie	t	7f8c6f41da70	kuerzester	bonus
 934fd590985a	sonder.graphentheorie	t	c3c2418f1efb	verstehen	uebung
+944803693c88	sonder.graphentheorie	b	41af6e0317bc	verstehen	uebung
 944803693c88	sonder.graphentheorie	t	41af6e0317bc	verstehen	uebung
 94ebf1889956	sonder.graphentheorie	t	6c5a4df05870	verstehen	uebung
 952dd210daf0	sonder.graphentheorie	t	b6a8938c2afc	verstehen	uebung
@@ -26794,11 +26817,11 @@ ffabe9d2e17e	zahlen.intervalle	t	96fc493aa405	lesen	sicherung
 5bb3e0958e1e	zahlen.natuerlich	t	524c7f9a8c4c	strahl_ablesen	sicherung
 5be29b345f99	zahlen.natuerlich	r	0d0790ab5139	strahl_eintragen	uebung
 5d97ca2d0fe5	zahlen.natuerlich	t	28d875d5ae03	ziffern_zu_zahlwort	test
+5dbf9b00873b	zahlen.natuerlich	v	99becf3b414d	strahl_eintragen	test
 5dcba898597a	zahlen.natuerlich	t	0fc7243a1b95	runden_uebertrag	uebung
 5e59b36831ad	zahlen.natuerlich	t	50cf4aa63d34	roemisch_schreiben	uebung
 5e9ccea4e9fc	zahlen.natuerlich	t	e8b0b2749207	stellenwert	korrektur
 5ebe7abefeac	zahlen.natuerlich	t	f6429a8bf943	vergleichen	sicherung
-5f825525446a	zahlen.natuerlich	v	3afb93571b87	strahl_eintragen	test
 5f90030802c6	zahlen.natuerlich	v	cd3ab12c3724	strahl_eintragen	sicherung
 5fc3a6be8c45	zahlen.natuerlich	t	7fc451d4285e	runden_regel	uebung
 5ff3f3cce6bf	zahlen.natuerlich	t	d8ceb2045e99	dualsystem	test
@@ -28400,7 +28423,6 @@ ff5f749751f9	zahlen.rationale_exponenten	t	09f07cd89fb1	nte_wurzel	uebung
 85694735f018	zahlen.rechengesetze	t	8096ea6fc6d7	punkt_strich	uebung
 85d48a7ef7ce	zahlen.rechengesetze	v	e80278d1c23a	sach	sicherung
 85e5c8f6e351	zahlen.rechengesetze	t	60d8f2a9f826	geteilt_ganz	uebung
-8644e8743630	zahlen.rechengesetze	v	8fe7f9aa2711	vorteil	test
 867fb7d514bf	zahlen.rechengesetze	t	54e0e520f281	geteilt_ganz	uebung
 8682fd470610	zahlen.rechengesetze	r	e12cfca69f9e	geteilt_ganz	uebung
 869b8dd39969	zahlen.rechengesetze	t	1dabc57f114d	schriftlich_geteilt	korrektur
@@ -28485,6 +28507,7 @@ a0e437ac94c9	zahlen.rechengesetze	t	3b19530830f9	mal_ganz	uebung
 a11dc0ae67cd	zahlen.rechengesetze	t	2104438490a2	punkt_strich	uebung
 a1c8cbb1b3c0	zahlen.rechengesetze	r	f0e887a3aa01	ueberschlag	uebung
 a20b3e476113	zahlen.rechengesetze	t	7b96dcbb2275	verteilen	uebung
+a2313cf4cd69	zahlen.rechengesetze	v	f44af3d474b0	vorteil	test
 a29d34c99190	zahlen.rechengesetze	v	ee097085c0bb	klammern	sicherung
 a2b97c1e6dda	zahlen.rechengesetze	t	8adf99538752	klammern	uebung
 a2e297be80b9	zahlen.rechengesetze	t	a8431cb85368	kopfrechnen	uebung
@@ -29089,9 +29112,9 @@ fdc538885db3	zahlen.reell	r	c6605a2b6e67	zusammenfassen	uebung
 fe2869518950	zahlen.reell	t	5172c339f148	zahlarten	bonus
 fe8b457a5401	zahlen.reell	t	79f14713d94c	eingrenzen	uebung
 feae1f41ffe3	zahlen.reell	t	ed9acf732280	irrational_beweis	uebung
+005ef9249cb1	zahlen.schranken	b	f6a2cda7cd89	produkt	uebung
 019aeb238944	zahlen.schranken	t	383c5a6202f0	entscheiden	uebung
 03753be99ef5	zahlen.schranken	t	76cccc75c27b	summe	uebung
-04e58fa5012c	zahlen.schranken	b	f23ce62cd957	produkt	uebung
 05a926b2ebbe	zahlen.schranken	t	98d592484fac	entscheiden	uebung
 05d480834a1d	zahlen.schranken	t	7a83c0024d12	summe	uebung
 0663662ffc40	zahlen.schranken	t	d37aecfb6b4b	entscheiden	korrektur
@@ -29157,7 +29180,6 @@ feae1f41ffe3	zahlen.reell	t	ed9acf732280	irrational_beweis	uebung
 54d36978ed92	zahlen.schranken	t	64ebb90a9ebb	entscheiden	uebung
 56138d360db3	zahlen.schranken	t	d3c2493dd52d	produkt	uebung
 57b15f8657d2	zahlen.schranken	t	9445bfa8d633	entscheiden	uebung
-616c046e472c	zahlen.schranken	b	562a06ced028	produkt	uebung
 63b47659643d	zahlen.schranken	t	2b1d8f885d3f	produkt	uebung
 645a92fd667e	zahlen.schranken	t	16f1df371980	messen	uebung
 677d9b6b9ac5	zahlen.schranken	t	a363588ea1f2	messen	uebung
@@ -29172,6 +29194,7 @@ feae1f41ffe3	zahlen.reell	t	ed9acf732280	irrational_beweis	uebung
 71ca6e0a35cb	zahlen.schranken	t	ebdc3ee64d72	messen	korrektur
 721319c18f16	zahlen.schranken	t	d37046ca065f	grenzen	korrektur
 75133fd60079	zahlen.schranken	t	aee3644f88a7	messen	uebung
+7574cca520eb	zahlen.schranken	b	7552511a49c6	produkt	uebung
 78021e7ab34d	zahlen.schranken	t	1f69ede2f6ce	entscheiden	sicherung
 79f17cb751a5	zahlen.schranken	t	bf615b0b3cd4	produkt	uebung
 7a29cbd8018f	zahlen.schranken	t	effa08349ed2	produkt	sicherung

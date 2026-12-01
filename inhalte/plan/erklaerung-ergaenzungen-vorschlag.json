@@ -12,7 +12,7 @@
   "vorlagen_teilweise": 9,
   "aufgaben_teilweise": 20,
   "vorlagen_einzeln": 51,
-  "im_bestand_gestuetzt": 216
+  "im_bestand_gestuetzt": 224
  },
  "ergaenzungen": [
   {
@@ -653,18 +653,18 @@
     "suchmuster": "Sehne",
     "aufgaben": 12,
     "schluessel": [
-     "T:messen.kreisberechnung#201",
-     "T:messen.kreisberechnung#208",
-     "T:messen.kreisberechnung#214",
-     "T:messen.kreisberechnung#215",
-     "T:messen.kreisberechnung#216",
-     "T:messen.kreisberechnung#217",
-     "T:messen.kreisberechnung#219",
-     "T:messen.kreisberechnung#220",
-     "T:messen.kreisberechnung#221",
-     "T:messen.kreisberechnung#222",
-     "T:messen.kreisberechnung#223",
-     "T:messen.kreisberechnung#224"
+     "B:BB7-12",
+     "B:BB7-13",
+     "B:BB7-14",
+     "B:BB7-15",
+     "B:BB7-16",
+     "B:BB7-17",
+     "B:BB7-18",
+     "B:BB7-19",
+     "B:BB7-20",
+     "B:BB7-21",
+     "B:BB7-22",
+     "B:BB7-23"
     ]
    },
    "erledigt": [],
@@ -990,12 +990,12 @@
     "suchmuster": "Probe",
     "aufgaben": 6,
     "schluessel": [
-     "T:gleichungen.formeln#2",
-     "T:gleichungen.formeln#5",
-     "T:gleichungen.formeln#15",
-     "T:gleichungen.formeln#23",
-     "T:gleichungen.formeln#27",
-     "R:RFO-V008"
+     "R:RFO-V008",
+     "B:BB5-03",
+     "B:BB7-05",
+     "B:BB7-06",
+     "B:BB7-07",
+     "B:BB7-08"
     ]
    },
    "erledigt": [],
@@ -1838,12 +1838,10 @@
     "aufgaben": 44,
     "schluessel": [
      "T:gleichungen.ungleichungen#47",
-     "T:gleichungen.ungleichungen#48",
      "T:gleichungen.ungleichungen#49",
      "T:gleichungen.ungleichungen#50",
      "T:gleichungen.ungleichungen#51",
      "T:gleichungen.ungleichungen#52",
-     "T:gleichungen.ungleichungen#53",
      "T:gleichungen.ungleichungen#54",
      "T:gleichungen.ungleichungen#55",
      "T:gleichungen.ungleichungen#56",
@@ -1851,19 +1849,14 @@
      "T:gleichungen.ungleichungen#59",
      "T:gleichungen.ungleichungen#60",
      "T:gleichungen.ungleichungen#61",
-     "T:gleichungen.ungleichungen#62",
      "T:gleichungen.ungleichungen#63",
-     "T:gleichungen.ungleichungen#64",
-     "T:gleichungen.ungleichungen#66",
      "T:gleichungen.ungleichungen#67",
      "T:gleichungen.ungleichungen#68",
-     "T:gleichungen.ungleichungen#69",
      "T:gleichungen.ungleichungen#70",
      "T:gleichungen.ungleichungen#71",
      "T:gleichungen.ungleichungen#74",
      "T:gleichungen.ungleichungen#75",
      "T:gleichungen.ungleichungen#76",
-     "T:gleichungen.ungleichungen#77",
      "T:gleichungen.ungleichungen#78",
      "T:gleichungen.ungleichungen#79",
      "T:gleichungen.ungleichungen#80",
@@ -1880,7 +1873,14 @@
      "R:A4-B2",
      "R:A4-B5",
      "R:A4-V10",
-     "R:A4-V32"
+     "R:A4-V32",
+     "B:BB4-01",
+     "B:BB4-02",
+     "B:BB4-04",
+     "B:BB4-05",
+     "B:BB4-06",
+     "B:BB4-07",
+     "B:BB4-08"
     ]
    },
    "erledigt": [],
@@ -1916,7 +1916,6 @@
      "T:funktionen.trig#7",
      "T:funktionen.trig#11",
      "T:funktionen.trig#13",
-     "T:funktionen.trig#17",
      "T:funktionen.trig#21",
      "T:funktionen.trig#23",
      "T:funktionen.trig#34",
@@ -1928,7 +1927,8 @@
      "T:funktionen.trig#40",
      "T:funktionen.trig#41",
      "T:funktionen.trig#42",
-     "T:funktionen.trig#43"
+     "T:funktionen.trig#43",
+     "B:BB6-56"
     ]
    },
    "erledigt": [],
@@ -1956,16 +1956,13 @@
    "aufgaben_betroffen": 0,
    "im_bestand": {
     "suchmuster": "π",
-    "aufgaben": 19,
+    "aufgaben": 29,
     "schluessel": [
      "T:raum.pyramide_kegel_kugel#167",
      "T:raum.pyramide_kegel_kugel#168",
      "T:raum.pyramide_kegel_kugel#169",
      "T:raum.pyramide_kegel_kugel#173",
-     "T:raum.pyramide_kegel_kugel#174",
-     "T:raum.pyramide_kegel_kugel#176",
      "T:raum.pyramide_kegel_kugel#178",
-     "T:raum.pyramide_kegel_kugel#179",
      "T:raum.pyramide_kegel_kugel#180",
      "T:raum.pyramide_kegel_kugel#181",
      "T:raum.pyramide_kegel_kugel#184",
@@ -1976,7 +1973,20 @@
      "T:raum.pyramide_kegel_kugel#193",
      "R:K9B-V097",
      "R:K9B-V098",
-     "R:K9B-V099"
+     "R:K9B-V099",
+     "B:BB6-35",
+     "B:BB6-36",
+     "B:BB6-38",
+     "B:BB6-40",
+     "B:BB6-41",
+     "B:BB6-42",
+     "B:BB6-43",
+     "B:BB6-44",
+     "B:BB6-45",
+     "B:BB6-46",
+     "B:BB6-47",
+     "B:BB6-48",
+     "B:BB6-49"
     ]
    },
    "erledigt": [],
@@ -2005,13 +2015,13 @@
     "schluessel": [
      "T:raum.pyramide_kegel_kugel#125",
      "T:raum.pyramide_kegel_kugel#127",
-     "T:raum.pyramide_kegel_kugel#143",
      "T:raum.pyramide_kegel_kugel#144",
-     "T:raum.pyramide_kegel_kugel#145",
      "T:raum.pyramide_kegel_kugel#149",
-     "T:raum.pyramide_kegel_kugel#156",
-     "T:raum.pyramide_kegel_kugel#159",
-     "R:K9B-V096"
+     "R:K9B-V096",
+     "B:BB6-22",
+     "B:BB6-23",
+     "B:BB6-25",
+     "B:BB6-28"
     ]
    },
    "erledigt": [],
@@ -2041,12 +2051,12 @@
      "T:trigo.rechtwinklig#95",
      "T:trigo.rechtwinklig#112",
      "T:trigo.rechtwinklig#116",
-     "T:trigo.rechtwinklig#117",
      "T:trigo.rechtwinklig#118",
      "T:trigo.rechtwinklig#121",
      "T:trigo.rechtwinklig#123",
      "R:K9B-V052",
-     "R:R15-V185"
+     "R:R15-V185",
+     "B:BB6-63"
     ]
    },
    "erledigt": [],
@@ -2071,10 +2081,8 @@
    "aufgaben_betroffen": 0,
    "im_bestand": {
     "suchmuster": "mindestens",
-    "aufgaben": 3,
+    "aufgaben": 1,
     "schluessel": [
-     "T:zahlen.schranken#114",
-     "T:zahlen.schranken#126",
      "T:zahlen.schranken#140"
     ]
    },

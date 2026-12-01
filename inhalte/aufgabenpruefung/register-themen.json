@@ -1,8 +1,8 @@
 {
  "hinweis": "Erzeugt von tools/aufgaben_register.py --schreiben. Hash-Summe = md5 der sortierten Einzel-Hashes, mit Komma verbunden (Normalform siehe Kopf von tools/aufgaben_register.py und tools/aufgaben_register_abgleich.sql).",
- "gesamt": 29881,
+ "gesamt": 29904,
  "je_quelle": {
-  "berichtigung": 174,
+  "berichtigung": 197,
   "expedition": 90,
   "fachwoerter": 13,
   "paket": 13,
@@ -960,23 +960,26 @@
    }
   },
   "funktionen.quadratisch": {
-   "anzahl": 381,
+   "anzahl": 382,
    "je_quelle": {
+    "berichtigung": 1,
     "rollend": 41,
     "thema": 340
    },
    "je_pool": {
     "bonus": 18,
-    "korrektur": 27,
+    "korrektur": 28,
     "sicherung": 54,
     "test": 9,
     "uebung": 273
    },
    "je_freigabe": {
-    "ja": 381
+    "ja": 381,
+    "nein_ersetzt": 1
    },
-   "hash_summe": "e817c245c6990e13ae072b5935b9eddf",
+   "hash_summe": "af832049118b2a5493fb49b78033eadd",
    "hash_summe_je_quelle": {
+    "berichtigung": "506fdc56406f7f24582fc95280f6cde2",
     "rollend": "4c73790d7fcef91985045f565a39edc5",
     "thema": "3b4d97086390aabe25ed83ed8179e191"
    }
@@ -1258,13 +1261,13 @@
     "nein_ersetzt": 19,
     "verstehensmodus": 20
    },
-   "hash_summe": "23000fcc35e527e089f6be9d8cf9bb39",
+   "hash_summe": "0032c09845e9ea70079f447a6465baf1",
    "hash_summe_je_quelle": {
     "berichtigung": "69300fa2b963f08e5c1c45f9bbc73f03",
     "paket": "7a41a8c34b5fa78fdb15e1b8385e5e49",
     "rollend": "fb7773021ea01001fdb4b6c7541c74d5",
     "thema": "36e29ab559febeddec8e98706d3e4195",
-    "vtest": "08b7692967235326149eaca14f162590"
+    "vtest": "bd15bfd25e376edf0e2b4df8376163d0"
    }
   },
   "gleichungen.einfach": {
@@ -1316,28 +1319,28 @@
    }
   },
   "gleichungen.formeln": {
-   "anzahl": 268,
+   "anzahl": 273,
    "je_quelle": {
-    "berichtigung": 2,
+    "berichtigung": 7,
     "rollend": 40,
     "thema": 211,
     "vtest": 15
    },
    "je_pool": {
     "bonus": 10,
-    "korrektur": 24,
-    "sicherung": 42,
+    "korrektur": 25,
+    "sicherung": 43,
     "test": 8,
-    "uebung": 184
+    "uebung": 187
    },
    "je_freigabe": {
     "ja": 251,
-    "nein_ersetzt": 2,
+    "nein_ersetzt": 7,
     "verstehensmodus": 15
    },
-   "hash_summe": "bb2c646bee735127145fe7108d0be3a6",
+   "hash_summe": "d5a1c634b8d9e57e3c14bdfba988e5b5",
    "hash_summe_je_quelle": {
-    "berichtigung": "aecb69da989fb000bbfb422b36326c6e",
+    "berichtigung": "11d17577a0148397b5a929be8f166bc7",
     "rollend": "3b3d492146460ca3eb6da6c5e23e3e9a",
     "thema": "1b95532b6ab92633be3ecea8fd2a8c97",
     "vtest": "2066ae21605d63e7be4f458d625242ef"
@@ -1591,23 +1594,26 @@
    }
   },
   "groessen.indirekt": {
-   "anzahl": 331,
+   "anzahl": 334,
    "je_quelle": {
+    "berichtigung": 3,
     "rollend": 22,
     "thema": 309
    },
    "je_pool": {
-    "bonus": 16,
+    "bonus": 17,
     "korrektur": 24,
     "sicherung": 48,
     "test": 7,
-    "uebung": 236
+    "uebung": 238
    },
    "je_freigabe": {
-    "ja": 331
+    "ja": 331,
+    "nein_ersetzt": 3
    },
-   "hash_summe": "ded386312292bbee03c6ca3fa280a630",
+   "hash_summe": "5e132c4d7b0dab4ba108a793e0515959",
    "hash_summe_je_quelle": {
+    "berichtigung": "6ab2c88276851961ec5f73706a5c4d6b",
     "rollend": "8dd3f82b98464399b6c28b70c998cb53",
     "thema": "664ae04f6669d13967dc8fd2ff851eb3"
    }
@@ -1764,8 +1770,8 @@
     "uebung": 212
    },
    "je_freigabe": {
-    "ja": 298,
-    "nein_ersetzt": 5
+    "ja": 292,
+    "nein_ersetzt": 11
    },
    "hash_summe": "78a3432e72de35b48478bd7a8c262567",
    "hash_summe_je_quelle": {
@@ -1775,34 +1781,34 @@
    }
   },
   "messen.kreisberechnung": {
-   "anzahl": 285,
+   "anzahl": 297,
    "je_quelle": {
-    "berichtigung": 15,
+    "berichtigung": 27,
     "rollend": 18,
     "thema": 252
    },
    "je_pool": {
     "bonus": 12,
-    "korrektur": 26,
-    "sicherung": 51,
-    "test": 6,
-    "uebung": 190
+    "korrektur": 29,
+    "sicherung": 57,
+    "test": 7,
+    "uebung": 192
    },
    "je_freigabe": {
     "ja": 270,
-    "nein_ersetzt": 15
+    "nein_ersetzt": 27
    },
-   "hash_summe": "51aeb8feae948e982112c7ff13fe3136",
+   "hash_summe": "c6f877717e1bc2b62d02b7f185c22bd4",
    "hash_summe_je_quelle": {
-    "berichtigung": "d4bf4b3ba8d8007f66affadf9234c432",
+    "berichtigung": "1fc5a48997a4b74511013782a0b0c1f8",
     "rollend": "1f7da6e1519287215a2c1a6ebec00402",
     "thema": "6243fe1fac0716b9b8d94dbb220ea677"
    }
   },
   "messen.prisma_zylinder": {
-   "anzahl": 350,
+   "anzahl": 351,
    "je_quelle": {
-    "berichtigung": 4,
+    "berichtigung": 5,
     "rollend": 47,
     "thema": 299
    },
@@ -1811,15 +1817,15 @@
     "korrektur": 26,
     "sicherung": 60,
     "test": 8,
-    "uebung": 240
+    "uebung": 241
    },
    "je_freigabe": {
     "ja": 346,
-    "nein_ersetzt": 4
+    "nein_ersetzt": 5
    },
-   "hash_summe": "e21f0db8937a846c7f19530f150e6724",
+   "hash_summe": "d5def4172c4c36c2be52c05d6f608c60",
    "hash_summe_je_quelle": {
-    "berichtigung": "30f3960bd79f1b41a143c805afbcac00",
+    "berichtigung": "6369dfc46bccf0649e70cd6c71072e3d",
     "rollend": "5de467c18aad2a0d50209297ad9ee6b2",
     "thema": "6ba247514044c02654c5dbde7967e835"
    }
@@ -1900,8 +1906,9 @@
    }
   },
   "sonder.graphentheorie": {
-   "anzahl": 181,
+   "anzahl": 182,
    "je_quelle": {
+    "berichtigung": 1,
     "thema": 181
    },
    "je_pool": {
@@ -1909,13 +1916,15 @@
     "korrektur": 15,
     "sicherung": 30,
     "test": 5,
-    "uebung": 121
+    "uebung": 122
    },
    "je_freigabe": {
-    "ja": 181
+    "ja": 181,
+    "nein_ersetzt": 1
    },
-   "hash_summe": "ad2e286300625b39a9fa942ae6f6b4ca",
+   "hash_summe": "e618e45fe04fd46157326cc2b7e3b875",
    "hash_summe_je_quelle": {
+    "berichtigung": "3ee557a0c39896d9b82d6d99225ab4d9",
     "thema": "ad2e286300625b39a9fa942ae6f6b4ca"
    }
   },
@@ -2426,13 +2435,13 @@
     "nein_ersetzt": 2,
     "verstehensmodus": 35
    },
-   "hash_summe": "dc1b1b69e77a1322a626874f2dd95c86",
+   "hash_summe": "d4e82c3df753235f5a6d4c812b48cdc1",
    "hash_summe_je_quelle": {
     "berichtigung": "3d81013e62e98e14a9de9da6b676328b",
     "paket": "043b605f692de02e0951b647c65c5d42",
     "rollend": "b19fa93b7394b554e8a56f3d597c2c1f",
     "thema": "fe7c942417dec45dcc425c43a4608e43",
-    "vtest": "81e2e52ce07ef5a0772d1d18549a907b"
+    "vtest": "ea67b7cd0194aec29735415e4c37fa77"
    }
   },
   "zahlen.potenzen_basis": {
@@ -2527,14 +2536,14 @@
     "nein_ersetzt": 4,
     "verstehensmodus": 35
    },
-   "hash_summe": "ae5617a7a1fc5379d15a033785dd7730",
+   "hash_summe": "984a3aff1e7428a7e28c16135615ff6b",
    "hash_summe_je_quelle": {
     "berichtigung": "40f2e97e5c8d7bf45a43f79a67568eb9",
     "fachwoerter": "076d4e452197c95c5c9a08f693c9af2f",
     "paket": "12b3398e1c2f29f4189e425238f5d25a",
     "rollend": "930688993fab8f2b20f15d26fc6eab5e",
     "thema": "289b2b3337eac660466edf0f3d6225dd",
-    "vtest": "42988c59379577a55cd7f2376d5d38c2"
+    "vtest": "7873913dbfd9f7a02b7da1e4bd3fc288"
    }
   },
   "zahlen.reell": {
@@ -2576,9 +2585,9 @@
     "ja": 180,
     "nein_ersetzt": 2
    },
-   "hash_summe": "0cf5984f94c7e316eab86bb8669249de",
+   "hash_summe": "f26fb86787db73f8b87bab50bdf3d356",
    "hash_summe_je_quelle": {
-    "berichtigung": "4280c3c15a9994e37a479f0c307a96db",
+    "berichtigung": "869ae944fdeba7cec0721ade81000a35",
     "thema": "5976b4d702daa93331b9ae1d892b40d0"
    }
   },

@@ -62,7 +62,7 @@ def grundzustand(pg):
 
 def katalog(pg):
     return text(pg, ' union all '.join(f"select coalesce((select md5(prosrc) from pg_proc where oid = to_regprocedure('{f}')), 'fehlt')" for f in E.GEAENDERT)
-                + " union all select count(*)::text from information_schema.columns where table_schema = 'schule' and table_name = 'ziel' and column_name in ('start_tag', 'start_offen', 'start_offen_am', 'start_umfang');")
+                + " union all select count(*)::text from information_schema.columns where table_schema = 'schule' and table_name = 'ziel' and column_name in ('start_tag', 'start_offen', 'start_offen_am', 'start_umfang');")   # nur start_tag erwartet
 
 
 def kind8(pg, h, start_vor, lerntage_vor_start, lerntage_nach_start, landungen_vor=3, landungen_nach=None, tempo_art='lerntag'):
@@ -84,19 +84,19 @@ def kind8(pg, h, start_vor, lerntage_vor_start, lerntage_nach_start, landungen_v
                    on conflict (lernender_id, einheit_id, lernziel) do update set sitzt = true, sitzt_am = excluded.sitzt_am, landung_art = 'direkt', landung = excluded.landung;""")
     r = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'zieldatum': (h + dt.timedelta(40)).isoformat(), 'tempo_art': tempo_art,
               'bedingungen': [{'schulart': 'gym_by', 'klasse': 6, 'prozent': 100}]})) + "::jsonb);")
-    pg.sql(f"update schule.ziel set start_tag = '{start}', start_offen = null where lernender_id = 8 and status <> 'abgeloest';")
+    pg.sql(f"update schule.ziel set start_tag = '{start}' where lernender_id = 8 and status <> 'abgeloest';")
     return j(pg, 'select schule.ziel_pflegen(8);'), start, len([d for d in vor]), len(nach)
 
 
 def faelle(pg, h):
     pg.sql("insert into schule.lernender (id, schulart, klasse) values (8, 'gym_by', 6) on conflict do nothing;")
     assert text(pg, "select (schule.thema_jahrgang(13)->>'gym_by')::int;") == '6'
-    # Starttag heute (neues Ziel): neutral, keine Prognose, soll_ist 0
+    # Starttag heute (neues Ziel): neutral, keine Prognose; Fassung 4: kein soll_ist
     z, start, nv, nn = kind8(pg, h, 0, 5, 0)
     z = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'zieldatum': (h + dt.timedelta(40)).isoformat(),
               'bedingungen': [{'schulart': 'gym_by', 'klasse': 6, 'prozent': 100}]})) + "::jsonb);")['ziel']
     assert z['start_tag'] == h.isoformat() and z['lage'] == 'gestartet' and z['grund'] == 'seit_start_zu_wenig' and z['prognose_datum'] is None
-    assert z['noetig_je_lerntag'] is not None and z['seit_start']['landungen'] == 0 and z['soll_ist']['ist_bis_heute'] == 0
+    assert z['noetig_je_lerntag'] is not None and z['seit_start']['landungen'] == 0 and 'soll_ist' not in z
     assert z['tempo']['landungen'] == 0, 'Landungen vor dem Start (5 Lerntage, 3 Landungen) zählen nicht'
     # 1, 2 Lerntage nach Start: gestartet; mindest (3): Prognose (lerntag)
     for n_nach, erwartet in ((1, 'gestartet'), (2, 'gestartet'), (3, None)):
@@ -123,19 +123,16 @@ def faelle(pg, h):
     pg.sql(f"insert into schule.pause (lernender_id, von, bis) values (8, '{start + dt.timedelta(1)}', '{start + dt.timedelta(3)}');")
     z2 = j(pg, 'select schule.ziel_pflegen(8);')
     assert z2['seit_start']['tage_ohne_pause'] == frei0 - 3 and z2['prognosen']['woche']['tempo']['tage_ohne_pause'] == frei0 - 3, (frei0, z2['seit_start'], z2['prognosen']['woche']['tempo'], z['prognosen']['woche']['tempo'])
-    # Soll-Ist: start_offen bei der ersten Pflege festgehalten; ist = start_offen - offen
-    so = int(text(pg, "select start_offen from schule.ziel where lernender_id = 8 and status <> 'abgeloest';"))
-    assert z2['soll_ist']['start_offen'] == so and z2['soll_ist']['ist_bis_heute'] == so - z2['offene_etappen'] and z2['soll_ist']['soll_bis_heute'] is not None
-    # Ändern ohne Neubeginn: Starttag bleibt; mit neu_zaehlen: Starttag heute, start_offen neu
+    assert 'soll_ist' not in z2   # Fassung 4: Soll/Ist ist ein späterer eigener Schritt
+    # Ändern ohne Neubeginn: Starttag bleibt; mit neu_zaehlen: Starttag heute
     zid = z2['ziel_id']
     r = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'ziel_id': zid, 'zieldatum': (h + dt.timedelta(45)).isoformat()})) + "::jsonb);")
     assert r['neu_gezaehlt'] is False and r['ziel']['start_tag'] == start.isoformat() and r['ziel']['zieldatum'] == (h + dt.timedelta(45)).isoformat()
     pg.sql("select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'ziel_id': zid, 'neu_zaehlen': 'ja'})) + "::jsonb);", 'neu_zaehlen')
     r = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'ziel_id': zid, 'neu_zaehlen': True})) + "::jsonb);")
-    assert r['neu_gezaehlt'] is True and r['ziel']['start_tag'] == h.isoformat() and r['ziel']['lage'] == 'gestartet' and r['ziel']['soll_ist']['ist_bis_heute'] == 0
-    assert int(text(pg, f"select start_offen from schule.ziel where id = {zid};")) == r['ziel']['offene_etappen']
+    assert r['neu_gezaehlt'] is True and r['ziel']['start_tag'] == h.isoformat() and r['ziel']['lage'] == 'gestartet' and 'soll_ist' not in r['ziel']
     v = j(pg, "select api.schule_ziel_lesen('leiter', '{\"lernender_id\": 8}');")['verlauf'][0]
-    assert v['start_tag'] == h.isoformat() and v['start_offen'] == r['ziel']['offene_etappen']
+    assert v['start_tag'] == h.isoformat() and 'start_offen' not in v
     # Vorschau eines neuen Ziels: Start heute, neutral, tempo_bisher getrennt (aus der Vergangenheit, geht in nichts ein)
     z, start, nv, nn = kind8(pg, h, 5, 4, 3)
     vs = j(pg, "select api.schule_ziel_vorschau('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'zieldatum': (h + dt.timedelta(30)).isoformat(),
@@ -157,7 +154,7 @@ def faelle(pg, h):
     assert z['lage'] == 'hinterher' and z['grund'] == 'keine_lerntage_mehr'
     # Kind-Feld im Konto: neue Felder da, Lehrer-Felder weiterhin nicht
     k = j(pg, "select api.schule_konto('kind:8', '{\"lernender_id\": 8}');")['ziel']
-    assert 'start_tag' in k and 'seit_start' in k and 'soll_ist' in k and 'prognosen' not in k
+    assert 'start_tag' in k and 'seit_start' in k and 'soll_ist' not in k and 'prognosen' not in k
     print('Fälle bestanden: Start heute neutral; 1/2 Lerntage nach Start gestartet, ab mindest Prognose; Mindestspanne woche (7 Tage); Landungen vor Start '
           'zählen nicht; keine Landung trotz Grundlage -> hinterher; Pause nach Start; Ändern ohne/mit Neubeginn; Vorschau mit tempo_bisher; erreicht; abgelaufen')
 
@@ -250,25 +247,21 @@ def faelle_1339(pg, h):
         fehl.append(f"erreicht mit Pause: lage {z['lage']}")
     pg.sql("delete from schule.pause where lernender_id = 8;")
     pg.sql("update schule.karte_stand set sitzt = false, landung_art = null, landung = null where lernender_id = 8;")
-    # (2) Umfang: Ziel seit 5 Tagen, Basis festgehalten; dann bekommt eine Einheit eine Etappe mehr
+    # (2) Fassung 4: kein Soll/Ist – eine neue Etappe erhöht nur offene_etappen (und damit nötig je Lerntag), ein soll_ist-Feld gibt es nicht
     pg.sql("select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'zieldatum': (h + dt.timedelta(40)).isoformat(), 'bedingungen': b6,
            'neu_zaehlen': True})) + "::jsonb);")
-    z0 = j(pg, 'select schule.ziel_pflegen(8);')
-    pg.sql(f"update schule.ziel set start_tag = '{h - dt.timedelta(5)}', start_offen_am = '{h - dt.timedelta(5)}' where lernender_id = 8 and status <> 'abgeloest';")
     z1 = j(pg, 'select schule.ziel_pflegen(8);')
     pg.sql("""update schule.einheit set inhalt = jsonb_set(inhalt, '{etappen}', (inhalt->'etappen') || jsonb_build_array(
                  (inhalt->'etappen'->0) || jsonb_build_object('lernziel', 'ZD-S2 Testetappe neu'))) where id = 13;""")
     z2 = j(pg, 'select schule.ziel_pflegen(8);')
-    si1, si2 = z1['soll_ist'], z2['soll_ist']
-    if not (z2['offene_etappen'] == z1['offene_etappen'] + 1 and si2['ist_bis_heute'] == si1['ist_bis_heute'] == 0
-            and si2['start_offen'] == si1['start_offen'] == z0['offene_etappen'] and si2['umfang_aenderung'] == 1 and si2['umfang'] == si1['umfang'] + 1
-            and si2['soll_bis_heute'] >= si1['soll_bis_heute']):
-        fehl.append(f"Umfang +1: offen {z1['offene_etappen']}->{z2['offene_etappen']}, soll_ist {si1} -> {si2}")
+    if not (z2['offene_etappen'] == z1['offene_etappen'] + 1 and 'soll_ist' not in z1 and 'soll_ist' not in z2
+            and z2['noetig_je_lerntag'] >= z1['noetig_je_lerntag']):
+        fehl.append(f"Umfang +1: offen {z1['offene_etappen']}->{z2['offene_etappen']}, soll_ist vorhanden {'soll_ist' in z2}")
     pg.sql("""update schule.einheit set inhalt = jsonb_set(inhalt, '{etappen}', (select jsonb_agg(e) from jsonb_array_elements(inhalt->'etappen') e
                  where e->>'lernziel' <> 'ZD-S2 Testetappe neu')) where id = 13;""")
     z3 = j(pg, 'select schule.ziel_pflegen(8);')
-    if not (z3['offene_etappen'] == z1['offene_etappen'] and z3['soll_ist']['ist_bis_heute'] == 0 and z3['soll_ist']['umfang_aenderung'] == 0):
-        fehl.append(f"Umfang zurück: {z3['soll_ist']}")
+    if z3['offene_etappen'] != z1['offene_etappen']:
+        fehl.append(f"Umfang zurück: offen {z3['offene_etappen']}")
     return fehl
 
 
@@ -281,7 +274,7 @@ def teil2(probe, einsp):
         h = grundzustand(pg)
         k0 = katalog(pg)
         st = E.stand()
-        assert k0.split('\n')[:5] == [st[f][0] for f in E.GEAENDERT] and k0.split('\n')[5] == '0', k0
+        assert k0.split('\n')[:-1] == [st[f][0] for f in E.GEAENDERT] and k0.split('\n')[-1] == '0', k0
         vorher = {l: j(pg, f'select schule.ziel_abruf({l});') for l in (1, 2)}
         out = pg.paket(probe, 'ZD-S2 PROBELAUF bestanden – {Änderung: angewandt, Ziele geprüft: 2')
         out = pg.sql(probe, 'ZD-S2 PROBELAUF bestanden')
@@ -292,7 +285,7 @@ def teil2(probe, einsp):
         out = pg.paket(einsp)
         assert 'ZD-S2 eingespielt – 2 Ziele gepflegt' in out, out
         k1 = katalog(pg).split('\n')
-        assert k1[:5] == [st[f][1] for f in E.GEAENDERT] and k1[5] == '4', k1
+        assert k1[:-1] == [st[f][1] for f in E.GEAENDERT] and k1[-1] == '1', k1
         for l in (1, 2):
             a = j(pg, f'select schule.ziel_abruf({l});')
             assert a['start_tag'] == (h - dt.timedelta(1)).isoformat() and a['gerechnet_am'] != vorher[l]['gerechnet_am'], a['start_tag']
@@ -310,21 +303,20 @@ def teil2(probe, einsp):
         f = faelle_1339(pg, h)
         assert not f, f
         print('Gegenprüfung 1339 bestanden: Pause bis Zieldatum am Starttag neutral (gestartet, nötig null, keine_lerntage_bis_ziel), '
-              'ab dem Tag danach hinterher, erreicht bleibt geschafft; neue Etappe ändert das Ist nicht (Basis zieht mit), Rücknahme ebenso')
-        # Nacharbeit (a): Soll/Ist-Basis – beim Ändern der Bedingungen neu festgehalten, mit basis_tag
+              'ab dem Tag danach hinterher, erreicht bleibt geschafft; neue Etappe: offene Etappen folgen, kein soll_ist')
+        # Ändern der Bedingungen ohne neu_zaehlen: Starttag bleibt, kein soll_ist
         z = j(pg, 'select schule.ziel_abruf(8);')
         zid = z['ziel_id']
         r = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 8, 'ziel_id': zid, 'bedingungen': [{'schulart': 'gym_by', 'klasse': 5, 'prozent': 100}]})) + "::jsonb);")['ziel']
-        assert r['soll_ist']['basis_tag'] == h.isoformat() and r['soll_ist']['ist_bis_heute'] == 0 and r['start_tag'] == z['start_tag'] and r['neu_gezaehlt'] is False if 'neu_gezaehlt' in r else True
-        assert text(pg, f"select start_offen_am from schule.ziel where id = {zid};") == h.isoformat()
+        assert 'soll_ist' not in r and r['start_tag'] == z['start_tag'], r
         print('Gegenprüfung 1337 bestanden: Fall 1 (Starttag neutral trotz Landung, mindest 1), Fall 2 (Startphase über gesamte Zeit seit Start; '
-              'leeres Fenster -> hinterher/keine_landung_im_fenster), Fall 3 (Starttag nicht zurückdatiert); Soll/Ist-Basis bei geänderten Bedingungen neu')
+              'leeres Fenster -> hinterher/keine_landung_im_fenster), Fall 3 (Starttag nicht zurückdatiert); Bedingungen ändern behält Starttag')
     finally:
         pg.ende()
     for name, vorb, meldung in [
         ('rechnen_aus anderer Stand', "do $x$ declare d text := pg_get_functiondef('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)'::regprocedure); "
          "begin execute replace(d, 'geschafft: keine Prognose', 'geschafft – keine Prognose'); end $x$;", 'hat nicht den geprüften Stand'),
-        ('Spalte allein', "alter table schule.ziel add column start_tag date;", 'nur ein Teil der Spalten')]:
+        ('Spalte allein', "alter table schule.ziel add column start_tag date;", 'Zwischenzustand')]:
         pg = T.PG(bindir)
         try:
             grundzustand(pg)
@@ -335,7 +327,7 @@ def teil2(probe, einsp):
             assert katalog(pg) == k0, name
         finally:
             pg.ende()
-    print('Abbruchfälle bestanden (2): anderer md5, halbe Spalten – nichts geändert')
+    print('Abbruchfälle bestanden (2): anderer md5, Spalte ohne Funktionen (Zwischenzustand) – nichts geändert')
 
 
 def main():

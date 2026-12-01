@@ -10447,7 +10447,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 02e1739f102d	geometrie.konstruktion	r	84ba540dc4b6	vierecke	uebung
 066229afd0b4	geometrie.konstruktion	t	a64474d584bc	kongruenzsatz	sicherung
 06acbd38f5fe	geometrie.konstruktion	t	001ff6e21aa8	vierecke	uebung
-087bd94e61aa	geometrie.konstruktion	t	91cf96bfa623	seite_winkel	sicherung
+087bd94e61aa	geometrie.konstruktion	p	91cf96bfa623	seite_winkel	sicherung
 08ca58ff0dc0	geometrie.konstruktion	t	55e718a651e5	konstruierbar	bonus
 08ec4d19d4d9	geometrie.konstruktion	t	015156e49f74	planfigur	uebung
 09b7f5203830	geometrie.konstruktion	r	26351afed6de	kongruenzsatz	uebung
@@ -10473,7 +10473,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 1586eb60a717	geometrie.konstruktion	r	b889376787b2	satz_kehrsatz	uebung
 167c7cabca44	geometrie.konstruktion	t	92a419cbc127	satz_kehrsatz	uebung
 1686f2c5fbd1	geometrie.konstruktion	t	e7d61646136f	vierecke	sicherung
-16df64a20ae7	geometrie.konstruktion	t	71a4d0b83973	seite_winkel	uebung
+16df64a20ae7	geometrie.konstruktion	p	71a4d0b83973	seite_winkel	uebung
 17125abf430d	geometrie.konstruktion	r	5e2428029e67	planfigur	uebung
 1788b8dd422c	geometrie.konstruktion	t	dafdf103a95d	vierecke	uebung
 17d3005afe1c	geometrie.konstruktion	t	b6c758a3571c	gleichschenklig	uebung
@@ -10497,6 +10497,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 27fee8c10b82	geometrie.konstruktion	t	5d5c353b36f7	planfigur	korrektur
 29915a1f3d7d	geometrie.konstruktion	t	885f4df11bfb	konstruierbar	uebung
 2b120faa9f5d	geometrie.konstruktion	t	a156837b7f3d	seite_winkel	sicherung
+2c8f68805f19	geometrie.konstruktion	t	71a4d0b83973	seite_winkel	uebung
 2c93d33245fe	geometrie.konstruktion	t	ca83dd73fff6	kongruenzsatz	sicherung
 2cb091e6f7a8	geometrie.konstruktion	t	23ce57d52350	vierecke	uebung
 2d8dff478a2f	geometrie.konstruktion	t	1fc5c672969c	satz_kehrsatz	uebung
@@ -10525,7 +10526,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 41b7964c2fdb	geometrie.konstruktion	t	25670d2ec595	satz_kehrsatz	uebung
 4254f626173e	geometrie.konstruktion	t	869f56c9f7ef	vierecke_konstruieren	sicherung
 426a519415f5	geometrie.konstruktion	r	131cee22e1a7	vierecke	uebung
-42d23c786bd8	geometrie.konstruktion	t	dc0efa47a578	seite_winkel	uebung
+42d23c786bd8	geometrie.konstruktion	p	dc0efa47a578	seite_winkel	uebung
 42df2ba67b69	geometrie.konstruktion	t	9e34cab24293	konstruierbar	uebung
 46f672efcb9c	geometrie.konstruktion	r	99b36ed34951	gleichschenklig	uebung
 46f95f4b44ae	geometrie.konstruktion	t	25a18e27afaa	kongruenzsatz	uebung
@@ -10553,6 +10554,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 5b2be2d85c7b	geometrie.konstruktion	r	44d69ff89022	vierecke_konstruieren	uebung
 5be429d92063	geometrie.konstruktion	t	857fb4119bb7	konstruierbar	korrektur
 5c848db72f03	geometrie.konstruktion	r	7b087fef9c2c	vierecke_konstruieren	uebung
+5da2422b01dc	geometrie.konstruktion	t	dc0efa47a578	seite_winkel	uebung
 5e94c08d271c	geometrie.konstruktion	t	6a33b72dd4d2	gleichschenklig	sicherung
 6041bca658d4	geometrie.konstruktion	t	c8802f9f7f14	vierecke	uebung
 60d1a4237f1b	geometrie.konstruktion	t	a4c47803e58c	konstruierbar	bonus
@@ -10640,13 +10642,14 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 9c6285fae4a4	geometrie.konstruktion	t	cf1a3f114f4c	planfigur	uebung
 9c6954dbff2e	geometrie.konstruktion	t	d26558ee0229	kongruenzsatz	uebung
 9e830e4bd28c	geometrie.konstruktion	t	24c949892004	konstruierbar	uebung
+9eab6546c563	geometrie.konstruktion	t	d940d670f931	seite_winkel	korrektur
 9eb5c9ce376c	geometrie.konstruktion	t	aebdf3152658	seite_winkel	uebung
 9efc7e1dba88	geometrie.konstruktion	r	28ffccc91e64	kongruenzsatz	uebung
 9f5f6f9f6f8e	geometrie.konstruktion	t	1c2914d0d3c7	vierecke	uebung
 9f740af07f3f	geometrie.konstruktion	t	6bfc23e304d2	vierecke_konstruieren	uebung
 a0d1929434e4	geometrie.konstruktion	t	8d3f52e9fe4c	konstruierbar	uebung
 a0da20a4c208	geometrie.konstruktion	t	6453638a1692	seite_winkel	uebung
-a0e952d2b28b	geometrie.konstruktion	t	c2751f60cc86	seite_winkel	sicherung
+a0e952d2b28b	geometrie.konstruktion	p	c2751f60cc86	seite_winkel	sicherung
 a218d8f3013f	geometrie.konstruktion	t	5d394b01540a	vierecke	sicherung
 a3dfa3a939a2	geometrie.konstruktion	t	a6908aab64f6	satz_kehrsatz	uebung
 a40552386d6c	geometrie.konstruktion	t	065b6411b0c0	vierecke_konstruieren	uebung
@@ -10677,9 +10680,11 @@ b60d2dfe4838	geometrie.konstruktion	t	ea6d00ed98ca	gleichschenklig	test
 b67a146ad16c	geometrie.konstruktion	t	ff9bc4e8b648	satz_kehrsatz	uebung
 b6a7d3e7124e	geometrie.konstruktion	t	776c2ba94696	gleichschenklig	uebung
 b886641986d2	geometrie.konstruktion	t	70296de06530	planfigur	uebung
+ba7e2d58ab9c	geometrie.konstruktion	t	c2751f60cc86	seite_winkel	sicherung
 bc872607fdb0	geometrie.konstruktion	t	b30251b74689	konstruierbar	uebung
 bc8b48711802	geometrie.konstruktion	t	abe0f730ee4f	vierecke	sicherung
 bd4f0805295e	geometrie.konstruktion	t	e452a9b771f5	konstruierbar	uebung
+bfa9132e20da	geometrie.konstruktion	t	a4dcec4c59b6	seite_winkel	uebung
 c068b4b49778	geometrie.konstruktion	t	939d4f1aceee	satz_kehrsatz	uebung
 c1606eb5da6d	geometrie.konstruktion	r	1585b0d9a0b1	konstruierbar	uebung
 c17bc9384832	geometrie.konstruktion	r	da9624307b2e	gleichschenklig	uebung
@@ -10716,7 +10721,7 @@ d7f55cb6fca4	geometrie.konstruktion	r	54c99273309f	vierecke_konstruieren	uebung
 d819e99f63c2	geometrie.konstruktion	t	14777c974584	seite_winkel	uebung
 d8542ca4d240	geometrie.konstruktion	t	341a4ac76d27	planfigur	uebung
 d85876be3293	geometrie.konstruktion	t	5ed65a2f6ca8	satz_kehrsatz	uebung
-d875325549cf	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
+d875325549cf	geometrie.konstruktion	p	14c9fa2ed4fa	seite_winkel	korrektur
 d9226fb9ffee	geometrie.konstruktion	t	3fd8c467abc3	kongruenzsatz	uebung
 d9543d53d9fc	geometrie.konstruktion	t	336cc98be870	satz_kehrsatz	sicherung
 db77fc1f5766	geometrie.konstruktion	t	4d8934295c5d	vierecke	uebung
@@ -10748,7 +10753,7 @@ ee2e8f616109	geometrie.konstruktion	r	ee49437cd605	planfigur	uebung
 ee5202416be0	geometrie.konstruktion	r	94e6351e4028	satz_kehrsatz	uebung
 ee7a971bbde1	geometrie.konstruktion	t	3c79a0e1ea5a	seite_winkel	bonus
 ef7348a7e529	geometrie.konstruktion	t	a9e01e383145	gleichschenklig	uebung
-ef7c71704ec7	geometrie.konstruktion	t	d940d670f931	seite_winkel	korrektur
+ef7c71704ec7	geometrie.konstruktion	p	d940d670f931	seite_winkel	korrektur
 ef8b32e8148f	geometrie.konstruktion	t	5d3760f05248	vierecke	sicherung
 f02985904ef7	geometrie.konstruktion	t	b46423d1d32f	satz_kehrsatz	korrektur
 f061ecef8c60	geometrie.konstruktion	t	6c4b208886ad	gleichschenklig	korrektur
@@ -10763,12 +10768,14 @@ f84d7d26c7cf	geometrie.konstruktion	t	97665dab4971	kongruenzsatz	uebung
 f94d20fc841a	geometrie.konstruktion	r	3cae194af195	konstruierbar	uebung
 f98a7ebee704	geometrie.konstruktion	r	18ab3a27ce56	kongruenzsatz	uebung
 f9a78fd535c7	geometrie.konstruktion	t	c5e4f069c7dc	planfigur	test
-fb25d6265ba1	geometrie.konstruktion	t	a4dcec4c59b6	seite_winkel	uebung
+fb25d6265ba1	geometrie.konstruktion	p	a4dcec4c59b6	seite_winkel	uebung
 fb61c309499a	geometrie.konstruktion	t	3476c0bd6cce	seite_winkel	uebung
 fc275d0f8438	geometrie.konstruktion	t	8af27b1cca7d	kongruenzsatz	uebung
 fd25c29a2b08	geometrie.konstruktion	t	b45bdfa13db8	gleichschenklig	korrektur
 fddef74aebd1	geometrie.konstruktion	t	b2f668f009d2	gleichschenklig	uebung
 ff1689ae050d	geometrie.konstruktion	t	ffec2b490d9c	vierecke_konstruieren	korrektur
+ff7e4e8999a5	geometrie.konstruktion	t	91cf96bfa623	seite_winkel	sicherung
+ffecd8ef6bd7	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
 00a43c0d6fd6	geometrie.kreis	t	7ddb488f3374	thales	uebung
 01a0f239f48c	geometrie.kreis	t	089f84f07270	lage	sicherung
 01ba2c954f2f	geometrie.kreis	t	6bd3a1efbad0	tangente	sicherung

@@ -769,7 +769,7 @@ def karte_seite_winkel():
         ist = {w: winkel_bei(pk, e) for w, e in zip(W3, 'ABC')}
         ziel = (min if klein else max)(ist, key=ist.get)
         assert ziel == r
-        return r, falsch, f'Die {lang} Seite ist {seite} = {zf(dict(zip(S3, [a, b, c]))[seite])} cm. Ihr liegt {r} gegenüber, also ist {r} der {wort} Winkel.'
+        return r, falsch, f'Die {lang[:-1]} Seite ist {seite} = {zf(dict(zip(S3, [a, b, c]))[seite])} cm. Ihr liegt {r} gegenüber, also ist {r} der {wort} Winkel.'
 
     def drei(al, be):
         ga = 180 - al - be
@@ -840,7 +840,7 @@ def karte_seite_winkel():
                          [('Ja: Ein Winkel über 90° darf an jeder Ecke liegen, egal wie lang die Seiten sind.', 'Seiten-Winkel-Beziehung übersehen'),
                           ('Ja: Zwei Seiten und ein Winkel legen immer ein Dreieck fest.', 'SsW ohne Bedingung angewandt'),
                           ('Das kann man ohne Zeichnung nicht entscheiden.', 'Seiten-Winkel-Beziehung nicht genutzt')],
-                         'Ein Winkel über 90° ist der größte im Dreieck (die anderen zwei haben zusammen weniger als 90°). Der größten Winkel α liegt a gegenüber, '
+                         'Ein Winkel über 90° ist der größte im Dreieck (die anderen zwei haben zusammen weniger als 90°). Dem größten Winkel α liegt a gegenüber, '
                          'also müsste a die längste Seite sein. Aber b = 8 cm > a = 5 cm. Widerspruch: Es gibt kein solches Dreieck.',
                          'Welcher Winkel wäre der größte, und welche Seite müsste dann die längste sein?'))
     U(3, 'fehler', A('Jemand sagt: „Im Dreieck mit a = 4 cm, b = 6 cm und c = 9 cm ist α der größte Winkel, weil α an der längsten Seite c liegt.“ Was stimmt?',

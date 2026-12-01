@@ -9,6 +9,11 @@ Aufruf:  python3 -I tools/aufgaben_register.py                      -> Übersich
          python3 -I tools/aufgaben_register.py --abgleich DB.csv    -> vergleicht die Ausgabe von Abfrage 2 aus tools/aufgaben_register_abgleich.sql
                                                                        (CSV mit Kopfzeile: thema,id,pool,lernziel,reihenfolge,freigegeben,h) mit dem Register
          python3 -I tools/aufgaben_register.py --abgleich-themen DB.csv -> vergleicht die Ausgabe von Abfrage 1 (je Thema Zahl und Hash-Summe)
+         python3 -I tools/aufgaben_register.py --export  < AUSWAHL.json  -> Aufgaben in der Form, die die App vom Server bekommt (ohne Lösung), für
+                                                                       tools/kinderansicht.cjs; AUSWAHL: {"schluessel": [...]} oder {"thema", "lernziel",
+                                                                       "quelle", "pool", "je_vorlage": true, "grenze": n}
+         python3 -I tools/aufgaben_register.py --soll-blatt BLIND.jsonl -> zweiter Schritt der Blindlösung: je Zeile der Kinderansicht Soll, Tipp,
+                                                                       Lösungsweg, Rechnung, Grafikwerte, Hash (JSONL nach stdout)
          python3 -I tools/aufgaben_register.py --eintragen SCHLÜSSEL PRÜFART ERGEBNIS [--schwere kritisch|normal] [--bestaetigt]
                                                [--pruefer NAME] [--beleg TEXT] [--datum JJJJ-MM-TT]
                                                                     -> hängt eine Zeile an den Prüfstand an (Hash = aktueller Register-Hash)
@@ -329,8 +334,71 @@ def eintrag(zeilen, schl, art, erg, schwere=None, bestaetigt=False, pruefer=None
             'pruefer': pruefer, 'schwere': schwere, 'bestaetigt': bool(bestaetigt), 'beleg': beleg}
 
 
+def anzeige_zeile(z):
+    """Die Aufgabe so, wie die App sie vom Server bekommt (schule.aufgabe_anzeige): ohne Lösung und Lösungsweg; Tipp nur in Übung/Bonus/Expedition."""
+    a = z['_a']
+    r = {'id': z['index'] + 1, 'lernziel': a.get('l'), 'stufe': a.get('s'), 'antworttyp': a.get('y'), 'frage': a.get('f'), 'antworten': a.get('a'),
+         'einheit': (a.get('o') or {}).get('einheit'), 'tipp': a.get('h') if z['pool'] in ('uebung', 'bonus', 'expedition') else None,
+         'typ': a.get('g'), 'bonus': True if z['pool'] == 'bonus' else None}
+    return {k: v for k, v in r.items() if v is not None}
+
+
+def auswahl(zeilen, spec):
+    """spec: {schluessel: [...]} oder {thema, lernziel, quelle, pool, je_vorlage, grenze}."""
+    if spec.get('schluessel'):
+        nach = {z['schluessel']: z for z in zeilen}
+        fehlt = [k for k in spec['schluessel'] if k not in nach]
+        if fehlt: raise SystemExit(f'nicht im Register: {fehlt[:10]}')
+        return [nach[k] for k in spec['schluessel']]
+    out, vorl = [], set()
+    for z in zeilen:
+        if any(spec.get(k) and z[k] != spec[k] for k in ('thema', 'lernziel', 'quelle', 'pool')): continue
+        if spec.get('je_vorlage'):
+            if z['vorlage'] in vorl: continue
+            vorl.add(z['vorlage'])
+        out.append(z)
+    return out[:spec['grenze']] if spec.get('grenze') else out
+
+
+def soll_text(z):
+    a = z['_a']; o, f, y = a.get('o') or {}, a.get('f') or {}, a.get('y')
+    if y == 'auswahl':
+        i = o.get('index'); opts = a.get('a') or []
+        return f'[{i}] {opts[i]}' if isinstance(i, int) and 0 <= i < len(opts) else f'[{i}]'
+    if y == 'luecken':
+        st = str(f.get('schablone', '')).split('□'); w = o.get('werte') or []
+        return ''.join(t + (str(w[i]) if i < len(w) else '') if i < len(st) - 1 else t for i, t in enumerate(st))
+    if y == 'markierung': return f'Strich {o.get("index")}'
+    if y == 'text': return o.get('text')
+    if y == 'bedingung': return f'Bedingung (Beispiel {o.get("beispiel")})'
+    return f'{o.get("wert")}{" " + o["einheit"] if o.get("einheit") else ""}{" (Toleranz " + str(o["toleranz"]) + ")" if o.get("toleranz") else ""}'
+
+
+def soll_blatt(zeilen, blind_pfad):
+    """Zweiter Schritt der Blindlösung: zu jeder Zeile der Blind-Datei Soll, Tipp, Lösungsweg, Grafikwerte und Hash."""
+    nach = {z['schluessel']: z for z in zeilen}
+    out = []
+    for t in Path(blind_pfad).read_text(encoding='utf-8').splitlines():
+        if not t.strip(): continue
+        b = json.loads(t); z = nach.get(b['schluessel'])
+        if z is None: out.append({'schluessel': b['schluessel'], 'fehlt': 'nicht mehr im Register'}); continue
+        a = z['_a']
+        out.append({'nr': b.get('nr'), 'schluessel': z['schluessel'], 'hash': z['hash'], 'hash_bei_ansicht': b.get('hash'), 'soll': soll_text(z),
+                    'loesung': a.get('o'), 'tipp': a.get('h'), 'loesungsweg': a.get('w'), 'rechnung': a.get('c'), 'grafik': (a.get('f') or {}).get('grafik'),
+                    'schablone': (a.get('f') or {}).get('schablone'), 'hinweis_datei': (a.get('f') or {}).get('hinweis')})
+    return out
+
+
 def main(argv):
     zeilen = lade(mit_aufgabe=True)
+    if '--export' in argv:          # für tools/kinderansicht.cjs: Auswahl als JSON auf stdin, Ausgabe JSON (ohne Lösung)
+        spec = json.loads(sys.stdin.read() or '{}')
+        print(json.dumps([{'schluessel': z['schluessel'], 'hash': z['hash'], 'thema': z['thema'], 'lernziel': z['lernziel'], 'pool': z['pool'],
+                           'klasse': z['klasse'], 'aufgabe': anzeige_zeile(z)} for z in auswahl(zeilen, spec)], ensure_ascii=False))
+        return 0
+    if '--soll-blatt' in argv:
+        for e in soll_blatt(zeilen, argv[argv.index('--soll-blatt') + 1]): print(json.dumps(e, ensure_ascii=False))
+        return 0
     if '--eintragen' in argv:
         i = argv.index('--eintragen'); schl, art, erg = argv[i + 1:i + 4]
         opt = lambda k: argv[argv.index(k) + 1] if k in argv else None

@@ -1151,6 +1151,7 @@
    "t": "aussagen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Satz ist KEINE Aussage im Sinne der Logik?"
@@ -1171,6 +1172,7 @@
    "t": "aussagen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Satz ist KEINE Aussage im Sinne der Logik?"
@@ -1191,6 +1193,7 @@
    "t": "aussagen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Satz ist KEINE Aussage im Sinne der Logik?"
@@ -1211,6 +1214,7 @@
    "t": "aussagen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Satz ist KEINE Aussage im Sinne der Logik?"
@@ -1251,6 +1255,7 @@
    "t": "aussagen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Satz ist KEINE Aussage im Sinne der Logik?"
@@ -1271,6 +1276,7 @@
    "t": "aussagen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Satz ist KEINE Aussage im Sinne der Logik?"
@@ -1291,6 +1297,7 @@
    "t": "aussagen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Satz ist KEINE Aussage im Sinne der Logik?"
@@ -1311,6 +1318,7 @@
    "t": "aussagen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Satz ist KEINE Aussage im Sinne der Logik?"
@@ -1884,6 +1892,7 @@
    "t": "negation",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl widerlegt die Aussage „Jede durch 10 teilbare Zahl ist auch durch 8 teilbar.“?"
@@ -1923,6 +1932,7 @@
    "t": "negation",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl widerlegt die Aussage „Jede durch 4 teilbare Zahl ist auch durch 3 teilbar.“?"
@@ -1962,6 +1972,7 @@
    "t": "negation",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl widerlegt die Aussage „Jede durch 6 teilbare Zahl ist auch durch 5 teilbar.“?"
@@ -2001,6 +2012,7 @@
    "t": "negation",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl widerlegt die Aussage „Jede durch 6 teilbare Zahl ist auch durch 8 teilbar.“?"
@@ -2021,6 +2033,7 @@
    "t": "negation",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl widerlegt die Aussage „Jede durch 10 teilbare Zahl ist auch durch 4 teilbar.“?"
@@ -2041,6 +2054,7 @@
    "t": "negation",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl widerlegt die Aussage „Jede durch 9 teilbare Zahl ist auch durch 6 teilbar.“?"
@@ -2061,6 +2075,7 @@
    "t": "negation",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl widerlegt die Aussage „Jede durch 9 teilbare Zahl ist auch durch 6 teilbar.“?"
@@ -2587,6 +2602,7 @@
    "t": "verknuepfen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p: „5² = 25“, q: „9² = 80“. Welchen Wahrheitswert hat ¬p ∨ q?"
@@ -2606,6 +2622,7 @@
    "t": "verknuepfen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p: „2² = 6“, q: „5 · 5 = 23“. Welchen Wahrheitswert hat ¬p ∨ q?"
@@ -2644,6 +2661,7 @@
    "t": "verknuepfen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p: „7² = 49“, q: „12 · 7 = 85“. Welchen Wahrheitswert hat ¬(p ∧ q)?"
@@ -2701,6 +2719,7 @@
    "t": "verknuepfen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p: „31 ist eine Primzahl“, q: „33 ist durch 5 teilbar“. Welchen Wahrheitswert hat p ∧ ¬q?"
@@ -2720,6 +2739,7 @@
    "t": "verknuepfen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p: „50 ist eine Primzahl“, q: „23 ist durch 7 teilbar“. Welchen Wahrheitswert hat ¬(p ∨ q)?"
@@ -2739,6 +2759,7 @@
    "t": "verknuepfen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p: „23 ist eine Primzahl“, q: „24 ist eine Primzahl“. Welchen Wahrheitswert hat ¬p ∧ ¬q?"
@@ -3519,6 +3540,7 @@
    "t": "tafel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p ist falsch, q ist falsch. Welchen Wahrheitswert hat ¬p ∧ ¬q?"
@@ -3614,6 +3636,7 @@
    "t": "tafel",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "In wie vielen der 4 Zeilen der Wahrheitstafel ist ¬(p ∧ q) wahr?",
@@ -3716,6 +3739,7 @@
    "t": "tafel",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "In wie vielen der 4 Zeilen der Wahrheitstafel ist p ∧ ¬q wahr?",
@@ -3761,6 +3785,7 @@
    "t": "tafel",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "In wie vielen der 4 Zeilen der Wahrheitstafel ist ¬p ∧ ¬q wahr?",
@@ -3806,6 +3831,7 @@
    "t": "tafel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p ist wahr, q ist falsch. Welchen Wahrheitswert hat p ∧ ¬q?"
@@ -3825,6 +3851,7 @@
    "t": "tafel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p ist falsch, q ist falsch. Welchen Wahrheitswert hat ¬(p ∧ q)?"
@@ -3844,6 +3871,7 @@
    "t": "tafel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "p ist falsch, q ist wahr. Welchen Wahrheitswert hat p ∧ ¬q?"
@@ -4347,6 +4375,7 @@
    "t": "folgerung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Für n = 22: p: „n ist durch 6 teilbar“, q: „n ist durch 3 teilbar“. Welchen Wahrheitswert hat p ⇒ q?"
@@ -4366,6 +4395,7 @@
    "t": "folgerung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Für n = 6: p: „n ist durch 4 teilbar“, q: „n ist durch 2 teilbar“. Welchen Wahrheitswert hat p ⇒ q?"
@@ -4385,6 +4415,7 @@
    "t": "folgerung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Es gilt: „Wenn ein Viereck ein Quadrat ist, dann ist es ein Rechteck.“ Man beobachtet: q ist eingetreten. Darf man schließen, dass auch p gilt?"
@@ -4405,6 +4436,7 @@
    "t": "folgerung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Für n = 34: p: „n ist durch 8 teilbar“, q: „n ist durch 4 teilbar“. Welchen Wahrheitswert hat p ⇒ q?"
@@ -4424,6 +4456,7 @@
    "t": "folgerung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Für n = 18: p: „n ist durch 2 teilbar“, q: „n ist durch 4 teilbar“. Welchen Wahrheitswert hat p ⇒ q?"
@@ -4443,6 +4476,7 @@
    "t": "folgerung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Für n = 36: p: „n ist durch 10 teilbar“, q: „n ist durch 5 teilbar“. Welchen Wahrheitswert hat p ⇒ q?"
@@ -4462,6 +4496,7 @@
    "t": "folgerung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Es gilt: „Wenn eine Zahl größer als 10 ist, dann ist sie größer als 5.“ Man beobachtet: q ist eingetreten. Darf man schließen, dass auch p gilt?"
@@ -4482,6 +4517,7 @@
    "t": "folgerung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Die Aussage „Wenn eine Zahl größer als 10 ist, dann ist sie größer als 5.“ ist wahr (p: Wenn-Teil, q: Dann-Teil). Folgt daraus die Umkehrung (q ⇒ p)?"
@@ -4502,6 +4538,7 @@
    "t": "folgerung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Es gilt: „Wenn es regnet, dann ist die Straße nass.“ Man beobachtet: q ist eingetreten. Darf man schließen, dass auch p gilt?"
@@ -4522,6 +4559,7 @@
    "t": "folgerung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Für n = 8: p: „n ist durch 6 teilbar“, q: „n ist durch 3 teilbar“. Welchen Wahrheitswert hat p ⇒ q?"

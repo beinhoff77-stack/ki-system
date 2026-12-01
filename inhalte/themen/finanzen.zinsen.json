@@ -771,6 +771,7 @@
    "t": "begriffe",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 3 100 €. Nach einem Jahr gibt die Bank 31 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -787,6 +788,7 @@
    "t": "begriffe",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 5 900 €. Nach einem Jahr gibt die Bank 59 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -803,6 +805,7 @@
    "t": "begriffe",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 4 400 €. Nach einem Jahr gibt die Bank 88 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -819,6 +822,7 @@
    "t": "begriffe",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 3 300 €. Nach einem Jahr gibt die Bank 66 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -835,6 +839,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 1 300 €. Nach einem Jahr gibt die Bank 78 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -851,6 +856,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 2 500 €. Nach einem Jahr gibt die Bank 100 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -867,6 +873,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 6 000 €. Nach einem Jahr gibt die Bank 120 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -883,6 +890,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 5 900 €. Nach einem Jahr gibt die Bank 118 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -899,6 +907,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 3 400 €. Nach einem Jahr gibt die Bank 136 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -915,6 +924,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Sparkonto liegen 2 800 €. Nach einem Jahr gibt die Bank 28 € Zinsen dazu. Wie viel Geld ist dann auf dem Konto?"
@@ -1446,6 +1456,7 @@
    "t": "rollen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Du steckst dein 600 € in eine Spardose. Wer zahlt oder bekommt Zinsen?"
@@ -1503,6 +1514,7 @@
    "t": "rollen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Du steckst dein 800 € in eine Spardose. Wer zahlt oder bekommt Zinsen?"
@@ -1560,6 +1572,7 @@
    "t": "rollen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Du steckst dein 3 400 € in eine Spardose. Wer zahlt oder bekommt Zinsen?"
@@ -2286,6 +2299,7 @@
    "t": "jahreszinsen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 2 290 € bei 8 % Jahreszinssatz."
@@ -2302,6 +2316,7 @@
    "t": "jahreszinsen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 3 170 € bei 5 % Jahreszinssatz."
@@ -2318,6 +2333,7 @@
    "t": "jahreszinsen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 6 550 € bei 5 % Jahreszinssatz."
@@ -2334,6 +2350,7 @@
    "t": "jahreszinsen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 3 180 € bei 8 % Jahreszinssatz."
@@ -2350,6 +2367,7 @@
    "t": "jahreszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 4 740 € bei 7 % Jahreszinssatz."
@@ -2366,6 +2384,7 @@
    "t": "jahreszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 9 350 € bei 7 % Jahreszinssatz."
@@ -2382,6 +2401,7 @@
    "t": "jahreszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 4 850 € bei 4 % Jahreszinssatz."
@@ -2398,6 +2418,7 @@
    "t": "jahreszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 5 470 € bei 4 % Jahreszinssatz."
@@ -2414,6 +2435,7 @@
    "t": "jahreszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 2 540 € bei 3 % Jahreszinssatz."
@@ -2430,6 +2452,7 @@
    "t": "jahreszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 7 980 € bei 4 % Jahreszinssatz."
@@ -2924,6 +2947,7 @@
    "t": "jahreszinsen_komma",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 4 700 € bei 1,7 % Jahreszinssatz."
@@ -2940,6 +2964,7 @@
    "t": "jahreszinsen_komma",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 2 800 € bei 2,2 % Jahreszinssatz."
@@ -2956,6 +2981,7 @@
    "t": "jahreszinsen_komma",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 2 000 € bei 1,8 % Jahreszinssatz."
@@ -2972,6 +2998,7 @@
    "t": "jahreszinsen_komma",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 1 000 € bei 3,25 % Jahreszinssatz."
@@ -2988,6 +3015,7 @@
    "t": "jahreszinsen_komma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 3 400 € bei 1,5 % Jahreszinssatz."
@@ -3004,6 +3032,7 @@
    "t": "jahreszinsen_komma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 2 700 € bei 1,2 % Jahreszinssatz."
@@ -3020,6 +3049,7 @@
    "t": "jahreszinsen_komma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 800 € bei 1,5 % Jahreszinssatz."
@@ -3036,6 +3066,7 @@
    "t": "jahreszinsen_komma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 5 300 € bei 2,5 % Jahreszinssatz."
@@ -3052,6 +3083,7 @@
    "t": "jahreszinsen_komma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 4 100 € bei 0,5 % Jahreszinssatz."
@@ -3068,6 +3100,7 @@
    "t": "jahreszinsen_komma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Jahreszinsen für 1 300 € bei 1,2 % Jahreszinssatz."
@@ -3541,6 +3574,7 @@
    "t": "zinssatz",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "600 € bringen in einem Jahr 42 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3557,6 +3591,7 @@
    "t": "zinssatz",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "3 100 € bringen in einem Jahr 155 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3573,6 +3608,7 @@
    "t": "zinssatz",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "3 800 € bringen in einem Jahr 152 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3589,6 +3625,7 @@
    "t": "zinssatz",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "3 700 € bringen in einem Jahr 37 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3605,6 +3642,7 @@
    "t": "zinssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "3 800 € bringen in einem Jahr 133 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3621,6 +3659,7 @@
    "t": "zinssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "1 100 € bringen in einem Jahr 33 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3637,6 +3676,7 @@
    "t": "zinssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "1 700 € bringen in einem Jahr 110,50 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3653,6 +3693,7 @@
    "t": "zinssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "1 600 € bringen in einem Jahr 48 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3669,6 +3710,7 @@
    "t": "zinssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "800 € bringen in einem Jahr 64 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -3685,6 +3727,7 @@
    "t": "zinssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "4 300 € bringen in einem Jahr 86 € Zinsen. Wie hoch ist der Jahreszinssatz in Prozent?"
@@ -4193,6 +4236,7 @@
    "t": "kapital",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 8 % Jahreszinssatz bringt ein Kapital in einem Jahr 189,60 € Zinsen. Wie groß ist das Kapital?"
@@ -4209,6 +4253,7 @@
    "t": "kapital",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 4 % Jahreszinssatz bringt ein Kapital in einem Jahr 185,20 € Zinsen. Wie groß ist das Kapital?"
@@ -4225,6 +4270,7 @@
    "t": "kapital",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 2 % Jahreszinssatz bringt ein Kapital in einem Jahr 85,40 € Zinsen. Wie groß ist das Kapital?"
@@ -4241,6 +4287,7 @@
    "t": "kapital",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 2 % Jahreszinssatz bringt ein Kapital in einem Jahr 95,60 € Zinsen. Wie groß ist das Kapital?"
@@ -4257,6 +4304,7 @@
    "t": "kapital",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 4 % Jahreszinssatz bringt ein Kapital in einem Jahr 150,80 € Zinsen. Wie groß ist das Kapital?"
@@ -4273,6 +4321,7 @@
    "t": "kapital",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 7 % Jahreszinssatz bringt ein Kapital in einem Jahr 21,70 € Zinsen. Wie groß ist das Kapital?"
@@ -4289,6 +4338,7 @@
    "t": "kapital",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 7 % Jahreszinssatz bringt ein Kapital in einem Jahr 338,10 € Zinsen. Wie groß ist das Kapital?"
@@ -4305,6 +4355,7 @@
    "t": "kapital",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 4 % Jahreszinssatz bringt ein Kapital in einem Jahr 32,40 € Zinsen. Wie groß ist das Kapital?"
@@ -4321,6 +4372,7 @@
    "t": "kapital",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 7 % Jahreszinssatz bringt ein Kapital in einem Jahr 319,20 € Zinsen. Wie groß ist das Kapital?"
@@ -4337,6 +4389,7 @@
    "t": "kapital",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Bei 2 % Jahreszinssatz bringt ein Kapital in einem Jahr 17,40 € Zinsen. Wie groß ist das Kapital?"
@@ -4810,6 +4863,7 @@
    "t": "monatszinsen",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 2 300 € bei 3 % Jahreszinssatz für 7 Monate."
@@ -4826,6 +4880,7 @@
    "t": "monatszinsen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 4 600 € bei 3 % Jahreszinssatz für 7 Monate."
@@ -4842,6 +4897,7 @@
    "t": "monatszinsen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 5 200 € bei 6 % Jahreszinssatz für 4 Monate."
@@ -4858,6 +4914,7 @@
    "t": "monatszinsen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 2 500 € bei 6 % Jahreszinssatz für 3 Monate."
@@ -4874,6 +4931,7 @@
    "t": "monatszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 11 500 € bei 2 % Jahreszinssatz für 3 Monate."
@@ -4890,6 +4948,7 @@
    "t": "monatszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 2 100 € bei 2 % Jahreszinssatz für 9 Monate."
@@ -4906,6 +4965,7 @@
    "t": "monatszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 3 100 € bei 6 % Jahreszinssatz für 7 Monate."
@@ -4922,6 +4982,7 @@
    "t": "monatszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 2 900 € bei 3 % Jahreszinssatz für 4 Monate."
@@ -4938,6 +4999,7 @@
    "t": "monatszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 9 600 € bei 3 % Jahreszinssatz für 11 Monate."
@@ -4954,6 +5016,7 @@
    "t": "monatszinsen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Berechne die Zinsen für 8 900 € bei 2 % Jahreszinssatz für 9 Monate."
@@ -5417,6 +5480,7 @@
    "t": "zeitanteil",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "5 700 € liegen ein Dreivierteljahr zu 3 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5433,6 +5497,7 @@
    "t": "zeitanteil",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "7 400 € liegen ein Vierteljahr zu 6 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5449,6 +5514,7 @@
    "t": "zeitanteil",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "4 100 € liegen ein halbes Jahr zu 4 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5465,6 +5531,7 @@
    "t": "zeitanteil",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "7 100 € liegen ein Dreivierteljahr zu 5 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5481,6 +5548,7 @@
    "t": "zeitanteil",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "4 800 € liegen ein Dreivierteljahr zu 5 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5497,6 +5565,7 @@
    "t": "zeitanteil",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "3 600 € liegen ein halbes Jahr zu 5 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5513,6 +5582,7 @@
    "t": "zeitanteil",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "5 800 € liegen ein Vierteljahr zu 4 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5529,6 +5599,7 @@
    "t": "zeitanteil",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "5 900 € liegen ein Vierteljahr zu 2 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5545,6 +5616,7 @@
    "t": "zeitanteil",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "4 100 € liegen ein Vierteljahr zu 6 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"
@@ -5561,6 +5633,7 @@
    "t": "zeitanteil",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 500 € liegen ein Vierteljahr zu 3 % Jahreszinssatz auf einem Konto. Wie viel Zinsen gibt es?"

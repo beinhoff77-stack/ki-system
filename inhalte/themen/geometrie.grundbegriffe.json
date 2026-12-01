@@ -2005,6 +2005,7 @@
    "t": "koordinaten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe B(0 | 3) um 5 nach rechts und 5 nach oben. Welche Koordinaten hat B′?",
@@ -2028,6 +2029,7 @@
    "t": "koordinaten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "auf der x-Achse, rechts",
@@ -2048,6 +2050,7 @@
    "t": "koordinaten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe B(−5 | 4) um 7 nach rechts und 2 nach unten. Welche Koordinaten hat B′?",
@@ -2071,6 +2074,7 @@
    "t": "koordinaten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe B(−4 | 2) um 5 nach links und 4 nach oben. Welche Koordinaten hat B′?",
@@ -2094,6 +2098,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe B(−1 | 6) um 2 nach rechts und 2 nach unten. Welche Koordinaten hat B′?",
@@ -2117,6 +2122,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "links oben",
@@ -2137,6 +2143,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe B(1 | 2) um 3 nach links und 2 nach oben. Welche Koordinaten hat B′?",
@@ -2160,6 +2167,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "rechts oben",
@@ -2180,6 +2188,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe B(−3 | −5) um 1 nach rechts und 5 nach unten. Welche Koordinaten hat B′?",
@@ -2937,6 +2946,7 @@
    "t": "strecken",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welchen Abstand hat der Punkt P(4 | −3) von der x-Achse (in Einheiten)?"
@@ -2952,6 +2962,7 @@
    "t": "strecken",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welchen Abstand hat der Punkt P(4 | −5) von der x-Achse (in Einheiten)?"
@@ -2967,6 +2978,7 @@
    "t": "strecken",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist [CD] mit C(1 | −9) und D(1 | −7) (in Einheiten)?"
@@ -2982,6 +2994,7 @@
    "t": "strecken",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist [AB] mit A(−7 | 2) und B(−6 | 2) (in Einheiten)?",
@@ -3028,6 +3041,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist [CD] mit C(−1 | −5) und D(−1 | −1) (in Einheiten)?"
@@ -3043,6 +3057,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist [CD] mit C(1 | −2) und D(1 | 2) (in Einheiten)?"
@@ -3058,6 +3073,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welchen Abstand hat der Punkt P(4 | −9) von der x-Achse (in Einheiten)?"
@@ -3073,6 +3089,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist [AB] mit A(−6 | −2) und B(−5 | −2) (in Einheiten)?",
@@ -3119,6 +3136,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist [AB] mit A(−6 | −4) und B(8 | −4) (in Einheiten)?",
@@ -3165,6 +3183,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist [CD] mit C(−3 | −3) und D(−3 | 1) (in Einheiten)?"
@@ -3961,6 +3980,7 @@
    "t": "lagebeziehungen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade h verläuft senkrecht durch alle Punkte mit x = 3. Welchen Abstand hat P(5 | 6) von h (in Einheiten)?",
@@ -3997,6 +4017,7 @@
    "t": "lagebeziehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g verläuft waagrecht durch alle Punkte mit y = −1. Welchen Abstand hat P(5 | 8) von g (in Einheiten)?",
@@ -4033,6 +4054,7 @@
    "t": "lagebeziehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g verläuft waagrecht durch alle Punkte mit y = 3. Welchen Abstand hat P(−2 | 0) von g (in Einheiten)?",
@@ -4069,6 +4091,7 @@
    "t": "lagebeziehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade h verläuft senkrecht durch alle Punkte mit x = 0. Welchen Abstand hat P(−8 | 8) von h (in Einheiten)?",
@@ -4105,6 +4128,7 @@
    "t": "lagebeziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g verläuft waagrecht durch alle Punkte mit y = 2. Welchen Abstand hat P(−2 | 3) von g (in Einheiten)?",
@@ -4141,6 +4165,7 @@
    "t": "lagebeziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade h verläuft senkrecht durch alle Punkte mit x = 4. Welchen Abstand hat P(2 | 2) von h (in Einheiten)?",
@@ -4177,6 +4202,7 @@
    "t": "lagebeziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g verläuft waagrecht durch alle Punkte mit y = −5. Welchen Abstand hat P(1 | 8) von g (in Einheiten)?",
@@ -4213,6 +4239,7 @@
    "t": "lagebeziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade h verläuft senkrecht durch alle Punkte mit x = 0. Welchen Abstand hat P(2 | 4) von h (in Einheiten)?",
@@ -4249,6 +4276,7 @@
    "t": "lagebeziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g verläuft waagrecht durch alle Punkte mit y = 2. Welchen Abstand hat P(−4 | −2) von g (in Einheiten)?",
@@ -4285,6 +4313,7 @@
    "t": "lagebeziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g verläuft waagrecht durch alle Punkte mit y = 0. Welchen Abstand hat P(−3 | 1) von g (in Einheiten)?",
@@ -4944,6 +4973,7 @@
    "t": "kreis_lage",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Kreis um M(−4 | 1) mit r = 4. Die Gerade g ist waagrecht mit y = 7. Wie viele gemeinsame Punkte haben Kreis und g?",
@@ -4989,6 +5019,7 @@
    "t": "kreis_lage",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Kreis um M(2 | 4) mit r = 6. Die Gerade g ist waagrecht mit y = 3. Wie viele gemeinsame Punkte haben Kreis und g?",
@@ -5034,6 +5065,7 @@
    "t": "kreis_lage",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Kreis um M(0 | 2) mit r = 5. Die Gerade g ist waagrecht mit y = −5. Wie viele gemeinsame Punkte haben Kreis und g?",
@@ -5079,6 +5111,7 @@
    "t": "kreis_lage",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Kreis um M(2 | −2) mit r = 5. Die Gerade g ist waagrecht mit y = 5. Wie viele gemeinsame Punkte haben Kreis und g?",
@@ -5124,6 +5157,7 @@
    "t": "kreis_lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis um M(4 | −4) hat den Radius 5. Wie heißt die größte y-Koordinate, die ein Punkt auf dem Kreis haben kann?"
@@ -5139,6 +5173,7 @@
    "t": "kreis_lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Kreis um M(−3 | 2) mit r = 3. Die Gerade g ist waagrecht mit y = 4. Wie viele gemeinsame Punkte haben Kreis und g?",
@@ -5184,6 +5219,7 @@
    "t": "kreis_lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Kreis um M(0 | 2) mit r = 4. Die Gerade g ist waagrecht mit y = −1. Wie viele gemeinsame Punkte haben Kreis und g?",
@@ -5229,6 +5265,7 @@
    "t": "kreis_lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis um M(1 | 2) hat den Radius 4. Wie heißt die größte y-Koordinate, die ein Punkt auf dem Kreis haben kann?"
@@ -5244,6 +5281,7 @@
    "t": "kreis_lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis um M(0 | −3) hat den Radius 5. Wie heißt die größte y-Koordinate, die ein Punkt auf dem Kreis haben kann?"
@@ -5259,6 +5297,7 @@
    "t": "kreis_lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis um M(1 | −1) hat den Radius 2. Wie heißt die größte y-Koordinate, die ein Punkt auf dem Kreis haben kann?"
@@ -6150,6 +6189,7 @@
    "t": "winkelarten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Schenkel bilden einen Winkel von 126°. Wie groß ist der überstumpfe Winkel zwischen denselben Schenkeln (auf der anderen Seite)?"
@@ -6166,6 +6206,7 @@
    "t": "winkelarten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "330°",
@@ -6261,6 +6302,7 @@
    "t": "winkelarten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "130°",
@@ -6316,6 +6358,7 @@
    "t": "winkelarten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "130°",
@@ -6371,6 +6414,7 @@
    "t": "winkelarten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "160°",
@@ -6446,6 +6490,7 @@
    "t": "winkelarten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Schenkel bilden einen Winkel von 130°. Wie groß ist der überstumpfe Winkel zwischen denselben Schenkeln (auf der anderen Seite)?"
@@ -6462,6 +6507,7 @@
    "t": "winkelarten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Schenkel bilden einen Winkel von 23°. Wie groß ist der überstumpfe Winkel zwischen denselben Schenkeln (auf der anderen Seite)?"
@@ -7683,6 +7729,7 @@
    "t": "vierecke",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "ABCD ist ein Parallelogramm mit A(−1 | 0), B(5 | 0) und C(8 | 4). Welche Koordinaten hat D?",
@@ -7748,6 +7795,7 @@
    "t": "vierecke",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "ABCD ist ein Parallelogramm mit A(2 | −6), B(8 | −6) und C(10 | −4). Welche Koordinaten hat D?",
@@ -7813,6 +7861,7 @@
    "t": "vierecke",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Rechteck",
@@ -7892,6 +7941,7 @@
    "t": "vierecke",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Raute",
@@ -7971,6 +8021,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Parallelogramm",
@@ -8050,6 +8101,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "ABCD ist ein Parallelogramm mit A(−3 | −4), B(2 | −4) und C(5 | −2). Welche Koordinaten hat D?",
@@ -8115,6 +8167,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Trapez",
@@ -8194,6 +8247,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "ABCD ist ein Parallelogramm mit A(−2 | 2), B(3 | 2) und C(5 | 7). Welche Koordinaten hat D?",
@@ -8259,6 +8313,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "ABCD ist ein Parallelogramm mit A(−3 | 1), B(1 | 1) und C(2 | 6). Welche Koordinaten hat D?",
@@ -8324,6 +8379,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "ABCD ist ein Parallelogramm mit A(2 | −4), B(5 | −4) und C(7 | 0). Welche Koordinaten hat D?",
@@ -9010,6 +9066,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja: Der Abstand ist immer die erste Koordinate, also 8.",
@@ -9029,6 +9086,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Nein: Er liegt unter der x-Achse.",
@@ -9048,6 +9106,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Nein: Er liegt unter der x-Achse.",
@@ -9086,6 +9145,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja: Der Abstand ist immer die erste Koordinate, also 3.",
@@ -9124,6 +9184,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Ja: Eine negative y-Koordinate heißt unten.",
@@ -9143,6 +9204,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein: Der Abstand ist 2 + 8 = 10.",
@@ -9162,6 +9224,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Ja: Eine negative y-Koordinate heißt unten.",

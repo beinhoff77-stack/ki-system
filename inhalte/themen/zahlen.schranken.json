@@ -1034,6 +1034,7 @@
    "t": "grenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Zahl x ist auf Ganze gerundet: 82. Wie groß ist die obere Schranke?"
@@ -1049,6 +1050,7 @@
    "t": "grenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Fehlerbereich einer gerundeten Zahl ist 7,265 ≤ x < 7,275. Auf welchen Wert wurde gerundet?"
@@ -1064,6 +1066,7 @@
    "t": "grenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Fehlerbereich einer gerundeten Zahl ist 85 ≤ x < 95. Auf welchen Wert wurde gerundet?"
@@ -1099,6 +1102,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Fehlerbereich einer gerundeten Zahl ist 407,5 ≤ x < 412,5. Auf welchen Wert wurde gerundet?"
@@ -1114,6 +1118,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Zahl x ist auf zwei Nachkommastellen gerundet: 5,81. Wie groß ist die obere Schranke?"
@@ -1129,6 +1134,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Zahl x ist auf 5 genau gerundet: 445. Wie groß ist die untere Schranke?"
@@ -1144,6 +1150,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Fehlerbereich einer gerundeten Zahl ist 20,5 ≤ x < 21,5. Auf welchen Wert wurde gerundet?"
@@ -1159,6 +1166,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Fehlerbereich einer gerundeten Zahl ist 3 250 ≤ x < 3 350. Auf welchen Wert wurde gerundet?"
@@ -2292,6 +2300,7 @@
    "t": "summe",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a = 4,4 m und b = 2,9 m, beide auf 0,1 m gerundet. Wie groß ist die obere Schranke von a − b?"
@@ -2308,6 +2317,7 @@
    "t": "summe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat die Seiten 4,7 m und 3,1 m (auf 0,1 m gerundet). Wie groß ist die obere Schranke des Umfangs?"
@@ -2324,6 +2334,7 @@
    "t": "summe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a = 8,8 m und b = 0,8 m, beide auf 0,1 m gerundet. Wie groß ist die untere Schranke von a − b?"
@@ -2340,6 +2351,7 @@
    "t": "summe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Drei Strecken: 3,3 m, 2,8 m und 2,7 m, alle auf 0,1 m gerundet. Wie groß ist die untere Schranke der Gesamtlänge?"
@@ -2356,6 +2368,7 @@
    "t": "summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat die Seiten 64 cm und 45 cm (auf ganze cm gerundet). Wie groß ist die obere Schranke des Umfangs?"
@@ -2372,6 +2385,7 @@
    "t": "summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat die Seiten 490 m und 400 m (auf 10 m gerundet). Wie groß ist die obere Schranke des Umfangs?"
@@ -2388,6 +2402,7 @@
    "t": "summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Drei Strecken: 800 m, 140 m und 310 m, alle auf 10 m gerundet. Wie groß ist die untere Schranke der Gesamtlänge?"
@@ -2404,6 +2419,7 @@
    "t": "summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a = 67 cm und b = 20 cm, beide auf ganze cm gerundet. Wie groß ist die untere Schranke von a − b?"
@@ -2420,6 +2436,7 @@
    "t": "summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a = 7,2 m und b = 1,7 m, beide auf 0,1 m gerundet. Wie groß ist die obere Schranke von a − b?"
@@ -2436,6 +2453,7 @@
    "t": "summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Drei Strecken: 540 m, 440 m und 120 m, alle auf 10 m gerundet. Wie groß ist die untere Schranke der Gesamtlänge?"
@@ -2958,6 +2976,7 @@
    "t": "produkt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 10 cm × 13 cm × 6 cm groß (auf ganze cm gerundet). Wie groß ist die obere Schranke des Volumens (in cm³)?"
@@ -2974,6 +2993,7 @@
    "t": "produkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Läufer legt 400 m in 16 s zurück (beides auf ganze Einheiten gerundet). Berechne die obere Schranke seiner Geschwindigkeit in m/s (auf zwei Nachkommastellen)."
@@ -2991,6 +3011,7 @@
    "t": "produkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Läufer legt 120 m in 15 s zurück (beides auf ganze Einheiten gerundet). Berechne die untere Schranke seiner Geschwindigkeit in m/s (auf zwei Nachkommastellen)."
@@ -3008,6 +3029,7 @@
    "t": "produkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Läufer legt 100 m in 20 s zurück (beides auf ganze Einheiten gerundet). Berechne die untere Schranke seiner Geschwindigkeit in m/s (auf zwei Nachkommastellen)."
@@ -3025,6 +3047,7 @@
    "t": "produkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Läufer legt 300 m in 25 s zurück (beides auf ganze Einheiten gerundet). Berechne die obere Schranke seiner Geschwindigkeit in m/s (auf zwei Nachkommastellen)."
@@ -3042,6 +3065,7 @@
    "t": "produkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 13 cm × 13 cm × 5 cm groß (auf ganze cm gerundet). Wie groß ist die obere Schranke des Volumens (in cm³)?"
@@ -3058,6 +3082,7 @@
    "t": "produkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Läufer legt 100 m in 25 s zurück (beides auf ganze Einheiten gerundet). Berechne die untere Schranke seiner Geschwindigkeit in m/s (auf zwei Nachkommastellen)."
@@ -3075,6 +3100,7 @@
    "t": "produkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 8 cm × 2 cm × 8 cm groß (auf ganze cm gerundet). Wie groß ist die obere Schranke des Volumens (in cm³)?"
@@ -3091,6 +3117,7 @@
    "t": "produkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Läufer legt 400 m in 12 s zurück (beides auf ganze Einheiten gerundet). Berechne die untere Schranke seiner Geschwindigkeit in m/s (auf zwei Nachkommastellen)."
@@ -3108,6 +3135,7 @@
    "t": "produkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 18 cm × 12 cm × 10 cm groß (auf ganze cm gerundet). Wie groß ist die obere Schranke des Volumens (in cm³)?"
@@ -3681,6 +3709,7 @@
    "t": "entscheiden",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Aus einem 199 cm langen Brett sollen 5 Stücke von je 39 cm gesägt werden (alle Maße auf ganze cm gerundet, Sägeschnitte vernachlässigt). Reicht das Brett sicher?"
@@ -3700,6 +3729,7 @@
    "t": "entscheiden",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Aus einem 156 cm langen Brett sollen 6 Stücke von je 25 cm gesägt werden (alle Maße auf ganze cm gerundet, Sägeschnitte vernachlässigt). Reicht das Brett sicher?"
@@ -3739,6 +3769,7 @@
    "t": "entscheiden",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Aus einem 172 cm langen Brett sollen 5 Stücke von je 34 cm gesägt werden (alle Maße auf ganze cm gerundet, Sägeschnitte vernachlässigt). Reicht das Brett sicher?"
@@ -3758,6 +3789,7 @@
    "t": "entscheiden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Aus einem 334 cm langen Brett sollen 8 Stücke von je 41 cm gesägt werden (alle Maße auf ganze cm gerundet, Sägeschnitte vernachlässigt). Reicht das Brett sicher?"
@@ -3777,6 +3809,7 @@
    "t": "entscheiden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Aus einem 139 cm langen Brett sollen 4 Stücke von je 34 cm gesägt werden (alle Maße auf ganze cm gerundet, Sägeschnitte vernachlässigt). Reicht das Brett sicher?"
@@ -3796,6 +3829,7 @@
    "t": "entscheiden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Aus einem 144 cm langen Brett sollen 4 Stücke von je 36 cm gesägt werden (alle Maße auf ganze cm gerundet, Sägeschnitte vernachlässigt). Reicht das Brett sicher?"
@@ -3815,6 +3849,7 @@
    "t": "entscheiden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Aus einem 283 cm langen Brett sollen 7 Stücke von je 40 cm gesägt werden (alle Maße auf ganze cm gerundet, Sägeschnitte vernachlässigt). Reicht das Brett sicher?"
@@ -3854,6 +3889,7 @@
    "t": "entscheiden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Aus einem 220 cm langen Brett sollen 5 Stücke von je 43 cm gesägt werden (alle Maße auf ganze cm gerundet, Sägeschnitte vernachlässigt). Reicht das Brett sicher?"

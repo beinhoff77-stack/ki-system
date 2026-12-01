@@ -2013,6 +2013,7 @@
    "t": "ablesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Streudiagramm zeigt Alter des Autos und Wert. Um wie viel unterscheiden sich etwa die y-Werte der Punkte bei x = 5 und x = 8?",
@@ -2073,6 +2074,7 @@
    "t": "ablesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Streudiagramm zeigt Trainingsstunden pro Woche und 1000-m-Zeit. Welchen x-Wert hat der Punkt mit dem größten y-Wert?",
@@ -2128,6 +2130,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Streudiagramm zeigt Trainingsstunden pro Woche und 1000-m-Zeit. Welchen x-Wert hat der Punkt mit dem größten y-Wert?",
@@ -2187,6 +2190,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Streudiagramm zeigt Alter des Autos und Wert. Welchen x-Wert hat der Punkt mit dem größten y-Wert?",
@@ -2297,6 +2301,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Streudiagramm zeigt Trainingsstunden pro Woche und 1000-m-Zeit. Welchen x-Wert hat der Punkt mit dem größten y-Wert?",
@@ -2360,6 +2365,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Streudiagramm zeigt Trainingsstunden pro Woche und 1000-m-Zeit. Welchen x-Wert hat der Punkt mit dem größten y-Wert?",
@@ -2419,6 +2425,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Streudiagramm zeigt Lernzeit und Punkte im Test. Ein Punkt liegt auf der Höhe y = 82. Welchen x-Wert hat er?",
@@ -3721,6 +3728,7 @@
    "t": "zusammenhang",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zusammenhang zeigt das Streudiagramm?",
@@ -3797,6 +3805,7 @@
    "t": "zusammenhang",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zusammenhang zeigt das Streudiagramm?",
@@ -3869,6 +3878,7 @@
    "t": "zusammenhang",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zusammenhang zeigt das Streudiagramm?",
@@ -3949,6 +3959,7 @@
    "t": "zusammenhang",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zusammenhang zeigt das Streudiagramm?",
@@ -4067,6 +4078,7 @@
    "t": "zusammenhang",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zusammenhang zeigt das Streudiagramm?",
@@ -5632,6 +5644,7 @@
    "t": "gerade",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "x: Übungszeit in h, y: Punkte. Die Ausgleichsgerade hat die Gleichung y = 6x + 10. Was bedeutet die Zahl 6?",
@@ -5707,6 +5720,7 @@
    "t": "gerade",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "x: Werbeausgaben in Tausend €, y: Verkäufe. Die Ausgleichsgerade hat die Gleichung y = 5x + 10. Was bedeutet die Zahl 5?",
@@ -5782,6 +5796,7 @@
    "t": "gerade",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "x: Übungszeit in h, y: Punkte. Die Ausgleichsgerade hat die Gleichung y = 5x + 30. Was bedeutet die Zahl 5?",
@@ -5857,6 +5872,7 @@
    "t": "gerade",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Ausgleichsgerade hat die Gleichung y = 2x + 20. Schätze y für x = 6.",
@@ -5927,6 +5943,7 @@
    "t": "gerade",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "x: Nutzungsdauer in h, y: Akkustand. Die Ausgleichsgerade hat die Gleichung y = −2x + 80. Was bedeutet die Zahl −2?",
@@ -6002,6 +6019,7 @@
    "t": "gerade",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Ausgleichsgerade hat die Gleichung y = 2x + 30. Schätze y für x = 11.",
@@ -6143,6 +6161,7 @@
    "t": "gerade",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Ausgleichsgerade hat die Gleichung y = −3x + 70. Schätze y für x = 1.",
@@ -6213,6 +6232,7 @@
    "t": "gerade",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Ausgleichsgerade hat die Gleichung y = 2x + 40. Schätze y für x = 3.",
@@ -7643,6 +7663,7 @@
    "t": "ausreisser",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Punkt passt nicht zum Muster. Welcher?",
@@ -7846,6 +7867,7 @@
    "t": "ausreisser",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Punkt passt nicht zum Muster. Welcher?",
@@ -7912,6 +7934,7 @@
    "t": "ausreisser",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Punkt passt nicht zum Muster. Welcher?",
@@ -7983,6 +8006,7 @@
    "t": "ausreisser",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Punkt passt nicht zum Muster. Welcher?",
@@ -8049,6 +8073,7 @@
    "t": "ausreisser",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Punkt passt nicht zum Muster. Welcher?",
@@ -8125,6 +8150,7 @@
    "t": "ausreisser",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Punkt passt nicht zum Muster. Welcher?",
@@ -8191,6 +8217,7 @@
    "t": "ausreisser",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Punkt passt nicht zum Muster. Welcher?",
@@ -8267,6 +8294,7 @@
    "t": "ausreisser",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Punkt passt nicht zum Muster. Welcher?",

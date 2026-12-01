@@ -1017,6 +1017,7 @@
    "t": "ein_schritt",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Stelle U = R · I nach I um."
@@ -1090,6 +1091,7 @@
    "t": "ein_schritt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Stelle F = m · a nach m um."
@@ -1110,6 +1112,7 @@
    "t": "ein_schritt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Stelle A = a · b nach b um."
@@ -1150,6 +1153,7 @@
    "t": "ein_schritt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Stelle V = G · h nach h um."
@@ -1587,6 +1591,7 @@
    "t": "zwei_schritte",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für Temperaturen gilt F = 1,8 · C + 32 (F in Grad Fahrenheit, C in Grad Celsius). Wie viel Grad Celsius sind 68 °F?"
@@ -1633,6 +1638,7 @@
    "t": "zwei_schritte",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für Temperaturen gilt F = 1,8 · C + 32 (F in Grad Fahrenheit, C in Grad Celsius). Wie viel Grad Celsius sind 50 °F?"
@@ -1649,6 +1655,7 @@
    "t": "zwei_schritte",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Stelle F = 1,8 · C + 32 nach C um."
@@ -1669,6 +1676,7 @@
    "t": "zwei_schritte",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für Temperaturen gilt F = 1,8 · C + 32 (F in Grad Fahrenheit, C in Grad Celsius). Wie viel Grad Celsius sind 59 °F?"
@@ -1701,6 +1709,7 @@
    "t": "zwei_schritte",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Stelle U = 2 · a + 2 · b nach a um."
@@ -1737,6 +1746,7 @@
    "t": "zwei_schritte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Stelle Z = K · p : 100 nach K um."
@@ -2388,6 +2398,7 @@
    "t": "pruefen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt K = G + n · p nach p um und erhält p = (K − n) : G. Stimmt das?"
@@ -2407,6 +2418,7 @@
    "t": "pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt y = m · x + t nach t um und erhält t = m · x − y. Stimmt das?"
@@ -2426,6 +2438,7 @@
    "t": "pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt G = E − K nach E um und erhält E = G − K. Stimmt das?"
@@ -2445,6 +2458,7 @@
    "t": "pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt A = g · h : 2 nach g um und erhält g = 2 · A : h. Stimmt das?"
@@ -2480,6 +2494,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt Z = K · p : 100 nach p um und erhält p = 100 · Z : K. Stimmt das?"
@@ -2499,6 +2514,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt V = G · h nach h um und erhält h = V : G. Stimmt das?"
@@ -2518,6 +2534,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt k = y : x nach x um und erhält x = k · y. Stimmt das?"
@@ -2537,6 +2554,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt A = (a + c) · h : 2 nach c um und erhält c = (2 · A − a) : h. Stimmt das?"
@@ -2556,6 +2574,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt p = F : A nach F um und erhält F = p : A. Stimmt das?"
@@ -2575,6 +2594,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand stellt M = (a + b) : 2 nach a um und erhält a = 2 · M − b. Stimmt das?"
@@ -3341,6 +3361,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrzeug legt 60 km mit der Durchschnittsgeschwindigkeit 120 km/h zurück. Wie lange braucht es? (v = s : t)"
@@ -3357,6 +3378,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrzeug legt 90 km mit der Durchschnittsgeschwindigkeit 60 km/h zurück. Wie lange braucht es? (v = s : t)"
@@ -3389,6 +3411,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrzeug legt 100 km mit der Durchschnittsgeschwindigkeit 50 km/h zurück. Wie lange braucht es? (v = s : t)"
@@ -3405,6 +3428,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrzeug legt 36 km mit der Durchschnittsgeschwindigkeit 24 km/h zurück. Wie lange braucht es? (v = s : t)"
@@ -3421,6 +3445,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben von 5000 € bringt in einem Jahr 125 € Zinsen. Wie hoch ist der Zinssatz p in Prozent? (Z = K · p : 100)"
@@ -3453,6 +3478,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrzeug legt 300 km mit der Durchschnittsgeschwindigkeit 100 km/h zurück. Wie lange braucht es? (v = s : t)"
@@ -3469,6 +3495,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben von 200 € bringt in einem Jahr 1 € Zinsen. Wie hoch ist der Zinssatz p in Prozent? (Z = K · p : 100)"
@@ -4304,6 +4331,7 @@
    "t": "geometrie",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat den Umfang 68 cm und die Länge 16 cm. Wie breit ist es?"
@@ -4320,6 +4348,7 @@
    "t": "geometrie",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat den Umfang 62 cm und die Länge 23 cm. Wie breit ist es?"
@@ -4368,6 +4397,7 @@
    "t": "geometrie",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat den Umfang 36 cm und die Länge 4 cm. Wie breit ist es?"
@@ -4384,6 +4414,7 @@
    "t": "geometrie",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat das Volumen 336 cm³, die Länge 6 cm und die Breite 4 cm. Wie hoch ist er?"
@@ -4400,6 +4431,7 @@
    "t": "geometrie",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat den Umfang 38 cm und die Länge 3 cm. Wie breit ist es?"
@@ -4416,6 +4448,7 @@
    "t": "geometrie",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat das Volumen 324 cm³, die Länge 6 cm und die Breite 9 cm. Wie hoch ist er?"
@@ -4432,6 +4465,7 @@
    "t": "geometrie",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat den Umfang 74 cm und die Länge 25 cm. Wie breit ist es?"
@@ -4647,6 +4681,7 @@
    "t": "geometrie",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat das Volumen 270 cm³, die Länge 9 cm und die Breite 5 cm. Wie hoch ist er?"

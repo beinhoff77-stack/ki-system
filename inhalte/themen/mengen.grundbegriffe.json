@@ -1974,6 +1974,7 @@
    "t": "elemente",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Vielfachen von 6 bis 20. Wie viele Elemente hat A?"
@@ -1989,6 +1990,7 @@
    "t": "elemente",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Primzahlen bis 24. Welches Zeichen passt: 10 □ A?"
@@ -2028,6 +2030,7 @@
    "t": "elemente",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 3 bis 24. Welches Zeichen passt: 6 □ A?"
@@ -2047,6 +2050,7 @@
    "t": "elemente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Teiler von 18. Wie viele Elemente hat A?"
@@ -2081,6 +2085,7 @@
    "t": "elemente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 6 bis 20. Welches Zeichen passt: 1 □ A?"
@@ -2120,6 +2125,7 @@
    "t": "elemente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Vielfachen von 4 bis 24. Wie viele Elemente hat A?"
@@ -2666,6 +2672,7 @@
    "t": "schnitt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 20, B = die ungeraden Zahlen von 1 bis 24. Welche Menge ist A ∩ B?"
@@ -2686,6 +2693,7 @@
    "t": "schnitt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 20, B = die Teiler von 30. Welche Menge ist A ∩ B?"
@@ -2706,6 +2714,7 @@
    "t": "schnitt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Teiler von 12, B = die Teiler von 24. Wie viele Elemente hat A ∩ B?"
@@ -2721,6 +2730,7 @@
    "t": "schnitt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Zahlen von 13 bis 24, B = die Primzahlen bis 24. Welche Menge ist A ∩ B?"
@@ -2741,6 +2751,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die geraden Zahlen von 1 bis 20, B = die Teiler von 18. Wie viele Elemente hat A ∩ B?"
@@ -2776,6 +2787,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 18, B = die Teiler von 12. Welche Menge ist A ∩ B?"
@@ -2796,6 +2808,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 24, B = die Vielfachen von 4 bis 30. Welche Menge ist A ∩ B?"
@@ -2816,6 +2829,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 12, B = die Teiler von 20. Welche Menge ist A ∩ B?"
@@ -2836,6 +2850,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Teiler von 12, B = die Teiler von 18. Wie viele Elemente hat A ∩ B?"
@@ -3429,6 +3444,7 @@
    "t": "vereinigung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 3 bis 24, B = die Teiler von 12. Welche Menge ist A ∪ B?"
@@ -3449,6 +3465,7 @@
    "t": "vereinigung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 12, B = die Vielfachen von 6 bis 30. Welche Menge ist A ∪ B?"
@@ -3469,6 +3486,7 @@
    "t": "vereinigung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 4 bis 20, B = die Teiler von 20. Welche Menge ist A ∪ B?"
@@ -3504,6 +3522,7 @@
    "t": "vereinigung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Zahlen von 11 bis 20, B = die Vielfachen von 2 bis 20. Welche Menge ist A ∪ B?"
@@ -3539,6 +3558,7 @@
    "t": "vereinigung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Zahlen von 13 bis 24, B = die Teiler von 20. Welche Menge ist A ∪ B?"
@@ -3559,6 +3579,7 @@
    "t": "vereinigung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 4 bis 20, B = die Vielfachen von 5 bis 20. Welche Menge ist A ∪ B?"
@@ -6170,6 +6191,7 @@
    "t": "venn",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Jugendliche sind es insgesamt?",
@@ -6298,6 +6320,7 @@
    "t": "venn",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Kinder sind es insgesamt?",
@@ -6426,6 +6449,7 @@
    "t": "venn",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Kinder sind es insgesamt?",
@@ -7066,6 +7090,7 @@
    "t": "venn",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Familien sind es insgesamt?",
@@ -7194,6 +7219,7 @@
    "t": "venn",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Kinder sind es insgesamt?",
@@ -8057,6 +8083,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 10 bis 40, B = die geraden Zahlen bis 40. Was ist A ∩ B?"
@@ -8077,6 +8104,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 12, n(B) = 9, n(A ∩ B) = 7. Tom rechnet: n(A ∪ B) = 12 + 9 = 21. Stimmt das?"
@@ -8097,6 +8125,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 8 bis 24, B = die geraden Zahlen bis 24. Was ist A ∪ B?"
@@ -8117,6 +8146,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 4 bis 30, B = die geraden Zahlen bis 30. Was ist A ∪ B?"
@@ -8137,6 +8167,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 6, n(B) = 12, n(A ∩ B) = 2. Tom rechnet: n(A ∪ B) = 6 + 12 = 18. Stimmt das?"
@@ -8197,6 +8228,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 6, n(B) = 6, n(A ∩ B) = 5. Tom rechnet: n(A ∪ B) = 6 + 6 = 12. Stimmt das?"
@@ -8217,6 +8249,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 15, n(B) = 15, n(A ∩ B) = 8. Tom rechnet: n(A ∪ B) = 15 + 15 = 30. Stimmt das?"
@@ -8237,6 +8270,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 7, n(B) = 14, n(A ∩ B) = 4. Tom rechnet: n(A ∪ B) = 7 + 14 = 21. Stimmt das?"

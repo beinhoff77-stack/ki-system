@@ -1561,6 +1561,7 @@
    "t": "reinquadratisch",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Lösungsmenge hat 2x² + 200 = 0?"
@@ -1581,6 +1582,7 @@
    "t": "reinquadratisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 5x² − 245 = 0.",
@@ -1604,6 +1606,7 @@
    "t": "reinquadratisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4x² − 64 = 0.",
@@ -1627,6 +1630,7 @@
    "t": "reinquadratisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Lösungsmenge hat 2x² + 128 = 0?"
@@ -1647,6 +1651,7 @@
    "t": "reinquadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3x² − 300 = 0.",
@@ -1670,6 +1675,7 @@
    "t": "reinquadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4x² − 196 = 0.",
@@ -1693,6 +1699,7 @@
    "t": "reinquadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Lösungsmenge hat 4x² + 4 = 0?"
@@ -1713,6 +1720,7 @@
    "t": "reinquadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 6x² − 54 = 0.",
@@ -1736,6 +1744,7 @@
    "t": "reinquadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3x² − 48 = 0.",
@@ -1759,6 +1768,7 @@
    "t": "reinquadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x² − 72 = 0.",
@@ -2466,6 +2476,7 @@
    "t": "ausklammern",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3x² − 18x = 0.",
@@ -2489,6 +2500,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3x² + 15x = 0.",
@@ -2512,6 +2524,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3x² − 24x = 0.",
@@ -2535,6 +2548,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 5x² + 35x = 0.",
@@ -2558,6 +2572,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 7x² − 63x = 0.",
@@ -2581,6 +2596,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4x² + 36x = 0.",
@@ -2604,6 +2620,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3x² + 9x = 0.",
@@ -2627,6 +2644,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x² + 16x = 0.",
@@ -2650,6 +2668,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4x² + 4x = 0.",
@@ -2673,6 +2692,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 6x² + 42x = 0.",
@@ -3418,6 +3438,7 @@
    "t": "faktorisieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² − 22x + 121 = 0.",
@@ -3439,6 +3460,7 @@
    "t": "faktorisieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² + 2x + 1 = 0.",
@@ -3460,6 +3482,7 @@
    "t": "faktorisieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² + 8x + 16 = 0.",
@@ -3481,6 +3504,7 @@
    "t": "faktorisieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² − 20x + 100 = 0.",
@@ -3502,6 +3526,7 @@
    "t": "faktorisieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4x² − 64 = 0 durch Faktorisieren.",
@@ -3525,6 +3550,7 @@
    "t": "faktorisieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4x² − 16 = 0 durch Faktorisieren.",
@@ -3548,6 +3574,7 @@
    "t": "faktorisieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² − 4 = 0 durch Faktorisieren.",
@@ -3571,6 +3598,7 @@
    "t": "faktorisieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² − 24x + 144 = 0.",
@@ -3592,6 +3620,7 @@
    "t": "faktorisieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² − 2x + 1 = 0.",
@@ -3613,6 +3642,7 @@
    "t": "faktorisieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² − 10x + 25 = 0.",
@@ -4414,6 +4444,7 @@
    "t": "ergaenzung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² + 16x + 56 = 0 mit quadratischer Ergänzung auf die Form (x + …)² = ….",
@@ -4437,6 +4468,7 @@
    "t": "ergaenzung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² + 16x + 59 = 0 mit quadratischer Ergänzung auf die Form (x + …)² = ….",
@@ -4460,6 +4492,7 @@
    "t": "ergaenzung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² − 6x + 4 = 0 mit quadratischer Ergänzung auf die Form (x − …)² = ….",
@@ -4483,6 +4516,7 @@
    "t": "ergaenzung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² + 14x + 48 = 0 mit quadratischer Ergänzung auf die Form (x + …)² = ….",
@@ -4506,6 +4540,7 @@
    "t": "ergaenzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² + 8x + 7 = 0 mit quadratischer Ergänzung auf die Form (x + …)² = ….",
@@ -4529,6 +4564,7 @@
    "t": "ergaenzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² + 4x + 1 = 0 mit quadratischer Ergänzung auf die Form (x + …)² = ….",
@@ -4552,6 +4588,7 @@
    "t": "ergaenzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² − 2x − 8 = 0 mit quadratischer Ergänzung auf die Form (x − …)² = ….",
@@ -4575,6 +4612,7 @@
    "t": "ergaenzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² − 2x − 2 = 0 mit quadratischer Ergänzung auf die Form (x − …)² = ….",
@@ -4598,6 +4636,7 @@
    "t": "ergaenzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² − 14x + 45 = 0 mit quadratischer Ergänzung auf die Form (x − …)² = ….",
@@ -4621,6 +4660,7 @@
    "t": "ergaenzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe x² + 10x + 16 = 0 mit quadratischer Ergänzung auf die Form (x + …)² = ….",
@@ -5316,6 +5356,7 @@
    "t": "loesungsformel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x² + 18x + 40 = 0 mit der Lösungsformel.",
@@ -5339,6 +5380,7 @@
    "t": "loesungsformel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3x² − 15x − 18 = 0 mit der Lösungsformel.",
@@ -5362,6 +5404,7 @@
    "t": "loesungsformel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² − 2x − 3 = 0 mit der Lösungsformel.",
@@ -5385,6 +5428,7 @@
    "t": "loesungsformel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x² + 2x − 60 = 0 mit der Lösungsformel.",
@@ -5408,6 +5452,7 @@
    "t": "loesungsformel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² + 2x − 35 = 0 mit der Lösungsformel.",
@@ -5431,6 +5476,7 @@
    "t": "loesungsformel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² + 11x + 28 = 0 mit der Lösungsformel.",
@@ -5477,6 +5523,7 @@
    "t": "loesungsformel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x² − 8x − 10 = 0 mit der Lösungsformel.",
@@ -5500,6 +5547,7 @@
    "t": "loesungsformel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3x² + 33x + 84 = 0 mit der Lösungsformel.",
@@ -5523,6 +5571,7 @@
    "t": "loesungsformel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x² − 6x − 7 = 0 mit der Lösungsformel.",
@@ -6241,6 +6290,7 @@
    "t": "diskriminante",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x² + 3x + 6 = 0?"
@@ -6260,6 +6310,7 @@
    "t": "diskriminante",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl c hat x² + 12x + c = 0 genau eine Lösung?"
@@ -6275,6 +6326,7 @@
    "t": "diskriminante",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl c hat x² − 10x + c = 0 genau eine Lösung?"
@@ -6290,6 +6342,7 @@
    "t": "diskriminante",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl c hat x² − 2x + c = 0 genau eine Lösung?"
@@ -6305,6 +6358,7 @@
    "t": "diskriminante",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl c hat x² − 20x + c = 0 genau eine Lösung?"
@@ -6320,6 +6374,7 @@
    "t": "diskriminante",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat 2x² + 2x + 1 = 0?"
@@ -6339,6 +6394,7 @@
    "t": "diskriminante",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x² − 8x + 16 = 0?"
@@ -6358,6 +6414,7 @@
    "t": "diskriminante",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x² + 8x + 12 = 0?"
@@ -6377,6 +6434,7 @@
    "t": "diskriminante",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl c hat x² − 18x + c = 0 genau eine Lösung?"
@@ -6392,6 +6450,7 @@
    "t": "diskriminante",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat 2x² + x − 3 = 0?"
@@ -6983,6 +7042,7 @@
    "t": "sachaufgabe",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 4 cm länger als breit und hat einen Flächeninhalt von 252 cm². Wie breit ist es?"
@@ -6999,6 +7059,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 4 cm länger als breit und hat einen Flächeninhalt von 21 cm². Wie breit ist es?"
@@ -7015,6 +7076,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 5 cm länger als breit und hat einen Flächeninhalt von 36 cm². Wie breit ist es?"
@@ -7031,6 +7093,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 4 cm länger als breit und hat einen Flächeninhalt von 96 cm². Wie breit ist es?"
@@ -7047,6 +7110,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 2 cm länger als breit und hat einen Flächeninhalt von 63 cm². Wie breit ist es?"
@@ -7063,6 +7127,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 8 cm länger als breit und hat einen Flächeninhalt von 84 cm². Wie breit ist es?"
@@ -7079,6 +7144,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 7 cm länger als breit und hat einen Flächeninhalt von 228 cm². Wie breit ist es?"
@@ -7095,6 +7161,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 6 cm länger als breit und hat einen Flächeninhalt von 72 cm². Wie breit ist es?"
@@ -7111,6 +7178,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 6 cm länger als breit und hat einen Flächeninhalt von 91 cm². Wie breit ist es?"
@@ -7127,6 +7195,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 4 cm länger als breit und hat einen Flächeninhalt von 165 cm². Wie breit ist es?"
@@ -7810,6 +7879,7 @@
    "t": "bruchgleichung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Bruchgleichung 8/x = x + 2 (D = ℝ ohne 0). Kleinere Lösung zuerst.",
@@ -7833,6 +7903,7 @@
    "t": "bruchgleichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Bruchgleichung 10/x = x − 3 (D = ℝ ohne 0). Kleinere Lösung zuerst.",
@@ -7856,6 +7927,7 @@
    "t": "bruchgleichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Hyperbel y = 20/x mit der Geraden y = x + 1 (kleineres x zuerst).",
@@ -7883,6 +7955,7 @@
    "t": "bruchgleichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Bruchgleichung 3/x = x + 2 (D = ℝ ohne 0). Kleinere Lösung zuerst.",
@@ -7906,6 +7979,7 @@
    "t": "bruchgleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Bruchgleichung 12/x = x − 4 (D = ℝ ohne 0). Kleinere Lösung zuerst.",
@@ -7929,6 +8003,7 @@
    "t": "bruchgleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x²/(x − 4) = 16/(x − 4). Gib die Lösung an."
@@ -7944,6 +8019,7 @@
    "t": "bruchgleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Bruchgleichung 15/x = x − 2 (D = ℝ ohne 0). Kleinere Lösung zuerst.",
@@ -7967,6 +8043,7 @@
    "t": "bruchgleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Hyperbel y = 20/x mit der Geraden y = x − 1 (kleineres x zuerst).",
@@ -7994,6 +8071,7 @@
    "t": "bruchgleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Hyperbel y = 30/x mit der Geraden y = x + 1 (kleineres x zuerst).",
@@ -8021,6 +8099,7 @@
    "t": "bruchgleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Hyperbel y = 12/x mit der Geraden y = x − 1 (kleineres x zuerst).",

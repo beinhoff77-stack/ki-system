@@ -745,6 +745,7 @@
    "t": "mittelwert",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Tore pro Spiel: 6, 3, 5, 6, 3, 5, 1, 5. Berechne den Mittelwert."
@@ -776,6 +777,7 @@
    "t": "mittelwert",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Tore pro Spiel: 1, 0, 2, 5, 1, 1, 4, 3, 0, 3. Berechne den Mittelwert."
@@ -807,6 +809,7 @@
    "t": "mittelwert",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt: Regentage im Monat. Berechne den Mittelwert.",
@@ -865,6 +868,7 @@
    "t": "mittelwert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Tore pro Spiel: 6, 5, 2, 0, 0, 2. Berechne den Mittelwert."
@@ -896,6 +900,7 @@
    "t": "mittelwert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Tore pro Spiel: 4, 0, 0, 2, 3, 3. Berechne den Mittelwert."
@@ -1504,6 +1509,7 @@
    "t": "mittel_tabelle",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt die Umfrage „Wie viele Geschwister hast du?“. Wie viele Geschwister hat ein Kind im Mittel?",
@@ -1538,6 +1544,7 @@
    "t": "mittel_tabelle",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt, wie viele Tore eine Mannschaft in ihren Spielen geschossen hat. Wie viele Tore schießt sie im Mittel pro Spiel?",
@@ -1574,6 +1581,7 @@
    "t": "mittel_tabelle",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt die Umfrage „Wie viele Geschwister hast du?“. Wie viele Geschwister hat ein Kind im Mittel?",
@@ -1608,6 +1616,7 @@
    "t": "mittel_tabelle",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt einen Notenspiegel. Berechne die Durchschnittsnote.",
@@ -1644,6 +1653,7 @@
    "t": "mittel_tabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt, wie viele Tore eine Mannschaft in ihren Spielen geschossen hat. Wie viele Tore schießt sie im Mittel pro Spiel?",
@@ -1680,6 +1690,7 @@
    "t": "mittel_tabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt einen Notenspiegel. Berechne die Durchschnittsnote.",
@@ -1716,6 +1727,7 @@
    "t": "mittel_tabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt die Umfrage „Wie viele Geschwister hast du?“. Wie viele Geschwister hat ein Kind im Mittel?",
@@ -1750,6 +1762,7 @@
    "t": "mittel_tabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt die Umfrage „Wie viele Geschwister hast du?“. Wie viele Geschwister hat ein Kind im Mittel?",
@@ -1784,6 +1797,7 @@
    "t": "mittel_tabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt einen Notenspiegel. Berechne die Durchschnittsnote.",
@@ -1820,6 +1834,7 @@
    "t": "mittel_tabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt, wie viele Tore eine Mannschaft in ihren Spielen geschossen hat. Wie viele Tore schießt sie im Mittel pro Spiel?",
@@ -2160,6 +2175,7 @@
    "t": "mittel_rueckwaerts",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 3 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 8 Punkte. Bekannt sind 14, 6 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2175,6 +2191,7 @@
    "t": "mittel_rueckwaerts",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 3 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 12 Punkte. Bekannt sind 12, 11 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2190,6 +2207,7 @@
    "t": "mittel_rueckwaerts",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 3 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 10 Punkte. Bekannt sind 3, 12 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2205,6 +2223,7 @@
    "t": "mittel_rueckwaerts",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 4 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 18 Punkte. Bekannt sind 22, 17, 25 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2220,6 +2239,7 @@
    "t": "mittel_rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 3 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 9 Punkte. Bekannt sind 7, 13 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2235,6 +2255,7 @@
    "t": "mittel_rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 4 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 9 Punkte. Bekannt sind 10, 7, 8 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2250,6 +2271,7 @@
    "t": "mittel_rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 3 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 15 Punkte. Bekannt sind 8, 19 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2265,6 +2287,7 @@
    "t": "mittel_rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 4 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 21 Punkte. Bekannt sind 17, 23, 25 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2280,6 +2303,7 @@
    "t": "mittel_rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 3 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 14 Punkte. Bekannt sind 13, 13 Punkte. Wie viele Punkte hatte es im fehlenden Test?"
@@ -2295,6 +2319,7 @@
    "t": "mittel_rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 4 Tests (je höchstens 30 Punkte) hat ein Kind im Mittel 8 Punkte. Bekannt sind 7, 16, 5 Punkte. Wie viele Punkte hatte es im fehlenden Test?"

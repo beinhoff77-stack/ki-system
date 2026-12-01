@@ -899,6 +899,7 @@
    "t": "absolute_haeufigkeit",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Strichliste zeigt eine Umfrage zum Thema Haustier. Wie viele Nennungen hat „Katze“ mehr als „Fisch“?",
@@ -969,6 +970,7 @@
    "t": "absolute_haeufigkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Strichliste zeigt eine Umfrage zum Thema Haustier. Wie viele Kinder wurden insgesamt befragt?",
@@ -1009,6 +1011,7 @@
    "t": "absolute_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Strichliste zeigt eine Umfrage zum Thema Haustier. Wie viele Nennungen hat „Katze“ mehr als „Hund“?",
@@ -1090,6 +1093,7 @@
    "t": "absolute_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Strichliste zeigt eine Umfrage zum Thema Lieblingssport. Wie viele Nennungen hat „Tanzen“ mehr als „Basketball“?",
@@ -1130,6 +1134,7 @@
    "t": "absolute_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Strichliste zeigt eine Umfrage zum Thema Lieblingssport. Wie viele Kinder wurden insgesamt befragt?",
@@ -1547,6 +1552,7 @@
    "t": "relative_haeufigkeit",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "10 von 25 Pflanzen blühen. Gib die relative Häufigkeit in Prozent an."
@@ -1563,6 +1569,7 @@
    "t": "relative_haeufigkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "87 von 125 Besuchern kommen aus der Stadt. Gib die relative Häufigkeit in Prozent an."
@@ -1579,6 +1586,7 @@
    "t": "relative_haeufigkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "25 von 50 Besuchern kommen aus der Stadt. Gib die relative Häufigkeit in Prozent an."
@@ -1595,6 +1603,7 @@
    "t": "relative_haeufigkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "4 von 20 Würfen zeigen „Kopf“. Gib die relative Häufigkeit in Prozent an."
@@ -1611,6 +1620,7 @@
    "t": "relative_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "62 von 250 Würfen zeigen „Kopf“. Gib die relative Häufigkeit in Prozent an."
@@ -1627,6 +1637,7 @@
    "t": "relative_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "21 von 25 Besuchern kommen aus der Stadt. Gib die relative Häufigkeit in Prozent an."
@@ -1643,6 +1654,7 @@
    "t": "relative_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "19 von 20 Pflanzen blühen. Gib die relative Häufigkeit in Prozent an."
@@ -1659,6 +1671,7 @@
    "t": "relative_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "7 von 40 Pflanzen blühen. Gib die relative Häufigkeit in Prozent an."
@@ -1675,6 +1688,7 @@
    "t": "relative_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "14 von 50 Würfen zeigen „Kopf“. Gib die relative Häufigkeit in Prozent an."
@@ -1691,6 +1705,7 @@
    "t": "relative_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "230 von 250 Würfen zeigen „Kopf“. Gib die relative Häufigkeit in Prozent an."
@@ -2355,6 +2370,7 @@
    "t": "tabelle_auswerten",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage (Lieblingssport). Wie viele Jungen wurden befragt?",
@@ -2395,6 +2411,7 @@
    "t": "tabelle_auswerten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage (Lieblingssport). Wie viele Kinder nennen „Fußball“?",
@@ -2435,6 +2452,7 @@
    "t": "tabelle_auswerten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage zum Thema Schulweg. Wie viele Kinder haben „zu Fuß“ oder „Rad“ gewählt?",
@@ -2503,6 +2521,7 @@
    "t": "tabelle_auswerten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage zum Thema Schulweg. Wie viele Kinder haben nicht „Bus“ gewählt?",
@@ -2535,6 +2554,7 @@
    "t": "tabelle_auswerten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage zum Thema Lieblingsobst. Wie viele Kinder haben „Kiwi“ oder „Birne“ gewählt?",
@@ -2569,6 +2589,7 @@
    "t": "tabelle_auswerten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage zum Thema Lieblingssport. Wie viele Kinder haben „Fußball“ oder „Tanzen“ gewählt?",
@@ -2601,6 +2622,7 @@
    "t": "tabelle_auswerten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage (Haustier). Wie viele Mädchen nennen „Katze“?",
@@ -2641,6 +2663,7 @@
    "t": "tabelle_auswerten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage zum Thema Schulweg. Wie viele Kinder haben nicht „Bus“ gewählt?",
@@ -2675,6 +2698,7 @@
    "t": "tabelle_auswerten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt eine Umfrage zum Thema Haustier. Wie viele Kinder haben „Katze“ oder „Hund“ gewählt?",
@@ -3280,6 +3304,7 @@
    "t": "saeulendiagramm",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Lieblingsfach. Wie viele Kinder nennen „Deutsch“ oder „Sport“?",
@@ -3322,6 +3347,7 @@
    "t": "saeulendiagramm",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Lieblingsobst. Wie viele Kinder wurden befragt?",
@@ -3356,6 +3382,7 @@
    "t": "saeulendiagramm",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Haustier. Wie viele Kinder nennen „Hamster“ oder „Fisch“?",
@@ -3394,6 +3421,7 @@
    "t": "saeulendiagramm",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Haustier. Wie viele Kinder nennen „keins“ oder „Hund“?",
@@ -3436,6 +3464,7 @@
    "t": "saeulendiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Haustier. Wie viele Kinder nennen „Hund“ oder „Katze“?",
@@ -3470,6 +3499,7 @@
    "t": "saeulendiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Schulweg. Wie viele Kinder mehr nennen „zu Fuß“ als „Bus“?",
@@ -3508,6 +3538,7 @@
    "t": "saeulendiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Lieblingsobst. Wie viele Kinder wurden befragt?",
@@ -3542,6 +3573,7 @@
    "t": "saeulendiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Lieblingsfach. Wie viele Kinder wurden befragt?",
@@ -3576,6 +3608,7 @@
    "t": "saeulendiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Schulweg. Wie viele Kinder mehr nennen „Rad“ als „Bus“?",
@@ -3610,6 +3643,7 @@
    "t": "saeulendiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt eine Umfrage zum Thema Lieblingssport. Wie viele Kinder nennen „Basketball“ oder „Tanzen“?",
@@ -4028,6 +4062,7 @@
    "t": "kreisdiagramm",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Kreisdiagramm zeigt die Antworten von 60 Kindern zum Thema Lieblingsfach. Wie viele Kinder nennen „Deutsch“?",
@@ -4061,6 +4096,7 @@
    "t": "kreisdiagramm",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "9 von 45 Befragten wählen „ja“. Wie groß ist der Winkel im Kreisdiagramm?"
@@ -4077,6 +4113,7 @@
    "t": "kreisdiagramm",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Kreisdiagramm zeigt die Antworten von 48 Kindern zum Thema Lieblingsfach. Wie viele Kinder nennen „Deutsch“?",
@@ -4106,6 +4143,7 @@
    "t": "kreisdiagramm",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "79 von 120 Befragten wählen „ja“. Wie groß ist der Winkel im Kreisdiagramm?"
@@ -4122,6 +4160,7 @@
    "t": "kreisdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "16 von 24 Befragten wählen „ja“. Wie groß ist der Winkel im Kreisdiagramm?"
@@ -4138,6 +4177,7 @@
    "t": "kreisdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Kreisdiagramm zeigt die Antworten von 24 Kindern zum Thema Schulweg. Wie viele Kinder nennen „Rad“?",
@@ -4167,6 +4207,7 @@
    "t": "kreisdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "26 von 72 Befragten wählen „ja“. Wie groß ist der Winkel im Kreisdiagramm?"
@@ -4183,6 +4224,7 @@
    "t": "kreisdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Kreisdiagramm zeigt die Antworten von 72 Kindern zum Thema Schulweg. Wie viele Kinder nennen „Bus“?",
@@ -4216,6 +4258,7 @@
    "t": "kreisdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "13 von 90 Befragten wählen „ja“. Wie groß ist der Winkel im Kreisdiagramm?"
@@ -4232,6 +4275,7 @@
    "t": "kreisdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Kreisdiagramm zeigt die Antworten von 72 Kindern zum Thema Haustier. Wie viele Kinder nennen „Hund“?",
@@ -4714,6 +4758,7 @@
    "t": "irrefuehrend",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Ja, der Unterschied ist wirklich groß.",
@@ -4749,6 +4794,7 @@
    "t": "irrefuehrend",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "8-mal",
@@ -4785,6 +4831,7 @@
    "t": "irrefuehrend",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Das kann man ohne Achse nie sagen.",
@@ -4820,6 +4867,7 @@
    "t": "irrefuehrend",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "5-mal",
@@ -4856,6 +4904,7 @@
    "t": "irrefuehrend",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Säulendiagramm zeigt 210 und 220 Besucher. Die Hochachse beginnt bei 200. Wie viel Mal so hoch wirkt die zweite Säule?",
@@ -4887,6 +4936,7 @@
    "t": "irrefuehrend",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Säulendiagramm zeigt 1 025 und 1 125 Besucher. Die Hochachse beginnt bei 1 000. Wie viel Mal so hoch wirkt die zweite Säule?",
@@ -4918,6 +4968,7 @@
    "t": "irrefuehrend",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "6-mal",
@@ -4954,6 +5005,7 @@
    "t": "irrefuehrend",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Säulendiagramm zeigt 520 und 580 Besucher. Die Hochachse beginnt bei 500. Wie viel Mal so hoch wirkt die zweite Säule?",
@@ -4985,6 +5037,7 @@
    "t": "irrefuehrend",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Säulendiagramm zeigt 205 und 225 Besucher. Die Hochachse beginnt bei 200. Wie viel Mal so hoch wirkt die zweite Säule?",
@@ -5016,6 +5069,7 @@
    "t": "irrefuehrend",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Säulendiagramm zeigt 110 und 120 Besucher. Die Hochachse beginnt bei 100. Wie viel Mal so hoch wirkt die zweite Säule?",

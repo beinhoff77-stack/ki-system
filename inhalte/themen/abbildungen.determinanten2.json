@@ -1706,6 +1706,7 @@
    "t": "det_berechnen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (−7 | 6) und b = (7 | 8)."
@@ -1721,6 +1722,7 @@
    "t": "det_berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (−4 | −1) und b = (2 | −3)."
@@ -1736,6 +1738,7 @@
    "t": "det_berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (3 | 6) und b = (−3 | 9)."
@@ -1751,6 +1754,7 @@
    "t": "det_berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (5 | 8) und b = (6 | −9)."
@@ -1766,6 +1770,7 @@
    "t": "det_berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (7 | 5) und b = (3 | 1)."
@@ -1781,6 +1786,7 @@
    "t": "det_berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (−7 | −9) und b = (3 | −3)."
@@ -1796,6 +1802,7 @@
    "t": "det_berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (−5 | 7) und b = (8 | 5)."
@@ -1811,6 +1818,7 @@
    "t": "det_berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (4 | −2) und b = (2 | 7)."
@@ -1826,6 +1834,7 @@
    "t": "det_berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (1 | −1) und b = (−9 | 1)."
@@ -1841,6 +1850,7 @@
    "t": "det_berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Determinante der Vektoren a = (−2 | 9) und b = (4 | 6)."
@@ -2557,6 +2567,7 @@
    "t": "parallelogramm",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(−3 | 1), B(−2 | 0) und D(1 | 3).",
@@ -2634,6 +2645,7 @@
    "t": "parallelogramm",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(−1 | 1), B(4 | −4) und D(−4 | 5).",
@@ -2711,6 +2723,7 @@
    "t": "parallelogramm",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(1 | −4), B(−1 | −2) und D(−1 | −5).",
@@ -2788,6 +2801,7 @@
    "t": "parallelogramm",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(1 | −3), B(−3 | −4) und D(−3 | −7)."
@@ -2804,6 +2818,7 @@
    "t": "parallelogramm",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(2 | −4), B(7 | −2) und D(0 | −1)."
@@ -2820,6 +2835,7 @@
    "t": "parallelogramm",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(−3 | 3), B(1 | 4) und D(−4 | 8).",
@@ -2897,6 +2913,7 @@
    "t": "parallelogramm",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(2 | −1), B(6 | 2) und D(0 | 0)."
@@ -2913,6 +2930,7 @@
    "t": "parallelogramm",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(1 | 2), B(−4 | −3) und D(6 | 5).",
@@ -2990,6 +3008,7 @@
    "t": "parallelogramm",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(0 | −4), B(5 | −3) und D(−2 | 0)."
@@ -3006,6 +3025,7 @@
    "t": "parallelogramm",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Parallelogramms ABCD mit A(0 | −2), B(−2 | −5) und D(5 | −3)."
@@ -3811,6 +3831,7 @@
    "t": "dreieck",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(−2 | 0), B(1 | 2) und C(−5 | 3).",
@@ -3877,6 +3898,7 @@
    "t": "dreieck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(2 | −4), B(1 | −4) und C(−4 | −8)."
@@ -3893,6 +3915,7 @@
    "t": "dreieck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(0 | 3), B(1 | 5) und C(−5 | 2).",
@@ -3959,6 +3982,7 @@
    "t": "dreieck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(−2 | 2), B(3 | 5) und C(1 | 5).",
@@ -4025,6 +4049,7 @@
    "t": "dreieck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(−3 | −1), B(−6 | −7) und C(2 | 4)."
@@ -4041,6 +4066,7 @@
    "t": "dreieck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(−4 | 0), B(−4 | −2) und C(2 | 4).",
@@ -4107,6 +4133,7 @@
    "t": "dreieck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(−1 | 0), B(2 | 2) und C(−5 | 0)."
@@ -4123,6 +4150,7 @@
    "t": "dreieck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(−4 | −1), B(−4 | −3) und C(2 | −6).",
@@ -4189,6 +4217,7 @@
    "t": "dreieck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(1 | 3), B(7 | 8) und C(−4 | 5)."
@@ -4205,6 +4234,7 @@
    "t": "dreieck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks ABC mit A(3 | −1), B(3 | −5) und C(5 | 2)."
@@ -4813,6 +4843,7 @@
    "t": "umlaufsinn",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie laufen die Ecken A → B → C für A(2 | 2), B(4 | 7) und C(3 | 4)?"
@@ -4832,6 +4863,7 @@
    "t": "umlaufsinn",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie laufen die Ecken A → B → C für A(−1 | 0), B(−6 | 1) und C(2 | 2)?"
@@ -4851,6 +4883,7 @@
    "t": "umlaufsinn",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie laufen die Ecken A → B → C für A(3 | −3), B(2 | −6) und C(2 | −5)?"
@@ -4870,6 +4903,7 @@
    "t": "umlaufsinn",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie laufen die Ecken A → B → C für A(1 | −4), B(3 | −8) und C(6 | 1)?"
@@ -4889,6 +4923,7 @@
    "t": "umlaufsinn",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks mit den Ecken A(−3 | 0), B(−7 | 2) und C(1 | 0)."
@@ -4921,6 +4956,7 @@
    "t": "umlaufsinn",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks mit den Ecken A(−1 | −2), B(−3 | −6) und C(0 | −6)."
@@ -4937,6 +4973,7 @@
    "t": "umlaufsinn",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks mit den Ecken A(−2 | 1), B(1 | 1) und C(−1 | 4)."
@@ -4953,6 +4990,7 @@
    "t": "umlaufsinn",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Dreiecks mit den Ecken A(−3 | 3), B(1 | 6) und C(−4 | 0)."
@@ -4969,6 +5007,7 @@
    "t": "umlaufsinn",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie laufen die Ecken A → B → C für A(−4 | −1), B(−2 | 1) und C(−7 | −1)?"
@@ -5564,6 +5603,7 @@
    "t": "viereck",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(−4 | −1), B(0 | −1), C(1 | 2), D(−3 | 5).",
@@ -5641,6 +5681,7 @@
    "t": "viereck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(−3 | −3), B(5 | −2), C(5 | 2), D(−2 | 1).",
@@ -5718,6 +5759,7 @@
    "t": "viereck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(−3 | −1), B(4 | −3), C(4 | −1), D(1 | 2).",
@@ -5795,6 +5837,7 @@
    "t": "viereck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(1 | −4), B(4 | −2), C(5 | 1), D(0 | 3).",
@@ -5872,6 +5915,7 @@
    "t": "viereck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(−2 | −1), B(3 | 1), C(4 | 2), D(−3 | 1)."
@@ -5888,6 +5932,7 @@
    "t": "viereck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(1 | −3), B(2 | 2), C(2 | 4), D(−4 | 3).",
@@ -5965,6 +6010,7 @@
    "t": "viereck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(1 | −3), B(2 | 0), C(2 | 3), D(1 | 5).",
@@ -6042,6 +6088,7 @@
    "t": "viereck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(−2 | −4), B(4 | −2), C(0 | 2), D(−2 | 3).",
@@ -6119,6 +6166,7 @@
    "t": "viereck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(−2 | −2), B(2 | 2), C(4 | 5), D(−2 | −1)."
@@ -6135,6 +6183,7 @@
    "t": "viereck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Vierecks ABCD mit A(−2 | 1), B(1 | −1), C(4 | 1), D(−3 | 4).",
@@ -6896,6 +6945,7 @@
    "t": "vieleck",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(0 | −4), B(4 | −4), C(5 | −3), D(2 | 0), E(−2 | 2)."
@@ -6912,6 +6962,7 @@
    "t": "vieleck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(−4 | −1), B(−1 | −2), C(3 | −1), D(3 | 2), E(−3 | 2).",
@@ -7000,6 +7051,7 @@
    "t": "vieleck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(−3 | 0), B(2 | −4), C(3 | −3), D(2 | 3), E(−2 | 3).",
@@ -7088,6 +7140,7 @@
    "t": "vieleck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(−3 | 2), B(1 | 1), C(5 | 2), D(2 | 3), E(−4 | 4).",
@@ -7176,6 +7229,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(−3 | −1), B(0 | −3), C(5 | 0), D(3 | 3), E(−4 | 5).",
@@ -7264,6 +7318,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(−3 | −2), B(0 | −4), C(3 | −3), D(−1 | 5), E(−4 | 0).",
@@ -7352,6 +7407,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(1 | −3), B(4 | −4), C(5 | 0), D(2 | 4), E(0 | 2)."
@@ -7368,6 +7424,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(−3 | −2), B(1 | 0), C(5 | 3), D(2 | 4), E(1 | 3).",
@@ -7456,6 +7513,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(−4 | 2), B(4 | −4), C(5 | 1), D(3 | 3), E(−3 | 3)."
@@ -7472,6 +7530,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt des Fünfecks ABCDE mit A(4 | −3), B(5 | −4), C(5 | 0), D(2 | 5), E(2 | 1)."

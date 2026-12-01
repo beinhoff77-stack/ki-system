@@ -1413,6 +1413,7 @@
    "t": "seiten",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Gegenkathete des markierten Winkels bei F?",
@@ -1483,6 +1484,7 @@
    "t": "seiten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Gegenkathete des markierten Winkels bei D?",
@@ -1572,6 +1574,7 @@
    "t": "seiten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Gegenkathete des markierten Winkels bei D?",
@@ -1642,6 +1645,7 @@
    "t": "seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Hypotenuse?",
@@ -1712,6 +1716,7 @@
    "t": "seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Ankathete des markierten Winkels bei Q?",
@@ -1782,6 +1787,7 @@
    "t": "seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Gegenkathete des markierten Winkels bei P?",
@@ -1852,6 +1858,7 @@
    "t": "seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Hypotenuse?",
@@ -1922,6 +1929,7 @@
    "t": "seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Hypotenuse?",
@@ -1992,6 +2000,7 @@
    "t": "seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Strecke ist die Gegenkathete des markierten Winkels bei B?",
@@ -2753,6 +2762,7 @@
    "t": "verhaeltnisse",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 68 cm, b = 51 cm, c = 85 cm. Berechne cos α als Dezimalzahl."
@@ -2768,6 +2778,7 @@
    "t": "verhaeltnisse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 72 cm, b = 54 cm, c = 90 cm. Berechne cos α als Dezimalzahl."
@@ -2783,6 +2794,7 @@
    "t": "verhaeltnisse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 8 cm, b = 6 cm, c = 10 cm. Berechne sin β als Dezimalzahl."
@@ -2798,6 +2810,7 @@
    "t": "verhaeltnisse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 6 cm, b = 8 cm, c = 10 cm. Berechne sin α als Dezimalzahl."
@@ -2813,6 +2826,7 @@
    "t": "verhaeltnisse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 68 cm, b = 51 cm, c = 85 cm. Berechne cos β als Dezimalzahl."
@@ -2828,6 +2842,7 @@
    "t": "verhaeltnisse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 68 cm, b = 51 cm, c = 85 cm. Berechne sin α als Dezimalzahl."
@@ -2843,6 +2858,7 @@
    "t": "verhaeltnisse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 42 cm, b = 56 cm, c = 70 cm. Berechne cos α als Dezimalzahl."
@@ -2858,6 +2874,7 @@
    "t": "verhaeltnisse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 36 cm, b = 48 cm, c = 60 cm. Berechne cos α als Dezimalzahl."
@@ -2873,6 +2890,7 @@
    "t": "verhaeltnisse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 36 cm, b = 48 cm, c = 60 cm. Berechne sin β als Dezimalzahl."
@@ -2888,6 +2906,7 @@
    "t": "verhaeltnisse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 24 cm, b = 18 cm, c = 30 cm. Berechne tan β als Dezimalzahl."
@@ -3533,6 +3552,7 @@
    "t": "seite",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, β = 72° und c = 21 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3550,6 +3570,7 @@
    "t": "seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, α = 16° und b = 9 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3567,6 +3588,7 @@
    "t": "seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, β = 52° und c = 5 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3584,6 +3606,7 @@
    "t": "seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, α = 27° und b = 8 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3601,6 +3624,7 @@
    "t": "seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, α = 72° und b = 11 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3618,6 +3642,7 @@
    "t": "seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, β = 18° und c = 10 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3635,6 +3660,7 @@
    "t": "seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, α = 43° und b = 11 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3652,6 +3678,7 @@
    "t": "seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, α = 19° und b = 13 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3669,6 +3696,7 @@
    "t": "seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, α = 76° und b = 16 cm. Berechne a (auf eine Nachkommastelle)."
@@ -3686,6 +3714,7 @@
    "t": "seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, α = 51° und c = 23 cm. Berechne b (auf eine Nachkommastelle)."
@@ -4371,6 +4400,7 @@
    "t": "winkel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, b = 2 cm und c = 11 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4388,6 +4418,7 @@
    "t": "winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, b = 2 cm und c = 15 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4405,6 +4436,7 @@
    "t": "winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 13 cm und c = 16 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4422,6 +4454,7 @@
    "t": "winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 2 cm und c = 22 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4439,6 +4472,7 @@
    "t": "winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, b = 4 cm und c = 12 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4456,6 +4490,7 @@
    "t": "winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, b = 2 cm und c = 20 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4473,6 +4508,7 @@
    "t": "winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, b = 14 cm und c = 17 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4490,6 +4526,7 @@
    "t": "winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 3 cm und c = 10 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4507,6 +4544,7 @@
    "t": "winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 13 cm und c = 14 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -4524,6 +4562,7 @@
    "t": "winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist γ = 90°, a = 5 cm und c = 15 cm. Berechne α (in Grad, auf eine Nachkommastelle)."
@@ -5233,6 +5272,7 @@
    "t": "beziehungen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel gilt sin α = 0,5376 und cos α = 0,8432. Berechne tan α auf zwei Nachkommastellen."
@@ -5249,6 +5289,7 @@
    "t": "beziehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel α gilt sin α = 0,6. Wie groß ist cos(90° − α)?"
@@ -5264,6 +5305,7 @@
    "t": "beziehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel β gilt cos β = 0,96. Berechne sin β."
@@ -5279,6 +5321,7 @@
    "t": "beziehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel α gilt sin α = 0,8432. Wie groß ist cos(90° − α)?"
@@ -5294,6 +5337,7 @@
    "t": "beziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel gilt sin α = 0,8 und cos α = 0,6. Berechne tan α auf zwei Nachkommastellen."
@@ -5310,6 +5354,7 @@
    "t": "beziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel β gilt cos β = 0,28. Berechne sin β."
@@ -5325,6 +5370,7 @@
    "t": "beziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel α gilt sin α = 0,8. Wie groß ist cos(90° − α)?"
@@ -5360,6 +5406,7 @@
    "t": "beziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel gilt sin α = 0,352 und cos α = 0,936. Berechne tan α auf zwei Nachkommastellen."
@@ -5376,6 +5423,7 @@
    "t": "beziehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für einen spitzen Winkel α gilt sin α = 0,8. Berechne cos α."
@@ -6021,6 +6069,7 @@
    "t": "anwendung",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Aus 97 m Entfernung sieht man die Spitze eines Turms unter dem Höhenwinkel 32° (Augenhöhe vernachlässigt). Wie hoch ist der Turm? Runde auf eine Nachkommastelle."
@@ -6038,6 +6087,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Aus 137 m Entfernung sieht man die Spitze eines Turms unter dem Höhenwinkel 35° (Augenhöhe vernachlässigt). Wie hoch ist der Turm? Runde auf eine Nachkommastelle."
@@ -6055,6 +6105,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Wanderweg ist 800 m lang und steigt gleichmäßig unter dem Winkel 7° an. Wie viele Höhenmeter überwindet er? Runde auf ganze Meter."
@@ -6072,6 +6123,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Wanderweg ist 500 m lang und steigt gleichmäßig unter dem Winkel 12° an. Wie viele Höhenmeter überwindet er? Runde auf ganze Meter."
@@ -6089,6 +6141,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Wanderweg ist 1 300 m lang und steigt gleichmäßig unter dem Winkel 9° an. Wie viele Höhenmeter überwindet er? Runde auf ganze Meter."
@@ -6106,6 +6159,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Aus 36 m Entfernung sieht man die Spitze eines Turms unter dem Höhenwinkel 35° (Augenhöhe vernachlässigt). Wie hoch ist der Turm? Runde auf eine Nachkommastelle."
@@ -6139,6 +6193,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Wanderweg ist 600 m lang und steigt gleichmäßig unter dem Winkel 10° an. Wie viele Höhenmeter überwindet er? Runde auf ganze Meter."
@@ -6173,6 +6228,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Aus 53 m Entfernung sieht man die Spitze eines Turms unter dem Höhenwinkel 21° (Augenhöhe vernachlässigt). Wie hoch ist der Turm? Runde auf eine Nachkommastelle."
@@ -6870,6 +6926,7 @@
    "t": "schnittwinkel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 4x und y = x auf eine Dezimale."
@@ -6887,6 +6944,7 @@
    "t": "schnittwinkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 2x und y = x auf eine Dezimale."
@@ -6904,6 +6962,7 @@
    "t": "schnittwinkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 5x und y = 0,5x auf eine Dezimale."
@@ -6921,6 +6980,7 @@
    "t": "schnittwinkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 1,5x und y = 0,2x auf eine Dezimale."
@@ -6938,6 +6998,7 @@
    "t": "schnittwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 3x und y = 0,5x auf eine Dezimale."
@@ -6955,6 +7016,7 @@
    "t": "schnittwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 4x und y = 2x auf eine Dezimale."
@@ -6972,6 +7034,7 @@
    "t": "schnittwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = x und y = 0,1x auf eine Dezimale."
@@ -6989,6 +7052,7 @@
    "t": "schnittwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 6x und y = 1,2x auf eine Dezimale."
@@ -7006,6 +7070,7 @@
    "t": "schnittwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 0,6x und y = 0,3x auf eine Dezimale."
@@ -7023,6 +7088,7 @@
    "t": "schnittwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittwinkel der Geraden y = 2,5x und y = 0,4x auf eine Dezimale."

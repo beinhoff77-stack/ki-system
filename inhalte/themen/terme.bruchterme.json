@@ -772,6 +772,7 @@
    "t": "definitionsmenge",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl ist der Term 2/(−4x − 10) nicht definiert?"
@@ -787,6 +788,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl ist der Term 4/(4x + 2) nicht definiert?"
@@ -802,6 +804,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Definitionsmenge von 8/(x(x − 5)) an."
@@ -822,6 +825,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl ist der Term 4/(2x − 4) nicht definiert?"
@@ -852,6 +856,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl ist der Term 6/(−2x + 3) nicht definiert?"
@@ -867,6 +872,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl ist der Term 9/(−4x − 6) nicht definiert?"
@@ -882,6 +888,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Definitionsmenge von 5/(x(x + 5)) an."
@@ -902,6 +909,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Definitionsmenge von 1/(x(x − 4)) an."
@@ -922,6 +930,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl ist der Term 4/(5x − 3) nicht definiert?"
@@ -937,6 +946,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl ist der Term 4/(4x + 6) nicht definiert?"
@@ -1647,6 +1657,7 @@
    "t": "termwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne T(2) für T(x) = (x + 9)/(−x + 5). Gib das Ergebnis als vollständig gekürzten Bruch an.",
@@ -1701,6 +1712,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne T(−3) für T(x) = (x − 6)/(x + 8)."
@@ -1731,6 +1743,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne T(3) für T(x) = (x − 7)/(−x − 6). Gib das Ergebnis als vollständig gekürzten Bruch an.",
@@ -1754,6 +1767,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne T(0) für T(x) = (2x − 8)/(x − 6). Gib das Ergebnis als vollständig gekürzten Bruch an.",
@@ -1777,6 +1791,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne T(−3) für T(x) = (−x − 3)/(x + 7)."
@@ -2516,6 +2531,7 @@
    "t": "kuerzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (9x − 18)/(8x − 16)"
@@ -2536,6 +2552,7 @@
    "t": "kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (x² + 7x)/(4x)"
@@ -2556,6 +2573,7 @@
    "t": "kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (x² + 8x)/(2x)"
@@ -2576,6 +2594,7 @@
    "t": "kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (x² − 2x)/(6x)"
@@ -2612,6 +2631,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (2x + 10)/(6x + 30)"
@@ -2632,6 +2652,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (7x + 49)/(6x + 42)"
@@ -2652,6 +2673,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (5x − 15)/(9x − 27)"
@@ -2672,6 +2694,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (9x − 63)/(3x − 21)"
@@ -2692,6 +2715,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (x² − 8x)/(3x)"
@@ -2712,6 +2736,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kürze vollständig: (6x + 42)/(5x + 35)"
@@ -3533,6 +3558,7 @@
    "t": "erweitern",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Mit welchem Term wurde 7/(2x) erweitert, wenn der neue Nenner 8x³ ist?",
@@ -3554,6 +3580,7 @@
    "t": "erweitern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Erweitere (x − 5)/3 auf den Nenner 9. Gib den neuen Zähler ein.",
@@ -3577,6 +3604,7 @@
    "t": "erweitern",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Mit welchem Term wurde 4/(5x) erweitert, wenn der neue Nenner 20x³ ist?",
@@ -3598,6 +3626,7 @@
    "t": "erweitern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Erweitere (x − 6)/3 auf den Nenner 12. Gib den neuen Zähler ein.",
@@ -3636,6 +3665,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Erweitere (x + 6)/4 auf den Nenner 16. Gib den neuen Zähler ein.",
@@ -3659,6 +3689,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Erweitere (x + 1)/2 auf den Nenner 4. Gib den neuen Zähler ein.",
@@ -3682,6 +3713,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Erweitere (x − 6)/3 auf den Nenner 9. Gib den neuen Zähler ein.",
@@ -3705,6 +3737,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Mit welchem Term wurde 7/(x + 5) erweitert, wenn der neue Nenner 5x² + 25x ist?",
@@ -3726,6 +3759,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Erweitere (x − 3)/2 auf den Nenner 4. Gib den neuen Zähler ein.",
@@ -3749,6 +3783,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Erweitere (x + 6)/5 auf den Nenner 15. Gib den neuen Zähler ein.",
@@ -4478,6 +4513,7 @@
    "t": "addieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Fasse zusammen: 8/x − 8/(2x)"
@@ -4498,6 +4534,7 @@
    "t": "addieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Fasse zusammen: 2/x − 1/(3x)"
@@ -4538,6 +4575,7 @@
    "t": "addieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Fasse zusammen: 3/x + 4/(3x)"
@@ -4574,6 +4612,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Fasse zusammen: 1/x + 1/(5x)"
@@ -4594,6 +4633,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Fasse zusammen: 5/x − 4/(6x)"
@@ -4614,6 +4654,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Fasse zusammen: 1/x − 5/(3x)"
@@ -4634,6 +4675,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Fasse zusammen: 1/x + 2/(2x)"
@@ -4654,6 +4696,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Fasse zusammen: 5/x + 3/(3x)"
@@ -5420,6 +5463,7 @@
    "t": "multiplizieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne und kürze vollständig: (4/(5x)) · (7x²/2)",
@@ -5443,6 +5487,7 @@
    "t": "multiplizieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne und kürze vollständig: (7x/9) : (5/(7x³))",
@@ -5466,6 +5511,7 @@
    "t": "multiplizieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Berechne und kürze: (2/(9x)) : (x³/4)"
@@ -5486,6 +5532,7 @@
    "t": "multiplizieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Berechne und kürze: (5/(6x²)) : (5x²/8)"
@@ -5522,6 +5569,7 @@
    "t": "multiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Berechne und kürze: (5x/3) : (9/(2x²))"
@@ -5542,6 +5590,7 @@
    "t": "multiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne und kürze vollständig: (8x²/9) : (5/(7x²))",
@@ -5565,6 +5614,7 @@
    "t": "multiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Berechne und kürze: (9/(2x)) : (8x/9)"
@@ -5585,6 +5635,7 @@
    "t": "multiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Berechne und kürze: (3/(2x²)) · (3x²/2)"
@@ -5605,6 +5656,7 @@
    "t": "multiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Berechne und kürze: (9x³/5) · (3/(7x))"
@@ -5625,6 +5677,7 @@
    "t": "multiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne und kürze vollständig: (5/(7x²)) : (6x³/7)",
@@ -6399,6 +6452,7 @@
    "t": "fehler_finden",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Umformung ist richtig (für alle x aus D)?"
@@ -6439,6 +6493,7 @@
    "t": "fehler_finden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Warum ist 6/x + 2/x nicht 8/(2x)?"
@@ -6459,6 +6514,7 @@
    "t": "fehler_finden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Umformung ist richtig (für alle x aus D)?"
@@ -6514,6 +6570,7 @@
    "t": "fehler_finden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Umformung ist richtig (für alle x aus D)?"
@@ -6554,6 +6611,7 @@
    "t": "fehler_finden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Warum ist (7x + 9)/7 nicht x + 9?"
@@ -6594,6 +6652,7 @@
    "t": "fehler_finden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Warum ist 9/x + 8/x nicht 17/(2x)?"
@@ -7072,6 +7131,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl ist der Term 12/(3x − 9) nicht definiert?"
@@ -7087,6 +7147,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne T(4) für T(x) = (3x − 2)/(x + 6)."

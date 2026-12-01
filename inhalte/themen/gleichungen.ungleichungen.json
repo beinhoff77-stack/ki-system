@@ -946,6 +946,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3x + 17 < 2. Die Lösung hat die Form x < □. Gib die Zahl an."
@@ -981,6 +982,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4x − 6 < 18. Die Lösung hat die Form x < □. Gib die Zahl an."
@@ -1011,6 +1013,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 2x − 4 ≥ −18. Die Lösung hat die Form x ≥ □. Gib die Zahl an."
@@ -1026,6 +1029,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3x − 9 ≤ −12. Die Lösung hat die Form x ≤ □. Gib die Zahl an."
@@ -1041,6 +1045,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 2x − 3 ≥ −7. Die Lösung hat die Form x ≥ □. Gib die Zahl an."
@@ -1071,6 +1076,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4x − 7 ≤ 17. Die Lösung hat die Form x ≤ □. Gib die Zahl an."
@@ -1086,6 +1092,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 7x − 7 ≤ 28. Die Lösung hat die Form x ≤ □. Gib die Zahl an."
@@ -1815,6 +1822,7 @@
    "t": "umdrehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −x + 14 > 12. Die Lösung hat die Form x < □. Gib die Zahl an."
@@ -1885,6 +1893,7 @@
    "t": "umdrehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −x − 12 > −7. Die Lösung hat die Form x < □. Gib die Zahl an."
@@ -1900,6 +1909,7 @@
    "t": "umdrehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −3x − 6 ≤ 6. Die Lösung hat die Form x ≥ □. Gib die Zahl an."
@@ -1955,6 +1965,7 @@
    "t": "umdrehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −6x + 11 ≤ 5. Die Lösung hat die Form x ≥ □. Gib die Zahl an."
@@ -2667,6 +2678,7 @@
    "t": "klammern",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5(x + 6) > 4x + 34. Die Lösung hat die Form x > □. Gib die Zahl an."
@@ -2682,6 +2694,7 @@
    "t": "klammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse die Ungleichung 5(x − 1) ≤ −x − 47."
@@ -2702,6 +2715,7 @@
    "t": "klammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse die Ungleichung −2(x − 1) ≤ 6x − 46."
@@ -2722,6 +2736,7 @@
    "t": "klammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse die Ungleichung 4(x − 5) > 4."
@@ -2777,6 +2792,7 @@
    "t": "klammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse die Ungleichung 5(x + 2) ≥ −3x + 26."
@@ -2797,6 +2813,7 @@
    "t": "klammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse die Ungleichung 3(x − 4) < −3x + 18."
@@ -2817,6 +2834,7 @@
    "t": "klammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse die Ungleichung 5(x − 4) ≤ x − 48."
@@ -2837,6 +2855,7 @@
    "t": "klammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse die Ungleichung 2(x + 3) > −4x + 54."
@@ -2857,6 +2876,7 @@
    "t": "klammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse die Ungleichung 3(x + 4) ≤ −x − 16."
@@ -3593,6 +3613,7 @@
    "t": "intervall",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −2x + 3 ≥ 5 und gib die Lösungsmenge als Intervall an."
@@ -3613,6 +3634,7 @@
    "t": "intervall",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Ungleichung gehört zur Lösungsmenge L = ]−∞; 0,5]?"
@@ -3633,6 +3655,7 @@
    "t": "intervall",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Ungleichung gehört zur Lösungsmenge L = ]−∞; −8,5[?"
@@ -3653,6 +3676,7 @@
    "t": "intervall",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −3x + 3 < 12 und gib die Lösungsmenge als Intervall an."
@@ -3693,6 +3717,7 @@
    "t": "intervall",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 5x − 6 ≤ −41 und gib die Lösungsmenge als Intervall an."
@@ -3713,6 +3738,7 @@
    "t": "intervall",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 4x + 10 < −6 und gib die Lösungsmenge als Intervall an."
@@ -3733,6 +3759,7 @@
    "t": "intervall",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Ungleichung gehört zur Lösungsmenge L = ]−∞; 1,5]?"
@@ -3753,6 +3780,7 @@
    "t": "intervall",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −2x − 7 ≤ −19 und gib die Lösungsmenge als Intervall an."
@@ -3773,6 +3801,7 @@
    "t": "intervall",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −3x + 4 > 19 und gib die Lösungsmenge als Intervall an."
@@ -3793,6 +3822,7 @@
    "t": "intervall",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 2x + 7 < −7 und gib die Lösungsmenge als Intervall an."
@@ -4492,6 +4522,7 @@
    "t": "pruefen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib die größte ganze Zahl an, die −4x − 9 ≥ 6 erfüllt."
@@ -4537,6 +4568,7 @@
    "t": "pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib die kleinste ganze Zahl an, die 2x − 2 ≥ −13 erfüllt."
@@ -4568,6 +4600,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib die kleinste ganze Zahl an, die −2x + 7 ≤ 8 erfüllt."
@@ -4583,6 +4616,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib die größte ganze Zahl an, die 2x + 1 ≤ −18 erfüllt."
@@ -4598,6 +4632,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib die kleinste ganze Zahl an, die −4x + 10 < −3 erfüllt."
@@ -4613,6 +4648,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib die kleinste ganze Zahl an, die −2x + 11 ≤ −18 erfüllt."
@@ -4628,6 +4664,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib die kleinste ganze Zahl an, die 3x − 3 > −19 erfüllt."
@@ -5685,6 +5722,7 @@
    "t": "grafisch",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 0,5x − 4 ≤ −2x − 9 mithilfe der Graphen.",
@@ -5730,6 +5768,7 @@
    "t": "grafisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −2x + 4 > −x + 4 mithilfe der Graphen.",
@@ -5775,6 +5814,7 @@
    "t": "grafisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Löse 0,5x − 5 ≥ 2x − 2 mit den Graphen. Die Lösung hat die Form x ≤ □. Gib die Zahl an.",
@@ -5871,6 +5911,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −2x + 6 < x − 3 mithilfe der Graphen.",
@@ -5916,6 +5957,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −0,5x + 3 ≥ 2x + 3 mithilfe der Graphen.",
@@ -5961,6 +6003,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 2x − 3 < x mithilfe der Graphen.",
@@ -6051,6 +6094,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse x − 6 ≤ −x − 6 mithilfe der Graphen.",
@@ -6096,6 +6140,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −2x + 3 ≥ x mithilfe der Graphen.",
@@ -6161,6 +6206,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Tank enthält nach x Minuten y = 500 − 20x Liter. Ab wann sind weniger als 100 l darin? Die Lösung hat die Form x > □."
@@ -6995,6 +7041,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Eine Taxifahrt kostet 4 € Grundpreis und 2 € je angefangenen Kilometer. Wie viele Kilometer kann man mit 50 € höchstens fahren?"
@@ -7010,6 +7057,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Eine Taxifahrt kostet 4,50 € Grundpreis und 2 € je angefangenen Kilometer. Wie viele Kilometer kann man mit 20 € höchstens fahren?"
@@ -7045,6 +7093,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Eine Taxifahrt kostet 4 € Grundpreis und 2,20 € je angefangenen Kilometer. Wie viele Kilometer kann man mit 20 € höchstens fahren?"
@@ -7095,6 +7144,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Eine Taxifahrt kostet 3,50 € Grundpreis und 2,40 € je angefangenen Kilometer. Wie viele Kilometer kann man mit 50 € höchstens fahren?"

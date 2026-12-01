@@ -3140,6 +3140,7 @@
    "t": "parallelogramm",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Rechnung liefert den Flächeninhalt dieses Parallelogramms (g = 9 cm, h = 5 cm, schräge Seite 5,4 cm)?",
@@ -3474,6 +3475,7 @@
    "t": "parallelogramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Rechnung liefert den Flächeninhalt dieses Parallelogramms (g = 6 cm, h = 4 cm, schräge Seite 4,5 cm)?",
@@ -3604,6 +3606,7 @@
    "t": "parallelogramm",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Rechnung liefert den Flächeninhalt dieses Parallelogramms (g = 6 cm, h = 6 cm, schräge Seite 6,3 cm)?",
@@ -4700,6 +4703,7 @@
    "t": "dreieck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat g = 3,5 cm und h = 2 cm. Berechne seinen Flächeninhalt.",
@@ -4964,6 +4968,7 @@
    "t": "dreieck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat g = 12 dm und h = 2,5 dm. Berechne seinen Flächeninhalt.",
@@ -5224,6 +5229,7 @@
    "t": "dreieck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat g = 11,5 m und h = 8 m. Berechne seinen Flächeninhalt.",
@@ -6541,6 +6547,7 @@
    "t": "trapez",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Trapez hat a = 9 cm, c = 4 cm und h = 5 cm. Welche Rechnung gibt den Flächeninhalt?"
@@ -6577,6 +6584,7 @@
    "t": "trapez",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Trapez hat die parallelen Seiten 11 m und 6 m. Ihr Abstand ist 1,5 m. Wie groß ist der Flächeninhalt?",
@@ -6765,6 +6773,7 @@
    "t": "trapez",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Grundstück hat die parallelen Seiten 130 m und 80 m. Ihr Abstand ist 40 m. Wie groß ist der Flächeninhalt?",
@@ -6953,6 +6962,7 @@
    "t": "trapez",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Trapez hat a = 12 cm, c = 2 cm und h = 5 cm. Welche Rechnung gibt den Flächeninhalt?"
@@ -6973,6 +6983,7 @@
    "t": "trapez",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Trapez hat die parallelen Seiten 9 cm und 4 cm. Ihr Abstand ist 4 cm. Wie groß ist der Flächeninhalt?",
@@ -7083,6 +7094,7 @@
    "t": "trapez",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Trapez hat a = 7 cm, c = 5 cm und h = 2 cm. Welche Rechnung gibt den Flächeninhalt?"
@@ -7709,6 +7721,7 @@
    "t": "rueckwaerts",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Trapez hat a = 11 cm, c = 5 cm und den Flächeninhalt 16 cm². Wie hoch ist es?"
@@ -7745,6 +7758,7 @@
    "t": "rueckwaerts",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat den Flächeninhalt 10 cm² und die Grundseite 4 cm. Wie lang ist die zugehörige Höhe?",
@@ -7829,6 +7843,7 @@
    "t": "rueckwaerts",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat 21 cm² und die Höhe 7 cm. Wie lang ist die zugehörige Grundseite?"
@@ -7845,6 +7860,7 @@
    "t": "rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat 9 cm² und die Höhe 3 cm. Wie lang ist die zugehörige Grundseite?"
@@ -7877,6 +7893,7 @@
    "t": "rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat den Flächeninhalt 42 cm² und die Grundseite 12 cm. Wie lang ist die zugehörige Höhe?",
@@ -7981,6 +7998,7 @@
    "t": "rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Trapez hat a = 8 cm, c = 4 cm und den Flächeninhalt 12 cm². Wie hoch ist es?"
@@ -7997,6 +8015,7 @@
    "t": "rueckwaerts",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Trapez hat a = 6 cm, c = 5 cm und den Flächeninhalt 44 cm². Wie hoch ist es?"
@@ -9175,6 +9194,7 @@
    "t": "zusammengesetzt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Von einem Rechteck (12 cm · 7 cm) werden zwei Ecken abgeschnitten. Jede Ecke ist ein rechtwinkliges Dreieck mit 1 cm und 2 cm am rechten Winkel. Wie groß ist die Restfläche?"
@@ -9191,6 +9211,7 @@
    "t": "zusammengesetzt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Figur besteht aus einem Rechteck (10 m · 4 m) und einem Trapez darauf (oben 5 m, 4 m hoch). Wie groß ist sie?",
@@ -9310,6 +9331,7 @@
    "t": "zusammengesetzt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Von einem Rechteck (13 cm · 6 cm) werden zwei Ecken abgeschnitten. Jede Ecke ist ein rechtwinkliges Dreieck mit 2 cm und 4 cm am rechten Winkel. Wie groß ist die Restfläche?"
@@ -9440,6 +9462,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Figur besteht aus einem Rechteck (7 m · 2 m) und einem Trapez darauf (oben 2 m, 4 m hoch). Wie groß ist sie?",
@@ -9575,6 +9598,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Figur besteht aus einem Rechteck (10 m · 4 m) und einem Trapez darauf (oben 3 m, 4 m hoch). Wie groß ist sie?",
@@ -9824,6 +9848,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Von einem Rechteck (14 cm · 8 cm) werden zwei Ecken abgeschnitten. Jede Ecke ist ein rechtwinkliges Dreieck mit 1 cm und 2 cm am rechten Winkel. Wie groß ist die Restfläche?"
@@ -10774,6 +10799,7 @@
    "t": "oberflaeche",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein geschlossener Behälter hat vorn und hinten ein Trapez (a = 10 cm, c = 4 cm, h = 4 cm, schräge Seiten je 5 cm). Er ist 20 cm lang. Wie groß ist seine Oberfläche?",
@@ -10898,6 +10924,7 @@
    "t": "oberflaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Netz zeigt einen Keil: drei Rechtecke (6 cm, 8 cm und 10 cm breit, 7 cm lang) und zwei rechtwinklige Dreiecke (6 cm und 8 cm am rechten Winkel). Wie groß ist das Netz?",
@@ -11128,6 +11155,7 @@
    "t": "oberflaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein geschlossener Behälter hat vorn und hinten ein Trapez (a = 14 cm, c = 2 cm, h = 8 cm, schräge Seiten je 10 cm). Er ist 40 cm lang. Wie groß ist seine Oberfläche?",
@@ -11252,6 +11280,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Netz zeigt einen Keil: drei Rechtecke (3 cm, 4 cm und 5 cm breit, 6 cm lang) und zwei rechtwinklige Dreiecke (3 cm und 4 cm am rechten Winkel). Wie groß ist das Netz?",
@@ -11400,6 +11429,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Netz zeigt einen Keil: drei Rechtecke (3 cm, 4 cm und 5 cm breit, 15 cm lang) und zwei rechtwinklige Dreiecke (3 cm und 4 cm am rechten Winkel). Wie groß ist das Netz?",
@@ -11532,6 +11562,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein geschlossener Behälter hat vorn und hinten ein Trapez (a = 12 cm, c = 6 cm, h = 4 cm, schräge Seiten je 5 cm). Er ist 25 cm lang. Wie groß ist seine Oberfläche?",
@@ -12170,6 +12201,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat g = 8 cm und h = 6 cm. Grundseite und Höhe werden beide verdoppelt. Wie groß ist das neue Dreieck?"
@@ -12186,6 +12218,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Parallelogramm und ein Dreieck haben dieselbe Grundseite (9 cm) und dieselbe Höhe (2 cm). Wie viel cm² ist das Parallelogramm größer?"
@@ -12202,6 +12235,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck (8 cm · 3 cm) wird zu einem Parallelogramm schief gedrückt; die Seiten bleiben gleich lang, die Höhe ist dann nur noch 2 cm. Um wie viel cm² ist die Fläche kleiner geworden?"
@@ -12238,6 +12272,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck (9 cm · 4 cm) wird zu einem Parallelogramm schief gedrückt; die Seiten bleiben gleich lang, die Höhe ist dann nur noch 2 cm. Um wie viel cm² ist die Fläche kleiner geworden?"
@@ -12254,6 +12289,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Parallelogramm und ein Dreieck haben dieselbe Grundseite (6 cm) und dieselbe Höhe (4 cm). Wie viel cm² ist das Parallelogramm größer?"
@@ -12270,6 +12306,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat g = 6 cm und h = 3 cm. Grundseite und Höhe werden beide verdoppelt. Wie groß ist das neue Dreieck?"
@@ -12286,6 +12323,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat g = 8 cm und h = 5 cm. Grundseite und Höhe werden beide verdoppelt. Wie groß ist das neue Dreieck?"
@@ -12302,6 +12340,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck (7 cm · 4 cm) wird zu einem Parallelogramm schief gedrückt; die Seiten bleiben gleich lang, die Höhe ist dann nur noch 1 cm. Um wie viel cm² ist die Fläche kleiner geworden?"
@@ -12318,6 +12357,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Parallelogramm und ein Dreieck haben dieselbe Grundseite (7 cm) und dieselbe Höhe (2 cm). Wie viel cm² ist das Parallelogramm größer?"
@@ -12657,6 +12697,7 @@
    "t": "drachen_raute",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Raute hat die Diagonalen e = 14 cm und f = 6 cm. Wie groß ist ihre Fläche?"
@@ -12673,6 +12714,7 @@
    "t": "drachen_raute",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Raute hat die Diagonalen e = 9 cm und f = 8 cm. Wie groß ist ihre Fläche?"
@@ -12689,6 +12731,7 @@
    "t": "drachen_raute",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Raute hat die Diagonalen e = 11 cm und f = 4 cm. Wie groß ist ihre Fläche?"
@@ -12705,6 +12748,7 @@
    "t": "drachen_raute",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Drachenvierecks mit e = 7 cm und f = 4 cm."
@@ -12721,6 +12765,7 @@
    "t": "drachen_raute",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Drachenvierecks mit e = 16 cm und f = 3 cm."
@@ -12737,6 +12782,7 @@
    "t": "drachen_raute",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Drachenvierecks mit e = 5 cm und f = 5 cm."
@@ -12753,6 +12799,7 @@
    "t": "drachen_raute",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Drachenvierecks mit e = 13 cm und f = 6 cm."
@@ -12769,6 +12816,7 @@
    "t": "drachen_raute",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Drachenvierecks mit e = 20 cm und f = 9 cm."
@@ -12785,6 +12833,7 @@
    "t": "drachen_raute",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Drachenvierecks mit e = 15 cm und f = 8 cm."

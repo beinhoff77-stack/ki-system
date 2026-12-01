@@ -2121,6 +2121,7 @@
    "t": "prozent_bedeutung",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 0,522 in Prozent."
@@ -2137,6 +2138,7 @@
    "t": "prozent_bedeutung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viel Prozent sind 4/5?"
@@ -2153,6 +2155,7 @@
    "t": "prozent_bedeutung",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 0,321 in Prozent."
@@ -2169,6 +2172,7 @@
    "t": "prozent_bedeutung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viel Prozent sind 3/8?"
@@ -2215,6 +2219,7 @@
    "t": "prozent_bedeutung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 0,257 in Prozent."
@@ -2231,6 +2236,7 @@
    "t": "prozent_bedeutung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viel Prozent sind 37/40?"
@@ -3041,6 +3047,7 @@
    "t": "prozentwert",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 45 % von 120 kg."
@@ -3057,6 +3064,7 @@
    "t": "prozentwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 25 % von 900 km."
@@ -3073,6 +3081,7 @@
    "t": "prozentwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 38 % von 310 kg."
@@ -3089,6 +3098,7 @@
    "t": "prozentwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 14 % von 410 km."
@@ -3105,6 +3115,7 @@
    "t": "prozentwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 61 % von 100 kg."
@@ -3121,6 +3132,7 @@
    "t": "prozentwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 50 % von 4 050 km."
@@ -3137,6 +3149,7 @@
    "t": "prozentwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 60 % von 900 €."
@@ -3153,6 +3166,7 @@
    "t": "prozentwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 24 % von 230 kg."
@@ -3169,6 +3183,7 @@
    "t": "prozentwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 3 % von 620 km."
@@ -3185,6 +3200,7 @@
    "t": "prozentwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 62 % von 880 km."
@@ -3524,6 +3540,7 @@
    "t": "prozentsatz",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Klasse mit 25 Kindern tragen 7 eine Brille. Wie viel Prozent der Kinder sind das?"
@@ -3540,6 +3557,7 @@
    "t": "prozentsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Von 40 Freiwürfen trifft ein Kind 35. Wie hoch ist die Trefferquote in Prozent?"
@@ -3556,6 +3574,7 @@
    "t": "prozentsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Von 20 Freiwürfen trifft ein Kind 14. Wie hoch ist die Trefferquote in Prozent?"
@@ -3572,6 +3591,7 @@
    "t": "prozentsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Klasse mit 25 Kindern tragen 12 eine Brille. Wie viel Prozent der Kinder sind das?"
@@ -3588,6 +3608,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Von 20 Freiwürfen trifft ein Kind 6. Wie hoch ist die Trefferquote in Prozent?"
@@ -3620,6 +3641,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Klasse mit 24 Kindern tragen 9 eine Brille. Wie viel Prozent der Kinder sind das?"
@@ -3636,6 +3658,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Von 10 Freiwürfen trifft ein Kind 4. Wie hoch ist die Trefferquote in Prozent?"
@@ -3668,6 +3691,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Von 36 Freiwürfen trifft ein Kind 27. Wie hoch ist die Trefferquote in Prozent?"
@@ -4006,6 +4030,7 @@
    "t": "grundwert",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "80 % des Grundwerts sind 272 km. Berechne den Grundwert."
@@ -4022,6 +4047,7 @@
    "t": "grundwert",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "4 % des Grundwerts sind 37,6 km. Berechne den Grundwert."
@@ -4038,6 +4064,7 @@
    "t": "grundwert",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "60 % des Grundwerts sind 408 km. Berechne den Grundwert."
@@ -4054,6 +4081,7 @@
    "t": "grundwert",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "40 % des Grundwerts sind 88 kg. Berechne den Grundwert."
@@ -4070,6 +4098,7 @@
    "t": "grundwert",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "5 % des Grundwerts sind 20 kg. Berechne den Grundwert."
@@ -4086,6 +4115,7 @@
    "t": "grundwert",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "16 % des Grundwerts sind 81,6 €. Berechne den Grundwert."
@@ -4102,6 +4132,7 @@
    "t": "grundwert",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "16 % des Grundwerts sind 54,4 €. Berechne den Grundwert."
@@ -4118,6 +4149,7 @@
    "t": "grundwert",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "12 % des Grundwerts sind 31,2 l. Berechne den Grundwert."
@@ -4134,6 +4166,7 @@
    "t": "grundwert",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "4 % des Grundwerts sind 7,4 kg. Berechne den Grundwert."
@@ -4150,6 +4183,7 @@
    "t": "grundwert",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "24 % des Grundwerts sind 51,6 €. Berechne den Grundwert."
@@ -4526,6 +4560,7 @@
    "t": "rabatt_aufschlag",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Jacke kostet 165 €. Es gibt 5 % Rabatt. Was kostet die Jacke jetzt?"
@@ -4558,6 +4593,7 @@
    "t": "rabatt_aufschlag",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rucksack kostete 45 €. Der Preis steigt um 20 %. Wie viel kostet der Rucksack jetzt?"
@@ -4574,6 +4610,7 @@
    "t": "rabatt_aufschlag",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Jacke kostet 120 €. Es gibt 5 % Rabatt. Was kostet die Jacke jetzt?"
@@ -4590,6 +4627,7 @@
    "t": "rabatt_aufschlag",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Paar Schuhe kostete 50 €. Der Preis steigt um 20 %. Wie viel kostet das Paar Schuhe jetzt?"
@@ -4606,6 +4644,7 @@
    "t": "rabatt_aufschlag",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrrad kostete 460 €. Der Preis steigt um 20 %. Wie viel kostet das Fahrrad jetzt?"
@@ -4622,6 +4661,7 @@
    "t": "rabatt_aufschlag",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Paar Schuhe kostete 100 €. Der Preis steigt um 20 %. Wie viel kostet das Paar Schuhe jetzt?"
@@ -4654,6 +4694,7 @@
    "t": "rabatt_aufschlag",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Spielkonsole kostet 455 €. Es gibt 40 % Rabatt. Was kostet die Spielkonsole jetzt?"
@@ -5044,6 +5085,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja: 40/100 · 25 = 25/100 · 40 = 10.",
@@ -5063,6 +5105,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, die Aussage ist falsch.",
@@ -5082,6 +5125,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, die Aussage stimmt.",
@@ -5101,6 +5145,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Nein, man spart 20 € und zahlt 180 €.",
@@ -5120,6 +5165,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, weil 50 % mehr ist als 20 %.",
@@ -5139,6 +5185,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, die Aussage stimmt.",
@@ -5158,6 +5205,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Nein, man spart 8 € und zahlt 72 €.",
@@ -5177,6 +5225,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Ja, 25 % Rabatt heißt 25 € weniger.",
@@ -5196,6 +5245,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, Beispiel 100 €: → 90 € → 99 €.",
@@ -5215,6 +5265,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, weil 40 % mehr ist als 25 %.",

@@ -1147,6 +1147,7 @@
    "t": "pruefen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: 2x + 2y = −10   II: 2x − 6y = 38. Welches Zahlenpaar ist die Lösung?"
@@ -1167,6 +1168,7 @@
    "t": "pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: −2x + 3y = −3   II: x − 2y = 2. Welches Zahlenpaar ist die Lösung?"
@@ -1187,6 +1189,7 @@
    "t": "pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: −4x + 5y = −9   II: −x + 2y = −6. Welches Zahlenpaar ist die Lösung?"
@@ -1207,6 +1210,7 @@
    "t": "pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: x − 4y = −16   II: −4x − 2y = −26. Welches Zahlenpaar ist die Lösung?"
@@ -1246,6 +1250,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: −4x + 6y = 4   II: 5x + 4y = 41. Welches Zahlenpaar ist die Lösung?"
@@ -1266,6 +1271,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: 5x − 4y = 0   II: x + 6y = 34. Welches Zahlenpaar ist die Lösung?"
@@ -1286,6 +1292,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: −2x − 4y = −4   II: −5x − 3y = 18. Welches Zahlenpaar ist die Lösung?"
@@ -1306,6 +1313,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: x − 3y = 0   II: 6x − 6y = 12. Welches Zahlenpaar ist die Lösung?"
@@ -1326,6 +1334,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: −x − 2y = −4   II: 4x − 5y = −10. Welches Zahlenpaar ist die Lösung?"
@@ -1346,6 +1355,7 @@
    "t": "pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: I: 3x + 4y = 22   II: −3x − 5y = −26. Welches Zahlenpaar ist die Lösung?"
@@ -2395,6 +2405,7 @@
    "t": "grafisch",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: x + 2y = 4   II: y = −x + 4 am Schnittpunkt ab.",
@@ -2443,6 +2454,7 @@
    "t": "grafisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: −2x + y = −2   II: −3x + y = −2 am Schnittpunkt ab.",
@@ -2491,6 +2503,7 @@
    "t": "grafisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: x + 2y = 2   II: y = 3x − 6 am Schnittpunkt ab.",
@@ -2539,6 +2552,7 @@
    "t": "grafisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: x + y = 6   II: y = 2x − 6 am Schnittpunkt ab.",
@@ -2610,6 +2624,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: y = 3x + 4   II: y = −2x − 1 am Schnittpunkt ab.",
@@ -2658,6 +2673,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: y = 2x + 2   II: −3x + y = 4 am Schnittpunkt ab.",
@@ -2706,6 +2722,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: y = −x   II: −2x + y = 0 am Schnittpunkt ab.",
@@ -2754,6 +2771,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: −2x + y = 4   II: 2x + y = −8 am Schnittpunkt ab.",
@@ -2802,6 +2820,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: −x + y = −4   II: x + 2y = 4 am Schnittpunkt ab.",
@@ -2850,6 +2869,7 @@
    "t": "grafisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies die Lösung des Gleichungssystems I: y = −x + 4   II: −x + y = 6 am Schnittpunkt ab.",
@@ -3562,6 +3582,7 @@
    "t": "einsetzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Einsetzungsverfahren: I: y = x + 8   II: x + 4y = 67. Gib die Lösung an.",
@@ -3585,6 +3606,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Einsetzungsverfahren: I: y = 5x + 3   II: 6x + y = 69. Gib die Lösung an.",
@@ -3608,6 +3630,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Einsetzungsverfahren: I: y = 5x − 3   II: −2x + y = 0. Gib die Lösung an.",
@@ -3631,6 +3654,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Einsetzungsverfahren: I: y = 5x − 7   II: −x + 3y = −21. Gib die Lösung an.",
@@ -3685,6 +3709,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Einsetzungsverfahren: I: y = x + 3   II: 4x + y = 33. Gib die Lösung an.",
@@ -3708,6 +3733,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Einsetzungsverfahren: I: y = −x − 3   II: 6x − 4y = −48. Gib die Lösung an.",
@@ -3746,6 +3772,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Einsetzungsverfahren: I: y = −4x + 3   II: 5x − 3y = 76. Gib die Lösung an.",
@@ -3769,6 +3796,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Einsetzungsverfahren: I: y = −2x − 8   II: 4x + y = 0. Gib die Lösung an.",
@@ -4582,6 +4610,7 @@
    "t": "gleichsetzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = 5x − 1   II: y = x + 7. Gib x an."
@@ -4597,6 +4626,7 @@
    "t": "gleichsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = 3x + 2   II: y = x + 16. Gib die Lösung an.",
@@ -4620,6 +4650,7 @@
    "t": "gleichsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = −3x + 5   II: y = −x − 3. Gib die Lösung an.",
@@ -4643,6 +4674,7 @@
    "t": "gleichsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = −5x + 4   II: y = x − 8. Gib y an."
@@ -4674,6 +4706,7 @@
    "t": "gleichsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = −3x − 9   II: y = −x − 11. Gib die Lösung an.",
@@ -4697,6 +4730,7 @@
    "t": "gleichsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = −x + 1   II: y = −4x + 22. Gib die Lösung an.",
@@ -4720,6 +4754,7 @@
    "t": "gleichsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = −4x − 3   II: y = −x + 15. Gib die Lösung an.",
@@ -4743,6 +4778,7 @@
    "t": "gleichsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = −4x + 3   II: y = −5x + 9. Gib y an."
@@ -4758,6 +4794,7 @@
    "t": "gleichsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = 2x + 7   II: y = 5x − 5. Gib die Lösung an.",
@@ -4781,6 +4818,7 @@
    "t": "gleichsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Gleichsetzungsverfahren: I: y = 5x + 5   II: y = −3x + 5. Gib die Lösung an.",
@@ -5580,6 +5618,7 @@
    "t": "addition",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: −2x + 6y = −40   II: 5x − 3y = 28. Gib x an."
@@ -5595,6 +5634,7 @@
    "t": "addition",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: −x + 6y = 33   II: −4x − 3y = −3. Gib die Lösung an.",
@@ -5618,6 +5658,7 @@
    "t": "addition",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: x + 4y = 22   II: 4x − 2y = −38. Gib die Lösung an.",
@@ -5641,6 +5682,7 @@
    "t": "addition",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: 3x − 6y = −33   II: −3x − 3y = −30. Gib y an."
@@ -5672,6 +5714,7 @@
    "t": "addition",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: 4x + 2y = 2   II: −4x + y = 7. Gib x an."
@@ -5687,6 +5730,7 @@
    "t": "addition",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: −x + 4y = −11   II: 2x + 2y = −8. Gib die Lösung an.",
@@ -5710,6 +5754,7 @@
    "t": "addition",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: x − 6y = −34   II: 6x + 2y = −14. Gib x an."
@@ -5725,6 +5770,7 @@
    "t": "addition",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: 6x + 3y = 27   II: −3x + y = 4. Gib die Lösung an.",
@@ -5748,6 +5794,7 @@
    "t": "addition",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: −4x − 6y = 4   II: x − 3y = −1. Gib die Lösung an.",
@@ -5771,6 +5818,7 @@
    "t": "addition",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse mit dem Additionsverfahren: I: x + 6y = 26   II: −2x + 3y = 8. Gib die Lösung an.",
@@ -6628,6 +6676,7 @@
    "t": "verfahren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: x = 2y − 1   II: x = 3y am geschicktesten?"
@@ -6647,6 +6696,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: −2x + y = −6   II: y = −x am geschicktesten?"
@@ -6666,6 +6716,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: −2x + 14y = 34   II: −6x − 7y = −45 am geschicktesten?"
@@ -6685,6 +6736,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: y = 4x − 10   II: 4x − y = 10 am geschicktesten?"
@@ -6720,6 +6772,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: −3x − 5y = −5   II: y = x − 7 am geschicktesten?"
@@ -6739,6 +6792,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: −3x − y = −1   II: y = 4x + 8 am geschicktesten?"
@@ -6758,6 +6812,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: 4x + 2y = 14   II: −3x − 2y = −8 am geschicktesten?"
@@ -6777,6 +6832,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: x = −5y + 14   II: x = y − 4 am geschicktesten?"
@@ -6796,6 +6852,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: y = −x − 1   II: 2x + 3y = 0 am geschicktesten?"
@@ -6815,6 +6872,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Verfahren ist für I: 2x + 5y = 31   II: y = −4x − 1 am geschicktesten?"
@@ -7599,6 +7657,7 @@
    "t": "loesbarkeit",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat I: 2x + 3y = −3   II: 4x + 6y = −6?"
@@ -7618,6 +7677,7 @@
    "t": "loesbarkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat I: 6x + y = −11   II: −4x − y = −9?"
@@ -7637,6 +7697,7 @@
    "t": "loesbarkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat I: 6x + 3y = 8   II: −6x − 3y = −11?"
@@ -7656,6 +7717,7 @@
    "t": "loesbarkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat I: −5x − 3y = −1   II: 15x + 9y = 5?"
@@ -7694,6 +7756,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat I: x − 4y = 12   II: −2x + 8y = −24?"
@@ -7713,6 +7776,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Das Bild zeigt die Geraden zu den Gleichungen I und II. Wie viele Lösungen hat das System?",
@@ -7757,6 +7821,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Das Bild zeigt die Geraden zu den Gleichungen I und II. Wie viele Lösungen hat das System?",
@@ -7801,6 +7866,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat I: −x + 3y = −5   II: 3x − 9y = 17?"
@@ -7820,6 +7886,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat I: 2x − 2y = −1   II: 4x − 4y = 3?"
@@ -7839,6 +7906,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat I: −4x − 3y = 0   II: 13x + 9y = 1?"
@@ -8535,6 +8603,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einer Spardose sind 22 Münzen, nur 2-€- und 50-Cent-Stücke, zusammen 18,50 €. Wie viele 2-€-Stücke sind es?"
@@ -8550,6 +8619,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einer Spardose sind 23 Münzen, nur 2-€- und 50-Cent-Stücke, zusammen 19 €. Wie viele 2-€-Stücke sind es?"
@@ -8565,6 +8635,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Eintrittskarte kostet für Erwachsene 15 €, für Kinder 8 €. Eine Gruppe aus 52 Personen zahlt 563 €. Wie viele Kinder sind dabei?"
@@ -8580,6 +8651,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Eintrittskarte kostet für Erwachsene 15 €, für Kinder 8 €. Eine Gruppe aus 23 Personen zahlt 324 €. Wie viele Kinder sind dabei?"
@@ -8595,6 +8667,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Auf einem Hof leben Hühner und Kaninchen, zusammen 37 Tiere mit 100 Beinen. Wie viele Hühner sind es?"
@@ -8610,6 +8683,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Auf einem Hof leben Hühner und Kaninchen, zusammen 21 Tiere mit 50 Beinen. Wie viele Hühner sind es?"
@@ -8625,6 +8699,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Auf einem Hof leben Hühner und Kaninchen, zusammen 27 Tiere mit 88 Beinen. Wie viele Kaninchen sind es?"
@@ -8640,6 +8715,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Eintrittskarte kostet für Erwachsene 8 €, für Kinder 4,50 €. Eine Gruppe aus 41 Personen zahlt 216 €. Wie viele Kinder sind dabei?"
@@ -8655,6 +8731,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einer Spardose sind 32 Münzen, nur 2-€- und 1-€-Stücke, zusammen 44 €. Wie viele 2-€-Stücke sind es?"
@@ -9764,6 +9841,7 @@
    "t": "loesung_parameter",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = x + 1 und y = k · x + 4 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = −2."
@@ -9779,6 +9857,7 @@
    "t": "loesung_parameter",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = 3x − 4 und y = k · x + 3 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 2."
@@ -9794,6 +9873,7 @@
    "t": "loesung_parameter",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = x + 2 und y = k · x + 3 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 2."
@@ -9809,6 +9889,7 @@
    "t": "loesung_parameter",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = 2x + 2 und y = k · x + 3 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 3."
@@ -9824,6 +9905,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches k hat die Gleichung (k − 5) · x = 12 keine Lösung?"
@@ -9844,6 +9926,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches k hat die Gleichung (k − 5) · x = 8 keine Lösung?"
@@ -9864,6 +9947,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches k hat die Gleichung (k + 5) · x = 12 keine Lösung?"
@@ -9884,6 +9968,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = −2x − 3 und y = k · x + 2 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 3."
@@ -9899,6 +9984,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches k hat die Gleichung (k + 1) · x = 3 keine Lösung?"
@@ -9919,6 +10005,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = −2x + 1 und y = k · x + 2 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 2."

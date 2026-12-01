@@ -2660,6 +2660,7 @@
    "t": "pfad_mult",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 2 schwarze und 3 grüne Kugeln. Zweimal mit Zurücklegen: Wie groß ist P(zuerst schwarz, dann grün)?",
@@ -2683,6 +2684,7 @@
    "t": "pfad_mult",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 4 weiße und 8 blaue Kugeln. Zweimal mit Zurücklegen: Wie groß ist P(zuerst weiß, dann blau)?",
@@ -2706,6 +2708,7 @@
    "t": "pfad_mult",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 5 rote und 8 gelbe Kugeln. Zweimal mit Zurücklegen: Wie groß ist P(zuerst rot, dann gelb)?",
@@ -2729,6 +2732,7 @@
    "t": "pfad_mult",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 6 gelbe und 6 blaue Kugeln. Zweimal mit Zurücklegen: Wie groß ist P(zuerst gelb, dann blau)?",
@@ -2767,6 +2771,7 @@
    "t": "pfad_mult",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 5 gelbe und 8 grüne Kugeln. Zweimal mit Zurücklegen: Wie groß ist P(zuerst gelb, dann grün)?",
@@ -2790,6 +2795,7 @@
    "t": "pfad_mult",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 5 grüne und 7 weiße Kugeln. Zweimal mit Zurücklegen: Wie groß ist P(zuerst grün, dann weiß)?",
@@ -2828,6 +2834,7 @@
    "t": "pfad_mult",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 5 schwarze und 5 gelbe Kugeln. Zweimal mit Zurücklegen: Wie groß ist P(zuerst schwarz, dann gelb)?",
@@ -2851,6 +2858,7 @@
    "t": "pfad_mult",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 4 gelbe und 7 schwarze Kugeln. Zweimal mit Zurücklegen: Wie groß ist P(zuerst gelb, dann schwarz)?",
@@ -3604,6 +3612,7 @@
    "t": "pfad_add",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 3 rote und 5 schwarze Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3627,6 +3636,7 @@
    "t": "pfad_add",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 8 schwarze und 2 weiße Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3650,6 +3660,7 @@
    "t": "pfad_add",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 7 grüne und 4 rote Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3673,6 +3684,7 @@
    "t": "pfad_add",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 6 schwarze und 6 rote Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3696,6 +3708,7 @@
    "t": "pfad_add",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 2 blaue und 6 grüne Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3719,6 +3732,7 @@
    "t": "pfad_add",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 4 gelbe und 3 schwarze Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3742,6 +3756,7 @@
    "t": "pfad_add",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 6 gelbe und 7 grüne Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3765,6 +3780,7 @@
    "t": "pfad_add",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 5 rote und 4 weiße Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3788,6 +3804,7 @@
    "t": "pfad_add",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 4 blaue und 2 weiße Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -3811,6 +3828,7 @@
    "t": "pfad_add",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 6 blaue und 8 gelbe Kugeln. Es wird zweimal mit Zurücklegen gezogen. Wie groß ist P(zweimal dieselbe Farbe)?",
@@ -4781,6 +4799,7 @@
    "t": "ohne_zuruecklegen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 6 schwarze und 7 grüne Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -4837,6 +4856,7 @@
    "t": "ohne_zuruecklegen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 8 grüne und 4 weiße Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -4893,6 +4913,7 @@
    "t": "ohne_zuruecklegen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 6 gelbe und 7 blaue Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -4949,6 +4970,7 @@
    "t": "ohne_zuruecklegen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 3 schwarze und 8 weiße Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -5005,6 +5027,7 @@
    "t": "ohne_zuruecklegen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 6 weiße und 3 gelbe Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -5061,6 +5084,7 @@
    "t": "ohne_zuruecklegen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 8 grüne und 6 blaue Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -5117,6 +5141,7 @@
    "t": "ohne_zuruecklegen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 5 gelbe und 3 grüne Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -5173,6 +5198,7 @@
    "t": "ohne_zuruecklegen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 5 gelbe und 7 grüne Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -5229,6 +5255,7 @@
    "t": "ohne_zuruecklegen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 8 gelbe und 7 weiße Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -5285,6 +5312,7 @@
    "t": "ohne_zuruecklegen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "In einer Urne liegen 3 gelbe und 8 rote Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Ergänze im Kopf die Äste der zweiten Stufe und berechne P(zwei verschiedene Farben).",
@@ -5940,6 +5968,7 @@
    "t": "gegenereignis",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Elfmeter wird mit der Wahrscheinlichkeit 0,1 gehalten. 4 Elfmeter werden geschossen (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens einen gehaltenen Elfmeter?"
@@ -5955,6 +5984,7 @@
    "t": "gegenereignis",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Elfmeter wird mit der Wahrscheinlichkeit 0,3 gehalten. 4 Elfmeter werden geschossen (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens einen gehaltenen Elfmeter?"
@@ -5970,6 +6000,7 @@
    "t": "gegenereignis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Bauteil ist mit der Wahrscheinlichkeit 0,02 defekt. 4 Bauteile werden geprüft (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens ein defektes Bauteil?"
@@ -5985,6 +6016,7 @@
    "t": "gegenereignis",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Los ist mit der Wahrscheinlichkeit 0,1 ein Gewinn. 2 Lose werden gekauft (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens einen Gewinn?"
@@ -6000,6 +6032,7 @@
    "t": "gegenereignis",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Los ist mit der Wahrscheinlichkeit 0,3 ein Gewinn. 3 Lose werden gekauft (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens einen Gewinn?"
@@ -6015,6 +6048,7 @@
    "t": "gegenereignis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Bauteil ist mit der Wahrscheinlichkeit 0,01 defekt. 2 Bauteile werden geprüft (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens ein defektes Bauteil?"
@@ -6030,6 +6064,7 @@
    "t": "gegenereignis",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Elfmeter wird mit der Wahrscheinlichkeit 0,3 gehalten. 3 Elfmeter werden geschossen (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens einen gehaltenen Elfmeter?"
@@ -6045,6 +6080,7 @@
    "t": "gegenereignis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Bauteil ist mit der Wahrscheinlichkeit 0,01 defekt. 3 Bauteile werden geprüft (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens ein defektes Bauteil?"
@@ -6060,6 +6096,7 @@
    "t": "gegenereignis",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Los ist mit der Wahrscheinlichkeit 0,3 ein Gewinn. 2 Lose werden gekauft (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens einen Gewinn?"
@@ -6075,6 +6112,7 @@
    "t": "gegenereignis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Bauteil ist mit der Wahrscheinlichkeit 0,05 defekt. 2 Bauteile werden geprüft (unabhängig). Wie groß ist die Wahrscheinlichkeit für mindestens ein defektes Bauteil?"
@@ -7049,6 +7087,7 @@
    "t": "baum_ergaenzen",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,2 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,16. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7086,6 +7125,7 @@
    "t": "baum_ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,6 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,36. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7123,6 +7163,7 @@
    "t": "baum_ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,8 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,08. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7160,6 +7201,7 @@
    "t": "baum_ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,5 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,35. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7197,6 +7239,7 @@
    "t": "baum_ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,4 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,12. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7234,6 +7277,7 @@
    "t": "baum_ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,8 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,56. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7271,6 +7315,7 @@
    "t": "baum_ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,6 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,3. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7308,6 +7353,7 @@
    "t": "baum_ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,6 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,24. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7345,6 +7391,7 @@
    "t": "baum_ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,8 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,72. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -7382,6 +7429,7 @@
    "t": "baum_ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einem zweistufigen Baumdiagramm ist P(A) = 0,2 und die Wahrscheinlichkeit des Pfades „A, dann B“ = 0,06. Welche Wahrscheinlichkeit steht am Ast von A nach B?",
@@ -8089,6 +8137,7 @@
    "t": "simulation",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 500-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8119,6 +8168,7 @@
    "t": "simulation",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 400-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8149,6 +8199,7 @@
    "t": "simulation",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 500-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8179,6 +8230,7 @@
    "t": "simulation",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 1 000-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8209,6 +8261,7 @@
    "t": "simulation",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 500-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8239,6 +8292,7 @@
    "t": "simulation",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 250-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8269,6 +8323,7 @@
    "t": "simulation",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 200-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8299,6 +8354,7 @@
    "t": "simulation",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 250-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8329,6 +8385,7 @@
    "t": "simulation",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 400-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -8359,6 +8416,7 @@
    "t": "simulation",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Simulation wurde 200-mal durchgeführt; das Diagramm zeigt die Ergebnisse. Berechne die relative Häufigkeit von „Treffer“.",
@@ -9777,6 +9835,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einer Urne liegen 5 blaue und 8 weiße Kugeln; es wird zweimal mit Zurücklegen gezogen. Jemand rechnet P(blau, blau) = 5/13 + 5/13. Was stimmt?"
@@ -9797,6 +9856,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "6 blaue und 7 schwarze Kugeln, zwei Kugeln ohne Zurücklegen. Jemand rechnet P(blau, blau) = 6/13 · 6/13. Was stimmt?"
@@ -9817,6 +9877,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "5 schwarze und 6 weiße Kugeln, zwei Kugeln ohne Zurücklegen. Jemand rechnet P(schwarz, schwarz) = 5/11 · 5/11. Was stimmt?"
@@ -9837,6 +9898,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einer Urne liegen 7 rote und 2 weiße Kugeln; es wird zweimal mit Zurücklegen gezogen. Jemand rechnet P(rot, rot) = 7/9 + 7/9. Was stimmt?"
@@ -9857,6 +9919,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "2 blaue und 4 rote Kugeln, zwei Kugeln ohne Zurücklegen. Jemand rechnet P(blau, blau) = 2/6 · 2/6. Was stimmt?"
@@ -9877,6 +9940,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einer Urne liegen 6 gelbe und 7 schwarze Kugeln; es wird zweimal mit Zurücklegen gezogen. Jemand rechnet P(gelb, gelb) = 6/13 + 6/13. Was stimmt?"
@@ -9957,6 +10021,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "2 blaue und 4 weiße Kugeln, zwei Kugeln ohne Zurücklegen. Jemand rechnet P(blau, blau) = 2/6 · 2/6. Was stimmt?"
@@ -10515,6 +10580,7 @@
    "t": "unabhaengig",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A und B sind unabhängig, P(A) = 0,2 und P(B) = 0,7. Wie groß ist P(A | B)?"
@@ -10530,6 +10596,7 @@
    "t": "unabhaengig",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Vierfeldertafel zeigt 400 Mitglieder eines Sportvereins. Sind die Merkmale „Fußball“ und „unter 18“ unabhängig?",
@@ -10578,6 +10645,7 @@
    "t": "unabhaengig",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Vierfeldertafel zeigt 200 Mitglieder eines Sportvereins. Sind die Merkmale „Fußball“ und „unter 18“ unabhängig?",
@@ -10626,6 +10694,7 @@
    "t": "unabhaengig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A und B sind unabhängig, P(A) = 0,3 und P(B) = 0,7. Wie groß ist P(A | B)?"
@@ -10641,6 +10710,7 @@
    "t": "unabhaengig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A und B sind unabhängig, P(A) = 0,4 und P(B) = 0,3. Wie groß ist P(A | B)?"
@@ -10656,6 +10726,7 @@
    "t": "unabhaengig",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Vierfeldertafel zeigt 100 Mitglieder eines Sportvereins. Sind die Merkmale „Fußball“ und „unter 18“ unabhängig?",
@@ -10704,6 +10775,7 @@
    "t": "unabhaengig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A und B sind unabhängig, P(A) = 0,7 und P(B) = 0,3. Wie groß ist P(A | B)?"
@@ -10719,6 +10791,7 @@
    "t": "unabhaengig",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Vierfeldertafel zeigt 100 Schülerinnen und Schüler. Sind die Merkmale „Brille“ und „Fahrrad“ unabhängig?",
@@ -10767,6 +10840,7 @@
    "t": "unabhaengig",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Vierfeldertafel zeigt 200 Mitglieder eines Sportvereins. Sind die Merkmale „Fußball“ und „unter 18“ unabhängig?",
@@ -10815,6 +10889,7 @@
    "t": "unabhaengig",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Vierfeldertafel zeigt 200 Mitglieder eines Sportvereins. Sind die Merkmale „Fußball“ und „unter 18“ unabhängig?",

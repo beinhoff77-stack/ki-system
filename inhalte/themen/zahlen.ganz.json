@@ -1697,6 +1697,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Taucher ist auf −3 m. Wie viele Meter muss er nach oben, bis er an der Wasseroberfläche (0 m) ist?"
@@ -1713,6 +1714,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Taucher ist auf −10 m. Wie viele Meter muss er nach oben, bis er an der Wasseroberfläche (0 m) ist?"
@@ -1745,6 +1747,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Was bedeutet die Temperatur −17 °C?"
@@ -1783,6 +1786,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Was bedeutet die Temperatur −19 °C?"
@@ -1802,6 +1806,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Was bedeutet die Temperatur −24 °C?"
@@ -1821,6 +1826,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Was bedeutet die Temperatur −9 °C?"
@@ -1840,6 +1846,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Was bedeutet die Temperatur −28 °C?"
@@ -1859,6 +1866,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Taucher ist auf −12 m. Wie viele Meter muss er nach oben, bis er an der Wasseroberfläche (0 m) ist?"
@@ -2607,6 +2615,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl 10 liegt.",
@@ -2630,6 +2639,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl −8 liegt.",
@@ -2653,6 +2663,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl 30 liegt.",
@@ -2691,6 +2702,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl −10 liegt.",
@@ -2714,6 +2726,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl −2 liegt.",
@@ -2737,6 +2750,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl 40 liegt.",
@@ -2760,6 +2774,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl −2 liegt.",
@@ -2783,6 +2798,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl −10 liegt.",
@@ -2806,6 +2822,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der die Zahl 20 liegt.",
@@ -3450,6 +3467,7 @@
    "t": "ordnen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am größten?"
@@ -3469,6 +3487,7 @@
    "t": "ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am kleinsten?"
@@ -3488,6 +3507,7 @@
    "t": "ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am kleinsten?"
@@ -3507,6 +3527,7 @@
    "t": "ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am größten?"
@@ -3526,6 +3547,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am größten?"
@@ -3545,6 +3567,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am kleinsten?"
@@ -3564,6 +3587,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am größten?"
@@ -3583,6 +3607,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am größten?"
@@ -3602,6 +3627,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am kleinsten?"
@@ -3621,6 +3647,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Alle drei Zahlen sind negativ. Welche ist am größten?"
@@ -4189,6 +4216,7 @@
    "t": "ordnen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne |−10| + |−9|."
@@ -4223,6 +4251,7 @@
    "t": "ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne |−12| + |−17|."
@@ -4238,6 +4267,7 @@
    "t": "ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was ist die Gegenzahl von 28?"
@@ -4276,6 +4306,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne |−22| + |−22|."
@@ -4291,6 +4322,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was ist die Gegenzahl von −29?"
@@ -4310,6 +4342,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was ist die Gegenzahl von 0?"
@@ -4329,6 +4362,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne |10| + |−2|."
@@ -4344,6 +4378,7 @@
    "t": "ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne |25| + |−11|."
@@ -5023,6 +5058,7 @@
    "t": "addieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 19 + (−24)."
@@ -5038,6 +5074,7 @@
    "t": "addieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−31) + 40."
@@ -5072,6 +5109,7 @@
    "t": "addieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 26 + (−53)."
@@ -5087,6 +5125,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−59) + (−49)."
@@ -5102,6 +5141,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−48) + (−40)."
@@ -5136,6 +5176,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−40) + (−38)."
@@ -5151,6 +5192,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−16) + 20."
@@ -5166,6 +5208,7 @@
    "t": "addieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 15 + (−7)."
@@ -5757,6 +5800,7 @@
    "t": "subtrahieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der Abstand zwischen −7 und 25 auf der Zahlengeraden?"
@@ -5772,6 +5816,7 @@
    "t": "subtrahieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−29) − 33."
@@ -5787,6 +5832,7 @@
    "t": "subtrahieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 51 − (−22)."
@@ -5802,6 +5848,7 @@
    "t": "subtrahieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 6 − (−40)."
@@ -5817,6 +5864,7 @@
    "t": "subtrahieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der Abstand zwischen −11 und −2 auf der Zahlengeraden?"
@@ -5832,6 +5880,7 @@
    "t": "subtrahieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der Abstand zwischen −20 und −8 auf der Zahlengeraden?"
@@ -5847,6 +5896,7 @@
    "t": "subtrahieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−43) − 40."
@@ -5862,6 +5912,7 @@
    "t": "subtrahieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 25 − 50."
@@ -5877,6 +5928,7 @@
    "t": "subtrahieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−9) − (−10)."
@@ -5892,6 +5944,7 @@
    "t": "subtrahieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−44) − 34."
@@ -6494,6 +6547,7 @@
    "t": "verbinden",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 23 − 25 − 17 − 2."
@@ -6509,6 +6563,7 @@
    "t": "verbinden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 5 + 1 − 24 − 10."
@@ -6524,6 +6579,7 @@
    "t": "verbinden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 12 − 53 + 53 − 25."
@@ -6539,6 +6595,7 @@
    "t": "verbinden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 7 − 23 + 4 + 8."
@@ -6554,6 +6611,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: (−26) + 11 + 26 − 23."
@@ -6569,6 +6627,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 22 + 19 − 7 − 12."
@@ -6584,6 +6643,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 5 − 15 − 24 − 10."
@@ -6599,6 +6659,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 6 − 19 − 18 + 23."
@@ -6614,6 +6675,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne −5 − 9 − 3 + 2."
@@ -6629,6 +6691,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 32 − 57 + 57 − 17."
@@ -7206,6 +7269,7 @@
    "t": "verbinden",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Der Kontostand ist −50 €. Dann werden 5 € eingezahlt und 10 € abgehoben. Wie ist der Kontostand jetzt?"
@@ -7238,6 +7302,7 @@
    "t": "verbinden",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Der Kontostand ist −30 €. Dann werden 55 € eingezahlt und 50 € abgehoben. Wie ist der Kontostand jetzt?"
@@ -7270,6 +7335,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach einer Abhebung von 65 € steht das Konto auf −10 €. Wie hoch war der Kontostand vorher?"
@@ -7286,6 +7352,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Der Kontostand ist −70 €. Dann werden 35 € eingezahlt und 45 € abgehoben. Wie ist der Kontostand jetzt?"
@@ -7302,6 +7369,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Der Kontostand ist −20 €. Dann werden 25 € eingezahlt und 5 € abgehoben. Wie ist der Kontostand jetzt?"
@@ -7318,6 +7386,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach einer Einzahlung von 45 € steht das Konto immer noch auf −50 €. Wie hoch war der Kontostand vorher?"
@@ -7334,6 +7403,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach einer Einzahlung von 20 € steht das Konto immer noch auf −35 €. Wie hoch war der Kontostand vorher?"
@@ -7350,6 +7420,7 @@
    "t": "verbinden",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach einer Abhebung von 100 € steht das Konto auf −55 €. Wie hoch war der Kontostand vorher?"
@@ -7848,6 +7919,7 @@
    "t": "schriftlich",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Nur ein Ergebnis kann zu 6 415 736 − 523 113 gehören. Entscheide mit einem Überschlag."
@@ -7883,6 +7955,7 @@
    "t": "schriftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Nur ein Ergebnis kann zu 8 409 852 − 3 168 733 gehören. Entscheide mit einem Überschlag."
@@ -7903,6 +7976,7 @@
    "t": "schriftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Nur ein Ergebnis kann zu 5 886 329 − 3 901 169 gehören. Entscheide mit einem Überschlag."
@@ -8574,6 +8648,7 @@
    "t": "gleichungen",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Umkehraufgabe löst die Gleichung x − 32 = −33?"
@@ -8593,6 +8668,7 @@
    "t": "gleichungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung 33 − x = −30. Wie groß ist x?"
@@ -8608,6 +8684,7 @@
    "t": "gleichungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung x − (−22) = −45. Wie groß ist x?"
@@ -8623,6 +8700,7 @@
    "t": "gleichungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung 28 + x = −55. Wie groß ist x?"
@@ -8638,6 +8716,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Umkehraufgabe löst die Gleichung x + 4 = −7?"
@@ -8657,6 +8736,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Umkehraufgabe löst die Gleichung x + 19 = −9?"
@@ -8676,6 +8756,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung x − 57 = −47. Wie groß ist x?"
@@ -8691,6 +8772,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung x − (−34) = −5. Wie groß ist x?"
@@ -8706,6 +8788,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung 46 + x = 29. Wie groß ist x?"
@@ -8721,6 +8804,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Umkehraufgabe löst die Gleichung x − 3 = −25?"

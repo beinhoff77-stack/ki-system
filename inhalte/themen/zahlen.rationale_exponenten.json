@@ -905,6 +905,7 @@
    "t": "nte_wurzel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ⁶√0,004096."
@@ -935,6 +936,7 @@
    "t": "nte_wurzel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ⁴√0,0625."
@@ -950,6 +952,7 @@
    "t": "nte_wurzel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ⁴√0,0256."
@@ -965,6 +968,7 @@
    "t": "nte_wurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √(4⁴)."
@@ -980,6 +984,7 @@
    "t": "nte_wurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ⁵√0,00001."
@@ -995,6 +1000,7 @@
    "t": "nte_wurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √(6⁴)."
@@ -1010,6 +1016,7 @@
    "t": "nte_wurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ⁵√0,00243."
@@ -1684,6 +1691,7 @@
    "t": "potenz_wert",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "81^(3/4): Weg A: erst ⁴√81 = 3, dann 3³ = 27. Weg B: erst 81³ = 531 441, dann ⁴√531 441 = 27. Was stimmt?"
@@ -1704,6 +1712,7 @@
    "t": "potenz_wert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "16^(3/2): Weg A: erst √16 = 4, dann 4³ = 64. Weg B: erst 16³ = 4 096, dann √4 096 = 64. Was stimmt?"
@@ -1724,6 +1733,7 @@
    "t": "potenz_wert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 81^(5/2)."
@@ -1739,6 +1749,7 @@
    "t": "potenz_wert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 9^(5/2)."
@@ -1754,6 +1765,7 @@
    "t": "potenz_wert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 25^(5/2)."
@@ -1769,6 +1781,7 @@
    "t": "potenz_wert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "81^(5/4): Weg A: erst ⁴√81 = 3, dann 3⁵ = 243. Weg B: erst 81⁵ = 3 486 784 401, dann ⁴√3 486 784 401 = 243. Was stimmt?"
@@ -1789,6 +1802,7 @@
    "t": "potenz_wert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "25^(3/2): Weg A: erst √25 = 5, dann 5³ = 125. Weg B: erst 25³ = 15 625, dann √15 625 = 125. Was stimmt?"
@@ -1809,6 +1823,7 @@
    "t": "potenz_wert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 8^(2/3)."
@@ -1824,6 +1839,7 @@
    "t": "potenz_wert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 81^(3/2)."
@@ -1839,6 +1855,7 @@
    "t": "potenz_wert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 100^(5/2)."
@@ -2611,6 +2628,7 @@
    "t": "umwandeln",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ⁴√(x²) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2634,6 +2652,7 @@
    "t": "umwandeln",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ¹²√(x⁴) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2657,6 +2676,7 @@
    "t": "umwandeln",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ⁶√(x²) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2680,6 +2700,7 @@
    "t": "umwandeln",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ¹²√(x³) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2703,6 +2724,7 @@
    "t": "umwandeln",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ⁶√(x⁹) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2726,6 +2748,7 @@
    "t": "umwandeln",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ⁸√(x⁴) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2749,6 +2772,7 @@
    "t": "umwandeln",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ¹⁰√(x⁴) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2772,6 +2796,7 @@
    "t": "umwandeln",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ¹⁰√(x⁶) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2795,6 +2820,7 @@
    "t": "umwandeln",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ⁹√(x⁶) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -2818,6 +2844,7 @@
    "t": "umwandeln",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe ⁸√(x⁶) (x ≥ 0) als Potenz. Kürze den Exponenten.",
@@ -3578,6 +3605,7 @@
    "t": "zusammenfassen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zu einer Potenz zusammen (x > 0): (x^(1/3))^(2/5).",
@@ -3601,6 +3629,7 @@
    "t": "zusammenfassen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zu einer Potenz zusammen (x > 0): (x^(1/4))^(2/3).",
@@ -3624,6 +3653,7 @@
    "t": "zusammenfassen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 64^(1/2) : 64^(1/3)."
@@ -3639,6 +3669,7 @@
    "t": "zusammenfassen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 16^(1/2) : 16^(1/4)."
@@ -3654,6 +3685,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zu einer Potenz zusammen (x > 0): x^(2/5) : x^(3/4).",
@@ -3677,6 +3709,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 81^(3/4) : 81^(1/2)."
@@ -3692,6 +3725,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zu einer Potenz zusammen (x > 0): x^(5/2) : x^(2/3).",
@@ -3715,6 +3749,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zu einer Potenz zusammen (x > 0): x^(7/3) : x^(1/2).",
@@ -3738,6 +3773,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zu einer Potenz zusammen (x > 0): (x^(1/2))^(1/2).",
@@ -3761,6 +3797,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zu einer Potenz zusammen (x > 0): x^(4/3) : x^(5/4).",
@@ -4463,6 +4500,7 @@
    "t": "gleichung_exp",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(1/2) = 8 für x > 0."
@@ -4478,6 +4516,7 @@
    "t": "gleichung_exp",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(1/2) = 11 für x > 0."
@@ -4493,6 +4532,7 @@
    "t": "gleichung_exp",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(1/2) = 3 für x > 0."
@@ -4508,6 +4548,7 @@
    "t": "gleichung_exp",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(5/2) = 243 für x > 0."
@@ -4523,6 +4564,7 @@
    "t": "gleichung_exp",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(3/4) = 27 für x > 0."
@@ -4538,6 +4580,7 @@
    "t": "gleichung_exp",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(3/2) = 27 für x > 0."
@@ -4553,6 +4596,7 @@
    "t": "gleichung_exp",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(5/2) = 32 für x > 0."
@@ -4568,6 +4612,7 @@
    "t": "gleichung_exp",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(4/3) = 16 für x > 0."
@@ -4583,6 +4628,7 @@
    "t": "gleichung_exp",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(2/3) = 9 für x > 0."
@@ -4598,6 +4644,7 @@
    "t": "gleichung_exp",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x^(4/3) = 81 für x > 0."
@@ -5292,6 +5339,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−8)^(1/3) nach der Definition aus dem Unterricht erklärt?"
@@ -5332,6 +5380,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−64)^(1/3) nach der Definition aus dem Unterricht erklärt?"
@@ -5352,6 +5401,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−243)^(1/5) nach der Definition aus dem Unterricht erklärt?"
@@ -5391,6 +5441,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet 64^(1/2) = 32. Was stimmt?"
@@ -5411,6 +5462,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet 25^(1/2) = 12,5. Was stimmt?"
@@ -5471,6 +5523,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet 225^(1/2) = 112,5. Was stimmt?"

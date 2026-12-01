@@ -1717,6 +1717,7 @@
    "t": "hypotenuse",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten 11 cm und 13 cm. Berechne die Hypotenuse auf eine Nachkommastelle."
@@ -1734,6 +1735,7 @@
    "t": "hypotenuse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten a = 36 cm und b = 48 cm. Berechne die Hypotenuse c."
@@ -1750,6 +1752,7 @@
    "t": "hypotenuse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten a = 12 cm und b = 35 cm. Berechne die Hypotenuse c."
@@ -1766,6 +1769,7 @@
    "t": "hypotenuse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten 13 cm und 2 cm. Berechne die Hypotenuse auf eine Nachkommastelle."
@@ -1783,6 +1787,7 @@
    "t": "hypotenuse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten 7 cm und 9 cm. Berechne die Hypotenuse auf eine Nachkommastelle."
@@ -1800,6 +1805,7 @@
    "t": "hypotenuse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten a = 15 cm und b = 8 cm. Berechne die Hypotenuse c."
@@ -1816,6 +1822,7 @@
    "t": "hypotenuse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten a = 45 cm und b = 28 cm. Berechne die Hypotenuse c."
@@ -1832,6 +1839,7 @@
    "t": "hypotenuse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten a = 42 cm und b = 40 cm. Berechne die Hypotenuse c."
@@ -1848,6 +1856,7 @@
    "t": "hypotenuse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten 4 cm und 8 cm. Berechne die Hypotenuse auf eine Nachkommastelle."
@@ -1865,6 +1874,7 @@
    "t": "hypotenuse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Katheten a = 30 cm und b = 40 cm. Berechne die Hypotenuse c."
@@ -2524,6 +2534,7 @@
    "t": "kathete",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 41 cm und die Kathete b = 9 cm. Berechne die Kathete a."
@@ -2540,6 +2551,7 @@
    "t": "kathete",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 37 cm und die Kathete b = 35 cm. Berechne die Kathete a."
@@ -2556,6 +2568,7 @@
    "t": "kathete",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 60 cm und die Kathete b = 36 cm. Berechne die Kathete a."
@@ -2572,6 +2585,7 @@
    "t": "kathete",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 20 cm und die Kathete b = 16 cm. Berechne die Kathete a."
@@ -2588,6 +2602,7 @@
    "t": "kathete",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 50 cm und die Kathete b = 40 cm. Berechne die Kathete a."
@@ -2604,6 +2619,7 @@
    "t": "kathete",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 45 cm und die Kathete b = 36 cm. Berechne die Kathete a."
@@ -2620,6 +2636,7 @@
    "t": "kathete",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 35 cm und die Kathete b = 21 cm. Berechne die Kathete a."
@@ -2636,6 +2653,7 @@
    "t": "kathete",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 39 cm und die Kathete b = 36 cm. Berechne die Kathete a."
@@ -2652,6 +2670,7 @@
    "t": "kathete",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 25 cm und die Kathete b = 7 cm. Berechne die Kathete a."
@@ -2668,6 +2687,7 @@
    "t": "kathete",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein rechtwinkliges Dreieck hat die Hypotenuse c = 30 cm und die Kathete b = 18 cm. Berechne die Kathete a."
@@ -3342,6 +3362,7 @@
    "t": "umkehrung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 42 cm, 56 cm und 70 cm. Ist es rechtwinklig?"
@@ -3362,6 +3383,7 @@
    "t": "umkehrung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 27 cm, 45 cm und 36 cm. Ist es rechtwinklig?"
@@ -3382,6 +3404,7 @@
    "t": "umkehrung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 40 cm, 85 cm und 75 cm. Ist es rechtwinklig?"
@@ -3402,6 +3425,7 @@
    "t": "umkehrung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 39 cm, 80 cm und 89 cm. Ist es rechtwinklig?"
@@ -3422,6 +3446,7 @@
    "t": "umkehrung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 73 cm, 70 cm und 24 cm. Ist es rechtwinklig?"
@@ -3442,6 +3467,7 @@
    "t": "umkehrung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 29 cm, 21 cm und 20 cm. Ist es rechtwinklig?"
@@ -3462,6 +3488,7 @@
    "t": "umkehrung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 25 cm, 65 cm und 60 cm. Ist es rechtwinklig?"
@@ -3482,6 +3509,7 @@
    "t": "umkehrung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 5 cm, 12 cm und 14 cm. Ist es rechtwinklig?"
@@ -3502,6 +3530,7 @@
    "t": "umkehrung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 51 cm, 45 cm und 24 cm. Ist es rechtwinklig?"
@@ -3522,6 +3551,7 @@
    "t": "umkehrung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 24 cm, 25 cm und 10 cm. Ist es rechtwinklig?"
@@ -4473,6 +4503,7 @@
    "t": "koordinaten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(−3 | 1) und Q(−27 | 19) (Einheit 1 cm)."
@@ -4489,6 +4520,7 @@
    "t": "koordinaten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(−2 | −1) und Q(38 | −10) (Einheit 1 cm)."
@@ -4505,6 +4537,7 @@
    "t": "koordinaten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(2 | 2) und Q(10 | −4) (Einheit 1 cm)."
@@ -4521,6 +4554,7 @@
    "t": "koordinaten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(1 | 3) und Q(8 | 27) (Einheit 1 cm)."
@@ -4537,6 +4571,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(5 | −2) und Q(−4 | 10) (Einheit 1 cm)."
@@ -4553,6 +4588,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(2 | −4) und Q(38 | −19) (Einheit 1 cm)."
@@ -4569,6 +4605,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(−6 | 1) und Q(15 | 21) (Einheit 1 cm)."
@@ -4585,6 +4622,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(−2 | 6) und Q(−10 | −9) (Einheit 1 cm)."
@@ -4601,6 +4639,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(5 | −2) und Q(29 | −20) (Einheit 1 cm)."
@@ -4617,6 +4656,7 @@
    "t": "koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Abstand der Punkte P(6 | 0) und Q(21 | 20) (Einheit 1 cm)."
@@ -5198,6 +5238,7 @@
    "t": "raum",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 2 cm, 8 cm und 16 cm. Wie lang ist die Raumdiagonale?"
@@ -5214,6 +5255,7 @@
    "t": "raum",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 4 cm, 4 cm und 7 cm. Wie lang ist die Raumdiagonale?"
@@ -5230,6 +5272,7 @@
    "t": "raum",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 6 cm, 6 cm und 17 cm. Wie lang ist die Raumdiagonale?"
@@ -5246,6 +5289,7 @@
    "t": "raum",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 11 cm, 12 cm und 24 cm. Wie lang ist die Raumdiagonale?"
@@ -5262,6 +5306,7 @@
    "t": "raum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 2 cm, 4 cm und 4 cm. Wie lang ist die Raumdiagonale?"
@@ -5278,6 +5323,7 @@
    "t": "raum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 3 cm, 4 cm und 12 cm. Wie lang ist die Raumdiagonale?"
@@ -5294,6 +5340,7 @@
    "t": "raum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 1 cm, 12 cm und 12 cm. Wie lang ist die Raumdiagonale?"
@@ -5310,6 +5357,7 @@
    "t": "raum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 6 cm, 6 cm und 7 cm. Wie lang ist die Raumdiagonale?"
@@ -5326,6 +5374,7 @@
    "t": "raum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 6 cm, 12 cm und 12 cm. Wie lang ist die Raumdiagonale?"
@@ -5342,6 +5391,7 @@
    "t": "raum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader hat die Kanten 1 cm, 4 cm und 8 cm. Wie lang ist die Raumdiagonale?"
@@ -5957,6 +6007,7 @@
    "t": "anwendung",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fernseher hat einen 88 cm breiten und 66 cm hohen Bildschirm. Wie lang ist die Bildschirmdiagonale?"
@@ -5973,6 +6024,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat die Basis 10 cm und Schenkel von 13 cm. Wie hoch ist es (Höhe auf die Basis)?"
@@ -5989,6 +6041,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat die Basis 24 cm und Schenkel von 20 cm. Wie hoch ist es (Höhe auf die Basis)?"
@@ -6005,6 +6058,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fernseher hat einen 144 cm breiten und 81 cm hohen Bildschirm. Wie lang ist die Bildschirmdiagonale? Runde auf eine Nachkommastelle."
@@ -6022,6 +6076,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat die Basis 12 cm und Schenkel von 10 cm. Wie hoch ist es (Höhe auf die Basis)?"
@@ -6038,6 +6093,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat die Basis 14 cm und Schenkel von 25 cm. Wie hoch ist es (Höhe auf die Basis)?"
@@ -6054,6 +6110,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat die Basis 40 cm und Schenkel von 29 cm. Wie hoch ist es (Höhe auf die Basis)?"
@@ -6070,6 +6127,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fernseher hat einen 120 cm breiten und 90 cm hohen Bildschirm. Wie lang ist die Bildschirmdiagonale?"
@@ -6086,6 +6144,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat die Basis 18 cm und Schenkel von 15 cm. Wie hoch ist es (Höhe auf die Basis)?"
@@ -6102,6 +6161,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat die Basis 20 cm und Schenkel von 26 cm. Wie hoch ist es (Höhe auf die Basis)?"

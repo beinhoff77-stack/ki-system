@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Auf der Radkarte im Maßstab 1 : 100 000 ist die Route 36 cm lang. Wie viele Kilometer sind das in Wirklichkeit?"
@@ -45,6 +46,7 @@
   },
   {
    "k": "b",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für die 36 km braucht die Gruppe mit 18 km/h genau 2 Stunden. Wie viele Stunden braucht sie, wenn sie nur 12 km/h schafft?"
@@ -63,6 +65,7 @@
   },
   {
    "k": "c",
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Route führt an einer Straße mit Kilometersteinen entlang. Sie beginnt am Kilometerstein 6; der See liegt am Kilometerstein 42 (6 km + 36 km Route). Der Graph zeigt die Fahrt: Beim Start (0 Stunden) ist die Gruppe am Kilometerstein 6, nach 2 Stunden kommt sie am Kilometerstein 36 vorbei – das ist ein Zwischenpunkt, noch nicht der See. Sie fährt gleichmäßig. Wie viele Kilometer schafft sie in einer Stunde?",
@@ -124,6 +127,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Die Gruppe startet um 9:00 Uhr am Kilometerstein 6 und fährt die ganze Route von 36 km bis zum See am Kilometerstein 42 mit 15 km/h. Am See will sie 45 Minuten Pause machen, bevor sie zum Zug geht, der um 12:00 Uhr abfährt. Schafft sie den Zug?"

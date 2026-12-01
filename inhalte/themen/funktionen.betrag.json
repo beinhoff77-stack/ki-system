@@ -916,6 +916,7 @@
    "t": "betrag",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = |x + 5| − 6. Berechne f(5)."
@@ -931,6 +932,7 @@
    "t": "betrag",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = |x − 4| − 1. Berechne f(1)."
@@ -946,6 +948,7 @@
    "t": "betrag",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = |x + 5| + 1. Berechne f(8)."
@@ -976,6 +979,7 @@
    "t": "betrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = |x − 3| − 4. Berechne f(−3)."
@@ -991,6 +995,7 @@
    "t": "betrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = |x + 5| + 4. Berechne f(4)."
@@ -1006,6 +1011,7 @@
    "t": "betrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = |x| + 1. Berechne f(−6)."
@@ -1021,6 +1027,7 @@
    "t": "betrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = −|x + 1| − 5. Berechne f(−7)."
@@ -1036,6 +1043,7 @@
    "t": "betrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = −2 · |x − 3| + 1. Berechne f(−8)."
@@ -1700,6 +1708,7 @@
    "t": "graph",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Wie ist der Graph von f(x) = −|x − 3| + 3 geöffnet?"
@@ -1719,6 +1728,7 @@
    "t": "graph",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Wie ist der Graph von f(x) = 0,5 · |x − 3| − 3 geöffnet?"
@@ -1738,6 +1748,7 @@
    "t": "graph",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Knickpunkt des Graphen von f(x) = 2 · |x + 3| − 1 an.",
@@ -1761,6 +1772,7 @@
    "t": "graph",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Knickpunkt des Graphen von f(x) = −2 · |x + 4| + 4 an.",
@@ -1784,6 +1796,7 @@
    "t": "graph",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Knickpunkt des Graphen von f(x) = |x − 2| − 3 an.",
@@ -1853,6 +1866,7 @@
    "t": "graph",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Knickpunkt des Graphen von f(x) = 2 · |x + 2| an.",
@@ -1876,6 +1890,7 @@
    "t": "graph",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Knickpunkt des Graphen von f(x) = −2 · |x + 3| + 2 an.",
@@ -1899,6 +1914,7 @@
    "t": "graph",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Wie ist der Graph von f(x) = 0,5 · |x − 4| + 2 geöffnet?"
@@ -2441,6 +2457,7 @@
    "t": "stueckweise",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = −|x + 2| + 3 soll stückweise ohne Betrag geschrieben werden. Bei welchem x liegt die Grenze zwischen den beiden Stücken?"
@@ -2456,6 +2473,7 @@
    "t": "stueckweise",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 2 · |x + 2| + 4 soll stückweise ohne Betrag geschrieben werden. Bei welchem x liegt die Grenze zwischen den beiden Stücken?"
@@ -2486,6 +2504,7 @@
    "t": "stueckweise",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Schreibe f(x) = −|x − 2| − 5 für x ≥ 2 ohne Betragsstriche.",
@@ -2532,6 +2551,7 @@
    "t": "stueckweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 2 · |x + 2| + 3 soll stückweise ohne Betrag geschrieben werden. Bei welchem x liegt die Grenze zwischen den beiden Stücken?"
@@ -2570,6 +2590,7 @@
    "t": "stueckweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Schreibe f(x) = 3 · |x| − 4 für x ≥ 0 ohne Betragsstriche.",
@@ -2593,6 +2614,7 @@
    "t": "stueckweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 2 · |x + 5| + 1 soll stückweise ohne Betrag geschrieben werden. Bei welchem x liegt die Grenze zwischen den beiden Stücken?"
@@ -2608,6 +2630,7 @@
    "t": "stueckweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = |x + 5| − 3 soll stückweise ohne Betrag geschrieben werden. Bei welchem x liegt die Grenze zwischen den beiden Stücken?"
@@ -3184,6 +3207,7 @@
    "t": "gleichung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2 · |x + 7| − 5 = 9 (kleinere Lösung zuerst).",
@@ -3207,6 +3231,7 @@
    "t": "gleichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat |x − 5| = −7?"
@@ -3227,6 +3252,7 @@
    "t": "gleichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4 · |x + 2| + 5 = 21 (kleinere Lösung zuerst).",
@@ -3250,6 +3276,7 @@
    "t": "gleichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4 · |x + 5| − 2 = 26 (kleinere Lösung zuerst).",
@@ -3273,6 +3300,7 @@
    "t": "gleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4 · |x + 2| + 2 = 14 (kleinere Lösung zuerst).",
@@ -3296,6 +3324,7 @@
    "t": "gleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2 · |x + 1| − 4 = 6 (kleinere Lösung zuerst).",
@@ -3319,6 +3348,7 @@
    "t": "gleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 4 · |x + 3| + 5 = 41 (kleinere Lösung zuerst).",
@@ -3342,6 +3372,7 @@
    "t": "gleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat |x + 4| = 0?"
@@ -3362,6 +3393,7 @@
    "t": "gleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2 · |x − 3| − 1 = 17 (kleinere Lösung zuerst).",
@@ -3385,6 +3417,7 @@
    "t": "gleichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat |x + 7| = −1?"
@@ -3938,6 +3971,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ali löst |x − 1| = 6 und schreibt: „x = 7“. Ist das vollständig?"
@@ -3958,6 +3992,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gilt |a + b| = |a| + |b| für a = 5 und b = −3?"
@@ -3998,6 +4033,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gilt |a + b| = |a| + |b| für a = 6 und b = −5?"
@@ -4018,6 +4054,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ali löst |x − 5| = 8 und schreibt: „x = 13“. Ist das vollständig?"
@@ -4038,6 +4075,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gilt |a + b| = |a| + |b| für a = 7 und b = −8?"
@@ -4058,6 +4096,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gilt |a + b| = |a| + |b| für a = 4 und b = −3?"
@@ -4078,6 +4117,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ali löst |x + 4| = 4 und schreibt: „x = 0“. Ist das vollständig?"
@@ -4098,6 +4138,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gilt |a + b| = |a| + |b| für a = 5 und b = −7?"
@@ -4118,6 +4159,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ali löst |x − 1| = 8 und schreibt: „x = 9“. Ist das vollständig?"

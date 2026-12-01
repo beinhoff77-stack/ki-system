@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Tarif A: 5 € Grundgebühr und 0,10 € je Minute. Stelle den Term für die Kosten K(x) in Cent auf, wenn du x Minuten telefonierst.",
@@ -52,6 +53,7 @@
   },
   {
    "k": "b",
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Tarif A in Euro: K(x) = 0,10 · x + 5. Welcher Graph gehört zu Tarif A?",
@@ -108,6 +110,7 @@
   },
   {
    "k": "c",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Tarif A kostet 5 € + 0,10 € je Minute, Tarif B 12 € im Monat. Ab wie vielen ganzen Minuten im Monat ist Tarif B günstiger?"
@@ -125,6 +128,7 @@
   },
   {
    "k": "d",
+   "g": "verknuepfen",
    "y": "zahl",
    "f": {
     "text": "Tarif B (bisher 12 €) wird 15 % teurer. Tarif A bleibt bei 5 € + 0,10 € je Minute. Ab wie vielen ganzen Minuten ist Tarif B jetzt günstiger?"

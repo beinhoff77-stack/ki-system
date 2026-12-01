@@ -1393,6 +1393,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "6 gleiche Flaschen Saft wiegen zusammen 18 kg, 12 solche Flaschen wiegen 36 kg. Ist Anzahl → Gewicht proportional?"
@@ -1412,6 +1413,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "6 gleiche Flaschen Saft wiegen zusammen 12 kg, 12 solche Flaschen wiegen 24 kg. Ist Anzahl → Gewicht proportional?"
@@ -1431,6 +1433,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "2 gleiche Flaschen Saft wiegen zusammen 6 kg, 4 solche Flaschen wiegen 12 kg. Ist Anzahl → Gewicht proportional?"
@@ -1450,6 +1453,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Mit 4 Jahren ist ein Kind 103 cm groß. Ist es mit 8 Jahren 206 cm groß?"
@@ -1469,6 +1473,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Mit 7 Jahren ist ein Kind 122 cm groß. Ist es mit 14 Jahren 244 cm groß?"
@@ -1488,6 +1493,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "3 gleiche Flaschen Saft wiegen zusammen 3 kg, 6 solche Flaschen wiegen 6 kg. Ist Anzahl → Gewicht proportional?"
@@ -1507,6 +1513,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Mit 6 Jahren ist ein Kind 116 cm groß. Ist es mit 12 Jahren 232 cm groß?"
@@ -1526,6 +1533,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "5 gleiche Flaschen Saft wiegen zusammen 5 kg, 10 solche Flaschen wiegen 10 kg. Ist Anzahl → Gewicht proportional?"
@@ -1545,6 +1553,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "5 gleiche Flaschen Saft wiegen zusammen 15 kg, 10 solche Flaschen wiegen 30 kg. Ist Anzahl → Gewicht proportional?"
@@ -2170,6 +2179,7 @@
    "t": "tabelle",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Zuordnung ist proportional. Ergänze die Tabelle.",
@@ -2210,6 +2220,7 @@
    "t": "tabelle",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Zuordnung ist proportional. Ergänze die Tabelle.",
@@ -2295,6 +2306,7 @@
    "t": "tabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Zuordnung ist proportional. Ergänze die Tabelle.",
@@ -2918,6 +2930,7 @@
    "t": "begriff",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwei Paare gehören zu einer proportionalen Zuordnung, eines passt nicht. Welches?"
@@ -2937,6 +2950,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwei Paare gehören zu einer proportionalen Zuordnung, eines passt nicht. Welches?"
@@ -2956,6 +2970,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwei Paare gehören zu einer proportionalen Zuordnung, eines passt nicht. Welches?"
@@ -2975,6 +2990,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwei Paare gehören zu einer proportionalen Zuordnung, eines passt nicht. Welches?"
@@ -2994,6 +3010,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Tabelle gehört zu einer proportionalen Zuordnung?"
@@ -3013,6 +3030,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwei Paare gehören zu einer proportionalen Zuordnung, eines passt nicht. Welches?"
@@ -3032,6 +3050,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Tabelle gehört zu einer proportionalen Zuordnung?"
@@ -3051,6 +3070,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwei Paare gehören zu einer proportionalen Zuordnung, eines passt nicht. Welches?"
@@ -3070,6 +3090,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Tabelle gehört zu einer proportionalen Zuordnung?"
@@ -3089,6 +3110,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwei Paare gehören zu einer proportionalen Zuordnung, eines passt nicht. Welches?"
@@ -4351,6 +4373,7 @@
    "t": "dreisatz",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "6 Brötchen kosten 240 ct. 4 Brötchen kosten wie viel ct?"
@@ -4479,6 +4502,7 @@
    "t": "dreisatz",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "4 Brötchen kosten 180 ct. 9 Brötchen kosten wie viel ct?"
@@ -4495,6 +4519,7 @@
    "t": "dreisatz",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "8 Brötchen kosten 320 ct. 12 Brötchen kosten wie viel ct?"
@@ -5108,6 +5133,7 @@
    "t": "dreisatz",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 28 Hefte kosten 112 €. 8 Hefte kosten wie viel €?"
@@ -5124,6 +5150,7 @@
    "t": "dreisatz",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 16 Eintrittskarten kosten 112 €. 28 Eintrittskarten kosten wie viel €?"
@@ -5140,6 +5167,7 @@
    "t": "dreisatz",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 25 Hefte kosten 75 €. 15 Hefte kosten wie viel €?"
@@ -5172,6 +5200,7 @@
    "t": "dreisatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 25 Schritte sind 1 625 cm. 10 Schritte sind wie viele cm?"
@@ -5223,6 +5252,7 @@
    "t": "dreisatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 28 Schritte sind 1 680 cm. 16 Schritte sind wie viele cm?"
@@ -5239,6 +5269,7 @@
    "t": "dreisatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 10 Schritte sind 700 cm. 35 Schritte sind wie viele cm?"
@@ -5880,6 +5911,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rezept für 6 Muffins braucht 78 g Zucker. Wie viel Gramm braucht man für 4 Muffins?"
@@ -5896,6 +5928,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rezept für 5 Muffins braucht 70 g Butter. Wie viel Gramm braucht man für 8 Muffins?"
@@ -5912,6 +5945,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rezept für 4 Muffins braucht 68 g Zucker. Wie viel Gramm braucht man für 10 Muffins?"
@@ -5944,6 +5978,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rezept für 4 Muffins braucht 76 g Zucker. Wie viel Gramm braucht man für 10 Muffins?"
@@ -5979,6 +6014,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Rezept für 4 Muffins braucht 64 g Zucker. Wie viel Gramm braucht man für 6 Muffins?"
@@ -6426,6 +6462,7 @@
    "t": "aenderung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 28 cm hoch. Nach 2 Stunden ist sie noch 25 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."
@@ -6442,6 +6479,7 @@
    "t": "aenderung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 33 cm hoch. Nach 4 Stunden ist sie noch 23 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."
@@ -6474,6 +6512,7 @@
    "t": "aenderung",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Höhe einer Pflanze wird täglich gemessen (siehe Graph). Berechne die Änderungsrate in cm pro Tag zwischen Tag 2 und Tag 5.",
@@ -6527,6 +6566,7 @@
    "t": "aenderung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 40 cm hoch. Nach 8 Stunden ist sie noch 24 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."
@@ -6543,6 +6583,7 @@
    "t": "aenderung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 40 cm hoch. Nach 7 Stunden ist sie noch 33 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."
@@ -6607,6 +6648,7 @@
    "t": "aenderung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 39 cm hoch. Nach 4 Stunden ist sie noch 27 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."

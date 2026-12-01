@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Tabelle zeigt die Tiefstwerte einer Woche: Mo −4 °C, Di 2 °C, Mi −9 °C, Do −1 °C, Fr 0 °C, Sa −6 °C, So −3 °C. An welchem Tag war es am kältesten?",
@@ -74,6 +75,7 @@
   },
   {
    "k": "b",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Am Mittwoch zeigt das Thermometer morgens −9 °C und mittags 6 °C. Um wie viel Grad ist es wärmer geworden?"
@@ -92,6 +94,7 @@
   },
   {
    "k": "c",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Den Mittelwert einer Woche berechnet die Station so: alle sieben Tiefstwerte addieren und die Summe durch 7 teilen. Die Werte sind −4, 2, −9, −1, 0, −6 und −3 (in °C). Wie groß ist der Mittelwert?"
@@ -110,6 +113,7 @@
   },
   {
    "k": "d",
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Am Mittwoch um 6:40 Uhr misst die Station −9 °C. Danach wird es jede Stunde gleichmäßig 3 Grad wärmer. Eine Wandergruppe will erst losgehen, wenn das Thermometer 0 °C erreicht. Um wie viel Uhr ist das frühestens?",

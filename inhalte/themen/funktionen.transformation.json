@@ -1429,6 +1429,7 @@
    "t": "nach_oben",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 1)² + 3 wird um 5 nach unten verschoben. Gib den neuen Scheitel an.",
@@ -1452,6 +1453,7 @@
    "t": "nach_oben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 4)² − 3 wird um 3 nach oben verschoben. Gib den neuen Scheitel an.",
@@ -1475,6 +1477,7 @@
    "t": "nach_oben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 1)² wird um 5 nach oben verschoben. Gib den neuen Scheitel an.",
@@ -1498,6 +1501,7 @@
    "t": "nach_oben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 4)² − 2 wird um 3 nach oben verschoben. Gib den neuen Scheitel an.",
@@ -1521,6 +1525,7 @@
    "t": "nach_oben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(−4 | 16) liegt auf y = x². Wohin kommt P, wenn die Parabel um 3 nach oben verschoben wird?",
@@ -1544,6 +1549,7 @@
    "t": "nach_oben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 3)² + 3 wird um 5 nach oben verschoben. Gib den neuen Scheitel an.",
@@ -1567,6 +1573,7 @@
    "t": "nach_oben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(−1 | 1) liegt auf y = x². Wohin kommt P, wenn die Parabel um 4 nach oben verschoben wird?",
@@ -1590,6 +1597,7 @@
    "t": "nach_oben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 2)² − 1 wird um 1 nach unten verschoben. Gib den neuen Scheitel an.",
@@ -1613,6 +1621,7 @@
    "t": "nach_oben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(2 | 4) liegt auf y = x². Wohin kommt P, wenn die Parabel um 5 nach oben verschoben wird?",
@@ -1636,6 +1645,7 @@
    "t": "nach_oben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(2 | 4) liegt auf y = x². Wohin kommt P, wenn die Parabel um 1 nach unten verschoben wird?",
@@ -2309,6 +2319,7 @@
    "t": "nach_rechts",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie entsteht y = (x − 1)² aus der Normalparabel?"
@@ -2328,6 +2339,7 @@
    "t": "nach_rechts",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie entsteht y = (x − 2)² aus der Normalparabel?"
@@ -2348,6 +2360,7 @@
    "t": "nach_rechts",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = (x − 4)² − 5 an.",
@@ -2371,6 +2384,7 @@
    "t": "nach_rechts",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = (x − 3)² − 1 an.",
@@ -2394,6 +2408,7 @@
    "t": "nach_rechts",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = (x + 5)² − 2 an.",
@@ -2417,6 +2432,7 @@
    "t": "nach_rechts",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = (x − 4)² − 2 an.",
@@ -2440,6 +2456,7 @@
    "t": "nach_rechts",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = (x + 2)² + 5 an.",
@@ -2463,6 +2480,7 @@
    "t": "nach_rechts",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = (x − 2)² + 4 an.",
@@ -2486,6 +2504,7 @@
    "t": "nach_rechts",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie entsteht y = (x + 4)² aus der Normalparabel?"
@@ -2506,6 +2525,7 @@
    "t": "nach_rechts",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = (x + 6)² + 3 an.",
@@ -3110,6 +3130,7 @@
    "t": "strecken",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Parabel y = a · x² geht durch P(4 | −8). Berechne a."
@@ -3125,6 +3146,7 @@
    "t": "strecken",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie sieht die Parabel y = −2x² im Vergleich zur Normalparabel aus?"
@@ -3145,6 +3167,7 @@
    "t": "strecken",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Parabel y = a · x² geht durch P(−1 | −0,5). Berechne a."
@@ -3160,6 +3183,7 @@
    "t": "strecken",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie sieht die Parabel y = 2x² im Vergleich zur Normalparabel aus?"
@@ -3180,6 +3204,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Parabel y = a · x² geht durch P(−4 | −4). Berechne a."
@@ -3195,6 +3220,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie sieht die Parabel y = −x² im Vergleich zur Normalparabel aus?"
@@ -3215,6 +3241,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Parabel y = a · x² geht durch P(3 | 13,5). Berechne a."
@@ -3230,6 +3257,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Parabel y = a · x² geht durch P(−1 | 1,5). Berechne a."
@@ -3245,6 +3273,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Parabel y = a · x² geht durch P(2 | −2). Berechne a."
@@ -3260,6 +3289,7 @@
    "t": "strecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie sieht die Parabel y = −3x² im Vergleich zur Normalparabel aus?"
@@ -3966,6 +3996,7 @@
    "t": "spiegeln",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 3)² − 4 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -3989,6 +4020,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 2)² − 2 wird an der x-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4012,6 +4044,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 5)² + 3 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4035,6 +4068,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 4)² + 1 wird an der x-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4058,6 +4092,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 2)² + 3 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4081,6 +4116,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 2)² − 5 wird an der x-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4104,6 +4140,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 1)² + 2 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4127,6 +4164,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 4)² − 4 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4150,6 +4188,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 3)² − 3 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4173,6 +4212,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 1)² − 1 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -4879,6 +4919,7 @@
    "t": "kombiniert",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Normalparabel wird um 2 nach rechts und um 6 nach unten verschoben. Gib a und den Scheitel an.",
@@ -4904,6 +4945,7 @@
    "t": "kombiniert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Normalparabel wird um 5 nach links und um 5 nach unten verschoben. Gib a und den Scheitel an.",
@@ -4929,6 +4971,7 @@
    "t": "kombiniert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Normalparabel wird um 5 nach links und um 5 nach oben verschoben. Gib a und den Scheitel an.",
@@ -4954,6 +4997,7 @@
    "t": "kombiniert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Die Normalparabel wird an der x-Achse gespiegelt, mit dem Faktor 2 gestreckt, um 3 nach rechts und um 5 nach oben verschoben. Welche Gleichung entsteht?"
@@ -4974,6 +5018,7 @@
    "t": "kombiniert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Die Normalparabel wird an der x-Achse gespiegelt, mit dem Faktor 2 gestreckt, um 4 nach links und um 2 nach oben verschoben. Welche Gleichung entsteht?"
@@ -5014,6 +5059,7 @@
    "t": "kombiniert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Normalparabel wird um 2 nach links und um 6 nach oben verschoben. Gib a und den Scheitel an.",
@@ -5064,6 +5110,7 @@
    "t": "kombiniert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Die Normalparabel wird an der x-Achse gespiegelt, um 5 nach rechts und um 6 nach unten verschoben. Welche Gleichung entsteht?"
@@ -5748,6 +5795,7 @@
    "t": "punkte",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(2 | −1) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = 3 · f(x + 3) − 1?",
@@ -5771,6 +5819,7 @@
    "t": "punkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(−4 | −4) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = −2 · f(x − 3) + 5?",
@@ -5794,6 +5843,7 @@
    "t": "punkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(4 | 6) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = 2 · f(x + 3) + 3?",
@@ -5817,6 +5867,7 @@
    "t": "punkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(3 | −3) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = −f(x + 2) − 5?",
@@ -5840,6 +5891,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(2 | −4) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = 2 · f(x + 2) − 4?",
@@ -5863,6 +5915,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(2 | 6) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = −2 · f(x + 3) + 3?",
@@ -5886,6 +5939,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(−1 | −5) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = −f(x − 1) + 3?",
@@ -5909,6 +5963,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(−4 | 5) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = 3 · f(x − 3) − 1?",
@@ -5932,6 +5987,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(5 | 4) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = 0,5 · f(x − 3) − 1?",
@@ -5955,6 +6011,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "P(5 | 4) liegt auf dem Graphen von f. Wohin kommt P auf dem Graphen von g(x) = −f(x + 3) + 5?",

@@ -1296,6 +1296,7 @@
    "t": "zahlarten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist √484 rational oder irrational?"
@@ -1316,6 +1317,7 @@
    "t": "zahlarten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist √49 rational oder irrational?"
@@ -1336,6 +1338,7 @@
    "t": "zahlarten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist √52 rational oder irrational?"
@@ -1376,6 +1379,7 @@
    "t": "zahlarten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: „6,525252… (die Ziffern 52 wiederholen sich immer) ist irrational.“ Was stimmt?"
@@ -1456,6 +1460,7 @@
    "t": "zahlarten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: „5,818181… (die Ziffern 81 wiederholen sich immer) ist irrational.“ Was stimmt?"
@@ -1476,6 +1481,7 @@
    "t": "zahlarten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: „6,404040… (die Ziffern 40 wiederholen sich immer) ist irrational.“ Was stimmt?"
@@ -2081,6 +2087,7 @@
    "t": "eingrenzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √50?"
@@ -2101,6 +2108,7 @@
    "t": "eingrenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √37?"
@@ -2121,6 +2129,7 @@
    "t": "eingrenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √77?"
@@ -2141,6 +2150,7 @@
    "t": "eingrenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √80?"
@@ -2161,6 +2171,7 @@
    "t": "eingrenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √147?"
@@ -2181,6 +2192,7 @@
    "t": "eingrenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √108?"
@@ -2201,6 +2213,7 @@
    "t": "eingrenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √74?"
@@ -2221,6 +2234,7 @@
    "t": "eingrenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √93?"
@@ -2241,6 +2255,7 @@
    "t": "eingrenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √115?"
@@ -2261,6 +2276,7 @@
    "t": "eingrenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Zwischen welchen Zahlen mit 1 Nachkommastelle liegt √104?"
@@ -2978,6 +2994,7 @@
    "t": "wurzel_mal",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √192 : √3."
@@ -2993,6 +3010,7 @@
    "t": "wurzel_mal",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √18 : √2."
@@ -3008,6 +3026,7 @@
    "t": "wurzel_mal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √350 : √14."
@@ -3023,6 +3042,7 @@
    "t": "wurzel_mal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √640 : √10."
@@ -3058,6 +3078,7 @@
    "t": "wurzel_mal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √32 : √2."
@@ -3073,6 +3094,7 @@
    "t": "wurzel_mal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √1053 : √13."
@@ -3088,6 +3110,7 @@
    "t": "wurzel_mal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √735 : √15."
@@ -3845,6 +3868,7 @@
    "t": "teilweise",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √162.",
@@ -3868,6 +3892,7 @@
    "t": "teilweise",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √448.",
@@ -3891,6 +3916,7 @@
    "t": "teilweise",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √640.",
@@ -3914,6 +3940,7 @@
    "t": "teilweise",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √27.",
@@ -3937,6 +3964,7 @@
    "t": "teilweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √504.",
@@ -3960,6 +3988,7 @@
    "t": "teilweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √468.",
@@ -3983,6 +4012,7 @@
    "t": "teilweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √216.",
@@ -4006,6 +4036,7 @@
    "t": "teilweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √245.",
@@ -4029,6 +4060,7 @@
    "t": "teilweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √350.",
@@ -4052,6 +4084,7 @@
    "t": "teilweise",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ziehe teilweise die Wurzel, so weit wie möglich: √1 000.",
@@ -4869,6 +4902,7 @@
    "t": "zusammenfassen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: √75 − √48.",
@@ -4912,6 +4946,7 @@
    "t": "zusammenfassen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: √28 + √63.",
@@ -4935,6 +4970,7 @@
    "t": "zusammenfassen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: √27 − √12.",
@@ -4958,6 +4994,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: √27 − √48.",
@@ -4981,6 +5018,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: √40 + √90.",
@@ -5004,6 +5042,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: √2 + √18.",
@@ -5027,6 +5066,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: √45 + √5.",
@@ -5050,6 +5090,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: √18 − √8.",
@@ -5832,6 +5873,7 @@
    "t": "nenner_rational",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 260/(4√13).",
@@ -5855,6 +5897,7 @@
    "t": "nenner_rational",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 24/(4√2).",
@@ -5878,6 +5921,7 @@
    "t": "nenner_rational",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 36/(3√3).",
@@ -5901,6 +5945,7 @@
    "t": "nenner_rational",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 60/(5√6).",
@@ -5924,6 +5969,7 @@
    "t": "nenner_rational",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 120/(4√10).",
@@ -5947,6 +5993,7 @@
    "t": "nenner_rational",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 16/(2√2).",
@@ -5970,6 +6017,7 @@
    "t": "nenner_rational",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 300/(4√15).",
@@ -5993,6 +6041,7 @@
    "t": "nenner_rational",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 225/(5√15).",
@@ -6016,6 +6065,7 @@
    "t": "nenner_rational",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 112/(4√7).",
@@ -6039,6 +6089,7 @@
    "t": "nenner_rational",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Mache den Nenner rational: 90/(2√15).",
@@ -6792,6 +6843,7 @@
    "t": "heron",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √39 einen Schritt des Heron-Verfahrens mit dem Startwert 6 aus. Runde auf zwei Nachkommastellen."
@@ -6808,6 +6860,7 @@
    "t": "heron",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √29 einen Schritt des Heron-Verfahrens mit dem Startwert 5 aus. Runde auf zwei Nachkommastellen."
@@ -6824,6 +6877,7 @@
    "t": "heron",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √44 einen Schritt des Heron-Verfahrens mit dem Startwert 6 aus. Runde auf zwei Nachkommastellen."
@@ -6840,6 +6894,7 @@
    "t": "heron",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √52 einen Schritt des Heron-Verfahrens mit dem Startwert 7 aus. Runde auf zwei Nachkommastellen."
@@ -6856,6 +6911,7 @@
    "t": "heron",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √31 einen Schritt des Heron-Verfahrens mit dem Startwert 5 aus. Runde auf zwei Nachkommastellen."
@@ -6872,6 +6928,7 @@
    "t": "heron",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √14 einen Schritt des Heron-Verfahrens mit dem Startwert 3 aus. Runde auf zwei Nachkommastellen."
@@ -6888,6 +6945,7 @@
    "t": "heron",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √28 einen Schritt des Heron-Verfahrens mit dem Startwert 5 aus. Runde auf zwei Nachkommastellen."
@@ -6904,6 +6962,7 @@
    "t": "heron",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √38 einen Schritt des Heron-Verfahrens mit dem Startwert 6 aus. Runde auf zwei Nachkommastellen."
@@ -6920,6 +6979,7 @@
    "t": "heron",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √59 einen Schritt des Heron-Verfahrens mit dem Startwert 7 aus. Runde auf zwei Nachkommastellen."
@@ -6936,6 +6996,7 @@
    "t": "heron",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Führe für √41 einen Schritt des Heron-Verfahrens mit dem Startwert 6 aus. Runde auf zwei Nachkommastellen."
@@ -7447,6 +7508,7 @@
    "t": "irrational_beweis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe die Beweisschritte für „√2 ist irrational“ in die richtige Reihenfolge. (1) Quadrieren und umformen: 2 = p²/q², also p² = 2q². (2) Annahme: √2 ist rational, also √2 = p/q mit teilerfremden natürlichen Zahlen p und q. (3) p² ist gerade, also ist p gerade: p = 2r. Dann 4r² = 2q², also q² = 2r², und auch q ist gerade. (4) Widerspruch: p und q sind beide durch 2 teilbar, sie waren aber teilerfremd. Also ist √2 nicht rational.",
@@ -7468,6 +7530,7 @@
    "t": "irrational_beweis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe die Beweisschritte für „√2 ist irrational“ in die richtige Reihenfolge. (1) Annahme: √2 ist rational, also √2 = p/q mit teilerfremden natürlichen Zahlen p und q. (2) p² ist gerade, also ist p gerade: p = 2r. Dann 4r² = 2q², also q² = 2r², und auch q ist gerade. (3) Quadrieren und umformen: 2 = p²/q², also p² = 2q². (4) Widerspruch: p und q sind beide durch 2 teilbar, sie waren aber teilerfremd. Also ist √2 nicht rational.",
@@ -7489,6 +7552,7 @@
    "t": "irrational_beweis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe die Beweisschritte für „√2 ist irrational“ in die richtige Reihenfolge. (1) Widerspruch: p und q sind beide durch 2 teilbar, sie waren aber teilerfremd. Also ist √2 nicht rational. (2) Annahme: √2 ist rational, also √2 = p/q mit teilerfremden natürlichen Zahlen p und q. (3) Quadrieren und umformen: 2 = p²/q², also p² = 2q². (4) p² ist gerade, also ist p gerade: p = 2r. Dann 4r² = 2q², also q² = 2r², und auch q ist gerade.",
@@ -7510,6 +7574,7 @@
    "t": "irrational_beweis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe die Beweisschritte für „√2 ist irrational“ in die richtige Reihenfolge. (1) p² ist gerade, also ist p gerade: p = 2r. Dann 4r² = 2q², also q² = 2r², und auch q ist gerade. (2) Widerspruch: p und q sind beide durch 2 teilbar, sie waren aber teilerfremd. Also ist √2 nicht rational. (3) Annahme: √2 ist rational, also √2 = p/q mit teilerfremden natürlichen Zahlen p und q. (4) Quadrieren und umformen: 2 = p²/q², also p² = 2q².",
@@ -7531,6 +7596,7 @@
    "t": "irrational_beweis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe die Beweisschritte für „√2 ist irrational“ in die richtige Reihenfolge. (1) Quadrieren und umformen: 2 = p²/q², also p² = 2q². (2) Widerspruch: p und q sind beide durch 2 teilbar, sie waren aber teilerfremd. Also ist √2 nicht rational. (3) p² ist gerade, also ist p gerade: p = 2r. Dann 4r² = 2q², also q² = 2r², und auch q ist gerade. (4) Annahme: √2 ist rational, also √2 = p/q mit teilerfremden natürlichen Zahlen p und q.",
@@ -7552,6 +7618,7 @@
    "t": "irrational_beweis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe die Beweisschritte für „√2 ist irrational“ in die richtige Reihenfolge. (1) Annahme: √2 ist rational, also √2 = p/q mit teilerfremden natürlichen Zahlen p und q. (2) Quadrieren und umformen: 2 = p²/q², also p² = 2q². (3) Widerspruch: p und q sind beide durch 2 teilbar, sie waren aber teilerfremd. Also ist √2 nicht rational. (4) p² ist gerade, also ist p gerade: p = 2r. Dann 4r² = 2q², also q² = 2r², und auch q ist gerade.",

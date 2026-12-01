@@ -1374,6 +1374,7 @@
    "t": "ausklammern",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x³ − 2x² − 24x = 0.",
@@ -1399,6 +1400,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x³ + 6x² − 8x = 0.",
@@ -1424,6 +1426,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse −x³ + 3x² + 4x = 0.",
@@ -1449,6 +1452,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x³ − 2x² − 60x = 0.",
@@ -1474,6 +1478,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x³ + 5x² + 4x = 0.",
@@ -1499,6 +1504,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x³ − 2x² − 3x = 0.",
@@ -1524,6 +1530,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x³ + 26x² + 84x = 0.",
@@ -1549,6 +1556,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x³ − 16x² + 30x = 0.",
@@ -1574,6 +1582,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse −x³ − 8x² − 7x = 0.",
@@ -1599,6 +1608,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x³ − 3x² − 10x = 0.",
@@ -2405,6 +2415,7 @@
    "t": "nullprodukt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x + 6)(x² − 25) = 0.",
@@ -2430,6 +2441,7 @@
    "t": "nullprodukt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x + 7)(x² − 1) = 0.",
@@ -2455,6 +2467,7 @@
    "t": "nullprodukt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x + 4)(x² − 36) = 0.",
@@ -2480,6 +2493,7 @@
    "t": "nullprodukt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x − 1)(x² − 16) = 0.",
@@ -2505,6 +2519,7 @@
    "t": "nullprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x + 1)(x² − 25) = 0.",
@@ -2530,6 +2545,7 @@
    "t": "nullprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x − 6)(x² − 16) = 0.",
@@ -2555,6 +2571,7 @@
    "t": "nullprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x + 8)(x² − 9) = 0.",
@@ -2580,6 +2597,7 @@
    "t": "nullprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x − 3)(x² − 4) = 0.",
@@ -2605,6 +2623,7 @@
    "t": "nullprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x + 5)(x² − 16) = 0.",
@@ -2630,6 +2649,7 @@
    "t": "nullprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse (x − 3)(x² − 25) = 0.",
@@ -3498,6 +3518,7 @@
    "t": "substitution",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 50x² + 49 = 0.",
@@ -3525,6 +3546,7 @@
    "t": "substitution",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 58x² + 441 = 0.",
@@ -3552,6 +3574,7 @@
    "t": "substitution",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 37x² + 36 = 0.",
@@ -3579,6 +3602,7 @@
    "t": "substitution",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 74x² + 1 225 = 0.",
@@ -3606,6 +3630,7 @@
    "t": "substitution",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 53x² + 196 = 0.",
@@ -3633,6 +3658,7 @@
    "t": "substitution",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 61x² + 900 = 0.",
@@ -3660,6 +3686,7 @@
    "t": "substitution",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 29x² + 100 = 0.",
@@ -3687,6 +3714,7 @@
    "t": "substitution",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 65x² + 784 = 0.",
@@ -3714,6 +3742,7 @@
    "t": "substitution",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 26x² + 25 = 0.",
@@ -3741,6 +3770,7 @@
    "t": "substitution",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse x⁴ − 45x² + 324 = 0.",
@@ -4528,6 +4558,7 @@
    "t": "vielfachheit",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x + 6) · (x + 5)³. Wechselt f bei x = −6 das Vorzeichen? (Die Zeichnung zeigt den Graphen.)",
@@ -4581,6 +4612,7 @@
    "t": "vielfachheit",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x + 4) · (x − 4)⁴. Wechselt f bei x = −4 das Vorzeichen?"
@@ -4601,6 +4633,7 @@
    "t": "vielfachheit",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x + 1)³ · (x − 6)². Wechselt f bei x = 6 das Vorzeichen?"
@@ -4621,6 +4654,7 @@
    "t": "vielfachheit",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x + 1)³ · (x − 3)². Wechselt f bei x = −1 das Vorzeichen?"
@@ -4641,6 +4675,7 @@
    "t": "vielfachheit",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x − 5)⁴ · (x + 1)³. Wechselt f bei x = −1 das Vorzeichen?"
@@ -4661,6 +4696,7 @@
    "t": "vielfachheit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x − 2)⁴ · (x + 1)⁴. Wechselt f bei x = −1 das Vorzeichen?"
@@ -4681,6 +4717,7 @@
    "t": "vielfachheit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x − 6)³ · (x − 3)⁴. Wechselt f bei x = 6 das Vorzeichen?"
@@ -4701,6 +4738,7 @@
    "t": "vielfachheit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x + 4)⁴ · (x + 3)². Wechselt f bei x = −3 das Vorzeichen?"
@@ -4721,6 +4759,7 @@
    "t": "vielfachheit",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x + 4)³ · (x − 4)². Wechselt f bei x = −4 das Vorzeichen?"
@@ -4741,6 +4780,7 @@
    "t": "vielfachheit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = (x + 6)³ · (x + 4)⁴. Wechselt f bei x = −4 das Vorzeichen?"
@@ -5426,6 +5466,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Funktionsterm passt zum gezeichneten Graphen?",
@@ -5498,6 +5539,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei x⁴ − 34x² + 225 = 0 gibt jemand als Lösung „z = 9 und z = 25“ an. Was fehlt?"
@@ -5538,6 +5580,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Funktionsterm passt zum gezeichneten Graphen?",
@@ -5591,6 +5634,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Funktionsterm passt zum gezeichneten Graphen?",
@@ -5643,6 +5687,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei x⁴ − 40x² + 144 = 0 gibt jemand als Lösung „z = 4 und z = 36“ an. Was fehlt?"
@@ -5663,6 +5708,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Funktionsterm passt zum gezeichneten Graphen?",
@@ -5716,6 +5762,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Funktionsterm passt zum gezeichneten Graphen?",
@@ -5769,6 +5816,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei x⁴ − 20x² + 64 = 0 gibt jemand als Lösung „z = 4 und z = 16“ an. Was fehlt?"

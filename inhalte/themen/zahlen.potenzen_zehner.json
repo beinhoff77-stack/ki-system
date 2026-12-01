@@ -852,6 +852,7 @@
    "t": "zehnerpotenz",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "10 000 000 000",
@@ -872,6 +873,7 @@
    "t": "zehnerpotenz",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "100 000 000 000",
@@ -892,6 +894,7 @@
    "t": "zehnerpotenz",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 100 als Zehnerpotenz 10ⁿ. Wie groß ist der Exponent n?"
@@ -907,6 +910,7 @@
    "t": "zehnerpotenz",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "10 000",
@@ -957,6 +961,7 @@
    "t": "zehnerpotenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 10 000 als Zehnerpotenz 10ⁿ. Wie groß ist der Exponent n?"
@@ -972,6 +977,7 @@
    "t": "zehnerpotenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "20",
@@ -992,6 +998,7 @@
    "t": "zehnerpotenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 1 000 000 als Zehnerpotenz 10ⁿ. Wie groß ist der Exponent n?"
@@ -1007,6 +1014,7 @@
    "t": "zehnerpotenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 10 000 000 000 als Zehnerpotenz 10ⁿ. Wie groß ist der Exponent n?"
@@ -1339,6 +1347,7 @@
    "t": "gross_wissenschaftlich",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "231 000 = a · 10⁵ in wissenschaftlicher Schreibweise. Wie groß ist a?"
@@ -1354,6 +1363,7 @@
    "t": "gross_wissenschaftlich",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "69,2 · 10⁶",
@@ -1389,6 +1399,7 @@
    "t": "gross_wissenschaftlich",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "810 000 000 000 = a · 10¹¹ in wissenschaftlicher Schreibweise. Wie groß ist a?"
@@ -1404,6 +1415,7 @@
    "t": "gross_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "2,28 · 10¹⁰",
@@ -1424,6 +1436,7 @@
    "t": "gross_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "0,23 · 10¹¹",
@@ -1444,6 +1457,7 @@
    "t": "gross_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "188 000 000 = a · 10⁸ in wissenschaftlicher Schreibweise. Wie groß ist a?"
@@ -1459,6 +1473,7 @@
    "t": "gross_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "83 000 = a · 10⁴ in wissenschaftlicher Schreibweise. Wie groß ist a?"
@@ -1474,6 +1489,7 @@
    "t": "gross_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "4,4 · 10⁷",
@@ -1494,6 +1510,7 @@
    "t": "gross_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "0,27 · 10⁶",
@@ -1860,6 +1877,7 @@
    "t": "vorsilben_gross",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 7 400 Hz = ? kHz"
@@ -1892,6 +1910,7 @@
    "t": "vorsilben_gross",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 5 900 000 000 Hz = ? GHz"
@@ -1924,6 +1943,7 @@
    "t": "vorsilben_gross",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 1 600 000 000 000 W = ? TW"
@@ -1956,6 +1976,7 @@
    "t": "vorsilben_gross",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 5 700 000 Hz = ? MHz"
@@ -1972,6 +1993,7 @@
    "t": "vorsilben_gross",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 2 800 000 000 000 W = ? TW"
@@ -1988,6 +2010,7 @@
    "t": "vorsilben_gross",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 5,2 TW = ? W"
@@ -2358,6 +2381,7 @@
    "t": "negativer_exponent",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "0,000000001",
@@ -2378,6 +2402,7 @@
    "t": "negativer_exponent",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,01 = 10ⁿ. Wie groß ist n?"
@@ -2393,6 +2418,7 @@
    "t": "negativer_exponent",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,0001 = 10ⁿ. Wie groß ist n?"
@@ -2408,6 +2434,7 @@
    "t": "negativer_exponent",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "0,001",
@@ -2443,6 +2470,7 @@
    "t": "negativer_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "−100 000 000",
@@ -2478,6 +2506,7 @@
    "t": "negativer_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "−10 000",
@@ -2498,6 +2527,7 @@
    "t": "negativer_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,001 = 10ⁿ. Wie groß ist n?"
@@ -2513,6 +2543,7 @@
    "t": "negativer_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,00000001 = 10ⁿ. Wie groß ist n?"
@@ -2856,6 +2887,7 @@
    "t": "klein_wissenschaftlich",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "2 · 10⁻³",
@@ -2876,6 +2908,7 @@
    "t": "klein_wissenschaftlich",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,00000217 = 2,17 · 10ⁿ. Wie groß ist n?"
@@ -2891,6 +2924,7 @@
    "t": "klein_wissenschaftlich",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,000000642 = 6,42 · 10ⁿ. Wie groß ist n?"
@@ -2906,6 +2940,7 @@
    "t": "klein_wissenschaftlich",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,072 = 7,2 · 10ⁿ. Wie groß ist n?"
@@ -2921,6 +2956,7 @@
    "t": "klein_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "2,4 · 10⁻³",
@@ -2941,6 +2977,7 @@
    "t": "klein_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "1,99 · 10²",
@@ -2961,6 +2998,7 @@
    "t": "klein_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "4,6 · 10⁻⁵",
@@ -2981,6 +3019,7 @@
    "t": "klein_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,00002 = 2 · 10ⁿ. Wie groß ist n?"
@@ -2996,6 +3035,7 @@
    "t": "klein_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,028 = 2,8 · 10ⁿ. Wie groß ist n?"
@@ -3011,6 +3051,7 @@
    "t": "klein_wissenschaftlich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "0,000034 = 3,4 · 10ⁿ. Wie groß ist n?"
@@ -3355,6 +3396,7 @@
    "t": "vorsilben_klein",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 874 mg = ? g"
@@ -3371,6 +3413,7 @@
    "t": "vorsilben_klein",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 0,000841 m = ? µm"
@@ -3387,6 +3430,7 @@
    "t": "vorsilben_klein",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 0,000393 s = ? µs"
@@ -3403,6 +3447,7 @@
    "t": "vorsilben_klein",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 0,00011 g = ? µg"
@@ -3419,6 +3464,7 @@
    "t": "vorsilben_klein",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 0,000579 s = ? µs"
@@ -3435,6 +3481,7 @@
    "t": "vorsilben_klein",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 0,8 m = ? mm"
@@ -3451,6 +3498,7 @@
    "t": "vorsilben_klein",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 642 µs = ? s"
@@ -3467,6 +3515,7 @@
    "t": "vorsilben_klein",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 280 mm = ? m"
@@ -3483,6 +3532,7 @@
    "t": "vorsilben_klein",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 747 mm = ? m"
@@ -3499,6 +3549,7 @@
    "t": "vorsilben_klein",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 0,00038 s = ? µs"
@@ -3888,6 +3939,7 @@
    "t": "vergleichen_pruefen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "2,9 · 10⁻⁸",
@@ -3908,6 +3960,7 @@
    "t": "vergleichen_pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "7,9 · 10⁻⁷",
@@ -3928,6 +3981,7 @@
    "t": "vergleichen_pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "2,7 · 10⁻⁶",
@@ -3948,6 +4002,7 @@
    "t": "vergleichen_pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "5,7 · 10⁻⁴",
@@ -3968,6 +4023,7 @@
    "t": "vergleichen_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "5,7 · 10⁻⁶",
@@ -3988,6 +4044,7 @@
    "t": "vergleichen_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "9,9 · 10⁻⁷",
@@ -4008,6 +4065,7 @@
    "t": "vergleichen_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "1,2 · 10⁻⁷",
@@ -4028,6 +4086,7 @@
    "t": "vergleichen_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "8,1 · 10⁻⁷",
@@ -4048,6 +4107,7 @@
    "t": "vergleichen_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "8,5 · 10⁻⁴",
@@ -4068,6 +4128,7 @@
    "t": "vergleichen_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "1,5 · 10⁻⁸",

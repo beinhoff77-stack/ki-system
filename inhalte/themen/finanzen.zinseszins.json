@@ -886,6 +886,7 @@
    "t": "jahr",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "2 400 € liegen 2 Jahre bei 4 %. Wie viel mehr bringt Zinseszins als einfache Zinsen (jedes Jahr nur Zinsen vom Anfangskapital)?"
@@ -902,6 +903,7 @@
    "t": "jahr",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "2 000 € werden mit 5 % Zinseszins angelegt. Wie hoch ist das Kapital nach 3 Jahren? Rechne Jahr für Jahr."
@@ -918,6 +920,7 @@
    "t": "jahr",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "600 € werden mit 10 % Zinseszins angelegt. Wie hoch ist das Kapital nach 3 Jahren? Rechne Jahr für Jahr."
@@ -934,6 +937,7 @@
    "t": "jahr",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "5 000 € werden mit 8 % Zinseszins angelegt. Wie hoch ist das Kapital nach 2 Jahren? Rechne Jahr für Jahr."
@@ -950,6 +954,7 @@
    "t": "jahr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "750 € liegen 3 Jahre bei 10 %. Wie viel mehr bringt Zinseszins als einfache Zinsen (jedes Jahr nur Zinsen vom Anfangskapital)?"
@@ -966,6 +971,7 @@
    "t": "jahr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "1 250 € liegen 3 Jahre bei 6 %. Wie viel mehr bringt Zinseszins als einfache Zinsen (jedes Jahr nur Zinsen vom Anfangskapital)?"
@@ -982,6 +988,7 @@
    "t": "jahr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "750 € werden mit 8 % Zinseszins angelegt. Wie viel Zinsen gibt es im zweiten Jahr?"
@@ -998,6 +1005,7 @@
    "t": "jahr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 200 € werden mit 10 % Zinseszins angelegt. Wie viel Zinsen gibt es im zweiten Jahr?"
@@ -1014,6 +1022,7 @@
    "t": "jahr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "2 400 € liegen 2 Jahre bei 1 %. Wie viel mehr bringt Zinseszins als einfache Zinsen (jedes Jahr nur Zinsen vom Anfangskapital)?"
@@ -1030,6 +1039,7 @@
    "t": "jahr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "2 400 € werden mit 1 % Zinseszins angelegt. Wie viel Zinsen gibt es im zweiten Jahr?"
@@ -1563,6 +1573,7 @@
    "t": "faktor",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kapital wird jedes Jahr mit dem Faktor q = 1,005 multipliziert. Wie hoch ist der Zinssatz in %?"
@@ -1579,6 +1590,7 @@
    "t": "faktor",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kapital wird jedes Jahr mit dem Faktor q = 1,05 multipliziert. Wie hoch ist der Zinssatz in %?"
@@ -1610,6 +1622,7 @@
    "t": "faktor",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Wert einer Maschine wird jährlich mit q = 0,9 multipliziert. Um wie viel Prozent sinkt der Wert pro Jahr?"
@@ -1626,6 +1639,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kapital wird jedes Jahr mit dem Faktor q = 1,08 multipliziert. Wie hoch ist der Zinssatz in %?"
@@ -1642,6 +1656,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Wert einer Maschine wird jährlich mit q = 0,88 multipliziert. Um wie viel Prozent sinkt der Wert pro Jahr?"
@@ -1673,6 +1688,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Wert einer Maschine wird jährlich mit q = 0,95 multipliziert. Um wie viel Prozent sinkt der Wert pro Jahr?"
@@ -2252,6 +2268,7 @@
    "t": "formel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "2 000 € werden 6 Jahre mit 2,5 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -2286,6 +2303,7 @@
    "t": "formel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "4 000 € werden 11 Jahre mit 1,5 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -2303,6 +2321,7 @@
    "t": "formel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "1 500 € werden 12 Jahre mit 5 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -2320,6 +2339,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 000 € werden 14 Jahre mit 10 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -2337,6 +2357,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 000 € werden 10 Jahre mit 8 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -2371,6 +2392,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "8 000 € werden 14 Jahre mit 4 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -2388,6 +2410,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "1 500 € werden 8 Jahre mit 4 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -2405,6 +2428,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "8 000 € werden 9 Jahre mit 10 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -2983,6 +3007,7 @@
    "t": "rueck",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Aus 4 000 € werden in einem Jahr 4 080 €. Wie hoch ist der Zinssatz in %?"
@@ -2999,6 +3024,7 @@
    "t": "rueck",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 2 Jahren mit 3 % Zinseszins sind 1 060,90 € auf dem Konto. Wie hoch war das Anfangskapital?"
@@ -3015,6 +3041,7 @@
    "t": "rueck",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Aus 1 000 € werden in einem Jahr 1 040 €. Wie hoch ist der Zinssatz in %?"
@@ -3031,6 +3058,7 @@
    "t": "rueck",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Aus 5 000 € werden in einem Jahr 5 250 €. Wie hoch ist der Zinssatz in %?"
@@ -3047,6 +3075,7 @@
    "t": "rueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Aus 3 200 € werden in einem Jahr 3 264 €. Wie hoch ist der Zinssatz in %?"
@@ -3063,6 +3092,7 @@
    "t": "rueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Aus 3 200 € werden in einem Jahr 3 360 €. Wie hoch ist der Zinssatz in %?"
@@ -3079,6 +3109,7 @@
    "t": "rueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Aus 5 000 € werden in einem Jahr 5 125 €. Wie hoch ist der Zinssatz in %?"
@@ -3095,6 +3126,7 @@
    "t": "rueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Aus 2 000 € werden in einem Jahr 2 100 €. Wie hoch ist der Zinssatz in %?"
@@ -3111,6 +3143,7 @@
    "t": "rueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 3 Jahren mit 2 % Zinseszins sind 2 653,02 € auf dem Konto. Wie hoch war das Anfangskapital?"
@@ -3127,6 +3160,7 @@
    "t": "rueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 3 Jahren mit 10 % Zinseszins sind 3 327,50 € auf dem Konto. Wie hoch war das Anfangskapital?"
@@ -3663,6 +3697,7 @@
    "t": "vergleich",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach wie vielen ganzen Jahren hat sich ein Kapital bei 5 % Zinseszins erstmals mindestens verdoppelt?"
@@ -3678,6 +3713,7 @@
    "t": "vergleich",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Auto verliert jedes Jahr 25 % seines Werts. Nach wie vielen ganzen Jahren ist es erstmals weniger als die Hälfte wert?"
@@ -3693,6 +3729,7 @@
    "t": "vergleich",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach wie vielen ganzen Jahren hat sich ein Kapital bei 6 % Zinseszins erstmals mindestens verdoppelt?"
@@ -3708,6 +3745,7 @@
    "t": "vergleich",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Auto verliert jedes Jahr 20 % seines Werts. Nach wie vielen ganzen Jahren ist es erstmals weniger als die Hälfte wert?"
@@ -3723,6 +3761,7 @@
    "t": "vergleich",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Auto verliert jedes Jahr 40 % seines Werts. Nach wie vielen ganzen Jahren ist es erstmals weniger als die Hälfte wert?"
@@ -3738,6 +3777,7 @@
    "t": "vergleich",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Auto verliert jedes Jahr 15 % seines Werts. Nach wie vielen ganzen Jahren ist es erstmals weniger als die Hälfte wert?"
@@ -3753,6 +3793,7 @@
    "t": "vergleich",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach wie vielen ganzen Jahren hat sich ein Kapital bei 8 % Zinseszins erstmals mindestens verdoppelt?"
@@ -3768,6 +3809,7 @@
    "t": "vergleich",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Auto verliert jedes Jahr 30 % seines Werts. Nach wie vielen ganzen Jahren ist es erstmals weniger als die Hälfte wert?"
@@ -3783,6 +3825,7 @@
    "t": "vergleich",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach wie vielen ganzen Jahren hat sich ein Kapital bei 7 % Zinseszins erstmals mindestens verdoppelt?"
@@ -3798,6 +3841,7 @@
    "t": "vergleich",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Auto verliert jedes Jahr 35 % seines Werts. Nach wie vielen ganzen Jahren ist es erstmals weniger als die Hälfte wert?"

@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zuerst baut die Gruppe ein Modell des Zelts aus Holzstäben und Steckverbindern: An jeder Kante des Körpers liegt ein Stab, an jeder Ecke sitzt ein Verbinder. Wie viele Teile (Stäbe und Verbinder zusammen) braucht das Modell?"
@@ -44,6 +45,7 @@
   },
   {
    "k": "b",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Das vordere Dreieck ist unten 2,4 m breit und 1,6 m hoch, das Zelt ist 3 m lang. Wie viel Luft (in m³) ist im Zelt?",
@@ -119,6 +121,7 @@
   },
   {
    "k": "c",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele m² Stoff braucht man für das ganze Zelt – zwei Giebeldreiecke, zwei schräge Dachseiten (je 2 m breit, 3 m lang) und den Boden (2,4 m breit, 3 m lang)? Nähte bleiben unberücksichtigt."
@@ -138,6 +141,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Für die nächste Fahrt soll ein ähnliches Zelt mit ebenfalls 2,4 m Breite für 5 Personen genäht werden. Jede Person braucht mindestens 1,5 m² Bodenfläche. Als Länge stehen 3 m, 3,2 m und 3,5 m zur Auswahl. Welche Länge ist die kürzeste, die ausreicht?"

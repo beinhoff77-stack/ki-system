@@ -1356,6 +1356,7 @@
    "t": "bereich",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Bedingungen I: 11x + 3y ≤ 55, II: x + 2y ≤ 24, x ≥ 0, y ≥ 0. Liegt der Punkt Q(5 | 2) im zulässigen Bereich?",
@@ -1439,6 +1440,7 @@
    "t": "bereich",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Bedingungen I: 7x + 2y ≤ 35, II: x + y ≤ 10, x ≥ 0, y ≥ 0. Liegt der Punkt Q(1 | 6) im zulässigen Bereich?",
@@ -1502,6 +1504,7 @@
    "t": "bereich",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Bedingungen I: x + y ≤ 12, II: 2x + 7y ≤ 49, x ≥ 0, y ≥ 0. Liegt der Punkt Q(10 | 7) im zulässigen Bereich?",
@@ -1565,6 +1568,7 @@
    "t": "bereich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Bedingungen I: 3x + y ≤ 18, II: x + 2y ≤ 16, x ≥ 0, y ≥ 0. Liegt der Punkt Q(0 | 1) im zulässigen Bereich?",
@@ -1628,6 +1632,7 @@
    "t": "bereich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Bedingungen I: 5x + 4y ≤ 30, II: x + 2y ≤ 12, x ≥ 0, y ≥ 0. Liegt der Punkt Q(2 | 6) im zulässigen Bereich?",
@@ -1689,6 +1694,7 @@
    "t": "bereich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Bedingungen I: 2x + y ≤ 12, II: 4x + 5y ≤ 30, x ≥ 0, y ≥ 0. Liegt der Punkt Q(1 | 2) im zulässigen Bereich?",
@@ -1813,6 +1819,7 @@
    "t": "bereich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Bedingungen I: 7x + 2y ≤ 42, II: x + 4y ≤ 32, x ≥ 0, y ≥ 0. Liegt der Punkt Q(6 | 8) im zulässigen Bereich?",
@@ -1876,6 +1883,7 @@
    "t": "bereich",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Bedingungen I: 7x + 2y ≤ 35, II: 2x + 3y ≤ 27, x ≥ 0, y ≥ 0. Liegt der Punkt Q(3 | 1) im zulässigen Bereich?",
@@ -2528,6 +2536,7 @@
    "t": "aufstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Eine Schreinerei stellt x Tische und y Stühle her. Es sollen mindestens 8 Stühle mehr als Tische hergestellt werden. Welche Bedingung passt?"
@@ -2568,6 +2577,7 @@
    "t": "aufstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Eine Näherei stellt x T-Shirts und y Pullover her. Es sollen mindestens 6 Pullover mehr als T-Shirts hergestellt werden. Welche Bedingung passt?"
@@ -2588,6 +2598,7 @@
    "t": "aufstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Eine Werkstatt stellt x Rucksäcke und y Taschen her. Es sollen mindestens 6 Taschen mehr als Rucksäcke hergestellt werden. Welche Bedingung passt?"
@@ -2688,6 +2699,7 @@
    "t": "aufstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Eine Näherei stellt x T-Shirts und y Pullover her. Es sollen mindestens 8 Pullover mehr als T-Shirts hergestellt werden. Welche Bedingung passt?"
@@ -3576,6 +3588,7 @@
    "t": "ecken",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Eckpunkt P, in dem sich 2x + y = 20 und 2x + 7y = 56 schneiden.",
@@ -3643,6 +3656,7 @@
    "t": "ecken",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Eckpunkt P, in dem sich x + y = 12 und x + 5y = 20 schneiden.",
@@ -3710,6 +3724,7 @@
    "t": "ecken",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Wo schneidet die Randgerade 5x + 3y = 55 die x-Achse?",
@@ -3733,6 +3748,7 @@
    "t": "ecken",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Eckpunkt P, in dem sich 2x + y = 24 und x + 10y = 50 schneiden.",
@@ -3800,6 +3816,7 @@
    "t": "ecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Eckpunkt P, in dem sich 3x + y = 15 und x + 4y = 16 schneiden.",
@@ -3867,6 +3884,7 @@
    "t": "ecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Wo schneidet die Randgerade 4x + y = 28 die x-Achse?",
@@ -3890,6 +3908,7 @@
    "t": "ecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Eckpunkt P, in dem sich x + y = 11 und x + 4y = 20 schneiden.",
@@ -3957,6 +3976,7 @@
    "t": "ecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Eckpunkt P, in dem sich 4x + 3y = 44 und 3x + 5y = 55 schneiden.",
@@ -4024,6 +4044,7 @@
    "t": "ecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Wo schneidet die Randgerade 2x + y = 10 die x-Achse?",
@@ -4047,6 +4068,7 @@
    "t": "ecken",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Wo schneidet die Randgerade 3x + 2y = 27 die x-Achse?",
@@ -4647,6 +4669,7 @@
    "t": "optimum",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (4 | 0), (3 | 3), (0 | 4). In welchem Eckpunkt wird Z = 7x + 3y maximal?",
@@ -4670,6 +4693,7 @@
    "t": "optimum",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (4 | 0), (3 | 9), (0 | 10). In welchem Eckpunkt wird Z = 5x + y maximal?",
@@ -4693,6 +4717,7 @@
    "t": "optimum",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (6 | 0), (3 | 10), (0 | 11). Wie groß ist das Maximum von Z = 7x + 6y?"
@@ -4708,6 +4733,7 @@
    "t": "optimum",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (7 | 0), (4 | 4), (0 | 5). Wie groß ist das Maximum von Z = 6x + 4y?"
@@ -4723,6 +4749,7 @@
    "t": "optimum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (6 | 0), (3 | 8), (0 | 12). In welchem Eckpunkt wird Z = 2x + 9y maximal?",
@@ -4746,6 +4773,7 @@
    "t": "optimum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (6 | 0), (3 | 5), (0 | 6). Wie groß ist das Maximum von Z = 6x + 7y?"
@@ -4761,6 +4789,7 @@
    "t": "optimum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (7 | 0), (4 | 6), (0 | 9). In welchem Eckpunkt wird Z = 2x + 8y maximal?",
@@ -4784,6 +4813,7 @@
    "t": "optimum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (11 | 0), (9 | 3), (0 | 4). In welchem Eckpunkt wird Z = x + 2y maximal?",
@@ -4807,6 +4837,7 @@
    "t": "optimum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (5 | 0), (4 | 5), (0 | 7). Wie groß ist das Maximum von Z = 6x + 9y?"
@@ -4822,6 +4853,7 @@
    "t": "optimum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Der zulässige Bereich hat die Ecken (0 | 0), (4 | 0), (2 | 4), (0 | 6). In welchem Eckpunkt wird Z = x + 6y maximal?",
@@ -5421,6 +5453,7 @@
    "t": "sach",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Werkstatt stellt x Rucksäcke und y Taschen her. Bedingungen: I: x + y ≤ 10, II: x + 7y ≤ 28, x ≥ 0, y ≥ 0. Gewinn: G = 4x + 11y (in €). Die Ecken des Bereichs sind (0 | 0), (10 | 0), (7 | 3), (0 | 4). Wie viele Rucksäcke und Taschen sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5444,6 +5477,7 @@
    "t": "sach",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Bäckerei stellt x Kuchen und y Torten her. Bedingungen: I: 7x + 3y ≤ 42, II: x + y ≤ 10, x ≥ 0, y ≥ 0. Gewinn: G = 9x + 12y (in €). Die Ecken des Bereichs sind (0 | 0), (6 | 0), (3 | 7), (0 | 10). Wie viele Kuchen und Torten sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5467,6 +5501,7 @@
    "t": "sach",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Schreinerei stellt x Tische und y Stühle her. Bedingungen: I: 5x + 2y ≤ 45, II: x + 7y ≤ 42, x ≥ 0, y ≥ 0. Gewinn: G = 12x + 4y (in €). Die Ecken des Bereichs sind (0 | 0), (9 | 0), (7 | 5), (0 | 6). Wie viele Tische und Stühle sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5490,6 +5525,7 @@
    "t": "sach",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Werkstatt stellt x Rucksäcke und y Taschen her. Bedingungen: I: 3x + 4y ≤ 36, II: x + 4y ≤ 20, x ≥ 0, y ≥ 0. Gewinn: G = 15x + 4y (in €). Die Ecken des Bereichs sind (0 | 0), (12 | 0), (8 | 3), (0 | 5). Wie viele Rucksäcke und Taschen sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5513,6 +5549,7 @@
    "t": "sach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Bäckerei stellt x Kuchen und y Torten her. Bedingungen: I: 4x + 5y ≤ 48, II: x + 7y ≤ 35, x ≥ 0, y ≥ 0. Gewinn: G = 13x + 10y (in €). Die Ecken des Bereichs sind (0 | 0), (12 | 0), (7 | 4), (0 | 5). Wie viele Kuchen und Torten sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5536,6 +5573,7 @@
    "t": "sach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Schreinerei stellt x Tische und y Stühle her. Bedingungen: I: 6x + y ≤ 54, II: x + 2y ≤ 20, x ≥ 0, y ≥ 0. Gewinn: G = 13x + 9y (in €). Die Ecken des Bereichs sind (0 | 0), (9 | 0), (8 | 6), (0 | 10). Wie viele Tische und Stühle sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5559,6 +5597,7 @@
    "t": "sach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Werkstatt stellt x Rucksäcke und y Taschen her. Bedingungen: I: 4x + y ≤ 28, II: 2x + 3y ≤ 24, x ≥ 0, y ≥ 0. Gewinn: G = 8x + 14y (in €). Die Ecken des Bereichs sind (0 | 0), (7 | 0), (6 | 4), (0 | 8). Wie viele Rucksäcke und Taschen sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5582,6 +5621,7 @@
    "t": "sach",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Eine Näherei stellt x T-Shirts und y Pullover her. Bedingungen: I: 3x + 2y ≤ 21, II: x + 5y ≤ 20, x ≥ 0, y ≥ 0. Gewinn: G = 15x + 2y (in €). Die Ecken des Bereichs sind (0 | 0), (7 | 0), (5 | 3), (0 | 4). Wie viele T-Shirts und Pullover sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5605,6 +5645,7 @@
    "t": "sach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Werkstatt stellt x Rucksäcke und y Taschen her. Bedingungen: I: 5x + 2y ≤ 20, II: x + y ≤ 7, x ≥ 0, y ≥ 0. Gewinn: G = 11x + 15y (in €). Die Ecken des Bereichs sind (0 | 0), (4 | 0), (2 | 5), (0 | 7). Wie viele Rucksäcke und Taschen sollen hergestellt werden, damit der Gewinn am größten ist?",
@@ -5628,6 +5669,7 @@
    "t": "sach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Eine Bäckerei stellt x Kuchen und y Torten her. Bedingungen: I: 3x + 2y ≤ 36, II: x + 2y ≤ 16, x ≥ 0, y ≥ 0. Gewinn: G = 10x + 9y (in €). Die Ecken des Bereichs sind (0 | 0), (12 | 0), (10 | 3), (0 | 8). Wie viele Kuchen und Torten sollen hergestellt werden, damit der Gewinn am größten ist?",

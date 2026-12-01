@@ -1088,6 +1088,7 @@
    "t": "erkennen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zuordnung ist indirekt proportional?"
@@ -1108,6 +1109,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "3 Personen brauchen für eine Arbeit 6 Stunden, 9 Personen brauchen 3 Stunden. Kann das indirekt proportional sein?"
@@ -1127,6 +1129,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zuordnung ist indirekt proportional?"
@@ -1147,6 +1150,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "2 Personen brauchen für eine Arbeit 12 Stunden, 6 Personen brauchen 11 Stunden. Kann das indirekt proportional sein?"
@@ -1166,6 +1170,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "3 Personen brauchen für eine Arbeit 15 Stunden, 9 Personen brauchen 5 Stunden. Kann das indirekt proportional sein?"
@@ -1185,6 +1190,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zuordnung ist indirekt proportional?"
@@ -1205,6 +1211,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zuordnung ist indirekt proportional?"
@@ -1225,6 +1232,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "5 Personen brauchen für eine Arbeit 18 Stunden, 10 Personen brauchen 16 Stunden. Kann das indirekt proportional sein?"
@@ -1244,6 +1252,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "2 Personen brauchen für eine Arbeit 12 Stunden, 4 Personen brauchen 6 Stunden. Kann das indirekt proportional sein?"
@@ -1263,6 +1272,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "2 Personen brauchen für eine Arbeit 18 Stunden, 4 Personen brauchen 9 Stunden. Kann das indirekt proportional sein?"
@@ -2020,6 +2030,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Zuordnung Helfer → Minuten ist indirekt proportional. Ergänze den fehlenden Wert.",
@@ -2050,6 +2061,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Zuordnung Helfer → Minuten ist indirekt proportional. Ergänze den fehlenden Wert.",
@@ -2110,6 +2122,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Zuordnung Helfer → Minuten ist indirekt proportional. Ergänze den fehlenden Wert.",
@@ -3583,6 +3596,7 @@
    "t": "erkennen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung in der Tabelle indirekt proportional?",
@@ -3621,6 +3635,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu einer indirekten Proportionalität. Ergänze den fehlenden Wert.",
@@ -3655,6 +3670,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung in der Tabelle indirekt proportional?",
@@ -3693,6 +3709,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu einer indirekten Proportionalität. Ergänze den fehlenden Wert.",
@@ -3742,6 +3759,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu einer indirekten Proportionalität. Ergänze den fehlenden Wert.",
@@ -3776,6 +3794,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung in der Tabelle indirekt proportional?",
@@ -3814,6 +3833,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung in der Tabelle indirekt proportional?",
@@ -3852,6 +3872,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu einer indirekten Proportionalität. Ergänze den fehlenden Wert.",
@@ -3886,6 +3907,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung in der Tabelle indirekt proportional?",
@@ -3924,6 +3946,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung in der Tabelle indirekt proportional?",
@@ -4386,6 +4409,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "4 Bagger heben eine Baugrube in 30 Tagen aus. Wie lange brauchen 5 Bagger?"
@@ -4438,6 +4462,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "6 Bagger heben eine Baugrube in 9 Tagen aus. Wie lange brauchen 8 Bagger?"
@@ -4454,6 +4479,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "6 Bagger heben eine Baugrube in 4 Tagen aus. Wie lange brauchen 2 Bagger?"
@@ -5748,6 +5774,7 @@
    "t": "darstellen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Graph gehört zu einer indirekten Proportionalität?",
@@ -5798,6 +5825,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Graph gehört zu einer indirekten Proportionalität?",
@@ -5848,6 +5876,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Liegt der Punkt Q(3 | 16) auf dem Graphen von y = 48 : x?"
@@ -5867,6 +5896,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Liegt der Punkt Q(8 | 5) auf dem Graphen von y = 40 : x?"
@@ -5902,6 +5932,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Graph gehört zu einer indirekten Proportionalität?",
@@ -5952,6 +5983,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der Punkt P liegt auf der Hyperbel. Welchen y-Wert hat die Hyperbel bei x = 6?",
@@ -5997,6 +6029,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der Punkt P liegt auf der Hyperbel. Welchen y-Wert hat die Hyperbel bei x = 4?",
@@ -6042,6 +6075,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der Punkt P liegt auf der Hyperbel. Welchen y-Wert hat die Hyperbel bei x = 6?",
@@ -6087,6 +6121,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der Punkt P liegt auf der Hyperbel. Welchen y-Wert hat die Hyperbel bei x = 4?",
@@ -6132,6 +6167,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Liegt der Punkt Q(3 | 17) auf dem Graphen von y = 48 : x?"
@@ -6712,6 +6748,7 @@
    "t": "darstellen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -6749,6 +6786,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -6786,6 +6824,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -6823,6 +6862,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -6879,6 +6919,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -6916,6 +6957,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -6953,6 +6995,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -6990,6 +7033,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -7027,6 +7071,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -7064,6 +7109,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Zuordnung zeigt die Tabelle?",
@@ -7976,6 +8022,7 @@
    "t": "rechnen",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Packung Müsli (1200 g) reicht für 8 Portionen zu 150 g. Wie viele Portionen sind es, wenn eine Portion 75 g hat?"
@@ -8010,6 +8057,7 @@
    "t": "rechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Packung Müsli (1200 g) reicht für 8 Portionen zu 150 g. Wie viele Portionen sind es, wenn eine Portion 50 g hat?"
@@ -8040,6 +8088,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Packung Müsli (900 g) reicht für 6 Portionen zu 150 g. Wie viele Portionen sind es, wenn eine Portion 75 g hat?"
@@ -8055,6 +8104,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Packung Müsli (1200 g) reicht für 12 Portionen zu 100 g. Wie viele Portionen sind es, wenn eine Portion 75 g hat?"

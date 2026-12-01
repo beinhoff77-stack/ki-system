@@ -930,6 +930,7 @@
    "t": "abweichung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 16; 24; 3; 6; 18; 17. Welcher Wert weicht am stärksten vom Mittelwert ab? Gib den Wert an."
@@ -945,6 +946,7 @@
    "t": "abweichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 10; 16; 7; 5; 2 (Mittelwert 8). Berechne die Abweichung des Wertes 7 vom Mittelwert."
@@ -960,6 +962,7 @@
    "t": "abweichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 29; 30; 25; 3; 7; 8. Welcher Wert weicht am stärksten vom Mittelwert ab? Gib den Wert an."
@@ -975,6 +978,7 @@
    "t": "abweichung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 22; 10; 28; 14; 8; 8. Welcher Wert weicht am stärksten vom Mittelwert ab? Gib den Wert an."
@@ -990,6 +994,7 @@
    "t": "abweichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 21; 2; 22; 17; 22; 9; 17; 10 (Mittelwert 15). Berechne die Abweichung des Wertes 10 vom Mittelwert."
@@ -1020,6 +1025,7 @@
    "t": "abweichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 4; 27; 8; 12; 29; 10 (Mittelwert 15). Berechne die Abweichung des Wertes 8 vom Mittelwert."
@@ -1035,6 +1041,7 @@
    "t": "abweichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 19; 8; 12; 6; 20 (Mittelwert 13). Berechne die Abweichung des Wertes 8 vom Mittelwert."
@@ -1050,6 +1057,7 @@
    "t": "abweichung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 26; 4; 7; 12; 4; 2; 10; 23. Welcher Wert weicht am stärksten vom Mittelwert ab? Gib den Wert an."
@@ -1622,6 +1630,7 @@
    "t": "varianz",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Abweichungen von 5 Werten vom Mittelwert sind −5; −4; −4; 6; 7. Berechne die Varianz."
@@ -1637,6 +1646,7 @@
    "t": "varianz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Datensatz A: 19; 22; 22; 2; 3; 13; 25; 6. Datensatz B: 16; 24; 24; 11; 12; 4; 8; 13. Welcher hat die größere Varianz?"
@@ -1656,6 +1666,7 @@
    "t": "varianz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Datensatz A: 17; 12; 4; 4; 15; 18; 19; 7. Datensatz B: 17; 17; 13; 25; 10; 23; 14; 25. Welcher hat die größere Varianz?"
@@ -1675,6 +1686,7 @@
    "t": "varianz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Datensatz A: 22; 11; 22; 20; 8; 21; 13; 19. Datensatz B: 11; 10; 12; 15; 6; 21; 10; 3. Welcher hat die größere Varianz?"
@@ -1694,6 +1706,7 @@
    "t": "varianz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Abweichungen von 8 Werten vom Mittelwert sind −10; 7; −3; 6; 6; 7; 1; −14. Berechne die Varianz."
@@ -1709,6 +1722,7 @@
    "t": "varianz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Datensatz A: 5; 13; 5; 3; 19. Datensatz B: 24; 14; 8; 7; 7. Welcher hat die größere Varianz?"
@@ -1728,6 +1742,7 @@
    "t": "varianz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Abweichungen von 5 Werten vom Mittelwert sind 3; −7; −4; 12; −4. Berechne die Varianz."
@@ -1743,6 +1758,7 @@
    "t": "varianz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Datensatz A: 15; 20; 22; 19. Datensatz B: 24; 20; 15; 25. Welcher hat die größere Varianz?"
@@ -1762,6 +1778,7 @@
    "t": "varianz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Abweichungen von 8 Werten vom Mittelwert sind −15; −9; 4; −1; 7; 4; 7; 3. Berechne die Varianz."
@@ -1777,6 +1794,7 @@
    "t": "varianz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Datensatz A: 14; 17; 24; 25; 23; 2; 9; 22. Datensatz B: 1; 3; 1; 1; 20; 4; 19; 15. Welcher hat die größere Varianz?"
@@ -2270,6 +2288,7 @@
    "t": "sigma",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Standardabweichung der Werte 11; 19; 10; 12 auf zwei Nachkommastellen."
@@ -2286,6 +2305,7 @@
    "t": "sigma",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat die Standardabweichung σ = 4. Wie groß ist die Varianz?"
@@ -2317,6 +2337,7 @@
    "t": "sigma",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Standardabweichung der Werte 3; 14; 4; 17; 12 auf zwei Nachkommastellen."
@@ -2333,6 +2354,7 @@
    "t": "sigma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Standardabweichung der Werte 16; 17; 11; 8 auf zwei Nachkommastellen."
@@ -2349,6 +2371,7 @@
    "t": "sigma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat die Standardabweichung σ = 6. Wie groß ist die Varianz?"
@@ -2364,6 +2387,7 @@
    "t": "sigma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat die Standardabweichung σ = 3. Wie groß ist die Varianz?"
@@ -2379,6 +2403,7 @@
    "t": "sigma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Standardabweichung der Werte 2; 13; 4; 4; 2 auf zwei Nachkommastellen."
@@ -2395,6 +2420,7 @@
    "t": "sigma",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Standardabweichung der Werte 9; 10; 18; 11 auf zwei Nachkommastellen."
@@ -3035,6 +3061,7 @@
    "t": "eigenschaften",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat σ = 5. Jeder Wert wird zuerst mit 3 multipliziert, danach wird 4 addiert. Wie groß ist die neue Standardabweichung?"
@@ -3050,6 +3077,7 @@
    "t": "eigenschaften",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat σ = 3. Jeder Wert wird mit 2 multipliziert. Wie groß ist die neue Standardabweichung?"
@@ -3065,6 +3093,7 @@
    "t": "eigenschaften",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat σ = 4. Jeder Wert wird mit 0,5 multipliziert. Wie groß ist die neue Standardabweichung?"
@@ -3095,6 +3124,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat σ = 2. Jeder Wert wird zuerst mit 2 multipliziert, danach wird 9 addiert. Wie groß ist die neue Standardabweichung?"
@@ -3130,6 +3160,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat σ = 2,5. Jeder Wert wird mit 3 multipliziert. Wie groß ist die neue Standardabweichung?"
@@ -3145,6 +3176,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat σ = 6. Jeder Wert wird mit (−3) multipliziert. Wie groß ist die neue Standardabweichung?"
@@ -3160,6 +3192,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Datensatz hat σ = 2,5. Jeder Wert wird mit (−2) multipliziert. Wie groß ist die neue Standardabweichung?"
@@ -3675,6 +3708,7 @@
    "t": "deuten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 6; 6; 6; 7; 13; 16. Es gilt x̄ = 9 und σ = 4. Wie viele Werte liegen im Bereich x̄ − σ bis x̄ + σ (Grenzen eingeschlossen)?"
@@ -3690,6 +3724,7 @@
    "t": "deuten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei einer Messreihe ist x̄ = 66 und σ = 9. Liegt der Wert 53 im Bereich x̄ − σ bis x̄ + σ?"
@@ -3709,6 +3744,7 @@
    "t": "deuten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 6; 7; 9; 9; 9; 9; 12; 13; 18; 18. Es gilt x̄ = 11 und σ = 4. Wie viele Werte liegen im Bereich x̄ − σ bis x̄ + σ (Grenzen eingeschlossen)?"
@@ -3724,6 +3760,7 @@
    "t": "deuten",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Gruppe 1: x̄ = 58, σ = 3. Gruppe 2: x̄ = 66, σ = 11. Welche Aussage folgt sicher?"
@@ -3744,6 +3781,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Gruppe 1: x̄ = 52, σ = 2. Gruppe 2: x̄ = 65, σ = 15. Welche Aussage folgt sicher?"
@@ -3764,6 +3802,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei einer Messreihe ist x̄ = 50 und σ = 7. Liegt der Wert 49 im Bereich x̄ − σ bis x̄ + σ?"
@@ -3783,6 +3822,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Gruppe 1: x̄ = 53, σ = 4. Gruppe 2: x̄ = 70, σ = 9. Welche Aussage folgt sicher?"
@@ -3803,6 +3843,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei einer Messreihe ist x̄ = 34 und σ = 10. Liegt der Wert 37 im Bereich x̄ − σ bis x̄ + σ?"
@@ -3822,6 +3863,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei einer Messreihe ist x̄ = 55 und σ = 3. Liegt der Wert 49 im Bereich x̄ − σ bis x̄ + σ?"
@@ -3841,6 +3883,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Werte: 4; 5; 8; 11; 11; 14; 15; 20. Es gilt x̄ = 11 und σ = 5. Wie viele Werte liegen im Bereich x̄ − σ bis x̄ + σ (Grenzen eingeschlossen)?"

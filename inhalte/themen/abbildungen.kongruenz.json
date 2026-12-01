@@ -3509,6 +3509,7 @@
    "t": "achsenspiegelung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−7 | 8) an der senkrechten Achse durch (1 | 0).",
@@ -3553,6 +3554,7 @@
    "t": "achsenspiegelung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−4 | −2) an der senkrechten Achse durch (−1 | 0).",
@@ -3597,6 +3599,7 @@
    "t": "achsenspiegelung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−3 | −6) an der waagrechten Achse durch (0 | 3).",
@@ -3641,6 +3644,7 @@
    "t": "achsenspiegelung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(1 | 1) an der senkrechten Achse durch (2 | 0).",
@@ -3685,6 +3689,7 @@
    "t": "achsenspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(7 | 6) an der senkrechten Achse durch (−5 | 0).",
@@ -3729,6 +3734,7 @@
    "t": "achsenspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(4 | −4) an der senkrechten Achse durch (1 | 0).",
@@ -3773,6 +3779,7 @@
    "t": "achsenspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(7 | 1) an der waagrechten Achse durch (0 | 5).",
@@ -3817,6 +3824,7 @@
    "t": "achsenspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−3 | −2) an der waagrechten Achse durch (0 | −5).",
@@ -3861,6 +3869,7 @@
    "t": "achsenspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−2 | −1) an der senkrechten Achse durch (5 | 0).",
@@ -3905,6 +3914,7 @@
    "t": "achsenspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−2 | −6) an der senkrechten Achse durch (5 | 0).",
@@ -4582,6 +4592,7 @@
    "t": "punktspiegelung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(6 | −3) am Punkt Z(−2 | 3).",
@@ -4628,6 +4639,7 @@
    "t": "punktspiegelung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−7 | 7) am Punkt Z(−2 | 2).",
@@ -4674,6 +4686,7 @@
    "t": "punktspiegelung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−1 | 5) am Punkt Z(2 | 4).",
@@ -4720,6 +4733,7 @@
    "t": "punktspiegelung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(7 | 1) am Punkt Z(3 | 3).",
@@ -4766,6 +4780,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−4 | −6) am Punkt Z(3 | 2).",
@@ -4812,6 +4827,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(6 | 2) am Punkt Z(1 | 4).",
@@ -4858,6 +4874,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−1 | −1) am Punkt Z(−2 | 2).",
@@ -4904,6 +4921,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(−5 | −5) am Punkt Z(3 | −3).",
@@ -4950,6 +4968,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(5 | 6) am Punkt Z(−3 | 4).",
@@ -4996,6 +5015,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle P(3 | 7) am Punkt Z(1 | 4).",
@@ -5584,6 +5604,7 @@
    "t": "verschiebung",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(−6 | 6) wird auf P'(−12 | 9) verschoben. Gib den Verschiebungspfeil an.",
@@ -5630,6 +5651,7 @@
    "t": "verschiebung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(−6 | −7) wird auf P'(−9 | −5) verschoben. Gib den Verschiebungspfeil an.",
@@ -5676,6 +5698,7 @@
    "t": "verschiebung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(−6 | −5) wird auf P'(−1 | −1) verschoben. Gib den Verschiebungspfeil an.",
@@ -5722,6 +5745,7 @@
    "t": "verschiebung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(−7 | −4) wird auf P'(−2 | −9) verschoben. Gib den Verschiebungspfeil an.",
@@ -5768,6 +5792,7 @@
    "t": "verschiebung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(7 | 3) wird auf P'(6 | −3) verschoben. Gib den Verschiebungspfeil an.",
@@ -5814,6 +5839,7 @@
    "t": "verschiebung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(−3 | 3) wird auf P'(1 | 7) verschoben. Gib den Verschiebungspfeil an.",
@@ -5860,6 +5886,7 @@
    "t": "verschiebung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(3 | 7) wird auf P'(2 | 9) verschoben. Gib den Verschiebungspfeil an.",
@@ -5906,6 +5933,7 @@
    "t": "verschiebung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(7 | 1) wird auf P'(1 | −1) verschoben. Gib den Verschiebungspfeil an.",
@@ -5952,6 +5980,7 @@
    "t": "verschiebung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(7 | 6) wird auf P'(10 | 3) verschoben. Gib den Verschiebungspfeil an.",
@@ -5998,6 +6027,7 @@
    "t": "verschiebung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "P(−2 | 3) wird auf P'(4 | 5) verschoben. Gib den Verschiebungspfeil an.",
@@ -6724,6 +6754,7 @@
    "t": "drehung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Drehe P(−5 | −3) um O(0 | 0) um 90° gegen den Uhrzeigersinn.",
@@ -6770,6 +6801,7 @@
    "t": "drehung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "P(−5 | −4) wurde um O(0 | 0) gedreht und liegt jetzt bei P'(−4 | 5). Um welchen Winkel gegen den Uhrzeigersinn wurde gedreht?",
@@ -6818,6 +6850,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "P(4 | 6) wurde um O(0 | 0) gedreht und liegt jetzt bei P'(−4 | −6). Um welchen Winkel gegen den Uhrzeigersinn wurde gedreht?",
@@ -6866,6 +6899,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "P(−2 | 7) wurde um O(0 | 0) gedreht und liegt jetzt bei P'(−7 | −2). Um welchen Winkel gegen den Uhrzeigersinn wurde gedreht?",
@@ -6914,6 +6948,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Drehe P(2 | 1) um O(0 | 0) um 90° gegen den Uhrzeigersinn.",
@@ -6960,6 +6995,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Drehe P(3 | 5) um O(0 | 0) um 90° gegen den Uhrzeigersinn.",
@@ -7006,6 +7042,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Drehe P(−4 | 7) um O(0 | 0) um 270° gegen den Uhrzeigersinn.",
@@ -7052,6 +7089,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Drehe P(−6 | 5) um O(0 | 0) um 90° gegen den Uhrzeigersinn.",
@@ -7713,6 +7751,7 @@
    "t": "symmetrie",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Symmetrieachsen hat der Großbuchstabe Z in Blockschrift?"
@@ -7728,6 +7767,7 @@
    "t": "symmetrie",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Symmetrieachsen hat der Großbuchstabe X in Blockschrift?"
@@ -7974,6 +8014,7 @@
    "t": "symmetrie",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Symmetrieachsen hat der Großbuchstabe K in Blockschrift?"
@@ -8857,6 +8898,7 @@
    "t": "eigenschaften",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Das Dreieck ABC wird auf A'B'C' (gestrichelt) abgebildet. Welche Abbildung ist es?",
@@ -8961,6 +9003,7 @@
    "t": "eigenschaften",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Das Dreieck ABC wird auf A'B'C' (gestrichelt) abgebildet. Welche Abbildung ist es?",
@@ -9065,6 +9108,7 @@
    "t": "eigenschaften",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Das Dreieck ABC wird auf A'B'C' (gestrichelt) abgebildet. Welche Abbildung ist es?",
@@ -9209,6 +9253,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Das Dreieck ABC wird auf A'B'C' (gestrichelt) abgebildet. Welche Abbildung ist es?",
@@ -9353,6 +9398,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Das Dreieck ABC wird auf A'B'C' (gestrichelt) abgebildet. Welche Abbildung ist es?",
@@ -12554,6 +12600,7 @@
    "t": "mittelsenkrechte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie weit ist C(4 | 3) von der waagrechten Geraden g durch (0 | 6) entfernt? (1 Einheit = 1 cm)",
@@ -12607,6 +12654,7 @@
    "t": "mittelsenkrechte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie weit ist C(0 | −2) von der waagrechten Geraden g durch (0 | 5) entfernt? (1 Einheit = 1 cm)",
@@ -12744,6 +12792,7 @@
    "t": "mittelsenkrechte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie weit ist P(6 | 7) von der waagrechten Geraden g durch (0 | 5) entfernt? (1 Einheit = 1 cm)",
@@ -13434,6 +13483,7 @@
    "t": "winkelhalbierende",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben sind die waagrechte Gerade g durch (0 | 3) und die senkrechte Gerade h durch (2 | 0). Welcher Punkt ist von g und h gleich weit entfernt?",
@@ -13680,6 +13730,7 @@
    "t": "winkelhalbierende",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben sind die waagrechte Gerade g durch (0 | 1) und die senkrechte Gerade h durch (−1 | 0). Welcher Punkt ist von g und h gleich weit entfernt?",
@@ -13733,6 +13784,7 @@
    "t": "winkelhalbierende",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben sind die waagrechte Gerade g durch (0 | 1) und die senkrechte Gerade h durch (−2 | 0). Welcher Punkt ist von g und h gleich weit entfernt?",
@@ -14346,6 +14398,7 @@
    "t": "vierecke_ordnen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Viereck ist abgebildet (maßstäblich gezeichnet)? Wähle die genaueste Bezeichnung.",
@@ -14431,6 +14484,7 @@
    "t": "vierecke_ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Viereck ist abgebildet (maßstäblich gezeichnet)? Wähle die genaueste Bezeichnung.",
@@ -14516,6 +14570,7 @@
    "t": "vierecke_ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Viereck ist abgebildet (maßstäblich gezeichnet)? Wähle die genaueste Bezeichnung.",
@@ -14641,6 +14696,7 @@
    "t": "vierecke_ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Viereck ist abgebildet (maßstäblich gezeichnet)? Wähle die genaueste Bezeichnung.",
@@ -15243,6 +15299,7 @@
    "t": "gegenvektor",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (1 | −5) entsteht der Bildpunkt P'(3 | −3). Berechne den Urpunkt P.",
@@ -15266,6 +15323,7 @@
    "t": "gegenvektor",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (6 | 7) entsteht der Bildpunkt P'(4 | 9). Berechne den Urpunkt P.",
@@ -15289,6 +15347,7 @@
    "t": "gegenvektor",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (−7 | −5) entsteht der Bildpunkt P'(−9 | −7). Berechne den Urpunkt P.",
@@ -15312,6 +15371,7 @@
    "t": "gegenvektor",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (5 | 0) entsteht der Bildpunkt P'(1 | 2). Berechne den Urpunkt P.",
@@ -15335,6 +15395,7 @@
    "t": "gegenvektor",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (−4 | −4) entsteht der Bildpunkt P'(2 | −2). Berechne den Urpunkt P.",
@@ -15358,6 +15419,7 @@
    "t": "gegenvektor",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (5 | −4) entsteht der Bildpunkt P'(10 | 1). Berechne den Urpunkt P.",
@@ -15381,6 +15443,7 @@
    "t": "gegenvektor",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (−2 | 5) entsteht der Bildpunkt P'(−6 | 2). Berechne den Urpunkt P.",
@@ -15404,6 +15467,7 @@
    "t": "gegenvektor",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (−3 | −2) entsteht der Bildpunkt P'(−6 | −6). Berechne den Urpunkt P.",
@@ -15427,6 +15491,7 @@
    "t": "gegenvektor",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (0 | 6) entsteht der Bildpunkt P'(5 | 8). Berechne den Urpunkt P.",
@@ -15450,6 +15515,7 @@
    "t": "gegenvektor",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Bei der Verschiebung mit v = (7 | 5) entsteht der Bildpunkt P'(1 | 5). Berechne den Urpunkt P.",
@@ -15729,6 +15795,7 @@
    "t": "vektor_koordinaten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Vektor von A(−1 | 4) nach B(3 | −2).",
@@ -15798,6 +15865,7 @@
    "t": "vektor_koordinaten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Vektor von A(0 | −3) nach B(−5 | 2).",
@@ -15821,6 +15889,7 @@
    "t": "vektor_koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe P(1 | 1) mit dem Vektor (3 | 4). Wo liegt P′?",
@@ -15844,6 +15913,7 @@
    "t": "vektor_koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe P(−2 | 5) mit dem Vektor (6 | −1). Wo liegt P′?",
@@ -15867,6 +15937,7 @@
    "t": "vektor_koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe P(4 | −3) mit dem Vektor (−4 | 2). Wo liegt P′?",
@@ -15890,6 +15961,7 @@
    "t": "vektor_koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe P(0 | 2) mit dem Vektor (5 | 5). Wo liegt P′?",
@@ -15913,6 +15985,7 @@
    "t": "vektor_koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe P(−1 | −1) mit dem Vektor (2 | −3). Wo liegt P′?",
@@ -15936,6 +16009,7 @@
    "t": "vektor_koordinaten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Verschiebe P(3 | 0) mit dem Vektor (−2 | 6). Wo liegt P′?",
@@ -16259,6 +16333,7 @@
    "t": "vektor_drehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Drehe den Vektor (2 | 5) um 90°.",
@@ -16282,6 +16357,7 @@
    "t": "vektor_drehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Drehe den Vektor (−3 | 4) um −90°.",
@@ -16305,6 +16381,7 @@
    "t": "vektor_drehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Drehe den Vektor (6 | −1) um 180°.",
@@ -16328,6 +16405,7 @@
    "t": "vektor_drehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Welcher Vektor entsteht aus (1 | 4) bei einer Drehung um 90°?",
@@ -16351,6 +16429,7 @@
    "t": "vektor_drehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Welcher Vektor entsteht aus (5 | 0) bei einer Drehung um −90°?",
@@ -16374,6 +16453,7 @@
    "t": "vektor_drehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Welcher Vektor entsteht aus (−2 | −3) bei einer Drehung um 180°?",
@@ -16397,6 +16477,7 @@
    "t": "vektor_drehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Welcher Vektor entsteht aus (3 | −2) bei einer Drehung um 90°?",
@@ -16420,6 +16501,7 @@
    "t": "vektor_drehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Welcher Vektor entsteht aus (−4 | 1) bei einer Drehung um −90°?",
@@ -16443,6 +16525,7 @@
    "t": "vektor_drehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Welcher Vektor entsteht aus (0 | −5) bei einer Drehung um 180°?",
@@ -16466,6 +16549,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle den Punkt P(5 | 1) am Zentrum Z(2 | 3).",
@@ -16485,6 +16569,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle den Punkt P(−3 | 4) am Zentrum Z(1 | −1).",
@@ -16504,6 +16589,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle den Punkt P(0 | −5) am Zentrum Z(−2 | 0).",
@@ -16523,6 +16609,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle den Punkt P(7 | −2) am Zentrum Z(3 | 1).",
@@ -16542,6 +16629,7 @@
    "t": "punktspiegelung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Spiegle den Punkt P(−6 | −3) am Zentrum Z(−1 | −2).",

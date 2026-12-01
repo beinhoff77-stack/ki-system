@@ -1495,6 +1495,7 @@
    "t": "scheitel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = −2(x + 6)² − 8 an.",
@@ -1518,6 +1519,7 @@
    "t": "scheitel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = −2(x − 7)² + 1 an.",
@@ -1541,6 +1543,7 @@
    "t": "scheitel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = −3(x − 2)² + 3 an.",
@@ -1564,6 +1567,7 @@
    "t": "scheitel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = −0,5(x + 8)² − 7 an.",
@@ -1587,6 +1591,7 @@
    "t": "scheitel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = −3(x + 5)² + 2 an.",
@@ -1610,6 +1615,7 @@
    "t": "scheitel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = 4(x + 9)² − 9 an.",
@@ -1633,6 +1639,7 @@
    "t": "scheitel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = 3(x − 7)² − 2 an.",
@@ -1656,6 +1663,7 @@
    "t": "scheitel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib den Scheitel der Parabel y = −(x + 7)² − 6 an.",
@@ -2509,6 +2517,7 @@
    "t": "parameter",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie sieht die Parabel y = −0,25(x − 1)² + 2 im Vergleich zur Normalparabel aus?"
@@ -2529,6 +2538,7 @@
    "t": "parameter",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Gleichung gehört zu Graph A?",
@@ -2589,6 +2599,7 @@
    "t": "parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Die Normalparabel wird um 6 nach rechts und um 6 nach unten verschoben. Welche Gleichung hat die neue Parabel?"
@@ -2609,6 +2620,7 @@
    "t": "parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Die Normalparabel wird um 5 nach links und um 1 nach unten verschoben. Welche Gleichung hat die neue Parabel?"
@@ -2629,6 +2641,7 @@
    "t": "parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie sieht die Parabel y = 2(x − 1)² + 2 im Vergleich zur Normalparabel aus?"
@@ -2649,6 +2662,7 @@
    "t": "parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie sieht die Parabel y = 5(x − 1)² im Vergleich zur Normalparabel aus?"
@@ -2669,6 +2683,7 @@
    "t": "parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Die Normalparabel wird um 1 nach rechts und um 6 nach oben verschoben. Welche Gleichung hat die neue Parabel?"
@@ -2689,6 +2704,7 @@
    "t": "parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Die Normalparabel wird um 1 nach links und um 3 nach oben verschoben. Welche Gleichung hat die neue Parabel?"
@@ -3492,6 +3508,7 @@
    "t": "umformen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = x² − 6x + 15.",
@@ -3515,6 +3532,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = x² − 8x + 23.",
@@ -3538,6 +3556,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = x² + 4x + 3.",
@@ -3561,6 +3580,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = x² + 2x − 8.",
@@ -3584,6 +3604,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = −x² + 8x − 21.",
@@ -3607,6 +3628,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = x² − 12x + 33.",
@@ -3630,6 +3652,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = −x² − 2x − 9.",
@@ -3653,6 +3676,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = −x² − 10x − 32.",
@@ -3676,6 +3700,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = −x² − 12x − 41.",
@@ -3699,6 +3724,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme den Scheitel von y = x² + 2x − 7.",
@@ -4482,6 +4508,7 @@
    "t": "nullstellen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = −x² + 2x + 3.",
@@ -4505,6 +4532,7 @@
    "t": "nullstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = −x² − 12x − 35.",
@@ -4528,6 +4556,7 @@
    "t": "nullstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = x² + 12x + 32.",
@@ -4551,6 +4580,7 @@
    "t": "nullstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = −x² − 3x − 2.",
@@ -4574,6 +4604,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = −x² − 9x − 8.",
@@ -4620,6 +4651,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = −x² + 11x − 24.",
@@ -4643,6 +4675,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = −x² − 5x + 14.",
@@ -4666,6 +4699,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = x² − 15x + 56.",
@@ -4689,6 +4723,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Nullstellen von y = 2x² − 28x + 96.",
@@ -5047,6 +5082,7 @@
    "t": "punkte",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(4 | −28) auf dem Graphen von f(x) = −x² − 4x + 4?"
@@ -5067,6 +5103,7 @@
    "t": "punkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(1 | 7) auf dem Graphen von f(x) = x² + 4x + 4?"
@@ -5087,6 +5124,7 @@
    "t": "punkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(2 | 4) auf dem Graphen von f(x) = −x² − 4x + 8?"
@@ -5107,6 +5145,7 @@
    "t": "punkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(−2 | −15) auf dem Graphen von f(x) = 3x² + 6x + 9?"
@@ -5127,6 +5166,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(−1 | −4) auf dem Graphen von f(x) = −x² + 6x + 3?"
@@ -5147,6 +5187,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(2 | 5) auf dem Graphen von f(x) = x² − 2x + 5?"
@@ -5167,6 +5208,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(−2 | −10) auf dem Graphen von f(x) = x² + 6x + 6?"
@@ -5187,6 +5229,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(3 | −11) auf dem Graphen von f(x) = x² − 3x + 7?"
@@ -5207,6 +5250,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(−1 | 8) auf dem Graphen von f(x) = 2x² + 3x + 9?"
@@ -5227,6 +5271,7 @@
    "t": "punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Liegt P(−4 | −31) auf dem Graphen von f(x) = −x² + 2x − 7?"
@@ -5872,6 +5917,7 @@
    "t": "bestimmen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat die Nullstellen x₁ = −3 und x₂ = −1 und geht durch P(0 | −6). Bestimme a in y = a(x − x₁)(x − x₂)."
@@ -5887,6 +5933,7 @@
    "t": "bestimmen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat die Nullstellen x₁ = −3 und x₂ = 5 und geht durch P(1 | 48). Bestimme a in y = a(x − x₁)(x − x₂)."
@@ -5902,6 +5949,7 @@
    "t": "bestimmen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat die Nullstellen x₁ = −1 und x₂ = 1 und geht durch P(0 | −3). Bestimme a in y = a(x − x₁)(x − x₂)."
@@ -5917,6 +5965,7 @@
    "t": "bestimmen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat den Scheitel S(−3 | 2) und geht durch P(−5 | 10). Bestimme a in y = a(x − d)² + e."
@@ -5932,6 +5981,7 @@
    "t": "bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat den Scheitel S(5 | 3) und geht durch P(6 | 4). Bestimme a in y = a(x − d)² + e."
@@ -5947,6 +5997,7 @@
    "t": "bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat den Scheitel S(−1 | 4) und geht durch P(−2 | 3). Bestimme a in y = a(x − d)² + e."
@@ -5962,6 +6013,7 @@
    "t": "bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat den Scheitel S(−3 | 3) und geht durch P(−4 | 2). Bestimme a in y = a(x − d)² + e."
@@ -5977,6 +6029,7 @@
    "t": "bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat die Nullstellen x₁ = −6 und x₂ = −5 und geht durch P(−1 | −40). Bestimme a in y = a(x − x₁)(x − x₂)."
@@ -5992,6 +6045,7 @@
    "t": "bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat die Nullstellen x₁ = 0 und x₂ = 3 und geht durch P(5 | 20). Bestimme a in y = a(x − x₁)(x − x₂)."
@@ -6007,6 +6061,7 @@
    "t": "bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Parabel hat die Nullstellen x₁ = 3 und x₂ = 6 und geht durch P(−1 | 28). Bestimme a in y = a(x − x₁)(x − x₂)."
@@ -6702,6 +6757,7 @@
    "t": "extremwert",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Zahlen haben die Summe 14. Wie groß ist ihr Produkt höchstens?"
@@ -6717,6 +6773,7 @@
    "t": "extremwert",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein rechteckiges Gehege soll mit 100 m Zaun umgeben werden. Welchen größten Flächeninhalt kann es haben?"
@@ -6733,6 +6790,7 @@
    "t": "extremwert",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein rechteckiges Gehege soll mit 116 m Zaun umgeben werden. Welchen größten Flächeninhalt kann es haben?"
@@ -6749,6 +6807,7 @@
    "t": "extremwert",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein rechteckiges Gehege soll mit 72 m Zaun umgeben werden. Welchen größten Flächeninhalt kann es haben?"
@@ -6765,6 +6824,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Zahlen haben die Summe 54. Wie groß ist ihr Produkt höchstens?"
@@ -6780,6 +6840,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Zahlen haben die Summe 44. Wie groß ist ihr Produkt höchstens?"
@@ -6795,6 +6856,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Zahlen haben die Summe 74. Wie groß ist ihr Produkt höchstens?"
@@ -6810,6 +6872,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein rechteckiges Gehege soll mit 96 m Zaun umgeben werden. Welchen größten Flächeninhalt kann es haben?"
@@ -6826,6 +6889,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Zahlen haben die Summe 58. Wie groß ist ihr Produkt höchstens?"
@@ -6841,6 +6905,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein rechteckiges Gehege soll mit 44 m Zaun umgeben werden. Welchen größten Flächeninhalt kann es haben?"
@@ -7347,6 +7412,7 @@
    "t": "schnittpunkte",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Parabel y = x² − 9x + 13 mit der Geraden y = −x − 2 (kleineres x zuerst).",
@@ -7374,6 +7440,7 @@
    "t": "schnittpunkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Parabel y = x² − 6x + 4 mit der Geraden y = −3x + 2 (kleineres x zuerst).",
@@ -7401,6 +7468,7 @@
    "t": "schnittpunkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Parabel y = x² − 4x − 11 mit der Geraden y = −x − 1 (kleineres x zuerst).",
@@ -7428,6 +7496,7 @@
    "t": "schnittpunkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Parabel y = x² − 9x + 4 mit der Geraden y = −3x − 4 (kleineres x zuerst).",
@@ -7455,6 +7524,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Parabel y = x² + 4x mit der Geraden y = 2x + 3 (kleineres x zuerst).",
@@ -7482,6 +7552,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Parabel y = x² − 15 mit der Geraden y = x − 3 (kleineres x zuerst).",
@@ -7509,6 +7580,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die Schnittpunkte der Parabel y = x² − 2x + 1 mit der Geraden y = −3x + 3 (kleineres x zuerst).",
@@ -7536,6 +7608,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele gemeinsame Punkte haben die Parabel y = x² − 8x + 14 und die Gerade y = −2x + 2?"
@@ -7551,6 +7624,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele gemeinsame Punkte haben die Parabel y = x² − 2x + 1 und die Gerade y = 2x − 3?"
@@ -7566,6 +7640,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele gemeinsame Punkte haben die Parabel y = x² + 6x − 5 und die Gerade y = 2x − 2?"
@@ -8147,6 +8222,7 @@
    "t": "spiegeln",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 3)² − 4 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8170,6 +8246,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 2)² − 2 wird an der x-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8193,6 +8270,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 5)² + 3 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8216,6 +8294,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 4)² + 1 wird an der x-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8239,6 +8318,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 2)² + 3 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8262,6 +8342,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 2)² − 5 wird an der x-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8285,6 +8366,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 1)² + 2 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8308,6 +8390,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 4)² − 4 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8331,6 +8414,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x + 3)² − 3 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",
@@ -8354,6 +8438,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Parabel y = (x − 1)² − 1 wird an der y-Achse gespiegelt. Gib den Scheitel der Bildparabel an.",

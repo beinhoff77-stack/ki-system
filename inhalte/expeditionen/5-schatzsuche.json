@@ -31,6 +31,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Du startest bei S (−4 | −2), gehst 6 Kästchen nach rechts und dann 5 Kästchen nach oben. An welchem Punkt stehst du jetzt?",
@@ -76,6 +77,7 @@
   },
   {
    "k": "b",
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Dort schaust du nach Norden und drehst dich um 270° im Uhrzeigersinn. In welche Himmelsrichtung schaust du jetzt?"
@@ -98,6 +100,7 @@
   },
   {
    "k": "c",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Schatztruhe hat ein Zahlenschloss mit 3 Stellen. Jede Stelle ist eine der Ziffern 1, 2, 3, 4 oder 5, und keine Ziffer kommt doppelt vor. Wie viele verschiedene Codes gibt es?"
@@ -115,6 +118,7 @@
   },
   {
    "k": "d",
+   "g": "verknuepfen",
    "y": "zahl",
    "f": {
     "text": "Auf einem Zettel steht: „Der Code ist durch 9 teilbar.“ Dazu gibt es eine Regel: Eine Zahl ist durch 9 teilbar, wenn ihre Quersumme durch 9 teilbar ist. Wie viele dreistellige Codes aus drei verschiedenen Ziffern von 1 bis 5 sind durch 9 teilbar?"
@@ -132,6 +136,7 @@
   },
   {
    "k": "e",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Es kommen 12 Codes in Frage. Jedes Ausprobieren dauert 20 Sekunden. Der Wächter kommt in 5 Minuten zurück. Schaffst du sicher alle Versuche, bevor er da ist?"

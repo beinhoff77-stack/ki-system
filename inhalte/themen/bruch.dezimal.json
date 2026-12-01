@@ -1048,6 +1048,7 @@
    "t": "stellenwerte",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Trage 0,952 in eine Stellenwerttafel mit E, z, h, t ein. Welche Ziffer steht bei z?"
@@ -1063,6 +1064,7 @@
    "t": "stellenwerte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "2 Einer",
@@ -1083,6 +1085,7 @@
    "t": "stellenwerte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "1 Tausendstel",
@@ -1103,6 +1106,7 @@
    "t": "stellenwerte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Trage 2,206 in eine Stellenwerttafel mit E, z, h, t ein. Welche Ziffer steht bei t?"
@@ -1133,6 +1137,7 @@
    "t": "stellenwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "6 Hundertstel",
@@ -1168,6 +1173,7 @@
    "t": "stellenwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Trage 9,969 in eine Stellenwerttafel mit E, z, h, t ein. Welche Ziffer steht bei h?"
@@ -1183,6 +1189,7 @@
    "t": "stellenwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "6 Tausendstel",
@@ -1203,6 +1210,7 @@
    "t": "stellenwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Trage 7,118 in eine Stellenwerttafel mit E, z, h, t ein. Welche Ziffer steht bei t?"
@@ -1613,6 +1621,7 @@
    "t": "vergleichen_ordnen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 8,4 am Zahlenstrahl (von 8 bis 9, 10 gleiche Teile).",
@@ -1636,6 +1645,7 @@
    "t": "vergleichen_ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 1,1 am Zahlenstrahl (von 1 bis 2, 10 gleiche Teile).",
@@ -1659,6 +1669,7 @@
    "t": "vergleichen_ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 5,4 am Zahlenstrahl (von 5 bis 6, 10 gleiche Teile).",
@@ -1682,6 +1693,7 @@
    "t": "vergleichen_ordnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "4,26",
@@ -1702,6 +1714,7 @@
    "t": "vergleichen_ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 0,2 am Zahlenstrahl (von 0 bis 1, 10 gleiche Teile).",
@@ -1725,6 +1738,7 @@
    "t": "vergleichen_ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "0,05",
@@ -1745,6 +1759,7 @@
    "t": "vergleichen_ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "5,1",
@@ -1765,6 +1780,7 @@
    "t": "vergleichen_ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "0,6",
@@ -1785,6 +1801,7 @@
    "t": "vergleichen_ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 2,3 am Zahlenstrahl (von 2 bis 3, 10 gleiche Teile).",
@@ -1808,6 +1825,7 @@
    "t": "vergleichen_ordnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "3,7",
@@ -2144,6 +2162,7 @@
    "t": "runden",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 30,096 auf Hundertstel."
@@ -2159,6 +2178,7 @@
    "t": "runden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 24,1349 auf Hundertstel."
@@ -2174,6 +2194,7 @@
    "t": "runden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 19,022 auf Hundertstel."
@@ -2189,6 +2210,7 @@
    "t": "runden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 19,696 auf Hundertstel."
@@ -2219,6 +2241,7 @@
    "t": "runden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 12,997 auf Hundertstel."
@@ -2234,6 +2257,7 @@
    "t": "runden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 0,297 auf Hundertstel."
@@ -2249,6 +2273,7 @@
    "t": "runden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 8,5757 auf Hundertstel."
@@ -2264,6 +2289,7 @@
    "t": "runden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 8,564 auf Hundertstel."
@@ -2616,6 +2642,7 @@
    "t": "bruch_zu_dezimal",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 18/5 als Dezimalzahl."
@@ -2631,6 +2658,7 @@
    "t": "bruch_zu_dezimal",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 7/2 als Dezimalzahl."
@@ -2646,6 +2674,7 @@
    "t": "bruch_zu_dezimal",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "5,4",
@@ -2666,6 +2695,7 @@
    "t": "bruch_zu_dezimal",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "7,2",
@@ -2686,6 +2716,7 @@
    "t": "bruch_zu_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "1,625",
@@ -2706,6 +2737,7 @@
    "t": "bruch_zu_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 11/5 als Dezimalzahl."
@@ -2721,6 +2753,7 @@
    "t": "bruch_zu_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "3,75",
@@ -2741,6 +2774,7 @@
    "t": "bruch_zu_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 1/8 als Dezimalzahl."
@@ -2756,6 +2790,7 @@
    "t": "bruch_zu_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "7,5",
@@ -2776,6 +2811,7 @@
    "t": "bruch_zu_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 69/20 als Dezimalzahl."
@@ -3226,6 +3262,7 @@
    "t": "dezimal_zu_bruch",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 2,45 als vollständig gekürzten Bruch. Ein Bruch größer als 1 ist erlaubt.",
@@ -3249,6 +3286,7 @@
    "t": "dezimal_zu_bruch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 2,993 als vollständig gekürzten Bruch. Ein Bruch größer als 1 ist erlaubt.",
@@ -3272,6 +3310,7 @@
    "t": "dezimal_zu_bruch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 0,74 als vollständig gekürzten Bruch.",
@@ -3295,6 +3334,7 @@
    "t": "dezimal_zu_bruch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 0,039 als vollständig gekürzten Bruch.",
@@ -3318,6 +3358,7 @@
    "t": "dezimal_zu_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 0,11 als vollständig gekürzten Bruch.",
@@ -3341,6 +3382,7 @@
    "t": "dezimal_zu_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 0,68 als vollständig gekürzten Bruch.",
@@ -3364,6 +3406,7 @@
    "t": "dezimal_zu_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 0,098 als vollständig gekürzten Bruch.",
@@ -3387,6 +3430,7 @@
    "t": "dezimal_zu_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 0,23 als vollständig gekürzten Bruch.",
@@ -3410,6 +3454,7 @@
    "t": "dezimal_zu_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 3,52 als vollständig gekürzten Bruch. Ein Bruch größer als 1 ist erlaubt.",
@@ -3433,6 +3478,7 @@
    "t": "dezimal_zu_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 0,79 als vollständig gekürzten Bruch.",
@@ -3813,6 +3859,7 @@
    "t": "periodisch",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "1,2̅7̅",
@@ -3833,6 +3880,7 @@
    "t": "periodisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "1,714285̅",
@@ -3853,6 +3901,7 @@
    "t": "periodisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "1,409̅",
@@ -3873,6 +3922,7 @@
    "t": "periodisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "1,94",
@@ -3893,6 +3943,7 @@
    "t": "periodisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "1,54̅",
@@ -3913,6 +3964,7 @@
    "t": "periodisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "0,8̅3̅",
@@ -3933,6 +3985,7 @@
    "t": "periodisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "0,1̅5̅",
@@ -3953,6 +4006,7 @@
    "t": "periodisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "1,16",
@@ -3973,6 +4027,7 @@
    "t": "periodisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "0,1̅8̅",
@@ -3993,6 +4048,7 @@
    "t": "periodisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "0,8̅6̅3̅",
@@ -4442,6 +4498,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -4461,6 +4518,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -4499,6 +4557,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -4518,6 +4577,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, die Aussage ist falsch.",
@@ -4537,6 +4597,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -4556,6 +4617,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, die Aussage stimmt.",
@@ -6945,6 +7007,7 @@
    "t": "merkwerte",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Kopfrechnen: Schreibe 0,125 als vollständig gekürzten Bruch.",
@@ -6968,6 +7031,7 @@
    "t": "merkwerte",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Kopfrechnen: Schreibe 2/5 als Dezimalzahl."
@@ -6983,6 +7047,7 @@
    "t": "merkwerte",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Kopfrechnen: Schreibe 20 % als Dezimalzahl."
@@ -6998,6 +7063,7 @@
    "t": "merkwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Kopfrechnen: Schreibe 5/8 als Dezimalzahl."
@@ -7013,6 +7079,7 @@
    "t": "merkwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Kopfrechnen: Schreibe 0,6 als vollständig gekürzten Bruch.",
@@ -7052,6 +7119,7 @@
    "t": "merkwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Kopfrechnen: Schreibe 0,875 als vollständig gekürzten Bruch.",
@@ -7075,6 +7143,7 @@
    "t": "merkwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Kopfrechnen: Schreibe 4/5 als Dezimalzahl."
@@ -7090,6 +7159,7 @@
    "t": "merkwerte",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Kopfrechnen: Schreibe 12,5 % als vollständig gekürzten Bruch.",

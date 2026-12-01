@@ -1355,6 +1355,7 @@
    "t": "quadratwurzel",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl x gilt √x = 2,5?"
@@ -1370,6 +1371,7 @@
    "t": "quadratwurzel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl x gilt √x = 23?"
@@ -1400,6 +1402,7 @@
    "t": "quadratwurzel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl x gilt √x = 25?"
@@ -1415,6 +1418,7 @@
    "t": "quadratwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl x gilt √x = 2,2?"
@@ -1460,6 +1464,7 @@
    "t": "quadratwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl x gilt √x = 9?"
@@ -1475,6 +1480,7 @@
    "t": "quadratwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl x gilt √x = 2,3?"
@@ -1490,6 +1496,7 @@
    "t": "quadratwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welche Zahl x gilt √x = 1,5?"
@@ -2123,6 +2130,7 @@
    "t": "wurzel_dezimal",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √0,0289."
@@ -2138,6 +2146,7 @@
    "t": "wurzel_dezimal",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √0,000121."
@@ -2153,6 +2162,7 @@
    "t": "wurzel_dezimal",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne √(1/81).",
@@ -2176,6 +2186,7 @@
    "t": "wurzel_dezimal",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √0,000289."
@@ -2191,6 +2202,7 @@
    "t": "wurzel_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne √(64/169).",
@@ -2214,6 +2226,7 @@
    "t": "wurzel_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne √(9/4).",
@@ -2237,6 +2250,7 @@
    "t": "wurzel_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne √(1/196).",
@@ -2280,6 +2294,7 @@
    "t": "wurzel_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne √(49/169).",
@@ -2303,6 +2318,7 @@
    "t": "wurzel_dezimal",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne √2,89."
@@ -2993,6 +3009,7 @@
    "t": "kubikwurzel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,000343."
@@ -3008,6 +3025,7 @@
    "t": "kubikwurzel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,000729."
@@ -3023,6 +3041,7 @@
    "t": "kubikwurzel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,000512."
@@ -3038,6 +3057,7 @@
    "t": "kubikwurzel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,000064."
@@ -3053,6 +3073,7 @@
    "t": "kubikwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,000216."
@@ -3068,6 +3089,7 @@
    "t": "kubikwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,064."
@@ -3083,6 +3105,7 @@
    "t": "kubikwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,008."
@@ -3098,6 +3121,7 @@
    "t": "kubikwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,729."
@@ -3113,6 +3137,7 @@
    "t": "kubikwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,000027."
@@ -3128,6 +3153,7 @@
    "t": "kubikwurzel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne ∛0,027."
@@ -3916,6 +3942,7 @@
    "t": "abschaetzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √199?",
@@ -3939,6 +3966,7 @@
    "t": "abschaetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √179?",
@@ -3962,6 +3990,7 @@
    "t": "abschaetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √206?",
@@ -3985,6 +4014,7 @@
    "t": "abschaetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √221?",
@@ -4008,6 +4038,7 @@
    "t": "abschaetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √186?",
@@ -4031,6 +4062,7 @@
    "t": "abschaetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √104?",
@@ -4054,6 +4086,7 @@
    "t": "abschaetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √171?",
@@ -4077,6 +4110,7 @@
    "t": "abschaetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √367?",
@@ -4100,6 +4134,7 @@
    "t": "abschaetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √428?",
@@ -4123,6 +4158,7 @@
    "t": "abschaetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Zwischen welchen aufeinanderfolgenden natürlichen Zahlen liegt √332?",
@@ -5062,6 +5098,7 @@
    "t": "wurzel_deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Lösungen hat die Gleichung x² = 9?"
@@ -5101,6 +5138,7 @@
    "t": "wurzel_deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Lösungen hat die Gleichung x² = 256?"
@@ -5121,6 +5159,7 @@
    "t": "wurzel_deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Lösungen hat die Gleichung x² = 81?"
@@ -5141,6 +5180,7 @@
    "t": "wurzel_deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Lösungen hat die Gleichung x² = 64?"
@@ -5747,6 +5787,7 @@
    "t": "wurzel_sache",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein quadratischer Platz hat 484 m² Fläche. Wie lang ist sein Umfang?"
@@ -5763,6 +5804,7 @@
    "t": "wurzel_sache",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Spielwürfel aus Kunststoff hat ein Volumen von 343 cm³. Wie lang ist eine Kante?"
@@ -5779,6 +5821,7 @@
    "t": "wurzel_sache",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein quadratischer Platz hat 36 m² Fläche. Wie lang ist sein Umfang?"
@@ -5795,6 +5838,7 @@
    "t": "wurzel_sache",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein quadratischer Platz hat 441 m² Fläche. Wie lang ist sein Umfang?"
@@ -5827,6 +5871,7 @@
    "t": "wurzel_sache",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Würfel aus Ton hat ein Volumen von 27 cm³. Wie lang ist eine Kante?"
@@ -5843,6 +5888,7 @@
    "t": "wurzel_sache",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein quadratischer Platz hat 100 m² Fläche. Wie lang ist sein Umfang?"
@@ -5859,6 +5905,7 @@
    "t": "wurzel_sache",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Würfel aus Holz hat ein Volumen von 512 cm³. Wie lang ist eine Kante?"
@@ -5875,6 +5922,7 @@
    "t": "wurzel_sache",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Würfel aus Ton hat ein Volumen von 729 cm³. Wie lang ist eine Kante?"
@@ -5891,6 +5939,7 @@
    "t": "wurzel_sache",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Spielwürfel aus Kunststoff hat ein Volumen von 8 cm³. Wie lang ist eine Kante?"

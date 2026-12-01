@@ -1681,6 +1681,7 @@
    "t": "begriff",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "4 hoch wie viel ergibt 256?"
@@ -1696,6 +1697,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe 4 als Potenz mit der Basis 4."
@@ -1715,6 +1717,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe 27 als Potenz mit der Basis 27."
@@ -1734,6 +1737,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe 7 als Potenz mit der Basis 7."
@@ -1753,6 +1757,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "2 hoch wie viel ergibt 128?"
@@ -1798,6 +1803,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "10 hoch wie viel ergibt 10 000 000?"
@@ -1813,6 +1819,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "2 hoch wie viel ergibt 8?"
@@ -1828,6 +1835,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe 5 als Potenz mit der Basis 5."
@@ -2426,6 +2434,7 @@
    "t": "berechnen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 50²."
@@ -2441,6 +2450,7 @@
    "t": "berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 5⁴."
@@ -2456,6 +2466,7 @@
    "t": "berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 40²."
@@ -2471,6 +2482,7 @@
    "t": "berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 10⁵."
@@ -2486,6 +2498,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 2⁶."
@@ -2501,6 +2514,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 3⁶."
@@ -2516,6 +2530,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 2⁷."
@@ -2550,6 +2565,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 1²⁰."
@@ -3081,6 +3097,7 @@
    "t": "berechnen",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche natürliche Zahl ergibt im Quadrat 361?"
@@ -3096,6 +3113,7 @@
    "t": "berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 13²."
@@ -3111,6 +3129,7 @@
    "t": "berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 14²."
@@ -3126,6 +3145,7 @@
    "t": "berechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche natürliche Zahl ergibt im Quadrat 144?"
@@ -3141,6 +3161,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche natürliche Zahl ergibt im Quadrat 121?"
@@ -3156,6 +3177,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 17²."
@@ -3171,6 +3193,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche natürliche Zahl ergibt im Quadrat 169?"
@@ -3186,6 +3209,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 15²."
@@ -3201,6 +3225,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche natürliche Zahl ergibt im Quadrat 400?"
@@ -3216,6 +3241,7 @@
    "t": "berechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 19²."
@@ -3825,6 +3851,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: 2⁴ ist größer als 6², weil 4 der größere Exponent ist. Stimmt das?"
@@ -3844,6 +3871,7 @@
    "t": "begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: 2³ ist größer als 10², weil 3 der größere Exponent ist. Stimmt das?"
@@ -3882,6 +3910,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: 2⁶ ist größer als 10², weil 6 der größere Exponent ist. Stimmt das?"
@@ -3901,6 +3930,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: 2⁸ ist größer als 7², weil 8 der größere Exponent ist. Stimmt das?"
@@ -3920,6 +3950,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: 2³ ist größer als 9², weil 3 der größere Exponent ist. Stimmt das?"
@@ -3939,6 +3970,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: 2⁴ ist größer als 8², weil 4 der größere Exponent ist. Stimmt das?"
@@ -3958,6 +3990,7 @@
    "t": "begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand sagt: 2⁸ ist größer als 4², weil 8 der größere Exponent ist. Stimmt das?"
@@ -4504,6 +4537,7 @@
    "t": "zehner",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 7 · 10⁵ als Zahl."
@@ -4519,6 +4553,7 @@
    "t": "zehner",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "58 000 = 58 · 10 hoch … Welcher Exponent passt?"
@@ -4534,6 +4569,7 @@
    "t": "zehner",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 8 · 10⁶ als Zahl."
@@ -4549,6 +4585,7 @@
    "t": "zehner",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "35 000 = 35 · 10 hoch … Welcher Exponent passt?"
@@ -4564,6 +4601,7 @@
    "t": "zehner",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Auf der Erde leben etwa 8 Milliarden Menschen. Welche Schreibweise passt?"
@@ -4583,6 +4621,7 @@
    "t": "zehner",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 7 · 10⁶ als Zahl."
@@ -4598,6 +4637,7 @@
    "t": "zehner",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "5 000 = 5 · 10 hoch … Welcher Exponent passt?"
@@ -4613,6 +4653,7 @@
    "t": "zehner",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "7 000 000 000 = 7 · 10 hoch … Welcher Exponent passt?"
@@ -4628,6 +4669,7 @@
    "t": "zehner",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 3 · 10⁶ als Zahl."
@@ -4643,6 +4685,7 @@
    "t": "zehner",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 5 · 10³ als Zahl."
@@ -5183,6 +5226,7 @@
    "t": "negativ",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−6)⁷ positiv oder negativ? (Du musst nicht ausrechnen.)"
@@ -5217,6 +5261,7 @@
    "t": "negativ",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−6)¹⁵ positiv oder negativ? (Du musst nicht ausrechnen.)"
@@ -5236,6 +5281,7 @@
    "t": "negativ",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−9)¹² positiv oder negativ? (Du musst nicht ausrechnen.)"
@@ -5255,6 +5301,7 @@
    "t": "negativ",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−4)¹² positiv oder negativ? (Du musst nicht ausrechnen.)"
@@ -5274,6 +5321,7 @@
    "t": "negativ",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−7)⁷ positiv oder negativ? (Du musst nicht ausrechnen.)"
@@ -5308,6 +5356,7 @@
    "t": "negativ",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist (−4)⁴ positiv oder negativ? (Du musst nicht ausrechnen.)"
@@ -5807,6 +5856,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein quadratischer Platz ist 10 m lang und 10 m breit. Er wird mit Platten von 1 m² belegt. Wie viele Platten braucht man?"
@@ -5837,6 +5887,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein quadratischer Platz ist 16 m lang und 16 m breit. Er wird mit Platten von 1 m² belegt. Wie viele Platten braucht man?"
@@ -5914,6 +5965,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein quadratischer Platz ist 15 m lang und 15 m breit. Er wird mit Platten von 1 m² belegt. Wie viele Platten braucht man?"
@@ -5929,6 +5981,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein quadratischer Platz ist 17 m lang und 17 m breit. Er wird mit Platten von 1 m² belegt. Wie viele Platten braucht man?"

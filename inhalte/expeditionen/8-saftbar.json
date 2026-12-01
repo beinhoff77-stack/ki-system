@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Apfelschorle wird aus Saft und Wasser im Verhältnis 2 : 3 gemischt. Wie viele Milliliter Saft sind in einem 750-ml-Krug Schorle?"
@@ -45,6 +46,7 @@
   },
   {
    "k": "b",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In einen Kanister kommen 2 Liter Saft und x Liter Wasser. Der Saftanteil ist dann 2/(2 + x). Er soll genau 25 % betragen. Wie viele Liter Wasser muss man dazugeben?"
@@ -63,6 +65,7 @@
   },
   {
    "k": "c",
+   "g": "transfer",
    "y": "luecken",
    "f": {
     "text": "Ihr wollt 10 Liter eines Getränks mit 70 % Fruchtgehalt mischen – aus einem 40-%-Fruchtsaftgetränk und aus 100-%-Saft. Wie viele Liter nehmt ihr von jeder Sorte?",
@@ -88,6 +91,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Das 40-%-Getränk kostet 1,20 € pro Liter, der 100-%-Saft 2,40 € pro Liter. Für 10 Liter eures 70-%-Getränks braucht ihr je 5 Liter von beiden. Im Großmarkt gibt es fertigen 70-%-Nektar für 1,95 € pro Liter. Was ist für 10 Liter günstiger?"

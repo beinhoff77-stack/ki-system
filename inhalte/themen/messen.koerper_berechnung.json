@@ -2150,6 +2150,7 @@
    "t": "quader",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 6 cm lang, 5 cm breit und 6 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -2262,6 +2263,7 @@
    "t": "quader",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 11 cm lang, 11 cm breit und 9 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -2374,6 +2376,7 @@
    "t": "quader",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 14 cm lang, 12 cm breit und 7 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -2486,6 +2489,7 @@
    "t": "quader",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 11 cm lang, 4 cm breit und 4 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -2598,6 +2602,7 @@
    "t": "quader",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 15 cm lang, 10 cm breit und 7 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -2710,6 +2715,7 @@
    "t": "quader",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 3 cm lang, 2 cm breit und 10 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -2822,6 +2828,7 @@
    "t": "quader",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 8 cm lang, 8 cm breit und 2 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -2934,6 +2941,7 @@
    "t": "quader",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 14 cm lang, 12 cm breit und 8 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -3046,6 +3054,7 @@
    "t": "quader",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 10 cm lang, 9 cm breit und 9 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -3158,6 +3167,7 @@
    "t": "quader",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 12 cm lang, 4 cm breit und 8 cm hoch. Wie lang sind alle Kanten zusammen?",
@@ -3863,6 +3873,7 @@
    "t": "oberflaeche",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 10 cm lang, 9 cm breit und 8 cm hoch. Berechne den Oberflächeninhalt."
@@ -3879,6 +3890,7 @@
    "t": "oberflaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 11 dm lang, 10 dm breit und 12 dm hoch. Berechne den Oberflächeninhalt."
@@ -3895,6 +3907,7 @@
    "t": "oberflaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 10 dm lang, 8 dm breit und 3 dm hoch. Berechne den Oberflächeninhalt."
@@ -3911,6 +3924,7 @@
    "t": "oberflaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 19 cm lang, 13 cm breit und 9 cm hoch. Berechne den Oberflächeninhalt."
@@ -3927,6 +3941,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 7 dm lang, 4 dm breit und 12 dm hoch. Berechne den Oberflächeninhalt."
@@ -3943,6 +3958,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 13 cm lang, 3 cm breit und 7 cm hoch. Berechne den Oberflächeninhalt."
@@ -3959,6 +3975,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 15 dm lang, 5 dm breit und 6 dm hoch. Berechne den Oberflächeninhalt."
@@ -3975,6 +3992,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 15 cm lang, 3 cm breit und 12 cm hoch. Berechne den Oberflächeninhalt."
@@ -3991,6 +4009,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 4 dm lang, 3 dm breit und 10 dm hoch. Berechne den Oberflächeninhalt."
@@ -4007,6 +4026,7 @@
    "t": "oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quader ist 7 dm lang, 3 dm breit und 8 dm hoch. Berechne den Oberflächeninhalt."
@@ -4594,6 +4614,7 @@
    "t": "sachaufgaben",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schrank ist 8 dm lang, 5 dm breit und 20 dm hoch. Er wird außen gestrichen, aber nicht auf der Rückseite und nicht unten. Wie viele dm² werden gestrichen?"
@@ -4610,6 +4631,7 @@
    "t": "sachaufgaben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schrank ist 10 dm lang, 6 dm breit und 18 dm hoch. Er wird außen gestrichen, aber nicht auf der Rückseite und nicht unten. Wie viele dm² werden gestrichen?"
@@ -4626,6 +4648,7 @@
    "t": "sachaufgaben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schuhkarton ohne Deckel ist 28 cm lang, 18 cm breit und 12 cm hoch. Er wird innen mit Stoff ausgekleidet. Wie viel cm² Stoff braucht man?"
@@ -4642,6 +4665,7 @@
    "t": "sachaufgaben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schuhkarton ohne Deckel ist 32 cm lang, 18 cm breit und 10 cm hoch. Er wird innen mit Stoff ausgekleidet. Wie viel cm² Stoff braucht man?"
@@ -4658,6 +4682,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schrank ist 12 dm lang, 6 dm breit und 20 dm hoch. Er wird außen gestrichen, aber nicht auf der Rückseite und nicht unten. Wie viele dm² werden gestrichen?"
@@ -4674,6 +4699,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schrank ist 14 dm lang, 6 dm breit und 20 dm hoch. Er wird außen gestrichen, aber nicht auf der Rückseite und nicht unten. Wie viele dm² werden gestrichen?"
@@ -4690,6 +4716,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schuhkarton ohne Deckel ist 30 cm lang, 20 cm breit und 12 cm hoch. Er wird innen mit Stoff ausgekleidet. Wie viel cm² Stoff braucht man?"
@@ -4706,6 +4733,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schuhkarton ohne Deckel ist 32 cm lang, 22 cm breit und 14 cm hoch. Er wird innen mit Stoff ausgekleidet. Wie viel cm² Stoff braucht man?"
@@ -4722,6 +4750,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schuhkarton ohne Deckel ist 30 cm lang, 22 cm breit und 14 cm hoch. Er wird innen mit Stoff ausgekleidet. Wie viel cm² Stoff braucht man?"
@@ -4738,6 +4767,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Schuhkarton ohne Deckel ist 32 cm lang, 22 cm breit und 10 cm hoch. Er wird innen mit Stoff ausgekleidet. Wie viel cm² Stoff braucht man?"
@@ -5316,6 +5346,7 @@
    "t": "zusammengesetzt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 Würfel mit 5 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5332,6 +5363,7 @@
    "t": "zusammengesetzt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "5 Würfel mit 2 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5348,6 +5380,7 @@
    "t": "zusammengesetzt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "5 Würfel mit 3 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5364,6 +5397,7 @@
    "t": "zusammengesetzt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 Würfel mit 3 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5380,6 +5414,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 Würfel mit 2 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5396,6 +5431,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "4 Würfel mit 2 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5412,6 +5448,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "6 Würfel mit 2 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5428,6 +5465,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "6 Würfel mit 4 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5444,6 +5482,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "4 Würfel mit 4 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -5460,6 +5499,7 @@
    "t": "zusammengesetzt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "2 Würfel mit 3 cm Kantenlänge werden zu einem Turm aufeinandergestapelt. Wie groß ist die Oberfläche des Turms?"
@@ -6065,6 +6105,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 8 · 3 cm = 24 cm.",
@@ -6084,6 +6125,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 2 · 13 = 26 cm.",
@@ -6103,6 +6145,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, jede Länge kommt viermal vor: 4 · 10 = 40 cm.",
@@ -6122,6 +6165,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, jede Länge kommt viermal vor: 4 · 11 = 44 cm.",
@@ -6141,6 +6185,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, man addiert Länge, Breite und Höhe.",
@@ -6160,6 +6205,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 2 · 16 = 32 cm.",
@@ -6179,6 +6225,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 2 · 11 = 22 cm.",
@@ -6198,6 +6245,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 6 · 4 cm = 24 cm.",
@@ -6217,6 +6265,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 2 · 8 = 16 cm.",
@@ -6236,6 +6285,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, jede Länge kommt viermal vor: 4 · 13 = 52 cm.",

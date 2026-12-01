@@ -2014,6 +2014,7 @@
    "t": "gleichschenklig",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat einen Winkel von 110°. Wie groß sind die beiden anderen Winkel? Gib einen davon an."
@@ -2030,6 +2031,7 @@
    "t": "gleichschenklig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat den Basiswinkel 29°. Wie groß ist der Spitzenwinkel?",
@@ -2096,6 +2098,7 @@
    "t": "gleichschenklig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat einen Winkel von 118°. Wie groß sind die beiden anderen Winkel? Gib einen davon an."
@@ -2112,6 +2115,7 @@
    "t": "gleichschenklig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat den Basiswinkel 54°. Wie groß ist der Spitzenwinkel?",
@@ -2178,6 +2182,7 @@
    "t": "gleichschenklig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat einen Winkel von 136°. Wie groß sind die beiden anderen Winkel? Gib einen davon an."
@@ -2194,6 +2199,7 @@
    "t": "gleichschenklig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat den Basiswinkel 26°. Wie groß ist der Spitzenwinkel?",
@@ -2260,6 +2266,7 @@
    "t": "gleichschenklig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat einen Winkel von 146°. Wie groß sind die beiden anderen Winkel? Gib einen davon an."
@@ -2276,6 +2283,7 @@
    "t": "gleichschenklig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat den Basiswinkel 56°. Wie groß ist der Spitzenwinkel?",
@@ -2342,6 +2350,7 @@
    "t": "gleichschenklig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat einen Winkel von 138°. Wie groß sind die beiden anderen Winkel? Gib einen davon an."
@@ -2358,6 +2367,7 @@
    "t": "gleichschenklig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein gleichschenkliges Dreieck hat den Basiswinkel 53°. Wie groß ist der Spitzenwinkel?",
@@ -2933,6 +2943,7 @@
    "t": "kongruenzsatz",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: a = 3 cm, c = 5 cm, α = 30°. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -2953,6 +2964,7 @@
    "t": "kongruenzsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: a = 6 cm, b = 7 cm, c = 11 cm. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -2973,6 +2985,7 @@
    "t": "kongruenzsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: c = 3 cm, a = 5 cm, β = 55°. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -2993,6 +3006,7 @@
    "t": "kongruenzsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: α = 25°, β = 60°, γ = 95°. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -3013,6 +3027,7 @@
    "t": "kongruenzsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: α = 60°, β = 45°, γ = 75°. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -3033,6 +3048,7 @@
    "t": "kongruenzsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: a = 3 cm, b = 5 cm, c = 7 cm. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -3053,6 +3069,7 @@
    "t": "kongruenzsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: α = 70°, β = 30°, γ = 80°. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -3073,6 +3090,7 @@
    "t": "kongruenzsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: a = 9 cm, c = 10 cm, α = 20°. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -3093,6 +3111,7 @@
    "t": "kongruenzsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: α = 70°, β = 65°, γ = 45°. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -3113,6 +3132,7 @@
    "t": "kongruenzsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gegeben: a = 3 cm, b = 7 cm, c = 9 cm. Welcher Kongruenzsatz garantiert ein eindeutiges Dreieck?"
@@ -3402,6 +3422,7 @@
    "t": "konstruierbar",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann man ein Dreieck mit c = 3 cm, α = 70° und β = 110° konstruieren?"
@@ -3422,6 +3443,7 @@
    "t": "konstruierbar",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Seiten eines Dreiecks sind 6 cm und 12 cm lang. Die dritte Seite ist ganzzahlig. Wie lang kann sie höchstens sein?"
@@ -3438,6 +3460,7 @@
    "t": "konstruierbar",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Seiten eines Dreiecks sind 10 cm und 11 cm lang. Die dritte Seite ist ganzzahlig. Wie lang muss sie mindestens sein?"
@@ -3454,6 +3477,7 @@
    "t": "konstruierbar",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann man ein Dreieck mit c = 4 cm, α = 75° und β = 110° konstruieren?"
@@ -3474,6 +3498,7 @@
    "t": "konstruierbar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Seiten eines Dreiecks sind 4 cm und 6 cm lang. Die dritte Seite ist ganzzahlig. Wie lang kann sie höchstens sein?"
@@ -3490,6 +3515,7 @@
    "t": "konstruierbar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Seiten eines Dreiecks sind 7 cm und 8 cm lang. Die dritte Seite ist ganzzahlig. Wie lang muss sie mindestens sein?"
@@ -3506,6 +3532,7 @@
    "t": "konstruierbar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann man ein Dreieck mit c = 3 cm, α = 60° und β = 119° konstruieren?"
@@ -3526,6 +3553,7 @@
    "t": "konstruierbar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Seiten eines Dreiecks sind 12 cm und 3 cm lang. Die dritte Seite ist ganzzahlig. Wie lang kann sie höchstens sein?"
@@ -3542,6 +3570,7 @@
    "t": "konstruierbar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Seiten eines Dreiecks sind 9 cm und 10 cm lang. Die dritte Seite ist ganzzahlig. Wie lang muss sie mindestens sein?"
@@ -3558,6 +3587,7 @@
    "t": "konstruierbar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann man ein Dreieck mit c = 5 cm, α = 90° und β = 90° konstruieren?"
@@ -4006,6 +4036,7 @@
    "t": "vierecke",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Drachenviereck ABCD ist symmetrisch zur Diagonalen AC. Es ist α = 100° und γ = 55°. Wie groß ist β (= δ)?"
@@ -4022,6 +4053,7 @@
    "t": "vierecke",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einem gleichschenkligen Trapez ABCD (AB ∥ CD) ist α = 75°. Wie groß ist γ?"
@@ -4038,6 +4070,7 @@
    "t": "vierecke",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Drachenviereck ABCD ist symmetrisch zur Diagonalen AC. Es ist α = 55° und γ = 35°. Wie groß ist β (= δ)?"
@@ -4054,6 +4087,7 @@
    "t": "vierecke",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einer Raute ABCD ist α = 60°. Die Diagonale AC halbiert α. Wie groß ist der Winkel zwischen AC und der Seite AB?"
@@ -4070,6 +4104,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einem gleichschenkligen Trapez ABCD (AB ∥ CD) ist α = 55°. Wie groß ist γ?"
@@ -4086,6 +4121,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einer Raute ABCD ist α = 95°. Die Diagonale AC halbiert α. Wie groß ist der Winkel zwischen AC und der Seite AB?"
@@ -4102,6 +4138,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Drachenviereck ABCD ist symmetrisch zur Diagonalen AC. Es ist α = 95° und γ = 45°. Wie groß ist β (= δ)?"
@@ -4118,6 +4155,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Drachenviereck ABCD ist symmetrisch zur Diagonalen AC. Es ist α = 90° und γ = 45°. Wie groß ist β (= δ)?"
@@ -4134,6 +4172,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einem gleichschenkligen Trapez ABCD (AB ∥ CD) ist α = 40°. Wie groß ist γ?"
@@ -4150,6 +4189,7 @@
    "t": "vierecke",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einer Raute ABCD ist α = 45°. Die Diagonale AC halbiert α. Wie groß ist der Winkel zwischen AC und der Seite AB?"
@@ -4777,6 +4817,7 @@
    "t": "satz_kehrsatz",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Satz: „Wenn ein Viereck eine Raute ist, dann stehen die Diagonalen senkrecht aufeinander.“ Ist der Kehrsatz „Wenn die Diagonalen eines Vierecks senkrecht aufeinander stehen, dann ist es eine Raute.“ wahr?"
@@ -4797,6 +4838,7 @@
    "t": "satz_kehrsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Satz: „Wenn ein Viereck ein Rechteck ist, dann sind seine Diagonalen gleich lang.“ Ist der Kehrsatz „Wenn die Diagonalen eines Vierecks gleich lang sind, dann ist es ein Rechteck.“ wahr?"
@@ -4817,6 +4859,7 @@
    "t": "satz_kehrsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Satz: „Wenn ein Dreieck gleichschenklig ist, dann hat es zwei gleich große Winkel.“ Ist der Kehrsatz „Wenn ein Dreieck zwei gleich große Winkel hat, dann ist es gleichschenklig.“ wahr?"
@@ -4837,6 +4880,7 @@
    "t": "satz_kehrsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Schüler sagt: „Der Satz ‚Wenn ein Dreieck gleichseitig ist, dann sind alle Winkel 60°.‘ ist wahr, also ist auch der Kehrsatz wahr.“ Ist die Begründung richtig?"
@@ -4857,6 +4901,7 @@
    "t": "satz_kehrsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Schüler sagt: „Der Satz ‚Wenn ein Viereck ein Parallelogramm ist, dann halbieren sich seine Diagonalen.‘ ist wahr, also ist auch der Kehrsatz wahr.“ Ist die Begründung richtig?"
@@ -4877,6 +4922,7 @@
    "t": "satz_kehrsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Satz: „Wenn ein Dreieck gleichseitig ist, dann sind alle Winkel 60°.“ Ist der Kehrsatz „Wenn in einem Dreieck alle Winkel 60° sind, dann ist es gleichseitig.“ wahr?"
@@ -4897,6 +4943,7 @@
    "t": "satz_kehrsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Satz: „Wenn ein Dreieck einen rechten Winkel hat, dann sind die beiden anderen Winkel zusammen 90°.“ Ist der Kehrsatz „Wenn in einem Dreieck zwei Winkel zusammen 90° sind, dann hat es einen rechten Winkel.“ wahr?"
@@ -4917,6 +4964,7 @@
    "t": "satz_kehrsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie lautet der Kehrsatz zu: „Wenn ein Viereck eine Raute ist, dann stehen die Diagonalen senkrecht aufeinander.“"
@@ -4937,6 +4985,7 @@
    "t": "satz_kehrsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie lautet der Kehrsatz zu: „Wenn ein Viereck eine Raute ist, dann stehen die Diagonalen senkrecht aufeinander.“"
@@ -4957,6 +5006,7 @@
    "t": "satz_kehrsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Satz: „Wenn eine Zahl durch 6 teilbar ist, dann ist sie durch 3 teilbar.“ Ist der Kehrsatz „Wenn eine Zahl durch 3 teilbar ist, dann ist sie durch 6 teilbar.“ wahr?"
@@ -6547,6 +6597,7 @@
    "t": "planfigur",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "A(0 | 0), B(7 | 0). Das Dreieck ABC hat α = 45° und h_c = 2 cm, C liegt oberhalb von [AB] (1 Einheit = 1 cm). Gib C an.",
@@ -6633,6 +6684,7 @@
    "t": "planfigur",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "A(0 | 0), B(8 | 0). Das Dreieck ABC hat in A einen rechten Winkel und h_c = 4 cm, C liegt oberhalb von [AB]. Gib C an.",
@@ -6679,6 +6731,7 @@
    "t": "planfigur",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "A(0 | 0), B(8 | 0). Das Dreieck ABC hat α = 45° und h_c = 3 cm, C liegt oberhalb von [AB] (1 Einheit = 1 cm). Gib C an.",
@@ -6745,6 +6798,7 @@
    "t": "planfigur",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "A(0 | 0), B(9 | 0). Das Dreieck ABC hat in B einen rechten Winkel und h_c = 6 cm, C liegt oberhalb von [AB]. Gib C an.",
@@ -7047,6 +7101,7 @@
    "t": "vierecke_konstruieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Parallelogramm ist α = 48°. Wie groß ist δ?"
@@ -7063,6 +7118,7 @@
    "t": "vierecke_konstruieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Parallelogramm ABCD ist α = 35°. Wie groß ist β?"
@@ -7079,6 +7135,7 @@
    "t": "vierecke_konstruieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Parallelogramm ABCD ist α = 102°. Wie groß ist β?"
@@ -7095,6 +7152,7 @@
    "t": "vierecke_konstruieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Parallelogramm ABCD ist α = 76°. Wie groß ist β?"
@@ -7111,6 +7169,7 @@
    "t": "vierecke_konstruieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Viereck hat die Winkel 90°, 85° und 100°. Berechne den vierten Winkel."
@@ -7127,6 +7186,7 @@
    "t": "vierecke_konstruieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Viereck hat die Winkel 70°, 120° und 95°. Berechne den vierten Winkel."
@@ -7143,6 +7203,7 @@
    "t": "vierecke_konstruieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Viereck hat die Winkel 60°, 60° und 120°. Berechne den vierten Winkel."
@@ -7159,6 +7220,7 @@
    "t": "vierecke_konstruieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Viereck hat die Winkel 110°, 80° und 75°. Berechne den vierten Winkel."
@@ -7175,6 +7237,7 @@
    "t": "vierecke_konstruieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Viereck hat die Winkel 95°, 95° und 85°. Berechne den vierten Winkel."
@@ -7191,6 +7254,7 @@
    "t": "vierecke_konstruieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Viereck hat die Winkel 130°, 50° und 90°. Berechne den vierten Winkel."
@@ -7262,6 +7326,7 @@
    "t": "vierecke_konstruieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Viereck hat die Winkel 100°, 75° und 80°. Berechne den vierten Winkel."

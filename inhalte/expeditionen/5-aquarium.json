@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Das Aquarium ist ein Quader: 60 cm lang, 30 cm breit und 40 cm hoch. Ein Rahmen aus Aluminium läuft an allen Kanten entlang. Wie viele cm Aluminium braucht man?"
@@ -45,6 +46,7 @@
   },
   {
    "k": "b",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Das Aquarium (60 cm lang, 30 cm breit, 40 cm hoch) hat keinen Deckel. Wie viele cm² Glas braucht man für Boden und Seiten?"
@@ -63,6 +65,7 @@
   },
   {
    "k": "c",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für 3 gleich teure Wasserpflanzen und eine Pumpe für 41 € zahlst du zusammen 59 €. Wie viel kostet eine Pflanze?"
@@ -81,6 +84,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Für 9 000 cm² Glas gibt es zwei Angebote: Glaserei A verlangt 4 € je 1 000 cm², Glaserei B 40 € für alles. Welches Angebot nimmst du?"

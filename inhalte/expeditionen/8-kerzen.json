@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Kerze A ist ein Quader: Boden 5 cm × 5 cm, Höhe 24 cm. Wie viel cm³ Wachs braucht man für eine solche Kerze?"
@@ -45,6 +46,7 @@
   },
   {
    "k": "b",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Kerze A ist nach t Stunden h(t) = 24 − 1,5 · t Zentimeter hoch. Wie hoch ist sie nach 6 Stunden?"
@@ -63,6 +65,7 @@
   },
   {
    "k": "c",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Kerze A ist nach t Stunden 24 − 1,5 · t Zentimeter hoch. Sie soll ausgeblasen werden, solange noch mindestens 3 cm übrig sind, damit man sie später weiter benutzen kann. Wie viele volle Stunden darf sie höchstens brennen?"
@@ -81,6 +84,7 @@
   },
   {
    "k": "d",
+   "g": "begruenden",
    "y": "auswahl",
    "f": {
     "text": "Beide Kerzen werden um 18 Uhr angezündet. Kerze A ist nach t Stunden 24 − 1,5 · t cm hoch, Kerze B 18 − t cm. Der Graph zeigt beide. Jemand sagt: „Um 6 Uhr morgens sind beide Kerzen gleich hoch.“ Was stimmt?",

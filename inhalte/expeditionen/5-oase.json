@@ -31,6 +31,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Auf der Karte sind dein Zelt Z, der Brunnen B und eine Palme P eingezeichnet. Welche Koordinaten hat die Palme P?",
@@ -86,6 +87,7 @@
   },
   {
    "k": "b",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zelt Z (−3 | 2) und Brunnen B (5 | 2) liegen auf der Karte 8 cm auseinander. Die Karte hat den Maßstab 1 : 10 000. Wie viele Meter sind das in Wirklichkeit?"
@@ -104,6 +106,7 @@
   },
   {
    "k": "c",
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Am Zelt schaust du genau nach Osten zum Brunnen. Du drehst dich um 90° gegen den Uhrzeigersinn. In welche Himmelsrichtung schaust du jetzt?"
@@ -126,6 +129,7 @@
   },
   {
    "k": "d",
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Kamele dürfen höchstens 300 m vom Brunnen B (5 | 2) entfernt sein; auf der Karte sind das 3 Kästchen. Welcher Platz ist erlaubt?"
@@ -148,6 +152,7 @@
   },
   {
    "k": "e",
+   "g": "transfer",
    "y": "zahl",
    "f": {
     "text": "Dein Funkgerät am Zelt reicht 500 m weit, das Funkgerät am Brunnen ebenfalls 500 m. Zelt und Brunnen sind 800 m voneinander entfernt. Auf dem geraden Weg zwischen ihnen: Wie lang ist das Stück, auf dem man beide Funkgeräte empfängt?"

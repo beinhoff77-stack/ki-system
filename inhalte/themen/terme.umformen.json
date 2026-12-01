@@ -1313,6 +1313,7 @@
    "t": "zusammenfassen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: 3a + 7 − 7a − 6",
@@ -1336,6 +1337,7 @@
    "t": "zusammenfassen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: −x² − x − x² + 8 − 3x",
@@ -1361,6 +1363,7 @@
    "t": "zusammenfassen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: 2x² + 7x − 5x² − 7 + 2x",
@@ -1386,6 +1389,7 @@
    "t": "zusammenfassen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: −3x² + 7x − 5x² + 4 − 5x",
@@ -1411,6 +1415,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: 4x² − 7x − 6x² − 2 + 6x",
@@ -1436,6 +1441,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: 5a − 2 − 8a + 11",
@@ -1459,6 +1465,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: 10a − 8 − 7a + 3",
@@ -1532,6 +1539,7 @@
    "t": "zusammenfassen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Fasse zusammen: 3a + 12 − 9a − 14",
@@ -2054,6 +2062,7 @@
    "t": "produkte",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: (−3x) · (−6x)",
@@ -2075,6 +2084,7 @@
    "t": "produkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: (−9a) · 3 · 6b",
@@ -2096,6 +2106,7 @@
    "t": "produkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: (−5x) · (−3x)",
@@ -2117,6 +2128,7 @@
    "t": "produkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: 3x · (−4x)",
@@ -2138,6 +2150,7 @@
    "t": "produkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: (−7x) · 5x",
@@ -2159,6 +2172,7 @@
    "t": "produkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: (−8x) · 2x",
@@ -2180,6 +2194,7 @@
    "t": "produkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: 7x · (−4x)",
@@ -2201,6 +2216,7 @@
    "t": "produkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: (−2a) · 3 · 5b",
@@ -2222,6 +2238,7 @@
    "t": "produkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: (−5x) · 9x",
@@ -2243,6 +2260,7 @@
    "t": "produkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Vereinfache: (−5a) · (−4) · (−8b)",
@@ -2775,6 +2793,7 @@
    "t": "minusklammer",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (6x + 3) − (2x + 8)",
@@ -2798,6 +2817,7 @@
    "t": "minusklammer",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (8x + 6) − (6x + 4)",
@@ -2821,6 +2841,7 @@
    "t": "minusklammer",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (4x + 7) − (8x − 4)",
@@ -2844,6 +2865,7 @@
    "t": "minusklammer",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (5x + 7) − (2x − 9)",
@@ -2867,6 +2889,7 @@
    "t": "minusklammer",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (3x − 6) − (6x − 9)",
@@ -2890,6 +2913,7 @@
    "t": "minusklammer",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (5x + 4) − (8x − 3)",
@@ -2913,6 +2937,7 @@
    "t": "minusklammer",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (5x − 1) − (7x + 4)",
@@ -2936,6 +2961,7 @@
    "t": "minusklammer",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (9x − 8) − (7x + 4)",
@@ -2959,6 +2985,7 @@
    "t": "minusklammer",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (6x + 9) − (9x − 9)",
@@ -2982,6 +3009,7 @@
    "t": "minusklammer",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse die Klammern auf und fasse zusammen: (8x + 2) − (9x + 4)",
@@ -3580,6 +3608,7 @@
    "t": "ausmultiplizieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: −5x(7x − 3)",
@@ -3603,6 +3632,7 @@
    "t": "ausmultiplizieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: −6x(2x − 7)",
@@ -3626,6 +3656,7 @@
    "t": "ausmultiplizieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: 3x(8x + 1)",
@@ -3649,6 +3680,7 @@
    "t": "ausmultiplizieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: −3(7x + 8)",
@@ -3672,6 +3704,7 @@
    "t": "ausmultiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: −5x(9x − 4)",
@@ -3695,6 +3728,7 @@
    "t": "ausmultiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: −6x(5x − 12)",
@@ -3718,6 +3752,7 @@
    "t": "ausmultiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: 5x(5x + 3)",
@@ -3741,6 +3776,7 @@
    "t": "ausmultiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: −4(−x + 12)",
@@ -3764,6 +3800,7 @@
    "t": "ausmultiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: −3x(6x − 9)",
@@ -3787,6 +3824,7 @@
    "t": "ausmultiplizieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: −8(−8x + 3)",
@@ -4422,6 +4460,7 @@
    "t": "summe_mal_summe",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (2x − 4)(x − 8)",
@@ -4447,6 +4486,7 @@
    "t": "summe_mal_summe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (3x − 5)(x − 7)",
@@ -4472,6 +4512,7 @@
    "t": "summe_mal_summe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (x − 4)(x + 8)",
@@ -4497,6 +4538,7 @@
    "t": "summe_mal_summe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (x + 9)(x − 2)",
@@ -4522,6 +4564,7 @@
    "t": "summe_mal_summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (x + 5)(x − 2)",
@@ -4547,6 +4590,7 @@
    "t": "summe_mal_summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (2x + 1)(x − 7)",
@@ -4572,6 +4616,7 @@
    "t": "summe_mal_summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (x + 2)(x − 7)",
@@ -4597,6 +4642,7 @@
    "t": "summe_mal_summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (2x − 8)(x + 3)",
@@ -4622,6 +4668,7 @@
    "t": "summe_mal_summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (2x − 7)(x − 8)",
@@ -4647,6 +4694,7 @@
    "t": "summe_mal_summe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere aus: (3x + 7)(x − 5)",
@@ -5234,6 +5282,7 @@
    "t": "ausklammern",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 30x² − 24x",
@@ -5259,6 +5308,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 10x² − 15x",
@@ -5284,6 +5334,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 12x² − 15x",
@@ -5309,6 +5360,7 @@
    "t": "ausklammern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 24x² − 6x",
@@ -5334,6 +5386,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 12x² + 10x",
@@ -5359,6 +5412,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 5x² + 9x",
@@ -5384,6 +5438,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 30x² − 12x",
@@ -5409,6 +5464,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: x² − 2x",
@@ -5434,6 +5490,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 2x² − 6x",
@@ -5459,6 +5516,7 @@
    "t": "ausklammern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Klammere den größten gemeinsamen Faktor aus: 9x² + 24x",
@@ -5983,6 +6041,7 @@
    "t": "aequivalenz",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 3(x + 8)?"
@@ -6003,6 +6062,7 @@
    "t": "aequivalenz",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 3(x + 2)?"
@@ -6023,6 +6083,7 @@
    "t": "aequivalenz",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 6(x + 5)?"
@@ -6043,6 +6104,7 @@
    "t": "aequivalenz",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 7(x + 8)?"
@@ -6063,6 +6125,7 @@
    "t": "aequivalenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 7(x + 9)?"
@@ -6083,6 +6146,7 @@
    "t": "aequivalenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 7(x + 6)?"
@@ -6103,6 +6167,7 @@
    "t": "aequivalenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 5(x + 5)?"
@@ -6123,6 +6188,7 @@
    "t": "aequivalenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 3(x + 6)?"
@@ -6143,6 +6209,7 @@
    "t": "aequivalenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 5(x + 3)?"
@@ -6163,6 +6230,7 @@
    "t": "aequivalenz",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term ist äquivalent zu 3(x + 4)?"
@@ -6785,6 +6853,7 @@
    "t": "binomisch",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere mit einer binomischen Formel aus: (5x − 4)²",
@@ -6810,6 +6879,7 @@
    "t": "binomisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere mit einer binomischen Formel aus: (3x − 5)²",
@@ -6835,6 +6905,7 @@
    "t": "binomisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Wende die 3. binomische Formel an: (x + 5)(x − 5)",
@@ -6858,6 +6929,7 @@
    "t": "binomisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere mit einer binomischen Formel aus: (4x − 5)²",
@@ -6883,6 +6955,7 @@
    "t": "binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Wende die 3. binomische Formel an: (x + 4)(x − 4)",
@@ -6906,6 +6979,7 @@
    "t": "binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere mit einer binomischen Formel aus: (4x + 2)²",
@@ -6931,6 +7005,7 @@
    "t": "binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere mit einer binomischen Formel aus: (3x + 4)²",
@@ -6956,6 +7031,7 @@
    "t": "binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Wende die 3. binomische Formel an: (x + 9)(x − 9)",
@@ -6979,6 +7055,7 @@
    "t": "binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere mit einer binomischen Formel aus: (4x + 6)²",
@@ -7004,6 +7081,7 @@
    "t": "binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Multipliziere mit einer binomischen Formel aus: (2x + 2)²",
@@ -7477,6 +7555,7 @@
    "t": "gleichungen_binomisch",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse (x + 5)² = x² + 45."
@@ -7492,6 +7571,7 @@
    "t": "gleichungen_binomisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse (x + 1)² = x² + 13."
@@ -7507,6 +7587,7 @@
    "t": "gleichungen_binomisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse (x + 4)² = x² + 40."
@@ -7522,6 +7603,7 @@
    "t": "gleichungen_binomisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse (x + 6)² = x² + 84."
@@ -7537,6 +7619,7 @@
    "t": "gleichungen_binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme x aus (x + 2)² = x² + 28."
@@ -7552,6 +7635,7 @@
    "t": "gleichungen_binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme x aus (x + 3)² = x² + 45."
@@ -7567,6 +7651,7 @@
    "t": "gleichungen_binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme x aus (x + 5)² = x² + 65."
@@ -7582,6 +7667,7 @@
    "t": "gleichungen_binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme x aus (x + 1)² = x² + 7."
@@ -7597,6 +7683,7 @@
    "t": "gleichungen_binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme x aus (x + 4)² = x² + 56."
@@ -7612,6 +7699,7 @@
    "t": "gleichungen_binomisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme x aus (x + 2)² = x² + 16."

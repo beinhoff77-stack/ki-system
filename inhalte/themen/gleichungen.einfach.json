@@ -2689,6 +2689,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Waage ist im Gleichgewicht: x + 19 = 53. Welche Zahl ist x?",
@@ -2783,6 +2784,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Waage ist im Gleichgewicht: x + 15 = 29. Welche Zahl ist x?",
@@ -2877,6 +2879,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Waage ist im Gleichgewicht: x + 10 = 32. Welche Zahl ist x?",
@@ -3011,6 +3014,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Waage ist im Gleichgewicht: 33 = x + 15. Welche Zahl ist x?",
@@ -3125,6 +3129,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Waage ist im Gleichgewicht: x + 25 = 52. Welche Zahl ist x?",
@@ -3219,6 +3224,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Waage ist im Gleichgewicht: x + 24 = 55. Welche Zahl ist x?",
@@ -3313,6 +3319,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Waage ist im Gleichgewicht: 32 = x + 8. Welche Zahl ist x?",
@@ -3919,6 +3926,7 @@
    "t": "umkehren",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne die Rechenkette rückwärts: x · 11 − 25 = 63. Welche Zahl ist x?",
@@ -3955,6 +3963,7 @@
    "t": "umkehren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x : 11 + 9 = 30."
@@ -3970,6 +3979,7 @@
    "t": "umkehren",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne die Rechenkette rückwärts: x · 10 + 11 = 151. Welche Zahl ist x?",
@@ -4006,6 +4016,7 @@
    "t": "umkehren",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne die Rechenkette rückwärts: x · 11 + 21 = 263. Welche Zahl ist x?",
@@ -4042,6 +4053,7 @@
    "t": "umkehren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 7 · x + 24 = 122."
@@ -4077,6 +4089,7 @@
    "t": "umkehren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 8 · x + 11 = 195."
@@ -4092,6 +4105,7 @@
    "t": "umkehren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x : 3 + 29 = 37."
@@ -4107,6 +4121,7 @@
    "t": "umkehren",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne die Rechenkette rückwärts: x · 8 + 16 = 64. Welche Zahl ist x?",
@@ -4143,6 +4158,7 @@
    "t": "umkehren",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne die Rechenkette rückwärts: x · 3 + 3 = 36. Welche Zahl ist x?",
@@ -4676,6 +4692,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist die Lösung von 5 · x + 11 = 31? Mache die Probe."
@@ -4696,6 +4713,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "So wurde 8 · x + 16 = 64 gelöst: Schritt 1: 64 + 16 = 80. Schritt 2: 80 : 8 = 10. Ergebnis: x = 10. Wo steckt der Fehler?"
@@ -4716,6 +4734,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "So wurde 5 · x + 5 = 20 gelöst: Schritt 1: 20 + 5 = 25. Schritt 2: 25 : 5 = 5. Ergebnis: x = 5. Wo steckt der Fehler?"
@@ -4736,6 +4755,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "So wurde 6 · x + 6 = 90 gelöst: Schritt 1: 90 : 6 = 15. Schritt 2: 15 − 6 = 9. Ergebnis: x = 9. Wo steckt der Fehler?"
@@ -4756,6 +4776,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "So wurde 5 · x + 5 = 70 gelöst: Schritt 1: 70 : 5 = 14. Schritt 2: 14 − 5 = 9. Ergebnis: x = 9. Wo steckt der Fehler?"
@@ -4776,6 +4797,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist die Lösung von 2 · x + 20 = 30? Mache die Probe."
@@ -4796,6 +4818,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "So wurde 2 · x + 7 = 33 gelöst: Schritt 1: 33 + 7 = 40. Schritt 2: 40 : 2 = 20. Ergebnis: x = 20. Wo steckt der Fehler?"
@@ -4816,6 +4839,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei x − 24 = 26 hat jemand x = 2 herausbekommen. Die Probe geht nicht auf. Wie heißt die richtige Lösung?"
@@ -4831,6 +4855,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist die Lösung von 2 · x + 17 = 43? Mache die Probe."
@@ -4851,6 +4876,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei x − 12 = 39 hat jemand x = 27 herausbekommen. Die Probe geht nicht auf. Wie heißt die richtige Lösung?"
@@ -5389,6 +5415,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "„Das 8-Fache einer Zahl, vermindert um 15, ergibt 105.“ Welche Gleichung passt?"
@@ -5425,6 +5452,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "„Das 9-Fache einer Zahl, vermindert um 23, ergibt 157.“ Welche Gleichung passt?"
@@ -5445,6 +5473,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "„Das 8-Fache einer Zahl, vermindert um 23, ergibt 17.“ Welche Gleichung passt?"
@@ -6008,6 +6037,7 @@
    "t": "loesbarkeit",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "26 Kinder sollen in Gruppen zu je 3 Kindern eingeteilt werden, ohne dass jemand übrig bleibt: 3 · x = 26. Geht das?"
@@ -6043,6 +6073,7 @@
    "t": "loesbarkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x + 14 = 2 mit ganzen Zahlen."
@@ -6078,6 +6109,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "14 Kinder sollen in Gruppen zu je 3 Kindern eingeteilt werden, ohne dass jemand übrig bleibt: 3 · x = 14. Geht das?"
@@ -6097,6 +6129,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "23 Kinder sollen in Gruppen zu je 3 Kindern eingeteilt werden, ohne dass jemand übrig bleibt: 3 · x = 23. Geht das?"
@@ -6116,6 +6149,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "25 Kinder sollen in Gruppen zu je 3 Kindern eingeteilt werden, ohne dass jemand übrig bleibt: 3 · x = 25. Geht das?"
@@ -6135,6 +6169,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "45 Kinder sollen in Gruppen zu je 6 Kindern eingeteilt werden, ohne dass jemand übrig bleibt: 6 · x = 45. Geht das?"
@@ -6154,6 +6189,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x + 17 = 13 mit ganzen Zahlen."
@@ -6169,6 +6205,7 @@
    "t": "loesbarkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x + 30 = 19 mit ganzen Zahlen."
@@ -6184,6 +6221,7 @@
    "t": "umkehren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 6 · x + 17 = 95."
@@ -6199,6 +6237,7 @@
    "t": "umkehren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 9 · x + 25 = 97."
@@ -6234,6 +6273,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "So wurde 3 · x + 8 = 35 gelöst: Schritt 1: 35 − 8 = 27. Schritt 2: 27 · 3 = 81. Ergebnis: x = 81. Wo steckt der Fehler?"
@@ -6254,6 +6294,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei x : 4 − 6 = 9 hat jemand x = 12 herausbekommen. Die Probe geht nicht auf. Wie heißt die richtige Lösung?"
@@ -6269,6 +6310,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist die Lösung von 5 · x − 12 = 43? Mache die Probe."

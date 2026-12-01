@@ -1400,6 +1400,7 @@
    "t": "bildpunkt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(−2 | −3) mit M = (−3  5; −3  1) ab.",
@@ -1423,6 +1424,7 @@
    "t": "bildpunkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(4 | −3) mit M = (0  −2; 2  −5) ab.",
@@ -1446,6 +1448,7 @@
    "t": "bildpunkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(6 | −4) mit M = (−3  3; −5  3) ab.",
@@ -1469,6 +1472,7 @@
    "t": "bildpunkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(−3 | 6) mit M = (−3  4; −1  −1) ab.",
@@ -1492,6 +1496,7 @@
    "t": "bildpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(4 | −6) mit M = (−4  5; −3  −3) ab.",
@@ -1515,6 +1520,7 @@
    "t": "bildpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(−4 | 6) mit M = (−5  −3; 2  −4) ab.",
@@ -1538,6 +1544,7 @@
    "t": "bildpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(5 | −1) mit M = (2  5; 5  −3) ab.",
@@ -1561,6 +1568,7 @@
    "t": "bildpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(−3 | −2) mit M = (−4  2; −2  −4) ab.",
@@ -1584,6 +1592,7 @@
    "t": "bildpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(−2 | −4) mit M = (4  −4; −1  1) ab.",
@@ -1607,6 +1616,7 @@
    "t": "bildpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bilde P(3 | −1) mit M = (−1  4; 1  −1) ab.",
@@ -2436,6 +2446,7 @@
    "t": "abbildungsmatrix",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Matrix beschreibt die Spiegelung an der y-Achse?"
@@ -2456,6 +2467,7 @@
    "t": "abbildungsmatrix",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Matrix beschreibt die Spiegelung an der Geraden y = x?"
@@ -2496,6 +2508,7 @@
    "t": "abbildungsmatrix",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Matrix beschreibt die Spiegelung an der Geraden y = x?"
@@ -2543,6 +2556,7 @@
    "t": "abbildungsmatrix",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Matrix beschreibt die Spiegelung an der x-Achse?"
@@ -2590,6 +2604,7 @@
    "t": "abbildungsmatrix",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Matrix beschreibt die Spiegelung an der y-Achse?"
@@ -2630,6 +2645,7 @@
    "t": "abbildungsmatrix",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Matrix beschreibt die Spiegelung an der Geraden y = x?"
@@ -3219,6 +3235,7 @@
    "t": "drehung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(−3 | −3) wird um O um 60° gedreht. Berechne x' auf zwei Dezimalen."
@@ -3235,6 +3252,7 @@
    "t": "drehung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(−1 | 2) wird um O um 300° gedreht. Berechne y' auf zwei Dezimalen."
@@ -3251,6 +3269,7 @@
    "t": "drehung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(−1 | −6) wird um O um 40° gedreht. Berechne y' auf zwei Dezimalen."
@@ -3267,6 +3286,7 @@
    "t": "drehung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(5 | −2) wird um O um 200° gedreht. Berechne x' auf zwei Dezimalen."
@@ -3283,6 +3303,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(−3 | 3) wird um O um 110° gedreht. Berechne x' auf zwei Dezimalen."
@@ -3299,6 +3320,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(−6 | −1) wird um O um 20° gedreht. Berechne x' auf zwei Dezimalen."
@@ -3315,6 +3337,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(6 | 1) wird um O um 70° gedreht. Berechne y' auf zwei Dezimalen."
@@ -3331,6 +3354,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(4 | −5) wird um O um 300° gedreht. Berechne x' auf zwei Dezimalen."
@@ -3347,6 +3371,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(6 | −4) wird um O um 60° gedreht. Berechne x' auf zwei Dezimalen."
@@ -3363,6 +3388,7 @@
    "t": "drehung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "P(−2 | −4) wird um O um 300° gedreht. Berechne y' auf zwei Dezimalen."
@@ -4086,6 +4112,7 @@
    "t": "rechnen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (0  3; 1  −1) und B = (−4  −2; −3  3).",
@@ -4113,6 +4140,7 @@
    "t": "rechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (1  −2; −3  3) und B = (−4  3; −2  −1).",
@@ -4140,6 +4168,7 @@
    "t": "rechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (2  −1; 3  0) und B = (1  1; 4  −1).",
@@ -4167,6 +4196,7 @@
    "t": "rechnen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (2  −2; 0  0) und B = (−3  −1; −1  2).",
@@ -4194,6 +4224,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (1  1; 4  4) und B = (1  4; −1  −1).",
@@ -4221,6 +4252,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (2  −4; 2  −2) und B = (−1  3; 3  −4).",
@@ -4248,6 +4280,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (0  1; 1  1) und B = (−4  −2; −2  −4).",
@@ -4275,6 +4308,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (1  −3; −2  0) und B = (4  0; 4  3).",
@@ -4302,6 +4336,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (−1  2; 3  4) und B = (1  0; −3  4).",
@@ -4329,6 +4364,7 @@
    "t": "rechnen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne A · B für A = (3  4; 0  2) und B = (−4  2; 1  −3).",
@@ -4984,6 +5020,7 @@
    "t": "inverse",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (3  5; 1  2).",
@@ -5011,6 +5048,7 @@
    "t": "inverse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (4  1; 3  1).",
@@ -5038,6 +5076,7 @@
    "t": "inverse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (1  2; 1  3).",
@@ -5065,6 +5104,7 @@
    "t": "inverse",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (2  −1; −3  2).",
@@ -5092,6 +5132,7 @@
    "t": "inverse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (1  1; 3  4).",
@@ -5119,6 +5160,7 @@
    "t": "inverse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (2  5; 1  3).",
@@ -5146,6 +5188,7 @@
    "t": "inverse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (2  1; 1  1).",
@@ -5173,6 +5216,7 @@
    "t": "inverse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (5  2; 2  1).",
@@ -5200,6 +5244,7 @@
    "t": "inverse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (1  3; 1  4).",
@@ -5227,6 +5272,7 @@
    "t": "inverse",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne die inverse Matrix von M = (2  1; 5  3).",
@@ -5825,6 +5871,7 @@
    "t": "skalarprodukt",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches t stehen a = (t | 4) und b = (4 | 2) senkrecht aufeinander?"
@@ -5840,6 +5887,7 @@
    "t": "skalarprodukt",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches t stehen a = (t | −3) und b = (4 | 2) senkrecht aufeinander?"
@@ -5855,6 +5903,7 @@
    "t": "skalarprodukt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Stehen a = (3 | −6) und b = (5 | 3) senkrecht aufeinander?"
@@ -5874,6 +5923,7 @@
    "t": "skalarprodukt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Stehen a = (−1 | −1) und b = (0 | 1) senkrecht aufeinander?"
@@ -5893,6 +5943,7 @@
    "t": "skalarprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Stehen a = (−5 | −5) und b = (10 | −10) senkrecht aufeinander?"
@@ -5912,6 +5963,7 @@
    "t": "skalarprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches t stehen a = (t | 3) und b = (−1 | 2) senkrecht aufeinander?"
@@ -5927,6 +5979,7 @@
    "t": "skalarprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Stehen a = (4 | 6) und b = (−7 | 4) senkrecht aufeinander?"
@@ -5946,6 +5999,7 @@
    "t": "skalarprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches t stehen a = (t | −3) und b = (−1 | 2) senkrecht aufeinander?"
@@ -5961,6 +6015,7 @@
    "t": "skalarprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Stehen a = (−6 | 7) und b = (−7 | −6) senkrecht aufeinander?"
@@ -5980,6 +6035,7 @@
    "t": "skalarprodukt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches t stehen a = (t | −4) und b = (4 | 2) senkrecht aufeinander?"
@@ -6528,6 +6584,7 @@
    "t": "abstand",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(7 | −1) von g."
@@ -6543,6 +6600,7 @@
    "t": "abstand",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(6 | 17) von g."
@@ -6558,6 +6616,7 @@
    "t": "abstand",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(−7 | 1) von g."
@@ -6573,6 +6632,7 @@
    "t": "abstand",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(14 | −2) von g."
@@ -6588,6 +6648,7 @@
    "t": "abstand",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(1 | 7) von g."
@@ -6603,6 +6664,7 @@
    "t": "abstand",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(13 | 16) von g."
@@ -6618,6 +6680,7 @@
    "t": "abstand",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(−14 | 2) von g."
@@ -6633,6 +6696,7 @@
    "t": "abstand",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(13 | −9) von g."
@@ -6648,6 +6712,7 @@
    "t": "abstand",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(3 | 21) von g."
@@ -6663,6 +6728,7 @@
    "t": "abstand",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade g geht durch O(0 | 0) mit dem Richtungsvektor u = (4 | 3). Berechne den Abstand des Punktes P(2 | −11) von g."

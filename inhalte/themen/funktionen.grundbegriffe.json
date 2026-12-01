@@ -1415,6 +1415,7 @@
    "t": "eindeutig",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Können diese Punkte zum Graphen einer Funktion gehören?",
@@ -1465,6 +1466,7 @@
    "t": "eindeutig",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist der gezeichnete Graph der Graph einer Funktion?",
@@ -1526,6 +1528,7 @@
    "t": "eindeutig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung (−4 | 0), (6 | 6), (1 | 5), (8 | 4), (1 | 8) eine Funktion?"
@@ -1565,6 +1568,7 @@
    "t": "eindeutig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung (−6 | 7), (3 | 3), (−4 | −1), (0 | −4), (3 | 4), (4 | 0) eine Funktion?"
@@ -1604,6 +1608,7 @@
    "t": "eindeutig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist die Zuordnung (−3 | 2), (4 | 7), (2 | −5), (−5 | −2), (5 | 1), (9 | −5) eine Funktion?"
@@ -1624,6 +1629,7 @@
    "t": "eindeutig",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist der gezeichnete Graph der Graph einer Funktion?",
@@ -1666,6 +1672,7 @@
    "t": "eindeutig",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Können diese Punkte zum Graphen einer Funktion gehören?",
@@ -1716,6 +1723,7 @@
    "t": "eindeutig",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Können diese Punkte zum Graphen einer Funktion gehören?",
@@ -2485,6 +2493,7 @@
    "t": "mengen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = 5x − 8 mit D = {−1; 0; 2}. Gib die Wertemenge W an."
@@ -2505,6 +2514,7 @@
    "t": "mengen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = 3x² − x − 7 mit D = {−3; 0; 1; 2}. Gib die Wertemenge W an."
@@ -2525,6 +2535,7 @@
    "t": "mengen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = −2x − 5 mit D = {−1; 1; 3}. Gib die Wertemenge W an."
@@ -2545,6 +2556,7 @@
    "t": "mengen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = 3x² − 3x + 5 mit D = {0; 1; 2}. Gib die Wertemenge W an."
@@ -2581,6 +2593,7 @@
    "t": "mengen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = −2x² − 5x + 4 mit D = {−3; −2; 2}. Gib die Wertemenge W an."
@@ -2601,6 +2614,7 @@
    "t": "mengen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = −x + 2 mit D = {−3; −1; 3}. Gib die Wertemenge W an."
@@ -2621,6 +2635,7 @@
    "t": "mengen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = x² − x − 8 mit D = {−2; 0; 2; 3}. Gib die Wertemenge W an."
@@ -2641,6 +2656,7 @@
    "t": "mengen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = 6x − 4 mit D = {−3; −2; 3}. Gib die Wertemenge W an."
@@ -2661,6 +2677,7 @@
    "t": "mengen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = −2x + 7 mit D = {−3; −2; 1; 2}. Gib die Wertemenge W an."
@@ -2681,6 +2698,7 @@
    "t": "mengen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "f(x) = −3x² + 3x − 7 mit D = {−3; 1; 2; 3}. Gib die Wertemenge W an."
@@ -3324,6 +3342,7 @@
    "t": "funktionswert",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne f(−3) für f(x) = 6x + 1."
@@ -3339,6 +3358,7 @@
    "t": "funktionswert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne f(−6) für f(x) = −5x + 6."
@@ -3354,6 +3374,7 @@
    "t": "funktionswert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne f(−6) für f(x) = −2x² + 2x + 2."
@@ -3400,6 +3421,7 @@
    "t": "funktionswert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne f(6) für f(x) = −3x² − 4x + 2."
@@ -3415,6 +3437,7 @@
    "t": "funktionswert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne f(5) für f(x) = 3x² + 4x + 6."
@@ -3430,6 +3453,7 @@
    "t": "funktionswert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne f(−3) für f(x) = −2x + 8."
@@ -3460,6 +3484,7 @@
    "t": "funktionswert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne f(6) für f(x) = x² + 2x − 2."
@@ -3475,6 +3500,7 @@
    "t": "funktionswert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne f(−1) für f(x) = x² + 3x − 1."
@@ -3857,6 +3883,7 @@
    "t": "stelle",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches x gilt f(x) = −99, wenn f(x) = 6x − 9?"
@@ -3872,6 +3899,7 @@
    "t": "stelle",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches x gilt f(x) = 8, wenn f(x) = x² + 9?"
@@ -3892,6 +3920,7 @@
    "t": "stelle",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches x gilt f(x) = 3, wenn f(x) = x² + 7?"
@@ -3912,6 +3941,7 @@
    "t": "stelle",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches x gilt f(x) = −15, wenn f(x) = −4x + 1?"
@@ -3942,6 +3972,7 @@
    "t": "stelle",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches x gilt f(x) = 2, wenn f(x) = x² + 6?"
@@ -3962,6 +3993,7 @@
    "t": "stelle",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches x gilt f(x) = −52, wenn f(x) = 6x − 7?"
@@ -4007,6 +4039,7 @@
    "t": "stelle",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches x gilt f(x) = −18, wenn f(x) = −4x − 6?"
@@ -4810,6 +4843,7 @@
    "t": "wertetabelle",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Wertetabelle zu f(x) = −x + 5: (−2 | 7), (−1 | 6), (3 | 2), (□ | 0). Welcher x-Wert fehlt?"
@@ -4825,6 +4859,7 @@
    "t": "wertetabelle",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu f(x) = −2x² − x − 2. Welcher Wert gehört an die Stelle „?“?",
@@ -4859,6 +4894,7 @@
    "t": "wertetabelle",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wertetabelle zu f(x) = x² − 5x − 4: (−2 | 10), (0 | □), (4 | −8), (5 | −4). Welcher y-Wert fehlt?"
@@ -4874,6 +4910,7 @@
    "t": "wertetabelle",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wertetabelle zu f(x) = −x² + 2x + 6: (−2 | −2), (−1 | 3), (1 | □), (5 | −9). Welcher y-Wert fehlt?"
@@ -4905,6 +4942,7 @@
    "t": "wertetabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu f(x) = −2x² − x + 1. Welcher Wert gehört an die Stelle „?“?",
@@ -4939,6 +4977,7 @@
    "t": "wertetabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wertetabelle zu f(x) = 2x² − 2x + 8: (−3 | □), (1 | 8), (3 | 20), (5 | 48). Welcher y-Wert fehlt?"
@@ -4954,6 +4993,7 @@
    "t": "wertetabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Wertetabelle zu f(x) = x² + 5x + 5: (−1 | 1), (2 | 19), (3 | 29), (4 | □). Welcher y-Wert fehlt?"
@@ -4969,6 +5009,7 @@
    "t": "wertetabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu f(x) = 3x² − 3x + 3. Welcher Wert gehört an die Stelle „?“?",
@@ -5003,6 +5044,7 @@
    "t": "wertetabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu f(x) = x² + 5x + 8. Welcher Wert gehört an die Stelle „?“?",
@@ -5037,6 +5079,7 @@
    "t": "wertetabelle",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle gehört zu f(x) = 5x + 3. Welcher Wert gehört an die Stelle „?“?",
@@ -6076,6 +6119,7 @@
    "t": "graph_lesen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies am Graphen ab: f(−4) = ?",
@@ -6110,6 +6154,7 @@
    "t": "graph_lesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies am Graphen ab: f(0) = ?",
@@ -6147,6 +6192,7 @@
    "t": "graph_lesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies am Graphen ab: f(2) = ?",
@@ -6242,6 +6288,7 @@
    "t": "graph_lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies am Graphen ab: An welcher Stelle hat f den Wert −4? Gib den Punkt an.",
@@ -6329,6 +6376,7 @@
    "t": "graph_lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies am Graphen ab: An welcher Stelle hat f den Wert 4? Gib den Punkt an.",
@@ -6371,6 +6419,7 @@
    "t": "graph_lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies am Graphen ab: An welcher Stelle hat f den Wert 2? Gib den Punkt an.",
@@ -6455,6 +6504,7 @@
    "t": "graph_lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Lies am Graphen ab: An welcher Stelle hat f den Wert −1? Gib den Punkt an.",
@@ -7371,6 +7421,7 @@
    "t": "nullstellen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Nullstelle von f(x) = −8x."
@@ -7386,6 +7437,7 @@
    "t": "nullstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Nullstellen hat f(x) = 5?"
@@ -7406,6 +7458,7 @@
    "t": "nullstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Nullstellen hat f(x) = −6?"
@@ -7426,6 +7479,7 @@
    "t": "nullstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Nullstelle von f(x) = x."
@@ -7457,6 +7511,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Nullstelle von f(x) = 8x − 64."
@@ -7472,6 +7527,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Nullstellen hat f(x) = (x + 7)(x + 2)?"
@@ -7492,6 +7548,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Nullstelle von f(x) = −3x + 12."
@@ -7507,6 +7564,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Nullstelle von f(x) = −x − 1."
@@ -7522,6 +7580,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Nullstelle von f(x) = −3x − 21."
@@ -7537,6 +7596,7 @@
    "t": "nullstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Nullstellen hat f(x) = (x − 1)(x − 3)?"
@@ -8201,6 +8261,7 @@
    "t": "punkt_graph",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Punkt liegt auf dem Graphen von f(x) = 3x² − 5?"
@@ -8221,6 +8282,7 @@
    "t": "punkt_graph",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies am Graphen ab: f(−4) = ?",
@@ -8255,6 +8317,7 @@
    "t": "punkt_graph",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Punkt liegt auf dem Graphen von f(x) = −x + 2?"
@@ -8275,6 +8338,7 @@
    "t": "punkt_graph",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Punkt liegt auf dem Graphen von f(x) = −2x + 3?"
@@ -8311,6 +8375,7 @@
    "t": "punkt_graph",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Punkt liegt auf dem Graphen von f(x) = −2x² + 9?"
@@ -8331,6 +8396,7 @@
    "t": "punkt_graph",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies am Graphen ab: f(−4) = ?",
@@ -8365,6 +8431,7 @@
    "t": "punkt_graph",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Punkt liegt auf dem Graphen von f(x) = −4x − 7?"
@@ -8385,6 +8452,7 @@
    "t": "punkt_graph",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies am Graphen ab: f(1) = ?",
@@ -8419,6 +8487,7 @@
    "t": "punkt_graph",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Punkt liegt auf dem Graphen von f(x) = −4x − 3?"
@@ -8439,6 +8508,7 @@
    "t": "punkt_graph",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Punkt liegt auf dem Graphen von f(x) = −2x² − 5x + 8?"
@@ -9494,6 +9564,7 @@
    "t": "sachzusammenhang",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Tabelle gehört zu einem Tarif mit Grundgebühr und festem Preis je Stunde. Gib den Term an.",
@@ -9536,6 +9607,7 @@
    "t": "sachzusammenhang",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Graph zeigt den Temperaturverlauf an einem Tag. Um wie viel Grad ist es von 9 Uhr bis 11 Uhr wärmer geworden?",
@@ -9582,6 +9654,7 @@
    "t": "sachzusammenhang",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Graph zeigt den Temperaturverlauf an einem Tag. Um wie viel Uhr war es am wärmsten?",
@@ -9628,6 +9701,7 @@
    "t": "sachzusammenhang",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Graph zeigt den Temperaturverlauf an einem Tag. Um wie viel Grad ist es von 10 Uhr bis 14 Uhr wärmer geworden?",
@@ -9674,6 +9748,7 @@
    "t": "sachzusammenhang",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Tabelle gehört zu einem Tarif mit Grundgebühr und festem Preis je GB. Gib den Term an.",
@@ -9746,6 +9821,7 @@
    "t": "sachzusammenhang",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Graph zeigt den Temperaturverlauf an einem Tag. Um wie viel Grad ist es von 11 Uhr bis 15 Uhr wärmer geworden?",
@@ -9792,6 +9868,7 @@
    "t": "sachzusammenhang",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Graph zeigt den Temperaturverlauf an einem Tag. Um wie viel Uhr war es am wärmsten?",

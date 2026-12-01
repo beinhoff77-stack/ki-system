@@ -2043,6 +2043,7 @@
    "t": "grundbegriffe",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist die Summe aller Grade?",
@@ -2200,6 +2201,7 @@
    "t": "grundbegriffe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist die Summe aller Grade?",
@@ -2376,6 +2378,7 @@
    "t": "grundbegriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist die Summe aller Grade?",
@@ -2529,6 +2532,7 @@
    "t": "grundbegriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Knoten haben einen ungeraden Grad?",
@@ -2615,6 +2619,7 @@
    "t": "grundbegriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Knoten haben einen ungeraden Grad?",
@@ -2705,6 +2710,7 @@
    "t": "grundbegriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Knoten haben einen ungeraden Grad?",
@@ -4360,6 +4366,7 @@
    "t": "euler",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Knoten mit ungeradem Grad hat der Graph?",
@@ -4446,6 +4453,7 @@
    "t": "euler",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Knoten mit ungeradem Grad hat der Graph?",
@@ -4536,6 +4544,7 @@
    "t": "euler",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Hat der Graph einen Eulerweg oder einen Eulerkreis?",
@@ -4634,6 +4643,7 @@
    "t": "euler",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Hat der Graph einen Eulerweg oder einen Eulerkreis?",
@@ -4732,6 +4742,7 @@
    "t": "euler",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Hat der Graph einen Eulerweg oder einen Eulerkreis?",
@@ -4806,6 +4817,7 @@
    "t": "euler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Knoten mit ungeradem Grad hat der Graph?",
@@ -4876,6 +4888,7 @@
    "t": "euler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Knoten mit ungeradem Grad hat der Graph?",
@@ -4954,6 +4967,7 @@
    "t": "euler",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Hat der Graph einen Eulerweg oder einen Eulerkreis?",
@@ -5032,6 +5046,7 @@
    "t": "euler",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Hat der Graph einen Eulerweg oder einen Eulerkreis?",
@@ -5114,6 +5129,7 @@
    "t": "euler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Knoten mit ungeradem Grad hat der Graph?",
@@ -7275,6 +7291,7 @@
    "t": "kuerzester",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Weg von A nach F ist am kürzesten (Kantenzahlen = Längen in km)?",
@@ -7375,6 +7392,7 @@
    "t": "kuerzester",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Zahlen an den Kanten sind Fahrzeiten in Minuten. Wie lange dauert der schnellste Weg von A nach C?",
@@ -7466,6 +7484,7 @@
    "t": "kuerzester",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Weg von A nach F ist am kürzesten (Kantenzahlen = Längen in km)?",
@@ -7571,6 +7590,7 @@
    "t": "kuerzester",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Zahlen an den Kanten sind Fahrzeiten in Minuten. Wie lange dauert der schnellste Weg von A nach F?",
@@ -7657,6 +7677,7 @@
    "t": "kuerzester",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Weg von A nach B ist am kürzesten (Kantenzahlen = Längen in km)?",
@@ -7762,6 +7783,7 @@
    "t": "kuerzester",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Weg von A nach F ist am kürzesten (Kantenzahlen = Längen in km)?",
@@ -7847,6 +7869,7 @@
    "t": "kuerzester",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Zahlen an den Kanten sind Fahrzeiten in Minuten. Wie lange dauert der schnellste Weg von A nach F?",
@@ -7939,6 +7962,7 @@
    "t": "kuerzester",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Weg von A nach D ist am kürzesten (Kantenzahlen = Längen in km)?",
@@ -8025,6 +8049,7 @@
    "t": "kuerzester",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Zahlen an den Kanten sind Fahrzeiten in Minuten. Wie lange dauert der schnellste Weg von A nach C?",
@@ -8126,6 +8151,7 @@
    "t": "kuerzester",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Weg von A nach E ist am kürzesten (Kantenzahlen = Längen in km)?",
@@ -9988,6 +10014,7 @@
    "t": "spannbaum",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Kante überspringt Kruskal als erste, weil sie einen Kreis schließen würde?",
@@ -10079,6 +10106,7 @@
    "t": "spannbaum",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Kante überspringt Kruskal als erste, weil sie einen Kreis schließen würde?",
@@ -10179,6 +10207,7 @@
    "t": "spannbaum",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Statt alle Leitungen zu bauen, baut man nur den minimalen Spannbaum (Zahlen = Kosten in Tausend €). Wie viel spart man?",
@@ -10270,6 +10299,7 @@
    "t": "spannbaum",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Statt alle Leitungen zu bauen, baut man nur den minimalen Spannbaum (Zahlen = Kosten in Tausend €). Wie viel spart man?",
@@ -10356,6 +10386,7 @@
    "t": "spannbaum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Statt alle Leitungen zu bauen, baut man nur den minimalen Spannbaum (Zahlen = Kosten in Tausend €). Wie viel spart man?",
@@ -10442,6 +10473,7 @@
    "t": "spannbaum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Statt alle Leitungen zu bauen, baut man nur den minimalen Spannbaum (Zahlen = Kosten in Tausend €). Wie viel spart man?",
@@ -10542,6 +10574,7 @@
    "t": "spannbaum",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Kante überspringt Kruskal als erste, weil sie einen Kreis schließen würde?",
@@ -10638,6 +10671,7 @@
    "t": "spannbaum",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Kante überspringt Kruskal als erste, weil sie einen Kreis schließen würde?",
@@ -10729,6 +10763,7 @@
    "t": "spannbaum",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Statt alle Leitungen zu bauen, baut man nur den minimalen Spannbaum (Zahlen = Kosten in Tausend €). Wie viel spart man?",
@@ -10824,6 +10859,7 @@
    "t": "spannbaum",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welche Kante überspringt Kruskal als erste, weil sie einen Kreis schließen würde?",
@@ -11569,6 +11605,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann es einen Graphen (ohne Mehrfachkanten und Schleifen) mit den Graden 4, 3, 3, 3, 2, 1 geben?"
@@ -11607,6 +11644,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Straßennetz verbindet 5 Orte zusammenhängend mit 5 Straßen. Ist es ein Baum?"
@@ -11627,6 +11665,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann es einen Graphen (ohne Mehrfachkanten und Schleifen) mit den Graden 4, 4, 4, 3, 2, 2 geben?"
@@ -11646,6 +11685,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann es einen Graphen (ohne Mehrfachkanten und Schleifen) mit den Graden 3, 1, 1, 1 geben?"
@@ -11665,6 +11705,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann es einen Graphen (ohne Mehrfachkanten und Schleifen) mit den Graden 4, 4, 3, 3, 1 geben?"
@@ -11684,6 +11725,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Straßennetz verbindet 10 Orte zusammenhängend mit 10 Straßen. Ist es ein Baum?"
@@ -11704,6 +11746,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann es einen Graphen (ohne Mehrfachkanten und Schleifen) mit den Graden 3, 2, 2, 2, 1, 1 geben?"
@@ -11723,6 +11766,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kann es einen Graphen (ohne Mehrfachkanten und Schleifen) mit den Graden 3, 2, 2, 2 geben?"
@@ -11742,6 +11786,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Straßennetz verbindet 6 Orte zusammenhängend mit 6 Straßen. Ist es ein Baum?"

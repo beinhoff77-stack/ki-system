@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der Bus kostet 840 €. Fahren 24 Kinder mit, zahlt jedes 35 €. Jetzt haben sich 28 Kinder angemeldet. Wie viel Euro Busgeld zahlt jedes Kind?"
@@ -45,6 +46,7 @@
   },
   {
    "k": "b",
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Jedes Kind zahlt 30 € für den Bus und 28 € für jede Nacht in der Herberge. Stelle den Term für die Kosten K(n) eines Kindes bei n Nächten auf.",
@@ -70,6 +72,7 @@
   },
   {
    "k": "c",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kind zahlt 28 € pro Nacht und einmal 30 € für den Bus. Es soll höchstens 150 € zahlen. Wie viele Nächte kann die Klasse höchstens bleiben?"
@@ -87,6 +90,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Die Herberge macht ein Angebot: Wer 5 Nächte bucht, bekommt 15 % Rabatt auf die Übernachtungen (28 € pro Nacht). Der Bus (30 € pro Kind) wird nicht billiger. Kann die Klasse jetzt 5 Nächte bleiben, ohne dass ein Kind mehr als 150 € zahlt?"

@@ -31,6 +31,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Neben deinem kleinen Modell steht im Museum ein großes Modell aus denselben Holzwürfeln. Es hat unten eine Schicht aus 17 · 17 Würfeln. Wie viele Würfel sind das (17²)?",
@@ -69,6 +70,7 @@
   },
   {
    "k": "b",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die kleine Pyramide hat 5 Schichten mit 1, 4, 9, 16 und 25 Würfeln. Wie viele Würfel sind es zusammen? Rechne geschickt."
@@ -86,6 +88,7 @@
   },
   {
    "k": "c",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Die echten großen Pyramiden bestehen aus Steinblöcken und sind viel größer als die beiden Holzmodelle. Eine erfundene Riesenpyramide hätte 2 347 819 Steine. Runde diese Zahl auf Hunderttausender."
@@ -103,6 +106,7 @@
   },
   {
    "k": "d",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt 2 300 000 = 23 · 10 hoch ?. Welcher Exponent gehört an die Stelle des Fragezeichens?"
@@ -120,6 +124,7 @@
   },
   {
    "k": "e",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Ein Bautrupp setzt jeden Tag 300 Steine, ein Jahr hat 365 Tage. Reichen 20 Jahre für 2 300 000 Steine?"

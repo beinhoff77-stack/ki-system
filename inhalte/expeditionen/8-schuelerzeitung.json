@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viel Euro kostet ein einzelnes Heft, wenn 150 Hefte gedruckt werden?"
@@ -46,6 +47,7 @@
   },
   {
    "k": "b",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Heft soll in der Herstellung genau 1 € kosten. Wie viele Hefte müssen dafür gedruckt werden?"
@@ -63,6 +65,7 @@
   },
   {
    "k": "c",
+   "g": "begruenden",
    "y": "auswahl",
    "f": {
     "text": "Der Graph zeigt die Kosten pro Heft. Jemand meint: „Wenn wir nur genug Hefte drucken, kostet ein Heft irgendwann weniger als 50 Cent.“ Stimmt das?",
@@ -113,6 +116,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Ihr verkauft jedes Heft für 1,50 € und lasst genau so viele Hefte drucken, wie vorbestellt sind. Für x Hefte nehmt ihr dann E(x) = 1,5x Euro ein, die Kosten sind K(x) = 180 + 0,6x Euro. Für die nächste Ausgabe gibt es 160 Vorbestellungen. Was sollte die Redaktion tun?"

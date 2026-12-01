@@ -23,6 +23,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der kleinere Winkel zwischen Stunden- und Minutenzeiger um 4:00 Uhr?"
@@ -41,6 +42,7 @@
   },
   {
    "k": "b",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Turmuhr geht jeden Tag 3 Minuten nach. Nach wie vielen Tagen zeigt sie genau eine Stunde zu wenig an?"
@@ -58,6 +60,7 @@
   },
   {
    "k": "c",
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "Die Glocke schlägt alle 15 Minuten, eine Lampe auf dem Turm blinkt alle 6 Minuten. Um 12:00 Uhr passiert beides gleichzeitig. Um wie viel Uhr passiert es zum nächsten Mal gleichzeitig?",
@@ -83,6 +86,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Für ein Foto sollen die beiden Zeiger genau einen rechten Winkel bilden. Welche Uhrzeit passt?"

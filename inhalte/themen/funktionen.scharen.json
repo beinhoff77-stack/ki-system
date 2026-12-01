@@ -1198,6 +1198,7 @@
    "t": "einsetzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x + 2. Berechne für k = 1 den y-Wert an der Stelle x = 4."
@@ -1213,6 +1214,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x − 2. Berechne für k = −1 den y-Wert an der Stelle x = −4."
@@ -1228,6 +1230,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x − 2. Berechne für k = 5 den y-Wert an der Stelle x = −3."
@@ -1243,6 +1246,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = −3x + k. Berechne für k = −3 den y-Wert an der Stelle x = −1."
@@ -1258,6 +1262,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = (k + 2) · x + 2k. Berechne für k = −3 den y-Wert an der Stelle x = 5."
@@ -1273,6 +1278,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = (k + 3) · x + 2k. Berechne für k = 4 den y-Wert an der Stelle x = −3."
@@ -1288,6 +1294,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = (k + 3) · x + 2k. Berechne für k = −6 den y-Wert an der Stelle x = 6."
@@ -1303,6 +1310,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = (k + 3) · x + 2k. Berechne für k = 5 den y-Wert an der Stelle x = 5."
@@ -1318,6 +1326,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x − 5. Berechne für k = 5 den y-Wert an der Stelle x = 2."
@@ -1333,6 +1342,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x − 6. Berechne für k = −5 den y-Wert an der Stelle x = −1."
@@ -1910,6 +1920,7 @@
    "t": "parallelenschar",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die gezeichnete Gerade gehört zur Schar y = 2,5x + t. Lies t ab.",
@@ -1944,6 +1955,7 @@
    "t": "parallelenschar",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die gezeichnete Gerade gehört zur Schar y = −x + t. Lies t ab.",
@@ -1978,6 +1990,7 @@
    "t": "parallelenschar",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die gezeichnete Gerade gehört zur Schar y = −0,75x + t. Lies t ab.",
@@ -2012,6 +2025,7 @@
    "t": "parallelenschar",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Schar lautet y = −1,5x + t. Bestimme t so, dass die Gerade durch P(−2 | −1) verläuft."
@@ -2027,6 +2041,7 @@
    "t": "parallelenschar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Schar lautet y = −2,5x + t. Bestimme t so, dass die Gerade durch P(3 | −3) verläuft."
@@ -2042,6 +2057,7 @@
    "t": "parallelenschar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die gezeichnete Gerade gehört zur Schar y = −2x + t. Lies t ab.",
@@ -2076,6 +2092,7 @@
    "t": "parallelenschar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Schar lautet y = −1,5x + t. Bestimme t so, dass die Gerade durch P(6 | 6) verläuft."
@@ -2091,6 +2108,7 @@
    "t": "parallelenschar",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Schar lautet y = 2x + t. Bestimme t so, dass die Gerade durch P(−5 | −3) verläuft."
@@ -2106,6 +2124,7 @@
    "t": "parallelenschar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die gezeichnete Gerade gehört zur Schar y = −3x + t. Lies t ab.",
@@ -2140,6 +2159,7 @@
    "t": "parallelenschar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die gezeichnete Gerade gehört zur Schar y = −3x + t. Lies t ab.",
@@ -2767,6 +2787,7 @@
    "t": "bueschel",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x − 5 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -2790,6 +2811,7 @@
    "t": "bueschel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x + 3) + 2 durch Q(−7 | 6)?"
@@ -2805,6 +2827,7 @@
    "t": "bueschel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x − 3) + 1 durch Q(−1 | 2)?"
@@ -2820,6 +2843,7 @@
    "t": "bueschel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x − 4) + 3 durch Q(5 | −1)?"
@@ -2835,6 +2859,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x + 2 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -2858,6 +2883,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x − 4) + 2 durch Q(6 | −3)?"
@@ -2873,6 +2899,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x − 2 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -2896,6 +2923,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x + 4) − 5 durch Q(−7 | −17)?"
@@ -2911,6 +2939,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x + 5 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -2934,6 +2963,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x + 3 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -3504,6 +3534,7 @@
    "t": "wirkung",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches k ist die Gerade der Schar y = (k + 4) · x + 5 parallel zu y = 4x − 2?"
@@ -3519,6 +3550,7 @@
    "t": "wirkung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welche k fallen die Geraden der Schar y = (k + 1) · x − 2?"
@@ -3539,6 +3571,7 @@
    "t": "wirkung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches k ist die Gerade der Schar y = (k − 3) · x − 2 parallel zu y = x + 2?"
@@ -3554,6 +3587,7 @@
    "t": "wirkung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches k ist die Gerade der Schar y = (k + 3) · x + 1 parallel zu y = 5x − 4?"
@@ -3569,6 +3603,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Was passiert mit den Geraden y = k · x − 2, wenn k größer wird (k > 0)?"
@@ -3589,6 +3624,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welche k fallen die Geraden der Schar y = (k − 4) · x + 1?"
@@ -3629,6 +3665,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welche k fallen die Geraden der Schar y = (k − 5) · x + 5?"
@@ -3649,6 +3686,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Was passiert mit den Geraden y = k · x + 1, wenn k größer wird (k > 0)?"
@@ -3669,6 +3707,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Was passiert mit den Geraden y = k · x + 4, wenn k größer wird (k > 0)?"
@@ -4207,6 +4246,7 @@
    "t": "loesung_parameter",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = x + 1 und y = k · x + 4 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = −2."
@@ -4222,6 +4262,7 @@
    "t": "loesung_parameter",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = 3x − 4 und y = k · x + 3 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 2."
@@ -4237,6 +4278,7 @@
    "t": "loesung_parameter",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = x + 2 und y = k · x + 3 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 2."
@@ -4252,6 +4294,7 @@
    "t": "loesung_parameter",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = 2x + 2 und y = k · x + 3 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 3."
@@ -4267,6 +4310,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches k hat die Gleichung (k − 5) · x = 12 keine Lösung?"
@@ -4287,6 +4331,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches k hat die Gleichung (k − 5) · x = 8 keine Lösung?"
@@ -4307,6 +4352,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches k hat die Gleichung (k + 5) · x = 12 keine Lösung?"
@@ -4327,6 +4373,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = −2x − 3 und y = k · x + 2 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 3."
@@ -4342,6 +4389,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welches k hat die Gleichung (k + 1) · x = 3 keine Lösung?"
@@ -4362,6 +4410,7 @@
    "t": "loesung_parameter",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Geraden y = −2x + 1 und y = k · x + 2 schneiden sich. Berechne die x-Koordinate des Schnittpunkts für k = 2."
@@ -4935,6 +4984,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Stromtarif kostet 15 € Grundgebühr im Monat plus m € pro kWh. Für 150 kWh bezahlt man 67,50 €. Berechne m."
@@ -4951,6 +5001,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Für 10 km bezahlt man 23 €. Berechne m."
@@ -4967,6 +5018,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Taxi kostet 3 € Grundgebühr plus m € pro Kilometer. Für 15 km bezahlt man 48 €. Berechne m."
@@ -4983,6 +5035,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Taxi kostet 4 € Grundgebühr plus m € pro Kilometer. Für 5 km bezahlt man 19 €. Berechne m."
@@ -4999,6 +5052,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Stromtarif kostet 12 € Grundgebühr im Monat plus m € pro kWh. Für 250 kWh bezahlt man 74,50 €. Berechne m."
@@ -5031,6 +5085,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Stromtarif kostet 10 € Grundgebühr im Monat plus m € pro kWh. Für 100 kWh bezahlt man 40 €. Berechne m."
@@ -5047,6 +5102,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Stromtarif kostet 10 € Grundgebühr im Monat plus m € pro kWh. Für 150 kWh bezahlt man 58 €. Berechne m."

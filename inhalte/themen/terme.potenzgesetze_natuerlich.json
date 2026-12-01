@@ -1264,6 +1264,7 @@
    "t": "mal_gleiche_basis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a⁵ · a⁶ = aᵏ. Wie groß ist k?"
@@ -1279,6 +1280,7 @@
    "t": "mal_gleiche_basis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "b⁴ · b³ = bᵏ. Wie groß ist k?"
@@ -1294,6 +1296,7 @@
    "t": "mal_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a² · a⁷ = aᵏ. Wie groß ist k?"
@@ -1309,6 +1312,7 @@
    "t": "mal_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "10² · 10³ · 10⁴ = 10ᵏ. Wie groß ist k?"
@@ -1324,6 +1328,7 @@
    "t": "mal_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "b⁴ · b · b² = bᵏ. Wie groß ist k?"
@@ -1339,6 +1344,7 @@
    "t": "mal_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "x³ · x⁵ = xᵏ. Wie groß ist k?"
@@ -1354,6 +1360,7 @@
    "t": "mal_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "b² · b⁶ = bᵏ. Wie groß ist k?"
@@ -1369,6 +1376,7 @@
    "t": "mal_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "y⁶ · y⁶ = yᵏ. Wie groß ist k?"
@@ -2024,6 +2032,7 @@
    "t": "gleicher_exponent",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 24² : 6²"
@@ -2039,6 +2048,7 @@
    "t": "gleicher_exponent",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "24² = □² · 6². Welche Zahl gehört ins Kästchen?"
@@ -2054,6 +2064,7 @@
    "t": "gleicher_exponent",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 6² : 3²"
@@ -2069,6 +2080,7 @@
    "t": "gleicher_exponent",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "40² = □² · 5². Welche Zahl gehört ins Kästchen?"
@@ -2084,6 +2096,7 @@
    "t": "gleicher_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 0,2⁶ · 5⁶"
@@ -2119,6 +2132,7 @@
    "t": "gleicher_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 0,5³ · 2³"
@@ -2134,6 +2148,7 @@
    "t": "gleicher_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 0,2⁴ · 5⁴"
@@ -2149,6 +2164,7 @@
    "t": "gleicher_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 0,5⁴ · 2⁴"
@@ -2164,6 +2180,7 @@
    "t": "gleicher_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "14² = □² · 7². Welche Zahl gehört ins Kästchen?"
@@ -2860,6 +2877,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "b⁹ : b³ = bᵏ. Wie groß ist k?"
@@ -2875,6 +2893,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "5⁸ : 5³ = 5ᵏ. Wie groß ist k?"
@@ -2890,6 +2909,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "2⁹ : 2² = 2ᵏ. Wie groß ist k?"
@@ -2905,6 +2925,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "y⁷ : y = yᵏ. Wie groß ist k?"
@@ -2920,6 +2941,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "y⁸ : y⁵ = yᵏ. Wie groß ist k?"
@@ -2955,6 +2977,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a¹⁰ : a⁴ = aᵏ. Wie groß ist k?"
@@ -2970,6 +2993,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "x⁹ : x² = xᵏ. Wie groß ist k?"
@@ -2985,6 +3009,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "10⁹ : 10⁵ = 10ᵏ. Wie groß ist k?"
@@ -3000,6 +3025,7 @@
    "t": "geteilt_gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "b¹¹ : b³ = bᵏ. Wie groß ist k?"
@@ -3588,6 +3614,7 @@
    "t": "anwenden",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne: 2² · 2² : 2³"
@@ -3603,6 +3630,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 20² · 5³"
@@ -3633,6 +3661,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 4³ · 25⁵"
@@ -3663,6 +3692,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 4³ · 25⁴"
@@ -3678,6 +3708,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne: 3³ · 3² : 3²"
@@ -3693,6 +3724,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne geschickt: 20³ · 5⁴"
@@ -3708,6 +3740,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne: 3⁵ · 3⁵ : 3⁶"
@@ -3723,6 +3756,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Berechne: 10⁵ · 10³ : 10⁵"
@@ -4193,6 +4227,7 @@
    "t": "potenz_von_potenz",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "(7²)³ = 7ᵏ. Wie groß ist k?"
@@ -4208,6 +4243,7 @@
    "t": "potenz_von_potenz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "(b³)⁴ = bᵏ. Wie groß ist k?"
@@ -4223,6 +4259,7 @@
    "t": "potenz_von_potenz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "(2⁵)² = 2ᵏ. Wie groß ist k?"
@@ -4257,6 +4294,7 @@
    "t": "potenz_von_potenz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "(10⁴)² = 10ᵏ. Wie groß ist k?"
@@ -4272,6 +4310,7 @@
    "t": "potenz_von_potenz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "(a³)³ = aᵏ. Wie groß ist k?"
@@ -4287,6 +4326,7 @@
    "t": "potenz_von_potenz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "(x⁶)² = xᵏ. Wie groß ist k?"
@@ -4302,6 +4342,7 @@
    "t": "potenz_von_potenz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "(4²)² = 4ᵏ. Wie groß ist k?"
@@ -4332,6 +4373,7 @@
    "t": "potenz_von_potenz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "(5²)³ = 5ᵏ. Wie groß ist k?"

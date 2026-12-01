@@ -805,6 +805,7 @@
    "t": "begriffe",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Würfel mit den Zahlen 1 bis 6 wird geworfen. Welche Menge beschreibt das Ereignis „gerade Zahl“?"
@@ -825,6 +826,7 @@
    "t": "begriffe",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Würfel mit den Zahlen 1 bis 10 wird geworfen. Welche Menge beschreibt das Ereignis „ungerade Zahl“?"
@@ -845,6 +847,7 @@
    "t": "begriffe",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Würfel mit den Zahlen 1 bis 12 wird geworfen. Welche Menge beschreibt das Ereignis „ungerade Zahl“?"
@@ -865,6 +868,7 @@
    "t": "begriffe",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Würfel mit den Zahlen 1 bis 6 wird geworfen. Welche Menge beschreibt das Ereignis „Vielfaches von 3“?"
@@ -900,6 +904,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Würfel mit den Zahlen 1 bis 8 wird geworfen. Welche Menge beschreibt das Ereignis „gerade Zahl“?"
@@ -960,6 +965,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Würfel mit den Zahlen 1 bis 10 wird geworfen. Welche Menge beschreibt das Ereignis „Teiler von 12“?"
@@ -980,6 +986,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Würfel mit den Zahlen 1 bis 6 wird geworfen. Welche Menge beschreibt das Ereignis „ungerade Zahl“?"
@@ -1000,6 +1007,7 @@
    "t": "begriffe",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Würfel mit den Zahlen 1 bis 8 wird geworfen. Welche Menge beschreibt das Ereignis „Primzahl“?"
@@ -1646,6 +1654,7 @@
    "t": "rel_haeufigkeit",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Reißzwecke wurde 20-mal geworfen und landete 13-mal auf dem Kopf. Gib die relative Häufigkeit in Prozent an."
@@ -1662,6 +1671,7 @@
    "t": "rel_haeufigkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Reißzwecke wurde 50-mal geworfen und landete 32-mal auf dem Kopf. Gib die relative Häufigkeit in Prozent an."
@@ -1678,6 +1688,7 @@
    "t": "rel_haeufigkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Reißzwecke wurde 40-mal geworfen und landete 23-mal auf dem Kopf. Gib die relative Häufigkeit in Prozent an."
@@ -1694,6 +1705,7 @@
    "t": "rel_haeufigkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Säulendiagramm zeigt die Lieblingsfarben einer Gruppe. Welcher Anteil der Kinder mag Lila am liebsten? Gib ihn in Prozent an.",
@@ -1733,6 +1745,7 @@
    "t": "rel_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt 46 Würfe. Wie groß ist die relative Häufigkeit der 3 in Prozent? (Runde auf eine Nachkommastelle.)",
@@ -1773,6 +1786,7 @@
    "t": "rel_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt 72 Würfe. Wie groß ist die relative Häufigkeit der 5 in Prozent? (Runde auf eine Nachkommastelle.)",
@@ -1813,6 +1827,7 @@
    "t": "rel_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Eine Reißzwecke wurde 1000-mal geworfen und landete 560-mal auf dem Kopf. Gib die relative Häufigkeit in Prozent an."
@@ -1844,6 +1859,7 @@
    "t": "rel_haeufigkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tabelle zeigt 59 Würfe. Wie groß ist die relative Häufigkeit der 1 in Prozent? (Runde auf eine Nachkommastelle.)",
@@ -3431,6 +3447,7 @@
    "t": "laplace_pruefen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Glücksrad hat die Felder A 30°, B 45°, C 60°, D 90°, E 120°, F 15°. Ist eine Drehung (Ergebnis: Feldname) ein Laplace-Experiment?",
@@ -3522,6 +3539,7 @@
    "t": "laplace_pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Glücksrad hat die Felder A 45°, B 45°, C 45°, D 60°, E 90°, F 75°. Ist eine Drehung (Ergebnis: Feldname) ein Laplace-Experiment?",
@@ -3573,6 +3591,7 @@
    "t": "laplace_pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Glücksrad hat ein Gewinnfeld mit 72°. Wie groß ist die Gewinnwahrscheinlichkeit in Prozent?"
@@ -3589,6 +3608,7 @@
    "t": "laplace_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Glücksrad hat die Felder A 45°, B 60°, C 90°, D 120°, E 45°. Ist eine Drehung (Ergebnis: Feldname) ein Laplace-Experiment?",
@@ -3676,6 +3696,7 @@
    "t": "laplace_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Glücksrad hat die Felder A 120°, B 120°, C 120°. Ist eine Drehung (Ergebnis: Feldname) ein Laplace-Experiment?",
@@ -3715,6 +3736,7 @@
    "t": "laplace_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Glücksrad hat die Felder A 30°, B 30°, C 45°, D 45°, E 120°, F 90°. Ist eine Drehung (Ergebnis: Feldname) ein Laplace-Experiment?",
@@ -3766,6 +3788,7 @@
    "t": "laplace_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Glücksrad hat die Felder A 30°, B 45°, C 60°, D 90°, E 135°. Ist eine Drehung (Ergebnis: Feldname) ein Laplace-Experiment?",
@@ -4523,6 +4546,7 @@
    "t": "gegenereignis",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Die Wahrscheinlichkeit, dass ein Los gewinnt, beträgt 11 %. Wie groß ist die Wahrscheinlichkeit, dass es nicht gewinnt (in %)?"
@@ -4591,6 +4615,7 @@
    "t": "gegenereignis",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Die Wahrscheinlichkeit, dass ein Samenkorn keimt, beträgt 83 %. Wie groß ist die Wahrscheinlichkeit, dass es nicht keimt (in %)?"
@@ -4647,6 +4672,7 @@
    "t": "gegenereignis",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Die Wahrscheinlichkeit, dass ein Samenkorn keimt, beträgt 91 %. Wie groß ist die Wahrscheinlichkeit, dass es nicht keimt (in %)?"
@@ -5333,6 +5359,7 @@
    "t": "grosse_zahlen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie oft erwartest du bei 100 Versuchen ungefähr „rot“ beim Glücksrad mit 5 gleichen Feldern, davon 1 rot?"
@@ -5348,6 +5375,7 @@
    "t": "grosse_zahlen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie oft erwartest du bei 80 Versuchen ungefähr „rot“ beim Glücksrad mit 8 gleichen Feldern, davon 4 rot?"
@@ -5363,6 +5391,7 @@
    "t": "grosse_zahlen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie oft erwartest du bei 200 Versuchen ungefähr „rot“ beim Glücksrad mit 10 gleichen Feldern, davon 6 rot?"
@@ -5441,6 +5470,7 @@
    "t": "grosse_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie oft erwartest du bei 200 Versuchen ungefähr „rot“ beim Glücksrad mit 5 gleichen Feldern, davon 4 rot?"
@@ -5456,6 +5486,7 @@
    "t": "grosse_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie oft erwartest du bei 100 Versuchen ungefähr „rot“ beim Glücksrad mit 5 gleichen Feldern, davon 4 rot?"
@@ -5471,6 +5502,7 @@
    "t": "grosse_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie oft erwartest du bei 200 Versuchen ungefähr „rot“ beim Glücksrad mit 4 gleichen Feldern, davon 2 rot?"
@@ -6005,6 +6037,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Vierfeldertafel: gesamt 40, Merkmal A bei 22, davon 9 auch mit B. Wie viele haben A, aber nicht B?"
@@ -6020,6 +6053,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Vierfeldertafel: gesamt 60, Merkmal A bei 35, davon 20 auch mit B. Wie viele haben A, aber nicht B?"
@@ -6035,6 +6069,7 @@
    "t": "darstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Vierfeldertafel: gesamt 24, Merkmal A bei 10, davon 4 auch mit B. Wie viele haben A, aber nicht B?"
@@ -6050,6 +6085,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Versuch hat 2 Ausgänge auf der ersten und 3 auf der zweiten Stufe. Wie viele Wege hat das Baumdiagramm?"
@@ -6065,6 +6101,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Versuch hat 4 Ausgänge auf der ersten und 2 auf der zweiten Stufe. Wie viele Wege hat das Baumdiagramm?"
@@ -6080,6 +6117,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Versuch hat 6 Ausgänge auf der ersten und 6 auf der zweiten Stufe. Wie viele Wege hat das Baumdiagramm?"
@@ -6095,6 +6133,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Versuch hat 3 Ausgänge auf der ersten und 5 auf der zweiten Stufe. Wie viele Wege hat das Baumdiagramm?"
@@ -6110,6 +6149,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Versuch hat 2 Ausgänge auf der ersten und 2 auf der zweiten Stufe. Wie viele Wege hat das Baumdiagramm?"
@@ -6125,6 +6165,7 @@
    "t": "darstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Versuch hat 5 Ausgänge auf der ersten und 4 auf der zweiten Stufe. Wie viele Wege hat das Baumdiagramm?"

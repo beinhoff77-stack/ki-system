@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Du hast 60 € gespart und legst jede Woche 15 € dazu. Ergänze die Wertetabelle: Wie viel Geld hast du nach 2, nach 4 und nach 6 Wochen?",
@@ -73,6 +74,7 @@
   },
   {
    "k": "b",
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "Dein Guthaben nach x Wochen ist 60 + 15x Euro, das deines Bruders 150 + 6x Euro. Nach wie vielen Wochen habt ihr gleich viel Geld, und wie viel ist das?",
@@ -98,6 +100,7 @@
   },
   {
    "k": "c",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Der Roller kostet 299 €. Im Sommerschlussverkauf gibt es 20 % Rabatt. Wie viel kostet der Roller dann?"
@@ -116,6 +119,7 @@
   },
   {
    "k": "d",
+   "g": "verknuepfen",
    "y": "auswahl",
    "f": {
     "text": "Der Roller kostet im Schlussverkauf 239,20 €. Du hast nach x Wochen 60 + 15x Euro, dein Bruder 150 + 6x Euro. Wer kann sich den Roller zuerst leisten, und wann?"

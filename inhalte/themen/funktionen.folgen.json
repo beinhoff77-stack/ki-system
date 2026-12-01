@@ -911,6 +911,7 @@
    "t": "explizit",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die ersten drei Glieder von aₙ = −3n + 10 an.",
@@ -936,6 +937,7 @@
    "t": "explizit",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "aₙ = −n² + 2. Berechne a₆."
@@ -951,6 +953,7 @@
    "t": "explizit",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die ersten drei Glieder von aₙ = 4n + 2 an.",
@@ -976,6 +979,7 @@
    "t": "explizit",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "aₙ = n² − 3. Berechne a₁₀."
@@ -991,6 +995,7 @@
    "t": "explizit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "aₙ = n² − 5. Berechne a₉."
@@ -1006,6 +1011,7 @@
    "t": "explizit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die ersten drei Glieder von aₙ = 4n + 7 an.",
@@ -1031,6 +1037,7 @@
    "t": "explizit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die ersten drei Glieder von aₙ = 2n + 3 an.",
@@ -1056,6 +1063,7 @@
    "t": "explizit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "aₙ = n² − 4. Berechne a₁₂."
@@ -1071,6 +1079,7 @@
    "t": "explizit",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die ersten drei Glieder von aₙ = 2n − 1 an.",
@@ -1593,6 +1602,7 @@
    "t": "rekursiv",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = −2, aₙ₊₁ = −aₙ + 3. Berechne a₄."
@@ -1608,6 +1618,7 @@
    "t": "rekursiv",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = −4, aₙ₊₁ = aₙ + 5. Berechne a₆."
@@ -1623,6 +1634,7 @@
    "t": "rekursiv",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = 12, aₙ₊₁ = aₙ − 4. Berechne a₄."
@@ -1638,6 +1650,7 @@
    "t": "rekursiv",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = −1, aₙ₊₁ = −aₙ − 1. Berechne a₄."
@@ -1653,6 +1666,7 @@
    "t": "rekursiv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = 8, aₙ₊₁ = aₙ − 4. Berechne a₅."
@@ -1668,6 +1682,7 @@
    "t": "rekursiv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = 4, aₙ₊₁ = 3 · aₙ. Berechne a₃."
@@ -1683,6 +1698,7 @@
    "t": "rekursiv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = 4, aₙ₊₁ = −2 · aₙ + 3. Berechne a₃."
@@ -1698,6 +1714,7 @@
    "t": "rekursiv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = 4, aₙ₊₁ = −aₙ − 2. Berechne a₃."
@@ -1713,6 +1730,7 @@
    "t": "rekursiv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = 5, aₙ₊₁ = 3 · aₙ. Berechne a₄."
@@ -1728,6 +1746,7 @@
    "t": "rekursiv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "a₁ = 1, aₙ₊₁ = −2 · aₙ. Berechne a₃."
@@ -2212,6 +2231,7 @@
    "t": "arithmetisch",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Gib die explizite Formel der arithmetischen Folge 9; 15; 21; 27; … an.",
@@ -2235,6 +2255,7 @@
    "t": "arithmetisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Arithmetische Folge 7; 11; 15; 19; … Berechne a₅₁."
@@ -2250,6 +2271,7 @@
    "t": "arithmetisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Arithmetische Folge 7; 13; 19; 25; … Berechne a₂₇."
@@ -2265,6 +2287,7 @@
    "t": "arithmetisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Arithmetische Folge 8; 11; 14; 17; … Berechne a₂₂."
@@ -2280,6 +2303,7 @@
    "t": "arithmetisch",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Arithmetische Folge mit a₁ = 15 und a₅ = 7. Berechne d."
@@ -2295,6 +2319,7 @@
    "t": "arithmetisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Gib die explizite Formel der arithmetischen Folge 13; 19; 25; 31; … an.",
@@ -2318,6 +2343,7 @@
    "t": "arithmetisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Gib die explizite Formel der arithmetischen Folge 0; 4; 8; 12; … an.",
@@ -2341,6 +2367,7 @@
    "t": "arithmetisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Arithmetische Folge 8; 6; 4; 2; … Berechne a₄₅."
@@ -2356,6 +2383,7 @@
    "t": "arithmetisch",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Arithmetische Folge mit a₁ = 15 und a₃ = 5. Berechne d."
@@ -2371,6 +2399,7 @@
    "t": "arithmetisch",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Arithmetische Folge mit a₁ = −3 und a₆ = −23. Berechne d."
@@ -2854,6 +2883,7 @@
    "t": "geometrisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Geometrische Folge 1; −2; 4; −8; … Berechne a₈."
@@ -2869,6 +2899,7 @@
    "t": "geometrisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Geometrische Folge 2; −6; 18; −54; … Berechne a₆."
@@ -2914,6 +2945,7 @@
    "t": "geometrisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Geometrische Folge 128; 64; 32; 16; … Berechne a₉."
@@ -2944,6 +2976,7 @@
    "t": "geometrisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Geometrische Folge 4; 8; 16; 32; … Berechne a₇."
@@ -2959,6 +2992,7 @@
    "t": "geometrisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Geometrische Folge 1; −2; 4; −8; … Berechne a₁₀."
@@ -2974,6 +3008,7 @@
    "t": "geometrisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Geometrische Folge 3; 6; 12; 24; … Berechne a₈."
@@ -3468,6 +3503,7 @@
    "t": "erkennen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Arithmetische Folge mit a₁ = 14, d = 2. Nina rechnet a₂₃ = 14 + 23 · 2 = 60. Stimmt das?"
@@ -3488,6 +3524,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Folge ist 2; 6; 18; 54; …?"
@@ -3507,6 +3544,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Setze die Folge fort: 5; −10; 20; −40; … Wie heißt das nächste Glied?"
@@ -3522,6 +3560,7 @@
    "t": "erkennen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Folge ist 5; 6; 8; 11; …?"
@@ -3541,6 +3580,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Arithmetische Folge mit a₁ = 14, d = 6. Nina rechnet a₁₅ = 14 + 15 · 6 = 104. Stimmt das?"
@@ -3561,6 +3601,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Folge ist 5; 10; 20; 40; …?"
@@ -3580,6 +3621,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Arithmetische Folge mit a₁ = 10, d = 5. Nina rechnet a₁₂ = 10 + 12 · 5 = 70. Stimmt das?"
@@ -3600,6 +3642,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Arithmetische Folge mit a₁ = 6, d = 8. Nina rechnet a₁₈ = 6 + 18 · 8 = 150. Stimmt das?"
@@ -3635,6 +3678,7 @@
    "t": "erkennen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Setze die Folge fort: −4; 0; 4; 8; … Wie heißt das nächste Glied?"

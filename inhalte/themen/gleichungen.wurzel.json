@@ -1128,6 +1128,7 @@
    "t": "definitionsmenge",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(4x − 8) an.",
@@ -1149,6 +1150,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(4x − 12) an.",
@@ -1170,6 +1172,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(5x + 30) an.",
@@ -1191,6 +1194,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(2x + 16) an.",
@@ -1212,6 +1216,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(6x + 42) an.",
@@ -1233,6 +1238,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(6x + 48) an.",
@@ -1254,6 +1260,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(3x + 18) an.",
@@ -1275,6 +1282,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(4x − 20) an.",
@@ -1296,6 +1304,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(4x − 24) an.",
@@ -1317,6 +1326,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Gib die Definitionsmenge von √(6x + 30) an.",
@@ -1833,6 +1843,7 @@
    "t": "quadrieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(2x + 11) = 1."
@@ -1848,6 +1859,7 @@
    "t": "quadrieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(2x + 51) = 7."
@@ -1863,6 +1875,7 @@
    "t": "quadrieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(3x + 12) = 3."
@@ -1878,6 +1891,7 @@
    "t": "quadrieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(3x + 37) = 4."
@@ -1893,6 +1907,7 @@
    "t": "quadrieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(3x + 100) = 8."
@@ -1908,6 +1923,7 @@
    "t": "quadrieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(3x + 4) = 4."
@@ -1923,6 +1939,7 @@
    "t": "quadrieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(5x + 111) = 9."
@@ -1938,6 +1955,7 @@
    "t": "quadrieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(3x + 43) = 7."
@@ -1953,6 +1971,7 @@
    "t": "quadrieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(4x − 43) = 3."
@@ -1968,6 +1987,7 @@
    "t": "quadrieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(4x + 13) = 1."
@@ -2485,6 +2505,7 @@
    "t": "isolieren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5 · √(x − 2) − 15 = 15."
@@ -2500,6 +2521,7 @@
    "t": "isolieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5 · √(x + 11) + 15 = 20."
@@ -2515,6 +2537,7 @@
    "t": "isolieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3 · √(x − 8) + 7 = 25."
@@ -2530,6 +2553,7 @@
    "t": "isolieren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5 · √(x − 4) − 3 = 7."
@@ -2545,6 +2569,7 @@
    "t": "isolieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4 · √(x + 4) + 7 = 43."
@@ -2560,6 +2585,7 @@
    "t": "isolieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4 · √(x + 6) − 12 = 12."
@@ -2575,6 +2601,7 @@
    "t": "isolieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5 · √(x + 10) + 3 = 8."
@@ -2590,6 +2617,7 @@
    "t": "isolieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4 · √(x − 11) − 15 = 9."
@@ -2605,6 +2633,7 @@
    "t": "isolieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5 · √(x − 6) − 17 = −2."
@@ -2620,6 +2649,7 @@
    "t": "isolieren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 2 · √(x − 4) + 9 = 17."
@@ -3207,6 +3237,7 @@
    "t": "probe",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = −4 eine Lösung von √(x + 12) = 7? Mach die Probe."
@@ -3226,6 +3257,7 @@
    "t": "probe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = −8 eine Lösung von √(x + 8) = 1? Mach die Probe."
@@ -3245,6 +3277,7 @@
    "t": "probe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = 4 eine Lösung von √(x − 7) = 3?"
@@ -3265,6 +3298,7 @@
    "t": "probe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = −5 eine Lösung von √(x − 7) = 3?"
@@ -3285,6 +3319,7 @@
    "t": "probe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = −9 eine Lösung von √(x − 11) = 7?"
@@ -3305,6 +3340,7 @@
    "t": "probe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = −6 eine Lösung von √(x − 2) = 2?"
@@ -3325,6 +3361,7 @@
    "t": "probe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = 4 eine Lösung von √(x − 1) = 6? Mach die Probe."
@@ -3344,6 +3381,7 @@
    "t": "probe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = 1 eine Lösung von √(x − 2) = 7?"
@@ -3364,6 +3402,7 @@
    "t": "probe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = 3 eine Lösung von √(x − 5) = 5?"
@@ -3384,6 +3423,7 @@
    "t": "probe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist x = −9 eine Lösung von √(x + 10) = 5? Mach die Probe."
@@ -3904,6 +3944,7 @@
    "t": "zwei_seiten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x + 13) = x + 1. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -3919,6 +3960,7 @@
    "t": "zwei_seiten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x − 4) = x − 6. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -3934,6 +3976,7 @@
    "t": "zwei_seiten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x + 16) = x − 4. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -3949,6 +3992,7 @@
    "t": "zwei_seiten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x + 24) = x + 4. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -3964,6 +4008,7 @@
    "t": "zwei_seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x + 5) = x − 1. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -3979,6 +4024,7 @@
    "t": "zwei_seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x + 14) = x + 8. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -3994,6 +4040,7 @@
    "t": "zwei_seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x + 11) = x + 5. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -4009,6 +4056,7 @@
    "t": "zwei_seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x + 20) = x + 8. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -4024,6 +4072,7 @@
    "t": "zwei_seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x + 17) = x + 5. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -4039,6 +4088,7 @@
    "t": "zwei_seiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse √(x − 1) = x − 3. (Eine der Lösungen der quadratischen Gleichung ist eine Scheinlösung.) Gib die Lösung an."
@@ -4626,6 +4676,7 @@
    "t": "sachaufgabe",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für die Aufprallgeschwindigkeit nach einem Fall gilt näherungsweise v = √(20 · h) (v in m/s, h in m). Aus welcher Höhe muss etwas fallen, um mit 20 m/s aufzuprallen?"
@@ -4642,6 +4693,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein quadratisches Beet wird an jeder Seite um 6 m verlängert. Die neue Seitenlänge ist √A + 6 = 11 m. Wie groß war die alte Fläche A?"
@@ -4658,6 +4710,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für die Aufprallgeschwindigkeit nach einem Fall gilt näherungsweise v = √(20 · h) (v in m/s, h in m). Aus welcher Höhe muss etwas fallen, um mit 40 m/s aufzuprallen?"
@@ -4674,6 +4727,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein quadratisches Beet wird an jeder Seite um 6 m verlängert. Die neue Seitenlänge ist √A + 6 = 16 m. Wie groß war die alte Fläche A?"
@@ -4690,6 +4744,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein quadratisches Beet wird an jeder Seite um 5 m verlängert. Die neue Seitenlänge ist √A + 5 = 16 m. Wie groß war die alte Fläche A?"
@@ -4706,6 +4761,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein quadratisches Beet wird an jeder Seite um 6 m verlängert. Die neue Seitenlänge ist √A + 6 = 20 m. Wie groß war die alte Fläche A?"
@@ -4722,6 +4778,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein quadratisches Beet wird an jeder Seite um 3 m verlängert. Die neue Seitenlänge ist √A + 3 = 23 m. Wie groß war die alte Fläche A?"
@@ -4738,6 +4795,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Für die Aufprallgeschwindigkeit nach einem Fall gilt näherungsweise v = √(20 · h) (v in m/s, h in m). Aus welcher Höhe muss etwas fallen, um mit 60 m/s aufzuprallen?"
@@ -4754,6 +4812,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein quadratisches Beet wird an jeder Seite um 4 m verlängert. Die neue Seitenlänge ist √A + 4 = 22 m. Wie groß war die alte Fläche A?"
@@ -4770,6 +4829,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein quadratisches Beet wird an jeder Seite um 6 m verlängert. Die neue Seitenlänge ist √A + 6 = 18 m. Wie groß war die alte Fläche A?"

@@ -1347,6 +1347,7 @@
    "t": "sinus",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,23 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -1364,6 +1365,7 @@
    "t": "sinus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,05 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -1381,6 +1383,7 @@
    "t": "sinus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,64 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -1398,6 +1401,7 @@
    "t": "sinus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,19 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -1415,6 +1419,7 @@
    "t": "sinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,2 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -1432,6 +1437,7 @@
    "t": "sinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,56 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -1449,6 +1455,7 @@
    "t": "sinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,4 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -1466,6 +1473,7 @@
    "t": "sinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,17 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -1483,6 +1491,7 @@
    "t": "sinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,22 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -1500,6 +1509,7 @@
    "t": "sinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse sin x = 0,24 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -2227,6 +2237,7 @@
    "t": "kosinus",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse cos x = −0,36 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -2244,6 +2255,7 @@
    "t": "kosinus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "cos x = −0,6 hat die Lösung x₁ ≈ 126,9°. Welche ist die zweite Lösung im Bereich 0° ≤ x < 360°?"
@@ -2264,6 +2276,7 @@
    "t": "kosinus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "cos x = −0,76 hat die Lösung x₁ ≈ 139,5°. Welche ist die zweite Lösung im Bereich 0° ≤ x < 360°?"
@@ -2284,6 +2297,7 @@
    "t": "kosinus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "cos x = 0,03 hat die Lösung x₁ ≈ 88,3°. Welche ist die zweite Lösung im Bereich 0° ≤ x < 360°?"
@@ -2325,6 +2339,7 @@
    "t": "kosinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse cos x = −0,36 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -2342,6 +2357,7 @@
    "t": "kosinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse cos x = 0,3 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -2359,6 +2375,7 @@
    "t": "kosinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "cos x = −0,23 hat die Lösung x₁ ≈ 103,3°. Welche ist die zweite Lösung im Bereich 0° ≤ x < 360°?"
@@ -2379,6 +2396,7 @@
    "t": "kosinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse cos x = −0,35 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -2396,6 +2414,7 @@
    "t": "kosinus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse cos x = −0,43 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -2770,6 +2789,7 @@
    "t": "tangens",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = 1,1 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -2787,6 +2807,7 @@
    "t": "tangens",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = −2,73 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -2804,6 +2825,7 @@
    "t": "tangens",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = −2,05 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -2821,6 +2843,7 @@
    "t": "tangens",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = −4,68 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -2838,6 +2861,7 @@
    "t": "tangens",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = −1,03 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -2855,6 +2879,7 @@
    "t": "tangens",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = 4,42 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -2872,6 +2897,7 @@
    "t": "tangens",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = −4,77 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -2889,6 +2915,7 @@
    "t": "tangens",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = 2,51 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -2906,6 +2933,7 @@
    "t": "tangens",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = −4,7 im Bereich 0° ≤ x < 360°. Gib die größere Lösung auf eine Nachkommastelle an."
@@ -2923,6 +2951,7 @@
    "t": "tangens",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse tan x = −0,44 im Bereich 0° ≤ x < 360°. Gib die kleinere Lösung auf eine Nachkommastelle an."
@@ -3839,6 +3868,7 @@
    "t": "anzahl",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat tan x = −1 im Bereich 0° ≤ x < 360°?"
@@ -3858,6 +3888,7 @@
    "t": "anzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat sin x = 1 im Bereich 0° ≤ x < 360°?"
@@ -3877,6 +3908,7 @@
    "t": "anzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat tan x = 0,44 im Bereich 0° ≤ x < 360°?"
@@ -3896,6 +3928,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat tan x = 3 im Bereich 0° ≤ x < 360°?"
@@ -3915,6 +3948,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat tan x = 2,9 im Bereich 0° ≤ x < 360°?"
@@ -3934,6 +3968,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat sin x = 1,8 im Bereich 0° ≤ x < 360°?"
@@ -3953,6 +3988,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat cos x = −1,8 im Bereich 0° ≤ x < 360°?"
@@ -4425,6 +4461,7 @@
    "t": "umformen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 7 cos x − 2 = −2,7 im Bereich 0° ≤ x < 360°. Runde auf ganze Grad.",
@@ -4448,6 +4485,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 5 sin x + 3 = −0,5 im Bereich 0° ≤ x < 360°. Runde auf ganze Grad.",
@@ -4471,6 +4509,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2 sin x − 5 = −7 im Bereich 0° ≤ x < 360°.",
@@ -4515,6 +4554,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 3 sin x − 5 = −7,4 im Bereich 0° ≤ x < 360°. Runde auf ganze Grad.",
@@ -4580,6 +4620,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 7 cos x − 4 = −10,3 im Bereich 0° ≤ x < 360°. Runde auf ganze Grad.",
@@ -5404,6 +5445,7 @@
    "t": "anwendung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 111° und sin β = 0,94. Wie viele Werte kommen für β in Frage?"
@@ -5423,6 +5465,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 53° und sin β = 0,51. Wie viele Werte kommen für β in Frage?"
@@ -5442,6 +5485,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 38° und sin β = 0,72. Wie viele Werte kommen für β in Frage?"
@@ -5461,6 +5505,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 148° und sin β = 0,57. Wie viele Werte kommen für β in Frage?"
@@ -5480,6 +5525,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 56° und sin β = 0,94. Wie viele Werte kommen für β in Frage?"
@@ -5499,6 +5545,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 70° und sin β = 0,95. Wie viele Werte kommen für β in Frage?"
@@ -5518,6 +5565,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 137° und sin β = 0,71. Wie viele Werte kommen für β in Frage?"
@@ -5537,6 +5585,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 151° und sin β = 0,64. Wie viele Werte kommen für β in Frage?"
@@ -5556,6 +5605,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 158° und sin β = 0,45. Wie viele Werte kommen für β in Frage?"
@@ -5575,6 +5625,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In einem Dreieck ist α = 35° und sin β = 0,83. Wie viele Werte kommen für β in Frage?"
@@ -5886,6 +5937,7 @@
    "t": "anzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Lösungen hat sin x = 0,67 im Bereich 0° ≤ x < 360°?"
@@ -5901,6 +5953,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Lösungen hat cos x = −1 im Bereich 0° ≤ x < 360°?"
@@ -5916,6 +5969,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Lösungen hat cos x = −0,65 im Bereich 0° ≤ x < 360°?"

@@ -1223,6 +1223,7 @@
    "t": "teiler",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 90?"
@@ -1243,6 +1244,7 @@
    "t": "teiler",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 36?"
@@ -1263,6 +1265,7 @@
    "t": "teiler",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 40?"
@@ -1283,6 +1286,7 @@
    "t": "teiler",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 75?"
@@ -1303,6 +1307,7 @@
    "t": "teiler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 64?"
@@ -1323,6 +1328,7 @@
    "t": "teiler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 50?"
@@ -1343,6 +1349,7 @@
    "t": "teiler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 20?"
@@ -1363,6 +1370,7 @@
    "t": "teiler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 48?"
@@ -1383,6 +1391,7 @@
    "t": "teiler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 96?"
@@ -1403,6 +1412,7 @@
    "t": "teiler",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Liste enthält genau alle Teiler von 30?"
@@ -1865,6 +1875,7 @@
    "t": "vielfache",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Vielfache von 12 liegen zwischen 1 und 77?"
@@ -1880,6 +1891,7 @@
    "t": "vielfache",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Vielfache von 8 liegen zwischen 1 und 140?"
@@ -1895,6 +1907,7 @@
    "t": "vielfache",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Vielfache von 10 liegen zwischen 1 und 86?"
@@ -1910,6 +1923,7 @@
    "t": "vielfache",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist ein Vielfaches von 9?"
@@ -1930,6 +1944,7 @@
    "t": "vielfache",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist ein Vielfaches von 15?"
@@ -1950,6 +1965,7 @@
    "t": "vielfache",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist ein Vielfaches von 10?"
@@ -1970,6 +1986,7 @@
    "t": "vielfache",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist ein Vielfaches von 7?"
@@ -1990,6 +2007,7 @@
    "t": "vielfache",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist ein Vielfaches von 6?"
@@ -2010,6 +2028,7 @@
    "t": "vielfache",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele Vielfache von 10 liegen zwischen 1 und 144?"
@@ -2025,6 +2044,7 @@
    "t": "vielfache",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist ein Vielfaches von 11?"
@@ -2550,6 +2570,7 @@
    "t": "endziffer",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welcher Rest bleibt bei 85 835 : 10?"
@@ -2565,6 +2586,7 @@
    "t": "endziffer",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welcher Rest bleibt bei 98 917 : 10?"
@@ -2580,6 +2602,7 @@
    "t": "endziffer",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist durch 5, aber nicht durch 10 teilbar?"
@@ -2600,6 +2623,7 @@
    "t": "endziffer",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist durch 5, aber nicht durch 10 teilbar?"
@@ -2620,6 +2644,7 @@
    "t": "endziffer",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist durch 5, aber nicht durch 10 teilbar?"
@@ -2640,6 +2665,7 @@
    "t": "endziffer",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist durch 5, aber nicht durch 10 teilbar?"
@@ -2660,6 +2686,7 @@
    "t": "endziffer",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist durch 5, aber nicht durch 10 teilbar?"
@@ -2680,6 +2707,7 @@
    "t": "endziffer",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welcher Rest bleibt bei 61 688 : 5?"
@@ -2695,6 +2723,7 @@
    "t": "endziffer",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist durch 5, aber nicht durch 10 teilbar?"
@@ -2715,6 +2744,7 @@
    "t": "endziffer",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist durch 5, aber nicht durch 10 teilbar?"
@@ -3639,6 +3669,7 @@
    "t": "neunerregel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 7 650 durch 3 oder durch 9 teilbar?"
@@ -3659,6 +3690,7 @@
    "t": "neunerregel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 57 700 durch 3 oder durch 9 teilbar?"
@@ -3679,6 +3711,7 @@
    "t": "neunerregel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 50 023 durch 3 oder durch 9 teilbar?"
@@ -3699,6 +3732,7 @@
    "t": "neunerregel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 52 204 durch 3 oder durch 9 teilbar?"
@@ -3719,6 +3753,7 @@
    "t": "neunerregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 65 710 durch 3 oder durch 9 teilbar?"
@@ -3739,6 +3774,7 @@
    "t": "neunerregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 97 606 durch 3 oder durch 9 teilbar?"
@@ -3759,6 +3795,7 @@
    "t": "neunerregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 37 156 durch 3 oder durch 9 teilbar?"
@@ -3779,6 +3816,7 @@
    "t": "neunerregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 51 767 durch 3 oder durch 9 teilbar?"
@@ -3799,6 +3837,7 @@
    "t": "neunerregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 93 969 durch 3 oder durch 9 teilbar?"
@@ -3819,6 +3858,7 @@
    "t": "neunerregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 44 565 durch 3 oder durch 9 teilbar?"
@@ -4334,6 +4374,7 @@
    "t": "primzahl",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 57 eine Primzahl?"
@@ -4353,6 +4394,7 @@
    "t": "primzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 39 eine Primzahl?"
@@ -4372,6 +4414,7 @@
    "t": "primzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 59 eine Primzahl?"
@@ -4391,6 +4434,7 @@
    "t": "primzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 37 eine Primzahl?"
@@ -4410,6 +4454,7 @@
    "t": "primzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 31 eine Primzahl?"
@@ -4429,6 +4474,7 @@
    "t": "primzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 33 eine Primzahl?"
@@ -4448,6 +4494,7 @@
    "t": "primzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 103 eine Primzahl?"
@@ -4467,6 +4514,7 @@
    "t": "primzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 91 eine Primzahl?"
@@ -4486,6 +4534,7 @@
    "t": "primzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 47 eine Primzahl?"
@@ -4505,6 +4554,7 @@
    "t": "primzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 73 eine Primzahl?"
@@ -5027,6 +5077,7 @@
    "t": "primfaktoren",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl hat die Primfaktorzerlegung 3 · 3 · 5 · 11?"
@@ -5042,6 +5093,7 @@
    "t": "primfaktoren",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl hat die Primfaktorzerlegung 2 · 5 · 5 · 11?"
@@ -5057,6 +5109,7 @@
    "t": "primfaktoren",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl hat die Primfaktorzerlegung 3 · 5 · 5 · 11?"
@@ -5072,6 +5125,7 @@
    "t": "primfaktoren",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl hat die Primfaktorzerlegung 2 · 7 · 11?"
@@ -5114,6 +5168,7 @@
    "t": "primfaktoren",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl hat die Primfaktorzerlegung 5 · 5 · 7 · 11?"
@@ -5129,6 +5184,7 @@
    "t": "primfaktoren",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl hat die Primfaktorzerlegung 2 · 3 · 5?"
@@ -5144,6 +5200,7 @@
    "t": "primfaktoren",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl hat die Primfaktorzerlegung 2 · 11 · 11?"
@@ -5186,6 +5243,7 @@
    "t": "primfaktoren",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl hat die Primfaktorzerlegung 2 · 7 · 7?"
@@ -5201,6 +5259,7 @@
    "t": "quersumme",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 8 214 durch 3 teilbar?"
@@ -5220,6 +5279,7 @@
    "t": "quersumme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 5 302 durch 3 teilbar?"
@@ -5239,6 +5299,7 @@
    "t": "quersumme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 7 113 durch 3 teilbar?"
@@ -5258,6 +5319,7 @@
    "t": "quersumme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 9 104 durch 3 teilbar?"
@@ -5277,6 +5339,7 @@
    "t": "quersumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 3 471 durch 3 teilbar?"
@@ -5296,6 +5359,7 @@
    "t": "quersumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 6 205 durch 3 teilbar?"
@@ -5315,6 +5379,7 @@
    "t": "quersumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 4 812 durch 3 teilbar?"
@@ -5334,6 +5399,7 @@
    "t": "quersumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 2 008 durch 3 teilbar?"
@@ -5353,6 +5419,7 @@
    "t": "quersumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 7 776 durch 3 teilbar?"
@@ -5372,6 +5439,7 @@
    "t": "quersumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ist 1 999 durch 3 teilbar?"

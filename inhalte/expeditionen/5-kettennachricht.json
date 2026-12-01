@@ -31,6 +31,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "In Runde 4 bekommen 3 · 3 · 3 · 3 = 81 Personen das Foto. Welche Schreibweise passt dazu?",
@@ -72,6 +73,7 @@
   },
   {
    "k": "b",
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In Runde 4 sind es 3⁴ = 81 neue Personen, in Runde 5 schon 3⁵, in Runde 6 dann 3⁶. In welcher Runde bekommen zum ersten Mal mehr als 1 000 Personen das Foto?"
@@ -89,6 +91,7 @@
   },
   {
    "k": "c",
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "In Runde 12 wären es 3¹² = 531 441 Personen. Wie liest man diese Zahl?"
@@ -111,6 +114,7 @@
   },
   {
    "k": "d",
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Jede Runde dauert 17 Minuten. Wie lange dauern 12 Runden? Gib das Ergebnis in Stunden und Minuten an.",
@@ -136,6 +140,7 @@
   },
   {
    "k": "e",
+   "g": "begruenden",
    "y": "auswahl",
    "f": {
     "text": "Eine Stadt hat 600 000 Einwohner. In Runde 12 bekommen 531 441 Personen das Foto, in Runde 13 wären es 1 594 323. Kann die Kettennachricht bis Runde 13 weiterlaufen, wenn nur Menschen aus dieser Stadt mitmachen?"

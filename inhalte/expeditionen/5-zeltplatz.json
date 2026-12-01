@@ -31,6 +31,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Der Plan zeigt den Zeltplatz und die Feuerstelle F. Welche Koordinaten hat F?",
@@ -102,6 +103,7 @@
   },
   {
    "k": "b",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Der Zeltplatz ist 80 m lang und 50 m breit. Wie groß ist sein Flächeninhalt?"
@@ -120,6 +122,7 @@
   },
   {
    "k": "c",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für 100 m² Stellfläche zahlt man 12 € pro Nacht. Was kostet eine Stellfläche von 150 m² pro Nacht?"
@@ -138,6 +141,7 @@
   },
   {
    "k": "d",
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Zelte müssen mindestens 30 m von der Feuerstelle F (6 | 3) entfernt sein (1 Kästchen = 10 m). Welcher Platz ist erlaubt?"
@@ -160,6 +164,7 @@
   },
   {
    "k": "e",
+   "g": "verknuepfen",
    "y": "auswahl",
    "f": {
     "text": "Am unteren Rand (auf der x-Achse) fließt ein Bach. Zelte brauchen mindestens 20 m Abstand zum Bach und mindestens 30 m zur Feuerstelle F (6 | 3). Welcher Platz erfüllt beide Regeln?"

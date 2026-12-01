@@ -1712,6 +1712,7 @@
    "t": "eigenschaften",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Zwei Normalverteilungen haben denselben Mittelwert μ = 65, aber σ = 5 bzw. σ = 8. Was stimmt?"
@@ -1764,6 +1765,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Zwei Normalverteilungen haben denselben Mittelwert μ = 1 000, aber σ = 3 bzw. σ = 8. Was stimmt?"
@@ -1784,6 +1786,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Tabelle zeigt die Säulenhöhen (in %) von vier Histogrammen. Welches passt am besten zu einer Normalverteilung?",
@@ -1875,6 +1878,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Tabelle zeigt die Säulenhöhen (in %) von vier Histogrammen. Welches passt am besten zu einer Normalverteilung?",
@@ -1950,6 +1954,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Tabelle zeigt die Säulenhöhen (in %) von vier Histogrammen. Welches passt am besten zu einer Normalverteilung?",
@@ -2025,6 +2030,7 @@
    "t": "eigenschaften",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Zwei Normalverteilungen haben denselben Mittelwert μ = 1 000, aber σ = 2 bzw. σ = 6. Was stimmt?"
@@ -4619,6 +4625,7 @@
    "t": "vergleichen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergebnis Physik: 70 Punkte (μ = 60, σ = 5). Ergebnis Englisch: 87 Punkte (μ = 75, σ = 8). Um wie viel ist der z-Wert in Physik größer als in Englisch?"
@@ -4634,6 +4641,7 @@
    "t": "vergleichen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergebnis Physik: 76 Punkte (μ = 60, σ = 8). Ergebnis Englisch: 45 Punkte (μ = 40, σ = 5). Um wie viel ist der z-Wert in Physik größer als in Englisch?"
@@ -4649,6 +4657,7 @@
    "t": "vergleichen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergebnis Weitsprung: 75 Punkte (μ = 50, σ = 10). Ergebnis Sprint: 60 Punkte (μ = 40, σ = 10). Um wie viel ist der z-Wert in Weitsprung größer als in Sprint?"
@@ -4683,6 +4692,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergebnis Weitsprung: 86 Punkte (μ = 70, σ = 8). Ergebnis Sprint: 70 Punkte (μ = 65, σ = 5). Um wie viel ist der z-Wert in Weitsprung größer als in Sprint?"
@@ -4782,6 +4792,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergebnis Mathe: 72 Punkte (μ = 60, σ = 8). Ergebnis Deutsch: 95 Punkte (μ = 75, σ = 10). Um wie viel ist der z-Wert in Deutsch größer als in Mathe?"

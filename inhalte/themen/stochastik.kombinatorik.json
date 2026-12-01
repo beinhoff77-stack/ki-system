@@ -1523,6 +1523,7 @@
    "t": "systematisch",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele zweistellige Zahlen kann man aus den Ziffern 1, 3, 8 bilden, wenn jede Ziffer höchstens einmal vorkommen darf?"
@@ -1538,6 +1539,7 @@
    "t": "systematisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele zweistellige Zahlen kann man aus den Ziffern 1, 6, 8 bilden, wenn jede Ziffer mehrmals vorkommen darf?"
@@ -1553,6 +1555,7 @@
    "t": "systematisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele zweistellige Zahlen kann man aus den Ziffern 3, 4, 5 bilden, wenn jede Ziffer mehrmals vorkommen darf?"
@@ -1568,6 +1571,7 @@
    "t": "systematisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele zweistellige Zahlen kann man aus den Ziffern 3, 6, 9 bilden, wenn jede Ziffer höchstens einmal vorkommen darf?"
@@ -1583,6 +1587,7 @@
    "t": "systematisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele zweistellige Zahlen kann man aus den Ziffern 2, 7, 8 bilden, wenn jede Ziffer höchstens einmal vorkommen darf?"
@@ -1598,6 +1603,7 @@
    "t": "systematisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele zweistellige Zahlen kann man aus den Ziffern 1, 2, 9 bilden, wenn jede Ziffer höchstens einmal vorkommen darf?"
@@ -1633,6 +1639,7 @@
    "t": "systematisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele zweistellige Zahlen kann man aus den Ziffern 5, 7, 8, 9 bilden, wenn jede Ziffer mehrmals vorkommen darf?"
@@ -2215,6 +2222,7 @@
    "t": "zaehlprinzip",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Kind hat 5 Mützen, 3 Schals und 4 Paar Handschuhe. Wie viele verschiedene Kombinationen aus je einem Teil kann es anziehen?"
@@ -2260,6 +2268,7 @@
    "t": "zaehlprinzip",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Kind hat 5 Mützen, 2 Schals und 4 Paar Handschuhe. Wie viele verschiedene Kombinationen aus je einem Teil kann es anziehen?"
@@ -2275,6 +2284,7 @@
    "t": "zaehlprinzip",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Kind hat 4 Mützen, 2 Schals und 4 Paar Handschuhe. Wie viele verschiedene Kombinationen aus je einem Teil kann es anziehen?"
@@ -2290,6 +2300,7 @@
    "t": "zaehlprinzip",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Kind hat 2 Mützen, 4 Schals und 4 Paar Handschuhe. Wie viele verschiedene Kombinationen aus je einem Teil kann es anziehen?"
@@ -2305,6 +2316,7 @@
    "t": "zaehlprinzip",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Kind hat 3 Mützen, 3 Schals und 4 Paar Handschuhe. Wie viele verschiedene Kombinationen aus je einem Teil kann es anziehen?"
@@ -2841,6 +2853,7 @@
    "t": "reihenfolgen",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Aus 5 Kindern werden 3 für die Ämter Klassensprecher, Stellvertreter und Kassenwart gewählt (jedes Kind höchstens ein Amt). Wie viele Möglichkeiten gibt es?"
@@ -2856,6 +2869,7 @@
    "t": "reihenfolgen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Lauf starten 5 Kinder. Wie viele Möglichkeiten gibt es für die ersten 3 Plätze?"
@@ -2871,6 +2885,7 @@
    "t": "reihenfolgen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Lauf starten 10 Kinder. Wie viele Möglichkeiten gibt es für die ersten 2 Plätze?"
@@ -2886,6 +2901,7 @@
    "t": "reihenfolgen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Aus 7 Kindern werden 3 für die Ämter Klassensprecher, Stellvertreter und Kassenwart gewählt (jedes Kind höchstens ein Amt). Wie viele Möglichkeiten gibt es?"
@@ -2901,6 +2917,7 @@
    "t": "reihenfolgen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Lauf starten 10 Kinder. Wie viele Möglichkeiten gibt es für die ersten 3 Plätze?"
@@ -2916,6 +2933,7 @@
    "t": "reihenfolgen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Lauf starten 7 Kinder. Wie viele Möglichkeiten gibt es für die ersten 2 Plätze?"
@@ -2931,6 +2949,7 @@
    "t": "reihenfolgen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Aus 9 Kindern werden 2 für die Ämter Klassensprecher und Stellvertreter gewählt (jedes Kind höchstens ein Amt). Wie viele Möglichkeiten gibt es?"
@@ -2946,6 +2965,7 @@
    "t": "reihenfolgen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Lauf starten 5 Kinder. Wie viele Möglichkeiten gibt es für die ersten 2 Plätze?"
@@ -2961,6 +2981,7 @@
    "t": "reihenfolgen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Lauf starten 9 Kinder. Wie viele Möglichkeiten gibt es für die ersten 3 Plätze?"
@@ -2976,6 +2997,7 @@
    "t": "reihenfolgen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Aus 8 Kindern werden 2 für die Ämter Klassensprecher und Stellvertreter gewählt (jedes Kind höchstens ein Amt). Wie viele Möglichkeiten gibt es?"
@@ -3735,6 +3757,7 @@
    "t": "baumdiagramm",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Dose liegen 5 Kugeln: eine rote, eine blaue, eine grüne, eine gelbe, eine weiße. Es wird zweimal gezogen, ohne Zurücklegen. Wie viele Pfade hat das Baumdiagramm?"
@@ -3750,6 +3773,7 @@
    "t": "baumdiagramm",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Dose liegen 3 Kugeln: eine rote, eine blaue, eine grüne. Es wird zweimal gezogen, mit Zurücklegen. Wie viele Pfade hat das Baumdiagramm?",
@@ -3827,6 +3851,7 @@
    "t": "baumdiagramm",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Dose liegen 4 Kugeln: eine rote, eine blaue, eine grüne, eine gelbe. Es wird zweimal gezogen, ohne Zurücklegen. Wie viele Pfade hat das Baumdiagramm?"
@@ -3842,6 +3867,7 @@
    "t": "baumdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Dose liegen 5 Kugeln: eine rote, eine blaue, eine grüne, eine gelbe, eine weiße. Es wird zweimal gezogen, mit Zurücklegen. Bei wie vielen Pfaden haben beide Kugeln dieselbe Farbe?"
@@ -3857,6 +3883,7 @@
    "t": "baumdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Dose liegen 3 Kugeln: eine rote, eine blaue, eine grüne. Es wird zweimal gezogen, ohne Zurücklegen. Bei wie vielen Pfaden haben beide Kugeln dieselbe Farbe?"
@@ -3872,6 +3899,7 @@
    "t": "baumdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Dose liegen 5 Kugeln: eine rote, eine blaue, eine grüne, eine gelbe, eine weiße. Es wird zweimal gezogen, ohne Zurücklegen. Bei wie vielen Pfaden haben beide Kugeln dieselbe Farbe?"
@@ -3887,6 +3915,7 @@
    "t": "baumdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Dose liegen 4 Kugeln: eine rote, eine blaue, eine grüne, eine gelbe. Es wird zweimal gezogen, mit Zurücklegen. Wie viele Pfade hat das Baumdiagramm?"
@@ -3902,6 +3931,7 @@
    "t": "baumdiagramm",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In einer Dose liegen 4 Kugeln: eine rote, eine blaue, eine grüne, eine gelbe. Es wird zweimal gezogen, ohne Zurücklegen. Bei wie vielen Pfaden haben beide Kugeln dieselbe Farbe?"
@@ -4447,6 +4477,7 @@
    "t": "bedingungen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 0, 3, 6, 7 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele davon sind gerade?"
@@ -4477,6 +4508,7 @@
    "t": "bedingungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 0, 4, 5, 7 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele gibt es?"
@@ -4492,6 +4524,7 @@
    "t": "bedingungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 4, 5, 6, 8 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele davon sind gerade?"
@@ -4507,6 +4540,7 @@
    "t": "bedingungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 0, 4, 8, 9 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele gibt es?"
@@ -4522,6 +4556,7 @@
    "t": "bedingungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 3, 4, 6, 8 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele davon sind gerade?"
@@ -4537,6 +4572,7 @@
    "t": "bedingungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 0, 3, 4, 7 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele davon sind gerade?"
@@ -4552,6 +4588,7 @@
    "t": "bedingungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 0, 1, 7, 9 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele gibt es?"
@@ -4567,6 +4604,7 @@
    "t": "bedingungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 0, 2, 8, 9 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele gibt es?"
@@ -4582,6 +4620,7 @@
    "t": "bedingungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Ziffern 0, 2, 4, 8 werden dreistellige Zahlen ohne doppelte Ziffer gebildet. Wie viele davon sind gerade?"
@@ -5111,6 +5150,7 @@
    "t": "grenzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Turnier spielt jede von 3 Mannschaften genau einmal gegen jede andere. Wie viele Spiele gibt es?"
@@ -5126,6 +5166,7 @@
    "t": "grenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Turnier spielt jede von 8 Mannschaften genau einmal gegen jede andere. Wie viele Spiele gibt es?"
@@ -5141,6 +5182,7 @@
    "t": "grenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bei einem Turnier spielt jede von 5 Mannschaften genau einmal gegen jede andere. Wie viele Spiele gibt es?"
@@ -5156,6 +5198,7 @@
    "t": "grenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Plus rechnen: 5 + 4 = 9",
@@ -5175,6 +5218,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Zählprinzip, dann durch 2: 28",
@@ -5194,6 +5238,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Plus rechnen: 7 + 6 = 13",
@@ -5213,6 +5258,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Plus rechnen: 7 + 6 = 13",
@@ -5232,6 +5278,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Zählprinzip direkt: 6",
@@ -5251,6 +5298,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Zählprinzip, dann durch 2: 6",
@@ -5270,6 +5318,7 @@
    "t": "grenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Zählprinzip direkt: 56",
@@ -5841,6 +5890,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Nein, ohne Wiederholung: 6 · 5 · 4 · 3 · 2 · 1 = 720.",
@@ -5860,6 +5910,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 5 + 4 = 9.",
@@ -5917,6 +5968,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, für jeden Platz gibt es 7 Läufer.",
@@ -5955,6 +6007,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 8 + 7 = 15.",
@@ -5974,6 +6027,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Nein, es sind 6 Arten, eine pro Kind.",
@@ -5993,6 +6047,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, 6 · 5 = 30.",
@@ -6012,6 +6067,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Nein, es sind 3 Arten, eine pro Kind.",

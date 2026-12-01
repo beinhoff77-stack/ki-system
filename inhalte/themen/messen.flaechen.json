@@ -2664,6 +2664,7 @@
    "t": "einheitsquadrate",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 5 cm lang und 2 cm breit. Wie viele Quadrate mit 1 cm Seitenlänge passen hinein?"
@@ -2679,6 +2680,7 @@
    "t": "einheitsquadrate",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 12 cm lang und 8 cm breit. Wie viele Quadrate mit 1 cm Seitenlänge passen hinein?"
@@ -2694,6 +2696,7 @@
    "t": "einheitsquadrate",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 11 cm lang und 5 cm breit. Wie viele Quadrate mit 1 cm Seitenlänge passen hinein?"
@@ -2709,6 +2712,7 @@
    "t": "einheitsquadrate",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist mit 36 Einheitsquadraten (1 cm²) ausgelegt. Eine Reihe hat 12 Quadrate. Wie viele Reihen sind es?"
@@ -2724,6 +2728,7 @@
    "t": "einheitsquadrate",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist mit 16 Einheitsquadraten (1 cm²) ausgelegt. Eine Reihe hat 8 Quadrate. Wie viele Reihen sind es?"
@@ -2739,6 +2744,7 @@
    "t": "einheitsquadrate",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist mit 9 Einheitsquadraten (1 cm²) ausgelegt. Eine Reihe hat 3 Quadrate. Wie viele Reihen sind es?"
@@ -2754,6 +2760,7 @@
    "t": "einheitsquadrate",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 8 cm lang und 7 cm breit. Wie viele Quadrate mit 1 cm Seitenlänge passen hinein?"
@@ -2769,6 +2776,7 @@
    "t": "einheitsquadrate",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 9 cm lang und 8 cm breit. Wie viele Quadrate mit 1 cm Seitenlänge passen hinein?"
@@ -2784,6 +2792,7 @@
    "t": "einheitsquadrate",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 9 cm lang und 3 cm breit. Wie viele Quadrate mit 1 cm Seitenlänge passen hinein?"
@@ -2799,6 +2808,7 @@
    "t": "einheitsquadrate",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck ist 3 cm lang und 3 cm breit. Wie viele Quadrate mit 1 cm Seitenlänge passen hinein?"
@@ -3678,6 +3688,7 @@
    "t": "rechteck",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quadrat hat den Umfang 44 dm. Wie groß ist sein Flächeninhalt?"
@@ -3694,6 +3705,7 @@
    "t": "rechteck",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat den Umfang 42 cm und ist 16 cm lang. Wie breit ist es?"
@@ -3710,6 +3722,7 @@
    "t": "rechteck",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat den Umfang 28 m und ist 10 m lang. Wie breit ist es?"
@@ -3726,6 +3739,7 @@
    "t": "rechteck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quadrat hat den Umfang 28 m. Wie groß ist sein Flächeninhalt?"
@@ -3778,6 +3792,7 @@
    "t": "rechteck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Rechteck hat den Flächeninhalt 15 cm² und ist 5 cm lang. Wie breit ist es?"
@@ -3830,6 +3845,7 @@
    "t": "rechteck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Quadrat hat den Umfang 16 m. Wie groß ist sein Flächeninhalt?"
@@ -4440,6 +4456,7 @@
    "t": "einheiten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 29 ha = ? m²"
@@ -4456,6 +4473,7 @@
    "t": "einheiten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Schreibe in dm²: 26 m² 97 dm²"
@@ -4472,6 +4490,7 @@
    "t": "einheiten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe in m²: 13 a 55 m²"
@@ -4488,6 +4507,7 @@
    "t": "einheiten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Schreibe in dm²: 12 m² 13 dm²"
@@ -4544,6 +4564,7 @@
    "t": "einheiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 30 km² = ? a"
@@ -4560,6 +4581,7 @@
    "t": "einheiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 28 a = ? dm²"
@@ -4576,6 +4598,7 @@
    "t": "einheiten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 29 a = ? dm²"
@@ -5197,6 +5220,7 @@
    "t": "kommaschreibweise",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 2 785 cm² = ? dm²"
@@ -5213,6 +5237,7 @@
    "t": "kommaschreibweise",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 1 481 dm² = ? m²"
@@ -5229,6 +5254,7 @@
    "t": "kommaschreibweise",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 2 758 mm² = ? cm²"
@@ -5245,6 +5271,7 @@
    "t": "kommaschreibweise",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 3 100 mm² = ? cm²"
@@ -5261,6 +5288,7 @@
    "t": "kommaschreibweise",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 549 mm² = ? cm²"
@@ -5277,6 +5305,7 @@
    "t": "kommaschreibweise",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 3 650 cm² = ? dm²"
@@ -5293,6 +5322,7 @@
    "t": "kommaschreibweise",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 340 mm² = ? cm²"
@@ -5309,6 +5339,7 @@
    "t": "kommaschreibweise",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne um: 49,31 m² = ? dm²"
@@ -7087,6 +7118,7 @@
    "t": "zerlegen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist der Umfang der L-Form?",
@@ -7172,6 +7204,7 @@
    "t": "zerlegen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist der Umfang der L-Form?",
@@ -7257,6 +7290,7 @@
    "t": "zerlegen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist der Umfang der L-Form?",
@@ -7342,6 +7376,7 @@
    "t": "zerlegen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist der Umfang der L-Form?",
@@ -7427,6 +7462,7 @@
    "t": "zerlegen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist der Umfang der L-Form?",
@@ -7512,6 +7548,7 @@
    "t": "zerlegen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Wohnung besteht aus einem Raum mit 4 m × 3 m, einem Raum mit 7 m × 5 m, einem Raum mit 3 m × 5 m und einem Raum mit 4 m × 6 m. Wie groß ist die Wohnfläche?"
@@ -7528,6 +7565,7 @@
    "t": "zerlegen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist der Umfang der L-Form?",
@@ -7613,6 +7651,7 @@
    "t": "zerlegen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Wohnung besteht aus einem Raum mit 7 m × 6 m, einem Raum mit 4 m × 5 m, einem Raum mit 8 m × 4 m und einem Raum mit 7 m × 6 m. Wie groß ist die Wohnfläche?"
@@ -7629,6 +7668,7 @@
    "t": "zerlegen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie lang ist der Umfang der L-Form?",
@@ -9478,6 +9518,7 @@
    "t": "sachaufgaben",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Zimmer ist 6 m lang und 4 m breit. Es bekommt eine Fußleiste ringsherum, die Tür (1 m breit) bleibt frei. Wie viele Meter Leiste braucht man?"
@@ -9510,6 +9551,7 @@
    "t": "sachaufgaben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Zimmer ist 4 m lang und 3 m breit. Es bekommt eine Fußleiste ringsherum, die Tür (1 m breit) bleibt frei. Wie viele Meter Leiste braucht man?"
@@ -9526,6 +9568,7 @@
    "t": "sachaufgaben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Zimmer ist 6 m lang und 3 m breit. Es bekommt eine Fußleiste ringsherum, die Tür (1 m breit) bleibt frei. Wie viele Meter Leiste braucht man?"
@@ -9542,6 +9585,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Zimmer ist 4 m lang und 5 m breit. Der Boden wird mit Teppich ausgelegt, 1 m² kostet 30 €. Was kostet der Teppich?"
@@ -9558,6 +9602,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Zimmer ist 3 m lang und 3 m breit. Es bekommt eine Fußleiste ringsherum, die Tür (1 m breit) bleibt frei. Wie viele Meter Leiste braucht man?"
@@ -9574,6 +9619,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Zimmer ist 5 m lang und 3 m breit. Es bekommt eine Fußleiste ringsherum, die Tür (1 m breit) bleibt frei. Wie viele Meter Leiste braucht man?"
@@ -9606,6 +9652,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Zimmer ist 3 m lang und 3 m breit. Der Boden wird mit Teppich ausgelegt, 1 m² kostet 30 €. Was kostet der Teppich?"
@@ -9622,6 +9669,7 @@
    "t": "sachaufgaben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Zimmer ist 4 m lang und 3 m breit. Der Boden wird mit Teppich ausgelegt, 1 m² kostet 30 €. Was kostet der Teppich?"
@@ -10264,6 +10312,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 1 a = 1 000 m², also 2 000 m².",
@@ -10283,6 +10332,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, richtig ist 8,009 m².",
@@ -10302,6 +10352,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 1 a = 100 m², also 5 a = 500 m².",
@@ -10321,6 +10372,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, die dm² stehen direkt hinter dem Komma.",
@@ -10340,6 +10392,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, die dm² stehen direkt hinter dem Komma.",
@@ -10359,6 +10412,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, richtig ist 4,6 m².",
@@ -10378,6 +10432,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, 10 cm · 10 cm = 100 cm² = 1 dm².",
@@ -10416,6 +10471,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 1 a = 100 m², also 6 a = 600 m².",
@@ -10435,6 +10491,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, 700 cm² = 70 dm².",

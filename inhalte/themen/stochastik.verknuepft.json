@@ -2196,6 +2196,7 @@
    "t": "verknuepfen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Zahlen 1 bis 25 wird zufällig eine gezogen. A: „Die Zahl ist eine Primzahl.“ B: „Die Zahl ist durch 3 teilbar.“ Berechne P(A ∩ B) als Dezimalzahl."
@@ -2231,6 +2232,7 @@
    "t": "verknuepfen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Zahlen 1 bis 25 wird zufällig eine gezogen. A: „Die Zahl ist gerade.“ B: „Die Zahl ist durch 4 teilbar.“ Berechne P(A ∩ B) als Dezimalzahl."
@@ -2266,6 +2268,7 @@
    "t": "verknuepfen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Zahlen 1 bis 50 wird zufällig eine gezogen. A: „Die Zahl ist durch 4 teilbar.“ B: „Die Zahl ist eine Primzahl.“ Berechne P(A ∪ B) als Dezimalzahl."
@@ -2281,6 +2284,7 @@
    "t": "verknuepfen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Zahlen 1 bis 25 wird zufällig eine gezogen. A: „Die Zahl ist durch 4 teilbar.“ B: „Die Zahl ist eine Quadratzahl.“ Berechne P(A ∪ B) als Dezimalzahl."
@@ -2296,6 +2300,7 @@
    "t": "verknuepfen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus den Zahlen 1 bis 20 wird zufällig eine gezogen. A: „Die Zahl ist gerade.“ B: „Die Zahl ist durch 4 teilbar.“ Berechne P(A ∪ B) als Dezimalzahl."
@@ -2882,6 +2887,7 @@
    "t": "additionssatz",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,4, P(B) = 0,3 und P(A ∩ B) = 0,2. Mit welcher Wahrscheinlichkeit tritt keines der beiden Ereignisse ein?"
@@ -2897,6 +2903,7 @@
    "t": "additionssatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,5, P(B) = 0,2 und P(A ∩ B) = 0,19. Mit welcher Wahrscheinlichkeit tritt keines der beiden Ereignisse ein?"
@@ -2912,6 +2919,7 @@
    "t": "additionssatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,4, P(B) = 0,3 und P(A ∩ B) = 0,15. Mit welcher Wahrscheinlichkeit tritt keines der beiden Ereignisse ein?"
@@ -2927,6 +2935,7 @@
    "t": "additionssatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,7, P(B) = 0,5 und P(A ∩ B) = 0,33. Mit welcher Wahrscheinlichkeit tritt keines der beiden Ereignisse ein?"
@@ -2942,6 +2951,7 @@
    "t": "additionssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,4, P(B) = 0,5 und P(A ∩ B) = 0,21. Mit welcher Wahrscheinlichkeit tritt keines der beiden Ereignisse ein?"
@@ -2957,6 +2967,7 @@
    "t": "additionssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,4, P(B) = 0,4 und P(A ∪ B) = 0,78. Berechne P(A ∩ B)."
@@ -2972,6 +2983,7 @@
    "t": "additionssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,4, P(B) = 0,5 und P(A ∪ B) = 0,69. Berechne P(A ∩ B)."
@@ -2987,6 +2999,7 @@
    "t": "additionssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,7, P(B) = 0,2 und P(A ∪ B) = 0,86. Berechne P(A ∩ B)."
@@ -3002,6 +3015,7 @@
    "t": "additionssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,5, P(B) = 0,4 und P(A ∩ B) = 0,19. Mit welcher Wahrscheinlichkeit tritt keines der beiden Ereignisse ein?"
@@ -3017,6 +3031,7 @@
    "t": "additionssatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt P(A) = 0,5, P(B) = 0,5 und P(A ∩ B) = 0,15. Mit welcher Wahrscheinlichkeit tritt keines der beiden Ereignisse ein?"
@@ -3914,6 +3929,7 @@
    "t": "vierfeld",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Untersucht werden 250 Schülerinnen und Schüler einer Schule. A: „hat ein Haustier“, B: „fährt mit dem Rad zur Schule“. 54 haben A, 65 haben B, 13 haben beides. Wie viele haben weder A noch B?"
@@ -3988,6 +4004,7 @@
    "t": "vierfeld",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Untersucht werden 120 Schülerinnen und Schüler einer Schule. A: „hat ein Haustier“, B: „fährt mit dem Rad zur Schule“. 104 haben A, 48 haben B, 39 haben beides. Wie viele haben weder A noch B?"
@@ -4003,6 +4020,7 @@
    "t": "vierfeld",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Untersucht werden 150 Schülerinnen und Schüler einer Schule. A: „hat ein Haustier“, B: „fährt mit dem Rad zur Schule“. Ergänze das Feld „?“ (weder A noch B).",
@@ -4121,6 +4139,7 @@
    "t": "vierfeld",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Untersucht werden 200 Schülerinnen und Schüler einer Schule. A: „hat ein Haustier“, B: „fährt mit dem Rad zur Schule“. 157 haben A, 54 haben B, 28 haben beides. Wie viele haben weder A noch B?"
@@ -5258,6 +5277,7 @@
    "t": "tafel_wkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 250 Besucher eines Freibads. A: „ist Erwachsener“, B: „hat eine Jahreskarte“. Ein Besucher wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt: „hat eine Jahreskarte“? Gib das Ergebnis als Dezimalzahl an.",
@@ -5302,6 +5322,7 @@
    "t": "tafel_wkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel enthält Wahrscheinlichkeiten. Berechne den Wert im Feld „?“.",
@@ -5346,6 +5367,7 @@
    "t": "tafel_wkeit",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 100 Besucher eines Freibads. A: „ist Erwachsener“, B: „hat eine Jahreskarte“. Ein Besucher wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt: nicht „ist Erwachsener“? Gib das Ergebnis als Dezimalzahl an.",
@@ -5390,6 +5412,7 @@
    "t": "tafel_wkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel enthält Wahrscheinlichkeiten. Berechne den Wert im Feld „?“.",
@@ -5434,6 +5457,7 @@
    "t": "tafel_wkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel enthält Wahrscheinlichkeiten. Berechne den Wert im Feld „?“.",
@@ -5478,6 +5502,7 @@
    "t": "tafel_wkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel enthält Wahrscheinlichkeiten. Berechne den Wert im Feld „?“.",
@@ -5522,6 +5547,7 @@
    "t": "tafel_wkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 250 Schülerinnen und Schüler einer Schule. A: „hat ein Haustier“, B: „fährt mit dem Rad zur Schule“. Ein Kind dieser Schule wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt: „fährt mit dem Rad zur Schule“? Gib das Ergebnis als Dezimalzahl an.",
@@ -5566,6 +5592,7 @@
    "t": "tafel_wkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 250 Kunden eines Online-Shops. A: „zahlt per Rechnung“, B: „bestellt zum ersten Mal“. Eine Kundin oder ein Kunde wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt: „bestellt zum ersten Mal“? Gib das Ergebnis als Dezimalzahl an.",
@@ -5610,6 +5637,7 @@
    "t": "tafel_wkeit",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel enthält Wahrscheinlichkeiten. Berechne den Wert im Feld „?“.",
@@ -6751,6 +6779,7 @@
    "t": "bedingt",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 100 Schülerinnen und Schüler einer Schule. A: „hat ein Haustier“, B: „fährt mit dem Rad zur Schule“. Ein Kind dieser Schule mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -6795,6 +6824,7 @@
    "t": "bedingt",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 400 Kunden eines Online-Shops. A: „zahlt per Rechnung“, B: „bestellt zum ersten Mal“. Eine Kundin oder ein Kunde mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -6839,6 +6869,7 @@
    "t": "bedingt",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 400 Teilnehmende einer Umfrage. A: „liest täglich Nachrichten“, B: „ist älter als 40 Jahre“. Eine teilnehmende Person mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -6883,6 +6914,7 @@
    "t": "bedingt",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 100 Besucher eines Freibads. A: „ist Erwachsener“, B: „hat eine Jahreskarte“. Ein Besucher mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -6927,6 +6959,7 @@
    "t": "bedingt",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 100 Fahrgäste eines Zuges. A: „hat einen Sitzplatz reserviert“, B: „fährt in der 1. Klasse“. Ein Fahrgast mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -6971,6 +7004,7 @@
    "t": "bedingt",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 100 Kunden eines Online-Shops. A: „zahlt per Rechnung“, B: „bestellt zum ersten Mal“. Eine Kundin oder ein Kunde mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -7015,6 +7049,7 @@
    "t": "bedingt",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 100 Teilnehmende einer Umfrage. A: „liest täglich Nachrichten“, B: „ist älter als 40 Jahre“. Eine teilnehmende Person mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -7059,6 +7094,7 @@
    "t": "bedingt",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 200 Mitglieder eines Fußballvereins. A: „spielt in einer Mannschaft“, B: „ist jünger als 18 Jahre“. Ein Vereinsmitglied mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -7103,6 +7139,7 @@
    "t": "bedingt",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 100 Mitglieder eines Fußballvereins. A: „spielt in einer Mannschaft“, B: „ist jünger als 18 Jahre“. Ein Vereinsmitglied mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -7147,6 +7184,7 @@
    "t": "bedingt",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Tafel zeigt 100 Besucher eines Freibads. A: „ist Erwachsener“, B: „hat eine Jahreskarte“. Ein Besucher mit Merkmal A wird zufällig ausgewählt. Mit welcher Wahrscheinlichkeit gilt dann auch B? Gib P_A(B) als Dezimalzahl an.",
@@ -7943,6 +7981,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand behauptet: „P(A) = 0,9 und P(B) = 0,3; A und B können unvereinbar sein.“ Was stimmt?"
@@ -7963,6 +8002,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand behauptet: „P(A) = 0,5 und P(B) = 0,9; A und B können unvereinbar sein.“ Was stimmt?"
@@ -7983,6 +8023,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand behauptet: „P(A) = 0,5 und P(B) = 0,6; A und B können unvereinbar sein.“ Was stimmt?"
@@ -8023,6 +8064,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand behauptet: „P(A) = 0,7 und P(B) = 0,5; A und B können unvereinbar sein.“ Was stimmt?"
@@ -8043,6 +8085,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand behauptet: „P(A) = 0,9 und P(B) = 0,4; A und B können unvereinbar sein.“ Was stimmt?"
@@ -8063,6 +8106,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand behauptet: „P(A) = 0,6 und P(B) = 0,6; A und B können unvereinbar sein.“ Was stimmt?"
@@ -8083,6 +8127,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand behauptet: „P(A) = 0,6 und P(B) = 0,7; A und B können unvereinbar sein.“ Was stimmt?"
@@ -8912,6 +8957,7 @@
    "t": "elemente",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Vielfachen von 6 bis 20. Wie viele Elemente hat A?"
@@ -8927,6 +8973,7 @@
    "t": "elemente",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Primzahlen bis 24. Welches Zeichen passt: 10 □ A?"
@@ -8966,6 +9013,7 @@
    "t": "elemente",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 3 bis 24. Welches Zeichen passt: 6 □ A?"
@@ -8985,6 +9033,7 @@
    "t": "elemente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Teiler von 18. Wie viele Elemente hat A?"
@@ -9019,6 +9068,7 @@
    "t": "elemente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 6 bis 20. Welches Zeichen passt: 1 □ A?"
@@ -9058,6 +9108,7 @@
    "t": "elemente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Vielfachen von 4 bis 24. Wie viele Elemente hat A?"
@@ -9658,6 +9709,7 @@
    "t": "schnitt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 20, B = die ungeraden Zahlen von 1 bis 24. Welche Menge ist A ∩ B?"
@@ -9678,6 +9730,7 @@
    "t": "schnitt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 20, B = die Teiler von 30. Welche Menge ist A ∩ B?"
@@ -9698,6 +9751,7 @@
    "t": "schnitt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Teiler von 12, B = die Teiler von 24. Wie viele Elemente hat A ∩ B?"
@@ -9713,6 +9767,7 @@
    "t": "schnitt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Zahlen von 13 bis 24, B = die Primzahlen bis 24. Welche Menge ist A ∩ B?"
@@ -9733,6 +9788,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die geraden Zahlen von 1 bis 20, B = die Teiler von 18. Wie viele Elemente hat A ∩ B?"
@@ -9768,6 +9824,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 18, B = die Teiler von 12. Welche Menge ist A ∩ B?"
@@ -9788,6 +9845,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 24, B = die Vielfachen von 4 bis 30. Welche Menge ist A ∩ B?"
@@ -9808,6 +9866,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Teiler von 12, B = die Teiler von 20. Welche Menge ist A ∩ B?"
@@ -9828,6 +9887,7 @@
    "t": "schnitt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "A = die Teiler von 12, B = die Teiler von 18. Wie viele Elemente hat A ∩ B?"
@@ -12421,6 +12481,7 @@
    "t": "venn",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Jugendliche sind es insgesamt?",
@@ -12549,6 +12610,7 @@
    "t": "venn",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Kinder sind es insgesamt?",
@@ -12677,6 +12739,7 @@
    "t": "venn",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Kinder sind es insgesamt?",
@@ -13317,6 +13380,7 @@
    "t": "venn",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Familien sind es insgesamt?",
@@ -13445,6 +13509,7 @@
    "t": "venn",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Lies das Venn-Diagramm ab. Wie viele Kinder sind es insgesamt?",
@@ -14177,6 +14242,7 @@
    "t": "mengen_verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 10 bis 40, B = die geraden Zahlen bis 40. Was ist A ∩ B?"
@@ -14197,6 +14263,7 @@
    "t": "mengen_verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 12, n(B) = 9, n(A ∩ B) = 7. Tom rechnet: n(A ∪ B) = 12 + 9 = 21. Stimmt das?"
@@ -14217,6 +14284,7 @@
    "t": "mengen_verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 8 bis 24, B = die geraden Zahlen bis 24. Was ist A ∪ B?"
@@ -14237,6 +14305,7 @@
    "t": "mengen_verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "A = die Vielfachen von 4 bis 30, B = die geraden Zahlen bis 30. Was ist A ∪ B?"
@@ -14257,6 +14326,7 @@
    "t": "mengen_verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 6, n(B) = 12, n(A ∩ B) = 2. Tom rechnet: n(A ∪ B) = 6 + 12 = 18. Stimmt das?"
@@ -14317,6 +14387,7 @@
    "t": "mengen_verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 6, n(B) = 6, n(A ∩ B) = 5. Tom rechnet: n(A ∪ B) = 6 + 6 = 12. Stimmt das?"
@@ -14337,6 +14408,7 @@
    "t": "mengen_verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 15, n(B) = 15, n(A ∩ B) = 8. Tom rechnet: n(A ∪ B) = 15 + 15 = 30. Stimmt das?"
@@ -14357,6 +14429,7 @@
    "t": "mengen_verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "n(A) = 7, n(B) = 14, n(A ∩ B) = 4. Tom rechnet: n(A ∪ B) = 7 + 14 = 21. Stimmt das?"
@@ -14970,6 +15043,7 @@
    "t": "rueckschluss",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "40 % der Pflanzen sind von Schädlingen befallen. Ein Schnelltest erkennt 90 % dieser Pflanzen, aber irrtümlich auch 10 % der übrigen. Stelle dir 1 000 Pflanzen vor. Wie viele Pflanzen werden insgesamt als befallen erkannt?"
@@ -14985,6 +15059,7 @@
    "t": "rueckschluss",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "10 % der Pflanzen sind von Schädlingen befallen. Ein Schnelltest erkennt 90 % dieser Pflanzen, aber irrtümlich auch 5 % der übrigen. Stelle dir 1 000 Pflanzen vor. Wie viele Pflanzen sind gesund, werden aber trotzdem als befallen erkannt?"
@@ -15000,6 +15075,7 @@
    "t": "rueckschluss",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "40 % der Pflanzen sind von Schädlingen befallen. Ein Schnelltest erkennt 95 % dieser Pflanzen, aber irrtümlich auch 10 % der übrigen. Stelle dir 1 000 Pflanzen vor. Wie viele Pflanzen sind von Schädlingen befallen und werden als befallen erkannt?"
@@ -15015,6 +15091,7 @@
    "t": "rueckschluss",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "20 % der E-Mails sind Spam. Ein Filter markiert 90 % dieser E-Mails, aber irrtümlich auch 10 % der übrigen. Stelle dir 1 000 E-Mails vor. Wie viele E-Mails sind kein Spam, werden aber trotzdem markiert?"
@@ -15030,6 +15107,7 @@
    "t": "rueckschluss",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "10 % der E-Mails sind Spam. Ein Filter markiert 100 % dieser E-Mails, aber irrtümlich auch 20 % der übrigen. Stelle dir 1 000 E-Mails vor. Wie viele E-Mails sind kein Spam, werden aber trotzdem markiert?"
@@ -15045,6 +15123,7 @@
    "t": "rueckschluss",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "40 % der E-Mails sind Spam. Ein Filter markiert 80 % dieser E-Mails, aber irrtümlich auch 5 % der übrigen. Stelle dir 1 000 E-Mails vor. Wie viele E-Mails sind Spam und werden markiert?"
@@ -15075,6 +15154,7 @@
    "t": "rueckschluss",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "50 % der Pflanzen sind von Schädlingen befallen. Ein Schnelltest erkennt 90 % dieser Pflanzen, aber irrtümlich auch 20 % der übrigen. Stelle dir 1 000 Pflanzen vor. Wie viele Pflanzen werden insgesamt als befallen erkannt?"
@@ -15090,6 +15170,7 @@
    "t": "rueckschluss",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "50 % der Pflanzen sind von Schädlingen befallen. Ein Schnelltest erkennt 95 % dieser Pflanzen, aber irrtümlich auch 5 % der übrigen. Stelle dir 1 000 Pflanzen vor. Wie viele Pflanzen werden insgesamt als befallen erkannt?"
@@ -15105,6 +15186,7 @@
    "t": "rueckschluss",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "40 % der Pflanzen sind von Schädlingen befallen. Ein Schnelltest erkennt 95 % dieser Pflanzen, aber irrtümlich auch 20 % der übrigen. Stelle dir 1 000 Pflanzen vor. Wie viele Pflanzen werden insgesamt als befallen erkannt?"

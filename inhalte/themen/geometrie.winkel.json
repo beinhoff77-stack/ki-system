@@ -2105,6 +2105,7 @@
    "t": "ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Winkel α = 59° wird durch einen zweiten Winkel β zum Vollwinkel ergänzt. Wie groß ist β?"
@@ -2121,6 +2122,7 @@
    "t": "ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Winkel α = 72° wird durch einen zweiten Winkel β zum Vollwinkel ergänzt. Wie groß ist β?"
@@ -2137,6 +2139,7 @@
    "t": "ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Winkel α = 319° wird durch einen zweiten Winkel β zum Vollwinkel ergänzt. Wie groß ist β?"
@@ -2232,6 +2235,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Winkel α = 254° wird durch einen zweiten Winkel β zum Vollwinkel ergänzt. Wie groß ist β?"
@@ -2248,6 +2252,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Winkel α = 189° wird durch einen zweiten Winkel β zum Vollwinkel ergänzt. Wie groß ist β?"
@@ -2264,6 +2269,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Winkel α = 244° wird durch einen zweiten Winkel β zum Vollwinkel ergänzt. Wie groß ist β?"
@@ -2280,6 +2286,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Winkel α = 61° wird durch einen zweiten Winkel β zum Vollwinkel ergänzt. Wie groß ist β?"
@@ -2296,6 +2303,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Winkel α = 45° wird durch einen zweiten Winkel β zum Vollwinkel ergänzt. Wie groß ist β?"
@@ -3449,6 +3457,7 @@
    "t": "kreuzung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. Zwei gegenüberliegende Winkel sind zusammen 130°. Wie groß ist einer der beiden anderen Winkel?"
@@ -3465,6 +3474,7 @@
    "t": "kreuzung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. Zwei gegenüberliegende Winkel sind zusammen 66°. Wie groß ist einer der beiden anderen Winkel?"
@@ -3481,6 +3491,7 @@
    "t": "kreuzung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. β = 104°. Wie groß ist δ?",
@@ -3574,6 +3585,7 @@
    "t": "kreuzung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. Zwei gegenüberliegende Winkel sind zusammen 150°. Wie groß ist einer der beiden anderen Winkel?"
@@ -3590,6 +3602,7 @@
    "t": "kreuzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. β = 61°. Wie groß ist α?",
@@ -3683,6 +3696,7 @@
    "t": "kreuzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. β = 32°. Wie groß ist α?",
@@ -3776,6 +3790,7 @@
    "t": "kreuzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. Zwei gegenüberliegende Winkel sind zusammen 52°. Wie groß ist einer der beiden anderen Winkel?"
@@ -3792,6 +3807,7 @@
    "t": "kreuzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. β = 93°. Wie groß ist α?",
@@ -3885,6 +3901,7 @@
    "t": "kreuzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. β = 60°. Wie groß ist α?",
@@ -3978,6 +3995,7 @@
    "t": "kreuzung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. β = 133°. Wie groß ist α?",
@@ -5436,6 +5454,7 @@
    "t": "um_punkt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 63°, 102°, 145° und ein weiterer Winkel. Wie groß ist er?",
@@ -5529,6 +5548,7 @@
    "t": "um_punkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 115°, 72°, 133° und ein weiterer Winkel. Wie groß ist er?",
@@ -5622,6 +5642,7 @@
    "t": "um_punkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 144°, 24°, 59° und ein weiterer Winkel. Wie groß ist er?",
@@ -5715,6 +5736,7 @@
    "t": "um_punkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 39°, 133°, 39° und ein weiterer Winkel. Wie groß ist er?",
@@ -5808,6 +5830,7 @@
    "t": "um_punkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 79°, 147°, 22° und ein weiterer Winkel. Wie groß ist er?",
@@ -5901,6 +5924,7 @@
    "t": "um_punkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 100°, 113°, 46° und ein weiterer Winkel. Wie groß ist er?",
@@ -5994,6 +6018,7 @@
    "t": "um_punkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 38°, 49°, 130° und ein weiterer Winkel. Wie groß ist er?",
@@ -6087,6 +6112,7 @@
    "t": "um_punkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 130°, 150°, 25° und ein weiterer Winkel. Wie groß ist er?",
@@ -6180,6 +6206,7 @@
    "t": "um_punkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 102°, 115°, 92° und ein weiterer Winkel. Wie groß ist er?",
@@ -6273,6 +6300,7 @@
    "t": "um_punkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Um einen Punkt liegen lückenlos die Winkel 25°, 132°, 42° und ein weiterer Winkel. Wie groß ist er?",
@@ -7960,6 +7988,7 @@
    "t": "uhr",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Die Uhr zeigt eine volle Stunde. Wie groß ist der kleinere Winkel zwischen den Zeigern?",
@@ -8169,6 +8198,7 @@
    "t": "uhr",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Die Uhr zeigt eine volle Stunde. Wie groß ist der kleinere Winkel zwischen den Zeigern?",
@@ -8378,6 +8408,7 @@
    "t": "uhr",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der kleinere Winkel zwischen den Zahlen 6 und 5 auf dem Zifferblatt (vom Mittelpunkt aus gesehen)?"
@@ -8394,6 +8425,7 @@
    "t": "uhr",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der kleinere Winkel zwischen den Zeigern um 11:00 Uhr?",
@@ -8611,6 +8643,7 @@
    "t": "uhr",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Die Uhr zeigt eine volle Stunde. Wie groß ist der kleinere Winkel zwischen den Zeigern?",
@@ -8820,6 +8853,7 @@
    "t": "uhr",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Die Uhr zeigt eine volle Stunde. Wie groß ist der kleinere Winkel zwischen den Zeigern?",
@@ -9029,6 +9063,7 @@
    "t": "uhr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der kleinere Winkel zwischen den Zeigern um 7:00 Uhr?",
@@ -9246,6 +9281,7 @@
    "t": "uhr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der kleinere Winkel zwischen den Zahlen 4 und 6 auf dem Zifferblatt (vom Mittelpunkt aus gesehen)?"
@@ -9262,6 +9298,7 @@
    "t": "uhr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der kleinere Winkel zwischen den Zahlen 3 und 9 auf dem Zifferblatt (vom Mittelpunkt aus gesehen)?"
@@ -9278,6 +9315,7 @@
    "t": "uhr",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist der kleinere Winkel zwischen den Zeigern um 9:00 Uhr?",
@@ -10680,6 +10718,7 @@
    "t": "drehungen",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Süden",
@@ -10791,6 +10830,7 @@
    "t": "drehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Südosten",
@@ -10902,6 +10942,7 @@
    "t": "drehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Südwesten",
@@ -11013,6 +11054,7 @@
    "t": "drehungen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Norden",
@@ -11124,6 +11166,7 @@
    "t": "drehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Nordwesten",
@@ -11235,6 +11278,7 @@
    "t": "drehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Norden",
@@ -11346,6 +11390,7 @@
    "t": "drehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Südosten",
@@ -11457,6 +11502,7 @@
    "t": "drehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Südwesten",
@@ -11568,6 +11614,7 @@
    "t": "drehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Nordwesten",
@@ -11679,6 +11726,7 @@
    "t": "drehungen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Nordwesten",
@@ -12738,6 +12786,7 @@
    "t": "figuren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein: Der andere Teil ist 180° − 69° = 111°.",
@@ -12757,6 +12806,7 @@
    "t": "figuren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein: Der andere Teil ist 90° − 36° = 54°.",
@@ -12776,6 +12826,7 @@
    "t": "figuren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja: Die Diagonale halbiert den Eckwinkel immer.",
@@ -12831,6 +12882,7 @@
    "t": "figuren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein: Der andere Teil ist 180° − 34° = 146°.",
@@ -12850,6 +12902,7 @@
    "t": "figuren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein: Der andere Teil ist 180° − 16° = 164°.",
@@ -12869,6 +12922,7 @@
    "t": "figuren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja: Die Diagonale halbiert den Eckwinkel immer.",
@@ -12888,6 +12942,7 @@
    "t": "figuren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein: Der andere Teil ist 180° − 57° = 123°.",
@@ -13511,6 +13566,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, denn 44° + 26° = 70°.",
@@ -13549,6 +13605,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, sie ergeben einen gestreckten Winkel.",
@@ -13568,6 +13625,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja, denn 26° + 72° = 98°.",
@@ -13606,6 +13664,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Nein, er ist 180° − 55° = 125°.",
@@ -13625,6 +13684,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Nein, Nachbarwinkel ergeben zusammen 180°: 180° − 54° = 126°.",
@@ -13644,6 +13704,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Nein, er ist 360° − 42° = 318°.",
@@ -13682,6 +13743,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "a": [
     "Nein, er ist 360° − 44° = 316°.",

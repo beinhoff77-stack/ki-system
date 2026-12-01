@@ -3633,6 +3633,7 @@
    "t": "pyr_volumen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Pyramide hat eine rechteckige Grundfläche (12 cm × 3 cm) und die Höhe 17 cm. Berechne ihr Volumen."
@@ -3649,6 +3650,7 @@
    "t": "pyr_volumen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Pyramide hat eine rechteckige Grundfläche (8 cm × 9 cm) und die Höhe 2 cm. Berechne ihr Volumen."
@@ -3665,6 +3667,7 @@
    "t": "pyr_volumen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Pyramide hat eine rechteckige Grundfläche (11 cm × 9 cm) und die Höhe 6 cm. Berechne ihr Volumen."
@@ -3681,6 +3684,7 @@
    "t": "pyr_volumen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Pyramide hat eine rechteckige Grundfläche (5 cm × 3 cm) und die Höhe 18 cm. Berechne ihr Volumen."
@@ -3697,6 +3701,7 @@
    "t": "pyr_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide mit Grundkante 3 cm hat das Volumen 30 cm³. Wie hoch ist sie?"
@@ -3713,6 +3718,7 @@
    "t": "pyr_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide mit Grundkante 6 cm hat das Volumen 48 cm³. Wie hoch ist sie?"
@@ -3729,6 +3735,7 @@
    "t": "pyr_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Pyramide hat eine rechteckige Grundfläche (9 cm × 5 cm) und die Höhe 9 cm. Berechne ihr Volumen."
@@ -3745,6 +3752,7 @@
    "t": "pyr_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide mit Grundkante 9 cm hat das Volumen 54 cm³. Wie hoch ist sie?"
@@ -3761,6 +3769,7 @@
    "t": "pyr_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide mit Grundkante 12 cm hat das Volumen 528 cm³. Wie hoch ist sie?"
@@ -3777,6 +3786,7 @@
    "t": "pyr_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Pyramide hat eine rechteckige Grundfläche (10 cm × 9 cm) und die Höhe 14 cm. Berechne ihr Volumen."
@@ -5881,6 +5891,7 @@
    "t": "pyr_oberflaeche",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 30 cm und die Höhe 8 cm. Berechne ihre Oberfläche.",
@@ -5959,6 +5970,7 @@
    "t": "pyr_oberflaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 30 cm und die Höhe 20 cm. Berechne ihre Oberfläche.",
@@ -6037,6 +6049,7 @@
    "t": "pyr_oberflaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 12 cm und die Seitenhöhe 10 cm. Berechne die Mantelfläche. (Die Zeichnung zeigt das Netz.)",
@@ -6180,6 +6193,7 @@
    "t": "pyr_oberflaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 24 cm und die Seitenhöhe 20 cm. Berechne die Mantelfläche. (Die Zeichnung zeigt das Netz.)",
@@ -6323,6 +6337,7 @@
    "t": "pyr_oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 48 cm und die Höhe 7 cm. Berechne ihre Oberfläche.",
@@ -6401,6 +6416,7 @@
    "t": "pyr_oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 32 cm und die Seitenhöhe 20 cm. Berechne die Mantelfläche. (Die Zeichnung zeigt das Netz.)",
@@ -6544,6 +6560,7 @@
    "t": "pyr_oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 6 cm und die Seitenhöhe 5 cm. Berechne die Mantelfläche. (Die Zeichnung zeigt das Netz.)",
@@ -6687,6 +6704,7 @@
    "t": "pyr_oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 16 cm und die Seitenhöhe 10 cm. Berechne die Mantelfläche. (Die Zeichnung zeigt das Netz.)",
@@ -6830,6 +6848,7 @@
    "t": "pyr_oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 10 cm und die Seitenhöhe 13 cm. Berechne die Mantelfläche. (Die Zeichnung zeigt das Netz.)",
@@ -6973,6 +6992,7 @@
    "t": "pyr_oberflaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Pyramide hat die Grundkante 18 cm und die Seitenhöhe 15 cm. Berechne die Mantelfläche. (Die Zeichnung zeigt das Netz.)",
@@ -8095,6 +8115,7 @@
    "t": "kegel_volumen",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 4 cm und ist 5 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?"
@@ -8129,6 +8150,7 @@
    "t": "kegel_volumen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 6 cm und ist 16 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?"
@@ -8197,6 +8219,7 @@
    "t": "kegel_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 12 cm und ist 5 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?"
@@ -8248,6 +8271,7 @@
    "t": "kegel_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 4 cm und ist 18 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?"
@@ -10718,6 +10742,7 @@
    "t": "kegel_mantel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kegel hat den Radius 8 cm und die Mantellinie 10 cm. Berechne die Mantelfläche auf eine Nachkommastelle."
@@ -10735,6 +10760,7 @@
    "t": "kegel_mantel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kegel hat den Radius 3 cm und die Mantellinie 5 cm. Berechne die Mantelfläche auf eine Nachkommastelle."
@@ -12919,6 +12945,7 @@
    "t": "sachkontext",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Eistüte ist ein Kegel (r = 3 cm, h = 10 cm), oben ist eine Halbkugel Eis mit gleichem Radius. Berechne das Gesamtvolumen (eine Nachkommastelle)."
@@ -12936,6 +12963,7 @@
    "t": "sachkontext",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Turm besteht aus einem Zylinder (r = 4 m, h = 20 m) mit einem kegelförmigen Dach (gleicher Radius, Dachhöhe 3 m). Berechne das umbaute Volumen auf ganze m³."
@@ -12953,6 +12981,7 @@
    "t": "sachkontext",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Eistüte ist ein Kegel (r = 3 cm, h = 12 cm), oben ist eine Halbkugel Eis mit gleichem Radius. Berechne das Gesamtvolumen (eine Nachkommastelle)."
@@ -12970,6 +12999,7 @@
    "t": "sachkontext",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Eistüte ist ein Kegel (r = 2,5 cm, h = 10 cm), oben ist eine Halbkugel Eis mit gleichem Radius. Berechne das Gesamtvolumen (eine Nachkommastelle)."
@@ -12987,6 +13017,7 @@
    "t": "sachkontext",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Turm besteht aus einem Zylinder (r = 5 m, h = 12 m) mit einem kegelförmigen Dach (gleicher Radius, Dachhöhe 3 m). Berechne das umbaute Volumen auf ganze m³."
@@ -13100,6 +13131,7 @@
    "t": "sachkontext",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Turm besteht aus einem Zylinder (r = 4 m, h = 20 m) mit einem kegelförmigen Dach (gleicher Radius, Dachhöhe 5 m). Berechne das umbaute Volumen auf ganze m³."
@@ -13117,6 +13149,7 @@
    "t": "sachkontext",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Eistüte ist ein Kegel (r = 3 cm, h = 8 cm), oben ist eine Halbkugel Eis mit gleichem Radius. Berechne das Gesamtvolumen (eine Nachkommastelle)."
@@ -13853,6 +13886,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet die Mantelfläche eines Kegels mit r = 5 cm und h = 10 cm als M = π · r · h. Was stimmt?"
@@ -13892,6 +13926,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei einem Kegel wird nur die Höhe verdreifacht. Wie ändert sich das Volumen?"
@@ -13912,6 +13947,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei einem Kegel wird nur die Höhe vervierfacht. Wie ändert sich das Volumen?"
@@ -13932,6 +13968,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet die Mantelfläche eines Kegels mit r = 5 cm und h = 9 cm als M = π · r · h. Was stimmt?"
@@ -13952,6 +13989,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet die Mantelfläche eines Kegels mit r = 4 cm und h = 8 cm als M = π · r · h. Was stimmt?"
@@ -13972,6 +14010,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet die Mantelfläche eines Kegels mit r = 7 cm und h = 9 cm als M = π · r · h. Was stimmt?"
@@ -14012,6 +14051,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet die Mantelfläche eines Kegels mit r = 9 cm und h = 12 cm als M = π · r · h. Was stimmt?"
@@ -14032,6 +14072,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bei einem Kegel wird nur die Höhe verfünffacht. Wie ändert sich das Volumen?"

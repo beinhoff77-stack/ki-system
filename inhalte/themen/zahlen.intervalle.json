@@ -831,6 +831,7 @@
    "t": "lesen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was bedeutet das Intervall ]−∞; 6[?"
@@ -850,6 +851,7 @@
    "t": "lesen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was bedeutet das Intervall ]2; 8]?"
@@ -870,6 +872,7 @@
    "t": "lesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Intervall zeigt das Bild? (Gefüllter Punkt: Grenze gehört dazu. Leerer Kreis: gehört nicht dazu. Strecke bis zum Rand: unbegrenzt.)",
@@ -929,6 +932,7 @@
    "t": "lesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Intervall zeigt das Bild? (Gefüllter Punkt: Grenze gehört dazu. Leerer Kreis: gehört nicht dazu. Strecke bis zum Rand: unbegrenzt.)",
@@ -997,6 +1001,7 @@
    "t": "lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was bedeutet das Intervall [−6; ∞[?"
@@ -1016,6 +1021,7 @@
    "t": "lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Intervall zeigt das Bild? (Gefüllter Punkt: Grenze gehört dazu. Leerer Kreis: gehört nicht dazu. Strecke bis zum Rand: unbegrenzt.)",
@@ -1079,6 +1085,7 @@
    "t": "lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Intervall zeigt das Bild? (Gefüllter Punkt: Grenze gehört dazu. Leerer Kreis: gehört nicht dazu. Strecke bis zum Rand: unbegrenzt.)",
@@ -1128,6 +1135,7 @@
    "t": "lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Intervall zeigt das Bild? (Gefüllter Punkt: Grenze gehört dazu. Leerer Kreis: gehört nicht dazu. Strecke bis zum Rand: unbegrenzt.)",
@@ -1187,6 +1195,7 @@
    "t": "lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Intervall zeigt das Bild? (Gefüllter Punkt: Grenze gehört dazu. Leerer Kreis: gehört nicht dazu. Strecke bis zum Rand: unbegrenzt.)",
@@ -1258,6 +1267,7 @@
    "t": "lesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welches Intervall zeigt das Bild? (Gefüllter Punkt: Grenze gehört dazu. Leerer Kreis: gehört nicht dazu. Strecke bis zum Rand: unbegrenzt.)",
@@ -2065,6 +2075,7 @@
    "t": "schreiben",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe −7 < x < −5 als Intervall."
@@ -2085,6 +2096,7 @@
    "t": "schreiben",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe −4 < x ≤ 6 als Intervall."
@@ -2105,6 +2117,7 @@
    "t": "schreiben",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe −1 ≤ x < 0 als Intervall."
@@ -2125,6 +2138,7 @@
    "t": "schreiben",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe „Fahrräder mit einer Rahmenhöhe ab 50 cm bis unter 56 cm“ als Intervall."
@@ -2145,6 +2159,7 @@
    "t": "schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe −7 ≤ x < −5 als Intervall."
@@ -2165,6 +2180,7 @@
    "t": "schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe x < 6 als Intervall."
@@ -2185,6 +2201,7 @@
    "t": "schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe −3 < x < 7 als Intervall."
@@ -2225,6 +2242,7 @@
    "t": "schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe x < 9 als Intervall."
@@ -2245,6 +2263,7 @@
    "t": "schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe −8 < x ≤ −6 als Intervall."
@@ -2265,6 +2284,7 @@
    "t": "schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Schreibe „für Kinder ab 3 Jahren bis einschließlich 12 Jahren“ als Intervall."
@@ -2285,6 +2305,7 @@
    "t": "schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Ofen backt Pizza bei mehr als 250 °C. Schreibe diese Temperaturen als Intervall."
@@ -2977,6 +2998,7 @@
    "t": "enthalten",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall [−8; −6[?"
@@ -2992,6 +3014,7 @@
    "t": "enthalten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall ]−3,5; 2[?"
@@ -3007,6 +3030,7 @@
    "t": "enthalten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall [2; 8[?"
@@ -3022,6 +3046,7 @@
    "t": "enthalten",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall [−5; 3[?"
@@ -3052,6 +3077,7 @@
    "t": "enthalten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall [−3; 1[?"
@@ -3067,6 +3093,7 @@
    "t": "enthalten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall [−5; 8[?"
@@ -3082,6 +3109,7 @@
    "t": "enthalten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall ]−4; −1[?"
@@ -3097,6 +3125,7 @@
    "t": "enthalten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall ]6; 8]?"
@@ -3112,6 +3141,7 @@
    "t": "enthalten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall ]2; 4[?"
@@ -3127,6 +3157,7 @@
    "t": "enthalten",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie viele ganze Zahlen liegen im Intervall [3; 4]?"
@@ -3835,6 +3866,7 @@
    "t": "beurteilen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über ]−7; 2[ ist FALSCH?"
@@ -3855,6 +3887,7 @@
    "t": "beurteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über ]−5; 0[ ist FALSCH?"
@@ -3875,6 +3908,7 @@
    "t": "beurteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über [−7; 3[ ist richtig?"
@@ -3895,6 +3929,7 @@
    "t": "beurteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über ]−6; 0[ ist richtig?"
@@ -3934,6 +3969,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über [−7; −4] ist richtig?"
@@ -3954,6 +3990,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über [−8; 2[ ist FALSCH?"
@@ -3974,6 +4011,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über [1; 6[ ist richtig?"
@@ -3994,6 +4032,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über ]5; 8[ ist FALSCH?"
@@ -4014,6 +4053,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über [−1; 2[ ist FALSCH?"
@@ -4034,6 +4074,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage über ]−4; 0[ ist richtig?"

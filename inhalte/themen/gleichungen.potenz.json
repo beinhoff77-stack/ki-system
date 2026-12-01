@@ -1045,6 +1045,7 @@
    "t": "gerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse x² = 180. Gib die Lösungen exakt an."
@@ -1065,6 +1066,7 @@
    "t": "gerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse x² = 50. Gib die Lösungen exakt an."
@@ -1085,6 +1087,7 @@
    "t": "gerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse x² = 48. Gib die Lösungen exakt an."
@@ -1105,6 +1108,7 @@
    "t": "gerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse x² = 75. Gib die Lösungen exakt an."
@@ -1148,6 +1152,7 @@
    "t": "gerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse x² = 20. Gib die Lösungen exakt an."
@@ -1191,6 +1196,7 @@
    "t": "gerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Löse x² = 150. Gib die Lösungen exakt an."
@@ -1842,6 +1848,7 @@
    "t": "ungerade",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁵ = 0,00001."
@@ -1857,6 +1864,7 @@
    "t": "ungerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = 0,064."
@@ -1872,6 +1880,7 @@
    "t": "ungerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁵ = 1."
@@ -1887,6 +1896,7 @@
    "t": "ungerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = −0,027."
@@ -1902,6 +1912,7 @@
    "t": "ungerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁵ = −0,00001."
@@ -1917,6 +1928,7 @@
    "t": "ungerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = −729."
@@ -1932,6 +1944,7 @@
    "t": "ungerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = 0,027."
@@ -1947,6 +1960,7 @@
    "t": "ungerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁵ = 0,01024."
@@ -1962,6 +1976,7 @@
    "t": "ungerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = −0,008."
@@ -1977,6 +1992,7 @@
    "t": "ungerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁵ = 243."
@@ -2722,6 +2738,7 @@
    "t": "anzahl",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x⁷ = 0?"
@@ -2741,6 +2758,7 @@
    "t": "anzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x³ = 27?"
@@ -2760,6 +2778,7 @@
    "t": "anzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x³ = −27?"
@@ -2779,6 +2798,7 @@
    "t": "anzahl",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x⁸ = 0?"
@@ -2798,6 +2818,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x³ = 0?"
@@ -2817,6 +2838,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x³ = 64?"
@@ -2836,6 +2858,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Im Bild siehst du den Graphen von y = x⁴ und die Gerade y = −1. Wie viele Lösungen hat x⁴ = −1?",
@@ -2877,6 +2900,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x⁶ = 0?"
@@ -2896,6 +2920,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x⁶ = 1?"
@@ -2915,6 +2940,7 @@
    "t": "anzahl",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie viele Lösungen hat x² = −4?"
@@ -3553,6 +3579,7 @@
    "t": "umformen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3x⁵ − 1 = −4."
@@ -3568,6 +3595,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x⁴ + 5 = 517.",
@@ -3591,6 +3619,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 5x⁴ + 1 = 81.",
@@ -3614,6 +3643,7 @@
    "t": "umformen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4x³ − 3 = −867."
@@ -3652,6 +3682,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Löse 2x⁴ + 5 = 167.",
@@ -3690,6 +3721,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5x⁵ − 6 = −166."
@@ -3705,6 +3737,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5x⁵ − 4 = −164."
@@ -3720,6 +3753,7 @@
    "t": "umformen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4x⁵ − 9 = 119."
@@ -4349,6 +4383,7 @@
    "t": "naeherung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = −114. Runde auf zwei Nachkommastellen."
@@ -4365,6 +4400,7 @@
    "t": "naeherung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁴ = 18. Gib die positive Lösung auf zwei Nachkommastellen an."
@@ -4401,6 +4437,7 @@
    "t": "naeherung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁵ = 254. Runde auf zwei Nachkommastellen."
@@ -4417,6 +4454,7 @@
    "t": "naeherung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = 287. Runde auf zwei Nachkommastellen."
@@ -4433,6 +4471,7 @@
    "t": "naeherung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = −134. Runde auf zwei Nachkommastellen."
@@ -4449,6 +4488,7 @@
    "t": "naeherung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁴ = 153. Gib die positive Lösung auf zwei Nachkommastellen an."
@@ -4465,6 +4505,7 @@
    "t": "naeherung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = 103. Runde auf zwei Nachkommastellen."
@@ -4481,6 +4522,7 @@
    "t": "naeherung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x³ = 52. Runde auf zwei Nachkommastellen."
@@ -4497,6 +4539,7 @@
    "t": "naeherung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse x⁴ = 21. Gib die positive Lösung auf zwei Nachkommastellen an."
@@ -5188,6 +5231,7 @@
    "t": "sachaufgabe",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben wächst in 2 Jahren bei gleichem Zinssatz (mit Zinseszins) von 20 000 € auf 22 472 €. Wie hoch ist der Zinssatz in Prozent?"
@@ -5203,6 +5247,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben wächst in 2 Jahren bei gleichem Zinssatz (mit Zinseszins) von 4 000 € auf 4 840 €. Wie hoch ist der Zinssatz in Prozent?"
@@ -5218,6 +5263,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben wächst in 2 Jahren bei gleichem Zinssatz (mit Zinseszins) von 2 000 € auf 2 332,80 €. Wie hoch ist der Zinssatz in Prozent?"
@@ -5233,6 +5279,7 @@
    "t": "sachaufgabe",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Terrasse ist mit 144 quadratischen Platten mit 40 cm Seitenlänge belegt. Wie lang ist eine Seite der Terrasse in m?"
@@ -5249,6 +5296,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Terrasse ist mit 144 quadratischen Platten mit 50 cm Seitenlänge belegt. Wie lang ist eine Seite der Terrasse in m?"
@@ -5265,6 +5313,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine quadratische Terrasse ist mit 64 quadratischen Platten mit 40 cm Seitenlänge belegt. Wie lang ist eine Seite der Terrasse in m?"
@@ -5281,6 +5330,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben wächst in 2 Jahren bei gleichem Zinssatz (mit Zinseszins) von 2 000 € auf 2 121,80 €. Wie hoch ist der Zinssatz in Prozent?"
@@ -5296,6 +5346,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben wächst in 2 Jahren bei gleichem Zinssatz (mit Zinseszins) von 20 000 € auf 22 050 €. Wie hoch ist der Zinssatz in Prozent?"
@@ -5311,6 +5362,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben wächst in 2 Jahren bei gleichem Zinssatz (mit Zinseszins) von 20 000 € auf 23 328 €. Wie hoch ist der Zinssatz in Prozent?"
@@ -5326,6 +5378,7 @@
    "t": "sachaufgabe",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Guthaben wächst in 2 Jahren bei gleichem Zinssatz (mit Zinseszins) von 10 000 € auf 12 100 €. Wie hoch ist der Zinssatz in Prozent?"

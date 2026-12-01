@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Der Pool hat 3,6 m Durchmesser. Um den oberen Rand soll einmal ganz herum ein Schaumstoffschutz gelegt werden. Wie viele Meter braucht man? Runde auf eine Nachkommastelle."
@@ -46,6 +47,7 @@
   },
   {
    "k": "b",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Der Pool ist ein Zylinder mit 1,8 m Radius. Das Wasser steht 1,1 m hoch. Wie viele m³ Wasser sind im Pool? Runde auf eine Nachkommastelle."
@@ -65,6 +67,7 @@
   },
   {
    "k": "c",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Mit einem Gartenschlauch dauert das Füllen 14 Stunden. Der Nachbar leiht zwei weitere, gleich starke Schläuche aus. Wie viele Minuten dauert das Füllen mit allen drei Schläuchen?"
@@ -83,6 +86,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Die Wasserfläche ist ein Kreis mit 1,8 m Radius. Ein dreieckiges Sonnensegel hat eine 4 m lange Grundseite und ist 2,4 m hoch. Selbst wenn die gesamte Segelfläche Schatten auf das Wasser wirft: Ist das Segel groß genug, um mindestens die Hälfte der Wasserfläche zu beschatten?"

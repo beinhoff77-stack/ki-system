@@ -1655,6 +1655,7 @@
    "t": "einheitskreis",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Vorzeichen hat sin 185°?"
@@ -1674,6 +1675,7 @@
    "t": "einheitskreis",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Im Bild siehst du den Punkt P zum Winkel 290° am Einheitskreis. Welcher Wert passt zu cos 290°?",
@@ -1761,6 +1763,7 @@
    "t": "einheitskreis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Vorzeichen hat sin 205°?"
@@ -1796,6 +1799,7 @@
    "t": "einheitskreis",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Im Bild siehst du den Punkt P zum Winkel 150° am Einheitskreis. Welcher Wert passt zu cos 150°?",
@@ -1883,6 +1887,7 @@
    "t": "einheitskreis",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Im Bild siehst du den Punkt P zum Winkel 190° am Einheitskreis. Welcher Wert passt zu sin 190°?",
@@ -1970,6 +1975,7 @@
    "t": "einheitskreis",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Im Bild siehst du den Punkt P zum Winkel 250° am Einheitskreis. Welcher Wert passt zu sin 250°?",
@@ -2057,6 +2063,7 @@
    "t": "einheitskreis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Vorzeichen hat sin 305°?"
@@ -2076,6 +2083,7 @@
    "t": "einheitskreis",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Im Bild siehst du den Punkt P zum Winkel 170° am Einheitskreis. Welcher Wert passt zu cos 170°?",
@@ -2163,6 +2171,7 @@
    "t": "einheitskreis",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Im Bild siehst du den Punkt P zum Winkel 190° am Einheitskreis. Welcher Wert passt zu cos 190°?",
@@ -3265,6 +3274,7 @@
    "t": "flaeche",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 10 cm, b = 12 cm und γ = 49°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3282,6 +3292,7 @@
    "t": "flaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 8 cm, b = 15 cm und γ = 66°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3299,6 +3310,7 @@
    "t": "flaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 4 cm, b = 7 cm und γ = 106°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3316,6 +3328,7 @@
    "t": "flaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 3 cm, b = 13 cm und γ = 59°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3333,6 +3346,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 12 cm, b = 10 cm und γ = 44°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3350,6 +3364,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 14 cm, b = 13 cm und γ = 133°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3367,6 +3382,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 5 cm, b = 4 cm und γ = 57°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3384,6 +3400,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 3 cm, b = 3 cm und γ = 131°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3401,6 +3418,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 12 cm, b = 11 cm und γ = 120°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -3418,6 +3436,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat a = 3 cm, b = 6 cm und γ = 58°. Berechne den Flächeninhalt (auf eine Nachkommastelle)."
@@ -4041,6 +4060,7 @@
    "t": "sinussatz_seite",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 45°, β = 89° und a = 11 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4058,6 +4078,7 @@
    "t": "sinussatz_seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 83°, β = 58° und a = 14 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4075,6 +4096,7 @@
    "t": "sinussatz_seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 92°, β = 42° und a = 10 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4092,6 +4114,7 @@
    "t": "sinussatz_seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 71°, β = 28° und a = 7 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4109,6 +4132,7 @@
    "t": "sinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 22°, β = 30° und a = 7 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4126,6 +4150,7 @@
    "t": "sinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 51°, β = 72° und a = 4 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4143,6 +4168,7 @@
    "t": "sinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 95°, β = 21° und a = 6 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4160,6 +4186,7 @@
    "t": "sinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 36°, β = 65° und a = 15 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4177,6 +4204,7 @@
    "t": "sinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 63°, β = 79° und a = 7 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4194,6 +4222,7 @@
    "t": "sinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist α = 55°, β = 71° und a = 11 cm. Berechne c (auf eine Nachkommastelle)."
@@ -4854,6 +4883,7 @@
    "t": "sinussatz_winkel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 6 cm, b = 3 cm und α = 65°. Berechne β (auf eine Nachkommastelle)."
@@ -4871,6 +4901,7 @@
    "t": "sinussatz_winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 13 cm, b = 6 cm und α = 55°. Berechne β (auf eine Nachkommastelle)."
@@ -4888,6 +4919,7 @@
    "t": "sinussatz_winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 8 cm, b = 6 cm und α = 70°. Berechne β (auf eine Nachkommastelle)."
@@ -4905,6 +4937,7 @@
    "t": "sinussatz_winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 13 cm, b = 4 cm und α = 54°. Berechne β (auf eine Nachkommastelle)."
@@ -4922,6 +4955,7 @@
    "t": "sinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 10 cm, b = 7 cm und α = 38°. Berechne β (auf eine Nachkommastelle)."
@@ -4939,6 +4973,7 @@
    "t": "sinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 6 cm, b = 3 cm und α = 55°. Berechne β (auf eine Nachkommastelle)."
@@ -4956,6 +4991,7 @@
    "t": "sinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 9 cm, b = 5 cm und α = 45°. Berechne β (auf eine Nachkommastelle)."
@@ -4973,6 +5009,7 @@
    "t": "sinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 7 cm, b = 6 cm und α = 66°. Berechne β (auf eine Nachkommastelle)."
@@ -4990,6 +5027,7 @@
    "t": "sinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 8 cm, b = 5 cm und α = 50°. Berechne β (auf eine Nachkommastelle)."
@@ -5007,6 +5045,7 @@
    "t": "sinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 8 cm, b = 7 cm und α = 44°. Berechne β (auf eine Nachkommastelle)."
@@ -5666,6 +5705,7 @@
    "t": "kosinussatz_seite",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 5 cm, b = 16 cm und γ = 120°. Berechne c."
@@ -5682,6 +5722,7 @@
    "t": "kosinussatz_seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 12 cm, b = 20 cm und γ = 120°. Berechne c."
@@ -5698,6 +5739,7 @@
    "t": "kosinussatz_seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 9 cm, b = 12 cm und γ = 72°. Berechne c (auf eine Nachkommastelle)."
@@ -5715,6 +5757,7 @@
    "t": "kosinussatz_seite",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 24 cm, b = 11 cm und γ = 120°. Berechne c."
@@ -5731,6 +5774,7 @@
    "t": "kosinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 11 cm, b = 13 cm und γ = 120°. Berechne c (auf eine Nachkommastelle)."
@@ -5748,6 +5792,7 @@
    "t": "kosinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 3 cm, b = 8 cm und γ = 60°. Berechne c."
@@ -5764,6 +5809,7 @@
    "t": "kosinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 7 cm, b = 8 cm und γ = 120°. Berechne c."
@@ -5780,6 +5826,7 @@
    "t": "kosinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 15 cm, b = 11 cm und γ = 65°. Berechne c (auf eine Nachkommastelle)."
@@ -5797,6 +5844,7 @@
    "t": "kosinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 15 cm, b = 13 cm und γ = 112°. Berechne c (auf eine Nachkommastelle)."
@@ -5814,6 +5862,7 @@
    "t": "kosinussatz_seite",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 12 cm, b = 12 cm und γ = 71°. Berechne c (auf eine Nachkommastelle)."
@@ -6462,6 +6511,7 @@
    "t": "kosinussatz_winkel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 4 cm, b = 8 cm, c = 7 cm. Berechne γ (auf eine Nachkommastelle)."
@@ -6479,6 +6529,7 @@
    "t": "kosinussatz_winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 13 cm, b = 9 cm, c = 11 cm. Berechne γ (auf eine Nachkommastelle)."
@@ -6496,6 +6547,7 @@
    "t": "kosinussatz_winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 24 cm, b = 11 cm, c = 31 cm. Berechne γ."
@@ -6512,6 +6564,7 @@
    "t": "kosinussatz_winkel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 14 cm, b = 7 cm, c = 20 cm. Berechne γ (auf eine Nachkommastelle)."
@@ -6529,6 +6582,7 @@
    "t": "kosinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 15 cm, b = 24 cm, c = 21 cm. Berechne γ."
@@ -6545,6 +6599,7 @@
    "t": "kosinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 15 cm, b = 7 cm, c = 13 cm. Berechne γ."
@@ -6561,6 +6616,7 @@
    "t": "kosinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 4 cm, b = 15 cm, c = 16 cm. Berechne γ (auf eine Nachkommastelle)."
@@ -6578,6 +6634,7 @@
    "t": "kosinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 11 cm, b = 3 cm, c = 13 cm. Berechne γ (auf eine Nachkommastelle)."
@@ -6595,6 +6652,7 @@
    "t": "kosinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 3 cm, b = 11 cm, c = 10 cm. Berechne γ (auf eine Nachkommastelle)."
@@ -6612,6 +6670,7 @@
    "t": "kosinussatz_winkel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten a = 14 cm, b = 15 cm, c = 9 cm. Berechne γ (auf eine Nachkommastelle)."
@@ -7296,6 +7355,7 @@
    "t": "satz_waehlen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Im Dreieck ABC ist b = 8 cm, c = 11 cm und β = 75°. Womit berechnest du den Winkel γ?"
@@ -7316,6 +7376,7 @@
    "t": "satz_waehlen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 15 cm, γ = 90° und b = 10 cm. Womit berechnest du die Seite c?"
@@ -7336,6 +7397,7 @@
    "t": "satz_waehlen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 5 cm, α = 31° und β = 21°. Womit berechnest du die Seite b?"
@@ -7356,6 +7418,7 @@
    "t": "satz_waehlen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Im Dreieck ABC ist b = 12 cm, c = 13 cm und β = 53°. Womit berechnest du den Winkel γ?"
@@ -7376,6 +7439,7 @@
    "t": "satz_waehlen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 4 cm, α = 72° und β = 36°. Womit berechnest du die Seite b?"
@@ -7416,6 +7480,7 @@
    "t": "satz_waehlen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 6 cm, c = 12 cm und β = 42°. Womit berechnest du die Seite b?"
@@ -7436,6 +7501,7 @@
    "t": "satz_waehlen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Im Dreieck ABC ist a = 12 cm, b = 15 cm und α = 44°. Womit berechnest du den Winkel β?"
@@ -7476,6 +7542,7 @@
    "t": "satz_waehlen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Im Dreieck ABC ist b = 4 cm, c = 13 cm und β = 32°. Womit berechnest du den Winkel γ?"
@@ -8837,6 +8904,7 @@
    "t": "anwendung",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Vermessung über einen Fluss: Standlinie AB = 250 m, gepeilt werden α = 60° bei A und β = 45° bei B zum Punkt C. Wie weit ist C von A entfernt? Runde auf eine Nachkommastelle.",
@@ -8906,6 +8974,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Tunnel soll von A nach B durch einen Berg führen. Von einem Punkt C aus misst man CA = 500 m, CB = 750 m und den Winkel ACB = 85°. Wie lang wird der Tunnel? Runde auf ganze Meter.",
@@ -8971,6 +9040,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Vermessung über einen Fluss: Standlinie AB = 240 m, gepeilt werden α = 45° bei A und β = 40° bei B zum Punkt C. Wie weit ist C von A entfernt? Runde auf eine Nachkommastelle.",
@@ -9040,6 +9110,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Tunnel soll von A nach B durch einen Berg führen. Von einem Punkt C aus misst man CA = 900 m, CB = 450 m und den Winkel ACB = 110°. Wie lang wird der Tunnel? Runde auf ganze Meter.",
@@ -9105,6 +9176,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Vermessung über einen Fluss: Standlinie AB = 180 m, gepeilt werden α = 60° bei A und β = 55° bei B zum Punkt C. Wie weit ist C von A entfernt? Runde auf eine Nachkommastelle.",
@@ -9174,6 +9246,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Tunnel soll von A nach B durch einen Berg führen. Von einem Punkt C aus misst man CA = 300 m, CB = 900 m und den Winkel ACB = 55°. Wie lang wird der Tunnel? Runde auf ganze Meter.",
@@ -9239,6 +9312,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Vermessung über einen Fluss: Standlinie AB = 180 m, gepeilt werden α = 60° bei A und β = 80° bei B zum Punkt C. Wie weit ist C von A entfernt? Runde auf eine Nachkommastelle.",
@@ -9308,6 +9382,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Tunnel soll von A nach B durch einen Berg führen. Von einem Punkt C aus misst man CA = 600 m, CB = 800 m und den Winkel ACB = 65°. Wie lang wird der Tunnel? Runde auf ganze Meter.",
@@ -9373,6 +9448,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Vermessung über einen Fluss: Standlinie AB = 240 m, gepeilt werden α = 50° bei A und β = 55° bei B zum Punkt C. Wie weit ist C von A entfernt? Runde auf eine Nachkommastelle.",
@@ -9442,6 +9518,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Tunnel soll von A nach B durch einen Berg führen. Von einem Punkt C aus misst man CA = 600 m, CB = 400 m und den Winkel ACB = 60°. Wie lang wird der Tunnel? Runde auf ganze Meter.",
@@ -9709,6 +9786,7 @@
    "t": "additionstheoreme",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,28, cos α = 0,96, sin β = 0,6 und cos β = 0,8. Berechne sin(α + β)."
@@ -9724,6 +9802,7 @@
    "t": "additionstheoreme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,8, cos α = 0,6, sin β = 0,6 und cos β = 0,8. Berechne sin(α + β)."
@@ -9739,6 +9818,7 @@
    "t": "additionstheoreme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,28, cos α = 0,96, sin β = 0,96 und cos β = 0,28. Berechne cos(α + β)."
@@ -9754,6 +9834,7 @@
    "t": "additionstheoreme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,96, cos α = 0,28, sin β = 0,6 und cos β = 0,8. Berechne sin(α + β)."
@@ -9769,6 +9850,7 @@
    "t": "additionstheoreme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,6, cos α = 0,8, sin β = 0,28 und cos β = 0,96. Berechne cos(α + β)."
@@ -9784,6 +9866,7 @@
    "t": "additionstheoreme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,8, cos α = 0,6, sin β = 0,96 und cos β = 0,28. Berechne cos(α + β)."
@@ -9799,6 +9882,7 @@
    "t": "additionstheoreme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,28, cos α = 0,96, sin β = 0,8 und cos β = 0,6. Berechne sin(α + β)."
@@ -9814,6 +9898,7 @@
    "t": "additionstheoreme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,96, cos α = 0,28, sin β = 0,28 und cos β = 0,96. Berechne sin(α + β)."
@@ -9829,6 +9914,7 @@
    "t": "additionstheoreme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,6, cos α = 0,8, sin β = 0,6 und cos β = 0,8. Berechne cos(α + β)."
@@ -9844,6 +9930,7 @@
    "t": "additionstheoreme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt sin α = 0,28, cos α = 0,96, sin β = 0,28 und cos β = 0,96. Berechne sin(α + β)."

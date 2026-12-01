@@ -3194,6 +3194,7 @@
    "t": "scheitel_neben",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. Der Winkel rechts oberhalb ist 96° groß. Wie groß ist der Winkel links unterhalb?",
@@ -3259,6 +3260,7 @@
    "t": "scheitel_neben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Drei Geraden schneiden sich in einem Punkt. Drei der sechs Winkel liegen nebeneinander an einer Geraden: 70°, 29° und ein dritter. Wie groß ist der dritte?"
@@ -3291,6 +3293,7 @@
    "t": "scheitel_neben",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. Der Winkel rechts oberhalb ist 151° groß. Wie groß ist der Winkel links oberhalb?",
@@ -3453,6 +3456,7 @@
    "t": "scheitel_neben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Zwei Geraden schneiden sich. Der Winkel rechts oberhalb ist 30° groß. Wie groß ist der Winkel links unterhalb?",
@@ -3518,6 +3522,7 @@
    "t": "scheitel_neben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Drei Geraden schneiden sich in einem Punkt. Drei der sechs Winkel liegen nebeneinander an einer Geraden: 75°, 41° und ein dritter. Wie groß ist der dritte?"
@@ -3615,6 +3620,7 @@
    "t": "scheitel_neben",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Drei Geraden schneiden sich in einem Punkt. Drei der sechs Winkel liegen nebeneinander an einer Geraden: 72°, 42° und ein dritter. Wie groß ist der dritte?"
@@ -5909,6 +5915,7 @@
    "t": "stufen_wechsel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "g ∥ h. Wie heißen der Winkel bei S links unterhalb und der Winkel bei T links unterhalb?",
@@ -6029,6 +6036,7 @@
    "t": "stufen_wechsel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "g ∥ h. Bei S ist der Winkel links oberhalb 150° groß. Wie groß ist der Winkel bei T rechts oberhalb?",
@@ -6145,6 +6153,7 @@
    "t": "stufen_wechsel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "g ∥ h. Bei S ist der Winkel links unterhalb 127° groß. Wie groß ist der Winkel bei T rechts unterhalb?",
@@ -6261,6 +6270,7 @@
    "t": "stufen_wechsel",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "g ∥ h. Wie heißen der Winkel bei S rechts oberhalb und der Winkel bei T links oberhalb?",
@@ -6381,6 +6391,7 @@
    "t": "stufen_wechsel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "g ∥ h. Bei S ist der Winkel links unterhalb 66° groß. Wie groß ist der Winkel bei T rechts unterhalb?",
@@ -6497,6 +6508,7 @@
    "t": "stufen_wechsel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "g ∥ h. Bei S ist der Winkel links oberhalb 60° groß. Wie groß ist der Winkel bei T rechts oberhalb?",
@@ -6613,6 +6625,7 @@
    "t": "stufen_wechsel",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "g ∥ h. Wie heißen der Winkel bei S rechts unterhalb und der Winkel bei T links unterhalb?",
@@ -6733,6 +6746,7 @@
    "t": "stufen_wechsel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "g ∥ h. Bei S ist der Winkel links unterhalb 54° groß. Wie groß ist der Winkel bei T rechts unterhalb?",
@@ -6849,6 +6863,7 @@
    "t": "stufen_wechsel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "g ∥ h. Bei S ist der Winkel links unterhalb 147° groß. Wie groß ist der Winkel bei T links oberhalb?",
@@ -6965,6 +6980,7 @@
    "t": "stufen_wechsel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "g ∥ h. Bei S ist der Winkel links unterhalb 109° groß. Wie groß ist der Winkel bei T links oberhalb?",
@@ -8168,6 +8184,7 @@
    "t": "parallel_pruefen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "k schneidet g in S und h in T. Bei S ist der Winkel rechts oberhalb 50°, bei T der Winkel rechts unterhalb 130°. Sind g und h parallel?",
@@ -8287,6 +8304,7 @@
    "t": "parallel_pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "k schneidet g unter 134° und h unter 143° (beide Winkel rechts oberhalb). Um wie viel Grad muss man h drehen, damit h ∥ g wird?"
@@ -8303,6 +8321,7 @@
    "t": "parallel_pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "k schneidet g in S und h in T. Bei S ist der Winkel links unterhalb 38°, bei T der Winkel rechts oberhalb 30°. Sind g und h parallel?",
@@ -8422,6 +8441,7 @@
    "t": "parallel_pruefen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "k schneidet g in S und h in T. Bei S ist der Winkel links unterhalb 80°, bei T der Winkel rechts oberhalb 72°. Sind g und h parallel?",
@@ -8541,6 +8561,7 @@
    "t": "parallel_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "k schneidet g in S und h in T. Bei S ist der Winkel rechts oberhalb 108°, bei T der Winkel rechts unterhalb 72°. Sind g und h parallel?",
@@ -8660,6 +8681,7 @@
    "t": "parallel_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "k schneidet g unter 52° und h unter 60° (beide Winkel rechts oberhalb). Um wie viel Grad muss man h drehen, damit h ∥ g wird?"
@@ -8676,6 +8698,7 @@
    "t": "parallel_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "k schneidet g in S und h in T. Bei S ist der Winkel links unterhalb 66°, bei T der Winkel rechts oberhalb 66°. Sind g und h parallel?",
@@ -8795,6 +8818,7 @@
    "t": "parallel_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "k schneidet g unter 132° und h unter 138° (beide Winkel rechts oberhalb). Um wie viel Grad muss man h drehen, damit h ∥ g wird?"
@@ -8811,6 +8835,7 @@
    "t": "parallel_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "k schneidet g in S und h in T. Bei S ist der Winkel rechts oberhalb 116°, bei T der Winkel rechts unterhalb 74°. Sind g und h parallel?",
@@ -8930,6 +8955,7 @@
    "t": "parallel_pruefen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "k schneidet g unter 95° und h unter 99° (beide Winkel rechts oberhalb). Um wie viel Grad muss man h drehen, damit h ∥ g wird?"
@@ -9904,6 +9930,7 @@
    "t": "innenwinkelsumme",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einem Dreieck ist γ = 108°, und α und β sind gleich groß. Wie groß ist α?"
@@ -9920,6 +9947,7 @@
    "t": "innenwinkelsumme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat einen rechten Winkel und einen Winkel von 75°. Wie groß ist der dritte Winkel?",
@@ -9992,6 +10020,7 @@
    "t": "innenwinkelsumme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gibt es ein Dreieck mit den Winkeln α = 100° und β = 85°?"
@@ -10088,6 +10117,7 @@
    "t": "innenwinkelsumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einem Dreieck ist γ = 82°, und α und β sind gleich groß. Wie groß ist α?"
@@ -10104,6 +10134,7 @@
    "t": "innenwinkelsumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat einen rechten Winkel und einen Winkel von 20°. Wie groß ist der dritte Winkel?",
@@ -10176,6 +10207,7 @@
    "t": "innenwinkelsumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In einem Dreieck ist γ = 62°, und α und β sind gleich groß. Wie groß ist α?"
@@ -10192,6 +10224,7 @@
    "t": "innenwinkelsumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat einen rechten Winkel und einen Winkel von 16°. Wie groß ist der dritte Winkel?",
@@ -10264,6 +10297,7 @@
    "t": "innenwinkelsumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gibt es ein Dreieck mit den Winkeln α = 99° und β = 54°?"
@@ -10284,6 +10318,7 @@
    "t": "innenwinkelsumme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gibt es ein Dreieck mit den Winkeln α = 83° und β = 97°?"
@@ -11449,6 +11484,7 @@
    "t": "aussenwinkel",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei A ist 156°, und β = 113°. Wie groß ist γ?",
@@ -11531,6 +11567,7 @@
    "t": "aussenwinkel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei C ist 148°, und α = 60°. Wie groß ist β?",
@@ -11613,6 +11650,7 @@
    "t": "aussenwinkel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei B ist 134°, und α = 109°. Wie groß ist γ?",
@@ -11695,6 +11733,7 @@
    "t": "aussenwinkel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei A ist 149°, und β = 70°. Wie groß ist γ?",
@@ -11777,6 +11816,7 @@
    "t": "aussenwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei B ist 151°, und α = 108°. Wie groß ist γ?",
@@ -11859,6 +11899,7 @@
    "t": "aussenwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei C ist 86°, und α = 44°. Wie groß ist β?",
@@ -11941,6 +11982,7 @@
    "t": "aussenwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei C ist 105°, und α = 42°. Wie groß ist β?",
@@ -12023,6 +12065,7 @@
    "t": "aussenwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei A ist 72°, und β = 47°. Wie groß ist γ?",
@@ -12105,6 +12148,7 @@
    "t": "aussenwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei B ist 148°, und α = 32°. Wie groß ist γ?",
@@ -12187,6 +12231,7 @@
    "t": "aussenwinkel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Der Außenwinkel bei A ist 95°, und β = 21°. Wie groß ist γ?",
@@ -13847,6 +13892,7 @@
    "t": "vieleck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Fünfeck hat die Winkel 120°, 87°, 135°, 104° und einen fünften Winkel. Wie groß ist er?",
@@ -13949,6 +13995,7 @@
    "t": "vieleck",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist jeder Innenwinkel eines regelmäßigen 15-Ecks?",
@@ -14259,6 +14306,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Fünfeck hat die Winkel 128°, 88°, 87°, 114° und einen fünften Winkel. Wie groß ist er?",
@@ -14361,6 +14409,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Sechseck hat die Winkel 117°, 106°, 125°, 117°, 131° und einen sechsten Winkel. Wie groß ist er?",
@@ -14478,6 +14527,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist jeder Innenwinkel eines regelmäßigen 20-Ecks?",
@@ -14691,6 +14741,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Sechseck hat die Winkel 138°, 133°, 104°, 121°, 110° und einen sechsten Winkel. Wie groß ist er?",
@@ -14808,6 +14859,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie groß ist jeder Innenwinkel eines regelmäßigen 5-Ecks?",
@@ -14886,6 +14938,7 @@
    "t": "vieleck",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Fünfeck hat die Winkel 126°, 87°, 106°, 107° und einen fünften Winkel. Wie groß ist er?",
@@ -16793,6 +16846,7 @@
    "t": "figuren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Trapez ABCD ist AB ∥ CD, ∢DAB = 79° und ∢ABC = 50°. Wie groß ist der Winkel bei D?",
@@ -16874,6 +16928,7 @@
    "t": "figuren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In der Raute ABCD ist ∢DAB = 130°. Wie groß ist ∢CAB zwischen der Diagonalen [AC] und der Seite [AB]?",
@@ -17136,6 +17191,7 @@
    "t": "figuren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Trapez ABCD ist AB ∥ CD, ∢DAB = 61° und ∢ABC = 63°. Wie groß ist der Winkel bei D?",
@@ -17217,6 +17273,7 @@
    "t": "figuren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In der Raute ABCD ist ∢DAB = 116°. Wie groß ist ∢CAB zwischen der Diagonalen [AC] und der Seite [AB]?",
@@ -17373,6 +17430,7 @@
    "t": "figuren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In der Raute ABCD ist ∢DAB = 104°. Wie groß ist ∢CAB zwischen der Diagonalen [AC] und der Seite [AB]?",
@@ -17560,6 +17618,7 @@
    "t": "figuren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Im Trapez ABCD ist AB ∥ CD, ∢DAB = 73° und ∢ABC = 57°. Wie groß ist der Winkel bei D?",
@@ -18959,6 +19018,7 @@
    "t": "parkett",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein regelmäßiges Achteck hat Innenwinkel von 135°. Kann man mit lauter solchen Vielecken die Ebene lückenlos auslegen?"
@@ -18979,6 +19039,7 @@
    "t": "parkett",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein regelmäßiges Fünfeck hat Innenwinkel von 108°. Kann man mit lauter solchen Vielecken die Ebene lückenlos auslegen?"
@@ -19015,6 +19076,7 @@
    "t": "parkett",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein regelmäßiges Sechseck hat Innenwinkel von 120°. Kann man mit lauter solchen Vielecken die Ebene lückenlos auslegen?"
@@ -19035,6 +19097,7 @@
    "t": "parkett",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein gleichseitiges Dreieck hat Innenwinkel von 60°. Kann man mit lauter solchen Vielecken die Ebene lückenlos auslegen?"
@@ -19071,6 +19134,7 @@
    "t": "parkett",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein regelmäßiges Neuneck hat Innenwinkel von 140°. Kann man mit lauter solchen Vielecken die Ebene lückenlos auslegen?"

@@ -1240,6 +1240,7 @@
    "t": "ergaenzen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe x² − 2x + 1 als Quadrat einer Klammer.",
@@ -1261,6 +1262,7 @@
    "t": "ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze so, dass ein Binom entsteht.",
@@ -1284,6 +1286,7 @@
    "t": "ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe x² − 6x + 9 als Quadrat einer Klammer.",
@@ -1305,6 +1308,7 @@
    "t": "ergaenzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze so, dass ein Binom entsteht.",
@@ -1328,6 +1332,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe x² − 12x + 36 als Quadrat einer Klammer.",
@@ -1349,6 +1354,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe x² + 4x + 4 als Quadrat einer Klammer.",
@@ -1370,6 +1376,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe x² − 14x + 49 als Quadrat einer Klammer.",
@@ -1391,6 +1398,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe x² − 10x + 25 als Quadrat einer Klammer.",
@@ -1412,6 +1420,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze so, dass ein Binom entsteht.",
@@ -1435,6 +1444,7 @@
    "t": "ergaenzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe x² + 6x + 9 als Quadrat einer Klammer.",
@@ -2142,6 +2152,7 @@
    "t": "scheitelform",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² + 14x + 42 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2165,6 +2176,7 @@
    "t": "scheitelform",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² + 8x + 19 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2188,6 +2200,7 @@
    "t": "scheitelform",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² − 10x + 26 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2211,6 +2224,7 @@
    "t": "scheitelform",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² + 8x + 28 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2234,6 +2248,7 @@
    "t": "scheitelform",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² − 10x + 18 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2257,6 +2272,7 @@
    "t": "scheitelform",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² + 12x + 26 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2280,6 +2296,7 @@
    "t": "scheitelform",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² − 14x + 38 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2303,6 +2320,7 @@
    "t": "scheitelform",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² − 4x − 6 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2326,6 +2344,7 @@
    "t": "scheitelform",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² − 14x + 58 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -2349,6 +2368,7 @@
    "t": "scheitelform",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bringe T(x) = x² + 6x + 4 mit quadratischer Ergänzung in die Form (x + □)² + □.",
@@ -3011,6 +3031,7 @@
    "t": "extremwert",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −2(x + 7)² − 12.",
@@ -3034,6 +3055,7 @@
    "t": "extremwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Hat T(x) = −(x + 7)² + 15 ein Minimum oder ein Maximum?"
@@ -3054,6 +3076,7 @@
    "t": "extremwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = 3(x + 5)².",
@@ -3077,6 +3100,7 @@
    "t": "extremwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = (x − 2)² + 2.",
@@ -3100,6 +3124,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Hat T(x) = 3(x + 8)² + 6 ein Minimum oder ein Maximum?"
@@ -3120,6 +3145,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = 0,5(x − 6)² − 5.",
@@ -3143,6 +3169,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −2(x − 5)² − 1.",
@@ -3166,6 +3193,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Hat T(x) = (x + 7)² − 7 ein Minimum oder ein Maximum?"
@@ -3185,6 +3213,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Hat T(x) = −(x − 5)² + 2 ein Minimum oder ein Maximum?"
@@ -3205,6 +3234,7 @@
    "t": "extremwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Hat T(x) = −2(x − 5)² − 10 ein Minimum oder ein Maximum?"
@@ -3924,6 +3954,7 @@
    "t": "mit_faktor",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = 2x² + 12x + 7.",
@@ -3947,6 +3978,7 @@
    "t": "mit_faktor",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −3x² − 12x − 21.",
@@ -3970,6 +4002,7 @@
    "t": "mit_faktor",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −4x² − 16x − 15.",
@@ -3993,6 +4026,7 @@
    "t": "mit_faktor",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −4x² − 32x − 61.",
@@ -4016,6 +4050,7 @@
    "t": "mit_faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = 4x² − 40x + 88.",
@@ -4039,6 +4074,7 @@
    "t": "mit_faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −2x² − 12x − 28.",
@@ -4062,6 +4098,7 @@
    "t": "mit_faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −3x² − 12x − 24.",
@@ -4085,6 +4122,7 @@
    "t": "mit_faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −3x² + 30x − 64.",
@@ -4108,6 +4146,7 @@
    "t": "mit_faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −3x² − 12x − 18.",
@@ -4131,6 +4170,7 @@
    "t": "mit_faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme Stelle und Wert des Extremums von T(x) = −5x² − 10x − 11.",
@@ -4718,6 +4758,7 @@
    "t": "optimierung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus 48 m Zaun soll ein rechteckiges Gehege mit möglichst großer Fläche entstehen. Wie groß ist diese Fläche höchstens?"
@@ -4749,6 +4790,7 @@
    "t": "optimierung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus 44 m Zaun soll ein rechteckiges Gehege mit möglichst großer Fläche entstehen. Wie groß ist diese Fläche höchstens?"
@@ -4795,6 +4837,7 @@
    "t": "optimierung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus 60 m Zaun soll ein rechteckiges Gehege mit möglichst großer Fläche entstehen. Wie groß ist diese Fläche höchstens?"

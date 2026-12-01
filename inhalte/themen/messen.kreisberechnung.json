@@ -942,6 +942,7 @@
    "t": "umfang",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein runder Esstisch hat den Radius 70,5 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle."
@@ -959,6 +960,7 @@
    "t": "umfang",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrradrad hat den Radius 30,3 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle."
@@ -976,6 +978,7 @@
    "t": "umfang",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Wanduhr hat den Radius 13 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle."
@@ -993,6 +996,7 @@
    "t": "umfang",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 8 cm. Berechne den Umfang. Runde auf eine Nachkommastelle."
@@ -1027,6 +1031,7 @@
    "t": "umfang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 19,4 cm. Berechne den Umfang. Runde auf eine Nachkommastelle."
@@ -1044,6 +1049,7 @@
    "t": "umfang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 8,2 cm. Berechne den Umfang. Runde auf eine Nachkommastelle."
@@ -1061,6 +1067,7 @@
    "t": "umfang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 22,6 cm. Berechne den Umfang. Runde auf eine Nachkommastelle."
@@ -1078,6 +1085,7 @@
    "t": "umfang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 58 cm. Berechne den Umfang. Runde auf eine Nachkommastelle."
@@ -1095,6 +1103,7 @@
    "t": "umfang",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Pizza hat den Radius 15 cm. Wie lang ist der Umfang? Runde auf eine Nachkommastelle."
@@ -1516,6 +1525,7 @@
    "t": "flaeche",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Kreises mit r = 12,7 cm. Runde auf eine Nachkommastelle."
@@ -1567,6 +1577,7 @@
    "t": "flaeche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Kreises mit r = 8,4 cm. Runde auf eine Nachkommastelle."
@@ -1618,6 +1629,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 4 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle."
@@ -1635,6 +1647,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Kreises mit r = 6 cm. Runde auf eine Nachkommastelle."
@@ -1652,6 +1665,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 6,8 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle."
@@ -1669,6 +1683,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Flächeninhalt eines Kreises mit r = 5,6 cm. Runde auf eine Nachkommastelle."
@@ -1686,6 +1701,7 @@
    "t": "flaeche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 6,6 cm. Berechne den Flächeninhalt. Runde auf eine Nachkommastelle."
@@ -2261,6 +2277,7 @@
    "t": "exakt",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Umfang 66π cm. Wie groß ist sein Radius?"
@@ -2277,6 +2294,7 @@
    "t": "exakt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 24 cm. Gib den Flächeninhalt exakt an: A = □ · π cm². Welche Zahl gehört in das Kästchen?"
@@ -2292,6 +2310,7 @@
    "t": "exakt",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Umfang 18π cm. Wie groß ist sein Radius?"
@@ -2308,6 +2327,7 @@
    "t": "exakt",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Umfang 16π cm. Wie groß ist sein Radius?"
@@ -2345,6 +2365,7 @@
    "t": "exakt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Umfang 56π cm. Wie groß ist sein Radius?"
@@ -2361,6 +2382,7 @@
    "t": "exakt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Umfang 26π cm. Wie groß ist sein Radius?"
@@ -2377,6 +2399,7 @@
    "t": "exakt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 8 cm. Gib den Flächeninhalt exakt an: A = □ · π cm². Welche Zahl gehört in das Kästchen?"
@@ -2392,6 +2415,7 @@
    "t": "exakt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Umfang 8π cm. Wie groß ist sein Radius?"
@@ -2408,6 +2432,7 @@
    "t": "exakt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Durchmesser 5 cm. Gib den Flächeninhalt exakt an: A = □ · π cm². Welche Zahl gehört in das Kästchen?"
@@ -2423,6 +2448,7 @@
    "t": "exakt",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Kreis hat den Umfang 28π cm. Wie groß ist sein Radius?"
@@ -3061,6 +3087,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Kreis hat r = 10 cm. Jemand rechnet A = 2 · π · 10. Was ist der Fehler?"
@@ -3081,6 +3108,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Kreis hat r = 8 cm. Jemand rechnet A = π · 16². Was ist der Fehler?"
@@ -3101,6 +3129,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Kreis hat r = 3 cm. Jemand rechnet u = π · 3. Was ist der Fehler?"
@@ -3121,6 +3150,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Durchmesser wird verdoppelt. Mit welchem Faktor ändert sich der Flächeninhalt?"
@@ -3151,6 +3181,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Kreis hat r = 6 cm. Jemand rechnet A = 2 · π · 6. Was ist der Fehler?"
@@ -3171,6 +3202,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Kreis hat r = 11 cm. Jemand rechnet u = π · 11. Was ist der Fehler?"
@@ -3191,6 +3223,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Kreis hat r = 12 cm. Jemand rechnet A = 2 · π · 12. Was ist der Fehler?"
@@ -3211,6 +3244,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ein Kreis hat r = 5 cm. Jemand rechnet A = π · 10². Was ist der Fehler?"
@@ -3231,6 +3265,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Der Radius wird auf ein Zehntel verkleinert. Mit welchem Faktor ändert sich der Flächeninhalt?"
@@ -3246,6 +3281,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Kreis hat r = 7 cm. Jemand rechnet u = π · 7. Was ist der Fehler?"
@@ -3854,6 +3890,7 @@
    "t": "sektor",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreisausschnitt hat r = 3 cm und α = 150°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle."
@@ -3888,6 +3925,7 @@
    "t": "sektor",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreisausschnitt hat r = 9 cm und α = 30°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle."
@@ -3905,6 +3943,7 @@
    "t": "sektor",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreisausschnitt hat r = 8 cm und α = 72°. Berechne die Bogenlänge. Runde auf eine Nachkommastelle."
@@ -3939,6 +3978,7 @@
    "t": "sektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreisausschnitt hat r = 5 cm und α = 30°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle."
@@ -3956,6 +3996,7 @@
    "t": "sektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreisausschnitt hat r = 13 cm und α = 90°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle."
@@ -3990,6 +4031,7 @@
    "t": "sektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreisausschnitt hat r = 2 cm und α = 300°. Berechne die Bogenlänge. Runde auf eine Nachkommastelle."
@@ -4007,6 +4049,7 @@
    "t": "sektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreisausschnitt hat r = 8 cm und α = 120°. Berechne seinen Flächeninhalt. Runde auf eine Nachkommastelle."
@@ -4024,6 +4067,7 @@
    "t": "sektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kreisausschnitt hat r = 12 cm und α = 36°. Berechne die Bogenlänge. Runde auf eine Nachkommastelle."

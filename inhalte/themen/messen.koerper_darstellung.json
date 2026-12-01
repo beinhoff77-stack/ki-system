@@ -1621,6 +1621,7 @@
    "t": "prisma",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 18 Ecken. Wie viele Ecken hat seine Grundfläche?"
@@ -1636,6 +1637,7 @@
    "t": "prisma",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 6 Flächen. Wie viele Ecken hat seine Grundfläche?"
@@ -1651,6 +1653,7 @@
    "t": "prisma",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 18 Kanten. Wie viele Ecken hat seine Grundfläche?"
@@ -1666,6 +1669,7 @@
    "t": "prisma",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 21 Kanten. Wie viele Ecken hat seine Grundfläche?"
@@ -1696,6 +1700,7 @@
    "t": "prisma",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 5 Flächen. Wie viele Ecken hat seine Grundfläche?"
@@ -1711,6 +1716,7 @@
    "t": "prisma",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 8 Flächen. Wie viele Ecken hat seine Grundfläche?"
@@ -1726,6 +1732,7 @@
    "t": "prisma",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 27 Kanten. Wie viele Ecken hat seine Grundfläche?"
@@ -1741,6 +1748,7 @@
    "t": "prisma",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 10 Flächen. Wie viele Ecken hat seine Grundfläche?"
@@ -1756,6 +1764,7 @@
    "t": "prisma",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 16 Ecken. Wie viele Ecken hat seine Grundfläche?"
@@ -1771,6 +1780,7 @@
    "t": "prisma",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat 15 Kanten. Wie viele Ecken hat seine Grundfläche?"
@@ -3895,6 +3905,7 @@
    "t": "netz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat als Grundfläche ein rechtwinkliges Dreieck mit den Katheten 6 cm und 8 cm und der Hypotenuse 10 cm. Es ist 4 cm hoch. Wie groß ist die Fläche seines Netzes?"
@@ -3911,6 +3922,7 @@
    "t": "netz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat als Grundfläche ein rechtwinkliges Dreieck mit den Katheten 9 cm und 12 cm und der Hypotenuse 15 cm. Es ist 6 cm hoch. Wie groß ist die Fläche seines Netzes?"
@@ -3927,6 +3939,7 @@
    "t": "netz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Prisma hat als Grundfläche ein rechtwinkliges Dreieck mit den Katheten 3 cm und 4 cm und der Hypotenuse 5 cm. Es ist 9 cm hoch. Wie groß ist die Fläche seines Netzes?"
@@ -4779,6 +4792,7 @@
    "t": "zylinder",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Mantelfläche eines 17 cm hohen Zylinders ist 307,7 cm². Welchen Umfang hat der Grundkreis?"
@@ -4795,6 +4809,7 @@
    "t": "zylinder",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Mantelfläche eines 20 cm hohen Zylinders ist 420 cm². Welchen Umfang hat der Grundkreis?"
@@ -4827,6 +4842,7 @@
    "t": "zylinder",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Mantelfläche eines 16 cm hohen Zylinders ist 385,6 cm². Welchen Umfang hat der Grundkreis?"
@@ -4843,6 +4859,7 @@
    "t": "zylinder",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Mantelfläche eines 7 cm hohen Zylinders ist 93,1 cm². Welchen Umfang hat der Grundkreis?"
@@ -4859,6 +4876,7 @@
    "t": "zylinder",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Mantelfläche eines 8 cm hohen Zylinders ist 148 cm². Welchen Umfang hat der Grundkreis?"
@@ -4875,6 +4893,7 @@
    "t": "zylinder",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Mantelfläche eines 17 cm hohen Zylinders ist 280,5 cm². Welchen Umfang hat der Grundkreis?"
@@ -4891,6 +4910,7 @@
    "t": "zylinder",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Mantelfläche eines 21 cm hohen Zylinders ist 413,7 cm². Welchen Umfang hat der Grundkreis?"
@@ -4907,6 +4927,7 @@
    "t": "zylinder",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Die Mantelfläche eines 11 cm hohen Zylinders ist 283,8 cm². Welchen Umfang hat der Grundkreis?"
@@ -6367,6 +6388,7 @@
    "t": "schraegbild",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Das Schrägbild (q = 1/2, ω = 45°) zeigt einen Quader. Wie tief ist der Quader in Wirklichkeit?",
@@ -6499,6 +6521,7 @@
    "t": "schraegbild",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Im Schrägbild (q = 1/2) ist eine nach hinten laufende Kante 14 cm lang. Wie lang ist sie in Wirklichkeit?"
@@ -6515,6 +6538,7 @@
    "t": "schraegbild",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Im Schrägbild (q = 1/2) ist eine nach hinten laufende Kante 10 cm lang. Wie lang ist sie in Wirklichkeit?"
@@ -6547,6 +6571,7 @@
    "t": "schraegbild",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Im Schrägbild (q = 1/2) ist eine nach hinten laufende Kante 8 cm lang. Wie lang ist sie in Wirklichkeit?"
@@ -6563,6 +6588,7 @@
    "t": "schraegbild",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Im Schrägbild (q = 1/2) ist eine nach hinten laufende Kante 7 cm lang. Wie lang ist sie in Wirklichkeit?"
@@ -6579,6 +6605,7 @@
    "t": "schraegbild",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Das Schrägbild (q = 1/2, ω = 45°) zeigt einen Quader. Wie tief ist der Quader in Wirklichkeit?",
@@ -6691,6 +6718,7 @@
    "t": "schraegbild",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Im Schrägbild (q = 1/2) ist eine nach hinten laufende Kante 8,5 cm lang. Wie lang ist sie in Wirklichkeit?"
@@ -6707,6 +6735,7 @@
    "t": "schraegbild",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Im Schrägbild (q = 1/2) ist eine nach hinten laufende Kante 13,5 cm lang. Wie lang ist sie in Wirklichkeit?"
@@ -6723,6 +6752,7 @@
    "t": "schraegbild",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Das Schrägbild (q = 1/2, ω = 45°) zeigt einen Quader. Wie tief ist der Quader in Wirklichkeit?",
@@ -7162,6 +7192,7 @@
    "t": "ansichten",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Körper hat die Vorderansicht „Quadrat“ und die Draufsicht „Quadrat“?"
@@ -7182,6 +7213,7 @@
    "t": "ansichten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Körper hat die Vorderansicht „Rechteck“ und die Draufsicht „Quadrat“?"
@@ -7202,6 +7234,7 @@
    "t": "ansichten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Körper hat die Vorderansicht „Rechteck“ und die Draufsicht „Rechteck“?"
@@ -7222,6 +7255,7 @@
    "t": "ansichten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Körper hat die Vorderansicht „Quadrat“ und die Draufsicht „Quadrat“?"
@@ -7282,6 +7316,7 @@
    "t": "ansichten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Körper hat die Vorderansicht „Rechteck“ und die Draufsicht „Dreieck“?"
@@ -7302,6 +7337,7 @@
    "t": "ansichten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Körper hat die Vorderansicht „Quadrat“ und die Draufsicht „Quadrat“?"
@@ -7322,6 +7358,7 @@
    "t": "ansichten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Welcher Körper hat die Vorderansicht „Quadrat“ und die Draufsicht „Quadrat“?"
@@ -8052,6 +8089,7 @@
    "t": "beurteilen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist FALSCH?"
@@ -8072,6 +8110,7 @@
    "t": "beurteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist FALSCH?"
@@ -8092,6 +8131,7 @@
    "t": "beurteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist FALSCH?"
@@ -8112,6 +8152,7 @@
    "t": "beurteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist richtig?"
@@ -8147,6 +8188,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist FALSCH?"
@@ -8167,6 +8209,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist richtig?"
@@ -8187,6 +8230,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist FALSCH?"
@@ -8207,6 +8251,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist FALSCH?"
@@ -8227,6 +8272,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist richtig?"
@@ -8247,6 +8293,7 @@
    "t": "beurteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist richtig?"

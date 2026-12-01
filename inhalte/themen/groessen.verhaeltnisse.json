@@ -1058,6 +1058,7 @@
    "t": "kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze das Verhältnis 1 h : 45 min.",
@@ -1081,6 +1082,7 @@
    "t": "kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze das Verhältnis 5 h : 10 min.",
@@ -1196,6 +1198,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze das Verhältnis 4 h : 10 min.",
@@ -1795,6 +1798,7 @@
    "t": "gleichwertig",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 3 : 7 = □ : 63"
@@ -1810,6 +1814,7 @@
    "t": "gleichwertig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 12 : 9 = □ : 3"
@@ -1845,6 +1850,7 @@
    "t": "gleichwertig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 3 : 2 = 24 : □"
@@ -1860,6 +1866,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 4 : 9 = 36 : □"
@@ -1875,6 +1882,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 9 : 10 = 63 : □"
@@ -1890,6 +1898,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 2 : 9 = 6 : □"
@@ -1905,6 +1914,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 18 : 66 = □ : 11"
@@ -1940,6 +1950,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 2 : 7 = □ : 42"
@@ -2559,6 +2570,7 @@
    "t": "aufteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "Zwei Geschwister teilen sich 180 € Gewinn im Verhältnis 3 : 1. Wie viel bekommt jedes?",
@@ -2582,6 +2594,7 @@
    "t": "aufteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für einen Teig werden Mehl und Zucker im Verhältnis 6 : 5 gemischt, zusammen 495 g. Wie viel Gramm Zucker sind es?"
@@ -2598,6 +2611,7 @@
    "t": "aufteilen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "Zwei Geschwister teilen sich 390 € Gewinn im Verhältnis 7 : 6. Wie viel bekommt jedes?",
@@ -2621,6 +2635,7 @@
    "t": "aufteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "Zwei Geschwister teilen sich 690 € Gewinn im Verhältnis 1 : 5. Wie viel bekommt jedes?",
@@ -2644,6 +2659,7 @@
    "t": "aufteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für einen Teig werden Mehl und Zucker im Verhältnis 7 : 2 gemischt, zusammen 1 710 g. Wie viel Gramm Zucker sind es?"
@@ -2660,6 +2676,7 @@
    "t": "aufteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für einen Teig werden Mehl und Zucker im Verhältnis 7 : 6 gemischt, zusammen 2 470 g. Wie viel Gramm Zucker sind es?"
@@ -2676,6 +2693,7 @@
    "t": "aufteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "Zwei Geschwister teilen sich 2 035 € Gewinn im Verhältnis 4 : 7. Wie viel bekommt jedes?",
@@ -2699,6 +2717,7 @@
    "t": "aufteilen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "luecken",
    "f": {
     "text": "Zwei Geschwister teilen sich 805 € Gewinn im Verhältnis 2 : 5. Wie viel bekommt jedes?",
@@ -3313,6 +3332,7 @@
    "t": "proportion",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für 5 Portionen braucht man 150 g Butter. Wie viel Butter braucht man für 3 Portionen?"
@@ -3329,6 +3349,7 @@
    "t": "proportion",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Wanderkarte hat den Maßstab 1 : 25 000. Zwei Orte sind auf der Karte 5 cm voneinander entfernt. Wie weit ist das in Wirklichkeit (in km)?"
@@ -3345,6 +3366,7 @@
    "t": "proportion",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für 2 Portionen braucht man 100 g Butter. Wie viel Butter braucht man für 3 Portionen?"
@@ -3361,6 +3383,7 @@
    "t": "proportion",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für 8 Portionen braucht man 400 g Butter. Wie viel Butter braucht man für 6 Portionen?"
@@ -3377,6 +3400,7 @@
    "t": "proportion",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Wanderkarte hat den Maßstab 1 : 25 000. Zwei Orte sind auf der Karte 10 cm voneinander entfernt. Wie weit ist das in Wirklichkeit (in km)?"
@@ -3393,6 +3417,7 @@
    "t": "proportion",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für 4 Portionen braucht man 200 g Zucker. Wie viel Zucker braucht man für 6 Portionen?"
@@ -3409,6 +3434,7 @@
    "t": "proportion",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Für 2 Portionen braucht man 150 g Butter. Wie viel Butter braucht man für 9 Portionen?"
@@ -3425,6 +3451,7 @@
    "t": "proportion",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Wanderkarte hat den Maßstab 1 : 25 000. Zwei Orte sind auf der Karte 8 cm voneinander entfernt. Wie weit ist das in Wirklichkeit (in km)?"
@@ -3969,6 +3996,7 @@
    "t": "einheitsrate",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kaffee wird angeboten – A: 750 g für 11,70 €, B: 400 g für 7,50 €. Welches Angebot ist am günstigsten?"
@@ -3988,6 +4016,7 @@
    "t": "einheitsrate",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Packung Nüsse mit 200 g kostet 7,90 €. Wie viel kostet das pro 100 g?"
@@ -4004,6 +4033,7 @@
    "t": "einheitsrate",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Packung Müsli mit 400 g kostet 10,40 €. Wie viel kostet das pro 100 g?"
@@ -4020,6 +4050,7 @@
    "t": "einheitsrate",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kaffee wird angeboten – A: 250 g für 3,50 €, B: 500 g für 5,60 €. Welches Angebot ist am günstigsten?"
@@ -4039,6 +4070,7 @@
    "t": "einheitsrate",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Packung Nüsse mit 400 g kostet 9 €. Wie viel kostet das pro 100 g?"
@@ -4055,6 +4087,7 @@
    "t": "einheitsrate",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Radfahrer legt in 2 Stunden 24 km zurück. Wie viele km sind das pro Stunde?"
@@ -4071,6 +4104,7 @@
    "t": "einheitsrate",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kaffee wird angeboten – A: 250 g für 3,90 €, B: 1 000 g für 9,80 €. Welches Angebot ist am günstigsten?"
@@ -4090,6 +4124,7 @@
    "t": "einheitsrate",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Kaffee wird angeboten – A: 200 g für 2,60 €, B: 500 g für 4,45 €. Welches Angebot ist am günstigsten?"
@@ -4109,6 +4144,7 @@
    "t": "einheitsrate",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Radfahrer legt in 0,5 Stunden 12 km zurück. Wie viele km sind das pro Stunde?"
@@ -4125,6 +4161,7 @@
    "t": "einheitsrate",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Radfahrer legt in 4 Stunden 48 km zurück. Wie viele km sind das pro Stunde?"
@@ -4695,6 +4732,7 @@
    "t": "aenderung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 28 cm hoch. Nach 2 Stunden ist sie noch 25 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."
@@ -4711,6 +4749,7 @@
    "t": "aenderung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 33 cm hoch. Nach 4 Stunden ist sie noch 23 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."
@@ -4743,6 +4782,7 @@
    "t": "aenderung",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Höhe einer Pflanze wird täglich gemessen (siehe Graph). Berechne die Änderungsrate in cm pro Tag zwischen Tag 2 und Tag 5.",
@@ -4796,6 +4836,7 @@
    "t": "aenderung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 40 cm hoch. Nach 8 Stunden ist sie noch 24 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."
@@ -4812,6 +4853,7 @@
    "t": "aenderung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 40 cm hoch. Nach 7 Stunden ist sie noch 33 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."
@@ -4876,6 +4918,7 @@
    "t": "aenderung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Eine Kerze ist 39 cm hoch. Nach 4 Stunden ist sie noch 27 cm hoch. Berechne die Änderungsrate der Höhe in cm pro Stunde."

@@ -1139,6 +1139,7 @@
    "t": "struktur",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Termart hat der Term (y − 5) · (y + 9)?"
@@ -1159,6 +1160,7 @@
    "t": "struktur",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Termart hat der Term (a + 4) − 4a?"
@@ -1179,6 +1181,7 @@
    "t": "struktur",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Termart hat der Term (a − 7) · (a + 6)?"
@@ -1239,6 +1242,7 @@
    "t": "struktur",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Termart hat der Term (y − 7) · (y + 2)?"
@@ -1279,6 +1283,7 @@
    "t": "struktur",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Termart hat der Term (y − 9) · (y + 4)?"
@@ -1319,6 +1324,7 @@
    "t": "struktur",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Termart hat der Term (a + 8) − 6a?"
@@ -1592,6 +1598,7 @@
    "t": "termwert",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Wert von 2x² − 2x + 4 für x = 3."
@@ -1607,6 +1614,7 @@
    "t": "termwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Wert von −2x² + x − 4 für x = 0."
@@ -1637,6 +1645,7 @@
    "t": "termwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Wert von 3x² + 2x + 9 für x = −5."
@@ -1652,6 +1661,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Wert von −x² − 2x − 2 für x = −1."
@@ -1667,6 +1677,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Wert von −x² + 2x für x = 3."
@@ -1707,6 +1718,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Wert von 3x² − 6x − 6 für x = 1."
@@ -1722,6 +1734,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Wert von −x² + 6x − 7 für x = −3."
@@ -1737,6 +1750,7 @@
    "t": "termwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Wert von x² + 5x + 6 für x = 0."
@@ -2090,6 +2104,7 @@
    "t": "uebersetzen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: die Differenz aus 12 und dem Zehnfachen von x.",
@@ -2113,6 +2128,7 @@
    "t": "uebersetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: die Differenz aus 8 und dem Vierfachen von x.",
@@ -2136,6 +2152,7 @@
    "t": "uebersetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: die Differenz aus 3 und dem Dreifachen von x.",
@@ -2159,6 +2176,7 @@
    "t": "uebersetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: das Fünffache der Summe aus x und 12.",
@@ -2182,6 +2200,7 @@
    "t": "uebersetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: das Zehnfache der Differenz aus x und 6.",
@@ -2205,6 +2224,7 @@
    "t": "uebersetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: die Differenz aus 8 und dem Sechsfachen von x.",
@@ -2228,6 +2248,7 @@
    "t": "uebersetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: das Vierfache der Differenz aus x und 3.",
@@ -2251,6 +2272,7 @@
    "t": "uebersetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: die Differenz aus 9 und dem Vierfachen von x.",
@@ -2274,6 +2296,7 @@
    "t": "uebersetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: die Differenz aus 9 und dem Zehnfachen von x.",
@@ -2297,6 +2320,7 @@
    "t": "uebersetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe als Term: das Sechsfache der Differenz aus x und 7.",
@@ -2679,6 +2703,7 @@
    "t": "sachsituation",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Ein Kanuverleih verlangt 10 € Grundgebühr und 6 € pro Stunde. Gib den Term für die Kosten (in €) bei x Stunden an.",
@@ -2817,6 +2842,7 @@
    "t": "sachsituation",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Ein Kanuverleih verlangt 5 € Grundgebühr und 6 € pro Stunde. Gib den Term für die Kosten (in €) bei x Stunden an.",
@@ -2863,6 +2889,7 @@
    "t": "sachsituation",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Ein Kanuverleih verlangt 3 € Grundgebühr und 4 € pro Stunde. Gib den Term für die Kosten (in €) bei x Stunden an.",
@@ -4221,6 +4248,7 @@
    "t": "muster",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Plättchen in einer Figurenfolge: Figur 1: 2, Figur 2: 5, Figur 3: 8. Gib einen Term für die Anzahl bei Figur n an.",
@@ -4301,6 +4329,7 @@
    "t": "muster",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Plättchen in einer Figurenfolge: Figur 1: 9, Figur 2: 15, Figur 3: 21. Gib einen Term für die Anzahl bei Figur n an.",
@@ -4491,6 +4520,7 @@
    "t": "muster",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Plättchen in einer Figurenfolge: Figur 1: 10, Figur 2: 17, Figur 3: 24. Gib einen Term für die Anzahl bei Figur n an.",
@@ -4531,6 +4561,7 @@
    "t": "muster",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Plättchen in einer Figurenfolge: Figur 1: 8, Figur 2: 10, Figur 3: 12. Gib einen Term für die Anzahl bei Figur n an.",
@@ -4571,6 +4602,7 @@
    "t": "muster",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Plättchen in einer Figurenfolge: Figur 1: 6, Figur 2: 8, Figur 3: 10. Gib einen Term für die Anzahl bei Figur n an.",
@@ -4611,6 +4643,7 @@
    "t": "muster",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Plättchen in einer Figurenfolge: Figur 1: 8, Figur 2: 12, Figur 3: 16. Gib einen Term für die Anzahl bei Figur n an.",
@@ -4651,6 +4684,7 @@
    "t": "muster",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Plättchen in einer Figurenfolge: Figur 1: 12, Figur 2: 19, Figur 3: 26. Gib einen Term für die Anzahl bei Figur n an.",
@@ -4691,6 +4725,7 @@
    "t": "muster",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Plättchen in einer Figurenfolge: Figur 1: 13, Figur 2: 20, Figur 3: 27. Gib einen Term für die Anzahl bei Figur n an.",
@@ -5035,6 +5070,7 @@
    "t": "deuten",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "K = 0,09x + 10 (x = Gesprächsminuten, K in €). Was bedeutet die Rechnung 0,09 · 10 + 10 = 10,9?"
@@ -5055,6 +5091,7 @@
    "t": "deuten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "S = 50 + 5x (x = Anzahl der Wochen, S in €). Was bedeutet die Rechnung 5 · 2 + 50 = 60?"
@@ -5075,6 +5112,7 @@
    "t": "deuten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "h = 20 − 2x (x = Brenndauer in Stunden, h in cm). Was bedeutet h = 10?"
@@ -5095,6 +5133,7 @@
    "t": "deuten",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "h = 20 − 3x (x = Brenndauer in Stunden, h in cm). Was bedeutet die Rechnung 20 − 3 · 6 = 2?"
@@ -5115,6 +5154,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "h = 24 − 3x (x = Brenndauer in Stunden, h in cm). Was bedeutet die Rechnung 24 − 3 · 6 = 6?"
@@ -5135,6 +5175,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "S = 80 + 15x (x = Anzahl der Wochen, S in €). Was bedeutet die Rechnung 15 · 5 + 80 = 155?"
@@ -5175,6 +5216,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "K = 0,1x + 10 (x = Gesprächsminuten, K in €). Was bedeutet die Rechnung 0,1 · 2 + 10 = 10,2?"
@@ -5195,6 +5237,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "P = 2x + 4 (x = gefahrene km, P in €). Was bedeutet die Rechnung 2 · 6 + 4 = 16?"
@@ -5215,6 +5258,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "S = 50 + 5x (x = Anzahl der Wochen, S in €). Was bedeutet die Rechnung 5 · 4 + 50 = 70?"

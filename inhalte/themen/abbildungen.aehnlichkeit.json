@@ -1687,6 +1687,7 @@
    "t": "streckung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke den Punkt P(1 | 2) zentrisch mit dem Zentrum Z(2 | −1) und k = −1. Gib den Bildpunkt P' an.",
@@ -1733,6 +1734,7 @@
    "t": "streckung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke den Punkt P(0 | −1) zentrisch mit dem Zentrum Z(−2 | 1) und k = −1. Gib den Bildpunkt P' an.",
@@ -1794,6 +1796,7 @@
    "t": "streckung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke den Punkt P(−2 | 5) zentrisch mit dem Zentrum Z(−2 | 2) und k = −1. Gib den Bildpunkt P' an.",
@@ -1840,6 +1843,7 @@
    "t": "streckung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke den Punkt P(−2 | −3) zentrisch mit dem Zentrum Z(1 | −1) und k = −2. Gib den Bildpunkt P' an.",
@@ -1886,6 +1890,7 @@
    "t": "streckung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke den Punkt P(1 | 0) zentrisch mit dem Zentrum Z(−2 | 0) und k = 2. Gib den Bildpunkt P' an.",
@@ -1932,6 +1937,7 @@
    "t": "streckung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke den Punkt P(0 | −1) zentrisch mit dem Zentrum Z(0 | 2) und k = 3. Gib den Bildpunkt P' an.",
@@ -1978,6 +1984,7 @@
    "t": "streckung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke den Punkt P(2 | 0) zentrisch mit dem Zentrum Z(1 | 1) und k = 2. Gib den Bildpunkt P' an.",
@@ -2024,6 +2031,7 @@
    "t": "streckung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke den Punkt P(2 | −3) zentrisch mit dem Zentrum Z(−1 | 0) und k = −1. Gib den Bildpunkt P' an.",
@@ -3691,6 +3699,7 @@
    "t": "aehnlich",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Dreieck 1 hat die Winkel 60° und 78°. Dreieck 2 hat die Winkel 78° und 42°. Sind die Dreiecke ähnlich?"
@@ -3711,6 +3720,7 @@
    "t": "aehnlich",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Dreieck 1 hat die Winkel 34° und 29°. Dreieck 2 hat die Winkel 29° und 117°. Sind die Dreiecke ähnlich?"
@@ -3731,6 +3741,7 @@
    "t": "aehnlich",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Dreieck 1 hat die Winkel 39° und 36°. Dreieck 2 hat die Winkel 36° und 115°. Sind die Dreiecke ähnlich?"
@@ -3751,6 +3762,7 @@
    "t": "aehnlich",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 6 cm, 9 cm und 10 cm. In einem ähnlichen Dreieck ist die kürzeste Seite 9 cm lang. Wie lang ist die Seite, die 10 cm entspricht?"
@@ -3767,6 +3779,7 @@
    "t": "aehnlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 3 cm, 5 cm und 6 cm. In einem ähnlichen Dreieck ist die kürzeste Seite 9 cm lang. Wie lang ist die Seite, die 6 cm entspricht?"
@@ -3783,6 +3796,7 @@
    "t": "aehnlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 3 cm, 6 cm und 8 cm. In einem ähnlichen Dreieck ist die kürzeste Seite 6 cm lang. Wie lang ist die Seite, die 8 cm entspricht?"
@@ -3799,6 +3813,7 @@
    "t": "aehnlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 6 cm, 10 cm und 12 cm. In einem ähnlichen Dreieck ist die kürzeste Seite 15 cm lang. Wie lang ist die Seite, die 12 cm entspricht?"
@@ -3815,6 +3830,7 @@
    "t": "aehnlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 5 cm, 10 cm und 12 cm. In einem ähnlichen Dreieck ist die kürzeste Seite 7,5 cm lang. Wie lang ist die Seite, die 12 cm entspricht?"
@@ -3831,6 +3847,7 @@
    "t": "aehnlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 8 cm, 9 cm und 10 cm. In einem ähnlichen Dreieck ist die kürzeste Seite 24 cm lang. Wie lang ist die Seite, die 9 cm entspricht?"
@@ -3847,6 +3864,7 @@
    "t": "aehnlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Dreieck hat die Seiten 3 cm, 6 cm und 8 cm. In einem ähnlichen Dreieck ist die kürzeste Seite 3,75 cm lang. Wie lang ist die Seite, die 6 cm entspricht?"
@@ -5172,6 +5190,7 @@
    "t": "strahlensatz1",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 5 cm, AA' = 7,5 cm, SB = 2 cm. Berechne SB'.",
@@ -5245,6 +5264,7 @@
    "t": "strahlensatz1",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 7 cm, AA' = 5,25 cm, SB = 3 cm. Berechne SB'.",
@@ -5318,6 +5338,7 @@
    "t": "strahlensatz1",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 3 cm, AA' = 2,25 cm, SB = 7 cm. Berechne SB'.",
@@ -5391,6 +5412,7 @@
    "t": "strahlensatz1",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 8 cm, AA' = 6 cm, SB = 4 cm. Berechne SB'.",
@@ -5464,6 +5486,7 @@
    "t": "strahlensatz1",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 6 cm, AA' = 12 cm, SB = 2 cm. Berechne SB'.",
@@ -5537,6 +5560,7 @@
    "t": "strahlensatz1",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 8 cm, AA' = 12 cm, SB = 2 cm. Berechne SB'.",
@@ -5610,6 +5634,7 @@
    "t": "strahlensatz1",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 9 cm, SB = 8 cm, SB' = 20 cm. Berechne SA'.",
@@ -5683,6 +5708,7 @@
    "t": "strahlensatz1",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 2 cm, AA' = 4 cm, SB = 9 cm. Berechne SB'.",
@@ -5756,6 +5782,7 @@
    "t": "strahlensatz1",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 9 cm, SB = 3 cm, SB' = 5,25 cm. Berechne SA'.",
@@ -5829,6 +5856,7 @@
    "t": "strahlensatz1",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 2 cm, SB = 8 cm, SB' = 12 cm. Berechne SA'.",
@@ -7482,6 +7510,7 @@
    "t": "strahlensatz2",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. AB = 3 cm, A'B' = 4,5 cm, SA' = 10,5 cm. Berechne SA.",
@@ -7555,6 +7584,7 @@
    "t": "strahlensatz2",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. AB = 5 cm, A'B' = 12,5 cm, SA' = 22,5 cm. Berechne SA.",
@@ -7628,6 +7658,7 @@
    "t": "strahlensatz2",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. AB = 2 cm, A'B' = 3 cm, SA' = 12 cm. Berechne SA.",
@@ -7701,6 +7732,7 @@
    "t": "strahlensatz2",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. AB = 10 cm, A'B' = 20 cm, SA' = 18 cm. Berechne SA.",
@@ -7774,6 +7806,7 @@
    "t": "strahlensatz2",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. AB = 8 cm, A'B' = 10 cm, SA' = 2,5 cm. Berechne SA.",
@@ -7847,6 +7880,7 @@
    "t": "strahlensatz2",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. AB = 6 cm, A'B' = 9,6 cm, SA' = 12,8 cm. Berechne SA.",
@@ -7920,6 +7954,7 @@
    "t": "strahlensatz2",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. AB = 7 cm, A'B' = 17,5 cm, SA' = 10 cm. Berechne SA.",
@@ -7993,6 +8028,7 @@
    "t": "strahlensatz2",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 5 cm, AA' = 5 cm, AB = 8 cm. Berechne A'B'.",
@@ -8066,6 +8102,7 @@
    "t": "strahlensatz2",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 7 cm, AA' = 4,2 cm, AB = 9 cm. Berechne A'B'.",
@@ -8139,6 +8176,7 @@
    "t": "strahlensatz2",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Es gilt AB ∥ A'B'. SA = 9 cm, AA' = 18 cm, AB = 8 cm. Berechne A'B'.",
@@ -9087,6 +9125,7 @@
    "t": "flaeche_volumen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Körper hat 80 cm³ Volumen. Alle Kanten werden mit k = 2 multipliziert. Wie groß ist das neue Volumen?"
@@ -9103,6 +9142,7 @@
    "t": "flaeche_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Körper hat 40 cm³ Volumen. Alle Kanten werden mit k = 1,5 multipliziert. Wie groß ist das neue Volumen?"
@@ -9134,6 +9174,7 @@
    "t": "flaeche_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Körper hat 8 cm³ Volumen. Alle Kanten werden mit k = 2 multipliziert. Wie groß ist das neue Volumen?"
@@ -9150,6 +9191,7 @@
    "t": "flaeche_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Körper hat 40 cm³ Volumen. Alle Kanten werden mit k = 0,5 multipliziert. Wie groß ist das neue Volumen?"
@@ -9166,6 +9208,7 @@
    "t": "flaeche_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Körper hat 8 cm³ Volumen. Alle Kanten werden mit k = 0,5 multipliziert. Wie groß ist das neue Volumen?"
@@ -9182,6 +9225,7 @@
    "t": "flaeche_volumen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Körper hat 24 cm³ Volumen. Alle Kanten werden mit k = 1,5 multipliziert. Wie groß ist das neue Volumen?"
@@ -10232,6 +10276,7 @@
    "t": "anwendung",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein 1,5 m langer Stab wirft einen 2 m langen Schatten. Zur gleichen Zeit wirft ein Turm einen 54 m langen Schatten. Wie hoch ist er?"
@@ -10248,6 +10293,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein 1 m langer Stab wirft einen 2 m langen Schatten. Zur gleichen Zeit wirft ein Mast einen 26 m langen Schatten. Wie hoch ist er?"
@@ -10264,6 +10310,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Daumensprung: Dein Arm ist 70 cm lang, deine Augen sind 7 cm voneinander entfernt. Schließt du abwechselnd ein Auge, springt dein Daumen vor einem Haus um 60 m hin und her. Wie weit ist das Haus entfernt?"
@@ -10280,6 +10327,7 @@
    "t": "anwendung",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Daumensprung: Dein Arm ist 65 cm lang, deine Augen sind 6,5 cm voneinander entfernt. Schließt du abwechselnd ein Auge, springt dein Daumen vor einem Haus um 20 m hin und her. Wie weit ist das Haus entfernt?"
@@ -10296,6 +10344,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Daumensprung: Dein Arm ist 60 cm lang, deine Augen sind 6 cm voneinander entfernt. Schließt du abwechselnd ein Auge, springt dein Daumen vor einem Haus um 50 m hin und her. Wie weit ist das Haus entfernt?"
@@ -10312,6 +10361,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein 2 m langer Stab wirft einen 5 m langen Schatten. Zur gleichen Zeit wirft ein Turm einen 95 m langen Schatten. Wie hoch ist er?"
@@ -10328,6 +10378,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein 2 m langer Stab wirft einen 5 m langen Schatten. Zur gleichen Zeit wirft ein Turm einen 125 m langen Schatten. Wie hoch ist er?"
@@ -10344,6 +10395,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Daumensprung: Dein Arm ist 60 cm lang, deine Augen sind 6 cm voneinander entfernt. Schließt du abwechselnd ein Auge, springt dein Daumen vor einem Haus um 30 m hin und her. Wie weit ist das Haus entfernt?"
@@ -10360,6 +10412,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein 2 m langer Stab wirft einen 5 m langen Schatten. Zur gleichen Zeit wirft ein Turm einen 45 m langen Schatten. Wie hoch ist er?"
@@ -10376,6 +10429,7 @@
    "t": "anwendung",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Daumensprung: Dein Arm ist 65 cm lang, deine Augen sind 6,5 cm voneinander entfernt. Schließt du abwechselnd ein Auge, springt dein Daumen vor einem Haus um 25 m hin und her. Wie weit ist das Haus entfernt?"
@@ -10626,6 +10680,7 @@
    "t": "bildgerade",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = 3x − 2 wird mit dem Zentrum O(0 | 0) und k = 2 gestreckt. Gib die Bildgerade an.",
@@ -10649,6 +10704,7 @@
    "t": "bildgerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = −2x + 1 wird mit dem Zentrum O(0 | 0) und k = 5 gestreckt. Gib die Bildgerade an.",
@@ -10672,6 +10728,7 @@
    "t": "bildgerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = x + 4 wird mit dem Zentrum O(0 | 0) und k = 0,5 gestreckt. Gib die Bildgerade an.",
@@ -10695,6 +10752,7 @@
    "t": "bildgerade",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = 4x − 3 wird mit dem Zentrum O(0 | 0) und k = −1 gestreckt. Gib die Bildgerade an.",
@@ -10718,6 +10776,7 @@
    "t": "bildgerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = 2x − 1 wird mit dem Zentrum O(0 | 0) und k = 4 gestreckt. Gib die Bildgerade an.",
@@ -10741,6 +10800,7 @@
    "t": "bildgerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = −x + 6 wird mit dem Zentrum O(0 | 0) und k = 0,5 gestreckt. Gib die Bildgerade an.",
@@ -10764,6 +10824,7 @@
    "t": "bildgerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = 3x + 2 wird mit dem Zentrum O(0 | 0) und k = −2 gestreckt. Gib die Bildgerade an.",
@@ -10787,6 +10848,7 @@
    "t": "bildgerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = −3x − 2 wird mit dem Zentrum O(0 | 0) und k = 3 gestreckt. Gib die Bildgerade an.",
@@ -10810,6 +10872,7 @@
    "t": "bildgerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = x − 5 wird mit dem Zentrum O(0 | 0) und k = 2 gestreckt. Gib die Bildgerade an.",
@@ -10833,6 +10896,7 @@
    "t": "bildgerade",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Gerade g: y = 5x + 1 wird mit dem Zentrum O(0 | 0) und k = 7 gestreckt. Gib die Bildgerade an.",
@@ -10856,6 +10920,7 @@
    "t": "schwerpunkt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(3 | 1), B(9 | 2) und C(0 | 6).",
@@ -10879,6 +10944,7 @@
    "t": "schwerpunkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(−3 | 0), B(5 | 2) und C(1 | 7).",
@@ -10902,6 +10968,7 @@
    "t": "schwerpunkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(0 | −4), B(8 | 2) und C(4 | 5).",
@@ -10925,6 +10992,7 @@
    "t": "schwerpunkt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(2 | 2), B(10 | 2) und C(−3 | 8).",
@@ -10948,6 +11016,7 @@
    "t": "schwerpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(1 | 1), B(5 | 1) und C(3 | 7).",
@@ -10971,6 +11040,7 @@
    "t": "schwerpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(−2 | −2), B(4 | 0) und C(7 | 5).",
@@ -10994,6 +11064,7 @@
    "t": "schwerpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(0 | 3), B(6 | −3) und C(3 | 9).",
@@ -11017,6 +11088,7 @@
    "t": "schwerpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(4 | 0), B(10 | 4) und C(1 | 8).",
@@ -11040,6 +11112,7 @@
    "t": "schwerpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(−5 | 1), B(0 | 6) und C(2 | −4).",
@@ -11063,6 +11136,7 @@
    "t": "schwerpunkt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schwerpunkt des Dreiecks mit A(6 | 6), B(12 | 0) und C(0 | 3).",
@@ -11351,6 +11425,7 @@
    "t": "streckung_vektor",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Z(1 | 2), P(3 | 3), k = 3. Berechne P′.",
@@ -11374,6 +11449,7 @@
    "t": "streckung_vektor",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Z(0 | 1), P(2 | 3), k = 2. Berechne P′.",
@@ -11397,6 +11473,7 @@
    "t": "streckung_vektor",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Z(2 | −1), P(4 | 0), k = 3. Berechne P′.",
@@ -11420,6 +11497,7 @@
    "t": "streckung_vektor",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Z(−1 | 0), P(1 | 4), k = 0,5. Berechne P′.",
@@ -11443,6 +11521,7 @@
    "t": "streckung_vektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke P(3 | −1) an Z(0 | 0) mit k = 2. Wo liegt P′?",
@@ -11466,6 +11545,7 @@
    "t": "streckung_vektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke P(2 | 3) an Z(1 | 1) mit k = 3. Wo liegt P′?",
@@ -11489,6 +11569,7 @@
    "t": "streckung_vektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke P(0 | 2) an Z(−2 | 0) mit k = 2. Wo liegt P′?",
@@ -11512,6 +11593,7 @@
    "t": "streckung_vektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke P(4 | 4) an Z(0 | 2) mit k = 0,5. Wo liegt P′?",
@@ -11535,6 +11617,7 @@
    "t": "streckung_vektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke P(1 | 2) an Z(3 | 1) mit k = −1. Wo liegt P′?",
@@ -11558,6 +11641,7 @@
    "t": "streckung_vektor",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Strecke P(3 | −1) an Z(1 | −2) mit k = −2. Wo liegt P′?",

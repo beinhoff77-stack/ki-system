@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Auf einem Meilenstein steht CXLIV. Welche Zahl ist das?"
@@ -44,6 +45,7 @@
   },
   {
    "k": "b",
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Der Meilenstein zeigt, wie weit diese Stelle vom Anfang der Straße (Meile 0) entfernt ist – gewandert bist du selbst nur ein kurzes Stück. Eine römische Meile ist etwa 1 480 m lang. Wie weit ist es von Meile 0 bis zu diesem Stein? Gib das Ergebnis in km und m an.",
@@ -69,6 +71,7 @@
   },
   {
    "k": "c",
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Wanderkarte zeigt die Straße als Zahlenstrahl von Meile 0 bis Meile 120 mit 8 gleichen Abschnitten. Der Pfeil zeigt auf einen Rastplatz. Bei welcher Meile liegt er?",
@@ -94,6 +97,7 @@
   },
   {
    "k": "d",
+   "g": "verknuepfen",
    "y": "zahl",
    "f": {
     "text": "Ab Meile 0 steht alle 12 Meilen ein Brunnen und alle 18 Meilen ein Wachposten. Du willst die erste Nacht an einer Stelle verbringen, an der es beides gibt – aber nicht schon bei Meile 0. Bei welcher Meile ist das?"

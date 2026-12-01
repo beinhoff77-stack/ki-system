@@ -27,6 +27,7 @@
  "teile": [
   {
    "k": "a",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Das Beet ist ein Trapez: Die parallelen Seiten sind 8 m und 5 m lang, ihr Abstand beträgt 4 m. Wie groß ist das Beet?",
@@ -111,6 +112,7 @@
   },
   {
    "k": "b",
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es sollen 96 Salatpflanzen gesetzt werden, in jede Reihe gleich viele. Bei 12 Reihen stehen 8 Pflanzen in jeder Reihe. Das Beet bekommt aber 16 Reihen. Wie viele Pflanzen kommen dann in jede Reihe?"
@@ -128,6 +130,7 @@
   },
   {
    "k": "c",
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "In der Regentonne sind 200 Liter. Jeden Tag werden 15 Liter zum Gießen entnommen; nach t Tagen sind noch W(t) = 200 − 15 · t Liter darin. Wie viele Liter sind nach 8 Tagen noch in der Tonne?"
@@ -146,6 +149,7 @@
   },
   {
    "k": "d",
+   "g": "transfer",
    "y": "auswahl",
    "f": {
     "text": "Nach t Tagen ohne Regen sind noch 200 − 15 · t Liter in der Tonne. Für heiße Tage sollen immer mindestens 20 Liter in Reserve bleiben. Der Wetterbericht sagt 12 Tage ohne Regen voraus. Reicht das Wasser zum Gießen, ohne die Reserve anzugreifen?"

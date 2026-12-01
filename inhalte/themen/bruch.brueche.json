@@ -1374,6 +1374,7 @@
    "t": "bruchteil_von",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Buch hat 260 Seiten. Du hast schon 9/10 der Seiten gelesen. Wie viele Seiten sind das?"
@@ -1389,6 +1390,7 @@
    "t": "bruchteil_von",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Buch hat 165 Seiten. Du hast schon 1/5 der Seiten gelesen. Wie viele Seiten sind das?"
@@ -1419,6 +1421,7 @@
    "t": "bruchteil_von",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Buch hat 99 Seiten. Du hast schon 5/11 der Seiten gelesen. Wie viele Seiten sind das?"
@@ -1434,6 +1437,7 @@
    "t": "bruchteil_von",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Buch hat 276 Seiten. Du hast schon 1/4 der Seiten gelesen. Wie viele Seiten sind das?"
@@ -1494,6 +1498,7 @@
    "t": "bruchteil_von",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Buch hat 120 Seiten. Du hast schon 1/3 der Seiten gelesen. Wie viele Seiten sind das?"
@@ -3701,6 +3706,7 @@
    "t": "anteil_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Welcher Anteil des Rechtecks ist gefärbt?",
@@ -3806,6 +3812,7 @@
    "t": "anteil_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Welcher Anteil des Rechtecks ist gefärbt?",
@@ -3949,6 +3956,7 @@
    "t": "anteil_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Welcher Anteil des Rechtecks ist gefärbt?",
@@ -4128,6 +4136,7 @@
    "t": "anteil_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Welcher Anteil des Rechtecks ist gefärbt?",
@@ -4305,6 +4314,7 @@
    "t": "anteil_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Welcher Anteil des Rechtecks ist gefärbt?",
@@ -4470,6 +4480,7 @@
    "t": "anteil_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Welcher Anteil des Rechtecks ist gefärbt?",
@@ -4941,6 +4952,7 @@
    "t": "ganzes_bestimmen",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "5/9 eines Wasservorrats sind 40 l. Wie viele Liter sind es insgesamt?"
@@ -4957,6 +4969,7 @@
    "t": "ganzes_bestimmen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "3/10 eines Mehlvorrats sind 15 kg. Wie viel wiegt der ganze Vorrat?"
@@ -4973,6 +4986,7 @@
    "t": "ganzes_bestimmen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "2/3 einer Strecke sind 28 m. Wie lang ist die ganze Strecke?"
@@ -4989,6 +5003,7 @@
    "t": "ganzes_bestimmen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "2/3 einer Zeitspanne sind 20 min. Wie lang ist die ganze Zeitspanne?"
@@ -5005,6 +5020,7 @@
    "t": "ganzes_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "2/3 eines Wasservorrats sind 22 l. Wie viele Liter sind es insgesamt?"
@@ -5021,6 +5037,7 @@
    "t": "ganzes_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "3/10 eines Mehlvorrats sind 18 kg. Wie viel wiegt der ganze Vorrat?"
@@ -5037,6 +5054,7 @@
    "t": "ganzes_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "7/10 einer Strecke sind 14 m. Wie lang ist die ganze Strecke?"
@@ -5053,6 +5071,7 @@
    "t": "ganzes_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "2/5 eines Wasservorrats sind 22 l. Wie viele Liter sind es insgesamt?"
@@ -5069,6 +5088,7 @@
    "t": "ganzes_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "2/11 eines Mehlvorrats sind 12 kg. Wie viel wiegt der ganze Vorrat?"
@@ -5085,6 +5105,7 @@
    "t": "ganzes_bestimmen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "5/9 eines Mehlvorrats sind 50 kg. Wie viel wiegt der ganze Vorrat?"
@@ -5515,6 +5536,7 @@
    "t": "erweitern",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 2/7 = 12/□",
@@ -5536,6 +5558,7 @@
    "t": "erweitern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 3/4 = □/16",
@@ -5557,6 +5580,7 @@
    "t": "erweitern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 1/4 = 5/□",
@@ -5578,6 +5602,7 @@
    "t": "erweitern",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 2/3 = 14/□",
@@ -5599,6 +5624,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 4/5 = □/20",
@@ -5620,6 +5646,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 5/7 = 20/□",
@@ -5641,6 +5668,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 5/8 = 10/□",
@@ -5662,6 +5690,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 1/5 = 5/□",
@@ -5683,6 +5712,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 4/5 = 36/□",
@@ -5704,6 +5734,7 @@
    "t": "erweitern",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Ergänze: 2/5 = □/30",
@@ -6152,6 +6183,7 @@
    "t": "kuerzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 6/8 vollständig.",
@@ -6175,6 +6207,7 @@
    "t": "kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 20/35 vollständig.",
@@ -6198,6 +6231,7 @@
    "t": "kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 55/60 vollständig.",
@@ -6221,6 +6255,7 @@
    "t": "kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 10/25 vollständig.",
@@ -6244,6 +6279,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 5/25 vollständig.",
@@ -6267,6 +6303,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 4/20 vollständig.",
@@ -6290,6 +6327,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 3/9 vollständig.",
@@ -6313,6 +6351,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 4/8 vollständig.",
@@ -6336,6 +6375,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 9/21 vollständig.",
@@ -6359,6 +6399,7 @@
    "t": "kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze 4/10 vollständig.",
@@ -6745,6 +6786,7 @@
    "t": "vergleichen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "1/2",
@@ -6764,6 +6806,7 @@
    "t": "vergleichen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Beide sind gleich groß",
@@ -6798,6 +6841,7 @@
    "t": "vergleichen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "3/5",
@@ -6817,6 +6861,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "2/5",
@@ -6836,6 +6881,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "1/7",
@@ -6855,6 +6901,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "2/5",
@@ -6874,6 +6921,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Beide sind gleich groß",
@@ -6893,6 +6941,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Beide sind gleich groß",
@@ -6912,6 +6961,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Beide sind gleich groß",
@@ -7376,6 +7426,7 @@
    "t": "zahlenstrahl",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 1/6 am Zahlenstrahl (von 0 bis 1, 24 gleiche Teile).",
@@ -7397,6 +7448,7 @@
    "t": "zahlenstrahl",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 7/6 am Zahlenstrahl (von 0 bis 2, 12 gleiche Teile).",
@@ -7418,6 +7470,7 @@
    "t": "zahlenstrahl",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 11/6 am Zahlenstrahl (von 0 bis 2, 12 gleiche Teile).",
@@ -7439,6 +7492,7 @@
    "t": "zahlenstrahl",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 8/5 am Zahlenstrahl (von 0 bis 2, 10 gleiche Teile).",
@@ -7462,6 +7516,7 @@
    "t": "zahlenstrahl",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 1/4 am Zahlenstrahl (von 0 bis 1, 12 gleiche Teile).",
@@ -7485,6 +7540,7 @@
    "t": "zahlenstrahl",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 3/4 am Zahlenstrahl (von 0 bis 1, 16 gleiche Teile).",
@@ -7508,6 +7564,7 @@
    "t": "zahlenstrahl",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 1/3 am Zahlenstrahl (von 0 bis 1, 6 gleiche Teile).",
@@ -7529,6 +7586,7 @@
    "t": "zahlenstrahl",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 5/6 am Zahlenstrahl (von 0 bis 1, 24 gleiche Teile).",
@@ -7550,6 +7608,7 @@
    "t": "zahlenstrahl",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 1/2 am Zahlenstrahl (von 0 bis 1, 8 gleiche Teile).",
@@ -7573,6 +7632,7 @@
    "t": "zahlenstrahl",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere 3/5 am Zahlenstrahl (von 0 bis 1, 15 gleiche Teile).",
@@ -7977,6 +8037,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -7996,6 +8057,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja: 50 : 5 = 10.",
@@ -8015,6 +8077,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -8034,6 +8097,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Nein, der Teil kommt in den Zähler, das Ganze in den Nenner: 6/24 = 1/4.",
@@ -8053,6 +8117,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -8072,6 +8137,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -8110,6 +8176,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ja: 10 : 2 = 5.",
@@ -8129,6 +8196,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "a": [
     "Das kann man nicht entscheiden.",
@@ -10983,6 +11051,7 @@
    "t": "gemischte_zahlen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 2 2/3 als unechten Bruch.",
@@ -11006,6 +11075,7 @@
    "t": "gemischte_zahlen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 1 5/8 als unechten Bruch.",
@@ -11029,6 +11099,7 @@
    "t": "gemischte_zahlen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 11/5 als gemischte Zahl.",
@@ -11054,6 +11125,7 @@
    "t": "gemischte_zahlen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 3 3/7 als unechten Bruch.",
@@ -11077,6 +11149,7 @@
    "t": "gemischte_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 5 1/3 als unechten Bruch.",
@@ -11100,6 +11173,7 @@
    "t": "gemischte_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 19/6 als gemischte Zahl.",
@@ -11125,6 +11199,7 @@
    "t": "gemischte_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 2 4/9 als unechten Bruch.",
@@ -11148,6 +11223,7 @@
    "t": "gemischte_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 15/7 als gemischte Zahl.",
@@ -11173,6 +11249,7 @@
    "t": "gemischte_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 6 1/2 als unechten Bruch.",
@@ -11196,6 +11273,7 @@
    "t": "gemischte_zahlen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 25/8 als gemischte Zahl.",
@@ -12043,6 +12121,7 @@
    "t": "zahlbereiche",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere −1/4 am Zahlenstrahl (von −1 bis 1, 8 gleiche Teile).",
@@ -12066,6 +12145,7 @@
    "t": "zahlbereiche",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist größer: −2/3 oder −1/3?"
@@ -12085,6 +12165,7 @@
    "t": "zahlbereiche",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 7 : 9 als Bruch.",
@@ -12108,6 +12189,7 @@
    "t": "zahlbereiche",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere −3/2 am Zahlenstrahl (von −2 bis 0, 4 gleiche Teile).",
@@ -12131,6 +12213,7 @@
    "t": "zahlbereiche",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere −1/2 am Zahlenstrahl (von −2 bis 2, 8 gleiche Teile).",
@@ -12154,6 +12237,7 @@
    "t": "zahlbereiche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist kleiner: −1/4 oder −1/5?"
@@ -12173,6 +12257,7 @@
    "t": "zahlbereiche",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 11 : 4 als Bruch.",
@@ -12196,6 +12281,7 @@
    "t": "zahlbereiche",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Markiere −1 1/2 am Zahlenstrahl (von −2 bis 1, 6 gleiche Teile).",
@@ -12219,6 +12305,7 @@
    "t": "zahlbereiche",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Zahl ist größer: −3/8 oder −1/2?"
@@ -12238,6 +12325,7 @@
    "t": "zahlbereiche",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Schreibe 2 : 7 als Bruch.",
@@ -12817,6 +12905,7 @@
    "t": "ggt",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme ggT(72, 63)."
@@ -12832,6 +12921,7 @@
    "t": "ggt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme ggT(36, 84)."
@@ -12847,6 +12937,7 @@
    "t": "ggt",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Zwei Bänder sind 30 cm und 105 cm lang. Sie sollen ohne Rest in gleich lange Stücke geschnitten werden, die möglichst lang sind. Wie lang wird ein Stück?"
@@ -12863,6 +12954,7 @@
    "t": "ggt",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme ggT(12, 28)."
@@ -12878,6 +12970,7 @@
    "t": "ggt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme ggT(50, 40)."
@@ -12893,6 +12986,7 @@
    "t": "ggt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme ggT(14, 49)."
@@ -12908,6 +13002,7 @@
    "t": "ggt",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Zwei Bänder sind 33 cm und 77 cm lang. Sie sollen ohne Rest in gleich lange Stücke geschnitten werden, die möglichst lang sind. Wie lang wird ein Stück?"
@@ -12924,6 +13019,7 @@
    "t": "ggt",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Zwei Bänder sind 70 cm und 98 cm lang. Sie sollen ohne Rest in gleich lange Stücke geschnitten werden, die möglichst lang sind. Wie lang wird ein Stück?"
@@ -12940,6 +13036,7 @@
    "t": "ggt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme ggT(25, 30)."
@@ -12955,6 +13052,7 @@
    "t": "ggt",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme ggT(28, 20)."
@@ -13422,6 +13520,7 @@
    "t": "kgv",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Zwei Busse fahren um 7:00 Uhr gemeinsam ab. Der eine fährt alle 16 Minuten, der andere alle 6 Minuten. Nach wie vielen Minuten fahren sie wieder gemeinsam ab?"
@@ -13437,6 +13536,7 @@
    "t": "kgv",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Zwei Busse fahren um 7:00 Uhr gemeinsam ab. Der eine fährt alle 8 Minuten, der andere alle 6 Minuten. Nach wie vielen Minuten fahren sie wieder gemeinsam ab?"
@@ -13452,6 +13552,7 @@
    "t": "kgv",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme kgV(15, 12)."
@@ -13467,6 +13568,7 @@
    "t": "kgv",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme kgV(4, 14)."
@@ -13482,6 +13584,7 @@
    "t": "kgv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme kgV(9, 8)."
@@ -13497,6 +13600,7 @@
    "t": "kgv",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Zwei Busse fahren um 7:00 Uhr gemeinsam ab. Der eine fährt alle 4 Minuten, der andere alle 15 Minuten. Nach wie vielen Minuten fahren sie wieder gemeinsam ab?"
@@ -13512,6 +13616,7 @@
    "t": "kgv",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Zwei Busse fahren um 7:00 Uhr gemeinsam ab. Der eine fährt alle 16 Minuten, der andere alle 12 Minuten. Nach wie vielen Minuten fahren sie wieder gemeinsam ab?"
@@ -13527,6 +13632,7 @@
    "t": "kgv",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Zwei Busse fahren um 7:00 Uhr gemeinsam ab. Der eine fährt alle 20 Minuten, der andere alle 4 Minuten. Nach wie vielen Minuten fahren sie wieder gemeinsam ab?"
@@ -13542,6 +13648,7 @@
    "t": "kgv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme kgV(10, 9)."
@@ -13557,6 +13664,7 @@
    "t": "kgv",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Bestimme kgV(18, 6)."
@@ -14228,6 +14336,7 @@
    "t": "verhaeltnis_kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze das Verhältnis 1 h : 45 min.",
@@ -14251,6 +14360,7 @@
    "t": "verhaeltnis_kuerzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze das Verhältnis 5 h : 10 min.",
@@ -14366,6 +14476,7 @@
    "t": "verhaeltnis_kuerzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Kürze das Verhältnis 4 h : 10 min.",
@@ -14846,6 +14957,7 @@
    "t": "gleichwertig",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 3 : 7 = □ : 63"
@@ -14861,6 +14973,7 @@
    "t": "gleichwertig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 12 : 9 = □ : 3"
@@ -14896,6 +15009,7 @@
    "t": "gleichwertig",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 3 : 2 = 24 : □"
@@ -14911,6 +15025,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 4 : 9 = 36 : □"
@@ -14926,6 +15041,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 9 : 10 = 63 : □"
@@ -14941,6 +15057,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 2 : 9 = 6 : □"
@@ -14956,6 +15073,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 18 : 66 = □ : 11"
@@ -14991,6 +15109,7 @@
    "t": "gleichwertig",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ergänze: 2 : 7 = □ : 42"

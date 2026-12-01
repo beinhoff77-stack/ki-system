@@ -1181,6 +1181,7 @@
    "t": "logarithmus",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₂(1/2)."
@@ -1196,6 +1197,7 @@
    "t": "logarithmus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₄(1/4)."
@@ -1211,6 +1213,7 @@
    "t": "logarithmus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₄(1/16)."
@@ -1226,6 +1229,7 @@
    "t": "logarithmus",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₃(1/9)."
@@ -1256,6 +1260,7 @@
    "t": "logarithmus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₅(1/5)."
@@ -1271,6 +1276,7 @@
    "t": "logarithmus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₄(1/64)."
@@ -1286,6 +1292,7 @@
    "t": "logarithmus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₅(1/25)."
@@ -1301,6 +1308,7 @@
    "t": "logarithmus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₂(1/4)."
@@ -1316,6 +1324,7 @@
    "t": "logarithmus",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₃(1)."
@@ -1893,6 +1902,7 @@
    "t": "gleiche_basis",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5^(x + 4) = 25."
@@ -1908,6 +1918,7 @@
    "t": "gleiche_basis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5^(x + 3) = 5."
@@ -1938,6 +1949,7 @@
    "t": "gleiche_basis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 2^(x + 2) = 8."
@@ -1953,6 +1965,7 @@
    "t": "gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3^(x − 2) = 1/3."
@@ -1968,6 +1981,7 @@
    "t": "gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3^(x + 2) = 9."
@@ -1983,6 +1997,7 @@
    "t": "gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3^(x − 3) = 243."
@@ -1998,6 +2013,7 @@
    "t": "gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5^(x − 2) = 1/125."
@@ -2013,6 +2029,7 @@
    "t": "gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3^(x − 4) = 81."
@@ -2028,6 +2045,7 @@
    "t": "gleiche_basis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5^(x − 2) = 0,2."
@@ -2874,6 +2892,7 @@
    "t": "mit_log_loesen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 8 · 1,5^x = 64. Runde auf zwei Nachkommastellen."
@@ -2890,6 +2909,7 @@
    "t": "mit_log_loesen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5 · 1,2^x = 79. Runde auf zwei Nachkommastellen."
@@ -2906,6 +2926,7 @@
    "t": "mit_log_loesen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 9 · 0,8^x = 1,4. Runde auf zwei Nachkommastellen."
@@ -2922,6 +2943,7 @@
    "t": "mit_log_loesen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4 · 3^x = 39. Runde auf zwei Nachkommastellen."
@@ -2938,6 +2960,7 @@
    "t": "mit_log_loesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4 · 1,5^x = 55. Runde auf zwei Nachkommastellen."
@@ -2954,6 +2977,7 @@
    "t": "mit_log_loesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 6 · 0,5^x = 0,9. Runde auf zwei Nachkommastellen."
@@ -2970,6 +2994,7 @@
    "t": "mit_log_loesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 7 · 1,25^x = 80. Runde auf zwei Nachkommastellen."
@@ -2986,6 +3011,7 @@
    "t": "mit_log_loesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 2 · 1,2^x = 19. Runde auf zwei Nachkommastellen."
@@ -3002,6 +3028,7 @@
    "t": "mit_log_loesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 9 · 3^x = 11. Runde auf zwei Nachkommastellen."
@@ -3018,6 +3045,7 @@
    "t": "mit_log_loesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3 · 0,5^x = 1,3. Runde auf zwei Nachkommastellen."
@@ -3587,6 +3615,7 @@
    "t": "potenzregel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₃(27²) mit der Potenzregel."
@@ -3618,6 +3647,7 @@
    "t": "potenzregel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₅(125⁴) mit der Potenzregel."
@@ -3633,6 +3663,7 @@
    "t": "potenzregel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₂(4⁵) mit der Potenzregel."
@@ -3648,6 +3679,7 @@
    "t": "potenzregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5^x = 3^(x + 3). Runde auf zwei Nachkommastellen."
@@ -3664,6 +3696,7 @@
    "t": "potenzregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₂(4⁷) mit der Potenzregel."
@@ -3679,6 +3712,7 @@
    "t": "potenzregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt lg 5 ≈ 0,699. Berechne damit lg(5³) (ohne Taschenrechner)."
@@ -3694,6 +3728,7 @@
    "t": "potenzregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt lg 2 ≈ 0,301. Berechne damit lg(2⁵) (ohne Taschenrechner)."
@@ -3709,6 +3744,7 @@
    "t": "potenzregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Es gilt lg 3 ≈ 0,4771. Berechne damit lg(3⁶) (ohne Taschenrechner)."
@@ -3724,6 +3760,7 @@
    "t": "potenzregel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne log₂(8⁹) mit der Potenzregel."
@@ -5404,6 +5441,7 @@
    "t": "verstehen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand formt 5 · 5^x = 39 um zu 25^x = 39. Was stimmt?"
@@ -5424,6 +5462,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand formt 4 · 3^x = 56 um zu 12^x = 56. Was stimmt?"
@@ -5464,6 +5503,7 @@
    "t": "verstehen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist falsch?"
@@ -5484,6 +5524,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist falsch?"
@@ -5504,6 +5545,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand formt 4 · 2^x = 40 um zu 8^x = 40. Was stimmt?"
@@ -5524,6 +5566,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand formt 3 · 3^x = 83 um zu 9^x = 83. Was stimmt?"
@@ -5605,6 +5648,7 @@
    "t": "verstehen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist falsch?"

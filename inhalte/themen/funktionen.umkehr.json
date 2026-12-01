@@ -1198,6 +1198,7 @@
    "t": "umkehrbar",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die gezeichnete Funktion (auf ganz ℝ) umkehrbar?",
@@ -1239,6 +1240,7 @@
    "t": "umkehrbar",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Tabelle zeigt alle Werte einer Funktion f. Ist f umkehrbar?",
@@ -1277,6 +1279,7 @@
    "t": "umkehrbar",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Tabelle zeigt alle Werte einer Funktion f. Ist f umkehrbar?",
@@ -1315,6 +1318,7 @@
    "t": "umkehrbar",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die gezeichnete Funktion (auf ganz ℝ) umkehrbar?",
@@ -1356,6 +1360,7 @@
    "t": "umkehrbar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die gezeichnete Funktion (auf ganz ℝ) umkehrbar?",
@@ -1397,6 +1402,7 @@
    "t": "umkehrbar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die gezeichnete Funktion (auf ganz ℝ) umkehrbar?",
@@ -1438,6 +1444,7 @@
    "t": "umkehrbar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Tabelle zeigt alle Werte einer Funktion f. Ist f umkehrbar?",
@@ -1478,6 +1485,7 @@
    "t": "umkehrbar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die gezeichnete Funktion (auf ganz ℝ) umkehrbar?",
@@ -1519,6 +1527,7 @@
    "t": "umkehrbar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Tabelle zeigt alle Werte einer Funktion f. Ist f umkehrbar?",
@@ -1557,6 +1566,7 @@
    "t": "umkehrbar",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Ist die gezeichnete Funktion (auf ganz ℝ) umkehrbar?",
@@ -2259,6 +2269,7 @@
    "t": "werte",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = −4x + 6. Berechne f⁻¹(26)."
@@ -2274,6 +2285,7 @@
    "t": "werte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "f(x) = −x − 2 hat die Definitionsmenge D = [0; 2]. Gib die Definitionsmenge von f⁻¹ an.",
@@ -2297,6 +2309,7 @@
    "t": "werte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "f(x) = 2x − 4 hat die Definitionsmenge D = [−2; 3]. Gib die Definitionsmenge von f⁻¹ an.",
@@ -2320,6 +2333,7 @@
    "t": "werte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "f(x) = −3x − 6 hat die Definitionsmenge D = [−2; 4]. Gib die Definitionsmenge von f⁻¹ an.",
@@ -2343,6 +2357,7 @@
    "t": "werte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "f(x) = 3x − 7 hat die Definitionsmenge D = [0; 1]. Gib die Definitionsmenge von f⁻¹ an.",
@@ -2366,6 +2381,7 @@
    "t": "werte",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "luecken",
    "f": {
     "text": "f(x) = −4x + 3 hat die Definitionsmenge D = [−4; 1]. Gib die Definitionsmenge von f⁻¹ an.",
@@ -2419,6 +2435,7 @@
    "t": "werte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 4x + 4. Berechne f⁻¹(−28)."
@@ -2434,6 +2451,7 @@
    "t": "werte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = −2x + 2. Berechne f⁻¹(12)."
@@ -3134,6 +3152,7 @@
    "t": "linear",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = −x − 4. f⁻¹(x) = ?",
@@ -3157,6 +3176,7 @@
    "t": "linear",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = 0,2x − 1,2. f⁻¹(x) = ?",
@@ -3180,6 +3200,7 @@
    "t": "linear",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = x − 1. f⁻¹(x) = ?",
@@ -3203,6 +3224,7 @@
    "t": "linear",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = 0,2x − 0,6. f⁻¹(x) = ?",
@@ -3226,6 +3248,7 @@
    "t": "linear",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = 0,5x + 2. f⁻¹(x) = ?",
@@ -3249,6 +3272,7 @@
    "t": "linear",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = −x + 2. f⁻¹(x) = ?",
@@ -3272,6 +3296,7 @@
    "t": "linear",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = −0,5x − 1. f⁻¹(x) = ?",
@@ -3295,6 +3320,7 @@
    "t": "linear",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = 0,25x + 1,5. f⁻¹(x) = ?",
@@ -3318,6 +3344,7 @@
    "t": "linear",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = 0,25x − 0,75. f⁻¹(x) = ?",
@@ -3341,6 +3368,7 @@
    "t": "linear",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Bestimme die Umkehrfunktion von f(x) = x − 3. f⁻¹(x) = ?",
@@ -3922,6 +3950,7 @@
    "t": "quadratisch",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = (x − 3)² + 3 mit x ≥ 3. Berechne f⁻¹(67)."
@@ -3937,6 +3966,7 @@
    "t": "quadratisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = (x − 2)² − 4 mit x ≥ 2. Berechne f⁻¹(−3)."
@@ -3972,6 +4002,7 @@
    "t": "quadratisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = (x + 2)² − 5 mit x ≥ −2. Berechne f⁻¹(59)."
@@ -3987,6 +4018,7 @@
    "t": "quadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = (x − 3)² − 6 mit x ≥ 3. Berechne f⁻¹(−5)."
@@ -4002,6 +4034,7 @@
    "t": "quadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = (x − 5)² − 3 mit x ≥ 5. Berechne f⁻¹(61)."
@@ -4017,6 +4050,7 @@
    "t": "quadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = (x + 5)² + 5 mit x ≥ −5. Berechne f⁻¹(86)."
@@ -4052,6 +4086,7 @@
    "t": "quadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = (x + 5)² + 6 mit x ≥ −5. Berechne f⁻¹(7)."
@@ -4067,6 +4102,7 @@
    "t": "quadratisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = (x − 2)² + 4 mit x ≥ 2. Berechne f⁻¹(85)."
@@ -4627,6 +4663,7 @@
    "t": "exp_log",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 2ˣ − 1. Berechne f⁻¹(127)."
@@ -4677,6 +4714,7 @@
    "t": "exp_log",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 10ˣ − 2. Berechne f⁻¹(98)."
@@ -4692,6 +4730,7 @@
    "t": "exp_log",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 10ˣ − 1. Berechne f⁻¹(99 999)."
@@ -4707,6 +4746,7 @@
    "t": "exp_log",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 3ˣ − 1. Berechne f⁻¹(242)."
@@ -4722,6 +4762,7 @@
    "t": "exp_log",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 3ˣ − 2. Berechne f⁻¹(79)."
@@ -4737,6 +4778,7 @@
    "t": "exp_log",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "f(x) = 2ˣ − 1. Berechne f⁻¹(15)."
@@ -5425,6 +5467,7 @@
    "t": "spiegeln",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "P(7 | −8) wird an der Geraden y = x gespiegelt. Wo liegt der Bildpunkt?"
@@ -5445,6 +5488,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Der Punkt P(1 | 4) liegt auf der gezeichneten Geraden f. Welcher Punkt liegt auf f⁻¹?",
@@ -5500,6 +5544,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Der Punkt P(−3 | −7) liegt auf der gezeichneten Geraden f. Welcher Punkt liegt auf f⁻¹?",
@@ -5555,6 +5600,7 @@
    "t": "spiegeln",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Der Punkt P(3 | −7) liegt auf der gezeichneten Geraden f. Welcher Punkt liegt auf f⁻¹?",
@@ -5610,6 +5656,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "P(−4 | −8) wird an der Geraden y = x gespiegelt. Wo liegt der Bildpunkt?"
@@ -5630,6 +5677,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Der Punkt P(2 | 2) liegt auf der gezeichneten Geraden f. Welcher Punkt liegt auf f⁻¹?",
@@ -5685,6 +5733,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "P(5 | 8) wird an der Geraden y = x gespiegelt. Wo liegt der Bildpunkt?"
@@ -5705,6 +5754,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "P(−4 | −7) wird an der Geraden y = x gespiegelt. Wo liegt der Bildpunkt?"
@@ -5745,6 +5795,7 @@
    "t": "spiegeln",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "P(5 | −8) wird an der Geraden y = x gespiegelt. Wo liegt der Bildpunkt?"

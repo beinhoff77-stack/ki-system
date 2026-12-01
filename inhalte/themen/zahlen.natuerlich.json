@@ -1598,6 +1598,7 @@
    "t": "stellenwert",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welche Ziffer steht in 684 000 an der Zehntausenderstelle?"
@@ -1613,6 +1614,7 @@
    "t": "stellenwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In 356 800 wird die Ziffer an der Tausenderstelle um 1 größer. Um wie viel wird die Zahl größer?"
@@ -1628,6 +1630,7 @@
    "t": "stellenwert",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In 85 092 630 wird die Ziffer an der Tausenderstelle um 1 größer. Um wie viel wird die Zahl größer?"
@@ -1643,6 +1646,7 @@
    "t": "stellenwert",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "In 5 475 508 wird die Ziffer an der Hunderterstelle um 1 größer. Um wie viel wird die Zahl größer?"
@@ -1658,6 +1662,7 @@
    "t": "stellenwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welche Ziffer steht in 4 860 340 an der Zehntausenderstelle?"
@@ -1673,6 +1678,7 @@
    "t": "stellenwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welche Ziffer steht in 360 694 an der Hunderttausenderstelle?"
@@ -1715,6 +1721,7 @@
    "t": "stellenwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Welche Ziffer steht in 1 059 588 an der Millionenstelle?"
@@ -1730,6 +1737,7 @@
    "t": "stellenwert",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "In 7 540 910 wird die Ziffer an der Zehntausenderstelle um 1 größer. Um wie viel wird die Zahl größer?"
@@ -2939,6 +2947,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 2 000 088?"
@@ -2959,6 +2968,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 100 009 480?"
@@ -2979,6 +2989,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 3 407 600?"
@@ -2999,6 +3010,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 941 083 400?"
@@ -3019,6 +3031,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 63 020 080?"
@@ -3039,6 +3052,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 41 050 304?"
@@ -3059,6 +3073,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 209 120 503?"
@@ -3079,6 +3094,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 75 306 000?"
@@ -3099,6 +3115,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 99 000 952?"
@@ -3119,6 +3136,7 @@
    "t": "ziffern_zu_zahlwort",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liest man 730 160 060?"
@@ -3792,6 +3810,7 @@
    "t": "strahl_ablesen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3815,6 +3834,7 @@
    "t": "strahl_ablesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3838,6 +3858,7 @@
    "t": "strahl_ablesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3861,6 +3882,7 @@
    "t": "strahl_ablesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3884,6 +3906,7 @@
    "t": "strahl_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3907,6 +3930,7 @@
    "t": "strahl_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3930,6 +3954,7 @@
    "t": "strahl_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3953,6 +3978,7 @@
    "t": "strahl_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3976,6 +4002,7 @@
    "t": "strahl_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -3999,6 +4026,7 @@
    "t": "strahl_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl zeigt der Pfeil?",
@@ -4642,6 +4670,7 @@
    "t": "strahl_eintragen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 5 100 liegt.",
@@ -4664,6 +4693,7 @@
    "t": "strahl_eintragen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 2 500 liegt.",
@@ -4686,6 +4716,7 @@
    "t": "strahl_eintragen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 1 100 liegt.",
@@ -4708,6 +4739,7 @@
    "t": "strahl_eintragen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 5 050 liegt.",
@@ -4730,6 +4762,7 @@
    "t": "strahl_eintragen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 2 015 liegt.",
@@ -4752,6 +4785,7 @@
    "t": "strahl_eintragen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 1 300 liegt.",
@@ -4774,6 +4808,7 @@
    "t": "strahl_eintragen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 2 050 liegt.",
@@ -4796,6 +4831,7 @@
    "t": "strahl_eintragen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 5 035 liegt.",
@@ -4818,6 +4854,7 @@
    "t": "strahl_eintragen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 425 liegt.",
@@ -4840,6 +4877,7 @@
    "t": "strahl_eintragen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "markierung",
    "f": {
     "text": "Tippe die Markierung an, an der 5 050 liegt.",
@@ -5374,6 +5412,7 @@
    "t": "vergleichen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 676 570 □ 676 370?"
@@ -5393,6 +5432,7 @@
    "t": "vergleichen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 2 349 037 □ 2 349 637?"
@@ -5412,6 +5452,7 @@
    "t": "vergleichen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 2 808 773 □ 2 809 773?"
@@ -5431,6 +5472,7 @@
    "t": "vergleichen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 8 343 168 □ 8 303 168?"
@@ -5450,6 +5492,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 767 891 □ 767 899?"
@@ -5469,6 +5512,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 8 782 119 □ 8 732 119?"
@@ -5488,6 +5532,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 529 698 □ 529 608?"
@@ -5507,6 +5552,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 6 333 351 □ 6 333 381?"
@@ -5526,6 +5572,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 629 765 □ 623 765?"
@@ -5545,6 +5592,7 @@
    "t": "vergleichen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welches Zeichen gehört zwischen 133 911 □ 139 911?"
@@ -6114,6 +6162,7 @@
    "t": "runden_regel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 5 851 923 auf Hunderttausender."
@@ -6129,6 +6178,7 @@
    "t": "runden_regel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 646 927 auf Hunderttausender."
@@ -6144,6 +6194,7 @@
    "t": "runden_regel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 5 203 677 auf Hunderttausender."
@@ -6174,6 +6225,7 @@
    "t": "runden_regel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 212 190 auf Zehntausender."
@@ -6189,6 +6241,7 @@
    "t": "runden_regel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 5 169 517 auf Zehntausender."
@@ -6204,6 +6257,7 @@
    "t": "runden_regel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 5 005 246 auf Hunderttausender."
@@ -6219,6 +6273,7 @@
    "t": "runden_regel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 432 446 auf Zehntausender."
@@ -6234,6 +6289,7 @@
    "t": "runden_regel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 2 325 053 auf Zehntausender."
@@ -6791,6 +6847,7 @@
    "t": "runden_uebertrag",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 9 989 937 auf Tausender."
@@ -6806,6 +6863,7 @@
    "t": "runden_uebertrag",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 96 525 auf Zehntausender."
@@ -6821,6 +6879,7 @@
    "t": "runden_uebertrag",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 95 382 auf Zehntausender."
@@ -6836,6 +6895,7 @@
    "t": "runden_uebertrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 799 973 auf Tausender."
@@ -6851,6 +6911,7 @@
    "t": "runden_uebertrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 99 887 auf Tausender."
@@ -6881,6 +6942,7 @@
    "t": "runden_uebertrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 49 857 auf Tausender."
@@ -6896,6 +6958,7 @@
    "t": "runden_uebertrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 399 697 auf Tausender."
@@ -6911,6 +6974,7 @@
    "t": "runden_uebertrag",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Runde 8 197 636 auf Zehntausender."
@@ -7434,6 +7498,7 @@
    "t": "runden_sinnvoll",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Bei welcher Zahl ist Runden sinnvoll?"
@@ -7453,6 +7518,7 @@
    "t": "runden_sinnvoll",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Bei welcher Zahl ist Runden sinnvoll?"
@@ -7492,6 +7558,7 @@
    "t": "runden_sinnvoll",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Bei welcher Zahl ist Runden sinnvoll?"
@@ -7531,6 +7598,7 @@
    "t": "runden_sinnvoll",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Bei welcher Zahl ist Runden sinnvoll?"
@@ -7570,6 +7638,7 @@
    "t": "runden_sinnvoll",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Bei welcher Zahl ist Runden sinnvoll?"
@@ -7589,6 +7658,7 @@
    "t": "runden_sinnvoll",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "auswahl",
    "f": {
     "text": "Bei welcher Zahl ist Runden sinnvoll?"
@@ -8050,6 +8120,7 @@
    "t": "unendlich",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt der Nachfolger von 300 999 999?"
@@ -8065,6 +8136,7 @@
    "t": "unendlich",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt der Nachfolger von 2 009 999?"
@@ -8080,6 +8152,7 @@
    "t": "unendlich",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt die kleinste 6-stellige Zahl?"
@@ -8095,6 +8168,7 @@
    "t": "unendlich",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt die kleinste 9-stellige Zahl?"
@@ -8110,6 +8184,7 @@
    "t": "unendlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt die größte 5-stellige Zahl?"
@@ -8125,6 +8200,7 @@
    "t": "unendlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt der Nachfolger von 600 999?"
@@ -8140,6 +8216,7 @@
    "t": "unendlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt der Nachfolger von 5 009 999 999?"
@@ -8155,6 +8232,7 @@
    "t": "unendlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt die größte 7-stellige Zahl?"
@@ -8170,6 +8248,7 @@
    "t": "unendlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt die größte 8-stellige Zahl?"
@@ -8185,6 +8264,7 @@
    "t": "unendlich",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Wie heißt der Nachfolger von 90 099 999?"
@@ -8601,6 +8681,7 @@
    "t": "roemisch_schreiben",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist MMMCCCLXIV?"
@@ -8616,6 +8697,7 @@
    "t": "roemisch_schreiben",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe 247 als römische Zahl."
@@ -8630,6 +8712,7 @@
    "t": "roemisch_schreiben",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist CCXCVI?"
@@ -8645,6 +8728,7 @@
    "t": "roemisch_schreiben",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe 444 als römische Zahl."
@@ -8659,6 +8743,7 @@
    "t": "roemisch_schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe 830 als römische Zahl."
@@ -8673,6 +8758,7 @@
    "t": "roemisch_schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist MMMCCCXII?"
@@ -8688,6 +8774,7 @@
    "t": "roemisch_schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe 3 071 als römische Zahl."
@@ -8702,6 +8789,7 @@
    "t": "roemisch_schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist DCLXXXIII?"
@@ -8717,6 +8805,7 @@
    "t": "roemisch_schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe 1 059 als römische Zahl."
@@ -8731,6 +8820,7 @@
    "t": "roemisch_schreiben",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist CCXCVII?"
@@ -9618,6 +9708,7 @@
    "t": "roemisch_system",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In welcher Zahl hat die Ziffer 4 den größten Wert?"
@@ -9637,6 +9728,7 @@
    "t": "roemisch_system",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In welcher Zahl hat die Ziffer 9 den größten Wert?"
@@ -9656,6 +9748,7 @@
    "t": "roemisch_system",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Warum braucht 3 600 mit Ziffern eine 0, die römische Schreibweise MMMDC aber nicht?"
@@ -9676,6 +9769,7 @@
    "t": "roemisch_system",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Warum braucht 205 mit Ziffern eine 0, die römische Schreibweise CCV aber nicht?"
@@ -9696,6 +9790,7 @@
    "t": "roemisch_system",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In welcher Zahl hat die Ziffer 9 den größten Wert?"
@@ -9715,6 +9810,7 @@
    "t": "roemisch_system",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In welcher Zahl hat die Ziffer 6 den größten Wert?"
@@ -9734,6 +9830,7 @@
    "t": "roemisch_system",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Warum braucht 608 mit Ziffern eine 0, die römische Schreibweise DCVIII aber nicht?"
@@ -9754,6 +9851,7 @@
    "t": "roemisch_system",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In welcher Zahl hat die Ziffer 9 den größten Wert?"
@@ -9773,6 +9871,7 @@
    "t": "roemisch_system",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In welcher Zahl hat die Ziffer 6 den größten Wert?"
@@ -9792,6 +9891,7 @@
    "t": "roemisch_system",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "In welcher Zahl hat die Ziffer 9 den größten Wert?"
@@ -9811,6 +9911,7 @@
    "t": "dualsystem",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist die Zweierzahl 1101?"
@@ -9826,6 +9927,7 @@
    "t": "dualsystem",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist die Zweierzahl 10101?"
@@ -9841,6 +9943,7 @@
    "t": "dualsystem",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe die Zahl 9 im Zweiersystem."
@@ -9855,6 +9958,7 @@
    "t": "dualsystem",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe die Zahl 26 im Zweiersystem."
@@ -9869,6 +9973,7 @@
    "t": "dualsystem",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist die Zweierzahl 111?"
@@ -9884,6 +9989,7 @@
    "t": "dualsystem",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist die Zweierzahl 10010?"
@@ -9899,6 +10005,7 @@
    "t": "dualsystem",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Welche Zahl ist die Zweierzahl 11110?"
@@ -9914,6 +10021,7 @@
    "t": "dualsystem",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe die Zahl 12 im Zweiersystem."
@@ -9928,6 +10036,7 @@
    "t": "dualsystem",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe die Zahl 17 im Zweiersystem."
@@ -9942,6 +10051,7 @@
    "t": "dualsystem",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "text",
    "f": {
     "text": "Schreibe die Zahl 28 im Zweiersystem."

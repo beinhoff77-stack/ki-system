@@ -1789,6 +1789,7 @@
    "t": "ablesen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib den y-Achsenabschnitt t der Geraden y = 2 − 2x an."
@@ -1804,6 +1805,7 @@
    "t": "ablesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Bild zeigt eine Gerade mit Steigungsdreieck. Wie groß ist die Steigung m?",
@@ -1909,6 +1911,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib die Steigung m der Geraden y = −4 − 5x an."
@@ -1924,6 +1927,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib den y-Achsenabschnitt t der Geraden y = 2x + 9 an."
@@ -1939,6 +1943,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Bild zeigt eine Gerade mit Steigungsdreieck. Wie groß ist die Steigung m?",
@@ -1998,6 +2003,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Das Bild zeigt eine Gerade mit Steigungsdreieck. Wie groß ist die Steigung m?",
@@ -2057,6 +2063,7 @@
    "t": "ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gib den y-Achsenabschnitt t der Geraden y = −2x − 5 an."
@@ -2837,6 +2844,7 @@
    "t": "zwei_punkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet für P(3 | 5), Q(4 | 8): m = (8 − 5) : (3 − 4) = −3. Was ist falsch?"
@@ -2857,6 +2865,7 @@
    "t": "zwei_punkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet für P(−2 | −1), Q(5 | −22): m = (−22 − (−1)) : (−2 − 5) = 3. Was ist falsch?"
@@ -2893,6 +2902,7 @@
    "t": "zwei_punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne die Steigung der Geraden durch P(−3 | 0) und Q(−4 | 2,75)."
@@ -2954,6 +2964,7 @@
    "t": "zwei_punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet für P(2 | 4), Q(3 | 0): m = (3 − 2) : (0 − 4) = −0,25. Was ist falsch?"
@@ -2974,6 +2985,7 @@
    "t": "zwei_punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet für P(−1 | 1), Q(4 | −19): m = (−19 − 1) : (−1 − 4) = 4. Was ist falsch?"
@@ -3009,6 +3021,7 @@
    "t": "zwei_punkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Jemand rechnet für P(−3 | −1), Q(2 | 4): m = (4 − (−1)) : (−3 − 2) = −1. Was ist falsch?"
@@ -3657,6 +3670,7 @@
    "t": "proportional",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(3 | 12). Berechne y für x = 6."
@@ -3672,6 +3686,7 @@
    "t": "proportional",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(−1 | −1). Berechne y für x = 6."
@@ -3687,6 +3702,7 @@
    "t": "proportional",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(−3 | −5,25). Berechne y für x = 1."
@@ -3702,6 +3718,7 @@
    "t": "proportional",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(3 | 15). Berechne y für x = 11."
@@ -3733,6 +3750,7 @@
    "t": "proportional",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(2 | −9). Berechne y für x = −4."
@@ -3748,6 +3766,7 @@
    "t": "proportional",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(−5 | 3,75). Berechne y für x = −6."
@@ -3763,6 +3782,7 @@
    "t": "proportional",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(5 | −5). Berechne y für x = −4."
@@ -3778,6 +3798,7 @@
    "t": "proportional",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(−5 | −5). Berechne y für x = 9."
@@ -3793,6 +3814,7 @@
    "t": "proportional",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(5 | −3,75). Berechne y für x = 8."
@@ -3808,6 +3830,7 @@
    "t": "proportional",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Die Gerade y = k · x geht durch P(1 | 1,75). Berechne y für x = 6."
@@ -4506,6 +4529,7 @@
    "t": "aufstellen",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Eine Gerade hat die Steigung −4 und geht durch P(1 | −13). Gib den Funktionsterm an.",
@@ -4529,6 +4553,7 @@
    "t": "aufstellen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Eine Gerade hat die Steigung −5 und geht durch P(2 | −2). Gib den Funktionsterm an.",
@@ -4598,6 +4623,7 @@
    "t": "aufstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Eine Gerade hat die Steigung −4 und geht durch P(−3 | 3). Gib den Funktionsterm an.",
@@ -4621,6 +4647,7 @@
    "t": "aufstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Eine Gerade hat die Steigung −2 und geht durch P(−2 | 11). Gib den Funktionsterm an.",
@@ -4644,6 +4671,7 @@
    "t": "aufstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Eine Gerade hat die Steigung −3 und geht durch P(−4 | 5). Gib den Funktionsterm an.",
@@ -4690,6 +4718,7 @@
    "t": "aufstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Eine Gerade hat die Steigung −4 und geht durch P(−2 | 10). Gib den Funktionsterm an.",
@@ -4713,6 +4742,7 @@
    "t": "aufstellen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Eine Gerade hat die Steigung −1 und geht durch P(−3 | 4). Gib den Funktionsterm an.",
@@ -5425,6 +5455,7 @@
    "t": "schnittpunkte",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schnittpunkt von g: y = −3x + 8 und h: y = 4x − 6.",
@@ -5448,6 +5479,7 @@
    "t": "schnittpunkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schnittpunkt von g: y = −2x − 7 und h: y = 2x + 13.",
@@ -5471,6 +5503,7 @@
    "t": "schnittpunkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schnittpunkt von g: y = 4x − 5 und h: y = 2x − 7.",
@@ -5494,6 +5527,7 @@
    "t": "schnittpunkte",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittpunkt S von g: y = −3x + 7 und h: y = −5x + 3. Gib die x-Koordinate an."
@@ -5525,6 +5559,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schnittpunkt von g: y = −2x und h: y = 4x − 12.",
@@ -5548,6 +5583,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schnittpunkt von g: y = 3x + 8 und h: y = 5x + 6.",
@@ -5571,6 +5607,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schnittpunkt von g: y = 4x + 5 und h: y = −2x − 19.",
@@ -5594,6 +5631,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne den Schnittpunkt S von g: y = 4x + 4 und h: y = −3x + 18. Gib die x-Koordinate an."
@@ -5609,6 +5647,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schnittpunkt von g: y = 3x + 8 und h: y = x + 16.",
@@ -5632,6 +5671,7 @@
    "t": "schnittpunkte",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne den Schnittpunkt von g: y = −5x + 3 und h: y = −2x − 15.",
@@ -6391,6 +6431,7 @@
    "t": "lage",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liegen die Geraden g: y = 4x − 5 und h: y = −0,25x − 4 zueinander?"
@@ -6411,6 +6452,7 @@
    "t": "lage",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liegen die Geraden g: y = −x + 6 und h: y = 0 zueinander?"
@@ -6431,6 +6473,7 @@
    "t": "lage",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liegen die Geraden g: y = 1,5x + 3 und h: y = 1,5x + 8 zueinander?"
@@ -6451,6 +6494,7 @@
    "t": "lage",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liegen die Geraden g: y = −2x + 3 und h: y = 0,5x − 1 zueinander?"
@@ -6506,6 +6550,7 @@
    "t": "lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liegen die Geraden g: y = x + 3 und h: y = −x − 4 zueinander?"
@@ -6526,6 +6571,7 @@
    "t": "lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liegen die Geraden g: y = −2,5x − 3 und h: y = 0,4x − 6 zueinander?"
@@ -6546,6 +6592,7 @@
    "t": "lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liegen die Geraden g: y = 1,5x + 4 und h: 2y = 3x + 8 zueinander?"
@@ -6581,6 +6628,7 @@
    "t": "lage",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Wie liegen die Geraden g: y = −2,5x − 1 und h: y = −2,5x + 1 zueinander?"
@@ -7344,6 +7392,7 @@
    "t": "deuten",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Handytarif: K(x) = 0,15x + 8 (x in Minuten, K in €). Wie viele Minuten wurde telefoniert, wenn 17 € zu zahlen sind?"
@@ -7404,6 +7453,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Handytarif: K(x) = 0,15x + 12 (x in Minuten, K in €). Wie viele Minuten wurde telefoniert, wenn 18 € zu zahlen sind?"
@@ -7434,6 +7484,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Handytarif: K(x) = 0,09x + 8 (x in Minuten, K in €). Wie viele Minuten wurde telefoniert, wenn 13,40 € zu zahlen sind?"
@@ -7479,6 +7530,7 @@
    "t": "deuten",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Ein Handytarif: K(x) = 0,05x + 10 (x in Minuten, K in €). Wie viele Minuten wurde telefoniert, wenn 11 € zu zahlen sind?"
@@ -8574,6 +8626,7 @@
    "t": "graph_ablesen",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Gerade geht durch die beiden markierten Gitterpunkte. Welche Gleichung gehört zu ihr?",
@@ -8712,6 +8765,7 @@
    "t": "graph_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Das Bild zeigt eine Gerade mit einem Steigungsdreieck aus ganzen Kästchen. Gib die Steigung m als gekürzten Bruch an.",
@@ -8769,6 +8823,7 @@
    "t": "graph_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Gerade geht durch die beiden markierten Gitterpunkte. Welche Gleichung gehört zu ihr?",
@@ -8817,6 +8872,7 @@
    "t": "graph_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Gerade geht durch die beiden markierten Gitterpunkte. Welche Gleichung gehört zu ihr?",
@@ -8888,6 +8944,7 @@
    "t": "graph_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Das Bild zeigt eine Gerade mit einem Steigungsdreieck aus ganzen Kästchen. Gib die Steigung m als gekürzten Bruch an.",
@@ -8945,6 +9002,7 @@
    "t": "graph_ablesen",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Die Gerade geht durch die beiden markierten Gitterpunkte. Welche Gleichung gehört zu ihr?",
@@ -9545,6 +9603,7 @@
    "t": "einsetzen",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x + 2. Berechne für k = 1 den y-Wert an der Stelle x = 4."
@@ -9560,6 +9619,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x − 2. Berechne für k = −1 den y-Wert an der Stelle x = −4."
@@ -9575,6 +9635,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x − 2. Berechne für k = 5 den y-Wert an der Stelle x = −3."
@@ -9590,6 +9651,7 @@
    "t": "einsetzen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = −3x + k. Berechne für k = −3 den y-Wert an der Stelle x = −1."
@@ -9605,6 +9667,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = (k + 2) · x + 2k. Berechne für k = −3 den y-Wert an der Stelle x = 5."
@@ -9620,6 +9683,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = (k + 3) · x + 2k. Berechne für k = 4 den y-Wert an der Stelle x = −3."
@@ -9635,6 +9699,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = (k + 3) · x + 2k. Berechne für k = −6 den y-Wert an der Stelle x = 6."
@@ -9650,6 +9715,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = (k + 3) · x + 2k. Berechne für k = 5 den y-Wert an der Stelle x = 5."
@@ -9665,6 +9731,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x − 5. Berechne für k = 5 den y-Wert an der Stelle x = 2."
@@ -9680,6 +9747,7 @@
    "t": "einsetzen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Gegeben ist die Schar y = k · x − 6. Berechne für k = −5 den y-Wert an der Stelle x = −1."
@@ -10250,6 +10318,7 @@
    "t": "wirkung",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches k ist die Gerade der Schar y = (k + 4) · x + 5 parallel zu y = 4x − 2?"
@@ -10265,6 +10334,7 @@
    "t": "wirkung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welche k fallen die Geraden der Schar y = (k + 1) · x − 2?"
@@ -10285,6 +10355,7 @@
    "t": "wirkung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches k ist die Gerade der Schar y = (k − 3) · x − 2 parallel zu y = x + 2?"
@@ -10300,6 +10371,7 @@
    "t": "wirkung",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches k ist die Gerade der Schar y = (k + 3) · x + 1 parallel zu y = 5x − 4?"
@@ -10315,6 +10387,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Was passiert mit den Geraden y = k · x − 2, wenn k größer wird (k > 0)?"
@@ -10335,6 +10408,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welche k fallen die Geraden der Schar y = (k − 4) · x + 1?"
@@ -10375,6 +10449,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "auswahl",
    "f": {
     "text": "Für welche k fallen die Geraden der Schar y = (k − 5) · x + 5?"
@@ -10395,6 +10470,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Was passiert mit den Geraden y = k · x + 1, wenn k größer wird (k > 0)?"
@@ -10415,6 +10491,7 @@
    "t": "wirkung",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Was passiert mit den Geraden y = k · x + 4, wenn k größer wird (k > 0)?"
@@ -10957,6 +11034,7 @@
    "t": "bueschel",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x − 5 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -10980,6 +11058,7 @@
    "t": "bueschel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x + 3) + 2 durch Q(−7 | 6)?"
@@ -10995,6 +11074,7 @@
    "t": "bueschel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x − 3) + 1 durch Q(−1 | 2)?"
@@ -11010,6 +11090,7 @@
    "t": "bueschel",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x − 4) + 3 durch Q(5 | −1)?"
@@ -11025,6 +11106,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x + 2 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -11048,6 +11130,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x − 4) + 2 durch Q(6 | −3)?"
@@ -11063,6 +11146,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x − 2 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -11086,6 +11170,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Für welches m geht die Gerade der Schar y = m · (x + 4) − 5 durch Q(−7 | −17)?"
@@ -11101,6 +11186,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x + 5 hat einen gemeinsamen Punkt. Gib ihn an.",
@@ -11124,6 +11210,7 @@
    "t": "bueschel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Die Schar y = m · x + 3 hat einen gemeinsamen Punkt. Gib ihn an.",

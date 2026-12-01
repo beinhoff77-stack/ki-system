@@ -1084,6 +1084,7 @@
    "t": "faktor",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird mit dem Faktor 1,04 multipliziert. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ angeben)"
@@ -1100,6 +1101,7 @@
    "t": "faktor",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird mit dem Faktor 1,75 multipliziert. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ angeben)"
@@ -1116,6 +1118,7 @@
    "t": "faktor",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird um 4 % verringert. Mit welchem Faktor multiplizierst du?"
@@ -1131,6 +1134,7 @@
    "t": "faktor",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird um 3 % erhöht. Mit welchem Faktor multiplizierst du?"
@@ -1146,6 +1150,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird um 18 % erhöht. Mit welchem Faktor multiplizierst du?"
@@ -1161,6 +1166,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird um 5 % erhöht. Mit welchem Faktor multiplizierst du?"
@@ -1176,6 +1182,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird mit dem Faktor 1,45 multipliziert. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ angeben)"
@@ -1192,6 +1199,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird um 18 % verringert. Mit welchem Faktor multiplizierst du?"
@@ -1207,6 +1215,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird mit dem Faktor 0,55 multipliziert. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ angeben)"
@@ -1223,6 +1232,7 @@
    "t": "faktor",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Ein Wert wird mit dem Faktor 0,85 multipliziert. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ angeben)"
@@ -1490,6 +1500,7 @@
    "t": "vermehrt",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrrad kostet 560 €. Der Preis steigt um 18 %. Wie hoch ist der neue Preis?"
@@ -1506,6 +1517,7 @@
    "t": "vermehrt",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrrad kostet 450 €. Der Preis steigt um 15 %. Wie hoch ist der neue Preis?"
@@ -1522,6 +1534,7 @@
    "t": "vermehrt",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Nettopreis beträgt 150 €. Dazu kommen 19 % Mehrwertsteuer. Wie hoch ist der Preis mit Mehrwertsteuer?"
@@ -1538,6 +1551,7 @@
    "t": "vermehrt",
    "p": "korrektur",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrrad kostet 380 €. Der Preis steigt um 12 %. Wie hoch ist der neue Preis?"
@@ -1554,6 +1568,7 @@
    "t": "vermehrt",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Nettopreis beträgt 20 €. Dazu kommen 19 % Mehrwertsteuer. Wie hoch ist der Preis mit Mehrwertsteuer?"
@@ -1570,6 +1585,7 @@
    "t": "vermehrt",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Nettopreis beträgt 200 €. Dazu kommen 19 % Mehrwertsteuer. Wie hoch ist der Preis mit Mehrwertsteuer?"
@@ -1586,6 +1602,7 @@
    "t": "vermehrt",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Nettopreis beträgt 500 €. Dazu kommen 19 % Mehrwertsteuer. Wie hoch ist der Preis mit Mehrwertsteuer?"
@@ -1602,6 +1619,7 @@
    "t": "vermehrt",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Fahrrad kostet 900 €. Der Preis steigt um 16 %. Wie hoch ist der neue Preis?"
@@ -1618,6 +1636,7 @@
    "t": "vermehrt",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Ein Nettopreis beträgt 120 €. Dazu kommen 19 % Mehrwertsteuer. Wie hoch ist der Preis mit Mehrwertsteuer?"
@@ -1902,6 +1921,7 @@
    "t": "vermindert",
    "p": "test",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Schule hat 200 Schüler. Die Schülerzahl sinkt um 4 %. Wie groß ist der neue Wert?"
@@ -1966,6 +1986,7 @@
    "t": "vermindert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Schule hat 500 Schüler. Die Schülerzahl sinkt um 2 %. Wie groß ist der neue Wert?"
@@ -1982,6 +2003,7 @@
    "t": "vermindert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Jacke kostet 40 €. Im Ausverkauf gibt es 18 % Rabatt. Wie hoch ist der neue Preis?"
@@ -1998,6 +2020,7 @@
    "t": "vermindert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Schule hat 800 Schüler. Die Schülerzahl sinkt um 4 %. Wie groß ist der neue Wert?"
@@ -2014,6 +2037,7 @@
    "t": "vermindert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Jacke kostet 80 €. Im Ausverkauf gibt es 3 % Rabatt. Wie hoch ist der neue Preis?"
@@ -2030,6 +2054,7 @@
    "t": "vermindert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Jacke kostet 60 €. Im Ausverkauf gibt es 35 % Rabatt. Wie hoch ist der neue Preis?"
@@ -2046,6 +2071,7 @@
    "t": "vermindert",
    "p": "sicherung",
    "s": 2,
+   "g": "einkleidung",
    "y": "zahl",
    "f": {
     "text": "Eine Schule hat 400 Schüler. Die Schülerzahl sinkt um 15 %. Wie groß ist der neue Wert?"
@@ -2348,6 +2374,7 @@
    "t": "zurueck",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach einer Erhöhung um 35 % kostet eine Ware 81 €. Wie viel kostete sie vorher?"
@@ -2364,6 +2391,7 @@
    "t": "zurueck",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 4 % Rabatt kostet eine Ware 480 €. Wie viel kostete sie ursprünglich?"
@@ -2380,6 +2408,7 @@
    "t": "zurueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 2 % Rabatt kostet eine Ware 294 €. Wie viel kostete sie ursprünglich?"
@@ -2396,6 +2425,7 @@
    "t": "zurueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 8 % Rabatt kostet eine Ware 36,80 €. Wie viel kostete sie ursprünglich?"
@@ -2412,6 +2442,7 @@
    "t": "zurueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 3 % Rabatt kostet eine Ware 349,20 €. Wie viel kostete sie ursprünglich?"
@@ -2428,6 +2459,7 @@
    "t": "zurueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach einer Erhöhung um 35 % kostet eine Ware 202,50 €. Wie viel kostete sie vorher?"
@@ -2444,6 +2476,7 @@
    "t": "zurueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 19 % Rabatt kostet eine Ware 40,50 €. Wie viel kostete sie ursprünglich?"
@@ -2460,6 +2493,7 @@
    "t": "zurueck",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Nach 45 % Rabatt kostet eine Ware 82,50 €. Wie viel kostete sie ursprünglich?"
@@ -2728,6 +2762,7 @@
    "t": "prozentsatz",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 20 € auf 19 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2744,6 +2779,7 @@
    "t": "prozentsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 200 € auf 194 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2760,6 +2796,7 @@
    "t": "prozentsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 40 € auf 70 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2776,6 +2813,7 @@
    "t": "prozentsatz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 20 € auf 35 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2792,6 +2830,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 80 € auf 82,40 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2808,6 +2847,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 800 € auf 824 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2824,6 +2864,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 20 € auf 19,60 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2840,6 +2881,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 800 € auf 816 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2856,6 +2898,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 120 € auf 48 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -2872,6 +2915,7 @@
    "t": "prozentsatz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich von 250 € auf 62,50 €. Um wie viel Prozent ändert er sich? (Zunahme positiv, Abnahme negativ)"
@@ -3142,6 +3186,7 @@
    "t": "mehrfach",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um −20 %, dann +10 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3158,6 +3203,7 @@
    "t": "mehrfach",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um −10 %, dann −20 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3174,6 +3220,7 @@
    "t": "mehrfach",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um −25 %, dann −5 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3190,6 +3237,7 @@
    "t": "mehrfach",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um −25 %, dann +10 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3206,6 +3254,7 @@
    "t": "mehrfach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um +10 %, dann −25 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3222,6 +3271,7 @@
    "t": "mehrfach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um +5 %, dann +10 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3238,6 +3288,7 @@
    "t": "mehrfach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um +50 %, dann −50 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3254,6 +3305,7 @@
    "t": "mehrfach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um +50 %, dann +10 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3270,6 +3322,7 @@
    "t": "mehrfach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um −50 %, dann +50 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3286,6 +3339,7 @@
    "t": "mehrfach",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Preis ändert sich nacheinander um +50 %, dann +20 %. Um wie viel Prozent hat er sich insgesamt geändert? (Zunahme positiv, Abnahme negativ)"
@@ -3603,6 +3657,7 @@
    "t": "argumente",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Preis mit 19 % Mehrwertsteuer beträgt 1190 €. Bekommt man den Nettopreis, wenn man 19 % von 1190 € abzieht?"
@@ -3623,6 +3678,7 @@
    "t": "argumente",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist mathematisch richtig begründet?"
@@ -3643,6 +3699,7 @@
    "t": "argumente",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Laden wirbt: „Erst 30 % Rabatt, an der Kasse noch einmal 20 %.“ Spart man 50 %?"
@@ -3663,6 +3720,7 @@
    "t": "argumente",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Laden wirbt: „Erst 10 % Rabatt, an der Kasse noch einmal 10 %.“ Spart man 20 %?"
@@ -3703,6 +3761,7 @@
    "t": "argumente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Preis mit 19 % Mehrwertsteuer beträgt 714 €. Bekommt man den Nettopreis, wenn man 19 % von 714 € abzieht?"
@@ -3723,6 +3782,7 @@
    "t": "argumente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Preis mit 19 % Mehrwertsteuer beträgt 119 €. Bekommt man den Nettopreis, wenn man 19 % von 119 € abzieht?"
@@ -3743,6 +3803,7 @@
    "t": "argumente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist mathematisch richtig begründet?"
@@ -3763,6 +3824,7 @@
    "t": "argumente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Aussage ist mathematisch richtig begründet?"
@@ -3783,6 +3845,7 @@
    "t": "argumente",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Laden wirbt: „Erst 30 % Rabatt, an der Kasse noch einmal 10 %.“ Spart man 40 %?"
@@ -5945,6 +6008,7 @@
    "t": "formel",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "2 000 € werden 6 Jahre mit 2,5 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -5979,6 +6043,7 @@
    "t": "formel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "4 000 € werden 11 Jahre mit 1,5 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -5996,6 +6061,7 @@
    "t": "formel",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "1 500 € werden 12 Jahre mit 5 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -6013,6 +6079,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 000 € werden 14 Jahre mit 10 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -6030,6 +6097,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "3 000 € werden 10 Jahre mit 8 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -6064,6 +6132,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "8 000 € werden 14 Jahre mit 4 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -6081,6 +6150,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "1 500 € werden 8 Jahre mit 4 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"
@@ -6098,6 +6168,7 @@
    "t": "formel",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "8 000 € werden 9 Jahre mit 10 % Zinseszins angelegt. Wie viel Zinsen bringt das insgesamt? (auf Cent)"

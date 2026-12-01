@@ -925,6 +925,7 @@
    "t": "definitionsmenge",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 9/(x − 2) = 1/(x + 9)."
@@ -945,6 +946,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 5/(x − 8) = 8/(x + 1)."
@@ -965,6 +967,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 1/(x − 9) = 2/(x + 7)."
@@ -985,6 +988,7 @@
    "t": "definitionsmenge",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 3/(x + 6) = 6/(x + 2)."
@@ -1020,6 +1024,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 9/(x − 6) = 1/(x + 4)."
@@ -1040,6 +1045,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 6/(x − 2) = 6/(x − 5)."
@@ -1060,6 +1066,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 2/(x + 9) = 8/(x − 5)."
@@ -1080,6 +1087,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 3/(x + 7) = 1/(x − 4)."
@@ -1100,6 +1108,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 3/(x − 3) = 8/(x + 9)."
@@ -1120,6 +1129,7 @@
    "t": "definitionsmenge",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Bestimme die Definitionsmenge von 1/(x − 5) = 4/(x − 9)."
@@ -1844,6 +1854,7 @@
    "t": "ein_bruch",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −30/(5x) = −3."
@@ -1859,6 +1870,7 @@
    "t": "ein_bruch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 54/(3x) = −3."
@@ -1874,6 +1886,7 @@
    "t": "ein_bruch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −12/(x + 4) = 2."
@@ -1889,6 +1902,7 @@
    "t": "ein_bruch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 168/(4x) = 6."
@@ -1919,6 +1933,7 @@
    "t": "ein_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −4 = −40/(x + 2)."
@@ -1934,6 +1949,7 @@
    "t": "ein_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −12/(3x) = 4."
@@ -1949,6 +1965,7 @@
    "t": "ein_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −4 = −12/(x + 2)."
@@ -1994,6 +2011,7 @@
    "t": "ein_bruch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse −36/(3x) = 2."
@@ -2687,6 +2705,7 @@
    "t": "ueber_kreuz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3/(x + 6) = 7/(x + 7)."
@@ -2702,6 +2721,7 @@
    "t": "ueber_kreuz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3/(x + 3) = 4/(x + 7)."
@@ -2717,6 +2737,7 @@
    "t": "ueber_kreuz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 2/(x + 1) = 1/(x − 6)."
@@ -2748,6 +2769,7 @@
    "t": "ueber_kreuz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 1/(x + 9) = 9/(x + 8)."
@@ -2763,6 +2785,7 @@
    "t": "ueber_kreuz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 4/(x + 7) = 8/(x + 6)."
@@ -2778,6 +2801,7 @@
    "t": "ueber_kreuz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 9/(x + 6) = 2/(x − 1)."
@@ -2793,6 +2817,7 @@
    "t": "ueber_kreuz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 6/(x − 2) = 5/(x + 4)."
@@ -2808,6 +2833,7 @@
    "t": "ueber_kreuz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 3/(x + 3) = 8/(x − 3)."
@@ -2823,6 +2849,7 @@
    "t": "ueber_kreuz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5/(x − 1) = 8/(x + 2)."
@@ -3491,6 +3518,7 @@
    "t": "hauptnenner",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 7/x − 4/(4x) = 1."
@@ -3506,6 +3534,7 @@
    "t": "hauptnenner",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 7/x − 9/(2x) = −1."
@@ -3521,6 +3550,7 @@
    "t": "hauptnenner",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 2/x − 1/(2x) = 1."
@@ -3536,6 +3566,7 @@
    "t": "hauptnenner",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 5/x + 2/(2x) = −1."
@@ -3567,6 +3598,7 @@
    "t": "hauptnenner",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 7/x + 3/(4x) = 1."
@@ -3582,6 +3614,7 @@
    "t": "hauptnenner",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 8/x − 5/(4x) = 1."
@@ -3597,6 +3630,7 @@
    "t": "hauptnenner",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 6/x − 9/(2x) = 1."
@@ -3612,6 +3646,7 @@
    "t": "hauptnenner",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 9/x − 7/(4x) = −2."
@@ -3627,6 +3662,7 @@
    "t": "hauptnenner",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 2/x + 9/(2x) = 2."
@@ -3642,6 +3678,7 @@
    "t": "hauptnenner",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse 6/x + 5/(5x) = −2."
@@ -4316,6 +4353,7 @@
    "t": "scheinloesung",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x + 8)/(x + 2) = 6/(x + 2) an."
@@ -4336,6 +4374,7 @@
    "t": "scheinloesung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x − 2)/(x + 2) = −4/(x + 2) an."
@@ -4376,6 +4415,7 @@
    "t": "scheinloesung",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x − 4)/(x − 2) = −2/(x − 2) an."
@@ -4411,6 +4451,7 @@
    "t": "scheinloesung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x + 8)/(x + 4) = −3/(x + 4) an."
@@ -4431,6 +4472,7 @@
    "t": "scheinloesung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x − 2)/(x − 1) = −4/(x − 1) an."
@@ -4451,6 +4493,7 @@
    "t": "scheinloesung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x + 1)/(x − 4) = 5/(x − 4) an."
@@ -4471,6 +4514,7 @@
    "t": "scheinloesung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x − 3)/(x − 7) = −12/(x − 7) an."
@@ -4491,6 +4535,7 @@
    "t": "scheinloesung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x − 3)/(x + 2) = 1/(x + 2) an."
@@ -4511,6 +4556,7 @@
    "t": "scheinloesung",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Gib die Lösungsmenge von (x + 7)/(x − 7) = 8/(x − 7) an."
@@ -5245,6 +5291,7 @@
    "t": "verhaeltnis",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Verhältnisgleichung 10 : x = 5 : 3."
@@ -5260,6 +5307,7 @@
    "t": "verhaeltnis",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Verhältnisgleichung 9 : x = 3 : 16."
@@ -5307,6 +5355,7 @@
    "t": "verhaeltnis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Verhältnisgleichung 11 : x = 5 : 13."
@@ -5322,6 +5371,7 @@
    "t": "verhaeltnis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Verhältnisgleichung 11 : x = 10 : 15."
@@ -5337,6 +5387,7 @@
    "t": "verhaeltnis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Verhältnisgleichung 2 : x = 2 : 11."
@@ -5352,6 +5403,7 @@
    "t": "verhaeltnis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Verhältnisgleichung 12 : x = 2 : 12."
@@ -5367,6 +5419,7 @@
    "t": "verhaeltnis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Verhältnisgleichung 12 : x = 6 : 11."
@@ -5382,6 +5435,7 @@
    "t": "verhaeltnis",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Verhältnisgleichung 5 : x = 6 : 12."
@@ -6281,6 +6335,7 @@
    "t": "graphisch",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 4/x = x − 3 mit den Graphen.",
@@ -6326,6 +6381,7 @@
    "t": "graphisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Graphen zu −5/x = x − 6 schneiden sich zweimal. Gib die größere Lösung an.",
@@ -6428,6 +6484,7 @@
    "t": "graphisch",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 10/x = x − 3 mit den Graphen.",
@@ -6473,6 +6530,7 @@
    "t": "graphisch",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der Graph von t(v) = 150/v schneidet t = 2,5. Bei welchem v?"
@@ -6489,6 +6547,7 @@
    "t": "graphisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 4/x = x + 3 mit den Graphen.",
@@ -6534,6 +6593,7 @@
    "t": "graphisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Graphen zu 3/x = x − 2 schneiden sich zweimal. Gib die größere Lösung an.",
@@ -6585,6 +6645,7 @@
    "t": "graphisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 12/x = x − 1 mit den Graphen.",
@@ -6630,6 +6691,7 @@
    "t": "graphisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse −4/x = x + 5 mit den Graphen.",
@@ -6675,6 +6737,7 @@
    "t": "graphisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "auswahl",
    "f": {
     "text": "Löse 4/x = x mit den Graphen.",
@@ -6720,6 +6783,7 @@
    "t": "graphisch",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Die Graphen zu −3/x = x − 4 schneiden sich zweimal. Gib die größere Lösung an.",
@@ -6771,6 +6835,7 @@
    "t": "graphisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der Graph von f(x) = 360/x schneidet y = 12. Bei welchem x?"
@@ -6786,6 +6851,7 @@
    "t": "graphisch",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Der Graph von k(x) = 200/x + 3 schneidet y = 7. Bei welchem x?"

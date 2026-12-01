@@ -2183,6 +2183,7 @@
    "t": "vorrang",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 11 · 6 − 8 : 2."
@@ -2198,6 +2199,7 @@
    "t": "vorrang",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 8 · 4 + 4 · 11."
@@ -2213,6 +2215,7 @@
    "t": "vorrang",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 10 · 10 + 10 · 9."
@@ -2228,6 +2231,7 @@
    "t": "vorrang",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 11 · 6 − 72 : 9."
@@ -2243,6 +2247,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 10 · 9 + 8 · 4."
@@ -2258,6 +2263,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 4 · 7 + 12 · 6."
@@ -2273,6 +2279,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 3 · 7 + 10 · 4."
@@ -2288,6 +2295,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 6 · 3 + 4 · 11."
@@ -2303,6 +2311,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 18 : 3 + 11 · 7."
@@ -2318,6 +2327,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 7 · 3 − 77 : 7."
@@ -2866,6 +2876,7 @@
    "t": "vorrang",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (99 + 54) : 9 + 2."
@@ -2881,6 +2892,7 @@
    "t": "vorrang",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (110 + 70) : 10 + 2."
@@ -2896,6 +2908,7 @@
    "t": "vorrang",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (9 + 6) · (17 − 11)."
@@ -2911,6 +2924,7 @@
    "t": "vorrang",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (60 + 144) : 12 + 10."
@@ -2926,6 +2940,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (5 + 2) · (10 − 6)."
@@ -2941,6 +2956,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (5 + 8) · (13 − 10)."
@@ -2956,6 +2972,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (2 + 9) · (22 − 12)."
@@ -2971,6 +2988,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (9 + 3) · (18 − 9)."
@@ -2986,6 +3004,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 52 − (5 · 9 − 12)."
@@ -3001,6 +3020,7 @@
    "t": "vorrang",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 52 − (8 · 6 − 5)."
@@ -3666,6 +3686,7 @@
    "t": "terme",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist (17 − 5) · 12?"
@@ -3686,6 +3707,7 @@
    "t": "terme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist (19 − 7) · 2?"
@@ -3706,6 +3728,7 @@
    "t": "terme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist 100 − 8 · 11?"
@@ -3726,6 +3749,7 @@
    "t": "terme",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist (15 − 5) · 12?"
@@ -3746,6 +3770,7 @@
    "t": "terme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist 11 + 5 · 10?"
@@ -3766,6 +3791,7 @@
    "t": "terme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist 118 − 11 · 10?"
@@ -3786,6 +3812,7 @@
    "t": "terme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist 91 − 7 · 12?"
@@ -3806,6 +3833,7 @@
    "t": "terme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist 136 − 11 · 12?"
@@ -3826,6 +3854,7 @@
    "t": "terme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist (9 − 2) · 5?"
@@ -3846,6 +3875,7 @@
    "t": "terme",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welche Art von Term ist (19 − 9) · 3?"
@@ -4397,6 +4427,7 @@
    "t": "gesetze",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 50 · 15 · 2"
@@ -4412,6 +4443,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 50 · 14 · 2"
@@ -4427,6 +4459,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 153 + 14 + 847 + 86"
@@ -4442,6 +4475,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 442 + 45 + 558 + 55"
@@ -4457,6 +4491,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 250 · 16 · 4"
@@ -4472,6 +4507,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 250 · 25 · 4"
@@ -4487,6 +4523,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 125 · 21 · 8"
@@ -4502,6 +4539,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 250 · 11 · 4"
@@ -4517,6 +4555,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 50 · 27 · 2"
@@ -4532,6 +4571,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 142 + 13 + 858 + 87"
@@ -5066,6 +5106,7 @@
    "t": "gesetze",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term hat denselben Wert wie 73 − 29 + 17?"
@@ -5085,6 +5126,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term hat denselben Wert wie 46 − 21 + 14?"
@@ -5104,6 +5146,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 142 − 58 − 42"
@@ -5119,6 +5162,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 216 − 65 − 16"
@@ -5134,6 +5178,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term hat denselben Wert wie 54 − 23 + 26?"
@@ -5153,6 +5198,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 327 − 71 − 27"
@@ -5168,6 +5214,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term hat denselben Wert wie 49 − 24 + 31?"
@@ -5187,6 +5234,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term hat denselben Wert wie 59 − 26 + 11?"
@@ -5206,6 +5254,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term hat denselben Wert wie 63 − 28 + 27?"
@@ -5225,6 +5274,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Term hat denselben Wert wie 79 − 16 + 41?"
@@ -5755,6 +5805,7 @@
    "t": "gesetze",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 7 · 496"
@@ -5770,6 +5821,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 9 · 30 + 9 · 70"
@@ -5785,6 +5837,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 9 · 297"
@@ -5800,6 +5853,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 8 · 189 − 8 · 89"
@@ -5815,6 +5869,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 11 · 199"
@@ -5830,6 +5885,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 5 · 61 + 5 · 39"
@@ -5845,6 +5901,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 6 · 199"
@@ -5860,6 +5917,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 8 · 14 + 8 · 36"
@@ -5875,6 +5933,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 6 · 996"
@@ -5890,6 +5949,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Rechne geschickt: 9 · 102 − 9 · 92"
@@ -6479,6 +6539,7 @@
    "t": "ganz",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−14) · (−12)."
@@ -6494,6 +6555,7 @@
    "t": "ganz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−6) · 15."
@@ -6509,6 +6571,7 @@
    "t": "ganz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−11) · (−9)."
@@ -6524,6 +6587,7 @@
    "t": "ganz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 6 · (−11)."
@@ -6539,6 +6603,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 8 · (−14)."
@@ -6554,6 +6619,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−15) · (−3)."
@@ -6569,6 +6635,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−3) · 3."
@@ -6603,6 +6670,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−12) · (−4)."
@@ -6618,6 +6686,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 4 · (−3)."
@@ -7180,6 +7249,7 @@
    "t": "ganz",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was ergibt 0 : 2?"
@@ -7199,6 +7269,7 @@
    "t": "ganz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 70 : (−10)."
@@ -7214,6 +7285,7 @@
    "t": "ganz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−132) : 12."
@@ -7229,6 +7301,7 @@
    "t": "ganz",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was ergibt 0 : 16?"
@@ -7248,6 +7321,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was ergibt 0 : 12?"
@@ -7267,6 +7341,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Was ergibt (−3) : 0?"
@@ -7286,6 +7361,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−10) : (−2)."
@@ -7301,6 +7377,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−21) : 3."
@@ -7316,6 +7393,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−22) : 11."
@@ -7331,6 +7409,7 @@
    "t": "ganz",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 8 : (−4)."
@@ -7888,6 +7967,7 @@
    "t": "verfahren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Überschlage 816 · 14. Runde dazu den ersten Faktor auf Hunderter, den zweiten auf Zehner und multipliziere."
@@ -7903,6 +7983,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Überschlage 867 · 86. Runde dazu den ersten Faktor auf Hunderter, den zweiten auf Zehner und multipliziere."
@@ -7933,6 +8014,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Überschlage 195 · 72. Runde dazu den ersten Faktor auf Hunderter, den zweiten auf Zehner und multipliziere."
@@ -7948,6 +8030,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Überschlage 259 · 60. Runde dazu den ersten Faktor auf Hunderter, den zweiten auf Zehner und multipliziere."
@@ -7978,6 +8061,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Überschlage 230 · 63. Runde dazu den ersten Faktor auf Hunderter, den zweiten auf Zehner und multipliziere."
@@ -8009,6 +8093,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Überschlage 168 · 17. Runde dazu den ersten Faktor auf Hunderter, den zweiten auf Zehner und multipliziere."
@@ -8024,6 +8109,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Überschlage 522 · 79. Runde dazu den ersten Faktor auf Hunderter, den zweiten auf Zehner und multipliziere."
@@ -8563,6 +8649,7 @@
    "t": "verfahren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 522 : 18"
@@ -8578,6 +8665,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 826 : 14"
@@ -8593,6 +8681,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 475 · 29"
@@ -8608,6 +8697,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 977 · 61"
@@ -8623,6 +8713,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 792 : 24"
@@ -8638,6 +8729,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 1 584 : 22"
@@ -8653,6 +8745,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 731 · 97"
@@ -8668,6 +8761,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 575 · 82"
@@ -8683,6 +8777,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 408 · 41"
@@ -8698,6 +8793,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne schriftlich: 329 · 47"
@@ -9184,6 +9280,7 @@
    "t": "gesetze",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne im Kopf: (−3 120) : 6"
@@ -9199,6 +9296,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Rechenweg passt zu 6 · 92?"
@@ -9219,6 +9317,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne im Kopf: 3 · (−22)"
@@ -9234,6 +9333,7 @@
    "t": "gesetze",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne im Kopf: 9 · 49"
@@ -9249,6 +9349,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne im Kopf: 7 · (−15)"
@@ -9264,6 +9365,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Rechenweg passt zu 8 · 88?"
@@ -9284,6 +9386,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne im Kopf: (−6) · 37"
@@ -9299,6 +9402,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne im Kopf: 4 270 : 7"
@@ -9314,6 +9418,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Rechne im Kopf: 9 · 199"
@@ -9329,6 +9434,7 @@
    "t": "gesetze",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Welcher Rechenweg passt zu 4 · 26?"
@@ -10002,6 +10108,7 @@
    "t": "gleichungen",
    "p": "test",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung (−81) : x = 9. Wie groß ist x?"
@@ -10017,6 +10124,7 @@
    "t": "gleichungen",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung (−8) · x = 48. Wie groß ist x?"
@@ -10032,6 +10140,7 @@
    "t": "gleichungen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung 50 : x = −10. Wie groß ist x?"
@@ -10047,6 +10156,7 @@
    "t": "gleichungen",
    "p": "korrektur",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung x : (−5) = 10. Wie groß ist x?"
@@ -10062,6 +10172,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung (−3) · x = −36. Wie groß ist x?"
@@ -10077,6 +10188,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung x · (−7) = 84. Wie groß ist x?"
@@ -10112,6 +10224,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung (−32) : x = −4. Wie groß ist x?"
@@ -10127,6 +10240,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung (−26) : x = 2. Wie groß ist x?"
@@ -10142,6 +10256,7 @@
    "t": "gleichungen",
    "p": "sicherung",
    "s": 2,
+   "g": "umkehr",
    "y": "zahl",
    "f": {
     "text": "Löse die Gleichung x : 11 = −6. Wie groß ist x?"
@@ -10651,6 +10766,7 @@
    "t": "verfahren",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Teile schriftlich: 5 130 : 19"
@@ -10666,6 +10782,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Teile schriftlich: 8 680 : 14"
@@ -10681,6 +10798,7 @@
    "t": "verfahren",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Teile schriftlich: 6 960 : 12"
@@ -10711,6 +10829,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Teile schriftlich: 15 050 : 25"
@@ -10726,6 +10845,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Teile schriftlich: 2 484 : 12"
@@ -10741,6 +10861,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Teile schriftlich: 37 620 : 38"
@@ -10771,6 +10892,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Teile schriftlich: 11 917 : 17"
@@ -10786,6 +10908,7 @@
    "t": "verfahren",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Teile schriftlich: 23 760 : 44"
@@ -11209,6 +11332,7 @@
    "t": "anwenden",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus der Klassenkasse gehen 250 € an den Bus. Den Rest teilen 4 Gruppen gleich auf, jede bekommt 50 €. Wie viel Euro waren in der Kasse?"
@@ -11225,6 +11349,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus der Klassenkasse gehen 80 € an den Bus. Den Rest teilen 3 Gruppen gleich auf, jede bekommt 55 €. Wie viel Euro waren in der Kasse?"
@@ -11241,6 +11366,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Aufzug fährt 4-mal je 2 Stockwerke nach unten und danach 6 Stockwerke nach oben. Er hält in Stockwerk 4. In welchem Stockwerk ist er losgefahren?"
@@ -11256,6 +11382,7 @@
    "t": "anwenden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Aufzug fährt 2-mal je 3 Stockwerke nach unten und danach 6 Stockwerke nach oben. Er hält in Stockwerk 4. In welchem Stockwerk ist er losgefahren?"
@@ -11271,6 +11398,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Aus der Klassenkasse gehen 220 € an den Bus. Den Rest teilen 6 Gruppen gleich auf, jede bekommt 44 €. Wie viel Euro waren in der Kasse?"
@@ -11337,6 +11465,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Aufzug fährt 2-mal je 5 Stockwerke nach unten und danach 6 Stockwerke nach oben. Er hält in Stockwerk 3. In welchem Stockwerk ist er losgefahren?"
@@ -11352,6 +11481,7 @@
    "t": "anwenden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Aufzug fährt 3-mal je 4 Stockwerke nach unten und danach 6 Stockwerke nach oben. Er hält in Stockwerk −2. In welchem Stockwerk ist er losgefahren?"

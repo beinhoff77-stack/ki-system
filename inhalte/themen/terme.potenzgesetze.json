@@ -739,6 +739,7 @@
    "t": "potenz_begriff",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne (4/5)³.",
@@ -762,6 +763,7 @@
    "t": "potenz_begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne (1/2)³.",
@@ -785,6 +787,7 @@
    "t": "potenz_begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−3)²."
@@ -800,6 +803,7 @@
    "t": "potenz_begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 0,5²."
@@ -815,6 +819,7 @@
    "t": "potenz_begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "luecken",
    "f": {
     "text": "Berechne (2/5)³.",
@@ -838,6 +843,7 @@
    "t": "potenz_begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne 0,3²."
@@ -853,6 +859,7 @@
    "t": "potenz_begriff",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Berechne (−5)²."
@@ -1455,6 +1462,7 @@
    "t": "negativer_exponent",
    "p": "test",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 1/32 als Potenz mit der Basis 2. Wie heißt der Exponent?"
@@ -1485,6 +1493,7 @@
    "t": "negativer_exponent",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 1/8 als Potenz mit der Basis 2. Wie heißt der Exponent?"
@@ -1515,6 +1524,7 @@
    "t": "negativer_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 1/16 als Potenz mit der Basis 2. Wie heißt der Exponent?"
@@ -2024,6 +2034,7 @@
    "t": "fehler_finden",
    "p": "test",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "f": {
     "text": "Ein Kind rechnet: 10⁻² = −100. Was ist falsch?"
@@ -2044,6 +2055,7 @@
    "t": "fehler_finden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Ein negativer Exponent bedeutet Kehrbruch, keine negative Zahl: 5⁻⁴ = 1/625.",
@@ -2064,6 +2076,7 @@
    "t": "fehler_finden",
    "p": "korrektur",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kind rechnet 0,3² = 0,9. Wie heißt das richtige Ergebnis?"
@@ -2098,6 +2111,7 @@
    "t": "fehler_finden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "auswahl",
    "a": [
     "Richtig wäre −10, denn man rechnet 5 · (−2).",
@@ -2118,6 +2132,7 @@
    "t": "fehler_finden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kind rechnet 2⁻⁴ = −16. Wie heißt das richtige Ergebnis als Dezimalzahl?"
@@ -2133,6 +2148,7 @@
    "t": "fehler_finden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kind rechnet (−3)² = −9. Wie heißt das richtige Ergebnis?"
@@ -2148,6 +2164,7 @@
    "t": "fehler_finden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kind rechnet 4³ = 12. Wie heißt das richtige Ergebnis?"
@@ -2182,6 +2199,7 @@
    "t": "fehler_finden",
    "p": "sicherung",
    "s": 2,
+   "g": "mehrschritt",
    "y": "zahl",
    "f": {
     "text": "Ein Kind rechnet −2⁴ = 16. Wie heißt das richtige Ergebnis?"
@@ -2388,6 +2406,7 @@
    "t": "negativer_exponent",
    "p": "korrektur",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 1/49 als Potenz mit der Basis 7. Wie heißt der Exponent?"
@@ -2403,6 +2422,7 @@
    "t": "negativer_exponent",
    "p": "sicherung",
    "s": 2,
+   "g": "darstellung",
    "y": "zahl",
    "f": {
     "text": "Schreibe 1/36 als Potenz mit der Basis 6. Wie heißt der Exponent?"

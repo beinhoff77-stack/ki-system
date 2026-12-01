@@ -1,6 +1,6 @@
 # ZD-S1 „Zieldatum je Kind“ – Schnittstelle für die App
 
-Stand 01.12.2026 · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
+Stand 01.12.2026, Fassung 2 (Entscheidungen des Nutzers „alle wie empfohlen“) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
 Pakete: `tools/tests/aus/zd_s1_probe.sql`, `tools/tests/aus/zd_s1_einspielen.sql` (= Migration), `zd_s1_md5_lesen.sql` (nur SELECT).
 Erzeuger: `tools/tests/zd_s1_einspielen.py` · Test: `tools/tests/zd_s1_test.py`.
 Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `schuljahr_stand` und `schuljahr_fluege_alle`, sonst Abbruch).
@@ -21,7 +21,7 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 | `status` | `aktiv` · `erreicht` (mit `erreicht_am`) · `abgeloest` (mit `abgeloest_am`) |
 | `zieldatum`, `bedingungen` | `bedingungen` = [{schulart, klasse, prozent}] |
 | `lerntage_woche` | 1–7, Standard 5 |
-| `tempo_art` | `lerntag` \| `woche`, Standard `lerntag` |
+| `tempo_art` | `woche` \| `lerntag`, Standard **`woche`** |
 | `tempo_lerntage` | 10 |
 | `tempo_wochen` | 4 |
 | `mindest_lerntage` | 3 |
@@ -71,14 +71,22 @@ schule_ziel_lesen:    ['lernender_id'],
 
 ## 3. Das Feld `ziel`
 
-- **Kind:** `schule_konto.ziel` enthält nur die eingestellte Tempo-Art, ohne `prognosen`.
-- **Lehrer:** `schule_uebersicht.lernende[].ziel` sowie `schule_ziel_lesen`/`_setzen` enthalten zusätzlich `prognosen.lerntag` und `prognosen.woche`.
+- **Kind:** `schule_konto.ziel` enthält nur die eingestellte Tempo-Art, ohne `prognosen` und ohne `wieder_offen`.
+- **Lehrer:** `schule_uebersicht.lernende[].ziel` sowie `schule_ziel_lesen`/`_setzen`/`_vorschau` enthalten zusätzlich `prognosen.lerntag`,
+  `prognosen.woche` und `wieder_offen` (bei einem erreichten Ziel: Zahl der inzwischen wieder offenen Etappen, sonst 0).
+
+**Änderungen gegenüber Fassung 1:**
+- Standard `tempo_art` ist jetzt `woche` (auch in `standard`).
+- Neu im Lehrer-Feld: `wieder_offen` (Zahl).
+- Neuer `grund`: `noch_kein_lerntag`.
+- Bei `grund` = `zu_wenig_lerntage` oder `keine_landung` ist die Lage jetzt `hinterher` statt `keine_prognose`; `prognose_datum` bleibt null.
+- Alle übrigen Feldnamen sind unverändert.
 - Ohne aktuelles Ziel ist `ziel` = `null` (nichts anzeigen).
 
 ```json
-{ "ziel_id": 12, "titel": "Klasse 5 fertig", "status": "aktiv", "zieldatum": "2027-01-31", "tempo_art": "lerntag",
+{ "ziel_id": 12, "titel": "Klasse 5 fertig", "status": "aktiv", "zieldatum": "2027-01-31", "tempo_art": "woche",
   "prognose_datum": "2027-01-27", "tage_abstand": -4, "lage": "im_plan", "grund": null, "geschafft_am": null,
-  "offene_etappen": 46, "offene_etappen_teile": {"voll": 40, "teilweise": 6},
+  "offene_etappen": 46, "wieder_offen": 0, "offene_etappen_teile": {"voll": 40, "teilweise": 6},
   "verbleibende_tage_ohne_pause": 50, "verbleibende_lerntage": 35.7, "noetig_je_lerntag": 1.3,
   "tempo": {"etappen_je_lerntag": 1.4, "etappen_je_woche": 7.0, "landungen": 14, "lerntage": 10, "von": "2026-11-17", "bis": "2026-12-01",
             "fenster": 10, "fenster_einheit": "lerntage", "tage_ohne_pause": null},
@@ -101,15 +109,21 @@ schule_ziel_lesen:    ['lernender_id'],
 | `geschafft` | Ziel erreicht (`geschafft_am` = Datum, `status` = `erreicht`) | – |
 | `schneller` | Prognose mehr als `schwelle_tage` vor dem Zieldatum | – |
 | `im_plan` | Abstand höchstens ± `schwelle_tage` (Standard 5) | – |
-| `hinterher` | Prognose mehr als `schwelle_tage` nach dem Zieldatum, oder keine Tage mehr bis zum Zieldatum | im zweiten Fall `keine_lerntage_mehr`; dann `noetig_je_lerntag` = null |
-| `keine_prognose` | „noch keine Prognose“; `prognose_datum` = null | `zu_wenig_lerntage` (unter `mindest_lerntage` im Fenster), `keine_landung`, `zu_weit` (über 1500 Tage) |
+| `hinterher` | Prognose mehr als `schwelle_tage` nach dem Zieldatum | – |
+| `hinterher` (ohne `prognose_datum`) | keine Tage mehr bis zum Zieldatum | `keine_lerntage_mehr`; `noetig_je_lerntag` = null |
+| `hinterher` (ohne `prognose_datum`) | Kind hat schon gelernt, braucht noch Etappen, aber es gibt kein Tempo | `zu_wenig_lerntage` (unter `mindest_lerntage` im Fenster) oder `keine_landung` (keine eigene Landung im Fenster) |
+| `keine_prognose` | „noch keine Prognose“; `prognose_datum` = null | `noch_kein_lerntag` (ganz neues Kind ohne jeden Lerntag) oder `zu_weit` (über 1500 Tage) |
+
+- Ist `lage` = `hinterher` und `prognose_datum` = null: „hängt hinterher – zurzeit kein Tempo“ zeigen, kein Datum.
+- Bei `geschafft` zeigt die App keine offenen Etappen. `offene_etappen` kann nach einem erreichten Ziel > 0 sein.
 
 **Anzeige** (Vorschlag):
 - **Über der Landkarte:** „Ziel 31.01.: voraussichtlich fertig am 27.01. – im Plan“.
 - **Zweite Zeile:** „Du brauchst 1,3 Etappen je Lerntag, du schaffst gerade 1,4.“ Werte aus `noetig_je_lerntag` und `tempo.etappen_je_lerntag`.
 - **Farben:** `schneller` grün, `im_plan` neutral, `hinterher` orange; `keine_prognose` „noch keine Prognose“; `geschafft` „Ziel geschafft am …“.
 - **Bedingungen:** „Gymnasium Kl. 5: 93 % von 100 %“; bei `ohne_pflicht` „– (keine Pflicht-Etappen, zählt als erfüllt)“; IB als „MYP-Jahr n“.
-- **Lehrer-Übersicht:** eingestellte Prognose, darunter klein die andere aus `prognosen`. Verlauf über `schule_ziel_lesen`.
+- **Lehrer-Übersicht:** eingestellte Prognose, darunter klein die andere aus `prognosen`. Bei `wieder_offen` > 0 Hinweis „geschafft, n Etappen wieder offen“.
+  Verlauf über `schule_ziel_lesen`.
 - **Vorlesetext:** „Ziel 31. Januar. Voraussichtlich fertig am 27. Januar, im Plan. Noch 46 Etappen, nötig 1,3 je Lerntag, zurzeit 1,4.“
 
 ## 4. Rechenregeln (begründet)
@@ -177,16 +191,10 @@ schule_ziel_lesen:    ['lernender_id'],
    - Speichern, „Ziel ablösen“, Verlauf;
    - Link zum bestehenden Pausen-Formular.
 
-## 7. Offene Entscheidungen für den Nutzer (je mit Empfehlung)
+## 7. Entscheidungen des Nutzers (01.12., „alle wie empfohlen“)
 
-1. **Tempo-Art als Standard:** `lerntag` oder `woche`?
-   - Empfehlung: **`woche`**. Ausgefallene Tage zählen als null, die Prognose ist ehrlicher.
-2. **Tempo aus allen eigenen Landungen oder nur aus Landungen in Ziel-Flügen?**
-   - Empfehlung: **alle** (stabil).
-   - Lernt ein Kind viel außerhalb des Ziels, wird die Prognose aber zu gut.
-3. **Teil-Bedingungen bei Überschneidung:** konservative Summe (heute) oder geteilt?
-   - Empfehlung: **konservativ lassen**.
-4. **Keine eigene Landung im Fenster:** heute „noch keine Prognose“.
-   - Empfehlung: **„hinterher“, sobald `noetig_je_lerntag` > 0**, sonst sieht ein stehendes Kind neutral aus.
-5. **Erreichtes Ziel:** Die Anzeige bleibt „geschafft“, auch wenn später Etappen wieder offen sind (so verlangt).
-   - Empfehlung: **so lassen**, in der Lehrer-Übersicht aber `offene_etappen` > 0 als Hinweis „wieder offen“ zeigen.
+1. **Standard-Tempo-Art `woche`:** ausgefallene Tage zählen als null.
+2. **Tempo aus allen eigenen Landungen** (nicht nur Ziel-Flüge).
+3. **Teil-Bedingungen bei Überschneidung:** konservativ addiert.
+4. **Kein Tempo bei einem Kind, das schon gelernt hat und noch Etappen braucht:** `hinterher` ohne Prognose-Datum (`grund` `zu_wenig_lerntage` bzw. `keine_landung`). Ganz neues Kind ohne Lerntag: `keine_prognose` (`noch_kein_lerntag`).
+5. **Erreichtes Ziel:** Das Kind-Feld bleibt `geschafft`. Das Lehrer-Feld zeigt zusätzlich `wieder_offen`.

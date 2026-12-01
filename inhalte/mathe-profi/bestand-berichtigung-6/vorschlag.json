@@ -2,110 +2,8 @@
  "stand": "2026-12-02",
  "paket": "bestand-berichtigung-6",
  "hinweis": "VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-3/vorschlag.json; ersetzt.live = Gegenprobe (Einheit, Stufe, Vorrat, Antworttyp, Teilfähigkeit aus dem Bestand; id = Kennnummer, vom Projektleiter mit kennnummern_lesen.sql an der echten Datenbank gelesen und in kennnummern.json eingetragen, bis dahin null). Die Kennungen BB6-* sind Platzhalter; die endgültigen vergibt tools/bestand_berichtigung6_sql.py (abbildung.json, erst mit eingetragenen Kennnummern). pool_alt = pool_neu je Paar.",
- "anzahl": 66,
+ "anzahl": 47,
  "aufgaben": [
-  {
-   "kennung": "BB6-01",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 84,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_volumen",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein kegelförmiger Trichter hat oben den Durchmesser 20 cm und ist 11 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?",
-    "alte_frage_json": {
-     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 20 cm und ist 11 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?"
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 1151.9,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_volumen"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 1151,3 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (1151,9) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,6 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_volumen",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 3455.8,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Drittel vergessen (Zylinder statt Kegel)",
-     "c": "3455.8"
-    },
-    {
-     "antwort": 4607.7,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "4607.7"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "1151.9",
-     1151.9
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_volumen",
-    "t": "kegel_volumen",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 20 cm und ist 11 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)? Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 1151.9,
-     "einheit": "cm³",
-     "toleranz": 0.6
-    },
-    "c": "round((20 / 2) ** 2 * 11 * 3.141592653590 / 3, 1)",
-    "w": "r = 20 : 2 = 10 cm; V = ⅓ · π · 100 · 11 ≈ 1 151,9 cm³. Mit π ≈ 3,14 gerechnet: ≈ 1151,3; auch das zählt als richtig.",
-    "h": "Achtung: gegeben ist der Durchmesser."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.6: mit π ≈ 3,14 ergibt sich 1151,3; Wert 1151,9 bleibt.",
-   "pi": {
-    "ausdruck": "PI*10.0**2*11/3",
-    "wege": [
-     "R(PI*10.0**2,2)*11/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "PI*10.0**2*11",
-     "PI*20.0**2*11/3"
-    ]
-   }
-  },
   {
    "kennung": "BB6-02",
    "gruppe": "toleranz",
@@ -194,7 +92,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15325,
      "einheit_id": 65,
      "stufe": 1,
      "pool": "uebung",
@@ -334,436 +232,6 @@
    }
   },
   {
-   "kennung": "BB6-03",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 88,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_volumen",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein kegelförmiger Trichter hat oben den Durchmesser 22 cm und ist 11 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?",
-    "alte_frage_json": {
-     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 22 cm und ist 11 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?"
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 1393.8,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_volumen"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 1393,1 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (1393,8) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,7 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_volumen",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 4181.5,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Drittel vergessen (Zylinder statt Kegel)",
-     "c": "4181.5"
-    },
-    {
-     "antwort": 5575.3,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "5575.3"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "1393.8",
-     1393.8
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_volumen",
-    "t": "kegel_volumen",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 22 cm und ist 11 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)? Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 1393.8,
-     "einheit": "cm³",
-     "toleranz": 0.7
-    },
-    "c": "round((22 / 2) ** 2 * 11 * 3.141592653590 / 3, 1)",
-    "w": "r = 22 : 2 = 11 cm; V = ⅓ · π · 121 · 11 ≈ 1 393,8 cm³. Mit π ≈ 3,14 gerechnet: ≈ 1393,1; auch das zählt als richtig.",
-    "h": "Achtung: gegeben ist der Durchmesser."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.7: mit π ≈ 3,14 ergibt sich 1393,1; Wert 1393,8 bleibt.",
-   "pi": {
-    "ausdruck": "PI*11.0**2*11/3",
-    "wege": [
-     "R(PI*11.0**2,2)*11/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "PI*11.0**2*11",
-     "PI*22.0**2*11/3"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-04",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 93,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_volumen",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein kegelförmiger Trichter hat oben den Durchmesser 14 cm und ist 19 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?",
-    "alte_frage_json": {
-     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 14 cm und ist 19 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)?"
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 974.9,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_volumen"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 974,4 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (974,9) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,5 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_volumen",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 2924.8,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Drittel vergessen (Zylinder statt Kegel)",
-     "c": "2924.8"
-    },
-    {
-     "antwort": 3899.8,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "3899.8"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "974.9",
-     974.9
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_volumen",
-    "t": "kegel_volumen",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein kegelförmiger Trichter hat oben den Durchmesser 14 cm und ist 19 cm tief. Wie viel Flüssigkeit fasst er (in cm³, eine Nachkommastelle)? Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 974.9,
-     "einheit": "cm³",
-     "toleranz": 0.5
-    },
-    "c": "round((14 / 2) ** 2 * 19 * 3.141592653590 / 3, 1)",
-    "w": "r = 14 : 2 = 7 cm; V = ⅓ · π · 49 · 19 ≈ 974,9 cm³. Mit π ≈ 3,14 gerechnet: ≈ 974,4; auch das zählt als richtig.",
-    "h": "Achtung: gegeben ist der Durchmesser."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.5: mit π ≈ 3,14 ergibt sich 974,4; Wert 974,9 bleibt.",
-   "pi": {
-    "ausdruck": "PI*7.0**2*19/3",
-    "wege": [
-     "R(PI*7.0**2,2)*19/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "PI*7.0**2*19",
-     "PI*14.0**2*19/3"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-05",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 97,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_volumen",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Ein Kegel hat den Radius r = 9 cm und die Höhe h = 9 cm. Berechne sein Volumen auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kegel hat den Radius r = 9 cm und die Höhe h = 9 cm. Berechne sein Volumen auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        9
-       ],
-       "A": [
-        -9,
-        0
-       ],
-       "B": [
-        9,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 9"
-       ],
-       [
-        "M",
-        "S",
-        "h = 9",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 763.4,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_volumen"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 763,0 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (763,4) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,4 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_volumen",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 2290.2,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Drittel vergessen (Zylinder statt Kegel)",
-     "c": "2290.2"
-    },
-    {
-     "antwort": 84.8,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Radius nicht quadriert",
-     "c": "84.8"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "763.4",
-     763.4
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_volumen",
-    "t": "kegel_volumen",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kegel hat den Radius r = 9 cm und die Höhe h = 9 cm. Berechne sein Volumen auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        9
-       ],
-       "A": [
-        -9,
-        0
-       ],
-       "B": [
-        9,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 9"
-       ],
-       [
-        "M",
-        "S",
-        "h = 9",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "o": {
-     "wert": 763.4,
-     "einheit": "cm³",
-     "toleranz": 0.4
-    },
-    "c": "round(9 ** 2 * 9 * 3.141592653590 / 3, 1)",
-    "w": "V = ⅓ · π · 9² · 9 = 243π ≈ 763,4 cm³. Mit π ≈ 3,14 gerechnet: ≈ 763,0; auch das zählt als richtig.",
-    "h": "V = ⅓ · π · r² · h; den Radius quadrieren."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.4: mit π ≈ 3,14 ergibt sich 763,0; Wert 763,4 bleibt.",
-   "pi": {
-    "ausdruck": "PI*9**2*9/3",
-    "wege": [
-     "R(PI*9**2,2)*9/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "PI*9**2*9",
-     "PI*9*9/3"
-    ]
-   }
-  },
-  {
    "kennung": "BB6-06",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -789,7 +257,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15268,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -867,232 +335,6 @@
    }
   },
   {
-   "kennung": "BB6-07",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 99,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_volumen",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Ein Kegel hat den Radius r = 11 cm und die Höhe h = 19 cm. Berechne sein Volumen auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kegel hat den Radius r = 11 cm und die Höhe h = 19 cm. Berechne sein Volumen auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        19
-       ],
-       "A": [
-        -11,
-        0
-       ],
-       "B": [
-        11,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 11"
-       ],
-       [
-        "M",
-        "S",
-        "h = 19",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 2407.5,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_volumen"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 2406,3 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (2407,5) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 1,3 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_volumen",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 7222.5,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Drittel vergessen (Zylinder statt Kegel)",
-     "c": "7222.5"
-    },
-    {
-     "antwort": 218.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Radius nicht quadriert",
-     "c": "218.9"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "2407.5",
-     2407.5
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_volumen",
-    "t": "kegel_volumen",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kegel hat den Radius r = 11 cm und die Höhe h = 19 cm. Berechne sein Volumen auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        19
-       ],
-       "A": [
-        -11,
-        0
-       ],
-       "B": [
-        11,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 11"
-       ],
-       [
-        "M",
-        "S",
-        "h = 19",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "o": {
-     "wert": 2407.5,
-     "einheit": "cm³",
-     "toleranz": 1.3
-    },
-    "c": "round(11 ** 2 * 19 * 3.141592653590 / 3, 1)",
-    "w": "V = ⅓ · π · 11² · 19 = 2 299π/3 ≈ 2 407,5 cm³. Mit π ≈ 3,14 gerechnet: ≈ 2406,3; auch das zählt als richtig.",
-    "h": "V = ⅓ · π · r² · h; den Radius quadrieren."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 1.3: mit π ≈ 3,14 ergibt sich 2406,3; Wert 2407,5 bleibt.",
-   "pi": {
-    "ausdruck": "PI*11**2*19/3",
-    "wege": [
-     "R(PI*11**2,2)*19/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "PI*11**2*19",
-     "PI*11*19/3"
-    ]
-   }
-  },
-  {
    "kennung": "BB6-08",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -1118,7 +360,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15247,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -1221,7 +463,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15263,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "korrektur",
@@ -1322,7 +564,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15284,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "korrektur",
@@ -1423,7 +665,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10908,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -1524,7 +766,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10868,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -1625,7 +867,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10948,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -1726,7 +968,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10877,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -1802,758 +1044,6 @@
    }
   },
   {
-   "kennung": "BB6-15",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 125,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_mantel",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein Kegel hat den Radius 24 cm und die Höhe 10 cm. Berechne seine Oberfläche auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kegel hat den Radius 24 cm und die Höhe 10 cm. Berechne seine Oberfläche auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        10
-       ],
-       "A": [
-        -24,
-        0
-       ],
-       "B": [
-        24,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        "s"
-       ],
-       [
-        "M",
-        "B",
-        "r = 24"
-       ],
-       [
-        "M",
-        "S",
-        "h = 10",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 3769.9,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_mantel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 3768,0 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (3769,9) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 1,9 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_mantel",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 2563.5,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Höhe statt der Mantellinie genommen",
-     "c": "2563.5"
-    },
-    {
-     "antwort": 1960.4,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur den Mantel, die Grundfläche vergessen",
-     "c": "1960.4"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "3769.9",
-     3769.9
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_mantel",
-    "t": "kegel_mantel",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kegel hat den Radius 24 cm und die Höhe 10 cm. Berechne seine Oberfläche auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        10
-       ],
-       "A": [
-        -24,
-        0
-       ],
-       "B": [
-        24,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        "s"
-       ],
-       [
-        "M",
-        "B",
-        "r = 24"
-       ],
-       [
-        "M",
-        "S",
-        "h = 10",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "o": {
-     "wert": 3769.9,
-     "einheit": "cm²",
-     "toleranz": 1.9
-    },
-    "c": "round(3.141592653590 * 24 ** 2 + 3.141592653590 * 24 * (24 ** 2 + 10 ** 2) / 26, 1)",
-    "w": "s = √(24² + 10²) = 26 cm; O = π · 24² + π · 24 · 26 = 1200π ≈ 3 769,9 cm². Mit π ≈ 3,14 gerechnet: ≈ 3768,0; auch das zählt als richtig.",
-    "h": "Erst s mit Pythagoras, dann O = πr² + πrs."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 1.9: mit π ≈ 3,14 ergibt sich 3768,0; Wert 3769,9 bleibt.",
-   "pi": {
-    "ausdruck": "PI*24**2+PI*24*26",
-    "wege": [
-     "R(PI*24**2,2)+R(PI*24*26,2)"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "PI*24**2+PI*24*10",
-     "PI*24*26"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-16",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 126,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_mantel",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein Kegel hat den Radius 15 cm und die Mantellinie 17 cm. Berechne die Mantelfläche auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kegel hat den Radius 15 cm und die Mantellinie 17 cm. Berechne die Mantelfläche auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 801.1,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_mantel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 800,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (801,1) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,4 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_mantel",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 1508.0,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Grundfläche dazugezählt (Oberfläche statt Mantel)",
-     "c": "1508.0"
-    },
-    {
-     "antwort": 1602.2,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "1602.2"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "801.1",
-     801.1
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_mantel",
-    "t": "kegel_mantel",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kegel hat den Radius 15 cm und die Mantellinie 17 cm. Berechne die Mantelfläche auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 801.1,
-     "einheit": "cm²",
-     "toleranz": 0.4
-    },
-    "c": "round(3.141592653590 * 15 * 17, 1)",
-    "w": "M = π · r · s = π · 15 · 17 = 255π ≈ 801,1 cm². Mit π ≈ 3,14 gerechnet: ≈ 800,7; auch das zählt als richtig.",
-    "h": "M = π · r · s."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.4: mit π ≈ 3,14 ergibt sich 800,7; Wert 801,1 bleibt.",
-   "pi": {
-    "ausdruck": "PI*15*17",
-    "wege": [],
-    "stellen": 1,
-    "fehl": [
-     "PI*15**2+PI*15*17",
-     "2*PI*15*17"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-17",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 127,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_mantel",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein Kegel hat den Radius 8 cm und die Höhe 15 cm. Berechne seine Oberfläche auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kegel hat den Radius 8 cm und die Höhe 15 cm. Berechne seine Oberfläche auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        15
-       ],
-       "A": [
-        -8,
-        0
-       ],
-       "B": [
-        8,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        "s"
-       ],
-       [
-        "M",
-        "B",
-        "r = 8"
-       ],
-       [
-        "M",
-        "S",
-        "h = 15",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 628.3,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_mantel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 628,0 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (628,3) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_mantel",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 578.1,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Höhe statt der Mantellinie genommen",
-     "c": "578.1"
-    },
-    {
-     "antwort": 427.3,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur den Mantel, die Grundfläche vergessen",
-     "c": "427.3"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "628.3",
-     628.3
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_mantel",
-    "t": "kegel_mantel",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kegel hat den Radius 8 cm und die Höhe 15 cm. Berechne seine Oberfläche auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        15
-       ],
-       "A": [
-        -8,
-        0
-       ],
-       "B": [
-        8,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        "s"
-       ],
-       [
-        "M",
-        "B",
-        "r = 8"
-       ],
-       [
-        "M",
-        "S",
-        "h = 15",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "o": {
-     "wert": 628.3,
-     "einheit": "cm²",
-     "toleranz": 0.3
-    },
-    "c": "round(3.141592653590 * 8 ** 2 + 3.141592653590 * 8 * (8 ** 2 + 15 ** 2) / 17, 1)",
-    "w": "s = √(8² + 15²) = 17 cm; O = π · 8² + π · 8 · 17 = 200π ≈ 628,3 cm². Mit π ≈ 3,14 gerechnet: ≈ 628,0; auch das zählt als richtig.",
-    "h": "Erst s mit Pythagoras, dann O = πr² + πrs."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 628,0; Wert 628,3 bleibt.",
-   "pi": {
-    "ausdruck": "PI*8**2+PI*8*17",
-    "wege": [
-     "R(PI*8**2,2)+R(PI*8*17,2)"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "PI*8**2+PI*8*15",
-     "PI*8*17"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-18",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 131,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_mantel",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein Kegel hat den Radius 12 cm und die Mantellinie 20 cm. Berechne die Mantelfläche auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kegel hat den Radius 12 cm und die Mantellinie 20 cm. Berechne die Mantelfläche auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 754,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_mantel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 753,6 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (754,0) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,4 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_mantel",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 1206.4,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Grundfläche dazugezählt (Oberfläche statt Mantel)",
-     "c": "1206.4"
-    },
-    {
-     "antwort": 1508.0,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "1508.0"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "754",
-     754
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_mantel",
-    "t": "kegel_mantel",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kegel hat den Radius 12 cm und die Mantellinie 20 cm. Berechne die Mantelfläche auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 754,
-     "einheit": "cm²",
-     "toleranz": 0.4
-    },
-    "c": "round(3.141592653590 * 12 * 20, 1)",
-    "w": "M = π · r · s = π · 12 · 20 = 240π ≈ 754 cm². Mit π ≈ 3,14 gerechnet: ≈ 753,6; auch das zählt als richtig.",
-    "h": "M = π · r · s."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.4: mit π ≈ 3,14 ergibt sich 753,6; Wert 754,0 bleibt.",
-   "pi": {
-    "ausdruck": "PI*12*20",
-    "wege": [],
-    "stellen": 1,
-    "fehl": [
-     "PI*12**2+PI*12*20",
-     "2*PI*12*20"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-19",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 133,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kegel_mantel",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Ein Kegel hat den Radius 7 cm und die Mantellinie 25 cm. Berechne die Mantelfläche auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Ein Kegel hat den Radius 7 cm und die Mantellinie 25 cm. Berechne die Mantelfläche auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 549.8,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kegel_mantel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 549,5 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (549,8) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,3 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kegel_mantel",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 703.7,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Grundfläche dazugezählt (Oberfläche statt Mantel)",
-     "c": "703.7"
-    },
-    {
-     "antwort": 1099.6,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "1099.6"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "549.8",
-     549.8
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kegel_mantel",
-    "t": "kegel_mantel",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Kegel hat den Radius 7 cm und die Mantellinie 25 cm. Berechne die Mantelfläche auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 549.8,
-     "einheit": "cm²",
-     "toleranz": 0.3
-    },
-    "c": "round(3.141592653590 * 7 * 25, 1)",
-    "w": "M = π · r · s = π · 7 · 25 = 175π ≈ 549,8 cm². Mit π ≈ 3,14 gerechnet: ≈ 549,5; auch das zählt als richtig.",
-    "h": "M = π · r · s."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.3: mit π ≈ 3,14 ergibt sich 549,5; Wert 549,8 bleibt.",
-   "pi": {
-    "ausdruck": "PI*7*25",
-    "wege": [],
-    "stellen": 1,
-    "fehl": [
-     "PI*7**2+PI*7*25",
-     "2*PI*7*25"
-    ]
-   }
-  },
-  {
    "kennung": "BB6-20",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -2579,7 +1069,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10809,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -2680,7 +1170,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10912,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -2843,7 +1333,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15280,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -3070,7 +1560,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15245,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -3235,7 +1725,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10785,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "test",
@@ -3396,7 +1886,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15287,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "korrektur",
@@ -3559,7 +2049,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10830,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "korrektur",
@@ -3658,7 +2148,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10871,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "korrektur",
@@ -3819,7 +2309,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15240,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -3982,7 +2472,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10861,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -4081,7 +2571,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10930,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -4180,7 +2670,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10913,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -4254,314 +2744,6 @@
    }
   },
   {
-   "kennung": "BB6-32",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 170,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kugel",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Eine Kugel hat 37 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Eine Kugel hat 37 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 26521.8,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kugel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 26 508,4 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (26 521,8) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 13,4 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kugel",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 212174.8,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "212174.8"
-    },
-    {
-     "antwort": 4300.8,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Oberflächenformel statt der Volumenformel",
-     "c": "4300.8"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "26521.8",
-     26521.8
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kugel",
-    "t": "kugel",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Eine Kugel hat 37 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 26521.8,
-     "einheit": "cm³",
-     "toleranz": 13.4
-    },
-    "c": "round(4 * 3.141592653590 * 18.5 ** 3 / 3, 1)",
-    "w": "r = 18,5 cm; V = ⁴⁄₃ · π · 18,5³ ≈ 26 521,8 cm³. Mit π ≈ 3,14 gerechnet: ≈ 26 508,4; auch das zählt als richtig.",
-    "h": "Erst den Radius bestimmen (halber Durchmesser)."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 13.4: mit π ≈ 3,14 ergibt sich 26 508,4; Wert 26 521,8 bleibt.",
-   "pi": {
-    "ausdruck": "4*PI*18.5**3/3",
-    "wege": [
-     "R(4*PI/3,2)*18.5**3",
-     "R(PI*18.5**3,2)*4/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "4*PI*37.0**3/3",
-     "4*PI*18.5**2"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-33",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 171,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kugel",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Eine Kugel hat 9 cm Durchmesser. Berechne die Oberfläche auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Eine Kugel hat 9 cm Durchmesser. Berechne die Oberfläche auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 254.5,
-     "einheit": "cm²",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kugel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 254,3 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (254,5) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,2 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kugel",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 1017.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "1017.9"
-    },
-    {
-     "antwort": 63.6,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur die Kreisfläche (Faktor 4 vergessen)",
-     "c": "63.6"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "254.5",
-     254.5
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kugel",
-    "t": "kugel",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Eine Kugel hat 9 cm Durchmesser. Berechne die Oberfläche auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 254.5,
-     "einheit": "cm²",
-     "toleranz": 0.2
-    },
-    "c": "round(4 * 3.141592653590 * 4.5 ** 2, 1)",
-    "w": "r = 4,5 cm; O = 4 · π · 4,5² ≈ 254,5 cm². Mit π ≈ 3,14 gerechnet: ≈ 254,3; auch das zählt als richtig.",
-    "h": "Erst den Radius bestimmen (halber Durchmesser)."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 0.2: mit π ≈ 3,14 ergibt sich 254,3; Wert 254,5 bleibt.",
-   "pi": {
-    "ausdruck": "4*PI*4.5**2",
-    "wege": [
-     "4*R(PI*4.5**2,2)"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "4*PI*9.0**2",
-     "PI*4.5**2"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-34",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 172,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kugel",
-    "pool": "uebung",
-    "stufe": 2,
-    "alter_fragetext": "Eine Kugel hat 40 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Eine Kugel hat 40 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle."
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 33510.3,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 2,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kugel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 33 493,3 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (33 510,3) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 17,0 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kugel",
-   "stufe": 2,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 268082.6,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "268082.6"
-    },
-    {
-     "antwort": 5026.5,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Oberflächenformel statt der Volumenformel",
-     "c": "5026.5"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "33510.3",
-     33510.3
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kugel",
-    "t": "kugel",
-    "p": "uebung",
-    "s": 2,
-    "y": "zahl",
-    "f": {
-     "text": "Eine Kugel hat 40 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
-    },
-    "o": {
-     "wert": 33510.3,
-     "einheit": "cm³",
-     "toleranz": 17.0
-    },
-    "c": "round(4 * 3.141592653590 * 20 ** 3 / 3, 1)",
-    "w": "r = 20 cm; V = ⁴⁄₃ · π · 20³ ≈ 33 510,3 cm³. Mit π ≈ 3,14 gerechnet: ≈ 33 493,3; auch das zählt als richtig.",
-    "h": "Erst den Radius bestimmen (halber Durchmesser)."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 17.0: mit π ≈ 3,14 ergibt sich 33 493,3; Wert 33 510,3 bleibt.",
-   "pi": {
-    "ausdruck": "4*PI*20**3/3",
-    "wege": [
-     "R(4*PI/3,2)*20**3",
-     "R(PI*20**3,2)*4/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "4*PI*40**3/3",
-     "4*PI*20**2"
-    ]
-   }
-  },
-  {
    "kennung": "BB6-35",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -4628,7 +2810,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15246,
      "einheit_id": 65,
      "stufe": 1,
      "pool": "uebung",
@@ -4814,7 +2996,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15270,
      "einheit_id": 65,
      "stufe": 1,
      "pool": "uebung",
@@ -4934,191 +3116,6 @@
    }
   },
   {
-   "kennung": "BB6-37",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 178,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kugel",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Berechne das Volumen einer Kugel mit dem Radius 10 cm auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Berechne das Volumen einer Kugel mit dem Radius 10 cm auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        10.0,
-        0
-       ],
-       "_O": [
-        0,
-        10.0
-       ],
-       "_U": [
-        0,
-        -10.0
-       ]
-      },
-      "kreise": [
-       {
-        "m": "M",
-        "r": 10.0
-       }
-      ],
-      "linien": [
-       [
-        "M",
-        "_P",
-        "r = 10"
-       ],
-       [
-        "_O",
-        "_U",
-        "",
-        "gestrichelt"
-       ]
-      ],
-      "label": "Kugel mit Mittelpunkt M und Radius r"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 4188.8,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kugel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 4186,7 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (4188,8) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 2,2 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kugel",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 418.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "r² statt r³",
-     "c": "418.9"
-    },
-    {
-     "antwort": 1256.6,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Oberflächenformel statt der Volumenformel",
-     "c": "1256.6"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "4188.8",
-     4188.8
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kugel",
-    "t": "kugel",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Berechne das Volumen einer Kugel mit dem Radius 10 cm auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        10.0,
-        0
-       ],
-       "_O": [
-        0,
-        10.0
-       ],
-       "_U": [
-        0,
-        -10.0
-       ]
-      },
-      "kreise": [
-       {
-        "m": "M",
-        "r": 10.0
-       }
-      ],
-      "linien": [
-       [
-        "M",
-        "_P",
-        "r = 10"
-       ],
-       [
-        "_O",
-        "_U",
-        "",
-        "gestrichelt"
-       ]
-      ],
-      "label": "Kugel mit Mittelpunkt M und Radius r"
-     }
-    },
-    "o": {
-     "wert": 4188.8,
-     "einheit": "cm³",
-     "toleranz": 2.2
-    },
-    "c": "round(4 * 3.141592653590 * 10 ** 3 / 3, 1)",
-    "w": "V = ⁴⁄₃ · π · 10³ ≈ 4 188,8 cm³. Mit π ≈ 3,14 gerechnet: ≈ 4186,7; auch das zählt als richtig.",
-    "h": "V = ⁴⁄₃ · π · r³."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 2.2: mit π ≈ 3,14 ergibt sich 4186,7; Wert 4188,8 bleibt.",
-   "pi": {
-    "ausdruck": "4*PI*10**3/3",
-    "wege": [
-     "R(4*PI/3,2)*10**3",
-     "R(PI*10**3,2)*4/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "4*PI*10**2/3",
-     "4*PI*10**2"
-    ]
-   }
-  },
-  {
    "kennung": "BB6-38",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -5144,7 +3141,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15301,
      "einheit_id": 65,
      "stufe": 1,
      "pool": "uebung",
@@ -5212,197 +3209,13 @@
    "pi": {
     "ausdruck": "4*PI*9**2",
     "wege": [
-     "4*R(PI*9**2,2)"
+     "4*R(PI*9**2,2)",
+     "R(4*PI,2)*9**2"
     ],
     "stellen": 1,
     "fehl": [
      "4*PI*9",
      "PI*9**2"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-39",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 180,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "kugel",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Berechne das Volumen einer Kugel mit dem Radius 9 cm auf eine Nachkommastelle.",
-    "alte_frage_json": {
-     "text": "Berechne das Volumen einer Kugel mit dem Radius 9 cm auf eine Nachkommastelle.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        9.0,
-        0
-       ],
-       "_O": [
-        0,
-        9.0
-       ],
-       "_U": [
-        0,
-        -9.0
-       ]
-      },
-      "kreise": [
-       {
-        "m": "M",
-        "r": 9.0
-       }
-      ],
-      "linien": [
-       [
-        "M",
-        "_P",
-        "r = 9"
-       ],
-       [
-        "_O",
-        "_U",
-        "",
-        "gestrichelt"
-       ]
-      ],
-      "label": "Kugel mit Mittelpunkt M und Radius r"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 3053.6,
-     "einheit": "cm³",
-     "toleranz": 0.1
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "kugel"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 3052,1 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (3053,6) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 1,6 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "kugel",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 339.3,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "r² statt r³",
-     "c": "339.3"
-    },
-    {
-     "antwort": 1017.9,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "die Oberflächenformel statt der Volumenformel",
-     "c": "1017.9"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "3053.6",
-     3053.6
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "kugel",
-    "t": "kugel",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Berechne das Volumen einer Kugel mit dem Radius 9 cm auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "M": [
-        0,
-        0
-       ],
-       "_P": [
-        9.0,
-        0
-       ],
-       "_O": [
-        0,
-        9.0
-       ],
-       "_U": [
-        0,
-        -9.0
-       ]
-      },
-      "kreise": [
-       {
-        "m": "M",
-        "r": 9.0
-       }
-      ],
-      "linien": [
-       [
-        "M",
-        "_P",
-        "r = 9"
-       ],
-       [
-        "_O",
-        "_U",
-        "",
-        "gestrichelt"
-       ]
-      ],
-      "label": "Kugel mit Mittelpunkt M und Radius r"
-     }
-    },
-    "o": {
-     "wert": 3053.6,
-     "einheit": "cm³",
-     "toleranz": 1.6
-    },
-    "c": "round(4 * 3.141592653590 * 9 ** 3 / 3, 1)",
-    "w": "V = ⁴⁄₃ · π · 9³ ≈ 3 053,6 cm³. Mit π ≈ 3,14 gerechnet: ≈ 3052,1; auch das zählt als richtig.",
-    "h": "V = ⁴⁄₃ · π · r³."
-   },
-   "loesung_geaendert": "Toleranz 0.1 -> 1.6: mit π ≈ 3,14 ergibt sich 3052,1; Wert 3053,6 bleibt.",
-   "pi": {
-    "ausdruck": "4*PI*9**3/3",
-    "wege": [
-     "R(4*PI/3,2)*9**3",
-     "R(PI*9**3,2)*4/3"
-    ],
-    "stellen": 1,
-    "fehl": [
-     "4*PI*9**2/3",
-     "4*PI*9**2"
     ]
    }
   },
@@ -5432,7 +3245,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15276,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -5500,7 +3313,8 @@
    "pi": {
     "ausdruck": "4*PI*13**2",
     "wege": [
-     "4*R(PI*13**2,2)"
+     "4*R(PI*13**2,2)",
+     "R(4*PI,2)*13**2"
     ],
     "stellen": 1,
     "fehl": [
@@ -5535,7 +3349,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10915,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -5603,7 +3417,8 @@
    "pi": {
     "ausdruck": "4*PI*11**2",
     "wege": [
-     "4*R(PI*11**2,2)"
+     "4*R(PI*11**2,2)",
+     "R(4*PI,2)*11**2"
     ],
     "stellen": 1,
     "fehl": [
@@ -5638,7 +3453,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15306,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -5742,7 +3557,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10901,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "korrektur",
@@ -5808,7 +3623,8 @@
    "pi": {
     "ausdruck": "4*PI*12**2",
     "wege": [
-     "4*R(PI*12**2,2)"
+     "4*R(PI*12**2,2)",
+     "R(4*PI,2)*12**2"
     ],
     "stellen": 1,
     "fehl": [
@@ -5843,7 +3659,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15265,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "korrektur",
@@ -5909,7 +3725,8 @@
    "pi": {
     "ausdruck": "4*PI*18.5**2",
     "wege": [
-     "4*R(PI*18.5**2,2)"
+     "4*R(PI*18.5**2,2)",
+     "R(4*PI,2)*18.5**2"
     ],
     "stellen": 1,
     "fehl": [
@@ -5944,7 +3761,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15302,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "korrektur",
@@ -6022,8 +3839,8 @@
   },
   {
    "kennung": "BB6-46",
-   "gruppe": "toleranz",
-   "art": "toleranz",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
    "quelle": "T7_PI (tools/aufgaben_technik.py)",
    "ersetzt": {
     "kennung": null,
@@ -6046,7 +3863,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15295,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -6054,8 +3871,8 @@
      "teilfaehigkeit": "kugel"
     }
    },
-   "grund": "Mit π ≈ 3,14 kommt 113 040,0 heraus, die Toleranz 0,1 lässt nur das Ergebnis mit exaktem π (113 097,3) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 57,3 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
+   "grund": "Kugel mit 60 cm Durchmesser: mit π ≈ 3,14 kommt 113 040,0 statt 113 097,3 heraus; die Toleranz müsste ±57,3 sein (Vorgabe: unter ±5). Neue Zahlen (d = 24 cm): Toleranz ±3,7.",
+   "aenderung": "Neue Zahlen (Toleranz sonst über ±5), Lösung 7238,2, Toleranz 3,7; π-Satz in den Text; Fehlbilder neu.",
    "thema": "raum.pyramide_kegel_kugel",
    "einheit_thema": "raum.pyramide_kegel_kugel",
    "lernkarte": "kugel",
@@ -6070,24 +3887,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": 904778.7,
+     "antwort": 57905.8,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "904778.7"
+     "c": "57905.8"
     },
     {
-     "antwort": 11309.7,
+     "antwort": 1809.6,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "die Oberflächenformel statt der Volumenformel",
-     "c": "11309.7"
+     "c": "1809.6"
     }
    ],
    "nachrechnung": [
     [
-     "113097.3",
-     113097.3
+     "7238.2",
+     7238.2
     ]
    ],
    "weg": [],
@@ -6098,27 +3915,27 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Eine Kugel hat 60 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
+     "text": "Eine Kugel hat 24 cm Durchmesser. Berechne das Volumen auf eine Nachkommastelle. Rechne mit der π-Taste oder mit 3,14."
     },
     "o": {
-     "wert": 113097.3,
+     "wert": 7238.2,
      "einheit": "cm³",
-     "toleranz": 57.3
+     "toleranz": 3.7
     },
-    "c": "round(4 * 3.141592653590 * 30 ** 3 / 3, 1)",
-    "w": "r = 30 cm; V = ⁴⁄₃ · π · 30³ ≈ 113 097,3 cm³. Mit π ≈ 3,14 gerechnet: ≈ 113 040,0; auch das zählt als richtig."
+    "c": "round(4 * 3.141592653590 * 12 ** 3 / 3, 1)",
+    "w": "r = 12 cm; V = ⁴⁄₃ · π · 12³ ≈ 7 238,2 cm³. Mit π ≈ 3,14 gerechnet: ≈ 7234,6; auch das zählt als richtig."
    },
-   "loesung_geaendert": "Toleranz 0.1 -> 57.3: mit π ≈ 3,14 ergibt sich 113 040,0; Wert 113 097,3 bleibt.",
+   "loesung_geaendert": "Neue Zahlen, neue Lösung 7238,2 (π-Taste); Toleranz 3,7 (3,14: 7234,6).",
    "pi": {
-    "ausdruck": "4*PI*30**3/3",
+    "ausdruck": "4*PI*12**3/3",
     "wege": [
-     "R(4*PI/3,2)*30**3",
-     "R(PI*30**3,2)*4/3"
+     "R(4*PI/3,2)*12**3",
+     "R(PI*12**3,2)*4/3"
     ],
     "stellen": 1,
     "fehl": [
-     "4*PI*60**3/3",
-     "4*PI*30**2"
+     "4*PI*24**3/3",
+     "4*PI*12**2"
     ]
    }
   },
@@ -6148,7 +3965,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15327,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -6214,7 +4031,8 @@
    "pi": {
     "ausdruck": "4*PI*5.5**2",
     "wege": [
-     "4*R(PI*5.5**2,2)"
+     "4*R(PI*5.5**2,2)",
+     "R(4*PI,2)*5.5**2"
     ],
     "stellen": 1,
     "fehl": [
@@ -6249,7 +4067,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15236,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -6351,7 +4169,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 10895,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "sicherung",
@@ -6417,7 +4235,8 @@
    "pi": {
     "ausdruck": "4*PI*20**2",
     "wege": [
-     "4*R(PI*20**2,2)"
+     "4*R(PI*20**2,2)",
+     "R(4*PI,2)*20**2"
     ],
     "stellen": 1,
     "fehl": [
@@ -6514,7 +4333,7 @@
      "toleranz": 0.01
     },
     "live": {
-     "id": null,
+     "id": 15314,
      "einheit_id": 65,
      "stufe": 1,
      "pool": "uebung",
@@ -6654,684 +4473,6 @@
    }
   },
   {
-   "kennung": "BB6-51",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 217,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "sachkontext",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Ein kegelförmiger Sandhaufen hat unten 10 m Durchmesser und ist 3 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)?",
-    "alte_frage_json": {
-     "text": "Ein kegelförmiger Sandhaufen hat unten 10 m Durchmesser und ist 3 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        3.0
-       ],
-       "A": [
-        -5.0,
-        0
-       ],
-       "B": [
-        5.0,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 5 m"
-       ],
-       [
-        "M",
-        "S",
-        "h = 3 m",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 78.54,
-     "einheit": "m³",
-     "toleranz": 0.01
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "sachkontext"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 78,50 heraus, die Toleranz 0,01 lässt nur das Ergebnis mit exaktem π (78,54) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,04 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "sachkontext",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 235.62,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Drittel vergessen (Zylinder statt Kegel)",
-     "c": "235.62"
-    },
-    {
-     "antwort": 314.16,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "314.16"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "78.54",
-     78.54
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "sachkontext",
-    "t": "sachkontext",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Ein kegelförmiger Sandhaufen hat unten 10 m Durchmesser und ist 3 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)? Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        3.0
-       ],
-       "A": [
-        -5.0,
-        0
-       ],
-       "B": [
-        5.0,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 5 m"
-       ],
-       [
-        "M",
-        "S",
-        "h = 3 m",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "o": {
-     "wert": 78.54,
-     "einheit": "m³",
-     "toleranz": 0.04
-    },
-    "c": "round(5 ** 2 * 3 * 3.141592653590 / 3, 2)",
-    "w": "r = 5 m; V = ⅓ · π · 5² · 3 ≈ 78,54 m³. Mit π ≈ 3,14 gerechnet: ≈ 78,50; auch das zählt als richtig.",
-    "h": "Kegelvolumen; Radius ist der halbe Durchmesser."
-   },
-   "loesung_geaendert": "Toleranz 0.01 -> 0.04: mit π ≈ 3,14 ergibt sich 78,50; Wert 78,54 bleibt.",
-   "pi": {
-    "ausdruck": "PI*5**2*3/3",
-    "wege": [
-     "R(PI*5**2,2)*3/3"
-    ],
-    "stellen": 2,
-    "fehl": [
-     "PI*5**2*3",
-     "PI*10**2*3/3"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-52",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 221,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "sachkontext",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Ein kegelförmiger Sandhaufen hat unten 9 m Durchmesser und ist 2,5 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)?",
-    "alte_frage_json": {
-     "text": "Ein kegelförmiger Sandhaufen hat unten 9 m Durchmesser und ist 2,5 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        2.5
-       ],
-       "A": [
-        -4.5,
-        0
-       ],
-       "B": [
-        4.5,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 4,5 m"
-       ],
-       [
-        "M",
-        "S",
-        "h = 2,5 m",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 53.01,
-     "einheit": "m³",
-     "toleranz": 0.01
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "sachkontext"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 52,99 heraus, die Toleranz 0,01 lässt nur das Ergebnis mit exaktem π (53,01) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,03 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "sachkontext",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 159.04,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Drittel vergessen (Zylinder statt Kegel)",
-     "c": "159.04"
-    },
-    {
-     "antwort": 212.06,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "212.06"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "53.01",
-     53.01
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "sachkontext",
-    "t": "sachkontext",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Ein kegelförmiger Sandhaufen hat unten 9 m Durchmesser und ist 2,5 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)? Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        2.5
-       ],
-       "A": [
-        -4.5,
-        0
-       ],
-       "B": [
-        4.5,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 4,5 m"
-       ],
-       [
-        "M",
-        "S",
-        "h = 2,5 m",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "o": {
-     "wert": 53.01,
-     "einheit": "m³",
-     "toleranz": 0.03
-    },
-    "c": "round(4.5 ** 2 * 2.5 * 3.141592653590 / 3, 2)",
-    "w": "r = 4,5 m; V = ⅓ · π · 4,5² · 2,5 ≈ 53,01 m³. Mit π ≈ 3,14 gerechnet: ≈ 52,99; auch das zählt als richtig.",
-    "h": "Kegelvolumen; Radius ist der halbe Durchmesser."
-   },
-   "loesung_geaendert": "Toleranz 0.01 -> 0.03: mit π ≈ 3,14 ergibt sich 52,99; Wert 53,01 bleibt.",
-   "pi": {
-    "ausdruck": "PI*4.5**2*2.5/3",
-    "wege": [
-     "R(PI*4.5**2,2)*2.5/3"
-    ],
-    "stellen": 2,
-    "fehl": [
-     "PI*4.5**2*2.5",
-     "PI*9.0**2*2.5/3"
-    ]
-   }
-  },
-  {
-   "kennung": "BB6-53",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T7_PI (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/raum.pyramide_kegel_kugel.json",
-    "index_in_datei": 223,
-    "thema": "raum.pyramide_kegel_kugel",
-    "einheit_thema": "raum.pyramide_kegel_kugel",
-    "einheit_id": 65,
-    "lernkarte": "sachkontext",
-    "pool": "uebung",
-    "stufe": 1,
-    "alter_fragetext": "Ein kegelförmiger Sandhaufen hat unten 10 m Durchmesser und ist 3,5 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)?",
-    "alte_frage_json": {
-     "text": "Ein kegelförmiger Sandhaufen hat unten 10 m Durchmesser und ist 3,5 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)?",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        3.5
-       ],
-       "A": [
-        -5.0,
-        0
-       ],
-       "B": [
-        5.0,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 5 m"
-       ],
-       [
-        "M",
-        "S",
-        "h = 3,5 m",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 91.63,
-     "einheit": "m³",
-     "toleranz": 0.01
-    },
-    "live": {
-     "id": null,
-     "einheit_id": 65,
-     "stufe": 1,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "sachkontext"
-    }
-   },
-   "grund": "Mit π ≈ 3,14 kommt 91,58 heraus, die Toleranz 0,01 lässt nur das Ergebnis mit exaktem π (91,63) gelten; der Text nennt nicht, womit gerechnet wird.",
-   "aenderung": "Satz „Rechne mit der π-Taste oder mit 3,14.“ in den Text; Toleranz 0,05 (π-Taste, 3,14 und gerundete Zwischenergebnisse richtig, Fehlwege bleiben falsch); Lösungsweg nennt das Ergebnis mit 3,14.",
-   "thema": "raum.pyramide_kegel_kugel",
-   "einheit_thema": "raum.pyramide_kegel_kugel",
-   "lernkarte": "sachkontext",
-   "stufe": 1,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 274.89,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "das Drittel vergessen (Zylinder statt Kegel)",
-     "c": "274.89"
-    },
-    {
-     "antwort": 366.52,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser statt des Radius genommen",
-     "c": "366.52"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "91.63",
-     91.63
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "sachkontext",
-    "t": "sachkontext",
-    "p": "uebung",
-    "s": 1,
-    "y": "zahl",
-    "f": {
-     "text": "Ein kegelförmiger Sandhaufen hat unten 10 m Durchmesser und ist 3,5 m hoch. Wie viel m³ Sand sind es (zwei Nachkommastellen)? Rechne mit der π-Taste oder mit 3,14.",
-     "grafik": {
-      "typ": "figur",
-      "punkte": {
-       "S": [
-        0,
-        3.5
-       ],
-       "A": [
-        -5.0,
-        0
-       ],
-       "B": [
-        5.0,
-        0
-       ],
-       "M": [
-        0,
-        0
-       ]
-      },
-      "flaeche": [
-       "A",
-       "B",
-       "S"
-      ],
-      "linien": [
-       [
-        "A",
-        "B",
-        ""
-       ],
-       [
-        "A",
-        "S",
-        ""
-       ],
-       [
-        "B",
-        "S",
-        ""
-       ],
-       [
-        "M",
-        "B",
-        "r = 5 m"
-       ],
-       [
-        "M",
-        "S",
-        "h = 3,5 m",
-        "gestrichelt"
-       ]
-      ],
-      "rechter_winkel": [
-       [
-        "M",
-        "B",
-        "S"
-       ]
-      ],
-      "label": "Achsenschnitt eines Kegels"
-     }
-    },
-    "o": {
-     "wert": 91.63,
-     "einheit": "m³",
-     "toleranz": 0.05
-    },
-    "c": "round(5 ** 2 * 3.5 * 3.141592653590 / 3, 2)",
-    "w": "r = 5 m; V = ⅓ · π · 5² · 3,5 ≈ 91,63 m³. Mit π ≈ 3,14 gerechnet: ≈ 91,58; auch das zählt als richtig.",
-    "h": "Kegelvolumen; Radius ist der halbe Durchmesser."
-   },
-   "loesung_geaendert": "Toleranz 0.01 -> 0.05: mit π ≈ 3,14 ergibt sich 91,58; Wert 91,63 bleibt.",
-   "pi": {
-    "ausdruck": "PI*5**2*3.5/3",
-    "wege": [
-     "R(PI*5**2,2)*3.5/3"
-    ],
-    "stellen": 2,
-    "fehl": [
-     "PI*5**2*3.5",
-     "PI*10**2*3.5/3"
-    ]
-   }
-  },
-  {
    "kennung": "BB6-54",
    "gruppe": "toleranz",
    "art": "toleranz",
@@ -7357,7 +4498,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 15249,
      "einheit_id": 65,
      "stufe": 2,
      "pool": "uebung",
@@ -7461,7 +4602,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 25927,
      "einheit_id": 65,
      "stufe": 3,
      "pool": "uebung",
@@ -7550,7 +4691,7 @@
     "index_in_datei": 17,
     "thema": "funktionen.trig",
     "einheit_thema": "funktionen.trig",
-    "einheit_id": null,
+    "einheit_id": 62,
     "lernkarte": "bogenmass",
     "pool": "uebung",
     "stufe": 2,
@@ -7565,8 +4706,8 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
-     "einheit_id": null,
+     "id": 15056,
+     "einheit_id": 62,
      "stufe": 2,
      "pool": "uebung",
      "antworttyp": "zahl",
@@ -7669,7 +4810,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 30508,
      "einheit_id": 94,
      "stufe": 3,
      "pool": "uebung",
@@ -7775,7 +4916,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 30544,
      "einheit_id": 94,
      "stufe": 3,
      "pool": "uebung",
@@ -7874,7 +5015,7 @@
      "toleranz": 1
     },
     "live": {
-     "id": null,
+     "id": 25944,
      "einheit_id": 65,
      "stufe": 3,
      "pool": "uebung",
@@ -7974,7 +5115,7 @@
      "toleranz": 1
     },
     "live": {
-     "id": null,
+     "id": 32693,
      "einheit_id": 310,
      "stufe": 2,
      "pool": "uebung",
@@ -8058,7 +5199,7 @@
     "index_in_datei": 152,
     "thema": "stochastik.mehrstufig",
     "einheit_thema": "stochastik.mehrstufig",
-    "einheit_id": null,
+    "einheit_id": 66,
     "lernkarte": "gegenereignis",
     "pool": "uebung",
     "stufe": 3,
@@ -8072,8 +5213,8 @@
      "toleranz": 0.001
     },
     "live": {
-     "id": null,
-     "einheit_id": null,
+     "id": 26119,
+     "einheit_id": 66,
      "stufe": 3,
      "pool": "uebung",
      "antworttyp": "zahl",
@@ -8170,7 +5311,7 @@
      "toleranz": 1
     },
     "live": {
-     "id": null,
+     "id": 34378,
      "einheit_id": 37,
      "stufe": 3,
      "pool": "bonus",
@@ -8277,7 +5418,7 @@
      "toleranz": 0.1
     },
     "live": {
-     "id": null,
+     "id": 29069,
      "einheit_id": 38,
      "stufe": 3,
      "pool": "uebung",
@@ -8369,7 +5510,7 @@
     "index_in_datei": 114,
     "thema": "zahlen.schranken",
     "einheit_thema": "zahlen.schranken",
-    "einheit_id": null,
+    "einheit_id": 91,
     "lernkarte": "produkt",
     "pool": "uebung",
     "stufe": 3,
@@ -8384,16 +5525,16 @@
      "toleranz": 0.01
     },
     "live": {
-     "id": null,
-     "einheit_id": null,
+     "id": 31501,
+     "einheit_id": 91,
      "stufe": 3,
      "pool": "uebung",
      "antworttyp": "zahl",
      "teilfaehigkeit": "produkt"
     }
    },
-   "grund": "Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten.",
-   "aenderung": "Rundungsangabe als Satz (neue Fassung braucht anderen Text); Toleranz gestrichen.",
+   "grund": "Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten. Blindlösung: die Rundungsrichtung war nicht erkennbar (wer bei „mindestens“ aufrundet, liegt über der Schranke).",
+   "aenderung": "Text: „Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.“ (Richtung begründbar: abrunden); Toleranz gestrichen; Fehlbild „aufgerundet“.",
    "thema": "zahlen.schranken",
    "einheit_thema": "zahlen.schranken",
    "lernkarte": "produkt",
@@ -8407,6 +5548,13 @@
    "regel_name": null,
    "zaehlt": "ja",
    "fehlbilder": [
+    {
+     "antwort": 8.06,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "aufgerundet – über der kleinsten möglichen Breite 8,052…",
+     "c": "8.06"
+    },
     {
      "antwort": 8.56,
      "fehlbild": null,
@@ -8436,7 +5584,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Rechteck hat die Fläche 77 cm² (auf ganze cm² gerundet) und die Länge 9 cm (auf ganze cm gerundet). Wie breit ist es mindestens? Runde auf zwei Nachkommastellen."
+     "text": "Ein Rechteck hat die Fläche 77 cm² (auf ganze cm² gerundet) und die Länge 9 cm (auf ganze cm gerundet). Wie breit ist es mindestens? Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat."
     },
     "o": {
      "wert": 8.05,
@@ -8453,7 +5601,7 @@
      "76.5/9.5"
     ],
     "stellen": 2,
-    "richtung": "normal"
+    "richtung": "ab"
    }
   },
   {
@@ -8467,7 +5615,7 @@
     "index_in_datei": 126,
     "thema": "zahlen.schranken",
     "einheit_thema": "zahlen.schranken",
-    "einheit_id": null,
+    "einheit_id": 91,
     "lernkarte": "produkt",
     "pool": "uebung",
     "stufe": 3,
@@ -8482,16 +5630,16 @@
      "toleranz": 0.01
     },
     "live": {
-     "id": null,
-     "einheit_id": null,
+     "id": 31499,
+     "einheit_id": 91,
      "stufe": 3,
      "pool": "uebung",
      "antworttyp": "zahl",
      "teilfaehigkeit": "produkt"
     }
    },
-   "grund": "Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten.",
-   "aenderung": "Rundungsangabe als Satz (neue Fassung braucht anderen Text); Toleranz gestrichen.",
+   "grund": "Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten. Blindlösung: die Rundungsrichtung war nicht erkennbar (wer bei „mindestens“ aufrundet, liegt über der Schranke).",
+   "aenderung": "Text: „Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat.“ (Richtung begründbar: abrunden); Toleranz gestrichen; Fehlbild „aufgerundet“.",
    "thema": "zahlen.schranken",
    "einheit_thema": "zahlen.schranken",
    "lernkarte": "produkt",
@@ -8505,6 +5653,13 @@
    "regel_name": null,
    "zaehlt": "ja",
    "fehlbilder": [
+    {
+     "antwort": 12.39,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "aufgerundet – über der kleinsten möglichen Breite 12,384…",
+     "c": "12.39"
+    },
     {
      "antwort": 13.5,
      "fehlbild": null,
@@ -8534,7 +5689,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Rechteck hat die Fläche 81 cm² (auf ganze cm² gerundet) und die Länge 6 cm (auf ganze cm gerundet). Wie breit ist es mindestens? Runde auf zwei Nachkommastellen."
+     "text": "Ein Rechteck hat die Fläche 81 cm² (auf ganze cm² gerundet) und die Länge 6 cm (auf ganze cm gerundet). Wie breit ist es mindestens? Gib eine Breite mit zwei Nachkommastellen an, die das Rechteck sicher mindestens hat."
     },
     "o": {
      "wert": 12.38,
@@ -8551,107 +5706,182 @@
      "80.5/6.5"
     ],
     "stellen": 2,
-    "richtung": "normal"
-   }
-  },
-  {
-   "kennung": "BB6-66",
-   "gruppe": "toleranz",
-   "art": "toleranz",
-   "quelle": "T3_TOLERANZ (tools/aufgaben_technik.py)",
-   "ersetzt": {
-    "kennung": null,
-    "datei": "inhalte/themen/zahlen.schranken.json",
-    "index_in_datei": 140,
-    "thema": "zahlen.schranken",
-    "einheit_thema": "zahlen.schranken",
-    "einheit_id": null,
-    "lernkarte": "produkt",
-    "pool": "uebung",
-    "stufe": 3,
-    "alter_fragetext": "Ein Rechteck hat die Fläche 52 cm² (auf ganze cm² gerundet) und die Länge 9 cm (auf ganze cm gerundet). Wie breit ist es mindestens? (auf zwei Nachkommastellen)",
-    "alte_frage_json": {
-     "text": "Ein Rechteck hat die Fläche 52 cm² (auf ganze cm² gerundet) und die Länge 9 cm (auf ganze cm gerundet). Wie breit ist es mindestens? (auf zwei Nachkommastellen)"
-    },
-    "alte_antworten": null,
-    "alte_loesung": {
-     "wert": 5.42,
-     "einheit": "cm",
-     "toleranz": 0.01
-    },
-    "live": {
-     "id": null,
-     "einheit_id": null,
-     "stufe": 3,
-     "pool": "uebung",
-     "antworttyp": "zahl",
-     "teilfaehigkeit": "produkt"
-    }
-   },
-   "grund": "Gefragt ist die untere Schranke; die Toleranz 0,01 ließ einen Wert über der Schranke gelten.",
-   "aenderung": "Rundungsangabe als Satz (neue Fassung braucht anderen Text); Toleranz gestrichen.",
-   "thema": "zahlen.schranken",
-   "einheit_thema": "zahlen.schranken",
-   "lernkarte": "produkt",
-   "stufe": 3,
-   "antwortform": "zahl",
-   "pool_alt": "uebung",
-   "pool_neu": "uebung",
-   "typ": null,
-   "form": null,
-   "regel": null,
-   "regel_name": null,
-   "zaehlt": "ja",
-   "fehlbilder": [
-    {
-     "antwort": 5.78,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "mit den gerundeten Werten 52 : 9 gerechnet",
-     "c": "5.78"
-    },
-    {
-     "antwort": 6.18,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "größte Fläche durch kleinste Länge: 52,5 : 8,5",
-     "c": "6.18"
-    }
-   ],
-   "nachrechnung": [
-    [
-     "5.42",
-     5.42
-    ]
-   ],
-   "weg": [],
-   "aufgabe": {
-    "l": "produkt",
-    "t": "produkt",
-    "p": "uebung",
-    "s": 3,
-    "y": "zahl",
-    "f": {
-     "text": "Ein Rechteck hat die Fläche 52 cm² (auf ganze cm² gerundet) und die Länge 9 cm (auf ganze cm gerundet). Wie breit ist es mindestens? Runde auf zwei Nachkommastellen."
-    },
-    "o": {
-     "wert": 5.42,
-     "einheit": "cm"
-    },
-    "c": "round(51.5 / 9.5, 2)",
-    "w": "Breite = Fläche : Länge. Kleinste Fläche durch größte Länge: 51,5 : 9,5 ≈ 5,42 cm.",
-    "h": "Breite = Fläche : Länge. Beim Teilen: Für das Minimum durch die größte Zahl teilen."
-   },
-   "loesung_geaendert": "Toleranz 0.01 gestrichen: der Text verlangt eine Grenze; alle richtigen Wege führen genau auf 5,42.",
-   "grenze": {
-    "wege": [
-     "51.5/9.5"
-    ],
-    "stellen": 2,
-    "richtung": "normal"
+    "richtung": "ab"
    }
   }
  ],
  "nur_sperren": [],
- "entfallen": []
+ "entfallen": [
+  {
+   "bb": "BB6-01",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 84,
+   "kennnummer_live": 15235,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-03",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 88,
+   "kennnummer_live": 15332,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-04",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 93,
+   "kennnummer_live": 10866,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-05",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 97,
+   "kennnummer_live": 15242,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-07",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 99,
+   "kennnummer_live": 10914,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-15",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 125,
+   "kennnummer_live": 15321,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-16",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 126,
+   "kennnummer_live": 10788,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-17",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 127,
+   "kennnummer_live": 15252,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-18",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 131,
+   "kennnummer_live": 15323,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-19",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 133,
+   "kennnummer_live": 15342,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-32",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 170,
+   "kennnummer_live": 15336,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-33",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 171,
+   "kennnummer_live": 15339,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-34",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 172,
+   "kennnummer_live": 15255,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-37",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 178,
+   "kennnummer_live": 15278,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-39",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 180,
+   "kennnummer_live": 10780,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-51",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 217,
+   "kennnummer_live": 15307,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-52",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 221,
+   "kennnummer_live": 15334,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-53",
+   "quelle": "T7_PI (tools/aufgaben_technik.py)",
+   "thema": "raum.pyramide_kegel_kugel",
+   "index_in_datei": 223,
+   "kennnummer_live": 10840,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  },
+  {
+   "bb": "BB6-66",
+   "quelle": "T3_TOLERANZ (tools/aufgaben_technik.py)",
+   "thema": "zahlen.schranken",
+   "index_in_datei": 140,
+   "kennnummer_live": 31544,
+   "art_vorher": "toleranz",
+   "grund": "schon gesperrt, entfällt (live freigegeben = false; keine neue Fassung, nichts sperren)"
+  }
+ ]
 }

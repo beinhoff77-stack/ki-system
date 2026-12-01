@@ -66,6 +66,7 @@ def pi_fall(k, a, alt, pi):
     for x, was in falsch:
         if drin(x, o): fe.append(f'{k}: {was} ({x}) liegt in der Toleranz')
     if M.PI_SATZ not in a['f']['text']: fe.append(f'{k}: π-Satz fehlt im Text')
+    if F(str(o.get('toleranz', 0))) > 5: fe.append(f'{k}: Toleranz {o.get("toleranz")} über ±5 (Vorgabe: Zahlen verkleinern)')
     ab = min(abs(F(str(x)) - F(str(o['wert']))) for x, _ in falsch)
     naechst = min(falsch, key=lambda xw: abs(F(str(xw[0])) - F(str(o['wert']))))
     NACHWEIS.append((k, a['p'], o['wert'], round(ev(pi['ausdruck'], 3.14), d), float(weiter), o.get('toleranz'), round(ev(pi['ausdruck'], 22 / 7), d),
@@ -134,8 +135,9 @@ def pruefen(vs):
     # --- Vollständigkeit
     t7, t3, t7_nicht = technik()
     alt = frueher()
-    pi_ist = {key for key, v in paare.items() if 'pi' in v}
-    gr_ist = {key for key, v in paare.items() if 'grenze' in v}
+    weg = {(x['thema'], x['index_in_datei']) for x in vs.get('entfallen', [])}        # live schon gesperrt (Stufe 2)
+    pi_ist = {key for key, v in paare.items() if 'pi' in v} | {x for x in weg if x not in t3}
+    gr_ist = {key for key, v in paare.items() if 'grenze' in v} | {x for x in weg if x in t3}
     hand_extra = {('raum.pyramide_kegel_kugel', 232)}
     if t7 - alt != pi_ist - hand_extra: E(f'T7_PI: fehlen {sorted(t7 - alt - pi_ist)}, zu viel {sorted(pi_ist - hand_extra - t7)}')
     if t3 - alt != gr_ist: E(f'T3: fehlen {sorted(t3 - alt - gr_ist)}, zu viel {sorted(gr_ist - t3)}')

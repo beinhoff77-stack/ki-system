@@ -7480,7 +7480,7 @@
    "o": {
     "index": 2
    },
-   "w": "Die längsten Seite ist b = 9 cm. Ihr liegt β gegenüber, also ist β der größte Winkel.",
+   "w": "Die längste Seite ist b = 9 cm. Ihr liegt β gegenüber, also ist β der größte Winkel.",
    "h": "Suche zuerst die längste Seite. Welcher Winkel liegt ihr gegenüber?"
   },
   {
@@ -7558,7 +7558,7 @@
    "o": {
     "index": 0
    },
-   "w": "Die kürzesten Seite ist b = 5 cm. Ihr liegt β gegenüber, also ist β der kleinste Winkel.",
+   "w": "Die kürzeste Seite ist b = 5 cm. Ihr liegt β gegenüber, also ist β der kleinste Winkel.",
    "h": "Der kleinste Winkel liegt der kürzesten Seite gegenüber."
   },
   {
@@ -7825,7 +7825,7 @@
    "o": {
     "index": 1
    },
-   "w": "Ein Winkel über 90° ist der größte im Dreieck (die anderen zwei haben zusammen weniger als 90°). Der größten Winkel α liegt a gegenüber, also müsste a die längste Seite sein. Aber b = 8 cm > a = 5 cm. Widerspruch: Es gibt kein solches Dreieck.",
+   "w": "Ein Winkel über 90° ist der größte im Dreieck (die anderen zwei haben zusammen weniger als 90°). Dem größten Winkel α liegt a gegenüber, also müsste a die längste Seite sein. Aber b = 8 cm > a = 5 cm. Widerspruch: Es gibt kein solches Dreieck.",
    "h": "Welcher Winkel wäre der größte, und welche Seite müsste dann die längste sein?"
   },
   {
@@ -8042,7 +8042,7 @@
    "o": {
     "index": 0
    },
-   "w": "Die längsten Seite ist c = 12 cm. Ihr liegt γ gegenüber, also ist γ der größte Winkel."
+   "w": "Die längste Seite ist c = 12 cm. Ihr liegt γ gegenüber, also ist γ der größte Winkel."
   },
   {
    "l": "seite_winkel",
@@ -8080,7 +8080,7 @@
    "o": {
     "index": 2
    },
-   "w": "Die kürzesten Seite ist c = 6 cm. Ihr liegt γ gegenüber, also ist γ der kleinste Winkel."
+   "w": "Die kürzeste Seite ist c = 6 cm. Ihr liegt γ gegenüber, also ist γ der kleinste Winkel."
   },
   {
    "l": "seite_winkel",
@@ -8099,7 +8099,7 @@
    "o": {
     "index": 2
    },
-   "w": "Die längsten Seite ist c = 8 cm. Ihr liegt γ gegenüber, also ist γ der größte Winkel."
+   "w": "Die längste Seite ist c = 8 cm. Ihr liegt γ gegenüber, also ist γ der größte Winkel."
   },
   {
    "l": "seite_winkel",
@@ -8195,7 +8195,7 @@
    "o": {
     "index": 2
    },
-   "w": "Die kürzesten Seite ist b = 6 cm. Ihr liegt β gegenüber, also ist β der kleinste Winkel."
+   "w": "Die kürzeste Seite ist b = 6 cm. Ihr liegt β gegenüber, also ist β der kleinste Winkel."
   }
  ],
  "offen": [

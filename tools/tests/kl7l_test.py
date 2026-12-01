@@ -125,6 +125,11 @@ create function schule.schuljahr_fluege_alle(p_l bigint, p_voll boolean default 
 $f$;
 create function schule.nachbessern(p_l bigint) returns jsonb language sql stable set search_path to '' as $f$
   select coalesce(jsonb_agg(k.lernziel order by k.lernziel), '[]') from schule.karte_stand k where k.lernender_id = p_l and not k.sitzt and k.sitzt_am is not null $f$;
+create table schule.ziel (id bigserial primary key, lernender_id bigint, status text);
+insert into schule.ziel (lernender_id, status) values (3, 'aktiv'), (1, 'abgeloest');
+create table public.ziel_log (id bigserial primary key, lernender_id bigint);
+create function schule.ziel_pflegen(p_l bigint, p_zeit timestamptz default null) returns jsonb language sql volatile set search_path to '' as $f$
+  insert into public.ziel_log (lernender_id) values (p_l) returning jsonb_build_object('kind', p_l, 'verlauf', '[]'::jsonb) $f$;
 create function schule.ziel_rechnen(p_l bigint) returns jsonb language sql stable set search_path to '' as $f$
   select jsonb_object_agg(f.schulart, round(100.0 * f.g / nullif(f.e, 0))) from (select schulart, sum(gelandet) g, sum(etappen) e from schule.schuljahr_fluege_alle(p_l) group by 1) f $f$;
 """])
@@ -253,16 +258,20 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         m = fehler(pg.paket(probe, 'KL7-L PROBELAUF bestanden'))
         assert '"wieder_offen": 0' in m and '"gym_klasse7_geaendert": 3' in m and '"gym_ausserhalb_erlaubnis": 0' in m, m[:1500]
         # Gym-Änderung größer als erlaubt (Attrappe zählt Gym doppelt) -> Probe NICHT bestanden, Einspielen bricht ab
-        doppelt = ("create or replace function pg_temp.x() returns void language sql as $$ select null::void $$;"
-                   "alter function schule.schuljahr_fluege_alle(bigint, boolean) rename to schuljahr_fluege_alle_1;"
-                   "create function schule.schuljahr_fluege_alle(p_l bigint, p_voll boolean default false) returns table (schulart text, klasse int, thema_id bigint, mit_einheit boolean, "
-                   "pflicht boolean, etappen int, gelandet int, etappen_pflicht int, gelandet_pflicht int) language sql stable set search_path to '' as $f$ "
-                   "select schulart, klasse, thema_id, mit_einheit, pflicht, case when schulart = 'gym_by' then etappen * 2 else etappen end, gelandet, etappen_pflicht, gelandet_pflicht "
-                   "from schule.schuljahr_fluege_alle_1(p_l, p_voll) $f$;")
-        pg.sql(doppelt + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;', 'Gym Klasse 7 ändert sich mehr als erlaubt')
-        pg.sql(doppelt + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${einsp}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH – nichts geändert: Gym Klasse 7 ändert sich mehr als erlaubt')
+        # Gym-Zählung nicht GENAU +1 / 0 / 0 / 0 (Attrappe verfälscht) -> Probe NICHT bestanden, Einspielen bricht ab
+        x44 = "(select count(*)::int from schule.einheit e, jsonb_array_elements(e.inhalt->'etappen') q where e.id = 57 and q->>'lernziel' = 'seite_winkel')"
+        for name, et_ausdruck, gel_ausdruck in (('zu viel', "case when schulart = 'gym_by' then etappen * 2 else etappen end", 'gelandet'),
+                                                ('ausbleibendes +1', f"case when schulart = 'gym_by' and thema_id = 44 then etappen - {x44} else etappen end", 'gelandet'),
+                                                ('zusätzliche Landung', 'etappen', f"case when schulart = 'gym_by' and thema_id = 44 then gelandet + {x44} else gelandet end")):
+            falsch = ("alter function schule.schuljahr_fluege_alle(bigint, boolean) rename to schuljahr_fluege_alle_1;"
+                      "create function schule.schuljahr_fluege_alle(p_l bigint, p_voll boolean default false) returns table (schulart text, klasse int, thema_id bigint, mit_einheit boolean, "
+                      "pflicht boolean, etappen int, gelandet int, etappen_pflicht int, gelandet_pflicht int) language sql stable set search_path to '' as $f$ "
+                      f"select schulart, klasse, thema_id, mit_einheit, pflicht, {et_ausdruck}, {gel_ausdruck}, etappen_pflicht, gelandet_pflicht "
+                      "from schule.schuljahr_fluege_alle_1(p_l, p_voll) $f$;").replace('schule.einheit', 'schule.einheit')
+            pg.sql(falsch + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;', 'Gym Klasse 7 nicht genau wie erlaubt')
+            pg.sql(falsch + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${einsp}$rbpaketinhalt$; end $rbpaket$;', 'KL7-L ABBRUCH – nichts geändert: Gym Klasse 7 nicht genau wie erlaubt')
         assert w(pg, ZAEHLEN) == z0
-        print('Wieder offen -> Probe NICHT bestanden und Einspielen Abbruch; Gym +1 erlaubt (Probe bestanden), Gym mehr -> Abbruch; Abbruch bei offener Test-Sitzung, belegter Stadt, Teilstand, fehlender Pflicht je Gruppe – nichts geändert')
+        print('Wieder offen -> Probe NICHT bestanden und Einspielen Abbruch; Gym genau +1 erlaubt (Probe bestanden), zu viel / ausbleibendes +1 / zusätzliche Landung -> Abbruch; Abbruch bei offener Test-Sitzung, belegter Stadt, Teilstand, fehlender Pflicht je Gruppe – nichts geändert')
         # nach Entscheidung (Variante mit Erlaubnis): eingespielt
         alt_fb = w(pg, "select md5(string_agg(x::text, '|' order by aufgabe_id, nr)) from schule.aufgabe_fehlbild x;")
         out = pg.paket(einsp)
@@ -270,7 +279,9 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         n_fb = sum(len(a['fb']) for e in et for a in e['aufgaben'])
         assert w(pg, "select count(*) from schule.aufgabe where id > 100;") == '90'
         assert w(pg, "select count(*) from schule.aufgabe_fehlbild where aufgabe_id > 100;") == str(n_fb)
-        assert w(pg, "select count(*) from schule.aufgabe_regel where aufgabe_id > 100;") == '90'
+        assert w(pg, "select count(*) from schule.aufgabe_regel where aufgabe_id > 100;") == '60'
+        assert w(pg, "select count(*) from schule.aufgabe_regel g join schule.aufgabe a on a.id = g.aufgabe_id where a.variante_gruppe = 'seite_winkel';") == '0'
+        assert w(pg, "select string_agg(lernender_id::text, ',' order by id) from public.ziel_log;") == '3', 'ziel_pflegen einmal für das Kind mit Ziel'
         assert w(pg, "select md5(string_agg(x::text, '|' order by aufgabe_id, nr)) from schule.aufgabe_fehlbild x where aufgabe_id <= 100;") == alt_fb
         assert w(pg, "select string_agg(x->>'lernziel', ',' order by o) from schule.einheit e, jsonb_array_elements(e.inhalt->'etappen') with ordinality q(x, o) where e.id = 154;") \
             == 'verschiebung,gegenvektor,vektor_koordinaten,verketten,mittelpunkt'
@@ -289,7 +300,7 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
             == '1:seite_winkel:false,2:mittelpunkt:true,2:verketten:true,3:seite_winkel:true'
         assert w(pg, "select status from schule.lernziel_stand where lernender_id = 3 and lernziel = 'kongruenzsatz';") == 'fehler'
         assert w(pg, "select count(*) from schule.einheit where status = 'freigegeben';") == '5'
-        print(f'Einspielen (nach Entscheidung): 90 Aufgaben, {n_fb} Fehlbilder, 90 Regeln, Etappen an der Stelle, Pflicht je Gruppe (Gym nie), Städte nachgerückt, '
+        print(f'Einspielen (nach Entscheidung): 90 Aufgaben, {n_fb} Fehlbilder, 60 Regeln (seite_winkel ohne), Ziel gepflegt, Etappen an der Stelle, Pflicht je Gruppe (Gym nie), Städte nachgerückt, '
               'Lehrplan-Einträge, neue Pflicht-Zeilen je Kind, bestehende Zeilen gleich')
         z1 = w(pg, ZAEHLEN)
         out = pg.paket(einsp)

@@ -181,7 +181,9 @@ def nachrechnen(pg, l):
             n_land = sum(1 for d in land if d in fenster)
             je_wo = n_land / (len(ohne) / 7) if ohne else None
         prog = None
-        if offen > 0 and len(fenster) >= z['mindest_lerntage'] and n_land > 0:
+        jemals = bool(lt) or text(pg, f"select exists (select 1 from schule.lerntag where lernender_id = {l});") == 't'
+        ohne_tempo = offen > 0 and jemals and (len(fenster) < z['mindest_lerntage'] or n_land == 0)
+        if offen > 0 and jemals and len(fenster) >= z['mindest_lerntage'] and n_land > 0:
             wo = Decimal(n_land) / len(fenster) * z['lerntage_woche'] if art == 'lerntag' else Decimal(n_land) / (Decimal(len(ohne)) / 7)
             n = math.ceil(Decimal(offen) / (wo / 7))
             d = heute; k = 0
@@ -192,7 +194,7 @@ def nachrechnen(pg, l):
                 d += dt.timedelta(1)
         if offen == 0 or z['status'] == 'erreicht': lage = 'geschafft'
         elif nfrei == 0: lage = 'hinterher'
-        elif prog is None: lage = 'keine_prognose'
+        elif prog is None: lage = 'hinterher' if ohne_tempo else 'keine_prognose'
         else:
             a = (prog - zd).days
             lage = 'schneller' if a < -z['schwelle_tage'] else 'hinterher' if a > z['schwelle_tage'] else 'im_plan'
@@ -226,7 +228,7 @@ def pruefen_gegen(pg, l):
 def regeln(pg):
     h = dt.date.fromisoformat(text(pg, 'select schule.kind_heute(1);'))
     # Kind 1 (Beispiel des Nutzers): Klasse 5 je 100 % Gym und RS, Klasse 6 je 50 %
-    setzen(pg, 'leiter', {'lernender_id': 1, 'zieldatum': (h + dt.timedelta(60)).isoformat(), 'bedingungen': [
+    setzen(pg, 'leiter', {'lernender_id': 1, 'tempo_art': 'lerntag', 'zieldatum': (h + dt.timedelta(60)).isoformat(), 'bedingungen': [
         {'schulart': 'gym_by', 'klasse': 5, 'prozent': 100}, {'schulart': 'rs_by', 'klasse': 5, 'prozent': 100},
         {'schulart': 'gym_by', 'klasse': 6, 'prozent': 50}, {'schulart': 'rs_by', 'klasse': 6, 'prozent': 50}]})
     # Kind 2: Klassen 5–8 je 100 % in allen Schularten (IB ab Klasse 6), Tempo je Woche
@@ -245,7 +247,13 @@ def regeln(pg):
         lagen[l] = (z['lage'], z['offene_etappen'], z['prognose_datum'], z['noetig_je_lerntag'], z['tempo'])
     assert lagen[4][0] == 'hinterher' and j(pg, 'select schule.ziel_abruf(4)')['grund'] in ('keine_lerntage_mehr', 'zu_wenig_lerntage', 'keine_landung', None)
     assert j(pg, 'select schule.ziel_abruf(4)')['noetig_je_lerntag'] is None
-    assert lagen[6][0] == 'keine_prognose' and j(pg, 'select schule.ziel_abruf(6)')['grund'] == 'zu_wenig_lerntage' and lagen[6][2] is None
+    # Kind 6: schon gelernt, aber zu wenige Lerntage -> hinterher ohne Prognose-Datum (Entscheidung 4)
+    assert lagen[6][0] == 'hinterher' and j(pg, 'select schule.ziel_abruf(6)')['grund'] == 'zu_wenig_lerntage' and lagen[6][2] is None
+    # ganz neues Kind ohne Lerntag: keine Prognose
+    pg.sql("insert into schule.lernender (id, schulart, klasse) values (7, 'rs_by', 6);")
+    setzen(pg, 'leiter', {'lernender_id': 7, 'zieldatum': (h + dt.timedelta(90)).isoformat(), 'bedingungen': [{'schulart': 'rs_by', 'klasse': 6, 'prozent': 100}]})
+    z7 = pruefen_gegen(pg, 7)
+    assert z7['lage'] == 'keine_prognose' and z7['grund'] == 'noch_kein_lerntag' and z7['tempo_art'] == 'woche' and z7['wieder_offen'] == 0
     z1 = j(pg, 'select schule.ziel_abruf(1)')
     assert z1['status'] == 'aktiv' and z1['offene_etappen_teile']['voll'] + z1['offene_etappen_teile']['teilweise'] == z1['offene_etappen']
     # Bedingung erfüllt -> geschafft; Ziel ohne Pflicht-Etappen (Klasse ohne Flüge) gilt als erfüllt
@@ -259,6 +267,9 @@ def regeln(pg):
         pg.sql("update schule.karte_stand set sitzt = false where lernender_id = 5;")
         z5b = j(pg, 'select schule.ziel_abruf(5)')
         assert z5b['lage'] == 'geschafft' and z5b['geschafft_am'] == h.isoformat() and z5b['offene_etappen'] > 0
+        assert z5b['wieder_offen'] == z5b['offene_etappen'] > 0                                       # Lehrer-Feld: wieder offen
+        k5 = j(pg, "select api.schule_konto('kind:5', '{\"lernender_id\": 5}');")['ziel']
+        assert k5['lage'] == 'geschafft' and 'wieder_offen' not in k5 and 'prognosen' not in k5     # Kind-Feld: bleibt geschafft
         setzen(pg, 'leiter', {'lernender_id': 5, 'ziel_id': z5['ziel_id'], 'zieldatum': h.isoformat()}, 'schon erreicht')
         r = j(pg, "select api.schule_ziel_setzen('leiter', " + E.sq(json.dumps({'lernender_id': 5, 'titel': 'Nächstes Ziel', 'zieldatum': (h + dt.timedelta(50)).isoformat(),
                   'bedingungen': [{'schulart': 'gym_by', 'klasse': 6, 'prozent': 100}]})) + "::jsonb);")
@@ -299,13 +310,13 @@ def rechte(pg):
         setzen(pg, 'leiter', {**gut, **falsch}, meldung)
     r = j(pg, "select api.schule_ziel_lesen('leiter', '{\"lernender_id\": 1}');")
     assert r['verlauf'][0]['status'] == 'aktiv' and r['verlauf'][0]['schwelle_tage'] == 5 and r['verlauf'][0]['lerntage_woche'] == 5
-    assert r['standard']['tempo_wochen'] == 4 and r['standard']['lerntage_woche'] == 5 and len(r['pausen']) == 2 and r['ziel']['ziel_id'] == r['verlauf'][0]['ziel_id']
+    assert r['standard']['tempo_wochen'] == 4 and r['standard']['lerntage_woche'] == 5 and r['standard']['tempo_art'] == 'woche' and len(r['pausen']) == 2 and r['ziel']['ziel_id'] == r['verlauf'][0]['ziel_id']
     assert [v['status'] for v in r['verlauf'][1:]] == ['abgeloest'] * (len(r['verlauf']) - 1)   # Ändern via ziel_id legt nichts Neues an
     assert text(pg, "select count(*) from schule.ziel where status <> 'abgeloest' group by lernender_id having count(*) > 1;") == ''
     pg.sql("insert into schule.ziel (lernender_id, zieldatum, bedingungen, wer) values (1, current_date, '[{}]', 'x');", 'ziel_ein_aktuelles')
     # Konto (Kind): nur die eingestellte Prognose; Übersicht (Lehrer): beide
     k = j(pg, "select api.schule_konto('kind:2', '{\"lernender_id\": 2}');")
-    assert 'prognosen' not in k['ziel'] and k['ziel']['tempo_art'] == 'woche' and k['ziel']['tempo']['von']
+    assert 'prognosen' not in k['ziel'] and 'wieder_offen' not in k['ziel'] and k['ziel']['tempo_art'] == 'woche' and k['ziel']['tempo']['von']
     u = j(pg, "select api.schule_uebersicht('leiter', '{}');")
     z2 = next(x for x in u['lernende'] if x['id'] == 2)['ziel']
     assert set(z2['prognosen']) == {'lerntag', 'woche'}

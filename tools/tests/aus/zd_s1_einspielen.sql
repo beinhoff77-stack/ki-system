@@ -12,34 +12,34 @@
 --   api.schule_ziel_setzen (anlegen / aktives ändern), api.schule_ziel_vorschau (vor dem Speichern, gleiche Prüfung und Rechnung, schreibt nichts),
 --   api.schule_ziel_abloesen, api.schule_ziel_lesen (mit Verlauf) – nur Eltern/Lehrer
 --   mit Zugriff auf das Kind; Kinder können nicht schreiben. execute nur für council_mcp.
---   api.schule_konto: nach 'schuljahr_stand', schule.schuljahr_stand(v_l), /* SJ-S */ kommt 'ziel', schule.ziel_abruf(v_l) - 'prognosen', /* ZD-S1 */ (Kind: nur die eingestellte Tempo-Art)
+--   api.schule_konto: nach 'schuljahr_stand', schule.schuljahr_stand(v_l), /* SJ-S */ kommt 'ziel', schule.ziel_abruf(v_l) - 'prognosen' - 'wieder_offen', /* ZD-S1 */ (Kind: nur die eingestellte Tempo-Art)
 --   api.schule_uebersicht: nach 'schuljahr_stand', schule.schuljahr_stand(l.id), /* SJ-S */ kommt 'ziel', schule.ziel_abruf(l.id), /* ZD-S1 */ (Lehrer: mit prognosen.lerntag und prognosen.woche)
 --   Bestehende Felder unverändert (geprüft für ALLE Lernenden über Kopien ohne Anmeldung, sonst Abbruch).
--- Regel: Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle (aufgerundet) abzüglich der offenen Etappen ihrer Flüge, die schon in den 100-%-Bedingungen stehen; diese Reste werden addiert, höchstens bis zu den übrigen offenen Etappen ihrer Flüge. Kalender: jeder Tag außerhalb der Pausen zählt als n/7 Lerntag (n = Lerntage je Woche). verbleibende_lerntage = Tage ohne Pause von heute bis zum Zieldatum × n/7; noetig_je_lerntag = offene Etappen ÷ verbleibende_lerntage. Tempo 'lerntag' = eigene Landungen an den letzten Lerntagen (Tage mit Versuch) ÷ Zahl dieser Lerntage; Tempo 'woche' = eigene Landungen der letzten Kalenderwochen ÷ (Tage ohne Pause ÷ 7). Prognose = der Tag ohne Pause (ab heute), an dem die offenen Etappen bei diesem Tempo gelandet sind (lerntag: Tempo × n/7 je Tag; woche: Tempo ÷ 7 je Tag).
+-- Regel: Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle (aufgerundet) abzüglich der offenen Etappen ihrer Flüge, die schon in den 100-%-Bedingungen stehen; diese Reste werden addiert, höchstens bis zu den übrigen offenen Etappen ihrer Flüge. Kalender: jeder Tag außerhalb der Pausen zählt als n/7 Lerntag (n = Lerntage je Woche). verbleibende_lerntage = Tage ohne Pause von heute bis zum Zieldatum × n/7; noetig_je_lerntag = offene Etappen ÷ verbleibende_lerntage. Tempo 'lerntag' = eigene Landungen an den letzten Lerntagen (Tage mit Versuch) ÷ Zahl dieser Lerntage; Tempo 'woche' = eigene Landungen der letzten Kalenderwochen ÷ (Tage ohne Pause ÷ 7). Prognose = der Tag ohne Pause (ab heute), an dem die offenen Etappen bei diesem Tempo gelandet sind (lerntag: Tempo × n/7 je Tag; woche: Tempo ÷ 7 je Tag). Ohne Tempo (keine eigene Landung oder zu wenige Lerntage im Fenster) bei einem Kind, das schon gelernt hat und noch Etappen braucht: hinterher ohne Prognose-Datum.
 -- Voraussetzung SJ-S3 Fassung 2: schuljahr_stand md5 52a104c072e07a63574a44decffd1636, schuljahr_fluege_alle md5 e5ff98bd35da2c80bdc15d3615c1f86d (sonst Abbruch).
---   neu schule.ziel_eingabe(bigint, jsonb, schule.ziel)  md5 9dd0f87a0d11851600b92237030d9e48
---   neu schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)  md5 36ed753fa399571f1cd0e489e4a4def4
+--   neu schule.ziel_eingabe(bigint, jsonb, schule.ziel)  md5 9c3eb2816e938d23155c0e57c1836e46
+--   neu schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)  md5 9e8abe287172bef8d7c8d949519fbf01
 --   neu schule.ziel_rechnen(bigint)  md5 983c51ad20f20e29fc102e9537908711
 --   neu schule.ziel_fingerabdruck(bigint)  md5 fb11d93578c6ad845ed96199fee4fd29
 --   neu schule.ziel_abruf(bigint)  md5 35e15b0d899cf7a4cad7878bbc7cfedf
 --   neu api.schule_ziel_setzen(text, jsonb)  md5 066dc0b85c84e4af8a11e1241b84bafb
 --   neu api.schule_ziel_vorschau(text, jsonb)  md5 480351dc6a698a08fe92c13e878606ef
---   neu api.schule_ziel_lesen(text, jsonb)  md5 e12f0833e40410110c9072b2eb4c83ed
+--   neu api.schule_ziel_lesen(text, jsonb)  md5 ad59e31cfb3fba5580ec5b93eb6ebb08
 --   neu api.schule_ziel_abloesen(text, jsonb)  md5 f66f7f9b8cd71bc36931b324276879d6
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s. Zweiter Lauf: „ZD-S1 schon eingespielt, nichts geändert“.
 do $zd1$
 declare
-  m_0 constant text := '9dd0f87a0d11851600b92237030d9e48';
-  m_1 constant text := '36ed753fa399571f1cd0e489e4a4def4';
+  m_0 constant text := '9c3eb2816e938d23155c0e57c1836e46';
+  m_1 constant text := '9e8abe287172bef8d7c8d949519fbf01';
   m_2 constant text := '983c51ad20f20e29fc102e9537908711';
   m_3 constant text := 'fb11d93578c6ad845ed96199fee4fd29';
   m_4 constant text := '35e15b0d899cf7a4cad7878bbc7cfedf';
   m_5 constant text := '066dc0b85c84e4af8a11e1241b84bafb';
   m_6 constant text := '480351dc6a698a08fe92c13e878606ef';
-  m_7 constant text := 'e12f0833e40410110c9072b2eb4c83ed';
+  m_7 constant text := 'ad59e31cfb3fba5580ec5b93eb6ebb08';
   m_8 constant text := 'f66f7f9b8cd71bc36931b324276879d6';
   m_sj_ss constant text := '52a104c072e07a63574a44decffd1636'; m_sj_fa constant text := 'e5ff98bd35da2c80bdc15d3615c1f86d';
-  ko_anker constant text := '''schuljahr_stand'', schule.schuljahr_stand(v_l), /* SJ-S */'; ko_neu constant text := '''schuljahr_stand'', schule.schuljahr_stand(v_l), /* SJ-S */ ''ziel'', schule.ziel_abruf(v_l) - ''prognosen'', /* ZD-S1 */';
+  ko_anker constant text := '''schuljahr_stand'', schule.schuljahr_stand(v_l), /* SJ-S */'; ko_neu constant text := '''schuljahr_stand'', schule.schuljahr_stand(v_l), /* SJ-S */ ''ziel'', schule.ziel_abruf(v_l) - ''prognosen'' - ''wieder_offen'', /* ZD-S1 */';
   ue_anker constant text := '''schuljahr_stand'', schule.schuljahr_stand(l.id), /* SJ-S */'; ue_neu constant text := '''schuljahr_stand'', schule.schuljahr_stand(l.id), /* SJ-S */ ''ziel'', schule.ziel_abruf(l.id), /* ZD-S1 */';
   fehler text[] := '{}'; z_f text[] := '{}'; z_tab text; z_ko text; z_ue text; d text; r record; n_neu int; n_alt int; n_l int := 0; n_z int := 0;
   v_ko_alt text; v_ue_alt text; v_ko_neu text; v_ue_neu text; v_ko_src text; v_ue_src text; v_a jsonb; v_n jsonb; v_z jsonb; v_s jsonb; v_vergl text := '';
@@ -129,7 +129,7 @@ create table schule.ziel (
   zieldatum date not null,
   bedingungen jsonb not null,                      -- [{schulart, klasse, prozent}], alle müssen erfüllt sein
   lerntage_woche smallint not null default 5,      -- Lerntage je Woche (1–7) = gleichmäßig n/7 Lerntag je Kalendertag außerhalb der Pausen
-  tempo_art text not null default 'lerntag',       -- lerntag (Etappen je Lerntag) | woche (Etappen je Kalenderwoche); das Kind sieht nur diese
+  tempo_art text not null default 'woche',         -- woche (Etappen je Kalenderwoche) | lerntag (Etappen je Lerntag); das Kind sieht nur diese
   tempo_lerntage smallint not null default 10,     -- Messfenster lerntag: die letzten n Lerntage
   tempo_wochen smallint not null default 4,        -- Messfenster woche: die letzten n Kalenderwochen (Pausentage ausgenommen)
   mindest_lerntage smallint not null default 3,    -- darunter keine Prognose
@@ -170,7 +170,7 @@ declare z schule.ziel := p_alt; v_b jsonb := p_daten->'bedingungen'; v_e jsonb; 
   v_neu_ziel boolean := p_alt.id is null;
 begin
   if v_neu_ziel then   -- Standardwerte; Einstellungen des bisherigen Ziels übernimmt der Aufrufer über p_alt
-    z.lerntage_woche := coalesce(z.lerntage_woche, 5); z.tempo_art := coalesce(z.tempo_art, 'lerntag'); z.tempo_lerntage := coalesce(z.tempo_lerntage, 10);
+    z.lerntage_woche := coalesce(z.lerntage_woche, 5); z.tempo_art := coalesce(z.tempo_art, 'woche'); z.tempo_lerntage := coalesce(z.tempo_lerntage, 10);
     z.tempo_wochen := coalesce(z.tempo_wochen, 4); z.mindest_lerntage := coalesce(z.mindest_lerntage, 3); z.schwelle_tage := coalesce(z.schwelle_tage, 5);
     z.status := 'aktiv'; z.erreicht_am := null; z.abgeloest_am := null; z.titel := null;
   end if;
@@ -233,6 +233,7 @@ declare v_heute date := schule.kind_heute(p_l); v_tz text; v_b jsonb; v_voll int
   v_erreicht int; v_gesamt int; v_ohne int; v_frei int; v_verbl numeric; v_noetig_lt numeric; v_art text; v_p jsonb := '{}'::jsonb; v_tl date[];
   v_n_tage int; v_n_land int; v_von date; v_tage_ohne_pause int; v_je_lt numeric; v_je_wo numeric; v_schritte int; v_prog date; v_abstand int;
   v_lage text; v_grund text; v_k jsonb; v_pz daterange[]; v_n numeric := z.lerntage_woche::numeric / 7;
+  v_jemals boolean := exists (select 1 from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik');
 begin
   if z.zieldatum is null or z.bedingungen is null then return null; end if;
   select coalesce(l.zeitzone, 'UTC') into v_tz from schule.lernender l where l.id = p_l;
@@ -293,6 +294,7 @@ begin
       v_je_wo := v_n_land::numeric / (v_tage_ohne_pause / 7.0); v_je_lt := v_je_wo / z.lerntage_woche;
     end if;
     if v_offen = 0 then null;
+    elsif not v_jemals then v_grund := 'noch_kein_lerntag';
     elsif v_n_tage < z.mindest_lerntage then v_grund := 'zu_wenig_lerntage';
     elsif v_n_land = 0 then v_grund := 'keine_landung';
     else   -- n-ter Tag ohne Pause ab heute; je Tag schafft das Kind je_woche ÷ 7 (lerntag: je_lerntag × n/7)
@@ -303,6 +305,7 @@ begin
     end if;
     v_lage := case when v_offen = 0 or z.status = 'erreicht' then 'geschafft'
                    when v_frei = 0 then 'hinterher'
+                   when v_prog is null and v_grund in ('zu_wenig_lerntage', 'keine_landung') then 'hinterher'   -- hat schon gelernt, aber kein Tempo: Ziel braucht Etappen
                    when v_prog is null then 'keine_prognose'
                    when v_abstand < -z.schwelle_tage then 'schneller' when v_abstand > z.schwelle_tage then 'hinterher' else 'im_plan' end;
     if z.status = 'erreicht' then v_grund := null;
@@ -318,7 +321,7 @@ begin
     'ziel_id', z.id, 'titel', z.titel, 'status', z.status, 'zieldatum', z.zieldatum, 'tempo_art', z.tempo_art,
     'prognose_datum', v_k->'prognose_datum', 'tage_abstand', v_k->'tage_abstand', 'lage', v_k->'lage', 'grund', v_k->'grund', 'tempo', v_k->'tempo',
     'geschafft_am', case when z.status = 'erreicht' then z.erreicht_am when v_offen = 0 then v_heute end,
-    'offene_etappen', v_offen, 'offene_etappen_teile', jsonb_build_object('voll', v_voll, 'teilweise', least(v_teil, v_rest)),
+    'offene_etappen', v_offen, 'wieder_offen', case when z.status = 'erreicht' then v_offen else 0 end, 'offene_etappen_teile', jsonb_build_object('voll', v_voll, 'teilweise', least(v_teil, v_rest)),
     'verbleibende_tage_ohne_pause', v_frei, 'verbleibende_lerntage', v_verbl, 'noetig_je_lerntag', v_noetig_lt,
     'kalender', jsonb_build_object('lerntage_woche', z.lerntage_woche, 'schwelle_tage', z.schwelle_tage, 'mindest_lerntage', z.mindest_lerntage,
                                    'pausen', (select coalesce(jsonb_agg(jsonb_build_object('von', lower(r), 'bis', upper(r) - 1) order by lower(r)), '[]'::jsonb)
@@ -326,7 +329,7 @@ begin
     'bedingungen', v_b, 'bedingungen_erfuellt', v_erreicht, 'bedingungen_gesamt', v_gesamt, 'bedingungen_ohne_pflicht', v_ohne,
     'alle_erfuellt', v_offen = 0, 'heute', v_heute, 'berechnet_am', now(),
     'prognosen', v_p,
-    'regel', 'Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle (aufgerundet) abzüglich der offenen Etappen ihrer Flüge, die schon in den 100-%-Bedingungen stehen; diese Reste werden addiert, höchstens bis zu den übrigen offenen Etappen ihrer Flüge. Kalender: jeder Tag außerhalb der Pausen zählt als n/7 Lerntag (n = Lerntage je Woche). verbleibende_lerntage = Tage ohne Pause von heute bis zum Zieldatum × n/7; noetig_je_lerntag = offene Etappen ÷ verbleibende_lerntage. Tempo ''lerntag'' = eigene Landungen an den letzten Lerntagen (Tage mit Versuch) ÷ Zahl dieser Lerntage; Tempo ''woche'' = eigene Landungen der letzten Kalenderwochen ÷ (Tage ohne Pause ÷ 7). Prognose = der Tag ohne Pause (ab heute), an dem die offenen Etappen bei diesem Tempo gelandet sind (lerntag: Tempo × n/7 je Tag; woche: Tempo ÷ 7 je Tag).');
+    'regel', 'Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle (aufgerundet) abzüglich der offenen Etappen ihrer Flüge, die schon in den 100-%-Bedingungen stehen; diese Reste werden addiert, höchstens bis zu den übrigen offenen Etappen ihrer Flüge. Kalender: jeder Tag außerhalb der Pausen zählt als n/7 Lerntag (n = Lerntage je Woche). verbleibende_lerntage = Tage ohne Pause von heute bis zum Zieldatum × n/7; noetig_je_lerntag = offene Etappen ÷ verbleibende_lerntage. Tempo ''lerntag'' = eigene Landungen an den letzten Lerntagen (Tage mit Versuch) ÷ Zahl dieser Lerntage; Tempo ''woche'' = eigene Landungen der letzten Kalenderwochen ÷ (Tage ohne Pause ÷ 7). Prognose = der Tag ohne Pause (ab heute), an dem die offenen Etappen bei diesem Tempo gelandet sind (lerntag: Tempo × n/7 je Tag; woche: Tempo ÷ 7 je Tag). Ohne Tempo (keine eigene Landung oder zu wenige Lerntage im Fenster) bei einem Kind, das schon gelernt hat und noch Etappen braucht: hinterher ohne Prognose-Datum.');
 end
 $function$
 $zdx$;
@@ -482,7 +485,7 @@ begin
                   'tempo_art', z.tempo_art, 'tempo_lerntage', z.tempo_lerntage, 'tempo_wochen', z.tempo_wochen, 'mindest_lerntage', z.mindest_lerntage,
                   'schwelle_tage', z.schwelle_tage, 'am', z.am, 'geaendert_am', z.geaendert_am) order by z.id desc), '[]'::jsonb)
                   from schule.ziel z where z.lernender_id = v_l),
-    'standard', jsonb_build_object('lerntage_woche', 5, 'tempo_art', 'lerntag', 'tempo_lerntage', 10, 'tempo_wochen', 4, 'mindest_lerntage', 3, 'schwelle_tage', 5),
+    'standard', jsonb_build_object('lerntage_woche', 5, 'tempo_art', 'woche', 'tempo_lerntage', 10, 'tempo_wochen', 4, 'mindest_lerntage', 3, 'schwelle_tage', 5),
     'pausen', (select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'von', p.von, 'bis', p.bis, 'grund', p.grund) order by p.von), '[]'::jsonb)
                  from schule.pause p where p.lernender_id = v_l and p.geloescht_am is null));
 end

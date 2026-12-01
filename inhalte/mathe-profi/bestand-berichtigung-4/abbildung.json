@@ -42,25 +42,6 @@
    "fehlbilder_alt": 0
   },
   {
-   "bb": "BB4-03",
-   "kennung_neu": "A4-V040",
-   "einheit_id": 27,
-   "thema": "gleichungen.ungleichungen",
-   "vorrat": "test",
-   "lernkarte": "umdrehen",
-   "platz_neu": 90649,
-   "vorgaenger_kennung": null,
-   "vorgaenger_platz": null,
-   "vorgaenger_datei": "inhalte/themen/gleichungen.ungleichungen.json",
-   "regel": null,
-   "fehlbilder": 3,
-   "gruppe": "1",
-   "vorgaenger_id_live": 16393,
-   "vorrat_alt": "test",
-   "vorrat_neu": "test",
-   "fehlbilder_alt": 0
-  },
-  {
    "bb": "BB4-04",
    "kennung_neu": "A4-V041",
    "einheit_id": 27,
@@ -211,6 +192,14 @@
    "vorrat_alt": "uebung",
    "vorrat_neu": "uebung",
    "fehlbilder_alt": 0
+  }
+ ],
+ "ausgesetzt": [
+  {
+   "bb": "BB4-03",
+   "kennung_neu": "A4-V040",
+   "einheit_id": 27,
+   "platz_neu": 90649
   }
  ]
 }

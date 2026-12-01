@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Einspiel-Paket für Bestands-Berichtigung 5 (inhalte/mathe-profi/bestand-berichtigung-5/vorschlag.json: 32 Paare, 4 nur sperren;
+"""VIERTE FASSUNG (Gegenprüfung 1307): BB5-06, -17, -24 ausgesetzt (AUSGESETZT) – 29 Paare + 4 nur sperren; Kennung und Platz reserviert.
+
+Einspiel-Paket für Bestands-Berichtigung 5 (inhalte/mathe-profi/bestand-berichtigung-5/vorschlag.json: 32 Paare, 4 nur sperren;
 sechs Vorgänger der ersten Fassung sind live schon gesperrt und entfallen, vorschlag.json Feld entfallen).
 
 Aufruf:  python3 -I tools/bestand_berichtigung5_sql.py [--ohne-kennnummern]        -> Übersicht (BB5-… -> endgültige Kennung, Platz, Vorrat alt = neu)
@@ -42,8 +44,11 @@ PRAEFIX_THEMEN = {'funktionen.gebrochen': 'FGB', 'gleichungen.einfach': 'A1', 'g
                   'stochastik.grundbegriffe': 'K8', 'stochastik.kombinatorik': 'K5A',
                   # geteilte Themen: Teil-Einheit mit eigenem Schema (Runde 9 für Einheit 309; Runde 2, Teil 2 für Einheit 304)
                   'stochastik.grundbegriffe_teil2': 'K9A', 'groessen.proportional_teil2': 'G2T2'}
-N_PAARE = 32
+N_PAARE = 32                               # Paare in vorschlag.json
 N_SPERREN = 4
+RESERVIERT = []                            # von daten() gefüllt: Kennung/Einheit/Platz der ausgesetzten Paare
+AUSGESETZT = ('BB5-06', 'BB5-17', 'BB5-24')   # vierte Fassung (Gegenprüfung 1307): Test-Aufgaben nicht anspruchsvoll genug – kommen in das Paket BBT1;
+                                              # die alten Test-Aufgaben bleiben. Kennungen und Plätze dieser drei bleiben ungenutzt.
 FRUEHER = (B1.BB, B3.BB2, B3.BB, WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-4')   # abbildung.json von BB1–BB4
 
 def md5(s):
@@ -54,7 +59,8 @@ def fremde_kennungen():
     """Kennungen, die schon vergeben sind: Runden (Repo), BB1, BB2, BB3, vtest-Ordner."""
     k = B3.fremde_kennungen()
     for p in FRUEHER[2:]:
-        k |= {a['kennung_neu'] for a in json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))['aufgaben']}
+        ab_ = json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))
+        k |= {a['kennung_neu'] for a in ab_['aufgaben'] + ab_.get('ausgesetzt', [])}
     return k
 
 
@@ -62,8 +68,11 @@ def fremde_plaetze():
     """(Einheit, Platz) von BB1–BB3 und Plätze („r“) aller übrigen Pakete in tools/tests/aus (ohne die eigenen)."""
     ep = set()
     for p in FRUEHER:
-        ep |= {(a['einheit_id'], a['platz_neu']) for a in json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))['aufgaben']}
+        ab_ = json.loads((p / 'abbildung.json').read_text(encoding='utf-8'))
+        ep |= {(a['einheit_id'], a['platz_neu']) for a in ab_['aufgaben'] + ab_.get('ausgesetzt', [])}
     nur_r = set()
+    for p in FRUEHER:                                   # Plätze ausgesetzter Paare früherer Pakete bleiben belegt (BB4 fünfte, BB5 vierte Fassung)
+        nur_r |= {a['platz_neu'] for a in json.loads((p / 'abbildung.json').read_text(encoding='utf-8')).get('ausgesetzt', [])}
     for p in sorted(AUS.glob('*.sql')):
         if p.name.startswith('bestand_berichtigung5_'): continue
         nur_r |= {int(x) for x in re.findall(r'"r": (\d+)', p.read_text(encoding='utf-8'))}
@@ -119,7 +128,8 @@ def daten(ohne_kennnummern=False, live_ids=None):
         live = dict(v['ersetzt']['live'])
         if live_ids is not None: live['id'] = live_ids.get(p['bb'])
         if live.get('id') is None:
-            fehlt.append(p['bb']); live.pop('id', None)
+            if p['bb'] not in AUSGESETZT: fehlt.append(p['bb'])
+            live.pop('id', None)
         p['live'] = live
         p['gruppe'] = v['gruppe']
         arow = json.loads((WURZEL / p['datei']).read_text(encoding='utf-8'))['aufgaben'][p['alt_idx']]
@@ -133,8 +143,11 @@ def daten(ohne_kennnummern=False, live_ids=None):
         raise SystemExit(f'BB5: {len(fehlt)} von {len(paare)} Kennnummern fehlen ({", ".join(fehlt[:5])}{" …" if len(fehlt) > 5 else ""}). Erst mit '
                          'inhalte/mathe-profi/bestand-berichtigung-5/kennnummern_lesen.sql an der echten Datenbank lesen, in kennnummern.json eintragen und '
                          'bauen.py laufen lassen. (Die Lese-Datei schreibt: --kennnummern-sql --schreiben.)')
-    if not fehlt: assert len({p['live']['id'] for p in paare}) == len(paare), 'Kennnummer doppelt'
-    return paare
+    if not fehlt:
+        ks = [p['live']['id'] for p in paare if p['bb'] not in AUSGESETZT]
+        assert len(set(ks)) == len(ks), 'Kennnummer doppelt'
+    RESERVIERT[:] = [{'bb': p['bb'], 'kennung_neu': p['kennung'], 'einheit_id': p['e'], 'platz_neu': p['nr']} for p in paare if p['bb'] in AUSGESETZT]
+    return [p for p in paare if p['bb'] not in AUSGESETZT]
 
 
 def sperren_daten(ohne_kennnummern=False, live_ids=None):
@@ -286,6 +299,7 @@ def mit_kennnummern(paare):
 
 def abbildung(paare):
     a = B1.abbildung(paare)
+    a['ausgesetzt'] = list(RESERVIERT)     # Kennung und Platz bleiben reserviert (spätere Pakete weichen aus, Plätze stabil)
     a.update(stand=STAND, paket='bestand-berichtigung-5',
              hinweis=a['hinweis'].replace('BB1-', 'BB5-') + ' Kennung und Platz setzen die Vergabe von BB1, BB2 und BB3 fort. vorgaenger_id_live = vom '
                      'Projektleiter an der echten Datenbank gelesene Kennnummer. vorrat = Vorrat der alten UND der neuen Aufgabe.')

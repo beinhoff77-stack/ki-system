@@ -99,25 +99,6 @@
    "fehlbilder_alt": 0
   },
   {
-   "bb": "BB5-06",
-   "kennung_neu": "K5A-V180",
-   "einheit_id": 28,
-   "thema": "messen.koerper_darstellung",
-   "vorrat": "test",
-   "lernkarte": "netz",
-   "platz_neu": 90592,
-   "vorgaenger_kennung": null,
-   "vorgaenger_platz": null,
-   "vorgaenger_datei": "inhalte/themen/messen.koerper_darstellung.json",
-   "regel": null,
-   "fehlbilder": 3,
-   "gruppe": "berichtigt",
-   "vorgaenger_id_live": 16541,
-   "vorrat_alt": "test",
-   "vorrat_neu": "test",
-   "fehlbilder_alt": 0
-  },
-  {
    "bb": "BB5-10",
    "kennung_neu": "K8-V235",
    "einheit_id": 31,
@@ -251,25 +232,6 @@
    "fehlbilder_alt": 0
   },
   {
-   "bb": "BB5-17",
-   "kennung_neu": "K9B-V115",
-   "einheit_id": 29,
-   "thema": "messen.kreisberechnung",
-   "vorrat": "test",
-   "lernkarte": "umfang",
-   "platz_neu": 90630,
-   "vorgaenger_kennung": null,
-   "vorgaenger_platz": null,
-   "vorgaenger_datei": "inhalte/themen/messen.kreisberechnung.json",
-   "regel": null,
-   "fehlbilder": 2,
-   "gruppe": "toleranz",
-   "vorgaenger_id_live": 16680,
-   "vorrat_alt": "test",
-   "vorrat_neu": "test",
-   "fehlbilder_alt": 0
-  },
-  {
    "bb": "BB5-18",
    "kennung_neu": "K9B-V116",
    "einheit_id": 29,
@@ -362,25 +324,6 @@
    "vorgaenger_id_live": 4721,
    "vorrat_alt": "uebung",
    "vorrat_neu": "uebung",
-   "fehlbilder_alt": 0
-  },
-  {
-   "bb": "BB5-24",
-   "kennung_neu": "K9B-V121",
-   "einheit_id": 29,
-   "thema": "messen.kreisberechnung",
-   "vorrat": "test",
-   "lernkarte": "flaeche",
-   "platz_neu": 90637,
-   "vorgaenger_kennung": null,
-   "vorgaenger_platz": null,
-   "vorgaenger_datei": "inhalte/themen/messen.kreisberechnung.json",
-   "regel": null,
-   "fehlbilder": 2,
-   "gruppe": "toleranz",
-   "vorgaenger_id_live": 16736,
-   "vorrat_alt": "test",
-   "vorrat_neu": "test",
    "fehlbilder_alt": 0
   },
   {
@@ -610,6 +553,26 @@
    "vorrat_alt": "uebung",
    "vorrat_neu": "uebung",
    "fehlbilder_alt": 0
+  }
+ ],
+ "ausgesetzt": [
+  {
+   "bb": "BB5-06",
+   "kennung_neu": "K5A-V180",
+   "einheit_id": 28,
+   "platz_neu": 90592
+  },
+  {
+   "bb": "BB5-17",
+   "kennung_neu": "K9B-V115",
+   "einheit_id": 29,
+   "platz_neu": 90630
+  },
+  {
+   "bb": "BB5-24",
+   "kennung_neu": "K9B-V121",
+   "einheit_id": 29,
+   "platz_neu": 90637
   }
  ]
 }

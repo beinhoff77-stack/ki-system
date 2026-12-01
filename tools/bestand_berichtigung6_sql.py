@@ -315,8 +315,27 @@ def paket(paare, probe=False, sp=None):
            '-- VORAUSSETZUNG:')
     t = ersetze(t, '-- VORAUSSETZUNG:', vor)
     if sp: t = nur_sperren(t, sp)
+    t = platz_regel(t)
     assert 'BB3' not in t and 'bb3' not in t and 'BB1' not in t and 'bb1' not in t and t.count('$bb6$') == 2 and 'Teil 1' not in t
     return t
+
+
+PLATZ_ALT = ("        case when exists (select 1 from schule.aufgabe x where x.einheit_id = alt.einheit_id and x.reihenfolge = alt.reihenfolge and x.id <> alt.id) "
+             "then 'alter Platz doppelt belegt' end);\n")
+PLATZ_NEU = ("        case when exists (select 1 from schule.aufgabe x where x.einheit_id = alt.einheit_id and x.reihenfolge = alt.reihenfolge and x.id <> alt.id\n"
+             "          and x.pool is not distinct from alt.pool and x.variante_gruppe is not distinct from alt.variante_gruppe and x.antworttyp is not distinct from alt.antworttyp\n"
+             "          and x.frage is not distinct from alt.frage and x.antworten is not distinct from alt.antworten and x.loesung is not distinct from alt.loesung)\n"
+             "          then 'alter Platz doppelt belegt mit gleichem Inhalt (Erkennung mehrdeutig)' end);\n")
+
+
+def platz_regel(t):
+    """Platz-Prüfung der alten Aufgabe (BB6, nach dem Live-Probelauf vom 02.12.: Einheit 94, reihenfolge 105 trägt zwei freigegebene Aufgaben – 30544 uebung/sach
+    und 30575 test/zylinder_oberflaeche, Altzustand). Der Platz ist bei Themen-Vorgängern kein Erkennungsmerkmal: Erkannt wird über Einheit, Vorrat, Lernkarte,
+    Antworttyp, Frage, Antworten und Lösung (genau ein Treffer, sonst Abbruch) und gegengeprüft über die Kennnummer; die App ordnet nach reihenfolge, verweist
+    aber über die id (Versuche, Karten, Tests). Ein zweiter Eintrag auf demselben Platz macht die Erkennung nur dann mehrdeutig, wenn er in Vorrat, Lernkarte,
+    Antworttyp und Inhalt gleich ist – nur dann Abbruch. Der neue Platz muss weiterhin frei sein (unverändert)."""
+    t = ersetze(t, 'ihr Platz darf nicht doppelt belegt sein;', 'ihr Platz darf nicht mit gleichem Vorrat, Lernkarte und Inhalt doppelt belegt sein (BB6);')
+    return ersetze(t, PLATZ_ALT, PLATZ_NEU)
 
 
 def nur_sperren(t, sp):

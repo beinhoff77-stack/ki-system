@@ -29,7 +29,8 @@ def z(x):
 
 def umdrehen(idx, a, b, k, art, plan, grund_zusatz='', tipp=False, rel0='<'):
     """Auftragspunkt 1 (zweite/dritte Fassung nach den Blindlösungen). Gefragt ist nach dem ERGEBNIS der Umformung („Welche Ungleichung kommt heraus?“).
-    rel0 = Zeichen der Ausgangsungleichung („<“ oder „>“; dritte Fassung: in BB4-05 und BB4-08 „>“, damit „das Ergebnis hat immer >“ kein Ratemuster ist).
+    rel0 = Zeichen der Ausgangsungleichung („<“, „>“ oder „≤“; dritte Fassung: in BB4-05 und BB4-08 „>“, damit „das Ergebnis hat immer >“ kein Ratemuster
+           ist; vierte Fassung: BB4-03 (Test) „≤“ – die Wortliste der Karte nennt „aus ≤ wird ≥“).
     plan = vier Optionsarten in der Reihenfolge der Optionen (K bleibt auf dem Platz der richtigen Option des Vorgängers):
        K  Ergebnis: beide Seiten gerechnet, Zeichen umgedreht (als Aussage wahr)
        A  beide Seiten richtig gerechnet, Zeichen NICHT umgedreht (als Aussage falsch)
@@ -40,8 +41,8 @@ def umdrehen(idx, a, b, k, art, plan, grund_zusatz='', tipp=False, rel0='<'):
        Y  Zeichen umgedreht, aber beim Rechnen der RECHTEN Seite das Vorzeichen falsch (dritte Fassung)
     nachrechnen.py prüft: genau eine Option ist das Ergebnis, mindestens eine falsche Option ist als Aussage wahr, und mindestens eine falsche Option
     trägt dasselbe Zeichen wie das Ergebnis."""
-    um = {'<': '>', '>': '<'}[rel0]
-    cmp = {'<': lambda x, y: x < y, '>': lambda x, y: x > y}
+    um = {'<': '>', '>': '<', '≤': '≥', '≥': '≤'}[rel0]
+    cmp = {'<': lambda x, y: x < y, '>': lambda x, y: x > y, '≤': lambda x, y: x <= y, '≥': lambda x, y: x >= y}
     rech = (lambda x, f: x * f) if art == 'mal' else (lambda x, f: x / f)
     p, q = rech(a, k), rech(b, k)
     pc, qc = rech(a, -k), rech(b, -k)
@@ -88,7 +89,9 @@ PAARE = [
     umdrehen(53, 1, 9, -1, 'mal', 'KDAC', tipp=True),
     # Pool test (einzige reguläre Test-Aufgabe der Etappe): nach der Blindlösung die anspruchsvollste der Gruppe – Teilen durch eine negative Zahl,
     # negativer Startwert links, Ergebnis mit gemischten Vorzeichen (vorher: 2 < 5 mal (−5))
-    umdrehen(61, -12, 8, -4, 'teile', 'KACY', grund_zusatz=' Als Test-Aufgabe nicht die anspruchsvollste der Etappe (2 < 5 mal (−5)).'),
+    # vierte Fassung: Start mit „≤“ (Karte: „aus ≤ wird ≥“), damit der Test nicht der leichteste der Gruppe ist (Start „<“ wie das Kartenbeispiel). Kein
+    # Distraktor „3 > −2“: der folgt aus −12 ≤ 8 ebenfalls und wäre zu nah an einer zweiten richtigen Lesart; stattdessen Vorzeichenfehler mit „≥“.
+    umdrehen(61, -12, 8, -4, 'teile', 'KACY', rel0='≤', grund_zusatz=' Als Test-Aufgabe nicht die anspruchsvollste der Etappe (2 < 5 mal (−5)).'),
     umdrehen(62, 2, 3, -2, 'mal', 'AKDC'),
     # dritte Fassung: rechte Seite war 0 und die richtige Option die einzige mit „>“ -> neuer Start mit „>“ (Ergebnis mit „<“), die Lösung ändert sich
     umdrehen(64, 6, -10, -2, 'teile', 'KACX', rel0='>', grund_zusatz=' Dritte Fassung: richtige Option war die einzige mit „>“, rechte Seite 0 machte sie durchsichtig.'),

@@ -22,7 +22,7 @@ from pathlib import Path
 HIER = Path(__file__).resolve().parent
 WURZEL = HIER.parent.parent.parent
 
-VERGLEICH = re.compile(r'^\s*(−?\d+)\s*([<>=])\s*(−?\d+)\s*$')
+VERGLEICH = re.compile(r'^\s*(−?\d+)\s*([<>=≤≥])\s*(−?\d+)\s*$')
 
 
 def zahl(s):
@@ -34,15 +34,15 @@ def wahr(option):
     m = VERGLEICH.match(option)
     if not m: return None
     x, rel, y = zahl(m.group(1)), m.group(2), zahl(m.group(3))
-    return {'<': x < y, '>': x > y, '=': x == y}[rel]
+    return {'<': x < y, '>': x > y, '=': x == y, '≤': x <= y, '≥': x >= y}[rel]
 
 
 def aufgabe_lesen(text):
     """„Es gilt a < b. …“ bzw. „Es gilt a > b. …“ mit „Multipliziere beide Seiten mit (k).“ oder „Teile beide Seiten durch (k).“ -> (a, rel, b, k, art)."""
-    m = re.match(r'Es gilt (−?\d+) ([<>]) (−?\d+)\. (Multipliziere beide Seiten mit|Teile beide Seiten durch) \((−?\d+)\)\. Welche Ungleichung kommt heraus\?$', text)
+    m = re.match(r'Es gilt (−?\d+) ([<>≤≥]) (−?\d+)\. (Multipliziere beide Seiten mit|Teile beide Seiten durch) \((−?\d+)\)\. Welche Ungleichung kommt heraus\?$', text)
     assert m, text
     a, rel, b = zahl(m.group(1)), m.group(2), zahl(m.group(3))
-    assert (a < b) if rel == '<' else (a > b), text                 # die Ausgangsungleichung stimmt
+    assert {'<': a < b, '>': a > b, '≤': a <= b, '≥': a >= b}[rel], text                 # die Ausgangsungleichung stimmt
     return a, rel, b, zahl(m.group(5)), ('mal' if m.group(4).startswith('Multipl') else 'teile')
 
 
@@ -62,7 +62,7 @@ NACHWEIS = []
 def umdrehen(k, a_neu, o, alt_a):
     fehler = []
     a, rel0, b, f, art = aufgabe_lesen(k['aufgabe']['f']['text'])
-    um = {'<': '>', '>': '<'}[rel0]
+    um = {'<': '>', '>': '<', '≤': '≥', '≥': '≤'}[rel0]
     p, q = (a * f, b * f) if art == 'mal' else (a / f, b / f)
     ergebnis = [(p, um, q), (q, rel0, p)]                         # das Ergebnis und seine gleichwertige Schreibweise
     gelesen = [lesen_opt(x) for x in a_neu]
@@ -72,6 +72,9 @@ def umdrehen(k, a_neu, o, alt_a):
     if ist_erg.count(True) != 1 or not ist_erg[o['index']] or a_neu[o['index']] != f'{fmt(p)} {um} {fmt(q)}':
         fehler.append(f'{k["kennung"]}: Ergebnis {fmt(p)} {um} {fmt(q)} nicht genau einmal bzw. nicht die Lösung: {a_neu}')
     falsch_opt = [i for i in range(len(a_neu)) if i != o['index']]
+    streng = {'≥': '>', '≤': '<'}.get(um)               # bei „≤/≥“: die strenge Fassung des Ergebnisses folgt auch und darf keine Option sein
+    if streng and any(g in [(p, streng, q), (q, {'>': '<', '<': '>'}[streng], p)] for g in gelesen):
+        fehler.append(f'{k["kennung"]}: strenge Fassung des Ergebnisses als Option (zweite richtige Lesart)')
     if not any(werte[i] for i in falsch_opt): fehler.append(f'{k["kennung"]}: alle falschen Optionen sind schon als Aussage falsch')
     if not any(gelesen[i] and gelesen[i][1] == um for i in falsch_opt): fehler.append(f'{k["kennung"]}: die richtige Option ist die einzige mit „{um}“ (Ratemuster)')
     if werte.count(True) < 2: fehler.append(f'{k["kennung"]}: nur {werte.count(True)} Option(en) als Aussage wahr – dann reicht Vergleichen')

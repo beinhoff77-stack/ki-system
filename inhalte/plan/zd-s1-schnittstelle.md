@@ -1,6 +1,6 @@
 # ZD-S1 „Zieldatum je Kind“ – Schnittstelle für die App
 
-Stand 01.12.2026, Fassung 3a (Fassung 3 nach Gegenprüfung Werkstatt 1319; 3a: ohne Trigger) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
+Stand 01.12.2026, Fassung 4 (nach Gegenprüfung Werkstatt 1322; davor 1319) · Zweig `helfer-zd1` · Migration `supabase/migrations/20261213_zd_s1_zieldatum.sql` (nicht eingespielt)
 Pakete: `tools/tests/aus/zd_s1_probe.sql`, `tools/tests/aus/zd_s1_einspielen.sql` (= Migration), `zd_s1_md5_lesen.sql` (nur SELECT).
 Erzeuger: `tools/tests/zd_s1_einspielen.py` · Test: `tools/tests/zd_s1_test.py`.
 Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `schuljahr_stand` und `schuljahr_fluege_alle`, sonst Abbruch).
@@ -11,11 +11,35 @@ Voraussetzung: SJ-S3 Fassung 2 (live seit 01.12.; geprüft über die md5 von `sc
 - Über der Landkarte und in der Lehrer-Übersicht steht ein voraussichtliches Fertig-Datum mit Lage. Es rechnet sich nach jeder Landung neu.
 - Nichts ist fest verdrahtet: keine Daten, Klassen oder Kinder im Code. Die App rechnet nichts selbst.
 
-## 0a. Änderung 3 → 3a (nur Server, für die App ohne Folgen)
+## 0b. Änderungen gegenüber 3a (für den App-Helfer)
+
+Die Gegenprüfung 1322 hat gezeigt, dass ein Fingerabdruck als Gültigkeitsbeweis nie sicher vollständig ist. Die Kette schuljahr_fluege_alle → thema_stufe → karte_sicher liest u. a. aufgabe und versuch und kann sich künftig ändern. Deshalb gilt jetzt:
+
+- **Kein Fingerabdruck mehr.** `schule.ziel_pflegen` ist die einzige Stelle, die rechnet und ablegt.
+  - Sie arbeitet unter der Sperre des Lernenden.
+  - Die Rechnung läuft in einer Anweisung: `ziel_rechnen_aus` und alles darunter sind STABLE und sehen deshalb einen einzigen Snapshot.
+- **`schule_konto.ziel` und `schule_uebersicht…ziel` sind das zuletzt gepflegte Ergebnis.** Es wird nicht mehr beim Lesen gerechnet; es ist „Stand von `gerechnet_am`“.
+- **Neue Felder:**
+  - `gerechnet_am` (Zeitpunkt der Rechnung; ersetzt `berechnet_am`, das die App nicht nutzt);
+  - `stand_tag` (Ortsdatum des Kindes bei der Rechnung);
+  - `stand_heute` (true, wenn `stand_tag` = heute).
+- **Neuer Wert `lage = 'wird_berechnet'`:** Es gibt ein aktuelles Ziel, aber noch kein abgelegtes Ergebnis. Das ist ein Sonderfall, denn Setzen rechnet sofort. Dann kommen nur `ziel_id`, `titel`, `status`, `erreicht_gesichert`, `zieldatum`, `tempo_art`, `lage`, `geschafft_am`, `bedingungen_gesamt`, `gerechnet_am` = null, `stand_tag` = null, `stand_heute` = false. Anzeige: „Ziel wird berechnet …“.
+- **Wann die App `schule_ziel_pflegen` aufruft** (Antwort = frisches Feld `ziel`):
+  1. nach einer Antwort mit gelandeter Etappe (wie bisher);
+  2. beim Öffnen der Reisekarte, wenn `ziel` ≠ null und (`stand_heute` = false oder `lage` = `wird_berechnet`);
+  3. in der Lehrer-Übersicht je Kind mit `ziel` ≠ null und `stand_heute` = false; Lehrer dürfen pflegen;
+  4. nach dem Speichern oder Löschen einer Pause für ein Kind mit Ziel.
+  - Setzen und Ändern rechnen schon selbst. Ablösen braucht keine Pflege: Das Feld ist sofort null.
+- **Folge:** Inhalts- oder Lehrplan-Änderungen und Pausen wirken beim nächsten Pflegen, spätestens beim nächsten Öffnen der Karte. Bis dahin ist der Stand mit `gerechnet_am` benannt.
+- `schule_ziel_vorschau` liefert wie bisher eine frische Rechnung, dazu `gerechnet_am`, `stand_tag` und `stand_heute` = true.
+- Alle übrigen Felder, Aktionen und Regeln sind unverändert.
+
+## 0a. Änderung 3 → 3a (nur Server, für die App ohne Folgen; in Fassung 4 überholt)
 
 - Die Anweisungs-Trigger und die Tabelle `schule.ziel_lehrplan_stand` sind entfallen.
 - **Grund:** Die Inhalts- und Berichtigungspakete prüfen am Ende per xmin über alle schule-Tabellen, dass nur erwartete Zeilen geschrieben wurden (u. a. `tools/erklaerung_sql.py`, `tools/bestand_berichtigung*_sql.py`, `tools/vtest_sql.py`). `tools/vtest_sql.py` prüft außerdem eine feste Trigger-Liste auf einheit. Ein Trigger hätte in ihrer Transaktion geschrieben, und jedes dieser Pakete wäre abgebrochen.
-- **Jetzt:** Der Fingerabdruck liest die Inhaltstabellen geordnet über (Schlüssel, xmin). ZD-S1 schreibt nie in fremden Transaktionen und legt keinen Trigger an.
+- **In 3a:** Der Fingerabdruck las die Inhaltstabellen über (Schlüssel, xmin). Die Formulierung „jede Änderung“ war zu stark: Mehrere Änderungen in einer Transaktion teilen die ID, und es gibt Wraparound. Seit Fassung 4 gibt es keinen Fingerabdruck mehr.
+- ZD-S1 schreibt nie in fremden Transaktionen und legt keinen Trigger an.
 - Fremde Pakete bleiben unverändert.
 - Feldnamen, Aktionen und Verhalten für die App sind gleich wie in Fassung 3.
 
@@ -206,36 +230,26 @@ schule_ziel_pflegen:  ['lernender_id'],
    - `woche`: Landungen in den letzten `tempo_wochen` × 7 Kalendertagen (Pausentage ausgenommen) ÷ (Tage ohne Pause ÷ 7). Ausgefallene Tage zählen als null.
    - **Prognose** (beide Arten): je Tag ohne Pause schafft das Kind „je Woche ÷ 7“. Prognose = der k-te Tag ohne Pause ab heute, mit k = ⌈offen ÷ (je Woche ÷ 7)⌉.
 
-## 5. Laufzeit, Neuberechnung, Schreiben
+## 5. Laufzeit, Neuberechnung, Schreiben (Fassung 4)
 
 - **Lesen** (`schule_konto`, `schule_uebersicht`, `schule_ziel_lesen`) über `schule.ziel_abruf`:
-  - reine Lesefunktion (STABLE, schreibt nie);
-  - liefert das abgelegte Ergebnis, wenn der Fingerabdruck gleich ist, sonst frisch gerechnet;
-  - Kinder ohne Ziel: eine Abfrage.
-- **Schreiben** nur über `schule.ziel_pflegen`:
-  - Aufgerufen von `schule_ziel_setzen` und `schule_ziel_pflegen`.
-  - Sperrt den Lernenden, so wie Setzen und Ablösen. Danach liest es das Ziel, rechnet, hält „erreicht“ fest und legt den Cache ab – alles unter derselben Sperre.
-  - Eine parallele Verschärfung oder Ablösung wartet bzw. wird abgewartet. Ein altes Ziel kann so nicht als erreicht markiert oder reaktiviert werden.
-  - **Entscheidung:** Ein Kind löst die Pflege bewusst selbst aus, aber nur über diese eigene Aktion und nur für sich. Das Konto (STABLE) schreibt nicht.
-- **Fingerabdruck** (vollständig, geordnet):
-  - Tag, aktuelles Ziel (alle Felder), Pausen, Klasse/Schulart/Zweig/Zeitzone;
-  - Karten (sitzt, sitzt_am, gesetzt, wdh_stufe, misch_ok_am, Landung); eine Antwort ohne Landung ändert ihn nicht;
-  - Plan, Testsitzungen, Lernziel-Status, Zusatz, alle Lerntage (geordnete Liste), Mischkarten;
-  - Lehrplan-/Inhaltstabellen einheit, thema, zuordnung, eintrag, quelle und block_thema: geordneter Hash über (Schlüssel, xmin) je Zeile. Jede Änderung, jedes Einfügen und Entfernen zählt; es wird kein Inhalt gehasht und nichts geschrieben.
-  - Kosten der Inhaltstabellen je 1 000 / 5 000 / 20 000 Zeilen: etwa 2 / 5 / 25 ms. Der Lehrplan hat nach den LZ-S-Messungen Zuordnungen im Bereich ~1 000.
-- **Nachbau** (170 erfundene Themen, Mittel aus 5; Rechner belastet):
-
-  | Messung | Dauer |
-  |---|---|
-  | Fingerabdruck | 4,6–9 ms |
-  | volle Rechnung | 140–290 ms |
-
-  Der Probelauf misst den Konto-Abruf live und meldet die md5 von Konto und Übersicht vorher → nachher.
+  - STABLE; liest nur das abgelegte Ergebnis des aktuellen Ziels (`ziel_cache.ziel_id` = aktuelles Ziel);
+  - rechnet nicht, schreibt nicht, behauptet keine Aktualität (`gerechnet_am`, `stand_heute`);
+  - im Nachbau etwa 2–3 ms je Kind.
+- **Rechnen und Ablegen** nur über `schule.ziel_pflegen`:
+  - Sperre des Lernenden (gleiche Sperre wie Setzen/Ablösen); Ziel nach der Sperre lesen;
+  - Rechnung in einer Anweisung (ein Snapshot);
+  - „erreicht“ festhalten (nur aus `aktiv`); Ergebnis mit `gerechnet_am`/`stand_tag` ablegen.
+  - Im Nachbau 150–210 ms.
+- **Aufrufer:** `schule_ziel_setzen` und `api.schule_ziel_pflegen` (Kind für sich, Eltern/Lehrer).
+  - **Entscheidung:** Das Kind löst die Pflege über diese eigene, schreibende Aktion aus. Konto und Übersicht (STABLE) schreiben nie.
+- **Keine unvollständige Invalidierung möglich**, weil es keine Invalidierung gibt. Jede Änderung irgendwo in der Rechenkette wirkt beim nächsten Pflegen.
+- **Getestet:** Eine Berichtigung von `aufgabe.variante_gruppe` macht über karte_sicher → thema_stufe komplett ein Ziel erreicht – beim nächsten Pflegen. Ebenso ein paralleler Commit während einer Pflege.
 
 ## 6. Was die App ändern müsste (nur beschrieben)
 
 1. Edge-Funktion `lernen-api`: fünf Aktionen ergänzen (Abschnitt 2).
-2a. Nach einer Antwort mit gelandeter Etappe und beim Öffnen der Reisekarte (wenn `ziel` ≠ null) `schule_ziel_pflegen` aufrufen, ohne auf die Antwort zu warten.
+2a. `schule_ziel_pflegen` aufrufen, wie in Abschnitt 0b beschrieben: nach einer Landung; beim Öffnen der Karte, wenn `stand_heute` = false oder `wird_berechnet`; in der Lehrer-Übersicht, wenn `stand_heute` = false; nach einer Pausen-Änderung. Danach das gelieferte `ziel` anzeigen.
 2. Reisekarte des Kindes (oberhalb der Karte): Zeile aus `schule_konto.ziel`; nichts anzeigen bei `null`.
 3. Lehrer-Übersicht je Kind: `ziel` aus `schule_uebersicht.lernende[]`, beide Prognosen.
 4. Lehrer-Formular „Ziel“ je Kind:

@@ -33,7 +33,6 @@ ZFT = 'schule.ziel_freie_tage(date, date, datemultirange)'
 ZNT = 'schule.ziel_nter_freier_tag(date, integer, datemultirange, date)'
 ZRA = 'schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)'
 ZR = 'schule.ziel_rechnen(bigint)'
-ZF = 'schule.ziel_fingerabdruck(bigint)'
 ZA = 'schule.ziel_abruf(bigint)'
 ZP = 'schule.ziel_pflegen(bigint)'
 ZS = 'api.schule_ziel_setzen(text, jsonb)'
@@ -95,17 +94,18 @@ revoke all on schule.ziel from public;
 comment on table schule.ziel is 'ZD-S1: Ziele je Kind (Verlauf) – höchstens eines aktuell (aktiv oder erreicht); neues Ziel löst das alte ab (abgeloest); Bedingungen (Schulart, Klasse, Mindest-Prozent; UND), Lerntage je Woche, Tempo; Pausen aus schule.pause';
 create table schule.ziel_cache (
   lernender_id bigint primary key,
-  fingerabdruck text not null,
-  ergebnis jsonb,
-  berechnet_am timestamptz not null default now()
+  ziel_id bigint not null,                          -- gilt nur für dieses Ziel (neues Ziel / Ablösen -> nicht mehr gelesen)
+  ergebnis jsonb not null,
+  gerechnet_am timestamptz not null,
+  stand_tag date not null                           -- Ortsdatum des Kindes bei der Rechnung
 );
 alter table schule.ziel_cache enable row level security;
 revoke all on schule.ziel_cache from public;
-comment on table schule.ziel_cache is 'ZD-S1: zuletzt gepflegtes Feld ziel je Kind (geschrieben nur von schule.ziel_pflegen); gilt, solange schule.ziel_fingerabdruck gleich ist';
+comment on table schule.ziel_cache is 'ZD-S1: zuletzt gepflegtes Feld ziel je Kind – geschrieben nur von schule.ziel_pflegen; „Stand von gerechnet_am“, kein Gültigkeitsbeweis';
 """
 TAB_SPALTEN = {'ziel': ['id', 'lernender_id', 'titel', 'status', 'erreicht_am', 'abgeloest_am', 'zieldatum', 'bedingungen', 'lerntage_woche', 'tempo_art',
                         'tempo_lerntage', 'tempo_wochen', 'mindest_lerntage', 'schwelle_tage', 'wer', 'am', 'geaendert_am', 'geaendert_von'],
-               'ziel_cache': ['lernender_id', 'fingerabdruck', 'ergebnis', 'berechnet_am']}
+               'ziel_cache': ['lernender_id', 'ziel_id', 'ergebnis', 'gerechnet_am', 'stand_tag']}
 
 REGEL = ("Prozent je Bedingung wie schuljahr_stand.schularten (Etappen der Pflicht-Flüge der Klasse im Lehrplan der Schulart). Offene Etappen: "
          "Bedingungen mit 100 % = alle offenen Etappen ihrer Flüge, ein Flug zählt einmal; Bedingungen unter 100 % = fehlende Etappen bis zur Schwelle "
@@ -309,7 +309,7 @@ begin
                                    'pausen', (select coalesce(jsonb_agg(jsonb_build_object('von', lower(r), 'bis', upper(r) - 1) order by lower(r)), '[]'::jsonb)
                                                 from unnest(v_pm) r where upper(r) - 1 >= v_heute)),
     'bedingungen', v_b, 'bedingungen_erfuellt', v_erreicht, 'bedingungen_gesamt', v_gesamt, 'bedingungen_ohne_pflicht', v_ohne,
-    'alle_erfuellt', v_offen = 0, 'heute', v_heute, 'berechnet_am', now(),
+    'alle_erfuellt', v_offen = 0, 'heute', v_heute, 'gerechnet_am', now(), 'stand_tag', v_heute,
     'prognosen', v_p,
     'regel', REGELTEXT);
 end
@@ -319,62 +319,37 @@ ZR_BODY = """
   select schule.ziel_rechnen_aus(p_l, z, null) from schule.ziel z where z.lernender_id = p_l and z.status <> 'abgeloest';
 """
 
-# Fingerabdruck: alle Eingaben der Rechnung, vollständig und geordnet. Lehrplan-/Inhaltstabellen (einheit, thema, zuordnung, eintrag, quelle,
-# block_thema) über (Schlüssel, xmin) je Zeile, geordnet: jede Änderung, jedes Einfügen/Entfernen ändert den Abdruck, ohne Inhalte zu hashen und
-# ohne in fremden Transaktionen zu schreiben (kein Trigger – die Schreibprüfungen der Inhaltspakete bleiben unberührt). Karten nur mit den Spalten, von denen gelandet/fertig abhängen
-# (sitzt, sitzt_am, gesetzt_am, wdh_stufe, misch_ok_am, wdh_gesetzt_am, Landung) – sonst würde jede Antwort den Cache ungültig machen.
-ZF_BODY = """
-  select md5(concat_ws('|', schule.kind_heute(p_l),
-    (select concat_ws(',', l.schulart, l.klasse, l.zweig, l.zeitzone) from schule.lernender l where l.id = p_l),
-    (select concat_ws(',', z.id, z.status, z.erreicht_am, z.zieldatum, z.bedingungen, z.lerntage_woche, z.tempo_art, z.tempo_lerntage, z.tempo_wochen,
-                      z.mindest_lerntage, z.schwelle_tage, z.titel, z.geaendert_am, z.xmin) from schule.ziel z where z.lernender_id = p_l and z.status <> 'abgeloest'),
-    (select md5(string_agg(concat_ws(',', p.id, p.von, p.bis, p.geloescht_am), ';' order by p.id)) from schule.pause p where p.lernender_id = p_l),
-    (select md5(string_agg(concat_ws(',', k.einheit_id, k.lernziel, k.sitzt, k.sitzt_am, k.gesetzt_am, k.wdh_stufe, k.misch_ok_am, k.wdh_gesetzt_am,
-                                     k.landung_art, k.landung->>'am'), ';' order by k.einheit_id, k.lernziel)) from schule.karte_stand k where k.lernender_id = p_l),
-    (select md5(string_agg(r::text, ';' order by r.id)) from schule.route r where r.lernender_id = p_l),
-    (select md5(string_agg(concat_ws(',', t.id, t.xmin), ';' order by t.id)) from schule.testsitzung t where t.lernender_id = p_l),
-    (select md5(string_agg(concat_ws(',', s.einheit_id, s.lernziel, s.status, s.pflicht), ';' order by s.einheit_id, s.lernziel))
-       from schule.lernziel_stand s where s.lernender_id = p_l),
-    (select md5(string_agg(concat_ws(',', g.thema_id, g.xmin), ';' order by g.thema_id, g.xmin::text)) from schule.zusatz_geschafft g where g.lernender_id = p_l),
-    (select md5(string_agg(d.datum::text, ';' order by d.datum)) from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik'),
-    (select md5(string_agg(concat_ws(',', m.aufgabe_id, m.xmin), ';' order by m.aufgabe_id, m.xmin::text)) from schule.misch_ausgabe m where m.lernender_id = p_l),
-    (select concat_ws(',', count(*), max(v.id)) from schule.versuch v where v.lernender_id = p_l and coalesce(v.misch, false)),
-    (select md5(string_agg(concat_ws(',', e.id, e.xmin), ';' order by e.id)) from schule.einheit e),
-    (select md5(string_agg(concat_ws(',', t.id, t.xmin), ';' order by t.id)) from schule.thema t),
-    (select md5(string_agg(concat_ws(',', z.thema_id, z.eintrag_id, z.xmin), ';' order by z.thema_id, z.eintrag_id, z.xmin::text)) from schule.zuordnung z),
-    (select md5(string_agg(concat_ws(',', e.id, e.xmin), ';' order by e.id)) from schule.eintrag e),
-    (select md5(string_agg(concat_ws(',', q.id, q.xmin), ';' order by q.id)) from schule.quelle q),
-    (select md5(string_agg(concat_ws(',', b.block_id, b.thema_id, b.xmin), ';' order by b.block_id, b.thema_id, b.xmin::text)) from schule.block_thema b)));
-"""
-
-# Reine Lesefunktion (für schule_konto und schule_uebersicht, beide STABLE): Cache, wenn der Fingerabdruck gleich ist, sonst frisch gerechnet. Schreibt nie.
+# Reine Lesefunktion (für schule_konto und schule_uebersicht, beide STABLE): liefert das zuletzt GEPFLEGTE Ergebnis des aktuellen Ziels mit
+# gerechnet_am, stand_tag und stand_heute (stand_tag = heute). Rechnet nicht und schreibt nie; behauptet keine Aktualität.
+# Ohne abgelegtes Ergebnis (Sonderfall, z. B. direkt in der Datenbank angelegt): Grunddaten des Ziels mit lage 'wird_berechnet'.
 ZA_BODY = """
-  select coalesce((select c.ergebnis from schule.ziel_cache c where c.lernender_id = p_l and c.fingerabdruck = schule.ziel_fingerabdruck(p_l)),
-                  schule.ziel_rechnen_aus(p_l, z, null))
-    from schule.ziel z where z.lernender_id = p_l and z.status <> 'abgeloest';
+  select case when c.ziel_id is not null
+              then c.ergebnis || jsonb_build_object('gerechnet_am', c.gerechnet_am, 'stand_tag', c.stand_tag, 'stand_heute', c.stand_tag = schule.kind_heute(p_l))
+              else jsonb_build_object('ziel_id', z.id, 'titel', z.titel, 'status', z.status, 'erreicht_gesichert', z.status = 'erreicht', 'zieldatum', z.zieldatum,
+                                      'tempo_art', z.tempo_art, 'lage', 'wird_berechnet', 'geschafft_am', z.erreicht_am, 'bedingungen_gesamt', jsonb_array_length(z.bedingungen),
+                                      'gerechnet_am', null, 'stand_tag', null, 'stand_heute', false) end
+    from schule.ziel z left join schule.ziel_cache c on c.lernender_id = z.lernender_id and c.ziel_id = z.id
+   where z.lernender_id = p_l and z.status <> 'abgeloest';
 """
 
-# Einzige schreibende Stelle für Status und Cache: sperrt den Lernenden (wie setzen/ablösen), liest das Ziel NACH der Sperre, rechnet,
-# hält „erreicht“ fest und legt das Ergebnis ab – alles unter derselben Sperre, also immer zum gerade gültigen Ziel passend.
+# Einzige Stelle, die rechnet und ablegt: sperrt den Lernenden (wie setzen/ablösen), liest das Ziel NACH der Sperre und rechnet in EINER Anweisung
+# (ziel_rechnen_aus und alles darunter sind STABLE und sehen damit einen einzigen Snapshot). Hält „erreicht“ fest und legt das Ergebnis mit
+# gerechnet_am/stand_tag ab. Aufgerufen von schule_ziel_setzen und api.schule_ziel_pflegen (Kind nach einer Landung / beim Öffnen der Karte, Lehrer).
 ZP_BODY = """
-declare z schule.ziel; f text; r jsonb;
+declare z schule.ziel; r jsonb;
 begin
   perform 1 from schule.lernender where id = p_l for update;
   select * into z from schule.ziel where lernender_id = p_l and status <> 'abgeloest';
   if not found then return null; end if;
-  f := schule.ziel_fingerabdruck(p_l);
-  select c.ergebnis into r from schule.ziel_cache c where c.lernender_id = p_l and c.fingerabdruck = f;
-  if found and (r->>'erreicht_gesichert')::boolean is not distinct from (z.status = 'erreicht') then return r; end if;
   r := schule.ziel_rechnen_aus(p_l, z, null);
   if z.status = 'aktiv' and r->>'status' = 'erreicht' then
     update schule.ziel set status = 'erreicht', erreicht_am = (r->>'geschafft_am')::date where id = z.id and status = 'aktiv';
-    select * into z from schule.ziel where id = z.id;
-    r := schule.ziel_rechnen_aus(p_l, z, null);
-    f := schule.ziel_fingerabdruck(p_l);
+    r := r || jsonb_build_object('erreicht_gesichert', true);
   end if;
-  insert into schule.ziel_cache (lernender_id, fingerabdruck, ergebnis, berechnet_am) values (p_l, f, r, now())
-    on conflict (lernender_id) do update set fingerabdruck = excluded.fingerabdruck, ergebnis = excluded.ergebnis, berechnet_am = excluded.berechnet_am;
-  return r;
+  insert into schule.ziel_cache (lernender_id, ziel_id, ergebnis, gerechnet_am, stand_tag)
+  values (p_l, z.id, r - 'gerechnet_am' - 'stand_tag', (r->>'gerechnet_am')::timestamptz, (r->>'stand_tag')::date)
+    on conflict (lernender_id) do update set ziel_id = excluded.ziel_id, ergebnis = excluded.ergebnis, gerechnet_am = excluded.gerechnet_am, stand_tag = excluded.stand_tag;
+  return r || jsonb_build_object('stand_heute', true);
 end
 """
 
@@ -434,7 +409,7 @@ begin""" + LEITER + """
     end loop;
   end if;""" + BASIS + """
   z.id := v_id;
-  return jsonb_build_object('ok', true, 'vorschau', true, 'ziel', schule.ziel_rechnen_aus(v_l, z, v_p));
+  return jsonb_build_object('ok', true, 'vorschau', true, 'ziel', schule.ziel_rechnen_aus(v_l, z, v_p) || jsonb_build_object('stand_heute', true));
 end
 """
 
@@ -482,7 +457,6 @@ KOEPFE = {
     ZNT: "create function schule.ziel_nter_freier_tag(p_ab date, p_n integer, p_pausen datemultirange, p_max date)\n returns date language plpgsql immutable set search_path to ''\nas $function$",
     ZRA: "create function schule.ziel_rechnen_aus(p_l bigint, z schule.ziel, p_pausen jsonb)\n returns jsonb language plpgsql stable set search_path to ''\nas $function$",
     ZR: "create function schule.ziel_rechnen(p_l bigint)\n returns jsonb language sql stable set search_path to ''\nas $function$",
-    ZF: "create function schule.ziel_fingerabdruck(p_l bigint)\n returns text language sql stable set search_path to ''\nas $function$",
     ZA: "create function schule.ziel_abruf(p_l bigint)\n returns jsonb language sql stable set search_path to ''\nas $function$",
     ZP: "create function schule.ziel_pflegen(p_l bigint)\n returns jsonb language plpgsql volatile set search_path to ''\nas $function$",
     ZS: "create function api.schule_ziel_setzen(p_schluessel text, p_daten jsonb)\n" + API,
@@ -491,7 +465,7 @@ KOEPFE = {
     ZB: "create function api.schule_ziel_abloesen(p_schluessel text, p_daten jsonb)\n" + API,
     ZPA: "create function api.schule_ziel_pflegen(p_schluessel text, p_daten jsonb)\n" + API,
 }
-KOERPER = {ZE: ZE_BODY, ZFT: ZFT_BODY, ZNT: ZNT_BODY, ZRA: ZRA_BODY, ZR: ZR_BODY, ZF: ZF_BODY, ZA: ZA_BODY, ZP: ZP_BODY,
+KOERPER = {ZE: ZE_BODY, ZFT: ZFT_BODY, ZNT: ZNT_BODY, ZRA: ZRA_BODY, ZR: ZR_BODY, ZA: ZA_BODY, ZP: ZP_BODY,
            ZS: ZS_BODY, ZV: ZV_BODY, ZL: ZL_BODY, ZB: ZB_BODY, ZPA: ZPA_BODY}   # Reihenfolge = Anlegen
 KOMMENTARE = {
     ZE: 'ZD-S1: Eingabe eines Ziels prüfen und als (nicht gespeicherten) Datensatz liefern – eine Stelle für Speichern und Vorschau',
@@ -499,9 +473,8 @@ KOMMENTARE = {
     ZNT: 'ZD-S1: n-ter Tag ohne Pause ab einem Tag (Schleife über die Pausen-Bereiche), null nach p_max',
     ZRA: 'ZD-S1: Feld ziel aus einem Ziel-Datensatz rechnen – nur lesen; für Abruf, Pflege und Vorschau',
     ZR: 'ZD-S1: Feld ziel des aktuellen Ziels eines Kindes rechnen (ohne Cache) – nur lesen',
-    ZF: 'ZD-S1: Fingerabdruck aller Eingaben der Rechnung (vollständig, geordnet; Lehrplan-Zeilen über xmin) – gleich = Cache gilt',
-    ZA: 'ZD-S1: Feld ziel lesen (schule_konto, schule_uebersicht) – Cache oder frisch gerechnet; schreibt nie',
-    ZP: 'ZD-S1: Feld ziel pflegen – unter der Sperre des Lernenden rechnen, „erreicht“ festhalten, Cache ablegen (einzige schreibende Stelle)',
+    ZA: 'ZD-S1: Feld ziel lesen (schule_konto, schule_uebersicht) – zuletzt gepflegtes Ergebnis mit gerechnet_am/stand_tag; rechnet und schreibt nie',
+    ZP: 'ZD-S1: Feld ziel pflegen – einzige rechnende und ablegende Stelle: unter der Sperre des Lernenden in einem Snapshot rechnen, „erreicht“ festhalten, ablegen',
     ZS: 'ZD-S1: Ziel je Kind anlegen (löst das bisherige ab) oder das aktive Ziel ändern (ziel_id) – nur Eltern/Lehrer mit Zugriff auf das Kind',
     ZV: 'ZD-S1: Vorschau eines Ziels vor dem Speichern – gleiche Prüfung und Rechnung wie schule_ziel_setzen, schreibt nichts (nur Eltern/Lehrer)',
     ZL: 'ZD-S1: aktuelles Feld ziel, Verlauf aller Ziele, Standardwerte und Pausen eines Kindes lesen (nur Eltern/Lehrer)',
@@ -601,12 +574,12 @@ SELBSTTEST = r"""
        or (v_z->>'offene_etappen')::int > (select coalesce(sum((b->>'etappen_fehlen')::int), 0) from jsonb_array_elements(v_z->'bedingungen') b)
        or ((v_z->>'offene_etappen')::int = 0) <> (v_z->>'bedingungen_erfuellt' = v_z->>'bedingungen_gesamt') then
       raise exception 'ZD-S1 PROBELAUF ABBRUCH (2): Lernender %: offene Etappen % außerhalb der Grenzen', r.id, v_z->>'offene_etappen'; end if;
-    -- (3) Cache: der reine Abruf liefert das Gepflegte (gleicher Zeitpunkt)
-    if schule.ziel_abruf(r.id)::text is distinct from v_z::text
-       or not exists (select 1 from schule.ziel_cache c where c.lernender_id = r.id and c.fingerabdruck = schule.ziel_fingerabdruck(r.id)) then
-      raise exception 'ZD-S1 PROBELAUF ABBRUCH (3): Lernender %: Cache greift nicht', r.id; end if;
-    -- (4) Rechnung = Cache; Lage passt zum Abstand
-    if (schule.ziel_rechnen(r.id) - 'berechnet_am')::text is distinct from (v_z - 'berechnet_am')::text then
+    -- (3) der reine Abruf liefert genau das Gepflegte, mit gerechnet_am/stand_tag und stand_heute
+    if schule.ziel_abruf(r.id)::text is distinct from v_z::text or not (v_z->>'stand_heute')::boolean or v_z->>'gerechnet_am' is null
+       or not exists (select 1 from schule.ziel_cache c join schule.ziel z on z.id = c.ziel_id where c.lernender_id = r.id and z.status <> 'abgeloest') then
+      raise exception 'ZD-S1 PROBELAUF ABBRUCH (3): Lernender %: Abruf ≠ Gepflegtes', r.id; end if;
+    -- (4) Rechnung = Gepflegtes; Lage passt zum Abstand
+    if (schule.ziel_rechnen(r.id) - 'gerechnet_am' - 'stand_tag')::text is distinct from (v_z - 'gerechnet_am' - 'stand_tag' - 'stand_heute')::text then
       raise exception 'ZD-S1 PROBELAUF ABBRUCH (4): Lernender %: Cache ≠ Rechnung', r.id; end if;
     if v_z->>'lage' not in ('geschafft', 'schneller', 'im_plan', 'hinterher', 'keine_prognose')
        or (v_z->>'lage' = 'keine_prognose' and v_z->'prognose_datum' <> 'null'::jsonb)
@@ -614,12 +587,13 @@ SELBSTTEST = r"""
        or (v_z->>'lage' = 'geschafft' and (v_z->'prognose_datum' <> 'null'::jsonb or v_z->>'status' <> 'erreicht' or not (v_z->>'erreicht_gesichert')::boolean))
        or (v_z->'prognosen'->(v_z->>'tempo_art')->>'lage') is distinct from v_z->>'lage' then
       raise exception 'ZD-S1 PROBELAUF ABBRUCH (4): Lernender %: Lage % unstimmig', r.id, v_z->>'lage'; end if;
-    -- (5) Änderung des Ziels macht den Cache ungültig
+    -- (5) Abruf rechnet nicht (Stand bleibt), Pflege nimmt die Änderung auf
     update schule.ziel set zieldatum = zieldatum + 1, geaendert_am = clock_timestamp() where lernender_id = r.id and status <> 'abgeloest';
-    if exists (select 1 from schule.ziel_cache c where c.lernender_id = r.id and c.fingerabdruck = schule.ziel_fingerabdruck(r.id)) then
-      raise exception 'ZD-S1 PROBELAUF ABBRUCH (5): Lernender %: Fingerabdruck erkennt die Zieländerung nicht', r.id; end if;
-    if (schule.ziel_abruf(r.id)->>'zieldatum')::date <> (v_z->>'zieldatum')::date + 1 then
-      raise exception 'ZD-S1 PROBELAUF ABBRUCH (5): Lernender %: Cache nach Zieländerung nicht erneuert', r.id; end if;
+    if (schule.ziel_abruf(r.id)->>'zieldatum')::date <> (v_z->>'zieldatum')::date then
+      raise exception 'ZD-S1 PROBELAUF ABBRUCH (5): Lernender %: Abruf hat gerechnet', r.id; end if;
+    v_s := schule.ziel_pflegen(r.id);   -- eigene Anweisung: der folgende Abruf sieht das Abgelegte
+    if (v_s->>'zieldatum')::date <> (v_z->>'zieldatum')::date + 1 or (schule.ziel_abruf(r.id)->>'zieldatum')::date <> (v_z->>'zieldatum')::date + 1 then
+      raise exception 'ZD-S1 PROBELAUF ABBRUCH (5): Lernender %: Pflege nimmt die Zieländerung nicht auf', r.id; end if;
     -- (6) Ablösen: Feld sofort null, Verlauf bleibt
     update schule.ziel set status = 'abgeloest', abgeloest_am = now() where lernender_id = r.id and status <> 'abgeloest';
     if schule.ziel_abruf(r.id) is not null then raise exception 'ZD-S1 PROBELAUF ABBRUCH (6): Lernender %: nach Ablösen noch ein Feld ziel', r.id; end if;
@@ -651,12 +625,11 @@ $zdx$;
 --   feste Trigger-Liste auf einheit) laufen unverändert weiter.
 --   Pausen: die bestehende Tabelle schule.pause (I-10, eingetragen über schule_notiz_setzen) – keine zweite Pausenliste.
 --   schule.ziel_rechnen   Bedingungen (Ist-/Soll-Prozent wie schuljahr_stand.schularten, SJ-S3), offene Etappen, Tempo, Prognose, Lage
---   schule.ziel_abruf     reine Lesefunktion (STABLE, schreibt nie) für schule_konto/schule_uebersicht: abgelegtes Ergebnis, wenn der Fingerabdruck
---                         (alle Eingaben, vollständig und geordnet) gleich ist, sonst frisch gerechnet; ohne aktuelles Ziel null.
---   schule.ziel_pflegen   einzige schreibende Stelle: unter der Sperre des Lernenden rechnen, „erreicht“ festhalten, Cache ablegen. Aufgerufen von
---                         schule_ziel_setzen und von api.schule_ziel_pflegen (Kind für sich nach einer Landung, Eltern/Lehrer).
---   Ziel = eigener Datensatz je Kind (Titel, Zieldatum, Bedingungen, Einstellungen, Status aktiv | erreicht (Datum) | abgeloest); höchstens eines aktuell;
---   ein neues Ziel löst das alte ab (Verlauf bleibt); erreicht wird beim Abruf erkannt und festgehalten, die Anzeige bleibt dann „geschafft“.
+--   schule.ziel_abruf     reine Lesefunktion (STABLE) für schule_konto/schule_uebersicht: das zuletzt gepflegte Ergebnis des aktuellen Ziels mit
+--                         gerechnet_am, stand_tag, stand_heute; rechnet und schreibt nie (ohne abgelegtes Ergebnis: lage 'wird_berechnet').
+--   schule.ziel_pflegen   einzige Stelle, die rechnet und ablegt: unter der Sperre des Lernenden, Rechnung in einer Anweisung (ein Snapshot),
+--                         „erreicht“ festhalten. Aufgerufen von schule_ziel_setzen und api.schule_ziel_pflegen (Kind für sich, Eltern/Lehrer).
+--                         Kein Fingerabdruck: das Ergebnis ist „Stand von gerechnet_am“, frisch durch die Pflege-Aufrufe der App.
 --   api.schule_ziel_setzen (anlegen / aktives ändern), api.schule_ziel_vorschau (vor dem Speichern, gleiche Prüfung und Rechnung, schreibt nichts),
 --   api.schule_ziel_abloesen, api.schule_ziel_lesen (mit Verlauf) – nur Eltern/Lehrer; api.schule_ziel_pflegen – Kind für sich selbst oder Eltern/Lehrer
 --   mit Zugriff auf das Kind; Kinder können nicht schreiben. execute nur für council_mcp.
@@ -779,7 +752,7 @@ select p.oid::regprocedure as funktion, md5(p.prosrc) as md5, length(p.prosrc) a
   from pg_proc p
  where p.oid in (to_regprocedure('schule.schuljahr_stand(bigint)'), to_regprocedure('schule.schuljahr_fluege_alle(bigint, boolean)'),
                  to_regprocedure('api.schule_konto(text, jsonb)'), to_regprocedure('api.schule_uebersicht(text, jsonb)'),
-                 to_regprocedure('schule.ziel_rechnen(bigint)'), to_regprocedure('schule.ziel_fingerabdruck(bigint)'), to_regprocedure('schule.ziel_abruf(bigint)'),
+                 to_regprocedure('schule.ziel_rechnen(bigint)'), to_regprocedure('schule.ziel_abruf(bigint)'),
                  to_regprocedure('api.schule_ziel_setzen(text, jsonb)'), to_regprocedure('api.schule_ziel_lesen(text, jsonb)'),
                  to_regprocedure('api.schule_ziel_abloesen(text, jsonb)'), to_regprocedure('api.schule_ziel_vorschau(text, jsonb)'),
                  to_regprocedure('schule.ziel_eingabe(bigint, jsonb, schule.ziel)'), to_regprocedure('schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb)'),

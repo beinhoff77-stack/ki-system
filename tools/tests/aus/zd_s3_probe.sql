@@ -4,17 +4,18 @@
 --   schule.ziel: neue Spalten grund_tempo (numeric, Etappen je Lerntag), grund_offen (int), grund_lerntage (numeric), grund_tag (date) – einmal bestimmt beim Setzen
 --     (neues Ziel, neu_zaehlen, anderes Zieldatum, andere Bedingungen, andere Lerntage je Woche). Vorhandene aktuelle Ziele: aus dem Stand beim Einspielen.
 --   schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text): Hauptfelder (prognose_datum, tage_abstand, lage, grund, tempo) aus dem Grundtempo: noch nötige Lerntage = offen ÷ Grundtempo,
---     Prognose = der entsprechende Tag ohne Pause ab heute; keine Anlaufzeit. Neu: prognose_art 'fest', grundtempo, lerntage_noetig, prognosen.fest (mit tempo_seit_start).
+--     Prognose = der entsprechende Tag ohne Pause ab heute; keine Anlaufzeit. Neu: prognose_art 'grundtempo', grundtempo, lerntage_noetig, prognosen.grundtempo (mit tempo_seit_start);
+--     tempo bleibt das gemessene Tempo (wie bisher, für ausgelieferte Clients). Zieldatum vorbei und nicht erreicht: immer hinterher (zieldatum_vorbei).
 --   api.schule_ziel_setzen(text, jsonb): Grundtempo bestimmen und speichern (Antwort: grund_neu).  api.schule_ziel_vorschau(text, jsonb): dieselbe Regel, schreibt nichts.  api.schule_ziel_lesen(text, jsonb): Verlauf mit Grundtempo.
 -- Geändert (prosrc-md5 alt -> neu; neu -> nichts; sonst Abbruch):
---   schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)  3b8c275fba7d7ab598ec3d699505879b -> 9d9d11385a49ed61d5ee66a1745b2e72
+--   schule.ziel_rechnen_aus(bigint, schule.ziel, jsonb, timestamp with time zone, text)  3b8c275fba7d7ab598ec3d699505879b -> 06d4a867a8c37a681f2c540bfca215a0
 --   api.schule_ziel_setzen(text, jsonb)  fe12ccf1de593abd64e3a3caaf905c89 -> bbf3d6cba9ffe16e29cc9fd91ee17fa5
 --   api.schule_ziel_vorschau(text, jsonb)  ba2aa129dff2da250ac44e701fcbeed7 -> 2e58ebacf3cc19d663ac4ee93f69664e
 --   api.schule_ziel_lesen(text, jsonb)  aa58c0ec52169d20aeff0315f816b6ee -> f58125aaf88e8b895d3b8bab9d2616f9
 -- Kein DROP, kein DELETE, keine Änderung an tempo_art (Prüfregel bleibt). Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s.
 do $zd3$
 declare
-  m_alt_0 constant text := '3b8c275fba7d7ab598ec3d699505879b'; m_neu_0 constant text := '9d9d11385a49ed61d5ee66a1745b2e72';
+  m_alt_0 constant text := '3b8c275fba7d7ab598ec3d699505879b'; m_neu_0 constant text := '06d4a867a8c37a681f2c540bfca215a0';
   m_alt_1 constant text := 'fe12ccf1de593abd64e3a3caaf905c89'; m_neu_1 constant text := 'bbf3d6cba9ffe16e29cc9fd91ee17fa5';
   m_alt_2 constant text := 'ba2aa129dff2da250ac44e701fcbeed7'; m_neu_2 constant text := '2e58ebacf3cc19d663ac4ee93f69664e';
   m_alt_3 constant text := 'aa58c0ec52169d20aeff0315f816b6ee'; m_neu_3 constant text := 'f58125aaf88e8b895d3b8bab9d2616f9';
@@ -179,21 +180,25 @@ begin
     v_f_k := ceil(round(v_offen * 7 / (v_gt * z.lerntage_woche), 6))::int;   -- Tage ohne Pause (je Tag n/7 Lerntag), aufgerundet; round(…, 6) gegen Rechenreste
     v_f_prog := schule.ziel_nter_freier_tag(v_heute, v_f_k, v_pm, v_heute + 1500);
     if v_f_prog is null then v_f_grund := 'zu_weit'; else v_f_abstand := v_f_prog - z.zieldatum; end if;
+    if z.zieldatum < v_heute then v_f_grund := 'zieldatum_vorbei'; end if;   -- Gegenprüfung 1359: Ablauf vor dem Schwellenvergleich
   end if;
-  v_f_lage := case when v_status = 'erreicht' then 'geschafft' when v_f_prog is null then 'keine_prognose'
+  v_f_lage := case when v_status = 'erreicht' then 'geschafft'
+                   when v_f_grund = 'zieldatum_vorbei' then 'hinterher'   -- Zieldatum vorbei, nicht erreicht: immer hinterher (auch innerhalb der Schwelle)
+                   when v_f_prog is null then 'keine_prognose'
                    when v_f_abstand < -z.schwelle_tage then 'schneller' when v_f_abstand > z.schwelle_tage then 'hinterher' else 'im_plan' end;
-  v_p := v_p || jsonb_build_object('fest', jsonb_build_object('tempo_art', 'fest', 'prognose_datum', v_f_prog, 'tage_abstand', v_f_abstand, 'lage', v_f_lage,
-    'grund', v_f_grund, 'tempo', jsonb_build_object('art', 'grundtempo', 'etappen_je_lerntag', round(v_gt, 1), 'etappen_je_woche', round(v_gt * z.lerntage_woche, 1)),
+  v_p := v_p || jsonb_build_object('grundtempo', jsonb_build_object('tempo_art', 'grundtempo', 'prognose_datum', v_f_prog, 'tage_abstand', v_f_abstand, 'lage', v_f_lage,
+    'grund', v_f_grund, 'grundtempo', jsonb_build_object('etappen_je_lerntag', round(v_gt, 6), 'etappen_je_woche', round(v_gt * z.lerntage_woche, 6)),
     'lerntage_noetig', round(v_f_lt, 1), 'tage_ohne_pause_noetig', v_f_k,
     'tempo_seit_start', jsonb_build_object('etappen_je_lerntag', case when v_seit_lt > 0 then round(v_seit_land::numeric / v_seit_lt, 1) end,
                                            'landungen', v_seit_land, 'lerntage', v_seit_lt, 'von', v_start)));   -- nur Information (Lehrer-Feld prognosen)
-  v_k := v_p->'fest';   -- ZD-S3: Hauptfelder (prognose_datum, lage, grund, tempo) immer aus dem Grundtempo
+  v_k := v_p->'grundtempo';   -- ZD-S3: Hauptfelder prognose_datum, tage_abstand, lage, grund aus dem Grundtempo; tempo bleibt das gemessene (Gegenprüfung 1359)
   return jsonb_build_object(
     'ziel_id', z.id, 'titel', z.titel, 'status', v_status, 'start_tag', v_start,
     'seit_start', jsonb_build_object('lerntage', v_seit_lt, 'landungen', v_seit_land, 'tage_ohne_pause', v_seit_frei), 'erreicht_gesichert', v_gesichert, 'zieldatum', z.zieldatum, 'tempo_art', z.tempo_art,
-    'prognose_datum', v_k->'prognose_datum', 'tage_abstand', v_k->'tage_abstand', 'lage', v_k->'lage', 'grund', v_k->'grund', 'tempo', v_k->'tempo',
-    'geschafft_am', v_geschafft_am, 'prognose_art', 'fest', 'lerntage_noetig', v_k->'lerntage_noetig',
-    'grundtempo', jsonb_build_object('je_lerntag', round(v_gt, 2), 'offen', v_g_offen, 'lerntage', v_g_lt, 'tag', v_g_tag, 'gespeichert', z.grund_tag is not null),
+    'prognose_datum', v_k->'prognose_datum', 'tage_abstand', v_k->'tage_abstand', 'lage', v_k->'lage', 'grund', v_k->'grund', 'tempo', v_p->z.tempo_art->'tempo',   /* gemessen wie bisher (alte Clients) */
+    'geschafft_am', v_geschafft_am, 'prognose_art', 'grundtempo', 'lerntage_noetig', v_k->'lerntage_noetig',
+    'grundtempo', jsonb_build_object('etappen_je_lerntag', round(v_gt, 6), 'offen_am_start', v_g_offen, 'lerntage', v_g_lt, 'tag', v_g_tag,
+                                     'gespeichert', z.grund_tag is not null),
     'offene_etappen', v_offen, 'wieder_offen', case when v_status = 'erreicht' then v_offen else 0 end,
     'offene_etappen_teile', jsonb_build_object('voll', v_voll, 'teilweise', least(v_teil, v_rest)),
     'verbleibende_tage_ohne_pause', v_frei, 'keine_lerntage_bis_ziel', v_frei = 0, 'verbleibende_lerntage', v_verbl, 'noetig_je_lerntag', v_noetig_lt,
@@ -351,17 +356,22 @@ $zdx$;
     raise exception 'ZD-S3 ABBRUCH – nichts geändert: Änderung nicht vollständig angekommen'; end if;
   if n_alt > 0 then
 
-    -- Grundtempo der vorhandenen aktuellen Ziele: aus dem Stand beim Einspielen (am Starttag = Stand am Start), gleiche Rechnung wie beim Setzen
-    for r in select z.*, coalesce(l.zeitzone, 'UTC') tz from schule.ziel z join schule.lernender l on l.id = z.lernender_id
-              where z.status <> 'abgeloest' and z.grund_tag is null order by z.id loop
-      v_zeit := clock_timestamp();
-      v_a := schule.ziel_rechnen_aus(r.lernender_id, (select z from schule.ziel z where z.id = r.id), null, v_zeit, r.tz);
-      v_off := (v_a->>'offene_etappen')::int; v_fr := (v_a->>'verbleibende_tage_ohne_pause')::int;
-      update schule.ziel set grund_tag = (v_a->>'heute')::date, grund_offen = v_off, grund_lerntage = round(v_fr * (r.lerntage_woche::numeric / 7), 2),
-        grund_tempo = case when v_a->>'status' <> 'erreicht' and v_off > 0 and v_fr > 0 then v_off / (v_fr * (r.lerntage_woche::numeric / 7)) end
+    -- Gegenprüfung 1359: Grundtempo der bestehenden Ziele aus den belegten Anfangsdaten (nicht aus dem Bestand am Einspieltag)
+    for r in select z.*, coalesce(l.zeitzone, 'UTC') tz, row_number() over (order by z.lernender_id) nr, count(*) over () n
+               from schule.ziel z join schule.lernender l on l.id = z.lernender_id where z.status <> 'abgeloest' order by z.lernender_id loop
+      if r.n <> 2 or r.status <> 'aktiv' or r.start_tag <> date '2026-12-02' or (r.am at time zone r.tz)::date <> date '2026-12-02'
+         or r.geaendert_am is not null or r.zieldatum <> date '2027-02-28' or r.lerntage_woche <> 5 then
+        raise exception 'ZD-S3 ABBRUCH – nichts geändert: Ziel % (Kind-ID %) passt nicht zu den belegten Anfangsdaten (erwartet genau 2 aktuelle Ziele, gesetzt am 2026-12-02, Zieldatum 2027-02-28, 5 Lerntage je Woche, seitdem unverändert; gefunden: % Ziele, Status %, Start %, Zieldatum %, Lerntage %, geändert %) – Grundtempo wird nicht still neu gerechnet',
+          r.id, r.lernender_id, r.n, r.status, r.start_tag, r.zieldatum, r.lerntage_woche, r.geaendert_am;
+      end if;
+      v_off := (array[142, 166])[r.nr];
+      update schule.ziel set grund_tag = date '2026-12-02', grund_offen = v_off, grund_lerntage = round(89 * 5 / 7.0, 2),
+        grund_tempo = v_off::numeric * 7 / (89 * 5)
        where id = r.id;
       n_nach := n_nach + 1;
     end loop;
+    if n_nach <> 2 then
+      raise exception 'ZD-S3 ABBRUCH – nichts geändert: erwartet 2 bestehende Ziele mit belegten Anfangsdaten, gefunden %', n_nach; end if;
 
     for r in select z.lernender_id from schule.ziel z where z.status <> 'abgeloest' order by z.lernender_id loop
       perform schule.ziel_pflegen(r.lernender_id);
@@ -374,9 +384,10 @@ $zdx$;
   -- ---------- Selbstprüfung (beide Pakete): jedes aktuelle Ziel hat ein Grundtempo-Feld, ist gepflegt und folgt der neuen Regel ----------
   for r in select z.*, coalesce(l.zeitzone, 'UTC') tz from schule.ziel z join schule.lernender l on l.id = z.lernender_id where z.status <> 'abgeloest' order by z.lernender_id loop
     v_a := schule.ziel_abruf(r.lernender_id);
-    if r.grund_tag is null or v_a is null or v_a->>'prognose_art' is distinct from 'fest' or v_a->'grundtempo' is null
+    if r.grund_tag is null or v_a is null or v_a->>'prognose_art' is distinct from 'grundtempo' or v_a->'grundtempo' is null
        or v_a->>'lage' not in ('geschafft', 'schneller', 'im_plan', 'hinterher', 'keine_prognose')
-       or v_a->>'lage' is distinct from v_a->'prognosen'->'fest'->>'lage' or v_a->'prognosen'->'fest'->'tempo_seit_start' is null then
+       or v_a->>'lage' is distinct from v_a->'prognosen'->'grundtempo'->>'lage' or v_a->'prognosen'->'grundtempo'->'tempo_seit_start' is null
+       or v_a->'tempo' is distinct from v_a->'prognosen'->(r.tempo_art)->'tempo' then
       raise exception 'ZD-S3 ABBRUCH – nichts geändert: Ziel %: Felder/Lage unstimmig (%)', r.id, left(v_a::text, 300); end if;
     if v_a->>'status' <> 'erreicht' and r.grund_tempo is not null and v_a->>'prognose_datum' is null and v_a->>'grund' is distinct from 'zu_weit' then
       raise exception 'ZD-S3 ABBRUCH – nichts geändert: Ziel %: Grundtempo ohne Prognose', r.id; end if;
@@ -405,9 +416,9 @@ $zdx$;
         from schule.lernender l where l.id = v_l;
       v_a := schule.ziel_pflegen(v_l);
       if v_a->>'lage' not in ('im_plan', 'geschafft') or (v_a->>'lage' = 'im_plan' and ((v_a->>'prognose_datum')::date > (v_a->>'zieldatum')::date
-         or v_a->'grundtempo'->>'je_lerntag' is null)) then
+         or v_a->'grundtempo'->>'etappen_je_lerntag' is null)) then
         raise exception 'ZD-S3 PROBELAUF ABBRUCH: Probe-Ziel (Start heute) nicht im Plan: %', left(v_a::text, 300); end if;
-      v_kurz := v_kurz || format(' Probe-Ziel Kind-ID %s: %s, Grundtempo %s;', v_l, v_a->>'lage', replace(v_a->'grundtempo'->>'je_lerntag', '.', ','));
+      v_kurz := v_kurz || format(' Probe-Ziel Kind-ID %s: %s, Grundtempo %s;', v_l, v_a->>'lage', replace(v_a->'grundtempo'->>'etappen_je_lerntag', '.', ','));
       raise exception using errcode = 'ZD3PR', message = 'Probe-Ziel zurück';
     exception when sqlstate 'ZD3PR' then null;   -- nur das Probe-Ziel zurückrollen
     end;

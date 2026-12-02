@@ -20,8 +20,8 @@
 -- Kein DROP, kein DELETE, keine Änderung an tempo_art (Prüfregel bleibt). Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s.
 do $zd3$
 declare
-  c_bedingungen_md5_ziel_1 constant text := 'BITTE_EINTRAGEN';   -- Ziel-ID 1 / Kind-ID 1: md5(bedingungen::text)
-  c_bedingungen_md5_ziel_2 constant text := 'BITTE_EINTRAGEN';   -- Ziel-ID 2 / Kind-ID 2: md5(bedingungen::text)
+  c_bedingungen_md5_ziel_1 constant text := '3c39dc9161dc5029369b8719b670236e';   -- Ziel-ID 1 / Kind-ID 1: md5(bedingungen::text)
+  c_bedingungen_md5_ziel_2 constant text := 'a7974eec0bade6b60d996927148fd1e5';   -- Ziel-ID 2 / Kind-ID 2: md5(bedingungen::text)
   m_alt_0 constant text := '3b8c275fba7d7ab598ec3d699505879b'; m_neu_0 constant text := '2582b7466dbadd14f091b31371476b70';
   m_alt_1 constant text := 'fe12ccf1de593abd64e3a3caaf905c89'; m_neu_1 constant text := 'bbf3d6cba9ffe16e29cc9fd91ee17fa5';
   m_alt_2 constant text := 'ba2aa129dff2da250ac44e701fcbeed7'; m_neu_2 constant text := '2e58ebacf3cc19d663ac4ee93f69664e';

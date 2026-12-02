@@ -60,7 +60,8 @@ BEARB = ('schule.cockpit_bearbeitungen(bigint, date)', "create or replace functi
          "                falsch boolean, selbst_berichtigt boolean, zahlendreher boolean, antwort jsonb, erst_antwort jsonb, dauer_ms integer, dauer_unterbrochen boolean)\n"
          " language sql stable set search_path to ''\n", """
   -- Bearbeitungen des Kindes ab p_von (Tag in der Zone des Kindes): je Bordkarte EINE Zeile (1. Anlauf bzw. Testantwort; der 2. Anlauf gehört dazu:
-  -- er wird genau dem falschen 1. Anlauf derselben Aufgabe zugeordnet, auf den er direkt folgt – nie einer richtigen Antwort, nie doppelt).
+  -- er wird genau dem falschen 1. Anlauf derselben Aufgabe zugeordnet, auf den er direkt folgt – nie einer richtigen Antwort, nie doppelt, und nur,
+  -- wenn die Lernwertung diesen 1. Anlauf als „ersetzt“ führt; ist er schon endgültig „falsch“ festgeschrieben, bleibt er ein Fehler).
   -- Nicht gezählt: Knobel (Vorrat bonus oder Typ knobel), Expedition. Lernphase zählt (auch vor der Landung).
   -- falsch = endgültig falsch (schule.fehler_endgueltig_am; der 2. Anlauf entscheidet), ohne Zahlendreher; selbst berichtigt = 1. Anlauf falsch, 2. richtig.
   -- gewicht: Flugtest (Testsitzung art blocktest, auch Nachtragstest) doppelt.
@@ -70,6 +71,7 @@ BEARB = ('schule.cockpit_bearbeitungen(bigint, date)', "create or replace functi
       from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id
       left join lateral (select n.id, n.richtig, n.antwort from schule.versuch n
                           where v.testsitzung_id is null and v.anlauf = 1 and not v.richtig   -- nur ein falscher 1. Anlauf mit zweiter Chance hat einen 2. Anlauf (Gegenprüfung 1359)
+                            and schule.versuch_wertung(v) = 'ersetzt'   -- Gegenprüfung 1361: nur ein regulär ersetzter 1. Anlauf; festgeschrieben „falsch“ bleibt falsch
                             and n.lernender_id = v.lernender_id and n.aufgabe_id = v.aufgabe_id and n.testsitzung_id is null and n.anlauf = 2
                             and (n.am, n.id) > (v.am, v.id) and n.am <= v.am + interval '30 minutes'
                             and not exists (select 1 from schule.versuch m where m.lernender_id = v.lernender_id and m.aufgabe_id = v.aufgabe_id and m.testsitzung_id is null
@@ -267,7 +269,7 @@ def stand():
     return {f: md5(t) for f, _, t, _ in FUNKTIONEN}
 
 
-VORAUS = ['schule.wd_regel(text, integer)', 'schule.fehler_endgueltig_am(schule.versuch)', 'schule.lern_datum(bigint, timestamp with time zone)', 'schule.heute_tag(bigint)',
+VORAUS = ['schule.wd_regel(text, integer)', 'schule.versuch_wertung(schule.versuch)', 'schule.fehler_endgueltig_am(schule.versuch)', 'schule.lern_datum(bigint, timestamp with time zone)', 'schule.heute_tag(bigint)',
           'schule.loesung_sicht(schule.aufgabe)', 'schule.wer_tn(text)', 'schule.ist_leiter(text)', 'schule.zugriff(text, bigint)', 'schule.ww_von(text)']
 
 FINGER = """(select md5(string_agg(t.relname || ':' || t.n, '|' order by t.relname)) from (
@@ -466,6 +468,7 @@ b0 as (
     from f join schule.versuch v on v.lernender_id = f.l join schule.aufgabe a on a.id = v.aufgabe_id
     left join lateral (select n.id, n.richtig, n.antwort from schule.versuch n
                         where v.testsitzung_id is null and v.anlauf = 1 and not v.richtig   -- nur ein falscher 1. Anlauf mit zweiter Chance hat einen 2. Anlauf (Gegenprüfung 1359)
+                          and schule.versuch_wertung(v) = 'ersetzt'   -- Gegenprüfung 1361: nur ein regulär ersetzter 1. Anlauf; festgeschrieben „falsch“ bleibt falsch
                           and n.lernender_id = v.lernender_id and n.aufgabe_id = v.aufgabe_id and n.testsitzung_id is null and n.anlauf = 2
                           and (n.am, n.id) > (v.am, v.id) and n.am <= v.am + interval '30 minutes'
                           and not exists (select 1 from schule.versuch m where m.lernender_id = v.lernender_id and m.aufgabe_id = v.aufgabe_id and m.testsitzung_id is null

@@ -1,6 +1,6 @@
 # Lehrer-Cockpit „Was wackelt“ (Nachbesprechung) – Server-Schnittstelle
 
-Stand 02.12.2026, Fassung 3 (Entscheidungen des Nutzers zu den offenen Fragen; Gegenprüfungen 1357, 1359). Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
+Stand 03.12.2026, Fassung 4 (Entscheidungen des Nutzers zu den offenen Fragen; Gegenprüfungen 1357, 1359, 1361). Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
 
 **Schritt 1 ist gebaut** (nicht eingespielt):
 - Migration `supabase/migrations/20261220_cockpit_s1.sql` (= `tools/tests/aus/cockpit_s1_einspielen.sql`), Probe `cockpit_s1_probe.sql`, md5-Abfrage `cockpit_s1_md5_lesen.sql`
@@ -28,6 +28,10 @@ Stand 02.12.2026, Fassung 3 (Entscheidungen des Nutzers zu den offenen Fragen; G
   - **Zuordnung des 2. Anlaufs** (Gegenprüfung 1359), in Paket und Lese-Auswertung gleich:
     - Ein 2. Anlauf (`anlauf = 2`) gehört genau zu dem **falschen 1. Anlauf mit zweiter Chance** (`anlauf = 1`, nicht richtig) derselben Aufgabe, auf den er als **nächster Versuch dieser Aufgabe** folgt, innerhalb von 30 Minuten.
     - Er wird nie einer richtigen Antwort zugeordnet und nie zwei 1. Anläufen.
+    - **Festgeschriebene Wertung zählt** (Gegenprüfung 1361): Zugeordnet wird nur, wenn die Lernwertung den 1. Anlauf als `ersetzt` führt (`schule.versuch_wertung`, die zuerst `versuch.wertung_fest` liest).
+      - Ist der 1. Anlauf schon endgültig `falsch` festgeschrieben, bleibt er ein Fehler. Das ist der Fall, wenn das Kind vorher eine andere Aufgabe beantwortet hat; ein späterer 2. Anlauf ist dann `neutral`.
+      - Regulär ersetzte 1. Anläufe (2. Anlauf direkt danach richtig) bleiben `selbst_berichtigt`.
+      - Getestet mit dem echten Wertungstrigger (I-3), in Paket und Lese-Auswertung.
     - Gegenbeispiel aus der Gegenprüfung (getestet): dieselbe Aufgabe zuerst richtig, 10 Minuten später neuer 1. Anlauf falsch, dessen 2. Anlauf falsch. Das ist **ein** Fehler, nicht zwei.
     - Ein 2. Anlauf ohne passenden 1. Anlauf (nur bei Datenfehlern möglich) wird nicht gezählt.
   - Die Lernphase zählt mit, also auch Antworten vor der Landung.

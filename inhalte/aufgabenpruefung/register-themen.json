@@ -169,9 +169,9 @@
     "ja": 380,
     "nein_ersetzt": 2
    },
-   "hash_summe": "c691c4684ea72c0f79e8d8652e3a5c42",
+   "hash_summe": "b4c1d7b9767f0de3d5a5bc25eab081d2",
    "hash_summe_je_quelle": {
-    "berichtigung": "3edb581dcc32c4f1443d85eefcd2e2ea",
+    "berichtigung": "d9809210a7f6cae9396604269b012ca4",
     "rollend": "fdbcfec81dc480bfd02230e8efbb5dcf",
     "thema": "c5ff1c39700b5238694f99486221838a"
    }
@@ -1702,9 +1702,9 @@
     "ja": 456,
     "nein_ersetzt": 6
    },
-   "hash_summe": "8f1547186cf55f043a4ee5896541e9fe",
+   "hash_summe": "9ccda5c84e011ba581cc3ee404458cdf",
    "hash_summe_je_quelle": {
-    "berichtigung": "b0eb49721725d1b75ffd84319297ca0c",
+    "berichtigung": "b846fa62068e3010638ae0b5d3cb25f2",
     "rollend": "dbc84f9311b9541c5aa34673ca5c2776",
     "thema": "e65c3cf454e0928819e15ab0dccc4be2"
    }

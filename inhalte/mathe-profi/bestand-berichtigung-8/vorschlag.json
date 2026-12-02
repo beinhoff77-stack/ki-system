@@ -919,24 +919,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Für alle Zahlen, weil jede Ziffer dabei eine Stelle nach links rückt.",
+     "antwort": "Immer, weil jede Ziffer dabei eine Stelle nach links rückt, auch bei 3,4 → 3,40.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Bei Dezimalzahlen rückt durch eine Null hinter dem Komma keine Ziffer: 3,40 = 3,4.",
+     "beschreibung": "Steht ein Komma, rückt durch die Null am Ende keine Ziffer: 3,40 ist dieselbe Zahl wie 3,4.",
      "index": 0
     },
     {
-     "antwort": "Nur für Dezimalzahlen, weil dort hinter dem Komma eine neue Stelle entsteht.",
+     "antwort": "Nur bei Kommazahlen, weil hinter dem Komma eine neue Stelle entsteht: 3,4 → 3,40.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die neue Stelle hat den Wert 0 Hundertstel: Die Zahl bleibt gleich. 10-mal so groß wird nur eine ganze Zahl.",
+     "beschreibung": "Die neue Stelle hat den Wert 0 Hundertstel: Die Zahl bleibt gleich. 10-mal so groß wird sie nur, wenn sie ohne Komma geschrieben ist.",
      "index": 1
     },
     {
-     "antwort": "Für keine Zahl, weil eine 0 nichts wert ist und darum nichts verändert.",
+     "antwort": "Nie, weil eine angehängte 0 nichts wert ist, auch nicht bei 34 → 340.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Bei ganzen Zahlen verschiebt die 0 die Stellen: 34 → 340 ist 10-mal so groß.",
+     "beschreibung": "Ohne Komma verschiebt die Null alle Ziffern um eine Stelle: 340 = 10 · 34.",
      "index": 2
     }
    ],
@@ -946,8 +946,16 @@
      "10"
     ],
     [
+     "34.00",
+     "34"
+    ],
+    [
      "3.40",
      "3.4"
+    ],
+    [
+     "10*34",
+     "340"
     ]
    ],
    "aufgabe": {
@@ -958,19 +966,19 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind sagt: „Hänge ich an eine Zahl hinten eine 0 an, wird sie 10-mal so groß.“ Für welche Zahlen stimmt das?"
+     "text": "Ein Kind sagt: „Hänge ich an eine Zahl rechts eine 0 an, wird sie 10-mal so groß.“ Wann stimmt das?"
     },
     "a": [
-     "Für alle Zahlen, weil jede Ziffer dabei eine Stelle nach links rückt.",
-     "Nur für Dezimalzahlen, weil dort hinter dem Komma eine neue Stelle entsteht.",
-     "Für keine Zahl, weil eine 0 nichts wert ist und darum nichts verändert.",
-     "Nur für ganze Zahlen wie 34 → 340; bei 3,4 → 3,40 bleibt der Wert gleich."
+     "Immer, weil jede Ziffer dabei eine Stelle nach links rückt, auch bei 3,4 → 3,40.",
+     "Nur bei Kommazahlen, weil hinter dem Komma eine neue Stelle entsteht: 3,4 → 3,40.",
+     "Nie, weil eine angehängte 0 nichts wert ist, auch nicht bei 34 → 340.",
+     "Nur wenn sie ohne Komma geschrieben ist: 34 → 340; bei 34,0 → 34,00 bleibt der Wert gleich."
     ],
     "o": {
      "index": 3
     },
-    "w": "34 wird zu 340: Jede Ziffer rückt eine Stelle nach links, das ist 10-mal so groß. 3,4 wird zu 3,40: 4 Zehntel = 40 Hundertstel, der Wert bleibt gleich. Die Aussage stimmt also nur für ganze Zahlen.",
-    "h": "Probiere es mit 34 und mit 3,4."
+    "w": "Es kommt auf die Schreibweise an, nicht auf die Zahl: 34 und 34,0 sind dieselbe Zahl. Ohne Komma: 34 → 340, jede Ziffer rückt eine Stelle nach links, das ist 10-mal so groß. Mit Komma: 34,0 → 34,00 und 3,4 → 3,40, eine Null am Ende nach dem Komma ändert den Wert nicht.",
+    "h": "Probiere es mit 34, mit 34,0 und mit 3,4."
    }
   },
   {
@@ -8873,24 +8881,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil 2 000 nicht durch 40 teilbar ist und die Rechnung nicht aufgeht.",
+     "antwort": "Weil 2 000 nicht durch 40 teilbar ist und die Rechnung darum nicht aufgeht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "2 000 : 50 = 40 geht auf. Das Problem ist das Tempo, nicht die Rechnung.",
+     "beschreibung": "Gerechnet wird 2 000 : 50 = 40 Strecken, das geht auf. Es fehlt nur die Angabe, ob das Tempo gleich bleibt.",
      "index": 0
     },
     {
-     "antwort": "Weil man 2 000 · 40 rechnen müsste und das zu viele Sekunden sind.",
+     "antwort": "Weil man 2 000 · 40 rechnen müsste und das viel zu viele Sekunden ergibt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "So würde man nicht rechnen, und das Problem ist die fehlende Proportionalität.",
+     "beschreibung": "So rechnet man nicht: 2 000 : 50 · 40 = 1 600 s. Das gilt aber nur, wenn das Kind gleich schnell bleibt.",
      "index": 2
     },
     {
-     "antwort": "Weil man dafür erst wissen müsste, wie alt und wie groß das Kind ist.",
+     "antwort": "Weil sicher feststeht, dass jedes Kind auf 2 000 m deutlich langsamer wird.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Auch ein bekanntes Alter macht Zeit und Strecke nicht proportional.",
+     "beschreibung": "Das steht nirgends: Das Kind kann langsamer werden, vielleicht aber auch nicht. Man weiß es nicht, darum fehlt die Voraussetzung „gleiches Tempo“.",
      "index": 3
     }
    ],
@@ -8902,6 +8910,10 @@
     [
      "2000/50*40",
      "1600"
+    ],
+    [
+     "40*40",
+     "1600"
     ]
    ],
    "aufgabe": {
@@ -8912,19 +8924,19 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind schwimmt 50 m in 40 Sekunden. Warum kann man nicht einfach ausrechnen, wie lange es für 2 000 m braucht?"
+     "text": "Ein Kind schwimmt 50 m in 40 Sekunden. Warum kann man daraus nicht sicher ausrechnen, wie lange es für 2 000 m braucht?"
     },
     "a": [
-     "Weil 2 000 nicht durch 40 teilbar ist und die Rechnung nicht aufgeht.",
-     "Weil Zeit und Strecke nicht proportional sind: Auf langen Strecken wird man langsamer.",
-     "Weil man 2 000 · 40 rechnen müsste und das zu viele Sekunden sind.",
-     "Weil man dafür erst wissen müsste, wie alt und wie groß das Kind ist."
+     "Weil 2 000 nicht durch 40 teilbar ist und die Rechnung darum nicht aufgeht.",
+     "Weil 40 · 40 s = 1 600 s nur bei gleichem Tempo stimmt, und das ist nicht bekannt.",
+     "Weil man 2 000 · 40 rechnen müsste und das viel zu viele Sekunden ergibt.",
+     "Weil sicher feststeht, dass jedes Kind auf 2 000 m deutlich langsamer wird."
     ],
     "o": {
      "index": 1
     },
-    "w": "Rechnete man proportional, käme 40 · 40 s = 1 600 s heraus. Das setzt voraus, dass das Kind 2 000 m lang so schnell schwimmt wie auf 50 m. Das schafft niemand: Zeit und Strecke sind hier nicht proportional.",
-    "h": "Prüfe zuerst, ob die Zuordnung proportional ist."
+    "w": "Bei gleichem mittlerem Tempo wären es 2 000 : 50 = 40 Strecken zu je 40 s, also 1 600 s. Ob das Kind dieses Tempo 2 000 m lang hält, steht nicht in der Aufgabe: Es kann langsamer werden, muss aber nicht. Ohne die Voraussetzung „gleiches Tempo“ ist die Zuordnung Strecke → Zeit nicht als proportional gegeben, und 1 600 s ist nur eine Schätzung.",
+    "h": "Welche Voraussetzung bräuchte man, um proportional zu rechnen?"
    }
   },
   {

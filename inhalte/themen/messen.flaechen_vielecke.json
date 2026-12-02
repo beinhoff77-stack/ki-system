@@ -13212,7 +13212,7 @@
     "10 * 6 // 2"
    ],
    "w": "Parallelogramm: g · h = 10 · 6 = 60 cm². Dreieck: die Hälfte, 60 : 2 = 30 cm².",
-   "h": "Welche Fläche hat das Parallelogramm? Das Dreieck ist davon die Hälfte."
+   "h": "Welche Fläche hat das Parallelogramm aus den beiden Dreiecken?"
   },
   {
    "l": "herleiten",
@@ -13413,16 +13413,95 @@
    "g": "fehler",
    "y": "auswahl",
    "f": {
-    "text": "Ein Kind berechnet ein Trapez mit a = 8 cm, c = 4 cm und h = 5 cm so: „Ich ergänze zum Rechteck: 8 · 5 = 40 cm².“ Was ist falsch?"
+    "text": "Ein Kind berechnet das Trapez im Bild (a = 8 cm, c = 4 cm, h = 5 cm) so: „Ich ergänze zum Rechteck (gestrichelt): 8 · 5 = 40 cm².“ Was ist falsch?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "A": [
+       0,
+       0
+      ],
+      "B": [
+       8,
+       0
+      ],
+      "C": [
+       6,
+       5
+      ],
+      "D": [
+       2,
+       5
+      ],
+      "_E": [
+       8,
+       5
+      ],
+      "_F": [
+       0,
+       5
+      ]
+     },
+     "flaeche": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "linien": [
+      [
+       "A",
+       "B",
+       "a"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D",
+       "c"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "B",
+       "_E",
+       "",
+       "gestrichelt"
+      ],
+      [
+       "_E",
+       "C",
+       "",
+       "gestrichelt"
+      ],
+      [
+       "D",
+       "_F",
+       "",
+       "gestrichelt"
+      ],
+      [
+       "_F",
+       "A",
+       "",
+       "gestrichelt"
+      ]
+     ]
+    }
    },
    "a": [
     "Das Rechteck ist kleiner als das Trapez, denn die schrägen Seiten sind länger.",
-    "Das Rechteck ist größer, denn die Ecken außen gehören nicht zum Trapez.",
     "Das Rechteck ist richtig, denn das Trapez und das Rechteck haben dieselbe Höhe.",
+    "Das Rechteck ist größer, denn die Ecken außen gehören nicht zum Trapez.",
     "Das Rechteck passt nur, wenn man die Höhe verdoppelt."
    ],
    "o": {
-    "index": 1
+    "index": 2
    },
    "w": "Das Rechteck mit a und h enthält außen zwei Dreiecke, die nicht zum Trapez gehören. Richtig: (8 + 4) · 5 : 2 = 30 cm².",
    "h": "Vergleiche das Rechteck mit dem Trapez: Was gehört nicht zum Trapez?"
@@ -13505,7 +13584,7 @@
     "(14 + 6) * 5 // 2"
    ],
    "w": "a) 14 · 5 = 70. b) Das Dreieck ist die Hälfte des Parallelogramms: 35. c) (14 + 6) · 5 : 2 = 50.",
-   "h": "Das Dreieck ist halb so groß wie das Parallelogramm."
+   "h": "Rechne die drei Teile einzeln, einen nach dem anderen."
   },
   {
    "l": "herleiten",
@@ -13537,12 +13616,12 @@
    },
    "a": [
     "Die Diagonale halbiert in jedem Parallelogramm alle vier Winkel.",
-    "Beide Dreiecke haben vier gleich lange Seiten.",
     "Nach einer halben Drehung liegt das eine Dreieck genau auf dem anderen.",
-    "Die Diagonale ist in jedem Parallelogramm so lang wie die Grundseite."
+    "Beide Dreiecke haben immer einen rechten Winkel, deshalb sind sie gleich groß.",
+    "Die Diagonale teilt jede Seite des Parallelogramms in zwei gleich lange Stücke."
    ],
    "o": {
-    "index": 2
+    "index": 1
    },
    "w": "Ein Parallelogramm ist punktsymmetrisch. Die Drehung um 180° um den Mittelpunkt führt das eine Dreieck in das andere über. Deshalb sind sie gleich groß.",
    "h": "Wie bekommst du das eine Dreieck auf das andere?"
@@ -13580,7 +13659,7 @@
     "einheit": "cm²"
    },
    "c": "64 - 4 * (4 * 4 // 2)",
-   "w": "Die vier Ecken sind rechtwinklige Dreiecke mit den Katheten 4 cm und 4 cm: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².",
+   "w": "Die vier Ecken sind rechtwinklige Dreiecke, deren beiden kurze Seiten je 4 cm lang sind: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².",
    "h": "Welche Dreiecke bleiben an den Ecken übrig?"
   },
   {
@@ -13606,7 +13685,7 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "Welche Hilfslinie verwandelt das Parallelogramm in ein Rechteck?",
+    "text": "Aus dem Parallelogramm ABCD soll ein Rechteck mit derselben Grundseite AB werden. Welche Hilfslinie brauchst du?",
     "grafik": {
      "typ": "figur",
      "punkte": {
@@ -13615,19 +13694,19 @@
        0
       ],
       "B": [
-       5,
+       6,
        0
       ],
       "C": [
-       7,
+       9,
        3
       ],
       "D": [
-       2,
+       3,
        3
       ],
       "_H": [
-       2,
+       3,
        0
       ]
      },
@@ -13659,15 +13738,15 @@
     }
    },
    "a": [
-    "Die Diagonale von einer Ecke zur gegenüberliegenden Ecke.",
-    "Die Seite, die die Grundseite schräg schneidet.",
-    "Die Linie von einer Ecke zur Mitte der gegenüberliegenden Seite.",
-    "Die Höhe von einer oberen Ecke senkrecht zur Grundseite."
+    "Die Diagonale von der Ecke A zur Ecke C.",
+    "Die Verlängerung der Seite BC über C hinaus.",
+    "Die Strecke von der Ecke D zur Mitte der Seite BC.",
+    "Die Höhe von der Ecke D senkrecht auf die Grundseite AB."
    ],
    "o": {
     "index": 3
    },
-   "w": "Die Höhe schneidet ein Dreieck ab, das auf der anderen Seite wieder passt."
+   "w": "Die Höhe von D schneidet ein Dreieck ab, das auf der anderen Seite wieder passt."
   },
   {
    "l": "herleiten",
@@ -13724,13 +13803,13 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "Aus welcher Hilfslinie folgt für das Dreieck die Formel A = g · h : 2?"
+    "text": "Welche Überlegung führt beim Dreieck zur Formel A = g · h : 2?"
    },
    "a": [
-    "Die Höhe wird verdoppelt, es entsteht ein Rechteck mit g und 2h.",
-    "Die Grundseite wird halbiert, es entsteht ein Rechteck.",
-    "Ein zweites, gedrehtes Dreieck wird angelegt, es entsteht ein Parallelogramm.",
-    "Eine Seite wird verlängert, es entsteht ein größeres Dreieck."
+    "Man verdoppelt die Höhe, dann entsteht ein Rechteck mit g und 2h.",
+    "Man zeichnet die Höhe, dann entstehen zwei Rechtecke mit zusammen g · h.",
+    "Zwei gleiche Dreiecke ergeben ein Parallelogramm, ein Dreieck ist die Hälfte.",
+    "Man verlängert eine Seite, dann entsteht ein größeres Dreieck mit doppelter Fläche."
    ],
    "o": {
     "index": 2
@@ -13856,14 +13935,14 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Ein Trapez hat a = 11 cm, c = 7 cm und h = 4 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?"
+    "text": "Die Diagonale zerlegt ein Trapez in zwei Dreiecke mit derselben Höhe. Das Dreieck mit der Grundseite a = 11 cm hat die Fläche 22 cm². Welche Fläche hat das Dreieck mit der Grundseite c = 7 cm?"
    },
    "o": {
-    "wert": 36,
+    "wert": 14,
     "einheit": "cm²"
    },
-   "c": "11 * 4 // 2 + 7 * 4 // 2",
-   "w": "Dreieck mit a: 22 cm². Dreieck mit c: 14 cm². Zusammen 36 cm²."
+   "c": "22 * 7 // 11",
+   "w": "Aus 11 · h : 2 = 22 folgt h = 4 cm. Das Dreieck mit c: 7 · 4 : 2 = 14 cm²."
   }
  ],
  "offen": [

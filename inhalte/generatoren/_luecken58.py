@@ -163,13 +163,13 @@ def karte_zahlenfolge():
                           'Rückwärts wird jedes Mal halbiert: 4. Glied 48, 3. Glied 24, 2. Glied 12. Probe: 12, 24, 48, 96.',
                           'Vom 5. zum 2. Glied sind es drei Schritte rückwärts.',
                           fb=[(48, '96 // 2', 'nur ein Schritt zurück'), (24, '96 // 4', 'nur zwei Schritte zurück')]))
-    U(3, 'begruenden', A('Zwei Folgen beginnen beide mit 3, 6, …. Kann das dritte Glied bei den beiden Folgen verschieden sein?',
-                         'Das kann sein: Bei „immer plus 3“ kommt 9, bei „immer mal 2“ kommt 12.',
-                         [('Das ist unmöglich: Zwei Glieder legen die Regel fest, also kommt immer 9.', 'zwei Glieder für eindeutig gehalten'),
-                          ('Das ist unmöglich: Gleicher Anfang heißt gleiche Regel, also ist auch das nächste Glied gleich.', 'gleicher Anfang mit gleicher Regel verwechselt'),
-                          ('Das ist unmöglich: Das dritte Glied ist immer das Doppelte des zweiten.', 'eine Regel für alle Folgen angenommen')],
+    U(3, 'begruenden', A('Zwei Folgen beginnen beide mit 3, 6, …. Welche Aussage über ihr drittes Glied stimmt?',
+                         'Das dritte Glied kann verschieden sein, zum Beispiel 9 oder 12.',
+                         [('Das dritte Glied ist immer 9, denn zwei Glieder legen die Regel fest.', 'zwei Glieder für eindeutig gehalten'),
+                          ('Das dritte Glied ist immer gleich, denn der Anfang ist gleich.', 'gleicher Anfang mit gleicher Regel verwechselt'),
+                          ('Das dritte Glied ist immer das Doppelte des zweiten, also 12.', 'eine Regel für alle Folgen angenommen')],
                          'Mit „immer plus 3“ ist es 6 + 3 = 9, mit „immer mal 2“ ist es 6 · 2 = 12. Zwei Glieder passen zu mehreren Regeln.',
-                         'Suche zu 3, 6 zwei verschiedene Regeln.'))
+                         'Was bestimmt, wie eine Folge nach 3, 6 weitergeht?'))
     U(3, 'verknuepfen', Z('Die Folge 1, 4, 9, 16, 25, … besteht aus Quadratzahlen. Zur Erinnerung: Die Quadratzahl von 3 ist 3 · 3 = 9. Wie heißt das 8. Glied?', 64, '8 * 8',
                           'Das 1. Glied ist 1 · 1, das 2. Glied 2 · 2, das 3. Glied 3 · 3. Das 8. Glied ist 8 · 8 = 64.',
                           'Welche Zahl wird bei Glied 1, 2, 3 mit sich selbst malgenommen?',
@@ -188,10 +188,9 @@ def karte_zahlenfolge():
                         'Von 5 nach 17 sind es 17 − 5 = 12, aufgeteilt auf zwei gleiche Schritte: 6 und 6. Also a = 5 + 6 = 11. Probe: 11 − 5 = 6 und 17 − 11 = 6.',
                         'Von 5 bis 17 sind es zwei gleiche Schritte.',
                         fb=[(22, '5 + 17', 'die beiden Nachbarn addiert'), (12, '17 - 5', 'die Differenz der Nachbarn als a genommen')]))
-    U(3, 'verknuepfen', A('Die Folge 7, 14, 21, 28, … geht immer weiter. Welche der Zahlen steht in dieser Folge?', '105',
-                          [('100', 'in der Folge der Vielfachen von 5 gesucht, nicht von 7'), ('111', 'nicht auf Teilbarkeit durch 7 geprüft'),
-                           ('120', 'nicht auf Teilbarkeit durch 7 geprüft')],
-                          'Die Folge besteht aus den Vielfachen von 7: 105 = 7 · 15. Dagegen lassen 100, 111 und 120 bei der Division durch 7 einen Rest.',
+    U(3, 'verknuepfen', A('Die Folge 7, 14, 21, 28, … geht immer weiter. Welche der Zahlen steht in dieser Folge?', '98',
+                          [('96', 'nicht auf Teilbarkeit durch 7 geprüft'), ('99', 'nicht auf Teilbarkeit durch 7 geprüft'), ('101', 'nicht auf Teilbarkeit durch 7 geprüft')],
+                          'Die Folge besteht aus den Vielfachen von 7: 98 = 7 · 14. Dagegen lassen 96, 99 und 101 bei der Division durch 7 einen Rest.',
                           'Welche Zahlen kommen in der 7er-Reihe vor? Teile durch 7.',
                           pruef=lambda x: int(x) % 7 == 0))
     # ---- Knobel
@@ -245,6 +244,8 @@ GB = [(0, 0), (4, 20), (6, 20), (8, 40)]
 GC = [(0, 0), (3, 15), (5, 15), (9, 35)]
 GD = [(0, 0), (5, 40)]
 GE = [(0, 0), (3, 24), (6, 36)]
+GH = [(0, 0), (2, 10), (4, 10), (6, 20)]      # Radfahrerin: Weg in km nach Zeit in h
+GI = [(0, 40), (4, 24), (8, 8)]               # Heizöltank: Inhalt in l nach Zeit in h
 
 
 def karte_graph():
@@ -263,7 +264,7 @@ def karte_graph():
              'bild': {'kopf': ['Zeit in min', '2', '4', '6'], 'zeilen': [['Höhe in cm', '8', '16', '24']]}},
             {'text': 'Jedes Paar ist ein Punkt (x | y): erst die Zeit nach rechts, dann die Höhe nach oben. Zum Beispiel (2 | 8).', 'bild': bild},
             {'text': 'Ablesen für 5 Minuten: Gehe bei 5 auf der x-Achse senkrecht nach oben bis zum Graphen und dann waagrecht zur y-Achse. Dort steht ⟦20 cm⟧.'},
-            {'text': 'Ist der Graph ein Stück waagrecht, ändert sich die Höhe dort nicht: Der Hahn ist zu. Ein steilerer Graph heißt: In derselben Zeit steigt das Wasser um mehr.'},
+            {'text': 'Ist der Graph ein Stück waagrecht, ändert sich die Höhe dort nicht: Der Hahn ist zu. Ein steilerer Graph heißt: In derselben Zeit steigt das Wasser um mehr. Bei einem Gefäß heißt das: Steigt das Wasser schnell, ist das Gefäß dort schmal; steigt es langsamer, ist es dort breiter.'},
         ],
         'fehler': 'Die Achsen vertauschen: Für 5 Minuten und 20 cm ist der Punkt (5 | 20), nicht (20 | 5). Die Zeit steht immer auf der x-Achse.',
         'regel': 'Ein Paar (Zeit | Höhe) ist ein Punkt: erst nach ⟦rechts⟧, dann nach ⟦oben⟧. Zum Ablesen: vom x-Wert senkrecht zum Graphen, dann waagrecht zur y-Achse.',
@@ -291,7 +292,7 @@ def karte_graph():
                         ('Die Wanne läuft über.', 'Verlauf nicht gelesen')],
                        'Von Minute 4 bis 6 verläuft der Graph waagrecht auf 20 cm: Die Höhe ändert sich nicht, der Hahn ist zu.', 'Wie verläuft der Graph zwischen 4 und 6?', grafik=gB))
     # ---- Stufe 2
-    U(2, 'umkehr', Z('Der Graph zeigt, wie viel Wasser in einem Tank ist. Nach wie vielen Minuten sind 25 cm erreicht?', 5, '25 // 5',
+    U(2, 'umkehr', Z('Der Graph zeigt, wie hoch das Wasser in einem Tank steht. Nach wie vielen Minuten sind 25 cm erreicht?', 5, '25 // 5',
                      'Bei 25 cm auf der y-Achse waagrecht bis zum Graphen, dann senkrecht zur x-Achse: 5 Minuten.', 'Beginne diesmal auf der y-Achse.', einheit='min', grafik=gA,
                      fb=[(25, '25', 'den y-Wert als Zeit genommen'), (30, '30', 'das Ende des Graphen abgelesen')]))
     U(2, 'darstellung', A('Der Graph der Füllhöhe geht durch den Punkt (2 | 12). Welcher Satz beschreibt diesen Punkt?',
@@ -301,14 +302,14 @@ def karte_graph():
                            ('Die Wanne ist 12 Minuten lang gefüllt worden und 2 cm breit.', 'Achsen falsch gedeutet')],
                           'Bei (x | y) ist x die Zeit und y die Höhe. Also: Nach 2 Minuten steht das Wasser 12 cm hoch.',
                           'Welche Zahl eines Punktes steht für die Zeit?'))
-    U(2, 'mehrschritt', Z('Um wie viele Zentimeter steigt das Wasser von Minute 6 bis Minute 8?', 20, '40 - 20',
-                          'Bei Minute 6 steht das Wasser bei 20 cm, bei Minute 8 bei 40 cm. Unterschied: 40 − 20 = 20 cm.',
-                          'Lies beide Höhen ab und bilde die Differenz.', einheit='cm', grafik=gB,
-                          fb=[(40, '40', 'nur die Höhe bei Minute 8 genannt'), (2, '8 - 6', 'die Zeitspanne statt der Höhenänderung genannt')]))
+    U(2, 'mehrschritt', Z('Der Graph zeigt den Weg einer Radfahrerin. Wie viele Kilometer fährt sie von Stunde 4 bis Stunde 6?', 10, '20 - 10',
+                          'Bei Stunde 4 hat sie 10 km zurückgelegt, bei Stunde 6 sind es 20 km. Unterschied: 20 − 10 = 10 km.',
+                          'Lies beide Wege ab und bilde die Differenz.', einheit='km', grafik=graph_pl(GH, 1, 5, 'Zeit in h', 'Weg in km'),
+                          fb=[(20, '20', 'nur den Weg bei Stunde 6 genannt'), (2, '6 - 4', 'die Zeitspanne statt des Wegs genannt')]))
     U(2, 'einkleidung', Z('Der Graph zeigt die Füllhöhe einer Wanne. Wie hoch steht das Wasser nach 5 Minuten?', 20, '20',
                           'Zwischen Minute 4 und 6 ist der Graph waagrecht. Bei Minute 5 steht das Wasser also noch auf 20 cm.', 'Wie verläuft der Graph bei Minute 5?', einheit='cm', grafik=gB,
                           fb=[(25, '25', 'weiter gleichmäßig steigend angenommen'), (5, '5', 'die Zeit als Höhe genannt')]))
-    U(2, 'darstellung', A('Wasser fließt gleichmäßig in ein Gefäß. Der Graph zeigt die Füllhöhe. Welche Form hat das Gefäß?', 'Es ist unten schmal und oben breit.',
+    U(2, 'darstellung', A('Wasser fließt gleichmäßig in ein Gefäß. Der Graph zeigt die Füllhöhe. Wo das Wasser schneller steigt, ist das Gefäß schmaler. Welche Form hat das Gefäß?', 'Es ist unten schmal und oben breit.',
                           [('Es ist unten breit und oben schmal.', 'steilen Anfang als breiten Boden gedeutet'), ('Es ist überall gleich breit.', 'Knick im Graphen nicht beachtet'),
                            ('Es ist unten schmal und wird dann nach oben noch schmaler.', 'flacheres Stück als schmaler gedeutet')],
                           'Am Anfang steigt das Wasser schnell (steiler Graph): Das Gefäß ist unten schmal. Später steigt es langsamer (flacherer Graph): Dort ist das Gefäß breiter.',
@@ -319,16 +320,16 @@ def karte_graph():
                      fb=[(4, '4', 'bei 20 cm abgelesen (waagrechtes Stück)'), (30, '30', 'den y-Wert als Zeit genommen')]))
     # ---- Stufe 3
     U(3, 'fehler', A('Ein Kind sagt zum Graphen: „Zwischen Minute 4 und Minute 6 steigt das Wasser besonders schnell, weil der Graph dort flach ist.“ Was stimmt?',
-                     'Ein waagrechter Graph heißt: Die Höhe bleibt gleich, das Wasser steigt nicht.',
-                     [('Ein flacher Graph heißt: Die Höhe wächst dort am schnellsten.', 'flach mit schnell verwechselt'),
-                      ('Ein waagrechter Graph heißt: Das Wasser sinkt dort gleichmäßig.', 'waagrecht als fallend gedeutet'),
-                      ('Ein waagrechter Graph heißt: Die Wanne ist an dieser Stelle schon voll.', 'Pause mit voller Wanne verwechselt')],
+                     'Zwischen Minute 4 und 6 bleibt die Höhe gleich, das Wasser steigt dort nicht.',
+                     [('Zwischen Minute 4 und 6 steigt das Wasser am schnellsten, weil der Graph so flach ist.', 'flach mit schnell verwechselt'),
+                      ('Zwischen Minute 4 und 6 läuft Wasser ab, deshalb sinkt die Höhe in dieser Zeit.', 'waagrecht als fallend gedeutet'),
+                      ('Zwischen Minute 4 und 6 steigt das Wasser nur langsam, weil der Graph flach verläuft.', 'waagrecht als langsames Steigen gedeutet')],
                      'Zwischen Minute 4 und 6 liegt der Graph waagrecht auf 20 cm. Die Höhe ändert sich nicht. Steil wäre das Stück zwischen 6 und 8.',
                      'Wo ändert sich die Höhe, wo nicht?', grafik=gB))
     U(3, 'verknuepfen', Z('Das Wasser steigt gleichmäßig, und es gilt: Nach 2 Minuten stehen 6 cm, nach 4 Minuten 12 cm. Wie hoch steht es nach 10 Minuten, wenn es genauso weitersteigt?', 30,
                           '6 // 2 * 10', 'Pro Minute 6 : 2 = 3 cm (proportional, Dreisatz). Nach 10 Minuten: 3 · 10 = 30 cm.',
                           'Wie viel steigt das Wasser in einer Minute?', einheit='cm',
-                          fb=[(60, '12 * 5', 'die Höhe 12 cm mit 5 malgenommen (10 min sind 5-mal 2 min), aber 4 min statt 2 min als Ausgangspunkt benutzt'), (20, '12 + 8', 'zur Höhe 12 cm die Zeit 8 min addiert')]))
+                          fb=[(60, '12 * 5', 'die Höhe 12 cm mit 5 malgenommen (10 min sind 5-mal 2 min), aber 4 min statt 2 min als Ausgangspunkt benutzt'), (22, '12 + 10', 'zur Höhe 12 cm die Zeit 10 min addiert')]))
     U(3, 'begruenden', A('Zwei Wannen werden gleichzeitig gefüllt und beginnen leer. Der Graph der Füllhöhe von Wanne A ist steiler als der von Wanne B. Was folgt daraus?',
                          'In gleicher Zeit steigt das Wasser in A um mehr cm als in B.',
                          [('Die Wanne A ist größer als die Wanne B und fasst deshalb mehr Wasser.', 'Steigung mit der Größe der Wanne verwechselt'),
@@ -344,7 +345,7 @@ def karte_graph():
     U(3, 'parameter', Z('Eine Wanne füllt sich gleichmäßig. Der Graph geht durch (0 | 0) und durch (4 | a). Nach 10 Minuten ist die Höhe 75 cm. Wie groß ist a?', 30, '75 * 4 // 10',
                         'In 10 Minuten steigt das Wasser um 75 cm, also in einer Minute um 7,5 cm. Nach 4 Minuten: 4 · 7,5 = 30 cm. Also a = 30.',
                         'Wie viel steigt das Wasser pro Minute?',
-                        fb=[(40, '4 * 10', 'Zeiten malgenommen'), (7, '75 // 10', 'die Höhe pro Minute als a genommen (Rest abgeschnitten)')]))
+                        fb=[(40, '4 * 10', 'Zeiten malgenommen'), (7.5, '75 / 10', 'die Höhe pro Minute als a genommen')]))
     U(3, 'pruefung', L('Der Graph zeigt die Füllhöhe einer Wanne. a) Höhe nach 2 Minuten (cm). b) Höhe nach 7 Minuten (cm). c) Zeit, bis 35 cm erreicht sind (min).',
                        'a) □ b) □ c) □', [10, 25, 9], ['15 * 2 // 3', '15 + (7 - 5) * 5', '5 + (35 - 15) // 5'],
                        'a) Bis Minute 3 steigt es um 5 cm je Minute: 2 · 5 = 10 cm. b) Von Minute 3 bis 5 waagrecht auf 15 cm, danach 5 cm je Minute: 15 + 2 · 5 = 25 cm. c) 35 cm ist der Endpunkt: Minute 9.',
@@ -379,19 +380,20 @@ def karte_graph():
     aufg.append(('korrektur', 2, None, A('Zu 4 Minuten gehören 28 cm Füllhöhe. Welcher Punkt gehört dazu? Schreibweise (Zeit | Höhe).', '(4 | 28)',
                                          [('(28 | 4)', 'Zeit und Höhe vertauscht'), ('(32 | 0)', 'beide Zahlen addiert'), ('(4 | 4)', 'die Zeit als Höhe genommen')],
                                          'Erst die Zeit, dann die Höhe: (4 | 28).')))
-    aufg.append(('korrektur', 2, None, Z('Der Graph zeigt die Füllhöhe einer Wanne. Wie hoch steht das Wasser nach 3 Minuten?', 15, '15', 'Bis Minute 4 steigt es gleichmäßig um 5 cm je Minute: 3 · 5 = 15 cm.', None,
-                                         einheit='cm', grafik=gB, fb=[(20, '20', 'die Höhe des waagrechten Stücks genannt')])))
-    aufg.append(('sicherung', 2, None, Z('Der Graph zeigt die Füllhöhe einer Wanne. Wie hoch steht das Wasser nach 4 Minuten?', 15, '15', 'Zwischen Minute 3 und 5 ist der Graph waagrecht auf 15 cm.', None,
-                                         einheit='cm', grafik=gC, fb=[(20, '20', 'weiter steigend angenommen'), (4, '4', 'die Zeit als Höhe genannt')])))
+    aufg.append(('korrektur', 2, None, Z('Der Graph zeigt den Inhalt eines Heizöltanks. Wie viele Liter sind nach 4 Stunden noch im Tank?', 24, '24', 'Bei 4 Stunden senkrecht nach oben bis zum Graphen, dann waagrecht zur y-Achse: 24 Liter.', None,
+                                         einheit='l', grafik=graph_pl(GI, 1, 8, 'Zeit in h', 'Inhalt in l'), fb=[(4, '4', 'die Zeit als Inhalt genannt'), (40, '40', 'den Anfangsinhalt genannt')])))
+    aufg.append(('sicherung', 2, None, Z('Der Graph zeigt den Weg einer Radfahrerin. Wie viele Kilometer hat sie nach 3 Stunden zurückgelegt?', 10, '10', 'Zwischen Stunde 2 und 4 ist der Graph waagrecht: Sie macht Pause und bleibt bei 10 km.', None,
+                                         einheit='km', grafik=graph_pl(GH, 1, 5, 'Zeit in h', 'Weg in km'), fb=[(15, '5 * 3', 'gleichmäßige Fahrt angenommen, die Pause übersehen'), (3, '3', 'die Zeit als Weg genannt')])))
     aufg.append(('sicherung', 2, None, Z('Der Graph zeigt die Füllhöhe eines Beckens. Wie viele Minuten dauert es, bis 24 cm erreicht sind?', 3, '24 // 8',
                                          'Auf der y-Achse bei 24 cm waagrecht bis zum Graphen, dann nach unten zur x-Achse: 3 Minuten (8 cm je Minute).', None, einheit='min', grafik=gD,
                                          fb=[(24, '24', 'den y-Wert als Zeit genommen'), (5, '5', 'das Ende des Graphen abgelesen')])))
     aufg.append(('sicherung', 2, None, Z('Um wie viele Zentimeter steigt das Wasser von Minute 5 bis Minute 9?', 20, '35 - 15', 'Bei Minute 5 stehen 15 cm, bei Minute 9 stehen 35 cm: 35 − 15 = 20 cm.', None,
                                          einheit='cm', grafik=gC, fb=[(4, '9 - 5', 'die Zeitspanne statt der Höhenänderung genannt')])))
-    aufg.append(('sicherung', 2, None, A('Der Graph geht durch (1 | 4), (2 | 8) und (3 | 12). Welche Tabelle gehört dazu?', 'Zeit in min: 1, 2, 3 · Höhe in cm: 4, 8, 12',
-                                         [('Zeit in min: 4, 8, 12 · Höhe in cm: 1, 2, 3', 'x- und y-Werte vertauscht'), ('Zeit in min: 1, 2, 3 · Höhe in cm: 3, 6, 9', 'die Höhen falsch übertragen'),
-                                          ('Zeit in min: 1, 2, 3 · Höhe in cm: 5, 10, 15', 'die Höhen falsch übertragen')],
-                                         'Jeder Punkt (x | y) ist eine Spalte: x die Zeit, y die Höhe.')))
+    aufg.append(('sicherung', 2, None, A('Die Tabelle gehört zu einem Graphen. Durch welche Punkte (Zeit | Höhe) geht der Graph?', '(1 | 4), (2 | 8), (3 | 12)',
+                                         [('(4 | 1), (8 | 2), (12 | 3)', 'x- und y-Werte vertauscht'), ('(1 | 3), (2 | 6), (3 | 9)', 'die Höhen falsch übertragen'),
+                                          ('(1 | 5), (2 | 10), (3 | 15)', 'die Höhen falsch übertragen')],
+                                         'Jede Spalte der Tabelle ist ein Punkt (x | y): x die Zeit, y die Höhe.',
+                                         grafik=tab(['Zeit in min', '1', '2', '3'], [['Höhe in cm', '4', '8', '12']]))))
     aufg.append(('sicherung', 2, None, Z('Wie hoch steht das Wasser nach 6 Minuten? Der Graph zeigt die Füllhöhe.', 36, '36', 'Der Endpunkt des Graphen liegt bei (6 | 36).', None, einheit='cm', grafik=gE,
                                          fb=[(6, '6', 'die Zeit als Höhe genannt'), (24, '24', 'die Höhe bei Minute 3 abgelesen')])))
     aufg.append(('sicherung', 2, None, A('Der Graph der Füllhöhe ist von Minute 2 bis Minute 5 waagrecht. Was heißt das?', 'Die Höhe ändert sich in dieser Zeit nicht.',
@@ -446,9 +448,9 @@ def karte_faktor():
     U(1, 'direkt', Z('Der Proportionalitätsfaktor ist 4 € je kg. Wie viel Euro kosten 7 kg?', 28, '4 * 7',
                      'Preis = Faktor · Menge = 4 € · 7 = 28 €.', 'Nimm die Menge mit dem Faktor mal.', einheit='€',
                      fb=[(11, '4 + 7', 'addiert statt malgenommen'), (4, '4', 'nur den Faktor genannt')]))
-    U(1, 'erkennen', A('Gehört der Graph zu einer proportionalen Zuordnung?', 'Nein, denn er beginnt nicht im Ursprung (0 | 0).',
-                       [('Ja, denn er ist eine gerade Linie.', 'jede Gerade für proportional gehalten'), ('Ja, denn der Preis steigt mit der Zahl der Kilometer.', 'Anstieg mit Proportionalität verwechselt'),
-                        ('Nein, denn er ist zu flach.', 'Steilheit als Kriterium genommen')],
+    U(1, 'erkennen', A('Gehört der Graph zu einer proportionalen Zuordnung?', 'Nein, denn der Graph beginnt nicht im Ursprung (0 | 0).',
+                       [('Ja, denn die Punkte (0 | 4) und (5 | 14) liegen auf einer geraden Linie.', 'jede Gerade für proportional gehalten'), ('Ja, denn der Preis steigt mit jedem weiteren Kilometer.', 'Anstieg mit Proportionalität verwechselt'),
+                        ('Nein, denn der Graph steigt zu langsam an.', 'Steilheit als Kriterium genommen')],
                        'Der Graph beginnt bei (0 | 4): Schon bei 0 km ist ein Preis zu zahlen. Eine proportionale Zuordnung hat bei 0 den Wert 0 und beginnt im Ursprung.',
                        'Wo schneidet der Graph die y-Achse?', grafik=GT))
     # ---- Stufe 2
@@ -479,24 +481,24 @@ def karte_faktor():
                      'Preis durch Menge ist nicht überall gleich, also nicht proportional.',
                      [('Der Preis wächst gleichmäßig, also ist die Zuordnung auf jeden Fall proportional.', 'gleichmäßiges Wachstum mit Proportionalität verwechselt'),
                       ('Das Kind hat recht, denn mehr Menge bedeutet immer mehr Preis.', 'Anstieg mit Proportionalität verwechselt'),
-                      ('Der Faktor ist überall 2, also ist die Zuordnung proportional.', 'nur die erste Spalte gerechnet')],
+                      ('Der Faktor ist überall 2,5, also ist die Zuordnung proportional.', 'nur die erste Spalte gerechnet')],
                      'Preis : Menge: 5 : 2 = 2,5; 9 : 4 = 2,25; 13 : 6 ≈ 2,17. Die Quotienten sind verschieden. Dass der Preis größer wird, reicht nicht.',
                      'Rechne bei jeder Spalte Preis : Menge und vergleiche.'))
-    U(3, 'rueckwaerts', Z('Bei einer proportionalen Zuordnung kosten 14 kg genau 63 €. Wie viele Kilogramm bekommt man für 90 €?', 20, '90 * 14 // 63',
-                          'Faktor = 63 : 14 = 4,5 € je kg. Menge = 90 : 4,5 = 20 kg. Probe: 4,5 · 20 = 90.', 'Bestimme erst den Preis für 1 kg.', einheit='kg',
-                          fb=[(27, '90 - 63', 'Preise subtrahiert'), (14, '14', 'die Menge aus der Aufgabe übernommen')]))
+    U(3, 'rueckwaerts', Z('Bei einer proportionalen Zuordnung kosten 12 kg genau 84 €. Wie viele Kilogramm bekommt man für 126 €?', 18, '126 * 12 // 84',
+                          'Faktor = 84 : 12 = 7 € je kg. Menge = 126 : 7 = 18 kg. Probe: 7 · 18 = 126.', 'Bestimme erst den Preis für 1 kg.', einheit='kg',
+                          fb=[(42, '126 - 84', 'Preise subtrahiert'), (12, '12', 'die Menge aus der Aufgabe übernommen')]))
     U(3, 'begruenden', A('Alle Punkte einer proportionalen Zuordnung liegen auf einer Halbgeraden durch den Ursprung. Warum liegt der Punkt (0 | 0) immer dabei?',
                          'Zur Menge 0 gehört der Preis 0, denn nichts gekauft kostet nichts.',
                          [('Der Graph beginnt immer bei der kleinsten Zahl 1 auf der x-Achse.', 'Anfangspunkt mit kleinster Zahl verwechselt'),
                           ('Man darf jeden Graphen so verschieben, dass er durch den Ursprung geht.', 'Verschieben für erlaubt gehalten'),
                           ('Der Faktor ist bei jeder proportionalen Zuordnung gleich null.', 'Faktor mit Anfangswert verwechselt')],
                          'Preis = Faktor · Menge. Für Menge 0 ist der Preis Faktor · 0 = 0. Der Punkt (0 | 0) gehört also immer dazu.', 'Was kostet die Menge 0?'))
-    U(3, 'transfer', Z('An einer Zapfsäule gilt: 4 Sekunden Zapfen ergeben 10 Liter, und es läuft gleichmäßig. Wie viele Sekunden dauert es, bis 60 Liter getankt sind?', 24, '60 * 4 // 10',
-                       'Faktor: 10 : 4 = 2,5 Liter je Sekunde. Zeit = 60 : 2,5 = 24 Sekunden. Probe: 2,5 · 24 = 60.', 'Wie viele Liter fließen in einer Sekunde?', einheit='s',
-                       fb=[(150, '60 * 10 // 4', 'mit dem Faktor malgenommen statt geteilt'), (6, '60 // 10', 'durch 10 geteilt, die 4 Sekunden vergessen')]))
-    U(3, 'parameter', Z('Die Punkte (2 | a) und (6 | 15) liegen auf derselben Ursprungshalbgeraden. Wie groß ist a?', 5, '15 * 2 // 6',
-                        'Faktor = 15 : 6 = 2,5. a = 2,5 · 2 = 5. Probe: 5 : 2 = 2,5.', 'Berechne den Faktor aus dem Punkt, der vollständig ist.',
-                        fb=[(45, '15 * 6 // 2', 'den Faktor mit 6 statt 2 malgenommen'), (13, '15 - 2', 'Werte subtrahiert')]))
+    U(3, 'transfer', Z('An einer Zapfsäule gilt: 4 Sekunden Zapfen ergeben 12 Liter, und es läuft gleichmäßig. Wie viele Sekunden dauert es, bis 60 Liter getankt sind?', 20, '60 * 4 // 12',
+                       'Faktor: 12 : 4 = 3 Liter je Sekunde. Zeit = 60 : 3 = 20 Sekunden. Probe: 3 · 20 = 60.', 'Wie viele Liter fließen in einer Sekunde?', einheit='s',
+                       fb=[(180, '60 * 12 // 4', 'mit dem Faktor malgenommen statt geteilt'), (5, '60 // 12', 'durch 12 geteilt, die 4 Sekunden vergessen')]))
+    U(3, 'parameter', Z('Die Punkte (2 | a) und (6 | 18) liegen auf derselben Ursprungshalbgeraden. Wie groß ist a?', 6, '18 * 2 // 6',
+                        'Faktor = 18 : 6 = 3. a = 3 · 2 = 6. Probe: 6 : 2 = 3.', 'Berechne den Faktor aus dem Punkt, der vollständig ist.',
+                        fb=[(16, '18 - 2', 'von 18 die Menge 2 abgezogen'), (3, '18 // 6', 'nur den Faktor genannt')]))
     U(3, 'pruefung', L('Die Tabelle gehört zu einer proportionalen Zuordnung. Bestimme a) den Faktor, b) den Preis bei 8 kg, c) den Preis bei 12 kg.',
                        'a) □ b) □ c) □', [6, 48, 72], ['18 // 3', '18 // 3 * 8', '18 // 3 * 12'],
                        'a) 18 : 3 = 6. b) 6 · 8 = 48. c) 6 · 12 = 72.', 'Bestimme zuerst den Faktor aus der vollständigen Spalte.', 'Trage a), b) und c) der Reihe nach ein.',
@@ -521,10 +523,10 @@ def karte_faktor():
                                          'Faktor = 14 : 4 = 3,5. Wert bei 10: 3,5 · 10 = 35.', 'Wie viel wächst der Wert, wenn die Menge um 1 wächst?',
                                          fb=[(24, '14 + 10', 'Werte addiert'), (140, '14 * 10', 'mit 10 malgenommen ohne den Faktor zu bilden')])))
     # ---- Test, Korrektur, Sicherung
-    aufg.append(('test', 2, None, Z('Die Tabelle ist quotientengleich. Welche Menge gehört zum Preis 63 €?', 14, '63 * 4 // 18',
-                                    'Faktor: 18 : 4 = 4,5 € je kg. Menge = 63 : 4,5 = 14 kg. Probe: 45 : 10 = 4,5.', None, einheit='kg',
-                                    grafik=tab(['Menge in kg', '4', '10', '?'], [['Preis in €', '18', '45', '63']]),
-                                    fb=[(18, '63 - 45', 'Preise subtrahiert'), (252, '63 * 4', 'mit der falschen Menge malgenommen')])))
+    aufg.append(('test', 2, None, Z('Die Tabelle ist quotientengleich. Welche Menge gehört zum Preis 90 €?', 15, '90 * 4 // 24',
+                                    'Faktor: 24 : 4 = 6 € je kg. Menge = 90 : 6 = 15 kg. Probe: 60 : 10 = 6.', None, einheit='kg',
+                                    grafik=tab(['Menge in kg', '4', '10', '?'], [['Preis in €', '24', '60', '90']]),
+                                    fb=[(30, '90 - 60', 'Preise subtrahiert'), (360, '90 * 4', 'mit der falschen Menge malgenommen')])))
     aufg.append(('korrektur', 2, None, Z('5 kg Kartoffeln kosten 35 €. Wie viel Euro kostet 1 kg?', 7, '35 // 5', 'Preis : Menge = 35 : 5 = 7 €.', None, einheit='€',
                                          fb=[(175, '35 * 5', 'malgenommen statt geteilt')])))
     aufg.append(('korrektur', 2, None, A('Welche Tabelle ist quotientengleich?', 'Menge: 3, 6, 9 · Preis: 4, 8, 12',
@@ -533,12 +535,14 @@ def karte_faktor():
                                          '4 : 3, 8 : 6 und 12 : 9 sind alle 4/3. Bei den anderen Tabellen ändern sich die Quotienten.')))
     aufg.append(('korrektur', 2, None, Z('Der Proportionalitätsfaktor ist 6 € je kg. Wie viel Euro kosten 8 kg?', 48, '6 * 8', 'Preis = 6 · 8 = 48 €.', None, einheit='€',
                                          fb=[(14, '6 + 8', 'addiert statt malgenommen')])))
-    aufg.append(('sicherung', 2, None, Z('Der Graph ist eine Ursprungshalbgerade durch den Punkt (5 | 20). Wie viel Euro kosten 7 kg?', 28, '20 // 5 * 7', 'Faktor 20 : 5 = 4. 4 · 7 = 28 €.', None, einheit='€',
-                                         grafik={**GF, 'punkte': [{'x': 5, 'y': 20, 'name': 'Q'}]}, fb=[(27, '20 + 7', 'zum Preis die Menge addiert')])))
-    aufg.append(('sicherung', 2, None, A('Der Graph zeigt den Preis einer Taxifahrt. Ist die Zuordnung Kilometer → Preis proportional?', 'Nein, denn der Graph beginnt im Punkt (0 | 4) und nicht im Ursprung.',
-                                         [('Ja, denn der Graph ist eine gerade Linie.', 'Gerade mit Ursprungshalbgerade verwechselt'), ('Ja, denn der Preis steigt mit den Kilometern.', 'Anstieg mit Proportionalität verwechselt'),
-                                          ('Nein, denn die Gerade geht nach rechts oben.', 'Richtung als Kriterium genommen')],
-                                         'Bei 0 km steht schon 4 €. Proportional wäre der Wert 0.', grafik=GT)))
+    aufg.append(('sicherung', 2, None, Z('Der Graph ist eine Ursprungshalbgerade durch den Punkt R (6 | 18). Wie viel Euro kosten 11 kg?', 33, '18 // 6 * 11', 'Faktor 18 : 6 = 3. 3 · 11 = 33 €.', None, einheit='€',
+                                         grafik={**graph_pl([(0, 0), (6, 18)], 1, 3, 'Menge', 'Preis'), 'punkte': [{'x': 6, 'y': 18, 'name': 'R'}]},
+                                         fb=[(29, '18 + 11', 'zum Preis die Menge addiert'), (198, '18 * 11', 'Preis mit Menge malgenommen, den Faktor nicht gebildet')])))
+    aufg.append(('sicherung', 2, None, A('Der Graph zeigt die Kosten eines Handyvertrags. Ist die Zuordnung Datenvolumen → Kosten proportional?', 'Nein, denn der Graph beginnt im Punkt (0 | 3) und nicht im Ursprung.',
+                                         [('Ja, denn die Punkte (0 | 3) und (5 | 8) liegen auf einer geraden Linie.', 'Gerade mit Ursprungshalbgerade verwechselt'),
+                                          ('Ja, denn die Kosten steigen mit jedem weiteren Gigabyte.', 'Anstieg mit Proportionalität verwechselt'),
+                                          ('Nein, denn der Graph steigt nur sehr langsam nach oben.', 'Steilheit als Kriterium genommen')],
+                                         'Bei 0 GB sind schon 3 € zu zahlen. Proportional wäre der Wert 0.', grafik=graph_pl([(0, 3), (5, 8)], 1, 2, 'Datenvolumen in GB', 'Kosten in €'))))
     aufg.append(('sicherung', 2, None, Z('Der Proportionalitätsfaktor ist 5 € je kg. Wie viele Kilogramm bekommst du für 45 €?', 9, '45 // 5', 'Menge = Preis : Faktor = 45 : 5 = 9 kg.', None, einheit='kg',
                                          fb=[(225, '45 * 5', 'malgenommen statt geteilt')])))
     aufg.append(('sicherung', 2, None, L('Die Tabelle ist quotientengleich. Ergänze die fehlenden Preise.', 'Preis bei 6 kg: □ €; Preis bei 9 kg: □ €', [18, 27], ['9 // 3 * 6', '9 // 3 * 9'],
@@ -569,12 +573,13 @@ def karte_verhaeltnis():
             {'text': 'Setze den Faktor in die andere Seite ein: x : 5 = 250.'},
             {'text': 'x steht vorn, also ⟦mal⟧ rechnen: x = 250 · 5 = ⟦1 250⟧ g.'},
             {'text': 'Steht die gesuchte Zahl hinten, zum Beispiel 750 : 3 = 1 250 : y, dann gilt 1 250 : y = 250. Hier rechnest du ⟦geteilt⟧: y = 1 250 : 250 = 5.'},
+            {'text': 'Steht die gesuchte Zahl links, vertausche die beiden Seiten: Aus 36 : a = 12 : 3 wird 12 : 3 = 36 : a. Dann rechnest du wie gewohnt.'},
             {'text': 'Probe: 1 250 : 5 = 250. Beide Verhältnisse sind 250.'},
         ],
         'fehler': 'Addieren statt mit dem Faktor rechnen: „Von 3 auf 5 Pizzen sind es 2 mehr, also 750 + 2 = 752 g.“ Das ist falsch. Mehl und Pizzen wachsen im gleichen Verhältnis, nicht um dieselbe Zahl.',
         'regel': 'Rechne zuerst das bekannte Verhältnis aus (der ⟦Faktor⟧). Steht x vorn, ⟦multiplizierst⟧ du mit der Zahl dahinter. Steht x hinten, ⟦teilst⟧ du die Zahl davor durch den Faktor.',
     }
-    kann = 'Verhältnisgleichungen der Form a : b = c : x und a : b = x : d aufstellen und lösen und damit Aufgaben mit proportionalen Größen rechnen'
+    kann = 'Verhältnisgleichungen der Form a : b = c : x und a : b = x : d (auch mit vertauschten Seiten) aufstellen und lösen und damit Aufgaben mit proportionalen Größen rechnen'
     A = Wahl()
     aufg = []
     U = U_(aufg)
@@ -595,7 +600,7 @@ def karte_verhaeltnis():
                      'Die gesuchte Zahl steht hinten.', einheit='m', fb=[(441, '63 * 7', 'malgenommen statt geteilt'), (35, '63 - 28', 'Preise subtrahiert')]))
     U(2, 'darstellung', L('Löse 24 : 8 = x : 5 in zwei Schritten.', 'Verhältnis: □; x = □', [3, 15], ['24 // 8', '24 // 8 * 5'],
                           '24 : 8 = 3. Dann x : 5 = 3, also x = 3 · 5 = 15.', 'Rechne zuerst die Seite aus, auf der keine gesuchte Zahl steht.', 'Trage zuerst das Verhältnis, dann x ein.',
-                          fb=[(1, 32, '24 + 8', 'die beiden Zahlen addiert'), (2, 19, '24 // 8 + 16', 'zum Faktor etwas addiert')]))
+                          fb=[(1, 32, '24 + 8', 'die beiden Zahlen addiert'), (2, 8, '24 // 8 + 5', 'zum Faktor 3 die Zahl 5 addiert statt malgenommen')]))
     U(2, 'mehrschritt', Z('Ein Auto fährt in 60 Minuten 90 km. Wie weit fährt es in 1 Stunde und 20 Minuten bei gleichbleibendem Tempo?', 120, '90 * 80 // 60',
                           '1 h 20 min sind 80 Minuten. Verhältnisgleichung 90 : 60 = x : 80. 90 : 60 = 1,5, also x = 1,5 · 80 = 120 km.', 'Wie viele Minuten sind 1 Stunde 20 Minuten?', einheit='km',
                           fb=[(135, '90 * 90 // 60', 'mit 90 statt 80 Minuten gerechnet'), (91, '90 + 1', 'die Stunden zu den km addiert')]))
@@ -604,15 +609,15 @@ def karte_verhaeltnis():
                           fb=[(448, '8 * 56', 'mit dem Faktor malgenommen statt geteilt'), (35, '3 + 32', 'den Unterschied der Flächen zu den Litern addiert')]))
     U(2, 'umkehr', Z('Auf einer Karte sind 5 cm in Wirklichkeit 20 km. Wie viele Zentimeter auf der Karte entsprechen 52 km?', 13, '52 * 5 // 20',
                      '20 : 5 = 4 km je cm. Verhältnisgleichung 20 : 5 = 52 : y. 52 : 4 = 13 cm.', 'Wie viele Kilometer entsprechen 1 cm?', einheit='cm',
-                     fb=[(208, '52 * 4', 'mit dem Faktor malgenommen statt geteilt'), (37, '52 - 15', 'Unterschied der Längen addiert')]))
+                     fb=[(208, '52 * 4', 'mit dem Faktor malgenommen statt geteilt'), (47, '52 - 5', 'von den 52 km die 5 cm der Karte abgezogen')]))
     # ---- Stufe 3
     U(3, 'fehler', A('Ein Kind löst 12 : 4 = x : 6 so: x = 12 : 4 + 6 = 9. Was ist falsch?', 'Man muss das Verhältnis 3 mit 6 malnehmen: x = 3 · 6 = 18.',
                      [('Man muss das Verhältnis 3 durch 6 teilen, nicht addieren: x = 3 : 6 = 0,5.', 'durch die Zahl dahinter geteilt statt malgenommen'), ('Von 3 muss man 6 abziehen, damit es stimmt: x = 3 − 6 = −3.', 'abgezogen statt malgenommen'),
                       ('Die 12 muss man durch die 6 teilen und fertig: x = 12 : 6 = 2.', 'die beiden bekannten Zahlen vermischt')],
                      '12 : 4 = 3 ist der Faktor. Steht x vorn, wird mit der Zahl dahinter malgenommen: 3 · 6 = 18. Probe: 18 : 6 = 3.', 'Rechne selbst und vergleiche mit der Lösung des Kindes.'))
-    U(3, 'rueckwaerts', Z('Aus 500 g Mehl werden 700 g Brot. Wie viel Gramm Mehl braucht man für 2,1 kg Brot?', 1500, '500 * 2100 // 700',
-                          '2,1 kg sind 2 100 g. Verhältnisgleichung 500 : 700 = x : 2 100. 700 : 500 = 1,4 Gramm Brot je Gramm Mehl. Also x = 2 100 : 1,4 = 1 500 g.',
-                          'Rechne zuerst in dieselbe Einheit um.', einheit='g', fb=[(2940, '2100 * 14 // 10', 'mit dem Faktor malgenommen statt geteilt'), (1400, '2100 - 700', 'Brotmengen subtrahiert')]))
+    U(3, 'rueckwaerts', Z('Aus 300 g Mehl werden 900 g Brot. Wie viel Gramm Mehl braucht man für 2,1 kg Brot?', 700, '300 * 2100 // 900',
+                          '2,1 kg sind 2 100 g. Verhältnisgleichung 900 : 300 = 2 100 : x. 900 : 300 = 3, also 2 100 : x = 3 und x = 2 100 : 3 = 700 g. Probe: 2 100 : 700 = 3.',
+                          'Rechne zuerst in dieselbe Einheit um.', einheit='g', fb=[(6300, '2100 * 900 // 300', 'mit dem Faktor malgenommen statt geteilt'), (1200, '2100 - 900', 'Brotmengen subtrahiert')]))
     U(3, 'begruenden', A('Die Gleichung 5 : 2 = 10 : 4 stimmt, obwohl die Zahlen rechts größer sind. Warum?', 'Rechts wurden beide Zahlen mit 2 malgenommen, das Verhältnis bleibt gleich.',
                          [('Rechts ist jede Zahl um 5 größer als links, das ändert das Verhältnis nicht.', 'Addieren statt Malnehmen für verhältnistreu gehalten'),
                           ('Rechts stehen größere Zahlen, deshalb ist das Verhältnis automatisch größer.', 'Größe der Zahlen mit Größe des Verhältnisses verwechselt'),
@@ -621,12 +626,12 @@ def karte_verhaeltnis():
     U(3, 'transfer', Z('Eine Ärztin zählt in 20 Sekunden 25 Herzschläge. Wie viele Schläge sind das bei gleichem Takt in einer Minute?', 75, '25 * 60 // 20',
                        'Eine Minute hat 60 Sekunden. Verhältnisgleichung 25 : 20 = x : 60. 25 : 20 = 1,25 Schläge je Sekunde, also x = 1,25 · 60 = 75.', 'Wie viele Sekunden hat eine Minute?',
                        fb=[(45, '25 + 20', 'die Zahlen addiert'), (500, '25 * 20', 'die Zahlen malgenommen')]))
-    U(3, 'parameter', Z('Für welche Zahl a gilt 12 : a = 20 : 15?', 9, '12 * 15 // 20', '20 : 15 ist 4 : 3. Also 12 : a = 4 : 3, und 12 : 4 = 3, daher a = 3 · 3 = 9. Probe: 12 : 9 = 4 : 3 = 20 : 15.',
-                        'Kürze zuerst das Verhältnis 20 : 15.', fb=[(16, '12 * 20 // 15', 'a steht hinten, aber mit dem Faktor malgenommen'), (7, '12 - 5', 'Unterschied der Zahlen genommen')]))
+    U(3, 'parameter', Z('Für welche Zahl a gilt 36 : a = 12 : 3?', 9, '36 * 3 // 12', 'Seiten vertauschen: 12 : 3 = 36 : a. 12 : 3 = 4, also 36 : a = 4 und a = 36 : 4 = 9. Probe: 36 : 9 = 4 = 12 : 3.',
+                        'Vertausche die beiden Seiten, sodass die gesuchte Zahl hinten steht.', fb=[(108, '36 * 3', 'die Zahlen 36 und 3 malgenommen'), (24, '36 - 12', 'Unterschied der Zahlen genommen')]))
     U(3, 'pruefung', L('Ein Rezept für 4 Portionen braucht 600 g Reis. a) Wie viel Gramm Reis für 6 Portionen? b) Wie viel Gramm für 10 Portionen? c) Für wie viele Portionen reichen 1 800 g?',
                        'a) □ b) □ c) □', [900, 1500, 12], ['600 // 4 * 6', '600 // 4 * 10', '1800 * 4 // 600'],
                        'Faktor: 600 : 4 = 150 g je Portion. a) 150 · 6 = 900. b) 150 · 10 = 1 500. c) 1 800 : 150 = 12.', 'Wie viel Reis braucht eine Portion?', 'Trage a), b) und c) der Reihe nach ein.',
-                       fb=[(1, 604, '600 + 4', 'die zusätzlichen Portionen zu den Gramm addiert'), (3, 2700, '1800 * 6 // 4', 'mit dem Faktor malgenommen statt geteilt')]))
+                       fb=[(1, 604, '600 + 4', 'die zusätzlichen Portionen zu den Gramm addiert'), (3, 3, '1800 // 600', 'nur durch die 600 g für 4 Portionen geteilt')]))
     U(3, 'verknuepfen', Z('Eine Farbmischung besteht aus Blau und Weiß im Verhältnis 2 : 3. Wie viele Liter Blau braucht man für 15 Liter Weiß?', 10, '2 * 15 // 3',
                           'Blau : Weiß = 2 : 3. Verhältnisgleichung 2 : 3 = x : 15. 15 : 3 = 5, also x = 2 · 5 = 10 Liter. Probe: 10 : 15 = 2 : 3.', 'Wie oft passen 3 Teile Weiß in 15 Liter?', einheit='l',
                           fb=[(5, '15 // 3', 'nur das Vielfache der Weißteile genannt'), (17, '2 + 15', 'addiert')]))
@@ -637,25 +642,25 @@ def karte_verhaeltnis():
     # ---- Knobel
     aufg.append(('bonus', 3, 'knobel', Z('Saft und Wasser werden im Verhältnis 2 : 7 gemischt. Wie viel Milliliter Saft sind in 1,8 Litern der fertigen Mischung?', 400, '1800 // 9 * 2',
                                          'Zusammen sind es 2 + 7 = 9 Teile. 1 800 ml : 9 = 200 ml je Teil. Saft: 2 · 200 = 400 ml.', 'Wie viele gleiche Teile hat die ganze Mischung?', einheit='ml',
-                                         fb=[(1400, '1800 // 9 * 7', 'die Wasserteile statt der Saftteile berechnet'), (514, '1800 * 2 // 7', 'Saft zu Wasser statt zur Mischung gesetzt')])))
+                                         fb=[(1400, '1800 // 9 * 7', 'die Wasserteile statt der Saftteile berechnet'), (200, '1800 // 9', 'nur den Inhalt eines Teils ausgerechnet')])))
     aufg.append(('bonus', 3, 'knobel', Z('Für eine natürliche Zahl a gilt 6 : a = a : 24. Welche Zahl ist a?', 12, '12',
                                          'Beide Verhältnisse müssen gleich sein: 6 · 24 = a · a, also a · a = 144 und a = 12. Probe: 6 : 12 = 0,5 und 12 : 24 = 0,5.',
                                          'Welche Zahl mit sich selbst malgenommen ergibt 6 · 24?', fb=[(15, '(6 + 24) // 2', 'den Mittelwert der Zahlen genommen'), (30, '6 + 24', 'die Zahlen addiert')])))
     # ---- Test, Korrektur, Sicherung
     aufg.append(('test', 2, None, Z('Eine Pumpe fördert in 6 Minuten 450 Liter. Wie viele Minuten braucht sie für 1 500 Liter?', 20, '1500 * 6 // 450',
                                     'Verhältnisgleichung 450 : 6 = 1 500 : y. 450 : 6 = 75 Liter je Minute. y = 1 500 : 75 = 20 Minuten.', None, einheit='min',
-                                    fb=[(150, '1500 // 10', 'durch 10 geteilt'), (1056, '1500 - 450 + 6', 'Mengen subtrahiert')])))
+                                    fb=[(250, '1500 // 6', 'nur durch die 6 Minuten geteilt'), (1050, '1500 - 450', 'die Literangaben subtrahiert')])))
     aufg.append(('korrektur', 2, None, Z('Löse die Verhältnisgleichung 20 : 5 = x : 9. Wie groß ist x?', 36, '20 // 5 * 9', '20 : 5 = 4, also x = 4 · 9 = 36.', None, fb=[(24, '20 + 4', 'zur Zahl etwas addiert')])))
     aufg.append(('korrektur', 2, None, A('3 Hefte kosten 6 €. Wie lautet die Verhältnisgleichung für den Preis x von 7 Heften?', '6 : 3 = x : 7',
                                          [('3 : 6 = x : 7', 'Menge und Preis auf beiden Seiten verschieden angeordnet'), ('6 : 7 = x : 3', 'Mengen vertauscht'), ('6 − 3 = x − 7', 'Unterschiede statt Verhältnisse gleichgesetzt')],
                                          'Auf beiden Seiten steht Preis : Menge: 6 : 3 = x : 7. Daraus folgt x = 14.')))
-    aufg.append(('korrektur', 2, None, Z('Für 8 m Zaun braucht man 36 Latten. Wie viele Meter Zaun kann man mit 81 Latten bauen?', 18, '81 * 8 // 36',
-                                         '36 : 8 = 4,5 Latten je Meter. 81 : 4,5 = 18 m.', None, einheit='m', fb=[(364, '81 * 36 // 8', 'mit dem Faktor malgenommen statt geteilt')])))
+    aufg.append(('korrektur', 2, None, Z('Für 8 m Zaun braucht man 32 Latten. Wie viele Meter Zaun kann man mit 80 Latten bauen?', 20, '80 * 8 // 32',
+                                         '32 : 8 = 4 Latten je Meter. 80 : 4 = 20 m.', None, einheit='m', fb=[(320, '80 * 32 // 8', 'mit dem Faktor malgenommen statt geteilt'), (48, '80 - 32', 'die Latten subtrahiert')])))
     aufg.append(('sicherung', 2, None, Z('Löse die Verhältnisgleichung 28 : 7 = 40 : y. Wie groß ist y?', 10, '40 // (28 // 7)', '28 : 7 = 4. Dann 40 : y = 4 und y = 40 : 4 = 10.', None, fb=[(160, '40 * 4', 'malgenommen statt geteilt')])))
     aufg.append(('sicherung', 2, None, Z('Für 5 Hefte zahlt man 8 €. Wie viel Euro kosten 15 Hefte?', 24, '8 * 15 // 5', 'Verhältnisgleichung 8 : 5 = x : 15. 15 Hefte sind dreimal so viele: 3 · 8 = 24 €.', None, einheit='€',
                                          fb=[(18, '8 + 10', 'den Unterschied der Heftzahlen zum Preis addiert')])))
     aufg.append(('sicherung', 2, None, L('Löse 35 : 7 = x : 4 in zwei Schritten.', 'Verhältnis: □; x = □', [5, 20], ['35 // 7', '35 // 7 * 4'], '35 : 7 = 5. Dann x : 4 = 5, also x = 5 · 4 = 20.', None,
-                                         'Trage zuerst das Verhältnis, dann x ein.', fb=[(1, 28, '35 - 7', 'Zahlen subtrahiert')])))
+                                         'Trage zuerst das Verhältnis, dann x ein.', fb=[(1, 28, '35 - 7', 'Zahlen subtrahiert'), (2, 9, '35 // 7 + 4', 'zum Faktor 5 die Zahl 4 addiert statt malgenommen')])))
     aufg.append(('sicherung', 2, None, A('Welche Rechnung berechnet y aus 24 : 8 = 15 : y?', '15 : (24 : 8)', [('15 · (24 : 8)', 'malgenommen statt geteilt'), ('24 : 8 : 15', 'durch 15 geteilt'), ('24 + 8 − 15', 'additiv gerechnet')],
                                          'Das Verhältnis 24 : 8 = 3 ist der Faktor. Steht y hinten, wird geteilt: y = 15 : 3 = 5.')))
     aufg.append(('sicherung', 2, None, Z('Ein Zug fährt in 4 Stunden 520 km. Wie viele Kilometer fährt er in 7 Stunden bei gleichem Tempo?', 910, '520 // 4 * 7', '520 : 4 = 130 km je Stunde. 130 · 7 = 910 km.', None, einheit='km',
@@ -666,8 +671,8 @@ def karte_verhaeltnis():
 
 
 # ================================================================== Karte 5: herleiten (99)  Nr. 13, Gym M6 2.1/3
-def fig_par(hilfe=True):
-    pk = {'A': [0, 0], 'B': [5, 0], 'C': [7, 3], 'D': [2, 3], '_H': [2, 0]}
+def fig_par(hilfe=True, breit=False):
+    pk = {'A': [0, 0], 'B': [6, 0], 'C': [9, 3], 'D': [3, 3], '_H': [3, 0]} if breit else {'A': [0, 0], 'B': [5, 0], 'C': [7, 3], 'D': [2, 3], '_H': [2, 0]}
     g = {'typ': 'figur', 'punkte': pk, 'flaeche': ['A', 'B', 'C', 'D'],
          'linien': [['A', 'B', 'g'], ['B', 'C'], ['C', 'D'], ['D', 'A']]}
     if hilfe:
@@ -680,6 +685,12 @@ def fig_dreieck_ergaenzt():
     pk = {'A': [0, 0], 'B': [6, 0], 'C': [2, 4], '_P': [8, 4]}
     return {'typ': 'figur', 'punkte': pk, 'flaeche': ['A', 'B', 'C'],
             'linien': [['A', 'B', 'g'], ['B', 'C'], ['C', 'A'], ['B', '_P', '', 'gestrichelt'], ['_P', 'C', '', 'gestrichelt']]}
+
+
+def fig_trapez_rechteck():
+    pk = {'A': [0, 0], 'B': [8, 0], 'C': [6, 5], 'D': [2, 5], '_E': [8, 5], '_F': [0, 5]}
+    return {'typ': 'figur', 'punkte': pk, 'flaeche': ['A', 'B', 'C', 'D'],
+            'linien': [['A', 'B', 'a'], ['B', 'C'], ['C', 'D', 'c'], ['D', 'A'], ['B', '_E', '', 'gestrichelt'], ['_E', 'C', '', 'gestrichelt'], ['D', '_F', '', 'gestrichelt'], ['_F', 'A', '', 'gestrichelt']]}
 
 
 def fig_trapez_diagonale():
@@ -724,7 +735,7 @@ def karte_herleiten():
                        'Zwei gleiche Dreiecke füllen das Parallelogramm genau aus. Jedes Dreieck ist also die Hälfte.', 'Wie viele Dreiecke füllen das Parallelogramm?'))
     U(1, 'direkt', L('Zwei gleiche Dreiecke mit g = 10 cm und h = 6 cm ergeben ein Parallelogramm. Berechne die Fläche des Parallelogramms und die Fläche eines Dreiecks.',
                      'Parallelogramm: □ cm²; Dreieck: □ cm²', [60, 30], ['10 * 6', '10 * 6 // 2'], 'Parallelogramm: g · h = 10 · 6 = 60 cm². Dreieck: die Hälfte, 60 : 2 = 30 cm².',
-                     'Welche Fläche hat das Parallelogramm? Das Dreieck ist davon die Hälfte.', 'Trage erst das Parallelogramm, dann das Dreieck ein.',
+                     'Welche Fläche hat das Parallelogramm aus den beiden Dreiecken?', 'Trage erst das Parallelogramm, dann das Dreieck ein.',
                      fb=[(2, 60, '10 * 6', 'die Fläche des Parallelogramms auch für das Dreieck genommen'), (2, 16, '10 + 6', 'die Seiten addiert')]))
     # ---- Stufe 2
     U(2, 'darstellung', A('Im Bild sind zu dem Dreieck zwei gestrichelte Linien gezeichnet. Welcher Satz beschreibt sie?', 'Ein gedrehtes zweites Dreieck macht daraus ein Parallelogramm.',
@@ -739,7 +750,7 @@ def karte_herleiten():
                           fb=[(84, '12 * 7', 'die Fläche des Parallelogramms genannt'), (19, '12 + 7', 'die Seiten addiert')]))
     U(2, 'mehrschritt', Z('Ein Trapez hat a = 9 cm, c = 5 cm und h = 6 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?', 42, '9 * 6 // 2 + 5 * 6 // 2',
                           'Dreieck mit a: 9 · 6 : 2 = 27 cm². Dreieck mit c: 5 · 6 : 2 = 15 cm². Zusammen 42 cm².', 'Berechne zuerst jedes Dreieck einzeln.', einheit='cm²',
-                          fb=[(54, '9 * 6', 'nur das Rechteck a · h gerechnet'), (27, '9 * 6 // 2', 'nur das Dreieck mit a gerechnet')]))
+                          fb=[(54, '9 * 6', 'nur a · h gerechnet, ohne zu halbieren'), (27, '9 * 6 // 2', 'nur das Dreieck mit a gerechnet')]))
     U(2, 'darstellung', A('Welche Zerlegung des Trapezes gehört zur Formel A = (a + c) · h : 2?', 'Zwei Dreiecke mit den Grundseiten a und c und derselben Höhe h.',
                           [('Zwei Dreiecke mit den Grundseiten a und c und den Höhen a und c.', 'Höhen mit Grundseiten verwechselt'), ('Ein Rechteck a · h und ein Dreieck mit der Grundseite c.', 'Grundseiten falsch zugeordnet'),
                            ('Zwei Rechtecke mit den Grundseiten a und c und derselben Höhe h.', 'Dreiecke als Rechtecke gedeutet')],
@@ -753,11 +764,11 @@ def karte_herleiten():
                           ('Die schrägen Seiten des Parallelogramms sind so lang wie die Rechteckseiten.', 'schräge Seite mit Höhe verwechselt'),
                           ('Beide Figuren haben denselben Umfang, deshalb sind die Flächen gleich.', 'Umfang mit Fläche verwechselt')],
                          'Das abgeschnittene Dreieck wird auf der anderen Seite wieder angelegt. Dabei geht keine Fläche verloren und keine kommt dazu. Gleicher Umfang oder gleiche Eckenzahl sagen darüber nichts.', 'Was geschieht mit dem abgeschnittenen Dreieck?'))
-    U(3, 'fehler', A('Ein Kind berechnet ein Trapez mit a = 8 cm, c = 4 cm und h = 5 cm so: „Ich ergänze zum Rechteck: 8 · 5 = 40 cm².“ Was ist falsch?', 'Das Rechteck ist größer, denn die Ecken außen gehören nicht zum Trapez.',
+    U(3, 'fehler', A('Ein Kind berechnet das Trapez im Bild (a = 8 cm, c = 4 cm, h = 5 cm) so: „Ich ergänze zum Rechteck (gestrichelt): 8 · 5 = 40 cm².“ Was ist falsch?', 'Das Rechteck ist größer, denn die Ecken außen gehören nicht zum Trapez.',
                      [('Das Rechteck ist kleiner als das Trapez, denn die schrägen Seiten sind länger.', 'Seitenlänge mit Fläche verwechselt'),
                       ('Das Rechteck ist richtig, denn das Trapez und das Rechteck haben dieselbe Höhe.', 'gleiche Höhe für gleiche Fläche gehalten'),
                       ('Das Rechteck passt nur, wenn man die Höhe verdoppelt.', 'falsche Korrektur der Höhe')],
-                     'Das Rechteck mit a und h enthält außen zwei Dreiecke, die nicht zum Trapez gehören. Richtig: (8 + 4) · 5 : 2 = 30 cm².', 'Vergleiche das Rechteck mit dem Trapez: Was gehört nicht zum Trapez?'))
+                     'Das Rechteck mit a und h enthält außen zwei Dreiecke, die nicht zum Trapez gehören. Richtig: (8 + 4) · 5 : 2 = 30 cm².', 'Vergleiche das Rechteck mit dem Trapez: Was gehört nicht zum Trapez?', grafik=fig_trapez_rechteck()))
     U(3, 'verknuepfen', Z('Zur Erinnerung: Die Diagonalen einer Raute stehen senkrecht aufeinander und halbieren sich. Eine Raute hat die Diagonalen e = 10 cm und f = 6 cm. Die Diagonale e zerlegt sie in zwei Dreiecke mit der Grundseite e und der Höhe 3 cm. Wie groß ist die Fläche der Raute?', 30, '2 * (10 * 3 // 2)',
                           'Ein Dreieck: 10 · 3 : 2 = 15 cm². Zwei Dreiecke: 30 cm².', 'Wie groß ist eines der beiden Dreiecke?', einheit='cm²',
                           fb=[(15, '10 * 3 // 2', 'nur ein Dreieck gerechnet'), (60, '10 * 6', 'das Rechteck aus den Diagonalen genommen')]))
@@ -771,40 +782,40 @@ def karte_herleiten():
                         fb=[(18, '54 // 3', 'mit der Hälfte der Höhe gerechnet'), (324, '54 * 6', 'malgenommen')]))
     U(3, 'pruefung', L('Ein Parallelogramm hat g = 14 cm und h = 5 cm. a) Fläche des Parallelogramms (cm²). b) Fläche eines Dreiecks mit g = 14 cm und h = 5 cm (cm²). c) Fläche eines Trapezes mit a = 14 cm, c = 6 cm und h = 5 cm (cm²).',
                        'a) □ b) □ c) □', [70, 35, 50], ['14 * 5', '14 * 5 // 2', '(14 + 6) * 5 // 2'],
-                       'a) 14 · 5 = 70. b) Das Dreieck ist die Hälfte des Parallelogramms: 35. c) (14 + 6) · 5 : 2 = 50.', 'Das Dreieck ist halb so groß wie das Parallelogramm.', 'Trage a), b) und c) der Reihe nach ein.',
+                       'a) 14 · 5 = 70. b) Das Dreieck ist die Hälfte des Parallelogramms: 35. c) (14 + 6) · 5 : 2 = 50.', 'Rechne die drei Teile einzeln, einen nach dem anderen.', 'Trage a), b) und c) der Reihe nach ein.',
                        fb=[(2, 70, '14 * 5', 'beim Dreieck das Halbieren vergessen'), (3, 70, '14 * 5', 'beim Trapez nur a · h gerechnet')]))
     U(3, 'rueckwaerts', Z('Ein Trapez hat die Fläche 60 cm² und die Summe der parallelen Seiten a + c = 20 cm. Zwei dieser Trapeze ergeben ein Parallelogramm. Wie hoch ist das Trapez?', 6, '2 * 60 // 20',
                           'Zwei Trapeze: 120 cm². Parallelogramm: (a + c) · h = 20 · h = 120. Also h = 6 cm.', 'Welche Fläche hat das Parallelogramm aus zwei Trapezen?', einheit='cm',
-                          fb=[(3, '60 // 20', 'die Fläche des Parallelogramms nicht verdoppelt'), (40, '2 * 20', 'etwas anderes berechnet')]))
+                          fb=[(3, '60 // 20', 'die Fläche des Parallelogramms nicht verdoppelt'), (120, '2 * 60', 'die Fläche des Parallelogramms als Höhe genannt')]))
     U(3, 'begruenden', A('Warum zerlegt eine Diagonale ein Parallelogramm in zwei gleich große Dreiecke?', 'Nach einer halben Drehung liegt das eine Dreieck genau auf dem anderen.',
                          [('Die Diagonale halbiert in jedem Parallelogramm alle vier Winkel.', 'Winkelhalbierende mit Diagonale verwechselt'),
-                          ('Beide Dreiecke haben vier gleich lange Seiten.', 'Dreiecke mit vier Seiten verwechselt'),
-                          ('Die Diagonale ist in jedem Parallelogramm so lang wie die Grundseite.', 'Eigenschaft ohne Grund behauptet')],
+                          ('Beide Dreiecke haben immer einen rechten Winkel, deshalb sind sie gleich groß.', 'rechten Winkel in jedem Parallelogramm angenommen'),
+                          ('Die Diagonale teilt jede Seite des Parallelogramms in zwei gleich lange Stücke.', 'Diagonale mit Mittellinie verwechselt')],
                          'Ein Parallelogramm ist punktsymmetrisch. Die Drehung um 180° um den Mittelpunkt führt das eine Dreieck in das andere über. Deshalb sind sie gleich groß.', 'Wie bekommst du das eine Dreieck auf das andere?'))
     # ---- Knobel
     aufg.append(('bonus', 3, 'knobel', Z('Ein Trapez hat a = 12 cm, c = 6 cm und h = 4 cm. Die Diagonale zerlegt es in zwei Dreiecke. Um wie viele Quadratzentimeter ist das größere Dreieck größer als das kleinere?', 12, '(12 - 6) * 4 // 2',
                                          'Das Dreieck mit a: 12 · 4 : 2 = 24. Das Dreieck mit c: 6 · 4 : 2 = 12. Unterschied: 12 cm².', 'Berechne beide Dreiecke und bilde die Differenz.', einheit='cm²',
                                          fb=[(36, '24 + 12', 'die beiden Dreiecke addiert'), (6, '12 - 6', 'nur die Seiten subtrahiert')])))
     aufg.append(('bonus', 3, 'knobel', Z('Ein Quadrat hat die Seitenlänge 8 cm. Man verbindet die Mitten der vier Seiten nacheinander. Wie viele Quadratzentimeter hat das Viereck, das dabei entsteht?', 32, '64 - 4 * (4 * 4 // 2)',
-                                         'Die vier Ecken sind rechtwinklige Dreiecke mit den Katheten 4 cm und 4 cm: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².',
+                                         'Die vier Ecken sind rechtwinklige Dreiecke, deren beiden kurze Seiten je 4 cm lang sind: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².',
                                          'Welche Dreiecke bleiben an den Ecken übrig?', einheit='cm²', fb=[(16, '4 * 4', 'nur ein Viertel-Quadrat gerechnet'), (48, '64 - 16', 'nur ein Dreieck-Paar abgezogen')])))
     # ---- Test, Korrektur, Sicherung
     aufg.append(('test', 2, None, Z('Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?', 96, '15 * 8 // 2 + 9 * 8 // 2',
                                     'Dreieck mit a: 15 · 8 : 2 = 60 cm². Dreieck mit c: 9 · 8 : 2 = 36 cm². Zusammen 96 cm².', None, einheit='cm²',
-                                    fb=[(120, '15 * 8', 'nur das Rechteck a · h gerechnet'), (60, '15 * 8 // 2', 'nur das Dreieck mit a gerechnet')])))
-    aufg.append(('korrektur', 2, None, A('Welche Hilfslinie verwandelt das Parallelogramm in ein Rechteck?', 'Die Höhe von einer oberen Ecke senkrecht zur Grundseite.',
-                                         [('Die Diagonale von einer Ecke zur gegenüberliegenden Ecke.', 'Zerlegung in zwei Dreiecke statt Rechteck'), ('Die Seite, die die Grundseite schräg schneidet.', 'Seite mit der Höhe verwechselt'),
-                                          ('Die Linie von einer Ecke zur Mitte der gegenüberliegenden Seite.', 'Zerlegung in ungleiche Teile')],
-                                         'Die Höhe schneidet ein Dreieck ab, das auf der anderen Seite wieder passt.', grafik=fig_par(False))))
+                                    fb=[(120, '15 * 8', 'nur a · h gerechnet, ohne zu halbieren'), (60, '15 * 8 // 2', 'nur das Dreieck mit a gerechnet')])))
+    aufg.append(('korrektur', 2, None, A('Aus dem Parallelogramm ABCD soll ein Rechteck mit derselben Grundseite AB werden. Welche Hilfslinie brauchst du?', 'Die Höhe von der Ecke D senkrecht auf die Grundseite AB.',
+                                         [('Die Diagonale von der Ecke A zur Ecke C.', 'Zerlegung in zwei Dreiecke statt Rechteck'), ('Die Verlängerung der Seite BC über C hinaus.', 'Seite mit der Höhe verwechselt'),
+                                          ('Die Strecke von der Ecke D zur Mitte der Seite BC.', 'Zerlegung in ungleiche Teile')],
+                                         'Die Höhe von D schneidet ein Dreieck ab, das auf der anderen Seite wieder passt.', grafik=fig_par(False, True))))
     aufg.append(('korrektur', 2, None, Z('Ein Parallelogramm wird zu einem Rechteck mit 7 cm Länge und 6 cm Breite verwandelt. Wie groß ist die Fläche des Parallelogramms?', 42, '7 * 6', 'Dieselbe Fläche wie das Rechteck: 7 · 6 = 42 cm².', None, einheit='cm²',
                                          fb=[(13, '7 + 6', 'die Seiten addiert')])))
     aufg.append(('korrektur', 2, None, Z('Ein Dreieck hat g = 12 cm und h = 5 cm. Mit einem gleichen, gedrehten Dreieck ergibt es ein Parallelogramm. Wie groß ist das Dreieck?', 30, '12 * 5 // 2', 'Parallelogramm 12 · 5 = 60 cm². Dreieck: die Hälfte, 30 cm².', None, einheit='cm²',
                                          fb=[(60, '12 * 5', 'die Fläche des Parallelogramms genannt')])))
     aufg.append(('sicherung', 2, None, Z('Zwei gleiche Trapeze ergeben ein Parallelogramm mit der Grundseite a + c = 13 cm und der Höhe 4 cm. Welche Fläche hat ein Trapez?', 26, '13 * 4 // 2',
                                          'Parallelogramm: 13 · 4 = 52 cm². Ein Trapez: 26 cm².', None, einheit='cm²', fb=[(52, '13 * 4', 'die Fläche des Parallelogramms genannt')])))
-    aufg.append(('sicherung', 2, None, A('Aus welcher Hilfslinie folgt für das Dreieck die Formel A = g · h : 2?', 'Ein zweites, gedrehtes Dreieck wird angelegt, es entsteht ein Parallelogramm.',
-                                         [('Die Höhe wird verdoppelt, es entsteht ein Rechteck mit g und 2h.', 'Verdoppeln statt Ergänzen'), ('Die Grundseite wird halbiert, es entsteht ein Rechteck.', 'Halbieren der Grundseite statt der Fläche'),
-                                          ('Eine Seite wird verlängert, es entsteht ein größeres Dreieck.', 'Verlängern statt Ergänzen')],
+    aufg.append(('sicherung', 2, None, A('Welche Überlegung führt beim Dreieck zur Formel A = g · h : 2?', 'Zwei gleiche Dreiecke ergeben ein Parallelogramm, ein Dreieck ist die Hälfte.',
+                                         [('Man verdoppelt die Höhe, dann entsteht ein Rechteck mit g und 2h.', 'Verdoppeln statt Ergänzen'), ('Man zeichnet die Höhe, dann entstehen zwei Rechtecke mit zusammen g · h.', 'Teildreiecke als Rechtecke gedeutet'),
+                                          ('Man verlängert eine Seite, dann entsteht ein größeres Dreieck mit doppelter Fläche.', 'Verlängern statt Ergänzen')],
                                          'Zwei gleiche Dreiecke ergeben ein Parallelogramm mit g · h. Ein Dreieck ist die Hälfte: g · h : 2.')))
     aufg.append(('sicherung', 2, None, L('Zwei gleiche Dreiecke mit g = 8 cm und h = 7 cm ergeben ein Parallelogramm. Berechne die Fläche des Parallelogramms und die Fläche eines Dreiecks.',
                                          'Parallelogramm: □ cm²; Dreieck: □ cm²', [56, 28], ['8 * 7', '8 * 7 // 2'], 'Parallelogramm 8 · 7 = 56 cm². Dreieck 28 cm².', None, 'Trage erst das Parallelogramm, dann das Dreieck ein.',
@@ -815,8 +826,9 @@ def karte_herleiten():
                                          [('Die Höhe zerlegt das Trapez in zwei Rechtecke mit derselben Grundseite.', 'Rechtecke statt Dreiecke'), ('Die Mittellinie zerlegt das Trapez in zwei Dreiecke mit verschiedener Höhe.', 'Mittellinie mit Diagonale verwechselt'),
                                           ('Die Diagonale zerlegt das Trapez in ein Dreieck und ein Rechteck.', 'Rechteck angenommen')],
                                          'Das Dreieck mit a hat die Fläche a · h : 2, das mit c hat c · h : 2. Beide haben dieselbe Höhe h, den Abstand der parallelen Seiten.', grafik=fig_trapez_diagonale())))
-    aufg.append(('sicherung', 2, None, Z('Ein Trapez hat a = 11 cm, c = 7 cm und h = 4 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?', 36, '11 * 4 // 2 + 7 * 4 // 2',
-                                         'Dreieck mit a: 22 cm². Dreieck mit c: 14 cm². Zusammen 36 cm².', None, einheit='cm²', fb=[(44, '11 * 4', 'nur das Rechteck a · h gerechnet'), (22, '11 * 4 // 2', 'nur das Dreieck mit a gerechnet')])))
+    aufg.append(('sicherung', 2, None, Z('Die Diagonale zerlegt ein Trapez in zwei Dreiecke mit derselben Höhe. Das Dreieck mit der Grundseite a = 11 cm hat die Fläche 22 cm². Welche Fläche hat das Dreieck mit der Grundseite c = 7 cm?', 14, '22 * 7 // 11',
+                                         'Aus 11 · h : 2 = 22 folgt h = 4 cm. Das Dreieck mit c: 7 · 4 : 2 = 14 cm².', None, einheit='cm²',
+                                         fb=[(22, '22', 'die Fläche des anderen Dreiecks genannt'), (29, '22 + 7', 'Fläche und Grundseite addiert')])))
     return karte, kann, aufg, 'Flächenformeln mit Hilfslinien begründen', 'trapez'
 
 

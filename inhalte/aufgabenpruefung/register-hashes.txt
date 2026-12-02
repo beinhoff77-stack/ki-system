@@ -17044,15 +17044,16 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 0cdd2613a070	groessen.proportional	t	0a5a4ba23dbe	erkennen	sicherung
 0d6a9af1e401	groessen.proportional	t	8ef5f50536ac	vervielfachen	korrektur
 0da7366e6c98	groessen.proportional	t	5af602cbed39	aenderung	uebung
+0e3656b64636	groessen.proportional	t	af531209b637	verhaeltnis	uebung
 0e5cd8db912f	groessen.proportional	r	400a3996a44d	vervielfachen	uebung
 0f2ebeb1b5b5	groessen.proportional	t	1a2baa5569f0	aenderung	uebung
 0f5703eeb3d9	groessen.proportional	t	7da7a6f75b7d	graph	sicherung
-0f5d31d01222	groessen.proportional	t	ea0c01876631	graph	uebung
 105f3f7905a5	groessen.proportional	t	bc85049736f9	geschickt	sicherung
 10a0304c6311	groessen.proportional	t	4dd20914c839	faktor	uebung
 11a9b9c1f049	groessen.proportional	r	05b70570b01a	aenderung	uebung
 1218879dcfc5	groessen.proportional	t	3523a44ab9b0	sach	uebung
 12296f777fb2	groessen.proportional	t	012d9186b354	verhaeltnis	uebung
+125fa1bbc7d6	groessen.proportional	t	e0cfb20ec8f3	faktor	uebung
 126797b3fc53	groessen.proportional	t	860b0d26d83c	aenderung	test
 12f1a3276eee	groessen.proportional	t	cfe9ede87da1	erkennen	uebung
 1370ec41ccc5	groessen.proportional	t	5eb19bc3500f	geschickt	uebung
@@ -17073,6 +17074,7 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 19583fe156e3	groessen.proportional	t	68cd85dfb511	graph	uebung
 1bb746b90884	groessen.proportional	t	dd21390cd0f9	verhaeltnis	uebung
 1c328a906d2e	groessen.proportional	t	651c1ecd96bd	graph	uebung
+1d0022cce663	groessen.proportional	t	acd97015ad30	faktor	sicherung
 1e20d4b18d7d	groessen.proportional	t	729771bb9fd1	vervielfachen	uebung
 1e58a46771f3	groessen.proportional	t	d6e3944e2d36	graph	uebung
 1e64d8a5ed20	groessen.proportional	t	487d425a4244	vervielfachen	uebung
@@ -17129,6 +17131,7 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 3e319fdb5ef3	groessen.proportional	t	44464549df4a	erkennen	bonus
 3e5ce49ffd32	groessen.proportional	r	21a40f67c133	geschickt	uebung
 3e97190c50b2	groessen.proportional	t	0c6fe55a2177	erkennen	uebung
+3ebb8699bc28	groessen.proportional	t	6288599af3d6	verhaeltnis	korrektur
 3f5ef64cc197	groessen.proportional	t	c118b45998db	faktor	uebung
 4125714c59b4	groessen.proportional	t	1b4a093a865d	faktor	korrektur
 4248d53a12b6	groessen.proportional	t	1b70b53bff41	einheit	uebung
@@ -17149,7 +17152,6 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 4a668f08ef19	groessen.proportional	t	013eb6cd862c	erkennen	uebung
 4a6701a42227	groessen.proportional	t	f5acba8a64a9	dreisatz	uebung
 4ae2eb3bcb1c	groessen.proportional	t	70c422d15d13	erkennen	korrektur
-4ae610221062	groessen.proportional	t	c870d400112d	faktor	uebung
 4bb596c559f9	groessen.proportional	t	817aba1fec85	geschickt	uebung
 4c8bcade4c1e	groessen.proportional	t	bf2c59db6810	faktor	sicherung
 4c9980b0883a	groessen.proportional	t	e4c7ae11c404	graph	uebung
@@ -17176,13 +17178,12 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 59b23d243e0c	groessen.proportional	t	ef2d7857f4cc	pruefen	uebung
 5b0ed212a9ab	groessen.proportional	r	0545a4d3e684	sach	uebung
 5b8000fe92d7	groessen.proportional	t	9ddc25049b70	aenderung	uebung
-5bde7a7f9fca	groessen.proportional	t	bfb634baef16	faktor	uebung
+5bb1853004fc	groessen.proportional	t	24dd96659988	graph	uebung
 5c2b0f06a282	groessen.proportional	t	c40f6dfad309	aenderung	bonus
 5d51338da53b	groessen.proportional	t	fa28006d391b	geschickt	uebung
 5e333288dd06	groessen.proportional	t	c0ab8b72ec69	graph	uebung
 5f03fc08b000	groessen.proportional	t	866bdcd53361	geschickt	korrektur
 5ff1e9aab403	groessen.proportional	t	5d2377c8bc17	vervielfachen	sicherung
-5ff6d231ebaa	groessen.proportional	t	f8f4b1d26fe8	graph	uebung
 624a6c9480c6	groessen.proportional	t	1fc08f337a3c	geschickt	bonus
 624e12eaec2e	groessen.proportional	t	ff258d6379f5	faktor	uebung
 62821ff8e162	groessen.proportional	t	dbebc07e3cd8	verhaeltnis	uebung
@@ -17194,12 +17195,12 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 65b34528fc62	groessen.proportional	t	f8163e257429	dreisatz	uebung
 6759680d8ff4	groessen.proportional	t	e5002814dbb4	verhaeltnis	sicherung
 6766117cabe8	groessen.proportional	t	1360501730f9	geschickt	uebung
-67dc482b40d3	groessen.proportional	t	b55e293a1988	verhaeltnis	uebung
 6904f164a890	groessen.proportional	t	1b8e6891a183	geschickt	korrektur
 6925f6debe0f	groessen.proportional	r	00fe97a9c1ce	vervielfachen	uebung
 69b2ccfdc9c2	groessen.proportional	t	662fede20ba1	geschickt	uebung
 69c7af6167e5	groessen.proportional	t	41e0abcbe183	erkennen	uebung
 6a0acb4d82be	groessen.proportional	r	3630eb819034	aenderung	uebung
+6aad5b8281a7	groessen.proportional	t	7119b19264e1	graph	sicherung
 6c505bce75de	groessen.proportional	t	56eed80801fd	faktor	uebung
 6cc38f5dd8f1	groessen.proportional	t	5ac89b131e7c	aenderung	sicherung
 6ccd615a8ef2	groessen.proportional	t	a2a12a7ba363	pruefen	uebung
@@ -17216,7 +17217,6 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 71de685bc6e4	groessen.proportional	t	bd1614a0c1e1	aenderung	sicherung
 721562c9c265	groessen.proportional	t	f109b3cb8afe	geschickt	korrektur
 72e2a08d5305	groessen.proportional	r	38b9d26d7fab	pruefen	uebung
-73a6a1e5e126	groessen.proportional	t	f011bf266c56	graph	uebung
 7419b7088e96	groessen.proportional	t	9c171cbb4668	geschickt	bonus
 74329bc9bb91	groessen.proportional	t	757abeb3da88	faktor	bonus
 74dae1418c16	groessen.proportional	t	f692d1d24146	aenderung	uebung
@@ -17226,6 +17226,7 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 75a026526683	groessen.proportional	t	48eb3711a65b	geschickt	uebung
 75e6e61b7c5c	groessen.proportional	t	9e280fe8384a	sach	uebung
 76110776dd6d	groessen.proportional	t	2b685cd7f2f9	dreisatz	sicherung
+7714a6e71b6c	groessen.proportional	t	d58b23b336b4	graph	uebung
 7778ee4b5f8e	groessen.proportional	t	144671e749bb	aenderung	sicherung
 77b67181a41d	groessen.proportional	t	092bbad56658	geschickt	uebung
 77d8c5818356	groessen.proportional	t	929562fe8a6b	einheit	uebung
@@ -17251,8 +17252,8 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 7f99ae9593d6	groessen.proportional	t	ddf422cf1226	aenderung	sicherung
 806258deabdb	groessen.proportional	t	c1dda794beea	aenderung	uebung
 80ac035504ed	groessen.proportional	t	f5306f58352f	graph	uebung
+81ad9f62ae60	groessen.proportional	t	cbcc604e2d4a	verhaeltnis	uebung
 820dc3722b70	groessen.proportional	t	00511ebf8786	dreisatz	uebung
-822377b4ae98	groessen.proportional	t	45cdbbb4a8b6	graph	sicherung
 82771625aa3b	groessen.proportional	t	f8362694b77e	dreisatz	uebung
 82b9cfe53bd3	groessen.proportional	t	221af6eda9ab	erkennen	korrektur
 82fe31bc0d8f	groessen.proportional	t	001ae4a2369b	einheit	korrektur
@@ -17277,30 +17278,24 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 8a68baa3543b	groessen.proportional	t	74d66128e9be	einheit	sicherung
 8b22fe3a5280	groessen.proportional	r	5802977fc756	dreisatz	uebung
 8b6a5b835bff	groessen.proportional	t	67b7262d589f	aenderung	uebung
-8b88244142af	groessen.proportional	t	1eafd885212a	faktor	sicherung
 8bbfcd58868b	groessen.proportional	t	ec4b2cbd89cc	dreisatz	uebung
-8c04a19434cc	groessen.proportional	t	672d0fca2be3	verhaeltnis	uebung
 8d597fc21f48	groessen.proportional	t	98f07e3048dc	verhaeltnis	sicherung
-8dc0e1d61660	groessen.proportional	t	f00242f17111	graph	sicherung
 8e8d0128907d	groessen.proportional	t	feb8ea948c1d	pruefen	uebung
 8f0880ca4a93	groessen.proportional	t	ccb89e0a37ab	dreisatz	test
-904eedf2bb75	groessen.proportional	t	c3ce58c7f0e9	faktor	uebung
 915231d668a8	groessen.proportional	r	e538b0866058	erkennen	uebung
 9167e4130f19	groessen.proportional	t	9056d921b751	aenderung	uebung
-92a43e902877	groessen.proportional	t	7486e72765b2	faktor	test
 935ee26e54df	groessen.proportional	t	250b411461ae	faktor	korrektur
 948ace3770f3	groessen.proportional	t	8ded83509a54	verhaeltnis	uebung
+957ed427f0b0	groessen.proportional	t	ca7897114d3f	faktor	uebung
 957f1277e17e	groessen.proportional	r	0fcc8be3014a	dreisatz	uebung
 95fea8952225	groessen.proportional	t	c7a9d94e565c	einheit	uebung
 9639e4851a67	groessen.proportional	t	775d54707f7f	pruefen	uebung
 9680d6f53251	groessen.proportional	t	769b49738f44	dreisatz	uebung
 96fd72408319	groessen.proportional	t	10aa3900b24d	graph	uebung
-973a9bfc6426	groessen.proportional	t	3da26695457d	graph	korrektur
 9755c821d3dc	groessen.proportional	r	ff01129f51e5	einheit	uebung
 985443af9d60	groessen.proportional	t	f9b90bda0c74	sach	sicherung
 9a0f52291169	groessen.proportional	t	ea53fbc2b1d5	erkennen	uebung
 9a3ea6fa8718	groessen.proportional	t	b59fd27c8e1d	faktor	uebung
-9aa2f491edb0	groessen.proportional	t	fdf2da151906	graph	sicherung
 9bb9fc4ce63b	groessen.proportional	r	38acade547cb	vervielfachen	uebung
 9c3ab6acfcca	groessen.proportional	r	fe25798b2b07	sach	uebung
 9d8d0e38dbbe	groessen.proportional	t	d75e6963b6a0	einheit	uebung
@@ -17321,7 +17316,6 @@ a57397743c43	groessen.proportional	r	c1cfaa820990	pruefen	uebung
 a64ab716fc68	groessen.proportional	t	1bcfe935a431	erkennen	uebung
 a6b63c5fd134	groessen.proportional	r	d0e087ba1e12	erkennen	uebung
 a7491d7e5400	groessen.proportional	t	4e6795ab8228	vervielfachen	uebung
-a784cfb48edc	groessen.proportional	t	ec89cfd312ea	faktor	uebung
 a828b4ff8417	groessen.proportional	t	010d03267b59	erkennen	sicherung
 a89a7bd5bf2e	groessen.proportional	t	ea8be0de7bbc	vervielfachen	uebung
 a968da76cba7	groessen.proportional	r	417aff5a5ca8	vervielfachen	uebung
@@ -17330,8 +17324,8 @@ aa622c610578	groessen.proportional	t	4ca42e3414af	geschickt	uebung
 ab7252f2fa38	groessen.proportional	r	0009a3acb87d	einheit	uebung
 ab7cce35c571	groessen.proportional	t	41687841bd41	dreisatz	bonus
 ac41f839ab85	groessen.proportional	t	0532184533ca	sach	uebung
-ac4893e6dfb6	groessen.proportional	t	463e863a906c	graph	uebung
 ad305e53331c	groessen.proportional	r	0cf61ae20bd3	pruefen	uebung
+ae4e7f442568	groessen.proportional	t	0467d0ee31c7	graph	sicherung
 ae64b81ad262	groessen.proportional	t	fcf930df3242	verhaeltnis	uebung
 aec83cecb561	groessen.proportional	t	8f0f345916fc	pruefen	uebung
 aed776d9aa2c	groessen.proportional	r	2783518ae299	einheit	uebung
@@ -17339,12 +17333,11 @@ af3f86e24dfc	groessen.proportional	t	5f189195a6cf	aenderung	uebung
 afd9f42ade36	groessen.proportional	r	b1509307ec0d	sach	uebung
 b0c38edb5343	groessen.proportional	t	162b527bc5b6	dreisatz	uebung
 b0e2b4a780ba	groessen.proportional	t	b6233e3bc77d	einheit	uebung
+b126c2f3c96d	groessen.proportional	t	ca9103df8d37	graph	uebung
 b14390281a04	groessen.proportional	t	74ed028eef78	vervielfachen	uebung
 b14c927268f5	groessen.proportional	t	d4123e0b68ae	sach	uebung
 b19d16a420c8	groessen.proportional	t	d9a173023463	erkennen	uebung
-b2b0270358cb	groessen.proportional	t	874bbd126d82	faktor	uebung
 b2c081ffe4f9	groessen.proportional	t	cbdceeb6f087	geschickt	uebung
-b308a33b9ace	groessen.proportional	t	3a7ac4fb14f5	faktor	sicherung
 b3b78ec0642a	groessen.proportional	t	075dd8eef0b1	dreisatz	uebung
 b428a033c90a	groessen.proportional	t	eb2870daf7a7	sach	uebung
 b43026af3b8f	groessen.proportional	t	0bd4cc94b3a7	faktor	bonus
@@ -17358,6 +17351,7 @@ b73cb780c859	groessen.proportional	t	929e5b2ad87a	einheit	sicherung
 b74ba41b8274	groessen.proportional	t	6f8f0f8743c8	verhaeltnis	test
 b74e441f54cb	groessen.proportional	t	bb7b5449b3db	pruefen	korrektur
 b7593a93e204	groessen.proportional	r	45c355a359eb	einheit	uebung
+b7eb2a28c91a	groessen.proportional	t	be93c497b925	graph	korrektur
 b8321e27d65c	groessen.proportional	t	52fcf377cd31	geschickt	uebung
 b84b47426771	groessen.proportional	t	c2a288b63247	geschickt	uebung
 b8e1d58625ab	groessen.proportional	t	d1c8058354df	erkennen	sicherung
@@ -17387,7 +17381,6 @@ c8709c263471	groessen.proportional	r	5b405a1ea440	geschickt	uebung
 c87b2ceb4c2f	groessen.proportional	t	c6b8d8ce2a51	verhaeltnis	uebung
 c91c08938bcb	groessen.proportional	t	d05efc352e2e	vervielfachen	uebung
 c9dcace6c730	groessen.proportional	t	b4e421293fd8	geschickt	uebung
-c9e6ca23567b	groessen.proportional	t	59fb20d8d0ee	verhaeltnis	korrektur
 ca5c59cb3c01	groessen.proportional	r	53eab6496a1e	aenderung	uebung
 cab94a2d45ed	groessen.proportional	t	0607a68fa7ec	faktor	korrektur
 cafbcf84f8ae	groessen.proportional	t	1fe1009a5bec	vervielfachen	uebung
@@ -17398,6 +17391,7 @@ cc4022c39dbe	groessen.proportional	t	36271b15be02	sach	uebung
 cc404ed84b94	groessen.proportional	t	10686e1e4e2f	faktor	sicherung
 ccd438a62556	groessen.proportional	t	b279c5b40268	geschickt	sicherung
 ccfa8a3b1ff4	groessen.proportional	t	52dc26ebbd87	geschickt	uebung
+cd5688e1bba9	groessen.proportional	t	04dfb99aa030	faktor	test
 ce6206b96587	groessen.proportional	t	a2ec3367daea	erkennen	uebung
 cec717822765	groessen.proportional	t	65dd12e7aa0b	pruefen	uebung
 cef892bce0ca	groessen.proportional	t	626d69ad5a32	einheit	bonus
@@ -17407,12 +17401,14 @@ cf7374b837d2	groessen.proportional	t	84b72594eebc	erkennen	uebung
 cf801547ca45	groessen.proportional	t	035875d10c83	aenderung	uebung
 cfb2b9c65160	groessen.proportional	t	e7ffece2dce8	graph	korrektur
 d1398f21d1e9	groessen.proportional	t	aaab773959de	dreisatz	uebung
+d17bac1f9de6	groessen.proportional	t	8a5cca1c04b4	graph	uebung
 d1fc74c51b49	groessen.proportional	t	8345c316e872	erkennen	sicherung
 d2074b84871c	groessen.proportional	t	c8ef7a1fe371	pruefen	uebung
 d38fbfb5d473	groessen.proportional	t	3d1788f21c58	dreisatz	uebung
 d55e6a0d00af	groessen.proportional	t	d486813e5f5c	pruefen	korrektur
 d74978e744e4	groessen.proportional	t	88084c99d4ea	verhaeltnis	uebung
 d7576f6ac669	groessen.proportional	t	8fc2feb4f7ee	pruefen	sicherung
+d857b6f822c6	groessen.proportional	t	464e9aeb4b90	faktor	sicherung
 d8de269e8dd2	groessen.proportional	t	171a4cc3beee	vervielfachen	sicherung
 d96139b7e8dd	groessen.proportional	r	2dfc07452a13	vervielfachen	uebung
 d969b45c83b2	groessen.proportional	t	2a8bd33b27ba	sach	uebung
@@ -17434,6 +17430,7 @@ e47f1b043ad7	groessen.proportional	t	953678a1b76d	einheit	uebung
 e4d1c79aa345	groessen.proportional	t	f090866df169	dreisatz	sicherung
 e57b46b620ac	groessen.proportional	t	4f2e59a7fbd6	erkennen	uebung
 e5f8d478d44f	groessen.proportional	t	30dcff23375e	sach	uebung
+e7f81ac73d08	groessen.proportional	t	26c4be9ba195	faktor	uebung
 e847964a6edc	groessen.proportional	t	4e0cbe14b057	aenderung	uebung
 e8539eeed636	groessen.proportional	t	41c7be50c980	sach	bonus
 e8930d0ee16c	groessen.proportional	t	25d73a878132	vervielfachen	korrektur
@@ -17442,6 +17439,7 @@ e975260ccaaf	groessen.proportional	t	e181ad4e9cfb	sach	sicherung
 e9b36b4fa367	groessen.proportional	t	48fb6882ee7b	sach	uebung
 ea2c2c64fe3d	groessen.proportional	t	36e508c5fa24	erkennen	uebung
 ea4082c630c1	groessen.proportional	t	243f7473f515	sach	uebung
+ead915f2dd11	groessen.proportional	t	fcf81c07b5cd	faktor	uebung
 ebd6941a98ee	groessen.proportional	t	ef40865ea558	aenderung	uebung
 ebdc31417547	groessen.proportional	t	2014551b1536	vervielfachen	uebung
 ebde50b64211	groessen.proportional	t	1bbc1dbb27c9	graph	uebung
@@ -17475,7 +17473,9 @@ fcc9cfaa7ec0	groessen.proportional	t	d2e2184fe2c0	pruefen	uebung
 fd420d8f0a82	groessen.proportional	t	c15fcbec10fe	erkennen	test
 fd9411be0d5a	groessen.proportional	t	935ffc28ed0d	faktor	uebung
 fda437353d88	groessen.proportional	t	a6f4fc08738d	graph	korrektur
+fda677eb2104	groessen.proportional	t	5c6cb37fee9d	faktor	uebung
 fde7b2667ca5	groessen.proportional	t	c8c05a30ee85	dreisatz	uebung
+fe9027fb13ed	groessen.proportional	t	623919a5c519	graph	sicherung
 ff7d98b64d34	groessen.proportional	t	be5d00111efa	geschickt	uebung
 0131c671abfb	groessen.verhaeltnisse	t	5e5525772e62	aufteilen	sicherung
 01368c535502	groessen.verhaeltnisse	t	e0f0a0e637e2	proportion	uebung
@@ -18254,10 +18254,10 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 000f23b13c93	messen.flaechen_vielecke	t	ed02267969c2	trapez	uebung
 00697fb52f89	messen.flaechen_vielecke	t	e654bfdc070f	herleiten	uebung
 01fd8e3a8c19	messen.flaechen_vielecke	t	a4728d96bb5c	herleiten	uebung
+0226c1d0536a	messen.flaechen_vielecke	t	588cc61e1f1c	herleiten	sicherung
 02b4aeb48824	messen.flaechen_vielecke	t	b08fce0ee1a8	drachen_raute	korrektur
 0342b71029ec	messen.flaechen_vielecke	t	788e5009c98b	dreieck	uebung
 040030ad284b	messen.flaechen_vielecke	t	8bee17b38ead	verstehen	korrektur
-0502c4c39704	messen.flaechen_vielecke	t	34e806a1e8d3	herleiten	korrektur
 054dc9dcf701	messen.flaechen_vielecke	b	cbaeb2b4b7c6	verstehen	uebung
 07b5b0d9b070	messen.flaechen_vielecke	r	e5e1b601833a	dreieck	uebung
 084eb6ddce17	messen.flaechen_vielecke	t	f60aead1dde5	verstehen	sicherung
@@ -18279,6 +18279,7 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 0f2d4236f73c	messen.flaechen_vielecke	r	df9e3b636fa0	dreieck	uebung
 0fe4bb2296d4	messen.flaechen_vielecke	t	d2a9420e546f	drachen_raute	sicherung
 0ff70b90721f	messen.flaechen_vielecke	t	43ab967b23b3	oberflaeche	uebung
+10372b666206	messen.flaechen_vielecke	t	a4111150832e	herleiten	bonus
 10d5f7b2df06	messen.flaechen_vielecke	t	2d33f343bc34	zusammengesetzt	uebung
 116c664c4dc7	messen.flaechen_vielecke	t	f121e8250fe0	rueckwaerts	sicherung
 11c4a54c5d31	messen.flaechen_vielecke	r	44dd47b7837c	oberflaeche	uebung
@@ -18305,6 +18306,7 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 23c3f4625949	messen.flaechen_vielecke	t	6832cd62e236	oberflaeche	korrektur
 25b3fcf915f6	messen.flaechen_vielecke	t	4db59e603f9e	verstehen	uebung
 26d02a571b94	messen.flaechen_vielecke	t	6f50bc0d13bd	trapez	bonus
+27e4c8318c28	messen.flaechen_vielecke	t	1de009ea109c	herleiten	sicherung
 2998607add95	messen.flaechen_vielecke	v	748c5e433335	dreieck	test
 2bd840e9ba91	messen.flaechen_vielecke	r	10315a210326	verstehen	uebung
 2bdc917bf62f	messen.flaechen_vielecke	t	d1779758119a	trapez	sicherung
@@ -18315,8 +18317,6 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 2f52e56c380a	messen.flaechen_vielecke	t	f3e058b0696a	dreieck	bonus
 2fd3286a9881	messen.flaechen_vielecke	r	e9a3e6b734a3	oberflaeche	uebung
 3006e6415ee2	messen.flaechen_vielecke	v	14846a53a0a4	dreieck	sicherung
-30a896a77320	messen.flaechen_vielecke	t	4b98037c9655	herleiten	uebung
-322b713a24d7	messen.flaechen_vielecke	t	062bf3344e2e	herleiten	sicherung
 352509429e41	messen.flaechen_vielecke	t	7b5eccd90a57	parallelogramm	uebung
 3595b50ebea9	messen.flaechen_vielecke	t	2f6168842439	zusammengesetzt	uebung
 37ba1b8d9ccf	messen.flaechen_vielecke	r	ef27eebbefe9	rueckwaerts	uebung
@@ -18344,9 +18344,7 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 44230d3de1e1	messen.flaechen_vielecke	v	987c4974fa58	rueckwaerts	korrektur
 45cdb573de88	messen.flaechen_vielecke	t	be4757b38e30	parallelogramm	uebung
 4611889a100d	messen.flaechen_vielecke	t	4f331fc18df4	verstehen	uebung
-4679377190c9	messen.flaechen_vielecke	t	0b066be8e063	herleiten	uebung
 46e8a45e4e33	messen.flaechen_vielecke	r	f19acbe74e55	oberflaeche	uebung
-47f9cf2a31f2	messen.flaechen_vielecke	t	0dd6a4139ad8	herleiten	uebung
 4816cd49c3fa	messen.flaechen_vielecke	t	084a1c94c153	rueckwaerts	bonus
 49984fc332b9	messen.flaechen_vielecke	t	74813471748e	zusammengesetzt	uebung
 4a8b30030196	messen.flaechen_vielecke	v	ab52ae7ac9d3	dreieck	korrektur
@@ -18372,7 +18370,9 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 5b7d2da7e588	messen.flaechen_vielecke	r	7e2bd9066a4f	trapez	uebung
 5c2cf3675e4f	messen.flaechen_vielecke	t	f3ce3ee04d5b	oberflaeche	uebung
 5d300762d9d2	messen.flaechen_vielecke	r	ba84878ebd84	oberflaeche	uebung
+5ddd5ea1833b	messen.flaechen_vielecke	t	4b98037c9655	herleiten	uebung
 5e24d768bed8	messen.flaechen_vielecke	t	977c83a84e93	zusammengesetzt	uebung
+5ea807995eaa	messen.flaechen_vielecke	t	df5c0a2e51d6	herleiten	uebung
 5f6f2a35f395	messen.flaechen_vielecke	v	f157e9013b2d	verstehen	sicherung
 5fdc2f5e39ea	messen.flaechen_vielecke	t	fc318ecaf20d	oberflaeche	sicherung
 6169c9c518c6	messen.flaechen_vielecke	t	aa91795a7f2e	dreieck	uebung
@@ -18407,6 +18407,7 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 769c5f48ea58	messen.flaechen_vielecke	t	465e582d7291	dreieck	uebung
 770bc9656cc4	messen.flaechen_vielecke	r	a4fe1c5e2117	trapez	uebung
 77e969c5d285	messen.flaechen_vielecke	t	91f908cc6d51	drachen_raute	korrektur
+77ee2e3810d2	messen.flaechen_vielecke	t	3eee54de01e4	herleiten	uebung
 77fd21c42ce1	messen.flaechen_vielecke	t	d0b0544dd82c	trapez	korrektur
 78e30696b969	messen.flaechen_vielecke	v	293f7fb1de1d	dreieck	sicherung
 790380601657	messen.flaechen_vielecke	t	6b4b6181b03b	herleiten	uebung
@@ -18457,7 +18458,6 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 97a0cc524e12	messen.flaechen_vielecke	t	45b05b1fac62	herleiten	uebung
 98326faf6eef	messen.flaechen_vielecke	t	def8f9137eca	verstehen	korrektur
 988fd192cd86	messen.flaechen_vielecke	t	d4ef75e30d38	oberflaeche	uebung
-99a38dcc59ab	messen.flaechen_vielecke	t	a4111150832e	herleiten	bonus
 9a4cbbc9945d	messen.flaechen_vielecke	t	b68604f90864	oberflaeche	uebung
 9a7b676a4672	messen.flaechen_vielecke	t	422aa37d5352	zusammengesetzt	uebung
 9a895ee8f9f9	messen.flaechen_vielecke	t	283492bedae5	dreieck	uebung
@@ -18480,6 +18480,7 @@ a4ad3fc77b4a	messen.flaechen_vielecke	t	c57e1fd523c9	oberflaeche	sicherung
 a54c89f19cbd	messen.flaechen_vielecke	v	efed76d1d4da	rueckwaerts	sicherung
 a7489c4ff56a	messen.flaechen_vielecke	r	ef296f85d226	trapez	uebung
 a84df2013b24	messen.flaechen_vielecke	t	ac34d4e36bed	oberflaeche	uebung
+a88ff2643b6d	messen.flaechen_vielecke	t	afe6ed68a0c4	herleiten	korrektur
 a8c68539716f	messen.flaechen_vielecke	r	28a7888ca17d	trapez	uebung
 aaf7818535b3	messen.flaechen_vielecke	t	f185318ce1d9	oberflaeche	uebung
 ab4d4ae2acdd	messen.flaechen_vielecke	r	47cbfafdcbe4	zusammengesetzt	uebung
@@ -18502,6 +18503,7 @@ b4e132c7200e	messen.flaechen_vielecke	v	ab56f4cbb4d5	verstehen	test
 b614985d2918	messen.flaechen_vielecke	t	32d993def837	verstehen	sicherung
 b6a2be7f52ea	messen.flaechen_vielecke	t	d83fc6be285a	zusammengesetzt	uebung
 b9755f9dd2cb	messen.flaechen_vielecke	v	4176907ad634	zusammengesetzt	korrektur
+b9be8c06dc74	messen.flaechen_vielecke	t	bb1eaf59909d	herleiten	uebung
 b9dee68d2062	messen.flaechen_vielecke	t	7f2950090c8e	trapez	uebung
 bb6e47b61906	messen.flaechen_vielecke	t	91f238cc43b6	verstehen	uebung
 bc39641a556e	messen.flaechen_vielecke	t	35b71341454c	trapez	uebung
@@ -18566,7 +18568,6 @@ e8ca26bfacfc	messen.flaechen_vielecke	t	4be10da2631f	herleiten	test
 e8d6da3c705c	messen.flaechen_vielecke	t	f6543562db6f	trapez	uebung
 ea6f5dbb3b5a	messen.flaechen_vielecke	t	97a487fa8d95	herleiten	bonus
 eb05264ce173	messen.flaechen_vielecke	t	f306ddde04df	dreieck	korrektur
-eb28deb0f540	messen.flaechen_vielecke	t	df5c0a2e51d6	herleiten	uebung
 eb94001cc477	messen.flaechen_vielecke	t	b482dbefe882	parallelogramm	bonus
 ebe0f3821301	messen.flaechen_vielecke	t	18b3769bfccd	zusammengesetzt	uebung
 ebe2db455513	messen.flaechen_vielecke	r	59f8288a8643	dreieck	uebung
@@ -18594,7 +18595,6 @@ fa7872efb811	messen.flaechen_vielecke	t	40a9c3a43177	verstehen	bonus
 fb57582bb886	messen.flaechen_vielecke	r	ebd18de28b39	rueckwaerts	uebung
 fbe2799d90b9	messen.flaechen_vielecke	t	741d50da3a9a	rueckwaerts	uebung
 fdca19610535	messen.flaechen_vielecke	t	432aad338537	drachen_raute	sicherung
-fef92582afd8	messen.flaechen_vielecke	t	a1642493fcbf	herleiten	sicherung
 0085ab808a28	messen.koerper_berechnung	t	ed86d8956126	oberflaeche	uebung
 025c60aaeecb	messen.koerper_berechnung	t	6c292d89d601	quader	uebung
 0567a858b253	messen.koerper_berechnung	t	724dd1f47968	quader	uebung
@@ -28731,7 +28731,6 @@ ff5f749751f9	zahlen.rationale_exponenten	t	09f07cd89fb1	nte_wurzel	uebung
 5e368052bda8	zahlen.rechengesetze	t	0ae5c3e8d33b	mal_ganz	sicherung
 5f90189e9b39	zahlen.rechengesetze	t	0e6dfd338310	vorteil	uebung
 6085ee6bd8a1	zahlen.rechengesetze	t	09f053d20168	ueberschlag	uebung
-60c22fc36b5e	zahlen.rechengesetze	t	89900a1e26d9	zahlenfolge	uebung
 61230c3f8cc7	zahlen.rechengesetze	v	53af785ceee2	verteilen	test
 62b849d6b239	zahlen.rechengesetze	t	a0da40af0410	termaufbau	uebung
 633c5baa3008	zahlen.rechengesetze	t	ada50c6bf5f7	kopfrechnen	korrektur
@@ -28802,6 +28801,7 @@ ff5f749751f9	zahlen.rationale_exponenten	t	09f07cd89fb1	nte_wurzel	uebung
 7eef4085a532	zahlen.rechengesetze	t	ca3e2727d62a	termaufbau	uebung
 7f1f62897dab	zahlen.rechengesetze	t	9716ccade3ea	vorteil	uebung
 7f437baa5fc7	zahlen.rechengesetze	t	e4e1fde3a8d8	kopfrechnen	uebung
+7f4f7ab3a9dd	zahlen.rechengesetze	t	872eb644548a	zahlenfolge	uebung
 7f64fa9e4ef3	zahlen.rechengesetze	r	010113ec2c69	vorteil	uebung
 7faced0517e1	zahlen.rechengesetze	t	dd7fc5ef4290	ueberschlag	uebung
 7fbb43137597	zahlen.rechengesetze	t	9fc93d9625ab	verteilen	uebung
@@ -28952,6 +28952,7 @@ ab883323ddbc	zahlen.rechengesetze	r	94d85a13b761	differenz_summe	uebung
 ab96c46ea570	zahlen.rechengesetze	t	2e5683d7c9e4	schriftlich_geteilt	uebung
 ab9aafa88369	zahlen.rechengesetze	t	ebce24e97d61	schriftlich	bonus
 abd20c66f043	zahlen.rechengesetze	t	39cf898bbc1b	verteilen	test
+abe084e9d41c	zahlen.rechengesetze	t	3e6c6369b6d3	zahlenfolge	uebung
 abe4775f38bf	zahlen.rechengesetze	t	a203ccc58d2d	ueberschlag	uebung
 ac63245735a2	zahlen.rechengesetze	t	040499f8005c	verteilen	sicherung
 ad4157438008	zahlen.rechengesetze	t	1a2a19540af7	schriftlich	uebung
@@ -29091,7 +29092,6 @@ db721f3dfb12	zahlen.rechengesetze	t	6f567d949485	vorteil	test
 dba138fe9b0f	zahlen.rechengesetze	t	54fcc00489e5	zahlenfolge	sicherung
 dc6c37c09e4d	zahlen.rechengesetze	t	cb5d145210c0	schriftlich	uebung
 dc71819a9bac	zahlen.rechengesetze	t	c64a82739952	schriftlich	uebung
-dc9ddf33d427	zahlen.rechengesetze	t	11ee502e276e	zahlenfolge	uebung
 dd2c8cb60972	zahlen.rechengesetze	v	569048830115	umkehraufgabe_mal	sicherung
 ddb93bba3694	zahlen.rechengesetze	t	423d225c46f5	geteilt_ganz	uebung
 de06d4fccbd1	zahlen.rechengesetze	t	42c8a710ce48	klammern	uebung

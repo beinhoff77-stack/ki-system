@@ -11731,19 +11731,19 @@
    "g": "begruenden",
    "y": "auswahl",
    "f": {
-    "text": "Zwei Folgen beginnen beide mit 3, 6, …. Kann das dritte Glied bei den beiden Folgen verschieden sein?"
+    "text": "Zwei Folgen beginnen beide mit 3, 6, …. Welche Aussage über ihr drittes Glied stimmt?"
    },
    "a": [
-    "Das kann sein: Bei „immer plus 3“ kommt 9, bei „immer mal 2“ kommt 12.",
-    "Das ist unmöglich: Zwei Glieder legen die Regel fest, also kommt immer 9.",
-    "Das ist unmöglich: Gleicher Anfang heißt gleiche Regel, also ist auch das nächste Glied gleich.",
-    "Das ist unmöglich: Das dritte Glied ist immer das Doppelte des zweiten."
+    "Das dritte Glied kann verschieden sein, zum Beispiel 9 oder 12.",
+    "Das dritte Glied ist immer 9, denn zwei Glieder legen die Regel fest.",
+    "Das dritte Glied ist immer gleich, denn der Anfang ist gleich.",
+    "Das dritte Glied ist immer das Doppelte des zweiten, also 12."
    ],
    "o": {
     "index": 0
    },
    "w": "Mit „immer plus 3“ ist es 6 + 3 = 9, mit „immer mal 2“ ist es 6 · 2 = 12. Zwei Glieder passen zu mehreren Regeln.",
-   "h": "Suche zu 3, 6 zwei verschiedene Regeln."
+   "h": "Was bestimmt, wie eine Folge nach 3, 6 weitergeht?"
   },
   {
    "l": "zahlenfolge",
@@ -11832,15 +11832,15 @@
     "text": "Die Folge 7, 14, 21, 28, … geht immer weiter. Welche der Zahlen steht in dieser Folge?"
    },
    "a": [
-    "100",
-    "111",
-    "105",
-    "120"
+    "96",
+    "99",
+    "98",
+    "101"
    ],
    "o": {
     "index": 2
    },
-   "w": "Die Folge besteht aus den Vielfachen von 7: 105 = 7 · 15. Dagegen lassen 100, 111 und 120 bei der Division durch 7 einen Rest.",
+   "w": "Die Folge besteht aus den Vielfachen von 7: 98 = 7 · 14. Dagegen lassen 96, 99 und 101 bei der Division durch 7 einen Rest.",
    "h": "Welche Zahlen kommen in der 7er-Reihe vor? Teile durch 7."
   },
   {

@@ -114,7 +114,7 @@
    "stufe": 2,
    "typ": "umkehr",
    "antwortform": "zahl",
-   "frage": "Der Graph zeigt, wie viel Wasser in einem Tank ist. Nach wie vielen Minuten sind 25 cm erreicht?",
+   "frage": "Der Graph zeigt, wie hoch das Wasser in einem Tank steht. Nach wie vielen Minuten sind 25 cm erreicht?",
    "fehlbilder": [
     {
      "antwort": 25,
@@ -168,18 +168,18 @@
    "stufe": 2,
    "typ": "mehrschritt",
    "antwortform": "zahl",
-   "frage": "Um wie viele Zentimeter steigt das Wasser von Minute 6 bis Minute 8?",
+   "frage": "Der Graph zeigt den Weg einer Radfahrerin. Wie viele Kilometer fährt sie von Stunde 4 bis Stunde 6?",
    "fehlbilder": [
     {
-     "antwort": 40,
-     "c": "40",
-     "beschreibung": "nur die Höhe bei Minute 8 genannt",
+     "antwort": 20,
+     "c": "20",
+     "beschreibung": "nur den Weg bei Stunde 6 genannt",
      "fehlbild": null
     },
     {
      "antwort": 2,
-     "c": "8 - 6",
-     "beschreibung": "die Zeitspanne statt der Höhenänderung genannt",
+     "c": "6 - 4",
+     "beschreibung": "die Zeitspanne statt des Wegs genannt",
      "fehlbild": null
     }
    ]
@@ -216,7 +216,7 @@
    "stufe": 2,
    "typ": "darstellung",
    "antwortform": "auswahl",
-   "frage": "Wasser fließt gleichmäßig in ein Gefäß. Der Graph zeigt die Füllhöhe. Welche Form hat das Gefäß?",
+   "frage": "Wasser fließt gleichmäßig in ein Gefäß. Der Graph zeigt die Füllhöhe. Wo das Wasser schneller steigt, ist das Gefäß schmaler. Welche Form hat das Gefäß?",
    "fehlbilder": [
     {
      "index": 1,
@@ -274,20 +274,20 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Ein flacher Graph heißt: Die Höhe wächst dort am schnellsten.",
+     "antwort": "Zwischen Minute 4 und 6 steigt das Wasser am schnellsten, weil der Graph so flach ist.",
      "beschreibung": "flach mit schnell verwechselt",
      "fehlbild": null
     },
     {
      "index": 1,
-     "antwort": "Ein waagrechter Graph heißt: Das Wasser sinkt dort gleichmäßig.",
+     "antwort": "Zwischen Minute 4 und 6 läuft Wasser ab, deshalb sinkt die Höhe in dieser Zeit.",
      "beschreibung": "waagrecht als fallend gedeutet",
      "fehlbild": null
     },
     {
      "index": 2,
-     "antwort": "Ein waagrechter Graph heißt: Die Wanne ist an dieser Stelle schon voll.",
-     "beschreibung": "Pause mit voller Wanne verwechselt",
+     "antwort": "Zwischen Minute 4 und 6 steigt das Wasser nur langsam, weil der Graph flach verläuft.",
+     "beschreibung": "waagrecht als langsames Steigen gedeutet",
      "fehlbild": null
     }
    ]
@@ -309,9 +309,9 @@
      "fehlbild": null
     },
     {
-     "antwort": 20,
-     "c": "12 + 8",
-     "beschreibung": "zur Höhe 12 cm die Zeit 8 min addiert",
+     "antwort": 22,
+     "c": "12 + 10",
+     "beschreibung": "zur Höhe 12 cm die Zeit 10 min addiert",
      "fehlbild": null
     }
    ]
@@ -387,9 +387,9 @@
      "fehlbild": null
     },
     {
-     "antwort": 7,
-     "c": "75 // 10",
-     "beschreibung": "die Höhe pro Minute als a genommen (Rest abgeschnitten)",
+     "antwort": 7.5,
+     "c": "75 / 10",
+     "beschreibung": "die Höhe pro Minute als a genommen",
      "fehlbild": null
     }
    ]
@@ -602,12 +602,18 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "zahl",
-   "frage": "Der Graph zeigt die Füllhöhe einer Wanne. Wie hoch steht das Wasser nach 3 Minuten?",
+   "frage": "Der Graph zeigt den Inhalt eines Heizöltanks. Wie viele Liter sind nach 4 Stunden noch im Tank?",
    "fehlbilder": [
     {
-     "antwort": 20,
-     "c": "20",
-     "beschreibung": "die Höhe des waagrechten Stücks genannt",
+     "antwort": 4,
+     "c": "4",
+     "beschreibung": "die Zeit als Inhalt genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 40,
+     "c": "40",
+     "beschreibung": "den Anfangsinhalt genannt",
      "fehlbild": null
     }
    ]
@@ -620,18 +626,18 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "zahl",
-   "frage": "Der Graph zeigt die Füllhöhe einer Wanne. Wie hoch steht das Wasser nach 4 Minuten?",
+   "frage": "Der Graph zeigt den Weg einer Radfahrerin. Wie viele Kilometer hat sie nach 3 Stunden zurückgelegt?",
    "fehlbilder": [
     {
-     "antwort": 20,
-     "c": "20",
-     "beschreibung": "weiter steigend angenommen",
+     "antwort": 15,
+     "c": "5 * 3",
+     "beschreibung": "gleichmäßige Fahrt angenommen, die Pause übersehen",
      "fehlbild": null
     },
     {
-     "antwort": 4,
-     "c": "4",
-     "beschreibung": "die Zeit als Höhe genannt",
+     "antwort": 3,
+     "c": "3",
+     "beschreibung": "die Zeit als Weg genannt",
      "fehlbild": null
     }
    ]
@@ -686,23 +692,23 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "auswahl",
-   "frage": "Der Graph geht durch (1 | 4), (2 | 8) und (3 | 12). Welche Tabelle gehört dazu?",
+   "frage": "Die Tabelle gehört zu einem Graphen. Durch welche Punkte (Zeit | Höhe) geht der Graph?",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Zeit in min: 4, 8, 12 · Höhe in cm: 1, 2, 3",
+     "antwort": "(4 | 1), (8 | 2), (12 | 3)",
      "beschreibung": "x- und y-Werte vertauscht",
      "fehlbild": null
     },
     {
      "index": 1,
-     "antwort": "Zeit in min: 1, 2, 3 · Höhe in cm: 3, 6, 9",
+     "antwort": "(1 | 3), (2 | 6), (3 | 9)",
      "beschreibung": "die Höhen falsch übertragen",
      "fehlbild": null
     },
     {
-     "index": 2,
-     "antwort": "Zeit in min: 1, 2, 3 · Höhe in cm: 5, 10, 15",
+     "index": 3,
+     "antwort": "(1 | 5), (2 | 10), (3 | 15)",
      "beschreibung": "die Höhen falsch übertragen",
      "fehlbild": null
     }
@@ -749,7 +755,7 @@
      "fehlbild": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Die Höhe sinkt in dieser Zeit gleichmäßig.",
      "beschreibung": "waagrecht als fallend gedeutet",
      "fehlbild": null
@@ -852,19 +858,19 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Ja, denn er ist eine gerade Linie.",
+     "antwort": "Ja, denn die Punkte (0 | 4) und (5 | 14) liegen auf einer geraden Linie.",
      "beschreibung": "jede Gerade für proportional gehalten",
      "fehlbild": null
     },
     {
      "index": 1,
-     "antwort": "Ja, denn der Preis steigt mit der Zahl der Kilometer.",
+     "antwort": "Ja, denn der Preis steigt mit jedem weiteren Kilometer.",
      "beschreibung": "Anstieg mit Proportionalität verwechselt",
      "fehlbild": null
     },
     {
      "index": 3,
-     "antwort": "Nein, denn er ist zu flach.",
+     "antwort": "Nein, denn der Graph steigt zu langsam an.",
      "beschreibung": "Steilheit als Kriterium genommen",
      "fehlbild": null
     }
@@ -1046,7 +1052,7 @@
     },
     {
      "index": 3,
-     "antwort": "Der Faktor ist überall 2, also ist die Zuordnung proportional.",
+     "antwort": "Der Faktor ist überall 2,5, also ist die Zuordnung proportional.",
      "beschreibung": "nur die erste Spalte gerechnet",
      "fehlbild": null
     }
@@ -1060,17 +1066,17 @@
    "stufe": 3,
    "typ": "rueckwaerts",
    "antwortform": "zahl",
-   "frage": "Bei einer proportionalen Zuordnung kosten 14 kg genau 63 €. Wie viele Kilogramm bekommt man für 90 €?",
+   "frage": "Bei einer proportionalen Zuordnung kosten 12 kg genau 84 €. Wie viele Kilogramm bekommt man für 126 €?",
    "fehlbilder": [
     {
-     "antwort": 27,
-     "c": "90 - 63",
+     "antwort": 42,
+     "c": "126 - 84",
      "beschreibung": "Preise subtrahiert",
      "fehlbild": null
     },
     {
-     "antwort": 14,
-     "c": "14",
+     "antwort": 12,
+     "c": "12",
      "beschreibung": "die Menge aus der Aufgabe übernommen",
      "fehlbild": null
     }
@@ -1114,18 +1120,18 @@
    "stufe": 3,
    "typ": "transfer",
    "antwortform": "zahl",
-   "frage": "An einer Zapfsäule gilt: 4 Sekunden Zapfen ergeben 10 Liter, und es läuft gleichmäßig. Wie viele Sekunden dauert es, bis 60 Liter getankt sind?",
+   "frage": "An einer Zapfsäule gilt: 4 Sekunden Zapfen ergeben 12 Liter, und es läuft gleichmäßig. Wie viele Sekunden dauert es, bis 60 Liter getankt sind?",
    "fehlbilder": [
     {
-     "antwort": 150,
-     "c": "60 * 10 // 4",
+     "antwort": 180,
+     "c": "60 * 12 // 4",
      "beschreibung": "mit dem Faktor malgenommen statt geteilt",
      "fehlbild": null
     },
     {
-     "antwort": 6,
-     "c": "60 // 10",
-     "beschreibung": "durch 10 geteilt, die 4 Sekunden vergessen",
+     "antwort": 5,
+     "c": "60 // 12",
+     "beschreibung": "durch 12 geteilt, die 4 Sekunden vergessen",
      "fehlbild": null
     }
    ]
@@ -1138,18 +1144,18 @@
    "stufe": 3,
    "typ": "parameter",
    "antwortform": "zahl",
-   "frage": "Die Punkte (2 | a) und (6 | 15) liegen auf derselben Ursprungshalbgeraden. Wie groß ist a?",
+   "frage": "Die Punkte (2 | a) und (6 | 18) liegen auf derselben Ursprungshalbgeraden. Wie groß ist a?",
    "fehlbilder": [
     {
-     "antwort": 45,
-     "c": "15 * 6 // 2",
-     "beschreibung": "den Faktor mit 6 statt 2 malgenommen",
+     "antwort": 16,
+     "c": "18 - 2",
+     "beschreibung": "von 18 die Menge 2 abgezogen",
      "fehlbild": null
     },
     {
-     "antwort": 13,
-     "c": "15 - 2",
-     "beschreibung": "Werte subtrahiert",
+     "antwort": 3,
+     "c": "18 // 6",
+     "beschreibung": "nur den Faktor genannt",
      "fehlbild": null
     }
    ]
@@ -1290,17 +1296,17 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "zahl",
-   "frage": "Die Tabelle ist quotientengleich. Welche Menge gehört zum Preis 63 €?",
+   "frage": "Die Tabelle ist quotientengleich. Welche Menge gehört zum Preis 90 €?",
    "fehlbilder": [
     {
-     "antwort": 18,
-     "c": "63 - 45",
+     "antwort": 30,
+     "c": "90 - 60",
      "beschreibung": "Preise subtrahiert",
      "fehlbild": null
     },
     {
-     "antwort": 252,
-     "c": "63 * 4",
+     "antwort": 360,
+     "c": "90 * 4",
      "beschreibung": "mit der falschen Menge malgenommen",
      "fehlbild": null
     }
@@ -1380,12 +1386,18 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "zahl",
-   "frage": "Der Graph ist eine Ursprungshalbgerade durch den Punkt (5 | 20). Wie viel Euro kosten 7 kg?",
+   "frage": "Der Graph ist eine Ursprungshalbgerade durch den Punkt R (6 | 18). Wie viel Euro kosten 11 kg?",
    "fehlbilder": [
     {
-     "antwort": 27,
-     "c": "20 + 7",
+     "antwort": 29,
+     "c": "18 + 11",
      "beschreibung": "zum Preis die Menge addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 198,
+     "c": "18 * 11",
+     "beschreibung": "Preis mit Menge malgenommen, den Faktor nicht gebildet",
      "fehlbild": null
     }
    ]
@@ -1398,24 +1410,24 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "auswahl",
-   "frage": "Der Graph zeigt den Preis einer Taxifahrt. Ist die Zuordnung Kilometer → Preis proportional?",
+   "frage": "Der Graph zeigt die Kosten eines Handyvertrags. Ist die Zuordnung Datenvolumen → Kosten proportional?",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Ja, denn der Graph ist eine gerade Linie.",
+     "antwort": "Ja, denn die Punkte (0 | 3) und (5 | 8) liegen auf einer geraden Linie.",
      "beschreibung": "Gerade mit Ursprungshalbgerade verwechselt",
      "fehlbild": null
     },
     {
      "index": 2,
-     "antwort": "Ja, denn der Preis steigt mit den Kilometern.",
+     "antwort": "Ja, denn die Kosten steigen mit jedem weiteren Gigabyte.",
      "beschreibung": "Anstieg mit Proportionalität verwechselt",
      "fehlbild": null
     },
     {
      "index": 3,
-     "antwort": "Nein, denn die Gerade geht nach rechts oben.",
-     "beschreibung": "Richtung als Kriterium genommen",
+     "antwort": "Nein, denn der Graph steigt nur sehr langsam nach oben.",
+     "beschreibung": "Steilheit als Kriterium genommen",
      "fehlbild": null
     }
    ]
@@ -1686,9 +1698,9 @@
     },
     {
      "luecke": 2,
-     "antwort": 19,
-     "c": "24 // 8 + 16",
-     "beschreibung": "zum Faktor etwas addiert",
+     "antwort": 8,
+     "c": "24 // 8 + 5",
+     "beschreibung": "zum Faktor 3 die Zahl 5 addiert statt malgenommen",
      "fehlbild": null
     }
    ]
@@ -1758,9 +1770,9 @@
      "fehlbild": null
     },
     {
-     "antwort": 37,
-     "c": "52 - 15",
-     "beschreibung": "Unterschied der Längen addiert",
+     "antwort": 47,
+     "c": "52 - 5",
+     "beschreibung": "von den 52 km die 5 cm der Karte abgezogen",
      "fehlbild": null
     }
    ]
@@ -1803,17 +1815,17 @@
    "stufe": 3,
    "typ": "rueckwaerts",
    "antwortform": "zahl",
-   "frage": "Aus 500 g Mehl werden 700 g Brot. Wie viel Gramm Mehl braucht man für 2,1 kg Brot?",
+   "frage": "Aus 300 g Mehl werden 900 g Brot. Wie viel Gramm Mehl braucht man für 2,1 kg Brot?",
    "fehlbilder": [
     {
-     "antwort": 2940,
-     "c": "2100 * 14 // 10",
+     "antwort": 6300,
+     "c": "2100 * 900 // 300",
      "beschreibung": "mit dem Faktor malgenommen statt geteilt",
      "fehlbild": null
     },
     {
-     "antwort": 1400,
-     "c": "2100 - 700",
+     "antwort": 1200,
+     "c": "2100 - 900",
      "beschreibung": "Brotmengen subtrahiert",
      "fehlbild": null
     }
@@ -1881,17 +1893,17 @@
    "stufe": 3,
    "typ": "parameter",
    "antwortform": "zahl",
-   "frage": "Für welche Zahl a gilt 12 : a = 20 : 15?",
+   "frage": "Für welche Zahl a gilt 36 : a = 12 : 3?",
    "fehlbilder": [
     {
-     "antwort": 16,
-     "c": "12 * 20 // 15",
-     "beschreibung": "a steht hinten, aber mit dem Faktor malgenommen",
+     "antwort": 108,
+     "c": "36 * 3",
+     "beschreibung": "die Zahlen 36 und 3 malgenommen",
      "fehlbild": null
     },
     {
-     "antwort": 7,
-     "c": "12 - 5",
+     "antwort": 24,
+     "c": "36 - 12",
      "beschreibung": "Unterschied der Zahlen genommen",
      "fehlbild": null
     }
@@ -1916,9 +1928,9 @@
     },
     {
      "luecke": 3,
-     "antwort": 2700,
-     "c": "1800 * 6 // 4",
-     "beschreibung": "mit dem Faktor malgenommen statt geteilt",
+     "antwort": 3,
+     "c": "1800 // 600",
+     "beschreibung": "nur durch die 600 g für 4 Portionen geteilt",
      "fehlbild": null
     }
    ]
@@ -1994,9 +2006,9 @@
      "fehlbild": null
     },
     {
-     "antwort": 514,
-     "c": "1800 * 2 // 7",
-     "beschreibung": "Saft zu Wasser statt zur Mischung gesetzt",
+     "antwort": 200,
+     "c": "1800 // 9",
+     "beschreibung": "nur den Inhalt eines Teils ausgerechnet",
      "fehlbild": null
     }
    ]
@@ -2036,15 +2048,15 @@
    "frage": "Eine Pumpe fördert in 6 Minuten 450 Liter. Wie viele Minuten braucht sie für 1 500 Liter?",
    "fehlbilder": [
     {
-     "antwort": 150,
-     "c": "1500 // 10",
-     "beschreibung": "durch 10 geteilt",
+     "antwort": 250,
+     "c": "1500 // 6",
+     "beschreibung": "nur durch die 6 Minuten geteilt",
      "fehlbild": null
     },
     {
-     "antwort": 1056,
-     "c": "1500 - 450 + 6",
-     "beschreibung": "Mengen subtrahiert",
+     "antwort": 1050,
+     "c": "1500 - 450",
+     "beschreibung": "die Literangaben subtrahiert",
      "fehlbild": null
     }
    ]
@@ -2105,12 +2117,18 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "zahl",
-   "frage": "Für 8 m Zaun braucht man 36 Latten. Wie viele Meter Zaun kann man mit 81 Latten bauen?",
+   "frage": "Für 8 m Zaun braucht man 32 Latten. Wie viele Meter Zaun kann man mit 80 Latten bauen?",
    "fehlbilder": [
     {
-     "antwort": 364,
-     "c": "81 * 36 // 8",
+     "antwort": 320,
+     "c": "80 * 32 // 8",
      "beschreibung": "mit dem Faktor malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 48,
+     "c": "80 - 32",
+     "beschreibung": "die Latten subtrahiert",
      "fehlbild": null
     }
    ]
@@ -2166,6 +2184,13 @@
      "antwort": 28,
      "c": "35 - 7",
      "beschreibung": "Zahlen subtrahiert",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "c": "35 // 7 + 4",
+     "beschreibung": "zum Faktor 5 die Zahl 4 addiert statt malgenommen",
      "fehlbild": null
     }
    ]
@@ -2437,7 +2462,7 @@
     {
      "antwort": 54,
      "c": "9 * 6",
-     "beschreibung": "nur das Rechteck a · h gerechnet",
+     "beschreibung": "nur a · h gerechnet, ohne zu halbieren",
      "fehlbild": null
     },
     {
@@ -2540,7 +2565,7 @@
    "stufe": 3,
    "typ": "fehler",
    "antwortform": "auswahl",
-   "frage": "Ein Kind berechnet ein Trapez mit a = 8 cm, c = 4 cm und h = 5 cm so: „Ich ergänze zum Rechteck: 8 · 5 = 40 cm².“ Was ist falsch?",
+   "frage": "Ein Kind berechnet das Trapez im Bild (a = 8 cm, c = 4 cm, h = 5 cm) so: „Ich ergänze zum Rechteck (gestrichelt): 8 · 5 = 40 cm².“ Was ist falsch?",
    "fehlbilder": [
     {
      "index": 0,
@@ -2549,7 +2574,7 @@
      "fehlbild": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Das Rechteck ist richtig, denn das Trapez und das Rechteck haben dieselbe Höhe.",
      "beschreibung": "gleiche Höhe für gleiche Fläche gehalten",
      "fehlbild": null
@@ -2677,9 +2702,9 @@
      "fehlbild": null
     },
     {
-     "antwort": 40,
-     "c": "2 * 20",
-     "beschreibung": "etwas anderes berechnet",
+     "antwort": 120,
+     "c": "2 * 60",
+     "beschreibung": "die Fläche des Parallelogramms als Höhe genannt",
      "fehlbild": null
     }
    ]
@@ -2701,15 +2726,15 @@
      "fehlbild": null
     },
     {
-     "index": 1,
-     "antwort": "Beide Dreiecke haben vier gleich lange Seiten.",
-     "beschreibung": "Dreiecke mit vier Seiten verwechselt",
+     "index": 2,
+     "antwort": "Beide Dreiecke haben immer einen rechten Winkel, deshalb sind sie gleich groß.",
+     "beschreibung": "rechten Winkel in jedem Parallelogramm angenommen",
      "fehlbild": null
     },
     {
      "index": 3,
-     "antwort": "Die Diagonale ist in jedem Parallelogramm so lang wie die Grundseite.",
-     "beschreibung": "Eigenschaft ohne Grund behauptet",
+     "antwort": "Die Diagonale teilt jede Seite des Parallelogramms in zwei gleich lange Stücke.",
+     "beschreibung": "Diagonale mit Mittellinie verwechselt",
      "fehlbild": null
     }
    ]
@@ -2775,7 +2800,7 @@
     {
      "antwort": 120,
      "c": "15 * 8",
-     "beschreibung": "nur das Rechteck a · h gerechnet",
+     "beschreibung": "nur a · h gerechnet, ohne zu halbieren",
      "fehlbild": null
     },
     {
@@ -2794,23 +2819,23 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "auswahl",
-   "frage": "Welche Hilfslinie verwandelt das Parallelogramm in ein Rechteck?",
+   "frage": "Aus dem Parallelogramm ABCD soll ein Rechteck mit derselben Grundseite AB werden. Welche Hilfslinie brauchst du?",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die Diagonale von einer Ecke zur gegenüberliegenden Ecke.",
+     "antwort": "Die Diagonale von der Ecke A zur Ecke C.",
      "beschreibung": "Zerlegung in zwei Dreiecke statt Rechteck",
      "fehlbild": null
     },
     {
      "index": 1,
-     "antwort": "Die Seite, die die Grundseite schräg schneidet.",
+     "antwort": "Die Verlängerung der Seite BC über C hinaus.",
      "beschreibung": "Seite mit der Höhe verwechselt",
      "fehlbild": null
     },
     {
      "index": 2,
-     "antwort": "Die Linie von einer Ecke zur Mitte der gegenüberliegenden Seite.",
+     "antwort": "Die Strecke von der Ecke D zur Mitte der Seite BC.",
      "beschreibung": "Zerlegung in ungleiche Teile",
      "fehlbild": null
     }
@@ -2878,23 +2903,23 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "auswahl",
-   "frage": "Aus welcher Hilfslinie folgt für das Dreieck die Formel A = g · h : 2?",
+   "frage": "Welche Überlegung führt beim Dreieck zur Formel A = g · h : 2?",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die Höhe wird verdoppelt, es entsteht ein Rechteck mit g und 2h.",
+     "antwort": "Man verdoppelt die Höhe, dann entsteht ein Rechteck mit g und 2h.",
      "beschreibung": "Verdoppeln statt Ergänzen",
      "fehlbild": null
     },
     {
      "index": 1,
-     "antwort": "Die Grundseite wird halbiert, es entsteht ein Rechteck.",
-     "beschreibung": "Halbieren der Grundseite statt der Fläche",
+     "antwort": "Man zeichnet die Höhe, dann entstehen zwei Rechtecke mit zusammen g · h.",
+     "beschreibung": "Teildreiecke als Rechtecke gedeutet",
      "fehlbild": null
     },
     {
      "index": 3,
-     "antwort": "Eine Seite wird verlängert, es entsteht ein größeres Dreieck.",
+     "antwort": "Man verlängert eine Seite, dann entsteht ein größeres Dreieck mit doppelter Fläche.",
      "beschreibung": "Verlängern statt Ergänzen",
      "fehlbild": null
     }
@@ -2981,18 +3006,18 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "zahl",
-   "frage": "Ein Trapez hat a = 11 cm, c = 7 cm und h = 4 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?",
+   "frage": "Die Diagonale zerlegt ein Trapez in zwei Dreiecke mit derselben Höhe. Das Dreieck mit der Grundseite a = 11 cm hat die Fläche 22 cm². Welche Fläche hat das Dreieck mit der Grundseite c = 7 cm?",
    "fehlbilder": [
     {
-     "antwort": 44,
-     "c": "11 * 4",
-     "beschreibung": "nur das Rechteck a · h gerechnet",
+     "antwort": 22,
+     "c": "22",
+     "beschreibung": "die Fläche des anderen Dreiecks genannt",
      "fehlbild": null
     },
     {
-     "antwort": 22,
-     "c": "11 * 4 // 2",
-     "beschreibung": "nur das Dreieck mit a gerechnet",
+     "antwort": 29,
+     "c": "22 + 7",
+     "beschreibung": "Fläche und Grundseite addiert",
      "fehlbild": null
     }
    ]
@@ -3313,23 +3338,23 @@
    "stufe": 3,
    "typ": "begruenden",
    "antwortform": "auswahl",
-   "frage": "Zwei Folgen beginnen beide mit 3, 6, …. Kann das dritte Glied bei den beiden Folgen verschieden sein?",
+   "frage": "Zwei Folgen beginnen beide mit 3, 6, …. Welche Aussage über ihr drittes Glied stimmt?",
    "fehlbilder": [
     {
      "index": 1,
-     "antwort": "Das ist unmöglich: Zwei Glieder legen die Regel fest, also kommt immer 9.",
+     "antwort": "Das dritte Glied ist immer 9, denn zwei Glieder legen die Regel fest.",
      "beschreibung": "zwei Glieder für eindeutig gehalten",
      "fehlbild": null
     },
     {
      "index": 2,
-     "antwort": "Das ist unmöglich: Gleicher Anfang heißt gleiche Regel, also ist auch das nächste Glied gleich.",
+     "antwort": "Das dritte Glied ist immer gleich, denn der Anfang ist gleich.",
      "beschreibung": "gleicher Anfang mit gleicher Regel verwechselt",
      "fehlbild": null
     },
     {
      "index": 3,
-     "antwort": "Das ist unmöglich: Das dritte Glied ist immer das Doppelte des zweiten.",
+     "antwort": "Das dritte Glied ist immer das Doppelte des zweiten, also 12.",
      "beschreibung": "eine Regel für alle Folgen angenommen",
      "fehlbild": null
     }
@@ -3445,19 +3470,19 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "100",
-     "beschreibung": "in der Folge der Vielfachen von 5 gesucht, nicht von 7",
+     "antwort": "96",
+     "beschreibung": "nicht auf Teilbarkeit durch 7 geprüft",
      "fehlbild": null
     },
     {
      "index": 1,
-     "antwort": "111",
+     "antwort": "99",
      "beschreibung": "nicht auf Teilbarkeit durch 7 geprüft",
      "fehlbild": null
     },
     {
      "index": 3,
-     "antwort": "120",
+     "antwort": "101",
      "beschreibung": "nicht auf Teilbarkeit durch 7 geprüft",
      "fehlbild": null
     }

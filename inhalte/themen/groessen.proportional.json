@@ -436,7 +436,7 @@
       "text": "Ablesen für 5 Minuten: Gehe bei 5 auf der x-Achse senkrecht nach oben bis zum Graphen und dann waagrecht zur y-Achse. Dort steht ⟦20 cm⟧."
      },
      {
-      "text": "Ist der Graph ein Stück waagrecht, ändert sich die Höhe dort nicht: Der Hahn ist zu. Ein steilerer Graph heißt: In derselben Zeit steigt das Wasser um mehr."
+      "text": "Ist der Graph ein Stück waagrecht, ändert sich die Höhe dort nicht: Der Hahn ist zu. Ein steilerer Graph heißt: In derselben Zeit steigt das Wasser um mehr. Bei einem Gefäß heißt das: Steigt das Wasser schnell, ist das Gefäß dort schmal; steigt es langsamer, ist es dort breiter."
      }
     ],
     "fehler": "Die Achsen vertauschen: Für 5 Minuten und 20 cm ist der Punkt (5 | 20), nicht (20 | 5). Die Zeit steht immer auf der x-Achse.",
@@ -871,6 +871,9 @@
      },
      {
       "text": "Steht die gesuchte Zahl hinten, zum Beispiel 750 : 3 = 1 250 : y, dann gilt 1 250 : y = 250. Hier rechnest du ⟦geteilt⟧: y = 1 250 : 250 = 5."
+     },
+     {
+      "text": "Steht die gesuchte Zahl links, vertausche die beiden Seiten: Aus 36 : a = 12 : 3 wird 12 : 3 = 36 : a. Dann rechnest du wie gewohnt."
      },
      {
       "text": "Probe: 1 250 : 5 = 250. Beide Verhältnisse sind 250."
@@ -7172,7 +7175,7 @@
    "g": "umkehr",
    "y": "zahl",
    "f": {
-    "text": "Der Graph zeigt, wie viel Wasser in einem Tank ist. Nach wie vielen Minuten sind 25 cm erreicht?",
+    "text": "Der Graph zeigt, wie hoch das Wasser in einem Tank steht. Nach wie vielen Minuten sind 25 cm erreicht?",
     "grafik": {
      "typ": "koordinaten",
      "x": [
@@ -7235,50 +7238,50 @@
    "g": "mehrschritt",
    "y": "zahl",
    "f": {
-    "text": "Um wie viele Zentimeter steigt das Wasser von Minute 6 bis Minute 8?",
+    "text": "Der Graph zeigt den Weg einer Radfahrerin. Wie viele Kilometer fährt sie von Stunde 4 bis Stunde 6?",
     "grafik": {
      "typ": "koordinaten",
      "x": [
       0,
-      9
+      7
      ],
      "y": [
       0,
-      45
+      25
      ],
      "strecken": [
       [
        0,
        0,
+       2,
+       10
+      ],
+      [
+       2,
+       10,
        4,
-       20
+       10
       ],
       [
        4,
-       20,
+       10,
        6,
        20
-      ],
-      [
-       6,
-       20,
-       8,
-       40
       ]
      ],
      "schritt_x": 1,
      "schritt_y": 5,
-     "name_x": "Zeit in min",
-     "name_y": "Höhe in cm"
+     "name_x": "Zeit in h",
+     "name_y": "Weg in km"
     }
    },
    "o": {
-    "wert": 20,
-    "einheit": "cm"
+    "wert": 10,
+    "einheit": "km"
    },
-   "c": "40 - 20",
-   "w": "Bei Minute 6 steht das Wasser bei 20 cm, bei Minute 8 bei 40 cm. Unterschied: 40 − 20 = 20 cm.",
-   "h": "Lies beide Höhen ab und bilde die Differenz."
+   "c": "20 - 10",
+   "w": "Bei Stunde 4 hat sie 10 km zurückgelegt, bei Stunde 6 sind es 20 km. Unterschied: 20 − 10 = 10 km.",
+   "h": "Lies beide Wege ab und bilde die Differenz."
   },
   {
    "l": "graph",
@@ -7341,7 +7344,7 @@
    "g": "darstellung",
    "y": "auswahl",
    "f": {
-    "text": "Wasser fließt gleichmäßig in ein Gefäß. Der Graph zeigt die Füllhöhe. Welche Form hat das Gefäß?",
+    "text": "Wasser fließt gleichmäßig in ein Gefäß. Der Graph zeigt die Füllhöhe. Wo das Wasser schneller steigt, ist das Gefäß schmaler. Welche Form hat das Gefäß?",
     "grafik": {
      "typ": "koordinaten",
      "x": [
@@ -7483,10 +7486,10 @@
     }
    },
    "a": [
-    "Ein flacher Graph heißt: Die Höhe wächst dort am schnellsten.",
-    "Ein waagrechter Graph heißt: Das Wasser sinkt dort gleichmäßig.",
-    "Ein waagrechter Graph heißt: Die Wanne ist an dieser Stelle schon voll.",
-    "Ein waagrechter Graph heißt: Die Höhe bleibt gleich, das Wasser steigt nicht."
+    "Zwischen Minute 4 und 6 steigt das Wasser am schnellsten, weil der Graph so flach ist.",
+    "Zwischen Minute 4 und 6 läuft Wasser ab, deshalb sinkt die Höhe in dieser Zeit.",
+    "Zwischen Minute 4 und 6 steigt das Wasser nur langsam, weil der Graph flach verläuft.",
+    "Zwischen Minute 4 und 6 bleibt die Höhe gleich, das Wasser steigt dort nicht."
    ],
    "o": {
     "index": 3
@@ -7858,7 +7861,7 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Der Graph zeigt die Füllhöhe einer Wanne. Wie hoch steht das Wasser nach 3 Minuten?",
+    "text": "Der Graph zeigt den Inhalt eines Heizöltanks. Wie viele Liter sind nach 4 Stunden noch im Tank?",
     "grafik": {
      "typ": "koordinaten",
      "x": [
@@ -7867,40 +7870,34 @@
      ],
      "y": [
       0,
-      45
+      48
      ],
      "strecken": [
       [
        0,
-       0,
+       40,
        4,
-       20
+       24
       ],
       [
        4,
-       20,
-       6,
-       20
-      ],
-      [
-       6,
-       20,
+       24,
        8,
-       40
+       8
       ]
      ],
      "schritt_x": 1,
-     "schritt_y": 5,
-     "name_x": "Zeit in min",
-     "name_y": "Höhe in cm"
+     "schritt_y": 8,
+     "name_x": "Zeit in h",
+     "name_y": "Inhalt in l"
     }
    },
    "o": {
-    "wert": 15,
-    "einheit": "cm"
+    "wert": 24,
+    "einheit": "l"
    },
-   "c": "15",
-   "w": "Bis Minute 4 steigt es gleichmäßig um 5 cm je Minute: 3 · 5 = 15 cm."
+   "c": "24",
+   "w": "Bei 4 Stunden senkrecht nach oben bis zum Graphen, dann waagrecht zur y-Achse: 24 Liter."
   },
   {
    "l": "graph",
@@ -7909,49 +7906,49 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Der Graph zeigt die Füllhöhe einer Wanne. Wie hoch steht das Wasser nach 4 Minuten?",
+    "text": "Der Graph zeigt den Weg einer Radfahrerin. Wie viele Kilometer hat sie nach 3 Stunden zurückgelegt?",
     "grafik": {
      "typ": "koordinaten",
      "x": [
       0,
-      10
+      7
      ],
      "y": [
       0,
-      40
+      25
      ],
      "strecken": [
       [
        0,
        0,
-       3,
-       15
+       2,
+       10
       ],
       [
-       3,
-       15,
-       5,
-       15
+       2,
+       10,
+       4,
+       10
       ],
       [
-       5,
-       15,
-       9,
-       35
+       4,
+       10,
+       6,
+       20
       ]
      ],
      "schritt_x": 1,
      "schritt_y": 5,
-     "name_x": "Zeit in min",
-     "name_y": "Höhe in cm"
+     "name_x": "Zeit in h",
+     "name_y": "Weg in km"
     }
    },
    "o": {
-    "wert": 15,
-    "einheit": "cm"
+    "wert": 10,
+    "einheit": "km"
    },
-   "c": "15",
-   "w": "Zwischen Minute 3 und 5 ist der Graph waagrecht auf 15 cm."
+   "c": "10",
+   "w": "Zwischen Stunde 2 und 4 ist der Graph waagrecht: Sie macht Pause und bleibt bei 10 km."
   },
   {
    "l": "graph",
@@ -8050,18 +8047,35 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "Der Graph geht durch (1 | 4), (2 | 8) und (3 | 12). Welche Tabelle gehört dazu?"
+    "text": "Die Tabelle gehört zu einem Graphen. Durch welche Punkte (Zeit | Höhe) geht der Graph?",
+    "grafik": {
+     "typ": "tabelle",
+     "kopf": [
+      "Zeit in min",
+      "1",
+      "2",
+      "3"
+     ],
+     "zeilen": [
+      [
+       "Höhe in cm",
+       "4",
+       "8",
+       "12"
+      ]
+     ]
+    }
    },
    "a": [
-    "Zeit in min: 4, 8, 12 · Höhe in cm: 1, 2, 3",
-    "Zeit in min: 1, 2, 3 · Höhe in cm: 3, 6, 9",
-    "Zeit in min: 1, 2, 3 · Höhe in cm: 5, 10, 15",
-    "Zeit in min: 1, 2, 3 · Höhe in cm: 4, 8, 12"
+    "(4 | 1), (8 | 2), (12 | 3)",
+    "(1 | 3), (2 | 6), (3 | 9)",
+    "(1 | 4), (2 | 8), (3 | 12)",
+    "(1 | 5), (2 | 10), (3 | 15)"
    ],
    "o": {
-    "index": 3
+    "index": 2
    },
-   "w": "Jeder Punkt (x | y) ist eine Spalte: x die Zeit, y die Höhe."
+   "w": "Jede Spalte der Tabelle ist ein Punkt (x | y): x die Zeit, y die Höhe."
   },
   {
    "l": "graph",
@@ -8119,12 +8133,12 @@
    },
    "a": [
     "Die Höhe steigt in dieser Zeit am stärksten.",
-    "Die Höhe sinkt in dieser Zeit gleichmäßig.",
     "Die Höhe ändert sich in dieser Zeit nicht.",
+    "Die Höhe sinkt in dieser Zeit gleichmäßig.",
     "Die Messung wurde in dieser Zeit nicht durchgeführt."
    ],
    "o": {
-    "index": 2
+    "index": 1
    },
    "w": "Ein waagrechtes Stück heißt: Der y-Wert bleibt gleich, während die Zeit weiterläuft."
   },
@@ -8220,10 +8234,10 @@
     }
    },
    "a": [
-    "Ja, denn er ist eine gerade Linie.",
-    "Ja, denn der Preis steigt mit der Zahl der Kilometer.",
-    "Nein, denn er beginnt nicht im Ursprung (0 | 0).",
-    "Nein, denn er ist zu flach."
+    "Ja, denn die Punkte (0 | 4) und (5 | 14) liegen auf einer geraden Linie.",
+    "Ja, denn der Preis steigt mit jedem weiteren Kilometer.",
+    "Nein, denn der Graph beginnt nicht im Ursprung (0 | 0).",
+    "Nein, denn der Graph steigt zu langsam an."
    ],
    "o": {
     "index": 2
@@ -8441,7 +8455,7 @@
     "Preis durch Menge ist nicht überall gleich, also nicht proportional.",
     "Der Preis wächst gleichmäßig, also ist die Zuordnung auf jeden Fall proportional.",
     "Das Kind hat recht, denn mehr Menge bedeutet immer mehr Preis.",
-    "Der Faktor ist überall 2, also ist die Zuordnung proportional."
+    "Der Faktor ist überall 2,5, also ist die Zuordnung proportional."
    ],
    "o": {
     "index": 0
@@ -8457,14 +8471,14 @@
    "g": "rueckwaerts",
    "y": "zahl",
    "f": {
-    "text": "Bei einer proportionalen Zuordnung kosten 14 kg genau 63 €. Wie viele Kilogramm bekommt man für 90 €?"
+    "text": "Bei einer proportionalen Zuordnung kosten 12 kg genau 84 €. Wie viele Kilogramm bekommt man für 126 €?"
    },
    "o": {
-    "wert": 20,
+    "wert": 18,
     "einheit": "kg"
    },
-   "c": "90 * 14 // 63",
-   "w": "Faktor = 63 : 14 = 4,5 € je kg. Menge = 90 : 4,5 = 20 kg. Probe: 4,5 · 20 = 90.",
+   "c": "126 * 12 // 84",
+   "w": "Faktor = 84 : 12 = 7 € je kg. Menge = 126 : 7 = 18 kg. Probe: 7 · 18 = 126.",
    "h": "Bestimme erst den Preis für 1 kg."
   },
   {
@@ -8497,14 +8511,14 @@
    "g": "transfer",
    "y": "zahl",
    "f": {
-    "text": "An einer Zapfsäule gilt: 4 Sekunden Zapfen ergeben 10 Liter, und es läuft gleichmäßig. Wie viele Sekunden dauert es, bis 60 Liter getankt sind?"
+    "text": "An einer Zapfsäule gilt: 4 Sekunden Zapfen ergeben 12 Liter, und es läuft gleichmäßig. Wie viele Sekunden dauert es, bis 60 Liter getankt sind?"
    },
    "o": {
-    "wert": 24,
+    "wert": 20,
     "einheit": "s"
    },
-   "c": "60 * 4 // 10",
-   "w": "Faktor: 10 : 4 = 2,5 Liter je Sekunde. Zeit = 60 : 2,5 = 24 Sekunden. Probe: 2,5 · 24 = 60.",
+   "c": "60 * 4 // 12",
+   "w": "Faktor: 12 : 4 = 3 Liter je Sekunde. Zeit = 60 : 3 = 20 Sekunden. Probe: 3 · 20 = 60.",
    "h": "Wie viele Liter fließen in einer Sekunde?"
   },
   {
@@ -8515,13 +8529,13 @@
    "g": "parameter",
    "y": "zahl",
    "f": {
-    "text": "Die Punkte (2 | a) und (6 | 15) liegen auf derselben Ursprungshalbgeraden. Wie groß ist a?"
+    "text": "Die Punkte (2 | a) und (6 | 18) liegen auf derselben Ursprungshalbgeraden. Wie groß ist a?"
    },
    "o": {
-    "wert": 5
+    "wert": 6
    },
-   "c": "15 * 2 // 6",
-   "w": "Faktor = 15 : 6 = 2,5. a = 2,5 · 2 = 5. Probe: 5 : 2 = 2,5.",
+   "c": "18 * 2 // 6",
+   "w": "Faktor = 18 : 6 = 3. a = 3 · 2 = 6. Probe: 6 : 2 = 3.",
    "h": "Berechne den Faktor aus dem Punkt, der vollständig ist."
   },
   {
@@ -8649,7 +8663,7 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Die Tabelle ist quotientengleich. Welche Menge gehört zum Preis 63 €?",
+    "text": "Die Tabelle ist quotientengleich. Welche Menge gehört zum Preis 90 €?",
     "grafik": {
      "typ": "tabelle",
      "kopf": [
@@ -8661,19 +8675,19 @@
      "zeilen": [
       [
        "Preis in €",
-       "18",
-       "45",
-       "63"
+       "24",
+       "60",
+       "90"
       ]
      ]
     }
    },
    "o": {
-    "wert": 14,
+    "wert": 15,
     "einheit": "kg"
    },
-   "c": "63 * 4 // 18",
-   "w": "Faktor: 18 : 4 = 4,5 € je kg. Menge = 63 : 4,5 = 14 kg. Probe: 45 : 10 = 4,5."
+   "c": "90 * 4 // 24",
+   "w": "Faktor: 24 : 4 = 6 € je kg. Menge = 90 : 6 = 15 kg. Probe: 60 : 10 = 6."
   },
   {
    "l": "faktor",
@@ -8734,44 +8748,44 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Der Graph ist eine Ursprungshalbgerade durch den Punkt (5 | 20). Wie viel Euro kosten 7 kg?",
+    "text": "Der Graph ist eine Ursprungshalbgerade durch den Punkt R (6 | 18). Wie viel Euro kosten 11 kg?",
     "grafik": {
      "typ": "koordinaten",
      "x": [
       0,
-      6
+      7
      ],
      "y": [
       0,
-      24
+      21
      ],
      "strecken": [
       [
        0,
        0,
-       5,
-       20
+       6,
+       18
       ]
      ],
      "schritt_x": 1,
-     "schritt_y": 4,
+     "schritt_y": 3,
      "name_x": "Menge",
      "name_y": "Preis",
      "punkte": [
       {
-       "x": 5,
-       "y": 20,
-       "name": "Q"
+       "x": 6,
+       "y": 18,
+       "name": "R"
       }
      ]
     }
    },
    "o": {
-    "wert": 28,
+    "wert": 33,
     "einheit": "€"
    },
-   "c": "20 // 5 * 7",
-   "w": "Faktor 20 : 5 = 4. 4 · 7 = 28 €."
+   "c": "18 // 6 * 11",
+   "w": "Faktor 18 : 6 = 3. 3 · 11 = 33 €."
   },
   {
    "l": "faktor",
@@ -8780,7 +8794,7 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "Der Graph zeigt den Preis einer Taxifahrt. Ist die Zuordnung Kilometer → Preis proportional?",
+    "text": "Der Graph zeigt die Kosten eines Handyvertrags. Ist die Zuordnung Datenvolumen → Kosten proportional?",
     "grafik": {
      "typ": "koordinaten",
      "x": [
@@ -8789,32 +8803,32 @@
      ],
      "y": [
       0,
-      18
+      10
      ],
      "strecken": [
       [
        0,
-       4,
+       3,
        5,
-       14
+       8
       ]
      ],
      "schritt_x": 1,
-     "schritt_y": 4,
-     "name_x": "km",
-     "name_y": "Preis"
+     "schritt_y": 2,
+     "name_x": "Datenvolumen in GB",
+     "name_y": "Kosten in €"
     }
    },
    "a": [
-    "Ja, denn der Graph ist eine gerade Linie.",
-    "Nein, denn der Graph beginnt im Punkt (0 | 4) und nicht im Ursprung.",
-    "Ja, denn der Preis steigt mit den Kilometern.",
-    "Nein, denn die Gerade geht nach rechts oben."
+    "Ja, denn die Punkte (0 | 3) und (5 | 8) liegen auf einer geraden Linie.",
+    "Nein, denn der Graph beginnt im Punkt (0 | 3) und nicht im Ursprung.",
+    "Ja, denn die Kosten steigen mit jedem weiteren Gigabyte.",
+    "Nein, denn der Graph steigt nur sehr langsam nach oben."
    ],
    "o": {
     "index": 1
    },
-   "w": "Bei 0 km steht schon 4 €. Proportional wäre der Wert 0."
+   "w": "Bei 0 GB sind schon 3 € zu zahlen. Proportional wäre der Wert 0."
   },
   {
    "l": "faktor",
@@ -9131,14 +9145,14 @@
    "g": "rueckwaerts",
    "y": "zahl",
    "f": {
-    "text": "Aus 500 g Mehl werden 700 g Brot. Wie viel Gramm Mehl braucht man für 2,1 kg Brot?"
+    "text": "Aus 300 g Mehl werden 900 g Brot. Wie viel Gramm Mehl braucht man für 2,1 kg Brot?"
    },
    "o": {
-    "wert": 1500,
+    "wert": 700,
     "einheit": "g"
    },
-   "c": "500 * 2100 // 700",
-   "w": "2,1 kg sind 2 100 g. Verhältnisgleichung 500 : 700 = x : 2 100. 700 : 500 = 1,4 Gramm Brot je Gramm Mehl. Also x = 2 100 : 1,4 = 1 500 g.",
+   "c": "300 * 2100 // 900",
+   "w": "2,1 kg sind 2 100 g. Verhältnisgleichung 900 : 300 = 2 100 : x. 900 : 300 = 3, also 2 100 : x = 3 und x = 2 100 : 3 = 700 g. Probe: 2 100 : 700 = 3.",
    "h": "Rechne zuerst in dieselbe Einheit um."
   },
   {
@@ -9188,14 +9202,14 @@
    "g": "parameter",
    "y": "zahl",
    "f": {
-    "text": "Für welche Zahl a gilt 12 : a = 20 : 15?"
+    "text": "Für welche Zahl a gilt 36 : a = 12 : 3?"
    },
    "o": {
     "wert": 9
    },
-   "c": "12 * 15 // 20",
-   "w": "20 : 15 ist 4 : 3. Also 12 : a = 4 : 3, und 12 : 4 = 3, daher a = 3 · 3 = 9. Probe: 12 : 9 = 4 : 3 = 20 : 15.",
-   "h": "Kürze zuerst das Verhältnis 20 : 15."
+   "c": "36 * 3 // 12",
+   "w": "Seiten vertauschen: 12 : 3 = 36 : a. 12 : 3 = 4, also 36 : a = 4 und a = 36 : 4 = 9. Probe: 36 : 9 = 4 = 12 : 3.",
+   "h": "Vertausche die beiden Seiten, sodass die gesuchte Zahl hinten steht."
   },
   {
    "l": "verhaeltnis",
@@ -9357,14 +9371,14 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Für 8 m Zaun braucht man 36 Latten. Wie viele Meter Zaun kann man mit 81 Latten bauen?"
+    "text": "Für 8 m Zaun braucht man 32 Latten. Wie viele Meter Zaun kann man mit 80 Latten bauen?"
    },
    "o": {
-    "wert": 18,
+    "wert": 20,
     "einheit": "m"
    },
-   "c": "81 * 8 // 36",
-   "w": "36 : 8 = 4,5 Latten je Meter. 81 : 4,5 = 18 m."
+   "c": "80 * 8 // 32",
+   "w": "32 : 8 = 4 Latten je Meter. 80 : 4 = 20 m."
   },
   {
    "l": "verhaeltnis",

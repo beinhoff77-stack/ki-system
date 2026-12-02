@@ -30,3 +30,14 @@ Nr. 10 wurde auf Entscheidung des Nutzers nicht gebaut. 150 Aufgaben, 323 Fehlbi
 - verhaeltnis: Stadt Holguín (GeoNames 3556969, 20.887 / -76.263) statt Trinidad (live vergeben).
 - Probe/Einspielen brechen mit „FT-A fehlt“ ab, wenn `schule.test_bereit(bigint,bigint)` fehlt. Je Kind (nur lernender_id) und Teil im Bericht: Flugtest bestanden, Test läuft, neue Pflicht-Etappen, Nachtragstest entsteht, `test_bereit` vorher/nachher, ungesehene Test-/Korrektur-Aufgabe fehlt. Meldung weiter unter 600 Zeichen.
 - Reihenfolge: FT-A (20261218_fta_…) vor LÜCKEN58 einspielen.
+
+## 2026-12-02 – Nachbesserung nach unabhängiger Blindprüfung (150/150 Lösungen gleich, Befunde bearbeitet)
+Behoben (nur die 150 neuen Aufgaben; Zählung jetzt 327 Fehlbilder):
+- L58-013 Auswahl neu (vier Aussagen über das dritte Glied, gleicher Anfang), Tipp neutral. L58-086 neuer Graph (Handyvertrag) mit gleich langen, gleich konkreten Optionen; L58-064 Optionen angeglichen.
+- L58-102 ganzzahlig (300 g Mehl : 900 g Brot, Lösungsweg widerspruchsfrei). Dezimal-Division entfernt in 072 (12 kg/84 €), 074 (4 s/12 l), 081 (Tabelle 24/60/90), 114 (32 Latten). 075 ganzzahlig (6 | 18).
+- L58-105 jetzt 36 : a = 12 : 3; die Karte lehrt das Vertauschen der Seiten (neuer Schritt, Kann-Satz ergänzt), Tipp passend.
+- L58-039: Karte (Schritt 4) lehrt „schnell steigend = schmales Gefäß“, Aufgabe nennt es. L58-041 neue, plausible Falschantworten. L58-138 neue Falschantworten. L58-146 neue Frage und gleich lange Optionen („Überlegung“ statt „Hilfslinie“). L58-140 ohne „Katheten“. L58-132 mit Zeichnung (Rechteck gestrichelt).
+- Tipps 124 und 136 verraten den Schritt nicht mehr. Fehlbilder neu beschrieben bzw. ersetzt: 042, 045, 071, 075, 097/117, 100, 106, 109, 111, 128/141, 137, 150; abgeschnittene Dezimal-Fehlbilder (045, 109, 114) entfernt bzw. durch echte Werte ersetzt.
+- Kleinigkeiten: 035 „wie hoch steht das Wasser“, 018 schwerere Zahlen (98 unter 96/99/101), 058 neue Aufgabe (Punkte aus der Tabelle).
+- Ähnlichkeit: graph mit zwei neuen Bildern (Radfahrerin, Heizöltank) in 037/054/055; faktor 085 mit neuem Graphen (R | 6 | 18), 086 neuer Graph; herleiten 142 mit anderer Figur und anderem Text, 150 als Umkehraufgabe statt dritter Trapez-Diagonale.
+Bewusst gelassen: L58-029 (negative Zahl; Thema 18 hat negative Zahlen schon, Kür), L58-050 und L58-110 (Knobel am Rand, als Knobel vertretbar), je Etappe 10 Parallelaufgaben (Test/Korrektur/Sicherung sind gewollt zahlengetauscht).

@@ -2,7 +2,7 @@
  "stand": "2026-12-02",
  "paket": "bestand-berichtigung-8",
  "hinweis": "VORSCHLÄGE, nichts eingespielt, keine Quelldatei geändert. Format wie bestand-berichtigung-6/vorschlag.json. Jede neue Aufgabe ersetzt die alte in derselben Etappe (gleiche Einheit, Lernkarte, Teilfähigkeit, Vorrat, Stufe, Denk-Art, Antwortform); die alte wird gesperrt. teil a: Einheit bekannt; teil b: Einheit kommt aus den Lese-Abfragen (kennnummern.json, Feld einheiten). ersetzt.live.id = Kennnummer (null, bis der Projektleiter sie mit kennnummern_lesen/ an der echten Datenbank gelesen und eingetragen hat). BB8-* sind Platzhalter; die endgültigen Kennungen vergibt tools/bestand_berichtigung8_sql.py (abbildung.json).",
- "anzahl": 123,
+ "anzahl": 124,
  "aufgaben": [
   {
    "kennung": "BB8-001",
@@ -313,13 +313,13 @@
     "a": [
      "Weil von jeder Ecke aus gleich viele Dreiecke entstehen, die alle gleich groß sind.",
      "Weil D genau gegenüber von A liegt; von B aus käme eine andere Fläche heraus.",
-     "Weil beide Zerlegungen dasselbe Sechseck genau einmal ausfüllen und die Ecken gleich herumlaufen.",
+     "Weil beide Zerlegungen dasselbe Sechseck ohne Lücke und ohne Überlappung ausfüllen.",
      "Weil man von D aus negative Determinanten bekommt, die die positiven ausgleichen."
     ],
     "o": {
      "index": 2
     },
-    "w": "Die Fläche gehört zur Figur. Von A aus und von D aus entstehen verschiedene Dreiecke, aber beide Male füllen sie das ganze Sechseck genau einmal aus. Läuft man die Ecken in derselben Richtung, bleibt auch das Vorzeichen gleich. Darum ist die Summe gleich.",
+    "w": "Die Fläche gehört zur Figur. Von A aus und von D aus entstehen verschiedene Dreiecke, aber beide Male füllen sie das ganze Sechseck genau einmal aus, ohne Lücke und ohne Überlappung. Darum ist die Summe gleich.",
     "h": "Hängt die Fläche einer Figur davon ab, wie man sie zerschneidet?"
    }
   },
@@ -600,7 +600,7 @@
      "index": 2
     },
     {
-     "antwort": "Weil man beim zweiten Schritt wieder bei P beginnt und nicht beim ersten Bildpunkt.",
+     "antwort": "Weil man beim zweiten Schritt wieder bei P beginnt; beide Male gilt dann 2 + (−5) = −3.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Beim Verketten beginnt der zweite Pfeil beim ersten Bildpunkt, nicht wieder bei P.",
@@ -631,7 +631,7 @@
      "Weil sich die Summen 1 + 3 + 0 und 2 + 0 + (−5) beim Tauschen der Summanden nicht ändern.",
      "Weil v waagrecht und w senkrecht ist; bei schrägen Vektoren käme etwas anderes heraus.",
      "Weil P auf keiner Achse liegt; für Punkte auf einer der beiden Achsen wäre die Reihenfolge wichtig.",
-     "Weil man beim zweiten Schritt wieder bei P beginnt und nicht beim ersten Bildpunkt."
+     "Weil man beim zweiten Schritt wieder bei P beginnt; beide Male gilt dann 2 + (−5) = −3."
     ],
     "o": {
      "index": 0
@@ -696,7 +696,7 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "3/5, weil der Zähler nur um 1 größer ist und der Nenner gleich bleibt.",
+     "antwort": "3/5, weil der Zähler 2 + 1 = 3 nur um 1 größer ist und der Nenner gleich bleibt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Wie bei natürlichen Zahlen gedacht: Zwischen 2/5 und 3/5 liegt zum Beispiel 1/2.",
@@ -746,8 +746,8 @@
      "text": "Welche Zahl kommt direkt nach 2/5? Wähle die Antwort mit der richtigen Begründung."
     },
     "a": [
-     "3/5, weil der Zähler nur um 1 größer ist und der Nenner gleich bleibt.",
-     "Keine: Zwischen 2/5 und jedem größeren Bruch liegt immer noch ein weiterer Bruch.",
+     "3/5, weil der Zähler 2 + 1 = 3 nur um 1 größer ist und der Nenner gleich bleibt.",
+     "Keine: Zwischen 2/5 und 3/5 liegt (2/5 + 3/5) : 2 = 1/2, und so geht es immer weiter.",
      "2/4, weil man beim Nenner einen Schritt zurückgeht und der Bruch so wächst.",
      "3/6, weil man Zähler und Nenner um 1 erhöht und so immer den nächsten Bruch bekommt."
     ],
@@ -1265,10 +1265,10 @@
      "index": 1
     },
     {
-     "antwort": "(−4) · (−5) = 20; das ist größer als −4, aber kleiner als −5.",
+     "antwort": "Weiter weg von 0 heißt größer: −4 und −5 sind darum größer als (−4) · (−5) = 20.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "20 ist auch größer als −5: Jede positive Zahl ist größer als jede negative Zahl.",
+     "beschreibung": "Auf der Zahlengeraden ist rechts größer: 20 liegt rechts von −4 und −5. Der Abstand zu 0 ist der Betrag, nicht die Größe.",
      "index": 2
     }
    ],
@@ -1295,7 +1295,7 @@
     "a": [
      "(−4) · (−5) = −20; das ist kleiner als beide Faktoren, genau wie behauptet.",
      "(−4) · (−5) = −9; das liegt links von beiden Faktoren.",
-     "(−4) · (−5) = 20; das ist größer als −4, aber kleiner als −5.",
+     "Weiter weg von 0 heißt größer: −4 und −5 sind darum größer als (−4) · (−5) = 20.",
      "(−4) · (−5) = 20; das ist positiv und damit größer als beide Faktoren."
     ],
     "o": {
@@ -1367,7 +1367,7 @@
      "index": 0
     },
     {
-     "antwort": "Es ergibt 0,24, also mehr als 0,6, weil die Zahl 24 größer ist als die Zahl 6.",
+     "antwort": "Weil 24 größer als 6 ist, ist 0,4 · 0,6 = 0,24 auch größer als 0,6.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nachkommastellen wie ganze Zahlen verglichen: 0,24 < 0,60.",
@@ -1404,7 +1404,7 @@
     "a": [
      "Es ergibt 2,4, also mehr als 0,6, weil Malnehmen eine Zahl immer vergrößert.",
      "Es ergibt 0,24, also weniger als 0,6, weil man 0,6 weniger als einmal nimmt.",
-     "Es ergibt 0,24, also mehr als 0,6, weil die Zahl 24 größer ist als die Zahl 6.",
+     "Weil 24 größer als 6 ist, ist 0,4 · 0,6 = 0,24 auch größer als 0,6.",
      "Es ergibt 1,0, also mehr als 0,6, weil man die beiden Zahlen zusammenzählt."
     ],
     "o": {
@@ -1586,21 +1586,21 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Immer, weil ein Bruch nur ein Teil von etwas ist und Teile kleiner machen.",
+     "antwort": "Immer, weil ein Bruch ein Teil ist: 6 · 1/2 = 3, und so wird es bei jedem Bruch kleiner.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Brüche größer als 1 vergrößern: 6 · 5/3 = 10.",
      "index": 0
     },
     {
-     "antwort": "Nur wenn der Nenner größer als 3 ist, weil man dann durch mehr teilt.",
+     "antwort": "Nur wenn der Nenner größer als 3 ist, weil man dann durch mehr teilt: 6 · 5/4 < 6.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Es kommt auf Zähler und Nenner zusammen an: 6 · 5/4 = 7,5 ist größer als 6.",
      "index": 1
     },
     {
-     "antwort": "Nie, weil man beim Malnehmen immer mehr bekommt als vorher.",
+     "antwort": "Nie, weil Malnehmen immer vergrößert, so wie 6 · 3 = 18 größer ist als 6.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Mal einem Bruch kleiner als 1 verkleinert: 6 · 2/3 = 4.",
@@ -1619,6 +1619,14 @@
     [
      "6*5/4",
      "7.5"
+    ],
+    [
+     "6*1/2",
+     "3"
+    ],
+    [
+     "6*3",
+     "18"
     ]
    ],
    "aufgabe": {
@@ -1632,9 +1640,9 @@
      "text": "Wann wird eine positive Zahl kleiner, wenn man sie mit einem Bruch malnimmt?"
     },
     "a": [
-     "Immer, weil ein Bruch nur ein Teil von etwas ist und Teile kleiner machen.",
-     "Nur wenn der Nenner größer als 3 ist, weil man dann durch mehr teilt.",
-     "Nie, weil man beim Malnehmen immer mehr bekommt als vorher.",
+     "Immer, weil ein Bruch ein Teil ist: 6 · 1/2 = 3, und so wird es bei jedem Bruch kleiner.",
+     "Nur wenn der Nenner größer als 3 ist, weil man dann durch mehr teilt: 6 · 5/4 < 6.",
+     "Nie, weil Malnehmen immer vergrößert, so wie 6 · 3 = 18 größer ist als 6.",
      "Nur wenn der Bruch kleiner als 1 ist: 6 · 2/3 = 4, aber 6 · 5/3 = 10."
     ],
     "o": {
@@ -1805,33 +1813,28 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Es gibt keinen Modalwert, weil kein Wert häufiger ist als alle anderen.",
+     "antwort": "Der Modalwert ist 4 und 9, weil beide mehr als einmal vorkommen und das schon reicht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Zwei Werte können gemeinsam am häufigsten sein; dann sind beide Modalwerte.",
+     "beschreibung": "Modalwert ist der häufigste Wert: 9 kommt dreimal vor, 4 nur zweimal. Mehrmals vorkommen reicht nicht.",
      "index": 0
     },
     {
-     "antwort": "Nur 9 ist der Modalwert, weil von zwei gleich häufigen Werten immer der größere zählt.",
+     "antwort": "Der Modalwert ist 10, weil von den häufigen Werten immer der größte zählt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Eine Regel „der größere zählt“ gibt es nicht: Beide häufigsten Werte sind Modalwerte.",
+     "beschreibung": "Modalwert heißt häufigster Wert, nicht größter Wert: 10 kommt nur einmal vor.",
      "index": 1
     },
     {
-     "antwort": "Der Modalwert ist 6,5, weil man die beiden häufigsten Werte 4 und 9 mittelt.",
+     "antwort": "Der Modalwert ist 7, weil 7 in der Mitte der Liste 4, 9, 7, 9, 10, 4, 9 steht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die beiden Modalwerte gemittelt: Ein Modalwert ist immer ein Wert, der in der Liste vorkommt.",
+     "beschreibung": "Die Mitte der ungeordneten Liste ist kein Kennwert. Der Modalwert ist der häufigste Wert.",
      "index": 2
     }
    ],
-   "nachrechnung": [
-    [
-     "(4+9)/2",
-     "6.5"
-    ]
-   ],
+   "nachrechnung": [],
    "aufgabe": {
     "l": "kennwerte",
     "t": "kennwerte",
@@ -1840,19 +1843,19 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Welche Aussage über den Modalwert der Datenreihe 4, 4, 7, 9, 9, 10 stimmt?"
+     "text": "Welche Aussage über den Modalwert der Datenreihe 4, 9, 7, 9, 10, 4, 9 stimmt?"
     },
     "a": [
-     "Es gibt keinen Modalwert, weil kein Wert häufiger ist als alle anderen.",
-     "Nur 9 ist der Modalwert, weil von zwei gleich häufigen Werten immer der größere zählt.",
-     "Der Modalwert ist 6,5, weil man die beiden häufigsten Werte 4 und 9 mittelt.",
-     "4 und 9 sind beide Modalwerte, weil beide zweimal und damit am häufigsten vorkommen."
+     "Der Modalwert ist 4 und 9, weil beide mehr als einmal vorkommen und das schon reicht.",
+     "Der Modalwert ist 10, weil von den häufigen Werten immer der größte zählt.",
+     "Der Modalwert ist 7, weil 7 in der Mitte der Liste 4, 9, 7, 9, 10, 4, 9 steht.",
+     "Der Modalwert ist 9, weil 9 dreimal vorkommt und damit öfter als jeder andere Wert."
     ],
     "o": {
      "index": 3
     },
-    "w": "4 kommt zweimal vor, 9 auch zweimal, 7 und 10 je einmal. Die beiden häufigsten Werte sind 4 und 9, darum hat die Reihe zwei Modalwerte.",
-    "h": "Zähle für jeden Wert, wie oft er vorkommt."
+    "w": "4 kommt zweimal vor, 7 einmal, 9 dreimal, 10 einmal. Der häufigste Wert ist 9, also ist 9 der Modalwert. Dass 4 auch mehrmals vorkommt, reicht nicht: Es zählt nur der häufigste Wert.",
+    "h": "Zähle, wie oft jeder Wert vorkommt."
    }
   },
   {
@@ -2137,17 +2140,17 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Q₃ wird um 50 größer, weil der größte Wert zum oberen Viertel gehört.",
+     "antwort": "Q₃ wird um 50 größer, weil der größte Wert zum oberen Viertel der Liste gehört.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Q₃ ist ein einzelner Wert, hier der 6. Wert. Der 7. Wert verändert ihn nicht.",
+     "beschreibung": "Q₃ hängt nur von den Werten in der Mitte der oberen Hälfte ab (hier die beiden 8). Der größte Wert verändert sie nicht.",
      "index": 0
     },
     {
-     "antwort": "Q₃ wird um 50 : 4 = 12,5 größer, weil genau ein Viertel der ganzen Änderung auf Q₃ fällt.",
+     "antwort": "Q₃ wird um 50 : 4 = 12,5 größer, weil ein Viertel der Änderung auf Q₃ fällt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Q₃ wird nicht anteilig berechnet: Es ist ein Wert der geordneten Liste.",
+     "beschreibung": "Q₃ wird nicht anteilig berechnet: Es ist ein Wert der geordneten Liste, hier 8.",
      "index": 1
     },
     {
@@ -2162,6 +2165,14 @@
     [
      "50/4",
      "12.5"
+    ],
+    [
+     "(8+8)/2",
+     "8"
+    ],
+    [
+     "9+50",
+     "59"
     ]
    ],
    "aufgabe": {
@@ -2172,19 +2183,19 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Eine Datenreihe hat 7 Werte. Der größte Wert wird um 50 erhöht. Was passiert mit dem oberen Quartil Q₃, und warum?"
+     "text": "Die Datenreihe 2, 4, 5, 6, 8, 8, 9 hat das obere Quartil Q₃ = 8. Der größte Wert 9 wird um 50 auf 59 erhöht. Was passiert mit Q₃, und warum?"
     },
     "a": [
-     "Q₃ wird um 50 größer, weil der größte Wert zum oberen Viertel gehört.",
-     "Q₃ wird um 50 : 4 = 12,5 größer, weil genau ein Viertel der ganzen Änderung auf Q₃ fällt.",
+     "Q₃ wird um 50 größer, weil der größte Wert zum oberen Viertel der Liste gehört.",
+     "Q₃ wird um 50 : 4 = 12,5 größer, weil ein Viertel der Änderung auf Q₃ fällt.",
      "Q₃ wird kleiner, weil der Abstand zwischen Q₃ und dem größten Wert wächst.",
-     "Q₃ bleibt gleich, weil es der 6. Wert der geordneten Liste ist und nicht der größte."
+     "Q₃ bleibt 8, weil sich nur der größte Wert ändert und die Werte bei Q₃ gleich bleiben."
     ],
     "o": {
      "index": 3
     },
-    "w": "Bei 7 Werten ist der 4. Wert der Median, die obere Hälfte sind der 5., 6. und 7. Wert. Q₃ ist der mittlere davon, der 6. Wert. Ändert sich nur der 7. (größte) Wert, bleiben der 6. Wert und damit Q₃ gleich.",
-    "h": "Welcher Wert der geordneten Liste ist bei 7 Werten Q₃?"
+    "w": "Geordnet: 2, 4, 5, 6, 8, 8, 9. Q₃ ist die Mitte der oberen Hälfte; die Werte dort sind die beiden 8, ob man den Median mitzählt oder nicht. Wird nur der größte Wert 9 zu 59, bleiben diese Werte gleich: Q₃ bleibt 8. Der Mittelwert dagegen würde steigen.",
+    "h": "Welche Werte der geordneten Liste bestimmen Q₃? Ändert sich einer davon?"
    }
   },
   {
@@ -2501,24 +2512,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil eine neue Zahl den Mittelwert nie verändert, egal wie groß oder klein sie ist.",
+     "antwort": "Weil eine neue Zahl den Mittelwert nie verändert: Auch mit 10 wäre er (18 + 10) : 4 = 6.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Zu allgemein: Kommt 10 dazu, wird der Mittelwert (18 + 10) : 4 = 7.",
+     "beschreibung": "(18 + 10) : 4 = 7, nicht 6: Eine neue Zahl verändert den Mittelwert, wenn sie vom Mittelwert abweicht.",
      "index": 0
     },
     {
-     "antwort": "Weil 6 schon in der Liste steht und doppelte Werte nicht mitzählen.",
+     "antwort": "Weil man nur die alten Werte zählt: (3 + 7 + 8) : 3 = 6, die neue 6 zählt nicht mit.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "6 steht nicht in 3, 7, 8, und jeder Wert zählt mit, auch doppelte.",
+     "beschreibung": "Jeder Wert zählt mit. Mit der 6 sind es 4 Werte: 24 : 4 = 6.",
      "index": 2
     },
     {
-     "antwort": "Weil man die neue Zahl nur zur Summe zählt, aber nicht zur Anzahl.",
+     "antwort": "Weil man die neue Zahl nur zur Summe zählt, nicht zur Anzahl: 24 : 3 = 6.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Anzahl wächst auch: 24 : 3 wäre 8. Richtig ist 24 : 4 = 6.",
+     "beschreibung": "Die Anzahl wächst auch, und 24 : 3 wäre 8. Richtig ist 24 : 4 = 6.",
      "index": 3
     }
    ],
@@ -2532,7 +2543,7 @@
      "6"
     ],
     [
-     "(3+7+8+10)/4",
+     "(18+10)/4",
      "7"
     ],
     [
@@ -2551,10 +2562,10 @@
      "text": "Die Werte 3, 7, 8 haben den Mittelwert 6. Warum bleibt der Mittelwert 6, wenn die Zahl 6 dazukommt?"
     },
     "a": [
-     "Weil eine neue Zahl den Mittelwert nie verändert, egal wie groß oder klein sie ist.",
+     "Weil eine neue Zahl den Mittelwert nie verändert: Auch mit 10 wäre er (18 + 10) : 4 = 6.",
      "Weil die Summe um 6 auf 24 und die Anzahl um 1 auf 4 wächst, und 24 : 4 = 6.",
-     "Weil 6 schon in der Liste steht und doppelte Werte nicht mitzählen.",
-     "Weil man die neue Zahl nur zur Summe zählt, aber nicht zur Anzahl."
+     "Weil man nur die alten Werte zählt: (3 + 7 + 8) : 3 = 6, die neue 6 zählt nicht mit.",
+     "Weil man die neue Zahl nur zur Summe zählt, nicht zur Anzahl: 24 : 3 = 6."
     ],
     "o": {
      "index": 1
@@ -2619,10 +2630,10 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil über μ + σ etwa 16 % liegen und sich der Anteil mit jedem weiteren σ nach außen wieder halbiert.",
+     "antwort": "Weil zwischen μ und μ + 2σ genau 2,5 % der Werte liegen, also auch darüber.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Halbieren je σ ist keine Regel: Mit ihr kämen 8 % heraus. Richtig ist (100 % − 95 %) : 2.",
+     "beschreibung": "Innen und außen verwechselt: Zwischen μ und μ + 2σ liegen etwa 47,5 %, darüber etwa 2,5 %.",
      "index": 1
     },
     {
@@ -2646,8 +2657,8 @@
      "2.5"
     ],
     [
-     "16/2",
-     "8"
+     "95/2",
+     "47.5"
     ]
    ],
    "aufgabe": {
@@ -2662,7 +2673,7 @@
     },
     "a": [
      "Weil in μ ± 2σ etwa 95 % liegen, außerhalb 5 %, und wegen der Symmetrie die Hälfte davon oben.",
-     "Weil über μ + σ etwa 16 % liegen und sich der Anteil mit jedem weiteren σ nach außen wieder halbiert.",
+     "Weil zwischen μ und μ + 2σ genau 2,5 % der Werte liegen, also auch darüber.",
      "Weil 2σ etwa 10 % aller Werte umfasst und 2,5 % ein Viertel davon ist.",
      "Weil das nur gilt, wenn μ = 0 und σ = 1 ist; sonst ist der Anteil anders."
     ],
@@ -2729,10 +2740,10 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil man bei jeder Abweichung den kleineren Wert vom größeren abzieht.",
+     "antwort": "Weil man immer den kleineren Wert vom größeren abzieht: 2 + 5 + 1 + 4 = 0.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Dann wären alle Abweichungen positiv und die Summe 12. Abweichungen haben ein Vorzeichen.",
+     "beschreibung": "Dann wären alle Abweichungen positiv und die Summe 2 + 5 + 1 + 4 = 12. Abweichungen haben ein Vorzeichen.",
      "index": 0
     },
     {
@@ -2775,8 +2786,8 @@
      "text": "Werte: 12; 5; 9; 14; 10, Mittelwert 10. Warum ist die Summe aller Abweichungen vom Mittelwert 0?"
     },
     "a": [
-     "Weil man bei jeder Abweichung den kleineren Wert vom größeren abzieht.",
-     "Weil sich die Abweichungen nach oben (2 + 4 = 6) und nach unten (−5 − 1 = −6) genau aufheben.",
+     "Weil man immer den kleineren Wert vom größeren abzieht: 2 + 5 + 1 + 4 = 0.",
+     "Weil sich die Abweichungen nach oben (2 + 4) und nach unten (−5 − 1) genau aufheben.",
      "Weil man die Abweichungen quadriert und sich Quadrate gegenseitig aufheben.",
      "Weil die Werte zufällig so gewählt sind; bei anderen Werten ist sie nicht 0."
     ],
@@ -2877,7 +2888,7 @@
     },
     "a": [
      "Weil man erst ein Streudiagramm der Noten zeichnen muss, das die Ursache zeigt.",
-     "Weil eine Vergleichsgruppe ohne App fehlt; die Noten könnten auch aus anderen Gründen besser sein.",
+     "Weil eine Vergleichsgruppe ohne App fehlt; die Noten könnten auch so besser geworden sein.",
      "Weil ein Jahr zu kurz ist; nach zwei Jahren mit besseren Noten wäre es bewiesen.",
      "Weil bessere Noten immer Zufall sind und man Lernen nicht messen kann."
     ],
@@ -3044,24 +3055,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "B hat den höheren Zinssatz, weil B mit 50 € mehr Euro Zinsen zahlt.",
+     "antwort": "Weil eine Bank mit mehr Kapital immer einen kleineren Zinssatz geben muss.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Mehr Euro heißt nicht mehr Prozent: B bekommt dafür auch viel mehr Kapital.",
+     "beschreibung": "Das ist keine Regel. Hier ergibt die Rechnung 50 : 2 000 = 2,5 %, und das ist weniger als 3 %.",
      "index": 0
     },
     {
-     "antwort": "Beide haben denselben Zinssatz, weil B für das größere Kapital auch mehr Zinsen zahlt.",
+     "antwort": "Weil man die Zinsen durch 100 teilt: 50 : 100 = 0,5 und 30 : 100 = 0,3.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Für das doppelte Kapital wären beim selben Zinssatz 60 € nötig; 50 € sind weniger.",
+     "beschreibung": "Durch das Kapital teilen, nicht durch 100: 30 : 1 000 = 3 %.",
      "index": 1
     },
     {
-     "antwort": "A hat 30 % und B 50 %, weil man die Zinsen einfach durch 100 teilt.",
+     "antwort": "Weil B für das doppelte Kapital 70 € zahlen müsste, also mehr als doppelt so viel.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Zinsen durch Kapital, nicht durch 100: 30 : 1 000 = 3 %.",
+     "beschreibung": "Für den gleichen Zinssatz genügt das Doppelte, 60 €. B zahlt nur 50 €, darum ist sein Zinssatz kleiner.",
      "index": 2
     }
    ],
@@ -3075,8 +3086,16 @@
      "2.5"
     ],
     [
-     "2000*3/100",
+     "2*30",
      "60"
+    ],
+    [
+     "50/100",
+     "0.5"
+    ],
+    [
+     "30/100",
+     "0.3"
     ]
    ],
    "aufgabe": {
@@ -3087,13 +3106,13 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Bank A zahlt für 1 000 € im Jahr 30 € Zinsen, Bank B für 2 000 € im Jahr 50 € Zinsen. Welche Aussage über die Zinssätze stimmt?"
+     "text": "Bank A zahlt für 1 000 € im Jahr 30 € Zinsen, Bank B für 2 000 € im Jahr 50 € Zinsen. Warum hat B trotz mehr Euro Zinsen den kleineren Zinssatz?"
     },
     "a": [
-     "B hat den höheren Zinssatz, weil B mit 50 € mehr Euro Zinsen zahlt.",
-     "Beide haben denselben Zinssatz, weil B für das größere Kapital auch mehr Zinsen zahlt.",
-     "A hat 30 % und B 50 %, weil man die Zinsen einfach durch 100 teilt.",
-     "A hat 3 % und B nur 2,5 %, weil man die Zinsen auf das jeweilige Kapital bezieht."
+     "Weil eine Bank mit mehr Kapital immer einen kleineren Zinssatz geben muss.",
+     "Weil man die Zinsen durch 100 teilt: 50 : 100 = 0,5 und 30 : 100 = 0,3.",
+     "Weil B für das doppelte Kapital 70 € zahlen müsste, also mehr als doppelt so viel.",
+     "Weil 50 € von 2 000 € nur 2,5 % sind, 30 € von 1 000 € aber 3 %; es zählt der Anteil."
     ],
     "o": {
      "index": 3
@@ -3157,39 +3176,55 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Bei B brauchst du weniger Kapital, weil ein kleinerer Zinssatz auch weniger Geld verlangt.",
+     "antwort": "Weil man Zinsen mal Zinssatz rechnet: 24 · 3 = 72 ist kleiner als 24 · 4 = 96.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Umgekehrt: Je kleiner der Zinssatz, desto mehr Kapital braucht man für dieselben Zinsen.",
+     "beschreibung": "Kapital = Zinsen · 100 : Zinssatz, nicht Zinsen · Zinssatz.",
      "index": 0
     },
     {
-     "antwort": "Bei beiden brauchst du gleich viel, weil die Zinsen mit 24 € gleich sind.",
+     "antwort": "Weil der Zinssatz um 1 Prozentpunkt kleiner ist und man dafür 100 € mehr braucht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gleiche Zinsen bei verschiedenen Zinssätzen brauchen verschiedenes Kapital: 600 € und 800 €.",
+     "beschreibung": "Der Unterschied ist 800 € − 600 € = 200 €. Man rechnet mit dem Anteil, nicht mit festen Beträgen.",
      "index": 2
     },
     {
-     "antwort": "Bei B brauchst du 1 € mehr, weil der Zinssatz um 1 Prozentpunkt kleiner ist.",
+     "antwort": "Weil 3 % von 24 € nur 0,72 € sind, aber 4 % von 24 € schon 0,96 €.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Prozentpunkte sind keine Euro: 24 · 100 : 3 = 800 €, also 200 € mehr.",
+     "beschreibung": "Prozent von den Zinsen gerechnet: Die 24 € sind die Zinsen; gesucht ist das Kapital, von dem sie 3 % sind.",
      "index": 3
     }
    ],
    "nachrechnung": [
     [
-     "24*100/4",
-     "600"
-    ],
-    [
      "24*100/3",
      "800"
     ],
     [
+     "24*100/4",
+     "600"
+    ],
+    [
+     "24*3",
+     "72"
+    ],
+    [
+     "24*4",
+     "96"
+    ],
+    [
      "800-600",
      "200"
+    ],
+    [
+     "24*3/100",
+     "0.72"
+    ],
+    [
+     "24*4/100",
+     "0.96"
     ]
    ],
    "aufgabe": {
@@ -3200,13 +3235,13 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Du willst im Jahr 24 € Zinsen bekommen. Bank A zahlt 4 %, Bank B zahlt 3 %. Welche Aussage stimmt?"
+     "text": "Du willst im Jahr 24 € Zinsen bekommen. Bank A zahlt 4 %, Bank B zahlt 3 %. Warum brauchst du bei B mehr Kapital?"
     },
     "a": [
-     "Bei B brauchst du weniger Kapital, weil ein kleinerer Zinssatz auch weniger Geld verlangt.",
-     "Bei B brauchst du mehr Kapital, 800 € statt 600 €, weil jeder Euro weniger bringt.",
-     "Bei beiden brauchst du gleich viel, weil die Zinsen mit 24 € gleich sind.",
-     "Bei B brauchst du 1 € mehr, weil der Zinssatz um 1 Prozentpunkt kleiner ist."
+     "Weil man Zinsen mal Zinssatz rechnet: 24 · 3 = 72 ist kleiner als 24 · 4 = 96.",
+     "Weil bei 3 % jeder Euro weniger Zinsen bringt: 24 · 100 : 3 = 800 € statt 600 €.",
+     "Weil der Zinssatz um 1 Prozentpunkt kleiner ist und man dafür 100 € mehr braucht.",
+     "Weil 3 % von 24 € nur 0,72 € sind, aber 4 % von 24 € schon 0,96 €."
     ],
     "o": {
      "index": 1
@@ -3487,7 +3522,7 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil f den Grad 4 hat und Funktionen mit geradem Grad nie negativ werden.",
+     "antwort": "Weil f den Grad 2 + 2 = 4 hat und Funktionen mit geradem Grad nie negativ werden.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Gerader Grad reicht nicht: x² − 1 hat Grad 2 und ist bei x = 0 negativ.",
@@ -3525,7 +3560,7 @@
      "text": "Warum verläuft der Graph von f(x) = (x + 3)² · (x − 2)² nirgends unterhalb der x-Achse?"
     },
     "a": [
-     "Weil f den Grad 4 hat und Funktionen mit geradem Grad nie negativ werden.",
+     "Weil f den Grad 2 + 2 = 4 hat und Funktionen mit geradem Grad nie negativ werden.",
      "Weil der Leitkoeffizient positiv ist und der Graph deshalb überall oben liegt.",
      "Weil −3 und 2 doppelte Nullstellen sind und der Graph dort die x-Achse jeweils schneidet.",
      "Weil beide Faktoren Quadrate und damit nie negativ sind; also ist auch f(x) ≥ 0."
@@ -3957,7 +3992,7 @@
     },
     "a": [
      "m = 0, weil die x-Werte gleich sind und die Gerade darum waagrecht ist.",
-     "Keine, weil x₂ − x₁ = 0 ist und man durch 0 nicht teilen kann.",
+     "Sie ist nicht definiert, weil x₂ − x₁ = 0 ist und man durch 0 nicht teilen kann.",
      "Die Steigung ist 4, weil man nur die y-Werte vergleicht: 6 − 2 = 4.",
      "m = −4, weil man durch den x-Wert −1 teilt: 4 : (−1) = −4."
     ],
@@ -4068,7 +4103,7 @@
     "a": [
      "Weil P nicht auf der y-Achse liegt; ein Punkt auf der y-Achse würde reichen.",
      "Weil man aus einem Punkt nur Ursprungsgeraden aufstellt, und P ist nicht O.",
-     "Weil P nur eine Gleichung für zwei Unbekannte m und t liefert; durch P gehen viele Geraden.",
+     "Weil P nur eine Gleichung für zwei Unbekannte m und t liefert: 3 = 2m + t.",
      "Weil 3 : 2 keine ganze Zahl ist und die Steigung m ganzzahlig sein muss."
     ],
     "o": {
@@ -4173,7 +4208,7 @@
     },
     "a": [
      "Weil parallele Geraden immer waagrecht sind, g und h aber schräg verlaufen.",
-     "Weil sie die Steigung 2 und zugleich −1 haben müsste, eine Gerade aber nur eine Steigung hat.",
+     "Weil sie Steigung 2 und zugleich −1 haben müsste, aber nur eine Steigung hat.",
      "Weil man dafür die Steigungen addiert: 2 + (−1) = 1, und 1 passt zu keiner.",
      "Weil g und h verschiedene y-Achsenabschnitte haben, nämlich 1 und 4."
     ],
@@ -4284,7 +4319,7 @@
     "a": [
      "Die Waagrechte y = 1, weil man die Steigung m = 0 nicht einsetzen darf.",
      "Die Gerade mit m = 3, weil 3 schon im Term steht und nicht doppelt vorkommen darf.",
-     "Die Senkrechte x = 3, weil sie keine Steigung hat und sich nicht als y = m · … schreiben lässt.",
+     "Die Senkrechte x = 3, weil sie keine Steigung m hat und so nicht ins Büschel passt.",
      "Die Gerade durch den Ursprung, weil das Büschel nur Geraden durch Z enthält."
     ],
     "o": {
@@ -4394,7 +4429,7 @@
     "a": [
      "Die Waagrechte y = 3, weil die Steigung m = 0 im Büschel verboten ist.",
      "Die Gerade mit m = −2, weil −2 schon die x-Koordinate von Z ist.",
-     "Die Senkrechte x = −2, weil sie keine Steigung hat und nicht in der Form y = m · … steht.",
+     "Die Senkrechte x = −2, weil eine senkrechte Gerade keine Steigung m besitzt.",
      "Die Gerade durch den Ursprung, weil O auf keiner Büschelgeraden liegen kann."
     ],
     "o": {
@@ -5014,10 +5049,10 @@
      "index": 2
     },
     {
-     "antwort": "Weil beim Drachen nur die gegenüberliegenden Seiten gleich lang sind, nicht alle vier.",
+     "antwort": "Weil eine Raute kein Drachen ist und darum auch kein Drachen eine Raute sein kann.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Beim Drachen sind benachbarte Seiten gleich lang, nicht gegenüberliegende.",
+     "beschreibung": "Richtung verwechselt: Jede Raute ist ein Drachen (je zwei benachbarte Seiten sind gleich lang). Nur umgekehrt gilt es nicht.",
      "index": 3
     }
    ],
@@ -5033,10 +5068,10 @@
      "text": "Warum ist nicht jedes Drachenviereck eine Raute?"
     },
     "a": [
-     "Weil ein Drachen mit 2 cm, 2 cm, 6 cm und 6 cm keine vier gleich langen Seiten hat.",
+     "Weil beim Drachen nur je zwei benachbarte Seiten gleich lang sind, z. B. 2, 2, 6 und 6 cm.",
      "Weil ein Drachenviereck keine Symmetrieachse hat, eine Raute aber schon.",
      "Weil eine Raute immer vier rechte Winkel hat und ein Drachenviereck nie.",
-     "Weil beim Drachen nur die gegenüberliegenden Seiten gleich lang sind, nicht alle vier."
+     "Weil eine Raute kein Drachen ist und darum auch kein Drachen eine Raute sein kann."
     ],
     "o": {
      "index": 0
@@ -5954,7 +5989,7 @@
     },
     "a": [
      "Einer, denn der gesuchte Punkt liegt genau in der Mitte zwischen A und B.",
-     "Zwei, denn die Kreise um A und B mit 3 cm schneiden sich, und das höchstens zweimal.",
+     "Zwei, denn 3 cm + 3 cm > 4 cm: Die Kreise um A und B schneiden sich, und zwar in zwei Punkten.",
      "Keiner, denn 3 cm + 3 cm = 6 cm ist mehr als 4 cm, darum treffen sich die Kreise nicht.",
      "Unendlich viele, denn beide Kreise haben denselben Radius und liegen aufeinander."
     ],
@@ -6737,10 +6772,10 @@
      "index": 0
     },
     {
-     "antwort": "Weil eine Lösung immer größer sein muss als die Zahl im Zähler rechts.",
+     "antwort": "Weil links und rechts verschiedene Zähler stehen und es darum gar keine Lösung geben kann.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "So eine Regel gibt es nicht. Entscheidend ist, ob ein Nenner 0 wird.",
+     "beschreibung": "Verschiedene Zähler schließen keine Lösung aus: x + 5 = 7 hätte eine Lösung, wenn der Nenner dort nicht 0 würde.",
      "index": 1
     },
     {
@@ -6777,7 +6812,7 @@
     },
     "a": [
      "Weil beim Malnehmen mit dem Nenner ein Fehler passiert ist; richtig ist x = 12.",
-     "Weil eine Lösung immer größer sein muss als die Zahl im Zähler rechts.",
+     "Weil links und rechts verschiedene Zähler stehen und es darum gar keine Lösung geben kann.",
      "Weil x = 2 links 7/0 und rechts 7/0 ergibt, und das sind zwei verschiedene Zahlen.",
      "Weil der Nenner x − 2 für x = 2 zu 0 wird, und durch 0 kann man nicht teilen."
     ],
@@ -7072,28 +7107,36 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "(25 | 15), denn 25 + 15 = 40, und mehr muss man nicht prüfen.",
+     "antwort": "Weil man bei Summe und Differenz immer zuerst die Differenz prüfen muss.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Nur eine Bedingung geprüft: Die Differenz ist 25 − 15 = 10, nicht 8.",
+     "beschreibung": "Die Reihenfolge ist egal; entscheidend ist, dass beide Bedingungen stimmen.",
      "index": 0
     },
     {
-     "antwort": "(32 | 8), denn 32 + 8 = 40, und die 8 kommt als Differenz vor.",
+     "antwort": "Weil 25 + 15 nicht 40 ist, sondern 30; schon die erste Bedingung stimmt nicht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die 8 ist hier eine der Zahlen. Die Differenz wäre 32 − 8 = 24.",
+     "beschreibung": "25 + 15 = 40 stimmt. Falsch ist die Differenz: 25 − 15 = 10.",
      "index": 1
     },
     {
-     "antwort": "(20 | 20), denn man teilt die Summe 40 gerecht auf die beiden Zahlen auf.",
+     "antwort": "Weil es keine zwei Zahlen mit der Summe 40 und der Differenz 8 geben kann.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Differenz wäre 0, nicht 8.",
+     "beschreibung": "Es gibt sie: 24 + 16 = 40 und 24 − 16 = 8.",
      "index": 3
     }
    ],
    "nachrechnung": [
+    [
+     "25-15",
+     "10"
+    ],
+    [
+     "25+15",
+     "40"
+    ],
     [
      "24+16",
      "40"
@@ -7101,18 +7144,6 @@
     [
      "24-16",
      "8"
-    ],
-    [
-     "25-15",
-     "10"
-    ],
-    [
-     "32-8",
-     "24"
-    ],
-    [
-     "(40+8)/2",
-     "24"
     ]
    ],
    "aufgabe": {
@@ -7123,19 +7154,19 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Für zwei Zahlen gilt: Ihre Summe ist 40, ihre Differenz ist 8. Welches Zahlenpaar ist die Lösung, und welche Prüfung zeigt das?"
+     "text": "Für zwei Zahlen gilt: Ihre Summe ist 40, ihre Differenz ist 8. Jemand sagt: „(25 | 15) ist die Lösung, weil 25 + 15 = 40 ist.“ Warum reicht diese Prüfung nicht?"
     },
     "a": [
-     "(25 | 15), denn 25 + 15 = 40, und mehr muss man nicht prüfen.",
-     "(32 | 8), denn 32 + 8 = 40, und die 8 kommt als Differenz vor.",
-     "(24 | 16), denn 24 + 16 = 40 und 24 − 16 = 8: Beide Bedingungen stimmen.",
-     "(20 | 20), denn man teilt die Summe 40 gerecht auf die beiden Zahlen auf."
+     "Weil man bei Summe und Differenz immer zuerst die Differenz prüfen muss.",
+     "Weil 25 + 15 nicht 40 ist, sondern 30; schon die erste Bedingung stimmt nicht.",
+     "Weil eine Lösung beide Bedingungen erfüllen muss, und 25 − 15 = 10 ist nicht 8.",
+     "Weil es keine zwei Zahlen mit der Summe 40 und der Differenz 8 geben kann."
     ],
     "o": {
      "index": 2
     },
-    "w": "x + y = 40 und x − y = 8. Addiert: 2x = 48, also x = 24 und y = 16. Probe: 24 + 16 = 40 und 24 − 16 = 8. (25 | 15) erfüllt nur die erste Bedingung, darum ist es keine Lösung.",
-    "h": "Prüfe bei jedem Paar beide Bedingungen."
+    "w": "Eine Lösung muss alle Bedingungen erfüllen. 25 + 15 = 40 stimmt, aber 25 − 15 = 10 ≠ 8. Die Lösung ist (24 | 16): 24 + 16 = 40 und 24 − 16 = 8.",
+    "h": "Prüfe beide Bedingungen."
    }
   },
   {
@@ -7194,32 +7225,28 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Nach 12 h sind beide gleich hoch; danach ist A größer, weil A höher angefangen hat.",
+     "antwort": "Weil A höher angefangen hat und deshalb auch früher kleiner werden muss.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Den Höhenunterschied als Zeit genommen: 30 − 4x = 18 − x ergibt 12 = 3x, also x = 4.",
+     "beschreibung": "Die Anfangshöhe ist nach dem Treffpunkt egal; es zählt, wer pro Stunde mehr verliert.",
      "index": 0
     },
     {
-     "antwort": "Nach 2,4 h sind beide gleich hoch; danach ist B kleiner, weil B kleiner anfängt.",
+     "antwort": "Weil die Kerzen nach 4 h tauschen: Jede brennt jetzt so schnell wie vorher die andere.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Raten addiert: 12 : (4 + 1). Weil beide kürzer werden, holt A nur 4 − 1 = 3 cm pro Stunde auf.",
+     "beschreibung": "Die Brenngeschwindigkeit bleibt gleich: A 4 cm, B 1 cm pro Stunde.",
      "index": 1
     },
     {
-     "antwort": "Sie sind nie gleich hoch, weil A von Anfang an höher ist als B.",
+     "antwort": "Weil 30 − 18 = 12 cm Vorsprung nach 4 h aufgebraucht sind und A dann stehen bleibt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "A brennt schneller ab und holt B ein: nach 4 Stunden.",
+     "beschreibung": "A bleibt nicht stehen: Sie brennt weiter mit 4 cm pro Stunde. Deshalb wird sie nach 4 h kleiner als B, bis sie nach 7,5 h abgebrannt ist.",
      "index": 2
     }
    ],
    "nachrechnung": [
-    [
-     "(30-18)/(4-1)",
-     "4"
-    ],
     [
      "30-4*4",
      "14"
@@ -7229,8 +7256,12 @@
      "14"
     ],
     [
-     "(30-18)/(4+1)",
-     "2.4"
+     "30/4",
+     "7.5"
+    ],
+    [
+     "30-18",
+     "12"
     ]
    ],
    "aufgabe": {
@@ -7241,19 +7272,19 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Kerze A ist 30 cm hoch und brennt 4 cm pro Stunde ab, Kerze B ist 18 cm hoch und brennt 1 cm pro Stunde ab. Wann sind beide gleich hoch, und welche ist danach kleiner?"
+     "text": "Kerze A ist 30 cm hoch und brennt 4 cm pro Stunde ab, Kerze B ist 18 cm hoch und brennt 1 cm pro Stunde ab. Nach 4 Stunden sind beide 14 cm hoch. Warum ist A danach kleiner als B, bis A abgebrannt ist?"
     },
     "a": [
-     "Nach 12 h sind beide gleich hoch; danach ist A größer, weil A höher angefangen hat.",
-     "Nach 2,4 h sind beide gleich hoch; danach ist B kleiner, weil B kleiner anfängt.",
-     "Sie sind nie gleich hoch, weil A von Anfang an höher ist als B.",
-     "Nach 4 h sind beide 14 cm hoch; danach ist A kleiner, weil A schneller abbrennt."
+     "Weil A höher angefangen hat und deshalb auch früher kleiner werden muss.",
+     "Weil die Kerzen nach 4 h tauschen: Jede brennt jetzt so schnell wie vorher die andere.",
+     "Weil 30 − 18 = 12 cm Vorsprung nach 4 h aufgebraucht sind und A dann stehen bleibt.",
+     "Weil A jede Stunde 4 cm verliert, B nur 1 cm; ab gleicher Höhe wird A also schneller kürzer."
     ],
     "o": {
      "index": 3
     },
-    "w": "30 − 4x = 18 − x ergibt 12 = 3x, also x = 4. Dann sind beide 30 − 16 = 14 cm hoch. Danach wird A jede Stunde 4 cm kürzer, B nur 1 cm: A ist kleiner.",
-    "h": "Löse 30 − 4x = 18 − x. Welche Kerze wird schneller kürzer?"
+    "w": "Nach 4 h: A hat 30 − 16 = 14 cm, B hat 18 − 4 = 14 cm. Danach verliert A pro Stunde 4 cm, B nur 1 cm, also wird A kleiner als B. Das gilt, bis A nach 30 : 4 = 7,5 h abgebrannt ist.",
+    "h": "Vergleiche, wie viel jede Kerze pro Stunde verliert."
    }
   },
   {
@@ -7422,31 +7453,35 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil die 7 dann verschwindet, und eine Zahl, die verschwindet, verändert gar nichts mehr.",
+     "antwort": "Weil x auf beiden Seiten dieselbe Zahl ist und man darum auch 7 und 1 streichen darf.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Es kommt darauf an, dass auf beiden Seiten dasselbe passiert. Nur dann bleibt die Gleichung wahr.",
+     "beschreibung": "7 und 1 sind verschieden; man darf nur gleich viel von beiden Seiten wegnehmen.",
      "index": 1
     },
     {
-     "antwort": "Weil man nur links abziehen muss; auf der rechten Seite ist es freiwillig.",
+     "antwort": "Weil sich 2x und 3x zu x wegkürzen und dabei auf keiner Seite etwas passiert.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Zieht man nur links ab, stimmt die Gleichung nicht mehr: x = 12 wäre falsch.",
+     "beschreibung": "Abziehen ist kein Kürzen: 3x − 2x = x, und links bleibt 7.",
      "index": 2
     },
     {
-     "antwort": "Weil 7 kleiner als 12 ist; eine größere Zahl dürfte man nicht abziehen.",
+     "antwort": "Weil man links abziehen und rechts dazuzählen muss, damit es ausgeglichen bleibt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Man darf jede Zahl abziehen, auch eine größere, wenn man es auf beiden Seiten tut.",
+     "beschreibung": "Auf beiden Seiten dasselbe tun: links und rechts 2x abziehen.",
      "index": 3
     }
    ],
    "nachrechnung": [
     [
-     "12-7",
-     "5"
+     "2*6+7",
+     "19"
+    ],
+    [
+     "3*6+1",
+     "19"
     ]
    ],
    "aufgabe": {
@@ -7457,19 +7492,19 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Warum darf man bei der Gleichung x + 7 = 12 auf beiden Seiten 7 abziehen?"
+     "text": "Warum darf man bei der Gleichung 2x + 7 = 3x + 1 auf beiden Seiten 2x abziehen, obwohl man x nicht kennt?"
     },
     "a": [
-     "Weil beide Seiten gleich groß sind und gleich bleiben, wenn man von beiden gleich viel wegnimmt.",
-     "Weil die 7 dann verschwindet, und eine Zahl, die verschwindet, verändert gar nichts mehr.",
-     "Weil man nur links abziehen muss; auf der rechten Seite ist es freiwillig.",
-     "Weil 7 kleiner als 12 ist; eine größere Zahl dürfte man nicht abziehen."
+     "Weil 2x auf beiden Seiten für dieselbe Zahl steht; gleich viel wegnehmen erhält die Gleichheit.",
+     "Weil x auf beiden Seiten dieselbe Zahl ist und man darum auch 7 und 1 streichen darf.",
+     "Weil sich 2x und 3x zu x wegkürzen und dabei auf keiner Seite etwas passiert.",
+     "Weil man links abziehen und rechts dazuzählen muss, damit es ausgeglichen bleibt."
     ],
     "o": {
      "index": 0
     },
-    "w": "x + 7 und 12 sind gleich groß. Nimmt man von beiden 7 weg, sind x und 12 − 7 = 5 wieder gleich groß, wie bei einer Waage, von der man links und rechts gleich viel wegnimmt. Die neue Gleichung x = 5 hat dieselbe Lösung.",
-    "h": "Denke an eine Waage im Gleichgewicht."
+    "w": "2x steht für dieselbe Zahl, egal wie groß x ist. Nimmt man auf beiden Seiten 2x weg, bleiben beide Seiten gleich groß: 7 = x + 1, also x = 6. Probe: 2 · 6 + 7 = 19 und 3 · 6 + 1 = 19.",
+    "h": "Denke an eine Waage: Was passiert, wenn auf beiden Seiten gleich viel weggenommen wird?"
    }
   },
   {
@@ -7645,17 +7680,17 @@
      "index": 1
     },
     {
-     "antwort": "Weil jede Funktion vom Grad 5 durch den Ursprung geht und 0 eine Nullstelle ist.",
+     "antwort": "Weil jede Funktion vom Grad 5 durch den Ursprung geht, also f(0) = 0 ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "x⁵ + 1 hat Grad 5 und geht nicht durch den Ursprung.",
      "index": 2
     },
     {
-     "antwort": "Weil der übrige Faktor quadratisch ist und deshalb zwei weitere Nullstellen hat.",
+     "antwort": "Weil der übrige Faktor den Grad 5 − 4 + 1 = 2 hat und zwei Nullstellen liefert.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "4 + 2 = 6 ist mehr als 5: Der übrige Faktor hat den Grad 5 − 4 = 1.",
+     "beschreibung": "Der übrige Faktor hat den Grad 5 − 4 = 1, nicht 2.",
      "index": 3
     }
    ],
@@ -7682,8 +7717,8 @@
     "a": [
      "Weil f(x) = (x − a)⁴ · (cx + d) mit c ≠ 0 ist; der lineare Faktor wird bei x = −d/c null.",
      "Weil jede ganzrationale Funktion genau so viele verschiedene Nullstellen hat wie ihr Grad angibt.",
-     "Weil jede Funktion vom Grad 5 durch den Ursprung geht und 0 eine Nullstelle ist.",
-     "Weil der übrige Faktor quadratisch ist und deshalb zwei weitere Nullstellen hat."
+     "Weil jede Funktion vom Grad 5 durch den Ursprung geht, also f(0) = 0 ist.",
+     "Weil der übrige Faktor den Grad 5 − 4 + 1 = 2 hat und zwei Nullstellen liefert."
     ],
     "o": {
      "index": 0
@@ -8084,7 +8119,7 @@
      "index": 0
     },
     {
-     "antwort": "Weil 64 durch 2 teilbar ist und man darum auch die Zahl −2 nehmen darf.",
+     "antwort": "Weil 64 : 2 = 32 eine ganze Zahl ist und man darum auch die Zahl −2 nehmen darf.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Teilbarkeit spielt keine Rolle. Es kommt auf den geraden Exponenten an.",
@@ -8125,7 +8160,7 @@
     "a": [
      "Weil jede Gleichung xⁿ = c genau zwei Lösungen hat, egal wie n ist.",
      "Weil sich bei geradem Exponenten die Minuszeichen paarweise aufheben: (−2)⁶ = 64.",
-     "Weil 64 durch 2 teilbar ist und man darum auch die Zahl −2 nehmen darf.",
+     "Weil 64 : 2 = 32 eine ganze Zahl ist und man darum auch die Zahl −2 nehmen darf.",
      "Weil −2 kleiner ist als 2 und kleinere Zahlen hier auch passen."
     ],
     "o": {
@@ -8529,24 +8564,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "D = 49 und √D = 7, also x = 5 ± 7, das ergibt die beiden ganzen Zahlen 12 und −2.",
+     "antwort": "Die Aussage stimmt: D = 49 = 7², also x = 5 ± 7, das sind die ganzen Zahlen 12 und −2.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das Teilen durch 2a = 6 vergessen: x = (5 ± 7) : 6.",
+     "beschreibung": "Das Teilen durch 2a = 6 vergessen: x = (5 ± 7) : 6, also 2 oder −1/3.",
      "index": 1
     },
     {
-     "antwort": "D = 1 und √D = 1, also x = (5 ± 1) : 6, das ergibt 1 und 2/3.",
+     "antwort": "Die Aussage stimmt: D = 25 − 24 = 1, also x = (5 + 1) : 6 = 1, eine ganze Zahl.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "D falsch: b² − 4ac = 25 − 4 · 3 · (−2) = 49. Das Vorzeichen von c beachten.",
+     "beschreibung": "Vorzeichen von c falsch: D = 25 − 4 · 3 · (−2) = 49. Außerdem fehlt die zweite Lösung.",
      "index": 2
     },
     {
-     "antwort": "D = 49 ist keine Quadratzahl, darum sind die Lösungen nicht ganz.",
+     "antwort": "Die Aussage ist falsch, weil 49 keine Quadratzahl ist und √49 keine ganze Zahl.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "49 = 7² ist eine Quadratzahl. Der Bruch entsteht erst beim Teilen durch 2a.",
+     "beschreibung": "49 = 7² ist eine Quadratzahl. Der Bruch entsteht erst beim Teilen durch 2a = 6.",
      "index": 3
     }
    ],
@@ -8568,16 +8603,8 @@
      "1"
     ],
     [
-     "5+7",
-     "12"
-    ],
-    [
-     "5-7",
-     "-2"
-    ],
-    [
-     "(5-1)/6",
-     "2/3"
+     "(5+1)/6",
+     "1"
     ]
    ],
    "aufgabe": {
@@ -8588,13 +8615,13 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Stimmt es: Ist die Diskriminante eine Quadratzahl, dann sind die Lösungen ganze Zahlen? Welche Rechnung an 3x² − 5x − 2 = 0 klärt das richtig?"
+     "text": "Stimmt es: Ist die Diskriminante eine Quadratzahl, dann sind die Lösungen ganze Zahlen? Prüfe an 3x² − 5x − 2 = 0."
     },
     "a": [
-     "D = 49 und √D = 7, aber x = (5 − 7) : 6 = −1/3; man teilt noch durch 2a = 6.",
-     "D = 49 und √D = 7, also x = 5 ± 7, das ergibt die beiden ganzen Zahlen 12 und −2.",
-     "D = 1 und √D = 1, also x = (5 ± 1) : 6, das ergibt 1 und 2/3.",
-     "D = 49 ist keine Quadratzahl, darum sind die Lösungen nicht ganz."
+     "Die Aussage ist falsch: D = 49 = 7², aber x = (5 − 7) : 6 = −1/3 ist keine ganze Zahl.",
+     "Die Aussage stimmt: D = 49 = 7², also x = 5 ± 7, das sind die ganzen Zahlen 12 und −2.",
+     "Die Aussage stimmt: D = 25 − 24 = 1, also x = (5 + 1) : 6 = 1, eine ganze Zahl.",
+     "Die Aussage ist falsch, weil 49 keine Quadratzahl ist und √49 keine ganze Zahl."
     ],
     "o": {
      "index": 0
@@ -9106,24 +9133,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "L = ℚ, denn das x fällt weg, und dann darf man jede Zahl einsetzen.",
+     "antwort": "Weil das x wegfällt, und ohne x kann eine Ungleichung nie eine Lösung haben.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Fällt x weg, entscheidet die übrige Aussage: −2 ≥ 5 ist falsch, also passt keine Zahl.",
+     "beschreibung": "Fällt x weg, entscheidet die Restaussage: Bei 5 ≥ −2 wäre jede Zahl eine Lösung.",
      "index": 0
     },
     {
-     "antwort": "x ≥ 7, denn man bringt die Zahlen auf eine Seite: 5 + 2 = 7.",
+     "antwort": "Weil 5 + 2 = 7 ist und x dafür größer als 7 sein müsste, was nicht geht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das x ist weggefallen; 7 ist keine Grenze für x.",
+     "beschreibung": "x ist weggefallen; 7 ist keine Grenze für x.",
      "index": 1
     },
     {
-     "antwort": "x ≤ 0, denn 3x − 3x = 0, und das bleibt als Grenze stehen.",
+     "antwort": "Weil man durch 3x − 3x = 0 teilen müsste, und durch 0 teilt man nicht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "0 ist der Rest der x-Glieder, keine Grenze für x.",
+     "beschreibung": "Man teilt nicht, man zieht 3x ab und erhält −2 ≥ 5.",
      "index": 2
     }
    ],
@@ -9141,13 +9168,13 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Was ist die Lösungsmenge von 3x − 2 ≥ 3x + 5, und warum?"
+     "text": "Warum hat die Ungleichung 3x − 2 ≥ 3x + 5 keine Lösung?"
     },
     "a": [
-     "L = ℚ, denn das x fällt weg, und dann darf man jede Zahl einsetzen.",
-     "x ≥ 7, denn man bringt die Zahlen auf eine Seite: 5 + 2 = 7.",
-     "x ≤ 0, denn 3x − 3x = 0, und das bleibt als Grenze stehen.",
-     "L = { }, denn nach − 3x bleibt −2 ≥ 5, und das ist für kein x wahr."
+     "Weil das x wegfällt, und ohne x kann eine Ungleichung nie eine Lösung haben.",
+     "Weil 5 + 2 = 7 ist und x dafür größer als 7 sein müsste, was nicht geht.",
+     "Weil man durch 3x − 3x = 0 teilen müsste, und durch 0 teilt man nicht.",
+     "Weil nach − 3x die Aussage −2 ≥ 5 übrig bleibt, und die ist für kein x wahr."
     ],
     "o": {
      "index": 3
@@ -9718,7 +9745,7 @@
      "text": "Warum ist der Graph der indirekten Proportionalität y = 24/x keine Gerade?"
     },
     "a": [
-     "Weil die Abnahme ungleichmäßig ist: 1 ↦ 24, 2 ↦ 12, 3 ↦ 8, erst 12 weniger, dann nur 4.",
+     "Weil y ungleichmäßig abnimmt: 24, 12, 8 – erst 12 weniger, dann nur 4.",
      "Weil er steigt; eine fallende Gerade wäre eine direkte Proportionalität.",
      "Weil x · y gleich bleibt und Geraden immer durch den Ursprung gehen.",
      "Weil man ihn nur für x > 0 zeichnet und Geraden unendlich lang sind."
@@ -10344,17 +10371,17 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Es bleibt gleich, denn Volumen und Oberfläche wachsen beide mit dem Radius.",
+     "antwort": "Es bleibt gleich, denn beide wachsen mit dem Radius, also 3 : 3 = 1.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Sie wachsen verschieden schnell: das Volumen mit r³, die Oberfläche mit r².",
      "index": 1
     },
     {
-     "antwort": "Es verneunfacht sich, denn das Volumen wächst mit r³ und die Oberfläche mit r.",
+     "antwort": "Es verneunfacht sich, denn das Volumen wächst mit r³ und die Oberfläche mit r: 27 : 3 = 9.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Oberfläche wächst mit r², nicht mit r.",
+     "beschreibung": "Die Oberfläche wächst mit r², nicht mit r: 27 : 9 = 3.",
      "index": 2
     },
     {
@@ -10368,6 +10395,10 @@
    "nachrechnung": [
     [
      "(4/3*3**3/(4*3**2))/(4/3*1/(4*1))",
+     "3"
+    ],
+    [
+     "27/9",
      "3"
     ]
    ],
@@ -10383,8 +10414,8 @@
     },
     "a": [
      "Es verdreifacht sich, denn (4/3 · π · r³) : (4 · π · r²) = r : 3.",
-     "Es bleibt gleich, denn Volumen und Oberfläche wachsen beide mit dem Radius.",
-     "Es verneunfacht sich, denn das Volumen wächst mit r³ und die Oberfläche mit r.",
+     "Es bleibt gleich, denn beide wachsen mit dem Radius, also 3 : 3 = 1.",
+     "Es verneunfacht sich, denn das Volumen wächst mit r³ und die Oberfläche mit r: 27 : 3 = 9.",
      "Es wird ein Drittel so groß, denn die Oberfläche wächst schneller als das Volumen."
     ],
     "o": {
@@ -10450,7 +10481,7 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Ein Zylinder mit Radius 8 cm, weil die ganze Breite um die Achse kreist.",
+     "antwort": "Ein Zylinder mit Radius 8 cm, weil die ganze Breite 8 cm = Radius um die Achse kreist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Die Achse liegt in der Mitte: Der Abstand bis zum Rand ist die halbe Breite.",
@@ -10488,8 +10519,8 @@
      "text": "Ein Rechteck mit 8 cm Breite und 5 cm Höhe dreht sich um seine senkrechte Mittellinie. Was entsteht, und warum?"
     },
     "a": [
-     "Ein Zylinder mit Radius 4 cm, weil jeder Randpunkt 8 cm : 2 = 4 cm von der Achse entfernt ist.",
-     "Ein Zylinder mit Radius 8 cm, weil die ganze Breite um die Achse kreist.",
+     "Ein Zylinder mit Radius 4 cm, weil jeder Randpunkt 8 : 2 = 4 cm von der Achse weg ist.",
+     "Ein Zylinder mit Radius 8 cm, weil die ganze Breite 8 cm = Radius um die Achse kreist.",
      "Ein Kegel mit Radius 4 cm, weil sich ein Rechteck beim Drehen oben zuspitzt.",
      "Zwei Zylinder mit Radius 4 cm, weil jede Hälfte ihren eigenen Zylinder bildet."
     ],
@@ -10903,10 +10934,10 @@
      "index": 1
     },
     {
-     "antwort": "Weil 5 die Hälfte von 12 ist und beide deshalb 50 % ergeben.",
+     "antwort": "Weil 5 : 12 = 0,5 ist und beide deshalb 50 % ergeben.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "5 ist nicht die Hälfte von 12: 5 : 12 ≈ 41,7 %.",
+     "beschreibung": "5 : 12 ist nicht 0,5, sondern etwa 0,417, also 41,7 %.",
      "index": 3
     }
    ],
@@ -10930,7 +10961,7 @@
      "Weil A und B unabhängig sind, und dann sind beide bedingten Wahrscheinlichkeiten immer gleich.",
      "Weil P(A | B) und P(B | A) immer gleich sind; es geht um dieselben 5 Kinder.",
      "Weil beide 5 : 12 sind: Der Zähler ist gleich, und A und B haben gleich viele Kinder.",
-     "Weil 5 die Hälfte von 12 ist und beide deshalb 50 % ergeben."
+     "Weil 5 : 12 = 0,5 ist und beide deshalb 50 % ergeben."
     ],
     "o": {
      "index": 2
@@ -11126,7 +11157,7 @@
      "index": 2
     },
     {
-     "antwort": "Weil sich beim zweiten Zug der Nenner nicht ändert.",
+     "antwort": "Weil sich beim zweiten Zug der Nenner nicht ändert: 4/7 · 3/7 = 3/7 · 4/7.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Der Nenner ändert sich von 7 auf 6, aber in beiden Pfaden gleich.",
@@ -11165,7 +11196,7 @@
      "Weil man mit Zurücklegen zieht und sich die Wahrscheinlichkeiten deshalb beim zweiten Zug nicht ändern.",
      "Weil 4/7 · 3/6 und 3/7 · 4/6 dieselben Faktoren haben: oben 4 · 3, unten 7 · 6.",
      "Weil es mehr rote Kugeln gibt und sich das beim zweiten Zug ausgleicht.",
-     "Weil sich beim zweiten Zug der Nenner nicht ändert."
+     "Weil sich beim zweiten Zug der Nenner nicht ändert: 4/7 · 3/7 = 3/7 · 4/7."
     ],
     "o": {
      "index": 1
@@ -11230,7 +11261,7 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Zwei Münzen werfen, Treffer bei mindestens einem Wappen, weil das 1 von 4 Fällen ist.",
+     "antwort": "Zwei Münzen werfen, Treffer bei mindestens einem Wappen, weil 1 : 4 = 0,25 der Fälle so ausgehen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Mindestens ein Wappen sind 3 der 4 Fälle WW, WZ, ZW, ZZ, also p = 0,75.",
@@ -11280,7 +11311,7 @@
      "text": "Mit welchem Münzexperiment kann man ein Ereignis mit p = 0,25 simulieren, und warum?"
     },
     "a": [
-     "Zwei Münzen werfen, Treffer bei mindestens einem Wappen, weil das 1 von 4 Fällen ist.",
+     "Zwei Münzen werfen, Treffer bei mindestens einem Wappen, weil 1 : 4 = 0,25 der Fälle so ausgehen.",
      "Drei Münzen werfen, Treffer bei genau einem Wappen, weil das ein Viertel der Fälle ist.",
      "Zwei Münzen werfen, Treffer bei genau einem Wappen, weil eine von zwei Münzen zählt.",
      "Zwei Münzen werfen, Treffer bei zwei Wappen, weil 1/2 · 1/2 = 1/4 = 0,25 ist."
@@ -11648,7 +11679,7 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil man zu Zähler und Nenner dieselbe Zahl addiert, und das gleicht sich dann wieder aus.",
+     "antwort": "Weil man zu Zähler und Nenner dieselbe Zahl addiert, z. B. 1 + 2 = 3, und das gleicht sich aus.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Addieren ändert den Wert: (x + 4)/(x + 3) ist etwas anderes als (x + 1)/x.",
@@ -11681,7 +11712,7 @@
      "text": "Warum hat (3x + 3)/(3x) für x ≠ 0 denselben Wert wie (x + 1)/x?"
     },
     "a": [
-     "Weil man zu Zähler und Nenner dieselbe Zahl addiert, und das gleicht sich dann wieder aus.",
+     "Weil man zu Zähler und Nenner dieselbe Zahl addiert, z. B. 1 + 2 = 3, und das gleicht sich aus.",
      "Weil sich der Wert nur beim Erweitern mit x ändert, nicht mit einer Zahl.",
      "Weil Zähler und Nenner mit derselben Zahl 3 multipliziert sind; das ist wie mal 3/3 = 1.",
      "Weil der Bruch beim Erweitern größer wird, aber beim Kürzen wieder schrumpft."
@@ -12038,7 +12069,7 @@
     },
     "a": [
      "Weil bei Potenzen die Exponenten addiert werden: 5² · 4² = 20⁴.",
-     "Weil die Basen verschieden sind; bei gleichem Exponenten multipliziert man sie: 20².",
+     "Weil die Basen verschieden sind; bei gleichem Exponenten: 5 · 4 = 20, also 20².",
      "Weil die Basen zusammengezählt werden müssen, also 5² · 4² = 9².",
      "Weil 20² = 5 · 4 · 2 ist und man den Exponenten nur einmal schreibt."
     ],
@@ -12429,21 +12460,21 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Es ist cos γ = 0, also ein rechter Winkel bei γ und ein rechtwinkliges Dreieck.",
+     "antwort": "cos γ = 0, also γ = 90°: Es ist rechtwinklig, weil 10 cm die längste Seite ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Nachrechnen: (36 + 16 − 100) : 48 = −48 : 48 = −1, nicht 0.",
      "index": 0
     },
     {
-     "antwort": "Der Kosinus ergibt 1, damit ist γ = 0° und das Dreieck ganz spitz.",
+     "antwort": "cos γ = 1, also γ = 0°: Es ist ganz spitz, weil die Seite mit 4 cm sehr kurz ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Vorzeichen verloren: 36 + 16 − 100 = −48 ist negativ.",
      "index": 1
     },
     {
-     "antwort": "Mit cos γ = −0,5 folgt γ = 120°: Das Dreieck ist stumpfwinklig.",
+     "antwort": "cos γ = −0,5, also γ = 120°: Es ist stumpf, weil 10 cm mehr als 6 cm ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Durch 2 · 6 · 4 = 48 teilen, nicht durch 96.",
@@ -12472,13 +12503,13 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Ein Dreieck soll die Seiten 6 cm, 4 cm und 10 cm haben. Was ergibt der Kosinussatz für den größten Winkel, und was folgt daraus?"
+     "text": "Jemand will ein Dreieck mit den Seiten 6 cm, 4 cm und 10 cm zeichnen und berechnet mit dem Kosinussatz den Winkel γ gegenüber der 10-cm-Seite. Was zeigt die Rechnung über dieses „Dreieck“, und warum?"
     },
     "a": [
-     "Es ist cos γ = 0, also ein rechter Winkel bei γ und ein rechtwinkliges Dreieck.",
-     "Der Kosinus ergibt 1, damit ist γ = 0° und das Dreieck ganz spitz.",
-     "Mit cos γ = −0,5 folgt γ = 120°: Das Dreieck ist stumpfwinklig.",
-     "cos γ = −1, also γ = 180°: Die Punkte liegen auf einer Geraden, kein Dreieck."
+     "cos γ = 0, also γ = 90°: Es ist rechtwinklig, weil 10 cm die längste Seite ist.",
+     "cos γ = 1, also γ = 0°: Es ist ganz spitz, weil die Seite mit 4 cm sehr kurz ist.",
+     "cos γ = −0,5, also γ = 120°: Es ist stumpf, weil 10 cm mehr als 6 cm ist.",
+     "cos γ = −1, also γ = 180°: Weil 6 + 4 = 10 ist, liegen alle Ecken auf einer Geraden."
     ],
     "o": {
      "index": 3
@@ -12694,7 +12725,7 @@
      "Weil 40 % Steigung immer genau 40° sind und 20 % Steigung nur 20°.",
      "Weil sich der Winkel halbiert, wenn sich die Steigung verdoppelt.",
      "Weil das Verdoppeln erst ab 100 % nicht mehr stimmt, darunter schon.",
-     "Weil Prozent tan α · 100 ist und tan ungleichmäßig wächst: 20 % ≈ 11,3°, 40 % ≈ 21,8°."
+     "Weil tan nicht gleichmäßig wächst: 20 % ≈ 11,3°, aber 40 % nur ≈ 21,8°."
     ],
     "o": {
      "index": 3
@@ -13978,21 +14009,21 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Genau 0,3, denn bei der Wurzel zieht man sie einfach aus der Ziffer 9.",
+     "antwort": "Weil man aus 0,9 gar keine Wurzel ziehen kann, da 0,9 kleiner als 1 ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Probe: 0,3 · 0,3 = 0,09, nicht 0,9.",
+     "beschreibung": "Auch aus Zahlen kleiner als 1 kann man die Wurzel ziehen: √0,9 ≈ 0,95.",
      "index": 0
     },
     {
-     "antwort": "Die Wurzel ist 0,03, denn bei der Wurzel verdoppeln sich die Nachkommastellen.",
+     "antwort": "Weil √0,9 genau 0,03 ist, denn bei der Wurzel verdoppeln sich die Nachkommastellen.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Probe: 0,03 · 0,03 = 0,0009, nicht 0,9.",
      "index": 1
     },
     {
-     "antwort": "Genau 0,81, denn 0,9 · 0,9 = 0,81 ergibt die Wurzel.",
+     "antwort": "Weil √0,9 = 0,81 ist, denn man rechnet 0,9 · 0,9 = 0,81.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Quadriert statt Wurzel gezogen: Gesucht ist die Zahl, die mit sich selbst malgenommen 0,9 ergibt.",
@@ -14025,13 +14056,13 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Was ergibt √0,9 ungefähr, und warum?"
+     "text": "Warum ist √0,9 nicht 0,3?"
     },
     "a": [
-     "Genau 0,3, denn bei der Wurzel zieht man sie einfach aus der Ziffer 9.",
-     "Die Wurzel ist 0,03, denn bei der Wurzel verdoppeln sich die Nachkommastellen.",
-     "Genau 0,81, denn 0,9 · 0,9 = 0,81 ergibt die Wurzel.",
-     "Etwa 0,95, denn 0,95² ≈ 0,90; √0,9 ist keine endliche Dezimalzahl."
+     "Weil man aus 0,9 gar keine Wurzel ziehen kann, da 0,9 kleiner als 1 ist.",
+     "Weil √0,9 genau 0,03 ist, denn bei der Wurzel verdoppeln sich die Nachkommastellen.",
+     "Weil √0,9 = 0,81 ist, denn man rechnet 0,9 · 0,9 = 0,81.",
+     "Weil 0,3 · 0,3 = 0,09 ist, nicht 0,9; √0,9 ist etwa 0,95, denn 0,95² ≈ 0,90."
     ],
     "o": {
      "index": 3
@@ -14095,24 +14126,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "0,100, denn man schreibt die Hundertstel 35 + 65 = 100 einfach hinter das Komma.",
+     "antwort": "Weil man die Hundertstel 35 + 65 = 100 hinter das Komma schreibt und Nullen weglässt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Bündeln vergessen: 100 Hundertstel sind 1 Ganzes, nicht 0,100.",
+     "beschreibung": "0,100 = 0,1 wäre ein Zehntel. 100 Hundertstel sind aber 1 Ganzes.",
      "index": 0
     },
     {
-     "antwort": "0,90, denn man rechnet 3 + 6 = 9 Zehntel und lässt die Hundertstel weg.",
+     "antwort": "Weil beim Addieren von Kommazahlen immer alle Nachkommastellen verschwinden.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Hundertstel vergessen: 5 + 5 = 10 Hundertstel ergeben noch 1 Zehntel.",
+     "beschreibung": "Gegenbeispiel: 0,25 + 0,5 = 0,75. Hier fallen sie nur weg, weil genau 100 Hundertstel entstehen.",
      "index": 2
     },
     {
-     "antwort": "1,10, denn 5 + 5 = 10 Hundertstel und 3 + 6 + 1 = 10 Zehntel ergeben 1,10.",
+     "antwort": "Weil 3 + 6 = 9 Zehntel sind und man die Hundertstel 5 + 5 einfach weglässt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Übertrag doppelt gezählt: 10 Hundertstel werden zu 1 Zehntel, dann bleiben 0 Hundertstel; 10 Zehntel sind 1 Ganzes.",
+     "beschreibung": "Hundertstel vergessen: 5 + 5 = 10 Hundertstel sind 1 Zehntel, zusammen 10 Zehntel = 1.",
      "index": 3
     }
    ],
@@ -14126,8 +14157,8 @@
      "100"
     ],
     [
-     "0.3+0.6",
-     "0.9"
+     "0.25+0.5",
+     "0.75"
     ]
    ],
    "aufgabe": {
@@ -14138,13 +14169,13 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Was ergibt 0,35 + 0,65? Wähle die richtige Rechnung mit dem richtigen Grund."
+     "text": "Warum hat die Summe 0,35 + 0,65 keine Nachkommastellen mehr, obwohl beide Zahlen zwei haben?"
     },
     "a": [
-     "0,100, denn man schreibt die Hundertstel 35 + 65 = 100 einfach hinter das Komma.",
-     "1, denn 35 Hundertstel und 65 Hundertstel sind 100 Hundertstel, also ein Ganzes.",
-     "0,90, denn man rechnet 3 + 6 = 9 Zehntel und lässt die Hundertstel weg.",
-     "1,10, denn 5 + 5 = 10 Hundertstel und 3 + 6 + 1 = 10 Zehntel ergeben 1,10."
+     "Weil man die Hundertstel 35 + 65 = 100 hinter das Komma schreibt und Nullen weglässt.",
+     "Weil 35 + 65 = 100 Hundertstel ein Ganzes ergeben; also ist 0,35 + 0,65 = 1.",
+     "Weil beim Addieren von Kommazahlen immer alle Nachkommastellen verschwinden.",
+     "Weil 3 + 6 = 9 Zehntel sind und man die Hundertstel 5 + 5 einfach weglässt."
     ],
     "o": {
      "index": 1
@@ -14152,14 +14183,119 @@
     "w": "35 Hundertstel + 65 Hundertstel = 100 Hundertstel = 1 Ganzes. 0,35 + 0,65 = 1. Die Summe zweier Zahlen mit je zwei Nachkommastellen kann also eine ganze Zahl sein.",
     "h": "Rechne in Hundertsteln: 35 Hundertstel plus 65 Hundertstel."
    }
+  },
+  {
+   "kennung": "BB8-124",
+   "teil": "a",
+   "gruppe": "berichtigt",
+   "art": "berichtigt",
+   "quelle": "Auswertung Begründen-Aufgaben 2.12. (≥ 4 Verrat-Punkte)",
+   "ersetzt": {
+    "kennung": null,
+    "schluessel": "T:abbildungen.kongruenz#417",
+    "datei": "inhalte/themen/abbildungen.kongruenz.json",
+    "index_in_datei": 417,
+    "thema": "abbildungen.kongruenz",
+    "einheit_thema": "abbildungen.kongruenz_teil2",
+    "einheit_id": 307,
+    "lernkarte": "verketten",
+    "pool": "uebung",
+    "stufe": 3,
+    "alter_fragetext": "Stimmt: Erst mit v und dann mit w verschieben führt immer zum selben Punkt wie erst mit w und dann mit v?",
+    "alte_frage_json": {
+     "text": "Stimmt: Erst mit v und dann mit w verschieben führt immer zum selben Punkt wie erst mit w und dann mit v?"
+    },
+    "alte_antworten": [
+     "Nein: Die Reihenfolge ändert immer den Endpunkt.",
+     "Nur, wenn v und w gleich lang sind.",
+     "Ja: v + w und w + v haben dieselben Zahlen, weil man beim Addieren tauschen darf.",
+     "Nur, wenn beide Vektoren nach rechts zeigen."
+    ],
+    "alte_loesung": {
+     "index": 2
+    },
+    "soll_alt": {
+     "tipp": "Probiere es mit zwei Vektoren aus und denke an die Regel für Plus.",
+     "loesungsweg": "v + w = (v₁ + w₁ | v₂ + w₂) und w + v = (w₁ + v₁ | w₂ + v₂). Beim Addieren darf man tauschen, also ist das derselbe Vektor. Beispiel: (3 | 1) + (2 | −4) = (5 | −3) = (2 | −4) + (3 | 1)."
+    },
+    "live": {
+     "id": null,
+     "einheit_id": 307,
+     "stufe": 3,
+     "pool": "uebung",
+     "antworttyp": "auswahl",
+     "teilfaehigkeit": "verketten"
+    }
+   },
+   "thema": "abbildungen.kongruenz",
+   "einheit_thema": "abbildungen.kongruenz_teil2",
+   "lernkarte": "verketten",
+   "stufe": 3,
+   "antwortform": "auswahl",
+   "pool_alt": "uebung",
+   "pool_neu": "uebung",
+   "typ": null,
+   "form": null,
+   "regel": "id.geometrie.deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "antwort": "Weil w nach oben zeigt und v nach unten, sodass sich die Pfeile gegenseitig aufheben.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Pfeile heben sich nicht auf: v + w = (2 | 2) ist nicht der Nullvektor.",
+     "index": 0
+    },
+    {
+     "antwort": "Weil v und w gleich lang sind und man nur gleich lange Pfeile vertauschen darf.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Die Länge spielt keine Rolle (v und w sind auch nicht gleich lang): Tauschen geht bei jedem Paar von Vektoren.",
+     "index": 1
+    },
+    {
+     "antwort": "Weil man beim Verketten die Vektoren malnimmt, und 4 · (−2) ist gleich (−2) · 4.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Beim Verketten werden Vektoren addiert, nicht multipliziert. Das Tauschen gilt hier für das Plus.",
+     "index": 2
+    }
+   ],
+   "nachrechnung": [
+    [
+     "4+(-2)",
+     "2"
+    ],
+    [
+     "-1+3",
+     "2"
+    ]
+   ],
+   "aufgabe": {
+    "l": "verketten",
+    "t": "verketten",
+    "p": "uebung",
+    "s": 3,
+    "g": "begruenden",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Punkt wird erst mit v = (4 | −1) und dann mit w = (−2 | 3) verschoben. Warum landet er an derselben Stelle, wie wenn man erst mit w und dann mit v verschiebt?"
+    },
+    "a": [
+     "Weil w nach oben zeigt und v nach unten, sodass sich die Pfeile gegenseitig aufheben.",
+     "Weil v und w gleich lang sind und man nur gleich lange Pfeile vertauschen darf.",
+     "Weil man beim Verketten die Vektoren malnimmt, und 4 · (−2) ist gleich (−2) · 4.",
+     "Weil man beide Male dieselben Zahlen addiert: 4 + (−2) und (−2) + 4; Tauschen ist erlaubt."
+    ],
+    "o": {
+     "index": 3
+    },
+    "w": "v + w = (4 + (−2) | −1 + 3) = (2 | 2). w + v = (−2 + 4 | 3 + (−1)) = (2 | 2). Beim Addieren darf man die Summanden tauschen, darum ist die Reihenfolge der Verschiebungen egal.",
+    "h": "Rechne v + w und w + v aus."
+   }
   }
  ],
  "nur_sperren": [],
  "entfallen": [],
- "ausgesetzt": [
-  {
-   "schluessel": "T:abbildungen.kongruenz#417",
-   "grund": "Lernkarte verketten ist eine neue Etappe aus KL7-L (tools/kl7l_sql.py, nicht eingespielt): Die alte Aufgabe kommt erst mit KL7-L in die Datenbank. Ersatz liegt bereit; Entscheidung: in KL7-L tauschen oder nach KL7-L nachreichen."
-  }
- ]
+ "ausgesetzt": []
 }

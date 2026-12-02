@@ -3,7 +3,7 @@
 123 Paare, keine nur-Sperren; 1 Paar ausgesetzt, siehe vorschlag.json Feld ausgesetzt).
 
 Zwei Hälften (vorschlag.json Feld teil), jede ein eigenes, vollständiges Paket mit eigener Transaktion:
-  BB8A  91 Paare in Einheiten, deren id im Repo steht (rollend-einheiten.json, kennnummern.json von BB1–BB7).
+  BB8A  92 Paare in Einheiten, deren id im Repo steht (rollend-einheiten.json, kennnummern.json von BB1–BB7).
   BB8B  32 Paare in 20 Themen ohne bekannte Einheit-id: Die Einheit liefert die Lese-Abfrage (Spalte einheit) -> kennnummern.json, Feld einheiten.
 
 Aufruf:  python3 -I tools/bestand_berichtigung8_sql.py [--teil a|b] [--ohne-kennnummern]           -> Übersicht (BB8-… -> endgültige Kennung, Einheit, Platz)
@@ -36,10 +36,10 @@ import regelbezug_sql as R  # noqa: E402
 BB = WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-8'
 AUS = WURZEL / 'tools/tests/aus/bb8'
 STAND = '2026-12-02'
-TEILE = {'a': 91, 'b': 32}
+TEILE = {'a': 92, 'b': 32}
 # Schema der Runden desselben Themas (häufigstes Präfix ohne R…/S…; nur R-Runden: die jüngste) bzw. der Teil-Einheit; Themen ohne Runden: eigenes Präfix
 PRAEFIX_THEMEN = {
-    'abbildungen.aehnlichkeit': 'K9B', 'abbildungen.determinanten2': 'K7', 'abbildungen.kongruenz': 'GE2', 'bruch.brueche': 'K6', 'bruch.dezimal': 'K6',
+    'abbildungen.aehnlichkeit': 'K9B', 'abbildungen.kongruenz_teil2': 'GE2', 'abbildungen.determinanten2': 'K7', 'abbildungen.kongruenz': 'GE2', 'bruch.brueche': 'K6', 'bruch.dezimal': 'K6',
     'bruch.prozent': 'K6', 'bruch.rechnen': 'K6', 'daten.boxplot': 'K7', 'daten.darstellen': 'D1', 'daten.kennwerte': 'K7', 'finanzen.zinsen': 'K7',
     'funktionen.gebrochen': 'FGB', 'funktionen.linear': 'F2', 'funktionen.quadratisch': 'K9A', 'geometrie.grundbegriffe': 'GE1',
     'geometrie.konstruktion': 'GE4', 'geometrie.konstruktion_teil2': 'R14', 'geometrie.kreis': 'K7', 'geometrie.ortslinien': 'GE1', 'geometrie.winkel': 'GE3',
@@ -291,16 +291,31 @@ select p.bb, count(t.id) as treffer, count(t.id) filter (where t.freigegeben) as
 
 
 def kennnummern_abfragen():
-    alle = [_zeile(v) for v in lesen(BB / 'vorschlag.json')['aufgaben']]
-    stuecke, cur = [], []
-    for z in alle:
-        if cur and len(_abfrage(99, 99, cur + [z]).encode('utf-8')) > KN_MAX:
-            stuecke.append(cur); cur = []
-        cur.append(z)
-    stuecke.append(cur)
-    out = [(f'{i:02d}.sql', _abfrage(i, len(stuecke), z)) for i, z in enumerate(stuecke, 1)]
-    assert all(len(t.encode('utf-8')) <= KN_MAX and B6.nur_lesend(t) for _, t in out)
-    return out
+    """EINE Lese-Abfrage für alle Vorgänger (nur SELECT), Ergebnis eine Zeile JSON: {"BB8-001": [id, einheit_id, gesperrt], …}; bei 0 oder mehr als
+    einem Treffer statt des Tripels eine Liste aller Treffer ([] = nicht gefunden). gesperrt = not freigegeben."""
+    zeilen = [_zeile(v) for v in lesen(BB / 'vorschlag.json')['aufgaben']]
+    t = f"""-- Bestands-Berichtigung 8: Kennnummern und Einheiten aller {len(zeilen)} Vorgänger lesen (nur SELECT, eine Ergebniszeile JSON).
+-- Je Schlüssel BB8-nnn: [id, einheit_id, gesperrt] bei genau einem Treffer, sonst eine Liste aller Treffer ([] = nicht gefunden).
+-- Suche: Einheit (null = Einheiten des Themas th über schule.thema.schluessel), Vorrat, Lernkarte, Antworttyp, md5(Fragetext), md5(Antworten), Lösung.
+-- Tipp und Lösungsweg werden mit md5 verglichen: weicht einer ab, steht der Schlüssel zusätzlich unter "_abweichend".
+with p(bb, e, th, pool, l, y, mt, ma, lo, mh, mw) as (values
+{',\n'.join(zeilen)}
+), t as (
+  select p.bb, x.id, x.einheit_id, not x.freigegeben as gesperrt,
+         md5(coalesce(x.tipp, '')) = p.mh and md5(coalesce(x.loesungsweg, '')) = p.mw as gleich
+    from p join schule.aufgabe x on (x.einheit_id = p.e or p.e is null and x.einheit_id in (select ee.id from schule.einheit ee join schule.thema h on h.id = ee.thema_id
+           where h.schluessel = p.th)) and x.pool = p.pool and x.variante_gruppe = p.l and x.antworttyp = p.y
+     and md5(x.frage->>'text') = p.mt and md5(x.antworten::text) = p.ma and x.loesung->>'index' = p.lo
+), j as (
+  select p.bb, case when count(t.id) = 1 then jsonb_build_array(min(t.id), min(t.einheit_id), bool_and(t.gesperrt))
+                    else coalesce(jsonb_agg(jsonb_build_array(t.id, t.einheit_id, t.gesperrt) order by t.id) filter (where t.id is not null), '[]'::jsonb) end as v,
+         bool_and(coalesce(t.gleich, true)) as gleich
+    from p left join t on t.bb = p.bb group by p.bb
+)
+select (jsonb_object_agg(bb, v order by bb) || jsonb_build_object('_abweichend', coalesce(jsonb_agg(bb order by bb) filter (where not gleich), '[]'::jsonb)))::text as ergebnis from j;
+"""
+    assert B6.nur_lesend(t)
+    return [('alle.sql', t)]
 
 
 def schreiben(dateien, pruefen, weg_ordner=None):

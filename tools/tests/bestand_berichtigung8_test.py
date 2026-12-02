@@ -30,7 +30,7 @@ import regelbezug_sql_test as T  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
 
 AUS = B.AUS
-N_A, N_B = 91, 32
+N_A, N_B = 92, 32
 sig, zahl = T1.sig, T1.zahl
 EINHEITEN_B = {}           # im Nachbau: Einheit-ids für die Themen von Teil b (ab 801)
 
@@ -48,7 +48,7 @@ def teil1():
         rc, out, err = py(skript, *arg)
         assert rc == 0 and soll in out, (skript, out[-1500:] + err)
     vj = json.loads((B.BB / 'vorschlag.json').read_text(encoding='utf-8'))
-    assert Counter(v['teil'] for v in vj['aufgaben']) == {'a': N_A, 'b': N_B} and len(vj['ausgesetzt']) == 1
+    assert Counter(v['teil'] for v in vj['aufgaben']) == {'a': N_A, 'b': N_B} and not vj['ausgesetzt']
     st = Counter(v['aufgabe']['o']['index'] for v in vj['aufgaben'])
     assert max(st.values()) - min(st.values()) <= 1 and len(st) == 4, st
     try:
@@ -122,13 +122,13 @@ def aufbauen(pg, alle):
 
 
 def kennnummern_lesen(pg):
+    out = pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + (B.KN_DIR / 'alle.sql').read_text(encoding='utf-8'))
+    erg = json.loads(out.strip().splitlines()[-1])
+    assert erg.pop('_abweichend') == [], 'Tipp/Lösungsweg weichen ab'
     ids, ein_ = {}, {}
-    for f in sorted(B.KN_DIR.glob('*.sql')):
-        out = pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + f.read_text(encoding='utf-8'))
-        for z in out.strip().splitlines():
-            bb, treffer, frei, kid, einheit, tipp, weg, kf, vt, eintrag = z.split('|')
-            assert (treffer, frei, tipp, weg, kf, vt) == ('1', '1', 't', 't', 't', 'f') and eintrag == f'"{bb}": {kid},', z
-            ids[bb] = int(kid); ein_[bb] = int(einheit)
+    for bb, v in erg.items():
+        assert len(v) == 3 and isinstance(v[0], int) and v[2] is False, (bb, v)
+        ids[bb], ein_[bb] = v[0], v[1]
     assert len(ids) == N_A + N_B
     return ids, ein_
 
@@ -142,7 +142,7 @@ def teil2(pa, pb):
         aufbauen(pg, pa + pb)
         ids, einh = kennnummern_lesen(pg)
         assert all(einh[p['bb']] == p['e'] for p in pa + pb), 'Einheit aus der Lese-Abfrage ≠ Paket'
-        print(f'Lese-Abfragen am Nachbau: {len(ids)} × treffer_frei 1, Einheit je Paar richtig (Teil b: {len(EINHEITEN_B)} Themen), Tipp/Lösungsweg gleich, keine Fehlbilder')
+        print(f'Lese-Abfrage alle.sql am Nachbau: {len(ids)} × genau ein freigegebener Treffer, Einheit je Paar richtig (Teil b: {len(EINHEITEN_B)} Themen), Tipp/Lösungsweg gleich, keine Fehlbilder')
         probe = (AUS / 'bestand_berichtigung8a_probe.sql').read_text(encoding='utf-8')
         einsp = (AUS / 'bestand_berichtigung8a_einspielen.sql').read_text(encoding='utf-8')
         vor = {t: sig(pg, t) for t in TABELLEN}

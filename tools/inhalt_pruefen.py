@@ -82,10 +82,16 @@ def zahlwert(v):
 #   V-K  keine falsche Option kürzer als 35 % der richtigen
 #   V-E  kein Etikett (Ja/Nein, Richtig/Falsch, Stimmt) am Anfang, bei dem genau eine Option anders beginnt als alle übrigen
 #   V-D  keine zwei fast gleichen falschen Optionen (Ähnlichkeit ≥ 0,85, Ziffern gleichgesetzt; wie die Auswertung)
+#   V-Z  Rechnung: die richtige Option ist nicht die einzige mit Rechnung („a op b“, =, <, >) und nicht die einzige ohne
+#   V-A  Anfangswort: nicht alle falschen Optionen mit demselben Wort und die richtige mit einem anderen
+#   V-LL (je Datei/Runde, verrat_runde) richtige Option höchstens in 35 % der geprüften Aufgaben die einzige längste
 # Geprüft: Denk-Art „begruenden“ immer; mit alle_verstehen=True zusätzlich die übrigen Verstehens-Arten (VERSTEHEN_ARTEN), aber nur mit
 # Satz-Optionen (mindestens die Hälfte der Optionen hat 4 oder mehr Wörter) – Zahl-, Term- und Kurzoptionen bleiben dort ungeprüft.
 VERRAT_LAENGE, VERRAT_KURZ, VERRAT_AEHNLICH = 1.3, 0.35, 0.85
 VERSTEHEN_ARTEN = ('begruenden', 'fehler', 'darstellung', 'parameter', 'umkehr', 'rueckwaerts', 'transfer')
+RECHNUNG = re.compile(r'(?:\d|\))\s*[+\-−·×:=<>≥≤≈]\s*[(\d−-]|=')
+ANFANG = re.compile(r'[A-Za-zÄÖÜäöüß]+|\S+')
+VERRAT_LAENGSTE = 0.35
 ETIKETT = re.compile(r'^\s*(stimmt nicht|stimmt|richtig|falsch|ja|nein)\b', re.I)
 
 
@@ -121,6 +127,13 @@ def verrat_meldungen(a, alle_verstehen=False):
         if len(z) == 2 and min(z.values()) == 1:
             anders = [i for i, e in enumerate(et) if z[e] == 1][0]
             out.append(f'V-E Etikett: nur Option {anders + 1} beginnt anders („{et[anders] or opts[anders][:12]}“), alle übrigen mit „{[e for e in z if z[e] > 1][0] or "ohne Etikett"}“')
+    mit_r = [bool(RECHNUNG.search(x)) for x in opts]
+    if (sum(mit_r) == 1 or sum(mit_r) == len(opts) - 1) and mit_r.index(sum(mit_r) == 1) == idx:
+        out.append(f'V-Z nur die richtige Option {"hat eine Rechnung" if mit_r[idx] else "hat keine Rechnung"}')
+    anf = [ANFANG.match(x.strip()).group(0).lower() if x.strip() else '' for x in opts]
+    aw = [a_ for i, a_ in enumerate(anf) if i != idx]
+    if len(set(aw)) == 1 and anf[idx] != aw[0]:
+        out.append(f'V-A alle falschen Optionen beginnen mit „{aw[0]}“, die richtige mit „{anf[idx]}“')
     maske = [re.sub(r'\d+', '#', x) for x in w]
     for i in range(len(w)):
         for k in range(i + 1, len(w)):
@@ -128,6 +141,21 @@ def verrat_meldungen(a, alle_verstehen=False):
             if r >= VERRAT_AEHNLICH:
                 out.append(f'V-D zwei fast gleiche falsche Optionen ({r:.2f}): „{w[i][:30]}“ / „{w[k][:30]}“'.replace('.', ',', 1))
     return out
+
+
+def ist_laengste(a):
+    opts, idx = [str(x) for x in a['a']], a['o']['index']
+    return all(len(opts[idx]) > len(x) for i, x in enumerate(opts) if i != idx)
+
+
+def verrat_runde(aufgaben, alle_verstehen=False):
+    """V-LL über eine Runde/Datei: Anteil der geprüften Auswahl-Aufgaben, in denen die richtige Option die einzige längste ist (höchstens 35 %)."""
+    gepr = [a for a in aufgaben if isinstance(a, dict) and a.get('y') == 'auswahl' and isinstance((a.get('o') or {}).get('index'), int)
+            and isinstance(a.get('a'), list) and len(a['a']) >= 3 and (a.get('g') == 'begruenden' or (alle_verstehen and a.get('g') in VERSTEHEN_ARTEN and satz_optionen(a['a'])))]
+    n = sum(1 for a in gepr if ist_laengste(a))
+    if gepr and n > VERRAT_LAENGSTE * len(gepr):
+        return [f'V-LL richtige Option in {n} von {len(gepr)} Aufgaben die einzige längste ({round(100 * n / len(gepr))} %, höchstens {round(100 * VERRAT_LAENGSTE)} %)']
+    return []
 
 
 def verrat_aufgaben(d):
@@ -156,11 +184,13 @@ def verrat_main(argv):
             if m:
                 treffer.append((k, m)); n_bef += 1
                 je_regel.update({x.split()[0] for x in m})
+        for x in verrat_runde([a for _, a in verrat_aufgaben(d)], alle_v):
+            treffer.append(('Runde', [x])); je_regel.update(['V-LL'])
         if treffer and (streng or len(pfade) <= 5):
             for k, m in treffer:
                 for x in m: print(f'  {"FEHLER " if streng else "Hinweis"} {Path(p).name} {k}: {x}')
     print(f'Verrat-Prüfung ({"FEHLER" if streng else "Hinweise"}; {"alle Verstehens-Arten mit Satz-Optionen" if alle_v else "Denk-Art begruenden"}): '
-          f'{n_gepr} Auswahl-Aufgaben geprüft, {n_bef} mit Befund; je Regel ' + ', '.join(f'{r} {je_regel[r]}' for r in ('V-L', 'V-K', 'V-E', 'V-D')))
+          f'{n_gepr} Auswahl-Aufgaben geprüft, {n_bef} mit Befund; je Regel ' + ', '.join(f'{r} {je_regel[r]}' for r in ('V-L', 'V-K', 'V-E', 'V-D', 'V-Z', 'V-A', 'V-LL')))
     return 1 if streng and n_bef else 0
 
 
@@ -373,6 +403,7 @@ def pruefe(pfad):
             else:
                 if lauf >= 3: gleich_gruppen += 1; W(f'Lernkarte {l}: {lauf} gleich gebaute Übungen hintereinander („{vor[:50]}“)')
                 lauf, vor = 1, b
+    verrat_w.extend(verrat_runde(auf))
     warn.extend(verrat_w)                      # Verrat-Hinweise zuletzt (die Ausgabe zeigt die ersten 15 Hinweise je Datei)
     info = {'lernkarten': len(lz), 'aufgaben': len(auf), **{p: sum(n for (l, q), n in zaehl.items() if q == p) for p in POOLS},
             'nachgerechnet': sum(1 for a in auf if 'c' in a), 'mit_typ': sum(1 for a in auf if isinstance(a, dict) and a.get('g') is not None),

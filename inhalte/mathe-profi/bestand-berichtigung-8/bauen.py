@@ -36,7 +36,7 @@ import inhalt_pruefen as IP  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
 
 STAND = '2026-12-02'
-N = 123                                 # 124 Kandidaten, davon 1 ausgesetzt (inhalt.py, Feld aus)
+N = 124                                 # 123 mit ≥ 4 Verrat-Punkten + T:bruch.rechnen#293; T:abbildungen.kongruenz#417 seit KL7-L live (BB8-124)
 ROLLE = {'uebung': 'uebung', 'test': 'test', 'sicherung': 'sicherung', 'korrektur': 'korrektur', 'bonus': 'bonus'}
 # Vornamen, die in Aufgaben nicht stehen dürfen (Entscheidung BB7 Punkt 5: keine Vornamen); nur eine Probe gegen Rückfälle
 VORNAMEN = re.compile(r'\b(Lea|Mia|Ben|Tom|Lina|Tim|Anna|Max|Paul|Emma|Leo|Rosa|Lena|Finn|Noah|Mila|Jonas|Sophie|Lukas|Marie)\b')
@@ -64,13 +64,17 @@ def plan_lesen():
     return plan
 
 
+# KL7-L (tools/kl7l_sql.py, live seit 02.12.): neue Etappen in Teil-Einheiten, die rollend-einheiten.json noch nicht kennt
+KL7L_LZ = {'abbildungen.kongruenz_teil2': ['verketten', 'mittelpunkt'], 'geometrie.konstruktion': ['seite_winkel']}
+
+
 def einheit_thema(plan, thema, l):
     """wie bestand-berichtigung-6/bauen.py: Planeintrag, dessen lz die Lernkarte enthält; Themen ohne lz: das Thema."""
     teile = lesen(WURZEL / 'inhalte/plan/regelbezug-lernkarten.json')['teile']
     kand = [thema] + sorted(k for k, v in teile.items() if v == thema)
     mit_lz = [k for k in kand if plan.get(k, {}).get('lz') is not None]
     if not mit_lz: return thema
-    treffer = [k for k in mit_lz if l in plan[k]['lz']]
+    treffer = [k for k in mit_lz if l in plan[k]['lz'] + KL7L_LZ.get(k, [])]
     assert len(treffer) == 1, (thema, l, treffer)
     return treffer[0]
 
@@ -84,14 +88,14 @@ def regel_der_karte(thema, l):
 
 def stellen():
     """Stelle der richtigen Option je Paar (0–3): je Stelle genau N/4, Reihenfolge fest gemischt (Saat 8)."""
-    s = [n % 4 for n in range(N)]          # bei N = 123: 31, 31, 31, 30
+    s = [n % 4 for n in range(123)]        # die ersten 123 wie in der ersten Fassung (Blindlösung), BB8-124 auf die seltenste Stelle 3
     random.Random(8).shuffle(s)
-    return s
+    return s + [3]
 
 
 def bauen():
     M = modul('bb8_inhalt', HIER / 'inhalt.py')
-    assert len(M.A) == 124 and len({x['q'] for x in M.A}) == 124, 'Vorgänger doppelt oder Zahl falsch'
+    assert len({x['q'] for x in M.A}) == len(M.A), 'Vorgänger doppelt'
     P = [x for x in M.A if not x.get('aus')]
     assert len(P) == N, len(P)
     kj = lesen(HIER / 'kennnummern.json')

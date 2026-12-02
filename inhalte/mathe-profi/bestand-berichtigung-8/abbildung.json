@@ -1822,6 +1822,26 @@
    "vorrat_alt": "uebung",
    "vorrat_neu": "uebung",
    "fehlbilder_alt": 0
+  },
+  {
+   "bb": "BB8-124",
+   "kennung_neu": "GE2-V036",
+   "einheit_id": 307,
+   "thema": "abbildungen.kongruenz_teil2",
+   "vorrat": "uebung",
+   "lernkarte": "verketten",
+   "platz_neu": 90730,
+   "vorgaenger_kennung": null,
+   "vorgaenger_platz": null,
+   "vorgaenger_datei": "inhalte/themen/abbildungen.kongruenz.json",
+   "regel": "id.geometrie.deckungsgleich",
+   "fehlbilder": 3,
+   "teil": "a",
+   "gruppe": "BB8A",
+   "vorgaenger_id_live": null,
+   "vorrat_alt": "uebung",
+   "vorrat_neu": "uebung",
+   "fehlbilder_alt": 0
   }
  ],
  "ausgesetzt": [],

@@ -46,7 +46,8 @@ def teil1():
     assert "if (name === 'schule_uebung_pruefen' || name === 'schule_test_antwort') {" in ts
     assert "await tx`select set_config('schule.antwort_dauer', ${d}, true), set_config('schule.antwort_unterbrochen', ${u}, true)`" in ts
     assert "String(daten.dauer_ms) : '-'" in ts and "neu_zaehlen: true setzt den Starttag auf heute" in ts and 'Soll/Ist) heute neu' not in ts
-    assert "// v0.10.0 (ausgeliefert" in ts and "const VERSION = '0.10.1'" in ts
+    vm = re.search(r"^const VERSION = '0\.10\.(\d+)'$", ts, re.M)
+    assert "// v0.10.0 (ausgeliefert" in ts and vm and int(vm.group(1)) >= 1 and '// v0.10.1 ' in ts   # 0.10.1 (DAUER-S) oder später
     assert ts.index("set local role council_mcp") < ts.index("set_config('schule.antwort_dauer'") < ts.index("select api.${name}")
     assert "const daten = b?.daten && typeof b.daten === 'object'" in ts   # unbekannte Felder gehen unverändert an die Datenbank (wie bisher)
     print('Teil 1 bestanden: Pakete auf dem Stand, eine do-Anweisung, kein DROP/DELETE, keine bestehende Funktion ersetzt, Edge-Funktion setzt die Einstellung')

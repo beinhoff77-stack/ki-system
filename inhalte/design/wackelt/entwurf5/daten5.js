@@ -55,7 +55,7 @@ const E = [
    [2, '6 Pumpen leeren in 10 h. Und 4 Pumpen?', '6,7 h', '15 h', '28.11.', 90, 75, '6 · 10 = 60 Pumpenstunden; 60 : 4 = 15 h.']] },
  // unter Beobachtung (zunächst nicht oben)
  { id: 'binom', flug: 'term', titel: 'Binomische Formeln', ant: 16, ort: 'ablage', abl: { art: 'bespr', am: '27.11.', nach: '3 von 3' }, f: [[1, '(a + 3)²', 'a² + 9', 'a² + 6a + 9', '27.11.', 40, 40, 'Mittelglied nicht vergessen: 2 · a · 3 = 6a.']] },
- { id: 'ausklam', flug: 'term', titel: 'Ausklammern', ant: 12, ort: 'ablage', abl: { art: 'bespr', am: '1.12.', nach: '0 von 3' }, f: [[2, '12x − 18', '6(2x − 3)', '6(2x − 3)', '1.12.', 45, 40, 'Größten gemeinsamen Teiler 6 ausklammern.']] },
+ { id: 'ausklam', flug: 'term', titel: 'Ausklammern', ant: 12, ort: 'ablage', abl: { art: 'bespr', am: '1.12.', nach: '1 von 3' }, f: [[2, '12x − 18', '6(2x − 3)', '6(2x − 3)', '1.12.', 45, 40, 'Größten gemeinsamen Teiler 6 ausklammern.']] },
  { id: 'steig', flug: 'fkt', titel: 'Steigung bestimmen', ant: 10, ort: 'ablage', abl: { art: 'bespr', am: '1.12.', nach: '0 von 3' }, f: [[1, 'Steigung durch (1|2) und (3|6)', '4', '2', '10.11.', 50, 60, 'm = (6 − 2) : (3 − 1) = 2.']] },
  { id: 'fktgl', flug: 'fkt', titel: 'Funktionsgleichung aufstellen', ant: 12, ort: 'ablage', abl: { art: 'einzeln', n: 2 }, f: [[2, 'Gerade durch (0|1) mit Steigung 3', 'y = x + 3', 'y = 3x + 1', '1.12.', 55, 45, 'y = m·x + b mit m = 3 und b = 1.']] },
  { id: 'erweitern', flug: 'bruch', titel: 'Brüche erweitern', ant: 14, ort: 'ablage', abl: { art: 'einzeln', n: 1 }, f: [[1, 'Erweitere 2/(x + 1) mit 3', '6/(x + 3)', '6/(3x + 3)', '2.12.', 35, 40, 'Zähler und Nenner mit 3 multiplizieren: 3 · (x + 1) = 3x + 3.']] },

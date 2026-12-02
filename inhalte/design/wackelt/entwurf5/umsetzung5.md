@@ -1,4 +1,4 @@
-# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5c)
+# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5d)
 
 Designer, 2.12.2026. Entwurf, nicht freigegeben. Dateien: `index.html` (Cockpit), `besprechung.html` (Besprechungsseite), `daten5.js` (gemeinsame erfundene Daten). Klickbar, reines JS, erfundene Daten „Testkind“, Mathe Klasse 8, Bruchgleichungen), Bilder: `bilder/` (390, 820, 1280; hell).
 Die Seite bindet die **echte `style.css`** ein (`../../../../style.css`) und trägt Bereichsleiste und Kind-Kopf (Markup aus `lernKindKopf`, lernen.js ~1654) statisch – so sieht sie im Rahmen der App aus. Nur die Klassen `wc-…` sind neu. **Fassung 5b (nach Rückmeldung „generell schon sehr gut“): siehe Abschnitt „5b“ ganz unten; die Abschnitte davor sind darauf angepasst.** Aufruf aus dem Repo-Ordner, Parameter `?n=10` (zehn Etappen oben), `?auf=defmenge` (Etappe offen).
@@ -72,3 +72,13 @@ Je Etappe (einheit_id + lernziel): Flug (thema_id, Name), Fehlerzahl und Antwort
 1. Soll eine offene Besprechung, in der später nichts mehr passiert (z. B. 14 Tage), automatisch abgelegt oder gelöscht werden – oder bleibt sie offen, bis sie fertig ist?
 2. Sollen Etappen im Cockpit, die in der offenen Besprechung liegen, dort eine kleine Markierung („in Besprechung“) bekommen, damit man sie nicht doppelt ankreuzt?
 3. Darf der Lehrer aus einer abgelegten Besprechung eine Etappe wieder in eine neue Besprechung nehmen, oder genügt das Ankreuzen im Cockpit?
+
+## 5d – Zwei Kennzeichnungen unter Beobachtung, „in Besprechung“
+Nutzer bestätigt: eine offene Besprechung, in die hinzugefügt werden kann (so umgesetzt, 5c). Sobald bei einer Etappe „Besprochen“ geklickt ist, liegt sie unter Beobachtung.
+**Besprochen oder nur beobachtet.** Zwei ruhige Kennzeichnungen, jeweils Zeichen + Wort + Tönung (nicht nur Farbe):
+- **besprochen:** Chip „✓ besprochen“ in der Tönung der App (`--accent-soft`, dunkelgrüne Schrift), Zustand „am 2.12. · Nachprüfung 1 von 3“, leichte Tönung der Zeile und durchgezogener Balken links.
+- **nur beobachtet:** Chip „○ beobachtet“ neutral grau, Zustand „seit 27.11.“, keine Tönung, blasser Balken links.
+- „einzelne Fehler“ (unter der Schwelle) bleibt ein schlichter Umrissstift ohne Balken.
+Grün dient hier nur als App-Ton (Etappe erledigt), nicht als Ampel; die Zeit-Ampel bleibt allein bei den Fehlerzeilen. Nach „Besprochen“ auf der Besprechungsseite erscheint die Etappe so im Cockpit mit „Nachprüfung 0 von 3“.
+**„in Besprechung“ (Frage 2 aus 5c).** Etappen, die in der offenen Besprechung liegen und noch nicht besprochen sind, tragen im Cockpit – in der Liste oben und unter Beobachtung – eine kleine Umrandungsmarke „in Besprechung“ neben dem Titel (Beispiel: Einsetzungsverfahren). Besprochene Etappen verlieren sie und zeigen „✓ besprochen“.
+Bilder: `24-zwei-kennzeichnungen`, `25-in-besprechung` (390 / 820 / 1280). Offene Frage: soll „✓ besprochen“ nach bestandener Nachprüfung (3 von 3) wieder neutral werden oder dauerhaft so stehen bleiben?

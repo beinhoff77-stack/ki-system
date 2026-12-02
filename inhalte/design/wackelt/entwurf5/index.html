@@ -82,6 +82,13 @@
 .wc-br a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; }
 .wc-br a.wc-prim2 { background: var(--accent); border-color: var(--accent); color: #fff; }
 .wc-hin { margin: 0; padding: 4px 14px 12px; font-size: 12.5px; color: var(--muted); }
+/* Zwei ruhige Kennzeichnungen unter Beobachtung: besprochen = Haken, Wort, leichte grüne Tönung, Balken; nur beobachtet = Kreis, Wort, neutral grau, gestrichelter Balken */
+.wc-z2 { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 650; border-radius: 6px; padding: 0 6px; line-height: 20px; margin-right: 6px; white-space: nowrap; }
+.wc-z2.b { background: var(--accent-soft); color: var(--accent); } .wc-z2.o { background: var(--surface-muted); color: #4f5b56; } .wc-z2.e { border: 1px solid var(--border); color: var(--muted); font-weight: 600; }
+.wc-ar .wc-z2, .wc-ar .wc-inb { display: inline-flex; }
+.wc-ar.b { background: rgb(229 237 228 / 45%); box-shadow: inset 3px 0 0 var(--accent); }
+.wc-ar.o { box-shadow: inset 3px 0 0 #c9c3b4; }
+.wc-inb { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 650; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 0 6px; margin-left: 6px; white-space: nowrap; vertical-align: 1px; line-height: 18px; }
 .wc-ablage { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin: 18px 0 0; overflow: hidden; }
 .wc-ak { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; width: 100%; min-height: 60px; padding: 8px 14px; border: 0; border-radius: 0; background: none; text-align: left; }
 .wc-ak .wc-fn { display: flex; gap: 6px; font-size: 16px; font-weight: 700; } .wc-ak .wc-fn i { font-style: normal; flex: none; width: 14px; padding-top: 2px; color: var(--muted); font-size: 12px; transition: transform .12s; }
@@ -188,7 +195,7 @@ function etappe(e) {
   const warum = e.zur ? `von Ihnen zurückgeholt am ${e.zur}` : e.warum;
   return `<li class="wc-e${e.wieder ? ' wc-w' : ''}" data-e="${e.id}"><div class="wc-z" data-a="zeile" data-id="${e.id}">
     <label class="wc-ck"><input type="checkbox" data-a="e" data-id="${e.id}" data-k="e:${e.id}" ${k === n ? 'checked' : ''} aria-label="Etappe wählen: ${esc(e.titel)}" ${0 < k && k < n ? 'data-teil="1"' : ''}></label>
-    <div><button type="button" class="wc-t" data-a="auf" data-id="${e.id}" data-k="t:${e.id}" aria-expanded="${auf}"><span class="wc-tx">${esc(e.titel)}<i aria-hidden="true">▸</i>${e.wieder ? ' <span class="wc-wieder"><span aria-hidden="true">↺</span> wieder da</span>' : ''}<span class="wc-warum">${esc(warum || '')}</span></span></button></div>
+    <div><button type="button" class="wc-t" data-a="auf" data-id="${e.id}" data-k="t:${e.id}" aria-expanded="${auf}"><span class="wc-tx">${esc(e.titel)}<i aria-hidden="true">▸</i>${INB.has(e.id) ? ' <span class="wc-inb">in Besprechung</span>' : ''}${e.wieder ? ' <span class="wc-wieder"><span aria-hidden="true">↺</span> wieder da</span>' : ''}<span class="wc-warum">${esc(warum || '')}</span></span></button></div>
     <div class="wc-zahl"><b>${n} / ${e.ant}</b><span>${Math.round(n / e.ant * 100)} %</span></div>
     <div class="wc-sb" aria-label="Fehler auf Stufe 1, 2, 3: ${st.join(', ')}">${st.map((x, i) => `<span class="wc-b${x ? ' s' + (i + 1) : ''}">${x}</span>`).join('')}</div></div>
   ${auf ? `<div class="wc-panel"><div class="wc-ph"><span>${esc(e.verlauf || '')}</span><span class="wc-leg" aria-label="Zeit im Vergleich zu üblich">Zeit: <b style="color:var(--zg)">● üblich</b> · <b style="color:var(--zy)">▲ länger</b> · <b style="color:var(--zr)">▲▲ viel länger</b></span></div>
@@ -206,17 +213,19 @@ function flug(id) {
 }
 function ablageZeile(e) {
   const a = e.abl, F = FLUEGE[e.flug], k = e.f.filter((f) => S.sel.has(f.id)).length, n = e.f.length;
-  const z = a.art === 'beob' ? `beobachtet seit ${a.am}` : a.art === 'bespr' ? `besprochen am ${a.am} · Nachprüfung ${a.nach}` : `einzelne Fehler · ${a.n} in 10 Lerntagen`;
-  return `<div class="wc-ar"><label class="wc-ck"><input type="checkbox" data-a="e" data-id="${e.id}" data-k="e:${e.id}" ${k === n ? 'checked' : ''} ${0 < k && k < n ? 'data-teil="1"' : ''} aria-label="Etappe für die Besprechung wählen: ${esc(e.titel)}"></label>
-    <div><b>${esc(e.titel)}</b><span>${esc(F.name)} · ${z}</span></div></div>`;
+  const z = a.art === 'beob' ? `<span class="wc-z2 o"><span aria-hidden="true">○</span>beobachtet</span>seit ${a.am}` : a.art === 'bespr' ? `<span class="wc-z2 b"><span aria-hidden="true">✓</span>besprochen</span>am ${a.am} · Nachprüfung ${a.nach}` : `<span class="wc-z2 e">einzelne Fehler</span>${a.n} in 10 Lerntagen`;
+  return `<div class="wc-ar ${a.art === 'bespr' ? 'b' : a.art === 'beob' ? 'o' : ''}"><label class="wc-ck"><input type="checkbox" data-a="e" data-id="${e.id}" data-k="e:${e.id}" ${k === n ? 'checked' : ''} ${0 < k && k < n ? 'data-teil="1"' : ''} aria-label="Etappe für die Besprechung wählen: ${esc(e.titel)}"></label>
+    <div><b>${esc(e.titel)}${INB.has(e.id) ? '<span class="wc-inb">in Besprechung</span>' : ''}</b><span>${esc(F.name)} · ${z}</span></div></div>`;
 }
 function besprZeile(b, offen) {
   const es = bEtappen(b), f = es.filter((id) => b.fertig[id]).length;
   return `<div class="wc-br"><div><b>${b.am} · ${es.length} ${es.length === 1 ? 'Etappe' : 'Etappen'}</b><span>${offen ? `${f} von ${es.length} besprochen` : `${f} von ${es.length} besprochen`}</span></div>
     <a href="besprechung.html?b=${b.id}"${offen ? ' class="wc-prim2"' : ''} data-k="bz:${b.id}" aria-label="${offen ? 'Besprechung vom ' + b.am + ' fortsetzen' : 'Besprechung vom ' + b.am + ' ansehen'}">${offen ? 'Fortsetzen' : 'Ansehen'}</a></div>`;
 }
+let INB = new Set();
 function zeichne() {
   const B = bLaden(), BO = B.find((b) => !bAlleFertig(b)), BA = B.filter((b) => bAlleFertig(b)).sort((a, b) => bDatumKey(b.am) - bDatumKey(a.am));
+  INB = new Set(BO ? bEtappen(BO).filter((id) => !BO.fertig[id]) : []);
   const fok = document.activeElement?.dataset?.k;
   const L = listeE(), A = E.filter((e) => e.ort === 'ablage').sort((a, b) => (a.abl.art === 'einzeln') - (b.abl.art === 'einzeln') || dkey(b.abl.am || '1.1.') - dkey(a.abl.am || '1.1.'));
   const ids = [...new Set(L.map((e) => e.flug))].sort((a, b) => FLUEGE[a].n - FLUEGE[b].n);

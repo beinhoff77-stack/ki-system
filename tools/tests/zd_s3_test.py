@@ -62,10 +62,12 @@ def vorschau(pg, daten):
 
 
 def grundzustand(pg):
-    """Nachbau ZD-S1 + ZD-S2 eingespielt; zwei Ziele mit Starttag heute (wie live am 02.12.)."""
+    """Nachbau ZD-S1 + ZD-S2 eingespielt; zwei Ziele wie live: gesetzt 02.12.2026, Zieldatum 28.02.2027, 5 Lerntage je Woche, seitdem unverändert."""
     h = Z2T.grundzustand(pg)
     pg.paket((AUS / 'zd_s2_einspielen.sql').read_text(encoding='utf-8'))
-    pg.sql("update schule.ziel set start_tag = schule.kind_heute(lernender_id) where status <> 'abgeloest';")
+    pg.sql("""update schule.ziel z set start_tag = date '2026-12-02', am = '2026-12-02 10:00'::timestamp at time zone coalesce(l.zeitzone, 'UTC'),
+                zieldatum = date '2027-02-28', lerntage_woche = 5, geaendert_am = null
+              from schule.lernender l where l.id = z.lernender_id and z.status <> 'abgeloest';""")
     pg.sql("select schule.ziel_pflegen(lernender_id) from schule.ziel where status <> 'abgeloest';")
     return h
 
@@ -90,7 +92,7 @@ def nachrechnen(pg, l, z, h, lw=5):
     frei = freie_tage(pg, l, h, h + dt.timedelta(1600))
     prog = frei[k - 1]
     assert z['prognose_datum'] == prog.isoformat(), (z['prognose_datum'], prog, k)
-    assert z['prognosen']['fest']['tage_ohne_pause_noetig'] == k
+    assert z['prognosen']['grundtempo']['tage_ohne_pause_noetig'] == k
     return prog
 
 
@@ -127,9 +129,10 @@ def faelle(pg, h):
     assert offen0 >= 6, offen0
     frei = len(freie_tage(pg, 8, h, zd))
     assert z['lage'] == 'im_plan' and z['prognose_datum'] == zd.isoformat() and z['tage_abstand'] == 0 and z['grund'] is None, (z['lage'], z['prognose_datum'])
-    assert z['prognose_art'] == 'fest' and z['tempo']['art'] == 'grundtempo' and z['grundtempo']['gespeichert'] is True
-    assert abs(Decimal(str(z['grundtempo']['je_lerntag'])) - round(Decimal(offen0) / (Decimal(frei) * 5 / 7), 2)) < Decimal('0.006'), z['grundtempo']
-    assert z['grundtempo']['offen'] == offen0 and z['grundtempo']['tag'] == h.isoformat()
+    assert z['prognose_art'] == 'grundtempo' and z['grundtempo']['gespeichert'] is True
+    assert z['tempo'] == z['prognosen'][z['tempo_art']]['tempo'] and 'landungen' in z['tempo'], 'tempo bleibt das gemessene (alte Clients)'
+    assert abs(Decimal(str(z['grundtempo']['etappen_je_lerntag'])) - Decimal(offen0) / (Decimal(frei) * 5 / 7)) < Decimal('0.000001'), z['grundtempo']
+    assert z['grundtempo']['offen_am_start'] == offen0 and z['grundtempo']['tag'] == h.isoformat()
     nachrechnen(pg, 8, z, h)
     gt0 = text(pg, "select grund_tempo from schule.ziel where lernender_id = 8 and status <> 'abgeloest';")
     # Landungen heute: offen sinkt, Prognose rückt vor (Tempo-Messung ohne Einfluss); Grundtempo bleibt
@@ -138,7 +141,8 @@ def faelle(pg, h):
     assert z['offene_etappen'] == offen0 - 3 and dt.date.fromisoformat(z['prognose_datum']) <= zd and z['lage'] in ('im_plan', 'schneller'), (offen0, z['offene_etappen'], z['prognose_datum'], z['lage'])
     nachrechnen(pg, 8, z, h)
     assert text(pg, "select grund_tempo from schule.ziel where lernender_id = 8 and status <> 'abgeloest';") == gt0
-    assert z['prognosen']['fest']['tempo_seit_start']['landungen'] == 3 and z['seit_start']['landungen'] == 3
+    assert z['prognosen']['grundtempo']['tempo_seit_start']['landungen'] == 3 and z['seit_start']['landungen'] == 3
+    assert z['tempo']['landungen'] == z['prognosen'][z['tempo_art']]['tempo']['landungen']
     # Etappen wieder offen: Prognose = Zieldatum
     pg.sql("update schule.karte_stand set sitzt = false where lernender_id = 8;")
     z = j(pg, 'select schule.ziel_pflegen(8);')
@@ -159,7 +163,7 @@ def faelle(pg, h):
     # Titel/Schwelle/Tempo-Art ändern: kein neues Grundtempo
     zid = z['ziel_id']
     r = setzen(pg, {'lernender_id': 8, 'ziel_id': zid, 'titel': 'neu', 'schwelle_tage': 10, 'tempo_art': 'lerntag'})
-    assert r['grund_neu'] is False and r['ziel']['lage'] == 'im_plan' and r['ziel']['prognose_art'] == 'fest'
+    assert r['grund_neu'] is False and r['ziel']['lage'] == 'im_plan' and r['ziel']['prognose_art'] == 'grundtempo'
     assert text(pg, "select grund_tempo from schule.ziel where lernender_id = 8 and status <> 'abgeloest';") == gt0
     va = vorschau(pg, {'lernender_id': 8, 'ziel_id': zid, 'titel': 'x'})
     assert va['grund_neu'] is False and va['ziel']['prognose_datum'] == r['ziel']['prognose_datum']
@@ -180,13 +184,22 @@ def faelle(pg, h):
     assert v['grund_tag'] == h.isoformat() and v['grund_tempo'] is not None and v['grund_offen'] is not None
     # Kind-Feld: Grundtempo sichtbar, gemessenes Tempo (prognosen.fest.tempo_seit_start) nicht
     k = j(pg, "select api.schule_konto('kind:8', '{\"lernender_id\": 8}');")['ziel']
-    assert 'grundtempo' in k and 'prognosen' not in k and 'tempo_seit_start' not in json.dumps(k) and k['tempo']['art'] == 'grundtempo'
+    assert 'grundtempo' in k and 'prognosen' not in k and 'tempo_seit_start' not in json.dumps(k) and 'landungen' in k['tempo']
     # nicht bestimmbar: bis zum Zieldatum nur Pause -> keine_prognose / kein_grundtempo (gespeichert: grund_tag gesetzt, Tempo null)
     neu_kind8(pg)
     pg.sql(f"insert into schule.pause (lernender_id, von, bis) values (8, '{h}', '{h + dt.timedelta(5)}');")
     z = setzen(pg, {'lernender_id': 8, 'zieldatum': (h + dt.timedelta(5)).isoformat(), 'bedingungen': B6})['ziel']
-    assert z['lage'] == 'keine_prognose' and z['grund'] == 'kein_grundtempo' and z['prognose_datum'] is None and z['grundtempo']['je_lerntag'] is None
+    assert z['lage'] == 'keine_prognose' and z['grund'] == 'kein_grundtempo' and z['prognose_datum'] is None and z['grundtempo']['etappen_je_lerntag'] is None
     assert text(pg, "select grund_tag is not null and grund_tempo is null from schule.ziel where lernender_id = 8 and status <> 'abgeloest';") == 't'
+    # Gegenprüfung 1359: Zieldatum gestern, Prognose heute (Abstand +1, Schwelle 5) -> hinterher, nicht im_plan
+    neu_kind8(pg)
+    zid = setzen(pg, {'lernender_id': 8, 'zieldatum': (h + dt.timedelta(10)).isoformat(), 'bedingungen': B6})['ziel_id']
+    pg.sql(f"update schule.ziel set zieldatum = '{h - dt.timedelta(1)}', grund_tempo = 1000 where id = {zid};")
+    z = j(pg, 'select schule.ziel_pflegen(8);')
+    assert z['prognose_datum'] == h.isoformat() and z['tage_abstand'] == 1 and z['lage'] == 'hinterher' and z['grund'] == 'zieldatum_vorbei', (z['lage'], z['tage_abstand'])
+    pg.sql(f"update schule.ziel set zieldatum = '{h}' where id = {zid};")   # Zieldatum heute: noch nicht abgelaufen
+    z = j(pg, 'select schule.ziel_pflegen(8);')
+    assert z['lage'] == 'im_plan' and z['grund'] is None, z['lage']
     # erreicht: geschafft, keine Prognose
     neu_kind8(pg)
     landen(pg, lz[:2], h)
@@ -208,7 +221,6 @@ def teil2(probe, einsp):
         st = E.stand()
         assert k0.split('\n')[:-1] == [st[f][0] for f in E.GEAENDERT] and k0.split('\n')[-1] == '0', k0
         vorher = {l: j(pg, f'select schule.ziel_abruf({l});') for l in (1, 2)}
-        assert all(v['lage'] == 'gestartet' for v in vorher.values()), [v['lage'] for v in vorher.values()]
         pg.paket(probe, 'ZD-S3 PROBELAUF bestanden – Änderung angewandt, 2 Ziele geprüft')
         out = pg.sql(probe, 'ZD-S3 PROBELAUF bestanden')
         m = re.search(r'(ZD-S3 PROBELAUF bestanden.*?nichts eingespielt\))', out, re.S)
@@ -219,11 +231,11 @@ def teil2(probe, einsp):
         assert 'ZD-S3 eingespielt – Grundtempo bei 2 Zielen nachgetragen, 2 Ziele geprüft' in out, out
         k1 = katalog(pg).split('\n')
         assert k1[:-1] == [st[f][1] for f in E.GEAENDERT] and k1[-1] == '4', k1
-        for l in (1, 2):
+        for l, offen, gt in ((1, 142, '2.233708'), (2, 166, '2.611236')):   # belegte Anfangsdaten (Gegenprüfung 1359), nicht der Bestand am Einspieltag
             a = j(pg, f'select schule.ziel_abruf({l});')
-            zd = dt.date.fromisoformat(a['zieldatum'])
-            assert a['grundtempo']['tag'] == h.isoformat() and a['grundtempo']['gespeichert'] and a['lage'] in ('im_plan', 'schneller'), a['lage']
-            assert dt.date.fromisoformat(a['prognose_datum']) <= zd and a['lage'] != 'gestartet'
+            assert a['grundtempo']['tag'] == '2026-12-02' and a['grundtempo']['offen_am_start'] == offen and a['grundtempo']['lerntage'] == 63.57, a['grundtempo']
+            assert f"{a['grundtempo']['etappen_je_lerntag']:.6f}" == gt and a['grundtempo']['gespeichert'] and a['lage'] != 'gestartet', a['grundtempo']
+            assert a['offene_etappen'] != offen   # Nachbau: anderer Bestand – das Grundtempo kommt trotzdem aus den Anfangsdaten
             nachrechnen(pg, l, j(pg, f'select schule.ziel_pflegen({l});'), h)
         cache0 = text(pg, 'select string_agg(gerechnet_am::text, \',\' order by lernender_id) from schule.ziel_cache;')
         g0 = text(pg, 'select string_agg(grund_tempo::text, \',\' order by id) from schule.ziel;')
@@ -232,7 +244,7 @@ def teil2(probe, einsp):
         assert text(pg, 'select string_agg(gerechnet_am::text, \',\' order by lernender_id) from schule.ziel_cache;') == cache0, 'Zweitlauf pflegt nicht'
         assert text(pg, 'select string_agg(grund_tempo::text, \',\' order by id) from schule.ziel;') == g0
         pg.paket(probe, 'ZD-S3 PROBELAUF bestanden – Änderung war schon eingespielt')
-        print('Einspielen bestanden: 2 vorhandene Ziele mit Grundtempo aus dem Stand am Starttag, Prognose = Zieldatum; zweiter Lauf ändert nichts')
+        print('Einspielen bestanden: 2 vorhandene Ziele mit den belegten Anfangsdaten (142/166, 89 Tage × 5/7 -> 2,233708/2,611236); zweiter Lauf ändert nichts')
         faelle(pg, h)
     finally:
         pg.ende()
@@ -241,7 +253,12 @@ def teil2(probe, einsp):
          "begin execute replace(d, 'geschafft: keine Prognose', 'geschafft – keine Prognose'); end $x$;", 'hat nicht den geprüften Stand'),
         ('Spalte allein', "alter table schule.ziel add column grund_tag date;", 'nur teilweise'),
         ('alle Spalten ohne Funktionen', "alter table schule.ziel add column grund_tempo numeric, add column grund_offen int, add column grund_lerntage numeric, add column grund_tag date;",
-         'Zwischenzustand')]:
+         'Zwischenzustand'),
+        ('Ziel seit dem Setzen geändert', "update schule.ziel set geaendert_am = now() where lernender_id = 2 and status <> 'abgeloest';", 'passt nicht zu den belegten Anfangsdaten'),
+        ('anderes Zieldatum', "update schule.ziel set zieldatum = '2027-03-01' where lernender_id = 1 and status <> 'abgeloest';", 'passt nicht zu den belegten Anfangsdaten'),
+        ('drittes Ziel', "insert into schule.lernender (id, schulart, klasse) values (8, 'gym_by', 6); insert into schule.ziel (lernender_id, zieldatum, bedingungen, wer, start_tag, am) "
+         "select 8, zieldatum, bedingungen, 'x', start_tag, am from schule.ziel where lernender_id = 1 and status <> 'abgeloest';", 'passt nicht zu den belegten Anfangsdaten'),
+        ('nur ein Ziel', "update schule.ziel set status = 'abgeloest', abgeloest_am = now() where lernender_id = 2;", 'gefunden: 1 Ziele')]:
         pg = T.PG(bindir)
         try:
             grundzustand(pg)
@@ -252,7 +269,7 @@ def teil2(probe, einsp):
             assert katalog(pg) == k0, name
         finally:
             pg.ende()
-    print('Abbruchfälle bestanden (3): anderer md5, Spalten teilweise, Spalten ohne Funktionen – nichts geändert')
+    print('Abbruchfälle bestanden (7): anderer md5, Spalten teilweise, Spalten ohne Funktionen, Ziel geändert, anderes Zieldatum, drittes Ziel, nur ein Ziel – nichts geändert')
 
 
 def main():

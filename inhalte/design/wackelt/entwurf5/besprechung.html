@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Besprechung – Entwurf 5b (Lehrer, Entwurf)</title>
+<!-- Besprechungsseite des Lehrers: Arbeitsblatt für die Stunde. Echte style.css der App, erfundene Daten aus daten5.js. Die falschen Antworten des Kindes kommen hier nicht vor. -->
+<link rel="stylesheet" href="../../../../style.css">
+<style>
+.bs { --s1bg: #dde8f6; --s1: #1f4f86; --s2bg: #a3c2e8; --s2: #0f3866; --s3bg: #275d98; --s3: #fff; max-width: 1180px; margin: 0 auto; padding-bottom: 130px; }
+.bs button { min-height: 44px; overflow-wrap: normal; }
+.bs button:focus-visible, .bs a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bs-raster { display: block; }
+.bs-liste { display: none; }
+.bs-kopf { margin: 6px 0 14px; }
+.bs-kopf h2 { margin: 0; font-size: 20px; color: var(--accent); }
+.bs-kopf p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.bs-block { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 16px 16px 18px; margin: 0 0 16px; scroll-margin-top: 150px; }
+.bs-block h3 { margin: 0; font-size: 22px; line-height: 1.25; color: var(--text); }
+.bs-grund { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+.bs-nach { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 4px 0 4px; }
+.bs-link { border: 0; background: none; padding: 0; color: var(--accent); font-size: 14.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.bs .bs-link:hover { background: none; }
+.bs-aufg { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 0; }
+.bs-a { border-top: 1px solid var(--border); padding: 14px 0 4px; }
+.bs-a:first-child { border-top: 0; }
+.bs-nr { font-size: 12.5px; color: var(--muted); }
+.bs-term { margin: 2px 0 0; font-size: clamp(24px, 6.4vw, 34px); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
+.bs-weg { margin: 4px 0 8px; padding: 10px 12px; background: #f9f7f0; border: 1px solid var(--border); border-radius: 10px; font-size: 17px; line-height: 1.5; }
+.bs-neu { margin: 12px 0 0; padding: 12px 14px 4px; background: var(--info-bg, #e8f1fc); border-radius: 14px; }
+.bs-neu-k { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; font-weight: 700; color: var(--info, #275d98); }
+.bs-neu small { font-weight: 500; color: var(--muted); font-size: 12.5px; flex: 1 0 100%; }
+.bs-s { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+.bs-s.s1 { background: var(--s1bg); color: var(--s1); } .bs-s.s2 { background: var(--s2bg); color: var(--s2); } .bs-s.s3 { background: var(--s3bg); color: var(--s3); }
+.bs-gesehen { margin: 6px 0 0; font-size: 13px; color: var(--warn); }
+.bs-fertig { width: 100%; min-height: 52px; margin-top: 12px; font-size: 16px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.bs-erledigt { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 6px 8px 6px 16px; margin: 0 0 16px; min-height: 64px; scroll-margin-top: 150px; }
+.bs-erledigt b { font-size: 17px; } .bs-erledigt span { display: block; font-size: 13px; color: var(--ok, #25663a); }
+.bs-erledigt .bs-ok { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ok-bg, #e7f4eb); color: var(--ok, #25663a); font-weight: 800; margin-right: 8px; }
+.bs-alle { background: var(--ok-bg, #e7f4eb); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin: 0 0 16px; }
+.bs-alle b { display: block; font-size: 18px; margin-bottom: 8px; }
+.bs-alle button { width: 100%; min-height: 52px; font-size: 16px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.bs-leer { padding: 18px; color: var(--muted); }
+/* Blatt über der Seite (Erklärung der Etappe, Regel im Regel-Universum): zurück ohne Verlust */
+.bs-blatt { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow: auto; padding: 12px 16px 40px; }
+.bs-blatt-in { max-width: 720px; margin: 0 auto; }
+.bs-blatt-zu { min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); font-weight: 600; }
+.bs-blatt h2 { margin: 18px 0 4px; font-size: 26px; color: var(--accent); }
+.bs-blatt .bs-eb { font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.bs-blatt p { font-size: 18px; line-height: 1.55; }
+.bs-blatt .bs-bsp { padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.bs-leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgb(255 254 250 / 95%); backdrop-filter: blur(6px); border-top: 1px solid var(--border); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--muted); }
+.bs-leiste div { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.bs-leiste button { padding: 0 16px; font-size: 14.5px; }
+@media (min-width: 1000px) {
+  .bs-raster { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .bs-liste { display: block; position: sticky; top: 100px; }
+  .bs-liste h2 { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 6px 0 8px; }
+  .bs-liste ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .bs-liste a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 10px; border-radius: 12px; text-decoration: none; color: var(--text); font-weight: 600; font-size: 14.5px; line-height: 1.25; }
+  .bs-liste a:hover { background: var(--surface-muted); }
+  .bs-liste a small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .bs-liste .bs-ok { margin-left: auto; color: var(--ok, #25663a); font-weight: 800; }
+  .bs-block { padding: 22px 26px 24px; }
+  .bs-block h3 { font-size: 26px; }
+  .bs-term { font-size: 34px; }
+  .bs-fertig { width: auto; min-width: 260px; }
+}
+</style>
+</head>
+<body data-area="lernen">
+<nav class="area-nav" aria-label="App-Bereiche">
+  <a class="system-brand" href="#"><span aria-hidden="true">✳</span> KI-System</a>
+  <div class="area-switch"><a href="#" data-area="council">Council</a><a href="#" data-area="unterkunft">Reisen</a><a href="#" data-area="lernen" aria-current="page">Lernen</a></div>
+  <a class="area-home" href="#">Bereiche <span aria-hidden="true">↗</span></a>
+</nav>
+<header class="top">
+  <button class="iconbtn" id="btn-back" aria-label="Zurück zum Cockpit">‹</button>
+  <h1 id="title">Besprechung · Testkind</h1>
+</header>
+<main id="main" class="view"><div class="bs" id="bs"></div></main>
+<div class="bs-leiste" id="leiste"><div><span id="stand">0 von 0 besprochen</span><button type="button" id="zurueck">Zurück zum Cockpit</button></div></div>
+
+<script src="daten5.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// gewählte Aufgaben aus dem Cockpit (sessionStorage); ohne Auswahl ein Beispiel
+let ids = JSON.parse(sessionStorage.getItem('wc5_sel') || 'null');
+if (!ids || !ids.length) ids = ['defmenge0', 'defmenge2', 'addieren0', 'addieren1', 'loesen0'];
+const FL = (id) => Object.keys(FLUEGE).sort((a, b) => FLUEGE[a].n - FLUEGE[b].n).indexOf(id);
+const BL = E.filter((e) => e.f.some((f) => ids.includes(f.id))).sort((a, b) => FL(a.flug) - FL(b.flug) || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+const S = { weg: new Set(), fertig: new Set(), blatt: null };
+const P = new URLSearchParams(location.search);
+if (P.get('weg')) P.get('weg').split(',').forEach((x) => S.weg.add(x));
+const grund = (e) => (e.wieder ? 'wieder da nach Besprechung' : (e.warum || (e.abl && e.abl.art === 'bespr' ? 'schon besprochen' : e.abl && e.abl.art === 'einzeln' ? 'einzelne Fehler' : 'unter Beobachtung')));
+function aufgabe(e, f, i) {
+  const o = S.weg.has(f.id);
+  return `<li class="bs-a"><div class="bs-nr">Aufgabe ${i + 1}</div><p class="bs-term">${esc(fm(f.aufg))}</p>
+    <button type="button" class="bs-link" data-a="weg" data-id="${f.id}" aria-expanded="${o}">${o ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen'}</button>${o ? `<div class="bs-weg">${esc(f.weg)}</div>` : ''}</li>`;
+}
+function block(e) {
+  if (S.fertig.has(e.id)) return `<div class="bs-erledigt" id="b-${e.id}"><div><b><span class="bs-ok" aria-hidden="true">✓</span>${esc(e.titel)}</b><span>Besprochen am 2.12.</span></div><button type="button" class="bs-link" data-a="auf" data-id="${e.id}">Wieder öffnen</button></div>`;
+  const fs = e.f.filter((f) => ids.includes(f.id)), n = e.neu, wo = S.weg.has('neu:' + e.id);
+  return `<section class="bs-block" id="b-${e.id}" aria-label="${esc(e.titel)}"><h3>${esc(e.titel)}</h3><p class="bs-grund">${esc(FLUEGE[e.flug].name)} · ${esc(grund(e))}</p>
+    <div class="bs-nach"><button type="button" class="bs-link" data-a="blatt" data-w="erkl" data-id="${e.id}">Erklärung der Etappe</button><button type="button" class="bs-link" data-a="blatt" data-w="regel" data-id="${e.id}">Regel im Regel-Universum</button></div>
+    <ol class="bs-aufg">${fs.map((f, i) => aufgabe(e, f, i)).join('')}</ol>
+    <div class="bs-neu"><div class="bs-neu-k">Neue Aufgabe zum Ausprobieren <span class="bs-s s${n[0]}" aria-label="Stufe ${n[0]}">Stufe ${n[0]}</span><small>Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.</small></div>
+      <p class="bs-term">${esc(fm(n[1]))}</p>${n[3] ? `<p class="bs-gesehen">Keine ungesehene Aufgabe gleicher Art gefunden: schon einmal gesehen am ${n[3]}.</p>` : ''}
+      <button type="button" class="bs-link" data-a="weg" data-id="neu:${e.id}" aria-expanded="${wo}">${wo ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen'}</button>${wo ? `<div class="bs-weg">${esc(n[2])}</div>` : ''}</div>
+    <button type="button" class="bs-fertig" data-a="fertig" data-id="${e.id}">Besprochen</button></section>`;
+}
+function blattHtml() {
+  const e = E.find((x) => x.id === S.blatt.id), regel = S.blatt.w === 'regel';
+  return `<div class="bs-blatt" role="dialog" aria-modal="true" aria-label="${regel ? 'Regel-Universum' : 'Erklärung der Etappe'}"><div class="bs-blatt-in"><button type="button" class="bs-blatt-zu" data-a="zu" id="zu">‹ Zurück</button>
+    <p class="bs-eb" style="margin-top:18px">${regel ? 'Regel-Universum' : 'Erklärung · ' + esc(FLUEGE[e.flug].name)}</p><h2>${esc(regel ? e.regel[0] : e.titel)}</h2><p>${esc(regel ? e.regel[1] : e.erkl)}</p>
+    ${regel ? `<p class="bs-bsp">Zu dieser Etappe: ${esc(e.titel)}</p>` : ''}</div></div>`;
+}
+function zeichne() {
+  const fok = document.activeElement?.dataset?.id; const offen = BL.filter((e) => !S.fertig.has(e.id)).length;
+  $('#bs').innerHTML = `<div class="bs-raster"><aside class="bs-liste" aria-label="Etappen dieser Besprechung"><h2>Etappen</h2><ol>${BL.map((e) => `<li><a href="#b-${e.id}">${esc(e.titel)}${S.fertig.has(e.id) ? '<span class="bs-ok" aria-label="besprochen">✓</span>' : ''}</a></li>`).join('')}</ol></aside>
+    <div><div class="bs-kopf"><p>${BL.length} ${BL.length === 1 ? 'Etappe' : 'Etappen'} · ${BL.reduce((a, e) => a + e.f.filter((f) => ids.includes(f.id)).length, 0)} Aufgaben aus dem Cockpit, dazu je Etappe eine neue.</p></div>
+    ${BL.map(block).join('')}
+    ${offen === 0 ? `<div class="bs-alle"><b>Alle besprochen.</b><button type="button" data-a="cockpit">Zurück zum Cockpit</button></div>` : ''}</div></div>${S.blatt ? blattHtml() : ''}`;
+  $('#stand').textContent = `${BL.length - offen} von ${BL.length} besprochen`;
+  if (S.blatt) $('#zu').focus(); else if (fok) document.querySelector(`[data-id="${fok}"]`)?.focus({ preventScroll: true });
+}
+const speichern = () => sessionStorage.setItem('wc5_erledigt', JSON.stringify([...S.fertig]));
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, id = t.dataset.id;
+  if (a === 'weg') S.weg.has(id) ? S.weg.delete(id) : S.weg.add(id);
+  else if (a === 'blatt') { S.blatt = { id, w: t.dataset.w, von: t }; }
+  else if (a === 'zu') { const v = S.blatt.von; S.blatt = null; zeichne(); v && document.querySelector(`[data-a="blatt"][data-id="${S.blatt?.id || v.dataset.id}"][data-w="${v.dataset.w}"]`)?.focus({ preventScroll: true }); return; }
+  else if (a === 'fertig') { S.fertig.add(id); speichern(); }
+  else if (a === 'auf') { S.fertig.delete(id); speichern(); }
+  else if (a === 'cockpit') { location.href = 'index.html'; return; }
+  zeichne();
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.blatt) { S.blatt = null; zeichne(); } });
+$('#zurueck').addEventListener('click', () => { location.href = 'index.html'; });
+$('#btn-back').addEventListener('click', () => { location.href = 'index.html'; });
+document.querySelectorAll('.area-nav a').forEach((a) => a.addEventListener('click', (ev) => ev.preventDefault()));
+if (P.get('fertig')) P.get('fertig').split(',').forEach((x) => S.fertig.add(x));
+if (P.get('blatt')) { const [id, w] = P.get('blatt').split(':'); S.blatt = { id, w, von: null }; }
+zeichne();
+</script>
+</body>
+</html>

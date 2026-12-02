@@ -106,6 +106,10 @@ async function setup(t, opt = {}) {
       await route.fulfill({ contentType: 'application/json', status: ok ? 200 : 400, body: JSON.stringify(ok ? { ok: true, ergebnis: { token: 't'.repeat(64), rolle, name: rolle === 'kind' ? 'Kind A' : 'Herr Lehrer', lernender_id: rolle === 'kind' ? 1 : null } } : { ok: false, fehler: 'Code unbekannt' }) });
       return;
     }
+    // 0.99.3 / FT-A: Auskunft schule_test_starten {art: 'bereit'} – der heutige Server kennt sie nicht („Unbekannte Testart“, 400); opt.testBereit liefert die neue Antwort
+    if (b.aktion === 'schule_test_starten' && d.art === 'bereit') { (calls.bereit = calls.bereit || []).push(d);
+      const tb = typeof opt.testBereit === 'function' ? opt.testBereit(d) : opt.testBereit;
+      await route.fulfill(tb ? { contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { ok: true, ...tb } }) } : { status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Unbekannte Testart' }) }); return; }
     calls.push(b);
     let e;
     if (b.aktion === 'schule_ich') e = { ok: true, rolle, name: rolle === 'kind' ? 'Kind A' : 'Herr Lehrer', lernender_id: rolle === 'kind' ? 1 : null, app: !opt.lernSeite };
@@ -6236,9 +6240,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.2') && huelle.includes('./lernen-regeln.css?v=0.99.2'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.3') && huelle.includes('./lernen-regeln.css?v=0.99.3'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.2', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.3', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -10000,4 +10004,111 @@ test('0.99.2: „Projektplan“ – nur im Eltern-Zugang (Startseite › Verwalt
     const { page } = await setup(t, { lernSeite: true, rolle: 'kind' }); await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
     for (const adr of ['/lernen/#/lernen', '/lernen/#/reise/1', '/lernen/#/weg/1']) { await page.goto(origin + adr); await page.waitForTimeout(800); assert.equal(await page.locator(`a[href="${URL_PLAN}"]`).count(), 0, `Kind ${adr}`); }
     await page.close(); }
+});
+
+// ---------- 0.99.3 / FT-A (inhalte/plan/fta-schnittstelle.md): Auskunft test_bereit vor dem Startknopf ----------
+const FTA_FOTOS = '/home/claude/arbeit/0993-fotos';
+const FTA_TB = (mehr = {}) => ({ test_bereit: false, test_art: 'blocktest', laeuft: false, ohne_test: false, blocktest_fertig: false, offene_etappen: [], ohne_uebung: [], ...mehr });
+const FTA_ALLE_PFLICHT = (aktion, e) => aktion === 'schule_einheit_lesen'
+  ? { ...e, etappen_stand: Object.fromEntries(ETAPPEN.map((x, i) => [x.lernziel, { fertig: i < 2, sitzt: i < 2, ziel: 2, serie: i < 2 ? 2 : 0 }])),
+      stand: ETAPPEN.map((x, i) => ({ lernziel: x.lernziel, pflicht: i < 2, status: 'offen' })) } : null;
+test('FT-A: Etappen offen (Kür) – statt Startknopf „Erst Etappe … landen, dann geht der Flugtest auf“, Titel antippbar zur Etappe; nie „Gerade gibt es nichts zu testen“; wieder offen → nachbessern; hell/dunkel 360/1280', async (t) => {
+  require('node:fs').mkdirSync(FTA_FOTOS, { recursive: true });
+  const offen = [{ lernziel: 'binomisch', titel: 'Binomische Formeln', pflicht: false, wieder_offen: false }];
+  for (const g of ['tag', 'nacht']) for (const [b, h] of [[360, 740], [1280, 800]]) {
+    const { page, calls } = await setup(t, { gestaltung: g, anpassen: FTA_ALLE_PFLICHT, testBereit: FTA_TB({ offene_etappen: offen }) }); await page.setViewportSize({ width: b, height: h });
+    await page.goto(origin + '/#/lerneinheit/1-1-test'); const box = page.locator('.lern-test .lr-test-offen'); await box.waitFor();
+    assert.equal((await box.locator('.lr-test-offen-satz').innerText()).trim(), 'Erst Etappe „Binomische Formeln“ landen, dann geht der Flugtest auf.');
+    assert.equal(await page.getByRole('button', { name: /starten$/ }).count(), 0, 'kein Startknopf'); assert.doesNotMatch(await page.locator('.lern-test').innerText(), /nichts zu testen/);
+    assert.equal(await box.getByRole('link', { name: 'Binomische Formeln' }).getAttribute('href'), '#/lerneinheit/1-1-3');
+    assert.equal(calls.filter((c) => c.aktion === 'schule_test_starten').length, 0, 'kein Start'); assert.ok(calls.bereit?.length >= 1, 'Auskunft gefragt');
+    for (const x of [box.locator('.lr-test-offen-satz span'), box.getByRole('link', { name: 'Binomische Formeln' }), box.locator('small')]) { const k = await kontrastVon(x); assert.ok(k.kontrast >= 4.5, `${g} ${b}: Kontrast ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`); }
+    await page.screenshot({ path: `${FTA_FOTOS}/fta-etappen-offen-${g === 'tag' ? 'hell' : 'dunkel'}-${b}x${h}.png` });
+    if (g === 'tag' && b === 360) { await box.getByRole('link', { name: 'Binomische Formeln' }).click(); await page.locator('.lr-lk-kopf', { hasText: 'Binomische Formeln' }).waitFor(); }
+    await page.close(); }
+  { const { page } = await setup(t, { anpassen: FTA_ALLE_PFLICHT, testBereit: FTA_TB({ offene_etappen: [{ lernziel: 'strahl', titel: 'Zahlenstrahl', pflicht: true, wieder_offen: true }, ...offen] }) });
+    await page.goto(origin + '/#/lerneinheit/1-1-test'); const box = page.locator('.lr-test-offen'); await box.waitFor();
+    assert.equal((await box.locator('.lr-test-offen-satz').innerText()).trim(), 'Erst noch 2 Etappen nachbessern, dann geht der Flugtest auf.');
+    assert.deepEqual((await box.locator('li').allTextContents()).map((x) => x.replace(/\s+/g, ' ').trim()), ['Zahlenstrahl · nachbessern', 'Binomische Formeln · Zusatz-Etappe']); await page.close(); }
+  // Flug-Seite: Pflicht fertig, Kür offen → keine Test-Aufforderung, der Hinweis mit der offenen Etappe
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: FTA_ALLE_PFLICHT, testBereit: FTA_TB({ offene_etappen: offen }) }); await page.goto(origin + '/#/lerneinheit/1-1');
+    await page.waitForTimeout(800); assert.equal(await page.getByText('Jetzt kommt der Test', { exact: false }).count(), 0, 'keine Test-Aufforderung');
+    assert.equal(await page.getByRole('link', { name: /Jetzt zum Test/ }).count(), 0); await page.close(); }
+});
+test('FT-A: test_bereit → Startknopf; laufende Sitzung → Weitermachen; Nachtrag bereit → „Test zu den neuen Etappen“; Start antwortet trotzdem etappen_offen → dieselbe Anzeige; vorrat_erschoepft wie bisher; alter Server ohne Auskunft wie bisher', async (t) => {
+  { const { page } = await setup(t, { testBereit: FTA_TB({ test_bereit: true }) }); await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.getByRole('button', { name: 'Test starten', exact: true }).waitFor(); await page.close(); }
+  { const { page } = await setup(t, { testBereit: FTA_TB({ laeuft: true, test_art: null }) }); await page.goto(origin + '/#/lerneinheit/1-1-test');
+    await page.getByRole('button', { name: 'Weitermachen' }).waitFor(); assert.equal(await page.getByRole('button', { name: 'Test starten', exact: true }).count(), 0); await page.close(); }
+  { const { page } = await setup(t, { testBereit: FTA_TB({ test_bereit: true, test_art: 'nachtrag', blocktest_fertig: true }), anpassen: (a, e) => (a === 'schule_einheit_lesen' ? { ...e, blocktest_fertig: true, stand: ETAPPEN.map((x, i) => ({ lernziel: x.lernziel, pflicht: true, status: i ? 'nachgewiesen' : 'offen' })) } : null) });
+    await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.getByRole('button', { name: 'Test zu den neuen Etappen starten' }).waitFor(); await page.close(); }
+  { const { page } = await setup(t, { testBereit: FTA_TB({ test_bereit: false, test_art: null, blocktest_fertig: true }), anpassen: (a, e) => (a === 'schule_einheit_lesen' ? { ...e, blocktest_fertig: true, stand: ETAPPEN.map((x) => ({ lernziel: x.lernziel, pflicht: true, status: 'offen' })) } : null) });
+    await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.locator('.lern-test .card').first().waitFor(); await page.waitForTimeout(200);
+    assert.equal(await page.getByRole('button', { name: /Test zu den neuen Etappen starten|Test starten/ }).count(), 0, 'Auskunft: kein Test dran → kein Knopf (auch wenn stand alt „offen“ sagt)'); await page.close(); }
+  for (const [antwort, text] of [[{ ok: false, grund: 'etappen_offen', test_art: 'blocktest', offene_etappen: [{ lernziel: 'binomisch', titel: 'Binomische Formeln', pflicht: false }], vorrat_erschoepft: [], noch_nicht_faellig: [] }, /^Erst Etappe „Binomische Formeln“ landen, dann geht der Flugtest auf\. Binomische Formeln · Zusatz-Etappe$/],
+    [{ ok: false, grund: 'vorrat_erschoepft', vorrat_erschoepft: ['strahl'] }, /gibt es gerade keine neue Bordkarte/]]) {
+    for (const tb of [FTA_TB({ test_bereit: true }), null]) {
+      const { page } = await setup(t, { testBereit: tb, anpassen: (a, e) => (a === 'schule_test_starten' ? antwort : null) }); await page.goto(origin + '/#/lerneinheit/1-1-test');
+      await page.getByRole('button', { name: 'Test starten', exact: true }).click(); await page.waitForTimeout(400);
+      const tx = (await page.locator('.lern-test').innerText()).replace(/\s+/g, ' ').trim(); assert.match(tx, text, `${antwort.grund}, Auskunft ${tb ? 'ja' : 'nein'}`); assert.doesNotMatch(tx, /nichts zu testen/);
+      if (antwort.grund === 'etappen_offen') assert.equal(await page.locator('.lern-test .lr-test-offen a').getAttribute('href'), '#/lerneinheit/1-1-3');
+      await page.close(); } }
+  { // alter Server: Auskunft 400 „Unbekannte Testart“ → bisherige Anzeige, kein Fehlertext, keine Sitzung
+    const { page, calls } = await setup(t); await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.getByRole('button', { name: 'Test starten', exact: true }).waitFor();
+    assert.equal(calls.bereit?.length, 1); assert.equal(await page.locator('.err-text').count(), 0); assert.equal(calls.filter((c) => c.aktion === 'schule_test_starten').length, 0); await page.close(); }
+});
+test('FT-A: lernTestFaellig folgt der Auskunft (laeuft, bereit, Nachtrag, Kür offen, ohne Test); ohne Auskunft wie bisher', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/reise/1'); await page.getByRole('heading', { name: /Abflüge/ }).waitFor();
+  const r = await page.evaluate(() => { const et = [{ lernziel: 'a', fertig: true, aufgaben: [1] }, { lernziel: 'b', fertig: true, aufgaben: [1] }, { lernziel: 'c', fertig: false, extra: true, aufgaben: [1] }];
+    const tb = (x) => ({ test_bereit: false, test_art: 'blocktest', laeuft: false, ohne_test: false, offene_etappen: [], ohne_uebung: [], ...x });
+    return [lernTestFaellig({}, et), lernTestFaellig({ testBereit: tb({ offene_etappen: [{ lernziel: 'c' }] }) }, et), lernTestFaellig({ testBereit: tb({ test_bereit: true }) }, et),
+      lernTestFaellig({ testBereit: tb({ laeuft: true }) }, et), lernTestFaellig({ testBereit: tb({ test_bereit: true, test_art: 'nachtrag' }), stand: [{ pflicht: true, status: 'offen' }] }, et),
+      lernTestFaellig({ testBereit: tb({ ohne_test: true }) }, et)]; });
+  assert.deepEqual(r, [{ art: 'test', n: 2 }, null, { art: 'test', n: 3 }, { art: 'laeuft', n: 2 }, { art: 'nachtrag', n: 1 }, null]);
+});
+
+// ---------- 0.99.3 / DAUER-S (inhalte/plan/dauer-schnittstelle.md): dauer_ms, dauer_unterbrochen ----------
+const dauerVerstecken = (page, an) => page.evaluate((v) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => v }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (v ? 'hidden' : 'visible') }); document.dispatchEvent(new Event('visibilitychange')); }, an);
+const dauerAntwort = async (page, wert) => { const tf = page.getByRole('group', { name: 'Tastenfeld' }); const feld = page.getByRole('textbox', { name: 'Antwort' });
+  if (await feld.count()) await feld.fill(wert); else for (const z of wert.replace(/\s/g, '')) await tf.getByRole('button', { name: z, exact: true }).click();
+  await page.getByRole('button', { name: 'Prüfen' }).last().click(); };
+test('DAUER-S: Übung schickt dauer_ms (ohne Unterbrechung kein Feld dauer_unterbrochen); Erklärung öffnen ist keine Unterbrechung; Hintergrund → dauer_unterbrochen und Zeit ohne Hintergrund; zweiter Anlauf misst neu; nichts sichtbar', async (t) => {
+  { const { page, calls } = await setup(t); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByRole('textbox', { name: 'Antwort' }).waitFor();
+    await page.getByRole('button', { name: 'Erklärung ansehen' }).click(); await page.waitForTimeout(700); await page.getByRole('button', { name: 'Erklärung schließen' }).click();
+    await dauerAntwort(page, '2 000'); await page.getByText(/Richtig/).first().waitFor();
+    const c = calls.filter((x) => x.aktion === 'schule_uebung_pruefen').at(-1).daten; assert.ok(Number.isInteger(c.dauer_ms) && c.dauer_ms >= 600 && c.dauer_ms < 60000, `dauer_ms ${c.dauer_ms}`);
+    assert.equal('dauer_unterbrochen' in c, false, 'Erklärung ist keine Unterbrechung'); assert.doesNotMatch(await page.locator('#main').innerText(), /\d+\s?(ms|Sek|Sekunden)\b|Dauer/); await page.close(); }
+  { const { page, calls } = await setup(t); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByRole('textbox', { name: 'Antwort' }).waitFor();
+    const t0 = Date.now(); await page.waitForTimeout(300); await dauerVerstecken(page, true); await page.waitForTimeout(1500); await dauerVerstecken(page, false); await page.waitForTimeout(200);
+    await dauerAntwort(page, '20'); await page.getByText(/zweiten Versuch/).waitFor(); const gesamt = Date.now() - t0;
+    const c1 = calls.filter((x) => x.aktion === 'schule_uebung_pruefen').at(-1).daten; assert.equal(c1.anlauf, 1); assert.equal(c1.dauer_unterbrochen, true);
+    assert.ok(c1.dauer_ms <= gesamt - 1400 && c1.dauer_ms >= 300, `Hintergrund nicht gezählt: ${c1.dauer_ms} von ${gesamt}`);
+    await page.waitForTimeout(400); await dauerAntwort(page, '2 000'); await page.getByText(/Richtig/).first().waitFor();
+    const c2 = calls.filter((x) => x.aktion === 'schule_uebung_pruefen').at(-1).daten; assert.equal(c2.anlauf, 2); assert.equal('dauer_unterbrochen' in c2, false, 'zweiter Anlauf: neue Uhr');
+    assert.ok(c2.dauer_ms >= 350 && c2.dauer_ms < gesamt, `zweiter Anlauf eigene Zeit ${c2.dauer_ms}`); await page.close(); }
+});
+test('DAUER-S: Test schickt dauer_ms je Bordkarte (seit der Anzeige); Wiederholung, Knobel und Expedition schicken das Feld mit (alle fünf Antwortwege)', async (t) => {
+  const { page, calls } = await setup(t); await page.goto(origin + '/#/lerneinheit/1-1-test'); await page.getByRole('button', { name: 'Test starten', exact: true }).click();
+  await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').waitFor(); await page.waitForTimeout(500);
+  await page.getByText('elf Millionen vierhundertneunzigtausendeinundfünfzig').click(); await page.getByRole('button', { name: 'Weiter ›' }).click();
+  await page.getByRole('button', { name: 'Markierung 2' }).waitFor(); await page.waitForTimeout(250); await page.getByRole('button', { name: 'Markierung 2' }).click(); await page.getByRole('button', { name: 'Abgeben' }).click();
+  await page.getByText('1 von 2 richtig').waitFor();
+  const ta = calls.filter((c) => c.aktion === 'schule_test_antwort').map((c) => c.daten);
+  assert.equal(ta.length, 2); assert.ok(ta[0].dauer_ms >= 450 && ta[1].dauer_ms >= 200 && ta[1].dauer_ms < ta[0].dauer_ms + 5000, JSON.stringify(ta.map((x) => x.dauer_ms)));
+  assert.ok(ta.every((x) => !('dauer_unterbrochen' in x)));
+  const quelle = fs.readFileSync(path.join(root, 'lernen.js'), 'utf8');
+  for (const [wo, re] of [['Knobel', /lernAntwortFuerServer\(w, a\.antworttyp\), client_id: cid, \.\.\.uhr\.felder\(\) \}/], ['Expedition', /client_id: cid \+ '-' \+ anlauf, hilfe, \.\.\.\(zweiteChance \? \{ anlauf \} : \{\}\), \.\.\.uhr\.felder\(\)/],
+    ['Wiederholung', /client_id: cid, hilfe: 0, \.\.\.uhr\.felder\(\) \}/], ['Übung', /\.\.\.\(zweiteChance \? \{ anlauf \} : \{\}\), \.\.\.uhr\.felder\(\), \.\.\.\(a\.misch/], ['Test', /client_id: lernCid\(\), \.\.\.uhr\.felder\(\) \}/]])
+    assert.match(quelle, re, wo);
+  assert.equal((quelle.match(/'schule_uebung_pruefen', \{/g) || []).length + (quelle.match(/'schule_test_antwort', \{/g) || []).length, (quelle.match(/uhr\.felder\(\)/g) || []).length, 'jeder Antwortweg misst');
+});
+test('0.99.3: Kontrast in der dunklen Ansicht – „✎ Ändern lassen“ (Erklären, Üben) und Reisepass-Zusammenfassung mit „⛯ Expeditionen“ ≥ 4,5:1 (Befunde 0.99.2); hell ebenso', async (t) => {
+  require('node:fs').mkdirSync(FTA_FOTOS, { recursive: true }); const fehler = [];
+  for (const g of ['nacht', 'tag']) { const { page } = await setup(t, { gestaltung: g });
+    for (const [adr, sel, wo] of [['/#/lerneinheit/1-1-erklaeren-1', '.lr-panel:not([hidden]) .lern-aendern > summary', 'Erklären'], ['/#/lerneinheit/1-1-ueben-1', '.lr-panel:not([hidden]) .lern-aendern > summary', 'Üben'],
+      ['/#/reisepass/1', '.lr-stats-box > summary', 'Reisepass'], ['/#/reisepass/1', '.lr-stats-box .lr-ex-pass-zeile', 'Reisepass Expeditionen']]) {
+      await page.goto(origin + adr); const x = page.locator(sel).first(); try { await x.waitFor({ timeout: 6000 }); } catch { fehler.push(`${g} ${wo}: nicht gefunden`); continue; }
+      const k = await kontrastVon(x); if (k.kontrast < 4.5) fehler.push(`${g} ${wo}: ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`);
+      if (g === 'nacht') { await x.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${FTA_FOTOS}/kontrast-${wo.replace(/\s+/g, '-').toLowerCase()}-dunkel-400.png` }); } }
+    await page.close(); }
+  assert.deepEqual(fehler, []);
 });

@@ -1481,3 +1481,9 @@ if __name__ == '__main__':
     from _bereinigen import bereinigen_datei
     bereinigen_datei('zahlen.rechengesetze')
 # ---- BEREINIGEN ENDE ----
+
+# ---- LUECKEN58 (02.12., Auftrag schreiber-luecken58, siehe _luecken58.py): zuletzt, setzt neue Karten ein und hängt Aufgaben an ----
+if __name__ == '__main__':
+    from _luecken58 import anhaengen as _l58_anhaengen
+    _l58_anhaengen('zahlen.rechengesetze')
+# ---- LUECKEN58 ENDE ----

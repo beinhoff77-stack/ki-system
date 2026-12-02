@@ -23,7 +23,8 @@
     "lernziele": [
      "parallelogramm",
      "dreieck",
-     "trapez"
+     "trapez",
+     "herleiten"
     ]
    },
    {
@@ -1121,6 +1122,277 @@
      "winkel": []
     },
     "regel": "Trapez: ⟦A = (a + c) · h : 2⟧. Dabei sind a und c die parallelen Seiten."
+   },
+   {
+    "lernziel": "herleiten",
+    "titel": "Warum gilt die Flächenformel?",
+    "einstieg": "Ein Gartenbeet hat die Form eines Parallelogramms. Du schneidest links ein Dreieck ab und legst es rechts wieder an. Aus dem schiefen Beet ist ein Rechteck geworden, ohne dass etwas dazukam oder fehlt. Eine Linie, die du dafür zur Hilfe einzeichnest, heißt ⟦Hilfslinie⟧.",
+    "woerter": [
+     [
+      "Hilfslinie",
+      "eine Linie, die du nur zum Überlegen einzeichnest, zum Beispiel die Höhe"
+     ],
+     [
+      "zerlegen",
+      "eine Figur in Teile schneiden"
+     ],
+     [
+      "ergänzen",
+      "zu einer Figur etwas hinzufügen, bis eine bekannte Figur entsteht"
+     ],
+     [
+      "Höhe",
+      "der senkrechte Abstand zur Grundseite"
+     ]
+    ],
+    "bild": {
+     "typ": "figur",
+     "punkte": {
+      "A": [
+       0,
+       0
+      ],
+      "B": [
+       5,
+       0
+      ],
+      "C": [
+       7,
+       3
+      ],
+      "D": [
+       2,
+       3
+      ],
+      "_H": [
+       2,
+       0
+      ]
+     },
+     "flaeche": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "linien": [
+      [
+       "A",
+       "B",
+       "g"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "D",
+       "_H",
+       "h",
+       "gestrichelt"
+      ]
+     ],
+     "rechter_winkel": [
+      [
+       "_H",
+       "B",
+       "D"
+      ]
+     ]
+    },
+    "schritte": [
+     {
+      "text": "Parallelogramm: Die Höhe h ist die Hilfslinie. Sie schneidet links ein Dreieck ab. Es passt rechts genau wieder an und ergibt ein Rechteck mit g und h.",
+      "bild": {
+       "typ": "figur",
+       "punkte": {
+        "A": [
+         0,
+         0
+        ],
+        "B": [
+         5,
+         0
+        ],
+        "C": [
+         7,
+         3
+        ],
+        "D": [
+         2,
+         3
+        ],
+        "_H": [
+         2,
+         0
+        ]
+       },
+       "flaeche": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "linien": [
+        [
+         "A",
+         "B",
+         "g"
+        ],
+        [
+         "B",
+         "C"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "D",
+         "A"
+        ],
+        [
+         "D",
+         "_H",
+         "h",
+         "gestrichelt"
+        ]
+       ],
+       "rechter_winkel": [
+        [
+         "_H",
+         "B",
+         "D"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Das Rechteck hat g · h. Nichts kam dazu, nichts ging verloren: Für das Parallelogramm gilt ⟦A = g · h⟧."
+     },
+     {
+      "text": "Dreieck: Ein zweites gleiches Dreieck, gedreht angelegt, ergänzt es zu einem Parallelogramm mit g · h. Das Dreieck ist die Hälfte: ⟦A = g · h : 2⟧.",
+      "bild": {
+       "typ": "figur",
+       "punkte": {
+        "A": [
+         0,
+         0
+        ],
+        "B": [
+         6,
+         0
+        ],
+        "C": [
+         2,
+         4
+        ],
+        "_P": [
+         8,
+         4
+        ]
+       },
+       "flaeche": [
+        "A",
+        "B",
+        "C"
+       ],
+       "linien": [
+        [
+         "A",
+         "B",
+         "g"
+        ],
+        [
+         "B",
+         "C"
+        ],
+        [
+         "C",
+         "A"
+        ],
+        [
+         "B",
+         "_P",
+         "",
+         "gestrichelt"
+        ],
+        [
+         "_P",
+         "C",
+         "",
+         "gestrichelt"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Trapez: Die Diagonale ist die Hilfslinie. Sie zerlegt das Trapez in zwei Dreiecke mit derselben Höhe h: a · h : 2 und c · h : 2. Zusammen ⟦A = (a + c) · h : 2⟧.",
+      "bild": {
+       "typ": "figur",
+       "punkte": {
+        "A": [
+         0,
+         0
+        ],
+        "B": [
+         7,
+         0
+        ],
+        "C": [
+         5,
+         3
+        ],
+        "D": [
+         2,
+         3
+        ]
+       },
+       "flaeche": [
+        "A",
+        "B",
+        "C",
+        "D"
+       ],
+       "linien": [
+        [
+         "A",
+         "B",
+         "a"
+        ],
+        [
+         "B",
+         "C"
+        ],
+        [
+         "C",
+         "D",
+         "c"
+        ],
+        [
+         "D",
+         "A"
+        ],
+        [
+         "A",
+         "C",
+         "",
+         "gestrichelt"
+        ]
+       ]
+      }
+     }
+    ],
+    "fehler": "Die Höhe muss senkrecht zur Grundseite stehen. Wer die schräge Seite als Höhe nimmt, rechnet mit einer zu großen Zahl und bekommt eine zu große Fläche.",
+    "regel": "Mit einer ⟦Hilfslinie⟧ führst du eine Figur auf eine zurück, deren Fläche du kennst: Parallelogramm → Rechteck, Dreieck → halbes Parallelogramm, Trapez → zwei Dreiecke."
    },
    {
     "lernziel": "rueckwaerts",
@@ -2357,6 +2629,13 @@
     ]
    },
    {
+    "k": "herleiten",
+    "text": "Flächenformeln mit Hilfslinien begründen",
+    "lernziele": [
+     "herleiten"
+    ]
+   },
+   {
     "k": "rueckwaerts",
     "text": "Fehlende Länge berechnen",
     "lernziele": [
@@ -2402,7 +2681,8 @@
     "verstehen"
    ],
    "lernziele_vertiefung": [
-    "drachen_raute"
+    "drachen_raute",
+    "herleiten"
    ],
    "testaufgaben_je_lernziel": 1,
    "hilfen_im_test": false
@@ -2410,7 +2690,8 @@
   "quellen": {
    "erklaerungen": "Eigene Fassung (Claude).",
    "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern, Gymnasium M6 2.1 „Flächeninhalt“ (https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik).",
-   "pruefungsvorbilder": "Typ und Niveau nach: Bayerischer Mathematik-Test 8 (ISB) 2005 A8 (See schätzen), 2006 A (flächengleiches Dreieck), 2007 A8 (Viereck), 2008 A (Restkörper), 2010 B (Teilflächen, Länge gesucht), 2011 A2 (Trapezformel über Parallelogramm), 2015 B2 (Viereck im Gitter), 2018 A4 (Aussagen beurteilen), 2022 A7 (Parallelogramm, zwei Höhen), 2025 A7 (Parallelogramm in Koordinaten, flächengleiches Dreieck); VERA-8 2012 Modul C („Würfelkörper“). Eigene Zahlen und Einkleidung."
+   "pruefungsvorbilder": "Typ und Niveau nach: Bayerischer Mathematik-Test 8 (ISB) 2005 A8 (See schätzen), 2006 A (flächengleiches Dreieck), 2007 A8 (Viereck), 2008 A (Restkörper), 2010 B (Teilflächen, Länge gesucht), 2011 A2 (Trapezformel über Parallelogramm), 2015 B2 (Viereck im Gitter), 2018 A4 (Aussagen beurteilen), 2022 A7 (Parallelogramm, zwei Höhen), 2025 A7 (Parallelogramm in Koordinaten, flächengleiches Dreieck); VERA-8 2012 Modul C („Würfelkörper“). Eigene Zahlen und Einkleidung.",
+   "luecken58": "LehrplanPLUS Gymnasium Bayern, M6 Lernbereich 2 (Flächeninhalte von Parallelogramm, Dreieck und Trapez herleiten und begründen; nur als Zusammenfassung des Abrufwerkzeugs gelesen, siehe inhalte/recherche/lehrplan-2026-12/abgleich.md Nr. 13). Eigene Zahlen, Einkleidungen und Texte."
   }
  },
  "aufgaben": [
@@ -12795,11 +13076,800 @@
     "einheit": "cm²"
    },
    "c": "15 * 8 / 2"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Hilfslinie verwandelt das Parallelogramm in ein Rechteck?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "A": [
+       0,
+       0
+      ],
+      "B": [
+       5,
+       0
+      ],
+      "C": [
+       7,
+       3
+      ],
+      "D": [
+       2,
+       3
+      ],
+      "_H": [
+       2,
+       0
+      ]
+     },
+     "flaeche": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "linien": [
+      [
+       "A",
+       "B",
+       "g"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ]
+    }
+   },
+   "a": [
+    "Die Höhe von einer oberen Ecke senkrecht zur Grundseite.",
+    "Die Diagonale von einer Ecke zur gegenüberliegenden Ecke.",
+    "Die schräge Seite, die man nach unten verlängert.",
+    "Die Mittellinie parallel zur Grundseite."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Die Höhe schneidet ein Dreieck ab, das auf der anderen Seite wieder passt. So entsteht ein Rechteck mit derselben Grundseite und Höhe.",
+   "h": "Mit welcher Linie schneidest du ein passendes Dreieck ab?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Parallelogramm wird durch Abschneiden und Wiederanlegen eines Dreiecks zu einem Rechteck, das 9 cm lang und 4 cm breit ist. Wie groß ist die Fläche des Parallelogramms?"
+   },
+   "o": {
+    "wert": 36,
+    "einheit": "cm²"
+   },
+   "c": "9 * 4",
+   "w": "Das Rechteck hat dieselbe Fläche wie das Parallelogramm: 9 · 4 = 36 cm².",
+   "h": "Welche Fläche hat das Rechteck?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Zwei gleiche Dreiecke werden zu einem Parallelogramm zusammengelegt. Wie hängt die Fläche des Dreiecks mit der des Parallelogramms zusammen?"
+   },
+   "a": [
+    "Das Dreieck hat die doppelte Fläche des Parallelogramms.",
+    "Das Dreieck hat genau dieselbe Fläche wie das Parallelogramm.",
+    "Das Dreieck hat ein Drittel der Fläche des Parallelogramms.",
+    "Das Dreieck hat die Hälfte der Fläche des Parallelogramms."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Zwei gleiche Dreiecke füllen das Parallelogramm genau aus. Jedes Dreieck ist also die Hälfte.",
+   "h": "Wie viele Dreiecke füllen das Parallelogramm?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "luecken",
+   "f": {
+    "text": "Zwei gleiche Dreiecke mit g = 10 cm und h = 6 cm ergeben ein Parallelogramm. Berechne die Fläche des Parallelogramms und die Fläche eines Dreiecks.",
+    "schablone": "Parallelogramm: □ cm²; Dreieck: □ cm²",
+    "hinweis": "Trage erst das Parallelogramm, dann das Dreieck ein."
+   },
+   "o": {
+    "werte": [
+     60,
+     30
+    ]
+   },
+   "c": [
+    "10 * 6",
+    "10 * 6 // 2"
+   ],
+   "w": "Parallelogramm: g · h = 10 · 6 = 60 cm². Dreieck: die Hälfte, 60 : 2 = 30 cm².",
+   "h": "Welche Fläche hat das Parallelogramm? Das Dreieck ist davon die Hälfte."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 2,
+   "g": "darstellung",
+   "y": "auswahl",
+   "f": {
+    "text": "Im Bild sind zu dem Dreieck zwei gestrichelte Linien gezeichnet. Welcher Satz beschreibt sie?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "A": [
+       0,
+       0
+      ],
+      "B": [
+       6,
+       0
+      ],
+      "C": [
+       2,
+       4
+      ],
+      "_P": [
+       8,
+       4
+      ]
+     },
+     "flaeche": [
+      "A",
+      "B",
+      "C"
+     ],
+     "linien": [
+      [
+       "A",
+       "B",
+       "g"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "A"
+      ],
+      [
+       "B",
+       "_P",
+       "",
+       "gestrichelt"
+      ],
+      [
+       "_P",
+       "C",
+       "",
+       "gestrichelt"
+      ]
+     ]
+    }
+   },
+   "a": [
+    "Das Dreieck wird in zwei kleinere Dreiecke gleicher Höhe zerlegt.",
+    "Ein gedrehtes zweites Dreieck macht daraus ein Parallelogramm.",
+    "Das Dreieck wird zu einem Rechteck mit derselben Höhe verlängert.",
+    "Die Höhe des Dreiecks wird zur zweiten Grundseite gemacht."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die gestrichelten Linien gehören zu einem zweiten, gleichen und gedrehten Dreieck. Beide zusammen sind ein Parallelogramm.",
+   "h": "Wie viele Dreiecke füllen die ganze Figur?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr",
+   "y": "zahl",
+   "f": {
+    "text": "Zwei gleiche Trapeze ergeben zusammen ein Parallelogramm mit der Grundseite a + c = 11 cm und der Höhe 4 cm. Welche Fläche hat ein Trapez?"
+   },
+   "o": {
+    "wert": 22,
+    "einheit": "cm²"
+   },
+   "c": "11 * 4 // 2",
+   "w": "Das Parallelogramm hat 11 · 4 = 44 cm². Ein Trapez ist die Hälfte: 22 cm².",
+   "h": "Welche Fläche hat das ganze Parallelogramm?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Ein dreieckiges Beet hat die Grundseite 12 m und die Höhe 7 m. Legt man ein gleiches Beet gedreht daneben, entsteht ein Parallelogramm. Wie viele Quadratmeter hat das dreieckige Beet?"
+   },
+   "o": {
+    "wert": 42,
+    "einheit": "m²"
+   },
+   "c": "12 * 7 // 2",
+   "w": "Das Parallelogramm hat 12 · 7 = 84 m². Das Dreieck ist die Hälfte: 42 m².",
+   "h": "Wie groß ist das Parallelogramm aus zwei Beeten?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Trapez hat a = 9 cm, c = 5 cm und h = 6 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?"
+   },
+   "o": {
+    "wert": 42,
+    "einheit": "cm²"
+   },
+   "c": "9 * 6 // 2 + 5 * 6 // 2",
+   "w": "Dreieck mit a: 9 · 6 : 2 = 27 cm². Dreieck mit c: 5 · 6 : 2 = 15 cm². Zusammen 42 cm².",
+   "h": "Berechne zuerst jedes Dreieck einzeln."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 2,
+   "g": "darstellung",
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Zerlegung des Trapezes gehört zur Formel A = (a + c) · h : 2?"
+   },
+   "a": [
+    "Zwei Dreiecke mit den Grundseiten a und c und den Höhen a und c.",
+    "Ein Rechteck a · h und ein Dreieck mit der Grundseite c.",
+    "Zwei Dreiecke mit den Grundseiten a und c und derselben Höhe h.",
+    "Zwei Rechtecke mit den Grundseiten a und c und derselben Höhe h."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "a · h : 2 + c · h : 2 = (a + c) · h : 2. Das sind zwei Dreiecke mit derselben Höhe h.",
+   "h": "Welche Teilflächen ergeben zusammen (a + c) · h : 2?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Parallelogramm hat die Fläche 48 cm² und die Grundseite 8 cm. Es wird mit der Höhe als Hilfslinie zu einem Rechteck mit derselben Länge 8 cm. Wie breit ist das Rechteck?"
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "cm"
+   },
+   "c": "48 // 8",
+   "w": "Rechteck und Parallelogramm haben dieselbe Fläche. Breite = 48 : 8 = 6 cm.",
+   "h": "Wie rechnet man die Breite aus Fläche und Länge?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden",
+   "y": "auswahl",
+   "f": {
+    "text": "Warum hat ein Parallelogramm dieselbe Fläche wie ein Rechteck mit gleicher Grundseite und gleicher Höhe?"
+   },
+   "a": [
+    "Das abgeschnittene Dreieck passt an der anderen Seite genau wieder an.",
+    "Beide Figuren haben vier Seiten, deshalb sind die Flächen gleich groß.",
+    "Die schrägen Seiten des Parallelogramms sind so lang wie die Rechteckseiten.",
+    "Beide Figuren haben denselben Umfang, deshalb sind die Flächen gleich."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Das abgeschnittene Dreieck wird auf der anderen Seite wieder angelegt. Dabei geht keine Fläche verloren und keine kommt dazu. Gleicher Umfang oder gleiche Eckenzahl sagen darüber nichts.",
+   "h": "Was geschieht mit dem abgeschnittenen Dreieck?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Kind berechnet ein Trapez mit a = 8 cm, c = 4 cm und h = 5 cm so: „Ich ergänze zum Rechteck: 8 · 5 = 40 cm².“ Was ist falsch?"
+   },
+   "a": [
+    "Das Rechteck ist kleiner als das Trapez, denn die schrägen Seiten sind länger.",
+    "Das Rechteck ist größer, denn die Ecken außen gehören nicht zum Trapez.",
+    "Das Rechteck ist richtig, denn das Trapez und das Rechteck haben dieselbe Höhe.",
+    "Das Rechteck passt nur, wenn man die Höhe verdoppelt."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Das Rechteck mit a und h enthält außen zwei Dreiecke, die nicht zum Trapez gehören. Richtig: (8 + 4) · 5 : 2 = 30 cm².",
+   "h": "Vergleiche das Rechteck mit dem Trapez: Was gehört nicht zum Trapez?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 3,
+   "g": "verknuepfen",
+   "y": "zahl",
+   "f": {
+    "text": "Zur Erinnerung: Die Diagonalen einer Raute stehen senkrecht aufeinander und halbieren sich. Eine Raute hat die Diagonalen e = 10 cm und f = 6 cm. Die Diagonale e zerlegt sie in zwei Dreiecke mit der Grundseite e und der Höhe 3 cm. Wie groß ist die Fläche der Raute?"
+   },
+   "o": {
+    "wert": 30,
+    "einheit": "cm²"
+   },
+   "c": "2 * (10 * 3 // 2)",
+   "w": "Ein Dreieck: 10 · 3 : 2 = 15 cm². Zwei Dreiecke: 30 cm².",
+   "h": "Wie groß ist eines der beiden Dreiecke?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Gartengrundstück ist ein Trapez: die parallelen Seiten sind 20 m und 12 m lang, ihr Abstand ist 9 m. Zwei senkrechte Hilfslinien zerlegen es in ein Rechteck von 12 m · 9 m und zwei rechtwinklige Dreiecke. Die beiden Dreiecke haben zusammen die Grundseite 8 m und die Höhe 9 m. Wie groß ist das Grundstück?"
+   },
+   "o": {
+    "wert": 144,
+    "einheit": "m²"
+   },
+   "c": "12 * 9 + 8 * 9 // 2",
+   "w": "Rechteck: 12 · 9 = 108 m². Die beiden Dreiecke zusammen sind wie ein Dreieck mit g = 8 m und h = 9 m: 8 · 9 : 2 = 36 m². Zusammen 144 m². Probe mit der Formel: (20 + 12) · 9 : 2 = 144.",
+   "h": "Berechne erst das Rechteck, dann die beiden Dreiecke zusammen."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter",
+   "y": "zahl",
+   "f": {
+    "text": "Zwei gleiche Dreiecke mit der Grundseite a cm und der Höhe 6 cm ergänzen sich zu einem Parallelogramm mit 54 cm². Wie groß ist a?"
+   },
+   "o": {
+    "wert": 9
+   },
+   "c": "54 // 6",
+   "w": "Das Parallelogramm hat a · 6 = 54 cm². Also a = 54 : 6 = 9 cm. Jedes Dreieck hat dann 27 cm².",
+   "h": "Wie lautet die Formel für das Parallelogramm aus den zwei Dreiecken?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung",
+   "y": "luecken",
+   "f": {
+    "text": "Ein Parallelogramm hat g = 14 cm und h = 5 cm. a) Fläche des Parallelogramms (cm²). b) Fläche eines Dreiecks mit g = 14 cm und h = 5 cm (cm²). c) Fläche eines Trapezes mit a = 14 cm, c = 6 cm und h = 5 cm (cm²).",
+    "schablone": "a) □ b) □ c) □",
+    "hinweis": "Trage a), b) und c) der Reihe nach ein."
+   },
+   "o": {
+    "werte": [
+     70,
+     35,
+     50
+    ]
+   },
+   "c": [
+    "14 * 5",
+    "14 * 5 // 2",
+    "(14 + 6) * 5 // 2"
+   ],
+   "w": "a) 14 · 5 = 70. b) Das Dreieck ist die Hälfte des Parallelogramms: 35. c) (14 + 6) · 5 : 2 = 50.",
+   "h": "Das Dreieck ist halb so groß wie das Parallelogramm."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 3,
+   "g": "rueckwaerts",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Trapez hat die Fläche 60 cm² und die Summe der parallelen Seiten a + c = 20 cm. Zwei dieser Trapeze ergeben ein Parallelogramm. Wie hoch ist das Trapez?"
+   },
+   "o": {
+    "wert": 6,
+    "einheit": "cm"
+   },
+   "c": "2 * 60 // 20",
+   "w": "Zwei Trapeze: 120 cm². Parallelogramm: (a + c) · h = 20 · h = 120. Also h = 6 cm.",
+   "h": "Welche Fläche hat das Parallelogramm aus zwei Trapezen?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden",
+   "y": "auswahl",
+   "f": {
+    "text": "Warum zerlegt eine Diagonale ein Parallelogramm in zwei gleich große Dreiecke?"
+   },
+   "a": [
+    "Die Diagonale halbiert in jedem Parallelogramm alle vier Winkel.",
+    "Beide Dreiecke haben vier gleich lange Seiten.",
+    "Nach einer halben Drehung liegt das eine Dreieck genau auf dem anderen.",
+    "Die Diagonale ist in jedem Parallelogramm so lang wie die Grundseite."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Ein Parallelogramm ist punktsymmetrisch. Die Drehung um 180° um den Mittelpunkt führt das eine Dreieck in das andere über. Deshalb sind sie gleich groß.",
+   "h": "Wie bekommst du das eine Dreieck auf das andere?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Trapez hat a = 12 cm, c = 6 cm und h = 4 cm. Die Diagonale zerlegt es in zwei Dreiecke. Um wie viele Quadratzentimeter ist das größere Dreieck größer als das kleinere?"
+   },
+   "o": {
+    "wert": 12,
+    "einheit": "cm²"
+   },
+   "c": "(12 - 6) * 4 // 2",
+   "w": "Das Dreieck mit a: 12 · 4 : 2 = 24. Das Dreieck mit c: 6 · 4 : 2 = 12. Unterschied: 12 cm².",
+   "h": "Berechne beide Dreiecke und bilde die Differenz."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "zahl",
+   "f": {
+    "text": "Ein Quadrat hat die Seitenlänge 8 cm. Man verbindet die Mitten der vier Seiten nacheinander. Wie viele Quadratzentimeter hat das Viereck, das dabei entsteht?"
+   },
+   "o": {
+    "wert": 32,
+    "einheit": "cm²"
+   },
+   "c": "64 - 4 * (4 * 4 // 2)",
+   "w": "Die vier Ecken sind rechtwinklige Dreiecke mit den Katheten 4 cm und 4 cm: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².",
+   "h": "Welche Dreiecke bleiben an den Ecken übrig?"
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "test",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?"
+   },
+   "o": {
+    "wert": 96,
+    "einheit": "cm²"
+   },
+   "c": "15 * 8 // 2 + 9 * 8 // 2",
+   "w": "Dreieck mit a: 15 · 8 : 2 = 60 cm². Dreieck mit c: 9 · 8 : 2 = 36 cm². Zusammen 96 cm²."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Hilfslinie verwandelt das Parallelogramm in ein Rechteck?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "A": [
+       0,
+       0
+      ],
+      "B": [
+       5,
+       0
+      ],
+      "C": [
+       7,
+       3
+      ],
+      "D": [
+       2,
+       3
+      ],
+      "_H": [
+       2,
+       0
+      ]
+     },
+     "flaeche": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "linien": [
+      [
+       "A",
+       "B",
+       "g"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D"
+      ],
+      [
+       "D",
+       "A"
+      ]
+     ]
+    }
+   },
+   "a": [
+    "Die Diagonale von einer Ecke zur gegenüberliegenden Ecke.",
+    "Die Seite, die die Grundseite schräg schneidet.",
+    "Die Linie von einer Ecke zur Mitte der gegenüberliegenden Seite.",
+    "Die Höhe von einer oberen Ecke senkrecht zur Grundseite."
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Die Höhe schneidet ein Dreieck ab, das auf der anderen Seite wieder passt."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Parallelogramm wird zu einem Rechteck mit 7 cm Länge und 6 cm Breite verwandelt. Wie groß ist die Fläche des Parallelogramms?"
+   },
+   "o": {
+    "wert": 42,
+    "einheit": "cm²"
+   },
+   "c": "7 * 6",
+   "w": "Dieselbe Fläche wie das Rechteck: 7 · 6 = 42 cm²."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Dreieck hat g = 12 cm und h = 5 cm. Mit einem gleichen, gedrehten Dreieck ergibt es ein Parallelogramm. Wie groß ist das Dreieck?"
+   },
+   "o": {
+    "wert": 30,
+    "einheit": "cm²"
+   },
+   "c": "12 * 5 // 2",
+   "w": "Parallelogramm 12 · 5 = 60 cm². Dreieck: die Hälfte, 30 cm²."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Zwei gleiche Trapeze ergeben ein Parallelogramm mit der Grundseite a + c = 13 cm und der Höhe 4 cm. Welche Fläche hat ein Trapez?"
+   },
+   "o": {
+    "wert": 26,
+    "einheit": "cm²"
+   },
+   "c": "13 * 4 // 2",
+   "w": "Parallelogramm: 13 · 4 = 52 cm². Ein Trapez: 26 cm²."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Aus welcher Hilfslinie folgt für das Dreieck die Formel A = g · h : 2?"
+   },
+   "a": [
+    "Die Höhe wird verdoppelt, es entsteht ein Rechteck mit g und 2h.",
+    "Die Grundseite wird halbiert, es entsteht ein Rechteck.",
+    "Ein zweites, gedrehtes Dreieck wird angelegt, es entsteht ein Parallelogramm.",
+    "Eine Seite wird verlängert, es entsteht ein größeres Dreieck."
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Zwei gleiche Dreiecke ergeben ein Parallelogramm mit g · h. Ein Dreieck ist die Hälfte: g · h : 2."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "luecken",
+   "f": {
+    "text": "Zwei gleiche Dreiecke mit g = 8 cm und h = 7 cm ergeben ein Parallelogramm. Berechne die Fläche des Parallelogramms und die Fläche eines Dreiecks.",
+    "schablone": "Parallelogramm: □ cm²; Dreieck: □ cm²",
+    "hinweis": "Trage erst das Parallelogramm, dann das Dreieck ein."
+   },
+   "o": {
+    "werte": [
+     56,
+     28
+    ]
+   },
+   "c": [
+    "8 * 7",
+    "8 * 7 // 2"
+   ],
+   "w": "Parallelogramm 8 · 7 = 56 cm². Dreieck 28 cm²."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Parallelogramm hat die Fläche 63 cm² und die Höhe 7 cm. Wie lang ist seine Grundseite?"
+   },
+   "o": {
+    "wert": 9,
+    "einheit": "cm"
+   },
+   "c": "63 // 7",
+   "w": "Fläche = g · h, also g = 63 : 7 = 9 cm."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Zu welcher Zerlegung passt A = a · h : 2 + c · h : 2 beim Trapez?",
+    "grafik": {
+     "typ": "figur",
+     "punkte": {
+      "A": [
+       0,
+       0
+      ],
+      "B": [
+       7,
+       0
+      ],
+      "C": [
+       5,
+       3
+      ],
+      "D": [
+       2,
+       3
+      ]
+     },
+     "flaeche": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "linien": [
+      [
+       "A",
+       "B",
+       "a"
+      ],
+      [
+       "B",
+       "C"
+      ],
+      [
+       "C",
+       "D",
+       "c"
+      ],
+      [
+       "D",
+       "A"
+      ],
+      [
+       "A",
+       "C",
+       "",
+       "gestrichelt"
+      ]
+     ]
+    }
+   },
+   "a": [
+    "Die Höhe zerlegt das Trapez in zwei Rechtecke mit derselben Grundseite.",
+    "Die Diagonale zerlegt das Trapez in zwei Dreiecke mit derselben Höhe.",
+    "Die Mittellinie zerlegt das Trapez in zwei Dreiecke mit verschiedener Höhe.",
+    "Die Diagonale zerlegt das Trapez in ein Dreieck und ein Rechteck."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Das Dreieck mit a hat die Fläche a · h : 2, das mit c hat c · h : 2. Beide haben dieselbe Höhe h, den Abstand der parallelen Seiten."
+  },
+  {
+   "l": "herleiten",
+   "t": "herleiten",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Trapez hat a = 11 cm, c = 7 cm und h = 4 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?"
+   },
+   "o": {
+    "wert": 36,
+    "einheit": "cm²"
+   },
+   "c": "11 * 4 // 2 + 7 * 4 // 2",
+   "w": "Dreieck mit a: 22 cm². Dreieck mit c: 14 cm². Zusammen 36 cm²."
   }
  ],
  "offen": [
   "Das Kind zeichnet und misst nicht selbst (kann die App nicht); Höhen und Längen sind angegeben. Zeichnungen maßstäblich (per Skript geprüft).",
   "Schrägbilder von Körpern (Prismen, Keile) sind als Figur aus Strecken gezeichnet; Netze als Rechteckstreifen mit angesetzten Dreiecken.",
-  "Keine Gleichungen mit x (erst Klasse 7): fehlende Längen werden durch Rückwärtsrechnen bestimmt."
+  "Keine Gleichungen mit x (erst Klasse 7): fehlende Längen werden durch Rückwärtsrechnen bestimmt.",
+  "Auftrag schreiber-luecken58 (02.12.): neue Lernkarte herleiten nach trapez (Gym M6 2.1/3 Flächenformeln mit Hilfslinien begründen). Pflicht im Gymnasium, Kür in der Realschule. Begründungen werden als Auswahl des richtigen Satzes abgefragt, nie als freier Text; Prüfregeln gegen Form-Verrat (V-L, V-K, V-E, V-D, V-Z, V-A, V-LL) beachtet."
  ]
 }

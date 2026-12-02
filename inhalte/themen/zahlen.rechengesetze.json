@@ -54,7 +54,8 @@
    {
     "titel": "Anwenden",
     "lernziele": [
-     "sach"
+     "sach",
+     "zahlenfolge"
     ]
    }
   ],
@@ -1578,6 +1579,109 @@
      ]
     },
     "regel": "Beim ⟦Rückwärtsarbeiten⟧ beginnst du am Ende. Kehre jeden Schritt um, den letzten zuerst. Mach zum Schluss die Probe."
+   },
+   {
+    "lernziel": "zahlenfolge",
+    "titel": "Zahlenfolgen fortsetzen",
+    "einstieg": "Beim Treppensteigen zählst du jede dritte Stufe: 3, 6, 9, 12, … Welche Zahl kommt als Nächstes? Eine Reihe von Zahlen, die nach einer festen Regel weitergeht, heißt ⟦Zahlenfolge⟧.",
+    "woerter": [
+     [
+      "Zahlenfolge",
+      "Zahlen, die nach einer festen Regel nacheinander kommen"
+     ],
+     [
+      "Glied",
+      "eine einzelne Zahl der Folge"
+     ],
+     [
+      "Bildungsregel",
+      "die Vorschrift, wie man von einem Glied zum nächsten kommt"
+     ],
+     [
+      "Differenz",
+      "der Unterschied zweier Zahlen, das Ergebnis einer Minus-Rechnung"
+     ]
+    ],
+    "bild": {
+     "typ": "tabelle",
+     "kopf": [
+      "Glied",
+      "1.",
+      "2.",
+      "3.",
+      "4.",
+      "5."
+     ],
+     "zeilen": [
+      [
+       "Zahl",
+       "3",
+       "7",
+       "11",
+       "15",
+       "?"
+      ]
+     ]
+    },
+    "schritte": [
+     {
+      "text": "Folge 3, 7, 11, 15, …: Rechne von Glied zu Glied die ⟦Differenz⟧: 7 − 3 = 4, 11 − 7 = 4, 15 − 11 = 4.",
+      "bild": {
+       "zeilen": [
+        [
+         "Zahl",
+         "3",
+         "7",
+         "11",
+         "15"
+        ],
+        [
+         "Schritt",
+         "",
+         "+ 4",
+         "+ 4",
+         "+ 4"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Immer + 4. Das nächste Glied ist 15 + 4 = ⟦19⟧."
+     },
+     {
+      "text": "Folge 2, 6, 18, 54, …: Die Differenzen 4, 12, 36 sind verschieden. Prüfe mit Teilen: 6 : 2 = 3, 18 : 6 = 3, 54 : 18 = 3. Immer mal 3, das nächste Glied ist 54 · 3 = ⟦162⟧."
+     },
+     {
+      "text": "Folge 1, 2, 4, 7, 11, …: Die Differenzen 1, 2, 3, 4 wachsen jedes Mal um 1. Die nächste Differenz ist 5: 11 + 5 = ⟦16⟧.",
+      "bild": {
+       "zeilen": [
+        [
+         "Zahl",
+         "1",
+         "2",
+         "4",
+         "7",
+         "11",
+         "?"
+        ],
+        [
+         "Schritt",
+         "",
+         "+ 1",
+         "+ 2",
+         "+ 3",
+         "+ 4",
+         "+ 5"
+        ]
+       ]
+      }
+     },
+     {
+      "text": "Probe: Die Regel muss bei jedem Glied passen, nicht nur bei den ersten beiden."
+     }
+    ],
+    "fehler": "Nur die erste Differenz benutzen: Bei 2, 6, 18, 54 ergibt 6 − 2 = 4 noch keine Regel, denn 18 − 6 = 12. Erst wenn die Regel bei jedem Schritt passt (hier: immer mal 3), darfst du fortsetzen.",
+    "regel": "Rechne von Glied zu Glied: Bleibt die ⟦Differenz⟧ gleich, wird immer dasselbe addiert. Bleibt der Quotient gleich, wird immer mit derselben Zahl malgenommen. Wachsen die Differenzen gleichmäßig, zähle sie weiter."
    }
   ],
   "teilfaehigkeiten": [
@@ -1636,6 +1740,13 @@
     "lernziele": [
      "sach"
     ]
+   },
+   {
+    "k": "zahlenfolge",
+    "text": "Zahlenfolgen: nach der Regel fortsetzen und Lücken füllen",
+    "lernziele": [
+     "zahlenfolge"
+    ]
    }
   ],
   "bewertung": {
@@ -1655,13 +1766,16 @@
     "schriftlich_geteilt",
     "sach"
    ],
-   "lernziele_vertiefung": [],
+   "lernziele_vertiefung": [
+    "zahlenfolge"
+   ],
    "testaufgaben_je_lernziel": 1,
    "hilfen_im_test": false
   },
   "quellen": {
    "erklaerungen": "Eigene Fassung (Claude).",
-   "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern, Gymnasium Mathematik 5."
+   "begriffe": "Fachbegriffe nach LehrplanPLUS Bayern, Gymnasium Mathematik 5.",
+   "luecken58": "Kein Lehrplanpunkt für Zahlenfolgen gefunden (LehrplanPLUS Bayern Gymnasium M5 und Realschule M5 geprüft, siehe inhalte/recherche/lehrplan-2026-12/abgleich.md); Belege sind die Tests: inhalte/pruefmaterial/gym/auswertung.md (Zahlenfolgen fortsetzen 8x, Kl. 5) und katalog.md (nur Typ und Niveau, eigene Zahlen und Einkleidung)."
   }
  },
  "aufgaben": [
@@ -11361,6 +11475,576 @@
    },
    "c": "(-2) - 6 + 3 * 4",
    "w": "Rückwärts: Die 6 nach oben werden zu „6 nach unten“: −2 − 6 = −8. Die 3 · 4 = 12 nach unten werden zu „nach oben“: −8 + 12 = 4."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 4, 9, 14, 19, … Welche Zahl kommt als Nächstes?"
+   },
+   "o": {
+    "wert": 24
+   },
+   "c": "19 + 5",
+   "w": "Die Differenzen sind 9 − 4 = 5, 14 − 9 = 5, 19 − 14 = 5. Also immer + 5: 19 + 5 = 24.",
+   "h": "Rechne von Glied zu Glied den Unterschied aus."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Regel gehört zur Folge 5, 10, 20, 40, 80, …?"
+   },
+   "a": [
+    "immer plus 5",
+    "immer plus 10",
+    "immer mal 5",
+    "immer mal 2"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "Teile von Glied zu Glied: 10 : 5 = 2, 20 : 10 = 2, 40 : 20 = 2, 80 : 40 = 2. Immer mal 2. Die Differenzen 5, 10, 20, 40 sind verschieden.",
+   "h": "Prüfe Differenzen und Quotienten. Welche bleiben gleich?"
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 1,
+   "g": "direkt",
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 1, 3, 9, 27, … Welche Zahl kommt als Nächstes?"
+   },
+   "o": {
+    "wert": 81
+   },
+   "c": "27 * 3",
+   "w": "Die Differenzen 2, 6, 18 sind verschieden. Die Quotienten 3 : 1, 9 : 3, 27 : 9 sind immer 3. Also immer mal 3: 27 · 3 = 81.",
+   "h": "Sind die Differenzen gleich? Wenn nicht: Teile von Glied zu Glied."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 1,
+   "g": "erkennen",
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Folge hat die Regel „immer minus 3“?"
+   },
+   "a": [
+    "3, 6, 9, 12, …",
+    "20, 10, 5, 0, …",
+    "20, 17, 14, 11, …",
+    "20, 18, 16, 14, …"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Bei 20, 17, 14, 11 ist jede Zahl um 3 kleiner als die davor: 20 − 3 = 17, 17 − 3 = 14, 14 − 3 = 11.",
+   "h": "Rechne bei jeder Folge von Glied zu Glied."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "luecken",
+   "f": {
+    "text": "Bei der Folge 3, 4, 6, 9, 13, … werden die Schritte jedes Mal um 1 größer. Wie heißen das 6. und das 7. Glied?",
+    "schablone": "6. Glied: □; 7. Glied: □",
+    "hinweis": "Trage das 6. und das 7. Glied ein."
+   },
+   "o": {
+    "werte": [
+     18,
+     24
+    ]
+   },
+   "c": [
+    "13 + 5",
+    "13 + 5 + 6"
+   ],
+   "w": "Die Schritte sind 1, 2, 3, 4. Der nächste Schritt ist 5: 13 + 5 = 18. Dann 6: 18 + 6 = 24.",
+   "h": "Welcher Schritt kommt nach 1, 2, 3, 4? Dann der nächste."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "In einer Spardose sind 12 €. Jede Woche kommen 5 € dazu. Wie viele Euro sind es nach 6 Wochen?"
+   },
+   "o": {
+    "wert": 42,
+    "einheit": "€"
+   },
+   "c": "12 + 5 * 6",
+   "w": "Nach 1 Woche: 17 €, dann 22 €, 27 €, 32 €, 37 €, nach 6 Wochen 42 €. Rechnung: 12 + 6 · 5 = 12 + 30 = 42.",
+   "h": "Wie viele Male werden 5 € dazugelegt?"
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 2,
+   "g": "umkehr",
+   "y": "zahl",
+   "f": {
+    "text": "Eine Folge hat die Regel „immer plus 7“. Ihr 5. Glied ist 40. Welche Zahl ist das 1. Glied?"
+   },
+   "o": {
+    "wert": 12
+   },
+   "c": "40 - 4 * 7",
+   "w": "Vom 1. zum 5. Glied sind es 4 Schritte. Rückwärts: 40 − 4 · 7 = 40 − 28 = 12. Probe: 12, 19, 26, 33, 40.",
+   "h": "Wie viele Schritte liegen zwischen dem 1. und dem 5. Glied?"
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 2,
+   "g": "darstellung",
+   "y": "zahl",
+   "f": {
+    "text": "Die Tabelle zeigt, wie viele Plättchen die ersten vier Figuren einer Folge haben. Wie viele Plättchen hat Figur 6?",
+    "grafik": {
+     "typ": "tabelle",
+     "kopf": [
+      "Figur",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "zeilen": [
+      [
+       "Plättchen",
+       "5",
+       "8",
+       "11",
+       "14"
+      ]
+     ]
+    }
+   },
+   "o": {
+    "wert": 20
+   },
+   "c": "14 + 3 * 2",
+   "w": "Von Figur zu Figur kommen 3 Plättchen dazu: 8 − 5 = 3, 11 − 8 = 3, 14 − 11 = 3. Figur 5: 17, Figur 6: 20.",
+   "h": "Um wie viel wächst die Zahl der Plättchen von Figur zu Figur?"
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 2,
+   "g": "mehrschritt",
+   "y": "zahl",
+   "f": {
+    "text": "In der Folge 7, 13, ___, 25, 31 fehlt ein Glied. Die Folge hat eine feste Differenz. Welche Zahl fehlt?"
+   },
+   "o": {
+    "wert": 19
+   },
+   "c": "13 + 6",
+   "w": "13 − 7 = 6. Die Differenz ist 6. Das fehlende Glied: 13 + 6 = 19. Probe: 19 + 6 = 25.",
+   "h": "Berechne zuerst die feste Differenz aus zwei Nachbarn, die du kennst."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 2,
+   "g": "einkleidung",
+   "y": "zahl",
+   "f": {
+    "text": "Eine Zelle teilt sich jede Stunde in zwei Zellen. Zu Beginn ist eine Zelle da. Nach 1 Stunde sind es 2 Zellen. Wie viele Zellen sind es nach 6 Stunden, wenn sich alle Zellen jede Stunde teilen?"
+   },
+   "o": {
+    "wert": 64
+   },
+   "c": "2 * 2 * 2 * 2 * 2 * 2",
+   "w": "Anzahl nach 1, 2, 3, 4, 5, 6 Stunden: 2, 4, 8, 16, 32, 64. Jede Stunde mal 2.",
+   "h": "Wird jede Stunde dieselbe Zahl addiert oder malgenommen?"
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 3,
+   "g": "fehler",
+   "y": "auswahl",
+   "f": {
+    "text": "Ein Kind setzt die Folge 6, 9, 12, 15, … so fort: 18, 21, 25, 28. Was ist falsch?"
+   },
+   "a": [
+    "Nach 18 muss 20 kommen, denn die Schritte werden größer.",
+    "Nach 21 muss 24 kommen, denn die Regel heißt immer plus 3.",
+    "Die Folge muss mit mal 3 weitergehen, also 45, 135 und so weiter.",
+    "Bei 21 beginnt eine neue Regel, deshalb stimmt die Fortsetzung."
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Die Differenz ist 15 − 12 = 3 und 9 − 6 = 3. Richtig: 18, 21, 24, 27. Das Kind hat nach 21 plötzlich 4 addiert.",
+   "h": "Rechne die Differenzen der ersten Glieder und vergleiche mit der Fortsetzung."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 3,
+   "g": "rueckwaerts",
+   "y": "zahl",
+   "f": {
+    "text": "Eine Folge wird immer verdoppelt. Ihr 5. Glied ist 96. Wie heißt das 2. Glied?"
+   },
+   "o": {
+    "wert": 12
+   },
+   "c": "96 // 2 // 2 // 2",
+   "w": "Rückwärts wird jedes Mal halbiert: 4. Glied 48, 3. Glied 24, 2. Glied 12. Probe: 12, 24, 48, 96.",
+   "h": "Vom 5. zum 2. Glied sind es drei Schritte rückwärts."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 3,
+   "g": "begruenden",
+   "y": "auswahl",
+   "f": {
+    "text": "Zwei Folgen beginnen beide mit 3, 6, …. Kann das dritte Glied bei den beiden Folgen verschieden sein?"
+   },
+   "a": [
+    "Das kann sein: Bei „immer plus 3“ kommt 9, bei „immer mal 2“ kommt 12.",
+    "Das ist unmöglich: Zwei Glieder legen die Regel fest, also kommt immer 9.",
+    "Das ist unmöglich: Gleicher Anfang heißt gleiche Regel, also ist auch das nächste Glied gleich.",
+    "Das ist unmöglich: Das dritte Glied ist immer das Doppelte des zweiten."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Mit „immer plus 3“ ist es 6 + 3 = 9, mit „immer mal 2“ ist es 6 · 2 = 12. Zwei Glieder passen zu mehreren Regeln.",
+   "h": "Suche zu 3, 6 zwei verschiedene Regeln."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 3,
+   "g": "verknuepfen",
+   "y": "zahl",
+   "f": {
+    "text": "Die Folge 1, 4, 9, 16, 25, … besteht aus Quadratzahlen. Zur Erinnerung: Die Quadratzahl von 3 ist 3 · 3 = 9. Wie heißt das 8. Glied?"
+   },
+   "o": {
+    "wert": 64
+   },
+   "c": "8 * 8",
+   "w": "Das 1. Glied ist 1 · 1, das 2. Glied 2 · 2, das 3. Glied 3 · 3. Das 8. Glied ist 8 · 8 = 64.",
+   "h": "Welche Zahl wird bei Glied 1, 2, 3 mit sich selbst malgenommen?"
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 3,
+   "g": "transfer",
+   "y": "zahl",
+   "f": {
+    "text": "Aus Streichhölzern wird eine Reihe von Quadraten gelegt. Das erste Quadrat braucht 4 Hölzer. Jedes weitere Quadrat hängt an der rechten Seite des vorigen und braucht 3 neue Hölzer. Wie viele Hölzer braucht eine Reihe aus 9 Quadraten?"
+   },
+   "o": {
+    "wert": 28
+   },
+   "c": "4 + 3 * 8",
+   "w": "Das erste Quadrat: 4. Dann kommen 8 weitere Quadrate mit je 3 Hölzern: 4 + 8 · 3 = 4 + 24 = 28.",
+   "h": "Wie viele Quadrate kommen nach dem ersten noch dazu?"
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 3,
+   "g": "pruefung",
+   "y": "luecken",
+   "f": {
+    "text": "Eine Folge beginnt mit 5, 8, 11, 14, … Bestimme das 7. Glied und die Zahl, die immer addiert wird.",
+    "schablone": "Das 7. Glied ist □. Es wird immer □ addiert.",
+    "hinweis": "Trage zuerst das 7. Glied, dann die Differenz ein."
+   },
+   "o": {
+    "werte": [
+     23,
+     3
+    ]
+   },
+   "c": [
+    "5 + 6 * 3",
+    "8 - 5"
+   ],
+   "w": "Die Differenz ist 8 − 5 = 3. Vom 1. zum 7. Glied sind es 6 Schritte: 5 + 6 · 3 = 23. Die Folge: 5, 8, 11, 14, 17, 20, 23.",
+   "h": "Bestimme zuerst die Differenz."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 3,
+   "g": "parameter",
+   "y": "zahl",
+   "f": {
+    "text": "Die Zahlen 5, a, 17 stehen in einer Folge unmittelbar hintereinander und haben dieselbe Differenz. Welche Zahl ist a?"
+   },
+   "o": {
+    "wert": 11
+   },
+   "c": "5 + (17 - 5) // 2",
+   "w": "Von 5 nach 17 sind es 17 − 5 = 12, aufgeteilt auf zwei gleiche Schritte: 6 und 6. Also a = 5 + 6 = 11. Probe: 11 − 5 = 6 und 17 − 11 = 6.",
+   "h": "Von 5 bis 17 sind es zwei gleiche Schritte."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "uebung",
+   "s": 3,
+   "g": "verknuepfen",
+   "y": "auswahl",
+   "f": {
+    "text": "Die Folge 7, 14, 21, 28, … geht immer weiter. Welche der Zahlen steht in dieser Folge?"
+   },
+   "a": [
+    "100",
+    "111",
+    "105",
+    "120"
+   ],
+   "o": {
+    "index": 2
+   },
+   "w": "Die Folge besteht aus den Vielfachen von 7: 105 = 7 · 15. Dagegen lassen 100, 111 und 120 bei der Division durch 7 einen Rest.",
+   "h": "Welche Zahlen kommen in der 7er-Reihe vor? Teile durch 7."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "zahl",
+   "f": {
+    "text": "Die Folge 1, 3, 6, 10, 15, … hat die Schritte 2, 3, 4, 5, … Welche Zahl steht an 8. Stelle?"
+   },
+   "o": {
+    "wert": 36
+   },
+   "c": "15 + 6 + 7 + 8",
+   "w": "Die Schritte wachsen um 1: 2, 3, 4, 5, 6, 7, 8. 6. Glied: 15 + 6 = 21. 7. Glied: 21 + 7 = 28. 8. Glied: 28 + 8 = 36.",
+   "h": "Schreibe die Schritte weiter auf und addiere sie der Reihe nach."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "bonus",
+   "s": 3,
+   "g": "knobel",
+   "y": "zahl",
+   "f": {
+    "text": "In der Folge 2, 3, 5, 8, 13, … ist jedes Glied ab dem dritten die Summe der beiden Glieder davor (2 + 3 = 5, 3 + 5 = 8, …). Welche Zahl steht an 10. Stelle?"
+   },
+   "o": {
+    "wert": 144
+   },
+   "c": "55 + 89",
+   "w": "2, 3, 5, 8, 13, 21, 34, 55, 89, 144. Das 8. Glied ist 55, das 9. Glied 89, das 10. Glied 55 + 89 = 144.",
+   "h": "Setze die Folge Glied für Glied fort, immer die letzten zwei Zahlen addieren."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "test",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Folge 2, 3, 5, 8, 12, 17, … hat Schritte, die jedes Mal um 1 größer werden. Welche Zahl steht an 9. Stelle?"
+   },
+   "o": {
+    "wert": 38
+   },
+   "c": "17 + 6 + 7 + 8",
+   "w": "Die Schritte sind 1, 2, 3, 4, 5, dann 6, 7, 8. 7. Glied: 23. 8. Glied: 30. 9. Glied: 38."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Setze die Folge fort: 17, 24, 31, 38, … Welche Zahl kommt als Nächstes?"
+   },
+   "o": {
+    "wert": 45
+   },
+   "c": "38 + 7",
+   "w": "Die Differenz ist 7: 38 + 7 = 45."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "korrektur",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "In der Folge 3, 6, 12, ___, 48 fehlt ein Glied. Der Quotient von Glied zu Glied ist immer gleich. Welche Zahl fehlt?"
+   },
+   "o": {
+    "wert": 24
+   },
+   "c": "12 * 2",
+   "w": "Immer mal 2: 3 · 2 = 6, 6 · 2 = 12, 12 · 2 = 24, 24 · 2 = 48."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "korrektur",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Welche Regel gehört zur Folge 100, 90, 80, 70, …?"
+   },
+   "a": [
+    "immer plus 10",
+    "immer minus 10",
+    "immer durch 10",
+    "immer minus 100"
+   ],
+   "o": {
+    "index": 1
+   },
+   "w": "Jedes Glied ist um 10 kleiner als das davor: 100 − 10 = 90, 90 − 10 = 80, 80 − 10 = 70."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Bei der Folge 1, 3, 7, 13, 21, … werden die Schritte jedes Mal um 2 größer. Welche Zahl kommt als Nächstes?"
+   },
+   "o": {
+    "wert": 31
+   },
+   "c": "21 + 10",
+   "w": "Die Schritte sind 2, 4, 6, 8. Der nächste Schritt ist 10: 21 + 10 = 31."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Ein Tank enthält 90 l. Jede Stunde sinkt der Inhalt um 8 l. Wie viele Liter sind nach 5 Stunden noch drin?"
+   },
+   "o": {
+    "wert": 50,
+    "einheit": "l"
+   },
+   "c": "90 - 8 * 5",
+   "w": "Nach 5 Stunden sind es 5 · 8 = 40 l weniger: 90 − 40 = 50. Die Folge: 82, 74, 66, 58, 50."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Eine Folge hat die Regel „immer mal 3“. Ihr 4. Glied ist 135. Wie heißt das 1. Glied?"
+   },
+   "o": {
+    "wert": 5
+   },
+   "c": "135 // 3 // 3 // 3",
+   "w": "Rückwärts wird durch 3 geteilt: 135 : 3 = 45, 45 : 3 = 15, 15 : 3 = 5. Probe: 5, 15, 45, 135."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Zu welcher Folge passt die Regel „immer mal 2“?"
+   },
+   "a": [
+    "3, 6, 9, 12, …",
+    "3, 5, 7, 9, …",
+    "3, 5, 9, 17, …",
+    "3, 6, 12, 24, …"
+   ],
+   "o": {
+    "index": 3
+   },
+   "w": "In 3, 6, 12, 24 ist jedes Glied das Doppelte des vorigen: 3 · 2 = 6, 6 · 2 = 12, 12 · 2 = 24."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "sicherung",
+   "s": 2,
+   "y": "zahl",
+   "f": {
+    "text": "Die Folge 20, 14, 8, 2, … hat die feste Differenz −6. Welche Zahl kommt als Nächstes?"
+   },
+   "o": {
+    "wert": -4
+   },
+   "c": "2 - 6",
+   "w": "2 − 6 = −4. Die Zahlen werden um 6 kleiner und können negativ werden."
+  },
+  {
+   "l": "zahlenfolge",
+   "t": "zahlenfolge",
+   "p": "sicherung",
+   "s": 2,
+   "y": "auswahl",
+   "f": {
+    "text": "Ist 52 ein Glied der Folge 4, 10, 16, 22, …?"
+   },
+   "a": [
+    "Ja: 4 + 8 · 6 = 52, also ist 52 das 9. Glied.",
+    "Nein: Die Folge geht nur bis 22.",
+    "Nein: Alle Glieder sind Vielfache von 6, aber 52 nicht.",
+    "Ja: Die Zahl 52 ist 4 + 52."
+   ],
+   "o": {
+    "index": 0
+   },
+   "w": "Die Glieder sind 4 + 6 · k. Für k = 8 ist 4 + 48 = 52. Das ist das 9. Glied."
   }
+ ],
+ "offen": [
+  "Auftrag schreiber-luecken58 (02.12.): neue Lernkarte zahlenfolge (Zahlenfolgen fortsetzen) am Ende, im Abschnitt „Anwenden“. Kein Lehrplanpunkt gefunden, aber 8x in Tests: als Kür (lernziele_vertiefung) für alle Gruppen. Regelarten: gleiche Differenz, gleicher Faktor, gleichmäßig wachsende Differenz; Fibonacci-Folge nur als Knobel."
  ]
 }

@@ -13659,7 +13659,7 @@
     "einheit": "cm²"
    },
    "c": "64 - 4 * (4 * 4 // 2)",
-   "w": "Die vier Ecken sind rechtwinklige Dreiecke, deren beiden kurze Seiten je 4 cm lang sind: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².",
+   "w": "Die vier Ecken sind rechtwinklige Dreiecke, deren beide kurzen Seiten je 4 cm lang sind: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².",
    "h": "Welche Dreiecke bleiben an den Ecken übrig?"
   },
   {
@@ -13741,7 +13741,7 @@
     "Die Diagonale von der Ecke A zur Ecke C.",
     "Die Verlängerung der Seite BC über C hinaus.",
     "Die Strecke von der Ecke D zur Mitte der Seite BC.",
-    "Die Höhe von der Ecke D senkrecht auf die Grundseite AB."
+    "Die Höhe von der Ecke D auf die Grundseite AB."
    ],
    "o": {
     "index": 3
@@ -13806,8 +13806,8 @@
     "text": "Welche Überlegung führt beim Dreieck zur Formel A = g · h : 2?"
    },
    "a": [
-    "Man verdoppelt die Höhe, dann entsteht ein Rechteck mit g und 2h.",
-    "Man zeichnet die Höhe, dann entstehen zwei Rechtecke mit zusammen g · h.",
+    "Man verdoppelt die Höhe des Dreiecks, dann entsteht ein Rechteck mit g und 2h.",
+    "Man spiegelt das Dreieck an seiner Höhe, dann entsteht ein Rechteck mit g und h.",
     "Zwei gleiche Dreiecke ergeben ein Parallelogramm, ein Dreieck ist die Hälfte.",
     "Man verlängert eine Seite, dann entsteht ein größeres Dreieck mit doppelter Fläche."
    ],

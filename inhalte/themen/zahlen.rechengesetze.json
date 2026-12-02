@@ -11736,7 +11736,7 @@
    "a": [
     "Das dritte Glied kann verschieden sein, zum Beispiel 9 oder 12.",
     "Das dritte Glied ist immer 9, denn zwei Glieder legen die Regel fest.",
-    "Das dritte Glied ist immer gleich, denn der Anfang ist gleich.",
+    "Das dritte Glied kann verschieden sein, aber nur, wenn man die ersten Glieder ändert.",
     "Das dritte Glied ist immer das Doppelte des zweiten, also 12."
    ],
    "o": {

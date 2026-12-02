@@ -41,3 +41,6 @@ Behoben (nur die 150 neuen Aufgaben; Zählung jetzt 327 Fehlbilder):
 - Kleinigkeiten: 035 „wie hoch steht das Wasser“, 018 schwerere Zahlen (98 unter 96/99/101), 058 neue Aufgabe (Punkte aus der Tabelle).
 - Ähnlichkeit: graph mit zwei neuen Bildern (Radfahrerin, Heizöltank) in 037/054/055; faktor 085 mit neuem Graphen (R | 6 | 18), 086 neuer Graph; herleiten 142 mit anderer Figur und anderem Text, 150 als Umkehraufgabe statt dritter Trapez-Diagonale.
 Bewusst gelassen: L58-029 (negative Zahl; Thema 18 hat negative Zahlen schon, Kür), L58-050 und L58-110 (Knobel am Rand, als Knobel vertretbar), je Etappe 10 Parallelaufgaben (Test/Korrektur/Sicherung sind gewollt zahlengetauscht).
+
+## 2026-12-02 – Nachbesserung 2 (Nachprüfung)
+L58-146 Option mit „zwei Rechtecke“ ersetzt durch eindeutig falsche („Dreieck an der Höhe spiegeln“), Längen angeglichen; L58-105 Karten-Beispiel 30 : a = 10 : 2, Tipp neutral, „regel“ der Karte nennt das Vertauschen; L58-013 zweite „kann“-Option (falsch begründet); L58-142 Länge angeglichen; L58-042 Fehlbild klarer; Karte graph „bei gleichmäßigem Zulauf“; L58-140 Grammatik; Dezimalzahlen im Lösungsweg vermieden in L58-045 (60 cm, a = 24), L58-104 (30 s, 35 Schläge, 70) und L58-120 (4 cm : 12 km, 54 km). L58-060: nur umsortiert, so gewollt.

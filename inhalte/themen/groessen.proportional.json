@@ -436,7 +436,7 @@
       "text": "Ablesen für 5 Minuten: Gehe bei 5 auf der x-Achse senkrecht nach oben bis zum Graphen und dann waagrecht zur y-Achse. Dort steht ⟦20 cm⟧."
      },
      {
-      "text": "Ist der Graph ein Stück waagrecht, ändert sich die Höhe dort nicht: Der Hahn ist zu. Ein steilerer Graph heißt: In derselben Zeit steigt das Wasser um mehr. Bei einem Gefäß heißt das: Steigt das Wasser schnell, ist das Gefäß dort schmal; steigt es langsamer, ist es dort breiter."
+      "text": "Ist der Graph ein Stück waagrecht, ändert sich die Höhe dort nicht: Der Hahn ist zu. Ein steilerer Graph heißt: In derselben Zeit steigt das Wasser um mehr. Bei einem Gefäß und gleichmäßigem Zulauf heißt das: Steigt das Wasser schnell, ist das Gefäß dort schmal; steigt es langsamer, ist es dort breiter."
      }
     ],
     "fehler": "Die Achsen vertauschen: Für 5 Minuten und 20 cm ist der Punkt (5 | 20), nicht (20 | 5). Die Zeit steht immer auf der x-Achse.",
@@ -873,14 +873,14 @@
       "text": "Steht die gesuchte Zahl hinten, zum Beispiel 750 : 3 = 1 250 : y, dann gilt 1 250 : y = 250. Hier rechnest du ⟦geteilt⟧: y = 1 250 : 250 = 5."
      },
      {
-      "text": "Steht die gesuchte Zahl links, vertausche die beiden Seiten: Aus 36 : a = 12 : 3 wird 12 : 3 = 36 : a. Dann rechnest du wie gewohnt."
+      "text": "Steht die gesuchte Zahl links, vertausche die beiden Seiten: Aus 30 : a = 10 : 2 wird 10 : 2 = 30 : a. Dann rechnest du wie gewohnt."
      },
      {
       "text": "Probe: 1 250 : 5 = 250. Beide Verhältnisse sind 250."
      }
     ],
     "fehler": "Addieren statt mit dem Faktor rechnen: „Von 3 auf 5 Pizzen sind es 2 mehr, also 750 + 2 = 752 g.“ Das ist falsch. Mehl und Pizzen wachsen im gleichen Verhältnis, nicht um dieselbe Zahl.",
-    "regel": "Rechne zuerst das bekannte Verhältnis aus (der ⟦Faktor⟧). Steht x vorn, ⟦multiplizierst⟧ du mit der Zahl dahinter. Steht x hinten, ⟦teilst⟧ du die Zahl davor durch den Faktor."
+    "regel": "Rechne zuerst das bekannte Verhältnis aus (der ⟦Faktor⟧). Steht x vorn, ⟦multiplizierst⟧ du mit der Zahl dahinter. Steht x hinten, ⟦teilst⟧ du die Zahl davor durch den Faktor. Steht die gesuchte Zahl in der linken Hälfte der Gleichung, vertausche zuerst die beiden Seiten."
    },
    {
     "lernziel": "sach",
@@ -7598,13 +7598,13 @@
    "g": "parameter",
    "y": "zahl",
    "f": {
-    "text": "Eine Wanne füllt sich gleichmäßig. Der Graph geht durch (0 | 0) und durch (4 | a). Nach 10 Minuten ist die Höhe 75 cm. Wie groß ist a?"
+    "text": "Eine Wanne füllt sich gleichmäßig. Der Graph geht durch (0 | 0) und durch (4 | a). Nach 10 Minuten ist die Höhe 60 cm. Wie groß ist a?"
    },
    "o": {
-    "wert": 30
+    "wert": 24
    },
-   "c": "75 * 4 // 10",
-   "w": "In 10 Minuten steigt das Wasser um 75 cm, also in einer Minute um 7,5 cm. Nach 4 Minuten: 4 · 7,5 = 30 cm. Also a = 30.",
+   "c": "60 * 4 // 10",
+   "w": "In 10 Minuten steigt das Wasser um 60 cm, also in einer Minute um 6 cm. Nach 4 Minuten: 4 · 6 = 24 cm. Also a = 24.",
    "h": "Wie viel steigt das Wasser pro Minute?"
   },
   {
@@ -9185,13 +9185,13 @@
    "g": "transfer",
    "y": "zahl",
    "f": {
-    "text": "Eine Ärztin zählt in 20 Sekunden 25 Herzschläge. Wie viele Schläge sind das bei gleichem Takt in einer Minute?"
+    "text": "Eine Ärztin zählt in 30 Sekunden 35 Herzschläge. Wie viele Schläge sind das bei gleichem Takt in einer Minute?"
    },
    "o": {
-    "wert": 75
+    "wert": 70
    },
-   "c": "25 * 60 // 20",
-   "w": "Eine Minute hat 60 Sekunden. Verhältnisgleichung 25 : 20 = x : 60. 25 : 20 = 1,25 Schläge je Sekunde, also x = 1,25 · 60 = 75.",
+   "c": "35 * 60 // 30",
+   "w": "Eine Minute hat 60 Sekunden. Verhältnisgleichung 35 : 30 = x : 60. Die Sekunden verdoppeln sich (30 → 60), also auch die Schläge: x = 2 · 35 = 70.",
    "h": "Wie viele Sekunden hat eine Minute?"
   },
   {
@@ -9209,7 +9209,7 @@
    },
    "c": "36 * 3 // 12",
    "w": "Seiten vertauschen: 12 : 3 = 36 : a. 12 : 3 = 4, also 36 : a = 4 und a = 36 : 4 = 9. Probe: 36 : 9 = 4 = 12 : 3.",
-   "h": "Vertausche die beiden Seiten, sodass die gesuchte Zahl hinten steht."
+   "h": "Wo steht die gesuchte Zahl: vorn oder hinten, links oder rechts?"
   },
   {
    "l": "verhaeltnis",
@@ -9477,14 +9477,14 @@
    "s": 2,
    "y": "zahl",
    "f": {
-    "text": "Auf einer Karte sind 4 cm in Wirklichkeit 10 km. Wie viele Kilometer sind 18 cm auf der Karte?"
+    "text": "Auf einer Karte sind 4 cm in Wirklichkeit 12 km. Wie viele Kilometer sind 18 cm auf der Karte?"
    },
    "o": {
-    "wert": 45,
+    "wert": 54,
     "einheit": "km"
    },
-   "c": "10 * 18 // 4",
-   "w": "10 : 4 = 2,5 km je cm. 2,5 · 18 = 45 km."
+   "c": "12 * 18 // 4",
+   "w": "12 : 4 = 3 km je cm. 3 · 18 = 54 km."
   }
  ]
 }

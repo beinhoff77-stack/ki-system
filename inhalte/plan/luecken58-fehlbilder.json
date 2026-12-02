@@ -305,7 +305,7 @@
     {
      "antwort": 60,
      "c": "12 * 5",
-     "beschreibung": "die Höhe 12 cm mit 5 malgenommen (10 min sind 5-mal 2 min), aber 4 min statt 2 min als Ausgangspunkt benutzt",
+     "beschreibung": "die Höhe von 12 cm mit 5 malgenommen, als wären es 20 statt 10 Minuten",
      "fehlbild": null
     },
     {
@@ -378,7 +378,7 @@
    "stufe": 3,
    "typ": "parameter",
    "antwortform": "zahl",
-   "frage": "Eine Wanne füllt sich gleichmäßig. Der Graph geht durch (0 | 0) und durch (4 | a). Nach 10 Minuten ist die Höhe 75 cm. Wie groß ist a?",
+   "frage": "Eine Wanne füllt sich gleichmäßig. Der Graph geht durch (0 | 0) und durch (4 | a). Nach 10 Minuten ist die Höhe 60 cm. Wie groß ist a?",
    "fehlbilder": [
     {
      "antwort": 40,
@@ -387,8 +387,8 @@
      "fehlbild": null
     },
     {
-     "antwort": 7.5,
-     "c": "75 / 10",
+     "antwort": 6,
+     "c": "60 // 10",
      "beschreibung": "die Höhe pro Minute als a genommen",
      "fehlbild": null
     }
@@ -1869,17 +1869,17 @@
    "stufe": 3,
    "typ": "transfer",
    "antwortform": "zahl",
-   "frage": "Eine Ärztin zählt in 20 Sekunden 25 Herzschläge. Wie viele Schläge sind das bei gleichem Takt in einer Minute?",
+   "frage": "Eine Ärztin zählt in 30 Sekunden 35 Herzschläge. Wie viele Schläge sind das bei gleichem Takt in einer Minute?",
    "fehlbilder": [
     {
-     "antwort": 45,
-     "c": "25 + 20",
+     "antwort": 65,
+     "c": "35 + 30",
      "beschreibung": "die Zahlen addiert",
      "fehlbild": null
     },
     {
-     "antwort": 500,
-     "c": "25 * 20",
+     "antwort": 1050,
+     "c": "35 * 30",
      "beschreibung": "die Zahlen malgenommen",
      "fehlbild": null
     }
@@ -2251,12 +2251,12 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "zahl",
-   "frage": "Auf einer Karte sind 4 cm in Wirklichkeit 10 km. Wie viele Kilometer sind 18 cm auf der Karte?",
+   "frage": "Auf einer Karte sind 4 cm in Wirklichkeit 12 km. Wie viele Kilometer sind 18 cm auf der Karte?",
    "fehlbilder": [
     {
-     "antwort": 24,
-     "c": "10 + 14",
-     "beschreibung": "den Unterschied der Längen zu den Kilometern addiert",
+     "antwort": 26,
+     "c": "12 + 14",
+     "beschreibung": "den Unterschied der Längen (18 − 4 = 14) zu den Kilometern addiert",
      "fehlbild": null
     }
    ]
@@ -2907,14 +2907,14 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Man verdoppelt die Höhe, dann entsteht ein Rechteck mit g und 2h.",
+     "antwort": "Man verdoppelt die Höhe des Dreiecks, dann entsteht ein Rechteck mit g und 2h.",
      "beschreibung": "Verdoppeln statt Ergänzen",
      "fehlbild": null
     },
     {
      "index": 1,
-     "antwort": "Man zeichnet die Höhe, dann entstehen zwei Rechtecke mit zusammen g · h.",
-     "beschreibung": "Teildreiecke als Rechtecke gedeutet",
+     "antwort": "Man spiegelt das Dreieck an seiner Höhe, dann entsteht ein Rechteck mit g und h.",
+     "beschreibung": "Spiegeln statt Drehen und Ergänzen",
      "fehlbild": null
     },
     {
@@ -3348,7 +3348,7 @@
     },
     {
      "index": 2,
-     "antwort": "Das dritte Glied ist immer gleich, denn der Anfang ist gleich.",
+     "antwort": "Das dritte Glied kann verschieden sein, aber nur, wenn man die ersten Glieder ändert.",
      "beschreibung": "gleicher Anfang mit gleicher Regel verwechselt",
      "fehlbild": null
     },

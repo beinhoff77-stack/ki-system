@@ -89,8 +89,8 @@ neu(T, "tangente", "anwenden", HEFT(
     "Zeichne einen Kreis um M mit Radius 3 cm und einen Punkt P, der 7 cm von M entfernt ist. Konstruiere beide Tangenten von P an den Kreis. Die Berührpunkte heißen T₁ und T₂. Miss [T₁T₂] (auf Millimeter genau, in cm).",
     "2 * 3 * sqrt(40) / 7", geo.ab(T1, T2), 1, 0.3, "cm", "Beide Berührpunkte liefert derselbe Hilfskreis.",
     "Thaleskreis über [MP] zeichnen: Er schneidet den Kreis in T₁ und T₂. Zeichne die Tangenten PT₁ und PT₂ und miss den Abstand der Berührpunkte. "
-    "Typische Zeichenfehler: nur einen Berührpunkt konstruiert; den Durchmesser des Kreises statt [T₁T₂] gemessen.",
-    [("sqrt(40)", "die Tangentenstrecke [PT₁] statt [T₁T₂] gemessen"), ("6", "den Durchmesser des Kreises statt [T₁T₂] gemessen")]),
+    "Typische Zeichenfehler: nur einen Berührpunkt konstruiert; den Radius des Kreises statt [T₁T₂] gemessen.",
+    [("sqrt(40)", "die Tangentenstrecke [PT₁] statt [T₁T₂] gemessen"), ("3", "den Radius des Kreises statt [T₁T₂] gemessen")]),
     g="verknuepfen", regel=AB, heft=True, tol_grund=TOL_S3)
 neu(T, "tangente", "verfahren_waehlen", W(
     "Du konstruierst die Tangente an einen Kreis um M im Punkt B des Kreises. Den Radius [MB] hast du schon gezeichnet. Was kommt als Nächstes?",
@@ -116,7 +116,7 @@ neu(T, "tangente", "fehler_detektiv", FD(
     "Ein Kind will von einem Punkt P außerhalb eines Kreises um M die Tangenten konstruieren.",
     [("Es zeichnet den Kreis um P durch M.", False, True),
      ("Die Schnittpunkte dieses Kreises mit dem Kreis um M nennt es T₁ und T₂.", True, True),
-     ("Die Geraden PT₁ und PT₂ sind die Tangenten.", True, True)],
+     ("Es zeichnet die Geraden PT₁ und PT₂.", True, True)],
     "Welcher Hilfskreis liefert rechte Winkel in den Berührpunkten?",
     "Der Hilfskreis muss der Thaleskreis über [MP] sein (Mittelpunkt in der Mitte von [MP]); nur dann ist der Winkel bei T₁ und T₂ ein rechter. Der Fehler steckt in Zeile 1. Die Zeilen 2 und 3 sind die richtigen Schritte, liefern wegen Zeile 1 aber keine Tangenten."), g="fehler", regel=AB)
 neu(T, "tangente", "fehler_detektiv", FD(

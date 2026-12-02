@@ -9,13 +9,13 @@ TOL_M = "Länge im Maßstab 1 : 1 000 (1 cm ≙ 10 m): 2 mm in der Zeichnung sin
 PLAN = "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke."
 
 # ───────── gleichschenklig ─────────
-A_, B_, C_ = geo.sss(5, 5, 6)
+A_, B_, C_ = geo.sss(7, 7, 10)
 neu(T, "gleichschenklig", "anwenden", HEFT(
-    "Konstruiere ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 6 cm und den Schenkeln [AC] = [BC] = 5 cm. Miss den Basiswinkel bei A auf ganze Grad genau.",
-    "acos(3 / 5)", geo.winkel(A_, B_, C_), 0, 2, "°", PLAN,
-    "Zeichne [AB] = 6 cm. Schlage um A und um B je einen Kreisbogen mit Radius 5 cm; der Schnittpunkt ist C. Lege das Geodreieck mit dem Nullpunkt auf A und der Grundlinie auf [AB] und lies den Winkel zu [AC] ab. "
+    "Konstruiere ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 10 cm und den Schenkeln [AC] = [BC] = 7 cm. Miss den Basiswinkel bei A auf ganze Grad genau.",
+    "acos(5 / 7)", geo.winkel(A_, B_, C_), 0, 2, "°", PLAN,
+    "Zeichne [AB] = 10 cm. Schlage um A und um B je einen Kreisbogen mit Radius 7 cm; der Schnittpunkt ist C. Lege das Geodreieck mit dem Nullpunkt auf A und der Grundlinie auf [AB] und lies den Winkel zu [AC] ab. "
     "Typische Zeichenfehler: Zirkelspanne verrutscht (dann ist das Dreieck nicht gleichschenklig); am Geodreieck die falsche Skala abgelesen (stumpfer statt spitzer Wert); den Winkel an der Spitze C statt bei A gemessen.",
-    [("180 - acos(3 / 5)", "am Geodreieck die äußere statt der inneren Skala abgelesen"), ("180 - 2 * acos(3 / 5)", "den Winkel an der Spitze C statt den Basiswinkel gemessen")]),
+    [("180 - acos(5 / 7)", "am Geodreieck die äußere statt der inneren Skala abgelesen"), ("180 - 2 * acos(5 / 7)", "den Winkel an der Spitze C statt den Basiswinkel gemessen")]),
     g="direkt", regel=WI, heft=True, tol_grund=TOL_W)
 A_, B_ = (0.0, 0.0), (7.0, 0.0)
 C_ = geo.geraden(A_, (math.cos(math.radians(40)), math.sin(math.radians(40))), B_, (-math.cos(math.radians(40)), math.sin(math.radians(40))))
@@ -75,13 +75,13 @@ neu(T, "gleichschenklig", "fehler_detektiv", FD(
     "C soll 7 cm von A entfernt sein, also gehört um A ein Bogen mit 7 cm. In Zeile 2 ist der Radius 6 cm – die Länge der Basis. Die Zeilen 3 und 4 sind richtige Schritte, das Dreieck wird wegen Zeile 2 aber nicht gleichschenklig."), g="fehler", regel=WI)
 
 # ───────── kongruenzsatz ─────────
-A_, B_, C_ = geo.sss(6, 5, 7)
+A_, B_, C_ = geo.sss(9, 8, 10)
 neu(T, "kongruenzsatz", "anwenden", HEFT(
-    "Konstruiere das Dreieck ABC mit a = 6 cm, b = 5 cm und c = 7 cm. Miss den Winkel γ bei C auf ganze Grad genau.",
-    "acos((36 + 25 - 49) / 60)", geo.winkel(C_, A_, B_), 0, 2, "°", PLAN,
-    "Zeichne [AB] = c = 7 cm. Schlage um A einen Bogen mit b = 5 cm und um B einen Bogen mit a = 6 cm; der Schnittpunkt ist C. Miss den Winkel zwischen [CA] und [CB]. "
+    "Konstruiere das Dreieck ABC mit a = 9 cm, b = 8 cm und c = 10 cm. Miss den Winkel γ bei C auf ganze Grad genau.",
+    "acos((81 + 64 - 100) / 144)", geo.winkel(C_, A_, B_), 0, 2, "°", PLAN,
+    "Zeichne [AB] = c = 10 cm. Schlage um A einen Bogen mit b = 8 cm und um B einen Bogen mit a = 9 cm; der Schnittpunkt ist C. Miss den Winkel zwischen [CA] und [CB]. "
     "Typische Zeichenfehler: Radien vertauscht (um A mit a statt b); falsche Skala am Geodreieck; den Winkel bei A statt bei C gemessen.",
-    [("180 - acos((36 + 25 - 49) / 60)", "am Geodreieck die äußere statt der inneren Skala abgelesen"), ("acos((25 + 49 - 36) / 70)", "den Winkel bei A statt bei C gemessen")]),
+    [("180 - acos((81 + 64 - 100) / 144)", "am Geodreieck die äußere statt der inneren Skala abgelesen"), ("acos((64 + 100 - 81) / 160)", "den Winkel bei A statt bei C gemessen")]),
     g="direkt", regel=D, heft=True, tol_grund=TOL_W)
 A_, C_ = (0.0, 0.0), geo.pol(6, 35)
 neu(T, "kongruenzsatz", "anwenden", HEFT(
@@ -139,22 +139,22 @@ neu(T, "kongruenzsatz", "fehler_detektiv", FD(
 # ───────── konstruierbar ─────────
 b_zweit = max(t for t in [x / 1000 for x in range(1, 20000)] if abs(math.hypot(t * 0.5 - 5, t * math.sin(math.radians(60))) - 7) < 0.002)
 neu(T, "konstruierbar", "anwenden", HEFT(
-    "Konstruiere das Dreieck ABC mit c = 5 cm, α = 60° und a = 7 cm. Miss die Seite b auf Millimeter genau und gib sie in cm an.",
-    "(5 + sqrt(25 + 96)) / 2", b_zweit, 1, 0.2, "cm", PLAN,
-    "Zeichne [AB] = 5 cm und trage in A den Winkel 60° an. Schlage um B einen Kreisbogen mit a = 7 cm; er schneidet den freien Schenkel in C. Miss [AC] = b. "
-    "Weil a = 7 cm länger als c = 5 cm ist, gibt es nur einen Schnittpunkt (SsW). "
+    "Konstruiere das Dreieck ABC mit c = 5 cm, α = 60° und a = 6,6 cm. Miss die Seite b auf Millimeter genau und gib sie in cm an.",
+    "(5 + sqrt(4 * 6.6 ** 2 - 75)) / 2", b_zweit, 1, 0.2, "cm", PLAN,
+    "Zeichne [AB] = 5 cm und trage in A den Winkel 60° an. Schlage um B einen Kreisbogen mit a = 6,6 cm; er schneidet den freien Schenkel in C. Miss [AC] = b. "
+    "Weil a = 6,6 cm länger als c = 5 cm ist, gibt es nur einen Schnittpunkt (SsW). "
     "Typische Zeichenfehler: den Bogen um A statt um B geschlagen; 120° statt 60° angetragen (falsche Skala).",
-    [("7", "den Kreisbogen um A statt um B geschlagen"), ("(-5 + sqrt(25 + 96)) / 2", "120° statt 60° angetragen (falsche Skala)")]),
+    [("6.6", "den Kreisbogen um A statt um B geschlagen"), ("(-5 + sqrt(4 * 6.6 ** 2 - 75)) / 2", "120° statt 60° angetragen (falsche Skala)")]),
     g="direkt", regel=D, heft=True, tol_grund=TOL_S)
 A_, B_ = (0.0, 0.0), (7.0, 0.0)
 sch = [geo.pol(t / 1000, 40) for t in range(1, 15000)]
 cands = [p for p in sch if abs(geo.ab(p, B_) - 5) < 0.0015]
 neu(T, "konstruierbar", "anwenden", HEFT(
-    "Konstruiere ein Dreieck ABC mit c = 7 cm, α = 40° und a = 5 cm. Es gibt zwei verschiedene Dreiecke. Konstruiere beide, miss jeweils die Seite b und gib die längere der beiden an (in cm, auf Millimeter genau).",
-    "7 * cos(40) + sqrt(25 - (7 * sin(40)) ** 2)", max(geo.ab(A_, p) for p in cands), 1, 0.2, "cm", PLAN,
-    "Zeichne [AB] = 7 cm und trage in A den Winkel 40° an. Der Kreisbogen um B mit 5 cm schneidet den freien Schenkel zweimal: in C₁ und C₂. Miss [AC₁] und [AC₂] und nimm die längere Strecke. "
+    "Konstruiere ein Dreieck ABC mit c = 6 cm, α = 30° und a = 5 cm. Es gibt zwei verschiedene Dreiecke. Konstruiere beide, miss jeweils die Seite b und gib die längere der beiden an (in cm, auf Millimeter genau).",
+    "6 * cos(30) + sqrt(25 - (6 * sin(30)) ** 2)", max(geo.ab(A_, p) for p in cands), 1, 0.2, "cm", PLAN,
+    "Zeichne [AB] = 6 cm und trage in A den Winkel 30° an. Der Kreisbogen um B mit 5 cm schneidet den freien Schenkel zweimal: in C₁ und C₂. Miss [AC₁] und [AC₂] und nimm die längere Strecke. "
     "Typische Zeichenfehler: nur einen Schnittpunkt gesehen (dann hat man oft die kürzere Seite); den Bogen um A statt um B geschlagen.",
-    [("7 * cos(40) - sqrt(25 - (7 * sin(40)) ** 2)", "nur den näheren Schnittpunkt genommen (kürzere Seite b)"), ("5", "den Kreisbogen um A statt um B geschlagen")]),
+    [("6 * cos(30) - sqrt(25 - (6 * sin(30)) ** 2)", "nur den näheren Schnittpunkt genommen (kürzere Seite b)"), ("5", "den Kreisbogen um A statt um B geschlagen")]),
     g="mehrschritt", regel=D, heft=True, tol_grund=TOL_S)
 neu(T, "konstruierbar", "anwenden", HEFT(
     "Zeichne [AB] = 6 cm und trage in A einen Winkel von 40° an. Miss den Abstand von B zum freien Schenkel (das Lot von B auf den Schenkel), auf Millimeter genau in cm. "
@@ -196,11 +196,11 @@ neu(T, "konstruierbar", "fehler_detektiv", FD(
 neu(T, "konstruierbar", "fehler_detektiv", FD(
     "Ein Kind will ein Dreieck mit c = 5 cm, α = 110° und β = 80° konstruieren.",
     [("Die Strecke [AB] = 5 cm zeichnen.", True, True),
-     ("In A den Winkel 110° an [AB] antragen.", True, True),
-     ("In B den Winkel 80° an [BA] antragen, auf derselben Seite.", True, True),
-     ("Die freien Schenkel schneiden sich, also gibt es das Dreieck.", 110 + 80 < 180, True)],
+     ("In A den Winkel 110° und in B den Winkel 80° antragen, beide auf derselben Seite von [AB].", True, True),
+     ("Die Winkel zusammen rechnen: 110° + 80° = 190°.", 110 + 80 == 190, True),
+     ("Die freien Schenkel sind nur noch nicht lang genug; verlängert schneiden sie sich, also gibt es das Dreieck.", 110 + 80 < 180, True)],
     "Wie groß sind die beiden Winkel zusammen?",
-    "110° + 80° = 190° – mehr als 180°. Die freien Schenkel laufen auseinander und schneiden sich nicht. Die Zeilen 1 bis 3 sind richtig ausgeführte Schritte; falsch ist die Aussage in Zeile 4."), g="fehler", regel=D)
+    "Zwei Winkel eines Dreiecks müssen zusammen weniger als 180° haben. Bei 190° laufen die freien Schenkel auseinander und schneiden sich auch verlängert nie. Zeile 1 und 2 sind Zeichenschritte, Zeile 3 ist richtig gerechnet; falsch ist der Schluss in Zeile 4."), g="fehler", regel=D)
 
 # ───────── planfigur ─────────
 neu(T, "planfigur", "anwenden", HEFT(

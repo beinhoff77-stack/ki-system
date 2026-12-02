@@ -25,13 +25,13 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "antwort": 127,
+     "antwort": 136,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "am Geodreieck die äußere statt der inneren Skala abgelesen"
     },
     {
-     "antwort": 74,
+     "antwort": 91,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "den Winkel an der Spitze C statt den Basiswinkel gemessen"
@@ -45,17 +45,17 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 6 cm und den Schenkeln [AC] = [BC] = 5 cm. Miss den Basiswinkel bei A auf ganze Grad genau.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 10 cm und den Schenkeln [AC] = [BC] = 7 cm. Miss den Basiswinkel bei A auf ganze Grad genau.",
      "heft": true
     },
     "o": {
-     "wert": 53,
+     "wert": 44,
      "einheit": "°",
-     "toleranz": 2
+     "toleranz": 3
     },
-    "c": "round(53.13010235415599, 0)",
+    "c": "round(44.415308597192976, 0)",
     "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
-    "w": "Zeichne [AB] = 6 cm. Schlage um A und um B je einen Kreisbogen mit Radius 5 cm; der Schnittpunkt ist C. Lege das Geodreieck mit dem Nullpunkt auf A und der Grundlinie auf [AB] und lies den Winkel zu [AC] ab. Typische Zeichenfehler: Zirkelspanne verrutscht (dann ist das Dreieck nicht gleichschenklig); am Geodreieck die falsche Skala abgelesen (stumpfer statt spitzer Wert); den Winkel an der Spitze C statt bei A gemessen. Gerechnet: 53,1°; als richtig zählt jeder Messwert von 51° bis 55°."
+    "w": "Zeichne [AB] = 10 cm. Schlage um A und um B je einen Kreisbogen mit Radius 7 cm; der Schnittpunkt ist C. Lege das Geodreieck mit dem Nullpunkt auf A und der Grundlinie auf [AB] und lies den Winkel zu [AC] ab. Typische Zeichenfehler: Zirkelspanne verrutscht (dann ist das Dreieck nicht gleichschenklig); am Geodreieck die falsche Skala abgelesen (stumpfer statt spitzer Wert); den Winkel an der Spitze C statt bei A gemessen. Gerechnet: 44,4°; als richtig zählt jeder Messwert von 41° bis 47°."
    }
   },
   {
@@ -148,17 +148,17 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 7 cm und den Basiswinkeln 40°. Miss die Länge eines Schenkels auf Millimeter genau und gib sie in cm an.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 7 cm und den Basiswinkeln 40°. Miss die Länge eines Schenkels auf Millimeter genau und gib sie in cm an.",
      "heft": true
     },
     "o": {
      "wert": 4.6,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.3
     },
     "c": "round(4.568925512662975, 1)",
     "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
-    "w": "Zeichne [AB] = 7 cm. Trage in A und in B je 40° an [AB] an, beide Winkel auf derselben Seite. Die freien Schenkel schneiden sich in C. Miss [AC]. Typische Zeichenfehler: 50° statt 40° angetragen (falsche Skala des Geodreiecks); einen Winkel unten statt oben angetragen (die Schenkel treffen sich nicht); die Höhe statt des Schenkels gemessen. Gerechnet: 4,57 cm; als richtig zählt jeder Messwert von 4,4 cm bis 4,8 cm."
+    "w": "Zeichne [AB] = 7 cm. Trage in A und in B je 40° an [AB] an, beide Winkel auf derselben Seite. Die freien Schenkel schneiden sich in C. Miss [AC]. Typische Zeichenfehler: 50° statt 40° angetragen (falsche Skala des Geodreiecks); einen Winkel unten statt oben angetragen (die Schenkel treffen sich nicht); die Höhe statt des Schenkels gemessen. Gerechnet: 4,57 cm; als richtig zählt jeder Messwert von 4,3 cm bis 4,9 cm."
    }
   },
   {
@@ -251,17 +251,17 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Ein Hausgiebel ist ein gleichschenkliges Dreieck: Die beiden Dachkanten sind je 5,5 m lang und schließen am First einen Winkel von 110° ein. Zeichne den Giebel so, dass 1 cm in der Zeichnung 1 m in Wirklichkeit ist. Wie breit ist der Giebel unten? Miss und gib die Breite in m an.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Ein Hausgiebel ist ein gleichschenkliges Dreieck: Die beiden Dachkanten sind je 5,5 m lang und schließen am First einen Winkel von 110° ein. Zeichne den Giebel so, dass 1 cm in der Zeichnung 1 m in Wirklichkeit ist. Wie breit ist der Giebel unten? Miss und gib die Breite in m an.",
      "heft": true
     },
     "o": {
      "wert": 9.0,
      "einheit": "m",
-     "toleranz": 0.2
+     "toleranz": 0.4
     },
     "c": "round(9.01067248717891, 1)",
     "h": "Beginne an der Spitze: Dort kennst du den Winkel und beide Seiten.",
-    "w": "Zeichne den Winkel von 110° mit Scheitel C (First). Trage auf beiden Schenkeln 5,5 cm ab: Das sind A und B. Miss [AB] in cm; 1 cm ist 1 m. Typische Zeichenfehler: 70° statt 110° angetragen (falsche Skala); die Höhe des Giebels statt der Breite gemessen. Gerechnet: 9,01 m; als richtig zählt jeder Messwert von 8,8 m bis 9,2 m."
+    "w": "Zeichne den Winkel von 110° mit Scheitel C (First). Trage auf beiden Schenkeln 5,5 cm ab: Das sind A und B. Miss [AB] in cm; 1 cm ist 1 m. Typische Zeichenfehler: 70° statt 110° angetragen (falsche Skala); die Höhe des Giebels statt der Breite gemessen. Gerechnet: 9,01 m; als richtig zählt jeder Messwert von 8,6 m bis 9,4 m."
    }
   },
   {
@@ -391,13 +391,13 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "antwort": 102,
+     "antwort": 108,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "am Geodreieck die äußere statt der inneren Skala abgelesen"
     },
     {
-     "antwort": 57,
+     "antwort": 59,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "den Winkel bei A statt bei C gemessen"
@@ -411,17 +411,17 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 6 cm, b = 5 cm und c = 7 cm. Miss den Winkel γ bei C auf ganze Grad genau.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 9 cm, b = 8 cm und c = 10 cm. Miss den Winkel γ bei C auf ganze Grad genau.",
      "heft": true
     },
     "o": {
-     "wert": 78,
+     "wert": 72,
      "einheit": "°",
-     "toleranz": 2
+     "toleranz": 3
     },
-    "c": "round(78.46304096718453, 0)",
+    "c": "round(71.790043135717, 0)",
     "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
-    "w": "Zeichne [AB] = c = 7 cm. Schlage um A einen Bogen mit b = 5 cm und um B einen Bogen mit a = 6 cm; der Schnittpunkt ist C. Miss den Winkel zwischen [CA] und [CB]. Typische Zeichenfehler: Radien vertauscht (um A mit a statt b); falsche Skala am Geodreieck; den Winkel bei A statt bei C gemessen. Gerechnet: 78,5°; als richtig zählt jeder Messwert von 76° bis 80°."
+    "w": "Zeichne [AB] = c = 10 cm. Schlage um A einen Bogen mit b = 8 cm und um B einen Bogen mit a = 9 cm; der Schnittpunkt ist C. Miss den Winkel zwischen [CA] und [CB]. Typische Zeichenfehler: Radien vertauscht (um A mit a statt b); falsche Skala am Geodreieck; den Winkel bei A statt bei C gemessen. Gerechnet: 71,8°; als richtig zählt jeder Messwert von 69° bis 75°."
    }
   },
   {
@@ -514,17 +514,17 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit b = 6 cm, c = 8 cm und α = 35°. Miss die Seite a auf Millimeter genau und gib sie in cm an.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit b = 6 cm, c = 8 cm und α = 35°. Miss die Seite a auf Millimeter genau und gib sie in cm an.",
      "heft": true
     },
     "o": {
      "wert": 4.6,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.3
     },
     "c": "round(4.621839866141707, 1)",
     "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
-    "w": "Zeichne [AB] = c = 8 cm. Trage in A den Winkel α = 35° an. Trage auf dem freien Schenkel b = 6 cm ab: Das ist C. Miss [BC] = a. Typische Zeichenfehler: 145° statt 35° (falsche Skala); 53° statt 35° (Ziffern vertauscht); b vom falschen Punkt aus abgetragen. Gerechnet: 4,62 cm; als richtig zählt jeder Messwert von 4,4 cm bis 4,8 cm."
+    "w": "Zeichne [AB] = c = 8 cm. Trage in A den Winkel α = 35° an. Trage auf dem freien Schenkel b = 6 cm ab: Das ist C. Miss [BC] = a. Typische Zeichenfehler: 145° statt 35° (falsche Skala); 53° statt 35° (Ziffern vertauscht); b vom falschen Punkt aus abgetragen. Gerechnet: 4,62 cm; als richtig zählt jeder Messwert von 4,3 cm bis 4,9 cm."
    }
   },
   {
@@ -611,17 +611,17 @@
     "g": "pruefung",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zwei Messpunkte A und B liegen 75 m auseinander. Von A aus sieht man einen Turm C unter 48° gegen die Linie AB, von B aus unter 64°. Zeichne im Maßstab 1 : 1 000 (1 cm ≙ 10 m) und miss die Entfernung von A zum Turm. Gib sie in ganzen Metern an.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zwei Messpunkte A und B liegen 75 m auseinander. Von A aus sieht man einen Turm C unter 48° gegen die Linie AB, von B aus unter 64°. Zeichne im Maßstab 1 : 1 000 (1 cm ≙ 10 m) und miss die Entfernung von A zum Turm. Gib sie in ganzen Metern an.",
      "heft": true
     },
     "o": {
      "wert": 73,
      "einheit": "m",
-     "toleranz": 2
+     "toleranz": 4
     },
     "c": "round(72.7035454084062, 0)",
     "h": "Welche Strecke kennst du, und welche Winkel liegen an ihren Enden? Rechne die 75 m zuerst in cm der Zeichnung um.",
-    "w": "75 m sind 7,5 cm. Zeichne [AB] = 7,5 cm, trage in A 48° und in B 64° an (auf derselben Seite). Der Schnittpunkt ist C. Miss [AC] in cm und rechne mit 10 m je cm um. Typische Zeichenfehler: die Winkel vertauscht (48° bei B, 64° bei A); 116° statt 64° (falsche Skala) – dann treffen sich die Schenkel erst weit außerhalb. Gerechnet: 72,7 m; als richtig zählt jeder Messwert von 71 m bis 75 m."
+    "w": "75 m sind 7,5 cm. Zeichne [AB] = 7,5 cm, trage in A 48° und in B 64° an (auf derselben Seite). Der Schnittpunkt ist C. Miss [AC] in cm und rechne mit 10 m je cm um. Typische Zeichenfehler: die Winkel vertauscht (48° bei B, 64° bei A); 116° statt 64° (falsche Skala) – dann treffen sich die Schenkel erst weit außerhalb. Gerechnet: 72,7 m; als richtig zählt jeder Messwert von 69 m bis 77 m."
    }
   },
   {
@@ -743,13 +743,13 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "antwort": 7.0,
+     "antwort": 6.6,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "den Kreisbogen um A statt um B geschlagen"
     },
     {
-     "antwort": 3.0,
+     "antwort": 2.5,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "120° statt 60° angetragen (falsche Skala)"
@@ -763,17 +763,17 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 5 cm, α = 60° und a = 7 cm. Miss die Seite b auf Millimeter genau und gib sie in cm an.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 5 cm, α = 60° und a = 6,6 cm. Miss die Seite b auf Millimeter genau und gib sie in cm an.",
      "heft": true
     },
     "o": {
-     "wert": 8.0,
+     "wert": 7.5,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.4
     },
-    "c": "round(8.0, 1)",
+    "c": "round(7.480963762164908, 1)",
     "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
-    "w": "Zeichne [AB] = 5 cm und trage in A den Winkel 60° an. Schlage um B einen Kreisbogen mit a = 7 cm; er schneidet den freien Schenkel in C. Miss [AC] = b. Weil a = 7 cm länger als c = 5 cm ist, gibt es nur einen Schnittpunkt (SsW). Typische Zeichenfehler: den Bogen um A statt um B geschlagen; 120° statt 60° angetragen (falsche Skala). Gerechnet: 8,00 cm; als richtig zählt jeder Messwert von 7,8 cm bis 8,2 cm."
+    "w": "Zeichne [AB] = 5 cm und trage in A den Winkel 60° an. Schlage um B einen Kreisbogen mit a = 6,6 cm; er schneidet den freien Schenkel in C. Miss [AC] = b. Weil a = 6,6 cm länger als c = 5 cm ist, gibt es nur einen Schnittpunkt (SsW). Typische Zeichenfehler: den Bogen um A statt um B geschlagen; 120° statt 60° angetragen (falsche Skala). Gerechnet: 7,48 cm; als richtig zählt jeder Messwert von 7,1 cm bis 7,9 cm."
    }
   },
   {
@@ -846,7 +846,7 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "antwort": 3.2,
+     "antwort": 1.2,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "nur den näheren Schnittpunkt genommen (kürzere Seite b)"
@@ -866,17 +866,17 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere ein Dreieck ABC mit c = 7 cm, α = 40° und a = 5 cm. Es gibt zwei verschiedene Dreiecke. Konstruiere beide, miss jeweils die Seite b und gib die längere der beiden an (in cm, auf Millimeter genau).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein Dreieck ABC mit c = 6 cm, α = 30° und a = 5 cm. Es gibt zwei verschiedene Dreiecke. Konstruiere beide, miss jeweils die Seite b und gib die längere der beiden an (in cm, auf Millimeter genau).",
      "heft": true
     },
     "o": {
-     "wert": 7.5,
+     "wert": 9.2,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.4
     },
-    "c": "round(7.542765263891706, 1)",
+    "c": "round(9.196152422706632, 1)",
     "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
-    "w": "Zeichne [AB] = 7 cm und trage in A den Winkel 40° an. Der Kreisbogen um B mit 5 cm schneidet den freien Schenkel zweimal: in C₁ und C₂. Miss [AC₁] und [AC₂] und nimm die längere Strecke. Typische Zeichenfehler: nur einen Schnittpunkt gesehen (dann hat man oft die kürzere Seite); den Bogen um A statt um B geschlagen. Gerechnet: 7,54 cm; als richtig zählt jeder Messwert von 7,3 cm bis 7,7 cm."
+    "w": "Zeichne [AB] = 6 cm und trage in A den Winkel 30° an. Der Kreisbogen um B mit 5 cm schneidet den freien Schenkel zweimal: in C₁ und C₂. Miss [AC₁] und [AC₂] und nimm die längere Strecke. Typische Zeichenfehler: nur einen Schnittpunkt gesehen (dann hat man oft die kürzere Seite); den Bogen um A statt um B geschlagen. Gerechnet: 9,20 cm; als richtig zählt jeder Messwert von 8,8 cm bis 9,6 cm."
    }
   },
   {
@@ -969,17 +969,17 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zeichne [AB] = 6 cm und trage in A einen Winkel von 40° an. Miss den Abstand von B zum freien Schenkel (das Lot von B auf den Schenkel), auf Millimeter genau in cm. Ist eine Seite a kürzer als dieser Abstand, gibt es kein Dreieck mit c = 6 cm, α = 40° und dieser Seite a.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne [AB] = 6 cm und trage in A einen Winkel von 40° an. Miss den Abstand von B zum freien Schenkel (das Lot von B auf den Schenkel), auf Millimeter genau in cm. Ist eine Seite a kürzer als dieser Abstand, gibt es kein Dreieck mit c = 6 cm, α = 40° und dieser Seite a.",
      "heft": true
     },
     "o": {
      "wert": 3.9,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.3
     },
     "c": "round(3.8567256581192355, 1)",
     "h": "Der Abstand eines Punkts von einer Geraden wird senkrecht gemessen.",
-    "w": "Lege das Geodreieck mit der Mittellinie auf den freien Schenkel und schiebe es, bis die Kante durch B geht. Zeichne das Lot und miss es. Ist a kürzer, erreicht der Kreisbogen um B den Schenkel nicht. Typische Zeichenfehler: schräg statt senkrecht gemessen; die Strecke von A bis zum Lotfußpunkt gemessen. Gerechnet: 3,86 cm; als richtig zählt jeder Messwert von 3,7 cm bis 4,1 cm."
+    "w": "Lege das Geodreieck mit der Mittellinie auf den freien Schenkel und schiebe es, bis die Kante durch B geht. Zeichne das Lot und miss es. Ist a kürzer, erreicht der Kreisbogen um B den Schenkel nicht. Typische Zeichenfehler: schräg statt senkrecht gemessen; die Strecke von A bis zum Lotfußpunkt gemessen. Gerechnet: 3,86 cm; als richtig zählt jeder Messwert von 3,6 cm bis 4,2 cm."
    }
   },
   {
@@ -1081,7 +1081,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind will ein Dreieck mit c = 5 cm, α = 110° und β = 80° konstruieren. Zeile 1: Die Strecke [AB] = 5 cm zeichnen. Zeile 2: In A den Winkel 110° an [AB] antragen. Zeile 3: In B den Winkel 80° an [BA] antragen, auf derselben Seite. Zeile 4: Die freien Schenkel schneiden sich, also gibt es das Dreieck. In welcher Zeile passiert der erste Fehler?"
+     "text": "Ein Kind will ein Dreieck mit c = 5 cm, α = 110° und β = 80° konstruieren. Zeile 1: Die Strecke [AB] = 5 cm zeichnen. Zeile 2: In A den Winkel 110° und in B den Winkel 80° antragen, beide auf derselben Seite von [AB]. Zeile 3: Die Winkel zusammen rechnen: 110° + 80° = 190°. Zeile 4: Die freien Schenkel sind nur noch nicht lang genug; verlängert schneiden sie sich, also gibt es das Dreieck. In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -1093,7 +1093,7 @@
      "index": 3
     },
     "h": "Wie groß sind die beiden Winkel zusammen?",
-    "w": "110° + 80° = 190° – mehr als 180°. Die freien Schenkel laufen auseinander und schneiden sich nicht. Die Zeilen 1 bis 3 sind richtig ausgeführte Schritte; falsch ist die Aussage in Zeile 4."
+    "w": "Zwei Winkel eines Dreiecks müssen zusammen weniger als 180° haben. Bei 190° laufen die freien Schenkel auseinander und schneiden sich auch verlängert nie. Zeile 1 und 2 sind Zeichenschritte, Zeile 3 ist richtig gerechnet; falsch ist der Schluss in Zeile 4."
    }
   },
   {
@@ -1129,17 +1129,17 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 6 cm, der Höhe h_c = 4 cm und α = 55°. Miss die Seite b auf Millimeter genau und gib sie in cm an.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 6 cm, der Höhe h_c = 4 cm und α = 55°. Miss die Seite b auf Millimeter genau und gib sie in cm an.",
      "heft": true
     },
     "o": {
      "wert": 4.9,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.3
     },
     "c": "round(4.883098355045824, 1)",
     "h": "Zeichne zuerst eine Planfigur. Wo liegen alle Punkte, die 4 cm von [AB] entfernt sind?",
-    "w": "Zeichne [AB] = 6 cm und die Parallele zu [AB] im Abstand 4 cm. Trage in A den Winkel 55° an; der freie Schenkel schneidet die Parallele in C. Miss [AC] = b. Typische Zeichenfehler: die Parallele nicht senkrecht gemessen (Abstand schräg abgetragen); den Winkel an der Höhe statt an [AB] angetragen; die Höhe statt b gemessen. Gerechnet: 4,88 cm; als richtig zählt jeder Messwert von 4,7 cm bis 5,1 cm."
+    "w": "Zeichne [AB] = 6 cm und die Parallele zu [AB] im Abstand 4 cm. Trage in A den Winkel 55° an; der freie Schenkel schneidet die Parallele in C. Miss [AC] = b. Typische Zeichenfehler: die Parallele nicht senkrecht gemessen (Abstand schräg abgetragen); den Winkel an der Höhe statt an [AB] angetragen; die Höhe statt b gemessen. Gerechnet: 4,88 cm; als richtig zählt jeder Messwert von 4,6 cm bis 5,2 cm."
    }
   },
   {
@@ -1232,17 +1232,17 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 7 cm, h_c = 3 cm und b = 5 cm. Wähle C so, dass der Winkel bei A spitz ist. Miss die Seite a auf Millimeter genau und gib sie in cm an.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 7 cm, h_c = 3 cm und b = 5 cm. Wähle C so, dass der Winkel bei A spitz ist. Miss die Seite a auf Millimeter genau und gib sie in cm an.",
      "heft": true
     },
     "o": {
      "wert": 4.2,
      "einheit": "cm",
-     "toleranz": 0.3
+     "toleranz": 0.4
     },
     "c": "round(4.242640687119285, 1)",
     "h": "Planfigur zuerst: C liegt auf der Parallelen zu [AB] und auf einem Kreis um A.",
-    "w": "Zeichne [AB] = 7 cm und die Parallele im Abstand 3 cm. Der Kreis um A mit 5 cm schneidet sie zweimal; nimm den Schnittpunkt über der Strecke [AB] (dort ist der Winkel bei A spitz). Miss [BC] = a. Typische Zeichenfehler: den anderen Schnittpunkt genommen (stumpfer Winkel bei A); den Kreis um B statt um A geschlagen. Gerechnet: 4,24 cm; als richtig zählt jeder Messwert von 3,9 cm bis 4,5 cm."
+    "w": "Zeichne [AB] = 7 cm und die Parallele im Abstand 3 cm. Der Kreis um A mit 5 cm schneidet sie zweimal; nimm den Schnittpunkt über der Strecke [AB] (dort ist der Winkel bei A spitz). Miss [BC] = a. Typische Zeichenfehler: den anderen Schnittpunkt genommen (stumpfer Winkel bei A); den Kreis um B statt um A geschlagen. Gerechnet: 4,24 cm; als richtig zählt jeder Messwert von 3,8 cm bis 4,6 cm."
    }
   },
   {
@@ -1335,7 +1335,7 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 8 cm und der Höhe h_c = 3 cm. Miss die kürzere der beiden Seiten am rechten Winkel, auf Millimeter genau in cm.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 8 cm und der Höhe h_c = 3 cm. Miss die kürzere der beiden Seiten am rechten Winkel, auf Millimeter genau in cm.",
      "heft": true
     },
     "o": {

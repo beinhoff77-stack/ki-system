@@ -154,11 +154,14 @@ def neu(thema, lk, form, bau, g=None, regel=None, ohne=None, zweifel=None, heft=
     rang = ip.STUFE_VON[g]
     if form == "lueckenweg":
         assert rang == 1, (thema, lk, "Lückenweg gehört auf Stufe 1")
+    worst = aufgabe.pop("_worst", None)
     if heft:                        # HEFT-K7: im Heft konstruieren und messen – Marke f.heft (kein neues Datenbankfeld nötig), zählt nicht
-        assert tol_grund and aufgabe["y"] == "zahl" and "toleranz" in aufgabe["o"], (thema, lk, "Heft-Aufgabe braucht Toleranz und Begründung")
+        assert worst is not None and aufgabe["y"] == "zahl" and "toleranz" in aufgabe["o"], (thema, lk, "Heft-Aufgabe braucht Toleranz aus empf.py")
         aufgabe["f"]["heft"] = True
+        tol_grund = (f"Fehlerfortpflanzung (1 mm bzw. 1° je Konstruktionsschritt, dazu Ablesen): Worst Case {worst:.2f}, Toleranz {aufgabe['o']['toleranz']}; "
+                     f"jedes Fehlbild mindestens doppelt so weit vom Sollwert. {tol_grund or ''}").strip()
     A.append(dict(thema=thema, lk=lk, form=form, g=g, regel=regel, ohne=ohne, zweifel=zweifel, zaehlt="nein" if form == "lueckenweg" or heft else "ja", s=ip.STUFE_VON[g], rang=rang,
-                  aufgabe=aufgabe, zweit=zweit, fb=fb, nr=len(A), heft=heft, tol_grund=tol_grund))
+                  aufgabe=aufgabe, zweit=zweit, fb=fb, nr=len(A), heft=heft, tol_grund=tol_grund, worst=worst))
 
 
 KOMM = lambda n: "; ".join(f"{'①②③④⑤'[i]} = □" for i in range(n))
@@ -223,7 +226,7 @@ def BR(ausdruck, beschr, kenn=None, stellen=0):
 
 
 # ---------- HEFT-K7: im Heft konstruieren und messen ----------
-HEFT_START = "Nimm dein Heft, Zirkel und Geodreieck."
+HEFT_START = "Nimm Heft, Zirkel und Geodreieck."
 
 
 def kz(x, stellen=1):
@@ -235,8 +238,15 @@ def HEFT(text, formel, zweit, stellen, tol, einheit, h, w, fb):
     """Zahl-Aufgabe zum Messen im Heft. formel: Sollwert (Formel, Winkel in Grad; wird gerundet), zweit: unabhängige Zweitrechnung (Zahl, Koordinaten),
     tol: Toleranz in der Einheit der Antwort. fb: [(Formel, Beschreibung)] – die Fehlbilder (typische Fehlkonstruktionen), ebenso gerundet.
     Der Lösungsweg w bekommt am Ende den gerechneten Wert und den Bereich, der als richtig zählt."""
+    import empf                     # HEFT-K7 (Gegenprüfung): Toleranz aus der Fehlerfortpflanzung, Zweitrechnung über das Modell der Konstruktion
+    modell_wert, worst_case, tol = empf.toleranz(formel, einheit == "°")
+    zweit = modell_wert
+    tol = round(tol, 1) if einheit != "°" else int(tol)
+    tol = int(tol) if float(tol).is_integer() and stellen == 0 else tol
     wert, anker = rd(formel, stellen)
     roh = rechne_mathe(formel)
     e = einheit if einheit == "°" else " " + einheit
     w = w + f" Gerechnet: {kz(roh, stellen + 1)}{e}; als richtig zählt jeder Messwert von {kz(wert - tol, stellen)}{e} bis {kz(wert + tol, stellen)}{e}."
-    return Z(HEFT_START + " " + text, wert, anker, zweit, h, w, [BR(f, b, stellen=stellen) for f, b in fb], einheit=einheit, toleranz=tol)
+    d = Z(HEFT_START + " " + text, wert, anker, zweit, h, w, [BR(f, b, stellen=stellen) for f, b in fb], einheit=einheit, toleranz=tol)
+    d[0]["_worst"] = worst_case
+    return d

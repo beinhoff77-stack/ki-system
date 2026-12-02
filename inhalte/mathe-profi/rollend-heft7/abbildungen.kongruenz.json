@@ -39,17 +39,17 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 4 cm, b = 8 cm und c = 10 cm. Fälle das Lot von C auf [AB] und miss seine Länge auf Millimeter genau (in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 4 cm, b = 8 cm und c = 10 cm. Fälle das Lot von C auf [AB] und miss seine Länge auf Millimeter genau (in cm).",
      "heft": true
     },
     "o": {
      "wert": 3.0,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.4
     },
     "c": "round(3.0397368307141326, 1)",
     "h": "Das Lot steht senkrecht auf [AB]. Lege das Geodreieck mit der Mittellinie auf [AB].",
-    "w": "Zeichne [AB] = 10 cm, Bögen um A mit 8 cm und um B mit 4 cm; der Schnittpunkt ist C. Lege das Geodreieck mit der Mittellinie auf [AB] und schiebe es, bis die Kante durch C geht. Zeichne das Lot und miss es von C bis [AB]. Typische Zeichenfehler: C mit der Mitte von [AB] verbunden statt senkrecht gelotet; die Radien vertauscht (das ändert die Länge des Lots nicht, wohl aber die Lage). Gerechnet: 3,04 cm; als richtig zählt jeder Messwert von 2,8 cm bis 3,2 cm."
+    "w": "Zeichne [AB] = 10 cm, Bögen um A mit 8 cm und um B mit 4 cm; der Schnittpunkt ist C. Lege das Geodreieck mit der Mittellinie auf [AB] und schiebe es, bis die Kante durch C geht. Zeichne das Lot und miss es von C bis [AB]. Typische Zeichenfehler: C mit der Mitte von [AB] verbunden statt senkrecht gelotet; die Radien vertauscht (das ändert die Länge des Lots nicht, wohl aber die Lage). Gerechnet: 3,04 cm; als richtig zählt jeder Messwert von 2,6 cm bis 3,4 cm."
    }
   },
   {
@@ -136,7 +136,7 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 8 cm, α = 70° und b = 6 cm. Konstruiere die Mittelsenkrechte von [AB]; sie schneidet [BC] im Punkt S. Miss die Strecke [AS] auf Millimeter genau (in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 8 cm, α = 70° und b = 6 cm. Konstruiere die Mittelsenkrechte von [AB]; sie schneidet [BC] im Punkt S. Miss die Strecke [AS] auf Millimeter genau (in cm).",
      "heft": true
     },
     "o": {
@@ -219,16 +219,10 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "antwort": 3.9,
+     "antwort": 7.0,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den Winkel von 50° zur Senkrechten statt zu [AB] angetragen"
-    },
-    {
-     "antwort": 3.0,
-     "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "beschreibung": "nur bis zur Mitte von [AB] gemessen"
+     "beschreibung": "den Winkel von 30° zur Senkrechten statt zu [AB] angetragen"
     }
    ],
    "aufgabe": {
@@ -239,17 +233,17 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zeichne zwei Häuser A und B im Abstand von 6 cm in dein Heft. Eine gerade Straße beginnt bei A und bildet mit [AB] einen Winkel von 50°. Auf der Straße soll eine Haltestelle H stehen, die von beiden Häusern gleich weit entfernt ist. Konstruiere H und miss [AH] in deinem Heft (in cm, auf Millimeter genau).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne zwei Häuser A und B im Abstand von 7 cm in dein Heft. Eine gerade Straße beginnt bei A und bildet mit [AB] einen Winkel von 30°. Auf der Straße soll eine Haltestelle H stehen, die von beiden Häusern gleich weit entfernt ist. Konstruiere H und miss [AH] in deinem Heft (in cm, auf Millimeter genau).",
      "heft": true
     },
     "o": {
-     "wert": 4.7,
+     "wert": 4.0,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.4
     },
-    "c": "round(4.667171480581237, 1)",
+    "c": "round(4.04145188432738, 1)",
     "h": "Wo liegen alle Punkte, die von A und B gleich weit entfernt sind?",
-    "w": "Zeichne [AB] = 6 cm und die Straße als Halbgerade von A unter 50°. Alle Punkte gleich weit von A und B liegen auf der Mittelsenkrechten von [AB]. Ihr Schnittpunkt mit der Straße ist H. Miss [AH]. Typische Zeichenfehler: den Winkel zur Senkrechten statt zu [AB] angetragen; nur bis zur Mitte von [AB] gemessen. Gerechnet: 4,67 cm; als richtig zählt jeder Messwert von 4,5 cm bis 4,9 cm."
+    "w": "Zeichne [AB] = 7 cm und die Straße als Halbgerade von A unter 30°. Alle Punkte gleich weit von A und B liegen auf der Mittelsenkrechten von [AB]. Ihr Schnittpunkt mit der Straße ist H. Miss [AH]. Typische Zeichenfehler: den Winkel zur Senkrechten statt zu [AB] angetragen; nur bis zur Mitte von [AB] gemessen. Gerechnet: 4,04 cm; als richtig zählt jeder Messwert von 3,6 cm bis 4,4 cm."
    }
   },
   {
@@ -287,7 +281,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind konstruiert die Mittelsenkrechte der Strecke [AB] = 6 cm. Zeile 1: Um A einen Kreisbogen mit Radius 4 cm schlagen. Zeile 2: Um B einen Kreisbogen mit Radius 5 cm schlagen. Zeile 3: Die Gerade durch die beiden Schnittpunkte der Bögen ist die Mittelsenkrechte. In welcher Zeile passiert der erste Fehler?"
+     "text": "Ein Kind konstruiert die Mittelsenkrechte der Strecke [AB] = 6 cm. Zeile 1: Die Strecke [AB] = 6 cm zeichnen. Zeile 2: Um A einen Kreisbogen mit Radius 4 cm und um B einen Kreisbogen mit Radius 5 cm schlagen. Zeile 3: Die Gerade durch die beiden Schnittpunkte der Bögen zeichnen. In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -298,7 +292,7 @@
      "index": 1
     },
     "h": "Was muss für beide Bögen gleich sein?",
-    "w": "Beide Bögen brauchen denselben Radius, sonst sind ihre Schnittpunkte nicht gleich weit von A und B entfernt. In Zeile 2 ist der Radius 5 cm statt 4 cm. Zeile 3 ist der richtige Schritt, liefert wegen Zeile 2 aber nicht die Mittelsenkrechte."
+    "w": "Beide Bögen brauchen denselben Radius, sonst sind ihre Schnittpunkte nicht gleich weit von A und B entfernt. In Zeile 2 sind die Radien verschieden (4 cm und 5 cm). Zeile 3 ist der richtige Schritt, liefert wegen Zeile 2 aber nicht die Mittelsenkrechte."
    }
   },
   {
@@ -391,17 +385,17 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zeichne einen Winkel von 70° mit dem Scheitel S und konstruiere seine Winkelhalbierende w. Trage auf w von S aus 6 cm ab: Das ist der Punkt P. Miss den Abstand von P zu einem Schenkel (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne einen Winkel von 70° mit dem Scheitel S und konstruiere seine Winkelhalbierende w. Trage auf w von S aus 6 cm ab: Das ist der Punkt P. Miss den Abstand von P zu einem Schenkel (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
      "wert": 3.4,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.3
     },
     "c": "round(3.4414586181062763, 1)",
     "h": "Der Abstand zu einem Schenkel wird senkrecht gemessen.",
-    "w": "Zeichne den Winkel 70°. Schlage um S einen Bogen, der beide Schenkel schneidet, und um diese beiden Schnittpunkte gleich große Bögen; die Halbgerade von S durch deren Schnittpunkt ist w. Trage 6 cm ab und fälle das Lot von P auf einen Schenkel. Typische Zeichenfehler: schräg statt senkrecht gemessen; auf dem Schenkel von S bis zum Lotfußpunkt gemessen. Gerechnet: 3,44 cm; als richtig zählt jeder Messwert von 3,2 cm bis 3,6 cm."
+    "w": "Zeichne den Winkel 70°. Schlage um S einen Bogen, der beide Schenkel schneidet, und um diese beiden Schnittpunkte gleich große Bögen; die Halbgerade von S durch deren Schnittpunkt ist w. Trage 6 cm ab und fälle das Lot von P auf einen Schenkel. Typische Zeichenfehler: schräg statt senkrecht gemessen; auf dem Schenkel von S bis zum Lotfußpunkt gemessen. Gerechnet: 3,44 cm; als richtig zählt jeder Messwert von 3,1 cm bis 3,7 cm."
    }
   },
   {
@@ -474,7 +468,7 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "antwort": 2.5,
+     "antwort": 3.0,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "D in die Mitte von [BC] gelegt (Seitenmitte statt Winkelhalbierende)"
@@ -494,17 +488,17 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 5 cm, b = 4 cm und c = 7 cm. Die Winkelhalbierende von α schneidet die Seite [BC] im Punkt D. Konstruiere D und miss [BD] (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 6 cm, b = 3 cm und c = 7 cm. Die Winkelhalbierende von α schneidet die Seite [BC] im Punkt D. Konstruiere D und miss [BD] (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
-     "wert": 3.2,
+     "wert": 4.2,
      "einheit": "cm",
-     "toleranz": 0.3
+     "toleranz": 0.4
     },
-    "c": "round(3.1818181818181817, 1)",
+    "c": "round(4.2, 1)",
     "h": "Erst das Dreieck, dann die Winkelhalbierende im Punkt A.",
-    "w": "Zeichne [AB] = 7 cm, Bögen um A mit 4 cm und um B mit 5 cm: C. Konstruiere in A die Winkelhalbierende; sie trifft [BC] in D. Miss [BD]. Typische Zeichenfehler: D in die Mitte von [BC] gelegt; von C statt von B aus gemessen. Gerechnet: 3,18 cm; als richtig zählt jeder Messwert von 2,9 cm bis 3,5 cm."
+    "w": "Zeichne [AB] = 7 cm, Bögen um A mit 3 cm und um B mit 6 cm: C. Konstruiere in A die Winkelhalbierende; sie trifft [BC] in D. Miss [BD]. Typische Zeichenfehler: D in die Mitte von [BC] gelegt; von C statt von B aus gemessen. Gerechnet: 4,20 cm; als richtig zählt jeder Messwert von 3,8 cm bis 4,6 cm."
    }
   },
   {
@@ -577,13 +571,13 @@
    "zaehlt": "nein",
    "fehlbilder": [
     {
-     "antwort": 3.3,
+     "antwort": 2.5,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "mit dem ganzen Winkel statt der Winkelhalbierenden gearbeitet"
     },
     {
-     "antwort": 5.4,
+     "antwort": 3.0,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "von S nur bis zum Lotfußpunkt auf dem Weg gemessen"
@@ -597,17 +591,17 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zwei gerade Wege treffen sich im Punkt S unter einem Winkel von 50°. Zwischen den Wegen soll eine Laterne L stehen, die von beiden Wegen gleich weit entfernt ist. Zeichne im Heft so, dass L von jedem Weg 2,5 cm entfernt ist. Konstruiere L und miss [SL] (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zwei gerade Wege treffen sich im Punkt S unter einem Winkel von 80°. Zwischen den Wegen soll eine Laterne L stehen, die von beiden Wegen gleich weit entfernt ist. Zeichne im Heft so, dass L von jedem Weg 2,5 cm entfernt ist. Konstruiere L und miss [SL] (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
-     "wert": 5.9,
+     "wert": 3.9,
      "einheit": "cm",
-     "toleranz": 0.3
+     "toleranz": 0.4
     },
-    "c": "round(5.9155039578812465, 1)",
+    "c": "round(3.8893095671510314, 1)",
     "h": "Zwei Bedingungen: gleich weit von beiden Wegen – und 2,5 cm von einem Weg entfernt. Wo liegen jeweils alle passenden Punkte?",
-    "w": "Gleich weit von beiden Wegen: die Winkelhalbierende. 2,5 cm von einem Weg: die Parallele zu diesem Weg im Abstand 2,5 cm (zwischen den Wegen). Ihr Schnittpunkt ist L. Miss [SL]. Typische Zeichenfehler: die Parallele nicht senkrecht abgemessen; den ganzen Winkel statt des halben verwendet. Gerechnet: 5,92 cm; als richtig zählt jeder Messwert von 5,6 cm bis 6,2 cm."
+    "w": "Gleich weit von beiden Wegen: die Winkelhalbierende. 2,5 cm von einem Weg: die Parallele zu diesem Weg im Abstand 2,5 cm (zwischen den Wegen). Ihr Schnittpunkt ist L. Miss [SL]. Typische Zeichenfehler: die Parallele nicht senkrecht abgemessen; den ganzen Winkel statt des halben verwendet. Gerechnet: 3,89 cm; als richtig zählt jeder Messwert von 3,5 cm bis 4,3 cm."
    }
   },
   {
@@ -645,7 +639,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind konstruiert die Winkelhalbierende eines Winkels von 80° mit dem Scheitel S. Zeile 1: Um S einen Kreisbogen schlagen; er schneidet die Schenkel in P und Q. Zeile 2: Um P einen Bogen mit Radius 3 cm und um Q einen Bogen mit Radius 4 cm schlagen. Zeile 3: Die Halbgerade von S durch den Schnittpunkt dieser Bögen ist die Winkelhalbierende. In welcher Zeile passiert der erste Fehler?"
+     "text": "Ein Kind konstruiert die Winkelhalbierende eines Winkels von 80° mit dem Scheitel S. Zeile 1: Um S einen Kreisbogen schlagen; er schneidet die Schenkel in P und Q. Zeile 2: Um P einen Bogen mit Radius 3 cm und um Q einen Bogen mit Radius 4 cm schlagen. Zeile 3: Die Halbgerade von S durch den Schnittpunkt dieser Bögen zeichnen. In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",

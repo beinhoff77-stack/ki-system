@@ -22,22 +22,21 @@ Nicht aufgenommen: Spiegeln/Verschieben/Drehen (im Koordinatengitter ist das Erg
 `vierecke_konstruieren` (RS Kl. 8), `umkehrung`/`beweis`/`lage` (keine Konstruktion).
 
 ## Formen
-- **A (Heft):** `form = anwenden`, `zaehlt = nein`, Frage mit **`f.heft = true`**, Zahl mit `toleranz`. Text beginnt mit „Nimm dein Heft, Zirkel und Geodreieck.“
+- **A (Heft):** `form = anwenden`, `zaehlt = nein`, Frage mit **`f.heft = true`**, Zahl mit `toleranz`. Text beginnt mit „Nimm Heft, Zirkel und Geodreieck.“
   Gemessen wird nur, was in Klasse 7 nicht rechenbar ist. Sollwert per Formel (Kosinus-/Sinussatz, Pythagoras) und zweitens über Koordinaten (`geo.py`), Abweichung höchstens 0,004.
   Jedes Fehlbild (typische Fehlkonstruktion: falsche Skala, Winkel/Radius an der falschen Ecke, zweite SsW-Lösung, Inkreis statt Umkreis …) liegt außerhalb der Toleranz (bauen.py prüft).
   Lösungsweg: Konstruktionsschritte mit den Zahlen, typische Zeichenfehler, gerechneter Wert und Bereich, der als richtig zählt.
 - **B (Plan ordnen):** `verfahren_waehlen`, Auswahl: nächster Schritt (Stufe 1, `erkennen`) bzw. Reihenfolge P/Q/R/S (Stufe 2, `mehrschritt`; gleichwertige Reihenfolgen sind nie unter den Optionen).
 - **C (Fehler finden):** `fehler_detektiv`, Stufe 3, Konstruktionsbeschreibung mit genau einem falschen Schritt („In welcher Zeile passiert der erste Fehler?“).
 
-## Toleranzen
-| Fall | Toleranz | Grund |
-|---|---|---|
-| Strecke, ein Konstruktionsschritt | ±0,2 cm | Zirkel/Geodreieck ≈ 1 mm, Ablesen ≈ 1 mm |
-| Strecke aus Folgekonstruktion (Schnitt konstruierter Linien, Kreismittelpunkte, Thaleskreis) | ±0,3 cm | Fehler addieren sich |
-| Winkel im konstruierten Dreieck | ±2° | Geodreieck 1°, Konstruktion ≈ 1° |
-| Winkel aus Folgekonstruktion | ±3° | wie oben |
-| Maßstab 1 : 1 000 | ±2 m bzw. ±3 m | = 2 bzw. 3 mm in der Zeichnung |
-Bisher gab es im Bestand keine Mess-Aufgaben mit Toleranz (Toleranz nur bei Rundung); bauen.py erlaubt die größere Toleranz nur für Heft-Aufgaben.
+## Toleranzen (nach der Gegenprüfung, Regel in bauen.py festgeschrieben)
+- **Regel:** Toleranz ≥ Worst Case der Fehlerfortpflanzung (1 mm bzw. 1° je Konstruktionsschritt, auch für konstruierte Hilfslinien, dazu 1 mm bzw. 1° Ablesen; im Maßstab umgerechnet),
+  mindestens ±0,3 cm bzw. ±3°, Längen auf 0,1 aufgerundet. Jedes Fehlbild liegt mindestens 2 × Toleranz vom Sollwert. Wo beides nicht ging, wurden die Maße geändert
+  (V005 Straße unter 30° statt 50°, V010 andere Seiten, V012 Winkel 80° statt 50°, V015 Basis 10/Schenkel 7, V022 Seiten 9/8/10, V029 a = 6,6 cm, V031 SsW mit a deutlich über der Mindestlänge).
+- Modell je Aufgabe: `empf.py` (Messwert als Funktion aller gezeichneten Größen); Tabelle mit Worst Case, Toleranz und kleinstem Fehlbild-Abstand: `empfindlichkeit.md` (erzeugt).
+- Ergebnis: Längen ±0,3 oder ±0,4 cm, Winkel ±3°, Maßstab 1 cm ≙ 1 m ±0,4 m, 1 : 1 000 ±3 bzw. ±4 m.
+- Jede Heft-Aufgabe beginnt gleich: „Nimm Heft, Zirkel und Geodreieck.“ (bauen.py prüft).
+- **Klassenstufe:** HK7-V038, V040, V043, V050, V052, V054 sind ab Klasse 9 mit dem Satz des Pythagoras ausrechenbar – für Klasse 7 als Messaufgabe in Ordnung, nicht in höhere Klassen übernehmen.
 
 ## Einspielen (nicht gemacht)
 Format der Vorrats-Runden, also `tools/rollend_sql.py`. Dort fehlt nur die Rundennummer: `NAMENSRUNDEN = {'formeln': 50, 'heft7': 51}` (Probe mit dieser Zeile: 63 Aufgaben, 3 Einheiten, OK).

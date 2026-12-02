@@ -27,13 +27,13 @@ neu(T, "mittelsenkrechte", "anwenden", HEFT(
     g="mehrschritt", regel=AB, heft=True, tol_grund=TOL_S3)
 H_ = geo.geraden((0.0, 0.0), geo.pol(1, 50), (3.0, 0.0), (0.0, 1.0))
 neu(T, "mittelsenkrechte", "anwenden", HEFT(
-    "Zeichne zwei Häuser A und B im Abstand von 6 cm in dein Heft. Eine gerade Straße beginnt bei A und bildet mit [AB] einen Winkel von 50°. "
+    "Zeichne zwei Häuser A und B im Abstand von 7 cm in dein Heft. Eine gerade Straße beginnt bei A und bildet mit [AB] einen Winkel von 30°. "
     "Auf der Straße soll eine Haltestelle H stehen, die von beiden Häusern gleich weit entfernt ist. Konstruiere H und miss [AH] in deinem Heft (in cm, auf Millimeter genau).",
-    "3 / cos(50)", geo.ab((0.0, 0.0), H_), 1, 0.2, "cm",
+    "3.5 / cos(30)", geo.ab((0.0, 0.0), H_), 1, 0.2, "cm",
     "Wo liegen alle Punkte, die von A und B gleich weit entfernt sind?",
-    "Zeichne [AB] = 6 cm und die Straße als Halbgerade von A unter 50°. Alle Punkte gleich weit von A und B liegen auf der Mittelsenkrechten von [AB]. Ihr Schnittpunkt mit der Straße ist H. Miss [AH]. "
+    "Zeichne [AB] = 7 cm und die Straße als Halbgerade von A unter 30°. Alle Punkte gleich weit von A und B liegen auf der Mittelsenkrechten von [AB]. Ihr Schnittpunkt mit der Straße ist H. Miss [AH]. "
     "Typische Zeichenfehler: den Winkel zur Senkrechten statt zu [AB] angetragen; nur bis zur Mitte von [AB] gemessen.",
-    [("3 / sin(50)", "den Winkel von 50° zur Senkrechten statt zu [AB] angetragen"), ("3", "nur bis zur Mitte von [AB] gemessen")]),
+    [("3.5 / sin(30)", "den Winkel von 30° zur Senkrechten statt zu [AB] angetragen")]),
     g="transfer", regel=AB, heft=True, tol_grund=TOL_S)
 neu(T, "mittelsenkrechte", "verfahren_waehlen", W(
     "Du sollst mit Zirkel und Lineal die Mittelsenkrechte der Strecke [AB] = 7 cm konstruieren. Welcher Schritt kommt zuerst?",
@@ -57,11 +57,11 @@ neu(T, "mittelsenkrechte", "verfahren_waehlen", W(
     lambda: True), g="mehrschritt", regel=AB)
 neu(T, "mittelsenkrechte", "fehler_detektiv", FD(
     "Ein Kind konstruiert die Mittelsenkrechte der Strecke [AB] = 6 cm.",
-    [("Um A einen Kreisbogen mit Radius 4 cm schlagen.", True, True),
-     ("Um B einen Kreisbogen mit Radius 5 cm schlagen.", False, True),
-     ("Die Gerade durch die beiden Schnittpunkte der Bögen ist die Mittelsenkrechte.", True, True)],
+    [("Die Strecke [AB] = 6 cm zeichnen.", True, True),
+     ("Um A einen Kreisbogen mit Radius 4 cm und um B einen Kreisbogen mit Radius 5 cm schlagen.", False, True),
+     ("Die Gerade durch die beiden Schnittpunkte der Bögen zeichnen.", True, True)],
     "Was muss für beide Bögen gleich sein?",
-    "Beide Bögen brauchen denselben Radius, sonst sind ihre Schnittpunkte nicht gleich weit von A und B entfernt. In Zeile 2 ist der Radius 5 cm statt 4 cm. Zeile 3 ist der richtige Schritt, liefert wegen Zeile 2 aber nicht die Mittelsenkrechte."), g="fehler", regel=AB)
+    "Beide Bögen brauchen denselben Radius, sonst sind ihre Schnittpunkte nicht gleich weit von A und B entfernt. In Zeile 2 sind die Radien verschieden (4 cm und 5 cm). Zeile 3 ist der richtige Schritt, liefert wegen Zeile 2 aber nicht die Mittelsenkrechte."), g="fehler", regel=AB)
 neu(T, "mittelsenkrechte", "fehler_detektiv", FD(
     "Ein Kind bestimmt den Abstand des Punkts P von der Geraden g.",
     [("Es fällt das Lot von P auf g.", True, True),
@@ -81,24 +81,24 @@ neu(T, "winkelhalbierende", "anwenden", HEFT(
     "Typische Zeichenfehler: schräg statt senkrecht gemessen; auf dem Schenkel von S bis zum Lotfußpunkt gemessen.",
     [("6 * cos(35)", "auf dem Schenkel von S bis zum Lotfußpunkt gemessen"), ("6 * sin(70)", "die Winkelhalbierende vergessen und P auf einem Schenkel abgetragen")]),
     g="direkt", regel=AB, heft=True, tol_grund=TOL_S)
-A_, B_, C_ = geo.sss(5, 4, 7)
-D_ = geo.geraden(A_, ((B_[0] - A_[0]) / 7 + (C_[0] - A_[0]) / 4, (B_[1] - A_[1]) / 7 + (C_[1] - A_[1]) / 4), B_, (C_[0] - B_[0], C_[1] - B_[1]))
+A_, B_, C_ = geo.sss(6, 3, 7)
+D_ = geo.geraden(A_, ((B_[0] - A_[0]) / 7 + (C_[0] - A_[0]) / 3, (B_[1] - A_[1]) / 7 + (C_[1] - A_[1]) / 3), B_, (C_[0] - B_[0], C_[1] - B_[1]))
 neu(T, "winkelhalbierende", "anwenden", HEFT(
-    "Konstruiere das Dreieck ABC mit a = 5 cm, b = 4 cm und c = 7 cm. Die Winkelhalbierende von α schneidet die Seite [BC] im Punkt D. Konstruiere D und miss [BD] (auf Millimeter genau, in cm).",
-    "5 * 7 / (4 + 7)", geo.ab(B_, D_), 1, 0.3, "cm", "Erst das Dreieck, dann die Winkelhalbierende im Punkt A.",
-    "Zeichne [AB] = 7 cm, Bögen um A mit 4 cm und um B mit 5 cm: C. Konstruiere in A die Winkelhalbierende; sie trifft [BC] in D. Miss [BD]. "
+    "Konstruiere das Dreieck ABC mit a = 6 cm, b = 3 cm und c = 7 cm. Die Winkelhalbierende von α schneidet die Seite [BC] im Punkt D. Konstruiere D und miss [BD] (auf Millimeter genau, in cm).",
+    "6 * 7 / (3 + 7)", geo.ab(B_, D_), 1, 0.3, "cm", "Erst das Dreieck, dann die Winkelhalbierende im Punkt A.",
+    "Zeichne [AB] = 7 cm, Bögen um A mit 3 cm und um B mit 6 cm: C. Konstruiere in A die Winkelhalbierende; sie trifft [BC] in D. Miss [BD]. "
     "Typische Zeichenfehler: D in die Mitte von [BC] gelegt; von C statt von B aus gemessen.",
-    [("5 / 2", "D in die Mitte von [BC] gelegt (Seitenmitte statt Winkelhalbierende)"), ("5 * 4 / (4 + 7)", "[CD] statt [BD] gemessen")]),
+    [("6 / 2", "D in die Mitte von [BC] gelegt (Seitenmitte statt Winkelhalbierende)"), ("6 * 3 / (3 + 7)", "[CD] statt [BD] gemessen")]),
     g="mehrschritt", regel=AB, heft=True, tol_grund=TOL_S3)
 L_ = geo.pol(2.5 / math.sin(math.radians(25)), 25)
 neu(T, "winkelhalbierende", "anwenden", HEFT(
-    "Zwei gerade Wege treffen sich im Punkt S unter einem Winkel von 50°. Zwischen den Wegen soll eine Laterne L stehen, die von beiden Wegen gleich weit entfernt ist. Zeichne im Heft so, dass L von jedem Weg 2,5 cm entfernt ist. "
+    "Zwei gerade Wege treffen sich im Punkt S unter einem Winkel von 80°. Zwischen den Wegen soll eine Laterne L stehen, die von beiden Wegen gleich weit entfernt ist. Zeichne im Heft so, dass L von jedem Weg 2,5 cm entfernt ist. "
     "Konstruiere L und miss [SL] (auf Millimeter genau, in cm).",
-    "2.5 / sin(25)", geo.ab((0.0, 0.0), L_), 1, 0.3, "cm",
+    "2.5 / sin(40)", geo.ab((0.0, 0.0), L_), 1, 0.3, "cm",
     "Zwei Bedingungen: gleich weit von beiden Wegen – und 2,5 cm von einem Weg entfernt. Wo liegen jeweils alle passenden Punkte?",
     "Gleich weit von beiden Wegen: die Winkelhalbierende. 2,5 cm von einem Weg: die Parallele zu diesem Weg im Abstand 2,5 cm (zwischen den Wegen). Ihr Schnittpunkt ist L. Miss [SL]. "
     "Typische Zeichenfehler: die Parallele nicht senkrecht abgemessen; den ganzen Winkel statt des halben verwendet.",
-    [("2.5 / sin(50)", "mit dem ganzen Winkel statt der Winkelhalbierenden gearbeitet"), ("2.5 / tan(25)", "von S nur bis zum Lotfußpunkt auf dem Weg gemessen")]),
+    [("2.5 / sin(80)", "mit dem ganzen Winkel statt der Winkelhalbierenden gearbeitet"), ("2.5 / tan(40)", "von S nur bis zum Lotfußpunkt auf dem Weg gemessen")]),
     g="transfer", regel=AB, heft=True, tol_grund=TOL_S3)
 neu(T, "winkelhalbierende", "verfahren_waehlen", W(
     "Du sollst mit Zirkel und Lineal die Winkelhalbierende eines Winkels mit Scheitel S konstruieren. Welcher Schritt kommt zuerst?",
@@ -124,7 +124,7 @@ neu(T, "winkelhalbierende", "fehler_detektiv", FD(
     "Ein Kind konstruiert die Winkelhalbierende eines Winkels von 80° mit dem Scheitel S.",
     [("Um S einen Kreisbogen schlagen; er schneidet die Schenkel in P und Q.", True, True),
      ("Um P einen Bogen mit Radius 3 cm und um Q einen Bogen mit Radius 4 cm schlagen.", False, True),
-     ("Die Halbgerade von S durch den Schnittpunkt dieser Bögen ist die Winkelhalbierende.", True, True)],
+     ("Die Halbgerade von S durch den Schnittpunkt dieser Bögen zeichnen.", True, True)],
     "Was muss für die Bögen um P und um Q gleich sein?",
     "Die Bögen um P und Q müssen denselben Radius haben, sonst liegt ihr Schnittpunkt nicht auf der Winkelhalbierenden. Der Fehler steckt in Zeile 2; Zeile 3 ist der richtige Schritt, liefert wegen Zeile 2 aber eine schiefe Halbgerade."), g="fehler", regel=AB)
 neu(T, "winkelhalbierende", "fehler_detektiv", FD(

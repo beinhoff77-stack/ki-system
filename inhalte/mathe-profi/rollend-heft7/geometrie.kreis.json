@@ -45,17 +45,17 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zeichne die Strecke [AB] = 8 cm und den Thaleskreis über [AB]. Der Punkt C liegt auf diesem Kreis, und es ist [AC] = 5 cm. Konstruiere C und miss [BC] (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne die Strecke [AB] = 8 cm und den Thaleskreis über [AB]. Der Punkt C liegt auf diesem Kreis, und es ist [AC] = 5 cm. Konstruiere C und miss [BC] (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
      "wert": 6.2,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.4
     },
     "c": "round(6.244997998398398, 1)",
     "h": "Der Thaleskreis hat seinen Mittelpunkt in der Mitte von [AB].",
-    "w": "Zeichne [AB] = 8 cm, markiere die Mitte M und zeichne den Kreis um M mit Radius 4 cm. Der Bogen um A mit 5 cm schneidet ihn in C. Miss [BC]. Bei C ist ein rechter Winkel. Typische Zeichenfehler: den Thaleskreis um A statt um M gezeichnet; den Radius 8 cm statt 4 cm genommen. Gerechnet: 6,24 cm; als richtig zählt jeder Messwert von 6,0 cm bis 6,4 cm."
+    "w": "Zeichne [AB] = 8 cm, markiere die Mitte M und zeichne den Kreis um M mit Radius 4 cm. Der Bogen um A mit 5 cm schneidet ihn in C. Miss [BC]. Bei C ist ein rechter Winkel. Typische Zeichenfehler: den Thaleskreis um A statt um M gezeichnet; den Radius 8 cm statt 4 cm genommen. Gerechnet: 6,24 cm; als richtig zählt jeder Messwert von 5,8 cm bis 6,6 cm."
    }
   },
   {
@@ -142,17 +142,17 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 9 cm und α = 35°. Miss die Seite a (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 9 cm und α = 35°. Miss die Seite a (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
      "wert": 5.2,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.3
     },
     "c": "round(5.162187927159414, 1)",
     "h": "Wo liegen alle Punkte C, bei denen [AB] unter einem rechten Winkel erscheint?",
-    "w": "Zeichne [AB] = 9 cm und den Thaleskreis über [AB] (Mittelpunkt in der Mitte, Radius 4,5 cm). Trage in A den Winkel 35° an; der freie Schenkel trifft den Thaleskreis in C. Miss [BC] = a. Typische Zeichenfehler: [AC] statt [BC] gemessen; 55° statt 35° angetragen (Winkel verwechselt). Gerechnet: 5,16 cm; als richtig zählt jeder Messwert von 5,0 cm bis 5,4 cm."
+    "w": "Zeichne [AB] = 9 cm und den Thaleskreis über [AB] (Mittelpunkt in der Mitte, Radius 4,5 cm). Trage in A den Winkel 35° an; der freie Schenkel trifft den Thaleskreis in C. Miss [BC] = a. Typische Zeichenfehler: [AC] statt [BC] gemessen; 55° statt 35° angetragen (Winkel verwechselt). Gerechnet: 5,16 cm; als richtig zählt jeder Messwert von 4,9 cm bis 5,5 cm."
    }
   },
   {
@@ -245,7 +245,7 @@
     "g": "pruefung",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 9 cm und a = 5 cm. Miss den Winkel α bei A auf ganze Grad genau.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 9 cm und a = 5 cm. Miss den Winkel α bei A auf ganze Grad genau.",
      "heft": true
     },
     "o": {
@@ -399,17 +399,17 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 2,5 cm und einen Punkt B auf dem Kreis. Konstruiere die Tangente in B. Trage auf der Tangente von B aus 5 cm ab: Das ist P. Miss [MP] (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 2,5 cm und einen Punkt B auf dem Kreis. Konstruiere die Tangente in B. Trage auf der Tangente von B aus 5 cm ab: Das ist P. Miss [MP] (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
      "wert": 5.6,
      "einheit": "cm",
-     "toleranz": 0.2
+     "toleranz": 0.3
     },
     "c": "round(5.5901699437494745, 1)",
     "h": "Die Tangente steht senkrecht auf dem Radius [MB].",
-    "w": "Zeichne den Kreis und den Radius [MB]. Errichte in B mit dem Geodreieck die Senkrechte zu [MB]: Das ist die Tangente. Trage 5 cm ab und miss [MP]. Typische Zeichenfehler: die Tangente schräg statt senkrecht zu [MB]; Radius und Strecke einfach addiert statt gemessen. Gerechnet: 5,59 cm; als richtig zählt jeder Messwert von 5,4 cm bis 5,8 cm."
+    "w": "Zeichne den Kreis und den Radius [MB]. Errichte in B mit dem Geodreieck die Senkrechte zu [MB]: Das ist die Tangente. Trage 5 cm ab und miss [MP]. Typische Zeichenfehler: die Tangente schräg statt senkrecht zu [MB]; Radius und Strecke einfach addiert statt gemessen. Gerechnet: 5,59 cm; als richtig zählt jeder Messwert von 5,3 cm bis 5,9 cm."
    }
   },
   {
@@ -502,17 +502,17 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 3 cm und einen Punkt P, der 7 cm von M entfernt ist. Konstruiere mit dem Thaleskreis über [MP] eine Tangente von P an den Kreis; der Berührpunkt heißt T. Miss [PT] (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 3 cm und einen Punkt P, der 7 cm von M entfernt ist. Konstruiere mit dem Thaleskreis über [MP] eine Tangente von P an den Kreis; der Berührpunkt heißt T. Miss [PT] (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
      "wert": 6.3,
      "einheit": "cm",
-     "toleranz": 0.3
+     "toleranz": 0.4
     },
     "c": "round(6.324555320336759, 1)",
     "h": "Im Berührpunkt T steht der Radius [MT] senkrecht auf der Tangente.",
-    "w": "Zeichne den Kreis und P. Bestimme die Mitte von [MP] und zeichne den Thaleskreis über [MP] (Radius 3,5 cm). Er schneidet den Kreis in T. Miss [PT]. Typische Zeichenfehler: Thaleskreis um P statt um die Mitte von [MP]; den Abstand von P zum Kreis (auf [MP]) statt [PT] gemessen. Gerechnet: 6,32 cm; als richtig zählt jeder Messwert von 6,0 cm bis 6,6 cm."
+    "w": "Zeichne den Kreis und P. Bestimme die Mitte von [MP] und zeichne den Thaleskreis über [MP] (Radius 3,5 cm). Er schneidet den Kreis in T. Miss [PT]. Typische Zeichenfehler: Thaleskreis um P statt um die Mitte von [MP]; den Abstand von P zum Kreis (auf [MP]) statt [PT] gemessen. Gerechnet: 6,32 cm; als richtig zählt jeder Messwert von 5,9 cm bis 6,7 cm."
    }
   },
   {
@@ -591,10 +591,10 @@
      "beschreibung": "die Tangentenstrecke [PT₁] statt [T₁T₂] gemessen"
     },
     {
-     "antwort": 6.0,
+     "antwort": 3.0,
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "den Durchmesser des Kreises statt [T₁T₂] gemessen"
+     "beschreibung": "den Radius des Kreises statt [T₁T₂] gemessen"
     }
    ],
    "aufgabe": {
@@ -605,17 +605,17 @@
     "g": "verknuepfen",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 3 cm und einen Punkt P, der 7 cm von M entfernt ist. Konstruiere beide Tangenten von P an den Kreis. Die Berührpunkte heißen T₁ und T₂. Miss [T₁T₂] (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 3 cm und einen Punkt P, der 7 cm von M entfernt ist. Konstruiere beide Tangenten von P an den Kreis. Die Berührpunkte heißen T₁ und T₂. Miss [T₁T₂] (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
      "wert": 5.4,
      "einheit": "cm",
-     "toleranz": 0.3
+     "toleranz": 0.4
     },
     "c": "round(5.421047417431508, 1)",
     "h": "Beide Berührpunkte liefert derselbe Hilfskreis.",
-    "w": "Thaleskreis über [MP] zeichnen: Er schneidet den Kreis in T₁ und T₂. Zeichne die Tangenten PT₁ und PT₂ und miss den Abstand der Berührpunkte. Typische Zeichenfehler: nur einen Berührpunkt konstruiert; den Durchmesser des Kreises statt [T₁T₂] gemessen. Gerechnet: 5,42 cm; als richtig zählt jeder Messwert von 5,1 cm bis 5,7 cm."
+    "w": "Thaleskreis über [MP] zeichnen: Er schneidet den Kreis in T₁ und T₂. Zeichne die Tangenten PT₁ und PT₂ und miss den Abstand der Berührpunkte. Typische Zeichenfehler: nur einen Berührpunkt konstruiert; den Radius des Kreises statt [T₁T₂] gemessen. Gerechnet: 5,42 cm; als richtig zählt jeder Messwert von 5,0 cm bis 5,8 cm."
    }
   },
   {
@@ -653,7 +653,7 @@
     "g": "fehler",
     "y": "auswahl",
     "f": {
-     "text": "Ein Kind will von einem Punkt P außerhalb eines Kreises um M die Tangenten konstruieren. Zeile 1: Es zeichnet den Kreis um P durch M. Zeile 2: Die Schnittpunkte dieses Kreises mit dem Kreis um M nennt es T₁ und T₂. Zeile 3: Die Geraden PT₁ und PT₂ sind die Tangenten. In welcher Zeile passiert der erste Fehler?"
+     "text": "Ein Kind will von einem Punkt P außerhalb eines Kreises um M die Tangenten konstruieren. Zeile 1: Es zeichnet den Kreis um P durch M. Zeile 2: Die Schnittpunkte dieses Kreises mit dem Kreis um M nennt es T₁ und T₂. Zeile 3: Es zeichnet die Geraden PT₁ und PT₂. In welcher Zeile passiert der erste Fehler?"
     },
     "a": [
      "In Zeile 1",
@@ -743,7 +743,7 @@
     "g": "direkt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 6 cm, b = 7 cm und c = 8 cm und seinen Umkreis. Miss den Radius des Umkreises (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 6 cm, b = 7 cm und c = 8 cm und seinen Umkreis. Miss den Radius des Umkreises (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
@@ -840,7 +840,7 @@
     "g": "mehrschritt",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 5 cm, b = 6 cm und c = 7 cm und seinen Inkreis. Miss den Radius des Inkreises (auf Millimeter genau, in cm).",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 5 cm, b = 6 cm und c = 7 cm und seinen Inkreis. Miss den Radius des Inkreises (auf Millimeter genau, in cm).",
      "heft": true
     },
     "o": {
@@ -943,7 +943,7 @@
     "g": "transfer",
     "y": "zahl",
     "f": {
-     "text": "Nimm dein Heft, Zirkel und Geodreieck. Drei Bäume A, B und C stehen auf einer Wiese. Zeichne im Maßstab 1 : 1 000 (1 cm ≙ 10 m): [AB] = 9 cm, [BC] = 6 cm, und der Winkel bei B ist 60°. Ein Brunnen soll von allen drei Bäumen gleich weit entfernt sein. Konstruiere ihn und gib seine Entfernung von Baum A in ganzen Metern an.",
+     "text": "Nimm Heft, Zirkel und Geodreieck. Drei Bäume A, B und C stehen auf einer Wiese. Zeichne im Maßstab 1 : 1 000 (1 cm ≙ 10 m): [AB] = 9 cm, [BC] = 6 cm, und der Winkel bei B ist 60°. Ein Brunnen soll von allen drei Bäumen gleich weit entfernt sein. Konstruiere ihn und gib seine Entfernung von Baum A in ganzen Metern an.",
      "heft": true
     },
     "o": {

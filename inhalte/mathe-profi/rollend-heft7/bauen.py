@@ -364,6 +364,7 @@ def toleranz_pruefen(kenn, q):
 
 TOL_BEGRUENDET = {}      # Kennung: Begründung (jede Toleranz einzeln); HEFT-K7: aus kern.neu(tol_grund=…) je Heft-Aufgabe
 HEFT = set()             # HEFT-K7: Kennungen der Heft-Aufgaben (Konstruieren und Messen)
+HEFT_TABELLE = []        # HEFT-K7: (Kennung, Etappe, Soll, Einheit, Worst Case, Toleranz, kleinster Abstand eines Fehlbilds) für README
 
 # ═════════ Prüfen ═════════
 reihe = {schl: i for i, schl in enumerate(THEMEN)}
@@ -397,6 +398,15 @@ for a in A:
     if a["heft"]:
         TOL_BEGRUENDET[kenn] = a["tol_grund"]
         HEFT.add(kenn)
+        # HEFT-K7 (Gegenprüfung): Toleranz ≥ Worst Case (1 mm bzw. 1° je Konstruktionsschritt + Ablesen) und mindestens 0,3 cm bzw. 3°;
+        # jedes Fehlbild mindestens 2 × Toleranz vom Sollwert; Einstieg gleichlautend
+        _tol = F(str(q["o"]["toleranz"]))
+        assert _tol >= F(str(round(a["worst"], 6))), (kenn, "Toleranz kleiner als der Worst Case", a["worst"])
+        assert _tol >= (3 if q["o"].get("einheit") == "°" else F(3, 10)), (kenn, "Toleranz unter dem Standard")
+        for _fb in a["fb"]:
+            assert abs(F(str(_fb[0])) - F(str(q["o"]["wert"]))) >= 2 * _tol, (kenn, _fb[0], "Fehlbild näher als 2 × Toleranz")
+        assert q["f"]["text"].startswith(kern.HEFT_START + " "), (kenn, "Einstieg der Heft-Aufgabe")
+        HEFT_TABELLE.append((kenn, a["lk"], q["o"]["wert"], q["o"].get("einheit"), round(a["worst"], 2), q["o"]["toleranz"], min(abs(float(_f[0]) - float(q["o"]["wert"])) for _f in a["fb"])))
     assert q["h"].strip() and len(q["w"]) >= 15, kenn
     text = q["f"]["text"]
     for t in texte_von(q):
@@ -745,4 +755,9 @@ r = subprocess.run([sys.executable, "-I", "-c", VPSKRIPT, os.path.join(WURZEL, "
 print("tools/vorrat_pruefen.py über rollend-heft7:")
 print(r.stdout[-3000:] + r.stderr[-1000:])
 assert re.search(r"Aufgaben geprüft, 0 Meldungen", r.stdout), "tools/vorrat_pruefen.py meldet etwas"
+with open(os.path.join(HIER, "empfindlichkeit.md"), "w", encoding="utf-8") as f_:   # HEFT-K7: erzeugt, nicht von Hand ändern
+    f_.write("# Empfindlichkeit der Heft-Aufgaben (erzeugt von bauen.py aus empf.py)\n\nWorst Case = Summe der größten Änderung je Konstruktionsschritt bei 1 mm bzw. 1° plus Ablesefehler (1 mm bzw. 1°, im Maßstab umgerechnet).\n\n"
+             "| Kennung | Etappe | Soll | Worst Case | Toleranz | kleinster Abstand eines Fehlbilds |\n|---|---|---|---|---|---|\n")
+    for k_, lk_, s_, e_, w_, t_, m_ in HEFT_TABELLE:
+        f_.write(f"| {k_} | {lk_} | {s_} {e_} | {w_} | ±{t_} | {round(m_, 2)} |\n")
 print("OK")

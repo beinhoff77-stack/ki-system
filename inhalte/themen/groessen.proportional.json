@@ -439,7 +439,7 @@
       "text": "Ist der Graph ein Stück waagrecht, ändert sich die Höhe dort nicht: Der Hahn ist zu. Ein steilerer Graph heißt: In derselben Zeit steigt das Wasser um mehr. Bei einem Gefäß und gleichmäßigem Zulauf heißt das: Steigt das Wasser schnell, ist das Gefäß dort schmal; steigt es langsamer, ist es dort breiter."
      }
     ],
-    "fehler": "Die Achsen vertauschen: Für 5 Minuten und 20 cm ist der Punkt (5 | 20), nicht (20 | 5). Die Zeit steht immer auf der x-Achse.",
+    "fehler": "Die Achsen vertauschen: Für 5 Minuten und 20 cm ist der Punkt (5 | 20), nicht (20 | 5). In diesen Graphen steht die Zeit immer auf der x-Achse.",
     "regel": "Ein Paar (Zeit | Höhe) ist ein Punkt: erst nach ⟦rechts⟧, dann nach ⟦oben⟧. Zum Ablesen: vom x-Wert senkrecht zum Graphen, dann waagrecht zur y-Achse."
    },
    {

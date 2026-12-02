@@ -13667,16 +13667,20 @@
    "t": "herleiten",
    "p": "test",
    "s": 2,
-   "y": "zahl",
+   "y": "auswahl",
    "f": {
-    "text": "Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?"
+    "text": "Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Welche Herleitung liefert seine Fläche richtig?"
    },
+   "a": [
+    "Die Diagonale zerlegt es in zwei Dreiecke mit derselben Höhe: 15 · 8 + 9 · 8 = 192 cm².",
+    "Die Höhe zerlegt es in zwei Rechtecke mit derselben Höhe: 15 · 8 + 9 · 8 = 192 cm².",
+    "Man ergänzt es zum Rechteck mit a und h und rechnet: 15 · 8 = 120 cm².",
+    "Die Diagonale zerlegt es in zwei Dreiecke mit derselben Höhe: 15 · 8 : 2 + 9 · 8 : 2 = 96 cm²."
+   ],
    "o": {
-    "wert": 96,
-    "einheit": "cm²"
+    "index": 3
    },
-   "c": "15 * 8 // 2 + 9 * 8 // 2",
-   "w": "Dreieck mit a: 15 · 8 : 2 = 60 cm². Dreieck mit c: 9 · 8 : 2 = 36 cm². Zusammen 96 cm²."
+   "w": "Die Diagonale zerlegt das Trapez in ein Dreieck mit a und eines mit c, beide mit der Höhe h: 60 + 36 = 96 cm². Ohne Halbieren oder mit Rechtecken wird die Fläche zu groß."
   },
   {
    "l": "herleiten",
@@ -13738,13 +13742,13 @@
     }
    },
    "a": [
+    "Die Höhe von der Ecke D auf die Grundseite AB.",
     "Die Diagonale von der Ecke A zur Ecke C.",
     "Die Verlängerung der Seite BC über C hinaus.",
-    "Die Strecke von der Ecke D zur Mitte der Seite BC.",
-    "Die Höhe von der Ecke D auf die Grundseite AB."
+    "Die Strecke von der Ecke D zur Mitte der Seite BC."
    ],
    "o": {
-    "index": 3
+    "index": 0
    },
    "w": "Die Höhe von D schneidet ein Dreieck ab, das auf der anderen Seite wieder passt."
   },

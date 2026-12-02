@@ -266,7 +266,7 @@ def karte_graph():
             {'text': 'Ablesen für 5 Minuten: Gehe bei 5 auf der x-Achse senkrecht nach oben bis zum Graphen und dann waagrecht zur y-Achse. Dort steht ⟦20 cm⟧.'},
             {'text': 'Ist der Graph ein Stück waagrecht, ändert sich die Höhe dort nicht: Der Hahn ist zu. Ein steilerer Graph heißt: In derselben Zeit steigt das Wasser um mehr. Bei einem Gefäß und gleichmäßigem Zulauf heißt das: Steigt das Wasser schnell, ist das Gefäß dort schmal; steigt es langsamer, ist es dort breiter.'},
         ],
-        'fehler': 'Die Achsen vertauschen: Für 5 Minuten und 20 cm ist der Punkt (5 | 20), nicht (20 | 5). Die Zeit steht immer auf der x-Achse.',
+        'fehler': 'Die Achsen vertauschen: Für 5 Minuten und 20 cm ist der Punkt (5 | 20), nicht (20 | 5). In diesen Graphen steht die Zeit immer auf der x-Achse.',
         'regel': 'Ein Paar (Zeit | Höhe) ist ein Punkt: erst nach ⟦rechts⟧, dann nach ⟦oben⟧. Zum Ablesen: vom x-Wert senkrecht zum Graphen, dann waagrecht zur y-Achse.',
     }
     kann = 'Zuordnungen im Koordinatensystem lesen: Punkte ablesen, Werte zu einer Zeit finden, umgekehrt die Zeit zu einem Wert finden, waagrechte und steile Stücke deuten'
@@ -800,9 +800,12 @@ def karte_herleiten():
                                          'Die vier Ecken sind rechtwinklige Dreiecke, deren beide kurzen Seiten je 4 cm lang sind: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².',
                                          'Welche Dreiecke bleiben an den Ecken übrig?', einheit='cm²', fb=[(16, '4 * 4', 'nur ein Viertel-Quadrat gerechnet'), (48, '64 - 16', 'nur ein Dreieck-Paar abgezogen')])))
     # ---- Test, Korrektur, Sicherung
-    aufg.append(('test', 2, None, Z('Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?', 96, '15 * 8 // 2 + 9 * 8 // 2',
-                                    'Dreieck mit a: 15 · 8 : 2 = 60 cm². Dreieck mit c: 9 · 8 : 2 = 36 cm². Zusammen 96 cm².', None, einheit='cm²',
-                                    fb=[(120, '15 * 8', 'nur a · h gerechnet, ohne zu halbieren'), (60, '15 * 8 // 2', 'nur das Dreieck mit a gerechnet')])))
+    aufg.append(('test', 2, None, A('Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Welche Herleitung liefert seine Fläche richtig?',
+                                    'Die Diagonale zerlegt es in zwei Dreiecke mit derselben Höhe: 15 · 8 : 2 + 9 · 8 : 2 = 96 cm².',
+                                    [('Die Diagonale zerlegt es in zwei Dreiecke mit derselben Höhe: 15 · 8 + 9 · 8 = 192 cm².', 'beide Dreiecke ohne Halbieren gerechnet'),
+                                     ('Die Höhe zerlegt es in zwei Rechtecke mit derselben Höhe: 15 · 8 + 9 · 8 = 192 cm².', 'Rechtecke statt Dreiecke angenommen'),
+                                     ('Man ergänzt es zum Rechteck mit a und h und rechnet: 15 · 8 = 120 cm².', 'umschließendes Rechteck als Trapez genommen')],
+                                    'Die Diagonale zerlegt das Trapez in ein Dreieck mit a und eines mit c, beide mit der Höhe h: 60 + 36 = 96 cm². Ohne Halbieren oder mit Rechtecken wird die Fläche zu groß.')))
     aufg.append(('korrektur', 2, None, A('Aus dem Parallelogramm ABCD soll ein Rechteck mit derselben Grundseite AB werden. Welche Hilfslinie brauchst du?', 'Die Höhe von der Ecke D auf die Grundseite AB.',
                                          [('Die Diagonale von der Ecke A zur Ecke C.', 'Zerlegung in zwei Dreiecke statt Rechteck'), ('Die Verlängerung der Seite BC über C hinaus.', 'Seite mit der Höhe verwechselt'),
                                           ('Die Strecke von der Ecke D zur Mitte der Seite BC.', 'Zerlegung in ungleiche Teile')],

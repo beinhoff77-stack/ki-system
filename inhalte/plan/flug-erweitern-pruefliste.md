@@ -30,8 +30,7 @@ Gilt für **jedes** Paket, das einem bestehenden Flug (Einheit) Etappen hinzufü
 - 11 – `ziel_pflegen` nach dem Einspielen
 
 **Fehlt:**
-- 2 und 9 – Je Kind fehlt der Bericht, ob der Flugtest schon bestanden ist und ob ein Nachtragstest entsteht. Ebenso fehlt die Angabe, welche Flüge nach FT-A „Test möglich“ verlieren (`test_bereit` vorher/nachher). Wichtig: LÜCKEN58 fügt in Thema 18 die Kür-Etappe `zahlenfolge` für **alle** ein. Mit FT-A sperrt sie bei jedem Kind, das den Flugtest dort noch nicht hat, den Flugtest, bis sie gelandet ist.
-- 4 – Ob für Kinder mit bestandenem Flugtest eine **ungesehene** Test- oder Korrektur-Aufgabe da ist. Bei neuen Aufgaben ja, aber nicht geprüft.
+- 2, 4 und 9 – Seit dem Stand schreiber-luecken58 berichtet die Probe je Kind (nur `lernender_id`) und Teil: Flugtest bestanden, Test läuft, neue Pflicht-Etappen, ob ein Nachtragstest entsteht, `test_bereit` vorher/nachher und ob eine ungesehene Test- oder Korrektur-Aufgabe der neuen Pflicht-Etappe fehlt. Fehlt `schule.test_bereit`, brechen Probe und Einspielen ab. Offen bleibt die Wirkung der Kür-Etappe `zahlenfolge` (Thema 18) auf Kinder ohne bestandenen Flugtest: Das zeigt erst der Probelauf an der Datenbank.
 - 8 – Eine **ausdrückliche Entscheidung je Flug** ist nicht vorgesehen; „wieder offen“ wird nur pauschal abgelehnt.
 - 12 – Die Stichprobe als Kind steht nicht im Paket. Das ist richtig so (Handarbeit), sollte aber im Auftrag stehen.
 - Reihenfolge: Wird LÜCKEN58 **vor** FT-A eingespielt, zeigt die App 0.99.1 bei Kür-Etappen weiter „Jetzt zum Test“, und der Test zieht die neue Kür-Testaufgabe mit, ohne dass die Etappe geübt ist. Das ist genau der Anlassfall. Vorschlag: FT-A vor LÜCKEN58.

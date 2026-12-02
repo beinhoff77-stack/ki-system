@@ -145,7 +145,7 @@ def stand():
 
 
 ZUSAMMENFASSUNG = """(select coalesce(jsonb_object_agg(z.lernender_id::text, jsonb_build_object('lage', a->>'lage', 'prognose', a->>'prognose_datum',
-                     'offen', a->'offene_etappen', 'grundtempo', a->'grundtempo'->'je_lerntag')), '{}'::jsonb)
+                     'offen', a->'offene_etappen', 'noetig', a->'noetig_je_lerntag', 'grundtempo', a->'grundtempo'->'je_lerntag')), '{}'::jsonb)
              from schule.ziel z cross join lateral (select schule.ziel_abruf(z.lernender_id) a) x where z.status <> 'abgeloest')"""
 
 NACHTRAGEN = r"""
@@ -177,8 +177,10 @@ SELBST = r"""
        and (v_a->>'prognose_datum')::date > r.zieldatum then
       raise exception 'ZD-S3 ABBRUCH – nichts geändert: Ziel %: Prognose am Bestimmungstag nach dem Zieldatum', r.id; end if;
     n_z := n_z + 1;
-    v_kurz := v_kurz || format(' Kind-ID %s: Grundtempo %s je Lerntag, offen %s, Prognose alt %s/%s → neu %s/%s;', r.lernender_id,
-      coalesce(replace(round(r.grund_tempo, 2)::text, '.', ','), '–'), v_a->>'offene_etappen',
+    -- Grundtempo ungerundet (6 Stellen) und wie die App es zeigt (1 Nachkommastelle, wie noetig_je_lerntag); vorher angezeigt: noetig_je_lerntag vor dem Einspielen
+    v_kurz := v_kurz || format(' Kind-ID %s: Grundtempo %s (App %s; vorher nötig %s) = offen %s ÷ Lerntage %s, jetzt offen %s, Prognose alt %s/%s → neu %s/%s;', r.lernender_id,
+      coalesce(replace(round(r.grund_tempo, 6)::text, '.', ','), '–'), coalesce(replace(round(r.grund_tempo, 1)::text, '.', ','), '–'),
+      coalesce(replace(v_vorher->r.lernender_id::text->>'noetig', '.', ','), '–'), r.grund_offen, replace(r.grund_lerntage::text, '.', ','), v_a->>'offene_etappen',
       coalesce(v_vorher->r.lernender_id::text->>'prognose', '–'), coalesce(v_vorher->r.lernender_id::text->>'lage', '–'),
       coalesce(v_a->>'prognose_datum', '–'), v_a->>'lage');
   end loop;
@@ -273,7 +275,7 @@ begin
     if probe:
         s += PROBE_TEST
         s += ("  raise exception 'ZD-S3 PROBELAUF bestanden – Änderung %, % Ziele geprüft;%  ALLES zurückgerollt (nichts eingespielt)', "
-              "case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_z, left(v_kurz, 480);\n")
+              "case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_z, left(v_kurz, 520);\n")
     else:
         s += ("  if n_alt = 0 then raise notice 'ZD-S3 schon eingespielt, nichts geändert (% Ziele geprüft)', n_z;\n"
               "  else raise notice 'ZD-S3 eingespielt – Grundtempo bei % Zielen nachgetragen, % Ziele geprüft;%', n_nach, n_z, v_kurz; end if;\n")

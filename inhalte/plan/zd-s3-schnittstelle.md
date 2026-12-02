@@ -103,7 +103,15 @@ Beispiel (erfunden):
     - Pausen können sich geändert haben.
   - Dann ist es das Tempo „ab Einspieltag“, und die Prognose zeigt am Einspieltag das Zieldatum.
   - Wer den Starttag will, setzt danach `neu_zaehlen` nicht, sondern lässt es so. Eine Rückrechnung wäre nur eine Schätzung (siehe offene Fragen).
-- Die Probe zeigt je Kind: Grundtempo, offene Etappen, Prognose alt → neu.
+- Die Probe zeigt je Kind:
+  - das Grundtempo ungerundet (6 Stellen) und so, wie die App es zeigt (1 Nachkommastelle);
+  - den vorher angezeigten Bedarf `noetig_je_lerntag`;
+  - offene Etappen ÷ Lerntage;
+  - die Prognose alt → neu.
+- Am Starttag ist das Grundtempo genau der bisher angezeigte Bedarf („nötig X je Lerntag“): gleiche Formel, gleicher Stand. Abweichungen gegen die App-Anzeige kommen nur von:
+  - einem anderen Einspieltag (weniger Lerntage bis zum Ziel);
+  - inzwischen gelandeten oder neuen Etappen;
+  - geänderten Pausen.
 
 ## Was die App ändern müsste (nur beschrieben)
 1. **Text:** „zurzeit X je Lerntag“ (aus `tempo.etappen_je_lerntag`) wird zu „Grundtempo X je Lerntag“, weil `tempo` jetzt das Grundtempo ist.

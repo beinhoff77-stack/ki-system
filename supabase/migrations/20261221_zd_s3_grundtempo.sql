@@ -48,7 +48,7 @@ begin
   if cardinality(fehler) > 0 then raise exception 'ZD-S3 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
 
   v_vorher := (select coalesce(jsonb_object_agg(z.lernender_id::text, jsonb_build_object('lage', a->>'lage', 'prognose', a->>'prognose_datum',
-                     'offen', a->'offene_etappen', 'grundtempo', a->'grundtempo'->'je_lerntag')), '{}'::jsonb)
+                     'offen', a->'offene_etappen', 'noetig', a->'noetig_je_lerntag', 'grundtempo', a->'grundtempo'->'je_lerntag')), '{}'::jsonb)
              from schule.ziel z cross join lateral (select schule.ziel_abruf(z.lernender_id) a) x where z.status <> 'abgeloest');
   if n_alt > 0 then
     execute 'alter table schule.ziel add column grund_tempo numeric, add column grund_offen integer, add column grund_lerntage numeric, add column grund_tag date';
@@ -368,7 +368,7 @@ $zdx$;
     end loop;
   end if;
   v_nachher := (select coalesce(jsonb_object_agg(z.lernender_id::text, jsonb_build_object('lage', a->>'lage', 'prognose', a->>'prognose_datum',
-                     'offen', a->'offene_etappen', 'grundtempo', a->'grundtempo'->'je_lerntag')), '{}'::jsonb)
+                     'offen', a->'offene_etappen', 'noetig', a->'noetig_je_lerntag', 'grundtempo', a->'grundtempo'->'je_lerntag')), '{}'::jsonb)
              from schule.ziel z cross join lateral (select schule.ziel_abruf(z.lernender_id) a) x where z.status <> 'abgeloest');
 
   -- ---------- Selbstprüfung (beide Pakete): jedes aktuelle Ziel hat ein Grundtempo-Feld, ist gepflegt und folgt der neuen Regel ----------
@@ -385,8 +385,10 @@ $zdx$;
        and (v_a->>'prognose_datum')::date > r.zieldatum then
       raise exception 'ZD-S3 ABBRUCH – nichts geändert: Ziel %: Prognose am Bestimmungstag nach dem Zieldatum', r.id; end if;
     n_z := n_z + 1;
-    v_kurz := v_kurz || format(' Kind-ID %s: Grundtempo %s je Lerntag, offen %s, Prognose alt %s/%s → neu %s/%s;', r.lernender_id,
-      coalesce(replace(round(r.grund_tempo, 2)::text, '.', ','), '–'), v_a->>'offene_etappen',
+    -- Grundtempo ungerundet (6 Stellen) und wie die App es zeigt (1 Nachkommastelle, wie noetig_je_lerntag); vorher angezeigt: noetig_je_lerntag vor dem Einspielen
+    v_kurz := v_kurz || format(' Kind-ID %s: Grundtempo %s (App %s; vorher nötig %s) = offen %s ÷ Lerntage %s, jetzt offen %s, Prognose alt %s/%s → neu %s/%s;', r.lernender_id,
+      coalesce(replace(round(r.grund_tempo, 6)::text, '.', ','), '–'), coalesce(replace(round(r.grund_tempo, 1)::text, '.', ','), '–'),
+      coalesce(replace(v_vorher->r.lernender_id::text->>'noetig', '.', ','), '–'), r.grund_offen, replace(r.grund_lerntage::text, '.', ','), v_a->>'offene_etappen',
       coalesce(v_vorher->r.lernender_id::text->>'prognose', '–'), coalesce(v_vorher->r.lernender_id::text->>'lage', '–'),
       coalesce(v_a->>'prognose_datum', '–'), v_a->>'lage');
   end loop;

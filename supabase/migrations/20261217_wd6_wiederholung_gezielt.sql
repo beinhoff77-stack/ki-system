@@ -20,7 +20,7 @@
 --   schule.mischkarten(bigint, bigint, integer)  b5674cbb53d0636617275c3b833596d9 -> 15854001fb57605fa0355f3cc7df1283
 --   schule.karte_wdh_ereignis()  d196779c69bfb9bfd719438be574f80e -> 80e2d20d3df01cae6795a2be342f19ad
 --   neu schule.misch_takt(bigint)  16cf788f92bb3e894e9d50478abc2bc0
---   neu schule.versuch_test_wdh()  60f71e13c34789c5bad24430e29a9838
+--   neu schule.versuch_test_wdh()  42df89e4e6fb49a1a9e2b1c02318eb13
 -- Unverändert (Bezug): karte_buchen, misch_buchen, versuch_karte, wdh_runde_holen, wdh_runde_groesse, misch_gueltig, wdh_aufgabe_waehlen.
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s.
 do $wd6$
@@ -29,10 +29,10 @@ declare
   m_alt_1 constant text := 'b5674cbb53d0636617275c3b833596d9'; m_neu_1 constant text := '15854001fb57605fa0355f3cc7df1283';
   m_alt_2 constant text := 'd196779c69bfb9bfd719438be574f80e'; m_neu_2 constant text := '80e2d20d3df01cae6795a2be342f19ad';
   m_fn_0 constant text := '16cf788f92bb3e894e9d50478abc2bc0';
-  m_fn_1 constant text := '60f71e13c34789c5bad24430e29a9838';
-  fehler text[] := '{}'; z_f text[] := '{}'; z_tr text; z_sp text; n_vor int := 0; d text; r record; v_k schule.karte_stand; n_neu int; n_alt int; n_l int := 0; n_bad int; n_regel int := 0;
+  m_fn_1 constant text := '42df89e4e6fb49a1a9e2b1c02318eb13';
+  fehler text[] := '{}'; z_f text[] := '{}'; z_tr text; z_sp text; z_tab text; n_vor int := 0; d text; r record; v_k schule.karte_stand; n_neu int; n_alt int; n_l int := 0; n_bad int; n_regel int := 0;
   e_vor jsonb := '{}'; v_t jsonb; v_m jsonb; v_kurz text := ''; v_vorher jsonb; v_nachher jsonb;
-  v_l bigint; v_a bigint; v_at bigint; v_e bigint; v_lz text; v_fall text; v_ts bigint; v_ctx text; n_st int; v_i int; v_t0 timestamptz;
+  v_l bigint; v_a bigint; v_at bigint; v_at2 bigint; v_vid bigint; v_st int; n_mk int := 0; n_mkf int := 0; v_e bigint; v_lz text; v_fall text; v_ts bigint; v_ctx text; n_st int; v_i int; v_t0 timestamptz;
   v_soll text; v_ist text; n_fall int := 0;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
@@ -74,10 +74,15 @@ begin
                   and ((c.column_name = 'wdh_erlass' and c.data_type = 'jsonb') or (c.column_name = 'wdh_sprung' and c.data_type = 'smallint' and c.is_nullable = 'NO')))
             when 0 then 'alt' when 2 then 'neu' else 'sonst' end;
   if z_sp = 'sonst' then fehler := fehler || text 'Spalten wdh_erlass/wdh_sprung nur teilweise oder anders vorhanden'; end if;
+  z_tab := case when to_regclass('schule.wdh_test_sprung') is null then 'alt'
+                when (select string_agg(c.column_name || ':' || c.data_type, ',' order by c.ordinal_position) from information_schema.columns c
+                       where c.table_schema = 'schule' and c.table_name = 'wdh_test_sprung')
+                     = 'testsitzung_id:bigint,einheit_id:bigint,lernziel:text,versuch_id:bigint,am:timestamp with time zone' then 'neu' else 'sonst' end;
+  if z_tab = 'sonst' then fehler := fehler || text 'Tabelle schule.wdh_test_sprung vorhanden, aber anders gebaut'; end if;
   if cardinality(fehler) = 0 then
-    n_neu := (select count(*) from unnest(z_f || z_tr || z_sp) x where x = 'neu');
-    n_alt := (select count(*) from unnest(z_f || z_tr || z_sp) x where x = 'alt');
-    if n_neu > 0 and n_alt > 0 then fehler := fehler || format('Zwischenzustand: Funktionen %s, Trigger %s, Spalten %s', array_to_string(z_f, ','), z_tr, z_sp); end if;
+    n_neu := (select count(*) from unnest(z_f || z_tr || z_sp || z_tab) x where x = 'neu');
+    n_alt := (select count(*) from unnest(z_f || z_tr || z_sp || z_tab) x where x = 'alt');
+    if n_neu > 0 and n_alt > 0 then fehler := fehler || format('Zwischenzustand: Funktionen %s, Trigger %s, Spalten %s, Tabelle %s', array_to_string(z_f, ','), z_tr, z_sp, z_tab); end if;
   end if;
   -- neue Regeln: fehlen -> anlegen; vorhanden -> gültig?
   for r in select g.k, g.lo, g.hi, x.wert from (values
@@ -130,6 +135,14 @@ begin
     update schule.karte_stand set wdh_erlass = null
      where sitzt and sitzt_am is not null and wdh_stufe = 0 and wdh_fehler = 0 and wdh_ab is not distinct from sitzt_am;
     get diagnostics n_vor = row_count;
+    -- Vermerk „Test-Sprung gebucht“ je Testsitzung und Etappe (Gegenprüfung 1351: dauerhaft eindeutig, unabhängig von späteren Antwortänderungen)
+    execute $wdx$create table schule.wdh_test_sprung (testsitzung_id bigint not null references schule.testsitzung(id), einheit_id bigint not null,
+      lernziel text not null, versuch_id bigint, am timestamptz not null default now(), primary key (testsitzung_id, einheit_id, lernziel))$wdx$;
+    execute $wdx$comment on table schule.wdh_test_sprung is 'WD-6: je Testsitzung und Etappe höchstens eine Wiederholungs-Buchung durch eine Testaufgabe (erste richtige Erstantwort; bleibt, auch wenn die Antwort später geändert wird)'$wdx$;
+    execute 'alter table schule.wdh_test_sprung enable row level security';
+    execute 'revoke all on table schule.wdh_test_sprung from public';
+    if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on table schule.wdh_test_sprung from anon'; end if;
+    if exists (select 1 from pg_roles where rolname = 'authenticated') then execute 'revoke all on table schule.wdh_test_sprung from authenticated'; end if;
     execute $wdx$create or replace function schule.misch_takt(p_l bigint)
  returns jsonb language sql stable set search_path to ''
 as $function$
@@ -168,10 +181,12 @@ begin
   if v_art is null or not coalesce((select r.wert from schule.regel r where r.schluessel = 'wdh_test_arten') ? v_art, false) then return new; end if;
   select * into a from schule.aufgabe x where x.id = new.aufgabe_id;
   if a.id is null or a.pool not in ('test', 'korrektur', 'sicherung') or not schule.aufgabe_zaehlt(a) then return new; end if;   -- Heft (zaehlt = nein) nie
-  -- je Etappe und Testsitzung höchstens ein Sprung (schon eine richtige eigene Antwort dieser Sitzung auf dieselbe Etappe)
-  if exists (select 1 from schule.versuch v join schule.aufgabe x on x.id = v.aufgabe_id
-              where v.testsitzung_id = new.testsitzung_id and v.id <> new.id and v.richtig and coalesce(v.hilfe, 0) = 0 and coalesce(v.anlauf, 1) = 1
-                and x.einheit_id = a.einheit_id and x.variante_gruppe = a.variante_gruppe) then return new; end if;
+  -- je Etappe und Testsitzung höchstens EINE Buchung – dauerhaft (Gegenprüfung 1351): Vermerk in schule.wdh_test_sprung, unabhängig davon, ob die Antwort
+  -- später geändert wird. Es zählt die ERSTE Antwort einer Testkarte: der Trigger läuft nur beim Anlegen der Zeile (after insert), nicht wenn
+  -- test_antwort_intern eine vorhandene Zeile mit einer geänderten Antwort überschreibt.
+  insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, versuch_id) values (new.testsitzung_id, a.einheit_id, a.variante_gruppe, new.id)
+  on conflict do nothing;
+  if not found then return new; end if;
   -- Buchung wie misch_buchen (WD-3) bei „richtig, selbst“, ohne Mischkarten-Beleg; zusätzlich für nicht fällige Etappen (dann ohne Sterne: der Trigger
   -- karte_wdh_ereignis wertet nur fällige als Wiederholung)
   perform set_config('schule.wdh_weg', 'test', true);   -- für den Erlass-Vermerk (Weg der ersten Wiederholung)
@@ -191,7 +206,7 @@ $wdx$;
     execute $wdx$revoke all on function schule.versuch_test_wdh() from public$wdx$;
     if exists (select 1 from pg_roles where rolname = 'anon') then execute $wdx$revoke all on function schule.versuch_test_wdh() from anon$wdx$; end if;
     if exists (select 1 from pg_roles where rolname = 'authenticated') then execute $wdx$revoke all on function schule.versuch_test_wdh() from authenticated$wdx$; end if;
-    execute $wdx$comment on function schule.versuch_test_wdh() is 'WD-6: richtige Testaufgabe (1. Versuch, ohne Tipp, Testart in wdh_test_arten) bringt die gelandete Etappe eine Wiederholungsstufe nach vorn (fällig = bestandene Wiederholung mit Sterne/Ablegen; nicht fällig = nur Sprung bis wdh_spruenge_max je Landung; letzte Stufe nicht fällig = nichts; je Etappe und Testsitzung einmal)'$wdx$;
+    execute $wdx$comment on function schule.versuch_test_wdh() is 'WD-6: richtige Testaufgabe (1. Versuch, ohne Tipp, Testart in wdh_test_arten) bringt die gelandete Etappe eine Wiederholungsstufe nach vorn (fällig = bestandene Wiederholung mit Sterne/Ablegen; nicht fällig = nur Sprung bis wdh_spruenge_max je Landung; letzte Stufe nicht fällig = nichts; je Etappe und Testsitzung einmal, Vermerk wdh_test_sprung; es zählt die erste Antwort einer Testkarte)'$wdx$;
     execute $wdx$create or replace function schule.mischkarten_waehlen(p_lernender bigint, p_einheit bigint, p_anzahl integer default 8)
  returns jsonb language sql volatile set search_path to ''
 as $function$

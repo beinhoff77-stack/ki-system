@@ -41,7 +41,7 @@ def teil1():
     assert p.returncode == 0, p.stderr
     probe = (AUS / 'fta_probe.sql').read_text(encoding='utf-8')
     einsp = (AUS / 'fta_einspielen.sql').read_text(encoding='utf-8')
-    assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'PROBELAUF bestanden' in probe and 'PROBELAUF' not in einsp
+    assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'FT-A PROBELAUF %s' in probe and "'NICHT vollständig" in probe and 'PROBELAUF' not in einsp
     for t in (einsp, probe):
         code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
         assert not re.search(r'(?i)\b(drop|delete|truncate)\b', code)
@@ -122,9 +122,19 @@ def teil2(probe, einsp):
         pg.sql("select schule.lernziele_anlegen(1, 10); select schule.lernziele_anlegen(1, 30);")
         lande(pg, 1, 10, 'A'); lande(pg, 1, 10, 'B')
         pg.sql("update schule.lernziel_stand set status = 'nachgewiesen' where lernender_id = 1 and einheit_id = 10 and lernziel = 'N';")   # N: nur im Test (nie gelandet)
+        # Weg (b) der Probe: keine live vorhandene Etappe ohne Übung -> Kopie der Einheit als Entwurf (N bekommt hier kurz eine Übung)
+        pg.sql("insert into schule.aufgabe (id, einheit_id, pool, variante_gruppe, stufe, reihenfolge) values (131, 10, 'uebung', 'N', 2, 1);")
+        out = fehlerzeile(pg.paket(probe, 'ERROR:'))
+        assert 'FT-A PROBELAUF bestanden – 10 Fälle ok (Etappe ohne Übung: Kopie);' in out, out
+        pg.sql("update schule.aufgabe set freigegeben = false where id = 131;")
+        # kein Testkind: Kernfälle ungeprüft -> NICHT vollständig
+        pg.sql("update schule.lernender set ist_test = false where id = 3;")
+        out = fehlerzeile(pg.paket(probe, 'ERROR:'))
+        assert 'FT-A PROBELAUF NICHT vollständig (Kernfälle ungeprüft: alle Testkind-Fälle)' in out, out
+        pg.sql("update schule.lernender set ist_test = true where id = 3;")
         z0 = zustand(pg)
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'FT-A PROBELAUF bestanden – 10 Fälle ok;' in out and 'Test möglich, nach FT-A gesperrt' in out and '"1": [{"e": 10, "offen": ["K"]}]' in out, out
+        assert 'FT-A PROBELAUF bestanden – 10 Fälle ok (Etappe ohne Übung: live);' in out and 'Test möglich, nach FT-A gesperrt' in out and '"1": [{"e": 10, "offen": ["K"]}]' in out, out
         meldung = out[out.index('FT-A PROBELAUF'):]
         assert len(meldung) <= 600, len(meldung)
         assert zustand(pg) == z0

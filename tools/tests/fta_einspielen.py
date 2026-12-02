@@ -2,7 +2,7 @@
 
 Erzeugt die Migration supabase/migrations/20261218_fta_flugtest_alle_etappen.sql und die Pakete
   tools/tests/aus/fta_probe.sql       Probelauf: ändert, prüft Fälle am Testkind (jeder Fall in eigener Untertransaktion) und endet IMMER mit
-                                      „FT-A PROBELAUF bestanden – …“ (unter 600 Zeichen) – ALLES zurückgerollt
+                                      „FT-A PROBELAUF bestanden – …“ bzw. „… NICHT vollständig (…)“, wenn ein Kernfall ungeprüft blieb (unter 600 Zeichen) – ALLES zurückgerollt
   tools/tests/aus/fta_einspielen.sql  dieselbe Änderung, bleibt bei Erfolg eingespielt
   tools/tests/aus/fta_md5_lesen.sql   reine SELECT-Abfrage: md5 der berührten Funktionen live
 Migration = Einspiel-Datei. Jedes Paket ist EINE do-Anweisung (= eine Transaktion), lock_timeout 3 s, kein DROP/DELETE.
@@ -171,12 +171,36 @@ PROBE_FAELLE = r"""
      and not exists (select 1 from schule.testsitzung s where s.lernender_id = v_l and s.einheit_id = x.id) and not coalesce(schule.flug_ohne_test(v_l, x.id), false)
    order by x.id limit 1;
   if v_e is null then
-    v_kurz := ', Fälle am Testkind nicht geprüft (kein Testkind/keine passende Einheit)';
+    v_kurz := ', Fälle am Testkind nicht geprüft (kein Testkind/keine passende Einheit)'; v_kern := v_kern || 'alle Testkind-Fälle'::text;
   else
     foreach v_fall in array array['alle_sitzen', 'kuer_offen', 'pflicht_offen', 'wieder_offen', 'geteilt', 'nachtrag_ungeuebt', 'nachtrag_gelandet', 'laufend', 'nachtrag_ohne_uebung'] loop
       begin
-        v_x := case when v_fall = 'geteilt' then v_e2 else v_e end;
+        v_x := case when v_fall = 'geteilt' then v_e2 else v_e end; v_lzn := null;
         if v_x is null then raise exception 'FTA_NICHT|kein geteilter Flug'; end if;
+        if v_fall = 'nachtrag_ohne_uebung' then   -- Gegenprüfung 1351: neue Pflicht-Etappe OHNE zählende Übung, aber mit verfügbarer Test-/Korrekturkarte
+          -- (a) live vorhanden (nur lesen an den Aufgaben): Etappe ohne zählende freigegebene Übung, mit ungesehener freigegebener Test-/Korrekturkarte
+          select x.id, o->>'lernziel' into v_x, v_lzn from schule.einheit x, jsonb_array_elements(coalesce(x.inhalt->'etappen', '[]'::jsonb)) o
+           where x.status in ('geprueft', 'freigegeben') and not exists (select 1 from schule.testsitzung t where t.lernender_id = v_l and t.einheit_id = x.id)
+             and not coalesce(schule.flug_ohne_test(v_l, x.id), false)
+             and not exists (select 1 from schule.aufgabe a where a.einheit_id = x.id and a.variante_gruppe = o->>'lernziel' and a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a))
+             and exists (select 1 from schule.aufgabe a where a.einheit_id = x.id and a.variante_gruppe = o->>'lernziel' and a.pool in ('test', 'korrektur') and a.freigegeben
+                           and not exists (select 1 from schule.versuch v where v.lernender_id = v_l and v.aufgabe_id = a.id))
+           order by x.id limit 1;
+          v_weg := 'live';
+          if v_x is null then
+            -- (b) sonst eine KOPIE der Einheit als Entwurf (nicht freigegeben: der Schutz freigegebener Aufgaben greift nicht) mit nur den Test- und
+            --     Korrekturkarten der letzten Etappe – nur in dieser Untertransaktion
+            v_x := (select max(x.id) + 1000 from schule.einheit x);
+            select o->>'lernziel' into v_lzn from schule.einheit x, jsonb_array_elements(x.inhalt->'etappen') with ordinality q(o, nr) where x.id = v_e order by q.nr desc limit 1;
+            insert into schule.einheit overriding system value
+            select (jsonb_populate_record(null::schule.einheit, to_jsonb(x) || jsonb_build_object('id', v_x, 'status', 'entwurf'))).* from schule.einheit x where x.id = v_e;
+            insert into schule.aufgabe overriding system value
+            select (jsonb_populate_record(null::schule.aufgabe, to_jsonb(a) || jsonb_build_object('id', (select max(y.id) from schule.aufgabe y) + row_number() over (order by a.id),
+                                                                                                    'einheit_id', v_x))).*
+              from schule.aufgabe a where a.einheit_id = v_e and a.variante_gruppe = v_lzn and a.pool in ('test', 'korrektur') and a.freigegeben;
+            v_weg := 'Kopie';
+          end if;
+        end if;
         perform schule.lernziele_anlegen(v_l, v_x);
         -- alle Etappen gelandet (eigene Landung vor 3 Tagen)
         insert into schule.karte_stand (lernender_id, einheit_id, lernziel)
@@ -184,6 +208,7 @@ PROBE_FAELLE = r"""
         update schule.karte_stand set sitzt = true, sitzt_am = now() - interval '3 days', gesetzt_am = null, geoeffnet_am = null
          where lernender_id = v_l and einheit_id = v_x;
         select o->>'lernziel' into v_lz from schule.einheit x, jsonb_array_elements(x.inhalt->'etappen') with ordinality q(o, nr) where x.id = v_x order by q.nr desc limit 1;
+        if v_lzn is not null then v_lz := v_lzn; end if;
         update schule.lernziel_stand set pflicht = (v_fall <> 'kuer_offen') where lernender_id = v_l and einheit_id = v_x and lernziel = v_lz;
         if not found then insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, status, pflicht) values (v_l, v_x, v_lz, 'offen', v_fall <> 'kuer_offen'); end if;
         if v_fall = 'kuer_offen' then
@@ -204,9 +229,6 @@ PROBE_FAELLE = r"""
           update schule.karte_stand set sitzt = (v_fall = 'nachtrag_gelandet'), sitzt_am = case when v_fall = 'nachtrag_gelandet' then now() end
            where lernender_id = v_l and einheit_id = v_x and lernziel = v_lz;
         end if;
-        if v_fall = 'nachtrag_ohne_uebung' then   -- Gegenprüfung 1351: die neue Pflicht-Etappe hat keine zählende Übung (nur in dieser Untertransaktion)
-          update schule.aufgabe set freigegeben = false where einheit_id = v_x and variante_gruppe = v_lz and pool = 'uebung';
-        end if;
         v_b := schule.test_starten_intern(v_l, jsonb_build_object('einheit_id', v_x, 'art', 'bereit'));
         v_r := schule.test_starten_intern(v_l, jsonb_build_object('einheit_id', v_x, 'art', 'blocktest'));
         -- in JEDEM Fall: Auskunft und Start entscheiden gleich (Sperre genau dann, wenn die Auskunft offene Etappen nennt und keine Sitzung läuft)
@@ -226,12 +248,13 @@ PROBE_FAELLE = r"""
           when 'laufend' then (v_b->>'laeuft')::boolean and (v_r->>'ok')::boolean and (v_r->>'sitzung_id')::bigint = v_ts
           when 'nachtrag_ohne_uebung' then (v_b->>'test_bereit')::boolean and v_b->>'test_art' = 'nachtrag' and v_b->'ohne_uebung' ? v_lz
                                            and ((v_r->>'ok')::boolean or v_r->>'grund' = 'vorrat_erschoepft') end;
-        if v_ok then raise exception 'FTA_OK'; end if;
+        if v_ok then raise exception 'FTA_OK|%', coalesce(v_weg, ''); end if;
         raise exception 'FTA_FALSCH|%|bereit %|start %', v_fall, v_b, v_r;
       exception when others then
-        if sqlerrm = 'FTA_OK' then n_ok := n_ok + 1;
+        if sqlerrm like 'FTA_OK|%' then n_ok := n_ok + 1;
+          if v_fall = 'nachtrag_ohne_uebung' then v_kurz := v_kurz || format(' (Etappe ohne Übung: %s)', split_part(sqlerrm, '|', 2)); end if;
         elsif sqlerrm like 'FTA_FALSCH|%' then v_falsch := v_falsch || left(sqlerrm, 400);
-        else v_nicht := v_nicht || (v_fall || ': ' || left(replace(sqlerrm, 'FTA_NICHT|', ''), 60)); end if;
+        else v_nicht := v_nicht || (v_fall || ': ' || left(replace(sqlerrm, 'FTA_NICHT|', ''), 60)); v_kern := v_kern || v_fall; end if;
       end;
     end loop;
   end if;
@@ -307,9 +330,13 @@ $ftx$;
   v_gesperrt := {GESPERRT};
 """
     if probe:
+        s += "  declare v_kern text[] := '{}'; v_lzn text; v_weg text; begin   -- nur Probelauf\n"
         s += PROBE_FAELLE
-        s += ("  raise exception '%', left(format('FT-A PROBELAUF bestanden – %s Fälle ok%s%s; %s Paare geprüft; heute Test möglich, nach FT-A gesperrt (Kind: Einheit/offene Etappen): %s – ALLES zurückgerollt',\n"
-              "    n_ok, v_kurz, case when cardinality(v_nicht) > 0 then ', nicht geprüft: ' || array_to_string(v_nicht, ', ') else '' end, n_p, v_gesperrt::text), 590);\n")
+        s += ("  -- ein Kernfall ungeprüft = NICHT vollständig (Gegenprüfung 1351)\n"
+              "  raise exception '%', left(format('FT-A PROBELAUF %s – %s Fälle ok%s%s; %s Paare geprüft; heute Test möglich, nach FT-A gesperrt (Kind: Einheit/offene Etappen): %s – ALLES zurückgerollt',\n"
+              "    case when cardinality(v_kern) > 0 then 'NICHT vollständig (Kernfälle ungeprüft: ' || array_to_string(v_kern, ', ') || ')' else 'bestanden' end,\n"
+              "    n_ok, v_kurz, case when cardinality(v_nicht) > 0 then ', nicht geprüft: ' || array_to_string(v_nicht, ', ') else '' end, n_p, v_gesperrt::text), 590);\n"
+              "  end;\n")
     else:
         s += ("  raise notice 'FT-A % % Paare geprüft; heute Test möglich, nach FT-A gesperrt: %', v_ein, n_p, left(v_gesperrt::text, 1500);\n")
     s += 'end $fta$;\n'

@@ -476,7 +476,7 @@ test('App-20: daten/regelbezug.json passt zum Bau; jede Kennung führt auf ein B
     if (!z.regel) { ohne++; assert.equal(B.karten[t.thema_id]?.[lz], undefined, `${t.thema_id}/${lz}: keine Regel, kein Verweis`); }
     else { mit++; assert.equal(B.karten[t.thema_id][lz], z.regel); assert.ok(B.etappen[z.regel].some((x) => x[0] === t.thema_id && x[2] === lz)); }
   }
-  assert.equal(ohne, 18); assert.equal(mit, bezug.zahlen.mit);
+  assert.equal(ohne, 23); // 0.99.3: +5 Etappen aus LUECKEN58 (247f1bff) ohne Regel-Zuordnung (vorher 18) assert.equal(mit, bezug.zahlen.mit);
   const R = new Function(fs.readFileSync(path.join(root, 'lernen-regeln.js'), 'utf8') + '\nreturn { ruRegelDerEtappe };')();
   const [t0, lz0] = [Object.keys(B.karten)[0], Object.keys(B.karten[Object.keys(B.karten)[0]])[0]];
   assert.equal(R.ruRegelDerEtappe(B, [99999, Number(t0)], lz0).kennung, B.karten[t0][lz0], 'Teil-Thema ohne eigenen Eintrag → Grundthema');

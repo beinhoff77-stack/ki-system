@@ -37,3 +37,21 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 - Versionen 0.99.2 überall, Cache v196; der SW-Test aus 1337 liest Cache-Namen und Version jetzt aus sw.js/app.js.
 - **Projektplan (Eltern):** Startseite „Was ist los?“ › Karte „Verwalten“ › letzte Zeile „↗ Projektplan“ (externer Link, `LERN_PROJEKTPLAN_URL` oben in lernen.js, neues Fenster, `rel=noopener`) mit Zusatztext „Öffnet den Plan in Claude (nur mit deiner Claude-Anmeldung sichtbar)“. Nur bei Rolle `eltern` (`lernRolle()`), nicht für Lehrer, nie für ein Kind.
 - **Fehlermeldung Live 0.99.1 (dunkle Ansicht):** Der Link „Dazu im Regel-Universum: <Regel> ›“ (App-20) ist ein `<button>` und erbte die helle Knopffläche (`button { background: var(--surface) }`) bei heller Schrift der dunklen Gestaltung (Kontrast 1,09:1). Jetzt ohne Fläche und Rahmen, Schrift in `--lr-text` (lernen-regeln.css); Test misst den Kontrast (≥ 4,5:1) hell/dunkel 360/820/1280 im Erklären-Reiter, bei „Erklärung ansehen“ und am „‹ Zurück“ im Blatt.
+
+## Release 0.99.3 (Cache v197, nicht live) – Rücknahme = 0.99.2 (Cache v196)
+- **FT-A** (`inhalte/plan/fta-schnittstelle.md`): Beim Öffnen eines Flugs fragt die App `schule_test_starten {art: 'bereit'}` (nur lesend, direkt übers Netz, nicht über den Schreib-Zwischenspeicher) und legt die Antwort in `daten.testBereit` ab. Getrennt angezeigt: laufende Sitzung („Weitermachen“), offene Etappen („Erst Etappe „…“ landen, dann geht der Flugtest auf.“ bzw. „… nachbessern …“, beim Nachtrag „… dann kommt der Test zu den neuen Etappen.“; Liste der offenen Etappen, antippbar zur Etappe), sonst Startknopf (Flugtest bzw. Test zu den neuen Etappen). `lernTestFaellig`, `lernTestTeil`, `lernTestStart`, der Weiter-Knopf nach einer gelandeten Etappe und der Hinweis „Alle Etappen sitzen“ folgen der Auskunft. Antwortet der Start mit `etappen_offen`, zeigt die App dieselbe Liste (nie mehr „Gerade gibt es nichts zu testen.“); `vorrat_erschoepft` wie bisher. Alter Server („Unbekannte Testart“ oder Antwort ohne `test_bereit`): `testBereit = null`, bisherige Anzeige.
+- **DAUER-S** (`inhalte/plan/dauer-schnittstelle.md`): Uhr je Bordkarte (`lernUhr`), `dauer_ms` bei allen fünf Antwortwegen (Übung/Mischkarte/Nachbessern, Check-in/Wiederholung, Knobel, Expedition, Test), `dauer_unterbrochen: true` nur wenn die Seite im Hintergrund war (`visibilitychange`, `pagehide`); diese Zeit zählt nicht. Zweiter Anlauf (Übung, Expedition): neue Uhr. Test: Zeit seit der letzten Anzeige der Karte. Erklärung, Tipp und Regel-Blatt sind keine Unterbrechung (sie zählen zur Dauer). Keine Anzeige, nichts im Gerät.
+- **Kontrast (Befunde 0.99.2, dunkle Ansicht):** „✎ Ändern lassen“ (Erklären/Üben) und die Reisepass-Zusammenfassung samt „⛯ Expeditionen …“ erbten die Akzentfarbe der Erwachsenen-Ansicht (2:1) – jetzt Textfarbe der Gestaltung; Test ≥ 4,5:1.
+- `daten/regelbezug.json` neu gebaut (LUECKEN58: 5 neue Etappen, Regel „offen“ → 23 statt 18 Etappen ohne Regel; Test angepasst).
+- Versionen 0.99.3 überall, Cache v197.
+
+| Datei | md5 |
+|---|---|
+| lernen.js | 7fdaac4613b34b070811f6078857ce17 |
+| style.css | 2cc41b78d4f555fbc9236982a6917a54 |
+| sw.js | 956d5ccec93c04a73e8db3f0eed294a3 |
+| index.html | 82381be9cc899fdd8f9862c23f67fab9 |
+| lernen/index.html | 4c89496612d3ed109f3662efbf8b00e3 |
+| lernen/schule.js | ed2406c5e09ec5c2b2faa97ceb615605 |
+| app.js | feee08d81e892a4f7f57eb810c5b4422 |
+| daten/regelbezug.json | 80b488aec6949de6ee4f81167dfe7c91 |

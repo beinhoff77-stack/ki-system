@@ -9,6 +9,16 @@ Stand 03.12.2026, Fassung 3 (nach Gegenprüfung 1361) · Zweig `helfer-zd-s3` (a
 select id, lernender_id, md5(bedingungen::text) from schule.ziel where id in (1, 2) order by id;
 ```
 Solange der Platzhalter `BITTE_EINTRAGEN` steht, brechen Paket und Probe sofort mit klarer Meldung ab.
+**Eingetragen (Werkstatt, 03.12., live gelesen):**
+- Ziel 1 / Kind 1: `3c39dc9161dc5029369b8719b670236e`
+- Ziel 2 / Kind 2: `a7974eec0bade6b60d996927148fd1e5`
+
+Der Test erzeugt sich seine Varianten selbst über `--variante MD5_1 MD5_2 VERZEICHNIS`. Sie gehen nur in ein temporäres Verzeichnis:
+- Platzhalter;
+- Fingerabdrücke der Nachbau-Ziele;
+- Fingerabdruck passt nicht.
+
+Zusätzlich prüft er, dass die ausgelieferten Dateien genau diese zwei Werte und keinen Platzhalter enthalten.
 
 **Änderungen gegenüber Fassung 2:**
 - Die Ablaufregel gilt unabhängig vom Grundtempo, auch ohne Ankunftsdatum.

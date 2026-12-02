@@ -29,8 +29,8 @@ MIGRATION = MIG / '20261221_zd_s3_grundtempo.sql'
 # >>> Von der Werkstatt einzutragen (Gegenprüfung 1361): md5 über bedingungen::text der zwei belegten Ziele, gelesen mit
 #     select id, lernender_id, md5(bedingungen::text) from schule.ziel where id in (1, 2) order by id;
 #     Solange hier der Platzhalter steht, brechen Paket und Probe sofort mit klarer Meldung ab. Danach Pakete neu erzeugen (python3 -I tools/tests/zd_s3_einspielen.py).
-BEDINGUNGEN_MD5_ZIEL_1 = 'BITTE_EINTRAGEN'   # Ziel-ID 1 / Kind-ID 1
-BEDINGUNGEN_MD5_ZIEL_2 = 'BITTE_EINTRAGEN'   # Ziel-ID 2 / Kind-ID 2
+BEDINGUNGEN_MD5_ZIEL_1 = '3c39dc9161dc5029369b8719b670236e'   # Ziel-ID 1 / Kind-ID 1 (live gelesen, Werkstatt 03.12.)
+BEDINGUNGEN_MD5_ZIEL_2 = 'a7974eec0bade6b60d996927148fd1e5'   # Ziel-ID 2 / Kind-ID 2 (live gelesen, Werkstatt 03.12.)
 
 ZRA, ZS, ZV, ZL = Z1.ZRA, Z1.ZS, Z1.ZV, Z1.ZL
 GEAENDERT = [ZRA, ZS, ZV, ZL]   # ziel_pflegen, ziel_abruf, ziel_eingabe bleiben unverändert
@@ -243,7 +243,9 @@ PROBE_TEST = r"""
 """
 
 
-def paket(probe):
+def paket(probe, fingerabdruecke=None):
+    """fingerabdruecke: None = die eingetragenen Konstanten (ausgelieferte Dateien); sonst (md5 Ziel 1, md5 Ziel 2) – nur für Test-Varianten."""
+    fa = dict(zip((n for *_, n in ANFANG['ziele']), fingerabdruecke)) if fingerabdruecke else {n: globals()[n] for *_, n in ANFANG['ziele']}
     st = stand()
     titel = 'Probelauf – rollt am Ende ALLES zurück' if probe else 'Einspielen'
     dekl = '\n'.join(f"  m_alt_{i} constant text := '{st[f][0]}'; m_neu_{i} constant text := '{st[f][1]}';" for i, f in enumerate(GEAENDERT))
@@ -255,7 +257,7 @@ def paket(probe):
 $zdx$;""" for f in GEAENDERT)
     nachher = '\n     or '.join(f"(select md5(prosrc) from pg_proc where oid = to_regprocedure({sq(f)})) is distinct from m_neu_{i}" for i, f in enumerate(GEAENDERT))
     spalten = ', '.join(sq(s) for s in SPALTEN)
-    konst = '\n'.join(f"  c_{name.lower()} constant text := {sq(globals()[name])};   -- Ziel-ID {zid} / Kind-ID {kid}: md5(bedingungen::text)"
+    konst = '\n'.join(f"  c_{name.lower()} constant text := {sq(fa[name])};   -- Ziel-ID {zid} / Kind-ID {kid}: md5(bedingungen::text)"
                       for zid, kid, _, name in ANFANG['ziele'])
     pruef = '\n'.join(f"""  if c_{name.lower()} !~ '^[0-9a-f]{{32}}$' then
     raise exception 'ZD-S3 ABBRUCH – nichts geändert: Fingerabdruck der Bedingungen für Ziel {zid} / Kind {kid} fehlt (Konstante c_{name.lower()} = %). Bitte eintragen: select id, lernender_id, md5(bedingungen::text) from schule.ziel where id in ({', '.join(str(z) for z, *_ in ANFANG['ziele'])}) order by id;', c_{name.lower()}; end if;"""
@@ -350,6 +352,15 @@ def dateien():
 
 
 def main():
+    if '--variante' in sys.argv:   # nur für Tests: Einspiel- und Probedatei mit anderen Fingerabdrücken in ein (temporäres) Verzeichnis, nie nach aus/ oder migrations/
+        i = sys.argv.index('--variante')
+        m1, m2, ziel = sys.argv[i + 1], sys.argv[i + 2], Path(sys.argv[i + 3]).resolve()
+        assert ziel not in (AUS.resolve(), MIG.resolve()), 'Varianten nicht in die ausgelieferten Verzeichnisse schreiben'
+        ziel.mkdir(parents=True, exist_ok=True)
+        (ziel / 'zd_s3_einspielen.sql').write_text(paket(False, (m1, m2)), encoding='utf-8')
+        (ziel / 'zd_s3_probe.sql').write_text(paket(True, (m1, m2)), encoding='utf-8')
+        print(f'Variante in {ziel}')
+        return 0
     pruefen = '--pruefen' in sys.argv
     falsch = 0
     for pfad, inhalt in dateien().items():

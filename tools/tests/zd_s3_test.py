@@ -13,6 +13,7 @@ import json
 import math
 import re
 import subprocess
+import tempfile
 import sys
 import time
 from decimal import Decimal
@@ -47,6 +48,12 @@ def teil1():
     st = E.stand()
     for f in E.GEAENDERT:
         assert st[f][0] == E.ALT_ERWARTET[f] and st[f][0] in einsp and st[f][1] in einsp
+    # ausgelieferte Dateien: kein Platzhalter, genau die zwei eingetragenen Live-Fingerabdrücke (Werkstatt 03.12.)
+    live = ('3c39dc9161dc5029369b8719b670236e', 'a7974eec0bade6b60d996927148fd1e5')
+    assert (E.BEDINGUNGEN_MD5_ZIEL_1, E.BEDINGUNGEN_MD5_ZIEL_2) == live
+    for t in (einsp, probe):
+        assert 'BITTE_EINTRAGEN' not in t
+        assert re.findall(r"c_bedingungen_md5_ziel_(\d) constant text := '([^']*)'", t) == [('1', live[0]), ('2', live[1])]
     print('Teil 1 bestanden: Pakete auf dem Stand, alt = ZD-S2, eine do-Anweisung, kein DROP/DELETE, md5-Lese-Datei nur SELECT')
     return probe, einsp
 
@@ -112,13 +119,13 @@ def landen(pg, lz, d):
                    on conflict (lernender_id, einheit_id, lernziel) do update set sitzt = true, sitzt_am = excluded.sitzt_am, landung_art = 'direkt', landung = excluded.landung;""")
 
 
-def mit_md5(sql, m):
-    """Platzhalter der Bedingungs-Fingerabdrücke durch die Werte des Nachbaus ersetzen (wie es die Werkstatt mit den Live-Werten tut)."""
-    for i, x in enumerate(m, 1):
-        a = f"c_bedingungen_md5_ziel_{i} constant text := 'BITTE_EINTRAGEN'"
-        assert sql.count(a) == 1
-        sql = sql.replace(a, f"c_bedingungen_md5_ziel_{i} constant text := '{x}'")
-    return sql
+def variante(m):
+    """Einspiel- und Probedatei mit anderen Fingerabdrücken – über den Parameter --variante des Erzeugers in ein temporäres Verzeichnis
+    (die ausgelieferten Dateien bleiben unberührt)."""
+    with tempfile.TemporaryDirectory() as d:
+        p = subprocess.run([sys.executable, '-I', 'tools/tests/zd_s3_einspielen.py', '--variante', m[0], m[1], d], capture_output=True, text=True, cwd=str(WURZEL))
+        assert p.returncode == 0, p.stderr
+        return (Path(d) / 'zd_s3_einspielen.sql').read_text(encoding='utf-8'), (Path(d) / 'zd_s3_probe.sql').read_text(encoding='utf-8')
 
 
 def faelle(pg, h, einsp):
@@ -247,12 +254,17 @@ def teil2(probe, einsp):
         h = grundzustand(pg)
         assert text(pg, "select string_agg(id || '/' || lernender_id, ',' order by id) from schule.ziel where status <> 'abgeloest';") == '1/1,2/2'
         m = [text(pg, f"select md5(bedingungen::text) from schule.ziel where id = {i};") for i in (1, 2)]
-        # mit Platzhalter: Paket und Probe brechen sofort ab
+        assert m[0] != '3c39dc9161dc5029369b8719b670236e'   # Nachbau hat andere Bedingungen als live
         k_vor = katalog(pg)
-        pg.sql(einsp, 'Fingerabdruck der Bedingungen für Ziel 1 / Kind 1 fehlt')
-        pg.sql(probe, 'Fingerabdruck der Bedingungen für Ziel 1 / Kind 1 fehlt')
+        # Variante Platzhalter: Paket und Probe brechen sofort ab
+        e_p, p_p = variante(('BITTE_EINTRAGEN', 'BITTE_EINTRAGEN'))
+        pg.sql(e_p, 'Fingerabdruck der Bedingungen für Ziel 1 / Kind 1 fehlt')
+        pg.sql(p_p, 'Fingerabdruck der Bedingungen für Ziel 1 / Kind 1 fehlt')
+        # ausgelieferte Dateien (Live-Fingerabdrücke) und Variante „Fingerabdruck passt nicht“: Abbruch, nichts geändert
+        for t in (einsp, probe) + variante((m[0], 'f' * 32)):
+            pg.sql(t, 'ist nicht eines der belegten Ziele')
         assert katalog(pg) == k_vor
-        einsp, probe = mit_md5(einsp, m), mit_md5(probe, m)
+        einsp, probe = variante(m)   # Variante mit den Fingerabdrücken der Nachbau-Ziele
         k0 = katalog(pg)
         st = E.stand()
         assert k0.split('\n')[:-1] == [st[f][0] for f in E.GEAENDERT] and k0.split('\n')[-1] == '0', k0

@@ -18,6 +18,7 @@ PLAN = json.loads((WURZEL / 'inhalte/plan/rollend-einheiten.json').read_text(enc
 ZEILE = re.compile(r"\((\d+), '([\w.]+)', (\d+), (\d+), \$auf\$(.*?)\$auf\$::jsonb\)", re.S)
 SOLL = {1: 76, 2: 116, 3: 127, 4: 314, 5: 174, 6: 198, 7: 183, 8: 156, 9: 174, 10: 108, 11: 60, 12: 210, 13: 132, 14: 213, 15: 207}   # mit --mit-bedingung (Runden 1-4), Stand 27.11.2026
 if (WURZEL / 'inhalte/mathe-profi/rollend-formeln').exists(): SOLL[50] = 40      # Runde mit Namen rollend-formeln (tools/rollend_sql.NAMENSRUNDEN), Einheit 21 ohne max_r
+if (WURZEL / 'inhalte/mathe-profi/rollend-heft7').exists(): SOLL[51] = 63       # Runde rollend-heft7 (NAMENSRUNDEN heft7 = 51), drei Einheiten mit max_r
 
 
 def lauf(*args):

@@ -197,8 +197,8 @@ def sammeln(runden, ohne=()):
 # 0 Regeln). Die Regel-Kennung steht seit dem Nachtrag in den Dateien (inhalte/mathe-profi/rollend-14/regeln.py), kommt aber nur über rb_nachtrag_r14.sql
 # in die Datenbank. Damit das alte Paket bei jedem Neuerzeugen byteidentisch bleibt, lässt zeilen_neu die Regel dieser Kennungen weg.
 # Runde 15 (Paketbau nach Gegenprüfung 1209) ist nach demselben Muster gebaut: Aufgaben-Paket mit Fehlbildern, 0 Regeln; Regeln über rb_nachtrag_r15.sql.
-REGEL_ERST_IM_NACHTRAG = ('R14-', 'R15-', 'RFO-')   # RFO-: Runde rollend-formeln (Nummer 50), gleiches Muster wie 15
-FEHLBILD_NUR_LESEN_RUNDEN = (14, 15, 50)   # Nachtrag dieser Runden schreibt keine Fehlbilder (sie sind mit der Runde eingespielt), vergleicht sie nur lesend
+REGEL_ERST_IM_NACHTRAG = ('R14-', 'R15-', 'RFO-', 'HK7-')   # RFO-: Runde rollend-formeln (Nummer 50), HK7-: rollend-heft7 (51), gleiches Muster wie 15
+FEHLBILD_NUR_LESEN_RUNDEN = (14, 15, 50, 51)   # Nachtrag dieser Runden schreibt keine Fehlbilder (sie sind mit der Runde eingespielt), vergleicht sie nur lesend
 
 
 def gemischte_runden(runden):

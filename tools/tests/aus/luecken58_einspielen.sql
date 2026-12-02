@@ -77,14 +77,14 @@ $f$;
 create or replace function pg_temp.kl_zaehler() returns jsonb language sql as $f$
   select jsonb_build_object('aufgabe', (select count(*) from schule.aufgabe), 'fehlbild', (select count(*) from schule.aufgabe_fehlbild),
     'regel', (select count(*) from schule.aufgabe_regel), 'etappe_text', (select count(*) from schule.etappe_text),
-    'stadt', (select count(*) from schule.reise_stadt), 'lernziel_stand', (select count(*) from schule.lernziel_stand),
+    'stadt', (select count(*) from schule.reise_stadt), 'karte_stand', (select count(*) from schule.karte_stand), 'lernziel_stand', (select count(*) from schule.lernziel_stand),
     'einheit_md5', (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.einheit x),
     'stadt_md5', (select md5(coalesce(string_agg(x::text, '|' order by x.id), '')) from schule.reise_stadt x),
     'zuordnung_md5', (select md5(coalesce(string_agg(x::text, '|' order by x::text), '')) from schule.zuordnung x));
 $f$;
 -- Bericht je Kind (liest nur): Gruppe, je Teil Stufe/Etappen/gelandet/Pflicht/Route, Schuljahr Klasse 5-8, Ziel, nachbessern, Stufen aller anderen Flüge
 create or replace function pg_temp.kl_kinder() returns jsonb language plpgsql as $f$
-declare l record; z record; v jsonb := '[]'; t jsonb; st jsonb; sj jsonb; sja text; zl jsonb; nb text; ast text; v_pf text[];
+declare l record; z record; v jsonb := '[]'; t jsonb; st jsonb; tb jsonb; sj jsonb; sja text; zl jsonb; nb text; ast text; v_pf text[];
   hat_ts boolean := to_regprocedure('schule.thema_stufe(bigint, bigint)') is not null;
   hat_sj boolean := to_regprocedure('schule.schuljahr_fluege_alle(bigint, boolean)') is not null;
   hat_zl boolean := to_regprocedure('schule.ziel_rechnen(bigint)') is not null;
@@ -95,12 +95,16 @@ begin
     for z in select distinct th, e from kl_ziel order by th loop
       st := case when hat_ts then schule.thema_stufe(l.id, z.th) end;
       v_pf := schule.pflicht_lernziele(l.id, z.e);
+      tb := schule.test_bereit(l.id, z.e);
       t := t || jsonb_build_object('th', z.th, 'stufe', st->>'stufe', 'etappen', st->'etappen', 'gelandet', st->'gelandet',
               'route', (select r.status from schule.route r join schule.einheit e on e.id = z.e where r.lernender_id = l.id and r.block_id = e.block_id and r.art = 'normal' order by r.id limit 1),
               'pflicht', to_jsonb(v_pf),
               'flugtest', exists (select 1 from schule.testsitzung ts where ts.lernender_id = l.id and ts.einheit_id = z.e and ts.art = 'blocktest' and ts.status = 'abgeschlossen'),
               'test_laeuft', exists (select 1 from schule.testsitzung ts where ts.lernender_id = l.id and ts.einheit_id = z.e and ts.status = 'laeuft'),
-              'test_bereit', (schule.test_bereit(l.id, z.e)->>'test_bereit')::boolean, 'test_art', schule.test_bereit(l.id, z.e)->>'test_art',
+              'test_bereit', (tb->>'test_bereit')::boolean, 'test_art', tb->>'test_art',
+              'tb_offen', coalesce((select jsonb_agg(o->>'lernziel') from jsonb_array_elements(coalesce(tb->'offene_etappen', '[]'::jsonb)) o), '[]'::jsonb),
+              'offen', coalesce((select jsonb_agg(u.p order by u.n) from unnest(coalesce(v_pf, '{}')) with ordinality u(p, n) where not exists (select 1 from schule.karte_stand k where k.lernender_id = l.id and k.einheit_id = z.e and k.lernziel = u.p and (k.sitzt or k.gesetzt_am is not null))
+                                                                         and not exists (select 1 from schule.lernziel_stand s where s.lernender_id = l.id and s.einheit_id = z.e and s.lernziel = u.p and s.status in ('nachgewiesen', 'korrigiert', 'gesichert'))), '[]'::jsonb),
               'neue_pflicht', coalesce((select jsonb_agg(k.lz order by k.nr) from kl_ziel k where k.e = z.e and k.lz = any(coalesce(v_pf, '{}'))), '[]'::jsonb),
               'ungesehen_fehlt', coalesce((select jsonb_agg(k.lz order by k.nr) from kl_ziel k where k.e = z.e and k.lz = any(coalesce(v_pf, '{}'))
                   and not exists (select 1 from schule.aufgabe a where a.einheit_id = z.e and a.variante_gruppe = k.lz and a.pool in ('test', 'korrektur') and a.freigegeben
@@ -157,7 +161,7 @@ declare
   v_vor jsonb; v_nach jsonb; v_kinder jsonb := '[]'::jsonb; v_wo jsonb := '[]'::jsonb; v_stop text[] := '{}'; v_ziel jsonb := '[]'::jsonb; v_kurz jsonb;
   v_n_fb int := 0; v_n_lz int := 0; v_ab_vor int; v_ab_nach int; v_befund text[] := '{}'; v_zu record; v_nneu int := 0; v_gruppe text;
   v_w_vor jsonb; v_w_nach jsonb; v_err text; v_msg text; v_rb text; v_zd jsonb := '[]'::jsonb;
-  v_ft jsonb := '[]'::jsonb; v_ue jsonb := '[]'::jsonb; v_uem text := ''; v_ft_n int[] := '{0,0,0,0}'; v_ftm text := '';
+  v_ft jsonb := '[]'::jsonb; v_ue jsonb := '[]'::jsonb; v_uem text := ''; v_nl jsonb; v_lz text; v_y jsonb; v_ft_n int[] := '{0,0,0,0}'; v_ftm text := '';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '300s', true);
   -- 0. Vorbedingungen
@@ -370,16 +374,19 @@ begin
       v_b := (select y from jsonb_array_elements(v_v->'teile') y where y->'th' = f->'th');
       if (v_b->>'stufe' in ('komplett', 'wiederholung') and coalesce(f->>'stufe', '') not in ('komplett', 'wiederholung'))
          or (v_b->>'route' = 'fertig' and (v_b->>'pflicht_offen')::int = 0 and (f->>'pflicht_offen')::int > 0) then
-        -- ERWARTETER Übergang (Entscheidung des Nutzers, Thema 99): Flugtest schon bestanden, Ursache NUR die neue Pflicht-Etappe herleiten (Gruppe gym_by),
-        -- Stufe wiederholung/komplett -> dran, offene Pflicht danach genau diese Etappe. Jeder andere Wechsel bleibt „wieder offen“ (Abbruch).
-        if f->>'th' = (select th::text from kl_ziel where lz = 'herleiten') and (f->'neue_pflicht') ? 'herleiten' and (f->>'flugtest')::boolean
-           and v_b->>'stufe' in ('komplett', 'wiederholung') and f->>'stufe' = 'dran' and (f->>'pflicht_offen')::int = jsonb_array_length(f->'neue_pflicht')
+        -- ERWARTETER Übergang (Entscheidung des Nutzers, Thema 99; Gegenprüfung 1357): NUR Kind 2 (lernender_id 2), Thema 99 / Einheit 93, Flugtest schon bestanden,
+        -- Stufe komplett/wiederholung -> dran, danach tatsächlich offene Pflicht genau [herleiten]. Derselbe Übergang bei Kind 1 oder jedem anderen Kind
+        -- und jeder andere Wechsel bleibt „wieder offen“ (Abbruch).
+        if (x->>'l')::bigint = 2 and f->>'th' = '99' and (select e from kl_ziel where lz = 'herleiten') = 93
+           and f->>'th' = (select th::text from kl_ziel where lz = 'herleiten') and (f->'neue_pflicht') ? 'herleiten' and (f->>'flugtest')::boolean
+           and v_b->>'stufe' in ('komplett', 'wiederholung') and f->>'stufe' = 'dran' and f->'offen' = '["herleiten"]'::jsonb
            and (v_b->>'pflicht_offen')::int = 0 then
-          v_ue := v_ue || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th',
+          v_ue := v_ue || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th', 'einheit', 93,
                     'stufe_vorher', v_b->'stufe', 'stufe_nachher', f->'stufe', 'etappen_vorher', v_b->'etappen', 'etappen_nachher', f->'etappen',
                     'gelandet_vorher', v_b->'gelandet', 'gelandet_nachher', f->'gelandet', 'ziel_vorher', v_v->'ziel', 'ziel_nachher', x->'ziel',
-                    'test_bereit_nachher', f->'test_bereit', 'test_art_nachher', f->'test_art', 'neue_pflicht', f->'neue_pflicht');
-          v_uem := v_uem || format(' K%s %s>%s Z%s>%s tb=%s', x->>'l', v_b->>'stufe', f->>'stufe', v_b->>'etappen', f->>'etappen', coalesce(f->>'test_art', '-'));
+                    'neue_pflicht', f->'neue_pflicht',
+                    'nach_einspielen', jsonb_build_object('test_art', f->'test_art', 'test_bereit', f->'test_bereit', 'offen', f->'offen', 'offene_etappen', f->'tb_offen'));
+          v_uem := v_uem || format(' K%s:%s/%s/%s', x->>'l', coalesce(f->>'test_art', '-'), case when (f->>'test_bereit')::boolean then 'bereit' else 'nicht bereit' end, coalesce(translate(f->>'offen', '[]"', ''), '-'));
         else
           v_wo := v_wo || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th', 'vorher', v_b, 'nachher', f);
         end if;
@@ -400,10 +407,20 @@ begin
       if (f->>'flugtest')::boolean or jsonb_array_length(f->'neue_pflicht') > 0 or ((v_b->>'test_bereit')::boolean and not (f->>'test_bereit')::boolean) or (f->>'test_laeuft')::boolean then
         v_ft := v_ft || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th', 'flugtest_bestanden', (f->>'flugtest')::boolean, 'test_laeuft', (f->>'test_laeuft')::boolean,
           'neue_pflicht', f->'neue_pflicht', 'nachtragstest_entsteht', (f->>'flugtest')::boolean and jsonb_array_length(f->'neue_pflicht') > 0,
-          'test_bereit_vorher', v_b->'test_bereit', 'test_bereit_nachher', f->'test_bereit', 'test_art_nachher', f->'test_art', 'ungesehen_fehlt', f->'ungesehen_fehlt');
+          'test_bereit_vorher', v_b->'test_bereit', 'test_bereit_nachher', f->'test_bereit', 'test_art_nachher', f->'test_art', 'offen_nachher', f->'offen', 'offene_etappen_nachher', f->'tb_offen', 'ungesehen_fehlt', f->'ungesehen_fehlt');
         v_ftm := v_ftm || format(' K%s/T%s%s%s%s', x->>'l', f->>'th', case when (f->>'flugtest')::boolean then ' FT' else '' end,
                   case when jsonb_array_length(f->'neue_pflicht') > 0 then ' Pflicht+' || jsonb_array_length(f->'neue_pflicht') else '' end,
                   case when (v_b->>'test_bereit')::boolean and not (f->>'test_bereit')::boolean then ' Test verliert' else '' end);
+      end if;
+    end loop;
+    -- Gegenprüfung 1357: je betroffenem Kind (Flugtest bestanden + neue Pflicht) NACH dem Einspielen, VOR der Landung: Nachtragstest, nicht bereit, offen enthält die neue Pflicht
+    for f in select jsonb_array_elements(x->'teile') loop
+      if (f->>'flugtest')::boolean and jsonb_array_length(f->'neue_pflicht') > 0 then
+        if f->>'test_art' is distinct from 'nachtrag' or (f->>'test_bereit')::boolean is distinct from false
+           or not ((f->'offen') @> (f->'neue_pflicht')) or not ((f->'tb_offen') @> (f->'neue_pflicht')) then
+          fehler := fehler || format('Kind %s Teil %s nach dem Einspielen: test_art %s, test_bereit %s, offen %s, offene Etappen %s (soll nachtrag, false, enthält %s)',
+                                     x->>'l', f->>'th', coalesce(f->>'test_art', '-'), f->>'test_bereit', f->>'offen', f->>'tb_offen', f->>'neue_pflicht');
+        end if;
       end if;
     end loop;
     v_kinder := v_kinder || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teile_vorher', v_v->'teile', 'teile_nachher', x->'teile',

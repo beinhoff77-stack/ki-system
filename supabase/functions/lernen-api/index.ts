@@ -1,6 +1,9 @@
 // lernen-api (Werkstatt #150, Claude): Schnittstelle der App für „Lernen Schule“.
 // Gleiche Anmeldung wie app-api (Sitzungs-Token -> app.sitzung), ruft nur die api.schule_*-Funktionen als council_mcp auf.
 // Die Datenbank prüft Zugriff (schule.zugriff) und Sichtbarkeit (Entwürfe nur fürs Testkind) bei jeder Aktion.
+// v0.10.2 (vorbereitet, NICHT ausgeliefert; erst nach COCKPIT-S1 = 20261220_cockpit_s1.sql in der Datenbank): Lehrer-Cockpit „Was wackelt“ Schritt 1 –
+//         schule_cockpit_lesen {lernender_id}, schule_cockpit_beobachten {lernender_id, einheit_id, lernziel, zurueck?} (nur Eltern/Lehrer; prüft die Datenbank).
+//         Schnittstelle: inhalte/plan/cockpit-schnittstelle.md. Sonst unverändert gegenüber 0.10.1.
 // v0.10.1 (vorbereitet, NICHT ausgeliefert; erst nach DAUER-S = 20261219_dauer_s_antwortdauer.sql in der Datenbank; setzt auf die ausgelieferte 0.10.0 auf):
 //         schule_uebung_pruefen und schule_test_antwort nehmen optional dauer_ms (ganze Zahl, ms) und dauer_unterbrochen (boolean) an und legen sie bei JEDEM
 //         dieser Aufrufe als transaktionslokale Einstellung schule.antwort_dauer / schule.antwort_unterbrochen ab ('-' = nicht gemessen); der Trigger
@@ -32,7 +35,7 @@ import { Hono } from 'npm:hono@^4.9.7'
 import postgres from 'npm:postgres@3.4.5'
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { prepare: false, max: 3, idle_timeout: 20 })
-const VERSION = '0.10.1'
+const VERSION = '0.10.2'
 
 const AKTIONEN: Record<string, string[]> = {
   schule_uebersicht: [],
@@ -71,6 +74,9 @@ const AKTIONEN: Record<string, string[]> = {
   schule_kind_setzen: ['lernender_id', 'schulart?', 'klasse?'],
   schule_lernstand: ['lernender_id'],
   schule_wackelt_analyse: ['lernender_id', 'tage?', 'erledigt?'],
+  // COCKPIT-S1 (0.10.2): Lehrer-Cockpit „Was wackelt“
+  schule_cockpit_lesen: ['lernender_id'],
+  schule_cockpit_beobachten: ['lernender_id', 'einheit_id', 'lernziel', 'zurueck?'],
   // zwei Formen (siehe HINWEISE): Markieren lernender_id + versuch_ids; Zurückholen lernender_id + zurueck (true) + markierung_ids
   schule_fehler_abhaken: ['lernender_id', 'versuch_ids?', 'zurueck?', 'markierung_ids?'],
   // ADVENT-S (0.10.0): Adventskalender

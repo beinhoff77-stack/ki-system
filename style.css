@@ -6422,3 +6422,14 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .lst-links li:has(> a[target="_blank"]) > .lst-erkl { flex: 1 1 100%; white-space: normal; overflow: visible; line-height: 1.35; }
 /* 0.99.2: die zweizeilige Projektplan-Zeile in „Verwalten“ streckt „Nachschlagen“ nicht mit (Startseite am Rechner ohne Rollen bis „Nachschlagen“) */
 .lst-unten { align-items: start; }
+/* 0.99.3 / FT-A: „Erst Etappe … landen, dann geht der Flugtest auf.“ – Liste der offenen Etappen, antippbar; Schrift in der Textfarbe (hell und dunkel lesbar) */
+.lr-test-offen-satz { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; font-weight: 700; color: var(--lr-text, var(--text)); }
+.lr-test-offen-satz svg { flex: 0 0 auto; margin-top: 2px; color: var(--lr-leise, var(--muted)); }
+.lr-test-offen-liste { list-style: none; margin: 0; padding: 0 0 0 28px; display: grid; gap: 2px; }
+.lr-test-offen-liste li { min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
+.lr-test-offen-liste a.lr-test-offen-link { color: var(--lr-text, var(--text)); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.lr-test-offen-liste small { color: var(--lr-leise, var(--muted)); }
+/* 0.99.3: Kontrastbefunde aus 0.99.2 (dunkle Ansicht) – summary und a erbten die Akzentfarbe der Erwachsenen-Ansicht (#254d3e, 2:1 auf dunkel) */
+.lr .lern-anmerkung > summary { color: var(--lr-text, var(--text)); }
+.lr .lr-stats-box > summary { color: var(--lr-text, var(--text)); }
+.lr .lr-stats-box .lr-ex-pass-zeile { color: var(--lr-text, var(--text)); }

@@ -56,3 +56,6 @@ Aufgabentext nennt a und c als parallele Seiten; richtige Option präzisiert (Dr
 
 ## 2026-12-02 – Testaufgabe herleiten, Gegenprüfung 1355
 Optionen ohne Endwert (nur Zerlegung und Term); eine falsche Option hat denselben Term wie die richtige, aber behauptet Rechtecke; Lösungsweg nennt 96 cm². Fehlbilder je falsche Option.
+
+## 2026-12-02 – Gegenprüfung 1357 (Freigabehindernis Übergang ohne Kind-ID)
+Der erwartete Übergang Thema 99 gilt nur noch für `lernender_id` 2, Thema 99 / Einheit 93, Flugtest bestanden, Stufe komplett/wiederholung zu dran und tatsächlich offene Pflichtliste genau [herleiten]; derselbe Übergang bei Kind 1 oder jedem anderen Kind ist „wieder offen“ und bricht ab (Nachbau-Testfälle für Kind 1 und Kind 3). Die Probe gibt je betroffenem Kind (Flugtest bestanden, neue Pflicht) nach dem Einspielen `test_art`, `test_bereit` und offene Lernziele aus und prüft verbindlich nachtrag / false / offen enthält die neue Pflicht (Kind 2 Thema 99: genau herleiten; auch das Einspielen bricht sonst ab). Danach simuliert die Probe die Landung von herleiten (karte_stand, mit dem inneren Block zurückgerollt) und prüft nachtrag / true / leer; sonst „PROBELAUF NICHT bestanden“. Die Kurzmeldung nennt beides (z. B. „K2:nachtrag/nicht bereit/herleiten>K2:nachtrag/bereit/leer“) und bleibt unter 600 Zeichen. Aufgaben unverändert.

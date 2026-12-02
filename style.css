@@ -6392,3 +6392,22 @@ a.lst-zt-z:hover { background: color-mix(in srgb, var(--surface-muted) 45%, tran
 .lr-zd-lehrer .lr-zd-maske { margin-top: 4px; box-shadow: none; border: 1px solid #E4DED1; }
 .lr-zd-lehrer .lr-zd-meldung { margin: 0; }
 .lr-zd-lehrer .lr-zd-maske { padding: 10px 8px; margin-left: -6px; margin-right: -6px; } .lr-zd-lehrer .lr-zd-maske .lr-zd-bed { gap: 4px; grid-template-columns: minmax(0, 1fr) auto 3.2em 3.6em auto auto; }
+.lr-zd-lehrer .lr-zd-maske { max-width: 680px; } /* 0.99.1: auf breiten Bildschirmen nicht über die ganze Karte strecken */
+.lr-zd-maske .lr-zd-bed, .lr-zd-lehrer .lr-zd-maske .lr-zd-bed { grid-template-columns: minmax(0, 14em) auto 3.4em 3.8em auto auto; justify-content: start; } /* 0.99.1: Schulart-Feld nicht über die ganze Breite (1347: auch gegen die Lehrer-Regel davor) */
+.lr-zd-maske .lr-zd-bed > :first-child { width: 100%; max-width: 14em; box-sizing: border-box; }
+/* 0.99.1 / ZD-S2: neutrale Anzeige (gestartet, unbekannte Lage) */
+.lr-zd[data-lage="gestartet"], .lr-zd.lr-zd-neutral { --zd-f: #6B7280; }
+.lr-abflug-nacht .lr-zd.lr-zd-neutral { --zd-f: #A9B3C1; }
+.lr-zd-lehrer .lr-zd-lage-neutral { --zd-f: #6B7280; }
+.lr-zd-lehrer .lr-zd-bisher { margin: 0; color: #6B7280; }
+/* 0.99.1 (Vorgabe des Nutzers, mit Korrektur: Stempel in der bisherigen Größe): halbtransparente Einblendung oben links im Kartenrahmen, unter dem
+   Regel-Universum (Lage per JS gemessen, sonst 96 px), nicht unter der Knopfspalte rechts (44 px + Rand); kein Platz im Seitenfluss.
+   Lesbarkeit vor Transparenz (Grund 85 % deckend). Wird es schmal, rutscht die Zeile unter den Stempel. */
+.rk-karte > .lr-zd.lr-zd-auf-karte { position: absolute; z-index: 5; top: 96px; left: 10px; max-width: calc(100% - 10px - 66px); margin: 0; gap: 4px 10px; padding: 6px 10px 6px 8px;
+  flex-wrap: wrap; border-radius: 14px; background: color-mix(in srgb, var(--karteF, #FBF9F4) 85%, transparent); border: 1px solid color-mix(in srgb, var(--zd-f) 30%, transparent);
+  box-shadow: 0 2px 10px #0002; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+.rk-karte > .lr-zd-auf-karte:focus-visible { outline: 3px solid #FFD23F; outline-offset: 1px; }
+.rk-karte > .lr-zd-auf-karte .zd-text { min-width: 0; flex: 0 1 auto; }
+.rk-karte > .lr-zd-auf-karte .zd-klein { display: none; }
+.rk-karte > .lr-zd-auf-karte.offen .zd-klein { display: block; }
+.lr-abflug-nacht .rk-karte > .lr-zd.lr-zd-auf-karte { background: color-mix(in srgb, var(--karteF, #151B24) 85%, transparent); }

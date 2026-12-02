@@ -221,8 +221,28 @@ Beispiel (Zahlen wie Kind 1, Bestand erfunden):
   - Stufenwechsel ganzer Flüge über „kann schon“ (Route).
   - Flugtest-Sitzungen von vor dem AB-S-Nachtrag (`flug_geschafft` leer) gelten als vorher. Sie liegen alle vor dem 20.11., also vor dem Setzen.
 
-**Berichtigungspaket** `zd_s3b_einspielen.sql` mit Probe `zd_s3b_probe.sql`
-- Zwei Konstanten `c_startwert_ziel_1/_2` stehen oben (im Erzeuger `STARTWERT_ZIEL_1/_2`). Vorläufig steht dort `BITTE_EINTRAGEN`, dann brechen Paket und Probe **sofort** ab.
+**Ergebnis an der echten Datenbank (03.12.)**
+
+| | offen jetzt | offen beim Setzen | Grundtempo | Rückrechnung |
+|---|---|---|---|---|
+| Ziel 1 / Kind 1 | 142 | **147** | 2,312360 | 5 zählende Landungen in Einheit 41; 1 Landung in Einheit 1 zählt nicht (Flug schon vorher gutgeschrieben); Einheit 44 wurde seither gutgeschrieben, damals saßen aber schon alle 14 Etappen, also ohne Wirkung |
+| Ziel 2 / Kind 2 | 165 | **171** | 2,689888 | 5 Landungen in Einheit 93 und 1 in Einheit 21 (`ein_schritt`) |
+
+- Bei Kind 2 sind es 6 statt 5, weil die Landung in Einheit 21 nach dem Abendwert 166 kam: 171 = 166 + 5, und 165 = 171 − 6.
+
+**Warum bei Kind 2 fünf Etappen in Einheit 93 zurückgerechnet werden, obwohl eine davon Kür ist**
+- In einem noch nicht gutgeschriebenen Pflicht-Flug zählen für „offen“ **alle** Etappen des Flugs, Pflicht und Kür. So rechnet SJ-S3 den Hauptring: `etappen` = alle Lernziele des Flugs, `gelandet` = gelandete Etappen.
+  - Die Pflichtliste der Schulart wirkt nur auf die getrennten Felder `etappen_pflicht`/`gelandet_pflicht`, nicht auf „offen“ des Ziels.
+- Einheit 93 hat 8 Etappen. Beim Setzen saßen 3, offen waren also 5, darunter `drachen_raute` (Kür).
+- Danach landete Kind 2 genau diese 5 (4 Pflicht und 1 Kür) und bestand den Flugtest. Die Gutschrift zählt den Flug mit allen 8 Etappen.
+- Die Rückrechnung setzt den Flug auf die 3 damals sitzenden zurück; das ergibt 5 Etappen mehr offen.
+- Eine Kür-Landung senkt „offen“ also genauso wie eine Pflicht-Landung, solange der Flug nicht gutgeschrieben ist.
+
+**Berichtigungspaket** `zd_s3b_einspielen.sql` mit Probe `zd_s3b_probe.sql` (eingetragen: 147 und 171)
+- Die Weiche liest den **gespeicherten** Abendwert (142 bzw. 166), nicht den aktuellen Bestand. Bei Kind 2 (gespeichert 166, offen jetzt 165) scheitert sie deshalb nicht.
+- Der Test prüft genau diesen Fall: gespeicherter Wert ungleich aktueller Bestand.
+- Varianten (Platzhalter, andere Werte, andere Fingerabdrücke) erzeugt der Test über `--variante S1 S2 MD5_1 MD5_2 VERZEICHNIS` nur in ein temporäres Verzeichnis.
+- Zwei Konstanten `c_startwert_ziel_1/_2` stehen oben (im Erzeuger `STARTWERT_ZIEL_1/_2`), jetzt **147** und **171**. Mit Platzhalter `BITTE_EINTRAGEN` brechen Paket und Probe sofort ab (Testvariante).
 - Das Paket rechnet den Bestand beim Setzen selbst nach und bricht ab, wenn es nicht dieselben Werte erhält.
 - **Bindung wie ZD-S3:** Ziel/Kind 1/1 und 2/2, Fingerabdrücke der Bedingungen, Start 02.12., Zieldatum 28.02.2027, 5 Lerntage je Woche, `grund_tag` 02.12.
 - **Weiche je Ziel:**

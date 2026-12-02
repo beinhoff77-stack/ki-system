@@ -9,8 +9,8 @@
 -- Keine Funktion, keine Spalte, kein Trigger. Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s.
 do $zd3b$
 declare
-  c_startwert_ziel_1 constant text := 'BITTE_EINTRAGEN';   -- Ziel-ID 1 / Kind-ID 1
-  c_startwert_ziel_2 constant text := 'BITTE_EINTRAGEN';   -- Ziel-ID 2 / Kind-ID 2
+  c_startwert_ziel_1 constant text := '147';   -- Ziel-ID 1 / Kind-ID 1
+  c_startwert_ziel_2 constant text := '171';   -- Ziel-ID 2 / Kind-ID 2
   fehler text[] := '{}'; r record; n_alt int := 0; v_kurz text := ''; v_vorher jsonb := '{}'::jsonb; v_a jsonb; n int := 0; v_soll int; v_start int[];
 begin
   if c_startwert_ziel_1 !~ '^[0-9]{1,4}$' or c_startwert_ziel_2 !~ '^[0-9]{1,4}$' then

@@ -21,8 +21,8 @@ AUS = WURZEL / 'tools/tests/aus'
 
 # >>> Von der Werkstatt nach der Lese-Abfrage einzutragen: offener Bestand beim Setzen des Ziels (ziel.am, 02.12. 00:24 Ortszeit, vor jedem Lernen).
 #     Solange der Platzhalter steht, brechen Paket und Probe sofort ab. Danach neu erzeugen: python3 -I tools/tests/zd_s3b_einspielen.py
-STARTWERT_ZIEL_1 = 'BITTE_EINTRAGEN'   # Ziel-ID 1 / Kind-ID 1 (Abendwert war 142)
-STARTWERT_ZIEL_2 = 'BITTE_EINTRAGEN'   # Ziel-ID 2 / Kind-ID 2 (Abendwert war 166)
+STARTWERT_ZIEL_1 = 147   # Ziel-ID 1 / Kind-ID 1 (Abendwert war 142) – Lese-Abfrage live 03.12.: offen_beim_setzen 147
+STARTWERT_ZIEL_2 = 171   # Ziel-ID 2 / Kind-ID 2 (Abendwert war 166) – Lese-Abfrage live 03.12.: offen_beim_setzen 171
 JETZT = {1: 142, 2: 166}           # Stand ZD-S3 live (belegte Abendwerte)
 ZIELE = [(1, 1, '3c39dc9161dc5029369b8719b670236e'), (2, 2, 'a7974eec0bade6b60d996927148fd1e5')]   # Ziel-ID, Kind-ID, md5(bedingungen::text) wie ZD-S3
 TAGE, LW, TAG, ZIELDATUM = 89, 5, '2026-12-02', '2027-02-28'
@@ -209,6 +209,17 @@ def dateien():
 
 
 def main():
+    if '--variante' in sys.argv:   # nur für Tests: Paket und Probe mit anderen Startwerten/Fingerabdrücken in ein (temporäres) Verzeichnis, nie nach aus/
+        i = sys.argv.index('--variante')
+        s1, s2, m1, m2, ziel = sys.argv[i + 1:i + 6]
+        ziel = Path(ziel).resolve()
+        assert ziel != AUS.resolve(), 'Varianten nicht in das ausgelieferte Verzeichnis schreiben'
+        ziel.mkdir(parents=True, exist_ok=True)
+        zl = [(1, 1, m1), (2, 2, m2)]
+        (ziel / 'zd_s3b_einspielen.sql').write_text(paket(False, (s1, s2), zl), encoding='utf-8')
+        (ziel / 'zd_s3b_probe.sql').write_text(paket(True, (s1, s2), zl), encoding='utf-8')
+        print(f'Variante in {ziel}')
+        return 0
     pruefen = '--pruefen' in sys.argv
     falsch = 0
     for pfad, inhalt in dateien().items():

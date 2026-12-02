@@ -32,8 +32,19 @@ def teil1():
     for t in ((AUS / 'zd_s3b_einspielen.sql').read_text(encoding='utf-8'), (AUS / 'zd_s3b_probe.sql').read_text(encoding='utf-8')):
         c = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
         assert c.strip().startswith('do $zd3b$') and c.strip().endswith('end $zd3b$;') and not re.search(r'(?i)\b(drop|delete|truncate|create|alter)\b', c)
-        assert "c_startwert_ziel_1 constant text := 'BITTE_EINTRAGEN'" in t and "c_startwert_ziel_2 constant text := 'BITTE_EINTRAGEN'" in t and '3c39dc9161dc5029369b8719b670236e' in t and 'a7974eec0bade6b60d996927148fd1e5' in t
+        assert 'BITTE_EINTRAGEN' not in t and re.findall(r"c_startwert_ziel_(\d) constant text := '([^']*)'", t) == [('1', '147'), ('2', '171')], 'ausgelieferte Werte 147/171'
+        assert '3c39dc9161dc5029369b8719b670236e' in t and 'a7974eec0bade6b60d996927148fd1e5' in t
     print('Teil 1 bestanden: Dateien auf dem Stand, Lese-Abfrage nur SELECT, Paket ohne DROP/DELETE/DDL, Startwert-Konstante und Live-Fingerabdrücke drin')
+
+
+def variante(s1, s2, m1, m2):
+    """Paket und Probe mit anderen Werten über --variante des Erzeugers in ein temporäres Verzeichnis (ausgelieferte Dateien bleiben unberührt)."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        p = subprocess.run([sys.executable, '-I', 'tools/tests/zd_s3b_einspielen.py', '--variante', str(s1), str(s2), m1, m2, d], capture_output=True, text=True, cwd=str(WURZEL))
+        assert p.returncode == 0, p.stderr
+        return (Path(d) / 'zd_s3b_einspielen.sql').read_text(encoding='utf-8'), (Path(d) / 'zd_s3b_probe.sql').read_text(encoding='utf-8')
 
 
 def lesen(pg):
@@ -79,15 +90,18 @@ def teil2():
             print('Lese-Abfrage: kein offener Pflicht-Flug im Nachbau für die Landungs-Prüfung')
         s1, s2 = r[1]['offen_beim_setzen'], r[2]['offen_beim_setzen']
         ziele = [(1, 1, m[0]), (2, 2, m[1])]
-        einsp, probe = E.paket(False, (s1, s2), ziele), E.paket(True, (s1, s2), ziele)
+        # Fall Kind 2 wie live: gespeicherter Abendwert 166, aktueller Bestand eine Etappe weniger – die Weiche liest den gespeicherten Wert
+        einsp, probe = variante(s1, s2, m[0], m[1])
+        assert r[2]['offen_jetzt'] != 166 and r[2]['grund_offen_gespeichert'] == 166   # gespeicherter Abendwert ≠ aktueller Bestand (wie live 166/165)
         katalog = lambda: text(pg, "select string_agg(id || ':' || grund_offen || ':' || round(grund_tempo, 9), ',' order by id) from schule.ziel where status <> 'abgeloest';")  # noqa: E731
         k0 = katalog()
         # Platzhalter, falscher Startwert, falscher Fingerabdruck -> Abbruch, nichts geändert
-        pg.sql(E.paket(False, None, ziele), 'Startwerte nicht eingetragen')
-        pg.sql(E.paket(True, None, ziele), 'Startwerte nicht eingetragen')
-        pg.sql(E.paket(False, (s1, s2 + 1), ziele), 'nachgerechneter Bestand beim Setzen')
-        pg.sql(E.paket(False, (s1, s2), [(1, 1, 'f' * 32), (2, 2, m[1])]), 'ist nicht eines der belegten Ziele')
-        pg.sql(E.paket(False, (s1, s2)), 'ist nicht eines der belegten Ziele')     # Live-Fingerabdrücke gegen den Nachbau
+        for t in variante('BITTE_EINTRAGEN', 'BITTE_EINTRAGEN', m[0], m[1]):
+            pg.sql(t, 'Startwerte nicht eingetragen')
+        pg.sql(variante(s1, s2 + 1, m[0], m[1])[0], 'nachgerechneter Bestand beim Setzen')
+        pg.sql(variante(s1, s2, 'f' * 32, m[1])[0], 'ist nicht eines der belegten Ziele')
+        for t in ((AUS / 'zd_s3b_einspielen.sql').read_text(encoding='utf-8'), (AUS / 'zd_s3b_probe.sql').read_text(encoding='utf-8')):
+            pg.sql(t, 'ist nicht eines der belegten Ziele')     # ausgelieferte Dateien (Live-Fingerabdrücke, 147/171) gegen den Nachbau
         assert katalog() == k0
         out = pg.sql(probe, 'ZD-S3b PROBELAUF bestanden')
         assert katalog() == k0 and 'Kind-ID 1' in out

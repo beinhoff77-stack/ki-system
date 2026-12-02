@@ -44,3 +44,6 @@ Bewusst gelassen: L58-029 (negative Zahl; Thema 18 hat negative Zahlen schon, K�
 
 ## 2026-12-02 – Nachbesserung 2 (Nachprüfung)
 L58-146 Option mit „zwei Rechtecke“ ersetzt durch eindeutig falsche („Dreieck an der Höhe spiegeln“), Längen angeglichen; L58-105 Karten-Beispiel 30 : a = 10 : 2, Tipp neutral, „regel“ der Karte nennt das Vertauschen; L58-013 zweite „kann“-Option (falsch begründet); L58-142 Länge angeglichen; L58-042 Fehlbild klarer; Karte graph „bei gleichmäßigem Zulauf“; L58-140 Grammatik; Dezimalzahlen im Lösungsweg vermieden in L58-045 (60 cm, a = 24), L58-104 (30 s, 35 Schläge, 70) und L58-120 (4 cm : 12 km, 54 km). L58-060: nur umsortiert, so gewollt.
+
+## 2026-12-02 – Zweite Gegenprüfung (Werkstatt 1353)
+Testaufgabe herleiten (L58-141) ist jetzt eine Auswahl der gültigen Herleitung (3 begründete Fehlbilder); Graph-Karte: Zeitachse-Satz auf die gezeigten Graphen beschränkt; Prüfliste „Fehlt“ aktualisiert (Punkte 2, 4, 9 berichtet die Probe). Stopp wiederholung → dran in Thema 99 unangetastet (eigener Auftrag).

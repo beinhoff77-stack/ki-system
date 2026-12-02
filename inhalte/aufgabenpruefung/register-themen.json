@@ -1797,11 +1797,11 @@
     "nein_ersetzt": 1,
     "verstehensmodus": 28
    },
-   "hash_summe": "69f42f51c72c011f1d5adb337177b9c5",
+   "hash_summe": "ec2193082a19970bbbb99cfc0fb9430b",
    "hash_summe_je_quelle": {
     "berichtigung": "5d11ae2e5516b084135725788942e98c",
     "rollend": "7b77c3d743cfa87b900e398f0d69ce2b",
-    "thema": "54ee266f21ecde4bbe8917fe0e80f2bf",
+    "thema": "797e3511ca3202b915c3ccc1ef95ea10",
     "vtest": "609c79292c5cecd62fa127eb887d9dac"
    }
   },

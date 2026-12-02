@@ -68,7 +68,8 @@ Dann springt die Etappe **immer** eine Stufe nach vorn, egal ob sie fällig ist 
 - Ändert das Kind die Antwort vor dem Abgeben, überschreibt `test_antwort_intern` die vorhandene Zeile. Das ist keine neue Antwort und keine neue Buchung:
   - richtig → falsch nimmt den Sprung nicht zurück,
   - falsch → richtig bringt keinen Sprung.
-- Der Vermerk je Testsitzung und Etappe entsteht bei der ersten richtigen Erstantwort einer Karte dieser Etappe. Danach bucht keine andere Karte derselben Etappe in dieser Sitzung mehr.
+- Der Vermerk je Testsitzung und Etappe entsteht **nur zusammen mit einer tatsächlichen Buchung** (Gegenprüfung 1353). Der Trigger sperrt erst die Karte der Etappe, prüft dann den Vermerk, bucht und legt den Vermerk nur an, wenn eine Zeile gebucht wurde. Danach bucht keine andere Karte derselben Etappe in dieser Sitzung mehr.
+- Bucht eine richtige Erstantwort nicht, weil die Etappe gerade nicht sitzt, abgelegt ist oder die Obergrenze erreicht ist, bleibt der Weg frei. Eine spätere richtige Erstantwort auf eine andere Karte derselben Sitzung kann dann buchen.
 - Geprüft sind die Folgen richtig→falsch→zweite Karte richtig (ein Sprung) und falsch→richtig (kein Sprung, eine andere Karte richtig = ein Sprung), im Nachbau und im Probe-Paket.
 
 Falsch, mit Tipp oder im 2. Versuch: nichts. Ein Test verschlechtert den Takt nie. Nachweis, `lernziel_stand` und Testergebnis bucht der Test wie bisher. `karte_stand.richtig` zählt um 1 hoch wie bei der Mischkarte; es gibt keinen Mischkarten-Beleg. `karte_sicher` hängt wie immer an der Wiederholungsstufe.

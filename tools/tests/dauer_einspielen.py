@@ -10,7 +10,7 @@ Nachtragstest, Korrektur, Nachtest (Sicherung). Wertung, Sterne, Karten bleiben 
 
 Erzeugt die Migration supabase/migrations/20261219_dauer_s_antwortdauer.sql und die Pakete
   tools/tests/aus/dauer_probe.sql       Probelauf: ändert, prüft Fälle (je in eigener Untertransaktion) und endet IMMER mit
-                                        „DAUER-S PROBELAUF bestanden – …“ (unter 600 Zeichen) – ALLES zurückgerollt
+                                        „DAUER-S PROBELAUF bestanden – …“ nur bei 11 von 11, sonst „… NICHT vollständig (…)“ (unter 600 Zeichen) – ALLES zurückgerollt
   tools/tests/aus/dauer_einspielen.sql  dieselbe Änderung, bleibt bei Erfolg eingespielt
   tools/tests/aus/dauer_md5_lesen.sql   reine SELECT-Abfrage (Stand live)
 Weiche: Funktion fehlt -> anlegen, neu -> nichts, sonst Abbruch; Spalten: beide fehlen -> anlegen, beide da (richtiger Typ) -> nichts; Trigger: fehlt ->
@@ -190,9 +190,10 @@ $dsx$;
 """
     if probe:
         s += PROBE_FAELLE
-        s += ("  raise exception '%', left(format('DAUER-S PROBELAUF bestanden – %s; %s von 11 Fällen ok%s%s; Zeilen mit Dauer: %s – ALLES zurückgerollt (nichts eingespielt)',\n"
-              "    case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_ok, v_kurz,\n"
-              "    case when cardinality(v_nicht) > 0 then '; nicht geprüft: ' || array_to_string(v_nicht, ', ') else '' end, n_zeilen), 590);\n")
+        # Gegenprüfung 1353: „bestanden“ nur bei 11 von 11; sonst „NICHT vollständig“ mit den ungeprüften Fällen (nie „nicht geprüft“ hinter einer Erfolgsmeldung)
+        s += ("  raise exception '%', left(format('DAUER-S PROBELAUF %s – %s; %s von 11 Fällen ok%s; Zeilen mit Dauer: %s – ALLES zurückgerollt (nichts eingespielt)',\n"
+              "    case when n_ok = 11 then 'bestanden' else 'NICHT vollständig' || case when cardinality(v_nicht) > 0 then ' (nicht geprüft: ' || array_to_string(v_nicht, ', ') || ')' else '' end end,\n"
+              "    case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_ok, v_kurz, n_zeilen), 590);\n")
     else:
         s += "  raise notice 'DAUER-S % (Zeilen mit Dauer: %)', v_ein, n_zeilen;\n"
     s += 'end $ds$;\n'

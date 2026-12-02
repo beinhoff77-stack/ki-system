@@ -88,3 +88,10 @@ vollständig, keine zweite Lesart; Zahlenbeispiele über `gegenrechnung.py` (Fel
 Geprüft und belassen: BB8-016 („kein Modalwert“, wenn jeder Wert einmal vorkommt – wie der Vorgänger; die Lesart „alle sind Modalwerte“ ist keine Option),
 BB8-024 („etwa 95 %“ / „etwa 2,5 %“, Faustregel), BB8-047 (Begründung „einmal hinein, einmal hinaus“ für Klasse 5 anschaulich, nicht beweisend).
 - Nach dem Live-Lauf der B-Probe: auch die A-Probe mit untertransaktionsfester Schreibprüfung und Meldung unter 600 Zeichen (A-Einspiel-Paket unverändert).
+
+## Nach der zweiten Gegenprüfung (Werkstatt 1353)
+BB8B freigegeben, Dateien unverändert. BB8A:
+- BB8-087: Die richtige Antwort nennt jetzt die fehlende Voraussetzung: 1 600 s gelten nur bei gleichem mittlerem Tempo, und das ist nicht bekannt (nicht
+  „man wird sicher langsamer“). Neue falsche Option „sicher feststeht, dass jedes Kind langsamer wird“; Fehlbilder und Lösungsweg angepasst.
+- BB8-010: Zahl und Schreibweise getrennt: 34 und 34,0 sind dieselbe Zahl; eine angehängte Null verzehnfacht nur, wenn ohne Komma geschrieben wird.
+- BB8A neu gebaut: 90 Paare, 90 Regeln, 270 Fehlbilder, 50 Einheiten; Probe weiter untertransaktionsfest.

@@ -2023,6 +2023,7 @@ fea9f3adee70	abbildungen.vektoren	t	90ff2ac47097	eigenschaften	sicherung
 9673647667b3	bruch.brueche	t	a93c39e39325	zahlbereiche	sicherung
 96b8069f5ace	bruch.brueche	t	1998df65d383	anteil_bestimmen	uebung
 97a08c188507	bruch.brueche	t	bbc00471fc3f	ganzes_bestimmen	bonus
+97fe1e8712eb	bruch.brueche	b	c31a095b4bcb	zahlbereiche	uebung
 9998f63fe688	bruch.brueche	t	f0d000a45d37	vergleichen	uebung
 99f6a51868ec	bruch.brueche	t	ff15cd5a1fef	ggt	korrektur
 9a9f05a6d343	bruch.brueche	t	21a695d673e6	verhaeltnis_kuerzen	korrektur
@@ -2236,7 +2237,6 @@ f446a75c332b	bruch.brueche	t	0aa347e25e38	vergleichen	uebung
 f46588b60b93	bruch.brueche	t	3798a363ca72	erweitern	sicherung
 f47b3d7980f8	bruch.brueche	t	2d0cde24eeb4	bruchteil_von	uebung
 f4aae7ccafa2	bruch.brueche	t	998aefce92b4	vergleichen	uebung
-f4f7733b5d0c	bruch.brueche	b	20010c8c3b26	zahlbereiche	uebung
 f58ddb041873	bruch.brueche	t	fac51207e488	bruchteil_von	sicherung
 f5ee3ce7fd4b	bruch.brueche	t	091dced59e19	ggt	uebung
 f711599fa7d2	bruch.brueche	t	0b0dcf3db516	anteil_bestimmen	sicherung
@@ -2316,6 +2316,7 @@ fff7e8636d28	bruch.brueche	t	f3bd9bea0798	zahlenstrahl	uebung
 2059cfb6c854	bruch.dezimal	t	197e708a64e9	vergleichen_ordnen	uebung
 207cf03eef46	bruch.dezimal	r	e90b3a9ceff6	merkwerte	uebung
 21beaed3f73e	bruch.dezimal	t	858c7094d330	periodisch	uebung
+231c6f8af91c	bruch.dezimal	b	3c27997c8c34	verstehen	uebung
 236bf966f4fc	bruch.dezimal	t	1e6a25c5f60c	verstehen	korrektur
 23e5f870a547	bruch.dezimal	t	24daf129d44b	runden	uebung
 24111c7fd96e	bruch.dezimal	t	e17dad8e2585	runden	sicherung
@@ -2338,7 +2339,6 @@ fff7e8636d28	bruch.brueche	t	f3bd9bea0798	zahlenstrahl	uebung
 2f0dc57cb204	bruch.dezimal	t	fda4c2063dcf	bruch_zu_dezimal	korrektur
 307ce0f0fa02	bruch.dezimal	t	4b967fd36e58	verstehen	bonus
 31fd2098b548	bruch.dezimal	t	4887e0224098	periodisch	uebung
-324608f3d4db	bruch.dezimal	b	7ef6455ae115	verstehen	uebung
 3294f57f3ebd	bruch.dezimal	t	e52322a3ed63	bruch_zu_dezimal	uebung
 36059a0fb114	bruch.dezimal	t	42be121d7926	stellenwerte	uebung
 36a458eb03bb	bruch.dezimal	t	068f0bf4b165	stellenwerte	sicherung
@@ -3361,7 +3361,6 @@ ffae67739388	bruch.prozent_grundwert	t	e2eed8998c03	formel	sicherung
 15427247169a	bruch.rechnen	t	10280c2c8943	dezimal_plus_minus	uebung
 159a57498045	bruch.rechnen	t	6f292aeb5262	vorzeichen	sicherung
 15d25a56597a	bruch.rechnen	t	e06e1ac55846	potenzen	sicherung
-16b99d188eaf	bruch.rechnen	b	b532e04e0564	brueche_mal	uebung
 17c7d4d28d43	bruch.rechnen	t	38d846ec07c5	gemischt	uebung
 1832b798bcce	bruch.rechnen	r	952768bdef4a	brueche_mal	uebung
 18fd8c93e107	bruch.rechnen	t	501f3d0c9827	sach	uebung
@@ -3572,7 +3571,6 @@ ffae67739388	bruch.prozent_grundwert	t	e2eed8998c03	formel	sicherung
 6ba9bb0a77f8	bruch.rechnen	t	5ac48d826e57	vorzeichen	uebung
 6c0a17381946	bruch.rechnen	t	6aa772c5dc8d	brueche_geteilt	uebung
 6c0d0917fdd9	bruch.rechnen	t	b5ab81f727d4	vorzeichen	uebung
-6decf5fc5ad4	bruch.rechnen	b	cf366db1fd8b	dezimal_plus_minus	uebung
 6e9c7d8c0e36	bruch.rechnen	t	b64ca6fade46	dezimal_mal	uebung
 6eb52f89b893	bruch.rechnen	t	169fb5ebefad	brueche_plus_minus	uebung
 6f345a31afae	bruch.rechnen	t	a1795c0eb078	vorzeichen	uebung
@@ -3660,6 +3658,7 @@ ffae67739388	bruch.prozent_grundwert	t	e2eed8998c03	formel	sicherung
 9879b9c2397d	bruch.rechnen	t	aaac85259721	brueche_plus_minus	uebung
 989430bfc963	bruch.rechnen	t	df9f5996f757	rechenvorteile	uebung
 999fa45877c3	bruch.rechnen	t	6ba917fe272d	fehler_finden	sicherung
+99b1552887c3	bruch.rechnen	b	0c9ef17b3557	brueche_mal	uebung
 9a1882930e02	bruch.rechnen	t	e0baf0a3d540	vorzeichen	uebung
 9a3a7a2ef462	bruch.rechnen	t	3284fcabf794	brueche_plus_minus	korrektur
 9aa9192bdf3d	bruch.rechnen	t	9ce3a63ff46f	dezimal_mal	bonus
@@ -3811,6 +3810,7 @@ e371244c9852	bruch.rechnen	t	11fec3650c21	potenzen	korrektur
 e408b8565c9f	bruch.rechnen	t	1b2ebcde3c69	dezimal_mal	uebung
 e4e0dc8fa361	bruch.rechnen	t	f8bb19b29861	brueche_plus_minus	uebung
 e56e5ad410b1	bruch.rechnen	t	a49494ac216a	sach	uebung
+e576cd4fdec7	bruch.rechnen	b	ac4c42674529	dezimal_plus_minus	uebung
 e5d780bbcf17	bruch.rechnen	t	00cfd1db8596	dezimal_mal	uebung
 e73abba042a8	bruch.rechnen	t	21f3dc04fdf9	gemischt	sicherung
 e7afdb1907a1	bruch.rechnen	t	3df587c1a703	brueche_mal	uebung
@@ -4218,6 +4218,7 @@ fff24da3d8ca	daten.boxplot	t	0bdfff23b8bb	vergleichen	uebung
 3de08f05ec83	daten.darstellen	t	ba34f60e740c	irrefuehrend	uebung
 3fd360d95f27	daten.darstellen	v	7bcc4069e400	saeulendiagramm	korrektur
 409c4bbad120	daten.darstellen	t	c170cceb1c99	saeulendiagramm	uebung
+40f744e80be4	daten.darstellen	b	663a47a94c2f	irrefuehrend	uebung
 41ae6ab33e56	daten.darstellen	t	9ed690f41d9d	absolute_haeufigkeit	korrektur
 426a75d4a519	daten.darstellen	t	3e042bc7b1a6	absolute_haeufigkeit	bonus
 42c2ceca208e	daten.darstellen	t	77471afc22fd	kreisdiagramm	uebung
@@ -4389,7 +4390,6 @@ c4ce1fa323eb	daten.darstellen	v	5ef453eacdfe	irrefuehrend	korrektur
 c4f59714594a	daten.darstellen	t	e38199e4978f	irrefuehrend	uebung
 c51ba29e39a9	daten.darstellen	r	d7ce7c7b3cb6	irrefuehrend	uebung
 c867a9ad90ea	daten.darstellen	t	810d0c50dc94	saeulendiagramm	uebung
-c904a276aa4d	daten.darstellen	b	66c211cd302c	irrefuehrend	uebung
 caf1d0d11ee6	daten.darstellen	t	7d1e640c9d56	tabelle_auswerten	uebung
 cb4d69d0a857	daten.darstellen	t	f02f4356c367	saeulendiagramm	uebung
 cc3e7f1f5627	daten.darstellen	t	0a1bde205d37	saeulendiagramm	uebung
@@ -7850,6 +7850,7 @@ ff77fe10b15c	funktionen.grundbegriffe	t	3876c8cabe3e	mengen	uebung
 9c0085e3dff3	funktionen.linear	t	4cc0f798df39	graph_ablesen	uebung
 9c3e008500f0	funktionen.linear	t	e9be001ce2ba	lage	korrektur
 9c68a9033bc2	funktionen.linear	t	511798f50a80	einsetzen	uebung
+9c81a5a03dd4	funktionen.linear	b	9862b5ad72ad	bueschel	uebung
 9cd81653ee3f	funktionen.linear	t	4b73749aae54	schnittpunkte	korrektur
 9cdfbfc9f173	funktionen.linear	t	6e53267be0cf	zwei_punkte	uebung
 9ce785b2e35d	funktionen.linear	t	952017b1e0fc	proportional	uebung
@@ -8013,7 +8014,6 @@ e6b31a71b7a5	funktionen.linear	t	6850ad13e780	aufstellen	sicherung
 e6bb2ee71fea	funktionen.linear	t	4bcec78434aa	einsetzen	uebung
 e6c4d4a1ea5c	funktionen.linear	t	baac7f05900a	aufstellen	sicherung
 e72e41fe8c7f	funktionen.linear	t	15efb52ec263	schnittpunkte	uebung
-e7c3b54f940b	funktionen.linear	b	b4d71bf693f9	bueschel	uebung
 e7cad4275e65	funktionen.linear	t	c5f20961f82c	schnittpunkte	uebung
 e8597fa59f79	funktionen.linear	r	31662f6cca27	deuten	uebung
 e9564e4a3c48	funktionen.linear	t	17a702f598bb	proportional	test
@@ -12234,6 +12234,7 @@ ff294fbd9b20	geometrie.winkelsaetze	t	caedeb4d175a	beweisen	korrektur
 31bc5c743980	gleichungen.bruch	b	3e7547401714	scheinloesung	korrektur
 3281384e4271	gleichungen.bruch	t	58c07aedcf02	ein_bruch	uebung
 32b214b7804e	gleichungen.bruch	t	53651290d401	scheinloesung	uebung
+32c03bccd418	gleichungen.bruch	b	d80d59d124e2	scheinloesung	uebung
 32ecbfa775b4	gleichungen.bruch	t	bebbc0563f80	graphisch	uebung
 33a2d6c4706f	gleichungen.bruch	r	69aa99793bf5	hauptnenner	uebung
 34199c871743	gleichungen.bruch	t	e95b60196fc1	ueber_kreuz	test
@@ -12411,7 +12412,6 @@ ff294fbd9b20	geometrie.winkelsaetze	t	caedeb4d175a	beweisen	korrektur
 9c688575e319	gleichungen.bruch	t	c79bf7584c64	ueber_kreuz	sicherung
 9d7975403581	gleichungen.bruch	p	1f7f36f959fa	scheinloesung	test
 9dad9147ba44	gleichungen.bruch	t	9d342172e50a	graphisch	uebung
-9db5b54e320c	gleichungen.bruch	b	51dab2f2b00a	scheinloesung	uebung
 9dde2cae0df9	gleichungen.bruch	t	82c727ca0d2b	ueber_kreuz	uebung
 9df528fed216	gleichungen.bruch	r	0e7237df5f67	hauptnenner	uebung
 a0488cc3d068	gleichungen.bruch	t	24312551fadc	scheinloesung	uebung
@@ -13468,6 +13468,7 @@ ffe81deab8a9	gleichungen.formeln	r	94faa4112f84	zwei_schritte	uebung
 4683fc401e0c	gleichungen.lgs2	t	cb5c81ff79ac	pruefen	sicherung
 46de33954b70	gleichungen.lgs2	t	5f158d05c367	grafisch	uebung
 474888c718fa	gleichungen.lgs2	t	8647d18eaae8	loesbarkeit	uebung
+4897548a8c1d	gleichungen.lgs2	b	17333973a157	pruefen	uebung
 49186077eb6c	gleichungen.lgs2	t	1e9518fd10bd	loesbarkeit	uebung
 496464307c85	gleichungen.lgs2	t	20dd2c3ce198	einsetzen	korrektur
 49ec9e2d031e	gleichungen.lgs2	t	8572cf9ae564	sachaufgabe	uebung
@@ -13488,7 +13489,6 @@ ffe81deab8a9	gleichungen.formeln	r	94faa4112f84	zwei_schritte	uebung
 5227e708d283	gleichungen.lgs2	t	c774b83328c1	loesbarkeit	uebung
 5341f4b241a0	gleichungen.lgs2	t	28df3d20cd62	sachaufgabe	test
 53f561ee5d5d	gleichungen.lgs2	t	a55660a3e741	loesung_parameter	uebung
-54b5f85882eb	gleichungen.lgs2	b	d179b62c5fba	pruefen	uebung
 54d21c1c1095	gleichungen.lgs2	t	8149db702465	pruefen	uebung
 552b7fca68b0	gleichungen.lgs2	t	25c3384cebaf	verfahren	sicherung
 55721fa78662	gleichungen.lgs2	t	527890210278	loesung_parameter	bonus
@@ -14371,7 +14371,6 @@ ff6c1a7af30f	gleichungen.linear	t	4e81ca6252b4	klammern	uebung
 38e63b4b156f	gleichungen.polynom	t	871708dc57b4	nullprodukt	uebung
 3d13e3b93dfc	gleichungen.polynom	t	28b11508017c	nullprodukt	uebung
 3d27058d5648	gleichungen.polynom	t	18eb930ae815	vielfachheit	uebung
-3fb46605e689	gleichungen.polynom	b	0f1b57d5ac94	vielfachheit	uebung
 4019f3571f65	gleichungen.polynom	t	38a3ffb39e23	verstehen	uebung
 425abcf59eae	gleichungen.polynom	t	8f02aecd9d3c	vielfachheit	korrektur
 4275e07b6ffa	gleichungen.polynom	t	1b1e71beec7b	ausklammern	uebung
@@ -14498,6 +14497,7 @@ cb39c6b752a6	gleichungen.polynom	t	56ff83b1f09d	verstehen	korrektur
 cba0f10cc38c	gleichungen.polynom	t	7e23431c5ddd	nullprodukt	uebung
 cbf64607703c	gleichungen.polynom	t	9bb77ef0227a	vielfachheit	uebung
 cd942b89ae09	gleichungen.polynom	t	380c21ce47da	substitution	uebung
+cdcbfdc0eeb1	gleichungen.polynom	b	bd738309f052	vielfachheit	uebung
 cf17f5cb4e0b	gleichungen.polynom	t	54eafe7519fb	substitution	uebung
 d0d2fe3030a4	gleichungen.polynom	t	c62581f693a3	vielfachheit	uebung
 d24ed6d7df59	gleichungen.polynom	t	d86d7689ec0e	vielfachheit	bonus
@@ -14552,6 +14552,7 @@ ffb672c07d40	gleichungen.polynom	t	c77085c03b16	ausklammern	uebung
 0454483e78db	gleichungen.potenz	t	4d3235743cac	umformen	korrektur
 05aaf6fa7be5	gleichungen.potenz	t	1f5ed28d9b1f	sachaufgabe	sicherung
 071dad44cc3f	gleichungen.potenz	t	9625344ced71	naeherung	uebung
+084138fdb625	gleichungen.potenz	b	5d1e7f0a5e1e	gerade	uebung
 08f64f0a991c	gleichungen.potenz	t	dfba3e0df6f2	gerade	uebung
 0a632b764097	gleichungen.potenz	t	171b1152bad0	ungerade	uebung
 0bc9d703cd8c	gleichungen.potenz	t	ae87d59d0d3f	ungerade	uebung
@@ -14731,7 +14732,6 @@ c04bdb42aec1	gleichungen.potenz	t	a6364b13f950	ungerade	korrektur
 c06367921844	gleichungen.potenz	t	24d3f738c47f	naeherung	sicherung
 c08a5cb016f6	gleichungen.potenz	t	61d06304e4d5	sachaufgabe	uebung
 c0b90daf8b0f	gleichungen.potenz	t	e690093dee19	umformen	uebung
-c3032693e7ed	gleichungen.potenz	b	05ac33034053	gerade	uebung
 c453ba00091a	gleichungen.potenz	t	61260d3d6a90	gerade	uebung
 c5d7d176c69c	gleichungen.potenz	t	c585ec532620	ungerade	bonus
 c5e44370a300	gleichungen.potenz	t	3eff8fafc577	anzahl	uebung
@@ -17109,6 +17109,7 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 316e366297e8	groessen.proportional	t	2830834a6762	pruefen	uebung
 320a6ae7a752	groessen.proportional	t	a4ed4527dc2a	aenderung	korrektur
 32840f59d479	groessen.proportional	t	06f06c784445	geschickt	sicherung
+330c324da8fb	groessen.proportional	b	48d92419d3d0	sach	uebung
 33577dd711e7	groessen.proportional	t	53bd5fa9e7ba	verhaeltnis	bonus
 33bdb4847617	groessen.proportional	t	d349051a8a53	pruefen	test
 34399b9007bd	groessen.proportional	t	1fcdb76b4e5a	graph	test
@@ -17116,7 +17117,6 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 362c3214c6d2	groessen.proportional	t	749b08c0d845	einheit	uebung
 3642e48d105a	groessen.proportional	t	d237fd999870	faktor	uebung
 370d804edd5e	groessen.proportional	t	26b96579a05a	geschickt	uebung
-371b5e910dc0	groessen.proportional	b	9e304da207bc	sach	uebung
 37a1a56abc91	groessen.proportional	t	c386d74357df	einheit	uebung
 38ca14a6ba43	groessen.proportional	t	81ec5d118fc7	einheit	uebung
 39bcba2a8e85	groessen.proportional	t	92cfafbca53a	dreisatz	uebung
@@ -18329,6 +18329,7 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 3cba770a1346	messen.flaechen_vielecke	t	902cd0627930	rueckwaerts	uebung
 3d10a3b4e0aa	messen.flaechen_vielecke	v	a597c3a1422c	zusammengesetzt	test
 3d4226a59835	messen.flaechen_vielecke	t	17f6841e57a4	parallelogramm	uebung
+3ddf3794bded	messen.flaechen_vielecke	t	4e3c8fad653e	herleiten	test
 3e36e4221d35	messen.flaechen_vielecke	t	9ad45bd884c6	trapez	sicherung
 3e7589c64d82	messen.flaechen_vielecke	t	233d6210f730	herleiten	uebung
 3f65e77e2618	messen.flaechen_vielecke	t	43fcf5e87e62	zusammengesetzt	uebung
@@ -18394,6 +18395,7 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 6d30fe44d6e8	messen.flaechen_vielecke	t	7f6ffb530a3f	dreieck	uebung
 6e8e41d088c2	messen.flaechen_vielecke	t	b0004bfe5c4f	dreieck	sicherung
 6ea5142ae443	messen.flaechen_vielecke	t	c397f5704f96	parallelogramm	sicherung
+701e3b56e415	messen.flaechen_vielecke	t	fc7429326eb5	herleiten	korrektur
 7182a015143f	messen.flaechen_vielecke	t	345b0afacc11	trapez	uebung
 721aba12684e	messen.flaechen_vielecke	t	d576e7e5aee0	trapez	sicherung
 729ac4aff129	messen.flaechen_vielecke	t	fc32bc4a5393	rueckwaerts	korrektur
@@ -18473,7 +18475,6 @@ a141de918a4a	messen.flaechen_vielecke	v	e177e5e77ad0	rueckwaerts	sicherung
 a214c4a564fe	messen.flaechen_vielecke	t	b6e152821315	zusammengesetzt	sicherung
 a2bf3c4a8f0b	messen.flaechen_vielecke	t	e95923cfee1d	rueckwaerts	uebung
 a2c57aff9b0c	messen.flaechen_vielecke	t	fa069bfc30db	oberflaeche	bonus
-a30b705a1240	messen.flaechen_vielecke	t	4223167b528c	herleiten	korrektur
 a31ddd13d2ee	messen.flaechen_vielecke	r	09903b344096	verstehen	uebung
 a416cb493941	messen.flaechen_vielecke	t	91dfa3b60d16	herleiten	uebung
 a4ad3fc77b4a	messen.flaechen_vielecke	t	c57e1fd523c9	oberflaeche	sicherung
@@ -18564,7 +18565,6 @@ e794e4922aeb	messen.flaechen_vielecke	v	66ba5b8e293c	rueckwaerts	korrektur
 e83e194e2a60	messen.flaechen_vielecke	t	ee5fd1c88287	parallelogramm	uebung
 e89558aa155b	messen.flaechen_vielecke	t	150322fb87df	dreieck	korrektur
 e898c989eb40	messen.flaechen_vielecke	v	62af8063edf1	dreieck	sicherung
-e8ca26bfacfc	messen.flaechen_vielecke	t	4be10da2631f	herleiten	test
 e8d6da3c705c	messen.flaechen_vielecke	t	f6543562db6f	trapez	uebung
 ea6f5dbb3b5a	messen.flaechen_vielecke	t	97a487fa8d95	herleiten	bonus
 eb05264ce173	messen.flaechen_vielecke	t	f306ddde04df	dreieck	korrektur
@@ -20533,7 +20533,6 @@ ffbc387ae3f5	raum.pyramide_kegel_kugel	b	610f302da4a3	kegel_mantel	korrektur
 62b77317afc7	raum.schraegbilder	t	6b039ae0a860	koordinaten	korrektur
 6309455a3f78	raum.schraegbilder	t	667b43b04a0f	rotation	sicherung
 6333c443a5a5	raum.schraegbilder	t	3aaf2461f276	pyramide	uebung
-6404397fe406	raum.schraegbilder	b	ae49e98f8ddf	rotation	uebung
 64eba5a2415d	raum.schraegbilder	t	61de41c3232e	wahre_groesse	uebung
 6670dc169f06	raum.schraegbilder	t	e4ff9800c55f	lage	uebung
 681388f0479c	raum.schraegbilder	t	28dce1e50b51	wahre_groesse	korrektur
@@ -20621,6 +20620,7 @@ a151dcf0f9f2	raum.schraegbilder	t	ddc513738623	wahre_groesse	sicherung
 a2e04677a5f1	raum.schraegbilder	t	16216583bd74	lage	uebung
 a3c4f6185f7c	raum.schraegbilder	t	5cffa913033d	pyramide	sicherung
 a5841d2b0ec5	raum.schraegbilder	t	9f9b2c01ea3f	pyramide	uebung
+a5d3f207de88	raum.schraegbilder	b	386b0f9ec45e	rotation	uebung
 a6c2c8dcdd1b	raum.schraegbilder	t	b8bc53a06bb2	lage	uebung
 a6f4c12275e7	raum.schraegbilder	t	c05da3c6065a	pyramide	uebung
 a763e99e9acc	raum.schraegbilder	t	48db03b2de6f	pyramide	uebung
@@ -24243,7 +24243,7 @@ f0f75c13cd26	terme.potenzgesetze_ganzzahlig	t	7301fcef5cfa	warum_gilt	uebung
 f3c476b6a288	terme.potenzgesetze_ganzzahlig	t	3198448427c5	fehler_ganz	bonus
 f49d56ea0724	terme.potenzgesetze_ganzzahlig	t	1f0b17a29550	fehler_ganz	uebung
 f70923c5a1c1	terme.potenzgesetze_ganzzahlig	t	e03a93afe714	gleiche_basis_ganz	uebung
-f7c1c0a5f3a2	terme.potenzgesetze_ganzzahlig	b	5861a853e768	exponent_und_potenz	uebung
+f74987c5b496	terme.potenzgesetze_ganzzahlig	b	3339206a8c36	exponent_und_potenz	uebung
 f91a35b43033	terme.potenzgesetze_ganzzahlig	t	cac0a5ce8aa7	fehler_ganz	sicherung
 fa2623ca8e6e	terme.potenzgesetze_ganzzahlig	t	0af15613f14b	gleiche_basis_ganz	uebung
 fa9fc55aa6ba	terme.potenzgesetze_ganzzahlig	r	daa62c9f37c5	gleiche_basis_ganz	uebung

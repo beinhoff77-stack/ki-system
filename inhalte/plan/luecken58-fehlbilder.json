@@ -2794,19 +2794,25 @@
    "pool": "test",
    "stufe": 2,
    "typ": null,
-   "antwortform": "zahl",
-   "frage": "Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?",
+   "antwortform": "auswahl",
+   "frage": "Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Welche Herleitung liefert seine Fläche richtig?",
    "fehlbilder": [
     {
-     "antwort": 120,
-     "c": "15 * 8",
-     "beschreibung": "nur a · h gerechnet, ohne zu halbieren",
+     "index": 0,
+     "antwort": "Die Diagonale zerlegt es in zwei Dreiecke mit derselben Höhe: 15 · 8 + 9 · 8 = 192 cm².",
+     "beschreibung": "beide Dreiecke ohne Halbieren gerechnet",
      "fehlbild": null
     },
     {
-     "antwort": 60,
-     "c": "15 * 8 // 2",
-     "beschreibung": "nur das Dreieck mit a gerechnet",
+     "index": 1,
+     "antwort": "Die Höhe zerlegt es in zwei Rechtecke mit derselben Höhe: 15 · 8 + 9 · 8 = 192 cm².",
+     "beschreibung": "Rechtecke statt Dreiecke angenommen",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Man ergänzt es zum Rechteck mit a und h und rechnet: 15 · 8 = 120 cm².",
+     "beschreibung": "umschließendes Rechteck als Trapez genommen",
      "fehlbild": null
     }
    ]
@@ -2822,19 +2828,19 @@
    "frage": "Aus dem Parallelogramm ABCD soll ein Rechteck mit derselben Grundseite AB werden. Welche Hilfslinie brauchst du?",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Die Diagonale von der Ecke A zur Ecke C.",
      "beschreibung": "Zerlegung in zwei Dreiecke statt Rechteck",
      "fehlbild": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Die Verlängerung der Seite BC über C hinaus.",
      "beschreibung": "Seite mit der Höhe verwechselt",
      "fehlbild": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Die Strecke von der Ecke D zur Mitte der Seite BC.",
      "beschreibung": "Zerlegung in ungleiche Teile",
      "fehlbild": null

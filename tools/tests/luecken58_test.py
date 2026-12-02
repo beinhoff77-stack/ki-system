@@ -146,15 +146,26 @@ insert into schule.testsitzung (lernender_id, einheit_id, status, abgeschlossen_
         assert sm and 'PROBELAUF bestanden' in sm[0] and 'Rollback ok' in sm[0] and len(sm[0]) < 700, sm
         assert w(pg, KT.ZAEHLEN) == z0
         print('Probe: bestanden, Meldung', len(m), 'Zeichen, Rollback ok (auch in Untertransaktion), nichts geändert')
-        # 3. wieder offen: Kind 1 hat Thema 99 ganz (Pflicht gym_by kommt hinzu) -> Probe NICHT bestanden, Einspielen Abbruch
+        # 3a. ERWARTETER Übergang (Entscheidung des Nutzers): Kind 1 hat Thema 99 ganz und den Flugtest bestanden; neue Pflicht herleiten -> komplett -> dran.
+        #     Probe bestanden, Übergang je Kind berichtet, Einspielen läuft (nicht Abbruch).
         pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am) values (1, 93, 'dreieck', true, now()), (1, 93, 'trapez', true, now());"
                "update schule.route set status = 'fertig' where lernender_id = 1 and block_id = 8;")
         z1 = w(pg, KT.ZAEHLEN)
+        o = pg.paket(probe, 'L58 PROBELAUF bestanden')
+        m = meldung(o)
+        assert 'Übergang 99 erwartet 1' in m and 'wieder offen 0' in m and len(m) < 600, m
+        assert '"stufe_vorher": "komplett"' in o and '"stufe_nachher": "dran"' in o and '"neue_pflicht": ["herleiten"]' in o and '"test_art_nachher"' in o, o[-1500:]
+        assert w(pg, KT.ZAEHLEN) == z1
+        # 3b. UNERWARTETER Wechsel: zusätzlich Kind 2 hat Thema 26 Teil 1 ganz (neue Pflicht verhaeltnis für rs_I) -> Probe NICHT bestanden, Einspielen Abbruch
+        pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am) values (2, 67, 'dreisatz', true, now()), (2, 67, 'geschickt', true, now()), (2, 67, 'sach', true, now());"
+               "update schule.route set status = 'fertig' where lernender_id = 2 and block_id = 6;")
+        z2 = w(pg, KT.ZAEHLEN)
         m = meldung(pg.paket(probe, 'L58 PROBELAUF NICHT bestanden'))
         assert 'wieder offen' in m and len(m) < 600, m
-        o = meldung(pg.paket(einsp, 'LUECKEN58 ABBRUCH – nichts geändert: ein geflogener Flug würde wieder offen'))
-        assert w(pg, KT.ZAEHLEN) == z1
-        pg.sql("delete from schule.karte_stand where lernender_id = 1 and einheit_id = 93 and lernziel in ('dreieck', 'trapez'); update schule.route set status = 'offen' where lernender_id = 1 and block_id = 8;")
+        meldung(pg.paket(einsp, 'LUECKEN58 ABBRUCH – nichts geändert: ein geflogener Flug würde wieder offen'))
+        assert w(pg, KT.ZAEHLEN) == z2
+        pg.sql("delete from schule.karte_stand where (lernender_id = 1 and einheit_id = 93 and lernziel in ('dreieck', 'trapez')) or (lernender_id = 2 and einheit_id = 67 and lernziel in ('dreisatz', 'geschickt', 'sach'));"
+               "update schule.route set status = 'offen' where (lernender_id = 1 and block_id = 8) or (lernender_id = 2 and block_id = 6);")
         assert w(pg, KT.ZAEHLEN) == z0
         pg.sql("alter function schule.test_bereit(bigint, bigint) rename to test_bereit_x;"
                + f"\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;", 'FT-A: schule.test_bereit fehlt')
@@ -172,7 +183,7 @@ insert into schule.testsitzung (lernender_id, einheit_id, status, abgeschlossen_
                 mp = meldung(pg.sql(vor + f'\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;', 'L58 PROBELAUF NICHT bestanden'))
                 assert text in mp and len(mp) < 600, mp
         assert w(pg, KT.ZAEHLEN) == z0
-        print('wieder offen -> Probe NICHT bestanden (unter 600 Zeichen) und Einspielen Abbruch; Negativfälle: Abbruch ohne Änderung')
+        print('erwarteter Übergang Thema 99 -> Probe bestanden, je Kind berichtet; anderer Wechsel (wieder offen) -> Probe NICHT bestanden (unter 600 Zeichen) und Einspielen Abbruch; Negativfälle: Abbruch ohne Änderung')
         # 5. Einspielen
         alt_fb = w(pg, "select md5(string_agg(x::text, '|' order by aufgabe_id, nr)) from schule.aufgabe_fehlbild x;")
         out = pg.paket(einsp)

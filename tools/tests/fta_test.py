@@ -57,6 +57,17 @@ def teil1():
 
 # Einheit 10: Etappen A, B (Pflicht), K (Kür), N (ohne Übungsaufgabe); Einheit 20 (Thema 2 = Teil 2 eines geteilten Flugs): Etappen P, Q.
 # Kind 1 (Klasse 7), Testkind 3. Thema 3 / Einheit 30: „kann er – wiederholen“ für Kind 1.
+def _tls():
+    t = (WURZEL / 'supabase/migrations/20261123_tl_s_teilung.sql').read_text(encoding='utf-8')
+    aus = []
+    for anf in ('create or replace function schule.pflicht_schluessel(', 'create or replace function schule.pflicht_lernziele(',
+                'create or replace function schule.lernziele_anlegen('):
+        i = t.index(anf)
+        aus.append(t[i:t.index('$function$;', t.index('as $function$', i)) + len('$function$;')])
+    return '\n'.join(aus)
+
+
+TLS = _tls()
 DATEN = """
 alter table schule.thema add column teil_nr int, add column teil_von int, add column teil_stamm bigint;
 alter table schule.testsitzung add column punkte int;
@@ -64,13 +75,11 @@ alter table schule.testsitzung add column punkte int;
 alter table schule.einheit add constraint einheit_thema_id_version_key unique (thema_id, version),
   add constraint einheit_status_check check (status in ('entwurf', 'geprueft', 'freigegeben', 'ersetzt'));
 create unique index einheit_eine_freigegebene on schule.einheit (thema_id) where status = 'freigegeben';
-create or replace function schule.pflicht_lernziele(p_l bigint, p_e bigint) returns text[] language sql stable set search_path to '' as $$
-  select case when jsonb_typeof(e.inhalt#>'{bewertung,lernziele_pflicht}') = 'array' then array(select jsonb_array_elements_text(e.inhalt#>'{bewertung,lernziele_pflicht}')) end
-    from schule.einheit e where e.id = p_e $$;
-create or replace function schule.lernziele_anlegen(p_l bigint, p_e bigint) returns void language sql set search_path to '' as $$
-  insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, status, pflicht)
-  select p_l, p_e, o->>'lernziel', 'offen', (o->>'lernziel') = any(coalesce(schule.pflicht_lernziele(p_l, p_e), '{}'))
-    from schule.einheit e, jsonb_array_elements(e.inhalt->'etappen') o where e.id = p_e on conflict do nothing $$;
+-- Pflicht/Kür wie live: pflicht_schluessel, pflicht_lernziele, lernziele_anlegen aus TL-S (Repo-Texte); Status-Default 'offen'
+drop function if exists schule.lernziele_anlegen(bigint, bigint);   -- nur Nachbau: Stummel aus vtest_s_nachbau ersetzen
+alter table schule.lernender add column if not exists schulart text;
+alter table schule.lernziel_stand alter column status set default 'offen';
+""" + TLS + """
 insert into schule.lernender (id, ist_test, zeitzone) values (1, false, 'Europe/Berlin'), (3, true, 'Europe/Berlin');
 insert into schule.thema (id, teil_nr, teil_von, teil_stamm) values (1, null, null, null), (2, 2, 2, 1), (3, null, null, null), (4, null, null, null);
 insert into schule.block_thema values (1, 1), (1, 2), (2, 3);
@@ -129,7 +138,7 @@ def teil2(probe, einsp):
         # Weg (b) der Probe: keine live vorhandene Etappe ohne Übung -> Kopie der Einheit als Entwurf (N bekommt hier kurz eine Übung)
         pg.sql("insert into schule.aufgabe (id, einheit_id, pool, variante_gruppe, stufe, reihenfolge) values (131, 10, 'uebung', 'N', 2, 1);")
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'FT-A PROBELAUF bestanden – 10 Fälle ok (Etappe ohne Übung: Kopie);' in out, out
+        assert 'FT-A PROBELAUF bestanden – 12 Fälle ok (Etappe ohne Übung: Kopie);' in out, out
         pg.sql("update schule.aufgabe set freigegeben = false where id = 131;")
         # kein Testkind: Kernfälle ungeprüft -> NICHT vollständig
         pg.sql("update schule.lernender set ist_test = false where id = 3;")
@@ -138,7 +147,7 @@ def teil2(probe, einsp):
         pg.sql("update schule.lernender set ist_test = true where id = 3;")
         z0 = zustand(pg)
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'FT-A PROBELAUF bestanden – 10 Fälle ok (Etappe ohne Übung: live);' in out and 'Test möglich, nach FT-A gesperrt' in out and '"1": [{"e": 10, "offen": ["K"]}]' in out, out
+        assert 'FT-A PROBELAUF bestanden – 12 Fälle ok (Etappe ohne Übung: live);' in out and 'Test möglich, nach FT-A gesperrt' in out and '"1": [{"e": 10, "offen": ["K"]}]' in out, out
         meldung = out[out.index('FT-A PROBELAUF'):]
         assert len(meldung) <= 600, len(meldung)
         assert zustand(pg) == z0
@@ -146,7 +155,7 @@ def teil2(probe, einsp):
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
         assert out2[out2.index('FT-A PROBELAUF'):] == meldung, (out2, meldung)
         assert zustand(pg) == z0
-        fa.append('Probelauf: 10 Fälle am Testkind ok, Meldung ≤ 600 Zeichen, gleich in einer Untertransaktion, alles zurückgerollt')
+        fa.append('Probelauf: 12 Fälle am Testkind ok, Meldung ≤ 600 Zeichen, gleich in einer Untertransaktion, alles zurückgerollt')
 
         out = pg.paket(einsp)
         assert 'FT-A eingespielt' in out and '"1": [{"e": 10, "offen": ["K"]}]' in out, out[-800:]
@@ -222,6 +231,25 @@ def teil2(probe, einsp):
         r = start(pg, 1, 10, 'nachtest')
         assert r.get('grund') != 'etappen_offen', r
         fa.append('Korrektur und Nachtest ohne FT-A-Sperre')
+        # Gegenprüfung 1353: Pflicht laut aktueller Gruppenliste, gespeicherte Zeile noch Kür -> Auskunft rechnet den Abgleich vorweg (ohne zu schreiben)
+        pg.sql("""update schule.einheit set inhalt = jsonb_set(inhalt, '{bewertung,pflicht_je_schulart}', '{"gym_by": ["R", "S", "T"]}') where id = 40;
+                  insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, status, pflicht) values
+                    (1, 40, 'R', 'nachgewiesen', true), (1, 40, 'S', 'nachgewiesen', true), (1, 40, 'T', 'offen', false);
+                  insert into schule.testsitzung (lernender_id, einheit_id, art, status, abgeschlossen_am) values (1, 40, 'blocktest', 'abgeschlossen', now());""")
+        lande(pg, 1, 40, 'R'); lande(pg, 1, 40, 'S'); lande(pg, 1, 40, 'T', sitzt=False)
+        st0 = text(pg, "select string_agg(lernziel || pflicht::text, ',' order by lernziel) from schule.lernziel_stand where lernender_id = 1 and einheit_id = 40;")
+        b = start(pg, 1, 40, 'bereit')
+        assert not b['test_bereit'] and b['test_art'] == 'nachtrag' and b['offene_etappen'][0]['lernziel'] == 'T' and b['offene_etappen'][0]['pflicht'], b
+        assert text(pg, "select string_agg(lernziel || pflicht::text, ',' order by lernziel) from schule.lernziel_stand where lernender_id = 1 and einheit_id = 40;") == st0 == 'Rtrue,Strue,Tfalse'
+        r = start(pg, 1, 40)                                                   # (b) nicht gelandet: beide etappen_offen für T
+        assert r['grund'] == 'etappen_offen' and r['test_art'] == 'nachtrag' and r['offene_etappen'][0]['lernziel'] == 'T', r
+        pg.sql("update schule.lernziel_stand set pflicht = false where lernender_id = 1 and einheit_id = 40 and lernziel = 'T';")   # wieder veraltet
+        lande(pg, 1, 40, 'T')                                                  # (a) gelandet: beide Nachtrag
+        b = start(pg, 1, 40, 'bereit')
+        assert b['test_bereit'] and b['test_art'] == 'nachtrag', b
+        r = start(pg, 1, 40)
+        assert r['ok'] and [a['id'] for a in r['aufgaben']] == [422], r       # ungesehene Testkarte der Etappe T
+        fa.append('veraltete Kür-Zeile, Gruppenliste Pflicht: Auskunft rechnet den Abgleich vorweg (schreibt nichts); nicht gelandet beide etappen_offen, gelandet beide Nachtrag')
         # geteilter Flug (Teil 2 = eigene Einheit 20): nur dessen Etappen zählen
         pg.sql("select schule.lernziele_anlegen(1, 20);")
         lande(pg, 1, 20, 'P')

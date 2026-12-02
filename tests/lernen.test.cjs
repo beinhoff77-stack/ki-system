@@ -109,6 +109,7 @@ async function setup(t, opt = {}) {
     // 0.99.3 / FT-A: Auskunft schule_test_starten {art: 'bereit'} – der heutige Server kennt sie nicht („Unbekannte Testart“, 400); opt.testBereit liefert die neue Antwort
     if (b.aktion === 'schule_test_starten' && d.art === 'bereit') { (calls.bereit = calls.bereit || []).push(d);
       const tb = typeof opt.testBereit === 'function' ? opt.testBereit(d) : opt.testBereit;
+      { const ms = opt.verzoegerungJe?.('schule_test_starten:bereit', d, tb); if (ms) await new Promise((r) => setTimeout(r, ms)); } // 1361: Antwort zurückhalten
       await route.fulfill(tb ? { contentType: 'application/json', body: JSON.stringify({ ok: true, ergebnis: { ok: true, ...tb } }) } : { status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, fehler: 'Unbekannte Testart' }) }); return; }
     calls.push(b);
     let e;
@@ -10143,9 +10144,9 @@ test('1357: Reise/Abflugtafel – mit Auskunft „Etappen offen“ führt der St
 
 // ---------- 0.99.3 / Gegenprüfung 1359: Bereitschaft höchstens 30 s, Kartenstand zuerst ----------
 const RK_ALLE_GELANDET = { 15: { stufe: 'dran', im_plan: true, plan_platz: 1, alle: 'gelandet' } };
-const rk1359 = async (t, { stand = {}, testBereit = null, speicher = null } = {}) => {
+const rk1359 = async (t, { stand = {}, testBereit = null, speicher = null, verzoegerungJe = null } = {}) => {
   const basis = (aktion, e) => (aktion === 'schule_uebersicht' && e ? { ...e, einheiten: (e.einheiten || []).map((x) => (x.id === 1 ? { ...x, thema_id: 15 } : x)) } : e); // Flug Italien = Einheit 1
-  const srv = rkServer({ stand, basis }); const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, testBereit }); await page.setViewportSize({ width: 400, height: 860 });
+  const srv = rkServer({ stand, basis }); const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, testBereit, verzoegerungJe }); await page.setViewportSize({ width: 400, height: 860 });
   await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernTbSpeicher !== 'undefined');
   if (speicher) await page.evaluate(([alterMs, tb]) => lernTbSpeicher.set('1-1', { t: Date.now() - alterMs, tb }), speicher);
   const n0 = calls.bereit?.length || 0; await page.goto(origin + '/#/reise/1'); const st = page.locator('.rk-karte .rk-schwebe .rk-start'); await st.waitFor(); await page.waitForTimeout(300);
@@ -10180,7 +10181,7 @@ test('ZD-S3: mit prognose_art „grundtempo“ – Kind sieht „Grundtempo 2,3 
   require('node:fs').mkdirSync(FTA_FOTOS, { recursive: true }); const nieKind = /du: |zurzeit|schaffst du|schafft gerade/;
   const faelle = [['im_plan', ZD_GT('im_plan'), '1,3 Etappen/Lerntag\nZiel 31.01. · Grundtempo 2,3 Etappen je Lerntag', 'Ziel 31. Januar. Voraussichtlich fertig am 29. Januar, im Plan. Noch 46 Etappen, nötig 1,3 je Lerntag. Grundtempo 2,3 Etappen je Lerntag.'],
     ['zieldatum_vorbei', ZD_GT('hinterher', { zieldatum: '2026-11-30', prognose_datum: '2027-02-12', grund: 'zieldatum_vorbei', noetig_je_lerntag: null, keine_lerntage_bis_ziel: true }), 'Zieldatum vorbei\nZiel 30.11. · Grundtempo 2,3 Etappen je Lerntag', 'Ziel 30. November. Das Zieldatum ist vorbei – voraussichtlich fertig am 12. Februar. Noch 46 Etappen. Grundtempo 2,3 Etappen je Lerntag.'],
-    ['kein_grundtempo', ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02' }, noetig_je_lerntag: null }), 'Keine Prognose\nBis zum Zieldatum sind keine Lerntage eingeplant', 'Ziel 31. Januar. Keine Prognose – bis zum Zieldatum sind keine Lerntage eingeplant.']];
+    ['kein_grundtempo', ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02' }, noetig_je_lerntag: null, keine_lerntage_bis_ziel: true }), 'Keine Prognose\nBis zum Zieldatum sind keine Lerntage eingeplant', 'Ziel 31. Januar. Keine Prognose. Bis zum Zieldatum sind keine Lerntage eingeplant.']];
   for (const [name, z, text, vor] of faelle) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: 400, height: 860 }); await page.goto(origin + '/#/reise/1');
     const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click(); await page.waitForTimeout(150);
     assert.equal((await zd.locator('.zd-text p').allTextContents()).join('\n'), text, name); assert.equal(await zd.getAttribute('aria-label'), vor, name); assert.doesNotMatch(await zd.innerText() + vor, nieKind, name);
@@ -10195,4 +10196,36 @@ test('ZD-S3: mit prognose_art „grundtempo“ – Kind sieht „Grundtempo 2,3 
     const mx = (await m.innerText()).replace(/\s+/g, ' '); assert.match(mx, /Grundtempo 2,3/); assert.doesNotMatch(mx, /schafft gerade/); await zdFotoGanz(page, `${FTA_FOTOS}/zd-s3-lehrer-1366.png`); await page.close(); }
   { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('im_plan')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click();
     assert.equal((await zd.locator('.zd-text p').allTextContents()).join('\n'), '1,3 Etappen/Lerntag\nZiel 31.01. · du: 1,4', 'ohne Kennzeichen wie bisher'); await page.close(); }
+});
+
+// ---------- 0.99.3 / Gegenprüfung 1361 ----------
+test('1361 (1): überlappende Bereitschaft – eine ältere, zurückgehaltene Antwort „offen“ trifft während des Weiter-Schritts ein; der Schritt nutzt seine eigene neue Antwort (Test), die alte wird nicht gespeichert', async (t) => {
+  let n = 0; const offen = FTA_TB({ offene_etappen: [{ lernziel: 'x', titel: 'X', pflicht: true }] }), bereit = FTA_TB({ test_bereit: true });
+  const { page, calls } = await rk1359(t, { stand: RK_ALLE_GELANDET, testBereit: () => (++n === 1 ? offen : n === 2 ? offen : bereit),
+    verzoegerungJe: (a, d, tb) => (a === 'schule_test_starten:bereit' && n === 2 ? 600 : a === 'schule_reise_karte' && n >= 2 ? 1200 : 0) });
+  const r = await page.evaluate(async () => { const alt = lernTestBereitHolen(1, 1); await new Promise((ok) => setTimeout(ok, 50)); const z = await lernSchrittLaden(1); await alt;
+    const sp = lernTbAus(1, 1); return { ziel: z?.ziel, gespeichert: sp?.tb?.test_bereit ?? null }; });
+  assert.equal(r.ziel, '#/lerneinheit/1-1-test', 'Schritt mit der eigenen neuen Antwort'); assert.equal(r.gespeichert, true, 'überholte Antwort „offen“ nicht gespeichert');
+  assert.ok(calls.bereit.length >= 3, `eigene neue Abfrage (${calls.bereit.length})`);
+});
+test('1361 (2): langsames Merkheft hält den Weiter-Schritt zum Test nicht auf, wenn Karte und Bereitschaft da sind', async (t) => {
+  const { page } = await rk1359(t, { stand: RK_ALLE_GELANDET, testBereit: FTA_TB({ test_bereit: true }), verzoegerungJe: (a) => (a === 'schule_merkheft' ? 6000 : 0) });
+  const r = await page.evaluate(async () => { const t0 = performance.now(); const z = await lernSchrittLaden(1); return { ziel: z?.ziel, ms: performance.now() - t0 }; });
+  assert.equal(r.ziel, '#/lerneinheit/1-1-test'); assert.ok(r.ms < 4000, `nicht auf das Merkheft gewartet (${Math.round(r.ms)} ms)`);
+  { const knopf = await page.evaluate(() => { document.body.append(lernSchrittKnopf(1, { gross: false, klasse: 'k1361' })); return true; });
+    const k = page.locator('a.k1361'); await page.waitForFunction(() => !document.querySelector('a.k1361')?.classList.contains('lr-schritt-wartet'), null, { timeout: 4000 });
+    assert.equal(await k.getAttribute('href'), '#/lerneinheit/1-1-test', 'sichtbarer Knopf frei, bevor das Merkheft antwortet'); }
+});
+test('1361 (3)+(4): kein Grundtempo – bei keine_lerntage_bis_ziel=false historisch erklärt (Stempel, Vorlesetext, Lehrer); „gemessen seit Start“ nur aus tempo_seit_start (0,0 als Zahl), sonst keine Zeile', async (t) => {
+  const z = ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02' }, noetig_je_lerntag: 1.8, verbleibende_lerntage: 4.3, keine_lerntage_bis_ziel: false });
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click();
+    assert.equal((await zd.locator('.zd-text p').allTextContents()).join('\n'), 'Keine Prognose\nBeim Festlegen des Ziels waren bis zum Zieldatum keine Lerntage eingeplant – das Ziel wird neu festgelegt');
+    assert.equal(await zd.getAttribute('aria-label'), 'Ziel 31. Januar. Keine Prognose. Beim Festlegen des Ziels waren bis zum Zieldatum keine Lerntage eingeplant – das Ziel wird neu festgelegt.');
+    assert.doesNotMatch(await zd.getAttribute('aria-label'), /^.*Keine Prognose\. Bis zum Zieldatum/); await page.screenshot({ path: `${FTA_FOTOS}/1361-kein-grundtempo-historisch-400.png` }); await page.close(); }
+  const lehrer = async (zz) => { const { page } = await setup(t, { anpassen: zdServer(zz) }); await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lr-zd-lehrer'); await k.waitFor(); await page.waitForTimeout(300);
+    const tx = (await k.innerText()).replace(/\s+/g, ' '); await page.close(); return tx; };
+  assert.match(await lehrer(z), /keine Prognose – beim Festlegen des Ziels waren bis zum Zieldatum keine Lerntage eingeplant – Ziel neu festlegen/);
+  const tx0 = await lehrer(ZD_GT('im_plan', { tempo: { etappen_je_lerntag: 0.1 }, prognosen: { grundtempo: { tempo_seit_start: { etappen_je_lerntag: 0.04, landungen: 1 } } } }));
+  assert.match(tx0, /gemessen seit Start: 0,0 je Lerntag \(1 gelandet\)/); assert.doesNotMatch(tx0, /seit Start: 0,1/);
+  const txL = await lehrer(ZD_GT('im_plan', { tempo: { etappen_je_lerntag: 0.1 } })); assert.doesNotMatch(txL, /gemessen seit Start/, 'ohne tempo_seit_start keine Zeile (kein Fensterwert)');
 });

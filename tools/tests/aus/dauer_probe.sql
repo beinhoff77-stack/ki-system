@@ -131,7 +131,7 @@ $dsx$;
     end loop;
     if cardinality(v_falsch) > 0 then raise exception 'DAUER-S PROBELAUF ABBRUCH: %', left(array_to_string(v_falsch, ' / '), 800); end if;
   end if;
-  raise exception '%', left(format('DAUER-S PROBELAUF bestanden – %s; %s von 11 Fällen ok%s%s; Zeilen mit Dauer: %s – ALLES zurückgerollt (nichts eingespielt)',
-    case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_ok, v_kurz,
-    case when cardinality(v_nicht) > 0 then '; nicht geprüft: ' || array_to_string(v_nicht, ', ') else '' end, n_zeilen), 590);
+  raise exception '%', left(format('DAUER-S PROBELAUF %s – %s; %s von 11 Fällen ok%s; Zeilen mit Dauer: %s – ALLES zurückgerollt (nichts eingespielt)',
+    case when n_ok = 11 then 'bestanden' else 'NICHT vollständig' || case when cardinality(v_nicht) > 0 then ' (nicht geprüft: ' || array_to_string(v_nicht, ', ') || ')' else '' end end,
+    case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_ok, v_kurz, n_zeilen), 590);
 end $ds$;

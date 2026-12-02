@@ -34,7 +34,7 @@ def teil1():
     assert p.returncode == 0, p.stderr
     probe = (AUS / 'dauer_probe.sql').read_text(encoding='utf-8')
     einsp = (AUS / 'dauer_einspielen.sql').read_text(encoding='utf-8')
-    assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'PROBELAUF bestanden' in probe and 'PROBELAUF' not in einsp
+    assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'DAUER-S PROBELAUF %s' in probe and "when n_ok = 11 then 'bestanden'" in probe and 'PROBELAUF' not in einsp
     for t in (einsp, probe):
         code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
         assert not re.search(r'(?i)\b(drop|delete|truncate)\b', code)
@@ -91,6 +91,11 @@ def teil2(probe, einsp):
         z0 = z()
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
         assert 'DAUER-S PROBELAUF bestanden – angewandt; 11 von 11 Fällen ok; Zeilen mit Dauer: 0' in out, out
+        # kein Testkind: Fälle ungeprüft -> NICHT vollständig, nie „bestanden“ (Gegenprüfung 1353)
+        pg.sql("update schule.lernender set ist_test = false where id = 3;")
+        o3 = fehlerzeile(pg.paket(probe, 'ERROR:'))
+        assert 'DAUER-S PROBELAUF NICHT vollständig – angewandt; 0 von 11' in o3 and 'bestanden' not in o3, o3
+        pg.sql("update schule.lernender set ist_test = true where id = 3;")
         meldung = out[out.index('DAUER-S PROBELAUF'):]
         assert len(meldung) < 600 and z() == z0
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))

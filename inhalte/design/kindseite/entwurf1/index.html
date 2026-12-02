@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kind-Seite, Überblick – Entwurf 1 (Entwurf)</title>
+<!-- Entwurf: bindet die ECHTE style.css der App ein. Kopf = Markup aus lernKindKopf (lernen.js), Karten in der Optik von lw-ue-karte. Alle Namen und Zahlen sind erfunden. Reines JS, kein Server. -->
+<link rel="stylesheet" href="../../../../style.css">
+<style>
+.ks { max-width: 1180px; margin: 0 auto; padding: 0 0 60px; --acc: var(--accent); display: grid; gap: 10px; margin-top: 8px;
+  grid-template-columns: minmax(0, 1fr); grid-template-areas: "dran" "woche" "naech" "gesch"; }
+.ks button { min-height: 44px; overflow-wrap: normal; hyphens: manual; }
+.ks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ks-dran { grid-area: dran; } .ks-woche { grid-area: woche; } .ks-naech { grid-area: naech; } .ks-gesch { grid-area: gesch; }
+@media (min-width: 1100px) { .ks { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-areas: "dran woche" "gesch naech"; align-items: start; } }
+/* zwei flache Streifen (Optik wie lw-ue-karte, aber eine Zeile) */
+.ks-k { background: #fff; border: 1px solid #E4DED1; border-radius: 14px; padding: 8px 12px 8px 14px; min-width: 0; }
+.ks-streifen { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; min-height: 60px; }
+.ks-streifen h3 { grid-column: 1 / -1; margin: 0; }
+.ks-dran { background: #DCEAFB; border-color: #7FA8DD; }
+.ks-dr-t { font-size: 16px; color: #123B6B; font-weight: 700; line-height: 1.25; min-width: 0; }
+.ks-dr-t small { font-size: 13px; font-weight: 500; color: #3a557a; margin-left: 6px; white-space: nowrap; }
+.ks-bar { display: inline-block; vertical-align: middle; width: 56px; height: 5px; border-radius: 3px; background: #B9D0EE; overflow: hidden; margin-left: 8px; } .ks-bar i { display: block; height: 100%; background: #1F5FA8; }
+.ks-knopf { font-size: 13px; padding: 0 12px; white-space: nowrap; }
+.ks-woche.amp-gruen { box-shadow: inset 4px 0 0 #0E9F6E; }
+.ks-wz { font-size: 14px; line-height: 1.5; color: var(--text); } .ks-wz b { font-weight: 700; } .ks-wz .u { white-space: nowrap; } .ks-wz .z { color: #0E7A55; font-weight: 700; } .ks-wz .p { color: #9aa39e; padding: 0 4px; }
+/* Listen: eine Zeile je Eintrag */
+.ks-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 2px; } .ks-kopf small { font-size: 12.5px; color: #5F6B66; }
+.ks-zeile { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; border: 0; background: none; padding: 4px 2px; text-align: left; font: inherit; color: var(--text); border-radius: 8px; }
+.ks .ks-zeile:hover { background: #F5F2EA; }
+.ks-zeile i.pf { font-style: normal; flex: none; width: 12px; font-size: 11px; color: var(--muted); transition: transform .12s; } .ks-zeile[aria-expanded="true"] i.pf { transform: rotate(90deg); }
+.ks-zeile .t { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; } .ks-zeile .s { flex: none; font-size: 12.5px; color: #5F6B66; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.ks-tag { border-top: 1px solid #EDE8DB; } .ks-tag:first-of-type { border-top: 0; }
+.ks-tag > .ks-zeile .t { font-weight: 700; font-size: 14.5px; } .ks-tag > .ks-zeile .t em { font-style: normal; font-weight: 500; color: #5F6B66; font-size: 12.5px; margin-left: 6px; }
+.ks-fl { margin: 0 0 0 14px; padding: 0 0 4px; list-style: none; border-left: 2px solid #E4DED1; }
+.ks-fl > li > .ks-zeile { padding-left: 8px; } .ks-fl > li > .ks-zeile .t { font-weight: 600; }
+.ks-et { margin: 0 0 4px 22px; padding: 0 0 2px; list-style: none; }
+.ks-et li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; padding: 1px 0 1px 8px; font-size: 13.5px; color: var(--text); border-left: 2px solid #EDE8DB; }
+.ks-et li .n { min-width: 0; }
+.ks-leer { margin: 0; padding: 4px 2px 4px 14px; font-size: 12.5px; color: #8a938e; min-height: 26px; display: flex; align-items: center; background: #F5F3EC; border-radius: 6px; margin-top: 3px; }
+.ks-m { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 650; border-radius: 6px; padding: 0 6px; line-height: 19px; white-space: nowrap; flex: none; }
+.ks-m.g { background: var(--accent-soft); color: var(--accent); } .ks-m.w { background: var(--warn-bg); color: var(--warn); } .ks-m.ft { background: var(--accent); color: #fff; } .ks-m.o { background: #fff; border: 1px solid #D6D1C3; color: #7a847f; }
+.ks-mehr { width: 100%; margin-top: 4px; border: 1px dashed #D6D1C3; background: none; border-radius: 10px; color: var(--accent); font-weight: 600; font-size: 13.5px; }
+.ks-nr { flex: none; }
+.ks-nb { display: inline-block; vertical-align: middle; width: 40px; height: 4px; border-radius: 2px; background: #E4DED1; overflow: hidden; margin-left: 6px; } .ks-nb i { display: block; height: 100%; background: #1F5FA8; }
+.ks-fahr { margin-top: 6px; font-size: 12.5px; padding: 0 12px; }
+.ks-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 25; background: #22372e; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: calc(100% - 24px); } .ks-toast[hidden] { display: none; }
+@media (min-width: 560px) { .ks-streifen { min-height: 56px; } }
+</style>
+</head>
+<body data-area="lernen" class="lw-kopf-schlank">
+<nav class="area-nav" aria-label="App-Bereiche">
+  <a class="system-brand" href="#"><span aria-hidden="true">✳</span> KI-System</a>
+  <div class="area-switch"><a href="#" data-area="council">Council</a><a href="#" data-area="unterkunft">Reisen</a><a href="#" data-area="lernen" aria-current="page">Lernen</a></div>
+  <a class="area-home" href="#">Bereiche <span aria-hidden="true">↗</span></a>
+</nav>
+<header class="top">
+  <button class="iconbtn" id="btn-back" aria-label="Zurück">‹</button>
+  <h1 id="title">Was wackelt? · Testkind</h1>
+  <section class="lern-kind-kopf lw-schlank" aria-label="Seite von Testkind">
+    <nav class="lw-kinder" aria-label="Kind wechseln">
+      <button type="button" class="lw-k-pfeil" aria-label="Vorheriges Kind">‹</button>
+      <button type="button" class="lw-k-chip lw-k-aktiv" aria-current="page" aria-label="Testkind · Gymnasium · Klasse 8"><span class="lw-k-buchst" aria-hidden="true">T</span><b class="lw-k-name">Testkind</b><small class="lw-k-info">Gymnasium · Kl. 8</small></button>
+      <button type="button" class="lw-k-chip" aria-label="Kind B · Gymnasium · Klasse 5"><span class="lw-k-buchst" aria-hidden="true">B</span><b class="lw-k-name">Kind B</b><small class="lw-k-info">Gymnasium · Kl. 5</small></button>
+      <button type="button" class="lw-k-pfeil" aria-label="Nächstes Kind">›</button>
+    </nav>
+    <nav class="lern-reiter" aria-label="Bereiche">
+      <a href="#" aria-current="page">Überblick</a><a href="#">Was wackelt<b class="lw-zb" aria-label="zu besprechen">5</b></a><a href="#">Lehrplan</a>
+    </nav>
+    <div class="lern-kind-kopf-knoepfe">
+      <a class="btn lern-start" href="#" aria-label="Lernen starten: Testkind">Lernen starten ›</a>
+      <button type="button" class="lern-einstellen" aria-label="Testkind einstellen" title="Einstellen">⚙</button>
+      <span class="lern-info-oben"><a class="lern-info-link" href="#" title="So funktioniert’s">ⓘ<span class="lw-vh"> So funktioniert’s</span></a></span>
+    </div>
+    <span class="lw-mehr-ort"><button type="button" class="lw-mehr" id="mehr" aria-label="Mehr" aria-expanded="false">⋯</button>
+      <div class="lw-mehr-menue" id="mehrm" role="group" aria-label="Mehr" hidden><a href="#">Lernen starten ›</a><button type="button">⚙ Einstellen</button><a href="#">ⓘ So funktioniert’s</a></div></span>
+  </section>
+</header>
+
+<main id="main" class="view">
+  <div class="ks" id="ks"></div>
+</main>
+<div class="ks-toast" id="toast" role="status" hidden></div>
+
+<script src="daten.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nE = (n) => `${n} ${n === 1 ? 'Etappe' : 'Etappen'}`;
+const P = new URLSearchParams(location.search);
+const S = { tag: new Set(P.get('alle') === '1' ? [] : [0]), fl: new Set(), nf: new Set(), alt: P.get('alt') === '1' };
+if (P.get('auf')) { S.fl.add('0:bruch'); S.fl.add('3:fkt'); S.tag.add(3); }
+if (P.get('nauf')) S.nf.add(2);
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3500); }
+
+function summe(t) { const n = t.fl.reduce((a, f) => a + f.e.length, 0), ft = t.fl.filter((f) => f.t).length; return [n ? nE(n) : '', ft ? `${ft} Flugtest` : ''].filter(Boolean).join(' · '); }
+const marke = (a) => (a === 'w' ? '<span class="ks-m w"><span aria-hidden="true">↺</span> wieder gelandet</span>' : '<span class="ks-m g"><span aria-hidden="true">✓</span> gelandet</span>');
+function tagHtml(t) {
+  const d = datumVon(t.off), key = t.off, auf = S.tag.has(key), heute = t.off === 0;
+  return `<div class="ks-tag"><button type="button" class="ks-zeile" data-a="tag" data-k="${key}" data-id="t${key}" aria-expanded="${auf}"><i class="pf" aria-hidden="true">▸</i><span class="t">${kurz(d)}${heute ? '<em>heute</em>' : t.off === 1 ? '<em>gestern</em>' : ''}</span><span class="s">${summe(t)}</span></button>
+    ${auf ? `<ul class="ks-fl">${t.fl.map((f) => { const fk = `${t.off}:${f.f}`, fa = S.fl.has(fk);
+      return `<li><button type="button" class="ks-zeile" data-a="fl" data-k="${fk}" data-id="f${fk}" aria-expanded="${fa}"><i class="pf" aria-hidden="true">▸</i><span class="t">${esc(FLUEGE[f.f])}</span>${f.t ? '<span class="ks-m ft"><span aria-hidden="true">★</span> Flugtest bestanden</span>' : ''}<span class="s">${nE(f.e.length)}</span></button>
+        ${fa ? `<ul class="ks-et">${f.e.map(([n, a]) => `<li><span class="n">${esc(n)}</span>${marke(a)}</li>`).join('')}${f.t ? '<li><span class="n"><b>Flugtest</b></span><span class="ks-m ft"><span aria-hidden="true">★</span> bestanden</span></li>' : ''}</ul>` : ''}</li>`; }).join('')}</ul>` : ''}</div>`;
+}
+/* Tage ohne Landung: schmale graue Zeile; aufeinanderfolgende gleiche Tage werden zu einer Zeile zusammengefasst */
+function leerHtml(g) {
+  const a = datumVon(g[0].off), b = datumVon(g[g.length - 1].off), lt = g[0].lt;
+  return `<p class="ks-leer">${g.length > 1 ? `${kurz(b)} – ${kurz(a)}` : kurz(a)} · ${lt ? 'Lerntag, keine Landung' : g.length > 1 ? 'kein Lerntag' : 'kein Lerntag'}</p>`;
+}
+function liste(tage) {
+  const out = []; let g = [];
+  const fl = () => { if (g.length) out.push(leerHtml(g)); g = []; };
+  tage.forEach((t) => { const leer = !t.fl.length; if (leer && (!g.length || !!g[0].lt === !!t.lt)) g.push(t); else if (leer) { fl(); g.push(t); } else { fl(); out.push(tagHtml(t)); } });
+  fl(); return out.join('');
+}
+function zeichne() {
+  const sicht = TAGE.filter((t) => t.off < SICHT), alt = TAGE.filter((t) => t.off >= SICHT);
+  const lernAlt = alt.filter((t) => t.fl.length).length;
+  const w = WOCHE;
+  $('#ks').innerHTML = `
+  <section class="ks-k ks-dran ks-streifen" aria-label="Gerade dran"><h3 class="lw-ue-h">GERADE DRAN</h3>
+    <div class="ks-dr-t">${esc(DRAN.titel)}<small>${DRAN.g}/${DRAN.n} Etappen<span class="ks-bar" role="img" aria-label="${DRAN.g} von ${DRAN.n} Etappen gelandet"><i style="width:${DRAN.g / DRAN.n * 100}%"></i></span></small></div>
+    <button type="button" class="secondary ks-knopf" data-a="msg" data-m="Öffnet den Lehrplan beim Thema „${esc(DRAN.titel)}“.">Im Lehrplan öffnen</button></section>
+  <section class="ks-k ks-woche ks-streifen amp-${w.ampel}" aria-label="Diese Woche" style="min-height:0"><h3 class="lw-ue-h">DIESE WOCHE</h3>
+    <div class="ks-wz" style="grid-column:1/-1"><span class="u"><b>${w.lerntage}</b> ${w.lerntage === 1 ? 'Lerntag' : 'Lerntage'}</span><span class="p">·</span><span class="u"><b>${w.bordkarten}</b> Bordkarten</span><span class="p">·</span><span class="u"><b>${w.richtig} %</b> richtig</span><span class="p">·</span><span class="u z">zuletzt ${w.zuletzt}</span></div></section>
+  <section class="ks-k ks-naech" aria-label="Als nächstes"><h3 class="lw-ue-h" style="margin-bottom:2px">ALS NÄCHSTES</h3>
+    ${NAECHSTE.map((x, i) => { const g = x.e.filter((e) => e[1]).length, a = S.nf.has(x.nr);
+      return `<div><button type="button" class="ks-zeile" data-a="nf" data-k="${x.nr}" data-id="n${x.nr}" aria-expanded="${a}"><span class="lw-nr ks-nr">${x.nr}</span><span class="t">${esc(x.titel)}</span><span class="s">${g} von ${x.e.length}<span class="ks-nb" aria-hidden="true"><i style="width:${g / x.e.length * 100}%"></i></span></span></button>
+        ${a ? `<ul class="ks-et" style="margin-left:30px">${x.e.map(([n, ok]) => `<li><span class="n">${esc(n)}</span>${ok ? '<span class="ks-m g"><span aria-hidden="true">✓</span> gelandet</span>' : '<span class="ks-m o">offen</span>'}</li>`).join('')}</ul>` : ''}</div>`; }).join('')}
+    <button type="button" class="secondary ks-fahr" data-a="msg" data-m="Öffnet den Fahrplan im Reiter „Lehrplan“.">Fahrplan ändern</button></section>
+  <section class="ks-k ks-gesch" aria-label="Zuletzt geschafft"><div class="ks-kopf"><h3 class="lw-ue-h" style="margin:0">ZULETZT GESCHAFFT · JE TAG</h3><small>letzte ${SICHT} Tage</small></div>
+    ${liste(sicht)}
+    ${S.alt ? `<div style="border-top:2px solid #E4DED1;margin-top:6px"></div>${liste(alt)}` : ''}
+    <button type="button" class="ks-mehr" data-a="alt" data-k="alt" aria-expanded="${S.alt}">${S.alt ? 'Ältere ausblenden' : `Ältere anzeigen · ${lernAlt} Lerntage`}</button></section>`;
+}
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, k = t.dataset.k, id = t.dataset.id;
+  if (a === 'tag') { const n = Number(k); S.tag.has(n) ? S.tag.delete(n) : S.tag.add(n); }
+  else if (a === 'fl') { S.fl.has(k) ? S.fl.delete(k) : S.fl.add(k); }
+  else if (a === 'nf') { const n = Number(k); S.nf.has(n) ? S.nf.delete(n) : S.nf.add(n); }
+  else if (a === 'alt') { S.alt = !S.alt; }
+  else if (a === 'msg') { toast(t.dataset.m); return; }
+  zeichne(); if (id) document.querySelector(`[data-id="${id}"]`)?.focus({ preventScroll: true });
+});
+document.querySelectorAll('header a[href="#"], .area-nav a').forEach((x) => x.addEventListener('click', (ev) => ev.preventDefault()));
+$('#mehr').addEventListener('click', (ev) => { ev.stopPropagation(); const m = $('#mehrm'); m.hidden = !m.hidden; $('#mehr').setAttribute('aria-expanded', String(!m.hidden)); });
+zeichne();
+</script>
+</body>
+</html>

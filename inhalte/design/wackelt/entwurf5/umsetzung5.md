@@ -1,4 +1,4 @@
-# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5h)
+# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5i)
 
 Designer, 2.12.2026. Entwurf, nicht freigegeben. Dateien: `index.html` (Cockpit), `besprechung.html` (Besprechungsseite), `daten5.js` (gemeinsame erfundene Daten). Klickbar, reines JS, erfundene Daten „Testkind“, Mathe Klasse 8, Bruchgleichungen), Bilder: `bilder/` (390, 820, 1280; hell).
 Die Seite bindet die **echte `style.css`** ein (`../../../../style.css`) und trägt Bereichsleiste und Kind-Kopf (Markup aus `lernKindKopf`, lernen.js ~1654) statisch – so sieht sie im Rahmen der App aus. Nur die Klassen `wc-…` sind neu. **Fassung 5b (nach Rückmeldung „generell schon sehr gut“): siehe Abschnitt „5b“ ganz unten; die Abschnitte davor sind darauf angepasst.** Aufruf aus dem Repo-Ordner, Parameter `?n=10` (zehn Etappen oben), `?auf=defmenge` (Etappe offen).
@@ -119,3 +119,18 @@ Entscheidungen des Nutzers: (1) Flug-Überschriften einklappbar, (2) „n Etappe
 - **Sprung aus der Fußzeile:** öffnet nur den Flug, zu dem man springt (er wird aufgeklappt, angescrollt und kurz gelb hinterlegt); die übrigen bleiben zu. Auch die Hinweiszeile nach „Besprechen“ („jetzt unter Beobachtung“) klappt den Flug der gerade besprochenen Etappe auf, damit sie nicht versteckt ist. Auf- und Zuklappen merkt sich der Entwurf nur bis zum Neuladen.
 - „n Etappen ohne Fehler“ ist unverändert Text, nicht antippbar. Sonst nichts geändert.
 - Bilder: `30-beobachtung-zugeklappt` (alle Flüge zu, Gesamtüberblick), `29-beobachtung-nach-flug` (jetzt mit nur einem offenen Flug), 24 und 27 mit geöffneten Flügen; übrige Bilder neu aufgenommen. Geprüft bei 390/820/1000/1280: Tippflächen ≥ 44 px, kein horizontales Scrollen, keine Konsolenfehler.
+
+## 5i – Zwei gleich gebaute Bereiche; Stufenanzeige in drei Varianten
+**A) Einheitlicher Aufbau.** Das Cockpit besteht nur noch aus zwei gleich gebauten Bereichen, „Zu besprechen“ und „Unter Beobachtung“:
+Bereichskopf (Pfeil, Titel, „n Etappen“, eine Hinweiszeile) > Flug-Überschrift (einklappbar: Flugname, „n Etappen“, Stufenzeile „Stufe 1: 2 von 22 · …“ der dort liegenden Etappen) > Spaltenkopf (einmal je geöffnetem Flug) > Etappenzeilen > Fehlerzeilen. Dieselben Funktionen `flugGruppe()` und `etappe()` zeichnen beide Bereiche.
+- **Unterschied nur durch Farbe und Wort:** „Zu besprechen“ warm (Bernstein: Kopf-Tönung und 6 px Rand links), „Unter Beobachtung“ kühl (Blaugrau: Kopf-Tönung und Rand). Der Rest der Fläche bleibt neutral.
+- **Anfangszustand:** „Zu besprechen“ offen mit offenen Flügen, „Unter Beobachtung“ zu. Der Sprung aus der Fußzeile öffnet Bereich und Flug, scrollt hin und hinterlegt kurz gelb (wie 5g/5h).
+- **Entfallen (Sonderbauten):** die Zeile „n Etappen zu besprechen · m unter Beobachtung“ mit Link, die reiche Flug-Karte oben (Gesamt „x von y falsch · %“, „Schnitt des Kindes“), die Farbtönung und Randstreifen einzelner Etappenzeilen (besprochen/beobachtet/wieder da). Es bleiben als Ausnahmen: Zustands-Chips unten (besprochen/beobachtet/einzelne Fehler, „wieder da“, „in Besprechung“), der Knopf „Beobachten“ nur oben und die Fußzeile „weitere Fehler … · unter Beobachtung ›“ (Brücke nach unten) mit „n Etappen ohne Fehler“ als Text.
+- Die Gesamtzahl des Flugs steht nur noch indirekt da: gezeigte Fehler in der Stufenzeile plus Fußzeile „weitere Fehler (Stufe …)“.
+
+**B) Stufenanzeige.** Neue Seite `varianten.html`: dieselbe Flug-Karte (4 Etappen, erfundene Daten) in drei Varianten, jeweils auch in Handy-Breite (360 px, rechts neben der großen Karte; auf dem Handy selbst ist die Seite die Handy-Ansicht).
+- **A – nur Text:** eine Zeile je Etappe „3 von 14 · [St. 1] 1/6 · [St. 2] 2/8 · [St. 3] –“, Stufe als kleine farbige Marke. Am Handy bleibt es einzeilig bis ca. 3 Stufen, bricht sonst sauber vor der nächsten Marke um.
+- **B – Tabelle mit festen Spalten:** Gesamt | Stufe 1 | Stufe 2 | Stufe 3, jede Zelle „1 von 6“, Fehler > 0 fett, 0 und „–“ grau, keine Kästchenfarben, Spaltenköpfe einmal oben. Am Handy steht der Etappentitel oben, die vier Zellen darunter in gleicher Spaltenbreite (kein Querrollen).
+- **C – Balken:** je Stufe ein kurzer Balken (Anteil falsch) plus „1/6“; Gesamt rechts neben dem Titel (Handy: eigene Zeile).
+- **Im Cockpit eingebaut: B.** Oben im Cockpit steht „Varianten ansehen“. Prozentzahl je Etappe entfällt.
+- Bilder: `31-varianten-a`, `32-varianten-b`, `33-varianten-c` (390/820/1280); Cockpit-Bilder 01–05, 10–15, 20, 24–30 neu. Geprüft bei 390/820/1000/1280: Tippflächen ≥ 44 px, kein horizontales Scrollen, keine Konsolenfehler (Cockpit und Varianten).

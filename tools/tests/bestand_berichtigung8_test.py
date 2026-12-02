@@ -59,6 +59,9 @@ def teil1():
     pa, pb = B.daten('a'), B.daten('b')
     alle = pa + pb
     assert B.mit_kennnummern(alle) and len({p['live']['id'] for p in alle}) == len(alle)
+    assert {p['bb']: len(p['fb_alt']) for p in alle if p['fb_alt']} == {'BB8-124': 3}, 'alte Fehlbilder nur bei BB8-124 (KL7-L)'
+    assert [(f['nr'], f['art'], f['wert'], f['text']) for f in next(p for p in alle if p['bb'] == 'BB8-124')['fb_alt']] == \
+        [(1, 'index', '0', 'Reihenfolge für wichtig gehalten'), (2, 'index', '1', 'unnötige Bedingung'), (3, 'index', '3', 'unnötige Bedingung')]
     ks = [p['kennung'] for p in alle] + [x['kennung_neu'] for x in B.RESERVIERT]
     fremd = B.fremde_kennungen()
     assert len(set(ks)) == len(ks) and not set(ks) & fremd
@@ -118,6 +121,10 @@ def aufbauen(pg, alle):
     for p in alle:
         satz += (f"update schule.aufgabe set id = {ids[p['bb']]} where einheit_id = {p['e']} and pool = 'uebung' and variante_gruppe = '{p['l']}' "
                  f"and frage = $j${json.dumps(p['af'], ensure_ascii=False)}$j$::jsonb and loesung = $j${json.dumps(p['ao'])}$j$::jsonb;\n")
+    for p in alle:                            # alte Fehlbilder wie live (KL7-L hat sie für BB8-124 geschrieben)
+        for f in p['fb_alt']:
+            satz += (f"insert into schule.aufgabe_fehlbild (aufgabe_id, nr, art, luecke, wert, beschreibung, fehlbild, regel) values ({ids[p['bb']]}, {f['nr']}, "
+                     f"{B1.q(f['art'])}, {'null' if f['luecke'] is None else f['luecke']}, {B1.q(f['wert'])}, {B1.q(f['text'])}, {B1.q(f['fehlbild'])}, {B1.q(f['regel'])});\n")
     pg.sql(satz + "alter table schule.aufgabe enable trigger aufgabe_schutz;\nselect setval(pg_get_serial_sequence('schule.aufgabe', 'id'), (select max(id) from schule.aufgabe));\n")
     return ids
 

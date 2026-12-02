@@ -194,7 +194,7 @@ def daten(teil, ohne_kennnummern=False, live_ids=None):
         p['gruppe'] = f'BB8{teil.upper()}'
         arow = lesen(WURZEL / p['datei'])['aufgaben'][p['alt_idx']]
         p['soll_alt'] = {'tipp': arow.get('h'), 'loesungsweg': arow.get('w')}
-        p['fb_alt'] = []
+        p['fb_alt'] = fb_alt_kl7l(p['datei'], p['alt_idx'], arow)        # Themen-Aufgaben: keine Fehlbilder, außer KL7-L hat sie geschrieben
         assert live['einheit_id'] == p['e'] and live['stufe'] == p['s'] and live['pool'] == p['pool'] and live['antworttyp'] == p['y'], p['bb']
         assert p['row']['p'] == p['pool'] == arow['p'] == v['pool_alt'] == v['pool_neu'] == 'uebung', (p['bb'], 'Vorrat alt ≠ neu')
         assert p['row'].get('t') == live.get('teilfaehigkeit'), (p['bb'], 'Teilfähigkeit neu ≠ alt')
@@ -205,6 +205,17 @@ def daten(teil, ohne_kennnummern=False, live_ids=None):
                          '(Probelauf live möglich, Einspielen gesperrt).')
     if not fehlt: assert len({p['live']['id'] for p in paare}) == len(paare), 'Kennnummer doppelt'
     return paare
+
+
+def fb_alt_kl7l(datei, idx, arow):
+    """Alte Fehlbilder einer Themen-Aufgabe, wie KL7-L sie geschrieben hat (tools/kl7l_sql.py: inhalte/plan/luecken-kl7-rs-fehlbilder.json über
+    regelbezug_sql.fehlbilder). Betrifft BB8-124 (52855; live gelesen 02.12.: genau diese drei). Sonst []. Das Paket vergleicht feldweise (nicht als Text)."""
+    schl = f'T:{Path(datei).stem}#{idx}'
+    e = next((x for x in lesen(WURZEL / 'inhalte/plan/luecken-kl7-rs-fehlbilder.json')['aufgaben'] if x['schluessel'] == schl), None)
+    if e is None: return []
+    gut, weg = R.fehlbilder(e, {k: v for k, v in arow.items() if k not in ('c', 'zahl')})
+    assert not weg and gut, (schl, dict(weg))
+    return gut
 
 
 def mit_kennnummern(paare):
@@ -248,7 +259,7 @@ def abbildung(paare_je_teil):
     for teil, paare in paare_je_teil.items():
         a = B1.abbildung(paare)['aufgaben']
         for x, p in zip(a, paare):
-            x.update(teil=teil, gruppe=p['gruppe'], vorgaenger_id_live=p['live'].get('id'), vorrat_alt='uebung', vorrat_neu='uebung', fehlbilder_alt=0)
+            x.update(teil=teil, gruppe=p['gruppe'], vorgaenger_id_live=p['live'].get('id'), vorrat_alt='uebung', vorrat_neu='uebung', fehlbilder_alt=len(p['fb_alt']))
         out['aufgaben'] += a
     if 'b' not in paare_je_teil: out['teil_b_offen'] = f'{TEILE["b"]} Paare; Einheit fehlt für {", ".join(einheiten_fehlen("b"))}'
     else: out.pop('teil_b_offen')

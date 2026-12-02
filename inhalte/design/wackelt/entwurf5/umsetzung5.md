@@ -1,4 +1,4 @@
-# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5i)
+# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5j)
 
 Designer, 2.12.2026. Entwurf, nicht freigegeben. Dateien: `index.html` (Cockpit), `besprechung.html` (Besprechungsseite), `daten5.js` (gemeinsame erfundene Daten). Klickbar, reines JS, erfundene Daten „Testkind“, Mathe Klasse 8, Bruchgleichungen), Bilder: `bilder/` (390, 820, 1280; hell).
 Die Seite bindet die **echte `style.css`** ein (`../../../../style.css`) und trägt Bereichsleiste und Kind-Kopf (Markup aus `lernKindKopf`, lernen.js ~1654) statisch – so sieht sie im Rahmen der App aus. Nur die Klassen `wc-…` sind neu. **Fassung 5b (nach Rückmeldung „generell schon sehr gut“): siehe Abschnitt „5b“ ganz unten; die Abschnitte davor sind darauf angepasst.** Aufruf aus dem Repo-Ordner, Parameter `?n=10` (zehn Etappen oben), `?auf=defmenge` (Etappe offen).
@@ -134,3 +134,13 @@ Bereichskopf (Pfeil, Titel, „n Etappen“, eine Hinweiszeile) > Flug-Überschr
 - **C – Balken:** je Stufe ein kurzer Balken (Anteil falsch) plus „1/6“; Gesamt rechts neben dem Titel (Handy: eigene Zeile).
 - **Im Cockpit eingebaut: B.** Oben im Cockpit steht „Varianten ansehen“. Prozentzahl je Etappe entfällt.
 - Bilder: `31-varianten-a`, `32-varianten-b`, `33-varianten-c` (390/820/1280); Cockpit-Bilder 01–05, 10–15, 20, 24–30 neu. Geprüft bei 390/820/1000/1280: Tippflächen ≥ 44 px, kein horizontales Scrollen, keine Konsolenfehler (Cockpit und Varianten).
+
+## 5j – zurück zu den farbigen Stufenkästchen (flach, eine Zeile)
+Entscheidung des Nutzers: Fehleranzeige wieder wie 5h, Aufbau aus 5i bleibt.
+- **Etappenzeile:** „3 / 14“ mit „21 %“, rechts drei Stufenkästchen (hell-/mittel-/dunkelblau, „–“ grau, 0 grau). Fehler und Anzahl stehen jetzt **nebeneinander in einer Zeile** („1/6“, „2/8“, 14 px fett), die Kästchen sind dafür breiter und flacher (68 × 30 px am großen Bildschirm, 64 × 30 px am Handy; vorher 34 × 38 px mit zwei Zeilen).
+- **Spaltenköpfe:** „St.1 St.2 St.3“ einmal über den Kästchen, unter jeder geöffneten Flug-Überschrift (am großen Bildschirm zusätzlich „Etappe“ und „falsch“).
+- **Handy (390 px):** In der ersten Zeile stehen Titel (mit Warum-Zeile) und „3 / 14 · 21 %“; die drei Kästchen stehen **in allen Zeilen einheitlich in einer zweiten Zeile** unter dem Titel, die Spaltenköpfe darüber im selben Raster. Ab 760 px stehen alle in einer Zeile.
+- **Flug-Überschrift (in beiden Bereichen gleich):** Name, „n Etappen“, „13 von 88 falsch · 15 %“ (ohne „Schnitt des Kindes“), darunter die Stufenzeile mit kleinen Kästchen „1 3/40 · 2 6/30 · 3 4/18“ (Werte des ganzen Flugs; gezeigte + „weitere“ in der Fußzeile = Flug).
+- **Entfernt:** Tabelle (Variante B) im Cockpit, Link „Varianten ansehen“, `varianten.html` und ihre Bilder 31–33.
+- **Unverändert aus 5i:** zwei gleich gebaute aufklappbare Bereiche (warm/kühl), einklappbare Flüge, Anfangszustand, Fußzeile mit Sprung, Zustands-Chips.
+- Geprüft bei 390/820/1000/1280: Tippflächen ≥ 44 px, kein horizontales Scrollen, keine Konsolenfehler. Bilder 01–05, 10–15, 20, 24–30 neu.

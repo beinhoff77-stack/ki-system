@@ -19,19 +19,25 @@
 .wc-ak[aria-expanded="true"] .wc-fn i { transform: rotate(90deg); }
 .wc-ak .wc-anz { font-size: 14px; font-weight: 650; color: var(--text); white-space: nowrap; }
 .wc-ak small { grid-column: 1 / -1; padding-left: 20px; font-size: 12.5px; color: var(--muted); font-weight: 400; }
-.wc-spalten, .wc-z { display: grid; grid-template-columns: 44px repeat(4, minmax(0, 1fr)); column-gap: 4px; align-items: center; }
+.wc-spalten, .wc-z { display: grid; grid-template-columns: 44px minmax(0, 1fr) 62px; column-gap: 4px; align-items: center; }
 .wc-spalten { padding: 5px 10px 2px 0; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--border); }
-.wc-spalten span { text-align: center; } .wc-spalten .wc-sp1 { display: none; }
+.wc-spalten > span:nth-child(2), .wc-spalten > span:nth-child(3) { display: none; }
+.wc-sb { display: grid; grid-template-columns: repeat(3, 64px); gap: 4px; grid-column: 2 / -1; }
+.wc-spalten .wc-sb { text-align: center; }
 .wc-z { min-height: 60px; padding: 4px 10px 4px 0; cursor: pointer; }
-.wc-z .wc-ck { grid-row: 1 / 3; align-self: start; }
-.wc-z .wc-tt { grid-column: 2 / -1; min-width: 0; }
-.wc-c { text-align: center; font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; color: var(--text); padding-bottom: 6px; }
-.wc-c.n, .wc-c.x { font-weight: 400; color: #7d877f; }
-.wc-fs { display: flex; flex-wrap: wrap; gap: 0 12px; flex-basis: 100%; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; } .wc-fst { white-space: nowrap; }
+.wc-z .wc-ck { grid-row: 1 / 3; align-self: start; } .wc-z .wc-tt { grid-column: 2; min-width: 0; } .wc-z .wc-zahl { grid-column: 3; grid-row: 1; } .wc-z .wc-sb { grid-row: 2; padding-bottom: 6px; }
+.wc-b { display: grid; place-items: center; height: 30px; border-radius: 7px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; background: var(--surface-muted); color: #7d877f; }
+.wc-b.s1, .wc-s.s1 { background: var(--s1bg); color: var(--s1); } .wc-b.s2, .wc-s.s2 { background: var(--s2bg); color: var(--s2); } .wc-b.s3, .wc-s.s3 { background: var(--s3bg); color: var(--s3); }
+.wc-zahl { text-align: center; font-size: 13.5px; line-height: 1.2; font-variant-numeric: tabular-nums; } .wc-zahl b { display: block; font-weight: 650; } .wc-zahl span { font-size: 12px; color: var(--muted); }
+.wc-agk .wc-fz { flex-basis: 100%; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; } .wc-agk .wc-fz b { color: var(--text); font-weight: 650; }
+.wc-fs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; flex-basis: 100%; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; } .wc-fst { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.wc-fs .wc-s { width: 18px; height: 18px; font-size: 11.5px; border-radius: 5px; display: grid; place-items: center; font-weight: 700; }
 @media (min-width: 760px) {
-  .wc-spalten, .wc-z { grid-template-columns: 52px minmax(0, 1fr) repeat(4, 84px); column-gap: 6px; }
-  .wc-spalten .wc-sp1 { display: block; text-align: left; }
-  .wc-z .wc-ck { grid-row: 1; align-self: center; } .wc-z .wc-tt { grid-column: 2; } .wc-c { padding-bottom: 0; font-size: 14px; }
+  .wc-spalten, .wc-z { grid-template-columns: 52px minmax(0, 1fr) 100px 212px; column-gap: 8px; }
+  .wc-spalten > span:nth-child(2), .wc-spalten > span:nth-child(3) { display: block; } .wc-spalten > span:nth-child(3) { text-align: center; }
+  .wc-sb { grid-template-columns: repeat(3, 68px); grid-column: 4; }
+  .wc-z .wc-ck { grid-row: 1; align-self: center; } .wc-z .wc-zahl { grid-column: 3; } .wc-z .wc-sb { grid-row: 1; padding-bottom: 0; }
+  .wc-zahl b, .wc-zahl span { display: inline; font-size: 14px; } .wc-zahl span { margin-left: 6px; }
 }
 /* ---------- Entwurf 5: nur Klassen wc-… (Cockpit). Farben der App: --surface, --border, --muted, --accent, --warn aus style.css ---------- */
 .wc { max-width: 920px; margin: 0 auto; padding-bottom: 190px;
@@ -86,7 +92,6 @@
 .wc-agk { width: 100%; min-height: 44px; border: 0; border-radius: 0; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 9px 14px 6px; background: rgb(244 242 235 / 70%); }
 .wc-agn i { font-style: normal; display: inline-block; width: 14px; font-size: 12px; color: var(--muted); transition: transform .12s; } .wc-agk[aria-expanded="true"] .wc-agn i { transform: rotate(90deg); }
 .wc-agn { font-size: 15px; font-weight: 700; color: var(--text); } .wc-aga { font-size: 12.5px; color: var(--muted); }
-.wc-agk .wc-fs { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .wc-ag.hl .wc-agk { animation: wchl 2.6s ease-out; } .wc-ag.hl .wc-e { animation: wchl 2.6s ease-out; }
 @keyframes wchl { 0%, 55% { background-color: #fbefb8; } 100% { background-color: transparent; } }
 .wc-ag .wc-e:first-child { border-top: 1px solid var(--border); }
@@ -201,7 +206,8 @@ function etappe(e) {
   return `<li class="wc-e" data-e="${e.id}"><div class="wc-z" data-a="zeile" data-id="${e.id}">
     <label class="wc-ck"><input type="checkbox" data-a="e" data-id="${e.id}" data-k="e:${e.id}" ${k === n ? 'checked' : ''} aria-label="Etappe wählen: ${esc(e.titel)}" ${0 < k && k < n ? 'data-teil="1"' : ''}></label>
     <div class="wc-tt"><button type="button" class="wc-t" data-a="auf" data-id="${e.id}" data-k="t:${e.id}" aria-expanded="${auf}"><span class="wc-tx">${esc(e.titel)}<i aria-hidden="true">▸</i>${INB.has(e.id) ? ' <span class="wc-inb">in Besprechung</span>' : ''}${e.wieder ? ' <span class="wc-wieder"><span aria-hidden="true">↺</span> wieder da</span>' : ''}<span class="wc-warum">${warum}</span></span></button></div>
-    ${[['Gesamt', n, e.ant], ['Stufe 1', st[0], e.st[0]], ['Stufe 2', st[1], e.st[1]], ['Stufe 3', st[2], e.st[2]]].map(([h, x, tot], i) => (tot ? `<span class="wc-c${x ? '' : ' n'}" title="${h}: ${x} von ${tot} falsch">${x} von ${tot}</span>` : `<span class="wc-c x" title="${h}: keine Aufgaben">–</span>`)).join('')}</div>
+    <div class="wc-zahl"><b>${n} / ${e.ant}</b><span>${Math.round(n / e.ant * 100)} %</span></div>
+    <div class="wc-sb" aria-label="Je Stufe falsch von bearbeitet: ${st.map((x, i) => `Stufe ${i + 1}: ${e.st[i] ? x + ' von ' + e.st[i] : 'keine Aufgaben'}`).join(', ')}">${st.map((x, i) => (e.st[i] ? `<span class="wc-b${x ? ' s' + (i + 1) : ''}">${x}/${e.st[i]}</span>` : '<span class="wc-b">–</span>')).join('')}</div></div>
   ${auf ? `<div class="wc-panel"><div class="wc-ph"><span>${esc(e.verlauf || '')}</span><span class="wc-leg" aria-label="Zeit im Vergleich zu üblich">Zeit: <b style="color:var(--zg)">● üblich</b> · <b style="color:var(--zy)">▲ länger</b> · <b style="color:var(--zr)">▲▲ viel länger</b></span></div>
     <ul class="wc-fl">${e.f.map((f) => fehlerZeile(e, f)).join('')}</ul>
     <div class="wc-akt${ab ? ' eins' : ''}"><button type="button" class="wc-prim" data-a="bespr" data-id="${e.id}" data-k="b:${e.id}">Besprechen<small>${k ? `${k} gewählt` : `alle ${n} wählen`}</small></button>
@@ -212,11 +218,11 @@ let HL = null;
 const nE = (n) => `${n} ${n === 1 ? 'Etappe' : 'Etappen'}`;
 function flugGruppe(art, id, es, oben) {
   const F = FLUEGE[id], key = art + ':' + id, auf = S.fo.has(key);
-  const sf = [0, 1, 2].map((i) => [es.reduce((a, e) => a + stufen(e)[i], 0), es.reduce((a, e) => a + e.st[i], 0)]);
   const zahl = art === 'zb' ? `${es.length} von ${F.etappen} Etappen` : `${nE(es.length)}${oben.includes(id) ? ' · auch oben' : ''}`;
-  return `<div class="wc-ag${art === 'ub' && HL === id ? ' hl' : ''}" id="${art === 'ub' ? 'ag-' : 'zg-'}${id}"><button type="button" class="wc-agk" data-a="agtoggle" data-id="${key}" data-k="ag:${key}" aria-expanded="${auf}" aria-label="${esc(F.name)}, ${zahl}"><span class="wc-agn"><i aria-hidden="true">▸</i>${esc(F.name)}</span><span class="wc-aga">${zahl}</span>
-    <span class="wc-fs" aria-label="Je Stufe falsch von bearbeitet, nur diese Etappen">${sf.map((x, i) => `<span class="wc-fst">Stufe ${i + 1}: ${x[1] ? `${x[0]} von ${x[1]}` : '–'}</span>`).join('')}</span></button>
-    ${auf ? `<div class="wc-spalten" aria-hidden="true"><span></span><span class="wc-sp1">Etappe</span><span>Gesamt</span><span>Stufe 1</span><span>Stufe 2</span><span>Stufe 3</span></div><ul style="margin:0;padding:0">${es.map(etappe).join('')}</ul>${art === 'zb' ? rest(id, es) : ''}` : ''}</div>`;
+  return `<div class="wc-ag${art === 'ub' && HL === id ? ' hl' : ''}" id="${art === 'ub' ? 'ag-' : 'zg-'}${id}"><button type="button" class="wc-agk" data-a="agtoggle" data-id="${key}" data-k="ag:${key}" aria-expanded="${auf}" aria-label="${esc(F.name)}, ${zahl}, ${F.f} von ${F.a} falsch"><span class="wc-agn"><i aria-hidden="true">▸</i>${esc(F.name)}</span><span class="wc-aga">${zahl}</span>
+    <span class="wc-fz"><b>${F.f} von ${F.a} falsch · ${Math.round(F.f / F.a * 100)} %</b></span>
+    <span class="wc-fs" aria-label="Je Stufe falsch von bearbeitet">${[0, 1, 2].map((i) => `<span class="wc-fst"><span class="wc-s s${i + 1}">${i + 1}</span>${F.as[i] ? `${F.fs[i]}/${F.as[i]}` : '–'}</span>`).join('<span aria-hidden="true">·</span>')}</span></button>
+    ${auf ? `<div class="wc-spalten" aria-hidden="true"><span></span><span>Etappe</span><span>falsch</span><span class="wc-sb"><span>St.1</span><span>St.2</span><span>St.3</span></span></div><ul style="margin:0;padding:0">${es.map(etappe).join('')}</ul>${art === 'zb' ? rest(id, es) : ''}` : ''}</div>`;
 }
 function bereich(art, titel, hinweis, items, ids, oben) {
   const offen = art === 'zb' ? S.zb : S.ablage;
@@ -245,7 +251,7 @@ function zeichne() {
   const ids = [...new Set(L.map((e) => e.flug))].sort((a, b) => FLUEGE[a].n - FLUEGE[b].n);
   const alle = [...new Set(A.map((e) => e.flug))], idsA = [...ids.filter((i) => alle.includes(i)), ...alle.filter((i) => !ids.includes(i)).sort((a, b) => FLUEGE[a].n - FLUEGE[b].n)];
   L.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
-  $('#wc').innerHTML = `<p class="wc-leg0">Zahlen: falsch von bearbeitet. Stufe 1–3 = Schwierigkeit. <a href="varianten.html">Varianten ansehen</a></p>
+  $('#wc').innerHTML = `<p class="wc-leg0">Stufe 1–3 = Schwierigkeit. Zahlen: falsch / bearbeitet.</p>
   ${bereich('zb', 'Zu besprechen', 'Etappen, in denen jetzt Fehler anstehen. Wählen und besprechen.', L, ids, ids)}
   ${bereich('ub', 'Unter Beobachtung', 'Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt sie zurück nach oben. Hier lassen sie sich direkt für die Besprechung wählen.', A, idsA, ids)}
   <section class="wc-frueh" id="besp" aria-label="Frühere Besprechungen"><button type="button" data-a="besptoggle" data-k="frueh" aria-expanded="${S.besp}"><i aria-hidden="true">▸</i>Frühere Besprechungen · ${BA.length}</button>

@@ -157,7 +157,7 @@ declare
   v_vor jsonb; v_nach jsonb; v_kinder jsonb := '[]'::jsonb; v_wo jsonb := '[]'::jsonb; v_stop text[] := '{}'; v_ziel jsonb := '[]'::jsonb; v_kurz jsonb;
   v_n_fb int := 0; v_n_lz int := 0; v_ab_vor int; v_ab_nach int; v_befund text[] := '{}'; v_zu record; v_nneu int := 0; v_gruppe text;
   v_w_vor jsonb; v_w_nach jsonb; v_err text; v_msg text; v_rb text; v_zd jsonb := '[]'::jsonb;
-  v_ft jsonb := '[]'::jsonb; v_ft_n int[] := '{0,0,0,0}'; v_ftm text := '';
+  v_ft jsonb := '[]'::jsonb; v_ue jsonb := '[]'::jsonb; v_uem text := ''; v_ft_n int[] := '{0,0,0,0}'; v_ftm text := '';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '300s', true);
   -- 0. Vorbedingungen
@@ -371,7 +371,20 @@ begin
       v_b := (select y from jsonb_array_elements(v_v->'teile') y where y->'th' = f->'th');
       if (v_b->>'stufe' in ('komplett', 'wiederholung') and coalesce(f->>'stufe', '') not in ('komplett', 'wiederholung'))
          or (v_b->>'route' = 'fertig' and (v_b->>'pflicht_offen')::int = 0 and (f->>'pflicht_offen')::int > 0) then
-        v_wo := v_wo || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th', 'vorher', v_b, 'nachher', f); end if;
+        -- ERWARTETER Übergang (Entscheidung des Nutzers, Thema 99): Flugtest schon bestanden, Ursache NUR die neue Pflicht-Etappe herleiten (Gruppe gym_by),
+        -- Stufe wiederholung/komplett -> dran, offene Pflicht danach genau diese Etappe. Jeder andere Wechsel bleibt „wieder offen“ (Abbruch).
+        if f->>'th' = (select th::text from kl_ziel where lz = 'herleiten') and (f->'neue_pflicht') ? 'herleiten' and (f->>'flugtest')::boolean
+           and v_b->>'stufe' in ('komplett', 'wiederholung') and f->>'stufe' = 'dran' and (f->>'pflicht_offen')::int = jsonb_array_length(f->'neue_pflicht')
+           and (v_b->>'pflicht_offen')::int = 0 then
+          v_ue := v_ue || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th',
+                    'stufe_vorher', v_b->'stufe', 'stufe_nachher', f->'stufe', 'etappen_vorher', v_b->'etappen', 'etappen_nachher', f->'etappen',
+                    'gelandet_vorher', v_b->'gelandet', 'gelandet_nachher', f->'gelandet', 'ziel_vorher', v_v->'ziel', 'ziel_nachher', x->'ziel',
+                    'test_bereit_nachher', f->'test_bereit', 'test_art_nachher', f->'test_art', 'neue_pflicht', f->'neue_pflicht');
+          v_uem := v_uem || format(' K%s %s>%s Z%s>%s tb=%s', x->>'l', v_b->>'stufe', f->>'stufe', v_b->>'etappen', f->>'etappen', coalesce(f->>'test_art', '-'));
+        else
+          v_wo := v_wo || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th', 'vorher', v_b, 'nachher', f);
+        end if;
+      end if;
       -- Pflicht je Kind passt zur Gruppe
       for r in select * from kl_ziel where th = (f->>'th')::bigint loop
         if ((f->'pflicht') ? r.lz) is distinct from (coalesce(r.x->'pflicht' ? v_gruppe, false)) then
@@ -400,7 +413,7 @@ begin
   if cardinality(fehler) > 0 then raise exception 'LUECKEN58 ABBRUCH – nichts geändert: %', array_to_string(fehler, ' | '); end if;
   v_kurz := jsonb_build_object('zustand', case v_zustand when 'alt' then 'eingespielt' else 'schon eingespielt, nichts geändert' end,
     'schreiber_commit', '@@COMMIT@@', 'einheiten', (select jsonb_object_agg(lz, jsonb_build_object('thema', th, 'einheit', e, 'land', land)) from kl_ziel),
-    'ft_a', v_ft, 'aufgaben', v_nneu, 'fehlbilder_neu', v_n_fb, 'lernziel_zeilen_neu', v_n_lz, 'wieder_offen', jsonb_array_length(v_wo), 'vorpruefung', to_jsonb(v_befund),
+    'ft_a', v_ft, 'erwartete_uebergaenge', v_ue, 'aufgaben', v_nneu, 'fehlbilder_neu', v_n_fb, 'lernziel_zeilen_neu', v_n_lz, 'wieder_offen', jsonb_array_length(v_wo), 'vorpruefung', to_jsonb(v_befund),
     'zuordnungen_der_teile', (select jsonb_object_agg(q.th, q.z) from (select z0.thema_id th, jsonb_agg(jsonb_build_object('eintrag', z0.eintrag_id, 'pruefstatus', z0.pruefstatus, 'etappen', z0.etappen) order by z0.eintrag_id) z
                                from schule.zuordnung z0 where z0.thema_id in (select th from kl_ziel) group by z0.thema_id) q));
   if jsonb_array_length(v_wo) > 0 then v_stop := v_stop || format('ein geflogener Flug würde wieder offen: %s', left(v_wo::text, 400)); end if;
@@ -413,6 +426,7 @@ begin
   -- Nach dem Rollback: Schreib-Zähler wie vorher? (zählt auch in einer umschließenden Untertransaktion richtig, weil nur Daten verglichen werden)
   v_w_nach := pg_temp.kl_zaehler();
   v_rb := case when v_w_nach = v_w_vor then 'ok' else 'FEHLT: ' || (select string_agg(k, ',') from jsonb_each_text(v_w_nach) n(k, v) where v_w_vor->>k is distinct from n.v) end;
+  raise notice 'L58 erwartete Übergänge Thema 99 (herleiten): %', v_ue::text;
   raise notice 'L58 FT-A je Kind: %', v_ft::text;
   raise notice 'L58 Bericht – Kurz: % – Stopp: % – wieder offen: % – je Kind: % – Zähler vorher %, nachher %', v_kurz::text, array_to_string(v_stop, ' | '), v_wo::text, v_kinder::text, v_w_vor::text, v_w_nach::text;
   v_msg := case
@@ -420,7 +434,7 @@ begin
     when cardinality(v_stop) > 0 then format('L58 PROBELAUF NICHT bestanden (Einspielen würde abbrechen): %s', array_to_string(v_stop, ' | '))
     when v_rb <> 'ok' then 'L58 PROBELAUF NICHT bestanden: Rollback unvollständig'
     else 'L58 PROBELAUF bestanden' end;
-  v_msg := left(v_msg, 240) || format(' – Zustand %s, %s Aufgaben, %s Fehlbilder neu, wieder offen %s, Rollback %s (nichts eingespielt) – FT-A: Flugtest bestanden %s, Nachtrag entsteht %s, Test verliert %s, ungesehen fehlt %s;%s',
-                                      coalesce(v_zustand, '?'), v_nneu, v_n_fb, jsonb_array_length(v_wo), left(v_rb, 40), v_ft_n[1], v_ft_n[2], v_ft_n[3], v_ft_n[4], left(v_ftm, 150));
+  v_msg := left(v_msg, 200) || format(' – Zustand %s, %s Aufgaben, %s Fehlbilder neu, wieder offen %s, Rollback %s (nichts eingespielt) – FT-A: Flugtest bestanden %s, Nachtrag entsteht %s, Test verliert %s, ungesehen fehlt %s;%s – Übergang 99 erwartet %s:%s',
+                                      coalesce(v_zustand, '?'), v_nneu, v_n_fb, jsonb_array_length(v_wo), left(v_rb, 40), v_ft_n[1], v_ft_n[2], v_ft_n[3], v_ft_n[4], left(v_ftm, 90), jsonb_array_length(v_ue), left(v_uem, 110));
   raise exception '%', left(v_msg, 590);
 end $l58$;

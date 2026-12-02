@@ -831,3 +831,9 @@ if __name__ == '__main__':
     from _aufloesen import aufloesen_datei
     aufloesen_datei('groessen.proportional')
 # ---- AUFLOESEN ENDE ----
+
+# ---- LUECKEN58 (02.12., Auftrag schreiber-luecken58, siehe _luecken58.py): zuletzt, setzt neue Karten ein und hängt Aufgaben an ----
+if __name__ == '__main__':
+    from _luecken58 import anhaengen as _l58_anhaengen
+    _l58_anhaengen('groessen.proportional')
+# ---- LUECKEN58 ENDE ----

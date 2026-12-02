@@ -1,11 +1,12 @@
 // lernen-api (Werkstatt #150, Claude): Schnittstelle der App für „Lernen Schule“.
 // Gleiche Anmeldung wie app-api (Sitzungs-Token -> app.sitzung), ruft nur die api.schule_*-Funktionen als council_mcp auf.
 // Die Datenbank prüft Zugriff (schule.zugriff) und Sichtbarkeit (Entwürfe nur fürs Testkind) bei jeder Aktion.
-// v0.10.1 (vorbereitet, NICHT ausgeliefert; erst nach DAUER-S = 20261219_dauer_s_antwortdauer.sql in der Datenbank): schule_uebung_pruefen und
-//         schule_test_antwort nehmen optional dauer_ms (ganze Zahl, ms) und dauer_unterbrochen (boolean) an und legen sie als transaktionslokale Einstellung
-//         schule.antwort_dauer / schule.antwort_unterbrochen ab; der Trigger versuch_dauer speichert sie an der Antwort. Sonst unverändert gegenüber 0.10.0.
-//         Ohne DAUER-S in der Datenbank schadet die Einstellung nicht (niemand liest sie).
-// v0.10.0 (vorbereitet, NICHT ausgeliefert; erst nach ADVENT-S = 20261209_advent_s.sql in der Datenbank): Adventskalender – Kind: schule_advent_stand,
+// v0.10.1 (vorbereitet, NICHT ausgeliefert; erst nach DAUER-S = 20261219_dauer_s_antwortdauer.sql in der Datenbank; setzt auf die ausgelieferte 0.10.0 auf):
+//         schule_uebung_pruefen und schule_test_antwort nehmen optional dauer_ms (ganze Zahl, ms) und dauer_unterbrochen (boolean) an und legen sie bei JEDEM
+//         dieser Aufrufe als transaktionslokale Einstellung schule.antwort_dauer / schule.antwort_unterbrochen ab ('-' = nicht gemessen); der Trigger
+//         versuch_dauer speichert sie an der neuen Antwort bzw. erneuert beide bei einer geänderten Testantwort. Sonst unverändert gegenüber 0.10.0.
+//         Ohne DAUER-S in der Datenbank schadet die Einstellung nicht (niemand liest sie). Hinweis zu neu_zaehlen berichtigt (ZD-S2 Fassung 4: kein Soll/Ist).
+// v0.10.0 (ausgeliefert, produktiv – laut Gegenprüfung 1351 mit 53 Aktionen): Adventskalender – Kind: schule_advent_stand,
 //         schule_advent_oeffnen, schule_advent_tuer_lesen, schule_advent_gutscheine, schule_advent_einloesen, schule_advent_tauschen; Eltern: schule_advent_eltern,
 //         schule_advent_belegung_lesen, schule_advent_belegung_setzen, schule_advent_gutschein_eltern, schule_advent_protokoll. Rechte prüft die Datenbank
 //         (Kind nur eigenes, Eltern-Aktionen nur Eltern, Öffnen/Einlösen/Tauschen durch Eltern nur fürs Testkind). Schnittstelle: inhalte/design/advent/server.md.
@@ -94,7 +95,7 @@ const AKTIONEN: Record<string, string[]> = {
 
 // Zusatz für GET /hilfe bei Aktionen mit mehreren Aufrufformen (die Parameterliste allein kann „entweder – oder“ nicht ausdrücken)
 const HINWEISE: Record<string, string> = {
-  schule_ziel_setzen: 'Ohne ziel_id: neues Ziel (zieldatum und bedingungen [{schulart, klasse, prozent}] Pflicht; das bisherige wird abgelöst). Mit ziel_id: aktives Ziel ändern (nur angegebene Felder); neu_zaehlen: true beginnt die Zählung (Tempo, Soll/Ist) heute neu – Standard beim Ändern: nein, beim neuen Ziel immer.',
+  schule_ziel_setzen: 'Ohne ziel_id: neues Ziel (zieldatum und bedingungen [{schulart, klasse, prozent}] Pflicht; das bisherige wird abgelöst). Mit ziel_id: aktives Ziel ändern (nur angegebene Felder); neu_zaehlen: true setzt den Starttag auf heute (das Tempo zählt erst ab dann) – Standard beim Ändern: nein; ein neues Ziel beginnt immer heute.',
   schule_ziel_vorschau: 'Wie schule_ziel_setzen (auch neu_zaehlen), dazu pausen [{von, bis}] nur für die Vorschau; schreibt nichts. tempo_bisher nur als Information.',
   schule_fehler_abhaken: 'Markieren: lernender_id, versuch_ids. Zurückholen: lernender_id, zurueck = true, markierung_ids (ohne versuch_ids).',
   schule_advent_belegung_setzen: 'Ein Kind: lernender_id. Beide zugleich: lernender_ids [..]. tueren: [{nr, art, variante?, titel?, text?, sterne?, motiv?}]. nur_geschlossene = true überspringt offene Türchen.',
@@ -161,9 +162,10 @@ app.post('/aktion', async (c) => {
     const r = await sql.begin(async (tx) => {
       await tx`set local role council_mcp`
       if (name === 'schule_uebung_pruefen' || name === 'schule_test_antwort') { // DAUER-S: Bearbeitungszeit an die Antwort (Prüfung 0 … 3 600 000 in der Datenbank)
-        const d = Number.isInteger(daten.dauer_ms) ? String(daten.dauer_ms) : ''
-        const u = typeof daten.dauer_unterbrochen === 'boolean' ? String(daten.dauer_unterbrochen) : ''
-        if (d || u) await tx`select set_config('schule.antwort_dauer', ${d}, true), set_config('schule.antwort_unterbrochen', ${u}, true)`
+        // immer setzen ('-' = nicht gemessen): eine geänderte Testantwort ohne Messung erneuert dann beide Felder gemeinsam (auf leer) statt die alte Dauer zu behalten
+        const d = Number.isInteger(daten.dauer_ms) ? String(daten.dauer_ms) : '-'
+        const u = typeof daten.dauer_unterbrochen === 'boolean' ? String(daten.dauer_unterbrochen) : '-'
+        await tx`select set_config('schule.antwort_dauer', ${d}, true), set_config('schule.antwort_unterbrochen', ${u}, true)`
       }
       const z = await tx.unsafe(`select api.${name}($1::text, $2::text::jsonb) as r`, [h, JSON.stringify(daten)])
       return z[0].r

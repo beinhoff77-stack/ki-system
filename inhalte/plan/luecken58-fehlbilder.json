@@ -1,0 +1,3792 @@
+{
+ "stand": "2026-12-02",
+ "auftrag": "schreiber-luecken58",
+ "hinweis": "Typische falsche Antworten der neuen Aufgaben (Lernkarten zahlenfolge in zahlen.rechengesetze; graph, faktor, verhaeltnis in groessen.proportional; herleiten in messen.flaechen_vielecke). Erzeugt von inhalte/generatoren/_luecken58.py, nicht von Hand ändern. Schlüssel wie im Aufgaben-Register (T:<thema>#<Index in aufgaben>). zahl/luecken: antwort und Rechnung c (beim Bauen nachgerechnet); luecken: Nummer der Lücke (nur die erste falsche Lücke ist erkennbar); auswahl: index der falschen Option. fehlbild = Kennung aus inhalte/mathe-profi/regeln-uebersicht/kennungen.json nur, wenn der Katalog genau diesen Fehler beschreibt, sonst null (hier immer null). In die Datenbank kommen sie über tools/luecken58_sql.py.",
+ "aufgaben": [
+  {
+   "schluessel": "T:groessen.proportional#303",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt, wie hoch das Wasser in einer Wanne steht. Wie viele Zentimeter hoch steht das Wasser nach 4 Minuten?",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "c": "4",
+     "beschreibung": "die Zeit (x-Wert) statt der Höhe genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 24,
+     "c": "30 - 6",
+     "beschreibung": "am Ende des Graphen abgelesen und gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#304",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Nach 3 Minuten steht das Wasser 12 cm hoch. Welcher Punkt gehört dazu? Schreibweise (Zeit | Höhe).",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(12 | 3)",
+     "beschreibung": "Zeit und Höhe vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "(15 | 0)",
+     "beschreibung": "beide Zahlen addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "(3 | 3)",
+     "beschreibung": "die Zeit als Höhe genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#305",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "luecken",
+   "frage": "Lies die Koordinaten des Punktes P ab.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 15,
+     "c": "15",
+     "beschreibung": "y-Wert zuerst genannt (Achsen vertauscht)",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#306",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Der Graph zeigt das Befüllen einer Wanne. Was geschieht zwischen Minute 4 und Minute 6?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Höhe sinkt langsam.",
+     "beschreibung": "waagrecht als fallend gedeutet",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Die Höhe steigt gleichmäßig weiter.",
+     "beschreibung": "den Verlauf davor fortgesetzt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die Wanne läuft über.",
+     "beschreibung": "Verlauf nicht gelesen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#307",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt, wie hoch das Wasser in einem Tank steht. Nach wie vielen Minuten sind 25 cm erreicht?",
+   "fehlbilder": [
+    {
+     "antwort": 25,
+     "c": "25",
+     "beschreibung": "den y-Wert als Zeit genommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 30,
+     "c": "30",
+     "beschreibung": "das Ende des Graphen abgelesen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#308",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "auswahl",
+   "frage": "Der Graph der Füllhöhe geht durch den Punkt (2 | 12). Welcher Satz beschreibt diesen Punkt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nach 12 Minuten steht das Wasser 2 cm hoch.",
+     "beschreibung": "x- und y-Wert vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "In 2 Minuten fließen insgesamt 12 Liter in die Wanne.",
+     "beschreibung": "Höhe als Wassermenge gedeutet",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Wanne ist 12 Minuten lang gefüllt worden und 2 cm breit.",
+     "beschreibung": "Achsen falsch gedeutet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#309",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt den Weg einer Radfahrerin. Wie viele Kilometer fährt sie von Stunde 4 bis Stunde 6?",
+   "fehlbilder": [
+    {
+     "antwort": 20,
+     "c": "20",
+     "beschreibung": "nur den Weg bei Stunde 6 genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 2,
+     "c": "6 - 4",
+     "beschreibung": "die Zeitspanne statt des Wegs genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#310",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt die Füllhöhe einer Wanne. Wie hoch steht das Wasser nach 5 Minuten?",
+   "fehlbilder": [
+    {
+     "antwort": 25,
+     "c": "25",
+     "beschreibung": "weiter gleichmäßig steigend angenommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 5,
+     "c": "5",
+     "beschreibung": "die Zeit als Höhe genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#311",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "auswahl",
+   "frage": "Wasser fließt gleichmäßig in ein Gefäß. Der Graph zeigt die Füllhöhe. Wo das Wasser schneller steigt, ist das Gefäß schmaler. Welche Form hat das Gefäß?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Es ist unten breit und oben schmal.",
+     "beschreibung": "steilen Anfang als breiten Boden gedeutet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Es ist überall gleich breit.",
+     "beschreibung": "Knick im Graphen nicht beachtet",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Es ist unten schmal und wird dann nach oben noch schmaler.",
+     "beschreibung": "flacheres Stück als schmaler gedeutet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#312",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt die Füllhöhe einer Wanne. Nach wie vielen Minuten steht das Wasser 30 cm hoch?",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "c": "4",
+     "beschreibung": "bei 20 cm abgelesen (waagrechtes Stück)",
+     "fehlbild": null
+    },
+    {
+     "antwort": 30,
+     "c": "30",
+     "beschreibung": "den y-Wert als Zeit genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#313",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind sagt zum Graphen: „Zwischen Minute 4 und Minute 6 steigt das Wasser besonders schnell, weil der Graph dort flach ist.“ Was stimmt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Zwischen Minute 4 und 6 steigt das Wasser am schnellsten, weil der Graph so flach ist.",
+     "beschreibung": "flach mit schnell verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Zwischen Minute 4 und 6 läuft Wasser ab, deshalb sinkt die Höhe in dieser Zeit.",
+     "beschreibung": "waagrecht als fallend gedeutet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Zwischen Minute 4 und 6 steigt das Wasser nur langsam, weil der Graph flach verläuft.",
+     "beschreibung": "waagrecht als langsames Steigen gedeutet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#314",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "zahl",
+   "frage": "Das Wasser steigt gleichmäßig, und es gilt: Nach 2 Minuten stehen 6 cm, nach 4 Minuten 12 cm. Wie hoch steht es nach 10 Minuten, wenn es genauso weitersteigt?",
+   "fehlbilder": [
+    {
+     "antwort": 60,
+     "c": "12 * 5",
+     "beschreibung": "die Höhe von 12 cm mit 5 malgenommen, als wären es 20 statt 10 Minuten",
+     "fehlbild": null
+    },
+    {
+     "antwort": 22,
+     "c": "12 + 10",
+     "beschreibung": "zur Höhe 12 cm die Zeit 10 min addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#315",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Zwei Wannen werden gleichzeitig gefüllt und beginnen leer. Der Graph der Füllhöhe von Wanne A ist steiler als der von Wanne B. Was folgt daraus?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Die Wanne A ist größer als die Wanne B und fasst deshalb mehr Wasser.",
+     "beschreibung": "Steigung mit der Größe der Wanne verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die Wanne A ist immer als Erste ganz voll, weil ihr Graph oben liegt.",
+     "beschreibung": "Füllhöhe mit Wannenhöhe verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Wanne A bekommt mehr Wasser aus dem Hahn als die Wanne B.",
+     "beschreibung": "Wassermenge aus der Höhe geschlossen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#316",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "transfer",
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt den Weg einer Wanderin: x ist die Zeit in Stunden, y der zurückgelegte Weg in Kilometern. Wie viele Stunden hat sie Pause gemacht?",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "c": "6",
+     "beschreibung": "den Weg während der Pause genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 2,
+     "c": "2",
+     "beschreibung": "die Stunde des Pausenbeginns genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#317",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "frage": "Eine Wanne füllt sich gleichmäßig. Der Graph geht durch (0 | 0) und durch (4 | a). Nach 10 Minuten ist die Höhe 60 cm. Wie groß ist a?",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "c": "4 * 10",
+     "beschreibung": "Zeiten malgenommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 6,
+     "c": "60 // 10",
+     "beschreibung": "die Höhe pro Minute als a genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#318",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "luecken",
+   "frage": "Der Graph zeigt die Füllhöhe einer Wanne. a) Höhe nach 2 Minuten (cm). b) Höhe nach 7 Minuten (cm). c) Zeit, bis 35 cm erreicht sind (min).",
+   "fehlbilder": [
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "c": "15",
+     "beschreibung": "bei b) die Höhe des waagrechten Stücks statt der Höhe nach 7 Minuten genannt",
+     "fehlbild": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 7,
+     "c": "7",
+     "beschreibung": "bei c) die Zeit aus Teil b) übernommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#319",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "antwortform": "zahl",
+   "frage": "Eine Wanne enthält schon 12 cm Wasser. Dann steigt das Wasser gleichmäßig um 6 cm pro Minute. Nach wie vielen Minuten (nach dem Start des Zulaufs) steht es 60 cm hoch?",
+   "fehlbilder": [
+    {
+     "antwort": 10,
+     "c": "60 // 6",
+     "beschreibung": "die Anfangshöhe 12 cm vergessen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 9,
+     "c": "(60 - 12) // 6 + 1",
+     "beschreibung": "eine Minute zu viel gezählt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#320",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind liest im Graphen ab: „Nach 5 Minuten stehen 30 cm, also ist der Punkt (30 | 5).“ Was stimmt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Der Punkt heißt (30 | 5), weil der größere Wert immer zuerst genannt wird.",
+     "beschreibung": "Reihenfolge nach Größe der Zahlen gedacht",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Der Punkt heißt (35 | 0), weil beide Werte zusammengehören.",
+     "beschreibung": "beide Zahlen addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Der Punkt heißt (5 | 5), weil die Zeit gleich der Höhe ist.",
+     "beschreibung": "Zeit als Höhe genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#321",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Becken A enthält 10 cm Wasser und steigt um 4 cm pro Minute. Becken B ist leer und steigt um 6 cm pro Minute. Nach wie vielen Minuten stehen beide gleich hoch?",
+   "fehlbilder": [
+    {
+     "antwort": 10,
+     "c": "10",
+     "beschreibung": "den Rückstand als Zeit genommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 2,
+     "c": "6 - 4",
+     "beschreibung": "nur die Aufholrate genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#322",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Eine Gerade geht durch die Punkte (2 | 6) und (6 | 14). Welchen y-Wert hat sie bei x = 0?",
+   "fehlbilder": [
+    {
+     "antwort": 0,
+     "c": "6 - 6",
+     "beschreibung": "die Gerade für proportional gehalten",
+     "fehlbild": null
+    },
+    {
+     "antwort": 4,
+     "c": "6 - 2",
+     "beschreibung": "nur eine Einheit zurückgegangen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#323",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt die Füllhöhe einer Wanne. Nach wie vielen Minuten stehen 25 cm?",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "c": "5",
+     "beschreibung": "am Ende des waagrechten Stücks abgelesen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 25,
+     "c": "25",
+     "beschreibung": "den y-Wert als Zeit genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#324",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt die Füllhöhe. Wie hoch steht das Wasser nach 2 Minuten?",
+   "fehlbilder": [
+    {
+     "antwort": 2,
+     "c": "2",
+     "beschreibung": "die Zeit als Höhe genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#325",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Zu 4 Minuten gehören 28 cm Füllhöhe. Welcher Punkt gehört dazu? Schreibweise (Zeit | Höhe).",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(28 | 4)",
+     "beschreibung": "Zeit und Höhe vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "(32 | 0)",
+     "beschreibung": "beide Zahlen addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "(4 | 4)",
+     "beschreibung": "die Zeit als Höhe genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#326",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt den Inhalt eines Heizöltanks. Wie viele Liter sind nach 4 Stunden noch im Tank?",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "c": "4",
+     "beschreibung": "die Zeit als Inhalt genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 40,
+     "c": "40",
+     "beschreibung": "den Anfangsinhalt genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#327",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt den Weg einer Radfahrerin. Wie viele Kilometer hat sie nach 3 Stunden zurückgelegt?",
+   "fehlbilder": [
+    {
+     "antwort": 15,
+     "c": "5 * 3",
+     "beschreibung": "gleichmäßige Fahrt angenommen, die Pause übersehen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 3,
+     "c": "3",
+     "beschreibung": "die Zeit als Weg genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#328",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Der Graph zeigt die Füllhöhe eines Beckens. Wie viele Minuten dauert es, bis 24 cm erreicht sind?",
+   "fehlbilder": [
+    {
+     "antwort": 24,
+     "c": "24",
+     "beschreibung": "den y-Wert als Zeit genommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 5,
+     "c": "5",
+     "beschreibung": "das Ende des Graphen abgelesen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#329",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Um wie viele Zentimeter steigt das Wasser von Minute 5 bis Minute 9?",
+   "fehlbilder": [
+    {
+     "antwort": 4,
+     "c": "9 - 5",
+     "beschreibung": "die Zeitspanne statt der Höhenänderung genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#330",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Die Tabelle gehört zu einem Graphen. Durch welche Punkte (Zeit | Höhe) geht der Graph?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(4 | 1), (8 | 2), (12 | 3)",
+     "beschreibung": "x- und y-Werte vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "(1 | 3), (2 | 6), (3 | 9)",
+     "beschreibung": "die Höhen falsch übertragen",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "(1 | 5), (2 | 10), (3 | 15)",
+     "beschreibung": "die Höhen falsch übertragen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#331",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Wie hoch steht das Wasser nach 6 Minuten? Der Graph zeigt die Füllhöhe.",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "c": "6",
+     "beschreibung": "die Zeit als Höhe genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 24,
+     "c": "24",
+     "beschreibung": "die Höhe bei Minute 3 abgelesen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#332",
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Der Graph der Füllhöhe ist von Minute 2 bis Minute 5 waagrecht. Was heißt das?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Höhe steigt in dieser Zeit am stärksten.",
+     "beschreibung": "waagrecht als steil gedeutet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die Höhe sinkt in dieser Zeit gleichmäßig.",
+     "beschreibung": "waagrecht als fallend gedeutet",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Messung wurde in dieser Zeit nicht durchgeführt.",
+     "beschreibung": "Verlauf als fehlende Daten gedeutet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#333",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "6 kg Äpfel kosten 18 €. Wie viel Euro kostet 1 kg? Das ist der Proportionalitätsfaktor.",
+   "fehlbilder": [
+    {
+     "antwort": 108,
+     "c": "6 * 18",
+     "beschreibung": "Preis und Menge malgenommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 12,
+     "c": "18 - 6",
+     "beschreibung": "Preis minus Menge gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#334",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Welche Tabelle ist quotientengleich, gehört also zu einer proportionalen Zuordnung?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Menge: 2, 4, 6 · Preis: 5, 9, 13",
+     "beschreibung": "Preis wächst gleichmäßig, aber nicht im gleichen Verhältnis",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Menge: 1, 2, 3 · Preis: 3, 5, 7",
+     "beschreibung": "Preis wächst gleichmäßig, Faktor nicht gleich",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Menge: 2, 4, 6 · Preis: 6, 10, 14",
+     "beschreibung": "Preis wächst gleichmäßig, Faktor nicht gleich",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#335",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "Der Proportionalitätsfaktor ist 4 € je kg. Wie viel Euro kosten 7 kg?",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "c": "4 + 7",
+     "beschreibung": "addiert statt malgenommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 4,
+     "c": "4",
+     "beschreibung": "nur den Faktor genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#336",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Gehört der Graph zu einer proportionalen Zuordnung?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ja, denn die Punkte (0 | 4) und (5 | 14) liegen auf einer geraden Linie.",
+     "beschreibung": "jede Gerade für proportional gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Ja, denn der Preis steigt mit jedem weiteren Kilometer.",
+     "beschreibung": "Anstieg mit Proportionalität verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Nein, denn der Graph steigt zu langsam an.",
+     "beschreibung": "Steilheit als Kriterium genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#337",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Der Proportionalitätsfaktor ist 4 € je kg. Wie viele Kilogramm bekommst du für 36 €?",
+   "fehlbilder": [
+    {
+     "antwort": 144,
+     "c": "36 * 4",
+     "beschreibung": "malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 32,
+     "c": "36 - 4",
+     "beschreibung": "abgezogen statt geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#338",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "luecken",
+   "frage": "Die Tabelle ist quotientengleich. Ergänze die fehlenden Preise.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 13,
+     "c": "8 + 5",
+     "beschreibung": "zum Preis die Menge addiert",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "c": "8 + 7",
+     "beschreibung": "zum Preis die Menge addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#339",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "frage": "Für 4 Stunden Arbeit bekommt man 52 €. Wie viel Euro bekommt man für 7 Stunden (gleicher Stundenlohn)?",
+   "fehlbilder": [
+    {
+     "antwort": 59,
+     "c": "52 + 7",
+     "beschreibung": "die 7 Stunden zum Lohn addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 28,
+     "c": "4 * 7",
+     "beschreibung": "Stunden mit Stunden vermischt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#340",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "zahl",
+   "frage": "Der Graph ist eine Ursprungshalbgerade durch den eingezeichneten Punkt (5 | 20). Wie viel Euro kosten 9 kg?",
+   "fehlbilder": [
+    {
+     "antwort": 29,
+     "c": "20 + 9",
+     "beschreibung": "zum Preis die Menge addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 45,
+     "c": "20 // 4 * 9",
+     "beschreibung": "mit dem falschen Faktor 5 gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#341",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "auswahl",
+   "frage": "Eine proportionale Zuordnung hat den Faktor 3. Welcher Punkt (Menge | Preis) liegt auf ihrem Graphen?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(4 | 7)",
+     "beschreibung": "Faktor als Summand benutzt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "(12 | 4)",
+     "beschreibung": "Menge und Preis vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "(3 | 6)",
+     "beschreibung": "Menge verdoppelt statt mit 3 malgenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#342",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Der Graph ist eine Ursprungshalbgerade durch den eingezeichneten Punkt (5 | 20). Bei welcher Menge kostet es 32 €?",
+   "fehlbilder": [
+    {
+     "antwort": 128,
+     "c": "32 * 4",
+     "beschreibung": "malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 12,
+     "c": "32 - 20",
+     "beschreibung": "Preise subtrahiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#343",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind prüft die Tabelle Menge 2, 4, 6 und Preis 5, 9, 13 und sagt: „Das ist proportional, denn der Preis wird immer größer.“ Was stimmt?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Der Preis wächst gleichmäßig, also ist die Zuordnung auf jeden Fall proportional.",
+     "beschreibung": "gleichmäßiges Wachstum mit Proportionalität verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Das Kind hat recht, denn mehr Menge bedeutet immer mehr Preis.",
+     "beschreibung": "Anstieg mit Proportionalität verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Der Faktor ist überall 2,5, also ist die Zuordnung proportional.",
+     "beschreibung": "nur die erste Spalte gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#344",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "antwortform": "zahl",
+   "frage": "Bei einer proportionalen Zuordnung kosten 12 kg genau 84 €. Wie viele Kilogramm bekommt man für 126 €?",
+   "fehlbilder": [
+    {
+     "antwort": 42,
+     "c": "126 - 84",
+     "beschreibung": "Preise subtrahiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 12,
+     "c": "12",
+     "beschreibung": "die Menge aus der Aufgabe übernommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#345",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Alle Punkte einer proportionalen Zuordnung liegen auf einer Halbgeraden durch den Ursprung. Warum liegt der Punkt (0 | 0) immer dabei?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Der Graph beginnt immer bei der kleinsten Zahl 1 auf der x-Achse.",
+     "beschreibung": "Anfangspunkt mit kleinster Zahl verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Man darf jeden Graphen so verschieben, dass er durch den Ursprung geht.",
+     "beschreibung": "Verschieben für erlaubt gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Der Faktor ist bei jeder proportionalen Zuordnung gleich null.",
+     "beschreibung": "Faktor mit Anfangswert verwechselt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#346",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "transfer",
+   "antwortform": "zahl",
+   "frage": "An einer Zapfsäule gilt: 4 Sekunden Zapfen ergeben 12 Liter, und es läuft gleichmäßig. Wie viele Sekunden dauert es, bis 60 Liter getankt sind?",
+   "fehlbilder": [
+    {
+     "antwort": 180,
+     "c": "60 * 12 // 4",
+     "beschreibung": "mit dem Faktor malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 5,
+     "c": "60 // 12",
+     "beschreibung": "durch 12 geteilt, die 4 Sekunden vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#347",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "frage": "Die Punkte (2 | a) und (6 | 18) liegen auf derselben Ursprungshalbgeraden. Wie groß ist a?",
+   "fehlbilder": [
+    {
+     "antwort": 16,
+     "c": "18 - 2",
+     "beschreibung": "von 18 die Menge 2 abgezogen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 3,
+     "c": "18 // 6",
+     "beschreibung": "nur den Faktor genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#348",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "luecken",
+   "frage": "Die Tabelle gehört zu einer proportionalen Zuordnung. Bestimme a) den Faktor, b) den Preis bei 8 kg, c) den Preis bei 12 kg.",
+   "fehlbilder": [
+    {
+     "luecke": 2,
+     "antwort": 26,
+     "c": "18 + 8",
+     "beschreibung": "zum Preis die Menge addiert",
+     "fehlbild": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 30,
+     "c": "18 + 12",
+     "beschreibung": "zum Preis die Menge addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#349",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "zahl",
+   "frage": "Der Umfang eines Quadrats ist proportional zur Seitenlänge. Wie lang ist die Seite, wenn der Umfang 52 cm beträgt?",
+   "fehlbilder": [
+    {
+     "antwort": 208,
+     "c": "52 * 4",
+     "beschreibung": "mit 4 malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 48,
+     "c": "52 - 4",
+     "beschreibung": "4 abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#350",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind sagt: „Der Graph vom Taxi (4 € Grundgebühr, 2 € je km) ist eine Gerade, also gehört er zu einer proportionalen Zuordnung.“ Was stimmt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Jede gerade Linie im Koordinatensystem gehört zu einer proportionalen Zuordnung.",
+     "beschreibung": "Gerade mit Ursprungshalbgerade verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Der Graph ist zu steil, deshalb ist die Zuordnung nicht proportional.",
+     "beschreibung": "Steilheit als Kriterium genommen",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Der Preis steigt gleichmäßig, deshalb ist die Zuordnung proportional.",
+     "beschreibung": "gleichmäßiges Steigen mit Proportionalität verwechselt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#351",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Zuordnung A hat den Faktor 3, Zuordnung B den Faktor 5 (beide proportional, gleiche Menge x). Für welche Menge x ist der B-Wert genau 24 größer als der A-Wert?",
+   "fehlbilder": [
+    {
+     "antwort": 24,
+     "c": "24",
+     "beschreibung": "den Unterschied als Menge genommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 8,
+     "c": "24 // 3",
+     "beschreibung": "nur durch den Faktor 3 geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#352",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Bei einer proportionalen Zuordnung wächst der Wert um 14, wenn die Menge um 4 wächst. Welchen Wert hat die Menge 10?",
+   "fehlbilder": [
+    {
+     "antwort": 24,
+     "c": "14 + 10",
+     "beschreibung": "Werte addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 140,
+     "c": "14 * 10",
+     "beschreibung": "mit 10 malgenommen ohne den Faktor zu bilden",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#353",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Die Tabelle ist quotientengleich. Welche Menge gehört zum Preis 90 €?",
+   "fehlbilder": [
+    {
+     "antwort": 30,
+     "c": "90 - 60",
+     "beschreibung": "Preise subtrahiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 360,
+     "c": "90 * 4",
+     "beschreibung": "mit der falschen Menge malgenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#354",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "5 kg Kartoffeln kosten 35 €. Wie viel Euro kostet 1 kg?",
+   "fehlbilder": [
+    {
+     "antwort": 175,
+     "c": "35 * 5",
+     "beschreibung": "malgenommen statt geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#355",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Welche Tabelle ist quotientengleich?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Menge: 3, 6, 9 · Preis: 4, 7, 10",
+     "beschreibung": "gleichmäßiges Wachstum, Faktor nicht gleich",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Menge: 3, 6, 9 · Preis: 5, 8, 11",
+     "beschreibung": "gleichmäßiges Wachstum, Faktor nicht gleich",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Menge: 3, 6, 9 · Preis: 4, 9, 14",
+     "beschreibung": "gleichmäßiges Wachstum, Faktor nicht gleich",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#356",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Der Proportionalitätsfaktor ist 6 € je kg. Wie viel Euro kosten 8 kg?",
+   "fehlbilder": [
+    {
+     "antwort": 14,
+     "c": "6 + 8",
+     "beschreibung": "addiert statt malgenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#357",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Der Graph ist eine Ursprungshalbgerade durch den Punkt R (6 | 18). Wie viel Euro kosten 11 kg?",
+   "fehlbilder": [
+    {
+     "antwort": 29,
+     "c": "18 + 11",
+     "beschreibung": "zum Preis die Menge addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 198,
+     "c": "18 * 11",
+     "beschreibung": "Preis mit Menge malgenommen, den Faktor nicht gebildet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#358",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Der Graph zeigt die Kosten eines Handyvertrags. Ist die Zuordnung Datenvolumen → Kosten proportional?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Ja, denn die Punkte (0 | 3) und (5 | 8) liegen auf einer geraden Linie.",
+     "beschreibung": "Gerade mit Ursprungshalbgerade verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Ja, denn die Kosten steigen mit jedem weiteren Gigabyte.",
+     "beschreibung": "Anstieg mit Proportionalität verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Nein, denn der Graph steigt nur sehr langsam nach oben.",
+     "beschreibung": "Steilheit als Kriterium genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#359",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Der Proportionalitätsfaktor ist 5 € je kg. Wie viele Kilogramm bekommst du für 45 €?",
+   "fehlbilder": [
+    {
+     "antwort": 225,
+     "c": "45 * 5",
+     "beschreibung": "malgenommen statt geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#360",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Die Tabelle ist quotientengleich. Ergänze die fehlenden Preise.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 15,
+     "c": "9 + 6",
+     "beschreibung": "zum Preis die Menge addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#361",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Eine proportionale Zuordnung hat den Faktor 5. Welcher Punkt (Menge | Preis) liegt auf ihrem Graphen?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "(3 | 8)",
+     "beschreibung": "Faktor als Summand benutzt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "(15 | 3)",
+     "beschreibung": "Menge und Preis vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "(3 | 5)",
+     "beschreibung": "Faktor als Preis genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#362",
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Für 3 Stunden Arbeit bekommt man 45 €. Wie viel Euro bekommt man für 8 Stunden (gleicher Stundenlohn)?",
+   "fehlbilder": [
+    {
+     "antwort": 53,
+     "c": "45 + 8",
+     "beschreibung": "die Stunden zum Lohn addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 24,
+     "c": "3 * 8",
+     "beschreibung": "Stunden mit Stunden vermischt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#363",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "Löse die Verhältnisgleichung 12 : 4 = x : 7. Wie groß ist x?",
+   "fehlbilder": [
+    {
+     "antwort": 19,
+     "c": "12 + 7",
+     "beschreibung": "zu 12 die 7 addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 84,
+     "c": "12 * 7",
+     "beschreibung": "12 mit 7 malgenommen, das Verhältnis nicht ausgerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#364",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "4 kg Äpfel kosten 20 €. Wie lautet die Verhältnisgleichung für den Preis x von 6 kg?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "4 : 20 = x : 6",
+     "beschreibung": "Menge und Preis auf beiden Seiten verschieden angeordnet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "20 : 6 = x : 4",
+     "beschreibung": "Mengen vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "20 − 4 = x − 6",
+     "beschreibung": "Unterschiede statt Verhältnisse gleichgesetzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#365",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "Löse die Verhältnisgleichung 15 : 5 = 24 : y. Wie groß ist y?",
+   "fehlbilder": [
+    {
+     "antwort": 72,
+     "c": "24 * 3",
+     "beschreibung": "mit dem Faktor malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 21,
+     "c": "24 - 3",
+     "beschreibung": "den Faktor 3 abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#366",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Welche Rechnung berechnet x aus 18 : 6 = x : 4?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "18 : 6 : 4",
+     "beschreibung": "durch 4 geteilt statt malgenommen",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "18 : 4 · 6",
+     "beschreibung": "Zahlen vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "18 + 4 − 6",
+     "beschreibung": "additiv gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#367",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "frage": "Für 6 Portionen braucht man 900 g Kartoffeln. Wie viel Gramm braucht man für 10 Portionen?",
+   "fehlbilder": [
+    {
+     "antwort": 904,
+     "c": "900 + 4",
+     "beschreibung": "die zusätzlichen Portionen zu den Gramm addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 900,
+     "c": "900",
+     "beschreibung": "die Menge aus der Aufgabe übernommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#368",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Für 4 m Stoff zahlt man 28 €. Wie viele Meter Stoff bekommt man für 63 €?",
+   "fehlbilder": [
+    {
+     "antwort": 441,
+     "c": "63 * 7",
+     "beschreibung": "malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 35,
+     "c": "63 - 28",
+     "beschreibung": "Preise subtrahiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#369",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "luecken",
+   "frage": "Löse 24 : 8 = x : 5 in zwei Schritten.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 32,
+     "c": "24 + 8",
+     "beschreibung": "die beiden Zahlen addiert",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 8,
+     "c": "24 // 8 + 5",
+     "beschreibung": "zum Faktor 3 die Zahl 5 addiert statt malgenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#370",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "zahl",
+   "frage": "Ein Auto fährt in 60 Minuten 90 km. Wie weit fährt es in 1 Stunde und 20 Minuten bei gleichbleibendem Tempo?",
+   "fehlbilder": [
+    {
+     "antwort": 135,
+     "c": "90 * 90 // 60",
+     "beschreibung": "mit 90 statt 80 Minuten gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 91,
+     "c": "90 + 1",
+     "beschreibung": "die Stunden zu den km addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#371",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "frage": "3 Liter Farbe reichen für 24 m² Wand. Wie viele Liter braucht man für 56 m², wenn überall gleich dick gestrichen wird?",
+   "fehlbilder": [
+    {
+     "antwort": 448,
+     "c": "8 * 56",
+     "beschreibung": "mit dem Faktor malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 35,
+     "c": "3 + 32",
+     "beschreibung": "den Unterschied der Flächen zu den Litern addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#372",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Auf einer Karte sind 5 cm in Wirklichkeit 20 km. Wie viele Zentimeter auf der Karte entsprechen 52 km?",
+   "fehlbilder": [
+    {
+     "antwort": 208,
+     "c": "52 * 4",
+     "beschreibung": "mit dem Faktor malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 47,
+     "c": "52 - 5",
+     "beschreibung": "von den 52 km die 5 cm der Karte abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#373",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind löst 12 : 4 = x : 6 so: x = 12 : 4 + 6 = 9. Was ist falsch?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Man muss das Verhältnis 3 durch 6 teilen, nicht addieren: x = 3 : 6 = 0,5.",
+     "beschreibung": "durch die Zahl dahinter geteilt statt malgenommen",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Von 3 muss man 6 abziehen, damit es stimmt: x = 3 − 6 = −3.",
+     "beschreibung": "abgezogen statt malgenommen",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die 12 muss man durch die 6 teilen und fertig: x = 12 : 6 = 2.",
+     "beschreibung": "die beiden bekannten Zahlen vermischt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#374",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "antwortform": "zahl",
+   "frage": "Aus 300 g Mehl werden 900 g Brot. Wie viel Gramm Mehl braucht man für 2,1 kg Brot?",
+   "fehlbilder": [
+    {
+     "antwort": 6300,
+     "c": "2100 * 900 // 300",
+     "beschreibung": "mit dem Faktor malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 1200,
+     "c": "2100 - 900",
+     "beschreibung": "Brotmengen subtrahiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#375",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Die Gleichung 5 : 2 = 10 : 4 stimmt, obwohl die Zahlen rechts größer sind. Warum?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Rechts ist jede Zahl um 5 größer als links, das ändert das Verhältnis nicht.",
+     "beschreibung": "Addieren statt Malnehmen für verhältnistreu gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Rechts stehen größere Zahlen, deshalb ist das Verhältnis automatisch größer.",
+     "beschreibung": "Größe der Zahlen mit Größe des Verhältnisses verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Rechts sind beide Zahlen gerade, das reicht für gleiche Verhältnisse.",
+     "beschreibung": "Gerade Zahlen für ein Kriterium gehalten",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#376",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "transfer",
+   "antwortform": "zahl",
+   "frage": "Eine Ärztin zählt in 30 Sekunden 35 Herzschläge. Wie viele Schläge sind das bei gleichem Takt in einer Minute?",
+   "fehlbilder": [
+    {
+     "antwort": 65,
+     "c": "35 + 30",
+     "beschreibung": "die Zahlen addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 1050,
+     "c": "35 * 30",
+     "beschreibung": "die Zahlen malgenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#377",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "frage": "Für welche Zahl a gilt 36 : a = 12 : 3?",
+   "fehlbilder": [
+    {
+     "antwort": 108,
+     "c": "36 * 3",
+     "beschreibung": "die Zahlen 36 und 3 malgenommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 24,
+     "c": "36 - 12",
+     "beschreibung": "Unterschied der Zahlen genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#378",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "luecken",
+   "frage": "Ein Rezept für 4 Portionen braucht 600 g Reis. a) Wie viel Gramm Reis für 6 Portionen? b) Wie viel Gramm für 10 Portionen? c) Für wie viele Portionen reichen 1 800 g?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 604,
+     "c": "600 + 4",
+     "beschreibung": "die zusätzlichen Portionen zu den Gramm addiert",
+     "fehlbild": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 3,
+     "c": "1800 // 600",
+     "beschreibung": "nur durch die 600 g für 4 Portionen geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#379",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "zahl",
+   "frage": "Eine Farbmischung besteht aus Blau und Weiß im Verhältnis 2 : 3. Wie viele Liter Blau braucht man für 15 Liter Weiß?",
+   "fehlbilder": [
+    {
+     "antwort": 5,
+     "c": "15 // 3",
+     "beschreibung": "nur das Vielfache der Weißteile genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 17,
+     "c": "2 + 15",
+     "beschreibung": "addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#380",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind rechnet: „3 Hefte kosten 6 €. Für 5 Hefte sind es 2 Hefte mehr, also 2 € mehr: x = 8.“ Was stimmt?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Zwei Hefte kosten zusammen 6 € mehr, also ist x = 12.",
+     "beschreibung": "Preis für 2 Hefte falsch bestimmt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Man zählt die Hefte zum Preis: x = 6 + 5 = 11.",
+     "beschreibung": "Hefte zum Preis addiert",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Der Preis bleibt gleich, denn nur die Anzahl ändert sich: x = 6.",
+     "beschreibung": "Preis als konstant angenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#381",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Saft und Wasser werden im Verhältnis 2 : 7 gemischt. Wie viel Milliliter Saft sind in 1,8 Litern der fertigen Mischung?",
+   "fehlbilder": [
+    {
+     "antwort": 1400,
+     "c": "1800 // 9 * 7",
+     "beschreibung": "die Wasserteile statt der Saftteile berechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 200,
+     "c": "1800 // 9",
+     "beschreibung": "nur den Inhalt eines Teils ausgerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#382",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Für eine natürliche Zahl a gilt 6 : a = a : 24. Welche Zahl ist a?",
+   "fehlbilder": [
+    {
+     "antwort": 15,
+     "c": "(6 + 24) // 2",
+     "beschreibung": "den Mittelwert der Zahlen genommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 30,
+     "c": "6 + 24",
+     "beschreibung": "die Zahlen addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#383",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Eine Pumpe fördert in 6 Minuten 450 Liter. Wie viele Minuten braucht sie für 1 500 Liter?",
+   "fehlbilder": [
+    {
+     "antwort": 250,
+     "c": "1500 // 6",
+     "beschreibung": "nur durch die 6 Minuten geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 1050,
+     "c": "1500 - 450",
+     "beschreibung": "die Literangaben subtrahiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#384",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Löse die Verhältnisgleichung 20 : 5 = x : 9. Wie groß ist x?",
+   "fehlbilder": [
+    {
+     "antwort": 24,
+     "c": "20 + 4",
+     "beschreibung": "zur Zahl etwas addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#385",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "3 Hefte kosten 6 €. Wie lautet die Verhältnisgleichung für den Preis x von 7 Heften?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "3 : 6 = x : 7",
+     "beschreibung": "Menge und Preis auf beiden Seiten verschieden angeordnet",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "6 : 7 = x : 3",
+     "beschreibung": "Mengen vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "6 − 3 = x − 7",
+     "beschreibung": "Unterschiede statt Verhältnisse gleichgesetzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#386",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Für 8 m Zaun braucht man 32 Latten. Wie viele Meter Zaun kann man mit 80 Latten bauen?",
+   "fehlbilder": [
+    {
+     "antwort": 320,
+     "c": "80 * 32 // 8",
+     "beschreibung": "mit dem Faktor malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 48,
+     "c": "80 - 32",
+     "beschreibung": "die Latten subtrahiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#387",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Löse die Verhältnisgleichung 28 : 7 = 40 : y. Wie groß ist y?",
+   "fehlbilder": [
+    {
+     "antwort": 160,
+     "c": "40 * 4",
+     "beschreibung": "malgenommen statt geteilt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#388",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Für 5 Hefte zahlt man 8 €. Wie viel Euro kosten 15 Hefte?",
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "c": "8 + 10",
+     "beschreibung": "den Unterschied der Heftzahlen zum Preis addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#389",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Löse 35 : 7 = x : 4 in zwei Schritten.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 28,
+     "c": "35 - 7",
+     "beschreibung": "Zahlen subtrahiert",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "c": "35 // 7 + 4",
+     "beschreibung": "zum Faktor 5 die Zahl 4 addiert statt malgenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#390",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Welche Rechnung berechnet y aus 24 : 8 = 15 : y?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "15 · (24 : 8)",
+     "beschreibung": "malgenommen statt geteilt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "24 : 8 : 15",
+     "beschreibung": "durch 15 geteilt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "24 + 8 − 15",
+     "beschreibung": "additiv gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#391",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Ein Zug fährt in 4 Stunden 520 km. Wie viele Kilometer fährt er in 7 Stunden bei gleichem Tempo?",
+   "fehlbilder": [
+    {
+     "antwort": 523,
+     "c": "520 + 3",
+     "beschreibung": "die zusätzlichen Stunden zu den Kilometern addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:groessen.proportional#392",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Auf einer Karte sind 4 cm in Wirklichkeit 12 km. Wie viele Kilometer sind 18 cm auf der Karte?",
+   "fehlbilder": [
+    {
+     "antwort": 26,
+     "c": "12 + 14",
+     "beschreibung": "den Unterschied der Längen (18 − 4 = 14) zu den Kilometern addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#237",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Welche Hilfslinie verwandelt das Parallelogramm in ein Rechteck?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Die Diagonale von einer Ecke zur gegenüberliegenden Ecke.",
+     "beschreibung": "Zerlegung in zwei Dreiecke statt Rechteck",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die schräge Seite, die man nach unten verlängert.",
+     "beschreibung": "Seite mit der Höhe verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Mittellinie parallel zur Grundseite.",
+     "beschreibung": "Zerlegung in zwei kleinere Parallelogramme",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#238",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "Ein Parallelogramm wird durch Abschneiden und Wiederanlegen eines Dreiecks zu einem Rechteck, das 9 cm lang und 4 cm breit ist. Wie groß ist die Fläche des Parallelogramms?",
+   "fehlbilder": [
+    {
+     "antwort": 26,
+     "c": "9 * 4 - 10",
+     "beschreibung": "Umfang statt Fläche gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 13,
+     "c": "9 + 4",
+     "beschreibung": "die Seiten addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#239",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Zwei gleiche Dreiecke werden zu einem Parallelogramm zusammengelegt. Wie hängt die Fläche des Dreiecks mit der des Parallelogramms zusammen?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das Dreieck hat die doppelte Fläche des Parallelogramms.",
+     "beschreibung": "Hälfte und Doppeltes vertauscht",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Das Dreieck hat genau dieselbe Fläche wie das Parallelogramm.",
+     "beschreibung": "ein Dreieck mit dem Ganzen gleichgesetzt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Das Dreieck hat ein Drittel der Fläche des Parallelogramms.",
+     "beschreibung": "falschen Bruchteil gewählt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#240",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "luecken",
+   "frage": "Zwei gleiche Dreiecke mit g = 10 cm und h = 6 cm ergeben ein Parallelogramm. Berechne die Fläche des Parallelogramms und die Fläche eines Dreiecks.",
+   "fehlbilder": [
+    {
+     "luecke": 2,
+     "antwort": 60,
+     "c": "10 * 6",
+     "beschreibung": "die Fläche des Parallelogramms auch für das Dreieck genommen",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 16,
+     "c": "10 + 6",
+     "beschreibung": "die Seiten addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#241",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "auswahl",
+   "frage": "Im Bild sind zu dem Dreieck zwei gestrichelte Linien gezeichnet. Welcher Satz beschreibt sie?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das Dreieck wird in zwei kleinere Dreiecke gleicher Höhe zerlegt.",
+     "beschreibung": "Ergänzen mit Zerlegen verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Das Dreieck wird zu einem Rechteck mit derselben Höhe verlängert.",
+     "beschreibung": "Parallelogramm als Rechteck gedeutet",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Höhe des Dreiecks wird zur zweiten Grundseite gemacht.",
+     "beschreibung": "Hilfslinie als Höhe gedeutet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#242",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Zwei gleiche Trapeze ergeben zusammen ein Parallelogramm mit der Grundseite a + c = 11 cm und der Höhe 4 cm. Welche Fläche hat ein Trapez?",
+   "fehlbilder": [
+    {
+     "antwort": 44,
+     "c": "11 * 4",
+     "beschreibung": "die Fläche des ganzen Parallelogramms genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 15,
+     "c": "11 + 4",
+     "beschreibung": "die Zahlen addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#243",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "frage": "Ein dreieckiges Beet hat die Grundseite 12 m und die Höhe 7 m. Legt man ein gleiches Beet gedreht daneben, entsteht ein Parallelogramm. Wie viele Quadratmeter hat das dreieckige Beet?",
+   "fehlbilder": [
+    {
+     "antwort": 84,
+     "c": "12 * 7",
+     "beschreibung": "die Fläche des Parallelogramms genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 19,
+     "c": "12 + 7",
+     "beschreibung": "die Seiten addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#244",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "zahl",
+   "frage": "Ein Trapez hat a = 9 cm, c = 5 cm und h = 6 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?",
+   "fehlbilder": [
+    {
+     "antwort": 54,
+     "c": "9 * 6",
+     "beschreibung": "nur a · h gerechnet, ohne zu halbieren",
+     "fehlbild": null
+    },
+    {
+     "antwort": 27,
+     "c": "9 * 6 // 2",
+     "beschreibung": "nur das Dreieck mit a gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#245",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "auswahl",
+   "frage": "Welche Zerlegung des Trapezes gehört zur Formel A = (a + c) · h : 2?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Zwei Dreiecke mit den Grundseiten a und c und den Höhen a und c.",
+     "beschreibung": "Höhen mit Grundseiten verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Ein Rechteck a · h und ein Dreieck mit der Grundseite c.",
+     "beschreibung": "Grundseiten falsch zugeordnet",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Zwei Rechtecke mit den Grundseiten a und c und derselben Höhe h.",
+     "beschreibung": "Dreiecke als Rechtecke gedeutet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#246",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Ein Parallelogramm hat die Fläche 48 cm² und die Grundseite 8 cm. Es wird mit der Höhe als Hilfslinie zu einem Rechteck mit derselben Länge 8 cm. Wie breit ist das Rechteck?",
+   "fehlbilder": [
+    {
+     "antwort": 56,
+     "c": "48 + 8",
+     "beschreibung": "addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 384,
+     "c": "48 * 8",
+     "beschreibung": "malgenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#247",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Warum hat ein Parallelogramm dieselbe Fläche wie ein Rechteck mit gleicher Grundseite und gleicher Höhe?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Beide Figuren haben vier Seiten, deshalb sind die Flächen gleich groß.",
+     "beschreibung": "gleiche Eckenzahl für Flächengleichheit gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die schrägen Seiten des Parallelogramms sind so lang wie die Rechteckseiten.",
+     "beschreibung": "schräge Seite mit Höhe verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Beide Figuren haben denselben Umfang, deshalb sind die Flächen gleich.",
+     "beschreibung": "Umfang mit Fläche verwechselt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#248",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind berechnet das Trapez im Bild (a = 8 cm, c = 4 cm, h = 5 cm) so: „Ich ergänze zum Rechteck (gestrichelt): 8 · 5 = 40 cm².“ Was ist falsch?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Das Rechteck ist kleiner als das Trapez, denn die schrägen Seiten sind länger.",
+     "beschreibung": "Seitenlänge mit Fläche verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Das Rechteck ist richtig, denn das Trapez und das Rechteck haben dieselbe Höhe.",
+     "beschreibung": "gleiche Höhe für gleiche Fläche gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das Rechteck passt nur, wenn man die Höhe verdoppelt.",
+     "beschreibung": "falsche Korrektur der Höhe",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#249",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "zahl",
+   "frage": "Zur Erinnerung: Die Diagonalen einer Raute stehen senkrecht aufeinander und halbieren sich. Eine Raute hat die Diagonalen e = 10 cm und f = 6 cm. Die Diagonale e zerlegt sie in zwei Dreiecke mit der Grundseite e und der Höhe 3 cm. Wie groß ist die Fläche der Raute?",
+   "fehlbilder": [
+    {
+     "antwort": 15,
+     "c": "10 * 3 // 2",
+     "beschreibung": "nur ein Dreieck gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 60,
+     "c": "10 * 6",
+     "beschreibung": "das Rechteck aus den Diagonalen genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#250",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "transfer",
+   "antwortform": "zahl",
+   "frage": "Ein Gartengrundstück ist ein Trapez: die parallelen Seiten sind 20 m und 12 m lang, ihr Abstand ist 9 m. Zwei senkrechte Hilfslinien zerlegen es in ein Rechteck von 12 m · 9 m und zwei rechtwinklige Dreiecke. Die beiden Dreiecke haben zusammen die Grundseite 8 m und die Höhe 9 m. Wie groß ist das Grundstück?",
+   "fehlbilder": [
+    {
+     "antwort": 108,
+     "c": "12 * 9",
+     "beschreibung": "nur das Rechteck gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 180,
+     "c": "20 * 9",
+     "beschreibung": "das große Rechteck a · h gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#251",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "frage": "Zwei gleiche Dreiecke mit der Grundseite a cm und der Höhe 6 cm ergänzen sich zu einem Parallelogramm mit 54 cm². Wie groß ist a?",
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "c": "54 // 3",
+     "beschreibung": "mit der Hälfte der Höhe gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 324,
+     "c": "54 * 6",
+     "beschreibung": "malgenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#252",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "luecken",
+   "frage": "Ein Parallelogramm hat g = 14 cm und h = 5 cm. a) Fläche des Parallelogramms (cm²). b) Fläche eines Dreiecks mit g = 14 cm und h = 5 cm (cm²). c) Fläche eines Trapezes mit a = 14 cm, c = 6 cm und h = 5 cm (cm²).",
+   "fehlbilder": [
+    {
+     "luecke": 2,
+     "antwort": 70,
+     "c": "14 * 5",
+     "beschreibung": "beim Dreieck das Halbieren vergessen",
+     "fehlbild": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 70,
+     "c": "14 * 5",
+     "beschreibung": "beim Trapez nur a · h gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#253",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "antwortform": "zahl",
+   "frage": "Ein Trapez hat die Fläche 60 cm² und die Summe der parallelen Seiten a + c = 20 cm. Zwei dieser Trapeze ergeben ein Parallelogramm. Wie hoch ist das Trapez?",
+   "fehlbilder": [
+    {
+     "antwort": 3,
+     "c": "60 // 20",
+     "beschreibung": "die Fläche des Parallelogramms nicht verdoppelt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 120,
+     "c": "2 * 60",
+     "beschreibung": "die Fläche des Parallelogramms als Höhe genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#254",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Warum zerlegt eine Diagonale ein Parallelogramm in zwei gleich große Dreiecke?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Diagonale halbiert in jedem Parallelogramm alle vier Winkel.",
+     "beschreibung": "Winkelhalbierende mit Diagonale verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide Dreiecke haben immer einen rechten Winkel, deshalb sind sie gleich groß.",
+     "beschreibung": "rechten Winkel in jedem Parallelogramm angenommen",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Diagonale teilt jede Seite des Parallelogramms in zwei gleich lange Stücke.",
+     "beschreibung": "Diagonale mit Mittellinie verwechselt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#255",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Ein Trapez hat a = 12 cm, c = 6 cm und h = 4 cm. Die Diagonale zerlegt es in zwei Dreiecke. Um wie viele Quadratzentimeter ist das größere Dreieck größer als das kleinere?",
+   "fehlbilder": [
+    {
+     "antwort": 36,
+     "c": "24 + 12",
+     "beschreibung": "die beiden Dreiecke addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 6,
+     "c": "12 - 6",
+     "beschreibung": "nur die Seiten subtrahiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#256",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Ein Quadrat hat die Seitenlänge 8 cm. Man verbindet die Mitten der vier Seiten nacheinander. Wie viele Quadratzentimeter hat das Viereck, das dabei entsteht?",
+   "fehlbilder": [
+    {
+     "antwort": 16,
+     "c": "4 * 4",
+     "beschreibung": "nur ein Viertel-Quadrat gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 48,
+     "c": "64 - 16",
+     "beschreibung": "nur ein Dreieck-Paar abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#257",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Die Diagonale zerlegt es in zwei Dreiecke. Wie groß ist die Fläche beider Dreiecke zusammen?",
+   "fehlbilder": [
+    {
+     "antwort": 120,
+     "c": "15 * 8",
+     "beschreibung": "nur a · h gerechnet, ohne zu halbieren",
+     "fehlbild": null
+    },
+    {
+     "antwort": 60,
+     "c": "15 * 8 // 2",
+     "beschreibung": "nur das Dreieck mit a gerechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#258",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Aus dem Parallelogramm ABCD soll ein Rechteck mit derselben Grundseite AB werden. Welche Hilfslinie brauchst du?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Diagonale von der Ecke A zur Ecke C.",
+     "beschreibung": "Zerlegung in zwei Dreiecke statt Rechteck",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Die Verlängerung der Seite BC über C hinaus.",
+     "beschreibung": "Seite mit der Höhe verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die Strecke von der Ecke D zur Mitte der Seite BC.",
+     "beschreibung": "Zerlegung in ungleiche Teile",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#259",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Ein Parallelogramm wird zu einem Rechteck mit 7 cm Länge und 6 cm Breite verwandelt. Wie groß ist die Fläche des Parallelogramms?",
+   "fehlbilder": [
+    {
+     "antwort": 13,
+     "c": "7 + 6",
+     "beschreibung": "die Seiten addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#260",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Ein Dreieck hat g = 12 cm und h = 5 cm. Mit einem gleichen, gedrehten Dreieck ergibt es ein Parallelogramm. Wie groß ist das Dreieck?",
+   "fehlbilder": [
+    {
+     "antwort": 60,
+     "c": "12 * 5",
+     "beschreibung": "die Fläche des Parallelogramms genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#261",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Zwei gleiche Trapeze ergeben ein Parallelogramm mit der Grundseite a + c = 13 cm und der Höhe 4 cm. Welche Fläche hat ein Trapez?",
+   "fehlbilder": [
+    {
+     "antwort": 52,
+     "c": "13 * 4",
+     "beschreibung": "die Fläche des Parallelogramms genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#262",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Welche Überlegung führt beim Dreieck zur Formel A = g · h : 2?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Man verdoppelt die Höhe des Dreiecks, dann entsteht ein Rechteck mit g und 2h.",
+     "beschreibung": "Verdoppeln statt Ergänzen",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "Man spiegelt das Dreieck an seiner Höhe, dann entsteht ein Rechteck mit g und h.",
+     "beschreibung": "Spiegeln statt Drehen und Ergänzen",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Man verlängert eine Seite, dann entsteht ein größeres Dreieck mit doppelter Fläche.",
+     "beschreibung": "Verlängern statt Ergänzen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#263",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "luecken",
+   "frage": "Zwei gleiche Dreiecke mit g = 8 cm und h = 7 cm ergeben ein Parallelogramm. Berechne die Fläche des Parallelogramms und die Fläche eines Dreiecks.",
+   "fehlbilder": [
+    {
+     "luecke": 2,
+     "antwort": 56,
+     "c": "8 * 7",
+     "beschreibung": "das Halbieren vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#264",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Ein Parallelogramm hat die Fläche 63 cm² und die Höhe 7 cm. Wie lang ist seine Grundseite?",
+   "fehlbilder": [
+    {
+     "antwort": 441,
+     "c": "63 * 7",
+     "beschreibung": "malgenommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 56,
+     "c": "63 - 7",
+     "beschreibung": "subtrahiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#265",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Zu welcher Zerlegung passt A = a · h : 2 + c · h : 2 beim Trapez?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Höhe zerlegt das Trapez in zwei Rechtecke mit derselben Grundseite.",
+     "beschreibung": "Rechtecke statt Dreiecke",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die Mittellinie zerlegt das Trapez in zwei Dreiecke mit verschiedener Höhe.",
+     "beschreibung": "Mittellinie mit Diagonale verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Diagonale zerlegt das Trapez in ein Dreieck und ein Rechteck.",
+     "beschreibung": "Rechteck angenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:messen.flaechen_vielecke#266",
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Die Diagonale zerlegt ein Trapez in zwei Dreiecke mit derselben Höhe. Das Dreieck mit der Grundseite a = 11 cm hat die Fläche 22 cm². Welche Fläche hat das Dreieck mit der Grundseite c = 7 cm?",
+   "fehlbilder": [
+    {
+     "antwort": 22,
+     "c": "22",
+     "beschreibung": "die Fläche des anderen Dreiecks genannt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 29,
+     "c": "22 + 7",
+     "beschreibung": "Fläche und Grundseite addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#548",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "Setze die Folge fort: 4, 9, 14, 19, … Welche Zahl kommt als Nächstes?",
+   "fehlbilder": [
+    {
+     "antwort": 38,
+     "c": "19 * 2",
+     "beschreibung": "verdoppelt statt die Differenz 5 addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 20,
+     "c": "19 + 1",
+     "beschreibung": "nur um 1 weitergezählt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#549",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Welche Regel gehört zur Folge 5, 10, 20, 40, 80, …?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "immer plus 5",
+     "beschreibung": "nur die erste Differenz 10 − 5 = 5 gesehen",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "immer plus 10",
+     "beschreibung": "die Differenz 20 − 10 = 10 für die Regel gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "immer mal 5",
+     "beschreibung": "den ersten Faktor 5 für die Regel gehalten",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#550",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "direkt",
+   "antwortform": "zahl",
+   "frage": "Setze die Folge fort: 1, 3, 9, 27, … Welche Zahl kommt als Nächstes?",
+   "fehlbilder": [
+    {
+     "antwort": 54,
+     "c": "27 * 2",
+     "beschreibung": "mal 2 statt mal 3",
+     "fehlbild": null
+    },
+    {
+     "antwort": 45,
+     "c": "27 + 18",
+     "beschreibung": "die letzte Differenz 18 noch einmal addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#551",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 1,
+   "typ": "erkennen",
+   "antwortform": "auswahl",
+   "frage": "Welche Folge hat die Regel „immer minus 3“?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "3, 6, 9, 12, …",
+     "beschreibung": "plus 3 statt minus 3",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "20, 10, 5, 0, …",
+     "beschreibung": "durch 2 geteilt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "20, 18, 16, 14, …",
+     "beschreibung": "minus 2 statt minus 3",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#552",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "luecken",
+   "frage": "Bei der Folge 3, 4, 6, 9, 13, … werden die Schritte jedes Mal um 1 größer. Wie heißen das 6. und das 7. Glied?",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 17,
+     "c": "13 + 4",
+     "beschreibung": "den letzten Schritt 4 noch einmal addiert",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 23,
+     "c": "13 + 5 + 5",
+     "beschreibung": "zweimal den Schritt 5 addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#553",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "frage": "In einer Spardose sind 12 €. Jede Woche kommen 5 € dazu. Wie viele Euro sind es nach 6 Wochen?",
+   "fehlbilder": [
+    {
+     "antwort": 47,
+     "c": "12 + 5 * 7",
+     "beschreibung": "eine Woche zu viel gezählt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 30,
+     "c": "5 * 6",
+     "beschreibung": "die 12 € vom Anfang vergessen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#554",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "umkehr",
+   "antwortform": "zahl",
+   "frage": "Eine Folge hat die Regel „immer plus 7“. Ihr 5. Glied ist 40. Welche Zahl ist das 1. Glied?",
+   "fehlbilder": [
+    {
+     "antwort": 33,
+     "c": "40 - 7",
+     "beschreibung": "nur einen Schritt zurückgegangen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 5,
+     "c": "40 - 5 * 7",
+     "beschreibung": "fünf Schritte statt vier zurückgegangen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#555",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "darstellung",
+   "antwortform": "zahl",
+   "frage": "Die Tabelle zeigt, wie viele Plättchen die ersten vier Figuren einer Folge haben. Wie viele Plättchen hat Figur 6?",
+   "fehlbilder": [
+    {
+     "antwort": 17,
+     "c": "14 + 3",
+     "beschreibung": "Figur 5 statt Figur 6",
+     "fehlbild": null
+    },
+    {
+     "antwort": 28,
+     "c": "14 * 2",
+     "beschreibung": "die 14 verdoppelt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#556",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "mehrschritt",
+   "antwortform": "zahl",
+   "frage": "In der Folge 7, 13, ___, 25, 31 fehlt ein Glied. Die Folge hat eine feste Differenz. Welche Zahl fehlt?",
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "c": "13 + 5",
+     "beschreibung": "die Differenz 5 statt 6 benutzt",
+     "fehlbild": null
+    },
+    {
+     "antwort": 20,
+     "c": "25 - 5",
+     "beschreibung": "rückwärts von 25 mit der falschen Differenz 5",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#557",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 2,
+   "typ": "einkleidung",
+   "antwortform": "zahl",
+   "frage": "Eine Zelle teilt sich jede Stunde in zwei Zellen. Zu Beginn ist eine Zelle da. Nach 1 Stunde sind es 2 Zellen. Wie viele Zellen sind es nach 6 Stunden, wenn sich alle Zellen jede Stunde teilen?",
+   "fehlbilder": [
+    {
+     "antwort": 12,
+     "c": "2 * 6",
+     "beschreibung": "jede Stunde 2 addiert statt mal 2 gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 32,
+     "c": "2 * 2 * 2 * 2 * 2",
+     "beschreibung": "einen Schritt zu wenig",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#558",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "fehler",
+   "antwortform": "auswahl",
+   "frage": "Ein Kind setzt die Folge 6, 9, 12, 15, … so fort: 18, 21, 25, 28. Was ist falsch?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Nach 18 muss 20 kommen, denn die Schritte werden größer.",
+     "beschreibung": "gleichmäßig wachsende Schritte angenommen",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die Folge muss mit mal 3 weitergehen, also 45, 135 und so weiter.",
+     "beschreibung": "Faktor statt Differenz benutzt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Bei 21 beginnt eine neue Regel, deshalb stimmt die Fortsetzung.",
+     "beschreibung": "Regelwechsel ohne Grund angenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#559",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "rueckwaerts",
+   "antwortform": "zahl",
+   "frage": "Eine Folge wird immer verdoppelt. Ihr 5. Glied ist 96. Wie heißt das 2. Glied?",
+   "fehlbilder": [
+    {
+     "antwort": 48,
+     "c": "96 // 2",
+     "beschreibung": "nur ein Schritt zurück",
+     "fehlbild": null
+    },
+    {
+     "antwort": 24,
+     "c": "96 // 4",
+     "beschreibung": "nur zwei Schritte zurück",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#560",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "begruenden",
+   "antwortform": "auswahl",
+   "frage": "Zwei Folgen beginnen beide mit 3, 6, …. Welche Aussage über ihr drittes Glied stimmt?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Das dritte Glied ist immer 9, denn zwei Glieder legen die Regel fest.",
+     "beschreibung": "zwei Glieder für eindeutig gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Das dritte Glied kann verschieden sein, aber nur, wenn man die ersten Glieder ändert.",
+     "beschreibung": "gleicher Anfang mit gleicher Regel verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Das dritte Glied ist immer das Doppelte des zweiten, also 12.",
+     "beschreibung": "eine Regel für alle Folgen angenommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#561",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "zahl",
+   "frage": "Die Folge 1, 4, 9, 16, 25, … besteht aus Quadratzahlen. Zur Erinnerung: Die Quadratzahl von 3 ist 3 · 3 = 9. Wie heißt das 8. Glied?",
+   "fehlbilder": [
+    {
+     "antwort": 16,
+     "c": "8 * 2",
+     "beschreibung": "die 8 verdoppelt statt mit sich selbst malgenommen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 49,
+     "c": "7 * 7",
+     "beschreibung": "das 7. Glied statt des 8. berechnet",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#562",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "transfer",
+   "antwortform": "zahl",
+   "frage": "Aus Streichhölzern wird eine Reihe von Quadraten gelegt. Das erste Quadrat braucht 4 Hölzer. Jedes weitere Quadrat hängt an der rechten Seite des vorigen und braucht 3 neue Hölzer. Wie viele Hölzer braucht eine Reihe aus 9 Quadraten?",
+   "fehlbilder": [
+    {
+     "antwort": 31,
+     "c": "4 + 3 * 9",
+     "beschreibung": "alle 9 Quadrate mit 3 Hölzern gezählt, das erste mit 4 vergessen",
+     "fehlbild": null
+    },
+    {
+     "antwort": 36,
+     "c": "4 * 9",
+     "beschreibung": "jedes Quadrat mit 4 Hölzern gezählt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#563",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "pruefung",
+   "antwortform": "luecken",
+   "frage": "Eine Folge beginnt mit 5, 8, 11, 14, … Bestimme das 7. Glied und die Zahl, die immer addiert wird.",
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 26,
+     "c": "5 + 7 * 3",
+     "beschreibung": "sieben statt sechs Schritte gerechnet",
+     "fehlbild": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "c": "5",
+     "beschreibung": "das erste Glied statt der Differenz genannt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#564",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "parameter",
+   "antwortform": "zahl",
+   "frage": "Die Zahlen 5, a, 17 stehen in einer Folge unmittelbar hintereinander und haben dieselbe Differenz. Welche Zahl ist a?",
+   "fehlbilder": [
+    {
+     "antwort": 22,
+     "c": "5 + 17",
+     "beschreibung": "die beiden Nachbarn addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 12,
+     "c": "17 - 5",
+     "beschreibung": "die Differenz der Nachbarn als a genommen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#565",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "uebung",
+   "stufe": 3,
+   "typ": "verknuepfen",
+   "antwortform": "auswahl",
+   "frage": "Die Folge 7, 14, 21, 28, … geht immer weiter. Welche der Zahlen steht in dieser Folge?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "96",
+     "beschreibung": "nicht auf Teilbarkeit durch 7 geprüft",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "99",
+     "beschreibung": "nicht auf Teilbarkeit durch 7 geprüft",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "101",
+     "beschreibung": "nicht auf Teilbarkeit durch 7 geprüft",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#566",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "Die Folge 1, 3, 6, 10, 15, … hat die Schritte 2, 3, 4, 5, … Welche Zahl steht an 8. Stelle?",
+   "fehlbilder": [
+    {
+     "antwort": 28,
+     "c": "15 + 6 + 7",
+     "beschreibung": "das 7. Glied statt des 8. angegeben",
+     "fehlbild": null
+    },
+    {
+     "antwort": 45,
+     "c": "15 + 6 + 7 + 8 + 9",
+     "beschreibung": "das 9. Glied statt des 8. angegeben",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#567",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "bonus",
+   "stufe": 3,
+   "typ": "knobel",
+   "antwortform": "zahl",
+   "frage": "In der Folge 2, 3, 5, 8, 13, … ist jedes Glied ab dem dritten die Summe der beiden Glieder davor (2 + 3 = 5, 3 + 5 = 8, …). Welche Zahl steht an 10. Stelle?",
+   "fehlbilder": [
+    {
+     "antwort": 89,
+     "c": "34 + 55",
+     "beschreibung": "das 9. Glied statt des 10. angegeben",
+     "fehlbild": null
+    },
+    {
+     "antwort": 233,
+     "c": "89 + 144",
+     "beschreibung": "das 11. Glied statt des 10. angegeben",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#568",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "test",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Die Folge 2, 3, 5, 8, 12, 17, … hat Schritte, die jedes Mal um 1 größer werden. Welche Zahl steht an 9. Stelle?",
+   "fehlbilder": [
+    {
+     "antwort": 30,
+     "c": "17 + 6 + 7",
+     "beschreibung": "das 8. Glied statt des 9. angegeben",
+     "fehlbild": null
+    },
+    {
+     "antwort": 25,
+     "c": "17 + 8",
+     "beschreibung": "nur den letzten Schritt 8 addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#569",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Setze die Folge fort: 17, 24, 31, 38, … Welche Zahl kommt als Nächstes?",
+   "fehlbilder": [
+    {
+     "antwort": 52,
+     "c": "38 + 14",
+     "beschreibung": "zweimal die Differenz addiert",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#570",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "In der Folge 3, 6, 12, ___, 48 fehlt ein Glied. Der Quotient von Glied zu Glied ist immer gleich. Welche Zahl fehlt?",
+   "fehlbilder": [
+    {
+     "antwort": 18,
+     "c": "12 + 6",
+     "beschreibung": "die letzte Differenz 6 addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 36,
+     "c": "12 * 3",
+     "beschreibung": "mal 3 statt mal 2",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#571",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "korrektur",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Welche Regel gehört zur Folge 100, 90, 80, 70, …?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "immer plus 10",
+     "beschreibung": "Richtung verwechselt",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "immer durch 10",
+     "beschreibung": "100 : 10 = 10 gerechnet",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "immer minus 100",
+     "beschreibung": "das erste Glied als Differenz benutzt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#572",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Bei der Folge 1, 3, 7, 13, 21, … werden die Schritte jedes Mal um 2 größer. Welche Zahl kommt als Nächstes?",
+   "fehlbilder": [
+    {
+     "antwort": 29,
+     "c": "21 + 8",
+     "beschreibung": "den letzten Schritt 8 noch einmal addiert",
+     "fehlbild": null
+    },
+    {
+     "antwort": 23,
+     "c": "21 + 2",
+     "beschreibung": "um 2 weitergezählt",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#573",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Ein Tank enthält 90 l. Jede Stunde sinkt der Inhalt um 8 l. Wie viele Liter sind nach 5 Stunden noch drin?",
+   "fehlbilder": [
+    {
+     "antwort": 58,
+     "c": "90 - 8 * 4",
+     "beschreibung": "nur vier Stunden gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": 130,
+     "c": "90 + 8 * 5",
+     "beschreibung": "addiert statt abgezogen",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#574",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Eine Folge hat die Regel „immer mal 3“. Ihr 4. Glied ist 135. Wie heißt das 1. Glied?",
+   "fehlbilder": [
+    {
+     "antwort": 45,
+     "c": "135 // 3",
+     "beschreibung": "nur ein Schritt zurück",
+     "fehlbild": null
+    },
+    {
+     "antwort": 15,
+     "c": "135 // 9",
+     "beschreibung": "nur zwei Schritte zurück",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#575",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Zu welcher Folge passt die Regel „immer mal 2“?",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "3, 6, 9, 12, …",
+     "beschreibung": "immer plus 3",
+     "fehlbild": null
+    },
+    {
+     "index": 1,
+     "antwort": "3, 5, 7, 9, …",
+     "beschreibung": "immer plus 2",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "3, 5, 9, 17, …",
+     "beschreibung": "Schritte werden verdoppelt statt die Glieder",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#576",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "zahl",
+   "frage": "Die Folge 20, 14, 8, 2, … hat die feste Differenz −6. Welche Zahl kommt als Nächstes?",
+   "fehlbilder": [
+    {
+     "antwort": 8,
+     "c": "2 + 6",
+     "beschreibung": "plus statt minus gerechnet",
+     "fehlbild": null
+    },
+    {
+     "antwort": -2,
+     "c": "2 - 4",
+     "beschreibung": "Schritt 4 statt 6",
+     "fehlbild": null
+    }
+   ]
+  },
+  {
+   "schluessel": "T:zahlen.rechengesetze#577",
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "pool": "sicherung",
+   "stufe": 2,
+   "typ": null,
+   "antwortform": "auswahl",
+   "frage": "Ist 52 ein Glied der Folge 4, 10, 16, 22, …?",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Nein: Die Folge geht nur bis 22.",
+     "beschreibung": "die gezeigten Glieder für alle gehalten",
+     "fehlbild": null
+    },
+    {
+     "index": 2,
+     "antwort": "Nein: Alle Glieder sind Vielfache von 6, aber 52 nicht.",
+     "beschreibung": "falsche Eigenschaft der Folge angenommen",
+     "fehlbild": null
+    },
+    {
+     "index": 3,
+     "antwort": "Ja: Die Zahl 52 ist 4 + 52.",
+     "beschreibung": "Scheinbegründung",
+     "fehlbild": null
+    }
+   ]
+  }
+ ]
+}

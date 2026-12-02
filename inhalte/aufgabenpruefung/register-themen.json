@@ -1,13 +1,13 @@
 {
  "hinweis": "Erzeugt von tools/aufgaben_register.py --schreiben. Hash-Summe = md5 der sortierten Einzel-Hashes, mit Komma verbunden (Normalform siehe Kopf von tools/aufgaben_register.py und tools/aufgaben_register_abgleich.sql).",
- "gesamt": 30171,
+ "gesamt": 30321,
  "je_quelle": {
   "berichtigung": 311,
   "expedition": 90,
   "fachwoerter": 13,
   "paket": 13,
   "rollend": 2551,
-  "thema": 26548,
+  "thema": 26698,
   "vtest": 645
  },
  "themen": {
@@ -1685,28 +1685,28 @@
    }
   },
   "groessen.proportional": {
-   "anzahl": 372,
+   "anzahl": 462,
    "je_quelle": {
     "berichtigung": 5,
     "rollend": 64,
-    "thema": 303
+    "thema": 393
    },
    "je_pool": {
-    "bonus": 18,
-    "korrektur": 24,
-    "sicherung": 48,
-    "test": 8,
-    "uebung": 274
+    "bonus": 24,
+    "korrektur": 33,
+    "sicherung": 66,
+    "test": 11,
+    "uebung": 328
    },
    "je_freigabe": {
-    "ja": 366,
+    "ja": 456,
     "nein_ersetzt": 6
    },
-   "hash_summe": "434a01d03d339e2bdb695c4bb43d6202",
+   "hash_summe": "8f1547186cf55f043a4ee5896541e9fe",
    "hash_summe_je_quelle": {
     "berichtigung": "b0eb49721725d1b75ffd84319297ca0c",
     "rollend": "dbc84f9311b9541c5aa34673ca5c2776",
-    "thema": "670193c691db819e4e999d3f4f709b7a"
+    "thema": "e65c3cf454e0928819e15ab0dccc4be2"
    }
   },
   "groessen.verhaeltnisse": {
@@ -1778,30 +1778,30 @@
    }
   },
   "messen.flaechen_vielecke": {
-   "anzahl": 314,
+   "anzahl": 344,
    "je_quelle": {
     "berichtigung": 1,
     "rollend": 48,
-    "thema": 237,
+    "thema": 267,
     "vtest": 28
    },
    "je_pool": {
-    "bonus": 14,
-    "korrektur": 36,
-    "sicherung": 60,
-    "test": 12,
-    "uebung": 192
+    "bonus": 16,
+    "korrektur": 39,
+    "sicherung": 66,
+    "test": 13,
+    "uebung": 210
    },
    "je_freigabe": {
-    "ja": 285,
+    "ja": 315,
     "nein_ersetzt": 1,
     "verstehensmodus": 28
    },
-   "hash_summe": "b4f23049a8ea13a8b63e5fb120ba3002",
+   "hash_summe": "69f42f51c72c011f1d5adb337177b9c5",
    "hash_summe_je_quelle": {
     "berichtigung": "5d11ae2e5516b084135725788942e98c",
     "rollend": "7b77c3d743cfa87b900e398f0d69ce2b",
-    "thema": "ed3ec625255c46ee84d8da5199cb2dd5",
+    "thema": "54ee266f21ecde4bbe8917fe0e80f2bf",
     "vtest": "609c79292c5cecd62fa127eb887d9dac"
    }
   },
@@ -2617,34 +2617,34 @@
    }
   },
   "zahlen.rechengesetze": {
-   "anzahl": 680,
+   "anzahl": 710,
    "je_quelle": {
     "berichtigung": 6,
     "fachwoerter": 13,
     "paket": 2,
     "rollend": 76,
-    "thema": 548,
+    "thema": 578,
     "vtest": 35
    },
    "je_pool": {
-    "bonus": 29,
-    "korrektur": 56,
-    "sicherung": 98,
-    "test": 23,
-    "uebung": 474
+    "bonus": 31,
+    "korrektur": 59,
+    "sicherung": 104,
+    "test": 24,
+    "uebung": 492
    },
    "je_freigabe": {
-    "ja": 639,
+    "ja": 669,
     "nein_ersetzt": 6,
     "verstehensmodus": 35
    },
-   "hash_summe": "96e51a30bff4fc8a20052aa8455186d4",
+   "hash_summe": "a32ffe02790d55a009f4cb63302c2f0c",
    "hash_summe_je_quelle": {
     "berichtigung": "627341d9bf0171a37608e487be35ff13",
     "fachwoerter": "076d4e452197c95c5c9a08f693c9af2f",
     "paket": "12b3398e1c2f29f4189e425238f5d25a",
     "rollend": "930688993fab8f2b20f15d26fc6eab5e",
-    "thema": "289b2b3337eac660466edf0f3d6225dd",
+    "thema": "3f5aa5d5a993b45fe42c105a2d0066f4",
     "vtest": "862108d1311d159a2fc13001021dac1e"
    }
   },

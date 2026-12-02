@@ -57,7 +57,7 @@
 .wc-zahl span { font-size: 12px; color: var(--muted); }
 .wc-sb { display: grid; grid-template-columns: repeat(3, 27px); gap: 3px; }
 .wc-b { display: grid; place-items: center; align-content: center; height: 38px; line-height: 1.1; border-radius: 7px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--surface-muted); color: #7d877f; }
-.wc-b b { font-size: 13px; } .wc-b i { font-style: normal; font-size: 10px; font-weight: 600; opacity: .8; }
+.wc-b b { font-size: 13px; } .wc-b i { font-style: normal; font-size: 12px; font-weight: 600; opacity: .8; }
 .wc-b.s1, .wc-s.s1 { background: var(--s1bg); color: var(--s1); } .wc-b.s2, .wc-s.s2 { background: var(--s2bg); color: var(--s2); } .wc-b.s3, .wc-s.s3 { background: var(--s3bg); color: var(--s3); }
 .wc-panel { background: #f9f7f0; border-top: 1px dashed var(--border); padding: 6px 12px 14px 12px; }
 .wc-ph { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-size: 12.5px; color: var(--muted); padding: 2px 0 4px 0; }
@@ -108,6 +108,11 @@
 .wc-leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgb(255 254 250 / 95%); backdrop-filter: blur(6px); border-top: 1px solid var(--border); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
 .wc-leiste div { max-width: 920px; margin: 0 auto; }
 .wc-leiste div { display: grid; gap: 8px; }
+.wc-rest { padding: 0 14px 6px 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+.wc-rest .wc-ro { display: block; padding: 0 0 6px; }
+.wc-rest .wc-rl { display: block; width: 100%; border: 0; background: none; padding: 0; color: var(--muted); font-size: 12.5px; font-weight: 500; text-align: left; min-height: 44px; line-height: 1.4; }
+.wc-rest .wc-rl u { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+.wc .wc-rest .wc-rl:hover { background: none; }
 .wc-fort { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 11px; font-weight: 600; font-size: 16px; text-decoration: none; background: var(--accent); border: 1px solid var(--accent); color: #fff; }
 .wc-fort.zweit { min-height: 46px; background: var(--surface); color: var(--text); border-color: var(--border); font-size: 15px; }
 .wc-fort[hidden], .wc-leiste button[hidden] { display: none; }
@@ -225,10 +230,18 @@ function flug(id) {
   const F = FLUEGE[id], es = ORDER.map((x) => E.find((e) => e.id === x)).filter((e) => e.ort === 'liste' && e.flug === id), auf = S.offenF.has(id);
   const wd = es.filter((e) => e.wieder).length;
   return `<section class="wc-flug" aria-label="${esc(F.name)}"><button type="button" class="wc-fk" data-a="flug" data-id="${id}" data-k="g:${id}" aria-expanded="${auf}">
-    <span class="wc-fn"><i aria-hidden="true">▸</i>${esc(F.name)}</span><span class="wc-fa">${!auf && wd ? '<span class="wc-wieder"><span aria-hidden="true">↺</span> wieder da</span>' : ''} ${es.length} ${es.length === 1 ? 'Etappe' : 'Etappen'}</span>
+    <span class="wc-fn"><i aria-hidden="true">▸</i>${esc(F.name)}</span><span class="wc-fa">${!auf && wd ? '<span class="wc-wieder"><span aria-hidden="true">↺</span> wieder da</span>' : ''} ${es.length} von ${F.etappen} Etappen</span>
     <span class="wc-fz"><span><b style="color:var(--text);font-weight:650">${F.f} von ${F.a} falsch · ${Math.round(F.f / F.a * 100)} %</b></span><span>Schnitt des Kindes: ${F.sonst} %</span></span>
     <span class="wc-fs" aria-label="Je Stufe falsch von bearbeitet">${[0, 1, 2].map((i) => `<span class="wc-fst"><span class="wc-s s${i + 1}">${i + 1}</span>${F.as[i] ? `${F.fs[i]}/${F.as[i]}` : '–'}</span>`).join('<span aria-hidden="true">·</span>')}</span></button>
-    ${auf ? `<ul style="margin:0;padding:0">${es.map(etappe).join('')}</ul>` : ''}</section>`;
+    ${auf ? `<ul style="margin:0;padding:0">${es.map(etappe).join('')}</ul>${rest(id, es)}` : ''}</section>`;
+}
+// Fußzeile: was vom Flug nicht oben steht – gezeigte + weitere = Flug gesamt (auch je Stufe); „weitere“ liegen unter Beobachtung
+function rest(id, es) {
+  const F = FLUEGE[id], alle = E.filter((e) => e.flug === id), unten = alle.filter((e) => e.ort === 'ablage');
+  const gez = [1, 2, 3].map((s) => es.reduce((a, e) => a + e.f.filter((f) => f.s === s).length, 0)), w = F.fs.map((x, i) => x - gez[i]), n = w.reduce((a, b) => a + b, 0);
+  const ohne = F.etappen - alle.length, teile = w.map((x, i) => (x ? `Stufe ${i + 1}: ${x}` : '')).filter(Boolean).join(' · ');
+  if (!n && !ohne) return '';
+  return `<div class="wc-rest">${n ? `<button type="button" class="wc-rl" data-a="zuablage" data-k="ra:${id}">${n} weitere Fehler in ${unten.length} ${unten.length === 1 ? 'Etappe' : 'Etappen'} (${teile}) · <u>unter Beobachtung ›</u></button>` : ''}${ohne ? `<span class="wc-ro">${ohne} ${ohne === 1 ? 'Etappe' : 'Etappen'} ohne Fehler</span>` : ''}</div>`;
 }
 function besprZeile(b, offen) {
   const es = bEtappen(b), f = es.filter((id) => b.fertig[id]).length;
@@ -273,6 +286,7 @@ document.addEventListener('click', (ev) => {
     toast(`${e.f.filter((f) => S.sel.has(f.id)).length} Aufgaben aus „${e.titel}“ kommen in die nächste Besprechung.`); }
   else if (a === 'beob') { const e = hole(id); e.f.forEach((f) => S.sel.delete(f.id)); e.ort = 'ablage'; e.abl = { art: 'beob', am: '2.12.' }; const war = e.wieder; S.offenE.delete(id);
     toast(`„${e.titel}“ steht jetzt unter Beobachtung.`, () => { e.ort = 'liste'; e.wieder = war; zeichne(); }); }
+  else if (a === 'zuablage') { S.ablage = true; setTimeout(() => $('#ablage').scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); }
   else if (a === 'besptoggle') { S.besp = !S.besp; if (t.dataset.k === 'besplink' && S.besp) setTimeout(() => $('#besp').scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); }
   else if (a === 'ablagetoggle') { S.ablage = !S.ablage; if (t.dataset.k === 'ablink' && S.ablage) setTimeout(() => $('#ablage').scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); }
   else if (a === 'undo') { $('#toast')._undo?.(); $('#toast').hidden = true; return; }

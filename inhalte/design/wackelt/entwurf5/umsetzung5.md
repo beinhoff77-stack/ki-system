@@ -1,4 +1,4 @@
-# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5e)
+# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5f)
 
 Designer, 2.12.2026. Entwurf, nicht freigegeben. Dateien: `index.html` (Cockpit), `besprechung.html` (Besprechungsseite), `daten5.js` (gemeinsame erfundene Daten). Klickbar, reines JS, erfundene Daten „Testkind“, Mathe Klasse 8, Bruchgleichungen), Bilder: `bilder/` (390, 820, 1280; hell).
 Die Seite bindet die **echte `style.css`** ein (`../../../../style.css`) und trägt Bereichsleiste und Kind-Kopf (Markup aus `lernKindKopf`, lernen.js ~1654) statisch – so sieht sie im Rahmen der App aus. Nur die Klassen `wc-…` sind neu. **Fassung 5b (nach Rückmeldung „generell schon sehr gut“): siehe Abschnitt „5b“ ganz unten; die Abschnitte davor sind darauf angepasst.** Aufruf aus dem Repo-Ordner, Parameter `?n=10` (zehn Etappen oben), `?auf=defmenge` (Etappe offen).
@@ -94,3 +94,12 @@ Zusätzlicher Datenbedarf: je Stufe die Zahl bearbeiteter und falscher Antworten
 **4) Besprechungen vereinfacht.** Der Link „Besprechungen“ oben und der Bereich sind weg. Gibt es eine offene Besprechung, steht an der Stelle des Startknopfs unten fest „Besprechung fortsetzen (2 von 3)“ (Hauptknopf). Sind zugleich Etappen angekreuzt, rückt „Fortsetzen“ als zweiter Knopf darüber und der Hauptknopf heißt „Zur Besprechung hinzufügen · n gewählt“ (ohne offene Besprechung bleibt es „Besprechung starten · n gewählt“). Die abgelegten stehen als eine leise, zugeklappte Zeile ganz unten: „Frühere Besprechungen · 4“, aufgeklappt mit „Ansehen“ (nur Lesen, wie in 5c).
 
 Bilder: `20-fruehere-besprechungen`, `26-fortsetzen-und-hinzufuegen`, `27-unter-beobachtung-aufgeklappt` (neu); 01–05, 10–15, 24, 25 neu aufgenommen. Offene Frage: sollen die Stufenzellen je Etappe am Rechner (viel Platz) ausgeschrieben werden („2 von 8“) oder bleibt es bei der Kurzform?
+
+## 5f – Wo bleibt der Rest des Flugs?
+Frage des Nutzers am Flug „Bruchterme und Bruchgleichungen“: 13 von 88 falsch, aber die vier gezeigten Etappen ergeben nur 10 von 41. Jetzt aufgelöst:
+- **Kopf rechts:** „4 von 9 Etappen“ statt „4 Etappen“ (Gesamtzahl je Flug erfunden, `etappen` in `daten5.js`).
+- **Fußzeile unter der letzten gezeigten Etappe** (klein, grau): „3 weitere Fehler in 2 Etappen (Stufe 1: 2 · Stufe 3: 1) · unter Beobachtung ›“ – der Link öffnet den Bereich Unter Beobachtung und springt dorthin; die Etappen stehen dort als „einzelne Fehler“. Darunter nur als Text: „3 Etappen ohne Fehler“. Fehlt beides, entfällt die Fußzeile.
+- **Zahlen gehen auf:** gezeigte (10 Fehler, Stufen 1/6/3, bearbeitet 41) + weitere (3 Fehler, Stufen 2/0/1) = Flug gesamt (13; Stufen 3/6/4; bearbeitet 88). Etappen: 4 gezeigt + 2 unter Beobachtung + 3 ohne Fehler = 9. Dasselbe gilt für alle sechs Flüge in den erfundenen Daten (per Skript geprüft; dafür sind die Flugsummen der übrigen Flüge angepasst). Die „weiteren“ Fehler werden aus Flugsumme minus gezeigten gerechnet; verschiebt der Lehrer eine Etappe mit „Beobachten“ nach unten, wächst die Fußzeile mit.
+- **Lesbarkeit:** die „/bearbeitet“-Zahlen in den Stufenzellen sind jetzt 12 px (vorher 10 px).
+Bilder: `28-flug-rest` (neu); 01–05, 10–15, 20, 24–27 neu aufgenommen.
+Zusätzlicher Datenbedarf: je Flug die Zahl aller Etappen und die Fehler je Stufe über alle Etappen des Flugs (nicht nur der gezeigten). Offene Frage: Sollen die „3 Etappen ohne Fehler“ auch antippbar sein (zeigen sie dann nur Namen, oder gehören sie gar nicht in dieses Cockpit)?

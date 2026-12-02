@@ -2,12 +2,12 @@
 /* ---------- erfundene Daten (Testkind, Mathe Klasse 8) ---------- */
 // Flug: f = falsch, a = Antworten im Flug (letzte Lerntage), sonst = eigener Schnitt des Kindes in %
 const FLUEGE = {
-  bruch: { n: 1, name: 'Bruchterme und Bruchgleichungen', f: 13, a: 88, fs: [3, 6, 4], as: [40, 30, 18], sonst: 12 },
-  lgs:   { n: 2, name: 'Lineare Gleichungssysteme', f: 9, a: 41, fs: [3, 4, 2], as: [15, 16, 10], sonst: 12 },
-  proz:  { n: 3, name: 'Prozent- und Zinsrechnung', f: 7, a: 52, fs: [2, 2, 3], as: [20, 20, 12], sonst: 12 },
-  prop:  { n: 4, name: 'Proportionalität', f: 7, a: 60, fs: [1, 3, 3], as: [25, 22, 13], sonst: 12 },
-  term:  { n: 5, name: 'Terme und Binome', f: 5, a: 70, fs: [2, 2, 1], as: [32, 28, 10], sonst: 13 },
-  fkt:   { n: 6, name: 'Lineare Funktionen', f: 4, a: 40, fs: [2, 1, 1], as: [18, 14, 8], sonst: 12 },
+  bruch: { n: 1, name: 'Bruchterme und Bruchgleichungen', etappen: 9, f: 13, a: 88, fs: [3, 6, 4], as: [40, 30, 18], sonst: 12 },
+  lgs:   { n: 2, name: 'Lineare Gleichungssysteme', etappen: 5, f: 8, a: 41, fs: [3, 4, 1], as: [15, 16, 10], sonst: 12 },
+  proz:  { n: 3, name: 'Prozent- und Zinsrechnung', etappen: 4, f: 6, a: 52, fs: [2, 2, 2], as: [20, 20, 12], sonst: 12 },
+  prop:  { n: 4, name: 'Proportionalität', etappen: 5, f: 6, a: 60, fs: [1, 3, 2], as: [25, 22, 13], sonst: 12 },
+  term:  { n: 5, name: 'Terme und Binome', etappen: 7, f: 4, a: 70, fs: [2, 2, 0], as: [32, 28, 10], sonst: 13 },
+  fkt:   { n: 6, name: 'Lineare Funktionen', etappen: 4, f: 2, a: 40, fs: [1, 1, 0], as: [18, 14, 8], sonst: 12 },
 };
 // Fehler: [Stufe, Aufgabe, eingegeben, richtig, Datum, Sek. gebraucht, Sek. üblich, Lösungsweg]
 const E = [
@@ -59,6 +59,9 @@ const E = [
  { id: 'steig', flug: 'fkt', titel: 'Steigung bestimmen', ant: 10, ort: 'ablage', abl: { art: 'bespr', am: '1.12.', nach: '0 von 3' }, f: [[1, 'Steigung durch (1|2) und (3|6)', '4', '2', '10.11.', 50, 60, 'm = (6 − 2) : (3 − 1) = 2.']] },
  { id: 'fktgl', flug: 'fkt', titel: 'Funktionsgleichung aufstellen', ant: 12, ort: 'ablage', abl: { art: 'einzeln', n: 2 }, f: [[2, 'Gerade durch (0|1) mit Steigung 3', 'y = x + 3', 'y = 3x + 1', '1.12.', 55, 45, 'y = m·x + b mit m = 3 und b = 1.']] },
  { id: 'erweitern', flug: 'bruch', titel: 'Brüche erweitern', ant: 14, ort: 'ablage', abl: { art: 'einzeln', n: 1 }, f: [[1, 'Erweitere 2/(x + 1) mit 3', '6/(x + 3)', '6/(3x + 3)', '2.12.', 35, 40, 'Zähler und Nenner mit 3 multiplizieren: 3 · (x + 1) = 3x + 3.']] },
+ { id: 'gleichn', flug: 'bruch', titel: 'Brüche gleichnamig machen', ant: 14, ort: 'ablage', abl: { art: 'einzeln', n: 2 }, f: [
+   [1, 'Mache gleichnamig: 2/3 und 3/4', '8/12 und 6/12', '8/12 und 9/12', '1.12.', 40, 40, 'Hauptnenner 3 · 4 = 12: 2/3 = 8/12 und 3/4 = 9/12.'],
+   [3, 'Mache gleichnamig: 1/(x + 1) und 2/(x − 1)', '(x − 1)/(x² − 1) und 2/(x² − 1)', '(x − 1)/(x² − 1) und (2x + 2)/(x² − 1)', '28.11.', 120, 80, 'Hauptnenner (x + 1)(x − 1) = x² − 1. Den ersten Bruch mit (x − 1), den zweiten mit (x + 1) erweitern.']] },
  { id: 'klammer', flug: 'term', titel: 'Gleichungen mit Klammern', ant: 13, ort: 'ablage', abl: { art: 'bespr', am: '27.11.', nach: '2 von 3' }, f: [[1, '3(x − 2) = 9', 'x = 1', 'x = 5', '24.11.', 38, 40, '3x − 6 = 9 → x = 5.']] },
  { id: 'ungl', flug: 'term', titel: 'Einfache Ungleichungen', ant: 15, ort: 'ablage', abl: { art: 'bespr', am: '12.11.', nach: '3 von 3' }, f: [[2, '−2x < 8', 'x < −4', 'x > −4', '29.11.', 60, 50, 'Durch −2 teilen: Zeichen dreht sich → x > −4.']] },
 ];
@@ -82,11 +85,12 @@ const EXTRA = {
  ausklam: { erkl: 'Den größten gemeinsamen Faktor vor eine Klammer ziehen.', regel: ['Ausklammern', 'ab + ac = a(b + c).'], neu: [2, '15x + 25', '5(3x + 5).', null] },
  steig: { erkl: 'Die Steigung ist Höhenunterschied durch Breitenunterschied.', regel: ['Steigung', 'm = (y₂ − y₁) : (x₂ − x₁).'], neu: [1, 'Steigung durch (0|1) und (2|5)', 'm = (5 − 1) : (2 − 0) = 2.', null] },
  fktgl: { erkl: 'Steigung und y-Achsenabschnitt in y = m·x + b einsetzen.', regel: ['Geradengleichung', 'y = m·x + b: m ist die Steigung, b der Wert bei x = 0.'], neu: [2, 'Gerade durch (0|−2) mit Steigung 1,5', 'y = 1,5x − 2.', null] },
+ gleichn: { erkl: 'Brüche auf denselben Nenner bringen: Hauptnenner bestimmen, jeden Bruch passend erweitern.', regel: ['Hauptnenner finden', 'Der Hauptnenner enthält jeden Faktor der Nenner so oft, wie er in einem Nenner höchstens vorkommt.'], neu: [2, 'Mache gleichnamig: 1/4 und 5/6', 'Hauptnenner 12: 3/12 und 10/12.', null] },
  erweitern: { erkl: 'Zähler und Nenner mit demselben Faktor multiplizieren.', regel: ['Erweitern', 'Zähler und Nenner mit derselben Zahl multiplizieren ändert den Wert nicht.'], neu: [1, 'Erweitere 3/(x − 2) mit 4', '12/(4x − 8).', null] },
  klammer: { erkl: 'Erst die Klammer auflösen, dann nach x umformen.', regel: ['Klammer auflösen', 'a(b + c) = ab + ac.'], neu: [1, '2(x + 3) = 14', '2x + 6 = 14 → x = 4.', null] },
  ungl: { erkl: 'Wie eine Gleichung lösen; bei Multiplikation oder Division mit einer negativen Zahl dreht sich das Zeichen.', regel: ['Negativ dreht das Zeichen', 'Teilt man eine Ungleichung durch eine negative Zahl, dreht sich das Ungleichheitszeichen um.'], neu: [2, '−3x ≤ 12', 'Durch −3 teilen, Zeichen dreht sich: x ≥ −4.', null] },
 };
-const STUFEN_BEARB = {kuerzen: [6, 8, 0], addieren: [0, 3, 3], defmenge: [0, 5, 4], loesen: [0, 5, 7], erweitern: [14, 0, 0], einsetz: [6, 7, 5], addver: [4, 6, 2], prozsatz: [10, 5, 0], zinsen: [0, 4, 6], dreisatz: [8, 3, 0], antipro: [0, 4, 5], binom: [10, 6, 0], ausklam: [0, 8, 4], klammer: [8, 5, 0], ungl: [0, 9, 6], steig: [8, 2, 0], fktgl: [4, 8, 0]}; // je Etappe: bearbeitete Aufgaben auf Stufe 1, 2, 3
+const STUFEN_BEARB = {kuerzen: [6, 8, 0], addieren: [0, 3, 3], defmenge: [0, 5, 4], loesen: [0, 5, 7], erweitern: [14, 0, 0], gleichn: [8, 2, 4], einsetz: [6, 7, 5], addver: [4, 6, 2], prozsatz: [10, 5, 0], zinsen: [0, 4, 6], dreisatz: [8, 3, 0], antipro: [0, 4, 5], binom: [10, 6, 0], ausklam: [0, 8, 4], klammer: [8, 5, 0], ungl: [0, 9, 6], steig: [8, 2, 0], fktgl: [4, 8, 0]}; // je Etappe: bearbeitete Aufgaben auf Stufe 1, 2, 3
 E.forEach((e) => { Object.assign(e, EXTRA[e.id]); e.st = STUFEN_BEARB[e.id]; });
 const fm = (t) => String(t).replace(/ ([−+=·<>≤≥]) /g, ' $1 ');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

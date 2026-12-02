@@ -10140,3 +10140,59 @@ test('1357: Reise/Abflugtafel – mit Auskunft „Etappen offen“ führt der St
     lernTbSpeicher.set('1-77', { t: Date.now(), tb: null }); const altServer = z(); return { ohne, offen, bereit, altServer }; });
   assert.equal(r.ohne, '#/lerneinheit/1-77-test'); assert.notEqual(r.offen, '#/lerneinheit/1-77-test'); assert.equal(r.bereit, '#/lerneinheit/1-77-test'); assert.equal(r.altServer, '#/lerneinheit/1-77-test');
 });
+
+// ---------- 0.99.3 / Gegenprüfung 1359: Bereitschaft höchstens 30 s, Kartenstand zuerst ----------
+const RK_ALLE_GELANDET = { 15: { stufe: 'dran', im_plan: true, plan_platz: 1, alle: 'gelandet' } };
+const rk1359 = async (t, { stand = {}, testBereit = null, speicher = null } = {}) => {
+  const basis = (aktion, e) => (aktion === 'schule_uebersicht' && e ? { ...e, einheiten: (e.einheiten || []).map((x) => (x.id === 1 ? { ...x, thema_id: 15 } : x)) } : e); // Flug Italien = Einheit 1
+  const srv = rkServer({ stand, basis }); const { page, calls } = await setup(t, { gestaltung: 'tag', anpassen: srv.anpassen, testBereit }); await page.setViewportSize({ width: 400, height: 860 });
+  await page.goto(origin + '/#/info'); await page.waitForFunction(() => typeof lernTbSpeicher !== 'undefined');
+  if (speicher) await page.evaluate(([alterMs, tb]) => lernTbSpeicher.set('1-1', { t: Date.now() - alterMs, tb }), speicher);
+  const n0 = calls.bereit?.length || 0; await page.goto(origin + '/#/reise/1'); const st = page.locator('.rk-karte .rk-schwebe .rk-start'); await st.waitFor(); await page.waitForTimeout(300);
+  return { page, calls, st, n0 };
+};
+test('1359 (1): gezeichnete Reisekarte – offene Pflicht-Etappe laut Karte + 60 s alte Bereitschaft → kein Flug-Test; alle Pflicht-Städte gelandet + 60 s altes „offen“, Server jetzt bereit → neue Abfrage und Flug-Test; frisches „offen“ hält den Test zurück', async (t) => {
+  { const { page, st } = await rk1359(t, { speicher: [60000, FTA_TB({ test_bereit: true })] });
+    assert.doesNotMatch(await st.getAttribute('href'), /-test$/, 'Kartenstand: Stadt offen → kein Test, auch nicht durch alte Bereitschaft');
+    assert.doesNotMatch(await st.innerText(), /Flug-Test/); await page.screenshot({ path: `${FTA_FOTOS}/1359-karte-offen-alte-bereitschaft-400.png` }); await page.close(); }
+  { const { page, st, calls, n0 } = await rk1359(t, { stand: RK_ALLE_GELANDET, testBereit: FTA_TB({ test_bereit: true }), speicher: [60000, FTA_TB({ offene_etappen: [{ lernziel: 'x', titel: 'X', pflicht: true }] })] });
+    assert.equal(await st.getAttribute('href'), '#/lerneinheit/1-1-test'); assert.ok((calls.bereit?.length || 0) > n0, 'neue Bereitschaftsabfrage');
+    await page.screenshot({ path: `${FTA_FOTOS}/1359-karte-gelandet-altes-offen-400.png` }); await page.close(); }
+  { const { page, st, calls, n0 } = await rk1359(t, { stand: RK_ALLE_GELANDET, testBereit: FTA_TB({ test_bereit: true }), speicher: [5000, FTA_TB({ offene_etappen: [{ lernziel: 'x', titel: 'X', pflicht: true }] })] });
+    assert.doesNotMatch(await st.getAttribute('href'), /-test$/, 'frische Auskunft „offen“ nimmt den Test zurück'); assert.equal(calls.bereit?.length || 0, n0, 'innerhalb 30 s keine neue Abfrage'); await page.close(); }
+  { const { page, st } = await rk1359(t, { stand: RK_ALLE_GELANDET }); assert.equal(await st.getAttribute('href'), '#/lerneinheit/1-1-test', 'alter Server ohne Auskunft: wie bisher'); await page.close(); }
+});
+test('1359 (1): Weiter-Schritt (lernSchrittLaden, wie nach Landung/Nachbessern) – zuerst aus der frischen Karte; frisch gespeichertes „offen“ biegt einen jetzt bereiten Test nicht um (neue Abfrage); gespeicherte Bereitschaft macht aus offener Stadt keinen Test', async (t) => {
+  { const { page, calls } = await rk1359(t, { stand: RK_ALLE_GELANDET, testBereit: FTA_TB({ test_bereit: true }) }); const n0 = calls.bereit?.length || 0;
+    const z = await page.evaluate(async (tb) => { lernTbSpeicher.set('1-1', { t: Date.now(), tb }); return (await lernSchrittLaden(1))?.ziel; }, FTA_TB({ offene_etappen: [{ lernziel: 'x', titel: 'X', pflicht: true }] }));
+    assert.equal(z, '#/lerneinheit/1-1-test'); assert.ok((calls.bereit?.length || 0) > n0, 'neue Abfrage'); await page.close(); }
+  { const { page, calls } = await rk1359(t, { testBereit: FTA_TB({ test_bereit: true }) }); const n0 = calls.bereit?.length || 0;
+    const z = await page.evaluate(async (tb) => { lernTbSpeicher.set('1-1', { t: Date.now(), tb }); return (await lernSchrittLaden(1))?.ziel; }, FTA_TB({ test_bereit: true }));
+    assert.doesNotMatch(z, /-test$/, `Stadt offen: Übungsziel (${z})`); assert.equal(calls.bereit?.length || 0, n0); await page.close(); }
+  { const { page } = await rk1359(t, { stand: RK_ALLE_GELANDET, testBereit: FTA_TB({ offene_etappen: [{ lernziel: 'x', titel: 'X', pflicht: false }] }) });
+    const z = await page.evaluate(async () => (await lernSchrittLaden(1))?.ziel); assert.doesNotMatch(z, /-test$/, `Server: Kür offen → kein Test (${z})`); await page.close(); }
+});
+
+// ---------- 0.99.3 / ZD-S3 Fassung 2: prognose_art 'grundtempo' ----------
+const ZD_GT = (lage, mehr = {}) => ZD_ZIEL(lage, { prognose_art: 'grundtempo', grundtempo: { etappen_je_lerntag: 2.314159, offen_am_start: 147, lerntage: 63.57, tag: '2026-12-02', gespeichert: true }, lerntage_noetig: 61.9,
+  tempo: { etappen_je_lerntag: 1.4, etappen_je_woche: 7, landungen: 14, lerntage: 10 }, ...mehr });
+test('ZD-S3: mit prognose_art „grundtempo“ – Kind sieht „Grundtempo 2,3 Etappen je Lerntag“ (Stempel, Vorlesetext, Mein Weg), nie „du“/„zurzeit“/„schaffst du“; Zieldatum vorbei; kein Grundtempo; Lehrer mit gemessenem Tempo als kleiner Information; ohne Kennzeichen wie bisher', async (t) => {
+  require('node:fs').mkdirSync(FTA_FOTOS, { recursive: true }); const nieKind = /du: |zurzeit|schaffst du|schafft gerade/;
+  const faelle = [['im_plan', ZD_GT('im_plan'), '1,3 Etappen/Lerntag\nZiel 31.01. · Grundtempo 2,3 Etappen je Lerntag', 'Ziel 31. Januar. Voraussichtlich fertig am 29. Januar, im Plan. Noch 46 Etappen, nötig 1,3 je Lerntag. Grundtempo 2,3 Etappen je Lerntag.'],
+    ['zieldatum_vorbei', ZD_GT('hinterher', { zieldatum: '2026-11-30', prognose_datum: '2027-02-12', grund: 'zieldatum_vorbei', noetig_je_lerntag: null, keine_lerntage_bis_ziel: true }), 'Zieldatum vorbei\nZiel 30.11. · Grundtempo 2,3 Etappen je Lerntag', 'Ziel 30. November. Das Zieldatum ist vorbei – voraussichtlich fertig am 12. Februar. Noch 46 Etappen. Grundtempo 2,3 Etappen je Lerntag.'],
+    ['kein_grundtempo', ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02' }, noetig_je_lerntag: null }), 'Keine Prognose\nBis zum Zieldatum sind keine Lerntage eingeplant', 'Ziel 31. Januar. Keine Prognose – bis zum Zieldatum sind keine Lerntage eingeplant.']];
+  for (const [name, z, text, vor] of faelle) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: 400, height: 860 }); await page.goto(origin + '/#/reise/1');
+    const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click(); await page.waitForTimeout(150);
+    assert.equal((await zd.locator('.zd-text p').allTextContents()).join('\n'), text, name); assert.equal(await zd.getAttribute('aria-label'), vor, name); assert.doesNotMatch(await zd.innerText() + vor, nieKind, name);
+    await page.screenshot({ path: `${FTA_FOTOS}/zd-s3-${name}-400.png` });
+    await page.goto(origin + '/#/weg/1-stand'); const w = page.locator('.lr-zd-weg'); await w.waitFor(); const wt = (await w.innerText()).replace(/\s+/g, ' '); assert.doesNotMatch(wt, nieKind, `Mein Weg ${name}`);
+    if (name === 'im_plan') assert.match(wt, /2,3 Grundtempo je Lerntag/); if (name === 'zieldatum_vorbei') assert.match(wt, /Zieldatum vorbei/); if (name === 'kein_grundtempo') assert.match(wt, /keine Prognose – bis zum Zieldatum sind keine Lerntage eingeplant/);
+    await page.close(); }
+  { const z = ZD_GT('im_plan', { prognosen: { grundtempo: { tempo_seit_start: { etappen_je_lerntag: 1.42, landungen: 14 } } } }); const { page } = await setup(t, { anpassen: zdServer(z, { vorschau: ZD_GT('im_plan') }) }); await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lr-zd-lehrer'); await k.waitFor(); await page.waitForTimeout(300); const tx = (await k.innerText()).replace(/\s+/g, ' ');
+    assert.match(tx, /2,3 Grundtempo je Lerntag/); assert.match(tx, /Grundtempo 2,3 \(= 147 Etappen ÷ 63,6 Lerntage, bestimmt 02\.12\.2026\)/); assert.match(tx, /gemessen seit Start: 1,4 je Lerntag \(14 gelandet\)/); assert.doesNotMatch(tx, /schafft gerade/);
+    await page.getByRole('button', { name: 'Ziel ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.locator('.lr-zd-summe:has-text("Zusammen")').waitFor(); await page.waitForTimeout(200);
+    const mx = (await m.innerText()).replace(/\s+/g, ' '); assert.match(mx, /Grundtempo 2,3/); assert.doesNotMatch(mx, /schafft gerade/); await zdFotoGanz(page, `${FTA_FOTOS}/zd-s3-lehrer-1366.png`); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('im_plan')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click();
+    assert.equal((await zd.locator('.zd-text p').allTextContents()).join('\n'), '1,3 Etappen/Lerntag\nZiel 31.01. · du: 1,4', 'ohne Kennzeichen wie bisher'); await page.close(); }
+});

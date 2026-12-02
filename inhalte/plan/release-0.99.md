@@ -44,10 +44,11 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 - **Kontrast (Befunde 0.99.2, dunkle Ansicht):** „✎ Ändern lassen“ (Erklären/Üben) und die Reisepass-Zusammenfassung samt „⛯ Expeditionen …“ erbten die Akzentfarbe der Erwachsenen-Ansicht (2:1) – jetzt Textfarbe der Gestaltung; Test ≥ 4,5:1.
 - `daten/regelbezug.json` neu gebaut (LUECKEN58: 5 neue Etappen, Regel „offen“ → 23 statt 18 Etappen ohne Regel; Test angepasst).
 - Versionen 0.99.3 überall, Cache v197.
+- **Gegenprüfung 1357:** (a) Nach jeder Landung holt die App die Auskunft neu, bevor der große Knopf gewählt wird (vorher blieb die Auskunft vom Öffnen stehen → „Weiter in …“ statt Flugtest). (b) Mit Auskunft gilt in `lernTestTeil` nur sie; die alte Herleitung aus dem Lernzielstand nur ohne Auskunft. (c) Reise/Abflugtafel und Weiter-Knopf nach einem Abschluss: Kommt der Test als nächster Schritt in Frage, holt die App die Auskunft des Flugs (höchstens 30 s alt) und zeigt bei offenen Etappen keinen Test (`lernTestDran` mit `lernTbSpeicher`).
 
 | Datei | md5 |
 |---|---|
-| lernen.js | 7fdaac4613b34b070811f6078857ce17 |
+| lernen.js | 3f1cb12b1fb74e01a13ffaf8d8db0a3e (nach 1357) |
 | style.css | 2cc41b78d4f555fbc9236982a6917a54 |
 | sw.js | 956d5ccec93c04a73e8db3f0eed294a3 |
 | index.html | 82381be9cc899fdd8f9862c23f67fab9 |

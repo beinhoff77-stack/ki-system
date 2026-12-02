@@ -10112,3 +10112,31 @@ test('0.99.3: Kontrast in der dunklen Ansicht – „✎ Ändern lassen“ (Erkl
     await page.close(); }
   assert.deepEqual(fehler, []);
 });
+
+// ---------- 0.99.3 / Gegenprüfung 1357 ----------
+test('1357 (a): nach der Landung der letzten offenen Etappe holt die App die Auskunft neu – großer Knopf „Jetzt zum Flug-Test“ (nicht „Weiter in …“)', async (t) => {
+  let n = 0; const tb = () => (++n === 1 ? FTA_TB({ offene_etappen: [{ lernziel: 'stellenwert', titel: 'Welchen Wert hat eine Ziffer?', pflicht: true, wieder_offen: false }] }) : FTA_TB({ test_bereit: true }));
+  const { page, calls } = await setup(t, { gestaltung: 'nacht', anpassen: nurStellenwertOffen, testBereit: tb }); await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByText(/BORDKARTE 1 · ROM/).waitFor(); assert.equal(calls.bereit.length, 1);
+  await landeEtappe1(page);
+  const l = page.locator('.lr-abschluss-etappe'); await l.waitFor();
+  assert.ok(calls.bereit.length >= 2, `Auskunft nach der Landung neu (${calls.bereit.length})`);
+  assert.match((await l.locator('.lr-ab-gross').innerText()).replace(/\s+/g, ' '), /^Jetzt zum Flug-Test /); assert.equal(await l.getByText(/Weiter in/).count(), 0);
+  await page.screenshot({ path: `${FTA_FOTOS}/1357-a-nach-landung-390.png` });
+});
+test('1357 (b): Erklären-Übersicht – Auskunft test_bereit=false, test_art=null, keine offenen Etappen, veralteter offener Lernzielstand → kein „Test zu den neuen Etappen“; Zeile zu Verbessern/Nachtests bleibt; ohne Auskunft wie bisher', async (t) => {
+  const alt = (aktion, e) => (aktion === 'schule_einheit_lesen' ? { ...e, blocktest_fertig: true, nachtest: { grund: 'einheit_offen' }, etappen_stand: Object.fromEntries(ETAPPEN.map((x) => [x.lernziel, { fertig: true, sitzt: true, ziel: 2, serie: 2 }])),
+    stand: ETAPPEN.map((x, i) => ({ lernziel: x.lernziel, pflicht: true, status: i < 2 ? 'offen' : 'nachgewiesen' })) } : null);
+  { const { page } = await setup(t, { anpassen: alt, testBereit: FTA_TB({ test_bereit: false, test_art: null, blocktest_fertig: true }) });
+    await page.goto(origin + '/#/lerneinheit/1-1-erklaeren'); await page.getByRole('link', { name: /Test, Verbessern und Nachtests/ }).waitFor();
+    assert.equal(await page.getByRole('link', { name: 'Test zu den neuen Etappen', exact: true }).count(), 0); await page.screenshot({ path: `${FTA_FOTOS}/1357-b-erklaeren-400.png`, fullPage: true }); await page.close(); }
+  { const { page } = await setup(t, { anpassen: alt }); await page.goto(origin + '/#/lerneinheit/1-1-erklaeren'); await page.getByRole('link', { name: 'Test zu den neuen Etappen', exact: true }).waitFor(); await page.close(); }
+});
+test('1357: Reise/Abflugtafel – mit Auskunft „Etappen offen“ führt der Startknopf nicht zum Test; mit test_bereit zum Test; ohne Auskunft wie bisher (Schritt der Karte)', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/reise/1'); await page.getByRole('heading', { name: /Abflüge/ }).waitFor();
+  const r = await page.evaluate(() => { const d = { kind: { id: 1 } }; const n = () => ({ id: 77, testJetzt: true, stadt: 'Rom', titel: 'Flug' }); const et = { n: 3, f: 3 }; const z = () => lernRkStart(d, { n: n(), et, nWdh: 0, ws: {}, wdhFertig: true }).ziel;
+    const ohne = z(); lernTbSpeicher.set('1-77', { t: Date.now(), tb: { test_bereit: false, test_art: 'blocktest', offene_etappen: [{ lernziel: 'x' }] } }); const offen = z();
+    lernTbSpeicher.set('1-77', { t: Date.now(), tb: { test_bereit: true, test_art: 'blocktest', offene_etappen: [] } }); const bereit = z();
+    lernTbSpeicher.set('1-77', { t: Date.now(), tb: null }); const altServer = z(); return { ohne, offen, bereit, altServer }; });
+  assert.equal(r.ohne, '#/lerneinheit/1-77-test'); assert.notEqual(r.offen, '#/lerneinheit/1-77-test'); assert.equal(r.bereit, '#/lerneinheit/1-77-test'); assert.equal(r.altServer, '#/lerneinheit/1-77-test');
+});

@@ -4,7 +4,7 @@ Teil 1: Pakete auf dem Stand, eine do-Anweisung, kein DROP/DELETE/BEGIN/COMMIT, 
 Teil 2 (lokales PostgreSQL, kleiner NACHBAU mit erfundenen Daten – NICHT die echte Datenbank): versuch_wertung (I-3), fehler_endgueltig_am (LW-S 2),
   lern_datum (WD-S 3), heute_tag (I-2), loesung_sicht (BD-S2) als Repo-Texte; Rechte-Funktionen als Stummel (Schlüssel 'eltern', 'kind', 'fremd').
   Probelauf (direkt und in einer umschließenden Untertransaktion: gleiche Meldung), „NICHT vollständig“ ohne Testkind, Einspielen, Zweitlauf.
-  Regeln: drei Fehler, Flugtest doppelt, gleiche Aufgabe an zwei Tagen, Quote, einzelne Fehler, nur selbst berichtigt, Zahlendreher, Knobel, außerhalb
+  Regeln: Fehlerschwelle (schule.regel), Flugtest doppelt, gleiche Aufgabe an zwei Tagen, einzelne Fehler, nur selbst berichtigt, Zahlendreher, Knobel, außerhalb
   des Fensters, Zahlen je Flug/Etappe/Stufe, Schnitt ohne Flug, Zeit-Ampel mit Median, unterbrochene Messung; Beobachten / neuer Fehler / Zurückholen;
   Rechte über die api-Aktionen; Abbruchfälle.
 Aufruf: python3 -I tools/tests/cockpit_s1_test.py   (endet mit OK)
@@ -80,6 +80,10 @@ create table schule.versuch (id bigserial primary key, lernender_id bigint not n
   wertung_fest text, fehlbild_nr smallint, fehlbild text, dauer_ms integer, dauer_unterbrochen boolean);
 create table schule.lerntag (lernender_id bigint, fach text, datum date, zeitzone text, primary key (lernender_id, fach, datum));
 create table schule.karte_stand (lernender_id bigint, einheit_id bigint, lernziel text, sitzt boolean, primary key (lernender_id, einheit_id, lernziel));
+create table schule.regel (schluessel text primary key, wert jsonb not null, hinweis text);
+insert into schule.regel values ('misch_jede', '4', 'WD-S');
+create table schule.etappe_text (thema_id bigint, lernziel text, kann text, primary key (thema_id, lernziel));
+insert into schule.etappe_text values (1, 'A', 'Du kannst A');
 -- Rechte-Stummel (live: Lern-Zugänge); Schlüssel: 'eltern' (Leitung), 'kind' (keine Leitung), 'fremd' (Leitung, kein Zugriff), sonst unbekannt
 create function schule.wer_tn(p text) returns bigint language plpgsql set search_path to '' as $$
 begin if p not in ('eltern', 'kind', 'fremd') then raise exception 'Nicht angemeldet' using errcode = 'P0001'; end if; return 1; end $$;
@@ -95,7 +99,8 @@ def nachbau_sql():
             + funktion('20261123_lw_s_wackelt_status.sql', 'create or replace function schule.fehler_endgueltig_am(') + '\n'
             + funktion('20261120_i2_lernregeln.sql', 'create or replace function schule.heute_tag(') + '\n'
             + funktion('20261122_wd_s3_frische_aufgaben.sql', 'create or replace function schule.lern_datum(') + '\n'
-            + funktion('20261202_bd_s2_bedingung_ausgabe.sql', 'create or replace function schule.loesung_sicht(') + '\n')
+            + funktion('20261202_bd_s2_bedingung_ausgabe.sql', 'create or replace function schule.loesung_sicht(') + '\n'
+            + funktion('20261122_wd_s_wiederholungen.sql', 'create or replace function schule.wd_regel(') + '\n')
 
 
 DATEN = """
@@ -110,7 +115,7 @@ insert into schule.aufgabe (id, einheit_id, variante_gruppe, pool, typ, stufe, f
   from (values (101, 10, 'A', 'uebung', null, 1), (102, 10, 'A', 'uebung', null, 2), (103, 10, 'A', 'uebung', null, 2), (104, 10, 'A', 'uebung', null, 3),
                (111, 10, 'B', 'uebung', null, 2), (112, 10, 'B', 'test', null, 2), (121, 10, 'C', 'uebung', null, 3), (131, 10, 'D', 'uebung', null, 1),
                (132, 10, 'D', 'uebung', null, 1), (141, 10, 'E', 'uebung', null, 2), (201, 20, 'P', 'uebung', null, 2), (211, 20, 'Q', 'bonus', 'knobel', 3),
-               (212, 20, 'Q', 'uebung', null, 2)) x(id, e, lz, pool, typ, st);
+               (212, 20, 'Q', 'uebung', null, 2), (301, 10, 'E', 'expedition', null, 2)) x(id, e, lz, pool, typ, st);
 insert into schule.lerntag select l, 'Mathematik', (now() at time zone 'Europe/Berlin')::date - d, 'Europe/Berlin' from generate_series(0, 14) d, (values (1), (3)) k(l);
 insert into schule.testsitzung (id, lernender_id, einheit_id, art) values (1, 1, 10, 'blocktest');
 """
@@ -130,15 +135,26 @@ VERSUCHE = '\n'.join([
     # C: dieselbe Aufgabe an zwei Tagen falsch
     v(1, 121, False, 4), v(1, 121, False, 2),
     # D: ein Fehler, ein Zahlendreher (21 statt 12: zählt nicht)
-    v(1, 131, False, 1), v(1, 132, False, 1, antwort='21'),
+    v(1, 131, False, 1, dauer=15000), v(1, 132, False, 1, antwort='21'),
     # E: nur richtig
     v(1, 141, True, 1),
     # P: selbst berichtigt (1. Anlauf falsch, 2. richtig)
     v(1, 201, False, 1, anlauf=1, minuten=10), v(1, 201, True, 1, anlauf=2, minuten=9),
     # Q: Knobel falsch (zählt nicht), alter Fehler außerhalb des Fensters
     v(1, 211, False, 1), v(1, 212, False, 30),
-    # üblich für A Stufe 2: fünf ungestörte Messungen (Testkind) à 10 s, dazu eine unterbrochene (nicht gewertet)
-] + [v(3, 102, True, 1, dauer=10000) for _ in range(5)] + [v(3, 103, True, 1, dauer=90000, unterbrochen=True)])
+    # Expedition falsch (zählt nicht)
+    v(1, 301, False, 1),
+    # üblich = Median DES KINDES: A Stufe 2 vier eigene Messungen à 10 s (vor dem Fenster) + 25 s + 12 s -> 10 s (Etappe);
+    # Stufe 1 im Flug: fünf eigene à 8 s (A) + 15 s (D) -> D hat zu wenige -> Rückfall Flug 8 s; Testkind: andere Zeiten (dürfen nicht zählen)
+] + [v(1, 102, True, 30, dauer=10000) for _ in range(4)] + [v(1, 101, True, 30, dauer=8000) for _ in range(5)]
+  + [v(3, 102, True, 1, dauer=90000) for _ in range(5)] + [v(3, 103, True, 1, dauer=90000, unterbrochen=True)])
+
+B1 = '{"lernender_id": 1, "einheit_id": 10, "lernziel": "A"'
+
+
+def beob(pg, rest, fehler=None):
+    sql = "select api.schule_cockpit_beobachten('eltern', '" + B1 + rest + "}');"
+    return pg.sql(sql, fehler) if fehler else j(pg, sql)
 
 
 def etappen(c):
@@ -153,8 +169,10 @@ def teil2(probe, einsp):
         z = lambda: text(pg, "select md5(string_agg(x::text, '|' order by x::text)) from (select v::text x from schule.versuch v union all select k::text from schule.karte_stand k "
                              "union all select p.oid::regprocedure::text || md5(p.prosrc) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace)) q;")
         z0 = z()
+        aw = [json.loads(x) for x in text(pg, (AUS / 'cockpit_auswertung_lesen.sql').read_text(encoding='utf-8')).split('\n') if x.startswith('{')]
+        auswertung_vorher = aw
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'COCKPIT-S1 PROBELAUF bestanden – angewandt; 2 Kinder gelesen (Kind:oben/unten) 1:3/2 3:0/0; Beobachten/Zurückholen ok' in out, out
+        assert 'COCKPIT-S1 PROBELAUF bestanden – angewandt; Regeln 2/10 (Fehler/Lerntage); 2 Kinder gelesen (Kind:oben/unten) 1:3/2 3:0/0; Beobachten/Zurückholen ok' in out, out
         meldung = out[out.index('COCKPIT-S1 PROBELAUF'):]
         assert len(meldung) < 600 and z() == z0
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
@@ -166,7 +184,8 @@ def teil2(probe, einsp):
         fa.append('Probelauf: bestanden mit Zahlen je Kind, < 600 Zeichen, gleich in Untertransaktion, ohne Testkind „NICHT vollständig“, alles zurückgerollt')
 
         out = pg.paket(einsp)
-        assert 'COCKPIT-S1 eingespielt – 2 Kinder gelesen (Kind:oben/unten) 1:3/2 3:0/0' in out, out[-600:]
+        assert 'COCKPIT-S1 eingespielt – Regeln neu angelegt: 2; 2 Kinder gelesen (Kind:oben/unten) 1:3/2 3:0/0' in out, out[-600:]
+        assert text(pg, "select string_agg(schluessel || '=' || wert, ',' order by schluessel) from schule.regel where schluessel like 'cockpit%';") == 'cockpit_fehler=2,cockpit_lerntage=10'
         z1 = z()
         assert 'schon eingespielt, nichts geändert' in pg.paket(einsp) and z() == z1
         assert 'war schon eingespielt' in fehlerzeile(pg.paket(probe, 'ERROR:'))
@@ -176,15 +195,18 @@ def teil2(probe, einsp):
         e = etappen(c)
         assert c['zahlen'] == {'oben': 3, 'unten': 2} and c['fenster']['lerntage'] == 10, c['zahlen']
         a, b_, cc, d, p = e[(10, 'A')], e[(10, 'B')], e[(10, 'C')], e[(10, 'D')], e[(20, 'P')]
-        assert a['bereich'] == 'oben' and a['gruende'] == ['drei_fehler'] and a['falsch'] == 3 and a['bearbeitet'] == 4, a
+        assert a['bereich'] == 'oben' and a['gruende'] == ['fehler'] and a['falsch'] == 3 and a['bearbeitet'] == 4 and a['kann'] == 'Du kannst A', a
+        assert c['regeln']['fehler'] == 2 and c['regeln']['lerntage'] == 10 and 'quote' not in json.dumps(c['regeln'])
         assert a['stufen'] == {'1': {'falsch': 0, 'bearbeitet': 1}, '2': {'falsch': 2, 'bearbeitet': 2}, '3': {'falsch': 1, 'bearbeitet': 1}}, a['stufen']
-        zeit = {f['aufgabe']['id']: (f.get('dauer_ms'), f.get('ueblich_ms'), f.get('ampel'), f.get('dauer_unterbrochen')) for f in a['fehler']}
-        assert zeit[102] == (25000, 10000, 'rot', None) and zeit[103] == (12000, 10000, 'gruen', None) and zeit[104] == (None, None, None, True), zeit
+        zeit = {f['aufgabe']['id']: (f.get('dauer_ms'), f.get('ueblich_ms'), f.get('ampel'), f.get('dauer_unterbrochen'), f.get('ueblich_basis')) for f in a['fehler']}
+        assert zeit[102] == (25000, 10000, 'rot', None, 'etappe') and zeit[103] == (12000, 10000, 'gruen', None, 'etappe'), zeit
+        assert zeit[104] == (None, None, None, True, None), zeit   # unterbrochen; Stufe 3 hat beim Kind zu wenige Messungen -> keine Ampel
         assert a['fehler'][0]['aufgabe']['loesung'] == {'wert': 12} and a['fehler'][0]['aufgabe']['loesungsweg'].startswith('Weg ')
-        assert b_['bereich'] == 'oben' and b_['gewicht'] == 3 and b_['falsch'] == 2 and 'drei_fehler' in b_['gruende'], b_
+        assert b_['bereich'] == 'oben' and b_['gewicht'] == 3 and b_['falsch'] == 2 and 'fehler' in b_['gruende'], b_
         assert any(f.get('test') == 'blocktest' and f['gewicht'] == 2 for f in b_['fehler'])
-        assert cc['bereich'] == 'oben' and cc['gruende'] == ['gleiche_aufgabe'], cc
+        assert cc['bereich'] == 'oben' and cc['gruende'] == ['fehler', 'gleiche_aufgabe'], cc
         assert d['bereich'] == 'unten' and d['zustand'] == 'einzelne_fehler' and d['falsch'] == 1 and d['bearbeitet'] == 2 and len(d['fehler']) == 1, d   # Zahlendreher nicht
+        assert (d['fehler'][0]['ueblich_ms'], d['fehler'][0]['ueblich_basis'], d['fehler'][0]['ampel']) == (8000, 'flug', 'gelb'), d['fehler'][0]   # Rückfall Stufe im Flug
         assert p['bereich'] == 'unten' and p['zustand'] == 'nur_selbst_berichtigt' and p['falsch'] == 0 and p['selbst_berichtigt'] == 1, p
         assert p['fehler'][0]['selbst_berichtigt'] and p['fehler'][0]['antwort'] == {'wert': '5'}
         assert (10, 'E') not in e and (20, 'Q') not in e                                    # ohne Fehler, Knobel, außerhalb des Fensters
@@ -193,31 +215,73 @@ def teil2(probe, einsp):
         assert (f10['etappen_gesamt'], f10['etappen_oben'], f10['etappen_unten'], f10['etappen_ohne_fehler']) == (5, 3, 1, 1), f10
         assert (f10['falsch'], f10['bearbeitet']) == (8, 11) and c['gesamt'] == {'falsch': 8, 'bearbeitet': 12}, (f10['falsch'], f10['bearbeitet'], c['gesamt'])
         assert f10['schnitt_ohne_flug'] == {'falsch': 0, 'bearbeitet': 1} and f20['titel'] == 'Terme' and c['fluege'][0]['einheit_id'] == 10
-        fa.append('Regeln: drei Fehler, Flugtest doppelt, gleiche Aufgabe, einzelne Fehler, nur selbst berichtigt, Zahlendreher/Knobel/außerhalb nicht; Zahlen je Flug/Etappe/Stufe; Ampel/Median')
-        # Quote: 4 Fehler (gewichtet) und ≥ ein Viertel der letzten 20 – hier zusammen mit drei_fehler
-        pg.sql(v(1, 103, False, 1))
-        assert 'quote' in etappen(j(pg, "select schule.cockpit_lesen(1);"))[(10, 'A')]['gruende']
+        fa.append('Regeln: Fehlerschwelle (Regel), Flugtest doppelt, gleiche Aufgabe, einzelne Fehler, nur selbst berichtigt, Zahlendreher/Knobel/außerhalb nicht; Zahlen je Flug/Etappe/Stufe; Ampel/Median')
+        # Auswertung (vor dem Einspielen gelesen, ohne Paket): Hauptzahl = Cockpit oben; knapp darunter, Varianten, Wegfall
+        a1 = {x['teil']: x for x in auswertung_vorher if x['lernender_id'] == 1}
+        assert a1['oben']['anzahl'] == 3 and {(x['einheit_id'], x['lernziel']) for x in a1['oben']['etappen']} == {k for k, x in e.items() if x['bereich'] == 'oben'}, a1['oben']
+        ao = {x['lernziel']: x for x in a1['oben']['etappen']}
+        assert ao['A']['grund'] == ['fehler'] and ao['A']['fehler_gewichtet'] == 3 and ao['A']['antworten'] == 4 and ao['A']['stufen'] == {'1': [0, 1], '2': [2, 2], '3': [1, 1]}, ao['A']
+        assert ao['B']['fehler_gewichtet'] == 3 and ao['B']['fehler'] == 2 and ao['A']['kann'] == 'Du kannst A' and ao['A']['flug'] == 'Brüche' and ao['A']['etappe'] == 'Etappe A'
+        assert a1['knapp']['anzahl'] == 1 and a1['knapp']['etappen'][0]['lernziel'] == 'D', a1['knapp']
+        assert {k: a1['varianten'][k] for k in ('haupt', 'schwelle_3', 'fenster_20', 'selbst_mit', 'fenster_20_selbst_mit')} == \
+            {'haupt': 3, 'schwelle_3': 3, 'fenster_20': 3, 'selbst_mit': 3, 'fenster_20_selbst_mit': 3}, a1['varianten']
+        assert {k: a1['wegfall'][k] for k in ('zahlendreher', 'knobel', 'selbst_berichtigt', 'expedition')} == \
+            {'zahlendreher': 1, 'knobel': 1, 'selbst_berichtigt': 1, 'expedition': 1}, a1['wegfall']
+        assert not re.search(r'Aufgabe 1|"wert"|Weg ', json.dumps(auswertung_vorher)), 'keine Aufgabentexte/Antworten'
+        fa.append('Auswertung ohne Paket: oben = Cockpit, Gründe/Zahlen/Stufen, knapp darunter, Varianten, Wegfall (Zahlendreher, Knobel, selbst berichtigt, Expedition)')
+        # Regeln einstellbar: Schwelle 1 -> D oben; Schwelle 3 -> C nur noch über gleiche Aufgabe; Fenster 3 Lerntage
+        pg.sql("update schule.regel set wert = '1' where schluessel = 'cockpit_fehler';")
+        assert etappen(j(pg, "select schule.cockpit_lesen(1);"))[(10, 'D')]['bereich'] == 'oben'
+        pg.sql("update schule.regel set wert = '3' where schluessel = 'cockpit_fehler';")
+        c3 = etappen(j(pg, "select schule.cockpit_lesen(1);"))
+        assert c3[(10, 'C')]['gruende'] == ['gleiche_aufgabe'] and c3[(10, 'A')]['gruende'] == ['fehler'] and c3[(10, 'D')]['bereich'] == 'unten'
+        pg.sql("update schule.regel set wert = '3' where schluessel = 'cockpit_lerntage';")
+        c3 = j(pg, "select schule.cockpit_lesen(1);")
+        assert c3['fenster']['lerntage'] == 3 and c3['regeln']['lerntage'] == 3 and c3['gesamt']['bearbeitet'] < 12, c3['gesamt']
+        pg.sql("update schule.regel set wert = '2' where schluessel = 'cockpit_fehler'; update schule.regel set wert = '10' where schluessel = 'cockpit_lerntage';")
+        assert j(pg, "select schule.cockpit_lesen(1);")['zahlen'] == {'oben': 3, 'unten': 2}
+        fa.append('Regeln cockpit_fehler (1/3) und cockpit_lerntage (3) wirken ohne Codeänderung')
 
         # Beobachten -> unten; neuer Fehler -> oben (neu_nach_beobachten); Zurückholen
-        r = j(pg, "select api.schule_cockpit_beobachten('eltern', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"A\"}');")
+        beob(pg, '', 'anfrage_id')
+        r = beob(pg, ', "anfrage_id": "seite-0001"')
         assert r['geaendert'] and r['beobachten_id']
+        r2 = beob(pg, ', "anfrage_id": "seite-0001"')                                   # dieselbe Anfrage noch einmal: nichts geändert
+        assert not r2['geaendert'] and r2['wiederholt'] and r2['beobachten_id'] == r['beobachten_id'] and r2['am'] == r['am']
+        pg.sql("select api.schule_cockpit_beobachten('eltern', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"B\", \"anfrage_id\": \"seite-0001\"}');",
+               'anfrage_id schon für eine andere Anfrage')
         a = etappen(j(pg, "select api.schule_cockpit_lesen('eltern', '{\"lernender_id\": 1}');"))[(10, 'A')]
         assert a['bereich'] == 'unten' and a['zustand'] == 'beobachtet' and a['beobachtet']['von'] == 'eltern:App', a
         pg.sql(v(1, 101, False, 0))
         a = etappen(j(pg, "select schule.cockpit_lesen(1);"))[(10, 'A')]
         assert a['bereich'] == 'oben' and a['zustand'] == 'neu_nach_beobachten', a
-        r = j(pg, "select api.schule_cockpit_beobachten('eltern', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"A\", \"zurueck\": true}');")
-        assert r['geaendert'] and not j(pg, "select api.schule_cockpit_beobachten('eltern', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"A\", \"zurueck\": true}');")['geaendert']
+        alt = r['beobachten_id']
+        r3 = beob(pg, ', "anfrage_id": "seite-0002"')                                    # anderes Fenster beobachtet erneut: ersetzt
+        assert r3['geaendert'] and r3['ersetzt_id'] == alt
+        beob(pg, ', "anfrage_id": "seite-0003", "zurueck": true', 'beobachten_id nötig')
+        r = beob(pg, f', "anfrage_id": "seite-0003", "zurueck": true, "beobachten_id": {alt}')   # alte Seite holt zurück: neuerer Vermerk bleibt
+        assert not r['geaendert'] and r['grund'] == 'neuerer Vermerk' and r['beobachten_id'] == r3['beobachten_id'], r
+        assert etappen(j(pg, "select schule.cockpit_lesen(1);"))[(10, 'A')]['beobachtet']['id'] == r3['beobachten_id']
+        r = beob(pg, f', "anfrage_id": "seite-0004", "zurueck": true, "beobachten_id": {r3["beobachten_id"]}')
+        assert r['geaendert']
+        r = beob(pg, f', "anfrage_id": "seite-0004", "zurueck": true, "beobachten_id": {r3["beobachten_id"]}')   # Wiederholung
+        assert not r['geaendert'] and r['wiederholt']
+        assert not beob(pg, f', "anfrage_id": "seite-0005", "zurueck": true, "beobachten_id": {r3["beobachten_id"]}')['geaendert']
+        r = beob(pg, ', "anfrage_id": "seite-0002"')                                     # späte Wiederholung des Beobachtens: nichts neu
+        assert not r['geaendert'] and r['wiederholt'] and r['aktiv'] is False
         assert etappen(j(pg, "select schule.cockpit_lesen(1);"))[(10, 'A')]['zustand'] == 'zu_besprechen'
-        assert text(pg, "select count(*) from schule.cockpit_beobachten;") == '1'                   # Verlauf bleibt
-        fa.append('Beobachten -> unten; neuer Fehler -> oben; Zurückholen; Verlauf bleibt')
+        assert text(pg, "select count(*) from schule.cockpit_beobachten;") == '2'                   # Verlauf bleibt
+        fa.append('Beobachten -> unten; neuer Fehler -> oben; Anfrage-ID: Wiederholung wirkungslos, andere Anfrage mit gleicher ID abgewiesen; '
+                  'Zurückholen nur mit beobachten_id, alter Vermerk beendet keinen neueren; Verlauf bleibt')
 
         for schl, daten, meld in (('kind', '{"lernender_id": 1}', 'Nur Eltern/Lehrer'), ('fremd', '{"lernender_id": 1}', 'Kein Zugriff'),
                                   ('x', '{"lernender_id": 1}', 'Nicht angemeldet'), ('eltern', '{"lernender_id": 9}', 'Kind nicht gefunden')):
             pg.sql(f"select api.schule_cockpit_lesen('{schl}', '{daten}');", meld)
-        pg.sql("select api.schule_cockpit_beobachten('kind', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"A\"}');", 'Nur Eltern/Lehrer')
-        pg.sql("select api.schule_cockpit_beobachten('eltern', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"X\"}');", 'Etappe nicht gefunden')
+        pg.sql("select api.schule_cockpit_beobachten('kind', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"A\", \"anfrage_id\": \"seite-0009\"}');", 'Nur Eltern/Lehrer')
+        pg.sql("select api.schule_cockpit_beobachten('eltern', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"X\", \"anfrage_id\": \"seite-0009\"}');", 'Etappe nicht gefunden')
         pg.sql("select api.schule_cockpit_beobachten('eltern', '{\"lernender_id\": 1, \"einheit_id\": 10, \"lernziel\": \"A\", \"zurueck\": \"ja\"}');", 'zurueck: true oder false')
+        beob(pg, ', "anfrage_id": "kurz"', 'anfrage_id: 8')
+        beob(pg, ', "anfrage_id": "seite-0010", "zurueck": true, "beobachten_id": "x"', 'beobachten_id: Zahl')
         fa.append('Rechte: Kind, fremder Zugang, unbekannte Sitzung, unbekanntes Kind abgewiesen; Eingaben geprüft')
 
         def negativ(vor, erwartet, was):
@@ -228,6 +292,7 @@ def teil2(probe, einsp):
                 'nicht im neuen Stand', 'Funktion fremd')
         negativ("alter table schule.cockpit_beobachten rename column von to von_x;", 'anders gebaut', 'Tabelle anders')
         negativ("alter table schule.versuch rename column dauer_ms to dauer_x;", 'DAUER-S', 'DAUER-S fehlt')
+        negativ("update schule.regel set wert = '0' where schluessel = 'cockpit_fehler';", 'ungültigen Wert', 'Regel ungültig')
     finally:
         pg.ende()
     return fa

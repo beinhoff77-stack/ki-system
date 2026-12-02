@@ -2919,14 +2919,20 @@
      "anteil": "10/10"
     },
     "graph": {
-     "regel": null,
-     "weitere": [],
-     "quelle": "offen"
+     "regel": "id.funktionen.zuordnung",
+     "weitere": [
+      "id.verhaeltnisse.wert_fuer_eins"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Zuordnungen im Graphen lesen: Das Kind liest zu jedem x-Wert den zugehörigen y-Wert aus Tabelle und Graph ab und deutet ihn (Füllgraph), also „zu jedem x gehört genau ein y“; bei proportionalen Graphen bleibt dabei der Wert für eins gleich."
     },
     "faktor": {
-     "regel": null,
-     "weitere": [],
-     "quelle": "offen"
+     "regel": "id.verhaeltnisse.wert_fuer_eins",
+     "weitere": [
+      "rr.verhaeltnis"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Proportionalitätsfaktor berechnen und Ursprungshalbgerade erkennen: Der Faktor ist der Preis für eine Einheit, er ist bei jedem Paar gleich (quotientengleich), und damit rechnet das Kind „erst auf eins, dann auf viele“."
     },
     "einheit": {
      "regel": "id.verhaeltnisse.wert_fuer_eins",
@@ -2952,9 +2958,12 @@
      "anteil": "5/7"
     },
     "verhaeltnis": {
-     "regel": null,
-     "weitere": [],
-     "quelle": "offen"
+     "regel": "rr.verhaeltnis",
+     "weitere": [
+      "id.verhaeltnisse.wert_fuer_eins"
+     ],
+     "quelle": "redaktion",
+     "begruendung": "Verhältnisgleichungen aufstellen und lösen: Das Kind bestimmt aus dem bekannten Paar den Wert für eins (Gramm Mehl je Pizza) und rechnet damit weiter, wie bei „Verhältnis (Dreisatz)“; der Fehler „addiert statt mit dem Faktor gerechnet“ ist dort als Fehlbild beschrieben."
     },
     "sach": {
      "regel": "id.verhaeltnisse.wert_fuer_eins",
@@ -3125,9 +3134,10 @@
      "anteil": "6/6"
     },
     "herleiten": {
-     "regel": null,
+     "regel": "id.flaeche_raum.aus_dem_rechteck",
      "weitere": [],
-     "quelle": "offen"
+     "quelle": "redaktion",
+     "begruendung": "Flächenformeln mit Hilfslinien begründen: Das Kind zerschneidet, ergänzt und halbiert, bis ein Rechteck entsteht, also „aus dem Rechteck entsteht jede Fläche“."
     },
     "rueckwaerts": {
      "regel": "id.flaeche_raum.aus_dem_rechteck",
@@ -4952,9 +4962,10 @@
      "anteil": "3/3"
     },
     "zahlenfolge": {
-     "regel": null,
+     "regel": "id.funktionen.wachstum",
      "weitere": [],
-     "quelle": "offen"
+     "quelle": "redaktion",
+     "begruendung": "Zahlenfolgen nach der Regel fortsetzen: Das Kind prüft, ob immer dieselbe Zahl dazukommt oder immer mit derselben Zahl malgenommen wird, also „plus gleich viel“ gegen „mal gleich viel“ (Gesetz Folgen der Idee Wachstum)."
     }
    }
   },
@@ -5165,55 +5176,5 @@
    }
   }
  },
- "redaktion": [
-  {
-   "thema": "groessen.proportional",
-   "lernkarte": "graph",
-   "grund": "Thema steht bei 2 Regeln",
-   "kandidaten": [
-    "id.verhaeltnisse.wert_fuer_eins",
-    "rr.verhaeltnis"
-   ]
-  },
-  {
-   "thema": "groessen.proportional",
-   "lernkarte": "faktor",
-   "grund": "Thema steht bei 2 Regeln",
-   "kandidaten": [
-    "id.verhaeltnisse.wert_fuer_eins",
-    "rr.verhaeltnis"
-   ]
-  },
-  {
-   "thema": "groessen.proportional",
-   "lernkarte": "verhaeltnis",
-   "grund": "Thema steht bei 2 Regeln",
-   "kandidaten": [
-    "id.verhaeltnisse.wert_fuer_eins",
-    "rr.verhaeltnis"
-   ]
-  },
-  {
-   "thema": "messen.flaechen_vielecke",
-   "lernkarte": "herleiten",
-   "grund": "Thema steht bei 2 Regeln",
-   "kandidaten": [
-    "id.flaeche_raum.aus_dem_rechteck",
-    "id.flaeche_raum.haut"
-   ]
-  },
-  {
-   "thema": "zahlen.rechengesetze",
-   "lernkarte": "zahlenfolge",
-   "grund": "Thema steht bei 6 Regeln",
-   "kandidaten": [
-    "rr.ausmultiplizieren",
-    "rr.minusklammer",
-    "rr.nullprodukt",
-    "rr.reihenfolge",
-    "rr.tauschen",
-    "rr.vorzeichen"
-   ]
-  }
- ]
+ "redaktion": []
 }

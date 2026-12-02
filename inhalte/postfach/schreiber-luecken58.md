@@ -47,3 +47,6 @@ L58-146 Option mit „zwei Rechtecke“ ersetzt durch eindeutig falsche („Drei
 
 ## 2026-12-02 – Zweite Gegenprüfung (Werkstatt 1353)
 Testaufgabe herleiten (L58-141) ist jetzt eine Auswahl der gültigen Herleitung (3 begründete Fehlbilder); Graph-Karte: Zeitachse-Satz auf die gezeigten Graphen beschränkt; Prüfliste „Fehlt“ aktualisiert (Punkte 2, 4, 9 berichtet die Probe). Stopp wiederholung → dran in Thema 99 unangetastet (eigener Auftrag).
+
+## 2026-12-02 – Entscheidung Thema 99 (Werkstatt 1353)
+Paket und Probe lassen den Übergang Flugstufe „wiederholung/komplett“ → „dran“ in Thema 99 (Einheit 93) zu, wenn der Flugtest bestanden ist und die einzige Ursache die neue Pflicht-Etappe herleiten (gym_by) ist. Die Probe berichtet ihn je Kind (Stufe, Etappen, gelandet, Ziel vorher/nachher, `test_bereit`-Art nachher, neue Pflicht) und zählt ihn in der Meldung („Übergang 99 erwartet N“). Jeder andere Stufenwechsel bleibt „wieder offen“ = Abbruch. Nachbau-Test deckt beides ab.

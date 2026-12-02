@@ -2316,6 +2316,7 @@ fff7e8636d28	bruch.brueche	t	f3bd9bea0798	zahlenstrahl	uebung
 2059cfb6c854	bruch.dezimal	t	197e708a64e9	vergleichen_ordnen	uebung
 207cf03eef46	bruch.dezimal	r	e90b3a9ceff6	merkwerte	uebung
 21beaed3f73e	bruch.dezimal	t	858c7094d330	periodisch	uebung
+231c6f8af91c	bruch.dezimal	b	3c27997c8c34	verstehen	uebung
 236bf966f4fc	bruch.dezimal	t	1e6a25c5f60c	verstehen	korrektur
 23e5f870a547	bruch.dezimal	t	24daf129d44b	runden	uebung
 24111c7fd96e	bruch.dezimal	t	e17dad8e2585	runden	sicherung
@@ -2338,7 +2339,6 @@ fff7e8636d28	bruch.brueche	t	f3bd9bea0798	zahlenstrahl	uebung
 2f0dc57cb204	bruch.dezimal	t	fda4c2063dcf	bruch_zu_dezimal	korrektur
 307ce0f0fa02	bruch.dezimal	t	4b967fd36e58	verstehen	bonus
 31fd2098b548	bruch.dezimal	t	4887e0224098	periodisch	uebung
-324608f3d4db	bruch.dezimal	b	7ef6455ae115	verstehen	uebung
 3294f57f3ebd	bruch.dezimal	t	e52322a3ed63	bruch_zu_dezimal	uebung
 36059a0fb114	bruch.dezimal	t	42be121d7926	stellenwerte	uebung
 36a458eb03bb	bruch.dezimal	t	068f0bf4b165	stellenwerte	sicherung
@@ -17109,6 +17109,7 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 316e366297e8	groessen.proportional	t	2830834a6762	pruefen	uebung
 320a6ae7a752	groessen.proportional	t	a4ed4527dc2a	aenderung	korrektur
 32840f59d479	groessen.proportional	t	06f06c784445	geschickt	sicherung
+330c324da8fb	groessen.proportional	b	48d92419d3d0	sach	uebung
 33577dd711e7	groessen.proportional	t	53bd5fa9e7ba	verhaeltnis	bonus
 33bdb4847617	groessen.proportional	t	d349051a8a53	pruefen	test
 34399b9007bd	groessen.proportional	t	1fcdb76b4e5a	graph	test
@@ -17116,7 +17117,6 @@ ff3d1b41fa76	groessen.indirekt	t	71ae81cb9554	dreisatz	test
 362c3214c6d2	groessen.proportional	t	749b08c0d845	einheit	uebung
 3642e48d105a	groessen.proportional	t	d237fd999870	faktor	uebung
 370d804edd5e	groessen.proportional	t	26b96579a05a	geschickt	uebung
-371b5e910dc0	groessen.proportional	b	9e304da207bc	sach	uebung
 37a1a56abc91	groessen.proportional	t	c386d74357df	einheit	uebung
 38ca14a6ba43	groessen.proportional	t	81ec5d118fc7	einheit	uebung
 39bcba2a8e85	groessen.proportional	t	92cfafbca53a	dreisatz	uebung

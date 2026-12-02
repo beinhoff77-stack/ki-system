@@ -61,7 +61,15 @@ Dann springt die Etappe **immer** eine Stufe nach vorn, egal ob sie fällig ist 
 | letzte Stufe und nicht fällig | Nichts. Ein Test legt nicht vorzeitig ab. |
 | abgelegt (ohne Takt) oder nicht gelandet | Nichts |
 | heute schon im Check-in, als Mischkarte oder beim Üben beantwortet | Springt trotzdem, weil der Nutzer „immer“ sagt. |
-| dieselbe Etappe ein zweites Mal in **derselben** Testsitzung | Nichts – höchstens ein Sprung je Etappe und Testsitzung |
+| dieselbe Etappe ein zweites Mal in **derselben** Testsitzung | Nichts – höchstens ein Sprung je Etappe und Testsitzung, **dauerhaft** (Vermerk in `schule.wdh_test_sprung`, auch wenn die Antwort später geändert wird) |
+
+**Es zählt die Erstantwort einer Testkarte** (Gegenprüfung 1351):
+- Gezählt wird nur die erste Antwort, mit der die Zeile in `schule.versuch` angelegt wird. Der Trigger läuft nach dem Anlegen.
+- Ändert das Kind die Antwort vor dem Abgeben, überschreibt `test_antwort_intern` die vorhandene Zeile. Das ist keine neue Antwort und keine neue Buchung:
+  - richtig → falsch nimmt den Sprung nicht zurück,
+  - falsch → richtig bringt keinen Sprung.
+- Der Vermerk je Testsitzung und Etappe entsteht bei der ersten richtigen Erstantwort einer Karte dieser Etappe. Danach bucht keine andere Karte derselben Etappe in dieser Sitzung mehr.
+- Geprüft sind die Folgen richtig→falsch→zweite Karte richtig (ein Sprung) und falsch→richtig (kein Sprung, eine andere Karte richtig = ein Sprung), im Nachbau und im Probe-Paket.
 
 Falsch, mit Tipp oder im 2. Versuch: nichts. Ein Test verschlechtert den Takt nie. Nachweis, `lernziel_stand` und Testergebnis bucht der Test wie bisher. `karte_stand.richtig` zählt um 1 hoch wie bei der Mischkarte; es gibt keinen Mischkarten-Beleg. `karte_sicher` hängt wie immer an der Wiederholungsstufe.
 

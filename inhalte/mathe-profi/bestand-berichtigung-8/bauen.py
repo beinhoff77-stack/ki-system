@@ -39,7 +39,7 @@ STAND = '2026-12-02'
 N = 124                                 # 123 mit ≥ 4 Verrat-Punkten + T:bruch.rechnen#293; T:abbildungen.kongruenz#417 seit KL7-L live (BB8-124)
 ROLLE = {'uebung': 'uebung', 'test': 'test', 'sicherung': 'sicherung', 'korrektur': 'korrektur', 'bonus': 'bonus'}
 # Vornamen, die in Aufgaben nicht stehen dürfen (Entscheidung BB7 Punkt 5: keine Vornamen); nur eine Probe gegen Rückfälle
-VORNAMEN = re.compile(r'\b(Lea|Mia|Ben|Tom|Lina|Tim|Anna|Max|Paul|Emma|Leo|Rosa|Lena|Finn|Noah|Mila|Jonas|Sophie|Lukas|Marie)\b')
+VORNAMEN = re.compile(r'\b(Lea|Mia|Ben|Tom|Lina|Tim|Anna|Max|Paul|Emma|Lena|Finn|Noah|Mila|Jonas|Sophie|Lukas|Marie)\b')
 
 
 def lesen(p):

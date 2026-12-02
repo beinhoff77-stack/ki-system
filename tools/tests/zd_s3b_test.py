@@ -32,7 +32,7 @@ def teil1():
     for t in ((AUS / 'zd_s3b_einspielen.sql').read_text(encoding='utf-8'), (AUS / 'zd_s3b_probe.sql').read_text(encoding='utf-8')):
         c = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
         assert c.strip().startswith('do $zd3b$') and c.strip().endswith('end $zd3b$;') and not re.search(r'(?i)\b(drop|delete|truncate|create|alter)\b', c)
-        assert f"c_startwert_ziel_1 constant int := {E.STARTWERT_ZIEL_1};" in t and '3c39dc9161dc5029369b8719b670236e' in t and 'a7974eec0bade6b60d996927148fd1e5' in t
+        assert "c_startwert_ziel_1 constant text := 'BITTE_EINTRAGEN'" in t and "c_startwert_ziel_2 constant text := 'BITTE_EINTRAGEN'" in t and '3c39dc9161dc5029369b8719b670236e' in t and 'a7974eec0bade6b60d996927148fd1e5' in t
     print('Teil 1 bestanden: Dateien auf dem Stand, Lese-Abfrage nur SELECT, Paket ohne DROP/DELETE/DDL, Startwert-Konstante und Live-Fingerabdrücke drin')
 
 
@@ -47,6 +47,7 @@ def teil2():
     pg = T.PG(T.pg_bin())
     try:
         Z3T.grundzustand(pg)
+        pg.sql("alter table schule.testsitzung add column if not exists flug_geschafft boolean;")   # live seit AB-S Nachtrag
         m = [text(pg, f"select md5(bedingungen::text) from schule.ziel where id = {i};") for i in (1, 2)]
         e3, _ = Z3T.variante(m)
         pg.paket(e3)
@@ -70,32 +71,35 @@ def teil2():
             pg.sql("select schule.ziel_pflegen(1);")
             r2 = lesen(pg)
             assert r2[1]['offen_jetzt'] == r[1]['offen_jetzt'] - 1 == r2[1]['offen_jetzt_laut_ziel'], (r[1], r2[1])
-            assert r2[1]['offen_start_a'] == r[1]['offen_start_a'] and r2[1]['eindeutig'], (r[1], r2[1])
-            assert any(int(x['einheit_id']) == int(e) and lz in x['lernziele'] for x in r2[1]['seit_start_gelandet']), r2[1]['seit_start_gelandet']
+            assert r2[1]['offen_beim_setzen'] == r[1]['offen_beim_setzen'], (r[1], r2[1])
+            assert any(int(x['einheit_id']) == int(e) and x['lernziel'] == lz and x['zaehlt'] and x['warum'] == 'zaehlt' for x in r2[1]['seit_setzen_gelandet']), r2[1]['seit_setzen_gelandet']
             r = r2
             print(f'Lese-Abfrage bestanden: offen jetzt = Ziel-Feld; Landung heute (Flug {e}, {lz}) senkt offen jetzt, nicht offen am Beginn')
         else:
             print('Lese-Abfrage: kein offener Pflicht-Flug im Nachbau für die Landungs-Prüfung')
-        s1, s2 = r[1]['offen_start_a'], r[2]['offen_start_a']
+        s1, s2 = r[1]['offen_beim_setzen'], r[2]['offen_beim_setzen']
         ziele = [(1, 1, m[0]), (2, 2, m[1])]
         einsp, probe = E.paket(False, (s1, s2), ziele), E.paket(True, (s1, s2), ziele)
         katalog = lambda: text(pg, "select string_agg(id || ':' || grund_offen || ':' || round(grund_tempo, 9), ',' order by id) from schule.ziel where status <> 'abgeloest';")  # noqa: E731
         k0 = katalog()
-        # falscher Startwert, falscher Fingerabdruck -> Abbruch, nichts geändert
-        pg.sql(E.paket(False, (s1 + 1, s2), ziele), 'nachgerechneter Startstand')
+        # Platzhalter, falscher Startwert, falscher Fingerabdruck -> Abbruch, nichts geändert
+        pg.sql(E.paket(False, None, ziele), 'Startwerte nicht eingetragen')
+        pg.sql(E.paket(True, None, ziele), 'Startwerte nicht eingetragen')
+        pg.sql(E.paket(False, (s1, s2 + 1), ziele), 'nachgerechneter Bestand beim Setzen')
         pg.sql(E.paket(False, (s1, s2), [(1, 1, 'f' * 32), (2, 2, m[1])]), 'ist nicht eines der belegten Ziele')
-        pg.sql(E.paket(False, (s1, s2)), 'ist nicht eines der belegten Ziele')     # ausgelieferte Datei (Live-Fingerabdrücke) gegen den Nachbau
+        pg.sql(E.paket(False, (s1, s2)), 'ist nicht eines der belegten Ziele')     # Live-Fingerabdrücke gegen den Nachbau
         assert katalog() == k0
         out = pg.sql(probe, 'ZD-S3b PROBELAUF bestanden')
         assert katalog() == k0 and 'Kind-ID 1' in out
         out = pg.sql(einsp)
         assert 'ZD-S3b geändert' in out, out[-500:]
-        assert katalog() == f"1:{s1}:{round(s1 * 7 / 445, 9):.9f},2:166:{round(166 * 7 / 445, 9):.9f}", katalog()
+        assert katalog() == f"1:{s1}:{round(s1 * 7 / 445, 9):.9f},2:{s2}:{round(s2 * 7 / 445, 9):.9f}", katalog()
+        assert j(pg, 'select schule.ziel_abruf(2);')['grundtempo']['offen_am_start'] == s2
         a = j(pg, 'select schule.ziel_abruf(1);')
         assert a['grundtempo']['offen_am_start'] == s1
         assert 'schon berichtigt, nichts geändert' in pg.sql(einsp)
-        print(f'Paket bestanden: Variante mit nachgerechneten Startwerten ({s1}/{s2}), Probelauf zurückgerollt, nur Ziel 1 geändert, Zweitlauf nichts; '
-              'falscher Startwert / Fingerabdruck -> Abbruch')
+        print(f'Paket bestanden: Variante mit nachgerechneten Startwerten ({s1}/{s2}), Probelauf zurückgerollt, beide Ziele berichtigt, Zweitlauf nichts; '
+              'Platzhalter / falscher Startwert / Fingerabdruck -> Abbruch')
     finally:
         pg.ende()
 

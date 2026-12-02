@@ -60,6 +60,10 @@ def teil1():
 DATEN = """
 alter table schule.thema add column teil_nr int, add column teil_von int, add column teil_stamm bigint;
 alter table schule.testsitzung add column punkte int;
+-- Regeln an schule.einheit wie live (Gegenprüfung 1351)
+alter table schule.einheit add constraint einheit_thema_id_version_key unique (thema_id, version),
+  add constraint einheit_status_check check (status in ('entwurf', 'geprueft', 'freigegeben', 'ersetzt'));
+create unique index einheit_eine_freigegebene on schule.einheit (thema_id) where status = 'freigegeben';
 create or replace function schule.pflicht_lernziele(p_l bigint, p_e bigint) returns text[] language sql stable set search_path to '' as $$
   select case when jsonb_typeof(e.inhalt#>'{bewertung,lernziele_pflicht}') = 'array' then array(select jsonb_array_elements_text(e.inhalt#>'{bewertung,lernziele_pflicht}')) end
     from schule.einheit e where e.id = p_e $$;

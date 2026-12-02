@@ -188,16 +188,18 @@ PROBE_FAELLE = r"""
            order by x.id limit 1;
           v_weg := 'live';
           if v_x is null then
-            -- (b) sonst eine KOPIE der Einheit als Entwurf (nicht freigegeben: der Schutz freigegebener Aufgaben greift nicht) mit nur den Test- und
-            --     Korrekturkarten der letzten Etappe – nur in dieser Untertransaktion
+            -- (b) sonst eine KOPIE der Einheit als Entwurf mit neuer Version (live: unique (thema_id, version); nur eine freigegebene je Thema) und einer
+            --     Test-/Korrekturkarte der letzten Etappe – nur in dieser Untertransaktion. Der Teststart nimmt die Einheit über ihre id (nicht über
+            --     thema_einheit); Pflicht/Kür kommt aus ihrem eigenen Inhalt, „ohne Test“ aus dem Thema (wie beim Original).
             v_x := (select max(x.id) + 1000 from schule.einheit x);
             select o->>'lernziel' into v_lzn from schule.einheit x, jsonb_array_elements(x.inhalt->'etappen') with ordinality q(o, nr) where x.id = v_e order by q.nr desc limit 1;
             insert into schule.einheit overriding system value
-            select (jsonb_populate_record(null::schule.einheit, to_jsonb(x) || jsonb_build_object('id', v_x, 'status', 'entwurf'))).* from schule.einheit x where x.id = v_e;
+            select (jsonb_populate_record(null::schule.einheit, to_jsonb(x) || jsonb_build_object('id', v_x, 'status', 'entwurf',
+                     'version', (select coalesce(max(y.version), 0) + 1 from schule.einheit y where y.thema_id = x.thema_id)))).* from schule.einheit x where x.id = v_e;
             insert into schule.aufgabe overriding system value
-            select (jsonb_populate_record(null::schule.aufgabe, to_jsonb(a) || jsonb_build_object('id', (select max(y.id) from schule.aufgabe y) + row_number() over (order by a.id),
-                                                                                                    'einheit_id', v_x))).*
-              from schule.aufgabe a where a.einheit_id = v_e and a.variante_gruppe = v_lzn and a.pool in ('test', 'korrektur') and a.freigegeben;
+            select (jsonb_populate_record(null::schule.aufgabe, to_jsonb(a) || jsonb_build_object('id', (select max(y.id) + 1 from schule.aufgabe y), 'einheit_id', v_x))).*
+              from schule.aufgabe a where a.einheit_id = v_e and a.variante_gruppe = v_lzn and a.pool in ('test', 'korrektur') and a.freigegeben
+             order by (a.pool = 'test') desc, a.id limit 1;   -- eine Karte genügt
             v_weg := 'Kopie';
           end if;
         end if;

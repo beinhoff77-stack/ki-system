@@ -600,7 +600,7 @@
      "index": 2
     },
     {
-     "antwort": "3/6, weil man Zähler und Nenner um 1 erhöht und so immer den nächsten Bruch bekommt.",
+     "antwort": "3/6, weil man Zähler und Nenner um je 1 erhöht und so immer den nächsten Bruch bekommt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Zähler und Nenner um 1 erhöhen ist keine Regel für den Nachfolger: 3/6 = 1/2, und davor liegen noch andere Brüche.",
@@ -639,7 +639,7 @@
      "3/5, weil der Zähler 2 + 1 = 3 nur um 1 größer ist und der Nenner gleich bleibt.",
      "Keine: Zwischen 2/5 und 3/5 liegt (2/5 + 3/5) : 2 = 1/2, und so geht es immer weiter.",
      "2/4, weil man beim Nenner einen Schritt zurückgeht und der Bruch so wächst.",
-     "3/6, weil man Zähler und Nenner um 1 erhöht und so immer den nächsten Bruch bekommt."
+     "3/6, weil man Zähler und Nenner um je 1 erhöht und so immer den nächsten Bruch bekommt."
     ],
     "o": {
      "index": 1
@@ -1527,7 +1527,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Wann wird eine positive Zahl kleiner, wenn man sie mit einem Bruch malnimmt?"
+     "text": "Wann wird eine positive Zahl kleiner, wenn man sie mit einem positiven Bruch malnimmt?"
     },
     "a": [
      "Immer, weil ein Bruch ein Teil ist: 6 · 1/2 = 3, und so wird es bei jedem Bruch kleiner.",
@@ -2203,7 +2203,7 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Ein Diagramm zur Umfrage „Lieblingsobst“ zeigt Äpfel mit 31 % und Bananen mit 34 %. Die Hochachse beginnt bei 30 %, deshalb wirkt die Bananen-Säule viermal so hoch. Was ist irreführend?",
+     "text": "Das Säulendiagramm zur Umfrage „Lieblingsobst“ zeigt Äpfel mit 31 % und Bananen mit 34 %. Die Bananen-Säule wirkt viermal so hoch wie die Äpfel-Säule. Was ist an dem Diagramm irreführend?",
      "grafik": {
       "typ": "saeulen",
       "werte": [
@@ -4172,7 +4172,7 @@
      "index": 0
     },
     {
-     "antwort": "Die Gerade mit m = 3, weil 3 schon im Term steht und nicht doppelt vorkommen darf.",
+     "antwort": "Die Gerade mit m = 3, weil die 3 schon im Term steht und nicht doppelt vorkommen darf.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Jede Zahl ist als m erlaubt: m = 3 liefert y = 3x − 8.",
@@ -4208,7 +4208,7 @@
     },
     "a": [
      "Die Waagrechte y = 1, weil man die Steigung m = 0 nicht einsetzen darf.",
-     "Die Gerade mit m = 3, weil 3 schon im Term steht und nicht doppelt vorkommen darf.",
+     "Die Gerade mit m = 3, weil die 3 schon im Term steht und nicht doppelt vorkommen darf.",
      "Die Senkrechte x = 3, weil sie keine Steigung m hat und so nicht ins Büschel passt.",
      "Die Gerade durch den Ursprung, weil das Büschel nur Geraden durch Z enthält."
     ],
@@ -5835,7 +5835,7 @@
      "index": 1
     },
     {
-     "antwort": "Weil −4 nicht im Zähler vorkommt, und Lösungen stehen immer im Zähler.",
+     "antwort": "Weil −6 nicht im Zähler vorkommt, und Lösungen stehen immer im Zähler.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Lösungen müssen nicht im Zähler stehen. Entscheidend ist, ob ein Nenner 0 wird.",
@@ -5869,7 +5869,7 @@
     "a": [
      "Weil man sich verrechnet hat; richtig wäre x = 6, und das ist dann eine echte Lösung.",
      "Weil negative Zahlen bei Bruchgleichungen nie Lösungen sein können.",
-     "Weil −4 nicht im Zähler vorkommt, und Lösungen stehen immer im Zähler.",
+     "Weil −6 nicht im Zähler vorkommt, und Lösungen stehen immer im Zähler.",
      "Weil der Nenner x + 6 für x = −6 zu 0 wird; dort ist die Gleichung nicht definiert."
     ],
     "o": {
@@ -6284,7 +6284,7 @@
      "index": 0
     },
     {
-     "antwort": "Weil 25 + 15 nicht 40 ist, sondern 30; schon die erste Bedingung stimmt nicht.",
+     "antwort": "Weil 25 + 15 nicht 40 ist, sondern 30; schon die erste Bedingung stimmt also nicht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "25 + 15 = 40 stimmt. Falsch ist die Differenz: 25 − 15 = 10.",
@@ -6328,7 +6328,7 @@
     },
     "a": [
      "Weil man bei Summe und Differenz immer zuerst die Differenz prüfen muss.",
-     "Weil 25 + 15 nicht 40 ist, sondern 30; schon die erste Bedingung stimmt nicht.",
+     "Weil 25 + 15 nicht 40 ist, sondern 30; schon die erste Bedingung stimmt also nicht.",
      "Weil eine Lösung beide Bedingungen erfüllen muss, und 25 − 15 = 10 ist nicht 8.",
      "Weil es keine zwei Zahlen mit der Summe 40 und der Differenz 8 geben kann."
     ],
@@ -6872,6 +6872,14 @@
     [
      "0**5+1",
      "1"
+    ],
+    [
+     "(3-1)**4*(2*3-6)",
+     "0"
+    ],
+    [
+     "6/2",
+     "3"
     ]
    ],
    "aufgabe": {
@@ -6882,10 +6890,10 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Eine ganzrationale Funktion vom Grad 5 hat die vierfache Nullstelle a. Warum hat sie noch eine weitere Nullstelle (die auch wieder a sein kann)?"
+     "text": "Eine ganzrationale Funktion vom Grad 5 hat bei a eine genau vierfache Nullstelle. Warum hat sie noch eine weitere, von a verschiedene Nullstelle?"
     },
     "a": [
-     "Weil f(x) = (x − a)⁴ · (cx + d) mit c ≠ 0 ist; der lineare Faktor wird bei x = −d/c null.",
+     "Weil f(x) = (x − a)⁴ · (cx + d) ist; cx + d wird bei −d/c null, und −d/c ≠ a, sonst wäre a fünffach.",
      "Weil jede ganzrationale Funktion genau so viele verschiedene Nullstellen hat wie ihr Grad angibt.",
      "Weil jede Funktion vom Grad 5 durch den Ursprung geht, also f(0) = 0 ist.",
      "Weil der übrige Faktor den Grad 5 − 4 + 1 = 2 hat und zwei Nullstellen liefert."
@@ -6893,7 +6901,7 @@
     "o": {
      "index": 0
     },
-    "w": "Die vierfache Nullstelle liefert den Faktor (x − a)⁴. Für Grad 5 bleibt ein Faktor vom Grad 1: f(x) = (x − a)⁴ · (cx + d) mit c ≠ 0. Er ist bei x = −d/c null. Ist −d/c = a, ist a sogar fünffach.",
+    "w": "Die vierfache Nullstelle liefert den Faktor (x − a)⁴. Für Grad 5 bleibt ein Faktor vom Grad 1: f(x) = (x − a)⁴ · (cx + d) mit c ≠ 0. Er ist bei x = −d/c null. Wäre −d/c = a, dann wäre f(x) = c · (x − a)⁵ und a fünffach; weil a genau vierfach ist, ist −d/c eine zweite, andere Nullstelle. Beispiel: f(x) = (x − 1)⁴ · (2x − 6) hat die Nullstellen 1 und 3.",
     "h": "Welcher Grad bleibt für den übrigen Faktor?"
    }
   },
@@ -7289,7 +7297,7 @@
      "index": 0
     },
     {
-     "antwort": "Weil 64 : 2 = 32 eine ganze Zahl ist und man darum auch die Zahl −2 nehmen darf.",
+     "antwort": "Weil 64 : 2 = 32 eine ganze Zahl ist und man darum auch die Zahl −2 einsetzen darf.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Teilbarkeit spielt keine Rolle. Es kommt auf den geraden Exponenten an.",
@@ -7330,7 +7338,7 @@
     "a": [
      "Weil jede Gleichung xⁿ = c genau zwei Lösungen hat, egal wie n ist.",
      "Weil sich bei geradem Exponenten die Minuszeichen paarweise aufheben: (−2)⁶ = 64.",
-     "Weil 64 : 2 = 32 eine ganze Zahl ist und man darum auch die Zahl −2 nehmen darf.",
+     "Weil 64 : 2 = 32 eine ganze Zahl ist und man darum auch die Zahl −2 einsetzen darf.",
      "Weil −2 kleiner ist als 2 und kleinere Zahlen hier auch passen."
     ],
     "o": {
@@ -9320,14 +9328,14 @@
      "antwort": "Ein Zylinder mit Radius 8 cm, weil die ganze Breite 8 cm = Radius um die Achse kreist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Die Achse liegt in der Mitte: Der Abstand bis zum Rand ist die halbe Breite.",
+     "beschreibung": "Die Achse liegt in der Mitte: Die Seitenkanten sind nur die halbe Breite, 4 cm, von ihr entfernt.",
      "index": 1
     },
     {
      "antwort": "Ein Kegel mit Radius 4 cm, weil sich ein Rechteck beim Drehen oben zuspitzt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Alle Randpunkte haben denselben Abstand zur Achse, also entsteht kein Kegel.",
+     "beschreibung": "Die beiden Seitenkanten laufen parallel zur Achse, überall 4 cm entfernt; darum bleibt der Körper oben und unten gleich breit. Ein Kegel entstünde aus einem Dreieck.",
      "index": 2
     },
     {
@@ -9355,7 +9363,7 @@
      "text": "Ein Rechteck mit 8 cm Breite und 5 cm Höhe dreht sich um seine senkrechte Mittellinie. Was entsteht, und warum?"
     },
     "a": [
-     "Ein Zylinder mit Radius 4 cm, weil jeder Randpunkt 8 : 2 = 4 cm von der Achse weg ist.",
+     "Ein Zylinder mit Radius 4 cm, weil beide Seitenkanten 8 : 2 = 4 cm von der Achse entfernt sind.",
      "Ein Zylinder mit Radius 8 cm, weil die ganze Breite 8 cm = Radius um die Achse kreist.",
      "Ein Kegel mit Radius 4 cm, weil sich ein Rechteck beim Drehen oben zuspitzt.",
      "Zwei Zylinder mit Radius 4 cm, weil jede Hälfte ihren eigenen Zylinder bildet."
@@ -9363,7 +9371,7 @@
     "o": {
      "index": 0
     },
-    "w": "Die Achse ist die senkrechte Mittellinie. Jeder Punkt des Rechtecks beschreibt einen Kreis um sie. Die Randpunkte sind 8 cm : 2 = 4 cm entfernt, also entsteht ein Zylinder mit Radius 4 cm und Höhe 5 cm. Beide Hälften überstreichen denselben Zylinder.",
+    "w": "Die Achse ist die senkrechte Mittellinie. Jeder Punkt des Rechtecks beschreibt einen Kreis um sie. Die beiden Seitenkanten liegen 8 cm : 2 = 4 cm von der Achse entfernt und bilden den Mantel; die Mittelpunkte der oberen und unteren Kante liegen auf der Achse. Es entsteht ein Zylinder mit Radius 4 cm und Höhe 5 cm. Beide Hälften überstreichen denselben Zylinder.",
     "h": "Stell dir vor, wie jeder Punkt der Figur einen Kreis um die Achse beschreibt."
    }
   },
@@ -10627,7 +10635,7 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil (b³)⁴ = b⁷ ist und b³ · b⁴ = b¹²; die beiden Regeln sind hier genau vertauscht.",
+     "antwort": "Weil (b³)⁴ = b⁷ ist und b³ · b⁴ = b¹²; die beiden Potenzregeln sind hier genau vertauscht.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
      "beschreibung": "Andersherum: Bei der Potenz einer Potenz multipliziert man die Exponenten, bei gleicher Basis addiert man sie.",
@@ -10644,7 +10652,7 @@
      "antwort": "Weil bei (b³)⁴ die Klammer heißt, dass man 3 + 4 rechnet.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Das ergäbe b⁷, genau wie b³ · b⁴. Die Klammer bedeutet: viermal b³, also 3 · 4 = 12.",
+     "beschreibung": "Das ergäbe b⁷, genau wie b³ · b⁴. Die Klammer bedeutet: vier Faktoren b³, also 3 · 4 = 12 Faktoren b.",
      "index": 2
     }
    ],
@@ -10664,6 +10672,26 @@
     [
      "3+3+3+3",
      "12"
+    ],
+    [
+     "(2**3)**4",
+     "4096"
+    ],
+    [
+     "2**12",
+     "4096"
+    ],
+    [
+     "2**3*2**4",
+     "128"
+    ],
+    [
+     "8*16",
+     "128"
+    ],
+    [
+     "8**4",
+     "4096"
     ]
    ],
    "aufgabe": {
@@ -10677,15 +10705,15 @@
      "text": "Warum ist (b³)⁴ nicht dasselbe wie b³ · b⁴?"
     },
     "a": [
-     "Weil (b³)⁴ = b⁷ ist und b³ · b⁴ = b¹²; die beiden Regeln sind hier genau vertauscht.",
+     "Weil (b³)⁴ = b⁷ ist und b³ · b⁴ = b¹²; die beiden Potenzregeln sind hier genau vertauscht.",
      "Weil (b³)⁴ = b⁸¹ ist, denn man rechnet die Exponenten 3 hoch 4.",
      "Weil bei (b³)⁴ die Klammer heißt, dass man 3 + 4 rechnet.",
-     "Weil (b³)⁴ viermal b³ ist, also b¹²; b³ · b⁴ hat 3 + 4 = 7 Faktoren b, also b⁷."
+     "Weil (b³)⁴ vier Faktoren b³ hat, also b¹²; b³ · b⁴ hat 3 + 4 = 7 Faktoren b, also b⁷."
     ],
     "o": {
      "index": 3
     },
-    "w": "(b³)⁴ = b³ · b³ · b³ · b³, das sind 3 + 3 + 3 + 3 = 12 Faktoren b: b¹². b³ · b⁴ hat 3 + 4 = 7 Faktoren b: b⁷. Bei der Potenz einer Potenz werden die Exponenten multipliziert, bei gleicher Basis addiert.",
+    "w": "(b³)⁴ = b³ · b³ · b³ · b³: vier Faktoren b³, das sind 3 + 3 + 3 + 3 = 12 Faktoren b, also b¹². b³ · b⁴ hat 3 + 4 = 7 Faktoren b: b⁷. Probe mit b = 2: (2³)⁴ = 8⁴ = 4096 = 2¹², aber 2³ · 2⁴ = 8 · 16 = 128 = 2⁷.",
     "h": "Schreib (b³)⁴ als Produkt aus."
    }
   },
@@ -12856,24 +12884,24 @@
    "zaehlt": "ja",
    "fehlbilder": [
     {
-     "antwort": "Weil man die Hundertstel 35 + 65 = 100 hinter das Komma schreibt und Nullen weglässt.",
+     "antwort": "100, weil man die Hundertstel 35 + 65 = 100 einfach als Ganze zusammenzählt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "0,100 = 0,1 wäre ein Zehntel. 100 Hundertstel sind aber 1 Ganzes.",
+     "beschreibung": "Hundertstel als Ganze gelesen: 100 Hundertstel sind nur 1 Ganzes, nicht 100.",
      "index": 0
     },
     {
-     "antwort": "Weil beim Addieren von Kommazahlen immer alle Nachkommastellen verschwinden.",
+     "antwort": "0, weil vor dem Komma beide Male 0 steht und 0 + 0 = 0 ist.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Gegenbeispiel: 0,25 + 0,5 = 0,75. Hier fallen sie nur weg, weil genau 100 Hundertstel entstehen.",
+     "beschreibung": "Nachkommastellen vergessen: Die Hundertstel ergeben zusammen 100 Hundertstel, also 1 Ganzes.",
      "index": 2
     },
     {
-     "antwort": "Weil 3 + 6 = 9 Zehntel sind und man die Hundertstel 5 + 5 einfach weglässt.",
+     "antwort": "10, weil 3 + 6 + 1 = 10 Zehntel sind und jedes Zehntel ein Ganzes zählt.",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "beschreibung": "Hundertstel vergessen: 5 + 5 = 10 Hundertstel sind 1 Zehntel, zusammen 10 Zehntel = 1.",
+     "beschreibung": "Zehntel als Ganze gelesen: 10 Zehntel sind 1 Ganzes, nicht 10.",
      "index": 3
     }
    ],
@@ -12887,8 +12915,12 @@
      "100"
     ],
     [
-     "0.25+0.5",
-     "0.75"
+     "3+6+1",
+     "10"
+    ],
+    [
+     "0+0",
+     "0"
     ]
    ],
    "aufgabe": {
@@ -12899,18 +12931,18 @@
     "g": "begruenden",
     "y": "auswahl",
     "f": {
-     "text": "Warum hat die Summe 0,35 + 0,65 keine Nachkommastellen mehr, obwohl beide Zahlen zwei haben?"
+     "text": "Die Summe 0,35 + 0,65 ist eine ganze Zahl, obwohl beide Summanden zwei Nachkommastellen haben. Welche ganze Zahl ist es, und warum?"
     },
     "a": [
-     "Weil man die Hundertstel 35 + 65 = 100 hinter das Komma schreibt und Nullen weglässt.",
-     "Weil 35 + 65 = 100 Hundertstel ein Ganzes ergeben; also ist 0,35 + 0,65 = 1.",
-     "Weil beim Addieren von Kommazahlen immer alle Nachkommastellen verschwinden.",
-     "Weil 3 + 6 = 9 Zehntel sind und man die Hundertstel 5 + 5 einfach weglässt."
+     "100, weil man die Hundertstel 35 + 65 = 100 einfach als Ganze zusammenzählt.",
+     "1, weil 35 Hundertstel + 65 Hundertstel = 100 Hundertstel genau ein Ganzes sind.",
+     "0, weil vor dem Komma beide Male 0 steht und 0 + 0 = 0 ist.",
+     "10, weil 3 + 6 + 1 = 10 Zehntel sind und jedes Zehntel ein Ganzes zählt."
     ],
     "o": {
      "index": 1
     },
-    "w": "35 Hundertstel + 65 Hundertstel = 100 Hundertstel = 1 Ganzes. 0,35 + 0,65 = 1. Die Summe zweier Zahlen mit je zwei Nachkommastellen kann also eine ganze Zahl sein.",
+    "w": "35 Hundertstel + 65 Hundertstel = 100 Hundertstel = 1 Ganzes. Also ist 0,35 + 0,65 = 1 (man kann auch 1,00 schreiben, die ganze Zahl ist 1). Die Summe zweier Zahlen mit je zwei Nachkommastellen kann also eine ganze Zahl sein.",
     "h": "Rechne in Hundertsteln: 35 Hundertstel plus 65 Hundertstel."
    }
   },

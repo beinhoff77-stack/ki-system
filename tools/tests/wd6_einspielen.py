@@ -5,7 +5,7 @@ Entscheidungen des Nutzers (02.12.2026), Auftrag WD-6.
 Schnittstelle: inhalte/plan/wd6-schnittstelle.md. Test: tools/tests/wd6_test.py.
 Erzeugt die Migration supabase/migrations/20261217_wd6_wiederholung_gezielt.sql und die Pakete
   tools/tests/aus/wd6_probe.sql       Probelauf: ändert, prüft (auch an einer NUR in der Transaktion gesetzten Karte des Testkinds) und endet IMMER mit
-                                      „WD-6 PROBELAUF bestanden – {…} … ALLES zurückgerollt“ (zeigt je Lernendem vorher → nachher)
+                                      „WD-6 PROBELAUF bestanden – …“ bzw. „WD-6 PROBELAUF NICHT vollständig (…)“ (Kernfall ungeprüft), voller Bericht als NOTICE
   tools/tests/aus/wd6_einspielen.sql  dieselben Änderungen, bleibt bei Erfolg eingespielt
   tools/tests/aus/wd6_md5_lesen.sql   reine SELECT-Abfrage: md5 der berührten Funktionen, Trigger, Regelwerte live
 Migration = Einspiel-Datei. Jedes Paket ist EINE do-Anweisung (= eine Transaktion), lock_timeout 3 s, kein DROP/DELETE.
@@ -368,13 +368,14 @@ PROBE_TEST = r"""
      and y.freigegeben and schule.aufgabe_zaehlt(y) order by (y.pool = 'test') desc, y.id limit 1;
   if v_a is null then
     v_kurz := v_kurz || ' Erlass/Flugtest am Testkind nicht geprüft (kein Testkind oder keine Etappe mit Übungs- und Testaufgabe);';
+    v_kern := v_kern || 'alle Testkind-Fälle'::text;
   else
     perform set_config('schule.antwort_hilfe', '0', true);
     v_i := 0;
     foreach v_fall in array array['direkt', 'sauber', 'sturm', 'wieder', 'misch', 'falsch', 'test_dann_erlass', 'blocktest_faellig', 'blocktest_nichtfaellig',
                                   'korrektur_richtig', 'blocktest_falsch', 'richtig_dann_falsch', 'falsch_dann_richtig'] loop
       if v_fall in ('richtig_dann_falsch', 'falsch_dann_richtig') and v_at2 is null then
-        v_kurz := v_kurz || format(' Fall %s nicht geprüft (keine zweite Testkarte);', v_fall); continue; end if;
+        v_kurz := v_kurz || format(' Fall %s nicht geprüft (keine zweite Testkarte);', v_fall); v_kern := v_kern || v_fall; continue; end if;
       v_i := v_i + 1;
       v_t0 := now() - interval '3 days' - v_i * interval '1 minute';
       insert into schule.karte_stand (lernender_id, einheit_id, lernziel) values (v_l, v_e, v_lz) on conflict do nothing;
@@ -395,16 +396,19 @@ PROBE_TEST = r"""
         perform schule.misch_buchen(v_l, v_a, true, 0::smallint, now());
       else
         begin   -- nur die Anlage von Testsitzung und Versuch ist abgesichert (Spalten des Live-Stands); Fehler aus WD-6 brechen ab (siehe unten)
-          insert into schule.testsitzung (lernender_id, einheit_id, art, status) values (v_l, v_e, case when v_fall = 'korrektur_richtig' then 'korrektur' else 'blocktest' end, 'laeuft')
+          insert into schule.testsitzung (lernender_id, art, block_id, thema_id, einheit_id, aufgaben, status, punkte_max, gestartet_am)
+          select v_l, case when v_fall = 'korrektur_richtig' then 'korrektur' else 'blocktest' end, x.block_id, x.thema_id, x.id, array[v_at] || coalesce(v_at2, v_at),
+                 'laeuft', 2, now() from schule.einheit x where x.id = v_e
           returning id into v_ts;
-          insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id)
-          values (v_l, v_at, v_fall not in ('blocktest_falsch', 'falsch_dann_richtig'), 0, 1, v_ts) returning id into v_vid;
+          insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort)   -- live: client_id NOT NULL
+          values (v_l, v_at, v_fall not in ('blocktest_falsch', 'falsch_dann_richtig'), 0, 1, v_ts, 'wd6-probe-' || v_fall || '-1', '"0"'::jsonb) returning id into v_vid;
         exception when others then
           get stacked diagnostics v_ctx = pg_exception_context;
           -- nur der innerste Rahmen zählt (der Kontext enthält sonst den ganzen Pakettext, in dem beide Namen vorkommen)
           if split_part(v_ctx, E'\n', 1) ~ '(versuch_test_wdh|karte_wdh_ereignis)' then
             raise exception 'WD-6 PROBELAUF ABBRUCH: Fall % (Testaufgabe): % / %', v_fall, sqlerrm, v_ctx; end if;
-          v_kurz := v_kurz || format(' Fall %s nicht geprüft (Anlage Testsitzung/Versuch: %s);', v_fall, sqlerrm);
+          v_kurz := v_kurz || format(' Fall %s nicht geprüft (Anlage Testsitzung/Versuch: %s);', v_fall, left(sqlerrm, 80));
+          v_kern := v_kern || v_fall;
           continue;
         end;
         if v_fall in ('richtig_dann_falsch', 'falsch_dann_richtig') then
@@ -413,7 +417,8 @@ PROBE_TEST = r"""
           update schule.versuch set richtig = (v_fall = 'falsch_dann_richtig'), antwort = '"geaendert"'::jsonb, am = clock_timestamp() where id = v_vid;
           if (select wdh_stufe from schule.karte_stand where lernender_id = v_l and einheit_id = v_e and lernziel = v_lz) <> v_st then
             raise exception 'WD-6 PROBELAUF ABBRUCH: Fall % – die geänderte Antwort hat den Takt bewegt', v_fall; end if;
-          insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id) values (v_l, v_at2, true, 0, 1, v_ts);
+          insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort)
+          values (v_l, v_at2, true, 0, 1, v_ts, 'wd6-probe-' || v_fall || '-2', '"0"'::jsonb);
         end if;
         if v_fall = 'test_dann_erlass' then   -- jetzt wird die Etappe fällig, die erste Wiederholung im Check-in bestanden
           update schule.karte_stand set wdh_lerntage = null, faellig_am = now() - interval '1 minute' where lernender_id = v_l and einheit_id = v_e and lernziel = v_lz;
@@ -572,10 +577,14 @@ begin
   v_nachher := {NACHHER};
 {SELBST}"""
     if probe:
+        s += "  declare v_kern text[] := '{}'; begin   -- nur Probelauf: Kernfälle, die nicht geprüft werden konnten\n"
         s += PROBE_TEST
         s += ("  raise notice 'WD-6 Probe-Bericht – vorher: %; nachher: %;%', v_vorher, v_nachher, v_kurz;   -- voller Bericht (lang) als NOTICE\n"
-              "  raise exception '%', left(format('WD-6 PROBELAUF bestanden – %s, %s Lernende geprüft;%s Bericht als NOTICE – ALLES zurückgerollt (nichts eingespielt)', "
-              "case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_l, v_kurz), 590);\n")
+              "  -- ein Kernfall ungeprüft (Test-Sprung, Eindeutigkeit je Sitzung/Etappe, Richtungswechsel) = NICHT vollständig (Gegenprüfung 1351)\n"
+              "  raise exception '%', left(format('WD-6 PROBELAUF %s – %s, %s Lernende geprüft;%s Bericht als NOTICE – ALLES zurückgerollt (nichts eingespielt)', "
+              "case when cardinality(v_kern) > 0 then 'NICHT vollständig (Kernfälle ungeprüft: ' || array_to_string(v_kern, ', ') || ')' else 'bestanden' end, "
+              "case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_l, v_kurz), 590);\n"
+              "  end;\n")
     else:
         s += ("  if n_alt = 0 and n_regel = 0 then raise notice 'WD-6 schon eingespielt, nichts geändert (% Lernende geprüft)', n_l;\n"
               "  else raise notice 'WD-6 eingespielt – % % Lernende geprüft; vorher: %; nachher: %', v_kurz, n_l, v_vorher, v_nachher; end if;\n")

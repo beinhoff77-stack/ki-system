@@ -54,13 +54,13 @@ const E = [
    [3, 'Vorrat reicht 12 Tage für 5 Personen. Für 8?', '19,2 Tage', '7,5 Tage', '29.11.', 160, 110, '5 · 12 = 60 Personentage; 60 : 8 = 7,5 Tage.'],
    [2, '6 Pumpen leeren in 10 h. Und 4 Pumpen?', '6,7 h', '15 h', '28.11.', 90, 75, '6 · 10 = 60 Pumpenstunden; 60 : 4 = 15 h.']] },
  // unter Beobachtung (zunächst nicht oben)
- { id: 'binom', flug: 'term', titel: 'Binomische Formeln', ant: 16, ort: 'ablage', abl: { art: 'beob', am: '28.11.' }, f: [[1, '(a + 3)²', 'a² + 9', 'a² + 6a + 9', '27.11.', 40, 40, 'Mittelglied nicht vergessen: 2 · a · 3 = 6a.']] },
- { id: 'ausklam', flug: 'term', titel: 'Ausklammern', ant: 12, ort: 'ablage', abl: { art: 'bespr', am: '24.11.', nach: '2 von 3' }, f: [[2, '12x − 18', '6(2x − 3)', '6(2x − 3)', '1.12.', 45, 40, 'Größten gemeinsamen Teiler 6 ausklammern.']] },
- { id: 'steig', flug: 'fkt', titel: 'Steigung bestimmen', ant: 10, ort: 'ablage', abl: { art: 'bespr', am: '12.11.', nach: '3 von 3' }, f: [[1, 'Steigung durch (1|2) und (3|6)', '4', '2', '10.11.', 50, 60, 'm = (6 − 2) : (3 − 1) = 2.']] },
+ { id: 'binom', flug: 'term', titel: 'Binomische Formeln', ant: 16, ort: 'ablage', abl: { art: 'bespr', am: '27.11.', nach: '3 von 3' }, f: [[1, '(a + 3)²', 'a² + 9', 'a² + 6a + 9', '27.11.', 40, 40, 'Mittelglied nicht vergessen: 2 · a · 3 = 6a.']] },
+ { id: 'ausklam', flug: 'term', titel: 'Ausklammern', ant: 12, ort: 'ablage', abl: { art: 'bespr', am: '1.12.', nach: '0 von 3' }, f: [[2, '12x − 18', '6(2x − 3)', '6(2x − 3)', '1.12.', 45, 40, 'Größten gemeinsamen Teiler 6 ausklammern.']] },
+ { id: 'steig', flug: 'fkt', titel: 'Steigung bestimmen', ant: 10, ort: 'ablage', abl: { art: 'bespr', am: '1.12.', nach: '0 von 3' }, f: [[1, 'Steigung durch (1|2) und (3|6)', '4', '2', '10.11.', 50, 60, 'm = (6 − 2) : (3 − 1) = 2.']] },
  { id: 'fktgl', flug: 'fkt', titel: 'Funktionsgleichung aufstellen', ant: 12, ort: 'ablage', abl: { art: 'einzeln', n: 2 }, f: [[2, 'Gerade durch (0|1) mit Steigung 3', 'y = x + 3', 'y = 3x + 1', '1.12.', 55, 45, 'y = m·x + b mit m = 3 und b = 1.']] },
  { id: 'erweitern', flug: 'bruch', titel: 'Brüche erweitern', ant: 14, ort: 'ablage', abl: { art: 'einzeln', n: 1 }, f: [[1, 'Erweitere 2/(x + 1) mit 3', '6/(x + 3)', '6/(3x + 3)', '2.12.', 35, 40, 'Zähler und Nenner mit 3 multiplizieren: 3 · (x + 1) = 3x + 3.']] },
- { id: 'klammer', flug: 'term', titel: 'Gleichungen mit Klammern', ant: 13, ort: 'ablage', abl: { art: 'beob', am: '25.11.' }, f: [[1, '3(x − 2) = 9', 'x = 1', 'x = 5', '24.11.', 38, 40, '3x − 6 = 9 → x = 5.']] },
- { id: 'ungl', flug: 'term', titel: 'Einfache Ungleichungen', ant: 15, ort: 'ablage', abl: { art: 'einzeln', n: 2 }, f: [[2, '−2x < 8', 'x < −4', 'x > −4', '29.11.', 60, 50, 'Durch −2 teilen: Zeichen dreht sich → x > −4.']] },
+ { id: 'klammer', flug: 'term', titel: 'Gleichungen mit Klammern', ant: 13, ort: 'ablage', abl: { art: 'bespr', am: '27.11.', nach: '2 von 3' }, f: [[1, '3(x − 2) = 9', 'x = 1', 'x = 5', '24.11.', 38, 40, '3x − 6 = 9 → x = 5.']] },
+ { id: 'ungl', flug: 'term', titel: 'Einfache Ungleichungen', ant: 15, ort: 'ablage', abl: { art: 'bespr', am: '12.11.', nach: '3 von 3' }, f: [[2, '−2x < 8', 'x < −4', 'x > −4', '29.11.', 60, 50, 'Durch −2 teilen: Zeichen dreht sich → x > −4.']] },
 ];
 const ORDER = E.map((e) => e.id);
 E.forEach((e) => { e.f = e.f.map((x, i) => ({ id: e.id + i, s: x[0], aufg: x[1], ein: x[2], ric: x[3], dat: x[4], sek: x[5], ueb: x[6], weg: x[7] })); });
@@ -89,3 +89,18 @@ const EXTRA = {
 E.forEach((e) => { Object.assign(e, EXTRA[e.id]); });
 const fm = (t) => String(t).replace(/ ([−+=·<>≤≥]) /g, ' $1 ');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+/* ---------- Besprechungen (Ablage): höchstens EINE offene; neu Angekreuztes kommt in die offene hinein. Zustand in sessionStorage ---------- */
+// ids = gewählte Aufgaben (Fehler-IDs), fertig = { Etappe: Datum „besprochen am“ }
+const BESP_SEED = [
+  { id: 'b5', am: '1.12.', ids: ['steig0', 'ausklam0', 'einsetz0', 'einsetz2'], fertig: { steig: '1.12.', ausklam: '1.12.' } },
+  { id: 'b4', am: '27.11.', ids: ['binom0', 'klammer0'], fertig: { binom: '27.11.', klammer: '27.11.' } },
+  { id: 'b3', am: '24.11.', ids: ['addieren0', 'addieren1'], fertig: { addieren: '24.11.' } },
+  { id: 'b2', am: '12.11.', ids: ['addieren0', 'steig0', 'ungl0'], fertig: { addieren: '12.11.', steig: '12.11.', ungl: '12.11.' } },
+  { id: 'b1', am: '5.11.', ids: ['ausklam0', 'ungl0'], fertig: { ausklam: '5.11.', ungl: '5.11.' } },
+];
+const bEtappen = (b) => [...new Set(b.ids.map((i) => E.find((e) => e.f.some((f) => f.id === i))?.id).filter(Boolean))];
+const bAlleFertig = (b) => bEtappen(b).every((id) => b.fertig[id]);
+const bLaden = () => { try { const x = JSON.parse(sessionStorage.getItem('wc5_b') || 'null'); if (Array.isArray(x)) return x; } catch (e) { /* neu */ } return JSON.parse(JSON.stringify(BESP_SEED)); };
+const bSpeichern = (B) => sessionStorage.setItem('wc5_b', JSON.stringify(B));
+const bDatumKey = (d) => { const m = d.match(/(\d+)\.(\d+)\./); return Number(m[2]) * 100 + Number(m[1]); };

@@ -41,14 +41,24 @@
 .bs-alle b { display: block; font-size: 18px; margin-bottom: 8px; }
 .bs-alle button { width: 100%; min-height: 52px; font-size: 16px; background: var(--accent); border-color: var(--accent); color: #fff; }
 .bs-leer { padding: 18px; color: var(--muted); }
-/* Blatt über der Seite (Erklärung der Etappe, Regel im Regel-Universum): zurück ohne Verlust */
-.bs-blatt { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow: auto; padding: 12px 16px 40px; }
-.bs-blatt-in { max-width: 720px; margin: 0 auto; }
-.bs-blatt-zu { min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); font-weight: 600; }
-.bs-blatt h2 { margin: 18px 0 4px; font-size: 26px; color: var(--accent); }
-.bs-blatt .bs-eb { font-size: 13px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
-.bs-blatt p { font-size: 18px; line-height: 1.55; }
-.bs-blatt .bs-bsp { padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+/* Einblendung: ab 1000 px Spalte rechts neben den Aufgaben, darunter Blatt von unten über der Seite */
+.bs-tabs { display: inline-flex; background: var(--surface-muted); border-radius: 11px; padding: 3px; gap: 2px; }
+.bs-tabs button { border: 0; background: none; border-radius: 9px; min-height: 44px; padding: 0 14px; color: var(--muted); font-weight: 600; font-size: 14.5px; }
+.bs-tabs button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(30 57 43 / 12%); }
+.bs-zu { min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); font-weight: 600; font-size: 14.5px; }
+.bs-pk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.bs-pt { margin: 14px 0 0; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.bs-ph { margin: 2px 0 6px; font-size: 22px; color: var(--accent); line-height: 1.25; }
+.bs-pi p { font-size: 17px; line-height: 1.55; margin: 8px 0; }
+.bs-bsp { padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.bs-platz { margin: 12px 0 0; padding: 8px 10px; border: 1px dashed var(--warn); border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 12.5px; line-height: 1.4; }
+.bs-panel { display: none; }
+.bs-back { position: fixed; inset: 0; z-index: 55; background: rgb(20 30 25 / 40%); }
+.bs-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 88vh; overflow: auto; background: var(--bg); border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px #0003; padding: 8px 16px calc(24px + env(safe-area-inset-bottom)); animation: bs-hoch .22s ease-out; }
+.bs-sheet-in { max-width: 720px; margin: 0 auto; }
+.bs-griff { width: 44px; height: 5px; border-radius: 3px; background: var(--border); margin: 4px auto 10px; }
+@keyframes bs-hoch { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bs-sheet { animation: none; } }
 .bs-leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgb(255 254 250 / 95%); backdrop-filter: blur(6px); border-top: 1px solid var(--border); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--muted); }
 .bs-leiste div { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
 .bs-leiste button { padding: 0 16px; font-size: 14.5px; }
@@ -61,11 +71,22 @@
   .bs-liste a:hover { background: var(--surface-muted); }
   .bs-liste a small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
   .bs-liste .bs-ok { margin-left: auto; color: var(--ok, #25663a); font-weight: 800; }
+  .bs-liste li > a { position: relative; }
   .bs-block { padding: 22px 26px 24px; }
   .bs-block h3 { font-size: 26px; }
   .bs-term { font-size: 34px; }
   .bs-fertig { width: auto; min-width: 260px; }
+  /* Mit offener Spalte weicht die Etappenliste auf einen schmalen Streifen (nur Nummer und Häkchen): so behalten die großen Aufgaben ihre Breite */
+  .bs-raster.mit { grid-template-columns: 56px minmax(0, 1fr) clamp(300px, 30vw, 380px); gap: 20px; }
+  .bs-raster.mit .bs-t { display: none; }
+  .bs-raster.mit .bs-liste h2 { display: none; }
+  .bs-raster.mit .bs-liste a { justify-content: center; padding: 4px 0; }
+  .bs-raster.mit .bs-liste .bs-ok { margin-left: 0; }
+  .bs-raster.mit .bs-term { font-size: 28px; }
+  .bs-panel { display: block; position: sticky; top: 100px; max-height: calc(100vh - 124px); overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px 16px; }
+  .bs-sheet, .bs-back { display: none; }
 }
+.bs-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-muted); font-size: 12.5px; font-weight: 700; flex: none; }
 </style>
 </head>
 <body data-area="lernen">
@@ -85,63 +106,72 @@
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-// gewählte Aufgaben aus dem Cockpit (sessionStorage); ohne Auswahl ein Beispiel
-let ids = JSON.parse(sessionStorage.getItem('wc5_sel') || 'null');
-if (!ids || !ids.length) ids = ['defmenge0', 'defmenge2', 'addieren0', 'addieren1', 'loesen0'];
-const FL = (id) => Object.keys(FLUEGE).sort((a, b) => FLUEGE[a].n - FLUEGE[b].n).indexOf(id);
-const BL = E.filter((e) => e.f.some((f) => ids.includes(f.id))).sort((a, b) => FL(a.flug) - FL(b.flug) || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
-const S = { weg: new Set(), fertig: new Set(), blatt: null };
 const P = new URLSearchParams(location.search);
+const B = bLaden();
+const b = B.find((x) => x.id === P.get('b')) || B.find((x) => !bAlleFertig(x)) || B[0];
+const LESEN = bAlleFertig(b); // abgelegt: nur Lesen (kein „Besprochen“, kein „Wieder öffnen“)
+const FL = (id) => Object.keys(FLUEGE).sort((x, y) => FLUEGE[x].n - FLUEGE[y].n).indexOf(id);
+const BL = bEtappen(b).map((id) => E.find((e) => e.id === id)).sort((x, y) => FL(x.flug) - FL(y.flug) || ORDER.indexOf(x.id) - ORDER.indexOf(y.id));
+const S = { weg: new Set(), panel: null, von: null };
+const breit = matchMedia('(min-width: 1000px)');
 if (P.get('weg')) P.get('weg').split(',').forEach((x) => S.weg.add(x));
 const grund = (e) => (e.wieder ? 'wieder da nach Besprechung' : (e.warum || (e.abl && e.abl.art === 'bespr' ? 'schon besprochen' : e.abl && e.abl.art === 'einzeln' ? 'einzelne Fehler' : 'unter Beobachtung')));
+const fertigAm = (e) => b.fertig[e.id];
+const speichern = () => { bSpeichern(B); sessionStorage.setItem('wc5_erledigt', JSON.stringify(Object.keys(b.fertig).filter((id) => b.fertig[id] === '2.12.'))); };
 function aufgabe(e, f, i) {
   const o = S.weg.has(f.id);
   return `<li class="bs-a"><div class="bs-nr">Aufgabe ${i + 1}</div><p class="bs-term">${esc(fm(f.aufg))}</p>
     <button type="button" class="bs-link" data-a="weg" data-id="${f.id}" aria-expanded="${o}">${o ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen'}</button>${o ? `<div class="bs-weg">${esc(f.weg)}</div>` : ''}</li>`;
 }
 function block(e) {
-  if (S.fertig.has(e.id)) return `<div class="bs-erledigt" id="b-${e.id}"><div><b><span class="bs-ok" aria-hidden="true">✓</span>${esc(e.titel)}</b><span>Besprochen am 2.12.</span></div><button type="button" class="bs-link" data-a="auf" data-id="${e.id}">Wieder öffnen</button></div>`;
-  const fs = e.f.filter((f) => ids.includes(f.id)), n = e.neu, wo = S.weg.has('neu:' + e.id);
+  if (!LESEN && fertigAm(e)) return `<div class="bs-erledigt" id="b-${e.id}"><div><b><span class="bs-ok" aria-hidden="true">✓</span>${esc(e.titel)}</b><span>Besprochen am ${fertigAm(e)}</span></div><button type="button" class="bs-link" data-a="auf" data-id="${e.id}">Wieder öffnen</button></div>`;
+  const fs = e.f.filter((f) => b.ids.includes(f.id)), n = e.neu, wo = S.weg.has('neu:' + e.id);
   return `<section class="bs-block" id="b-${e.id}" aria-label="${esc(e.titel)}"><h3>${esc(e.titel)}</h3><p class="bs-grund">${esc(FLUEGE[e.flug].name)} · ${esc(grund(e))}</p>
     <div class="bs-nach"><button type="button" class="bs-link" data-a="blatt" data-w="erkl" data-id="${e.id}">Erklärung der Etappe</button><button type="button" class="bs-link" data-a="blatt" data-w="regel" data-id="${e.id}">Regel im Regel-Universum</button></div>
     <ol class="bs-aufg">${fs.map((f, i) => aufgabe(e, f, i)).join('')}</ol>
     <div class="bs-neu"><div class="bs-neu-k">Neue Aufgabe zum Ausprobieren <span class="bs-s s${n[0]}" aria-label="Stufe ${n[0]}">Stufe ${n[0]}</span><small>Nur ansehen und im Gespräch oder im Heft lösen – hier wird nichts eingegeben oder gespeichert.</small></div>
       <p class="bs-term">${esc(fm(n[1]))}</p>${n[3] ? `<p class="bs-gesehen">Keine ungesehene Aufgabe gleicher Art gefunden: schon einmal gesehen am ${n[3]}.</p>` : ''}
       <button type="button" class="bs-link" data-a="weg" data-id="neu:${e.id}" aria-expanded="${wo}">${wo ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen'}</button>${wo ? `<div class="bs-weg">${esc(n[2])}</div>` : ''}</div>
-    <button type="button" class="bs-fertig" data-a="fertig" data-id="${e.id}">Besprochen</button></section>`;
+    ${LESEN ? `<p class="bs-grund" style="margin-top:12px"><b>Besprochen am ${fertigAm(e) || b.am}</b></p>` : `<button type="button" class="bs-fertig" data-a="fertig" data-id="${e.id}">Besprochen</button>`}</section>`;
 }
-function blattHtml() {
-  const e = E.find((x) => x.id === S.blatt.id), regel = S.blatt.w === 'regel';
-  return `<div class="bs-blatt" role="dialog" aria-modal="true" aria-label="${regel ? 'Regel-Universum' : 'Erklärung der Etappe'}"><div class="bs-blatt-in"><button type="button" class="bs-blatt-zu" data-a="zu" id="zu">‹ Zurück</button>
-    <p class="bs-eb" style="margin-top:18px">${regel ? 'Regel-Universum' : 'Erklärung · ' + esc(FLUEGE[e.flug].name)}</p><h2>${esc(regel ? e.regel[0] : e.titel)}</h2><p>${esc(regel ? e.regel[1] : e.erkl)}</p>
-    ${regel ? `<p class="bs-bsp">Zu dieser Etappe: ${esc(e.titel)}</p>` : ''}</div></div>`;
+// Inhalt der Einblendung. PLATZHALTER: in der echten App erscheinen hier die vorhandene Erklärung der Etappe und das echte Regel-Blatt
+// (gleiche Bausteine wie in der Kinder-App: Erklärung der Etappe bzw. ruBlattOeffnen), nicht dieser erfundene Text.
+function panelInhalt() {
+  const e = E.find((x) => x.id === S.panel.id), regel = S.panel.w === 'regel';
+  return `<div class="bs-pk"><div class="bs-tabs" role="group" aria-label="Anzeige"><button type="button" data-a="tab" data-w="erkl" aria-pressed="${!regel}">Erklärung</button><button type="button" data-a="tab" data-w="regel" aria-pressed="${regel}">Regel</button></div><button type="button" class="bs-zu" data-a="zu" id="zu">${breit.matches ? 'Schließen ✕' : '‹ Zurück'}</button></div>
+    <div class="bs-pi"><p class="bs-pt">${regel ? 'Regel-Universum' : 'Erklärung der Etappe'} · ${esc(e.titel)}</p><h2 class="bs-ph">${esc(regel ? e.regel[0] : e.titel)}</h2><p>${esc(regel ? e.regel[1] : e.erkl)}</p></div>
+    <p class="bs-platz"><b>Platzhalter.</b> In der echten App erscheinen hier die vorhandene Erklärung der Etappe und das echte Regel-Blatt (gleiche Bausteine wie in der Kinder-App) – nicht dieser erfundene Text.</p>`;
 }
 function zeichne() {
-  const fok = document.activeElement?.dataset?.id; const offen = BL.filter((e) => !S.fertig.has(e.id)).length;
-  $('#bs').innerHTML = `<div class="bs-raster"><aside class="bs-liste" aria-label="Etappen dieser Besprechung"><h2>Etappen</h2><ol>${BL.map((e) => `<li><a href="#b-${e.id}">${esc(e.titel)}${S.fertig.has(e.id) ? '<span class="bs-ok" aria-label="besprochen">✓</span>' : ''}</a></li>`).join('')}</ol></aside>
-    <div><div class="bs-kopf"><p>${BL.length} ${BL.length === 1 ? 'Etappe' : 'Etappen'} · ${BL.reduce((a, e) => a + e.f.filter((f) => ids.includes(f.id)).length, 0)} Aufgaben aus dem Cockpit, dazu je Etappe eine neue.</p></div>
+  const fok = document.activeElement?.dataset; const offen = BL.filter((e) => !fertigAm(e)).length, mit = !!S.panel && breit.matches;
+  const nA = BL.reduce((a, e) => a + e.f.filter((f) => b.ids.includes(f.id)).length, 0);
+  $('#bs').innerHTML = `<div class="bs-raster${mit ? ' mit' : ''}"><aside class="bs-liste" aria-label="Etappen dieser Besprechung"><h2>Etappen</h2><ol>${BL.map((e, i) => `<li><a href="#b-${e.id}" title="${esc(e.titel)}" aria-label="${esc(e.titel)}${fertigAm(e) ? ' (besprochen)' : ''}"><span class="bs-n" aria-hidden="true">${i + 1}</span><span class="bs-t">${esc(e.titel)}</span>${fertigAm(e) ? '<span class="bs-ok" aria-hidden="true">✓</span>' : ''}</a></li>`).join('')}</ol></aside>
+    <div><div class="bs-kopf"><p>${LESEN ? `Besprechung vom ${b.am} · abgelegt, nur zum Lesen · ` : `Besprechung vom ${b.am} · `}${BL.length} ${BL.length === 1 ? 'Etappe' : 'Etappen'} · ${nA} Aufgaben aus dem Cockpit, dazu je Etappe eine neue.</p></div>
     ${BL.map(block).join('')}
-    ${offen === 0 ? `<div class="bs-alle"><b>Alle besprochen.</b><button type="button" data-a="cockpit">Zurück zum Cockpit</button></div>` : ''}</div></div>${S.blatt ? blattHtml() : ''}`;
-  $('#stand').textContent = `${BL.length - offen} von ${BL.length} besprochen`;
-  if (S.blatt) $('#zu').focus(); else if (fok) document.querySelector(`[data-id="${fok}"]`)?.focus({ preventScroll: true });
+    ${!LESEN && offen === 0 ? `<div class="bs-alle"><b>Alle besprochen.</b><button type="button" data-a="cockpit">Zurück zum Cockpit</button></div>` : ''}</div>
+    ${mit ? `<aside class="bs-panel" aria-label="Erklärung und Regel">${panelInhalt()}</aside>` : ''}</div>
+    ${S.panel && !breit.matches ? `<div class="bs-back" data-a="zu"></div><div class="bs-sheet" role="dialog" aria-modal="true" aria-label="Erklärung und Regel"><div class="bs-griff" aria-hidden="true"></div><div class="bs-sheet-in">${panelInhalt()}</div></div>` : ''}`;
+  $('#stand').textContent = LESEN ? 'Abgelegt · nur zum Lesen' : `${BL.length - offen} von ${BL.length} besprochen`;
+  if (S.panel && !breit.matches) $('#zu').focus(); else if (fok && fok.id) document.querySelector(`[data-id="${CSS.escape(fok.id)}"][data-a="${fok.a}"]`)?.focus({ preventScroll: true });
 }
-const speichern = () => sessionStorage.setItem('wc5_erledigt', JSON.stringify([...S.fertig]));
+const schliessen = () => { const v = S.von; S.panel = null; S.von = null; zeichne(); if (v) document.querySelector(`[data-a="blatt"][data-id="${v.id}"][data-w="${v.w}"]`)?.focus({ preventScroll: true }); };
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, id = t.dataset.id;
   if (a === 'weg') S.weg.has(id) ? S.weg.delete(id) : S.weg.add(id);
-  else if (a === 'blatt') { S.blatt = { id, w: t.dataset.w, von: t }; }
-  else if (a === 'zu') { const v = S.blatt.von; S.blatt = null; zeichne(); v && document.querySelector(`[data-a="blatt"][data-id="${S.blatt?.id || v.dataset.id}"][data-w="${v.dataset.w}"]`)?.focus({ preventScroll: true }); return; }
-  else if (a === 'fertig') { S.fertig.add(id); speichern(); }
-  else if (a === 'auf') { S.fertig.delete(id); speichern(); }
+  else if (a === 'blatt') { S.panel = { id, w: t.dataset.w }; S.von = { id, w: t.dataset.w }; }
+  else if (a === 'tab') S.panel.w = t.dataset.w;
+  else if (a === 'zu') { schliessen(); return; }
+  else if (a === 'fertig') { b.fertig[id] = '2.12.'; speichern(); }
+  else if (a === 'auf') { delete b.fertig[id]; speichern(); }
   else if (a === 'cockpit') { location.href = 'index.html'; return; }
   zeichne();
 });
-document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.blatt) { S.blatt = null; zeichne(); } });
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && S.panel) schliessen(); });
+breit.addEventListener('change', zeichne);
 $('#zurueck').addEventListener('click', () => { location.href = 'index.html'; });
 $('#btn-back').addEventListener('click', () => { location.href = 'index.html'; });
 document.querySelectorAll('.area-nav a').forEach((a) => a.addEventListener('click', (ev) => ev.preventDefault()));
-if (P.get('fertig')) P.get('fertig').split(',').forEach((x) => S.fertig.add(x));
-if (P.get('blatt')) { const [id, w] = P.get('blatt').split(':'); S.blatt = { id, w, von: null }; }
+if (P.get('panel')) { const [id, w] = P.get('panel').split(':'); S.panel = { id, w }; }
 zeichne();
 </script>
 </body>

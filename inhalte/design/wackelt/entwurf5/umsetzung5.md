@@ -1,4 +1,4 @@
-# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5b)
+# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5c)
 
 Designer, 2.12.2026. Entwurf, nicht freigegeben. Dateien: `index.html` (Cockpit), `besprechung.html` (Besprechungsseite), `daten5.js` (gemeinsame erfundene Daten). Klickbar, reines JS, erfundene Daten „Testkind“, Mathe Klasse 8, Bruchgleichungen), Bilder: `bilder/` (390, 820, 1280; hell).
 Die Seite bindet die **echte `style.css`** ein (`../../../../style.css`) und trägt Bereichsleiste und Kind-Kopf (Markup aus `lernKindKopf`, lernen.js ~1654) statisch – so sieht sie im Rahmen der App aus. Nur die Klassen `wc-…` sind neu. **Fassung 5b (nach Rückmeldung „generell schon sehr gut“): siehe Abschnitt „5b“ ganz unten; die Abschnitte davor sind darauf angepasst.** Aufruf aus dem Repo-Ordner, Parameter `?n=10` (zehn Etappen oben), `?auf=defmenge` (Etappe offen).
@@ -42,7 +42,7 @@ Je Etappe (einheit_id + lernziel): Flug (thema_id, Name), Fehlerzahl und Antwort
 ## Prüfung (selbst, Chrome, Playwright)
 390: erste Handlung (Kästchen/Etappe tippen) im ersten Bildschirm sichtbar (unter dem festen App-Kopf, der am Handy rund 150 px braucht). Alle Knöpfe und Kästchen mindestens 44 × 44 px (gemessen in allen drei Breiten, Zustand „Etappe offen“). Kein Querrollen. Die Warum-Zeile und der Zeilenkopf nennen jede Angabe nur einmal; die Zeit-Legende steht einmal je aufgeklappter Etappe.
 
-## 5b – Änderungen nach der Rückmeldung
+## 5b – Änderungen nach der Rückmeldung (Stand vor 5c)
 **Cockpit.** „Stehen lassen“ entfällt, es bleiben „Besprechen“ und „Beobachten“ (Unterzeile „erst bei neuem Fehler wieder zeigen“). Einheitliche Wörter: Zeile oben „5 Etappen zu besprechen · 12 unter Beobachtung“, unterer Bereich „Unter Beobachtung“, Zustände „beobachtet seit …“. Auch dort hat jede Etappe ein Kästchen. Fehler dieser Etappen zeigt das Cockpit dort nicht einzeln; gewählt wird die ganze Etappe.
 
 **Besprechungsseite** (`besprechung.html`, Knopf „Besprechung starten · n gewählt“; Auswahl reist über `sessionStorage`).
@@ -59,3 +59,16 @@ Je Etappe (einheit_id + lernziel): Flug (thema_id, Name), Fehlerzahl und Antwort
 1. Sollen die Aufgaben in der Besprechung die ursprüngliche Aufgabe des Kindes zeigen (gleicher Term, ohne Antwort) – so ist es jetzt – oder ebenfalls abgewandelt?
 2. Nach „Besprochen“ gilt „Nachprüfung 0 von 3“: reichen drei Aufgaben in 10 Lerntagen, und soll die Nachprüfung die „Neue Aufgabe“ aus der Stunde ausschließen?
 3. Soll „Wieder öffnen“ in der Besprechung dauerhaft sein oder nur bis zum Verlassen der Seite?
+
+## 5c – Besprechungen ablegen, Erklärung und Regel eingeblendet
+**Ablage der Besprechungen (Cockpit).** In der Zeile oben steht neben „unter Beobachtung“ der Link „Besprechungen (1 offen)“; unter den Flügen steht der zugeklappte Bereich „Besprechungen – 1 offen · 4 abgelegt“ (eine Zeile). Aufgeklappt: Gruppe „Offen“ (eine Zeile: Datum · Zahl der Etappen · „2 von 3 besprochen“ · „Fortsetzen“) und „Abgelegt“ (je Zeile Datum, Etappen, „2 von 2 besprochen“, „Ansehen“). Annahme wie vorgegeben: höchstens eine offene Besprechung. „Besprechung starten · n gewählt“ legt neu Angekreuztes in die offene Besprechung (gibt es keine, entsteht eine neue); ein Hinweis im Bereich sagt das einmal. Eine Besprechung gilt als abgelegt, sobald alle ihre Etappen besprochen sind – das entscheidet die Seite, es gibt keinen Knopf „Ablegen“. Erfundene Daten: eine offene (1.12., „2 von 3“) und vier abgelegte (27.11., 24.11., 12.11., 5.11.). Zustand liegt im Entwurf in `sessionStorage` (Zurücksetzen unten im Cockpit setzt ihn zurück).
+**Abgelegte Besprechung** öffnet dieselbe Seite nur zum Lesen: Aufgaben, Lösungsweg, neue Aufgabe, Erklärung und Regel wie sonst; statt „Besprochen“ steht „Besprochen am …“, kein „Wieder öffnen“, unten „Abgelegt · nur zum Lesen“. Eine offene Besprechung lässt sich fortsetzen; schon besprochene Etappen stehen darin als Zeile „✓ … Besprochen am …“.
+
+**Erklärung und Regel eingeblendet (keine neue Seite).** Ab 1000 px erscheint rechts neben dem Etappenblock eine Spalte (Breite 300–380 px, bleibt beim Scrollen stehen) mit dem Umschalter „Erklärung | Regel“ und „Schließen ✕“; die Aufgaben bleiben sichtbar. Darunter (Handy, Tablet) erscheint dasselbe als Blatt von unten (bis 88 % der Höhe, abgedunkelter Hintergrund, „‹ Zurück“, Escape, Tippen daneben). Beide Wege zeigen denselben Inhalt; Wechsel der Fenstergröße schaltet um. Entscheidung zur linken Liste: **bei offener Spalte schrumpft sie zu einem schmalen Streifen (Nummer und Häkchen, 56 px)** statt zu verschwinden, weil man so weiter zwischen Etappen springen kann und die Aufgaben ihre Breite (großer Term, 28 px) behalten; ohne Spalte steht die Liste mit Namen (250 px) wie bisher. **Platzhalter:** Am Blatt und in der Spalte steht deutlich „Platzhalter … in der echten App erscheinen hier die vorhandene Erklärung der Etappe und das echte Regel-Blatt (gleiche Bausteine wie in der Kinder-App) – nicht dieser erfundene Text.“
+
+**Zusätzlicher Datenbedarf.** Besprechungen als eigene Datensätze: Datum, Etappen mit gewählten Aufgaben, je Etappe „besprochen am“; abgeleitet offen/abgelegt. Die Erklärung und das Regel-Blatt kommen aus den vorhandenen Bausteinen (Erklärung der Etappe, `ruBlattOeffnen`), die Seite liefert nur Etappe und Regel-Kennung.
+
+**Offene Fragen (5c).**
+1. Soll eine offene Besprechung, in der später nichts mehr passiert (z. B. 14 Tage), automatisch abgelegt oder gelöscht werden – oder bleibt sie offen, bis sie fertig ist?
+2. Sollen Etappen im Cockpit, die in der offenen Besprechung liegen, dort eine kleine Markierung („in Besprechung“) bekommen, damit man sie nicht doppelt ankreuzt?
+3. Darf der Lehrer aus einer abgelegten Besprechung eine Etappe wieder in eine neue Besprechung nehmen, oder genügt das Ankreuzen im Cockpit?

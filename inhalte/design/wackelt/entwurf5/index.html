@@ -75,6 +75,13 @@
 .wc-akt button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 54px; padding: 6px 6px; line-height: 1.2; font-size: 14.5px; }
 .wc-akt button small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
 .wc-akt button.wc-prim { background: var(--accent); border-color: var(--accent); color: #fff; } .wc-akt button.wc-prim small { color: #d6e6dc; }
+.wc-besp { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin: 18px 0 0; overflow: hidden; }
+.wc-bg { margin: 0; padding: 10px 14px 2px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 700; border-top: 1px solid var(--border); }
+.wc-br { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 4px 12px 4px 14px; min-height: 60px; }
+.wc-br b { display: block; font-size: 15px; } .wc-br span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.wc-br a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; }
+.wc-br a.wc-prim2 { background: var(--accent); border-color: var(--accent); color: #fff; }
+.wc-hin { margin: 0; padding: 4px 14px 12px; font-size: 12.5px; color: var(--muted); }
 .wc-ablage { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin: 18px 0 0; overflow: hidden; }
 .wc-ak { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; width: 100%; min-height: 60px; padding: 8px 14px; border: 0; border-radius: 0; background: none; text-align: left; }
 .wc-ak .wc-fn { display: flex; gap: 6px; font-size: 16px; font-weight: 700; } .wc-ak .wc-fn i { font-style: normal; flex: none; width: 14px; padding-top: 2px; color: var(--muted); font-size: 12px; transition: transform .12s; }
@@ -155,7 +162,7 @@ function reset() {
   E.forEach((e) => { const o = ORIG.find((x) => x.id === e.id); e.warum = o.warum; e.wieder = o.wieder; e.abl = o.abl ? { ...o.abl } : { art: 'beob', am: '27.11.' }; e.zur = null;
     e.ort = baseListe.includes(e.id) ? 'liste' : extra.includes(e.id) ? (modus === 10 ? 'liste' : 'ablage') : 'ablage'; });
   const fluegeListe = [...new Set(E.filter((e) => e.ort === 'liste').map((e) => e.flug))].sort((a, b) => FLUEGE[a].n - FLUEGE[b].n);
-  S = { sel: new Set(), offenE: new Set(), offenF: new Set(modus > 6 ? fluegeListe.slice(0, 1) : fluegeListe), lw: new Set(), ablage: false };
+  S = { sel: new Set(), offenE: new Set(), offenF: new Set(modus > 6 ? fluegeListe.slice(0, 1) : fluegeListe), lw: new Set(), ablage: false, besp: false };
   const a = P.get('auf'); if (a) S.offenE.add(a);
 }
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -203,13 +210,21 @@ function ablageZeile(e) {
   return `<div class="wc-ar"><label class="wc-ck"><input type="checkbox" data-a="e" data-id="${e.id}" data-k="e:${e.id}" ${k === n ? 'checked' : ''} ${0 < k && k < n ? 'data-teil="1"' : ''} aria-label="Etappe für die Besprechung wählen: ${esc(e.titel)}"></label>
     <div><b>${esc(e.titel)}</b><span>${esc(F.name)} · ${z}</span></div></div>`;
 }
+function besprZeile(b, offen) {
+  const es = bEtappen(b), f = es.filter((id) => b.fertig[id]).length;
+  return `<div class="wc-br"><div><b>${b.am} · ${es.length} ${es.length === 1 ? 'Etappe' : 'Etappen'}</b><span>${offen ? `${f} von ${es.length} besprochen` : `${f} von ${es.length} besprochen`}</span></div>
+    <a href="besprechung.html?b=${b.id}"${offen ? ' class="wc-prim2"' : ''} data-k="bz:${b.id}" aria-label="${offen ? 'Besprechung vom ' + b.am + ' fortsetzen' : 'Besprechung vom ' + b.am + ' ansehen'}">${offen ? 'Fortsetzen' : 'Ansehen'}</a></div>`;
+}
 function zeichne() {
+  const B = bLaden(), BO = B.find((b) => !bAlleFertig(b)), BA = B.filter((b) => bAlleFertig(b)).sort((a, b) => bDatumKey(b.am) - bDatumKey(a.am));
   const fok = document.activeElement?.dataset?.k;
   const L = listeE(), A = E.filter((e) => e.ort === 'ablage').sort((a, b) => (a.abl.art === 'einzeln') - (b.abl.art === 'einzeln') || dkey(b.abl.am || '1.1.') - dkey(a.abl.am || '1.1.'));
   const ids = [...new Set(L.map((e) => e.flug))].sort((a, b) => FLUEGE[a].n - FLUEGE[b].n);
-  $('#wc').innerHTML = `<p class="wc-oben"><b>${L.length} ${L.length === 1 ? 'Etappe' : 'Etappen'} zu besprechen</b><span class="wc-pkt" aria-hidden="true">·</span><button type="button" data-a="ablagetoggle" data-k="ablink">${A.length} unter Beobachtung</button></p>
+  $('#wc').innerHTML = `<p class="wc-oben"><b>${L.length} ${L.length === 1 ? 'Etappe' : 'Etappen'} zu besprechen</b><span class="wc-pkt" aria-hidden="true">·</span><button type="button" data-a="ablagetoggle" data-k="ablink">${A.length} unter Beobachtung</button><span class="wc-pkt" aria-hidden="true">·</span><button type="button" data-a="besptoggle" data-k="besplink">Besprechungen${BO ? ' (1 offen)' : ''}</button></p>
   ${L.length ? `<div class="wc-spalten" aria-hidden="true"><span></span><span>Etappe</span><span>falsch</span><span class="wc-sb"><span>S1</span><span>S2</span><span>S3</span></span></div>` : ''}
   ${ids.map(flug).join('') || '<p class="wc-leer"><b>Nichts zu besprechen.</b> Alle Etappen mit Fehlern stehen unter Beobachtung.</p>'}
+  <section class="wc-besp" id="besp" aria-label="Besprechungen"><button type="button" class="wc-ak" data-a="besptoggle" data-k="besp" aria-expanded="${S.besp}"><span class="wc-fn"><i aria-hidden="true">▸</i>Besprechungen</span><span></span><small>${BO ? '1 offen' : 'keine offen'} · ${BA.length} abgelegt</small></button>
+    ${S.besp ? `${BO ? `<p class="wc-bg">Offen</p>${besprZeile(BO, true)}` : ''}<p class="wc-bg">Abgelegt</p>${BA.map((b) => besprZeile(b, false)).join('')}<p class="wc-hin">Neu angekreuzte Etappen kommen in die offene Besprechung.</p>` : ''}</section>
   <section class="wc-ablage" id="ablage" aria-label="Unter Beobachtung"><button type="button" class="wc-ak" data-a="ablagetoggle" data-k="abl" aria-expanded="${S.ablage}"><span class="wc-fn"><i aria-hidden="true">▸</i>Unter Beobachtung · ${A.length} Etappen</span><span></span><small>Etappen mit Fehlern, die nicht oben stehen. Ein neuer Fehler holt sie zurück nach oben. Hier lassen sie sich direkt für die Besprechung wählen.</small></button>
     ${S.ablage ? A.map(ablageZeile).join('') : ''}</section>
   <div class="wc-demo"><span>Nur Entwurf:</span><button type="button" data-a="modus5">5 Etappen oben</button><button type="button" data-a="modus10">10 Etappen oben</button><button type="button" data-a="neu">Zurücksetzen</button></div>`;
@@ -232,11 +247,12 @@ document.addEventListener('click', (ev) => {
     toast(`${e.f.filter((f) => S.sel.has(f.id)).length} Aufgaben aus „${e.titel}“ kommen in die nächste Besprechung.`); }
   else if (a === 'beob') { const e = hole(id); e.f.forEach((f) => S.sel.delete(f.id)); e.ort = 'ablage'; e.abl = { art: 'beob', am: '2.12.' }; const war = e.wieder; S.offenE.delete(id);
     toast(`„${e.titel}“ steht jetzt unter Beobachtung.`, () => { e.ort = 'liste'; e.wieder = war; zeichne(); }); }
+  else if (a === 'besptoggle') { S.besp = !S.besp; if (t.dataset.k === 'besplink' && S.besp) setTimeout(() => $('#besp').scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); }
   else if (a === 'ablagetoggle') { S.ablage = !S.ablage; if (t.dataset.k === 'ablink' && S.ablage) setTimeout(() => $('#ablage').scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); }
   else if (a === 'undo') { $('#toast')._undo?.(); $('#toast').hidden = true; return; }
-  else if (a === 'modus5') { modus = 5; reset(); }
-  else if (a === 'modus10') { modus = 10; reset(); }
-  else if (a === 'neu') { reset(); }
+  else if (a === 'modus5') { modus = 5; sessionStorage.removeItem('wc5_b'); reset(); }
+  else if (a === 'modus10') { modus = 10; sessionStorage.removeItem('wc5_b'); reset(); }
+  else if (a === 'neu') { sessionStorage.removeItem('wc5_b'); reset(); }
   zeichne();
 });
 document.addEventListener('change', (ev) => {
@@ -245,7 +261,9 @@ document.addEventListener('change', (ev) => {
   else if (t.dataset.a === 'e') { const e = hole(t.dataset.id); e.f.forEach((f) => (t.checked ? S.sel.add(f.id) : S.sel.delete(f.id))); }
   zeichne();
 });
-$('#start').addEventListener('click', () => { sessionStorage.setItem('wc5_sel', JSON.stringify([...S.sel])); location.href = 'besprechung.html'; });
+$('#start').addEventListener('click', () => { // neu Angekreuztes kommt in die offene Besprechung (höchstens eine), sonst entsteht eine neue
+  const B = bLaden(); let o = B.find((b) => !bAlleFertig(b)); if (!o) { o = { id: 'b' + (B.length + 1), am: '2.12.', ids: [], fertig: {} }; B.unshift(o); }
+  [...S.sel].forEach((i) => { if (!o.ids.includes(i)) o.ids.push(i); }); bSpeichern(B); location.href = 'besprechung.html?b=' + o.id; });
 $('#mehr').addEventListener('click', (ev) => { ev.stopPropagation(); const m = $('#mehrm'); m.hidden = !m.hidden; $('#mehr').setAttribute('aria-expanded', String(!m.hidden)); });
 document.addEventListener('click', (ev) => { if (!ev.target.closest('.lw-mehr-ort')) { $('#mehrm').hidden = true; } });
 document.querySelectorAll('header a[href="#"], .area-nav a').forEach((a) => a.addEventListener('click', (ev) => ev.preventDefault()));

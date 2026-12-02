@@ -7,13 +7,13 @@
 --     ok false, grund 'etappen_offen', offene_etappen [{lernziel, titel, pflicht, wieder_offen}], keine Sitzung. Korrektur, Nachtest, laufende Sitzungen: wie bisher.
 -- Geändert (prosrc-md5 alt -> neu; neu -> nichts; sonst Abbruch):
 --   schule.test_starten_intern(bigint, jsonb)  fd87f0545441a31dd83d309d8dc73867 -> 4c310a915ec15a6149dfecb1813ab3f3
---   neu schule.test_bereit(bigint, bigint)  fbebc1059f2e82a651506be2f35ee306
+--   neu schule.test_bereit(bigint, bigint)  ef7950adf8d3c15d551b947f2aaf64b1
 -- Kein DROP, kein DELETE, keine Daten geändert. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s.
 do $fta$
 declare
-  m_alt constant text := 'fd87f0545441a31dd83d309d8dc73867'; m_neu constant text := '4c310a915ec15a6149dfecb1813ab3f3'; m_tb constant text := 'fbebc1059f2e82a651506be2f35ee306';
+  m_alt constant text := 'fd87f0545441a31dd83d309d8dc73867'; m_neu constant text := '4c310a915ec15a6149dfecb1813ab3f3'; m_tb constant text := 'ef7950adf8d3c15d551b947f2aaf64b1';
   fehler text[] := '{}'; z_ts text; z_tb text; d text; e_vor text; r record; v_b jsonb; v_r jsonb; n_p int := 0; v_kurz text := ''; v_ein text; v_gesperrt jsonb;
-  v_l bigint; v_l2 bigint; v_e bigint; v_e2 bigint; v_x bigint; v_lz text; v_ts bigint; v_fall text; v_ok boolean; n_ok int := 0; v_falsch text[] := '{}'; v_nicht text[] := '{}';
+  v_l bigint; v_l2 bigint; v_e bigint; v_e2 bigint; v_x bigint; v_lz text; v_ts bigint; v_fall text; v_ok boolean; v_gleich boolean; n_ok int := 0; v_falsch text[] := '{}'; v_nicht text[] := '{}';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   foreach d in array array['schule.testsitzung', 'schule.lernziel_stand', 'schule.karte_stand', 'schule.einheit', 'schule.aufgabe'] loop
@@ -63,13 +63,16 @@ begin
           left join schule.lernziel_stand s on s.lernender_id = p_l and s.einheit_id = p_e and s.lernziel = et.lz
           left join schule.karte_stand k on k.lernender_id = p_l and k.einheit_id = p_e and k.lernziel = et.lz),
   w as (select z.* from z where case when v_block then z.pflicht and z.status = 'offen' else true end)
-  select count(*) filter (where w.uebbar),
+  select count(*),   -- Gegenprüfung 1351: alle Kandidaten zählen für die Testart (auch ohne Übung), wie der Start
          coalesce(jsonb_agg(jsonb_build_object('lernziel', w.lz, 'titel', w.titel, 'pflicht', w.pflicht, 'wieder_offen', w.wieder_offen) order by w.nr)
                     filter (where w.uebbar and not w.fertig), '[]'::jsonb),
          coalesce(jsonb_agg(w.lz order by w.nr) filter (where not w.uebbar), '[]'::jsonb)
     into v_n, v_offen, v_ohne_uebung from w;
-  v_art := case when not v_block then 'blocktest' when v_n > 0 then 'nachtrag' end;
-  if v_art = 'blocktest' and v_n = 0 and jsonb_array_length(v_ohne_uebung) = 0 then v_art := null; end if;   -- Flug ohne Etappen
+  -- Testart GENAU wie test_starten_intern: kein abgeschlossener Flugtest -> Flugtest; sonst Nachtragstest, sobald es eine offene Pflicht-Zeile gibt
+  -- (lernziel_stand, oder eine Pflicht-Etappe des Katalogs, für die lernziele_anlegen sie beim Start anlegt); sonst keiner (Start: „schon abgeschlossen“)
+  v_art := case when not v_block then 'blocktest'
+                when v_n > 0 or exists (select 1 from schule.lernziel_stand s where s.lernender_id = p_l and s.einheit_id = p_e and s.pflicht and s.status = 'offen')
+                  then 'nachtrag' end;
   return jsonb_build_object('test_bereit', not v_lauf and not v_ohne and v_art is not null and jsonb_array_length(v_offen) = 0,
     'test_art', v_art, 'laeuft', v_lauf, 'ohne_test', v_ohne, 'blocktest_fertig', v_block, 'offene_etappen', v_offen, 'ohne_uebung', v_ohne_uebung);
 end $function$

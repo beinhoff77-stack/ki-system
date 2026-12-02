@@ -2,7 +2,7 @@
 
 Erzeugt die Migration supabase/migrations/20261218_fta_flugtest_alle_etappen.sql und die Pakete
   tools/tests/aus/fta_probe.sql       Probelauf: ändert, prüft Fälle am Testkind (jeder Fall in eigener Untertransaktion) und endet IMMER mit
-                                      „FT-A PROBELAUF bestanden – …“ (unter 600 Zeichen) – ALLES zurückgerollt
+                                      „FT-A PROBELAUF bestanden – …“ bzw. „… NICHT vollständig (…)“, wenn ein Kernfall ungeprüft blieb (unter 600 Zeichen) – ALLES zurückgerollt
   tools/tests/aus/fta_einspielen.sql  dieselbe Änderung, bleibt bei Erfolg eingespielt
   tools/tests/aus/fta_md5_lesen.sql   reine SELECT-Abfrage: md5 der berührten Funktionen live
 Migration = Einspiel-Datei. Jedes Paket ist EINE do-Anweisung (= eine Transaktion), lock_timeout 3 s, kein DROP/DELETE.
@@ -66,13 +66,16 @@ begin
           left join schule.lernziel_stand s on s.lernender_id = p_l and s.einheit_id = p_e and s.lernziel = et.lz
           left join schule.karte_stand k on k.lernender_id = p_l and k.einheit_id = p_e and k.lernziel = et.lz),
   w as (select z.* from z where case when v_block then z.pflicht and z.status = 'offen' else true end)
-  select count(*) filter (where w.uebbar),
+  select count(*),   -- Gegenprüfung 1351: alle Kandidaten zählen für die Testart (auch ohne Übung), wie der Start
          coalesce(jsonb_agg(jsonb_build_object('lernziel', w.lz, 'titel', w.titel, 'pflicht', w.pflicht, 'wieder_offen', w.wieder_offen) order by w.nr)
                     filter (where w.uebbar and not w.fertig), '[]'::jsonb),
          coalesce(jsonb_agg(w.lz order by w.nr) filter (where not w.uebbar), '[]'::jsonb)
     into v_n, v_offen, v_ohne_uebung from w;
-  v_art := case when not v_block then 'blocktest' when v_n > 0 then 'nachtrag' end;
-  if v_art = 'blocktest' and v_n = 0 and jsonb_array_length(v_ohne_uebung) = 0 then v_art := null; end if;   -- Flug ohne Etappen
+  -- Testart GENAU wie test_starten_intern: kein abgeschlossener Flugtest -> Flugtest; sonst Nachtragstest, sobald es eine offene Pflicht-Zeile gibt
+  -- (lernziel_stand, oder eine Pflicht-Etappe des Katalogs, für die lernziele_anlegen sie beim Start anlegt); sonst keiner (Start: „schon abgeschlossen“)
+  v_art := case when not v_block then 'blocktest'
+                when v_n > 0 or exists (select 1 from schule.lernziel_stand s where s.lernender_id = p_l and s.einheit_id = p_e and s.pflicht and s.status = 'offen')
+                  then 'nachtrag' end;
   return jsonb_build_object('test_bereit', not v_lauf and not v_ohne and v_art is not null and jsonb_array_length(v_offen) = 0,
     'test_art', v_art, 'laeuft', v_lauf, 'ohne_test', v_ohne, 'blocktest_fertig', v_block, 'offene_etappen', v_offen, 'ohne_uebung', v_ohne_uebung);
 end """
@@ -168,12 +171,38 @@ PROBE_FAELLE = r"""
      and not exists (select 1 from schule.testsitzung s where s.lernender_id = v_l and s.einheit_id = x.id) and not coalesce(schule.flug_ohne_test(v_l, x.id), false)
    order by x.id limit 1;
   if v_e is null then
-    v_kurz := ', Fälle am Testkind nicht geprüft (kein Testkind/keine passende Einheit)';
+    v_kurz := ', Fälle am Testkind nicht geprüft (kein Testkind/keine passende Einheit)'; v_kern := v_kern || 'alle Testkind-Fälle'::text;
   else
-    foreach v_fall in array array['alle_sitzen', 'kuer_offen', 'pflicht_offen', 'wieder_offen', 'geteilt', 'nachtrag_ungeuebt', 'nachtrag_gelandet', 'laufend'] loop
+    foreach v_fall in array array['alle_sitzen', 'kuer_offen', 'pflicht_offen', 'wieder_offen', 'geteilt', 'nachtrag_ungeuebt', 'nachtrag_gelandet', 'laufend', 'nachtrag_ohne_uebung'] loop
       begin
-        v_x := case when v_fall = 'geteilt' then v_e2 else v_e end;
+        v_x := case when v_fall = 'geteilt' then v_e2 else v_e end; v_lzn := null;
         if v_x is null then raise exception 'FTA_NICHT|kein geteilter Flug'; end if;
+        if v_fall = 'nachtrag_ohne_uebung' then   -- Gegenprüfung 1351: neue Pflicht-Etappe OHNE zählende Übung, aber mit verfügbarer Test-/Korrekturkarte
+          -- (a) live vorhanden (nur lesen an den Aufgaben): Etappe ohne zählende freigegebene Übung, mit ungesehener freigegebener Test-/Korrekturkarte
+          select x.id, o->>'lernziel' into v_x, v_lzn from schule.einheit x, jsonb_array_elements(coalesce(x.inhalt->'etappen', '[]'::jsonb)) o
+           where x.status in ('geprueft', 'freigegeben') and not exists (select 1 from schule.testsitzung t where t.lernender_id = v_l and t.einheit_id = x.id)
+             and not coalesce(schule.flug_ohne_test(v_l, x.id), false)
+             and not exists (select 1 from schule.aufgabe a where a.einheit_id = x.id and a.variante_gruppe = o->>'lernziel' and a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a))
+             and exists (select 1 from schule.aufgabe a where a.einheit_id = x.id and a.variante_gruppe = o->>'lernziel' and a.pool in ('test', 'korrektur') and a.freigegeben
+                           and not exists (select 1 from schule.versuch v where v.lernender_id = v_l and v.aufgabe_id = a.id))
+           order by x.id limit 1;
+          v_weg := 'live';
+          if v_x is null then
+            -- (b) sonst eine KOPIE der Einheit als Entwurf mit neuer Version (live: unique (thema_id, version); nur eine freigegebene je Thema) und einer
+            --     Test-/Korrekturkarte der letzten Etappe – nur in dieser Untertransaktion. Der Teststart nimmt die Einheit über ihre id (nicht über
+            --     thema_einheit); Pflicht/Kür kommt aus ihrem eigenen Inhalt, „ohne Test“ aus dem Thema (wie beim Original).
+            v_x := (select max(x.id) + 1000 from schule.einheit x);
+            select o->>'lernziel' into v_lzn from schule.einheit x, jsonb_array_elements(x.inhalt->'etappen') with ordinality q(o, nr) where x.id = v_e order by q.nr desc limit 1;
+            insert into schule.einheit overriding system value
+            select (jsonb_populate_record(null::schule.einheit, to_jsonb(x) || jsonb_build_object('id', v_x, 'status', 'entwurf',
+                     'version', (select coalesce(max(y.version), 0) + 1 from schule.einheit y where y.thema_id = x.thema_id)))).* from schule.einheit x where x.id = v_e;
+            insert into schule.aufgabe overriding system value
+            select (jsonb_populate_record(null::schule.aufgabe, to_jsonb(a) || jsonb_build_object('id', (select max(y.id) + 1 from schule.aufgabe y), 'einheit_id', v_x))).*
+              from schule.aufgabe a where a.einheit_id = v_e and a.variante_gruppe = v_lzn and a.pool in ('test', 'korrektur') and a.freigegeben
+             order by (a.pool = 'test') desc, a.id limit 1;   -- eine Karte genügt
+            v_weg := 'Kopie';
+          end if;
+        end if;
         perform schule.lernziele_anlegen(v_l, v_x);
         -- alle Etappen gelandet (eigene Landung vor 3 Tagen)
         insert into schule.karte_stand (lernender_id, einheit_id, lernziel)
@@ -181,6 +210,7 @@ PROBE_FAELLE = r"""
         update schule.karte_stand set sitzt = true, sitzt_am = now() - interval '3 days', gesetzt_am = null, geoeffnet_am = null
          where lernender_id = v_l and einheit_id = v_x;
         select o->>'lernziel' into v_lz from schule.einheit x, jsonb_array_elements(x.inhalt->'etappen') with ordinality q(o, nr) where x.id = v_x order by q.nr desc limit 1;
+        if v_lzn is not null then v_lz := v_lzn; end if;
         update schule.lernziel_stand set pflicht = (v_fall <> 'kuer_offen') where lernender_id = v_l and einheit_id = v_x and lernziel = v_lz;
         if not found then insert into schule.lernziel_stand (lernender_id, einheit_id, lernziel, status, pflicht) values (v_l, v_x, v_lz, 'offen', v_fall <> 'kuer_offen'); end if;
         if v_fall = 'kuer_offen' then
@@ -189,7 +219,7 @@ PROBE_FAELLE = r"""
           update schule.karte_stand set sitzt = false, sitzt_am = null where lernender_id = v_l and einheit_id = v_x and lernziel = v_lz;
         elsif v_fall = 'wieder_offen' then
           update schule.karte_stand set sitzt = false, geoeffnet_am = now() where lernender_id = v_l and einheit_id = v_x and lernziel = v_lz;
-        elsif v_fall in ('nachtrag_ungeuebt', 'nachtrag_gelandet', 'laufend') then
+        elsif v_fall in ('nachtrag_ungeuebt', 'nachtrag_gelandet', 'laufend', 'nachtrag_ohne_uebung') then
           insert into schule.testsitzung (lernender_id, art, block_id, thema_id, einheit_id, aufgaben, status, punkte_max, gestartet_am)
           select v_l, 'blocktest', x.block_id, x.thema_id, x.id, '{}', case when v_fall = 'laufend' then 'laeuft' else 'abgeschlossen' end, 0, now() - interval '2 days'
             from schule.einheit x where x.id = v_x returning id into v_ts;
@@ -203,7 +233,11 @@ PROBE_FAELLE = r"""
         end if;
         v_b := schule.test_starten_intern(v_l, jsonb_build_object('einheit_id', v_x, 'art', 'bereit'));
         v_r := schule.test_starten_intern(v_l, jsonb_build_object('einheit_id', v_x, 'art', 'blocktest'));
-        v_ok := case v_fall
+        -- in JEDEM Fall: Auskunft und Start entscheiden gleich (Sperre genau dann, wenn die Auskunft offene Etappen nennt und keine Sitzung läuft)
+        v_gleich := (coalesce(v_r->>'grund', '') = 'etappen_offen') = (jsonb_array_length(v_b->'offene_etappen') > 0 and not (v_b->>'laeuft')::boolean)
+                    and (not (v_b->>'test_bereit')::boolean or coalesce(v_r->>'grund', '') <> 'etappen_offen')
+                    and (v_b->>'test_art' is not distinct from v_r->>'test_art' or coalesce(v_r->>'grund', '') <> 'etappen_offen');
+        v_ok := v_gleich and case v_fall
           when 'alle_sitzen' then (v_b->>'test_bereit')::boolean and v_b->>'test_art' = 'blocktest' and (v_r->>'ok')::boolean
           when 'geteilt' then (v_b->>'test_bereit')::boolean and ((v_r->>'ok')::boolean or v_r->>'grund' = 'vorrat_erschoepft' or v_r->>'grund' = 'nichts_zu_testen')
           when 'kuer_offen' then not (v_b->>'test_bereit')::boolean and v_r->>'grund' = 'etappen_offen'
@@ -213,13 +247,16 @@ PROBE_FAELLE = r"""
           when 'nachtrag_ungeuebt' then v_b->>'test_art' = 'nachtrag' and v_r->>'grund' = 'etappen_offen' and v_r->>'test_art' = 'nachtrag'
           when 'nachtrag_gelandet' then (v_b->>'test_bereit')::boolean and v_b->>'test_art' = 'nachtrag'
                                         and ((v_r->>'ok')::boolean and jsonb_array_length(v_r->'aufgaben') = 1 or v_r->>'grund' = 'vorrat_erschoepft')
-          when 'laufend' then (v_b->>'laeuft')::boolean and (v_r->>'ok')::boolean and (v_r->>'sitzung_id')::bigint = v_ts end;
-        if v_ok then raise exception 'FTA_OK'; end if;
+          when 'laufend' then (v_b->>'laeuft')::boolean and (v_r->>'ok')::boolean and (v_r->>'sitzung_id')::bigint = v_ts
+          when 'nachtrag_ohne_uebung' then (v_b->>'test_bereit')::boolean and v_b->>'test_art' = 'nachtrag' and v_b->'ohne_uebung' ? v_lz
+                                           and ((v_r->>'ok')::boolean or v_r->>'grund' = 'vorrat_erschoepft') end;
+        if v_ok then raise exception 'FTA_OK|%', coalesce(v_weg, ''); end if;
         raise exception 'FTA_FALSCH|%|bereit %|start %', v_fall, v_b, v_r;
       exception when others then
-        if sqlerrm = 'FTA_OK' then n_ok := n_ok + 1;
+        if sqlerrm like 'FTA_OK|%' then n_ok := n_ok + 1;
+          if v_fall = 'nachtrag_ohne_uebung' then v_kurz := v_kurz || format(' (Etappe ohne Übung: %s)', split_part(sqlerrm, '|', 2)); end if;
         elsif sqlerrm like 'FTA_FALSCH|%' then v_falsch := v_falsch || left(sqlerrm, 400);
-        else v_nicht := v_nicht || (v_fall || ': ' || left(replace(sqlerrm, 'FTA_NICHT|', ''), 60)); end if;
+        else v_nicht := v_nicht || (v_fall || ': ' || left(replace(sqlerrm, 'FTA_NICHT|', ''), 60)); v_kern := v_kern || v_fall; end if;
       end;
     end loop;
   end if;
@@ -253,7 +290,7 @@ do $fta$
 declare
   m_alt constant text := '{st[TS][0]}'; m_neu constant text := '{st[TS][1]}'; m_tb constant text := '{st[TB][1]}';
   fehler text[] := '{{}}'; z_ts text; z_tb text; d text; e_vor text; r record; v_b jsonb; v_r jsonb; n_p int := 0; v_kurz text := ''; v_ein text; v_gesperrt jsonb;
-  v_l bigint; v_l2 bigint; v_e bigint; v_e2 bigint; v_x bigint; v_lz text; v_ts bigint; v_fall text; v_ok boolean; n_ok int := 0; v_falsch text[] := '{{}}'; v_nicht text[] := '{{}}';
+  v_l bigint; v_l2 bigint; v_e bigint; v_e2 bigint; v_x bigint; v_lz text; v_ts bigint; v_fall text; v_ok boolean; v_gleich boolean; n_ok int := 0; v_falsch text[] := '{{}}'; v_nicht text[] := '{{}}';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   foreach d in array array['schule.testsitzung', 'schule.lernziel_stand', 'schule.karte_stand', 'schule.einheit', 'schule.aufgabe'] loop
@@ -295,9 +332,13 @@ $ftx$;
   v_gesperrt := {GESPERRT};
 """
     if probe:
+        s += "  declare v_kern text[] := '{}'; v_lzn text; v_weg text; begin   -- nur Probelauf\n"
         s += PROBE_FAELLE
-        s += ("  raise exception '%', left(format('FT-A PROBELAUF bestanden – %s Fälle ok%s%s; %s Paare geprüft; heute Test möglich, nach FT-A gesperrt (Kind: Einheit/offene Etappen): %s – ALLES zurückgerollt',\n"
-              "    n_ok, v_kurz, case when cardinality(v_nicht) > 0 then ', nicht geprüft: ' || array_to_string(v_nicht, ', ') else '' end, n_p, v_gesperrt::text), 590);\n")
+        s += ("  -- ein Kernfall ungeprüft = NICHT vollständig (Gegenprüfung 1351)\n"
+              "  raise exception '%', left(format('FT-A PROBELAUF %s – %s Fälle ok%s%s; %s Paare geprüft; heute Test möglich, nach FT-A gesperrt (Kind: Einheit/offene Etappen): %s – ALLES zurückgerollt',\n"
+              "    case when cardinality(v_kern) > 0 then 'NICHT vollständig (Kernfälle ungeprüft: ' || array_to_string(v_kern, ', ') || ')' else 'bestanden' end,\n"
+              "    n_ok, v_kurz, case when cardinality(v_nicht) > 0 then ', nicht geprüft: ' || array_to_string(v_nicht, ', ') else '' end, n_p, v_gesperrt::text), 590);\n"
+              "  end;\n")
     else:
         s += ("  raise notice 'FT-A % % Paare geprüft; heute Test möglich, nach FT-A gesperrt: %', v_ein, n_p, left(v_gesperrt::text, 1500);\n")
     s += 'end $fta$;\n'

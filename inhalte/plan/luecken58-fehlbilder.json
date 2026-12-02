@@ -2795,24 +2795,24 @@
    "stufe": 2,
    "typ": null,
    "antwortform": "auswahl",
-   "frage": "Ein Trapez hat a = 15 cm, c = 9 cm und h = 8 cm. Welche Herleitung liefert seine Fläche richtig?",
+   "frage": "Ein Trapez hat die parallelen Seiten a = 15 cm und c = 9 cm und die Höhe h = 8 cm. Welche Herleitung liefert seine Fläche richtig?",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Die Diagonale zerlegt es in zwei Dreiecke mit derselben Höhe: 15 · 8 + 9 · 8 = 192 cm².",
+     "antwort": "Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 + 9 · 8 = 192 cm².",
      "beschreibung": "beide Dreiecke ohne Halbieren gerechnet",
      "fehlbild": null
     },
     {
      "index": 1,
-     "antwort": "Die Höhe zerlegt es in zwei Rechtecke mit derselben Höhe: 15 · 8 + 9 · 8 = 192 cm².",
-     "beschreibung": "Rechtecke statt Dreiecke angenommen",
+     "antwort": "Man ergänzt es zum Rechteck mit a und h und nimmt davon die Hälfte: 15 · 8 : 2 = 60 cm².",
+     "beschreibung": "Hälfte des umschließenden Rechtecks genommen",
      "fehlbild": null
     },
     {
      "index": 2,
-     "antwort": "Man ergänzt es zum Rechteck mit a und h und rechnet: 15 · 8 = 120 cm².",
-     "beschreibung": "umschließendes Rechteck als Trapez genommen",
+     "antwort": "Man nimmt den Mittelwert von a und c mal h und halbiert danach noch einmal: (15 + 9) : 2 · 8 : 2 = 48 cm².",
+     "beschreibung": "Mittelwert und Halbieren doppelt angewendet",
      "fehlbild": null
     }
    ]

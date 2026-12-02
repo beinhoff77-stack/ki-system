@@ -203,7 +203,7 @@ MT_KOMMENTAR = ('WD-6: Mischkarten-Takt dieses Abrufs: stau = fällige − im Ch
 
 # ---------- 4. Testaufgaben zählen als Wiederholung (neuer Trigger an schule.versuch; bestehende Funktionen bleiben) ----------
 VT_BODY = """
-declare a schule.aufgabe; v_art text; v_zeit timestamptz := now();
+declare a schule.aufgabe; v_art text; v_zeit timestamptz := now(); v_n int;
 begin
   -- WD-6: richtige Testaufgabe (1. Versuch, ohne Tipp) aus einer Testart der Liste wdh_test_arten bringt eine GELANDETE Etappe IMMER eine Wiederholungsstufe
   --       nach vorn (Entscheidung des Nutzers), neuer Abstand ab heute. Fällig: das ist eine bestandene Wiederholung (Sterne, nach der fünften abgelegt –
@@ -219,9 +219,11 @@ begin
   -- je Etappe und Testsitzung höchstens EINE Buchung – dauerhaft (Gegenprüfung 1351): Vermerk in schule.wdh_test_sprung, unabhängig davon, ob die Antwort
   -- später geändert wird. Es zählt die ERSTE Antwort einer Testkarte: der Trigger läuft nur beim Anlegen der Zeile (after insert), nicht wenn
   -- test_antwort_intern eine vorhandene Zeile mit einer geänderten Antwort überschreibt.
-  insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, versuch_id) values (new.testsitzung_id, a.einheit_id, a.variante_gruppe, new.id)
-  on conflict do nothing;
-  if not found then return new; end if;
+  -- Gegenprüfung 1353: Der Vermerk entsteht NUR, wenn wirklich gebucht wird – zusammen mit der Buchung: erst die Karte der Etappe sperren (gleichzeitige
+  -- Antworten derselben Etappe warten), dann den Vermerk prüfen, buchen und nur bei einer gebuchten Zeile den Vermerk anlegen.
+  perform 1 from schule.karte_stand k where k.lernender_id = new.lernender_id and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe for update;
+  if exists (select 1 from schule.wdh_test_sprung j where j.testsitzung_id = new.testsitzung_id and j.einheit_id = a.einheit_id and j.lernziel = a.variante_gruppe) then
+    return new; end if;
   -- Buchung wie misch_buchen (WD-3) bei „richtig, selbst“, ohne Mischkarten-Beleg; zusätzlich für nicht fällige Etappen (dann ohne Sterne: der Trigger
   -- karte_wdh_ereignis wertet nur fällige als Wiederholung)
   perform set_config('schule.wdh_weg', 'test', true);   -- für den Erlass-Vermerk (Weg der ersten Wiederholung)
@@ -232,7 +234,11 @@ begin
    where k.lernender_id = new.lernender_id and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe and k.sitzt
      and (k.wdh_ab is not null or k.faellig_am is not null)                                        -- abgelegt (ohne Takt): nichts
      and (schule.karte_faellig(k) or (k.wdh_stufe < 4 and k.wdh_sprung < schule.wd_regel('wdh_spruenge_max', 2)));   -- nicht fällig: nur unter der Obergrenze
+  get diagnostics v_n = row_count;
   perform set_config('schule.wdh_weg', '', true);
+  if v_n > 0 then   -- gebucht: jetzt den Vermerk (in derselben Transaktion wie die Buchung)
+    insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, versuch_id) values (new.testsitzung_id, a.einheit_id, a.variante_gruppe, new.id);
+  end if;
   perform set_config('schule.wdh_karte', '', true);      -- der Merker ist nur für Übungs-Versuche (sterne_aus_versuch)
   perform set_config('schule.wdh_ergebnis', '', true);   -- die Antwort des Tests bleibt wie bisher (keine Wiederholungs-Einblendung)
   return new;
@@ -373,8 +379,8 @@ PROBE_TEST = r"""
     perform set_config('schule.antwort_hilfe', '0', true);
     v_i := 0;
     foreach v_fall in array array['direkt', 'sauber', 'sturm', 'wieder', 'misch', 'falsch', 'test_dann_erlass', 'blocktest_faellig', 'blocktest_nichtfaellig',
-                                  'korrektur_richtig', 'blocktest_falsch', 'richtig_dann_falsch', 'falsch_dann_richtig'] loop
-      if v_fall in ('richtig_dann_falsch', 'falsch_dann_richtig') and v_at2 is null then
+                                  'korrektur_richtig', 'blocktest_falsch', 'richtig_dann_falsch', 'falsch_dann_richtig', 'erst_nicht_gelandet'] loop
+      if v_fall in ('richtig_dann_falsch', 'falsch_dann_richtig', 'erst_nicht_gelandet') and v_at2 is null then
         v_kurz := v_kurz || format(' Fall %s nicht geprüft (keine zweite Testkarte);', v_fall); v_kern := v_kern || v_fall; continue; end if;
       v_i := v_i + 1;
       v_t0 := now() - interval '3 days' - v_i * interval '1 minute';
@@ -400,6 +406,8 @@ PROBE_TEST = r"""
           select v_l, case when v_fall = 'korrektur_richtig' then 'korrektur' else 'blocktest' end, x.block_id, x.thema_id, x.id, array[v_at] || coalesce(v_at2, v_at),
                  'laeuft', 2, now() from schule.einheit x where x.id = v_e
           returning id into v_ts;
+          if v_fall = 'erst_nicht_gelandet' then   -- Gegenprüfung 1353: beim ersten richtigen Test-Versuch sitzt die Etappe nicht
+            update schule.karte_stand set sitzt = false where lernender_id = v_l and einheit_id = v_e and lernziel = v_lz; end if;
           insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort)   -- live: client_id NOT NULL
           values (v_l, v_at, v_fall not in ('blocktest_falsch', 'falsch_dann_richtig'), 0, 1, v_ts, 'wd6-probe-' || v_fall || '-1', '"0"'::jsonb) returning id into v_vid;
         exception when others then
@@ -411,6 +419,18 @@ PROBE_TEST = r"""
           v_kern := v_kern || v_fall;
           continue;
         end;
+        if v_fall = 'erst_nicht_gelandet' then
+          -- kein Vermerk, keine Buchung; dann wieder gelandet und fällig: eine andere Karte derselben laufenden Sitzung bucht
+          if exists (select 1 from schule.wdh_test_sprung j where j.testsitzung_id = v_ts) then
+            raise exception 'WD-6 PROBELAUF ABBRUCH: Fall % – Vermerk ohne Buchung', v_fall; end if;
+          update schule.karte_stand set sitzt = true, sitzt_am = clock_timestamp() - interval '3 days', wdh_stufe = 0, wdh_fehler = 0,
+                 wdh_ab = clock_timestamp() - interval '3 days', wdh_lerntage = null, faellig_am = now() - interval '1 day'
+           where lernender_id = v_l and einheit_id = v_e and lernziel = v_lz;
+          insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id, client_id, antwort)
+          values (v_l, v_at2, true, 0, 1, v_ts, 'wd6-probe-' || v_fall || '-2', '"0"'::jsonb);
+          if (select count(*) from schule.wdh_test_sprung j where j.testsitzung_id = v_ts) <> 1 then
+            raise exception 'WD-6 PROBELAUF ABBRUCH: Fall % – nach der Buchung kein Vermerk', v_fall; end if;
+        end if;
         if v_fall in ('richtig_dann_falsch', 'falsch_dann_richtig') then
           -- Antwort geändert (wie test_antwort_intern im Konfliktzweig: vorhandene Zeile überschreiben), dann zweite Karte derselben Etappe richtig
           select wdh_stufe into v_st from schule.karte_stand where lernender_id = v_l and einheit_id = v_e and lernziel = v_lz;
@@ -429,7 +449,7 @@ PROBE_TEST = r"""
       v_soll := case v_fall when 'direkt' then '3|14|2|2|2|checkin' when 'sauber' then '2|7|1|1|2|checkin' when 'sturm' then '1|3|0|0|1|checkin'
                   when 'wieder' then '1|3|0|0|1|checkin' when 'misch' then '3|14|2|2|2|misch' when 'falsch' then '0|1|0|0|0|checkin'
                   when 'test_dann_erlass' then '3|14|1|2|2|checkin' when 'blocktest_faellig' then '1|3|0|0|1|test'
-                  when 'richtig_dann_falsch' then '1|3|0|0|1|test' when 'falsch_dann_richtig' then '1|3|0|0|1|test' when 'blocktest_nichtfaellig' then '1|3|-|1|0|-'
+                  when 'richtig_dann_falsch' then '1|3|0|0|1|test' when 'falsch_dann_richtig' then '1|3|0|0|1|test' when 'erst_nicht_gelandet' then '1|3|0|0|1|test' when 'blocktest_nichtfaellig' then '1|3|-|1|0|-'
                   else '0|-|-|0|0|-' end;
       v_ist := concat_ws('|', v_k.wdh_stufe, coalesce(v_k.wdh_lerntage::text, '-'), coalesce(v_k.wdh_erlass->>'erlassen', '-'), v_k.wdh_sprung,
                          (select count(*) from schule.sterne s where s.lernender_id = v_l and s.grund = 'wdh') - n_st, coalesce(v_k.wdh_erlass->>'weg', '-'));
@@ -522,7 +542,11 @@ begin
   z_tab := case when to_regclass('schule.wdh_test_sprung') is null then 'alt'
                 when (select string_agg(c.column_name || ':' || c.data_type, ',' order by c.ordinal_position) from information_schema.columns c
                        where c.table_schema = 'schule' and c.table_name = 'wdh_test_sprung')
-                     = 'testsitzung_id:bigint,einheit_id:bigint,lernziel:text,versuch_id:bigint,am:timestamp with time zone' then 'neu' else 'sonst' end;
+                     = 'testsitzung_id:bigint,einheit_id:bigint,lernziel:text,versuch_id:bigint,am:timestamp with time zone'
+                 and (select string_agg(at.attname, ',' order by array_position(c.conkey, at.attnum)) from pg_constraint c
+                        join pg_attribute at on at.attrelid = c.conrelid and at.attnum = any(c.conkey)
+                       where c.conrelid = to_regclass('schule.wdh_test_sprung') and c.contype = 'p') = 'testsitzung_id,einheit_id,lernziel'   -- Gegenprüfung 1353
+                then 'neu' else 'sonst' end;
   if z_tab = 'sonst' then fehler := fehler || text 'Tabelle schule.wdh_test_sprung vorhanden, aber anders gebaut'; end if;
   if cardinality(fehler) = 0 then
     n_neu := (select count(*) from unnest(z_f || z_tr || z_sp || z_tab) x where x = 'neu');

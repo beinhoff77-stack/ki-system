@@ -20,7 +20,7 @@
 --   schule.mischkarten(bigint, bigint, integer)  b5674cbb53d0636617275c3b833596d9 -> 15854001fb57605fa0355f3cc7df1283
 --   schule.karte_wdh_ereignis()  d196779c69bfb9bfd719438be574f80e -> 80e2d20d3df01cae6795a2be342f19ad
 --   neu schule.misch_takt(bigint)  16cf788f92bb3e894e9d50478abc2bc0
---   neu schule.versuch_test_wdh()  42df89e4e6fb49a1a9e2b1c02318eb13
+--   neu schule.versuch_test_wdh()  d58ca6d2cb624445e0384cae0d7e895c
 -- Unverändert (Bezug): karte_buchen, misch_buchen, versuch_karte, wdh_runde_holen, wdh_runde_groesse, misch_gueltig, wdh_aufgabe_waehlen.
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s.
 do $wd6$
@@ -29,7 +29,7 @@ declare
   m_alt_1 constant text := 'b5674cbb53d0636617275c3b833596d9'; m_neu_1 constant text := '15854001fb57605fa0355f3cc7df1283';
   m_alt_2 constant text := 'd196779c69bfb9bfd719438be574f80e'; m_neu_2 constant text := '80e2d20d3df01cae6795a2be342f19ad';
   m_fn_0 constant text := '16cf788f92bb3e894e9d50478abc2bc0';
-  m_fn_1 constant text := '42df89e4e6fb49a1a9e2b1c02318eb13';
+  m_fn_1 constant text := 'd58ca6d2cb624445e0384cae0d7e895c';
   fehler text[] := '{}'; z_f text[] := '{}'; z_tr text; z_sp text; z_tab text; n_vor int := 0; d text; r record; v_k schule.karte_stand; n_neu int; n_alt int; n_l int := 0; n_bad int; n_regel int := 0;
   e_vor jsonb := '{}'; v_t jsonb; v_m jsonb; v_kurz text := ''; v_vorher jsonb; v_nachher jsonb;
   v_l bigint; v_a bigint; v_at bigint; v_at2 bigint; v_vid bigint; v_st int; n_mk int := 0; n_mkf int := 0; v_e bigint; v_lz text; v_fall text; v_ts bigint; v_ctx text; n_st int; v_i int; v_t0 timestamptz;
@@ -77,7 +77,11 @@ begin
   z_tab := case when to_regclass('schule.wdh_test_sprung') is null then 'alt'
                 when (select string_agg(c.column_name || ':' || c.data_type, ',' order by c.ordinal_position) from information_schema.columns c
                        where c.table_schema = 'schule' and c.table_name = 'wdh_test_sprung')
-                     = 'testsitzung_id:bigint,einheit_id:bigint,lernziel:text,versuch_id:bigint,am:timestamp with time zone' then 'neu' else 'sonst' end;
+                     = 'testsitzung_id:bigint,einheit_id:bigint,lernziel:text,versuch_id:bigint,am:timestamp with time zone'
+                 and (select string_agg(at.attname, ',' order by array_position(c.conkey, at.attnum)) from pg_constraint c
+                        join pg_attribute at on at.attrelid = c.conrelid and at.attnum = any(c.conkey)
+                       where c.conrelid = to_regclass('schule.wdh_test_sprung') and c.contype = 'p') = 'testsitzung_id,einheit_id,lernziel'   -- Gegenprüfung 1353
+                then 'neu' else 'sonst' end;
   if z_tab = 'sonst' then fehler := fehler || text 'Tabelle schule.wdh_test_sprung vorhanden, aber anders gebaut'; end if;
   if cardinality(fehler) = 0 then
     n_neu := (select count(*) from unnest(z_f || z_tr || z_sp || z_tab) x where x = 'neu');
@@ -168,7 +172,7 @@ $wdx$;
     execute $wdx$create or replace function schule.versuch_test_wdh()
  returns trigger language plpgsql set search_path to ''
 as $function$
-declare a schule.aufgabe; v_art text; v_zeit timestamptz := now();
+declare a schule.aufgabe; v_art text; v_zeit timestamptz := now(); v_n int;
 begin
   -- WD-6: richtige Testaufgabe (1. Versuch, ohne Tipp) aus einer Testart der Liste wdh_test_arten bringt eine GELANDETE Etappe IMMER eine Wiederholungsstufe
   --       nach vorn (Entscheidung des Nutzers), neuer Abstand ab heute. Fällig: das ist eine bestandene Wiederholung (Sterne, nach der fünften abgelegt –
@@ -184,9 +188,11 @@ begin
   -- je Etappe und Testsitzung höchstens EINE Buchung – dauerhaft (Gegenprüfung 1351): Vermerk in schule.wdh_test_sprung, unabhängig davon, ob die Antwort
   -- später geändert wird. Es zählt die ERSTE Antwort einer Testkarte: der Trigger läuft nur beim Anlegen der Zeile (after insert), nicht wenn
   -- test_antwort_intern eine vorhandene Zeile mit einer geänderten Antwort überschreibt.
-  insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, versuch_id) values (new.testsitzung_id, a.einheit_id, a.variante_gruppe, new.id)
-  on conflict do nothing;
-  if not found then return new; end if;
+  -- Gegenprüfung 1353: Der Vermerk entsteht NUR, wenn wirklich gebucht wird – zusammen mit der Buchung: erst die Karte der Etappe sperren (gleichzeitige
+  -- Antworten derselben Etappe warten), dann den Vermerk prüfen, buchen und nur bei einer gebuchten Zeile den Vermerk anlegen.
+  perform 1 from schule.karte_stand k where k.lernender_id = new.lernender_id and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe for update;
+  if exists (select 1 from schule.wdh_test_sprung j where j.testsitzung_id = new.testsitzung_id and j.einheit_id = a.einheit_id and j.lernziel = a.variante_gruppe) then
+    return new; end if;
   -- Buchung wie misch_buchen (WD-3) bei „richtig, selbst“, ohne Mischkarten-Beleg; zusätzlich für nicht fällige Etappen (dann ohne Sterne: der Trigger
   -- karte_wdh_ereignis wertet nur fällige als Wiederholung)
   perform set_config('schule.wdh_weg', 'test', true);   -- für den Erlass-Vermerk (Weg der ersten Wiederholung)
@@ -197,7 +203,11 @@ begin
    where k.lernender_id = new.lernender_id and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe and k.sitzt
      and (k.wdh_ab is not null or k.faellig_am is not null)                                        -- abgelegt (ohne Takt): nichts
      and (schule.karte_faellig(k) or (k.wdh_stufe < 4 and k.wdh_sprung < schule.wd_regel('wdh_spruenge_max', 2)));   -- nicht fällig: nur unter der Obergrenze
+  get diagnostics v_n = row_count;
   perform set_config('schule.wdh_weg', '', true);
+  if v_n > 0 then   -- gebucht: jetzt den Vermerk (in derselben Transaktion wie die Buchung)
+    insert into schule.wdh_test_sprung (testsitzung_id, einheit_id, lernziel, versuch_id) values (new.testsitzung_id, a.einheit_id, a.variante_gruppe, new.id);
+  end if;
   perform set_config('schule.wdh_karte', '', true);      -- der Merker ist nur für Übungs-Versuche (sterne_aus_versuch)
   perform set_config('schule.wdh_ergebnis', '', true);   -- die Antwort des Tests bleibt wie bisher (keine Wiederholungs-Einblendung)
   return new;

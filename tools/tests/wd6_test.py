@@ -265,7 +265,7 @@ def teil2(probe, einsp):
         # --- Probelauf: rollt alles zurück
         z0 = zustand(pg)
         out = paket(pg, probe, 'WD-6 PROBELAUF bestanden')
-        assert 'angewandt' in out and 'Erlass/Flugtest am Testkind: 13 Fälle wie erwartet' in out, out[-1500:]
+        assert 'angewandt' in out and 'Erlass/Flugtest am Testkind: 14 Fälle wie erwartet' in out, out[-1500:]
         meldung = out[out.index('WD-6 PROBELAUF'):]
         assert len(meldung) < 600, len(meldung)
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
@@ -425,6 +425,16 @@ def teil2(probe, einsp):
         test_antwort(pg, 1, ts, 205, True)                                 # andere Karte, Erstantwort richtig: Sprung (einmal)
         test_antwort(pg, 1, ts, 205, False); test_antwort(pg, 1, ts, 205, True)
         assert k(pg, 1, 11, 'X')['stufe'] == x0['stufe'] + 1
+        # Gegenprüfung 1353: erste Karte richtig, aber die Etappe sitzt gerade nicht -> kein Vermerk; wieder gelandet und fällig -> andere Karte bucht
+        pg.sql(karte(1, 11, 'X', 2) + "update schule.karte_stand set sitzt = false where lernender_id = 1 and einheit_id = 11 and lernziel = 'X';")
+        ts = text(pg, "insert into schule.testsitzung (lernender_id, einheit_id, art) values (1, 11, 'blocktest') returning id;").split('\n')[0]
+        test_antwort(pg, 1, ts, 203, True)
+        assert text(pg, f"select count(*) from schule.wdh_test_sprung where testsitzung_id = {ts};") == '0'
+        pg.sql(karte(1, 11, 'X', 2))
+        test_antwort(pg, 1, ts, 205, True)
+        assert k(pg, 1, 11, 'X')['stufe'] == 2 and text(pg, f"select count(*) from schule.wdh_test_sprung where testsitzung_id = {ts};") == '1'
+        test_antwort(pg, 1, ts, 203, False); test_antwort(pg, 1, ts, 203, True)
+        assert k(pg, 1, 11, 'X')['stufe'] == 2
         fa.append('Antwortänderung im Test: richtig→falsch→zweite Karte richtig = ein Sprung; falsch→richtig zählt nicht (Erstantwort); Vermerk je Sitzung und Etappe')
 
         # --- 5. Erlass (+ Zusammenspiel mit dem Flugtest-Sprung, Obergrenze wdh_spruenge_max)
@@ -506,6 +516,8 @@ def teil2(probe, einsp):
         negativ("update schule.regel set wert = '[\"blocktest\", \"sicherung\"]' where schluessel = 'wdh_test_arten';", 'ungültigen Wert', 'Testart unbekannt')
         negativ("alter trigger versuch_test_wdh on schule.versuch rename to versuch_test_wdh_x;", 'Zwischenzustand', 'Mischstand Funktionen/Trigger')
         negativ("alter table schule.karte_stand rename column wdh_sprung to wdh_sprung_x;", 'nur teilweise', 'Spalten teilweise')
+        negativ("alter table schule.wdh_test_sprung drop constraint wdh_test_sprung_pkey; alter table schule.wdh_test_sprung add primary key (testsitzung_id, lernziel, einheit_id);",
+                'anders gebaut', 'Tabelle mit anderem Primärschlüssel (Gegenprüfung 1353)')
         negativ("create or replace function schule.misch_takt(p_l bigint) returns jsonb language sql stable set search_path to '' as $f$ select '{}'::jsonb $f$;",
                 'nicht im neuen Stand', 'misch_takt fremd')
         negativ(f"execute $x$create or replace function schule.mischkarten_waehlen(p_lernender bigint, p_einheit bigint, p_anzahl integer default 8) returns jsonb language sql volatile set search_path to '' as $f$ select '[]'::jsonb $f$$x$;",

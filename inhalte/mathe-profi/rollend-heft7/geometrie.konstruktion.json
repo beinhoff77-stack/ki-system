@@ -1,0 +1,1458 @@
+{
+ "stand": "2026-12-02",
+ "runde": "rollend-heft7",
+ "kuerzel": "HK7",
+ "flug": "hk7-geometrie.konstruktion",
+ "titel": "geometrie.konstruktion",
+ "fuer": "Klasse 7",
+ "klasse": 7,
+ "themen": [
+  "geometrie.konstruktion"
+ ],
+ "themen_datei_im_bestand": "geometrie.konstruktion",
+ "hinweis": "Aufgaben auf Vorrat in neuer Form (Feld form: lueckenweg, fehler_detektiv, verfahren_waehlen, zwei_wege, umkehren, bruecke, anwenden), Auftrag Vorrat neue Formen. Nicht eingespielt. Je Eintrag: thema (Einheit), lernkarte, typ (Name wie in tools/rollend_sql.py), form, zaehlt (ja/nein), Regel-Kennung, Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md.",
+ "aufgaben": [
+  {
+   "kennung": "HK7-V015",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "gleichschenklig",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.winkel",
+   "regel_name": "Winkel an Geraden",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 136,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "am Geodreieck die äußere statt der inneren Skala abgelesen"
+    },
+    {
+     "antwort": 91,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Winkel an der Spitze C statt den Basiswinkel gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "gleichschenklig",
+    "t": "gleichschenklig",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 10 cm und den Schenkeln [AC] = [BC] = 7 cm. Miss den Basiswinkel bei A auf ganze Grad genau.",
+     "heft": true
+    },
+    "o": {
+     "wert": 44,
+     "einheit": "°",
+     "toleranz": 3
+    },
+    "c": "round(44.415308597192976, 0)",
+    "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
+    "w": "Zeichne [AB] = 10 cm. Schlage um A und um B je einen Kreisbogen mit Radius 7 cm; der Schnittpunkt ist C. Lege das Geodreieck mit dem Nullpunkt auf A und der Grundlinie auf [AB] und lies den Winkel zu [AC] ab. Typische Zeichenfehler: Zirkelspanne verrutscht (dann ist das Dreieck nicht gleichschenklig); am Geodreieck die falsche Skala abgelesen (stumpfer statt spitzer Wert); den Winkel an der Spitze C statt bei A gemessen. Gerechnet: 44,4°; als richtig zählt jeder Messwert von 41° bis 47°."
+   }
+  },
+  {
+   "kennung": "HK7-V016",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "gleichschenklig",
+   "stufe": 1,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.winkel",
+   "regel_name": "Winkel an Geraden",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Um A einen Kreisbogen mit Radius 6 cm schlagen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Basis und Schenkel verwechselt"
+    },
+    {
+     "index": 2,
+     "antwort": "Im Mittelpunkt von [AB] senkrecht 4 cm nach oben abtragen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Schenkellänge als Höhe verwendet"
+    },
+    {
+     "index": 3,
+     "antwort": "In A einen Winkel von 60° antragen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Winkel geraten, er ist nicht gegeben"
+    }
+   ],
+   "aufgabe": {
+    "l": "gleichschenklig",
+    "t": "gleichschenklig",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Du konstruierst ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 6 cm und den Schenkeln [AC] = [BC] = 4 cm. Die Strecke [AB] ist schon gezeichnet. Welcher Schritt kommt als Nächstes?"
+    },
+    "a": [
+     "Um A einen Kreisbogen mit Radius 6 cm schlagen",
+     "Um A und um B je einen Kreisbogen mit Radius 4 cm schlagen",
+     "Im Mittelpunkt von [AB] senkrecht 4 cm nach oben abtragen",
+     "In A einen Winkel von 60° antragen"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Welche Punkte sind 4 cm von A und 4 cm von B entfernt?",
+    "w": "C ist 4 cm von A und 4 cm von B entfernt. Alle Punkte mit 4 cm Abstand von A liegen auf dem Kreis um A mit Radius 4 cm, ebenso für B. Der Schnittpunkt der beiden Bögen ist C. Die Höhe ist nicht 4 cm (sie ist kürzer als der Schenkel), und ein Winkel ist nicht gegeben."
+   }
+  },
+  {
+   "kennung": "HK7-V017",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "gleichschenklig",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.winkel",
+   "regel_name": "Winkel an Geraden",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 5.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "50° statt 40° angetragen (falsche Skala)"
+    },
+    {
+     "antwort": 2.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Höhe von C auf [AB] statt des Schenkels gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "gleichschenklig",
+    "t": "gleichschenklig",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 7 cm und den Basiswinkeln 40°. Miss die Länge eines Schenkels auf Millimeter genau und gib sie in cm an.",
+     "heft": true
+    },
+    "o": {
+     "wert": 4.6,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(4.568925512662975, 1)",
+    "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
+    "w": "Zeichne [AB] = 7 cm. Trage in A und in B je 40° an [AB] an, beide Winkel auf derselben Seite. Die freien Schenkel schneiden sich in C. Miss [AC]. Typische Zeichenfehler: 50° statt 40° angetragen (falsche Skala des Geodreiecks); einen Winkel unten statt oben angetragen (die Schenkel treffen sich nicht); die Höhe statt des Schenkels gemessen. Gerechnet: 4,57 cm; als richtig zählt jeder Messwert von 4,3 cm bis 4,9 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V018",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "gleichschenklig",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.winkel",
+   "regel_name": "Winkel an Geraden",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "P, Q, R, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "einen Winkel an eine Strecke antragen, die es noch nicht gibt"
+    },
+    {
+     "index": 1,
+     "antwort": "Q, P, S, R",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "C festlegen, bevor der zweite Schenkel gezeichnet ist"
+    },
+    {
+     "index": 2,
+     "antwort": "Q, S, P, R",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "C vor beiden Winkeln festlegen"
+    }
+   ],
+   "aufgabe": {
+    "l": "gleichschenklig",
+    "t": "gleichschenklig",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein gleichschenkliges Dreieck soll die Basis [AB] = 7 cm und die Basiswinkel 40° haben. Die Schritte stehen durcheinander: (P) In A einen Winkel von 40° an [AB] antragen. (Q) Die Strecke [AB] = 7 cm zeichnen. (R) In B einen Winkel von 40° an [BA] antragen, auf derselben Seite. (S) Der Schnittpunkt der freien Schenkel ist C. Welche Reihenfolge ist richtig?"
+    },
+    "a": [
+     "P, Q, R, S",
+     "Q, P, S, R",
+     "Q, S, P, R",
+     "Q, P, R, S"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Was brauchst du, bevor du einen Winkel an [AB] antragen kannst?",
+    "w": "Zuerst die Basis (Q), dann die beiden Winkel an ihren Enden (P und R), zuletzt der Schnittpunkt (S). Ein Winkel braucht die Strecke, an die er angetragen wird; C entsteht erst, wenn beide freien Schenkel da sind."
+   }
+  },
+  {
+   "kennung": "HK7-V019",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "gleichschenklig",
+   "stufe": 3,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.winkel",
+   "regel_name": "Winkel an Geraden",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 6.3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "70° statt 110° angetragen (falsche Skala des Geodreiecks)"
+    },
+    {
+     "antwort": 3.2,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Höhe des Giebels statt der Breite gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "gleichschenklig",
+    "t": "gleichschenklig",
+    "p": "uebung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Ein Hausgiebel ist ein gleichschenkliges Dreieck: Die beiden Dachkanten sind je 5,5 m lang und schließen am First einen Winkel von 110° ein. Zeichne den Giebel so, dass 1 cm in der Zeichnung 1 m in Wirklichkeit ist. Wie breit ist der Giebel unten? Miss und gib die Breite in m an.",
+     "heft": true
+    },
+    "o": {
+     "wert": 9.0,
+     "einheit": "m",
+     "toleranz": 0.4
+    },
+    "c": "round(9.01067248717891, 1)",
+    "h": "Beginne an der Spitze: Dort kennst du den Winkel und beide Seiten.",
+    "w": "Zeichne den Winkel von 110° mit Scheitel C (First). Trage auf beiden Schenkeln 5,5 cm ab: Das sind A und B. Miss [AB] in cm; 1 cm ist 1 m. Typische Zeichenfehler: 70° statt 110° angetragen (falsche Skala); die Höhe des Giebels statt der Breite gemessen. Gerechnet: 9,01 m; als richtig zählt jeder Messwert von 8,6 m bis 9,4 m."
+   }
+  },
+  {
+   "kennung": "HK7-V020",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "gleichschenklig",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.winkel",
+   "regel_name": "Winkel an Geraden",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 3,
+     "antwort": "In Zeile 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "gleichschenklig",
+    "t": "gleichschenklig",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind konstruiert ein gleichschenkliges Dreieck mit der Basis [AB] = 8 cm und dem Winkel 50° an der Spitze C. Zeile 1: Basiswinkel berechnen: (180° − 50°) : 2 = 65°. Zeile 2: Die Strecke [AB] = 8 cm zeichnen. Zeile 3: In A und in B je einen Winkel von 50° an [AB] antragen. Zeile 4: Der Schnittpunkt der freien Schenkel ist C. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Welcher Winkel liegt an der Basis, welcher an der Spitze?",
+    "w": "An die Basis gehören die Basiswinkel von 65°, die Zeile 1 richtig berechnet hat. In Zeile 3 werden 50° angetragen – das ist der Winkel an der Spitze. Dann hätte C einen Winkel von 80°. Zeile 4 ist als Schritt richtig, liefert aber wegen Zeile 3 ein falsches Dreieck."
+   }
+  },
+  {
+   "kennung": "HK7-V021",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "gleichschenklig",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.winkel",
+   "regel_name": "Winkel an Geraden",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    },
+    {
+     "index": 3,
+     "antwort": "In Zeile 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "gleichschenklig",
+    "t": "gleichschenklig",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind konstruiert ein gleichschenkliges Dreieck ABC mit der Basis [AB] = 6 cm und den Schenkeln [AC] = [BC] = 7 cm. Zeile 1: Die Strecke [AB] = 6 cm zeichnen. Zeile 2: Um A einen Kreisbogen mit Radius 6 cm schlagen. Zeile 3: Um B einen Kreisbogen mit Radius 7 cm schlagen. Zeile 4: Der Schnittpunkt der beiden Bögen ist C. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Wie weit soll C von A entfernt sein?",
+    "w": "C soll 7 cm von A entfernt sein, also gehört um A ein Bogen mit 7 cm. In Zeile 2 ist der Radius 6 cm – die Länge der Basis. Die Zeilen 3 und 4 sind richtige Schritte, das Dreieck wird wegen Zeile 2 aber nicht gleichschenklig."
+   }
+  },
+  {
+   "kennung": "HK7-V022",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "kongruenzsatz",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 108,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "am Geodreieck die äußere statt der inneren Skala abgelesen"
+    },
+    {
+     "antwort": 59,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Winkel bei A statt bei C gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "kongruenzsatz",
+    "t": "kongruenzsatz",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 9 cm, b = 8 cm und c = 10 cm. Miss den Winkel γ bei C auf ganze Grad genau.",
+     "heft": true
+    },
+    "o": {
+     "wert": 72,
+     "einheit": "°",
+     "toleranz": 3
+    },
+    "c": "round(71.790043135717, 0)",
+    "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
+    "w": "Zeichne [AB] = c = 10 cm. Schlage um A einen Bogen mit b = 8 cm und um B einen Bogen mit a = 9 cm; der Schnittpunkt ist C. Miss den Winkel zwischen [CA] und [CB]. Typische Zeichenfehler: Radien vertauscht (um A mit a statt b); falsche Skala am Geodreieck; den Winkel bei A statt bei C gemessen. Gerechnet: 71,8°; als richtig zählt jeder Messwert von 69° bis 75°."
+   }
+  },
+  {
+   "kennung": "HK7-V023",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "kongruenzsatz",
+   "stufe": 1,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Um A einen Bogen mit Radius 7 cm schlagen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die schon gezeichnete Seite noch einmal verwendet"
+    },
+    {
+     "index": 2,
+     "antwort": "In A einen Winkel antragen und messen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "es ist kein Winkel gegeben"
+    },
+    {
+     "index": 3,
+     "antwort": "Die Mittelsenkrechte von [AB] konstruieren",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das gilt nur für gleich lange Seiten"
+    }
+   ],
+   "aufgabe": {
+    "l": "kongruenzsatz",
+    "t": "kongruenzsatz",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Du konstruierst das Dreieck ABC mit a = 5 cm, b = 6 cm und c = 7 cm. Die Strecke [AB] = 7 cm ist schon gezeichnet. Welcher Schritt kommt als Nächstes?"
+    },
+    "a": [
+     "Um A einen Bogen mit Radius 6 cm und um B einen Bogen mit Radius 5 cm schlagen",
+     "Um A einen Bogen mit Radius 7 cm schlagen",
+     "In A einen Winkel antragen und messen",
+     "Die Mittelsenkrechte von [AB] konstruieren"
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Welche Seite geht von A aus, welche von B aus?",
+    "w": "b = [AC] beginnt in A, a = [BC] beginnt in B. Also: Bogen um A mit 6 cm, Bogen um B mit 5 cm; der Schnittpunkt ist C (SSS)."
+   }
+  },
+  {
+   "kennung": "HK7-V024",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "kongruenzsatz",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 13.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "145° statt 35° angetragen (falsche Skala)"
+    },
+    {
+     "antwort": 6.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "53° statt 35° angetragen (Ziffern vertauscht)"
+    }
+   ],
+   "aufgabe": {
+    "l": "kongruenzsatz",
+    "t": "kongruenzsatz",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit b = 6 cm, c = 8 cm und α = 35°. Miss die Seite a auf Millimeter genau und gib sie in cm an.",
+     "heft": true
+    },
+    "o": {
+     "wert": 4.6,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(4.621839866141707, 1)",
+    "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
+    "w": "Zeichne [AB] = c = 8 cm. Trage in A den Winkel α = 35° an. Trage auf dem freien Schenkel b = 6 cm ab: Das ist C. Miss [BC] = a. Typische Zeichenfehler: 145° statt 35° (falsche Skala); 53° statt 35° (Ziffern vertauscht); b vom falschen Punkt aus abgetragen. Gerechnet: 4,62 cm; als richtig zählt jeder Messwert von 4,3 cm bis 4,9 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V025",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "kongruenzsatz",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "P, R, Q, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "4 cm abtragen, bevor der Schenkel gezeichnet ist"
+    },
+    {
+     "index": 1,
+     "antwort": "Q, P, R, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "einen Winkel an eine Strecke antragen, die es noch nicht gibt"
+    },
+    {
+     "index": 3,
+     "antwort": "P, Q, S, R",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "C verbinden, bevor C festliegt"
+    }
+   ],
+   "aufgabe": {
+    "l": "kongruenzsatz",
+    "t": "kongruenzsatz",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Dreieck soll c = 6 cm, α = 50° und b = 4 cm haben (SWS). Die Schritte stehen durcheinander: (P) Die Strecke [AB] = 6 cm zeichnen. (Q) In A den Winkel 50° an [AB] antragen. (R) Auf dem freien Schenkel 4 cm abtragen: Das ist C. (S) C mit B verbinden. Welche Reihenfolge ist richtig?"
+    },
+    "a": [
+     "P, R, Q, S",
+     "Q, P, R, S",
+     "P, Q, R, S",
+     "P, Q, S, R"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Jeder Schritt braucht etwas, das vorher gezeichnet wurde. Was braucht welcher Schritt?",
+    "w": "Die Strecke [AB] (P) braucht man für den Winkel in A (Q). Auf dessen freiem Schenkel liegt C (R). Erst dann kann man C mit B verbinden (S)."
+   }
+  },
+  {
+   "kennung": "HK7-V026",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "kongruenzsatz",
+   "stufe": 3,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 60,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Winkel an A und B vertauscht"
+    }
+   ],
+   "aufgabe": {
+    "l": "kongruenzsatz",
+    "t": "kongruenzsatz",
+    "p": "uebung",
+    "s": 3,
+    "g": "pruefung",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zwei Messpunkte A und B liegen 75 m auseinander. Von A aus sieht man einen Turm C unter 48° gegen die Linie AB, von B aus unter 64°. Zeichne im Maßstab 1 : 1 000 (1 cm ≙ 10 m) und miss die Entfernung von A zum Turm. Gib sie in ganzen Metern an.",
+     "heft": true
+    },
+    "o": {
+     "wert": 73,
+     "einheit": "m",
+     "toleranz": 4
+    },
+    "c": "round(72.7035454084062, 0)",
+    "h": "Welche Strecke kennst du, und welche Winkel liegen an ihren Enden? Rechne die 75 m zuerst in cm der Zeichnung um.",
+    "w": "75 m sind 7,5 cm. Zeichne [AB] = 7,5 cm, trage in A 48° und in B 64° an (auf derselben Seite). Der Schnittpunkt ist C. Miss [AC] in cm und rechne mit 10 m je cm um. Typische Zeichenfehler: die Winkel vertauscht (48° bei B, 64° bei A); 116° statt 64° (falsche Skala) – dann treffen sich die Schenkel erst weit außerhalb. Gerechnet: 72,7 m; als richtig zählt jeder Messwert von 69 m bis 77 m."
+   }
+  },
+  {
+   "kennung": "HK7-V027",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "kongruenzsatz",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 3,
+     "antwort": "In Zeile 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "kongruenzsatz",
+    "t": "kongruenzsatz",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind konstruiert ein Dreieck mit c = 6 cm, α = 40° und β = 70° (WSW). Zeile 1: Die Strecke [AB] = 6 cm zeichnen. Zeile 2: In A den Winkel 40° an [AB] antragen, nach oben. Zeile 3: In B den Winkel 70° an [BA] antragen, nach unten. Zeile 4: Der Schnittpunkt der beiden freien Schenkel ist C. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Auf welcher Seite von [AB] muss C liegen?",
+    "w": "Beide Winkel müssen auf derselben Seite von [AB] angetragen werden, sonst treffen sich die freien Schenkel nicht im gesuchten Punkt C. Der Fehler steckt in Zeile 3 (nach unten statt nach oben)."
+   }
+  },
+  {
+   "kennung": "HK7-V028",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "kongruenzsatz",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "kongruenzsatz",
+    "t": "kongruenzsatz",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Gegeben sind a = 4 cm, c = 6 cm und α = 35°; der Winkel α liegt der Seite a gegenüber. Ein Kind überlegt vor dem Konstruieren: Zeile 1: Gegeben sind zwei Seiten und ein Winkel, der einer der beiden Seiten gegenüberliegt: Das ist der Fall SsW. Zeile 2: Der Winkel liegt der größeren der beiden Seiten gegenüber. Zeile 3: Also ist das Dreieck nach SsW eindeutig festgelegt. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Welche der beiden Seiten ist die größere, und welcher liegt α gegenüber?",
+    "w": "α liegt a = 4 cm gegenüber, und 4 cm ist die kleinere Seite (c = 6 cm). Zeile 2 ist falsch. SsW gilt nur, wenn der Winkel der größeren Seite gegenüberliegt; hier gibt es zwei verschiedene Dreiecke. Zeile 3 folgt aus der falschen Zeile 2."
+   }
+  },
+  {
+   "kennung": "HK7-V029",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "konstruierbar",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 6.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Kreisbogen um A statt um B geschlagen"
+    },
+    {
+     "antwort": 2.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "120° statt 60° angetragen (falsche Skala)"
+    }
+   ],
+   "aufgabe": {
+    "l": "konstruierbar",
+    "t": "konstruierbar",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 5 cm, α = 60° und a = 6,6 cm. Miss die Seite b auf Millimeter genau und gib sie in cm an.",
+     "heft": true
+    },
+    "o": {
+     "wert": 7.5,
+     "einheit": "cm",
+     "toleranz": 0.4
+    },
+    "c": "round(7.480963762164908, 1)",
+    "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
+    "w": "Zeichne [AB] = 5 cm und trage in A den Winkel 60° an. Schlage um B einen Kreisbogen mit a = 6,6 cm; er schneidet den freien Schenkel in C. Miss [AC] = b. Weil a = 6,6 cm länger als c = 5 cm ist, gibt es nur einen Schnittpunkt (SsW). Typische Zeichenfehler: den Bogen um A statt um B geschlagen; 120° statt 60° angetragen (falsche Skala). Gerechnet: 7,48 cm; als richtig zählt jeder Messwert von 7,1 cm bis 7,9 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V030",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "konstruierbar",
+   "stufe": 1,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Winkelsumme wird größer als 180°.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "es ist gar kein Winkel gegeben"
+    },
+    {
+     "index": 1,
+     "antwort": "Der Kreisbogen um A mit 4 cm geht durch B.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "der Bogen endet 4 cm vor B"
+    },
+    {
+     "index": 3,
+     "antwort": "Die Mittelsenkrechte von [AB] trifft keinen der Bögen.",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Mittelsenkrechte hilft hier nicht"
+    }
+   ],
+   "aufgabe": {
+    "l": "konstruierbar",
+    "t": "konstruierbar",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Gibt es ein Dreieck mit a = 3 cm, b = 4 cm und c = 8 cm? Du zeichnest [AB] = 8 cm. Woran erkennst du bei der Konstruktion, dass es keins gibt?"
+    },
+    "a": [
+     "Die Winkelsumme wird größer als 180°.",
+     "Der Kreisbogen um A mit 4 cm geht durch B.",
+     "Die Kreisbögen um A mit 4 cm und um B mit 3 cm schneiden sich nicht.",
+     "Die Mittelsenkrechte von [AB] trifft keinen der Bögen."
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Was passiert mit zwei Kreisbögen, deren Radien zusammen kürzer sind als [AB]?",
+    "w": "4 cm + 3 cm = 7 cm < 8 cm: Die beiden Bögen reichen nicht bis zueinander und schneiden sich nicht. Ohne Schnittpunkt gibt es keine Ecke C."
+   }
+  },
+  {
+   "kennung": "HK7-V031",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "konstruierbar",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 1.2,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "nur den näheren Schnittpunkt genommen (kürzere Seite b)"
+    },
+    {
+     "antwort": 5.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Kreisbogen um A statt um B geschlagen"
+    }
+   ],
+   "aufgabe": {
+    "l": "konstruierbar",
+    "t": "konstruierbar",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein Dreieck ABC mit c = 6 cm, α = 30° und a = 5 cm. Es gibt zwei verschiedene Dreiecke. Konstruiere beide, miss jeweils die Seite b und gib die längere der beiden an (in cm, auf Millimeter genau).",
+     "heft": true
+    },
+    "o": {
+     "wert": 9.2,
+     "einheit": "cm",
+     "toleranz": 0.4
+    },
+    "c": "round(9.196152422706632, 1)",
+    "h": "Zeichne zuerst eine Planfigur und markiere darin die gegebenen Stücke.",
+    "w": "Zeichne [AB] = 6 cm und trage in A den Winkel 30° an. Der Kreisbogen um B mit 5 cm schneidet den freien Schenkel zweimal: in C₁ und C₂. Miss [AC₁] und [AC₂] und nimm die längere Strecke. Typische Zeichenfehler: nur einen Schnittpunkt gesehen (dann hat man oft die kürzere Seite); den Bogen um A statt um B geschlagen. Gerechnet: 9,20 cm; als richtig zählt jeder Messwert von 8,8 cm bis 9,6 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V032",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "konstruierbar",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Q, P, R, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "einen Winkel an eine Strecke antragen, die es noch nicht gibt"
+    },
+    {
+     "index": 2,
+     "antwort": "P, Q, S, R",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Schnittpunkte benennen, bevor der Bogen gezeichnet ist"
+    },
+    {
+     "index": 3,
+     "antwort": "R, P, Q, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "einen Bogen um B schlagen, bevor B gezeichnet ist"
+    }
+   ],
+   "aufgabe": {
+    "l": "konstruierbar",
+    "t": "konstruierbar",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Dreieck soll c = 7 cm, α = 40° und a = 5 cm haben (der Winkel α liegt a gegenüber). Die Schritte stehen durcheinander: (P) Die Strecke [AB] = 7 cm zeichnen. (Q) In A den Winkel 40° an [AB] antragen. (R) Um B einen Kreisbogen mit Radius 5 cm schlagen. (S) Die Schnittpunkte des Bogens mit dem freien Schenkel sind C₁ und C₂. Welche Reihenfolge ist richtig?"
+    },
+    "a": [
+     "P, Q, R, S",
+     "Q, P, R, S",
+     "P, Q, S, R",
+     "R, P, Q, S"
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Jeder Schritt braucht etwas, das vorher gezeichnet wurde.",
+    "w": "Zuerst [AB] (P), dann der Winkel in A (Q) und der Bogen um B (R), zuletzt die Schnittpunkte (S). Weil a kürzer ist als c, schneidet der Bogen den Schenkel zweimal."
+   }
+  },
+  {
+   "kennung": "HK7-V033",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "konstruierbar",
+   "stufe": 3,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 4.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Strecke von A bis zum Lotfußpunkt statt des Lots gemessen"
+    },
+    {
+     "antwort": 6.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Abstand von B zu A statt zum Schenkel gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "konstruierbar",
+    "t": "konstruierbar",
+    "p": "uebung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne [AB] = 6 cm und trage in A einen Winkel von 40° an. Miss den Abstand von B zum freien Schenkel (das Lot von B auf den Schenkel), auf Millimeter genau in cm. Ist eine Seite a kürzer als dieser Abstand, gibt es kein Dreieck mit c = 6 cm, α = 40° und dieser Seite a.",
+     "heft": true
+    },
+    "o": {
+     "wert": 3.9,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(3.8567256581192355, 1)",
+    "h": "Der Abstand eines Punkts von einer Geraden wird senkrecht gemessen.",
+    "w": "Lege das Geodreieck mit der Mittellinie auf den freien Schenkel und schiebe es, bis die Kante durch B geht. Zeichne das Lot und miss es. Ist a kürzer, erreicht der Kreisbogen um B den Schenkel nicht. Typische Zeichenfehler: schräg statt senkrecht gemessen; die Strecke von A bis zum Lotfußpunkt gemessen. Gerechnet: 3,86 cm; als richtig zählt jeder Messwert von 3,6 cm bis 4,2 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V034",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "konstruierbar",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": null,
+   "regel_name": null,
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 3,
+     "antwort": "In Zeile 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "konstruierbar",
+    "t": "konstruierbar",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind prüft durch Konstruieren, ob es ein Dreieck mit a = 4 cm, b = 5 cm und c = 10 cm gibt. Zeile 1: Die Strecke [AB] = 10 cm zeichnen. Zeile 2: Um A einen Kreisbogen mit 5 cm und um B einen Kreisbogen mit 4 cm schlagen. Zeile 3: Die Bögen schneiden sich in zwei Punkten. Zeile 4: Also gibt es ein Dreieck oberhalb und eines unterhalb von [AB]. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Reichen 5 cm und 4 cm zusammen über 10 cm?",
+    "w": "5 cm + 4 cm = 9 cm, weniger als 10 cm. Die Bögen schneiden sich nicht – Zeile 3 ist falsch. Es gibt kein Dreieck; Zeile 4 folgt nur aus dem Fehler."
+   }
+  },
+  {
+   "kennung": "HK7-V035",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "konstruierbar",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    }
+   ],
+   "aufgabe": {
+    "l": "konstruierbar",
+    "t": "konstruierbar",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind will ein Dreieck mit c = 5 cm, α = 110° und β = 80° konstruieren. Zeile 1: Die Strecke [AB] = 5 cm zeichnen. Zeile 2: In A den Winkel 110° und in B den Winkel 80° antragen, beide auf derselben Seite von [AB]. Zeile 3: Die Winkel zusammen rechnen: 110° + 80° = 190°. Zeile 4: Die freien Schenkel sind nur noch nicht lang genug; verlängert schneiden sie sich, also gibt es das Dreieck. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Wie groß sind die beiden Winkel zusammen?",
+    "w": "Zwei Winkel eines Dreiecks müssen zusammen weniger als 180° haben. Bei 190° laufen die freien Schenkel auseinander und schneiden sich auch verlängert nie. Zeile 1 und 2 sind Zeichenschritte, Zeile 3 ist richtig gerechnet; falsch ist der Schluss in Zeile 4."
+   }
+  },
+  {
+   "kennung": "HK7-V036",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "planfigur",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 7.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Winkel an der Höhe statt an [AB] angetragen"
+    },
+    {
+     "antwort": 4.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Höhe statt der Seite b gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "planfigur",
+    "t": "planfigur",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 6 cm, der Höhe h_c = 4 cm und α = 55°. Miss die Seite b auf Millimeter genau und gib sie in cm an.",
+     "heft": true
+    },
+    "o": {
+     "wert": 4.9,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(4.883098355045824, 1)",
+    "h": "Zeichne zuerst eine Planfigur. Wo liegen alle Punkte, die 4 cm von [AB] entfernt sind?",
+    "w": "Zeichne [AB] = 6 cm und die Parallele zu [AB] im Abstand 4 cm. Trage in A den Winkel 55° an; der freie Schenkel schneidet die Parallele in C. Miss [AC] = b. Typische Zeichenfehler: die Parallele nicht senkrecht gemessen (Abstand schräg abgetragen); den Winkel an der Höhe statt an [AB] angetragen; die Höhe statt b gemessen. Gerechnet: 4,88 cm; als richtig zählt jeder Messwert von 4,6 cm bis 5,2 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V037",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "planfigur",
+   "stufe": 1,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Die Parallele zu [AB] im Abstand 3 cm zeichnen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "dafür muss [AB] schon da sein"
+    },
+    {
+     "index": 1,
+     "antwort": "Um C einen Kreis mit Radius 3 cm zeichnen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "C ist noch gar nicht bekannt"
+    },
+    {
+     "index": 2,
+     "antwort": "In C den Winkel 50° antragen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "α liegt bei A, nicht bei C"
+    }
+   ],
+   "aufgabe": {
+    "l": "planfigur",
+    "t": "planfigur",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Dreieck soll aus c = 6 cm, h_c = 3 cm und α = 50° konstruiert werden. Die Planfigur ist fertig. Mit welchem Schritt beginnt die Konstruktion?"
+    },
+    "a": [
+     "Die Parallele zu [AB] im Abstand 3 cm zeichnen",
+     "Um C einen Kreis mit Radius 3 cm zeichnen",
+     "In C den Winkel 50° antragen",
+     "Die Strecke [AB] = 6 cm zeichnen"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Welches Stück kannst du sofort zeichnen, ohne etwas anderes zu brauchen?",
+    "w": "Nur [AB] kann man ohne Vorarbeit zeichnen. Die Parallele und der Winkel in A brauchen die Strecke [AB]; C entsteht erst zum Schluss."
+   }
+  },
+  {
+   "kennung": "HK7-V038",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "planfigur",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 11.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den anderen Schnittpunkt genommen (Winkel bei A stumpf)"
+    },
+    {
+     "antwort": 5.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Kreis um B statt um A geschlagen, dann ist a die gegebene Länge"
+    }
+   ],
+   "aufgabe": {
+    "l": "planfigur",
+    "t": "planfigur",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit c = 7 cm, h_c = 3 cm und b = 5 cm. Wähle C so, dass der Winkel bei A spitz ist. Miss die Seite a auf Millimeter genau und gib sie in cm an.",
+     "heft": true
+    },
+    "o": {
+     "wert": 4.2,
+     "einheit": "cm",
+     "toleranz": 0.4
+    },
+    "c": "round(4.242640687119285, 1)",
+    "h": "Planfigur zuerst: C liegt auf der Parallelen zu [AB] und auf einem Kreis um A.",
+    "w": "Zeichne [AB] = 7 cm und die Parallele im Abstand 3 cm. Der Kreis um A mit 5 cm schneidet sie zweimal; nimm den Schnittpunkt über der Strecke [AB] (dort ist der Winkel bei A spitz). Miss [BC] = a. Typische Zeichenfehler: den anderen Schnittpunkt genommen (stumpfer Winkel bei A); den Kreis um B statt um A geschlagen. Gerechnet: 4,24 cm; als richtig zählt jeder Messwert von 3,8 cm bis 4,6 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V039",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "planfigur",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Q, P, R, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "eine Parallele zu einer Strecke zeichnen, die es noch nicht gibt"
+    },
+    {
+     "index": 2,
+     "antwort": "P, S, Q, R",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "C festlegen, bevor Parallele und Schenkel da sind"
+    },
+    {
+     "index": 3,
+     "antwort": "R, P, Q, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "einen Winkel an eine Strecke antragen, die es noch nicht gibt"
+    }
+   ],
+   "aufgabe": {
+    "l": "planfigur",
+    "t": "planfigur",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Dreieck soll c = 6 cm, h_c = 3 cm und α = 50° haben. Die Schritte stehen durcheinander: (P) [AB] = 6 cm zeichnen. (Q) Die Parallele zu [AB] im Abstand 3 cm zeichnen. (R) In A den Winkel 50° an [AB] antragen. (S) Der Schnittpunkt des freien Schenkels mit der Parallelen ist C. Welche Reihenfolge ist richtig?"
+    },
+    "a": [
+     "Q, P, R, S",
+     "P, Q, R, S",
+     "P, S, Q, R",
+     "R, P, Q, S"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Was braucht jeder Schritt, damit man ihn zeichnen kann?",
+    "w": "Erst [AB] (P), dann die Parallele (Q) und der Winkel in A (R), zuletzt der Schnittpunkt C (S)."
+   }
+  },
+  {
+   "kennung": "HK7-V040",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "planfigur",
+   "stufe": 3,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 7.3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die längere statt der kürzeren Seite gemessen"
+    },
+    {
+     "antwort": 4.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Kreis um A mit dem Radius des Thaleskreises statt um die Mitte von [AB] geschlagen"
+    }
+   ],
+   "aufgabe": {
+    "l": "planfigur",
+    "t": "planfigur",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 8 cm und der Höhe h_c = 3 cm. Miss die kürzere der beiden Seiten am rechten Winkel, auf Millimeter genau in cm.",
+     "heft": true
+    },
+    "o": {
+     "wert": 3.3,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(3.291502622129181, 1)",
+    "h": "Planfigur zuerst. Wo liegen alle Punkte C mit rechtem Winkel bei C? Wo alle mit Abstand 3 cm von [AB]?",
+    "w": "Zeichne [AB] = 8 cm, den Thaleskreis über [AB] (Mittelpunkt in der Mitte von [AB], Radius 4 cm) und die Parallele zu [AB] im Abstand 3 cm. Ein Schnittpunkt ist C. Miss beide Seiten am rechten Winkel und nimm die kürzere. Typische Zeichenfehler: Kreis um A statt Thaleskreis; die längere Seite oder die Höhe gemessen. Gerechnet: 3,29 cm; als richtig zählt jeder Messwert von 3,0 cm bis 3,6 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V041",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "planfigur",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    }
+   ],
+   "aufgabe": {
+    "l": "planfigur",
+    "t": "planfigur",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind konstruiert ein Dreieck mit c = 7 cm, h_c = 2 cm und b = 4 cm. Zeile 1: Die Strecke [AB] = 7 cm zeichnen. Zeile 2: Die Parallele zu [AB] im Abstand 2 cm zeichnen. Zeile 3: Um A einen Kreis mit Radius 4 cm schlagen. Zeile 4: Der Kreis berührt die Parallele nur in einem Punkt, also gibt es oberhalb von [AB] genau ein Dreieck. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Ist der Radius größer als der Abstand der Parallelen von A?",
+    "w": "Der Kreis um A hat den Radius 4 cm, die Parallele ist nur 2 cm entfernt. Der Kreis schneidet sie deshalb in zwei Punkten: Es gibt oberhalb von [AB] zwei Dreiecke. Die Zeilen 1 bis 3 sind richtig, falsch ist Zeile 4."
+   }
+  },
+  {
+   "kennung": "HK7-V042",
+   "thema": "geometrie.konstruktion",
+   "lernkarte": "planfigur",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    }
+   ],
+   "aufgabe": {
+    "l": "planfigur",
+    "t": "planfigur",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind konstruiert ein Dreieck mit c = 6 cm, h_c = 4 cm und α = 50°. Zeile 1: Die Strecke [AB] = 6 cm zeichnen. Zeile 2: In A den Winkel 50° an [AB] antragen. Zeile 3: C ist der Punkt auf der Senkrechten durch die Mitte von [AB], der 4 cm über [AB] liegt. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Wo liegen alle Punkte, die 4 cm über [AB] liegen? Und auf welcher Linie muss C außerdem liegen?",
+    "w": "C muss auf dem freien Schenkel von α liegen und 4 cm von [AB] entfernt sein, also auf der Parallelen im Abstand 4 cm. Die Senkrechte durch die Mitte gilt nur für gleichschenklige Dreiecke. Der Fehler steckt in Zeile 3."
+   }
+  }
+ ]
+}

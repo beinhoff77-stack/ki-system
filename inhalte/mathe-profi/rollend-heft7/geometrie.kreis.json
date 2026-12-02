@@ -1,0 +1,1058 @@
+{
+ "stand": "2026-12-02",
+ "runde": "rollend-heft7",
+ "kuerzel": "HK7",
+ "flug": "hk7-geometrie.kreis",
+ "titel": "geometrie.kreis",
+ "fuer": "Klasse 7",
+ "klasse": 7,
+ "themen": [
+  "geometrie.kreis"
+ ],
+ "themen_datei_im_bestand": "geometrie.kreis",
+ "hinweis": "Aufgaben auf Vorrat in neuer Form (Feld form: lueckenweg, fehler_detektiv, verfahren_waehlen, zwei_wege, umkehren, bruecke, anwenden), Auftrag Vorrat neue Formen. Nicht eingespielt. Je Eintrag: thema (Einheit), lernkarte, typ (Name wie in tools/rollend_sql.py), form, zaehlt (ja/nein), Regel-Kennung, Fehlbilder und unter „aufgabe“ die Aufgabe im Format von inhalte/README.md.",
+ "aufgaben": [
+  {
+   "kennung": "HK7-V043",
+   "thema": "geometrie.kreis",
+   "lernkarte": "thales",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 3.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Strecken einfach abgezogen statt konstruiert"
+    },
+    {
+     "antwort": 4.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Radius des Thaleskreises statt [BC] gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "thales",
+    "t": "thales",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne die Strecke [AB] = 8 cm und den Thaleskreis über [AB]. Der Punkt C liegt auf diesem Kreis, und es ist [AC] = 5 cm. Konstruiere C und miss [BC] (auf Millimeter genau, in cm).",
+     "heft": true
+    },
+    "o": {
+     "wert": 6.2,
+     "einheit": "cm",
+     "toleranz": 0.4
+    },
+    "c": "round(6.244997998398398, 1)",
+    "h": "Der Thaleskreis hat seinen Mittelpunkt in der Mitte von [AB].",
+    "w": "Zeichne [AB] = 8 cm, markiere die Mitte M und zeichne den Kreis um M mit Radius 4 cm. Der Bogen um A mit 5 cm schneidet ihn in C. Miss [BC]. Bei C ist ein rechter Winkel. Typische Zeichenfehler: den Thaleskreis um A statt um M gezeichnet; den Radius 8 cm statt 4 cm genommen. Gerechnet: 6,24 cm; als richtig zählt jeder Messwert von 5,8 cm bis 6,6 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V044",
+   "thema": "geometrie.kreis",
+   "lernkarte": "thales",
+   "stufe": 1,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "auf der Mittelsenkrechten von [AB]",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das gilt nur für gleichschenklige Dreiecke"
+    },
+    {
+     "index": 2,
+     "antwort": "auf dem Kreis um A mit Radius 7 cm",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "der Radius des Thaleskreises ist die halbe Strecke, sein Mittelpunkt die Mitte"
+    },
+    {
+     "index": 3,
+     "antwort": "auf einer Parallelen zu [AB]",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "der Abstand ist nicht gegeben"
+    }
+   ],
+   "aufgabe": {
+    "l": "thales",
+    "t": "thales",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein rechtwinkliges Dreieck soll die Seite [AB] = 7 cm haben und den rechten Winkel bei C. Auf welcher Linie liegt C?"
+    },
+    "a": [
+     "auf der Mittelsenkrechten von [AB]",
+     "auf dem Kreis, dessen Durchmesser [AB] ist",
+     "auf dem Kreis um A mit Radius 7 cm",
+     "auf einer Parallelen zu [AB]"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Erinnere dich an den Satz des Thales.",
+    "w": "Nach dem Satz des Thales liegt jeder Punkt C mit rechtem Winkel bei C auf dem Kreis mit Durchmesser [AB] (Mittelpunkt in der Mitte von [AB], Radius 3,5 cm)."
+   }
+  },
+  {
+   "kennung": "HK7-V045",
+   "thema": "geometrie.kreis",
+   "lernkarte": "thales",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 7.4,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "[AC] statt [BC] gemessen (oder 55° statt 35° angetragen)"
+    }
+   ],
+   "aufgabe": {
+    "l": "thales",
+    "t": "thales",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 9 cm und α = 35°. Miss die Seite a (auf Millimeter genau, in cm).",
+     "heft": true
+    },
+    "o": {
+     "wert": 5.2,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(5.162187927159414, 1)",
+    "h": "Wo liegen alle Punkte C, bei denen [AB] unter einem rechten Winkel erscheint?",
+    "w": "Zeichne [AB] = 9 cm und den Thaleskreis über [AB] (Mittelpunkt in der Mitte, Radius 4,5 cm). Trage in A den Winkel 35° an; der freie Schenkel trifft den Thaleskreis in C. Miss [BC] = a. Typische Zeichenfehler: [AC] statt [BC] gemessen; 55° statt 35° angetragen (Winkel verwechselt). Gerechnet: 5,16 cm; als richtig zählt jeder Messwert von 4,9 cm bis 5,5 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V046",
+   "thema": "geometrie.kreis",
+   "lernkarte": "thales",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Q, P, R, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Mitte einer Strecke bestimmen, die es noch nicht gibt"
+    },
+    {
+     "index": 1,
+     "antwort": "P, R, Q, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Kreis um M zeichnen, bevor M bekannt ist"
+    },
+    {
+     "index": 2,
+     "antwort": "R, P, Q, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Kreis zuerst zeichnen"
+    }
+   ],
+   "aufgabe": {
+    "l": "thales",
+    "t": "thales",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein rechtwinkliges Dreieck mit dem rechten Winkel bei C soll c = 8 cm und a = 5 cm haben. Die Schritte stehen durcheinander: (P) [AB] = 8 cm zeichnen. (Q) Die Mitte M von [AB] bestimmen. (R) Den Kreis um M durch A zeichnen. (S) Um B einen Bogen mit 5 cm schlagen; er schneidet den Kreis in C. Welche Reihenfolge ist richtig?"
+    },
+    "a": [
+     "Q, P, R, S",
+     "P, R, Q, S",
+     "R, P, Q, S",
+     "P, Q, R, S"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Welcher Punkt wird in welchem Schritt gebraucht?",
+    "w": "Erst [AB] (P), dann ihre Mitte M (Q), dann der Thaleskreis um M (R). Der Bogen um B schneidet ihn in C (S)."
+   }
+  },
+  {
+   "kennung": "HK7-V047",
+   "thema": "geometrie.kreis",
+   "lernkarte": "thales",
+   "stufe": 3,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 56,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Bogen um A statt um B geschlagen (oder β statt α gemessen)"
+    },
+    {
+     "antwort": 146,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "am Geodreieck die äußere Skala abgelesen"
+    }
+   ],
+   "aufgabe": {
+    "l": "thales",
+    "t": "thales",
+    "p": "uebung",
+    "s": 3,
+    "g": "pruefung",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere ein rechtwinkliges Dreieck ABC mit dem rechten Winkel bei C, der Seite c = 9 cm und a = 5 cm. Miss den Winkel α bei A auf ganze Grad genau.",
+     "heft": true
+    },
+    "o": {
+     "wert": 34,
+     "einheit": "°",
+     "toleranz": 3
+    },
+    "c": "round(33.74898859588859, 0)",
+    "h": "Zwei Linien legen C fest: der Thaleskreis und ein Kreis um B.",
+    "w": "Zeichne [AB] = 9 cm und den Thaleskreis über [AB]. Der Bogen um B mit 5 cm schneidet ihn in C. Miss den Winkel bei A zwischen [AB] und [AC]. Typische Zeichenfehler: den Bogen um A statt um B geschlagen (dann misst man den größeren Winkel); falsche Skala am Geodreieck. Gerechnet: 33,7°; als richtig zählt jeder Messwert von 31° bis 37°."
+   }
+  },
+  {
+   "kennung": "HK7-V048",
+   "thema": "geometrie.kreis",
+   "lernkarte": "thales",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    },
+    {
+     "index": 3,
+     "antwort": "In Zeile 4",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "thales",
+    "t": "thales",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind konstruiert ein rechtwinkliges Dreieck mit dem rechten Winkel bei C, c = 6 cm und b = 4 cm. Zeile 1: Die Strecke [AB] = 6 cm zeichnen. Zeile 2: Den Thaleskreis zeichnen: einen Kreis um A mit Radius 3 cm. Zeile 3: Um A einen Bogen mit Radius 4 cm schlagen. Zeile 4: Der Schnittpunkt der beiden Kreise ist C. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 1
+    },
+    "h": "Wo liegt der Mittelpunkt des Thaleskreises?",
+    "w": "Der Thaleskreis hat seinen Mittelpunkt in der Mitte von [AB], nicht in A. In Zeile 2 steht der falsche Mittelpunkt. Zwei Kreise um A schneiden sich übrigens gar nicht – Zeile 4 folgt nur aus dem Fehler."
+   }
+  },
+  {
+   "kennung": "HK7-V049",
+   "thema": "geometrie.kreis",
+   "lernkarte": "thales",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.deckungsgleich",
+   "regel_name": "Deckungsgleich",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    }
+   ],
+   "aufgabe": {
+    "l": "thales",
+    "t": "thales",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind zeichnet ein Dreieck mit dem Satz des Thales. Zeile 1: Die Strecke [AB] = 7 cm zeichnen. Zeile 2: Den Kreis mit Durchmesser [AB] zeichnen. Zeile 3: Einen Punkt C auf dem Kreis wählen, aber nicht A oder B. Zeile 4: Im Dreieck ABC ist der Winkel bei A ein rechter Winkel. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3",
+     "In Zeile 4"
+    ],
+    "o": {
+     "index": 3
+    },
+    "h": "Bei welcher Ecke liegt nach Thales der rechte Winkel?",
+    "w": "Nach dem Satz des Thales liegt der rechte Winkel bei C, dem Punkt auf dem Kreis, nicht bei A. Die Zeilen 1 bis 3 sind richtig; falsch ist Zeile 4."
+   }
+  },
+  {
+   "kennung": "HK7-V050",
+   "thema": "geometrie.kreis",
+   "lernkarte": "tangente",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 7.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Radius und Tangentenstück addiert statt gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "tangente",
+    "t": "tangente",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 2,5 cm und einen Punkt B auf dem Kreis. Konstruiere die Tangente in B. Trage auf der Tangente von B aus 5 cm ab: Das ist P. Miss [MP] (auf Millimeter genau, in cm).",
+     "heft": true
+    },
+    "o": {
+     "wert": 5.6,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(5.5901699437494745, 1)",
+    "h": "Die Tangente steht senkrecht auf dem Radius [MB].",
+    "w": "Zeichne den Kreis und den Radius [MB]. Errichte in B mit dem Geodreieck die Senkrechte zu [MB]: Das ist die Tangente. Trage 5 cm ab und miss [MP]. Typische Zeichenfehler: die Tangente schräg statt senkrecht zu [MB]; Radius und Strecke einfach addiert statt gemessen. Gerechnet: 5,59 cm; als richtig zählt jeder Messwert von 5,3 cm bis 5,9 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V051",
+   "thema": "geometrie.kreis",
+   "lernkarte": "tangente",
+   "stufe": 1,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "In M die Senkrechte zu [MB] zeichnen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Senkrechte im falschen Punkt"
+    },
+    {
+     "index": 2,
+     "antwort": "Durch B die Parallele zu [MB] zeichnen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "parallel statt senkrecht"
+    },
+    {
+     "index": 3,
+     "antwort": "Um B einen Kreis mit Radius [MB] schlagen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "dieser Kreis liefert keine Tangente"
+    }
+   ],
+   "aufgabe": {
+    "l": "tangente",
+    "t": "tangente",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Du konstruierst die Tangente an einen Kreis um M im Punkt B des Kreises. Den Radius [MB] hast du schon gezeichnet. Was kommt als Nächstes?"
+    },
+    "a": [
+     "In B die Senkrechte zu [MB] zeichnen",
+     "In M die Senkrechte zu [MB] zeichnen",
+     "Durch B die Parallele zu [MB] zeichnen",
+     "Um B einen Kreis mit Radius [MB] schlagen"
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "In welchem Punkt und in welchem Winkel berührt die Tangente den Kreis?",
+    "w": "Die Tangente berührt den Kreis in B und steht dort senkrecht auf dem Radius [MB]. Also wird in B die Senkrechte zu [MB] gezeichnet."
+   }
+  },
+  {
+   "kennung": "HK7-V052",
+   "thema": "geometrie.kreis",
+   "lernkarte": "tangente",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 4.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den kürzesten Abstand von P zum Kreis statt der Tangentenstrecke gemessen"
+    },
+    {
+     "antwort": 3.5,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Radius des Thaleskreises statt [PT] gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "tangente",
+    "t": "tangente",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 3 cm und einen Punkt P, der 7 cm von M entfernt ist. Konstruiere mit dem Thaleskreis über [MP] eine Tangente von P an den Kreis; der Berührpunkt heißt T. Miss [PT] (auf Millimeter genau, in cm).",
+     "heft": true
+    },
+    "o": {
+     "wert": 6.3,
+     "einheit": "cm",
+     "toleranz": 0.4
+    },
+    "c": "round(6.324555320336759, 1)",
+    "h": "Im Berührpunkt T steht der Radius [MT] senkrecht auf der Tangente.",
+    "w": "Zeichne den Kreis und P. Bestimme die Mitte von [MP] und zeichne den Thaleskreis über [MP] (Radius 3,5 cm). Er schneidet den Kreis in T. Miss [PT]. Typische Zeichenfehler: Thaleskreis um P statt um die Mitte von [MP]; den Abstand von P zum Kreis (auf [MP]) statt [PT] gemessen. Gerechnet: 6,32 cm; als richtig zählt jeder Messwert von 5,9 cm bis 6,7 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V053",
+   "thema": "geometrie.kreis",
+   "lernkarte": "tangente",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Q, P, R, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Kreis um H zeichnen, bevor H bekannt ist"
+    },
+    {
+     "index": 1,
+     "antwort": "P, R, Q, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Schnittpunkte markieren, bevor der zweite Kreis da ist"
+    },
+    {
+     "index": 3,
+     "antwort": "P, Q, S, R",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Tangenten zeichnen, bevor die Berührpunkte feststehen"
+    }
+   ],
+   "aufgabe": {
+    "l": "tangente",
+    "t": "tangente",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Die Schritte für die Tangenten von einem Punkt P außerhalb eines Kreises um M stehen durcheinander: (P) Die Mitte H von [MP] bestimmen. (Q) Den Kreis um H durch M zeichnen. (R) Die Schnittpunkte T₁ und T₂ dieses Kreises mit dem Kreis um M markieren. (S) Die Geraden PT₁ und PT₂ zeichnen. Welche Reihenfolge ist richtig?"
+    },
+    "a": [
+     "Q, P, R, S",
+     "P, R, Q, S",
+     "P, Q, R, S",
+     "P, Q, S, R"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Welcher Punkt entsteht in welchem Schritt?",
+    "w": "Erst die Mitte H (P), dann der Thaleskreis um H (Q), dann seine Schnittpunkte mit dem gegebenen Kreis (R), zuletzt die Tangenten durch P und T₁ bzw. T₂ (S)."
+   }
+  },
+  {
+   "kennung": "HK7-V054",
+   "thema": "geometrie.kreis",
+   "lernkarte": "tangente",
+   "stufe": 3,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 6.3,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Tangentenstrecke [PT₁] statt [T₁T₂] gemessen"
+    },
+    {
+     "antwort": 3.0,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Radius des Kreises statt [T₁T₂] gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "tangente",
+    "t": "tangente",
+    "p": "uebung",
+    "s": 3,
+    "g": "verknuepfen",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Zeichne einen Kreis um M mit Radius 3 cm und einen Punkt P, der 7 cm von M entfernt ist. Konstruiere beide Tangenten von P an den Kreis. Die Berührpunkte heißen T₁ und T₂. Miss [T₁T₂] (auf Millimeter genau, in cm).",
+     "heft": true
+    },
+    "o": {
+     "wert": 5.4,
+     "einheit": "cm",
+     "toleranz": 0.4
+    },
+    "c": "round(5.421047417431508, 1)",
+    "h": "Beide Berührpunkte liefert derselbe Hilfskreis.",
+    "w": "Thaleskreis über [MP] zeichnen: Er schneidet den Kreis in T₁ und T₂. Zeichne die Tangenten PT₁ und PT₂ und miss den Abstand der Berührpunkte. Typische Zeichenfehler: nur einen Berührpunkt konstruiert; den Radius des Kreises statt [T₁T₂] gemessen. Gerechnet: 5,42 cm; als richtig zählt jeder Messwert von 5,0 cm bis 5,8 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V055",
+   "thema": "geometrie.kreis",
+   "lernkarte": "tangente",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "tangente",
+    "t": "tangente",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind will von einem Punkt P außerhalb eines Kreises um M die Tangenten konstruieren. Zeile 1: Es zeichnet den Kreis um P durch M. Zeile 2: Die Schnittpunkte dieses Kreises mit dem Kreis um M nennt es T₁ und T₂. Zeile 3: Es zeichnet die Geraden PT₁ und PT₂. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Welcher Hilfskreis liefert rechte Winkel in den Berührpunkten?",
+    "w": "Der Hilfskreis muss der Thaleskreis über [MP] sein (Mittelpunkt in der Mitte von [MP]); nur dann ist der Winkel bei T₁ und T₂ ein rechter. Der Fehler steckt in Zeile 1. Die Zeilen 2 und 3 sind die richtigen Schritte, liefern wegen Zeile 1 aber keine Tangenten."
+   }
+  },
+  {
+   "kennung": "HK7-V056",
+   "thema": "geometrie.kreis",
+   "lernkarte": "tangente",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    }
+   ],
+   "aufgabe": {
+    "l": "tangente",
+    "t": "tangente",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind konstruiert die Tangente an einen Kreis um M im Punkt B des Kreises. Zeile 1: Es zeichnet den Radius [MB]. Zeile 2: In B errichtet es die Senkrechte zu [MB]. Zeile 3: Diese Gerade schneidet den Kreis in zwei Punkten. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Wie viele Punkte hat eine Tangente mit dem Kreis gemeinsam?",
+    "w": "Eine Tangente berührt den Kreis nur in einem Punkt, hier in B. Die Zeilen 1 und 2 sind richtig; falsch ist Zeile 3."
+   }
+  },
+  {
+   "kennung": "HK7-V057",
+   "thema": "geometrie.kreis",
+   "lernkarte": "umkreis_inkreis",
+   "stufe": 1,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 1.9,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Winkelhalbierende statt Mittelsenkrechte konstruiert (Inkreisradius)"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkreis_inkreis",
+    "t": "umkreis_inkreis",
+    "p": "uebung",
+    "s": 1,
+    "g": "direkt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 6 cm, b = 7 cm und c = 8 cm und seinen Umkreis. Miss den Radius des Umkreises (auf Millimeter genau, in cm).",
+     "heft": true
+    },
+    "o": {
+     "wert": 4.1,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(4.131182235954578, 1)",
+    "h": "Der Mittelpunkt des Umkreises ist von allen drei Ecken gleich weit entfernt.",
+    "w": "Konstruiere das Dreieck (SSS). Konstruiere die Mittelsenkrechten von zwei Seiten; ihr Schnittpunkt U ist der Umkreismittelpunkt. Miss [UA] = Radius. Typische Zeichenfehler: Winkelhalbierende statt Mittelsenkrechte (das gibt den Inkreis); Bögen mit verschiedenen Radien. Gerechnet: 4,13 cm; als richtig zählt jeder Messwert von 3,8 cm bis 4,4 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V058",
+   "thema": "geometrie.kreis",
+   "lernkarte": "umkreis_inkreis",
+   "stufe": 1,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "die Winkelhalbierenden von zwei Winkeln",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das ergibt den Inkreismittelpunkt"
+    },
+    {
+     "index": 1,
+     "antwort": "die Lote von zwei Ecken auf die Gegenseiten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das ergibt den Höhenschnittpunkt"
+    },
+    {
+     "index": 3,
+     "antwort": "die Verbindungen von zwei Ecken mit den Mitten der Gegenseiten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das ergibt den Schwerpunkt"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkreis_inkreis",
+    "t": "umkreis_inkreis",
+    "p": "uebung",
+    "s": 1,
+    "g": "erkennen",
+    "y": "auswahl",
+    "f": {
+     "text": "Du sollst den Mittelpunkt des Umkreises eines Dreiecks konstruieren. Was konstruierst du?"
+    },
+    "a": [
+     "die Winkelhalbierenden von zwei Winkeln",
+     "die Lote von zwei Ecken auf die Gegenseiten",
+     "die Mittelsenkrechten von zwei Seiten",
+     "die Verbindungen von zwei Ecken mit den Mitten der Gegenseiten"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Der Umkreismittelpunkt ist von allen drei Ecken gleich weit entfernt.",
+    "w": "Punkte, die von A und B gleich weit entfernt sind, liegen auf der Mittelsenkrechten von [AB]; ebenso für [BC]. Der Schnittpunkt ist von allen drei Ecken gleich weit entfernt: der Umkreismittelpunkt."
+   }
+  },
+  {
+   "kennung": "HK7-V059",
+   "thema": "geometrie.kreis",
+   "lernkarte": "umkreis_inkreis",
+   "stufe": 2,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 3.6,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "Mittelsenkrechten statt Winkelhalbierenden konstruiert (Umkreisradius)"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkreis_inkreis",
+    "t": "umkreis_inkreis",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Konstruiere das Dreieck ABC mit a = 5 cm, b = 6 cm und c = 7 cm und seinen Inkreis. Miss den Radius des Inkreises (auf Millimeter genau, in cm).",
+     "heft": true
+    },
+    "o": {
+     "wert": 1.6,
+     "einheit": "cm",
+     "toleranz": 0.3
+    },
+    "c": "round(1.632993161855452, 1)",
+    "h": "Der Mittelpunkt des Inkreises ist von allen drei Seiten gleich weit entfernt.",
+    "w": "Konstruiere das Dreieck. Konstruiere die Winkelhalbierenden von α und β; ihr Schnittpunkt W ist der Inkreismittelpunkt. Fälle das Lot von W auf eine Seite; seine Länge ist der Radius. Typische Zeichenfehler: Mittelsenkrechten statt Winkelhalbierenden (das gibt den Umkreis); den Abstand von W zu einer Ecke statt zur Seite gemessen. Gerechnet: 1,63 cm; als richtig zählt jeder Messwert von 1,3 cm bis 1,9 cm."
+   }
+  },
+  {
+   "kennung": "HK7-V060",
+   "thema": "geometrie.kreis",
+   "lernkarte": "umkreis_inkreis",
+   "stufe": 2,
+   "typ": "Verfahren wählen (einfache Form)",
+   "form": "verfahren_waehlen",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "P, Q, S, R",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Kreis zeichnen, bevor der Radius bekannt ist"
+    },
+    {
+     "index": 2,
+     "antwort": "P, R, Q, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "das Lot von W fällen, bevor W feststeht"
+    },
+    {
+     "index": 3,
+     "antwort": "Q, P, R, S",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "W markieren, bevor die Winkelhalbierenden da sind"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkreis_inkreis",
+    "t": "umkreis_inkreis",
+    "p": "uebung",
+    "s": 2,
+    "g": "mehrschritt",
+    "y": "auswahl",
+    "f": {
+     "text": "Die Schritte für den Inkreis eines Dreiecks ABC stehen durcheinander: (P) Die Winkelhalbierenden von α und β konstruieren. (Q) Ihren Schnittpunkt W markieren. (R) Das Lot von W auf [AB] fällen; der Fußpunkt heißt F. (S) Den Kreis um W durch F zeichnen. Welche Reihenfolge ist richtig?"
+    },
+    "a": [
+     "P, Q, R, S",
+     "P, Q, S, R",
+     "P, R, Q, S",
+     "Q, P, R, S"
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Was braucht man für den Radius des Inkreises?",
+    "w": "Erst die Winkelhalbierenden (P), dann ihr Schnittpunkt W (Q). Der Radius ist der Abstand von W zu einer Seite: das Lot (R). Erst dann kann man den Kreis zeichnen (S)."
+   }
+  },
+  {
+   "kennung": "HK7-V061",
+   "thema": "geometrie.kreis",
+   "lernkarte": "umkreis_inkreis",
+   "stufe": 3,
+   "typ": "Anwenden",
+   "form": "anwenden",
+   "antwortform": "zahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "nein",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "die Mitte von [AC] als Brunnen genommen"
+    },
+    {
+     "antwort": 20,
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "den Inkreismittelpunkt konstruiert und dessen Abstand zu den Seiten gemessen"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkreis_inkreis",
+    "t": "umkreis_inkreis",
+    "p": "uebung",
+    "s": 3,
+    "g": "transfer",
+    "y": "zahl",
+    "f": {
+     "text": "Nimm Heft, Zirkel und Geodreieck. Drei Bäume A, B und C stehen auf einer Wiese. Zeichne im Maßstab 1 : 1 000 (1 cm ≙ 10 m): [AB] = 9 cm, [BC] = 6 cm, und der Winkel bei B ist 60°. Ein Brunnen soll von allen drei Bäumen gleich weit entfernt sein. Konstruiere ihn und gib seine Entfernung von Baum A in ganzen Metern an.",
+     "heft": true
+    },
+    "o": {
+     "wert": 46,
+     "einheit": "m",
+     "toleranz": 3
+    },
+    "c": "round(45.825756949558404, 0)",
+    "h": "Gleich weit von drei Punkten: Welcher besondere Punkt des Dreiecks ist das?",
+    "w": "Zeichne [AB] = 9 cm, trage in B den Winkel 60° an und darauf 6 cm ab: C. Der Brunnen ist der Umkreismittelpunkt U: Schnittpunkt der Mittelsenkrechten von zwei Seiten. Miss [UA] in cm und rechne mit 10 m je cm um. Typische Zeichenfehler: den Inkreismittelpunkt (Winkelhalbierende) konstruiert; die Mitte der längsten Seite als Brunnen genommen. Gerechnet: 45,8 m; als richtig zählt jeder Messwert von 43 m bis 49 m."
+   }
+  },
+  {
+   "kennung": "HK7-V062",
+   "thema": "geometrie.kreis",
+   "lernkarte": "umkreis_inkreis",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Zeile 1",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    },
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist richtig; der Fehler steckt woanders"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkreis_inkreis",
+    "t": "umkreis_inkreis",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind konstruiert den Umkreis eines Dreiecks ABC. Zeile 1: Es konstruiert die Mittelsenkrechten von [AB] und [BC]. Zeile 2: Ihren Schnittpunkt nennt es U. Zeile 3: Es zeichnet den Kreis um U mit dem Abstand von U zur Seite [AB] als Radius. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 2
+    },
+    "h": "Durch welche Punkte soll der Umkreis gehen?",
+    "w": "Der Umkreis geht durch die drei Ecken. Sein Radius ist [UA], nicht der Abstand von U zur Seite. Der Fehler steckt in Zeile 3."
+   }
+  },
+  {
+   "kennung": "HK7-V063",
+   "thema": "geometrie.kreis",
+   "lernkarte": "umkreis_inkreis",
+   "stufe": 3,
+   "typ": "Fehler-Detektiv (einfache Form)",
+   "form": "fehler_detektiv",
+   "antwortform": "auswahl",
+   "regel": "id.geometrie.abstand",
+   "regel_name": "Gleicher Abstand",
+   "zaehlt": "ja",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "In Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    },
+    {
+     "index": 2,
+     "antwort": "In Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "beschreibung": "diese Zeile ist nur die Folge des ersten Fehlers"
+    }
+   ],
+   "aufgabe": {
+    "l": "umkreis_inkreis",
+    "t": "umkreis_inkreis",
+    "p": "uebung",
+    "s": 3,
+    "g": "fehler",
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Kind will den Inkreis eines Dreiecks ABC konstruieren. Zeile 1: Es konstruiert die Mittelsenkrechten von [AB] und [AC]. Zeile 2: Ihren Schnittpunkt nimmt es als Mittelpunkt. Zeile 3: Es fällt von diesem Punkt das Lot auf [AB] und zeichnet den Kreis durch den Lotfußpunkt. In welcher Zeile passiert der erste Fehler?"
+    },
+    "a": [
+     "In Zeile 1",
+     "In Zeile 2",
+     "In Zeile 3"
+    ],
+    "o": {
+     "index": 0
+    },
+    "h": "Welche Linien führen zu einem Punkt, der von allen Seiten gleich weit entfernt ist?",
+    "w": "Für den Inkreis braucht man die Winkelhalbierenden, nicht die Mittelsenkrechten (die führen zum Umkreismittelpunkt). Der Fehler steckt in Zeile 1; die Zeilen 2 und 3 folgen daraus."
+   }
+  }
+ ]
+}

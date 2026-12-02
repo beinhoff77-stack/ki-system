@@ -114,7 +114,7 @@ insert into schule.aufgabe (id, einheit_id, variante_gruppe, pool, typ, stufe, f
   jsonb_build_object('text', 'Aufgabe ' || x.id), jsonb_build_object('wert', 12), 'Weg ' || x.id
   from (values (101, 10, 'A', 'uebung', null, 1), (102, 10, 'A', 'uebung', null, 2), (103, 10, 'A', 'uebung', null, 2), (104, 10, 'A', 'uebung', null, 3),
                (111, 10, 'B', 'uebung', null, 2), (112, 10, 'B', 'test', null, 2), (121, 10, 'C', 'uebung', null, 3), (131, 10, 'D', 'uebung', null, 1),
-               (132, 10, 'D', 'uebung', null, 1), (141, 10, 'E', 'uebung', null, 2), (201, 20, 'P', 'uebung', null, 2), (211, 20, 'Q', 'bonus', 'knobel', 3),
+               (132, 10, 'D', 'uebung', null, 1), (141, 10, 'E', 'uebung', null, 2), (142, 10, 'E', 'uebung', null, 2), (201, 20, 'P', 'uebung', null, 2), (211, 20, 'Q', 'bonus', 'knobel', 3),
                (212, 20, 'Q', 'uebung', null, 2), (301, 10, 'E', 'expedition', null, 2)) x(id, e, lz, pool, typ, st);
 insert into schule.lerntag select l, 'Mathematik', (now() at time zone 'Europe/Berlin')::date - d, 'Europe/Berlin' from generate_series(0, 14) d, (values (1), (3)) k(l);
 insert into schule.testsitzung (id, lernender_id, einheit_id, art) values (1, 1, 10, 'blocktest');
@@ -136,8 +136,8 @@ VERSUCHE = '\n'.join([
     v(1, 121, False, 4), v(1, 121, False, 2),
     # D: ein Fehler, ein Zahlendreher (21 statt 12: zählt nicht)
     v(1, 131, False, 1, dauer=15000), v(1, 132, False, 1, antwort='21'),
-    # E: nur richtig
-    v(1, 141, True, 1),
+    # E: richtig; Gegenbeispiel 1359: dieselbe Aufgabe zuerst richtig, 10 Minuten später neuer 1. Anlauf falsch, dessen 2. Anlauf falsch -> EIN Fehler
+    v(1, 141, True, 1), v(1, 142, True, 1, anlauf=1, minuten=20), v(1, 142, False, 1, anlauf=1, minuten=10), v(1, 142, False, 1, anlauf=2, minuten=9),
     # P: selbst berichtigt (1. Anlauf falsch, 2. richtig)
     v(1, 201, False, 1, anlauf=1, minuten=10), v(1, 201, True, 1, anlauf=2, minuten=9),
     # Q: Knobel falsch (zählt nicht), alter Fehler außerhalb des Fensters
@@ -172,7 +172,7 @@ def teil2(probe, einsp):
         aw = [json.loads(x) for x in text(pg, (AUS / 'cockpit_auswertung_lesen.sql').read_text(encoding='utf-8')).split('\n') if x.startswith('{')]
         auswertung_vorher = aw
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'COCKPIT-S1 PROBELAUF bestanden – angewandt; Regeln 2/10 (Fehler/Lerntage); 2 Kinder gelesen (Kind:oben/unten) 1:3/2 3:0/0; Beobachten/Zurückholen ok' in out, out
+        assert 'COCKPIT-S1 PROBELAUF bestanden – angewandt; Regeln 2/10 (Fehler/Lerntage); 2 Kinder gelesen (Kind:oben/unten) 1:3/3 3:0/0; Beobachten/Zurückholen ok' in out, out
         meldung = out[out.index('COCKPIT-S1 PROBELAUF'):]
         assert len(meldung) < 600 and z() == z0
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
@@ -184,7 +184,7 @@ def teil2(probe, einsp):
         fa.append('Probelauf: bestanden mit Zahlen je Kind, < 600 Zeichen, gleich in Untertransaktion, ohne Testkind „NICHT vollständig“, alles zurückgerollt')
 
         out = pg.paket(einsp)
-        assert 'COCKPIT-S1 eingespielt – Regeln neu angelegt: 2; 2 Kinder gelesen (Kind:oben/unten) 1:3/2 3:0/0' in out, out[-600:]
+        assert 'COCKPIT-S1 eingespielt – Regeln neu angelegt: 2; 2 Kinder gelesen (Kind:oben/unten) 1:3/3 3:0/0' in out, out[-600:]
         assert text(pg, "select string_agg(schluessel || '=' || wert, ',' order by schluessel) from schule.regel where schluessel like 'cockpit%';") == 'cockpit_fehler=2,cockpit_lerntage=10'
         z1 = z()
         assert 'schon eingespielt, nichts geändert' in pg.paket(einsp) and z() == z1
@@ -193,7 +193,7 @@ def teil2(probe, einsp):
 
         c = j(pg, "select schule.cockpit_lesen(1);")
         e = etappen(c)
-        assert c['zahlen'] == {'oben': 3, 'unten': 2} and c['fenster']['lerntage'] == 10, c['zahlen']
+        assert c['zahlen'] == {'oben': 3, 'unten': 3} and c['fenster']['lerntage'] == 10, c['zahlen']
         a, b_, cc, d, p = e[(10, 'A')], e[(10, 'B')], e[(10, 'C')], e[(10, 'D')], e[(20, 'P')]
         assert a['bereich'] == 'oben' and a['gruende'] == ['fehler'] and a['falsch'] == 3 and a['bearbeitet'] == 4 and a['kann'] == 'Du kannst A', a
         assert c['regeln']['fehler'] == 2 and c['regeln']['lerntage'] == 10 and 'quote' not in json.dumps(c['regeln'])
@@ -209,11 +209,14 @@ def teil2(probe, einsp):
         assert (d['fehler'][0]['ueblich_ms'], d['fehler'][0]['ueblich_basis'], d['fehler'][0]['ampel']) == (8000, 'flug', 'gelb'), d['fehler'][0]   # Rückfall Stufe im Flug
         assert p['bereich'] == 'unten' and p['zustand'] == 'nur_selbst_berichtigt' and p['falsch'] == 0 and p['selbst_berichtigt'] == 1, p
         assert p['fehler'][0]['selbst_berichtigt'] and p['fehler'][0]['antwort'] == {'wert': '5'}
-        assert (10, 'E') not in e and (20, 'Q') not in e                                    # ohne Fehler, Knobel, außerhalb des Fensters
+        assert (20, 'Q') not in e                                                           # Knobel, außerhalb des Fensters
+        ee = e[(10, 'E')]                                                                     # Gegenbeispiel 1359: ein Fehler, nicht zwei
+        assert ee['falsch'] == 1 and ee['bearbeitet'] == 3 and ee['zustand'] == 'einzelne_fehler' and len(ee['fehler']) == 1, ee
+        assert ee['fehler'][0]['erst_antwort'] == {'wert': '5'} and 'selbst_berichtigt' not in ee['fehler'][0]
         f10 = next(f for f in c['fluege'] if f['einheit_id'] == 10)
         f20 = next(f for f in c['fluege'] if f['einheit_id'] == 20)
-        assert (f10['etappen_gesamt'], f10['etappen_oben'], f10['etappen_unten'], f10['etappen_ohne_fehler']) == (5, 3, 1, 1), f10
-        assert (f10['falsch'], f10['bearbeitet']) == (8, 11) and c['gesamt'] == {'falsch': 8, 'bearbeitet': 12}, (f10['falsch'], f10['bearbeitet'], c['gesamt'])
+        assert (f10['etappen_gesamt'], f10['etappen_oben'], f10['etappen_unten'], f10['etappen_ohne_fehler']) == (5, 3, 2, 0), f10
+        assert (f10['falsch'], f10['bearbeitet']) == (9, 13) and c['gesamt'] == {'falsch': 9, 'bearbeitet': 14}, (f10['falsch'], f10['bearbeitet'], c['gesamt'])
         assert f10['schnitt_ohne_flug'] == {'falsch': 0, 'bearbeitet': 1} and f20['titel'] == 'Terme' and c['fluege'][0]['einheit_id'] == 10
         fa.append('Regeln: Fehlerschwelle (Regel), Flugtest doppelt, gleiche Aufgabe, einzelne Fehler, nur selbst berichtigt, Zahlendreher/Knobel/außerhalb nicht; Zahlen je Flug/Etappe/Stufe; Ampel/Median')
         # Auswertung (vor dem Einspielen gelesen, ohne Paket): Hauptzahl = Cockpit oben; knapp darunter, Varianten, Wegfall
@@ -222,7 +225,7 @@ def teil2(probe, einsp):
         ao = {x['lernziel']: x for x in a1['oben']['etappen']}
         assert ao['A']['grund'] == ['fehler'] and ao['A']['fehler_gewichtet'] == 3 and ao['A']['antworten'] == 4 and ao['A']['stufen'] == {'1': [0, 1], '2': [2, 2], '3': [1, 1]}, ao['A']
         assert ao['B']['fehler_gewichtet'] == 3 and ao['B']['fehler'] == 2 and ao['A']['kann'] == 'Du kannst A' and ao['A']['flug'] == 'Brüche' and ao['A']['etappe'] == 'Etappe A'
-        assert a1['knapp']['anzahl'] == 1 and a1['knapp']['etappen'][0]['lernziel'] == 'D', a1['knapp']
+        assert a1['knapp']['anzahl'] == 2 and {x['lernziel'] for x in a1['knapp']['etappen']} == {'D', 'E'}, a1['knapp']   # E: Gegenbeispiel 1359 = 1 Fehler
         assert {k: a1['varianten'][k] for k in ('haupt', 'schwelle_3', 'fenster_20', 'selbst_mit', 'fenster_20_selbst_mit')} == \
             {'haupt': 3, 'schwelle_3': 3, 'fenster_20': 3, 'selbst_mit': 3, 'fenster_20_selbst_mit': 3}, a1['varianten']
         assert {k: a1['wegfall'][k] for k in ('zahlendreher', 'knobel', 'selbst_berichtigt', 'expedition')} == \
@@ -237,9 +240,9 @@ def teil2(probe, einsp):
         assert c3[(10, 'C')]['gruende'] == ['gleiche_aufgabe'] and c3[(10, 'A')]['gruende'] == ['fehler'] and c3[(10, 'D')]['bereich'] == 'unten'
         pg.sql("update schule.regel set wert = '3' where schluessel = 'cockpit_lerntage';")
         c3 = j(pg, "select schule.cockpit_lesen(1);")
-        assert c3['fenster']['lerntage'] == 3 and c3['regeln']['lerntage'] == 3 and c3['gesamt']['bearbeitet'] < 12, c3['gesamt']
+        assert c3['fenster']['lerntage'] == 3 and c3['regeln']['lerntage'] == 3 and c3['gesamt']['bearbeitet'] < 14, c3['gesamt']
         pg.sql("update schule.regel set wert = '2' where schluessel = 'cockpit_fehler'; update schule.regel set wert = '10' where schluessel = 'cockpit_lerntage';")
-        assert j(pg, "select schule.cockpit_lesen(1);")['zahlen'] == {'oben': 3, 'unten': 2}
+        assert j(pg, "select schule.cockpit_lesen(1);")['zahlen'] == {'oben': 3, 'unten': 3}
         fa.append('Regeln cockpit_fehler (1/3) und cockpit_lerntage (3) wirken ohne Codeänderung')
 
         # Beobachten -> unten; neuer Fehler -> oben (neu_nach_beobachten); Zurückholen

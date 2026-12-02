@@ -4,7 +4,7 @@
 -- NUR NEUE Objekte: Tabelle schule.cockpit_beobachten; Funktionen (md5 prosrc):
 --   schule.cockpit_zahlendreher(jsonb, jsonb)  4886f5f8a0178611ed0911126a8b54ac
 --   schule.cockpit_fenster(bigint)  88a78c02714ca96acad6b9ac2b1fbedc
---   schule.cockpit_bearbeitungen(bigint, date)  f1e6e28bddfcc4a3dad579589c66c1a7
+--   schule.cockpit_bearbeitungen(bigint, date)  eec75baecbcbf5d91669ae6cad357a95
 --   schule.cockpit_ueblich(bigint, bigint, text, smallint)  d8f2f263e41b6adca59164c8c9985db3
 --   schule.cockpit_lesen(bigint)  511cbac0b61350129d4e5e9459ea1972
 --   schule.cockpit_beobachten_setzen(bigint, bigint, text, boolean, text, text, bigint)  b76f7dcfdc3dca7684fa3d39a6165502
@@ -17,7 +17,7 @@ do $ck1$
 declare
   m_0 constant text := '4886f5f8a0178611ed0911126a8b54ac';
   m_1 constant text := '88a78c02714ca96acad6b9ac2b1fbedc';
-  m_2 constant text := 'f1e6e28bddfcc4a3dad579589c66c1a7';
+  m_2 constant text := 'eec75baecbcbf5d91669ae6cad357a95';
   m_3 constant text := 'd8f2f263e41b6adca59164c8c9985db3';
   m_4 constant text := '511cbac0b61350129d4e5e9459ea1972';
   m_5 constant text := 'b76f7dcfdc3dca7684fa3d39a6165502';
@@ -136,7 +136,8 @@ $ckx$;
                 falsch boolean, selbst_berichtigt boolean, zahlendreher boolean, antwort jsonb, erst_antwort jsonb, dauer_ms integer, dauer_unterbrochen boolean)
  language sql stable set search_path to ''
 as $function$
-  -- Bearbeitungen des Kindes ab p_von (Tag in der Zone des Kindes): je Bordkarte EINE Zeile (1. Anlauf bzw. Testantwort; der 2. Anlauf gehört dazu).
+  -- Bearbeitungen des Kindes ab p_von (Tag in der Zone des Kindes): je Bordkarte EINE Zeile (1. Anlauf bzw. Testantwort; der 2. Anlauf gehört dazu:
+  -- er wird genau dem falschen 1. Anlauf derselben Aufgabe zugeordnet, auf den er direkt folgt – nie einer richtigen Antwort, nie doppelt).
   -- Nicht gezählt: Knobel (Vorrat bonus oder Typ knobel), Expedition. Lernphase zählt (auch vor der Landung).
   -- falsch = endgültig falsch (schule.fehler_endgueltig_am; der 2. Anlauf entscheidet), ohne Zahlendreher; selbst berichtigt = 1. Anlauf falsch, 2. richtig.
   -- gewicht: Flugtest (Testsitzung art blocktest, auch Nachtragstest) doppelt.
@@ -145,8 +146,11 @@ as $function$
            (select t.art from schule.testsitzung t where t.id = v.testsitzung_id) test_art, schule.fehler_endgueltig_am(v) end_am, n.richtig n_richtig, n.antwort n_antwort, n.id n_id
       from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id
       left join lateral (select n.id, n.richtig, n.antwort from schule.versuch n
-                          where v.testsitzung_id is null and coalesce(v.anlauf, 1) = 1 and n.lernender_id = v.lernender_id and n.aufgabe_id = v.aufgabe_id
-                            and n.testsitzung_id is null and n.anlauf = 2 and (n.am, n.id) > (v.am, v.id) and n.am <= v.am + interval '30 minutes'
+                          where v.testsitzung_id is null and v.anlauf = 1 and not v.richtig   -- nur ein falscher 1. Anlauf mit zweiter Chance hat einen 2. Anlauf (Gegenprüfung 1359)
+                            and n.lernender_id = v.lernender_id and n.aufgabe_id = v.aufgabe_id and n.testsitzung_id is null and n.anlauf = 2
+                            and (n.am, n.id) > (v.am, v.id) and n.am <= v.am + interval '30 minutes'
+                            and not exists (select 1 from schule.versuch m where m.lernender_id = v.lernender_id and m.aufgabe_id = v.aufgabe_id and m.testsitzung_id is null
+                                              and (m.am, m.id) > (v.am, v.id) and (m.am, m.id) < (n.am, n.id))   -- direkt der nächste Versuch dieser Aufgabe: jeder 2. Anlauf höchstens einmal
                           order by n.am, n.id limit 1) n on true
      where v.lernender_id = p_l and v.am >= p_von::timestamp - interval '2 days' and schule.lern_datum(p_l, v.am) >= p_von
        and coalesce(v.anlauf, 1) <> 2 and a.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(a.typ, '') <> 'knobel')

@@ -15,6 +15,7 @@
   "ueberschlag": "Ergebnisse durch Runden ungefähr im Kopf ausrechnen und so Rechenfehler erkennen",
   "schriftlich": "schriftlich multiplizieren und durch kleine Zahlen schriftlich teilen",
   "schriftlich_geteilt": "schriftlich durch zweistellige Zahlen teilen, auch mit Rest",
-  "sach": "Sachaufgaben vorwärts und rückwärts lösen und die Probe machen"
+  "sach": "Sachaufgaben vorwärts und rückwärts lösen und die Probe machen",
+  "zahlenfolge": "eine Zahlenfolge nach ihrer Regel (gleiche Differenz, gleicher Faktor, gleichmäßig wachsende Differenz) fortsetzen und fehlende Glieder bestimmen"
  }
 }

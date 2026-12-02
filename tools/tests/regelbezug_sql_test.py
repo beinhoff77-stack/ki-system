@@ -65,7 +65,7 @@ def teil1():
     assert rc == 0 and out.encode('utf-8') == alt14, 'rollend_sql.py erzeugt für Runde 14 nicht mehr das eingespielte Paket (Regel darf dort nicht stehen)'
     assert 'neue Aufgaben rollend-14: 213 Aufgaben, 0 Regeln, 640 Fehlbilder.' in out
     # Auflage Werkstatt 1177: eine Nur-Lesen-Runde (14) zusammen mit anderen Runden bricht mit klarer Meldung ab (kein gemeinsamer schreibender Block)
-    assert R.FEHLBILD_NUR_LESEN_RUNDEN == (14, 15, 50)   # Runde 15 seit Werkstatt 1209 nach demselben Muster wie Runde 14; 50 = rollend-formeln
+    assert R.FEHLBILD_NUR_LESEN_RUNDEN == (14, 15, 50, 51)   # Runde 15 seit Werkstatt 1209 nach demselben Muster wie Runde 14; 50 = rollend-formeln, 51 = rollend-heft7
     assert R.gemischte_runden((14,)) is None and R.gemischte_runden((13,)) is None and R.gemischte_runden((12, 13)) is None
     assert R.gemischte_runden((13, 14)) and R.gemischte_runden((1, 5, 14)) and R.gemischte_runden((14, 13))
     assert R.gemischte_runden((15,)) is None and R.gemischte_runden((14, 15)) is None
@@ -89,7 +89,7 @@ def teil1():
     for rl in ('13,14', '14,13', '1,2,3,4,14', '13,15', '14,15,13', 'alle'):
         # „alle“ = alle Runden des Werkzeugs (rollend_sql.optionen), seit rollend-formeln auch Runde 50 (Nur-Lesen) – die Meldung nennt dann 14,15,50
         lesen = ','.join(str(r) for r in sorted(R.FEHLBILD_NUR_LESEN_RUNDEN) if r in (R.rollend_sql.optionen(['--runden', 'alle'])[0] if rl == 'alle' else [int(x) for x in rl.split(',')]))
-        if rl == 'alle': assert lesen == '14,15,50', lesen
+        if rl == 'alle': assert lesen == '14,15,50,51', lesen
         rc, out, err = py('tools/regelbezug_sql.py', '--runden', rl, '--sql')
         assert rc == 1 and out == '' and err.startswith(f'ABBRUCH: Runde {lesen} darf nur lesend verglichen werden') and 'getrennt erzeugen' in err, (rl, rc, err[:300])
         rc, out, err = py('tools/regelbezug_sql.py', '--runden', rl, '--sql', '--probe')

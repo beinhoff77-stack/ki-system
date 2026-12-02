@@ -49,7 +49,7 @@ FORM = {'Lückenweg': 'lueckenweg', 'Fehler-Detektiv (einfache Form)': 'fehler_d
 
 # Runden mit Namen statt Nummer (Ordner inhalte/mathe-profi/rollend-<Name>/): fest zugeordnete Rundennummer. Die Nummer bestimmt nur den Platzblock
 # (reihenfolge = max_r + 1000·R + Platz) und die Namen der Pakete; sie liegt weit hinter den Zahl-Runden (1–15) und unter den vtest-Plätzen (max_r + 80000 …).
-NAMENSRUNDEN = {'formeln': 50}
+NAMENSRUNDEN = {'formeln': 50, 'heft7': 51}
 # Einheiten ohne max_r in inhalte/plan/rollend-einheiten.json (noch nie mit Übungs-Runden beliefert): Platz ab 0 + 1000·R + Platz; das Paket prüft dann
 # zusätzlich, dass der ganze Block der Einheit (alle Vorräte) frei ist und keine Aufgabe zwischen Bestand und Block liegt (siehe main).
 OHNE_MAX_R = {'gleichungen.formeln'}

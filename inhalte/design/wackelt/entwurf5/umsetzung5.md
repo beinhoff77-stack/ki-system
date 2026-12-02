@@ -1,4 +1,4 @@
-# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5g)
+# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5h)
 
 Designer, 2.12.2026. Entwurf, nicht freigegeben. Dateien: `index.html` (Cockpit), `besprechung.html` (Besprechungsseite), `daten5.js` (gemeinsame erfundene Daten). Klickbar, reines JS, erfundene Daten „Testkind“, Mathe Klasse 8, Bruchgleichungen), Bilder: `bilder/` (390, 820, 1280; hell).
 Die Seite bindet die **echte `style.css`** ein (`../../../../style.css`) und trägt Bereichsleiste und Kind-Kopf (Markup aus `lernKindKopf`, lernen.js ~1654) statisch – so sieht sie im Rahmen der App aus. Nur die Klassen `wc-…` sind neu. **Fassung 5b (nach Rückmeldung „generell schon sehr gut“): siehe Abschnitt „5b“ ganz unten; die Abschnitte davor sind darauf angepasst.** Aufruf aus dem Repo-Ordner, Parameter `?n=10` (zehn Etappen oben), `?auf=defmenge` (Etappe offen).
@@ -112,3 +112,10 @@ Problem: Unten fehlte das Überthema (der Flug); man fand „Bruchterme und Bruc
 - **Etappenzeile unten:** der Flugname vor dem Zustand ist gestrichen.
 - Bild: `29-beobachtung-nach-flug` (390/820/1280, Zustand kurz nach dem Sprung, Hinterlegung sichtbar). Weitere Bilder (01–05, 10–15, 20, 24–29) neu aufgenommen.
 - Geprüft: 44 px Tippflächen, kein horizontales Scrollen, keine Konsolenfehler bei 390/820/1000/1280.
+
+## 5h – Flug-Überschriften unter Beobachtung einklappbar
+Entscheidungen des Nutzers: (1) Flug-Überschriften einklappbar, (2) „n Etappen ohne Fehler“ bleibt reiner Text.
+- **Anfangszustand:** alle Flug-Überschriften zugeklappt. Zugeklappt zeigt die Überschrift ▸ Flugname, „n Etappen“ (ggf. „· auch oben“) und die Stufenzeile; die ganze Überschrift ist eine Tippfläche (mindestens 44 px, `aria-expanded`).
+- **Sprung aus der Fußzeile:** öffnet nur den Flug, zu dem man springt (er wird aufgeklappt, angescrollt und kurz gelb hinterlegt); die übrigen bleiben zu. Auch die Hinweiszeile nach „Besprechen“ („jetzt unter Beobachtung“) klappt den Flug der gerade besprochenen Etappe auf, damit sie nicht versteckt ist. Auf- und Zuklappen merkt sich der Entwurf nur bis zum Neuladen.
+- „n Etappen ohne Fehler“ ist unverändert Text, nicht antippbar. Sonst nichts geändert.
+- Bilder: `30-beobachtung-zugeklappt` (alle Flüge zu, Gesamtüberblick), `29-beobachtung-nach-flug` (jetzt mit nur einem offenen Flug), 24 und 27 mit geöffneten Flügen; übrige Bilder neu aufgenommen. Geprüft bei 390/820/1000/1280: Tippflächen ≥ 44 px, kein horizontales Scrollen, keine Konsolenfehler.

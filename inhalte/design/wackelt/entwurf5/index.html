@@ -105,7 +105,8 @@
 .wc-ak small { grid-column: 1 / -1; padding-left: 20px; font-size: 12.5px; color: var(--muted); font-weight: 400; }
 .wc-ag { border-top: 1px solid var(--border); scroll-margin-top: 160px; }
 @media (min-width: 820px) { .wc-ag { scroll-margin-top: 124px; } }
-.wc-agk { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 9px 14px 6px; background: rgb(244 242 235 / 70%); }
+.wc-agk { width: 100%; min-height: 44px; border: 0; border-radius: 0; text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 9px 14px 6px; background: rgb(244 242 235 / 70%); }
+.wc-agn i { font-style: normal; display: inline-block; width: 14px; font-size: 12px; color: var(--muted); transition: transform .12s; } .wc-agk[aria-expanded="true"] .wc-agn i { transform: rotate(90deg); }
 .wc-agn { font-size: 15px; font-weight: 700; color: var(--text); } .wc-aga { font-size: 12.5px; color: var(--muted); }
 .wc-agk .wc-fs { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .wc-ag.hl .wc-agk { animation: wchl 2.6s ease-out; } .wc-ag.hl .wc-e { animation: wchl 2.6s ease-out; }
@@ -200,7 +201,7 @@ function reset() {
   E.forEach((e) => { const o = ORIG.find((x) => x.id === e.id); e.warum = o.warum; e.wieder = o.wieder; e.abl = o.abl ? { ...o.abl } : { art: 'beob', am: '27.11.' }; e.zur = null;
     e.ort = baseListe.includes(e.id) ? 'liste' : extra.includes(e.id) ? (modus === 10 ? 'liste' : 'ablage') : 'ablage'; });
   const fluegeListe = [...new Set(E.filter((e) => e.ort === 'liste').map((e) => e.flug))].sort((a, b) => FLUEGE[a].n - FLUEGE[b].n);
-  S = { sel: new Set(), offenE: new Set(), offenF: new Set(modus > 6 ? fluegeListe.slice(0, 1) : fluegeListe), lw: new Set(), ablage: false, besp: false };
+  S = { sel: new Set(), offenE: new Set(), offenF: new Set(modus > 6 ? fluegeListe.slice(0, 1) : fluegeListe), lw: new Set(), ablage: false, besp: false, agOffen: new Set() };
   const a = P.get('auf'); if (a) S.offenE.add(a);
 }
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -241,9 +242,10 @@ function ablageGruppen(A, oben) {
   return ids.map((id) => {
     const es = A.filter((e) => e.flug === id), F = FLUEGE[id];
     const sf = [0, 1, 2].map((i) => [es.reduce((a, e) => a + stufen(e)[i], 0), es.reduce((a, e) => a + e.st[i], 0)]);
-    return `<div class="wc-ag${HL === id ? ' hl' : ''}" id="ag-${id}" role="group" aria-label="${esc(F.name)}"><div class="wc-agk" role="heading" aria-level="3"><span class="wc-agn">${esc(F.name)}</span><span class="wc-aga">${es.length} ${es.length === 1 ? 'Etappe' : 'Etappen'}${oben.includes(id) ? ' · auch oben' : ''}</span>
-      <span class="wc-fs" aria-label="Je Stufe falsch von bearbeitet, nur diese Etappen">${sf.map((x, i) => `<span class="wc-fst"><span class="wc-s s${i + 1}">${i + 1}</span>${x[1] ? `${x[0]}/${x[1]}` : '–'}</span>`).join('<span aria-hidden="true">·</span>')}</span></div>
-    <ul style="margin:0;padding:0">${es.map(etappe).join('')}</ul></div>`;
+    const auf = S.agOffen.has(id);
+    return `<div class="wc-ag${HL === id ? ' hl' : ''}" id="ag-${id}"><button type="button" class="wc-agk" data-a="agtoggle" data-id="${id}" data-k="ag:${id}" aria-expanded="${auf}" aria-label="${esc(F.name)}, ${es.length} ${es.length === 1 ? 'Etappe' : 'Etappen'}"><span class="wc-agn"><i aria-hidden="true">▸</i>${esc(F.name)}</span><span class="wc-aga">${es.length} ${es.length === 1 ? 'Etappe' : 'Etappen'}${oben.includes(id) ? ' · auch oben' : ''}</span>
+      <span class="wc-fs" aria-label="Je Stufe falsch von bearbeitet, nur diese Etappen">${sf.map((x, i) => `<span class="wc-fst"><span class="wc-s s${i + 1}">${i + 1}</span>${x[1] ? `${x[0]}/${x[1]}` : '–'}</span>`).join('<span aria-hidden="true">·</span>')}</span></button>
+    ${auf ? `<ul style="margin:0;padding:0">${es.map(etappe).join('')}</ul>` : ''}</div>`;
   }).join('');
 }
 let HL = null;
@@ -307,7 +309,8 @@ document.addEventListener('click', (ev) => {
     toast(`${e.f.filter((f) => S.sel.has(f.id)).length} Aufgaben aus „${e.titel}“ kommen in die nächste Besprechung.`); }
   else if (a === 'beob') { const e = hole(id); e.f.forEach((f) => S.sel.delete(f.id)); e.ort = 'ablage'; e.abl = { art: 'beob', am: '2.12.' }; const war = e.wieder; S.offenE.delete(id);
     toast(`„${e.titel}“ steht jetzt unter Beobachtung.`, () => { e.ort = 'liste'; e.wieder = war; zeichne(); }); }
-  else if (a === 'zuablage') { S.ablage = true; HL = id; zeichne(); setTimeout(() => { $('#ag-' + id)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 0); setTimeout(() => { HL = null; document.querySelectorAll('.wc-ag.hl').forEach((x) => x.classList.remove('hl')); }, 2600); return; }
+  else if (a === 'agtoggle') { S.agOffen.has(id) ? S.agOffen.delete(id) : S.agOffen.add(id); }
+  else if (a === 'zuablage') { S.ablage = true; S.agOffen.add(id); HL = id; zeichne(); setTimeout(() => { $('#ag-' + id)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 0); setTimeout(() => { HL = null; document.querySelectorAll('.wc-ag.hl').forEach((x) => x.classList.remove('hl')); }, 2600); return; }
   else if (a === 'besptoggle') { S.besp = !S.besp; if (t.dataset.k === 'besplink' && S.besp) setTimeout(() => $('#besp').scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); }
   else if (a === 'ablagetoggle') { S.ablage = !S.ablage; if (t.dataset.k === 'ablink' && S.ablage) setTimeout(() => $('#ablage').scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); }
   else if (a === 'undo') { $('#toast')._undo?.(); $('#toast').hidden = true; return; }
@@ -333,7 +336,7 @@ if (P.get('wieder') === '0') { hole('addieren').wieder = false; }
 if (P.get('ablage') === '1') S.ablage = true;
 { const er = JSON.parse(sessionStorage.getItem('wc5_erledigt') || '[]'); sessionStorage.removeItem('wc5_erledigt');
   er.forEach((id) => { const e = hole(id); e.ort = 'ablage'; e.wieder = false; e.abl = { art: 'bespr', am: '2.12.', nach: '0 von 3' }; });
-  if (er.length) { S.ablage = true; setTimeout(() => toast(`${er.length} ${er.length === 1 ? 'Etappe' : 'Etappen'} besprochen – jetzt unter Beobachtung (Nachprüfung 0 von 3).`), 50); } }
+  if (er.length) { S.ablage = true; er.forEach((id) => S.agOffen.add(hole(id).flug)); setTimeout(() => toast(`${er.length} ${er.length === 1 ? 'Etappe' : 'Etappen'} besprochen – jetzt unter Beobachtung (Nachprüfung 0 von 3).`), 50); } }
 zeichne();
 </script>
 </body>

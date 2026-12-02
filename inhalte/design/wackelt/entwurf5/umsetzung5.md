@@ -17,7 +17,7 @@ App-Code und Server unverändert.
 - Kästchen Etappe = alle ihre Aufgaben wählen (teilweise = Strich); Kästchen Aufgabe wählt einzeln. Die Zahl unten zählt gewählte Aufgaben.
 - Besprechen: sind Aufgaben gewählt, bleiben sie; sonst werden alle der Etappe gewählt. Etappe klappt zu, Meldung. (Wer nichts tut, lässt die Etappe stehen – dafür gibt es keinen Knopf mehr.)
 - Beobachten: Etappe wandert nach „Unter Beobachtung“ („beobachtet seit 2.12.“), Meldung mit Rückgängig. Sie kommt erst bei neuem Fehler wieder nach oben.
-- Aus „Unter Beobachtung“ wird eine Etappe einfach angekreuzt und kommt so in die Besprechung (kein Hochholen mehr).
+- Aus „Unter Beobachtung“ wird eine Etappe einfach angekreuzt und kommt so in die Besprechung.
 - „Wieder da“ (Beispiel „Bruchterme addieren“): kleiner Warm-Chip „↺ wieder da“, dünner Balken links, Warum-Zeile „nach Besprechung am 24.11. · 2 neue Fehler“, Verlauf „2× besprochen (12.11., 24.11.) · Nachprüfung 1 von 3 richtig“. Nach „besprochen“ steht die Etappe unter Beobachtung mit „Nachprüfung 0 von 3“; zählen die übrigen alten Fehler als erledigt, es erscheinen nur die neuen.
 
 ## Antworten auf die Gestaltungsfragen
@@ -27,23 +27,23 @@ App-Code und Server unverändert.
 **(d) Zehn Etappen am Handy.** Etappen sind schon einzeilig (60 px); darum bleibt es lesbar, wenn nur der erste Flug (der mit den meisten Fehlern) offen ist und die anderen Flüge als zweizeilige Köpfe (Quote, „sonst“) zugeklappt sind (Bild 05; ab sieben Etappen, sonst alle Flüge offen). Etappen sind immer zugeklappt, bis man tippt.
 
 ## Gegenüber Entwurf 4
-Neu: Einheit ist die Etappe unter dem Flug (statt Thema/Lernkarte); Liste nur über der Schwelle; Auswahl und feste Leiste „Besprechung starten“; drei Handlungen je Etappe; Unter Beobachtung mit Hochholen; Verlauf und „wieder da“; Zeit mit Ampel je Fehler. Gestrichen: Auswertung mit vier Kacheln, „Letzte Lerntage“, „Nur einmal passiert“, Tabelle „Letzte Fehler“, Zeitraum-Umschalter, „Erledigtes ansehen“, Fehlerart/Denk-Art und Tipp-Hinweis, technische Fußnoten. Übernommen: Kopf, Farben, schlanke Zeilen, „statt“-Darstellung, Lösungsweg nur auf Wunsch.
+Neu: Einheit ist die Etappe unter dem Flug (statt Thema/Lernkarte); Liste nur über der Schwelle; Auswahl und feste Leiste „Besprechung starten“; zwei Handlungen je Etappe (Besprechen, Beobachten); „Unter Beobachtung“ mit Auswahl; Verlauf und „wieder da“; Zeit mit Ampel je Fehler. Gestrichen: Auswertung mit vier Kacheln, „Letzte Lerntage“, „Nur einmal passiert“, Tabelle „Letzte Fehler“, Zeitraum-Umschalter, „Erledigtes ansehen“, Fehlerart/Denk-Art und Tipp-Hinweis, technische Fußnoten. Übernommen: Kopf, Farben, schlanke Zeilen, „statt“-Darstellung, Lösungsweg nur auf Wunsch.
 
 ## Datenbedarf (Server)
-Je Etappe (einheit_id + lernziel): Flug (thema_id, Name), Fehlerzahl und Antworten im Fenster (10 Lerntage bzw. letzte 20), Fehler je Stufe, Grund für „steht hier“ (Regel, die griff), Zustand (liste/weggelegt/besprochen/unter Schwelle) mit Datum, Verlauf (Daten der Besprechungen, Nachprüfung n von 3), Zahl neuer Fehler seit Besprechung. Je Fehler: Stufe, Aufgabe, eingegebene und richtige Antwort, Datum, Zeit gebraucht und übliche Zeit der Aufgabe/Stufe (oder fertige Ampel), Lösungsweg. Je Flug: falsch, Antworten, eigener Schnitt des Kindes ohne diesen Flug. Schreibend: Etappe weglegen, hochholen, Aufgaben für die Besprechung vormerken, Zuordnung zur Besprechung. Zahlendreher und Knobel-Aufgaben filtert der Server.
+Je Etappe (einheit_id + lernziel): Flug (thema_id, Name), Fehlerzahl und Antworten im Fenster (10 Lerntage bzw. letzte 20), Fehler je Stufe, Grund für „steht hier“ (Regel, die griff), Zustand (liste/beobachtet/besprochen/unter Schwelle) mit Datum, Verlauf (Daten der Besprechungen, Nachprüfung n von 3), Zahl neuer Fehler seit Besprechung. Je Fehler: Stufe, Aufgabe, eingegebene und richtige Antwort, Datum, Zeit gebraucht und übliche Zeit der Aufgabe/Stufe (oder fertige Ampel), Lösungsweg. Je Flug: falsch, Antworten, eigener Schnitt des Kindes ohne diesen Flug. Schreibend: Etappe beobachten, Aufgaben für die Besprechung vormerken, Zuordnung zur Besprechung. Zahlendreher und Knobel-Aufgaben filtert der Server.
 
 ## Offene Fragen (höchstens fünf)
 1. Reicht das Ankreuzen als „Vormerken“, oder soll „Besprechen“ je Etappe ein eigener Schritt sein, der die Auswahl bestätigt (jetzt: Kurzweg „alle wählen“)?
 2. Was soll „–“ merken (nichts, wie gewünscht, oder später wieder in Ruhe lassen für einen Tag)?
 3. Ab wann gilt die Zeit als „länger“ und „viel länger“ (Vorschlag 1,3× und 2×) und woher kommt „üblich“ – Kind selbst oder alle Kinder?
 4. Ab sieben Etappen nur den ersten Flug aufklappen – ist die Grenze richtig, oder immer alle Flüge zu?
-5. Soll die Unter Beobachtung nach Zustand (weggelegt, besprochen, einzeln) gegliedert werden oder bleibt eine Liste?
+5. Soll „Unter Beobachtung“ nach Zustand (beobachtet, besprochen, einzeln) gegliedert werden oder bleibt eine Liste?
 
 ## Prüfung (selbst, Chrome, Playwright)
 390: erste Handlung (Kästchen/Etappe tippen) im ersten Bildschirm sichtbar (unter dem festen App-Kopf, der am Handy rund 150 px braucht). Alle Knöpfe und Kästchen mindestens 44 × 44 px (gemessen in allen drei Breiten, Zustand „Etappe offen“). Kein Querrollen. Die Warum-Zeile und der Zeilenkopf nennen jede Angabe nur einmal; die Zeit-Legende steht einmal je aufgeklappter Etappe.
 
 ## 5b – Änderungen nach der Rückmeldung
-**Cockpit.** „Stehen lassen“ entfällt, es bleiben „Besprechen“ und „Beobachten“ (Unterzeile „erst bei neuem Fehler wieder zeigen“). Einheitliche Wörter: Zeile oben „5 Etappen zu besprechen · 12 unter Beobachtung“, unterer Bereich „Unter Beobachtung“, Zustände „beobachtet seit …“. Auch dort hat jede Etappe ein Kästchen; „Hochholen“ gibt es nicht mehr. Fehler dieser Etappen zeigt das Cockpit dort nicht einzeln; gewählt wird die ganze Etappe.
+**Cockpit.** „Stehen lassen“ entfällt, es bleiben „Besprechen“ und „Beobachten“ (Unterzeile „erst bei neuem Fehler wieder zeigen“). Einheitliche Wörter: Zeile oben „5 Etappen zu besprechen · 12 unter Beobachtung“, unterer Bereich „Unter Beobachtung“, Zustände „beobachtet seit …“. Auch dort hat jede Etappe ein Kästchen. Fehler dieser Etappen zeigt das Cockpit dort nicht einzeln; gewählt wird die ganze Etappe.
 
 **Besprechungsseite** (`besprechung.html`, Knopf „Besprechung starten · n gewählt“; Auswahl reist über `sessionStorage`).
 - Arbeitsblatt für die Stunde, ein Block je gewählter Etappe, untereinander; am Rechner links eine schmale Liste der Etappen mit Häkchen (ab 1000 px). Unten fest: „n von m besprochen“ und „Zurück zum Cockpit“.

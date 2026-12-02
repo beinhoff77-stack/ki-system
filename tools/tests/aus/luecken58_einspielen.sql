@@ -413,9 +413,11 @@ begin
                   case when (v_b->>'test_bereit')::boolean and not (f->>'test_bereit')::boolean then ' Test verliert' else '' end);
       end if;
     end loop;
-    -- Gegenprüfung 1357: je betroffenem Kind (Flugtest bestanden + neue Pflicht) NACH dem Einspielen, VOR der Landung: Nachtragstest, nicht bereit, offen enthält die neue Pflicht
+    -- Gegenprüfung 1357/1359: je betroffenem Kind (Flugtest bestanden + neue Pflicht) NACH dem Einspielen, VOR der Landung (nur Ersteinspielen, Zustand alt): Nachtragstest, nicht bereit, offen enthält die neue Pflicht
     for f in select jsonb_array_elements(x->'teile') loop
-      if (f->>'flugtest')::boolean and jsonb_array_length(f->'neue_pflicht') > 0 then
+      -- Gegenprüfung 1359: nur beim Ersteinspielen (alt -> neu). Im Zustand „neu“ (Nachprobe, Wiederanlauf) hat das Kind inzwischen Etappen gelandet:
+      -- neue_pflicht bleibt aus den Lernzielen des Pakets gefüllt, der erworbene Stand wird nur berichtet, nicht beanstandet.
+      if v_zustand = 'alt' and (f->>'flugtest')::boolean and jsonb_array_length(f->'neue_pflicht') > 0 then
         if f->>'test_art' is distinct from 'nachtrag' or (f->>'test_bereit')::boolean is distinct from false
            or not ((f->'offen') @> (f->'neue_pflicht')) or not ((f->'tb_offen') @> (f->'neue_pflicht')) then
           fehler := fehler || format('Kind %s Teil %s nach dem Einspielen: test_art %s, test_bereit %s, offen %s, offene Etappen %s (soll nachtrag, false, enthält %s)',

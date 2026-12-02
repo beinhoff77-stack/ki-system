@@ -87,3 +87,4 @@ vollständig, keine zweite Lesart; Zahlenbeispiele über `gegenrechnung.py` (Fel
 - Längenangleich (V-LL) bei BB8-007, -039, -062, -071, -103 (je ein Wort in einer falschen Option).
 Geprüft und belassen: BB8-016 („kein Modalwert“, wenn jeder Wert einmal vorkommt – wie der Vorgänger; die Lesart „alle sind Modalwerte“ ist keine Option),
 BB8-024 („etwa 95 %“ / „etwa 2,5 %“, Faustregel), BB8-047 (Begründung „einmal hinein, einmal hinaus“ für Klasse 5 anschaulich, nicht beweisend).
+- Nach dem Live-Lauf der B-Probe: auch die A-Probe mit untertransaktionsfester Schreibprüfung und Meldung unter 600 Zeichen (A-Einspiel-Paket unverändert).

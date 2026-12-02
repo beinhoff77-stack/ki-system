@@ -22,7 +22,7 @@
 -- -> je Einheit: Verweisprüfung 2 unmittelbar vor dem Sperren (neuer Verweis = Abbruch) -> Einheit 'geprueft', freigegeben = false, Einheit 'freigegeben' -> Nachprüfungen.
 -- Offener Verweis auf die alte Aufgabe: ausgegebene, nicht eingelöste Mischkarte (<24 h), laufende Testsitzung mit der Aufgabe, falscher 1. Anlauf ohne Folgeversuch (<2 h).
 -- Nebenwirkungsprüfung: (1) Trigger auf einheit/aufgabe/aufgabe_regel/aufgabe_fehlbild: Textsuche in der Funktion (kein Schreiben/Melden); (2) Trigger-Satz samt Funktionstext vorher = nachher;
--- (3) in KEINER Tabelle des Schemas schule steht eine von dieser Transaktion geschriebene Zeile (xmin) außer aufgabe (neu + gesperrt), aufgabe_regel, aufgabe_fehlbild, einheit;
+-- (3) in KEINER Tabelle des Schemas schule steht eine von dieser Transaktion (auch einer Untertransaktion: age(xmin) <= 0 und pg_xact_status in progress) geschriebene Zeile außer aufgabe (neu + gesperrt), aufgabe_regel, aufgabe_fehlbild, einheit;
 -- (4) Fingerabdruck (md5 über die Zeilen) der UNBERÜHRTEN Zeilen von aufgabe, einheit, aufgabe_regel, aufgabe_fehlbild vorher = nachher; (5) karte_ziel / karte_typen_noetig /
 -- karte_schwer_noetig / karte_anwenden_noetig (alle vier Pflicht) je betroffener Lernkarte vorher = nachher; (6) Zahl freigegebener Aufgaben je Einheit/Vorrat/Lernkarte gleich;
 -- (7) Einheitszeile nach dem Statuswechsel Spalte für Spalte gleich. GRENZEN (ehrlich): xmin sieht keine Löschungen, Sequenzänderungen, externe Effekte, fremde Schemas und nicht
@@ -473,7 +473,7 @@ begin
   if fp_vor is distinct from fp_nach then fehler := fehler || 'Fingerabdruck der unberührten Zeilen (aufgabe, einheit, aufgabe_regel, aufgabe_fehlbild, aufgabe_vtest) hat sich geändert (fremde Änderung oder Nebenwirkung)'::text; end if;
   erw := jsonb_build_object('aufgabe', n_neu_ges * 2, 'aufgabe_regel', n_regel_neu, 'aufgabe_fehlbild', n_fb_neu, 'einheit', (select count(*) from bb8a_e));
   for tab in select cl.relname from pg_class cl where cl.relnamespace = 'schule'::regnamespace and cl.relkind = 'r' order by 1 loop
-    execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using xid_;
+    execute format('select count(*) from schule.%I x where age(x.xmin) <= 0 and pg_xact_status((pg_current_xact_id()::text::bigint - age(x.xmin))::text::xid8) = ''in progress''', tab) into cnt;
     if cnt > 0 or erw ? tab then audit := audit || jsonb_build_object(tab, cnt); end if;
     if cnt <> coalesce((erw->>tab)::int, 0) then fehler := fehler || format('Tabelle schule.%s: %s von diesem Paket geschriebene Zeilen, erwartet %s (Nebenwirkung?)', tab, cnt, coalesce((erw->>tab)::int, 0)); end if;
   end loop;
@@ -486,11 +486,10 @@ begin
      or exists (select 1 from bb8a_p where zustand is distinct from 'neu' and zustand is distinct from 'fertig' and zustand is distinct from 'zurueckgestellt') then
     fehler := fehler || 'Zählprüfung: Zustände der Paare ergeben nicht die Gesamtzahl'::text; end if;
   if array_length(fehler, 1) > 0 then raise exception 'BB8A ABBRUCH, alles zurückgerollt (% Befunde): %', array_length(fehler, 1), array_to_string(fehler[1:40], ' | '); end if;
-  v_bericht := jsonb_build_object('paare', (select count(*) from bb8a_p), 'neu_eingefuegt', n_neu_ges, 'alte_gesperrt', n_gesperrt, 'schon_berichtigt', n_fertig, 'zurueckgestellt', to_jsonb(zurueck),
-    'regeln_neu', n_regel_neu, 'fehlbilder_neu', n_fb_neu, 'einheiten_geaendert', (select count(*) from bb8a_e), 'sollantworten_richtig', n_soll_ok, 'fehlantworten_gueltig_und_falsch', n_fb_ok,
-    'trigger', trg_nach, 'schreibzeilen_je_tabelle', audit, 'lernkarten_regeln_gleich', true, 'fingerabdruck_unberuehrter_zeilen_gleich', true, 'nf_s_vorhanden', true,
-    'grenzen', 'xmin sieht keine Löschungen, Sequenzänderungen, externe Effekte, fremde Schemas, nicht zuverlässig Untertransaktionen; Trigger-Textsuche sieht delegierte/dynamische Schreibvorgänge nicht; kein Fingerabdruck für versuch/karte_stand (laufende Kinder-Aktivität); Mischkarte nach Verweisprüfung 2 nur durch Lernpause ausgeschlossen',
-    'kennnummern_geprueft', true, 'alte_ids', (select jsonb_object_agg(bb, alt_id order by bb) from bb8a_p), 'fehler', 0);
+  v_bericht := jsonb_build_object('paare', (select count(*) from bb8a_p), 'neu_eingefuegt', n_neu_ges, 'alte_gesperrt', n_gesperrt, 'schon_berichtigt', n_fertig,
+    'zurueckgestellt', to_jsonb(zurueck), 'regeln_neu', n_regel_neu, 'fehlbilder_neu', n_fb_neu, 'einheiten_geaendert', (select count(*) from bb8a_e),
+    'sollantworten_richtig', n_soll_ok, 'fehlantworten_gueltig_und_falsch', n_fb_ok, 'schreibzeilen_je_tabelle', audit, 'lernkarten_regeln_gleich', true,
+    'fingerabdruck_unberuehrter_zeilen_gleich', true, 'kennnummern_geprueft', true, 'fehler', 0);
   raise exception 'PROBELAUF bestanden, ALLES zurückgerollt (nichts eingespielt): %', v_bericht::text;
 end $bb8a$;
 select count(*) filter (where freigegeben) as neu_gueltig, count(*) as neu_gesamt from schule.aufgabe where (einheit_id, reihenfolge) in ((8, 90708), (68, 90418), (68, 90419), (68, 90420), (54, 90708), (9, 90862), (9, 90863), (10, 90615), (10, 90616), (11, 90625), (12, 90831), (12, 90832), (12, 90833), (12, 90834), (56, 90615), (56, 90616), (56, 90617), (56, 90618), (56, 90619), (13, 90615), (14, 90615), (14, 90616), (2, 90708), (2, 90709), (15, 90010), (15, 90011), (17, 90780), (17, 90781), (17, 90782), (17, 90783), (17, 90784), (17, 90785), (19, 90708), (47, 90625), (47, 90626), (47, 90708), (57, 90621), (58, 90543), (48, 90615), (48, 90616), (48, 90617), (49, 90562), (49, 90615), (92, 90708), (20, 90708), (20, 90709), (20, 90710), (22, 90738), (22, 90739), (5, 90615), (25, 90615), (25, 90616), (25, 90617), (25, 90618), (27, 90708), (27, 90709), (75, 90405), (75, 90406), (75, 90407), (7, 90708), (304, 90615), (67, 90708), (51, 90615), (93, 90376), (65, 90615), (310, 90615), (53, 90536), (66, 90010), (32, 90615), (59, 90536), (34, 90708), (35, 90615), (112, 90113), (111, 90167), (72, 90391), (38, 90615), (38, 90616), (39, 90791), (39, 90792), (39, 90793), (41, 90559), (42, 90550), (42, 90551), (44, 90895), (44, 90896), (4, 90708), (4, 90709), (46, 90615), (12, 90835), (307, 90730));

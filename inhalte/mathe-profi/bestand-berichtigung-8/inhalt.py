@@ -84,6 +84,7 @@ dict(q='T:abbildungen.kongruenz#121',
  c=[]),
 
 dict(q='T:abbildungen.vektoren#71',
+ aus='Einheit 69 ist live nicht freigegeben (BB8B-Probelauf 02.12.: „Einheit ist nicht freigegeben“); die Kinder sehen diese Einheit nicht. Ausgesetzt, Kennung und Platz reserviert.',
  f='P(1 | 2) wird erst mit v = (3 | 0) und dann mit w = (0 | −5) verschoben. Man könnte auch erst w und dann v nehmen. Warum kommt beide Male derselbe Bildpunkt heraus?',
  r='Weil sich die Summen 1 + 3 + 0 und 2 + 0 + (−5) beim Tauschen der Summanden nicht ändern.',
  x=[
@@ -625,6 +626,7 @@ dict(q='T:funktionen.quadratisch#237',
  c=[('2**2+1', '5'), ('2*2**2-2*2+1', '5')]),
 
 dict(q='T:funktionen.scharen#85',
+ aus='Einheit 71 ist live nicht freigegeben (BB8B-Probelauf 02.12.: „Einheit ist nicht freigegeben“); die Kinder sehen diese Einheit nicht. Ausgesetzt, Kennung und Platz reserviert.',
  f='Welche Gerade durch Z(1 | −2) gehört nicht zum Geradenbüschel y = m · (x − 1) − 2, und warum?',
  r='Die Parallele zur y-Achse x = 1, weil sie keine Steigung hat.',
  x=[
@@ -640,6 +642,7 @@ dict(q='T:funktionen.scharen#85',
  c=[('1*(0-1)-2', '-3'), ('-2*(0-1)-2', '0')]),
 
 dict(q='T:funktionen.scharen#94',
+ aus='Einheit 71 ist live nicht freigegeben (BB8B-Probelauf 02.12.: „Einheit ist nicht freigegeben“); die Kinder sehen diese Einheit nicht. Ausgesetzt, Kennung und Platz reserviert.',
  f='Welche Gerade durch Z(−3 | 2) gehört nicht zum Geradenbüschel y = m · (x + 3) + 2, und warum?',
  r='Die Parallele zur y-Achse x = −3, weil eine senkrechte Gerade keine Steigung m hat.',
  x=[
@@ -655,6 +658,7 @@ dict(q='T:funktionen.scharen#94',
  c=[('2*(0+3)+2', '8'), ('(-2/3)*(0+3)+2', '0')]),
 
 dict(q='T:funktionen.transformation#217',
+ aus='Einheit 73 ist live nicht freigegeben (BB8B-Probelauf 02.12.: „Einheit ist nicht freigegeben“); die Kinder sehen diese Einheit nicht. Ausgesetzt, Kennung und Platz reserviert.',
  f='Es ist g(x) = f(x − 2) + 5. Welcher Punkt des Graphen von f wird dabei auf sich selbst abgebildet?',
  r='Keiner, weil jeder Punkt (x | y) nach (x + 2 | y + 5) wandert, also immer woandershin.',
  x=[
@@ -1155,6 +1159,7 @@ dict(q='T:gleichungen.quadratisch#288',
  c=[('4+5+4+5', '18'), ('4*5', '20'), ('5*5', '25'), ('4*4', '16'), ('8**2-4*20', '-16')]),
 
 dict(q='T:gleichungen.reinquadratisch#8',
+ aus='Einheit 74 ist live nicht freigegeben (BB8B-Probelauf 02.12.: „Einheit ist nicht freigegeben“); die Kinder sehen diese Einheit nicht. Ausgesetzt, Kennung und Platz reserviert.',
  f='Warum ist √(36 + 64) nicht dasselbe wie √36 + √64?',
  r='Weil √(36 + 64) = √100 = 10 ist, aber √36 + √64 = 6 + 8 = 14.',
  x=[
@@ -1170,6 +1175,7 @@ dict(q='T:gleichungen.reinquadratisch#8',
  c=[('36+64', '100'), ('6+8', '14'), ('10**2', '100')]),
 
 dict(q='T:gleichungen.reinquadratisch#113',
+ aus='Einheit 74 ist live nicht freigegeben (BB8B-Probelauf 02.12.: „Einheit ist nicht freigegeben“); die Kinder sehen diese Einheit nicht. Ausgesetzt, Kennung und Platz reserviert.',
  f='Wie viele Lösungen hat 4x² + 7 = 7, und warum?',
  r='Genau eine: 4x² = 0, also x² = 0 und damit nur x = 0.',
  x=[
@@ -1320,6 +1326,7 @@ dict(q='T:groessen.proportional#253',
  c=[('2000/50', '40'), ('2000/50*40', '1600')]),
 
 dict(q='T:groessen.verhaeltnisse#33',
+ aus='Einheit 79 ist live nicht freigegeben (BB8B-Probelauf 02.12.: „Einheit ist nicht freigegeben“); die Kinder sehen diese Einheit nicht. Ausgesetzt, Kennung und Platz reserviert.',
  f='Warum lässt sich das Verhältnis 14 : 25 nicht weiter kürzen?',
  r='Weil 14 die Teiler 1, 2, 7, 14 und 25 die Teiler 1, 5, 25 hat; gemeinsam ist nur die 1.',
  x=[
@@ -1440,6 +1447,7 @@ dict(q='T:sonder.optimierung#140',
  c=[('6+0', '6'), ('4+3', '7'), ('3*4+2*3', '18')]),
 
 dict(q='T:stochastik.bedingt#188',
+ aus='Einheit 82 ist live nicht freigegeben (BB8B-Probelauf 02.12.: „Einheit ist nicht freigegeben“); die Kinder sehen diese Einheit nicht. Ausgesetzt, Kennung und Platz reserviert.',
  f='In einer Klasse sind 12 Kinder im Chor (A) und 12 in der Theatergruppe (B); 5 Kinder sind in beiden. Warum ist hier P(A | B) = P(B | A)?',
  r='Weil beide 5 : 12 sind: Der Zähler ist gleich, und A und B haben gleich viele Kinder.',
  x=[

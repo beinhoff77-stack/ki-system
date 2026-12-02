@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Einstellungen für Eltern und Lehrer – Entwurf 2 (Entwurf)</title>
+<!-- Entwurf: echte style.css der App, erfundene Kinder und Werte, reines JS, kein Server. -->
+<link rel="stylesheet" href="../../../../style.css">
+<style>
+.es { max-width: 880px; margin: 8px auto 0; padding: 0 0 110px; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.es button, .es input { font: inherit; }
+.es button:focus-visible, .es input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.es-kopf { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .es-kopf p { margin: 0; color: var(--muted); font-size: 13px; flex: 1; min-width: 220px; }
+.es-kopf a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; font-size: 13px; }
+.eg { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.eg.zeile { box-shadow: inset 4px 0 0 #5f87ad; }
+.egh { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 14px; border: 0; background: none; text-align: left; color: var(--text); cursor: pointer; }
+.egh i { font-style: normal; color: var(--muted); font-size: 11px; width: 12px; flex: none; }
+.egh .t { flex: 1; min-width: 0; display: grid; gap: 1px; } .egh .t b { font-size: 15px; } .egh .t b em { font-style: normal; font-weight: 500; font-size: 12px; color: var(--muted); margin-left: 6px; }
+.egh .t span { font-size: 12.5px; color: var(--muted); line-height: 1.35; } .egh[aria-expanded="true"] .t span.k { display: none; }
+.badge { flex: none; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; white-space: nowrap; } .badge.neu { background: #E3EDF8; color: #1F5FA8; } .badge.ab { background: #FDF0D6; color: #8a5a00; }
+.egb { border-top: 1px solid var(--border); padding: 4px 14px 10px; }
+.egi { margin: 8px 0 4px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.er { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; min-height: 52px; padding: 4px 0; border-top: 1px solid #EDE8DB; } .er:first-of-type { border-top: 0; }
+.er.neu { background: linear-gradient(90deg, #EEF4FB, transparent); box-shadow: -14px 0 0 #EEF4FB; }
+.er .l { font-size: 14px; line-height: 1.35; } .er .h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 12px; color: var(--muted); }
+.er .h .ab { color: #8a5a00; font-weight: 700; } .er .h button { border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 12.5px; min-height: 44px; padding: 0 2px; text-decoration: underline; text-underline-offset: 3px; }
+.er .h .neutxt { color: #1F5FA8; font-weight: 700; }
+.st { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 12px; background: #fff; overflow: hidden; }
+.st button { width: 44px; height: 44px; border: 0; background: #F4F1E8; color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; padding: 0; } .st button:disabled { color: #b5b0a1; cursor: not-allowed; }
+.st .w { display: grid; min-width: 62px; text-align: center; } .st input { width: 62px; height: 28px; border: 0; text-align: center; font-size: 16px; font-weight: 700; color: var(--text); background: none; padding: 0; -moz-appearance: textfield; } .st input::-webkit-outer-spin-button, .st input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.st .u { font-size: 10.5px; color: var(--muted); height: 14px; line-height: 14px; margin-top: -4px; }
+.sw { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 88px; border: 1px solid var(--border); border-radius: 999px; background: #fff; padding: 0 12px 0 8px; color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer; }
+.sw .k { width: 34px; height: 20px; border-radius: 999px; background: #CFCABB; position: relative; flex: none; } .sw .k::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .12s; }
+.sw[aria-checked="true"] .k { background: #0E9F6E; } .sw[aria-checked="true"] .k::after { left: 16px; }
+.dt { min-height: 44px; border: 1px solid var(--border); border-radius: 12px; padding: 0 8px; font-size: 14px; background: #fff; color: var(--text); }
+.kw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0 2px; }
+.kw .chip { min-height: 44px; border: 1px solid var(--border); border-radius: 999px; background: #fff; padding: 0 14px; font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer; } .kw .chip[aria-pressed="true"] { background: #22372e; color: #fff; border-color: #22372e; } .kw .chip small { font-weight: 400; opacity: .75; margin-left: 4px; }
+.kv { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 0 2px; align-items: center; font-size: 12.5px; color: var(--muted); } .kv .uebernehmen { min-height: 44px; border: 1px solid var(--accent); color: var(--accent); background: #fff; border-radius: 12px; padding: 0 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.pv { margin: 6px 0 2px; padding: 8px 10px; border-radius: 10px; background: #F2F0E9; font-size: 13px; color: var(--text); } .pv b { font-size: 16px; } .pv span { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.egf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 4px; font-size: 12.5px; color: var(--muted); border-top: 1px solid #EDE8DB; margin-top: 4px; } .egf button { border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 13px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0 2px; }
+.vl { margin: 0 0 6px; padding: 0; list-style: none; font-size: 12.5px; } .vl li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 2px 8px; padding: 6px 0; border-top: 1px solid #EDE8DB; color: var(--muted); } .vl li b { color: var(--text); font-weight: 600; } .vl .leer { display: block; }
+.stt { display: grid; gap: 0; } .stt .sg { margin: 10px 0 0; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); } .stt .sk { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); padding: 8px 0 4px; }
+@media (min-width: 880px) { .stt .zw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; } }
+.inr dl { margin: 6px 0 0; display: grid; gap: 0; } .inr dt { font-weight: 700; font-size: 13.5px; padding-top: 10px; border-top: 1px solid #EDE8DB; } .inr dt:first-child { border-top: 0; padding-top: 4px; } .inr dd { margin: 2px 0 8px; color: var(--muted); font-size: 12.5px; line-height: 1.45; } .inr .nur { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: #5F6B66; background: #EDE8DB; border-radius: 5px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; }
+.leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -6px 18px rgba(34,55,46,.1); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); } .leiste[hidden] { display: none; }
+.leiste div { max-width: 880px; margin: 0 auto; display: flex; align-items: center; gap: 8px; } .leiste .n { flex: 1; font-weight: 700; font-size: 14px; } .leiste button { min-height: 44px; border-radius: 12px; padding: 0 16px; font-weight: 700; font-size: 14px; cursor: pointer; } .leiste .vw { border: 1px solid var(--border); background: #fff; color: var(--text); } .leiste .sp { border: 0; background: #22372e; color: #fff; }
+.es-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 78px; z-index: 31; background: #22372e; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: calc(100% - 24px); } .es-toast[hidden] { display: none; }
+
+.bl-hg { position: fixed; inset: 0; z-index: 40; background: rgba(34,55,46,.45); display: flex; align-items: flex-end; justify-content: center; } .bl-hg[hidden] { display: none; }
+.bl { background: var(--surface); width: 100%; max-width: 560px; max-height: 86vh; display: flex; flex-direction: column; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.2); }
+@media (min-width: 700px) { .bl-hg { align-items: center; } .bl { border-radius: 18px; max-height: 80vh; } }
+.bl h2 { margin: 0; padding: 16px 16px 4px; font-size: 17px; } .bl .sub { margin: 0; padding: 0 16px 8px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.bl .inh { overflow: auto; padding: 0 16px 8px; min-height: 0; }
+.bl .kd { border-top: 1px solid var(--border); padding: 8px 0; } .bl .kd b { font-size: 14px; } .bl .kd ul { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; } .bl .kd li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; } .bl .kd li > span:last-child { white-space: nowrap; font-weight: 700; } .bl .kd li .al { color: var(--muted); font-weight: 500; text-decoration: line-through; margin-right: 4px; } .bl .kd p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.bl .fuss { display: flex; gap: 8px; justify-content: flex-end; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); } .bl .fuss button { min-height: 44px; border-radius: 12px; padding: 0 18px; font-weight: 700; font-size: 14px; cursor: pointer; } .bl .fuss .ab { border: 1px solid var(--border); background: #fff; color: var(--text); } .bl .fuss .ok { border: 0; background: #22372e; color: #fff; } .bl .fuss .ok:disabled { background: #b5b0a1; cursor: not-allowed; }
+@media (max-width: 420px) { .bl .fuss button { flex: 1; } }
+.fehler { color: #B3261E; font-size: 12px; font-weight: 600; }
+</style>
+</head>
+<body data-area="lernen">
+<nav class="area-nav" aria-label="App-Bereiche">
+  <a class="system-brand" href="#"><span aria-hidden="true">✳</span> KI-System</a>
+  <div class="area-switch"><a href="#" data-area="council">Council</a><a href="#" data-area="unterkunft">Reisen</a><a href="#" data-area="lernen" aria-current="page">Lernen</a></div>
+  <a class="area-home" href="#">Bereiche <span aria-hidden="true">↗</span></a>
+</nav>
+<header class="top">
+  <button class="iconbtn" id="btn-back" aria-label="Zurück zu „Was ist los?“">‹</button>
+  <h1 id="title">Einstellungen</h1>
+</header>
+<main id="main" class="view"><div class="es" id="es"></div></main>
+<div class="leiste" id="leiste" hidden role="region" aria-label="Ungespeicherte Änderungen"><div><span class="n" id="ln"></span><button type="button" class="vw" data-a="verwerfen">Verwerfen</button><button type="button" class="sp" data-a="speichern">Speichern</button></div></div>
+<div class="bl-hg" id="blatt" hidden><div class="bl" role="dialog" aria-modal="true" aria-labelledby="bl-t"></div></div>
+<div class="es-toast" id="toast" role="status" hidden></div>
+<script src="daten.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const P = new URLSearchParams(location.search);
+const FELD = {}; GRUPPEN.forEach((g) => g.felder.forEach((f) => { if (f.id) FELD[f.id] = f; }));
+const scopeVon = (g, kind) => (g.id === 'besprechen' ? kind : 'alle');
+const key = (sc, id) => sc + ':' + id;
+const SAVED = {}, CUR = {};
+KINDER.forEach((k) => GRUPPEN[0].felder.forEach((f) => { SAVED[key(k.id, f.id)] = (SEED_KIND[k.id] || {})[f.id] ?? f.std; }));
+GRUPPEN.slice(1).forEach((g) => g.felder.forEach((f) => { if (f.id) SAVED[key('alle', f.id)] = f.std; }));
+Object.assign(CUR, SAVED);
+const S = { open: new Set(), hist: new Set(), kind: 'tk', zuletzt: {}, verlauf: JSON.parse(JSON.stringify(VERLAUF)), focus: null };
+GRUPPEN.forEach((g) => { S.zuletzt[g.id] = g.zuletzt; });
+if (P.get('auf') === '1') GRUPPEN.forEach((g) => S.open.add(g.id)); if (P.get('g')) S.open.add(P.get('g')); if (P.get('inn') === '1') S.open.add('innen'); if (P.get('hist')) S.hist.add(P.get('hist')); if (P.get('kind')) S.kind = P.get('kind');
+const toast = (t) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3200); };
+const get = (g) => (id) => CUR[key(scopeVon(g, S.kind), id)];
+const grenze = (g, f) => (f.grenze ? f.grenze(get(g)) : [f.min, f.max]);
+const fmtD = (iso) => { const [y, m, d] = iso.split('-'); return `${+d}.${+m}.${y}`; };
+const wert = (f, v) => (f.typ === 'schalter' ? (v ? 'an' : 'aus') : f.typ === 'datum' ? fmtD(v) : `${v}${f.einheit && f.einheit.length < 3 ? ' ' + f.einheit : ''}`);
+const anzeige = (f, v) => (f.typ === 'schalter' ? (v ? 'ja' : 'nein') : wert(f, v));
+const abw = (sc, f) => CUR[key(sc, f.id)] !== f.std;
+const neu = (sc, f) => CUR[key(sc, f.id)] !== SAVED[key(sc, f.id)];
+function felderVon(g) { return g.felder.filter((f) => f.id); }
+function scopes(g) { return g.id === 'besprechen' ? KINDER.map((k) => k.id) : ['alle']; }
+function zaehle(g, sc) { return felderVon(g).filter((f) => (sc ? [sc] : scopes(g)).some((s) => neu(s, f))).length; }
+function gesamt() { return GRUPPEN.reduce((a, g) => a + zaehle(g), 0); }
+function kurz(g) {
+  const w = (id) => CUR[key(scopeVon(g, S.kind), id)];
+  if (g.id === 'besprechen') { const an = ['knobel', 'berichtigt', 'zahlendreher', 'ftdoppelt', 'expedition', 'zweitage'].filter((x) => w(x)).length; return `${KINDER.find((k) => k.id === S.kind).name}: ab ${w('ab')} Fehlern in ${w('tage')} Lerntagen · ${an} von 6 Zusatzregeln an`; }
+  if (g.id === 'wiederholung') return `Runde höchstens ${w('rmax')} (bis Kl. 6: ${w('rmax6')}, mind. ${w('rmin')}) · Mischaufgabe jede ${w('mix')}. Karte (bis Kl. 6: ${w('mix6')}.) · ab ${w('mixab')} Etappen`;
+  if (g.id === 'tests') return `Nachtest ${w('nachtest') ? 'an' : 'aus'} · bestanden ab ${w('best')} % · Rückreise unter ${w('rueck')} % · Stufe voran: ${w('stufe') ? 'an' : 'aus'}`;
+  if (g.id === 'sterne') return `Übung ${w('s_ueb')} · Wiederholung ${w('s_wdh')} · Test ${w('s_test')} · Knobel ${w('s_knobel')} · Landung ${w('s_l0')}/${w('s_l1')}/${w('s_l2')} · Flug ${w('s_flug')}`;
+  return `Kalender ${w('a_an') ? 'an' : 'aus'} · höchstens ${w('a_je')} Türchen je Tag · ${fmtD(w('a_start'))}–${fmtD(w('a_sicht'))} · Tauschkarte ${w('a_tausch') ? 'an' : 'aus'}`;
+}
+function vorschau() { const w = (id) => CUR[key(S.kind, id)]; const n = 8 + (2 - w('ab')) * 2 + (w('tage') - 10) * 0.1 + 1.5 * w('knobel') + w('berichtigt') + w('zahlendreher') - 1.5 * (1 - w('ftdoppelt')) + w('expedition') - 1.5 * (1 - w('zweitage')); return Math.max(0, Math.round(n)); }
+function steuer(g, f, sc) {
+  const v = CUR[key(sc, f.id)], id = `${sc}-${f.id}`, lab = esc(f.label);
+  if (f.typ === 'schalter') return `<button type="button" class="sw" role="switch" aria-checked="${!!v}" aria-label="${lab}" data-a="sw" data-f="${f.id}" data-s="${sc}"><span class="k" aria-hidden="true"></span>${v ? 'an' : 'aus'}</button>`;
+  if (f.typ === 'datum') return `<input class="dt" type="date" value="${v}" aria-label="${lab}" data-a="dt" data-f="${f.id}" data-s="${sc}">`;
+  const [lo, hi] = grenze(g, f);
+  return `<span class="st" role="group" aria-label="${lab}"><button type="button" aria-label="weniger" data-a="minus" data-f="${f.id}" data-s="${sc}" ${v <= lo ? 'disabled' : ''}>−</button><span class="w"><input type="number" inputmode="numeric" min="${lo}" max="${hi}" step="${f.step}" value="${v}" aria-label="${lab}" data-a="zahl" data-f="${f.id}" data-s="${sc}"><span class="u">${esc(f.einheit)}</span></span><button type="button" aria-label="mehr" data-a="plus" data-f="${f.id}" data-s="${sc}" ${v >= hi ? 'disabled' : ''}>+</button></span>`;
+}
+function zeile(g, f, sc, mitHilfe = true) {
+  const [lo, hi] = grenze(g, f), n = neu(sc, f), a = abw(sc, f);
+  const bereich = f.typ === 'zahl' ? `erlaubt ${lo}–${hi}` : '';
+  const std = f.typ === 'datum' ? 'Standard ' + fmtD(f.std) : 'Standard ' + wert(f, f.std);
+  return `<div class="er${n ? ' neu' : ''}"><div><div class="l">${esc(f.label)}</div><div class="h">${mitHilfe && f.hilfe ? `<span>${esc(f.hilfe)}</span>` : ''}${bereich ? `<span>${bereich}</span>` : ''}${a ? `<span class="ab">weicht ab · ${std}</span><button type="button" data-a="std" data-f="${f.id}" data-s="${sc}" aria-label="${esc(f.label)} auf Standard zurücksetzen">zurücksetzen</button>` : ''}${n ? '<span class="neutxt">neu, nicht gespeichert</span>' : ''}</div></div>${steuer(g, f, sc)}</div>`;
+}
+function sterne(g) {
+  let o = '<div class="stt"><div class="sk"><span>Aktion</span><span>Sterne</span></div><div class="zw">', gr = '';
+  g.felder.forEach((f) => { if (f.gruppe) { gr = f.gruppe; o += `<div><p class="sg">${esc(f.gruppe)}</p>`; return; } o += zeileSt(g, f); });
+  // einfache Struktur: Gruppenüberschrift + Zeilen, in zwei Spalten ab 880 px
+  return o.replace(/<div><p class="sg">/g, '</div><div><p class="sg">').replace('</div><div><p class="sg">', '<div><p class="sg">') + '</div></div></div>';
+}
+function zeileSt(g, f) {
+  const sc = 'alle', n = neu(sc, f), a = abw(sc, f);
+  return `<div class="er${n ? ' neu' : ''}"><div><div class="l">${esc(f.label)}</div>${a || n ? `<div class="h">${a ? `<span class="ab">weicht ab · Standard ${f.std}</span><button type="button" data-a="std" data-f="${f.id}" data-s="alle" aria-label="${esc(f.label)} auf Standard zurücksetzen">zurücksetzen</button>` : ''}${n ? '<span class="neutxt">neu</span>' : ''}</div>` : ''}</div>${steuer(g, f, sc)}</div>`;
+}
+function gruppe(g) {
+  const o = S.open.has(g.id), sc = scopeVon(g, S.kind), nn = zaehle(g), na = scopes(g).reduce((a, s) => a + felderVon(g).filter((f) => abw(s, f)).length, 0);
+  let body = '';
+  if (o) {
+    let inh = '';
+    if (g.id === 'besprechen') {
+      const k = KINDER.find((x) => x.id === S.kind), andere = KINDER.filter((x) => x.id !== S.kind);
+      inh += `<div class="kw" role="group" aria-label="Kind wählen">${KINDER.map((x) => `<button type="button" class="chip" aria-pressed="${x.id === S.kind}" data-a="kind" data-k="${x.id}">${esc(x.name)}<small>${x.info}${zaehle(g, x.id) ? ' · ●' : ''}</small></button>`).join('')}</div>`;
+      inh += g.felder.map((f) => zeile(g, f, sc)).join('');
+      inh += `<div class="pv" aria-live="polite">Mit diesen Werten stünden bei ${esc(k.name)} etwa <b>${vorschau()}</b> Etappen oben.<span>Platzhalterzahl im Entwurf; der Server rechnet sie aus den echten Antworten.</span></div>`;
+      inh += `<div class="kv"><span>Diese Werte übernehmen:</span>${andere.map((x) => `<button type="button" class="uebernehmen" data-a="uebernehmen" data-k="${x.id}">für ${esc(x.name)}</button>`).join('')}<button type="button" class="uebernehmen" data-a="uebernehmen" data-k="alle">für alle meine Kinder</button></div>`;
+    } else if (g.id === 'sterne') inh += sterne(g);
+    else inh += g.felder.map((f) => zeile(g, f, sc)).join('');
+    const h = S.hist.has(g.id), v = S.verlauf[g.id];
+    inh += `<div class="egf"><span>${S.zuletzt[g.id] ? `zuletzt geändert am ${S.zuletzt[g.id]}` : 'noch nie geändert'}</span><button type="button" data-a="hist" data-g="${g.id}" aria-expanded="${h}">${h ? 'Verlauf ausblenden' : 'Änderungen ansehen'}</button></div>`;
+    if (h) inh += v.length ? `<ul class="vl">${v.map((r) => `<li><span>${r[0]}</span><span><b>${esc(r[2])}</b> · ${esc(r[1])} · ${esc(r[3])}</span></li>`).join('')}</ul>` : '<ul class="vl"><li><span class="leer">Noch keine Änderungen.</span></li></ul>';
+    body = `<div class="egb"><p class="egi">${esc(g.info)}</p>${inh}</div>`;
+  }
+  return `<section class="eg${nn ? ' zeile' : ''}" aria-label="${esc(g.titel)}"><button type="button" class="egh" data-a="auf" data-g="${g.id}" aria-expanded="${o}"><i aria-hidden="true">${o ? '▾' : '▸'}</i><span class="t"><b>${esc(g.titel)}<em>${g.wer}</em></b><span class="k">${esc(kurz(g))}</span></span>${nn ? `<span class="badge neu">${nn} neu</span>` : na ? `<span class="badge ab">${na} weicht ab</span>` : ''}</button>${body}</section>`;
+}
+function innen() {
+  const o = S.open.has('innen');
+  return `<section class="eg inr" aria-label="Innere Regeln"><button type="button" class="egh" data-a="auf" data-g="innen" aria-expanded="${o}"><i aria-hidden="true">${o ? '▾' : '▸'}</i><span class="t"><b>Innere Regeln<em>nur zum Ansehen</em></b><span class="k">${INNEN.length} feste Regeln der App, nicht änderbar</span></span></button>${o ? `<div class="egb"><p class="egi">Diese Regeln sind fest eingebaut. Hier steht, was sie tun und warum.</p><dl>${INNEN.map((r) => `<dt>${esc(r[0])}<span class="nur">fest</span></dt><dd>${esc(r[1])}</dd>`).join('')}</dl></div>` : ''}</section>`;
+}
+function zeichne() {
+  const f = document.activeElement && document.activeElement.dataset ? { a: document.activeElement.dataset.a, f: document.activeElement.dataset.f, s: document.activeElement.dataset.s, g: document.activeElement.dataset.g, k: document.activeElement.dataset.k } : null;
+  $('#es').innerHTML = `<div class="es-kopf"><p>Alles Einstellbare an einer Stelle. Änderungen werden gesammelt und erst unten mit „Speichern“ übernommen.</p><a href="#">Zu „Was ist los?“ ›</a></div>${GRUPPEN.map(gruppe).join('')}${innen()}`;
+  const n = gesamt(); $('#leiste').hidden = n === 0; $('#ln').textContent = `${n} ${n === 1 ? 'Änderung' : 'Änderungen'}`;
+  if (f && f.a) { const q = Object.entries({ a: f.a, f: f.f, s: f.s, g: f.g, k: f.k }).filter(([, v]) => v).map(([k, v]) => `[data-${k}="${v}"]`).join(''); const el = document.querySelector('#es ' + q); if (el && !el.disabled) el.focus(); }
+}
+function setze(sc, id, v) { const f = FELD[id], g = GRUPPEN.find((x) => x.felder.includes(f)); if (f.typ === 'zahl') { const [lo, hi] = grenze(g, f); v = Math.min(hi, Math.max(lo, Math.round(+v / f.step) * f.step)); if (isNaN(v)) v = f.std; } CUR[key(sc, id)] = v; }
+document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.a === 'zahl' || t.dataset.a === 'dt') { setze(t.dataset.s, t.dataset.f, t.dataset.a === 'dt' ? t.value : t.value); zeichne(); } });
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, id = t.dataset.f, sc = t.dataset.s;
+  if (a === 'auf') { const g = t.dataset.g; S.open.has(g) ? S.open.delete(g) : S.open.add(g); }
+  else if (a === 'hist') { const g = t.dataset.g; S.hist.has(g) ? S.hist.delete(g) : S.hist.add(g); }
+  else if (a === 'kind') S.kind = t.dataset.k;
+  else if (a === 'sw') setze(sc, id, !CUR[key(sc, id)]);
+  else if (a === 'plus') setze(sc, id, CUR[key(sc, id)] + FELD[id].step);
+  else if (a === 'minus') setze(sc, id, CUR[key(sc, id)] - FELD[id].step);
+  else if (a === 'std') setze(sc, id, FELD[id].std);
+  else if (a === 'uebernehmen') { oeffneBlatt(t.dataset.k); return; }
+  else if (a === 'verwerfen') { Object.assign(CUR, SAVED); toast('Änderungen verworfen.'); }
+  else if (a === 'speichern') {
+    GRUPPEN.forEach((g) => { let ch = false; scopes(g).forEach((s) => felderVon(g).forEach((f) => { if (neu(s, f)) { ch = true; S.verlauf[g.id].unshift([HEUTE, s === 'alle' ? 'alle' : KINDER.find((x) => x.id === s).name, f.label, `${anzeige(f, SAVED[key(s, f.id)])} → ${anzeige(f, CUR[key(s, f.id)])}`]); } })); if (ch) S.zuletzt[g.id] = HEUTE; });
+    Object.assign(SAVED, CUR); toast('Gespeichert. Der Verlauf der Gruppen ist ergänzt.'); }
+  zeichne();
+});
+
+let BL = null;
+function blattDaten(k) {
+  const ziele = k === 'alle' ? KINDER.filter((x) => x.id !== S.kind) : [KINDER.find((x) => x.id === k)];
+  return ziele.map((z) => ({ z, diffs: GRUPPEN[0].felder.filter((f) => CUR[key(z.id, f.id)] !== CUR[key(S.kind, f.id)]).map((f) => [f, CUR[key(z.id, f.id)], CUR[key(S.kind, f.id)]]) }));
+}
+function oeffneBlatt(k) {
+  const quelle = KINDER.find((x) => x.id === S.kind), d = blattDaten(k), n = d.reduce((a, x) => a + x.diffs.length, 0);
+  BL = { k, opener: document.activeElement };
+  const titel = k === 'alle' ? 'Für alle meine Kinder übernehmen?' : `Für ${d[0].z.name} übernehmen?`;
+  $('#blatt .bl').innerHTML = `<h2 id="bl-t">${esc(titel)}</h2><p class="sub">Die Besprech-Regeln von ${esc(quelle.name)} ersetzen die Werte ${k === 'alle' ? 'der anderen Kinder' : 'von ' + esc(d[0].z.name)}. Danach sind sie nur vorgemerkt; gespeichert wird erst unten mit „Speichern“.</p><div class="inh">${d.map((x) => `<div class="kd"><b>${esc(x.z.name)}</b>${x.diffs.length ? `<ul>${x.diffs.map(([f, alt, neu]) => `<li><span>${esc(f.label)}</span><span><span class="al">${esc(anzeige(f, alt))}</span>→ ${esc(anzeige(f, neu))}</span></li>`).join('')}</ul>` : '<p>Schon gleich, nichts zu ändern.</p>'}</div>`).join('')}</div><div class="fuss"><button type="button" class="ab" data-b="abbrechen">Abbrechen</button><button type="button" class="ok" data-b="ok" ${n ? '' : 'disabled'}>Übernehmen${n ? ` (${n})` : ''}</button></div>`;
+  $('#blatt').hidden = false; document.body.style.overflow = 'hidden'; $('#blatt [data-b="abbrechen"]').focus();
+}
+function schliesseBlatt(ok) {
+  if (!BL) return; const b = BL; BL = null;
+  if (ok) { const d = blattDaten(b.k); d.forEach((x) => x.diffs.forEach(([f]) => { CUR[key(x.z.id, f.id)] = CUR[key(S.kind, f.id)]; })); toast(`Vorgemerkt für ${b.k === 'alle' ? 'alle meine Kinder' : d[0].z.name}. Mit „Speichern“ übernehmen.`); }
+  $('#blatt').hidden = true; document.body.style.overflow = ''; zeichne(); const el = b.opener && b.opener.dataset ? document.querySelector(`#es [data-a="uebernehmen"][data-k="${b.opener.dataset.k}"]`) : null; if (el) el.focus();
+}
+$('#blatt').addEventListener('click', (e) => { if (e.target.id === 'blatt') { schliesseBlatt(false); return; } const b = e.target.closest('[data-b]'); if (b) schliesseBlatt(b.dataset.b === 'ok'); });
+document.addEventListener('keydown', (e) => { if (!BL) return; if (e.key === 'Escape') schliesseBlatt(false); if (e.key === 'Tab') { const f = [...document.querySelectorAll('#blatt button:not(:disabled)')]; if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } });
+document.getElementById('btn-back').addEventListener('click', () => toast('Zurück zur Karte „Verwalten“ auf „Was ist los?“.'));
+if (P.get('demo') === '1') { CUR[key('tk', 'ab')] = 3; CUR[key('tk', 'knobel')] = true; CUR[key('alle', 's_knobel')] = 35; }
+zeichne();
+if (P.get('blatt')) { S.open.add('besprechen'); zeichne(); oeffneBlatt(P.get('blatt')); }
+</script>
+</body>
+</html>

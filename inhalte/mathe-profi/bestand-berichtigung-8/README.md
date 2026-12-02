@@ -72,3 +72,18 @@ eingespielt, Antwortprobe im Paket, Vorrat je Etappe gleich, zweiter Lauf schon 
 - Nur die BB8B-Probe: Schreibprüfung auch in einer Untertransaktion richtig (Zeilen mit age(xmin) ≤ 0 und pg_xact_status = in progress statt xmin = oberste
   xid), Abschlussmeldung unter 600 Zeichen (ohne alte_ids, Trigger-Liste, Grenzen). Der Test lässt die Probe zusätzlich in einem umschließenden
   EXCEPTION-Block laufen.
+
+## Nach der Gegenprüfung 1351 (fachlich)
+Alle 114 Aufgaben (A und B) einzeln fachlich nachgelesen: richtige Option richtig und richtig begründet, jede falsche Option falsch, Voraussetzungen
+vollständig, keine zweite Lesart; Zahlenbeispiele über `gegenrechnung.py` (Feld c) und von Hand. Geändert:
+- BB8-092 (Freigabehindernis): Radius 4 cm über den Abstand der Seitenkanten zur Achse (nicht „jeder Randpunkt“; die Mitten der oberen und unteren Kante
+  liegen auf der Achse); Fehlbilder zu „Radius 8 cm“ und „Kegel“ und der Lösungsweg entsprechend.
+- BB8-103 (Freigabehindernis): „vier Faktoren b³“ statt „viermal b³“ in richtiger Option und Fehlbild; Lösungsweg mit Probe b = 2 (4096 = 2¹², 128 = 2⁷).
+- BB8-067 (Freigabehindernis): Voraussetzung „genau vierfache Nullstelle“, gefolgert wird eine weitere, von a verschiedene Nullstelle; Beispiel (x − 1)⁴ · (2x − 6).
+- BB8-123: Frage nach der ganzen Zahl (1,00 wäre sonst eine zweite Schreibweise); Optionen 1 / 100 / 0 / 10 mit Fehlbildern.
+- Zusätzlich gefunden: BB8-015 „positiven Bruch“ (ein negativer Bruch verkleinert auch); BB8-021 die Erklärung („Achse beginnt bei 30 %, deshalb …“) stand
+  im Fragetext und verriet die Antwort (Vorgabe B13) – jetzt nur noch die Beobachtung, die Achse zeigt die Zeichnung; BB8-058 falsche Option nannte noch
+  „−4“ aus den alten Zahlen, jetzt „−6“.
+- Längenangleich (V-LL) bei BB8-007, -039, -062, -071, -103 (je ein Wort in einer falschen Option).
+Geprüft und belassen: BB8-016 („kein Modalwert“, wenn jeder Wert einmal vorkommt – wie der Vorgänger; die Lesart „alle sind Modalwerte“ ist keine Option),
+BB8-024 („etwa 95 %“ / „etwa 2,5 %“, Faustregel), BB8-047 (Begründung „einmal hinein, einmal hinaus“ für Klasse 5 anschaulich, nicht beweisend).

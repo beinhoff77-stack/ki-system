@@ -144,9 +144,9 @@
     "ja": 588,
     "nein_ersetzt": 2
    },
-   "hash_summe": "fed48b8132c6c85c4785e080036f0807",
+   "hash_summe": "a224a6debb49f1e3e1e57a0191a06f64",
    "hash_summe_je_quelle": {
-    "berichtigung": "ae19eb05706b975d6a975de8a8f30a52",
+    "berichtigung": "869739c005f257be9dd3265609628f23",
     "rollend": "b4d04be66b611824b30ac66672ef10e9",
     "thema": "fc8763f3e7951e4b5c8764715bf4cd24"
    }
@@ -247,9 +247,9 @@
     "ja": 534,
     "nein_ersetzt": 5
    },
-   "hash_summe": "0ac4a08284cf4f118911d5de3b48eba1",
+   "hash_summe": "f11ec92468398c6a06df339e0c89221f",
    "hash_summe_je_quelle": {
-    "berichtigung": "516a0dbaa1ee57ebe75d0b74ba29110c",
+    "berichtigung": "a928c607c2306a393363e87c53131a3e",
     "rollend": "8c35e603820c0d9eb56b34b3db7e7b1c",
     "thema": "f09d69b8d9047b7711471b7bc93ce8db"
    }
@@ -299,9 +299,9 @@
     "nein_ersetzt": 1,
     "verstehensmodus": 21
    },
-   "hash_summe": "e7a9c63085013d07a1ba29a09ee1f287",
+   "hash_summe": "eb8733aa9c374f1c42cbbb0fbe0ddc79",
    "hash_summe_je_quelle": {
-    "berichtigung": "282818e2995716d12bbb246339ca5f10",
+    "berichtigung": "1aa692848e4a80dea72e1ff28f309e53",
     "rollend": "a22e4e076e8869d6699935758256e1ef",
     "thema": "b925fafdbec5438f32a0522975679329",
     "vtest": "7b2e7b347683620c73c6412b40512e41"
@@ -965,9 +965,9 @@
     "ja": 513,
     "nein_ersetzt": 7
    },
-   "hash_summe": "f721d040251f94b6c689dcaf03dc9a0d",
+   "hash_summe": "526c27be31aecee7f208fd62c0cfea21",
    "hash_summe_je_quelle": {
-    "berichtigung": "43fff84d64a2ea84a7c10c91e73f0cbe",
+    "berichtigung": "79f78c827382748121fbfbc9de1930ed",
     "rollend": "ca51b86b7367cbb03e43d0905077eaf7",
     "thema": "e8924d38d29f3414da9aa7c632089a8a"
    }
@@ -1303,9 +1303,9 @@
     "nein_ersetzt": 22,
     "verstehensmodus": 20
    },
-   "hash_summe": "fe9ce10b6bdd94a6b06995bbcc6e2419",
+   "hash_summe": "6a28f9844f3aad3524385bb81ad5f06e",
    "hash_summe_je_quelle": {
-    "berichtigung": "3c9316e829e688b0233d96938dc0dc7c",
+    "berichtigung": "a3784f2c9e29148e8c128c5b0ebbe973",
     "paket": "7a41a8c34b5fa78fdb15e1b8385e5e49",
     "rollend": "fb7773021ea01001fdb4b6c7541c74d5",
     "thema": "36e29ab559febeddec8e98706d3e4195",
@@ -1409,9 +1409,9 @@
     "ja": 444,
     "nein_ersetzt": 2
    },
-   "hash_summe": "44122728b8afb930ebc63819d12bcd84",
+   "hash_summe": "361b8ac414e9118142c3495b0a7a918f",
    "hash_summe_je_quelle": {
-    "berichtigung": "71f67d5a3806df742e8020544c9bdd7b",
+    "berichtigung": "126c987d5d82d75667ec4d77798fa664",
     "rollend": "abec998014ea4da5778226831650dcfd",
     "thema": "81759abecab30bd26667c6d37f4039c7"
    }
@@ -1481,9 +1481,9 @@
     "ja": 211,
     "nein_ersetzt": 5
    },
-   "hash_summe": "0677e0057482b88ecaf4cc1a0d51a6e8",
+   "hash_summe": "a7bb828dc27da743ef4eb86b980e6ea6",
    "hash_summe_je_quelle": {
-    "berichtigung": "90b3f2b41c1556f0752fc09d236dc081",
+    "berichtigung": "46320310eabf970b82c48191e045cef7",
     "thema": "1b4ed6f74b9c6ad26d4badda51332f7a"
    }
   },
@@ -1504,9 +1504,9 @@
     "ja": 252,
     "nein_ersetzt": 2
    },
-   "hash_summe": "fcd175cf62fdfe62308fcf65be0182ec",
+   "hash_summe": "4589cd76194eba53066d9397e44829c6",
    "hash_summe_je_quelle": {
-    "berichtigung": "ab41066ccc96a4474633a9b9fef52d29",
+    "berichtigung": "fdc2ee9124e96ae8fc5ef67528ba4994",
     "thema": "15ba5dc6e76470958f5edf08d81d32f1"
    }
   },
@@ -1970,9 +1970,9 @@
     "ja": 316,
     "nein_ersetzt": 3
    },
-   "hash_summe": "69cdb2355167a32faedb3c7a1dbcdf66",
+   "hash_summe": "b79ed433e190b4f33db63cae2ef40730",
    "hash_summe_je_quelle": {
-    "berichtigung": "32d510b3d8221e22595672e6865a16b7",
+    "berichtigung": "18c38742e7f90409acf1ab12202a13e6",
     "rollend": "25edb3a41ab0cd276f063f6fdfee8d46",
     "thema": "20e7cef2cdf20bfb56bde4d2aea4f732"
    }
@@ -2290,9 +2290,9 @@
     "nein_ersetzt": 1,
     "verstehensmodus": 15
    },
-   "hash_summe": "3aa56832a04c6cf69420517649b4989f",
+   "hash_summe": "fcec4dce0d09f1e5c572fbe1858bd39a",
    "hash_summe_je_quelle": {
-    "berichtigung": "aca7ba3e0d5bae83596fe0ba678de84b",
+    "berichtigung": "b3b968bfb17de7e08bb4af111854869c",
     "rollend": "4d477fdaf640f6707480ef76a3060dc8",
     "thema": "7621e2f53e9c76269a626acc7b436917",
     "vtest": "af4461a18a892de78579985674b2b920"

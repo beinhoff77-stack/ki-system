@@ -1,6 +1,6 @@
 # Lehrer-Cockpit „Was wackelt“ (Nachbesprechung) – Server-Schnittstelle
 
-Stand 02.12.2026, Fassung 2 (Entscheidungen des Nutzers zu den offenen Fragen; Gegenprüfung 1357). Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
+Stand 02.12.2026, Fassung 3 (Entscheidungen des Nutzers zu den offenen Fragen; Gegenprüfungen 1357, 1359). Vorlage ist der Entwurf 5j des Designers (Zweig `helfer-design-ww5`, `inhalte/design/wackelt/entwurf5/`), vom Nutzer bestätigt.
 
 **Schritt 1 ist gebaut** (nicht eingespielt):
 - Migration `supabase/migrations/20261220_cockpit_s1.sql` (= `tools/tests/aus/cockpit_s1_einspielen.sql`), Probe `cockpit_s1_probe.sql`, md5-Abfrage `cockpit_s1_md5_lesen.sql`
@@ -24,7 +24,12 @@ Stand 02.12.2026, Fassung 2 (Entscheidungen des Nutzers zu den offenen Fragen; G
 - **Einheit ist die Etappe** (`einheit_id` + `lernziel`). Der Flug (Einheit, Titel des Themas) ist die Überschrift.
 - **Fenster:** die letzten n Lerntage des Kindes (`schule.lerntag`, Mathematik), n = Regel `cockpit_lerntage`. Der Tag wird in der Zeitzone des Kindes gerechnet (`schule.lern_datum`).
 - **Bearbeitung:** eine Bordkarte = eine Zeile.
-  - Der 1. Anlauf und, falls vorhanden, der 2. Anlauf derselben Karte (innerhalb von 30 Minuten) gehören zusammen; bei Tests zählt die Testantwort.
+  - Der 1. Anlauf und, falls vorhanden, der 2. Anlauf derselben Karte gehören zusammen; bei Tests zählt die Testantwort.
+  - **Zuordnung des 2. Anlaufs** (Gegenprüfung 1359), in Paket und Lese-Auswertung gleich:
+    - Ein 2. Anlauf (`anlauf = 2`) gehört genau zu dem **falschen 1. Anlauf mit zweiter Chance** (`anlauf = 1`, nicht richtig) derselben Aufgabe, auf den er als **nächster Versuch dieser Aufgabe** folgt, innerhalb von 30 Minuten.
+    - Er wird nie einer richtigen Antwort zugeordnet und nie zwei 1. Anläufen.
+    - Gegenbeispiel aus der Gegenprüfung (getestet): dieselbe Aufgabe zuerst richtig, 10 Minuten später neuer 1. Anlauf falsch, dessen 2. Anlauf falsch. Das ist **ein** Fehler, nicht zwei.
+    - Ein 2. Anlauf ohne passenden 1. Anlauf (nur bei Datenfehlern möglich) wird nicht gezählt.
   - Die Lernphase zählt mit, also auch Antworten vor der Landung.
   - Es zählen die Vorräte `uebung`, `test`, `korrektur` und `sicherung`, auch Heft-Aufgaben.
   - **Nicht gezählt** werden Knobel-Aufgaben (Vorrat `bonus` oder Typ `knobel`) und Expeditionen (Vorrat `expedition`).
@@ -171,12 +176,14 @@ Die api-Funktionen sind `security definer`, Ausführrecht hat nur `council_mcp`.
   - Jede ausgegebene Karte wird mit Nachprüfung und Nummer 1–3 vermerkt (`cockpit_nachpruefung_karte`), beim Ausgeben in `mischkarten_waehlen`, im selben Vorgang wie `schule.misch_ausgabe` (WD-6).
   - Eine Antwort zählt nur, wenn sie zu einer vermerkten Karte gehört oder (Wiederholungsfrage) zur Etappe **nach** `besprochen_am`.
 - **Welche Antwort einmalig zählt:**
-  1. **Erneute Zustellung** derselben Karte (Neuladen, Netz-Wiederholung): Die Karte behält ihre Nummer. Gezählt wird die **erste gebuchte Antwort** (`versuch_id`, eindeutig); weitere Antworten auf dieselbe Karte zählen nicht.
+  1. **Erneute Zustellung** derselben Karte (Neuladen, Netz-Wiederholung): Die Karte behält ihre Nummer. Gezählt wird die **erste gebuchte Erstantwort** (`versuch_id`, eindeutig); weitere Antworten auf dieselbe Karte zählen nicht.
+     - Der 2. Anlauf wird nach derselben Zuordnung wie in Schritt 1 erkannt und zählt nie als eigene Antwort.
   2. **Zweiter Anlauf:** Gezählt wird der 1. Anlauf. Im 2. Anlauf oder mit Tipp richtig = nicht bestanden. Der 2. Anlauf ändert die gezählte Antwort nicht.
   3. **Überschneidung mit einer Wiederholung** (WD-6, live): Eine Wiederholungsfrage der Etappe im Check-in, als Mischkarte oder im Flugtest zählt einmal als Nachprüfungsantwort, wenn sie nach `besprochen_am` und auf der Stufe der Fehler (oder höher) beantwortet wurde.
      - Sie belegt die nächste freie Nummer.
      - Ihre WD-6-Wirkung (Wiederholung bestanden, Sprung, Erlass) bleibt unverändert; die Nachprüfung liest nur.
      - Dieselbe Antwort zählt nie für zwei Nachprüfungen.
+     - **Gleichzeitig im Test:** Ist eine Flugtest-Aufgabe zugleich eine Wiederholungsfrage der Etappe, zählt ihre Testantwort genau einmal (eine `versuch_id`, eine Nummer). Eine Nachprüfungskarte, die am selben Tag schon als Mischkarte ausgegeben, aber noch nicht beantwortet ist, verfällt dann für diesen Tag.
      - Die „Neue Aufgabe“ der Besprechung zählt nicht.
   4. Je Etappe und Lerntag zählt höchstens eine Antwort, damit die drei Antworten über verschiedene Tage verteilt sind.
 - **3 Aufgaben** in 10 Lerntagen ab dem Besprechungstag: andere Aufgaben der Etappe auf der Stufe der Fehler (bei mehreren Stufen die höchste), ohne die Neue Aufgabe, möglichst ungesehen.

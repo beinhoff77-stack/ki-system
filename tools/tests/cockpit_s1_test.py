@@ -157,6 +157,31 @@ def beob(pg, rest, fehler=None):
     return pg.sql(sql, fehler) if fehler else j(pg, sql)
 
 
+# Gegenprüfung 1361: echter Wertungstrigger (I-3: versuch_karte, offene_entscheiden; Buchung als Stummel) und ein regulärer Verlauf in Echtzeit:
+# Kind 4: A falsch (1. Anlauf), dann B beantwortet -> A wird „falsch“ festgeschrieben; dann A im 2. Anlauf richtig (neutral) -> A bleibt EIN Fehler.
+# Gegenfall regulär: C falsch (1. Anlauf), direkt C im 2. Anlauf richtig -> C „ersetzt“ -> selbst berichtigt.
+def wertung_sql():
+    return ("create function schule.versuch_buchen(v schule.versuch) returns void language plpgsql set search_path to '' as $$ begin null; end $$;\n"
+            + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.offene_entscheiden(') + '\n'
+            + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.versuch_karte(') + '\n'
+            + "create trigger versuch_karte after insert on schule.versuch for each row execute function schule.versuch_karte();\n")
+
+
+REGRESSION_1361 = """
+insert into schule.lernender values (4, false, true, 'Europe/Berlin');
+insert into schule.thema values (3, 'prozent', 'Prozent');
+insert into schule.einheit values (30, 3, 'freigegeben', '{"etappen": [{"lernziel": "X", "titel": "Etappe X"}, {"lernziel": "Y", "titel": "Etappe Y"}]}');
+insert into schule.aufgabe (id, einheit_id, variante_gruppe, pool, stufe, loesung) values
+  (401, 30, 'X', 'uebung', 2, '{"wert": 12}'), (402, 30, 'X', 'uebung', 2, '{"wert": 12}'), (403, 30, 'Y', 'uebung', 2, '{"wert": 12}');
+insert into schule.lerntag values (4, 'Mathematik', (now() at time zone 'Europe/Berlin')::date, 'Europe/Berlin');
+""" + '\n'.join([
+    v(4, 401, False, anlauf=1, minuten=12),          # A: 1. Anlauf falsch (offen)
+    v(4, 402, True, minuten=11),                     # B beantwortet -> A wird „falsch“ festgeschrieben
+    v(4, 401, True, anlauf=2, minuten=10),           # A: 2. Anlauf richtig -> „neutral“
+    v(4, 403, False, anlauf=1, minuten=8),           # C: 1. Anlauf falsch
+    v(4, 403, True, anlauf=2, minuten=7)])           # C: direkt 2. Anlauf richtig -> C „ersetzt“
+
+
 def etappen(c):
     return {(f['einheit_id'], e['lernziel']): e for f in c['fluege'] for e in f['etappen']}
 
@@ -166,13 +191,16 @@ def teil2(probe, einsp):
     fa = []
     try:
         pg.sql(nachbau_sql() + DATEN + VERSUCHE)
+        pg.sql(wertung_sql() + REGRESSION_1361)
+        assert text(pg, "select string_agg(aufgabe_id || ':' || coalesce(anlauf::text, '-') || ':' || coalesce(wertung_fest, 'offen'), ',' order by am) "
+                        "from schule.versuch where lernender_id = 4;") == '401:1:falsch,402:-:eigen,401:2:neutral,403:1:ersetzt,403:2:neutral', 'echter Wertungsverlauf'
         z = lambda: text(pg, "select md5(string_agg(x::text, '|' order by x::text)) from (select v::text x from schule.versuch v union all select k::text from schule.karte_stand k "
                              "union all select p.oid::regprocedure::text || md5(p.prosrc) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace)) q;")
         z0 = z()
         aw = [json.loads(x) for x in text(pg, (AUS / 'cockpit_auswertung_lesen.sql').read_text(encoding='utf-8')).split('\n') if x.startswith('{')]
         auswertung_vorher = aw
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'COCKPIT-S1 PROBELAUF bestanden – angewandt; Regeln 2/10 (Fehler/Lerntage); 2 Kinder gelesen (Kind:oben/unten) 1:3/3 3:0/0; Beobachten/Zurückholen ok' in out, out
+        assert 'COCKPIT-S1 PROBELAUF bestanden – angewandt; Regeln 2/10 (Fehler/Lerntage); 3 Kinder gelesen (Kind:oben/unten) 1:3/3 3:0/0 4:0/2; Beobachten/Zurückholen ok' in out, out
         meldung = out[out.index('COCKPIT-S1 PROBELAUF'):]
         assert len(meldung) < 600 and z() == z0
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
@@ -184,7 +212,7 @@ def teil2(probe, einsp):
         fa.append('Probelauf: bestanden mit Zahlen je Kind, < 600 Zeichen, gleich in Untertransaktion, ohne Testkind „NICHT vollständig“, alles zurückgerollt')
 
         out = pg.paket(einsp)
-        assert 'COCKPIT-S1 eingespielt – Regeln neu angelegt: 2; 2 Kinder gelesen (Kind:oben/unten) 1:3/3 3:0/0' in out, out[-600:]
+        assert 'COCKPIT-S1 eingespielt – Regeln neu angelegt: 2; 3 Kinder gelesen (Kind:oben/unten) 1:3/3 3:0/0 4:0/2' in out, out[-600:]
         assert text(pg, "select string_agg(schluessel || '=' || wert, ',' order by schluessel) from schule.regel where schluessel like 'cockpit%';") == 'cockpit_fehler=2,cockpit_lerntage=10'
         z1 = z()
         assert 'schon eingespielt, nichts geändert' in pg.paket(einsp) and z() == z1
@@ -217,6 +245,11 @@ def teil2(probe, einsp):
         f20 = next(f for f in c['fluege'] if f['einheit_id'] == 20)
         assert (f10['etappen_gesamt'], f10['etappen_oben'], f10['etappen_unten'], f10['etappen_ohne_fehler']) == (5, 3, 2, 0), f10
         assert (f10['falsch'], f10['bearbeitet']) == (9, 13) and c['gesamt'] == {'falsch': 9, 'bearbeitet': 14}, (f10['falsch'], f10['bearbeitet'], c['gesamt'])
+        # Gegenprüfung 1361: festgeschriebenes „falsch“ bleibt ein Fehler (nicht selbst berichtigt); regulär ersetzt = selbst berichtigt
+        e4 = etappen(j(pg, "select schule.cockpit_lesen(4);"))
+        x4, y4 = e4[(30, 'X')], e4[(30, 'Y')]
+        assert x4['falsch'] == 1 and x4['selbst_berichtigt'] == 0 and x4['zustand'] == 'einzelne_fehler' and 'selbst_berichtigt' not in x4['fehler'][0], x4
+        assert y4['falsch'] == 0 and y4['selbst_berichtigt'] == 1 and y4['zustand'] == 'nur_selbst_berichtigt' and y4['fehler'][0]['selbst_berichtigt'], y4
         assert f10['schnitt_ohne_flug'] == {'falsch': 0, 'bearbeitet': 1} and f20['titel'] == 'Terme' and c['fluege'][0]['einheit_id'] == 10
         fa.append('Regeln: Fehlerschwelle (Regel), Flugtest doppelt, gleiche Aufgabe, einzelne Fehler, nur selbst berichtigt, Zahlendreher/Knobel/außerhalb nicht; Zahlen je Flug/Etappe/Stufe; Ampel/Median')
         # Auswertung (vor dem Einspielen gelesen, ohne Paket): Hauptzahl = Cockpit oben; knapp darunter, Varianten, Wegfall
@@ -231,6 +264,8 @@ def teil2(probe, einsp):
         assert {k: a1['wegfall'][k] for k in ('zahlendreher', 'knobel', 'selbst_berichtigt', 'expedition')} == \
             {'zahlendreher': 1, 'knobel': 1, 'selbst_berichtigt': 1, 'expedition': 1}, a1['wegfall']
         assert not re.search(r'Aufgabe 1|"wert"|Weg ', json.dumps(auswertung_vorher)), 'keine Aufgabentexte/Antworten'
+        a4 = {x['teil']: x for x in auswertung_vorher if x['lernender_id'] == 4}            # Gegenprüfung 1361 auch in der Lese-Auswertung
+        assert a4['oben']['anzahl'] == 0 and [x['lernziel'] for x in a4['knapp']['etappen']] == ['X'] and a4['wegfall']['selbst_berichtigt'] == 1, a4
         fa.append('Auswertung ohne Paket: oben = Cockpit, Gründe/Zahlen/Stufen, knapp darunter, Varianten, Wegfall (Zahlendreher, Knobel, selbst berichtigt, Expedition)')
         # Regeln einstellbar: Schwelle 1 -> D oben; Schwelle 3 -> C nur noch über gleiche Aufgabe; Fenster 3 Lerntage
         pg.sql("update schule.regel set wert = '1' where schluessel = 'cockpit_fehler';")

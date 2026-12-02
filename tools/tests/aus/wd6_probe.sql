@@ -12,8 +12,7 @@
 --      fälliger Etappen), Zähler wdh_sprung; Vermerk wdh_erlass (erlassen, bestanden, art, weg checkin|misch|test, am, sterne). Neue Landung/Wiederöffnen: zurück.
 --      Erlassene Wiederholungen: Sterne gutgeschrieben (wdh_erlass_sterne 1; 0 = aus). Keine Rückwirkung: bestehende Karten {"vor_wd6": true}, außer die erste
 --      Wiederholung seit der Landung steht noch aus. Neue Spalten schule.karte_stand.wdh_erlass (jsonb), wdh_sprung (smallint, 0).
---   4. Check-in kleiner: wdh_runde_max 12 -> 8, wdh_runde_max_bis_kl6 10 -> 6 (alt -> neu, neu -> nichts, sonst Abbruch). wdh_runde_min (6) bleibt.
---      Rücknahme: update schule.regel set wert = '12' where schluessel = 'wdh_runde_max'; update schule.regel set wert = '10' where schluessel = 'wdh_runde_max_bis_kl6';
+--   4. Check-in: unverändert (wdh_runde_* werden nicht angefasst; der Probelauf weist die Rundengröße je Lernendem aus).
 --   Neue Regeln (fehlen -> anlegen): misch_jede_stau 3, misch_stau_ab 0, misch_ab_stau 0, wdh_test_arten ["blocktest"] (zuschaltbar nachtest, korrektur),
 --   wdh_erlass_direkt 2, wdh_erlass_sauber 1, wdh_spruenge_max 2, wdh_erlass_sterne 1.
 -- Geändert (prosrc-md5 alt -> neu; neu -> nichts; sonst Abbruch):
@@ -96,12 +95,6 @@ begin
     elsif jsonb_typeof(r.wert) is distinct from 'number' or (r.wert #>> '{}')::numeric not between r.lo and r.hi or (r.wert #>> '{}')::numeric <> trunc((r.wert #>> '{}')::numeric) then
       fehler := fehler || format('Regel %s hat einen ungültigen Wert %s (erlaubt ganze Zahl %s–%s)', r.k, r.wert, r.lo, r.hi); end if;
   end loop;
-  -- Check-in-Obergrenzen: alt -> neu, neu -> nichts, sonst Abbruch (Rücknahme: alte Werte zurücksetzen)
-  for r in select x.k, x.alt, x.neu, g.wert from (values ('wdh_runde_max', 12, 8), ('wdh_runde_max_bis_kl6', 10, 6)) x(k, alt, neu) left join schule.regel g on g.schluessel = x.k loop
-    if r.wert is null or jsonb_typeof(r.wert) <> 'number' or (r.wert #>> '{}')::numeric not in (r.alt, r.neu) then
-      fehler := fehler || format('Regel %s hat den Wert %s (erwartet %s oder %s)', r.k, r.wert, r.alt, r.neu); end if;
-  end loop;
-  if schule.wd_regel('wdh_runde_min', 6) > 6 then fehler := fehler || format('wdh_runde_min %s größer als die neue Obergrenze', schule.wd_regel('wdh_runde_min', 6)); end if;
   if cardinality(fehler) > 0 then raise exception 'WD-6 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
 
   v_vorher := (select coalesce(jsonb_object_agg(l.id::text, jsonb_build_object('faellig', (select count(*)::int from schule.karte_stand k where k.lernender_id = l.id and schule.karte_faellig(k)),
@@ -124,10 +117,6 @@ begin
     ('wdh_spruenge_max', '2'::jsonb, 0, 4, 'WD-6: höchstens so viele übersprungene Wiederholungen je Landung (Erlass + Flugtest-Sprünge nicht fälliger Etappen zusammen)'),
     ('wdh_erlass_sterne', '1'::jsonb, 0, 1, 'WD-6: 1 = für erlassene Wiederholungen die Wiederholungs-Sterne gutschreiben (Bonus für saubere Arbeit), 0 = nicht')) g(k, w, lo, hi, h) order by g.k on conflict (schluessel) do nothing;
   get diagnostics n_regel = row_count;
-  update schule.regel set wert = '8'::jsonb where schluessel = 'wdh_runde_max' and wert = '12'::jsonb;
-  get diagnostics n_bad = row_count; n_regel := n_regel + n_bad;
-  update schule.regel set wert = '6'::jsonb where schluessel = 'wdh_runde_max_bis_kl6' and wert = '10'::jsonb;
-  get diagnostics n_bad = row_count; n_regel := n_regel + n_bad;
   if n_alt = 0 then
     v_kurz := 'Funktionen und Trigger schon eingespielt, nichts geändert;';
   else

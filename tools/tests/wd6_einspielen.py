@@ -1,5 +1,5 @@
 """WD-6 „Wiederholung gezielt“: Mischkarten bauen fällige Wiederholungen ab, Stau-Takt, richtige Flugtest-Aufgaben bringen die Etappe eine Stufe
-nach vorn, Check-in kleiner (8 / bis Kl. 6: 6), Erlass nach direkter/sauberer Landung (Obergrenze übersprungener Wiederholungen je Landung).
+nach vorn, Erlass nach direkter/sauberer Landung (Obergrenze übersprungener Wiederholungen je Landung).
 
 Entscheidungen des Nutzers (02.12.2026), Auftrag WD-6.
 Schnittstelle: inhalte/plan/wd6-schnittstelle.md. Test: tools/tests/wd6_test.py.
@@ -11,7 +11,7 @@ Erzeugt die Migration supabase/migrations/20261217_wd6_wiederholung_gezielt.sql 
 Migration = Einspiel-Datei. Jedes Paket ist EINE do-Anweisung (= eine Transaktion), lock_timeout 3 s, kein DROP/DELETE.
 Weiche je Funktion (prosrc-md5): alt -> ersetzen, neu -> nichts, sonst Abbruch; neue Funktionen: fehlen -> anlegen, neu -> nichts; Trigger versuch_test_wdh:
 fehlt -> anlegen, vorhanden (auf der neuen Funktion) -> nichts; Mischstand = Abbruch. Neue Regeln: fehlen -> anlegen, vorhanden -> gültig?
-Check-in-Regeln wdh_runde_max / _bis_kl6: alt (12/10) -> neu (8/6), neu -> nichts, sonst Abbruch.
+Die Check-in-Regeln (wdh_runde_*) fasst das Paket nicht an (Entscheidung des Nutzers: Größe dynamisch wie bisher).
 Alte md5 = aus dem Repo nachgerechnet (fb_einspielen: mischkarten FB-S neu, mischkarten_waehlen) und vom Projektleiter am 02.12. live bestätigt.
 Aufruf:  python3 -I tools/tests/wd6_einspielen.py [--pruefen]
 """
@@ -38,8 +38,6 @@ ALT_LIVE = {MW: '27cd8e750a8cb324168da53eeb351a69', MK: 'b5674cbb53d0636617275c3
 TEST_ARTEN_ALLE = ('blocktest', 'korrektur', 'nachtest')   # Arten in schule.testsitzung (Nachtragstest = art blocktest nach abgeschlossenem Flugtest)
 TEST_POOLS = ('test', 'korrektur', 'sicherung')
 
-# Check-in-Obergrenzen (Entscheidung des Nutzers): alt -> neu; neu -> nichts; sonst Abbruch. Rücknahme: Werte zurücksetzen (12 / 10).
-RUNDE = [('wdh_runde_max', 12, 8), ('wdh_runde_max_bis_kl6', 10, 6)]   # wdh_runde_min (6) bleibt: bei Teiler 1 ohne Wirkung, und 6 <= 6
 
 NEUE_REGELN = [   # (Schlüssel, Wert, kleinster, größter, Hinweis); kleinster None = Liste von Testarten
     ('misch_jede_stau', '3', 1, 20, 'WD-6: bei Stau (fällige Wiederholungen über dem Check-in) jede n-te Bordkarte als Mischkarte (alle Klassen)'),
@@ -445,9 +443,6 @@ $wdx$;
                               + [f"{EIGEN.format(f=sq(f))} is distinct from e_vor->>{sq(f)}" for f in GEAENDERT]
                               + ["(select count(*) from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'karte_stand' "
                                  "and c.column_name in ('wdh_erlass', 'wdh_sprung')) <> 2"])
-    RUNDE_WERTE = ', '.join(f"({sq(k)}, {a}, {n})" for k, a, n in RUNDE)
-    RUNDE_SETZEN = '\n'.join(f"""  update schule.regel set wert = '{n}'::jsonb where schluessel = {sq(k)} and wert = '{a}'::jsonb;
-  get diagnostics n_bad = row_count; n_regel := n_regel + n_bad;""" for k, a, n in RUNDE)
     regeln = ',\n'.join(f"    ({sq(k)}, {sq(w)}::jsonb, {'null::int' if lo is None else lo}, {'null::int' if hi is None else hi}, {sq(h)})" for k, w, lo, hi, h in NEUE_REGELN)
     arten = 'array[' + ', '.join(sq(a) for a in TEST_ARTEN_ALLE) + ']'
     s = f"""-- WD-6 „Wiederholung gezielt“ ({titel}).
@@ -464,8 +459,7 @@ $wdx$;
 --      fälliger Etappen), Zähler wdh_sprung; Vermerk wdh_erlass (erlassen, bestanden, art, weg checkin|misch|test, am, sterne). Neue Landung/Wiederöffnen: zurück.
 --      Erlassene Wiederholungen: Sterne gutgeschrieben (wdh_erlass_sterne 1; 0 = aus). Keine Rückwirkung: bestehende Karten {{"vor_wd6": true}}, außer die erste
 --      Wiederholung seit der Landung steht noch aus. Neue Spalten schule.karte_stand.wdh_erlass (jsonb), wdh_sprung (smallint, 0).
---   4. Check-in kleiner: wdh_runde_max 12 -> 8, wdh_runde_max_bis_kl6 10 -> 6 (alt -> neu, neu -> nichts, sonst Abbruch). wdh_runde_min (6) bleibt.
---      Rücknahme: update schule.regel set wert = '12' where schluessel = 'wdh_runde_max'; update schule.regel set wert = '10' where schluessel = 'wdh_runde_max_bis_kl6';
+--   4. Check-in: unverändert (wdh_runde_* werden nicht angefasst; der Probelauf weist die Rundengröße je Lernendem aus).
 --   Neue Regeln (fehlen -> anlegen): misch_jede_stau 3, misch_stau_ab 0, misch_ab_stau 0, wdh_test_arten ["blocktest"] (zuschaltbar nachtest, korrektur),
 --   wdh_erlass_direkt 2, wdh_erlass_sauber 1, wdh_spruenge_max 2, wdh_erlass_sterne 1.
 -- Geändert (prosrc-md5 alt -> neu; neu -> nichts; sonst Abbruch):
@@ -515,19 +509,12 @@ begin
     elsif jsonb_typeof(r.wert) is distinct from 'number' or (r.wert #>> '{{}}')::numeric not between r.lo and r.hi or (r.wert #>> '{{}}')::numeric <> trunc((r.wert #>> '{{}}')::numeric) then
       fehler := fehler || format('Regel %s hat einen ungültigen Wert %s (erlaubt ganze Zahl %s–%s)', r.k, r.wert, r.lo, r.hi); end if;
   end loop;
-  -- Check-in-Obergrenzen: alt -> neu, neu -> nichts, sonst Abbruch (Rücknahme: alte Werte zurücksetzen)
-  for r in select x.k, x.alt, x.neu, g.wert from (values {RUNDE_WERTE}) x(k, alt, neu) left join schule.regel g on g.schluessel = x.k loop
-    if r.wert is null or jsonb_typeof(r.wert) <> 'number' or (r.wert #>> '{{}}')::numeric not in (r.alt, r.neu) then
-      fehler := fehler || format('Regel %s hat den Wert %s (erwartet %s oder %s)', r.k, r.wert, r.alt, r.neu); end if;
-  end loop;
-  if schule.wd_regel('wdh_runde_min', 6) > {min(n for _, _, n in RUNDE)} then fehler := fehler || format('wdh_runde_min %s größer als die neue Obergrenze', schule.wd_regel('wdh_runde_min', 6)); end if;
   if cardinality(fehler) > 0 then raise exception 'WD-6 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
 
   v_vorher := {VORHER};
   insert into schule.regel (schluessel, wert, hinweis) select g.k, g.w, g.h from (values
 {regeln}) g(k, w, lo, hi, h) order by g.k on conflict (schluessel) do nothing;
   get diagnostics n_regel = row_count;
-{RUNDE_SETZEN}
   if n_alt = 0 then
     v_kurz := 'Funktionen und Trigger schon eingespielt, nichts geändert;';
   else

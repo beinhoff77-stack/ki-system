@@ -2,7 +2,7 @@
 
 Stand 02.12.2026 (Bau Server). Pakete: `tools/tests/aus/wd6_probe.sql`, `wd6_einspielen.sql` (= Migration `supabase/migrations/20261217_wd6_wiederholung_gezielt.sql`), `wd6_md5_lesen.sql`. Erzeuger `tools/tests/wd6_einspielen.py`, Test `tools/tests/wd6_test.py`. Nichts eingespielt.
 
-Umfang nach den Entscheidungen des Nutzers: Mischkarten bauen fällige Wiederholungen ab, bei Stau kommen sie häufiger. Eine richtige Flugtest-Aufgabe bringt die Etappe eine Wiederholungsstufe nach vorn. Der Check-in wird kleiner: höchstens 8, bis Klasse 6 höchstens 6. Neu ist der **Erlass**: Nach guter Landung und bestandener erster Wiederholung entfallen Wiederholungen (Abschnitt 7).
+Umfang nach den Entscheidungen des Nutzers: Mischkarten bauen fällige Wiederholungen ab, bei Stau kommen sie häufiger. Eine richtige Flugtest-Aufgabe bringt die Etappe eine Wiederholungsstufe nach vorn. Die Check-in-Größe bleibt dynamisch wie bisher (alle fälligen bis 12, bis Kl. 6 bis 10). Neu ist der **Erlass**: Nach guter Landung und bestandener erster Wiederholung entfallen Wiederholungen (Abschnitt 7).
 
 ## 1. Mischkarten: Reihenfolge kommt verbindlich vom Server
 
@@ -77,22 +77,25 @@ Zuschalten ohne neues Paket: `update schule.regel set wert = '["blocktest", "nac
 
 **App: keine Änderung.** Die Antwort des Tests bleibt wie bisher, ohne Wiederholungs-Einblendung.
 
-## 3a. Check-in kleiner
+## 3a. Check-in: unverändert (Entscheidung des Nutzers)
 
-Das Paket setzt `wdh_runde_max` von 12 auf 8 und `wdh_runde_max_bis_kl6` von 10 auf 6. Stehen schon die neuen Werte da, ändert es nichts; bei jedem anderen Stand bricht es ab.
+Das Paket fasst `wdh_runde_*` nicht an. Es gilt weiter:
+- alle fälligen Etappen bis zur Obergrenze: `wdh_runde_max` 12, bis Kl. 6 `wdh_runde_max_bis_kl6` 10
+- Teiler 1
+- `wdh_runde_min` 6
 
-`wdh_runde_min` bleibt 6. Begründung:
-- Bei Teiler 1 ist die Rundengröße bis 6 fällige ohnehin „alle“, darüber „alle bis zur Obergrenze“.
-- min 6 ist nicht größer als die neue Grenze 6. Das Paket prüft das.
+**Ist an einem Lerntag nichts fällig, gibt es keinen Check-in:**
+- Server: `wdh_runde_groesse(l, 0)` ergibt 0. `wdh_runde_min` ist keine Mindestrunde, sondern bedeutet „bis zu dieser Zahl alle“ (`20261122_wd_s_wiederholungen.sql`, `wdh_runde_groesse`).
+- `wdh_runde_holen` legt eine Runde mit `ziel` 0 an, ohne Etappen (`20261122_wd_s3_frische_aufgaben.sql`, `v_ziel := least(...)` / `insert into schule.wdh_runde`).
+- `wiederholung_intern` liefert dann `runde` 0 und `aufgaben` [] (Bedingung: offene Runden-Etappe oder fällig).
+- App: `lernWdhStand` (`lernen.js`) rechnet `offen` = 0. Die Ansage „Erst N Bordkarten Check-in“ erscheint nur bei `ws.offen` > 0, also nicht. Auch Extras gibt es nur, wenn etwas fällig ist.
+- Mischkarten kommen weiter aus gelandeten, nicht fälligen Etappen, ohne Wiederholungs-Buchung.
 
-Rücknahme ohne neues Paket:
-`update schule.regel set wert = '12' where schluessel = 'wdh_runde_max'; update schule.regel set wert = '10' where schluessel = 'wdh_runde_max_bis_kl6';`
-
-Eine heute schon angelegte Runde bleibt, wie sie ist. Der Stau (Abschnitt 2) richtet sich nach der neuen Rundengröße. Das Probe-Paket zeigt je Lernendem die Rundengröße vorher und nachher, die Testaufgaben der letzten 28 Tage, die gesprungen wären (Näherung), und zum Erlass den offenen Anspruch sowie die Zahl, die eine Rückwirkung beträfe.
+Das Probe-Paket zeigt je Lernendem die Rundengröße (vorher/nachher gleich), die Testaufgaben der letzten 28 Tage, die gesprungen wären (Näherung), und zum Erlass den offenen Anspruch sowie die Zahl, die eine Rückwirkung beträfe.
 
 ## 4. Neue Regeln
 
-`misch_jede_stau` 3, `misch_stau_ab` 0, `misch_ab_stau` 0, `wdh_test_arten` `["blocktest"]`. Das Paket legt sie nur an, wenn sie fehlen. Die Check-in-Grenzen ändert es wie in 3a beschrieben.
+`misch_jede_stau` 3, `misch_stau_ab` 0, `misch_ab_stau` 0, `wdh_test_arten` `["blocktest"]`. Das Paket legt sie nur an, wenn sie fehlen. Die Check-in-Regeln fasst es nicht an.
 
 ## 5. Hinweis für die App: Zeitansage im Check-in
 
@@ -149,5 +152,6 @@ Ein Flugtest-Sprung einer fälligen Etappe ist eine echte bestandene Wiederholun
 1. Ist eine Mischkarte falsch, bevor die Tagesrunde angelegt wird, darf die Etappe am selben Tag noch in den Check-in (Vorschlag des Projektleiters: so lassen).
 2. Sterne für den Sprung einer nicht fälligen Etappe: Vorschlag keine (siehe Abschnitt 3).
 3. Nachtest oder Korrektur zuschalten? (Standard: nur Flugtest und Nachtragstest.)
-4. Erlass-Sterne (`wdh_erlass_sterne`): Vorschlag ja (Standard 1).
-5. Obergrenze `wdh_spruenge_max` = 2 (mindestens drei echte Abrufe je Etappe).
+4. Obergrenze `wdh_spruenge_max` = 2 (mindestens drei echte Abrufe je Etappe).
+
+Entschieden (02.12.): Erlass-Sterne ja; Check-in-Größe dynamisch wie bisher (12/10).

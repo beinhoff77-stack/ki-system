@@ -1,6 +1,7 @@
-"""WD-6 „Wiederholung gezielt“: Mischkarten bauen fällige Wiederholungen ab, Stau-Takt, richtige Testaufgaben zählen als Wiederholung.
+"""WD-6 „Wiederholung gezielt“: Mischkarten bauen fällige Wiederholungen ab, Stau-Takt, richtige Flugtest-Aufgaben bringen die Etappe eine Stufe
+nach vorn, Check-in kleiner (8 / bis Kl. 6: 6).
 
-Entscheidungen des Nutzers (02.12.2026), Auftrag WD-6 (Umfang nach Änderung des Nutzers: KEIN Erlass, Check-in-Größe unverändert).
+Entscheidungen des Nutzers (02.12.2026), Auftrag WD-6 (KEIN Erlass).
 Schnittstelle: inhalte/plan/wd6-schnittstelle.md. Test: tools/tests/wd6_test.py.
 Erzeugt die Migration supabase/migrations/20261217_wd6_wiederholung_gezielt.sql und die Pakete
   tools/tests/aus/wd6_probe.sql       Probelauf: ändert, prüft (auch an einer NUR in der Transaktion gesetzten Karte des Testkinds) und endet IMMER mit
@@ -10,6 +11,7 @@ Erzeugt die Migration supabase/migrations/20261217_wd6_wiederholung_gezielt.sql 
 Migration = Einspiel-Datei. Jedes Paket ist EINE do-Anweisung (= eine Transaktion), lock_timeout 3 s, kein DROP/DELETE.
 Weiche je Funktion (prosrc-md5): alt -> ersetzen, neu -> nichts, sonst Abbruch; neue Funktionen: fehlen -> anlegen, neu -> nichts; Trigger versuch_test_wdh:
 fehlt -> anlegen, vorhanden (auf der neuen Funktion) -> nichts; Mischstand = Abbruch. Neue Regeln: fehlen -> anlegen, vorhanden -> gültig?
+Check-in-Regeln wdh_runde_max / _bis_kl6: alt (12/10) -> neu (8/6), neu -> nichts, sonst Abbruch.
 Alte md5 = aus dem Repo nachgerechnet (fb_einspielen: mischkarten FB-S neu, mischkarten_waehlen) und vom Projektleiter am 02.12. live bestätigt.
 Aufruf:  python3 -I tools/tests/wd6_einspielen.py [--pruefen]
 """
@@ -35,13 +37,16 @@ ALT_LIVE = {MW: '27cd8e750a8cb324168da53eeb351a69', MK: 'b5674cbb53d0636617275c3
 TEST_ARTEN_ALLE = ('blocktest', 'korrektur', 'nachtest')   # Arten in schule.testsitzung (Nachtragstest = art blocktest nach abgeschlossenem Flugtest)
 TEST_POOLS = ('test', 'korrektur', 'sicherung')
 
+# Check-in-Obergrenzen (Entscheidung des Nutzers): alt -> neu; neu -> nichts; sonst Abbruch. Rücknahme: Werte zurücksetzen (12 / 10).
+RUNDE = [('wdh_runde_max', 12, 8), ('wdh_runde_max_bis_kl6', 10, 6)]   # wdh_runde_min (6) bleibt: bei Teiler 1 ohne Wirkung, und 6 <= 6
+
 NEUE_REGELN = [   # (Schlüssel, Wert, kleinster, größter, Hinweis); kleinster None = Liste von Testarten
     ('misch_jede_stau', '3', 1, 20, 'WD-6: bei Stau (fällige Wiederholungen über dem Check-in) jede n-te Bordkarte als Mischkarte (alle Klassen)'),
     ('misch_stau_ab', '0', 0, 99, 'WD-6: Stau, wenn fällige − im Check-in (offene Etappen der heutigen Runde; vor der Runde: Rundengröße) größer als dieser Wert'),
     ('misch_ab_stau', '0', 0, 20, 'WD-6: bei Stau Mischkarten schon ab so vielen gelandeten Etappen im Flug (ohne Stau gilt misch_ab_gelandet)'),
-    ('wdh_test_arten', '["blocktest", "nachtest"]', None, None,
-     'WD-6: Testarten, deren richtige Aufgabe (1. Versuch, ohne Tipp) auf einer gelandeten, fälligen Etappe als bestandene Wiederholung zählt '
-     '(blocktest = Flugtest und Nachtragstest, nachtest; möglich auch korrektur); [] = aus'),
+    ('wdh_test_arten', '["blocktest"]', None, None,
+     'WD-6: Testarten, deren richtige Aufgabe (1. Versuch, ohne Tipp) eine gelandete Etappe eine Wiederholungsstufe nach vorn bringt '
+     '(blocktest = Flugtest und Nachtragstest; zuschaltbar nachtest, korrektur); [] = aus'),
 ]
 
 
@@ -138,30 +143,34 @@ MT_KOMMENTAR = ('WD-6: Mischkarten-Takt dieses Abrufs: stau = fällige − im Ch
 VT_BODY = """
 declare a schule.aufgabe; v_art text; v_zeit timestamptz := now();
 begin
-  -- WD-6: richtige Testaufgabe (1. Versuch, ohne Tipp) aus einer Testart der Liste wdh_test_arten auf einer gelandeten, FÄLLIGEN Etappe = bestandene
-  --       Wiederholung. Falsch, mit Tipp oder im 2. Versuch: nichts (der Takt wird durch einen Test nie schlechter). Nachweis/lernziel_stand bucht wie bisher der Test.
+  -- WD-6: richtige Testaufgabe (1. Versuch, ohne Tipp) aus einer Testart der Liste wdh_test_arten bringt eine GELANDETE Etappe IMMER eine Wiederholungsstufe
+  --       nach vorn (Entscheidung des Nutzers), neuer Abstand ab heute. Fällig: das ist eine bestandene Wiederholung (Sterne, nach der fünften abgelegt –
+  --       bucht der Trigger karte_wdh_ereignis). Nicht fällig: nur der Sprung, ohne Sterne; auf der letzten Stufe und nicht fällig: nichts (kein vorzeitiges Ablegen).
+  --       Höchstens ein Sprung je Etappe und Testsitzung. Falsch, mit Tipp oder im 2. Versuch: nichts (ein Test verschlechtert den Takt nie).
+  --       Nachweis/lernziel_stand bucht der Test wie bisher.
   if not coalesce(new.richtig, false) or coalesce(new.hilfe, 0) <> 0 or coalesce(new.anlauf, 1) <> 1 then return new; end if;
   select t.art into v_art from schule.testsitzung t where t.id = new.testsitzung_id;
   if v_art is null or not coalesce((select r.wert from schule.regel r where r.schluessel = 'wdh_test_arten') ? v_art, false) then return new; end if;
   select * into a from schule.aufgabe x where x.id = new.aufgabe_id;
   if a.id is null or a.pool not in ('test', 'korrektur', 'sicherung') or not schule.aufgabe_zaehlt(a) then return new; end if;   -- Heft (zaehlt = nein) nie
-  -- heute schon als Übung, im Check-in oder als Mischkarte beantwortet: nicht noch einmal (die Antwort von heute bestimmt den Takt)
+  -- je Etappe und Testsitzung höchstens ein Sprung (schon eine richtige eigene Antwort dieser Sitzung auf dieselbe Etappe)
   if exists (select 1 from schule.versuch v join schule.aufgabe x on x.id = v.aufgabe_id
-              where v.lernender_id = new.lernender_id and v.testsitzung_id is null and x.einheit_id = a.einheit_id and x.variante_gruppe = a.variante_gruppe
-                and schule.lern_datum(new.lernender_id, v.am) = schule.heute_tag(new.lernender_id)) then return new; end if;
-  -- Buchung wie misch_buchen (WD-3) im Fall „fällige Etappe, richtig, selbst“, ohne Mischkarten-Beleg. Der Trigger karte_wdh_ereignis hakt die Runde ab,
-  -- bucht die Wiederholungs-Sterne (einmal je Fälligkeit) und legt nach der fünften ab. Danach ist die Etappe nicht mehr fällig: keine zweite Buchung.
+              where v.testsitzung_id = new.testsitzung_id and v.id <> new.id and v.richtig and coalesce(v.hilfe, 0) = 0 and coalesce(v.anlauf, 1) = 1
+                and x.einheit_id = a.einheit_id and x.variante_gruppe = a.variante_gruppe) then return new; end if;
+  -- Buchung wie misch_buchen (WD-3) bei „richtig, selbst“, ohne Mischkarten-Beleg; zusätzlich für nicht fällige Etappen (dann ohne Sterne: der Trigger
+  -- karte_wdh_ereignis wertet nur fällige als Wiederholung)
   update schule.karte_stand k set richtig = k.richtig + 1, zuletzt = v_zeit, wdh_fehler = 0, wdh_stufe = least(k.wdh_stufe + 1, 4),
          faellig_am = v_zeit + (array[1, 3, 7, 14, 30])[least(k.wdh_stufe + 1, 4) + 1] * interval '1 day',
          wdh_ab = v_zeit, wdh_lerntage = (array[1, 3, 7, 14, 30])[least(k.wdh_stufe + 1, 4) + 1]
-   where k.lernender_id = new.lernender_id and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe and k.sitzt and schule.karte_faellig(k);
+   where k.lernender_id = new.lernender_id and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe and k.sitzt
+     and (k.wdh_ab is not null or k.faellig_am is not null) and (schule.karte_faellig(k) or k.wdh_stufe < 4);   -- abgelegt (ohne Takt) oder letzte Stufe und nicht fällig: nichts
   perform set_config('schule.wdh_karte', '', true);      -- der Merker ist nur für Übungs-Versuche (sterne_aus_versuch)
   perform set_config('schule.wdh_ergebnis', '', true);   -- die Antwort des Tests bleibt wie bisher (keine Wiederholungs-Einblendung)
   return new;
 end """
 VT_KOPF = "create or replace function schule.versuch_test_wdh()\n returns trigger language plpgsql set search_path to ''\n"
-VT_KOMMENTAR = ('WD-6: richtige Testaufgabe (1. Versuch, ohne Tipp, Testart in wdh_test_arten) auf gelandeter, fälliger, heute nicht geübter Etappe '
-                '= bestandene Wiederholung (Buchung wie misch_buchen WD-3)')
+VT_KOMMENTAR = ('WD-6: richtige Testaufgabe (1. Versuch, ohne Tipp, Testart in wdh_test_arten) bringt die gelandete Etappe eine Wiederholungsstufe nach vorn '
+                '(fällig = bestandene Wiederholung mit Sterne/Ablegen; nicht fällig = nur Sprung; letzte Stufe nicht fällig = nichts; je Etappe und Testsitzung einmal)')
 TRIGGER = ("create trigger versuch_test_wdh after insert on schule.versuch for each row when (new.testsitzung_id is not null) "
            "execute function schule.versuch_test_wdh()")
 
@@ -206,10 +215,7 @@ TEST28 = f"""(select jsonb_build_object('richtig_selbst', count(*), 'auf_gelande
                left join schule.karte_stand k on k.lernender_id = v.lernender_id and k.einheit_id = a.einheit_id and k.lernziel = a.variante_gruppe
               where v.lernender_id = l.id and v.am >= now() - interval '28 days' and v.richtig and coalesce(v.hilfe, 0) = 0 and coalesce(v.anlauf, 1) = 1
                 and coalesce((select rg.wert from schule.regel rg where rg.schluessel = 'wdh_test_arten') ? t.art, false)
-                and a.pool in {TEST_POOLS} and schule.aufgabe_zaehlt(a)
-                and not exists (select 1 from schule.versuch u join schule.aufgabe y on y.id = u.aufgabe_id
-                                 where u.lernender_id = v.lernender_id and u.testsitzung_id is null and y.einheit_id = a.einheit_id and y.variante_gruppe = a.variante_gruppe
-                                   and schule.lern_datum(v.lernender_id, u.am) = schule.lern_datum(v.lernender_id, v.am)))"""
+                and a.pool in {TEST_POOLS} and schule.aufgabe_zaehlt(a))"""
 VORHER = f"""(select coalesce(jsonb_object_agg(l.id::text, jsonb_build_object('faellig', {FAELLIG},
                   'runde_heute', (select w.ziel from schule.wdh_runde w where w.lernender_id = l.id and w.tag = schule.heute_tag(l.id)),
                   'rundengroesse', schule.wdh_runde_groesse(l.id, {FAELLIG}),
@@ -263,27 +269,25 @@ PROBE_TEST = r"""
     v_kurz := v_kurz || format(' Lernender %s: %s Mischkarten, davon fällig %s;', r.id, jsonb_array_length(v_m),
                 (select count(*) from jsonb_array_elements(v_m) x where (x->>'faellig')::boolean));
   end loop;
-  -- (d) Testaufgabe am Testkind (nur in dieser Transaktion): Etappe gelandet und fällig, heute nicht geübt; Flugtest richtig -> Stufe 0 -> 1 (3 Lerntage),
-  --     Wiederholungs-Sterne; Flugtest falsch und Korrektur richtig -> Takt unverändert
+  -- (d) Testaufgabe am Testkind (nur in dieser Transaktion): Etappe gelandet; fällig + Flugtest richtig -> Stufe 0 -> 1 (3 Lerntage) mit Wiederholungs-Sternen;
+  --     nicht fällig + Flugtest richtig -> Stufe 0 -> 1 ohne Sterne; Flugtest falsch und Korrektur richtig -> Takt unverändert
   select l.id into v_l from schule.lernender l where l.ist_test order by l.id limit 1;
   select a.id, a.einheit_id, a.variante_gruppe into v_a, v_e, v_lz from schule.aufgabe a join schule.einheit e on e.id = a.einheit_id
    where v_l is not null and a.pool = 'test' and a.freigegeben and schule.aufgabe_zaehlt(a) and e.status in ('geprueft', 'freigegeben')
-     and not exists (select 1 from schule.versuch v join schule.aufgabe x on x.id = v.aufgabe_id where v.lernender_id = v_l and v.testsitzung_id is null
-                       and x.einheit_id = a.einheit_id and x.variante_gruppe = a.variante_gruppe and schule.lern_datum(v_l, v.am) = schule.heute_tag(v_l))
    order by a.einheit_id, a.variante_gruppe, a.id limit 1;
   if v_a is null then
     v_kurz := v_kurz || ' Testaufgabe am Testkind nicht geprüft (kein Testkind oder keine Test-Aufgabe);';
   else
-    foreach v_fall in array array['korrektur_richtig', 'blocktest_falsch', 'blocktest_richtig'] loop
+    foreach v_fall in array array['korrektur_richtig', 'blocktest_falsch', 'blocktest_richtig', 'blocktest_nichtfaellig'] loop
       insert into schule.karte_stand (lernender_id, einheit_id, lernziel) values (v_l, v_e, v_lz) on conflict do nothing;
       update schule.karte_stand set sitzt = true, sitzt_am = now() - interval '3 days', wdh_stufe = 0, wdh_fehler = 0, wdh_ab = now() - interval '3 days',
-             wdh_lerntage = null, faellig_am = now() - interval '1 day', geoeffnet_am = null
+             wdh_lerntage = null, faellig_am = now() + case when v_fall = 'blocktest_nichtfaellig' then interval '5 days' else interval '-1 day' end, geoeffnet_am = null
        where lernender_id = v_l and einheit_id = v_e and lernziel = v_lz;
       select count(*) into n_st from schule.sterne s where s.lernender_id = v_l and s.grund = 'wdh';
       begin   -- nur die Anlage von Testsitzung und Versuch ist abgesichert (Spalten des Live-Stands); Fehler aus WD-6 brechen ab (siehe unten)
         insert into schule.testsitzung (lernender_id, einheit_id, art, status) values (v_l, v_e, split_part(v_fall, '_', 1), 'laufend') returning id into v_ts;
         insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id)
-        values (v_l, v_a, v_fall like '%richtig', 0, 1, v_ts);
+        values (v_l, v_a, v_fall <> 'blocktest_falsch', 0, 1, v_ts);
       exception when others then
         get stacked diagnostics v_ctx = pg_exception_context;
         if v_ctx like '%versuch_test_wdh%' or v_ctx like '%karte_wdh_ereignis%' then
@@ -292,11 +296,11 @@ PROBE_TEST = r"""
         exit;
       end;
       select * into v_k from schule.karte_stand where lernender_id = v_l and einheit_id = v_e and lernziel = v_lz;
-      if (v_fall = 'blocktest_richtig' and ((v_k.wdh_stufe, v_k.wdh_lerntage) is distinct from (1, 3::smallint) or schule.karte_faellig(v_k)
-                                            or (select count(*) from schule.sterne s where s.lernender_id = v_l and s.grund = 'wdh') <> n_st + 1))
-         or (v_fall <> 'blocktest_richtig' and ((v_k.wdh_stufe, v_k.wdh_lerntage) is distinct from (0, null::smallint) or not schule.karte_faellig(v_k))) then
+      if (v_fall in ('blocktest_richtig', 'blocktest_nichtfaellig') and ((v_k.wdh_stufe, v_k.wdh_lerntage) is distinct from (1, 3::smallint) or schule.karte_faellig(v_k)
+            or (select count(*) from schule.sterne s where s.lernender_id = v_l and s.grund = 'wdh') <> n_st + case when v_fall = 'blocktest_richtig' then 1 else 0 end))
+         or (v_fall in ('korrektur_richtig', 'blocktest_falsch') and ((v_k.wdh_stufe, v_k.wdh_lerntage) is distinct from (0, null::smallint) or not schule.karte_faellig(v_k))) then
         raise exception 'WD-6 PROBELAUF ABBRUCH: Testaufgabe % ergibt Stufe %, Lerntage %, fällig %', v_fall, v_k.wdh_stufe, v_k.wdh_lerntage, schule.karte_faellig(v_k); end if;
-      if v_fall = 'blocktest_richtig' then v_kurz := v_kurz || ' Testaufgabe am Testkind: Korrektur/falsch ohne Wirkung, Flugtest richtig = Wiederholung bestanden;'; end if;
+      if v_fall = 'blocktest_nichtfaellig' then v_kurz := v_kurz || ' Testaufgabe am Testkind: Korrektur/falsch ohne Wirkung, Flugtest richtig: fällig = Wiederholung bestanden, nicht fällig = Sprung ohne Sterne;'; end if;
     end loop;
   end if;
 """
@@ -325,17 +329,23 @@ $wdx$;
     nachher = '\n     or '.join([f"(select md5(prosrc) from pg_proc where oid = to_regprocedure({sq(f)})) is distinct from m_neu_{i}" for i, f in enumerate(GEAENDERT)]
                               + [f"(select md5(prosrc) from pg_proc where oid = to_regprocedure({sq(f)})) is distinct from m_fn_{i}" for i, f in enumerate(NEU_FN)]
                               + [f"{EIGEN.format(f=sq(f))} is distinct from e_vor->>{sq(f)}" for f in GEAENDERT])
+    RUNDE_WERTE = ', '.join(f"({sq(k)}, {a}, {n})" for k, a, n in RUNDE)
+    RUNDE_SETZEN = '\n'.join(f"""  update schule.regel set wert = '{n}'::jsonb where schluessel = {sq(k)} and wert = '{a}'::jsonb;
+  get diagnostics n_bad = row_count; n_regel := n_regel + n_bad;""" for k, a, n in RUNDE)
     regeln = ',\n'.join(f"    ({sq(k)}, {sq(w)}::jsonb, {'null::int' if lo is None else lo}, {'null::int' if hi is None else hi}, {sq(h)})" for k, w, lo, hi, h in NEUE_REGELN)
     arten = 'array[' + ', '.join(sq(a) for a in TEST_ARTEN_ALLE) + ']'
     s = f"""-- WD-6 „Wiederholung gezielt“ ({titel}).
 -- Erzeugt von tools/tests/wd6_einspielen.py – nicht von Hand ändern. Test: tools/tests/wd6_test.py. Schnittstelle: inhalte/plan/wd6-schnittstelle.md.
--- Voraussetzung: FB-S, WD-S 4 (live). Umfang nach Entscheidung des Nutzers: KEIN Erlass, Check-in-Größe unverändert (Regeln wdh_runde_* bleiben). WAS:
+-- Voraussetzung: FB-S, WD-S 4 (live). Umfang nach Entscheidung des Nutzers: KEIN Erlass. WAS:
 --   1. {MW}: fällige Etappen zuerst, flugübergreifend, die am längsten fälligen zuerst (faellig_am, Stufe, Etappe – wie wdh_runde_holen).
 --      {MK}: Ausgaben eines früheren Lerntags verfallen; Antwort in VERBINDLICHER Reihenfolge mit rang, faellig und dem Takt (misch_jede, misch_ab, stau).
 --   2. neu {MT}: Stau = fällige − im Check-in > misch_stau_ab; dann jede misch_jede_stau-te (3) Bordkarte, ab misch_ab_stau (0) gelandeten Etappen.
 --   3. neu {VT} + Trigger versuch_test_wdh (after insert on schule.versuch, nur Testversuche): richtige Testaufgabe (1. Versuch, ohne Tipp, Testart in
---      wdh_test_arten = Flugtest/Nachtragstest und Nachtest) auf gelandeter, fälliger, heute nicht geübter Etappe = bestandene Wiederholung (wie Mischkarte).
---   Neue Regeln (fehlen -> anlegen): misch_jede_stau 3, misch_stau_ab 0, misch_ab_stau 0, wdh_test_arten ["blocktest", "nachtest"].
+--      wdh_test_arten = Flugtest/Nachtragstest) bringt die gelandete Etappe IMMER eine Stufe nach vorn (fällig: bestandene Wiederholung mit Sternen/Ablegen;
+--      nicht fällig: nur Sprung, ohne Sterne; letzte Stufe und nicht fällig: nichts); je Etappe und Testsitzung einmal.
+--   4. Check-in kleiner: wdh_runde_max 12 -> 8, wdh_runde_max_bis_kl6 10 -> 6 (alt -> neu, neu -> nichts, sonst Abbruch). wdh_runde_min (6) bleibt.
+--      Rücknahme: update schule.regel set wert = '12' where schluessel = 'wdh_runde_max'; update schule.regel set wert = '10' where schluessel = 'wdh_runde_max_bis_kl6';
+--   Neue Regeln (fehlen -> anlegen): misch_jede_stau 3, misch_stau_ab 0, misch_ab_stau 0, wdh_test_arten ["blocktest"] (zuschaltbar nachtest, korrektur).
 -- Geändert (prosrc-md5 alt -> neu; neu -> nichts; sonst Abbruch):
 """ + '\n'.join(f"--   {f}  {st[f][0]} -> {st[f][1]}" for f in GEAENDERT) + '\n' + '\n'.join(f"--   neu {f}  {st[f][1]}" for f in NEU_FN) + f"""
 -- Unverändert (Bezug): karte_wdh_ereignis, karte_buchen, misch_buchen, versuch_karte, wdh_runde_holen, wdh_runde_groesse, misch_gueltig, wdh_aufgabe_waehlen.
@@ -378,12 +388,19 @@ begin
     elsif jsonb_typeof(r.wert) is distinct from 'number' or (r.wert #>> '{{}}')::numeric not between r.lo and r.hi or (r.wert #>> '{{}}')::numeric <> trunc((r.wert #>> '{{}}')::numeric) then
       fehler := fehler || format('Regel %s hat einen ungültigen Wert %s (erlaubt ganze Zahl %s–%s)', r.k, r.wert, r.lo, r.hi); end if;
   end loop;
+  -- Check-in-Obergrenzen: alt -> neu, neu -> nichts, sonst Abbruch (Rücknahme: alte Werte zurücksetzen)
+  for r in select x.k, x.alt, x.neu, g.wert from (values {RUNDE_WERTE}) x(k, alt, neu) left join schule.regel g on g.schluessel = x.k loop
+    if r.wert is null or jsonb_typeof(r.wert) <> 'number' or (r.wert #>> '{{}}')::numeric not in (r.alt, r.neu) then
+      fehler := fehler || format('Regel %s hat den Wert %s (erwartet %s oder %s)', r.k, r.wert, r.alt, r.neu); end if;
+  end loop;
+  if schule.wd_regel('wdh_runde_min', 6) > {min(n for _, _, n in RUNDE)} then fehler := fehler || format('wdh_runde_min %s größer als die neue Obergrenze', schule.wd_regel('wdh_runde_min', 6)); end if;
   if cardinality(fehler) > 0 then raise exception 'WD-6 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
 
   v_vorher := {VORHER};
   insert into schule.regel (schluessel, wert, hinweis) select g.k, g.w, g.h from (values
 {regeln}) g(k, w, lo, hi, h) order by g.k on conflict (schluessel) do nothing;
   get diagnostics n_regel = row_count;
+{RUNDE_SETZEN}
   if n_alt = 0 then
     v_kurz := 'Funktionen und Trigger schon eingespielt, nichts geändert;';
   else

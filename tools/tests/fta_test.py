@@ -80,7 +80,7 @@ insert into schule.einheit (id, thema_id, block_id, status, inhalt) values
 insert into schule.aufgabe (id, einheit_id, pool, variante_gruppe, stufe, reihenfolge) values
   (101, 10, 'uebung', 'A', 2, 1), (102, 10, 'test', 'A', 2, 2), (103, 10, 'korrektur', 'A', 2, 3),
   (111, 10, 'uebung', 'B', 2, 1), (112, 10, 'test', 'B', 2, 2), (113, 10, 'korrektur', 'B', 2, 3),
-  (121, 10, 'uebung', 'K', 2, 1), (122, 10, 'test', 'K', 2, 2), (132, 10, 'test', 'N', 2, 2),
+  (121, 10, 'uebung', 'K', 2, 1), (122, 10, 'test', 'K', 2, 2), (132, 10, 'test', 'N', 2, 2), (133, 10, 'korrektur', 'N', 2, 3),
   (201, 20, 'uebung', 'P', 2, 1), (202, 20, 'test', 'P', 2, 2), (211, 20, 'uebung', 'Q', 2, 1), (212, 20, 'test', 'Q', 2, 2),
   (301, 30, 'uebung', 'W', 2, 1), (302, 30, 'test', 'W', 2, 2),
   (401, 40, 'uebung', 'R', 2, 1), (402, 40, 'test', 'R', 2, 2), (403, 40, 'korrektur', 'R', 2, 3), (411, 40, 'uebung', 'S', 2, 1), (412, 40, 'test', 'S', 2, 2),
@@ -124,7 +124,7 @@ def teil2(probe, einsp):
         pg.sql("update schule.lernziel_stand set status = 'nachgewiesen' where lernender_id = 1 and einheit_id = 10 and lernziel = 'N';")   # N: nur im Test (nie gelandet)
         z0 = zustand(pg)
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'FT-A PROBELAUF bestanden – 9 Fälle ok;' in out and 'Test möglich, nach FT-A gesperrt' in out and '"1": [{"e": 10, "offen": ["K"]}]' in out, out
+        assert 'FT-A PROBELAUF bestanden – 10 Fälle ok;' in out and 'Test möglich, nach FT-A gesperrt' in out and '"1": [{"e": 10, "offen": ["K"]}]' in out, out
         meldung = out[out.index('FT-A PROBELAUF'):]
         assert len(meldung) <= 600, len(meldung)
         assert zustand(pg) == z0
@@ -132,7 +132,7 @@ def teil2(probe, einsp):
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
         assert out2[out2.index('FT-A PROBELAUF'):] == meldung, (out2, meldung)
         assert zustand(pg) == z0
-        fa.append('Probelauf: 9 Fälle am Testkind ok, Meldung ≤ 600 Zeichen, gleich in einer Untertransaktion, alles zurückgerollt')
+        fa.append('Probelauf: 10 Fälle am Testkind ok, Meldung ≤ 600 Zeichen, gleich in einer Untertransaktion, alles zurückgerollt')
 
         out = pg.paket(einsp)
         assert 'FT-A eingespielt' in out and '"1": [{"e": 10, "offen": ["K"]}]' in out, out[-800:]
@@ -187,6 +187,20 @@ def teil2(probe, einsp):
         assert start(pg, 1, 10, 'bereit')['test_art'] is None
         r = pg.sql(f"select schule.test_starten_intern(1, '{{\"einheit_id\": 10, \"art\": \"blocktest\"}}');", 'Der Blocktest ist schon abgeschlossen')
         fa.append('bestandener Flug: offene Kür-Etappe löst keinen Nachtragstest aus (wie bisher)')
+        # Gegenprüfung 1351: nur noch die neue Pflicht-Etappe N offen, N ohne zählende Übung, aber mit verfügbarer Korrekturkarte -> Auskunft und Start gleich
+        lande(pg, 1, 10, 'K')
+        pg.sql("update schule.lernziel_stand set status = 'offen' where lernender_id = 1 and einheit_id = 10 and lernziel = 'N';")
+        b = start(pg, 1, 10, 'bereit')
+        assert b['test_bereit'] and b['test_art'] == 'nachtrag' and b['offene_etappen'] == [] and b['ohne_uebung'] == ['N'], b
+        n1 = sitzungen(pg)
+        r = start(pg, 1, 10)
+        assert r['ok'] and [a['id'] for a in r['aufgaben']] == [133] and sitzungen(pg) == n1 + 1, r
+        pg.sql(f"update schule.testsitzung set status = 'abgeschlossen', abgeschlossen_am = now() where id = {r['sitzung_id']};"
+               "update schule.lernziel_stand set status = 'nachgewiesen' where lernender_id = 1 and einheit_id = 10 and lernziel = 'N';")
+        b = start(pg, 1, 10, 'bereit')
+        assert not b['test_bereit'] and b['test_art'] is None
+        pg.sql("select schule.test_starten_intern(1, '{\"einheit_id\": 10, \"art\": \"blocktest\"}');", 'Der Blocktest ist schon abgeschlossen')
+        fa.append('Nachtrag mit neuer Pflicht-Etappe ohne Übung: Auskunft bereit/nachtrag, Start eröffnet die Sitzung; danach beide „kein Test“')
         # Korrektur und Nachtest: unverändert (kein FT-A-Grund)
         pg.sql("update schule.lernziel_stand set status = 'fehler' where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';")
         r = start(pg, 1, 10, 'korrektur')

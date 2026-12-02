@@ -36,7 +36,7 @@ import regelbezug_sql as R  # noqa: E402
 BB = WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-8'
 AUS = WURZEL / 'tools/tests/aus/bb8'
 STAND = '2026-12-02'
-TEILE = {'a': 90, 'b': 32}                  # BB8-048/-049 ausgesetzt (Doppeltreffer live), Kennung und Platz reserviert
+TEILE = {'a': 90, 'b': 24}                  # BB8-048/-049 ausgesetzt (Doppeltreffer live), Kennung und Platz reserviert
 # Schema der Runden desselben Themas (häufigstes Präfix ohne R…/S…; nur R-Runden: die jüngste) bzw. der Teil-Einheit; Themen ohne Runden: eigenes Präfix
 PRAEFIX_THEMEN = {
     'abbildungen.aehnlichkeit': 'K9B', 'abbildungen.kongruenz_teil2': 'GE2', 'abbildungen.determinanten2': 'K7', 'abbildungen.kongruenz': 'GE2', 'bruch.brueche': 'K6', 'bruch.dezimal': 'K6',
@@ -245,7 +245,31 @@ def paket(paare, teil, probe=False):
                 '-- VORRAT: Jede neue Aufgabe kommt in denselben Vorrat wie die alte (alle uebung, Stufe 3, Denk-Art begruenden); die Zahl freigegebener Aufgaben\n'
                 '-- je Einheit/Lernkarte/Vorrat bleibt gleich.\n-- VORAUSSETZUNG:')
     t = B6.platz_regel(t).replace('(BB6)', '(wie BB6)')
+    if teil == 'b' and probe: t = probe_untertransaktion(t)
     assert 'BB3' not in t and 'bb3' not in t and 'BB1' not in t and 'bb1' not in t and t.count(f'${klein}$') == 2 and 'Teil 1' not in t
+    return t
+
+
+XMIN_ALT = "execute format('select count(*) from schule.%I where xmin = $1', tab) into cnt using xid_;"
+XMIN_NEU = ("execute format('select count(*) from schule.%I x where age(x.xmin) <= 0 and pg_xact_status((pg_current_xact_id()::text::bigint - age(x.xmin))::text::xid8) "
+            "= ''in progress''', tab) into cnt;")
+
+
+def probe_untertransaktion(t):
+    """Nur BB8B-Probe (Wunsch Projektleiter 02.12.): (1) Schreibprüfung auch in einer Untertransaktion richtig (der Probelauf darf in einem umschließenden
+    EXCEPTION-Block laufen, dann tragen die Zeilen die xid der Untertransaktion, nicht die oberste): gezählt werden Zeilen, deren xmin nicht älter ist als die
+    oberste xid dieser Transaktion (age ≤ 0; Untertransaktionen bekommen immer eine größere xid als ihre Eltern) und deren Transaktion noch läuft
+    (pg_xact_status = in progress). Zeilen anderer laufender Transaktionen sind nicht sichtbar, abgeschlossene fremde fallen über den Status heraus.
+    (2) Abschlussmeldung kurz (unter 600 Zeichen): ohne alte_ids, Trigger-Liste und Grenzen-Text."""
+    t = ersetze(t, XMIN_ALT, XMIN_NEU)
+    a = t.index("  v_bericht := jsonb_build_object('paare'"); b = t.index("  raise exception 'PROBELAUF bestanden", a)
+    kurz = ("  v_bericht := jsonb_build_object('paare', (select count(*) from bb8b_p), 'neu_eingefuegt', n_neu_ges, 'alte_gesperrt', n_gesperrt, 'schon_berichtigt', n_fertig,\n"
+            "    'zurueckgestellt', to_jsonb(zurueck), 'regeln_neu', n_regel_neu, 'fehlbilder_neu', n_fb_neu, 'einheiten_geaendert', (select count(*) from bb8b_e),\n"
+            "    'sollantworten_richtig', n_soll_ok, 'fehlantworten_gueltig_und_falsch', n_fb_ok, 'schreibzeilen_je_tabelle', audit, 'lernkarten_regeln_gleich', true,\n"
+            "    'fingerabdruck_unberuehrter_zeilen_gleich', true, 'kennnummern_geprueft', true, 'fehler', 0);\n")
+    t = t[:a] + kurz + t[b:]
+    t = ersetze(t, "-- (3) in KEINER Tabelle des Schemas schule steht eine von dieser Transaktion geschriebene Zeile (xmin)",
+                "-- (3) in KEINER Tabelle des Schemas schule steht eine von dieser Transaktion (auch einer Untertransaktion: age(xmin) <= 0 und pg_xact_status in progress) geschriebene Zeile")
     return t
 
 

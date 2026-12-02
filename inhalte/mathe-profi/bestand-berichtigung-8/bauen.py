@@ -221,8 +221,9 @@ def pruefen(vs):
     if anfang: F(f'alle falschen Optionen beginnen gleich, die richtige anders: {", ".join(anfang)}')
     vs['_laengste'] = laengste
     st = Counter(v['aufgabe']['o']['index'] for v in vs['aufgaben'])
-    if len(st) != 4 or max(st.values()) - min(st.values()) > 2: F   # 2: ausgesetzte Paare behalten ihre Stelle (BB8-048/-049)
-    if False: F(f'Stellen der richtigen Option nicht gleich verteilt: {dict(st)}')
+    # ausgesetzte Paare behalten ihre Stelle (BB8-048/-049, acht aus BB8B): je Stelle höchstens 3 Abstand, keine Stelle unter 22 %
+    if len(st) != 4 or max(st.values()) - min(st.values()) > 3 or min(st.values()) < 0.22 * len(vs['aufgaben']):
+        F(f'Stellen der richtigen Option nicht gleich verteilt: {dict(st)}')
     for m in GR.pruefen(vs):
         F(f'Gegenrechnung: {m}')
     return fehler

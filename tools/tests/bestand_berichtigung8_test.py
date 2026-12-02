@@ -30,7 +30,8 @@ import regelbezug_sql_test as T  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
 
 AUS = B.AUS
-N_A, N_B = 90, 32
+N_A, N_B = 90, 24
+AUS_B = ['BB8-006', 'BB8-042', 'BB8-043', 'BB8-044', 'BB8-077', 'BB8-078', 'BB8-088', 'BB8-096']   # Einheit live nicht freigegeben
 sig, zahl = T1.sig, T1.zahl
 EINHEITEN_B = {}           # im Nachbau: Einheit-ids für die Themen von Teil b (ab 801)
 
@@ -48,9 +49,9 @@ def teil1():
         rc, out, err = py(skript, *arg)
         assert rc == 0 and soll in out, (skript, out[-1500:] + err)
     vj = json.loads((B.BB / 'vorschlag.json').read_text(encoding='utf-8'))
-    assert Counter(v['teil'] for v in vj['aufgaben']) == {'a': N_A, 'b': N_B} and [x['kennung'] for x in vj['ausgesetzt']] == ['BB8-048', 'BB8-049']
+    assert Counter(v['teil'] for v in vj['aufgaben']) == {'a': N_A, 'b': N_B} and [x['kennung'] for x in vj['ausgesetzt']] == sorted(['BB8-048', 'BB8-049'] + AUS_B)
     st = Counter(v['aufgabe']['o']['index'] for v in vj['aufgaben'])
-    assert max(st.values()) - min(st.values()) <= 2 and len(st) == 4, st
+    assert max(st.values()) - min(st.values()) <= 3 and len(st) == 4, st
     try:
         B.daten('a', live_ids={}); abbruch = False
     except SystemExit as e:
@@ -86,8 +87,8 @@ def teil1():
         einsp = (AUS / f'bestand_berichtigung8{teil}_einspielen.sql').read_text(encoding='utf-8')
         assert probe == B.paket(paare, teil, True) and einsp == B.paket(paare, teil, False)
         assert f'bb8{teil}.ohne_kennnummern' not in einsp and "raise exception 'PROBELAUF bestanden" in probe and "if zw.live ? 'id' then" in einsp
-        assert not any(f"'{k}'" in einsp or f'"{k}"' in einsp for k in ('BB8-048', 'BB8-049'))
-    print(f'Teil 1: {len(alle)} Paare (a {len(pa)}, b {len(pb)}), 2 ausgesetzt (Kennung/Platz reserviert), Kennnummern eingetragen; Kennungen und Plätze frei; '
+        assert not any(f"'{k}'" in einsp or f'"{k}"' in einsp for k in ['BB8-048', 'BB8-049'] + AUS_B)
+    print(f'Teil 1: {len(alle)} Paare (a {len(pa)}, b {len(pb)}), {len(vj["ausgesetzt"])} ausgesetzt (Kennung/Platz reserviert), Kennnummern eingetragen; Kennungen und Plätze frei; '
           f'Stellen {dict(sorted(st.items()))}; Prüfregel streng 0; alle.sql unverändert; vier Pakete auf dem Stand; BB1–BB6 unberührt')
     return pa, pb
 
@@ -155,8 +156,21 @@ def teil2(pa, pb):
             gross = f'BB8{teil.upper()}'
             out = pg.paket(probe, erwartet_fehler='PROBELAUF bestanden')
             for s_ in soll(paare): assert s_ in out, (teil, s_, out[:2000])
-            m = re.search(r'"alte_ids": (\{[^}]*\})', out)
-            assert m and {k: int(v) for k, v in json.loads(m.group(1)).items()} == {p['bb']: ids[p['bb']] for p in paare}
+            if teil == 'a':
+                m = re.search(r'"alte_ids": (\{[^}]*\})', out)
+                assert m and {k: int(v) for k, v in json.loads(m.group(1)).items()} == {p['bb']: ids[p['bb']] for p in paare}
+            else:
+                # B-Probe: kurze Meldung (< 600 Zeichen) und richtig auch in einer Untertransaktion (umschließender EXCEPTION-Block wie beim Projektleiter)
+                meldung = re.search(r'ERROR:\s+(PROBELAUF bestanden[^\n]*)', out).group(1)
+                assert len(meldung) < 600 and '"alte_ids"' not in meldung and '"trigger"' not in meldung, (len(meldung), meldung[:300])
+                aufg = f'"aufgabe": {2 * len(paare)}'
+                assert aufg in meldung, meldung
+                wrap = ("do $w$ begin execute $rbpaketinhalt$" + probe + "$rbpaketinhalt$; exception when others then "
+                        "if sqlerrm like 'PROBELAUF bestanden%' then raise notice 'UNTER: %', sqlerrm; else raise; end if; end $w$;")
+                out2 = pg.sql(wrap)
+                m2 = re.search(r'NOTICE:\s+UNTER: (PROBELAUF bestanden[^\n]*)', out2)
+                assert m2 and len(m2.group(1)) < 600 and all(s_ in m2.group(1) for s_ in soll(paare)) and aufg in m2.group(1), out2[-1500:]
+                nichts_geaendert('Probelauf b in Untertransaktion')
             nichts_geaendert(f'Probelauf {teil}')
             k1, k2 = paare[0]['bb'], paare[1]['bb']
             falsch = {p['bb']: ids[p['bb']] for p in paare}; falsch[k1], falsch[k2] = falsch[k2], falsch[k1]

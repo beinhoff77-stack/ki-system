@@ -30,7 +30,7 @@ import regelbezug_sql_test as T  # noqa: E402
 import regelbezug_sql as R  # noqa: E402
 
 AUS = B.AUS
-N_A, N_B = 92, 32
+N_A, N_B = 90, 32
 sig, zahl = T1.sig, T1.zahl
 EINHEITEN_B = {}           # im Nachbau: Einheit-ids für die Themen von Teil b (ab 801)
 
@@ -48,51 +48,44 @@ def teil1():
         rc, out, err = py(skript, *arg)
         assert rc == 0 and soll in out, (skript, out[-1500:] + err)
     vj = json.loads((B.BB / 'vorschlag.json').read_text(encoding='utf-8'))
-    assert Counter(v['teil'] for v in vj['aufgaben']) == {'a': N_A, 'b': N_B} and not vj['ausgesetzt']
+    assert Counter(v['teil'] for v in vj['aufgaben']) == {'a': N_A, 'b': N_B} and [x['kennung'] for x in vj['ausgesetzt']] == ['BB8-048', 'BB8-049']
     st = Counter(v['aufgabe']['o']['index'] for v in vj['aufgaben'])
-    assert max(st.values()) - min(st.values()) <= 1 and len(st) == 4, st
+    assert max(st.values()) - min(st.values()) <= 2 and len(st) == 4, st
     try:
-        B.daten('a'); abbruch = False
+        B.daten('a', live_ids={}); abbruch = False
     except SystemExit as e:
         abbruch = 'Kennnummern fehlen' in str(e)
     assert abbruch, 'Erzeuger muss ohne Kennnummern abbrechen'
-    try:
-        B.daten('b', ohne_kennnummern=True); abbruch = False
-    except SystemExit as e:
-        abbruch = 'Einheit-id fehlt' in str(e)
-    assert abbruch, 'Teil b muss ohne Einheiten abbrechen'
-    pa = B.daten('a', ohne_kennnummern=True)
-    for i, th in enumerate(B.einheiten_fehlen('b')): EINHEITEN_B[th] = 801 + i
-    B.EINHEITEN_TEST.update(EINHEITEN_B)
-    pb = B.daten('b', ohne_kennnummern=True)
+    pa, pb = B.daten('a'), B.daten('b')
     alle = pa + pb
-    ks = [p['kennung'] for p in alle]
+    assert B.mit_kennnummern(alle) and len({p['live']['id'] for p in alle}) == len(alle)
+    ks = [p['kennung'] for p in alle] + [x['kennung_neu'] for x in B.RESERVIERT]
     fremd = B.fremde_kennungen()
-    assert len(set(ks)) == len(alle) and not set(ks) & fremd
+    assert len(set(ks)) == len(ks) and not set(ks) & fremd
     assert not {k.split('-V')[0] for k in fremd} & set(B.NEUE_PRAEFIXE), 'neues Präfix ist schon vergeben'
-    plaetze = [(p['e'], p['nr']) for p in alle]
+    plaetze = [(p['e'], p['nr']) for p in alle] + [(x['einheit_id'], x['platz_neu']) for x in B.RESERVIERT]
     aus, _ = R.eingespielt()
     ep, nur_r = B.fremde_plaetze()
-    assert len(set(plaetze)) == len(alle) and not set(plaetze) & set(aus) and not set(plaetze) & ep and not {r for _, r in plaetze} & nur_r, 'Platz belegt'
+    assert len(set(plaetze)) == len(plaetze) and not set(plaetze) & set(aus) and not set(plaetze) & ep and not {r for _, r in plaetze} & nur_r, 'Platz belegt'
     for p in alle:
         alt = json.loads((WURZEL / p['datei']).read_text(encoding='utf-8'))['aufgaben'][p['alt_idx']]
         assert (alt['p'], alt['s'], alt['g'], alt['y'], alt['l'], alt.get('t')) == (p['row']['p'], p['row']['s'], p['row']['g'], p['row']['y'], p['row']['l'], p['row'].get('t'))
         assert len(p['fb']) == 3, p['bb']
-    for args in (('--kennnummern-sql', '--pruefen'), ('--teil', 'a', '--pakete', '--pruefen', '--ohne-kennnummern')):
+    for args in (('--kennnummern-sql', '--pruefen'), ('--teil', 'a', '--pakete', '--pruefen'), ('--teil', 'b', '--pakete', '--pruefen')):
         rc, out, err = py('tools/bestand_berichtigung8_sql.py', *args)
-        assert rc == 0, (args, err)
+        assert rc == 0, (args, out + err)
     for skript in ('tools/bestand_berichtigung1_sql.py', 'tools/bestand_berichtigung2_sql.py', 'tools/bestand_berichtigung3_sql.py',
                    'tools/bestand_berichtigung4_sql.py', 'tools/bestand_berichtigung5_sql.py', 'tools/bestand_berichtigung6_sql.py'):
         rc, out, err = py(skript, '--pakete', '--pruefen')
         assert rc == 0, f'{skript}: Pakete verändert?\n' + err
-    probe = (AUS / 'bestand_berichtigung8a_probe.sql').read_text(encoding='utf-8')
-    einsp = (AUS / 'bestand_berichtigung8a_einspielen.sql').read_text(encoding='utf-8')
-    assert probe == B.paket(pa, 'a', True) and einsp == B.paket(pa, 'a', False)
-    assert probe.count('$bb8a$') == 2 and "set_config('bb8a.ohne_kennnummern'" not in probe and "current_setting('bb8a.ohne_kennnummern', true)" in einsp
-    assert "raise exception 'PROBELAUF bestanden" in probe and 'steht in schule.aufgabe_vtest' in einsp
-    print(f'Teil 1: {len(alle)} Paare (a {len(pa)}, b {len(pb)}), Fehlbilder {sum(len(p["fb"]) for p in alle)}, Regeln {sum(1 for p in alle if p["regel"])}; '
-          f'Kennungen {ks[0]} … frei, neue Präfixe frei, Plätze frei; Stellen {dict(sorted(st.items()))}; Prüfregel streng 0; Lese-Abfragen und Pakete auf dem Stand; '
-          'BB1–BB6 unberührt')
+    for teil, paare in (('a', pa), ('b', pb)):
+        probe = (AUS / f'bestand_berichtigung8{teil}_probe.sql').read_text(encoding='utf-8')
+        einsp = (AUS / f'bestand_berichtigung8{teil}_einspielen.sql').read_text(encoding='utf-8')
+        assert probe == B.paket(paare, teil, True) and einsp == B.paket(paare, teil, False)
+        assert f'bb8{teil}.ohne_kennnummern' not in einsp and "raise exception 'PROBELAUF bestanden" in probe and "if zw.live ? 'id' then" in einsp
+        assert not any(f"'{k}'" in einsp or f'"{k}"' in einsp for k in ('BB8-048', 'BB8-049'))
+    print(f'Teil 1: {len(alle)} Paare (a {len(pa)}, b {len(pb)}), 2 ausgesetzt (Kennung/Platz reserviert), Kennnummern eingetragen; Kennungen und Plätze frei; '
+          f'Stellen {dict(sorted(st.items()))}; Prüfregel streng 0; alle.sql unverändert; vier Pakete auf dem Stand; BB1–BB6 unberührt')
     return pa, pb
 
 
@@ -119,18 +112,14 @@ def aufbauen(pg, alle):
         row = {f: d[f] for f in B1.FELDER if d.get(f) is not None}
         row['r'] = 73000 + i
         pg.sql(f"select schule.aufgaben_einfuegen({p['e']}, $j${json.dumps([row], ensure_ascii=False)}$j$::jsonb);")
-
-
-def kennnummern_lesen(pg):
-    out = pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + (B.KN_DIR / 'alle.sql').read_text(encoding='utf-8'))
-    erg = json.loads(out.strip().splitlines()[-1])
-    assert erg.pop('_abweichend') == [], 'Tipp/Lösungsweg weichen ab'
-    ids, ein_ = {}, {}
-    for bb, v in erg.items():
-        assert len(v) == 3 and isinstance(v[0], int) and v[2] is False, (bb, v)
-        ids[bb], ein_[bb] = v[0], v[1]
-    assert len(ids) == N_A + N_B
-    return ids, ein_
+    ids = {p['bb']: p['live']['id'] for p in alle}
+    assert zahl(pg, f"select count(*) from schule.aufgabe where id in ({', '.join(map(str, ids.values()))})") == 0, 'Live-Kennnummer im Nachbau belegt'
+    satz = 'alter table schule.aufgabe disable trigger aufgabe_schutz;\n'
+    for p in alle:
+        satz += (f"update schule.aufgabe set id = {ids[p['bb']]} where einheit_id = {p['e']} and pool = 'uebung' and variante_gruppe = '{p['l']}' "
+                 f"and frage = $j${json.dumps(p['af'], ensure_ascii=False)}$j$::jsonb and loesung = $j${json.dumps(p['ao'])}$j$::jsonb;\n")
+    pg.sql(satz + "alter table schule.aufgabe enable trigger aufgabe_schutz;\nselect setval(pg_get_serial_sequence('schule.aufgabe', 'id'), (select max(id) from schule.aufgabe));\n")
+    return ids
 
 
 def teil2(pa, pb):
@@ -139,12 +128,7 @@ def teil2(pa, pb):
         print('Teil 2 übersprungen (kein Postgres)'); return
     pg = T.PG(b)
     try:
-        aufbauen(pg, pa + pb)
-        ids, einh = kennnummern_lesen(pg)
-        assert all(einh[p['bb']] == p['e'] for p in pa + pb), 'Einheit aus der Lese-Abfrage ≠ Paket'
-        print(f'Lese-Abfrage alle.sql am Nachbau: {len(ids)} × genau ein freigegebener Treffer, Einheit je Paar richtig (Teil b: {len(EINHEITEN_B)} Themen), Tipp/Lösungsweg gleich, keine Fehlbilder')
-        probe = (AUS / 'bestand_berichtigung8a_probe.sql').read_text(encoding='utf-8')
-        einsp = (AUS / 'bestand_berichtigung8a_einspielen.sql').read_text(encoding='utf-8')
+        ids = aufbauen(pg, pa + pb)
         vor = {t: sig(pg, t) for t in TABELLEN}
         auf_q = "\\pset tuples_only on\nselect md5(string_agg(x::text, '|' order by id)) from schule.aufgabe x;"
         auf_vor = pg.sql(auf_q).strip()
@@ -153,55 +137,49 @@ def teil2(pa, pb):
             assert pg.sql(auf_q).strip() == auf_vor, f'{was}: Aufgaben verändert'
             assert {t: sig(pg, t) for t in TABELLEN} == vor, f'{was}: Tabellen verändert'
 
-        def soll(n, e_n, mit_kn, n_regel=None):
-            nfb = 3 * n
-            return (f'"neu_eingefuegt": {n}', f'"alte_gesperrt": {n}', f'"fehlbilder_neu": {nfb}', f'"regeln_neu": {n if n_regel is None else n_regel}', '"zurueckgestellt": []',
-                    f'"sollantworten_richtig": {n}', f'"fehlantworten_gueltig_und_falsch": {nfb}', '"lernkarten_regeln_gleich": true',
-                    '"fingerabdruck_unberuehrter_zeilen_gleich": true', '"fehler": 0', f'"einheiten_geaendert": {e_n}', f'"kennnummern_geprueft": {"true" if mit_kn else "false"}')
-        e_a = len({p['e'] for p in pa})
-        out = pg.paket(probe, erwartet_fehler='PROBELAUF bestanden')
-        for s_ in soll(N_A, e_a, False): assert s_ in out, (s_, out[:2500])
-        m = re.search(r'"alte_ids": (\{[^}]*\})', out)
-        assert m and {k: int(v) for k, v in json.loads(m.group(1)).items()} == {p['bb']: ids[p['bb']] for p in pa}
-        nichts_geaendert('Probelauf')
-        pg.paket(einsp, erwartet_fehler='Paket OHNE Kennnummern')
-        nichts_geaendert('Einspielen ohne Freigabe')
-        print(f'Probelauf Teil a (geschriebene Datei, ohne Kennnummern) bestanden: {N_A} neu / {N_A} gesperrt / {3 * N_A} Fehlbilder / {e_a} Einheiten; '
-              'alte_ids = gelesene Kennnummern; Einspielen ohne Freigabe verweigert')
-        k1 = pa[0]['bb']
-        aus_t = 'alter table schule.aufgabe disable trigger aufgabe_schutz;\n'
-        for satz, erw in ((aus_t + f"update schule.aufgabe set tipp = coalesce(tipp, '') || ' ' where id = {ids[k1]};\n", 'abweichend: Tipp'),
-                          (f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ((select min(id) from schule.aufgabe a where a.id not in "
-                           f"({', '.join(map(str, ids.values()))})), 'VT9Z-9994', {ids[k1]}, false);\n", 'steht in schule.aufgabe_vtest')):
-            out = pg.sql(satz + ein(probe), erwartet_fehler=erw)
-            assert 'BB8A ABBRUCH' in out, (erw, out[-500:])
-            out = pg.sql(satz + ERLAUBT + ein(einsp), erwartet_fehler=erw)
-            assert 'BB8A ABBRUCH' in out, (erw, out[-500:])
-        nichts_geaendert('Negativfälle')
-        print('Negativfälle: Tipp eines Vorgängers geändert, Vorgänger in aufgabe_vtest -> Abbruch (Probelauf und Einspielen), nichts geblieben')
-        # wie nach Stufe 2: Kennnummern eingetragen
-        for teil, paare_o in (('a', pa), ('b', pb)):
-            paare = B.daten(teil, live_ids={p['bb']: ids[p['bb']] for p in paare_o})
-            assert B.mit_kennnummern(paare)
-            e_n = len({p['e'] for p in paare})
+        def soll(paare):
+            n, nfb, e_n = len(paare), 3 * len(paare), len({p['e'] for p in paare})
+            return (f'"neu_eingefuegt": {n}', f'"alte_gesperrt": {n}', f'"fehlbilder_neu": {nfb}', f'"regeln_neu": {sum(1 for p in paare if p["regel"])}',
+                    '"zurueckgestellt": []', f'"sollantworten_richtig": {n}', f'"fehlantworten_gueltig_und_falsch": {nfb}', '"lernkarten_regeln_gleich": true',
+                    '"fingerabdruck_unberuehrter_zeilen_gleich": true', '"fehler": 0', f'"einheiten_geaendert": {e_n}', '"kennnummern_geprueft": true')
+        for teil, paare in (('a', pa), ('b', pb)):
+            probe = (AUS / f'bestand_berichtigung8{teil}_probe.sql').read_text(encoding='utf-8')
+            einsp = (AUS / f'bestand_berichtigung8{teil}_einspielen.sql').read_text(encoding='utf-8')
+            gross = f'BB8{teil.upper()}'
+            out = pg.paket(probe, erwartet_fehler='PROBELAUF bestanden')
+            for s_ in soll(paare): assert s_ in out, (teil, s_, out[:2000])
+            m = re.search(r'"alte_ids": (\{[^}]*\})', out)
+            assert m and {k: int(v) for k, v in json.loads(m.group(1)).items()} == {p['bb']: ids[p['bb']] for p in paare}
+            nichts_geaendert(f'Probelauf {teil}')
+            k1, k2 = paare[0]['bb'], paare[1]['bb']
+            falsch = {p['bb']: ids[p['bb']] for p in paare}; falsch[k1], falsch[k2] = falsch[k2], falsch[k1]
+            pg.paket(B.paket(B.daten(teil, live_ids=falsch), teil, False), erwartet_fehler='hat nicht den erwarteten Stand')
+            aus_t = 'alter table schule.aufgabe disable trigger aufgabe_schutz;\n'
+            for satz, erw in ((aus_t + f"update schule.aufgabe set tipp = coalesce(tipp, '') || ' ' where id = {ids[k1]};\n", 'Tipp'),
+                              (f"insert into schule.aufgabe_vtest (aufgabe_id, kennung, ersetzt_test, schema) values ((select min(id) from schule.aufgabe a where a.id not in "
+                               f"({', '.join(map(str, ids.values()))})), 'VT9Z-9994', {ids[k1]}, false);\n", 'aufgabe_vtest')):
+                for paket_ in (probe, einsp):
+                    out = pg.sql(satz + ein(paket_), erwartet_fehler=erw)
+                    assert f'{gross} ABBRUCH' in out, (erw, out[-500:])
+            nichts_geaendert(f'Negativfälle {teil}')
             q_v = ("\\pset tuples_only on\nselect string_agg(einheit_id || '/' || variante_gruppe || '/' || pool || ':' || n, ',' order by einheit_id, variante_gruppe, pool) from "
                    "(select einheit_id, variante_gruppe, pool, count(*) n from schule.aufgabe where freigegeben group by 1, 2, 3) q;")
             v_vor = pg.sql(q_v).strip()
-            out = pg.paket(B.paket(paare, teil, True), erwartet_fehler='PROBELAUF bestanden')
-            for s_ in soll(len(paare), e_n, True, sum(1 for p in paare if p['regel'])): assert s_ in out, (teil, s_, out[:2000])
-            out = pg.paket(B.paket(paare, teil, False))
-            assert f'BB8{teil.upper()} eingespielt' in out and all(s_ in out for s_ in soll(len(paare), e_n, True, sum(1 for p in paare if p['regel']))), out[-1500:]
+            out = pg.paket(einsp)
+            assert f'{gross} eingespielt' in out and all(s_ in out for s_ in soll(paare)), out[-1500:]
             assert pg.sql(q_v).strip() == v_vor, 'Vorrat je Etappe verändert'
             for p in paare:
                 assert zahl(pg, f"select count(*) from schule.aufgabe where id = {ids[p['bb']]} and not freigegeben") == 1, p['bb']
                 assert zahl(pg, f"select count(*) from schule.aufgabe where einheit_id = {p['e']} and reihenfolge = {p['nr']} and freigegeben and pool = 'uebung' "
                                 f"and loesung = $j${json.dumps(p['row']['o'])}$j$::jsonb and stufe = 3") == 1, p['bb']
             nach = {t: sig(pg, t) for t in TABELLEN}
-            out = pg.paket(B.paket(paare, teil, False))
+            out = pg.paket(einsp)
             assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {len(paare)}' in out, out[-1500:]
             assert {t: sig(pg, t) for t in TABELLEN} == nach, 'zweiter Lauf hat etwas verändert'
-            print(f'Teil {teil} mit Kennnummern: Probelauf und Einspielen ({len(paare)} neu, {len(paare)} gesperrt, {3 * len(paare)} Fehlbilder, {e_n} Einheiten; '
-                  'Antwortprobe im Paket; Vorrat je Etappe gleich); zweiter Lauf: schon berichtigt')
+            vor = nach; auf_vor = pg.sql(auf_q).strip()
+            print(f'{gross} (geschriebene Dateien, Live-Kennnummern): Probelauf bestanden, alte_ids = Kennnummern; Negativfälle (Kennnummern vertauscht, Tipp geändert, '
+                  f'Vorgänger in aufgabe_vtest) -> Abbruch; Einspielen {len(paare)} neu / {len(paare)} gesperrt / {3 * len(paare)} Fehlbilder, Antwortprobe im Paket, '
+                  'Vorrat je Etappe gleich; zweiter Lauf: schon berichtigt')
         print('Teil 2 (lokaler Nachbau) bestanden')
     finally:
         pg.ende()

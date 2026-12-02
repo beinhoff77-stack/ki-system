@@ -36,7 +36,7 @@ import regelbezug_sql as R  # noqa: E402
 BB = WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-8'
 AUS = WURZEL / 'tools/tests/aus/bb8'
 STAND = '2026-12-02'
-TEILE = {'a': 92, 'b': 32}
+TEILE = {'a': 90, 'b': 32}                  # BB8-048/-049 ausgesetzt (Doppeltreffer live), Kennung und Platz reserviert
 # Schema der Runden desselben Themas (häufigstes Präfix ohne R…/S…; nur R-Runden: die jüngste) bzw. der Teil-Einheit; Themen ohne Runden: eigenes Präfix
 PRAEFIX_THEMEN = {
     'abbildungen.aehnlichkeit': 'K9B', 'abbildungen.kongruenz_teil2': 'GE2', 'abbildungen.determinanten2': 'K7', 'abbildungen.kongruenz': 'GE2', 'bruch.brueche': 'K6', 'bruch.dezimal': 'K6',
@@ -58,6 +58,7 @@ PRAEFIX_THEMEN = {
     'stochastik.bedingt': 'SBE', 'trigo.allgemein': 'TAL', 'zahlen.rationale_exponenten': 'ZRE'}
 NEUE_PRAEFIXE = ('AVE', 'DNV', 'DSA', 'DZW', 'FEL', 'FGR', 'FSC', 'FTF', 'GEX', 'GL3', 'GPO', 'GPT', 'GRQ', 'GTR', 'GVH', 'SLO', 'SOP', 'SBE', 'TAL', 'ZRE')
 FRUEHER = [WURZEL / f'inhalte/mathe-profi/bestand-berichtigung-{n}' for n in range(1, 8)] + [WURZEL / 'inhalte/mathe-profi/testaufgaben-1']
+RESERVIERT = []          # von daten() gefüllt: Kennung/Einheit/Platz der ausgesetzten Paare
 EINHEITEN_TEST = {}      # nur Test am Nachbau: {einheit_thema: id} für Teil b, solange kennnummern.json keine Einheiten hat
 
 
@@ -159,7 +160,9 @@ def daten(teil, ohne_kennnummern=False, live_ids=None):
     for p in FRUEHER:
         for a in _abb(p): platz[a['einheit_id']] = max(platz.get(a['einheit_id'], 0), a['platz_neu'])
     # Teil a zuerst vergeben (auch wenn Teil b gebaut wird), damit beide Hälften dieselben Nummern behalten
-    reihenfolge = [v for v in lesen(BB / 'vorschlag.json')['aufgaben'] if v['teil'] == 'a'] + [v for v in lesen(BB / 'vorschlag.json')['aufgaben'] if v['teil'] == 'b']
+    vj = lesen(BB / 'vorschlag.json')
+    alle_v = sorted(vj['aufgaben'] + vj.get('ausgesetzt', []), key=lambda v: v['kennung'])      # ausgesetzte reservieren Kennung und Platz
+    reihenfolge = [v for v in alle_v if v['teil'] == 'a'] + [v for v in alle_v if v['teil'] == 'b']
     vergeben = {}
     for v in reihenfolge:
         et = v['einheit_thema']
@@ -174,6 +177,9 @@ def daten(teil, ohne_kennnummern=False, live_ids=None):
             while platz[e] in nur_r or (e, platz[e]) in ep or (e, platz[e]) in aus_: platz[e] += 1
             nr = platz[e]
         vergeben[v['kennung']] = (kennung, nr)
+    RESERVIERT[:] = [{'bb': v['kennung'], 'kennung_neu': vergeben[v['kennung']][0], 'platz_neu': vergeben[v['kennung']][1],
+                      'einheit_id': (plan.get(v['einheit_thema']) or {}).get('id'), 'thema': v['thema'], 'vorgaenger': v['schluessel'], 'grund': v['grund']}
+                     for v in vj.get('ausgesetzt', [])]
     fehlt = []
     for p in paare:
         v = vk[p['bb']]
@@ -238,7 +244,7 @@ def abbildung(paare_je_teil):
                       'Platz = Spalte reihenfolge der neuen Aufgabe; Vorgänger = die zu sperrende Themen-Aufgabe. Kennung und Platz setzen BB1–BB7 und BBT1 fort. '
                       'teil a/b = Paket bestand_berichtigung8a/8b. vorgaenger_id_live = vom Projektleiter gelesene Kennnummer (null, solange nicht eingetragen). '
                       'Teil b steht hier erst, wenn seine Einheiten eingetragen sind.',
-           'aufgaben': [], 'ausgesetzt': [], 'teil_b_offen': None}
+           'aufgaben': [], 'ausgesetzt': list(RESERVIERT), 'teil_b_offen': None}
     for teil, paare in paare_je_teil.items():
         a = B1.abbildung(paare)['aufgaben']
         for x, p in zip(a, paare):
@@ -252,6 +258,7 @@ def abbildung(paare_je_teil):
 # ---------- Lese-Abfragen (wie BB5/BB6: Suchschlüssel, Einheit null = alle Einheiten) ----------
 KN_DIR = BB / 'kennnummern_lesen'
 KN_MAX = 4000
+KN_MD5 = 'c8ac49120ae1572de0dae41efe96e9f5'      # alle.sql, live gelaufen 02.12. (Koordinator) – nicht neu erzeugen
 
 
 def _md5(t):
@@ -355,7 +362,11 @@ def uebersicht(teil, paare):
 def main():
     teil = sys.argv[sys.argv.index('--teil') + 1] if '--teil' in sys.argv else 'a'
     assert teil in TEILE
+    if '--kennnummern-sql' in sys.argv and '--pruefen' in sys.argv:
+        ok = md5((KN_DIR / 'alle.sql').read_text(encoding='utf-8')) == KN_MD5 and [p.name for p in KN_DIR.glob('*.sql')] == ['alle.sql']
+        print('OK' if ok else 'kennnummern_lesen/alle.sql verändert (md5 ≠ live gelaufene Fassung)'); sys.exit(0 if ok else 1)
     if '--kennnummern-sql' in sys.argv:
+        raise SystemExit('alle.sql ist live gelaufen (02.12.) und wird nicht neu erzeugt; --kennnummern-sql --pruefen prüft die md5.')
         d = [(KN_DIR / n, t) for n, t in kennnummern_abfragen()]
         if '--schreiben' in sys.argv or '--pruefen' in sys.argv: schreiben(d, '--pruefen' in sys.argv, KN_DIR)
         else: print('\n'.join(t for _, t in d), end='')

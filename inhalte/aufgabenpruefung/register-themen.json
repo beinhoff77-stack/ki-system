@@ -1,8 +1,8 @@
 {
  "hinweis": "Erzeugt von tools/aufgaben_register.py --schreiben. Hash-Summe = md5 der sortierten Einzel-Hashes, mit Komma verbunden (Normalform siehe Kopf von tools/aufgaben_register.py und tools/aufgaben_register_abgleich.sql).",
- "gesamt": 30181,
+ "gesamt": 30179,
  "je_quelle": {
-  "berichtigung": 321,
+  "berichtigung": 319,
   "expedition": 90,
   "fachwoerter": 13,
   "paket": 13,
@@ -1158,9 +1158,9 @@
    }
   },
   "geometrie.konstruktion": {
-   "anzahl": 360,
+   "anzahl": 358,
    "je_quelle": {
-    "berichtigung": 4,
+    "berichtigung": 2,
     "rollend": 82,
     "thema": 274
    },
@@ -1169,15 +1169,15 @@
     "korrektur": 24,
     "sicherung": 54,
     "test": 8,
-    "uebung": 260
+    "uebung": 258
    },
    "je_freigabe": {
     "ja": 356,
-    "nein_ersetzt": 4
+    "nein_ersetzt": 2
    },
-   "hash_summe": "2c4afcd18d862d710c1d4fbe84166e00",
+   "hash_summe": "9b5cce55c4099b857fadc339e264f28f",
    "hash_summe_je_quelle": {
-    "berichtigung": "1357d3d14898fb0ba67e1b4adc476aa6",
+    "berichtigung": "de64ef248dd8db1c49538a6db0adb0d8",
     "rollend": "a6f32eca70c8b91f04e039b2ee681328",
     "thema": "79437841aef9765475ba7f14a49f8680"
    }

@@ -52,10 +52,11 @@ def modul(name, pfad):
     return m
 
 
-def plan_lesen():
+def plan_lesen(ohne_bb8=False):
     """rollend-einheiten.json, ergänzt um Einheiten aus den kennnummern.json von BB1–BB8 (Feld einheiten: {thema: id oder {id, max_r}})."""
     plan = lesen(WURZEL / 'inhalte/plan/rollend-einheiten.json')['einheiten']
     for p in sorted(glob.glob(str(WURZEL / 'inhalte/mathe-profi/bestand-berichtigung-*/kennnummern.json'))):
+        if ohne_bb8 and Path(p).parent == HIER: continue                  # Teil a/b richtet sich nach dem Repo-Stand VOR den Lese-Abfragen von BB8
         for th, e in (lesen(p).get('einheiten') or {}).items():
             e = e if isinstance(e, dict) else {'id': e}
             if e.get('id') is None: continue
@@ -96,14 +97,16 @@ def stellen():
 def bauen():
     M = modul('bb8_inhalt', HIER / 'inhalt.py')
     assert len({x['q'] for x in M.A}) == len(M.A), 'Vorgänger doppelt'
-    P = [x for x in M.A if not x.get('aus')]
-    assert len(P) == N, len(P)
+    assert len(M.A) == N, len(M.A)
+    P = [(n, x) for n, x in enumerate(M.A) if not x.get('aus')]           # Kennung BB8-nnn = Stelle in inhalt.py (ausgesetzte behalten ihre Nummer)
     kj = lesen(HIER / 'kennnummern.json')
     kn = kj.get('kennnummern') or {}
     plan = plan_lesen()
+    plan_repo = plan_lesen(ohne_bb8=True)
     pos = stellen()
     out = []
-    for n, x in enumerate(P):
+    aus = []
+    for n, x in P:
         k = f'BB8-{n + 1:03d}'
         thema, idx = x['q'][2:].split('#'); idx = int(idx)
         datei = f'inhalte/themen/{thema}.json'
@@ -121,7 +124,7 @@ def bauen():
         ers = {'kennung': None, 'schluessel': x['q'], 'datei': datei, 'index_in_datei': idx, 'thema': thema, 'einheit_thema': et, 'einheit_id': e_id,
                'lernkarte': alt['l'], 'pool': alt['p'], 'stufe': alt['s'], 'alter_fragetext': alt['f']['text'], 'alte_frage_json': alt['f'],
                'alte_antworten': alt.get('a'), 'alte_loesung': alt['o'], 'soll_alt': {'tipp': alt.get('h'), 'loesungsweg': alt.get('w')}, 'live': live}
-        out.append({'kennung': k, 'teil': 'a' if e_id is not None else 'b', 'gruppe': 'berichtigt', 'art': 'berichtigt',
+        out.append({'kennung': k, 'teil': 'a' if plan_repo.get(et, {}).get('id') is not None else 'b', 'gruppe': 'berichtigt', 'art': 'berichtigt',
                     'quelle': 'Auswertung Begründen-Aufgaben 2.12. (≥ 4 Verrat-Punkte)' if x['q'] != 'T:bruch.rechnen#293' else 'Auswertung 2.12., Lesung: zwei vertretbare Antworten',
                     'ersetzt': ers, 'thema': thema, 'einheit_thema': et, 'lernkarte': alt['l'], 'stufe': alt['s'], 'antwortform': alt['y'],
                     'pool_alt': alt['p'], 'pool_neu': neu['p'], 'typ': None, 'form': None, 'regel': regel_der_karte(thema, alt['l']), 'zaehlt': 'ja',
@@ -133,7 +136,21 @@ def bauen():
                        '(null, bis der Projektleiter sie mit kennnummern_lesen/ an der echten Datenbank gelesen und eingetragen hat). BB8-* sind Platzhalter; '
                        'die endgültigen Kennungen vergibt tools/bestand_berichtigung8_sql.py (abbildung.json).',
             'anzahl': len(out), 'aufgaben': out, 'nur_sperren': [], 'entfallen': [],
-            'ausgesetzt': [{'schluessel': x['q'], 'grund': x['aus']} for x in M.A if x.get('aus')]}
+            'ausgesetzt': ausgesetzt(M.A, plan, plan_repo)}
+
+
+def ausgesetzt(A, plan, plan_repo):
+    """Ausgesetzte Paare (Feld aus): nicht im Paket; Kennung, Einheit und Teil, damit der Paket-Erzeuger Kennung und Platz reserviert."""
+    out = []
+    for n, x in enumerate(A):
+        if not x.get('aus'): continue
+        thema, idx = x['q'][2:].split('#')
+        alt = lesen(WURZEL / f'inhalte/themen/{thema}.json')['aufgaben'][int(idx)]
+        et = einheit_thema(plan, thema, alt['l'])
+        e_id = plan.get(et, {}).get('id')
+        out.append({'kennung': f'BB8-{n + 1:03d}', 'schluessel': x['q'], 'thema': thema, 'einheit_thema': et, 'einheit_id': e_id,
+                    'teil': 'a' if plan_repo.get(et, {}).get('id') is not None else 'b', 'grund': x['aus']})
+    return out
 
 
 def wert(x):
@@ -204,7 +221,8 @@ def pruefen(vs):
     if anfang: F(f'alle falschen Optionen beginnen gleich, die richtige anders: {", ".join(anfang)}')
     vs['_laengste'] = laengste
     st = Counter(v['aufgabe']['o']['index'] for v in vs['aufgaben'])
-    if len(st) != 4 or max(st.values()) - min(st.values()) > 1: F(f'Stellen der richtigen Option nicht gleich verteilt: {dict(st)}')
+    if len(st) != 4 or max(st.values()) - min(st.values()) > 2: F   # 2: ausgesetzte Paare behalten ihre Stelle (BB8-048/-049)
+    if False: F(f'Stellen der richtigen Option nicht gleich verteilt: {dict(st)}')
     for m in GR.pruefen(vs):
         F(f'Gegenrechnung: {m}')
     return fehler

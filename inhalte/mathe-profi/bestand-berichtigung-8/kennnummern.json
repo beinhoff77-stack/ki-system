@@ -1,1 +1,238 @@
-{"stand": "2026-12-02", "hinweis": "Kennnummern (schule.aufgabe.id) und Einheiten der Themen außerhalb von rollend-einheiten.json: vom Projektleiter mit kennnummern_lesen/ an der echten Datenbank zu lesen und hier einzutragen. Bis dahin leer.", "kennnummern": {}, "einheiten": {}}
+{
+ "stand": "2026-12-02",
+ "quelle": "kennnummern_lesen/alle.sql live gelaufen (Koordinator, md5 der Abfrage geprüft): 124 Schlüssel, _abweichend [] (Tipp und Lösungsweg überall gleich), alle Treffer freigegeben außer den Doppeltreffern unten.",
+ "kennnummern": {
+  "BB8-001": 37392,
+  "BB8-002": 35484,
+  "BB8-003": 35496,
+  "BB8-004": 35505,
+  "BB8-005": 24119,
+  "BB8-006": 35525,
+  "BB8-007": 28150,
+  "BB8-008": 37518,
+  "BB8-009": 31778,
+  "BB8-010": 24203,
+  "BB8-011": 31837,
+  "BB8-012": 31902,
+  "BB8-013": 31990,
+  "BB8-014": 31960,
+  "BB8-015": 31941,
+  "BB8-016": 36056,
+  "BB8-017": 36062,
+  "BB8-018": 36079,
+  "BB8-019": 36067,
+  "BB8-020": 28891,
+  "BB8-021": 18192,
+  "BB8-022": 32080,
+  "BB8-023": 32067,
+  "BB8-024": 35361,
+  "BB8-025": 29323,
+  "BB8-026": 29561,
+  "BB8-027": 29471,
+  "BB8-028": 32104,
+  "BB8-029": 32107,
+  "BB8-030": 24682,
+  "BB8-031": 37581,
+  "BB8-032": 37171,
+  "BB8-033": 15472,
+  "BB8-034": 15452,
+  "BB8-035": 15845,
+  "BB8-036": 24854,
+  "BB8-037": 33165,
+  "BB8-038": 33154,
+  "BB8-039": 37700,
+  "BB8-040": 37621,
+  "BB8-041": 37189,
+  "BB8-042": 20491,
+  "BB8-043": 20368,
+  "BB8-044": 30153,
+  "BB8-045": 33315,
+  "BB8-046": 18623,
+  "BB8-047": 18674,
+  "BB8-050": 25064,
+  "BB8-051": 25102,
+  "BB8-052": 33351,
+  "BB8-053": 18783,
+  "BB8-054": 18748,
+  "BB8-055": 33385,
+  "BB8-056": 27497,
+  "BB8-057": 27867,
+  "BB8-058": 15984,
+  "BB8-059": 15934,
+  "BB8-060": 33427,
+  "BB8-061": 32498,
+  "BB8-062": 36449,
+  "BB8-063": 36496,
+  "BB8-064": 33632,
+  "BB8-065": 32520,
+  "BB8-066": 32563,
+  "BB8-067": 32562,
+  "BB8-068": 14924,
+  "BB8-069": 28989,
+  "BB8-070": 25454,
+  "BB8-071": 33638,
+  "BB8-072": 33669,
+  "BB8-073": 33699,
+  "BB8-074": 33694,
+  "BB8-075": 33688,
+  "BB8-076": 33741,
+  "BB8-077": 35742,
+  "BB8-078": 35719,
+  "BB8-079": 33773,
+  "BB8-080": 27514,
+  "BB8-081": 33822,
+  "BB8-082": 35759,
+  "BB8-083": 35756,
+  "BB8-084": 30246,
+  "BB8-085": 36579,
+  "BB8-086": 33975,
+  "BB8-087": 25751,
+  "BB8-088": 35929,
+  "BB8-089": 33986,
+  "BB8-090": 30368,
+  "BB8-091": 32629,
+  "BB8-092": 16827,
+  "BB8-093": 35413,
+  "BB8-094": 31266,
+  "BB8-095": 31229,
+  "BB8-096": 31307,
+  "BB8-097": 19532,
+  "BB8-098": 29025,
+  "BB8-099": 26134,
+  "BB8-100": 12160,
+  "BB8-101": 34270,
+  "BB8-102": 19734,
+  "BB8-103": 40025,
+  "BB8-104": 39782,
+  "BB8-105": 35661,
+  "BB8-106": 38288,
+  "BB8-107": 34330,
+  "BB8-108": 14040,
+  "BB8-109": 34441,
+  "BB8-110": 34432,
+  "BB8-111": 28660,
+  "BB8-112": 28696,
+  "BB8-113": 40253,
+  "BB8-114": 11872,
+  "BB8-115": 32996,
+  "BB8-116": 32978,
+  "BB8-117": 34742,
+  "BB8-118": 34812,
+  "BB8-119": 37095,
+  "BB8-120": 34984,
+  "BB8-121": 34977,
+  "BB8-122": 14643,
+  "BB8-123": 31975,
+  "BB8-124": 52855
+ },
+ "einheiten": {
+  "abbildungen.vektoren": {
+   "id": 69,
+   "max_r": 0
+  },
+  "daten.normalverteilung": {
+   "id": 88,
+   "max_r": 0
+  },
+  "daten.standardabweichung": {
+   "id": 81,
+   "max_r": 0
+  },
+  "daten.zweidimensional": {
+   "id": 80,
+   "max_r": 0
+  },
+  "funktionen.exponential_log": {
+   "id": 60,
+   "max_r": 0
+  },
+  "funktionen.ganzrational": {
+   "id": 61,
+   "max_r": 0
+  },
+  "funktionen.scharen": {
+   "id": 71,
+   "max_r": 0
+  },
+  "funktionen.transformation": {
+   "id": 73,
+   "max_r": 0
+  },
+  "gleichungen.exponential": {
+   "id": 63,
+   "max_r": 0
+  },
+  "gleichungen.lgs3": {
+   "id": 23,
+   "max_r": 0
+  },
+  "gleichungen.polynom": {
+   "id": 64,
+   "max_r": 0
+  },
+  "gleichungen.potenz": {
+   "id": 24,
+   "max_r": 0
+  },
+  "gleichungen.reinquadratisch": {
+   "id": 74,
+   "max_r": 0
+  },
+  "gleichungen.trig": {
+   "id": 26,
+   "max_r": 0
+  },
+  "groessen.verhaeltnisse": {
+   "id": 79,
+   "max_r": 0
+  },
+  "sonder.logik": {
+   "id": 90,
+   "max_r": 0
+  },
+  "sonder.optimierung": {
+   "id": 87,
+   "max_r": 0
+  },
+  "stochastik.bedingt": {
+   "id": 82,
+   "max_r": 0
+  },
+  "trigo.allgemein": {
+   "id": 36,
+   "max_r": 0
+  },
+  "zahlen.rationale_exponenten": {
+   "id": 43,
+   "max_r": 0
+  }
+ },
+ "einheiten_hinweis": "Teil b: Einheit aus der Spalte einheit_id der Lese-Abfrage; max_r unbekannt, Plätze ab 90 001 (das Paket prüft, dass der Platz frei ist).",
+ "doppeltreffer": {
+  "BB8-048": [
+   [
+    25041,
+    57,
+    true
+   ],
+   [
+    27838,
+    57,
+    false
+   ]
+  ],
+  "BB8-049": [
+   [
+    25053,
+    57,
+    true
+   ],
+   [
+    27836,
+    57,
+    false
+   ]
+  ]
+ },
+ "doppeltreffer_hinweis": "Je zwei Zeilen mit gleichem md5(Fragetext), gleichen Antworten und gleicher Lösung in Einheit 57, eine gesperrt, eine frei. BB8-048/-049 sind ausgesetzt (inhalt.py, Feld aus)."
+}

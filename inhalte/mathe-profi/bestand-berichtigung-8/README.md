@@ -1,4 +1,4 @@
-# Bestands-Berichtigung 8 – Begründen-Aufgaben ohne Verrat (Stufe 1 + Paket BB8A; NICHTS eingespielt)
+# Bestands-Berichtigung 8 – Begründen-Aufgaben ohne Verrat (Stufe 2: Kennnummern eingetragen, Pakete BB8A und BB8B gebaut; NICHTS eingespielt)
 
 Stand 02.12.2026. Anlass: Auswertung der 942 Begründen-Aufgaben (richtige Option in 60 % die längste; 123 Aufgaben mit ≥ 4 Verrat-Punkten).
 Entscheidung des Nutzers: (1) Prüfregel für alles Neue, (2) die 123 schlechtesten ersetzen. Verfahren wie BB3–BB6: neue Aufgabe in derselben Etappe
@@ -31,7 +31,7 @@ Keine Ja/Nein-Urteile als Optionsanfang (sonst entweder Etikett-Verrat oder fals
 gemischt: 31/31/31/30. Zeichnungen nur, wo die alte eine hatte (5).
 
 ## Zwei Hälften
-- **BB8A** (92 Paare, 50 Einheiten): Einheit steht im Repo. Paket `tools/tests/aus/bb8/bestand_berichtigung8a_{probe,einspielen}.sql`, OHNE Kennnummern gebaut (wie BB3):
+- **BB8A** (90 Paare, 50 Einheiten): Einheit steht im Repo. Paket `tools/tests/aus/bb8/bestand_berichtigung8a_{probe,einspielen}.sql`, OHNE Kennnummern gebaut (wie BB3):
   der Probelauf darf live laufen (rollt zurück, endet mit „PROBELAUF bestanden“, meldet `alte_ids`); das Einspiel-Paket bricht ab, solange
   `bb8a.ohne_kennnummern` nicht gesetzt ist. Nach dem Eintragen der Kennnummern: `python3 -I tools/bestand_berichtigung8_sql.py --teil a --pakete` (ohne Schalter).
 - **BB8B** (32 Paare, 20 Themen ohne bekannte Einheit-id): Die Lese-Abfragen liefern Einheit und Kennnummer; dann `kennnummern.json` (Felder einheiten,
@@ -43,11 +43,22 @@ gemischt: 31/31/31/30. Zeichnungen nur, wo die alte eine hatte (5).
 haben wortgleiche Vorgänger: exponential_log#265/transformation#217, linear#420/#428 und scharen#85/#94).
 
 ## Betrieb
-Wie BB3/BB6: eine Transaktion, Lernpause, alle oder keins, Voraussetzung NF-S und VTEST-S. Erwarteter Bericht BB8A am Live-Stand: neu_eingefuegt 92,
-alte_gesperrt 92, regeln_neu 92, fehlbilder_neu 276, einheiten_geaendert 50, zurueckgestellt []; BB8B: 32 / 32 / 29 / 96 / 20.
+Wie BB3/BB6: eine Transaktion, Lernpause, alle oder keins, Voraussetzung NF-S und VTEST-S. Erwarteter Bericht BB8A am Live-Stand: neu_eingefuegt 90,
+alte_gesperrt 90, regeln_neu 90, fehlbilder_neu 270, einheiten_geaendert 50, zurueckgestellt []; BB8B: 32 / 32 / 29 / 96 / 20.
 
 ## Prüfungen
 `bauen.py --pruefen` OK; `gegenrechnung.py` 0 Abweichungen; `pruefen-aufgabentexte` 0 auffällig; `tools/tests/bestand_berichtigung8_test.py` OK (Nachbau: Lese-Abfrage
 124 × genau ein freigegebener Treffer und Einheit richtig; Probelauf BB8A aus der Datei, Einspielen ohne Freigabe verweigert, Negativfälle; mit Kennnummern BB8A und BB8B
 eingespielt, Antwortprobe im Paket, Vorrat je Etappe gleich, zweiter Lauf schon berichtigt). Blindlösung: `/home/claude/arbeit/blind-bb8/a.json`
 (Soll getrennt: `/home/claude/arbeit/blind-bb8-soll.json`).
+
+## Stufe 2 (02.12., nach der Lese-Abfrage)
+- `kennnummern.json`: 122 Kennnummern und die 20 Einheiten von Teil b aus `alle.sql` (live, md5 c8ac4912…, wird nicht neu erzeugt; `--kennnummern-sql --pruefen`).
+  `_abweichend` war leer (Tipp und Lösungsweg überall wie im Repo).
+- **BB8-048/-049 ausgesetzt** (T:geometrie.konstruktion#42/#48): je zwei Treffer in Einheit 57 mit gleichem Fragetext, gleichen Optionen und gleicher Lösung
+  (25041 gesperrt / 27838 frei, 25053 gesperrt / 27836 frei). Im Repo gibt es keinen früheren Ersatz dieser Aufgaben; ob die freien Zeilen sich im Frage-JSON
+  (Zeichnung) unterscheiden, ist ohne Lesen nicht zu klären. Das Paket erkennt den Vorgänger über das ganze Frage-JSON und bräche bei zwei gleichen ab;
+  eine Kette alt → frei → neu kennt es nicht. Kennung (GE4-V044/-V045) und Platz (90619/90620) sind reserviert (`abbildung.json`, Feld ausgesetzt), die
+  übrigen Kennungen unverändert. Zum Klären: `select id, freigegeben, md5(frage::text), frage->'grafik' from schule.aufgabe where id in (25041, 27838, 25053, 27836);`
+- Pakete (mit Kennnummer-Probe): `tools/tests/aus/bb8/bestand_berichtigung8{a,b}_{probe,einspielen}.sql`. Erwarteter Bericht BB8A: 90 / 90 / Regeln 90 /
+  Fehlbilder 270 / Einheiten 50; BB8B: 32 / 32 / 29 / 96 / 20. Teil b: Plätze ab 90 010 (max_r unbekannt; das Paket prüft, dass der Platz frei ist).

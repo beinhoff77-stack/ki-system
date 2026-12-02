@@ -1,6 +1,21 @@
 # ZD-S3 „Zieldatum mit festem Grundtempo“ – Schnittstelle
 
-Stand 02.12.2026, Fassung 2 (nach Gegenprüfung 1359) · Zweig `helfer-zd-s3` (ab lernen-app f3cb93a9).
+Stand 03.12.2026, Fassung 3 (nach Gegenprüfung 1361) · Zweig `helfer-zd-s3` (ab lernen-app 3febc093).
+
+**Reihenfolge: App 0.99.3 zuerst live, dann ZD-S3.** Die ausgelieferte 0.99.2 zeigt nach ZD-S3 das Prognose-Datum aus dem Grundtempo und liest daneben das gemessene Tempo als „zurzeit“; das passt nicht zusammen. Erst 0.99.3 unterscheidet über `prognose_art`.
+
+**Vor dem Einspielen einzutragen:** die Fingerabdrücke der Bedingungen der zwei belegten Ziele. Sie stehen als Konstanten `BEDINGUNGEN_MD5_ZIEL_1/_2` oben in `tools/tests/zd_s3_einspielen.py`; im Paket sind es die ersten Zeilen nach `declare`: `c_bedingungen_md5_ziel_1/_2`. Gelesen werden sie mit:
+```sql
+select id, lernender_id, md5(bedingungen::text) from schule.ziel where id in (1, 2) order by id;
+```
+Solange der Platzhalter `BITTE_EINTRAGEN` steht, brechen Paket und Probe sofort mit klarer Meldung ab.
+
+**Änderungen gegenüber Fassung 2:**
+- Die Ablaufregel gilt unabhängig vom Grundtempo, auch ohne Ankunftsdatum.
+- Die belegten Werte sind an die Paare Ziel/Kind 1/1 und 2/2 und an die Bedingungen gebunden.
+- Neues Feld `grundtempo.nicht_bestimmbar_weil`.
+- `tempo_seit_start` ist eine Zahl.
+- Neues Feld `prognosen.grundtempo.jenseits_horizont`.
 
 **Änderungen gegenüber Fassung 1:**
 - `tempo` bleibt das gemessene Tempo wie bisher (kompatibel mit ausgelieferten Clients). Das Grundtempo kommt getrennt in `grundtempo`, gekennzeichnet durch `prognose_art: 'grundtempo'`.
@@ -31,7 +46,13 @@ Stand 02.12.2026, Fassung 2 (nach Gegenprüfung 1359) · Zweig `helfer-zd-s3` (a
   - Folge: Am Tag der Bestimmung liegt die Prognose genau auf dem letzten Tag ohne Pause bis zum Zieldatum, also auf dem Zieldatum selbst, wenn es kein Pausentag ist. Die Lage ist dann `im_plan`.
 - **Lage**, in dieser Reihenfolge:
   1. erreichtes Ziel: `geschafft`;
-  2. **Zieldatum vorbei** (vor heute) und nicht erreicht: immer `hinterher`, Grund `zieldatum_vorbei`, mit Prognose-Datum. Das gilt auch, wenn der Abstand innerhalb der Schwelle liegt (Gegenprüfung 1359; Test: Zieldatum gestern, Prognose heute, Abstand +1 → `hinterher`);
+  2. **Zieldatum vorbei** (vor heute) und nicht erreicht: immer `hinterher`, Grund `zieldatum_vorbei`. Das gilt **unabhängig vom Grundtempo** (Gegenprüfung 1361) und auch innerhalb der Schwelle (1359).
+     - Das Ankunftsdatum steht da, wenn es berechenbar ist; sonst ist `prognose_datum` null (kein Grundtempo oder jenseits von 1500 Tagen).
+     - Getestet:
+       - Zieldatum gestern, Prognose heute, Abstand +1;
+       - Ziel mit durchgehender Pause bis zum Zieldatum, nach Ablauf gepflegt;
+       - positives Grundtempo, abgelaufen, Prognose jenseits des Horizonts.
+     - Der Zweitlauf des Pakets besteht in allen drei Fällen;
   3. Grundtempo nicht bestimmbar: `keine_prognose`, Grund `kein_grundtempo`;
   4. mehr als 1500 Tage: `keine_prognose`, Grund `zu_weit`;
   5. sonst Vergleich mit `schwelle_tage` (Standard 5): `schneller` (mehr als die Schwelle davor), `hinterher` (mehr als die Schwelle danach), sonst `im_plan`.
@@ -48,7 +69,12 @@ Stand 02.12.2026, Fassung 2 (nach Gegenprüfung 1359) · Zweig `helfer-zd-s3` (a
   - geänderte Lerntage je Woche.
 - **Nicht neu bestimmt** bei: Titel, `schwelle_tage`, `tempo_art`, Fenstergrößen, Pausen.
 - **Vorschau:** dieselbe Regel, ohne zu speichern (`grund_neu`). Bei einem neuen Ziel liefert die Vorschau dasselbe Grundtempo und dieselbe Prognose wie das Setzen (getestet).
-- **Nicht bestimmbar:** bis zum Zieldatum kein Tag ohne Pause, oder beim Setzen schon alles erreicht. Dann gilt `grund_tag` gesetzt und `grund_tempo` = null, und die Anzeige zeigt `keine_prognose` / `kein_grundtempo`. Abhilfe: Zieldatum ändern oder `neu_zaehlen`.
+- **Nicht bestimmbar:** bis zum Zieldatum kein Tag ohne Pause, oder beim Setzen schon alles erreicht. Dann gilt:
+  - gespeichert: `grund_tag` gesetzt, `grund_tempo` = null;
+  - geliefert: `grundtempo.etappen_je_lerntag` = **null** und `grundtempo.nicht_bestimmbar_weil` = `keine_lerntage_bis_ziel` (beim Festlegen lagen keine Lerntage bis zum Ziel) oder `nichts_offen` (beim Festlegen war nichts offen);
+  - das ist **historisch**, getrennt von `keine_lerntage_bis_ziel` auf oberster Ebene, das den **heutigen** Zustand beschreibt;
+  - Lage `keine_prognose` / `kein_grundtempo`, nach Ablauf `hinterher` / `zieldatum_vorbei`;
+  - Abhilfe: Zieldatum ändern oder `neu_zaehlen`.
 
 ## Datenmodell
 Vier neue Spalten in `schule.ziel`, nullable. Es gibt kein DROP und keine Änderung der Prüfregel `ziel_tempo`.
@@ -67,10 +93,13 @@ Vier neue Spalten in `schule.ziel`, nullable. Es gibt kein DROP und keine Änder
 - **`tempo` bleibt das gemessene Tempo wie bisher** (Gegenprüfung 1359): `tempo` = `prognosen[tempo_art].tempo`, also `{etappen_je_lerntag, etappen_je_woche, landungen, lerntage, von, …}` seit dem Start. Ausgelieferte Clients, die es als „du“/„zurzeit“ beschriften, sagen damit weiter das Richtige.
 - **Neue Felder:**
   - `prognose_art: 'grundtempo'`: Kennzeichen, dass Prognose und Lage aus dem Grundtempo stammen. Fehlt es, ist es der alte Server;
-  - `grundtempo` = `{etappen_je_lerntag (6 Nachkommastellen), offen_am_start, lerntage, tag, gespeichert}`;
+  - `grundtempo` = `{etappen_je_lerntag (6 Nachkommastellen, null wenn nicht bestimmbar), offen_am_start, lerntage, tag, gespeichert, nicht_bestimmbar_weil}`;
   - `lerntage_noetig` (noch nötige Lerntage bei Grundtempo).
 - **Nur im Lehrer-Feld** (`prognosen` wird beim Kind entfernt, wie bisher):
-  - `prognosen.grundtempo` = `{prognose_datum, tage_abstand, lage, grund, grundtempo, lerntage_noetig, tage_ohne_pause_noetig, tempo_seit_start}`;
+  - `prognosen.grundtempo` = `{prognose_datum, tage_abstand, lage, grund, jenseits_horizont, grundtempo, lerntage_noetig, tage_ohne_pause_noetig, tempo_seit_start}`;
+  - `tempo_seit_start` ist **eine Zahl oder null**: eigene Landungen seit dem Start ÷ Lerntage seit dem Start, 1 Nachkommastelle; null ohne Lerntag seit dem Start.
+    - Getrennt vom Fensterwert `tempo.etappen_je_lerntag`: letzte n Lerntage bzw. Wochen, ebenfalls nur ab dem Start.
+    - Die Grundlage steht in `seit_start` (`landungen`, `lerntage`);
   - `prognosen.lerntag` und `prognosen.woche` bleiben wie in ZD-S2 (nur Information).
 - **Unverändert:** `noetig_je_lerntag`, `seit_start`, `offene_etappen`, `kalender`, `bedingungen`, `start_tag`.
 - **Weitere Antworten:**
@@ -83,22 +112,22 @@ Beispiel (Zahlen wie Kind 1, Bestand erfunden):
  "tempo": {"etappen_je_lerntag": 1.5, "etappen_je_woche": 7.5, "landungen": 6, "lerntage": 4, "von": "2026-12-02", "…": "…"},
  "grundtempo": {"etappen_je_lerntag": 2.233708, "offen_am_start": 142, "lerntage": 63.57, "tag": "2026-12-02", "gespeichert": true},
  "noetig_je_lerntag": 2.1, "offene_etappen": 128, "start_tag": "2026-12-02",
- "prognosen": {"grundtempo": {"…": "…", "tempo_seit_start": {"etappen_je_lerntag": 1.5, "landungen": 6, "lerntage": 4, "von": "2026-12-02"}},
+ "prognosen": {"grundtempo": {"…": "…", "jenseits_horizont": false, "tempo_seit_start": 1.5},
                "woche": {"…": "…"}, "lerntag": {"…": "…"}}}
 ```
 
 ## Anzeige und Vorlesen (für den App-Helfer)
-| | alte App (bis 0.99.3, kennt `prognose_art` nicht) | neue App (`prognose_art = 'grundtempo'`) |
+| | ausgelieferte App 0.99.2 (kennt `prognose_art` nicht) | App 0.99.3 (`prognose_art = 'grundtempo'`) |
 |---|---|---|
-| Stempel/Kopf | „Voraussichtlich fertig am {prognose_datum} – {lage}“, wie bisher. Inhaltlich richtig, nur jetzt aus dem Grundtempo. | Gleich, dazu klein: „bei {grundtempo.etappen_je_lerntag, 1 Nachkommastelle} Etappen je Lerntag (Plan seit {grundtempo.tag})“ |
-| Zweite Zeile | „nötig {noetig_je_lerntag}, zurzeit {tempo.etappen_je_lerntag}“: stimmt weiter, `tempo` ist gemessen | „Plan: {grundtempo} je Lerntag · bisher: {tempo.etappen_je_lerntag} je Lerntag“ (bisher nur, wenn > 0) |
+| Stempel/Kopf | zeigt das Prognose-Datum, jetzt aus dem Grundtempo, ohne Hinweis darauf | „Voraussichtlich fertig am {prognose_datum} – {lage}“, dazu klein „bei {grundtempo.etappen_je_lerntag, 1 Nachkommastelle} Etappen je Lerntag (Plan seit {grundtempo.tag})“ |
+| Zweite Zeile | „nötig {noetig_je_lerntag}, zurzeit {tempo.etappen_je_lerntag}“: liest das gemessene Tempo als „zurzeit“ **neben** einem Datum, das nicht mehr daraus folgt. Deshalb **App 0.99.3 zuerst live** | „Plan: {grundtempo} je Lerntag · bisher: {tempo.etappen_je_lerntag} je Lerntag“ (bisher nur, wenn > 0) |
 | Lage `gestartet` | kommt in der Hauptanzeige nicht mehr vor (keine Anlaufzeit) | – |
-| `hinterher` + `zieldatum_vorbei` | zeigt „hinterher“ mit Datum, richtig | „Zieldatum vorbei – voraussichtlich fertig am …“ |
-| `keine_prognose` + `kein_grundtempo` | „noch keine Prognose“, richtig | „keine Prognose – bis zum Zieldatum sind keine Lerntage eingeplant“ |
+| `hinterher` + `zieldatum_vorbei` | „hinterher“, mit Datum oder ohne | „Zieldatum vorbei – voraussichtlich fertig am …“; ohne `prognose_datum`: „Zieldatum vorbei“ |
+| `keine_prognose` + `kein_grundtempo` | „noch keine Prognose“ | je nach `grundtempo.nicht_bestimmbar_weil`: „keine Prognose – beim Festlegen lagen bis zum Zieldatum keine Lerntage“ bzw. „… war nichts offen“ |
 
 - **Vorlesen, neue App:** „Ziel {Zieldatum}. Voraussichtlich fertig am {prognose_datum}, {lage}. Plan {Grundtempo} Etappen je Lerntag, bisher {tempo}.“
-- **Vorlesen, alte App:** unverändert; der Satz bleibt korrekt, weil `tempo` gemessen bleibt.
-- **Lehrer-Ansicht, neu:** „Grundtempo {grundtempo.etappen_je_lerntag} (= {offen_am_start} Etappen ÷ {lerntage} Lerntage, bestimmt {tag})“; darunter „seit Start: {prognosen.grundtempo.tempo_seit_start.etappen_je_lerntag} je Lerntag ({landungen} gelandet)“.
+- **Vorlesen, App 0.99.2:** unverändert („… voraussichtlich fertig am X … zurzeit Y je Lerntag“). Das Datum stammt dann aus dem Grundtempo, Y ist gemessen. Deshalb gilt die Reihenfolge App zuerst.
+- **Lehrer-Ansicht, neu:** „Grundtempo {grundtempo.etappen_je_lerntag} (= {offen_am_start} Etappen ÷ {lerntage} Lerntage, bestimmt {tag})“; darunter „seit Start: {prognosen.grundtempo.tempo_seit_start} je Lerntag ({seit_start.landungen} gelandet an {seit_start.lerntage} Lerntagen)“, nur wenn die Zahl nicht null ist.
 - **Unterscheidung alt/neu:** nur über `prognose_art`; die Feldnamen von `tempo` sind unverändert.
 
 ## Frisch gerechnet? (Stand heute)
@@ -120,13 +149,18 @@ Beispiel (Zahlen wie Kind 1, Bestand erfunden):
   | Kind 1 | 2026-12-02 | 142 | 89 → 63,57 | 142 × 7 ÷ 445 = 2,233708 | 2,2 |
   | Kind 2 | 2026-12-02 | 166 | 89 → 63,57 | 166 × 7 ÷ 445 = 2,611236 | 2,6 |
 
-- **Übernommen wird nur, wenn** es genau zwei aktuelle Ziele gibt und jedes:
-  - aktiv ist;
-  - am 02.12.2026 (Ortszeit des Kindes) gesetzt wurde, mit `start_tag` 02.12.;
+- **Gebunden an die konkreten Paare** (Gegenprüfung 1361): Ziel-ID 1 / Kind-ID 1 → 142 und Ziel-ID 2 / Kind-ID 2 → 166. Die Sortierposition spielt keine Rolle.
+- **Übernommen wird nur, wenn** die aktuellen Ziele genau diese zwei sind und jedes:
+  - aktiv ist, mit `start_tag` 02.12.2026;
   - das Zieldatum 28.02.2027 und 5 Lerntage je Woche hat;
-  - seit dem Setzen nie geändert wurde (`geaendert_am` leer, damit sind auch Bedingungen und Ziel-ID die ursprünglichen).
-- Sonst **Abbruch mit klarer Meldung** (Ziel-ID, Kind-ID und was abweicht). Es wird nichts still neu gerechnet.
-- **Zuordnung:** Kind 1 = kleinere `lernender_id`, Kind 2 = größere, wie in der Cockpit-Probe. Die Probe nennt je Kind-ID Grundtempo, offen am Start und den heutigen Bestand. Bitte vor dem Einspielen prüfen, dass 142 beim richtigen Kind steht.
+  - Bedingungen mit dem eingetragenen Fingerabdruck hat (`md5(bedingungen::text)`).
+- **Sonst Abbruch mit klarer Meldung** (Ziel-ID, Kind-ID und was abweicht). Es wird nichts still neu gerechnet. Das gilt bei:
+  - ersetztem oder abgelöstem Ziel;
+  - einem weiteren Ziel;
+  - einem passenden Ziel für ein anderes Kind;
+  - geänderten Bedingungen;
+  - anderem Zieldatum.
+- Die Probe nennt je Kind-ID: Grundtempo, offen am Start und den heutigen Bestand.
 - Die Prognose rechnet danach mit dem jeweils aktuellen offenen Bestand.
 - Neue Ziele rechnen weiter aus dem Stand beim Anlegen.
 
@@ -140,7 +174,7 @@ Beispiel (Zahlen wie Kind 1, Bestand erfunden):
    - Herleiten ginge nicht verlässlich (siehe „Vorhandene Ziele“).
    - Neu bestimmt wird bei neuem Ziel, `neu_zaehlen`, Zieldatum, Bedingungen und Lerntagen je Woche.
    - Sollen auch **Pausen-Änderungen** neu bestimmen? So gebaut: nein, eine Pause schiebt das Datum.
-2. **Bestehende zwei Ziele:** belegte Anfangsdaten (Entscheidung 1359, gebaut). Offen ist nur die Zuordnung Kind 1/Kind 2 über die `lernender_id`; sie wird in der Probe geprüft.
+2. **Bestehende zwei Ziele:** belegte Anfangsdaten, gebunden an Ziel/Kind 1/1 und 2/2 und an die Bedingungen (1359/1361, gebaut). Offen sind nur die zwei Fingerabdrücke, die die Werkstatt einträgt.
 3. **Rundung:** Ein angebrochener Lerntag-Bruchteil zählt als ganzer Tag ohne Pause (Aufrunden, wie bisher bei der Tempo-Prognose). So liegt das Datum am Bestimmungstag genau auf dem Zieldatum.
    - Alternative: kaufmännisch runden. Dann wäre das Datum am Bestimmungstag gelegentlich einen Tag früher.
 4. **Lage:** Vergleich Prognose gegen Zieldatum mit `schwelle_tage` (so gebaut, Standard 5): `schneller`/`im_plan`/`hinterher`. Bleibt die Schwelle bei 5 Tagen?

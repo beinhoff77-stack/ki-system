@@ -972,3 +972,9 @@ if __name__ == '__main__':
     from _lk_etappen_2211 import lk_anhaengen
     lk_anhaengen('messen.flaechen_vielecke')
 # ---- LK ENDE ----
+
+# ---- LUECKEN58 (02.12., Auftrag schreiber-luecken58, siehe _luecken58.py): zuletzt, setzt neue Karten ein und hängt Aufgaben an ----
+if __name__ == '__main__':
+    from _luecken58 import anhaengen as _l58_anhaengen
+    _l58_anhaengen('messen.flaechen_vielecke')
+# ---- LUECKEN58 ENDE ----

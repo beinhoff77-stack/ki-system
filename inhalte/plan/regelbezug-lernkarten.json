@@ -2918,6 +2918,16 @@
      "aufgaben": 10,
      "anteil": "10/10"
     },
+    "graph": {
+     "regel": null,
+     "weitere": [],
+     "quelle": "offen"
+    },
+    "faktor": {
+     "regel": null,
+     "weitere": [],
+     "quelle": "offen"
+    },
     "einheit": {
      "regel": "id.verhaeltnisse.wert_fuer_eins",
      "weitere": [],
@@ -2940,6 +2950,11 @@
      "quelle": "aufgaben",
      "aufgaben": 7,
      "anteil": "5/7"
+    },
+    "verhaeltnis": {
+     "regel": null,
+     "weitere": [],
+     "quelle": "offen"
     },
     "sach": {
      "regel": "id.verhaeltnisse.wert_fuer_eins",
@@ -3108,6 +3123,11 @@
      "quelle": "aufgaben",
      "aufgaben": 6,
      "anteil": "6/6"
+    },
+    "herleiten": {
+     "regel": null,
+     "weitere": [],
+     "quelle": "offen"
     },
     "rueckwaerts": {
      "regel": "id.flaeche_raum.aus_dem_rechteck",
@@ -4930,6 +4950,11 @@
      "quelle": "aufgaben",
      "aufgaben": 3,
      "anteil": "3/3"
+    },
+    "zahlenfolge": {
+     "regel": null,
+     "weitere": [],
+     "quelle": "offen"
     }
    }
   },
@@ -5140,5 +5165,55 @@
    }
   }
  },
- "redaktion": []
+ "redaktion": [
+  {
+   "thema": "groessen.proportional",
+   "lernkarte": "graph",
+   "grund": "Thema steht bei 2 Regeln",
+   "kandidaten": [
+    "id.verhaeltnisse.wert_fuer_eins",
+    "rr.verhaeltnis"
+   ]
+  },
+  {
+   "thema": "groessen.proportional",
+   "lernkarte": "faktor",
+   "grund": "Thema steht bei 2 Regeln",
+   "kandidaten": [
+    "id.verhaeltnisse.wert_fuer_eins",
+    "rr.verhaeltnis"
+   ]
+  },
+  {
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "grund": "Thema steht bei 2 Regeln",
+   "kandidaten": [
+    "id.verhaeltnisse.wert_fuer_eins",
+    "rr.verhaeltnis"
+   ]
+  },
+  {
+   "thema": "messen.flaechen_vielecke",
+   "lernkarte": "herleiten",
+   "grund": "Thema steht bei 2 Regeln",
+   "kandidaten": [
+    "id.flaeche_raum.aus_dem_rechteck",
+    "id.flaeche_raum.haut"
+   ]
+  },
+  {
+   "thema": "zahlen.rechengesetze",
+   "lernkarte": "zahlenfolge",
+   "grund": "Thema steht bei 6 Regeln",
+   "kandidaten": [
+    "rr.ausmultiplizieren",
+    "rr.minusklammer",
+    "rr.nullprodukt",
+    "rr.reihenfolge",
+    "rr.tauschen",
+    "rr.vorzeichen"
+   ]
+  }
+ ]
 }

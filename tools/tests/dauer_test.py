@@ -44,7 +44,9 @@ def teil1():
         assert code.count('create or replace function') == 1      # keine bestehende Funktion wird ersetzt
     ts = (WURZEL / 'supabase/functions/lernen-api/index.ts').read_text(encoding='utf-8')
     assert "if (name === 'schule_uebung_pruefen' || name === 'schule_test_antwort') {" in ts
-    assert "set_config('schule.antwort_dauer', ${d}, true), set_config('schule.antwort_unterbrochen', ${u}, true)" in ts
+    assert "await tx`select set_config('schule.antwort_dauer', ${d}, true), set_config('schule.antwort_unterbrochen', ${u}, true)`" in ts
+    assert "String(daten.dauer_ms) : '-'" in ts and "neu_zaehlen: true setzt den Starttag auf heute" in ts and 'Soll/Ist) heute neu' not in ts
+    assert "// v0.10.0 (ausgeliefert" in ts and "const VERSION = '0.10.1'" in ts
     assert ts.index("set local role council_mcp") < ts.index("set_config('schule.antwort_dauer'") < ts.index("select api.${name}")
     assert "const daten = b?.daten && typeof b.daten === 'object'" in ts   # unbekannte Felder gehen unverändert an die Datenbank (wie bisher)
     print('Teil 1 bestanden: Pakete auf dem Stand, eine do-Anweisung, kein DROP/DELETE, keine bestehende Funktion ersetzt, Edge-Funktion setzt die Einstellung')
@@ -72,8 +74,8 @@ insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf) va
 
 def antwort(pg, dauer=None, unterbrochen=None, aufgabe=101):
     """Wie Edge-Funktion + Antwort-Funktion: in EINER Transaktion set_config, dann die Zeile."""
-    d = '' if dauer is None else str(dauer)
-    u = '' if unterbrochen is None else str(unterbrochen).lower()
+    d = '-' if dauer is None else str(dauer)            # wie die Edge-Funktion: '-' = nicht gemessen
+    u = '-' if unterbrochen is None else str(unterbrochen).lower()
     return text(pg, f"select set_config('schule.antwort_dauer', '{d}', true), set_config('schule.antwort_unterbrochen', '{u}', true);\n"
                     f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf) values (1, {aufgabe}, true, 0, 1) "
                     f"returning coalesce(dauer_ms::text, '-') || '|' || coalesce(dauer_unterbrochen::text, '-');").split('\n')[-1]
@@ -88,17 +90,17 @@ def teil2(probe, einsp):
                              "|| (select count(*) from information_schema.columns where table_name = 'versuch') from schule.versuch v;")
         z0 = z()
         out = fehlerzeile(pg.paket(probe, 'ERROR:'))
-        assert 'DAUER-S PROBELAUF bestanden – angewandt; 9 von 9 Fällen ok; Zeilen mit Dauer: 0' in out, out
+        assert 'DAUER-S PROBELAUF bestanden – angewandt; 11 von 11 Fällen ok; Zeilen mit Dauer: 0' in out, out
         meldung = out[out.index('DAUER-S PROBELAUF'):]
         assert len(meldung) < 600 and z() == z0
         out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
         assert out2[out2.index('DAUER-S PROBELAUF'):] == meldung and z() == z0
-        fa.append('Probelauf: 9 von 9 Fällen, Meldung < 600 Zeichen, gleich in einer Untertransaktion, alles zurückgerollt')
+        fa.append('Probelauf: 11 von 11 Fällen, Meldung < 600 Zeichen, gleich in einer Untertransaktion, alles zurückgerollt')
         assert 'DAUER-S eingespielt (Zeilen mit Dauer: 0)' in pg.paket(einsp)
         assert text(pg, "select count(*) from schule.versuch where dauer_ms is not null or dauer_unterbrochen is not null;") == '0'
         z1 = z()
         assert 'schon eingespielt, nichts geändert' in pg.paket(einsp) and z() == z1
-        assert 'war schon eingespielt; 9 von 9' in fehlerzeile(pg.paket(probe, 'ERROR:')) and z() == z1
+        assert 'war schon eingespielt; 11 von 11' in fehlerzeile(pg.paket(probe, 'ERROR:')) and z() == z1
         fa.append('Einspielen; alte Zeilen bleiben null; Zweitlauf und Probe danach ändern nichts')
         for (d, u), soll in [((12345, False), '12345|false'), ((0, None), '0|-'), ((3600000, True), '3600000|true'), ((3600001, None), '-|-'),
                              ((-5, None), '-|-'), (('12.5', None), '-|-'), (('abc', 'ja'), '-|-'), ((None, None), '-|-'), ((None, True), '-|true'),
@@ -111,6 +113,30 @@ def teil2(probe, einsp):
                      "insert into schule.versuch (lernender_id, aufgabe_id, richtig) values (1, 101, false) returning coalesce(dauer_ms::text, '-');").split('\n')[-1]
         assert r == '-' and text(pg, "select dauer_ms from schule.versuch order by id desc offset 1 limit 1;") == '777'
         assert text(pg, "insert into schule.versuch (lernender_id, aufgabe_id, richtig) values (1, 101, true) returning coalesce(dauer_ms::text, '-');").split('\n')[-1] == '-'
+        # Gegenprüfung 1351: test_antwort_intern überschreibt eine vorhandene Testantwort im Konfliktzweig -> beide Felder gemeinsam erneuern
+        pg.sql("create unique index versuch_test_einmal on schule.versuch (testsitzung_id, aufgabe_id) where testsitzung_id is not null;")
+
+        def test_antwort(ts, a, antw, dauer=None, unterbrochen=None):
+            d = '-' if dauer is None else str(dauer); u = '-' if unterbrochen is None else str(unterbrochen).lower()
+            return text(pg, f"select set_config('schule.antwort_dauer', '{d}', true), set_config('schule.antwort_unterbrochen', '{u}', true);\n"
+                            f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, testsitzung_id, antwort) values (1, {a}, true, {ts}, '\"{antw}\"') "
+                            "on conflict (testsitzung_id, aufgabe_id) where testsitzung_id is not null do update set antwort = excluded.antwort, "
+                            "richtig = excluded.richtig, punkte = excluded.punkte, am = excluded.am "
+                            "returning coalesce(dauer_ms::text, '-') || '|' || coalesce(dauer_unterbrochen::text, '-');").split('\n')[-1]
+        assert test_antwort(77, 102, 'a', 1000, True) == '1000|true'
+        assert test_antwort(77, 102, 'b', 4200, False) == '4200|false'       # geänderte Antwort: beide Felder neu
+        assert test_antwort(77, 102, 'b', 9999, True) == '4200|false'        # unveränderter Wiederholungsaufruf: bleibt
+        assert test_antwort(77, 102, 'c') == '-|-'                           # geändert, ohne Messung: beide leer (nicht die alte Dauer)
+        assert test_antwort(77, 101, 'x', 500) == '500|-' and test_antwort(78, 102, 'y', 600) == '600|-'   # andere Zeilen: eigene Werte
+        assert text(pg, "select dauer_ms from schule.versuch where testsitzung_id = 77 and aufgabe_id = 102;") == ''
+        # eine andere Zeile, deren Antwort in derselben Transaktion geändert wird, bekommt den gemerkten Wert nicht; Updates anderer Spalten: nichts
+        r = text(pg, "select set_config('schule.antwort_dauer', '321', true), set_config('schule.antwort_unterbrochen', '-', true);\n"
+                     "insert into schule.versuch (lernender_id, aufgabe_id, richtig, testsitzung_id, antwort) values (1, 101, true, 79, '\"z\"');\n"
+                     "update schule.versuch set antwort = '\"q\"' where testsitzung_id = 78 and aufgabe_id = 102;\n"
+                     "update schule.versuch set wertung_fest = 'eigen' where testsitzung_id = 79;\n"
+                     "select string_agg(coalesce(dauer_ms::text, '-'), ',' order by testsitzung_id) from schule.versuch where testsitzung_id in (78, 79);").split('\n')[-1]
+        assert r == '600,321', r
+        fa.append('geänderte Testantwort (Konfliktzweig): beide Felder gemeinsam erneuert; unverändert: bleibt; ohne Messung: leer; fremde Zeilen unberührt')
         fa.append('Werte: 0 … 3 600 000 gespeichert, sonst null; unterbrochen nur true/false; Test-Aufgabe gleich; zweite Zeile und neue Transaktion: null')
 
         def negativ(vor, erwartet, was):

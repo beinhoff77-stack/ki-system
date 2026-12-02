@@ -40,6 +40,15 @@ Neue Funktion `schule.test_bereit(p_l, p_e)`: nur lesend, gibt jsonb zurück.
 ```
 `test_bereit` = keine laufende Sitzung, kein „ohne Test“, eine Testart steht an und keine offene Etappe. `test_art` ist null, wenn kein Flug- oder Nachtragstest ansteht.
 
+**Auskunft und Start entscheiden gleich** (Gegenprüfung 1351). Beide benutzen dieselbe innere Funktion `test_bereit`, und die Testart wird genau wie beim Start abgeleitet:
+- kein abgeschlossener Flugtest → `blocktest`;
+- sonst `nachtrag`, sobald es eine offene Pflicht-Etappe gibt – auch eine ohne zählende Übung. Sie sperrt nicht (`ohne_uebung`), ist aber Grund für den Nachtragstest;
+- sonst null; der Start antwortet dann wie bisher „Der Blocktest ist schon abgeschlossen“.
+
+Der Start sperrt genau dann mit `etappen_offen`, wenn die Auskunft offene Etappen nennt und keine Sitzung läuft. Das Probe-Paket prüft das in jedem Fall. Der frühere Fehler – nur die neue Pflicht-Etappe N ohne Übung offen: Auskunft „kein Test“, Start eröffnet trotzdem – steht als eigener Fall in Probe und Nachbau-Test.
+
+`test_bereit` sagt nichts über den Vorrat. Fehlt eine ungesehene Test- oder Korrekturkarte, antwortet der Start wie bisher mit `vorrat_erschoepft`.
+
 Geändert wird `schule.test_starten_intern` (über `schule_test_starten`), an zwei Stellen:
 1. `art: 'bereit'` liest nur: Antwort `{ok: true, …test_bereit}`. Es entsteht keine Sitzung und keine Lernziel-Zeile, und die Funktion setzt keine Sperre. Die Edge Function lässt `art` schon heute durch (`schule_test_starten: ['lernender_id', 'einheit_id', 'art?']`), eine neue Edge-Fassung ist nicht nötig.
 2. `art: 'blocktest'` ohne laufende Sitzung und mit offenen Etappen:
@@ -56,6 +65,7 @@ Das lesende Feld steht bewusst **nicht** in `schule_einheit_lesen`. Der Grund: `
 - Bis zur neuen App sieht ein Kind also bei offener Kür kurz „Jetzt zum Test“ und danach diesen Satz.
 
 ## App-Teil (für den App-Helfer; hier NICHT gebaut)
+0. **Die App verwendet die Auskunft, bevor sie einen Startknopf zeigt** (Flugtest und Nachtragstest). Ist `test_bereit` false und `offene_etappen` nicht leer, zeigt sie statt des Knopfs: „Erst ‹Titel der ersten offenen Etappe› landen, dann kommt der Test.“ (bei `wieder_offen`: „… nachbessern …“).
 1. **Laden:** Beim Öffnen eines Flugs (wo heute `ctx.daten` aus `schule_einheit_lesen` kommt) zusätzlich `lernCall('schule_test_starten', {lernender_id, einheit_id, art: 'bereit'})` aufrufen und in `ctx.daten.testBereit` ablegen.
    - Fehler oder alter Server („Unbekannte Testart“): `testBereit = null`, dann gilt die bisherige Herleitung.
 2. **`lernTestFaellig`** (ca. Z. 4773):
@@ -76,7 +86,10 @@ Das lesende Feld steht bewusst **nicht** in `schule_einheit_lesen`. Der Grund: `
 - Abschlussmeldung unter 600 Zeichen. Die Fälle zählen eigene Zähler, keine Transaktions-IDs, deshalb ergibt sich dieselbe Meldung auch in einer umschließenden Untertransaktion (im Test geprüft).
 - Kann ein Fall wegen der Live-Daten nicht gebaut werden (z. B. keine geteilte Einheit ohne Sitzung des Testkinds), steht er als „nicht geprüft“ in der Meldung. Ein falsches Ergebnis bricht ab.
 
-## Offene Fragen an den Nutzer
+## Entschieden (Projektleiter, 02.12.)
+1. Bestandene Flüge mit offener Kür bleiben ohne Nachtragstest. 2. Gemeinsamer Nachtragstest, wenn alle neuen Pflicht-Etappen gelandet sind. 3. `thema_stufe` wird jetzt nicht angefasst.
+
+## Frühere offene Fragen (erledigt)
 1. Schon bestandene Flüge mit offener **Kür**-Etappe: Bleiben sie ohne Test für diese Etappe (Vorschlag: ja, wie bisher), oder soll auch eine neue Kür-Etappe einen Nachtragstest auslösen?
 2. Mehrere neue Pflicht-Etappen nach dem Flugtest: Nachtragstest erst, wenn **alle** gelandet sind (so gebaut, eine Sitzung)? Oder je gelandeter Etappe sofort (mehrere kleine Tests)?
 3. Soll `thema_stufe` (Hauptknopf „Test offen“) Etappen ohne Übungsaufgabe ebenso ausnehmen? Heute sperren sie dort. Das wäre ein eigener kleiner Schritt.

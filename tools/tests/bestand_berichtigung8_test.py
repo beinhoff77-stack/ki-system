@@ -156,11 +156,8 @@ def teil2(pa, pb):
             gross = f'BB8{teil.upper()}'
             out = pg.paket(probe, erwartet_fehler='PROBELAUF bestanden')
             for s_ in soll(paare): assert s_ in out, (teil, s_, out[:2000])
-            if teil == 'a':
-                m = re.search(r'"alte_ids": (\{[^}]*\})', out)
-                assert m and {k: int(v) for k, v in json.loads(m.group(1)).items()} == {p['bb']: ids[p['bb']] for p in paare}
-            else:
-                # B-Probe: kurze Meldung (< 600 Zeichen) und richtig auch in einer Untertransaktion (umschließender EXCEPTION-Block wie beim Projektleiter)
+            if True:
+                # Beide Proben: kurze Meldung (< 600 Zeichen) und richtig auch in einer Untertransaktion (umschließender EXCEPTION-Block wie beim Projektleiter)
                 meldung = re.search(r'ERROR:\s+(PROBELAUF bestanden[^\n]*)', out).group(1)
                 assert len(meldung) < 600 and '"alte_ids"' not in meldung and '"trigger"' not in meldung, (len(meldung), meldung[:300])
                 aufg = f'"aufgabe": {2 * len(paare)}'
@@ -170,7 +167,7 @@ def teil2(pa, pb):
                 out2 = pg.sql(wrap)
                 m2 = re.search(r'NOTICE:\s+UNTER: (PROBELAUF bestanden[^\n]*)', out2)
                 assert m2 and len(m2.group(1)) < 600 and all(s_ in m2.group(1) for s_ in soll(paare)) and aufg in m2.group(1), out2[-1500:]
-                nichts_geaendert('Probelauf b in Untertransaktion')
+                nichts_geaendert(f'Probelauf {teil} in Untertransaktion')
             nichts_geaendert(f'Probelauf {teil}')
             k1, k2 = paare[0]['bb'], paare[1]['bb']
             falsch = {p['bb']: ids[p['bb']] for p in paare}; falsch[k1], falsch[k2] = falsch[k2], falsch[k1]
@@ -198,7 +195,7 @@ def teil2(pa, pb):
             assert '"neu_eingefuegt": 0' in out and f'"schon_berichtigt": {len(paare)}' in out, out[-1500:]
             assert {t: sig(pg, t) for t in TABELLEN} == nach, 'zweiter Lauf hat etwas verändert'
             vor = nach; auf_vor = pg.sql(auf_q).strip()
-            print(f'{gross} (geschriebene Dateien, Live-Kennnummern): Probelauf bestanden, alte_ids = Kennnummern; Negativfälle (Kennnummern vertauscht, Tipp geändert, '
+            print(f'{gross} (geschriebene Dateien, Live-Kennnummern): Probelauf bestanden (Meldung < 600 Zeichen, auch in Untertransaktion); Negativfälle (Kennnummern vertauscht, Tipp geändert, '
                   f'Vorgänger in aufgabe_vtest) -> Abbruch; Einspielen {len(paare)} neu / {len(paare)} gesperrt / {3 * len(paare)} Fehlbilder, Antwortprobe im Paket, '
                   'Vorrat je Etappe gleich; zweiter Lauf: schon berichtigt')
         print('Teil 2 (lokaler Nachbau) bestanden')

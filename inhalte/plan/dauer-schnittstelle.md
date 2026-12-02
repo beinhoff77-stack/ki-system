@@ -8,9 +8,12 @@ Pakete: `tools/tests/aus/dauer_probe.sql`, `dauer_einspielen.sql` (= Migration `
 - `schule.versuch` bekommt zwei neue Spalten. Beide sind ohne Default, alte Zeilen bleiben null:
   - `dauer_ms integer`: Bearbeitungszeit dieser Antwort bzw. dieses Anlaufs in Millisekunden. Gespeichert wird sie nur als ganze Zahl von 0 bis 3 600 000, sonst null.
   - `dauer_unterbrochen boolean`: Während der Bearbeitung war die App im Hintergrund oder der Bildschirm aus. Diese Zeit ist in `dauer_ms` nicht enthalten.
-- Neuer BEFORE-INSERT-Trigger `versuch_dauer` mit der Funktion `schule.versuch_dauer_merken()`.
-  - Er übernimmt die transaktionslokalen Einstellungen `schule.antwort_dauer` und `schule.antwort_unterbrochen` in die neue Zeile.
-  - Danach leert er sie. Eine zweite Zeile in derselben Transaktion bekommt den Wert also nicht.
+- Neuer Trigger `versuch_dauer` (BEFORE INSERT OR UPDATE OF antwort) mit der Funktion `schule.versuch_dauer_merken()`:
+  - **Neue Antwort-Zeile:** Er übernimmt die transaktionslokalen Einstellungen `schule.antwort_dauer` und `schule.antwort_unterbrochen` (`'-'` = nicht gemessen) und leert sie. Eine zweite Zeile in derselben Transaktion bekommt den Wert nicht.
+  - Für genau diese Zeile (Kind, Aufgabe, Testsitzung) merkt er sich die Werte zusätzlich.
+  - **Geänderte Testantwort** (Gegenprüfung 1351): `test_antwort_intern` überschreibt im Konfliktzweig die vorhandene Zeile (antwort, richtig, punkte, Zeitpunkt); die vorgeschlagene neue Zeile entsteht nicht. Dann erneuert der Trigger **beide** Dauer-Felder gemeinsam mit den gemerkten Werten, ohne Messung auf leer.
+  - **Unveränderter Wiederholungsaufruf** (dieselbe Antwort noch einmal): Die Dauer bleibt.
+  - Updates anderer Zeilen oder anderer Spalten (z. B. `wertung_fest`): nichts.
 - **Keine bestehende Funktion wird geändert.** Wertung, Sterne, Karten, Wiederholung und Tests bleiben unberührt. Der Server rechnet nichts mit der Dauer.
 
 ## Warum über die Edge-Funktion
@@ -26,12 +29,17 @@ Alle Antwortwege laufen aber über genau zwei Aktionen der Edge-Funktion:
 | Expedition | `viewExpedition` → `zeichne` (ca. Z. 861 / 880) | `schule_uebung_pruefen` |
 | Flugtest, Nachtragstest, Korrektur, Nachtest (Vorrat Sicherung) | `lernTestLauf` → `zeige` (ca. Z. 5720 / 5738) | `schule_test_antwort` |
 
-Die Edge-Funktion `lernen-api` legt bei diesen zwei Aktionen `daten.dauer_ms` (nur, wenn es eine ganze Zahl ist) und `daten.dauer_unterbrochen` (nur, wenn es ein boolean ist) mit `set_config(…, true)` ab. Das geschieht in derselben Transaktion, direkt vor dem Aufruf der api-Funktion. Den Wertebereich prüft die Datenbank.
+Die Edge-Funktion `lernen-api` legt bei **jedem** Aufruf dieser zwei Aktionen `daten.dauer_ms` (eine ganze Zahl, sonst `'-'`) und `daten.dauer_unterbrochen` (ein boolean, sonst `'-'`) mit `set_config(…, true)` ab. Das geschieht in derselben Transaktion, direkt vor dem Aufruf der api-Funktion. Den Wertebereich prüft die Datenbank.
+
+**Welche Aufrufe eine Zeile anlegen** (nicht „je Aufruf eine neue Zeile“):
+- **Test:** Die erste gültige Antwort einer Testkarte legt die Zeile an. Eine geänderte Antwort aktualisiert die vorhandene Zeile; die Dauer kommt dann über den Update-Zweig. Ein Formatfehler legt nichts an; die Einstellung verfällt mit der Transaktion.
+- **Übung:** Jeder Anlauf legt eine Zeile an. Wiederholungen derselben `client_id` (Netz-Wiederholung) behandelt die Datenbank gesondert; sie legen keine zweite Zeile an, und die Dauer bleibt die des ersten Eingangs.
+
 
 ## Auslieferung und Verträglichkeit
-- **Die Edge-Funktion muss neu ausgeliefert werden.** Sie lässt unbekannte Felder zwar unverändert an die api-Funktion durch, auch in der ausgelieferten 0.9.3 (`const daten = …`, `JSON.stringify(daten)`; die Liste `AKTIONEN` dient nur `/hilfe`). Die api-Funktionen lesen `dauer_ms` aber nicht. Erst die Edge-Funktion legt die Einstellung an.
-  - Im Repo steht das jetzt als **0.10.1**, aufgesetzt auf die vorbereitete, noch nicht ausgelieferte 0.10.0 (ADVENT-S).
-  - Soll vorher ausgeliefert werden, passen die fünf Zeilen unverändert auch auf 0.9.3: den Block `if (name === 'schule_uebung_pruefen' || name === 'schule_test_antwort') { … }` direkt nach `set local role council_mcp`.
+- **Die Edge-Funktion muss neu ausgeliefert werden.** Sie lässt unbekannte Felder zwar unverändert an die api-Funktion durch (`const daten = …`, `JSON.stringify(daten)`; die Liste `AKTIONEN` dient nur `/hilfe`). Die api-Funktionen lesen `dauer_ms` aber nicht. Erst die Edge-Funktion legt die Einstellung an.
+  - Produktiv läuft laut Gegenprüfung 1351 die **0.10.0** mit 53 Aktionen. Die **0.10.1** im Repo setzt genau darauf auf.
+  - Dazu kommt der berichtigte Hilfetext zu `neu_zaehlen` (ZD-S2 Fassung 4, kein Soll/Ist): „true setzt den Starttag auf heute“.
 - **Reihenfolge:** zuerst DAUER-S in die Datenbank, dann die Edge-Funktion, dann die App. Jede andere Reihenfolge schadet nicht:
   - Edge ohne DAUER-S: Niemand liest die Einstellung.
   - DAUER-S ohne Edge: Die Spalten bleiben null.
@@ -68,7 +76,7 @@ select a.einheit_id, a.variante_gruppe as etappe, a.stufe, count(*) as n,
 Für Kind, Testart, richtig/falsch oder Mischkarte gibt es schon die Spalten `lernender_id`, `testsitzung_id`, `richtig` und `misch`.
 
 ## Nicht geprüft / Live-Texte holen
-Ob jede der beiden Aktionen je Aufruf **genau eine** Zeile in `schule.versuch` anlegt, lässt sich aus dem Repo nicht vollständig prüfen. Der Grundstock fehlt (vermutlich ja). Bei mehreren Zeilen bekäme nur die erste den Wert. Live gegenlesen:
+Die Rümpfe von `test_antwort_intern` und der Übungsweg stehen nicht im Repo. Das Verhalten oben (Test: erste Antwort legt an, Änderung überschreibt; Übung: `client_id`-Wiederholung gesondert) stammt aus der Gegenprüfung 1351 am Live-Stand und ist im Nachbau so nachgestellt (eindeutiger Index je Testsitzung und Aufgabe, `on conflict do update` der vier Spalten). Weicht der Live-Konfliktzweig davon ab, etwa ohne `antwort` in der SET-Liste, feuert der Update-Zweig nicht. Gegenlesen:
 ```sql
 -- alle Funktionen, die Antworten anlegen
 select p.oid::regprocedure, md5(p.prosrc) from pg_proc p where p.prosrc ilike '%insert into schule.versuch%' order by 1;

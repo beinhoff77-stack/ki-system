@@ -59,7 +59,7 @@ def teil1():
     assert p.returncode == 0, p.stderr
     probe = (AUS / 'wd6_probe.sql').read_text(encoding='utf-8')
     einsp = (AUS / 'wd6_einspielen.sql').read_text(encoding='utf-8')
-    assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'PROBELAUF bestanden' in probe and 'PROBELAUF' not in einsp
+    assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'WD-6 PROBELAUF %s' in probe and "'NICHT vollständig" in probe and 'PROBELAUF' not in einsp
     for t in (einsp, probe):
         code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
         assert not re.search(r'(?i)\b(drop|delete|truncate)\b', code), 'DROP/DELETE/TRUNCATE'
@@ -100,6 +100,11 @@ create table schule.abgelegt (lernender_id bigint, bezug text, am timestamptz de
 create table schule.testsitzung (id bigserial primary key, lernender_id bigint not null, einheit_id bigint, art text not null,
   status text not null default 'laeuft' check (status = any (array['laeuft', 'abgeschlossen', 'abgebrochen'])), aufgaben bigint[] not null default '{}');
 alter table schule.versuch add constraint versuch_test_fk foreign key (testsitzung_id) references schule.testsitzung(id);
+-- NOT-NULL-Regeln wie live (Gegenprüfung 1351): client_id ohne Default, punkte/punkte_max/hilfe/versuch_nr mit Default
+alter table schule.versuch add column punkte numeric not null default 0, add column punkte_max numeric not null default 1;
+alter table schule.versuch alter column client_id set not null, alter column hilfe set default 0, alter column hilfe set not null,
+  alter column versuch_nr set default 1, alter column versuch_nr type smallint, alter column versuch_nr set not null;
+alter table schule.testsitzung add column block_id bigint, add column thema_id bigint, add column punkte_max int, add column gestartet_am timestamptz;
 create or replace function schule.karte_ziel(p_einheit bigint, p_lz text) returns int language sql stable set search_path to '' as $$ select 3 $$;
 create or replace function schule.karte_landet(k schule.karte_stand) returns boolean language sql stable set search_path to '' as $$ select false $$;
 create or replace function schule.nachbessern_folge_noetig(p_e bigint, p_lz text) returns int language sql stable set search_path to '' as $$ select 3 $$;
@@ -193,8 +198,15 @@ def karte(l, e, lz, tage_faellig=None, stufe=1, nicht_faellig=False):
 
 def versuch(l, a, richtig=True, hilfe=0, anlauf=1, misch=False, ts=None, tage=0, minuten=0):
     am = f"now() - interval '{tage} days {minuten} minutes'"
-    return (f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, misch, testsitzung_id, am) values "
-            f"({l}, {a}, {str(richtig).lower()}, {hilfe}, {anlauf}, {str(misch).lower()}, {'null' if ts is None else ts}, {am});")
+    return (f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, misch, testsitzung_id, am, client_id) values "
+            f"({l}, {a}, {str(richtig).lower()}, {hilfe}, {anlauf}, {str(misch).lower()}, {'null' if ts is None else ts}, {am}, gen_random_uuid()::text);")
+
+
+def test_antwort(pg, l, ts, a, richtig):
+    """Wie test_antwort_intern (Gegenprüfung 1351): erste Antwort legt die Zeile an, eine geänderte Antwort überschreibt sie im Konfliktzweig."""
+    pg.sql(f"do $t$ begin update schule.versuch set antwort = to_jsonb(clock_timestamp()::text), richtig = {str(richtig).lower()}, am = clock_timestamp() "
+           f"where testsitzung_id = {ts} and aufgabe_id = {a}; if not found then insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, "
+           f"testsitzung_id, antwort, client_id) values ({l}, {a}, {str(richtig).lower()}, 0, 1, {ts}, to_jsonb(clock_timestamp()::text), gen_random_uuid()::text); end if; end $t$;")
 
 
 def test_versuch(pg, l, e, art, a, **kw):
@@ -253,7 +265,11 @@ def teil2(probe, einsp):
         # --- Probelauf: rollt alles zurück
         z0 = zustand(pg)
         out = paket(pg, probe, 'WD-6 PROBELAUF bestanden')
-        assert 'angewandt' in out and 'Erlass/Flugtest am Testkind: 11 Fälle wie erwartet' in out, out[-1500:]
+        assert 'angewandt' in out and 'Erlass/Flugtest am Testkind: 13 Fälle wie erwartet' in out, out[-1500:]
+        meldung = out[out.index('WD-6 PROBELAUF'):]
+        assert len(meldung) < 600, len(meldung)
+        out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
+        assert out2[out2.index('WD-6 PROBELAUF'):] == meldung
         assert zustand(pg) == z0 and md5_live(pg)[:3] == [st[f][0] for f in E.GEAENDERT] and md5_live(pg)[-1] == '0'
         fa.append('Probelauf rollt alles zurück (mit Testkind-Prüfung)')
         # --- Einspielen, Zweitlauf
@@ -270,6 +286,11 @@ def teil2(probe, einsp):
         assert 'schon eingespielt, nichts geändert' in out and zustand(pg) == z1
         out = paket(pg, probe, 'WD-6 PROBELAUF bestanden')
         assert 'war schon eingespielt' in out and zustand(pg) == z1
+        pg.sql("update schule.lernender set ist_test = false where id = 3;")      # kein Testkind: Kernfälle ungeprüft -> NICHT vollständig
+        out = fehlerzeile(pg.paket(probe, 'ERROR:'))
+        assert 'WD-6 PROBELAUF NICHT vollständig (Kernfälle ungeprüft: alle Testkind-Fälle)' in out, out
+        pg.sql("update schule.lernender set ist_test = true where id = 3;")
+        z1 = zustand(pg)
         fa.append('Einspielen; Zweitlauf und Probe danach ändern nichts; übrige Funktionen unverändert, Check-in-Regeln unberührt (12/10/6)')
 
         # --- 1. Mischkarte aus der ältesten fälligen Etappe, flugübergreifend
@@ -383,6 +404,28 @@ def teil2(probe, einsp):
         assert k(pg, 1, 11, 'X') == x0
         fa.append('Testaufgaben: Flugtest richtig = Sprung (fällig mit Sternen/Runde/Ablegen, nicht fällig ohne Sterne, heute geübt trotzdem, je Sitzung einmal); '
                   'falsch/Tipp/2. Anlauf/Korrektur/Nachtest (Standard)/Heft/letzte Stufe nicht fällig/abgelegt/nicht gelandet/Liste leer: nichts; zuschaltbar')
+
+        # --- 4b. Antwortänderung im Test (Gegenprüfung 1351): je Sitzung und Etappe höchstens eine Buchung, dauerhaft; es zählt die Erstantwort
+        pg.sql("insert into schule.aufgabe (id, einheit_id, variante_gruppe, stufe, pool) values (205, 11, 'X', 2, 'test') on conflict do nothing;"
+               "update schule.regel set wert = '[\"blocktest\"]' where schluessel = 'wdh_test_arten';")
+        pg.sql(karte(1, 11, 'X', 2))
+        x0 = k(pg, 1, 11, 'X')
+        ts = text(pg, "insert into schule.testsitzung (lernender_id, einheit_id, art) values (1, 11, 'blocktest') returning id;").split('\n')[0]
+        test_antwort(pg, 1, ts, 203, True)                                 # erste Karte richtig: Sprung
+        assert k(pg, 1, 11, 'X')['stufe'] == x0['stufe'] + 1
+        test_antwort(pg, 1, ts, 203, False)                                # Antwort auf falsch geändert (Konfliktzweig): nichts
+        test_antwort(pg, 1, ts, 205, True)                                 # zweite Karte derselben Etappe richtig: kein zweiter Sprung
+        test_antwort(pg, 1, ts, 203, True)                                 # wieder auf richtig: nichts
+        assert k(pg, 1, 11, 'X')['stufe'] == x0['stufe'] + 1 and text(pg, f"select count(*) from schule.wdh_test_sprung where testsitzung_id = {ts};") == '1'
+        pg.sql(karte(1, 11, 'X', 2))
+        ts = text(pg, "insert into schule.testsitzung (lernender_id, einheit_id, art) values (1, 11, 'blocktest') returning id;").split('\n')[0]
+        test_antwort(pg, 1, ts, 203, False)                                # erste Antwort falsch
+        test_antwort(pg, 1, ts, 203, True)                                 # auf richtig geändert: zählt nicht (Erstantwort)
+        assert k(pg, 1, 11, 'X')['stufe'] == x0['stufe']
+        test_antwort(pg, 1, ts, 205, True)                                 # andere Karte, Erstantwort richtig: Sprung (einmal)
+        test_antwort(pg, 1, ts, 205, False); test_antwort(pg, 1, ts, 205, True)
+        assert k(pg, 1, 11, 'X')['stufe'] == x0['stufe'] + 1
+        fa.append('Antwortänderung im Test: richtig→falsch→zweite Karte richtig = ein Sprung; falsch→richtig zählt nicht (Erstantwort); Vermerk je Sitzung und Etappe')
 
         # --- 5. Erlass (+ Zusammenspiel mit dem Flugtest-Sprung, Obergrenze wdh_spruenge_max)
         pg.sql("update schule.regel set wert = '[\"blocktest\"]' where schluessel = 'wdh_test_arten';")

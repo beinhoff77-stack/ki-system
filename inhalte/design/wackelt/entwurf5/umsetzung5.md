@@ -1,4 +1,4 @@
-# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5f)
+# Vorgabe WK, fünfte Runde: „Was wackelt“ als Steuer-Cockpit (Entwurf 5, Fassung 5g)
 
 Designer, 2.12.2026. Entwurf, nicht freigegeben. Dateien: `index.html` (Cockpit), `besprechung.html` (Besprechungsseite), `daten5.js` (gemeinsame erfundene Daten). Klickbar, reines JS, erfundene Daten „Testkind“, Mathe Klasse 8, Bruchgleichungen), Bilder: `bilder/` (390, 820, 1280; hell).
 Die Seite bindet die **echte `style.css`** ein (`../../../../style.css`) und trägt Bereichsleiste und Kind-Kopf (Markup aus `lernKindKopf`, lernen.js ~1654) statisch – so sieht sie im Rahmen der App aus. Nur die Klassen `wc-…` sind neu. **Fassung 5b (nach Rückmeldung „generell schon sehr gut“): siehe Abschnitt „5b“ ganz unten; die Abschnitte davor sind darauf angepasst.** Aufruf aus dem Repo-Ordner, Parameter `?n=10` (zehn Etappen oben), `?auf=defmenge` (Etappe offen).
@@ -103,3 +103,12 @@ Frage des Nutzers am Flug „Bruchterme und Bruchgleichungen“: 13 von 88 falsc
 - **Lesbarkeit:** die „/bearbeitet“-Zahlen in den Stufenzellen sind jetzt 12 px (vorher 10 px).
 Bilder: `28-flug-rest` (neu); 01–05, 10–15, 20, 24–27 neu aufgenommen.
 Zusätzlicher Datenbedarf: je Flug die Zahl aller Etappen und die Fehler je Stufe über alle Etappen des Flugs (nicht nur der gezeigten). Offene Frage: Sollen die „3 Etappen ohne Fehler“ auch antippbar sein (zeigen sie dann nur Namen, oder gehören sie gar nicht in dieses Cockpit)?
+
+## 5g – „Unter Beobachtung“ nach Flug gegliedert
+Problem: Unten fehlte das Überthema (der Flug); man fand „Bruchterme und Bruchgleichungen“ nicht wieder.
+- **Gliederung wie oben:** je Flug eine schlankere Überschrift (graues Band): Flugname (gleiche Schrift wie oben, 15 px) + „2 Etappen“ + Stufenzeile **nur der dort liegenden Etappen** (falsch/bearbeitet je Stufe mit denselben blauen Stufenmarken). Darunter die Etappen mit ihren Zuständen (besprochen / beobachtet / einzelne Fehler).
+- **Reihenfolge:** Flüge in derselben Reihenfolge wie oben; Flüge, die nur unten vorkommen, danach. Kommt ein Flug auch oben vor, steht „· auch oben“ in der Überschrift (Brücke zwischen oben und unten).
+- **Sprung aus der Fußzeile:** „3 weitere Fehler in 2 Etappen · unter Beobachtung ›“ öffnet den Bereich, scrollt auf die Überschrift genau dieses Flugs (Abstand unter dem festen Kopf berücksichtigt, bei 390 px 160 px, ab 820 px 124 px) und hinterlegt Überschrift und die zwei Etappen kurz gelb (ca. 1,5 s, dann ausblenden; bei reduzierter Bewegung bleibt die Hinterlegung stehen).
+- **Etappenzeile unten:** der Flugname vor dem Zustand ist gestrichen.
+- Bild: `29-beobachtung-nach-flug` (390/820/1280, Zustand kurz nach dem Sprung, Hinterlegung sichtbar). Weitere Bilder (01–05, 10–15, 20, 24–29) neu aufgenommen.
+- Geprüft: 44 px Tippflächen, kein horizontales Scrollen, keine Konsolenfehler bei 390/820/1000/1280.

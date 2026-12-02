@@ -218,7 +218,9 @@ insert into schule.testsitzung (lernender_id, einheit_id, status, abgeschlossen_
                 assert text in mp and len(mp) < 600, mp
         assert w(pg, KT.ZAEHLEN) == z0
         print('erwarteter Übergang Thema 99 -> Probe bestanden, je Kind berichtet; anderer Wechsel (wieder offen) -> Probe NICHT bestanden (unter 600 Zeichen) und Einspielen Abbruch; Negativfälle: Abbruch ohne Änderung')
-        # 5. Einspielen
+        # 5. Einspielen – mit erwartetem Übergang: Kind 2 hat Thema 99 ganz, Flugtest bestanden (Gegenprüfung 1359: Regression Landung zwischen Erst- und Zweitlauf)
+        pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am) values (2, 93, 'dreieck', true, now()), (2, 93, 'trapez', true, now());"
+               "update schule.route set status = 'fertig' where lernender_id = 2 and block_id = 8;")
         alt_fb = w(pg, "select md5(string_agg(x::text, '|' order by aufgabe_id, nr)) from schule.aufgabe_fehlbild x;")
         out = pg.paket(einsp)
         assert 'LUECKEN58 eingespielt' in out, out[-800:]
@@ -266,10 +268,20 @@ insert into schule.testsitzung (lernender_id, einheit_id, status, abgeschlossen_
         ls = w(pg, "select string_agg(lernender_id || ':' || lernziel || ':' || pflicht, ',' order by lernender_id, lernziel) from schule.lernziel_stand where lernziel in ('herleiten', 'graph', 'faktor', 'verhaeltnis', 'zahlenfolge');")
         assert ls == '1:faktor:true,1:graph:true,1:herleiten:false,1:verhaeltnis:true,2:faktor:false,2:graph:false,2:herleiten:true,2:verhaeltnis:false,2:zahlenfolge:false,3:verhaeltnis:true', ls
         print(f'Einspielen: 150 Aufgaben, {n_fb} Fehlbilder, keine Regeln, Etappen an der Stelle, Pflicht je Gruppe (auch ohne pflicht_je_schulart), Städte nachgerückt, Pflicht je Kind richtig, Zuordnung unverändert')
-        # 6. zweiter Lauf
+        # 5b. REGULÄRER LERNFORTSCHRITT nach dem Ersteinspielen: Kind 2 landet herleiten (Auskunft nachtrag / bereit / offen leer)
+        assert json.loads(w(pg, "select schule.test_bereit(2, 93)::text;"))['test_bereit'] is False
+        pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am) values (2, 93, 'herleiten', true, now());")
+        tb = json.loads(w(pg, "select schule.test_bereit(2, 93)::text;"))
+        assert tb['test_bereit'] is True and tb['test_art'] == 'nachtrag' and tb['offene_etappen'] == [], tb
+        # 6. zweiter Lauf (Probe UND Einspieldatei im Zustand „neu“ nach der Landung: bestehen, erworbenen Stand bewahren)
         z2 = w(pg, KT.ZAEHLEN)
+        zk2 = w(pg, "select count(*) || ':' || coalesce(md5(string_agg(x::text, '|' order by x::text)), '') from schule.karte_stand x;")
+        m = meldung(pg.paket(probe, 'L58 PROBELAUF bestanden'))
+        assert 'Zustand neu' in m and 'wieder offen 0' in m and len(m) < 600, m
+        assert w(pg, "select count(*) || ':' || coalesce(md5(string_agg(x::text, '|' order by x::text)), '') from schule.karte_stand x;") == zk2
         out = pg.paket(einsp)
         assert 'LUECKEN58 schon eingespielt, nichts geändert' in out and w(pg, KT.ZAEHLEN) == z2
+        assert w(pg, "select count(*) || ':' || coalesce(md5(string_agg(x::text, '|' order by x::text)), '') from schule.karte_stand x;") == zk2   # Landung bleibt erhalten
         m = meldung(pg.paket(probe, 'L58 PROBELAUF bestanden'))
         assert 'Zustand neu' in m, m
         print('Zweiter Lauf (beide Fassungen): „schon eingespielt, nichts geändert“, Zählungen gleich')

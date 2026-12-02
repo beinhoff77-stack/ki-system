@@ -484,12 +484,13 @@ $wdx$;
         perform schule.misch_buchen(v_l, v_a, true, 0::smallint, now());
       else
         begin   -- nur die Anlage von Testsitzung und Versuch ist abgesichert (Spalten des Live-Stands); Fehler aus WD-6 brechen ab (siehe unten)
-          insert into schule.testsitzung (lernender_id, einheit_id, art, status) values (v_l, v_e, case when v_fall = 'korrektur_richtig' then 'korrektur' else 'blocktest' end, 'laufend')
+          insert into schule.testsitzung (lernender_id, einheit_id, art, status) values (v_l, v_e, case when v_fall = 'korrektur_richtig' then 'korrektur' else 'blocktest' end, 'laeuft')
           returning id into v_ts;
           insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, testsitzung_id) values (v_l, v_at, v_fall <> 'blocktest_falsch', 0, 1, v_ts);
         exception when others then
           get stacked diagnostics v_ctx = pg_exception_context;
-          if v_ctx like '%versuch_test_wdh%' or v_ctx like '%karte_wdh_ereignis%' then
+          -- nur der innerste Rahmen zählt (der Kontext enthält sonst den ganzen Pakettext, in dem beide Namen vorkommen)
+          if split_part(v_ctx, E'\n', 1) ~ '(versuch_test_wdh|karte_wdh_ereignis)' then
             raise exception 'WD-6 PROBELAUF ABBRUCH: Fall % (Testaufgabe): % / %', v_fall, sqlerrm, v_ctx; end if;
           v_kurz := v_kurz || format(' Fall %s nicht geprüft (Anlage Testsitzung/Versuch: %s);', v_fall, sqlerrm);
           continue;

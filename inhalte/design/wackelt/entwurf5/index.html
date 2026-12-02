@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Was wackelt – Entwurf 5 (Steuer-Cockpit, Entwurf)</title>
+<!-- Entwurf 5: bindet die ECHTE style.css der App ein (Pfad relativ zum Repo: ../../../../style.css). Kopf der Kind-Seite = Markup aus lernKindKopf (lernen.js ~1654), statisch.
+     Alle Namen und Zahlen sind erfunden. Reines JS, kein Server. -->
+<link rel="stylesheet" href="../../../../style.css">
+<style>
+/* ---------- Entwurf 5: nur Klassen wc-… (Cockpit). Farben der App: --surface, --border, --muted, --accent, --warn aus style.css ---------- */
+.wc { max-width: 920px; margin: 0 auto; padding-bottom: 150px;
+  /* (a) Stufe = EINE Farbe (Blau) von hell nach dunkel; Ampelfarben (grün/gelb/rot) nur für die Zeit */
+  --s1bg: #dde8f6; --s1: #1f4f86; --s2bg: #a3c2e8; --s2: #0f3866; --s3bg: #275d98; --s3: #fff;
+  --zg: #1d6b3b; --zgbg: #e3f2e8; --zy: #7a5400; --zybg: #fbefc9; --zr: #9b2323; --zrbg: #fbe0dd; }
+.wc button { min-height: 44px; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.wc button:focus-visible, .wc input:focus-visible, .wc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wc-oben { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin: 8px 0 4px; font-size: 15px; }
+.wc-oben b { font-size: 17px; color: var(--accent); line-height: 28px; flex: 1 0 100%; }
+.wc-oben button { border: 0; background: none; padding: 0; margin: -6px 0 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.wc-pkt { display: none; }
+@media (min-width: 760px) { .wc-oben b { flex: none; } .wc-oben button { margin: 0; } .wc-pkt { display: inline; } }
+.wc-spalten, .wc-z { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px 78px; column-gap: 5px; align-items: center; }
+.wc-spalten { padding: 0 12px 2px 0; font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+.wc-spalten span:nth-child(3) { text-align: center; }
+.wc-spalten .wc-sb { display: grid; grid-template-columns: repeat(3, 24px); gap: 4px; text-align: center; }
+.wc-flug { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin: 0 0 12px; overflow: hidden; box-shadow: var(--shadow); }
+.wc-fk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; width: 100%; min-height: 62px; padding: 8px 14px; border: 0; border-radius: 0; background: none; text-align: left; }
+.wc-fk .wc-fn { display: flex; gap: 6px; font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.25; }
+.wc-fk .wc-fn i { font-style: normal; flex: none; width: 14px; color: var(--muted); font-size: 12px; transition: transform .12s; padding-top: 2px; }
+.wc-fk[aria-expanded="true"] .wc-fn i { transform: rotate(90deg); }
+.wc-fk .wc-fz { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); padding-left: 20px; font-variant-numeric: tabular-nums; }
+.wc-fk .wc-fz b { color: var(--text); font-weight: 650; }
+.wc-fk .wc-fa { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.wc-fk .wc-fa .wc-wieder { margin-left: 6px; }
+.wc-e { list-style: none; border-top: 1px solid var(--border); }
+.wc-e.wc-w { box-shadow: inset 3px 0 0 var(--warn); }
+.wc-z { min-height: 60px; padding: 4px 12px 4px 0; cursor: pointer; }
+.wc-ck { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.wc-ck input { margin: 0; width: 22px; height: 22px; min-height: 22px; flex: none; }
+.wc-t { display: block; width: 100%; min-height: 44px; padding: 4px 0; border: 0; background: none; text-align: left; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--text); }
+.wc-t i { font-style: normal; display: inline-block; margin-left: 5px; font-size: 10px; color: var(--muted); transition: transform .12s; }
+.wc .wc-t:hover, .wc .wc-lw:hover, .wc .wc-fk:hover, .wc .wc-ak:hover { background: none; }
+.wc-t[aria-expanded="true"] i { transform: rotate(90deg); }
+.wc-tx { display: block; min-width: 0; }
+.wc-warum { display: block; margin: 1px 0 0; font-size: 12.5px; font-weight: 400; color: var(--muted); line-height: 1.3; }
+.wc-w .wc-warum { color: var(--warn); }
+/* (c) „wieder da“: kleiner Warm-Chip + dünner Balken links + Warum-Zeile in Warmton – kein Alarmrot, keine Fläche */
+.wc-wieder { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 650; color: var(--warn); background: var(--warn-bg); border-radius: 6px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; vertical-align: 1px; }
+.wc-zahl { text-align: center; font-size: 13.5px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.wc-zahl b { display: block; font-weight: 650; }
+.wc-zahl span { font-size: 12px; color: var(--muted); }
+.wc-sb { display: grid; grid-template-columns: repeat(3, 24px); gap: 3px; }
+.wc-b { display: grid; place-items: center; height: 28px; border-radius: 7px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--surface-muted); color: #7d877f; }
+.wc-b.s1, .wc-s.s1 { background: var(--s1bg); color: var(--s1); } .wc-b.s2, .wc-s.s2 { background: var(--s2bg); color: var(--s2); } .wc-b.s3, .wc-s.s3 { background: var(--s3bg); color: var(--s3); }
+.wc-panel { background: #f9f7f0; border-top: 1px dashed var(--border); padding: 6px 12px 14px 12px; }
+.wc-ph { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-size: 12.5px; color: var(--muted); padding: 2px 0 4px 0; }
+.wc-leg b { font-weight: 650; }
+.wc-fl { margin: 0; padding: 0; list-style: none; }
+.wc-f { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; border-top: 1px solid var(--border); padding: 4px 0 2px; margin-left: -12px; padding-left: 0; }
+.wc-f:first-child { border-top: 0; }
+.wc-f .wc-ck { margin-top: 0; }
+.wc-l1 { display: flex; align-items: flex-start; gap: 8px; padding-top: 11px; }
+.wc-s { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: 13px; font-weight: 700; margin-top: 0; }
+.wc-aufg { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.35; }
+.wc-zeit { flex: none; display: inline-flex; align-items: center; gap: 4px; min-width: 62px; justify-content: center; padding: 2px 8px; border-radius: 8px; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.wc-zeit.g { background: var(--zgbg); color: var(--zg); } .wc-zeit.y { background: var(--zybg); color: var(--zy); } .wc-zeit.r { background: var(--zrbg); color: var(--zr); }
+.wc-zeit small { font-size: 10px; letter-spacing: -.05em; }
+.wc-l2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 40px; padding: 2px 0; margin-left: 30px; font-size: 13.5px; color: var(--muted); }
+.wc-ant { color: var(--text); font-variant-numeric: tabular-nums; }
+.wc-ant b { font-weight: 650; }
+.wc-lw { border: 0; background: none; padding: 0; margin: -8px 0; min-height: 44px; font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.wc-weg { margin: 0 0 8px 30px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; line-height: 1.45; }
+.wc-akt { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.wc-akt button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 54px; padding: 6px 6px; line-height: 1.2; font-size: 14.5px; }
+.wc-akt button small { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.wc-akt button.wc-prim { background: var(--accent); border-color: var(--accent); color: #fff; } .wc-akt button.wc-prim small { color: #d6e6dc; }
+.wc-ablage { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; margin: 18px 0 0; overflow: hidden; }
+.wc-ak { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; width: 100%; min-height: 60px; padding: 8px 14px; border: 0; border-radius: 0; background: none; text-align: left; }
+.wc-ak .wc-fn { display: flex; gap: 6px; font-size: 16px; font-weight: 700; } .wc-ak .wc-fn i { font-style: normal; flex: none; width: 14px; padding-top: 2px; color: var(--muted); font-size: 12px; transition: transform .12s; }
+.wc-ak[aria-expanded="true"] .wc-fn i { transform: rotate(90deg); }
+.wc-ak small { grid-column: 1 / -1; padding-left: 20px; font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.wc-ar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; border-top: 1px solid var(--border); padding: 6px 12px 6px 14px; min-height: 60px; }
+.wc-ar b { display: block; font-size: 15px; } .wc-ar span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.wc-ar button { padding: 0 14px; font-size: 14px; }
+.wc-leiste { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgb(255 254 250 / 95%); backdrop-filter: blur(6px); border-top: 1px solid var(--border); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+.wc-leiste div { max-width: 920px; margin: 0 auto; }
+.wc-leiste button { width: 100%; min-height: 52px; font-size: 16px; background: var(--accent); border-color: var(--accent); color: #fff; }
+.wc-leiste button:disabled { background: var(--surface-muted); border-color: var(--border); color: var(--muted); opacity: 1; }
+.wc-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 84px; z-index: 25; max-width: min(560px, calc(100% - 24px)); display: flex; align-items: center; gap: 12px; background: #22372e; color: #fff; padding: 6px 8px 6px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 8px 24px #0004; }
+.wc-toast[hidden] { display: none; }
+.wc-toast button { min-height: 44px; border: 0; background: none; color: #bfe3cf; padding: 0 10px; text-decoration: underline; }
+.wc-demo { margin-top: 26px; padding: 10px 12px; border: 1px dashed var(--border); border-radius: 12px; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.wc-demo button { padding: 0 12px; font-size: 13px; }
+.wc-leer { padding: 16px; color: var(--muted); }
+@media (min-width: 760px) {
+  .wc-spalten, .wc-z { grid-template-columns: 52px minmax(0, 1fr) 96px 100px; column-gap: 10px; }
+  .wc-b { width: 28px; } .wc-sb, .wc-spalten .wc-sb { grid-template-columns: repeat(3, 28px); }
+  .wc-t { font-size: 15.5px; } .wc-warum { font-size: 13px; }
+  .wc-zahl b, .wc-zahl span { display: inline; font-size: 14px; } .wc-zahl span { margin-left: 6px; }
+  .wc-fk { padding: 8px 18px; } .wc-fk .wc-fz { padding-left: 14px; }
+  .wc-panel { padding-left: 52px; padding-right: 18px; } .wc-f { margin-left: -52px; grid-template-columns: 52px minmax(0, 1fr); }
+  .wc-l1 { padding-top: 11px; } .wc-l2 { margin-left: 30px; }
+  .wc-aufg { font-size: 15px; } .wc-akt { max-width: 620px; }
+  .wc-ueb { display: inline; }
+}
+.wc-ueb { display: none; font-weight: 400; color: var(--muted); font-size: 12px; margin-right: 4px; }
+</style>
+</head>
+<body data-area="lernen" class="lw-kopf-schlank">
+
+<!-- App-Rahmen wie in der echten App (index.html): Bereichsleiste + Kopf mit Kind-Seite des Lehrers (lernKindKopf) -->
+<nav class="area-nav" aria-label="App-Bereiche">
+  <a class="system-brand" href="#"><span aria-hidden="true">✳</span> KI-System</a>
+  <div class="area-switch"><a href="#" data-area="council">Council</a><a href="#" data-area="unterkunft">Reisen</a><a href="#" data-area="lernen" aria-current="page">Lernen</a></div>
+  <a class="area-home" href="#">Bereiche <span aria-hidden="true">↗</span></a>
+</nav>
+<header class="top">
+  <button class="iconbtn" id="btn-back" aria-label="Zurück">‹</button>
+  <h1 id="title">Was wackelt? · Testkind</h1>
+  <section class="lern-kind-kopf lw-schlank" aria-label="Seite von Testkind">
+    <nav class="lw-kinder" aria-label="Kind wechseln">
+      <button type="button" class="lw-k-pfeil" aria-label="Vorheriges Kind">‹</button>
+      <button type="button" class="lw-k-chip lw-k-aktiv" aria-current="page" aria-label="Testkind · Gymnasium · Klasse 8"><span class="lw-k-buchst" aria-hidden="true">T</span><b class="lw-k-name">Testkind</b><small class="lw-k-info">Gymnasium · Kl. 8</small></button>
+      <button type="button" class="lw-k-chip" aria-label="Kind B · Gymnasium · Klasse 5"><span class="lw-k-buchst" aria-hidden="true">B</span><b class="lw-k-name">Kind B</b><small class="lw-k-info">Gymnasium · Kl. 5</small></button>
+      <button type="button" class="lw-k-pfeil" aria-label="Nächstes Kind">›</button>
+    </nav>
+    <nav class="lern-reiter" aria-label="Bereiche">
+      <a href="#">Überblick</a><a href="#" aria-current="page">Was wackelt<b class="lw-zb" id="zb" aria-label="zu besprechen">5</b></a><a href="#">Lehrplan</a>
+    </nav>
+    <div class="lern-kind-kopf-knoepfe">
+      <a class="btn lern-start" href="#" aria-label="Lernen starten: Testkind">Lernen starten ›</a>
+      <button type="button" class="lern-einstellen" aria-label="Testkind einstellen" title="Einstellen">⚙</button>
+      <span class="lern-info-oben"><a class="lern-info-link" href="#" title="So funktioniert’s">ⓘ<span class="lw-vh"> So funktioniert’s</span></a></span>
+    </div>
+    <span class="lw-mehr-ort"><button type="button" class="lw-mehr" id="mehr" aria-label="Mehr" aria-expanded="false">⋯</button>
+      <div class="lw-mehr-menue" id="mehrm" role="group" aria-label="Mehr" hidden><a href="#">Lernen starten ›</a><button type="button">⚙ Einstellen</button><a href="#">ⓘ So funktioniert’s</a></div></span>
+  </section>
+</header>
+
+<main id="main" class="view">
+  <div class="wc" id="wc"></div>
+</main>
+<div class="wc-toast" id="toast" role="status" hidden></div>
+<div class="wc-leiste" id="leiste"><div><button type="button" id="start" disabled>Besprechung starten · 0 gewählt</button></div></div>
+
+<script>
+/* ---------- erfundene Daten (Testkind, Mathe Klasse 8) ---------- */
+// Flug: f = falsch, a = Antworten im Flug (letzte Lerntage), sonst = eigener Schnitt des Kindes in %
+const FLUEGE = {
+  bruch: { n: 1, name: 'Bruchterme und Bruchgleichungen', f: 13, a: 88, sonst: 12 },
+  lgs:   { n: 2, name: 'Lineare Gleichungssysteme', f: 6, a: 41, sonst: 12 },
+  proz:  { n: 3, name: 'Prozent- und Zinsrechnung', f: 7, a: 52, sonst: 12 },
+  prop:  { n: 4, name: 'Proportionalität', f: 7, a: 60, sonst: 12 },
+  term:  { n: 5, name: 'Terme und Binome', f: 5, a: 70, sonst: 13 },
+  fkt:   { n: 6, name: 'Lineare Funktionen', f: 4, a: 40, sonst: 12 },
+};
+// Fehler: [Stufe, Aufgabe, eingegeben, richtig, Datum, Sek. gebraucht, Sek. üblich, Lösungsweg]
+const E = [
+ { id: 'kuerzen', flug: 'bruch', titel: 'Bruchterme kürzen', ant: 14, warum: 'dieselbe Aufgabe an zwei Tagen', ort: 'liste', f: [
+   [2, 'Kürze: (x² − 9)/(x + 3)', 'x + 3', 'x − 3', '28.11.', 102, 50, 'Zähler zerlegen: x² − 9 = (x − 3)(x + 3). Dann (x + 3) kürzen → x − 3.'],
+   [1, 'Kürze: 4ab/(6b)', '4a/6', '2a/3', '26.11.', 31, 35, 'b kürzen, dann 4 und 6 durch 2 teilen → 2a/3.'],
+   [2, 'Kürze: (x² − 9)/(x + 3)', 'x − 9', 'x − 3', '26.11.', 75, 50, 'Zähler zerlegen: x² − 9 = (x − 3)(x + 3). Dann (x + 3) kürzen → x − 3.']] },
+ { id: 'addieren', flug: 'bruch', titel: 'Bruchterme addieren', ant: 6, wieder: true, warum: 'nach Besprechung am 24.11. · 2 neue Fehler',
+   verlauf: '2× besprochen (12.11., 24.11.) · Nachprüfung 1 von 3 richtig', ort: 'liste', f: [
+   [3, '1/x + 2/(x + 1)', '3/(2x + 1)', '(3x + 1)/(x(x + 1))', '1.12.', 155, 80, 'Hauptnenner x(x + 1): (x + 1)/(x(x + 1)) + 2x/(x(x + 1)) = (3x + 1)/(x(x + 1)).'],
+   [2, '3/(2x) + 1/(3x)', '4/(5x)', '11/(6x)', '30.11.', 88, 60, 'Hauptnenner 6x: 9/(6x) + 2/(6x) = 11/(6x).']] },
+ { id: 'defmenge', flug: 'bruch', titel: 'Definitionsmenge bestimmen', ant: 9, warum: '3 Fehler in 10 Lerntagen', ort: 'liste', f: [
+   [2, 'Definitionsmenge von 5/(x² − 4)', 'ℚ∖{2}', 'ℚ∖{−2; 2}', '2.12.', 64, 45, 'x² − 4 = 0 ⇒ x = 2 oder x = −2. Beide Werte ausschließen.'],
+   [3, 'Definitionsmenge von 1/x + 3/(x − 5)', 'ℚ∖{5}', 'ℚ∖{0; 5}', '30.11.', 96, 70, 'Nenner null setzen: x = 0 und x − 5 = 0 ⇒ x = 5. Beide ausschließen.'],
+   [2, 'Definitionsmenge von 2/(3x − 6)', 'ℚ∖{6}', 'ℚ∖{2}', '27.11.', 52, 50, '3x − 6 = 0 ⇒ x = 2.']] },
+ { id: 'loesen', flug: 'bruch', titel: 'Bruchgleichungen lösen', ant: 12, warum: '1 Fehler im Flugtest (zählt doppelt)', ort: 'liste', f: [
+   [2, '3/(x − 2) = 6/x', 'x = −4', 'x = 4', '2.12.', 190, 95, 'Mit x(x − 2) multiplizieren: 3x = 6(x − 2) → 3x = 6x − 12 → x = 4.'],
+   [3, '2/(x + 1) + 1/(x − 1) = 1', 'x = 3', 'x = 0 oder x = 3', '29.11.', 240, 150, 'Mit (x + 1)(x − 1) multiplizieren: 3x − 1 = x² − 1 → x² − 3x = 0 → x = 0 oder x = 3.']] },
+ { id: 'einsetz', flug: 'lgs', titel: 'Einsetzungsverfahren', ant: 18, warum: '5 Fehler · über ein Viertel der Antworten', ort: 'liste', f: [
+   [1, 'y = 2x − 1 und x + y = 5', 'x = 2; y = 4', 'x = 2; y = 3', '1.12.', 70, 75, 'y einsetzen: x + 2x − 1 = 5 → x = 2. Dann y = 2·2 − 1 = 3.'],
+   [1, 'x = 3y und 2x − y = 10', 'x = 3; y = 1', 'x = 6; y = 2', '1.12.', 58, 70, 'x einsetzen: 6y − y = 10 → y = 2. Dann x = 6.'],
+   [2, 'y = x + 4 und 3x − y = 2', 'x = 1; y = 5', 'x = 3; y = 7', '29.11.', 120, 80, '3x − (x + 4) = 2 → 2x = 6 → x = 3. Dann y = 7.'],
+   [2, 'x = 2y − 3 und x + 3y = 7', 'x = 1; y = 4', 'x = 1; y = 2', '29.11.', 98, 85, '2y − 3 + 3y = 7 → 5y = 10 → y = 2. Dann x = 1.'],
+   [3, 'y = 3x − 2 und 2y − x = 6', 'x = 2; y = 1', 'x = 2; y = 4', '27.11.', 175, 110, '2(3x − 2) − x = 6 → 5x = 10 → x = 2. Dann y = 4.']] },
+ // erscheinen erst im Fall „10 Etappen in der Liste“ (sonst in der Zwischenablage)
+ { id: 'addver', flug: 'lgs', titel: 'Additionsverfahren', ant: 12, warum: '3 Fehler in 10 Lerntagen', ort: 'extra', abl: { art: 'weg', am: '27.11.' }, f: [
+   [1, 'x + y = 7 und x − y = 1', 'x = 4; y = 4', 'x = 4; y = 3', '1.12.', 44, 50, 'Addieren: 2x = 8 → x = 4. Dann y = 3.'],
+   [2, '2x + y = 9 und 3x − y = 6', 'x = 3; y = 2', 'x = 3; y = 3', '30.11.', 77, 65, 'Addieren: 5x = 15 → x = 3. Dann y = 3.'],
+   [2, '3x + 2y = 12 und x − 2y = 4', 'x = 4; y = 2', 'x = 4; y = 0', '28.11.', 95, 70, 'Addieren: 4x = 16 → x = 4. Dann 4 − 2y = 4 → y = 0.']] },
+ { id: 'prozsatz', flug: 'proz', titel: 'Prozentsatz bestimmen', ant: 15, warum: '3 Fehler in 10 Lerntagen', ort: 'extra', abl: { art: 'weg', am: '27.11.' }, f: [
+   [1, '12 von 80 sind wie viel Prozent?', '1,5 %', '15 %', '2.12.', 40, 45, '12 : 80 = 0,15 = 15 %.'],
+   [2, '45 von 60 sind wie viel Prozent?', '133 %', '75 %', '30.11.', 66, 50, '45 : 60 = 0,75 = 75 %.'],
+   [1, '9 von 25 sind wie viel Prozent?', '0,36 %', '36 %', '29.11.', 38, 40, '9 : 25 = 0,36 = 36 %.']] },
+ { id: 'zinsen', flug: 'proz', titel: 'Zinsen berechnen', ant: 10, warum: '3 Fehler · über ein Viertel der Antworten', ort: 'extra', abl: { art: 'weg', am: '27.11.' }, f: [
+   [2, 'Zinsen für 800 € bei 3 % in 1 Jahr', '2,4 €', '24 €', '1.12.', 82, 60, '800 € · 0,03 = 24 €.'],
+   [3, 'Zinsen für 1 500 € bei 2 % in 6 Monaten', '30 €', '15 €', '29.11.', 150, 90, 'Jahreszinsen 30 €, für ein halbes Jahr 15 €.'],
+   [3, 'Zinsen für 600 € bei 4 % in 3 Monaten', '24 €', '6 €', '28.11.', 110, 90, 'Jahreszinsen 24 €, für ein Vierteljahr 6 €.']] },
+ { id: 'dreisatz', flug: 'prop', titel: 'Dreisatz (proportional)', ant: 11, warum: '3 Fehler in 10 Lerntagen', ort: 'extra', abl: { art: 'weg', am: '27.11.' }, f: [
+   [1, '5 Hefte kosten 4 €. Was kosten 8 Hefte?', '5,40 €', '6,40 €', '2.12.', 52, 55, '4 € : 5 = 0,80 € je Heft; 8 · 0,80 € = 6,40 €.'],
+   [2, '150 km brauchen 9 l. Wie viel für 400 km?', '21 l', '24 l', '30.11.', 85, 70, '9 l : 150 = 0,06 l je km; 400 · 0,06 = 24 l.'],
+   [2, '3 kg kosten 7,50 €. Preis für 5 kg?', '10,50 €', '12,50 €', '27.11.', 72, 60, '7,50 € : 3 = 2,50 € je kg; 5 · 2,50 € = 12,50 €.']] },
+ { id: 'antipro', flug: 'prop', titel: 'Antiproportionale Zuordnung', ant: 9, warum: '3 Fehler in 10 Lerntagen', ort: 'extra', abl: { art: 'weg', am: '27.11.' }, f: [
+   [3, '4 Arbeiter brauchen 6 Tage. Und 3 Arbeiter?', '4,5 Tage', '8 Tage', '1.12.', 130, 80, 'Arbeit insgesamt: 4 · 6 = 24 Arbeitertage; 24 : 3 = 8 Tage.'],
+   [3, 'Vorrat reicht 12 Tage für 5 Personen. Für 8?', '19,2 Tage', '7,5 Tage', '29.11.', 160, 110, '5 · 12 = 60 Personentage; 60 : 8 = 7,5 Tage.'],
+   [2, '6 Pumpen leeren in 10 h. Und 4 Pumpen?', '6,7 h', '15 h', '28.11.', 90, 75, '6 · 10 = 60 Pumpenstunden; 60 : 4 = 15 h.']] },
+ // Zwischenablage (zunächst nicht oben)
+ { id: 'binom', flug: 'term', titel: 'Binomische Formeln', ant: 16, ort: 'ablage', abl: { art: 'weg', am: '28.11.' }, f: [[1, '(a + 3)²', 'a² + 9', 'a² + 6a + 9', '27.11.', 40, 40, 'Mittelglied nicht vergessen: 2 · a · 3 = 6a.']] },
+ { id: 'ausklam', flug: 'term', titel: 'Ausklammern', ant: 12, ort: 'ablage', abl: { art: 'bespr', am: '24.11.', nach: '2 von 3' }, f: [[2, '12x − 18', '6(2x − 3)', '6(2x − 3)', '1.12.', 45, 40, 'Größten gemeinsamen Teiler 6 ausklammern.']] },
+ { id: 'steig', flug: 'fkt', titel: 'Steigung bestimmen', ant: 10, ort: 'ablage', abl: { art: 'bespr', am: '12.11.', nach: '3 von 3' }, f: [[1, 'Steigung durch (1|2) und (3|6)', '4', '2', '10.11.', 50, 60, 'm = (6 − 2) : (3 − 1) = 2.']] },
+ { id: 'fktgl', flug: 'fkt', titel: 'Funktionsgleichung aufstellen', ant: 12, ort: 'ablage', abl: { art: 'einzeln', n: 2 }, f: [[2, 'Gerade durch (0|1) mit Steigung 3', 'y = x + 3', 'y = 3x + 1', '1.12.', 55, 45, 'y = m·x + b mit m = 3 und b = 1.']] },
+ { id: 'erweitern', flug: 'bruch', titel: 'Brüche erweitern', ant: 14, ort: 'ablage', abl: { art: 'einzeln', n: 1 }, f: [[1, 'Erweitere 2/(x + 1) mit 3', '6/(x + 3)', '6/(3x + 3)', '2.12.', 35, 40, 'Zähler und Nenner mit 3 multiplizieren: 3 · (x + 1) = 3x + 3.']] },
+ { id: 'klammer', flug: 'term', titel: 'Gleichungen mit Klammern', ant: 13, ort: 'ablage', abl: { art: 'weg', am: '25.11.' }, f: [[1, '3(x − 2) = 9', 'x = 1', 'x = 5', '24.11.', 38, 40, '3x − 6 = 9 → x = 5.']] },
+ { id: 'ungl', flug: 'term', titel: 'Einfache Ungleichungen', ant: 15, ort: 'ablage', abl: { art: 'einzeln', n: 2 }, f: [[2, '−2x < 8', 'x < −4', 'x > −4', '29.11.', 60, 50, 'Durch −2 teilen: Zeichen dreht sich → x > −4.']] },
+];
+const ORDER = E.map((e) => e.id);
+E.forEach((e) => { e.f = e.f.map((x, i) => ({ id: e.id + i, s: x[0], aufg: x[1], ein: x[2], ric: x[3], dat: x[4], sek: x[5], ueb: x[6], weg: x[7] })); });
+
+/* ---------- Zustand ---------- */
+const $ = (s) => document.querySelector(s);
+const P = new URLSearchParams(location.search);
+let modus = P.get('n') === '10' ? 10 : 5, S;
+const ORIG = E.map((e) => ({ id: e.id, warum: e.warum, wieder: !!e.wieder, abl: e.abl ? { ...e.abl } : null }));
+function reset() {
+  const baseListe = ['kuerzen', 'addieren', 'defmenge', 'loesen', 'einsetz'], extra = ['addver', 'prozsatz', 'zinsen', 'dreisatz', 'antipro'];
+  E.forEach((e) => { const o = ORIG.find((x) => x.id === e.id); e.warum = o.warum; e.wieder = o.wieder; e.abl = o.abl ? { ...o.abl } : { art: 'weg', am: '27.11.' }; e.zur = null;
+    e.ort = baseListe.includes(e.id) ? 'liste' : extra.includes(e.id) ? (modus === 10 ? 'liste' : 'ablage') : 'ablage'; });
+  const fluegeListe = [...new Set(E.filter((e) => e.ort === 'liste').map((e) => e.flug))].sort((a, b) => FLUEGE[a].n - FLUEGE[b].n);
+  S = { sel: new Set(), offenE: new Set(), offenF: new Set(modus > 6 ? fluegeListe.slice(0, 1) : fluegeListe), lw: new Set(), ablage: false };
+  const a = P.get('auf'); if (a) S.offenE.add(a);
+}
+const fm = (t) => String(t).replace(/ ([−+=·<>]) /g, '\u00a0$1\u00a0');
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const ampel = (f) => { const q = f.sek / f.ueb; return q <= 1.3 ? ['g', '●', 'üblich'] : q <= 2 ? ['y', '▲', 'länger als üblich'] : ['r', '▲▲', 'viel länger als üblich']; };
+const stufen = (e) => [1, 2, 3].map((s) => e.f.filter((f) => f.s === s).length);
+const dkey = (d) => { const m = d.match(/(\d+)\.(\d+)\./); return Number(m[2]) * 100 + Number(m[1]); };
+const listeE = () => E.filter((e) => e.ort === 'liste');
+let toastT = null;
+function toast(text, undo) { const t = $('#toast'); t.hidden = false; t.innerHTML = `<span>${esc(text)}</span>` + (undo ? '<button type="button" data-a="undo">Rückgängig</button>' : ''); t._undo = undo; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 6000); }
+
+/* ---------- Zeichnen ---------- */
+function fehlerZeile(e, f) {
+  const [k, sym, wort] = ampel(f); const an = S.sel.has(f.id), lw = S.lw.has(f.id);
+  return `<li class="wc-f"><label class="wc-ck"><input type="checkbox" data-a="f" data-id="${f.id}" data-k="f:${f.id}" ${an ? 'checked' : ''} aria-label="Aufgabe für die Besprechung wählen: ${esc(f.aufg)}"></label>
+  <div><div class="wc-l1"><span class="wc-s s${f.s}" title="Stufe ${f.s}" aria-label="Stufe ${f.s}">${f.s}</span><span class="wc-aufg">${esc(fm(f.aufg))}</span>
+    <span class="wc-zeit ${k}" title="${mmss(f.sek)} gebraucht, üblich ${mmss(f.ueb)}" aria-label="Zeit ${mmss(f.sek)}, ${wort} (üblich ${mmss(f.ueb)})"><small aria-hidden="true">${sym}</small>${mmss(f.sek)}</span></div>
+  <div class="wc-l2"><span class="wc-ant">${esc(fm(f.ein))} <span class="muted">statt</span> <b>${esc(fm(f.ric))}</b></span><span>${f.dat}</span><span class="wc-ueb">üblich ${mmss(f.ueb)}</span>
+    <button type="button" class="wc-lw" data-a="lw" data-id="${f.id}" data-k="lw:${f.id}" aria-expanded="${lw}">${lw ? 'Lösungsweg verbergen' : 'Lösungsweg zeigen'}</button></div>
+  ${lw ? `<div class="wc-weg">${esc(f.weg)}</div>` : ''}</div></li>`;
+}
+function etappe(e) {
+  const st = stufen(e), n = e.f.length, auf = S.offenE.has(e.id), k = e.f.filter((f) => S.sel.has(f.id)).length;
+  const warum = e.zur ? `von Ihnen zurückgeholt am ${e.zur}` : e.warum;
+  return `<li class="wc-e${e.wieder ? ' wc-w' : ''}" data-e="${e.id}"><div class="wc-z" data-a="zeile" data-id="${e.id}">
+    <label class="wc-ck"><input type="checkbox" data-a="e" data-id="${e.id}" data-k="e:${e.id}" ${k === n ? 'checked' : ''} aria-label="Etappe wählen: ${esc(e.titel)}" ${0 < k && k < n ? 'data-teil="1"' : ''}></label>
+    <div><button type="button" class="wc-t" data-a="auf" data-id="${e.id}" data-k="t:${e.id}" aria-expanded="${auf}"><span class="wc-tx">${esc(e.titel)}<i aria-hidden="true">▸</i>${e.wieder ? ' <span class="wc-wieder"><span aria-hidden="true">↺</span> wieder da</span>' : ''}<span class="wc-warum">${esc(warum || '')}</span></span></button></div>
+    <div class="wc-zahl"><b>${n} / ${e.ant}</b><span>${Math.round(n / e.ant * 100)} %</span></div>
+    <div class="wc-sb" aria-label="Fehler auf Stufe 1, 2, 3: ${st.join(', ')}">${st.map((x, i) => `<span class="wc-b${x ? ' s' + (i + 1) : ''}">${x}</span>`).join('')}</div></div>
+  ${auf ? `<div class="wc-panel"><div class="wc-ph"><span>${esc(e.verlauf || '')}</span><span class="wc-leg" aria-label="Zeit im Vergleich zu üblich">Zeit: <b style="color:var(--zg)">● üblich</b> · <b style="color:var(--zy)">▲ länger</b> · <b style="color:var(--zr)">▲▲ viel länger</b></span></div>
+    <ul class="wc-fl">${e.f.map((f) => fehlerZeile(e, f)).join('')}</ul>
+    <div class="wc-akt"><button type="button" class="wc-prim" data-a="bespr" data-id="${e.id}" data-k="b:${e.id}">Besprechen<small>${k ? `${k} gewählt` : `alle ${n} wählen`}</small></button>
+      <button type="button" data-a="weg" data-id="${e.id}" data-k="w:${e.id}">Weglegen<small>nur Flüchtigkeit</small></button>
+      <button type="button" data-a="stehen" data-id="${e.id}" data-k="s:${e.id}">Stehen lassen<small>nichts tun</small></button></div></div>` : ''}</li>`;
+}
+function flug(id) {
+  const F = FLUEGE[id], es = ORDER.map((x) => E.find((e) => e.id === x)).filter((e) => e.ort === 'liste' && e.flug === id), auf = S.offenF.has(id);
+  const wd = es.filter((e) => e.wieder).length;
+  return `<section class="wc-flug" aria-label="${esc(F.name)}"><button type="button" class="wc-fk" data-a="flug" data-id="${id}" data-k="g:${id}" aria-expanded="${auf}">
+    <span class="wc-fn"><i aria-hidden="true">▸</i>${esc(F.name)}</span><span class="wc-fa">${!auf && wd ? '<span class="wc-wieder"><span aria-hidden="true">↺</span> wieder da</span>' : ''} ${es.length} ${es.length === 1 ? 'Etappe' : 'Etappen'}</span>
+    <span class="wc-fz"><b>${F.f} von ${F.a} falsch · ${Math.round(F.f / F.a * 100)} %</b> &nbsp;·&nbsp; sonst ${F.sonst} %</span></button>
+    ${auf ? `<ul style="margin:0;padding:0">${es.map(etappe).join('')}</ul>` : ''}</section>`;
+}
+function ablageZeile(e) {
+  const a = e.abl, F = FLUEGE[e.flug];
+  const z = a.art === 'weg' ? `weggelegt am ${a.am}` : a.art === 'bespr' ? `besprochen am ${a.am} · Nachprüfung ${a.nach}` : `einzelne Fehler · ${a.n} in 10 Lerntagen`;
+  return `<div class="wc-ar"><div><b>${esc(e.titel)}</b><span>${esc(F.name)} · ${z}</span></div><button type="button" data-a="hoch" data-id="${e.id}" data-k="h:${e.id}" aria-label="Hochholen: ${esc(e.titel)}">Hochholen</button></div>`;
+}
+function zeichne() {
+  const fok = document.activeElement?.dataset?.k;
+  const L = listeE(), A = E.filter((e) => e.ort === 'ablage').sort((a, b) => (a.abl.art === 'einzeln') - (b.abl.art === 'einzeln') || dkey(b.abl.am || '1.1.') - dkey(a.abl.am || '1.1.'));
+  const ids = [...new Set(L.map((e) => e.flug))].sort((a, b) => FLUEGE[a].n - FLUEGE[b].n);
+  $('#wc').innerHTML = `<p class="wc-oben"><b>${L.length} ${L.length === 1 ? 'Etappe' : 'Etappen'} zu besprechen</b><span class="wc-pkt" aria-hidden="true">·</span><button type="button" data-a="ablagetoggle" data-k="ablink">${A.length} in der Zwischenablage</button></p>
+  ${L.length ? `<div class="wc-spalten" aria-hidden="true"><span></span><span>Etappe</span><span>falsch</span><span class="wc-sb"><span>S1</span><span>S2</span><span>S3</span></span></div>` : ''}
+  ${ids.map(flug).join('') || '<p class="wc-leer"><b>Nichts zu besprechen.</b> Alle Etappen mit Fehlern liegen in der Zwischenablage.</p>'}
+  <section class="wc-ablage" id="ablage" aria-label="Zwischenablage"><button type="button" class="wc-ak" data-a="ablagetoggle" data-k="abl" aria-expanded="${S.ablage}"><span class="wc-fn"><i aria-hidden="true">▸</i>Zwischenablage · ${A.length} Etappen</span><span></span><small>Etappen mit Fehlern, die nicht oben stehen: weggelegt, besprochen oder unter der Schwelle.</small></button>
+    ${S.ablage ? A.map(ablageZeile).join('') : ''}</section>
+  <div class="wc-demo"><span>Nur Entwurf:</span><button type="button" data-a="modus5">5 Etappen oben</button><button type="button" data-a="modus10">10 Etappen oben</button><button type="button" data-a="neu">Zurücksetzen</button></div>`;
+  document.querySelectorAll('input[data-teil]').forEach((i) => { i.indeterminate = true; });
+  const n = S.sel.size; $('#start').disabled = !n; $('#start').textContent = `Besprechung starten · ${n} gewählt`; $('#zb').textContent = L.length; $('#zb').hidden = !L.length;
+  if (fok) document.querySelector(`[data-k="${fok}"]`)?.focus({ preventScroll: true });
+}
+
+/* ---------- Handlungen ---------- */
+const hole = (id) => E.find((e) => e.id === id);
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-a]'); if (!t) { return; }
+  const a = t.dataset.a, id = t.dataset.id;
+  if (t.tagName === 'INPUT') return; // Kästchen: „change“
+  if (a === 'zeile') { if (ev.target.closest('label, input, button')) return; (S.offenE.has(id) ? S.offenE.delete(id) : S.offenE.add(id)); }
+  else if (a === 'auf') { S.offenE.has(id) ? S.offenE.delete(id) : S.offenE.add(id); }
+  else if (a === 'flug') { S.offenF.has(id) ? S.offenF.delete(id) : S.offenF.add(id); }
+  else if (a === 'lw') { S.lw.has(id) ? S.lw.delete(id) : S.lw.add(id); }
+  else if (a === 'bespr') { const e = hole(id); if (!e.f.some((f) => S.sel.has(f.id))) e.f.forEach((f) => S.sel.add(f.id)); S.offenE.delete(id);
+    toast(`${e.f.filter((f) => S.sel.has(f.id)).length} Aufgaben aus „${e.titel}“ kommen in die nächste Besprechung.`); }
+  else if (a === 'weg') { const e = hole(id); e.f.forEach((f) => S.sel.delete(f.id)); e.ort = 'ablage'; e.abl = { art: 'weg', am: '2.12.' }; const war = e.wieder; S.offenE.delete(id);
+    toast(`„${e.titel}“ weggelegt – liegt in der Zwischenablage.`, () => { e.ort = 'liste'; e.wieder = war; zeichne(); }); }
+  else if (a === 'stehen') { const e = hole(id); S.offenE.delete(id); toast(`„${e.titel}“ bleibt in der Liste, nichts geändert.`); }
+  else if (a === 'hoch') { const e = hole(id); e.ort = 'liste'; e.zur = '2.12.'; e.warum = null; S.offenF.add(e.flug);
+    toast(`„${e.titel}“ steht wieder oben bei „${FLUEGE[e.flug].name}“.`, () => { e.ort = 'ablage'; zeichne(); }); }
+  else if (a === 'ablagetoggle') { S.ablage = !S.ablage; if (t.dataset.k === 'ablink' && S.ablage) setTimeout(() => $('#ablage').scrollIntoView({ block: 'start', behavior: 'smooth' }), 0); }
+  else if (a === 'undo') { $('#toast')._undo?.(); $('#toast').hidden = true; return; }
+  else if (a === 'modus5') { modus = 5; reset(); }
+  else if (a === 'modus10') { modus = 10; reset(); }
+  else if (a === 'neu') { reset(); }
+  zeichne();
+});
+document.addEventListener('change', (ev) => {
+  const t = ev.target; if (t.tagName !== 'INPUT') return;
+  if (t.dataset.a === 'f') { t.checked ? S.sel.add(t.dataset.id) : S.sel.delete(t.dataset.id); }
+  else if (t.dataset.a === 'e') { const e = hole(t.dataset.id); e.f.forEach((f) => (t.checked ? S.sel.add(f.id) : S.sel.delete(f.id))); }
+  zeichne();
+});
+$('#start').addEventListener('click', () => toast(`Hier öffnet sich die Besprechungsseite (nicht Teil dieses Entwurfs) mit ${S.sel.size} Aufgaben.`));
+$('#mehr').addEventListener('click', (ev) => { ev.stopPropagation(); const m = $('#mehrm'); m.hidden = !m.hidden; $('#mehr').setAttribute('aria-expanded', String(!m.hidden)); });
+document.addEventListener('click', (ev) => { if (!ev.target.closest('.lw-mehr-ort')) { $('#mehrm').hidden = true; } });
+document.querySelectorAll('header a[href="#"], .area-nav a').forEach((a) => a.addEventListener('click', (ev) => ev.preventDefault()));
+reset();
+if (P.get('wieder') === '0') { hole('addieren').wieder = false; }
+if (P.get('ablage') === '1') S.ablage = true;
+zeichne();
+</script>
+</body>
+</html>

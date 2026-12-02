@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kind-Seite, Überblick – Entwurf 4 (Entwurf)</title>
+<!-- Entwurf: bindet die ECHTE style.css der App ein. Kopf = Markup aus lernKindKopf (lernen.js). Alle Namen, Länder, Städte und Zahlen sind erfunden. Reines JS, kein Server. -->
+<link rel="stylesheet" href="../../../../style.css">
+<style>
+.ks { max-width: 1180px; margin: 6px auto 0; padding: 0 0 50px; display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+.ks button { min-height: 44px; overflow-wrap: normal; hyphens: manual; }
+.ks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* eine Textzeile statt Karte */
+.ks-wz { margin: 0; padding: 0 4px; font-size: 12.5px; line-height: 1.5; color: #5F6B66; } .ks-wz b { color: var(--text); font-weight: 700; } .ks-wz .u { white-space: nowrap; } .ks-wz .z { color: #0E7A55; font-weight: 700; } .ks-wz .p { padding: 0 3px; color: #9aa39e; }
+/* eine gemeinsame Karte, drei Abschnitte */
+.kk { background: #fff; border: 1px solid #E4DED1; border-radius: 14px; overflow: hidden; }
+.kab { padding: 0 8px 4px 10px; min-width: 0; } .kab + .kab { border-top: 1px solid #E4DED1; }
+.kab.dran { background: #EAF2FC; box-shadow: inset 4px 0 0 #1F5FA8; }
+.kah { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; border: 0; background: none; padding: 0 2px; text-align: left; font: inherit; color: var(--text); font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.kah i, .kz i.pf { font-style: normal; flex: none; width: 12px; font-size: 11px; color: var(--muted); transition: transform .12s; } .kah[aria-expanded="true"] i, .kz[aria-expanded="true"] i.pf { transform: rotate(90deg); }
+.kah .zahl { color: #5F6B66; font-weight: 700; letter-spacing: .03em; text-transform: none; font-size: 12.5px; }
+.kah.dr { color: #1b4a80; }
+.ks .kah:hover, .ks .kz:hover { background: rgb(0 0 0 / 3%); } .ks .kz { border-radius: 8px; }
+/* eine Zeile je Flug (44 px echte Tippfläche) */
+.kz { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; border: 0; background: none; padding: 2px 2px; text-align: left; font: inherit; color: var(--text); }
+.kz .n { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 650; line-height: 1.3; } .kz .n em, .ke .n em { font-style: normal; font-weight: 400; font-size: 12.5px; color: #5F6B66; white-space: nowrap; margin-left: 4px; }
+.kz .r { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #5F6B66; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kz .nr { display: inline-grid; vertical-align: middle; margin-right: 5px; width: 18px; height: 18px; font-size: 10.5px; }
+.kz.mehr .n { font-weight: 500; color: #5F6B66; font-size: 13px; }
+.kz.eins .n { font-weight: 500; font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kb { display: inline-block; width: 36px; height: 4px; border-radius: 2px; background: #B9D0EE; overflow: hidden; } .kb i { display: block; height: 100%; background: #1F5FA8; }
+.ke { margin: 0 0 4px 14px; padding: 0; list-style: none; border-left: 2px solid rgb(31 95 168 / 22%); }
+.kab.fertig .ke, .kab.naech .ke { border-left-color: #E4DED1; }
+.ke li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; padding: 0 0 0 10px; font-size: 13px; } .ke li .r { display: inline-flex; gap: 6px; align-items: center; flex: none; font-size: 12px; color: #5F6B66; }
+.zk { font-weight: 800; font-size: 13px; line-height: 1; } .zk.g { color: var(--accent); } .zk.w { color: var(--warn); } .zk.a { color: #1F5FA8; } .zk.o { color: #9aa39e; } .zk.ft { color: #fff; background: var(--accent); border-radius: 5px; padding: 2px 4px; font-size: 11.5px; }
+.kfo { font-size: 11.5px; font-weight: 650; color: var(--warn); background: var(--warn-bg); border: 1px solid #E0C48A; border-radius: 6px; padding: 0 6px; line-height: 18px; }
+.kfuss { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; font-size: 13px; }
+.kfuss button, .klink { border: 0; background: none; padding: 0 4px; color: var(--accent); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.kleg { margin: 0; padding: 2px 10px 6px; font-size: 11.5px; color: #7a847f; }
+.kleer { margin: 2px 0; padding: 2px 2px 2px 12px; font-size: 12px; color: #8a938e; background: #F5F3EC; border-radius: 6px; }
+.kd { border-top: 1px solid #EDE8DB; } .kd .n b { font-weight: 700; }
+.ks-ph { border: 1.5px dashed #CFCABB; border-radius: 12px; background: #F2F0E9; color: #8a938e; padding: 0 12px; min-height: 40px; display: flex; align-items: center; font-size: 12.5px; }
+
+.kmehr { border: 1px solid #E4DED1; border-radius: 12px; background: #fff; overflow: hidden; }
+.kmehr > button.kz { padding: 2px 12px; } .kmehr .n .s { font-weight: 400; font-size: 12.5px; color: #5F6B66; margin-left: 8px; }
+.kmr { list-style: none; margin: 0; padding: 0 12px 6px; border-top: 1px solid #EDE8DB; } .kmr > li { border-top: 1px solid #F1EDE2; padding: 6px 0; font-size: 13px; line-height: 1.45; } .kmr > li:first-child { border-top: 0; }
+.kmr .lb { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; color: #5F6B66; } .kmr .ln { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .kmr .ln button { border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 4px; flex: none; }
+.kmr .st { display: grid; grid-template-columns: 56px 44px minmax(0, 1fr); gap: 0 8px; font-variant-numeric: tabular-nums; } .kmr .st.h { font-weight: 700; } .kmr small { color: #5F6B66; }
+.kfh { display: flex; align-items: center; } .kfh .kah { flex: 1 1 auto; min-width: 0; }
+.kum { display: inline-flex; flex: none; border: 1px solid #D6D1C3; border-radius: 9px; overflow: hidden; margin-left: 6px; } .kum button { min-height: 44px; border: 0; border-radius: 0; background: #fff; padding: 0 9px; font-size: 12px; font-weight: 600; color: #5F6B66; } .kum button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.kk { display: grid; }
+@media (min-width: 1100px) { .kk { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr); } .kab + .kab { border-top: 0; border-left: 1px solid #E4DED1; } }
+/* Entwicklungsübersicht: eine Karte, links Woche, rechts Stand je Klasse × Schulart */
+.kdev { display: grid; gap: 0; background: #fff; border: 1px solid #E4DED1; border-radius: 14px; padding: 0 12px 6px 14px; box-shadow: inset 4px 0 0 #0E9F6E; }
+@media (min-width: 900px) { .kdev { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 28px; } }
+.kdh { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; color: #5F6B66; text-transform: uppercase; }
+.kdh button { border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 2px 0 12px; }
+.kdw p { margin: 0; font-size: 13px; line-height: 1.5; color: #5F6B66; } .kdw b { color: var(--text); font-weight: 700; } .kdw .u { white-space: nowrap; } .kdw .z { color: #0E7A55; font-weight: 700; } .kdw .lg { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: #0E7A55; background: #E3F4EC; border-radius: 5px; padding: 1px 5px; }
+.kdw .ex { margin-top: 4px; font-size: 12px; }
+.kdt { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; align-self: start; margin: 2px 0 4px; }
+.kdt th { font-size: 10.5px; font-weight: 700; color: #5F6B66; text-align: left; padding: 0 4px 2px; white-space: nowrap; } .kdt th.h { color: var(--text); }
+.kdt td, .kdt th[scope="row"] { height: 24px; padding: 0 4px; white-space: nowrap; } .kdt th[scope="row"] { font-size: 12.5px; font-weight: 600; color: #5F6B66; }
+.kdt td.m { background: #EAF2FC; } .kdt th.h { background: #EAF2FC; border-radius: 6px 6px 0 0; } .kdt tr.k th[scope="row"], .kdt tr.k td.m { font-weight: 800; color: var(--text); }
+.kdt .mb { display: inline-block; vertical-align: middle; width: 26px; height: 5px; border-radius: 3px; background: #E4DED1; overflow: hidden; margin-right: 5px; } .kdt .mb i { display: block; height: 100%; background: #9fb4cc; } .kdt td.m .mb { width: 44px; } .kdt td.m .mb i { background: #1F5FA8; }
+.kdt td.v { color: #5F6B66; }
+.kdt tr.k td.v { color: var(--text); }
+/* Rest: schlanke Zeilen */
+.kr { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid #E4DED1; border-radius: 12px; background: #fff; overflow: hidden; }
+.kr > * { border-top: 1px solid #EDE8DB; } .kr > *:first-child { border-top: 0; }
+.kr .zbz { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 2px 10px 2px 14px; color: var(--text); text-decoration: none; font-size: 13.5px; background: #FFF3D4; box-shadow: inset 4px 0 0 var(--warn); }
+.kr .zbz.leer { background: #fff; box-shadow: none; color: #5F6B66; }
+.kr .zbz .t { font-weight: 700; white-space: nowrap; } .kr .zbz .u { flex: 1; min-width: 0; color: #6b5a2c; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kr .zbz .go { flex: none; color: var(--warn); font-weight: 800; }
+.kr .drei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .kr .drei button { min-height: 44px; border: 0; border-left: 1px solid #EDE8DB; border-radius: 0; background: none; color: var(--accent); font-weight: 600; font-size: 13px; padding: 0 6px; } .kr .drei button:first-child { border-left: 0; }
+.kr .nz { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 2px 6px 2px 14px; font-size: 12.5px; color: #5F6B66; } .kr .nz b { color: var(--text); font-size: 10.5px; letter-spacing: .07em; font-weight: 800; flex: none; } .kr .nz .tx { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kr .nz button { border: 0; background: none; color: var(--accent); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 6px; flex: none; }
+@media (min-width: 1100px) { .kr { grid-template-columns: 1.4fr 1fr; } .kr > * { border-top: 0; } .kr .zbz { grid-column: 1; grid-row: 1; } .kr .nz { grid-column: 1; grid-row: 2; border-top: 1px solid #EDE8DB; } .kr .drei { grid-column: 2; grid-row: 1 / 3; grid-template-columns: 1fr; } .kr .drei button { border-left: 0; border-top: 1px solid #EDE8DB; text-align: left; padding: 0 14px; } .kr .drei button:first-child { border-top: 0; } }
+.kz.kann .n { font-weight: 500; color: #5F6B66; font-size: 13px; }
+.ks-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 25; background: #22372e; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; max-width: calc(100% - 24px); } .ks-toast[hidden] { display: none; }
+</style>
+</head>
+<body data-area="lernen" class="lw-kopf-schlank">
+<nav class="area-nav" aria-label="App-Bereiche">
+  <a class="system-brand" href="#"><span aria-hidden="true">✳</span> KI-System</a>
+  <div class="area-switch"><a href="#" data-area="council">Council</a><a href="#" data-area="unterkunft">Reisen</a><a href="#" data-area="lernen" aria-current="page">Lernen</a></div>
+  <a class="area-home" href="#">Bereiche <span aria-hidden="true">↗</span></a>
+</nav>
+<header class="top">
+  <button class="iconbtn" id="btn-back" aria-label="Zurück">‹</button>
+  <h1 id="title">Was wackelt? · Testkind</h1>
+  <section class="lern-kind-kopf lw-schlank" aria-label="Seite von Testkind">
+    <nav class="lw-kinder" aria-label="Kind wechseln">
+      <button type="button" class="lw-k-pfeil" aria-label="Vorheriges Kind">‹</button>
+      <button type="button" class="lw-k-chip lw-k-aktiv" aria-current="page" aria-label="Testkind · Gymnasium · Klasse 8"><span class="lw-k-buchst" aria-hidden="true">T</span><b class="lw-k-name">Testkind</b><small class="lw-k-info">Gymnasium · Kl. 8</small></button>
+      <button type="button" class="lw-k-chip" aria-label="Kind B · Gymnasium · Klasse 5"><span class="lw-k-buchst" aria-hidden="true">B</span><b class="lw-k-name">Kind B</b><small class="lw-k-info">Gymnasium · Kl. 5</small></button>
+      <button type="button" class="lw-k-pfeil" aria-label="Nächstes Kind">›</button>
+    </nav>
+    <nav class="lern-reiter" aria-label="Bereiche">
+      <a href="#" aria-current="page">Überblick</a><a href="#">Was wackelt<b class="lw-zb" aria-label="zu besprechen">5</b></a><a href="#">Lehrplan</a>
+    </nav>
+    <div class="lern-kind-kopf-knoepfe">
+      <a class="btn lern-start" href="#" aria-label="Lernen starten: Testkind">Lernen starten ›</a>
+      <button type="button" class="lern-einstellen" aria-label="Testkind einstellen" title="Einstellen">⚙</button>
+      <span class="lern-info-oben"><a class="lern-info-link" href="#" title="So funktioniert’s">ⓘ<span class="lw-vh"> So funktioniert’s</span></a></span>
+    </div>
+    <span class="lw-mehr-ort"><button type="button" class="lw-mehr" id="mehr" aria-label="Mehr" aria-expanded="false">⋯</button>
+      <div class="lw-mehr-menue" id="mehrm" role="group" aria-label="Mehr" hidden><a href="#">Lernen starten ›</a><button type="button">⚙ Einstellen</button><a href="#">ⓘ So funktioniert’s</a></div></span>
+  </section>
+</header>
+
+<main id="main" class="view">
+  <div class="ks" id="ks"></div>
+</main>
+<div class="ks-toast" id="toast" role="status" hidden></div>
+
+<script src="daten.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nE = (n) => `${n} ${n === 1 ? 'Etappe' : 'Etappen'}`;
+const P = new URLSearchParams(location.search);
+const gespeichert = () => { try { return localStorage.getItem('kind3_fertig') || 'flug'; } catch (e) { return 'flug'; } }; // die Seite merkt sich die Wahl (in der App: je Lehrer-Gerät)
+const S = { sec: { dran: false, naech: false, fertig: false, dev: false, kann: false }, auf: new Set(), tag: new Set(), tagFl: new Set(), modus: P.get('tag') === '1' ? 'tag' : P.get('tag') === '0' ? 'flug' : gespeichert(), alt: P.get('alt') === '1' };
+if (P.get('auf')) { S.sec = { dran: true, naech: true, fertig: true, dev: true, kann: true }; ['umst', 'bruch', 'fkt', 'binom'].forEach((x) => S.auf.add(x)); }
+if (P.get('tag') === '1' && P.get('auf')) { S.tag.add(0); S.tag.add(3); }
+if (P.get('alt') === '1') S.sec.fertig = true;
+if (P.get('dev') === '1') S.sec.dev = true;
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 3500); }
+const nm = (f) => `${esc(f.name)}<em>· ${esc(f.land)}</em>`;
+const ZK = { g: ['✓', 'gelandet'], w: ['↺', 'wieder gelandet'], a: ['▶', 'gerade in Arbeit'], o: ['○', 'offen'] };
+const zk = (art) => `<span class="zk ${art}" title="${ZK[art][1]}" aria-label="${ZK[art][1]}">${ZK[art][0]}</span>`;
+const ftz = (txt) => `<span class="zk ft" title="Flugtest bestanden" aria-label="Flugtest bestanden">★${txt || ''}</span>`;
+const pf = '<i class="pf" aria-hidden="true">▸</i>';
+const kz = (key, a, name, right, open, cls = '') => `<button type="button" class="kz ${cls}" data-a="${a}" data-k="${key}" data-id="z-${key}" aria-expanded="${open}">${pf}<span class="n">${name}</span><span class="r">${right}</span></button>`;
+const etappen = (f, mode) => `<ul class="ke">${[...f.e].sort((x, y) => (mode === 'fertig' ? y.off - x.off : 0)).map((x) => `<li><span class="n">${esc(x.t)}<em>· ${esc(x.st)}</em></span><span class="r">${x.off !== null ? `${zk(x.art)} ${klein(x.off)}` : zk(x.art === 'a' ? 'a' : 'o')}</span></li>`).join('')}${mode === 'fertig' ? `<li><span class="n"><b>Flugtest</b></span><span class="r">${ftz()} ${klein(f.ft)}</span></li>` : gel(f) === f.e.length ? '<li><span class="n"><b>Flugtest</b></span><span class="r"><span class="kfo">offen</span></span></li>' : ''}</ul>`;
+const kopf = (sec, titel, zahl, cls = '') => `<button type="button" class="kah ${cls}" data-a="sec" data-k="${sec}" data-id="h-${sec}" aria-expanded="${S.sec[sec]}"><i aria-hidden="true">▸</i>${titel}<span class="zahl">· ${zahl}</span></button>`;
+
+function dranSek(dr) {
+  const rows = dr.map((f) => { const g = gel(f), alle = g === f.e.length, a = S.auf.has(f.id);
+    return `<li>${kz(f.id, 'auf', nm(f), alle ? `${g}/${f.e.length} <span class="kfo">Test offen</span>` : `${g}/${f.e.length}<span class="kb" role="img" aria-label="${g} von ${f.e.length} Etappen gelandet"><i style="width:${g / f.e.length * 100}%"></i></span>`, a)}${a ? etappen(f, 'dran') : ''}</li>`; }).join('');
+  return `<section class="kab dran" aria-label="Gerade dran">${kopf('dran', 'Gerade dran', dr.length, 'dr')}<ul style="margin:0;padding:0;list-style:none">${rows}</ul>${S.auf.size && dr.some((f) => S.auf.has(f.id)) ? '<div class="kfuss"><span></span><button type="button" data-a="msg" data-m="Öffnet den Lehrplan beim ersten Flug unter „Gerade dran“.">Im Lehrplan öffnen</button></div>' : ''}</section>`;
+}
+function naechSek(nx) {
+  const a = S.sec.naech;
+  const titel = nx.map((f) => esc(f.name)).join(' · ');
+  const body = a ? `<ul style="margin:0;padding:0;list-style:none">${nx.map((f) => { const o = S.auf.has(f.id);
+      return `<li>${kz(f.id, 'auf', `<span class="lw-nr nr">${f.nr}</span>${nm(f)}`, nE(f.e.length), o)}${o ? `<ul class="ke" style="margin-left:34px">${f.e.map((x) => `<li><span class="n">${esc(x.t)}<em>· ${esc(x.st)}</em></span></li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ul><div class="kfuss"><span></span><button type="button" data-a="msg" data-m="Öffnet den Fahrplan im Reiter „Lehrplan“.">Fahrplan ändern</button></div>`
+    : `<button type="button" class="kz eins" data-a="sec" data-k="naech" data-id="e-naech" aria-expanded="false"><span class="n">${titel}</span></button>`;
+  return `<section class="kab naech" aria-label="Als nächstes">${kopf('naech', 'Als nächstes', nx.length)}${body}</section>`;
+}
+function tagListe(offs) {
+  const out = []; let g = [];
+  const leer = () => { if (!g.length) return; const lt = LERNTAG_OHNE.includes(g[0]); const a = kurzOff(g[0]), b = kurzOff(g[g.length - 1]); out.push(`<p class="kleer">${g.length > 1 ? `${b} – ${a}` : a} · ${lt ? 'Lerntag, keine Landung' : 'kein Lerntag'}</p>`); g = []; };
+  offs.forEach((off) => {
+    const fl = FLUEGE.map((f) => ({ f, e: f.e.filter((x) => x.off === off), t: f.ft === off })).filter((x) => x.e.length || x.t);
+    if (!fl.length) { if (g.length && LERNTAG_OHNE.includes(g[0]) !== LERNTAG_OHNE.includes(off)) leer(); g.push(off); return; }
+    leer();
+    const n = fl.reduce((a, x) => a + x.e.length, 0), ft = fl.filter((x) => x.t).length, a = S.tag.has(off);
+    out.push(`<div class="kd">${kz('t' + off, 'tag', `<b>${kurzOff(off)}</b>${off === 0 ? '<em>heute</em>' : off === 1 ? '<em>gestern</em>' : ''}`, [n ? nE(n) : '', ft ? `${ft} ★` : ''].filter(Boolean).join(' · '), a)}
+      ${a ? fl.map((x) => { const k = off + ':' + x.f.id, o = S.tagFl.has(k);
+        return `<div style="margin-left:14px">${kz(k, 'tagfl', nm(x.f), `${x.t ? ftz() : ''}${x.e.length ? nE(x.e.length) : ''}`, o)}${o ? `<ul class="ke">${x.e.map((e) => `<li><span class="n">${esc(e.t)}<em>· ${esc(e.st)}</em></span><span class="r">${zk(e.art)}</span></li>`).join('')}${x.t ? `<li><span class="n"><b>Flugtest</b></span><span class="r">${ftz()}</span></li>` : ''}</ul>` : ''}</div>`; }).join('') : ''}</div>`);
+  });
+  leer(); return out.join('');
+}
+function fertigSek(fe) {
+  const sicht = fe.filter((f) => fertigAm(f) < SICHT), alt = fe.filter((f) => fertigAm(f) >= SICHT), a = S.sec.fertig, tagMode = S.modus === 'tag';
+  const zeile = (f) => { const o = S.auf.has(f.id); return `<li>${kz(f.id, 'auf', nm(f), `${nE(f.e.length)} · ${kurzOff(fertigAm(f))}`, o)}${o ? etappen(f, 'fertig') : ''}</li>`; };
+  const tageMit = (offs) => offs.filter((o) => FLUEGE.some((f) => f.e.some((x) => x.off === o) || f.ft === o));
+  const tageSicht = tageMit([0, 1, 2, 3, 4, 5, 6]), tageAlt = tageMit([7, 8, 9, 10, 11, 12, 13]);
+  const zahl = tagMode ? `${tageSicht.length} Lerntage` : `${sicht.length} in 7 Tagen`;
+  let body;
+  if (!a) {
+    const weitere = tagMode ? tageSicht.length - 1 : sicht.length - 1;
+    body = `${tagMode ? tagListe([0]) : `<ul style="margin:0;padding:0;list-style:none">${zeile(sicht[0])}</ul>`}<button type="button" class="kz mehr" data-a="sec" data-k="fertig" data-id="m-fertig" aria-expanded="false"><span class="n">${weitere} weitere${tagMode ? ' Tage' : ''}</span></button>`;
+  } else {
+    const lernAlt = tagMode ? tageAlt.length : alt.length;
+    const liste = tagMode ? tagListe([0, 1, 2, 3, 4, 5, 6]) + (S.alt ? tagListe([7, 8, 9, 10, 11, 12, 13]) : '') : `<ul style="margin:0;padding:0;list-style:none">${sicht.map(zeile).join('')}${S.alt ? alt.map(zeile).join('') : ''}</ul>`;
+    const ka = S.sec.kann;
+    const kann = `<button type="button" class="kz mehr" data-a="sec" data-k="kann" data-id="m-kann" aria-expanded="${ka}"><span class="n">Kann schon, ohne Datum · ${KANN.length} Flüge</span><span class="r">${ka ? '▾' : '▸'}</span></button>${ka ? `<ul class="ke">${KANN.map((k) => `<li><span class="n">${esc(k.name)}<em>· ${esc(k.land)}</em></span></li>`).join('')}</ul>` : ''}`;
+    body = `${liste}${kann}<div class="kfuss"><button type="button" data-a="alt" data-k="alt">${S.alt ? 'Ältere ausblenden' : `Ältere anzeigen · ${lernAlt}${tagMode ? ' Lerntage' : ' Flüge'}`}</button></div>`;
+  }
+  return `<section class="kab fertig" aria-label="Fertig"><div class="kfh"><button type="button" class="kah" data-a="sec" data-k="fertig" data-id="h-fertig" aria-expanded="${a}"><i aria-hidden="true">▸</i>Fertig<span class="zahl">· ${zahl}</span></button>
+    <span class="kum" role="group" aria-label="Ansicht"><button type="button" data-a="modus" data-k="flug" aria-pressed="${!tagMode}">nach Flug</button><button type="button" data-a="modus" data-k="tag" aria-pressed="${tagMode}">nach Tag</button></span></div>${body}</section>`;
+}
+function entwicklung() {
+  const w = WOCHE, z = ZIEL, d = wocheAusDaten(), a = S.sec.dev, vw = w.vorwoche;
+  const kl = a ? [5, 6, 7, 8, 9, 10] : ['5–7', 8, 9];
+  const werte = (k) => (typeof k === 'string' ? [0, 1, 2].map((i) => Math.min(...[5, 6, 7].map((x) => STAND_T[x][i]))) : STAND_T[k]);
+  const zeile = (k) => { const v = werte(k), haupt = k === KL_KIND;
+    return `<tr${haupt ? ' class="k"' : ''}><th scope="row">Kl. ${k}</th>${v.map((x, i) => `<td class="${i === 0 ? 'm' : 'v'}"><span class="mb" aria-hidden="true"><i style="width:${x}%"></i></span>${x} %</td>`).join('')}</tr>`; };
+  return `<section class="kdev" aria-label="Entwicklung">
+    <div class="kdw"><div class="kdh"><span>Letzte 7 Tage</span><button type="button" data-a="sec" data-k="dev" data-id="h-dev" aria-expanded="${a}">${a ? 'weniger' : 'Details'}</button></div>
+      <p><span class="u"><b>${d.lerntage}</b> Lerntage</span> · <span class="u"><b>${w.bordkarten}</b> Bordkarten</span> · <span class="u"><b>${w.richtig} %</b> richtig</span> · <span class="u"><b>${d.etappen}</b> Etappen</span> · <span class="u"><b>${d.fluege}</b> ${d.fluege === 1 ? 'Flug' : 'Flüge'}</span></p>
+      <p><b>Ziel ${z.kurz}</b> · <span class="lg">${z.lage}</span> <span class="u z">zuletzt ${w.zuletzt}</span></p>
+      ${a ? `<p class="ex">Vorwoche: ${vw.lerntage} Lerntage · ${vw.etappen} Etappen · ${vw.fluege} Flug<br>Ziel: ${z.abstand} · schafft ${z.schafft}, nötig ${z.noetig} Etappen je Lerntag<br>Einstufung: ${esc(EINSTUFUNG)}<br>+ Zusatz eingeplant: ${esc(ZUSATZ)} – zählt nicht mit</p>` : ''}</div>
+    <table class="kdt"><caption class="lw-vh">Stand: Anteil der gelandeten Etappen je Klasse und Schulart</caption><thead><tr><th scope="col"></th>${SCHULARTEN.map((x, i) => `<th scope="col" class="${i === 0 ? 'h' : ''}">${x}</th>`).join('')}</tr></thead><tbody>${kl.map(zeile).join('')}</tbody></table></section>`;
+}
+function restSek() {
+  const n = P.get('zb') === '0' ? 0 : ZB.n;
+  const zb = n ? `<a class="zbz" href="../../wackelt/entwurf5/index.html" data-k="zb"><span class="t">Zu besprechen · ${n}</span><span class="u">${ZB.titel.slice(0, 3).map(esc).join(', ')} …</span><span class="go" aria-hidden="true">›</span><span class="lw-vh"> – zu Was wackelt</span></a>`
+    : '<a class="zbz leer" href="../../wackelt/entwurf5/index.html" data-k="zb"><span class="t">Nichts zu besprechen</span><span class="go" aria-hidden="true">›</span></a>';
+  return `<section class="kr" aria-label="Weiteres">${zb}
+    <div class="drei"><button type="button" data-a="msg" data-m="Öffnet den Fahrplan im Reiter „Lehrplan“.">Fahrplan ändern</button><button type="button" data-a="msg" data-m="Öffnet die Ziel-Maske (ändern, ablegen).">Ziel pflegen</button><button type="button" data-a="msg" data-m="Öffnet ⚙ Einstellen (Schulart, Klasse, Stufen).">Verwaltung</button></div>
+    <div class="nz"><b>NOTIZ</b><span class="tx">${esc(NOTIZ)}</span><button type="button" data-a="msg" data-m="Öffnet ⚙ Einstellen · Notizen.">Bearbeiten</button></div></section>`;
+}
+function zeichne() {
+  const fe = FLUEGE.filter((f) => status(f) === 'fertig').sort((a, b) => fertigAm(a) - fertigAm(b));
+  const dr = FLUEGE.filter((f) => status(f) === 'dran'), nx = FLUEGE.filter((f) => status(f) === 'naechst').sort((a, b) => a.nr - b.nr);
+  $('#ks').innerHTML = `${entwicklung()}
+  <div class="kk">${dranSek(dr)}${naechSek(nx)}${fertigSek(fe)}</div>
+  ${S.auf.size || S.modus === 'tag' && S.sec.fertig ? '<p class="kleg">✓ gelandet · ↺ wieder gelandet · ▶ gerade in Arbeit · ○ offen · ★ Flugtest bestanden</p>' : ''}
+  ${restSek()}`;
+}
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, k = t.dataset.k, id = t.dataset.id;
+  if (a === 'auf') { S.auf.has(k) ? S.auf.delete(k) : S.auf.add(k); }
+  else if (a === 'sec') { S.sec[k] = !S.sec[k]; if (k === 'dran') FLUEGE.filter((f) => status(f) === 'dran').forEach((f) => (S.sec.dran ? S.auf.add(f.id) : S.auf.delete(f.id))); }
+  else if (a === 'tag') { const n = Number(k.slice(1)); S.tag.has(n) ? S.tag.delete(n) : S.tag.add(n); }
+  else if (a === 'tagfl') { S.tagFl.has(k) ? S.tagFl.delete(k) : S.tagFl.add(k); }
+  else if (a === 'modus') { S.modus = k; try { localStorage.setItem('kind3_fertig', k); } catch (e) { /* ohne Speicher */ } }
+  else if (a === 'alt') { S.alt = !S.alt; }
+  else if (a === 'msg') { toast(t.dataset.m); return; }
+  zeichne(); if (id) document.querySelector(`[data-id="${id}"]`)?.focus({ preventScroll: true });
+});
+document.querySelectorAll('header a[href="#"], .area-nav a').forEach((x) => x.addEventListener('click', (ev) => ev.preventDefault()));
+$('#mehr').addEventListener('click', (ev) => { ev.stopPropagation(); const m = $('#mehrm'); m.hidden = !m.hidden; $('#mehr').setAttribute('aria-expanded', String(!m.hidden)); });
+zeichne();
+</script>
+</body>
+</html>

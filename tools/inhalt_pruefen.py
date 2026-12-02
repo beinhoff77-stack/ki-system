@@ -75,6 +75,95 @@ def zahlwert(v):
     return Fraction(str(v)) if isinstance(v, float) else Fraction(v)
 
 
+# ---------- Verrat bei Auswahl-Aufgaben mit Satz-Optionen (Auswertung Begründen-Aufgaben 2.12., Entscheidung des Nutzers) ----------
+# Die richtige Option darf sich nicht durch ihre Form verraten. Für den BESTAND (inhalte/themen) sind das HINWEISE; für neue Runden FEHLER
+# (Aufrufer mit streng=True, z. B. inhalte/mathe-profi/bestand-berichtigung-8/bauen.py, oder Kommandozeile --verrat --streng).
+#   V-L  Länge der richtigen Option höchstens 1,3-mal der Schnitt der falschen
+#   V-K  keine falsche Option kürzer als 35 % der richtigen
+#   V-E  kein Etikett (Ja/Nein, Richtig/Falsch, Stimmt) am Anfang, bei dem genau eine Option anders beginnt als alle übrigen
+#   V-D  keine zwei fast gleichen falschen Optionen (Ähnlichkeit ≥ 0,85, Ziffern gleichgesetzt; wie die Auswertung)
+# Geprüft: Denk-Art „begruenden“ immer; mit alle_verstehen=True zusätzlich die übrigen Verstehens-Arten (VERSTEHEN_ARTEN), aber nur mit
+# Satz-Optionen (mindestens die Hälfte der Optionen hat 4 oder mehr Wörter) – Zahl-, Term- und Kurzoptionen bleiben dort ungeprüft.
+VERRAT_LAENGE, VERRAT_KURZ, VERRAT_AEHNLICH = 1.3, 0.35, 0.85
+VERSTEHEN_ARTEN = ('begruenden', 'fehler', 'darstellung', 'parameter', 'umkehr', 'rueckwaerts', 'transfer')
+ETIKETT = re.compile(r'^\s*(stimmt nicht|stimmt|richtig|falsch|ja|nein)\b', re.I)
+
+
+def _etikett(s):
+    m = ETIKETT.match(str(s))
+    return m.group(1).lower() if m else None
+
+
+def satz_optionen(opts):
+    return sum(1 for x in opts if len(str(x).split()) >= 4) * 2 >= len(opts)
+
+
+def verrat_meldungen(a, alle_verstehen=False):
+    """Liste der Verrat-Befunde einer Aufgabe (leer = unauffällig oder nicht geprüft). a = Aufgaben-JSON (Felder g, y, a, o)."""
+    import difflib
+    if not isinstance(a, dict) or a.get('y') != 'auswahl': return []
+    opts, idx, g = a.get('a'), (a.get('o') or {}).get('index'), a.get('g')
+    if not isinstance(opts, list) or len(opts) < 3 or not isinstance(idx, int) or not 0 <= idx < len(opts): return []
+    if g != 'begruenden' and not (alle_verstehen and g in VERSTEHEN_ARTEN and satz_optionen(opts)): return []
+    opts = [str(x) for x in opts]
+    c, w = opts[idx], [x for i, x in enumerate(opts) if i != idx]
+    out = []
+    schnitt = sum(len(x) for x in w) / len(w)
+    if schnitt and len(c) > VERRAT_LAENGE * schnitt:
+        out.append(f'V-L richtige Option {len(c) / schnitt:.2f}-mal so lang wie der Schnitt der falschen (höchstens {VERRAT_LAENGE:g})'.replace('.', ',', 1))
+    for x in w:
+        if len(x) < VERRAT_KURZ * len(c):
+            out.append(f'V-K falsche Option „{x[:40]}“ hat nur {round(100 * len(x) / len(c))} % der Länge der richtigen (mindestens {round(100 * VERRAT_KURZ)} %)')
+    et = [_etikett(x) for x in opts]
+    if any(et):
+        from collections import Counter
+        z = Counter(et)
+        if len(z) == 2 and min(z.values()) == 1:
+            anders = [i for i, e in enumerate(et) if z[e] == 1][0]
+            out.append(f'V-E Etikett: nur Option {anders + 1} beginnt anders („{et[anders] or opts[anders][:12]}“), alle übrigen mit „{[e for e in z if z[e] > 1][0] or "ohne Etikett"}“')
+    maske = [re.sub(r'\d+', '#', x) for x in w]
+    for i in range(len(w)):
+        for k in range(i + 1, len(w)):
+            r = difflib.SequenceMatcher(None, maske[i], maske[k]).ratio()
+            if r >= VERRAT_AEHNLICH:
+                out.append(f'V-D zwei fast gleiche falsche Optionen ({r:.2f}): „{w[i][:30]}“ / „{w[k][:30]}“'.replace('.', ',', 1))
+    return out
+
+
+def verrat_aufgaben(d):
+    """Aufgaben einer Datei: Themen-Datei (aufgaben[] = Aufgabe) oder Runde/Vorschlag (aufgaben[].aufgabe)."""
+    for i, e in enumerate(d.get('aufgaben') or []):
+        if not isinstance(e, dict): continue
+        a = e['aufgabe'] if isinstance(e.get('aufgabe'), dict) else e
+        yield (e.get('kennung') or f'#{i}'), a
+
+
+def verrat_main(argv):
+    """--verrat [--streng] [--alle-verstehen] (--alle | Datei ...): Zählung der Verrat-Befunde je Regel und Datei. Ohne --streng immer Rückgabe 0."""
+    streng, alle_v = '--streng' in argv, '--alle-verstehen' in argv
+    rest = [x for x in argv if not x.startswith('--')]
+    pfade = sorted((WURZEL / 'inhalte' / 'themen').glob('*.json')) if '--alle' in argv or not rest else [Path(p) for p in rest]
+    from collections import Counter
+    je_regel, n_auf, n_gepr, n_bef = Counter(), 0, 0, 0
+    for p in pfade:
+        d = json.loads(Path(p).read_text(encoding='utf-8'))
+        treffer = []
+        for k, a in verrat_aufgaben(d):
+            if a.get('y') == 'auswahl' and (a.get('g') == 'begruenden' or (alle_v and a.get('g') in VERSTEHEN_ARTEN and satz_optionen(a.get('a') or []))):
+                n_gepr += 1
+            m = verrat_meldungen(a, alle_v)
+            n_auf += 1
+            if m:
+                treffer.append((k, m)); n_bef += 1
+                je_regel.update({x.split()[0] for x in m})
+        if treffer and (streng or len(pfade) <= 5):
+            for k, m in treffer:
+                for x in m: print(f'  {"FEHLER " if streng else "Hinweis"} {Path(p).name} {k}: {x}')
+    print(f'Verrat-Prüfung ({"FEHLER" if streng else "Hinweise"}; {"alle Verstehens-Arten mit Satz-Optionen" if alle_v else "Denk-Art begruenden"}): '
+          f'{n_gepr} Auswahl-Aufgaben geprüft, {n_bef} mit Befund; je Regel ' + ', '.join(f'{r} {je_regel[r]}' for r in ('V-L', 'V-K', 'V-E', 'V-D')))
+    return 1 if streng and n_bef else 0
+
+
 # ---------- Prüfung ----------
 def pruefe(pfad):
     fehler, warn = [], []
@@ -170,6 +259,7 @@ def pruefe(pfad):
     zaehl = {(l, p): 0 for l in lz for p in POOLS}
     stufen = {(l, s): 0 for l in lz for s in (1, 2, 3)}
     gesehen = set()
+    verrat_n, verrat_w = set(), []
     beispiele = {re.sub(r'\s+', ' ', s['text'] if isinstance(s, dict) else s) for e in et for s in e.get('schritte', []) if isinstance(s, (str, dict)) and (not isinstance(s, dict) or isinstance(s.get('text'), str))}
     for i, a in enumerate(auf):
         wo = f'Aufgabe {i + 1} ({a.get("l")}/{a.get("p")})'
@@ -214,6 +304,8 @@ def pruefe(pfad):
             if not isinstance(opts, list) or not 3 <= len(opts) <= 4: F(f'{wo}: a = 3–4 Antworten'); continue
             if len(set(map(str, opts))) != len(opts): F(f'{wo}: Antworten doppelt')
             if not isinstance(o.get('index'), int) or not 0 <= o['index'] < len(opts): F(f'{wo}: o.index ungültig')
+            for m in verrat_meldungen(a):           # Bestand: nur Hinweis (neue Runden prüfen streng, siehe verrat_meldungen)
+                verrat_w.append(f'{wo}: {m}'); verrat_n.add(i)
         elif y == 'text':
             if not str(o.get('text', '')).strip(): F(f'{wo}: o.text fehlt')
             if len(str(o.get('text', ''))) > 20: W(f'{wo}: Textantwort lang – Tippfehler-Risiko, lieber auswahl')
@@ -281,9 +373,10 @@ def pruefe(pfad):
             else:
                 if lauf >= 3: gleich_gruppen += 1; W(f'Lernkarte {l}: {lauf} gleich gebaute Übungen hintereinander („{vor[:50]}“)')
                 lauf, vor = 1, b
+    warn.extend(verrat_w)                      # Verrat-Hinweise zuletzt (die Ausgabe zeigt die ersten 15 Hinweise je Datei)
     info = {'lernkarten': len(lz), 'aufgaben': len(auf), **{p: sum(n for (l, q), n in zaehl.items() if q == p) for p in POOLS},
             'nachgerechnet': sum(1 for a in auf if 'c' in a), 'mit_typ': sum(1 for a in auf if isinstance(a, dict) and a.get('g') is not None),
-            'gleich_gebaut_hintereinander': gleich_gruppen}
+            'gleich_gebaut_hintereinander': gleich_gruppen, 'verrat_hinweise': len(verrat_n)}
     return fehler, warn, info
 
 
@@ -413,7 +506,8 @@ def ist_expedition(p):
 
 
 def main(argv):
-    pfade = (sorted((WURZEL / 'inhalte' / 'themen').glob('*.json')) + sorted((WURZEL / 'inhalte' / 'expeditionen').glob('*.json'))) if argv[1:] == ['--alle'] else [Path(p) for p in argv[1:]]
+    if '--verrat' in argv[1:]: return verrat_main([x for x in argv[1:] if x != '--verrat'])
+    pfade =(sorted((WURZEL / 'inhalte' / 'themen').glob('*.json')) + sorted((WURZEL / 'inhalte' / 'expeditionen').glob('*.json'))) if argv[1:] == ['--alle'] else [Path(p) for p in argv[1:]]
     if not pfade: print(__doc__); return 1
     gesamt = 0
     for p in pfade:

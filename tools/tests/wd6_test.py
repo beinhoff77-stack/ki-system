@@ -97,8 +97,8 @@ alter table schule.karte_stand add column serie smallint not null default 0, add
   add column misch_ok_am timestamptz;
 create table schule.sterne (id bigserial primary key, lernender_id bigint, menge int, grund text, bezug text, am timestamptz default now(), unique (lernender_id, grund, bezug));
 create table schule.abgelegt (lernender_id bigint, bezug text, am timestamptz default now(), primary key (lernender_id, bezug));
-create table schule.testsitzung (id bigserial primary key, lernender_id bigint not null, einheit_id bigint, art text not null, status text not null default 'laufend',
-  aufgaben bigint[] not null default '{}');
+create table schule.testsitzung (id bigserial primary key, lernender_id bigint not null, einheit_id bigint, art text not null,
+  status text not null default 'laeuft' check (status = any (array['laeuft', 'abgeschlossen', 'abgebrochen'])), aufgaben bigint[] not null default '{}');
 alter table schule.versuch add constraint versuch_test_fk foreign key (testsitzung_id) references schule.testsitzung(id);
 create or replace function schule.karte_ziel(p_einheit bigint, p_lz text) returns int language sql stable set search_path to '' as $$ select 3 $$;
 create or replace function schule.karte_landet(k schule.karte_stand) returns boolean language sql stable set search_path to '' as $$ select false $$;

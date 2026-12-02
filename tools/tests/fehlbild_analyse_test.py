@@ -17,6 +17,7 @@ import regelbezug_sql_test as T  # noqa: E402
 
 MIG = WURZEL / 'supabase/migrations'
 SQL = (WURZEL / 'tools/tests/aus/fehlbild_analyse_lesen.sql').read_text(encoding='utf-8')
+SQL_ET = (WURZEL / 'tools/tests/aus/fehlbild_etappen_lesen.sql').read_text(encoding='utf-8')
 
 
 def funktion(datei, anfang):
@@ -28,11 +29,12 @@ def funktion(datei, anfang):
 
 
 def teil1():
-    code = '\n'.join(z for z in SQL.split('\n') if not z.lstrip().startswith('--'))
+  for q in (SQL, SQL_ET):
+    code = '\n'.join(z for z in q.split('\n') if not z.lstrip().startswith('--'))
     assert code.strip().startswith('with') and not re.search(r'(?i)\b(insert|update|delete|create|alter|drop|truncate|perform|grant)\b', code)
     assert not re.search(r"'(frage|antworten|loesungsweg|beschreibung)'", code), 'keine Texte in der Ausgabe'
     assert "'antwort'" not in code, 'kein Ausgabefeld antwort (Rohantworten prüft Teil 2 an der Ausgabe)'
-    print('Teil 1 bestanden: nur SELECT, keine Texte, keine Rohantworten in der Ausgabe')
+  print('Teil 1 bestanden: nur SELECT, keine Texte, keine Rohantworten in der Ausgabe')
 
 
 NACHBAU = r"""
@@ -120,6 +122,27 @@ def teil2():
         af = teil[('abdeckung_fehleraufgaben', 'gesamt')]
         assert (af['aufgaben'], af['davon_mit_fb']) == (6, 4), af
         assert not re.search(r'12,5|12\.5|"werte"', out.replace('"wert', '')), 'keine Antworten in der Ausgabe'
+        # Etappen-Abfrage: Kind 1 hat Fehler ohne Fehlbild nur an 105? nein – Kind 2 an 105 (C) und 106 (Test, C); Kind 1 an keiner Aufgabe ohne Fehlbild
+        pg.sql("""alter table schule.einheit add column inhalt jsonb;
+                  update schule.einheit set inhalt = '{"etappen": [{"lernziel": "A"}, {"lernziel": "B"}]}' where id = 10;
+                  update schule.einheit set inhalt = '{"etappen": [{"lernziel": "C"}, {"lernziel": "D"}]}' where id = 20;
+                  create table schule.karte_stand (lernender_id bigint, einheit_id bigint, lernziel text, sitzt boolean);
+                  insert into schule.karte_stand values (1, 10, 'A', true), (2, 20, 'C', false);
+                  insert into schule.aufgabe (id, einheit_id, variante_gruppe, antworttyp, pool, loesung) values (107, 20, 'C', 'auswahl', 'uebung', '{"index": 1}');""")
+        f0 = fp()
+        et = [json.loads(z) for z in pg.sql('\\pset tuples_only on\n\\pset format unaligned\n' + SQL_ET).split('\n') if z.startswith('{')]
+        assert fp() == f0, 'nur lesen'
+        e = {(z['teil'], z['lernender_id']): z['etappen'] for z in et}
+        assert e[('fehler_etappen', 1)] == [], e[('fehler_etappen', 1)]
+        c = e[('fehler_etappen', 2)]
+        assert len(c) == 1 and (c[0]['einheit_id'], c[0]['lernziel'], c[0]['fehler'], c[0]['fehler_ohne_fb'], c[0]['aufgaben'], c[0]['ohne_fb']) == (20, 'C', 2, 2, 3, 3), c
+        assert c[0]['ohne_fb_je_typ'] == {'zahl': 2, 'auswahl': 1} and c[0]['sitzt'] is False
+        n1 = [(x['einheit_id'], x['lernziel']) for x in e[('naechste_etappen', 1)]]
+        assert n1 == [(10, 'B')], n1   # Kind 1: nur in Flug 10 gearbeitet, A gelandet
+        n2 = [(x['einheit_id'], x['lernziel'], x.get('fehler')) for x in e[('naechste_etappen', 2)]]
+        assert n2 == [(10, 'A', 1), (10, 'B', 1), (20, 'C', 2), (20, 'D', None)], n2
+        assert not re.search(r'12,5|Aufgabe ', json.dumps(et))
+        print('Etappen-Abfrage bestanden: Fehler-Etappen ohne Fehlbild-Abdeckung je Kind, nächste Etappen im Fahrplan, nur lesen')
         print(f'Teil 2 bestanden: {len(zeilen)} JSON-Zeilen; Gründe trigger_nicht_gelaufen, punkt_als_dezimal, nicht_erste_falsche_luecke, mehrdeutig erkannt; '
               'Wege test/misch/uebung, Antwortformen, Abdeckung, Testkind nicht in gesamt; nur lesen')
     finally:

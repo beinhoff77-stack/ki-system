@@ -393,6 +393,8 @@ test('App-18/2: Flagge A geladen, Server auf B, neue Worker-Version → B im neu
   const page = await context.newPage(); await page.goto(origin + '/'); await page.evaluate(() => navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller && typeof lernRkFlagge === 'function');
   const inhalt = () => page.evaluate(() => fetch(lernRkFlagge('de')).then((r) => r.text()));
   assert.match(await inhalt(), /<title>A</);
+  // 1347 (c): sw.js gibt die erste Antwort vor dem Abschluss von cache.put zurück – erst auf den Cache-Eintrag warten
+  await page.waitForFunction(async () => { for (const k of await caches.keys()) { const c = await caches.open(k); if ((await c.keys()).some((r) => r.url.includes('/karte/flaggen/de.svg'))) return true; } return false; }, null, { polling: 50, timeout: 5000 });
   const n0 = abrufe.filter((a) => a === '/karte/flaggen/de.svg').length; assert.match(await inhalt(), /<title>A</); assert.equal(abrufe.filter((a) => a === '/karte/flaggen/de.svg').length, n0, 'Cachetreffer ohne Netz');
   flaggeInhalt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><title>B</title></svg>'; release = 'neu';
   await page.reload(); await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); });

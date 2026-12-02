@@ -9834,6 +9834,30 @@ test('ZD-S2 Fassung 3: keine_lerntage_bis_ziel (noetig_je_lerntag null) – Stem
     await page.getByRole('button', { name: 'Ziel ändern' }).click(); const m = page.locator('.lr-zd-maske'); await m.locator('.lr-zd-summe:has-text("Zusammen")').waitFor(); await page.waitForTimeout(200);
     assert.doesNotMatch((await m.innerText()).replace(/\s+/g, ' '), falsch, 'Vorschau'); await zdFotoGanz(page, `${ZD_FIX}/zd-s2-keine-lerntage-lehrer-1366.png`); await page.close(); }
 });
+test('1347: Vorlesetext bei „hinterher“ ohne Prognose – Kalendergrund (Zieldatum vorbei / keine Lerntage mehr bis zum Ziel) getrennt vom fehlenden Tempo; Stempel ohne Detailzeile ist kein Klappknopf; Lehrer-Maske: Schulart-Feld höchstens 14em (gemessen)', async (t) => {
+  const kal = { prognose_datum: null, tage_abstand: null, grund: 'keine_lerntage_mehr', keine_lerntage_bis_ziel: true, noetig_je_lerntag: null };
+  const faelle = [
+    ['vorbei-mit-tempo', ZD_ZIEL('hinterher', { ...kal, zieldatum: '2020-12-01', offene_etappen: 147, tempo: { etappen_je_lerntag: 1.1 } }), 'Ziel 1. Dezember. Hinterher. Das Zieldatum ist vorbei. Noch 147 Etappen, zurzeit 1,1 je Lerntag.'],
+    ['pause-bis-ziel', ZD_ZIEL('hinterher', { ...kal, zieldatum: '2099-01-31', tempo: { etappen_je_lerntag: null } }), 'Ziel 31. Januar. Hinterher. Bis zum Zieldatum sind keine Lerntage mehr eingeplant. Noch 46 Etappen.'],
+    ['pause-bis-ziel-mit-tempo', ZD_ZIEL('hinterher', { ...kal, zieldatum: '2099-01-31', tempo: { etappen_je_lerntag: 1.4 } }), 'Ziel 31. Januar. Hinterher. Bis zum Zieldatum sind keine Lerntage mehr eingeplant. Noch 46 Etappen, zurzeit 1,4 je Lerntag.'],
+    ['keine-landung', ZD_ZIEL('hinterher', { prognose_datum: null, tage_abstand: null, grund: 'keine_landung', tempo: { etappen_je_lerntag: null } }), 'Ziel 31. Januar. Hinterher, zurzeit kein Tempo. Noch 46 Etappen, nötig 3,7 je Lerntag.'],
+    ['keine-landung-im-fenster', ZD_ZIEL('hinterher', { prognose_datum: null, tage_abstand: null, grund: 'keine_landung_im_fenster', tempo: { etappen_je_lerntag: 0 } }), 'Ziel 31. Januar. Hinterher, zurzeit kein Tempo. Noch 46 Etappen, nötig 3,7 je Lerntag.'],
+    ['im-plan', ZD_ZIEL('im_plan'), /^Ziel 31\. Januar\. Voraussichtlich fertig am 29\. Januar, .*\. Noch 46 Etappen, nötig 1,3 je Lerntag, zurzeit 1,4 je Lerntag\.$/]];
+  for (const [name, z, text] of faelle) { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await page.waitForTimeout(200);
+    const vor = await zd.getAttribute('aria-label'); if (typeof text === 'string') assert.equal(vor, text, name); else assert.match(vor, text, name);
+    if (name.startsWith('vorbei') || name.startsWith('pause')) { assert.equal(await zd.locator('.zd-wort').innerText(), 'VERSPÄTET', `${name}: Lage hinterher bleibt`); await zd.click(); assert.match(await zd.locator('.zd-klein').innerText(), /keine Lerntage mehr/); assert.doesNotMatch(await zd.innerText(), /du: |kein Tempo/); }
+    await page.close(); }
+  // Stempel ohne Detailzeile: kein aria-expanded, Antippen ändert nichts
+  for (const z of [ZD_GESTARTET({ lage: 'neu_irgendwas', seit_start: undefined }), ZD_GESTARTET({ noetig_je_lerntag: null, keine_lerntage_bis_ziel: true })]) {
+    const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor();
+    assert.equal(await zd.locator('.zd-klein').count(), 0); assert.equal(await zd.getAttribute('aria-expanded'), null); await zd.click(); assert.equal(await zd.getAttribute('aria-expanded'), null); assert.equal(await zd.evaluate((x) => x.classList.contains('offen')), false); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(ZD_ZIEL('hinterher')) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor(); assert.equal(await zd.getAttribute('aria-expanded'), 'false'); await page.close(); }
+  // Lehrer-Maske: Schulart-Feld messen
+  for (const [b, h] of [[1920, 940], [1366, 768], [390, 844]]) { const { page } = await setup(t, { anpassen: zdServer(ZD_ZIEL('hinterher'), { vorschau: ZD_ZIEL('im_plan') }) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/kind/1-ueberblick'); await page.locator('.lr-zd-lehrer').waitFor();
+    await page.getByRole('button', { name: 'Ziel ändern' }).click(); const sa = page.locator('.lr-zd-maske select[aria-label="Schulart"]').first(); await sa.waitFor();
+    const m = await sa.evaluate((x) => ({ w: x.getBoundingClientRect().width, em: parseFloat(getComputedStyle(x).fontSize) })); assert.ok(m.w <= 14 * m.em + 1, `${b}: Schulart-Feld ${m.w} px ≤ 14em (${14 * m.em} px)`); assert.ok(m.w >= 80, `${b}: Feld nicht zu schmal (${m.w})`);
+    if (b === 1920) await zdFotoGanz(page, `${ZD_FIX}/1347-lehrer-maske-1920.png`); await page.close(); }
+});
 // 1337: zwischengespeicherte Altversion (Service Worker) – alte App 0.99.0 + neuer Server, dann Wechsel auf die neue App (+ alter Server)
 const ZD_ALT_STAND = process.env.ZD_ALT_STAND || '27dc61db'; // lernen-app mit 0.99.0 / v194
 test('1337: Service Worker – alte App 0.99.0 (aus dem Cache) mit neuem Server (gestartet, Tempo 0): kein Fehler, Stempel „ZIEL“ ohne VERSPÄTET; danach Wechsel auf 0.99.1 (v195): neutral, kein „du: 0“; neue App mit altem Server: wie bisher', async (t) => {

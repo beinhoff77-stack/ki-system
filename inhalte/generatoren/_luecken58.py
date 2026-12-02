@@ -800,12 +800,12 @@ def karte_herleiten():
                                          'Die vier Ecken sind rechtwinklige Dreiecke, deren beide kurzen Seiten je 4 cm lang sind: je 4 · 4 : 2 = 8 cm². Quadrat 64 − 4 · 8 = 32 cm².',
                                          'Welche Dreiecke bleiben an den Ecken übrig?', einheit='cm²', fb=[(16, '4 * 4', 'nur ein Viertel-Quadrat gerechnet'), (48, '64 - 16', 'nur ein Dreieck-Paar abgezogen')])))
     # ---- Test, Korrektur, Sicherung
-    aufg.append(('test', 2, None, A('Ein Trapez hat die parallelen Seiten a = 15 cm und c = 9 cm und die Höhe h = 8 cm. Welche Herleitung liefert seine Fläche richtig?',
-                                    'Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 : 2 + 9 · 8 : 2 = 96 cm².',
-                                    [('Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 + 9 · 8 = 192 cm².', 'beide Dreiecke ohne Halbieren gerechnet'),
-                                     ('Man ergänzt es zum Rechteck mit a und h und nimmt davon die Hälfte: 15 · 8 : 2 = 60 cm².', 'Hälfte des umschließenden Rechtecks genommen'),
-                                     ('Man nimmt den Mittelwert von a und c mal h und halbiert danach noch einmal: (15 + 9) : 2 · 8 : 2 = 48 cm².', 'Mittelwert und Halbieren doppelt angewendet')],
-                                    'Die Diagonale zerlegt das Trapez in ein Dreieck mit der Grundseite a und der Höhe h und eines mit c und h: 60 + 36 = 96 cm². Ohne Halbieren wird die Fläche zu groß; ein halbes Rechteck oder ein doppeltes Halbieren lässt Teile der Fläche weg.')))
+    aufg.append(('test', 2, None, A('Ein Trapez hat die parallelen Seiten a = 15 cm und c = 9 cm und die Höhe h = 8 cm. Welche Herleitung seiner Fläche ist richtig?',
+                                    'Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 : 2 + 9 · 8 : 2.',
+                                    [('Die Höhe zerlegt es in zwei Rechtecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 : 2 + 9 · 8 : 2.', 'richtige Rechnung, aber Zerlegung in Rechtecke behauptet'),
+                                     ('Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 + 9 · 8.', 'beide Dreiecke ohne Halbieren gerechnet'),
+                                     ('Man ergänzt es zum Rechteck mit a und h und nimmt davon die Hälfte: 15 · 8 : 2.', 'Hälfte des umschließenden Rechtecks genommen')],
+                                    'Die Diagonale zerlegt das Trapez in ein Dreieck mit der Grundseite a und der Höhe h und eines mit c und h: 60 + 36 = 96 cm². Zerlegt man in Rechtecke, wäre der Term nicht zu halbieren, und ohne Halbieren oder mit nur einem halben Rechteck passt der Term nicht zur Zerlegung.')))
     aufg.append(('korrektur', 2, None, A('Aus dem Parallelogramm ABCD soll ein Rechteck mit derselben Grundseite AB werden. Welche Hilfslinie brauchst du?', 'Die Höhe von der Ecke D auf die Grundseite AB.',
                                          [('Die Diagonale von der Ecke A zur Ecke C.', 'Zerlegung in zwei Dreiecke statt Rechteck'), ('Die Verlängerung der Seite BC über C hinaus.', 'Seite mit der Höhe verwechselt'),
                                           ('Die Strecke von der Ecke D zur Mitte der Seite BC.', 'Zerlegung in ungleiche Teile')],

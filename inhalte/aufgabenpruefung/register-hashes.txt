@@ -18305,6 +18305,7 @@ ffee2b0140b6	messen.flaechen	t	a2eb084afca2	sachaufgaben	uebung
 23c3f4625949	messen.flaechen_vielecke	t	6832cd62e236	oberflaeche	korrektur
 25b3fcf915f6	messen.flaechen_vielecke	t	4db59e603f9e	verstehen	uebung
 26d02a571b94	messen.flaechen_vielecke	t	6f50bc0d13bd	trapez	bonus
+280f4a41e8f7	messen.flaechen_vielecke	t	77a59f057911	herleiten	test
 2998607add95	messen.flaechen_vielecke	v	748c5e433335	dreieck	test
 2bcc500ebf6c	messen.flaechen_vielecke	t	1c46709b068c	herleiten	sicherung
 2bd840e9ba91	messen.flaechen_vielecke	r	10315a210326	verstehen	uebung
@@ -18534,7 +18535,6 @@ ccc102f3180c	messen.flaechen_vielecke	t	56c8cc8cf1b8	parallelogramm	sicherung
 cd33a4665395	messen.flaechen_vielecke	t	8a5bfea0d1a2	zusammengesetzt	uebung
 cdb3657f9bc4	messen.flaechen_vielecke	t	269cfc350da4	rueckwaerts	sicherung
 cede344e2da6	messen.flaechen_vielecke	r	3b531a82e3c9	trapez	uebung
-d07cbf489ec5	messen.flaechen_vielecke	t	2ab716740911	herleiten	test
 d1e657527aa0	messen.flaechen_vielecke	t	4ff7c660c706	oberflaeche	uebung
 d3fccc16d25b	messen.flaechen_vielecke	v	5ac87082b8d7	verstehen	korrektur
 d449c293da48	messen.flaechen_vielecke	t	89bfb385f0c4	oberflaeche	bonus

@@ -13669,18 +13669,18 @@
    "s": 2,
    "y": "auswahl",
    "f": {
-    "text": "Ein Trapez hat die parallelen Seiten a = 15 cm und c = 9 cm und die Höhe h = 8 cm. Welche Herleitung liefert seine Fläche richtig?"
+    "text": "Ein Trapez hat die parallelen Seiten a = 15 cm und c = 9 cm und die Höhe h = 8 cm. Welche Herleitung seiner Fläche ist richtig?"
    },
    "a": [
-    "Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 + 9 · 8 = 192 cm².",
-    "Man ergänzt es zum Rechteck mit a und h und nimmt davon die Hälfte: 15 · 8 : 2 = 60 cm².",
-    "Man nimmt den Mittelwert von a und c mal h und halbiert danach noch einmal: (15 + 9) : 2 · 8 : 2 = 48 cm².",
-    "Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 : 2 + 9 · 8 : 2 = 96 cm²."
+    "Die Höhe zerlegt es in zwei Rechtecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 : 2 + 9 · 8 : 2.",
+    "Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 + 9 · 8.",
+    "Man ergänzt es zum Rechteck mit a und h und nimmt davon die Hälfte: 15 · 8 : 2.",
+    "Die Diagonale zerlegt es in zwei Dreiecke, eines mit Grundseite a und Höhe h, eines mit c und h: 15 · 8 : 2 + 9 · 8 : 2."
    ],
    "o": {
     "index": 3
    },
-   "w": "Die Diagonale zerlegt das Trapez in ein Dreieck mit der Grundseite a und der Höhe h und eines mit c und h: 60 + 36 = 96 cm². Ohne Halbieren wird die Fläche zu groß; ein halbes Rechteck oder ein doppeltes Halbieren lässt Teile der Fläche weg."
+   "w": "Die Diagonale zerlegt das Trapez in ein Dreieck mit der Grundseite a und der Höhe h und eines mit c und h: 60 + 36 = 96 cm². Zerlegt man in Rechtecke, wäre der Term nicht zu halbieren, und ohne Halbieren oder mit nur einem halben Rechteck passt der Term nicht zur Zerlegung."
   },
   {
    "l": "herleiten",

@@ -53,3 +53,6 @@ Paket und Probe lassen den Übergang Flugstufe „wiederholung/komplett“ → �
 
 ## 2026-12-02 – Testaufgabe herleiten nach Blindlösung durch zweiten Leser
 Aufgabentext nennt a und c als parallele Seiten; richtige Option präzisiert (Dreieck mit a und h, Dreieck mit c und h); falsche Herleitungen mit Ergebnissen 192, 60 und 48 cm² (nur 192 liegt über dem Umgebungsrechteck), jede mit eigenem Fehlbild.
+
+## 2026-12-02 – Testaufgabe herleiten, Gegenprüfung 1355
+Optionen ohne Endwert (nur Zerlegung und Term); eine falsche Option hat denselben Term wie die richtige, aber behauptet Rechtecke; Lösungsweg nennt 96 cm². Fehlbilder je falsche Option.

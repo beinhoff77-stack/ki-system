@@ -47,6 +47,13 @@ Neue Funktion `schule.test_bereit(p_l, p_e)`: nur lesend, gibt jsonb zurück.
 
 Der Start sperrt genau dann mit `etappen_offen`, wenn die Auskunft offene Etappen nennt und keine Sitzung läuft. Das Probe-Paket prüft das in jedem Fall. Der frühere Fehler – nur die neue Pflicht-Etappe N ohne Übung offen: Auskunft „kein Test“, Start eröffnet trotzdem – steht als eigener Fall in Probe und Nachbau-Test.
 
+**Pflicht/Kür wie nach dem Abgleich** (Gegenprüfung 1353): Der Start ruft zuerst `lernziele_anlegen` auf, das die Pflicht-Zeilen nach der aktuellen Gruppenliste abgleicht. Die Auskunft rechnet denselben Abgleich vorweg, ohne zu schreiben:
+- Bei Einheiten mit Listen je Gruppe/Schulart gilt die Pflicht laut aktueller Liste, auch wenn die gespeicherte Zeile noch Kür sagt.
+- Fehlende Zeilen der Listen zählen als neu, mit Status `offen`.
+- Sonst gilt die gespeicherte Zeile.
+
+Probe und Nachbau prüfen beide Varianten: gelandet → beide melden Nachtrag; nicht gelandet → beide melden `etappen_offen`.
+
 `test_bereit` sagt nichts über den Vorrat. Fehlt eine ungesehene Test- oder Korrekturkarte, antwortet der Start wie bisher mit `vorrat_erschoepft`.
 
 Geändert wird `schule.test_starten_intern` (über `schule_test_starten`), an zwei Stellen:

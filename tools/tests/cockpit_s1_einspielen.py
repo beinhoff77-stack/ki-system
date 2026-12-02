@@ -20,12 +20,15 @@ MIG = WURZEL / 'supabase/migrations'
 AUS = WURZEL / 'tools/tests/aus'
 MIGRATION = MIG / '20261220_cockpit_s1.sql'
 
-# Regeln (Festlegungen des Nutzers) – als feste Werte in der Lese-Funktion; die Antwort nennt sie unter „regeln“
-LERNTAGE = 10        # Fenster: letzte 10 Lerntage des Kindes
-SCHWELLE_FEHLER = 3  # Eingang 1: mindestens 3 Fehler (Flugtest doppelt)
-QUOTE_FEHLER = 4     # Eingang 2: mindestens 4 Fehler (Flugtest doppelt) ...
-QUOTE_ANTWORTEN = 20  # ... und mindestens ein Viertel der letzten 20 Antworten der Etappe falsch
-MEDIAN_MIN = 5       # „üblich“ erst ab 5 ungestörten Messungen der Etappe und Stufe
+# Einstellbare Serverregeln (Tabelle schule.regel, gelesen über schule.wd_regel; Entscheidung des Nutzers 02.12.): (Schlüssel, Standard, kleinster, größter,
+# Rücknahmewert, Hinweis). Die Antwort nennt die geltenden Werte unter „regeln“.
+REGELN = [
+    ('cockpit_fehler', 2, 1, 10, 3, 'COCKPIT-S1: Eingang „Zu besprechen“ ab so vielen gewichteten Fehlern (Flugtest/Nachtragstest doppelt, selbst berichtigte nicht) '
+                                    'im Fenster; Rücknahme auf die erste Festlegung: 3'),
+    ('cockpit_lerntage', 10, 3, 60, 10, 'COCKPIT-S1: Fenster des Cockpits = die letzten so vielen Lerntage des Kindes'),
+]
+STD = {k: w for k, w, *_ in REGELN}
+MEDIAN_MIN = 5       # „üblich“ erst ab 5 ungestörten Messungen des Kindes (Etappe und Stufe; sonst Stufe über den ganzen Flug; sonst keine Ampel)
 AMPEL = (1.3, 2.0)   # Zeit-Ampel: bis 1,3 × üblich grün, bis 2 × gelb, darüber rot (Vorschlag des Entwurfs)
 
 
@@ -47,10 +50,10 @@ ZD = ('schule.cockpit_zahlendreher(jsonb, jsonb)', "create or replace function s
 """, 'COCKPIT-S1: Zahlendreher (gleiche Ziffern, andere Reihenfolge) – zählt im Cockpit nicht als Fehler')
 
 FENSTER = ('schule.cockpit_fenster(bigint)', "create or replace function schule.cockpit_fenster(p_l bigint)\n returns date language sql stable set search_path to ''\n", f"""
-  -- erster Tag des Fensters: der älteste der letzten {LERNTAGE} Lerntage (Mathematik) bis heute; ohne Lerntage: heute
+  -- erster Tag des Fensters: der älteste der letzten n Lerntage (Mathematik) bis heute, n = Regel cockpit_lerntage (Standard {STD['cockpit_lerntage']}); ohne Lerntage: heute
   select coalesce((select min(x.datum) from (select t.datum from schule.lerntag t where t.lernender_id = p_l and t.fach = 'Mathematik' and t.datum <= schule.heute_tag(p_l)
-                                              order by t.datum desc limit {LERNTAGE}) x), schule.heute_tag(p_l));
-""", f'COCKPIT-S1: erster Tag des Fensters (letzte {LERNTAGE} Lerntage des Kindes)')
+                                              order by t.datum desc limit schule.wd_regel('cockpit_lerntage', {STD['cockpit_lerntage']})) x), schule.heute_tag(p_l));
+""", 'COCKPIT-S1: erster Tag des Fensters (letzte n Lerntage des Kindes, Regel cockpit_lerntage)')
 
 BEARB = ('schule.cockpit_bearbeitungen(bigint, date)', "create or replace function schule.cockpit_bearbeitungen(p_l bigint, p_von date)\n"
          " returns table (versuch_id bigint, am timestamptz, tag date, aufgabe_id bigint, einheit_id bigint, lernziel text, stufe smallint, test_art text, gewicht int,\n"
@@ -78,16 +81,23 @@ BEARB = ('schule.cockpit_bearbeitungen(bigint, date)', "create or replace functi
     cross join lateral (select f0.roh, f0.antw, f0.roh and schule.cockpit_zahlendreher(f0.antw, b.loesung) dreher) f;
 """, 'COCKPIT-S1: Bearbeitungen eines Kindes im Fenster (eine Zeile je Bordkarte), mit falsch / selbst berichtigt / Zahlendreher / Gewicht (Flugtest doppelt)')
 
-UEBLICH = ('schule.cockpit_ueblich(bigint, text, smallint)', "create or replace function schule.cockpit_ueblich(p_e bigint, p_lz text, p_stufe smallint)\n returns integer language sql stable set search_path to ''\n", f"""
-  -- üblich = Median der ungestörten Messungen (alle Kinder, 1. Anlauf bzw. Testantwort) dieser Etappe und Stufe; erst ab {MEDIAN_MIN} Messungen
-  select case when count(*) >= {MEDIAN_MIN} then round(percentile_cont(0.5) within group (order by v.dauer_ms))::int end
-    from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id
-   where a.einheit_id = p_e and a.variante_gruppe = p_lz and least(greatest(coalesce(a.stufe, 2), 1), 3) = p_stufe and v.dauer_ms is not null
-     and not coalesce(v.dauer_unterbrochen, false) and coalesce(v.anlauf, 1) <> 2;
-""", f'COCKPIT-S1: übliche Bearbeitungszeit (Median, ab {MEDIAN_MIN} ungestörten Messungen) je Etappe und Stufe')
+UEBLICH = ('schule.cockpit_ueblich(bigint, bigint, text, smallint)', "create or replace function schule.cockpit_ueblich(p_l bigint, p_e bigint, p_lz text, p_stufe smallint)\n returns jsonb language sql stable set search_path to ''\n", f"""
+  -- üblich = Median der ungestörten Messungen DES KINDES (1. Anlauf bzw. Testantwort, alle Zeiten): zuerst dieselbe Etappe und Stufe (ab {MEDIAN_MIN} Messungen),
+  -- sonst dieselbe Stufe über alle Etappen des Flugs (ab {MEDIAN_MIN}), sonst keine Angabe (keine Ampel). Knobel und Expedition zählen nicht.
+  with m as (select a.variante_gruppe lz, v.dauer_ms from schule.versuch v join schule.aufgabe a on a.id = v.aufgabe_id
+              where v.lernender_id = p_l and a.einheit_id = p_e and least(greatest(coalesce(a.stufe, 2), 1), 3) = p_stufe and v.dauer_ms is not null
+                and not coalesce(v.dauer_unterbrochen, false) and coalesce(v.anlauf, 1) <> 2 and a.pool in ('uebung', 'test', 'korrektur', 'sicherung')
+                and coalesce(a.typ, '') <> 'knobel'),
+  e as (select count(*) n, percentile_cont(0.5) within group (order by m.dauer_ms) md from m where m.lz = p_lz),
+  f as (select count(*) n, percentile_cont(0.5) within group (order by m.dauer_ms) md from m)
+  select case when e.n >= {MEDIAN_MIN} then jsonb_build_object('ms', round(e.md)::int, 'basis', 'etappe', 'messungen', e.n)
+              when f.n >= {MEDIAN_MIN} then jsonb_build_object('ms', round(f.md)::int, 'basis', 'flug', 'messungen', f.n) end
+    from e, f;
+""", f'COCKPIT-S1: übliche Bearbeitungszeit des Kindes (Median ab {MEDIAN_MIN} ungestörten Messungen; Etappe+Stufe, sonst Stufe im Flug, sonst keine)')
 
 LESEN_BODY = f"""
 declare v_von date := schule.cockpit_fenster(p_l); v_erg jsonb;
+  v_schwelle int := schule.wd_regel('cockpit_fehler', {STD['cockpit_fehler']}); v_lt int := schule.wd_regel('cockpit_lerntage', {STD['cockpit_lerntage']});
 begin
   with b as (select * from schule.cockpit_bearbeitungen(p_l, v_von)),
   bo as (select x.* from schule.cockpit_beobachten x where x.lernender_id = p_l and x.zurueck_am is null),
@@ -99,14 +109,11 @@ begin
                 (select coalesce(sum(b.gewicht) filter (where b.falsch), 0) from b where b.einheit_id = ep.einheit_id and b.lernziel = ep.lz) gewicht,
                 (select count(*) filter (where b.selbst_berichtigt) from b where b.einheit_id = ep.einheit_id and b.lernziel = ep.lz) selbst,
                 (select max(b.am) filter (where b.falsch) from b where b.einheit_id = ep.einheit_id and b.lernziel = ep.lz) letzter_fehler,
-                (select count(*) filter (where q.falsch)::numeric / nullif(count(*), 0)
-                   from (select b.falsch from b where b.einheit_id = ep.einheit_id and b.lernziel = ep.lz order by b.am desc, b.versuch_id desc limit {QUOTE_ANTWORTEN}) q) quote,
                 exists (select 1 from b where b.einheit_id = ep.einheit_id and b.lernziel = ep.lz and b.falsch group by b.aufgabe_id having count(distinct b.tag) >= 2) gleiche_aufgabe,
                 (select jsonb_build_object('id', bo.id, 'am', bo.am, 'von', bo.von) from bo where bo.einheit_id = ep.einheit_id and bo.lernziel = ep.lz) beob
            from ep),
   eb as (select ea.*,
-                array_remove(array[case when ea.gewicht >= {SCHWELLE_FEHLER} then 'drei_fehler' end,
-                                   case when ea.gewicht >= {QUOTE_FEHLER} and ea.quote >= 0.25 then 'quote' end,
+                array_remove(array[case when ea.gewicht >= v_schwelle then 'fehler' end,   -- Regel cockpit_fehler (Standard {STD['cockpit_fehler']})
                                    case when ea.gleiche_aufgabe then 'gleiche_aufgabe' end], null) gruende,
                 coalesce(ea.beob is not null and ea.letzter_fehler > (ea.beob->>'am')::timestamptz, false) neu_nach_beob
            from ea),
@@ -123,9 +130,9 @@ begin
   ej as (select ec.einheit_id, ec.lz, ec.bereich, ec.gewicht, ec.falsch,
                 jsonb_strip_nulls(jsonb_build_object('lernziel', ec.lz,
                   'titel', (select q->>'titel' from schule.einheit e, jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) q where e.id = ec.einheit_id and q->>'lernziel' = ec.lz limit 1),
+                  'kann', (select x.kann from schule.einheit e join schule.etappe_text x on x.thema_id = e.thema_id and x.lernziel = ec.lz where e.id = ec.einheit_id),
                   'bereich', ec.bereich, 'zustand', ec.zustand, 'gruende', to_jsonb(ec.gruende),
                   'beobachtet', ec.beob, 'falsch', ec.falsch, 'gewicht', ec.gewicht, 'bearbeitet', ec.bearbeitet, 'selbst_berichtigt', ec.selbst,
-                  'quote_letzte', round(ec.quote, 3),
                   'stufen', (select jsonb_object_agg(s::text, jsonb_build_object(
                                  'falsch', (select count(*) from b where b.einheit_id = ec.einheit_id and b.lernziel = ec.lz and b.falsch and b.stufe = s),
                                  'bearbeitet', (select count(*) from b where b.einheit_id = ec.einheit_id and b.lernziel = ec.lz and b.stufe = s))) from generate_series(1, 3) s),
@@ -136,12 +143,12 @@ begin
                                     'antwort', b.antwort, 'erst_antwort', case when not b.selbst_berichtigt then b.erst_antwort end,
                                     'dauer_ms', case when not coalesce(b.dauer_unterbrochen, false) then b.dauer_ms end,
                                     'dauer_unterbrochen', case when b.dauer_unterbrochen then true end,
-                                    'ueblich_ms', u.ms,
+                                    'ueblich_ms', u.ms, 'ueblich_basis', u.basis,
                                     'ampel', case when b.dauer_ms is null or coalesce(b.dauer_unterbrochen, false) or u.ms is null or u.ms = 0 then null
                                                   when b.dauer_ms <= u.ms * {AMPEL[0]} then 'gruen' when b.dauer_ms <= u.ms * {AMPEL[1]} then 'gelb' else 'rot' end))
                                     order by b.am desc, b.versuch_id desc), '[]'::jsonb)
                                from b join schule.aufgabe a on a.id = b.aufgabe_id
-                               cross join lateral (select schule.cockpit_ueblich(b.einheit_id, b.lernziel, b.stufe) ms) u
+                               cross join lateral (select (x->>'ms')::int ms, x->>'basis' basis from schule.cockpit_ueblich(p_l, b.einheit_id, b.lernziel, b.stufe) x) u
                               where b.einheit_id = ec.einheit_id and b.lernziel = ec.lz and (b.falsch or b.selbst_berichtigt)))) j
            from ec where ec.bereich is not null),
   -- je Flug (Einheit): Zahlen über den GANZEN Flug im Fenster, Etappen-Zahlen über den Katalog
@@ -150,9 +157,10 @@ begin
   fx as (select e.id einheit_id, e.thema_id, (select coalesce(t.unterthema, t.schluessel) from schule.thema t where t.id = e.thema_id) titel,
                 jsonb_array_length(coalesce(e.inhalt->'etappen', '[]'::jsonb)) etappen_gesamt
            from schule.einheit e where e.id in (select ej.einheit_id from ej))
-  select jsonb_build_object('ok', true, 'stand', 1, 'lernender_id', p_l, 'heute', schule.heute_tag(p_l), 'fenster', jsonb_build_object('lerntage', {LERNTAGE}, 'von', v_von),
-    'regeln', jsonb_build_object('fehler', {SCHWELLE_FEHLER}, 'quote_fehler', {QUOTE_FEHLER}, 'quote_antworten', {QUOTE_ANTWORTEN}, 'quote', 0.25, 'flugtest_gewicht', 2,
-                                 'ampel', jsonb_build_object('gelb_ab', {AMPEL[0]}, 'rot_ab', {AMPEL[1]}), 'ueblich_ab_messungen', {MEDIAN_MIN}),
+  select jsonb_build_object('ok', true, 'stand', 1, 'lernender_id', p_l, 'heute', schule.heute_tag(p_l), 'fenster', jsonb_build_object('lerntage', v_lt, 'von', v_von),
+    'regeln', jsonb_build_object('fehler', v_schwelle, 'lerntage', v_lt, 'flugtest_gewicht', 2,
+                                 'ampel', jsonb_build_object('gelb_ab', {AMPEL[0]}, 'rot_ab', {AMPEL[1]}), 'ueblich_ab_messungen', {MEDIAN_MIN},
+                                 'ueblich_basis', jsonb_build_array('etappe', 'flug')),
     'zahlen', jsonb_build_object('oben', (select count(*) from ej where ej.bereich = 'oben'), 'unten', (select count(*) from ej where ej.bereich = 'unten')),
     'gesamt', (select jsonb_build_object('falsch', ges.falsch, 'bearbeitet', ges.bearbeitet) from ges),
     'fluege', coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('einheit_id', fx.einheit_id, 'thema_id', fx.thema_id, 'titel', fx.titel,
@@ -175,27 +183,44 @@ LESEN = ('schule.cockpit_lesen(bigint)', "create or replace function schule.cock
          'COCKPIT-S1: Cockpit „Was wackelt“ eines Kindes – Etappen oben (zu besprechen) / unten (unter Beobachtung), Zahlen je Flug, Etappe und Stufe; nur lesen')
 
 BEOB_BODY = """
-declare v_alt schule.cockpit_beobachten; v_neu schule.cockpit_beobachten;
+declare v_alt schule.cockpit_beobachten; v_neu schule.cockpit_beobachten; v_w schule.cockpit_beobachten;
 begin
   if p_e is null or coalesce(p_lz, '') = '' then raise exception 'einheit_id und lernziel nötig' using errcode = 'P0001'; end if;
+  if coalesce(p_anfrage, '') !~ '^[A-Za-z0-9_.:-]{8,100}$' then raise exception 'anfrage_id: 8–100 Zeichen (Buchstaben, Ziffern, _ . : -)' using errcode = 'P0001'; end if;
+  if p_zurueck and p_beob_id is null then raise exception 'beobachten_id nötig (welcher Vermerk zurückgeholt wird)' using errcode = 'P0001'; end if;
   if not exists (select 1 from schule.einheit e, jsonb_array_elements(coalesce(e.inhalt->'etappen', '[]'::jsonb)) q where e.id = p_e and q->>'lernziel' = p_lz) then
     raise exception 'Etappe nicht gefunden' using errcode = 'P0001'; end if;
-  -- je Kind und Etappe höchstens ein gültiger Vermerk; gleichzeitige Aufrufe derselben Etappe nacheinander
-  perform pg_advisory_xact_lock(hashtext('schule.cockpit_beobachten'), hashtext(p_l || ':' || p_e || ':' || p_lz));
+  -- Aufrufe für dasselbe Kind nacheinander (Anfrage-ID und „höchstens ein gültiger Vermerk je Etappe“)
+  perform pg_advisory_xact_lock(hashtext('schule.cockpit_beobachten'), p_l::int);
+  -- Gegenprüfung 1357: dieselbe Anfrage (anfrage_id) noch einmal -> dieselbe Antwort, nichts geändert
+  select * into v_w from schule.cockpit_beobachten x where x.lernender_id = p_l and x.anfrage_id = p_anfrage;
+  if v_w.id is not null then
+    if p_zurueck or v_w.einheit_id <> p_e or v_w.lernziel <> p_lz then
+      raise exception 'anfrage_id schon für eine andere Anfrage verwendet' using errcode = 'P0001'; end if;
+    return jsonb_build_object('ok', true, 'stand', 1, 'geaendert', false, 'wiederholt', true, 'beobachten_id', v_w.id, 'am', v_w.am, 'aktiv', v_w.zurueck_am is null);
+  end if;
+  select * into v_w from schule.cockpit_beobachten x where x.lernender_id = p_l and x.zurueck_anfrage_id = p_anfrage;
+  if v_w.id is not null then
+    if not p_zurueck or v_w.id <> p_beob_id then raise exception 'anfrage_id schon für eine andere Anfrage verwendet' using errcode = 'P0001'; end if;
+    return jsonb_build_object('ok', true, 'stand', 1, 'geaendert', false, 'wiederholt', true, 'beobachten_id', v_w.id);
+  end if;
   select * into v_alt from schule.cockpit_beobachten x where x.lernender_id = p_l and x.einheit_id = p_e and x.lernziel = p_lz and x.zurueck_am is null;
-  if p_zurueck then   -- Zurückholen: Vermerk beenden (die Etappe wird wieder nach der Eingangsregel eingeordnet)
+  if p_zurueck then   -- Zurückholen: nur den Vermerk, den die Seite kennt (beobachten_id); ein inzwischen neuerer bleibt
     if v_alt.id is null then return jsonb_build_object('ok', true, 'stand', 1, 'geaendert', false, 'grund', 'nicht beobachtet'); end if;
-    update schule.cockpit_beobachten set zurueck_am = now(), zurueck_von = p_von where id = v_alt.id;
+    if v_alt.id <> p_beob_id then
+      return jsonb_build_object('ok', true, 'stand', 1, 'geaendert', false, 'grund', 'neuerer Vermerk', 'beobachten_id', v_alt.id, 'am', v_alt.am); end if;
+    update schule.cockpit_beobachten set zurueck_am = now(), zurueck_von = p_von, zurueck_anfrage_id = p_anfrage where id = v_alt.id;
     return jsonb_build_object('ok', true, 'stand', 1, 'geaendert', true, 'beobachten_id', v_alt.id);
   end if;
-  -- Beobachten: ein vorhandener Vermerk wird durch einen neuen ersetzt (neuer Zeitpunkt: erst Fehler danach holen die Etappe wieder nach oben)
+  -- Beobachten (neue Anfrage): ein vorhandener Vermerk wird ersetzt (neuer Zeitpunkt: erst Fehler danach holen die Etappe wieder nach oben)
   if v_alt.id is not null then update schule.cockpit_beobachten set zurueck_am = now(), zurueck_von = 'ersetzt' where id = v_alt.id; end if;
-  insert into schule.cockpit_beobachten (lernender_id, einheit_id, lernziel, von) values (p_l, p_e, p_lz, p_von) returning * into v_neu;
+  insert into schule.cockpit_beobachten (lernender_id, einheit_id, lernziel, von, anfrage_id) values (p_l, p_e, p_lz, p_von, p_anfrage) returning * into v_neu;
   return jsonb_build_object('ok', true, 'stand', 1, 'geaendert', true, 'beobachten_id', v_neu.id, 'am', v_neu.am, 'ersetzt_id', v_alt.id);
 end """
-BEOB = ('schule.cockpit_beobachten_setzen(bigint, bigint, text, boolean, text)',
-        "create or replace function schule.cockpit_beobachten_setzen(p_l bigint, p_e bigint, p_lz text, p_zurueck boolean, p_von text)\n returns jsonb language plpgsql set search_path to ''\n",
-        BEOB_BODY, 'COCKPIT-S1: Etappe beobachten (unten bis zum nächsten Fehler) bzw. zurückholen; Verlauf bleibt (kein Löschen)')
+BEOB = ('schule.cockpit_beobachten_setzen(bigint, bigint, text, boolean, text, text, bigint)',
+        "create or replace function schule.cockpit_beobachten_setzen(p_l bigint, p_e bigint, p_lz text, p_zurueck boolean, p_von text, p_anfrage text, p_beob_id bigint)\n"
+        " returns jsonb language plpgsql set search_path to ''\n",
+        BEOB_BODY, 'COCKPIT-S1: Etappe beobachten (unten bis zum nächsten Fehler) bzw. zurückholen (nur der genannte Vermerk); Anfrage-ID macht Wiederholungen wirkungslos; Verlauf bleibt')
 
 API_KOPF = """
 declare v_l bigint := case when coalesce(p_daten->>'lernender_id', '') ~ '^[0-9]{1,18}$' then (p_daten->>'lernender_id')::bigint end;
@@ -210,7 +235,9 @@ API_LESEN = ('api.schule_cockpit_lesen(text, jsonb)', "create or replace functio
 API_BEOB = ('api.schule_cockpit_beobachten(text, jsonb)', "create or replace function api.schule_cockpit_beobachten(p_schluessel text, p_daten jsonb default null)\n returns jsonb language plpgsql security definer set search_path to ''\n",
             API_KOPF + """  if p_daten ? 'zurueck' and jsonb_typeof(p_daten->'zurueck') <> 'boolean' then raise exception 'zurueck: true oder false' using errcode = 'P0001'; end if;
   if coalesce(p_daten->>'einheit_id', '') !~ '^[0-9]{1,18}$' then raise exception 'einheit_id: Zahl' using errcode = 'P0001'; end if;
-  return schule.cockpit_beobachten_setzen(v_l, (p_daten->>'einheit_id')::bigint, p_daten->>'lernziel', coalesce((p_daten->>'zurueck')::boolean, false), schule.ww_von(p_schluessel));
+  if p_daten ? 'beobachten_id' and coalesce(p_daten->>'beobachten_id', '') !~ '^[0-9]{1,18}$' then raise exception 'beobachten_id: Zahl' using errcode = 'P0001'; end if;
+  return schule.cockpit_beobachten_setzen(v_l, (p_daten->>'einheit_id')::bigint, p_daten->>'lernziel', coalesce((p_daten->>'zurueck')::boolean, false), schule.ww_von(p_schluessel),
+                                          p_daten->>'anfrage_id', (p_daten->>'beobachten_id')::bigint);
 end """, 'COCKPIT-S1: Etappe beobachten / zurückholen (nur Eltern/Lehrer)')
 
 FUNKTIONEN = [ZD, FENSTER, BEARB, UEBLICH, LESEN, BEOB, API_LESEN, API_BEOB]
@@ -223,9 +250,11 @@ TABELLE = """create table schule.cockpit_beobachten (
   am timestamptz not null default now(),
   von text not null,
   zurueck_am timestamptz,
-  zurueck_von text)"""
+  zurueck_von text,
+  anfrage_id text not null,       -- Gegenprüfung 1357: Anfrage-ID des Beobachtens (je Kind eindeutig) – Wiederholung ändert nichts
+  zurueck_anfrage_id text)        -- Anfrage-ID des Zurückholens"""
 TAB_SPALTEN = ('id:bigint:NO,lernender_id:bigint:NO,einheit_id:bigint:NO,lernziel:text:NO,am:timestamp with time zone:NO,von:text:NO,'
-               'zurueck_am:timestamp with time zone:YES,zurueck_von:text:YES')
+               'zurueck_am:timestamp with time zone:YES,zurueck_von:text:YES,anfrage_id:text:NO,zurueck_anfrage_id:text:YES')
 
 
 def stand():
@@ -234,7 +263,7 @@ def stand():
     return {f: md5(t) for f, _, t, _ in FUNKTIONEN}
 
 
-VORAUS = ['schule.fehler_endgueltig_am(schule.versuch)', 'schule.lern_datum(bigint, timestamp with time zone)', 'schule.heute_tag(bigint)',
+VORAUS = ['schule.wd_regel(text, integer)', 'schule.fehler_endgueltig_am(schule.versuch)', 'schule.lern_datum(bigint, timestamp with time zone)', 'schule.heute_tag(bigint)',
           'schule.loesung_sicht(schule.aufgabe)', 'schule.wer_tn(text)', 'schule.ist_leiter(text)', 'schule.zugriff(text, bigint)', 'schule.ww_von(text)']
 
 FINGER = """(select md5(string_agg(t.relname || ':' || t.n, '|' order by t.relname)) from (
@@ -260,24 +289,27 @@ $ckx$;
                         for f, kopf, t, k in FUNKTIONEN)
     nachher = '\n     or '.join(f"(select md5(prosrc) from pg_proc where oid = to_regprocedure({sq(f)})) is distinct from m_{i}" for i, (f, _, _, _) in enumerate(FUNKTIONEN))
     voraus = ', '.join(sq(x) for x in VORAUS)
+    regeln = ',\n'.join(f"    ({sq(k)}, {sq(str(w))}::jsonb, {lo}, {hi}, {sq(h)})" for k, w, lo, hi, _, h in REGELN)
     s = f"""-- COCKPIT-S1 – Lehrer-Cockpit „Was wackelt“, Schritt 1 ({titel}).
 -- Erzeugt von tools/tests/cockpit_s1_einspielen.py – nicht von Hand ändern. Test: tools/tests/cockpit_s1_test.py. Schnittstelle: inhalte/plan/cockpit-schnittstelle.md.
 -- Voraussetzung: LW-S 2 (fehler_endgueltig_am), WD-S 3 (lern_datum), WW-S2 (ww_von), Lern-Zugänge, DAUER-S (versuch.dauer_ms/dauer_unterbrochen).
 -- NUR NEUE Objekte: Tabelle schule.cockpit_beobachten; Funktionen (md5 prosrc):
 """ + '\n'.join(f"--   {f}  {st[f]}" for f, _, _, _ in FUNKTIONEN) + f"""
--- Keine bestehende Funktion, kein Trigger, keine Regel wird geändert; die Lernlogik der Kinder bleibt unberührt (Probe: Fingerabdruck aller schule-Daten).
+-- Regeln (schule.regel, nur angelegt, wenn sie fehlen): """ + ', '.join(f'{k} = {w} (Rücknahme {rw})' for k, w, lo, hi, rw, h in REGELN) + f"""
+-- Keine bestehende Funktion, kein Trigger, kein vorhandener Regelwert wird geändert; die Lernlogik der Kinder bleibt unberührt (Probe: Fingerabdruck aller schule-Daten).
 -- Kein DROP, kein DELETE. Eine do-Anweisung = eine Transaktion; lock_timeout 3 s, statement_timeout 120 s.
 do $ck1$
 declare
 {dekl}
   fehler text[] := '{{}}'; z text[] := '{{}}'; z_tab text; d text; r record; n_alt int; n_neu int; v_kurz text := ''; v_c jsonb; n_k int := 0; v_zahlen text := '';
-  v_fp text; v_x jsonb; v_e bigint; v_lz text; v_l bigint; v_ok int := 0; v_nicht text[] := '{{}}';
+  v_fp text; v_x jsonb; v_e bigint; v_lz text; v_l bigint; v_ok int := 0; v_nicht text[] := '{{}}'; n_regel int := 0; v_id bigint;
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '120s', true);
   foreach d in array array[{voraus}] loop
     if to_regprocedure(d) is null then fehler := fehler || format('Voraussetzung fehlt: %s', d); end if;
   end loop;
-  foreach d in array array['schule.versuch', 'schule.aufgabe', 'schule.einheit', 'schule.thema', 'schule.lerntag', 'schule.testsitzung', 'schule.lernender'] loop
+  foreach d in array array['schule.versuch', 'schule.aufgabe', 'schule.einheit', 'schule.thema', 'schule.lerntag', 'schule.testsitzung', 'schule.lernender',
+                           'schule.regel', 'schule.etappe_text'] loop
     if to_regclass(d) is null then fehler := fehler || format('Tabelle fehlt: %s', d); end if;
   end loop;
   if (select count(*) from information_schema.columns c where c.table_schema = 'schule' and c.table_name = 'versuch' and c.column_name in ('dauer_ms', 'dauer_unterbrochen')) <> 2 then
@@ -286,19 +318,31 @@ begin
   z_tab := case when to_regclass('schule.cockpit_beobachten') is null then 'alt'
                 when (select string_agg(c.column_name || ':' || c.data_type || ':' || c.is_nullable, ',' order by c.ordinal_position) from information_schema.columns c
                        where c.table_schema = 'schule' and c.table_name = 'cockpit_beobachten') = {sq(TAB_SPALTEN)}
-                 and exists (select 1 from pg_indexes i where i.schemaname = 'schule' and i.indexname = 'cockpit_beobachten_gueltig') then 'neu' else 'sonst' end;
+                 and exists (select 1 from pg_indexes i where i.schemaname = 'schule' and i.indexname = 'cockpit_beobachten_gueltig')
+                 and exists (select 1 from pg_indexes i where i.schemaname = 'schule' and i.indexname = 'cockpit_beobachten_anfrage') then 'neu' else 'sonst' end;
   if z_tab = 'sonst' then fehler := fehler || text 'Tabelle schule.cockpit_beobachten vorhanden, aber anders gebaut'; end if;
   if cardinality(fehler) = 0 then
     n_neu := (select count(*) from unnest(z || z_tab) x where x = 'neu'); n_alt := (select count(*) from unnest(z || z_tab) x where x = 'alt');
     if n_neu > 0 and n_alt > 0 then fehler := fehler || format('Zwischenzustand: Funktionen %s, Tabelle %s', array_to_string(z, ','), z_tab); end if;
   end if;
+  -- Regeln: vorhanden -> gültig? (ganze Zahl im erlaubten Bereich)
+  for r in select g.k, g.lo, g.hi, x.wert from (values
+{regeln}) g(k, w, lo, hi, h) join schule.regel x on x.schluessel = g.k loop
+    if jsonb_typeof(r.wert) is distinct from 'number' or (r.wert #>> '{{}}')::numeric not between r.lo and r.hi or (r.wert #>> '{{}}')::numeric <> trunc((r.wert #>> '{{}}')::numeric) then
+      fehler := fehler || format('Regel %s hat einen ungültigen Wert %s (erlaubt ganze Zahl %s–%s)', r.k, r.wert, r.lo, r.hi); end if;
+  end loop;
   if cardinality(fehler) > 0 then raise exception 'COCKPIT-S1 ABBRUCH – nichts geändert: %', array_to_string(fehler, '; '); end if;
+  -- Regeln anlegen, wo sie fehlen (vorhandene Werte bleiben; Zweitlauf ändert nichts)
+  insert into schule.regel (schluessel, wert, hinweis) select g.k, g.w, g.h from (values
+{regeln}) g(k, w, lo, hi, h) order by g.k on conflict (schluessel) do nothing;
+  get diagnostics n_regel = row_count;
 
   if n_alt = 0 then
     v_kurz := 'schon eingespielt, nichts geändert';
   else
     execute $ckx${TABELLE}$ckx$;
     execute $ckx$create unique index cockpit_beobachten_gueltig on schule.cockpit_beobachten (lernender_id, einheit_id, lernziel) where zurueck_am is null$ckx$;
+    execute $ckx$create unique index cockpit_beobachten_anfrage on schule.cockpit_beobachten (lernender_id, anfrage_id)$ckx$;
     execute 'alter table schule.cockpit_beobachten enable row level security';
     execute 'revoke all on table schule.cockpit_beobachten from public';
     if exists (select 1 from pg_roles where rolname = 'anon') then execute 'revoke all on table schule.cockpit_beobachten from anon'; end if;
@@ -338,18 +382,25 @@ begin
   else
     begin
       v_fp := """ + FINGER + r""";
-      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, false, 'probe');
+      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, false, 'probe', 'probe-ck1-a', null);
+      v_id := (v_x->>'beobachten_id')::bigint;
       v_c := schule.cockpit_lesen(v_l);
       if not exists (select 1 from jsonb_array_elements(v_c->'fluege') f, jsonb_array_elements(f->'etappen') e
                       where (f->>'einheit_id')::bigint = v_e and e->>'lernziel' = v_lz and e->>'bereich' = 'unten' and e->>'zustand' = 'beobachtet') then
         raise exception 'CK_FALSCH|beobachtet nicht unten: %', left(v_c::text, 300); end if;
-      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, false, 'probe');   -- zweites Beobachten ersetzt
+      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, false, 'probe', 'probe-ck1-a', null);   -- dieselbe Anfrage noch einmal: nichts geändert
+      if (v_x->>'geaendert')::boolean or not (v_x->>'wiederholt')::boolean or (v_x->>'beobachten_id')::bigint <> v_id then raise exception 'CK_FALSCH|Wiederholung'; end if;
+      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, false, 'probe', 'probe-ck1-b', null);   -- neue Anfrage ersetzt
       if (select count(*) from schule.cockpit_beobachten b where b.lernender_id = v_l and b.einheit_id = v_e and b.lernziel = v_lz and b.zurueck_am is null) <> 1
-         or (v_x->>'ersetzt_id') is null then raise exception 'CK_FALSCH|Ersetzen'; end if;
-      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, true, 'probe');    -- zurückholen
+         or (v_x->>'ersetzt_id')::bigint is distinct from v_id then raise exception 'CK_FALSCH|Ersetzen'; end if;
+      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, true, 'probe', 'probe-ck1-c', v_id);    -- Zurückholen des alten Vermerks: der neuere bleibt
+      if (v_x->>'geaendert')::boolean or v_x->>'grund' <> 'neuerer Vermerk' then raise exception 'CK_FALSCH|Zurückholen alter Vermerk'; end if;
+      v_id := (v_x->>'beobachten_id')::bigint;
+      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, true, 'probe', 'probe-ck1-d', v_id);    -- zurückholen
       if not (v_x->>'geaendert')::boolean or exists (select 1 from schule.cockpit_beobachten b where b.lernender_id = v_l and b.zurueck_am is null and b.von = 'probe') then
         raise exception 'CK_FALSCH|Zurückholen'; end if;
-      if ((schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, true, 'probe'))->>'geaendert')::boolean then raise exception 'CK_FALSCH|zweites Zurückholen'; end if;
+      v_x := schule.cockpit_beobachten_setzen(v_l, v_e, v_lz, true, 'probe', 'probe-ck1-d', v_id);    -- Wiederholung des Zurückholens
+      if (v_x->>'geaendert')::boolean or not (v_x->>'wiederholt')::boolean then raise exception 'CK_FALSCH|Zurückholen wiederholt'; end if;
       if """ + FINGER + r""" is distinct from v_fp then raise exception 'CK_FALSCH|Beobachten hat andere Daten verändert'; end if;
       raise exception 'CK_OK';
     exception when others then
@@ -358,12 +409,13 @@ begin
       else v_nicht := v_nicht || ('Beobachten: ' || left(sqlerrm, 80)); end if;
     end;
   end if;
-  raise exception '%', left(format('COCKPIT-S1 PROBELAUF %s – %s; %s Kinder gelesen (Kind:oben/unten)%s; Beobachten/Zurückholen %s – ALLES zurückgerollt (nichts eingespielt)',
+  raise exception '%', left(format('COCKPIT-S1 PROBELAUF %s – %s; Regeln %s/%s (Fehler/Lerntage); %s Kinder gelesen (Kind:oben/unten)%s; Beobachten/Zurückholen %s – ALLES zurückgerollt (nichts eingespielt)',
     case when cardinality(v_nicht) = 0 and v_ok = 1 then 'bestanden' else 'NICHT vollständig (nicht geprüft: ' || array_to_string(v_nicht, ', ') || ')' end,
-    case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, n_k, v_zahlen, case when v_ok = 1 then 'ok' else 'offen' end), 590);
+    case when n_alt = 0 then 'war schon eingespielt' else 'angewandt' end, schule.wd_regel('cockpit_fehler', 0), schule.wd_regel('cockpit_lerntage', 0), n_k, v_zahlen,
+    case when v_ok = 1 then 'ok' else 'offen' end), 590);
 """
     else:
-        s += "  raise notice 'COCKPIT-S1 % – % Kinder gelesen (Kind:oben/unten)%', v_kurz, n_k, v_zahlen;\n"
+        s += "  raise notice 'COCKPIT-S1 % – Regeln neu angelegt: %; % Kinder gelesen (Kind:oben/unten)%', v_kurz, n_regel, n_k, v_zahlen;\n"
     s += 'end $ck1$;\n'
     return s
 
@@ -372,13 +424,105 @@ MD5_LESEN = """-- COCKPIT-S1: Stand live gegenlesen (reine SELECT-Abfrage). Erze
 select 'funktion' art, p.oid::regprocedure::text name, md5(p.prosrc) wert from pg_proc p
  where p.oid in (""" + ', '.join(f"to_regprocedure({sq(f)})" for f, _, _, _ in FUNKTIONEN) + """)
 union all select 'tabelle', c.relname, null from pg_class c where c.oid = to_regclass('schule.cockpit_beobachten')
+union all select 'regel', r.schluessel, r.wert::text from schule.regel r where r.schluessel like 'cockpit\\_%'
 order by 1, 2;
 """
 
 
+def dreher_sql(antw, loes):
+    """Zahlendreher-Prüfung als Ausdruck (gleicher Text wie schule.cockpit_zahlendreher) – für die Auswertung ohne eingespieltes Paket."""
+    t = ZD[2].strip().split('\n', 1)[1].strip().rstrip(';')
+    return '(' + t.replace('p_antwort', antw).replace('p_loesung', loes) + ')'
+
+
+ZAEHLT = "b1.pool in ('uebung', 'test', 'korrektur', 'sicherung') and b1.typ <> 'knobel'"
+
+
+def auswertung():
+    s = STD['cockpit_fehler']
+    lt = STD['cockpit_lerntage']
+    fen = lambda n: (f"(select min(x.d) from (select t.datum d from schule.lerntag t where t.lernender_id = k.id and t.fach = 'Mathematik' "
+                     f"and t.datum <= schule.heute_tag(k.id) order by t.datum desc limit {n}) x)")
+    stufen = ', '.join(f"'{i}', jsonb_build_array(count(*) filter (where b.in10 and b.falsch and b.stufe = {i}), count(*) filter (where b.in10 and b.stufe = {i}))" for i in (1, 2, 3))
+    return f"""-- COCKPIT: Auswertung der Eingangsregel an den echten Daten – REINE SELECT-Abfrage, ändert nichts, braucht das Cockpit-Paket NICHT (nur live vorhandene
+-- Funktionen heute_tag, lern_datum, fehler_endgueltig_am). Erzeugt von tools/tests/cockpit_s1_einspielen.py. Je aktivem Kind vier JSON-Zeilen (nur lernender_id):
+--   oben       Etappen „Zu besprechen“ nach der Hauptregel ({s} gewichtete Fehler in {lt} Lerntagen ODER dieselbe Aufgabe an zwei Tagen falsch; Flugtest/Nachtragstest
+--              doppelt; selbst berichtigte, Zahlendreher, Knobel, Expedition nicht): Flug, Etappe (Titel wie in der App, dazu „kann“), Grund, Fehler gewichtet/
+--              ungewichtet, Antworten, je Stufe [falsch, bearbeitet]
+--   knapp      Etappen knapp darunter (genau {s - 1} gewichteter Fehler, sonst nicht oben)
+--   varianten  Zahl der Etappen oben: haupt; schwelle_3; fenster_20; selbst_mit (selbst berichtigte zählen als Fehler); fenster_20_selbst_mit
+--   wegfall    Fehler im Fenster, die nicht zählen: zahlendreher, knobel, selbst_berichtigt, expedition
+-- Ohne „Beobachten“ (gibt es erst mit dem Paket). Keine Aufgabentexte, keine Antworten der Kinder.
+with k as (select l.id from schule.lernender l where l.aktiv),
+f as (select k.id l, {fen(lt)} von10, {fen(20)} von20 from k),
+b0 as (
+  select f.l, v.id, v.am, v.aufgabe_id, a.einheit_id, a.variante_gruppe lz, least(greatest(coalesce(a.stufe, 2), 1), 3) stufe, a.pool, coalesce(a.typ, '') typ, a.loesung,
+         v.richtig, v.antwort, (select t.art from schule.testsitzung t where t.id = v.testsitzung_id) test_art, schule.fehler_endgueltig_am(v) end_am,
+         n.richtig n_richtig, n.antwort n_antwort, n.id n_id, schule.lern_datum(f.l, v.am) tag, f.von10
+    from f join schule.versuch v on v.lernender_id = f.l join schule.aufgabe a on a.id = v.aufgabe_id
+    left join lateral (select n.id, n.richtig, n.antwort from schule.versuch n
+                        where v.testsitzung_id is null and coalesce(v.anlauf, 1) = 1 and n.lernender_id = v.lernender_id and n.aufgabe_id = v.aufgabe_id
+                          and n.testsitzung_id is null and n.anlauf = 2 and (n.am, n.id) > (v.am, v.id) and n.am <= v.am + interval '30 minutes'
+                        order by n.am, n.id limit 1) n on true
+   where f.von20 is not null and v.am >= f.von20::timestamp - interval '2 days' and schule.lern_datum(f.l, v.am) >= f.von20 and coalesce(v.anlauf, 1) <> 2),
+b1 as (select b0.*, case when b0.n_id is not null then not coalesce(b0.n_richtig, false) else b0.end_am is not null and b0.end_am <= now() end roh,
+              case when b0.n_id is not null and not coalesce(b0.n_richtig, false) then b0.n_antwort else b0.antwort end antw from b0),
+b2 as (select b1.*, {ZAEHLT} zaehlt, b1.roh and {dreher_sql('b1.antw', 'b1.loesung')} dreher,
+              not b1.richtig and b1.n_id is not null and coalesce(b1.n_richtig, false) selbst, b1.tag >= b1.von10 in10,
+              case when b1.test_art = 'blocktest' then 2 else 1 end gewicht from b1),
+b as (select b2.*, b2.roh and not b2.dreher falsch from b2),
+ga as (select b.l, b.einheit_id, b.lz, b.aufgabe_id,
+              count(distinct b.tag) filter (where b.in10 and b.falsch) t10, count(distinct b.tag) filter (where b.falsch) t20,
+              count(distinct b.tag) filter (where b.in10 and (b.falsch or b.selbst)) ts10, count(distinct b.tag) filter (where b.falsch or b.selbst) ts20
+         from b where b.zaehlt group by 1, 2, 3, 4),
+e as (select b.l, b.einheit_id, b.lz,
+             coalesce(sum(b.gewicht) filter (where b.in10 and b.falsch), 0) g10, count(*) filter (where b.in10 and b.falsch) n10, count(*) filter (where b.in10) a10,
+             coalesce(sum(b.gewicht) filter (where b.falsch), 0) g20, coalesce(sum(b.gewicht) filter (where b.in10 and (b.falsch or b.selbst)), 0) gs10,
+             coalesce(sum(b.gewicht) filter (where b.falsch or b.selbst), 0) gs20,
+             jsonb_build_object({stufen}) stufen
+        from b where b.zaehlt group by 1, 2, 3),
+eg as (select e.*, coalesce(g.t10 >= 2, false) gl10, coalesce(g.t20 >= 2, false) gl20, coalesce(g.ts10 >= 2, false) gls10, coalesce(g.ts20 >= 2, false) gls20
+         from e left join (select ga.l, ga.einheit_id, ga.lz, max(ga.t10) t10, max(ga.t20) t20, max(ga.ts10) ts10, max(ga.ts20) ts20 from ga group by 1, 2, 3) g
+           on g.l = e.l and g.einheit_id = e.einheit_id and g.lz = e.lz),
+ev as (select eg.*, eg.g10 >= {s} or eg.gl10 haupt, eg.g10 >= 3 or eg.gl10 s3, eg.g20 >= {s} or eg.gl20 f20, eg.gs10 >= {s} or eg.gls10 sm, eg.gs20 >= {s} or eg.gls20 f20sm,
+              (select coalesce(t.unterthema, t.schluessel) from schule.einheit x join schule.thema t on t.id = x.thema_id where x.id = eg.einheit_id) flug,
+              (select q->>'titel' from schule.einheit x, jsonb_array_elements(coalesce(x.inhalt->'etappen', '[]'::jsonb)) q where x.id = eg.einheit_id and q->>'lernziel' = eg.lz limit 1) etappe,
+              (select y.kann from schule.einheit x join schule.etappe_text y on y.thema_id = x.thema_id and y.lernziel = eg.lz where x.id = eg.einheit_id) kann
+         from eg),
+aus as (
+  select k.id l, 1 nr, jsonb_build_object('lernender_id', k.id, 'teil', 'oben', 'regel', jsonb_build_object('fehler', {s}, 'lerntage', {lt}),
+           'anzahl', (select count(*) from ev where ev.l = k.id and ev.haupt),
+           'etappen', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('einheit_id', ev.einheit_id, 'lernziel', ev.lz, 'flug', ev.flug, 'etappe', ev.etappe,
+                         'kann', ev.kann, 'grund', to_jsonb(array_remove(array[case when ev.g10 >= {s} then 'fehler' end, case when ev.gl10 then 'gleiche_aufgabe' end], null)),
+                         'fehler_gewichtet', ev.g10, 'fehler', ev.n10, 'antworten', ev.a10, 'stufen', ev.stufen)) order by ev.g10 desc, ev.flug, ev.lz), '[]'::jsonb)
+                         from ev where ev.l = k.id and ev.haupt)) j from k
+  union all
+  select k.id, 2, jsonb_build_object('lernender_id', k.id, 'teil', 'knapp', 'fehler_gewichtet', {s - 1},
+           'anzahl', (select count(*) from ev where ev.l = k.id and not ev.haupt and ev.g10 = {s - 1}),
+           'etappen', (select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object('einheit_id', ev.einheit_id, 'lernziel', ev.lz, 'flug', ev.flug, 'etappe', ev.etappe,
+                         'antworten', ev.a10)) order by ev.flug, ev.lz), '[]'::jsonb) from ev where ev.l = k.id and not ev.haupt and ev.g10 = {s - 1})) from k
+  union all
+  select k.id, 3, jsonb_build_object('lernender_id', k.id, 'teil', 'varianten',
+           'haupt', (select count(*) from ev where ev.l = k.id and ev.haupt), 'schwelle_3', (select count(*) from ev where ev.l = k.id and ev.s3),
+           'fenster_20', (select count(*) from ev where ev.l = k.id and ev.f20), 'selbst_mit', (select count(*) from ev where ev.l = k.id and ev.sm),
+           'fenster_20_selbst_mit', (select count(*) from ev where ev.l = k.id and ev.f20sm)) from k
+  union all
+  select k.id, 4, jsonb_build_object('lernender_id', k.id, 'teil', 'wegfall', 'fenster_von', (select f.von10 from f where f.l = k.id),
+           'zahlendreher', (select count(*) from b where b.l = k.id and b.in10 and b.zaehlt and b.dreher),
+           'knobel', (select count(*) from b where b.l = k.id and b.in10 and b.roh and (b.pool = 'bonus' or b.typ = 'knobel')),
+           'selbst_berichtigt', (select count(*) from b where b.l = k.id and b.in10 and b.zaehlt and b.selbst),
+           'expedition', (select count(*) from b where b.l = k.id and b.in10 and b.roh and b.pool = 'expedition')) from k)
+select aus.j::text auswertung from aus order by aus.l, aus.nr;
+"""
+
+
+AUSWERTUNG = auswertung()
+
+
 def dateien():
     e = paket(False)
-    return {MIGRATION: e, AUS / 'cockpit_s1_einspielen.sql': e, AUS / 'cockpit_s1_probe.sql': paket(True), AUS / 'cockpit_s1_md5_lesen.sql': MD5_LESEN}
+    return {MIGRATION: e, AUS / 'cockpit_s1_einspielen.sql': e, AUS / 'cockpit_s1_probe.sql': paket(True), AUS / 'cockpit_s1_md5_lesen.sql': MD5_LESEN,
+            AUS / 'cockpit_auswertung_lesen.sql': AUSWERTUNG}
 
 
 def main():

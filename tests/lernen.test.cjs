@@ -10217,7 +10217,7 @@ test('1361 (2): langsames Merkheft hält den Weiter-Schritt zum Test nicht auf, 
     assert.equal(await k.getAttribute('href'), '#/lerneinheit/1-1-test', 'sichtbarer Knopf frei, bevor das Merkheft antwortet'); }
 });
 test('1361 (3)+(4): kein Grundtempo – bei keine_lerntage_bis_ziel=false historisch erklärt (Stempel, Vorlesetext, Lehrer); „gemessen seit Start“ nur aus tempo_seit_start (0,0 als Zahl), sonst keine Zeile', async (t) => {
-  const z = ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02' }, noetig_je_lerntag: 1.8, verbleibende_lerntage: 4.3, keine_lerntage_bis_ziel: false });
+  const z = ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02', nicht_bestimmbar_weil: 'keine_lerntage_bis_ziel' }, noetig_je_lerntag: 1.8, verbleibende_lerntage: 4.3, keine_lerntage_bis_ziel: false });
   { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click();
     assert.equal((await zd.locator('.zd-text p').allTextContents()).join('\n'), 'Keine Prognose\nBeim Festlegen des Ziels waren bis zum Zieldatum keine Lerntage eingeplant – das Ziel wird neu festgelegt');
     assert.equal(await zd.getAttribute('aria-label'), 'Ziel 31. Januar. Keine Prognose. Beim Festlegen des Ziels waren bis zum Zieldatum keine Lerntage eingeplant – das Ziel wird neu festgelegt.');
@@ -10228,4 +10228,37 @@ test('1361 (3)+(4): kein Grundtempo – bei keine_lerntage_bis_ziel=false histor
   const tx0 = await lehrer(ZD_GT('im_plan', { tempo: { etappen_je_lerntag: 0.1 }, prognosen: { grundtempo: { tempo_seit_start: { etappen_je_lerntag: 0.04, landungen: 1 } } } }));
   assert.match(tx0, /gemessen seit Start: 0,0 je Lerntag \(1 gelandet\)/); assert.doesNotMatch(tx0, /seit Start: 0,1/);
   const txL = await lehrer(ZD_GT('im_plan', { tempo: { etappen_je_lerntag: 0.1 } })); assert.doesNotMatch(txL, /gemessen seit Start/, 'ohne tempo_seit_start keine Zeile (kein Fensterwert)');
+});
+
+test('ZD-S3 (b55c8b4e): kein Grundtempo je nicht_bestimmbar_weil (Lerntage / nichts offen / unbekannt), Zieldatum vorbei ohne Datum, seit Start als Zahl oder null, jenseits des Horizonts – genaue Texte Kind (Stempel, Vorlesen, Mein Weg) und Lehrer', async (t) => {
+  const ohne = (weil, mehr = {}) => ZD_GT('keine_prognose', { prognose_datum: null, tage_abstand: null, grund: 'kein_grundtempo', noetig_je_lerntag: 1.8, keine_lerntage_bis_ziel: false,
+    grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-12-02', gespeichert: true, ...(weil === undefined ? {} : { nicht_bestimmbar_weil: weil }) }, ...mehr });
+  const faelle = [
+    ['weil-lerntage', ohne('keine_lerntage_bis_ziel'), 'Keine Prognose\nBeim Festlegen des Ziels waren bis zum Zieldatum keine Lerntage eingeplant – das Ziel wird neu festgelegt',
+      'Ziel 31. Januar. Keine Prognose. Beim Festlegen des Ziels waren bis zum Zieldatum keine Lerntage eingeplant – das Ziel wird neu festgelegt.', /keine Prognose – beim Festlegen des Ziels waren bis zum Zieldatum keine Lerntage eingeplant – Ziel neu festlegen \(Zieldatum ändern oder Zählung neu beginnen\)/],
+    ['weil-nichts-offen', ohne('nichts_offen'), 'Keine Prognose\nBeim Festlegen des Ziels war nichts mehr offen – das Ziel wird neu festgelegt',
+      'Ziel 31. Januar. Keine Prognose. Beim Festlegen des Ziels war nichts mehr offen – das Ziel wird neu festgelegt.', /keine Prognose – beim Festlegen des Ziels war nichts mehr offen – Ziel neu festlegen/],
+    ['weil-unbekannt', ohne('etwas_neues'), 'Keine Prognose\nFür dieses Ziel gibt es gerade keine Prognose', 'Ziel 31. Januar. Keine Prognose. Für dieses Ziel gibt es gerade keine Prognose.', /keine Prognose – Grundtempo nicht bestimmt – Ziel neu festlegen/],
+    ['weil-fehlt', ohne(undefined), 'Keine Prognose\nFür dieses Ziel gibt es gerade keine Prognose', 'Ziel 31. Januar. Keine Prognose. Für dieses Ziel gibt es gerade keine Prognose.', /keine Prognose – Grundtempo nicht bestimmt/],
+    ['weil-fehlt-heute-keine-lerntage', ohne(undefined, { keine_lerntage_bis_ziel: true }), 'Keine Prognose\nBis zum Zieldatum sind keine Lerntage eingeplant', 'Ziel 31. Januar. Keine Prognose. Bis zum Zieldatum sind keine Lerntage eingeplant.', /keine Prognose – bis zum Zieldatum sind keine Lerntage eingeplant/],
+    ['vorbei-ohne-datum', ZD_GT('hinterher', { zieldatum: '2026-11-30', prognose_datum: null, tage_abstand: null, grund: 'zieldatum_vorbei', noetig_je_lerntag: null, keine_lerntage_bis_ziel: true,
+      grundtempo: { etappen_je_lerntag: null, offen_am_start: 46, lerntage: 0, tag: '2026-11-01', nicht_bestimmbar_weil: 'keine_lerntage_bis_ziel' } }), 'Zieldatum vorbei\nZiel 30.11.', 'Ziel 30. November. Das Zieldatum ist vorbei. Noch 46 Etappen.', /VERSPÄTET Zieldatum vorbei – nötig je Lerntag/],
+    ['vorbei-ohne-datum-horizont', ZD_GT('hinterher', { zieldatum: '2026-11-30', prognose_datum: null, tage_abstand: null, grund: 'zieldatum_vorbei', noetig_je_lerntag: null, keine_lerntage_bis_ziel: true,
+      prognosen: { grundtempo: { jenseits_horizont: true, tempo_seit_start: null } } }), 'Zieldatum vorbei\nZiel 30.11. · Grundtempo 2,3 Etappen je Lerntag', 'Ziel 30. November. Das Zieldatum ist vorbei. Noch 46 Etappen. Grundtempo 2,3 Etappen je Lerntag.', /Voraussichtliches Datum liegt zu weit in der Zukunft/]];
+  for (const [name, z, text, vor, lehrerRe] of faelle) {
+    { const { page } = await setup(t, { gestaltung: 'tag', anpassen: zdServer(z) }); await page.setViewportSize({ width: 400, height: 860 }); await page.goto(origin + '/#/reise/1'); const zd = page.locator('.lr-zd'); await zd.waitFor(); await zd.click(); await page.waitForTimeout(100);
+      assert.equal((await zd.locator('.zd-text p').allTextContents()).join('\n'), text, `${name} Stempel`); assert.equal(await zd.getAttribute('aria-label'), vor, `${name} Vorlesen`);
+      assert.doesNotMatch(vor + text, /voraussichtlich fertig am|du: |zurzeit|null|undefined|NaN/i, name);
+      if (name.startsWith('vorbei')) { assert.equal(await zd.locator('.zd-kopf').innerText(), 'ZIEL'); assert.equal(await zd.locator('.zd-datum').innerText(), '30. NOV'); }
+      await page.screenshot({ path: `${FTA_FOTOS}/zd-s3b-${name}-400.png` });
+      await page.goto(origin + '/#/weg/1-stand'); const w = page.locator('.lr-zd-weg'); await w.waitFor(); const wt = (await w.innerText()).replace(/\s+/g, ' ');
+      assert.doesNotMatch(wt, /zurzeit kein Tempo|schaffst du|null|undefined|NaN/, `${name} Mein Weg`); if (name.startsWith('vorbei')) assert.match(wt, /Ankunft voraussichtlich Zieldatum vorbei/); await page.close(); }
+    { const { page } = await setup(t, { anpassen: zdServer(z) }); await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lr-zd-lehrer'); await k.waitFor(); await page.waitForTimeout(300);
+      const tx = (await k.innerText()).replace(/\s+/g, ' '); assert.match(tx, lehrerRe, `${name} Lehrer: ${tx}`); assert.doesNotMatch(tx, /null|undefined|NaN/); await page.close(); }
+  }
+  const lehrer = async (zz) => { const { page } = await setup(t, { anpassen: zdServer(zz) }); await page.goto(origin + '/#/kind/1-ueberblick'); const k = page.locator('.lr-zd-lehrer'); await k.waitFor(); await page.waitForTimeout(300);
+    const tx = (await k.innerText()).replace(/\s+/g, ' '); await page.close(); return tx; };
+  assert.match(await lehrer(ZD_GT('im_plan', { seit_start: { lerntage: 4, landungen: 6 }, prognosen: { grundtempo: { tempo_seit_start: 1.5 } } })), /gemessen seit Start: 1,5 je Lerntag \(6 gelandet an 4 Lerntagen\)/);
+  assert.match(await lehrer(ZD_GT('im_plan', { seit_start: { lerntage: 3, landungen: 0 }, tempo: { etappen_je_lerntag: 0.1 }, prognosen: { grundtempo: { tempo_seit_start: 0 } } })), /gemessen seit Start: 0,0 je Lerntag \(0 gelandet an 3 Lerntagen\)/);
+  assert.doesNotMatch(await lehrer(ZD_GT('im_plan', { tempo: { etappen_je_lerntag: 0.1 }, prognosen: { grundtempo: { tempo_seit_start: null } } })), /gemessen seit Start/, 'null: keine Zeile');
 });

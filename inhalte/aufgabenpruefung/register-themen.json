@@ -1,12 +1,12 @@
 {
  "hinweis": "Erzeugt von tools/aufgaben_register.py --schreiben. Hash-Summe = md5 der sortierten Einzel-Hashes, mit Komma verbunden (Normalform siehe Kopf von tools/aufgaben_register.py und tools/aufgaben_register_abgleich.sql).",
- "gesamt": 30001,
+ "gesamt": 30057,
  "je_quelle": {
   "berichtigung": 197,
   "expedition": 90,
   "fachwoerter": 13,
-  "paket": 20,
-  "rollend": 2488,
+  "paket": 13,
+  "rollend": 2551,
   "thema": 26548,
   "vtest": 645
  },
@@ -62,10 +62,10 @@
    }
   },
   "abbildungen.kongruenz": {
-   "anzahl": 548,
+   "anzahl": 562,
    "je_quelle": {
     "berichtigung": 1,
-    "rollend": 82,
+    "rollend": 96,
     "thema": 465
    },
    "je_pool": {
@@ -73,16 +73,16 @@
     "korrektur": 42,
     "sicherung": 93,
     "test": 14,
-    "uebung": 375
+    "uebung": 389
    },
    "je_freigabe": {
-    "ja": 547,
+    "ja": 561,
     "nein_ersetzt": 1
    },
-   "hash_summe": "bacb787e0d89bf2aa94b270db79dbb86",
+   "hash_summe": "694e50555f179597d868d0f1069d3ed5",
    "hash_summe_je_quelle": {
     "berichtigung": "a4d9d0607fb97629d8a19258cba8dec9",
-    "rollend": "bdee4374a07f1dfd667230b0ae9bc3e4",
+    "rollend": "afeaedbf7317fe1e60dfaa11beb19ae1",
     "thema": "face34ee9d32184cdd77c08c68f7ff47"
    }
   },
@@ -1113,37 +1113,35 @@
    }
   },
   "geometrie.konstruktion": {
-   "anzahl": 336,
+   "anzahl": 357,
    "je_quelle": {
     "berichtigung": 1,
-    "paket": 7,
-    "rollend": 54,
+    "rollend": 82,
     "thema": 274
    },
    "je_pool": {
     "bonus": 14,
-    "korrektur": 26,
-    "sicherung": 56,
+    "korrektur": 24,
+    "sicherung": 54,
     "test": 8,
-    "uebung": 232
+    "uebung": 257
    },
    "je_freigabe": {
-    "ja": 335,
+    "ja": 356,
     "nein_ersetzt": 1
    },
-   "hash_summe": "d3500394fd68735776dc0ecbbdc9f79e",
+   "hash_summe": "9c14e5ef777c7bd956cac629fcdd2a96",
    "hash_summe_je_quelle": {
     "berichtigung": "fae935f07e21dfb29b32d8c8924654f7",
-    "paket": "8aab8f460732937584660d9b5ab2704b",
-    "rollend": "e05656b406f21b33cebfff69421c6cbd",
+    "rollend": "7782434219e40cef116b120846bff9dc",
     "thema": "79437841aef9765475ba7f14a49f8680"
    }
   },
   "geometrie.kreis": {
-   "anzahl": 256,
+   "anzahl": 277,
    "je_quelle": {
     "berichtigung": 1,
-    "rollend": 18,
+    "rollend": 39,
     "thema": 216,
     "vtest": 21
    },
@@ -1152,17 +1150,17 @@
     "korrektur": 27,
     "sicherung": 45,
     "test": 9,
-    "uebung": 163
+    "uebung": 184
    },
    "je_freigabe": {
-    "ja": 234,
+    "ja": 255,
     "nein_ersetzt": 1,
     "verstehensmodus": 21
    },
-   "hash_summe": "5ba36e4443f5839b8f6071e9fb8605e9",
+   "hash_summe": "018d1bcfa0a3556fe2f3242466e37999",
    "hash_summe_je_quelle": {
     "berichtigung": "c1c3bccc6559ebd7accbe549fddda8e3",
-    "rollend": "dab3c78b0f879996adf9b382eaedfc54",
+    "rollend": "2335eedb8df3177bfd71a3d03c87c339",
     "thema": "8e418533882f400bf7bb0068dbed5c6a",
     "vtest": "09cac1d40d339b338e649a166273f118"
    }

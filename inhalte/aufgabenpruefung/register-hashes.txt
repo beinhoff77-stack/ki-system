@@ -638,6 +638,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 0904ecf58bad	abbildungen.kongruenz	t	054b55d8844a	punktspiegelung	uebung
 09729c4794b6	abbildungen.kongruenz	t	a93eafada7bf	punktspiegelung	uebung
 097b49545bc5	abbildungen.kongruenz	t	3f1f31204e61	punktspiegelung	sicherung
+098a10674800	abbildungen.kongruenz	r	05d3913871c6	mittelsenkrechte	uebung
 09fab0ff1ae1	abbildungen.kongruenz	t	5896cb5712d6	punktspiegelung	uebung
 0a24daafce07	abbildungen.kongruenz	t	d79119501ecc	vektor_drehen	korrektur
 0a596a82ab79	abbildungen.kongruenz	t	17e18591cb68	verschiebung	uebung
@@ -656,6 +657,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 11ae39891000	abbildungen.kongruenz	t	2f20ea3650c2	eigenschaften	bonus
 11fe3ee79e1a	abbildungen.kongruenz	t	77b9f1636113	vektor_koordinaten	uebung
 122d1dc87f86	abbildungen.kongruenz	t	1ee8c5839616	punktspiegelung	uebung
+1279a455e0c2	abbildungen.kongruenz	r	6b5cc4f8cd94	mittelsenkrechte	uebung
 12df8ce92639	abbildungen.kongruenz	t	ca08d6b133e2	verschiebung	uebung
 12ecc61dadab	abbildungen.kongruenz	t	11141fed8496	achsenspiegelung	uebung
 13002edfdf5b	abbildungen.kongruenz	t	dcb85ae99aa9	drehung	korrektur
@@ -672,6 +674,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 160143a9fa27	abbildungen.kongruenz	t	034b0353c6df	mittelsenkrechte	uebung
 1630c67e577c	abbildungen.kongruenz	t	a38ee021e906	punktspiegelung	uebung
 17b2d201fee0	abbildungen.kongruenz	t	e2a092390f90	mittelsenkrechte	uebung
+185fa8f14bd2	abbildungen.kongruenz	r	f6585491d8af	mittelsenkrechte	uebung
 18991fba849d	abbildungen.kongruenz	t	0324397e033d	punktspiegelung	sicherung
 18a980687b16	abbildungen.kongruenz	t	a57c6a295ee3	vektor_drehen	sicherung
 192ad049f263	abbildungen.kongruenz	t	a93ef390cf8a	verschiebung	uebung
@@ -718,6 +721,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 2f38a1323856	abbildungen.kongruenz	t	40b3f9f3825d	mittelsenkrechte	korrektur
 2f6cc4a6b8ce	abbildungen.kongruenz	t	a5a345afb9af	vektor_koordinaten	uebung
 2f974e9b5b0f	abbildungen.kongruenz	t	5a00ec944417	punktspiegelung	sicherung
+2fbe735c2148	abbildungen.kongruenz	r	f7af90c85ecc	mittelsenkrechte	uebung
 2fd7115a337e	abbildungen.kongruenz	t	19d030c5d646	vektor_drehen	sicherung
 304bbba1a9f5	abbildungen.kongruenz	t	64ff6f4f32e7	achsenspiegelung	uebung
 309b94862926	abbildungen.kongruenz	t	2bd376bf43a7	achsenspiegelung	uebung
@@ -791,6 +795,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 575c0ec491c2	abbildungen.kongruenz	t	7e147bb2c884	punktspiegelung	uebung
 58dd1ec6d47d	abbildungen.kongruenz	t	45b77de4d406	achsenspiegelung	uebung
 58ec534e6415	abbildungen.kongruenz	r	67749f15fabf	vierecke_ordnen	uebung
+592305929962	abbildungen.kongruenz	r	f12b4b2e7507	mittelsenkrechte	uebung
 597c08bf699e	abbildungen.kongruenz	t	e359180b0a23	gegenvektor	bonus
 59f49119e843	abbildungen.kongruenz	t	afdfcb2f23de	gegenvektor	uebung
 5a35d45fe0ea	abbildungen.kongruenz	t	39c704e04909	punktspiegelung	uebung
@@ -861,6 +866,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 75769ebaf1c2	abbildungen.kongruenz	r	dab27acea94a	achsenspiegelung	uebung
 75c166a18fb7	abbildungen.kongruenz	t	d60da7478d04	punktspiegelung	uebung
 7622451f9ca3	abbildungen.kongruenz	t	91c9b81bc42b	vektor_koordinaten	sicherung
+762c1706479a	abbildungen.kongruenz	r	436692c17576	winkelhalbierende	uebung
 7647f44d823b	abbildungen.kongruenz	t	75b3250698dc	mittelpunkt	uebung
 7653339f0972	abbildungen.kongruenz	t	71cc744b6b40	verketten	test
 76fc61028670	abbildungen.kongruenz	t	00a276a40aa0	vektor_koordinaten	uebung
@@ -886,6 +892,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 80107f1418e4	abbildungen.kongruenz	t	a9a6142d22c2	mittelpunkt	uebung
 80a3562a5252	abbildungen.kongruenz	t	458936e1e038	vierecke_ordnen	korrektur
 80f168d4f31b	abbildungen.kongruenz	t	278d58be6875	gegenvektor	uebung
+815d82226607	abbildungen.kongruenz	r	e19b5359fadd	winkelhalbierende	uebung
 817d3379fb9b	abbildungen.kongruenz	t	a0f0afa7b94d	winkelhalbierende	uebung
 81eb2b8517cb	abbildungen.kongruenz	r	67b47fadda80	drehung	uebung
 828ee0d2b434	abbildungen.kongruenz	t	4fb8b4b6154f	vektor_koordinaten	sicherung
@@ -927,6 +934,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 95b2c69f33bd	abbildungen.kongruenz	t	541b06a9c71a	verschiebung	uebung
 95ed1e59380c	abbildungen.kongruenz	r	b1f00ecd5ae3	mittelsenkrechte	uebung
 9743c69cc26c	abbildungen.kongruenz	t	2bf9cb9c5bde	vierecke_ordnen	uebung
+9760e105522b	abbildungen.kongruenz	r	b86735f48ea0	winkelhalbierende	uebung
 977b5139e52e	abbildungen.kongruenz	r	96cf58355a9a	eigenschaften	uebung
 97db28af92c7	abbildungen.kongruenz	t	bcd9a6f9420e	drehung	uebung
 98dc8f8349a8	abbildungen.kongruenz	r	7f714c4c7de5	vektor_drehen	uebung
@@ -948,6 +956,7 @@ fe54353d075a	abbildungen.determinanten2	r	88c9cc9a38fd	det_berechnen	uebung
 9e457e6afb8d	abbildungen.kongruenz	t	847a620f9222	mittelsenkrechte	uebung
 9fddd092ccb5	abbildungen.kongruenz	r	8f26505bc339	punktspiegelung	uebung
 a08017117aa9	abbildungen.kongruenz	t	e4daff586e5c	verketten	uebung
+a0a385c07f8d	abbildungen.kongruenz	r	fc1d4e9a9aa9	winkelhalbierende	uebung
 a113f9a14aed	abbildungen.kongruenz	r	c49bdb2f8ab5	drehung	uebung
 a114f23db353	abbildungen.kongruenz	t	73ebde11823f	punktspiegelung	korrektur
 a1bf8d3caa7b	abbildungen.kongruenz	t	5b7a8a0095d5	vierecke_ordnen	uebung
@@ -1033,6 +1042,7 @@ c4e604ab910d	abbildungen.kongruenz	r	7495ac8b2498	punktspiegelung	uebung
 c582f2c3ef02	abbildungen.kongruenz	r	c16cd78bb518	symmetrie	uebung
 c5d364ad29a3	abbildungen.kongruenz	t	e8d1d70e83d5	achsenspiegelung	uebung
 c5de821328ce	abbildungen.kongruenz	r	648ecffd7701	achsenspiegelung	uebung
+c6ca2e55b771	abbildungen.kongruenz	r	36f5b5411776	mittelsenkrechte	uebung
 c74b9f3fa842	abbildungen.kongruenz	t	bb0e6e330bbd	gegenvektor	sicherung
 c8798102f721	abbildungen.kongruenz	t	f8e487d2df89	mittelpunkt	uebung
 c9011f471659	abbildungen.kongruenz	t	4514e15c98e5	winkelhalbierende	sicherung
@@ -1053,6 +1063,7 @@ cf8674f5932b	abbildungen.kongruenz	t	3f125121c1a2	vierecke_ordnen	uebung
 d0357cd26ba7	abbildungen.kongruenz	t	f40f9ad2ae94	vierecke_ordnen	sicherung
 d085df4eab53	abbildungen.kongruenz	t	dd732fb8bbee	drehung	uebung
 d102d04e97b5	abbildungen.kongruenz	t	790e1db79eb0	achsenspiegelung	uebung
+d12ff0b47bfe	abbildungen.kongruenz	r	340da425d636	winkelhalbierende	uebung
 d15fa09f1267	abbildungen.kongruenz	t	85b4b9c8423a	verketten	sicherung
 d3f1a42160fd	abbildungen.kongruenz	t	33d865f8d4e8	achsenspiegelung	uebung
 d488de2ed238	abbildungen.kongruenz	r	09adf0c501f0	drehung	uebung
@@ -1060,6 +1071,7 @@ d4da7e1c677a	abbildungen.kongruenz	t	87da773dfad4	verketten	uebung
 d604227986c2	abbildungen.kongruenz	r	e34b0a62ccc9	mittelsenkrechte	uebung
 d6346d0ff289	abbildungen.kongruenz	t	36cf04f30dd8	gegenvektor	uebung
 d65f2ec4c066	abbildungen.kongruenz	t	83c7e33de42b	verschiebung	uebung
+d705d85dee9d	abbildungen.kongruenz	r	4ad9352dd7a9	winkelhalbierende	uebung
 d721aeee16ae	abbildungen.kongruenz	t	127fb1e0cd08	achsenspiegelung	uebung
 d77acd57b069	abbildungen.kongruenz	t	a31b76653e51	eigenschaften	bonus
 d7b6a6da19df	abbildungen.kongruenz	t	348e8ef12cf7	symmetrie	uebung
@@ -1073,9 +1085,11 @@ da14c5b3d1db	abbildungen.kongruenz	t	35e7fdcff557	vektor_koordinaten	uebung
 dafb94381cbf	abbildungen.kongruenz	t	eba52e8e591b	symmetrie	uebung
 dcadef5e0b9e	abbildungen.kongruenz	t	f1b0571b5a30	symmetrie	sicherung
 dd2bee7afe1e	abbildungen.kongruenz	t	ffe22e1cc161	punktspiegelung	uebung
+dd2ef6a1e6ac	abbildungen.kongruenz	r	ae37199b9566	winkelhalbierende	uebung
 dd99c6ae8fde	abbildungen.kongruenz	r	93269f798a15	winkelhalbierende	uebung
 ddb676cf082f	abbildungen.kongruenz	t	a6ef8ed67456	mittelpunkt	uebung
 ddfc4c9088d3	abbildungen.kongruenz	t	6152c8a09a57	achsenspiegelung	sicherung
+dec6b780626d	abbildungen.kongruenz	r	0325c927da2a	mittelsenkrechte	uebung
 e00bcba81db2	abbildungen.kongruenz	t	7f565621194e	verschiebung	test
 e030000e1da3	abbildungen.kongruenz	t	da602c690279	vektor_drehen	uebung
 e12cd6449ef4	abbildungen.kongruenz	t	5ff6847f115a	symmetrie	uebung
@@ -10447,7 +10461,6 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 02e1739f102d	geometrie.konstruktion	r	84ba540dc4b6	vierecke	uebung
 066229afd0b4	geometrie.konstruktion	t	a64474d584bc	kongruenzsatz	sicherung
 06acbd38f5fe	geometrie.konstruktion	t	001ff6e21aa8	vierecke	uebung
-087bd94e61aa	geometrie.konstruktion	p	91cf96bfa623	seite_winkel	sicherung
 08ca58ff0dc0	geometrie.konstruktion	t	55e718a651e5	konstruierbar	bonus
 08ec4d19d4d9	geometrie.konstruktion	t	015156e49f74	planfigur	uebung
 09b7f5203830	geometrie.konstruktion	r	26351afed6de	kongruenzsatz	uebung
@@ -10456,6 +10469,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 0ac10f1aac52	geometrie.konstruktion	r	1f7ee1aa7bd2	vierecke	uebung
 0b25f793ad38	geometrie.konstruktion	t	3d8f5014b4ac	vierecke	uebung
 0b4625368eab	geometrie.konstruktion	r	97df428cb1c2	konstruierbar	uebung
+0b609332323b	geometrie.konstruktion	r	0343defdfde6	gleichschenklig	uebung
 0bf2dde987d7	geometrie.konstruktion	t	f7533eae6a08	konstruierbar	uebung
 0d4dfc9985a5	geometrie.konstruktion	r	51cfad1a879b	vierecke	uebung
 0d6d7783d3b4	geometrie.konstruktion	r	4a0dd7f81e41	konstruierbar	uebung
@@ -10473,19 +10487,22 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 1586eb60a717	geometrie.konstruktion	r	b889376787b2	satz_kehrsatz	uebung
 167c7cabca44	geometrie.konstruktion	t	92a419cbc127	satz_kehrsatz	uebung
 1686f2c5fbd1	geometrie.konstruktion	t	e7d61646136f	vierecke	sicherung
-16df64a20ae7	geometrie.konstruktion	p	71a4d0b83973	seite_winkel	uebung
 17125abf430d	geometrie.konstruktion	r	5e2428029e67	planfigur	uebung
 1788b8dd422c	geometrie.konstruktion	t	dafdf103a95d	vierecke	uebung
 17d3005afe1c	geometrie.konstruktion	t	b6c758a3571c	gleichschenklig	uebung
 198c32946fcd	geometrie.konstruktion	t	b01a7409cd6b	vierecke	uebung
 19b45e5c4806	geometrie.konstruktion	t	b95fa7777f9e	satz_kehrsatz	bonus
 1a2132e83f2b	geometrie.konstruktion	t	faa0544d8909	vierecke	uebung
+1ace756008dd	geometrie.konstruktion	r	587c55b17af8	planfigur	uebung
 1b3931982f77	geometrie.konstruktion	t	70aa6730d5be	gleichschenklig	uebung
+1b7f06e15a56	geometrie.konstruktion	r	ab97fd40e141	kongruenzsatz	uebung
+1b881db1a85d	geometrie.konstruktion	r	48c6ec0509d1	konstruierbar	uebung
 1cb5bd9574ad	geometrie.konstruktion	t	b473c85f235c	vierecke	uebung
 1f4a174d7c8a	geometrie.konstruktion	t	fb8d42921c9d	kongruenzsatz	sicherung
 20fb84a1e51b	geometrie.konstruktion	t	c54c5c2e2322	kongruenzsatz	uebung
 211105110beb	geometrie.konstruktion	t	15f2efa6beb1	vierecke	test
 216ba6612f4f	geometrie.konstruktion	t	baa7d23a66a8	kongruenzsatz	uebung
+21895315ba13	geometrie.konstruktion	r	8c8d3b363806	planfigur	uebung
 2200bf7349c2	geometrie.konstruktion	t	ae228332abb5	planfigur	sicherung
 22412c82458f	geometrie.konstruktion	t	99697881bd79	planfigur	uebung
 2307d72a4b88	geometrie.konstruktion	t	c08a01fe3f24	vierecke	uebung
@@ -10495,6 +10512,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 267ec2762059	geometrie.konstruktion	t	21325f464601	planfigur	bonus
 271fe94ca8a9	geometrie.konstruktion	t	38f1bf2a4233	satz_kehrsatz	uebung
 27fee8c10b82	geometrie.konstruktion	t	5d5c353b36f7	planfigur	korrektur
+2937a80ff992	geometrie.konstruktion	r	aaa42e5130ae	konstruierbar	uebung
 29915a1f3d7d	geometrie.konstruktion	t	885f4df11bfb	konstruierbar	uebung
 2b120faa9f5d	geometrie.konstruktion	t	a156837b7f3d	seite_winkel	sicherung
 2c8f68805f19	geometrie.konstruktion	t	71a4d0b83973	seite_winkel	uebung
@@ -10510,6 +10528,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 3191fb695fc5	geometrie.konstruktion	t	a8ecca899845	vierecke	korrektur
 3224f70b849a	geometrie.konstruktion	t	9e5e2a2696cc	konstruierbar	uebung
 32a92d9d698c	geometrie.konstruktion	t	12c30a16cba2	seite_winkel	uebung
+331a0cf2fe72	geometrie.konstruktion	r	3b5809029736	konstruierbar	uebung
 355a4e3e6460	geometrie.konstruktion	t	0626684b7fb2	planfigur	uebung
 384f06a25c2b	geometrie.konstruktion	t	7c829cdc6082	kongruenzsatz	uebung
 393297bcbac0	geometrie.konstruktion	t	b50955105771	kongruenzsatz	uebung
@@ -10519,6 +10538,8 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 3b2def247ed1	geometrie.konstruktion	r	3473b2ec0344	gleichschenklig	uebung
 3b7108354d4e	geometrie.konstruktion	t	3c3c9ab18e82	vierecke_konstruieren	uebung
 3bd6f2028372	geometrie.konstruktion	t	a0cdb0826d38	konstruierbar	sicherung
+3c030ee54fe1	geometrie.konstruktion	r	8ef28f7d3bae	konstruierbar	uebung
+3cca4eac777f	geometrie.konstruktion	r	6b1b50cf7c4a	gleichschenklig	uebung
 3e3cb071b851	geometrie.konstruktion	t	59e0d8383a83	vierecke	uebung
 3f24e4bb9d1e	geometrie.konstruktion	t	63c907379cc9	konstruierbar	uebung
 400af117109d	geometrie.konstruktion	r	452691cb75a8	vierecke_konstruieren	uebung
@@ -10526,7 +10547,6 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 41b7964c2fdb	geometrie.konstruktion	t	25670d2ec595	satz_kehrsatz	uebung
 4254f626173e	geometrie.konstruktion	t	869f56c9f7ef	vierecke_konstruieren	sicherung
 426a519415f5	geometrie.konstruktion	r	131cee22e1a7	vierecke	uebung
-42d23c786bd8	geometrie.konstruktion	p	dc0efa47a578	seite_winkel	uebung
 42df2ba67b69	geometrie.konstruktion	t	9e34cab24293	konstruierbar	uebung
 46f672efcb9c	geometrie.konstruktion	r	99b36ed34951	gleichschenklig	uebung
 46f95f4b44ae	geometrie.konstruktion	t	25a18e27afaa	kongruenzsatz	uebung
@@ -10537,12 +10557,15 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 4b4f4e2904ed	geometrie.konstruktion	t	e2e7d781a389	vierecke	sicherung
 4b5f9847071d	geometrie.konstruktion	t	6c0d32365da8	satz_kehrsatz	korrektur
 4bc991e31169	geometrie.konstruktion	t	ef82e6330f0e	satz_kehrsatz	uebung
+4c18468c0ea6	geometrie.konstruktion	r	cccde7597b5e	kongruenzsatz	uebung
+4e40d586d45a	geometrie.konstruktion	r	55faeb1aa06e	gleichschenklig	uebung
 4eef26627ce0	geometrie.konstruktion	t	20c39e6a6dd8	seite_winkel	sicherung
 4f807265fef9	geometrie.konstruktion	t	08c1649b2780	vierecke	uebung
 5012137f9460	geometrie.konstruktion	t	e702c3d0459c	konstruierbar	uebung
 50d8cb491404	geometrie.konstruktion	r	9f1bc16017a6	planfigur	uebung
 510c0eba89c5	geometrie.konstruktion	t	ebbee013539b	satz_kehrsatz	bonus
 510ed72ef28b	geometrie.konstruktion	t	f4df4d74e693	gleichschenklig	uebung
+518f2dae9396	geometrie.konstruktion	r	3c0718741d70	planfigur	uebung
 53c2c9d5a99d	geometrie.konstruktion	t	6c19c7f32738	planfigur	sicherung
 543f6862c5e5	geometrie.konstruktion	t	6f4750a7b639	kongruenzsatz	korrektur
 54485808d1b6	geometrie.konstruktion	t	210ea99fe637	konstruierbar	sicherung
@@ -10589,6 +10612,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 6f8874e9f86c	geometrie.konstruktion	t	8fd62a3bd63a	planfigur	uebung
 71786ee8c117	geometrie.konstruktion	t	ccdd47ecdfce	kongruenzsatz	uebung
 717d7dc0c926	geometrie.konstruktion	r	efed3aefdd94	vierecke_konstruieren	uebung
+746e935a24e6	geometrie.konstruktion	r	528d7f6196d0	planfigur	uebung
 74828c1533cc	geometrie.konstruktion	t	85d7684e7627	seite_winkel	uebung
 793b08dd0aad	geometrie.konstruktion	t	f9774ce3d25c	planfigur	uebung
 7a2eba2176d2	geometrie.konstruktion	t	a6f4e931b3c6	gleichschenklig	uebung
@@ -10639,6 +10663,7 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 9a9d216affbb	geometrie.konstruktion	t	a9be292ef0ae	seite_winkel	bonus
 9ae2428cf409	geometrie.konstruktion	t	431ee389c6b9	vierecke_konstruieren	sicherung
 9b735e27dae5	geometrie.konstruktion	t	d6daa2a304a3	gleichschenklig	uebung
+9be265a56cdf	geometrie.konstruktion	r	4f7ee08e5f9e	kongruenzsatz	uebung
 9c6285fae4a4	geometrie.konstruktion	t	cf1a3f114f4c	planfigur	uebung
 9c6954dbff2e	geometrie.konstruktion	t	d26558ee0229	kongruenzsatz	uebung
 9e830e4bd28c	geometrie.konstruktion	t	24c949892004	konstruierbar	uebung
@@ -10649,13 +10674,15 @@ ff4e618f849c	geometrie.grundbegriffe	v	834ae848acfa	verstehen	test
 9f740af07f3f	geometrie.konstruktion	t	6bfc23e304d2	vierecke_konstruieren	uebung
 a0d1929434e4	geometrie.konstruktion	t	8d3f52e9fe4c	konstruierbar	uebung
 a0da20a4c208	geometrie.konstruktion	t	6453638a1692	seite_winkel	uebung
-a0e952d2b28b	geometrie.konstruktion	p	c2751f60cc86	seite_winkel	sicherung
 a218d8f3013f	geometrie.konstruktion	t	5d394b01540a	vierecke	sicherung
 a3dfa3a939a2	geometrie.konstruktion	t	a6908aab64f6	satz_kehrsatz	uebung
 a40552386d6c	geometrie.konstruktion	t	065b6411b0c0	vierecke_konstruieren	uebung
 a43abaa7aa86	geometrie.konstruktion	t	36924291e894	vierecke	korrektur
+a5dbfa7b257c	geometrie.konstruktion	r	fa10986f2346	gleichschenklig	uebung
 a6096897913b	geometrie.konstruktion	t	7cb585daadd1	planfigur	bonus
+a6300e082b90	geometrie.konstruktion	r	75770ce7d61f	planfigur	uebung
 a6422edf9961	geometrie.konstruktion	t	7e6fead4d664	seite_winkel	sicherung
+a8b8586fdcbf	geometrie.konstruktion	r	bab0fb98cab9	kongruenzsatz	uebung
 aa1c64c24a08	geometrie.konstruktion	r	711c475f218a	satz_kehrsatz	uebung
 aa68aedbb598	geometrie.konstruktion	t	5dcac5e55b1f	satz_kehrsatz	sicherung
 ab1b3c391ada	geometrie.konstruktion	t	74b52fb1a821	konstruierbar	uebung
@@ -10666,10 +10693,13 @@ ad6dc7454c97	geometrie.konstruktion	t	add56d6f2b00	kongruenzsatz	test
 adddb28e0591	geometrie.konstruktion	t	cd6753bbabc1	satz_kehrsatz	uebung
 ae5fb3204cee	geometrie.konstruktion	t	b9d5570e2724	konstruierbar	uebung
 ae926265ddf5	geometrie.konstruktion	t	a1066e39a9c0	konstruierbar	korrektur
+aebf617e2e18	geometrie.konstruktion	r	22c9a54cd191	kongruenzsatz	uebung
 b128ff91923a	geometrie.konstruktion	t	ed7743d31eb0	gleichschenklig	uebung
+b1701e9b95fb	geometrie.konstruktion	r	fa3e8cf60987	kongruenzsatz	uebung
 b1b1f60ca6a4	geometrie.konstruktion	t	3e1c697057e2	vierecke	bonus
 b1b7fdf39974	geometrie.konstruktion	t	ffd935eedd78	vierecke	uebung
 b1daaf28526b	geometrie.konstruktion	t	bfa99af10cd2	planfigur	sicherung
+b221a5110631	geometrie.konstruktion	r	4d365d8af5f4	gleichschenklig	uebung
 b2db26f1e078	geometrie.konstruktion	t	85fd2ab22329	konstruierbar	uebung
 b2f444a2bb0b	geometrie.konstruktion	r	06b9965d80c6	planfigur	uebung
 b3da6447be84	geometrie.konstruktion	t	7df90f26a7da	gleichschenklig	uebung
@@ -10677,8 +10707,10 @@ b54b99437806	geometrie.konstruktion	t	731e0b60284c	seite_winkel	uebung
 b5ace830fb64	geometrie.konstruktion	t	d2646a6879f5	gleichschenklig	uebung
 b5e4a0403b4a	geometrie.konstruktion	t	f86548b74f42	vierecke	uebung
 b60d2dfe4838	geometrie.konstruktion	t	ea6d00ed98ca	gleichschenklig	test
+b644567c2b19	geometrie.konstruktion	r	b449760cf500	gleichschenklig	uebung
 b67a146ad16c	geometrie.konstruktion	t	ff9bc4e8b648	satz_kehrsatz	uebung
 b6a7d3e7124e	geometrie.konstruktion	t	776c2ba94696	gleichschenklig	uebung
+b80f2abc64df	geometrie.konstruktion	r	542cc00f6f83	gleichschenklig	uebung
 b886641986d2	geometrie.konstruktion	t	70296de06530	planfigur	uebung
 ba7e2d58ab9c	geometrie.konstruktion	t	c2751f60cc86	seite_winkel	sicherung
 bc872607fdb0	geometrie.konstruktion	t	b30251b74689	konstruierbar	uebung
@@ -10693,12 +10725,14 @@ c1d8dfa80b29	geometrie.konstruktion	t	87b1f57d4976	satz_kehrsatz	sicherung
 c1d92b6cf00f	geometrie.konstruktion	t	4e09026369b3	gleichschenklig	korrektur
 c2cca3f4bb58	geometrie.konstruktion	t	f0d2db72a71b	vierecke_konstruieren	sicherung
 c2f344519494	geometrie.konstruktion	t	29405acb3a00	kongruenzsatz	uebung
+c51d9f2e11b0	geometrie.konstruktion	r	2406430f8400	konstruierbar	uebung
 c55c3a598639	geometrie.konstruktion	t	6e4bb2727134	kongruenzsatz	uebung
 c6936ae9db29	geometrie.konstruktion	r	ba33611b74c0	kongruenzsatz	uebung
 c6ca0f715a3c	geometrie.konstruktion	r	19f4d1ce35da	vierecke_konstruieren	uebung
 c704053c942c	geometrie.konstruktion	t	f5eb9c3893f7	planfigur	sicherung
 c70637b45a68	geometrie.konstruktion	t	18d846daa038	kongruenzsatz	uebung
 c820595fea71	geometrie.konstruktion	t	b7cbcde492fd	gleichschenklig	uebung
+c8c3bd8739b7	geometrie.konstruktion	r	ef3d2449e568	kongruenzsatz	uebung
 c94c7283d831	geometrie.konstruktion	t	811291ce18ef	gleichschenklig	uebung
 c9528456c500	geometrie.konstruktion	t	d72af6209c56	vierecke	uebung
 ca0f8925e2f5	geometrie.konstruktion	t	2e3d8138abd5	planfigur	uebung
@@ -10708,6 +10742,7 @@ d02faaed3eac	geometrie.konstruktion	t	cfe8909c8d7d	kongruenzsatz	bonus
 d033e20411dd	geometrie.konstruktion	t	c3870eaf8fc5	vierecke	sicherung
 d0637eeb7dd2	geometrie.konstruktion	t	c95c480da506	satz_kehrsatz	sicherung
 d0a3abba898c	geometrie.konstruktion	t	463ce3c8b793	vierecke_konstruieren	sicherung
+d20980c4b175	geometrie.konstruktion	r	ed49d2bef08c	planfigur	uebung
 d25610f474bf	geometrie.konstruktion	t	b9ac0895034c	gleichschenklig	sicherung
 d2d6d4e8dbf4	geometrie.konstruktion	t	e7757b40f657	planfigur	sicherung
 d3eee99c28c4	geometrie.konstruktion	t	9b59228158c7	vierecke	uebung
@@ -10721,12 +10756,13 @@ d7f55cb6fca4	geometrie.konstruktion	r	54c99273309f	vierecke_konstruieren	uebung
 d819e99f63c2	geometrie.konstruktion	t	14777c974584	seite_winkel	uebung
 d8542ca4d240	geometrie.konstruktion	t	341a4ac76d27	planfigur	uebung
 d85876be3293	geometrie.konstruktion	t	5ed65a2f6ca8	satz_kehrsatz	uebung
-d875325549cf	geometrie.konstruktion	p	14c9fa2ed4fa	seite_winkel	korrektur
 d9226fb9ffee	geometrie.konstruktion	t	3fd8c467abc3	kongruenzsatz	uebung
 d9543d53d9fc	geometrie.konstruktion	t	336cc98be870	satz_kehrsatz	sicherung
+dad671414553	geometrie.konstruktion	r	5c54c66513eb	planfigur	uebung
 db77fc1f5766	geometrie.konstruktion	t	4d8934295c5d	vierecke	uebung
 dbb1f8dde5b8	geometrie.konstruktion	t	7077de35b415	gleichschenklig	uebung
 dc2bf6801c21	geometrie.konstruktion	t	5e366d5706e5	planfigur	uebung
+dc61f0c6d862	geometrie.konstruktion	r	a395b3b2897c	konstruierbar	uebung
 dc7bb0c70b72	geometrie.konstruktion	t	a1c821c80850	vierecke_konstruieren	test
 de4fdc5c8ea8	geometrie.konstruktion	r	236188402c02	satz_kehrsatz	uebung
 de9dedecafa7	geometrie.konstruktion	t	20c5559d7ff6	vierecke_konstruieren	uebung
@@ -10738,6 +10774,7 @@ e2a5c37c3a01	geometrie.konstruktion	t	337553ff3bce	kongruenzsatz	korrektur
 e2df416914f9	geometrie.konstruktion	t	31d2dc917105	satz_kehrsatz	uebung
 e372440bf9f9	geometrie.konstruktion	t	414c702580db	kongruenzsatz	uebung
 e3f08bd5fc56	geometrie.konstruktion	t	d22ee2381438	planfigur	uebung
+e562f5a055fc	geometrie.konstruktion	r	9d3fde1a4bf9	konstruierbar	uebung
 e60856581885	geometrie.konstruktion	t	8894d4914edb	vierecke	korrektur
 e61046a54399	geometrie.konstruktion	t	5c408b04e645	gleichschenklig	bonus
 e713ba4afe10	geometrie.konstruktion	t	2a227dfb4df4	satz_kehrsatz	test
@@ -10753,7 +10790,6 @@ ee2e8f616109	geometrie.konstruktion	r	ee49437cd605	planfigur	uebung
 ee5202416be0	geometrie.konstruktion	r	94e6351e4028	satz_kehrsatz	uebung
 ee7a971bbde1	geometrie.konstruktion	t	3c79a0e1ea5a	seite_winkel	bonus
 ef7348a7e529	geometrie.konstruktion	t	a9e01e383145	gleichschenklig	uebung
-ef7c71704ec7	geometrie.konstruktion	p	d940d670f931	seite_winkel	korrektur
 ef8b32e8148f	geometrie.konstruktion	t	5d3760f05248	vierecke	sicherung
 f02985904ef7	geometrie.konstruktion	t	b46423d1d32f	satz_kehrsatz	korrektur
 f061ecef8c60	geometrie.konstruktion	t	6c4b208886ad	gleichschenklig	korrektur
@@ -10768,7 +10804,6 @@ f84d7d26c7cf	geometrie.konstruktion	t	97665dab4971	kongruenzsatz	uebung
 f94d20fc841a	geometrie.konstruktion	r	3cae194af195	konstruierbar	uebung
 f98a7ebee704	geometrie.konstruktion	r	18ab3a27ce56	kongruenzsatz	uebung
 f9a78fd535c7	geometrie.konstruktion	t	c5e4f069c7dc	planfigur	test
-fb25d6265ba1	geometrie.konstruktion	p	a4dcec4c59b6	seite_winkel	uebung
 fb61c309499a	geometrie.konstruktion	t	3476c0bd6cce	seite_winkel	uebung
 fc275d0f8438	geometrie.konstruktion	t	8af27b1cca7d	kongruenzsatz	uebung
 fd25c29a2b08	geometrie.konstruktion	t	b45bdfa13db8	gleichschenklig	korrektur
@@ -10787,6 +10822,7 @@ ffecd8ef6bd7	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
 06f49f63fe57	geometrie.kreis	r	7194a06354d8	lage	uebung
 082d6d277811	geometrie.kreis	t	cf3f18f72e86	lage	test
 087d4bf7bf03	geometrie.kreis	t	68b6e07e36e9	umkehrung	uebung
+0c513a1a6821	geometrie.kreis	r	f41638f58c51	thales	uebung
 0cb203b281b1	geometrie.kreis	t	800133c6ece9	umkehrung	korrektur
 0f62ae1c4f27	geometrie.kreis	v	3e5f581a1c41	umkreis_inkreis	korrektur
 110f55d9778e	geometrie.kreis	t	885b88d912c9	umkehrung	uebung
@@ -10799,6 +10835,7 @@ ffecd8ef6bd7	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
 1b6e0d95456b	geometrie.kreis	t	064afb291910	lage	uebung
 1d4e36acdbf6	geometrie.kreis	t	354b5d6cfc3f	umkreis_inkreis	uebung
 1e0f6cb9e7e5	geometrie.kreis	v	9ae14c9c3cfe	umkehrung	test
+1e78db84c2d2	geometrie.kreis	r	d59370539d87	umkreis_inkreis	uebung
 1f5d1c29dbf4	geometrie.kreis	r	cc0aef92aafc	tangente	uebung
 1f973d505b2b	geometrie.kreis	t	dbbd34694080	umkehrung	uebung
 1f9c74e5356e	geometrie.kreis	t	dd1380f5b643	umkreis_inkreis	sicherung
@@ -10830,6 +10867,7 @@ ffecd8ef6bd7	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
 32c305e47028	geometrie.kreis	t	2b9f043a8513	umkreis_inkreis	uebung
 33916611abdd	geometrie.kreis	v	e0c58f63813c	umkehrung	sicherung
 348ef88dd291	geometrie.kreis	t	af11d43e5603	tangente	bonus
+363e7c7581cb	geometrie.kreis	r	a85ff6253a18	umkreis_inkreis	uebung
 36928a148bdd	geometrie.kreis	t	3c49e46ad293	thales	uebung
 3942844ad3b2	geometrie.kreis	t	3dfd35faf63a	thales	uebung
 3c593a382943	geometrie.kreis	v	0f8fcc4ce97d	umkreis_inkreis	test
@@ -10842,9 +10880,11 @@ ffecd8ef6bd7	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
 44522d0d5579	geometrie.kreis	t	205c44bc6375	umkreis_inkreis	uebung
 4730ddab478f	geometrie.kreis	t	53bb5a8c14f6	umkreis_inkreis	uebung
 48275e21a558	geometrie.kreis	t	dea92e5d4583	tangente	uebung
+4c77330f0e90	geometrie.kreis	r	c12de116579f	thales	uebung
 4cf0496678fe	geometrie.kreis	t	1595a596568c	umkehrung	korrektur
 4d7dc3b07140	geometrie.kreis	t	1faebe14bb58	beweis	uebung
 4f5d83073359	geometrie.kreis	t	fa10ab433948	beweis	sicherung
+4fb500e5c0fa	geometrie.kreis	r	81641322ddc6	tangente	uebung
 5036c888f554	geometrie.kreis	t	40e65cd53c26	lage	sicherung
 50aa2c55cdc0	geometrie.kreis	t	6f8f95ad224b	umkehrung	bonus
 52dc8a492f51	geometrie.kreis	t	9312003e0d75	tangente	uebung
@@ -10887,12 +10927,14 @@ ffecd8ef6bd7	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
 732dfc2f4dd3	geometrie.kreis	r	9909a3192a77	umkreis_inkreis	uebung
 734ee790c5fc	geometrie.kreis	t	a77312defee4	tangente	uebung
 73d66692c513	geometrie.kreis	r	745391632284	umkreis_inkreis	uebung
+7469cc3b71db	geometrie.kreis	r	602599b3ca16	thales	uebung
 75b0b08d4676	geometrie.kreis	t	ff82437f5718	lage	uebung
 76fe09e6851f	geometrie.kreis	t	4463e93a3809	lage	uebung
 798bd23835a8	geometrie.kreis	t	07c8ab870f1d	thales	uebung
 7a3923be8fa7	geometrie.kreis	t	57bc16155e85	umkreis_inkreis	uebung
 7b220215308e	geometrie.kreis	t	18551773ed19	thales	sicherung
 7bba95b5bc0e	geometrie.kreis	t	493ec26b2a57	tangente	uebung
+7dd27092f79a	geometrie.kreis	r	1f6013349d89	thales	uebung
 7ea5adb28c70	geometrie.kreis	r	855d1ace81e5	umkehrung	uebung
 7ede86d8ccdc	geometrie.kreis	v	74ac84f0166f	umkehrung	sicherung
 7ffd1621ba29	geometrie.kreis	t	49f6b7ccc990	lage	uebung
@@ -10910,7 +10952,10 @@ ffecd8ef6bd7	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
 89a93e4e44b0	geometrie.kreis	t	0b1232b1b6ef	thales	uebung
 8af41d51c64a	geometrie.kreis	t	e85559a69993	thales	korrektur
 8c341ea9a29b	geometrie.kreis	t	bef7149cad2d	tangente	uebung
+8d23c1a321f6	geometrie.kreis	r	0c2497806f11	tangente	uebung
+8e13d80cedfb	geometrie.kreis	r	cfd6ad256328	umkreis_inkreis	uebung
 8f097b80aa93	geometrie.kreis	t	8afac3921893	umkehrung	uebung
+8f277d678287	geometrie.kreis	r	f8e096e94c73	tangente	uebung
 915dd1cea85b	geometrie.kreis	t	746bd9c8a548	tangente	uebung
 91a25d2b9fd3	geometrie.kreis	t	51ee2ba5ed31	umkreis_inkreis	uebung
 9286e6714513	geometrie.kreis	t	18a5e2ba4ef0	lage	uebung
@@ -10925,6 +10970,7 @@ ffecd8ef6bd7	geometrie.konstruktion	t	14c9fa2ed4fa	seite_winkel	korrektur
 9916df6e2811	geometrie.kreis	t	df4e81cf098a	tangente	korrektur
 9a879f60b3e6	geometrie.kreis	v	0a4a01bd14c9	umkreis_inkreis	korrektur
 9aea915e19a0	geometrie.kreis	t	ea19aa087cc7	lage	uebung
+9b361d81def4	geometrie.kreis	r	9f33569eb12f	tangente	uebung
 9b590ddde455	geometrie.kreis	t	c949cbf87cfe	lage	uebung
 9b618cf2918a	geometrie.kreis	t	c153fec6dad1	umkehrung	uebung
 9b8c028fd940	geometrie.kreis	t	432a2a00fddb	umkreis_inkreis	uebung
@@ -10947,17 +10993,21 @@ a7396ffb011a	geometrie.kreis	t	beecdeb82a8d	umkehrung	uebung
 a788dc6cf293	geometrie.kreis	t	26ddacbb46e6	thales	sicherung
 a7f329f0bd49	geometrie.kreis	t	9d14e7bd5948	beweis	uebung
 a9a731e5f421	geometrie.kreis	t	f139d28f6e04	umkreis_inkreis	sicherung
+a9b27557324e	geometrie.kreis	r	09b8f61f71ac	tangente	uebung
 aa37d73f3900	geometrie.kreis	t	555fecc86e52	umkehrung	sicherung
 aa4c3a80f17b	geometrie.kreis	t	9db6de64d5fd	thales	uebung
 aaebbb2a4190	geometrie.kreis	t	e084c0e3f83f	beweis	uebung
 ab3cdc11c2bf	geometrie.kreis	t	72b1aaa12285	thales	sicherung
 ab48ed7cbfa1	geometrie.kreis	v	67e84fff6247	umkreis_inkreis	korrektur
+ab7bc2b2ccdc	geometrie.kreis	r	f79396e1226d	umkreis_inkreis	uebung
 ac39142193a3	geometrie.kreis	t	b721bb4625a1	umkehrung	uebung
 acce88c187a7	geometrie.kreis	t	22843788cf47	umkehrung	uebung
 adb21f38cfa3	geometrie.kreis	t	e93966918e82	tangente	uebung
 addebb14bf81	geometrie.kreis	t	cab44c534686	lage	sicherung
 af812f50d30a	geometrie.kreis	r	d04abd715e18	thales	uebung
 b2944ed12ddd	geometrie.kreis	t	6f4c8323bdb9	umkreis_inkreis	bonus
+b2b2bb4ef8ec	geometrie.kreis	r	00f6d64d2417	tangente	uebung
+b33715c7b10c	geometrie.kreis	r	842fbba1050e	umkreis_inkreis	uebung
 b36ba807202e	geometrie.kreis	t	795a00d45426	umkehrung	uebung
 b396ab0c1ddf	geometrie.kreis	t	985e77492e7b	beweis	uebung
 b3cedf33bc92	geometrie.kreis	r	54a88a452fb8	lage	uebung
@@ -10965,7 +11015,9 @@ b47179fa2890	geometrie.kreis	t	5ac3a5548b9a	lage	uebung
 b5f1b115a23d	geometrie.kreis	t	0edc6026943d	umkehrung	uebung
 b61e460488fc	geometrie.kreis	t	9d8cf4e8779b	lage	uebung
 b73cb797186e	geometrie.kreis	v	1ef8440dd3bf	umkreis_inkreis	sicherung
+b9035715e609	geometrie.kreis	r	a9dbb6bc64d5	thales	uebung
 bc748ea3a40d	geometrie.kreis	t	200137608916	umkreis_inkreis	uebung
+be130438fcd9	geometrie.kreis	r	2819371a122e	thales	uebung
 bf932e00bab6	geometrie.kreis	t	53e24bdc47f2	thales	uebung
 c001fc8efc0a	geometrie.kreis	t	97aa230623e3	thales	uebung
 c03bffb6bcad	geometrie.kreis	t	aa794ec41449	beweis	sicherung
@@ -10986,10 +11038,12 @@ cc61266abd58	geometrie.kreis	t	b9c9b2c52da0	thales	uebung
 d07dff43351e	geometrie.kreis	t	18056f331149	lage	uebung
 d0ad09892f78	geometrie.kreis	t	891fef40aac1	umkreis_inkreis	sicherung
 d0adc0f1ff1f	geometrie.kreis	v	870ce5ad6a0b	lage	sicherung
+d3f8930556ab	geometrie.kreis	r	6d31fec1793e	thales	uebung
 d4bb5d00c920	geometrie.kreis	t	af191a032548	umkehrung	uebung
 d4c07142af24	geometrie.kreis	t	9d900ffd1349	tangente	sicherung
 d5942c86a9dc	geometrie.kreis	t	12ef2cc2f37a	lage	uebung
 d5c299951421	geometrie.kreis	r	d884411279e5	umkehrung	uebung
+d5cd381133b7	geometrie.kreis	r	f9dab3a3b702	umkreis_inkreis	uebung
 d5e7bdad1735	geometrie.kreis	t	1dd8d72d6d5c	umkreis_inkreis	uebung
 d7655a20226e	geometrie.kreis	t	5e6d0eadd3e8	umkreis_inkreis	bonus
 d9cb2f3da875	geometrie.kreis	t	e5e5229c4aea	tangente	uebung
@@ -11005,6 +11059,7 @@ e255155279bc	geometrie.kreis	t	e4049d1a37e5	tangente	uebung
 e2ef1ee77f9a	geometrie.kreis	t	744da55377d1	thales	test
 e2fd5fd824fa	geometrie.kreis	t	7e2f6cec61f6	tangente	sicherung
 e5c572d19a14	geometrie.kreis	t	64f8ac5eeb7a	tangente	korrektur
+e5ef6ac8ac8c	geometrie.kreis	r	010721e73eab	umkreis_inkreis	uebung
 e6896f3b8118	geometrie.kreis	t	4da581ca5bc0	thales	bonus
 e7402f246721	geometrie.kreis	t	be42233a895d	beweis	uebung
 e75bdd21988f	geometrie.kreis	t	94b4a87e829c	umkehrung	sicherung
@@ -11030,6 +11085,7 @@ f95c86a39e70	geometrie.kreis	r	a7c82fb05c01	tangente	uebung
 f964527fab26	geometrie.kreis	t	a98407d4ab2a	thales	korrektur
 fab2b1f735e5	geometrie.kreis	t	3e4c4d398449	umkreis_inkreis	uebung
 fdfe1f47de90	geometrie.kreis	t	db0f6f493669	umkehrung	uebung
+feebe1cb2916	geometrie.kreis	r	48e9b67f7fac	tangente	uebung
 ff2d805fca96	geometrie.kreis	t	eba980293f87	beweis	uebung
 ff6741931196	geometrie.kreis	t	b176646fcaf2	tangente	bonus
 00f1e79b4f9d	geometrie.ortslinien	t	8888c5beecd2	verknuepfen	uebung

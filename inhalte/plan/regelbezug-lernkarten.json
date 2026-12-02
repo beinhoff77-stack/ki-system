@@ -153,15 +153,15 @@
      "regel": "id.geometrie.abstand",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 6,
-     "anteil": "6/6"
+     "aufgaben": 13,
+     "anteil": "13/13"
     },
     "winkelhalbierende": {
      "regel": "id.geometrie.abstand",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 5,
-     "anteil": "5/5"
+     "aufgaben": 12,
+     "anteil": "12/12"
     },
     "verschiebung": {
      "regel": "id.geometrie.deckungsgleich",
@@ -1830,22 +1830,22 @@
      "regel": "id.geometrie.winkel",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 5,
-     "anteil": "5/5"
+     "aufgaben": 12,
+     "anteil": "12/12"
     },
     "kongruenzsatz": {
      "regel": "id.geometrie.deckungsgleich",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 4,
-     "anteil": "4/4"
+     "aufgaben": 11,
+     "anteil": "11/11"
     },
     "konstruierbar": {
      "regel": "id.geometrie.deckungsgleich",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 5,
-     "anteil": "5/5"
+     "aufgaben": 10,
+     "anteil": "10/10"
     },
     "seite_winkel": {
      "regel": "id.geometrie.deckungsgleich",
@@ -1856,8 +1856,8 @@
      "regel": "id.geometrie.deckungsgleich",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 4,
-     "anteil": "4/4"
+     "aufgaben": 11,
+     "anteil": "11/11"
     },
     "vierecke": {
      "regel": "id.geometrie.winkel",
@@ -1892,8 +1892,8 @@
      "regel": "id.geometrie.deckungsgleich",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 3,
-     "anteil": "3/3"
+     "aufgaben": 10,
+     "anteil": "10/10"
     },
     "umkehrung": {
      "regel": "id.geometrie.deckungsgleich",
@@ -1920,15 +1920,15 @@
      "regel": "id.geometrie.abstand",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 3,
-     "anteil": "3/3"
+     "aufgaben": 10,
+     "anteil": "10/10"
     },
     "umkreis_inkreis": {
      "regel": "id.geometrie.abstand",
      "weitere": [],
      "quelle": "aufgaben",
-     "aufgaben": 3,
-     "anteil": "3/3"
+     "aufgaben": 10,
+     "anteil": "10/10"
     }
    }
   },

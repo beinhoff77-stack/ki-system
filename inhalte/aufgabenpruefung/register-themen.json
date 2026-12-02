@@ -1,8 +1,8 @@
 {
  "hinweis": "Erzeugt von tools/aufgaben_register.py --schreiben. Hash-Summe = md5 der sortierten Einzel-Hashes, mit Komma verbunden (Normalform siehe Kopf von tools/aufgaben_register.py und tools/aufgaben_register_abgleich.sql).",
- "gesamt": 30329,
+ "gesamt": 30321,
  "je_quelle": {
-  "berichtigung": 319,
+  "berichtigung": 311,
   "expedition": 90,
   "fachwoerter": 13,
   "paket": 13,
@@ -107,9 +107,8 @@
    }
   },
   "abbildungen.vektoren": {
-   "anzahl": 236,
+   "anzahl": 235,
    "je_quelle": {
-    "berichtigung": 1,
     "thema": 235
    },
    "je_pool": {
@@ -117,15 +116,13 @@
     "korrektur": 18,
     "sicherung": 36,
     "test": 6,
-    "uebung": 164
+    "uebung": 163
    },
    "je_freigabe": {
-    "ja": 235,
-    "nein_ersetzt": 1
+    "ja": 235
    },
-   "hash_summe": "f3f709b903ba6bd9da16da2b3643158f",
+   "hash_summe": "30c6e30293cb5b2c0dd39c7ee260d1a0",
    "hash_summe_je_quelle": {
-    "berichtigung": "8b29b598ac1076a535397e71978c0b7d",
     "thema": "30c6e30293cb5b2c0dd39c7ee260d1a0"
    }
   },
@@ -1041,9 +1038,8 @@
    }
   },
   "funktionen.scharen": {
-   "anzahl": 226,
+   "anzahl": 224,
    "je_quelle": {
-    "berichtigung": 2,
     "thema": 224
    },
    "je_pool": {
@@ -1051,22 +1047,19 @@
     "korrektur": 18,
     "sicherung": 36,
     "test": 6,
-    "uebung": 154
+    "uebung": 152
    },
    "je_freigabe": {
-    "ja": 224,
-    "nein_ersetzt": 2
+    "ja": 224
    },
-   "hash_summe": "7a287ecce09473c75f82a406639bbc64",
+   "hash_summe": "f5146caacac3e269273e5a27131b06da",
    "hash_summe_je_quelle": {
-    "berichtigung": "c84843c588cdd5562ec0bc558be3c626",
     "thema": "f5146caacac3e269273e5a27131b06da"
    }
   },
   "funktionen.transformation": {
-   "anzahl": 223,
+   "anzahl": 222,
    "je_quelle": {
-    "berichtigung": 1,
     "thema": 222
    },
    "je_pool": {
@@ -1074,15 +1067,13 @@
     "korrektur": 18,
     "sicherung": 36,
     "test": 6,
-    "uebung": 151
+    "uebung": 150
    },
    "je_freigabe": {
-    "ja": 222,
-    "nein_ersetzt": 1
+    "ja": 222
    },
-   "hash_summe": "e19d112c273e443a646899646a4a9d8e",
+   "hash_summe": "74dc82434a188df8c14884215ea9a910",
    "hash_summe_je_quelle": {
-    "berichtigung": "aa23d2db60f32f803104a2642eb76e97",
     "thema": "74dc82434a188df8c14884215ea9a910"
    }
   },
@@ -1545,9 +1536,8 @@
    }
   },
   "gleichungen.reinquadratisch": {
-   "anzahl": 241,
+   "anzahl": 239,
    "je_quelle": {
-    "berichtigung": 2,
     "thema": 239
    },
    "je_pool": {
@@ -1555,15 +1545,13 @@
     "korrektur": 18,
     "sicherung": 36,
     "test": 6,
-    "uebung": 169
+    "uebung": 167
    },
    "je_freigabe": {
-    "ja": 239,
-    "nein_ersetzt": 2
+    "ja": 239
    },
-   "hash_summe": "ec64d8aeca0fa32555a5324602df6c39",
+   "hash_summe": "999b3585b9558c210f9c8667f5d6a38d",
    "hash_summe_je_quelle": {
-    "berichtigung": "599ad6e99426e987b347696dab709d6b",
     "thema": "999b3585b9558c210f9c8667f5d6a38d"
    }
   },
@@ -1722,9 +1710,8 @@
    }
   },
   "groessen.verhaeltnisse": {
-   "anzahl": 231,
+   "anzahl": 230,
    "je_quelle": {
-    "berichtigung": 1,
     "thema": 230
    },
    "je_pool": {
@@ -1732,15 +1719,13 @@
     "korrektur": 18,
     "sicherung": 36,
     "test": 6,
-    "uebung": 159
+    "uebung": 158
    },
    "je_freigabe": {
-    "ja": 230,
-    "nein_ersetzt": 1
+    "ja": 230
    },
-   "hash_summe": "79c3c096b443e0f702a2cc429654b7ed",
+   "hash_summe": "056ed3332d015199d396eddfc2cccd5d",
    "hash_summe_je_quelle": {
-    "berichtigung": "bb17723db192850894ef4fb5d160ee3e",
     "thema": "056ed3332d015199d396eddfc2cccd5d"
    }
   },
@@ -2062,9 +2047,8 @@
    }
   },
   "stochastik.bedingt": {
-   "anzahl": 215,
+   "anzahl": 214,
    "je_quelle": {
-    "berichtigung": 1,
     "thema": 214
    },
    "je_pool": {
@@ -2072,15 +2056,13 @@
     "korrektur": 18,
     "sicherung": 36,
     "test": 6,
-    "uebung": 143
+    "uebung": 142
    },
    "je_freigabe": {
-    "ja": 214,
-    "nein_ersetzt": 1
+    "ja": 214
    },
-   "hash_summe": "555fc8a6ebadfd4d987d8c51fd353532",
+   "hash_summe": "178110910f262e6b7bfb8faf1cf0231a",
    "hash_summe_je_quelle": {
-    "berichtigung": "2fe33894b4cf7aca02c5ecccfb74e969",
     "thema": "178110910f262e6b7bfb8faf1cf0231a"
    }
   },

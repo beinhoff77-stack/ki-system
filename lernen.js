@@ -13,6 +13,8 @@
 'use strict';
 
 const lernApi = () => API.replace('/app-api', '/lernen-api'); // API kommt aus app.js (wird danach geladen)
+// 0.99.2: Projektplan der Lern-App (Claude-Artefakt) – Knopf nur im Eltern-Zugang (Startseite › Verwalten); Adresse hier ändern
+const LERN_PROJEKTPLAN_URL = 'https://claude.ai/artifact/Cs3wuLuy1aqB3zaqiPAgLW';
 const LZ_STATUS = { offen: 'offen', nachgewiesen: 'geschafft', korrigiert: 'verbessert', gesichert: 'sicher', fehler: 'noch üben' };
 const LZ_KLASSE = { offen: '', nachgewiesen: 'neu', korrigiert: 'neu', gesichert: 'neu', fehler: 'fehler' };
 const LERN_ERDTEIL = { zahlen: 'EU', algebra: 'AS', geld: 'NA', geometrie: 'AF', raum: 'SA', daten: 'OC', funktionen: 'AN' };
@@ -227,6 +229,7 @@ const LI = {
   tag: 'M4 6h16v14H4z|M4 10h16|M8 3v4|M16 3v4', pfeil: 'M9 6l6 6-6 6', ort: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z|M12 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4z',
   zurueck: 'M3 12a9 9 0 1 0 3-6.7|M3 4v5h5', haken: 'M5 12l5 5 9-10',
   weg: 'M5 19c4 0 3-6 7-6s3-6 7-6|M3 19a2 2 0 1 0 4 0a2 2 0 1 0-4 0|M17 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0', heft: 'M6 3h11a1 1 0 0 1 1 1v16H7a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z|M9 8h6|M9 12h6',
+  heftStift: 'M5 3h10a1 1 0 0 1 1 1v6|M16 17v3H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1|M8 8h5|M8 12h3|M14 18l6.5-6.5a1.4 1.4 0 0 0-2-2L12 16l-.5 2.5z',
 };
 
 // ---------- Daten je Kind ----------
@@ -620,9 +623,14 @@ function lernWaehleBordkarte(warte, e, letzte, gesehenTyp = new Set(), takt = {}
 }
 // W176 Teil 3: Ist jetzt eine Mischkarte dran? Start erst, wenn im Flug mindestens „ab“ Etappen gelandet sind; dann jede „jede“-te Bordkarte.
 // Bevorzugt gleicher Flug, dann gleicher Kontinent; jede 3. Mischkarte aus einem älteren Flug. Nimmt die Karte aus rest heraus (keine Wiederholung in der Sitzung).
+// WD-6 Hinweis 5: gemessen rund 2 Minuten je Check-in-Karte (vorher 30 s angenommen)
+const lernCheckinMin = (n) => Math.max(1, Math.round(Number(n) * 2));
 function lernMischWahl(rest, { nr, jede, ab = 3, gelandet, aus = false, zaehler = { n: 0 } }) {
   if (!jede || aus || !rest.length || gelandet < ab || nr % jede) return null;
   zaehler.n++;
+  // WD-6 (inhalte/plan/wd6-schnittstelle.md): Liefert der Server eine Reihenfolge (rang), gilt sie verbindlich – immer die erste Karte, nichts umsortieren.
+  // Heutiger Server ohne rang: wie bisher nach Quelle (gleicher Flug, Kontinent, jede 3. aus einem älteren Flug).
+  if (rest.some((x) => x && x.rang !== undefined && x.rang !== null)) return { ...rest.shift(), misch: true };
   const wunsch = zaehler.n % 3 === 0 ? ['aelter', 'kontinent', 'flug'] : ['flug', 'kontinent', 'aelter'];
   for (const q of wunsch) { const i = rest.findIndex((x) => x.quelle === q); if (i >= 0) return { ...rest.splice(i, 1)[0], misch: true }; }
   return { ...rest.shift(), misch: true };
@@ -1392,6 +1400,7 @@ async function viewLernen() {
   const verwalten = [...testkinder.map((k) => [`#/reise/${k.id}`, k.name, 'zum Ausprobieren']),
     eltern ? ['#/zugaenge', 'Zugänge', 'Codes der Kinder'] : null,
     eltern && lernAdventFenster() ? ['#/adventeltern', 'Adventskalender', 'Türchen, Gutscheine, Krampus'] : null, // Advent: nur im Fenster verlinkt (Seite selbst geht immer)
+    istEltern ? [LERN_PROJEKTPLAN_URL, 'Projektplan', 'Öffnet den Plan in Claude (nur mit deiner Claude-Anmeldung sichtbar)', true] : null, // 0.99.2: nur Eltern-Zugang (nicht Lehrer, nie Kind)
   ].filter(Boolean);
   const eigeneSeite = !seite ? el('a', { class: 'lst-kopf-link', href: 'lernen/', target: '_blank', rel: 'noopener' }, 'Eigene Lernen-Seite ↗') : null;
   lernErsetze(main, ...[
@@ -2227,7 +2236,7 @@ function lernKoffer(n, zustand = []) {
     return el('span', { class: 'lr-koffer-p' + (ks.every((z) => z && z !== 'jetzt') ? ' lr-koffer-fertig' : '') }, ...ks.map((z) => el('i', { class: z ? 'lr-k-' + z.split(' ').join(' lr-k-') : '' })));
   }));
 }
-const lernMinuten = (n) => (n * 0.5 < 2 ? 'ganz kurz' : `etwa ${Math.ceil(n * 0.5)} Minuten`);
+const lernMinuten = (n) => `etwa ${lernCheckinMin(n)} Minuten`; // 0.99.2 (WD-6 Hinweis 5): 2 Minuten je Karte wie die Ansage „ca. N Min.“
 // Ansage auf der Startseite: „Vorher kurz einchecken“ (nur neuer Server, Runde offen)
 function lernCheckinAnsage(ws) {
   if (!ws?.neu || !ws.offen) return null;
@@ -2333,7 +2342,7 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
         el('b', {}, `${jg.geschafft} von ${jg.themen} Flügen`))) : null,
     el('div', { class: 'lr-dock lr-dock-start' },
       // 0.87.2 S1: eine Zeile über dem festen Knopf – das Kind weiß vor dem Tippen, dass erst der Check-in kommt (Zahl aus dem Serverwert)
-      nWdh && !n.laeuft && !testDran && ws?.neu && ws.offen ? el('p', { class: 'lr-dock-ansage' }, `${ws.erledigt ? 'Noch' : 'Erst'} ${ws.offen} ${ws.offen === 1 ? 'Bordkarte' : 'Bordkarten'} Check-in · ca. ${Math.max(1, Math.ceil(ws.offen * 0.5))} Min.`)
+      nWdh && !n.laeuft && !testDran && ws?.neu && ws.offen ? el('p', { class: 'lr-dock-ansage' }, `${ws.erledigt ? 'Noch' : 'Erst'} ${ws.offen} ${ws.offen === 1 ? 'Bordkarte' : 'Bordkarten'} Check-in · ca. ${lernCheckinMin(ws.offen)} Min.`)
         : testDran && !n.laeuft && et.n ? el('p', { class: 'lr-dock-ansage' }, `Alle ${et.n} ${et.n === 1 ? 'Stadt' : 'Städte'} gelandet – jetzt der Test`) : null,
       el('a', { class: 'lr-knopf lr-einsteigen-knopf', href: ziel },
       // N4: Die Wiederholung kann aus einem anderen Ort stammen – der Knopf nennt deshalb die Anzahl, nicht das Ziel.
@@ -2539,7 +2548,7 @@ function lernRkStart(d, { n, et, nWdh, ws, wdhFertig }) {
   const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh || unbekannt ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
   const stadt = n.stadt || n.ort_titel || n.titel; const land = n.land || d.schritt?.f?.land || null;
   const text = unbekannt ? 'Weiter geht’s' : n.laeuft ? 'Test weitermachen' : testDran ? (land ? `Flug-Test ${land}` : 'Zum Flug-Test') : nWdh ? (ws?.neu ? 'Weiter geht’s' : `Erst ${nWdh} ${nWdh === 1 ? 'Wiederholung' : 'Wiederholungen'}`) : wdhFertig ? `Weiter nach ${stadt}` : `Weiter in ${stadt}`;
-  const ansage = nWdh && !n.laeuft && !testDran && ws?.neu && ws.offen ? `${ws.erledigt ? 'Noch' : 'Erst'} ${ws.offen} ${ws.offen === 1 ? 'Bordkarte' : 'Bordkarten'} Check-in · ca. ${Math.max(1, Math.ceil(ws.offen * 0.5))} Min.`
+  const ansage = nWdh && !n.laeuft && !testDran && ws?.neu && ws.offen ? `${ws.erledigt ? 'Noch' : 'Erst'} ${ws.offen} ${ws.offen === 1 ? 'Bordkarte' : 'Bordkarten'} Check-in · ca. ${lernCheckinMin(ws.offen)} Min.`
     : testDran && et.n ? `Alle ${et.n} ${et.n === 1 ? 'Stadt' : 'Städte'} gelandet – jetzt der Test` : null;
   const s = d.schritt && d.schritt.e === n ? d.schritt : null;
   return { ziel, text, testDran, ansage, wdh: nWdh, ws, einheit: n.id, flugThema: s?.f ? Number(s.f.thema_id) : null, nr: testDran ? null : s?.nr || n.etappeNr || null };
@@ -3565,6 +3574,8 @@ function lernAufgabe(a, vorher, opts = {}) {
   const f = a.frage || {};
   let wert = vorher ?? null; let fehler = null; let stellenTipp = null, stellenNeu = null; const optionen = [];
   const teile = [el('p', { class: 'lern-frage' }, lernMathe(f.text))];
+  // HEFT-K7: Konstruieren im Heft (f.heft = true) – kleines Heft-Symbol mit Hinweis; ohne das Feld bleibt alles wie bisher
+  if (f.heft === true) teile.push(el('p', { class: 'lern-heft-hinweis' }, lernIcon(LI.heftStift, 18), el('span', {}, 'Im Heft zeichnen, dann Messwert eintragen')));
   if (f.hinweis && a.antworttyp !== 'luecken') teile.push(el('p', { class: 'small muted' }, f.hinweis));
   const felder = [];
   if (a.antworttyp === 'markierung') {
@@ -4980,9 +4991,11 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
     // Ist die Liste leer, holt die App sie einmal neu vom Server (im Hintergrund); danach geht es ohne Mischkarte weiter.
     const mischRest = () => (ctx.daten.mischkarten || []).filter((x) => !(x.einheit_id === ctx.einheit && x.lernziel === e.lernziel) && !x.bonus && !ctx.mischGezeigt.has(x.id));
     const mischDran = () => {
-      const jede = Number(ctx.daten.misch_jede || 0); const rest = mischRest();
+      const rest = mischRest(); const t0 = rest[0] || (ctx.daten.mischkarten || [])[0]; // WD-6: Takt aus der Server-Liste (Stau), sonst Flug-Felder wie bisher
+      const jede = Number(t0?.misch_jede ?? ctx.daten.misch_jede ?? 0) || 0;
+      const ab = t0?.misch_ab !== undefined && t0?.misch_ab !== null ? Number(t0.misch_ab) : Number(ctx.daten.misch_ab || 3); // Stau: misch_ab 0 gilt (Flug-Feld wie bisher: 0 → 3)
       if (!rest.length && jede && !stufe && !ctx.mischNachgeladen) lernMischNachladen(ctx);
-      const k = lernMischWahl(rest, { nr: nr + 1, jede, ab: Number(ctx.daten.misch_ab || 3), gelandet: etappen.filter((x) => x.sitzt).length, aus: !!stufe, zaehler: mischZaehler });
+      const k = lernMischWahl(rest, { nr: nr + 1, jede, ab: Number.isFinite(ab) ? ab : 3, gelandet: etappen.filter((x) => x.sitzt).length, aus: !!stufe, zaehler: mischZaehler });
       if (k) ctx.mischGezeigt.add(k.id);
       return k;
     };

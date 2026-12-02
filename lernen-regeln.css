@@ -757,6 +757,10 @@
 /* App-20 (0.98.0): Regel-Universum ↔ Erklärungen – leiser Link unter der Erklärung, Blatt über der Seite, „Kommt bei dir vor in“ */
 .lr-ru-bezug { margin: 10px 0 0; font-size: 14px; color: var(--lr-leise, #5B6660); }
 .lr-ru-bezug .lr-ru-bezug-link { font-size: 14px; padding: 2px 0; }
+/* 0.99.2 (Fehlermeldung Live 0.99.1, dunkle Ansicht): der Link ist ein <button> und erbte die helle Knopffläche (button { background: var(--surface) })
+   bei heller Schrift der dunklen Gestaltung – jetzt ohne Fläche/Rahmen, Schrift in der Textfarbe der Gestaltung (wie .lr-abflug .lr-textlink) */
+.lr-ru-bezug button.lr-ru-bezug-link, .lr-ru-bezug button.lr-ru-bezug-link:hover:not(:disabled) { background: transparent; border: 0; border-radius: 4px; box-shadow: none; padding: 2px 0; min-height: 32px; color: var(--lr-text, var(--text)); text-decoration: underline; text-underline-offset: 3px; }
+.lr-ru-bezug button.lr-ru-bezug-link:focus-visible { outline: 3px solid var(--lr-akzent, currentColor); outline-offset: 2px; }
 .ru-blatt { position: fixed; inset: 0; z-index: 70; background: #0007; display: flex; align-items: flex-end; justify-content: center; }
 .ru-blatt .ru.ru-blatt-innen { background: var(--ru-bg); }
 .ru-blatt .ru-blatt-innen { width: 100%; max-width: 760px; max-height: 92dvh; overflow: auto; box-sizing: border-box; border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain; }

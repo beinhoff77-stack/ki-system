@@ -20,8 +20,13 @@ Nr. 10 wurde auf Entscheidung des Nutzers nicht gebaut. 150 Aufgaben, 323 Fehlbi
 
 ## Offen / nicht prüfbar
 - Land und Klasse von Thema 276 (Teil 2) unbekannt; Städte Mandeville/Port Antonio nehmen Jamaika an (Probe meldet die Land-Nr. und prüft nur, dass der Teil genau ein Flug-Land hat).
-- GeoNames-Städte nur über die GeoNames-Seiten geprüft (Biel/Bienne 2661513, Ambato 3660689, Mandeville 3489577, Port Antonio 3489005, Trinidad 3534915); ob sie schon verwendet sind, prüft die Probe.
+- GeoNames-Städte nur über die GeoNames-Seiten geprüft (Biel/Bienne 2661513, Ambato 3660689, Mandeville 3489577, Port Antonio 3489005, Holguín 3556969 (statt Trinidad, in Kuba vergeben; Städte live gegengeprüft)); ob sie schon verwendet sind, prüft die Probe.
 - „Wieder offen“: Thema 18 (Kür) darf den Flug der Kinder nicht öffnen; Thema 99 herleiten ist Pflicht für gym_by und öffnet einen fertigen Flug von Kind 2 (6/8). Die Probe stoppt dann (NICHT bestanden) und nennt es.
 - Lehrplan-Zuordnung (Thema 99: 85, 86–89, 365–370, 595, 596; Thema 26: 572, 601, 604–606; Thema 18: 31–35, 584): nichts geändert, Bericht in der Probe.
 - Regelbezug: 5 Karten stehen in regelbezug-lernkarten.json als „offen“ (Redaktion), ohne Aufgaben-Regel.
 - Gegen die echte Datenbank nichts geprüft (nur Nachbau), pruefen-aufgabentexte.py prüft nur die Batch-Ordner (7 fremde Treffer, keiner an den neuen Etappen).
+
+## 2026-12-02 – Nachtrag: FT-A-Punkte in der Probe
+- verhaeltnis: Stadt Holguín (GeoNames 3556969, 20.887 / -76.263) statt Trinidad (live vergeben).
+- Probe/Einspielen brechen mit „FT-A fehlt“ ab, wenn `schule.test_bereit(bigint,bigint)` fehlt. Je Kind (nur lernender_id) und Teil im Bericht: Flugtest bestanden, Test läuft, neue Pflicht-Etappen, Nachtragstest entsteht, `test_bereit` vorher/nachher, ungesehene Test-/Korrektur-Aufgabe fehlt. Meldung weiter unter 600 Zeichen.
+- Reihenfolge: FT-A (20261218_fta_…) vor LÜCKEN58 einspielen.

@@ -1662,7 +1662,6 @@ eef565c3b8e7	abbildungen.vektoren	t	c4086fa26e4c	bildpunkt	uebung
 ef729fb1c814	abbildungen.vektoren	t	52309d0d767c	vektor_bestimmen	uebung
 eff95faa854d	abbildungen.vektoren	t	f857431f6eae	addition	korrektur
 f1a53820b424	abbildungen.vektoren	t	43517aba5905	bildpunkt	uebung
-f2ad7925b9b0	abbildungen.vektoren	b	020f503d86a8	bildpunkt	uebung
 f43b80378cbf	abbildungen.vektoren	t	70122e7e18ce	gegenvektor	sicherung
 f43d6c3dd128	abbildungen.vektoren	t	9cf2da6e1dd9	gegenvektor	uebung
 f4bb93ba1242	abbildungen.vektoren	t	dbf0bb3765f3	bildpunkt	uebung
@@ -9178,7 +9177,6 @@ ff04f31c695d	funktionen.reihen	t	55e73266ea69	verstehen	uebung
 56326a27d8c8	funktionen.scharen	t	ea4ac26c7290	loesung_parameter	uebung
 56831895d197	funktionen.scharen	t	0cd7f659ff14	parallelenschar	uebung
 56c5e4b76046	funktionen.scharen	t	f7b83b10fc00	bueschel	uebung
-571bdaac5b29	funktionen.scharen	b	015aad34b930	bueschel	uebung
 5735a5e52bb8	funktionen.scharen	t	050d0f3f766b	wirkung	korrektur
 57d2999e5637	funktionen.scharen	t	9f9ca61954c5	wirkung	sicherung
 58eaf015cd95	funktionen.scharen	t	6ff7331faa83	parallelenschar	uebung
@@ -9251,7 +9249,6 @@ ff04f31c695d	funktionen.reihen	t	55e73266ea69	verstehen	uebung
 a25776986807	funktionen.scharen	t	d07bbd73c8cd	wirkung	uebung
 a260ad253b71	funktionen.scharen	t	f7cc3cab71d6	bueschel	test
 a2dbdee1fd00	funktionen.scharen	t	be71eaeab8e5	wirkung	uebung
-a3b1c5466644	funktionen.scharen	b	42cbc594afdf	bueschel	uebung
 a3e0f265fde7	funktionen.scharen	t	9bbd7f5d40e1	parallelenschar	uebung
 a3f8772ddc4f	funktionen.scharen	t	80b9d568a28b	sachaufgabe	uebung
 a8439cb20966	funktionen.scharen	t	5ce50e8a734d	bueschel	uebung
@@ -9482,7 +9479,6 @@ ab12865df12b	funktionen.transformation	t	089d3c6a581d	strecken	uebung
 ab19e2bee7e9	funktionen.transformation	t	167acaad5cdf	spiegeln	uebung
 ab81751d0f63	funktionen.transformation	t	4c5439381f99	strecken	uebung
 abb9299e268d	funktionen.transformation	t	b0ebe3083ab1	kombiniert	bonus
-ac5897331885	funktionen.transformation	b	bbb348e7eecc	punkte	uebung
 ac91668a41d3	funktionen.transformation	t	ae9b43d9fe56	punkte	uebung
 aee3cb22dded	funktionen.transformation	t	acd312219882	nach_rechts	uebung
 b1a9339db308	funktionen.transformation	t	9e39f8fe6f1e	kombiniert	uebung
@@ -15171,7 +15167,6 @@ fe9fb15448bb	gleichungen.quadratisch	t	f65ded59bad3	reinquadratisch	korrektur
 014cf7897cd4	gleichungen.reinquadratisch	t	5cb13e1a3368	klammer	uebung
 01e6b20f6517	gleichungen.reinquadratisch	t	8551ac749b0f	klammer	bonus
 020ea9c01243	gleichungen.reinquadratisch	t	9d0c33630d0d	schaetzen	uebung
-037553c1cf4b	gleichungen.reinquadratisch	b	83bcdb0127aa	schaetzen	uebung
 03aee3ea8605	gleichungen.reinquadratisch	t	41b685ad4ba5	klammer	bonus
 04f0e96cc19c	gleichungen.reinquadratisch	t	cb39ad6def5f	sachaufgabe	uebung
 066f6387b651	gleichungen.reinquadratisch	t	03f6381aaa88	klammer	sicherung
@@ -15393,7 +15388,6 @@ ef49f2ced1a1	gleichungen.reinquadratisch	t	bc386baeca88	schaetzen	uebung
 f072e19a8450	gleichungen.reinquadratisch	t	a811964d1aa5	grundform	sicherung
 f1789627502a	gleichungen.reinquadratisch	t	d0cc792537bf	klammer	test
 f1d90eb972a6	gleichungen.reinquadratisch	t	5a073f5cf7ad	umformen	uebung
-f2985826c560	gleichungen.reinquadratisch	b	e8208a82ac76	umformen	uebung
 f579ac1ada52	gleichungen.reinquadratisch	t	28d5fffd5630	klammer	uebung
 f586cebc9301	gleichungen.reinquadratisch	t	0375010d34a2	grundform	uebung
 f748ad31fbc4	gleichungen.reinquadratisch	t	3cf252c7f5bf	sachaufgabe	test
@@ -17667,7 +17661,6 @@ bf07be216b66	groessen.verhaeltnisse	t	1e5d31f2a09e	proportion	sicherung
 c01b91b39338	groessen.verhaeltnisse	t	903c0ae8d496	aufteilen	uebung
 c25d22b7c050	groessen.verhaeltnisse	t	5e4394e25959	aenderung	uebung
 c2c8bf8b58a5	groessen.verhaeltnisse	t	0e94dcde394f	einheitsrate	test
-c3ee7194b35b	groessen.verhaeltnisse	b	b34ed07caa15	kuerzen	uebung
 c40f1d4142a0	groessen.verhaeltnisse	t	fba5f1ac5637	einheitsrate	uebung
 c45a79c79fa0	groessen.verhaeltnisse	t	a3020b24b606	kuerzen	uebung
 c90bd6b13929	groessen.verhaeltnisse	t	d843caf646e6	gleichwertig	sicherung
@@ -21415,7 +21408,6 @@ ff65bcf4d64c	sonder.optimierung	t	f03d27081d20	bereich	uebung
 9a3875081748	stochastik.bedingt	t	d7f81fe2de98	baum	uebung
 9b9c762e4980	stochastik.bedingt	t	3e3084f20bb4	formel	sicherung
 9e5f50f1152c	stochastik.bedingt	t	90715c708109	verstehen	sicherung
-9e8d0db5f1c5	stochastik.bedingt	b	706f25487f9c	verstehen	uebung
 a0688d3d09d4	stochastik.bedingt	t	7c39b19f28ba	verstehen	uebung
 a184202ed081	stochastik.bedingt	t	168d0af5266b	unabhaengig	bonus
 a22a03333e16	stochastik.bedingt	t	161213032e50	baum	uebung

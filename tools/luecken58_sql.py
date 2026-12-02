@@ -39,7 +39,7 @@ ETAPPEN = [
     (26, 2, 'faktor', 'graph', ['rs_I', 'rs_II_III'],
      {'name': 'Port Antonio', 'b': 18.179, 'l': -76.452, 'g': 3489005, 'gn': 'Port Antonio'}),
     (26, 1, 'verhaeltnis', 'geschickt', ['rs_I', 'rs_II_III'],
-     {'name': 'Trinidad', 'b': 21.8, 'l': -79.983, 'g': 3534915, 'gn': 'Trinidad'}),
+     {'name': 'Holguín', 'b': 20.887, 'l': -76.263, 'g': 3556969, 'gn': 'Holguín'}),
     (99, 1, 'herleiten', 'trapez', ['gym_by'],
      {'name': 'Ambato', 'b': -1.249, 'l': -78.617, 'g': 3660689, 'gn': 'Ambato'}),
 ]
@@ -132,6 +132,7 @@ declare
   v_vor jsonb; v_nach jsonb; v_kinder jsonb := '[]'::jsonb; v_wo jsonb := '[]'::jsonb; v_stop text[] := '{}'; v_ziel jsonb := '[]'::jsonb; v_kurz jsonb;
   v_n_fb int := 0; v_n_lz int := 0; v_ab_vor int; v_ab_nach int; v_befund text[] := '{}'; v_zu record; v_nneu int := 0; v_gruppe text;
   v_w_vor jsonb; v_w_nach jsonb; v_err text; v_msg text; v_rb text; v_zd jsonb := '[]'::jsonb;
+  v_ft jsonb := '[]'::jsonb; v_ft_n int[] := '{0,0,0,0}'; v_ftm text := '';
 begin
   perform set_config('lock_timeout', '3s', true), set_config('statement_timeout', '300s', true);
   -- 0. Vorbedingungen
@@ -141,8 +142,9 @@ begin
      or to_regprocedure('schule.fehlbild_probeantwort(schule.aufgabe, text, integer, text)') is null or to_regprocedure('schule.fehlbild_finden(schule.aufgabe, jsonb)') is null
      or to_regprocedure('schule.thema_einheit(bigint)') is null or to_regprocedure('schule.kind_gruppe(bigint)') is null
      or to_regprocedure('schule.pflicht_lernziele(bigint, bigint)') is null
+     or to_regprocedure('schule.test_bereit(bigint, bigint)') is null
      or not exists (select 1 from information_schema.columns where table_schema = 'schule' and table_name = 'thema' and column_name = 'teil_stamm') then
-    raise exception 'LUECKEN58 ABBRUCH – nichts geändert: Voraussetzung fehlt (TL-S, RB-S, RD-S, aufgaben_einfuegen, pflicht_abgleichen, pflicht_lernziele)'; end if;
+    raise exception 'LUECKEN58 ABBRUCH – nichts geändert: Voraussetzung fehlt (FT-A: schule.test_bereit fehlt – FT-A vorher einspielen; sonst TL-S, RB-S, RD-S, aufgaben_einfuegen, pflicht_abgleichen, pflicht_lernziele)'; end if;
   create temp table if not exists kl_ziel (nr int primary key, lz text, anker text, th bigint, e bigint, land bigint, x jsonb, ohne_stadt boolean not null default false, ohne_kann boolean not null default false) on commit drop;
   create temp table if not exists kl_neu (id bigint primary key, nr int, lz text, x jsonb) on commit drop;
   create temp table if not exists kl_vor (k text primary key, v text) on commit drop;
@@ -352,13 +354,29 @@ MITTE = r"""
           fehler := fehler || format('Kind %s (%s): Pflicht von %s %s', x->>'l', v_gruppe, r.lz, case when (f->'pflicht') ? r.lz then 'gesetzt, soll nicht' else 'fehlt' end); end if;
       end loop;
     end loop;
+    -- FT-A (Prüfliste Punkte 2, 4, 9): je Kind und Teil Flugtest, Nachtragstest, test_bereit vorher/nachher, ungesehene Test-/Korrektur-Aufgabe
+    for f in select jsonb_array_elements(x->'teile') loop
+      v_b := (select y from jsonb_array_elements(v_v->'teile') y where y->'th' = f->'th');
+      if (f->>'flugtest')::boolean then v_ft_n[1] := v_ft_n[1] + 1; end if;
+      if (f->>'flugtest')::boolean and jsonb_array_length(f->'neue_pflicht') > 0 then v_ft_n[2] := v_ft_n[2] + 1; end if;
+      if (v_b->>'test_bereit')::boolean and not (f->>'test_bereit')::boolean then v_ft_n[3] := v_ft_n[3] + 1; end if;
+      if (f->>'flugtest')::boolean and jsonb_array_length(f->'neue_pflicht') > 0 and jsonb_array_length(f->'ungesehen_fehlt') > 0 then v_ft_n[4] := v_ft_n[4] + 1; end if;
+      if (f->>'flugtest')::boolean or jsonb_array_length(f->'neue_pflicht') > 0 or ((v_b->>'test_bereit')::boolean and not (f->>'test_bereit')::boolean) or (f->>'test_laeuft')::boolean then
+        v_ft := v_ft || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teil', f->'th', 'flugtest_bestanden', (f->>'flugtest')::boolean, 'test_laeuft', (f->>'test_laeuft')::boolean,
+          'neue_pflicht', f->'neue_pflicht', 'nachtragstest_entsteht', (f->>'flugtest')::boolean and jsonb_array_length(f->'neue_pflicht') > 0,
+          'test_bereit_vorher', v_b->'test_bereit', 'test_bereit_nachher', f->'test_bereit', 'test_art_nachher', f->'test_art', 'ungesehen_fehlt', f->'ungesehen_fehlt');
+        v_ftm := v_ftm || format(' K%s/T%s%s%s%s', x->>'l', f->>'th', case when (f->>'flugtest')::boolean then ' FT' else '' end,
+                  case when jsonb_array_length(f->'neue_pflicht') > 0 then ' Pflicht+' || jsonb_array_length(f->'neue_pflicht') else '' end,
+                  case when (v_b->>'test_bereit')::boolean and not (f->>'test_bereit')::boolean then ' Test verliert' else '' end);
+      end if;
+    end loop;
     v_kinder := v_kinder || jsonb_build_object('kind', x->'l', 'gruppe', x->'gruppe', 'teile_vorher', v_v->'teile', 'teile_nachher', x->'teile',
                   'schuljahr_vorher', v_v->'sj', 'schuljahr_nachher', x->'sj', 'ziel_vorher', v_v->'ziel', 'ziel_nachher', x->'ziel');
   end loop;
   if cardinality(fehler) > 0 then raise exception 'LUECKEN58 ABBRUCH – nichts geändert: %', array_to_string(fehler, ' | '); end if;
   v_kurz := jsonb_build_object('zustand', case v_zustand when 'alt' then 'eingespielt' else 'schon eingespielt, nichts geändert' end,
     'schreiber_commit', '@@COMMIT@@', 'einheiten', (select jsonb_object_agg(lz, jsonb_build_object('thema', th, 'einheit', e, 'land', land)) from kl_ziel),
-    'aufgaben', v_nneu, 'fehlbilder_neu', v_n_fb, 'lernziel_zeilen_neu', v_n_lz, 'wieder_offen', jsonb_array_length(v_wo), 'vorpruefung', to_jsonb(v_befund),
+    'ft_a', v_ft, 'aufgaben', v_nneu, 'fehlbilder_neu', v_n_fb, 'lernziel_zeilen_neu', v_n_lz, 'wieder_offen', jsonb_array_length(v_wo), 'vorpruefung', to_jsonb(v_befund),
     'zuordnungen_der_teile', (select jsonb_object_agg(q.th, q.z) from (select z0.thema_id th, jsonb_agg(jsonb_build_object('eintrag', z0.eintrag_id, 'pruefstatus', z0.pruefstatus, 'etappen', z0.etappen) order by z0.eintrag_id) z
                                from schule.zuordnung z0 where z0.thema_id in (select th from kl_ziel) group by z0.thema_id) q));
   if jsonb_array_length(v_wo) > 0 then v_stop := v_stop || format('ein geflogener Flug würde wieder offen: %s', left(v_wo::text, 400)); end if;
@@ -373,14 +391,15 @@ SCHLUSS_PROBE = r"""
   -- Nach dem Rollback: Schreib-Zähler wie vorher? (zählt auch in einer umschließenden Untertransaktion richtig, weil nur Daten verglichen werden)
   v_w_nach := pg_temp.kl_zaehler();
   v_rb := case when v_w_nach = v_w_vor then 'ok' else 'FEHLT: ' || (select string_agg(k, ',') from jsonb_each_text(v_w_nach) n(k, v) where v_w_vor->>k is distinct from n.v) end;
+  raise notice 'L58 FT-A je Kind: %', v_ft::text;
   raise notice 'L58 Bericht – Kurz: % – Stopp: % – wieder offen: % – je Kind: % – Zähler vorher %, nachher %', v_kurz::text, array_to_string(v_stop, ' | '), v_wo::text, v_kinder::text, v_w_vor::text, v_w_nach::text;
   v_msg := case
     when v_err is distinct from 'L58_ENDE' then format('L58 PROBELAUF NICHT bestanden: %s', coalesce(v_err, '?'))
     when cardinality(v_stop) > 0 then format('L58 PROBELAUF NICHT bestanden (Einspielen würde abbrechen): %s', array_to_string(v_stop, ' | '))
     when v_rb <> 'ok' then 'L58 PROBELAUF NICHT bestanden: Rollback unvollständig'
     else 'L58 PROBELAUF bestanden' end;
-  v_msg := left(v_msg, 330) || format(' – Zustand %s, %s Aufgaben, %s Fehlbilder neu, wieder offen %s, Rollback %s (nichts eingespielt)',
-                                      coalesce(v_zustand, '?'), v_nneu, v_n_fb, jsonb_array_length(v_wo), left(v_rb, 60));
+  v_msg := left(v_msg, 240) || format(' – Zustand %s, %s Aufgaben, %s Fehlbilder neu, wieder offen %s, Rollback %s (nichts eingespielt) – FT-A: Flugtest bestanden %s, Nachtrag entsteht %s, Test verliert %s, ungesehen fehlt %s;%s',
+                                      coalesce(v_zustand, '?'), v_nneu, v_n_fb, jsonb_array_length(v_wo), left(v_rb, 40), v_ft_n[1], v_ft_n[2], v_ft_n[3], v_ft_n[4], left(v_ftm, 150));
   raise exception '%', left(v_msg, 590);
 end $l58$;
 """
@@ -500,6 +519,14 @@ begin
       t := t || jsonb_build_object('th', z.th, 'stufe', st->>'stufe', 'etappen', st->'etappen', 'gelandet', st->'gelandet',
               'route', (select r.status from schule.route r join schule.einheit e on e.id = z.e where r.lernender_id = l.id and r.block_id = e.block_id and r.art = 'normal' order by r.id limit 1),
               'pflicht', to_jsonb(v_pf),
+              'flugtest', exists (select 1 from schule.testsitzung ts where ts.lernender_id = l.id and ts.einheit_id = z.e and ts.art = 'blocktest' and ts.status = 'abgeschlossen'),
+              'test_laeuft', exists (select 1 from schule.testsitzung ts where ts.lernender_id = l.id and ts.einheit_id = z.e and ts.status = 'laeuft'),
+              'test_bereit', (schule.test_bereit(l.id, z.e)->>'test_bereit')::boolean, 'test_art', schule.test_bereit(l.id, z.e)->>'test_art',
+              'neue_pflicht', coalesce((select jsonb_agg(k.lz order by k.nr) from kl_ziel k where k.e = z.e and k.lz = any(coalesce(v_pf, '{}'))), '[]'::jsonb),
+              'ungesehen_fehlt', coalesce((select jsonb_agg(k.lz order by k.nr) from kl_ziel k where k.e = z.e and k.lz = any(coalesce(v_pf, '{}'))
+                  and not exists (select 1 from schule.aufgabe a where a.einheit_id = z.e and a.variante_gruppe = k.lz and a.pool in ('test', 'korrektur') and a.freigegeben
+                       and not exists (select 1 from schule.versuch v where v.lernender_id = l.id and v.aufgabe_id = a.id)
+                       and not exists (select 1 from schule.testsitzung x where x.lernender_id = l.id and a.id = any(x.aufgaben)))), '[]'::jsonb),
               'pflicht_offen', (select count(*) from unnest(coalesce(v_pf, '{}')) p where not exists (select 1 from schule.karte_stand k where k.lernender_id = l.id and k.einheit_id = z.e and k.lernziel = p and (k.sitzt or k.gesetzt_am is not null))
                                                                          and not exists (select 1 from schule.lernziel_stand s where s.lernender_id = l.id and s.einheit_id = z.e and s.lernziel = p and s.status in ('nachgewiesen', 'korrigiert', 'gesichert'))),
               'korrektur_offen', (select count(*) from schule.lernziel_stand s where s.lernender_id = l.id and s.einheit_id = z.e and s.status = 'fehler'));

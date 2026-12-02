@@ -122,13 +122,24 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
   (4, 'teiler', 'auswahl', '{"text": "Bestand auswahl"}', '["a", "b", "c"]', '{"index": 1}', 't', 'w', 2),
   (4, 'teiler', 'luecken', '{"text": "Bestand luecken"}', null, '{"werte": [3, 4, 5]}', 't', 'w', 3);""")
         pg.paket((AUS / 'rb_s_einspielen.sql').read_text(encoding='utf-8'))
+        pg.sql("alter table schule.testsitzung add column art text, add column aufgaben bigint[];"
+               "alter table schule.aufgabe add column if not exists freigegeben boolean not null default true;")
         pg.sql(daten())
+        # FT-A-ATTRAPPE (vereinfacht): test_bereit = kein laufender Test und alle Etappen der Einheit sitzend; Art blocktest / nachtrag
+        pg.sql("""create function schule.test_bereit(p_l bigint, p_e bigint) returns jsonb language sql stable set search_path to '' as $f$
+  select jsonb_build_object('test_bereit', not exists (select 1 from schule.testsitzung t where t.lernender_id = p_l and t.einheit_id = p_e and t.status = 'laeuft')
+      and not exists (select 1 from schule.einheit e, jsonb_array_elements(e.inhalt->'etappen') q where e.id = p_e and not exists
+          (select 1 from schule.karte_stand k where k.lernender_id = p_l and k.einheit_id = p_e and k.lernziel = q->>'lernziel' and k.sitzt)),
+    'test_art', case when exists (select 1 from schule.testsitzung t where t.lernender_id = p_l and t.einheit_id = p_e and t.art = 'blocktest' and t.status = 'abgeschlossen') then 'nachtrag' else 'blocktest' end) $f$;
+insert into schule.testsitzung (lernender_id, einheit_id, status, abgeschlossen_am, art) values (1, 93, 'abgeschlossen', now() - interval '3 days', 'blocktest');""")
         z0 = w(pg, KT.ZAEHLEN)
         # 1. Probe grün: Meldung unter 600 Zeichen, Rollback ok, nichts geändert
         out = pg.paket(probe, 'L58 PROBELAUF bestanden')
         m = meldung(out)
         assert len(m) < 600 and 'Rollback ok' in m and '150 Aufgaben' in m and 'Zustand alt' in m, m
         assert 'L58 Bericht' in out and w(pg, KT.ZAEHLEN) == z0
+        assert 'FT-A: Flugtest bestanden 1, Nachtrag entsteht 1, Test verliert 1, ungesehen fehlt 0' in m, m
+        assert 'K1/T99 FT Pflicht+1' in m and '"nachtragstest_entsteht": true' in out and '"flugtest_bestanden": true' in out, (m, out[-1500:])
         # 2. Probe in einer umschließenden Untertransaktion: Zähler richtig, Meldung gleich
         o = pg.sql("do $w$ begin begin execute $rbpaketinhalt$" + probe + "$rbpaketinhalt$; exception when others then raise notice 'SUBMELDUNG %', sqlerrm; end; end $w$;")
         sm = [x for x in o.splitlines() if 'SUBMELDUNG' in x]
@@ -145,6 +156,10 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         assert w(pg, KT.ZAEHLEN) == z1
         pg.sql("delete from schule.karte_stand where lernender_id = 1 and einheit_id = 93 and lernziel in ('dreieck', 'trapez'); update schule.route set status = 'offen' where lernender_id = 1 and block_id = 8;")
         assert w(pg, KT.ZAEHLEN) == z0
+        pg.sql("alter function schule.test_bereit(bigint, bigint) rename to test_bereit_x;"
+               + f"\ndo $rbpaket$ begin execute $rbpaketinhalt${probe}$rbpaketinhalt$; end $rbpaket$;", 'FT-A: schule.test_bereit fehlt')
+        pg.sql("alter function schule.test_bereit(bigint, bigint) rename to test_bereit_x;"
+               + f"\ndo $rbpaket$ begin execute $rbpaketinhalt${einsp}$rbpaketinhalt$; end $rbpaket$;", 'FT-A: schule.test_bereit fehlt')
         # 4. Negativfälle (Einspielen bricht ab, nichts geändert; Probe meldet NICHT bestanden mit unter 600 Zeichen)
         for vor, text in (
                 ("insert into schule.testsitzung (lernender_id, einheit_id, status) values (3, 67, 'laeuft');", 'offene Test-Sitzung'),
@@ -199,7 +214,7 @@ insert into schule.aufgabe (einheit_id, variante_gruppe, antworttyp, frage, antw
         assert w(pg, "select string_agg(lernziel || ':' || reihenfolge, ',' order by reihenfolge) from schule.reise_stadt where land_id = 3;") == \
             'erkennen:1,vervielfachen:2,pruefen:3,graph:4,faktor:5'
         assert w(pg, "select string_agg(name, ',' order by name) from schule.reise_stadt where lernziel in ('zahlenfolge', 'graph', 'faktor', 'verhaeltnis', 'herleiten');") \
-            == 'Ambato,Biel/Bienne,Mandeville,Port Antonio,Trinidad'
+            == 'Ambato,Biel/Bienne,Holguín,Mandeville,Port Antonio'
         assert w(pg, "select count(*) from schule.reise_abweichung where thema_id in (18, 26, 276, 99);") == '0'
         assert w(pg, "select string_agg(eintrag_id || ':' || coalesce(array_to_string(etappen, '+'), ''), ',' order by eintrag_id) from schule.zuordnung;") == '31:a1,85:parallelogramm+dreieck+trapez,572:'
         assert w(pg, "select count(*) from schule.einheit where status = 'freigegeben';") == '6'

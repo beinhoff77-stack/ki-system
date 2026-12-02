@@ -1,6 +1,10 @@
 // lernen-api (Werkstatt #150, Claude): Schnittstelle der App für „Lernen Schule“.
 // Gleiche Anmeldung wie app-api (Sitzungs-Token -> app.sitzung), ruft nur die api.schule_*-Funktionen als council_mcp auf.
 // Die Datenbank prüft Zugriff (schule.zugriff) und Sichtbarkeit (Entwürfe nur fürs Testkind) bei jeder Aktion.
+// v0.10.1 (vorbereitet, NICHT ausgeliefert; erst nach DAUER-S = 20261219_dauer_s_antwortdauer.sql in der Datenbank): schule_uebung_pruefen und
+//         schule_test_antwort nehmen optional dauer_ms (ganze Zahl, ms) und dauer_unterbrochen (boolean) an und legen sie als transaktionslokale Einstellung
+//         schule.antwort_dauer / schule.antwort_unterbrochen ab; der Trigger versuch_dauer speichert sie an der Antwort. Sonst unverändert gegenüber 0.10.0.
+//         Ohne DAUER-S in der Datenbank schadet die Einstellung nicht (niemand liest sie).
 // v0.10.0 (vorbereitet, NICHT ausgeliefert; erst nach ADVENT-S = 20261209_advent_s.sql in der Datenbank): Adventskalender – Kind: schule_advent_stand,
 //         schule_advent_oeffnen, schule_advent_tuer_lesen, schule_advent_gutscheine, schule_advent_einloesen, schule_advent_tauschen; Eltern: schule_advent_eltern,
 //         schule_advent_belegung_lesen, schule_advent_belegung_setzen, schule_advent_gutschein_eltern, schule_advent_protokoll. Rechte prüft die Datenbank
@@ -27,14 +31,14 @@ import { Hono } from 'npm:hono@^4.9.7'
 import postgres from 'npm:postgres@3.4.5'
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { prepare: false, max: 3, idle_timeout: 20 })
-const VERSION = '0.10.0'
+const VERSION = '0.10.1'
 
 const AKTIONEN: Record<string, string[]> = {
   schule_uebersicht: [],
   schule_einheit_lesen: ['lernender_id', 'einheit_id'],
-  schule_uebung_pruefen: ['lernender_id', 'aufgabe_id', 'antwort', 'client_id?', 'hilfe?'],
+  schule_uebung_pruefen: ['lernender_id', 'aufgabe_id', 'antwort', 'client_id?', 'hilfe?', 'dauer_ms?', 'dauer_unterbrochen?'],
   schule_test_starten: ['lernender_id', 'einheit_id', 'art?'],
-  schule_test_antwort: ['lernender_id', 'sitzung_id', 'aufgabe_id', 'antwort', 'client_id?'],
+  schule_test_antwort: ['lernender_id', 'sitzung_id', 'aufgabe_id', 'antwort', 'client_id?', 'dauer_ms?', 'dauer_unterbrochen?'],
   schule_test_abschliessen: ['lernender_id', 'sitzung_id'],
   schule_konto: ['lernender_id'],
   schule_einloesen: ['lernender_id', 'belohnung_id'],
@@ -156,6 +160,11 @@ app.post('/aktion', async (c) => {
   try {
     const r = await sql.begin(async (tx) => {
       await tx`set local role council_mcp`
+      if (name === 'schule_uebung_pruefen' || name === 'schule_test_antwort') { // DAUER-S: Bearbeitungszeit an die Antwort (Prüfung 0 … 3 600 000 in der Datenbank)
+        const d = Number.isInteger(daten.dauer_ms) ? String(daten.dauer_ms) : ''
+        const u = typeof daten.dauer_unterbrochen === 'boolean' ? String(daten.dauer_unterbrochen) : ''
+        if (d || u) await tx`select set_config('schule.antwort_dauer', ${d}, true), set_config('schule.antwort_unterbrochen', ${u}, true)`
+      }
       const z = await tx.unsafe(`select api.${name}($1::text, $2::text::jsonb) as r`, [h, JSON.stringify(daten)])
       return z[0].r
     })

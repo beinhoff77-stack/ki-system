@@ -2044,7 +2044,8 @@ test('I-2/LS: Eltern-Startseite – Wunsch als blauer Eintrag in „Zu tun“ (B
   assert.deepEqual(await page.locator('.lern-zutun li').evaluateAll((ls) => ls.map((l) => l.className.split(' ')[0])), ['zt-rot', 'zt-rot', 'zt-gelb', 'zt-blau', 'zt-blau']);
   assert.deepEqual(await w.getByRole('button').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label'))), ['Bestätigen: Kind A – Eis', 'Ablehnen: Kind A – Eis'], 'eindeutige Namen');
   await page.locator('.lst-zt-mehr').click(); // wieder 4 Zeilen
-  const b = await page.locator('.lst-unten').boundingBox();
+  // 0.99.2: gemessen wird „Nachschlagen“ (Vorgabe „bis Nachschlagen“); „Verwalten“ daneben darf mit der zweizeiligen Projektplan-Zeile tiefer reichen
+  const b = await page.locator('.lst-nach').boundingBox();
   await page.screenshot({ path: path.join(root, 'test-results/i2-eltern-1440.png') });
   assert.ok(b.y + b.height <= 900, 'Zu tun, Kacheln, Nachschlagen ohne Rollen: Unterkante ' + Math.round(b.y + b.height));
   await page.locator('.lst-zt-mehr').click();
@@ -3211,7 +3212,7 @@ test('WD/Vorgabe 1: Ansage „Vorher kurz einchecken“ – Bordkarten, Minuten,
     const { page } = await setup(t, { gestaltung: 'nacht' }); const srv = wdhServer({ runde, faellig: 41 }); await page.route('**/functions/v1/lernen-api/**', srv.route);
     await page.goto(origin + '/#/reise/1');
     const ansage = page.locator('.lr-checkin-ansage'); await ansage.waitFor();
-    assert.match(await ansage.innerText(), new RegExp(`Vorher kurz einchecken[\\s\\S]*${runde} Bordkarten von früher · etwa ${Math.ceil(runde / 2)} Minuten`));
+    assert.match(await ansage.innerText(), new RegExp(`Vorher kurz einchecken[\\s\\S]*${runde} Bordkarten von früher · etwa ${runde * 2} Minuten`));
     assert.deepEqual(await kofferZustand(ansage.locator('.lr-koffer')), paeckchen);
     assert.equal((await page.locator('.lr-einsteigen-knopf').innerText()).replace(/\s+/g, ' ').trim(), 'Weiter geht’s ›');
     assert.doesNotMatch(await page.locator('#main').innerText(), /41|Wiederholungen offen|warten noch/, 'keine Rückstandszahl, keine wartenden Etappen');
@@ -3231,7 +3232,7 @@ test('WD/Vorgabe 2–3 + WD-S 2: Check-in „3 von 9“, Koffer gold/rötlich, +
   // unterbrechen: Pause → Startseite zeigt „Check-in fortsetzen“ mit Stand; zurück geht es bei 2 von 3 weiter
   await page.getByRole('link', { name: 'Pause – später weiter einchecken' }).click();
   const ansage = page.locator('.lr-checkin-ansage'); await ansage.waitFor();
-  assert.match(await ansage.innerText(), /Check-in fortsetzen[\s\S]*Noch 2 von 3 Bordkarten von früher · ganz kurz/);
+  assert.match(await ansage.innerText(), /Check-in fortsetzen[\s\S]*Noch 2 von 3 Bordkarten von früher · etwa 4 Minuten/);
   await page.goto(origin + '/#/wiederholen/1'); await page.getByText('CHECK-IN · 2 VON 3').waitFor();
   assert.deepEqual(await kofferZustand(page.locator('.lr-koffer')), ['da,jetzt,-']);
   await wdhAntworten(page, false);
@@ -3730,11 +3731,11 @@ test('FP-4: Info-Seite „Sterne“ nach der Vorgabe', async (t) => {
 
 // ---------- 0.87.2: Nachprüfung Kinderansicht 22.11. (S1, S2, K2, K3) – Handy 360×640 und 400×860 ----------
 for (const [b, h] of [[360, 640], [400, 860]]) {
-  test(`0.87.2 S1 (${b}×${h}): Check-in-Ansage direkt unter der Abflugtafel, Zeile „Erst 9 Bordkarten Check-in · ca. 5 Min.“ über dem festen Knopf im Blick`, async (t) => {
+  test(`0.87.2 S1 (${b}×${h}): Check-in-Ansage direkt unter der Abflugtafel, Zeile „Erst 9 Bordkarten Check-in · ca. 18 Min.“ (0.99.2: 2 Min. je Karte) über dem festen Knopf im Blick`, async (t) => {
     const { page } = await setup(t, { gestaltung: 'nacht' }); const srv = wdhServer({ runde: 9, faellig: 20 }); await page.route('**/functions/v1/lernen-api/**', srv.route);
     await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/reise/1');
     const zeile = page.locator('.lr-dock-ansage'); await zeile.waitFor();
-    assert.equal(await zeile.innerText(), 'Erst 9 Bordkarten Check-in · ca. 5 Min.');
+    assert.equal(await zeile.innerText(), 'Erst 9 Bordkarten Check-in · ca. 18 Min.');
     const z = await zeile.boundingBox(); const k = await page.locator('.lr-einsteigen-knopf').boundingBox();
     assert.ok(z.y >= 0 && z.y + z.height <= k.y + 1 && k.y + k.height <= h, `im Bild, über dem Knopf: ${JSON.stringify([z, k])}`);
     assert.ok(z.height < 30, 'eine Zeile');
@@ -6235,9 +6236,9 @@ function ruSwLaden() {
 test('RU Nachbesserung: Service Worker – Regel-Daten nicht in der Vorab-Liste; Matrix Pfadart × 200/503/429/404/410/Netzabbruch × mit/ohne Cache', async () => {
   const { quelle, huelle } = ruSwLaden();
   assert.ok(!huelle.some((x) => x.includes('regeln-universum')), 'nicht in der Vorab-Liste');
-  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.1') && huelle.includes('./lernen-regeln.css?v=0.99.1'));
+  assert.ok(huelle.includes('./lernen-regeln.js?v=0.99.2') && huelle.includes('./lernen-regeln.css?v=0.99.2'));
   assert.match(quelle, /'v\d+'/);
-  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.1', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
+  const PFADE = { daten: 'https://x.test/app/daten/regeln-universum.json?v=0.99.2', huelle: 'https://x.test/app/index.html', karte: 'https://x.test/app/karte/welt.json', api: 'https://y.test/functions/v1/lernen-api/aktion' };
   // Erwartete Antwort und ob der Eintrag danach noch (bzw. neu) im Cache ist
   const soll = (art, antwort, mitCache) => {
     if (art === 'api') return ['nicht bearbeitet', mitCache]; // außerhalb: der Worker greift nicht ein
@@ -7539,7 +7540,7 @@ test('LS: Kachel je Kind – fünf Zeilen (Woche mit Textalternative, Aufgaben, 
   assert.deepEqual(await nach.getByRole('link').allInnerTexts(), ['Lehrplan', 'Regeln', 'Expeditionen', 'Meine Aufträge', 'So funktioniert’s']);
   assert.deepEqual(await nach.getByRole('link').evaluateAll((as) => as.map((x) => x.getAttribute('href'))), ['#/lehrplan', '#/regeln', '#/expeditionen', '#/lernauftraege', '#/info']);
   assert.equal(await page.locator('#' + await nach.getByRole('link', { name: 'Meine Aufträge' }).getAttribute('aria-describedby')).innerText(), 'keiner offen, 1 neue Antwort');
-  assert.deepEqual(await page.locator('.lst-verw').getByRole('link').evaluateAll((as) => as.map((x) => x.textContent + ' ' + x.getAttribute('href'))), ['Eigene Lernen-Seite ↗ lernen/', 'Testkind #/reise/3', 'Zugänge #/zugaenge']);
+  assert.deepEqual(await page.locator('.lst-verw').getByRole('link').evaluateAll((as) => as.map((x) => x.textContent + ' ' + x.getAttribute('href'))), ['Eigene Lernen-Seite ↗ lernen/', 'Testkind #/reise/3', 'Zugänge #/zugaenge', 'Projektplan https://claude.ai/artifact/Cs3wuLuy1aqB3zaqiPAgLW']);
   for (const [b, h] of [[1280, 900], [820, 1180], [390, 844]]) {
     await page.setViewportSize({ width: b, height: h }); await page.waitForTimeout(100);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${b}: Querrollen`);
@@ -9860,7 +9861,7 @@ test('1347: Vorlesetext bei „hinterher“ ohne Prognose – Kalendergrund (Zie
 });
 // 1337: zwischengespeicherte Altversion (Service Worker) – alte App 0.99.0 + neuer Server, dann Wechsel auf die neue App (+ alter Server)
 const ZD_ALT_STAND = process.env.ZD_ALT_STAND || '27dc61db'; // lernen-app mit 0.99.0 / v194
-test('1337: Service Worker – alte App 0.99.0 (aus dem Cache) mit neuem Server (gestartet, Tempo 0): kein Fehler, Stempel „ZIEL“ ohne VERSPÄTET; danach Wechsel auf 0.99.1 (v195): neutral, kein „du: 0“; neue App mit altem Server: wie bisher', async (t) => {
+test('1337: Service Worker – alte App 0.99.0 (aus dem Cache) mit neuem Server (gestartet, Tempo 0): kein Fehler, Stempel „ZIEL“ ohne VERSPÄTET; danach Wechsel auf die aktuelle App (ab 0.99.1): neutral, kein „du: 0“; neue App mit altem Server: wie bisher', async (t) => {
   const { execSync } = require('node:child_process'); const alt = `/tmp/zd-alt-app-${ZD_ALT_STAND}`;
   if (!fs.existsSync(path.join(alt, 'sw.js'))) { fs.mkdirSync(alt, { recursive: true }); execSync(`git -C ${JSON.stringify(root)} archive ${ZD_ALT_STAND} | tar -x -C ${JSON.stringify(alt)}`, { maxBuffer: 1 << 30 }); }
   assert.match(fs.readFileSync(path.join(alt, 'sw.js'), 'utf8'), /'v194'/, 'Altstand ist 0.99.0');
@@ -9876,9 +9877,10 @@ test('1337: Service Worker – alte App 0.99.0 (aus dem Cache) mit neuem Server 
   console.log(`# 1337 alte App 0.99.0 + neuer Server (gestartet, Tempo 0): „${altTx}“ · Vorlesen: „${await page.locator('.lr-zd').getAttribute('aria-label')}“`);
   await page.screenshot({ path: `${ZD_FIX}/1337-sw-alte-app-neuer-server-1366x768.png` });
   // Server liefert jetzt 0.99.1: der Service Worker holt sich die neue Hülle (skipWaiting/claim), alte Caches werden gelöscht
-  swWurzel = null; await page.reload(); await page.waitForFunction(async () => { const k = await caches.keys(); return k.some((x) => x.endsWith('v195')) && !k.some((x) => x.endsWith('v194')); }, null, { timeout: 15000 });
+  const cacheNeu = fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/CACHE_PREFIX \+ '(v\d+)'/)[1], verNeu = fs.readFileSync(path.join(root, 'app.js'), 'utf8').match(/APP_VERSION = '([^']+)'/)[1];
+  swWurzel = null; await page.reload(); await page.waitForFunction(async (neu) => { const k = await caches.keys(); return k.some((x) => x.endsWith(neu)) && !k.some((x) => x.endsWith('v194')); }, cacheNeu, { timeout: 15000 });
   await page.reload(); await page.waitForFunction(() => !!navigator.serviceWorker.controller); const zd = page.locator('.rk-karte > .lr-zd'); await zd.waitFor(); await page.waitForTimeout(300);
-  assert.equal(await page.evaluate(() => document.getElementById('ver')?.textContent || ''), 'v0.99.1'); assert.equal(await zd.evaluate((x) => x.classList.contains('lr-zd-neutral')), true);
+  assert.equal(await page.evaluate(() => document.getElementById('ver')?.textContent || ''), 'v' + verNeu); assert.equal(await zd.evaluate((x) => x.classList.contains('lr-zd-neutral')), true);
   await zd.click(); assert.doesNotMatch((await zd.innerText()) + await zd.getAttribute('aria-label'), ZD_NULL); await page.screenshot({ path: `${ZD_FIX}/1337-sw-neue-app-neuer-server-1366x768.png` });
   // neue App + alter Server (0.99.0-Antwort ohne start_tag/seit_start): Ankunft/VERSPÄTET wie bisher
   aktuell = altSrv; await page.reload(); const z2 = page.locator('.rk-karte > .lr-zd'); await z2.waitFor(); await page.waitForTimeout(300); await z2.click();
@@ -9893,4 +9895,109 @@ test('1337: breite Karte (2560 und 1920) – Einblendung im Kartenrahmen oben li
       await page.screenshot({ path: `${ZD_FIX}/1337-breit-${name}-${b}x${h}.png` }); await page.close(); }
     for (const n of ['gestartet', 'hinterher']) { assert.equal(r[n].imRahmen, true); assert.ok(r[n].links < 30, `${b} ${n}: oben links`); assert.ok(Math.abs(r[n].w - r['ohne-ziel'].w) < 1 && Math.abs(r[n].h - r['ohne-ziel'].h) < 1, `${b} ${n}: Karte gleich groß`); }
   }
+});
+
+// ---------- 0.99.2 / WD-6 App-Teil (inhalte/plan/wd6-schnittstelle.md), Check-in-Zeit, Heft-Symbol (HEFT-K7) ----------
+const WD6_FOTOS = '/home/claude/arbeit/wd6-fotos';
+test('WD-6: lernMischWahl – mit Server-Reihenfolge (rang) immer die erste Karte, nichts umsortiert; ohne rang (heutiger Server) wie bisher nach Quelle', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/reise/1'); await page.getByRole('heading', { name: /Abflüge/ }).waitFor();
+  const r = await page.evaluate(() => {
+    const mitRang = () => [{ id: 1, quelle: 'aelter', rang: 1, faellig: true }, { id: 2, quelle: 'kontinent', rang: 2 }, { id: 3, quelle: 'flug', rang: 3 }, { id: 4, quelle: 'flug', rang: 4 }, { id: 5, quelle: 'aelter', rang: 5 }];
+    const ohne = () => mitRang().map(({ rang, faellig, ...x }) => x);
+    const lauf = (rest) => { const z = { n: 0 }; return [3, 6, 9, 12, 15].map((nr) => lernMischWahl(rest, { nr, jede: 3, ab: 0, gelandet: 0, zaehler: z })?.id); };
+    return { mit: lauf(mitRang()), ohne: lauf(ohne()) };
+  });
+  assert.deepEqual(r.mit, [1, 2, 3, 4, 5], 'Server-Reihenfolge');
+  assert.deepEqual(r.ohne, [3, 4, 1, 2, 5], 'heutiger Server: wie bisher (Flug zuerst, jede 3. älter)');
+});
+test('WD-6: Takt aus der Server-Liste (Stau: misch_jede 1, misch_ab 0 bei nur 1 gelandeten Etappe) schlägt die Flug-Felder; die fällige Karte mit rang 1 kommt zuerst; ohne neue Felder wie bisher keine Mischkarte', async (t) => {
+  const karten = (neu) => [{ ...zeig(AUFG[14]), stufe: 2, einheit_id: 2, quelle: 'aelter', stadt: 'New York', etappe: 'Große Zahlen lesen', ...(neu ? { rang: 1, faellig: true, misch_jede: 1, misch_ab: 0, stau: true } : {}) },
+    { ...zeig(AUFG[31]), stufe: 2, einheit_id: 3, quelle: 'flug', stadt: 'Rom', etappe: 'Brüche vergleichen', ...(neu ? { rang: 2, faellig: false, misch_jede: 1, misch_ab: 0, stau: true } : {}) }];
+  for (const neu of [true, false]) {
+    const misch = (aktion, e) => { if (aktion !== 'schule_einheit_lesen') return null; const x = neueRegel({ strahl: { sitzt: true } })(aktion, e);
+      x.mischkarten = karten(neu); x.misch_jede = 4; x.misch_ab = 3; return x; };
+    const { page } = await setup(t, { gestaltung: 'nacht', anpassen: misch }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    await page.getByText(/BORDKARTE 1/).waitFor(); await page.waitForTimeout(200); const kopf = await page.locator('.lr-bordkarte').innerText();
+    if (neu) { assert.match(kopf, /BORDKARTE 1 · AUS DEINER REISE/, 'Stau-Takt: gleich die erste Bordkarte ist eine Mischkarte'); assert.match(kopf, /Wie liest man 11/, 'rang 1 (Quelle „aelter“) vor „flug“'); }
+    else assert.doesNotMatch(kopf, /AUS DEINER REISE/, 'heutiger Server: Flug-Felder (ab 3 gelandeten) – keine Mischkarte');
+    await page.close(); }
+});
+test('0.99.2: Check-in-Ansage rechnet mit 2 Minuten je Karte (1 → ca. 2 Min., 9 → ca. 18 Min., 12 → ca. 24 Min.)', async (t) => {
+  const { page } = await setup(t, { gestaltung: 'nacht' }); await page.goto(origin + '/#/reise/1'); await page.getByRole('heading', { name: /Abflüge/ }).waitFor();
+  assert.deepEqual(await page.evaluate(() => [0, 1, 9, 12].map(lernCheckinMin)), [1, 2, 18, 24]);
+  for (const runde of [1, 12]) { const p2 = (await setup(t, { gestaltung: 'tag' })).page; const srv = wdhServer({ runde, faellig: 20 }); await p2.route('**/functions/v1/lernen-api/**', srv.route);
+    await p2.goto(origin + '/#/reise/1'); const z = p2.locator('.lr-dock-ansage'); await z.waitFor();
+    assert.equal(await z.innerText(), `Erst ${runde} ${runde === 1 ? 'Bordkarte' : 'Bordkarten'} Check-in · ca. ${runde * 2} Min.`);
+    assert.match(await p2.locator('#main').innerText(), new RegExp(`${runde} Bordkarten? von früher · etwa ${runde * 2} Minuten`), 'Check-in-Karte: gleiche Zeit'); await p2.close(); }
+});
+test('HEFT-K7: Aufgabe mit f.heft = true zeigt im Übungsbildschirm das Heft-Symbol mit „Im Heft zeichnen, dann Messwert eintragen“ (hell/dunkel, 360/820/1280); ohne das Feld nichts', async (t) => {
+  require('node:fs').mkdirSync(WD6_FOTOS, { recursive: true });
+  const heftKarte = { id: 701, lernziel: 'konstruierbar', antworttyp: 'zahl', stufe: 1, einheit_id: 2, quelle: 'aelter', stadt: 'New York', etappe: 'Dreiecke konstruieren', rang: 1, misch_jede: 1, misch_ab: 0,
+    frage: { text: 'Nimm Heft, Zirkel und Geodreieck. Zeichne das Dreieck ABC mit a = 6 cm, b = 5 cm und γ = 70°. Miss die Seite c (in cm, auf eine Nachkommastelle).', heft: true, einheit: 'cm' }, tipp: 'Erst die Seite a zeichnen.' };
+  const misch = (mitHeft) => (aktion, e) => { if (aktion !== 'schule_einheit_lesen') return null; const x = neueRegel({ strahl: { sitzt: true } })(aktion, e);
+    x.mischkarten = [mitHeft ? heftKarte : { ...heftKarte, frage: { ...heftKarte.frage, heft: undefined } }]; x.misch_jede = 4; x.misch_ab = 3; return x; };
+  for (const g of ['tag', 'nacht']) for (const [b, h] of [[360, 740], [820, 1180], [1280, 800]]) {
+    const { page } = await setup(t, { gestaltung: g, anpassen: misch(true) }); await page.setViewportSize({ width: b, height: h }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    const hw = page.locator('.lr-bordkarte .lern-heft-hinweis'); await hw.waitFor(); await page.waitForTimeout(200);
+    assert.equal(await hw.innerText(), 'Im Heft zeichnen, dann Messwert eintragen'); assert.equal(await hw.locator('svg').count(), 1, 'Symbol');
+    const m = await page.evaluate(() => { const x = document.querySelector('.lern-heft-hinweis'), k = document.querySelector('.lr-bordkarte'); const r = x.getBoundingClientRect(), kr = k.getBoundingClientRect(); const cs = getComputedStyle(x);
+      return { drin: r.left >= kr.left - 0.5 && r.right <= kr.right + 0.5, breite: document.documentElement.scrollWidth <= innerWidth, farbe: cs.color, grund: cs.backgroundColor, h: r.height }; });
+    assert.ok(m.drin && m.breite, `${g} ${b}: in der Karte, kein Querscrollen`); assert.notEqual(m.farbe, m.grund, 'lesbar'); assert.ok(m.h <= 60, `${g} ${b}: kompakt (${m.h})`);
+    await hw.evaluate((x) => x.scrollIntoView({ block: 'center' })); await page.waitForTimeout(150);
+    await page.screenshot({ path: `${WD6_FOTOS}/heft-uebung-${g === 'tag' ? 'hell' : 'dunkel'}-${b}x${h}.png` }); await page.close(); }
+  { const { page } = await setup(t, { gestaltung: 'tag', anpassen: misch(false) }); await page.setViewportSize({ width: 360, height: 740 }); await page.goto(origin + '/#/lerneinheit/1-1-ueben-1');
+    await page.locator(".lr-bordkarte .lern-frage", { hasText: "Nimm Heft" }).waitFor(); assert.equal(await page.locator('.lern-heft-hinweis').count(), 0, 'ohne f.heft kein Hinweis');
+    await page.screenshot({ path: `${WD6_FOTOS}/ohne-heft-feld-hell-360x740.png` }); await page.close(); }
+  for (const g of ['tag', 'nacht']) for (const [b, h] of [[360, 740], [820, 1180], [1280, 800]]) { // Check-in-Ansage mit neuer Zeit
+    const { page } = await setup(t, { gestaltung: g }); const srv = wdhServer({ runde: 9, faellig: 20 }); await page.route('**/functions/v1/lernen-api/**', srv.route); await page.setViewportSize({ width: b, height: h });
+    await page.goto(origin + '/#/reise/1'); await page.locator('.lr-dock-ansage').waitFor(); await page.waitForTimeout(300); await page.screenshot({ path: `${WD6_FOTOS}/checkin-zeit-${g === 'tag' ? 'hell' : 'dunkel'}-${b}x${h}.png` }); await page.close(); }
+});
+// 0.99.2 / Fehlermeldung Live 0.99.1: „Dazu im Regel-Universum:“-Link in der dunklen Ansicht weiße Fläche mit heller Schrift – Kontrast absichern
+const kontrastVon = (loc) => loc.evaluate((x) => {
+  const rgb = (s) => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  let e = x, bg = null; while (e) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && c.a > 0.5) { bg = c; break; } e = e.parentElement; }
+  bg = bg || { r: 255, g: 255, b: 255 }; const fg = rgb(getComputedStyle(x).color);
+  const L = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const [a, b] = [L(fg), L(bg)].sort((p, q) => q - p); return { kontrast: (a + 0.05) / (b + 0.05), fg: getComputedStyle(x).color, bg: `rgb(${bg.r}, ${bg.g}, ${bg.b})` }; });
+test('0.99.2: Link „Dazu im Regel-Universum“ (Erklären-Reiter, „Erklärung ansehen“ beim Üben) und „‹ Zurück“ im Blatt – hell und dunkel lesbar (Kontrast ≥ 4,5:1), 360/820/1280', async (t) => {
+  require('node:fs').mkdirSync(WD6_FOTOS, { recursive: true }); const tag = process.env.FOTO_TAG || 'nachher'; const fehler = [];
+  for (const g of ['nacht', 'tag']) for (const [b, h] of [[1280, 800], [820, 1180], [360, 740]]) {
+    const { page } = await app20Setup(t, { gestaltung: g }); await page.setViewportSize({ width: b, height: h });
+    const pruefe = async (loc, wo) => { const k = await kontrastVon(loc); if (k.fg === k.bg || k.kontrast < 4.5) fehler.push(`${g} ${b} ${wo}: ${k.kontrast.toFixed(2)} (${k.fg} auf ${k.bg})`); return k; };
+    await page.goto(origin + '/#/lerneinheit/1-1-erklaeren-1'); const link = page.locator('.lr-lernkarte .lr-ru-bezug-link'); await link.waitFor();
+    await pruefe(link, 'Erklären-Link'); await pruefe(page.locator('.lr-lernkarte .lr-ru-bezug-vor'), 'Erklären-Vortext');
+    await link.scrollIntoViewIfNeeded(); await page.waitForTimeout(150); await page.screenshot({ path: `${WD6_FOTOS}/ru-link-erklaeren-${tag}-${g === 'tag' ? 'hell' : 'dunkel'}-${b}x${h}.png` });
+    await link.hover(); await pruefe(link, 'Erklären-Link (Maus darüber)');
+    await link.click(); const blatt = page.locator('.ru-blatt'); await blatt.waitFor(); const zu = blatt.locator('.ru-blatt-zu'); await zu.waitFor(); await page.waitForTimeout(200);
+    await pruefe(zu, 'Blatt ‹ Zurück'); await page.screenshot({ path: `${WD6_FOTOS}/ru-blatt-${tag}-${g === 'tag' ? 'hell' : 'dunkel'}-${b}x${h}.png` }); await zu.click(); await blatt.waitFor({ state: 'detached' });
+    await page.goto(origin + '/#/lerneinheit/1-1-ueben-1'); await page.getByRole('button', { name: 'Erklärung ansehen' }).click(); const l2 = page.locator('.lr-nochmal .lr-ru-bezug-link'); await l2.waitFor();
+    await pruefe(l2, 'Üben-Link'); await l2.scrollIntoViewIfNeeded(); await page.waitForTimeout(150); await page.screenshot({ path: `${WD6_FOTOS}/ru-link-ueben-${tag}-${g === 'tag' ? 'hell' : 'dunkel'}-${b}x${h}.png` });
+    await page.close(); }
+  assert.deepEqual(fehler, []);
+});
+
+test('0.99.2: „Projektplan“ – nur im Eltern-Zugang (Startseite › Verwalten), externer Link mit target=_blank/rel=noopener und Zusatztext; nicht für Lehrer, nie für ein Kind; hell/dunkel 360/820/1280', async (t) => {
+  require('node:fs').mkdirSync(WD6_FOTOS, { recursive: true }); const URL_PLAN = 'https://claude.ai/artifact/Cs3wuLuy1aqB3zaqiPAgLW';
+  assert.match(fs.readFileSync(path.join(root, 'lernen.js'), 'utf8'), /const LERN_PROJEKTPLAN_URL = 'https:\/\/claude\.ai\/artifact\/Cs3wuLuy1aqB3zaqiPAgLW';/, 'benannte Konstante');
+  for (const dunkel of [false, true]) for (const [b, h] of [[360, 740], [820, 1180], [1280, 900]]) {
+    const { page } = await setup(t); if (dunkel) await page.emulateMedia({ colorScheme: 'dark' }); await page.setViewportSize({ width: b, height: h });
+    await page.goto(origin + '/#/lernen'); const a = page.locator('.lst-verw').getByRole('link', { name: 'Projektplan' }); await a.waitFor();
+    assert.equal(await a.getAttribute('href'), URL_PLAN); assert.equal(await a.getAttribute('target'), '_blank'); assert.equal(await a.getAttribute('rel'), 'noopener');
+    const erkl = page.locator('#' + await a.getAttribute('aria-describedby')); assert.equal(await erkl.innerText(), 'Öffnet den Plan in Claude (nur mit deiner Claude-Anmeldung sichtbar)');
+    const [ra, re] = [await a.boundingBox(), await erkl.boundingBox()]; assert.ok(re.y >= ra.y + ra.height - 2, `${b}: Zusatztext darunter`);
+    assert.ok(await erkl.evaluate((x) => x.scrollWidth <= x.clientWidth + 1), `${b}: Zusatztext nicht abgeschnitten`);
+    for (const x of [a, erkl]) { const k = await kontrastVon(x); assert.ok(k.kontrast >= 4.5, `${dunkel ? 'dunkel' : 'hell'} ${b}: Kontrast ${k.kontrast.toFixed(2)}`); }
+    await a.scrollIntoViewIfNeeded(); await page.waitForTimeout(150); await page.screenshot({ path: `${WD6_FOTOS}/projektplan-eltern-${dunkel ? 'dunkel' : 'hell'}-${b}x${h}.png` }); await page.close(); }
+  { // Eltern auf der eigenen Lernen-Seite: ebenfalls
+    const { page } = await setup(t, { lernSeite: true, rolle: 'eltern' }); await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
+    await page.goto(origin + '/lernen/#/lernen'); await page.locator('.lern-zutun').waitFor(); assert.equal(await page.getByRole('link', { name: 'Projektplan' }).count(), 1); await page.close(); }
+  { // Lehrer: nicht
+    const { page } = await setup(t, { lernSeite: true, rolle: 'lehrer' }); await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
+    await page.goto(origin + '/lernen/#/lernen'); await page.locator('.lern-zutun').waitFor(); await page.waitForTimeout(300);
+    assert.equal(await page.getByRole('link', { name: 'Projektplan' }).count(), 0, 'Lehrer: kein Projektplan'); assert.equal(await page.locator(`a[href="${URL_PLAN}"]`).count(), 0);
+    await page.screenshot({ path: `${WD6_FOTOS}/projektplan-lehrer-ohne-820.png`, fullPage: true }); await page.close(); }
+  { // Kind: nie (eigene Seite und Reise)
+    const { page } = await setup(t, { lernSeite: true, rolle: 'kind' }); await page.addInitScript(() => localStorage.setItem('lern_token', 't'.repeat(64)));
+    for (const adr of ['/lernen/#/lernen', '/lernen/#/reise/1', '/lernen/#/weg/1']) { await page.goto(origin + adr); await page.waitForTimeout(800); assert.equal(await page.locator(`a[href="${URL_PLAN}"]`).count(), 0, `Kind ${adr}`); }
+    await page.close(); }
 });

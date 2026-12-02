@@ -62,3 +62,13 @@ eingespielt, Antwortprobe im Paket, Vorrat je Etappe gleich, zweiter Lauf schon 
   übrigen Kennungen unverändert. Zum Klären: `select id, freigegeben, md5(frage::text), frage->'grafik' from schule.aufgabe where id in (25041, 27838, 25053, 27836);`
 - Pakete (mit Kennnummer-Probe): `tools/tests/aus/bb8/bestand_berichtigung8{a,b}_{probe,einspielen}.sql`. Erwarteter Bericht BB8A: 90 / 90 / Regeln 90 /
   Fehlbilder 270 / Einheiten 50; BB8B: 32 / 32 / 29 / 96 / 20. Teil b: Plätze ab 90 010 (max_r unbekannt; das Paket prüft, dass der Platz frei ist).
+
+## Nach den Live-Probeläufen (02.12.)
+- BB8A-Probelauf live bestanden (90 Paare, 0 Befunde). Paket unverändert.
+- BB8B-Probelauf live: Abbruch „Einheit ist nicht freigegeben“ bei 8 Paaren. **Ausgesetzt – Einheit nicht freigegeben** (die Kinder sehen diese Einheiten
+  nicht): BB8-006 (Einheit 69), BB8-042 und -043 (71), BB8-044 (73), BB8-077 und -078 (74), BB8-088 (79), BB8-096 (82). Ersatz liegt in `inhalt.py`
+  (Feld `aus`), Kennung und Platz sind reserviert (`abbildung.json`, ausgesetzt). BB8B neu mit 24 Paaren: erwarteter Bericht 24 / 24 / Regeln 21 /
+  Fehlbilder 72 / Einheiten 14.
+- Nur die BB8B-Probe: Schreibprüfung auch in einer Untertransaktion richtig (Zeilen mit age(xmin) ≤ 0 und pg_xact_status = in progress statt xmin = oberste
+  xid), Abschlussmeldung unter 600 Zeichen (ohne alte_ids, Trigger-Liste, Grenzen). Der Test lässt die Probe zusätzlich in einem umschließenden
+  EXCEPTION-Block laufen.

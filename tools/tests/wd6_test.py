@@ -10,7 +10,9 @@ Teil 2 (lokales PostgreSQL, NACHBAU mit erfundenen Daten – NICHT die echte Dat
   (Takt an jeder Karte); kein Doppel Check-in/Mischkarte; Heft-Aufgaben (zaehlt = nein) und Sperre 3 Lerntage bleiben ausgenommen; Fehlerkarten zuerst;
   Testaufgaben: Flugtest richtig = Sprung um eine Stufe (fällig: Wiederholung mit Sternen, Runde abgehakt, Ablegen; nicht fällig: ohne Sterne; heute schon
   geübt: trotzdem; je Etappe und Testsitzung einmal), falsch, mit Tipp, 2. Anlauf, Korrektur/Nachtest (Standard aus, zuschaltbar), Heft, letzte Stufe nicht
-  fällig, abgelegt, nicht gelandet, Liste leer; Check-in-Regeln 12/10 -> 8/6; Abbruchfälle des Pakets.
+  fällig, abgelegt, nicht gelandet, Liste leer; Check-in-Regeln 12/10 -> 8/6;
+  Erlass (direkt/sauber/sturm/ohne Art/gesetzt/Tipp, Weg Check-in/Mischkarte/Flugtest, Obergrenze wdh_spruenge_max mit Flugtest-Sprung davor/danach, Fehler danach,
+  Erlass-Sterne an/aus, Zurücksetzen beim Wiederöffnen, Bestand vor_wd6 / offener Anspruch); Abbruchfälle des Pakets.
 Aufruf: python3 -I tools/tests/wd6_test.py   (endet mit OK)
 """
 import json
@@ -64,13 +66,10 @@ def teil1():
         assert not re.search(r'(?im)^\s*(begin|commit|rollback)\s*;', code)
         assert code.strip().startswith('do $wd6$') and code.strip().endswith('end $wd6$;')
         assert "perform set_config('lock_timeout', '3s', true)" in code
-        assert 'wdh_erlass' not in code            # Umfang: kein Erlass
     st = E.stand()
     for f in E.GEAENDERT:
         assert st[f][0] == E.ALT_LIVE[f] and st[f][0] in einsp and st[f][1] in einsp
-    # Der Erlass ist vollständig draußen (nur als Idee in der Schnittstellen-Notiz); karte_wdh_ereignis wird nicht ersetzt
-    assert 'create or replace function schule.karte_wdh_ereignis' not in einsp
-    print('Teil 1 bestanden: Pakete auf dem Stand, alt = live, eine do-Anweisung, kein DROP/DELETE, kein Erlass')
+    print('Teil 1 bestanden: Pakete auf dem Stand, alt = live, eine do-Anweisung, kein DROP/DELETE')
     return probe, einsp
 
 
@@ -242,17 +241,19 @@ def teil2(probe, einsp):
     try:
         pg.sql(nachbau_sql() + GRUND)
         st = E.stand()
-        assert md5_live(pg)[:2] == [st[f][0] for f in E.GEAENDERT], 'Nachbau hat nicht den Live-Stand'
+        assert md5_live(pg)[:3] == [st[f][0] for f in E.GEAENDERT], 'Nachbau hat nicht den Live-Stand'
         # Kind 1: X (Flug 11) seit 5 Tagen fällig, P (Flug 12, anderer Kontinent) seit 2 Tagen, A (aktueller Flug) seit 1 Tag; B, C gelandet, nicht fällig
         pg.sql(karte(1, 11, 'X', 5) + karte(1, 12, 'P', 2) + karte(1, 10, 'A', 1) + karte(1, 10, 'B', nicht_faellig=True) + karte(1, 10, 'C', nicht_faellig=True))
+        pg.sql("insert into schule.karte_stand (lernender_id, einheit_id, lernziel, sitzt, sitzt_am, wdh_stufe, faellig_am, wdh_ab, wdh_lerntage) "
+               "values (1, 11, 'Y', true, now() - interval '1 hour', 0, now() + interval '1 day', now() - interval '1 hour', 1);")   # erste Wiederholung steht aus
         k0 = katalog(pg, E.GEAENDERT + E.NEU_FN)
         alt_liste = j(pg, "select schule.mischkarten_waehlen(1, 10, 50);")
         assert [x['faellig'] for x in alt_liste][:3] == [True] * 3 and alt_liste[0]['einheit_id'] == 10, alt_liste   # alt: fällige, aber Quelle „flug“ zuerst
         # --- Probelauf: rollt alles zurück
         z0 = zustand(pg)
         out = paket(pg, probe, 'WD-6 PROBELAUF bestanden')
-        assert 'angewandt' in out and 'nicht fällig = Sprung ohne Sterne' in out, out[-1500:]
-        assert zustand(pg) == z0 and md5_live(pg)[:2] == [st[f][0] for f in E.GEAENDERT] and md5_live(pg)[-1] == '0'
+        assert 'angewandt' in out and 'Erlass/Flugtest am Testkind: 11 Fälle wie erwartet' in out, out[-1500:]
+        assert zustand(pg) == z0 and md5_live(pg)[:3] == [st[f][0] for f in E.GEAENDERT] and md5_live(pg)[-1] == '0'
         fa.append('Probelauf rollt alles zurück (mit Testkind-Prüfung)')
         # --- Einspielen, Zweitlauf
         out = paket(pg, einsp)
@@ -261,6 +262,8 @@ def teil2(probe, einsp):
         assert katalog(pg, E.GEAENDERT + E.NEU_FN) == k0, 'andere Funktionen verändert'
         assert text(pg, "select string_agg(schluessel || '=' || wert::text, ',' order by schluessel) from schule.regel where schluessel like 'wdh_runde%';") \
             == 'wdh_runde_max=8,wdh_runde_max_bis_kl6=6,wdh_runde_min=6,wdh_runde_teiler=1'
+        assert text(pg, "select string_agg(lernziel || ':' || coalesce(wdh_erlass::text, '-') || ':' || wdh_sprung, ',' order by lernziel) from schule.karte_stand where lernender_id = 1;") \
+            == 'A:{"vor_wd6": true}:0,B:{"vor_wd6": true}:0,C:{"vor_wd6": true}:0,P:{"vor_wd6": true}:0,X:{"vor_wd6": true}:0,Y:-:0'
         z1 = zustand(pg)
         out = paket(pg, einsp)
         assert 'schon eingespielt, nichts geändert' in out and zustand(pg) == z1
@@ -380,6 +383,76 @@ def teil2(probe, einsp):
         fa.append('Testaufgaben: Flugtest richtig = Sprung (fällig mit Sternen/Runde/Ablegen, nicht fällig ohne Sterne, heute geübt trotzdem, je Sitzung einmal); '
                   'falsch/Tipp/2. Anlauf/Korrektur/Nachtest (Standard)/Heft/letzte Stufe nicht fällig/abgelegt/nicht gelandet/Liste leer: nichts; zuschaltbar')
 
+        # --- 5. Erlass (+ Zusammenspiel mit dem Flugtest-Sprung, Obergrenze wdh_spruenge_max)
+        pg.sql("update schule.regel set wert = '[\"blocktest\"]' where schluessel = 'wdh_test_arten';")
+        nr = [0]
+
+        def lande(lz, art, faellig=True, uebung=None):
+            nr[0] += 1
+            pg.sql(f"update schule.karte_stand set sitzt = true, sitzt_am = now() - interval '3 days' - interval '{nr[0]} minutes', gesetzt_am = null, wdh_gesetzt_am = null, "
+                   f"wdh_stufe = 0, wdh_fehler = 0, wdh_ab = now() - interval '3 days' - interval '{nr[0]} minutes', wdh_lerntage = null, "
+                   f"faellig_am = now() + interval '{'-1' if faellig else '5'} days', landung_art = {'null' if art is None else repr(art)}, "
+                   f"landung = jsonb_build_object('am', now() - interval '3 days' - interval '{nr[0]} minutes', 'wieder_gelandet', false) "
+                   f"where lernender_id = 1 and einheit_id = 10 and lernziel = '{lz}';")
+
+        def ke(lz):
+            return j(pg, f"select jsonb_build_object('stufe', wdh_stufe, 'lt', wdh_lerntage, 'sprung', wdh_sprung, 'erlass', wdh_erlass) "
+                         f"from schule.karte_stand where lernender_id = 1 and einheit_id = 10 and lernziel = '{lz}';")
+        lande('B', 'direkt')
+        s0 = sterne(pg, 1)
+        pg.sql(versuch(1, 111))                                            # erste Wiederholung im Check-in bestanden: 2 erlassen
+        b = ke('B')
+        assert (b['stufe'], b['lt'], b['sprung'], b['erlass']['erlassen'], b['erlass']['weg'], b['erlass']['bestanden']) == (3, 14, 2, 2, 'checkin', True), b
+        assert sterne(pg, 1) == s0 + 2 and text(pg, "select sum(menge) from schule.sterne where bezug like 'wdh_erlass:10:B:%';") == '20'
+        test_versuch(pg, 1, 10, 'blocktest', 113)                          # Flugtest nach dem Erlass, nicht fällig: Obergrenze erreicht -> nichts
+        assert ke('B') == b
+        pg.sql("update schule.karte_stand set wdh_lerntage = null, faellig_am = now() - interval '1 minute' where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';")
+        pg.sql(versuch(1, 112, richtig=False))                             # Fehler nach dem Erlass: normaler Takt (Stufe - 1), Vermerk bleibt
+        b2 = ke('B')
+        assert (b2['stufe'], b2['lt'], b2['erlass']) == (2, 1, b['erlass']), b2
+        pg.sql("update schule.karte_stand set sitzt = false where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';")   # Wiederöffnen: Zähler zurück
+        assert (ke('B')['sprung'], ke('B')['erlass']) == (0, None)
+        lande('B', 'direkt', faellig=False)                                # Flugtest VOR der ersten Wiederholung: Sprung 0 -> 1 (zählt als übersprungen)
+        test_versuch(pg, 1, 10, 'blocktest', 113)
+        assert (ke('B')['stufe'], ke('B')['sprung'], ke('B')['erlass']) == (1, 1, None)
+        pg.sql("update schule.karte_stand set wdh_lerntage = null, faellig_am = now() - interval '1 minute' where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';")
+        pg.sql(versuch(1, 111))                                            # die erste tatsächliche Wiederholung löst den Erlass aus, Obergrenze 2: nur 1
+        b = ke('B')
+        assert (b['stufe'], b['lt'], b['sprung'], b['erlass']['erlassen']) == (3, 14, 2, 1), b
+        pg.sql("update schule.regel set wert = '3' where schluessel = 'wdh_spruenge_max';")
+        lande('B', 'direkt', faellig=False)
+        test_versuch(pg, 1, 10, 'blocktest', 113)
+        pg.sql("update schule.karte_stand set wdh_lerntage = null, faellig_am = now() - interval '1 minute' where lernender_id = 1 and einheit_id = 10 and lernziel = 'B';")
+        pg.sql(versuch(1, 111))
+        assert (ke('B')['stufe'], ke('B')['lt'], ke('B')['sprung']) == (4, 30, 3)    # Obergrenze 3: beide erlassen, letzte Stufe
+        pg.sql("update schule.regel set wert = '2' where schluessel = 'wdh_spruenge_max'; update schule.regel set wert = '0' where schluessel = 'wdh_erlass_sterne';")
+        lande('C', 'sauber')
+        s0 = sterne(pg, 1)
+        pg.sql(versuch(1, 121))
+        c = ke('C')
+        assert (c['stufe'], c['lt'], c['sprung'], c['erlass']['erlassen']) == (2, 7, 1, 1) and sterne(pg, 1) == s0 + 1, c   # ohne Erlass-Sterne
+        pg.sql("update schule.regel set wert = '1' where schluessel = 'wdh_erlass_sterne';")
+        for art, erw in (('sturm', 1), (None, 1)):                         # sturm / ohne Landungsart: kein Erlass
+            lande('C', art)
+            pg.sql(versuch(1, 122))
+            c = ke('C')
+            assert (c['stufe'], c['erlass']['erlassen']) == (erw, 0), (art, c)
+        lande('C', 'direkt')
+        pg.sql("update schule.karte_stand set gesetzt_am = now() where lernender_id = 1 and einheit_id = 10 and lernziel = 'C';")   # gesetzt: kein Erlass
+        pg.sql(versuch(1, 121))
+        assert ke('C')['stufe'] == 1 and ke('C')['erlass']['erlassen'] == 0
+        lande('C', 'direkt')
+        pg.sql(versuch(1, 121, hilfe=1))                                   # erste Wiederholung mit Tipp: nicht bestanden, danach kein Erlass mehr
+        pg.sql("update schule.karte_stand set wdh_lerntage = null, faellig_am = now() - interval '1 minute' where lernender_id = 1 and einheit_id = 10 and lernziel = 'C';")
+        pg.sql(versuch(1, 122))
+        c = ke('C')
+        assert (c['stufe'], c['erlass']['erlassen'], c['erlass']['bestanden']) == (1, 0, False), c
+        y = j(pg, "select jsonb_build_object('e', wdh_erlass, 's', wdh_stufe) from schule.karte_stand where lernender_id = 1 and einheit_id = 11 and lernziel = 'Y';")
+        assert y['e'] is not None or y['s'] >= 1    # Y hatte offenen Anspruch (ohne Landungsart: bei der ersten Wiederholung kein Erlass)
+        fa.append('Erlass: direkt 2 / sauber 1 (Check-in, Mischkarte, Flugtest – Weg im Vermerk), sturm/ohne Art/gesetzt/Tipp: keiner; Flugtest vor der ersten '
+                  'Wiederholung zählt gegen die Obergrenze (dann nur 1 erlassen), Flugtest nach dem Erlass: nichts, Fehler nach dem Erlass: Stufe - 1; '
+                  'wdh_spruenge_max 3; Erlass-Sterne an/aus; Wiederöffnen setzt zurück; Bestand vor_wd6, offener Anspruch bleibt offen')
+
         # --- Abbruchfälle
         def negativ(vor, erwartet, was):
             out = pg.sql(f"do $n$ begin {vor} execute $p${einsp}$p$; raise exception 'NEGATIV DURCHGELAUFEN'; end $n$;", 'ERROR:')
@@ -389,6 +462,7 @@ def teil2(probe, einsp):
         negativ("update schule.regel set wert = '9' where schluessel = 'wdh_runde_max';", 'hat den Wert 9', 'Check-in-Regel weder alt noch neu')
         negativ("update schule.regel set wert = '[\"blocktest\", \"sicherung\"]' where schluessel = 'wdh_test_arten';", 'ungültigen Wert', 'Testart unbekannt')
         negativ("alter trigger versuch_test_wdh on schule.versuch rename to versuch_test_wdh_x;", 'Zwischenzustand', 'Mischstand Funktionen/Trigger')
+        negativ("alter table schule.karte_stand rename column wdh_sprung to wdh_sprung_x;", 'nur teilweise', 'Spalten teilweise')
         negativ("create or replace function schule.misch_takt(p_l bigint) returns jsonb language sql stable set search_path to '' as $f$ select '{}'::jsonb $f$;",
                 'nicht im neuen Stand', 'misch_takt fremd')
         negativ(f"execute $x$create or replace function schule.mischkarten_waehlen(p_lernender bigint, p_einheit bigint, p_anzahl integer default 8) returns jsonb language sql volatile set search_path to '' as $f$ select '[]'::jsonb $f$$x$;",

@@ -45,10 +45,12 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 - `daten/regelbezug.json` neu gebaut (LUECKEN58: 5 neue Etappen, Regel „offen“ → 23 statt 18 Etappen ohne Regel; Test angepasst).
 - Versionen 0.99.3 überall, Cache v197.
 - **Gegenprüfung 1357:** (a) Nach jeder Landung holt die App die Auskunft neu, bevor der große Knopf gewählt wird (vorher blieb die Auskunft vom Öffnen stehen → „Weiter in …“ statt Flugtest). (b) Mit Auskunft gilt in `lernTestTeil` nur sie; die alte Herleitung aus dem Lernzielstand nur ohne Auskunft. (c) Reise/Abflugtafel und Weiter-Knopf nach einem Abschluss: Kommt der Test als nächster Schritt in Frage, holt die App die Auskunft des Flugs (höchstens 30 s alt) und zeigt bei offenen Etappen keinen Test (`lernTestDran` mit `lernTbSpeicher`).
+- **Gegenprüfung 1359:** Eine gespeicherte Auskunft gilt höchstens 30 s (`LERN_TB_MS`), auch beim Lesen; ältere gelten als nicht vorhanden. Zuerst entscheidet der frische Kartenstand (`lernTestDranAlt`); die Auskunft darf einen erwarteten Test nur zurücknehmen, nie ein Übungsziel in einen Test verwandeln. Ob nachgefragt wird, hängt am Kartenstand, nicht am Speicher. Der Weiter-Schritt (`lernSchrittLaden`, auch nach Nachbessern) vergisst gespeicherte Auskünfte und fragt frisch, wenn der Kartenstand zum Test führt.
+- **ZD-S3 Fassung 2** (`inhalte/plan/zd-s3-schnittstelle.md`): mit `prognose_art: 'grundtempo'` zeigt die App beim Kind „Grundtempo X Etappen je Lerntag“ statt „du“/„zurzeit“/„schaffst du“ (Stempel, Vorlesetext, Mein Weg); `zieldatum_vorbei` → „Zieldatum vorbei – voraussichtlich fertig am …“; `kein_grundtempo` → „Keine Prognose – bis zum Zieldatum sind keine Lerntage eingeplant“. Eltern/Lehrer: Grundtempo mit Herkunft (offen ÷ Lerntage, bestimmt am) und klein „gemessen seit Start: Y je Lerntag (N gelandet)“; Vorschau „Grundtempo X“. Ohne Kennzeichen unverändert.
 
 | Datei | md5 |
 |---|---|
-| lernen.js | 3f1cb12b1fb74e01a13ffaf8d8db0a3e (nach 1357) |
+| lernen.js | abfebc90ffdcf0b82f81445cf43ed2f0 (nach 1359 / ZD-S3) |
 | style.css | 2cc41b78d4f555fbc9236982a6917a54 |
 | sw.js | 956d5ccec93c04a73e8db3f0eed294a3 |
 | index.html | 82381be9cc899fdd8f9862c23f67fab9 |

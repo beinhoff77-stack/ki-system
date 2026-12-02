@@ -2,12 +2,12 @@
 /* ---------- erfundene Daten (Testkind, Mathe Klasse 8) ---------- */
 // Flug: f = falsch, a = Antworten im Flug (letzte Lerntage), sonst = eigener Schnitt des Kindes in %
 const FLUEGE = {
-  bruch: { n: 1, name: 'Bruchterme und Bruchgleichungen', f: 13, a: 88, sonst: 12 },
-  lgs:   { n: 2, name: 'Lineare Gleichungssysteme', f: 6, a: 41, sonst: 12 },
-  proz:  { n: 3, name: 'Prozent- und Zinsrechnung', f: 7, a: 52, sonst: 12 },
-  prop:  { n: 4, name: 'Proportionalität', f: 7, a: 60, sonst: 12 },
-  term:  { n: 5, name: 'Terme und Binome', f: 5, a: 70, sonst: 13 },
-  fkt:   { n: 6, name: 'Lineare Funktionen', f: 4, a: 40, sonst: 12 },
+  bruch: { n: 1, name: 'Bruchterme und Bruchgleichungen', f: 13, a: 88, fs: [3, 6, 4], as: [40, 30, 18], sonst: 12 },
+  lgs:   { n: 2, name: 'Lineare Gleichungssysteme', f: 9, a: 41, fs: [3, 4, 2], as: [15, 16, 10], sonst: 12 },
+  proz:  { n: 3, name: 'Prozent- und Zinsrechnung', f: 7, a: 52, fs: [2, 2, 3], as: [20, 20, 12], sonst: 12 },
+  prop:  { n: 4, name: 'Proportionalität', f: 7, a: 60, fs: [1, 3, 3], as: [25, 22, 13], sonst: 12 },
+  term:  { n: 5, name: 'Terme und Binome', f: 5, a: 70, fs: [2, 2, 1], as: [32, 28, 10], sonst: 13 },
+  fkt:   { n: 6, name: 'Lineare Funktionen', f: 4, a: 40, fs: [2, 1, 1], as: [18, 14, 8], sonst: 12 },
 };
 // Fehler: [Stufe, Aufgabe, eingegeben, richtig, Datum, Sek. gebraucht, Sek. üblich, Lösungsweg]
 const E = [
@@ -86,7 +86,8 @@ const EXTRA = {
  klammer: { erkl: 'Erst die Klammer auflösen, dann nach x umformen.', regel: ['Klammer auflösen', 'a(b + c) = ab + ac.'], neu: [1, '2(x + 3) = 14', '2x + 6 = 14 → x = 4.', null] },
  ungl: { erkl: 'Wie eine Gleichung lösen; bei Multiplikation oder Division mit einer negativen Zahl dreht sich das Zeichen.', regel: ['Negativ dreht das Zeichen', 'Teilt man eine Ungleichung durch eine negative Zahl, dreht sich das Ungleichheitszeichen um.'], neu: [2, '−3x ≤ 12', 'Durch −3 teilen, Zeichen dreht sich: x ≥ −4.', null] },
 };
-E.forEach((e) => { Object.assign(e, EXTRA[e.id]); });
+const STUFEN_BEARB = {kuerzen: [6, 8, 0], addieren: [0, 3, 3], defmenge: [0, 5, 4], loesen: [0, 5, 7], erweitern: [14, 0, 0], einsetz: [6, 7, 5], addver: [4, 6, 2], prozsatz: [10, 5, 0], zinsen: [0, 4, 6], dreisatz: [8, 3, 0], antipro: [0, 4, 5], binom: [10, 6, 0], ausklam: [0, 8, 4], klammer: [8, 5, 0], ungl: [0, 9, 6], steig: [8, 2, 0], fktgl: [4, 8, 0]}; // je Etappe: bearbeitete Aufgaben auf Stufe 1, 2, 3
+E.forEach((e) => { Object.assign(e, EXTRA[e.id]); e.st = STUFEN_BEARB[e.id]; });
 const fm = (t) => String(t).replace(/ ([−+=·<>≤≥]) /g, ' $1 ');
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 

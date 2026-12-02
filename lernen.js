@@ -1003,7 +1003,10 @@ function lernSchrittSetzen(d, karte, merk) {
   return { n, et };
 }
 // Test als nächster Schritt? (Schritt bekannt → der zählt; sonst wie bisher aus dem Merkheft)
-const lernTestDran = (n, et) => (n.testJetzt !== undefined ? n.testJetzt && !n.laeuft : !n.laeuft && !n.ohneTest && et.n > 0 && et.f >= et.n);
+const lernTestDranAlt = (n, et) => (n.testJetzt !== undefined ? n.testJetzt && !n.laeuft : !n.laeuft && !n.ohneTest && et.n > 0 && et.f >= et.n);
+// 1357: Liegt eine Auskunft (FT-A) für diesen Flug vor, entscheidet sie: Test nur, wenn test_bereit (bei offenen Etappen also nicht)
+const lernTestDran = (n, et, kindId = null) => { const tb = kindId !== null && n?.id ? lernTbAus(kindId, n.id)?.tb : null;
+  if (tb && !n.laeuft && !tb.laeuft) return !!tb.test_bereit && !tb.ohne_test; return lernTestDranAlt(n, et); };
 // Ziel und Text des nächsten Schritts (für alle Knöpfe gleich): Nachbessern zuerst, dann wie der Startknopf der Reise
 function lernSchrittZiel(d, karte, merk, ws) {
   const nb = (d.nachbessern || [])[0];
@@ -1040,6 +1043,9 @@ async function lernSchrittLaden(kindId) {
     }
     if (!z) { const merk = await merkP; const d2 = await lernLadeKind(k, { still: true }).catch(() => null); if (!d2) return null;
       d2.merk = merk; lernNamenSetzen(d2); z = lernSchrittZiel(d2, karte, merk, ws); }
+    // 1357: Führt der Schritt zum Test, erst die Auskunft (FT-A) des Flugs holen und den Schritt damit neu bestimmen
+    { const m = /^#\/lerneinheit\/\d+-(\d+)-test$/.exec(z?.ziel || ''); if (m && !lernTbAus(k, Number(m[1]), 30000)) { await lernTestBereitHolen(k, Number(m[1]));
+      if (lernStand === stand0 && lernSpeicherToken === tok0) { const d3 = await lernLadeKind(k, { still: true }).catch(() => null); if (d3) { const merk = await merkP; d3.merk = merk; lernNamenSetzen(d3); z = lernSchrittZiel(d3, karte, Array.isArray(karte?.kontinente) ? [] : merk, ws); } } } }
     if (lernStand === stand0 && lernSpeicherToken === tok0) return z;
   }
   return lernNeutral(k); // dauernd überholt: neutral zur Reisekarte (nicht das alte Ziel)
@@ -2158,6 +2164,7 @@ async function viewReise(arg) {
     if (sch) { n = sch.n; et = sch.et; ort = ortVon(n); }
     if (!n && merkSpaet) { await merkNachholen(); if (!live()) return; }
     if (!n) break neuGest; // nichts offen: wie bisher die schlichte Ansicht
+    await lernTbFuerSchritt(kind.id, n, et); if (!live()) return; // 1357: FT-A-Auskunft, bevor „Test“ als Hauptknopf erscheint
     if (mitKarte && lernRkAnsicht(kind.id) === 'karte') {
       if (datenNeu()) { render(); return; } lernErsetze(main, lernRahmen(kind, 'reise', lernReisekarte(d, karte, lernRkStart(d, { n, et, nWdh, ws, wdhFertig: wdhGemacht }))));
       lernZdEinsetzen(main.firstElementChild, d); lernZdPflegenBeimOeffnen(main.firstElementChild, d, live); // App-24: Datumsstempel über der Karte
@@ -2180,12 +2187,13 @@ async function viewReise(arg) {
     if (karte && karte === karteAlt) lernZielBisFrisch(main.firstElementChild, kartePromise, karteAlt, live, vorNeu, () => lernReiseKarte(kidNr).catch(() => null)); // WT: auch die Abflugtafel zeichnet mit der neuen Karte neu (vorher blieb der Schritt der alten stehen)
     lernExFreiBeimStart(d); if (!document.querySelector('.lr-abschluss')) lernZpGeschafftZeigen(d); return;
   }
+  if (n) { await lernTbFuerSchritt(kind.id, n, et); if (!live()) return; } // 1357
   const teile = [el('header', { class: 'lr-kopf lr-kopf-kurz' }, el('p', { class: 'lr-gruss' }, `Hallo ${kind.name}!`)), lernExKarte(d), lernNachbuchungHinweis(d)].filter(Boolean);
   if (n) {
     const kont = d.orte.filter((o) => o.kontinent === (d.orte.find((x) => x.block_id === n.block_id)?.kontinent));
     const ortN = d.orte.find((o) => o.block_id === n.block_id) || {};
     // Ein einziger Startknopf: erst die fälligen Wiederholungen, dann direkt ins Üben des Themas.
-    const testDran = lernTestDran(n, et); // alle Etappen sitzen → als Nächstes der Test, nicht wieder üben (LB-3: gesetzte Flüge ohne Test)
+    const testDran = lernTestDran(n, et, kind.id); // alle Etappen sitzen → als Nächstes der Test, nicht wieder üben (LB-3: gesetzte Flüge ohne Test)
     const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh || ws.unbekannt ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
     teile.push(el('section', { class: 'lr-karte-box lr-haupt' },
       el('p', { class: 'lr-ueber' }, `JETZT DRAN · ${(n.stadt || '').toUpperCase()}`),
@@ -2288,7 +2296,7 @@ function lernAbflugtafel(d, { n, et, nWdh, wdhRest = 0, wdhFertig = false, ort =
   const zeile = (e, status, klasse = '') => el('a', { class: 'lr-flug' + klasse, href: `#/lerneinheit/${kind.id}-${e.id}` },
     el('span', { class: 'lr-flug-ort' }, el('b', {}, code(e)), el('small', {}, e.titel)),
     el('span', { class: 'lr-flug-status' }, el('b', {}, status), kl(e) ? el('small', {}, `Klasse ${kl(e)}`) : null));
-  const testDran = lernTestDran(n, et); // alle Etappen sitzen → als Nächstes der Test, nicht wieder üben (WK 2: aus dem Schritt der Karte)
+  const testDran = lernTestDran(n, et, kind.id); // alle Etappen sitzen → als Nächstes der Test, nicht wieder üben (WK 2: aus dem Schritt der Karte)
   // Urteil 1220 B1: Stand der Wiederholungen unbekannt (Fehler/503) → wie lernRkStart kein Übungsstart, sondern der Check-in (er lädt selbst; beide Einstiege)
   const unbekannt = !!ws?.unbekannt && !n.laeuft && !testDran;
   const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh || unbekannt ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
@@ -2561,7 +2569,7 @@ const LERN_RK_STADT = { abgelegt: 'abgelegt ★', offen: 'kommt noch', begonnen:
 // Startknopf (wie die Abflugtafel): Test läuft / Test bereit / erst Check-in / Thema
 function lernRkStart(d, { n, et, nWdh, ws, wdhFertig }) {
   const kind = d.kind;
-  const testDran = lernTestDran(n, et); // WK 2: aus dem Schritt (Karte), sonst aus dem Merkheft
+  const testDran = lernTestDran(n, et, kind.id); // WK 2: aus dem Schritt (Karte), sonst aus dem Merkheft
   const unbekannt = !!ws?.unbekannt && !n.laeuft && !testDran; // 1199: Stand der Wiederholungen unbekannt → erst der Check-in (er lädt selbst)
   const ziel = n.laeuft || testDran ? `#/lerneinheit/${kind.id}-${n.id}-test` : nWdh || unbekannt ? `#/wiederholen/${kind.id}` : lernUebenZiel(kind.id, n);
   const stadt = n.stadt || n.ort_titel || n.titel; const land = n.land || d.schritt?.f?.land || null;
@@ -4803,7 +4811,18 @@ async function lernAbschlussFlugStart(ctx, r) {
 // 0.99.3 / FT-A (inhalte/plan/fta-schnittstelle.md): Auskunft des Servers schule_test_starten {art: 'bereit'} – dieselbe Regel wie beim Start
 // (Flugtest erst, wenn ALLE Etappen geschafft sind, auch die Kür; Nachtragstest erst, wenn alle neuen Pflicht-Etappen gelandet sind).
 // Alter Server („Unbekannte Testart“, Fehler, Antwort ohne test_bereit) → null: dann gilt die bisherige Herleitung aus den Etappen.
+// 1357: letzte Auskunft je Kind und Flug – damit auch die Reise/Abflugtafel kein „Test“ zeigt, solange Etappen offen sind
+const lernTbSpeicher = new Map();
+const lernTbAus = (kind, einheit, maxMs = Infinity) => { const x = lernTbSpeicher.get(`${kind}-${einheit}`); return x && Date.now() - x.t <= maxMs ? x : null; };
 async function lernTestBereitHolen(kind, einheit) {
+  const r = await lernTestBereitNetz(kind, einheit); lernTbSpeicher.set(`${kind}-${einheit}`, { t: Date.now(), tb: r }); return r;
+}
+// Reise/Weiter-Knopf: Auskunft für den Flug holen, wenn der Test als nächster Schritt in Frage kommt (höchstens 30 s alt; alter Server → null, nichts ändert sich)
+async function lernTbFuerSchritt(kind, n, et) {
+  if (!n?.id || n.laeuft || !lernTestDran(n, et)) return; if (lernTbAus(kind, n.id, 30000)) return;
+  await lernTestBereitHolen(kind, n.id);
+}
+async function lernTestBereitNetz(kind, einheit) {
   // nur lesend: direkt übers Netz, nicht über lernCall (schule_test_starten gilt dort als Schreib-Aktion und würde den Zwischenspeicher des Kindes leeren)
   try { const r = await lernCallNetz('schule_test_starten', { lernender_id: kind, einheit_id: einheit, art: 'bereit' });
     return r && r.ok !== false && typeof r.test_bereit === 'boolean' ? r : null; } catch { return null; }
@@ -4853,6 +4872,8 @@ function lernTestAufforderung(ctx, tf) {
     lernStempelRest(ctx) ? el('p', { class: 'lr-leise lr-stempel-rest' }, lernStempelRest(ctx)) : null,
     el('a', { class: 'lr-textlink lr-pause', href: `#/reise/${ctx.kind}` }, 'Pause – zur ' + lernStartWort(ctx.kind)));
 }
+const lernTestZeile = (ctx, daten) => el('a', { class: 'lr-zeile', href: `${ctx.basis}-test` }, el('span', { class: 'lr-zeile-icon' }, lernIcon(LI.stempel, 22)),
+  el('span', { class: 'lr-zeile-text' }, el('b', {}, 'Test, Verbessern und Nachtests'), el('small', {}, daten.nachtest?.grund === 'faellig' ? 'Ein Nachtest ist jetzt dran.' : 'Hier siehst du, was als Nächstes kommt.')), lernIcon(LI.pfeil, 20));
 function lernTestTeil(ctx, etappen) {
   const { daten } = ctx;
   const pflicht = etappen.filter((e) => !e.extra);
@@ -4862,11 +4883,12 @@ function lernTestTeil(ctx, etappen) {
   { const tb = daten.testBereit; const off = lernTbOffene(daten); // FT-A
     if (tb?.ohne_test) return null;
     if (off.length) return lernTestOffenBox(ctx, off, etappen, { nachtrag: !!daten.blocktest_fertig || tb.test_art === 'nachtrag' });
-    if (tb?.test_bereit) return el('a', { class: 'lr-knopf', href: `${ctx.basis}-test` }, tb.test_art === 'nachtrag' ? 'Test zu den neuen Etappen' : 'Alle Etappen sitzen – Test starten'); }
+    if (tb?.test_bereit) return el('a', { class: 'lr-knopf', href: `${ctx.basis}-test` }, tb.test_art === 'nachtrag' ? 'Test zu den neuen Etappen' : 'Alle Etappen sitzen – Test starten');
+    // 1357 (b): Mit Auskunft gilt nur sie – kein Startangebot aus dem (evtl. veralteten) Lernzielstand; nach dem Flugtest bleibt der Weg zu Verbessern/Nachtests
+    if (tb) return tb.blocktest_fertig || daten.blocktest_fertig ? lernTestZeile(ctx, daten) : null; }
   // I-5 (W177): nur an „Flug-Test abgeschlossen und neue offene Pflicht-Etappen“ gebunden, neutraler Text
   if (daten.blocktest_fertig && lernNeueEtappen(daten.stand)) return el('a', { class: 'lr-knopf', href: `${ctx.basis}-test` }, 'Test zu den neuen Etappen');
-  if (daten.blocktest_fertig) return el('a', { class: 'lr-zeile', href: `${ctx.basis}-test` }, el('span', { class: 'lr-zeile-icon' }, lernIcon(LI.stempel, 22)),
-    el('span', { class: 'lr-zeile-text' }, el('b', {}, 'Test, Verbessern und Nachtests'), el('small', {}, daten.nachtest?.grund === 'faellig' ? 'Ein Nachtest ist jetzt dran.' : 'Hier siehst du, was als Nächstes kommt.')), lernIcon(LI.pfeil, 20));
+  if (daten.blocktest_fertig) return lernTestZeile(ctx, daten);
   if (!offen) return el('a', { class: 'lr-knopf', href: `${ctx.basis}-test` }, 'Alle Etappen sitzen – Test starten');
   return el('p', { class: 'lr-gesperrt' }, lernIcon('M6 11h12v10H6z|M9 11V8a3 3 0 0 1 6 0v3', 20), `Der Test kommt, wenn alle Etappen sitzen (noch ${offen}).`);
 }
@@ -5201,6 +5223,8 @@ function lernThemaSeite(ctx, etappen, start, karteNr, { einsteigen = false } = {
                 fehlFolge >= 3 ? el('p', { class: 'lr-leise' }, 'Frag Mama oder Papa – sie sehen unter „Was wackelt?“, wo es hakt.') : null));
             }
           }
+          if (jetztSitzt && ctx.daten?.testBereit !== undefined) { // 1357 (a): nach jeder Landung die Auskunft neu holen, bevor der nächste Schritt gewählt wird
+            const tbNeu = await lernTestBereitHolen(ctx.kind, ctx.einheit); if (!ctx.live()) return; ctx.daten.testBereit = tbNeu; }
           if (jetztSitzt && neu) {
             // Teil 4 Punkt 5a: nach dem Knobeln (richtig, falsch oder abgebrochen) zurück auf diesen Landebildschirm, nicht in die Übungen
             const tf = lernTestFaellig(ctx.daten, etappen);

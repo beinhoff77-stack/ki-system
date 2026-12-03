@@ -56,3 +56,6 @@ Nichts löschen: die neuen Aufgaben sperren (`freigegeben = false`), gefunden ü
 
 ## Offene Annahmen (nur am Nachbau geprüft, nicht an der echten Datenbank)
 Einheiten-ids und Lernziele laut `rollend-einheiten.json`; alte Test-Aufgabe je Lernziel kommt aus `inhalte/themen` und muss live genau einmal stehen (Teilfähigkeit gleich); Plätze (`reihenfolge` 84…/85…/86… und −96…/−95…/−94…) frei; VTEST-S eingespielt; Wellen 1 und 2 stehen live; Versorgung einer Etappe = freigegebene Zeile in `aufgabe_vtest` mit gleicher `teilfaehigkeit` in derselben Einheit.
+
+## Nachtrag (Urteil 1379): Einheit 28, Etappe „netz“
+In Einheit 28 (messen.koerper_darstellung), Etappe „netz“ ist die historische Test-Aufgabe gesperrt. Die App zieht dort eine andere, unmarkierte freigegebene Aufgabe als Test. Nach dem Einspielen von Paket 6 wählt der Verstehens-Modus den neuen Test.

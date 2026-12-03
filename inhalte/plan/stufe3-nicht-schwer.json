@@ -1,0 +1,3458 @@
+[
+ {
+  "schluessel": "T:geometrie.grundbegriffe#23",
+  "thema": "geometrie.grundbegriffe",
+  "teilfaehigkeit": "koordinaten",
+  "klasse": "5",
+  "frage_md5": "5d6633f18978025ccee8de91788f3577",
+  "frage_register_hash": "47450f8ee6fa2ab006db75f26b752495",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grundbegriff oder Koordinatenregel prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:geometrie.winkel#11",
+  "thema": "geometrie.winkel",
+  "teilfaehigkeit": "ergaenzen",
+  "klasse": "5",
+  "frage_md5": "c1e44c105e175c06b437a4be0a9fa777",
+  "frage_register_hash": "236fcd33463907108f997b5df140c74b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Winkelsumme oder Winkelart anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.einfach#22",
+  "thema": "gleichungen.einfach",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "5",
+  "frage_md5": "58b2cf91610a0957b515af0c73022322",
+  "frage_register_hash": "e3df7777120f880bcc21688471d11cc9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umkehroperation beim Gleichungslösen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#107",
+  "thema": "groessen.einheiten",
+  "teilfaehigkeit": "masse",
+  "klasse": "5",
+  "frage_md5": "87e7fe3396fcbbb37e8469b02f4af824",
+  "frage_register_hash": "43e6d0d352d0e2914efbac424ca3e60a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#145",
+  "thema": "groessen.einheiten",
+  "teilfaehigkeit": "zeit",
+  "klasse": "5",
+  "frage_md5": "9ac5d289a7dc022dc6a72be4f627909b",
+  "frage_register_hash": "b11450d1a55bd3fd1d447bc7b182910a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#178",
+  "thema": "groessen.einheiten",
+  "teilfaehigkeit": "kommaschreibweise",
+  "klasse": "5",
+  "frage_md5": "919fbb12b337f46c558c8b1b610e07fe",
+  "frage_register_hash": "713011a4420365597687f709d87fc9d6",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#189",
+  "thema": "groessen.einheiten",
+  "teilfaehigkeit": "kommaschreibweise",
+  "klasse": "5",
+  "frage_md5": "c60bad82c03639947cc0457f95f5b280",
+  "frage_register_hash": "5250ac98363f420cf8070cf06199cf7f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#21",
+  "thema": "groessen.einheiten",
+  "teilfaehigkeit": "schaetzen",
+  "klasse": "5",
+  "frage_md5": "8a5071cdb54d338cd361e8ca556b3404",
+  "frage_register_hash": "79e82288fcf5748c7d2fa9980ed7e0de",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.einheiten#65",
+  "thema": "groessen.einheiten",
+  "teilfaehigkeit": "laenge",
+  "klasse": "5",
+  "frage_md5": "9a977c54099e971a6f6b3447aa9ba941",
+  "frage_register_hash": "055401e3500fa3c06b738eeb636933f8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umrechnung zwischen Einheiten bzw. Größenvorstellung, ein Faktor; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.proportional#113",
+  "thema": "groessen.proportional",
+  "teilfaehigkeit": "dreisatz",
+  "klasse": "5",
+  "frage_md5": "f3e0b6fd3a598ad191dce73c3a5a9757",
+  "frage_register_hash": "e0944fcecbfa352d9be046d923860067",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Dreisatz-/Proportionalitätsschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.proportional#119",
+  "thema": "groessen.proportional",
+  "teilfaehigkeit": "dreisatz",
+  "klasse": "5",
+  "frage_md5": "68ebf603108ece19989219f758ad289c",
+  "frage_register_hash": "8738b1ef198adea66accf0fd06d7c594",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Dreisatz-/Proportionalitätsschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.proportional#130",
+  "thema": "groessen.proportional",
+  "teilfaehigkeit": "dreisatz",
+  "klasse": "5",
+  "frage_md5": "908b9bc0039a13a927251b0716d57327",
+  "frage_register_hash": "91be8f31e02a93d1daa9cad4128493be",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Dreisatz-/Proportionalitätsschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.proportional#21",
+  "thema": "groessen.proportional",
+  "teilfaehigkeit": "begriff",
+  "klasse": "5",
+  "frage_md5": "1cef235d83b7b70b5f7662b3ed3a9e17",
+  "frage_register_hash": "07bdd059667ec28e48ae494c8fe39c48",
+  "grund": "Gesucht ist nur das richtige Ergebnis (einfacher Dreisatz-/Proportionalitätsschritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:groessen.proportional#320",
+  "thema": "groessen.proportional",
+  "teilfaehigkeit": "graph",
+  "klasse": "5",
+  "frage_md5": "cbd3e688e1e9d3c84ddad7f86d9af781",
+  "frage_register_hash": "80054d1e13eea93b2ac83d4c1547ed27",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Dreisatz-/Proportionalitätsschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen#102",
+  "thema": "messen.flaechen",
+  "teilfaehigkeit": "einheiten",
+  "klasse": "5",
+  "frage_md5": "1d37e10ff8d640d94eb52b61668398df",
+  "frage_register_hash": "830be69246471b405df510fc00a0410a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächeneinheit oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen#142",
+  "thema": "messen.flaechen",
+  "teilfaehigkeit": "kommaschreibweise",
+  "klasse": "5",
+  "frage_md5": "1352d466f515dad2f8e05aab647c08e5",
+  "frage_register_hash": "a8d03c195dd518f7392a8aa3f14961b7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächeneinheit oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen#228",
+  "thema": "messen.flaechen",
+  "teilfaehigkeit": "sachaufgaben",
+  "klasse": "5",
+  "frage_md5": "8ea4db63dec4e3cb4b6384b4179addc4",
+  "frage_register_hash": "d0cf6f785bdde0e016e579e95241ace1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächeneinheit oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen#63",
+  "thema": "messen.flaechen",
+  "teilfaehigkeit": "rechteck",
+  "klasse": "5",
+  "frage_md5": "b757c4834df05e572f4c2f076c30746b",
+  "frage_register_hash": "aab5391ea54e773a38884fee6d207136",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächeneinheit oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.kombinatorik#239",
+  "thema": "stochastik.kombinatorik",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "5",
+  "frage_md5": "a444dd52f73ce3d002c72584bea87449",
+  "frage_register_hash": "1e850cb15c192a6d5ef99480c79f098e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zählregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.kombinatorik#65",
+  "thema": "stochastik.kombinatorik",
+  "teilfaehigkeit": "zaehlprinzip",
+  "klasse": "5",
+  "frage_md5": "11e3cb47bf3f9db7de078003bea7edf3",
+  "frage_register_hash": "ac97ab541f9a3fa38c854cb9bcd0cdd5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zählregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#149",
+  "thema": "zahlen.ganz",
+  "teilfaehigkeit": "ordnen",
+  "klasse": "5",
+  "frage_md5": "613d2a4ccce67d83ca051f17e3038e87",
+  "frage_register_hash": "fd18e431e63067fe6759c959bdd1eeea",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#180",
+  "thema": "zahlen.ganz",
+  "teilfaehigkeit": "addieren",
+  "klasse": "5",
+  "frage_md5": "10f515383637154952564ff794f68b78",
+  "frage_register_hash": "a339c5b7e3918429978f19222d02e269",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#192",
+  "thema": "zahlen.ganz",
+  "teilfaehigkeit": "addieren",
+  "klasse": "5",
+  "frage_md5": "c4e8ffdb96aa50444c44a58316d7fe49",
+  "frage_register_hash": "0cc34a77940c0903c9d967c442035309",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#222",
+  "thema": "zahlen.ganz",
+  "teilfaehigkeit": "subtrahieren",
+  "klasse": "5",
+  "frage_md5": "0b789b3bb7084124e982b20648a7aa84",
+  "frage_register_hash": "b63974d00dfdb8487eb070a524b8afbc",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#235",
+  "thema": "zahlen.ganz",
+  "teilfaehigkeit": "subtrahieren",
+  "klasse": "5",
+  "frage_md5": "0352e3fdc76884b854e86ded09160fbd",
+  "frage_register_hash": "78b5cac5e5f1788f297a89f7561bb7b7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#394",
+  "thema": "zahlen.ganz",
+  "teilfaehigkeit": "gleichungen",
+  "klasse": "5",
+  "frage_md5": "29f30af2c837838445bf62942d992f99",
+  "frage_register_hash": "48d89327a65504d4ee84e4f75cdb5e34",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.ganz#66",
+  "thema": "zahlen.ganz",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "5",
+  "frage_md5": "8352916979c7813bf933c4c49e04c1c0",
+  "frage_register_hash": "02c6c506c1b56a6075021b637205ebd8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vorzeichen-, Betrags- oder Ordnungsregel bei ganzen Zahlen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.natuerlich#21",
+  "thema": "zahlen.natuerlich",
+  "teilfaehigkeit": "stellenwert",
+  "klasse": "5",
+  "frage_md5": "f363849c9417e17e71c130697daf6a83",
+  "frage_register_hash": "2fc8656b67039fb090115c1ba5f0dfcc",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Stellenwert-, Runden- oder Abzählregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:zahlen.natuerlich#96",
+  "thema": "zahlen.natuerlich",
+  "teilfaehigkeit": "ziffern_zu_zahlwort",
+  "klasse": "5",
+  "frage_md5": "c6209e40a307389b46b770a2ab610a17",
+  "frage_register_hash": "e1509b7f1353b12a9b3eba6992b2d252",
+  "grund": "Einzelner Rechen- oder Regelfehler: Stellenwert-, Runden- oder Abzählregel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_basis#102",
+  "thema": "zahlen.potenzen_basis",
+  "teilfaehigkeit": "berechnen",
+  "klasse": "5",
+  "frage_md5": "098cb60f8aacc6b986faa72d4c75d7d3",
+  "frage_register_hash": "6285ac01cb4ab63e4ed0f7a95db4eb73",
+  "grund": "Einzelne Aussage wird geprüft: Potenzbegriff (Basis mal Basis), ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_basis#218",
+  "thema": "zahlen.potenzen_basis",
+  "teilfaehigkeit": "negativ",
+  "klasse": "5",
+  "frage_md5": "5aa2643a9c654855800239efb3d96106",
+  "frage_register_hash": "0a4d3e00d532a8addf12ffc94bbe59a0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzbegriff (Basis mal Basis), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_basis#43",
+  "thema": "zahlen.potenzen_basis",
+  "teilfaehigkeit": "berechnen",
+  "klasse": "5",
+  "frage_md5": "6a71846af0c2c67d96bbe1e568241eaa",
+  "frage_register_hash": "6b32f02718b302490c6dbba0239cba32",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzbegriff (Basis mal Basis), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_basis#49",
+  "thema": "zahlen.potenzen_basis",
+  "teilfaehigkeit": "berechnen",
+  "klasse": "5",
+  "frage_md5": "68ba52373f022a01fc4bd6a6c164b8b8",
+  "frage_register_hash": "6bc219257648e750065adc67360d1e9a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzbegriff (Basis mal Basis), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#22",
+  "thema": "zahlen.rechengesetze",
+  "teilfaehigkeit": "vorrang",
+  "klasse": "5",
+  "frage_md5": "570f0244d433aab48b1a1d3c3f02eb8a",
+  "frage_register_hash": "3b3e150924e9ab60a8e1c678a1ccf3da",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#259",
+  "thema": "zahlen.rechengesetze",
+  "teilfaehigkeit": "ganz",
+  "klasse": "5",
+  "frage_md5": "89ec393085883f436a3ceccfe8747333",
+  "frage_register_hash": "e2e04b3b734ad19aef7c9748153b54bd",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#299",
+  "thema": "zahlen.rechengesetze",
+  "teilfaehigkeit": "ganz",
+  "klasse": "5",
+  "frage_md5": "4cea3752b7838fb9cda1e00ae4508cd2",
+  "frage_register_hash": "8653d67cf19df2f2b546689def7d96cc",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#3",
+  "thema": "zahlen.rechengesetze",
+  "teilfaehigkeit": "vorrang",
+  "klasse": "5",
+  "frage_md5": "a92708468fbfa074d1f947589411eb60",
+  "frage_register_hash": "fb93f827128f67af9c1e176c42fc46bc",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#458",
+  "thema": "zahlen.rechengesetze",
+  "teilfaehigkeit": "gleichungen",
+  "klasse": "5",
+  "frage_md5": "45fb836800b2e5baf4f995ac1ec64595",
+  "frage_register_hash": "970eb871c5fd3b81b450760bba794a97",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rechengesetze#9",
+  "thema": "zahlen.rechengesetze",
+  "teilfaehigkeit": "vorrang",
+  "klasse": "5",
+  "frage_md5": "502d12091ed39f56759cc6fe0519c33d",
+  "frage_register_hash": "4d6a65becaffc92d6776c5c1eef1e9e8",
+  "grund": "Einzelner Rechen- oder Regelfehler: eine Rechenregel (Reihenfolge, Verteilen, Vorzeichen) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#167",
+  "thema": "zahlen.teilbarkeit",
+  "teilfaehigkeit": "primzahl",
+  "klasse": "5",
+  "frage_md5": "42b52b09c40ce9f1773522b9003fa600",
+  "frage_register_hash": "ff2077187f17ab625318f61f1710c7a2",
+  "grund": "Einzelne Aussage wird geprüft: Teilbarkeits- oder Primzahlfakt prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#178",
+  "thema": "zahlen.teilbarkeit",
+  "teilfaehigkeit": "primzahl",
+  "klasse": "5",
+  "frage_md5": "f736a55a9a5b0666b323a735b4be9fc2",
+  "frage_register_hash": "10ae9b811bdb89d0881a55f28cbcc5b5",
+  "grund": "Einzelne Aussage wird geprüft: Teilbarkeits- oder Primzahlfakt prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#20",
+  "thema": "zahlen.teilbarkeit",
+  "teilfaehigkeit": "teiler",
+  "klasse": "5",
+  "frage_md5": "67b7ede8bfe04c3be93931fcf34e8365",
+  "frage_register_hash": "17a999b178ede4460da276a04bf2a7d4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Teilbarkeits- oder Primzahlfakt prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#202",
+  "thema": "zahlen.teilbarkeit",
+  "teilfaehigkeit": "primfaktoren",
+  "klasse": "5",
+  "frage_md5": "ed52c3bbc935a9e9ba08d70d10778c6a",
+  "frage_register_hash": "0ece822d90d682475cfa8aa7a9cd1c9d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Teilbarkeits- oder Primzahlfakt prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#210",
+  "thema": "zahlen.teilbarkeit",
+  "teilfaehigkeit": "primfaktoren",
+  "klasse": "5",
+  "frage_md5": "b6b3216e03922d1282087c2cc290943e",
+  "frage_register_hash": "2c189a657858ba89bde01f431fc5a13c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Teilbarkeits- oder Primzahlfakt prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.teilbarkeit#54",
+  "thema": "zahlen.teilbarkeit",
+  "teilfaehigkeit": "vielfache",
+  "klasse": "5",
+  "frage_md5": "768f95cc13a58906fa8ee239cc0c3bda",
+  "frage_register_hash": "09d0f8225a59bd90cbe0655a3f0010a8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Teilbarkeits- oder Primzahlfakt prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.brueche#270",
+  "thema": "bruch.brueche",
+  "teilfaehigkeit": "erweitern",
+  "klasse": "6",
+  "frage_md5": "8e4475f0fea50894a27557bc1fd2acb5",
+  "frage_register_hash": "41214ba4ce7636f2122fcbaa59ae6fd3",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.brueche#286",
+  "thema": "bruch.brueche",
+  "teilfaehigkeit": "kuerzen",
+  "klasse": "6",
+  "frage_md5": "9252b0070a0e2a44f23e6276a2fa234f",
+  "frage_register_hash": "cad1f5f47e4311be247489a79c7daf9f",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.brueche#344",
+  "thema": "bruch.brueche",
+  "teilfaehigkeit": "gemischte_zahlen",
+  "klasse": "6",
+  "frage_md5": "48872cac2df878d3f19775ec44cbde48",
+  "frage_register_hash": "eeb0732138b2b9950e3a4de658937a3d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.brueche#356",
+  "thema": "bruch.brueche",
+  "teilfaehigkeit": "gemischte_zahlen",
+  "klasse": "6",
+  "frage_md5": "9d9c7f8866a7e598d60c1fc03feed689",
+  "frage_register_hash": "90f7859641d429d234f4ae7aae119dd9",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.brueche#417",
+  "thema": "bruch.brueche",
+  "teilfaehigkeit": "ggt",
+  "klasse": "6",
+  "frage_md5": "2c6605c4596969f6ebe712dd61df937d",
+  "frage_register_hash": "01ed426068c3dda6c1bf85e77d76cf3b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.brueche#427",
+  "thema": "bruch.brueche",
+  "teilfaehigkeit": "ggt",
+  "klasse": "6",
+  "frage_md5": "b9834a323b5abfe23fb9d7a532af6a21",
+  "frage_register_hash": "75f3574c82206bb330df1747e4681620",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.brueche#499",
+  "thema": "bruch.brueche",
+  "teilfaehigkeit": "verhaeltnis_kuerzen",
+  "klasse": "6",
+  "frage_md5": "1dff681f1328972cd527b39cc1d4a6da",
+  "frage_register_hash": "ce7919ed520bd0a15b7fd725718beed5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchregel (Kürzen, Erweitern, Vergleichen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#201",
+  "thema": "bruch.dezimal",
+  "teilfaehigkeit": "stellenwerte",
+  "klasse": "6",
+  "frage_md5": "1aae7ff4c2809850bb07cfcba8024e36",
+  "frage_register_hash": "d417106ce24bafc2a355d7653c7cc73a",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#229",
+  "thema": "bruch.dezimal",
+  "teilfaehigkeit": "runden",
+  "klasse": "6",
+  "frage_md5": "a731e0e68c73d7c71a5d7458030f2a0a",
+  "frage_register_hash": "25f922b8c8f6a9e522fb7b7bdca25b12",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#249",
+  "thema": "bruch.dezimal",
+  "teilfaehigkeit": "bruch_zu_dezimal",
+  "klasse": "6",
+  "frage_md5": "1a693773489cd693f88efe2b5067ae4e",
+  "frage_register_hash": "fe3847445a1a22f0d775f5d54d84b378",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#267",
+  "thema": "bruch.dezimal",
+  "teilfaehigkeit": "dezimal_zu_bruch",
+  "klasse": "6",
+  "frage_md5": "c1b3e640f805cc584c99674e644b1480",
+  "frage_register_hash": "4539871b85e15261f691d92c216e67c9",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#289",
+  "thema": "bruch.dezimal",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "6",
+  "frage_md5": "b9144b27b43702152fc495c723e0ee27",
+  "frage_register_hash": "c5e91df208ec4762037c942c52685c22",
+  "grund": "Einzelner Rechen- oder Regelfehler: Dezimal- oder Rundungsregel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.dezimal#326",
+  "thema": "bruch.dezimal",
+  "teilfaehigkeit": "merkwerte",
+  "klasse": "6",
+  "frage_md5": "a80f121bd34fb515d1fb5fea757f77e1",
+  "frage_register_hash": "a272cf14018fd7483017e2414ad8cab1",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Dezimal- oder Rundungsregel, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.prozent#174",
+  "thema": "bruch.prozent",
+  "teilfaehigkeit": "prozent_bedeutung",
+  "klasse": "6",
+  "frage_md5": "369796dcdc1b1cc5e82b522d74ab7113",
+  "frage_register_hash": "cc758baca130df239a69684c7bfdb240",
+  "grund": "Einzelner Rechen- oder Regelfehler: Prozentbegriff oder Umrechnung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.prozent#189",
+  "thema": "bruch.prozent",
+  "teilfaehigkeit": "prozentwert",
+  "klasse": "6",
+  "frage_md5": "3f3402b4302e533acbcca1fb94329e0f",
+  "frage_register_hash": "a0a9006ba073cf0653437811c4d51279",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Prozentbegriff oder Umrechnung, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.prozent#202",
+  "thema": "bruch.prozent",
+  "teilfaehigkeit": "prozentsatz",
+  "klasse": "6",
+  "frage_md5": "ff0c14f45ebf384c7781e7a8c075ff5e",
+  "frage_register_hash": "4a237bf419dece4b024068f83c724b35",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Prozentbegriff oder Umrechnung, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.prozent#216",
+  "thema": "bruch.prozent",
+  "teilfaehigkeit": "grundwert",
+  "klasse": "6",
+  "frage_md5": "75bc3cb56d01927a6818cff9f31b4521",
+  "frage_register_hash": "4b52a7f5c8624c09754c3e5aa0310243",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Prozentbegriff oder Umrechnung, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#292",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "dezimal_plus_minus",
+  "klasse": "6",
+  "frage_md5": "c21ce340faaf2f936b921df27783cc0d",
+  "frage_register_hash": "be2ec82c27b1c25f8a954fe1f14d16c1",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#332",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "dezimal_mal",
+  "klasse": "6",
+  "frage_md5": "fccc080f2a9d7010bfbf5e493dc11c70",
+  "frage_register_hash": "c601ee89b964c707f0921d6970159ec7",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#351",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "dezimal_geteilt",
+  "klasse": "6",
+  "frage_md5": "c2d11f688525f995d5ed58def0dfdca3",
+  "frage_register_hash": "86322135c1cf2dde8c9afc7e7ef208da",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#361",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "rechenvorteile",
+  "klasse": "6",
+  "frage_md5": "d2d04e989b3e7d79c1ecb4b2306674f8",
+  "frage_register_hash": "7d5509faaa1abef057917202a64d9a88",
+  "grund": "Einzelner Rechen- oder Regelfehler: Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#379",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "gemischt",
+  "klasse": "6",
+  "frage_md5": "bba7b330e5f1b0fc07cbfa438adfdb73",
+  "frage_register_hash": "84ca794f9e3f8603cce4c9696f6cb11d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#393",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "fehler_finden",
+  "klasse": "6",
+  "frage_md5": "dcc08f304cc1c13ea82f56e706957985",
+  "frage_register_hash": "54d1ce08fe099332728f466b5d8475b3",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#416",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "brueche_mal",
+  "klasse": "6",
+  "frage_md5": "af999696f81ebcf824cddba1677b06c7",
+  "frage_register_hash": "d29c233374fe6db3d5c560d7d78ee243",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#425",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "brueche_geteilt",
+  "klasse": "6",
+  "frage_md5": "8254b3ba845882a2e4473f842da18c01",
+  "frage_register_hash": "a578a7dab5f3a46ce6b520c8ea16964d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#449",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "potenzen",
+  "klasse": "6",
+  "frage_md5": "609a0b8d3e2a697cb118183375e21b9c",
+  "frage_register_hash": "31d4ace36156891d803be9083e11bf48",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:bruch.rechnen#461",
+  "thema": "bruch.rechnen",
+  "teilfaehigkeit": "potenzen",
+  "klasse": "6",
+  "frage_md5": "41fc200a4c23ac9345dd75dc1967bbc6",
+  "frage_register_hash": "b37277d61b730962f9063b5dfdaf3fd4",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Rechenregel mit Brüchen oder Dezimalzahlen nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.darstellen#174",
+  "thema": "daten.darstellen",
+  "teilfaehigkeit": "absolute_haeufigkeit",
+  "klasse": "6",
+  "frage_md5": "022f13a7bce27f69dc0b6a6b895ff5ca",
+  "frage_register_hash": "5384bc357f3b41c80b14a803d77c0d54",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Ablesen oder Anteil berechnen, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.darstellen#185",
+  "thema": "daten.darstellen",
+  "teilfaehigkeit": "relative_haeufigkeit",
+  "klasse": "6",
+  "frage_md5": "fe0a2559f08c48a8340c120e28df5c64",
+  "frage_register_hash": "5463c8f05ca3d5191b555416ed870101",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Ablesen oder Anteil berechnen, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.darstellen#212",
+  "thema": "daten.darstellen",
+  "teilfaehigkeit": "saeulendiagramm",
+  "klasse": "6",
+  "frage_md5": "5d02858427065ebda66a04eeb6db596c",
+  "frage_register_hash": "8378ff557444e83ea1d1d41103a16807",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Ablesen oder Anteil berechnen, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.darstellen#220",
+  "thema": "daten.darstellen",
+  "teilfaehigkeit": "kreisdiagramm",
+  "klasse": "6",
+  "frage_md5": "c9722861a5bb5001ded59b6d0ff1663c",
+  "frage_register_hash": "778090e11d8b94080af593ecc17a0b46",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Ablesen oder Anteil berechnen, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.kennwerte#117",
+  "thema": "daten.kennwerte",
+  "teilfaehigkeit": "mittel_rueckwaerts",
+  "klasse": "6",
+  "frage_md5": "994a9a492deb611adc7b40b7d6ede6a5",
+  "frage_register_hash": "1a9c99cff05d07933ebb43b92f39eeef",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Mittelwert oder Kennwert nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:daten.kennwerte#90",
+  "thema": "daten.kennwerte",
+  "teilfaehigkeit": "mittelwert",
+  "klasse": "6",
+  "frage_md5": "c07fa98f1a18a1435badcee4ef58f2ca",
+  "frage_register_hash": "0933655f40fb0ebed8f6e47b8d25efc2",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Mittelwert oder Kennwert nachrechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#156",
+  "thema": "finanzen.zinsen",
+  "teilfaehigkeit": "zinssatz",
+  "klasse": "6",
+  "frage_md5": "6ac452529d3ae2ef56e6cd17b39b37e1",
+  "frage_register_hash": "3b0d331c88f016d0b36895d951b5d424",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zinsformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#262",
+  "thema": "finanzen.zinsen",
+  "teilfaehigkeit": "zeitanteil",
+  "klasse": "6",
+  "frage_md5": "472f25b31afba667c1e93638024464f4",
+  "frage_register_hash": "904808d2735b9a677443a2481f8f67d1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zinsformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#58",
+  "thema": "finanzen.zinsen",
+  "teilfaehigkeit": "rollen",
+  "klasse": "6",
+  "frage_md5": "734ad90126845ec3a1551a2ba7896e74",
+  "frage_register_hash": "f9587b4d41c45161abf961f7c707fbf0",
+  "grund": "Einzelne Aussage wird geprüft: Zinsformel anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#76",
+  "thema": "finanzen.zinsen",
+  "teilfaehigkeit": "jahreszinsen",
+  "klasse": "6",
+  "frage_md5": "c3dd08994727bc310466318d0ac356d9",
+  "frage_register_hash": "74a35d3de5ed459d1449da7216f76658",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zinsformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:finanzen.zinsen#90",
+  "thema": "finanzen.zinsen",
+  "teilfaehigkeit": "jahreszinsen",
+  "klasse": "6",
+  "frage_md5": "359368d0e243548194c78e75feea428d",
+  "frage_register_hash": "9e33f451d576efe95bb47ac2fe8eabac",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Zinsformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#110",
+  "thema": "mengen.grundbegriffe",
+  "teilfaehigkeit": "vereinigung",
+  "klasse": "6",
+  "frage_md5": "310f87a3d8238b5142798cb585315e0b",
+  "frage_register_hash": "2f1e0fe6957e6521d6741c03dbcfede1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#160",
+  "thema": "mengen.grundbegriffe",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "6",
+  "frage_md5": "599380adbe786ce1554c5843783a63a3",
+  "frage_register_hash": "d87421f7fdbf67373aec8f02cf6dfa51",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#165",
+  "thema": "mengen.grundbegriffe",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "6",
+  "frage_md5": "c8933414f887f6284226a80f2b4a7941",
+  "frage_register_hash": "9eb74816fcad1d96e0af977594fece6e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#35",
+  "thema": "mengen.grundbegriffe",
+  "teilfaehigkeit": "elemente",
+  "klasse": "6",
+  "frage_md5": "9d831d37dd1e09648a6cd9351750967f",
+  "frage_register_hash": "3698a2cf328b2d2e63d137039cdab97a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:mengen.grundbegriffe#71",
+  "thema": "mengen.grundbegriffe",
+  "teilfaehigkeit": "schnitt",
+  "klasse": "6",
+  "frage_md5": "27c928a0fa5912b2e5c4071aaa99dc8c",
+  "frage_register_hash": "de5ce30c08bcd3bd4681d9f8b6d242b9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengenregel (Vereinigung, Schnitt, Anzahl) anwenden; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen_vielecke#17",
+  "thema": "messen.flaechen_vielecke",
+  "teilfaehigkeit": "parallelogramm",
+  "klasse": "6",
+  "frage_md5": "89a6d6b61368d261f1ed8bf87ffda010",
+  "frage_register_hash": "5d26f39aa7ff316ee4fd0f81ecbf03d0",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Flächenformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:messen.flaechen_vielecke#225",
+  "thema": "messen.flaechen_vielecke",
+  "teilfaehigkeit": "drachen_raute",
+  "klasse": "6",
+  "frage_md5": "e9a1c214db8dcbb4fc985e84fce70ac8",
+  "frage_register_hash": "5c36ebf035ad3013008b55ca91be8b34",
+  "grund": "Einzelner Rechen- oder Regelfehler: Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.flaechen_vielecke#45",
+  "thema": "messen.flaechen_vielecke",
+  "teilfaehigkeit": "dreieck",
+  "klasse": "6",
+  "frage_md5": "9b5c2087870df96362e81712497d2227",
+  "frage_register_hash": "465e582d7291bcbd2927d41fc52cfe55",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Flächenformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:messen.flaechen_vielecke#89",
+  "thema": "messen.flaechen_vielecke",
+  "teilfaehigkeit": "trapez",
+  "klasse": "6",
+  "frage_md5": "b5ed049325b3de4375682ba5e5015845",
+  "frage_register_hash": "f6543562db6fbdbb8ee0aaba7cf89fef",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Flächenformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:messen.volumen#209",
+  "thema": "messen.volumen",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "6",
+  "frage_md5": "2b1d34b02bf4f160c7fcb8c3f7f20a4c",
+  "frage_register_hash": "f6b9f305ff695b8749bb650a0b072207",
+  "grund": "Einzelner Rechen- oder Regelfehler: Volumen- oder Einheitenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.volumen#79",
+  "thema": "messen.volumen",
+  "teilfaehigkeit": "einheiten",
+  "klasse": "6",
+  "frage_md5": "acc3552922965f73bf979600edded5c6",
+  "frage_register_hash": "d8d5a9823306fa1543c2c0ace7905887",
+  "grund": "Einzelner Rechen- oder Regelfehler: Volumen- oder Einheitenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#103",
+  "thema": "terme.potenzgesetze",
+  "teilfaehigkeit": "potenz_begriff",
+  "klasse": "6",
+  "frage_md5": "11929be2e62c9c0d11eb00d9d3154bd7",
+  "frage_register_hash": "e3ec77ee44607cbc0c590b81f8c43f71",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#51",
+  "thema": "terme.potenzgesetze",
+  "teilfaehigkeit": "negativer_exponent",
+  "klasse": "6",
+  "frage_md5": "bf6eb11e9c4e301491daac1ef2dfe4c4",
+  "frage_register_hash": "c5dc0d1bd06bb83d007856858beb721d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#67",
+  "thema": "terme.potenzgesetze",
+  "teilfaehigkeit": "fehler_finden",
+  "klasse": "6",
+  "frage_md5": "5ea91f8ff2d068cc7198c3856f005ea2",
+  "frage_register_hash": "46e49f644a1c4ca4b4fbe207e42a97c1",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#71",
+  "thema": "terme.potenzgesetze",
+  "teilfaehigkeit": "fehler_finden",
+  "klasse": "6",
+  "frage_md5": "f788890657e7bf16005b553fd5b8f4d1",
+  "frage_register_hash": "e397cdb25326a2b3fb9206843e1da365",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze#80",
+  "thema": "terme.potenzgesetze",
+  "teilfaehigkeit": "fehler_finden",
+  "klasse": "6",
+  "frage_md5": "1e9a3a1890c8391ff3f9b6beca57f1d8",
+  "frage_register_hash": "d4025109d910ba706572de9a831c7319",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#200",
+  "thema": "zahlen.potenzen_zehner",
+  "teilfaehigkeit": "zehnerpotenz",
+  "klasse": "6",
+  "frage_md5": "8ad292407b2982fba5e6104b0e9e903f",
+  "frage_register_hash": "ee606eb8010f3a8e7c8841e3adf955cf",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#213",
+  "thema": "zahlen.potenzen_zehner",
+  "teilfaehigkeit": "gross_wissenschaftlich",
+  "klasse": "6",
+  "frage_md5": "b26aa58922e8415644ef031821a5c7ce",
+  "frage_register_hash": "0d6620633432beba619499d864ff7a3f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#223",
+  "thema": "zahlen.potenzen_zehner",
+  "teilfaehigkeit": "vorsilben_gross",
+  "klasse": "6",
+  "frage_md5": "51ca3fcdd3701cabb7bc19ab6dbac366",
+  "frage_register_hash": "851ec4be8ae4a07b769f0cfbe4383e76",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#245",
+  "thema": "zahlen.potenzen_zehner",
+  "teilfaehigkeit": "klein_wissenschaftlich",
+  "klasse": "6",
+  "frage_md5": "cf87c7abd919f923c9d2e63e031f84c7",
+  "frage_register_hash": "b1e1bd9ed8b45656d8313d8feefb3b55",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#263",
+  "thema": "zahlen.potenzen_zehner",
+  "teilfaehigkeit": "vergleichen_pruefen",
+  "klasse": "6",
+  "frage_md5": "3e5f197b04b89f04c4323985c7f5fc81",
+  "frage_register_hash": "f3996e964fa6f1ba0883c408baa421c4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#265",
+  "thema": "zahlen.potenzen_zehner",
+  "teilfaehigkeit": "vergleichen_pruefen",
+  "klasse": "6",
+  "frage_md5": "f8da2ad80dee2914d809ddf24a70f2c5",
+  "frage_register_hash": "591f002b552e581ed88d812e4c5755c1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.potenzen_zehner#267",
+  "thema": "zahlen.potenzen_zehner",
+  "teilfaehigkeit": "vergleichen_pruefen",
+  "klasse": "6",
+  "frage_md5": "2d83fdd93c76dd3edc3a5226a3a1ee4f",
+  "frage_register_hash": "e1cb0b12017c3be4acea8d39a7951044",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zehnerpotenz oder Vorsilbe umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.determinanten2#118",
+  "thema": "abbildungen.determinanten2",
+  "teilfaehigkeit": "dreieck",
+  "klasse": "7",
+  "frage_md5": "aae9a6160e6429b5262b1a29da7465d2",
+  "frage_register_hash": "81b39c998124338c07bdc1d9e8f4a235",
+  "grund": "Einzelner Rechen- oder Regelfehler: Determinanten- oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.determinanten2#35",
+  "thema": "abbildungen.determinanten2",
+  "teilfaehigkeit": "det_berechnen",
+  "klasse": "7",
+  "frage_md5": "1c943c952dbfeb81c407442cf5e1a24a",
+  "frage_register_hash": "1e2b254569569ec0b4c45d38061d7dac",
+  "grund": "Einzelner Rechen- oder Regelfehler: Determinanten- oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.determinanten2#8",
+  "thema": "abbildungen.determinanten2",
+  "teilfaehigkeit": "det_berechnen",
+  "klasse": "7",
+  "frage_md5": "7facd3469c64d439837d49c45af28a39",
+  "frage_register_hash": "3b33e9228c031517dc1597661c06758f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Determinanten- oder Flächenformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#181",
+  "thema": "abbildungen.kongruenz",
+  "teilfaehigkeit": "verschiebung",
+  "klasse": "7",
+  "frage_md5": "7c7c882d3b4b0dc80d7dca8a9311ad55",
+  "frage_register_hash": "2cd20dcd7cbd96022a6bdf6c953ba20c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#24",
+  "thema": "abbildungen.kongruenz",
+  "teilfaehigkeit": "achsenspiegelung",
+  "klasse": "7",
+  "frage_md5": "939f70abde5e85e9f1e871dd0f27dbbe",
+  "frage_register_hash": "26f50035e3709dd074d27bd66083ffb2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#362",
+  "thema": "abbildungen.kongruenz",
+  "teilfaehigkeit": "vektor_koordinaten",
+  "klasse": "7",
+  "frage_md5": "dd578a01a8d595a2b387cad640e52e46",
+  "frage_register_hash": "dfd8aecf78ae8a200c94a72359ed0045",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#415",
+  "thema": "abbildungen.kongruenz",
+  "teilfaehigkeit": "verketten",
+  "klasse": "7",
+  "frage_md5": "a90491b5a0515dc2cfb617f6cdde8cbd",
+  "frage_register_hash": "848fb4545474744d39a0d85e20662e52",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.kongruenz#445",
+  "thema": "abbildungen.kongruenz",
+  "teilfaehigkeit": "mittelpunkt",
+  "klasse": "7",
+  "frage_md5": "bf70654a155355796f9763710c8a6f86",
+  "frage_register_hash": "7adb839bc95561141a22a77251fa4ca8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Abbildungsregel (Spiegeln, Drehen, Verschieben) anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.vektoren#152",
+  "thema": "abbildungen.vektoren",
+  "teilfaehigkeit": "addition",
+  "klasse": "7",
+  "frage_md5": "255cb4f2df9bba31f2ed81fb4df984ad",
+  "frage_register_hash": "dcd1a179ce8b2522e4fccc8eabc4cb30",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vektorregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.vektoren#18",
+  "thema": "abbildungen.vektoren",
+  "teilfaehigkeit": "vektor_bestimmen",
+  "klasse": "7",
+  "frage_md5": "c15e97d7860c1da48017983461d644df",
+  "frage_register_hash": "7a5d19f617cb992b06d719a0338e1630",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vektorregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.vektoren#70",
+  "thema": "abbildungen.vektoren",
+  "teilfaehigkeit": "bildpunkt",
+  "klasse": "7",
+  "frage_md5": "50799a8636314cac3e44de9b1d41c0bf",
+  "frage_register_hash": "049918d242b8e167fcb1965fd3004e77",
+  "grund": "Einzelner Rechen- oder Regelfehler: Vektorregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.prozent_grundwert#179",
+  "thema": "bruch.prozent_grundwert",
+  "teilfaehigkeit": "faktor",
+  "klasse": "7",
+  "frage_md5": "6155b5ab11f7a68e3da3919d0cb3c4ca",
+  "frage_register_hash": "d9d127de26a0e8455c5ef130767d9bca",
+  "grund": "Einzelne Aussage wird geprüft: Grundwert/Prozentsatz bestimmen, ein bis zwei Schritte; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:bruch.prozent_grundwert#193",
+  "thema": "bruch.prozent_grundwert",
+  "teilfaehigkeit": "vermehrt",
+  "klasse": "7",
+  "frage_md5": "02f58da4d8269b379a96ada1d80cb6ee",
+  "frage_register_hash": "1d3769a26aa61c26ae4f9b34d02a6fc1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grundwert/Prozentsatz bestimmen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:bruch.prozent_grundwert#199",
+  "thema": "bruch.prozent_grundwert",
+  "teilfaehigkeit": "vermindert",
+  "klasse": "7",
+  "frage_md5": "1782a8067097a75f35d53ed4f6adaff9",
+  "frage_register_hash": "969a05b395e1dcced0ac27548fdcb51e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grundwert/Prozentsatz bestimmen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.boxplot#18",
+  "thema": "daten.boxplot",
+  "teilfaehigkeit": "median",
+  "klasse": "7",
+  "frage_md5": "c813d77da266bff5152abc70c6c648c7",
+  "frage_register_hash": "f2976cace3a5ec9d2857a3e5be6b24f1",
+  "grund": "Einzelne Aussage wird geprüft: Kennwert oder Boxplot-Begriff prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:daten.boxplot#28",
+  "thema": "daten.boxplot",
+  "teilfaehigkeit": "median",
+  "klasse": "7",
+  "frage_md5": "41e53f8bfe73ce0351084ebddeb5191e",
+  "frage_register_hash": "ae8178e4503fd41dd9fe8678824cf39c",
+  "grund": "Einzelne Aussage wird geprüft: Kennwert oder Boxplot-Begriff prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:daten.boxplot#79",
+  "thema": "daten.boxplot",
+  "teilfaehigkeit": "kennwerte",
+  "klasse": "7",
+  "frage_md5": "f3ac88f9cb61e68c1f07786eb8f33de8",
+  "frage_register_hash": "60f544fa31384d36c4a64e8359c06588",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Kennwert oder Boxplot-Begriff prüfen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:geometrie.konstruktion#226",
+  "thema": "geometrie.konstruktion",
+  "teilfaehigkeit": "vierecke_konstruieren",
+  "klasse": "7",
+  "frage_md5": "19e129de6d0cfeb49f3d376b66c08e27",
+  "frage_register_hash": "b200e3291b5b8f094bc08671a5d15a4c",
+  "grund": "Einzelne Aussage wird geprüft: Begriff oder Eigenschaft einer Figur prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.konstruktion#95",
+  "thema": "geometrie.konstruktion",
+  "teilfaehigkeit": "vierecke",
+  "klasse": "7",
+  "frage_md5": "284374f268e93d8cd01316fc36e09717",
+  "frage_register_hash": "1c2914d0d3c7c7f3b339ee470b6f84f1",
+  "grund": "Einzelne Aussage wird geprüft: Begriff oder Eigenschaft einer Figur prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.kreis#142",
+  "thema": "geometrie.kreis",
+  "teilfaehigkeit": "tangente",
+  "klasse": "7",
+  "frage_md5": "5188e6a8cca36527b4fd4888541afe29",
+  "frage_register_hash": "5037a9bc031e3ffb778626531024096b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisbegriff (Tangente, Thales, Inkreis) prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:geometrie.kreis#179",
+  "thema": "geometrie.kreis",
+  "teilfaehigkeit": "lage",
+  "klasse": "7",
+  "frage_md5": "299bf19b62f58bfb5fe9af07a3f6dcff",
+  "frage_register_hash": "95a71bf57e8985f7f28032da418d0547",
+  "grund": "Einzelne Aussage wird geprüft: Kreisbegriff (Tangente, Thales, Inkreis) prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.kreis#211",
+  "thema": "geometrie.kreis",
+  "teilfaehigkeit": "umkreis_inkreis",
+  "klasse": "7",
+  "frage_md5": "47bb86a8676837c59d25306e4cf5443b",
+  "frage_register_hash": "51ee2ba5ed3183b22ecf9f720b1d4aab",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisbegriff (Tangente, Thales, Inkreis) prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:geometrie.winkelsaetze#11",
+  "thema": "geometrie.winkelsaetze",
+  "teilfaehigkeit": "scheitel_neben",
+  "klasse": "7",
+  "frage_md5": "e55cedf44f62b320466f3434ffb4d163",
+  "frage_register_hash": "7437819a7fcdc3e0d4f599fcbc325b5f",
+  "grund": "Einzelne Aussage wird geprüft: Winkelsatz anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.winkelsaetze#120",
+  "thema": "geometrie.winkelsaetze",
+  "teilfaehigkeit": "innenwinkelsumme",
+  "klasse": "7",
+  "frage_md5": "a44ead974bfa33bf094b25bdcd4ed569",
+  "frage_register_hash": "05b7633c69a444879e1a3d5b3a9e1d24",
+  "grund": "Einzelne Aussage wird geprüft: Winkelsatz anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.winkelsaetze#129",
+  "thema": "geometrie.winkelsaetze",
+  "teilfaehigkeit": "innenwinkelsumme",
+  "klasse": "7",
+  "frage_md5": "2a4c80569b2d2c47b3831e21ab868913",
+  "frage_register_hash": "88d11550fbd9ce4e68972b5bedf69016",
+  "grund": "Einzelne Aussage wird geprüft: Winkelsatz anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:geometrie.winkelsaetze#60",
+  "thema": "geometrie.winkelsaetze",
+  "teilfaehigkeit": "stufen_wechsel",
+  "klasse": "7",
+  "frage_md5": "2d0a67ab5e9e167eeabb4536302e250b",
+  "frage_register_hash": "ecf0f2e660d73737a9aa3c02ff85bf33",
+  "grund": "Einzelne Aussage wird geprüft: Winkelsatz anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:gleichungen.linear#185",
+  "thema": "gleichungen.linear",
+  "teilfaehigkeit": "umformen",
+  "klasse": "7",
+  "frage_md5": "a8ace531e40e1f5e36d1cbf18779761b",
+  "frage_register_hash": "372bc46f6288d975684e4be2097d494d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei linearer Gleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.linear#239",
+  "thema": "gleichungen.linear",
+  "teilfaehigkeit": "umformen",
+  "klasse": "7",
+  "frage_md5": "8c329b9c1d703ab9f2e286372561efd3",
+  "frage_register_hash": "ea0971628a65b870b3529a5550390c1d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei linearer Gleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.linear#65",
+  "thema": "gleichungen.linear",
+  "teilfaehigkeit": "umformen",
+  "klasse": "7",
+  "frage_md5": "9a4a587ac07e083364e88003e231749f",
+  "frage_register_hash": "7ebce2601db15002a91c5a90e38b75bf",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei linearer Gleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.verhaeltnisse#32",
+  "thema": "groessen.verhaeltnisse",
+  "teilfaehigkeit": "kuerzen",
+  "klasse": "7",
+  "frage_md5": "1dff681f1328972cd527b39cc1d4a6da",
+  "frage_register_hash": "ce7919ed520bd0a15b7fd725718beed5",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Verhältnis-/Dreisatzschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.aufstellen#12",
+  "thema": "terme.aufstellen",
+  "teilfaehigkeit": "struktur",
+  "klasse": "7",
+  "frage_md5": "d1f5072301302a9e222e5b6df21f6dc9",
+  "frage_register_hash": "e4d2c1292944be9e9a0687a020a184c2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term aufstellen oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.aufstellen#127",
+  "thema": "terme.aufstellen",
+  "teilfaehigkeit": "deuten",
+  "klasse": "7",
+  "frage_md5": "df0c92b01cfea40c993827763b0219d3",
+  "frage_register_hash": "47cfc5e59bc61737237710a71eb90e68",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term aufstellen oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.aufstellen#162",
+  "thema": "terme.aufstellen",
+  "teilfaehigkeit": "termwert",
+  "klasse": "7",
+  "frage_md5": "c404f0413da98a943ac5db8ec0a8dcff",
+  "frage_register_hash": "509edca683a6130238f9611c14670207",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term aufstellen oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#114",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "geteilt_gleiche_basis",
+  "klasse": "7",
+  "frage_md5": "e5cb8a42b8f1dd070b7c897bf88475dc",
+  "frage_register_hash": "4871114032b89b779b2230595d9e1866",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#124",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "geteilt_gleiche_basis",
+  "klasse": "7",
+  "frage_md5": "18f59363b3ed5d8f4bd2284f3a03ea2a",
+  "frage_register_hash": "f2b4405e38f54ff16da575ba1a0bca0b",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#136",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "geteilt_gleiche_basis",
+  "klasse": "7",
+  "frage_md5": "07e90eeeb1b4d914f375562a32bec23d",
+  "frage_register_hash": "f8d97c0b0354dcd3a245abe6cfa0d540",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#17",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "mal_gleiche_basis",
+  "klasse": "7",
+  "frage_md5": "505c6441b049615f8ef4936a3464c2b9",
+  "frage_register_hash": "ceda3f52ce9648b1070a76ad88713b1c",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#174",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "anwenden",
+  "klasse": "7",
+  "frage_md5": "665d0c651dd8381071bdc73f6fba679b",
+  "frage_register_hash": "b7721e963c18893a43337049bf1c3506",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#200",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "potenz_von_potenz",
+  "klasse": "7",
+  "frage_md5": "894c08668fd2e55166d2ab0ad2244eca",
+  "frage_register_hash": "710b2445f41850f19b799c7156bf0e27",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#208",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "potenz_von_potenz",
+  "klasse": "7",
+  "frage_md5": "5f60090b068a3e8b4fbfc9c9d24dac81",
+  "frage_register_hash": "6b1113d6a05153a079cc1d2172ee0b8a",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#24",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "mal_gleiche_basis",
+  "klasse": "7",
+  "frage_md5": "ca0342327dbd840c60f01b98a9d85d98",
+  "frage_register_hash": "a91586d2bd8c3d20b233369b98628b2f",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#43",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "mal_gleiche_basis",
+  "klasse": "7",
+  "frage_md5": "1af23ee4c860c18c743f97dc43bdd9af",
+  "frage_register_hash": "16f3d77a25231cb859bb801cc56f37df",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#67",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "gleicher_exponent",
+  "klasse": "7",
+  "frage_md5": "f846ace0896a5b69dbd97e631fb67eff",
+  "frage_register_hash": "fe98b68476ef4226780f5c18d1384bab",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#73",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "gleicher_exponent",
+  "klasse": "7",
+  "frage_md5": "f815986b902ce8659940569ac3f6b650",
+  "frage_register_hash": "8006c7c3efc023fa4ec0418a9cb120f3",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_natuerlich#88",
+  "thema": "terme.potenzgesetze_natuerlich",
+  "teilfaehigkeit": "gleicher_exponent",
+  "klasse": "7",
+  "frage_md5": "bc347fdd8ee01feec981e7cbc966e9ef",
+  "frage_register_hash": "4207e389b3d5a25c48bdb22339fbf200",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#104",
+  "thema": "terme.umformen",
+  "teilfaehigkeit": "ausmultiplizieren",
+  "klasse": "7",
+  "frage_md5": "ffe558c31c055e81e5c478caf8496a74",
+  "frage_register_hash": "c737d09750a52f4fe9a442f0e46bab04",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#130",
+  "thema": "terme.umformen",
+  "teilfaehigkeit": "ausmultiplizieren",
+  "klasse": "7",
+  "frage_md5": "925f3fe61377e5e246fb4cccd8d51dcc",
+  "frage_register_hash": "03c5c0d7d988b6bb96638ddb8f865db1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#252",
+  "thema": "terme.umformen",
+  "teilfaehigkeit": "binomisch",
+  "klasse": "7",
+  "frage_md5": "703f6ed32a2044b096bd78b35c05fe26",
+  "frage_register_hash": "728bb943a7bd0fba53502fa906ab5bfb",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#27",
+  "thema": "terme.umformen",
+  "teilfaehigkeit": "zusammenfassen",
+  "klasse": "7",
+  "frage_md5": "4b0daf7f04a3b3363731f4318b0bceb5",
+  "frage_register_hash": "020889d0fbb9afbeb6f9c02766956289",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#6",
+  "thema": "terme.umformen",
+  "teilfaehigkeit": "zusammenfassen",
+  "klasse": "7",
+  "frage_md5": "25ef58a0c7a18b45fff636128944c0d5",
+  "frage_register_hash": "891311f5e18b84146ef9942ea90a130f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#60",
+  "thema": "terme.umformen",
+  "teilfaehigkeit": "produkte",
+  "klasse": "7",
+  "frage_md5": "a561d01ee9a52b1480fa3aec685f19e6",
+  "frage_register_hash": "7e34fd25c8986f8a18760ae9116afd4c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.umformen#96",
+  "thema": "terme.umformen",
+  "teilfaehigkeit": "minusklammer",
+  "klasse": "7",
+  "frage_md5": "df9010895a1e21c19e3de50b141309db",
+  "frage_register_hash": "682ce8bc3da95544654b2321ad9d71ca",
+  "grund": "Einzelner Rechen- oder Regelfehler: Term umformen (Klammer, Binomial, Zusammenfassen), ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "B:BB3-19",
+  "thema": "gleichungen.bruch",
+  "teilfaehigkeit": "graphisch",
+  "klasse": "8",
+  "frage_md5": "814207b6c024af428aca42967c3719f3",
+  "frage_register_hash": "3760d9deac7638295fb38a85524e20db",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "B:BB4-13",
+  "thema": "zahlen.intervalle",
+  "teilfaehigkeit": "schreiben",
+  "klasse": "8",
+  "frage_md5": "e2727ecac69fe1eece92eb90423801b9",
+  "frage_register_hash": "8984d10e92c11011e4ca607223fb7652",
+  "grund": "Einzelner Rechen- oder Regelfehler: Intervallschreibweise oder Zugehörigkeit prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "R:F1-12",
+  "thema": "funktionen.grundbegriffe",
+  "teilfaehigkeit": "punkt_graph",
+  "klasse": "8",
+  "frage_md5": "04f25e82913e13fb88c8fae1b19c8369",
+  "frage_register_hash": "94e38a788f07ccf8cab8e38d947fe365",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "R:F2-15",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "zwei_punkte",
+  "klasse": "8",
+  "frage_md5": "dc2913f44d5d963eba32203e0a0aa049",
+  "frage_register_hash": "3ea90cfeced69b7625c6fef46019d2e3",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:funktionen.gebrochen#124",
+  "thema": "funktionen.gebrochen",
+  "teilfaehigkeit": "achsenpunkte",
+  "klasse": "8",
+  "frage_md5": "39e7a3ff67ef29605f340dccd0e3161c",
+  "frage_register_hash": "d3eb48378f0ea356235258f0499f7e75",
+  "grund": "Einzelner Rechen- oder Regelfehler: Definitionsmenge/Asymptote ablesen oder einsetzen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.gebrochen#230",
+  "thema": "funktionen.gebrochen",
+  "teilfaehigkeit": "asymptoten",
+  "klasse": "8",
+  "frage_md5": "49e731fce4aa51cbaa9ca1f6038e4d17",
+  "frage_register_hash": "9d28e89fe979e6e82adc4730b8c9fe44",
+  "grund": "Einzelner Rechen- oder Regelfehler: Definitionsmenge/Asymptote ablesen oder einsetzen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.gebrochen#94",
+  "thema": "funktionen.gebrochen",
+  "teilfaehigkeit": "achsenpunkte",
+  "klasse": "8",
+  "frage_md5": "c16b25a7b9272df66feda64524b0791a",
+  "frage_register_hash": "0e76b80160bd89613407401c3f8ab0e1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Definitionsmenge/Asymptote ablesen oder einsetzen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#159",
+  "thema": "funktionen.grundbegriffe",
+  "teilfaehigkeit": "stelle",
+  "klasse": "8",
+  "frage_md5": "437ff5bb6d024761985788b34d5e3647",
+  "frage_register_hash": "880b32aa0365550af72bfc76b280c6dc",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#204",
+  "thema": "funktionen.grundbegriffe",
+  "teilfaehigkeit": "wertetabelle",
+  "klasse": "8",
+  "frage_md5": "6472e2b9554ad988cc1b6a358c8c8a8e",
+  "frage_register_hash": "46c1875557bbe38ad086ec0f0be054fb",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#250",
+  "thema": "funktionen.grundbegriffe",
+  "teilfaehigkeit": "graph_lesen",
+  "klasse": "8",
+  "frage_md5": "ce751f530852746d5517cd33033bd204",
+  "frage_register_hash": "5a67a4f97ccc3b625cf41cc27dd542e0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#338",
+  "thema": "funktionen.grundbegriffe",
+  "teilfaehigkeit": "punkt_graph",
+  "klasse": "8",
+  "frage_md5": "a87901992c9c07ae5ebd6c67b4b7102a",
+  "frage_register_hash": "aa3132091118851979c2c277f1589d47",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#353",
+  "thema": "funktionen.grundbegriffe",
+  "teilfaehigkeit": "sachzusammenhang",
+  "klasse": "8",
+  "frage_md5": "ed6b9f0f884738f7813a75776cd0bdf9",
+  "frage_register_hash": "5198c3e8f05500cf9b2223c219844896",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.grundbegriffe#56",
+  "thema": "funktionen.grundbegriffe",
+  "teilfaehigkeit": "mengen",
+  "klasse": "8",
+  "frage_md5": "cd254ef47798726323e05de1ef0790b1",
+  "frage_register_hash": "bdb8df95c462ef37d1dcef6adab51944",
+  "grund": "Einzelner Rechen- oder Regelfehler: Funktionswert oder Funktionsbegriff prüfen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#164",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "aufstellen",
+  "klasse": "8",
+  "frage_md5": "f899e919bc45705fa71e0c98e978384b",
+  "frage_register_hash": "c915ca1255024d08d1418f3758abe10c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#209",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "schnittpunkte",
+  "klasse": "8",
+  "frage_md5": "a7e022ba4181ebc0fcaec4de824fb5b2",
+  "frage_register_hash": "34e2bd12ee6a9bbb021df44705e5a6c7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#255",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "lage",
+  "klasse": "8",
+  "frage_md5": "27c01ed7558352f447b0c3b49211199b",
+  "frage_register_hash": "d3654775e87378e656617c2b56a0341b",
+  "grund": "Einzelne Aussage wird geprüft: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.linear#276",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "deuten",
+  "klasse": "8",
+  "frage_md5": "3950d66377ee6947c5c51a12ab8d3769",
+  "frage_register_hash": "15c116da7ccfb1067840f14b112a4b41",
+  "grund": "Einzelne Aussage wird geprüft: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.linear#320",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "graph_ablesen",
+  "klasse": "8",
+  "frage_md5": "f2f8a1f8884b573c5c98b1bc199f8b0b",
+  "frage_register_hash": "4a31dd240bcad6c405f01ec664df1566",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#35",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "ablesen",
+  "klasse": "8",
+  "frage_md5": "1b421d73e663ddbaac1e11d8115dfc5b",
+  "frage_register_hash": "cd102160c450032c526843c1607a8679",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#362",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "einsetzen",
+  "klasse": "8",
+  "frage_md5": "deb372af5b04b1edffecee9ad6e95e15",
+  "frage_register_hash": "c2a4cc0ca9c41faa6b0530a2153fa438",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#48",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "zwei_punkte",
+  "klasse": "8",
+  "frage_md5": "9c65c6fd81db566cc96594ad334c95be",
+  "frage_register_hash": "96a96bda8efd0a37cc49def0229804c6",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#53",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "zwei_punkte",
+  "klasse": "8",
+  "frage_md5": "6741b3cad0060e3bc16ceef5c97846ca",
+  "frage_register_hash": "02519b4896ab4a2ab23e7ddd4894c894",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.linear#76",
+  "thema": "funktionen.linear",
+  "teilfaehigkeit": "zwei_punkte",
+  "klasse": "8",
+  "frage_md5": "8b70a4b355bba6604b9d6087bbec7bb5",
+  "frage_register_hash": "20bcb74c79f1e0cd0ab10e6be2dce22a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Steigung, Achsenabschnitt oder Geradenform ablesen bzw. berechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.scharen#219",
+  "thema": "funktionen.scharen",
+  "teilfaehigkeit": "sachaufgabe",
+  "klasse": "8",
+  "frage_md5": "bdd214104298f2b8c6b76f301bd5aeeb",
+  "frage_register_hash": "bffb062b8b8517e684cf950a2498b85c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scharparameter einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.scharen#35",
+  "thema": "funktionen.scharen",
+  "teilfaehigkeit": "einsetzen",
+  "klasse": "8",
+  "frage_md5": "deb372af5b04b1edffecee9ad6e95e15",
+  "frage_register_hash": "c2a4cc0ca9c41faa6b0530a2153fa438",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scharparameter einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.bruch#183",
+  "thema": "gleichungen.bruch",
+  "teilfaehigkeit": "hauptnenner",
+  "klasse": "8",
+  "frage_md5": "2d38ce0a0dc1afce77ab9813ddb41841",
+  "frage_register_hash": "44e2dd41fb48d43d0aba480eaf1a72ee",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.bruch#252",
+  "thema": "gleichungen.bruch",
+  "teilfaehigkeit": "verhaeltnis",
+  "klasse": "8",
+  "frage_md5": "b6b3aee506efd33f5b5065cdc8adb24c",
+  "frage_register_hash": "86f075936e5403dc05b66a7720c80357",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.bruch#57",
+  "thema": "gleichungen.bruch",
+  "teilfaehigkeit": "ein_bruch",
+  "klasse": "8",
+  "frage_md5": "a2906fd1a68e34aaa7002f9a8d234d39",
+  "frage_register_hash": "786595f770cf48d34cf7d3952e1abb0b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.bruch#94",
+  "thema": "gleichungen.bruch",
+  "teilfaehigkeit": "ein_bruch",
+  "klasse": "8",
+  "frage_md5": "36937b52a01f045e6477dd67f397652d",
+  "frage_register_hash": "6425083b1cb600488c38f16f23001a7c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformungsschritt bei Bruchgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.formeln#153",
+  "thema": "gleichungen.formeln",
+  "teilfaehigkeit": "einsetzen",
+  "klasse": "8",
+  "frage_md5": "04163189a7f45fd10a22deacf6df5c13",
+  "frage_register_hash": "0a711ae84107ac11e4ab70f163cd7538",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel umstellen oder einsetzen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.formeln#183",
+  "thema": "gleichungen.formeln",
+  "teilfaehigkeit": "geometrie",
+  "klasse": "8",
+  "frage_md5": "5614dde40b7000259734abda71f94613",
+  "frage_register_hash": "c3eaf83d07a6606ef5f258416929cf02",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel umstellen oder einsetzen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.formeln#65",
+  "thema": "gleichungen.formeln",
+  "teilfaehigkeit": "zwei_schritte",
+  "klasse": "8",
+  "frage_md5": "b3953e9e1c368847c99f4d2a72acacb7",
+  "frage_register_hash": "4b72bb5cf31c12368eef9d7244b027ef",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel umstellen oder einsetzen, ein bis zwei Schritte; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#164",
+  "thema": "gleichungen.lgs2",
+  "teilfaehigkeit": "gleichsetzen",
+  "klasse": "8",
+  "frage_md5": "964d5d7ae6e6f3596dbee04f829da6f6",
+  "frage_register_hash": "5066a47dbfaad487a92eae0b774e6288",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#183",
+  "thema": "gleichungen.lgs2",
+  "teilfaehigkeit": "addition",
+  "klasse": "8",
+  "frage_md5": "64ea0ed137b407196e66081be208b4b6",
+  "frage_register_hash": "9b19a74625d0b60574b338e7bcf7a272",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#329",
+  "thema": "gleichungen.lgs2",
+  "teilfaehigkeit": "sachaufgabe",
+  "klasse": "8",
+  "frage_md5": "f984e8eb92dc0cac27df7e09d04180f5",
+  "frage_register_hash": "75470f7323d5c5cd3b1c505c14824fe1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#351",
+  "thema": "gleichungen.lgs2",
+  "teilfaehigkeit": "sachaufgabe",
+  "klasse": "8",
+  "frage_md5": "32be22c7c5e63a896078f0ba18d172fd",
+  "frage_register_hash": "418426c57c47209410cbe841d126ae64",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#37",
+  "thema": "gleichungen.lgs2",
+  "teilfaehigkeit": "pruefen",
+  "klasse": "8",
+  "frage_md5": "74daffbb818d4e02ec42f29ae0abf182",
+  "frage_register_hash": "36945d23a83bb6ecb5809522ba774c33",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs2#88",
+  "thema": "gleichungen.lgs2",
+  "teilfaehigkeit": "einsetzen",
+  "klasse": "8",
+  "frage_md5": "472f72a83d7a27d9c88ab2ff98af53d1",
+  "frage_register_hash": "c5cfd5519b4d63fe3a045db6ccd0ff0e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.ungleichungen#178",
+  "thema": "gleichungen.ungleichungen",
+  "teilfaehigkeit": "intervall",
+  "klasse": "8",
+  "frage_md5": "e80ceb3e98da468ab13b0b579d817062",
+  "frage_register_hash": "e48c41d2295c26988b6e11779b76496d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung oder Zeichenumkehr bei Ungleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.ungleichungen#215",
+  "thema": "gleichungen.ungleichungen",
+  "teilfaehigkeit": "pruefen",
+  "klasse": "8",
+  "frage_md5": "5cf9389ae9cb5daea22b533f980e6093",
+  "frage_register_hash": "9ec74aeab5fef11b9a3439eea60e5916",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung oder Zeichenumkehr bei Ungleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.ungleichungen#37",
+  "thema": "gleichungen.ungleichungen",
+  "teilfaehigkeit": "umformen",
+  "klasse": "8",
+  "frage_md5": "02673dc2d6dc667f2ca90059c63ec2ec",
+  "frage_register_hash": "b6ffcea7df9177013b971cb06d370983",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung oder Zeichenumkehr bei Ungleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.ungleichungen#56",
+  "thema": "gleichungen.ungleichungen",
+  "teilfaehigkeit": "umdrehen",
+  "klasse": "8",
+  "frage_md5": "4db3e3f493a0fa7f6b4cb4388ff7cdc3",
+  "frage_register_hash": "3784fa7f36be39aeaa023e55e0b5b05b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung oder Zeichenumkehr bei Ungleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.indirekt#72",
+  "thema": "groessen.indirekt",
+  "teilfaehigkeit": "erkennen",
+  "klasse": "8",
+  "frage_md5": "9c304957190c51e27640e51152a4166b",
+  "frage_register_hash": "d82397c9a07754482b88b4c4396d7a3b",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Schritt zur indirekten Proportionalität; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.indirekt#81",
+  "thema": "groessen.indirekt",
+  "teilfaehigkeit": "erkennen",
+  "klasse": "8",
+  "frage_md5": "9a1d490a2c35adae541de164844f71b5",
+  "frage_register_hash": "a91ff0fb843058fcf2afd5f8595b6bce",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Schritt zur indirekten Proportionalität; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:groessen.indirekt#91",
+  "thema": "groessen.indirekt",
+  "teilfaehigkeit": "erkennen",
+  "klasse": "8",
+  "frage_md5": "9a1d490a2c35adae541de164844f71b5",
+  "frage_register_hash": "81f656277351d9e1e8191da5b4529d0c",
+  "grund": "Einzelner Rechen- oder Regelfehler: einfacher Schritt zur indirekten Proportionalität; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.koerper_darstellung#213",
+  "thema": "messen.koerper_darstellung",
+  "teilfaehigkeit": "ansichten",
+  "klasse": "8",
+  "frage_md5": "18bb9b7d06e393fabf3f0de60aa0defe",
+  "frage_register_hash": "46418f00a37e094abb1c4ed0c35c735c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.koerper_darstellung#96",
+  "thema": "messen.koerper_darstellung",
+  "teilfaehigkeit": "zylinder",
+  "klasse": "8",
+  "frage_md5": "afb57595c6f898183bd2db49fe5035d8",
+  "frage_register_hash": "fe8da17d0394ff87eb8cfb90401b08ff",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#111",
+  "thema": "messen.kreisberechnung",
+  "teilfaehigkeit": "exakt",
+  "klasse": "8",
+  "frage_md5": "63923a8abbd87db49411fd51c39c518c",
+  "frage_register_hash": "c16ccb1dbe01de7977e146bc417b777d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#117",
+  "thema": "messen.kreisberechnung",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "8",
+  "frage_md5": "a7e24d3d6c5cb251ce5a688dcb370091",
+  "frage_register_hash": "31292eb9b5e1178283f0af003f43f4f2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#126",
+  "thema": "messen.kreisberechnung",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "8",
+  "frage_md5": "bc86b7f03756e1d434abd808362a9b72",
+  "frage_register_hash": "bf1b5c97057056649899e714f63a8152",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#192",
+  "thema": "messen.kreisberechnung",
+  "teilfaehigkeit": "sektor",
+  "klasse": "8",
+  "frage_md5": "8199e3932b5b8714ce140be7f78a4273",
+  "frage_register_hash": "bdb2e94e89f75c3daf4ae70a0775b41a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#66",
+  "thema": "messen.kreisberechnung",
+  "teilfaehigkeit": "flaeche",
+  "klasse": "8",
+  "frage_md5": "7bf3e81c01fcbb69ce4b3f84c959e259",
+  "frage_register_hash": "8418c75a8683772665e5b93e6248592a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Kreisformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.kreisberechnung#81",
+  "thema": "messen.kreisberechnung",
+  "teilfaehigkeit": "exakt",
+  "klasse": "8",
+  "frage_md5": "9d42eace60c23d1f889a12e0b30d4dd7",
+  "frage_register_hash": "0d22f3a53554ac2e63c02f2b9b3318c8",
+  "grund": "Gesucht ist nur das richtige Ergebnis (Kreisformel anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#128",
+  "thema": "messen.prisma_zylinder",
+  "teilfaehigkeit": "zylinder_volumen",
+  "klasse": "8",
+  "frage_md5": "8160f11421946a21e5bd5d7c815476ea",
+  "frage_register_hash": "377a707ef4412552ffc428f771bddafd",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#139",
+  "thema": "messen.prisma_zylinder",
+  "teilfaehigkeit": "zylinder_volumen",
+  "klasse": "8",
+  "frage_md5": "6f4fa934d17886d12a607b0d889aeb31",
+  "frage_register_hash": "cd06a17aa6410a18c49af60ec9feb9de",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#16",
+  "thema": "messen.prisma_zylinder",
+  "teilfaehigkeit": "prisma_volumen",
+  "klasse": "8",
+  "frage_md5": "b878c17b7056659fe5cd4d3fc79970df",
+  "frage_register_hash": "cf108970db06b2bedbaca2f1d58fafdb",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#178",
+  "thema": "messen.prisma_zylinder",
+  "teilfaehigkeit": "zylinder_oberflaeche",
+  "klasse": "8",
+  "frage_md5": "9bc5f214605d173db24e7c2cb079ccb1",
+  "frage_register_hash": "5a7fddfc9011405557718cc1e107ca15",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#233",
+  "thema": "messen.prisma_zylinder",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "8",
+  "frage_md5": "cf02a79ec27aef8061c0357731498529",
+  "frage_register_hash": "a86fe059b5a3c8d409732e409d3a97ed",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#243",
+  "thema": "messen.prisma_zylinder",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "8",
+  "frage_md5": "cbf64583ad70fd8eadf4917d1af0e699",
+  "frage_register_hash": "7d857511bd98531feb392ff6b5103dab",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:messen.prisma_zylinder#99",
+  "thema": "messen.prisma_zylinder",
+  "teilfaehigkeit": "prisma_umstellen",
+  "klasse": "8",
+  "frage_md5": "0c0a2a545b29752aa441a040a20cf6e2",
+  "frage_register_hash": "2259bb431a74a2c46fa88aae6dc64102",
+  "grund": "Einzelner Rechen- oder Regelfehler: Formel für Prisma/Zylinder anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.bruchterme#137",
+  "thema": "terme.bruchterme",
+  "teilfaehigkeit": "kuerzen",
+  "klasse": "8",
+  "frage_md5": "ea0d8494b6ac9c00da401fe1c155533c",
+  "frage_register_hash": "d2460e761eb50253bd54e5428179e039",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchterm kürzen, erweitern oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.bruchterme#178",
+  "thema": "terme.bruchterme",
+  "teilfaehigkeit": "erweitern",
+  "klasse": "8",
+  "frage_md5": "ec8949163f6495af88489f24a98330ee",
+  "frage_register_hash": "34d6fab61ee9bd371222c8fe2385f8b5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchterm kürzen, erweitern oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.bruchterme#290",
+  "thema": "terme.bruchterme",
+  "teilfaehigkeit": "fehler_finden",
+  "klasse": "8",
+  "frage_md5": "7dc04b494dfcfc7d85d7be1660674906",
+  "frage_register_hash": "51af0575fcf525d24cb6008ade8d7cf2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchterm kürzen, erweitern oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.bruchterme#52",
+  "thema": "terme.bruchterme",
+  "teilfaehigkeit": "termwert",
+  "klasse": "8",
+  "frage_md5": "7ae142ed18cdd0b2cd182550ecf5c681",
+  "frage_register_hash": "c5283a79b4e24c26dbb245ccd4712b90",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bruchterm kürzen, erweitern oder einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#119",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "terme_vereinfachen",
+  "klasse": "8",
+  "frage_md5": "47e8b60826673e02a82ce7e417829ece",
+  "frage_register_hash": "85a37d2b7b990797d0b51157da7eca75",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#147",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "fehler_ganz",
+  "klasse": "8",
+  "frage_md5": "effd6b0602d47fb01c2a2094c9d79ad7",
+  "frage_register_hash": "6297d37242d8b0db41bdd7506075bcda",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#152",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "fehler_ganz",
+  "klasse": "8",
+  "frage_md5": "e3537713960c36ce3237f0308ab06d52",
+  "frage_register_hash": "8c0875a8c799404b47c275ecb5a3fd18",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#159",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "fehler_ganz",
+  "klasse": "8",
+  "frage_md5": "ee54c20e90fcbff4b5822ee00a27c066",
+  "frage_register_hash": "2d61edb5af1c7b3e3871d4920d0b8592",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#16",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "warum_gilt",
+  "klasse": "8",
+  "frage_md5": "b15027c6c6d543a43ef251c918cebd23",
+  "frage_register_hash": "df921047960bdf4bab0a07f3aa111c55",
+  "grund": "Einzelne Aussage wird geprüft: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#49",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "gleiche_basis_ganz",
+  "klasse": "8",
+  "frage_md5": "8c8cebc98bb11951265b9f052493ea11",
+  "frage_register_hash": "4a78827aca27fc6571c9a669d4f94447",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#57",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "gleiche_basis_ganz",
+  "klasse": "8",
+  "frage_md5": "10383c788b3c219bd3d0709144d3d296",
+  "frage_register_hash": "d1da8d6723370503caf29a4c248474de",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#8",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "warum_gilt",
+  "klasse": "8",
+  "frage_md5": "893712a019dbe17fd3699ba4e4b436ba",
+  "frage_register_hash": "b3bee3d979d330381d615c7f91d6463d",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#89",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "exponent_und_potenz",
+  "klasse": "8",
+  "frage_md5": "31f51b831cd15187ac5c5c119accc6ff",
+  "frage_register_hash": "e2d10151d04a306be8e063f84b4b01b3",
+  "grund": "Gesucht ist nur das richtige Ergebnis (ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt); der Fehler muss nicht erkannt oder begründet werden."
+ },
+ {
+  "schluessel": "T:terme.potenzgesetze_ganzzahlig#96",
+  "thema": "terme.potenzgesetze_ganzzahlig",
+  "teilfaehigkeit": "exponent_und_potenz",
+  "klasse": "8",
+  "frage_md5": "1f4ecb5a4951b6b966f91c11556d14d7",
+  "frage_register_hash": "d99abda27afa15687b116b1a4902ed6b",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Potenzgesetz mit negativem Exponenten anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#112",
+  "thema": "terme.quadratische_extreme",
+  "teilfaehigkeit": "extremwert",
+  "klasse": "8",
+  "frage_md5": "cd0e3b9beb066a3a414aa1bf5d5667b4",
+  "frage_register_hash": "72590b7e34f37f8df79e896e85473b13",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#151",
+  "thema": "terme.quadratische_extreme",
+  "teilfaehigkeit": "mit_faktor",
+  "klasse": "8",
+  "frage_md5": "d178d1087a2856eb830718ea80e98939",
+  "frage_register_hash": "e89307f2ee73e1c2ee1a62656be65388",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#19",
+  "thema": "terme.quadratische_extreme",
+  "teilfaehigkeit": "ergaenzen",
+  "klasse": "8",
+  "frage_md5": "4c93938090edb2e7a8ee71d9e7ea6c0b",
+  "frage_register_hash": "0a79569cafe919b7a3a2e8d293dbbcba",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#5",
+  "thema": "terme.quadratische_extreme",
+  "teilfaehigkeit": "ergaenzen",
+  "klasse": "8",
+  "frage_md5": "e7e7ff05f65f24928dd9c635a3d68b8c",
+  "frage_register_hash": "d9db95bb6fbf7248be0698876fb0db85",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:terme.quadratische_extreme#73",
+  "thema": "terme.quadratische_extreme",
+  "teilfaehigkeit": "scheitelform",
+  "klasse": "8",
+  "frage_md5": "b62c419b85bb202f75917f1da79291cc",
+  "frage_register_hash": "5ecd80aa0801d3723a74421ada084085",
+  "grund": "Einzelner Rechen- oder Regelfehler: quadratische Ergänzung oder Scheitelwert nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.intervalle#127",
+  "thema": "zahlen.intervalle",
+  "teilfaehigkeit": "enthalten",
+  "klasse": "8",
+  "frage_md5": "db25874ad15f80767ccf985ccfea5e2d",
+  "frage_register_hash": "cf9534fd78f50315ee9f1753ab7a8e03",
+  "grund": "Einzelner Rechen- oder Regelfehler: Intervallschreibweise oder Zugehörigkeit prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.intervalle#174",
+  "thema": "zahlen.intervalle",
+  "teilfaehigkeit": "beurteilen",
+  "klasse": "8",
+  "frage_md5": "dc8f0c0857ed62135c2455c5363222e2",
+  "frage_register_hash": "5e52c44c753dfa214b5a1e737c174d4d",
+  "grund": "Einzelne Aussage wird geprüft: Intervallschreibweise oder Zugehörigkeit prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.intervalle#37",
+  "thema": "zahlen.intervalle",
+  "teilfaehigkeit": "lesen",
+  "klasse": "8",
+  "frage_md5": "c0cded0fe7c0dfe6929ad5fe97f9d23c",
+  "frage_register_hash": "840292ba726dc6e8792dbdfe60de9696",
+  "grund": "Einzelner Rechen- oder Regelfehler: Intervallschreibweise oder Zugehörigkeit prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.aehnlichkeit#77",
+  "thema": "abbildungen.aehnlichkeit",
+  "teilfaehigkeit": "schwerpunkt",
+  "klasse": "9",
+  "frage_md5": "c97a44b01c7d4672b47edaa81d001e15",
+  "frage_register_hash": "be43e076ff6aeb001d55c29d1c8c38e0",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.folgen#32",
+  "thema": "funktionen.folgen",
+  "teilfaehigkeit": "explizit",
+  "klasse": "9",
+  "frage_md5": "15000a21d6f47155ecf9354276372a6a",
+  "frage_register_hash": "bd11180bb9fe85fd03e796c0d405e6d3",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.potenz#160",
+  "thema": "funktionen.potenz",
+  "teilfaehigkeit": "parameter",
+  "klasse": "9",
+  "frage_md5": "0d6d177d7507871e0109d30a9dc58019",
+  "frage_register_hash": "27080d22995023ad5bb192080b9a35f9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzfunktion auswerten oder Symmetrie prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.potenz#199",
+  "thema": "funktionen.potenz",
+  "teilfaehigkeit": "negativ",
+  "klasse": "9",
+  "frage_md5": "a9d8558039187e18ca279cb0b771572d",
+  "frage_register_hash": "cc3e5b6447c66154c372525e98b856b2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzfunktion auswerten oder Symmetrie prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.potenz#32",
+  "thema": "funktionen.potenz",
+  "teilfaehigkeit": "werte",
+  "klasse": "9",
+  "frage_md5": "19fac85405b630a0516692eabddad6de",
+  "frage_register_hash": "672acd65dce9c0d97da0853b4683fb98",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzfunktion auswerten oder Symmetrie prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.potenz#357",
+  "thema": "funktionen.potenz",
+  "teilfaehigkeit": "spiegeln",
+  "klasse": "9",
+  "frage_md5": "ee142c8ea0d334fa0b24bafc4edaea75",
+  "frage_register_hash": "bf94495820c5b0f2ec40350ccd11fd8b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Potenzfunktion auswerten oder Symmetrie prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#137",
+  "thema": "funktionen.quadratisch",
+  "teilfaehigkeit": "nullstellen",
+  "klasse": "9",
+  "frage_md5": "1cfe6a9a9c1a55c835d3287a3c0cb5e0",
+  "frage_register_hash": "e08fbd5e994cd61c82a8772439cea923",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#193",
+  "thema": "funktionen.quadratisch",
+  "teilfaehigkeit": "punkte",
+  "klasse": "9",
+  "frage_md5": "2bdb6117eb4bfd193706771566f3a6a1",
+  "frage_register_hash": "b4200ba3ba5c3a3b27f77c9d2525c758",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#236",
+  "thema": "funktionen.quadratisch",
+  "teilfaehigkeit": "bestimmen",
+  "klasse": "9",
+  "frage_md5": "5b3804d6229ce80b8a764422fc14de5d",
+  "frage_register_hash": "dafbc189169b870c6ec205d7059ec7b1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#292",
+  "thema": "funktionen.quadratisch",
+  "teilfaehigkeit": "schnittpunkte",
+  "klasse": "9",
+  "frage_md5": "162cbd4756b8ec5c95d4a2e8ff64659e",
+  "frage_register_hash": "f3ce126923ae2305fc34899aa93568f9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#34",
+  "thema": "funktionen.quadratisch",
+  "teilfaehigkeit": "scheitel",
+  "klasse": "9",
+  "frage_md5": "4ae33a4dc6034c9d4599c3ee45192300",
+  "frage_register_hash": "1d4c8cd3128433a65a9c21d528888e10",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#73",
+  "thema": "funktionen.quadratisch",
+  "teilfaehigkeit": "parameter",
+  "klasse": "9",
+  "frage_md5": "21298f9dbb203df00e7567886c5f6a3c",
+  "frage_register_hash": "8f6151ac2d46bf25cae574e6c236b646",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.quadratisch#93",
+  "thema": "funktionen.quadratisch",
+  "teilfaehigkeit": "umformen",
+  "klasse": "9",
+  "frage_md5": "fb24c322b46ffa4e7e514ef05b3adca5",
+  "frage_register_hash": "9f896ecd473e62829b18f5a739d40ffa",
+  "grund": "Einzelner Rechen- oder Regelfehler: Scheitel- oder Nullstellenform ablesen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.transformation#160",
+  "thema": "funktionen.transformation",
+  "teilfaehigkeit": "kombiniert",
+  "klasse": "9",
+  "frage_md5": "2919e65cdb1e66e19102f99cc9e69be8",
+  "frage_register_hash": "8a2a54075188ae23b6c8821dfd80bee7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Verschiebung/Spiegelung ablesen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.transformation#168",
+  "thema": "funktionen.transformation",
+  "teilfaehigkeit": "kombiniert",
+  "klasse": "9",
+  "frage_md5": "48ce1f3c6ccadb7b5d07a0928f845ec3",
+  "frage_register_hash": "37e31910fb20a5288d11ace1b8c7ad04",
+  "grund": "Einzelner Rechen- oder Regelfehler: Verschiebung/Spiegelung ablesen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.transformation#22",
+  "thema": "funktionen.transformation",
+  "teilfaehigkeit": "nach_oben",
+  "klasse": "9",
+  "frage_md5": "07f951b354666e3a7a3749f81cc79c2f",
+  "frage_register_hash": "d2f2f6513d14d05506a3df7e229a7942",
+  "grund": "Einzelne Aussage wird geprüft: Verschiebung/Spiegelung ablesen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.transformation#56",
+  "thema": "funktionen.transformation",
+  "teilfaehigkeit": "nach_rechts",
+  "klasse": "9",
+  "frage_md5": "b3897c551acc04fedc50b88462d82fc8",
+  "frage_register_hash": "acd3122198820196f0282c08804473e9",
+  "grund": "Einzelne Aussage wird geprüft: Verschiebung/Spiegelung ablesen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs3#168",
+  "thema": "gleichungen.lgs3",
+  "teilfaehigkeit": "loesen",
+  "klasse": "9",
+  "frage_md5": "acd14e84df7bddde45815e86b5bd8a58",
+  "frage_register_hash": "8e8bda226d63a545a9fdb44244ac9d58",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs3#212",
+  "thema": "gleichungen.lgs3",
+  "teilfaehigkeit": "parabel",
+  "klasse": "9",
+  "frage_md5": "f6e5943b2064a9ee3c6a502658f2e2e9",
+  "frage_register_hash": "9a2267d87455ab1b3666c26ec73141f5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs3#256",
+  "thema": "gleichungen.lgs3",
+  "teilfaehigkeit": "sachaufgabe",
+  "klasse": "9",
+  "frage_md5": "ce8b9282c0754bd769a70f1edfca3cfa",
+  "frage_register_hash": "64d3cecf926f074e9f21fb697559bcfa",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.lgs3#76",
+  "thema": "gleichungen.lgs3",
+  "teilfaehigkeit": "stufenform",
+  "klasse": "9",
+  "frage_md5": "97326b1a9baff5545d2ee9d2a0aa84e6",
+  "frage_register_hash": "787d902498f17013692b392448ebd26b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Schritt eines Gleichungssystems nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.potenz#157",
+  "thema": "gleichungen.potenz",
+  "teilfaehigkeit": "umformen",
+  "klasse": "9",
+  "frage_md5": "60a4b251d331afe50331a295479b9377",
+  "frage_register_hash": "109a1689ae38ae64719c1ad4f34ebb81",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsanzahl bei Potenzgleichung bzw. ein Rechenschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.potenz#245",
+  "thema": "gleichungen.potenz",
+  "teilfaehigkeit": "sachaufgabe",
+  "klasse": "9",
+  "frage_md5": "e378d5f20fac2ace18e20fc8dfc1b81a",
+  "frage_register_hash": "92657aa962fc72726083b8055d7695bd",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsanzahl bei Potenzgleichung bzw. ein Rechenschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.potenz#5",
+  "thema": "gleichungen.potenz",
+  "teilfaehigkeit": "gerade",
+  "klasse": "9",
+  "frage_md5": "7b31e620c9c53b71f122759e4211c74c",
+  "frage_register_hash": "1d7f1d2a37795acfe2a1167ec553e914",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsanzahl bei Potenzgleichung bzw. ein Rechenschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.potenz#77",
+  "thema": "gleichungen.potenz",
+  "teilfaehigkeit": "ungerade",
+  "klasse": "9",
+  "frage_md5": "9fb98f9a775c83f2406bb59447c581d2",
+  "frage_register_hash": "d7e600b00988dc1d774204ae3aa96e41",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsanzahl bei Potenzgleichung bzw. ein Rechenschritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#12",
+  "thema": "gleichungen.quadratisch",
+  "teilfaehigkeit": "reinquadratisch",
+  "klasse": "9",
+  "frage_md5": "9fb289f1716f540efa48d3ae815fb6a5",
+  "frage_register_hash": "2a05e8d001af0239f2efa3e700290dc9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#160",
+  "thema": "gleichungen.quadratisch",
+  "teilfaehigkeit": "ergaenzung",
+  "klasse": "9",
+  "frage_md5": "0649b0b40c3aca5bde55e70e21df134f",
+  "frage_register_hash": "077517fe4047082e51985f7be57f3138",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#203",
+  "thema": "gleichungen.quadratisch",
+  "teilfaehigkeit": "loesungsformel",
+  "klasse": "9",
+  "frage_md5": "490a6fa5f2b4561301bf4863cf3d4d54",
+  "frage_register_hash": "bf394a1d8f75dcef4c654f9942dd31df",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#34",
+  "thema": "gleichungen.quadratisch",
+  "teilfaehigkeit": "reinquadratisch",
+  "klasse": "9",
+  "frage_md5": "75881881cc31904279accb9fc16bdf91",
+  "frage_register_hash": "8e83d07889d2406444106495f9e58a9b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.quadratisch#5",
+  "thema": "gleichungen.quadratisch",
+  "teilfaehigkeit": "reinquadratisch",
+  "klasse": "9",
+  "frage_md5": "d2249ed6d890e7580c7b6382297feebb",
+  "frage_register_hash": "961025e61e7f3c228b476efe08713547",
+  "grund": "Einzelner Rechen- oder Regelfehler: Lösungsformel oder Lösungsanzahl nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#117",
+  "thema": "gleichungen.reinquadratisch",
+  "teilfaehigkeit": "umformen",
+  "klasse": "9",
+  "frage_md5": "9e9785acf0522c8671eaf6c90d01c460",
+  "frage_register_hash": "1600dfbbe70f9fe51e3aeeaafbe95c69",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#143",
+  "thema": "gleichungen.reinquadratisch",
+  "teilfaehigkeit": "gerundet",
+  "klasse": "9",
+  "frage_md5": "bf3002b74a6c31e9ee66ff0fbf0cbe1b",
+  "frage_register_hash": "c3312cb9c26ca049bc602f8acc9caf0c",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#192",
+  "thema": "gleichungen.reinquadratisch",
+  "teilfaehigkeit": "klammer",
+  "klasse": "9",
+  "frage_md5": "430d5a8398f5f7286ed849c3532a6886",
+  "frage_register_hash": "6db2fb29b20f6bc6cca549caae6a4b45",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#31",
+  "thema": "gleichungen.reinquadratisch",
+  "teilfaehigkeit": "schaetzen",
+  "klasse": "9",
+  "frage_md5": "e8bc2d9f9d726fababc491ee35e403b8",
+  "frage_register_hash": "29c4c34e705dd1ced44c776ef541350f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#46",
+  "thema": "gleichungen.reinquadratisch",
+  "teilfaehigkeit": "grundform",
+  "klasse": "9",
+  "frage_md5": "82c4037eb9831079020da3a92994485a",
+  "frage_register_hash": "9172eafcb00edb1534f01455a9a19551",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#7",
+  "thema": "gleichungen.reinquadratisch",
+  "teilfaehigkeit": "schaetzen",
+  "klasse": "9",
+  "frage_md5": "775da0aa996e66d1982457a4dd4675b8",
+  "frage_register_hash": "3bd0789f3f0cf8f522b141487c21e401",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#72",
+  "thema": "gleichungen.reinquadratisch",
+  "teilfaehigkeit": "grundform",
+  "klasse": "9",
+  "frage_md5": "985a4f6a73530282af54a412e0af903c",
+  "frage_register_hash": "c5388d0a1e7e14c64d3d8206406f1d0d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.reinquadratisch#89",
+  "thema": "gleichungen.reinquadratisch",
+  "teilfaehigkeit": "umformen",
+  "klasse": "9",
+  "frage_md5": "45d1ffb723014b00848bf9569d0d86ae",
+  "frage_register_hash": "0d302c0e6f94882d0b287d6024ad3d1b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelziehen oder Lösungsanzahl bei x² = a; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.trig#199",
+  "thema": "gleichungen.trig",
+  "teilfaehigkeit": "umformen",
+  "klasse": "9",
+  "frage_md5": "22d354763f12d354e37e1bf39859ebe4",
+  "frage_register_hash": "bba173ede3c05883159109dac6864f37",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#183",
+  "thema": "gleichungen.wurzel",
+  "teilfaehigkeit": "zwei_seiten",
+  "klasse": "9",
+  "frage_md5": "2799066fec61bfecf47a9a66f248371c",
+  "frage_register_hash": "0eea37350e69dc402d22db6a8e212e9d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#223",
+  "thema": "gleichungen.wurzel",
+  "teilfaehigkeit": "sachaufgabe",
+  "klasse": "9",
+  "frage_md5": "694f391e59dc5eaa895ff3e5f5f6129d",
+  "frage_register_hash": "1cd11cca068e472bd078ebaa4accc0a3",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#34",
+  "thema": "gleichungen.wurzel",
+  "teilfaehigkeit": "definitionsmenge",
+  "klasse": "9",
+  "frage_md5": "b984503b1db2321a0d7c1085cb32e63c",
+  "frage_register_hash": "3a40371f5f58451a59acccecc7034f17",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#46",
+  "thema": "gleichungen.wurzel",
+  "teilfaehigkeit": "quadrieren",
+  "klasse": "9",
+  "frage_md5": "386d658d4feefbec9d4651803c2d1272",
+  "frage_register_hash": "79b680db3dda181cee2e009be80bc834",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#57",
+  "thema": "gleichungen.wurzel",
+  "teilfaehigkeit": "quadrieren",
+  "klasse": "9",
+  "frage_md5": "76e457deece842ab1b4e548fe2514296",
+  "frage_register_hash": "2acf674a9b242b893fac7fdf9a0404b5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#86",
+  "thema": "gleichungen.wurzel",
+  "teilfaehigkeit": "isolieren",
+  "klasse": "9",
+  "frage_md5": "a148e34691440b08bd5750df8a2b83df",
+  "frage_register_hash": "b3f645e01b700ca042dc62d6c968721e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.wurzel#96",
+  "thema": "gleichungen.wurzel",
+  "teilfaehigkeit": "isolieren",
+  "klasse": "9",
+  "frage_md5": "0cba4f626c650488788b9e10ba31cfe6",
+  "frage_register_hash": "a77a3abe9f09719df6d827ff106ee7d8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Quadrieren/Probe bei Wurzelgleichung, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.bedingt#103",
+  "thema": "stochastik.bedingt",
+  "teilfaehigkeit": "baum",
+  "klasse": "9",
+  "frage_md5": "00db76ea71cca1c303ba4491bf6fcd6d",
+  "frage_register_hash": "2e477f3e55963100d7b341c130fe8c79",
+  "grund": "Einzelner Rechen- oder Regelfehler: Regel der bedingten Wahrscheinlichkeit anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.bedingt#31",
+  "thema": "stochastik.bedingt",
+  "teilfaehigkeit": "tafel",
+  "klasse": "9",
+  "frage_md5": "baedd1505dad9f264d57b1d8275c2305",
+  "frage_register_hash": "813c5362ee5c1648450c7460fee83393",
+  "grund": "Einzelner Rechen- oder Regelfehler: Regel der bedingten Wahrscheinlichkeit anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.bedingt#68",
+  "thema": "stochastik.bedingt",
+  "teilfaehigkeit": "formel",
+  "klasse": "9",
+  "frage_md5": "3c7b770125afe9ae2c606fd2ad1097bc",
+  "frage_register_hash": "9df33169c67bb311caeda603a00cb60d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Regel der bedingten Wahrscheinlichkeit anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#204",
+  "thema": "stochastik.verknuepft",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "9",
+  "frage_md5": "5fba80f4d944a8a23d3fbefb7227fe4c",
+  "frage_register_hash": "f9129e2204b0344c6a7af08ee962a581",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#212",
+  "thema": "stochastik.verknuepft",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "9",
+  "frage_md5": "244675b5cb45f0beda1581684e81c923",
+  "frage_register_hash": "4fd90aaa5d131936fe81ab81e3f03779",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#267",
+  "thema": "stochastik.verknuepft",
+  "teilfaehigkeit": "elemente",
+  "klasse": "9",
+  "frage_md5": "9d831d37dd1e09648a6cd9351750967f",
+  "frage_register_hash": "3698a2cf328b2d2e63d137039cdab97a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#303",
+  "thema": "stochastik.verknuepft",
+  "teilfaehigkeit": "schnitt",
+  "klasse": "9",
+  "frage_md5": "27c928a0fa5912b2e5c4071aaa99dc8c",
+  "frage_register_hash": "de5ce30c08bcd3bd4681d9f8b6d242b9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#35",
+  "thema": "stochastik.verknuepft",
+  "teilfaehigkeit": "verknuepfen",
+  "klasse": "9",
+  "frage_md5": "2b3a748ba80e4cfb8c2a5471587abbee",
+  "frage_register_hash": "90bfce18591f2af25e9912ee74b190e9",
+  "grund": "Einzelne Aussage wird geprüft: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#362",
+  "thema": "stochastik.verknuepft",
+  "teilfaehigkeit": "mengen_verstehen",
+  "klasse": "9",
+  "frage_md5": "599380adbe786ce1554c5843783a63a3",
+  "frage_register_hash": "d87421f7fdbf67373aec8f02cf6dfa51",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#367",
+  "thema": "stochastik.verknuepft",
+  "teilfaehigkeit": "mengen_verstehen",
+  "klasse": "9",
+  "frage_md5": "c8933414f887f6284226a80f2b4a7941",
+  "frage_register_hash": "9eb74816fcad1d96e0af977594fece6e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.verknuepft#76",
+  "thema": "stochastik.verknuepft",
+  "teilfaehigkeit": "additionssatz",
+  "klasse": "9",
+  "frage_md5": "52d551019fd8c1e1edc0af155598a328",
+  "frage_register_hash": "67af1614f8a7259f73cfb0d414a5f298",
+  "grund": "Einzelner Rechen- oder Regelfehler: Mengen- oder Wahrscheinlichkeitsregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#113",
+  "thema": "trigo.allgemein",
+  "teilfaehigkeit": "sinussatz_seite",
+  "klasse": "9",
+  "frage_md5": "9136755076638d2ce1ec0f9abef979d1",
+  "frage_register_hash": "740bfede85a91dadae4357953cb80ac5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#138",
+  "thema": "trigo.allgemein",
+  "teilfaehigkeit": "sinussatz_seite",
+  "klasse": "9",
+  "frage_md5": "ef94f43c48e7c5f8f33af09f6259919c",
+  "frage_register_hash": "f16c5f5b24ae886d5452673c407a84fc",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#223",
+  "thema": "trigo.allgemein",
+  "teilfaehigkeit": "kosinussatz_seite",
+  "klasse": "9",
+  "frage_md5": "4991a2b290dddf2fd78b4b573e42fb2c",
+  "frage_register_hash": "d7481aa61e8c2e24d6b1232a263f96b2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#268",
+  "thema": "trigo.allgemein",
+  "teilfaehigkeit": "kosinussatz_winkel",
+  "klasse": "9",
+  "frage_md5": "b25cdeb26767ea26b7e1f896e3d4361b",
+  "frage_register_hash": "cfd03474888094c4ad46f922697635b7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#330",
+  "thema": "trigo.allgemein",
+  "teilfaehigkeit": "anwendung",
+  "klasse": "9",
+  "frage_md5": "7bc48b3c0ab1c43cc3286686f85aec95",
+  "frage_register_hash": "df00f96d1b37883d981f99cb442fcbe2",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#36",
+  "thema": "trigo.allgemein",
+  "teilfaehigkeit": "einheitskreis",
+  "klasse": "9",
+  "frage_md5": "bed992e283af0ac1bec807cea0a4a85b",
+  "frage_register_hash": "1511c894673e6bf44e67f2fa451f33f5",
+  "grund": "Einzelne Aussage wird geprüft: Sinus-/Kosinussatz einsetzen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#56",
+  "thema": "trigo.allgemein",
+  "teilfaehigkeit": "additionstheoreme",
+  "klasse": "9",
+  "frage_md5": "ef366070cd5bfde1b984dde97028b171",
+  "frage_register_hash": "45f78ad4cdb9836bd472f3defc4efc66",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.allgemein#97",
+  "thema": "trigo.allgemein",
+  "teilfaehigkeit": "flaeche",
+  "klasse": "9",
+  "frage_md5": "6bd49f504e0cf81b15a391460a59c649",
+  "frage_register_hash": "e242988634a8b7ad2dd4bc30dd1097f4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus-/Kosinussatz einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#124",
+  "thema": "trigo.pythagoras",
+  "teilfaehigkeit": "umkehrung",
+  "klasse": "9",
+  "frage_md5": "6bb16b28ecbd7511cc9fa6ed73fcfc57",
+  "frage_register_hash": "f3592949d26935037a2a963f5486cac0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#169",
+  "thema": "trigo.pythagoras",
+  "teilfaehigkeit": "koordinaten",
+  "klasse": "9",
+  "frage_md5": "d025579685b04b4164c404d3c41a3410",
+  "frage_register_hash": "6ed73241f7b0797249ebb8b5d5618e9e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#211",
+  "thema": "trigo.pythagoras",
+  "teilfaehigkeit": "raum",
+  "klasse": "9",
+  "frage_md5": "3e3d312f09e650633940e8796f99daed",
+  "frage_register_hash": "5e821fb50eb10ff87ec9ec5a767595f7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#249",
+  "thema": "trigo.pythagoras",
+  "teilfaehigkeit": "anwendung",
+  "klasse": "9",
+  "frage_md5": "139a2ed2f77d495a68992d4b077bdf52",
+  "frage_register_hash": "64f9021451ece6368a8c9973bba760b6",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#38",
+  "thema": "trigo.pythagoras",
+  "teilfaehigkeit": "hypotenuse",
+  "klasse": "9",
+  "frage_md5": "ffc1ddd8a51c2bdcdcce9a64f2c3deaa",
+  "frage_register_hash": "ca49c9955a5a3c1c1bf4811659c8577d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#47",
+  "thema": "trigo.pythagoras",
+  "teilfaehigkeit": "kathete",
+  "klasse": "9",
+  "frage_md5": "567d66473b0aab18a080518c6d9724f3",
+  "frage_register_hash": "12b1f038e3caf9ae6e61a5b71da112c9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#51",
+  "thema": "trigo.pythagoras",
+  "teilfaehigkeit": "kathete",
+  "klasse": "9",
+  "frage_md5": "268cb52d35c2ac93e1f28203836e21b6",
+  "frage_register_hash": "fb8c27977c3ac47c34cba9695d606a6d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.pythagoras#80",
+  "thema": "trigo.pythagoras",
+  "teilfaehigkeit": "kathete",
+  "klasse": "9",
+  "frage_md5": "ab18ddcd1959c97114ee7cb2baa1936d",
+  "frage_register_hash": "f6b21ff4331309ce947d4634c65d8fa5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Satz des Pythagoras anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#123",
+  "thema": "trigo.rechtwinklig",
+  "teilfaehigkeit": "seite",
+  "klasse": "9",
+  "frage_md5": "dc4de58a16d775d59af621ac29bc6708",
+  "frage_register_hash": "9832485830325c9073e430d3ce9ee4c1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#168",
+  "thema": "trigo.rechtwinklig",
+  "teilfaehigkeit": "winkel",
+  "klasse": "9",
+  "frage_md5": "c35b9db6bd2950d6425b4da8e07d817f",
+  "frage_register_hash": "64f7c4a77b60efb8d686179352ae85fe",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#250",
+  "thema": "trigo.rechtwinklig",
+  "teilfaehigkeit": "anwendung",
+  "klasse": "9",
+  "frage_md5": "68539d435bac150e787ce26714c79aac",
+  "frage_register_hash": "5d83e9e9ffb5409c25fcb4e77710d7db",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#36",
+  "thema": "trigo.rechtwinklig",
+  "teilfaehigkeit": "seiten",
+  "klasse": "9",
+  "frage_md5": "0aec5365b3cb63d04e64290ca816ef64",
+  "frage_register_hash": "eabe0b1f4bbf6cb625a0fb084dd4006a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:trigo.rechtwinklig#78",
+  "thema": "trigo.rechtwinklig",
+  "teilfaehigkeit": "verhaeltnisse",
+  "klasse": "9",
+  "frage_md5": "948cb73c59e39c10c35c5e6e071ae61b",
+  "frage_register_hash": "b1da58aa7ae61f18fc253267b82f71ed",
+  "grund": "Einzelner Rechen- oder Regelfehler: Sinus/Kosinus/Tangens im rechtwinkligen Dreieck zuordnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#123",
+  "thema": "zahlen.rationale_exponenten",
+  "teilfaehigkeit": "umwandeln",
+  "klasse": "9",
+  "frage_md5": "297935ebfdfca0b047439120d4d51daf",
+  "frage_register_hash": "82cdc8a3df732898ee43269701249390",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#162",
+  "thema": "zahlen.rationale_exponenten",
+  "teilfaehigkeit": "zusammenfassen",
+  "klasse": "9",
+  "frage_md5": "df4914aae773711efd9fd2d9dec27fb9",
+  "frage_register_hash": "8d6ca1273b169efd652a18de1d210224",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#211",
+  "thema": "zahlen.rationale_exponenten",
+  "teilfaehigkeit": "gleichung_exp",
+  "klasse": "9",
+  "frage_md5": "c8ed14ffa4eba17691033f844479c87a",
+  "frage_register_hash": "e07fb654e4fd8a00d783a65103c288b8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#221",
+  "thema": "zahlen.rationale_exponenten",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "9",
+  "frage_md5": "e8729e2aae08e28a4a1686b129cceab2",
+  "frage_register_hash": "565f9a6ab33036defd51e3605fca3133",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#225",
+  "thema": "zahlen.rationale_exponenten",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "9",
+  "frage_md5": "ae4f6c8c18566f616bd94fb4f6472222",
+  "frage_register_hash": "b13dcbd0e5b12e04c5d4ea0af0494c49",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#37",
+  "thema": "zahlen.rationale_exponenten",
+  "teilfaehigkeit": "nte_wurzel",
+  "klasse": "9",
+  "frage_md5": "32ddfa354e16eb632ef21366514c989a",
+  "frage_register_hash": "48ea86bfe6cbb2e656122828861060c9",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.rationale_exponenten#79",
+  "thema": "zahlen.rationale_exponenten",
+  "teilfaehigkeit": "potenz_wert",
+  "klasse": "9",
+  "frage_md5": "6d79296240eff89ee30685370c7680d5",
+  "frage_register_hash": "6bbbfd12d14efa9991fd09d14fce3802",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponentenregel mit Bruch oder Wurzel, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.reell#124",
+  "thema": "zahlen.reell",
+  "teilfaehigkeit": "wurzel_mal",
+  "klasse": "9",
+  "frage_md5": "30b7aba40f1d8788e3d93996d8a24071",
+  "frage_register_hash": "cd6c342226dbfa0643a668b8c3b9d004",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.reell#166",
+  "thema": "zahlen.reell",
+  "teilfaehigkeit": "teilweise",
+  "klasse": "9",
+  "frage_md5": "db4e1fa57866199be6ee6c3bf47c4a3c",
+  "frage_register_hash": "1184945fb7157a97d17710bdb431b687",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.reell#205",
+  "thema": "zahlen.reell",
+  "teilfaehigkeit": "zusammenfassen",
+  "klasse": "9",
+  "frage_md5": "913dad1db0681ae35a991b0afd67fb5e",
+  "frage_register_hash": "a6a669ddc708fb0479eef95216a9f450",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#127",
+  "thema": "zahlen.wurzeln_basis",
+  "teilfaehigkeit": "kubikwurzel",
+  "klasse": "9",
+  "frage_md5": "dac0a4a60364d59b2f7bb3d970ba8557",
+  "frage_register_hash": "0a823e74ae3ebbc10b801827457cdf42",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#174",
+  "thema": "zahlen.wurzeln_basis",
+  "teilfaehigkeit": "abschaetzen",
+  "klasse": "9",
+  "frage_md5": "12b63d78c6f9fe89c44a28979e869b79",
+  "frage_register_hash": "cb9b15a57f401a6107a851c9a0724dd6",
+  "grund": "Einzelne Aussage wird geprüft: Wurzelbegriff anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#184",
+  "thema": "zahlen.wurzeln_basis",
+  "teilfaehigkeit": "wurzel_deuten",
+  "klasse": "9",
+  "frage_md5": "8abd4231312a45e3adeba729ab644f3c",
+  "frage_register_hash": "184cbd4cf9dc1fcaeeef35a8f158d2a5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#190",
+  "thema": "zahlen.wurzeln_basis",
+  "teilfaehigkeit": "wurzel_deuten",
+  "klasse": "9",
+  "frage_md5": "38ae2baee4cc44ed7ebc7e8d8bfb5cc4",
+  "frage_register_hash": "e8bae1b2b1eb576d2e1ed6e1ac82888a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#215",
+  "thema": "zahlen.wurzeln_basis",
+  "teilfaehigkeit": "wurzel_deuten",
+  "klasse": "9",
+  "frage_md5": "21fdf8623b16bd4d8abc663ff54a4170",
+  "frage_register_hash": "39291700fdd55ccc7a976c9e2f053e81",
+  "grund": "Einzelne Aussage wird geprüft: Wurzelbegriff anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#258",
+  "thema": "zahlen.wurzeln_basis",
+  "teilfaehigkeit": "wurzel_sache",
+  "klasse": "9",
+  "frage_md5": "76df75346b4693b6ad5956bc45c021aa",
+  "frage_register_hash": "df3caf50ea10c78ef40acc93d52da002",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#37",
+  "thema": "zahlen.wurzeln_basis",
+  "teilfaehigkeit": "quadratwurzel",
+  "klasse": "9",
+  "frage_md5": "1b0152d58d253d28d4e9f897e0d11772",
+  "frage_register_hash": "082070b4ca54160c99799c135ea60ae5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.wurzeln_basis#81",
+  "thema": "zahlen.wurzeln_basis",
+  "teilfaehigkeit": "wurzel_dezimal",
+  "klasse": "9",
+  "frage_md5": "bb252b9be64e66eaf955161545334439",
+  "frage_register_hash": "75c5288ccfde64e957f98593416b3ef5",
+  "grund": "Einzelner Rechen- oder Regelfehler: Wurzelbegriff anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.matrizen#202",
+  "thema": "abbildungen.matrizen",
+  "teilfaehigkeit": "skalarprodukt",
+  "klasse": "10",
+  "frage_md5": "00a1851dee63bdf6dde451f1eb40f073",
+  "frage_register_hash": "e0d550a201546107c0a9391e74f2c35d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Matrix- oder Skalarproduktregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.matrizen#216",
+  "thema": "abbildungen.matrizen",
+  "teilfaehigkeit": "skalarprodukt",
+  "klasse": "10",
+  "frage_md5": "4e2557f891b09009fc07d3d860af0258",
+  "frage_register_hash": "2b59a1a1c4087dc78c0445b963b4b044",
+  "grund": "Einzelner Rechen- oder Regelfehler: Matrix- oder Skalarproduktregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:abbildungen.matrizen#76",
+  "thema": "abbildungen.matrizen",
+  "teilfaehigkeit": "abbildungsmatrix",
+  "klasse": "10",
+  "frage_md5": "ea0a281bfb357636df5da20be588ab7c",
+  "frage_register_hash": "a14f148888ce8a81d9bf5289f38ef6a4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Matrix- oder Skalarproduktregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.normalverteilung#138",
+  "thema": "daten.normalverteilung",
+  "teilfaehigkeit": "zwert",
+  "klasse": "10",
+  "frage_md5": "18fe36f1cdc65aff05987dd4e9bb68a5",
+  "frage_register_hash": "d2e16c900feb6c6280ba0457630286c9",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.standardabweichung#33",
+  "thema": "daten.standardabweichung",
+  "teilfaehigkeit": "abweichung",
+  "klasse": "10",
+  "frage_md5": "e872c78cfdb832bd41931d7498040925",
+  "frage_register_hash": "5298c8ea87113f86a2d8f479a5252b70",
+  "grund": "Einzelner Rechen- oder Regelfehler: Rechenschritt oder Begriff bei Streuung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.standardabweichung#46",
+  "thema": "daten.standardabweichung",
+  "teilfaehigkeit": "varianz",
+  "klasse": "10",
+  "frage_md5": "a9e00dbff4d3a1dcb1b2d93b491f2f1b",
+  "frage_register_hash": "683205b91dc828c7656d3e1c40a373f7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Rechenschritt oder Begriff bei Streuung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.standardabweichung#55",
+  "thema": "daten.standardabweichung",
+  "teilfaehigkeit": "varianz",
+  "klasse": "10",
+  "frage_md5": "ce4ad2c52a1160e20f3b010dcf4e3f00",
+  "frage_register_hash": "76fbc68b96bac2697b45f226973158ec",
+  "grund": "Einzelner Rechen- oder Regelfehler: Rechenschritt oder Begriff bei Streuung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.zweidimensional#106",
+  "thema": "daten.zweidimensional",
+  "teilfaehigkeit": "gerade",
+  "klasse": "10",
+  "frage_md5": "f84b19b3207ce70e87429bd874e02fcc",
+  "frage_register_hash": "2e44b38da848963d29dcb2462d7bba2e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Streudiagramm-Begriff oder Ablesen prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:daten.zweidimensional#31",
+  "thema": "daten.zweidimensional",
+  "teilfaehigkeit": "ablesen",
+  "klasse": "10",
+  "frage_md5": "6989f5eba3972ace3b2bbf729258ad30",
+  "frage_register_hash": "b10c150cf1fb82b9452ead17cf6c12d0",
+  "grund": "Einzelne Aussage wird geprüft: Streudiagramm-Begriff oder Ablesen prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.betrag#31",
+  "thema": "funktionen.betrag",
+  "teilfaehigkeit": "betrag",
+  "klasse": "10",
+  "frage_md5": "dd0733f578a5168d828ba4773895c93d",
+  "frage_register_hash": "1dccadc26d8aef07a038b355e93d5f6a",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.exponential_log#191",
+  "thema": "funktionen.exponential_log",
+  "teilfaehigkeit": "graph",
+  "klasse": "10",
+  "frage_md5": "aea6bb2255b3c50970ca87de4b8e56ac",
+  "frage_register_hash": "b3af47b3c2a03c875ca4498986bba55c",
+  "grund": "Einzelne Aussage wird geprüft: Exponential- oder Logarithmusregel anwenden, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.exponential_log#25",
+  "thema": "funktionen.exponential_log",
+  "teilfaehigkeit": "werte",
+  "klasse": "10",
+  "frage_md5": "ec4676d212b66b10c37950bfd364e21e",
+  "frage_register_hash": "1af9a5f3511781ea336eefa5eb89a083",
+  "grund": "Einzelner Rechen- oder Regelfehler: Exponential- oder Logarithmusregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.ganzrational#28",
+  "thema": "funktionen.ganzrational",
+  "teilfaehigkeit": "grad",
+  "klasse": "10",
+  "frage_md5": "fb2c167178b9d52df206dce50a7186b3",
+  "frage_register_hash": "8c74d5e3b853cf8318de845bbf179a1b",
+  "grund": "Einzelne Aussage wird geprüft: Grad, Nullstelle oder Ansatz prüfen; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.ganzrational#282",
+  "thema": "funktionen.ganzrational",
+  "teilfaehigkeit": "term_bestimmen",
+  "klasse": "10",
+  "frage_md5": "9ba69bc154717ac8f47970aaa78295ba",
+  "frage_register_hash": "770f2fd479a25dc7811e11e0f55001c8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grad, Nullstelle oder Ansatz prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.ganzrational#67",
+  "thema": "funktionen.ganzrational",
+  "teilfaehigkeit": "ausmultiplizieren",
+  "klasse": "10",
+  "frage_md5": "b2a474b81126277bf8ac3b512167fd39",
+  "frage_register_hash": "de80fde94fa66988f60166693a06c8ea",
+  "grund": "Einzelner Rechen- oder Regelfehler: Grad, Nullstelle oder Ansatz prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#149",
+  "thema": "funktionen.reihen",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "10",
+  "frage_md5": "052a3426e457ae321a84f0a4e04fc1a0",
+  "frage_register_hash": "453781c69609e4c0a565b30350311d80",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#156",
+  "thema": "funktionen.reihen",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "10",
+  "frage_md5": "e55fed704010f52f9749de230c8e5f7d",
+  "frage_register_hash": "5b592a763fc30f1c6363f9cf4d76bcbf",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#176",
+  "thema": "funktionen.reihen",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "10",
+  "frage_md5": "d2d5bd688f282c25eaef01167b5e2ba7",
+  "frage_register_hash": "8f39b4fa479e63ef22ac81baa5f9c23d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#31",
+  "thema": "funktionen.reihen",
+  "teilfaehigkeit": "summenzeichen",
+  "klasse": "10",
+  "frage_md5": "fcc227f909931366a022636a99b5260a",
+  "frage_register_hash": "7d6f179e6641d6dec15028f933de5a96",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.reihen#67",
+  "thema": "funktionen.reihen",
+  "teilfaehigkeit": "arith",
+  "klasse": "10",
+  "frage_md5": "bb1b9b0e032652ddebe3e7e7adcecaa1",
+  "frage_register_hash": "a1f8b61ec598d82c95c7a758b7908810",
+  "grund": "Einzelner Rechen- oder Regelfehler: Folgenglied oder Reihenformel einsetzen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.trig#103",
+  "thema": "funktionen.trig",
+  "teilfaehigkeit": "periode",
+  "klasse": "10",
+  "frage_md5": "65a5d23441123261ec7d19e4e315d73a",
+  "frage_register_hash": "9b7d19048d179b5c51c951f471254ea9",
+  "grund": "Einzelne Aussage wird geprüft: Bogenmaß/Periode oder Winkelfunktion umrechnen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.trig#113",
+  "thema": "funktionen.trig",
+  "teilfaehigkeit": "periode",
+  "klasse": "10",
+  "frage_md5": "93d40d6d62b840cacb460af84bfc0274",
+  "frage_register_hash": "533d63963e3a36e11c5079668e24f6aa",
+  "grund": "Einzelne Aussage wird geprüft: Bogenmaß/Periode oder Winkelfunktion umrechnen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.trig#30",
+  "thema": "funktionen.trig",
+  "teilfaehigkeit": "bogenmass",
+  "klasse": "10",
+  "frage_md5": "e5ec19096296777a0a5c5bcea897e342",
+  "frage_register_hash": "796b03e1b2e3361832d69bebfc43dcd7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Bogenmaß/Periode oder Winkelfunktion umrechnen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.trig#312",
+  "thema": "funktionen.trig",
+  "teilfaehigkeit": "eigenschaften",
+  "klasse": "10",
+  "frage_md5": "7b616abb0205739c51ddb15d8302cc9b",
+  "frage_register_hash": "eec4f72e424ce83dd436e00786aa47a9",
+  "grund": "Einzelne Aussage wird geprüft: Bogenmaß/Periode oder Winkelfunktion umrechnen, ein Schritt; keine Gedankenkette nötig."
+ },
+ {
+  "schluessel": "T:funktionen.umkehr#170",
+  "thema": "funktionen.umkehr",
+  "teilfaehigkeit": "exp_log",
+  "klasse": "10",
+  "frage_md5": "bf14fd21f89011c8e88703d916da1450",
+  "frage_register_hash": "90081799815b0bc43d6bf80e49ccf64e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umkehrfunktion oder Logarithmus bestimmen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:funktionen.umkehr#207",
+  "thema": "funktionen.umkehr",
+  "teilfaehigkeit": "spiegeln",
+  "klasse": "10",
+  "frage_md5": "ee142c8ea0d334fa0b24bafc4edaea75",
+  "frage_register_hash": "bf94495820c5b0f2ec40350ccd11fd8b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umkehrfunktion oder Logarithmus bestimmen, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#111",
+  "thema": "gleichungen.exponential",
+  "teilfaehigkeit": "mit_log_loesen",
+  "klasse": "10",
+  "frage_md5": "718d30957b957d3bb4c1c286c51ec009",
+  "frage_register_hash": "88771dacf4b0056edf9071dc885adfc4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#153",
+  "thema": "gleichungen.exponential",
+  "teilfaehigkeit": "potenzregel",
+  "klasse": "10",
+  "frage_md5": "9160af5a61ad99226c7bbb6855b0651d",
+  "frage_register_hash": "df718345fa6013d744f00fe0b4a4964d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#242",
+  "thema": "gleichungen.exponential",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "10",
+  "frage_md5": "0f5a20e3d27414de7edb2b58b7efe507",
+  "frage_register_hash": "b1d5c4d1d1de1ad8901661c8b8e549c8",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#244",
+  "thema": "gleichungen.exponential",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "10",
+  "frage_md5": "885606892caccaacdb6791e78faf3c72",
+  "frage_register_hash": "29d72c7c5f762ffe3d27e49ba0cfda0e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#25",
+  "thema": "gleichungen.exponential",
+  "teilfaehigkeit": "logarithmus",
+  "klasse": "10",
+  "frage_md5": "7a4859ba4276926cc986c38762467e2a",
+  "frage_register_hash": "44cf2c1e377d6506e10c4a51e0e3624a",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.exponential#68",
+  "thema": "gleichungen.exponential",
+  "teilfaehigkeit": "gleiche_basis",
+  "klasse": "10",
+  "frage_md5": "9160ed316eeea47ef15100d68f8e74e0",
+  "frage_register_hash": "55f0a28b00ecd6f301df5fc6d7003dc4",
+  "grund": "Einzelner Rechen- oder Regelfehler: Umformung bei Exponentialgleichung nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:gleichungen.polynom#194",
+  "thema": "gleichungen.polynom",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "10",
+  "frage_md5": "60bfc5164061f94c3585cba8c026e3ee",
+  "frage_register_hash": "c59b6377bc094b76bd57be638040d966",
+  "grund": "Einzelner Rechen- oder Regelfehler: ein Routineschritt nachrechnen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.pyramide_kegel_kugel#109",
+  "thema": "raum.pyramide_kegel_kugel",
+  "teilfaehigkeit": "kegel_volumen",
+  "klasse": "10",
+  "frage_md5": "976a163ba350db94be2c4694d20e9a0e",
+  "frage_register_hash": "fa22a9c49daa30efc08d1b919336ba6f",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körperformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.pyramide_kegel_kugel#193",
+  "thema": "raum.pyramide_kegel_kugel",
+  "teilfaehigkeit": "kugel",
+  "klasse": "10",
+  "frage_md5": "6be87f6995eb929ff53e83d8c5989948",
+  "frage_register_hash": "5be46a0baecb27837b2620e8f780c5b0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körperformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.pyramide_kegel_kugel#23",
+  "thema": "raum.pyramide_kegel_kugel",
+  "teilfaehigkeit": "pyr_volumen",
+  "klasse": "10",
+  "frage_md5": "15c44da6e24338d4e2d74de139191761",
+  "frage_register_hash": "e8167280ccaba8e0674b6b9cbdfcd8fb",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körperformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.pyramide_kegel_kugel#271",
+  "thema": "raum.pyramide_kegel_kugel",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "10",
+  "frage_md5": "03d025b28597400afb7935462514b0f3",
+  "frage_register_hash": "88f50ebdb78d2bec80bd9d910c06ae54",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körperformel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.schraegbilder#100",
+  "thema": "raum.schraegbilder",
+  "teilfaehigkeit": "koordinaten",
+  "klasse": "10",
+  "frage_md5": "59aa42fb2de3c16528819f80a9a51824",
+  "frage_register_hash": "7a707e61f814178dcebcdc088c40097e",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper-, Symmetrie- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.schraegbilder#178",
+  "thema": "raum.schraegbilder",
+  "teilfaehigkeit": "axialschnitt",
+  "klasse": "10",
+  "frage_md5": "559eea26ec78959f3858900b9da2310d",
+  "frage_register_hash": "70d59b53457a3ed72b3dc913427d88b0",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper-, Symmetrie- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.schraegbilder#204",
+  "thema": "raum.schraegbilder",
+  "teilfaehigkeit": "wahre_groesse",
+  "klasse": "10",
+  "frage_md5": "93b5180d028ca77dbe3958054f348e05",
+  "frage_register_hash": "61de41c3232e985c5681b6d7224e5ce6",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper-, Symmetrie- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:raum.schraegbilder#248",
+  "thema": "raum.schraegbilder",
+  "teilfaehigkeit": "raumwinkel",
+  "klasse": "10",
+  "frage_md5": "01f7375967dea5d86721492226f9192d",
+  "frage_register_hash": "5f3bea157fb299dccf239dd9835ee40d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Körper-, Symmetrie- oder Schrägbildbegriff prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:sonder.optimierung#32",
+  "thema": "sonder.optimierung",
+  "teilfaehigkeit": "bereich",
+  "klasse": "10",
+  "frage_md5": "6db58ab4ac28e4f410d2365039d5df19",
+  "frage_register_hash": "6e30b940806c3187f1ed55c15d1d5ec7",
+  "grund": "Einzelner Rechen- oder Regelfehler: Ecke oder Bedingung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:sonder.optimierung#55",
+  "thema": "sonder.optimierung",
+  "teilfaehigkeit": "aufstellen",
+  "klasse": "10",
+  "frage_md5": "bc62eba54c748a84dcfefe258709d23b",
+  "frage_register_hash": "13f5768dee96f94431444cfda5c8e9e1",
+  "grund": "Einzelner Rechen- oder Regelfehler: Ecke oder Bedingung prüfen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.mehrstufig#153",
+  "thema": "stochastik.mehrstufig",
+  "teilfaehigkeit": "gegenereignis",
+  "klasse": "10",
+  "frage_md5": "b9867ece64e3757ffa06f5d07a63995d",
+  "frage_register_hash": "e0044976f4b5b556370358f9c017579d",
+  "grund": "Einzelner Rechen- oder Regelfehler: Pfadregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.mehrstufig#26",
+  "thema": "stochastik.mehrstufig",
+  "teilfaehigkeit": "pfad_mult",
+  "klasse": "10",
+  "frage_md5": "90ef43bd3399290e8249964146de4cdc",
+  "frage_register_hash": "89191a2fef4adf5fedf70bf35e62318b",
+  "grund": "Einzelner Rechen- oder Regelfehler: Pfadregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.mehrstufig#314",
+  "thema": "stochastik.mehrstufig",
+  "teilfaehigkeit": "verstehen",
+  "klasse": "10",
+  "frage_md5": "0217813b743ee35e29f656f2f4a883df",
+  "frage_register_hash": "8aa07b6285ab4557c71aaa95013f0887",
+  "grund": "Einzelner Rechen- oder Regelfehler: Pfadregel anwenden, ein Schritt; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:stochastik.simulation#99",
+  "thema": "stochastik.simulation",
+  "teilfaehigkeit": "zufallsziffern",
+  "klasse": "10",
+  "frage_md5": "add22270924a35d633c5f12b5c0f71a7",
+  "frage_register_hash": "2f1744b3469e3f1f4d66426ea06d2fee",
+  "grund": "Einzelner Rechen- oder Regelfehler: Zufallsziffern oder Trefferzahl auszählen; Nachrechnen dieses einen Schritts genügt."
+ },
+ {
+  "schluessel": "T:zahlen.schranken#67",
+  "thema": "zahlen.schranken",
+  "teilfaehigkeit": "messen",
+  "klasse": "10",
+  "frage_md5": "c5f75ac7475f0e71e8945a76ac061c6c",
+  "frage_register_hash": "f9e18b5315ca7222832dab2de8e6537d",
+  "grund": "Einzelne Aussage wird geprüft: Rundungsschranke berechnen, ein Schritt; keine Gedankenkette nötig."
+ }
+]

@@ -1,0 +1,929 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-4",
+ "kuerzel": "VT4",
+ "hinweis": "Verstehen in Tests, Runde 4 (Klasse 8, Themen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "stochastik.grundbegriffe",
+ "klasse": 8,
+ "themen": [
+  "stochastik.grundbegriffe"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT4-066",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "begriffe",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen schreiben Ergebnisräume und Ereignisse auf und zählen Ergebnisse. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "begriffe",
+    "t": "begriffe",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein roter und ein blauer Würfel werden geworfen. Ein Ergebnis ist ein Paar (rot | blau), zum Beispiel (3 | 5). Das Ereignis E heißt „Rot zeigt eine größere Zahl als Blau“; bei gleichen Zahlen gehört das Paar nicht zu E. Wie viele Ergebnisse gehören zu E?"
+    },
+    "w": "Bei Rot = 2 passt Blau = 1 (1 Paar), bei Rot = 3 passen 2 Paare, bei Rot = 4 passen 3, bei Rot = 5 passen 4, bei Rot = 6 passen 5. Zusammen 1 + 2 + 3 + 4 + 5 = 15 Ergebnisse.",
+    "o": {
+     "wert": 15
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.anteil",
+   "loesung_rechnung": "5 + 4 + 3 + 2 + 1",
+   "fehlbilder": [
+    {
+     "antwort": 30,
+     "rechnung": "36 − 6",
+     "beschreibung": "alle Paare mit verschiedenen Zahlen gezählt, nicht nur die mit Rot größer",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 21,
+     "rechnung": "15 + 6",
+     "beschreibung": "die Paare mit gleichen Zahlen mitgezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "nur die Paare mit Rot = 6 gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zaehlen|Paare mit Rot größer als Blau"
+  },
+  {
+   "kennung": "VT4-067",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "begriffe",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen schreiben Ergebnisräume und Ereignisse auf und zählen Ergebnisse. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "begriffe",
+    "t": "begriffe",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Glücksrad mit den Feldern 1, 2 und 3 wird gedreht, danach wird eine Münze geworfen (W = Wappen, Z = Zahl). Ein Ergebnis ist ein Paar, zum Beispiel (2 | Z). In welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse hat Ω richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Ergebnisse",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Das Rad hat 3 Ergebnisse, die Münze hat 2."
+       ],
+       [
+        "2",
+        "Ω hat zusammen 3 + 2 = 5 Ergebnisse."
+       ],
+       [
+        "3",
+        "E = „Zahl, Feld über 1“ = {(2 | Z), (3 | Z)}."
+       ],
+       [
+        "4",
+        "E hat 2 Ergebnisse."
+       ]
+      ]
+     }
+    },
+    "w": "Jedes der 3 Felder kann mit W oder mit Z zusammen vorkommen: (1 | W), (1 | Z), (2 | W), (2 | Z), (3 | W), (3 | Z). Das sind 3 · 2 = 6 Ergebnisse, nicht 3 + 2. Zeile 1 stimmt; Zeile 3 und 4 stimmen auch.",
+    "o": {
+     "werte": [
+      2,
+      6
+     ]
+    }
+   },
+   "regel": "id.daten.anteil",
+   "loesung_rechnung": [
+    "2",
+    "3 · 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort E nach dem falschen Ω gebildet wird; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "3 + 2",
+     "beschreibung": "addiert statt jedes Ergebnis des Rads mit jedem der Münze zu paaren",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "nur die Ergebnisse des Rads gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Paare entstehen durch mal, nicht durch plus"
+  },
+  {
+   "kennung": "VT4-068",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "begriffe",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen schreiben Ergebnisräume und Ereignisse auf und zählen Ergebnisse. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "begriffe",
+    "t": "begriffe",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Würfel wird einmal geworfen. Das Ereignis E₁ heißt „5 oder mehr“ und das Ereignis E₂ heißt „mehr als 5“. Was gilt?"
+    },
+    "w": "„5 oder mehr“ heißt 5 oder größer: {5; 6}. „Mehr als 5“ heißt größer als 5: nur {6}. Die 5 gehört nur zu E₁.",
+    "a": [
+     "E₁ = {5; 6} und E₂ = {5; 6}",
+     "E₁ = {6} und E₂ = {5; 6}",
+     "E₁ = {1; 2; 3; 4; 5} und E₂ = {6}",
+     "E₁ = {5; 6} und E₂ = {6}"
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.daten.anteil",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "E₁ = {5; 6} und E₂ = {5; 6}",
+     "beschreibung": "„5 oder mehr“ und „mehr als 5“ als gleichbedeutend genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "E₁ = {6} und E₂ = {5; 6}",
+     "beschreibung": "die beiden Ereignisse vertauscht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "E₁ = {1; 2; 3; 4; 5} und E₂ = {6}",
+     "beschreibung": "„5 oder mehr“ als „5 oder weniger“ gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|5 oder mehr gegen mehr als 5"
+  },
+  {
+   "kennung": "VT4-069",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "begriffe",
+   "pool": "sicherung",
+   "typ": "umkehr",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen schreiben Ergebnisräume und Ereignisse auf und zählen Ergebnisse. Diese Aufgabe: Umkehren.",
+   "aufgabe": {
+    "l": "begriffe",
+    "t": "begriffe",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Bei einem Würfelwurf ist ein Ereignis E = {2; 4; 6}. Welche Beschreibung passt zu E?"
+    },
+    "w": "2, 4 und 6 sind genau die geraden Zahlen von 1 bis 6. „Größer als 1“ enthält auch 3 und 5, „kleiner als 7“ enthält alle Zahlen, „durch 3 teilbar“ sind nur 3 und 6.",
+    "a": [
+     "Die Augenzahl ist gerade.",
+     "Die Augenzahl ist größer als 1.",
+     "Die Augenzahl ist kleiner als 7.",
+     "Die Augenzahl steht in der 3er-Reihe (3, 6, 9, …)."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.daten.anteil",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Die Augenzahl ist größer als 1.",
+     "beschreibung": "{2; 3; 4; 5; 6} statt {2; 4; 6}",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Die Augenzahl ist kleiner als 7.",
+     "beschreibung": "{1; 2; 3; 4; 5; 6} statt {2; 4; 6}",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Die Augenzahl steht in der 3er-Reihe (3, 6, 9, …).",
+     "beschreibung": "{3; 6} statt {2; 4; 6}",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|vom Ereignis zur Beschreibung in Worten"
+  },
+  {
+   "kennung": "VT4-070",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "begriffe",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen schreiben Ergebnisräume und Ereignisse auf und zählen Ergebnisse. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "begriffe",
+    "t": "begriffe",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Ein Würfel wird zweimal geworfen, die Reihenfolge zählt. E heißt: „Mindestens einer der beiden Würfe zeigt eine Sechs.“ Auch das Ergebnis (6 | 6) gehört zu E. Wie viele Ergebnisse gehören zu E?"
+    },
+    "w": "Erster Wurf Sechs: (6 | 1) bis (6 | 6), das sind 6 Ergebnisse. Zweiter Wurf Sechs und erster nicht: (1 | 6) bis (5 | 6), das sind 5 Ergebnisse. Zusammen 11.",
+    "o": {
+     "wert": 11
+    }
+   },
+   "regel": "id.daten.anteil",
+   "loesung_rechnung": "6 + 5",
+   "fehlbilder": [
+    {
+     "antwort": 12,
+     "rechnung": "6 + 6",
+     "beschreibung": "(6 | 6) doppelt gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 10,
+     "rechnung": "5 + 5",
+     "beschreibung": "(6 | 6) vergessen und nur die Paare mit genau einer Sechs gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "doppelzaehlung|Ergebnisse mit einer Sechs, (6 | 6) nur einmal"
+  },
+  {
+   "kennung": "VT4-071",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "rel_haeufigkeit",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen berechnen relative Häufigkeiten aus absoluten Häufigkeiten. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "rel_haeufigkeit",
+    "t": "rel_haeufigkeit",
+    "p": "test",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Lena würfelt 50-mal und bekommt 12 Sechsen. Danach würfelt sie noch 150-mal und bekommt 18 Sechsen. Wie groß ist die relative Häufigkeit der Sechs bei allen Würfen zusammen? Gib sie als Dezimalzahl an."
+    },
+    "w": "Alle Sechsen: 12 + 18 = 30. Alle Würfe: 50 + 150 = 200. Relative Häufigkeit = 30 : 200 = 0,15.",
+    "o": {
+     "wert": 0.15
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.anteil",
+   "loesung_rechnung": "(12 + 18) : (50 + 150)",
+   "fehlbilder": [
+    {
+     "antwort": 0.18,
+     "rechnung": "(12 : 50 + 18 : 150) : 2",
+     "beschreibung": "die beiden relativen Häufigkeiten 0,24 und 0,12 gemittelt, obwohl die Versuchszahlen verschieden sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 0.3,
+     "rechnung": "(12 + 18) : 100",
+     "beschreibung": "durch 100 statt durch alle 200 Würfe geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|zwei Versuchsreihen zusammenfassen"
+  },
+  {
+   "kennung": "VT4-072",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "rel_haeufigkeit",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen berechnen relative Häufigkeiten aus absoluten Häufigkeiten. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "rel_haeufigkeit",
+    "t": "rel_haeufigkeit",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "In einer Klasse mit 20 Kindern fahren 5 mit dem Rad zur Schule. In welcher Zeile steckt der erste Fehler, und wie viel Prozent sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ %",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "5 ist die absolute Häufigkeit."
+       ],
+       [
+        "2",
+        "Die relative Häufigkeit ist 20 : 5 = 4."
+       ],
+       [
+        "3",
+        "4 ist mehr als 1, also fahren alle."
+       ],
+       [
+        "4",
+        "Die relative Häufigkeit ist 400 %."
+       ]
+      ]
+     }
+    },
+    "w": "Die relative Häufigkeit ist absolute Häufigkeit : Anzahl der Versuche, also 5 : 20 = 0,25 = 25 %. In Zeile 2 sind die Zahlen vertauscht.",
+    "o": {
+     "werte": [
+      2,
+      25
+     ]
+    }
+   },
+   "regel": "id.daten.anteil",
+   "loesung_rechnung": [
+    "2",
+    "5 : 20 · 100"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "Zeile 3 gewählt, weil dort der Schluss „alle“ steht; der Fehler steckt schon in Zeile 2",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 400,
+     "rechnung": "20 : 5 · 100",
+     "beschreibung": "durch die falsche Zahl geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die absolute Häufigkeit als Prozentzahl genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Teiler und Teilbares vertauscht"
+  },
+  {
+   "kennung": "VT4-073",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "rel_haeufigkeit",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen berechnen relative Häufigkeiten aus absoluten Häufigkeiten. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "rel_haeufigkeit",
+    "t": "rel_haeufigkeit",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "In Klasse A haben 6 von 20 Kindern ein Haustier, in Klasse B 8 von 40 Kindern. In welcher Klasse ist der Anteil größer?"
+    },
+    "w": "Der Anteil ist die relative Häufigkeit. A: 6 : 20 = 0,3. B: 8 : 40 = 0,2. 0,3 ist größer, also hat Klasse A den größeren Anteil.",
+    "a": [
+     "In Klasse B, denn dort haben 8 Kinder ein Haustier und in A nur 6.",
+     "In beiden gleich, denn der Unterschied der Kinderzahlen ist 20 und der der Tiere 2.",
+     "In Klasse B, denn dort sind mehr Kinder in der Klasse und es gibt mehr Haustiere.",
+     "In Klasse A, denn 6 von 20 ist ein größerer Anteil als 8 von 40."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.daten.anteil",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "In Klasse B, denn dort haben 8 Kinder ein Haustier und in A nur 6.",
+     "beschreibung": "absolute Häufigkeiten verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "In beiden gleich, denn der Unterschied der Kinderzahlen ist 20 und der der Tiere 2.",
+     "beschreibung": "Unterschiede statt Anteile verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "In Klasse B, denn dort sind mehr Kinder in der Klasse und es gibt mehr Haustiere.",
+     "beschreibung": "die Klassengröße als Anteil gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "groessenvergleich|relativ statt absolut vergleichen"
+  },
+  {
+   "kennung": "VT4-074",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "rel_haeufigkeit",
+   "pool": "sicherung",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen berechnen relative Häufigkeiten aus absoluten Häufigkeiten. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "rel_haeufigkeit",
+    "t": "rel_haeufigkeit",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Bei 50 Würfen kam 12-mal eine Sechs. Eine zweite Reihe hat 200 Würfe, und dort ist die relative Häufigkeit der Sechs genauso groß wie in der ersten Reihe. Wie viele Sechsen kamen in der zweiten Reihe?"
+    },
+    "w": "Relative Häufigkeit: 12 : 50 = 0,24. Bei 200 Würfen: 0,24 · 200 = 48. Probe: 48 : 200 = 0,24.",
+    "o": {
+     "wert": 48
+    }
+   },
+   "regel": "id.daten.anteil",
+   "loesung_rechnung": "12 : 50 · 200",
+   "fehlbilder": [
+    {
+     "antwort": 162,
+     "rechnung": "12 + 150",
+     "beschreibung": "den Unterschied der Wurfzahlen zu den 12 Sechsen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 12,
+     "rechnung": "12",
+     "beschreibung": "die Zahl der Sechsen aus der ersten Reihe übernommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "was_waere_wenn|mehr Würfe, gleiche relative Häufigkeit"
+  },
+  {
+   "kennung": "VT4-075",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "rel_haeufigkeit",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen berechnen relative Häufigkeiten aus absoluten Häufigkeiten. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "rel_haeufigkeit",
+    "t": "rel_haeufigkeit",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Lea sagt: „Eine relative Häufigkeit kann nicht größer als 1 sein.“ Warum stimmt das?"
+    },
+    "w": "Relative Häufigkeit = absolute Häufigkeit : Anzahl der Versuche. Eine Sache kann nicht öfter vorkommen als es Versuche gibt. Der Zähler ist also höchstens so groß wie der Nenner, der Anteil höchstens 1.",
+    "a": [
+     "Weil man bei der relativen Häufigkeit immer durch 100 teilt.",
+     "Weil die absolute Häufigkeit kleiner oder gleich der Zahl der Versuche ist.",
+     "Weil bei mehr Versuchen die relative Häufigkeit kleiner wird.",
+     "Weil die absolute Häufigkeit nur 0 oder 1 sein kann."
+    ],
+    "o": {
+     "index": 1
+    }
+   },
+   "regel": "id.daten.anteil",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Weil man bei der relativen Häufigkeit immer durch 100 teilt.",
+     "beschreibung": "mit Prozent verwechselt: es wird durch die Versuchszahl geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Weil bei mehr Versuchen die relative Häufigkeit kleiner wird.",
+     "beschreibung": "gemeint, mehr Versuche machten den Anteil immer kleiner",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Weil die absolute Häufigkeit nur 0 oder 1 sein kann.",
+     "beschreibung": "absolute Häufigkeit mit relativer verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "begruenden|warum die relative Häufigkeit höchstens 1 ist"
+  },
+  {
+   "kennung": "VT4-076",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "darstellen",
+   "pool": "test",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen lesen Baumdiagramme und Vierfeldertafeln. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "darstellen",
+    "t": "darstellen",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "In einer Klasse mit 30 Kindern haben 17 ein Fahrrad und 15 einen Roller. 6 Kinder haben weder ein Fahrrad noch einen Roller. Wie viele Kinder haben beides, und wie viele haben einen Roller, aber kein Fahrrad?",
+     "schablone": "Beides: □ Kinder, nur Roller: □ Kinder",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Denkhilfe: Zeichne eine Vierfeldertafel mit Fahrrad / kein Fahrrad und Roller / kein Roller. Das Feld „weder noch“ ist gegeben (6), die anderen folgen aus den Summen. Mindestens eines von beiden haben 30 − 6 = 24 Kinder. Wären Fahrrad und Roller getrennt, wären es 17 + 15 = 32. Die 8 zu viel zählen doppelt: Beides haben 8 Kinder. Nur Roller: 15 − 8 = 7. Probe: nur Fahrrad 17 − 8 = 9, und 9 + 8 + 7 + 6 = 30.",
+    "o": {
+     "werte": [
+      8,
+      7
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "17 + 15 − (30 − 6)",
+    "15 − 8"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 24,
+     "rechnung": "30 − 6",
+     "beschreibung": "die Kinder mit mindestens einem von beiden als „beides“ genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 32,
+     "rechnung": "17 + 15",
+     "beschreibung": "beide Zahlen addiert, ohne die Überschneidung abzuziehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "17 + 15 − 30",
+     "beschreibung": "die 6 Kinder „weder noch“ nicht beachtet: mit allen 30 Kindern gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 13,
+     "rechnung": "30 − 17",
+     "beschreibung": "alle Kinder ohne Fahrrad gezählt, auch die ohne Roller",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "15",
+     "beschreibung": "alle Roller-Kinder genommen, auch die mit Fahrrad",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "rechnung": "17 − 8",
+     "beschreibung": "die Kinder mit nur einem Fahrrad gezählt statt nur mit Roller",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Vierfeldertafel mit gegebenem Feld „weder noch“: Überschneidung und „nur Roller“ bestimmen"
+  },
+  {
+   "kennung": "VT4-077",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "darstellen",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen lesen Baumdiagramme und Vierfeldertafeln. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "darstellen",
+    "t": "darstellen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Kind zählt die Wege im Baumdiagramm für drei Münzwürfe. In welcher Zeile steckt der erste Fehler, und wie viele Ergebnisse sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Ergebnisse",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Beim ersten Wurf gibt es 2 Wege."
+       ],
+       [
+        "2",
+        "Zweiter Wurf: 2 · 2 = 4 Wege."
+       ],
+       [
+        "3",
+        "Dritter Wurf: 4 + 2 = 6 Wege."
+       ],
+       [
+        "4",
+        "Es gibt 6 Ergebnisse."
+       ]
+      ]
+     }
+    },
+    "w": "In Zeile 3 teilt sich jeder der 4 Wege wieder in 2: 4 · 2 = 8. Die 8 Ergebnisse: WWW, WWZ, WZW, WZZ, ZWW, ZWZ, ZZW, ZZZ.",
+    "o": {
+     "werte": [
+      3,
+      8
+     ]
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": [
+    "3",
+    "4 · 2"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; der Fehler steckt in Zeile 3",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "4 + 2",
+     "beschreibung": "beim dritten Wurf addiert statt jeden Weg zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 12,
+     "rechnung": "4 · 3",
+     "beschreibung": "mit 3 statt mit 2 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Wege teilen sich, nicht addieren"
+  },
+  {
+   "kennung": "VT4-078",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "darstellen",
+   "pool": "korrektur",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen lesen Baumdiagramme und Vierfeldertafeln. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "darstellen",
+    "t": "darstellen",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Das Baumdiagramm für zweimal Münzwurf (W = Wappen, Z = Zahl) hat die vier Wege WW, WZ, ZW, ZZ. Welche Wege gehören zu „genau einmal Zahl“?"
+    },
+    "w": "Genau einmal Zahl heißt: einmal Z und einmal W. Das sind die Wege WZ und ZW. ZZ hat zweimal Zahl, WW keinmal.",
+    "a": [
+     "nur WZ",
+     "WZ, ZW und ZZ",
+     "WZ und ZW",
+     "nur ZZ"
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "id.daten.stufen",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "nur WZ",
+     "beschreibung": "ZW als gleiches Ergebnis wie WZ gesehen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "WZ, ZW und ZZ",
+     "beschreibung": "„mindestens einmal Zahl“ gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "nur ZZ",
+     "beschreibung": "„zweimal Zahl“ gelesen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zusammenhang|Wege eines Baumdiagramms auswählen"
+  },
+  {
+   "kennung": "VT4-079",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "darstellen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen lesen Baumdiagramme und Vierfeldertafeln. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "darstellen",
+    "t": "darstellen",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "In einer Gruppe von 40 Kindern sind 25 Mädchen. 18 Kinder spielen Fußball, 8 davon sind Mädchen. Wie viele Jungen spielen nicht Fußball?"
+    },
+    "w": "Jungen: 40 − 25 = 15. Jungen mit Fußball: 18 − 8 = 10. Jungen ohne Fußball: 15 − 10 = 5. Die Vierfeldertafel zeigt es: Mädchen 25 | Jungen 15, Fußball 18 | kein Fußball 22.",
+    "o": {
+     "wert": 5
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "(40 − 25) − (18 − 8)",
+   "fehlbilder": [
+    {
+     "antwort": 22,
+     "rechnung": "40 − 18",
+     "beschreibung": "alle Kinder gezählt, die nicht Fußball spielen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 7,
+     "rechnung": "25 − 18",
+     "beschreibung": "Mädchen und Fußballer vermischt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Vierfeldertafel mit Randsummen"
+  },
+  {
+   "kennung": "VT4-080",
+   "thema": "stochastik.grundbegriffe",
+   "lernkarte": "darstellen",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M8 5 Laplace-Experimente",
+   "abgrenzung": "Die Übungen lesen Baumdiagramme und Vierfeldertafeln. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "darstellen",
+    "t": "darstellen",
+    "p": "sicherung",
+    "s": 3,
+    "y": "zahl",
+    "f": {
+     "text": "Zuerst wird eine Münze geworfen, danach ein Würfel. Das Baumdiagramm hat 12 Wege. Wie viele Wege gehören zu „Zahl und eine gerade Augenzahl“?"
+    },
+    "w": "Zahl: 1 von 2 Ästen. Gerade Augenzahl: 2, 4 oder 6, also 3 von 6 Ästen. Zu „Zahl und gerade“ gehören die Wege Z2, Z4, Z6: 3 Wege.",
+    "o": {
+     "wert": 3
+    }
+   },
+   "regel": "id.daten.stufen",
+   "loesung_rechnung": "1 · 3",
+   "fehlbilder": [
+    {
+     "antwort": 6,
+     "rechnung": "2 · 3",
+     "beschreibung": "auch die Wege mit Wappen gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 9,
+     "rechnung": "6 + 3",
+     "beschreibung": "alle Wege mit Zahl und die geraden Wege mit Wappen addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "mengen_deuten|Ereignis als Auswahl von Wegen"
+  }
+ ]
+}

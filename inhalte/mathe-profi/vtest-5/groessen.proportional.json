@@ -1,0 +1,1434 @@
+{
+ "stand": "2026-12-03",
+ "runde": "vtest-5",
+ "kuerzel": "VT5",
+ "hinweis": "Verstehen in Tests, Stufe 1, Runde 5 (Klasse 5, Etappen ohne frühere Verstehens-Aufgaben). Nicht eingespielt.",
+ "titel": "groessen.proportional",
+ "klasse": 5,
+ "themen": [
+  "groessen.proportional"
+ ],
+ "aufgaben": [
+  {
+   "kennung": "VT5-081",
+   "thema": "groessen.proportional",
+   "lernkarte": "dreisatz",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": "zwei_wege",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen rechnen mit dem Dreisatz: von der bekannten Menge auf 1 Stück und dann auf die gesuchte Menge, auf beiden Seiten dasselbe. Diese Aufgabe: zwei Wege vergleichen.",
+   "aufgabe": {
+    "l": "dreisatz",
+    "t": "dreisatz",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Jedes Brötchen kostet gleich viel: 6 Brötchen kosten 300 Cent. Ina und Tom rechnen auf verschiedenen Wegen den Preis von 15 Brötchen aus und kommen beide auf 750 Cent. Warum ist das kein Zufall?",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Schritt",
+       "Ina",
+       "Tom"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "300 : 6 = 50 Cent für 1 Brötchen",
+        "300 : 2 = 150 Cent für 3 Brötchen"
+       ],
+       [
+        "2",
+        "50 · 15 = 750 Cent",
+        "150 · 5 = 750 Cent"
+       ]
+      ]
+     }
+    },
+    "w": "Ina teilt beide Seiten durch 6 und nimmt dann beide Seiten mal 15. Tom teilt beide Seiten durch 2 und nimmt dann beide Seiten mal 5. Bei beiden wird links und rechts dasselbe getan. Bei proportionalen Größen bleibt das Verhältnis von Brötchen zu Preis dann gleich, egal über welche Zwischenmenge man geht.",
+    "a": [
+     "Beide gehen über 1 Brötchen, denn jeder Dreisatz muss über genau 1 Stück gehen.",
+     "Das Ergebnis hängt nur vom Preis ab, denn die 300 Cent bleiben auf beiden Wegen gleich.",
+     "Nur Toms Weg ist richtig, denn er kommt mit kleineren Zahlen aus und rechnet dadurch genauer.",
+     "Beide tun bei Brötchen und Preis jedes Mal dasselbe, denn bei proportionalen Größen bleibt das dann immer richtig."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.verhaeltnis",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beide gehen über 1 Brötchen, denn jeder Dreisatz muss über genau 1 Stück gehen.",
+     "beschreibung": "Toms Weg falsch gelesen: Er geht über 3 Brötchen, nicht über 1 Brötchen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Das Ergebnis hängt nur vom Preis ab, denn die 300 Cent bleiben auf beiden Wegen gleich.",
+     "beschreibung": "geglaubt, nur der Preis zähle; die Zahl der Brötchen wird aber auch geteilt und mit demselben Faktor malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Nur Toms Weg ist richtig, denn er kommt mit kleineren Zahlen aus und rechnet dadurch genauer.",
+     "beschreibung": "kleinere Zahlen für richtiger gehalten; Ina hat aber auch richtig gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "zwei_wege|zwei Wege zum selben Ergebnis erklären"
+  },
+  {
+   "kennung": "VT5-082",
+   "thema": "groessen.proportional",
+   "lernkarte": "dreisatz",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen rechnen mit dem Dreisatz: von der bekannten Menge auf 1 Stück und dann auf die gesuchte Menge, auf beiden Seiten dasselbe. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "dreisatz",
+    "t": "dreisatz",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "6 Eintrittskarten kosten 24 €. Ein Kind rechnet den Preis für 9 Karten über 3 Karten. In welcher Zeile steckt der erste Fehler, und wie viel Euro kosten 9 Karten richtig?",
+     "schablone": "Fehler in Zeile □, 9 Karten kosten □ €",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "3 Karten sind die Hälfte, also 24 € : 2 = 12 €."
+       ],
+       [
+        "2",
+        "9 Karten sind dreimal 3 Karten."
+       ],
+       [
+        "3",
+        "Also kosten 9 Karten 12 € · 2 = 24 €."
+       ],
+       [
+        "4",
+        "9 Karten kosten 24 €."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: 9 Karten sind dreimal 3 Karten, also wird auch der Preis mit 3 malgenommen: 12 € · 3 = 36 €. Mit 2 hat das Kind den Faktor der Halbierung noch einmal benutzt.",
+    "o": {
+     "werte": [
+      3,
+      36
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "3",
+    "12 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber 9 Karten sind wirklich dreimal 3 Karten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 24,
+     "rechnung": "12 · 2",
+     "beschreibung": "mit dem Faktor 2 der Halbierung noch einmal gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 15,
+     "rechnung": "12 + 3",
+     "beschreibung": "3 Karten mehr, also 3 € dazu",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: beim Zurückrechnen mit dem falschen Faktor malgenommen"
+  },
+  {
+   "kennung": "VT5-083",
+   "thema": "groessen.proportional",
+   "lernkarte": "dreisatz",
+   "pool": "korrektur",
+   "typ": "rueckwaerts",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen rechnen mit dem Dreisatz: von der bekannten Menge auf 1 Stück und dann auf die gesuchte Menge, auf beiden Seiten dasselbe. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "dreisatz",
+    "t": "dreisatz",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "3 kg Birnen kosten 12 €. Wie viele kg bekommt man für 20 €?"
+    },
+    "w": "Denkhilfe: Rückwärts heißt: Aus dem Preis auf die Menge schließen, also durch den Preis für 1 kg teilen. Für 1 kg zahlt man 12 € : 3 = 4 €. Für 20 € bekommt man 20 € : 4 € = 5 kg. Probe: 5 kg kosten 5 · 4 € = 20 €.",
+    "o": {
+     "wert": 5
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": "20 : 12 · 3",
+   "fehlbilder": [
+    {
+     "antwort": 11,
+     "rechnung": "3 + 20 − 12",
+     "beschreibung": "8 € mehr, also 8 kg mehr dazu",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 60,
+     "rechnung": "3 · 20",
+     "beschreibung": "die Menge mit dem Preis malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "12 : 3",
+     "beschreibung": "nur den Preis für 1 kg genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|von der Zahl der Euro auf die Zahl der kg schließen"
+  },
+  {
+   "kennung": "VT5-084",
+   "thema": "groessen.proportional",
+   "lernkarte": "dreisatz",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen rechnen mit dem Dreisatz: von der bekannten Menge auf 1 Stück und dann auf die gesuchte Menge, auf beiden Seiten dasselbe. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "dreisatz",
+    "t": "dreisatz",
+    "p": "sicherung",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Die Tabelle zeigt einen Dreisatz. 5 Brötchen kosten 200 Cent. Wie viel Cent kostet 1 Brötchen, und wie viel kosten 7 Brötchen?",
+     "schablone": "1 Brötchen: □ Cent, 7 Brötchen: □ Cent",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Brötchen",
+       "Preis in Cent"
+      ],
+      "zeilen": [
+       [
+        "1: bekannt",
+        "5",
+        "200"
+       ],
+       [
+        "2: durch 5",
+        "1",
+        "?"
+       ],
+       [
+        "3: mal 7",
+        "7",
+        "?"
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 2: Beide Seiten durch 5. 1 Brötchen kostet 200 Cent : 5 = 40 Cent. Zeile 3: Beide Seiten mal 7. 7 Brötchen kosten 40 Cent · 7 = 280 Cent.",
+    "o": {
+     "werte": [
+      40,
+      280
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "200 : 5",
+    "200 : 5 · 7"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1000,
+     "rechnung": "200 · 5",
+     "beschreibung": "mit der Menge malgenommen statt geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1400,
+     "rechnung": "200 · 7",
+     "beschreibung": "den Preis von 5 Brötchen mit 7 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 47,
+     "rechnung": "40 + 7",
+     "beschreibung": "7 dazugezählt statt mit 7 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|Dreisatz-Tabelle mit zwei fehlenden Zeilen"
+  },
+  {
+   "kennung": "VT5-085",
+   "thema": "groessen.proportional",
+   "lernkarte": "dreisatz",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen rechnen mit dem Dreisatz: von der bekannten Menge auf 1 Stück und dann auf die gesuchte Menge, auf beiden Seiten dasselbe. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "dreisatz",
+    "t": "dreisatz",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Drucker druckt gleichmäßig. In 6 Minuten druckt er 90 Seiten. Wie viele Seiten druckt er in 1 Minute? Und wie viele in 10 Minuten?",
+     "schablone": "In 1 Minute: □ Seiten, in 10 Minuten: □ Seiten",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "In 1 Minute druckt er 90 : 6 = 15 Seiten. In 10 Minuten druckt er 15 · 10 = 150 Seiten. Probe: In 6 Minuten sind es 6 · 15 = 90 Seiten.",
+    "o": {
+     "werte": [
+      15,
+      150
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "90 : 6",
+    "90 : 6 · 10"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 540,
+     "rechnung": "90 · 6",
+     "beschreibung": "die Seiten mit den Minuten malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 100,
+     "rechnung": "90 + 10",
+     "beschreibung": "10 Minuten zu den 90 Seiten addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 900,
+     "rechnung": "90 · 10",
+     "beschreibung": "die Seiten von 6 Minuten mit 10 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Drucker mit gleichbleibendem Tempo: auf 1 Minute und dann auf 10 Minuten"
+  },
+  {
+   "kennung": "VT5-086",
+   "thema": "groessen.proportional",
+   "lernkarte": "sach",
+   "pool": "test",
+   "typ": "transfer",
+   "form": "anwenden",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Transfer auf eine neue Situation.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Auto verbraucht 6 Liter Benzin auf 100 km. Es fährt immer gleich. Wie viele Liter braucht es auf 250 km? Und wie weit kommt es mit 9 Litern?",
+     "schablone": "Auf 250 km: □ Liter, mit 9 Litern: □ km",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Auf 50 km braucht das Auto die Hälfte von 6 Litern: 3 Liter. 250 km sind fünfmal 50 km: 3 Liter · 5 = 15 Liter. Mit 9 Litern kommt es 9 : 6 = 1,5-mal so weit wie mit 6 Litern: 100 km · 1,5 = 150 km.",
+    "o": {
+     "werte": [
+      15,
+      150
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": [
+    "6 : 100 · 250",
+    "9 : 6 · 100"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 1500,
+     "rechnung": "6 · 250",
+     "beschreibung": "die Liter mit den km malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 256,
+     "rechnung": "6 + 250",
+     "beschreibung": "Liter und km addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 109,
+     "rechnung": "100 + 9",
+     "beschreibung": "9 Liter zu den 100 km addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 900,
+     "rechnung": "9 · 100",
+     "beschreibung": "die 9 Liter mit 100 malgenommen, ohne durch 6 zu teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "transfer|Autoverbrauch gleichmäßig: in beide Richtungen schließen"
+  },
+  {
+   "kennung": "VT5-087",
+   "thema": "groessen.proportional",
+   "lernkarte": "sach",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Maler streicht 3 Stühle in 6 Stunden. Er arbeitet immer gleich schnell. Ein Kind rechnet, wie lange er für 9 Stühle braucht. In welcher Zeile steckt der erste Fehler, und wie viele Stunden braucht er richtig?",
+     "schablone": "Fehler in Zeile □, 9 Stühle brauchen □ Stunden",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Mehr Stühle, entsprechend mehr Zeit: proportional."
+       ],
+       [
+        "2",
+        "Für 1 Stuhl braucht er 6 : 3 = 2 Stunden."
+       ],
+       [
+        "3",
+        "9 Stühle brauchen 2 Stunden · 3 = 6 Stunden."
+       ],
+       [
+        "4",
+        "Der Maler braucht für 9 Stühle 6 Stunden."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: Für 9 Stühle muss man mit 9 malnehmen, nicht mit 3. 2 Stunden · 9 = 18 Stunden. Mit 3 hat das Kind wieder den Preis für 3 Stühle berechnet.",
+    "o": {
+     "werte": [
+      3,
+      18
+     ]
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": [
+    "3",
+    "2 · 9"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber 6 : 3 = 2 stimmt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "2 · 3",
+     "beschreibung": "mit den 3 Stühlen aus der Aufgabe malgenommen statt mit 9",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 11,
+     "rechnung": "2 + 9",
+     "beschreibung": "2 Stunden und 9 Stühle addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: mit der alten statt der neuen Menge malgenommen"
+  },
+  {
+   "kennung": "VT5-088",
+   "thema": "groessen.proportional",
+   "lernkarte": "sach",
+   "pool": "korrektur",
+   "typ": "parameter",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Was-wäre-wenn.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Das Rezept für 4 Personen braucht 600 g Mehl. Mia lädt 2 Gäste mehr ein, es essen also 6 Personen. Wie viel Gramm Mehl braucht sie mehr als im Rezept?"
+    },
+    "w": "Für 1 Person braucht man 600 g : 4 = 150 g. Für 2 Personen mehr braucht man 150 g · 2 = 300 g. Probe: 6 Personen brauchen 900 g, das sind 300 g mehr als 600 g.",
+    "o": {
+     "wert": 300
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "loesung_rechnung": "600 : 4 · 2",
+   "fehlbilder": [
+    {
+     "antwort": 900,
+     "rechnung": "600 : 4 · 6",
+     "beschreibung": "das Mehl für alle 6 Personen genannt, nicht den Mehrbedarf",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 1200,
+     "rechnung": "600 · 2",
+     "beschreibung": "das Rezept verdoppelt statt 2 Personen mehr",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 150,
+     "rechnung": "600 : 4",
+     "beschreibung": "nur das Mehl für 1 Person genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "parameter|nur den Unterschied zum Rezept ausrechnen"
+  },
+  {
+   "kennung": "VT5-089",
+   "thema": "groessen.proportional",
+   "lernkarte": "sach",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": "verfahren_waehlen",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Verfahren wählen.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Eine dieser Aufgaben passt zum Dreisatz. Welche, und welches Ergebnis kommt heraus?"
+    },
+    "w": "Der Dreisatz passt nur, wenn doppelt so viel doppelten Wert gibt und zu 0 auch 0 gehört. Beim Zug stimmt das: In 1 Stunde fährt er 240 : 3 = 80 km, in 5 Stunden 80 · 5 = 400 km. Die Kochzeit eines Eis ändert sich nicht mit der Zahl der Eier. Beim Taxi zählt der Grundpreis schon bei 0 km. Ben wird nicht doppelt so groß, wenn er doppelt so alt wird.",
+    "a": [
+     "Zug: In 3 Stunden fährt er gleichmäßig 240 km. Für 5 Stunden: 240 : 3 · 5 = 400 km.",
+     "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
+     "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
+     "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
+     "beschreibung": "geglaubt, mehr Eier brauchen mehr Zeit; die Kochzeit hängt aber nicht von der Zahl der Eier ab",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
+     "beschreibung": "nicht beachtet, dass schon der Grundpreis bezahlt wird: zu 0 km gehört nicht 0 €",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm.",
+     "beschreibung": "doppelt so alt mit doppelt so groß verwechselt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "verfahren|prüfen, ob der Dreisatz passt, und dann rechnen"
+  },
+  {
+   "kennung": "VT5-090",
+   "thema": "groessen.proportional",
+   "lernkarte": "sach",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen prüfen zuerst, ob eine Sachaufgabe proportional ist, und rechnen dann mit dem Dreisatz. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "sach",
+    "t": "anwenden",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Für 4 Hefte bezahlt man 18 €. Welche Rechnung gibt den Preis für 12 Hefte?"
+    },
+    "w": "12 Hefte sind dreimal so viele wie 4 Hefte: 12 : 4 = 3. Auf beiden Seiten dasselbe: Auch der Preis wird mit 3 malgenommen. 18 € · 3 = 54 €.",
+    "a": [
+     "18 € · 8, denn 12 Hefte sind 8 Hefte mehr als 4 Hefte.",
+     "18 € + 8 €, denn 12 Hefte sind 8 Hefte mehr als 4 Hefte.",
+     "18 € : 4, denn man muss den Preis durch die Zahl der Hefte teilen.",
+     "18 € · 3, denn 12 Hefte sind dreimal so viele wie 4 Hefte."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "id.verhaeltnisse.wert_fuer_eins",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "18 € · 8, denn 12 Hefte sind 8 Hefte mehr als 4 Hefte.",
+     "beschreibung": "die 8 zusätzlichen Hefte als Faktor zum Malnehmen benutzt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "18 € + 8 €, denn 12 Hefte sind 8 Hefte mehr als 4 Hefte.",
+     "beschreibung": "plus gerechnet: 8 Hefte mehr, also 8 € mehr",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "18 € : 4, denn man muss den Preis durch die Zahl der Hefte teilen.",
+     "beschreibung": "nur auf 1 Heft geschlossen und dann nicht weitergerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rechenweg|die passende Rechnung für 12 Hefte wählen"
+  },
+  {
+   "kennung": "VT5-091",
+   "thema": "groessen.proportional",
+   "lernkarte": "aenderung",
+   "pool": "test",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen berechnen und deuten Änderungsraten: Änderung geteilt durch Zeitspanne. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "aenderung",
+    "t": "aenderung",
+    "p": "test",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Becken wird gefüllt. Die Tabelle zeigt, wie viel Wasser zu welcher Uhrzeit im Becken ist. Wie groß ist die Änderungsrate von 6 bis 8 Uhr und von 14 bis 16 Uhr? Von 8 bis 14 Uhr kommt das Wasser gleichmäßig dazu. Um wie viel Uhr sind 210 Liter im Becken?",
+     "schablone": "6 bis 8 Uhr: □ Liter pro Stunde, 14 bis 16 Uhr: □ Liter pro Stunde, 210 Liter um □ Uhr",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Uhrzeit",
+       "6 Uhr",
+       "8 Uhr",
+       "14 Uhr",
+       "16 Uhr"
+      ],
+      "zeilen": [
+       [
+        "Wasser in Litern",
+        "100",
+        "150",
+        "270",
+        "300"
+       ]
+      ]
+     }
+    },
+    "w": "6 bis 8 Uhr: 50 Liter : 2 Stunden = 25 Liter pro Stunde. 14 bis 16 Uhr: 30 Liter : 2 Stunden = 15 Liter pro Stunde. Denkhilfe: Von 8 bis 14 Uhr steigt das Wasser um 120 Liter in 6 Stunden, das sind 20 Liter pro Stunde. Um 8 Uhr sind es 150 Liter, bis 210 Liter fehlen 60 Liter. 60 : 20 = 3 Stunden nach 8 Uhr, also um 11 Uhr.",
+    "o": {
+     "werte": [
+      25,
+      15,
+      11
+     ]
+    }
+   },
+   "ersetzt_test": true,
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "(150 − 100) : (8 − 6)",
+    "(300 − 270) : (16 − 14)",
+    "8 + (210 − 150) : ((270 − 150) : (14 − 8))"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 50,
+     "rechnung": "150 − 100",
+     "beschreibung": "die Änderung nicht durch die Zeitspanne geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 30,
+     "rechnung": "300 − 270",
+     "beschreibung": "die Änderung nicht durch die Zeitspanne geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 3,
+     "rechnung": "(210 − 150) : 20",
+     "beschreibung": "nur die Dauer von 3 Stunden genannt, nicht die Uhrzeit",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 12,
+     "rechnung": "8 + (210 − 150) : 15",
+     "beschreibung": "mit der Rate 15 von 14 bis 16 Uhr gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 8,
+     "rechnung": "8",
+     "beschreibung": "die Uhrzeit des Startwerts genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "vergleich|zwei Raten aus der Tabelle und die Uhrzeit für einen Wasserstand bei gleichmäßigem Zulauf"
+  },
+  {
+   "kennung": "VT5-092",
+   "thema": "groessen.proportional",
+   "lernkarte": "aenderung",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen berechnen und deuten Änderungsraten: Änderung geteilt durch Zeitspanne. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "aenderung",
+    "t": "aenderung",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Ein Wassertank hat um 8 Uhr 50 Liter und um 11 Uhr 80 Liter. Ein Kind berechnet die Änderungsrate. In welcher Zeile steckt der erste Fehler, und wie groß ist die Änderungsrate richtig?",
+     "schablone": "Fehler in Zeile □, Rate □ Liter pro Stunde",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Die Änderung ist 80 − 50 = 30 Liter."
+       ],
+       [
+        "2",
+        "Die Zeitspanne ist 11 − 8 = 3 Stunden."
+       ],
+       [
+        "3",
+        "Die Änderungsrate ist 30 − 3 = 27 Liter pro Stunde."
+       ],
+       [
+        "4",
+        "Es kommen 27 Liter pro Stunde dazu."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: Die Änderungsrate ist die Änderung geteilt durch die Zeitspanne: 30 : 3 = 10 Liter pro Stunde. Minus rechnet man hier nicht.",
+    "o": {
+     "werte": [
+      3,
+      10
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "3",
+    "30 : 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber 11 − 8 = 3 stimmt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 27,
+     "rechnung": "30 − 3",
+     "beschreibung": "minus statt geteilt gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 30,
+     "rechnung": "30",
+     "beschreibung": "nur die Änderung genannt, nicht durch die Zeitspanne geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: Änderung minus Zeitspanne statt geteilt"
+  },
+  {
+   "kennung": "VT5-093",
+   "thema": "groessen.proportional",
+   "lernkarte": "aenderung",
+   "pool": "korrektur",
+   "typ": "rueckwaerts",
+   "form": "umkehren",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen berechnen und deuten Änderungsraten: Änderung geteilt durch Zeitspanne. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "aenderung",
+    "t": "aenderung",
+    "p": "korrektur",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Das Wasser in einem Becken sinkt gleichmäßig um 6 cm pro Stunde. Um 14 Uhr steht es 60 cm hoch. Wie hoch stand es um 9 Uhr, 5 Stunden früher?"
+    },
+    "w": "Denkhilfe: Das Wasser sinkt. Rückwärts in der Zeit ist es also höher gewesen: Man zählt dazu, nicht ab. Von 9 bis 14 Uhr vergehen 5 Stunden. In dieser Zeit sinkt das Wasser um 6 cm · 5 = 30 cm. Um 9 Uhr stand es also 30 cm höher als um 14 Uhr: 60 cm + 30 cm = 90 cm.",
+    "o": {
+     "wert": 90
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": "60 + 6 · 5",
+   "fehlbilder": [
+    {
+     "antwort": 30,
+     "rechnung": "60 − 6 · 5",
+     "beschreibung": "beim Zurückrechnen wieder abgezogen statt dazugezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 66,
+     "rechnung": "60 + 6",
+     "beschreibung": "nur eine Stunde zurückgerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 5,
+     "rechnung": "14 − 9",
+     "beschreibung": "nur die Zeitspanne genannt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "umkehr|vom Endstand mit negativer Rate zum Anfangsstand zurückrechnen"
+  },
+  {
+   "kennung": "VT5-094",
+   "thema": "groessen.proportional",
+   "lernkarte": "aenderung",
+   "pool": "sicherung",
+   "typ": "begruenden",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen berechnen und deuten Änderungsraten: Änderung geteilt durch Zeitspanne. Diese Aufgabe: Begründung wählen.",
+   "aufgabe": {
+    "l": "aenderung",
+    "t": "aenderung",
+    "p": "sicherung",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "Lara sagt: „Von 10 Uhr bis 12 Uhr sank die Temperatur von 18 °C auf 14 °C. Die Änderungsrate ist 4 : 2 = 2 °C pro Stunde, es wird also jede Stunde wärmer.“ Was stimmt?"
+    },
+    "w": "Die Temperatur sinkt um 4 °C in 2 Stunden. Die Änderung ist negativ, also ist auch die Änderungsrate negativ: −4 : 2 = −2 °C pro Stunde. Es wird jede Stunde 2 °C kälter, nicht wärmer.",
+    "a": [
+     "Richtig, denn 4 : 2 = 2 ist die Änderung geteilt durch die Zeitspanne.",
+     "Falsch, denn man muss die Endwerte teilen: 14 : 18 gibt die Änderungsrate.",
+     "Falsch, denn die Zeitspanne ist 12 Stunden und die Rate ist deshalb 4 : 12.",
+     "Falsch, denn es wird kälter: Die Änderungsrate ist −2 °C pro Stunde."
+    ],
+    "o": {
+     "index": 3
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Richtig, denn 4 : 2 = 2 ist die Änderung geteilt durch die Zeitspanne.",
+     "beschreibung": "nur die Rechnung gesehen und nicht beachtet, dass die Temperatur sinkt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Falsch, denn man muss die Endwerte teilen: 14 : 18 gibt die Änderungsrate.",
+     "beschreibung": "die Endwerte geteilt statt der Änderung durch die Zeitspanne",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Falsch, denn die Zeitspanne ist 12 Stunden und die Rate ist deshalb 4 : 12.",
+     "beschreibung": "die Uhrzeit 12 als Zeitspanne genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gegenmeinung|Vorzeichen der Änderungsrate bei Abnahme"
+  },
+  {
+   "kennung": "VT5-095",
+   "thema": "groessen.proportional",
+   "lernkarte": "aenderung",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen berechnen und deuten Änderungsraten: Änderung geteilt durch Zeitspanne. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "aenderung",
+    "t": "aenderung",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Der Graph zeigt die Temperatur an einem Tag: nach rechts die Uhrzeit, nach oben die Temperatur in °C. Der Graph ist eine gerade Linie. Wie groß ist die Änderungsrate? Und wie warm ist es um 11 Uhr?",
+     "schablone": "Rate: □ °C pro Stunde, um 11 Uhr: □ °C",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "koordinaten",
+      "x": [
+       6,
+       16
+      ],
+      "y": [
+       0,
+       28
+      ],
+      "schritt_x": 2,
+      "schritt_y": 4,
+      "name_x": "Uhrzeit",
+      "name_y": "°C",
+      "punkte": [
+       {
+        "x": 8,
+        "y": 6
+       },
+       {
+        "x": 14,
+        "y": 24
+       }
+      ],
+      "graphen": [
+       {
+        "art": "linear",
+        "m": 3,
+        "t": -18,
+        "bereich": [
+         8,
+         14
+        ]
+       }
+      ]
+     }
+    },
+    "w": "Von 8 bis 14 Uhr steigt die Temperatur von 6 °C auf 24 °C. Das sind 18 °C in 6 Stunden. Rate: 18 : 6 = 3 °C pro Stunde. Von 8 bis 11 Uhr sind es 3 Stunden: 6 °C + 3 · 3 °C = 15 °C.",
+    "o": {
+     "werte": [
+      3,
+      15
+     ]
+    }
+   },
+   "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "(24 − 6) : (14 − 8)",
+    "6 + 3 · 3"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 18,
+     "rechnung": "24 − 6",
+     "beschreibung": "nur die Änderung genommen, nicht durch die Zeitspanne geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 4,
+     "rechnung": "24 : 6",
+     "beschreibung": "die beiden Temperaturen geteilt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 9,
+     "rechnung": "6 + 3",
+     "beschreibung": "nur eine Stunde gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 21,
+     "rechnung": "24 − 3",
+     "beschreibung": "vom Endwert nur eine Stunde abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "darstellung|zwei Punkte im Graphen ablesen und die Rate nutzen"
+  },
+  {
+   "kennung": "VT5-096",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "test",
+   "typ": "begruenden",
+   "form": "verfahren_waehlen",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen stellen Verhältnisgleichungen auf und lösen sie: erst den Faktor, dann mal oder geteilt je nach Platz von x. Diese Aufgabe: Verfahren wählen.",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "test",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "4 Becher Saft brauchen 12 Orangen. Anna fragt nach den Orangen für 7 Becher: 12 : 4 = x : 7. Ben fragt nach den Bechern für 21 Orangen: 12 : 4 = 21 : x. Was stimmt?"
+    },
+    "w": "Der Faktor ist 12 : 4 = 3. Bei Anna steht x vorn: x : 7 = 3, also x = 3 · 7 = 21 Orangen. Bei Ben steht x hinten: 21 : x = 3, also x = 21 : 3 = 7 Becher. Probe: 21 : 7 = 3.",
+    "a": [
+     "Beide haben x = 21, denn x wird immer mit dem Faktor 3 malgenommen: 7 · 3 = 21.",
+     "Beide haben x = 7, denn x wird immer durch den Faktor 3 geteilt: 21 : 3 = 7.",
+     "Bei Anna ist x = 21 Orangen, bei Ben ist x = 7 Becher, denn bei Anna wird mit 3 malgenommen, bei Ben durch 3 geteilt.",
+     "Bei Anna ist x = 7 Orangen, bei Ben ist x = 21 Becher, denn wo x vorn steht, wird geteilt, und wo x hinten steht, wird malgenommen."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "ersetzt_test": true,
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "Beide haben x = 21, denn x wird immer mit dem Faktor 3 malgenommen: 7 · 3 = 21.",
+     "beschreibung": "immer mit dem Faktor malgenommen, auch wenn x hinten steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 1,
+     "antwort": "Beide haben x = 7, denn x wird immer durch den Faktor 3 geteilt: 21 : 3 = 7.",
+     "beschreibung": "immer durch den Faktor geteilt, auch wenn x vorn steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Bei Anna ist x = 7 Orangen, bei Ben ist x = 21 Becher, denn wo x vorn steht, wird geteilt, und wo x hinten steht, wird malgenommen.",
+     "beschreibung": "mal und geteilt vertauscht: x vorn heißt malnehmen, x hinten heißt teilen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "gleichung_lesen|dieselbe Gleichung, x an zwei verschiedenen Plätzen, im Zusammenhang mit einer Geschichte"
+  },
+  {
+   "kennung": "VT5-097",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "korrektur",
+   "typ": "fehler",
+   "form": "fehler_detektiv",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen stellen Verhältnisgleichungen auf und lösen sie: erst den Faktor, dann mal oder geteilt je nach Platz von x. Diese Aufgabe: Fehler-Detektiv (Zeile finden und richtigstellen).",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "korrektur",
+    "s": 2,
+    "y": "luecken",
+    "f": {
+     "text": "Für 2 Brote braucht man 8 Eier. Wie viele Brote kann man mit 20 Eiern backen? Die Gleichung ist 8 : 2 = 20 : x. Dabei steht x für die gesuchte Zahl. In welcher Zeile steckt der erste Fehler, und wie viele Brote sind es richtig?",
+     "schablone": "Fehler in Zeile □, man kann □ Brote backen",
+     "hinweis": "Je Feld eine ganze Zahl.",
+     "grafik": {
+      "typ": "tabelle",
+      "kopf": [
+       "Zeile",
+       "Das Kind schreibt"
+      ],
+      "zeilen": [
+       [
+        "1",
+        "Der Faktor ist 8 : 2 = 4."
+       ],
+       [
+        "2",
+        "Also gilt 20 : x = 4."
+       ],
+       [
+        "3",
+        "x steht hinten, also rechnet man mal: x = 20 · 4 = 80."
+       ],
+       [
+        "4",
+        "Man kann 80 Brote backen."
+       ]
+      ]
+     }
+    },
+    "w": "Zeile 3 ist falsch: 20 : x = 4 heißt, dass 20 geteilt durch x den Faktor 4 gibt. x steht hinten, also teilt man: x = 20 : 4 = 5. Probe: 20 : 5 = 4.",
+    "o": {
+     "werte": [
+      3,
+      5
+     ]
+    }
+   },
+   "loesung_rechnung": [
+    "3",
+    "20 : 4"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2,
+     "rechnung": "2",
+     "beschreibung": "Zeile 2 gewählt, aber 20 : x = 4 stimmt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 80,
+     "rechnung": "20 · 4",
+     "beschreibung": "mit dem Faktor malgenommen, obwohl x hinten steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 24,
+     "rechnung": "20 + 4",
+     "beschreibung": "den Faktor dazugezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "fehler|Fehler-Detektiv: x steht hinten, aber es wird malgenommen"
+  },
+  {
+   "kennung": "VT5-098",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "korrektur",
+   "typ": "begruenden",
+   "form": "verfahren_waehlen",
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen stellen Verhältnisgleichungen auf und lösen sie: erst den Faktor, dann mal oder geteilt je nach Platz von x. Diese Aufgabe: Verfahren wählen.",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "korrektur",
+    "s": 2,
+    "y": "auswahl",
+    "f": {
+     "text": "5 Hefte kosten 15 €. Wie viel kosten 8 Hefte? Anna schreibt 15 : 5 = x : 8. Ben schreibt 15 : 5 = 8 : x. Dabei steht x für den gesuchten Preis. Wer hat recht?"
+    },
+    "w": "Links steht 15 € : 5 Hefte, also Preis : Anzahl. Rechts muss dann auch Preis : Anzahl stehen: x : 8. Anna hat recht. Ben hat rechts Anzahl : Preis geschrieben, das passt nicht. Anna rechnet: 15 : 5 = 3, x = 3 · 8 = 24 €.",
+    "a": [
+     "Nur Anna, denn auf beiden Seiten steht Preis : Anzahl.",
+     "Nur Ben, denn die 8 muss neben der 5 stehen.",
+     "Beide, denn man darf die Zahlen in der Gleichung beliebig tauschen.",
+     "Keiner, denn bei einer Verhältnisgleichung muss x immer ganz links stehen."
+    ],
+    "o": {
+     "index": 0
+    }
+   },
+   "fehlbilder": [
+    {
+     "index": 1,
+     "antwort": "Nur Ben, denn die 8 muss neben der 5 stehen.",
+     "beschreibung": "gemeint, dass gleiche Mengen nebeneinander stehen müssen; x ist aber der Preis und gehört zu den 8 Heften",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 2,
+     "antwort": "Beide, denn man darf die Zahlen in der Gleichung beliebig tauschen.",
+     "beschreibung": "geglaubt, die Zahlen dürften beliebig getauscht werden; dann steht links Preis : Anzahl und rechts Anzahl : Preis",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "index": 3,
+     "antwort": "Keiner, denn bei einer Verhältnisgleichung muss x immer ganz links stehen.",
+     "beschreibung": "geglaubt, x müsse immer links stehen; man darf die Seiten aber tauschen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "aufstellen|welche Verhältnisgleichung gehört zur Aufgabe"
+  },
+  {
+   "kennung": "VT5-099",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "typ": "transfer",
+   "form": null,
+   "stufe": 2,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen stellen Verhältnisgleichungen auf und lösen sie: erst den Faktor, dann mal oder geteilt je nach Platz von x. Diese Aufgabe: Transfer.",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "sicherung",
+    "s": 2,
+    "y": "zahl",
+    "f": {
+     "text": "Lena kauft 7 Stifte für 28 €. Die Gleichung für 12 Stifte ist 28 : 7 = x : 12. Dabei steht x für den Preis der 12 Stifte in Euro. Wie viel Euro kosten 12 Stifte?"
+    },
+    "w": "Der Faktor ist 28 : 7 = 4 € je Stift. x steht vorn, also rechnet man mal: x = 4 · 12 = 48 €. Probe: 48 : 12 = 4.",
+    "o": {
+     "wert": 48
+    }
+   },
+   "loesung_rechnung": "28 : 7 · 12",
+   "fehlbilder": [
+    {
+     "antwort": 40,
+     "rechnung": "28 + 12",
+     "beschreibung": "12 dazugezählt statt mit dem Faktor malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 84,
+     "rechnung": "7 · 12",
+     "beschreibung": "die Zahl der Stifte mit 12 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 4,
+     "rechnung": "28 : 7",
+     "beschreibung": "nur den Faktor genannt, nicht mit 12 malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "anwenden|Verhältnisgleichung mit x vorn lösen"
+  },
+  {
+   "kennung": "VT5-100",
+   "thema": "groessen.proportional",
+   "lernkarte": "verhaeltnis",
+   "pool": "sicherung",
+   "typ": "rueckwaerts",
+   "form": "umkehren",
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 4 Größen und ihre Einheiten (Schlussrechnung und Dreisatz in Sachaufgaben)",
+   "abgrenzung": "Die Übungen stellen Verhältnisgleichungen auf und lösen sie: erst den Faktor, dann mal oder geteilt je nach Platz von x. Diese Aufgabe: Umkehren (vom Ergebnis zur Ausgangsgröße).",
+   "aufgabe": {
+    "l": "verhaeltnis",
+    "t": "verhaeltnis",
+    "p": "sicherung",
+    "s": 3,
+    "y": "luecken",
+    "f": {
+     "text": "Für 6 Becher Kakao braucht man 450 g Zucker. Die Gleichung ist 450 : 6 = 1 125 : x. Dabei steht x für die Zahl der Becher, die man mit 1 125 g Zucker machen kann. Wie viel Gramm Zucker braucht man für 1 Becher? Und wie viele Becher kann man mit 1 125 g machen?",
+     "schablone": "Zucker für 1 Becher: □ g, Becher mit 1 125 g: □",
+     "hinweis": "Je Feld eine ganze Zahl."
+    },
+    "w": "Denkhilfe: Der Faktor ist bekannt. Steht x hinten, teilt man durch den Faktor. Der Faktor ist 450 : 6 = 75 g je Becher. Dann gilt 1 125 : x = 75. x steht hinten, also teilt man: x = 1 125 : 75 = 15 Becher. Probe: 15 · 75 = 1 125.",
+    "o": {
+     "werte": [
+      75,
+      15
+     ]
+    }
+   },
+   "loesung_rechnung": [
+    "450 : 6",
+    "1 125 : 75"
+   ],
+   "fehlbilder": [
+    {
+     "luecke": 1,
+     "antwort": 2700,
+     "rechnung": "450 · 6",
+     "beschreibung": "mit der Zahl der Becher malgenommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 1,
+     "antwort": 456,
+     "rechnung": "450 + 6",
+     "beschreibung": "6 Becher zu den 450 g addiert",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 84375,
+     "rechnung": "1 125 · 75",
+     "beschreibung": "mit dem Faktor malgenommen, obwohl x hinten steht",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 1050,
+     "rechnung": "1 125 − 75",
+     "beschreibung": "den Faktor abgezogen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    }
+   ],
+   "idee": "rueckwaerts|x steht hinten: durch den Faktor teilen"
+  }
+ ]
+}

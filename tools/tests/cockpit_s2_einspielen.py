@@ -39,7 +39,8 @@ def rep(b, a, n_, anzahl=1):
 
 # Einstellbare Regeln (schule.regel, gelesen über schule.wd_regel): (Schlüssel, Standard, kleinster, größter, Hinweis)
 REGELN = [
-    ('cockpit_nachpruefung_anzahl', 3, 1, 10, 'COCKPIT-S2: so viele Nachprüfungs-Antworten (je Lerntag höchstens eine) nach „Besprochen“; alle richtig = bestanden'),
+    ('cockpit_nachpruefung_anzahl', 3, 1, 10, 'COCKPIT-S2: höchstens so viele Nachprüfungs-Antworten (je Lerntag eine, je Aufgabe einmal) nach „Besprochen“'),
+    ('cockpit_nachpruefung_richtig', 2, 1, 10, 'COCKPIT-S2: so viele richtige Nachprüfungs-Antworten = bestanden (höchstens cockpit_nachpruefung_anzahl); ist das nicht mehr erreichbar = nicht bestanden (wieder da)'),
     ('cockpit_nachpruefung_lerntage', 10, 3, 60, 'COCKPIT-S2: Frist der Nachprüfung in Lerntagen ab dem Besprechungstag; danach „überfällig“ (bleibt offen)'),
     ('cockpit_nachpruefung_je_lerntag', 3, 1, 10, 'COCKPIT-S2: höchstens so viele Nachprüfungskarten je Lerntag (je Etappe und Lerntag höchstens eine)'),
 ]
@@ -58,37 +59,44 @@ NACHPRUEFUNG = ('schule.cockpit_nachpruefung(bigint, bigint, text, timestamp wit
                 " returns jsonb language plpgsql stable set search_path to ''\n", """
 -- Nachprüfung einer besprochenen Etappe (rechnet aus den Antworten, schreibt nichts). Gezählt werden nach „Besprochen“, in zeitlicher Reihenfolge,
 -- Erstantworten (1. Anlauf bzw. Testantwort, nie der 2. Anlauf) auf ANDERE Aufgaben derselben Etappe – nicht die Fehler-Aufgaben der Besprechung und
--- nicht die „Neue Aufgabe“ (p_ohne; Entscheidung des Nutzers 2.12.) – auf Stufe >= Fehlerstufe, gleich über welchen Weg (Mischkarte, Bordkarte,
--- Check-in, Test); je Lerntag höchstens eine und jede Aufgabe höchstens einmal, bis cockpit_nachpruefung_anzahl erreicht ist. Richtig = ohne Tipp.
--- Gibt es in der Etappe weniger solche Aufgaben als nötig, kann die Nachprüfung nicht vollständig werden: sie bleibt offen (dann überfällig),
--- zu_wenige_aufgaben = true – nie stillschweigend bestanden.
+-- nicht die „Neue Aufgabe“ (p_ohne; Entscheidung 2.12.) – gleich welcher Stufe (Entscheidung 3.12.: auch leichtere als der Fehler zählen; p_stufe =
+-- Fehlerstufe wird nur mitgegeben) und gleich über welchen Weg (Mischkarte, Bordkarte, Check-in, Test); je Lerntag höchstens eine, jede Aufgabe einmal.
+-- Richtig = ohne Tipp. Ergebnis (Entscheidung 3.12.), die Nachprüfung endet, sobald es feststeht:
+--   cockpit_nachpruefung_richtig (2) richtige              -> bestanden
+--   so viele falsche, dass das nicht mehr erreichbar ist     -> nicht_bestanden (bei 3/2: 2 falsche) – nie nach einem einzelnen Fehler
+--   sonst offen (nach cockpit_nachpruefung_lerntage überfällig). Gibt es zu wenige andere Aufgaben, um „bestanden“ noch zu erreichen:
+--   zu_wenige_aufgaben = true, bleibt offen – nie stillschweigend bestanden.
 declare v_soll int := schule.wd_regel('cockpit_nachpruefung_anzahl', 3); v_frist int := schule.wd_regel('cockpit_nachpruefung_lerntage', 10);
-  r record; v_tage date[] := '{}'; v_aufg bigint[] := '{}'; v_ant jsonb := '[]'::jsonb; v_ok int := 0; v_n int := 0; v_falsch boolean := false;
-  v_verf int; v_lt int; v_status text; v_heute date := schule.heute_tag(p_l); v_heute_n int := 0;
+  v_noetig int; v_falsch_max int; r record; v_tage date[] := '{}'; v_aufg bigint[] := '{}'; v_ant jsonb := '[]'::jsonb; v_ok int := 0; v_n int := 0;
+  v_verf int; v_lt int; v_status text := 'offen'; v_ende timestamptz; v_heute date := schule.heute_tag(p_l); v_heute_n int := 0;
 begin
+  v_noetig := least(greatest(schule.wd_regel('cockpit_nachpruefung_richtig', 2), 1), v_soll);
+  v_falsch_max := v_soll - v_noetig + 1;   -- so viele falsche: „bestanden“ nicht mehr erreichbar
   select count(*)::int into v_verf from schule.aufgabe x
    where x.einheit_id = p_e and x.variante_gruppe = p_lz and x.freigegeben and schule.aufgabe_zaehlt(x) and not (x.id = any(coalesce(p_ohne, '{}')))
-     and least(greatest(coalesce(x.stufe, 2), 1), 3) >= p_stufe and x.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(x.typ, '') <> 'knobel';
-  for r in select v.id, v.aufgabe_id, schule.lern_datum(p_l, v.am) tag, v.richtig and coalesce(v.hilfe, 0) = 0 ok, v.testsitzung_id is not null test
+     and x.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(x.typ, '') <> 'knobel';
+  for r in select v.id, v.aufgabe_id, v.am, schule.lern_datum(p_l, v.am) tag, v.richtig and coalesce(v.hilfe, 0) = 0 ok, v.testsitzung_id is not null test
              from schule.versuch v join schule.aufgabe x on x.id = v.aufgabe_id
             where v.lernender_id = p_l and x.einheit_id = p_e and x.variante_gruppe = p_lz and v.am > p_seit and coalesce(v.anlauf, 1) <> 2
-              and not (x.id = any(coalesce(p_ohne, '{}'))) and least(greatest(coalesce(x.stufe, 2), 1), 3) >= p_stufe
+              and not (x.id = any(coalesce(p_ohne, '{}')))
               and x.pool in ('uebung', 'test', 'korrektur', 'sicherung') and coalesce(x.typ, '') <> 'knobel'
             order by v.am, v.id loop
-    exit when v_n >= v_soll;
+    exit when v_status <> 'offen';
     continue when r.tag = any(v_tage) or r.aufgabe_id = any(v_aufg);
     v_tage := v_tage || r.tag; v_aufg := v_aufg || r.aufgabe_id; v_n := v_n + 1;
-    if r.ok then v_ok := v_ok + 1; else v_falsch := true; end if;
+    if r.ok then v_ok := v_ok + 1; end if;
     if r.tag = v_heute then v_heute_n := v_heute_n + 1; end if;
     v_ant := v_ant || jsonb_build_object('versuch_id', r.id, 'aufgabe_id', r.aufgabe_id, 'tag', r.tag, 'richtig', r.ok, 'test', r.test);
+    if v_ok >= v_noetig then v_status := 'bestanden'; v_ende := r.am;
+    elsif v_n - v_ok >= v_falsch_max then v_status := 'nicht_bestanden'; v_ende := r.am; end if;
   end loop;
   select count(*)::int into v_lt from schule.lerntag d where d.lernender_id = p_l and d.fach = 'Mathematik'
      and d.datum >= schule.lern_datum(p_l, p_seit) and d.datum <= v_heute;
-  v_status := case when v_falsch then 'nicht_bestanden' when v_n >= v_soll then 'bestanden' else 'offen' end;
-  return jsonb_build_object('soll', v_soll, 'gezaehlt', v_n, 'richtig', v_ok, 'status', v_status, 'frist_lerntage', v_frist, 'lerntage_seit', v_lt,
+  return jsonb_build_object('soll', v_soll, 'richtig_noetig', v_noetig, 'falsch_grenze', v_falsch_max, 'gezaehlt', v_n, 'richtig', v_ok, 'falsch', v_n - v_ok,
+           'status', v_status, 'entschieden_am', v_ende, 'fehlerstufe', p_stufe, 'frist_lerntage', v_frist, 'lerntage_seit', v_lt,
            'ueberfaellig', v_status = 'offen' and v_lt > v_frist, 'heute', v_heute_n, 'antworten', v_ant,
-           'aufgaben_verfuegbar', v_verf, 'zu_wenige_aufgaben', v_status = 'offen' and v_verf < v_soll);
-end """, 'COCKPIT-S2: Stand der Nachprüfung einer besprochenen Etappe (andere Aufgaben als Fehler-Aufgaben und Neue Aufgabe, je Lerntag eine, je Aufgabe einmal) – nur lesen')
+           'aufgaben_verfuegbar', v_verf, 'zu_wenige_aufgaben', v_status = 'offen' and greatest(v_verf - v_n, 0) < v_noetig - v_ok);
+end """, 'COCKPIT-S2: Stand der Nachprüfung einer besprochenen Etappe (andere Aufgaben als Fehler-Aufgaben und Neue Aufgabe, jede Stufe, je Lerntag eine, je Aufgabe einmal; 2 von 3 richtig = bestanden) – nur lesen')
 
 STAND = ('schule.cockpit_besprochen_stand(bigint)',
          "create or replace function schule.cockpit_besprochen_stand(p_l bigint)\n"
@@ -113,11 +121,12 @@ STAND = ('schule.cockpit_besprochen_stand(bigint)',
 NP_KARTEN = ('schule.cockpit_np_karten(bigint, bigint)',
              "create or replace function schule.cockpit_np_karten(p_l bigint, p_einheit bigint)\n"
              " returns jsonb language sql stable set search_path to ''\n", """
-  -- Nachprüfungskarten für mischkarten (Vorrang vor allen übrigen Mischkarten): je offener Nachprüfung (nicht bestanden/nicht durchgefallen, kein neuer
-  -- Fehler, auch überfällig) höchstens EINE Karte, nur gelandete Etappen, nicht wenn die Etappe heute schon dran war oder eine offene Mischkarte hat;
-  -- insgesamt höchstens cockpit_nachpruefung_je_lerntag je Lerntag (heute gezählte Nachprüfungsantworten und offene Nachprüfungskarten eingerechnet).
-  -- Aufgabe: Übung, freigegeben, zählend, Stufe 2/3 und >= Fehlerstufe, nicht die Neue Aufgabe; ungesehene zuerst. Format wie mischkarten_waehlen.
-  with o as (select s.* from schule.cockpit_besprochen_stand(p_l) s where s.np->>'status' = 'offen' and not s.neuer_fehler),
+  -- Nachprüfungskarten für mischkarten (Vorrang vor allen übrigen Mischkarten): je offener Nachprüfung (Ergebnis steht noch nicht fest, auch überfällig;
+  -- ein einzelner neuer Fehler beendet sie nicht) höchstens EINE Karte, nur gelandete Etappen, nicht wenn die Etappe heute schon dran war oder eine offene
+  -- Mischkarte hat; insgesamt höchstens cockpit_nachpruefung_je_lerntag je Lerntag (heute gezählte Nachprüfungsantworten und offene Nachprüfungskarten eingerechnet).
+  -- Aufgabe: Übung, freigegeben, zählend, als Mischkarte zulässig (Stufe 2/3), nicht Fehler-Aufgabe/Neue Aufgabe/schon gezählt; Reihenfolge der Auswahl:
+  -- Stufe >= Fehlerstufe zuerst (keine Zählregel), dann ungesehene, dann niedrigere Stufe. Format wie mischkarten_waehlen.
+  with o as (select s.* from schule.cockpit_besprochen_stand(p_l) s where s.np->>'status' = 'offen'),
   heute as (select coalesce(sum((o.np->>'heute')::int), 0)
                    + (select count(*) from schule.misch_ausgabe m join schule.aufgabe a on a.id = m.aufgabe_id
                        where m.lernender_id = p_l and m.eingeloest_am is null and m.verfallen_am is null
@@ -133,9 +142,9 @@ NP_KARTEN = ('schule.cockpit_np_karten(bigint, bigint)',
       join schule.einheit e on e.id = o.einheit_id join schule.block b on b.id = e.block_id
       cross join lateral (select a.* from schule.aufgabe a
                            where a.einheit_id = o.einheit_id and a.variante_gruppe = o.lernziel and a.pool = 'uebung' and a.freigegeben and schule.aufgabe_zaehlt(a)
-                             and a.stufe in (2, 3) and a.stufe >= o.stufe and a.id is distinct from o.neue_aufgabe_id and not (a.id = any(o.fehler_aufgaben))
+                             and a.stufe in (2, 3) and a.id is distinct from o.neue_aufgabe_id and not (a.id = any(o.fehler_aufgaben))
                              and not exists (select 1 from jsonb_array_elements(o.np->'antworten') g where (g->>'aufgabe_id')::bigint = a.id)   -- schon gezählt
-                           order by exists (select 1 from schule.versuch v where v.lernender_id = p_l and v.aufgabe_id = a.id), a.stufe, a.id limit 1) a
+                           order by a.stufe < o.stufe, exists (select 1 from schule.versuch v where v.lernender_id = p_l and v.aufgabe_id = a.id), a.stufe, a.id limit 1) a
      where e.status in ('geprueft', 'freigegeben')
        and not schule.etappe_heute_beantwortet(p_l, o.einheit_id, o.lernziel)
        and not exists (select 1 from schule.misch_ausgabe m join schule.aufgabe a2 on a2.id = m.aufgabe_id
@@ -357,7 +366,9 @@ def lesen_neu():
             "  bs as (select * from schule.cockpit_besprochen_stand(p_l)),\n"
             "  ib as (select x.besprechung_id, x.einheit_id, x.lernziel from schule.cockpit_besprechung_etappe x join schule.cockpit_besprechung y on y.id = x.besprechung_id\n"
             "          where y.lernender_id = p_l and y.abgelegt_am is null and x.entfernt_am is null and x.besprochen_am is null),\n"
-            "  be as (select b.* from b left join bs on bs.einheit_id = b.einheit_id and bs.lernziel = b.lernziel where bs.besprochen_am is null or b.am > bs.besprochen_am),\n")
+            "  -- nach bestandener Nachprüfung gilt für spätere Fehler (nach der entscheidenden Antwort) wieder die normale Eingangsregel\n"
+            "  be as (select b.* from b left join bs on bs.einheit_id = b.einheit_id and bs.lernziel = b.lernziel\n"
+            "          where bs.besprochen_am is null or b.am > case when bs.np->>'status' = 'bestanden' then (bs.np->>'entschieden_am')::timestamptz else bs.besprochen_am end),\n")
     b = rep(b, "  ep as (select b.einheit_id, b.lernziel lz from b union select bo.einheit_id, bo.lernziel from bo),",
             "  ep as (select b.einheit_id, b.lernziel lz from be b union select bo.einheit_id, bo.lernziel from bo\n"
             "         union select bs.einheit_id, bs.lernziel from bs where bs.np->>'status' <> 'bestanden' union select ib.einheit_id, ib.lernziel from ib),")
@@ -368,19 +379,19 @@ def lesen_neu():
             "                (select ib.besprechung_id from ib where ib.einheit_id = ep.einheit_id and ib.lernziel = ep.lz) ib_id\n")
     b = rep(b, """  ec as (select eb.*,
                 case when eb.beob is not null then case when eb.neu_nach_beob then 'oben' else 'unten' end""",
-            """  -- COCKPIT-S2: Besprochen (neuer als ein Beobachten-Vermerk) geht vor: neuer Fehler -> wieder da (oben); sonst unten mit Nachprüfung;
-  -- bestanden ohne neuen Fehler -> nicht mehr gezeigt (Verlauf bleibt gespeichert). Etappe in der offenen Besprechung: Zustand in_besprechung.
+            """  -- COCKPIT-S2: Besprochen (neuer als ein Beobachten-Vermerk) geht vor, solange die Nachprüfung nicht bestanden ist: nicht bestanden (2 von 3 falsch)
+  -- -> wieder da (oben); laufend -> unten mit Nachprüfung, auch bei einem einzelnen neuen Fehler; bestanden -> normale Eingangsregel für spätere Fehler,
+  -- ohne solche nicht mehr gezeigt (Verlauf bleibt gespeichert). Etappe in der offenen Besprechung: Zustand in_besprechung.
   ed as (select eb.*, eb.bsp is not null and (eb.beob is null or (eb.beob->>'am')::timestamptz < (eb.bsp->>'besprochen_am')::timestamptz)
-                      and not (eb.bsp->'np'->>'status' = 'bestanden' and eb.falsch = 0) mit_bsp
+                      and eb.bsp->'np'->>'status' <> 'bestanden' mit_bsp
            from eb),
   ec0 as (select eb.*,
-                case when eb.mit_bsp then case when eb.falsch > 0 then 'oben' else 'unten' end
+                case when eb.mit_bsp then case when eb.bsp->'np'->>'status' = 'nicht_bestanden' then 'oben' else 'unten' end
                      when eb.beob is not null then case when eb.neu_nach_beob then 'oben' else 'unten' end""")
     b = rep(b, """                     when eb.falsch > 0 or eb.selbst > 0 then 'unten' end bereich,
                 case when eb.beob is not null and not eb.neu_nach_beob then 'beobachtet'""",
             """                     when eb.falsch > 0 or eb.selbst > 0 then 'unten' end bereich,
-                case when eb.mit_bsp then case when eb.falsch > 0 then 'wieder_da'
-                                               when eb.bsp->'np'->>'status' = 'nicht_bestanden' then 'nachpruefung_nicht_bestanden'
+                case when eb.mit_bsp then case when eb.bsp->'np'->>'status' = 'nicht_bestanden' then 'wieder_da'
                                                when (eb.bsp->'np'->>'ueberfaellig')::boolean then 'nachpruefung_ueberfaellig'
                                                when (eb.bsp->'np'->>'gezaehlt')::int > 0 then 'nachpruefung' else 'besprochen' end
                      when eb.beob is not null and not eb.neu_nach_beob then 'beobachtet'""")
@@ -426,7 +437,7 @@ def mk_neu():
     b = rep(b, "  v_takt := schule.misch_takt(p_lernender);",
             "  v_takt := schule.misch_takt(p_lernender);\n"
             "  if exists (select 1 from schule.cockpit_besprechung_etappe x where x.lernender_id = p_lernender and x.besprochen_am is not null and x.entfernt_am is null) then\n"
-            "    v_np_et := array(select s.einheit_id || '/' || s.lernziel from schule.cockpit_besprochen_stand(p_lernender) s where s.np->>'status' = 'offen' and not s.neuer_fehler);\n"
+            "    v_np_et := array(select s.einheit_id || '/' || s.lernziel from schule.cockpit_besprochen_stand(p_lernender) s where s.np->>'status' = 'offen');\n"
             "  end if;")
     b = rep(b, "  return (select coalesce(jsonb_agg(z.j || jsonb_build_object('rang', z.pos, 'faellig', z.vorrang = 0, 'misch_jede', v_takt->'jede', 'misch_ab', v_takt->'ab',\n"
                "                                                              'stau', v_takt->'stau') order by z.pos), '[]'::jsonb) from (",

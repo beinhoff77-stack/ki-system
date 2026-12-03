@@ -89,3 +89,24 @@ Release-Test: `RELEASE_CACHE_VORHER=v193 node --test tests/lernen-tempo.test.cjs
 | lernen/schule.js | 4ef8f0890073dc29a6bd1e64364cbe3a |
 | app.js | b3b886f859efc47d5f2ab0ba38b898c0 |
 | daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |
+
+## Release 0.99.5 (Cache v199, nicht live) – Rücknahme = 0.99.4 (Cache v198, einschließlich Nachbesserung 0.99.4b)
+- **COCKPIT-S2, Besprechung im Lehrerbereich** (Vorlage Entwurf 5j `besprechung.html`/`index.html`, Zweig helfer-design-ww5; Schnittstelle `inhalte/plan/cockpit-schnittstelle.md` Fassung 7; Edge 0.10.3). Schritt 2 erscheint nur, wenn `GET /hilfe` `schule_cockpit_besprechung_etappe` nennt; sonst alles wie 0.99.4 (Edge 0.10.2, auch mit der alten Vorab-Aktion `schule_cockpit_besprechung`).
+  - Cockpit: Etappen ankreuzen oder „Besprechen“ → „Besprechung starten · n gewählt“ bzw. bei offener Besprechung „Zur Besprechung hinzufügen · n gewählt“: je Etappe `schule_cockpit_besprechung_etappe` (eigene `anfrage_id`, bei „Noch einmal versuchen“ dieselbe; Doppelklick = einmal), dann die Besprechungsseite. „Besprechung fortsetzen (k von n)“ in der Leiste; Etappen in der offenen Besprechung „in Besprechung“ ohne Kästchen (Knopf „Zur Besprechung“). Zustände vom Server: „✓ besprochen am … · Nachprüfung r von 2 richtig · f falsch“ (Fassung 7: `richtig_noetig`, `falsch`; ohne `falsch` gezählt − richtig), „· überfällig“, „· zu wenige Aufgaben“, oben „↺ wieder da – Nachprüfung nicht bestanden (2 falsch)“; `nachpruefung_nicht_bestanden` (Fassung 6) und unbekannte Zustände neutral. „Frühere Besprechungen · n“ aufklappbar mit „Ansehen“.
+  - Besprechungsseite `#/kind/<id>-wackelt-besprechung[-<id>]`: je Etappe Fehler-Aufgaben ohne Antwort des Kindes, „Lösung und Lösungsweg zeigen“, „Neue Aufgabe zum Ausprobieren“ (mit „schon einmal gesehen am …“), Erklärung der Etappe und Regel im Regel-Universum in der Seite (ab 1000 px Spalte rechts, darunter Blatt von unten; Escape schließt), „Besprochen“ (`schule_cockpit_besprochen`), „Wieder öffnen“ nur bis zum Verlassen der Seite und nur, solange der Server es erlaubt; „Alle besprochen.“; frühere Besprechungen nur zum Lesen. Lesefehler nach dem Speichern getrennt angezeigt („Gespeichert … – Erneut laden“, wie Urteil 1365).
+  - Nur Eltern/Lehrer: eine Kinderansicht gibt es nicht (die Aktionen sind für das Kind gesperrt).
+- **Aufgabenmaterial auf der Besprechungsseite:** `frage.grafik` mit `lernFrageGrafik` (wie Fehlerzeile und Übungsansicht), z. B. die Tabelle „Zeile | Das Kind schreibt“ der Aufgaben „In welcher Zeile steckt der Fehler?“. Der in 0.99.5 zuerst vorgesehene `white-space: pre-line` an `.lern-frage` entfällt (Auftrag).
+- **Kind-Überblick:** Ist der Lernstand nicht abrufbar, zeigt „Diese Woche“ „Stand gerade nicht abrufbar“ mit „Erneut versuchen“ (ohne Neuladen) statt „kein Lerntag“ und Nullen (offener Punkt aus 0.99.4b).
+- Testnachbau: Fehler des nachgebauten Servers kommen als 400 mit „fehler“ an.
+- Versionen 0.99.5 überall, Cache v199.
+
+| Datei | md5 |
+|---|---|
+| lernen.js | fc2c855ad724ca6bbc6f0efd77b18227 |
+| style.css | 86ff155d75ab783c4e087475db5fe209 |
+| sw.js | 75c7adfdabe5bed542158dcc6fa5846f |
+| index.html | f5139c17b1219ca25d2e5a4774d15efc |
+| lernen/index.html | 4731627d1ddf5fb2a72f4199b0ef7b91 |
+| lernen/schule.js | 300a2a6abdf8d1a848b7a0887c3d688b |
+| app.js | 5d2ed7de8cd026de99cfdef8555ee4d8 |
+| daten/regelbezug.json | 790583e553a6b2b200f26dec26f6e7f5 |

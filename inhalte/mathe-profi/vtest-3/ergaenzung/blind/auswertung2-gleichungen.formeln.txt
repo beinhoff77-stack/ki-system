@@ -1,0 +1,7 @@
+VT3-127: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart C: Wer Bens Zeile wie in der Karte Typischer Fehler als K : p - G liest, rechnet 6 statt 8 und findet keinen Fehler bei Lea. | ZWEIMAL GELESEN (kürzen)
+VT3-129: ok  Soll [12.0, 9.0] Ist [12.0, 9.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-131: ok  Soll 10.0 Ist 10.0 | unbekannte Wörter [] | zweite Lesart 55, wenn mit Gutschein nicht der Unterschied, sondern die Gesamtzahl der Bilder gemeint ist. | einmal gelesen
+VT3-132: ok  Soll 24.0 Ist 24.0 | unbekannte Wörter ['Durchschnittsgeschwindigkeit (nur in der Klammer erklaert, nicht in den Karten)'] | zweite Lesart 25, wenn der einfache Mittelwert aus 30 und 20 gemeint ist. | ZWEIMAL GELESEN (kürzen)
+VT3-133: ok  Soll [3.0, 30.0] Ist [3.0, 30.0] | unbekannte Wörter [] | zweite Lesart Zeile 3 gilt als richtig, wenn man 3 000 m wie 3 000 km liest; dann wäre der erste Fehler erst Zeile 4 (500 Stunden). | ZWEIMAL GELESEN (kürzen)
+VT3-135: ok  Soll D Ist D | unbekannte Wörter ['Hochzahl 2 bei km (Potenz wird in diesem Paket nicht erklaert)'] | zweite Lesart B, wenn man km * km/h als km/h liest; dann wäre die Begründung falsch, aber die Antwort wäre B. | ZWEIMAL GELESEN (kürzen)
+6 Aufgaben, 5 mit Befund

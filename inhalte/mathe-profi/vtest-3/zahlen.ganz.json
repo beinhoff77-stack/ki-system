@@ -150,33 +150,33 @@
     },
     "w": "Das Minus steht hier für Schulden. Eva schuldet 35 €. Jan hat 35 € Guthaben, denn bei ihm steht kein Minus.",
     "a": [
-     "Eva hat 35 € Schulden und Jan 35 € Geld, denn das Minus steht für Schulden.",
      "Beide haben gleich viel, denn 35 € sind 35 €, mit oder ohne Minus.",
      "Eva hat 35 € Geld und Jan 35 € Schulden, denn das Minus steht für Geld auf dem Konto.",
-     "Beide haben Schulden, denn die Zahl 35 steht bei beiden auf dem Auszug."
+     "Beide haben Schulden, denn die Zahl 35 steht bei beiden auf dem Auszug.",
+     "Eva hat 35 € Schulden und Jan 35 € Geld, denn das Minus steht für Schulden."
     ],
     "o": {
-     "index": 0
+     "index": 3
     }
    },
    "regel": "id.zahlen.zahlengerade",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Beide haben gleich viel, denn 35 € sind 35 €, mit oder ohne Minus.",
      "beschreibung": "das Minus übersehen: Schulden und Guthaben sind nicht dasselbe",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Eva hat 35 € Geld und Jan 35 € Schulden, denn das Minus steht für Geld auf dem Konto.",
      "beschreibung": "das Minus als Guthaben gelesen, obwohl die Aufgabe es für Schulden festlegt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Beide haben Schulden, denn die Zahl 35 steht bei beiden auf dem Auszug.",
      "beschreibung": "nur auf die Zahl 35 geachtet und das Vorzeichen nicht beachtet",
      "fehlbild": null,
@@ -203,44 +203,44 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Lena sagt: „Ein Minus vor einer Zahl bedeutet, dass etwas weggenommen wurde.“ Welches Beispiel passt nicht zu Lenas Satz?"
+     "text": "Zwei Konten haben die Kontostände −8 € und −3 €. Welches Konto hat mehr Schulden?"
     },
-    "w": "Beim Taucher wird nichts weggenommen: Das Minus sagt nur, dass er unter der 0 (der Wasseroberfläche) ist. Bei ausgegebenem Geld, einem leichteren Rucksack und abgezogenen Punkten wird dagegen etwas weggenommen.",
+    "w": "Ein Minus bedeutet hier Schulden. −8 € sind 8 € Schulden, −3 € sind 3 € Schulden. 8 € Schulden sind mehr als 3 € Schulden.",
     "a": [
-     "−2 €, denn ich habe 2 € für ein Eis ausgegeben.",
-     "−2 kg, denn aus dem Rucksack wurden 2 kg herausgenommen.",
-     "−2 m, denn ein Taucher ist 2 m unter der Wasseroberfläche.",
-     "−2 Punkte, denn mir wurden im Spiel 2 Punkte abgezogen."
+     "Das Konto mit −8 €, denn es hat 8 € Schulden und das andere nur 3 €.",
+     "Das Konto mit −3 €, denn 3 ist kleiner als 8.",
+     "Beide gleich viel, denn bei beiden steht ein Minus.",
+     "Das Konto mit −3 €, denn die Schulden wachsen mit der Zahl."
     ],
     "o": {
-     "index": 2
+     "index": 0
     }
    },
    "regel": "id.zahlen.zahlengerade",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "−2 €, denn ich habe 2 € für ein Eis ausgegeben.",
-     "beschreibung": "ausgegebenes Geld ist weggenommenes Geld: das Beispiel passt zu Lenas Satz",
+     "index": 1,
+     "antwort": "Das Konto mit −3 €, denn 3 ist kleiner als 8.",
+     "beschreibung": "nur auf die Zahlen 3 und 8 geachtet und das Minus als Schulden nicht beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "−2 kg, denn aus dem Rucksack wurden 2 kg herausgenommen.",
-     "beschreibung": "ein Rucksack, der leichter wird, hat etwas verloren: das Beispiel passt zu Lenas Satz",
+     "index": 2,
+     "antwort": "Beide gleich viel, denn bei beiden steht ein Minus.",
+     "beschreibung": "das Minus für das einzig Wichtige gehalten",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "−2 Punkte, denn mir wurden im Spiel 2 Punkte abgezogen.",
-     "beschreibung": "abgezogene Punkte sind weggenommene Punkte: das Beispiel passt zu Lenas Satz",
+     "antwort": "Das Konto mit −3 €, denn die Schulden wachsen mit der Zahl.",
+     "beschreibung": "gedacht, die größere Zahl bedeute größere Schulden, obwohl −3 die kleineren Schulden sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "gegenbeispiel|Minus heißt nicht nur „weggenommen“, sondern auch „unter null“"
+   "idee": "vergleich|Schulden zweier Konten vergleichen"
   },
   {
    "kennung": "VT3-141",
@@ -265,12 +265,12 @@
     "w": "0 m ist der Meeresspiegel. 120 m ist 120 m darüber. −5 m ist 5 m darunter, denn unter null schreibt man ein Minus.",
     "a": [
      "Ort A liegt 120 m unter dem Meeresspiegel und Ort B liegt 5 m darüber, denn das Minus gehört zur kleineren Zahl.",
-     "Ort A liegt 120 m über dem Meeresspiegel und Ort B liegt 5 m darunter, denn das Minus bedeutet „darunter“.",
      "Beide Orte liegen über dem Meeresspiegel, denn Höhenangaben haben kein Vorzeichen.",
+     "Ort A liegt 120 m über dem Meeresspiegel und Ort B liegt 5 m darunter, denn das Minus bedeutet „darunter“.",
      "Ort B liegt 5 m über dem Meeresspiegel, denn bei einer Höhe zeigt das Minus nach oben."
     ],
     "o": {
-     "index": 1
+     "index": 2
     }
    },
    "regel": "id.zahlen.zahlengerade",
@@ -283,7 +283,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Beide Orte liegen über dem Meeresspiegel, denn Höhenangaben haben kein Vorzeichen.",
      "beschreibung": "behauptet, Höhen könnten nicht negativ sein",
      "fehlbild": null,
@@ -317,53 +317,57 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Drei verschiedene ganze Zahlen (… −2, −1, 0, 1, …) a, b und c liegen zwischen −4 und 0; −4 und 0 gehören nicht dazu. Es gilt: a ist kleiner als b, und c ist kleiner als a. Wie heißen a, b und c?",
-     "schablone": "a = □, b = □, c = □",
+     "text": "Die Zahlen −4, 0, −9, 3 und −1 sollen von der kleinsten zur größten Zahl geordnet werden.",
+     "schablone": "□ < □ < □ < □ < □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Zwischen −4 und 0 liegen nur die ganzen Zahlen −3, −2 und −1. Aus c < a < b folgt: c ist die kleinste, b die größte. Also c = −3, a = −2, b = −1.",
+    "w": "Negative Zahlen sind kleiner als 0, und von zwei negativen Zahlen ist die mit dem größeren Abstand zur 0 kleiner. Also −9 < −4 < −1, dann die 0, dann die 3.",
     "o": {
      "werte": [
-      -2,
+      -9,
+      -4,
       -1,
-      -3
+      0,
+      3
      ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.zahlen.zahlengerade",
    "loesung_rechnung": [
-    "0 − 2",
+    "0 − 9",
+    "0 − 4",
     "0 − 1",
-    "0 − 3"
+    "0",
+    "3"
    ],
    "fehlbilder": [
     {
      "luecke": 1,
-     "antwort": -1,
-     "rechnung": "0 − 1",
-     "beschreibung": "die Zahlen von der größten an in der Reihenfolge a, b, c vergeben",
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "nach dem Abstand zur 0 geordnet: die 0 steht dann ganz links",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": -3,
-     "rechnung": "0 − 3",
-     "beschreibung": "„kleiner“ als „größer“ gelesen: dann wäre b die kleinste Zahl",
+     "luecke": 1,
+     "antwort": -4,
+     "rechnung": "0 − 4",
+     "beschreibung": "die Zahl −9 übersehen und mit −4 begonnen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 3,
-     "antwort": -1,
-     "rechnung": "0 − 1",
-     "beschreibung": "„kleiner“ als „größer“ gelesen: dann wäre c die größte Zahl",
+     "luecke": 5,
+     "antwort": -9,
+     "rechnung": "0 − 9",
+     "beschreibung": "nach dem Abstand zur 0 geordnet: −9 steht dann ganz rechts",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transitivitaet|drei Zahlen aus „kleiner als“-Angaben ordnen"
+   "idee": "transitivitaet|Zahlen mit verschiedenen Vorzeichen ordnen"
   },
   {
    "kennung": "VT3-143",
@@ -496,12 +500,12 @@
     "w": "Bei −9 und 3 sieht die 9 größer aus als die 3. Aber −9 liegt links von 3, also ist −9 kleiner als 3. Bei den anderen Paaren ist die Zahl, die größer aussieht, wirklich die größere.",
     "a": [
      "−1 und 6",
+     "−9 und 3",
      "4 und 9",
-     "−2 und 7",
-     "−9 und 3"
+     "−2 und 7"
     ],
     "o": {
-     "index": 3
+     "index": 1
     }
    },
    "regel": "id.zahlen.zahlengerade",
@@ -514,14 +518,14 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "4 und 9",
      "beschreibung": "Tim hat hier recht: beide Zahlen sind positiv",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "−2 und 7",
      "beschreibung": "Tim hat hier zufällig recht: 7 ist die größere Zahl und sieht auch ohne Minus größer aus",
      "fehlbild": null,
@@ -552,33 +556,33 @@
     },
     "w": "−7 liegt auf der Zahlengeraden am weitesten links, also ist −7 die kleinste Zahl. Spieler C gewinnt. Es folgen A mit −3, D mit 0 und B mit 2.",
     "a": [
-     "Spieler C, denn −7 ist die kleinste Zahl.",
      "Spieler B, denn 2 ist die kleinste Zahl.",
      "Spieler D, denn 0 ist die kleinste Zahl ohne Minus.",
-     "Spieler A, denn −3 hat die kleinste Ziffer unter den Zahlen mit Minus."
+     "Spieler A, denn −3 hat die kleinste Ziffer unter den Zahlen mit Minus.",
+     "Spieler C, denn −7 ist die kleinste Zahl."
     ],
     "o": {
-     "index": 0
+     "index": 3
     }
    },
    "regel": "id.zahlen.zahlengerade",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Spieler B, denn 2 ist die kleinste Zahl.",
      "beschreibung": "die Zahl mit dem kleinsten Ergebnis aus den positiven gewählt und die negativen übersehen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Spieler D, denn 0 ist die kleinste Zahl ohne Minus.",
      "beschreibung": "0 für die kleinste Zahl gehalten, weil sie ohne Minus geschrieben wird",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Spieler A, denn −3 hat die kleinste Ziffer unter den Zahlen mit Minus.",
      "beschreibung": "bei den negativen Zahlen nach der kleinsten Ziffer statt nach der Lage geordnet",
      "fehlbild": null,
@@ -609,34 +613,34 @@
     },
     "w": "Schriftlich: 4 873 + 2 968 = 7 841. Das Kind hat den Übertrag bei den Hundertern vergessen und 7 741 erhalten. Der Überschlag 7 900 liegt nahe an 7 841 und auch nahe an 7 741; er findet einen Fehler von 100 nicht. Er hilft nur, grobe Fehler zu erkennen.",
     "a": [
+     "Falsch, richtig ist 7 841, denn ein Überschlag zeigt nur grobe Fehler.",
      "Es stimmt, denn Überschlag und Ergebnis liegen nahe beieinander.",
      "Falsch, denn der Überschlag hätte genau 7 741 ergeben müssen.",
-     "Es stimmt, denn bei einem Überschlag darf das Ergebnis um 200 abweichen.",
-     "Falsch, richtig ist 7 841, denn ein Überschlag zeigt nur grobe Fehler."
+     "Es stimmt, denn bei einem Überschlag darf das Ergebnis um 200 abweichen."
     ],
     "o": {
-     "index": 3
+     "index": 0
     }
    },
    "ersetzt_test": true,
    "regel": "rr.stellenwert",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Es stimmt, denn Überschlag und Ergebnis liegen nahe beieinander.",
      "beschreibung": "den Überschlag als Beweis genommen: auch ein falsches Ergebnis kann nahe am Überschlag liegen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Falsch, denn der Überschlag hätte genau 7 741 ergeben müssen.",
      "beschreibung": "den Überschlag mit dem genauen Ergebnis verwechselt: er rechnet mit gerundeten Zahlen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Es stimmt, denn bei einem Überschlag darf das Ergebnis um 200 abweichen.",
      "beschreibung": "eine erfundene Regel für erlaubte Abweichungen benutzt",
      "fehlbild": null,
@@ -776,12 +780,12 @@
     "w": "Die 15 bedeuten 1 Zehner und 5 Einer. In die Einerstelle passt nur die 5. Der eine Zehner kommt als Übertrag zu den Zehnern.",
     "a": [
      "Weil die 1 für 1 Einer steht und deshalb im nächsten Schritt wieder abgezogen wird.",
-     "Weil die 1 für 1 Zehner steht und deshalb zu den Zehnern gezählt wird.",
      "Weil in jeder Stelle die Ziffer 1 nur einmal vorkommen darf.",
-     "Weil die 5 die größere der beiden Ziffern ist und die kleinere nicht mitgerechnet wird."
+     "Weil die 5 die größere der beiden Ziffern ist und die kleinere nicht mitgerechnet wird.",
+     "Weil die 1 für 1 Zehner steht und deshalb zu den Zehnern gezählt wird."
     ],
     "o": {
-     "index": 1
+     "index": 3
     }
    },
    "regel": "rr.stellenwert",
@@ -794,14 +798,14 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Weil in jeder Stelle die Ziffer 1 nur einmal vorkommen darf.",
      "beschreibung": "eine erfundene Regel über die Ziffer 1",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Weil die 5 die größere der beiden Ziffern ist und die kleinere nicht mitgerechnet wird.",
      "beschreibung": "gemeint, die kleinere Ziffer werde weggelassen, obwohl 5 und 1 gar nicht verglichen werden",
      "fehlbild": null,
@@ -1049,44 +1053,44 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Welche dieser Gleichungen hat die Lösung x = −3? Setze −3 für x ein."
+     "text": "Welche dieser Gleichungen hat die Lösung x = −4? Setze −4 für x ein."
     },
-    "w": "Probe mit x = −3: (−3) − (−4) = −3 + 4 = 1, das passt zur ersten Gleichung. Bei den anderen ergibt die Probe nicht die rechte Seite: (−3) + (−4) = −7, (−3) − (−4) = 1 statt −7 und (−3) + 4 = 1 statt 7.",
+    "w": "Probe mit x = −4: (−4) + 6 = 2, das passt zur ersten Gleichung. Bei den anderen ergibt die Probe nicht die rechte Seite: (−4) − 6 = −10 statt 2, (−4) + 6 = 2 statt −2 und (−4) − 6 = −10 statt −2.",
     "a": [
-     "x + (−4) = 1",
-     "x − (−4) = −7",
-     "x − (−4) = 1",
-     "x + 4 = 7"
+     "x − 6 = 2",
+     "x + 6 = 2",
+     "x + 6 = −2",
+     "x − 6 = −2"
     ],
     "o": {
-     "index": 2
+     "index": 1
     }
    },
    "regel": "rr.gegenrechnung",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "x + (−4) = 1",
-     "beschreibung": "als Lösung x = 5 erhalten: aus + (−4) wurde + 4 gerechnet, 1 + 4 = 5",
+     "antwort": "x − 6 = 2",
+     "beschreibung": "als Lösung x = 8 erhalten: 2 + 6 = 8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "rechnung": "1 + 4"
+     "rechnung": "2 + 6"
     },
     {
-     "index": 1,
-     "antwort": "x − (−4) = −7",
-     "beschreibung": "als Lösung x = −11 erhalten: −7 − 4 = −11, obwohl − (−4) umgekehrt − 4 ergibt",
+     "index": 2,
+     "antwort": "x + 6 = −2",
+     "beschreibung": "als Lösung x = −8 erhalten: −2 − 6 = −8",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "rechnung": "(0 − 7) − 4"
+     "rechnung": "(0 − 2) − 6"
     },
     {
      "index": 3,
-     "antwort": "x + 4 = 7",
-     "beschreibung": "als Lösung x = 3 erhalten: 7 − 4 = 3",
+     "antwort": "x − 6 = −2",
+     "beschreibung": "als Lösung x = 4 erhalten: −2 + 6 = 4",
      "fehlbild": null,
      "regel_des_fehlbilds": null,
-     "rechnung": "7 − 4"
+     "rechnung": "(0 − 2) + 6"
     }
    ],
    "idee": "probe|Gleichung zur gegebenen Lösung finden"
@@ -1113,19 +1117,19 @@
     },
     "w": "Die Umkehraufgabe zu − 5 ist + 5: x = −9 + 5 = −4. Probe: (−4) − 5 = −9, das stimmt. Lenas Wert −14 ergibt (−14) − 5 = −19.",
     "a": [
-     "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = −4.",
      "Ja, denn die Probe (−14) − 5 ergibt −9.",
      "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = 4.",
+     "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = −4.",
      "Nein, denn die Lösung darf nicht negativ sein; richtig ist x = 14."
     ],
     "o": {
-     "index": 0
+     "index": 2
     }
    },
    "regel": "rr.gegenrechnung",
    "fehlbilder": [
     {
-     "index": 1,
+     "index": 0,
      "antwort": "Ja, denn die Probe (−14) − 5 ergibt −9.",
      "beschreibung": "die Probe falsch gerechnet: (−14) − 5 ist −19 und nicht −9",
      "fehlbild": null,
@@ -1133,7 +1137,7 @@
      "rechnung": "(0 − 14) − 5"
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Nein, denn die Probe (−14) − 5 ergibt −19, nicht −9; richtig ist x = 4.",
      "beschreibung": "die Probe richtig erkannt, aber −9 + 5 ohne Beachtung des Minus als 4 gerechnet",
      "fehlbild": null,
@@ -1168,41 +1172,41 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Morgens zeigt das Thermometer −3 °C. Mittags ist es 8 Grad wärmer als morgens. Abends ist es 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten dieser drei Temperaturen?"
+     "text": "Mittags zeigt das Thermometer 6 °C. Bis Mitternacht sinkt es um 11 Grad, bis zum Morgen noch einmal um 4 Grad. Welche Temperatur zeigt es am Morgen?"
     },
-    "w": "Mittags: −3 + 8 = 5 °C. Abends: 5 − 9 = −4 °C. Die höchste Temperatur ist 5 °C, die tiefste −4 °C. Der Unterschied ist 5 − (−4) = 5 + 4 = 9 Grad.",
+    "w": "Bis Mitternacht: 6 − 11 = −5 °C. Bis zum Morgen: −5 − 4 = −9 °C. Probe: 6 − 11 − 4 = −9.",
     "o": {
-     "wert": 9,
-     "einheit": "Grad"
+     "wert": -9,
+     "einheit": "°C"
     }
    },
    "ersetzt_test": true,
    "regel": "rr.plusminus",
-   "loesung_rechnung": "((0 − 3) + 8) − ((0 − 3) + 8 − 9)",
+   "loesung_rechnung": "(6 − 11) − 4",
    "fehlbilder": [
     {
-     "antwort": 1,
-     "rechnung": "5 − 4",
-     "beschreibung": "die tiefste Temperatur ohne Minus als 4 genommen und abgezogen",
+     "antwort": -5,
+     "rechnung": "6 − 11",
+     "beschreibung": "nur den ersten Abfall gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 8,
-     "rechnung": "5 − (0 − 3)",
-     "beschreibung": "morgens als tiefste Temperatur genommen, obwohl abends es noch kälter ist",
+     "antwort": 13,
+     "rechnung": "6 + 11 − 4",
+     "beschreibung": "den ersten Abfall als Anstieg gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 5,
-     "rechnung": "(0 − 3) + 8",
-     "beschreibung": "nur die höchste Temperatur angegeben",
+     "antwort": -1,
+     "rechnung": "(6 − 11) + 4",
+     "beschreibung": "den zweiten Abfall als Anstieg gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "spanne|höchste und tiefste Temperatur eines Tages"
+   "idee": "kette|zwei Temperaturabfälle hintereinander"
   },
   {
    "kennung": "VT3-158",
@@ -1342,19 +1346,19 @@
     },
     "w": "−8 + 5 heißt: Start −8 (8 m unter Wasser), dann plus 5 (5 m nach oben). Man landet bei −3, also 3 m unter Wasser.",
     "a": [
+     "Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben.",
      "Ein Taucher ist 8 m unter Wasser und taucht 5 m weiter nach unten.",
      "Ein Taucher ist 5 m unter Wasser und taucht 8 m nach oben.",
-     "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt.",
-     "Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben."
+     "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt."
     ],
     "o": {
-     "index": 3
+     "index": 0
     }
    },
    "regel": "rr.plusminus",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Ein Taucher ist 8 m unter Wasser und taucht 5 m weiter nach unten.",
      "beschreibung": "passt zu −8 − 5 = −13: „weiter nach unten“ ist minus",
      "fehlbild": null,
@@ -1362,7 +1366,7 @@
      "rechnung": "(0 − 8) − 5"
     },
     {
-     "index": 1,
+     "index": 2,
      "antwort": "Ein Taucher ist 5 m unter Wasser und taucht 8 m nach oben.",
      "beschreibung": "passt zu −5 + 8 = 3: Start und Änderung vertauscht",
      "fehlbild": null,
@@ -1370,7 +1374,7 @@
      "rechnung": "(0 − 5) + 8"
     },
     {
-     "index": 2,
+     "index": 3,
      "antwort": "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt.",
      "beschreibung": "passt zu −8 + 13 = 5: Änderung falsch gewählt",
      "fehlbild": null,

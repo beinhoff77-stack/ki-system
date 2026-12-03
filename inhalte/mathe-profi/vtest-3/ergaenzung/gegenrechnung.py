@@ -171,6 +171,30 @@ X[175] = (-3) ** 4 - (-(3 ** 4))
 assert not [x for x in range(-200, 200) if x ** 2 == -9]
 X[176] = opt("Es gibt keine solche Zahl")
 
+# ======================= Ersätze nach dem zweiten Blindlauf (VT3-127, 132, 133, 135, 140, 142, 155, 157, 167, 169, 170, 171, 175, 176) =======================
+X[127] = max(s for s in range(0, 100) if 6 + 4 * s <= 53)
+assert 6 + 4 * 12 > 53 and X[127] == 11
+X[132] = next(F(v) for v in range(1, 200) if F(v) * F(30, 60) == 12)
+b_ = next(b for b in range(1, 100) if 6 * b == 48)
+X[133] = [1, b_]
+X[135] = opt("s = v · t, denn")
+assert all(F(60) / 2 * 2 == 60 for _ in [0])
+X[140] = opt("Das Konto mit −8 €, denn")
+X[142] = sorted([-4, 0, -9, 3, -1])
+X[155] = opt("x + 6 = 2")
+assert [g for g in ("x + 6 = 2", "x − 6 = 2", "x + 6 = −2", "x − 6 = −2") if {"x + 6 = 2": -4 + 6 == 2, "x − 6 = 2": -4 - 6 == 2, "x + 6 = −2": -4 + 6 == -2, "x − 6 = −2": -4 - 6 == -2}[g]] == ["x + 6 = 2"]
+X[157] = 6 - 11 - 4
+X[167] = next(a for a in (3, 4, 5, 6) if a ** 2 == 2 ** a)
+assert [a for a in (3, 4, 5, 6) if a ** 2 == 2 ** a] == [4]
+assert 5 ** 3 != 3 ** 5
+X[169] = opt("Das ist falsch, denn die Basis ist 5")
+assert 2 ** 5 == 32 and 5 ** 2 != 32
+X[170] = opt("2⁵, denn")
+assert 7 ** 2 < 2 ** 7
+X[171] = opt("2⁷ ist größer")
+X[175] = (-4) ** 2
+X[176] = len([x for x in range(-100, 101) if x * x == 25])
+
 # ======================= (weitere Themen: unten anfügen) =======================
 
 

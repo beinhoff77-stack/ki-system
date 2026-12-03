@@ -1,0 +1,12 @@
+VT3-137: ok  Soll [-3.0, 2.0] Ist [-3.0, 2.0] | unbekannte Wörter [] | zweite Lesart 3 und 2 ohne Vorzeichen, wenn Schritte nur als Anzahl gelesen werden. | einmal gelesen
+VT3-138: ok  Soll [2.0, -18.0] Ist [2.0, -18.0] | unbekannte Wörter ['Meeresspiegel (in den Lernkarten dieses Pakets nicht erklaert)'] | zweite Lesart Zeile 2 als 18 Grad über null gelesen: dann wäre Zeile 2 richtig und ein anderer Fehler gesucht. | einmal gelesen
+VT3-139: ok  Soll A Ist A | unbekannte Wörter ['Auszug (Kontoauszug)'] | zweite Lesart - | einmal gelesen
+VT3-140: ok  Soll C Ist C | unbekannte Wörter ['Wasseroberflaeche (nicht in den Karten)'] | zweite Lesart A, wenn man ausgegeben nicht als weggenommen liest; dann würde A nicht passen. | ZWEIMAL GELESEN (kürzen)
+VT3-141: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT3-142: ok  Soll [-2.0, -1.0, -3.0] Ist [-2.0, -1.0, -3.0] | unbekannte Wörter [] | zweite Lesart Wenn -4 und 0 doch dazugehörten, gäbe es mehr Lösungen, zum Beispiel -4, -3, -2. | ZWEIMAL GELESEN (kürzen)
+VT3-152: ok  Soll -7.0 Ist -7.0 | unbekannte Wörter ['Loesung (in den Karten nicht erklaert)'] | zweite Lesart - | einmal gelesen
+VT3-154: ok  Soll 25.0 Ist 25.0 | unbekannte Wörter [] | zweite Lesart 55, wenn -15 als 15 Euro Geld statt Schulden gelesen wird. | einmal gelesen
+VT3-155: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart B, wenn x - (-4) wie x - 4 gelesen wird: dann -3 - 4 = -7. | ZWEIMAL GELESEN (kürzen)
+VT3-156: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart B, wenn (-14) - 5 als -14 + 5 gelesen wird, dann ergibt die Probe -9. | einmal gelesen
+VT3-157: ok  Soll 9.0 Ist 9.0 | unbekannte Wörter [] | zweite Lesart 8, wenn mit liegen zwischen die Anzahl der ganzen Zahlen zwischen 5 und -4 gemeint ist. | ZWEIMAL GELESEN (kürzen)
+11 Aufgaben, 10 mit Befund

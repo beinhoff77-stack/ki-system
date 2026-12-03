@@ -1,0 +1,44 @@
+{
+  "VT3-127": {
+    "antwort": "D",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "C: Wer Bens Zeile wie in der Karte Typischer Fehler als K : p - G liest, rechnet 6 statt 8 und findet keinen Fehler bei Lea.",
+    "lesen": "zweimal",
+    "unsicher": "A und D widersprechen sich. Ben schreibt K : p - G : p, das ist dasselbe wie (K - G) : p. Mit K=20, G=4, p=2: 20:2 - 4:2 = 8, also stimmt Bens Zeile. A ist falsch, weil G beim Umstellen durch p geteilt werden darf."
+  },
+  "VT3-129": {
+    "antwort": [12, 9],
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "keins. Probe: A 2*12+6=30, B (9+6)*2=30."
+  },
+  "VT3-131": {
+    "antwort": 10,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "55, wenn mit Gutschein nicht der Unterschied, sondern die Gesamtzahl der Bilder gemeint ist.",
+    "lesen": "einmal",
+    "unsicher": "mehr heißt Unterschied: ohne Gutschein 12 = 3 + 0,2 n, also n = 45; mit Gutschein 12 = 1 + 0,2 n, also n = 55; 55 - 45 = 10."
+  },
+  "VT3-132": {
+    "antwort": 24,
+    "unbekannte_woerter": ["Durchschnittsgeschwindigkeit (nur in der Klammer erklaert, nicht in den Karten)"],
+    "zweite_lesart": "25, wenn der einfache Mittelwert aus 30 und 20 gemeint ist.",
+    "lesen": "zweimal",
+    "unsicher": "Die Klammer sagt ganze Strecke : ganze Zeit, also nicht der Mittelwert. Hinweg 60 km : 30 km/h = 2 h, Rueckweg 60 km : 20 km/h = 3 h, 120 km : 5 h = 24 km/h."
+  },
+  "VT3-133": {
+    "antwort": {"fehler_in_zeile": 3, "richtig_minuten": 30},
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Zeile 3 gilt als richtig, wenn man 3 000 m wie 3 000 km liest; dann wäre der erste Fehler erst Zeile 4 (500 Stunden).",
+    "lesen": "zweimal",
+    "unsicher": "Die Felder verlangen Zeile und Minuten. Zeile 3 rechnet 3 000 m durch 6 km/h ohne Umrechnung; richtig ist 3 km : 6 km/h = 0,5 h = 30 Minuten."
+  },
+  "VT3-135": {
+    "antwort": "D",
+    "unbekannte_woerter": ["Hochzahl 2 bei km (Potenz wird in diesem Paket nicht erklaert)"],
+    "zweite_lesart": "B, wenn man km * km/h als km/h liest; dann wäre die Begründung falsch, aber die Antwort wäre B.",
+    "lesen": "zweimal",
+    "unsicher": "A und D sagen beide Nein. D nennt den Einheiten-Grund richtig: km * km/h wird km^2/h, A nennt nur, dass h in s * v fehlt."
+  }
+}

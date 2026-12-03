@@ -11,15 +11,28 @@ for p in HIER.parent.glob("*.json"):
     d = json.loads(p.read_text(encoding="utf-8"))
     for x in d.get("aufgaben", []) if isinstance(d, dict) else []:
         if isinstance(x, dict) and "aufgabe" in x: alle[x["kennung"]] = x
-def norm(v): return str(v).replace(",", ".").replace("−", "-").strip().rstrip(".0") if not isinstance(v, str) else v.replace(",", ".").replace("−", "-").strip()
+import re
+def zahlen(v):
+    """alle Zahlen einer Antwort (Liste, Wörterbuch, Text) in Reihenfolge"""
+    if isinstance(v, dict): v = list(v.values())
+    if isinstance(v, (list, tuple)):
+        out = []
+        for t in v: out += zahlen(t)
+        return out
+    t = str(v).replace("−", "-").replace(",", ".")
+    return [float(m) for m in re.findall(r"-?\d+(?:\.\d+)?", t)]
+def buchstabe(v):
+    if isinstance(v, dict): v = list(v.values())[0] if v else ""
+    if isinstance(v, (list, tuple)): v = v[0] if v else ""
+    m = re.search(r"\b([A-Da-d])\b", str(v).strip())
+    return m.group(1).upper() if m else str(v).strip()[:1].upper()
 ab = 0
 for k, r in sorted(ant.items()):
     x = alle[k]; a = x["aufgabe"]; o = a["o"]
-    if a["y"] == "auswahl": soll = "ABCD"[o["index"]]; ist = str(r["antwort"]).strip()[:1].upper()
-    elif a["y"] == "zahl": soll = float(o["wert"]); ist = float(str(r["antwort"]).replace(",", ".").replace("−", "-").split()[0])
+    if a["y"] == "auswahl": soll = "ABCD"[o["index"]]; ist = buchstabe(r["antwort"])
+    elif a["y"] == "zahl": soll = float(o["wert"]); z = zahlen(r["antwort"]); ist = z[0] if z else None
     else:
-        soll = [float(v) for v in o["werte"]]; v = r["antwort"]
-        ist = [float(str(t).replace(",", ".").replace("−", "-")) for t in (v if isinstance(v, list) else str(v).replace(";", " ").replace(",", " ").split())]
+        soll = [float(v) for v in o["werte"]]; ist = zahlen(r["antwort"])
     ok = soll == ist
     uw = [w for w in r.get("unbekannte_woerter", []) if str(w).lower() not in ("keins", "keine")]
     zl = r.get("zweite_lesart", "keine")

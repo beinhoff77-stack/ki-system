@@ -148,12 +148,12 @@
     "w": "2⁸ = 2⁷ · 2, denn es steht eine 2 mehr da: 128 · 2 = 256. Probe: 2⁸ = 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 = 256.",
     "a": [
      "129, denn der Exponent wird um 1 größer, also wird auch der Wert um 1 größer.",
-     "256, denn bei 2⁸ wird noch einmal mit 2 malgenommen.",
      "1 024, denn der Wert 128 wird mit dem neuen Exponenten 8 malgenommen.",
-     "136, denn zu 128 kommt der neue Exponent 8 dazu."
+     "136, denn zu 128 kommt der neue Exponent 8 dazu.",
+     "256, denn bei 2⁸ wird noch einmal mit 2 malgenommen."
     ],
     "o": {
-     "index": 1
+     "index": 3
     }
    },
    "regel": "rr.potenz",
@@ -167,7 +167,7 @@
      "rechnung": "128 + 1"
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "1 024, denn der Wert 128 wird mit dem neuen Exponenten 8 malgenommen.",
      "beschreibung": "den Wert mit dem Exponenten statt mit der Basis malgenommen",
      "fehlbild": null,
@@ -175,7 +175,7 @@
      "rechnung": "128 · 8"
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "136, denn zu 128 kommt der neue Exponent 8 dazu.",
      "beschreibung": "den Exponenten zum Wert addiert",
      "fehlbild": null,
@@ -298,53 +298,42 @@
     "t": "begriff",
     "p": "test",
     "s": 3,
-    "y": "luecken",
+    "y": "zahl",
     "f": {
-     "text": "Zwei verschiedene Zahlen a und b aus 1, 2, 3, 4, 5 haben a < b. „a hoch b“ (Basis a, Exponent b) und „b hoch a“ (Basis b, Exponent a) haben denselben Wert. Wie heißen a und b?",
-     "schablone": "a = □, b = □",
-     "hinweis": "Je Feld eine ganze Zahl."
+     "text": "a² heißt a · a. „2 hoch a“ heißt: 2 wird a-mal mit sich selbst malgenommen. Für welche der Zahlen a = 3, 4, 5, 6 ist a² gleich 2 hoch a?"
     },
-    "w": "Man rechnet alle Paare mit a < b aus: 2³ = 8 und 3² = 9; 2⁴ = 16 und 4² = 16; 2⁵ = 32 und 5² = 25; 3⁴ = 81 und 4³ = 64; 3⁵ = 243 und 5³ = 125; 4⁵ = 1 024 und 5⁴ = 625; mit a = 1 ist 1 hoch b gleich 1, aber b hoch 1 ist b. Nur bei a = 2 und b = 4 sind beide Werte gleich: 16.",
+    "w": "Man rechnet beide Werte aus. a = 3: 9 und 8. a = 4: 16 und 16. a = 5: 25 und 32. a = 6: 36 und 64. Nur bei a = 4 sind die Werte gleich.",
     "o": {
-     "werte": [
-      2,
-      4
-     ]
+     "wert": 4
     }
    },
    "ersetzt_test": true,
    "regel": "rr.potenz",
-   "loesung_rechnung": [
-    "2",
-    "4"
-   ],
+   "loesung_rechnung": "4",
    "fehlbilder": [
     {
-     "luecke": 1,
      "antwort": 3,
      "rechnung": "3",
-     "beschreibung": "zwei aufeinanderfolgende Zahlen genommen, ohne beide Potenzen auszurechnen: 3⁴ = 81 ist nicht 4³ = 64",
+     "beschreibung": "9 und 8 für gleich gehalten, weil sie fast gleich sind",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "luecke": 2,
-     "antwort": 3,
-     "rechnung": "3",
-     "beschreibung": "die Zahl b aus dem Beispiel übernommen: 2³ = 8 ist nicht 3² = 9",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "luecke": 2,
      "antwort": 5,
      "rechnung": "5",
-     "beschreibung": "die größte Zahl gewählt: 2⁵ = 32 ist nicht 5² = 25",
+     "beschreibung": "25 und 32 für gleich gehalten, weil sie fast gleich sind",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "36 und 64 für gleich gehalten, weil dieselbe Zahl 6 vorkommt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "sonderfall|das einzige Paar, bei dem Vertauschen den Wert nicht ändert"
+   "idee": "sonderfall|ein Wert, bei dem Basis und Exponent gleich wirken"
   },
   {
    "kennung": "VT3-168",
@@ -427,71 +416,14 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Eine Nachricht wird in Stufen weitergegeben.\nFall A: 4 Stufen, jeder gibt sie an 3 neue Personen weiter. Auf der letzten Stufe hören sie 3⁴ Personen.\nFall B: 3 Stufen, jeder gibt sie an 4 neue Personen weiter. Auf der letzten Stufe hören sie 4³ Personen.\nWelche Aussage stimmt?"
+     "text": "Ein Kind schreibt 5 · 5 · 5 als 3⁵. Welche Aussage stimmt?"
     },
-    "w": "3⁴ = 3 · 3 · 3 · 3 = 81 und 4³ = 4 · 4 · 4 = 64. In Fall A hören es 81 Personen, in Variante B 64. Zum Vergleichen rechnet man beide Potenzen aus.",
+    "w": "In 5 · 5 · 5 wird die Zahl 5 dreimal malgenommen. Die Basis ist 5, der Exponent ist 3: 5³ = 125. 3⁵ wäre 3 · 3 · 3 · 3 · 3 = 243.",
     "a": [
-     "In beiden Fällen hören es gleich viele Personen, denn es kommen dieselben Zahlen 3 und 4 vor.",
-     "In Fall B hören es mehr Personen, denn die Basis 4 ist größer als die Basis 3.",
-     "In Fall A hören es mehr Personen, denn 3⁴ = 81 ist größer als 4³ = 64.",
-     "Man kann das nicht vergleichen, denn die Stufen und die Personenzahlen sind verschieden."
-    ],
-    "o": {
-     "index": 2
-    }
-   },
-   "regel": "rr.potenz",
-   "fehlbilder": [
-    {
-     "index": 0,
-     "antwort": "In beiden Fällen hören es gleich viele Personen, denn es kommen dieselben Zahlen 3 und 4 vor.",
-     "beschreibung": "dieselben Zahlen für denselben Wert gehalten: 81 und 64 sind verschieden",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "index": 1,
-     "antwort": "In Fall B hören es mehr Personen, denn die Basis 4 ist größer als die Basis 3.",
-     "beschreibung": "nur die Basen verglichen, ohne die Werte auszurechnen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "index": 3,
-     "antwort": "Man kann das nicht vergleichen, denn die Stufen und die Personenzahlen sind verschieden.",
-     "beschreibung": "behauptet, die Potenzen ließen sich nicht vergleichen, obwohl man beide ausrechnen kann",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    }
-   ],
-   "idee": "vergleich|zwei Weitergabe-Varianten mit vertauschten Zahlen"
-  },
-  {
-   "kennung": "VT3-170",
-   "thema": "zahlen.potenzen_basis",
-   "lernkarte": "vertauschen",
-   "pool": "sicherung",
-   "typ": "begruenden",
-   "form": null,
-   "stufe": 3,
-   "zaehlt": "ja",
-   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
-   "abgrenzung": "Die Übungen vergleichen zwei Potenzen mit vertauschten Zahlen durch Ausrechnen. Diese Aufgabe: Begründung wählen.",
-   "aufgabe": {
-    "l": "vertauschen",
-    "t": "begriff",
-    "p": "sicherung",
-    "s": 3,
-    "y": "auswahl",
-    "f": {
-     "text": "Lena sagt: „Bildet man aus zwei Zahlen zwei Potenzen, indem man die Zahlen als Basis und Exponent vertauscht, so ist die Potenz mit der größeren Basis die größere.“ Beispiel 3 und 2: 3² = 9 ist größer als 2³ = 8. Für welches Zahlenpaar stimmt der Satz nicht?"
-    },
-    "w": "Bei 4 und 3 sind die Potenzen 4³ = 64 und 3⁴ = 81. Die Potenz mit der größeren Basis 4 ist kleiner. Bei den anderen Paaren ist die Potenz mit der größeren Basis wirklich größer: 5 > 1, 2 > 1, 7 > 1.",
-    "a": [
-     "5 und 1",
-     "4 und 3",
-     "2 und 1",
-     "7 und 1"
+     "Das ist richtig, denn in 5 · 5 · 5 kommen die Zahlen 3 und 5 vor.",
+     "Das ist falsch, denn die Basis ist 5 und es sind 3 Faktoren, also 5³.",
+     "Das ist richtig, denn die Basis ist die Zahl der Faktoren.",
+     "Das ist richtig, denn man darf Basis und Exponent tauschen."
     ],
     "o": {
      "index": 1
@@ -501,27 +433,88 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "5 und 1",
-     "beschreibung": "Lenas Satz stimmt hier: 5¹ = 5 ist größer als 1⁵ = 1",
+     "antwort": "Das ist richtig, denn in 5 · 5 · 5 kommen die Zahlen 3 und 5 vor.",
+     "beschreibung": "an die Anzahl der Fünfen und die Zahl 3 gedacht, aber die Rollen nicht beachtet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "2 und 1",
-     "beschreibung": "Lenas Satz stimmt hier: 2¹ = 2 ist größer als 1² = 1",
+     "antwort": "Das ist richtig, denn die Basis ist die Zahl der Faktoren.",
+     "beschreibung": "Basis und Exponent verwechselt: die Zahl der Faktoren ist der Exponent",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "7 und 1",
-     "beschreibung": "Lenas Satz stimmt hier: 7¹ = 7 ist größer als 1⁷ = 1",
+     "antwort": "Das ist richtig, denn man darf Basis und Exponent tauschen.",
+     "beschreibung": "gedacht, Basis und Exponent dürfe man tauschen, obwohl 3⁵ = 243 und 5³ = 125",
      "fehlbild": null,
-     "regel_des_fehlbilds": null
+     "regel_des_fehlbilds": null,
+     "rechnung": "3 · 3 · 3 · 3 · 3"
     }
    ],
-   "idee": "gegenbeispiel|größere Basis heißt nicht größerer Wert"
+   "idee": "darstellung|Malkette als Potenz schreiben"
+  },
+  {
+   "kennung": "VT3-170",
+   "thema": "zahlen.potenzen_basis",
+   "lernkarte": "vertauschen",
+   "pool": "sicherung",
+   "typ": "darstellung",
+   "form": null,
+   "stufe": 3,
+   "zaehlt": "ja",
+   "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
+   "abgrenzung": "Die Übungen vergleichen zwei Potenzen mit vertauschten Zahlen durch Ausrechnen. Diese Aufgabe: Darstellung wechseln.",
+   "aufgabe": {
+    "l": "vertauschen",
+    "t": "begriff",
+    "p": "sicherung",
+    "s": 3,
+    "y": "auswahl",
+    "f": {
+     "text": "Ein Blatt Papier wird gefaltet, jedes Falten verdoppelt die Zahl der Lagen. Welche Potenz gibt die Zahl der Lagen nach 5 Faltungen an?"
+    },
+    "w": "Jede Faltung malnimmt die Lagen mit 2. Nach 5 Faltungen: 2 · 2 · 2 · 2 · 2 = 2⁵ = 32. Die Basis 2 ist der Faktor, der Exponent 5 zählt die Faltungen.",
+    "a": [
+     "5², denn es wird zweimal mit 5 malgenommen.",
+     "2 · 5, denn jede Faltung zählt zwei dazu.",
+     "2⁵, denn es wird fünfmal mit 2 malgenommen.",
+     "2 + 5, denn zu 2 kommt die Zahl der Faltungen."
+    ],
+    "o": {
+     "index": 2
+    }
+   },
+   "regel": "rr.potenz",
+   "fehlbilder": [
+    {
+     "index": 0,
+     "antwort": "5², denn es wird zweimal mit 5 malgenommen.",
+     "beschreibung": "Basis und Exponent vertauscht: 5² = 25 statt 2⁵ = 32",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "5 · 5"
+    },
+    {
+     "index": 1,
+     "antwort": "2 · 5, denn jede Faltung zählt zwei dazu.",
+     "beschreibung": "Basis mal Exponent gerechnet: 10",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "2 · 5"
+    },
+    {
+     "index": 3,
+     "antwort": "2 + 5, denn zu 2 kommt die Zahl der Faltungen.",
+     "beschreibung": "Basis und Exponent addiert: 7",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null,
+     "rechnung": "2 + 5"
+    }
+   ],
+   "idee": "darstellung|Wachstumsgeschichte als Potenz schreiben"
   },
   {
    "kennung": "VT3-171",
@@ -541,47 +534,44 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Ein Moosfleck wird jeden Tag 3-mal so groß. Heute (Tag 0) sind es 1 Einheit. Welche Potenz gibt die Menge nach 4 Tagen an?"
+     "text": "Welche Zahl ist größer, 7² oder 2⁷?"
     },
-    "w": "Jeden Tag wird mit 3 malgenommen, 4-mal: 3 · 3 · 3 · 3 = 3⁴ = 81. Die Basis 3 ist der Faktor, der Exponent 4 zählt die Tage.",
+    "w": "Man rechnet beide Werte aus. 7² = 7 · 7 = 49. 2⁷ = 2 · 2 · 2 · 2 · 2 · 2 · 2 = 128. 128 ist größer als 49.",
     "a": [
-     "4³",
-     "3 · 4",
-     "3⁴",
-     "3 + 4"
+     "7² ist größer, denn die Basis 7 ist größer als die Basis 2.",
+     "2⁷ ist größer, denn 2⁷ = 128 und 7² = 49.",
+     "Beide sind gleich, denn es kommen dieselben Zahlen 7 und 2 vor.",
+     "Man kann das nicht vergleichen, denn die Basen sind verschieden."
     ],
     "o": {
-     "index": 2
+     "index": 1
     }
    },
    "regel": "rr.potenz",
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "4³",
-     "beschreibung": "Basis und Exponent vertauscht: 4³ = 64 statt 3⁴ = 81",
+     "antwort": "7² ist größer, denn die Basis 7 ist größer als die Basis 2.",
+     "beschreibung": "nur die Basen verglichen und die Exponenten nicht beachtet",
      "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "rechnung": "4 · 4 · 4"
+     "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "3 · 4",
-     "beschreibung": "Basis mal Exponent gerechnet: 12",
+     "index": 2,
+     "antwort": "Beide sind gleich, denn es kommen dieselben Zahlen 7 und 2 vor.",
+     "beschreibung": "„dieselben Zahlen“ als „gleicher Wert“ gelesen",
      "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "rechnung": "3 · 4"
+     "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "3 + 4",
-     "beschreibung": "Basis und Exponent addiert: 7",
+     "antwort": "Man kann das nicht vergleichen, denn die Basen sind verschieden.",
+     "beschreibung": "gedacht, nur Potenzen mit gleicher Basis ließen sich vergleichen",
      "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "rechnung": "3 + 4"
+     "regel_des_fehlbilds": null
     }
    ],
-   "idee": "darstellung|Wachstumsgeschichte als Potenz schreiben"
+   "idee": "vergleich|Basis und Exponent vertauscht, Werte vergleichen"
   },
   {
    "kennung": "VT3-172",
@@ -722,12 +712,12 @@
     "w": "(−3)⁴ = (−3) · (−3) · (−3) · (−3) = 81, positiv. (−3)⁵ = 81 · (−3) = −243, negativ. Bei geradem Exponenten ist das Ergebnis positiv, bei ungeradem negativ.",
     "a": [
      "Beide sind negativ, denn die Basis −3 ist negativ.",
-     "(−3)⁴ ist positiv, (−3)⁵ ist negativ, denn gerader Exponent gibt plus und ungerader minus.",
      "Beide sind positiv, denn Minus mal Minus ergibt Plus.",
+     "(−3)⁴ ist positiv, (−3)⁵ ist negativ, denn gerader Exponent gibt plus und ungerader minus.",
      "(−3)⁴ ist negativ, (−3)⁵ ist positiv, denn gerader Exponent gibt minus und ungerader plus."
     ],
     "o": {
-     "index": 1
+     "index": 2
     }
    },
    "regel": "rr.vorzeichen",
@@ -740,7 +730,7 @@
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
+     "index": 1,
      "antwort": "Beide sind positiv, denn Minus mal Minus ergibt Plus.",
      "beschreibung": "nur an Minus mal Minus gedacht und die weiteren Faktoren nicht beachtet",
      "fehlbild": null,
@@ -774,90 +764,91 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Beachte: −3⁴ heißt −(3⁴). Um wie viel ist (−3)⁴ größer als −3⁴?"
+     "text": "(−4)² heißt (−4) · (−4). Wie groß ist (−4)²?"
     },
-    "w": "(−3)⁴ = 81, denn die Basis ist −3 und der Exponent 4 ist gerade. −3⁴ = −(3 · 3 · 3 · 3) = −81, denn das Minus gehört nicht zur Basis. Unterschied: 81 − (−81) = 162.",
+    "w": "(−4)² = (−4) · (−4). Minus mal Minus ergibt Plus, also 4 · 4 = 16.",
     "o": {
-     "wert": 162
+     "wert": 16
     }
    },
    "regel": "rr.vorzeichen",
-   "loesung_rechnung": "81 − (0 − 81)",
+   "loesung_rechnung": "(0 − 4) · (0 − 4)",
    "fehlbilder": [
     {
-     "antwort": 0,
-     "rechnung": "81 − 81",
-     "beschreibung": "beide Terme für 81 gehalten",
+     "antwort": -16,
+     "rechnung": "0 − 4 · 4",
+     "beschreibung": "Minus mal Minus als Minus gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 81,
-     "rechnung": "81 − 0",
-     "beschreibung": "−3⁴ nicht als −81, sondern als 0 gelesen",
+     "antwort": -8,
+     "rechnung": "(0 − 4) · 2",
+     "beschreibung": "Basis mal Exponent gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 8,
+     "rechnung": "4 · 2",
+     "beschreibung": "Basis mal Exponent gerechnet und das Minus weggelassen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "klammer|Wert mit und ohne Klammer vergleichen"
+   "idee": "klammer|negative Basis quadrieren"
   },
   {
    "kennung": "VT3-176",
    "thema": "zahlen.potenzen_basis",
    "lernkarte": "negativ",
    "pool": "sicherung",
-   "typ": "begruenden",
+   "typ": "transfer",
    "form": null,
    "stufe": 3,
    "zaehlt": "ja",
    "lehrplan": "M5 3 Natürliche und ganze Zahlen – Multiplikation und Division",
-   "abgrenzung": "Die Übungen berechnen Potenzen mit negativer Basis und achten auf das Vorzeichen. Diese Aufgabe: Begründung wählen.",
+   "abgrenzung": "Die Übungen berechnen Potenzen mit negativer Basis und achten auf das Vorzeichen. Diese Aufgabe: Transfer.",
    "aufgabe": {
     "l": "negativ",
     "t": "negativ",
     "p": "sicherung",
     "s": 3,
-    "y": "auswahl",
+    "y": "zahl",
     "f": {
-     "text": "Gibt es eine ganze Zahl x (… −2, −1, 0, 1, …) mit x² = −9? Dabei ist x² = x · x. Welche Aussage stimmt?"
+     "text": "Wie viele ganze Zahlen x erfüllen x² = 25? (x² heißt x · x.)"
     },
-    "w": "Eine ganze Zahl hoch 2 ist 0 oder positiv: Für x = 3 ist 3² = 9, für x = −3 ist (−3)² = (−3) · (−3) = 9. Auch bei x = 0 ist 0² = 0. Eine Lösung von x² = −9 gibt es nicht.",
-    "a": [
-     "x = −3 passt, denn die Klammer um −3 kann man weglassen: x² = −3² = −9.",
-     "x = −3 passt, denn (−3) · (−3) = −9.",
-     "Es gibt keine solche Zahl, denn eine ganze Zahl hoch 2 ist 0 oder positiv.",
-     "x = 3 passt, denn 3² = 9 und das Minus bleibt von der rechten Seite übrig."
-    ],
+    "w": "5 · 5 = 25 und (−5) · (−5) = 25. Andere ganze Zahlen geben 25 nicht: 4 · 4 = 16 und 6 · 6 = 36. Es gibt zwei Zahlen: 5 und −5.",
     "o": {
-     "index": 2
+     "wert": 2
     }
    },
    "regel": "rr.vorzeichen",
+   "loesung_rechnung": "1 + 1",
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "x = −3 passt, denn die Klammer um −3 kann man weglassen: x² = −3² = −9.",
-     "beschreibung": "die Klammer um die negative Basis weggelassen, obwohl sie das Minus zur Basis macht: (−3)² = 9",
+     "antwort": 1,
+     "rechnung": "1",
+     "beschreibung": "nur die positive Zahl 5 gefunden",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "x = −3 passt, denn (−3) · (−3) = −9.",
-     "beschreibung": "(−3) · (−3) falsch gerechnet: Minus mal Minus ergibt plus, also 9",
+     "antwort": 0,
+     "rechnung": "0",
+     "beschreibung": "gedacht, eine negative Zahl könne nicht Basis sein",
      "fehlbild": null,
-     "regel_des_fehlbilds": null,
-     "rechnung": "(0 − 3) · (0 − 3)"
+     "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "x = 3 passt, denn 3² = 9 und das Minus bleibt von der rechten Seite übrig.",
-     "beschreibung": "behauptet, das Minus der rechten Seite bleibe bei x = 3 übrig, obwohl 3² gleich 9 ist",
+     "antwort": 25,
+     "rechnung": "5 · 5",
+     "beschreibung": "den Wert statt der Zahl der Lösungen genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "unmoeglichkeit|x² kann nicht negativ sein, obwohl −3² = −9 gilt"
+   "idee": "unmoeglichkeit|zwei Lösungen mit entgegengesetztem Vorzeichen"
   }
  ]
 }

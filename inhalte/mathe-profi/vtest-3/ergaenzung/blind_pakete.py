@@ -18,6 +18,7 @@ Du hast keine anderen Hilfen. Für JEDE Aufgabe gib an:
 3. jede zweite mögliche Lesart des Textes oder der Optionen, bei der eine andere Antwort herauskäme (oder „keine“),
 4. ob du die Aufgabe beim ersten Lesen verstanden hast („einmal“) oder zweimal lesen musstest („zweimal“),
 5. wenn du dir bei der Antwort unsicher bist: warum.
+Format von "antwort" (bitte genau so): Auswahl = ein Buchstabe als Text, z. B. "C"; Zahl = eine Zahl; Lücken/Felder = eine Liste von Zahlen in der Reihenfolge der Felder, z. B. [2, -18] (keine Wörterbücher, kein Text).
 Gib das Ergebnis als JSON aus: {"VT3-xxx": {"antwort": ..., "unbekannte_woerter": [...], "zweite_lesart": "...", "lesen": "einmal" oder "zweimal", "unsicher": "..."}, ...}
 """
 
@@ -46,10 +47,15 @@ def karten(basis, lzs):
     return "\n".join(out)
 
 
+NAME = "2"
+
+
 def main():
+    global NAME
     nur = None
     if len(sys.argv) > 1 and sys.argv[1] == "--nur":
         nur = {int(z) for z in sys.argv[2].split(",")}
+        if len(sys.argv) > 3: NAME = sys.argv[3]
     (HIER / "blind").mkdir(exist_ok=True)
     for p in sorted(DATEN.glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
@@ -74,7 +80,7 @@ def main():
                     teile.append(f"Felder zum Ausfüllen: {f['schablone']}  (Hinweis: {f.get('hinweis', '')})")
                 if a["y"] == "zahl":
                     teile.append("Antwort: eine Zahl" + (f" (Einheit {a['o']['einheit']})" if a["o"].get("einheit") else ""))
-        (HIER / "blind" / f"paket{'2' if nur else ''}-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
+        (HIER / "blind" / f"paket{NAME if nur else ''}-{s}.md").write_text("\n".join(teile) + "\n", encoding="utf-8")
         print("Paket", s, len(xs))
 
 

@@ -7,17 +7,14 @@ B = Bau("gleichungen.formeln", "M8 1 Funktion und Term (Formeln nach einer Grö�
 ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- zwei_schritte ----------------
-B.auswahl("zwei_schritte", "test", 3, "begruenden", None,
-          "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr in €, p Preis für 1 km in €, s Strecke in km). Ben stellt nach s um und schreibt s = K : p − G : p. Lea schreibt s = (K − G) : p. Welche Aussage stimmt?",
-          ["Beide haben recht, denn (K − G) : p teilt K und G beide durch p.",
-           "Nur Lea hat recht, denn die Grundgebühr G darf beim Umstellen nicht durch p geteilt werden.",
-           "Nur Ben hat recht, denn bei Lea wird G gar nicht durch p geteilt.",
-           "Keiner hat recht, denn mit K = 20, G = 4 und p = 2 kommt bei Ben 6 und bei Lea 8 heraus."],
-          0,
-          {1: "das bekannte Fehlbild s = K : p − G wiedererkannt, aber nicht gesehen, dass bei Ben auch G durch p geteilt wird",
-           2: "nicht gesehen, dass die Klammer (K − G) beide Größen durch p teilt",
-           3: ("Bens Formel falsch ausgerechnet: nur K durch p geteilt, G nicht", "20 : 2 − 4")},
-          "Beide Formeln sind gleichwertig. (K − G) : p heißt, K und G einzeln durch p zu teilen: K : p − G : p. Probe mit K = 20, G = 4, p = 2: (20 − 4) : 2 = 8 und 20 : 2 − 4 : 2 = 10 − 2 = 8. Falsch wäre s = K : p − G; das ergäbe 20 : 2 − 4 = 6.")["idee"] = "aequivalenz|Bens Umstellung K : p − G : p ist gleichwertig zu Leas (K − G) : p"
+B.zahl("zwei_schritte", "test", 3, "transfer", None,
+       "Für Taxifahrten gilt K = G + p · s (K Kosten in €, G Grundgebühr 6 €, p Preis 4 € für 1 km, s Strecke in km). Wie viele ganze km kann man höchstens fahren, wenn man höchstens 53 € zahlen will?",
+       11, "(47 − 3) : 4",
+       [(12, "(47 − 3) : 4 + 1", "47 : 4 = 11,75 aufgerundet statt abgerundet; mit 12 km kostet die Fahrt 54 €"),
+        (47, "53 − 6", "nur die Grundgebühr abgezogen und nicht durch 4 geteilt"),
+        (13, "(53 − 1) : 4", "die Grundgebühr nicht abgezogen: 53 : 4 = 13,25")],
+       "Grenzfall: 53 = 6 + 4 · s. Erst 6 abziehen: 47 = 4 · s. Dann durch 4 teilen: s = 11,75. Ganze Kilometer: 11. Probe: 6 + 4 · 11 = 50 und 6 + 4 · 12 = 54, das ist mehr als 53 €.",
+       einheit="km")["idee"] = "grenze|Höchstzahl aus einer Gleichung bestimmen und abrunden"
 B.luecken("zwei_schritte", "korrektur", 2, "fehler", "fehler_detektiv",
           "Für ein Rechteck gilt U = 2 · a + 2 · b (U Umfang in cm, a und b Seiten in cm). Ein Kind berechnet b für a = 8 cm und U = 30 cm.\n" +
           "Zeile 1: Zuerst 2 · a abziehen: U − 2 · a = 2 · b.\nZeile 2: Dann durch 2 teilen: b = (U − a) : 2.\nZeile 3: Einsetzen: b = (30 − 8) : 2 = 22 : 2 = 11.\nZeile 4: Die Seite b ist 11 cm lang.\n" + ZF + "wie lang ist b richtig?",
@@ -55,21 +52,21 @@ B.zahl("zwei_schritte", "sicherung", 3, "parameter", None,
 
 # ---------------- einsetzen ----------------
 B.zahl("einsetzen", "test", 3, "transfer", "anwenden",
-       "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Lieferwagen fährt 60 km hin mit 30 km/h und zurück mit 20 km/h. Wie groß ist die Durchschnittsgeschwindigkeit der ganzen Fahrt (ganze Strecke : ganze Zeit)?",
-       24, "(60 + 60) : (60 : 30 + 60 : 20)",
-       [(25, "(30 + 20) : 2", "den Mittelwert der beiden Geschwindigkeiten gebildet, obwohl die Zeiten verschieden lang sind"),
-        (12, "60 : (60 : 30 + 60 : 20)", "nur die einfache Strecke 60 km durch die ganze Zeit geteilt"),
-        (50, "30 + 20", "die beiden Geschwindigkeiten addiert")],
-       "Die Zeiten folgen aus t = s : v: Hin 60 : 30 = 2 h, zurück 60 : 20 = 3 h. Ganze Strecke 60 + 60 = 120 km, ganze Zeit 2 + 3 = 5 h. Damit v = 120 : 5 = 24 km/h. Der Mittelwert 25 km/h stimmt nicht, denn der Lieferwagen ist bei 20 km/h länger unterwegs.",
-       einheit="km/h")["idee"] = "transfer|Durchschnittsgeschwindigkeit aus Strecke und Zeiten bei zwei Tempi"
+       "Es gilt v = s : t (v in km/h, s in km, t in h). Eine Radfahrerin fährt 12 km in 30 Minuten. Wie groß ist v?",
+       24, "12 : (30 : 60)",
+       [(0.4, "12 : 30", "die 30 Minuten als 30 Stunden eingesetzt"),
+        (360, "12 · 30", "mit 30 Minuten malgenommen statt durch die Zeit in Stunden zu teilen"),
+        (42, "12 + 30", "Strecke und Zeit addiert")],
+       "Die Zeit muss in Stunden stehen: 30 Minuten sind 0,5 h. Dann ist v = 12 : 0,5 = 24 km/h. Probe: 24 km/h · 0,5 h = 12 km.",
+       einheit="km/h")["idee"] = "einheiten|Minuten vor dem Einsetzen in Stunden umrechnen"
 B.luecken("einsetzen", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Eine Wanderin geht 3 000 m weit mit der Geschwindigkeit 6 km/h. Ein Kind berechnet die Gehzeit t. Zeile 1 schreibt nur die Angaben ab.\n" +
-          "Zeile 1: Gegeben: s = 3 000 m, v = 6 km/h. Gesucht: t.\nZeile 2: Umgestellt gilt t = s : v.\nZeile 3: Einsetzen: t = 3 000 : 6 = 500.\nZeile 4: Es sind also 500 Stunden.\n" + ZF + "wie viele Minuten dauert die Wanderung richtig?",
-          "Fehler in Zeile □, richtig: □ Minuten", [3, 30], ["3", "3 : 6 · 60"],
-          [(1, 4, "4", "Zeile 4 gewählt, weil dort das unmögliche Ergebnis steht; entstanden ist es aber schon beim Einsetzen in Zeile 3"),
-           (2, 500, "3 000 : 6", "mit den Zahlen aus der Aufgabe weitergerechnet, ohne m in km umzuwandeln"),
-           (2, 50, "0,5 · 100", "die Zeit 0,5 h richtig berechnet, aber als 50 Minuten statt 30 Minuten umgerechnet")],
-          "Zeile 3 ist falsch: s steht in m, v in km/h. Mit s = 3 km ergibt sich t = 3 : 6 = 0,5 h. Das sind 0,5 · 60 = 30 Minuten. Die Einheit des Ergebnisses (500 Stunden für eine Wanderung) zeigt den Fehler.")["idee"] = "fehler|Fehler-Detektiv: Meter und Kilometer gemischt eingesetzt"
+          "Für ein Rechteck gilt A = a · b (A Fläche in cm², a und b Seiten in cm). Ein Kind berechnet b für A = 48 cm² und a = 6 cm.\n" +
+          "Zeile 1: Umgestellt gilt b = A − a.\nZeile 2: Einsetzen: b = 48 − 6.\nZeile 3: Also ist b = 42 cm.\n" + ZF + "wie lang ist b richtig?",
+          "Fehler in Zeile □, richtig: b = □ cm", [1, 8], ["1", "48 : 6"],
+          [(1, 3, "3", "Zeile 3 gewählt, weil dort das falsche Ergebnis 42 steht; der Fehler steckt aber schon in Zeile 1"),
+           (2, 42, "48 − 6", "mit der falschen Umstellung weitergerechnet"),
+           (2, 288, "48 · 6", "die Fläche mit der Seite malgenommen statt durch sie geteilt")],
+          "Zeile 1 ist falsch: Die Umkehrung des Malnehmens mit a ist das Teilen durch a, also b = A : a. Mit Zahlen: b = 48 : 6 = 8. Probe: 6 · 8 = 48.")["idee"] = "fehler|Fehler-Detektiv: beim Umstellen minus statt geteilt"
 B.zahl("einsetzen", "korrektur", 2, "parameter", None,
        "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Radfahrer fährt gleichmäßig und braucht für eine Strecke bei 12 km/h 3 Stunden. Wie viele Stunden braucht er für dieselbe Strecke bei 18 km/h?",
        2, "12 · 3 : 18",
@@ -79,16 +76,16 @@ B.zahl("einsetzen", "korrektur", 2, "parameter", None,
        "Die Strecke ist s = v · t = 12 · 3 = 36 km. Umgestellt gilt t = s : v. Bei 18 km/h ist t = 36 : 18 = 2 Stunden. Mit 18 km/h braucht er für diese Strecke weniger Zeit als mit 12 km/h.",
        einheit="h")["idee"] = "was_waere_wenn|schneller fahren, gleiche Strecke, kürzere Zeit"
 B.auswahl("einsetzen", "sicherung", 2, "begruenden", None,
-          "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Einheiten rechnet man mit wie Zahlen: km : km/h = h. Ein Kind will die Zeit t berechnen und schreibt t = s · v. Woran erkennt man an den Einheiten, dass das nicht stimmt?",
-          ["Es stimmt nicht, denn aus km · km/h wird km²/h, und das ist keine Einheit einer Zeit.",
-           "Es stimmt nicht, denn die Einheit h kommt in s · v gar nicht vor.",
-           "Es stimmt nicht, denn aus km · km/h wird km/h, und das ist keine Zeit.",
-           "Man erkennt es nicht, denn aus Geteilt wird beim Umstellen immer Mal."],
+          "Aus v = s : t soll s berechnet werden. Welche Umstellung stimmt?",
+          ["s = v · t, denn Malnehmen mit t macht das Teilen durch t rückgängig.",
+           "s = v : t, denn man teilt beide Seiten der Formel noch einmal durch t.",
+           "s = t : v, denn s und v tauschen beim Umstellen einfach die Plätze.",
+           "s = v − t, denn das Gegenteil von „durch t“ ist „minus t“."],
           0,
-          {1: "übersehen, dass h in km/h im Nenner steht",
-           2: "ein km als weggekürzt angesehen, obwohl beim Malnehmen nichts wegfällt",
-           3: "geglaubt, beim Umstellen werde jedes Geteilt zu Mal, ohne die Einheit zu prüfen"},
-          "Einheiten rechnet man mit: km · km/h = km · km : h = km²/h. Eine Zeit hat die Einheit h, also stimmt t = s · v nicht. Richtig ist t = s : v, denn km : km/h = h. Beispiel: 60 km : 30 km/h = 2 h.")["idee"] = "einheiten|Einheit des Ergebnisses prüft die Umstellung"
+          {1: ("beide Seiten durch t geteilt, obwohl s schon durch t geteilt wird", "60 : 2 : 2"),
+           2: "die Plätze von s und v getauscht, ohne die Rechenart zu beachten",
+           3: ("das Teilen durch t mit Minus t rückgängig gemacht", "30 − 2")},
+          "In v = s : t wird s durch t geteilt. Die Umkehrung des Teilens ist das Malnehmen: s = v · t. Probe: s = 60 km und t = 2 h ergeben v = 30 km/h, und 30 · 2 = 60.")["idee"] = "umkehr|Teilen wird beim Umstellen zum Malnehmen"
 B.luecken("einsetzen", "sicherung", 3, "transfer", "anwenden",
           "Für ein rechteckiges Beet gilt u = 2 · (l + b) und A = l · b (u Umfang, l Länge, b Breite in m, A Fläche in m²). Ein Beet ist 6 m lang, der Zaun rings um das Beet 26 m. Wie breit ist das Beet, und wie groß ist seine Fläche?",
           "Breite □ m, Fläche □ m²", [7, 42], ["26 : 2 − 6", "6 · (26 : 2 − 6)"],

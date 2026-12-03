@@ -1,0 +1,65 @@
+{
+  "VT3-162": {
+    "antwort": 8,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "101, wenn 2^n als 2 * n gelesen wird.",
+    "lesen": "einmal",
+    "unsicher": "keins. 2^7 = 128 ist noch nicht größer als 200, 2^8 = 256 ist es."
+  },
+  "VT3-165": {
+    "antwort": 625,
+    "unbekannte_woerter": ["Ziffer (nicht erklaert)"],
+    "zweite_lesart": "20, wenn 4 * 5 gerechnet wird, oder 1024, wenn Basis und Exponent vertauscht werden.",
+    "lesen": "einmal",
+    "unsicher": "keins. Jedes der 4 Raeder hat 5 Moeglichkeiten: 5^4 = 625."
+  },
+  "VT3-166": {
+    "antwort": 3,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "keine",
+    "lesen": "einmal",
+    "unsicher": "keins. 1^4 = 1, 2^4 = 16, 3^4 = 81."
+  },
+  "VT3-167": {
+    "antwort": {"a": 2, "b": 4},
+    "unbekannte_woerter": [],
+    "zweite_lesart": "Wenn hoch als mal gelesen wird, stimmt jedes Paar; dann wäre die Frage leer.",
+    "lesen": "zweimal",
+    "unsicher": "Ich habe alle Paare mit a kleiner b geprüft: nur 2^4 = 16 und 4^2 = 16 passen."
+  },
+  "VT3-169": {
+    "antwort": "C",
+    "unbekannte_woerter": ["Stufen (in den Karten nicht erklaert)"],
+    "zweite_lesart": "B, wenn nur die größere Basis zählt (4 gegen 3).",
+    "lesen": "zweimal",
+    "unsicher": "Fall A: 3^4 = 81, Fall B: 4^3 = 64. 81 ist größer, also hören in Fall A mehr Personen zu."
+  },
+  "VT3-170": {
+    "antwort": "B",
+    "unbekannte_woerter": ["Zahlenpaar (nicht erklaert)"],
+    "zweite_lesart": "Wer Potenz als Basis mal Exponent rechnet, sieht bei 4 und 3 nur 12 gegen 12 und findet kein Gegenbeispiel.",
+    "lesen": "zweimal",
+    "unsicher": "Bei B gilt 4^3 = 64 und 3^4 = 81: die Potenz mit der größeren Basis (4) ist die kleinere. Bei A, C und D stimmt der Satz."
+  },
+  "VT3-171": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "A (4^3), wenn Basis und Exponent vertauscht werden; oder keine Potenz passt, wenn der heutige Tag 0 nicht mitzählt (dann 3^3).",
+    "lesen": "zweimal",
+    "unsicher": "Heute ist Tag 0, nach 4 Tagen ist Tag 4. Jeden Tag mal 3 ergibt 3^4."
+  },
+  "VT3-175": {
+    "antwort": 162,
+    "unbekannte_woerter": [],
+    "zweite_lesart": "0, wenn -3^4 wie (-3)^4 gelesen wird (beides 81).",
+    "lesen": "zweimal",
+    "unsicher": "Ob die Klammer fehlt: nach der Aufgabe heißt -3^4 = -(3^4) = -81, also 81 - (-81) = 162."
+  },
+  "VT3-176": {
+    "antwort": "C",
+    "unbekannte_woerter": [],
+    "zweite_lesart": "A, wenn -3^2 als x^2 gelesen wird; dann scheint -9 zu passen.",
+    "lesen": "zweimal",
+    "unsicher": "keins. Jede ganze Zahl mal sich selbst ergibt 0 oder eine positive Zahl."
+  }
+}

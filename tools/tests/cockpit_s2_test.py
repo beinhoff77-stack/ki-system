@@ -1,0 +1,285 @@
+"""Test für COCKPIT-S2 (Lehrer-Cockpit Schritt 2): tools/tests/cockpit_s2_einspielen.py, Migration 20261222_cockpit_s2.sql, Pakete aus/cockpit_s2_*.sql.
+
+Teil 1: Pakete auf dem Stand, eine do-Anweisung, kein DROP/DELETE/BEGIN/COMMIT, mischkarten_waehlen wird nicht angefasst.
+Teil 2 (lokales PostgreSQL, NACHBAU mit erfundenen Daten – NICHT die echte Datenbank):
+  Nachbau = WD-6-Nachbau (tools/tests/wd6_test.py: Mischkarten, Wiederholung, karte_buchen) + WD-6 eingespielt + echter Wertungstrigger (I-3:
+  versuch_karte, offene_entscheiden, versuch_buchen; Buchung der Expedition als Stummel) + Voraussetzungen von COCKPIT-S1 + COCKPIT-S1 eingespielt.
+  mischkarten ohne Besprechung: Probelauf in vielen zufälligen Lagen (fällig/nicht fällig, Stau, Fehlerkarten) – Ausgabe vorher = nachher.
+  Einspielen, Zweitlauf. Besprechung: aufnehmen (anfrage_id, Wiederholung, andere Anfrage gleiche ID), Neue Aufgabe, in_besprechung, Besprechung lesen
+  (Fehler-Aufgaben ohne Antwort des Kindes), entfernen, besprochen (Ablage), Nachprüfungskarte vorn (Vorrang vor fällig), je Etappe/Tag eine,
+  Tageshöchstzahl, Zurücknehmen nur ohne Antwort und nur letzte Besprechung, Nachprüfung zählt Erstantwort je Lerntag (2. Anlauf nicht; Neue Aufgabe
+  nicht), bestanden -> verschwindet, nicht bestanden, überfällig, neuer Fehler -> wieder da; Rechte; Abbruchfälle.
+Aufruf: python3 -I tools/tests/cockpit_s2_test.py   (endet mit OK)
+"""
+import json
+import random
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent.parent
+sys.path.insert(0, str(WURZEL / 'tools/tests'))
+import cockpit_s2_einspielen as E  # noqa: E402
+import cockpit_s1_test as C1T  # noqa: E402
+import wd6_test as W6T  # noqa: E402
+import regelbezug_sql_test as T  # noqa: E402
+
+AUS = WURZEL / 'tools/tests/aus'
+text, j, fehlerzeile, funktion = W6T.text, W6T.j, W6T.fehlerzeile, C1T.funktion
+
+
+def teil1():
+    p = subprocess.run([sys.executable, '-I', 'tools/tests/cockpit_s2_einspielen.py', '--pruefen'], capture_output=True, text=True, cwd=str(WURZEL))
+    assert p.returncode == 0, p.stderr
+    probe = (AUS / 'cockpit_s2_probe.sql').read_text(encoding='utf-8')
+    einsp = (AUS / 'cockpit_s2_einspielen.sql').read_text(encoding='utf-8')
+    assert E.MIGRATION.read_text(encoding='utf-8') == einsp and 'COCKPIT-S2 PROBELAUF %s' in probe and 'PROBELAUF' not in einsp
+    for t in (einsp, probe):
+        code = '\n'.join(z for z in t.split('\n') if not z.lstrip().startswith('--'))
+        assert not re.search(r'(?i)\b(drop|delete)\b', code)
+        assert not re.search(r'(?im)^\s*(begin|commit|rollback)\s*;', code)
+        assert code.strip().startswith('do $ck2$') and code.strip().endswith('end $ck2$;')
+        assert 'function schule.mischkarten_waehlen' not in code and 'create trigger' not in code
+    print('Teil 1 bestanden: Pakete auf dem Stand, eine do-Anweisung, kein DROP/DELETE, mischkarten_waehlen und Trigger unberührt')
+    return probe, einsp
+
+
+EXTRA = r"""
+alter table schule.aufgabe add column antworten jsonb, add column loesung jsonb default '{"wert": 1}', add column loesungsweg text;
+alter table schule.versuch add column dauer_ms integer, add column dauer_unterbrochen boolean;
+alter table schule.testsitzung add column flug_geschafft boolean;
+create table schule.thema (id bigint primary key, schluessel text not null, unterthema text, fach text default 'Mathematik');
+create table schule.etappe_text (thema_id bigint, lernziel text, kann text, primary key (thema_id, lernziel));
+create table schule.aufgabe_regel (aufgabe_id bigint primary key, regel text not null, am timestamptz not null default now());
+insert into schule.aufgabe_regel values (101, 'rr.test.regel');
+insert into schule.thema values (1, 'flug10', 'Flug Zehn'), (2, 'flug11', 'Flug Elf'), (3, 'flug12', 'Flug Zwölf');
+update schule.einheit set thema_id = id - 9 where id in (10, 11, 12);
+insert into schule.etappe_text values (1, 'A', 'Du kannst A');
+create role council_mcp nologin;
+create schema if not exists api;
+create function schule.wer_tn(p text) returns bigint language plpgsql set search_path to '' as $$
+begin if p not in ('eltern', 'kind', 'fremd') then raise exception 'Nicht angemeldet' using errcode = 'P0001'; end if; return 1; end $$;
+create function schule.ist_leiter(p text) returns boolean language sql set search_path to '' as $$ select p in ('eltern', 'fremd') $$;
+create function schule.zugriff(p text, l bigint) returns bigint language plpgsql set search_path to '' as $$
+begin if p = 'fremd' then raise exception 'Kein Zugriff auf diesen Lernenden' using errcode = 'P0001'; end if; return l; end $$;
+create function schule.ww_von(p text) returns text language sql set search_path to '' as $$ select 'eltern:App' $$;
+create or replace function schule.expedition_buchen(p_l bigint, p_aufgabe bigint, p_richtig boolean, p_hilfe smallint, p_anlauf smallint, p_zeit timestamptz)
+ returns void language sql set search_path to '' as $$ select $$;
+-- weitere Aufgaben in Etappe A (Stufe 2/3), damit es eine ungesehene „Neue Aufgabe“ und eigene Nachprüfungsaufgaben gibt
+insert into schule.aufgabe (id, einheit_id, variante_gruppe, stufe, zaehlt, pool) values
+  (104, 10, 'A', 2, null, 'uebung'), (105, 10, 'A', 3, null, 'uebung'), (106, 10, 'A', 2, null, 'uebung'), (107, 10, 'A', 3, null, 'uebung'),
+  (114, 10, 'B', 2, null, 'uebung'), (115, 10, 'B', 3, null, 'uebung'), (124, 10, 'C', 2, null, 'uebung'), (125, 10, 'C', 3, null, 'uebung');
+"""
+
+
+def nachbau(pg):
+    pg.sql(W6T.nachbau_sql() + W6T.GRUND)
+    pg.paket((AUS / 'wd6_einspielen.sql').read_text(encoding='utf-8'))
+    # echter Wertungstrigger (I-3) statt des Buchungs-Stummels; Buchung wie live über versuch_buchen
+    pg.sql(EXTRA
+           + funktion('20261202_bd_s2_bedingung_ausgabe.sql', 'create or replace function schule.loesung_sicht(') + '\n'
+           + funktion('20261123_lw_s_wackelt_status.sql', 'create or replace function schule.fehler_endgueltig_am(') + '\n'
+           + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.versuch_buchen(') + '\n'
+           + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.offene_entscheiden(') + '\n'
+           + funktion('20261120_i3_lernregeln_nachpruefung.sql', 'create or replace function schule.versuch_karte(') + '\n')
+    pg.paket((AUS / 'cockpit_s1_einspielen.sql').read_text(encoding='utf-8'))
+
+
+def v(l, a, richtig=True, tage=0, minuten=0, anlauf=None, misch=False, hilfe=0, ts=None):
+    return (f"insert into schule.versuch (lernender_id, aufgabe_id, richtig, hilfe, anlauf, misch, testsitzung_id, am, client_id, antwort) values "
+            f"({l}, {a}, {str(richtig).lower()}, {hilfe}, {'null' if anlauf is None else anlauf}, {str(misch).lower()}, {'null' if ts is None else ts}, "
+            f"now() - interval '{tage} days {minuten} minutes', gen_random_uuid()::text, '{{\"wert\": \"7\"}}');")
+
+
+def api(pg, f, daten, schl='eltern', fehler=None):
+    sql = f"select api.{f}('{schl}', {E.sq(json.dumps(daten))}::jsonb);"
+    return pg.sql(sql, fehler) if fehler else j(pg, sql)
+
+
+def etappen(c):
+    return {(f['einheit_id'], e['lernziel']): e for f in c['fluege'] for e in f['etappen']}
+
+
+def lage_zufall(pg, rnd):
+    """zufällige Lage der Karten von Kind 1 und Testkind 3 (gelandet, fällig seit n Tagen, nicht fällig, Stufe) und offene Ausgaben"""
+    sql = ["delete from schule.misch_ausgabe;" if False else "update schule.misch_ausgabe set verfallen_am = now() where verfallen_am is null and eingeloest_am is null;"]
+    for l in (1, 3):
+        for e, lz in ((10, 'A'), (10, 'B'), (10, 'C'), (11, 'X'), (11, 'Y'), (12, 'P'), (12, 'R')):
+            w = rnd.random()
+            if w < 0.25:
+                sql.append(f"update schule.karte_stand set sitzt = false where lernender_id = {l} and einheit_id = {e} and lernziel = '{lz}';")
+            elif w < 0.65:
+                sql.append(W6T.karte(l, e, lz, tage_faellig=rnd.randint(0, 9), stufe=rnd.randint(0, 3)))
+            else:
+                sql.append(W6T.karte(l, e, lz, nicht_faellig=True, stufe=rnd.randint(0, 3)))
+    sql.append(f"update schule.regel set wert = '{rnd.choice([0, 0, 1])}' where schluessel = 'fehlerkarten_an';")
+    pg.sql('\n'.join(sql))
+
+
+def teil2(probe, einsp):
+    pg = T.PG(T.pg_bin())
+    fa = []
+    try:
+        nachbau(pg)
+        # Kind 1 hat schon gelernt (aktueller Flug 10): Übungsantworten, damit mischkarten im Vergleich läuft
+        pg.sql(v(1, 101, True, tage=2) + v(3, 101, True, tage=2))
+        # ---------- mischkarten ohne Besprechung: vorher = nachher, viele zufällige Lagen (Probelauf vergleicht je Kind) ----------
+        rnd = random.Random(1361)
+        for i in range(int(__import__('os').environ.get('CK2_LAGEN', '12'))):
+            lage_zufall(pg, rnd)
+            out = fehlerzeile(pg.paket(probe, 'ERROR:'))
+            m = re.search(r'mischkarten ohne Besprechung gleich (\d+)/(\d+)', out)
+            assert m and m.group(1) == m.group(2) and int(m.group(2)) == 2, out
+        assert 'COCKPIT-S2 PROBELAUF bestanden – angewandt' in out, out
+        assert len(out[out.index('COCKPIT-S2 PROBELAUF'):]) < 600
+        fa.append('mischkarten ohne Besprechung: 12 zufällige Lagen × 2 Kinder, Ausgabe vorher = nachher; Probelauf bestanden, < 600 Zeichen')
+        out2 = fehlerzeile(pg.sql(f"do $u$ begin begin execute $p${probe}$p$; exception when others then raise exception '%', sqlerrm; end; end $u$;", 'ERROR:'))
+        assert out2[out2.index('COCKPIT-S2 PROBELAUF'):].split(';')[0] == out[out.index('COCKPIT-S2 PROBELAUF'):].split(';')[0]
+        fa.append('Probelauf auch in einer umschließenden Untertransaktion')
+
+        out = pg.paket(einsp)
+        assert 'COCKPIT-S2 eingespielt – Regeln neu angelegt: 3; mischkarten ohne Besprechung gleich 2/2' in out, out[-500:]
+        z = lambda: text(pg, "select md5(string_agg(p.oid::regprocedure::text || md5(p.prosrc), '|' order by 1)) from pg_proc p where p.pronamespace in ('schule'::regnamespace, 'api'::regnamespace);")  # noqa: E731
+        z1 = z()
+        assert 'schon eingespielt, nichts geändert' in pg.paket(einsp) and z() == z1
+        assert 'war schon eingespielt' in fehlerzeile(pg.paket(probe, 'ERROR:'))
+        fa.append('Einspielen; Zweitlauf und Probe danach ändern nichts')
+
+        # ---------- Besprechung ----------
+        pg.sql("update schule.regel set wert = '0' where schluessel = 'fehlerkarten_an';")
+        # Fehler in A (zwei Aufgaben, endgültig: ohne zweite Chance), in B einer, in C einer (vor Tagen); danach die Karten (gelandet, A/B/C nicht fällig)
+        pg.sql(v(1, 101, False, tage=8) + v(1, 102, False, tage=7) + v(1, 111, False, tage=7) + v(1, 121, False, tage=9))
+        pg.sql(W6T.karte(1, 10, 'A', nicht_faellig=True, stufe=2) + W6T.karte(1, 10, 'B', nicht_faellig=True, stufe=2) + W6T.karte(1, 10, 'C', nicht_faellig=True, stufe=2)
+               + W6T.karte(1, 11, 'X', tage_faellig=3, stufe=1))
+        c = j(pg, "select schule.cockpit_lesen(1);")
+        assert etappen(c)[(10, 'A')]['zustand'] == 'zu_besprechen' and c['besprechung'] == {'offen': None, 'fruehere': 0}, (etappen(c)[(10, 'A')], c['besprechung'])
+        api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 10, 'lernziel': 'A'}, fehler='anfrage_id')
+        r = api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 10, 'lernziel': 'A', 'anfrage_id': 'seite-0001'})
+        bid = r['besprechung_id']
+        assert r['geaendert'] and bid
+        r2 = api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 10, 'lernziel': 'A', 'anfrage_id': 'seite-0001'})
+        assert r2['wiederholt'] and not r2['geaendert'] and r2['besprechung_id'] == bid
+        api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 10, 'lernziel': 'B', 'anfrage_id': 'seite-0001'}, fehler='schon für eine andere Anfrage')
+        for lz, an in (('B', 'seite-0002'), ('C', 'seite-0003')):
+            assert api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 10, 'lernziel': lz, 'anfrage_id': an})['besprechung_id'] == bid
+        e = etappen(j(pg, "select schule.cockpit_lesen(1);"))
+        assert e[(10, 'A')]['zustand'] == 'in_besprechung' and e[(10, 'A')]['besprechung']['zustand_vorher'] == 'zu_besprechen', e[(10, 'A')]
+        b = api(pg, 'schule_cockpit_besprechung_lesen', {'lernender_id': 1})['besprechung']
+        ea = next(x for x in b['etappen'] if x['lernziel'] == 'A')
+        assert sorted(f['id'] for f in ea['fehler_aufgaben']) == [101, 102] and not any('antwort' in f or 'erst_antwort' in f for f in ea['fehler_aufgaben']) and ea['kann'] == 'Du kannst A', ea
+        assert ea['neue_aufgabe']['id'] in (104, 106) and 'schon_gesehen_am' not in ea['neue_aufgabe'] and ea['erklaerung'] == {'einheit_id': 10, 'lernziel': 'A'}
+        neue_a = ea['neue_aufgabe']['id']
+        # entfernen (C) und wieder aufnehmen geht; Rechte
+        assert api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 10, 'lernziel': 'C', 'anfrage_id': 'seite-0004', 'entfernen': True})['geaendert']
+        api(pg, 'schule_cockpit_besprechung_lesen', {'lernender_id': 1}, schl='kind', fehler='Nur Eltern/Lehrer')
+        api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': bid, 'einheit_id': 10, 'lernziel': 'A', 'anfrage_id': 'x-00000001'}, schl='fremd', fehler='Kein Zugriff')
+        fa.append('Besprechung: aufnehmen (legt an), anfrage_id idempotent / andere Anfrage abgewiesen, in_besprechung, Fehler-Aufgaben ohne Antwort, Neue Aufgabe ungesehen, entfernen, Rechte')
+
+        # besprochen A und B -> Ablage; Fehler erledigt; Zustand besprochen (unten)
+        r = api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': bid, 'einheit_id': 10, 'lernziel': 'A', 'anfrage_id': 'seite-0005'})
+        assert r['geaendert'] and not r['abgelegt']
+        r = api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': bid, 'einheit_id': 10, 'lernziel': 'B', 'anfrage_id': 'seite-0006'})
+        assert r['abgelegt'] is True
+        c = j(pg, "select schule.cockpit_lesen(1);")
+        e = etappen(c)
+        assert e[(10, 'A')]['zustand'] == 'besprochen' and e[(10, 'A')]['bereich'] == 'unten' and e[(10, 'A')]['falsch'] == 0, e[(10, 'A')]
+        assert e[(10, 'A')]['verlauf']['besprochen_anzahl'] == 1 and e[(10, 'A')]['verlauf']['nachpruefung']['soll'] == 3
+        assert c['besprechung'] == {'offen': None, 'fruehere': 1}, c['besprechung']
+        fa.append('Besprochen: Fehler erledigt, unten als besprochen mit Verlauf; Besprechung abgelegt, frühere zählen')
+
+        # Nachprüfungskarten: Vorrang vor fällig (X ist fällig), je Etappe eine, nicht die Neue Aufgabe, Stufe >= Fehlerstufe
+        mk = j(pg, "select schule.mischkarten(1, 10, 8);")
+        np = [x for x in mk if x.get('nachpruefung')]
+        assert [x['rang'] for x in np] == [1, 2] and {x['einheit_id'] for x in np} == {10} and all(x['id'] != neue_a for x in np), mk
+        assert mk[2].get('faellig') is True and not mk[2].get('nachpruefung'), mk   # danach die fälligen Wiederholungen
+        assert text(pg, "select count(*) from schule.misch_ausgabe where lernender_id = 1 and eingeloest_am is null and verfallen_am is null and aufgabe_id in ("
+                        + ', '.join(str(x['id']) for x in np) + ");") == '2'
+        # Tageshöchstzahl 1: nur eine Nachprüfungskarte (die ältere Besprechung zuerst)
+        pg.sql("update schule.regel set wert = '1' where schluessel = 'cockpit_nachpruefung_je_lerntag';")
+        assert jsonb_len(j(pg, "select schule.cockpit_np_karten(1, 10);")) == 0, 'offene Ausgaben zählen mit'
+        pg.sql("update schule.misch_ausgabe set verfallen_am = now() where lernender_id = 1 and eingeloest_am is null;")
+        assert jsonb_len(j(pg, "select schule.cockpit_np_karten(1, 10);")) == 1
+        pg.sql("update schule.regel set wert = '3' where schluessel = 'cockpit_nachpruefung_je_lerntag';")
+        fa.append('Nachprüfungskarten vor der fälligen Wiederholung (rang 1, 2), je Etappe eine, ohne Neue Aufgabe; Tageshöchstzahl mit offenen Ausgaben')
+
+        # Antwort heute in A (Mischkarte, richtig): gezählt 1 -> Zustand nachpruefung; heute keine weitere Karte für A; Zurücknehmen geht nicht mehr
+        np_a = next(x['id'] for x in np if text(pg, f"select variante_gruppe from schule.aufgabe where id = {x['id']};") == 'A')
+        pg.sql(v(1, np_a, True, misch=True, anlauf=1))
+        e = etappen(j(pg, "select schule.cockpit_lesen(1);"))
+        assert e[(10, 'A')]['zustand'] == 'nachpruefung' and e[(10, 'A')]['verlauf']['nachpruefung']['gezaehlt'] == 1, e[(10, 'A')]
+        assert all(x['lernziel'] != 'A' for x in j(pg, "select schule.cockpit_np_karten(1, 10);") for _ in [0] if 'lernziel' in x)
+        assert not any(text(pg, f"select variante_gruppe from schule.aufgabe where id = {x['id']};") == 'A' for x in j(pg, "select schule.cockpit_np_karten(1, 10);"))
+        api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': bid, 'einheit_id': 10, 'lernziel': 'A', 'anfrage_id': 'seite-0007', 'zurueck': True},
+            fehler='Nachprüfung läuft schon')
+        # B: Zurücknehmen geht (keine Antwort seither, letzte Besprechung) -> Besprechung wieder offen; dann wieder besprochen
+        r = api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': bid, 'einheit_id': 10, 'lernziel': 'B', 'anfrage_id': 'seite-0008', 'zurueck': True})
+        assert r['geaendert'] and j(pg, "select schule.cockpit_lesen(1);")['besprechung']['offen']['id'] == bid
+        assert api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': bid, 'einheit_id': 10, 'lernziel': 'B', 'anfrage_id': 'seite-0009'})['abgelegt']
+        fa.append('Antwort zählt (nachpruefung 1/3), heute keine zweite Karte der Etappe; Zurücknehmen: nach Antwort abgewiesen, ohne Antwort erlaubt (wieder offen)')
+
+        # Nachprüfung über Tage: A besprochen vor 5 Tagen; Antworten vor 4 und 3 Tagen richtig, dazu die richtige Übungsantwort vor 2 Tagen (zählt als
+        # Wiederholungsfrage mit) = 3/3 bestanden -> A verschwindet; die Antwort von heute ist die vierte und zählt nicht mehr
+        pg.sql("update schule.cockpit_besprechung_etappe set besprochen_am = now() - interval '5 days' where lernender_id = 1 and lernziel = 'A';")
+        pg.sql(v(1, 105, True, tage=4, anlauf=1) + v(1, 106, True, tage=4, minuten=-5, anlauf=1) + v(1, 107, True, tage=3, anlauf=1))
+        np_a = j(pg, "select np from schule.cockpit_besprochen_stand(1) where lernziel = 'A';")
+        assert np_a['status'] == 'bestanden' and np_a['gezaehlt'] == 3 and len({x['tag'] for x in np_a['antworten']}) == 3, np_a
+        assert (10, 'A') not in etappen(j(pg, "select schule.cockpit_lesen(1);"))
+        fa.append('Nachprüfung: je Lerntag die erste Erstantwort, 3/3 richtig -> bestanden, Etappe verschwindet (Verlauf bleibt gespeichert)')
+
+        # B: 1. Anlauf falsch, 2. Anlauf richtig (selbst berichtigt) -> nicht bestanden, kein neuer Fehler (unten)
+        pg.sql("update schule.cockpit_besprechung_etappe set besprochen_am = now() - interval '3 days' where lernender_id = 1 and lernziel = 'B';")
+        pg.sql(v(1, 114, False, minuten=-1, anlauf=1))   # in Echtzeit (nach allen bisherigen Antworten): der Wertungstrigger lässt den 1. Anlauf offen
+        pg.sql(v(1, 114, True, minuten=-2, anlauf=2))
+        e = etappen(j(pg, "select schule.cockpit_lesen(1);"))
+        assert e[(10, 'B')]['zustand'] == 'nachpruefung_nicht_bestanden' and e[(10, 'B')]['bereich'] == 'unten', e[(10, 'B')]
+        # neuer endgültiger Fehler in B -> wieder da (oben) mit Verlauf
+        pg.sql(v(1, 115, False, minuten=30))
+        e = etappen(j(pg, "select schule.cockpit_lesen(1);"))
+        assert e[(10, 'B')]['zustand'] == 'wieder_da' and e[(10, 'B')]['bereich'] == 'oben' and e[(10, 'B')]['verlauf']['besprochen_anzahl'] == 1, e[(10, 'B')]
+        fa.append('Selbst berichtigt in der Nachprüfung -> nicht bestanden (unten); neuer Fehler -> wieder da (oben) mit Verlauf')
+
+        # C: neue Besprechung, besprochen vor 8 Tagen (nach dem Fehler vor 9 Tagen), keine Antwort -> überfällig (bleibt offen, Karte kommt weiter)
+        r = api(pg, 'schule_cockpit_besprechung_etappe', {'lernender_id': 1, 'einheit_id': 10, 'lernziel': 'C', 'anfrage_id': 'seite-0010'})
+        assert r['besprechung_id'] != bid
+        api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': r['besprechung_id'], 'einheit_id': 10, 'lernziel': 'C', 'anfrage_id': 'seite-0011'})
+        pg.sql("update schule.cockpit_besprechung_etappe set besprochen_am = now() - interval '8 days' where lernender_id = 1 and lernziel = 'C' and besprochen_am is not null;")
+        pg.sql("update schule.regel set wert = '5' where schluessel = 'cockpit_nachpruefung_lerntage';")   # Frist 5 Lerntage, seither 8 -> überfällig
+        e = etappen(j(pg, "select schule.cockpit_lesen(1);"))
+        assert e[(10, 'C')]['zustand'] == 'nachpruefung_ueberfaellig' and e[(10, 'C')]['verlauf']['nachpruefung']['ueberfaellig'], e.get((10, 'C'))
+        assert any(text(pg, f"select variante_gruppe from schule.aufgabe where id = {x['id']};") == 'C' for x in j(pg, "select schule.cockpit_np_karten(1, 10);"))
+        # Zurücknehmen in einer älteren Besprechung: abgewiesen
+        api(pg, 'schule_cockpit_besprochen', {'lernender_id': 1, 'besprechung_id': bid, 'einheit_id': 10, 'lernziel': 'B', 'anfrage_id': 'seite-0012', 'zurueck': True},
+            fehler='nur in der zuletzt angelegten')
+        fr = api(pg, 'schule_cockpit_besprechung_lesen', {'lernender_id': 1, 'besprechung_id': bid})
+        assert fr['besprechung']['offen'] is False and len(fr['fruehere']) == 2, fr['fruehere']
+        fa.append('überfällig: bleibt offen, Karte kommt weiter; Zurücknehmen nur in der letzten Besprechung; frühere Besprechung lesbar')
+
+        def negativ(vor, erwartet, was):
+            out = pg.sql(f"do $n$ begin {vor} execute $p${einsp}$p$; raise exception 'NEGATIV DURCHGELAUFEN'; end $n$;", 'ERROR:')
+            assert erwartet in fehlerzeile(out), (was, fehlerzeile(out)[:600])
+            fa.append(f'Abbruch: {was}')
+        negativ("create or replace function schule.mischkarten_waehlen(p_lernender bigint, p_einheit bigint, p_anzahl integer default 8) returns jsonb "
+                "language sql volatile set search_path to '' as $f$ select '[]'::jsonb $f$;", 'mischkarten_waehlen hat nicht den geprüften Stand', 'mischkarten_waehlen anders')
+        negativ("alter table schule.cockpit_anfrage rename column am to am_x;", 'anders gebaut', 'Tabelle anders')
+        negativ("update schule.regel set wert = '0' where schluessel = 'cockpit_nachpruefung_anzahl';", 'ungültigen Wert', 'Regel ungültig')
+    finally:
+        pg.ende()
+    return fa
+
+
+def jsonb_len(x):
+    return len(x)
+
+
+def main():
+    probe, einsp = teil1()
+    if not T.pg_bin():
+        print('Teil 2 übersprungen: kein lokales PostgreSQL'); return
+    for z in teil2(probe, einsp):
+        print('  ok –', z)
+    print('OK')
+
+
+if __name__ == '__main__':
+    main()

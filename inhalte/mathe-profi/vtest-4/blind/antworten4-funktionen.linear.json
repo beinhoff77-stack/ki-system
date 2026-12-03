@@ -1,0 +1,20 @@
+{
+"VT4-002": {"antwort": [2, -2], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"},
+"VT4-006": {"antwort": [-2, -7], "unbekannte_woerter": [], "zweite_lesart": "Wer die Stufe kippt und 3 nach links und 2 nach unten geht, landet bei (-5 | -4).", "lesen": "einmal", "unsicher": "mittel: Die Steigung muss ich aus den Gitterpunkten im Bild ablesen; das Bild ist hier nur beschrieben."},
+"VT4-007": {"antwort": [2, 3, 3], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"},
+"VT4-011": {"antwort": 18, "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "mittel: Ich muss erst m aus A und B bestimmen und dann c und d über die Gerade ausrechnen."},
+"VT4-012": {"antwort": [2, -2], "unbekannte_woerter": [], "zweite_lesart": "Liest man Höhenunterschied nur als Abstand ohne Vorzeichen, ergibt sich m = 2 (andere Antwort).", "lesen": "einmal", "unsicher": "leicht"},
+"VT4-017": {"antwort": [4, 32], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"},
+"VT4-022": {"antwort": [3, 10], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "mittel: Ich muss t aus der Gleichung 4 = -6 + t ausrechnen, also die Zahl auf die andere Seite bringen."},
+"VT4-023": {"antwort": 3, "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"},
+"VT4-026": {"antwort": 22, "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "schwer: Erst c aus dem Punkt bei x = 4 bestimmen, dann y = 0 für die x-Achse setzen."},
+"VT4-027": {"antwort": [2, 4], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "mittel: Beim Umformen muss ich die Zahlen auf beiden Seiten richtig verschieben."},
+"VT4-029": {"antwort": 6, "unbekannte_woerter": [], "zweite_lesart": "Der Schnittpunkt auf der y-Achse (x = 0) würde c = -6 ergeben; der Text schließt das aber aus.", "lesen": "einmal", "unsicher": "mittel: Ich muss zuerst den Schnittpunkt auf der x-Achse über y = 0 finden, bevor ich c bestimme."},
+"VT4-032": {"antwort": [3, -1], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"},
+"VT4-036": {"antwort": [3, 23], "unbekannte_woerter": ["ausmultiplizieren (die Klammer (k + 1) · 2 auflösen): das Wort steht nicht in diesen Karten"], "zweite_lesart": "", "lesen": "einmal", "unsicher": "schwer: Ich habe die Klammer mit 2 malgenommen, das zeigen die Karten nicht. Danach muss ich k ausrechnen und erst dann y bei x = 5 bestimmen."},
+"VT4-037": {"antwort": [2, 11], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "mittel: Beim Einsetzen von -2 für k muss ich ein doppeltes Minus richtig auflösen."},
+"VT4-042": {"antwort": [2, 4], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "mittel: Die Steigung ist der ganze Faktor (2k - 8), nicht nur k; das muss ich selbst erkennen."},
+"VT4-046": {"antwort": [2, 5, -3], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "schwer: Z ist der Schnittpunkt von g und h. Die Form y = m · (x - 2) + 5 habe ich selbst aufgestellt, Karte 10 zeigt nur die Form mit (x - 1) und 3."},
+"VT4-047": {"antwort": [3, -4, -1], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "mittel: Bei x + 4 = 0 muss ich das Vorzeichen umdrehen, also x = -4."},
+"VT4-052": {"antwort": [2, 60], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"}
+}

@@ -1,0 +1,7 @@
+{
+"VT4-067": {"antwort": [2, 6], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"},
+"VT4-071": {"antwort": 0.15, "unbekannte_woerter": ["Dezimalzahl: das Wort steht nicht in den Karten (0,24 kommt dort nur als Beispiel vor)"], "zweite_lesart": "Rechnet man nur die beiden Anteile 0,24 und 0,12 zusammen und teilt durch 2, kommt 0,18 heraus (andere Antwort); der Text sagt aber „bei allen Würfen zusammen“.", "lesen": "einmal", "unsicher": "mittel: Ich muss 200 Würfe und 30 Sechsen zusammenzählen, nicht die Anteile mitteln."},
+"VT4-072": {"antwort": [2, 25], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "leicht"},
+"VT4-076": {"antwort": 7, "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "schwer: Die Zahl der Kinder mit beidem habe ich über 17 + 15 - 24 = 8 berechnet; Karte 7 zeigt nur eine ähnliche Rechnung mit Abzug."},
+"VT4-077": {"antwort": [3, 8], "unbekannte_woerter": [], "zweite_lesart": "", "lesen": "einmal", "unsicher": "mittel: Karte 7 zeigt nur zwei Würfe; den dritten Wurf habe ich aus dem Muster 2 · 2 · 2 geschlossen."}
+}

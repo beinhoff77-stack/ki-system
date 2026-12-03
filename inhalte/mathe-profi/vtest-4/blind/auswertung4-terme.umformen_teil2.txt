@@ -1,0 +1,11 @@
+VT4-058: KEINE ANTWORT
+VT4-059: KEINE ANTWORT
+VT4-060: KEINE ANTWORT
+VT4-063: KEINE ANTWORT
+VT4-064: KEINE ANTWORT
+VT4-065: KEINE ANTWORT
+VT4-056: ok  Soll [3.0, 4.0] Ist [3.0, 4.0] | unbekannte Wörter [] | zweite Lesart Ohne die Angabe, dass a kleiner als b ist, wuerde auch a = 4 und b = 3 passen (andere Antwort). | einmal gelesen
+VT4-057: ok  Soll [2.0, -10.0] Ist [2.0, -10.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-061: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-062: ok  Soll [1.0, 4.0] Ist [1.0, 4.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+4 Aufgaben, 7 mit Befund

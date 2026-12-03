@@ -1,0 +1,16 @@
+VT4-066: KEINE ANTWORT
+VT4-068: KEINE ANTWORT
+VT4-069: KEINE ANTWORT
+VT4-070: KEINE ANTWORT
+VT4-073: KEINE ANTWORT
+VT4-074: KEINE ANTWORT
+VT4-075: KEINE ANTWORT
+VT4-078: KEINE ANTWORT
+VT4-079: KEINE ANTWORT
+VT4-080: KEINE ANTWORT
+VT4-067: ok  Soll [2.0, 6.0] Ist [2.0, 6.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-071: ok  Soll 0.15 Ist 0.15 | unbekannte Wörter ['Dezimalzahl: das Wort steht nicht in den Karten (0,24 kommt dort nur als Beispiel vor)'] | zweite Lesart Rechnet man nur die beiden Anteile 0,24 und 0,12 zusammen und teilt durch 2, kommt 0,18 heraus (andere Antwort); der Text sagt aber „bei allen Würfen zusammen“. | einmal gelesen
+VT4-072: ok  Soll [2.0, 25.0] Ist [2.0, 25.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-076: ok  Soll 7.0 Ist 7.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT4-077: ok  Soll [3.0, 8.0] Ist [3.0, 8.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+5 Aufgaben, 11 mit Befund

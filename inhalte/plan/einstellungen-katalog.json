@@ -1,29 +1,42 @@
 {
  "meta": {
   "titel": "Katalog der einstellbaren Serverregeln (Einstellungsseite für den Lehrer)",
-  "stand": "2026-12-03",
-  "status": "Entwurf – nichts gebaut, nichts eingespielt",
+  "stand": "2026-12-04",
+  "status": "Entwurf – nichts gebaut, nichts eingespielt; berichtigt laut Gegenprüfung 1403",
   "geltung": "Alle Werte gelten gemeinsam für alle Kinder (Tabelle schule.regel: schluessel, wert jsonb, hinweis).",
   "grundsaetze": [
    "Innere Regeln (Sperrfristen, Stau-Takt, Erlass) bleiben außen vor.",
    "Je Wert ein erlaubter Bereich, ein Standard mit „Zurücksetzen“, jede Änderung mit Datum.",
-   "standard = heutiger Wert (Entscheidung des Nutzers 3.12.2026, auch für cockpit_lerntage = 20). Wo der Wert beim Einspielen anders war, steht er in repo_standard.",
-   "bereich_geschaetzt = true: Bereich vom Verfasser vorgeschlagen, nicht im Repo oder in einer Entscheidung belegt."
+   "standard = heutiger Wert (Entscheidung des Nutzers 3.12.2026, auch cockpit_lerntage = 20; der SQL-Rückfallwert im Code ist noch 10). Wo der Wert beim Einspielen anders war, steht er in repo_standard.",
+   "Die Bereiche sind für Fassung 1 festgelegt (Gegenprüfung 1403); bereich_geschaetzt = true bleibt nur, wo ein Bereich nicht festgelegt ist.",
+   "Abhängige Werte (block) werden in EINEM Aufruf gemeinsam gespeichert; der Server prüft den ganzen Zielzustand."
   ],
   "felder": {
-   "einstellbar": "ja | spaeter (nicht in Fassung 1, mit Grund) | nein-innere-Regel | nein-technisch",
-   "typ": "zahl | zahl_oder_aus | anteil (0–1, Anzeige in %) | schalter (0/1) | schalter3 (0 aus, 1 an, 2 nur Testkind) | datum | zahlenliste | liste_auswahl | objekt | text",
+   "einstellbar": "ja | spaeter (nicht in Fassung 1) | nein-gesperrt (sichtbar, gesperrt) | nein-innere-Regel | nein-technisch",
+   "typ": "zahl | zahl_oder_aus (aus_wert: null oder 0) | anteil | schalter (json_typ: zahl 0/1 oder boolean) | schalter3 (0 aus, 1 an, 2 nur Testkind) | datum | zahlenliste | liste_auswahl | objekt | text",
+   "stufe": "1 | 2 | 3 = Stufe der Schreibfreigabe (bis dahin gesperrt sichtbar)",
+   "block": "gleiche Kennung = gemeinsam speichern",
    "wirkung_ab": "sofort | nächster Lerntag | nur neue Fälle | unklar",
-   "risiko": "niedrig | mittel | hoch (bei hoch: Rückfrage vor dem Speichern)",
+   "risiko": "niedrig | mittel | hoch (bei hoch: Rückfrage, Server verlangt bestaetigt=true)",
    "abhaengigkeit.art": "hart = Server und Maske prüfen; weich = nur Hinweis"
+  },
+  "stufen": {
+   "1": "Anzeigegrenzen des Cockpits und alle Sterne-Tarife",
+   "2": "Üben und Landung, Wiederholung, Tests (drei Werte)",
+   "3": "Nachprüfung (erst nach Speichern von Kriterien und Frist je Besprechung) und Advent mit Saisonregeln"
   },
   "zaehlung": {
    "regeln_in_datenbank": 63,
    "regeln_im_katalog": 64,
-   "davon_in_vorbereitung": 1,
-   "einstellbar": 48,
+   "einstellbar": 46,
+   "je_stufe": {
+    "1": 15,
+    "2": 22,
+    "3": 9
+   },
    "spaeter": 4,
-   "nicht_einstellbar": 12,
+   "gesperrt": 2,
+   "nicht_einstellbar": 14,
    "nein_innere_regel": 9,
    "nein_technisch": 3,
    "je_gruppe": {
@@ -32,14 +45,16 @@
      "gesamt": 6,
      "einstellbar": 6,
      "spaeter": 0,
+     "gesperrt": 0,
      "innere_regel": 0,
      "technisch": 0
     },
     "ueben": {
      "name": "Üben und Landung",
      "gesamt": 10,
-     "einstellbar": 8,
+     "einstellbar": 7,
      "spaeter": 1,
+     "gesperrt": 1,
      "innere_regel": 0,
      "technisch": 1
     },
@@ -48,6 +63,7 @@
      "gesamt": 21,
      "einstellbar": 12,
      "spaeter": 0,
+     "gesperrt": 0,
      "innere_regel": 9,
      "technisch": 0
     },
@@ -56,6 +72,7 @@
      "gesamt": 8,
      "einstellbar": 3,
      "spaeter": 3,
+     "gesperrt": 0,
      "innere_regel": 0,
      "technisch": 2
     },
@@ -64,14 +81,16 @@
      "gesamt": 13,
      "einstellbar": 13,
      "spaeter": 0,
+     "gesperrt": 0,
      "innere_regel": 0,
      "technisch": 0
     },
     "advent": {
      "name": "Advent",
      "gesamt": 6,
-     "einstellbar": 6,
+     "einstellbar": 5,
      "spaeter": 0,
+     "gesperrt": 1,
      "innere_regel": 0,
      "technisch": 0
     }
@@ -93,7 +112,7 @@
    "untergruppe": null,
    "einstellbar": "ja",
    "titel": "Zu besprechen ab … Fehlern",
-   "erklaerung": "Ab so vielen Fehlern in den letzten Lerntagen steht eine Etappe im Cockpit unter „Zu besprechen“. Höher: nur deutliche Fälle stehen oben; niedriger: schon wenige Fehler fallen auf. Fehler im Flugtest zählen doppelt.",
+   "erklaerung": "Ab so vielen gewichteten Fehlern (Flugtest und Nachtragstest doppelt, selbst berichtigte nicht) in den letzten Lerntagen steht eine Etappe im Cockpit unter „Zu besprechen“. Höher: nur deutliche Fälle stehen oben; niedriger: schon wenige Fehler fallen auf.",
    "typ": "zahl",
    "min": 1,
    "max": 10,
@@ -110,7 +129,9 @@
     "supabase/migrations/20261220_cockpit_s1.sql:83,195",
     "inhalte/plan/cockpit-schnittstelle.md"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "cockpit_lerntage",
@@ -137,7 +158,10 @@
    ],
    "bereich_geschaetzt": false,
    "repo_standard": 10,
-   "anmerkung": "Im Repo war 10 als Standard dokumentiert; der Nutzer hat am 3.12.2026 20 festgelegt. Standard und „Zurücksetzen“ = 20."
+   "anmerkung": "Standard 20 (Entscheidung 3.12.2026). Achtung: Der Rückfallwert im SQL-Code (schule.wd_regel('cockpit_lerntage', 10)) ist noch 10 und gilt nur, wenn die Regel fehlt; die Seite zeigt immer den Wert aus schule.regel.",
+   "stufe": 1,
+   "sql_rueckfall": 10,
+   "block": null
   },
   {
    "schluessel": "cockpit_nachpruefung_anzahl",
@@ -148,7 +172,7 @@
    "erklaerung": "Nach „Besprochen“ prüft die App mit so vielen Aufgaben nach (höchstens eine je Lerntag), ob die Etappe sitzt. Mehr: gründlicher, aber länger offen; weniger: schnelleres Urteil.",
    "typ": "zahl",
    "min": 1,
-   "max": 10,
+   "max": 5,
    "schritt": 1,
    "einheit": "Aufgaben",
    "standard": 3,
@@ -167,7 +191,10 @@
    "quelle": [
     "supabase/migrations/20261222_cockpit_s2.sql:140,319-323"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 3,
+   "stufe_grund": "Erst nachdem Kriterien und Frist beim Anlegen einer Besprechung gespeichert werden; heute werden alte Besprechungen bei einer Änderung neu gewertet.",
+   "block": "nachpruefung"
   },
   {
    "schluessel": "cockpit_nachpruefung_richtig",
@@ -178,7 +205,7 @@
    "erklaerung": "So viele richtige Antworten braucht die Nachprüfung zum Bestehen. Höher: strenger; niedriger: schneller bestanden. Ist es nicht mehr erreichbar, kommt die Etappe wieder nach oben.",
    "typ": "zahl",
    "min": 1,
-   "max": 10,
+   "max": 5,
    "schritt": 1,
    "einheit": "richtige",
    "standard": 2,
@@ -197,7 +224,10 @@
    "quelle": [
     "supabase/migrations/20261222_cockpit_s2.sql:141,323"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 3,
+   "stufe_grund": "Erst nachdem Kriterien und Frist beim Anlegen einer Besprechung gespeichert werden; heute werden alte Besprechungen bei einer Änderung neu gewertet.",
+   "block": "nachpruefung"
   },
   {
    "schluessel": "cockpit_nachpruefung_lerntage",
@@ -205,7 +235,7 @@
    "untergruppe": null,
    "einstellbar": "ja",
    "titel": "Frist der Nachprüfung in Lerntagen",
-   "erklaerung": "Nach so vielen Lerntagen ab dem Besprechungstag gilt die Nachprüfung als „überfällig“ (sie bleibt trotzdem offen). Länger: mehr Zeit; kürzer: früher ein Hinweis an den Lehrer.",
+   "erklaerung": "Nach so vielen Lerntagen ab dem Besprechungstag gilt die Nachprüfung als „überfällig“, aber erst bei MEHR als dieser Frist (sie bleibt trotzdem offen). Länger: mehr Zeit; kürzer: früher ein Hinweis an den Lehrer.",
    "typ": "zahl",
    "min": 3,
    "max": 60,
@@ -221,7 +251,10 @@
    "quelle": [
     "supabase/migrations/20261222_cockpit_s2.sql:142,319"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 3,
+   "stufe_grund": "Erst nachdem Kriterien und Frist beim Anlegen einer Besprechung gespeichert werden; heute werden alte Besprechungen bei einer Änderung neu gewertet.",
+   "block": null
   },
   {
    "schluessel": "cockpit_nachpruefung_je_lerntag",
@@ -232,20 +265,23 @@
    "erklaerung": "So viele Etappen werden an einem Lerntag höchstens nachgeprüft. Mehr: Nachprüfungen sind schneller durch, verdrängen aber neue Aufgaben; weniger: ruhiger für das Kind.",
    "typ": "zahl",
    "min": 1,
-   "max": 10,
+   "max": 5,
    "schritt": 1,
    "einheit": "Etappen",
    "standard": 3,
    "heutiger_wert": 3,
    "abhaengigkeit": [],
-   "wirkung_ab": "nächster Lerntag",
-   "wirkung_hinweis": "Das Tagesbudget wird aus dem Ausgabe-Protokoll des laufenden Tages gezählt; heute schon Ausgegebenes bleibt.",
+   "wirkung_ab": "sofort",
+   "wirkung_hinweis": "Wirkt schon bei der nächsten Ausgabe, gerechnet gegen das heutige Budget.",
    "risiko": "mittel",
    "risiko_grund": "mehr Nachprüfungskarten verdrängen am selben Tag neue Aufgaben",
    "quelle": [
     "supabase/migrations/20261222_cockpit_s2.sql:143,387,421"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 3,
+   "stufe_grund": "Erst nachdem Kriterien und Frist beim Anlegen einer Besprechung gespeichert werden; heute werden alte Besprechungen bei einer Änderung neu gewertet.",
+   "block": null
   },
   {
    "schluessel": "anwenden_pflicht",
@@ -262,15 +298,18 @@
    "standard": 0,
    "heutiger_wert": 0,
    "abhaengigkeit": [],
-   "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Gilt nur für Karten, die noch nicht gelandet sind; Geschafftes wird nicht zurückgenommen.",
+   "wirkung_ab": "sofort",
+   "wirkung_hinweis": "Gilt auch für begonnene, nie gelandete Etappen; Geschafftes wird nicht zurückgenommen.",
    "risiko": "hoch",
    "risiko_grund": "Kinder können Karten ohne passende Sachaufgabe nicht mehr landen; Vorrat an Sachaufgaben muss reichen",
    "quelle": [
     "supabase/migrations/20261203_ft_s_form_takt.sql:76-78",
     "inhalte/plan/form-takt.md (Regel 6)"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "json_typ": "zahl",
+   "block": null
   },
   {
    "schluessel": "form_jede",
@@ -278,9 +317,9 @@
    "untergruppe": null,
    "einstellbar": "ja",
    "titel": "Aufgabe in neuer Form: jede … Aufgabe",
-   "erklaerung": "Innerhalb einer Lernkarte kommt jede so-vielte Aufgabe in einer neuen Form (wenn eine ungelöste da ist). Kleiner: mehr Abwechslung; größer: seltener. 0 schaltet den Takt aus.",
-   "typ": "zahl",
-   "min": 0,
+   "erklaerung": "Innerhalb einer Lernkarte kommt jede so-vielte Aufgabe in einer neuen Form (wenn eine ungelöste da ist). Kleiner: mehr Abwechslung; größer: seltener. 0 (Takt aus) schaltet das ab; 1 ist nicht erlaubt.",
+   "typ": "zahl_oder_aus",
+   "min": 2,
    "max": 10,
    "schritt": 1,
    "einheit": ". Aufgabe",
@@ -296,8 +335,14 @@
     "inhalte/plan/form-takt.md",
     "lernen.js:625"
    ],
-   "bereich_geschaetzt": true,
-   "anmerkung": "0 = kein Takt (lernen.js:625). Die Obergrenze 10 ist geschätzt; 1 hieße „jede Aufgabe in neuer Form“."
+   "bereich_geschaetzt": false,
+   "anmerkung": "Erlaubt 0 (aus) oder 2–10 (lernen.js:625: 0 = kein Takt).",
+   "aus_wert": 0,
+   "aus_label": "Takt aus",
+   "an_label": "Takt an",
+   "an_standard": 3,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "landung_sauber_fehler_max",
@@ -314,14 +359,16 @@
    "standard": 2,
    "heutiger_wert": 2,
    "abhaengigkeit": [],
-   "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Die Landungsart wird bei der Landung gespeichert; frühere Landungen ändern sich nicht.",
+   "wirkung_ab": "sofort",
+   "wirkung_hinweis": "Gilt bei der nächsten Landungswertung, auch für laufende Übungen.",
    "risiko": "mittel",
    "risiko_grund": "steuert Abzeichen und – über „sauber gelandet“ – den Erlass von Wiederholungen",
    "quelle": [
     "supabase/migrations/20261120_ab_s_abschluss.sql:40,92-97"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "landung_sauber_mehr_max",
@@ -338,14 +385,16 @@
    "standard": 4,
    "heutiger_wert": 4,
    "abhaengigkeit": [],
-   "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "",
+   "wirkung_ab": "sofort",
+   "wirkung_hinweis": "Gilt bei der nächsten Landungswertung, auch für laufende Übungen.",
    "risiko": "mittel",
    "risiko_grund": "wie „Höchstens … Fehler“: beeinflusst Abzeichen und Erlass",
    "quelle": [
     "supabase/migrations/20261120_ab_s_abschluss.sql:41,93"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "landung_sauber_stufe_gesenkt_max",
@@ -362,15 +411,17 @@
    "standard": 0,
    "heutiger_wert": 0,
    "abhaengigkeit": [],
-   "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "",
+   "wirkung_ab": "sofort",
+   "wirkung_hinweis": "Gilt bei der nächsten Landungswertung, auch für laufende Übungen.",
    "risiko": "mittel",
    "risiko_grund": "wie die anderen Regeln der sauberen Landung",
    "quelle": [
     "supabase/migrations/20261120_ab_s_abschluss.sql:42,75-77,94"
    ],
    "bereich_geschaetzt": false,
-   "anmerkung": "Der Code senkt höchstens zweimal (v_st < 2); darum Obergrenze 2."
+   "anmerkung": "Der Code senkt höchstens zweimal (v_st < 2); darum Obergrenze 2.",
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "landung_sauber_lerntage_max",
@@ -378,7 +429,7 @@
    "untergruppe": null,
    "einstellbar": "ja",
    "titel": "Saubere Landung: höchstens … Lerntage",
-   "erklaerung": "Optionale Zeitgrenze: Länger als so viele Lerntage bis zur Landung zählt nicht mehr als „sauber“. Heute keine Grenze („null“).",
+   "erklaerung": "Optionale Zeitgrenze: Es zählen verschiedene Übungstage; mehr als so viele Tage bis zur Landung zählen nicht mehr als „sauber“. Heute keine Grenze (JSON-null).",
    "typ": "zahl_oder_aus",
    "min": 1,
    "max": 30,
@@ -387,15 +438,22 @@
    "standard": null,
    "heutiger_wert": null,
    "abhaengigkeit": [],
-   "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "",
+   "wirkung_ab": "sofort",
+   "wirkung_hinweis": "Gilt bei der nächsten Landungswertung, auch für laufende Übungen.",
    "risiko": "mittel",
    "risiko_grund": "eine Grenze macht langsame, aber saubere Landungen zu „Sturmflug“",
    "quelle": [
     "supabase/migrations/20261120_ab_s_abschluss.sql:43,98"
    ],
-   "bereich_geschaetzt": true,
-   "anmerkung": "null = keine Grenze; in der Maske als Schalter „Grenze“ plus Zahl."
+   "bereich_geschaetzt": false,
+   "anmerkung": "null ist ein gültiger, gewollter Wert („keine Grenze“) und etwas anderes als eine fehlende Eingabe. Maske: Schalter „Grenze“ plus Zahl; eine leere Zahl wird abgelehnt, nicht als null gespeichert.",
+   "stufe": 2,
+   "aus_wert": null,
+   "aus_label": "keine Grenze",
+   "an_label": "Grenze an",
+   "an_standard": 10,
+   "null_bedeutung": "JSON-null = keine Grenze; fehlende oder leere Eingabe ist ungültig und wird nicht zu null",
+   "block": null
   },
   {
    "schluessel": "landung_wenig_fehler_max",
@@ -411,21 +469,17 @@
    "einheit": "Fehler",
    "standard": 2,
    "heutiger_wert": 2,
-   "abhaengigkeit": [
-    {
-     "bedingung": "landung_wenig_fehler_max <= 5",
-     "art": "weich",
-     "text": "Mehr als fünf Fehler sollen nicht mehr als „wenig“ gelten (Vorschlag)."
-    }
-   ],
-   "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "",
+   "abhaengigkeit": [],
+   "wirkung_ab": "sofort",
+   "wirkung_hinweis": "Gilt bei der nächsten Landungswertung, auch für laufende Übungen.",
    "risiko": "niedrig",
    "risiko_grund": "verschiebt nur, welcher Sternebonus gilt",
    "quelle": [
     "supabase/migrations/20261122_fp_s_faire_punkte.sql:33,68-70"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "verstehen_landung_an",
@@ -452,13 +506,16 @@
    ],
    "bereich_geschaetzt": false,
    "anmerkung": "In lernen.js kommt „verstehen“ nicht vor: die App-Seite fehlt noch.",
-   "begruendung": "Die App kann das noch nicht; erst anbieten, wenn der App-Teil fertig ist (Entscheidung des Nutzers 3.12.2026)."
+   "begruendung": "Die App kann das noch nicht; erst anbieten, wenn der App-Teil fertig ist (Entscheidung des Nutzers 3.12.2026).",
+   "json_typ": "zahl",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "stufe3_nicht_schwer_an",
    "gruppe": "ueben",
    "untergruppe": null,
-   "einstellbar": "ja",
+   "einstellbar": "nein-gesperrt",
    "titel": "Zu leichte Stufe-3-Aufgaben zählen nicht als „schwer“",
    "erklaerung": "An: 380 Aufgaben, die die Durchsicht als zu leicht gewertet hat, zählen nicht mehr als „die schwere Aufgabe“ für die Landung (Schutzregel: hat eine Etappe keine andere schwere Aufgabe, zählt jede). Aus: wie bisher.",
    "typ": "schalter",
@@ -466,11 +523,11 @@
    "max": 1,
    "schritt": 1,
    "einheit": "",
-   "standard": 1,
-   "heutiger_wert": null,
+   "standard": 0,
+   "heutiger_wert": 0,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Wirkt beim Buchen künftiger Antworten; schon gesetzte „schwer erfüllt“-Vermerke bleiben bis zum Wiederöffnen der Karte.",
+   "wirkung_hinweis": "Wirkt nur über das eigene Einschalt-Paket.",
    "risiko": "mittel",
    "risiko_grund": "Landungen werden später möglich als bisher bei Aufgaben der Liste",
    "quelle": [
@@ -478,8 +535,12 @@
     "inhalte/plan/stufe3-regel.md"
    ],
    "bereich_geschaetzt": false,
-   "status": "in_vorbereitung",
-   "anmerkung": "Noch nicht in schule.regel eingespielt (Paket gebaut, nicht eingespielt). Standard 1 laut Plan; heutiger Wert: noch nicht vorhanden."
+   "status": "live",
+   "anmerkung": "Standard 0. Zeigt die Seite nur als gesperrte Zeile.",
+   "stufe": null,
+   "begruendung": "Inzwischen live mit Wert 0. Einschalten läuft über ein eigenes Paket, nicht über die Seite (laut Gegenprüfung 1403); gesperrt, kein Zurücksetzen.",
+   "json_typ": "zahl",
+   "block": null
   },
   {
    "schluessel": "leitplanke",
@@ -510,7 +571,9 @@
     "(kein Fundort im Repo)"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Kein Beleg im Repo; ein Objekt mit mehreren Feldern gehört nicht auf eine Elternseite. Erst klären, was die Leitplanke steuert."
+   "begruendung": "Kein Beleg im Repo; ein Objekt mit mehreren Feldern gehört nicht auf eine Elternseite. Erst klären, was die Leitplanke steuert.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "wdh_runde_max",
@@ -521,7 +584,7 @@
    "erklaerung": "Obergrenze der Wiederholungsaufgaben, die das Kind an einem Tag bekommt (ab Klasse 7). Höher: Wiederholungsstau baut sich schneller ab, die Lernzeit wird länger.",
    "typ": "zahl",
    "min": 4,
-   "max": 30,
+   "max": 20,
    "schritt": 1,
    "einheit": "Aufgaben",
    "standard": 12,
@@ -534,7 +597,7 @@
     }
    ],
    "wirkung_ab": "nächster Lerntag",
-   "wirkung_hinweis": "Die Größe wird beim Anlegen der Tagesrunde festgelegt; die heutige Runde bleibt wie begonnen.",
+   "wirkung_hinweis": "Wirkt beim Erzeugen der nächsten Runde; die heute begonnene Runde behält ihre Größe.",
    "risiko": "mittel",
    "risiko_grund": "verlängert oder verkürzt die tägliche Lernzeit spürbar",
    "quelle": [
@@ -542,7 +605,9 @@
     "supabase/migrations/20261128_wd5_staffel_drosseln.sql:43",
     "inhalte/plan/wd6-schnittstelle.md"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": "runde"
   },
   {
    "schluessel": "wdh_runde_max_bis_kl6",
@@ -553,7 +618,7 @@
    "erklaerung": "Wie oben, aber für Kinder bis Klasse 6. Niedriger: kürzere Runden für die Jüngeren.",
    "typ": "zahl",
    "min": 3,
-   "max": 30,
+   "max": 15,
    "schritt": 1,
    "einheit": "Aufgaben",
    "standard": 10,
@@ -571,13 +636,15 @@
     }
    ],
    "wirkung_ab": "nächster Lerntag",
-   "wirkung_hinweis": "",
+   "wirkung_hinweis": "Wirkt beim Erzeugen der nächsten Runde; die heute begonnene Runde behält ihre Größe.",
    "risiko": "mittel",
    "risiko_grund": "verlängert oder verkürzt die tägliche Lernzeit",
    "quelle": [
     "supabase/migrations/20261122_wd_s_wiederholungen.sql:62,131-134"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": "runde"
   },
   {
    "schluessel": "wdh_runde_min",
@@ -588,7 +655,7 @@
    "erklaerung": "Sind höchstens so viele Wiederholungen fällig, kommen alle dran. Bei „Teiler 1“ (heute) hat der Wert keine Wirkung, weil ohnehin alle Fälligen bis zur Obergrenze kommen.",
    "typ": "zahl",
    "min": 0,
-   "max": 12,
+   "max": 10,
    "schritt": 1,
    "einheit": "Aufgaben",
    "standard": 6,
@@ -601,14 +668,16 @@
     }
    ],
    "wirkung_ab": "nächster Lerntag",
-   "wirkung_hinweis": "",
+   "wirkung_hinweis": "Wirkt beim Erzeugen der nächsten Runde; die heute begonnene Runde behält ihre Größe.",
    "risiko": "niedrig",
    "risiko_grund": "heute ohne Wirkung (Teiler = 1)",
    "quelle": [
     "supabase/migrations/20261122_wd_s_wiederholungen.sql:60,131-134",
     "inhalte/plan/wd6-schnittstelle.md (Z. 97)"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": "runde"
   },
   {
    "schluessel": "wdh_runde_teiler",
@@ -626,7 +695,7 @@
    "heutiger_wert": 1,
    "abhaengigkeit": [],
    "wirkung_ab": "nächster Lerntag",
-   "wirkung_hinweis": "",
+   "wirkung_hinweis": "Wirkt beim Erzeugen der nächsten Runde.",
    "risiko": "mittel",
    "risiko_grund": "5 war der frühere Wert; 1 baut Stau am schnellsten ab, verlängert aber die Runden",
    "quelle": [
@@ -634,7 +703,9 @@
    ],
    "bereich_geschaetzt": false,
    "repo_standard": 5,
-   "anmerkung": "Frühere Werte laut Migration: 5 (WD-1), 2 („mildere Stufe“); heute 1 (Entscheidung A). Bereich 1–5 aus diesen dokumentierten Werten."
+   "anmerkung": "Frühere Werte laut Migration: 5 (WD-1), 2 („mildere Stufe“); heute 1 (Entscheidung A). Bereich 1–5 aus diesen dokumentierten Werten.",
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "wdh_gesetzt_je_lerntag",
@@ -645,21 +716,23 @@
    "erklaerung": "Etappen, die ohne eigene Übung als „kann das Kind schon“ gesetzt wurden, kommen höchstens so viele je Lerntag erstmals in die Wiederholung. Höher: schneller durch, aber mehr Wiederholungen am Tag.",
    "typ": "zahl",
    "min": 1,
-   "max": 8,
+   "max": 6,
    "schritt": 1,
    "einheit": "Etappen",
    "standard": 3,
    "heutiger_wert": 3,
    "abhaengigkeit": [],
-   "wirkung_ab": "unklar",
-   "wirkung_hinweis": "Wird in schule.wdh_staffel_tag gelesen; wann diese Funktion neu verteilt, ist nicht geprüft.",
+   "wirkung_ab": "nur neue Fälle",
+   "wirkung_hinweis": "Gilt ab der nächsten Staffelung; bestehende Termine bleiben.",
    "risiko": "mittel",
    "risiko_grund": "verteilt Wiederholungslast neu",
    "quelle": [
     "supabase/migrations/20261128_wd5_staffel_drosseln.sql:39-41",
     "supabase/migrations/20261122_wd_s4_nacharbeit_921.sql:123"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "wdh_nur_selbst",
@@ -683,7 +756,11 @@
    "quelle": [
     "supabase/migrations/20261122_wd_s3_frische_aufgaben.sql:35"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "json_typ": "boolean",
+   "stufe": 2,
+   "anmerkung": "JSON-Boolean (true/false), nicht 0/1.",
+   "block": null
   },
   {
    "schluessel": "wdh_test_arten",
@@ -726,7 +803,10 @@
      "wert": "nachtest",
      "text": "Nachtest"
     }
-   ]
+   ],
+   "stufe": 2,
+   "anmerkung": "Beliebige Teilmenge von blocktest, korrektur, nachtest (auch leer = aus).",
+   "block": null
   },
   {
    "schluessel": "misch_jede",
@@ -751,7 +831,9 @@
     "supabase/migrations/20261118_w176_t3_mischkarten.sql:21",
     "supabase/migrations/20261217_wd6_wiederholung_gezielt.sql (misch_takt)"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "misch_jede_bis_kl6",
@@ -767,7 +849,13 @@
    "einheit": ". Bordkarte",
    "standard": 6,
    "heutiger_wert": 6,
-   "abhaengigkeit": [],
+   "abhaengigkeit": [
+    {
+     "bedingung": "misch_jede_bis_kl6 >= misch_jede",
+     "art": "weich",
+     "text": "Für Jüngere sollte der Abstand nicht kleiner sein als für Ältere."
+    }
+   ],
    "wirkung_ab": "sofort",
    "wirkung_hinweis": "",
    "risiko": "niedrig",
@@ -775,7 +863,9 @@
    "quelle": [
     "supabase/migrations/20261118_w176_t3_mischkarten.sql:22"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "misch_ab_gelandet",
@@ -785,7 +875,7 @@
    "titel": "Mischkarten erst ab … gelandeten Etappen im Flug",
    "erklaerung": "Mischkarten erscheinen erst, wenn im aktuellen Flug so viele Etappen gelandet sind. 0: gleich von Anfang an. Höher: Mischkarten beginnen später.",
    "typ": "zahl",
-   "min": 0,
+   "min": 1,
    "max": 10,
    "schritt": 1,
    "einheit": "Etappen",
@@ -799,7 +889,10 @@
    "quelle": [
     "supabase/migrations/20261118_w176_t3_mischkarten.sql:23"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "anmerkung": "0 erst erlaubt, wenn der ältere App-Pfad 0 verträgt.",
+   "block": null
   },
   {
    "schluessel": "fehlerkarten_an",
@@ -826,7 +919,10 @@
    ],
    "bereich_geschaetzt": false,
    "repo_standard": 0,
-   "anmerkung": "Beim Einspielen war der Schalter 0 (aus); heute 1 (an)."
+   "anmerkung": "Beim Einspielen war der Schalter 0 (aus); heute 1 (an).",
+   "stufe": 2,
+   "json_typ": "zahl",
+   "block": null
   },
   {
    "schluessel": "fehlerkarten_max",
@@ -834,7 +930,7 @@
    "untergruppe": "Fehlerkarten",
    "einstellbar": "ja",
    "titel": "Fehlerkarte: höchstens … Mal hintereinander bevorzugt",
-   "erklaerung": "So oft kommt eine Fehlerkarte bevorzugt zurück, solange das Kind sie nicht selbst löst; danach läuft die normale Auswahl. 0: nie bevorzugt. Höher: hartnäckigeres Nachfassen, aber auch Frust.",
+   "erklaerung": "Begrenzt die Serie nicht selbst gelöster Erstversuche, in der eine Aufgabe bevorzugt zurückkommt (nicht die Zahl der Anzeigen). 0: nie bevorzugt. Höher: hartnäckigeres Nachfassen, aber auch Frust.",
    "typ": "zahl",
    "min": 0,
    "max": 6,
@@ -851,8 +947,10 @@
     "supabase/migrations/20261210_fb_s_fehlerkarten.sql:101",
     "inhalte/plan/fehlerkarten.md (Z. 54)"
    ],
-   "bereich_geschaetzt": true,
-   "anmerkung": "Der Server erlaubt 0–20; hier vorsichtig 0–6 vorgeschlagen."
+   "bereich_geschaetzt": false,
+   "anmerkung": "Der Server erlaubt 0–20; die Seite 0–6.",
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "wdh_sperre_lerntage",
@@ -877,7 +975,9 @@
     "supabase/migrations/20261122_wd_s3_frische_aufgaben.sql:36,44"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Sperrfrist: schützt davor, Antworten aus dem Kopf von gestern zu wiederholen."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Sperrfrist: schützt davor, Antworten aus dem Kopf von gestern zu wiederholen.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "misch_jede_stau",
@@ -902,7 +1002,9 @@
     "supabase/migrations/20261217_wd6_wiederholung_gezielt.sql:120"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Stau-Takt."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Stau-Takt.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "misch_stau_ab",
@@ -927,7 +1029,9 @@
     "supabase/migrations/20261217_wd6_wiederholung_gezielt.sql:121"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Stau-Takt."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Stau-Takt.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "misch_ab_stau",
@@ -952,7 +1056,9 @@
     "supabase/migrations/20261217_wd6_wiederholung_gezielt.sql:122"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Stau-Takt."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Stau-Takt.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "wdh_erlass_direkt",
@@ -978,7 +1084,9 @@
     "inhalte/plan/wd6-schnittstelle.md (Abschnitt 7)"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Erlass."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Erlass.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "wdh_erlass_sauber",
@@ -1003,7 +1111,9 @@
     "supabase/migrations/20261217_wd6_wiederholung_gezielt.sql:125"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Erlass."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Erlass.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "wdh_erlass_sterne",
@@ -1029,7 +1139,10 @@
     "inhalte/plan/wd6-schnittstelle.md (Z. 154)"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Teil des Erlasses; im Plan als „Vorschlag und Standard“ entschieden."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Teil des Erlasses; im Plan als „Vorschlag und Standard“ entschieden.",
+   "json_typ": "zahl",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "wdh_spruenge_max",
@@ -1055,7 +1168,9 @@
     "inhalte/plan/wd6-schnittstelle.md (Z. 142)"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Erlass."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Erlass.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "fehlerkarten_pause_lerntage",
@@ -1081,7 +1196,9 @@
     "inhalte/plan/fehlerkarten.md (Z. 36, 53)"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Sperrfrist; läuft gemeinsam mit der Sperre „3 Lerntage“."
+   "begruendung": "Innere Regel (Sperrfrist, Stau-Takt oder Erlass): bleibt laut Entscheidung des Nutzers außen vor. Sperrfrist; läuft gemeinsam mit der Sperre „3 Lerntage“.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "nachtest_abstaende_lerntage",
@@ -1126,7 +1243,9 @@
    "laenge_max": 3,
    "aus_wert": 9999,
    "anmerkung": "Bedeutung von 9999 = „aus“ ist aus dem Code abgeleitet (Fälligkeit ab 9999 Lerntagen), nicht ausdrücklich dokumentiert.",
-   "begruendung": "Erste Fassung ohne diese Regel: heute steht der Wert auf „praktisch aus“ (9999); Einschalten macht auf einen Schlag viele Nachtests fällig (Entscheidung des Nutzers 3.12.2026)."
+   "begruendung": "Erste Fassung ohne diese Regel: heute steht der Wert auf „praktisch aus“ (9999); Einschalten macht auf einen Schlag viele Nachtests fällig (Entscheidung des Nutzers 3.12.2026).",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "nachtest_wiederholung_lerntage",
@@ -1134,7 +1253,7 @@
    "untergruppe": null,
    "einstellbar": "ja",
    "titel": "Nachtest wiederholen nach … Lerntagen",
-   "erklaerung": "War ein Nachtest nicht bestanden, kommt die nächste Runde nach so vielen Lerntagen (ab der Korrektur). Kürzer: schnelleres Nachhaken; länger: mehr Zeit zum Üben.",
+   "erklaerung": "War ein Nachtest nicht bestanden, kommt die nächste Runde nach so vielen Lerntagen (ab der Korrektur). Kürzer: schnelleres Nachhaken; länger: mehr Zeit zum Üben. Wirkt praktisch nicht, solange Nachtests aus sind.",
    "typ": "zahl",
    "min": 1,
    "max": 14,
@@ -1150,7 +1269,9 @@
    "quelle": [
     "supabase/migrations/20261208_nf_s_nachtest_freigegeben.sql:80,94-96"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "nachtest_min_aufgaben",
@@ -1158,7 +1279,7 @@
    "untergruppe": null,
    "einstellbar": "ja",
    "titel": "Nachtest: mindestens … Aufgaben je Flug",
-   "erklaerung": "Gesamtzahl der Nachtest-Aufgaben eines Flugs; sie wird auf die Pflicht-Etappen verteilt (aufgerundet, mindestens 1 je Etappe). Mehr: gründlicher, braucht mehr Aufgabenvorrat.",
+   "erklaerung": "Zielwert für die Zahl der Nachtest-Aufgaben eines Flugs; sie wird auf die Pflicht-Etappen verteilt (aufgerundet, mindestens 1 je Etappe). Mehr: gründlicher, braucht mehr Aufgabenvorrat. Wirkt praktisch nicht, solange Nachtests aus sind.",
    "typ": "zahl",
    "min": 3,
    "max": 10,
@@ -1174,7 +1295,9 @@
    "quelle": [
     "supabase/migrations/20261124_nt_s_nachtest_menge.sql:11-19"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": 2,
+   "block": null
   },
   {
    "schluessel": "schwelle_gesichert",
@@ -1207,7 +1330,9 @@
    ],
    "bereich_geschaetzt": false,
    "anmerkung": "Bereich 50–100 % in 5er-Schritten ist vom Nutzer für den Entwurf 2 festgelegt; Bedeutung und Wirkstelle sind unbelegt.",
-   "begruendung": "Im Repo nicht gefunden; erst klären, wo die Schwelle wirkt (Entscheidung des Nutzers 3.12.2026)."
+   "begruendung": "Im Repo nicht gefunden; erst klären, wo die Schwelle wirkt (Entscheidung des Nutzers 3.12.2026).",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "schwelle_rueckreise",
@@ -1240,7 +1365,9 @@
    ],
    "bereich_geschaetzt": false,
    "anmerkung": "Bereich 10–95 % ist vom Nutzer für den Entwurf 2 festgelegt; Bedeutung und Wirkstelle sind unbelegt.",
-   "begruendung": "Im Repo nicht gefunden; erst klären, wo die Schwelle wirkt (Entscheidung des Nutzers 3.12.2026)."
+   "begruendung": "Im Repo nicht gefunden; erst klären, wo die Schwelle wirkt (Entscheidung des Nutzers 3.12.2026).",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "verstehen_test_an",
@@ -1267,7 +1394,10 @@
    ],
    "bereich_geschaetzt": false,
    "repo_standard": 0,
-   "anmerkung": "Beim Einspielen war der Schalter 0; heute 1."
+   "anmerkung": "Beim Einspielen war der Schalter 0; heute 1.",
+   "stufe": 2,
+   "json_typ": "zahl",
+   "block": null
   },
   {
    "schluessel": "regel_version",
@@ -1293,7 +1423,9 @@
     "supabase/migrations/20261218_fta_flugtest_alle_etappen.sql:224"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Technische Kennzahl (Protokoll), keine Lernregel; eine Änderung würde Testprotokolle verwirren."
+   "begruendung": "Technische Kennzahl (Protokoll), keine Lernregel; eine Änderung würde Testprotokolle verwirren.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "nachtest_folgerunden",
@@ -1319,7 +1451,9 @@
     "supabase/migrations/20261208_nf_s_nachtest_freigegeben.sql:98,113 (festes Verhalten)"
    ],
    "bereich_geschaetzt": false,
-   "begruendung": "Schlüssel wird im Repo nirgends gelesen; das Verhalten ist fest im Code. Keine bekannten weiteren Werte."
+   "begruendung": "Schlüssel wird im Repo nirgends gelesen; das Verhalten ist fest im Code. Keine bekannten weiteren Werte.",
+   "stufe": null,
+   "block": null
   },
   {
    "schluessel": "sterne_uebung_richtig",
@@ -1330,21 +1464,23 @@
    "erklaerung": "Sterne für eine selbst richtig gelöste Übungsaufgabe. Höher: das Kind sammelt schneller.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 50,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 10,
    "heutiger_wert": 10,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261122_fp_s_faire_punkte.sql",
     "lernen.js:681"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_uebung_mit_hilfe",
@@ -1355,7 +1491,7 @@
    "erklaerung": "Sterne, wenn die Übung erst im zweiten Versuch oder mit Tipp richtig war.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 50,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 5,
@@ -1364,17 +1500,19 @@
     {
      "bedingung": "sterne_uebung_mit_hilfe <= sterne_uebung_richtig",
      "art": "weich",
-     "text": "Mit Hilfe sollte nicht mehr bringen als ohne."
+     "text": "Mit Hilfe sollte nicht mehr bringen als selbst gelöst."
     }
    ],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261122_fp_s_faire_punkte.sql:29"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_wdh_richtig",
@@ -1385,20 +1523,22 @@
    "erklaerung": "Sterne je bestandener Wiederholung.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 50,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 10,
    "heutiger_wert": 10,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261122_wd_s_wiederholungen.sql:65"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_test_richtig",
@@ -1409,21 +1549,23 @@
    "erklaerung": "Sterne je richtiger Testaufgabe.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 50,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 20,
    "heutiger_wert": 20,
    "abhaengigkeit": [],
-   "wirkung_ab": "unklar",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Die Stelle, die den Wert liest, steht nicht im Repo.",
+   "wirkung_ab": "sofort",
+   "wirkung_hinweis": "Gilt beim Testabschluss, auch für vorher gestartete Tests. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/tests/ab_s_abschluss_rauchtest.sql:173",
     "supabase/tests/w177_nachtragstest_rauchtest.sql"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_bonus_richtig",
@@ -1434,20 +1576,22 @@
    "erklaerung": "Sterne für eine Knobel-Bordkarte, die im ersten Versuch richtig war (je Aufgabe einmal).",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 100,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 30,
    "heutiger_wert": 30,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261118_w150_f_stufen_typ_bonus.sql:35"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_landung_ohne_fehler",
@@ -1458,7 +1602,7 @@
    "erklaerung": "Landungs-Bonus ohne Fehler.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 200,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 80,
@@ -1471,13 +1615,15 @@
     }
    ],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261122_fp_s_faire_punkte.sql:30,69"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_landung_wenig_fehler",
@@ -1488,7 +1634,7 @@
    "erklaerung": "Landungs-Bonus mit 1 bis „wenig Fehler“-Grenze Fehlern.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 150,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 40,
@@ -1501,13 +1647,15 @@
     }
    ],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261122_fp_s_faire_punkte.sql:31,69"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_landung_sonst",
@@ -1518,20 +1666,22 @@
    "erklaerung": "Landungs-Bonus bei mehr Fehlern.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 100,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 10,
    "heutiger_wert": 10,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261122_fp_s_faire_punkte.sql:32,70"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_etappe_abgelegt",
@@ -1542,20 +1692,22 @@
    "erklaerung": "Sterne, wenn eine Etappe nach den Wiederholungen abgelegt wird.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 100,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 30,
    "heutiger_wert": 30,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261122_wd_s_wiederholungen.sql:66"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_flug_abgelegt",
@@ -1566,20 +1718,22 @@
    "erklaerung": "Sterne, wenn alle Etappen eines Flugs abgelegt sind.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 250,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 100,
    "heutiger_wert": 100,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261122_wd_s_wiederholungen.sql:67"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_ort_geschafft",
@@ -1590,20 +1744,22 @@
    "erklaerung": "Sterne, wenn der letzte Flug eines Orts geschafft ist (einmal je Ort).",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 250,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 100,
    "heutiger_wert": 100,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261126_zp_s_zusatz_plan.sql:9,109"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_expedition_geschafft",
@@ -1614,21 +1770,23 @@
    "erklaerung": "Sterne, wenn alle Teile einer Expedition erledigt sind.",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 300,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 150,
    "heutiger_wert": 150,
    "abhaengigkeit": [],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261125_ex_s_expedition.sql:17",
     "lernen.js:758"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "sterne_expedition_fehlerfrei",
@@ -1639,7 +1797,7 @@
    "erklaerung": "Sterne, wenn jeder Teil im ersten Versuch ohne Tipp richtig war (statt „geschafft“).",
    "typ": "zahl",
    "min": 0,
-   "max": 500,
+   "max": 300,
    "schritt": 5,
    "einheit": "Sterne",
    "standard": 200,
@@ -1652,14 +1810,16 @@
     }
    ],
    "wirkung_ab": "nur neue Fälle",
-   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben.",
+   "wirkung_hinweis": "Bereits gebuchte Sterne bleiben. Achtung: 0 Sterne kann den einmaligen Bezug verbrauchen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur künftig vergebene Sterne",
    "quelle": [
     "supabase/migrations/20261125_ex_s_expedition.sql:18",
     "lernen.js:758"
    ],
-   "bereich_geschaetzt": false
+   "bereich_geschaetzt": false,
+   "stufe": 1,
+   "block": null
   },
   {
    "schluessel": "advent_aktiv",
@@ -1686,34 +1846,27 @@
    ],
    "bereich_geschaetzt": false,
    "repo_standard": 0,
-   "anmerkung": "Beim Einspielen war der Kalender aus (0)."
+   "anmerkung": "Beim Einspielen war der Kalender aus (0).",
+   "stufe": 3,
+   "stufe_grund": "Erst mit den Saisonregeln für den Advent (Start fest, Enddaten nur verlängern).",
+   "json_typ": "zahl",
+   "block": null
   },
   {
    "schluessel": "advent_start",
    "gruppe": "advent",
    "untergruppe": null,
-   "einstellbar": "ja",
+   "einstellbar": "nein-gesperrt",
    "titel": "Erstes Türchen ab",
    "erklaerung": "Ab diesem Tag (Ortszeit des Kindes) ist Türchen 1 fällig, Türchen n ab Start + n − 1. Später: alles verschiebt sich.",
    "typ": "datum",
-   "min": "2026-11-01",
-   "max": "2026-12-31",
+   "min": null,
+   "max": null,
    "schritt": 1,
    "einheit": "Tag",
    "standard": "2026-12-01",
    "heutiger_wert": "2026-12-01",
-   "abhaengigkeit": [
-    {
-     "bedingung": "advent_start <= advent_nachholen_bis",
-     "art": "hart",
-     "text": "Start nicht nach dem Nachhol-Ende."
-    },
-    {
-     "bedingung": "advent_nachholen_bis <= advent_start + 60 Tage",
-     "art": "hart",
-     "text": "Nachholzeitraum höchstens 60 Tage."
-    }
-   ],
+   "abhaengigkeit": [],
    "wirkung_ab": "sofort",
    "wirkung_hinweis": "Verschiebt die Fälligkeit aller Türchen; was mit schon geöffneten Türchen passiert, ist nicht geprüft.",
    "risiko": "mittel",
@@ -1721,7 +1874,10 @@
    "quelle": [
     "supabase/migrations/20261209_advent_s.sql:185,205-210,214"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": null,
+   "begruendung": "In der laufenden Saison fest (1.12.2026, gesperrt); Verschieben würde die Fälligkeit aller Türchen ändern (laut Gegenprüfung 1403).",
+   "block": null
   },
   {
    "schluessel": "advent_nachholen_bis",
@@ -1731,37 +1887,41 @@
    "titel": "Türchen nachholen bis (einschließlich)",
    "erklaerung": "Bis zu diesem Tag gehen Türchen auf oder können nachgeholt werden; danach verfallen geschlossene. Früher: das Kind hat weniger Zeit zum Nachholen.",
    "typ": "datum",
-   "min": "2026-12-24",
-   "max": "2027-02-28",
+   "min": "2027-01-06",
+   "max": "2027-01-30",
    "schritt": 1,
    "einheit": "Tag",
    "standard": "2027-01-06",
    "heutiger_wert": "2027-01-06",
    "abhaengigkeit": [
     {
-     "bedingung": "advent_start <= advent_nachholen_bis",
+     "bedingung": "advent_start + 23 Tage <= advent_nachholen_bis",
      "art": "hart",
-     "text": "Nicht vor dem Start."
-    },
-    {
-     "bedingung": "advent_nachholen_bis <= advent_sichtbar_bis",
-     "art": "hart",
-     "text": "Nicht nach „Kalender sichtbar bis“."
+     "text": "Mindestens 23 Tage nach dem Start."
     },
     {
      "bedingung": "advent_nachholen_bis <= advent_start + 60 Tage",
      "art": "hart",
      "text": "Höchstens 60 Tage nach dem Start."
+    },
+    {
+     "bedingung": "advent_nachholen_bis <= advent_sichtbar_bis",
+     "art": "hart",
+     "text": "Nicht nach „Kalender sichtbar bis“."
     }
    ],
    "wirkung_ab": "sofort",
-   "wirkung_hinweis": "",
+   "wirkung_hinweis": "Nach Beginn der Saison nur verlängern, nicht verkürzen.",
    "risiko": "hoch",
    "risiko_grund": "Ein früheres Datum lässt geschlossene Türchen verfallen – das ist nicht umkehrbar",
    "quelle": [
     "supabase/migrations/20261209_advent_s.sql:186,205-210,214"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": 3,
+   "stufe_grund": "Erst mit den Saisonregeln für den Advent (Start fest, Enddaten nur verlängern).",
+   "block": "advent_ende",
+   "nur_verlaengern": true
   },
   {
    "schluessel": "advent_sichtbar_bis",
@@ -1771,7 +1931,7 @@
    "titel": "Kalender sichtbar bis (einschließlich)",
    "erklaerung": "Bis zu diesem Tag ist der Kalender zu sehen; danach nur noch „Meine Gutscheine“, solange einer offen ist.",
    "typ": "datum",
-   "min": "2026-12-24",
+   "min": "2027-01-06",
    "max": "2027-03-31",
    "schritt": 1,
    "einheit": "Tag",
@@ -1785,13 +1945,17 @@
     }
    ],
    "wirkung_ab": "sofort",
-   "wirkung_hinweis": "",
+   "wirkung_hinweis": "Nach Beginn der Saison nur verlängern, nicht verkürzen.",
    "risiko": "niedrig",
    "risiko_grund": "ändert nur, wie lange der Kalender zu sehen ist",
    "quelle": [
     "supabase/migrations/20261209_advent_s.sql:187,205-210,214"
    ],
-   "bereich_geschaetzt": true
+   "bereich_geschaetzt": false,
+   "stufe": 3,
+   "stufe_grund": "Erst mit den Saisonregeln für den Advent (Start fest, Enddaten nur verlängern).",
+   "block": "advent_ende",
+   "nur_verlaengern": true
   },
   {
    "schluessel": "advent_max_pro_tag",
@@ -1809,14 +1973,17 @@
    "heutiger_wert": 2,
    "abhaengigkeit": [],
    "wirkung_ab": "sofort",
-   "wirkung_hinweis": "",
+   "wirkung_hinweis": "Senken wirkt frühestens am nächsten Ortstag des Kindes.",
    "risiko": "niedrig",
    "risiko_grund": "begrenzt nur die Tageslast",
    "quelle": [
     "supabase/migrations/20261209_advent_s.sql:188,205-210,214"
    ],
    "bereich_geschaetzt": false,
-   "anmerkung": "Der Server erlaubt 1–24; 1–5 ist vom Nutzer für Entwurf 2 festgelegt."
+   "anmerkung": "Der Server erlaubt 1–24; 1–5 ist vom Nutzer für Entwurf 2 festgelegt.",
+   "stufe": 3,
+   "stufe_grund": "Erst mit den Saisonregeln für den Advent (Start fest, Enddaten nur verlängern).",
+   "block": null
   },
   {
    "schluessel": "advent_tausch",
@@ -1843,7 +2010,11 @@
    ],
    "bereich_geschaetzt": false,
    "repo_standard": 0,
-   "anmerkung": "Beim Einspielen war der Tausch aus (0)."
+   "anmerkung": "Beim Einspielen war der Tausch aus (0).",
+   "stufe": 3,
+   "stufe_grund": "Erst mit den Saisonregeln für den Advent (Start fest, Enddaten nur verlängern).",
+   "json_typ": "zahl",
+   "block": null
   }
  ],
  "fehlt_noch_als_regel": [
@@ -1856,6 +2027,7 @@
     "supabase/migrations/20261220_cockpit_s1.sql:158,179",
     "inhalte/plan/cockpit-schnittstelle.md (Abschnitt „Nicht gezählt“)"
    ],
+   "stufe": null,
    "einstellbar": "spaeter",
    "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
@@ -1868,6 +2040,7 @@
     "supabase/migrations/20261220_cockpit_s1.sql:143,205,230",
     "inhalte/plan/cockpit-schnittstelle.md (Abschnitt „Selbst berichtigt“)"
    ],
+   "stufe": null,
    "einstellbar": "spaeter",
    "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
@@ -1879,6 +2052,7 @@
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:108-121,164"
    ],
+   "stufe": null,
    "einstellbar": "spaeter",
    "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
@@ -1890,6 +2064,7 @@
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:144,159,256"
    ],
+   "stufe": null,
    "einstellbar": "spaeter",
    "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
@@ -1901,6 +2076,7 @@
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:142,158"
    ],
+   "stufe": null,
    "einstellbar": "spaeter",
    "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
@@ -1912,6 +2088,7 @@
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:207,212"
    ],
+   "stufe": null,
    "einstellbar": "spaeter",
    "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
@@ -1924,6 +2101,7 @@
     "supabase/migrations/20261220_cockpit_s1.sql:182-183,243,257"
    ],
    "hinweis": "Nicht im Auftrag genannt, aber ebenfalls fest im Code.",
+   "stufe": null,
    "einstellbar": "spaeter",
    "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   }

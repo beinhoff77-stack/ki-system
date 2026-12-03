@@ -27,7 +27,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Roboter steht auf einer geraden Linie. Man legt fest: Schritte nach vorn zählen plus, Schritte nach hinten zählen minus. Der Roboter geht 3 Schritte nach hinten. Nun legt man neu fest: Schritte nach hinten zählen plus, Schritte nach vorn zählen minus. Der Roboter geht 2 Schritte nach hinten. Welche Zahl beschreibt den Weg bei der ersten Festlegung, und welche bei der zweiten?",
+     "text": "Ein Roboter geht auf einer geraden Linie.\nErste Festlegung: nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten.\nZweite Festlegung: nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten.\nWelche Zahl beschreibt den Weg bei der ersten Festlegung, welche bei der zweiten?",
      "schablone": "Erste Festlegung: □, zweite Festlegung: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -91,7 +91,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind schreibt Angaben als Zahlen mit Einheit. Zeile 1: Auf dem Konto sind 25 € Guthaben: 25 €. Zeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C. Zeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m. Zeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m. In welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?",
+     "text": "Ein Kind schreibt Angaben als Zahlen mit Einheit.\nZeile 1: Auf dem Konto sind 25 € Guthaben: 25 €.\nZeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C.\nZeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m.\nZeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m.\nIn welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?",
      "schablone": "Fehler in Zeile □, richtig: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -383,7 +383,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden. Zeile 1: Negative Zahlen liegen links von 0, also sind −9 und −2 kleiner als 0 und 4. Zeile 2: Weiter links heißt kleiner. Zeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 ist kleiner als 9. Zeile 4: Von klein nach groß ist die Reihenfolge also −2, −9, 0, 4. In welcher Zeile steckt der erste Fehler, und welche Zahl ist richtig die kleinste?",
+     "text": "Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden.\nZeile 1: Negative Zahlen liegen links von 0, also sind −9 und −2 kleiner als 0 und 4.\nZeile 2: Weiter links heißt kleiner.\nZeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 ist kleiner als 9.\nZeile 4: Von klein nach groß: −2, −9, 0, 4.\nIn welcher Zeile steckt der erste Fehler, und welche Zahl ist richtig die kleinste?",
      "schablone": "Fehler in Zeile □, kleinste Zahl: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -663,7 +663,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind rechnet schriftlich 468 + 357. Zeile 1: Einer: 8 + 7 = 15, ich schreibe 5 und merke mir den Übertrag 1. Zeile 2: Zehner: 6 + 5 + 1 = 12, ich schreibe 2 und merke mir den Übertrag 1. Zeile 3: Hunderter: 4 + 3 = 7, ich schreibe 7. Zeile 4: Das Ergebnis ist 725. In welcher Zeile steckt der erste Fehler, und wie heißt das Ergebnis richtig?",
+     "text": "Ein Kind rechnet schriftlich 468 + 357.\nZeile 1: Einer: 8 + 7 = 15, schreibe 5, Übertrag 1.\nZeile 2: Zehner: 6 + 5 + 1 = 12, schreibe 2, Übertrag 1.\nZeile 3: Hunderter: 4 + 3 = 7, schreibe 7.\nZeile 4: Das Ergebnis ist 725.\nIn welcher Zeile steckt der erste Fehler, und wie heißt das Ergebnis richtig?",
      "schablone": "Fehler in Zeile □, richtig: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -933,7 +933,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Kind löst die Gleichung x − 6 = −2. Zeile 1: Die Umkehraufgabe zu − 6 ist + 6. Zeile 2: Also gilt x = −2 + 6. Zeile 3: Das ergibt x = −8. Zeile 4: Die Lösung ist x = −8. In welcher Zeile steckt der erste Fehler, und wie lautet die richtige Lösung?",
+     "text": "Ein Kind löst die Gleichung x − 6 = −2.\nZeile 1: Die Umkehraufgabe zu − 6 ist + 6.\nZeile 2: Also gilt x = −2 + 6.\nZeile 3: Das ergibt x = −8.\nZeile 4: Die Lösung ist x = −8.\nIn welcher Zeile steckt der erste Fehler, und wie lautet die richtige Lösung?",
      "schablone": "Fehler in Zeile □, richtig: x = □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1113,19 +1113,19 @@
     },
     "w": "Die Umkehraufgabe zu − 5 ist + 5: x = −9 + 5 = −4. Probe: (−4) − 5 = −9, das stimmt. Lenas Wert −14 ergibt (−14) − 5 = −19.",
     "a": [
-     "Das ist richtig, denn die Probe (−14) − 5 = −9 passt zur Gleichung.",
      "Das ist falsch, denn die Probe (−14) − 5 = −19 passt nicht; richtig ist x = −4.",
+     "Das ist richtig, denn die Probe (−14) − 5 = −9 passt zur Gleichung.",
      "Das ist falsch, denn die Probe (−14) − 5 = −19 passt nicht; richtig ist x = 4.",
      "Das ist falsch, denn die Lösung darf nicht negativ sein; richtig ist x = 14."
     ],
     "o": {
-     "index": 1
+     "index": 0
     }
    },
    "regel": "rr.gegenrechnung",
    "fehlbilder": [
     {
-     "index": 0,
+     "index": 1,
      "antwort": "Das ist richtig, denn die Probe (−14) − 5 = −9 passt zur Gleichung.",
      "beschreibung": "die Probe falsch gerechnet: (−14) − 5 ist −19 und nicht −9",
      "fehlbild": null,
@@ -1168,7 +1168,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Morgens zeigt das Thermometer −3 °C. Bis mittags wird es 8 Grad wärmer. Bis abends wird es 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten Temperatur dieser drei Zeiten (morgens, mittags, abends)?"
+     "text": "Morgens zeigt das Thermometer −3 °C. Bis mittags wird es 8 Grad wärmer, bis abends 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten dieser drei Temperaturen?"
     },
     "w": "Mittags: −3 + 8 = 5 °C. Abends: 5 − 9 = −4 °C. Die höchste Temperatur ist 5 °C, die tiefste −4 °C. Der Unterschied ist 5 − (−4) = 5 + 4 = 9 Grad.",
     "o": {
@@ -1222,7 +1222,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eva hat auf dem Konto −12 € (12 € Schulden). Sie zahlt 20 € ein und hebt danach 15 € ab. Zeile 1: Der Startwert ist −12 €. Zeile 2: Einzahlen ist plus: −12 + 20 = −8. Zeile 3: Abheben ist minus: −8 − 15 = −23. Zeile 4: Eva hat jetzt −23 €. In welcher Zeile steckt der erste Fehler, und wie viel € zeigt das Konto richtig am Ende?",
+     "text": "Eva hat −12 € auf dem Konto (12 € Schulden). Sie zahlt 20 € ein und hebt dann 15 € ab.\nZeile 1: Der Startwert ist −12 €.\nZeile 2: Einzahlen ist plus: −12 + 20 = −8.\nZeile 3: Abheben ist minus: −8 − 15 = −23.\nZeile 4: Eva hat jetzt −23 €.\nIn welcher Zeile steckt der erste Fehler, und wie viel € zeigt das Konto richtig am Ende?",
      "schablone": "Fehler in Zeile □, richtig: □ €",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1344,11 +1344,11 @@
     "a": [
      "Ein Taucher ist 8 m unter Wasser und taucht 5 m weiter nach unten.",
      "Ein Taucher ist 5 m unter Wasser und taucht 8 m nach oben.",
-     "Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben.",
-     "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt."
+     "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt.",
+     "Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben."
     ],
     "o": {
-     "index": 2
+     "index": 3
     }
    },
    "regel": "rr.plusminus",
@@ -1370,7 +1370,7 @@
      "rechnung": "(0 − 5) + 8"
     },
     {
-     "index": 3,
+     "index": 2,
      "antwort": "Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt.",
      "beschreibung": "passt zu −8 + 13 = 5: Änderung falsch gewählt",
      "fehlbild": null,

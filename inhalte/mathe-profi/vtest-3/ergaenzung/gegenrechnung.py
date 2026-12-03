@@ -140,6 +140,37 @@ X[160] = opt("Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben")
 anna, tim = -30 + 20, -45 + 40
 X[161] = [anna, tim, tim - anna]
 
+# ======================= zahlen.potenzen_basis =======================
+X[162] = next(n for n in range(1, 40) if 2 ** n > 1000)
+assert 2 ** 9 < 1000
+X[163] = [3, 6 ** 3]
+assert 36 * 36 != 6 ** 3
+assert 2 ** 8 == 2 * 2 ** 7 == 256 and 128 + 1 != 256
+X[164] = opt("256, denn bei 2⁸")
+X[165] = 5 ** 4
+assert 4 ** 5 == 1024
+X[166] = next(b for b in range(1, 100) if b ** 4 == 81)
+paare_ab = [(a, b) for a in range(1, 6) for b in range(1, 6) if a < b and a ** b == b ** a]
+assert paare_ab == [(2, 4)]
+X[167] = list(paare_ab[0])
+X[168] = [4, 3 ** 4 - 4 ** 3]
+assert 3 ** 4 != 4 ** 3
+X[169] = opt("In Variante A hören es mehr Personen, denn 3⁴ = 81")
+paare = {"5 und 1": (5, 1), "4 und 3": (4, 3), "2 und 1": (2, 1), "7 und 1": (7, 1)}
+neg = [t for t, (p, q) in paare.items() if not (p ** q > q ** p)]
+assert neg == ["4 und 3"] and 3 ** 2 > 2 ** 3
+X[170] = opt(neg[0])
+X[171] = opt("3⁴")
+assert 3 ** 4 == 81 and 4 ** 3 == 64 and 3 * 4 == 12
+X[172] = (-1) ** 99 + (-1) ** 100 + (-1) ** 101
+assert (-5) ** 2 == 25 and -(5 ** 2) == -25
+X[173] = [2, -(5 ** 2)]
+assert (-3) ** 4 > 0 > (-3) ** 5
+X[174] = opt("(−3)⁴ ist positiv, (−3)⁵ ist negativ")
+X[175] = (-2) ** 6 - (-(2 ** 6))
+assert not [x for x in range(-200, 200) if x ** 2 == -9]
+X[176] = opt("Es gibt keine solche Zahl")
+
 # ======================= (weitere Themen: unten anfügen) =======================
 
 

@@ -6,8 +6,9 @@ Du hast keine anderen Hilfen. Für JEDE Aufgabe gib an:
 1. deine Antwort (Auswahl: der Buchstabe A–D; Zahl: die Zahl; Lücken: die Zahlen in der Reihenfolge der Felder □),
 2. jedes Wort oder Zeichen, das du aus den Lernkarten nicht kennst oder nicht verstehst (oder „keins“),
 3. jede zweite mögliche Lesart des Textes oder der Optionen, bei der eine andere Antwort herauskäme (oder „keine“),
-4. wenn du dir bei der Antwort unsicher bist: warum.
-Gib das Ergebnis als JSON aus: {"VT3-xxx": {"antwort": ..., "unbekannte_woerter": [...], "zweite_lesart": "...", "unsicher": "..."}, ...}
+4. ob du die Aufgabe beim ersten Lesen verstanden hast („einmal“) oder zweimal lesen musstest („zweimal“),
+5. wenn du dir bei der Antwort unsicher bist: warum.
+Gib das Ergebnis als JSON aus: {"VT3-xxx": {"antwort": ..., "unbekannte_woerter": [...], "zweite_lesart": "...", "lesen": "einmal" oder "zweimal", "unsicher": "..."}, ...}
 
 
 ## Lernkarten bis „zwei_schritte“
@@ -40,22 +41,30 @@ C) Ben hat sich geirrt, denn mit K = 20, G = 4 und p = 2 ergibt seine Formel 6 k
 D) Ben hat recht, denn K − G durch p zu teilen heißt, K und G einzeln durch p zu teilen und abzuziehen.
 
 ## Aufgabe VT3-128
-Für ein Rechteck mit den Seiten a und b gilt U = 2 · a + 2 · b; U ist der Umfang in cm. Ein Kind will b ausrechnen, wenn a = 8 cm und U = 30 cm sind. Zeile 1: Zuerst wird 2 · a abgezogen: U − 2 · a = 2 · b. Zeile 2: Dann wird durch 2 geteilt: b = (U − a) : 2. Zeile 3: Einsetzen ergibt b = (30 − 8) : 2 = 22 : 2 = 11. Zeile 4: Die Seite b ist 11 cm lang. In welcher Zeile steckt der erste Fehler, und wie lang ist b richtig?
+Für ein Rechteck gilt U = 2 · a + 2 · b (U Umfang in cm, a und b Seiten in cm). Ein Kind berechnet b für a = 8 cm und U = 30 cm.
+Zeile 1: Zuerst 2 · a abziehen: U − 2 · a = 2 · b.
+Zeile 2: Dann durch 2 teilen: b = (U − a) : 2.
+Zeile 3: Einsetzen: b = (30 − 8) : 2 = 22 : 2 = 11.
+Zeile 4: Die Seite b ist 11 cm lang.
+In welcher Zeile steckt der erste Fehler, und wie lang ist b richtig?
 Antwort-Schablone: Fehler in Zeile □, richtig: b = □ cm  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-129
-Zwei Zahlenrätsel mit natürlichen Zahlen. Rätsel A: Man verdoppelt eine Zahl und addiert dann 6. Das Ergebnis ist 30. Rätsel B: Man addiert zu einer Zahl zuerst 6 und verdoppelt dann. Das Ergebnis ist 30. Wie heißt die gesuchte Zahl bei Rätsel A, und wie heißt sie bei Rätsel B?
+Zwei Zahlenrätsel mit natürlichen Zahlen.
+Rätsel A: Verdopple eine Zahl und addiere dann 6. Das Ergebnis ist 30.
+Rätsel B: Addiere zu einer Zahl zuerst 6 und verdopple dann. Das Ergebnis ist 30.
+Wie heißt die gesuchte Zahl bei A, wie bei B?
 Antwort-Schablone: Rätsel A: □, Rätsel B: □  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-130
-Im Kletterpark gilt K = G + p · h: K sind die Kosten in €, G die Grundgebühr in €, p der Preis für 1 Stunde in € und h die Zeit in Stunden. Mara zahlt 30 € bei G = 6 € und p = 4 €. Sie rechnet h = 30 : 4 − 6 = 1,5 und merkt, dass 1,5 Stunden zu wenig sind. Warum muss man die 6 € zuerst abziehen, bevor man durch 4 € teilt?
+Im Kletterpark gilt K = G + p · h: K Kosten, G Grundgebühr, p Preis für 1 Stunde (alles in €), h Zeit in Stunden. Mara zahlt 30 € bei G = 6 € und p = 4 € und rechnet h = 30 : 4 − 6 = 1,5. Warum muss man die 6 € zuerst abziehen, bevor man durch 4 € teilt?
 A) Weil nur 24 der 30 € zu den Stunden gehören; die Grundgebühr wird schon für 0 Stunden bezahlt.
 B) Weil in jeder Rechnung das Minus vor dem Geteilt gerechnet wird, nicht umgekehrt.
 C) Weil man beim Umstellen mit der kleineren Zahl beginnt, und 6 ist die kleinste Zahl der Aufgabe.
 D) Weil die 6 € und die 4 € zusammengehören; man teilt zuerst durch 4 + 6 = 10 und rechnet dann weiter.
 
 ## Aufgabe VT3-131
-Ein Fotoladen berechnet für n Abzüge die Kosten K = G + 0,2 · n: K sind die Kosten in €, G die Grundgebühr in €, und ein Abzug kostet 0,20 €. Normalerweise ist G = 3 €. Mit einem Gutschein sinkt G auf 1 €. Wie viele Abzüge mehr bekommt man mit dem Gutschein für 12 €?
+Ein Fotoladen berechnet K = G + 0,2 · n (K Kosten in €, G Grundgebühr in €, n Zahl der Abzüge zu je 0,20 €). Normal ist G = 3 €, mit Gutschein G = 1 €. Wie viele Abzüge mehr bekommt man mit dem Gutschein für 12 €?
 Antwort: eine Zahl
 
 ## Lernkarten bis „einsetzen“
@@ -99,15 +108,20 @@ Schritt 4: km geteilt durch km/h ergibt h, also eine Zeit. Das passt.
 Typischer Fehler: t = v : s ergibt 0,4 h. Das ist falsch: 45 km in 24 Minuten schafft niemand. Die Einheit wäre auch keine Zeit.
 
 ## Aufgabe VT3-132
-Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Zur Erinnerung: Die Durchschnittsgeschwindigkeit einer ganzen Fahrt ist die ganze Strecke geteilt durch die ganze Fahrzeit. Ein Lieferwagen fährt 60 km zu einem Lager und denselben Weg zurück. Hin fährt er mit 30 km/h, zurück mit 20 km/h. Wie groß ist seine Durchschnittsgeschwindigkeit auf der ganzen Fahrt (Hinweg und Rückweg zusammen)?
+Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Lieferwagen fährt 60 km hin mit 30 km/h und denselben Weg zurück mit 20 km/h. Wie groß ist seine Durchschnittsgeschwindigkeit für Hin- und Rückweg zusammen (ganze Strecke geteilt durch ganze Zeit)?
 Antwort: eine Zahl (Einheit km/h)
 
 ## Aufgabe VT3-133
-Eine Wanderin geht 3 000 m weit, ihre Geschwindigkeit ist 6 km/h. Ein Kind berechnet die Gehzeit t. Zeile 1: Gegeben sind s = 3 000 m und v = 6 km/h, gesucht ist die Zeit t. Zeile 2: Umgestellt gilt t = s : v. Zeile 3: Einsetzen ergibt t = 3 000 : 6 = 500. Zeile 4: Es sind also 500 Stunden. In welcher Zeile steckt der erste Fehler, und wie viele Minuten dauert die Wanderung richtig?
+Eine Wanderin geht 3 000 m weit mit der Geschwindigkeit 6 km/h. Ein Kind berechnet die Gehzeit t.
+Zeile 1: Gegeben: s = 3 000 m, v = 6 km/h. Gesucht: t.
+Zeile 2: Umgestellt gilt t = s : v.
+Zeile 3: Einsetzen: t = 3 000 : 6 = 500.
+Zeile 4: Es sind also 500 Stunden.
+In welcher Zeile steckt der erste Fehler, und wie viele Minuten dauert die Wanderung richtig?
 Antwort-Schablone: Fehler in Zeile □, richtig: □ Minuten  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-134
-Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Radfahrer fährt gleichmäßig. Bei 12 km/h braucht er für eine Strecke 3 Stunden. Wie viele Stunden braucht er für dieselbe Strecke bei 18 km/h?
+Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Radfahrer fährt gleichmäßig und braucht für eine Strecke bei 12 km/h 3 Stunden. Wie viele Stunden braucht er für dieselbe Strecke bei 18 km/h?
 Antwort: eine Zahl (Einheit h)
 
 ## Aufgabe VT3-135
@@ -118,5 +132,5 @@ C) Beim Umstellen ändert sich die Einheit der gesuchten Größe nicht, deshalb 
 D) Nur wenn man ρ mit V malnimmt, kürzen sich die cm³ weg, und es bleibt g übrig.
 
 ## Aufgabe VT3-136
-Für ein rechteckiges Beet mit der Länge l und der Breite b gilt: Der Umfang ist u = 2 · (l + b), die Fläche ist A = l · b (Längen in m, A in m²). Ein Beet ist 6 m lang. Der Zaun rings um das Beet ist 26 m lang. Wie breit ist das Beet, und wie groß ist seine Fläche?
+Für ein rechteckiges Beet gilt u = 2 · (l + b) und A = l · b (u Umfang, l Länge, b Breite in m, A Fläche in m²). Ein Beet ist 6 m lang, der Zaun rings um das Beet 26 m. Wie breit ist das Beet, und wie groß ist seine Fläche?
 Antwort-Schablone: Breite □ m, Fläche □ m²  (Hinweis: Je Feld eine ganze Zahl.)

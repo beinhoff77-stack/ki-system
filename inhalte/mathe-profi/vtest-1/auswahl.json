@@ -407,6 +407,18 @@
       ],
       "begruendung": "Ergänzung Runde 3: die fünf Lernziele ohne frühere Verstehens-Aufgaben (zahlengerade, betrag, addieren, subtrahieren, ketten, verstehen sind in Runde 1a versorgt).",
       "ergaenzung": true
+    },
+    {
+      "runde": "3",
+      "schluessel": "zahlen.potenzen_basis",
+      "id": 41,
+      "verstehen": [
+        "berechnen",
+        "vertauschen",
+        "negativ"
+      ],
+      "begruendung": "Ergänzung Runde 3: die drei Lernziele ohne frühere Verstehens-Aufgaben (schreibweise, quadrat, zehner, sach sind in Runde 1a versorgt).",
+      "ergaenzung": true
     }
   ],
   "mengen_hinweis": "Mindestmengen je Verstehens-Lernziel (höchstens zwei mehr). Empfehlung des Werkzeug-Helfers: Korrektur 3 statt 2 (plan.md, Abschnitt Mengen) – nachschreiben, sobald möglich; das Werkzeug nimmt 2 bis 4 an. Entscheidung des Nutzers vom 29.11.: je Verstehens-Lernziel 5 Aufgaben = 1 Test + 2 Korrektur + 2 Sicherung; Mindestmenge Sicherung deshalb 2 (noch nicht gekürzte Einheiten mit 3 bleiben zulässig)."

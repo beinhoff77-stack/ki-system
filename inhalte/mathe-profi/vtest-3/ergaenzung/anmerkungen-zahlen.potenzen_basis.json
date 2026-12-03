@@ -1,0 +1,47 @@
+{
+ "VT3-162": {
+  "text": "Wert nur durch Verdoppeln bestimmbar; Probe 2⁹ = 512 < 1 000 < 1 024."
+ },
+ "VT3-163": {
+  "text": "Fehlerzeile 3; Zeilen einzeln untereinander."
+ },
+ "VT3-164": {
+  "text": "Fehlbild 1 024 = 128 · 8 beschrieben als Malnehmen mit dem Exponenten."
+ },
+ "VT3-165": {
+  "text": "Modell: Räder unabhängig (steht im Text); Produktregel wird in der Etappe „sach“ (Geheimnis in Runden) vorbereitet."
+ },
+ "VT3-166": {
+  "text": "Basis eindeutig (3), da 1, 2, 3 durchprobiert."
+ },
+ "VT3-167": {
+  "text": "Genau ein Paar (2, 4) für 1 ≤ a < b ≤ 5, alle zehn Paare durchgerechnet."
+ },
+ "VT3-168": {
+  "text": "Fehlerzeile 4 (Schlusszeile); Zeilen 1–3 stimmen."
+ },
+ "VT3-169": {
+  "text": "Stufen und Personenzahlen im Text; beide Potenzen im Text genannt."
+ },
+ "VT3-170": {
+  "text": "Nur 4 und 3 widerlegt Lenas Satz; die anderen drei Paare gehorchen ihm."
+ },
+ "VT3-171": {
+  "text": "Vier Ausdrücke mit vier verschiedenen Werten (81, 64, 12, 7)."
+ },
+ "VT3-172": {
+  "text": "Parität der Exponenten 99, 100, 101 ohne Ausschreiben lösbar."
+ },
+ "VT3-173": {
+  "text": "Fehlerzeile 2; Zeilen 3 und 4 folgen aus Zeile 2."
+ },
+ "VT3-174": {
+  "text": "Genau eine Option hat beide Vorzeichen richtig."
+ },
+ "VT3-175": {
+  "text": "Klammer-Unterschied (card „negativ“, Fehler −3² / (−3)²)."
+ },
+ "VT3-176": {
+  "text": "Drei Optionen führen auf eine angebliche Lösung; alle drei sind falsch (Probe in der Lösung)."
+ }
+}

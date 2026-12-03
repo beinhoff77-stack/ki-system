@@ -24,6 +24,7 @@ for k, r in sorted(ant.items()):
     uw = [w for w in r.get("unbekannte_woerter", []) if str(w).lower() not in ("keins", "keine")]
     zl = r.get("zweite_lesart", "keine")
     zl = "" if str(zl).lower().startswith("keine") else zl
-    if not ok or uw or zl: ab += 1
-    print(f"{k}: {'ok ' if ok else 'ABWEICHUNG'} Soll {soll} Ist {ist} | unbekannte Wörter {uw} | zweite Lesart {zl or '-'}")
+    zw = str(r.get("lesen", "einmal")).lower().startswith("zwei")
+    if not ok or uw or zl or zw: ab += 1
+    print(f"{k}: {'ok ' if ok else 'ABWEICHUNG'} Soll {soll} Ist {ist} | unbekannte Wörter {uw} | zweite Lesart {zl or '-'} | {'ZWEIMAL GELESEN (kürzen)' if zw else 'einmal gelesen'}")
 print(f"{len(ant)} Aufgaben, {ab} mit Befund")

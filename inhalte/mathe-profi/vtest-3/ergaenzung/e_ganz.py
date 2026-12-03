@@ -11,14 +11,15 @@ ZF = "In welcher Zeile steckt der erste Fehler, und "
 
 # ---------------- deuten ----------------
 B.luecken("deuten", "test", 3, "parameter", None,
-          "Ein Roboter steht auf einer geraden Linie. Man legt fest: Schritte nach vorn zählen plus, Schritte nach hinten zählen minus. Der Roboter geht 3 Schritte nach hinten. Nun legt man neu fest: Schritte nach hinten zählen plus, Schritte nach vorn zählen minus. Der Roboter geht 2 Schritte nach hinten. Welche Zahl beschreibt den Weg bei der ersten Festlegung, und welche bei der zweiten?",
+          "Ein Roboter geht auf einer geraden Linie.\nErste Festlegung: nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten.\nZweite Festlegung: nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten.\nWelche Zahl beschreibt den Weg bei der ersten Festlegung, welche bei der zweiten?",
           "Erste Festlegung: □, zweite Festlegung: □", [-3, 2], ["0 − 3", "2"],
           [(1, 3, "3", "die Schritte nach hinten ohne Minus geschrieben"),
            (2, -2, "0 − 2", "die erste Festlegung auch für den zweiten Weg benutzt: nach hinten wäre dort −2"),
            (1, 2, "2", "die Zahl der Schritte 3 mit der Zahl der zweiten Aufgabe verwechselt")],
           "Bei der ersten Festlegung zählt „nach hinten“ minus: 3 Schritte nach hinten sind −3. Bei der zweiten Festlegung zählt „nach hinten“ plus: 2 Schritte nach hinten sind 2. Welche Richtung plus heißt, wird festgelegt; zur Gegenrichtung gehört dann das Minus.")["idee"] = "vereinbarung|das Vorzeichen hängt davon ab, welche Richtung als plus festgelegt ist"
 B.luecken("deuten", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind schreibt Angaben als Zahlen mit Einheit. Zeile 1: Auf dem Konto sind 25 € Guthaben: 25 €. Zeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C. Zeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m. Zeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m. " + ZF + "wie muss die Zahl dort richtig heißen?",
+          "Ein Kind schreibt Angaben als Zahlen mit Einheit.\n" +
+          "Zeile 1: Auf dem Konto sind 25 € Guthaben: 25 €.\nZeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C.\nZeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m.\nZeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m.\n" + ZF + "wie muss die Zahl dort richtig heißen?",
           "Fehler in Zeile □, richtig: □", [2, -18], ["2", "0 − 18"],
           [(1, 3, "3", "Zeile 3 gewählt, weil dort ein Minus steht; die Zeile ist aber richtig"),
            (2, 18, "18", "die Zahl ohne Minus wiederholt")],
@@ -66,7 +67,8 @@ B.luecken("ordnen", "test", 3, "transfer", None,
            (3, -1, "0 − 1", "„kleiner“ als „größer“ gelesen: dann wäre c die größte Zahl")],
           "Zwischen −4 und 0 liegen nur die ganzen Zahlen −3, −2 und −1. Aus c < a < b folgt: c ist die kleinste, b die größte. Also c = −3, a = −2, b = −1.")["idee"] = "transitivitaet|drei Zahlen aus „kleiner als“-Angaben ordnen"
 B.luecken("ordnen", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden. Zeile 1: Negative Zahlen liegen links von 0, also sind −9 und −2 kleiner als 0 und 4. Zeile 2: Weiter links heißt kleiner. Zeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 ist kleiner als 9. Zeile 4: Von klein nach groß ist die Reihenfolge also −2, −9, 0, 4. " + ZF + "welche Zahl ist richtig die kleinste?",
+          "Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden.\n" +
+          "Zeile 1: Negative Zahlen liegen links von 0, also sind −9 und −2 kleiner als 0 und 4.\nZeile 2: Weiter links heißt kleiner.\nZeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 ist kleiner als 9.\nZeile 4: Von klein nach groß: −2, −9, 0, 4.\n" + ZF + "welche Zahl ist richtig die kleinste?",
           "Fehler in Zeile □, kleinste Zahl: □", [3, -9], ["3", "0 − 9"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort die falsche Reihenfolge steht; entstanden ist sie aber in Zeile 3"),
            (2, -2, "0 − 2", "die kleinste Zahl aus der falschen Zeile 3 übernommen"),
@@ -111,7 +113,8 @@ B.auswahl("schriftlich_plus_minus", "test", 3, "begruenden", None,
            3: "eine erfundene Regel für erlaubte Abweichungen benutzt"},
           "Schriftlich: 4 873 + 2 968 = 7 841. Das Kind hat den Übertrag bei den Hundertern vergessen und 7 741 erhalten. Der Überschlag 7 900 liegt nahe an 7 841 und auch nahe an 7 741; er findet einen Fehler von 100 nicht. Er hilft nur, grobe Fehler zu erkennen.")["idee"] = "ueberschlag|Grenzen des Überschlags beim Kontrollieren"
 B.luecken("schriftlich_plus_minus", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind rechnet schriftlich 468 + 357. Zeile 1: Einer: 8 + 7 = 15, ich schreibe 5 und merke mir den Übertrag 1. Zeile 2: Zehner: 6 + 5 + 1 = 12, ich schreibe 2 und merke mir den Übertrag 1. Zeile 3: Hunderter: 4 + 3 = 7, ich schreibe 7. Zeile 4: Das Ergebnis ist 725. " + ZF + "wie heißt das Ergebnis richtig?",
+          "Ein Kind rechnet schriftlich 468 + 357.\n" +
+          "Zeile 1: Einer: 8 + 7 = 15, schreibe 5, Übertrag 1.\nZeile 2: Zehner: 6 + 5 + 1 = 12, schreibe 2, Übertrag 1.\nZeile 3: Hunderter: 4 + 3 = 7, schreibe 7.\nZeile 4: Das Ergebnis ist 725.\n" + ZF + "wie heißt das Ergebnis richtig?",
           "Fehler in Zeile □, richtig: □", [3, 825], ["3", "468 + 357"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort das falsche Ergebnis steht; entstanden ist es aber in Zeile 3"),
            (2, 725, "468 + 357 − 100", "das Ergebnis des Kindes übernommen"),
@@ -151,7 +154,8 @@ B.zahl("umkehraufgabe", "test", 3, "umkehr", None,
         (-3, "2 − 5", "das Vorzeichen von −2 weggelassen und dann abgezogen")],
        "Setzt man x = 5 ein, gilt 5 + a = −2. Die Umkehraufgabe von „5 +“ ist „− 5“: a = −2 − 5 = −7. Probe: 5 + (−7) = −2.")["idee"] = "unbekannte_stelle|nicht x, sondern die Zahl a in der Gleichung gesucht"
 B.luecken("umkehraufgabe", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Ein Kind löst die Gleichung x − 6 = −2. Zeile 1: Die Umkehraufgabe zu − 6 ist + 6. Zeile 2: Also gilt x = −2 + 6. Zeile 3: Das ergibt x = −8. Zeile 4: Die Lösung ist x = −8. " + ZF + "wie lautet die richtige Lösung?",
+          "Ein Kind löst die Gleichung x − 6 = −2.\n" +
+          "Zeile 1: Die Umkehraufgabe zu − 6 ist + 6.\nZeile 2: Also gilt x = −2 + 6.\nZeile 3: Das ergibt x = −8.\nZeile 4: Die Lösung ist x = −8.\n" + ZF + "wie lautet die richtige Lösung?",
           "Fehler in Zeile □, richtig: x = □", [3, 4], ["3", "(0 − 2) + 6"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort die falsche Lösung steht; entstanden ist sie aber in Zeile 3"),
            (2, -8, "(0 − 2) − 6", "die falsche Lösung des Kindes übernommen"),
@@ -187,7 +191,7 @@ B.auswahl("umkehraufgabe", "sicherung", 2, "begruenden", None,
 
 # ---------------- sach ----------------
 B.zahl("sach", "test", 3, "transfer", "anwenden",
-       "Morgens zeigt das Thermometer −3 °C. Bis mittags wird es 8 Grad wärmer. Bis abends wird es 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten Temperatur dieser drei Zeiten (morgens, mittags, abends)?",
+       "Morgens zeigt das Thermometer −3 °C. Bis mittags wird es 8 Grad wärmer, bis abends 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten dieser drei Temperaturen?",
        9, "((0 − 3) + 8) − ((0 − 3) + 8 − 9)",
        [(1, "5 − 4", "die tiefste Temperatur ohne Minus als 4 genommen und abgezogen"),
         (8, "5 − (0 − 3)", "morgens als tiefste Temperatur genommen, obwohl abends es noch kälter ist"),
@@ -195,7 +199,8 @@ B.zahl("sach", "test", 3, "transfer", "anwenden",
        "Mittags: −3 + 8 = 5 °C. Abends: 5 − 9 = −4 °C. Die höchste Temperatur ist 5 °C, die tiefste −4 °C. Der Unterschied ist 5 − (−4) = 5 + 4 = 9 Grad.",
        einheit="Grad")["idee"] = "spanne|höchste und tiefste Temperatur eines Tages"
 B.luecken("sach", "korrektur", 2, "fehler", "fehler_detektiv",
-          "Eva hat auf dem Konto −12 € (12 € Schulden). Sie zahlt 20 € ein und hebt danach 15 € ab. Zeile 1: Der Startwert ist −12 €. Zeile 2: Einzahlen ist plus: −12 + 20 = −8. Zeile 3: Abheben ist minus: −8 − 15 = −23. Zeile 4: Eva hat jetzt −23 €. " + ZF + "wie viel € zeigt das Konto richtig am Ende?",
+          "Eva hat −12 € auf dem Konto (12 € Schulden). Sie zahlt 20 € ein und hebt dann 15 € ab.\n" +
+          "Zeile 1: Der Startwert ist −12 €.\nZeile 2: Einzahlen ist plus: −12 + 20 = −8.\nZeile 3: Abheben ist minus: −8 − 15 = −23.\nZeile 4: Eva hat jetzt −23 €.\n" + ZF + "wie viel € zeigt das Konto richtig am Ende?",
           "Fehler in Zeile □, richtig: □ €", [2, -7], ["2", "(0 − 12) + 20 − 15"],
           [(1, 4, "4", "Zeile 4 gewählt, weil dort das falsche Endergebnis steht; entstanden ist es aber in Zeile 2"),
            (2, -23, "(0 − 8) − 15", "mit dem falschen Zwischenwert −8 weitergerechnet"),

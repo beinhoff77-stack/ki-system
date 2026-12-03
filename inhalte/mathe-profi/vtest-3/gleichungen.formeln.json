@@ -87,7 +87,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Für ein Rechteck mit den Seiten a und b gilt U = 2 · a + 2 · b; U ist der Umfang in cm. Ein Kind will b ausrechnen, wenn a = 8 cm und U = 30 cm sind. Zeile 1: Zuerst wird 2 · a abgezogen: U − 2 · a = 2 · b. Zeile 2: Dann wird durch 2 geteilt: b = (U − a) : 2. Zeile 3: Einsetzen ergibt b = (30 − 8) : 2 = 22 : 2 = 11. Zeile 4: Die Seite b ist 11 cm lang. In welcher Zeile steckt der erste Fehler, und wie lang ist b richtig?",
+     "text": "Für ein Rechteck gilt U = 2 · a + 2 · b (U Umfang in cm, a und b Seiten in cm). Ein Kind berechnet b für a = 8 cm und U = 30 cm.\nZeile 1: Zuerst 2 · a abziehen: U − 2 · a = 2 · b.\nZeile 2: Dann durch 2 teilen: b = (U − a) : 2.\nZeile 3: Einsetzen: b = (30 − 8) : 2 = 22 : 2 = 11.\nZeile 4: Die Seite b ist 11 cm lang.\nIn welcher Zeile steckt der erste Fehler, und wie lang ist b richtig?",
      "schablone": "Fehler in Zeile □, richtig: b = □ cm",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -150,7 +150,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Zwei Zahlenrätsel mit natürlichen Zahlen. Rätsel A: Man verdoppelt eine Zahl und addiert dann 6. Das Ergebnis ist 30. Rätsel B: Man addiert zu einer Zahl zuerst 6 und verdoppelt dann. Das Ergebnis ist 30. Wie heißt die gesuchte Zahl bei Rätsel A, und wie heißt sie bei Rätsel B?",
+     "text": "Zwei Zahlenrätsel mit natürlichen Zahlen.\nRätsel A: Verdopple eine Zahl und addiere dann 6. Das Ergebnis ist 30.\nRätsel B: Addiere zu einer Zahl zuerst 6 und verdopple dann. Das Ergebnis ist 30.\nWie heißt die gesuchte Zahl bei A, wie bei B?",
      "schablone": "Rätsel A: □, Rätsel B: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -221,7 +221,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "Im Kletterpark gilt K = G + p · h: K sind die Kosten in €, G die Grundgebühr in €, p der Preis für 1 Stunde in € und h die Zeit in Stunden. Mara zahlt 30 € bei G = 6 € und p = 4 €. Sie rechnet h = 30 : 4 − 6 = 1,5 und merkt, dass 1,5 Stunden zu wenig sind. Warum muss man die 6 € zuerst abziehen, bevor man durch 4 € teilt?"
+     "text": "Im Kletterpark gilt K = G + p · h: K Kosten, G Grundgebühr, p Preis für 1 Stunde (alles in €), h Zeit in Stunden. Mara zahlt 30 € bei G = 6 € und p = 4 € und rechnet h = 30 : 4 − 6 = 1,5. Warum muss man die 6 € zuerst abziehen, bevor man durch 4 € teilt?"
     },
     "w": "In den 30 € stecken die 6 € Grundgebühr. Nur die restlichen 30 − 6 = 24 € gehören zu den Stunden. Diese 24 € teilt man durch 4 € je Stunde: h = 24 : 4 = 6 Stunden. Probe: 6 + 4 · 6 = 30.",
     "a": [
@@ -279,7 +279,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Fotoladen berechnet für n Abzüge die Kosten K = G + 0,2 · n: K sind die Kosten in €, G die Grundgebühr in €, und ein Abzug kostet 0,20 €. Normalerweise ist G = 3 €. Mit einem Gutschein sinkt G auf 1 €. Wie viele Abzüge mehr bekommt man mit dem Gutschein für 12 €?"
+     "text": "Ein Fotoladen berechnet K = G + 0,2 · n (K Kosten in €, G Grundgebühr in €, n Zahl der Abzüge zu je 0,20 €). Normal ist G = 3 €, mit Gutschein G = 1 €. Wie viele Abzüge mehr bekommt man mit dem Gutschein für 12 €?"
     },
     "w": "Ohne Gutschein: K = 3 + 0,2 · n, also 12 = 3 + 0,2 · n und n = (12 − 3) : 0,2 = 45. Mit Gutschein: n = (12 − 1) : 0,2 = 55. Es sind 55 − 45 = 10 Abzüge mehr. Die gesparten 2 € sind 2 : 0,2 = 10 Abzüge.",
     "o": {
@@ -331,7 +331,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Zur Erinnerung: Die Durchschnittsgeschwindigkeit einer ganzen Fahrt ist die ganze Strecke geteilt durch die ganze Fahrzeit. Ein Lieferwagen fährt 60 km zu einem Lager und denselben Weg zurück. Hin fährt er mit 30 km/h, zurück mit 20 km/h. Wie groß ist seine Durchschnittsgeschwindigkeit auf der ganzen Fahrt (Hinweg und Rückweg zusammen)?"
+     "text": "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Lieferwagen fährt 60 km hin mit 30 km/h und denselben Weg zurück mit 20 km/h. Wie groß ist seine Durchschnittsgeschwindigkeit für Hin- und Rückweg zusammen (ganze Strecke geteilt durch ganze Zeit)?"
     },
     "w": "Die Zeiten folgen aus t = s : v: Hin 60 : 30 = 2 h, zurück 60 : 20 = 3 h. Ganze Strecke 60 + 60 = 120 km, ganze Zeit 2 + 3 = 5 h. Damit v = 120 : 5 = 24 km/h. Der Mittelwert 25 km/h stimmt nicht, denn der Lieferwagen ist bei 20 km/h länger unterwegs.",
     "o": {
@@ -385,7 +385,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Eine Wanderin geht 3 000 m weit, ihre Geschwindigkeit ist 6 km/h. Ein Kind berechnet die Gehzeit t. Zeile 1: Gegeben sind s = 3 000 m und v = 6 km/h, gesucht ist die Zeit t. Zeile 2: Umgestellt gilt t = s : v. Zeile 3: Einsetzen ergibt t = 3 000 : 6 = 500. Zeile 4: Es sind also 500 Stunden. In welcher Zeile steckt der erste Fehler, und wie viele Minuten dauert die Wanderung richtig?",
+     "text": "Eine Wanderin geht 3 000 m weit mit der Geschwindigkeit 6 km/h. Ein Kind berechnet die Gehzeit t.\nZeile 1: Gegeben: s = 3 000 m, v = 6 km/h. Gesucht: t.\nZeile 2: Umgestellt gilt t = s : v.\nZeile 3: Einsetzen: t = 3 000 : 6 = 500.\nZeile 4: Es sind also 500 Stunden.\nIn welcher Zeile steckt der erste Fehler, und wie viele Minuten dauert die Wanderung richtig?",
      "schablone": "Fehler in Zeile □, richtig: □ Minuten",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -448,7 +448,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Radfahrer fährt gleichmäßig. Bei 12 km/h braucht er für eine Strecke 3 Stunden. Wie viele Stunden braucht er für dieselbe Strecke bei 18 km/h?"
+     "text": "Für die Geschwindigkeit gilt v = s : t (v in km/h, s in km, t in h). Ein Radfahrer fährt gleichmäßig und braucht für eine Strecke bei 12 km/h 3 Stunden. Wie viele Stunden braucht er für dieselbe Strecke bei 18 km/h?"
     },
     "w": "Die Strecke ist s = v · t = 12 · 3 = 36 km. Umgestellt gilt t = s : v. Bei 18 km/h ist t = 36 : 18 = 2 Stunden. Mit 18 km/h braucht er für diese Strecke weniger Zeit als mit 12 km/h.",
     "o": {
@@ -558,7 +558,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Für ein rechteckiges Beet mit der Länge l und der Breite b gilt: Der Umfang ist u = 2 · (l + b), die Fläche ist A = l · b (Längen in m, A in m²). Ein Beet ist 6 m lang. Der Zaun rings um das Beet ist 26 m lang. Wie breit ist das Beet, und wie groß ist seine Fläche?",
+     "text": "Für ein rechteckiges Beet gilt u = 2 · (l + b) und A = l · b (u Umfang, l Länge, b Breite in m, A Fläche in m²). Ein Beet ist 6 m lang, der Zaun rings um das Beet 26 m. Wie breit ist das Beet, und wie groß ist seine Fläche?",
      "schablone": "Breite □ m, Fläche □ m²",
      "hinweis": "Je Feld eine ganze Zahl."
     },

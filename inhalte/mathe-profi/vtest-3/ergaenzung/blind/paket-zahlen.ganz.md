@@ -6,8 +6,9 @@ Du hast keine anderen Hilfen. Für JEDE Aufgabe gib an:
 1. deine Antwort (Auswahl: der Buchstabe A–D; Zahl: die Zahl; Lücken: die Zahlen in der Reihenfolge der Felder □),
 2. jedes Wort oder Zeichen, das du aus den Lernkarten nicht kennst oder nicht verstehst (oder „keins“),
 3. jede zweite mögliche Lesart des Textes oder der Optionen, bei der eine andere Antwort herauskäme (oder „keine“),
-4. wenn du dir bei der Antwort unsicher bist: warum.
-Gib das Ergebnis als JSON aus: {"VT3-xxx": {"antwort": ..., "unbekannte_woerter": [...], "zweite_lesart": "...", "unsicher": "..."}, ...}
+4. ob du die Aufgabe beim ersten Lesen verstanden hast („einmal“) oder zweimal lesen musstest („zweimal“),
+5. wenn du dir bei der Antwort unsicher bist: warum.
+Gib das Ergebnis als JSON aus: {"VT3-xxx": {"antwort": ..., "unbekannte_woerter": [...], "zweite_lesart": "...", "lesen": "einmal" oder "zweimal", "unsicher": "..."}, ...}
 
 
 ## Lernkarten bis „deuten“
@@ -23,11 +24,19 @@ Schritt 3: Man schreibt −3 °C und sagt „minus drei Grad“.
 Typischer Fehler: Das Minus vergessen: 3 °C ist etwas ganz anderes. Bei 3 °C taut der Schnee, bei −3 °C friert die Pfütze.
 
 ## Aufgabe VT3-137
-Ein Roboter steht auf einer geraden Linie. Man legt fest: Schritte nach vorn zählen plus, Schritte nach hinten zählen minus. Der Roboter geht 3 Schritte nach hinten. Nun legt man neu fest: Schritte nach hinten zählen plus, Schritte nach vorn zählen minus. Der Roboter geht 2 Schritte nach hinten. Welche Zahl beschreibt den Weg bei der ersten Festlegung, und welche bei der zweiten?
+Ein Roboter geht auf einer geraden Linie.
+Erste Festlegung: nach vorn plus, nach hinten minus. Er geht 3 Schritte nach hinten.
+Zweite Festlegung: nach hinten plus, nach vorn minus. Er geht 2 Schritte nach hinten.
+Welche Zahl beschreibt den Weg bei der ersten Festlegung, welche bei der zweiten?
 Antwort-Schablone: Erste Festlegung: □, zweite Festlegung: □  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-138
-Ein Kind schreibt Angaben als Zahlen mit Einheit. Zeile 1: Auf dem Konto sind 25 € Guthaben: 25 €. Zeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C. Zeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m. Zeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m. In welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?
+Ein Kind schreibt Angaben als Zahlen mit Einheit.
+Zeile 1: Auf dem Konto sind 25 € Guthaben: 25 €.
+Zeile 2: Im Tiefkühlfach sind es 18 Grad unter null: 18 °C.
+Zeile 3: Ein Taucher ist 12 m unter dem Meeresspiegel: −12 m.
+Zeile 4: Ein Gipfel ist 800 m über dem Meeresspiegel: 800 m.
+In welcher Zeile steckt der erste Fehler, und wie muss die Zahl dort richtig heißen?
 Antwort-Schablone: Fehler in Zeile □, richtig: □  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-139
@@ -84,7 +93,12 @@ Drei verschiedene ganze Zahlen a, b und c sind alle größer als −4 und kleine
 Antwort-Schablone: a = □, b = □, c = □  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-143
-Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden. Zeile 1: Negative Zahlen liegen links von 0, also sind −9 und −2 kleiner als 0 und 4. Zeile 2: Weiter links heißt kleiner. Zeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 ist kleiner als 9. Zeile 4: Von klein nach groß ist die Reihenfolge also −2, −9, 0, 4. In welcher Zeile steckt der erste Fehler, und welche Zahl ist richtig die kleinste?
+Die Zahlen −9, 4, −2 und 0 sollen von klein nach groß geordnet werden.
+Zeile 1: Negative Zahlen liegen links von 0, also sind −9 und −2 kleiner als 0 und 4.
+Zeile 2: Weiter links heißt kleiner.
+Zeile 3: Von −9 und −2 liegt −2 weiter links, denn 2 ist kleiner als 9.
+Zeile 4: Von klein nach groß: −2, −9, 0, 4.
+In welcher Zeile steckt der erste Fehler, und welche Zahl ist richtig die kleinste?
 Antwort-Schablone: Fehler in Zeile □, kleinste Zahl: □  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-144
@@ -159,7 +173,12 @@ C) Es stimmt, denn bei einem Überschlag darf das Ergebnis um 200 abweichen.
 D) Falsch, richtig ist 7 841, denn ein Überschlag zeigt nur grobe Fehler.
 
 ## Aufgabe VT3-148
-Ein Kind rechnet schriftlich 468 + 357. Zeile 1: Einer: 8 + 7 = 15, ich schreibe 5 und merke mir den Übertrag 1. Zeile 2: Zehner: 6 + 5 + 1 = 12, ich schreibe 2 und merke mir den Übertrag 1. Zeile 3: Hunderter: 4 + 3 = 7, ich schreibe 7. Zeile 4: Das Ergebnis ist 725. In welcher Zeile steckt der erste Fehler, und wie heißt das Ergebnis richtig?
+Ein Kind rechnet schriftlich 468 + 357.
+Zeile 1: Einer: 8 + 7 = 15, schreibe 5, Übertrag 1.
+Zeile 2: Zehner: 6 + 5 + 1 = 12, schreibe 2, Übertrag 1.
+Zeile 3: Hunderter: 4 + 3 = 7, schreibe 7.
+Zeile 4: Das Ergebnis ist 725.
+In welcher Zeile steckt der erste Fehler, und wie heißt das Ergebnis richtig?
 Antwort-Schablone: Fehler in Zeile □, richtig: □  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-149
@@ -255,7 +274,12 @@ In der Gleichung x + a = −2 steht a für eine ganze Zahl. Die Gleichung hat di
 Antwort: eine Zahl
 
 ## Aufgabe VT3-153
-Ein Kind löst die Gleichung x − 6 = −2. Zeile 1: Die Umkehraufgabe zu − 6 ist + 6. Zeile 2: Also gilt x = −2 + 6. Zeile 3: Das ergibt x = −8. Zeile 4: Die Lösung ist x = −8. In welcher Zeile steckt der erste Fehler, und wie lautet die richtige Lösung?
+Ein Kind löst die Gleichung x − 6 = −2.
+Zeile 1: Die Umkehraufgabe zu − 6 ist + 6.
+Zeile 2: Also gilt x = −2 + 6.
+Zeile 3: Das ergibt x = −8.
+Zeile 4: Die Lösung ist x = −8.
+In welcher Zeile steckt der erste Fehler, und wie lautet die richtige Lösung?
 Antwort-Schablone: Fehler in Zeile □, richtig: x = □  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-154
@@ -271,8 +295,8 @@ D) x + 4 = 7
 
 ## Aufgabe VT3-156
 Lena löst die Gleichung x − 5 = −9. Sie schreibt: x = −9 − 5 = −14. Welche Aussage stimmt?
-A) Das ist richtig, denn die Probe (−14) − 5 = −9 passt zur Gleichung.
-B) Das ist falsch, denn die Probe (−14) − 5 = −19 passt nicht; richtig ist x = −4.
+A) Das ist falsch, denn die Probe (−14) − 5 = −19 passt nicht; richtig ist x = −4.
+B) Das ist richtig, denn die Probe (−14) − 5 = −9 passt zur Gleichung.
 C) Das ist falsch, denn die Probe (−14) − 5 = −19 passt nicht; richtig ist x = 4.
 D) Das ist falsch, denn die Lösung darf nicht negativ sein; richtig ist x = 14.
 
@@ -376,11 +400,16 @@ Schritt 3: Das Thermometer steigt um 7 Grad auf 3 °C. [Bild: Zahlengerade bzw. 
 Typischer Fehler: Den Startwert ohne Minus nehmen: 4 + 7 = 11 ist falsch. Morgens waren es 4 Grad unter null, nicht darüber.
 
 ## Aufgabe VT3-157
-Morgens zeigt das Thermometer −3 °C. Bis mittags wird es 8 Grad wärmer. Bis abends wird es 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten Temperatur dieser drei Zeiten (morgens, mittags, abends)?
+Morgens zeigt das Thermometer −3 °C. Bis mittags wird es 8 Grad wärmer, bis abends 9 Grad kälter als mittags. Wie viele Grad liegen zwischen der höchsten und der tiefsten dieser drei Temperaturen?
 Antwort: eine Zahl (Einheit Grad)
 
 ## Aufgabe VT3-158
-Eva hat auf dem Konto −12 € (12 € Schulden). Sie zahlt 20 € ein und hebt danach 15 € ab. Zeile 1: Der Startwert ist −12 €. Zeile 2: Einzahlen ist plus: −12 + 20 = −8. Zeile 3: Abheben ist minus: −8 − 15 = −23. Zeile 4: Eva hat jetzt −23 €. In welcher Zeile steckt der erste Fehler, und wie viel € zeigt das Konto richtig am Ende?
+Eva hat −12 € auf dem Konto (12 € Schulden). Sie zahlt 20 € ein und hebt dann 15 € ab.
+Zeile 1: Der Startwert ist −12 €.
+Zeile 2: Einzahlen ist plus: −12 + 20 = −8.
+Zeile 3: Abheben ist minus: −8 − 15 = −23.
+Zeile 4: Eva hat jetzt −23 €.
+In welcher Zeile steckt der erste Fehler, und wie viel € zeigt das Konto richtig am Ende?
 Antwort-Schablone: Fehler in Zeile □, richtig: □ €  (Hinweis: Je Feld eine ganze Zahl.)
 
 ## Aufgabe VT3-159
@@ -391,8 +420,8 @@ Antwort: eine Zahl (Einheit m)
 Welche Geschichte passt zur Rechnung −8 + 5?
 A) Ein Taucher ist 8 m unter Wasser und taucht 5 m weiter nach unten.
 B) Ein Taucher ist 5 m unter Wasser und taucht 8 m nach oben.
-C) Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben.
-D) Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt.
+C) Ein Kind hat 8 € Schulden und bekommt 13 € geschenkt.
+D) Ein Taucher ist 8 m unter Wasser und taucht 5 m nach oben.
 
 ## Aufgabe VT3-161
 Annas Konto zeigt −30 €, Tims Konto zeigt −45 €. Anna zahlt 20 € ein, Tim zahlt 40 € ein. Wie viel € zeigt danach Annas Konto, wie viel Tims Konto, und um wie viel € zeigt Tims Konto danach mehr als Annas?

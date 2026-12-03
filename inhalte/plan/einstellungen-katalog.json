@@ -7,11 +7,11 @@
   "grundsaetze": [
    "Innere Regeln (Sperrfristen, Stau-Takt, Erlass) bleiben außen vor.",
    "Je Wert ein erlaubter Bereich, ein Standard mit „Zurücksetzen“, jede Änderung mit Datum.",
-   "standard = heutiger Wert, außer wo das Repo einen Standard ausdrücklich dokumentiert (nur cockpit_lerntage: 10; heute 20). Wo der Wert beim Einspielen anders war, steht er in repo_standard.",
+   "standard = heutiger Wert (Entscheidung des Nutzers 3.12.2026, auch für cockpit_lerntage = 20). Wo der Wert beim Einspielen anders war, steht er in repo_standard.",
    "bereich_geschaetzt = true: Bereich vom Verfasser vorgeschlagen, nicht im Repo oder in einer Entscheidung belegt."
   ],
   "felder": {
-   "einstellbar": "ja | nein-innere-Regel | nein-technisch",
+   "einstellbar": "ja | spaeter (nicht in Fassung 1, mit Grund) | nein-innere-Regel | nein-technisch",
    "typ": "zahl | zahl_oder_aus | anteil (0–1, Anzeige in %) | schalter (0/1) | schalter3 (0 aus, 1 an, 2 nur Testkind) | datum | zahlenliste | liste_auswahl | objekt | text",
    "wirkung_ab": "sofort | nächster Lerntag | nur neue Fälle | unklar",
    "risiko": "niedrig | mittel | hoch (bei hoch: Rückfrage vor dem Speichern)",
@@ -21,7 +21,8 @@
    "regeln_in_datenbank": 63,
    "regeln_im_katalog": 64,
    "davon_in_vorbereitung": 1,
-   "einstellbar": 52,
+   "einstellbar": 48,
+   "spaeter": 4,
    "nicht_einstellbar": 12,
    "nein_innere_regel": 9,
    "nein_technisch": 3,
@@ -30,13 +31,15 @@
      "name": "Besprechen",
      "gesamt": 6,
      "einstellbar": 6,
+     "spaeter": 0,
      "innere_regel": 0,
      "technisch": 0
     },
     "ueben": {
      "name": "Üben und Landung",
      "gesamt": 10,
-     "einstellbar": 9,
+     "einstellbar": 8,
+     "spaeter": 1,
      "innere_regel": 0,
      "technisch": 1
     },
@@ -44,13 +47,15 @@
      "name": "Wiederholung",
      "gesamt": 21,
      "einstellbar": 12,
+     "spaeter": 0,
      "innere_regel": 9,
      "technisch": 0
     },
     "tests": {
      "name": "Tests",
      "gesamt": 8,
-     "einstellbar": 6,
+     "einstellbar": 3,
+     "spaeter": 3,
      "innere_regel": 0,
      "technisch": 2
     },
@@ -58,6 +63,7 @@
      "name": "Sterne",
      "gesamt": 13,
      "einstellbar": 13,
+     "spaeter": 0,
      "innere_regel": 0,
      "technisch": 0
     },
@@ -65,6 +71,7 @@
      "name": "Advent",
      "gesamt": 6,
      "einstellbar": 6,
+     "spaeter": 0,
      "innere_regel": 0,
      "technisch": 0
     }
@@ -117,7 +124,7 @@
    "max": 60,
    "schritt": 1,
    "einheit": "Lerntage",
-   "standard": 10,
+   "standard": 20,
    "heutiger_wert": 20,
    "abhaengigkeit": [],
    "wirkung_ab": "sofort",
@@ -130,7 +137,7 @@
    ],
    "bereich_geschaetzt": false,
    "repo_standard": 10,
-   "anmerkung": "Im Repo ist 10 als Standard dokumentiert; heute gilt 20 (Entscheidung vom 3.12.2026). Standard in dieser Seite = 10, damit „Zurücksetzen“ den dokumentierten Wert herstellt."
+   "anmerkung": "Im Repo war 10 als Standard dokumentiert; der Nutzer hat am 3.12.2026 20 festgelegt. Standard und „Zurücksetzen“ = 20."
   },
   {
    "schluessel": "cockpit_nachpruefung_anzahl",
@@ -424,7 +431,7 @@
    "schluessel": "verstehen_landung_an",
    "gruppe": "ueben",
    "untergruppe": null,
-   "einstellbar": "ja",
+   "einstellbar": "spaeter",
    "titel": "Landung erst mit Verstehens-Aufgabe",
    "erklaerung": "An: Eine bisher nie gelandete Etappe landet erst, wenn das Kind eine Verstehens-Aufgabe richtig gelöst hat. „Nur Testkind“ zum Ausprobieren. Aus: wie bisher.",
    "typ": "schalter3",
@@ -444,7 +451,8 @@
     "inhalte/plan/neuer-stil/server-schritt.md (Schalter, (c))"
    ],
    "bereich_geschaetzt": false,
-   "anmerkung": "In lernen.js kommt „verstehen“ nicht vor: die App-Seite fehlt noch."
+   "anmerkung": "In lernen.js kommt „verstehen“ nicht vor: die App-Seite fehlt noch.",
+   "begruendung": "Die App kann das noch nicht; erst anbieten, wenn der App-Teil fertig ist (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel": "stufe3_nicht_schwer_an",
@@ -1079,7 +1087,7 @@
    "schluessel": "nachtest_abstaende_lerntage",
    "gruppe": "tests",
    "untergruppe": null,
-   "einstellbar": "ja",
+   "einstellbar": "spaeter",
    "titel": "Nachtest: Abstand in Lerntagen",
    "erklaerung": "Nach wie vielen Lerntagen ein Nachtest fällig wird: erster, zweiter, dritter Nachtest (danach gilt der letzte Abstand). Heute steht dort ein Wert (9999), der Nachtests praktisch abschaltet; üblich waren 10, 25 und 60.",
    "typ": "zahlenliste",
@@ -1117,7 +1125,8 @@
    "laenge_min": 1,
    "laenge_max": 3,
    "aus_wert": 9999,
-   "anmerkung": "Bedeutung von 9999 = „aus“ ist aus dem Code abgeleitet (Fälligkeit ab 9999 Lerntagen), nicht ausdrücklich dokumentiert."
+   "anmerkung": "Bedeutung von 9999 = „aus“ ist aus dem Code abgeleitet (Fälligkeit ab 9999 Lerntagen), nicht ausdrücklich dokumentiert.",
+   "begruendung": "Erste Fassung ohne diese Regel: heute steht der Wert auf „praktisch aus“ (9999); Einschalten macht auf einen Schlag viele Nachtests fällig (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel": "nachtest_wiederholung_lerntage",
@@ -1171,7 +1180,7 @@
    "schluessel": "schwelle_gesichert",
    "gruppe": "tests",
    "untergruppe": null,
-   "einstellbar": "ja",
+   "einstellbar": "spaeter",
    "titel": "Test bestanden ab … % richtig",
    "erklaerung": "Ab diesem Anteil richtiger Antworten gilt eine Etappe nach dem Test als gesichert. Höher: strenger. (Bedeutung aus der früheren Entwurfsseite übernommen; im Repo nicht belegt.)",
    "typ": "anteil",
@@ -1197,13 +1206,14 @@
     "inhalte/design/einstellungen/entwurf2/umsetzung.md (Bereich 50–100 %, 5er-Schritte)"
    ],
    "bereich_geschaetzt": false,
-   "anmerkung": "Bereich 50–100 % in 5er-Schritten ist vom Nutzer für den Entwurf 2 festgelegt; Bedeutung und Wirkstelle sind unbelegt."
+   "anmerkung": "Bereich 50–100 % in 5er-Schritten ist vom Nutzer für den Entwurf 2 festgelegt; Bedeutung und Wirkstelle sind unbelegt.",
+   "begruendung": "Im Repo nicht gefunden; erst klären, wo die Schwelle wirkt (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel": "schwelle_rueckreise",
    "gruppe": "tests",
    "untergruppe": null,
-   "einstellbar": "ja",
+   "einstellbar": "spaeter",
    "titel": "Rückreise, wenn Test unter … % richtig",
    "erklaerung": "Liegt das Testergebnis unter diesem Anteil, muss das Kind zurück in die Übung („Rückreise“). Höher: öfter zurück. (Bedeutung aus der früheren Entwurfsseite übernommen; im Repo nicht belegt.)",
    "typ": "anteil",
@@ -1229,7 +1239,8 @@
     "inhalte/design/einstellungen/entwurf2/umsetzung.md (Bereich 10–95 %)"
    ],
    "bereich_geschaetzt": false,
-   "anmerkung": "Bereich 10–95 % ist vom Nutzer für den Entwurf 2 festgelegt; Bedeutung und Wirkstelle sind unbelegt."
+   "anmerkung": "Bereich 10–95 % ist vom Nutzer für den Entwurf 2 festgelegt; Bedeutung und Wirkstelle sind unbelegt.",
+   "begruendung": "Im Repo nicht gefunden; erst klären, wo die Schwelle wirkt (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel": "verstehen_test_an",
@@ -1844,7 +1855,9 @@
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:158,179",
     "inhalte/plan/cockpit-schnittstelle.md (Abschnitt „Nicht gezählt“)"
-   ]
+   ],
+   "einstellbar": "spaeter",
+   "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel_vorschlag": "cockpit_selbst_berichtigt_zaehlt",
@@ -1854,7 +1867,9 @@
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:143,205,230",
     "inhalte/plan/cockpit-schnittstelle.md (Abschnitt „Selbst berichtigt“)"
-   ]
+   ],
+   "einstellbar": "spaeter",
+   "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel_vorschlag": "cockpit_zahlendreher_zaehlt",
@@ -1863,7 +1878,9 @@
    "typ": "schalter",
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:108-121,164"
-   ]
+   ],
+   "einstellbar": "spaeter",
+   "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel_vorschlag": "cockpit_flugtest_gewicht",
@@ -1872,7 +1889,9 @@
    "typ": "zahl 1–3 oder schalter",
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:144,159,256"
-   ]
+   ],
+   "einstellbar": "spaeter",
+   "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel_vorschlag": "cockpit_expedition_zaehlt",
@@ -1881,7 +1900,9 @@
    "typ": "schalter",
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:142,158"
-   ]
+   ],
+   "einstellbar": "spaeter",
+   "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel_vorschlag": "cockpit_gleiche_aufgabe_tage",
@@ -1890,7 +1911,9 @@
    "typ": "schalter oder zahl 2–5",
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:207,212"
-   ]
+   ],
+   "einstellbar": "spaeter",
+   "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   },
   {
    "schluessel_vorschlag": "(weitere feste Zahlen im Cockpit)",
@@ -1900,7 +1923,9 @@
    "fundstelle": [
     "supabase/migrations/20261220_cockpit_s1.sql:182-183,243,257"
    ],
-   "hinweis": "Nicht im Auftrag genannt, aber ebenfalls fest im Code."
+   "hinweis": "Nicht im Auftrag genannt, aber ebenfalls fest im Code.",
+   "einstellbar": "spaeter",
+   "grund": "Eigenes Paket nach der ersten Fassung der Seite (Entscheidung des Nutzers 3.12.2026)."
   }
  ],
  "zieldatum_hinweis": "Zieldatum-Werte (Lerntage je Woche, Tempo, Mindest-Lerntage, Schwelle in Tagen) liegen je Ziel in schule.ziel, nicht in schule.regel; sie gehören nicht auf diese Seite (nur erwähnt). Quelle: supabase/migrations/20261213_zd_s1_zieldatum.sql:158-171,553."

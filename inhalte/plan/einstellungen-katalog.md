@@ -6,32 +6,32 @@ Alle Werte gelten **gemeinsam für alle Kinder** (Tabelle `schule.regel`). Grund
 
 ## Zählung
 
-63 Regeln stehen heute in der Datenbank, dazu 1 in Vorbereitung (`stufe3_nicht_schwer_an`) = 64 Einträge. **Einstellbar: 52** (davon 1 noch nicht in der Datenbank), nicht einstellbar: 12 (9 innere Regeln, 3 technisch).
+63 Regeln stehen heute in der Datenbank, dazu 1 in Vorbereitung (`stufe3_nicht_schwer_an`) = 64 Einträge. **Einstellbar: 48** (davon 1 noch nicht in der Datenbank), später: 4, nicht einstellbar: 12 (9 innere Regeln, 3 technisch). Dazu kommen die 6 Besprechen-Zusatzpunkte als eigenes Paket (unten).
 
-| Gruppe | Einträge | einstellbar | nicht einstellbar (innere Regel / technisch) |
-|---|---|---|---|
-| Besprechen | 6 | 6 | 0 (0 / 0) |
-| Üben und Landung | 10 | 9 | 1 (0 / 1) |
-| Wiederholung | 21 | 12 | 9 (9 / 0) |
-| Tests | 8 | 6 | 2 (0 / 2) |
-| Sterne | 13 | 13 | 0 (0 / 0) |
-| Advent | 6 | 6 | 0 (0 / 0) |
+| Gruppe | Einträge | einstellbar | später | nicht einstellbar (innere Regel / technisch) |
+|---|---|---|---|---|
+| Besprechen | 6 | 6 | 0 | 0 (0 / 0) |
+| Üben und Landung | 10 | 8 | 1 | 1 (0 / 1) |
+| Wiederholung | 21 | 12 | 0 | 9 (9 / 0) |
+| Tests | 8 | 3 | 3 | 2 (0 / 2) |
+| Sterne | 13 | 13 | 0 | 0 (0 / 0) |
+| Advent | 6 | 6 | 0 | 0 (0 / 0) |
 
-Lesehilfe: **Standard** = heutiger Wert (Ausnahme `cockpit_lerntage`: Repo-Standard 10, heute 20). **Bereich~** = vom Verfasser geschätzt, nicht belegt. **Wirkt ab**: sofort · nächster Lerntag · nur neue Fälle · unklar. **Risiko hoch** = Rückfrage vor dem Speichern.
+Lesehilfe: **Standard** = heutiger Wert (auch `cockpit_lerntage` = 20). **Bereich~** = vom Verfasser geschätzt, nicht belegt. **Wirkt ab**: sofort · nächster Lerntag · nur neue Fälle · unklar. **Risiko hoch** = Rückfrage vor dem Speichern.
 
 ## Besprechen
 
 | Regel | Was sich für das Kind ändert | Typ · Bereich | Standard (heute) | Wirkt ab | Risiko |
 |---|---|---|---|---|---|
 | **Zu besprechen ab … Fehlern**<br>`cockpit_fehler` | Ab so vielen Fehlern in den letzten Lerntagen steht eine Etappe im Cockpit unter „Zu besprechen“. Höher: nur deutliche Fälle stehen oben; niedriger: schon wenige Fehler fallen auf. Fehler im Flugtest zählen doppelt. | zahl · 1–10 (Schritt 1) | 2 Fehler | sofort | niedrig: ändert nur, was der Lehrer oben sieht |
-| **Zeitraum des Cockpits: letzte … Lerntage**<br>`cockpit_lerntage` | So viele Lerntage zurück werden Fehler im Cockpit gezählt. Länger: auch ältere Fehler bleiben sichtbar (auch bei längst Gelandetem); kürzer: nur Frisches zählt. | zahl · 3–60 (Schritt 1) | 10 Lerntage (heute 20 Lerntage) | sofort | niedrig: ändert nur die Anzeige im Cockpit |
+| **Zeitraum des Cockpits: letzte … Lerntage**<br>`cockpit_lerntage` | So viele Lerntage zurück werden Fehler im Cockpit gezählt. Länger: auch ältere Fehler bleiben sichtbar (auch bei längst Gelandetem); kürzer: nur Frisches zählt. | zahl · 3–60 (Schritt 1) | 20 Lerntage | sofort | niedrig: ändert nur die Anzeige im Cockpit |
 | **Nachprüfung: so viele Aufgaben insgesamt**<br>`cockpit_nachpruefung_anzahl` | Nach „Besprochen“ prüft die App mit so vielen Aufgaben nach (höchstens eine je Lerntag), ob die Etappe sitzt. Mehr: gründlicher, aber länger offen; weniger: schnelleres Urteil. | zahl · 1–10 (Schritt 1) | 3 Aufgaben | sofort | mittel: kann laufende Nachprüfungen von „offen“ zu „bestanden“ oder „nicht bestanden“ drehen |
 | **Nachprüfung bestanden bei … richtigen Antworten**<br>`cockpit_nachpruefung_richtig` | So viele richtige Antworten braucht die Nachprüfung zum Bestehen. Höher: strenger; niedriger: schneller bestanden. Ist es nicht mehr erreichbar, kommt die Etappe wieder nach oben. | zahl · 1–10 (Schritt 1) | 2 richtige | sofort | mittel: entscheidet, wann eine besprochene Etappe als erledigt gilt oder wiederkommt |
 | **Frist der Nachprüfung in Lerntagen**<br>`cockpit_nachpruefung_lerntage` | Nach so vielen Lerntagen ab dem Besprechungstag gilt die Nachprüfung als „überfällig“ (sie bleibt trotzdem offen). Länger: mehr Zeit; kürzer: früher ein Hinweis an den Lehrer. | zahl · 3–60 (Schritt 1) | 10 Lerntage | sofort | niedrig: ändert nur die Kennzeichnung „überfällig“ |
 | **Nachprüfungskarten je Lerntag: höchstens …**<br>`cockpit_nachpruefung_je_lerntag` | So viele Etappen werden an einem Lerntag höchstens nachgeprüft. Mehr: Nachprüfungen sind schneller durch, verdrängen aber neue Aufgaben; weniger: ruhiger für das Kind. | zahl · 1–10 (Schritt 1) | 3 Etappen | nächster Lerntag | mittel: mehr Nachprüfungskarten verdrängen am selben Tag neue Aufgaben |
 
 - `cockpit_fehler` – Wirkung: Das Cockpit rechnet bei jedem Öffnen neu. · Quelle: `supabase/migrations/20261220_cockpit_s1.sql:83,195`; `inhalte/plan/cockpit-schnittstelle.md`
-- `cockpit_lerntage` – Wirkung: Das Cockpit rechnet bei jedem Öffnen neu. · Anmerkung: Im Repo ist 10 als Standard dokumentiert; heute gilt 20 (Entscheidung vom 3.12.2026). Standard in dieser Seite = 10, damit „Zurücksetzen“ den dokumentierten Wert herstellt. · Wert beim Einspielen / Repo-Standard: 10 Lerntage · Quelle: `supabase/migrations/20261220_cockpit_s1.sql:84,195`; `inhalte/plan/cockpit-schnittstelle.md (Tabelle „Einstellbare Regeln“)`
+- `cockpit_lerntage` – Wirkung: Das Cockpit rechnet bei jedem Öffnen neu. · Anmerkung: Im Repo war 10 als Standard dokumentiert; der Nutzer hat am 3.12.2026 20 festgelegt. Standard und „Zurücksetzen“ = 20. · Wert beim Einspielen / Repo-Standard: 10 Lerntage · Quelle: `supabase/migrations/20261220_cockpit_s1.sql:84,195`; `inhalte/plan/cockpit-schnittstelle.md (Tabelle „Einstellbare Regeln“)`
 - `cockpit_nachpruefung_anzahl` – Abhängigkeit: `cockpit_nachpruefung_richtig <= cockpit_nachpruefung_anzahl` (hart) – Die geforderte Zahl richtiger Antworten darf nicht größer sein als die Zahl der Aufgaben. · Wirkung: Das Ergebnis einer Nachprüfung wird beim Abruf gerechnet; laufende Nachprüfungen können dadurch kippen. · Quelle: `supabase/migrations/20261222_cockpit_s2.sql:140,319-323`
 - `cockpit_nachpruefung_richtig` – Abhängigkeit: `cockpit_nachpruefung_richtig <= cockpit_nachpruefung_anzahl` (hart) – Nicht mehr richtige verlangen, als es Aufgaben gibt (der Server kappt sonst auf die Aufgabenzahl). · Wirkung: Das Ergebnis wird beim Abruf gerechnet; laufende Nachprüfungen können kippen. · Quelle: `supabase/migrations/20261222_cockpit_s2.sql:141,323`
 - `cockpit_nachpruefung_lerntage` – Quelle: `supabase/migrations/20261222_cockpit_s2.sql:142,319`
@@ -48,7 +48,6 @@ Lesehilfe: **Standard** = heutiger Wert (Ausnahme `cockpit_lerntage`: Repo-Stand
 | **Saubere Landung: Stufe höchstens … mal gesenkt**<br>`landung_sauber_stufe_gesenkt_max` | So oft darf die Schwierigkeitsstufe während der Übung sinken (nach je zwei Fehlern in Folge), ohne dass die Landung ihre Auszeichnung „sauber“ verliert. 0: gar nicht. | zahl · 0–2 (Schritt 1) | 0 mal | nur neue Fälle | mittel: wie die anderen Regeln der sauberen Landung |
 | **Saubere Landung: höchstens … Lerntage**<br>`landung_sauber_lerntage_max` | Optionale Zeitgrenze: Länger als so viele Lerntage bis zur Landung zählt nicht mehr als „sauber“. Heute keine Grenze („null“). | zahl_oder_aus · 1–30 (Schritt 1) oder keine Grenze~ | null (keine Grenze) | nur neue Fälle | mittel: eine Grenze macht langsame, aber saubere Landungen zu „Sturmflug“ |
 | **Landungs-Bonus „wenige Fehler“: bis … Fehler**<br>`landung_wenig_fehler_max` | Bis zu so vielen Fehlern gibt die Landung den mittleren Sternebonus („wenig Fehler“); darüber den kleinen. Höher: mehr Kinder erhalten den mittleren Bonus. | zahl · 1–5 (Schritt 1)~ | 2 Fehler | nur neue Fälle | niedrig: verschiebt nur, welcher Sternebonus gilt |
-| **Landung erst mit Verstehens-Aufgabe**<br>`verstehen_landung_an` | An: Eine bisher nie gelandete Etappe landet erst, wenn das Kind eine Verstehens-Aufgabe richtig gelöst hat. „Nur Testkind“ zum Ausprobieren. Aus: wie bisher. | schalter3 · 0 aus · 1 an · 2 nur Testkind | aus | nur neue Fälle | hoch: die App zeigt dieses Verhalten noch nicht an (im Repo „vtest-s2“ offen); ohne App-Teil kann ein Kind scheinbar „hängen“ |
 | **Zu leichte Stufe-3-Aufgaben zählen nicht als „schwer“**<br>`stufe3_nicht_schwer_an` | An: 380 Aufgaben, die die Durchsicht als zu leicht gewertet hat, zählen nicht mehr als „die schwere Aufgabe“ für die Landung (Schutzregel: hat eine Etappe keine andere schwere Aufgabe, zählt jede). Aus: wie bisher. | schalter · 0/1 | an (noch nicht in der Datenbank) | nur neue Fälle | mittel: Landungen werden später möglich als bisher bei Aufgaben der Liste |
 
 - `anwenden_pflicht` – Wirkung: Gilt nur für Karten, die noch nicht gelandet sind; Geschafftes wird nicht zurückgenommen. · Quelle: `supabase/migrations/20261203_ft_s_form_takt.sql:76-78`; `inhalte/plan/form-takt.md (Regel 6)`
@@ -58,7 +57,6 @@ Lesehilfe: **Standard** = heutiger Wert (Ausnahme `cockpit_lerntage`: Repo-Stand
 - `landung_sauber_stufe_gesenkt_max` – Anmerkung: Der Code senkt höchstens zweimal (v_st < 2); darum Obergrenze 2. · Quelle: `supabase/migrations/20261120_ab_s_abschluss.sql:42,75-77,94`
 - `landung_sauber_lerntage_max` – Anmerkung: null = keine Grenze; in der Maske als Schalter „Grenze“ plus Zahl. · Quelle: `supabase/migrations/20261120_ab_s_abschluss.sql:43,98`
 - `landung_wenig_fehler_max` – Abhängigkeit: `landung_wenig_fehler_max <= 5` (weich) – Mehr als fünf Fehler sollen nicht mehr als „wenig“ gelten (Vorschlag). · Quelle: `supabase/migrations/20261122_fp_s_faire_punkte.sql:33,68-70`
-- `verstehen_landung_an` – Wirkung: Betrifft nur Etappen, die noch nicht gelandet sind. · Anmerkung: In lernen.js kommt „verstehen“ nicht vor: die App-Seite fehlt noch. · Quelle: `supabase/migrations/20261212_vtest_s.sql:133`; `inhalte/plan/neuer-stil/server-schritt.md (Schalter, (c))`
 - `stufe3_nicht_schwer_an` – Wirkung: Wirkt beim Buchen künftiger Antworten; schon gesetzte „schwer erfüllt“-Vermerke bleiben bis zum Wiederöffnen der Karte. · Anmerkung: Noch nicht in schule.regel eingespielt (Paket gebaut, nicht eingespielt). Standard 1 laut Plan; heutiger Wert: noch nicht vorhanden. · Quelle: `supabase/migrations/20261223_stufe3_regel.sql:441`; `inhalte/plan/stufe3-regel.md`
 
 ## Wiederholung
@@ -95,18 +93,12 @@ Lesehilfe: **Standard** = heutiger Wert (Ausnahme `cockpit_lerntage`: Repo-Stand
 
 | Regel | Was sich für das Kind ändert | Typ · Bereich | Standard (heute) | Wirkt ab | Risiko |
 |---|---|---|---|---|---|
-| **Nachtest: Abstand in Lerntagen**<br>`nachtest_abstaende_lerntage` | Nach wie vielen Lerntagen ein Nachtest fällig wird: erster, zweiter, dritter Nachtest (danach gilt der letzte Abstand). Heute steht dort ein Wert (9999), der Nachtests praktisch abschaltet; üblich waren 10, 25 und 60. | zahlenliste · 1–365 (Schritt 1)~ | [9999] | sofort | hoch: von „praktisch aus“ auf 10/25/60 gestellt macht sehr viele Nachtests auf einmal fällig; der Aufgabenvorrat muss reichen |
 | **Nachtest wiederholen nach … Lerntagen**<br>`nachtest_wiederholung_lerntage` | War ein Nachtest nicht bestanden, kommt die nächste Runde nach so vielen Lerntagen (ab der Korrektur). Kürzer: schnelleres Nachhaken; länger: mehr Zeit zum Üben. | zahl · 1–14 (Schritt 1)~ | 3 Lerntage | sofort | mittel: verschiebt Fälligkeiten bereits nicht bestandener Nachtests |
 | **Nachtest: mindestens … Aufgaben je Flug**<br>`nachtest_min_aufgaben` | Gesamtzahl der Nachtest-Aufgaben eines Flugs; sie wird auf die Pflicht-Etappen verteilt (aufgerundet, mindestens 1 je Etappe). Mehr: gründlicher, braucht mehr Aufgabenvorrat. | zahl · 3–10 (Schritt 1)~ | 5 Aufgaben | nur neue Fälle | mittel: mehr Aufgaben verbrauchen den Vorrat schneller („Vorrat erschöpft“) |
-| **Test bestanden ab … % richtig**<br>`schwelle_gesichert` | Ab diesem Anteil richtiger Antworten gilt eine Etappe nach dem Test als gesichert. Höher: strenger. (Bedeutung aus der früheren Entwurfsseite übernommen; im Repo nicht belegt.) | anteil · 50–100 % (Schritt 5) | 80 % | unklar | hoch: Schlüssel im Repo nicht gefunden, Auswirkung nicht belegt; entscheidet, ob Etappen gesichert gelten |
-| **Rückreise, wenn Test unter … % richtig**<br>`schwelle_rueckreise` | Liegt das Testergebnis unter diesem Anteil, muss das Kind zurück in die Übung („Rückreise“). Höher: öfter zurück. (Bedeutung aus der früheren Entwurfsseite übernommen; im Repo nicht belegt.) | anteil · 10–95 % (Schritt 5) | 60 % | unklar | hoch: Schlüssel im Repo nicht gefunden; schickt Kinder zurück in die Übung |
 | **Tests mit Verstehens-Aufgaben**<br>`verstehen_test_an` | An: In Verstehens-Etappen zieht der Test die Verstehens-Aufgabe, und die Korrektur kommt in gleicher Art. „Nur Testkind“ zum Ausprobieren. Aus: wie bisher. | schalter3 · 0 aus · 1 an · 2 nur Testkind | an | nur neue Fälle | mittel: ändert, welche Aufgaben im Flugtest kommen |
 
-- `nachtest_abstaende_lerntage` – Abhängigkeit: `liste aufsteigend` (hart) – Jeder Abstand mindestens so groß wie der vorige. · Wirkung: Fälligkeit wird bei jedem Abruf neu gerechnet; schon abgeschlossene Flüge können sofort Nachtests fällig haben. · Anmerkung: Bedeutung von 9999 = „aus“ ist aus dem Code abgeleitet (Fälligkeit ab 9999 Lerntagen), nicht ausdrücklich dokumentiert. · Wert beim Einspielen / Repo-Standard: [10, 25, 60] · Quelle: `supabase/migrations/20261208_nf_s_nachtest_freigegeben.sql:79,98-113`; `inhalte/plan/neuer-stil/bestand.md (Z. 96)`
 - `nachtest_wiederholung_lerntage` – Quelle: `supabase/migrations/20261208_nf_s_nachtest_freigegeben.sql:80,94-96`
 - `nachtest_min_aufgaben` – Wirkung: Die Anzahl wird beim Start einer Testsitzung festgelegt. · Quelle: `supabase/migrations/20261124_nt_s_nachtest_menge.sql:11-19`
-- `schwelle_gesichert` – Abhängigkeit: `schwelle_rueckreise <= schwelle_gesichert - 0.05` (hart) – Die Rückreise-Grenze muss mindestens 5 Prozentpunkte unter der Bestehensgrenze liegen. · Wirkung: Die Auswertung steht nicht im Repo (Live-Datenbank). · Anmerkung: Bereich 50–100 % in 5er-Schritten ist vom Nutzer für den Entwurf 2 festgelegt; Bedeutung und Wirkstelle sind unbelegt. · Quelle: (kein Fundort im Repo); `inhalte/design/einstellungen/entwurf2/umsetzung.md (Bereich 50–100 %, 5er-Schritte)`
-- `schwelle_rueckreise` – Abhängigkeit: `schwelle_rueckreise <= schwelle_gesichert - 0.05` (hart) – Mindestens 5 Prozentpunkte unter der Bestehensgrenze. · Wirkung: Die Auswertung steht nicht im Repo (Live-Datenbank). · Anmerkung: Bereich 10–95 % ist vom Nutzer für den Entwurf 2 festgelegt; Bedeutung und Wirkstelle sind unbelegt. · Quelle: (kein Fundort im Repo); `inhalte/design/einstellungen/entwurf2/umsetzung.md (Bereich 10–95 %)`
 - `verstehen_test_an` – Wirkung: Gilt für Testsitzungen, die ab jetzt gestartet werden. · Anmerkung: Beim Einspielen war der Schalter 0; heute 1. · Wert beim Einspielen / Repo-Standard: aus · Quelle: `supabase/migrations/20261212_vtest_s.sql:132`; `inhalte/plan/neuer-stil/server-schritt.md (Z. 45, 78)`
 
 ## Sterne
@@ -159,6 +151,15 @@ Lesehilfe: **Standard** = heutiger Wert (Ausnahme `cockpit_lerntage`: Repo-Stand
 - `advent_max_pro_tag` – Anmerkung: Der Server erlaubt 1–24; 1–5 ist vom Nutzer für Entwurf 2 festgelegt. · Quelle: `supabase/migrations/20261209_advent_s.sql:188,205-210,214`
 - `advent_tausch` – Anmerkung: Beim Einspielen war der Tausch aus (0). · Wert beim Einspielen / Repo-Standard: aus · Quelle: `supabase/migrations/20261209_advent_s.sql:189,205-210`; `lernen-advent.js:757`
 
+## Später (nicht in Fassung 1)
+
+| Regel | heutiger Wert | Grund |
+|---|---|---|
+| `verstehen_landung_an` (Üben und Landung) | aus | Die App kann das noch nicht; erst anbieten, wenn der App-Teil fertig ist (Entscheidung des Nutzers 3.12.2026). |
+| `nachtest_abstaende_lerntage` (Tests) | [9999] | Erste Fassung ohne diese Regel: heute steht der Wert auf „praktisch aus“ (9999); Einschalten macht auf einen Schlag viele Nachtests fällig (Entscheidung des Nutzers 3.12.2026). |
+| `schwelle_gesichert` (Tests) | 80 % | Im Repo nicht gefunden; erst klären, wo die Schwelle wirkt (Entscheidung des Nutzers 3.12.2026). |
+| `schwelle_rueckreise` (Tests) | 60 % | Im Repo nicht gefunden; erst klären, wo die Schwelle wirkt (Entscheidung des Nutzers 3.12.2026). |
+
 ## Nicht einstellbar
 
 | Regel | heutiger Wert | Art | Begründung |
@@ -176,9 +177,9 @@ Lesehilfe: **Standard** = heutiger Wert (Ausnahme `cockpit_lerntage`: Repo-Stand
 | `regel_version` (Tests) | 1 | nein-technisch | Technische Kennzahl (Protokoll), keine Lernregel; eine Änderung würde Testprotokolle verwirren. |
 | `nachtest_folgerunden` (Tests) | letzter_abstand | nein-technisch | Schlüssel wird im Repo nirgends gelesen; das Verhalten ist fest im Code. Keine bekannten weiteren Werte. |
 
-## Fehlt noch als Regel (heute fest im Code)
+## Später: fehlt noch als Regel (heute fest im Code)
 
-Alle Punkte der Gruppe Besprechen; sie wären neue Zeilen in `schule.regel` und müssten im Code (`schule.cockpit_bearbeitungen`, `schule.cockpit_lesen`) statt der festen Bedingung gelesen werden. Nichts davon ist gebaut.
+Alle Punkte der Gruppe Besprechen; sie wären neue Zeilen in `schule.regel` und müssten im Code (`schule.cockpit_bearbeitungen`, `schule.cockpit_lesen`) statt der festen Bedingung gelesen werden. Eigenes Paket nach der ersten Fassung; nichts davon ist gebaut.
 
 | Vorschlag Schlüssel | Titel | heute fest | Fundstelle |
 |---|---|---|---|

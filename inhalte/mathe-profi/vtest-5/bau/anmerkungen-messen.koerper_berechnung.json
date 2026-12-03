@@ -1,6 +1,6 @@
 {
  "VT5-111": {
-  "text": "Draht: 12 · 6 = 72, 4 · (8 + 5 + h) = 72, h = 5. Für jede Kante ein Drahtstück (im Text)."
+  "text": "Test jetzt Höhe aus der Länge aller Kanten (8 cm) und dann Würfelkanten (96 cm): 4 · (6 + 6 + h) = 80, 12 · 8. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-112": {
   "text": "Fehlerzeile 1 (8 Kanten statt 12); Zeile 3 folgt daraus. Karte nennt 12 Kanten und 8 Ecken."
@@ -15,7 +15,7 @@
   "text": "Würfel ist Quader: Karte nennt Würfel als Quader mit lauter gleich langen Kanten."
  },
  "VT5-116": {
-  "text": "Würfel 96 gegen Quader 112, Unterschied 16. Test: zwei Oberflächen und Vergleich."
+  "text": "Quader 3 mal 3 mal 11: Oberfläche 2 · 9 + 4 · 33 = 150 cm²; Würfel mit 150 cm²: 6 · 25, Kante 5 cm. Test zweistufig. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-117": {
   "text": "Fehlerzeile 3 (Würfel-Formel beim Quader); Zeile 2 stimmt für den Würfel."
@@ -27,10 +27,10 @@
   "text": "Tabelle der Flächenpaare, 8·5·3: 48 und 158. Wie in der Karte, andere Zahlen."
  },
  "VT5-120": {
-  "text": "Würfel mit Oberfläche 150: Quadrat 25, Kante 5. Umkehrung mit einer Quadratzahl."
+  "text": "Text: „Probiere Kantenlängen aus“ (Rückwärtsrechnen vorbereitet). Nach Blindlauf 2 überarbeitet."
  },
  "VT5-121": {
-  "text": "Zimmer: Wände 54, Decke 20, minus Tür und Fenster 5: 69. Boden nicht gestrichen (Text)."
+  "text": "Test jetzt zwei Fragen: gestrichene Fläche 69 und Zahl der Eimer (15 m² je Eimer, aufrunden): 5. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-122": {
   "text": "Fehlerzeile 4 (Deckel mitgezählt); Zeile 3 stimmt: 2 · 30 · 20 = 1 200."
@@ -42,10 +42,10 @@
   "text": "Tabelle Becken: lange Wände 40, insgesamt 110; „oben“ fehlt wie in der Karte beim Aquarium."
  },
  "VT5-125": {
-  "text": "Offene Kiste: 400 + 80 h = 1 200, h = 10. Eindeutig, weil Boden und vier Wände im Text stehen."
+  "text": "Text: vier Wände ausdrücklich; Hinweis „Rechne zuerst die Fläche des Bodens aus“. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-126": {
-  "text": "Reihe 18 und Quadrat 16: Der Unterschied ist 2. Das Quadrat aus 2 mal 2 hat 4 Klebestellen; ohne Bild nur im Text beschrieben (flaches Quadrat)."
+  "text": "Test jetzt sechs Würfel: Reihe 26, Rechteck 2 mal 3 mit 7 Klebestellen 22, Unterschied 4. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-127": {
   "text": "Fehlerzeile 4 (Berührfläche nur einmal); Zeile 3: 3 · 3 = 9."
@@ -54,13 +54,13 @@
   "text": "Vierter Würfel an die Reihe: 6 − 2 = 4. Fehlbilder 6, 5, 2."
  },
  "VT5-129": {
-  "text": "Reihe aus Würfeln: 18 und 26; Tabelle zeigt 6, 10, 14."
+  "text": "Text: „es kommt immer gleich viel dazu“ (Muster im Text genannt). Nach Blindlauf 2 überarbeitet."
  },
  "VT5-130": {
   "text": "Je eine Fläche von jedem Würfel fällt weg; die drei anderen sind erfundene Regeln."
  },
  "VT5-131": {
-  "text": "Dreifache Kante, neunfache Oberfläche (54 : 6 = 9). Karte „verstehen“ zeigt ein Beispiel mit doppelter Kante."
+  "text": "Test jetzt Länge aller Kanten und Oberfläche bei dreifacher Kante: 3-mal und 9-mal. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-132": {
   "text": "Fehlerzeile 2 (doppelte Kante, nur verdoppelt); Zeile 3 folgt daraus."
@@ -69,7 +69,7 @@
   "text": "2 · 3 · 4 = 24 ist hier die falsche Formel, richtig 52. Option C (nur die Einheit) ist eine echte Verwechslung."
  },
  "VT5-134": {
-  "text": "Kante 6 zu 3: 216 und 54, Faktor 4. Kante halbiert, Oberfläche ein Viertel."
+  "text": "Frage 2 klar: Oberfläche des großen Würfels ist wievielmal so groß wie die des kleinen (4). Nach Blindlauf 2 überarbeitet."
  },
  "VT5-135": {
   "text": "Gegenbeispiel: gleiche Kantenlänge 40 cm, aber Oberfläche 56 und 66. Heftige Stufe 3 wegen drei Rechnungen."

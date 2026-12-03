@@ -271,7 +271,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein roter und ein blauer Würfel (jeder zeigt 1 bis 6) werden zusammen geworfen. Ein Ergebnis ist ein Paar, zum Beispiel (rot 2 | blau 5). Die Summe zählt beide Zahlen zusammen, hier 2 + 5 = 7. Wie viele Paare haben rot 6, und wie viele Paare haben die Summe 8?",
+     "text": "Ein roter und ein blauer Würfel (jeder zeigt 1 bis 6) werden zusammen geworfen. Ein Ergebnis ist ein Paar, zum Beispiel (rot 2 | blau 5). (rot 5 | blau 2) ist ein anderes Paar. Die Summe zählt beide Zahlen zusammen, hier 2 + 5 = 7. Wie viele Paare haben rot 6, und wie viele Paare haben die Summe 8?",
      "schablone": "Rot 6: □ Paare, Summe 8: □ Paare",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -865,7 +865,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "In einer Klasse mit 7 Kindern werden ein Sprecher und ein Stellvertreter gewählt, es sind zwei verschiedene Kinder. Wie viele Möglichkeiten gibt es? Und wie viele, wenn zusätzlich ein Kassenwart (er verwaltet die Klassenkasse) gewählt wird, wieder ein anderes Kind?",
+     "text": "In einer Klasse mit 7 Kindern werden ein Sprecher und ein Stellvertreter gewählt, zwei verschiedene Kinder. Es ist ein Unterschied, wer was wird. Wie viele Möglichkeiten gibt es? Und wie viele, wenn zusätzlich ein Kassenwart (er verwaltet die Klassenkasse) gewählt wird, wieder ein anderes Kind?",
      "schablone": "Sprecher und Stellvertreter: □, mit Kassenwart: □",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1008,11 +1008,11 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Drei Karten (1, 2, 3) liegen verdeckt. Du ziehst zwei Karten nacheinander. Die erste Karte legst du nicht zurück, sie bleibt draußen. Ein Kind zählt die Ziehungen.\nZeile 1: Für die erste Karte gibt es 3 Möglichkeiten.\nZeile 2: Für die zweite Karte gibt es wieder 3 Möglichkeiten.\nZeile 3: 3 · 3 = 9.\nZeile 4: Es gibt 9 Ziehungen.\nIn welcher Zeile steckt der erste Fehler, und wie viele Ziehungen sind es richtig?",
-     "schablone": "Fehler in Zeile □, richtig: □ Ziehungen",
+     "text": "Drei Karten (1, 2, 3) liegen verdeckt. Du ziehst zwei Karten nacheinander. Die erste Karte legst du nicht zurück. Erst 1, dann 2 ist etwas anderes als erst 2, dann 1. Ein Kind zählt die Möglichkeiten.\nZeile 1: Für die erste Karte gibt es 3 Möglichkeiten.\nZeile 2: Für die zweite Karte gibt es wieder 3 Möglichkeiten.\nZeile 3: 3 · 3 = 9.\nZeile 4: Es gibt 9 Möglichkeiten.\nIn welcher Zeile steckt der erste Fehler, und wie viele Möglichkeiten sind es richtig?",
+     "schablone": "Fehler in Zeile □, richtig: □ Möglichkeiten",
      "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Zeile 2 ist falsch: Die erste Karte bleibt draußen, also hängen an jedem Ast nur 2 Äste. Es gibt 3 · 2 = 6 Pfade, also 6 mögliche Ziehungen: 12, 13, 21, 23, 31, 32.",
+    "w": "Zeile 2 ist falsch: Die erste Karte bleibt draußen, also hängen an jedem Ast nur 2 Äste. Es gibt 3 · 2 = 6 Pfade, also 6 Möglichkeiten: 12, 13, 21, 23, 31, 32.",
     "o": {
      "werte": [
       2,
@@ -1489,7 +1489,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Ein Fahrradschloss hat 3 Stellen, jede mit einer Ziffer von 1 bis 6. Wie viele Codes haben lauter verschiedene Ziffern? Wie viele Codes beginnen mit 2, 4 oder 6 (hier dürfen Ziffern doppelt vorkommen)?",
+     "text": "Ein Fahrradschloss hat 3 Stellen, jede mit einer Ziffer von 1 bis 6. Frage 1: Wie viele Codes haben lauter verschiedene Ziffern? Frage 2: Wie viele Codes beginnen mit 2, 4 oder 6, wenn Ziffern doppelt vorkommen dürfen?",
      "schablone": "Lauter verschiedene Ziffern: □ Codes, Beginn mit 2, 4 oder 6: □ Codes",
      "hinweis": "Je Feld eine ganze Zahl."
     },
@@ -1740,7 +1740,7 @@
     "s": 2,
     "y": "auswahl",
     "f": {
-     "text": "4 Kinder: In Fall A schüttelt jedes Kind jedem anderen einmal die Hand. In Fall B malt jedes Kind für jedes andere Kind ein eigenes Bild und schenkt es ihm. Welche Aussage stimmt?"
+     "text": "4 Kinder: In Fall A schüttelt jedes Kind jedem anderen einmal die Hand. In Fall B malt jedes Kind für jedes andere Kind ein Bild und schenkt es ihm. A malt also ein Bild für B, und B malt ein zweites Bild für A. Welche Aussage stimmt?"
     },
     "w": "Händeschütteln: A–B und B–A ist derselbe Handschlag. Es sind 4 · 3 : 2 = 6 Handschläge. Bilderschenken: Wenn A dem B ein Bild gibt, ist das etwas anderes, als wenn B dem A eins gibt. Es sind 4 · 3 = 12 Bilder.",
     "a": [

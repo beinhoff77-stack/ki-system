@@ -15,7 +15,7 @@
   "text": "3n < 20 gibt n ≤ 6 (n = 7 ergibt 21 Kanten); 12 Ecken. „höchstens“ und „weniger als“ im Text eindeutig."
  },
  "VT5-056": {
-  "text": "Dreieck-Prisma 3-4-5 (rechter Winkel), Streifen 12, Oberfläche 2 · 6 + 120 = 132 (Heron-Gegenprobe). Netz mit Dreieck statt Rechteck. Nach Blindlauf 1 überarbeitet."
+  "text": "„Streifen“ = die Seitenflächen nebeneinander im Netz; Oberfläche ausdrücklich ganz; 12 und 132. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-057": {
   "text": "Fehlerzeile 2 (Umfang 12, nicht 6); Zeile 1 stimmt, Zeilen 3 und 4 folgen. Andere Schachtel als in der Lernkarte (4, 2, 5 statt 5, 3, 4)."
@@ -45,7 +45,7 @@
   "text": "Rolle A/B: welche Seite Umfang, welche Höhe, steht im Text. Keine Zeichnung nötig. Nach Blindlauf 1 überarbeitet."
  },
  "VT5-066": {
-  "text": "Gezeichnete Tiefe 3 cm, wirklich 6 cm (halb gezeichnet); Oberfläche 168. Zwei Schritte, Klasse-8-Niveau. Nach Blindlauf 1 überarbeitet."
+  "text": "3 cm sind auf dem Papier gezeichnet; wirklich 6 cm; Oberfläche 168. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-067": {
   "text": "Fehlerzeile 2 (halbe Tiefe, nicht halbe Breite); Zeile 3 und 4 stimmen. Schrägbild und gestrichelt stehen in der Lernkarte."
@@ -60,7 +60,7 @@
   "text": "Nur A ist die richtige Berichtigung; B verdoppelt, C kürzt die Höhe, D behauptet, nichts sei falsch."
  },
  "VT5-071": {
-  "text": "Nur eine Idee: Kreis von rechts, Rechtecke sonst, also liegender Zylinder. Keine Zeichnung nötig. Nach Blindlauf 1 überarbeitet."
+  "text": "Pyramide durch Kugel ersetzt (kein Fachwort mehr nötig); liegender Zylinder. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-072": {
   "text": "Fehlerzeile 3; die Dose steht auf ihrem Boden (Text). Draufsicht ist ein Kreis, 8 cm breit; Radius 4 als Fehlbild."
@@ -75,7 +75,7 @@
   "text": "Breite 6, Tiefe 4 aus den beiden Ansichten; 6 · 4 = 24. Beide Ansichten haben dieselbe Höhe 3 cm (Text). Stufe 3 wegen des Lesens der Maße aus zwei Ansichten."
  },
  "VT5-076": {
-  "text": "Gegenbeispiel zu „Rechteck von vorn und oben, also Quader“: liegender Zylinder. Nach Blindlauf 1 überarbeitet."
+  "text": "Pyramide durch Kugel ersetzt; Würfel ausdrücklich als besonderer Quader genannt; Gegenbeispiel liegender Zylinder. Nach Blindlauf 2 überarbeitet."
  },
  "VT5-077": {
   "text": "Fehlerzeile 3; Zeile 4 stimmt. Prismen sind Quader und Würfel, also 2."

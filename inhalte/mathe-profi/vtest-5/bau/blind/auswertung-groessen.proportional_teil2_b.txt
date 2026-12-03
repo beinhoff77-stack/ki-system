@@ -1,0 +1,12 @@
+VT5-101: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart Nur auf die Steigung 4 geschaut: dann wäre B richtig (Graph B beginnt aber nicht bei 0). | einmal gelesen
+VT5-102: ok  Soll [3.0, 28.0] Ist [3.0, 28.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-103: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart Wenn jede Gerade als proportional gilt: dann wäre A richtig. | einmal gelesen
+VT5-104: ok  Soll [5.0, 50.0] Ist [5.0, 50.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-105: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart 'Faktor 1 € größer' als 'Preis für 4 kg 1 € mehr' gelesen: Preis 25 €, Faktor 6,25 €, 5 kg kosten dann 31,25 €, also 1,25 € mehr. | einmal gelesen
+VT5-106: ok  Soll B Ist B | unbekannte Wörter ['Strecke (Linienstück zwischen zwei Punkten, in den Lernkarten nicht erklärt)'] | zweite Lesart Wenn 'steiler' als 'breiter' gelesen wird, ist A richtig. | einmal gelesen
+VT5-107: ok  Soll [3.0, 20.0] Ist [3.0, 20.0] | unbekannte Wörter ['Strecke (in den Lernkarten nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT5-108: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter ['Strecke (in den Lernkarten nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT5-109: ok  Soll C Ist C | unbekannte Wörter ['Strecke (in den Lernkarten nicht erklärt)'] | zweite Lesart Wenn 'flach' als 'langsam steigend, also sehr breit' gelesen wird, ist D richtig. | einmal gelesen
+VT5-110: ok  Soll [4.0, 20.0, 35.0] Ist [4.0, 20.0, 35.0] | unbekannte Wörter [] | zweite Lesart Punkt als (Höhe | Zeit) gelesen, also (20 | 4) statt (4 | 20): dann wäre die Antwort [20, 4, 35]. | einmal gelesen
+FEHLT in den Antworten: VT5-036, VT5-037, VT5-038, VT5-039, VT5-040, VT5-041, VT5-042, VT5-043, VT5-044, VT5-045, VT5-046, VT5-047, VT5-048, VT5-049, VT5-050
+10 Aufgaben, 8 mit Befund, 15 ohne Antwort

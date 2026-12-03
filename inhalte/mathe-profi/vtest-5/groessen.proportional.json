@@ -27,14 +27,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "6 Brötchen kosten 300 ct. Ina und Tom rechnen aus, was 15 Brötchen kosten.\nIna: 300 : 6 = 50 ct für 1 Brötchen. 50 · 15 = 750 ct.\nTom: 6 : 2 = 3 Brötchen kosten 300 : 2 = 150 ct. 15 sind 5 · 3, also 150 · 5 = 750 ct.\nBeide kommen auf 750 ct. Warum ist das kein Zufall?"
+     "text": "6 Brötchen kosten 300 Cent. Ina und Tom rechnen aus, was 15 Brötchen kosten.\nIna: 300 : 6 = 50 Cent für 1 Brötchen. 50 · 15 = 750 Cent.\nTom: 6 : 2 = 3 Brötchen kosten 300 : 2 = 150 Cent. 15 sind 5 · 3, also 150 · 5 = 750 Cent.\nBeide kommen auf 750 Cent. Warum ist das kein Zufall?"
     },
-    "w": "Ina teilt beide Seiten durch 6 und nimmt dann beide Seiten mal 15. Tom teilt beide Seiten durch 2 und nimmt dann beide Seiten mal 5. Bei beiden wird links und rechts dasselbe getan. Dann bleibt das Verhältnis von Brötchen zu Preis gleich, egal über welche Zwischenmenge man geht.",
+    "w": "Ina teilt beide Seiten durch 6 und nimmt dann beide Seiten mal 15. Tom teilt beide Seiten durch 2 und nimmt dann beide Seiten mal 5. Bei beiden wird links und rechts dasselbe getan. Bei proportionalen Größen bleibt das Verhältnis von Brötchen zu Preis dann gleich, egal über welche Zwischenmenge man geht.",
     "a": [
      "Beide gehen über 1 Brötchen, denn jeder Dreisatz muss über genau 1 Stück gehen.",
-     "Es kommt immer dasselbe heraus, denn mit denselben Zahlen gibt jede Rechnung dasselbe Ergebnis.",
+     "Das Ergebnis hängt nur vom Preis ab, denn die 300 Cent bleiben auf beiden Wegen gleich.",
      "Nur Toms Weg ist richtig, denn er kommt mit kleineren Zahlen aus und rechnet dadurch genauer.",
-     "Beide tun bei Brötchen und Preis jedes Mal dasselbe, denn sie teilen beide Seiten und nehmen beide Seiten mal."
+     "Beide tun bei Brötchen und Preis jedes Mal dasselbe, denn bei proportionalen Größen bleibt das dann immer richtig."
     ],
     "o": {
      "index": 3
@@ -52,8 +52,8 @@
     },
     {
      "index": 1,
-     "antwort": "Es kommt immer dasselbe heraus, denn mit denselben Zahlen gibt jede Rechnung dasselbe Ergebnis.",
-     "beschreibung": "sich auf „gleiche Zahlen, gleiches Ergebnis“ verlassen; das erklärt nicht, warum zwei verschiedene Wege zusammenpassen",
+     "antwort": "Das Ergebnis hängt nur vom Preis ab, denn die 300 Cent bleiben auf beiden Wegen gleich.",
+     "beschreibung": "geglaubt, nur der Preis zähle; die Zahl der Brötchen wird aber auch geteilt und mit demselben Faktor malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
@@ -65,7 +65,7 @@
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "zwei_wege|zwei Wege zum selben Preis: warum passen sie zusammen"
+   "idee": "zwei_wege|zwei Wege zum selben Ergebnis erklären"
   },
   {
    "kennung": "VT5-082",
@@ -200,15 +200,15 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Die Tabelle zeigt einen Dreisatz. 5 Brötchen kosten 200 ct. Wie viel Cent kostet 1 Brötchen, und wie viel kosten 7 Brötchen?",
-     "schablone": "1 Brötchen: □ ct, 7 Brötchen: □ ct",
+     "text": "Die Tabelle zeigt einen Dreisatz. 5 Brötchen kosten 200 Cent. Wie viel Cent kostet 1 Brötchen, und wie viel kosten 7 Brötchen?",
+     "schablone": "1 Brötchen: □ Cent, 7 Brötchen: □ Cent",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
       "typ": "tabelle",
       "kopf": [
        "Zeile",
        "Brötchen",
-       "Preis in ct"
+       "Preis in Cent"
       ],
       "zeilen": [
        [
@@ -229,7 +229,7 @@
       ]
      }
     },
-    "w": "Zeile 2: Beide Seiten durch 5. 1 Brötchen kostet 200 ct : 5 = 40 ct. Zeile 3: Beide Seiten mal 7. 7 Brötchen kosten 40 ct · 7 = 280 ct.",
+    "w": "Zeile 2: Beide Seiten durch 5. 1 Brötchen kostet 200 Cent : 5 = 40 Cent. Zeile 3: Beide Seiten mal 7. 7 Brötchen kosten 40 Cent · 7 = 280 Cent.",
     "o": {
      "werte": [
       40,
@@ -351,14 +351,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Bei welcher Aufgabe darf man mit dem Dreisatz rechnen?"
+     "text": "Eine dieser Aufgaben passt zum Dreisatz. Welche, und welches Ergebnis kommt heraus?"
     },
-    "w": "Der Dreisatz passt nur, wenn doppelt so viel doppelten Wert gibt und zu 0 auch 0 gehört. Beim Zug stimmt das: Doppelt so lange Fahrt gibt doppelt so viele km, und in 0 Stunden fährt er 0 km. Die Kochzeit eines Eis ändert sich nicht mit der Zahl der Eier. Beim Taxi zählt der Grundpreis mit. Beim Wachsen ist doppelt so alt nicht doppelt so groß.",
+    "w": "Der Dreisatz passt nur, wenn doppelt so viel doppelten Wert gibt und zu 0 auch 0 gehört. Beim Zug stimmt das: In 1 Stunde fährt er 240 : 3 = 80 km, in 5 Stunden 80 · 5 = 400 km. Die Kochzeit eines Eis ändert sich nicht mit der Zahl der Eier. Beim Taxi zählt der Grundpreis schon bei 0 km. Ben wird nicht doppelt so groß, wenn er doppelt so alt wird.",
     "a": [
-     "Ein Ei kocht 6 Minuten. Wie lange kochen 4 Eier zusammen im selben Topf?",
-     "Ein Zug fährt gleichmäßig schnell. In 3 Stunden fährt er 240 km. Wie weit fährt er in 5 Stunden?",
-     "Ein Taxi nimmt 5 € Grundpreis. 2 km kosten 9 €. Wie viel kosten 6 km bei diesem Taxi?",
-     "Ben ist mit 10 Jahren 140 cm groß. Wie groß ist er wohl mit 20 Jahren, wenn er so weiterwächst?"
+     "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
+     "Zug: In 3 Stunden fährt er gleichmäßig 240 km. Für 5 Stunden: 240 : 3 · 5 = 400 km.",
+     "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
+     "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm."
     ],
     "o": {
      "index": 1
@@ -369,27 +369,27 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Ein Ei kocht 6 Minuten. Wie lange kochen 4 Eier zusammen im selben Topf?",
+     "antwort": "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
      "beschreibung": "geglaubt, mehr Eier brauchen mehr Zeit; die Kochzeit hängt aber nicht von der Zahl der Eier ab",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 2,
-     "antwort": "Ein Taxi nimmt 5 € Grundpreis. 2 km kosten 9 €. Wie viel kosten 6 km bei diesem Taxi?",
+     "antwort": "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
      "beschreibung": "nicht beachtet, dass schon der Grundpreis bezahlt wird: zu 0 km gehört nicht 0 €",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Ben ist mit 10 Jahren 140 cm groß. Wie groß ist er wohl mit 20 Jahren, wenn er so weiterwächst?",
+     "antwort": "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm.",
      "beschreibung": "doppelt so alt mit doppelt so groß verwechselt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "verfahren|erst prüfen, ob die Zuordnung proportional ist"
+   "idee": "verfahren|prüfen, ob der Dreisatz passt, und dann rechnen"
   },
   {
    "kennung": "VT5-087",
@@ -650,9 +650,11 @@
     "t": "aenderung",
     "p": "test",
     "s": 3,
-    "y": "auswahl",
+    "y": "luecken",
     "f": {
-     "text": "Ein Becken wird gefüllt. Die Tabelle zeigt, wie viel Wasser zu welcher Uhrzeit im Becken ist. In welchem Zeitraum wird das Becken am schnellsten gefüllt?",
+     "text": "Ein Becken wird gefüllt. Die Tabelle zeigt, wie viel Wasser zu welcher Uhrzeit im Becken ist. Wie groß ist die Änderungsrate von 6 bis 8 Uhr und von 14 bis 16 Uhr? Von 8 bis 14 Uhr kommt das Wasser gleichmäßig dazu. Wie viel Wasser ist um 12 Uhr im Becken?",
+     "schablone": "6 bis 8 Uhr: □ Liter pro Stunde, 14 bis 16 Uhr: □ Liter pro Stunde, um 12 Uhr: □ Liter",
+     "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
       "typ": "tabelle",
       "kopf": [
@@ -673,43 +675,65 @@
       ]
      }
     },
-    "w": "Rechne für jeden Zeitraum Änderung : Zeitspanne. 6 bis 8 Uhr: 50 Liter : 2 Stunden = 25 Liter pro Stunde. 8 bis 14 Uhr: 120 Liter : 6 Stunden = 20 Liter pro Stunde. 14 bis 16 Uhr: 30 Liter : 2 Stunden = 15 Liter pro Stunde. Die größte Rate hat der erste Zeitraum.",
-    "a": [
-     "Von 8 bis 14 Uhr, denn dort kommen insgesamt am meisten Liter dazu.",
-     "Von 14 bis 16 Uhr, denn dort ist am Ende der höchste Wasserstand erreicht.",
-     "Von 6 bis 8 Uhr, denn dort kommen 25 Liter pro Stunde dazu und sonst weniger.",
-     "Alle Zeiträume gleich schnell, denn es kommt immer Wasser dazu und nie weniger."
-    ],
+    "w": "6 bis 8 Uhr: 50 Liter : 2 Stunden = 25 Liter pro Stunde. 14 bis 16 Uhr: 30 Liter : 2 Stunden = 15 Liter pro Stunde. 8 bis 14 Uhr: 120 Liter : 6 Stunden = 20 Liter pro Stunde. Von 8 bis 12 Uhr sind es 4 Stunden: 150 + 4 · 20 = 230 Liter.",
     "o": {
-     "index": 2
+     "werte": [
+      25,
+      15,
+      230
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "rr.verhaeltnis",
+   "loesung_rechnung": [
+    "(150 − 100) : (8 − 6)",
+    "(300 − 270) : (16 − 14)",
+    "150 + (270 − 150) : (14 − 8) · (12 − 8)"
+   ],
    "fehlbilder": [
     {
-     "index": 0,
-     "antwort": "Von 8 bis 14 Uhr, denn dort kommen insgesamt am meisten Liter dazu.",
-     "beschreibung": "die Änderung 120 Liter allein verglichen, ohne durch die 6 Stunden zu teilen",
+     "luecke": 1,
+     "antwort": 50,
+     "rechnung": "150 − 100",
+     "beschreibung": "die Änderung nicht durch die Zeitspanne geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 1,
-     "antwort": "Von 14 bis 16 Uhr, denn dort ist am Ende der höchste Wasserstand erreicht.",
-     "beschreibung": "den höchsten Stand mit der schnellsten Füllung verwechselt",
+     "luecke": 2,
+     "antwort": 30,
+     "rechnung": "300 − 270",
+     "beschreibung": "die Änderung nicht durch die Zeitspanne geteilt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "Alle Zeiträume gleich schnell, denn es kommt immer Wasser dazu und nie weniger.",
-     "beschreibung": "nur gesehen, dass immer Wasser dazukommt",
+     "luecke": 3,
+     "antwort": 190,
+     "rechnung": "150 + 20 · 2",
+     "beschreibung": "von 8 bis 12 Uhr nur 2 Stunden gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 170,
+     "rechnung": "150 + 20",
+     "beschreibung": "nur eine Stunde nach 8 Uhr gerechnet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 3,
+     "antwort": 120,
+     "rechnung": "20 · 6",
+     "beschreibung": "nur die Änderung von 8 bis 14 Uhr genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vergleich|drei Änderungsraten aus einer Tabelle vergleichen"
+   "idee": "vergleich|zwei Raten aus der Tabelle und ein Zwischenwert bei gleichmäßigem Zulauf"
   },
   {
    "kennung": "VT5-092",
@@ -792,7 +816,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Das Wasser in einem Becken sinkt gleichmäßig um 6 cm pro Stunde. Um 14 Uhr steht es 60 cm hoch. Wie hoch stand es um 9 Uhr?"
+     "text": "Das Wasser in einem Becken sinkt gleichmäßig um 6 cm pro Stunde. Um 14 Uhr steht es 60 cm hoch. Wie hoch stand es um 9 Uhr, 5 Stunden früher?"
     },
     "w": "Von 9 bis 14 Uhr vergehen 5 Stunden. In dieser Zeit sinkt das Wasser um 6 cm · 5 = 30 cm. Um 9 Uhr stand es also 30 cm höher als um 14 Uhr: 60 cm + 30 cm = 90 cm.",
     "o": {
@@ -901,7 +925,7 @@
     "s": 3,
     "y": "luecken",
     "f": {
-     "text": "Der Graph zeigt die Temperatur an einem Tag. Wie groß ist die Änderungsrate? Und wie warm ist es um 11 Uhr?",
+     "text": "Der Graph zeigt die Temperatur an einem Tag: nach rechts die Uhrzeit, nach oben die Temperatur in °C. Der Graph ist eine gerade Linie. Wie groß ist die Änderungsrate? Und wie warm ist es um 11 Uhr?",
      "schablone": "Rate: □ °C pro Stunde, um 11 Uhr: □ °C",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {

@@ -2,10 +2,8 @@
 from fractions import Fraction as Fr
 
 # faktor
-geraden = {"A": (4, 0), "B": (4, 2), "C": (3, 0)}                # y = m x + t
-passend = [k for k, (m, t) in geraden.items() if t == 0 and m == 4]
-assert passend == ["A"] and 4 * 5 == 20 and geraden["B"][0] * 0 + geraden["B"][1] == 2 and 3 * 5 == 15
-X[101] = opt("Graph A, denn")
+assert Fr(20, 5) == 4 and (Fr(20, 5) + 2) * 5 == 30 and [m for m in range(1, 50) if m * 5 == 20] == [4]
+X[101] = [Fr(20, 5), (Fr(20, 5) + 2) * 5]
 fk = Fr(12, 3)
 assert fk == 4 and [p for p in range(1, 200) if p == fk * 7] == [28]
 X[102] = [3, fk * 7]

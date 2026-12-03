@@ -1,0 +1,11 @@
+{
+  "VT5-051": {"antwort": [8, 24], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-056": {"antwort": [12, 132], "unbekannte_woerter": ["rechter Winkel", "senkrecht"], "zweite_lesart": "Wenn nur der Mantel als Oberfläche gilt (ohne die beiden Dreiecke): 120 statt 132. Wenn 'Streifen' die Höhe 10 cm meint: 10 statt 12, das widerspricht aber der Netz-Regel auf der Karte.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-059": {"antwort": 84.0, "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-061": {"antwort": [20, 5], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-063": {"antwort": "A", "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-065": {"antwort": [20, 600], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-066": {"antwort": [6, 168], "unbekannte_woerter": ["keins"], "zweite_lesart": "Wenn die 3 cm die wirkliche Länge der Kante nach hinten wären: Tiefe 3 cm, Oberfläche 108 cm² statt 6 cm und 168 cm².", "lesen": "einmal", "unsicher": "schwer: Rückrechnung der verkürzten Kante und Oberfläche des Quaders aus den drei Flächenpaaren, dafür gibt es auf den Karten keine Formel"},
+  "VT5-071": {"antwort": "B", "unbekannte_woerter": ["Pyramide"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-076": {"antwort": "A", "unbekannte_woerter": ["Pyramide"], "zweite_lesart": "Wenn ein Würfel kein Quader sein soll, wäre B die Antwort statt A.", "lesen": "einmal", "unsicher": "mittel"}
+}

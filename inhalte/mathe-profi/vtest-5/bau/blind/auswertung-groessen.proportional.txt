@@ -1,0 +1,21 @@
+VT5-081: ABWEICHUNG Soll D Ist B | unbekannte Wörter ['ct (Abkürzung für Cent, in den Lernkarten nicht erklärt)'] | zweite Lesart Liest man 'kein Zufall' als 'beide Wege sind richtig, weil beide beide Seiten teilen und malnehmen', ist D die Antwort. A und C sind falsch, denn Tom geht nicht über 1 Brötchen und Toms Weg ist nicht genauer. | einmal gelesen
+VT5-082: ok  Soll [3.0, 36.0] Ist [3.0, 36.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-083: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-084: ok  Soll [40.0, 280.0] Ist [40.0, 280.0] | unbekannte Wörter ['ct (Abkürzung für Cent, in den Lernkarten nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT5-085: ok  Soll [15.0, 150.0] Ist [15.0, 150.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-086: ok  Soll B Ist B | unbekannte Wörter ['Grundpreis (in den Lernkarten nicht erklärt; ich verstehe: fester Betrag am Anfang)'] | zweite Lesart - | einmal gelesen
+VT5-087: ok  Soll [3.0, 18.0] Ist [3.0, 18.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-088: ok  Soll 300.0 Ist 300.0 | unbekannte Wörter [] | zweite Lesart 'wie viel Gramm Mehl braucht sie mehr' als Gesamtmenge gelesen (wie viel braucht sie insgesamt): 900 g statt 300 g. | einmal gelesen
+VT5-089: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-090: ok  Soll [15.0, 150.0] Ist [15.0, 150.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-091: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart 'am schnellsten' als 'am meisten Liter insgesamt' gelesen: dann wäre A richtig. | einmal gelesen
+VT5-092: ok  Soll [3.0, 10.0] Ist [3.0, 10.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-093: ok  Soll 90.0 Ist 90.0 | unbekannte Wörter [] | zweite Lesart 'sinkt um 6 cm pro Stunde' als Zunahme gelesen: 60 − 30 = 30 cm (andere Antwort). | einmal gelesen
+VT5-094: ok  Soll D Ist D | unbekannte Wörter ['negativ und Minuszeichen (−2): die Lernkarte nennt die Rate negativ, erklärt es aber nicht'] | zweite Lesart Nur die Zahlen 4 : 2 = 2 ohne Vorzeichen angesehen: dann wäre A richtig. | einmal gelesen
+VT5-095: ok  Soll [3.0, 15.0] Ist [3.0, 15.0] | unbekannte Wörter ['Graph', 'Koordinatensystem', 'x-Achse', 'y-Achse', "Gerade (in den Lernkarten bis 'aenderung' nicht erklärt)"] | zweite Lesart - | einmal gelesen
+VT5-096: ok  Soll C Ist C | unbekannte Wörter ['Quotient (kommt in der Erklärung vor, ist aber nicht als Begriff erklärt)'] | zweite Lesart Umgekehrte Regel (x vorn teilen, x hinten malnehmen) ergibt Antwort D. | einmal gelesen
+VT5-097: ok  Soll [3.0, 5.0] Ist [3.0, 5.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-098: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart Ohne Bezug auf Preis und Anzahl könnte man beide Gleichungen für gleich gültig halten: dann wäre C richtig. | einmal gelesen
+VT5-099: ok  Soll 48.0 Ist 48.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-100: ok  Soll [75.0, 15.0] Ist [75.0, 15.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+20 Aufgaben, 10 mit Befund

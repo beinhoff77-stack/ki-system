@@ -1,0 +1,12 @@
+{
+  "VT5-101": {"antwort": "A", "unbekannte_woerter": ["keins"], "zweite_lesart": "Nur auf die Steigung 4 geschaut: dann wäre B richtig (Graph B beginnt aber nicht bei 0).", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-102": {"antwort": [3, 28], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-103": {"antwort": "D", "unbekannte_woerter": ["keins"], "zweite_lesart": "Wenn jede Gerade als proportional gilt: dann wäre A richtig.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-104": {"antwort": [5, 50], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-105": {"antwort": 5, "unbekannte_woerter": ["keins"], "zweite_lesart": "'Faktor 1 € größer' als 'Preis für 4 kg 1 € mehr' gelesen: Preis 25 €, Faktor 6,25 €, 5 kg kosten dann 31,25 €, also 1,25 € mehr.", "lesen": "einmal", "unsicher": "mittel: Man muss zwei Fälle (heute und morgen) ausrechnen; die Lernkarte sagt nichts zu 'Faktor ist größer'."},
+  "VT5-106": {"antwort": "B", "unbekannte_woerter": ["Strecke (Linienstück zwischen zwei Punkten, in den Lernkarten nicht erklärt)"], "zweite_lesart": "Wenn 'steiler' als 'breiter' gelesen wird, ist A richtig.", "lesen": "einmal", "unsicher": "mittel: Das Gefäß ist nicht gezeichnet; ich schließe die Form nur aus den Steigungen (4 cm und 1 cm je Minute)."},
+  "VT5-107": {"antwort": [3, 20], "unbekannte_woerter": ["Strecke (in den Lernkarten nicht erklärt)"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-108": {"antwort": 4, "unbekannte_woerter": ["Strecke (in den Lernkarten nicht erklärt)"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel: Vom y-Wert (20 Liter) zur x-Achse abzulesen wird in den Lernkarten nicht erklärt; die Lernkarte zeigt nur von x nach y."},
+  "VT5-109": {"antwort": "C", "unbekannte_woerter": ["Strecke (in den Lernkarten nicht erklärt)"], "zweite_lesart": "Wenn 'flach' als 'langsam steigend, also sehr breit' gelesen wird, ist D richtig.", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-110": {"antwort": [4, 20, 35], "unbekannte_woerter": ["keins"], "zweite_lesart": "Punkt als (Höhe | Zeit) gelesen, also (20 | 4) statt (4 | 20): dann wäre die Antwort [20, 4, 35].", "lesen": "einmal", "unsicher": "leicht"}
+}

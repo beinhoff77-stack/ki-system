@@ -23,19 +23,19 @@ def graf(e, idee, g):
 
 # ---------------- dreisatz (VT5-081 bis 085) ----------------
 B.auswahl("dreisatz", "test", 3, "begruenden", "zwei_wege",
-          "6 Brötchen kosten 300 ct. Ina und Tom rechnen aus, was 15 Brötchen kosten.\n" +
-          "Ina: 300 : 6 = 50 ct für 1 Brötchen. 50 · 15 = 750 ct.\n" +
-          "Tom: 6 : 2 = 3 Brötchen kosten 300 : 2 = 150 ct. 15 sind 5 · 3, also 150 · 5 = 750 ct.\n" +
-          "Beide kommen auf 750 ct. Warum ist das kein Zufall?",
-          ["Beide tun bei Brötchen und Preis jedes Mal dasselbe, denn sie teilen beide Seiten und nehmen beide Seiten mal.",
+          "6 Brötchen kosten 300 Cent. Ina und Tom rechnen aus, was 15 Brötchen kosten.\n" +
+          "Ina: 300 : 6 = 50 Cent für 1 Brötchen. 50 · 15 = 750 Cent.\n" +
+          "Tom: 6 : 2 = 3 Brötchen kosten 300 : 2 = 150 Cent. 15 sind 5 · 3, also 150 · 5 = 750 Cent.\n" +
+          "Beide kommen auf 750 Cent. Warum ist das kein Zufall?",
+          ["Beide tun bei Brötchen und Preis jedes Mal dasselbe, denn bei proportionalen Größen bleibt das dann immer richtig.",
            "Beide gehen über 1 Brötchen, denn jeder Dreisatz muss über genau 1 Stück gehen.",
-           "Es kommt immer dasselbe heraus, denn mit denselben Zahlen gibt jede Rechnung dasselbe Ergebnis.",
+           "Das Ergebnis hängt nur vom Preis ab, denn die 300 Cent bleiben auf beiden Wegen gleich.",
            "Nur Toms Weg ist richtig, denn er kommt mit kleineren Zahlen aus und rechnet dadurch genauer."],
           0,
           {1: "Toms Weg falsch gelesen: Er geht über 3 Brötchen, nicht über 1 Brötchen",
-           2: "sich auf „gleiche Zahlen, gleiches Ergebnis“ verlassen; das erklärt nicht, warum zwei verschiedene Wege zusammenpassen",
+           2: "geglaubt, nur der Preis zähle; die Zahl der Brötchen wird aber auch geteilt und mit demselben Faktor malgenommen",
            3: "kleinere Zahlen für richtiger gehalten; Ina hat aber auch richtig gerechnet"},
-          "Ina teilt beide Seiten durch 6 und nimmt dann beide Seiten mal 15. Tom teilt beide Seiten durch 2 und nimmt dann beide Seiten mal 5. Bei beiden wird links und rechts dasselbe getan. Dann bleibt das Verhältnis von Brötchen zu Preis gleich, egal über welche Zwischenmenge man geht.")["idee"] = "zwei_wege|zwei Wege zum selben Preis: warum passen sie zusammen"
+          "Ina teilt beide Seiten durch 6 und nimmt dann beide Seiten mal 15. Tom teilt beide Seiten durch 2 und nimmt dann beide Seiten mal 5. Bei beiden wird links und rechts dasselbe getan. Bei proportionalen Größen bleibt das Verhältnis von Brötchen zu Preis dann gleich, egal über welche Zwischenmenge man geht.")["idee"] = "zwei_wege|zwei Wege zum selben Ergebnis erklären"
 B.luecken("dreisatz", "korrektur", 2, "fehler", "fehler_detektiv",
           "6 Eintrittskarten kosten 24 €. Ein Kind rechnet den Preis für 9 Karten über 3 Karten.\n" +
           "Zeile 1: 3 Karten sind die Hälfte, also 24 € : 2 = 12 €.\nZeile 2: 9 Karten sind dreimal 3 Karten.\nZeile 3: Also kosten 9 Karten 12 € · 2 = 24 €.\nZeile 4: 9 Karten kosten 24 €.\n" + ZF + "wie viel Euro kosten 9 Karten richtig?",
@@ -52,13 +52,13 @@ B.zahl("dreisatz", "korrektur", 2, "rueckwaerts", "umkehren",
         (4, "12 : 3", "nur den Preis für 1 kg genannt")],
        "Für 1 kg zahlt man 12 € : 3 = 4 €. Für 20 € bekommt man 20 € : 4 € = 5 kg. Probe: 5 kg kosten 5 · 4 € = 20 €.")["idee"] = "umkehr|von der Zahl der Euro auf die Zahl der kg schließen"
 tab(B.luecken("dreisatz", "sicherung", 2, "darstellung", None,
-              "Die Tabelle zeigt einen Dreisatz. 5 Brötchen kosten 200 ct. Wie viel Cent kostet 1 Brötchen, und wie viel kosten 7 Brötchen?",
-              "1 Brötchen: □ ct, 7 Brötchen: □ ct", [40, 280], ["200 : 5", "200 : 5 · 7"],
+              "Die Tabelle zeigt einen Dreisatz. 5 Brötchen kosten 200 Cent. Wie viel Cent kostet 1 Brötchen, und wie viel kosten 7 Brötchen?",
+              "1 Brötchen: □ Cent, 7 Brötchen: □ Cent", [40, 280], ["200 : 5", "200 : 5 · 7"],
               [(1, 1000, "200 · 5", "mit der Menge malgenommen statt geteilt"),
                (2, 1400, "200 · 7", "den Preis von 5 Brötchen mit 7 malgenommen"),
                (2, 47, "40 + 7", "7 dazugezählt statt mit 7 malgenommen")],
-              "Zeile 2: Beide Seiten durch 5. 1 Brötchen kostet 200 ct : 5 = 40 ct. Zeile 3: Beide Seiten mal 7. 7 Brötchen kosten 40 ct · 7 = 280 ct."), "darstellung|Dreisatz-Tabelle mit zwei fehlenden Zeilen",
-    ["Zeile", "Brötchen", "Preis in ct"], [["1: bekannt", "5", "200"], ["2: durch 5", "1", "?"], ["3: mal 7", "7", "?"]])
+              "Zeile 2: Beide Seiten durch 5. 1 Brötchen kostet 200 Cent : 5 = 40 Cent. Zeile 3: Beide Seiten mal 7. 7 Brötchen kosten 40 Cent · 7 = 280 Cent."), "darstellung|Dreisatz-Tabelle mit zwei fehlenden Zeilen",
+    ["Zeile", "Brötchen", "Preis in Cent"], [["1: bekannt", "5", "200"], ["2: durch 5", "1", "?"], ["3: mal 7", "7", "?"]])
 B.luecken("dreisatz", "sicherung", 3, "transfer", "anwenden",
           "Ein Drucker druckt gleichmäßig. In 6 Minuten druckt er 90 Seiten. Wie viele Seiten druckt er in 1 Minute? Und wie viele in 10 Minuten?",
           "In 1 Minute: □ Seiten, in 10 Minuten: □ Seiten", [15, 150], ["90 : 6", "90 : 6 · 10"],
@@ -69,16 +69,16 @@ B.luecken("dreisatz", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- sach (VT5-086 bis 090) ----------------
 B.auswahl("sach", "test", 3, "begruenden", "verfahren_waehlen",
-          "Bei welcher Aufgabe darf man mit dem Dreisatz rechnen?",
-          ["Ein Ei kocht 6 Minuten. Wie lange kochen 4 Eier zusammen im selben Topf?",
-           "Ein Zug fährt gleichmäßig schnell. In 3 Stunden fährt er 240 km. Wie weit fährt er in 5 Stunden?",
-           "Ein Taxi nimmt 5 € Grundpreis. 2 km kosten 9 €. Wie viel kosten 6 km bei diesem Taxi?",
-           "Ben ist mit 10 Jahren 140 cm groß. Wie groß ist er wohl mit 20 Jahren, wenn er so weiterwächst?"],
-          1,
-          {0: "geglaubt, mehr Eier brauchen mehr Zeit; die Kochzeit hängt aber nicht von der Zahl der Eier ab",
+          "Eine dieser Aufgaben passt zum Dreisatz. Welche, und welches Ergebnis kommt heraus?",
+          ["Zug: In 3 Stunden fährt er gleichmäßig 240 km. Für 5 Stunden: 240 : 3 · 5 = 400 km.",
+           "Ei: Ein Ei kocht 6 Minuten. 4 Eier im Topf brauchen 6 · 4 = 24 Minuten.",
+           "Taxi: 5 € Grundpreis, 2 km kosten 9 €. 6 km kosten 9 : 2 · 6 = 27 €.",
+           "Ben: Mit 10 Jahren ist er 140 cm groß. Mit 20 Jahren: 140 · 2 = 280 cm."],
+          0,
+          {1: "geglaubt, mehr Eier brauchen mehr Zeit; die Kochzeit hängt aber nicht von der Zahl der Eier ab",
            2: "nicht beachtet, dass schon der Grundpreis bezahlt wird: zu 0 km gehört nicht 0 €",
            3: "doppelt so alt mit doppelt so groß verwechselt"},
-          "Der Dreisatz passt nur, wenn doppelt so viel doppelten Wert gibt und zu 0 auch 0 gehört. Beim Zug stimmt das: Doppelt so lange Fahrt gibt doppelt so viele km, und in 0 Stunden fährt er 0 km. Die Kochzeit eines Eis ändert sich nicht mit der Zahl der Eier. Beim Taxi zählt der Grundpreis mit. Beim Wachsen ist doppelt so alt nicht doppelt so groß.")["idee"] = "verfahren|erst prüfen, ob die Zuordnung proportional ist"
+          "Der Dreisatz passt nur, wenn doppelt so viel doppelten Wert gibt und zu 0 auch 0 gehört. Beim Zug stimmt das: In 1 Stunde fährt er 240 : 3 = 80 km, in 5 Stunden 80 · 5 = 400 km. Die Kochzeit eines Eis ändert sich nicht mit der Zahl der Eier. Beim Taxi zählt der Grundpreis schon bei 0 km. Ben wird nicht doppelt so groß, wenn er doppelt so alt wird.")["idee"] = "verfahren|prüfen, ob der Dreisatz passt, und dann rechnen"
 B.luecken("sach", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Maler streicht 3 Stühle in 6 Stunden. Er arbeitet immer gleich schnell. Ein Kind rechnet, wie lange er für 9 Stühle braucht.\n" +
           "Zeile 1: Doppelt so viele Stühle brauchen doppelt so viel Zeit. Das ist proportional.\nZeile 2: Für 1 Stuhl braucht er 6 : 3 = 2 Stunden.\nZeile 3: 9 Stühle brauchen 2 Stunden · 3 = 6 Stunden.\nZeile 4: Der Maler braucht für 9 Stühle 6 Stunden.\n" + ZF + "wie viele Stunden braucht er richtig?",
@@ -115,17 +115,16 @@ B.luecken("sach", "sicherung", 3, "transfer", "anwenden",
           "Auf 50 km braucht das Auto die Hälfte von 6 Litern: 3 Liter. 250 km sind fünfmal 50 km: 3 Liter · 5 = 15 Liter. Mit 9 Litern kommt es 9 : 6 = 1,5-mal so weit wie mit 6 Litern: 100 km · 1,5 = 150 km.")["idee"] = "transfer|Autoverbrauch gleichmäßig: in beide Richtungen schließen"
 
 # ---------------- aenderung (VT5-091 bis 095) ----------------
-tab(B.auswahl("aenderung", "test", 3, "transfer", None,
-              "Ein Becken wird gefüllt. Die Tabelle zeigt, wie viel Wasser zu welcher Uhrzeit im Becken ist. In welchem Zeitraum wird das Becken am schnellsten gefüllt?",
-              ["Von 6 bis 8 Uhr, denn dort kommen 25 Liter pro Stunde dazu und sonst weniger.",
-               "Von 8 bis 14 Uhr, denn dort kommen insgesamt am meisten Liter dazu.",
-               "Von 14 bis 16 Uhr, denn dort ist am Ende der höchste Wasserstand erreicht.",
-               "Alle Zeiträume gleich schnell, denn es kommt immer Wasser dazu und nie weniger."],
-              0,
-              {1: "die Änderung 120 Liter allein verglichen, ohne durch die 6 Stunden zu teilen",
-               2: "den höchsten Stand mit der schnellsten Füllung verwechselt",
-               3: "nur gesehen, dass immer Wasser dazukommt"},
-              "Rechne für jeden Zeitraum Änderung : Zeitspanne. 6 bis 8 Uhr: 50 Liter : 2 Stunden = 25 Liter pro Stunde. 8 bis 14 Uhr: 120 Liter : 6 Stunden = 20 Liter pro Stunde. 14 bis 16 Uhr: 30 Liter : 2 Stunden = 15 Liter pro Stunde. Die größte Rate hat der erste Zeitraum."), "vergleich|drei Änderungsraten aus einer Tabelle vergleichen",
+tab(B.luecken("aenderung", "test", 3, "transfer", None,
+              "Ein Becken wird gefüllt. Die Tabelle zeigt, wie viel Wasser zu welcher Uhrzeit im Becken ist. Wie groß ist die Änderungsrate von 6 bis 8 Uhr und von 14 bis 16 Uhr? Von 8 bis 14 Uhr kommt das Wasser gleichmäßig dazu. Wie viel Wasser ist um 12 Uhr im Becken?",
+              "6 bis 8 Uhr: □ Liter pro Stunde, 14 bis 16 Uhr: □ Liter pro Stunde, um 12 Uhr: □ Liter", [25, 15, 230],
+              ["(150 − 100) : (8 − 6)", "(300 − 270) : (16 − 14)", "150 + (270 − 150) : (14 − 8) · (12 − 8)"],
+              [(1, 50, "150 − 100", "die Änderung nicht durch die Zeitspanne geteilt"),
+               (2, 30, "300 − 270", "die Änderung nicht durch die Zeitspanne geteilt"),
+               (3, 190, "150 + 20 · 2", "von 8 bis 12 Uhr nur 2 Stunden gerechnet"),
+               (3, 170, "150 + 20", "nur eine Stunde nach 8 Uhr gerechnet"),
+               (3, 120, "20 · 6", "nur die Änderung von 8 bis 14 Uhr genannt")],
+              "6 bis 8 Uhr: 50 Liter : 2 Stunden = 25 Liter pro Stunde. 14 bis 16 Uhr: 30 Liter : 2 Stunden = 15 Liter pro Stunde. 8 bis 14 Uhr: 120 Liter : 6 Stunden = 20 Liter pro Stunde. Von 8 bis 12 Uhr sind es 4 Stunden: 150 + 4 · 20 = 230 Liter."), "vergleich|zwei Raten aus der Tabelle und ein Zwischenwert bei gleichmäßigem Zulauf",
     ["Uhrzeit", "6 Uhr", "8 Uhr", "14 Uhr", "16 Uhr"], [["Wasser in Litern", "100", "150", "270", "300"]])
 B.luecken("aenderung", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Wassertank hat um 8 Uhr 50 Liter und um 11 Uhr 80 Liter. Ein Kind berechnet die Änderungsrate.\n" +
@@ -136,7 +135,7 @@ B.luecken("aenderung", "korrektur", 2, "fehler", "fehler_detektiv",
            (2, 30, "30", "nur die Änderung genannt, nicht durch die Zeitspanne geteilt")],
           "Zeile 3 ist falsch: Die Änderungsrate ist die Änderung geteilt durch die Zeitspanne: 30 : 3 = 10 Liter pro Stunde. Minus rechnet man hier nicht.")["idee"] = "fehler|Fehler-Detektiv: Änderung minus Zeitspanne statt geteilt"
 B.zahl("aenderung", "korrektur", 2, "rueckwaerts", "umkehren",
-       "Das Wasser in einem Becken sinkt gleichmäßig um 6 cm pro Stunde. Um 14 Uhr steht es 60 cm hoch. Wie hoch stand es um 9 Uhr?",
+       "Das Wasser in einem Becken sinkt gleichmäßig um 6 cm pro Stunde. Um 14 Uhr steht es 60 cm hoch. Wie hoch stand es um 9 Uhr, 5 Stunden früher?",
        90, "60 + 6 · 5",
        [(30, "60 − 6 · 5", "beim Zurückrechnen wieder abgezogen statt dazugezählt"),
         (66, "60 + 6", "nur eine Stunde zurückgerechnet"),
@@ -154,7 +153,7 @@ B.auswahl("aenderung", "sicherung", 2, "begruenden", None,
            3: "die Uhrzeit 12 als Zeitspanne genommen"},
           "Die Temperatur sinkt um 4 °C in 2 Stunden. Die Änderung ist negativ, also ist auch die Änderungsrate negativ: −4 : 2 = −2 °C pro Stunde. Es wird jede Stunde 2 °C kälter, nicht wärmer.")["idee"] = "gegenmeinung|Vorzeichen der Änderungsrate bei Abnahme"
 graf(B.luecken("aenderung", "sicherung", 3, "darstellung", None,
-               "Der Graph zeigt die Temperatur an einem Tag. Wie groß ist die Änderungsrate? Und wie warm ist es um 11 Uhr?",
+               "Der Graph zeigt die Temperatur an einem Tag: nach rechts die Uhrzeit, nach oben die Temperatur in °C. Der Graph ist eine gerade Linie. Wie groß ist die Änderungsrate? Und wie warm ist es um 11 Uhr?",
                "Rate: □ °C pro Stunde, um 11 Uhr: □ °C", [3, 15], ["(24 − 6) : (14 − 8)", "6 + 3 · 3"],
                [(1, 18, "24 − 6", "nur die Änderung genommen, nicht durch die Zeitspanne geteilt"),
                 (1, 4, "24 : 6", "die beiden Temperaturen geteilt"),

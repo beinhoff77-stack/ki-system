@@ -66,7 +66,7 @@ def ansicht_zyl(achse, blick): return "Kreis" if achse == blick else "Rechteck"
 liegend = [ansicht_zyl("x", d) for d in ("y", "x", "z")]       # von vorn (y), von rechts (x), von oben (z)
 steht = [ansicht_zyl("z", d) for d in ("y", "x", "z")]
 assert liegend == ["Rechteck", "Kreis", "Rechteck"] and steht == ["Rechteck", "Rechteck", "Kreis"]
-koerper = {"Zylinder liegend": liegend, "Zylinder stehend": steht, "Quader": ["Rechteck"] * 3, "Pyramide": ["Dreieck", "Dreieck", "Quadrat"]}
+koerper = {"Zylinder liegend": liegend, "Zylinder stehend": steht, "Quader": ["Rechteck"] * 3, "Kugel": ["Kreis"] * 3}
 assert [k for k, v in koerper.items() if v == ["Rechteck", "Kreis", "Rechteck"]] == ["Zylinder liegend"]
 X[71] = opt("auf der Seite liegt")
 X[72] = [3, 8]
@@ -77,7 +77,7 @@ assert quadrate(3, 3, 3) and not quadrate(2, 2, 5)
 X[74] = opt("ein Würfel")
 X[75] = 6 * 4
 # beurteilen
-gegen = {"Zylinder liegend": (liegend[0] == "Rechteck" and liegend[2] == "Rechteck", False), "Würfel": (True, True), "Pyramide": (False, False), "Quader": (True, True)}
+gegen = {"Zylinder liegend": (liegend[0] == "Rechteck" and liegend[2] == "Rechteck", False), "Würfel": (True, True), "Kugel": (False, False), "Quader": (True, True)}
 assert [k for k, (voraus, quader) in gegen.items() if voraus and not quader] == ["Zylinder liegend"]
 X[76] = opt("Ein liegender Zylinder")
 prismen = {"Quader": True, "Würfel": True, "Pyramide": False, "Kugel": False}

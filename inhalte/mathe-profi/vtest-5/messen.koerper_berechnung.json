@@ -25,42 +25,61 @@
     "t": "quader",
     "p": "test",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Man baut zwei Kantenmodelle aus Draht. Für jede Kante braucht man ein Stück Draht. Beide Modelle brauchen gleich viel Draht. Das eine ist ein Würfel mit der Kantenlänge 6 cm. Das andere ist ein Quader, der 8 cm lang und 5 cm breit ist. Wie hoch ist der Quader?"
+     "text": "Ein Quader hat einen quadratischen Boden mit der Seitenlänge 6 cm. Alle 12 Kanten zusammen sind 80 cm lang. Wie hoch ist der Quader? Ein Würfel hat Kanten, die so lang sind wie diese Höhe. Wie lang sind alle Kanten des Würfels zusammen?",
+     "schablone": "Höhe: □ cm, alle Kanten des Würfels: □ cm",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Der Würfel hat 12 Kanten zu je 6 cm: 12 · 6 cm = 72 cm Draht. Beim Quader kommt jede der drei Kantenlängen viermal vor: 4 · (8 + 5 + Höhe) = 72. Also ist 8 + 5 + Höhe = 72 : 4 = 18. Die Höhe ist 18 − 8 − 5 = 5 cm.",
+    "w": "Beim Quader kommt jede der drei Kantenlängen viermal vor: 4 · (6 + 6 + Höhe) = 80. Also ist 6 + 6 + Höhe = 80 : 4 = 20. Die Höhe ist 20 − 12 = 8 cm. Der Würfel hat 12 Kanten zu je 8 cm: 12 · 8 = 96 cm.",
     "o": {
-     "wert": 5
+     "werte": [
+      8,
+      96
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.aus_dem_quader",
-   "loesung_rechnung": "72 : 4 − 8 − 5",
+   "loesung_rechnung": [
+    "80 : 4 − 6 − 6",
+    "12 · 8"
+   ],
    "fehlbilder": [
     {
-     "antwort": 59,
-     "rechnung": "72 − 8 − 5",
-     "beschreibung": "die Länge aller 12 Würfelkanten genommen und nur die zwei bekannten Kanten abgezogen",
+     "luecke": 1,
+     "antwort": 14,
+     "rechnung": "80 : 4 − 6",
+     "beschreibung": "nur eine der beiden Bodenkanten abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 10,
-     "rechnung": "72 : 4 − 8",
-     "beschreibung": "nur die Länge abgezogen, die Breite vergessen",
+     "luecke": 1,
+     "antwort": 68,
+     "rechnung": "80 − 6 − 6",
+     "beschreibung": "die Länge aller Kanten genommen und nur 6 + 6 abgezogen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 18,
-     "rechnung": "72 : 4",
-     "beschreibung": "die Summe der drei Kantenlängen genannt",
+     "luecke": 2,
+     "antwort": 64,
+     "rechnung": "8 · 8",
+     "beschreibung": "8 Kanten gezählt, ein Würfel hat 12 Kanten",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 48,
+     "rechnung": "6 · 8",
+     "beschreibung": "die 6 Flächen als Kanten gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "rueckwaerts|gleich viel Draht für Würfel und Quader"
+   "idee": "rueckwaerts|aus der Länge aller Kanten die Höhe finden, dann den Würfel mit dieser Kante"
   },
   {
    "kennung": "VT5-112",
@@ -336,42 +355,61 @@
     "t": "oberflaeche",
     "p": "test",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Ein Würfel hat die Kantenlänge 4 cm. Ein Quader ist 8 cm lang, 4 cm breit und 2 cm hoch. Um wie viele cm² ist die Oberfläche des Quaders größer als die des Würfels?"
+     "text": "Ein Quader hat einen quadratischen Boden mit der Seitenlänge 3 cm und ist 11 cm hoch. Wie groß ist seine Oberfläche? Ein Würfel hat genau dieselbe Oberfläche. Wie lang ist eine Kante des Würfels?",
+     "schablone": "Oberfläche des Quaders: □ cm², Kante des Würfels: □ cm",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Würfel: 6 Quadrate zu 4 · 4 = 16 cm², also 96 cm². Quader: oben und unten 2 · 8 · 4 = 64 cm², vorne und hinten 2 · 8 · 2 = 32 cm², links und rechts 2 · 4 · 2 = 16 cm². Zusammen 112 cm². Unterschied: 112 − 96 = 16 cm².",
+    "w": "Boden und Deckel: 2 · 3 · 3 = 18 cm². Die vier Seiten sind je 3 · 11 = 33 cm², zusammen 4 · 33 = 132 cm². Oberfläche: 18 + 132 = 150 cm². Beim Würfel sind 6 Quadrate gleich groß: 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm lang.",
     "o": {
-     "wert": 16
+     "werte": [
+      150,
+      5
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.haut",
-   "loesung_rechnung": "2 · (8 · 4 + 8 · 2 + 4 · 2) − 6 · 4 · 4",
+   "loesung_rechnung": [
+    "2 · (3 · 3 + 3 · 11 + 3 · 11)",
+    "150 : 6 : 5"
+   ],
    "fehlbilder": [
     {
-     "antwort": 112,
-     "rechnung": "2 · (8 · 4 + 8 · 2 + 4 · 2)",
-     "beschreibung": "die Oberfläche des Quaders genannt, die des Würfels nicht abgezogen",
+     "luecke": 1,
+     "antwort": 141,
+     "rechnung": "3 · 3 + 4 · 3 · 11",
+     "beschreibung": "den Deckel vergessen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 88,
-     "rechnung": "2 · (8 · 4 + 8 · 2 + 4 · 2) − 6 · 4",
-     "beschreibung": "die Oberfläche des Würfels mit 6 · 4 statt 6 · 4 · 4 gerechnet",
+     "luecke": 1,
+     "antwort": 99,
+     "rechnung": "3 · 3 · 11",
+     "beschreibung": "Länge mal Breite mal Höhe gerechnet",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 48,
-     "rechnung": "2 · (8 · 4 + 8 · 2 + 4 · 2) − 4 · 4 · 4",
-     "beschreibung": "für den Würfel 4 · 4 · 4 statt 6 · 4 · 4 gerechnet",
+     "luecke": 2,
+     "antwort": 25,
+     "rechnung": "150 : 6",
+     "beschreibung": "die Fläche eines Quadrats als Kante genommen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 3,
+     "rechnung": "3",
+     "beschreibung": "die Kante des Bodens genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vergleich|Oberfläche von Würfel und Quader vergleichen"
+   "idee": "vergleich|Oberfläche eines Quaders berechnen und mit einem Würfel gleich machen"
   },
   {
    "kennung": "VT5-117",
@@ -603,7 +641,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Ein Würfel hat einen Oberflächeninhalt von 150 cm². Wie lang ist eine Kante in cm?"
+     "text": "Ein Würfel hat einen Oberflächeninhalt von 150 cm². Probiere Kantenlängen aus. Wie lang ist eine Kante in cm?"
     },
     "w": "Ein Würfel hat 6 gleich große Quadrate. Ein Quadrat hat 150 : 6 = 25 cm². Welche Zahl mal sich selbst gibt 25? 5 · 5 = 25. Die Kante ist 5 cm lang. Probe: 6 · 5 · 5 = 150.",
     "o": {
@@ -653,20 +691,29 @@
     "t": "sachaufgaben",
     "p": "test",
     "s": 3,
-    "y": "zahl",
+    "y": "luecken",
     "f": {
-     "text": "Ein Zimmer ist 5 m lang, 4 m breit und 3 m hoch. Die vier Wände und die Decke werden gestrichen, der Boden nicht. Eine Tür von 2 m² und ein Fenster von 3 m² werden nicht gestrichen. Wie viele m² werden gestrichen?"
+     "text": "Ein Zimmer ist 5 m lang, 4 m breit und 3 m hoch. Die vier Wände und die Decke werden gestrichen, der Boden nicht. Eine Tür von 2 m² und ein Fenster von 3 m² werden nicht gestrichen. Wie viele m² werden gestrichen? Ein Eimer Farbe reicht für 15 m². Wie viele Eimer muss man mindestens kaufen?",
+     "schablone": "gestrichen: □ m², Eimer: □",
+     "hinweis": "Je Feld eine ganze Zahl."
     },
-    "w": "Wände: 2 · 5 · 3 = 30 m² und 2 · 4 · 3 = 24 m². Decke: 5 · 4 = 20 m². Zusammen 74 m². Tür und Fenster fallen weg: 2 m² + 3 m² = 5 m². 74 − 5 = 69 m².",
+    "w": "Wände: 2 · 5 · 3 = 30 m² und 2 · 4 · 3 = 24 m². Decke: 5 · 4 = 20 m². Zusammen 74 m². Tür und Fenster fallen weg: 2 m² + 3 m² = 5 m². 74 − 5 = 69 m². 4 Eimer reichen für 60 m², das genügt nicht. 5 Eimer reichen für 75 m². Man braucht mindestens 5 Eimer.",
     "o": {
-     "wert": 69
+     "werte": [
+      69,
+      5
+     ]
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.haut",
-   "loesung_rechnung": "2 · 5 · 3 + 2 · 4 · 3 + 5 · 4 − 2 − 3",
+   "loesung_rechnung": [
+    "2 · 5 · 3 + 2 · 4 · 3 + 5 · 4 − 2 − 3",
+    "4 + 1"
+   ],
    "fehlbilder": [
     {
+     "luecke": 1,
      "antwort": 74,
      "rechnung": "2 · 5 · 3 + 2 · 4 · 3 + 5 · 4",
      "beschreibung": "Tür und Fenster nicht abgezogen",
@@ -674,21 +721,31 @@
      "regel_des_fehlbilds": null
     },
     {
-     "antwort": 49,
-     "rechnung": "2 · 5 · 3 + 2 · 4 · 3 − 2 − 3",
-     "beschreibung": "die Decke vergessen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
+     "luecke": 1,
      "antwort": 89,
      "rechnung": "2 · 5 · 3 + 2 · 4 · 3 + 2 · 5 · 4 − 2 − 3",
      "beschreibung": "Decke und Boden gestrichen, der Boden gehört nicht dazu",
      "fehlbild": null,
      "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 4,
+     "rechnung": "4",
+     "beschreibung": "69 : 15 abgerundet, dann bleibt ein Rest ungestrichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 6,
+     "rechnung": "6",
+     "beschreibung": "mit 89 m² gerechnet, 89 : 15 aufgerundet",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
     }
    ],
-   "idee": "transfer|Zimmer: Wände und Decke, Tür und Fenster abziehen"
+   "idee": "transfer|Zimmer: Wände und Decke, Tür und Fenster abziehen, dann Farbe einkaufen"
   },
   {
    "kennung": "VT5-122",
@@ -921,7 +978,7 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Eine Kiste ist oben offen und hat einen quadratischen Boden: 20 cm lang und 20 cm breit. Für Boden und Wände braucht man zusammen 1 200 cm² Holz. Wie hoch ist die Kiste in cm?"
+     "text": "Eine Kiste ist oben offen und hat vier Wände. Der Boden ist ein Quadrat: 20 cm lang und 20 cm breit. Für Boden und vier Wände braucht man zusammen 1 200 cm² Holz. Rechne zuerst die Fläche des Bodens aus. Wie hoch ist die Kiste in cm?"
     },
     "w": "Der Boden hat 20 · 20 = 400 cm². Für die vier Wände bleiben 1 200 − 400 = 800 cm². Jede Wand ist 20 cm breit, zusammen sind es 4 · 20 = 80 cm Breite. Die Höhe ist 800 : 80 = 10 cm.",
     "o": {
@@ -973,40 +1030,40 @@
     "s": 3,
     "y": "zahl",
     "f": {
-     "text": "Aus vier gleichen Würfeln mit der Kantenlänge 1 cm werden zwei Körper geklebt. Körper A ist eine Reihe aus 4 Würfeln. Körper B ist ein flaches Quadrat aus 2 mal 2 Würfeln. Um wie viele cm² ist die Oberfläche von B kleiner als die von A?"
+     "text": "Aus sechs gleichen Würfeln mit der Kantenlänge 1 cm werden zwei Körper geklebt. Körper A ist eine Reihe aus 6 Würfeln. Körper B liegt flach auf dem Tisch und ist ein Rechteck aus 2 mal 3 Würfeln. Um wie viele cm² ist die Oberfläche von B kleiner als die von A?"
     },
-    "w": "Vier einzelne Würfel haben 4 · 6 = 24 Quadrate. Reihe: 3 Klebestellen, je 2 Quadrate fallen weg: 24 − 6 = 18 cm². Quadrat aus 2 mal 2: Es gibt 4 Klebestellen, jeder Würfel berührt 2 Nachbarn: 24 − 8 = 16 cm². Unterschied: 18 − 16 = 2 cm².",
+    "w": "Sechs einzelne Würfel haben 6 · 6 = 36 Quadrate. Reihe: 5 Klebestellen, je 2 Quadrate fallen weg: 36 − 10 = 26 cm². Rechteck 2 mal 3: In jeder der 2 Reihen sind es 2 Klebestellen, das sind 4. Dazu kommen 3 Klebestellen zwischen den beiden Reihen. Das sind 7 Klebestellen: 36 − 14 = 22 cm². Unterschied: 26 − 22 = 4 cm².",
     "o": {
-     "wert": 2
+     "wert": 4
     }
    },
    "ersetzt_test": true,
    "regel": "id.flaeche_raum.haut",
-   "loesung_rechnung": "(4 · 6 − 3 · 2) − (4 · 6 − 4 · 2)",
+   "loesung_rechnung": "(6 · 6 − 5 · 2) − (6 · 6 − 7 · 2)",
    "fehlbilder": [
     {
+     "antwort": 2,
+     "rechnung": "(6 · 6 − 5 · 2) − (6 · 6 − 6 · 2)",
+     "beschreibung": "beim Rechteck nur 6 Klebestellen gezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "antwort": 14,
+     "rechnung": "6 · 6 − (6 · 6 − 7 · 2)",
+     "beschreibung": "die sechs einzelnen Würfel (36) mit dem Rechteck verglichen",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
      "antwort": 0,
-     "rechnung": "(4 · 6 − 3 · 2) − (4 · 6 − 3 · 2)",
-     "beschreibung": "beim Quadrat nur 3 Klebestellen gezählt",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 8,
-     "rechnung": "4 · 6 − (4 · 6 − 4 · 2)",
-     "beschreibung": "die vier einzelnen Würfel (24) mit dem Quadrat verglichen",
-     "fehlbild": null,
-     "regel_des_fehlbilds": null
-    },
-    {
-     "antwort": 6,
-     "rechnung": "(4 · 6 − 3 · 2) − (4 · 6 − 4 · 3)",
-     "beschreibung": "beim Quadrat pro Klebestelle 3 Flächen abgezogen statt 2",
+     "rechnung": "(6 · 6 − 5 · 2) − (6 · 6 − 5 · 2)",
+     "beschreibung": "beim Rechteck nur 5 Klebestellen wie bei der Reihe gezählt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "vergleich|Reihe und Quadrat aus vier Würfeln vergleichen"
+   "idee": "vergleich|Reihe und Rechteck aus sechs Würfeln vergleichen"
   },
   {
    "kennung": "VT5-127",
@@ -1141,7 +1198,7 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Würfel mit der Kantenlänge 1 cm liegen in einer Reihe. Die Tabelle zeigt die Oberfläche für 1, 2, 3 und 4 Würfel. Welche Oberfläche hat die Reihe aus 4 Würfeln? Und die aus 6 Würfeln?",
+     "text": "Würfel mit der Kantenlänge 1 cm liegen in einer Reihe. Die Tabelle zeigt die Oberfläche für 1, 2, 3 und 4 Würfel. Es kommt von Würfel zu Würfel immer gleich viel dazu. Welche Oberfläche hat die Reihe aus 4 Würfeln? Und die aus 6 Würfeln?",
      "schablone": "4 Würfel: □ cm², 6 Würfel: □ cm²",
      "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
@@ -1288,14 +1345,14 @@
     "s": 3,
     "y": "auswahl",
     "f": {
-     "text": "Mia sagt: „Wenn ich bei einem Würfel jede Kante dreimal so lang mache, wird die Oberfläche auch dreimal so groß.“ Was stimmt?"
+     "text": "Mia macht bei einem Würfel jede Kante dreimal so lang. Was passiert mit der Länge aller Kanten zusammen und mit der Oberfläche?"
     },
-    "w": "Prüfe mit einem Zahlenbeispiel. Kante 1 cm: O = 6 · 1 · 1 = 6 cm². Kante 3 cm: O = 6 · 3 · 3 = 54 cm². 54 : 6 = 9. Die Oberfläche wird neunmal so groß, nicht dreimal. Mias Satz ist falsch.",
+    "w": "Prüfe mit einem Zahlenbeispiel. Kante 1 cm: alle Kanten 12 · 1 = 12 cm, O = 6 · 1 · 1 = 6 cm². Kante 3 cm: alle Kanten 12 · 3 = 36 cm, O = 6 · 3 · 3 = 54 cm². 36 : 12 = 3, aber 54 : 6 = 9. Die Kanten werden dreimal so lang, die Oberfläche wird neunmal so groß.",
     "a": [
-     "Richtig, denn bei 1 cm Kante ist O = 6 cm², bei 3 cm Kante 18 cm², und 18 ist das Dreifache von 6.",
-     "Richtig, denn wenn jede Kante dreimal so lang ist, wird auch jede Fläche dreimal so lang.",
-     "Falsch, denn bei 1 cm Kante ist O = 6 cm², bei 3 cm Kante 54 cm², und 54 ist das Neunfache von 6.",
-     "Falsch, denn die Oberfläche wird dann sechsmal so groß, weil ein Würfel sechs Flächen hat."
+     "Beides wird dreimal so groß, denn wenn jede Kante dreimal so lang ist, wird auch alles andere dreimal so groß.",
+     "Beides wird neunmal so groß, denn bei einem Würfel muss man jede Zahl mit sich selbst malnehmen, auch bei den Kanten.",
+     "Die Länge aller Kanten wird dreimal so groß, die Oberfläche neunmal so groß, denn Kanten sind Längen und Flächen sind Länge mal Breite.",
+     "Die Länge aller Kanten wird neunmal so groß, die Oberfläche dreimal so groß, denn bei Flächen zählt nur die Kante dreimal."
     ],
     "o": {
      "index": 2
@@ -1306,22 +1363,22 @@
    "fehlbilder": [
     {
      "index": 0,
-     "antwort": "Richtig, denn bei 1 cm Kante ist O = 6 cm², bei 3 cm Kante 18 cm², und 18 ist das Dreifache von 6.",
-     "beschreibung": "bei der Kante 3 cm nur 6 · 3 statt 6 · 3 · 3 gerechnet",
+     "antwort": "Beides wird dreimal so groß, denn wenn jede Kante dreimal so lang ist, wird auch alles andere dreimal so groß.",
+     "beschreibung": "Länge und Fläche über einen Kamm geschoren: Die Oberfläche besteht aus Längen mal Längen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 1,
-     "antwort": "Richtig, denn wenn jede Kante dreimal so lang ist, wird auch jede Fläche dreimal so lang.",
-     "beschreibung": "Länge und Fläche verwechselt: Eine Fläche besteht aus Länge mal Breite",
+     "antwort": "Beides wird neunmal so groß, denn bei einem Würfel muss man jede Zahl mit sich selbst malnehmen, auch bei den Kanten.",
+     "beschreibung": "auch die Länge aller Kanten mit sich selbst malgenommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
      "index": 3,
-     "antwort": "Falsch, denn die Oberfläche wird dann sechsmal so groß, weil ein Würfel sechs Flächen hat.",
-     "beschreibung": "die Zahl der Flächen als Faktor genommen",
+     "antwort": "Die Länge aller Kanten wird neunmal so groß, die Oberfläche dreimal so groß, denn bei Flächen zählt nur die Kante dreimal.",
+     "beschreibung": "die beiden Faktoren vertauscht",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
@@ -1466,8 +1523,8 @@
     "s": 2,
     "y": "luecken",
     "f": {
-     "text": "Ein Würfel hat die Kantenlänge 6 cm. Dann wird die Kante halbiert. Wie groß ist die Oberfläche des kleinen Würfels? Wievielmal so groß ist die Oberfläche des großen Würfels?",
-     "schablone": "kleiner Würfel: □ cm², großer Würfel: □-mal so groß",
+     "text": "Ein Würfel hat die Kantenlänge 6 cm. Dann wird die Kante halbiert. Wie groß ist die Oberfläche des kleinen Würfels? Die Oberfläche des großen Würfels ist wievielmal so groß wie die des kleinen?",
+     "schablone": "kleiner Würfel: □ cm², großer Würfel ist □-mal so groß wie der kleine",
      "hinweis": "Je Feld eine ganze Zahl."
     },
     "w": "Großer Würfel: O = 6 · 6 · 6 = 216 cm². Kleiner Würfel mit Kante 3 cm: O = 6 · 3 · 3 = 54 cm². 216 : 54 = 4. Die Oberfläche des großen Würfels ist viermal so groß.",

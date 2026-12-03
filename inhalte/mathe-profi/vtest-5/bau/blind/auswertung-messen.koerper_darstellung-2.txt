@@ -1,0 +1,11 @@
+VT5-051: ok  Soll [8.0, 24.0] Ist [8.0, 24.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-056: ok  Soll [12.0, 132.0] Ist [12.0, 132.0] | unbekannte Wörter ['rechter Winkel', 'senkrecht'] | zweite Lesart Wenn nur der Mantel als Oberfläche gilt (ohne die beiden Dreiecke): 120 statt 132. Wenn 'Streifen' die Höhe 10 cm meint: 10 statt 12, das widerspricht aber der Netz-Regel auf der Karte. | einmal gelesen
+VT5-059: ok  Soll 84.0 Ist 84.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-061: ok  Soll [20.0, 5.0] Ist [20.0, 5.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-063: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-065: ok  Soll [20.0, 600.0] Ist [20.0, 600.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-066: ok  Soll [6.0, 168.0] Ist [6.0, 168.0] | unbekannte Wörter [] | zweite Lesart Wenn die 3 cm die wirkliche Länge der Kante nach hinten wären: Tiefe 3 cm, Oberfläche 108 cm² statt 6 cm und 168 cm². | einmal gelesen
+VT5-071: ok  Soll B Ist B | unbekannte Wörter ['Pyramide'] | zweite Lesart - | einmal gelesen
+VT5-076: ok  Soll A Ist A | unbekannte Wörter ['Pyramide'] | zweite Lesart Wenn ein Würfel kein Quader sein soll, wäre B die Antwort statt A. | einmal gelesen
+FEHLT in den Antworten: VT5-052, VT5-053, VT5-054, VT5-055, VT5-057, VT5-058, VT5-060, VT5-062, VT5-064, VT5-067, VT5-068, VT5-069, VT5-070, VT5-072, VT5-073, VT5-074, VT5-075, VT5-077, VT5-078, VT5-079, VT5-080
+9 Aufgaben, 4 mit Befund, 21 ohne Antwort

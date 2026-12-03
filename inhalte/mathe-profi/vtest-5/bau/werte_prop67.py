@@ -15,7 +15,9 @@ assert 6 * 15 == 90 and 6 * 15 * 10 // 6 == 150
 d = [s for s in range(1, 100) if 6 * s == 90][0]
 X[85] = [d, 10 * d]
 # sach
-X[86] = opt("Ein Zug fährt gleichmäßig")
+# Dreisatz passt nur, wenn zu 0 auch 0 gehört: Zug (0 h: 0 km) ja; Taxi mit Grundpreis: 0 km kosten 5 €, also nein
+assert Fr(240, 3) * 5 == 400 and 5 + Fr(9 - 5, 2) * 6 == 17 and Fr(9, 2) * 6 == 27 != 17
+X[86] = opt("Zug: In 3 Stunden")
 assert 3 * 2 * 6 // 3 == 12 and (6 // 3) * 9 == 18
 ein = [h for h in range(1, 100) if h * 3 == 6][0]       # 1 Stuhl: 2 Stunden
 X[87] = [3, ein * 9]
@@ -30,7 +32,10 @@ X[90] = [l * 250, Fr(9) / l]
 # aenderung
 raten = {(6, 8): Fr(150 - 100, 8 - 6), (8, 14): Fr(270 - 150, 14 - 8), (14, 16): Fr(300 - 270, 16 - 14)}
 assert max(raten, key=raten.get) == (6, 8) and raten[(6, 8)] == 25 and raten[(8, 14)] == 20 and raten[(14, 16)] == 15
-X[91] = opt("25 Liter pro Stunde")
+roh = {6: 100, 8: 150, 14: 270, 16: 300}
+r1, r2, r3 = Fr(roh[8] - roh[6], 8 - 6), Fr(roh[16] - roh[14], 16 - 14), Fr(roh[14] - roh[8], 14 - 8)
+assert (r1, r2, r3) == (25, 15, 20) and roh[8] + r3 * (12 - 8) == 230
+X[91] = [r1, r2, roh[8] + r3 * (12 - 8)]
 assert Fr(80 - 50, 11 - 8) == 10
 X[92] = [3, Fr(80 - 50, 11 - 8)]
 assert [h for h in range(0, 200) if h - 6 * 5 == 60] == [90]

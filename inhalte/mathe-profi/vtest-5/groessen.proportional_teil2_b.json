@@ -25,9 +25,11 @@
     "t": "faktor",
     "p": "test",
     "s": 3,
-    "y": "auswahl",
+    "y": "luecken",
     "f": {
-     "text": "Die Zuordnung Menge → Preis ist proportional. Der Faktor ist 4. Im Koordinatensystem sind drei Graphen gezeichnet. Welcher Graph gehört zu dieser Zuordnung?",
+     "text": "Der Graph zeigt den Preis bei Laden A. Der Preis ist proportional zur Menge. Laden B hat einen um 2 € größeren Faktor als Laden A. Wie groß ist der Faktor von Laden A? Wie viel Euro kosten 5 kg bei Laden B?",
+     "schablone": "Faktor von A: □ € je kg, 5 kg bei B: □ €",
+     "hinweis": "Je Feld eine ganze Zahl.",
      "grafik": {
       "typ": "koordinaten",
       "x": [
@@ -42,6 +44,12 @@
       "schritt_y": 4,
       "name_x": "Menge in kg",
       "name_y": "Preis in €",
+      "punkte": [
+       {
+        "x": 5,
+        "y": 20
+       }
+      ],
       "graphen": [
        {
         "art": "linear",
@@ -52,66 +60,66 @@
          5
         ],
         "name": "A"
-       },
-       {
-        "art": "linear",
-        "m": 4,
-        "t": 2,
-        "bereich": [
-         0,
-         5
-        ],
-        "name": "B"
-       },
-       {
-        "art": "linear",
-        "m": 3,
-        "t": 0,
-        "bereich": [
-         0,
-         5
-        ],
-        "name": "C"
        }
       ]
      }
     },
-    "w": "Bei einer proportionalen Zuordnung gehört zu 0 kg der Preis 0 €: Der Graph beginnt im Ursprung. Mit dem Faktor 4 gehört zu 5 kg der Preis 4 · 5 € = 20 €. Das passt nur zu Graph A. Graph B beginnt bei 2 €. Graph C beginnt im Ursprung, hat bei 5 kg aber nur 15 €.",
-    "a": [
-     "Graph A, denn er beginnt im Ursprung, und bei 5 kg steht dort 20 €.",
-     "Graph B, denn er steigt auch um 4 € je kg, also ist der Faktor 4.",
-     "Graph C, denn er beginnt im Ursprung und ist die flachste Gerade.",
-     "Keiner, denn bei einer proportionalen Zuordnung müssen alle Graphen gleich steil sein."
-    ],
+    "w": "Der Graph geht durch den Ursprung und durch den Punkt (5 | 20). Faktor von A: Preis : Menge = 20 € : 5 = 4 € je kg. Laden B hat den Faktor 4 + 2 = 6 € je kg. 5 kg kosten bei B 6 · 5 = 30 €.",
     "o": {
-     "index": 0
+     "werte": [
+      4,
+      30
+     ]
     }
    },
    "ersetzt_test": true,
+   "loesung_rechnung": [
+    "20 : 5",
+    "(20 : 5 + 2) · 5"
+   ],
    "fehlbilder": [
     {
-     "index": 1,
-     "antwort": "Graph B, denn er steigt auch um 4 € je kg, also ist der Faktor 4.",
-     "beschreibung": "nur auf die Steigung geachtet: Der Graph beginnt aber bei 2 €, nicht im Ursprung",
+     "luecke": 1,
+     "antwort": 20,
+     "rechnung": "20",
+     "beschreibung": "den Preis von 5 kg als Faktor genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 2,
-     "antwort": "Graph C, denn er beginnt im Ursprung und ist die flachste Gerade.",
-     "beschreibung": "nur auf den Ursprung geachtet und die Werte nicht geprüft: Bei 5 kg steht dort 15 €, der Faktor ist 3",
+     "luecke": 1,
+     "antwort": 5,
+     "rechnung": "5",
+     "beschreibung": "die Menge von 5 kg als Faktor genommen",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     },
     {
-     "index": 3,
-     "antwort": "Keiner, denn bei einer proportionalen Zuordnung müssen alle Graphen gleich steil sein.",
-     "beschreibung": "geglaubt, es gebe nur eine Möglichkeit für alle proportionalen Zuordnungen",
+     "luecke": 2,
+     "antwort": 22,
+     "rechnung": "20 + 2",
+     "beschreibung": "2 € zum Preis von A addiert, nicht zum Faktor",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 25,
+     "rechnung": "20 + 5",
+     "beschreibung": "5 kg dazugezählt",
+     "fehlbild": null,
+     "regel_des_fehlbilds": null
+    },
+    {
+     "luecke": 2,
+     "antwort": 20,
+     "rechnung": "4 · 5",
+     "beschreibung": "den Preis von Laden A genannt",
      "fehlbild": null,
      "regel_des_fehlbilds": null
     }
    ],
-   "idee": "bruecke|Faktor und Ursprung im Graphen wiederfinden"
+   "idee": "bruecke|Faktor aus dem Graphen lesen und für einen anderen Laden nutzen"
   },
   {
    "kennung": "VT5-102",
@@ -451,7 +459,7 @@
      "Unten breit und oben schmal, denn wo das Wasser schnell steigt, ist das Gefäß weit.",
      "Unten schmal und oben breit, denn erst steigt das Wasser schnell, dann langsam.",
      "Das Wasser steigt oben gar nicht mehr, denn der Graph wird nach 3 Minuten flacher.",
-     "Überall gleich breit, denn der Graph besteht aus Strecken ohne Lücke."
+     "Überall gleich breit, denn der Graph besteht aus Linienstücken ohne Lücke."
     ],
     "o": {
      "index": 1
@@ -475,7 +483,7 @@
     },
     {
      "index": 3,
-     "antwort": "Überall gleich breit, denn der Graph besteht aus Strecken ohne Lücke.",
+     "antwort": "Überall gleich breit, denn der Graph besteht aus Linienstücken ohne Lücke.",
      "beschreibung": "auf die Lücken im Graphen geachtet statt auf die Steigung",
      "fehlbild": null,
      "regel_des_fehlbilds": null
@@ -586,7 +594,7 @@
     "s": 2,
     "y": "zahl",
     "f": {
-     "text": "Ein Tank wird gleichmäßig gefüllt. Der Graph zeigt, wie viele Liter nach einer gewissen Zeit im Tank sind. Nach wie vielen Minuten sind 20 Liter im Tank?",
+     "text": "Ein Tank wird gleichmäßig gefüllt. Der Graph zeigt, wie viele Liter nach einer gewissen Zeit im Tank sind. Nach wie vielen Minuten sind 20 Liter im Tank? Suche 20 auf der Liter-Achse und gehe von dort waagrecht zum Graphen.",
      "grafik": {
       "typ": "koordinaten",
       "x": [

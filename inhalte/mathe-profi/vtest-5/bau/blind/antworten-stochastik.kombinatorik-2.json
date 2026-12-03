@@ -1,0 +1,14 @@
+{
+  "VT5-001": {"antwort": 2.0, "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-005": {"antwort": [6, 5], "unbekannte_woerter": ["keins"], "zweite_lesart": "Paare ohne Farbzuordnung, also als ungeordnete Zahlenpaare gelesen: Summe 8 ergibt {2,6}, {3,5}, {4,4}, das sind 3 statt 5 Paare.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-006": {"antwort": "B", "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-009": {"antwort": "A", "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-015": {"antwort": [42, 210], "unbekannte_woerter": ["keins"], "zweite_lesart": "Sprecher und Stellvertreter ohne Rollenunterschied, also nur als Zweier-Gruppe gezählt: 21 statt 42; mit Kassenwart dann 105 statt 210.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-016": {"antwort": [4, 6], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-017": {"antwort": [2, 6], "unbekannte_woerter": ["Ziehung"], "zweite_lesart": "Ziehungen ohne Reihenfolge gezählt (das Paar {1,2} zählt als eine Ziehung): 3 statt 6.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-020": {"antwort": "A", "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-021": {"antwort": 30.0, "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "schwer: Fallunterscheidung nach der letzten Ziffer; die 0 vorn muss ich in jedem Zweig mitdenken"},
+  "VT5-023": {"antwort": "B", "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-025": {"antwort": [120, 108], "unbekannte_woerter": ["keins"], "zweite_lesart": "Wenn der Zusatz 'hier dürfen Ziffern doppelt vorkommen' auch für die erste Frage gelten würde: 216 statt 120.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-029": {"antwort": "D", "unbekannte_woerter": ["keins"], "zweite_lesart": "Wenn 'malt für jedes andere Kind ein eigenes Bild' so gelesen wird, dass je Paar nur ein Bild entsteht: Bilder 6 statt 12, dann wäre B richtig.", "lesen": "einmal", "unsicher": "mittel"}
+}

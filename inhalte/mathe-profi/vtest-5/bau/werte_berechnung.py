@@ -22,8 +22,10 @@ def klebe(wuerfel):
 
 
 # quader
-assert [h for h in range(1, 100) if kanten(8, 5, h) == kanten(6, 6, 6)] == [5]
-X[111] = 5
+hh = [h for h in range(1, 100) if kanten(6, 6, h) == 80]
+assert hh == [8]
+X[111] = [hh[0], kanten(hh[0], hh[0], hh[0])]
+assert X[111] == [8, 96]
 assert 12 != 8 and 12 * 5 == 60
 X[112] = [1, 12 * 5]
 assert kanten(5, 5, 5) - kanten(4, 4, 4) == 12
@@ -32,8 +34,9 @@ X[114] = [4 * 3, kanten(6, 3, 2)]
 assert X[114][1] == 44
 X[115] = opt("Ja, denn ein Würfel hat 6 Flächen")
 # oberflaeche
-assert O(8, 4, 2) - O(4, 4, 4) == 16 and O(4, 4, 4) == 96 and O(8, 4, 2) == 112
-X[116] = O(8, 4, 2) - O(4, 4, 4)
+ka = [a for a in range(1, 50) if O(a, a, a) == O(3, 3, 11)]
+assert O(3, 3, 11) == 150 and ka == [5]
+X[116] = [O(3, 3, 11), ka[0]]
 assert O(6, 4, 3) == 108 and 6 * 6 * 4 == 144
 X[117] = [3, O(6, 4, 3)]
 assert O(5, 3, 2) == 62 and 2 * 5 * 3 + 2 * 5 * 2 + 2 * 3 * 2 == 62 and 5 * 3 * 2 != 62 and 5 * 3 + 5 * 2 + 3 * 2 != 62 and 6 * 5 * 5 != 62
@@ -45,7 +48,9 @@ X[120] = [a for a in range(1, 50) if O(a, a, a) == 150][0]
 # sachaufgaben
 zimmer = 2 * 5 * 3 + 2 * 4 * 3 + 5 * 4 - (2 + 3)
 assert zimmer == 69
-X[121] = zimmer
+eimer = next(n for n in range(1, 100) if 15 * n >= zimmer)
+assert eimer == 5 and 15 * 4 < zimmer and 2 * 5 * 3 + 2 * 4 * 3 + 5 * 4 + 5 * 4 - 5 == 89
+X[121] = [zimmer, eimer]
 offen = 50 * 30 + 2 * 50 * 20 + 2 * 30 * 20
 assert offen == 4700 and O(50, 30, 20) == 6200 and O(50, 30, 20) - 50 * 30 == offen
 X[122] = [4, offen]
@@ -59,7 +64,9 @@ X[125] = 10
 # zusammengesetzt
 reihe = klebe([(i, 0, 0) for i in range(4)])
 block = klebe([(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)])
-assert (reihe, block) == (18, 16)
+reihe = klebe([(i, 0, 0) for i in range(6)])
+block = klebe([(i, j, 0) for i in range(3) for j in range(2)])
+assert (reihe, block) == (26, 22)
 X[126] = reihe - block
 a3 = O(3, 3, 3)
 assert klebe([(i, j, k) for i in range(6) for j in range(3) for k in range(3)]) == O(6, 3, 3) and a3 == 54
@@ -72,7 +79,8 @@ X[129] = [klebe([(i, 0, 0) for i in range(4)]), klebe([(i, 0, 0) for i in range(
 X[130] = opt("je eine Fläche von jedem")
 # verstehen
 assert O(1, 1, 1) == 6 and O(3, 3, 3) == 54 and Fr(54, 6) == 9 and O(3, 3, 3) != 3 * O(1, 1, 1)
-X[131] = opt("54 ist das Neunfache")
+assert kanten(3, 3, 3) == 3 * kanten(1, 1, 1) and O(3, 3, 3) == 9 * O(1, 1, 1)
+X[131] = opt("Die Länge aller Kanten wird dreimal so groß")
 assert O(6, 6, 6) == 216 and Fr(O(6, 6, 6), O(3, 3, 3)) == 4
 X[132] = [2, O(6, 6, 6)]
 assert O(2, 3, 4) == 52 and 2 * 3 * 4 == 24

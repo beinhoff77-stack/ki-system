@@ -1,0 +1,26 @@
+VT5-111: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-112: ok  Soll [1.0, 60.0] Ist [1.0, 60.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-113: ok  Soll 12.0 Ist 12.0 | unbekannte Wörter [] | zweite Lesart Nur eine einzige Kante um 1 cm länger gelesen: 1 cm. | einmal gelesen
+VT5-114: ok  Soll [12.0, 44.0] Ist [12.0, 44.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-115: ok  Soll C Ist C | unbekannte Wörter [] | zweite Lesart Wenn ein Quader nur über seine 6 Flächen definiert wird: dann wäre D richtig. | einmal gelesen
+VT5-116: ok  Soll 16.0 Ist 16.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-117: ok  Soll [3.0, 108.0] Ist [3.0, 108.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-118: ok  Soll A Ist A | unbekannte Wörter [] | zweite Lesart Wenn man die drei verschiedenen Flächen nur einmal addiert: dann wäre C richtig. | einmal gelesen
+VT5-119: ok  Soll [48.0, 158.0] Ist [48.0, 158.0] | unbekannte Wörter [] | zweite Lesart 'vorne und hinten zusammen' als nur eine Fläche gelesen: dann [24, 158]. | einmal gelesen
+VT5-120: ok  Soll 5.0 Ist 5.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-121: ok  Soll 69.0 Ist 69.0 | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-122: ok  Soll [4.0, 4700.0] Ist [4.0, 4700.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-123: ok  Soll B Ist B | unbekannte Wörter [] | zweite Lesart Wenn man glaubt, der Boden fehlt (das Aquarium steht darauf): dann wäre A richtig. | einmal gelesen
+VT5-124: ok  Soll [40.0, 110.0] Ist [40.0, 110.0] | unbekannte Wörter [] | zweite Lesart 'die langen Wände zusammen' als nur eine lange Wand gelesen: dann [20, 110]. | einmal gelesen
+VT5-125: ok  Soll 10.0 Ist 10.0 | unbekannte Wörter [] | zweite Lesart Nur zwei Wände statt vier gerechnet: 400 + 40 · h = 1200 ergibt h = 20. | einmal gelesen
+VT5-126: ok  Soll 2.0 Ist 2.0 | unbekannte Wörter ['Körper (als Form im Raum; in den Lernkarten nicht erklärt)'] | zweite Lesart Ohne Abziehen der Klebestellen: A 24 cm², B 24 cm², Unterschied 0. | einmal gelesen
+VT5-127: ok  Soll [4.0, 90.0] Ist [4.0, 90.0] | unbekannte Wörter [] | zweite Lesart Berührfläche nur einmal abgezogen: 99 cm². | einmal gelesen
+VT5-128: ok  Soll 4.0 Ist 4.0 | unbekannte Wörter [] | zweite Lesart Nur die 6 Flächen des neuen Würfels gezählt, ohne Klebestelle abzuziehen: 6 cm². | einmal gelesen
+VT5-129: ok  Soll [18.0, 26.0] Ist [18.0, 26.0] | unbekannte Wörter [] | zweite Lesart Die 6 Würfel als Block 2 mal 3 gelegt statt als Reihe: Oberfläche 22 cm², also [18, 22]. | einmal gelesen
+VT5-130: ok  Soll D Ist D | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-131: ok  Soll C Ist C | unbekannte Wörter ['cm³ (in den Lernkarten nur erwähnt, nicht erklärt)'] | zweite Lesart - | einmal gelesen
+VT5-132: ok  Soll [2.0, 216.0] Ist [2.0, 216.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+VT5-133: ok  Soll A Ist A | unbekannte Wörter ['cm³ (in den Lernkarten nur erwähnt, nicht erklärt)'] | zweite Lesart Option C als Frage nach der Einheit gelesen (24 als cm³, also Volumen): dann wäre C richtig. Volumen kommt laut Lernkarte erst in Klasse 6. | einmal gelesen
+VT5-134: ok  Soll [54.0, 4.0] Ist [54.0, 4.0] | unbekannte Wörter [] | zweite Lesart 'wievielmal so groß' umgekehrt gelesen (kleiner Würfel im Verhältnis zum großen): [54, 0.25]. | einmal gelesen
+VT5-135: ok  Soll [40.0, 56.0, 66.0] Ist [40.0, 56.0, 66.0] | unbekannte Wörter [] | zweite Lesart - | einmal gelesen
+25 Aufgaben, 14 mit Befund

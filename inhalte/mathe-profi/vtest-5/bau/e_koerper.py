@@ -52,7 +52,7 @@ B.zahl("prisma", "sicherung", 3, "transfer", None,
 
 # ---------------- netz ----------------
 B.luecken("netz", "test", 3, "umkehr", None,
-          "Ein Prisma hat als Grundfläche ein Dreieck mit einem rechten Winkel. Die beiden kurzen Seiten sind 3 cm und 4 cm lang und stehen senkrecht aufeinander, die dritte Seite ist 5 cm lang. Das Prisma ist 10 cm hoch. Wie lang ist der Streifen im Netz? Wie groß ist die Oberfläche?",
+          "Ein Prisma hat als Grundfläche ein Dreieck mit einem rechten Winkel. Die beiden kurzen Seiten (3 cm und 4 cm) stehen senkrecht aufeinander, die dritte ist 5 cm lang. Das Prisma ist 10 cm hoch. Im Netz liegen die Seitenflächen als ein Streifen nebeneinander. Wie lang ist dieser Streifen? Wie groß ist die ganze Oberfläche?",
           "Streifen: □ cm lang, Oberfläche: □ cm²", [12, 132], ["3 + 4 + 5", "2 · (3 · 4 : 2) + (3 + 4 + 5) · 10"],
           [(1, 7, "3 + 4", "nur die beiden kurzen Seiten addiert"),
            (1, 60, "3 · 4 · 5", "die drei Seiten malgenommen"),
@@ -143,7 +143,7 @@ B.luecken("zylinder", "sicherung", 3, "transfer", "anwenden",
 
 # ---------------- schraegbild ----------------
 B.luecken("schraegbild", "test", 3, "umkehr", None,
-          "Im Schrägbild eines Quaders sind Breite 6 cm und Höhe 4 cm in wahrer Größe gezeichnet. Die Kante nach hinten ist 3 cm lang gezeichnet. Wie lang ist die Kante nach hinten in Wirklichkeit? Wie groß ist dann die ganze Oberfläche des Quaders?",
+          "Im Schrägbild eines Quaders sind Breite 6 cm und Höhe 4 cm in wahrer Größe gezeichnet. Die Kante nach hinten ist auf dem Papier 3 cm lang gezeichnet. Wie lang ist sie in Wirklichkeit? Wie groß ist dann die ganze Oberfläche des Quaders?",
           "Wirkliche Tiefe: □ cm, Oberfläche: □ cm²", [6, 168], ["3 · 2", "2 · (6 · 4 + 6 · 6 + 4 · 6)"],
           [(1, 3, "3", "die gezeichnete Länge als wirkliche genommen"),
            (1, 9, "3 + 6", "die Breite dazugezählt"),
@@ -194,12 +194,12 @@ B.auswahl("ansichten", "test", 3, "transfer", None,
           ["Ein Zylinder, der auf der Seite liegt.",
            "Ein Zylinder, der auf seinem Boden steht.",
            "Ein Quader, der auf einer Seite liegt.",
-           "Eine Pyramide mit quadratischem Boden."],
+           "Eine Kugel."],
           0,
           {1: "den Zylinder stehend gedacht: Von oben sieht man dann den Kreis, von rechts ein Rechteck",
            2: "einen Quader gewählt: Er zeigt aus jeder Richtung ein Rechteck, nie einen Kreis",
-           3: "eine Pyramide gewählt: Sie zeigt von vorn ein Dreieck, nicht ein Rechteck"},
-          "Ein Kreis von rechts heißt: Man schaut von rechts auf den Deckel. Der Deckel zeigt also nach rechts, der Zylinder liegt. Von vorn und von oben sieht man dann die lange Seite, ein Rechteck. Der stehende Zylinder zeigt von oben einen Kreis. Ein Quader hat nie einen Kreis als Ansicht. Eine Pyramide hat von vorn ein Dreieck.")["idee"] = "transfer|aus drei Ansichten auf den Körper schließen"
+           3: "eine Kugel gewählt: Sie zeigt aus jeder Richtung einen Kreis, nie ein Rechteck"},
+          "Ein Kreis von rechts heißt: Man schaut von rechts auf den Deckel. Der Deckel zeigt also nach rechts, der Zylinder liegt. Von vorn und von oben sieht man dann die lange Seite, ein Rechteck. Der stehende Zylinder zeigt von oben einen Kreis. Ein Quader hat nie einen Kreis als Ansicht. Eine Kugel zeigt von vorn einen Kreis.")["idee"] = "transfer|aus drei Ansichten auf den Körper schließen"
 B.luecken("ansichten", "korrektur", 2, "fehler", "fehler_detektiv",
           "Eine Dose steht auf ihrem Boden. Sie ist 8 cm breit und 12 cm hoch. Ein Kind beschreibt die Ansichten.\n" +
           "Zeile 1: Von vorn: ein Rechteck, 8 cm breit und 12 cm hoch.\nZeile 2: Von der Seite: auch ein Rechteck, 8 cm breit und 12 cm hoch.\nZeile 3: Von oben: wieder ein Rechteck, 8 cm breit und 12 cm lang.\nZeile 4: Man sieht also von oben die Höhe der Dose.\n" + ZF + "wie breit ist die Figur von oben richtig?",
@@ -243,14 +243,14 @@ B.zahl("ansichten", "sicherung", 3, "transfer", "anwenden",
 B.auswahl("beurteilen", "test", 3, "begruenden", None,
           "Mia sagt: „Jeder Körper, der von vorn und von oben ein Rechteck zeigt, ist ein Quader.“ Welcher Körper zeigt, dass das nicht stimmt?",
           ["Ein liegender Zylinder, denn er ist von vorn und von oben ein Rechteck, aber kein Quader.",
-           "Ein Würfel, denn er ist von vorn und von oben ein Quadrat.",
-           "Eine Pyramide, denn sie ist von vorn und von oben kein Rechteck, also kein Quader.",
+           "Ein Würfel, denn er ist von vorn und von oben ein Quadrat, und er ist ein besonderer Quader.",
+           "Eine Kugel, denn sie ist von vorn und von oben kein Rechteck, also kein Quader.",
            "Ein Quader, denn er ist von vorn und von oben ein Rechteck."],
           0,
           {1: "ein Beispiel gewählt, das Mias Satz bestätigt: Ein Würfel ist ein Quader",
-           2: "ein Beispiel gewählt, das die Voraussetzung nicht erfüllt: Die Pyramide ist von vorn ein Dreieck",
+           2: "ein Beispiel gewählt, das die Voraussetzung nicht erfüllt: Die Kugel ist von vorn ein Kreis",
            3: "einen Fall gewählt, der Mias Satz bestätigt"},
-          "Ein Gegenbeispiel muss die Voraussetzung erfüllen (von vorn und von oben ein Rechteck) und trotzdem kein Quader sein. Ein liegender Zylinder zeigt von vorn und von oben ein Rechteck und ist kein Quader. Würfel und Quader bestätigen Mias Satz. Die Pyramide erfüllt die Voraussetzung nicht.")["idee"] = "gegenbeispiel|Gegenbeispiel mit Ansichten finden"
+          "Ein Gegenbeispiel muss die Voraussetzung erfüllen (von vorn und von oben ein Rechteck) und trotzdem kein Quader sein. Ein liegender Zylinder zeigt von vorn und von oben ein Rechteck und ist kein Quader. Würfel und Quader bestätigen Mias Satz. Die Kugel erfüllt die Voraussetzung nicht.")["idee"] = "gegenbeispiel|Gegenbeispiel mit Ansichten finden"
 B.luecken("beurteilen", "korrektur", 2, "fehler", "fehler_detektiv",
           "Ein Kind prüft, welche der vier Körper Prismen sind: Quader, Würfel, Pyramide, Kugel.\n" +
           "Zeile 1: Der Quader hat zwei gleiche, parallele Grundflächen und Rechtecke an den Seiten: ein Prisma.\nZeile 2: Der Würfel auch: ein Prisma.\nZeile 3: Die Pyramide hat eine Grundfläche: ein Prisma.\nZeile 4: Die Kugel hat keine Grundfläche: kein Prisma.\n" + ZF + "wie viele der vier Körper sind richtig Prismen?",

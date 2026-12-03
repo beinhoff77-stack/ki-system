@@ -1,0 +1,22 @@
+{
+  "VT5-081": {"antwort": "B", "unbekannte_woerter": ["ct (Abkürzung für Cent, in den Lernkarten nicht erklärt)"], "zweite_lesart": "Liest man 'kein Zufall' als 'beide Wege sind richtig, weil beide beide Seiten teilen und malnehmen', ist D die Antwort. A und C sind falsch, denn Tom geht nicht über 1 Brötchen und Toms Weg ist nicht genauer.", "lesen": "einmal", "unsicher": "mittel: Keine Antwort sagt, dass die Zuordnung proportional ist. B und D passen beide etwas; ich wähle B, weil beide Wege dasselbe Ergebnis haben."},
+  "VT5-082": {"antwort": [3, 36], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-083": {"antwort": 5, "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-084": {"antwort": [40, 280], "unbekannte_woerter": ["ct (Abkürzung für Cent, in den Lernkarten nicht erklärt)"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-085": {"antwort": [15, 150], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-086": {"antwort": "B", "unbekannte_woerter": ["Grundpreis (in den Lernkarten nicht erklärt; ich verstehe: fester Betrag am Anfang)"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-087": {"antwort": [3, 18], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-088": {"antwort": 300, "unbekannte_woerter": ["keins"], "zweite_lesart": "'wie viel Gramm Mehl braucht sie mehr' als Gesamtmenge gelesen (wie viel braucht sie insgesamt): 900 g statt 300 g.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-089": {"antwort": "A", "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-090": {"antwort": [15, 150], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-091": {"antwort": "C", "unbekannte_woerter": ["keins"], "zweite_lesart": "'am schnellsten' als 'am meisten Liter insgesamt' gelesen: dann wäre A richtig.", "lesen": "einmal", "unsicher": "mittel: Die Geschwindigkeit muss man je Stunde ausrechnen; die Lernkarten zeigen das nur bei der Änderungsrate."},
+  "VT5-092": {"antwort": [3, 10], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-093": {"antwort": 90, "unbekannte_woerter": ["keins"], "zweite_lesart": "'sinkt um 6 cm pro Stunde' als Zunahme gelesen: 60 − 30 = 30 cm (andere Antwort).", "lesen": "einmal", "unsicher": "mittel: Rückwärts rechnen (von 14 Uhr zurück zu 9 Uhr) steht nicht in den Lernkarten."},
+  "VT5-094": {"antwort": "D", "unbekannte_woerter": ["negativ und Minuszeichen (−2): die Lernkarte nennt die Rate negativ, erklärt es aber nicht"], "zweite_lesart": "Nur die Zahlen 4 : 2 = 2 ohne Vorzeichen angesehen: dann wäre A richtig.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-095": {"antwort": [3, 15], "unbekannte_woerter": ["Graph", "Koordinatensystem", "x-Achse", "y-Achse", "Gerade (in den Lernkarten bis 'aenderung' nicht erklärt)"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "schwer: Keine Zeichnung, nur Punkte und Striche im Text; die Graph-Lernkarten fehlen in diesem Paket. Ich rechne mit den zwei Punkten, die auf einer Geraden liegen: 18 : 6 = 3, und 6 + 3 · 3 = 15."},
+  "VT5-096": {"antwort": "C", "unbekannte_woerter": ["Quotient (kommt in der Erklärung vor, ist aber nicht als Begriff erklärt)"], "zweite_lesart": "Umgekehrte Regel (x vorn teilen, x hinten malnehmen) ergibt Antwort D.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-097": {"antwort": [3, 5], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-098": {"antwort": "A", "unbekannte_woerter": ["keins"], "zweite_lesart": "Ohne Bezug auf Preis und Anzahl könnte man beide Gleichungen für gleich gültig halten: dann wäre C richtig.", "lesen": "einmal", "unsicher": "mittel"},
+  "VT5-099": {"antwort": 48, "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "leicht"},
+  "VT5-100": {"antwort": [75, 15], "unbekannte_woerter": ["keins"], "zweite_lesart": "keine", "lesen": "einmal", "unsicher": "mittel"}
+}

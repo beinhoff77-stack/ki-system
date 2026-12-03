@@ -159,6 +159,51 @@ X[54] = (8 + F(1, 5) * 100) - (8 + F(3, 20) * 100)
 assert (3, 1, 6, 18) and 6 + 3 * 0 < 18 + 0 and 3 - 1 == 2
 X[55] = opt("Pflanze A wächst jede Woche 2 cm mehr")
 
+# ======================= terme.umformen_teil2 =======================
+def pm(p, q):
+    """Produkt zweier Polynome (Liste der Koeffizienten, Index = Hochzahl)."""
+    r = [F(0)] * (len(p) + len(q) - 1)
+    for i, a in enumerate(p):
+        for j, b in enumerate(q): r[i + j] += a * b
+    return r
+
+
+def pa(p, q, s=1):
+    n = max(len(p), len(q)); p = p + [F(0)] * (n - len(p)); q = q + [F(0)] * (n - len(q)); return [a + s * b for a, b in zip(p, q)]
+
+
+def pv(p, x): return sum(c * F(x) ** i for i, c in enumerate(p))
+
+
+# summe_mal_summe (56-60)
+paar = [(a, b) for a in range(1, 30) for b in range(a + 1, 30) if pm([F(a), 1], [F(b), 1]) == [12, 7, 1]]
+assert paar == [(3, 4)]
+X[56] = list(paar[0])
+pr = pm([F(5), 1], [F(-2), 1]); assert pr == [-10, 3, 1]
+X[57] = [2, pr[0]]
+gl = [pv(pm([F(3), 1], [F(-2), 1]), x) == pv([F(-6), 0, 1], x) for x in range(-5, 6)]
+assert not all(gl) and pm([F(3), 1], [F(-2), 1]) == [-6, 1, 1] and pv([0, 1], 4) == 4
+X[58] = opt("x² − 6")
+X[59] = pv(pm([F(4), 1], [F(-1), 1]), 10) - pv([0, 0, 1], 10)
+zuf = [x for x in range(-10, 11) if pv(pm([F(3), 1], [F(4), 1]), x) == pv([F(12), 0, 1], x)]
+assert zuf == [0]
+X[60] = opt("x = 0")
+# gleichungen_binomisch (61-65)
+d61 = pa(pm([F(3), 1], [F(3), 1]), pm([F(-3), 1], [F(-3), 1]), -1)
+assert d61 == [0, 12, 0]
+assert not [x for x in range(-50, 50) if pv(d61, x) == 12 * x + 5]
+X[61] = opt("Es gibt keine Lösung")
+l62 = pa(pm([F(2), 1], [F(2), 1]), [F(20), 0, 1], -1)          # (x + 2)² − x² − 20
+x62 = next(x for x in range(-50, 50) if pv(l62, x) == 0)
+X[62] = [1, x62]
+ok63 = [t for t in ("(x + 2)² = x² + 36", "(x + 2)² = 36", "x² + 2² = x² + 36", "(x + 2) · 2 = x² + 36")]
+assert pv(pm([F(2), 1], [F(2), 1]), 8) - 64 == 36 and pv(pm([F(2), 1], [F(2), 1]), 8) != 36
+X[63] = opt("(x + 2)² = x² + 36")
+x64 = next(x for x in range(-50, 50) if pv(pm([F(-2), 1], [F(-2), 1]), x) == x * x - 28)
+X[64] = x64
+c65 = pv(pm([F(3), 1], [F(3), 1]), 4) - 16
+X[65] = c65
+
 def lade():
     for p in sorted(DATEN.glob("*.json")):
         try: d = json.loads(p.read_text(encoding="utf-8"))

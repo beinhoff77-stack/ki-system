@@ -1,0 +1,8 @@
+{
+ "VT4-056": {"text": "Test: ausmultiplizierten Term rückwärts zerlegen; Lösung durch Probieren oder aus Summe und Produkt. Zweifel: Karte zeigt nur die Richtung vorwärts; (a + b)x steht nicht in der Karte, ergibt sich aus „jedes Glied mal jedes“."},
+ "VT4-058": {"text": "Zwei Wege: Ausmultiplizieren oder Einsetzen von x = 4. Optionen sind gleichwertig gebaut."},
+ "VT4-060": {"text": "Zufälliges Zutreffen bei x = 0; Lösungsweg begrenzt auf die Beispielwerte."},
+ "VT4-061": {"text": "Test: Hier steht „Lösung“ als Wort erklärt (ein Satz). Das Ausmultiplizieren mit (x − 3)² nutzt die binomische Formel, die in der Karte „Binomische Formeln“ steht. Zweifel: „keine Lösung“ kommt in dieser Etappenkarte nicht vor, wird aber durch die Probe 0 = 5 erkennbar."},
+ "VT4-064": {"text": "Minus in (x − 2)²; Mittelglied −4x. Zweifel: Stufe 3, zwei Quadrate und Vorzeichen."},
+ "_schluss": "Ausklammern und Binomisch sind laut vtest-2 schon versorgt (7 Aufgaben je Lernziel) und werden hier nicht doppelt geschrieben. Punkt 17: keine Schema-Aufgabe gekennzeichnet; VT4-065 ist die schema-nächste (Einsetzen in eine Formel)."
+}

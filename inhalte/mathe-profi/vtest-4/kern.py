@@ -39,7 +39,7 @@ class Bau:
         self.liste = []
 
     def _regel(self, lz):
-        lk = ((RBL.get(self.thema) or {}).get("lernkarten") or {}).get(lz) or {}
+        lk = ((RBL.get(__import__("re").sub(r"_teil\d+$", "", self.thema)) or {}).get("lernkarten") or {}).get(lz) or {}
         return lk.get("regel")
 
     def _basis(self, lz, pool, stufe, typ, form, y, text, w, abgr, runden=None):

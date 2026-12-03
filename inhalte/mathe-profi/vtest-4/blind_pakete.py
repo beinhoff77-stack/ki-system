@@ -51,7 +51,7 @@ def main():
         et = {e["lernziel"]: e for e in th["inhalt"]["etappen"]}
         teile = [f"# Blindlösung {s} (Klasse {d['klasse']})\n", KOPF, f"Ziel des Themas: {klar(th['inhalt']['ziel'])}",
                  "Merke: " + " | ".join(klar(m) for m in th["inhalt"]["merke"])]
-        for nr, lz in enumerate(PLAN[s]["lz"], 1):
+        for nr, lz in enumerate([e["lernziel"] for e in th["inhalt"]["etappen"]], 1):
             teile.append(karte(et[lz], nr))
             for x in [x for x in d["aufgaben"] if x["lernkarte"] == lz]:
                 a = x["aufgabe"]; f = a["f"]

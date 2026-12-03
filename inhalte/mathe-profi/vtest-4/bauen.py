@@ -12,7 +12,7 @@ HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
 import kern as K  # noqa: E402
 
-THEMEN = [("funktionen.linear", "e_linear", 8, 1), ("terme.umformen_teil2", "e_umformen2", 8, 56), ("stochastik.grundbegriffe", "e_stochastik", 8, 66)]
+THEMEN = [("funktionen.linear", "e_linear", 8, 1), ("terme.umformen_teil2", "e_umformen2", 7, 56), ("stochastik.grundbegriffe", "e_stochastik", 8, 66)]
 SPERRE = {"4dd68e2ab3a3", "68168224c472", "6a61eb7383e8", "8535e86c8118", "857776461700", "96ae70b8d33e", "97bbc80c5a10", "a26ac014d8b9", "ac818c81a10c", "f7f376a1fcd0"}
 KOPF = {"stand": K.STAND, "runde": "vtest-4", "kuerzel": "VT4", "hinweis": "Verstehen in Tests, Runde 4 (Klasse 8, Themen ohne frühere Verstehens-Aufgaben). Nicht eingespielt."}
 nur = set(sys.argv[1:])
